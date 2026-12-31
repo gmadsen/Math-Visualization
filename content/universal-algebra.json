@@ -1,0 +1,347 @@
+{
+  "topic": "universal-algebra",
+  "title": "Universal algebra",
+  "hero": "<section class=\"hero\">\n  <h1>Universal algebra: what all algebraic structures share</h1>\n  <p class=\"sub\">Groups, rings and lattices follow the same few patterns: laws, quotients, products. Study the patterns themselves, and see how a single term controls all congruences, and how laws decide which problems are easy.</p>\n</section>",
+  "sections": [
+    {
+      "id": "algebras",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"algebras\">\n<h2>1. What groups, rings and lattices share</h2>\n<p>Groups, rings, vector spaces and lattices all have subobjects, homomorphisms, products and quotients. The same proofs come again and again. <strong>Universal algebra</strong> gives these proofs once, for all of them. Then it asks new questions: which classes of structures can be described by equations, and what do the equations say about the structures?</p>\n<p>An <strong>operation</strong> of arity $n$ on a set $A$ is a map $A^n\\to A$. Operations of arity $0$ are fixed elements, for example the number $1$. An <strong>algebra</strong> is a non-empty set $A$ with a list of operations. The list of their names and arities is the <strong>type</strong>. A group has the type of three operations: the product (arity $2$), the inverse (arity $1$) and the unit (arity $0$).</p>\n<p>A set with only one operation $x\\circ y$ is called a <strong>magma</strong>. The figure shows small magmas on the numbers $0,\\dots,4$, given by a formula modulo $5$. The operation is <strong>commutative</strong> if $x\\circ y=y\\circ x$, <strong>associative</strong> if $(x\\circ y)\\circ z=x\\circ(y\\circ z)$, and <strong>idempotent</strong> if $x\\circ x=x$, always for all elements.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "table-charts",
+          "params": {
+            "widgetId": "w-law",
+            "mode": "law",
+            "title": "Which laws does the table fulfil?",
+            "hint": "choose the numbers in $x\\circ y=ax+by+c$ modulo $5$; $x$ is the row and $y$ the column; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For algebras of the same type the usual notions work without change:</p>\n<ul>\n<li>A <strong>subalgebra</strong> is a non-empty subset that is closed under all operations.</li>\n<li>A <strong>homomorphism</strong> $h:A\\to B$ is a map with $h(f(a_1,\\dots,a_n))=f(h(a_1),\\dots,h(a_n))$ for each operation $f$.</li>\n<li>In a <strong>product</strong> $\\prod_iA_i$, also of infinitely many algebras, one computes in each place on its own.</li>\n</ul>\n<p>The type matters. If we see $\\mathbb Z$ as a set with the addition alone, the positive numbers are a subalgebra. If the inverse belongs to the type, they are not.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./universal-algebra.html#congruences\">Universal algebra</a> · Congruences of an algebra</div>\n    <div><a href=\"./universal-algebra.html#terms\">Universal algebra</a> · Terms and free algebras</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-algebras",
+          "html": "<div class=\"quiz\" data-concept=\"ua-algebras\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"terms\">\n<h2>2. Terms, laws and free algebras</h2>\n<p>Take variables $x,y,z,\\dots$ and put operations together: $(x\\circ y)\\circ x$ is a <strong>term</strong>. In each algebra it gives a function of its variables. A <strong>law</strong>, also called an identity, is a pair of terms $s\\approx t$. An algebra fulfils it if both terms give the same function.</p>\n<p>Fix a set $\\Sigma$ of laws and a set $X$ of variables. Call two terms equal if this follows from $\\Sigma$. The classes form an algebra $F(X)$, the <strong>free algebra</strong>. It fulfils the laws of $\\Sigma$, and it has this property:</p>\n<div class=\"note\">Each map from $X$ to an algebra $A$ that fulfils $\\Sigma$ extends in exactly one way to a homomorphism $F(X)\\to A$.</div>\n<p>This is a <a href=\"./category-theory.html#univ\">universal property</a>. For groups we get the <a href=\"./algebra.html#free-groups-presentations\">free groups</a>, for vector spaces the spaces with the basis $X$, and for semigroups (associative magmas) the non-empty words in the letters $X$. For Boolean algebras with $n$ variables there are $2^{2^n}$ elements: these are all truth tables.</p>\n<p>Free algebras can hold surprises. Groups with the law $x^3\\approx1$ have a free group on two generators with only $27$ elements. For large exponents the free group with the law $x^n\\approx1$ and two generators is infinite. Pyotr Novikov and Sergei Adian proved this in 1968 for large odd $n$.</p>\n<p>When does one law follow from another one? In 2024 Terence Tao started a project in which many people and computers answered this for all $4694$ laws of magmas with at most four signs $\\circ$. These are about $22$ million questions. In April 2025 all were answered, and the proofs were checked in the language Lean. We come back to it in section 9.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#free-groups-presentations\">Free groups & presentations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./universal-algebra.html#varieties\">Universal algebra</a> · Birkhoff’s HSP theorem</div>\n    <div><a href=\"./universal-algebra.html#clones\">Universal algebra</a> · Clones and polymorphisms</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-terms",
+          "html": "<div class=\"quiz\" data-concept=\"ua-terms\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "congruences",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"congruences\">\n<h2>3. Quotients without normal subgroups</h2>\n<p>For groups one divides by a <a href=\"./algebra.html#quotients-iso\">normal subgroup</a>, for rings by an ideal. What does one divide by in general? By an equivalence relation that respects the operations.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>congruence</strong> of $A$ is an <a href=\"./naive-set-theory.html#equivalence\">equivalence relation</a> $\\sim$ with the property: if $a_i\\sim b_i$ for all $i$, then $f(a_1,\\dots,a_n)\\sim f(b_1,\\dots,b_n)$, for each operation $f$. Then the classes form an algebra $A/{\\sim}$.</div>\n<p>If we glue two elements $u$ and $v$ together, we must glue $f(u)$ and $f(v)$, too, and so on. At the end we have the smallest congruence with $u\\sim v$. In the figure the algebra is the set of the numbers modulo $12$ with one operation $f(x)=ax+b$ of arity $1$. The arrows show $f$. Elements of the same class are joined by a coloured line.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "table-charts",
+          "params": {
+            "widgetId": "w-glue",
+            "mode": "glue",
+            "title": "What else must be glued?",
+            "hint": "drag the two yellow points and choose the map; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The <strong>kernel</strong> of a homomorphism $h:A\\to B$ is the congruence “$h(a)=h(a')$”. Every congruence is a kernel, of the map $A\\to A/{\\sim}$. And the <strong>homomorphism theorem</strong> holds for all algebras: the image of $h$ is isomorphic to $A/{\\ker h}$.</p>\n<p>In a group the class of $1$ is a normal subgroup $N$, and all other classes are its cosets. So one class knows everything. For lattices or semigroups this is false, and one really needs the whole relation.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#quotients-iso\">Quotient groups and isomorphism theorems</a></li>\n    <li><a href=\"./naive-set-theory.html#equivalence\">Equivalence relations and quotients</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./universal-algebra.html#varieties\">Universal algebra</a> · Birkhoff’s HSP theorem</div>\n    <div><a href=\"./universal-algebra.html#lattices\">Universal algebra</a> · Modular and distributive lattices</div>\n    <div><a href=\"./universal-algebra.html#blocks\">Universal algebra</a> · Subdirectly irreducible algebras</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-congruences",
+          "html": "<div class=\"quiz\" data-concept=\"ua-congruences\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "varieties",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"varieties\">\n<h2>4. The theorem of Birkhoff</h2>\n<p>A <strong>variety</strong> is the class of all algebras of a type that fulfil a given set of laws. Groups, abelian groups, rings and lattices are varieties. (In algebraic geometry the same word means something else.) Is the class of all fields a variety? The inverse is not defined for $0$, but perhaps one can write the axioms in a clever way.</p>\n<p>Laws survive three constructions. If they hold in some algebras, they hold in each <strong>H</strong>omomorphic image, in each <strong>S</strong>ubalgebra and in each <strong>P</strong>roduct. Garrett Birkhoff proved in 1935 that this is the only condition.</p>\n<div class=\"note\"><strong>Theorem</strong> (Birkhoff). A non-empty class of algebras of one type is a variety exactly if it is closed under homomorphic images, subalgebras and products (and with an algebra it contains all isomorphic ones).</div>\n<p>So fields are not a variety: the product of two fields contains $(1,0)\\cdot(0,1)=(0,0)$ and is not a field. No other choice of operations and laws helps: a variety is closed under products, the product of the fields with $2$ and $3$ elements has $6$ elements, and there is no field with $6$ elements. The main step of the proof builds a free algebra inside of a product.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-birkhoff",
+            "title": "From laws to a construction",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 128",
+            "steps": [
+              {
+                "title": "What is given",
+                "body": "Let $K$ be closed under the three constructions, and let $\\Sigma$ be the set of all laws that hold in $K$. Let $A$ fulfil $\\Sigma$. We must show that $A$ belongs to $K$.",
+                "svgInner": "<rect x=\"8\" y=\"8\" width=\"208\" height=\"112\" rx=\"9\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"24\" y=\"28\" font-size=\"16\" text-anchor=\"middle\">K</text><rect x=\"258\" y=\"40\" width=\"56\" height=\"48\" rx=\"9\" fill=\"color-mix(in srgb, var(--pink) 14%, var(--panel))\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"286\" y=\"70\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">A</text><text x=\"112\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">closed under H, S, P</text><text x=\"286\" y=\"110\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">in K?</text>"
+              },
+              {
+                "title": "Collect the differences",
+                "body": "Take a variable $x_a$ for each $a\\in A$. For each two terms $s,t$ in these variables that are not equal by a law of $\\Sigma$, there are an algebra $B_{s,t}$ in $K$ and values of the variables there that give different results. Let $P$ be the product of all these $B_{s,t}$. It belongs to $K$.",
+                "svgInner": "<rect x=\"8\" y=\"8\" width=\"208\" height=\"112\" rx=\"9\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"24\" y=\"28\" font-size=\"16\" text-anchor=\"middle\">K</text><rect x=\"258\" y=\"40\" width=\"56\" height=\"48\" rx=\"9\" fill=\"color-mix(in srgb, var(--pink) 14%, var(--panel))\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"286\" y=\"70\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">A</text><rect x=\"44\" y=\"20\" width=\"160\" height=\"90\" rx=\"9\" fill=\"color-mix(in srgb, var(--yellow) 14%, var(--panel))\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"64\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">P</text><text x=\"124\" y=\"72\" font-size=\"13\" text-anchor=\"middle\">a factor for each</text><text x=\"124\" y=\"89\" font-size=\"13\" text-anchor=\"middle\">law that fails</text>",
+                "ask": {
+                  "prompt": "The law $s\\approx t$ is not in $\\Sigma$. What does this give us?",
+                  "options": [
+                    "$s\\approx t$ is false in every algebra of $K$.",
+                    "An algebra in $K$ in which $s$ and $t$ differ for some values.",
+                    "$s\\approx t$ is false in $A$."
+                  ],
+                  "answer": 1,
+                  "why": "$\\Sigma$ contains all laws that hold in the whole of $K$. So this law fails somewhere in $K$."
+                }
+              },
+              {
+                "title": "A free algebra",
+                "body": "Each variable $x_a$ has a value in each factor. Together they give an element $\\bar x_a$ of $P$. Let $F\\subset P$ be the subalgebra that these elements generate. It belongs to $K$. Two terms have the same value in $F$ exactly if their law is in $\\Sigma$.",
+                "svgInner": "<rect x=\"8\" y=\"8\" width=\"208\" height=\"112\" rx=\"9\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"24\" y=\"28\" font-size=\"16\" text-anchor=\"middle\">K</text><rect x=\"258\" y=\"40\" width=\"56\" height=\"48\" rx=\"9\" fill=\"color-mix(in srgb, var(--pink) 14%, var(--panel))\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"286\" y=\"70\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">A</text><rect x=\"44\" y=\"20\" width=\"160\" height=\"90\" rx=\"9\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"64\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">P</text><rect x=\"108\" y=\"40\" width=\"84\" height=\"52\" rx=\"9\" fill=\"color-mix(in srgb, var(--blue) 14%, var(--panel))\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"150\" y=\"71\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">F</text>",
+                "ask": {
+                  "prompt": "Which part of $P$ do we need?",
+                  "options": [
+                    "one factor $B_{s,t}$",
+                    "all of $P$",
+                    "the subalgebra generated by the values of the variables"
+                  ],
+                  "answer": 2,
+                  "why": "Its elements are exactly the values of the terms. The product may contain many other elements."
+                }
+              },
+              {
+                "title": "The map to A",
+                "body": "Send $\\bar x_a$ to $a$, and the value of each term in $F$ to its value in $A$. If two terms have the same value in $F$, their law is in $\\Sigma$, so it holds in $A$. Therefore this is a homomorphism $F\\to A$, and it is surjective. So $A$ belongs to $K$.",
+                "svgInner": "<rect x=\"8\" y=\"8\" width=\"208\" height=\"112\" rx=\"9\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"24\" y=\"28\" font-size=\"16\" text-anchor=\"middle\">K</text><rect x=\"258\" y=\"40\" width=\"56\" height=\"48\" rx=\"9\" fill=\"color-mix(in srgb, var(--green) 14%, var(--panel))\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"286\" y=\"70\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">A</text><rect x=\"44\" y=\"20\" width=\"160\" height=\"90\" rx=\"9\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"64\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">P</text><rect x=\"108\" y=\"40\" width=\"84\" height=\"52\" rx=\"9\" fill=\"color-mix(in srgb, var(--blue) 14%, var(--panel))\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"150\" y=\"71\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">F</text><path d=\"M194,66H246\" stroke=\"var(--green)\" stroke-width=\"3\"/><path d=\"M256,66L244,59V73Z\" fill=\"var(--green)\"/><text x=\"286\" y=\"110\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">in K</text>",
+                "ask": {
+                  "prompt": "Why is the map from $F$ to $A$ well defined?",
+                  "options": [
+                    "because equal values in $F$ mean a law that holds in $A$",
+                    "because $A$ is finite",
+                    "because $F$ is a product"
+                  ],
+                  "answer": 0,
+                  "why": "Here we use that $A$ fulfils all laws of $\\Sigma$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-birkhoff"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The proof shows more. The smallest variety that contains a class $K$ consists of all homomorphic images of subalgebras of products of algebras in $K$. One writes $\\mathrm{HSP}(K)$ for it, and the order of the three letters matters.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-varieties",
+          "html": "<div class=\"quiz\" data-concept=\"ua-varieties\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./universal-algebra.html#malcev\">Universal algebra</a> · Mal’cev conditions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "lattices",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lattices\">\n<h2>5. Lattices</h2>\n<p>A <strong>lattice</strong> is an ordered set in which each two elements $a,b$ have a largest element below both, the <strong>meet</strong> $a\\wedge b$, and a smallest one above both, the <strong>join</strong> $a\\vee b$. One can also describe it by laws for $\\wedge$ and $\\vee$. So lattices are algebras, and even a variety. Two further laws are important:</p>\n<ul>\n<li>the <strong>distributive law</strong> $a\\wedge(b\\vee c)\\approx(a\\wedge b)\\vee(a\\wedge c)$,</li>\n<li>the <strong>modular law</strong>: the same equation, but only for $c\\le a$. Then it says $a\\wedge(b\\vee c)=(a\\wedge b)\\vee c$.</li>\n</ul>\n<p>The figure shows three lattices. A line goes up from an element to the next larger ones. The green half ring is at the element $a\\wedge(b\\vee c)$, and the violet half ring is at $(a\\wedge b)\\vee(a\\wedge c)$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "table-charts",
+          "params": {
+            "widgetId": "w-triple",
+            "mode": "triple",
+            "title": "Are both sides the same?",
+            "hint": "choose a lattice and drag $a$, $b$ and $c$ to its elements; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem</strong> (Richard Dedekind 1900, Birkhoff). A lattice is modular exactly if it has no sublattice that looks like the pentagon. It is distributive exactly if it has none that looks like the pentagon or the diamond.</div>\n<p>The subspaces of a vector space and the normal subgroups of a group form modular lattices. The subsets of a set form a distributive one. The free distributive lattice with three generators has $18$ elements, the free modular one has $28$ (without an added top and bottom), and the free lattice with three generators is infinite.</p>\n<p>Why do lattices belong here? The congruences of any algebra $A$ form a lattice $\\operatorname{Con}A$, ordered by inclusion. Its shape says much about $A$. George Grätzer and Tamás Schmidt described in 1963 which lattices occur: exactly the <strong>algebraic</strong> ones, and every finite lattice is one of them. Can one take a <em>finite</em> algebra for a finite lattice? This question comes back in section 9.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-lattices",
+          "html": "<div class=\"quiz\" data-concept=\"ua-lattices\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./universal-algebra.html#malcev\">Universal algebra</a> · Mal’cev conditions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "malcev",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"malcev\">\n<h2>6. One term controls all congruences</h2>\n<p>In a group, the product $NM$ of two normal subgroups is the same as $MN$. For congruences this says: if $a\\sim_1b\\sim_2c$ for some $b$, then also $a\\sim_2b'\\sim_1c$ for some $b'$. We say that the congruences <strong>permute</strong>. Anatoly Mal’cev found in 1954 why this holds.</p>\n<div class=\"note\"><strong>Theorem</strong> (Mal’cev). In all algebras of a variety the congruences permute exactly if there is a term $p(x,y,z)$ with the laws\n$$p(x,y,y)\\approx x,\\qquad p(x,x,y)\\approx y.$$</div>\n<p>For groups $p(x,y,z)=xy^{-1}z$ works.</p>\n<p><strong>Proof of one direction.</strong> Let $a\\sim_1b\\sim_2c$, and put $b'=p(a,b,c)$. Since $b\\sim_2c$, we get $b'\\sim_2p(a,b,b)=a$. Since $a\\sim_1b$, we get $b'\\sim_1p(b,b,c)=c$.</p>\n<p>A property of all congruences in infinitely many algebras has become one term with two laws. Such theorems are called <strong>Mal’cev conditions</strong>. Bjarni Jónsson found one in 1967 for varieties in which all lattices $\\operatorname{Con}A$ are distributive, and Alan Day one in 1969 for modular ones. A simple case is a <strong>majority term</strong>, a term $m$ with</p>\n$$m(x,x,y)\\approx m(x,y,x)\\approx m(y,x,x)\\approx x.$$\n<p>If a variety has one, all its congruence lattices are distributive. Lattices have one: $m=(x\\wedge y)\\vee(y\\wedge z)\\vee(x\\wedge z)$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-malcev",
+          "html": "<div class=\"quiz\" data-concept=\"ua-malcev\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./universal-algebra.html#open\">Universal algebra</a> · Open questions in universal algebra</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"blocks\">\n<h2>7. The building blocks</h2>\n<p>Every finite abelian group is a product of cyclic groups of prime power order. For general algebras, products are not enough, but one can use a subalgebra of a product. An algebra $A$ is <strong>subdirectly irreducible</strong> if it has more than one element, and among its congruences other than equality there is a smallest one. Then $A$ cannot be put together from smaller quotients: in each proper quotient the same two elements are glued.</p>\n<div class=\"note\"><strong>Theorem</strong> (Birkhoff, 1944). Every algebra is isomorphic to a subalgebra of a product of subdirectly irreducible algebras, which are quotients of it.</div>\n<p><strong>Proof.</strong> For each two elements $a\\ne b$ choose a congruence that is as large as possible among those that do not glue $a$ and $b$. It exists by <a href=\"./naive-set-theory.html#choice\">Zorn’s lemma</a>. The quotient is subdirectly irreducible, since each larger congruence glues $a$ and $b$. The map from $A$ to the product of all these quotients is injective.</p>\n<p><strong>Examples.</strong></p>\n<ul>\n<li>The only subdirectly irreducible Boolean algebra is $\\{0,1\\}$. So each Boolean algebra is an algebra of subsets of some set. This is the theorem of Marshall Stone from 1936.</li>\n<li>The only subdirectly irreducible distributive lattice is $\\{0,1\\}$, too. So each distributive lattice consists of sets, with $\\cap$ and $\\cup$.</li>\n<li>The subdirectly irreducible abelian groups are the cyclic groups of the order $p^k$ for a prime $p$ and $k\\ge1$, and the groups $\\mathbb Z(p^\\infty)$ of all roots of unity of the orders $p,p^2,p^3,\\dots$</li>\n</ul>\n<p>So a law holds for all Boolean algebras exactly if it holds for $0$ and $1$. This is why truth tables are enough.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#choice\">Axiom of choice</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./universal-algebra.html#open\">Universal algebra</a> · Open questions in universal algebra</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-blocks",
+          "html": "<div class=\"quiz\" data-concept=\"ua-blocks\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "clones",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"clones\">\n<h2>8. Which functions can one make?</h2>\n<p>Now fix the set $A$ and change the operations. A <strong>clone</strong> on $A$ is a set of operations that contains all projections $(x_1,\\dots,x_n)\\mapsto x_i$ and that is closed under putting operations into each other. The terms of an algebra give a clone. It contains all functions that one can make from the given ones.</p>\n<p>For $A=\\{0,1\\}$ this is a question about circuits. The figure shows all $16$ functions of two inputs $x$ and $y$. The four small squares are the values at $(0,0),(0,1)$ in the upper row and $(1,0),(1,1)$ in the lower row. A filled square means $1$, and an empty one $0$. The number of the function is $f(0,0)+2f(0,1)+4f(1,0)+8f(1,1)$. You choose two functions $f$ and $g$, with a yellow frame.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "table-charts",
+          "params": {
+            "widgetId": "w-gate",
+            "mode": "gate",
+            "title": "Which functions can one build?",
+            "hint": "choose the numbers of two functions; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem</strong> (Emil Post, 1941). Some operations on $\\{0,1\\}$ generate all operations exactly if none of these five properties holds for all of them: they send $(0,\\dots,0)$ to $0$; they send $(1,\\dots,1)$ to $1$; they are monotone; they are linear over $\\mathbb F_2$ (with a constant); they change their value if one changes all inputs.</div>\n<p>Post described all clones on $\\{0,1\\}$. There are countably many. On a set with three elements there are already uncountably many, as Yuri Yanov and Albert Muchnik proved in 1959.</p>\n<p>Clones decide how hard a problem is. In a <strong>constraint satisfaction problem</strong> one looks for values of variables in a fixed finite set $A$ such that given relations hold. Examples are the colouring of a graph and systems of linear equations. A <strong>polymorphism</strong> is an operation on $A$ that respects all relations: applied to solutions, place by place, it gives a solution. Peter Jeavons showed in 1998 that the polymorphisms alone decide the complexity.</p>\n<div class=\"note\"><strong>Theorem</strong> (Andrei Bulatov, Dmitriy Zhuk, 2017, independently). Let the relations on $A$ be fixed, finitely many, and let them contain $\\{a\\}$ for each $a\\in A$. The problem can be solved in polynomial time if there is a polymorphism $w$ of some arity $n\\ge2$ with\n$$w(y,x,\\dots,x)\\approx w(x,y,x,\\dots,x)\\approx\\dots\\approx w(x,\\dots,x,y).$$\nOtherwise it is <a href=\"./complexity-theory.html#np-complete\">NP-complete</a>.</div>\n<p>So there is nothing between the two cases here. Tomás Feder and Moshe Vardi had conjectured this in the 1990s.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complexity-theory.html#np-complete\">NP-completeness and Cook–Levin</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./universal-algebra.html#open\">Universal algebra</a> · Open questions in universal algebra</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-clones",
+          "html": "<div class=\"quiz\" data-concept=\"ua-clones\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>This is the state of some questions on 31 December 2026.</p>\n<ul>\n<li><strong>Finitely many laws.</strong> Do all laws of a finite algebra follow from finitely many of them? For finite groups yes (Sheila Oates and Martin Powell, 1964), for finite rings and finite lattices, too. In general no: Roger Lyndon found a counterexample with seven elements in 1954, and Vadim Murskiĭ one with three in 1965. Ralph McKenzie proved in 1996 that no algorithm can decide it for all finite algebras.</li>\n<li><strong>Park’s conjecture.</strong> Robert Park conjectured in the 1970s that the answer is yes if the type is finite and the subdirectly irreducible algebras of the variety have a bounded finite size. Ross Willard and others proved large cases. In December 2026 Mingchang Liu announced a counterexample with four elements, found with the help of AI models. The author says that a human has checked only parts of the paper. We know of no independent check.</li>\n<li><strong>Finite lattices as congruence lattices.</strong> Is each finite lattice the lattice $\\operatorname{Con}A$ of a finite algebra $A$? Péter Pál Pálfy and Pavel Pudlák showed in 1980 that this question is equivalent to one about subgroups of finite groups. In October 2026 OpenAI published manuscripts that say no. The central step uses the classification of the finite simple groups. As far as we know, nobody has published an independent check of it.</li>\n<li><strong>Finite magmas.</strong> In Tao’s project one question stayed open for finite magmas, up to exchanging left and right: does the law $x\\approx y\\circ(x\\circ((y\\circ x)\\circ y))$ imply $x\\approx((x\\circ x)\\circ x)\\circ x$? In December 2026 a computer search with AI found finite magmas for which the answer is no. The first had $377$ elements. One with $197$ elements was checked in Lean two days later.</li>\n</ul>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ua-open",
+          "html": "<div class=\"quiz\" data-concept=\"ua-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

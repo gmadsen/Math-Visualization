@@ -5,35 +5,66 @@
       "title": "The score function",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The (Stein) score of a density $p$ is defined as:",
-          "choices": [
-            "$p(x)$ normalized to integrate to one",
-            "$\\nabla_x\\log p(x)$",
-            "$\\nabla_\\theta\\log p_\\theta(x)$, the gradient in the parameters",
-            "$-\\log p(x)$, the surprisal"
-          ],
-          "answer": 1,
-          "explain": "The score in the diffusion sense is the gradient of the log-density in the data variable $x$: $s(x)=\\nabla_x\\log p(x)$. (The statistical Fisher score is instead $\\nabla_\\theta\\log p_\\theta$, a gradient in the parameters — same word, different variable.) It is a vector field pointing toward higher density."
+          "type": "numeric",
+          "q": "A bell curve has the mean $3$ and the variance $4$. What is its score at $x=7$?",
+          "answer": -1,
+          "tol": 0.000001,
+          "explain": "$-\\frac{x-m}v=-\\frac44=-1$. It points back to the mean."
         },
         {
           "type": "mcq",
-          "q": "Write an unnormalized density as $p(x)=\\tilde p(x)/Z$ with $Z=\\int\\tilde p$. Why is the score immune to the normalizing constant $Z$?",
+          "q": "We multiply a density by 5. What happens to its score?",
           "choices": [
-            "because $Z=1$ for every probability density",
-            "because $\\nabla_x\\log p=\\nabla_x[\\log\\tilde p-\\log Z]=\\nabla_x\\log\\tilde p$, and $\\log Z$ is a constant in $x$",
-            "because $Z$ cancels only when $p$ is Gaussian",
-            "because the score is computed before normalizing"
+            "It becomes 5 times as small.",
+            "It becomes 5 times as large.",
+            "Nothing",
+            "It grows by $\\ln5$."
           ],
-          "answer": 1,
-          "explain": "Since $\\log p=\\log\\tilde p-\\log Z$ and $Z$ does not depend on $x$, its gradient vanishes: $\\nabla_x\\log p=\\nabla_x\\log\\tilde p$. This is the central convenience of the score — it captures the shape of the density without ever needing the (usually intractable) partition function $Z$."
+          "answer": 2,
+          "explain": "The factor becomes a constant in the logarithm, and constants have the derivative $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Where is the score zero?",
+          "choices": [
+            "At peaks, but also at the lowest points of valleys",
+            "Only at the highest peak",
+            "Only where the density is zero",
+            "Nowhere"
+          ],
+          "answer": 0,
+          "explain": "It is $0$ wherever the derivative of the density is $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A density on the line is proportional to $e^{-x^4}$. What is its score at $x=1$?",
+          "answer": -4,
+          "tol": 0.000001,
+          "explain": "The derivative of $-x^4$ is $-4x^3$. One does not need the integral.",
+          "hint": "Take the logarithm. What happens to the unknown factor?"
         },
         {
           "type": "numeric",
-          "q": "For $p=N(\\mu,\\sigma^2)$ the score is $s(x)=-(x-\\mu)/\\sigma^2$. With $\\mu=2$, $\\sigma^2=4$, evaluate $s(6)$.",
-          "answer": -1,
-          "tol": 0.001,
-          "explain": "$s(x)=\\nabla_x\\big[-\\tfrac{(x-\\mu)^2}{2\\sigma^2}-\\log(\\sigma\\sqrt{2\\pi})\\big]=-(x-\\mu)/\\sigma^2$. At $x=6$: $-(6-2)/4=-1$. The score is negative to the right of the mean, pushing samples back toward $\\mu$, and its magnitude grows linearly with distance."
+          "q": "At some point the density $p$ has the score $3$ and the density $q$ has the score $-1$. What is the score of the density that is proportional to $p\\cdot q$ at this point?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "Logarithms turn the product into a sum, so the scores add up.",
+          "hint": "What is $\\ln(pq)$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two positive densities have the same score everywhere. What follows?",
+          "choices": [
+            "Nothing",
+            "They have the same peaks, but they can have different heights.",
+            "One of them is twice the other one.",
+            "They are equal."
+          ],
+          "answer": 3,
+          "explain": "Then one is a multiple of the other, and both have the integral $1$.",
+          "hint": "By what can two functions differ that have the same derivative?"
         }
       ]
     },
@@ -42,39 +73,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The overdamped Langevin SDE $dx_t=\\tfrac12\\,s(x_t)\\,dt+dW_t$ samples from $p$. What information about the target does running it require?",
+          "q": "Why do we need random pushes?",
           "choices": [
-            "the full normalized density $p$ including $Z$",
-            "only the score $s(x)=\\nabla\\log p(x)$",
-            "the cumulative distribution function of $p$",
-            "an exact formula for the modes of $p$"
+            "Without them the walkers run away.",
+            "Without them all walkers end at peaks.",
+            "They make the walkers faster.",
+            "They correct errors of rounding."
           ],
           "answer": 1,
-          "explain": "The drift is $\\tfrac12\\nabla\\log p$ and the diffusion is standard Brownian motion, so the only thing you feed the integrator is the score. You never need the normalizing constant $Z$ — which is exactly why score-based sampling is attractive for unnormalized models."
+          "explain": "The score alone only leads uphill. The pushes spread the walkers over the whole hill."
         },
         {
           "type": "mcq",
-          "q": "Why does $p$ stay invariant under the Langevin SDE $dx=\\tfrac12\\nabla\\log p\\,dt+dW$?",
+          "q": "Which density stays the same under $dX=-X\\,dt+\\sqrt2\\,dW$?",
           "choices": [
-            "because the drift is divergence-free",
-            "because the stationary Fokker–Planck equation $\\nabla\\!\\cdot\\!(\\tfrac12 p\\nabla\\log p)=\\tfrac12\\nabla^2 p$ is solved by $p$, so the probability current vanishes",
-            "because Brownian motion alone preserves every density",
-            "because the SDE is time-reversible for any drift"
+            "$e^{-|x|}/2$",
+            "The standard bell curve",
+            "The uniform density",
+            "None"
           ],
           "answer": 1,
-          "explain": "The stationary Fokker–Planck (forward Kolmogorov) equation for drift $b=\\tfrac12\\nabla\\log p$ and unit diffusion is $0=-\\nabla\\!\\cdot\\!(b\\,\\rho)+\\tfrac12\\nabla^2\\rho$. Substituting $\\rho=p$ and $b\\,p=\\tfrac12 p\\nabla\\log p=\\tfrac12\\nabla p$ gives $-\\tfrac12\\nabla^2 p+\\tfrac12\\nabla^2 p=0$. The drift exactly balances diffusion, so $p$ is stationary."
+          "explain": "The score of the standard bell curve is $-x$."
         },
         {
           "type": "mcq",
-          "q": "You run Langevin dynamics with the score of a two-component Gaussian mixture, starting all particles in one wide blob. After enough steps the empirical histogram:",
+          "q": "The density has two peaks with a deep valley between them. What is the problem of this method?",
           "choices": [
-            "collapses to a single point at the global mode",
-            "approaches the two-bump mixture density, with mass split between the modes",
-            "spreads out to a uniform distribution",
-            "stays exactly where it started because the score is zero"
+            "The density does not stay the same.",
+            "The walkers fall into the valley and stay there.",
+            "The score does not exist in the valley.",
+            "A walker needs very long to go from one peak to the other."
           ],
-          "answer": 1,
-          "explain": "Langevin dynamics has $p$ as its stationary law, so the histogram converges to the target mixture — both bumps, in the right proportion. The noise term lets particles escape one basin and cross to the other; without it the deterministic flow would only climb to the nearest mode."
+          "answer": 3,
+          "explain": "The density does stay the same. But from a bad start it takes very long until both peaks have the right shares."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Which variance has the bell curve that stays the same under $dX=-4X\\,dt+\\sqrt2\\,dW$?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "The score must be $-4x=-\\frac xv$, so $v=\\frac14$.",
+          "hint": "Compare with the score of a bell curve."
+        },
+        {
+          "type": "numeric",
+          "q": "$p$ is the standard bell curve. We use its score, but pushes that are twice as strong. Which variance has the density that stays the same?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "It is proportional to $p^{1/4}=e^{-x^2/8}$ up to a factor. So the variance is $4$.",
+          "hint": "The text says which power of $p$ stays the same."
+        },
+        {
+          "type": "mcq",
+          "q": "Which term of the Fokker–Planck equation comes from the random pushes?",
+          "choices": [
+            "$k\\,\\Delta\\rho$",
+            "$-\\nabla\\cdot(b\\,\\rho)$",
+            "$\\partial_t\\rho$",
+            "None of them"
+          ],
+          "answer": 0,
+          "explain": "It spreads the density like heat. The term with $b$ carries it along the arrows.",
+          "hint": "What remains if $b=0$?"
         }
       ]
     },
@@ -82,35 +144,61 @@
       "title": "The forward noising process",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In the variance-preserving (OU) forward process $dx=-\\tfrac12\\beta x\\,dt+\\sqrt{\\beta}\\,dW$, what happens to the data distribution as $t$ grows?",
-          "choices": [
-            "it sharpens toward a point mass at the origin",
-            "it relaxes toward the standard Gaussian $N(0,I)$",
-            "it diverges with unbounded variance",
-            "it stays exactly equal to the data distribution"
-          ],
-          "answer": 1,
-          "explain": "The linear drift $-\\tfrac12\\beta x$ pulls samples toward the origin while the $\\sqrt{\\beta}$ noise injects variance; the two balance at unit variance, so the marginal relaxes to $N(0,I)$. This is why the forward process gives a tractable, data-independent prior to start generation from."
-        },
-        {
-          "type": "mcq",
-          "q": "For the OU forward SDE, the conditional marginal $x_t\\mid x_0$ is which closed-form distribution? (Write $\\bar\\alpha_t=e^{-\\int_0^t\\beta(s)\\,ds}$.)",
-          "choices": [
-            "$N\\big(x_0,\\,t\\,I\\big)$",
-            "$N\\big(\\sqrt{\\bar\\alpha_t}\\,x_0,\\,(1-\\bar\\alpha_t)I\\big)$",
-            "$\\mathrm{Uniform}$ on a ball of radius $t$",
-            "$N\\big(x_0 e^{-t},\\,e^{-t}I\\big)$"
-          ],
-          "answer": 1,
-          "explain": "Because $f$ is linear and $g$ depends only on $t$, the transition kernel stays Gaussian. Solving the moment ODEs gives mean $\\sqrt{\\bar\\alpha_t}\\,x_0=x_0 e^{-\\frac12\\int\\beta}$ and covariance $(1-\\bar\\alpha_t)I$. The closed form lets you sample $x_t$ at any time in one shot — no need to simulate the SDE step by step during training."
+          "type": "numeric",
+          "q": "A data point is $X_0=4$. What is the mean of $X_t$ at the time with $e^{-t}=\\frac12$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The noise has the mean $0$, so the mean is $e^{-t}X_0=2$."
         },
         {
           "type": "numeric",
-          "q": "With constant $\\beta$ so that $\\int_0^t\\beta=\\log 4$ (i.e. $\\bar\\alpha_t=e^{-\\log 4}=1/4$), what is the variance of $x_t\\mid x_0$? (data is 1-D)",
+          "q": "What is the variance of the noise $\\sigma_tZ$ at this time, with $e^{-t}=\\frac12$?",
           "answer": 0.75,
-          "tol": 0.001,
-          "explain": "Variance is $1-\\bar\\alpha_t=1-1/4=3/4=0.75$. The mean factor is $\\sqrt{\\bar\\alpha_t}=1/2$, so $x_t\\mid x_0\\sim N(x_0/2,\\,0.75)$ — already heavily noised, halfway to the $N(0,1)$ prior at this $t$."
+          "tol": 0.000001,
+          "explain": "$1-e^{-2t}=1-\\frac14$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the noise erase first?",
+          "choices": [
+            "Small details",
+            "Large structures",
+            "The mean of the data",
+            "Everything at the same time"
+          ],
+          "answer": 0,
+          "explain": "Points that are close together melt early. On the way back the details appear last."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The data points are $-1$ and $1$, with equal probabilities. The two hills melt into one if the distance of the centres is at most $2\\sigma_t$. At which time $t$ does this happen?",
+          "answer": 0.3466,
+          "tol": 0.002,
+          "explain": "$2e^{-t}=2\\sigma_t$ gives $e^{-2t}=1-e^{-2t}$, so $e^{-2t}=\\frac12$ and $t=\\frac12\\ln2\\approx0.347$.",
+          "hint": "Square both sides and solve for $e^{-2t}$."
+        },
+        {
+          "type": "numeric",
+          "q": "The data are numbers with the mean of the squares $\\mathbb E[X_0^2]=9$. What is $\\mathbb E[X_t^2]$ at the time with $e^{-2t}=\\frac14$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac14\\cdot9+\\frac34=3$. The mixed term is $0$, because the noise has the mean $0$ and is independent of $X_0$.",
+          "hint": "Square $e^{-t}X_0+\\sigma_tZ$ and take the mean."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it important for the training that there is a formula for $X_t$?",
+          "choices": [
+            "The score is then known exactly.",
+            "One does not need any data.",
+            "One can make a noisy example for any time in one step.",
+            "The noise can be removed exactly."
+          ],
+          "answer": 2,
+          "explain": "Otherwise one would have to simulate the whole way for each example.",
+          "hint": "What does one need again and again during the training?"
         }
       ]
     },
@@ -118,40 +206,71 @@
       "title": "The reverse-time SDE",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Anderson's reverse-time SDE for a forward process $dx=f\\,dt+g\\,dW$ is:",
-          "choices": [
-            "$dx=f\\,dt+g\\,d\\bar W$ (just run the same SDE backward)",
-            "$dx=[f-g^2\\nabla\\log p_t(x)]\\,dt+g\\,d\\bar W$",
-            "$dx=[f+g^2\\nabla\\log p_t(x)]\\,dt+g\\,d\\bar W$",
-            "$dx=-f\\,dt-g\\,d\\bar W$"
-          ],
-          "answer": 1,
-          "explain": "Anderson (1982): the time-reversal of $dx=f\\,dt+g\\,dW$ is $dx=[f-g^2\\nabla\\log p_t(x)]\\,dt+g\\,d\\bar W_t$, integrated backward in time with $\\bar W$ a reverse-time Brownian motion. The drift gains a $-g^2\\nabla\\log p_t$ correction built from the time-dependent score; running it from noise reconstructs the data distribution."
+          "type": "numeric",
+          "q": "The data already have the standard bell curve as their density, so each $p_t$ has the score $-x$. What is the drift $x+2\\,\\nabla\\ln p_t(x)$ of the way back at $x=2$?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "$2+2\\cdot(-2)=-2$. The way back is the same process as the way to noise."
         },
         {
           "type": "mcq",
-          "q": "What is the single quantity the reverse-time SDE needs that the forward SDE does not?",
+          "q": "Why does the way back need the score twice?",
           "choices": [
-            "the normalizing constant $Z$ of the data density",
-            "the time-dependent score $\\nabla\\log p_t(x)$ of the perturbed marginals",
-            "a second independent Brownian motion",
-            "the exact data samples $x_0$"
+            "Because there are two peaks.",
+            "Because time runs twice as fast.",
+            "Once to undo the noise, and once because new noise is added.",
+            "To be on the safe side."
           ],
-          "answer": 1,
-          "explain": "The forward SDE uses only the fixed $f$ and $g$. The reverse SDE additionally needs $\\nabla\\log p_t(x)$ — the score of each noised marginal — entering through the $-g^2\\nabla\\log p_t$ drift. This is precisely the quantity a neural network is trained to approximate."
+          "answer": 2,
+          "explain": "Without new noise once would be enough. This is section 6."
         },
         {
           "type": "mcq",
-          "q": "In the score-correction drift of the reverse SDE, the score appears multiplied by which factor?",
+          "q": "With what does one begin on the way back?",
           "choices": [
-            "$g(t)$",
-            "$g(t)^2$",
-            "$\\tfrac12 g(t)^2$",
-            "$g(t)^3$"
+            "With random numbers from the standard bell curve",
+            "With a data point",
+            "With the mean of the data",
+            "With the score of the data"
+          ],
+          "answer": 0,
+          "explain": "After a long time $p_T$ is almost the standard bell curve, whatever the data are."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The data have a bell curve with the mean $0$ and the variance $4$. At some time $p_t$ has the variance $2$. What is the drift $x+2\\,\\nabla\\ln p_t(x)$ at $x=5$ at this time?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "The score is $-\\frac52$, so $5-5=0$. At this time only the noise moves the walker.",
+          "hint": "First compute the score of the bell curve at this time."
+        },
+        {
+          "type": "mcq",
+          "q": "The method of section 2 gets stuck in valleys, and the way back does not. Why?",
+          "choices": [
+            "The data have no valleys.",
+            "The way back uses stronger noise.",
+            "The way back needs no score.",
+            "When the valley appears, the walkers are already on the right sides."
+          ],
+          "answer": 3,
+          "explain": "At the beginning there is only one hill. It divides slowly, and the walkers divide with it.",
+          "hint": "What does $p_t$ look like for large $t$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Somebody uses the score of the data, $\\nabla\\ln p_0$, at all times in place of $\\nabla\\ln p_t$. What is wrong?",
+          "choices": [
+            "Nothing, the result is the same.",
+            "The theorem needs the score of the density that belongs to the present time.",
+            "The score of the data does not contain the shares of the peaks.",
+            "The score of the data is always zero."
           ],
           "answer": 1,
-          "explain": "The reverse-SDE drift is $f-g(t)^2\\nabla\\log p_t$, so the score is weighted by the full $g(t)^2$. (Contrast the probability-flow ODE, where the same score enters with the half-weight $\\tfrac12 g^2$ — that factor-of-two difference is exactly what makes one stochastic and the other deterministic while sharing marginals.)"
+          "explain": "Far away from the data the score of $p_0$ leads to the nearest peak, and the shares of the peaks become wrong.",
+          "hint": "Look at the index in the theorem of Anderson."
         }
       ]
     },
@@ -159,40 +278,61 @@
       "title": "Training: denoising score matching",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Denoising score matching (Vincent 2011) trains $s_\\theta$ by minimizing which objective?",
-          "choices": [
-            "$\\mathbb{E}\\,\\lVert s_\\theta(x)-\\nabla\\log p(x)\\rVert^2$, using the unknown true score directly",
-            "$\\mathbb{E}_{x,\\tilde x}\\,\\lVert s_\\theta(\\tilde x)-\\nabla_{\\tilde x}\\log q_\\sigma(\\tilde x\\mid x)\\rVert^2$, matching the tractable conditional score",
-            "$\\mathbb{E}\\,[-\\log p_\\theta(x)]$, the negative log-likelihood",
-            "$\\mathbb{E}\\,\\lVert x-\\tilde x\\rVert^2$, plain denoising MSE"
-          ],
-          "answer": 1,
-          "explain": "DSM replaces the intractable target $\\nabla\\log p_\\sigma(\\tilde x)$ with the per-sample conditional score $\\nabla_{\\tilde x}\\log q_\\sigma(\\tilde x\\mid x)$, which IS known. Vincent's theorem: the two objectives have the same minimizer, so fitting the easy conditional target recovers the true marginal score $\\nabla\\log p_\\sigma$."
+          "type": "numeric",
+          "q": "We see the noisy value $x=3$. The noise has the variance $\\sigma^2=1$, $a=1$, and the score at $x$ is $-0.8$. What is the best guess for the clean value?",
+          "answer": 2.2,
+          "tol": 0.000001,
+          "explain": "$x+\\sigma^2\\,\\nabla\\ln p(x)=3-0.8$."
         },
         {
           "type": "mcq",
-          "q": "For Gaussian noising $q_\\sigma(\\tilde x\\mid x)=N(x,\\sigma^2 I)$, the DSM target $\\nabla_{\\tilde x}\\log q_\\sigma(\\tilde x\\mid x)$ equals:",
+          "q": "What does the network learn in practice?",
           "choices": [
-            "$-(\\tilde x-x)/\\sigma^2$",
-            "$+(\\tilde x-x)/\\sigma^2$",
-            "$(\\tilde x-x)$",
-            "$-\\tilde x/\\sigma^2$"
+            "To copy the examples",
+            "To guess the noise that was added",
+            "To compute the total area of the density",
+            "To tell real pictures from false ones"
           ],
-          "answer": 0,
-          "explain": "$\\log q_\\sigma(\\tilde x\\mid x)=-\\lVert\\tilde x-x\\rVert^2/(2\\sigma^2)+\\text{const}$, whose $\\tilde x$-gradient is $-(\\tilde x-x)/\\sigma^2$. Since $\\tilde x=x+\\sigma\\varepsilon$ with $\\varepsilon\\sim N(0,I)$, this target is $-\\varepsilon/\\sigma$ — pointing back toward the clean data."
+          "answer": 1,
+          "explain": "The best guess for the noise is $-\\sigma$ times the score."
+        },
+        {
+          "type": "numeric",
+          "q": "The clean values are $0$ and $4$, with equal probabilities. What is the best guess for the clean value if we see $x=2$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "Both are equally likely, so the mean is $2$, although $2$ is not a clean value."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The clean values are $0$ and $4$, with equal probabilities, and the noise has the variance $2$. We see $x=3$. What is the best guess?",
+          "answer": 3.523,
+          "tol": 0.01,
+          "explain": "The chances are proportional to $e^{-9/4}$ and $e^{-1/4}$. So $4$ has the chance $\\frac1{1+e^{-2}}\\approx0.881$, and the mean is about $3.52$.",
+          "hint": "Compare $e^{-(x-c)^2/(2\\sigma^2)}$ for both clean values $c$."
         },
         {
           "type": "mcq",
-          "q": "Because the DSM target is $-(\\tilde x-x)/\\sigma^2=-\\varepsilon/\\sigma$, learning the score is equivalent to:",
+          "q": "What would happen if the network learned the score of the finitely many examples perfectly?",
           "choices": [
-            "predicting the clean image $x$ exactly with no uncertainty",
-            "predicting the noise $\\varepsilon$ that was added (the $\\varepsilon$-prediction parameterization)",
-            "predicting the normalizing constant $Z$",
-            "predicting the time $t$ at which the sample was noised"
+            "It would not come to an end.",
+            "It would give all possible pictures.",
+            "It would give only noise.",
+            "The way back would only give the examples again."
           ],
-          "answer": 1,
-          "explain": "Up to the known scale $-1/\\sigma$, the score target is the noise direction $\\varepsilon$. So a network can be reparameterized to output $\\varepsilon_\\theta(\\tilde x,t)$ and trained with a plain MSE to the sampled noise — the $\\varepsilon$-prediction objective used by DDPM, equivalent to score matching."
+          "answer": 3,
+          "explain": "The way back leads to the distribution whose score one uses. Here this is the list of the examples.",
+          "hint": "To which distribution does the way back lead?"
+        },
+        {
+          "type": "numeric",
+          "q": "A clean value is $1$, we added noise with $\\sigma=0.5$ and see $2$. Which value $-\\frac Z\\sigma$ should the network give for this example?",
+          "answer": -4,
+          "tol": 0.000001,
+          "explain": "The noise is $\\sigma Z=1$, so $Z=2$ and $-\\frac Z\\sigma=-4$.",
+          "hint": "Compute $Z$ first."
         }
       ]
     },
@@ -201,39 +341,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The probability-flow ODE associated with $dx=f\\,dt+g\\,dW$ is:",
+          "q": "What is random in the probability flow?",
           "choices": [
-            "$dx=[f-g^2\\nabla\\log p_t]\\,dt$",
-            "$dx=[f-\\tfrac12 g^2\\nabla\\log p_t]\\,dt$",
-            "$dx=f\\,dt$",
-            "$dx=[f-\\tfrac12 g^2\\nabla\\log p_t]\\,dt+g\\,dW$"
+            "Only the start",
+            "Each step",
+            "The score",
+            "The end, even if the start is known"
           ],
-          "answer": 1,
-          "explain": "The probability-flow ODE is $dx=[f-\\tfrac12 g^2\\nabla\\log p_t]\\,dt$ — deterministic (no $dW$), with the score entering at half the weight it has in the reverse SDE. It is obtained by rewriting the Fokker–Planck equation as a continuity equation $\\partial_t p_t+\\nabla\\!\\cdot(p_t v_t)=0$ with velocity $v_t=f-\\tfrac12 g^2\\nabla\\log p_t$."
+          "answer": 0,
+          "explain": "The start fixes the whole path."
         },
         {
           "type": "mcq",
-          "q": "What does the probability-flow ODE share with the stochastic reverse SDE?",
+          "q": "We go back with $k=0$ and with $k=1$. What is the same in both cases?",
           "choices": [
-            "the individual sample trajectories are identical",
-            "the time-marginal distributions $p_t$ are identical, even though the paths differ",
-            "neither requires the score",
-            "both add the same amount of injected noise"
+            "The end of each walker",
+            "The path of each walker",
+            "The distribution of the walkers at each time",
+            "The number of times the score is taken"
           ],
-          "answer": 1,
-          "explain": "By construction both transport the same densities $p_t$ — they solve the same Fokker–Planck/continuity equation — so they have identical marginals at every time. But the ODE is deterministic and the SDE is noisy, so a single sample follows a different path under each; only the distribution of endpoints matches."
+          "answer": 2,
+          "explain": "Only the shares agree. The single paths are different."
         },
         {
-          "type": "multi-select",
-          "q": "Which are genuine advantages of the deterministic probability-flow ODE over the stochastic sampler?",
+          "type": "numeric",
+          "q": "How often is the score taken for the strength $k=3$ of the noise?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$1+k=4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The data are uniformly distributed between $0$ and $10$, and $T$ is very large. The probability flow begins with noise at $0$, the middle of the bell curve. Where does it end?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The order never changes. Half of the starts lie to the left of $0$, so half of the ends must lie to the left. This gives the middle of the data.",
+          "hint": "Which share of the starts lies to the left?"
+        },
+        {
+          "type": "numeric",
+          "q": "The data have a bell curve with the mean $0$ and the variance $9$, and $T$ is very large. The flow begins with the noise $1.5$. Where does it end?",
+          "answer": 4.5,
+          "tol": 0.000001,
+          "explain": "The flow only stretches the bell curve by the factor $\\sqrt9=3$.",
+          "hint": "Look at the example with the variance 4."
+        },
+        {
+          "type": "mcq",
+          "q": "The data already have the standard bell curve as their density. What does the probability flow do?",
           "choices": [
-            "it gives a deterministic (DDIM-style) sampler with reproducible outputs from a fixed seed",
-            "as a continuous normalizing flow it yields exact log-likelihoods via the instantaneous change-of-variables formula",
-            "it eliminates the need to know the score $\\nabla\\log p_t$",
-            "it can use fast adaptive ODE solvers, often with far fewer function evaluations"
+            "It turns the points around at random.",
+            "It carries all points to the middle.",
+            "Nothing: each point stays where it is.",
+            "It carries all points away from the middle."
           ],
-          "answer": [0, 1, 3],
-          "explain": "The ODE is deterministic (reproducible, DDIM-style), is a continuous normalizing flow so the change-of-variables formula gives exact likelihoods, and admits black-box ODE solvers for few-step sampling. It does NOT remove the need for the score — the velocity field $f-\\tfrac12 g^2\\nabla\\log p_t$ still contains it, just at half weight."
+          "answer": 2,
+          "explain": "The score is $-x$, so the speed is $-x+x=0$.",
+          "hint": "Compute $-x-\\nabla\\ln p_t(x)$."
         }
       ]
     }

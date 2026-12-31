@@ -1,0 +1,338 @@
+{
+  "topic": "arithmetic-dynamics",
+  "quizzes": {
+    "ady-orbits": {
+      "title": "Orbits of rational numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Let $\\varphi(x)=x^2-1$. What is the orbit of $1$?",
+          "choices": [
+            "$1\\to1$, so $1$ is a fixed point and also periodic.",
+            "$1\\to0\\to1\\to0$, so $1$ is periodic, on a cycle of the length $2$.",
+            "$1\\to0\\to-1\\to0$, so $1$ is preperiodic, but not periodic."
+          ],
+          "answer": 2,
+          "explain": "$1-1=0$, $0-1=-1$, and $(-1)^2-1=0$. The orbit never comes back to $1$.",
+          "hint": "Compute three steps."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\varphi(x)=x^2-\\tfrac{29}{16}$. What is $\\varphi(\\tfrac54)$?",
+          "answer": -0.25,
+          "tol": 0.001,
+          "explain": "$\\tfrac{25}{16}-\\tfrac{29}{16}=-\\tfrac4{16}=-\\tfrac14$.",
+          "hint": "Write $\\tfrac{25}{16}-\\tfrac{29}{16}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the degree of $\\varphi(x)=\\tfrac{x^3+1}{x}$?",
+          "choices": [
+            "$1$",
+            "$3$",
+            "$2$"
+          ],
+          "answer": 1,
+          "explain": "It is the larger one of the degrees $3$ and $1$.",
+          "hint": "Compare the degrees of numerator and denominator."
+        }
+      ]
+    },
+    "ady-reduction": {
+      "title": "Cycles modulo a prime",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "On a clock with $7$ hours, let $\\varphi(x)=x^2+3$. How many different values has the orbit of $0$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$0\\to3\\to12=5\\to28=0$. So the values are $0,3,5$.",
+          "hint": "Compute $3^2+3$ modulo $7$ and go on."
+        },
+        {
+          "type": "mcq",
+          "q": "Which length can a cycle of whole numbers have for a polynomial with whole coefficients?",
+          "choices": [
+            "only $1$ or $2$",
+            "every length",
+            "only a prime number"
+          ],
+          "answer": 0,
+          "explain": "All jumps have the same length, and one of them goes back.",
+          "hint": "Read the proof in four steps."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\varphi$ has good reduction at $p$. What happens to a rational cycle modulo $p$?",
+          "choices": [
+            "It becomes a cycle whose length is a multiple of the old one.",
+            "It disappears, because its points have no reduction.",
+            "It becomes a cycle whose length divides the old one."
+          ],
+          "answer": 2,
+          "explain": "Points can become equal modulo $p$, so the cycle can only get shorter. In the theorem $m$ divides $n$.",
+          "hint": "Compare $m$ and $n$ in the theorem."
+        }
+      ]
+    },
+    "ady-northcott": {
+      "title": "Finitely many preperiodic points",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $e^{h(x)}$ for $x=\\tfrac{6}{8}$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "In lowest terms $x=\\tfrac34$, and $\\max(3,4)=4$.",
+          "hint": "Cancel first."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens to a large height if one uses a map of degree $3$ once?",
+          "choices": [
+            "It grows by $3$.",
+            "It becomes about three times as large.",
+            "It stays nearly the same."
+          ],
+          "answer": 1,
+          "explain": "$h(\\varphi(x))=3h(x)$ up to a bounded error.",
+          "hint": "Read the second fact."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the proof fail for complex numbers?",
+          "choices": [
+            "Below a bound there are not only finitely many of them.",
+            "Polynomials over the complex numbers have no degree.",
+            "Complex numbers have no orbits under such a map."
+          ],
+          "answer": 0,
+          "explain": "Over $\\mathbb C$ there are in fact infinitely many periodic points.",
+          "hint": "Which finiteness did the proof use?"
+        }
+      ]
+    },
+    "ady-canonical": {
+      "title": "Canonical height of a map",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A map has degree $2$, and $\\hat h(x)=0.7$. What is $\\hat h(\\varphi^3(x))$?",
+          "answer": 5.6,
+          "tol": 0.001,
+          "explain": "Each step doubles: $0.7\\cdot8=5.6$.",
+          "hint": "Use $\\hat h(\\varphi(x))=2\\hat h(x)$ three times."
+        },
+        {
+          "type": "mcq",
+          "q": "What does $\\hat h(x)=0$ say about a rational $x$?",
+          "choices": [
+            "$x=0$",
+            "$x$ is a whole number.",
+            "The orbit of $x$ is finite."
+          ],
+          "answer": 2,
+          "explain": "This is the third property.",
+          "hint": "Read the list of properties."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\varphi(x)=x^2$. What is $\\hat h(3)$, divided by $\\log3$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$h(3^{2^n})=2^n\\log3$. After the division by $2^n$ we get $\\log3$ for each $n$.",
+          "hint": "Compute $h(\\varphi^n(3))$."
+        }
+      ]
+    },
+    "ady-elliptic": {
+      "title": "Lattès maps",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which points of an elliptic curve give preperiodic points of the Lattès map?",
+          "choices": [
+            "all rational points",
+            "the points of finite order",
+            "the points with $y=1$"
+          ],
+          "answer": 1,
+          "explain": "Then the points $2^kP$ are finitely many.",
+          "hint": "Look at the table."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the degree of the map that sends $x(P)$ to $x(2P)$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "The numerator begins with $x^4$, and the denominator has the degree $3$.",
+          "hint": "Look at the formula."
+        },
+        {
+          "type": "mcq",
+          "q": "What is special about Mazur’s bound of $16$ points?",
+          "choices": [
+            "It grows with $a$ and $b$.",
+            "It holds only for curves with $a=0$.",
+            "It is the same for all elliptic curves over $\\mathbb Q$."
+          ],
+          "answer": 2,
+          "explain": "This is the model for the conjecture in section 6.",
+          "hint": "Read the last paragraph."
+        }
+      ]
+    },
+    "ady-uniform": {
+      "title": "Uniform boundedness of preperiodic points",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What must the bound in the conjecture <em>not</em> depend on?",
+          "choices": [
+            "the degree of the map",
+            "the degree of the field",
+            "the coefficients of the map"
+          ],
+          "answer": 2,
+          "explain": "Northcott’s theorem already gives a bound that depends on them.",
+          "hint": "Read the conjecture again."
+        },
+        {
+          "type": "numeric",
+          "q": "Which is the greatest length for which rational cycles of $x^2+c$ with rational $c$ are known?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "Length $3$ occurs, for example for $c=-\\tfrac{29}{16}$. Lengths $4$ and $5$ are impossible.",
+          "hint": "Look at the list."
+        },
+        {
+          "type": "mcq",
+          "q": "How does one show that there is no cycle of length $4$?",
+          "choices": [
+            "One tries all $c$ with a computer.",
+            "One finds all rational points of a curve.",
+            "One uses remainders modulo $2$ only."
+          ],
+          "answer": 1,
+          "explain": "Each such cycle would be a rational point of this curve.",
+          "hint": "Read the paragraph after the list."
+        }
+      ]
+    },
+    "ady-primes": {
+      "title": "Whole numbers and primes in orbits",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Let $\\varphi(x)=\\tfrac{x^2+1}x$. How many different whole numbers can one orbit contain?",
+          "choices": [
+            "only finitely many",
+            "none",
+            "infinitely many"
+          ],
+          "answer": 0,
+          "explain": "$\\varphi^2$ is not a polynomial, so the theorem of Silverman holds. The orbit of $1$ contains $1$ and $2$.",
+          "hint": "Is $\\varphi^2$ a polynomial?"
+        },
+        {
+          "type": "numeric",
+          "q": "The orbit of $0$ under $x^2+1$ is $0,1,2,5,26,\\dots$ Which prime is new in $26$?",
+          "answer": 13,
+          "tol": 1e-06,
+          "explain": "$26=2\\cdot13$, and $2$ came earlier.",
+          "hint": "Factor $26$."
+        },
+        {
+          "type": "mcq",
+          "q": "What did Jones prove about the primes that divide some number in an orbit of $x^2+1$?",
+          "choices": [
+            "There are only finitely many.",
+            "They have density $0$ among all primes.",
+            "They are all primes."
+          ],
+          "answer": 1,
+          "explain": "There are infinitely many, but they are rare.",
+          "hint": "Read the last paragraph."
+        }
+      ]
+    },
+    "ady-p-adic": {
+      "title": "Orbits in p-adic distance",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $\\varphi(x)=\\tfrac{x^2-x}2$. What is $\\varphi(5)$?",
+          "answer": 10,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{25-5}2=10$.",
+          "hint": "Put $x=5$."
+        },
+        {
+          "type": "mcq",
+          "q": "The starts $x$ and $x+8$ are used in the figure. At how many first places do the rows agree?",
+          "choices": [
+            "at exactly the first $3$",
+            "at the first $8$",
+            "at none"
+          ],
+          "answer": 0,
+          "explain": "$8=2^3$. The first $k$ places agree exactly if $2^k$ divides the difference.",
+          "hint": "Which power of $2$ is $8$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which map can move close points apart in the $p$-adic distance?",
+          "choices": [
+            "$x^2+1$ on whole numbers",
+            "$x^3-x$ on whole numbers",
+            "$\\tfrac{x^p-x}p$ on whole numbers"
+          ],
+          "answer": 2,
+          "explain": "Only here $p$ stands in a denominator.",
+          "hint": "For which map is there a $p$ in the denominator?"
+        }
+      ]
+    },
+    "ady-lines": {
+      "title": "The dynamical Mordell–Lang conjecture",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Let $f(x,y)=(-x,y+1)$ and $P=(1,0)$. For which $n$ does $f^n(P)$ lie on the line $x=-1$?",
+          "choices": [
+            "for even $n$",
+            "for odd $n$",
+            "for no $n$"
+          ],
+          "answer": 1,
+          "explain": "The first coordinate is $(-1)^n$.",
+          "hint": "What is the first coordinate after $n$ steps?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which set of times is impossible if the conjecture holds?",
+          "choices": [
+            "the squares $0,1,4,9,\\dots$",
+            "the numbers $3$ and $17$",
+            "all $n$ with remainder $2$ modulo $5$"
+          ],
+          "answer": 0,
+          "explain": "The squares are infinitely many, and they contain no infinite arithmetic progression.",
+          "hint": "Which set is not made of finitely many progressions and single numbers?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the state of the uniform bound of Morton and Silverman at the end of 2026?",
+          "choices": [
+            "Computers accept a proof, but no expert review is known.",
+            "A counterexample is known, and a computer has checked it.",
+            "Nobody has claimed a proof, and all cases are open."
+          ],
+          "answer": 0,
+          "explain": "The proof is written in Lean. No paper explains it yet.",
+          "hint": "Read the first point of the news."
+        }
+      ]
+    }
+  }
+}

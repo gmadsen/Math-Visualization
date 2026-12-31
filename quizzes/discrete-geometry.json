@@ -1,0 +1,334 @@
+{
+  "topic": "discrete-geometry",
+  "quizzes": {
+    "dg-lines": {
+      "title": "The Sylvester–Gallai theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Nine points lie on one line, and a tenth point lies beside it. How many lines contain exactly two of the ten points?",
+          "answer": 9,
+          "tol": 1e-06,
+          "explain": "These are the lines through the tenth point and one of the others.",
+          "hint": "Which lines are there besides the long one?"
+        },
+        {
+          "type": "mcq",
+          "q": "Does the theorem hold for infinitely many points?",
+          "choices": [
+            "Yes, with the same proof.",
+            "Yes, but only if no three points lie on a line.",
+            "No, the points with integer coordinates are a counterexample."
+          ],
+          "answer": 2,
+          "explain": "Each line through two integer points $p$ and $q$ also contains $2q-p$. In the proof a smallest distance need not exist.",
+          "hint": "Which step of the proof needs that the set is finite?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which property of the real plane does Kelly’s proof use?",
+          "choices": [
+            "Two lines meet in at most one point.",
+            "Through two points there is a line.",
+            "Distances, and the order of points on a line."
+          ],
+          "answer": 2,
+          "explain": "The other two hold in the complex plane as well, and there the theorem is false.",
+          "hint": "What is different in the complex plane?"
+        }
+      ]
+    },
+    "dg-convex": {
+      "title": "The happy ending problem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The outer polygon of five points, no three on a line, has four corners. How many convex quadrilaterals do the points form?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "The four corners are one. The inner point lies in two of the four triangles that the corners form. So two more choices of four points have no point inside a triangle.",
+          "hint": "Move the points in the figure until the outer polygon has four corners."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the conjectured value of $f(7)$?",
+          "choices": [
+            "$31$",
+            "$33$",
+            "$65$"
+          ],
+          "answer": 1,
+          "explain": "$2^{7-2}+1=33$.",
+          "hint": "Use $2^{k-2}+1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is true about empty convex heptagons?",
+          "choices": [
+            "There are arbitrarily large sets without one.",
+            "Each set of $30$ points contains one.",
+            "It is unknown whether large sets must contain one."
+          ],
+          "answer": 0,
+          "explain": "Horton found such sets in 1983.",
+          "hint": "Which polygon was settled in 1983?"
+        }
+      ]
+    },
+    "dg-helly": {
+      "title": "Helly’s and Radon’s theorems",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Many balls in $\\mathbb R^3$ are given. How many of them must we test together, so that Helly’s theorem gives a common point of all?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$d+1=4$ for $d=3$.",
+          "hint": "Use $d+1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Four discs in the plane meet in pairs. Do they have a common point?",
+          "choices": [
+            "Always. This is Helly’s theorem in the plane.",
+            "Not always. Pairs are enough only on a line.",
+            "Never. Three discs have no common point."
+          ],
+          "answer": 1,
+          "explain": "In the plane one has to test triples. Three equal discs that touch each other in a triangle have no common point.",
+          "hint": "Which size of groups does the theorem need for $d=2$?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many points in the plane are enough to divide them into four parts whose hulls have a common point?",
+          "answer": 10,
+          "tol": 1e-06,
+          "explain": "$(d+1)(r-1)+1=3\\cdot3+1$.",
+          "hint": "Use Tverberg’s theorem with $d=2$ and $r=4$."
+        }
+      ]
+    },
+    "dg-incidences": {
+      "title": "The Szemerédi–Trotter theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Three lines form a triangle, and the three points are its corners. How many incidences are there?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "Each of the three lines contains two of the points.",
+          "hint": "Count the points on each line."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the theorem say about $n$ points and $n$ lines?",
+          "choices": [
+            "at most $Cn^{4/3}$ incidences",
+            "at most $Cn$ incidences",
+            "at most $Cn^2$ incidences and not fewer in general"
+          ],
+          "answer": 0,
+          "explain": "$n^{2/3}\\cdot n^{2/3}=n^{4/3}$, and this is larger than $n$.",
+          "hint": "Put $m=n$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does Székely’s proof count crossings?",
+          "choices": [
+            "Each incidence is a crossing, and a point lies on few lines.",
+            "The crossings are the points of the set, and there are only $n$ of them.",
+            "Lines cross in few points, but a graph with many edges must have many crossings."
+          ],
+          "answer": 2,
+          "explain": "The two facts together bound the number of edges, and so the number of incidences.",
+          "hint": "Which two bounds does the proof compare?"
+        }
+      ]
+    },
+    "dg-unit": {
+      "title": "The unit distance problem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the largest number of pairs with the distance $1$ among four points in the plane?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "Two regular triangles with a common side. All six pairs would need four points with equal distances, and they exist only in space.",
+          "hint": "Can all six pairs have the same distance?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why did Erdős choose a grid and a special distance?",
+          "choices": [
+            "Some whole numbers are a sum of two squares in many ways, so the distance occurs in many directions.",
+            "In a square grid all distances are whole numbers, and there are only a few whole numbers up to $n$.",
+            "Only grids have distances that occur more than once, and all other sets have none."
+          ],
+          "answer": 0,
+          "explain": "For example, $25$ gives twelve directions.",
+          "hint": "Think of $25=0^2+5^2=3^2+4^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "From where does the upper bound $Cn^{4/3}$ come?",
+          "choices": [
+            "from the areas of the unit circles around the points",
+            "from incidences between the points and unit circles around them",
+            "from the number of triangles with the side $1$"
+          ],
+          "answer": 1,
+          "explain": "Two unit circles meet in at most two points. So the counting of crossings works as for lines.",
+          "hint": "Which curves replace the lines of section 4?"
+        }
+      ]
+    },
+    "dg-distances": {
+      "title": "Distinct distances and polynomials",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many different distances occur between the points of a $3\\times3$ grid?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$1$, $\\sqrt2$, $2$, $\\sqrt5$ and $\\sqrt8$.",
+          "hint": "List the steps $(a,b)$ with $0\\le a\\le b\\le2$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is known about $g(n)$ for large $n$?",
+          "choices": [
+            "It lies between multiples of $\\tfrac n{\\log n}$ and $\\tfrac n{\\sqrt{\\log n}}$.",
+            "It is exactly $\\lfloor\\tfrac n2\\rfloor$, as for a regular polygon.",
+            "It is smaller than $\\sqrt n$, as for points on a line."
+          ],
+          "answer": 0,
+          "explain": "The lower bound is the theorem of Guth and Katz, and the upper bound is the square grid.",
+          "hint": "Compare the theorem with the grid."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the polynomial do in the proof of Guth and Katz?",
+          "choices": [
+            "Its values are the distances.",
+            "Its zeros cut the space into cells with few points each.",
+            "It counts the motions of the plane."
+          ],
+          "answer": 1,
+          "explain": "This divides a large problem into many small ones.",
+          "hint": "What do its zeros do with the space?"
+        }
+      ]
+    },
+    "dg-colouring": {
+      "title": "The chromatic number of the plane",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why may the hexagons not have a diameter larger than $1$?",
+          "choices": [
+            "Hexagons of this size do not tile the plane.",
+            "Two points of one cell could have the distance $1$.",
+            "Then more than seven colours touch at a corner."
+          ],
+          "answer": 1,
+          "explain": "All points of a cell have the same colour.",
+          "hint": "This was the first goal of the figure."
+        },
+        {
+          "type": "numeric",
+          "q": "How many colours does the line $\\mathbb R$ need, if points at the distance $1$ must differ?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "Colour $[0,1)$ with the first colour, $[1,2)$ with the second one, and so on in turn.",
+          "hint": "Try half-open intervals of the length $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What did de Grey find in 2018?",
+          "choices": [
+            "a colouring with six colours",
+            "a finite set of points that needs five colours",
+            "a proof that seven colours are necessary"
+          ],
+          "answer": 1,
+          "explain": "So $\\chi(\\mathbb R^2)\\ge5$. The set had $1581$ points.",
+          "hint": "Did he change the upper or the lower bound?"
+        }
+      ]
+    },
+    "dg-tilings": {
+      "title": "Aperiodic tilings",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why does a set of tiles without periodic tilings matter for algorithms?",
+          "choices": [
+            "A search for a period may then run forever, although a tiling exists.",
+            "A computer cannot draw it, because its angles are not rational.",
+            "It needs infinitely many shapes, and no list of them exists."
+          ],
+          "answer": 0,
+          "explain": "Wang’s method stops only if there is a period, or if no tiling exists.",
+          "hint": "When does Wang’s method stop?"
+        },
+        {
+          "type": "mcq",
+          "q": "Unit squares can be shifted against each other in rows, so that the tiling has no period. Is the square an aperiodic tile?",
+          "choices": [
+            "No, because it also has periodic tilings.",
+            "Yes, because some tilings have no period.",
+            "Yes, but only together with its mirror image."
+          ],
+          "answer": 0,
+          "explain": "An aperiodic tile has no periodic tiling at all.",
+          "hint": "What must be true for all tilings?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many sides does the hat have?",
+          "answer": 13,
+          "tol": 1e-06,
+          "explain": "It is made of eight small kites, and its outline has $13$ sides.",
+          "hint": "The number is in the text."
+        }
+      ]
+    },
+    "dg-open": {
+      "title": "Point problems solved in 2026",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What was wrong in Erdős’s conjecture on unit distances?",
+          "choices": [
+            "For every set the number of pairs is at most a multiple of $n$.",
+            "There are sets with more than $n^{4/3}\\log n$ pairs for each large $n$.",
+            "There are sets with at least $n^{1+\\varepsilon}$ pairs for a fixed $\\varepsilon\\gt0$."
+          ],
+          "answer": 2,
+          "explain": "More than a multiple of $n^{4/3}$ is impossible by the theorem of 1984.",
+          "hint": "Which exponent did he expect?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is new in the sets that refute it?",
+          "choices": [
+            "They are chosen at random in a large disc.",
+            "They lie on a circle with a rational radius.",
+            "They come from number fields of larger and larger degree."
+          ],
+          "answer": 2,
+          "explain": "Erdős’s grid belongs to the field $\\mathbb Q(i)$ of degree $2$.",
+          "hint": "What replaces $\\mathbb Q(i)$?"
+        },
+        {
+          "type": "numeric",
+          "q": "Suppose that the manuscript on six colours is right. How many values are still possible for $\\chi(\\mathbb R^2)$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$6$ and $7$, because seven colours are enough.",
+          "hint": "Which upper bound do we have?"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "topic": "locally-compact-groups",
+  "title": "Locally compact groups",
+  "hero": "<section class=\"hero\">\n  <h1>Locally compact groups: how to integrate over a group</h1>\n  <p class=\"sub\">Every locally compact group has a measure that does not change when the group moves. With it one can take mean values, do Fourier analysis, measure spaces of lattices, and ask which infinite groups have a fair mean.</p>\n</section>",
+  "sections": [
+    {
+      "id": "groups",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"groups\">\n<h2>1. Groups with a topology</h2>\n<p>The <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>, the circle, the invertible matrices and the $p$-adic numbers are groups, and one can also speak of limits in them. On all of these groups one can integrate, and the integral fits the group. This page explains why, and what follows from it.</p>\n<p>A <strong>topological group</strong> is a group $G$ with a <a href=\"./point-set-topology.html#open\">topology</a> such that the product $G\\times G\\to G$ and the inverse $G\\to G$ are continuous. We always assume that two different points have disjoint neighbourhoods. $G$ is <strong>locally compact</strong> if the identity has a <a href=\"./point-set-topology.html#compact\">compact</a> neighbourhood. Then every point has one, because we can move the first one there.</p>\n<p>Examples of locally compact groups:</p>\n<ul>\n<li>$\\mathbb R^n$ with addition, and the circle group $\\mathbb T$ of the complex numbers with $|z|=1$.</li>\n<li>All <a href=\"./lie-groups.html#intro\">Lie groups</a>, such as $GL_n(\\mathbb R)$.</li>\n<li>Every group with the discrete topology, in which all sets are open.</li>\n<li>The <a href=\"./p-adic-numbers.html#abs\">$p$-adic numbers</a> $\\mathbb Q_p$, with the compact open subgroup $\\mathbb Z_p$, and matrix groups over them.</li>\n</ul>\n<p>Two groups that are not locally compact: the rational numbers $\\mathbb Q$ with the topology of the line, and a <a href=\"./functional-analysis.html#hilbert\">Hilbert space</a> of infinite dimension with addition. In a ball of a Hilbert space there are infinitely many points $\\tfrac12e_1,\\tfrac12e_2,\\dots$ with the same distance from each other, so the ball is not compact.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./locally-compact-groups.html#haar\">Locally compact groups</a> · Haar measure</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-groups",
+          "html": "<div class=\"quiz\" data-concept=\"ha-groups\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "haar",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"haar\">\n<h2>2. A size that does not depend on the place</h2>\n<p>The length of an interval does not change if we shift it. Alfréd Haar asked in 1933 whether each locally compact group has such a <a href=\"./measure-theory.html#sigma\">measure</a>.</p>\n<div class=\"note\"><strong>Theorem</strong> (Haar 1933, von Neumann, Weil 1940). On each locally compact group $G$ there is a measure $\\mu\\ne0$ with\n$$\\mu(gA)=\\mu(A)$$\nfor all $g\\in G$ and all Borel sets $A$. It is finite on compact sets, positive on non-empty open sets, and regular. It is unique up to a positive factor. It is called the <strong>left Haar measure</strong>.</div>\n<p>(<strong>Regular</strong> means that one can approximate the measure of sets by open sets from outside, and the measure of open sets by compact sets from inside.)</p>\n<p>How can one find it? Take a small neighbourhood $V$ of the identity. Count how many translates $gV$ one needs to cover a compact set $K$, and divide by the number that one needs for a fixed set $K_0$. If $V$ becomes smaller, such quotients lead to a size for $K$, by a compactness argument.</p>\n<p>In many cases one can write the measure down. On the group of positive numbers with <em>multiplication</em> it is $\\tfrac{dx}x$. The figure shows an interval (yellow) and its translate (green) by a factor $t$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "haar-charts",
+          "params": {
+            "widgetId": "w-scale",
+            "mode": "scale",
+            "title": "What stays the same under multiplication?",
+            "hint": "drag the ends of the yellow interval and choose the factor; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>More examples: on a discrete group one counts the elements. On $\\mathbb Q_p$ with $\\mu(\\mathbb Z_p)=1$ the ball $p^n\\mathbb Z_p$ has the measure $p^{-n}$, because $\\mathbb Z_p$ consists of $p^n$ translates of it. On $GL_n(\\mathbb R)$ it is $\\dfrac{dx}{|\\det x|^n}$, where $dx$ is the usual measure on the $n^2$ entries.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./locally-compact-groups.html#duality\">Locally compact groups</a> · Duality of locally compact abelian groups</div>\n    <div><a href=\"./locally-compact-groups.html#modular\">Locally compact groups</a> · Modular function of a group</div>\n    <div><a href=\"./locally-compact-groups.html#convolution\">Locally compact groups</a> · The group algebra</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-haar",
+          "html": "<div class=\"quiz\" data-concept=\"ha-haar\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "modular",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"modular\">\n<h2>3. Left and right</h2>\n<p>If we use $\\mu(Ag)=\\mu(A)$ instead, we get a <strong>right Haar measure</strong>. Is it the same one? For abelian groups of course. A simple example in which the two differ consists of the maps $x\\mapsto ax+b$ with $a\\gt0$. First $x\\mapsto ax+b$, then $x\\mapsto sx+r$ gives</p>\n$$x\\mapsto sax+sb+r.$$\n<p>The figure shows this group as the half-plane of all $(b,a)$. The yellow box $B$ contains the maps with $-1\\le b\\le1$ and $1\\le a\\le2$. You choose $g(x)=sx+r$. The green region is $gB$ (first an element of $B$, then $g$), and the pink one is $Bg$ (first $g$, then an element of $B$).</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "haar-charts",
+          "params": {
+            "widgetId": "w-affine",
+            "mode": "affine",
+            "title": "A group where left and right differ",
+            "hint": "choose $g(x)=sx+r$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The left Haar measure is $\\tfrac{da\\,db}{a^2}$, and the right one is $\\tfrac{da\\,db}a$.</p>\n<div class=\"note\">For a left Haar measure $\\mu$ the measure $A\\mapsto\\mu(Ag)$ is left invariant, too. So by uniqueness there is a number $\\Delta(g)\\gt0$ with $\\mu(Ag)=\\Delta(g)\\mu(A)$. The function $\\Delta:G\\to(0,\\infty)$ is a continuous homomorphism, the <strong>modular function</strong>.</div>\n<p>In the figure $\\Delta(g)=\\tfrac1s$. A group with $\\Delta=1$ is called <strong>unimodular</strong>. Then left and right Haar measures are the same. Abelian, discrete and compact groups are unimodular. For a compact group $\\Delta(G)$ is a compact subgroup of $(0,\\infty)$, and the only one is $\\{1\\}$. The groups $GL_n(\\mathbb R)$ and $SL_n(\\mathbb R)$ are unimodular as well, but the upper triangular matrices are not for $n\\ge2$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-modular",
+          "html": "<div class=\"quiz\" data-concept=\"ha-modular\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./locally-compact-groups.html#compact\">Locally compact groups</a> · Haar measure on compact groups</div>\n    <div><a href=\"./locally-compact-groups.html#quotients\">Locally compact groups</a> · Invariant measures on quotients</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "compact",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"compact\">\n<h2>4. Compact groups</h2>\n<p>On a compact group the Haar measure of the whole group is finite, and one takes $\\mu(G)=1$. So one can choose an element <em>at random</em>, and take mean values. The converse is true as well.</p>\n<div class=\"note\"><strong>Theorem.</strong> If $\\mu(G)$ is finite, then $G$ is compact.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-finite",
+            "title": "Finite measure means compact",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 128",
+            "steps": [
+              {
+                "title": "What is given",
+                "body": "Let $\\mu(G)$ be finite. Take a compact neighbourhood $V$ of the identity. It contains a non-empty open set, so $\\mu(V)\\gt0$.",
+                "svgInner": "<rect x=\"14\" y=\"8\" width=\"172\" height=\"112\" rx=\"14\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"198\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">G</text><circle cx=\"52\" cy=\"38\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"52\" y=\"43\" font-size=\"13\" text-anchor=\"middle\">V</text><text x=\"198\" y=\"66\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">V has a positive</text><text x=\"198\" y=\"85\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">measure</text>"
+              },
+              {
+                "title": "Place copies",
+                "body": "Choose elements $g_1,g_2,\\dots$ such that the sets $g_iV$ are disjoint. All of them have the measure $\\mu(V)$. So there are at most $\\mu(G)/\\mu(V)$ of them. Take as many as possible: $g_1,\\dots,g_n$.",
+                "svgInner": "<rect x=\"14\" y=\"8\" width=\"172\" height=\"112\" rx=\"14\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"198\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">G</text><circle cx=\"52\" cy=\"38\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"52\" y=\"43\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>V</text><circle cx=\"112\" cy=\"34\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"112\" y=\"39\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>V</text><circle cx=\"80\" cy=\"84\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"80\" y=\"89\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">3</tspan><tspan dy=\"-3\">&#8203;</tspan>V</text><circle cx=\"146\" cy=\"82\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"146\" y=\"87\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">4</tspan><tspan dy=\"-3\">&#8203;</tspan>V</text><text x=\"198\" y=\"66\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">disjoint copies,</text><text x=\"198\" y=\"85\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">as many as possible</text>",
+                "ask": {
+                  "prompt": "Why can there be only finitely many disjoint sets $g_iV$?",
+                  "options": [
+                    "$G$ has only finitely many elements.",
+                    "The sets $g_iV$ get smaller and smaller.",
+                    "They all have the same positive measure, and $\\mu(G)$ is finite."
+                  ],
+                  "answer": 2,
+                  "why": "Here we use that the measure does not change under translation."
+                }
+              },
+              {
+                "title": "Any other element",
+                "body": "Let $g\\in G$. The set $gV$ must meet some $g_iV$, because $n$ was as large as possible. So $gv=g_iv'$ with $v,v'\\in V$. This means $g=g_iv'v^{-1}$.",
+                "svgInner": "<rect x=\"14\" y=\"8\" width=\"172\" height=\"112\" rx=\"14\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"198\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">G</text><circle cx=\"52\" cy=\"38\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"52\" y=\"43\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>V</text><circle cx=\"112\" cy=\"34\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"112\" y=\"39\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>V</text><circle cx=\"80\" cy=\"84\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"80\" y=\"89\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">3</tspan><tspan dy=\"-3\">&#8203;</tspan>V</text><circle cx=\"146\" cy=\"82\" r=\"24\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"146\" y=\"87\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">4</tspan><tspan dy=\"-3\">&#8203;</tspan>V</text><circle cx=\"150\" cy=\"46\" r=\"24\" fill=\"color-mix(in srgb, var(--pink) 22%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"150\" y=\"51\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">gV</text><text x=\"198\" y=\"66\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">one more copy</text><text x=\"198\" y=\"85\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">meets an old one</text>",
+                "ask": {
+                  "prompt": "What do we know about $gV$ for one more element $g$?",
+                  "options": [
+                    "It meets one of the sets $g_iV$.",
+                    "It is disjoint from all of them.",
+                    "It is one of them."
+                  ],
+                  "answer": 0,
+                  "why": "If it were disjoint from all of them, we could add it to the list."
+                }
+              },
+              {
+                "title": "A finite cover",
+                "body": "So $G$ is the union of the sets $g_iVV^{-1}$ for $i=1,\\dots,n$. The set $VV^{-1}$ is the image of the compact set $V\\times V$ under $(v',v)\\mapsto v'v^{-1}$. So it is compact, and $G$ is compact, too.",
+                "svgInner": "<rect x=\"14\" y=\"8\" width=\"172\" height=\"112\" rx=\"14\" fill=\"color-mix(in srgb, var(--green) 14%, var(--panel))\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"198\" y=\"24\" font-size=\"16\" text-anchor=\"middle\">G</text><circle cx=\"52\" cy=\"38\" r=\"26\" fill=\"color-mix(in srgb, var(--green) 10%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"112\" cy=\"34\" r=\"26\" fill=\"color-mix(in srgb, var(--green) 10%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"84\" r=\"26\" fill=\"color-mix(in srgb, var(--green) 10%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"82\" r=\"26\" fill=\"color-mix(in srgb, var(--green) 10%, transparent)\" stroke=\"var(--green)\" stroke-width=\"2\"/><circle cx=\"52\" cy=\"38\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"52\" y=\"43\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><circle cx=\"112\" cy=\"34\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"112\" y=\"39\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><circle cx=\"80\" cy=\"84\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"80\" y=\"89\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">3</tspan><tspan dy=\"-3\">&#8203;</tspan></text><circle cx=\"146\" cy=\"82\" r=\"13\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"146\" y=\"87\" font-size=\"13\" text-anchor=\"middle\">g<tspan dy=\"3\" font-size=\"10\">4</tspan><tspan dy=\"-3\">&#8203;</tspan></text><text x=\"198\" y=\"66\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">larger copies</text><text x=\"198\" y=\"85\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">cover all of G</text>",
+                "ask": {
+                  "prompt": "Why is $VV^{-1}$ compact?",
+                  "options": [
+                    "because it is closed in $G$",
+                    "because it is a continuous image of $V\\times V$",
+                    "because it is a subgroup"
+                  ],
+                  "answer": 1,
+                  "why": "Continuous images of compact sets are compact."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-finite"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Mean values solve many problems at once. If $G$ acts on a vector space of finite dimension by linear maps, take any scalar product and replace it by its mean value over $G$. The new one is invariant under $G$. This is why representations of compact groups split into irreducible ones, as for <a href=\"./representation-theory.html#maschke\">finite groups</a>.</p>\n<div class=\"note\"><strong>Theorem</strong> (Fritz Peter and Hermann Weyl, 1927). For a compact group $G$, the space $L^2(G)$ is the direct sum (as a Hilbert space) of spaces of the dimension $d_\\pi^2$, one for each irreducible unitary representation $\\pi$ of the dimension $d_\\pi$. All these dimensions are finite.</div>\n<p>For the circle group this is the <a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier series</a>.</p>\n<p><strong>Example.</strong> Choose a rotation of the space at random. Its angle $\\theta\\in[0,\\pi]$ is not uniform. It has the density $\\tfrac{1-\\cos\\theta}\\pi$, so small angles are rare.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./representation-theory.html#maschke\">Maschke's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./locally-compact-groups.html#structure\">Locally compact groups</a> · Structure of locally compact groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-compact",
+          "html": "<div class=\"quiz\" data-concept=\"ha-compact\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "quotients",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"quotients\">\n<h2>5. Quotients and lattices</h2>\n<p>Let $H$ be a closed subgroup of $G$. The space $G/H$ of the cosets $gH$ is locally compact, and $G$ acts on it. For example, the sphere is $SO_3/SO_2$. Is there an invariant measure on $G/H$?</p>\n<div class=\"note\"><strong>Theorem</strong> (Weil). There is a $G$-invariant regular measure $\\ne0$ on $G/H$ exactly if $\\Delta_G(h)=\\Delta_H(h)$ for all $h\\in H$. It is unique up to a factor, and with the right factor\n$$\\int_Gf\\,d\\mu_G=\\int_{G/H}\\Bigl(\\int_Hf(gh)\\,d\\mu_H(h)\\Bigr)d\\mu_{G/H}(gH).$$</div>\n<p>So one integrates first along the cosets, and then over the space of cosets. This is like the theorem of <a href=\"./measure-theory.html#fubini\">Fubini</a>. The condition can fail. The group of the maps $x\\mapsto ax+b$ acts on the line, and no regular measure on the line except $0$ is invariant under all of them.</p>\n<p>A <strong>lattice</strong> is a discrete subgroup $\\Gamma$ such that $G/\\Gamma$ has a finite invariant measure. The first example is $\\mathbb Z^n\\subset\\mathbb R^n$. Another one is $SL_n(\\mathbb Z)\\subset SL_n(\\mathbb R)$, by a theorem of Hermann Minkowski. For $n\\ge2$ the quotient is not compact, but its measure is finite. For $n=2$ one sees it in the <a href=\"./upper-half-plane-hyperbolic.html\">upper half-plane</a>: the area of the fundamental domain is $\\tfrac\\pi3$.</p>\n<p>If $G$ has a lattice, then $G$ is unimodular. So the group in the last figure has none.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#fubini\">Fubini & Tonelli</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-quotients",
+          "html": "<div class=\"quiz\" data-concept=\"ha-quotients\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "duality",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"duality\">\n<h2>6. Characters and duality</h2>\n<p>Now let $G$ be abelian. A <strong>character</strong> is a continuous homomorphism $\\chi:G\\to\\mathbb T$. The characters form a group $\\widehat G$, the <strong>dual group</strong>, and with a suitable topology it is locally compact, too. (One uses <a href=\"./real-analysis.html#uniform-convergence\" data-auto-inline-link=\"1\" data-concept-id=\"uniform-convergence\" data-blurb=\"Uniform vs pointwise convergence of function sequences, Weierstrass M-test, and why uniform limits preserve continuity and integrability.\">uniform convergence</a> on compact sets.)</p>\n<table class=\"plain\"><thead><tr><th>$G$</th><th>$\\widehat G$</th><th>Characters</th></tr></thead><tbody>\n<tr><td>$\\mathbb R$</td><td>$\\mathbb R$</td><td>$x\\mapsto e^{2\\pi ixy}$</td></tr>\n<tr><td>$\\mathbb Z$</td><td>$\\mathbb T$</td><td>$n\\mapsto z^n$</td></tr>\n<tr><td>$\\mathbb T$</td><td>$\\mathbb Z$</td><td>$z\\mapsto z^n$</td></tr>\n<tr><td>$\\mathbb Z/n$</td><td>$\\mathbb Z/n$</td><td>$a\\mapsto e^{2\\pi iak/n}$</td></tr>\n<tr><td>$\\mathbb Q_p$</td><td>$\\mathbb Q_p$</td><td>see <a href=\"./adeles-and-ideles.html#tate\">Tate’s thesis</a></td></tr>\n</tbody></table>\n<div class=\"note\"><strong>Theorem</strong> (Lev Pontryagin 1934, Egbert van Kampen 1935). The natural map from $G$ to the dual group of $\\widehat G$ is an isomorphism of topological groups. $G$ is compact exactly if $\\widehat G$ is discrete.</div>\n<p>The Haar measure gives the <strong>Fourier transform</strong> $\\hat f(\\chi)=\\int_Gf(x)\\overline{\\chi(x)}\\,dx$. With the right factor for the measure on $\\widehat G$, it keeps the length in $L^2$. So Fourier series, the <a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier integral</a> and the discrete Fourier transform are one theory.</p>\n<p>The figure shows $G=\\mathbb Z/12$. The function $f$ is $1$ on a set of places with a fixed step, starting at $0$, and $0$ elsewhere. On the right there is $|\\hat f|$, divided by the number of elements.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "haar-charts",
+          "params": {
+            "widgetId": "w-dual",
+            "mode": "dual",
+            "title": "Can both be small?",
+            "hint": "choose the step and the number of elements; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a subgroup $H$ the transform lives on the characters that are $1$ on $H$. They form the dual group of $G/H$. This is the algebra behind the <a href=\"./harmonic-analysis-fourier.html#poisson\">summation formula of Poisson</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#pontryagin\">Pontryagin duality (teaser)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-duality",
+          "html": "<div class=\"quiz\" data-concept=\"ha-duality\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "convolution",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"convolution\">\n<h2>7. Functions as an algebra</h2>\n<p>Two integrable functions on $G$ have a product that uses the group, the <strong>convolution</strong>:</p>\n$$(f*g)(x)=\\int_Gf(y)\\,g(y^{-1}x)\\,dy.$$\n<p>If $f$ and $g$ are the densities of two independent random elements, then $f*g$ is the density of their product. With it, $L^1(G)$ is a <a href=\"./operator-algebras.html#cstar\">Banach algebra</a>: $\\|f*g\\|_1\\le\\|f\\|_1\\|g\\|_1$. It is commutative exactly if $G$ is abelian. It has a unit exactly if $G$ is discrete. In all cases there are functions $u\\ge0$ with the integral $1$ that live near the identity, and $u*f$ is near to $f$.</p>\n<p>A <strong>unitary representation</strong> of $G$ is a homomorphism $\\pi$ from $G$ to the unitary operators of a Hilbert space such that $g\\mapsto\\pi(g)v$ is continuous for each vector $v$. It becomes a representation of the algebra by $\\pi(f)=\\int_Gf(g)\\pi(g)\\,dg$. The most important one is the <strong>regular representation</strong> on $L^2(G)$, $(\\lambda(g)f)(x)=f(g^{-1}x)$. It exists because of the Haar measure.</p>\n<div class=\"note\"><strong>Theorem</strong> (Israel Gelfand and Dmitri Raikov, 1943). For each $g\\ne1$ in a locally compact group there is an irreducible unitary representation $\\pi$ with $\\pi(g)\\ne1$.</div>\n<p>So there are always enough irreducible representations to see all elements. But for many groups that are neither compact nor abelian, some of them have infinite dimension. $SL_2(\\mathbb R)$ has no unitary representation of finite dimension except the trivial ones.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./locally-compact-groups.html#amenable\">Locally compact groups</a> · Amenable groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-convolution",
+          "html": "<div class=\"quiz\" data-concept=\"ha-convolution\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "amenable",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"amenable\">\n<h2>8. Amenable groups</h2>\n<p>Can one take the mean value of every bounded function on an infinite group? We want a mean value that does not change under translation. A discrete group with such a mean is called <strong>amenable</strong>. John von Neumann introduced this in 1929.</p>\n<p>Erling Følner found in 1955 a condition that one can see. Choose a finite set of generators and draw the group as a graph. The group is amenable exactly if there are finite sets $A$ with an arbitrarily small number of steps out of $A$ per element. The figure shows squares in $\\mathbb Z^2$ (group $1$) and balls in the free group $F_2$ (group $2$).</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "haar-charts",
+          "params": {
+            "widgetId": "w-border",
+            "mode": "border",
+            "title": "How large is the border?",
+            "hint": "choose the group and the size; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>All abelian, solvable and finite groups are amenable. A discrete group that contains the free group $F_2$ is not. The group of rotations of the space contains such a free group, so it is not amenable if we give it the discrete topology. This is the reason for the paradox of <a href=\"./naive-set-theory.html#choice\">Banach and Tarski</a>: one can cut a ball into finitely many pieces and put them together to two balls of the same size.</p>\n<p>Is every group that is not amenable of this kind? No. Alexander Olshanskii found in 1980 groups that are not amenable and contain no $F_2$.</p>\n<p>For locally compact groups one uses the Haar measure instead of counting, and compact groups are amenable. The opposite of amenable is <strong>property (T)</strong> of David Kazhdan (1967): if a unitary representation has vectors that are almost invariant, then it has an invariant vector $\\ne0$. A group that is amenable and has property (T) is compact. $SL_n(\\mathbb R)$ and its lattice $SL_n(\\mathbb Z)$ have property (T) for $n\\ge3$. From this Kazhdan concluded that such lattices are finitely generated.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#free-groups-presentations\">Free groups & presentations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./locally-compact-groups.html#structure\">Locally compact groups</a> · Structure of locally compact groups</div>\n    <div><a href=\"./statistical-decision-theory.html#symmetry\">Statistical decision theory</a> · Equivariant rules</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-amenable",
+          "html": "<div class=\"quiz\" data-concept=\"ha-amenable\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"structure\">\n<h2>9. Structure, and the year 2026</h2>\n<p>How far is a locally compact group from a Lie group? David Hilbert asked in 1900, as his fifth problem, whether one needs to assume that the group operations are differentiable. One does not.</p>\n<div class=\"note\"><strong>Theorem</strong> (Andrew Gleason, Deane Montgomery and Leo Zippin, 1952). A topological group that looks locally like $\\mathbb R^n$ is a Lie group.</div>\n<p>Hidehiko Yamabe extended this in 1953. Every locally compact group $G$ has an open subgroup $G'$ with this property: in each neighbourhood of the identity there is a compact normal subgroup $K$ of $G'$ such that $G'/K$ is a Lie group. On the other side are the groups in which only points are connected, such as $\\mathbb Q_p$. There David van Dantzig showed in the 1930s that each neighbourhood of the identity contains a compact open subgroup.</p>\n<p>This is the state of some questions on 31 December 2026.</p>\n<ul>\n<li><strong>The Hilbert–Smith conjecture.</strong> If a locally compact group acts faithfully and continuously on a connected manifold, must it be a Lie group? The question comes down to the group $\\mathbb Z_p$. John Pardon proved it in dimension $3$ in 2013. In October 2026 OpenAI published a manuscript with a proof for all dimensions. Another proof, also written by AI, was checked by a computer in the language Lean. We know of no review by an expert in public.</li>\n<li><strong>Thompson’s group $F$.</strong> It consists of the increasing piecewise linear maps of $[0,1]$ onto itself whose slopes are powers of $2$ and whose corners lie at fractions with a power of $2$ in the denominator. It contains no $F_2$. Is it amenable? This was open since the 1960s and 1970s, with many wrong proofs in both directions. In October 2026 OpenAI published a proof that it is not amenable, checked in Lean. Sang-hyun Kim and Yash Lodha published a simpler version in the same month, and Kate Juschenko a note in December.</li>\n<li><strong>Dixmier’s question.</strong> Jacques Dixmier asked in 1950: if all bounded representations of a group on Hilbert spaces are similar to unitary ones, is the group amenable? (<strong>Bounded</strong> means that $\\|\\pi(g)\\|$ stays below a fixed number.) The other direction is a classical theorem. In October 2026 OpenAI published a proof that the answer is yes for discrete groups, with a version in Lean. At the end of December Vadim Alekseev published a more geometric account of it. Neither text is refereed yet.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-groups.html#intro\">Lie groups and matrix examples</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ha-structure",
+          "html": "<div class=\"quiz\" data-concept=\"ha-structure\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

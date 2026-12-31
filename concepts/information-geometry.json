@@ -7,43 +7,59 @@
       "id": "ig-statistical-manifold",
       "title": "Statistical manifolds",
       "anchor": "statistical-manifold",
-      "prereqs": ["riemannian-metrics"],
-      "blurb": "A parametric family of probability distributions $\\{p_\\theta\\}$ is a smooth manifold whose coordinates are the parameters $\\theta$ and whose tangent vectors are the score functions $\\partial_i\\log p_\\theta$. The Gaussian family $\\{N(\\mu,\\sigma^2)\\}$ is the running example: the upper half-plane $\\sigma>0$."
+      "prereqs": [
+        "riemannian-metrics"
+      ],
+      "blurb": "A family of distributions is a space with coordinates, and each point is a whole distribution. An observation pulls at the point: the score is the direction in which it becomes more likely. If the observations come from the distribution itself, the pulls cancel on average."
     },
     {
       "id": "ig-fisher-metric",
       "title": "The Fisher information metric",
       "anchor": "fisher-metric",
-      "prereqs": ["ig-statistical-manifold", "it-fisher-and-cramer-rao"],
-      "blurb": "The Fisher information $g_{ij}(\\theta)=\\mathbb{E}_\\theta[\\partial_i\\ell\\,\\partial_j\\ell]=-\\mathbb{E}_\\theta[\\partial_i\\partial_j\\ell]$ is a Riemannian metric on the statistical manifold, reparameterization-covariant. For the Gaussian it is $\\operatorname{diag}(1/\\sigma^2,\\,2/\\sigma^2)$ — the hyperbolic metric."
+      "prereqs": [
+        "ig-statistical-manifold",
+        "it-fisher-and-cramer-rao"
+      ],
+      "blurb": "The Fisher information measures how strongly the observations pull. It gives each small step a length that does not depend on the coordinates and tells how easily two distributions can be told apart. Coins lie on an arc of a circle, and bell curves on a hyperbolic plane."
     },
     {
       "id": "ig-kl-fisher",
       "title": "KL divergence & its local metric",
       "anchor": "kl-fisher",
-      "prereqs": ["ig-fisher-metric", "it-kl-divergence"],
-      "blurb": "KL divergence is nonnegative and asymmetric, so it is not a distance — but its second-order Taylor expansion is $\\tfrac12\\,\\delta^\\top G(\\theta)\\,\\delta$. The Fisher metric is precisely the local quadratic form of KL."
+      "prereqs": [
+        "ig-fisher-metric",
+        "it-kl-divergence"
+      ],
+      "blurb": "The divergence says how much worse one predicts with the wrong distribution. It is not a distance, because the two distributions have different roles. But for small steps it is half of the squared Fisher length, in both directions."
     },
     {
       "id": "ig-natural-gradient",
       "title": "The natural gradient",
       "anchor": "natural-gradient",
-      "prereqs": ["ig-fisher-metric"],
-      "blurb": "The natural gradient $\\tilde\\nabla L=G(\\theta)^{-1}\\nabla L$ is the steepest-descent direction measured in the Fisher metric. Unlike the ordinary gradient it is invariant to reparameterization, so it follows the same path no matter how the model is coordinatized."
+      "prereqs": [
+        "ig-fisher-metric"
+      ],
+      "blurb": "The steepest way down depends on the coordinates. The natural gradient uses the Fisher length, so its walk goes through the same distributions in all coordinates. It is the ordinary gradient multiplied by the inverse Fisher matrix."
     },
     {
       "id": "ig-exponential-families",
       "title": "Exponential families & dual coordinates",
       "anchor": "exponential-families",
-      "prereqs": ["ig-statistical-manifold", "co-convex-sets-functions"],
-      "blurb": "An exponential family $p_\\theta(x)=\\exp(\\theta\\cdot T(x)-\\psi(\\theta))$ has a convex log-partition $\\psi$ with $\\nabla^2\\psi=G$. The Legendre transform gives the dual expectation coordinates $\\eta=\\nabla\\psi(\\theta)=\\mathbb{E}_\\theta[T]$, making the manifold dually flat."
+      "prereqs": [
+        "ig-statistical-manifold",
+        "co-convex-sets-functions"
+      ],
+      "blurb": "In an exponential family one convex function gives the means as its slope, the Fisher information as its second derivative, and the divergence as the gap above a tangent. Each distribution has two addresses: the natural parameters and the means."
     },
     {
       "id": "ig-dual-geometry",
       "title": "Dual connections & the Pythagorean theorem",
       "anchor": "dual-geometry",
-      "prereqs": ["ig-exponential-families", "ig-kl-fisher"],
-      "blurb": "The e-connection and m-connection are dual with respect to the Fisher metric. KL is the canonical Bregman divergence of this dually-flat structure, and obeys the information-geometric Pythagorean theorem $\\mathrm{KL}(p\\,\\|\\,r)=\\mathrm{KL}(p\\,\\|\\,q)+\\mathrm{KL}(q\\,\\|\\,r)$ when an e-geodesic meets an m-geodesic orthogonally."
+      "prereqs": [
+        "ig-exponential-families",
+        "ig-kl-fisher"
+      ],
+      "blurb": "Mixtures and products of powers give two kinds of straight lines between distributions. If two such lines meet at a right angle, the divergences add up like squares in the theorem of Pythagoras. So the nearest point of an exponential family is the one with the same means."
     }
   ]
 }

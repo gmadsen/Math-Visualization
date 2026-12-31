@@ -1,0 +1,354 @@
+{
+  "topic": "topological-vector-spaces",
+  "quizzes": {
+    "tvs-spaces": {
+      "title": "Topologies on vector spaces",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Give $\\mathbb R$ the topology in which each set is open. Why is it not a topological vector space?",
+          "choices": [
+            "The addition is not continuous.",
+            "The multiplication by numbers is not continuous.",
+            "Single points are not closed."
+          ],
+          "answer": 1,
+          "explain": "$\\tfrac1n\\to0$ as numbers, but $\\tfrac1n\\cdot1$ does not tend to $0$ in this topology.",
+          "hint": "Look at $\\tfrac1n\\cdot x$ for $n\\to\\infty$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a compact neighbourhood of $0$ imply?",
+          "choices": [
+            "The dimension is finite.",
+            "The space is itself compact.",
+            "The topology comes from no norm."
+          ],
+          "answer": 0,
+          "explain": "This is the second part of the theorem of this section.",
+          "hint": "Think of closed balls in a Hilbert space."
+        },
+        {
+          "type": "mcq",
+          "q": "Which set is bounded in the space of all functions $\\mathbb R\\to\\mathbb R$ with convergence at each point?",
+          "choices": [
+            "all constant functions",
+            "all functions $n\\sin x$, $n=1,2,\\dots$",
+            "all functions with $|f(x)|\\le1+x^2$"
+          ],
+          "answer": 2,
+          "explain": "At each point the values stay below a bound that may depend on the point.",
+          "hint": "Test one point at a time."
+        }
+      ]
+    },
+    "tvs-gauge": {
+      "title": "Seminorms and locally convex spaces",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $C=[-1,4]\\subset\\mathbb R$. What is $p_C(-3)$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$-3\\in tC=[-t,4t]$ holds exactly for $t\\ge3$.",
+          "hint": "For which $t$ does $[-t,4t]$ contain $-3$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which one is a seminorm on the continuous functions on $[0,1]$ but not a norm?",
+          "choices": [
+            "$\\max|f|$",
+            "$\\int_0^1|f|$",
+            "$|f(0)|$"
+          ],
+          "answer": 2,
+          "explain": "It is $0$ for $f(x)=x$, though $f\\ne0$.",
+          "hint": "Which one can be $0$ for $f\\ne0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "When does a norm give the topology, by Kolmogorov?",
+          "choices": [
+            "if $0$ has a bounded convex neighbourhood",
+            "if the space is complete and locally convex",
+            "if there are infinitely many seminorms"
+          ],
+          "answer": 0,
+          "explain": "The gauge of such a set, made balanced, is the norm.",
+          "hint": "Which properties does a unit ball have?"
+        }
+      ]
+    },
+    "tvs-frechet": {
+      "title": "Fréchet spaces",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $f(x)=\\sin 5x$ on $[0,\\pi]$. What is $p_2(f)$?",
+          "answer": 25,
+          "tol": 1e-06,
+          "explain": "$f''(x)=-25\\sin5x$.",
+          "hint": "Differentiate twice."
+        },
+        {
+          "type": "mcq",
+          "q": "Which sequence tends to $0$ in $C^\\infty[0,\\pi]$?",
+          "choices": [
+            "$\\tfrac1n\\sin nx$",
+            "$e^{-n}\\sin nx$",
+            "$\\tfrac1{n^5}\\sin nx$"
+          ],
+          "answer": 1,
+          "explain": "$n^me^{-n}\\to0$ for each $m$. The others fail for $m=1$ and $m=5$.",
+          "hint": "Each derivative brings a factor $n$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does no norm give the topology of $C^\\infty[0,\\pi]$?",
+          "choices": [
+            "Its bounded closed sets are compact, but its dimension is infinite.",
+            "It is not complete in any metric.",
+            "It contains functions with arbitrarily large values."
+          ],
+          "answer": 0,
+          "explain": "A closed unit ball would be a compact neighbourhood of $0$.",
+          "hint": "What would a closed unit ball be?"
+        }
+      ]
+    },
+    "tvs-nonconvex": {
+      "title": "Spaces without convex neighbourhoods",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $p=\\tfrac12$. What is the size $\\|\\cdot\\|_p$ of the average of $4$ unit vectors?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$n^{1/p-1}=4^{2-1}=4$. Directly: $(4\\cdot\\tfrac12)^2=4$.",
+          "hint": "Each of the four entries is $\\tfrac14$."
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof use $p\\lt1$?",
+          "choices": [
+            "when the function is cut into pieces",
+            "when the average is formed",
+            "when the stretched pieces become small"
+          ],
+          "answer": 2,
+          "explain": "$n^{p-1}\\to0$ holds only for $p\\lt1$.",
+          "hint": "Which power of $n$ appears?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which space has a continuous linear functional other than $0$?",
+          "choices": [
+            "$L^{1/2}[0,1]$",
+            "$\\ell^{1/2}$",
+            "$L^{1/3}[0,1]$"
+          ],
+          "answer": 1,
+          "explain": "The first coordinate is one. For $L^p[0,1]$ with $p\\lt1$ Day’s theorem excludes it.",
+          "hint": "In which space do single places count?"
+        }
+      ]
+    },
+    "tvs-separate": {
+      "title": "Separation of convex sets",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which assumption on $X$ makes the dual large?",
+          "choices": [
+            "$X$ is complete",
+            "$X$ is locally convex",
+            "$X$ has a metric"
+          ],
+          "answer": 1,
+          "explain": "$L^{1/2}[0,1]$ has a complete metric and no functionals.",
+          "hint": "Compare with section 4."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $M$ be a subspace of a locally convex space, and let only $\\ell=0$ vanish on all of $M$. What follows?",
+          "choices": [
+            "$M$ is dense.",
+            "$M$ is closed.",
+            "$M$ has finite dimension."
+          ],
+          "answer": 0,
+          "explain": "If some $x$ were outside of the closure, a functional would separate it from there.",
+          "hint": "Suppose that some $x$ is not in the closure."
+        },
+        {
+          "type": "numeric",
+          "q": "In the plane let $K=\\{x\\le0\\}$, let $\\ell(x,y)=2x$ and take the point $(3,1)$. How large is the middle between $\\sup_K\\ell$ and $\\ell(3,1)$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$\\sup_K\\ell=0$ and $\\ell(3,1)=6$. So $s=3$ separates.",
+          "hint": "Compute both values first."
+        }
+      ]
+    },
+    "tvs-polar": {
+      "title": "Polars and the bipolar theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What happens to the polar if $A$ becomes larger?",
+          "choices": [
+            "It becomes larger or stays the same.",
+            "It does not change at all.",
+            "It becomes smaller or stays the same."
+          ],
+          "answer": 2,
+          "explain": "A functional has to satisfy more conditions.",
+          "hint": "How many conditions must a functional satisfy?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $A$ be the disc with the centre $0$ and the radius $4$ in the plane. What is the radius of its polar?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "$|sx+ty|\\le1$ on $A$ means $4\\sqrt{s^2+t^2}\\le1$.",
+          "hint": "How large is $sx+ty$ at most on $A$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the bipolar of the two points $(1,0)$ and $(0,1)$?",
+          "choices": [
+            "the square with the corners $(\\pm1,0)$ and $(0,\\pm1)$",
+            "the segment between these two points only",
+            "the disc with the centre $0$ and the radius $1$"
+          ],
+          "answer": 0,
+          "explain": "One adds $-x$ to each point $x$ and forms the convex hull.",
+          "hint": "The result is closed, convex and balanced."
+        }
+      ]
+    },
+    "tvs-barrels": {
+      "title": "Barrelled spaces",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which theorem is behind all three statements of the list?",
+          "choices": [
+            "the theorem of Arzelà and Ascoli",
+            "the theorem of Hahn and Banach",
+            "the theorem of Baire"
+          ],
+          "answer": 2,
+          "explain": "A complete metric space is not a countable union of closed sets without inner points.",
+          "hint": "It needs a complete metric."
+        },
+        {
+          "type": "mcq",
+          "q": "Is each barrel in a Fréchet space a neighbourhood of $0$?",
+          "choices": [
+            "Yes, each Fréchet space is barrelled.",
+            "No, only in Banach spaces.",
+            "Only if the space is separable."
+          ],
+          "answer": 0,
+          "explain": "The multiples of the barrel cover the space, and Baire’s theorem applies.",
+          "hint": "Which sets cover the space?"
+        },
+        {
+          "type": "mcq",
+          "q": "A continuous linear map between Fréchet spaces is bijective. What follows from the open mapping theorem?",
+          "choices": [
+            "The spaces have finite dimension.",
+            "Its inverse is continuous.",
+            "Both spaces are Banach spaces."
+          ],
+          "answer": 1,
+          "explain": "The preimages under the inverse are the images of open sets, and these are open.",
+          "hint": "What does “open” say about the inverse?"
+        }
+      ]
+    },
+    "tvs-distributions": {
+      "title": "Test functions and the kernel theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Let $\\varphi\\ne0$ be a test function. Does $\\varphi_n(x)=2^{-n}\\varphi(x-n)$ tend to $0$ in $\\mathcal D$?",
+          "choices": [
+            "Yes, all derivatives tend to $0$ uniformly.",
+            "No, its supports leave each compact set.",
+            "Yes, because $\\mathcal D$ is complete."
+          ],
+          "answer": 1,
+          "explain": "Convergence in $\\mathcal D$ needs one compact set for all $\\varphi_n$.",
+          "hint": "Read both conditions for convergence."
+        },
+        {
+          "type": "mcq",
+          "q": "Which kernel belongs to the derivative $A\\varphi=\\varphi'$?",
+          "choices": [
+            "$\\delta(x-y)$",
+            "$\\delta(x+y)$",
+            "$\\delta'(x-y)$"
+          ],
+          "answer": 2,
+          "explain": "The first one is the kernel of the identity, and the second one reflects the function.",
+          "hint": "Start with the kernel of the identity."
+        },
+        {
+          "type": "mcq",
+          "q": "Which space is nuclear?",
+          "choices": [
+            "$C^\\infty[0,\\pi]$",
+            "$L^2(\\mathbb R)$",
+            "$\\ell^1$"
+          ],
+          "answer": 0,
+          "explain": "A Banach space is nuclear only in finite dimension.",
+          "hint": "Which of them is not a Banach space?"
+        }
+      ]
+    },
+    "tvs-open": {
+      "title": "Infinite-dimensional spaces in 2026",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the manuscript say about separable quotients of Banach spaces?",
+          "choices": [
+            "The usual axioms do not decide the question.",
+            "Each infinite-dimensional Banach space has one.",
+            "No infinite-dimensional Banach space has one."
+          ],
+          "answer": 0,
+          "explain": "The answer depends on further axioms, for example on the continuum hypothesis.",
+          "hint": "Which role does the continuum hypothesis play?"
+        },
+        {
+          "type": "mcq",
+          "q": "On which kind of space was an operator without closed invariant subspaces found in 1983 by Atzmon?",
+          "choices": [
+            "on a space of finite dimension",
+            "on a Hilbert space",
+            "on a nuclear Fréchet space"
+          ],
+          "answer": 2,
+          "explain": "The Hilbert space came only in December 2026.",
+          "hint": "Look at the third point of the list."
+        },
+        {
+          "type": "mcq",
+          "q": "Which question is, as far as we know, still open?",
+          "choices": [
+            "whether compact convex sets in locally convex spaces have the fixed point property",
+            "whether summands of nuclear Fréchet spaces with a basis have a basis",
+            "whether the topology of $C^\\infty[0,\\pi]$ comes from a norm"
+          ],
+          "answer": 1,
+          "explain": "Tychonoff answered the one about fixed points in 1935, and section 3 the one about the norm.",
+          "hint": "Read the last paragraph."
+        }
+      ]
+    }
+  }
+}

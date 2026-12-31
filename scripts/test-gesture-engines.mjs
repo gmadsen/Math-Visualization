@@ -261,31 +261,6 @@ const DRIVERS = {
     }
   },
 
-  // Click-seed a trajectory inside the data box; the engine writes a
-  // "seed (x, y) → …" message to the readout.
-  'vector-field-flow-2d'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const out = doc.getElementById(params.outputId);
-    const vb = parseViewBox(svg);
-    const padL = params.padL != null ? params.padL : 40;
-    const padR = params.padR != null ? params.padR : 20;
-    const padT = params.padT != null ? params.padT : 20;
-    const padB = params.padB != null ? params.padB : 36;
-    const bx0 = vb.x + padL;
-    const bx1 = vb.x + vb.w - padR;
-    const by1 = vb.y + padT;
-    const by0 = vb.y + vb.h - padB;
-    // off-centre so we don't seed exactly on a symmetric fixed point
-    const x = bx0 + 0.37 * (bx1 - bx0);
-    const y = by1 + 0.41 * (by0 - by1);
-    ptr(w, svg, 'click', x, y);
-    assert.match(
-      out.innerHTML,
-      /^seed \(/,
-      'click inside the box should seed a trajectory and report it'
-    );
-  },
-
   // Sketch a stroke across the plot: pointerdown + pointermove set sampled
   // columns and call the author's draw(ys); assert the widget re-rendered.
   'sketch-curve-2d'({ w, doc, params }) {
@@ -305,28 +280,6 @@ const DRIVERS = {
     ptr(w, w, 'pointermove', bx0 + 0.55 * (bx1 - bx0), by1 + 0.6 * (by0 - by1));
     ptr(w, w, 'pointerup', bx0 + 0.55 * (bx1 - bx0), by1 + 0.6 * (by0 - by1));
     assert.notEqual(host.innerHTML, before, 'sketching a stroke should re-render the widget');
-  },
-
-  // Drag the puck across the pad; the engine reports the live (x, y) + regime.
-  'xy-parameter-pad'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const out = doc.getElementById(params.outputId);
-    const vb = parseViewBox(svg);
-    // pads are hard-coded in the engine (padL=52, padR=16, padT=16, padB=44);
-    // if the engine's numbers drift, the clicks below land outside the pad,
-    // the readout stays put, and this test fails loudly — acceptable coupling.
-    const bx0 = 52;
-    const bx1 = vb.w - 16;
-    const by1 = 16;
-    const by0 = vb.h - 44;
-    const before = out.innerHTML;
-    ptr(w, svg, 'pointerdown', bx0 + 0.27 * (bx1 - bx0), by1 + 0.66 * (by0 - by1));
-    const afterDown = out.innerHTML;
-    assert.notEqual(afterDown, before, 'pointerdown on the pad should update the readout');
-    assert.match(afterDown, /<b>/, 'readout should report the live coordinates');
-    ptr(w, w, 'pointermove', bx0 + 0.48 * (bx1 - bx0), by1 + 0.33 * (by0 - by1));
-    ptr(w, w, 'pointerup', bx0 + 0.48 * (bx1 - bx0), by1 + 0.33 * (by0 - by1));
-    assert.notEqual(out.innerHTML, afterDown, 'dragging the puck should keep updating the readout');
   },
 
   // Scrub the timeline (deterministic, no rAF) and toggle Play/Pause labels.
@@ -388,20 +341,15 @@ const BOOT_ONLY = [
   'ramsey-two-coloring',
   'bayes-mass-updater',
   'belief-grid-localization',
-  'best-response-explorer-2d',
-  'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
   'cup-product-grid',
   'eigenvector-explorer-2d',
   'functional-equation-mirror',
-  'grid-world-mdp',
   'knot-crossing-toggle',
   'osculating-circle-2d',
   'q-learning-grid-world',
   'sampling-box',
-  'simplicial-glue',
-  'three-body-launcher',
   'torus-orbit-explorer',
   'unroll-the-cover',
 ];

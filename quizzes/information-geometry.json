@@ -5,35 +5,66 @@
       "title": "Statistical manifolds",
       "questions": [
         {
-          "type": "mcq",
-          "q": "On a statistical manifold $\\{p_\\theta\\}$, a tangent vector $\\partial_i$ at the point $\\theta$ is naturally identified with which random variable?",
-          "choices": [
-            "the density $p_\\theta(x)$ itself",
-            "the score $\\partial_i\\log p_\\theta(x)$",
-            "the log-likelihood $\\log p_\\theta(x)$",
-            "the cumulative distribution function $F_\\theta(x)$"
-          ],
-          "answer": 1,
-          "explain": "Moving along the coordinate $\\theta^i$ changes the log-density by $\\partial_i\\log p_\\theta$, so the tangent direction $\\partial_i$ is represented by the score function. This is what lets an inner product of scores define a Riemannian metric on the family."
+          "type": "numeric",
+          "q": "A coin shows heads with the probability $0.2$. What is its score, the derivative of $\\ln p$, for the result heads?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$\\frac1p=\\frac1{0.2}=5$."
         },
         {
           "type": "mcq",
-          "q": "Why does the Gaussian family $\\{N(\\mu,\\sigma^2)\\}$ form the (open) upper half-plane as a manifold?",
+          "q": "What is a point of a statistical model?",
           "choices": [
-            "because $\\mu$ ranges over $\\mathbb{R}$ and $\\sigma$ is constrained to $\\sigma > 0$",
-            "because both $\\mu$ and $\\sigma$ must be positive",
-            "because the density is symmetric about its mean",
-            "because the family is one-dimensional"
+            "A probability of one result",
+            "A single observation",
+            "A whole distribution",
+            "A set of data"
+          ],
+          "answer": 2,
+          "explain": "The parameters are its coordinates. A curve in the model is a distribution that changes."
+        },
+        {
+          "type": "mcq",
+          "q": "A bell curve has the mean $m$. The observation is $x=m$. What does it ask for?",
+          "choices": [
+            "A smaller spread and the same mean",
+            "A larger spread and the same mean",
+            "A larger mean",
+            "No change"
           ],
           "answer": 0,
-          "explain": "The coordinates are $(\\mu,\\sigma)$ with $\\mu\\in\\mathbb{R}$ and $\\sigma > 0$, which is exactly the upper half-plane $\\{(\\mu,\\sigma):\\sigma > 0\\}$. The Fisher metric will turn this into a hyperbolic geometry."
+          "explain": "The first part of the score is $0$, and the second one is $-\\frac1s$. A narrower curve is higher at its centre."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A bell curve has the mean $1$ and the spread $2$. What is the first part of the score, $\\frac{x-m}{s^2}$, for the observation $x=7$?",
+          "answer": 1.5,
+          "tol": 0.000001,
+          "explain": "$\\frac{7-1}{4}=1.5$.",
+          "hint": "Put the numbers into the formula."
         },
         {
           "type": "numeric",
-          "q": "The expected score of any regular family vanishes: $\\mathbb{E}_\\theta[\\partial_i\\log p_\\theta]=\\,?$",
+          "q": "The number of calls in an hour has the Poisson distribution $p_\\lambda(x)=e^{-\\lambda}\\frac{\\lambda^x}{x!}$ with $\\lambda=4$. For which $x$ is the score $0$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The derivative of $-\\lambda+x\\ln\\lambda$ is $-1+\\frac x\\lambda$. It is $0$ for $x=\\lambda$.",
+          "hint": "Take the logarithm first, and then the derivative by $\\lambda$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the mean of the score zero?",
+          "choices": [
+            "The total probability is always 1, so its derivative is 0.",
+            "Each observation has the score 0.",
+            "The distribution is symmetric.",
+            "The data were chosen so that they fit."
+          ],
           "answer": 0,
-          "tol": 0,
-          "explain": "$\\mathbb{E}_\\theta[\\partial_i\\log p_\\theta]=\\int (\\partial_i p_\\theta/p_\\theta)\\,p_\\theta\\,dx=\\partial_i\\int p_\\theta\\,dx=\\partial_i 1=0$. The score is mean-zero, which is why its covariance — the Fisher information — is the natural metric."
+          "explain": "$\\sum p\\,\\partial\\ln p=\\sum\\partial p=\\partial1=0$. This needs no symmetry.",
+          "hint": "Write $\\partial\\ln p$ as a quotient."
         }
       ]
     },
@@ -41,40 +72,66 @@
       "title": "The Fisher information metric",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the Fisher information $\\frac1{p(1-p)}$ of a coin with $p=0.2$?",
+          "answer": 6.25,
+          "tol": 0.000001,
+          "explain": "$\\frac1{0.2\\cdot0.8}=6.25$."
+        },
+        {
           "type": "mcq",
-          "q": "Writing $\\ell=\\log p_\\theta$, the Fisher metric admits two equal forms. Which equality is correct?",
+          "q": "Which pair of coins is easier to tell apart by tossing?",
           "choices": [
-            "$g_{ij}=\\mathbb{E}_\\theta[\\partial_i\\ell\\,\\partial_j\\ell]=+\\mathbb{E}_\\theta[\\partial_i\\partial_j\\ell]$",
-            "$g_{ij}=\\mathbb{E}_\\theta[\\partial_i\\ell\\,\\partial_j\\ell]=-\\mathbb{E}_\\theta[\\partial_i\\partial_j\\ell]$",
-            "$g_{ij}=\\mathbb{E}_\\theta[\\partial_i\\partial_j\\ell]=\\operatorname{Var}_\\theta[\\ell]$",
-            "$g_{ij}=\\mathbb{E}_\\theta[(\\partial_i\\ell)^2]$ only when $i=j$, and is otherwise undefined"
+            "This depends on the coordinates.",
+            "$0.5$ and $0.6$",
+            "Both are equally easy.",
+            "$0.01$ and $0.11$"
+          ],
+          "answer": 3,
+          "explain": "The Fisher distances are about $0.48$ and $0.20$. Coins near the ends vary less, so differences are easier to see."
+        },
+        {
+          "type": "mcq",
+          "q": "We describe the same model with other parameters. What stays the same?",
+          "choices": [
+            "The entries of the Fisher matrix",
+            "The Fisher length of each curve of distributions",
+            "The scores",
+            "The differences of the parameters"
           ],
           "answer": 1,
-          "explain": "Differentiating $\\mathbb{E}_\\theta[\\partial_j\\ell]=0$ once more gives $\\mathbb{E}_\\theta[\\partial_i\\partial_j\\ell]+\\mathbb{E}_\\theta[\\partial_i\\ell\\,\\partial_j\\ell]=0$, so $g_{ij}=\\mathbb{E}[\\partial_i\\ell\\,\\partial_j\\ell]=-\\mathbb{E}[\\partial_i\\partial_j\\ell]$ — the score covariance equals minus the expected log-likelihood Hessian."
+          "explain": "The matrix changes, and so do the parameters of the curve. But both changes cancel in the length."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the Fisher distance between a coin that never shows heads and a fair coin? Use $|2\\arcsin\\sqrt p-2\\arcsin\\sqrt q|$.",
+          "answer": 1.5708,
+          "tol": 0.001,
+          "explain": "$2\\arcsin\\sqrt{0.5}=2\\cdot\\frac\\pi4=\\frac\\pi2\\approx1.571$. This is half of the whole ruler.",
+          "hint": "$\\sin\\frac\\pi4=\\sqrt{0.5}$."
+        },
+        {
+          "type": "numeric",
+          "q": "Two bell curves have the same spread $s=0.5$, and their means differ by $0.01$. What is their Fisher distance, approximately?",
+          "answer": 0.02,
+          "tol": 0.0005,
+          "explain": "A small step $dm$ has the length $\\frac{dm}s=\\frac{0.01}{0.5}$.",
+          "hint": "Such a short path is almost straight."
         },
         {
           "type": "mcq",
-          "q": "For the Gaussian family in coordinates $(\\mu,\\sigma)$, the Fisher metric is:",
+          "q": "Two narrow bell curves have the same spread and different means. What does the shortest path between them do?",
           "choices": [
-            "$\\operatorname{diag}(1,\\,1)$",
-            "$\\operatorname{diag}(\\sigma^2,\\,\\sigma^2)$",
-            "$\\operatorname{diag}(1/\\sigma^2,\\,2/\\sigma^2)$",
-            "$\\operatorname{diag}(1/\\sigma^2,\\,1/\\sigma^2)$"
+            "It first goes to larger spreads and comes back.",
+            "It goes straight at the same spread.",
+            "It first goes to smaller spreads and comes back.",
+            "It does not exist."
           ],
-          "answer": 2,
-          "explain": "From $\\ell=-\\tfrac12\\log(2\\pi\\sigma^2)-(x-\\mu)^2/(2\\sigma^2)$ one computes $g_{\\mu\\mu}=1/\\sigma^2$ and $g_{\\sigma\\sigma}=2/\\sigma^2$, with no cross term. The factor of $2$ on the $\\sigma$ direction is what makes the metric hyperbolic rather than flat."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which statements about the Fisher metric are true?",
-          "choices": [
-            "It is reparameterization-covariant: it transforms as a $(0,2)$-tensor under a smooth change of coordinates",
-            "It is positive semidefinite (positive definite for an identifiable family)",
-            "On the Gaussian $(\\mu,\\sigma)$ plane, Fisher distance between two same-mean Gaussians grows without bound as their common $\\sigma\\to 0$",
-            "It depends on the chosen parameterization in a way that changes geodesic distances between distributions"
-          ],
-          "answer": [0, 1, 2],
-          "explain": "The metric is a genuine $(0,2)$-tensor, so distances between distributions are coordinate-free even though the matrix $G(\\theta)$ looks parameterization-dependent. It is the covariance of the score, hence positive semidefinite. Because $g_{\\sigma\\sigma}=2/\\sigma^2$ blows up as $\\sigma\\to0$, distinguishing nearby small variances is 'cheap' in Fisher length, so paths toward $\\sigma=0$ have infinite length."
+          "answer": 0,
+          "explain": "Steps to the side cost less where the curves are wide.",
+          "hint": "Where does a step $dm$ have a small length $\\frac{dm}s$?"
         }
       ]
     },
@@ -82,35 +139,66 @@
       "title": "KL divergence & its local metric",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Expanding $\\mathrm{KL}(p_\\theta\\,\\|\\,p_{\\theta+\\delta})$ to second order in $\\delta$ gives:",
-          "choices": [
-            "$\\delta^\\top G(\\theta)\\,\\delta + O(\\delta^3)$",
-            "$\\tfrac12\\,\\delta^\\top G(\\theta)\\,\\delta + O(\\delta^3)$",
-            "$G(\\theta)\\,\\delta + O(\\delta^2)$",
-            "$\\tfrac12\\,\\delta^\\top G(\\theta)^{-1}\\,\\delta + O(\\delta^3)$"
-          ],
-          "answer": 1,
-          "explain": "KL has a zero value and zero gradient at $\\delta=0$ (it is minimized there), so the leading term is the Hessian. That Hessian is exactly the Fisher matrix, giving $\\mathrm{KL}(p_\\theta\\,\\|\\,p_{\\theta+\\delta})=\\tfrac12\\,\\delta^\\top G(\\theta)\\,\\delta+O(\\delta^3)$."
+          "type": "numeric",
+          "q": "A coin has the Fisher information $4$. We change its parameter by $0.1$. What does the parabola $\\frac12gv^2$ give for the divergence?",
+          "answer": 0.02,
+          "tol": 0.000001,
+          "explain": "$\\frac12\\cdot4\\cdot0.01=0.02$."
         },
         {
           "type": "mcq",
-          "q": "Why can KL divergence not be a Riemannian distance, even though it controls the Fisher metric locally?",
+          "q": "Why is the divergence not a distance?",
           "choices": [
-            "because it can be negative",
-            "because it is asymmetric and does not satisfy the triangle inequality",
-            "because it is only defined for Gaussians",
-            "because it ignores the variance of the distributions"
+            "It can be negative.",
+            "It changes if the two distributions are exchanged.",
+            "It is not zero for equal distributions.",
+            "It exists only for coins."
           ],
           "answer": 1,
-          "explain": "$\\mathrm{KL}(p\\,\\|\\,q)\\ge 0$ with equality iff $p=q$, but $\\mathrm{KL}(p\\,\\|\\,q)\\ne\\mathrm{KL}(q\\,\\|\\,p)$ in general and it fails the triangle inequality. It is a divergence, not a metric — yet its infinitesimal symmetrization is the (symmetric) Fisher metric."
+          "explain": "It is never negative, and it is $0$ exactly for equal distributions. But the two distributions have different roles."
+        },
+        {
+          "type": "mcq",
+          "q": "The true coin shows heads with $p=\\frac12$. Somebody believes in $q$, and $q$ goes to $0$. What does $\\mathrm{KL}(p,q)$ do?",
+          "choices": [
+            "It goes to $1$.",
+            "It goes to $0$.",
+            "It goes to $\\ln2$.",
+            "It grows without a bound."
+          ],
+          "answer": 3,
+          "explain": "Heads come in half of the cases, and for this person each one is an enormous surprise, $\\ln\\frac{0.5}q$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Two near distributions have the Fisher distance $0.2$. What is their divergence, approximately?",
+          "answer": 0.02,
+          "tol": 0.0005,
+          "explain": "Half of the squared distance: $\\frac12\\cdot0.04$.",
+          "hint": "Compare the square of the length with the parabola."
         },
         {
           "type": "numeric",
-          "q": "Two Gaussians share variance $\\sigma^2=4$ and differ in mean by $\\delta\\mu$. Using $\\mathrm{KL}\\approx\\tfrac12 g_{\\mu\\mu}\\,(\\delta\\mu)^2$ with $g_{\\mu\\mu}=1/\\sigma^2$, what is the quadratic-approximation coefficient $\\tfrac12 g_{\\mu\\mu}$ multiplying $(\\delta\\mu)^2$?",
-          "answer": 0.125,
+          "q": "Somebody believes in a fair coin, but it always shows heads. What is $\\mathrm{KL}(p,q)$? Use the natural logarithm.",
+          "answer": 0.6931,
           "tol": 0.001,
-          "explain": "$g_{\\mu\\mu}=1/\\sigma^2=1/4$, so $\\tfrac12 g_{\\mu\\mu}=1/8=0.125$. Indeed for two equal-variance Gaussians $\\mathrm{KL}=(\\delta\\mu)^2/(2\\sigma^2)$ exactly, and the Fisher quadratic reproduces this with no higher-order correction in the mean direction."
+          "explain": "$1\\cdot\\ln\\frac1{0.5}=\\ln2\\approx0.693$. The term for tails is $0$.",
+          "hint": "Only the term for heads remains."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the mean of the second derivative of $\\ln p_\\theta(x)$, if $x$ comes from $p_\\theta$?",
+          "choices": [
+            "Minus the Fisher information",
+            "The Fisher information",
+            "$0$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explain": "Take the derivative of the equation that the mean of the score is $0$. The proof of the parabola uses exactly this.",
+          "hint": "The logarithm of the probability has a hill near the true parameter. How is a hill curved?"
         }
       ]
     },
@@ -118,40 +206,66 @@
       "title": "The natural gradient",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The natural gradient of a loss $L(\\theta)$ is:",
-          "choices": [
-            "$\\nabla L$, the ordinary (Euclidean) gradient",
-            "$G(\\theta)\\,\\nabla L$",
-            "$G(\\theta)^{-1}\\,\\nabla L$",
-            "$\\nabla L / \\|\\nabla L\\|$"
-          ],
+          "type": "numeric",
+          "q": "At some point $\\nabla L=(6,\\,1)$, and $G$ is the diagonal matrix with the entries $3$ and $\\frac12$. What is the first entry of the natural gradient?",
           "answer": 2,
-          "explain": "Steepest descent under the constraint that the step has a fixed Fisher length $\\delta^\\top G\\,\\delta$ points along $-G^{-1}\\nabla L$. Preconditioning the gradient by the inverse metric is what makes the direction live in the right (covector→vector) space."
+          "tol": 0.000001,
+          "explain": "$G^{-1}\\nabla L=\\bigl(\\frac63,\\,\\frac1{1/2}\\bigr)=(2,2)$."
         },
         {
           "type": "mcq",
-          "q": "The natural gradient is invariant to reparameterization, but the ordinary gradient is not. The reason is that:",
+          "q": "What is the advantage of the natural gradient?",
           "choices": [
-            "$\\nabla L$ transforms as a covector while a descent step should be a vector; $G^{-1}$ is exactly the metric raising-of-index that fixes this",
-            "the natural gradient is always smaller in norm",
-            "the ordinary gradient is only defined in Cartesian coordinates",
-            "reparameterization never changes any gradient"
+            "Its walk does not depend on the coordinates.",
+            "It is always faster.",
+            "It needs less computation.",
+            "It always finds the smallest loss."
           ],
           "answer": 0,
-          "explain": "Under a change of coordinates $\\nabla L$ transforms with the inverse Jacobian (a covector), so following $-\\nabla L$ gives a path that depends on the chart. Contracting with $G^{-1}$ raises the index, producing a genuine tangent vector; the resulting flow $\\dot\\theta=-G^{-1}\\nabla L$ is the same curve of distributions in every parameterization."
+          "explain": "It is defined by the loss and the Fisher length only. It can be slower than the ordinary gradient, and it needs the matrix $G$."
         },
         {
-          "type": "multi-select",
-          "q": "Which are correct about the natural gradient on a statistical model?",
+          "type": "mcq",
+          "q": "For which model are the ordinary and the natural gradient the same?",
           "choices": [
-            "It coincides with the ordinary gradient when the Fisher metric is the identity",
-            "It corrects for ill-conditioning introduced by a skewed parameterization",
-            "For maximum-likelihood estimation it relates to Fisher scoring / asymptotic efficiency",
-            "It requires the loss to be convex in $\\theta$"
+            "The loss is convex.",
+            "The model has only one parameter.",
+            "The Fisher matrix is the unit matrix everywhere.",
+            "The model consists of coins."
           ],
-          "answer": [0, 1, 2],
-          "explain": "When $G=I$ the preconditioner is trivial and $\\tilde\\nabla L=\\nabla L$. Where $G$ is far from the identity (skewed/ill-conditioned coordinates) the $G^{-1}$ factor rescales each direction so descent is well-conditioned, and the natural-gradient update is the Fisher-scoring step underlying efficient MLE. Convexity is not required — only that $G$ be invertible."
+          "answer": 2,
+          "explain": "Then $G^{-1}\\nabla L=\\nabla L$. An example are bell curves with $s=1$ and the mean as the parameter."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The loss of a coin has the ordinary derivative $L'(p)=8$ at $p=0.25$. What is the natural gradient there?",
+          "answer": 1.5,
+          "tol": 0.000001,
+          "explain": "$G^{-1}=p(1-p)=0.1875$, and $0.1875\\cdot8=1.5$.",
+          "hint": "The Fisher information of a coin is $\\frac1{p(1-p)}$."
+        },
+        {
+          "type": "numeric",
+          "q": "One person uses the coordinate $\\theta$, and another one $\\varphi=10\\,\\theta$. Both make one step along the ordinary gradient, with the same step size. The first one changes $\\theta$ by $1$. By how much does the second one change $\\theta$?",
+          "answer": 0.01,
+          "tol": 0.000001,
+          "explain": "$\\frac{dL}{d\\varphi}=\\frac1{10}\\frac{dL}{d\\theta}$, so $\\varphi$ changes by $0.1$, and $\\theta=\\frac\\varphi{10}$ by $0.01$. With the natural gradient both would make the same step.",
+          "hint": "Use the chain rule for the derivative, and then go back from the one coordinate to the other."
+        },
+        {
+          "type": "mcq",
+          "q": "For a coin with the loss $L(p)=\\mathrm{KL}(q,p)$ the natural gradient is $p-q$. How does the walk $p'=-(p-q)$ behave?",
+          "choices": [
+            "It jumps from side to side around $q$.",
+            "It reaches $q$ after the time $1$.",
+            "The distance to $q$ shrinks like $e^{-t}$.",
+            "It becomes faster near the ends $0$ and $1$."
+          ],
+          "answer": 2,
+          "explain": "The solution is $p(t)=q+(p(0)-q)\\,e^{-t}$, wherever it starts.",
+          "hint": "Solve the equation for the difference."
         }
       ]
     },
@@ -159,40 +273,61 @@
       "title": "Exponential families & dual coordinates",
       "questions": [
         {
+          "type": "numeric",
+          "q": "For the Poisson family $\\psi(\\theta)=e^\\theta$. What is the mean for $\\theta=\\ln3$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The mean is the slope $\\psi'(\\theta)=e^\\theta=3$."
+        },
+        {
           "type": "mcq",
-          "q": "For an exponential family $p_\\theta(x)=\\exp(\\theta\\cdot T(x)-\\psi(\\theta))$, the dual (expectation) coordinate $\\eta$ equals:",
+          "q": "What does the second derivative of $\\psi$ tell us?",
           "choices": [
-            "$\\nabla\\psi(\\theta)=\\mathbb{E}_\\theta[T]$",
-            "$\\nabla^2\\psi(\\theta)$",
-            "$\\psi(\\theta)$ itself",
-            "$\\theta$"
+            "The variance of $T$, and thus the Fisher information",
+            "The mean of $T$",
+            "The entropy",
+            "The divergence of two distributions"
           ],
           "answer": 0,
-          "explain": "Differentiating the log-partition gives $\\nabla\\psi(\\theta)=\\mathbb{E}_\\theta[T(x)]=\\eta$, the mean of the sufficient statistic. The Legendre transform of $\\psi$ then expresses $\\theta=\\nabla\\psi^*(\\eta)$, so $\\theta$ and $\\eta$ are dual coordinate systems."
+          "explain": "The first derivative is the mean, and the second one is the variance."
         },
         {
           "type": "mcq",
-          "q": "For a Bernoulli$(p)$ written as a one-parameter exponential family, the natural parameter $\\theta$ and the dual coordinate $\\eta$ are:",
+          "q": "Which distribution of an exponential family fits given data best?",
           "choices": [
-            "$\\theta=p$ and $\\eta=1-p$",
-            "$\\theta=\\log\\!\\frac{p}{1-p}$ (logit) and $\\eta=p$, with $\\psi(\\theta)=\\log(1+e^\\theta)$",
-            "$\\theta=p$ and $\\eta=\\log p$",
-            "$\\theta=e^p$ and $\\eta=\\log(1+e^p)$"
+            "The one for which the mean of $T$ is the mean of $T$ in the data",
+            "The one with $\\theta=0$",
+            "The one with the smallest $\\psi$",
+            "The one with the largest variance"
           ],
-          "answer": 1,
-          "explain": "With $T(x)=x$, the Bernoulli pmf is $\\exp(\\theta x-\\log(1+e^\\theta))$ where $\\theta=\\log\\frac{p}{1-p}$. Then $\\psi(\\theta)=\\log(1+e^\\theta)$ and $\\eta=\\psi'(\\theta)=\\sigma(\\theta)=p$. The natural-to-mean map is exactly the logit-to-probability sigmoid."
+          "answer": 0,
+          "explain": "The slope of the logarithm of the probability is $n(\\bar T-\\eta(\\theta))$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A coin has the log odds $\\theta=\\ln4$. What is the probability of heads?",
+          "answer": 0.8,
+          "tol": 0.000001,
+          "explain": "$\\frac{e^\\theta}{1+e^\\theta}=\\frac45$.",
+          "hint": "Compute the slope of $\\ln(1+e^\\theta)$."
         },
         {
-          "type": "mcq",
-          "q": "How is the Fisher metric of an exponential family related to its log-partition $\\psi$?",
-          "choices": [
-            "$G(\\theta)=\\nabla\\psi(\\theta)$",
-            "$G(\\theta)=\\nabla^2\\psi(\\theta)$, the Hessian of $\\psi$",
-            "$G(\\theta)=\\psi(\\theta)\\,I$",
-            "$G$ is unrelated to $\\psi$"
-          ],
-          "answer": 1,
-          "explain": "$\\nabla^2\\psi(\\theta)=\\operatorname{Cov}_\\theta[T]$, which is exactly the Fisher information. So $\\psi$ being convex (its Hessian is a covariance, hence positive semidefinite) is the same fact as the Fisher metric being positive semidefinite."
+          "type": "numeric",
+          "q": "For bell curves with $s=1$ we have $\\psi(\\theta)=\\frac{\\theta^2}2$. What is the divergence between $\\theta=1$ and $\\theta'=4$?",
+          "answer": 4.5,
+          "tol": 0.000001,
+          "explain": "The gap above the tangent is $8-\\frac12-1\\cdot3=4.5$. This is $\\frac12(4-1)^2$.",
+          "hint": "Use $\\psi(\\theta')-\\psi(\\theta)-\\psi'(\\theta)(\\theta'-\\theta)$."
+        },
+        {
+          "type": "numeric",
+          "q": "The natural gradient walk for an exponential family starts with $\\eta=10$, and the data have the mean $2$. What is $\\eta$ at the time $t=\\ln4$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The distance $8$ is multiplied by $e^{-\\ln4}=\\frac14$. So $\\eta=2+2$.",
+          "hint": "The distance to the mean of the data shrinks like $e^{-t}$."
         }
       ]
     },
@@ -200,40 +335,61 @@
       "title": "Dual connections & the Pythagorean theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In a dually-flat manifold, KL divergence is realized as:",
-          "choices": [
-            "a squared Riemannian distance",
-            "the Bregman divergence of the convex potential $\\psi$",
-            "the Euclidean distance between natural parameters",
-            "always exactly symmetric in its two arguments"
-          ],
-          "answer": 1,
-          "explain": "KL is the canonical divergence of the dually-flat structure: $\\mathrm{KL}(p_{\\theta_1}\\,\\|\\,p_{\\theta_2})=B_\\psi(\\theta_2,\\theta_1)$, the Bregman divergence of the convex log-partition $\\psi$. It is not a squared distance and not symmetric."
+          "type": "numeric",
+          "q": "Two tosses of an unknown coin give $0$, $1$, $2$ heads with the shares $0.5$, $0.2$, $0.3$. For the nearest coin $c$ the mean number of heads, $2c$, is the same. What is $c$?",
+          "answer": 0.4,
+          "tol": 0.000001,
+          "explain": "The mean is $0.2+2\\cdot0.3=0.8$, so $c=0.4$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $q$ be the point of an exponential family with the same means as $p$. $\\mathrm{KL}(p,q)=0.3$, and $\\mathrm{KL}(q,r)=0.4$ for another $r$ of the family. What is $\\mathrm{KL}(p,r)$?",
+          "answer": 0.7,
+          "tol": 0.000001,
+          "explain": "The divergences add up. They behave like squares of distances."
         },
         {
           "type": "mcq",
-          "q": "The information-geometric Pythagorean theorem states $\\mathrm{KL}(p\\,\\|\\,r)=\\mathrm{KL}(p\\,\\|\\,q)+\\mathrm{KL}(q\\,\\|\\,r)$ exactly when:",
+          "q": "What is the exponential line between two distributions $p$ and $q$ made of?",
           "choices": [
-            "$p$, $q$, $r$ are all Gaussian",
-            "the m-geodesic from $p$ to $q$ meets the e-geodesic from $q$ to $r$ orthogonally (in the Fisher metric)",
-            "$q$ is the midpoint of $p$ and $r$",
-            "the three distributions are equally spaced"
+            "All distributions with the same mean",
+            "Distributions $(1-t)p+tq$",
+            "Only $p$ and $q$",
+            "Distributions proportional to $p^{1-t}q^t$"
           ],
-          "answer": 1,
-          "explain": "When the mixture (m-) geodesic $p\\to q$ is orthogonal at $q$ to the exponential (e-) geodesic $q\\to r$ with respect to the Fisher metric, the Bregman/KL three-point identity collapses to the additive Pythagorean relation. This is the geometry behind information projection and the EM algorithm."
+          "answer": 3,
+          "explain": "The logarithms of the probabilities change linearly. The sums $(1-t)p+tq$ form the mixture line."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Take the mixture of the coins $0.2$ and $0.8$ with the weight $t=\\frac14$ for the second one. What is the probability of heads?",
+          "answer": 0.35,
+          "tol": 0.000001,
+          "explain": "$\\frac34\\cdot0.2+\\frac14\\cdot0.8=0.35$.",
+          "hint": "On a mixture line the probabilities change linearly."
+        },
+        {
+          "type": "numeric",
+          "q": "Take the middle, $t=\\frac12$, of the exponential line between the coins $0.1$ and $0.9$. What is the probability of heads?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The log odds change linearly from $-\\ln9$ to $\\ln9$. In the middle they are $0$.",
+          "hint": "Take the mean of the log odds."
         },
         {
           "type": "mcq",
-          "q": "The e-connection and m-connection are 'dual' with respect to the Fisher metric $g$. Concretely this means:",
+          "q": "Why is $q$ with the same means as $p$ the nearest point of an exponential family?",
           "choices": [
-            "they are the same connection",
-            "parallel transport by the two connections preserves the metric inner product jointly: $g$ is parallel under the pair, even though neither alone is the Levi-Civita connection",
-            "both are the Levi-Civita connection of $g$",
-            "they are duals only on the Gaussian family"
+            "$\\mathrm{KL}(p,r)=\\mathrm{KL}(p,q)+\\mathrm{KL}(q,r)$, and the last term is never negative.",
+            "$\\mathrm{KL}(p,q)$ is always $0$.",
+            "All points of the family have the same divergence.",
+            "The divergence is symmetric."
           ],
-          "answer": 1,
-          "explain": "Duality means $X\\,g(Y,Z)=g(\\nabla^{(e)}_X Y,Z)+g(Y,\\nabla^{(m)}_X Z)$: transporting one factor by the e-connection and the other by the m-connection together preserves the inner product. Their average is the metric (Levi-Civita) connection, but each on its own is flat in its affine coordinates ($\\theta$ for e, $\\eta$ for m)."
+          "answer": 0,
+          "explain": "Each other $r$ is farther away by exactly $\\mathrm{KL}(q,r)$.",
+          "hint": "Write the theorem of Pythagoras for the three points."
         }
       ]
     }
