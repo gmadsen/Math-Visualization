@@ -57,6 +57,7 @@ const WHITELIST = new Set([
   'Naive set theory',
   'Class field theory',
   'Conformal field theory',
+  'Real algebraic geometry',
   'Ordinary differential equations',
   'Elementary topos theory',
   'Algebraic number theory',
