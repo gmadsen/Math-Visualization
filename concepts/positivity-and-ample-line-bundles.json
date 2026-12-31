@@ -5,13 +5,12 @@
   "concepts": [
     {
       "id": "pal-picard",
-      "title": "Divisors, line bundles, and the Picard group",
+      "title": "Divisors and their sections",
       "anchor": "picard",
       "prereqs": [
-        "applications-picard-serre",
-        "riemann-roch-curves"
+        "applications-picard-serre"
       ],
-      "blurb": "A Cartier divisor $D = \\sum n_i [Y_i]$ on a smooth variety $X$ is a formal $\\mathbb{Z}$-sum of codim-$1$ subvarieties; $\\mathrm{div}(f)$ for $f \\in k(X)^\\times$ is principal. The Picard group $\\mathrm{Pic}(X) = \\mathrm{Div}(X)/\\sim_{\\mathrm{rat}}$ classifies line bundles up to isomorphism, and the global sections of $\\mathcal{O}(D)$ are the rational functions whose pole order is bounded by $D$.",
+      "blurb": "A divisor $D$ says which poles a function may have and which zeros it must have. The allowed functions are the sections of $D$. Divisors that differ by the divisor of a function belong to the same line bundle.",
       "tags": [
         "foundation",
         "classification"
@@ -19,13 +18,13 @@
     },
     {
       "id": "pal-very-ample",
-      "title": "Very ample, ample, and Serre's theorem",
+      "title": "Very ample and ample line bundles",
       "anchor": "ample",
       "prereqs": [
         "pal-picard",
-        "derived-functor-cohomology"
+        "riemann-roch-curves"
       ],
-      "blurb": "$L$ is very ample on $X$ if its global sections embed $X \\hookrightarrow \\mathbb{P}^N$; $L$ is ample if some power $L^{\\otimes n}$ is very ample. Serre's theorem makes ampleness cohomological: $L$ ample iff for every coherent sheaf $\\mathcal{F}$ there exists $n_0$ such that $H^i(X, \\mathcal{F} \\otimes L^{\\otimes n}) = 0$ for all $i > 0$ and $n \\ge n_0$.",
+      "blurb": "A line bundle is very ample if its sections separate points and directions. Then they embed the variety in a projective space. It is ample if some multiple of it is very ample.",
       "tags": [
         "cohomology",
         "foundation"
@@ -33,26 +32,25 @@
     },
     {
       "id": "pal-nakai",
-      "title": "Nakai–Moishezon and the ample cone",
+      "title": "Nakai–Moishezon criterion",
       "anchor": "nakai",
       "prereqs": [
         "pal-very-ample",
-        "intersection-product",
-        "chow-groups"
+        "intersection-product"
       ],
-      "blurb": "Nakai–Moishezon: on a projective variety $X$, $L$ is ample iff $L^{\\dim Y} \\cdot Y > 0$ for every irreducible subvariety $Y \\subseteq X$ of positive dimension. Numerical equivalence collapses $\\mathrm{Pic}(X)$ to the Néron–Severi group $N^1(X)$; the ample cone $\\mathrm{Amp}(X) \\subset N^1(X)_\\mathbb{R}$ is open and convex.",
+      "blurb": "$L$ is ample exactly if the numbers $L^{\\dim Y}\\cdot Y$ are positive for all subvarieties $Y$. On a surface one needs $L\\cdot L\\gt0$ and $L\\cdot C\\gt0$ for all curves $C$.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "pal-nef-big",
-      "title": "Nef, big, and the cone of curves",
+      "title": "Nef and big line bundles",
       "anchor": "nef-big",
       "prereqs": [
         "pal-nakai"
       ],
-      "blurb": "$L$ is nef if $L \\cdot C \\ge 0$ for every irreducible curve $C \\subset X$; $\\mathrm{Nef}(X)$ is the closure of $\\mathrm{Amp}(X)$. $L$ is big if $h^0(L^{\\otimes n}) \\ge c \\, n^{\\dim X}$ for some $c > 0$ and $n \\gg 0$. Kleiman's theorem identifies $\\mathrm{Nef}(X)$ as the dual of the closed cone of curves $\\overline{NE}(X)$, and Mori's cone theorem describes the $K_X$-negative part of $\\overline{NE}(X)$ as locally polyhedral.",
+      "blurb": "$L$ is nef if $L\\cdot C\\ge0$ for all curves $C$. The nef cone is the closure of the ample cone. $L$ is big if the number of sections of $mL$ grows as fast as possible.",
       "tags": [
         "duality",
         "classification"
@@ -60,13 +58,13 @@
     },
     {
       "id": "pal-kodaira-embedding",
-      "title": "Kodaira embedding theorem",
+      "title": "Kodaira's embedding theorem",
       "anchor": "kodaira",
       "prereqs": [
         "pal-very-ample",
-        "hodge-decomposition"
+        "kg-kahler-form"
       ],
-      "blurb": "Kodaira (1954): a compact Kähler manifold $X$ is projective iff it admits a positive line bundle $L$ — i.e. a holomorphic line bundle whose curvature form $\\frac{i}{2\\pi}\\Theta(L)$ is a Kähler form. The map $X \\to \\mathbb{P}(H^0(X, L^{\\otimes n})^\\vee)$ is then an embedding for $n \\gg 0$, identifying complex-analytic positivity with algebraic ampleness.",
+      "blurb": "On a compact complex manifold a line bundle is ample exactly if it has a metric with positive curvature. High powers have sections that are concentrated near a point.",
       "tags": [
         "duality",
         "foundation"
@@ -74,14 +72,13 @@
     },
     {
       "id": "pal-vanishing",
-      "title": "Kodaira and Kawamata–Viehweg vanishing",
+      "title": "Kodaira's vanishing theorem",
       "anchor": "vanishing",
       "prereqs": [
-        "pal-very-ample",
         "pal-nef-big",
         "long-exact-sequence-cohomology"
       ],
-      "blurb": "Kodaira vanishing: if $L$ is ample on a smooth projective $X/\\mathbb{C}$ with canonical bundle $K_X$, then $H^i(X, K_X \\otimes L) = 0$ for $i > 0$. Kawamata–Viehweg extends to $L$ nef and big with at worst rational singularities — the workhorse vanishing of the minimal model program and the engine behind base-point-freeness, contraction, and flips.",
+      "blurb": "For an ample $L$ on a smooth projective variety over $\\mathbb C$ all groups $H^i(X,K\\otimes L)$ with $i\\gt0$ are $0$. It is enough that $L$ is nef and big.",
       "tags": [
         "cohomology",
         "exact-sequence"
