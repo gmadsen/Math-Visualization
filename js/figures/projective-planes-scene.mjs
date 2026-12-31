@@ -48,7 +48,7 @@ export const CURVES = {
   circle: { name: 'x^2 + y^2 = 1', top: 'a^2 + b^2', at: (/** @type {number} */ a, /** @type {number} */ b) => a * a + b * b, runs: [T(0, 2 * Math.PI, (t) => [Math.cos(t), Math.sin(t)])] },
   parabola: { name: 'y = x^2', top: '−a^2', at: (/** @type {number} */ a) => -a * a, runs: [T(-1.72, 1.72, (t) => [t, t * t])] },
   hyperbola: { name: 'x^2 − y^2 = 1', top: 'a^2 − b^2', at: (/** @type {number} */ a, /** @type {number} */ b) => a * a - b * b, runs: [1, -1].map((s) => T(-1.75, 1.75, (t) => [s * Math.cosh(t), Math.sinh(t)])) },
-  cubic: { name: 'y^2 = x^3 + 1', top: '−a^3', at: (/** @type {number} */ a) => -(a ** 3), runs: [T(-3, 3, (t) => [Math.cbrt(t * t - 1), t], 240)] },
+  cubic: { name: 'y^2 = x^3 + 1', top: '−a^3', at: (/** @type {number} */ a) => -(a ** 3), runs: [T(-Math.sqrt(3), Math.sqrt(3), (t) => [t * t - 1, t * Math.sqrt(3 - 3 * t * t + t ** 4)], 160)] },
 };
 const SETS = { A: 0, B: 3, C: 1 };
 const FPOS = /** @type {Pt[]} */ ([[-104, -78], [104, -78], [0, -78], [0, 102], [-52, 12], [52, 12], [0, -18]]);
@@ -73,7 +73,7 @@ export const FIGURES = {
         }
         G.dot([0, -4.4], 5, paint('ink')); G.text([0, -4.4], 'you', HALO, 26, 5); V.text([-2, H], 'horizon', { ...START, ...mid('green') }, 6, -7);
         if (!same()) { if (par()) { V.dot([M0, H], 7, paint('pink')); } else if (!side()) { const [u, v] = meet(); if (v < 0 && Math.abs(u) <= 1.85 && v + H >= -1.85) V.dot([u, v + H], 7, paint('pink')); } }
-        fig.write(295, 260, 'left: the ground from above, right: what you see'); fig.write(295, 284, same() ? 'the two lines are equal' : par() ? 'parallel: they meet on the horizon' : side() ? 'parallel in the picture, but not on the ground' : meet()[1] < 0 ? 'they meet in front of you' : 'they meet behind you', { ...THICK, ...mid('pink') });
+        fig.write(295, 260, 'left: seen from above, right: what you see'); fig.write(295, 284, same() ? 'the two lines are equal' : par() ? 'parallel: they meet on the horizon' : side() ? 'parallel in the picture, but not on the ground' : meet()[1] < 0 ? 'they meet in front of you' : 'they meet behind you', { ...THICK, ...mid('pink') });
       }
       const setup = () => { m.value = 1; a.value = -2; }, no = () => same() && 'the two lines are equal.';
       const goals = fig.goals({
