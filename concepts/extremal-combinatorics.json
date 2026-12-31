@@ -10,7 +10,7 @@
       "prereqs": [
         "sets-functions"
       ],
-      "blurb": "$\\mathrm{ex}(n, K_{r+1}) = (1 - 1/r)\\,n^2/2 - O(1)$, with the unique extremal graph the balanced complete $r$-partite Turán graph $T(n, r)$. Proof by Zykov symmetrization; the limiting Turán density $\\pi(K_{r+1}) = 1 - 1/r$.",
+      "blurb": "Among all graphs with $n$ vertices that do not contain $K_{r+1}$, the one with the most edges has $r$ groups, as equal as possible, and all edges between different groups. For triangles this gives at most $\\frac{n^2}4$ edges.",
       "tags": [
         "classification"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "turan-theorem"
       ],
-      "blurb": "$\\mathrm{ex}(n, K_{s,t}) = O(n^{2-1/s})$ via a double-counting (cherries / Jensen) argument. The bipartite Zarankiewicz problem asks for $0/1$-matrices avoiding all-ones $s\\times t$ blocks; the Erdős–Rényi polarity construction matches KST up to constants for $s=t=2$.",
+      "blurb": "A table with $n$ rows and $n$ columns has at most about $n^{3/2}$ ones if no four of them are the corners of a rectangle. The proof counts pairs of ones in two ways. In general $\\mathrm{ex}(n,K_{s,t})\\le c\\,n^{2-1/s}$ for $2\\le s\\le t$.",
       "tags": [
         "classification"
       ]
@@ -35,7 +35,7 @@
         "turan-theorem",
         "kovari-sos-turan"
       ],
-      "blurb": "$\\mathrm{ex}(n, H) = (1 - 1/(\\chi(H)-1))\\,n^2/2 + o(n^2)$. The Turán density of any non-bipartite $H$ depends only on its chromatic number; bipartite $H$ has density $0$, putting all the action into KST-style sub-quadratic exponents.",
+      "blurb": "If $H$ is forbidden, then for large $n$ the largest possible part of all pairs that can be edges is about $1-\\frac1r$ with $r=\\chi(H)-1$. So only the chromatic number of $H$ counts.",
       "tags": [
         "classification"
       ]
@@ -47,7 +47,7 @@
       "prereqs": [
         "sample-spaces-events"
       ],
-      "blurb": "$R(k,\\ell)$: smallest $n$ such that every $2$-edge-coloring of $K_n$ contains a monochromatic $K_k$ or $K_\\ell$. Pigeonhole gives $R(3,3)=6$; Erdős's probabilistic lower bound gives $R(k,k)\\ge \\sqrt{2}^k$, $4^k$ above. Schur's theorem on sum-free partitions is an arithmetic Ramsey corollary.",
+      "blurb": "If the edges of a large complete graph have a few colours, then some triangle has one colour. For two colours six vertices are enough. It follows that in each colouring of $1,\\dots,n$, for large $n$, there are $x+y=z$ in one colour (Schur).",
       "tags": [
         "finiteness"
       ]
@@ -59,7 +59,7 @@
       "prereqs": [
         "sets-functions"
       ],
-      "blurb": "An antichain in the Boolean lattice $2^{[n]}$ has size at most $\\binom{n}{\\lfloor n/2\\rfloor}$, attained by the middle layer. Proof via the LYM inequality $\\sum_{F\\in\\mathcal{F}} 1/\\binom{n}{|F|}\\le 1$, by counting maximal chains.",
+      "blurb": "If no set of a family lies in another one, then the family has at most $\\binom n{\\lfloor n/2\\rfloor}$ sets. This follows from the LYM inequality, and the inequality follows from a theorem of Bollobás on pairs of sets, which is proved with a random order.",
       "tags": [
         "classification"
       ]
@@ -71,7 +71,7 @@
       "prereqs": [
         "erdos-stone-simonovits"
       ],
-      "blurb": "Ruzsa–Szemerédi: a graph with $o(n^3)$ triangles can be made triangle-free by deleting $o(n^2)$ edges; equivalently, robust graphs are supersaturated. Szemerédi's regularity lemma decomposes any dense graph into $\\varepsilon$-regular pairs, with bounds tower-type in $\\varepsilon^{-1}$. Together these give Roth's theorem on $3$-APs.",
+      "blurb": "If a graph with $n$ vertices has few triangles compared with $n^3$, then all of them can be destroyed by taking away few edges compared with $n^2$. From this one can prove Roth’s theorem on arithmetic progressions.",
       "tags": [
         "classification",
         "foundation"

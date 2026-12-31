@@ -1,31 +1,41 @@
 {
   "topic": "computability-and-decidability",
   "title": "Computability theory",
-  "hero": "<section class=\"hero\">\n  <h1>Computability theory</h1>\n  <p class=\"sub\">What can a machine compute, and what is permanently out of reach? From Turing's tape and Kleene's recursion schemes to the diagonal that kills the halting problem, the gap between recursive and recursively enumerable, Rice's theorem, and the computability lens on Gödel — six concepts that fence off the reachable from the unreachable.</p>\n</section>",
-  "intro": "<p>An <em>algorithm</em> is something we recognise when we see it, but pinning down the notion turns out to be the deepest move in 20th-century logic. Turing's tape, Church's $\\lambda$-calculus, and Kleene's $\\mu$-recursion all converged on the same class of partial functions $\\mathbb{N}^k\\rightharpoonup\\mathbb{N}$. The Church–Turing thesis is the empirical claim that <em>any</em> reasonable model of computation lands at the same place. Once you accept this, a single counting argument — there are countably many algorithms but uncountably many functions — already guarantees most functions are not computable. The sharper question is which <em>specific</em> problems are out of reach: halting, equivalence, satisfiability, Hilbert's tenth, and (via reduction) most of the natural problems about programs themselves.</p>\n\n<div class=\"note\"><strong>Plan.</strong> Section 1 fixes a model — the Turing machine — and Section 2 shows it agrees with recursion-theoretic schemes. Section 3 runs Cantor's diagonal against the universal simulator to kill halting. Sections 4–5 unpack the consequences: r.e. but not recursive sets, the many-one degree structure, Rice's theorem. Section 6 ports halting into arithmetic to recover Gödel's incompleteness theorems.</p></div>",
+  "hero": "<section class=\"hero\">\n  <h1>Computability theory</h1>\n  <p class=\"sub\">Some questions can be answered by a machine, others cannot, however fast the machine is and however long we wait. In this chapter we say what a machine is, and then we find a clear question that no machine can answer: will this program ever stop? From there many other limits follow, even limits of proofs.</p>\n</section>",
   "sections": [
     {
       "id": "turing",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"turing\">\n<h2>1. Turing machines</h2>\n\n<p>A (deterministic, single-tape) <strong>Turing machine</strong> is a tuple $M = (Q, \\Sigma, \\Gamma, \\delta, q_0, q_{\\text{acc}}, q_{\\text{rej}})$ where $Q$ is a finite state set, $\\Sigma\\subset\\Gamma$ are the input and tape alphabets (the blank $\\sqcup\\in\\Gamma\\setminus\\Sigma$), and</p>\n\n\\[ \\delta\\colon Q\\times \\Gamma \\to Q\\times\\Gamma\\times\\{L,R\\} \\]\n\n<p>tells the machine, given its current state and the symbol under the head, which symbol to write, which way to move the head, and which state to enter next. A <strong>configuration</strong> is the triple $(q, T, h)$ recording state, full tape contents, and head position. The machine starts at $q_0$ with the input written on the leftmost cells and blanks elsewhere; it <em>accepts</em> if it reaches $q_{\\text{acc}}$, <em>rejects</em> at $q_{\\text{rej}}$, and <em>loops</em> if it never halts.</p>\n\n<div class=\"ok\"><strong>Robustness of the model.</strong> Multitape, two-stack, RAM (uniform-cost), two-counter (Minsky), and nondeterministic TMs all compute exactly the same class of <em>computable functions</em>. The <em>time</em> overhead splits into three regimes: (i) <em>polynomial</em> for multitape ↔ single-tape (quadratic), two-stack ↔ TM, and RAM ↔ TM; (ii) <em>exponential</em> for Minsky's two-counter simulation, which encodes a TM tape of $n$ cells as a single integer of size $\\sim k^n$ that the counters then unary-manipulate; (iii) <em>open</em> for DTM simulating NDTM — that gap is exactly the <strong>P vs NP</strong> question, with the best-known deterministic simulation still exponential. The empirical convergence at the level of <em>computability</em> is the content of the <strong>Church–Turing thesis</strong>: any reasonable formalism for \"effective procedure\" yields exactly this class.</div>\n\n<p>The widget below steps a tiny TM that increments a binary number written most-significant-bit-first (the units digit on the right, schoolbook style). Each press of <em>step</em> applies one transition; watch the head sweep right to find the right edge, then walk back left, flipping trailing <code>1</code>'s to <code>0</code>'s until it hits a <code>0</code> (set to <code>1</code>) or runs off the left end (write a new leading <code>1</code>).</p>\n\n"
+          "html": "<section id=\"turing\">\n<h2>1. What is a machine?</h2>\n<p>In 1936 Alan Turing asked what a person does who computes with paper and pencil. The person looks at one sign, changes it, looks at the next one, and remembers a little. From this Turing made a machine:</p>\n<ul>\n<li>It has a <strong>tape</strong> with cells. Each cell is empty or holds one of finitely many signs. The tape can be made longer whenever this is needed.</li>\n<li>It has a <strong>head</strong>, which stands at one cell.</li>\n<li>It is always in one of finitely many <strong>states</strong>. The states are its memory.</li>\n<li>A finite list of <strong>rules</strong> says what to do. The rule depends only on the state and on the sign under the head. It says which sign to write, whether to go to the left or to the right, and what the next state is. Some states mean “stop”.</li>\n</ul>\n<p>Here is a very small <strong>Turing machine</strong>. It adds $1$ to a number in binary digits. It begins at the last digit, and it has only one state besides “stop”:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>sign under the head</th><th>write</th><th>then</th></tr></thead>\n<tbody>\n<tr><th>$1$</th><td>$0$</td><td>go one cell to the left</td></tr>\n<tr><th>$0$</th><td>$1$</td><td>stop</td></tr>\n<tr><th>empty</th><td>$1$</td><td>stop</td></tr>\n</tbody></table>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "computability-turing-increment",
+          "slug": "machine-planes",
           "params": {
-            "widgetId": "w-turing",
-            "title": "Turing machine: binary increment",
-            "hint": "step through a TM adding 1 to a binary number (MSB-first)",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"tm-input\">input</label>\n    <select id=\"tm-input\">\n      <option value=\"110\">110 (= 6, MSB-first)</option>\n      <option value=\"111\" selected>111 (= 7, MSB-first)</option>\n      <option value=\"0111\">0111 (= 7)</option>\n      <option value=\"1111\">1111 (= 15, carries off the end)</option>\n    </select>\n    <button id=\"tm-step\">step</button>\n    <button id=\"tm-run\">run</button>\n    <button id=\"tm-reset\">reset</button>\n  </div>\n  <svg id=\"tm-svg\" viewBox=\"0 0 620 220\" width=\"620\" height=\"220\"><title>Turing machine increment</title></svg>\n  <div class=\"readout\" id=\"tm-out\"></div>",
-            "sectionComment": "=========================== Turing-machine widget ===========================",
-            "bodyScript": "  const svg=$('#tm-svg'), out=$('#tm-out'), inSel=$('#tm-input');\n  const stepBtn=$('#tm-step'), runBtn=$('#tm-run'), resetBtn=$('#tm-reset');\n  // Tape uses '_' for blank.\n  // States: q0 (carry, scanning right), q1 (scanning right past 0/1 to find rightmost), q2 (return to start), qH (halt).\n  // We use a simpler design: scan right to first blank, then move left, flipping 1->0 with carry, until we hit a 0 (set to 1) or a blank (write 1).\n  const TRANS = {\n    // [state, read] -> [write, move, nextState]\n    'q0,0': ['0','R','q0'],\n    'q0,1': ['1','R','q0'],\n    'q0,_': ['_','L','q1'],\n    'q1,0': ['1','L','q2'],   // found first 0 from right -> set to 1, done carrying\n    'q1,1': ['0','L','q1'],   // 1 + carry = 0, carry continues left\n    'q1,_': ['1','S','qH'],   // ran off the left end -> write a new leading 1\n    'q2,0': ['0','L','q2'],\n    'q2,1': ['1','L','q2'],\n    'q2,_': ['_','R','qH']    // returned to the left edge -> done\n  };\n  const W=620, H=220, CELL=44, CELLS=11;\n  let tape=[], head=0, state='q0', halted=false, history=[];\n\n  function loadInput(){\n    const s = inSel.value;\n    tape = ['_','_'];                 // pad left with blanks\n    for(const c of s) tape.push(c);\n    while(tape.length < CELLS+2) tape.push('_');\n    head = 2;                          // first input cell\n    state = 'q0';\n    halted = false;\n    history = [];\n  }\n\n  function step(){\n    if(halted) return;\n    const a = tape[head] || '_';\n    const key = state+','+a;\n    const t = TRANS[key];\n    if(!t){ halted=true; return; }\n    const [w, mv, ns] = t;\n    history.push({pos:head, was:a, write:w, mv, from:state, to:ns});\n    tape[head] = w;\n    if(mv==='L') head -= 1;\n    else if(mv==='R') head += 1;\n    if(head<0){ tape.unshift('_'); head=0; }\n    while(head >= tape.length) tape.push('_');\n    state = ns;\n    if(state==='qH') halted = true;\n  }\n\n  function render(){\n    svg.innerHTML='';\n    // determine viewport: show CELLS cells centered on head where possible\n    const left = Math.max(0, head - 5);\n    const padX = (W - CELLS*CELL)/2;\n    const tapeY = 90;\n    // tape cells\n    for(let i=0;i<CELLS;i++){\n      const idx = left + i;\n      const x = padX + i*CELL;\n      const sym = tape[idx] ?? '_';\n      const isHead = (idx === head);\n      svg.appendChild(SVG('rect',{\n        x, y:tapeY, width:CELL, height:CELL, rx:4,\n        fill: isHead ? 'color-mix(in srgb, var(--yellow) 12%, transparent)' : 'var(--panel2)',\n        stroke: isHead ? 'var(--yellow)' : 'var(--line)',\n        'stroke-width': isHead ? 2 : 1\n      }));\n      const t = SVG('text',{x:x+CELL/2, y:tapeY+CELL*0.62,\n        'text-anchor':'middle', 'font-size':18, 'font-weight':600,\n        fill: sym==='_' ? 'var(--mute)' : 'var(--ink)'});\n      t.textContent = sym==='_' ? '␣' : sym;\n      svg.appendChild(t);\n    }\n    // head pointer (triangle above active cell)\n    const hx = padX + (head - left)*CELL + CELL/2;\n    svg.appendChild(SVG('path',{\n      d:`M${hx-9} ${tapeY-6} L${hx+9} ${tapeY-6} L${hx} ${tapeY+4} z`,\n      fill:'var(--yellow)'\n    }));\n    // state badge\n    const stateColor = halted ? 'var(--green)' : (state==='q1' ? 'var(--pink)' : (state==='q2' ? 'var(--cyan)' : 'var(--blue)'));\n    svg.appendChild(SVG('rect',{x:30, y:30, width:140, height:36, rx:6,\n      fill:'var(--panel2)', stroke:stateColor, 'stroke-width':2}));\n    const st = SVG('text',{x:100, y:54, 'text-anchor':'middle','font-size':16,\n      'font-weight':700, fill:stateColor});\n    st.textContent = halted ? 'q_H (halted)' : state;\n    svg.appendChild(st);\n    // legend / role hint\n    const hintY = 175;\n    const role = halted\n      ? 'finished — tape holds (input + 1)'\n      : (state==='q0' ? 'q₀: scan right looking for the right-edge blank'\n        : state==='q1' ? 'q₁: walk left carrying — flip 1→0, stop when 0 becomes 1'\n        : 'q₂: walk left back to the start, no more flips');\n    const r = SVG('text',{x:W/2, y:hintY, 'text-anchor':'middle','font-size':13,\n      fill:'var(--mute)','font-style':'italic'});\n    r.textContent = role; svg.appendChild(r);\n    // tape index ticks\n    for(let i=0;i<CELLS;i++){\n      const idx = left + i;\n      const x = padX + i*CELL + CELL/2;\n      const t = SVG('text',{x, y:tapeY-14,'text-anchor':'middle','font-size':10,\n        fill:'var(--mute)'});\n      t.textContent = idx;\n      svg.appendChild(t);\n    }\n    // readout\n    const tapeStr = tape.map((c,i)=> i===head ? `[${c==='_'?'␣':c}]` : (c==='_'?'␣':c)).join(' ');\n    const last = history[history.length-1];\n    const lastStr = last ? `last: ${last.from},${last.was==='_'?'␣':last.was} → ${last.write==='_'?'␣':last.write},${last.mv},${last.to}`\n                          : 'no transitions yet';\n    out.textContent =\n      `state : ${state}${halted?'  (halted)':''}\\n` +\n      `head  : ${head}\\n` +\n      `tape  : ${tapeStr}\\n` +\n      `${lastStr}\\n` +\n      `steps : ${history.length}`;\n  }\n\n  stepBtn.addEventListener('click', ()=>{ step(); render(); });\n  runBtn.addEventListener('click', ()=>{\n    let guard = 200;\n    while(!halted && guard-- > 0) step();\n    render();\n  });\n  resetBtn.addEventListener('click', ()=>{ loadInput(); render(); });\n  inSel.addEventListener('change', ()=>{ loadInput(); render(); });\n  loadInput(); render();"
+            "widgetId": "w-co-tape",
+            "title": "A machine that adds one",
+            "hint": "tap a digit to change the input, then let the machine run",
+            "figure": "tape",
+            "controls": "<div class=\"row\" id=\"tu-s\" role=\"group\" aria-label=\"Run the machine\"><button type=\"button\" data-v=\"s\">one step</button><button type=\"button\" data-v=\"r\">back to the start</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>This is adding as we learn it at school: $1+1$ gives $0$, and we carry $1$ to the next digit.</p>\n<p>Such machines look poor, but all that a computer can do can be done by one of them, only much more slowly. Many other models were tried: machines with several tapes, the calculus of functions of Church, the recursive functions of the next section, and all programming languages. Each time the same functions came out. So we believe in the</p>\n<div class=\"ok\"><strong>Church–Turing thesis.</strong> Everything that can be computed by following fixed rules can be computed by a Turing machine.</div>\n<p>This is not a theorem, since “following fixed rules” is not a mathematical notion. But nobody has found an example against it. From now on we say “program” and need not describe the tape. A function is called <strong>computable</strong> if some program gives its value for each input and then stops.</p>\n<p>Three facts will be important. First, a program is a finite text, so we can number all programs: $1,2,3,\\dots$ Second, there is a <strong>universal</strong> program: it takes the number of a program and an input, and does what this program does. Every computer is such a machine. Third, there are more functions from $\\mathbb N$ to $\\mathbb N$ than programs, because the functions are <a href=\"./naive-set-theory.html#countable\">not countable</a>. So most functions are not computable. But which ones?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -34,7 +44,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -42,19 +60,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-turing"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -63,23 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"recursive\">\n<h2>2. Recursive and partial-recursive functions</h2>\n\n<p>Turing's tape is one model; Kleene's <strong>recursion schemes</strong> are another. The class of <em>partial recursive</em> functions $\\mathbb{N}^k\\rightharpoonup\\mathbb{N}$ is the smallest collection containing the basic functions:</p>\n<ul>\n  <li>Zero $Z(n) = 0$.</li>\n  <li>Successor $S(n) = n+1$.</li>\n  <li>Projections $P_i^k(x_1,\\ldots,x_k) = x_i$.</li>\n</ul>\n<p>and closed under three operations:</p>\n<ul>\n  <li><strong>Composition.</strong> If $g\\colon\\mathbb{N}^m\\to\\mathbb{N}$ and $h_1,\\ldots,h_m\\colon\\mathbb{N}^k\\to\\mathbb{N}$ are recursive, so is $g(h_1(\\vec x),\\ldots,h_m(\\vec x))$.</li>\n  <li><strong>Primitive recursion.</strong> Define $f$ by $f(\\vec x, 0) = g(\\vec x)$ and $f(\\vec x, n+1) = h(\\vec x, n, f(\\vec x, n))$.</li>\n  <li><strong>Unbounded minimisation ($\\mu$).</strong> $f(\\vec x) = \\mu y\\,[g(\\vec x, y) = 0]$ — the least $y\\ge 0$ with $g(\\vec x, y) = 0$, undefined if no such $y$ exists.</li>\n</ul>\n\n<p>Without the $\\mu$-operator you get the <strong>primitive-recursive</strong> functions — every member is total, and addition, multiplication, exponentiation, and bounded search all live here. With $\\mu$ you reach partial functions and exact agreement with Turing-computability.</p>\n\n<div class=\"note\"><strong>Why $\\mu$ is the bridge.</strong> Primitive recursion can simulate any <em>bounded</em> search, but Turing machines can run forever. The $\\mu$-operator is the recursion-theoretic \"while-loop\": ask $g(\\vec x,0), g(\\vec x,1),\\ldots$ until a zero appears, and accept partiality if no zero ever does. Ackermann's function is total and TM-computable but not primitive-recursive — you need $\\mu$ (or a TM, equivalently) to define it cleanly.</p></div>\n\n<p>The widget runs three small recursion schemes — the predecessor (primitive recursion), addition (primitive recursion), and a μ-search for the least $y$ with $y^2 \\ge n$. Watch the recursion stack unwind for the primitive cases; for $\\mu$, watch the linear scan halt as soon as the predicate fires.</p>\n\n"
+          "html": "<section id=\"recursive\">\n<h2>2. Loops with and without a limit</h2>\n<p>We can also build computable functions from simple pieces. We begin with the constant $0$, with $n\\mapsto n+1$, and with the functions that pick one of their inputs. We may put functions into each other. And there are two more ways to build:</p>\n<ul>\n<li><strong>Primitive recursion.</strong> We say what $f(0)$ is, and how we get $f(n+1)$ from $n$ and $f(n)$. Other inputs may be carried along. For example $m+0=m$ and $m+(n+1)=(m+n)+1$. This is a loop whose number of rounds is known before it begins.</li>\n<li><strong>Search.</strong> We look for the least $y$ with $g(y)=0$. We compute $g(0),g(1),g(2),\\dots$ until the value $0$ comes. This is a loop without a limit. One writes $\\mu y\\,[g(y)=0]$.</li>\n</ul>\n<p>In the figure we search for a number $y$ with $y^2=n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "computability-recursion-tracer",
+          "slug": "machine-planes",
           "params": {
-            "widgetId": "w-rec",
-            "title": "Recursion-scheme tracer",
-            "hint": "step a primitive recursion or a $\\mu$-search",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"rec-which\">scheme</label>\n    <select id=\"rec-which\">\n      <option value=\"pred\">predecessor: $\\mathrm{pred}(n)$</option>\n      <option value=\"add\" selected>addition: $\\mathrm{add}(m,n)$</option>\n      <option value=\"mu\">$\\mu$-search: least $y$ with $y^2\\ge n$</option>\n    </select>\n    <label for=\"rec-a\">arg 1</label>\n    <input type=\"number\" id=\"rec-a\" value=\"3\" min=\"0\" max=\"20\" style=\"width:60px\">\n    <label for=\"rec-b\">arg 2</label>\n    <input type=\"number\" id=\"rec-b\" value=\"4\" min=\"0\" max=\"20\" style=\"width:60px\">\n  </div>\n  <svg id=\"rec-svg\" viewBox=\"0 0 620 240\" width=\"620\" height=\"240\"><title>Recursion scheme trace</title></svg>\n  <div class=\"readout\" id=\"rec-out\"></div>",
-            "sectionComment": "=========================== Recursion-scheme tracer ===========================",
-            "bodyScript": "  const svg=$('#rec-svg'), out=$('#rec-out'), which=$('#rec-which');\n  const aIn=$('#rec-a'), bIn=$('#rec-b');\n\n  function tracePred(n){\n    // pred(0)=0 ; pred(n+1)=n. Pure primitive recursion.\n    const frames = [];\n    if(n===0){ frames.push({label:`pred(0)`, val:0, depth:0}); return frames; }\n    // unwind: pred(n) = h(n-1, pred(n-1)) but we only need step depth 1\n    frames.push({label:`pred(${n})`, val:null, depth:0});\n    frames.push({label:`= h(${n-1}, pred(${n-1}))`, val:null, depth:1});\n    frames.push({label:`= ${n-1}`, val:n-1, depth:1});\n    return frames;\n  }\n  function traceAdd(m, n){\n    // add(m,0)=m ; add(m,n+1) = S(add(m,n)).\n    const frames = [];\n    for(let k=n;k>=0;k--){\n      frames.push({label: k===0 ? `add(${m},0) = ${m}` : `add(${m},${k}) = S(add(${m},${k-1}))`,\n        val: null, depth: n - k});\n    }\n    // unwinding pass\n    let acc = m;\n    for(let k=1;k<=n;k++){\n      acc = acc + 1;\n      frames.push({label:`= ${acc}  (after ${k} successor)`, val:acc, depth: n - 1 + k});\n    }\n    return frames;\n  }\n  function traceMu(n){\n    // mu y . y*y >= n.\n    const frames = [];\n    let y = 0;\n    while(y*y < n && y < 50){\n      frames.push({label:`y=${y}: ${y}² = ${y*y} < ${n}, continue`, val:null, depth:y});\n      y++;\n    }\n    frames.push({label:`y=${y}: ${y}² = ${y*y} ≥ ${n}  ✓`, val:y, depth:y});\n    return frames;\n  }\n\n  function render(frames){\n    svg.innerHTML='';\n    const W=620, H=240, padL=30, padT=20;\n    const lh = 22;\n    frames.slice(0, Math.floor((H-2*padT)/lh)).forEach((f, i)=>{\n      const y = padT + i*lh;\n      const xIndent = padL + Math.min(f.depth, 8) * 14;\n      // marker dot\n      const isResult = (f.val !== null);\n      svg.appendChild(SVG('circle',{cx:xIndent-10, cy:y-4, r:3,\n        fill: isResult ? 'var(--green)' : 'var(--violet)'}));\n      const t = SVG('text',{x:xIndent, y, 'font-size':13,\n        fill: isResult ? 'var(--green)' : 'var(--ink)',\n        'font-family':'ui-monospace,monospace',\n        'font-weight': isResult ? 700 : 400});\n      t.textContent = f.label;\n      svg.appendChild(t);\n    });\n    // legend\n    svg.appendChild(SVG('circle',{cx:W-180, cy:H-18, r:4, fill:'var(--violet)'}));\n    const t1 = SVG('text',{x:W-170, y:H-14,'font-size':11, fill:'var(--mute)'});\n    t1.textContent = 'recursive call';\n    svg.appendChild(t1);\n    svg.appendChild(SVG('circle',{cx:W-90, cy:H-18, r:4, fill:'var(--green)'}));\n    const t2 = SVG('text',{x:W-80, y:H-14,'font-size':11, fill:'var(--mute)'});\n    t2.textContent = 'returned value';\n    svg.appendChild(t2);\n  }\n\n  function runIt(){\n    const a = Math.max(0, Math.min(20, parseInt(aIn.value,10)||0));\n    const b = Math.max(0, Math.min(20, parseInt(bIn.value,10)||0));\n    let frames, summary;\n    if(which.value==='pred'){\n      frames = tracePred(a);\n      bIn.disabled = true;\n      summary = `pred(${a}) = ${Math.max(0,a-1)}\\nscheme : primitive recursion (no μ)\\ntotal? : yes`;\n    } else if(which.value==='add'){\n      frames = traceAdd(a, b);\n      bIn.disabled = false;\n      summary = `add(${a},${b}) = ${a+b}\\nscheme : primitive recursion (h = S ∘ proj)\\ntotal? : yes`;\n    } else {\n      frames = traceMu(a);\n      bIn.disabled = true;\n      const y = Math.ceil(Math.sqrt(a));\n      summary = `μy.[y² ≥ ${a}] = ${y}\\nscheme : unbounded minimisation\\ntotal? : yes here, but μ in general can diverge`;\n    }\n    render(frames);\n    out.textContent = summary;\n  }\n\n  which.addEventListener('change', runIt);\n  aIn.addEventListener('input', runIt);\n  bIn.addEventListener('input', runIt);\n  runIt();"
+            "widgetId": "w-co-search",
+            "title": "Search without a limit",
+            "hint": "choose $n$ and let the search run",
+            "figure": "search",
+            "controls": "<div class=\"row\" id=\"mu-s\" role=\"group\" aria-label=\"Run the search\"><button type=\"button\" data-v=\"s\">check one more</button><button type=\"button\" data-v=\"r\">start again</button></div><div class=\"row\"><label for=\"mu-n\">$n$</label><input id=\"mu-n\" type=\"range\" min=\"0\" max=\"49\" step=\"1\" value=\"9\" aria-label=\"The number n\"><span id=\"mu-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a search may never stop. The functions that we get in this way may have no value for some inputs. They are called <strong>partial</strong>. A function that has a value everywhere is called <strong>total</strong>.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Kleene, Turing). The functions that can be built from these pieces with primitive recursion and search are exactly the partial functions that Turing machines compute.</div>\n<p>What do we lose without the search? The functions that need only primitive recursion are called <strong>primitive recursive</strong>. They are all total. Adding, multiplying, powers and the test for primes are of this kind. In 1928 Wilhelm Ackermann published a function that is total and computable, but grows faster than each primitive recursive function. So there are loops that always end, but we cannot say their length in advance in this simple way.</p>\n<p>Could there be a better language in which exactly the total computable functions can be written? No. We will see the reason in the next section: a list of all programs that always stop would lead to a contradiction.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -88,19 +109,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rec"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -109,23 +122,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"halting\">\n<h2>3. The halting problem</h2>\n\n<p>Once we have a notion of computation, the natural meta-question is: can a program decide whether another program halts? Encode every Turing machine $M$ as a string $\\langle M\\rangle$ and form the language</p>\n\n\\[ H \\;=\\; \\{\\,\\langle M, w\\rangle : M \\text{ halts on input } w\\,\\}. \\]\n\n<p>Suppose, for contradiction, $h$ is a TM that <em>decides</em> $H$: it always halts and accepts iff $\\langle M,w\\rangle\\in H$. Build a new machine $D$ that on input $\\langle M\\rangle$:</p>\n<ol>\n  <li>Runs $h$ on $\\langle M, \\langle M\\rangle\\rangle$.</li>\n  <li>If $h$ says \"halts\", $D$ enters an infinite loop. If $h$ says \"doesn't halt\", $D$ halts.</li>\n</ol>\n<p>What does $D$ do on its own code $\\langle D\\rangle$? If $D$ halts on $\\langle D\\rangle$, then $h$ on $\\langle D,\\langle D\\rangle\\rangle$ said \"halts\", so $D$ is supposed to loop — contradiction. If $D$ loops, $h$ said \"doesn't halt\", so $D$ should halt — contradiction. Either way we lose, so no such $h$ exists.</p>\n\n<div class=\"bad\"><strong>Theorem (Turing 1936).</strong> The halting problem $H$ is undecidable: no Turing machine decides it.</div>\n\n<p>The structure of the proof is <strong>Cantor's diagonal</strong> applied to the countable list of TMs. The widget below shows that diagonal explicitly: rows are machines $M_0, M_1, M_2,\\ldots$, columns are inputs $0, 1, 2, \\ldots$, and a check mark means \"this machine halts on that input\". Toggle the diagonal to see how $D$ disagrees with each $M_i$ on input $i$ — and is therefore not on any row.</p>\n\n"
+          "html": "<section id=\"halting\">\n<h2>3. Will it stop?</h2>\n<p>It would be good to have a program that looks at another program and says: “this one will stop” or “this one runs forever”. Let us suppose that there is one. We call it $\\mathsf{stops}$. For each program number $i$ and each input $j$ it answers in finite time whether program $i$ stops on input $j$. So it could fill in the following table.</p>\n<p>With its help we write a new program $D$. On input $j$ it asks $\\mathsf{stops}$ about program $j$ and input $j$, and then it does the opposite. If the answer is “stops”, then $D$ goes into a loop that never ends. If the answer is “runs forever”, then $D$ stops.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "computability-halting-diagonal",
+          "slug": "machine-planes",
           "params": {
-            "widgetId": "w-diag",
-            "title": "Diagonal table for halting",
-            "hint": "click a diagonal cell to flip it; D's row is the negation of the diagonal",
-            "bodyMarkup": "  <svg id=\"diag-svg\" viewBox=\"0 0 620 400\" width=\"620\" height=\"400\"><title>Halting diagonal table</title></svg>\n  <div class=\"readout\" id=\"diag-out\"></div>",
-            "sectionComment": "=========================== Diagonal-table widget ===========================",
-            "bodyScript": "  const svg=$('#diag-svg'), out=$('#diag-out');\n  const N = 6;\n  // halts[i][j] = does M_i halt on input j?\n  // start with a deterministic-looking pattern so diagonal is non-trivial.\n  let halts = Array.from({length:N},(_,i)=> Array.from({length:N},(_,j)=> ((i*3+j) % 5) < 3));\n  function render(){\n    svg.innerHTML='';\n    // Tall enough for the 6 rows, the D row below them and the legend under that.\n    const W=620, H=400;\n    const padL=110, padT=40, cell=44;\n    // column headers (inputs)\n    for(let j=0;j<N;j++){\n      const t = SVG('text',{x:padL+cell/2+j*cell, y:padT-14, 'text-anchor':'middle',\n        'font-size':12, fill:'var(--mute)'});\n      t.textContent = `w=${j}`;\n      svg.appendChild(t);\n    }\n    // row labels + cells\n    for(let i=0;i<N;i++){\n      const ty = padT + cell/2 + i*cell + 5;\n      const lbl = SVG('text',{x:padL-12, y:ty, 'text-anchor':'end',\n        'font-size':13, fill:'var(--violet)','font-weight':600});\n      lbl.textContent = 'M' + '₀₁₂₃₄₅₆₇₈₉'[i];\n      svg.appendChild(lbl);\n      for(let j=0;j<N;j++){\n        const x=padL+j*cell, y=padT+i*cell;\n        const onDiag = (i===j);\n        const v = halts[i][j];\n        svg.appendChild(SVG('rect',{x, y, width:cell, height:cell, rx:4,\n          fill: onDiag ? 'color-mix(in srgb, var(--yellow) 16%, transparent)' : 'var(--panel2)',\n          stroke: onDiag ? 'var(--yellow)' : 'var(--line)',\n          'stroke-width': onDiag ? 2 : 1,\n          style: onDiag ? 'cursor:pointer' : '',\n          'data-i': onDiag ? String(i) : ''\n        }));\n        const m = SVG('text',{x:x+cell/2, y:y+cell*0.62,\n          'text-anchor':'middle','font-size':16,'font-weight':700,\n          fill: v ? 'var(--green)' : 'var(--pink)',\n          'pointer-events':'none'});\n        m.textContent = v ? '✓' : '✗';\n        svg.appendChild(m);\n      }\n    }\n    // D row, immediately below M_{N-1}\n    const dy = padT + N*cell + 8;\n    const lbl = SVG('text',{x:padL-12, y:dy+cell/2+5,'text-anchor':'end',\n      'font-size':13, fill:'var(--cyan)','font-weight':700});\n    lbl.textContent = 'D';\n    svg.appendChild(lbl);\n    for(let j=0;j<N;j++){\n      const x=padL+j*cell, y=dy;\n      svg.appendChild(SVG('rect',{x, y, width:cell, height:cell, rx:4,\n        fill:'var(--panel2)', stroke:'var(--cyan)','stroke-width':1.5}));\n      const dv = !halts[j][j];\n      const m = SVG('text',{x:x+cell/2, y:y+cell*0.62,\n        'text-anchor':'middle','font-size':16,'font-weight':700,\n        fill: dv ? 'var(--green)' : 'var(--pink)'});\n      m.textContent = dv ? '✓' : '✗';\n      svg.appendChild(m);\n    }\n    // legend (viewport coords)\n    const lY = H - 8;\n    const items = [['var(--green)','✓ halts'], ['var(--pink)','✗ loops'],\n      ['var(--yellow)','diagonal (click)'], ['var(--cyan)','D = ¬diagonal']];\n    items.forEach((p,k)=>{\n      svg.appendChild(SVG('rect',{x:30+k*150, y:lY-12, width:14, height:14, rx:3,\n        fill:'transparent', stroke:p[0], 'stroke-width':1.5}));\n      const t = SVG('text',{x:48+k*150, y:lY-1,'font-size':11, fill:'var(--mute)'});\n      t.textContent = p[1]; svg.appendChild(t);\n    });\n    // readout\n    const diag = halts.map((row,i)=> row[i] ? '✓' : '✗').join(' ');\n    const drow = halts.map((row,i)=> row[i] ? '✗' : '✓').join(' ');\n    let mismatch = -1;\n    for(let i=0;i<N;i++){ if((!halts[i][i]) !== (!halts[i][i])) {} }\n    out.textContent =\n      `diagonal (M_i on i) : ${diag}\\n` +\n      `D's row (¬diagonal) : ${drow}\\n` +\n      `\\nFor every i, D disagrees with M_i on input i — so D ≠ M_i for all i.\\n` +\n      `Yet D was supposed to be in the list of all TMs. Contradiction.\\n` +\n      `\\nclick any yellow diagonal cell to flip M_i(i); D's row updates`;\n  }\n  svg.addEventListener('click', e=>{\n    const idx = e.target && e.target.getAttribute && e.target.getAttribute('data-i');\n    if(idx===null||idx==='') return;\n    const i = parseInt(idx,10);\n    halts[i][i] = !halts[i][i];\n    render();\n  });\n  render();"
+            "widgetId": "w-co-table",
+            "title": "The opposite of the diagonal",
+            "hint": "tap a cell to change whether this program stops on this input",
+            "figure": "table"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The row of $D$ differs from each row of the table in at least one place. But the table contains <em>all</em> programs, so it contains $D$. This is a contradiction. If $D$ has the number $d$, then $D$ stops on $d$ exactly if it does not stop on $d$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Turing 1936). There is no program that decides for each program and each input whether it stops.</div>\n<p>This is the <strong>halting problem</strong>. Notice what the theorem does not say. For many programs we can see at once whether they stop. There is just no method that works for all of them. It also does not help to be more clever or to use a faster computer, because the proof works for every program $\\mathsf{stops}$.</p>\n<p>The idea is the diagonal argument of Cantor, with which one shows that the <a href=\"./naive-set-theory.html#countable\">real numbers cannot be put into a list</a>. In the same way we answer the question from section 2. Suppose that a program could list all programs that compute total functions $f_1,f_2,f_3,\\dots$, and only these. Then $n\\mapsto f_n(n)+1$ would be total and computable, but it differs from each $f_n$ at the place $n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -134,23 +157,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li>Naive set theory · <a href=\"./naive-set-theory.html#countable\">Countability</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computability-and-decidability.html#godel\">Computability theory</a> · Gödel incompleteness — computability lens</div>\n    <div><a href=\"./computability-and-decidability.html#rec-vs-re\">Computability theory</a> · Recursive vs recursively enumerable</div>\n    <div><a href=\"./computability-and-decidability.html#reductions\">Computability theory</a> · Undecidability via reduction</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "widget-script",
-          "ref": "w-diag"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -159,23 +186,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rec-vs-re\">\n<h2>4. Recursive vs recursively enumerable</h2>\n\n<p>The halting problem is undecidable, but it is not \"infinitely far\" from being decidable. It is <em>semi-decidable</em>: simulate $M$ on $w$, and if it halts, accept; if it doesn't, you wait forever — but you do correctly classify every member of $H$. This is the next layer up.</p>\n\n<p>A set $A\\subseteq\\mathbb{N}$ is <strong>recursive</strong> (decidable) if its characteristic function $\\chi_A$ is computable; <strong>recursively enumerable</strong> (r.e., semi-decidable, $\\Sigma_1^0$) if there is a TM that halts exactly on inputs in $A$. Equivalently: $A$ is the range of a (partial) computable function, or $A = \\{x : \\exists y\\,T(e, x, y)\\}$ for some Turing-machine code $e$ and Kleene's $T$-predicate.</p>\n\n<div class=\"ok\"><strong>Post's theorem.</strong> $A$ is recursive iff both $A$ and $\\mathbb{N}\\setminus A$ are r.e. <em>Proof.</em> If both have semi-deciders, dovetail them on each input — exactly one halts, giving a decider. Conversely a decider yields semi-deciders for both. </div>\n\n<p>So the gap \"recursive ⊊ r.e.\" is exactly the gap between r.e. and co-r.e. The halting set $H$ is r.e. (just simulate); not recursive (Turing's theorem); and its complement $\\overline H$ is not even r.e. (a separate diagonal).</p>\n\n"
+          "html": "<section id=\"rec-vs-re\">\n<h2>4. A yes, but never a no</h2>\n<p>Can we not simply run the program and look? Let us try it with four small programs. Each one produces a sequence of numbers:</p>\n<ul>\n<li>$K$ begins with $8$ and $R$ with $3$. If the number is even, they halve it. If it is odd, they multiply it by $3$ and add $1$. They stop at $1$.</li>\n<li>$L$ begins with $3$. It doubles the number and takes the remainder after division by $7$. It stops at $1$.</li>\n<li>$Q$ begins with $2$ and always adds $2$. It stops at an odd number.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "computability-rec-vs-re-venn",
+          "slug": "machine-planes",
           "params": {
-            "widgetId": "w-venn",
-            "title": "Which answers can a machine confirm?",
-            "hint": "where does each problem belong? pick one, then tap its region",
-            "bodyMarkup": "  <div class=\"row\" id=\"venn-pick\" role=\"group\" aria-label=\"problems to place\"></div>\n  <svg id=\"venn-svg\" viewBox=\"0 0 620 340\" width=\"620\" height=\"340\"><title>Two overlapping ellipses, r.e. and co-r.e.; the overlap is the recursive sets and the space outside is neither</title></svg>\n  <div class=\"row\"><button class=\"mv-linkbtn\" id=\"venn-show\" type=\"button\">just show me</button><button class=\"mv-linkbtn\" id=\"venn-reset\" type=\"button\">start again</button></div>\n  <div class=\"readout\" id=\"venn-out\" aria-live=\"polite\"></div>",
-            "sectionComment": "=========================== Placing problems: r.e., co-r.e., both, neither ===========================",
-            "bodyScript": "  const svg=$('#venn-svg'), out=$('#venn-out'), tray=$('#venn-pick'), showB=$('#venn-show'), resetB=$('#venn-reset');\n  // re: some machine halts exactly on the yes-instances; co: the same for the\n  // no-instances. The region follows from the two. yes / no say why each holds or fails.\n  // tex: name for HTML; svg: the same in Unicode, for the figure's chips.\n  const problems = [\n    {tex:'a fixed finite set', svg:'a finite set', re:true, co:true,\n      yes:'compare the input with the list', no:'the same comparison'},\n    {tex:'halting $H$', svg:'halting H', re:true, co:false,\n      yes:'run $M$ on $w$ until it halts', no:'a machine confirming these as well would decide $H$, against Turing'},\n    {tex:'co-halting $\\\\overline H$', svg:'co-halting H̄', re:false, co:true,\n      yes:'a machine confirming these would complete a decider for $H$', no:'run $M$ on $w$ until it halts'},\n    {tex:'primes', svg:'primes', re:true, co:true,\n      yes:'trial division ends with no factor', no:'trial division finds a factor'},\n    {tex:'DFA with empty language', svg:'DFA: L(D) = ∅', re:true, co:true,\n      yes:'a finite graph search ends without reaching an accepting state', no:'the same search reaches one'},\n    {tex:'TM with empty language', svg:'TM: L(M) = ∅', re:false, co:true,\n      yes:'with the no-side below, this would decide emptiness, against Rice (§5)', no:'run $M$ on all inputs in parallel until one is accepted'},\n    {tex:'TM with nonempty language', svg:'TM: L(M) ≠ ∅', re:true, co:false,\n      yes:'run $M$ on all inputs in parallel until one is accepted', no:'with the yes-side, this would decide emptiness, against Rice (§5)'},\n    {tex:'two TMs with equal languages', svg:'TMs: L(M) = L(N)', re:false, co:false,\n      yes:'co-halting reduces to it: “run $M$ on $w$, accept” accepts nothing iff $M$ loops',\n      no:'halting reduces to it: “run $M$ on $w$, accept” accepts everything iff $M$ halts'},\n    {tex:'TM halting on every input', svg:'TM: total', re:false, co:false,\n      yes:'co-halting reduces to it: on input $n$, run $M$ on $w$ for $n$ steps and loop if it halts',\n      no:'halting reduces to it: ignore the input and run $M$ on $w$'}\n  ];\n  const regionName = {both:'recursive', re:'r.e., not recursive', co:'co-r.e., not recursive', none:'neither r.e. nor co-r.e.'};\n  const regionOf = p => p.re && p.co ? 'both' : p.re ? 're' : p.co ? 'co' : 'none';\n  const slots = { both:[[310,140],[310,172],[310,204]], re:[[118,150],[118,186]], co:[[502,150],[502,186]], none:[[96,306],[524,306]] };\n  let cur = 0, placed = problems.map(()=>false), miss = null;\n\n  // Regions as tap targets, painted from the outside in so each takes the taps on its own area.\n  // The ellipses (rx 195, ry 105, centres 225 and 395) meet at x = 310, y = 165 ± 94.5.\n  const LENS = 'M310 70.5 A195 105 0 0 1 310 259.5 A195 105 0 0 1 310 70.5 Z';\n  const shapes = [\n    ['none', 'rect', {x:10,y:12,width:600,height:318,rx:10}, 'var(--mute)'],\n    ['re', 'ellipse', {cx:225,cy:165,rx:195,ry:105}, 'var(--cyan)'],\n    ['co', 'ellipse', {cx:395,cy:165,rx:195,ry:105}, 'var(--yellow)'],\n    ['both', 'path', {d:LENS}, 'var(--green)']\n  ];\n  const regionEl = {};\n  for(const [key, tag, attrs, hue] of shapes){\n    const g = SVG('g',{class:'mv-hit',tabindex:0,role:'button','aria-label':'place it in: ' + regionName[key]});\n    g.appendChild(SVG(tag,{...attrs, fill:'var(--panel2)'}));\n    g.appendChild(SVG(tag,{...attrs, fill:hue, 'fill-opacity':key === 'none' ? 0.04 : 0.1, stroke:hue, 'stroke-width':1.6, 'stroke-dasharray':key === 'none' ? '4 4' : 'none'}));\n    g.appendChild(SVG(tag,{...attrs, class:'mv-ring'}));\n    g.addEventListener('click', ()=>place(key));\n    g.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); place(key); } });\n    svg.appendChild(g);\n    regionEl[key] = g;\n  }\n  const edge = (cx,hue) => svg.appendChild(SVG('ellipse',{cx,cy:165,rx:195,ry:105,fill:'none',stroke:hue,'stroke-width':1.6,'pointer-events':'none'}));\n  edge(225,'var(--cyan)'); edge(395,'var(--yellow)');\n  function word(x,y,s,hue){\n    const t = SVG('text',{x,y,'text-anchor':'middle','font-size':14,'font-weight':700,'pointer-events':'none',\n      fill:'color-mix(in srgb, ' + hue + ' var(--accent-text-mix), var(--ink))'});\n    t.textContent = s; svg.appendChild(t);\n  }\n  word(135,112,'r.e.','var(--cyan)'); word(485,112,'co-r.e.','var(--yellow)');\n  word(310,108,'both = recursive','var(--green)'); word(310,310,'neither','var(--mute)');\n  const chips = SVG('g',{'pointer-events':'none'}); svg.appendChild(chips);\n\n  const buttons = problems.map((p,i)=>{\n    const b = document.createElement('button');\n    b.type = 'button';\n    b.addEventListener('click', ()=>{ cur = i; miss = null; render(); });\n    tray.appendChild(b);\n    return b;\n  });\n\n  // The first clause the guess gets wrong, as a sentence.\n  function objection(p, key){\n    const re = key === 'both' || key === 're', co = key === 'both' || key === 'co';\n    if(re !== p.re) return re ? 'can any machine confirm its yes-instances? ' + cap(p.yes) + '.' : 'its yes-instances can be confirmed: ' + p.yes + '.';\n    return co ? 'can any machine confirm its no-instances? ' + cap(p.no) + '.' : 'its no-instances can be confirmed: ' + p.no + '.';\n  }\n  const cap = s => s[0].toUpperCase() + s.slice(1);\n  function place(key){\n    const p = problems[cur];\n    if(placed[cur]) return;\n    const ok = key === regionOf(p);\n    MVTeach.publish(svg, 'prediction', ok ? 'correct' : 'wrong', cur + 1);\n    if(ok){ placed[cur] = true; miss = null; } else miss = key;\n    render();\n  }\n  showB.addEventListener('click', ()=>{ placed[cur] = true; miss = null; MVTeach.publish(svg, 'prediction', 'shown', cur + 1); render(); });\n  resetB.addEventListener('click', ()=>{ placed = problems.map(()=>false); cur = 0; miss = null; render(); });\n\n  function render(){\n    buttons.forEach((b,i)=>{\n      b.classList.toggle('active', i === cur);\n      b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');\n      setMathHTML(b, (placed[i] ? '✓ ' : '') + problems[i].tex);\n    });\n    chips.innerHTML = '';\n    const used = {both:0, re:0, co:0, none:0};\n    problems.forEach((p,i)=>{\n      const key = regionOf(p), [x,y] = slots[key][used[key]++];\n      if(!placed[i]) return;\n      const on = i === cur;\n      chips.appendChild(SVG('rect',{x:x-66,y:y-14,width:132,height:28,rx:7,fill:'var(--panel)',stroke:on?'var(--violet)':'var(--line)','stroke-width':on?2.5:1.2}));\n      const t = SVG('text',{x,y:y+5,'text-anchor':'middle','font-size':13,'font-weight':on?700:400});\n      t.textContent = p.svg; chips.appendChild(t);\n    });\n    if(miss){\n      const [x,y] = {both:[310,236],re:[118,222],co:[502,222],none:[310,288]}[miss];\n      const t = SVG('text',{x,y,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))'});\n      t.textContent = '✗ not here'; chips.appendChild(t);\n    }\n    const p = problems[cur];\n    showB.hidden = placed[cur];\n    setMathHTML(out, placed[cur]\n      ? '<strong>' + cap(p.tex) + ': ' + regionName[regionOf(p)].replace(/\\.$/, '') + '.</strong><br>Yes-instances: ' + p.yes + '.<br>No-instances: ' + p.no + '.'\n      : miss ? '<strong>Not there:</strong> ' + objection(p, miss)\n      : '<strong>' + cap(p.tex) + ':</strong> can a machine confirm every yes-instance? Every no-instance?');\n  }\n  render();"
+            "widgetId": "w-co-wait",
+            "title": "How long shall we wait?",
+            "hint": "a button lets its program do one step",
+            "figure": "wait",
+            "controls": "<div class=\"row\" id=\"wa-s\" role=\"group\" aria-label=\"Run the programs\"><button type=\"button\" data-v=\"K\">$K$</button><button type=\"button\" data-v=\"L\">$L$</button><button type=\"button\" data-v=\"Q\">$Q$</button><button type=\"button\" data-v=\"R\">$R$</button><button type=\"button\" data-v=\"r\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>There are three cases. A program that has stopped has stopped: this is a sure yes. A program that comes back to exactly the same situation will repeat it forever: this is a sure no. But if a program is still running after a long time, then we know nothing. Stopping the experiment after a million steps proves only that it needs more than a million steps.</p>\n<p>We give names to this. Let $X$ be a set of natural numbers.</p>\n<ul>\n<li>$X$ is <strong>decidable</strong> if there is a program that always stops and says for each $n$ whether $n\\in X$. One also says <em>recursive</em>.</li>\n<li>$X$ is <strong>semidecidable</strong> if there is a program that stops exactly for the $n$ that are in $X$. One also says <em>recursively enumerable</em>, because $X$ is semidecidable exactly if it is empty or some program lists its elements, in any order and perhaps with repetitions.</li>\n</ul>\n<p>Let $H$ be the set of all pairs of a program and an input for which it stops, written as numbers. Then $H$ is semidecidable: just run the program. But it is not decidable.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Post). A set is decidable exactly if both the set and its complement are semidecidable.</div>\n<p><strong>Proof.</strong> A program that decides $X$ can be changed so that it runs forever instead of saying “no”, or instead of saying “yes”. Now suppose that we have a program that stops for $n\\in X$ and another one that stops for $n\\notin X$. We run both in turns, one step of the first and one step of the second. One of them must stop, and then we know the answer. $\\square$</p>\n<p>So the pairs that are <em>not</em> in $H$ do not even form a semidecidable set. No program can confirm “this one runs forever” in all cases in which it is true.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -184,23 +222,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computability-and-decidability.html#reductions\">Computability theory</a> · Undecidability via reduction</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-venn"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -209,23 +243,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reductions\">\n<h2>5. Undecidability via reduction</h2>\n\n<p>Reductions are the engine for spreading undecidability from one problem to another. For sets $A, B\\subseteq\\mathbb{N}$, write</p>\n\n\\[ A \\le_m B \\quad\\text{iff}\\quad \\exists\\,\\text{computable }f\\colon\\mathbb{N}\\to\\mathbb{N}\\text{ with } x\\in A \\iff f(x)\\in B. \\]\n\n<p>Equivalently: a black-box decider for $B$ would, via $f$, decide $A$. The point is the contrapositive: if $A$ is undecidable and $A\\le_m B$, then $B$ is undecidable too. Hardness travels upward.</p>\n\n<div class=\"ok\"><strong>Rice's theorem.</strong> Let $\\mathcal{P}$ be a non-trivial property of r.e. languages (some TM has it, some doesn't). Then $\\{\\langle M\\rangle : L(M)\\in\\mathcal{P}\\}$ is undecidable. <em>Sketch.</em> WLOG $\\emptyset\\notin\\mathcal{P}$; pick $M_0$ with $L(M_0)\\in\\mathcal{P}$. Given $\\langle M,w\\rangle$, build $M'$ that on input $x$ first simulates $M$ on $w$ (ignoring output), then runs $M_0$ on $x$. Then $L(M') = L(M_0)$ if $M$ halts on $w$, else $\\emptyset$. So $\\langle M'\\rangle\\in\\mathcal{P}$ iff $\\langle M,w\\rangle\\in H$ — a halting reduction.</div>\n\n<p>The map $H\\le_m B$ is the swiss-army knife. Use it to kill TM-emptiness, TM-equivalence, totality, regularity, context-freeness — and via more delicate reductions, Hilbert's tenth problem (Diophantine solvability), the word problem for finitely presented groups, and Post's correspondence problem.</p>\n\n"
+          "html": "<section id=\"reductions\">\n<h2>5. From one problem to the next</h2>\n<p>Once we have one undecidable problem, we find others by <strong>reduction</strong>. Let $A$ and $B$ be sets of numbers. Suppose that there is a computable total function $f$ with</p>\n<p style=\"text-align:center\">$\\displaystyle n\\in A\\quad\\text{exactly if}\\quad f(n)\\in B.$</p>\n<p>Then each question about $A$ can be translated into a question about $B$, and we write $A\\le_mB$. If $B$ were decidable, then $A$ would be too. So if $A$ is undecidable, then $B$ is undecidable. The direction is important: we translate the problem that we know to be hard <em>into</em> the new one.</p>\n<p>The new problem may look quite different. Here is one that needs no machine at all. We have some kinds of tiles, each with an upper and a lower word. We may use each kind as often as we like. Can we put some tiles in a row such that the upper words together and the lower words together give the same text?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "computability-reduction-graph",
+          "slug": "machine-planes",
           "params": {
-            "widgetId": "w-red",
-            "title": "Reduction graph",
-            "hint": "click an arrow to read the reduction; arrows point from <em>easier</em> to <em>harder</em>",
-            "bodyMarkup": "  <svg id=\"red-svg\" viewBox=\"0 0 620 360\" width=\"620\" height=\"360\"><title>Reduction graph</title></svg>\n  <div class=\"readout\" id=\"red-out\"></div>",
-            "sectionComment": "=========================== Reduction-graph widget ===========================",
-            "bodyScript": "  const svg=$('#red-svg'), out=$('#red-out');\n  // nodes laid out manually\n  const nodes = {\n    H:    {x:120, y:150, label:'H',         color:'var(--pink)',   long:'halting problem'},\n    EMP:  {x:320, y:80,  label:'EMPTY',     color:'var(--yellow)', long:'$L(M)=\\\\emptyset$?'},\n    EQV:  {x:480, y:120, label:'EQ',        color:'var(--violet)', long:'$L(M_1)=L(M_2)$?'},\n    TOT:  {x:320, y:220, label:'TOTAL',     color:'var(--blue)',   long:'does $M$ halt on every input?'},\n    PCP:  {x:480, y:240, label:'PCP',       color:'var(--cyan)',   long:'Post correspondence problem'},\n    HIL:  {x:140, y:280, label:'HILBERT-10', color:'var(--green)', long:'Diophantine solvability'}\n  };\n  // edges A -> B mean \"A reduces to B\": A ≤_m B\n  // Then since H is undecidable, every reachable node from H along these edges is undecidable.\n  const edges = [\n    {from:'H', to:'EMP', text:'Given $\\\\langle M,w\\\\rangle$, build $M_w$ that on any input simulates $M$ on $w$ then accepts. $L(M_w) = \\\\Sigma^*$ if $M(w)\\\\downarrow$, else $\\\\emptyset$. So $\\\\langle M,w\\\\rangle\\\\in H \\\\iff \\\\langle M_w\\\\rangle\\\\notin\\\\mathrm{EMPTY}$ — a reduction from $H$ to $\\\\mathrm{EMPTY}$ (after one negation, also a reduction).'},\n    {from:'H', to:'TOT', text:'Same construction: $M_w$ is total iff $M(w)\\\\downarrow$. So $H \\\\le_m \\\\mathrm{TOTAL}$, and totality is undecidable.'},\n    {from:'EMP', to:'EQV', text:'$L(M)=\\\\emptyset \\\\iff L(M)=L(M_\\\\emptyset)$ where $M_\\\\emptyset$ rejects everything. So $\\\\mathrm{EMPTY} \\\\le_m \\\\mathrm{EQ}$.'},\n    {from:'H', to:'PCP', text:'Encode the run history of $M$ on $w$ as a Post correspondence: tile-pairs force a matching iff $M$ halts. Detailed but standard.'},\n    {from:'H', to:'HIL', text:'Matiyasevich: every r.e. set is Diophantine. So $H$ — which is r.e.-complete — reduces to \"does this polynomial have an integer root?\". Hilbert\\'s tenth problem is undecidable.'}\n  ];\n  let highlight = null;\n\n  function render(){\n    svg.innerHTML='';\n    // edges\n    edges.forEach((e,i)=>{\n      const a = nodes[e.from], b = nodes[e.to];\n      const isHL = (highlight === i);\n      drawArrow(svg, [a.x, a.y], [b.x, b.y], {\n        color: isHL ? 'var(--cyan)' : 'var(--mute)',\n        markerId: 'r-'+i,\n        width: isHL ? 2.2 : 1.4,\n        curve: 0\n      });\n      // invisible thick path for click target\n      const dx = b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1;\n      const ux=dx/L, uy=dy/L;\n      const ax=a.x+ux*22, ay=a.y+uy*22;\n      const bx=b.x-ux*22, by=b.y-uy*22;\n      svg.appendChild(SVG('path',{\n        d:`M${ax} ${ay} L ${bx} ${by}`,\n        stroke:'transparent', 'stroke-width':14,\n        style:'cursor:pointer','data-edge':String(i)\n      }));\n    });\n    // nodes\n    Object.values(nodes).forEach(n=>{\n      svg.appendChild(SVG('circle',{cx:n.x, cy:n.y, r:28,\n        fill:'var(--panel2)', stroke:n.color,'stroke-width':2}));\n      const t = SVG('text',{x:n.x, y:n.y+5,'text-anchor':'middle',\n        'font-size':12,'font-weight':700, fill:n.color});\n      t.textContent = n.label;\n      svg.appendChild(t);\n      // long name below\n      const t2 = SVG('text',{x:n.x, y:n.y+48,'text-anchor':'middle',\n        'font-size':10, fill:'var(--mute)'});\n      t2.textContent = n.long.replace(/\\\\mathrm\\{([^}]*)\\}/g,'$1').replace(/\\\\langle/g,'⟨').replace(/\\\\rangle/g,'⟩').replace(/\\\\Sigma/g,'Σ').replace(/\\\\emptyset/g,'∅').replace(/\\\\downarrow/g,'↓').replace(/\\\\iff/g,'⟺').replace(/\\\\notin/g,'∉').replace(/\\\\le_m/g,'≤ₘ').replace(/\\\\in/g,'∈').replace(/\\$/g,'');\n      svg.appendChild(t2);\n    });\n    // legend\n    // Below the lowest node (HILBERT-10 at y = 280) and its name.\n    const lY = 350;\n    const t = SVG('text',{x:30, y:lY,'font-size':11, fill:'var(--mute)','font-style':'italic'});\n    t.textContent = 'A → B means A ≤ₘ B (B is at least as hard as A).  H is undecidable, so every node here is.';\n    svg.appendChild(t);\n    // readout\n    const sel = highlight !== null ? edges[highlight] : null;\n    out.textContent = sel\n      ? `${sel.from} ≤ₘ ${sel.to}\\n\\n${sel.text.replace(/\\\\mathrm\\{([^}]*)\\}/g,'$1').replace(/\\\\langle/g,'⟨').replace(/\\\\rangle/g,'⟩').replace(/\\\\Sigma/g,'Σ').replace(/\\\\emptyset/g,'∅').replace(/\\\\downarrow/g,'↓').replace(/\\\\iff/g,'⟺').replace(/\\\\notin/g,'∉').replace(/\\\\le_m/g,'≤ₘ').replace(/\\\\in/g,'∈').replace(/\\$/g,'')}`\n      : 'click an arrow to see the reduction.\\n\\nFrom the halting problem H, undecidability flows out along ≤ₘ-arrows to: TM-emptiness, TM-equivalence, totality, Post\\'s correspondence problem, and Hilbert\\'s tenth problem.';\n  }\n\n  svg.addEventListener('click', e=>{\n    const idx = e.target && e.target.getAttribute && e.target.getAttribute('data-edge');\n    if(idx===null||idx===undefined) return;\n    highlight = parseInt(idx,10);\n    render();\n  });\n  render();"
+            "widgetId": "w-co-tiles",
+            "title": "The same text above and below",
+            "hint": "tap a tile to put it at the end of the row",
+            "figure": "tiles",
+            "controls": "<div class=\"row\" id=\"pc-t\" role=\"group\" aria-label=\"The set of tiles\"><span class=\"small\">set</span><button type=\"button\" data-v=\"one\">first</button><button type=\"button\" data-v=\"two\">second</button><button type=\"button\" data-v=\"three\">third</button></div><div class=\"row\" id=\"pc-r\" role=\"group\" aria-label=\"Change the row\"><button type=\"button\" data-v=\"r\">take the last tile away</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Post 1946). No program decides for each set of tiles whether this is possible.</div>\n<p><strong>Idea of the proof.</strong> For each program and input one can make tiles such that the only way to continue the text is to write down the run of the program, step after step. The upper line is always one step behind the lower one. It can catch up only if the program stops. So the halting problem is translated into tiles. $\\square$</p>\n<p>Many other problems are undecidable by such translations. Does an equation with integer coefficients in several unknowns have a solution in integers? Do two words in a finitely presented group give the same element? Do two programs compute the same function? And for questions about programs there is one theorem for all:</p>\n<div class=\"ok\"><strong>Theorem</strong> (Rice). Take any property of partial functions that some computable partial function has and another one has not. Then no program can decide whether the function computed by a given program has this property.</div>\n<p><strong>Proof.</strong> Let $u$ be the function without any value. Suppose that $u$ does not have the property. (Otherwise we take the opposite property.) Let $P$ be a program whose function has it. For a program $M$ and an input $w$ we write a new program: “On input $x$, first run $M$ on $w$. When it has stopped, do what $P$ does on $x$.” If $M$ stops on $w$, this computes the same as $P$ and has the property. If not, it computes $u$ and does not have it. So a decision of the property would decide the halting problem. $\\square$</p>\n<p>The theorem speaks about what a program computes and not about its text. “The program has more than $100$ lines” is easy to decide.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -234,23 +279,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complexity-theory.html#np-complete\">Complexity theory</a> · NP-completeness and Cook–Levin</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-red"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -259,23 +300,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"godel\">\n<h2>6. Gödel incompleteness — computability lens</h2>\n\n<p>Gödel's incompleteness theorems (1931) predate Turing by five years, but in hindsight the cleanest proof routes through halting. Fix a consistent, recursively axiomatised theory $T$ extending Robinson arithmetic $\\mathsf{Q}$ — strong enough to express bounded computation, weak enough that we know what its proof-search looks like.</p>\n\n<p>Inside $T$ we can encode Turing machines, configurations, and runs as natural numbers (Gödel numbering). The statement \"$M$ halts on $w$\" becomes a $\\Sigma_1$ formula:</p>\n\n\\[ \\mathrm{Halt}(\\ulcorner M\\urcorner, \\ulcorner w\\urcorner) \\;\\equiv\\; \\exists t\\, \\mathrm{Halts\\text{-}by\\text{-}step}(\\ulcorner M\\urcorner,\\ulcorner w\\urcorner, t). \\]\n\n<div class=\"bad\"><strong>First incompleteness theorem.</strong> If $T$ is recursively axiomatised and <em>$\\Sigma_1$-sound</em> (equivalently 1-consistent — every $\\Sigma_1$ sentence $T$ proves is actually true), then $T$ is incomplete: there is a true $\\Sigma_1$ sentence (about halting) that $T$ neither proves nor refutes. Bare consistency is enough to get an undecidable sentence, but identifying it as a <em>true</em> $\\Sigma_1$ statement requires the soundness hypothesis.</div>\n\n<p><em>Why:</em> if $T$ proved every true halting fact and refuted every false one, we could decide halting by alternating proof-search on $\\mathrm{Halt}$ and $\\neg\\mathrm{Halt}$ — contradicting Turing. $\\Sigma_1$-soundness is exactly what makes both branches of that proof-search trustworthy. The \"true but unprovable\" sentence Gödel produces is exactly such a missing halting fact, dressed up via the diagonal lemma so it self-references its own unprovability.</p>\n\n<div class=\"ok\"><strong>Rosser's refinement.</strong> Gödel's original proof needed $\\omega$-consistency. Rosser modified the self-referential sentence to \"for every proof of me there is a shorter refutation\", so the conclusion goes through with plain consistency.</div>\n\n<p>The <strong>second incompleteness theorem</strong> formalises the first inside $T$: from $\\mathrm{Con}(T)$ one can derive (within $T$) the unprovability of the Gödel sentence $G$, hence $G$ itself — contradicting $T\\not\\vdash G$. So $T\\not\\vdash\\mathrm{Con}(T)$.</p>\n\n"
+          "html": "<section id=\"godel\">\n<h2>6. Limits of proofs</h2>\n<p>What has this to do with proofs? A proof is a finite text, and a program can check whether each step follows the rules. So the provable sentences are semidecidable: a program can go through all texts and list what they prove.</p>\n<p>We want to speak about programs inside the theory of numbers. For this, texts must become numbers. In 1931 Kurt Gödel found a way: give each sign a number, and use the primes to keep the signs in their places.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "computability-godel-encoding",
+          "slug": "machine-planes",
           "params": {
-            "widgetId": "w-godel",
-            "title": "Gödel encoding sketch",
-            "hint": "click a layer to expand",
-            "bodyMarkup": "  <svg id=\"godel-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Gödel encoding tower</title></svg>\n  <div class=\"readout\" id=\"godel-out\"></div>",
-            "sectionComment": "=========================== Gödel-encoding widget ===========================",
-            "bodyScript": "  const svg=$('#godel-svg'), out=$('#godel-out');\n  // 4 stacked layers\n  const layers = [\n    {id:'syn', y:50,  color:'var(--violet)', name:'syntax',\n      brief:'symbols, terms, formulas, proofs',\n      detail:'Variables $x,y$, function symbols $0, S, +, \\\\cdot$, connectives $\\\\neg,\\\\land,\\\\to$, quantifiers $\\\\forall,\\\\exists$, equality. A \\\\emph{proof} is a finite list of formulas, each an axiom or a deduction from earlier lines.'},\n    {id:'num', y:120, color:'var(--cyan)',  name:'Gödel numbering',\n      brief:'$\\\\ulcorner\\\\varphi\\\\urcorner\\\\in\\\\mathbb{N}$',\n      detail:'Assign each symbol a code; encode a sequence by $2^{a_0}\\\\cdot 3^{a_1}\\\\cdot 5^{a_2}\\\\cdots$ (or any computable injection). Now \\\\emph{symbols, formulas, and proofs are all numbers}, and \\\\emph{computable} operations on them are arithmetic operations.'},\n    {id:'pf', y:190, color:'var(--yellow)', name:'$\\\\mathrm{Prov}_T(\\\\ulcorner\\\\varphi\\\\urcorner)$',\n      brief:'$\\\\Sigma_1$ provability predicate',\n      detail:'$\\\\mathrm{Prov}_T(n) \\\\equiv \\\\exists p\\\\, \\\\mathrm{IsProof}_T(p, n)$. Inside $T$ this is a $\\\\Sigma_1$ formula. The diagonal lemma builds a sentence $G$ with $T\\\\vdash G \\\\leftrightarrow \\\\neg\\\\mathrm{Prov}_T(\\\\ulcorner G\\\\urcorner)$.'},\n    {id:'hlt', y:260, color:'var(--pink)', name:'halting bridge',\n      brief:'$\\\\mathrm{Halt}\\\\le_m \\\\mathrm{Provability}$',\n      detail:'A complete sound $T$ would decide $\\\\mathrm{Halt}$ by alternating proof-search on $\\\\mathrm{Halt}$ and $\\\\neg\\\\mathrm{Halt}$. Halting is undecidable, so $T$ is incomplete: some true $\\\\Sigma_1$ sentence about halting is unprovable in $T$.'}\n  ];\n  let highlight = 'hlt';\n\n  function render(){\n    svg.innerHTML='';\n    const W=620;\n    const cx = W/2;\n    layers.forEach((L,i)=>{\n      const isHL = (highlight === L.id);\n      const w = isHL ? 480 : 380;\n      svg.appendChild(SVG('rect',{x:cx-w/2, y:L.y-22, width:w, height:50, rx:8,\n        fill: isHL ? 'color-mix(in srgb, var(--ink) 4%, transparent)' : 'var(--panel2)',\n        stroke:L.color, 'stroke-width': isHL ? 2.2 : 1.5,\n        style:'cursor:pointer','data-id':L.id}));\n      const t = SVG('text',{x:cx-w/2+18, y:L.y-2,'font-size':14,'font-weight':700,\n        fill:L.color, 'pointer-events':'none'});\n      t.textContent = clean(L.name);\n      svg.appendChild(t);\n      const t2 = SVG('text',{x:cx-w/2+18, y:L.y+18,'font-size':12,\n        fill:'var(--mute)','pointer-events':'none'});\n      t2.textContent = clean(L.brief);\n      svg.appendChild(t2);\n      // arrow down to next layer\n      if(i < layers.length-1){\n        const nextY = layers[i+1].y - 22;\n        drawArrow(svg, [cx, L.y+28], [cx, nextY], {\n          color:'var(--mute)', markerId:'g-'+i, width:1.4\n        });\n      }\n    });\n    const sel = layers.find(L => L.id === highlight) || layers[3];\n    function clean(s){ return s\n      .replace(/\\$\\$/g,'')\n      .replace(/\\$/g,'')\n      .replace(/\\\\emph\\{([^}]*)\\}/g,'$1')\n      .replace(/\\\\ulcorner/g,'⌜').replace(/\\\\urcorner/g,'⌝')\n      .replace(/\\\\mathrm\\{([^}]*)\\}/g,'$1')\n      .replace(/\\\\Sigma_1/g,'Σ₁').replace(/\\\\neg/g,'¬').replace(/\\\\vdash/g,'⊢')\n      .replace(/\\\\leftrightarrow/g,'↔').replace(/\\\\le_m/g,'≤ₘ')\n      .replace(/\\\\exists/g,'∃').replace(/\\\\forall/g,'∀')\n      .replace(/\\\\cdots/g,'⋯').replace(/\\\\cdot/g,'·').replace(/\\\\equiv/g,'≡').replace(/\\\\,/g,' ').replace(/\\\\land/g,'∧').replace(/\\\\to/g,'→')\n      .replace(/\\\\in/g,'∈').replace(/\\\\varphi/g,'φ').replace(/\\\\mathbb\\{N\\}/g,'ℕ'); }\n    const cleaned = clean(sel.detail);\n    out.textContent = `${clean(sel.name)}\\n\\n${cleaned}`;\n  }\n\n  svg.addEventListener('click', e=>{\n    const id = e.target && e.target.getAttribute && e.target.getAttribute('data-id');\n    if(!id) return;\n    highlight = id;\n    render();\n  });\n  render();"
+            "widgetId": "w-co-numbers",
+            "title": "A formula becomes a number",
+            "hint": "a button writes its sign in the next place",
+            "figure": "numbers",
+            "controls": "<div class=\"row\" id=\"go-s\" role=\"group\" aria-label=\"Write signs\"><button type=\"button\" data-v=\"1\">$0$</button><button type=\"button\" data-v=\"2\">$S$</button><button type=\"button\" data-v=\"3\">$=$</button><button type=\"button\" data-v=\"4\">$+$</button><button type=\"button\" data-v=\"r\">take the last sign away</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Here $S$ stands for “plus one”, so $S0$ is $1$. In the same way a whole proof, or the run of a program, becomes one number. The sentence “program $M$ stops on input $w$” then says: there is a number that describes a run of $M$ on $w$ up to its end. This is a sentence about natural numbers, with $+$ and $\\cdot$ only.</p>\n<p>Let $T$ be a theory about the natural numbers. We suppose that a program can recognize its axioms, that it contains simple arithmetic, and that what it proves about the stopping of programs is true.</p>\n<div class=\"ok\"><strong>First incompleteness theorem</strong> (a form with programs). There are a program $M$ and an input $w$ such that $M$ never stops on $w$, but $T$ cannot prove this.</div>\n<p><strong>Proof.</strong> Suppose that $T$ proves “$M$ never stops on $w$” whenever it is true. Then we could decide the halting problem. For given $M$ and $w$ we do two things in turns. We run $M$ on $w$, and we go through all proofs of $T$ and look for one of “$M$ never stops on $w$”. One of the two must succeed. And since $T$ proves only true sentences of this kind, the answer is right. But the halting problem is undecidable. $\\square$</p>\n<p>So this true sentence is not provable. Its opposite, “$M$ stops on $w$”, is not provable either, because it is false. We say that $T$ is <strong>incomplete</strong>. If we add the sentence as a new axiom, we get a stronger theory, and the theorem applies to it again.</p>\n<p>Notice the direction. If a program does stop, then a theory with simple arithmetic can prove it, by writing down the whole run. What cannot always be proved is that something never happens.</p>\n<p>In 1936 John Rosser showed that one can assume less: if $T$ has no contradiction, contains some simple arithmetic, and a program can recognize its axioms, then some sentence can be neither proved nor refuted. And the <strong>second incompleteness theorem</strong> of Gödel names a sentence of great interest. If such a theory is strong enough to carry out the usual proofs about proofs, for example Peano arithmetic, and has no contradiction, then it cannot prove that it has none. A way to prove it from outside is shown in <a href=\"./proof-theory.html#arithmetic\">proof theory</a>.</p>\n<p>All this is no contradiction to the <a href=\"./first-order-logic-and-completeness.html#completeness\">completeness theorem</a>. That theorem says: what is true in <em>all</em> models of $T$ is provable. Our sentence is true for the usual natural numbers, but false in some other model of $T$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -284,23 +336,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li>First-order logic and completeness · <a href=\"./first-order-logic-and-completeness.html#completeness\">Gödel's completeness theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./proof-theory.html#limits\">Proof Theory</a> · Goodstein's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "widget-script",
-          "ref": "w-godel"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -309,10 +365,17 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Once you accept the Church–Turing thesis, \"what can be computed\" stops being a soft question — it has a sharp answer, and the sharpness is what makes the rest of the theory work.</p>\n\n<h3>Complexity theory</h3>\n\n<p>Computability says <em>whether</em> a problem can be solved at all. <a href=\"./complexity-theory.html\">Complexity theory</a> says <em>how efficiently</em> — the same diagonal argument that gives the halting problem also gives the time / space hierarchy theorems.</p>\n\n<h3>First-order logic and Gödel</h3>\n\n<p><a href=\"./first-order-logic-and-completeness.html\">First-order logic</a> + Gödel-arithmetisation reduces \"$T$ proves $\\varphi$\" to a recursively enumerable but not decidable predicate; the halting problem reappears as the consistency-strength comparison theorem.</p>\n\n<h3>Type theory and proofs as programs</h3>\n\n<p><a href=\"./type-theory-and-hott.html\">Type theory</a> via Curry–Howard makes computability and provability the same activity: a term inhabiting type $A$ both witnesses the truth of $A$ and computes a value of type $A$.</p>\n\n<h3>Algorithms and number theory</h3>\n\n<p>Hilbert's tenth problem (Diophantine equations are undecidable) connects computability to <a href=\"./algebraic-number-theory.html\">number theory</a>; analogously, the word problem in groups is undecidable for finitely-presented groups but decidable for hyperbolic groups.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: Kolmogorov complexity and Chaitin's $\\Omega$ (incompleteness via algorithmic randomness); higher computability (recursion in higher types, hyperarithmetic / analytical hierarchy); reverse mathematics; computational interpretations of constructive proofs.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<p>We made precise what a machine can do, found one question that it cannot answer, and carried this limit over to tiles, programs and proofs. Some ways to continue:</p>\n<ul>\n<li><a href=\"./complexity-theory.html\">Complexity theory</a>: which problems can be solved in a reasonable time?</li>\n<li><a href=\"./proof-theory.html\">Proof theory</a>: how strong is a theory, and which true sentences does it miss?</li>\n<li><a href=\"./descriptive-set-theory.html\">Descriptive set theory</a>: sets of real numbers, sorted by how hard they are to describe.</li>\n<li><a href=\"./type-theory-and-hott.html\">Type theory</a>: a language in which every program stops, and what it gives up for this.</li>\n<li><a href=\"./algebraic-number-theory.html\">Algebraic number theory</a>: equations in integers, for which there is no general method.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
-  ],
-  "helpers": ""
+  ]
 }

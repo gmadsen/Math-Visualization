@@ -307,28 +307,6 @@ const DRIVERS = {
     assert.notEqual(host.innerHTML, before, 'sketching a stroke should re-render the widget');
   },
 
-  // Drag the puck across the pad; the engine reports the live (x, y) + regime.
-  'xy-parameter-pad'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const out = doc.getElementById(params.outputId);
-    const vb = parseViewBox(svg);
-    // pads are hard-coded in the engine (padL=52, padR=16, padT=16, padB=44);
-    // if the engine's numbers drift, the clicks below land outside the pad,
-    // the readout stays put, and this test fails loudly — acceptable coupling.
-    const bx0 = 52;
-    const bx1 = vb.w - 16;
-    const by1 = 16;
-    const by0 = vb.h - 44;
-    const before = out.innerHTML;
-    ptr(w, svg, 'pointerdown', bx0 + 0.27 * (bx1 - bx0), by1 + 0.66 * (by0 - by1));
-    const afterDown = out.innerHTML;
-    assert.notEqual(afterDown, before, 'pointerdown on the pad should update the readout');
-    assert.match(afterDown, /<b>/, 'readout should report the live coordinates');
-    ptr(w, w, 'pointermove', bx0 + 0.48 * (bx1 - bx0), by1 + 0.33 * (by0 - by1));
-    ptr(w, w, 'pointerup', bx0 + 0.48 * (bx1 - bx0), by1 + 0.33 * (by0 - by1));
-    assert.notEqual(out.innerHTML, afterDown, 'dragging the puck should keep updating the readout');
-  },
-
   // Scrub the timeline (deterministic, no rAF) and toggle Play/Pause labels.
   'animated-svg-2d'({ w, doc, params }) {
     const host = doc.getElementById(params.widgetId);
@@ -387,7 +365,6 @@ const BOOT_ONLY = [
   'ramsey-two-coloring',
   'bayes-mass-updater',
   'belief-grid-localization',
-  'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
   'cup-product-grid',
