@@ -11,9 +11,46 @@
         "fundamental-group",
         "singular-homology"
       ],
-      "blurb": "$\\pi_n(X,x_0)=[(S^n,*),(X,x_0)]$ — homotopy classes of based maps from the $n$-sphere. Eckmann–Hilton: $\\pi_n$ is abelian for $n\\ge 2$ because the two natural compositions on a double-loop space agree. Worked examples: $\\pi_n(S^n)=\\mathbb{Z}$ (Brouwer degree), $\\pi_3(S^2)=\\mathbb{Z}$ (Hopf invariant). The long exact sequence of a fibration $F\\to E\\to B$ relates $\\pi_*F$, $\\pi_*E$, and $\\pi_*B$, computing many homotopy groups by induction.",
+      "blurb": "The elements of $\\pi_n(X,x_0)$ are the maps from a cube to $X$ that send the border to $x_0$, up to homotopy. For $n\\ge2$ two small cubes can move around each other, so the group is commutative.",
       "tags": [
         "foundation",
+        "fibration",
+        "exact-sequence"
+      ]
+    },
+    {
+      "id": "ht-degree",
+      "title": "The degree of a map",
+      "anchor": "degree",
+      "prereqs": [
+        "ht-pi-n"
+      ],
+      "blurb": "The degree of a map $S^n\\to S^n$ counts with signs how often it meets a point. Maps with the same degree are homotopic, so $\\pi_n(S^n)=\\mathbb Z$. For $k\\lt n$ we have $\\pi_k(S^n)=0$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ht-hopf-map",
+      "title": "The Hopf map",
+      "anchor": "hopf",
+      "prereqs": [
+        "ht-degree"
+      ],
+      "blurb": "The map $(z,w)\\mapsto w/z$ from $S^3$ to $S^2$. Over each point lies a circle, and two of these circles are always linked. So the map is not homotopic to a constant map, and $\\pi_3(S^2)=\\mathbb Z$.",
+      "tags": [
+        "fibration"
+      ]
+    },
+    {
+      "id": "ht-fibrations",
+      "title": "Fibrations and the long exact sequence",
+      "anchor": "fibrations",
+      "prereqs": [
+        "ht-hopf-map"
+      ],
+      "blurb": "In a fibration $F\\to E\\to B$ homotopies can be lifted. The groups $\\pi_n$ of the three spaces form one long exact sequence, in which $\\partial$ lowers the degree by $1$. It gives $\\pi_n(S^3)\\cong\\pi_n(S^2)$ for $n\\ge3$.",
+      "tags": [
         "fibration",
         "exact-sequence"
       ]
@@ -23,10 +60,10 @@
       "title": "Hurewicz and Whitehead theorems",
       "anchor": "hurewicz-whitehead",
       "prereqs": [
-        "ht-pi-n",
+        "ht-fibrations",
         "singular-homology"
       ],
-      "blurb": "Hurewicz: for an $(n-1)$-connected space ($n\\ge 2$), the abelianisation map $h\\colon\\pi_n(X)\\to H_n(X;\\mathbb{Z})$ is an isomorphism — the first non-trivial homotopy group equals the first non-trivial homology group. Whitehead: a continuous map $f\\colon X\\to Y$ between connected CW complexes inducing isomorphisms on every $\\pi_n$ is a homotopy equivalence. The CW hypothesis is essential — for arbitrary spaces, isomorphism on $\\pi_*$ defines only weak equivalence, and CW-replacement (singular complex / geometric realization) is the standard fix.",
+      "blurb": "In a simply connected space the first homotopy group that is not $0$ equals the homology group of this degree. A map between connected CW complexes that is an isomorphism on all $\\pi_n$ is a homotopy equivalence.",
       "tags": [
         "foundation",
         "refinement"
@@ -34,13 +71,13 @@
     },
     {
       "id": "ht-eilenberg-maclane",
-      "title": "Eilenberg–MacLane spaces and ordinary cohomology",
+      "title": "Eilenberg–MacLane spaces",
       "anchor": "eilenberg-maclane",
       "prereqs": [
         "ht-hurewicz-whitehead",
         "cd-cup-product"
       ],
-      "blurb": "$K(G,n)$ is the (unique up to homotopy) CW complex with $\\pi_n=G$ and all other homotopy groups zero. The defining adjunction is $[X,K(G,n)]\\cong H^n(X;G)$ — singular cohomology with coefficients in $G$ is represented by $K(G,n)$. Examples: $K(\\mathbb{Z},1)=S^1$, $K(\\mathbb{Z}/2,1)=\\mathbb{RP}^\\infty$, $K(\\mathbb{Z},2)=\\mathbb{CP}^\\infty$. Postnikov tower: every connected space sits atop a tower of principal $K(\\pi_n,n)$ fibrations whose $k$-invariants live in $H^{n+1}(X_{n-1};\\pi_n)$.",
+      "blurb": "The space $K(G,n)$ has only one homotopy group, $\\pi_n=G$. The maps from $X$ to $K(G,n)$, up to homotopy, are the elements of $H^n(X;G)$. So cohomology is a part of homotopy theory.",
       "tags": [
         "cohomology",
         "universal-property",
@@ -52,10 +89,10 @@
       "title": "Stable homotopy and spectra",
       "anchor": "stable",
       "prereqs": [
-        "ht-pi-n",
+        "ht-fibrations",
         "ht-eilenberg-maclane"
       ],
-      "blurb": "Freudenthal suspension: $\\Sigma\\colon\\pi_k(S^n)\\to\\pi_{k+1}(S^{n+1})$ is an iso for $k<2n-1$, so the colimit $\\pi_k^s=\\operatorname{colim}_n\\pi_{k+n}(S^n)$ stabilises. A spectrum is a sequence of pointed spaces $\\{E_n\\}$ with structure maps $\\Sigma E_n\\to E_{n+1}$; examples include $H\\mathbb{Z}$ (Eilenberg–MacLane), $MO,MU$ (Thom spectra), $KU$ (complex $K$-theory). Generalised cohomology theories $E^n(X)=[X,E_n]$ are equivalent to spectra (Brown representability).",
+      "blurb": "The suspension $\\pi_{n+k}(S^n)\\to\\pi_{n+k+1}(S^{n+1})$ is an isomorphism for $n\\ge k+2$. The stable groups are the homotopy groups of a spectrum, and each cohomology theory comes from a spectrum.",
       "tags": [
         "cohomology",
         "classification",
@@ -64,13 +101,13 @@
     },
     {
       "id": "ht-hopf-rational",
-      "title": "Hopf fibration and rational homotopy",
+      "title": "Rational homotopy groups",
       "anchor": "hopf-rational",
       "prereqs": [
-        "ht-pi-n",
-        "cd-spectral-sequences"
+        "ht-stable",
+        "cd-cup-product"
       ],
-      "blurb": "The Hopf fibration $S^1\\to S^3\\to S^2$ generates $\\pi_3(S^2)=\\mathbb{Z}$: its homotopy class is $1$ under the Hopf invariant. Serre's mod-$\\mathcal{C}$ theory localises away small primes; rationally, Serre proved $\\pi_*(S^{2n+1})\\otimes\\mathbb{Q}=\\mathbb{Q}$ in degree $2n+1$ and zero elsewhere, while $\\pi_*(S^{2n})\\otimes\\mathbb{Q}$ has $\\mathbb{Q}$ in degrees $2n$ and $4n-1$. Sullivan's rational homotopy theory: for a simply-connected $X$ of finite $\\mathbb{Q}$-type, $\\pi_*(X)\\otimes\\mathbb{Q}$ is computable from a minimal Sullivan model of the cdga $\\Omega^*(X;\\mathbb{Q})$ — the pro-Q-completion of homotopy is a piece of commutative algebra.",
+      "blurb": "The groups $\\pi_m(S^n)$ with $m\\gt n$ are finite, except for $m=2n-1$ with $n$ even. An algebra of polynomials with a map $d$, the model of Sullivan, shows how many copies of $\\mathbb Z$ there are.",
       "tags": [
         "fibration",
         "completion"
@@ -81,10 +118,10 @@
       "title": "Loop spaces and Bott periodicity",
       "anchor": "loop",
       "prereqs": [
-        "ht-pi-n",
-        "ht-stable"
+        "ht-fibrations",
+        "ht-eilenberg-maclane"
       ],
-      "blurb": "$\\Omega X$ — the based loop space of $X$ — has $\\pi_n(\\Omega X)=\\pi_{n+1}(X)$ and an $A_\\infty$ multiplication from path concatenation; $\\Omega^n X$ is therefore an $E_n$-space, with $\\Omega^\\infty E$ the infinite loop space of a spectrum $E$. Bott periodicity: $\\Omega^8\\mathrm{O}\\simeq\\mathrm{O}$ for the stable orthogonal group and $\\Omega^2\\mathrm{U}\\simeq\\mathrm{U}$ for the stable unitary group — so the homotopy groups of $\\mathrm{O}$ and $\\mathrm{U}$ are $8$- and $2$-periodic, computing $KO^*(\\mathrm{pt})$ and $KU^*(\\mathrm{pt})$. James's splitting $\\Sigma\\Omega\\Sigma X\\simeq\\bigvee_n\\Sigma X^{\\wedge n}$ unpacks the loop-space structure of a suspension into wedge summands.",
+      "blurb": "The loops in $X$ form a space $\\Omega X$ with $\\pi_n(\\Omega X)=\\pi_{n+1}(X)$. Bott periodicity: $\\Omega^2U\\simeq U$ and $\\Omega^8O\\simeq O$, so their homotopy groups repeat after $2$ and after $8$ steps.",
       "tags": [
         "fibration",
         "classification"

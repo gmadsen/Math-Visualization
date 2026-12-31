@@ -1402,6 +1402,22 @@ const PAGES = [
     quiz: 'pure-hodge-structure',
   },
   {
+    // Homotopy theory, on the teaching patterns.
+    page: 'homotopy-theory.html',
+    interact: [
+      { widget: 'w-hm-slide', keys: '[data-key="z0"]', press: ['ArrowRight'] },
+      { widget: 'w-hm-degree', click: '#hm-c [data-v="3"]' },
+      { widget: 'w-hm-hopf', range: '#hm-e' },
+      { widget: 'w-hm-exact', click: '#hm-b [data-v="c"]' },
+      { widget: 'w-hm-balloons', click: '[data-key="b1"]' },
+      { widget: 'w-hm-extend', click: '[data-key="e2"]' },
+      { widget: 'w-hm-stable', range: '#hm-k' },
+      { widget: 'w-hm-kill', range: '#hm-y' },
+      { widget: 'w-hm-sweep', range: '#hm-t' },
+    ],
+    quiz: 'ht-pi-n',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
