@@ -338,7 +338,9 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
 // bar is one row and #toc-more is a panel behind the "more" button
 // (js/breadcrumb.js); wider it is display:contents. A topic page's section
 // anchors (`toc`) are never shown: js/sidetoc.js builds the rail from them.
-export function renderSiteBar({ contents = false, here = null, current = null, toc = null } = {}) {
+// `extra` is markup a renderer of its own adds at the end of the panel (the
+// Astro build's service mark).
+export function renderSiteBar({ contents = false, here = null, current = null, toc = null, extra = '' } = {}) {
   const barLinks = SITE_BAR.map(([page, label]) =>
     `<a class="nav-link" href="./${page}"${page === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return [
@@ -348,7 +350,7 @@ export function renderSiteBar({ contents = false, here = null, current = null, t
       `<div class="breadcrumb">${here ? `<span class="bc-here">${escapeText(here)}</span>` : ''}</div>` +
       '<div class="toc-more" id="toc-more">' +
       '<form class="bar-search" role="search" action="./search.html"><input type="search" name="q" placeholder="Search the notebook" aria-label="Search the notebook"></form>' +
-      `<span class="nav-links">${barLinks}</span><span class="mv-reader-menu"></span></div>`,
+      `<span class="nav-links">${barLinks}</span><span class="mv-reader-menu"></span>${extra}</div>`,
     ...(toc ? [toc] : []),
     '<button type="button" class="toc-more-btn" aria-expanded="false" aria-controls="toc-more" aria-label="More: search, site pages and display">⋯</button>',
     '</nav>',
@@ -365,7 +367,7 @@ function renderBodyOpen(doc, ctx, bodyText) {
     ...(/\bmake3DDraggable\b/.test(bodyText) ? ['<script src="./js/page-helpers-3d.js"></script>'] : []),
     ...(doc.helpers ? [`<script>\n${doc.helpers}\n</script>`] : []),
     '',
-    renderSiteBar({ contents: true, toc: renderToc(doc) }),
+    renderSiteBar({ contents: true, toc: renderToc(doc), extra: ctx.barExtra }),
     '',
     '<aside class="sidetoc" id="sidetoc-aside" aria-label="Contents"></aside>',
     '',
@@ -421,7 +423,8 @@ function renderQuizInit(topic) {
  * `sectionsHtml` is the already rendered section bodies (the shell needs it to
  * decide which scripts the page loads). scripts/build-pages.mjs writes them as
  * shellParts() joins them; the Astro build (app/src/lib/topic.ts) puts them in
- * its own <head> and <body>, so both render one shell.
+ * its own <head> and <body>, so both render one shell. `ctx.barExtra` is
+ * markup to add to the top bar's panel (renderSiteBar's `extra`).
  */
 export function shellPage(doc, sectionsHtml, ctx) {
   const section = ctx.sectionOf.get(doc.topic);

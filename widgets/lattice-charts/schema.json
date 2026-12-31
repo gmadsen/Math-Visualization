@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/lattice-charts/schema.json",
+  "title": "lattice-charts widget params",
+  "description": "Four charts about the geometry of numbers. A figure module (js/figures/lattice-charts.mjs, on JSXGraph): the build draws its static form, the module makes it live. The mathematics and the goals live in js/figures/lattice-charts-scene.mjs, not in params.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "drag",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "mode",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; the other ids are derived from it (`<id>-board`, `<id>-reset`, `<id>-teach`, `<id>-out`, and one per slider or button)."
+    },
+    "mode": {
+      "enum": [
+        "body",
+        "basis",
+        "pack",
+        "flow"
+      ],
+      "description": "body: an ellipse and the integer points. basis: two vectors of a lattice and their parallelogram. pack: the disc packing of a lattice in the plane. flow: a lattice made from a number, squeezed along one axis and stretched along the other. Each has three goals, one of them impossible."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths. The static form shows its own note instead."
+    }
+  }
+}
