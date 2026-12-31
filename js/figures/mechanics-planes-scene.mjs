@@ -308,7 +308,7 @@ export const FIGURES = {
       const V = view(fig, 145, 140, 214, [0.5, 0], 0.56), s = fig.control('ki-k', 2), out = fig.control('ki-k-v'); /** @type {Pt} */ let z = [0.5, 0.35]; const K = () => +s.value / 4, change = () => { goals.update(); draw(); }, W = () => kicked(K(), z), wide = () => spread(W().map((w) => w[1])), turn = () => spread(W().map((w) => w[0])); s.addEventListener('input', change);
       function draw() {
         fig.clear(); out.textContent = num(K()); V.frame(0.25); const w = W(); V.region(specks(w.map(([q, p]) => [q - Math.floor(q), p - Math.floor(p + 0.5)]), 0.005), { fill: paint('blue'), stroke: 'none' });
-        V.drag('z', 'the starting state', z, { step: 0.05, ok: (/** @type {Pt} */ x) => x[0] > 0.04 && x[0] < 0.96 && Math.abs(x[1]) < 0.46 }, (/** @type {Pt} */ x) => { z = [+x[0].toFixed(2), +x[1].toFixed(2)]; change(); }); V.small([1, 0], 'q', 7, 4); V.small([0, 0.5], 'p', 0, -4);
+        V.drag('z', 'the starting state', z, { step: 0.05, ok: (/** @type {Pt} */ x) => x[0] > 0.04 && x[0] < 0.96 && Math.abs(x[1]) < 0.46 }, (/** @type {Pt} */ x) => { z = [+x[0].toFixed(2), +x[1].toFixed(2)]; change(); }); V.small([1, 0], 'q', 7, -5); V.small([0, 0.5], 'p', -7, 13);
         const l = lines(fig, 312); l(46, `strength of the kicks ${num(K())}`); l(70, `start ${pair(z)}`, bold('yellow')); l(118, 'the momentum moves', bold('blue')); l(142, `between ${num(Math.min(...w.map((x) => x[1])))} and ${num(Math.max(...w.map((x) => x[1])))}`, bold('blue')); l(190, turn() < 1 ? 'the angle swings to and fro' : 'the angle goes round'); l(226, 'after 600 kicks');
       }
       const start = (/** @type {number} */ v, /** @type {Pt} */ w) => () => { s.value = v; z = w; };
