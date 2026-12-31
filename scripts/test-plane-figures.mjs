@@ -16,6 +16,7 @@ import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, s
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as CONVEX, PAIRS, PRICES, RULES, bent, center as centralPoint, chordGap, descent, gap as setGap, nearest as nearestInTriangle, noisy, psd, shrink, slopes as slopesAt, spans } from '../js/figures/convex-planes-scene.mjs';
+import { FIGURES as ALGEBRAIC, OFFSETS, double as doubleCover, ell, forbidden, meet as meetQuartic, monomial, orders, oval, pinch, planeGenus, poly, quartic, zerosOf } from '../js/figures/curve-planes-scene.mjs';
 import { FIGURES as SYMPLECTIC, FLOWS, FORCES, PAIRS as BRACKETS, area as signedArea, follow as flowPath, omega, section as cylinderCurve, shadow, spin, zeros as cylinderZeros } from '../js/figures/symplectic-planes-scene.mjs';
 import { CUBICS as REP_CUBICS, CURVES as REP_CURVES, FIGURES as GALOIS_REP, GROUPS as INERTIA, PRIMES as FIRST_PRIMES, average, fixedVectors, inBasis, points as pointsModulo, powerTrace, roots as rootsOfCubic } from '../js/figures/galois-rep-planes-scene.mjs';
 import { FIGURES as HYPERBOLIC, act, angle as cornerAngle, cayley, detour, distance, inTile, segment as arc, semicircle } from '../js/figures/hyperbolic-planes-scene.mjs';
@@ -38,7 +39,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'information-planes': INFORMATION, 'projective-planes': PROJECTIVE, 'hyperbolic-planes': HYPERBOLIC, 'galois-rep-planes': GALOIS_REP, 'convex-planes': CONVEX, 'symplectic-planes': SYMPLECTIC, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'information-planes': INFORMATION, 'projective-planes': PROJECTIVE, 'hyperbolic-planes': HYPERBOLIC, 'galois-rep-planes': GALOIS_REP, 'convex-planes': CONVEX, 'symplectic-planes': SYMPLECTIC, 'curve-planes': ALGEBRAIC, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -383,6 +384,25 @@ for (const [page, figures] of Object.entries(PAGES)) {
     });
   }
 }
+
+test('algebraic curves: genus, orders, lines, covers and pinched surfaces', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map(planeGenus), [0, 0, 1, 3, 6, 10]);
+  // A function has as many zeros as poles, and y² = f gives the orders of f.
+  for (const k of [[1, 0, 0, 0], [0, -1, 1, 1], [1, 1, -1, -1]]) assert.equal(orders(k).reduce((s, x) => s + x, 0), 0);
+  assert.deepEqual(orders([0, 0, 0, 2]), orders([1, 1, 1, 0]).map((x, i) => x + (i < 2 ? 2 : i === 5 ? -4 : 0)));
+  // Exactly g orders are missing, all below 2g, and Riemann-Roch holds above 2g - 2 and with K = (2g - 2)P.
+  for (let g = 1; g <= 4; g++) { const gaps = Array.from({ length: 30 }, (_, n) => n).filter((n) => !monomial(g, n)); assert.equal(gaps.length, g); assert.ok(gaps.every((n) => n < 2 * g)); for (let n = 0; n <= 2 * g - 2; n++) assert.equal(ell(g, n) - ell(g, 2 * g - 2 - n), n + 1 - g); for (let n = 2 * g - 1; n < 20; n++) assert.equal(ell(g, n), n + 1 - g); for (let n = 0; n <= 2 * g - 2; n++) assert.equal(forbidden(g, n, ell(g, n)), ''); }
+  assert.equal(forbidden(4, 2, 3), 'clifford'); assert.equal(forbidden(4, 6, 2), 'partner'); assert.equal(forbidden(4, 0, 2), 'zero');
+  // The common points of the lines lie on the quartic, and on a bitangent the quartic keeps its sign.
+  for (const z of oval()) near(quartic(z), 0, 1e-9);
+  for (const way of ['flat', 'slope']) { let two = 0; for (const b of OFFSETS[way]) { const at = (/** @type {number} */ x) => quartic([x, way === 'flat' ? b : x + b]), M = meetQuartic(way, b); let turns = 0; for (let i = 0; i < 6000; i++) if (at(-1.5 + i / 2000 + 1e-5) * at(-1.5 + (i + 1) / 2000 + 1e-5) < 0) turns++; assert.equal(M.filter((p) => p.m === 1).length, turns); for (const p of M) near(quartic(p.z), 0, 1e-8); if (M.length === 2 && M.every((p) => p.m === 2)) two++; } assert.equal(two, 2); }
+  for (const [r, s] of [[-1.5, 0.5], [1, 1], [0, 2], [0.5, 0.5]]) assert.equal(zerosOf(r, s, [-3, -2, -1, 0, 1, 2, 3]).reduce((n, p) => n + p.points * p.order, 0), 4);
+  for (let n = 3; n <= 9; n++) { const { all, over, g } = doubleCover(n); assert.equal(all, n + 2 - over); assert.equal(2 * g - 2, -4 + all); }
+  near(poly(3, [1, 2]), 2);
+  // The genus of the pieces, the nodes and the closed ways of the graph give 3, and every piece is stable.
+  for (let m = 0; m < 64; m++) { const { pieces, nodes } = pinch(Array.from({ length: 6 }, (_, i) => !!(m & (1 << i)))); assert.equal(pieces.reduce((s, p) => s + p.g, 0) + nodes.length - pieces.length + 1, 3); for (const p of pieces) assert.ok(Number.isInteger(p.g) && p.g >= 0 && 2 * p.g - 2 + p.holes > 0); }
+});
 
 test('symplectic manifolds: flows, brackets, shadows and common points', () => {
   const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), h = 1e-5, D = (/** @type {(z: [number, number]) => number} */ f, /** @type {[number, number]} */ [q, p]) => [(f([q + h, p]) - f([q - h, p])) / (2 * h), (f([q, p + h]) - f([q, p - h])) / (2 * h)];

@@ -1156,6 +1156,22 @@ const PAGES = [
     interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
   },
   {
+    // Algebraic curves of higher genus, on the teaching patterns.
+    page: 'algebraic-curves-higher-genus.html',
+    interact: [
+      { widget: 'w-ac-roots', drag: '#w-ac-roots-board [data-key="a"]', by: [30, 0] },
+      { widget: 'w-ac-triangle', range: '#tr-d' },
+      { widget: 'w-ac-divisor', range: '#di-m' },
+      { widget: 'w-ac-poles', range: '#po-n' },
+      { widget: 'w-ac-ladder', drag: '#w-ac-ladder-board [data-key="D"]', by: [34, -34] },
+      { widget: 'w-ac-quartic', click: '#qu-w [data-v="slope"]' },
+      { widget: 'w-ac-infinity', range: '#in-n' },
+      { widget: 'w-ac-forms', drag: '#w-ac-forms-board [data-key="r"]', by: [36, 0] },
+      { widget: 'w-ac-pinch', click: '#w-ac-pinch-board [data-key="c1"]' },
+    ],
+    quiz: 'smooth-projective-curve',
+  },
+  {
     // Symplectic manifolds, on the teaching patterns.
     page: 'symplectic-manifolds.html',
     interact: [
