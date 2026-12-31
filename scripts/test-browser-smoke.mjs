@@ -749,6 +749,24 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Number theory. The figure module js/figures/lattice-charts.mjs: two vectors of a lattice, Minkowski's theorem, disc packings, a lattice in motion.
+    page: 'geometry-of-numbers.html',
+    interact: [
+      { widget: 'w-basis', keys: '[data-mark="u"]', press: ['ArrowLeft'] },
+      { widget: 'w-basis', keys: '[data-mark="v"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-body', keys: '#w-body-a', press: Array(7).fill('ArrowLeft') },
+      { widget: 'w-body', keys: '#w-body-b', press: Array(3).fill('ArrowRight') },
+      { widget: 'w-body', keys: '#w-body-d', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-squares', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-squares', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-pack', keys: '[data-mark="z"]', press: [...Array(4).fill('ArrowRight'), ...Array(7).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-flow', keys: '#w-flow-k', press: ['ArrowRight', 'ArrowRight'] },
+      { widget: 'w-flow', keys: '#w-flow-t', press: Array(67).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-basis#1 met', 'goal w-body#1 met', 'prediction w-squares#2 correct', 'goal w-pack#1 met', 'goal w-flow#1 met'],
+    quiz: 'gn-lattice',
+  },
+  {
     // Geometry and topology. The figure module js/figures/torus-charts.mjs: orbits of a rotation, Hofstadter's butterfly, the distance formula, Weyl's law.
     page: 'noncommutative-geometry.html',
     interact: [
@@ -2168,6 +2186,7 @@ const PHONE_PAGES = [
   { page: 'operads.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pentagon', 'at'], ['w-swap', 'two']], 'w-swap') },
   { page: 'quiver-representations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-form', 'd'], ['w-knit', 'M']], 'w-form') },
   { page: 'noncommutative-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-butterfly', 'at'], ['w-slope', 'f3']], 'w-slope') },
+  { page: 'geometry-of-numbers.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-basis', 'u'], ['w-pack', 'z']], 'w-basis') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

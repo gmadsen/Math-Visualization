@@ -1,0 +1,338 @@
+{
+  "topic": "geometry-of-numbers",
+  "quizzes": {
+    "gn-lattice": {
+      "title": "Lattices, bases and cells",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the area of a cell of the lattice with the basis $(4,1)$, $(1,3)$?",
+          "answer": 11,
+          "tol": 1e-06,
+          "explain": "$4\\cdot3-1\\cdot1=11$.",
+          "hint": "Compute a determinant."
+        },
+        {
+          "type": "mcq",
+          "q": "Which pair is a basis of $\\mathbb Z^2$?",
+          "choices": [
+            "$(3,1)$ and $(1,3)$",
+            "$(7,5)$ and $(4,3)$",
+            "$(2,0)$ and $(0,2)$"
+          ],
+          "answer": 1,
+          "explain": "$7\\cdot3-5\\cdot4=1$. The other two determinants are $8$ and $4$.",
+          "hint": "The determinant must be $\\pm1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two vectors $u,v$ of a lattice span a parallelogram with the area of three cells. What do we know?",
+          "choices": [
+            "The integer combinations of $u$ and $v$ are one third of the lattice.",
+            "One of the vectors is three times as long as it should be.",
+            "$u$ and $v$ lie on one line."
+          ],
+          "answer": 0,
+          "explain": "They form a lattice with cells three times as large, so the points are three times as rare.",
+          "hint": "How rare are the points that $u$ and $v$ reach?"
+        }
+      ]
+    },
+    "gn-body": {
+      "title": "Minkowski’s convex body theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A lattice in $\\mathbb R^3$ has the determinant $5$. From which volume on must a convex, symmetric body contain a second lattice point?",
+          "answer": 40,
+          "tol": 1e-06,
+          "explain": "$2^3\\cdot5=40$. For a larger volume the theorem applies.",
+          "hint": "Use $2^n\\det\\Lambda$."
+        },
+        {
+          "type": "mcq",
+          "q": "A long strip runs between two rows of lattice points and contains none. Why is this no contradiction to the theorem?",
+          "choices": [
+            "It is not symmetric about $0$.",
+            "It is not convex.",
+            "It is not large enough."
+          ],
+          "answer": 0,
+          "explain": "A symmetric set that is convex and not empty contains $0$. This strip does not.",
+          "hint": "Which condition does it violate?"
+        },
+        {
+          "type": "mcq",
+          "q": "A convex, symmetric body in the plane has the area $3.8$. The lattice is $\\mathbb Z^2$. Does it contain a point besides $0$?",
+          "choices": [
+            "It depends on the body.",
+            "Always.",
+            "Never."
+          ],
+          "answer": 0,
+          "explain": "The square with the centre $0$ and the side $\\sqrt{3.8}\\approx1.95$ contains none. The long rectangle $|x|\\le2$, $|y|\\le0.475$ contains $(1,0)$.",
+          "hint": "The theorem says nothing below $4$."
+        }
+      ]
+    },
+    "gn-squares": {
+      "title": "Sums of squares from a lattice",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which of these primes is a sum of two squares?",
+          "choices": [
+            "$23$",
+            "$31$",
+            "$29$"
+          ],
+          "answer": 2,
+          "explain": "$29=4\\cdot7+1=25+4$. The others leave the remainder $3$.",
+          "hint": "Divide by $4$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof the area of the disc must be larger than $4p$. Which fact do we use?",
+          "choices": [
+            "$2\\pi\\gt4$",
+            "$p\\gt4$",
+            "$u^2\\lt p$"
+          ],
+          "answer": 0,
+          "explain": "The disc has the area $2\\pi p$, because its radius is $\\sqrt{2p}$.",
+          "hint": "Compute the area of the disc."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\alpha=\\sqrt2$. For which $q$ between $1$ and $5$ is $|q\\alpha-p|\\lt\\tfrac1{10}$, for a suitable integer $p$?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$5\\sqrt2\\approx7.071$, so $p=7$. For $q=1,2,3,4$ the distances to the nearest integer are about $0.41$, $0.17$, $0.24$ and $0.34$.",
+          "hint": "Compute the first multiples of $1.41421$."
+        }
+      ]
+    },
+    "gn-minima": {
+      "title": "Successive minima",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $\\Lambda$ consist of the points $(2m,5n)$ with integers $m,n$, and let $K$ be the unit disc. What is $\\lambda_2$?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$\\lambda_1=2$ with $(2,0)$. A second direction appears with $(0,5)$.",
+          "hint": "When does the disc reach a point that is not on the line of the first one?"
+        },
+        {
+          "type": "mcq",
+          "q": "A lattice in the plane has the determinant $1$ and a vector of the length $\\tfrac1{100}$. What follows for $\\lambda_2$?",
+          "choices": [
+            "It is smaller than $1$.",
+            "It is at least $\\tfrac{200}\\pi$.",
+            "Nothing."
+          ],
+          "answer": 1,
+          "explain": "$\\lambda_1\\lambda_2\\pi\\ge2$ and $\\lambda_1\\le\\tfrac1{100}$.",
+          "hint": "Use the lower bound of the second theorem for the unit disc."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the example in dimension $5$ show?",
+          "choices": [
+            "Vectors that realize the successive minima need not be a basis.",
+            "The second theorem is false there.",
+            "There are lattices without a basis."
+          ],
+          "answer": 0,
+          "explain": "The unit vectors span only a part of the lattice, the integer points.",
+          "hint": "Which points do the unit vectors reach?"
+        }
+      ]
+    },
+    "gn-reduction": {
+      "title": "Lattice reduction and LLL",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "One step of the reduction: $u=(2,1)$ and $v=(7,4)$. Which integer $k$ makes $v-ku$ as short as possible?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$\\langle u,v\\rangle/\\langle u,u\\rangle=18/5=3.6$, and the nearest integer is $4$. So $v-4u=(-1,0)$.",
+          "hint": "Round $\\langle u,v\\rangle/\\langle u,u\\rangle$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does LLL give in high dimensions?",
+          "choices": [
+            "always a shortest vector",
+            "a vector that is at most $2^{(n-1)/2}$ times too long",
+            "a basis of orthogonal vectors"
+          ],
+          "answer": 1,
+          "explain": "The bound grows with $n$, but the algorithm is fast.",
+          "hint": "Read the theorem again."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the reduction in the plane come to an end?",
+          "choices": [
+            "After two steps the angle is always $90$ degrees.",
+            "The determinant gets smaller in each step.",
+            "At each exchange the shorter vector gets shorter, and a disc contains only finitely many lattice points."
+          ],
+          "answer": 2,
+          "explain": "The determinant stays the same. The lengths of $u$ decrease, and there are only finitely many possible values below the first one.",
+          "hint": "What gets smaller?"
+        }
+      ]
+    },
+    "gn-packing": {
+      "title": "Lattice packings and the Hermite constant",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the density of the packing of discs around the points of $\\mathbb Z^2$? Give two decimals.",
+          "answer": 0.7853981634,
+          "tol": 0.006,
+          "explain": "The radius is $\\tfrac12$, and the area is $\\tfrac\\pi4\\approx0.785$ per cell.",
+          "hint": "One disc belongs to each cell."
+        },
+        {
+          "type": "mcq",
+          "q": "A lattice in the plane has cells of the area $3$. How long can its shortest vector be at most?",
+          "choices": [
+            "$\\sqrt3\\approx1.73$",
+            "$3$",
+            "$\\sqrt{2\\sqrt3}\\approx1.86$"
+          ],
+          "answer": 2,
+          "explain": "$\\lambda_1^2\\le\\gamma_2\\det\\Lambda=\\tfrac2{\\sqrt3}\\cdot3=2\\sqrt3$.",
+          "hint": "Use $\\gamma_2=\\tfrac2{\\sqrt3}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is known about the densest lattice in the dimension $100$?",
+          "choices": [
+            "It is a product of copies of $E_8$ and others.",
+            "It has the density $2^{-100}$.",
+            "It is unknown."
+          ],
+          "answer": 2,
+          "explain": "There are only bounds from both sides.",
+          "hint": "For which dimensions is the answer known?"
+        }
+      ]
+    },
+    "gn-covering": {
+      "title": "Covering radius and the dual lattice",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the covering radius of $\\mathbb Z^4$?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{\\sqrt4}2=1$.",
+          "hint": "Which point of a cube is the farthest from the corners?"
+        },
+        {
+          "type": "mcq",
+          "q": "The dual lattice contains a vector of the length $\\tfrac1{10}$. What follows for $\\Lambda$?",
+          "choices": [
+            "It has a vector of the length $10$ at most.",
+            "Its determinant is $\\tfrac1{10}$.",
+            "It has a hole of the radius $5$ or more."
+          ],
+          "answer": 2,
+          "explain": "The layers have the distance $10$. A point in the middle of two layers has at least the distance $5$ to all lattice points.",
+          "hint": "How far apart are the layers?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can $2^{-n}$ in Minkowski’s conjecture not be replaced by a smaller number?",
+          "choices": [
+            "The volume of a cube is $2^{-n}$.",
+            "For $\\mathbb Z^n$ and $x=(\\tfrac12,\\dots,\\tfrac12)$ every product is at least $2^{-n}$.",
+            "McMullen’s method fails."
+          ],
+          "answer": 1,
+          "explain": "Each coordinate has at least the distance $\\tfrac12$ to all integers.",
+          "hint": "Look at the centre of a cube."
+        }
+      ]
+    },
+    "gn-space": {
+      "title": "The space of lattices",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A sequence of lattices with the determinant $1$ leaves every compact set. What happens to its shortest vectors?",
+          "choices": [
+            "They get arbitrarily long.",
+            "They stay bounded away from $0$.",
+            "Their lengths go to $0$."
+          ],
+          "answer": 2,
+          "explain": "This is Mahler’s theorem. They cannot get long, because of the Hermite constant.",
+          "hint": "Which sets are compact by Mahler’s theorem?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many points besides $0$ does a random lattice in $\\mathbb R^3$ with the determinant $1$ have on average in a cube with the side $2$?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "The average is the volume of the cube.",
+          "hint": "Use Siegel’s theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $\\alpha$ does the lattice in the last figure go to infinity and never come back?",
+          "choices": [
+            "for rational $\\alpha$",
+            "for badly approximable $\\alpha$",
+            "for all irrational $\\alpha$"
+          ],
+          "answer": 0,
+          "explain": "For $\\alpha=\\tfrac pq$ the point $(q,0)$ of the lattice moves to $0$. For irrational $\\alpha$ each short vector gets long again.",
+          "hint": "Which lattices contain a point on the first axis?"
+        }
+      ]
+    },
+    "gn-open": {
+      "title": "Open problems on lattices",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is known about Littlewood’s conjecture at the end of 2026?",
+          "choices": [
+            "It is proved.",
+            "It is open, but the exceptions form a very small set, if there are any.",
+            "It is refuted."
+          ],
+          "answer": 1,
+          "explain": "The set of exceptions has the Hausdorff dimension $0$. Only a stronger, uniform version was refuted.",
+          "hint": "Which version was refuted?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many integer points does the disc $x^2+y^2\\le4$ contain?",
+          "answer": 13,
+          "tol": 1e-06,
+          "explain": "$(0,0)$, four points at the distance $1$, four at $\\sqrt2$ and four at $2$. The area is $4\\pi\\approx12.6$.",
+          "hint": "Count by the distance from $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the status of Minkowski’s conjecture in the dimensions $11$ to $42$?",
+          "choices": [
+            "It is proved.",
+            "A draft claims it, but its authors have not checked it.",
+            "Counterexamples are known."
+          ],
+          "answer": 1,
+          "explain": "The draft says itself that it has not been checked.",
+          "hint": "Read the last point of the list again."
+        }
+      ]
+    }
+  }
+}
