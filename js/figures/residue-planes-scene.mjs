@@ -102,7 +102,7 @@ export const FIGURES = {
         state: () => [p, S.v],
         targets: [
           { goal: 'Take $p=13$. Find a number of order $4$.', setup: start(13, 3), check: () => need(13) || W().length === 4 || now(), hint: 'The square of such a number has the order $2$, so it is $12\\equiv-1$.', why: 'The numbers $5$ and $8$ have the order $4$. Both satisfy $g^2\\equiv-1$: so $-1$ is a square modulo $13$.' },
-          { goal: 'Take $p=19$. Find a $g$ whose powers reach all numbers.', setup: start(19, 7), check: () => need(19) || W().length === 18 || now(), hint: 'Try the small numbers first.', why: 'The numbers $2$, $3$ and $10$ do it, and outside of the slider also $13$, $14$ and $15$. In general there are $\\varphi(p-1)$ of them.' },
+          { goal: 'Take $p=19$. Find a $g$ whose powers reach all numbers.', setup: start(19, 7), check: () => need(19) || W().length === 18 || now(), hint: 'Try the small numbers first.', why: 'The numbers $2$, $3$ and $10$ do it, and outside of the slider also $13$, $14$ and $15$. In general there are $\\varphi(p-1)$ of them, as we see below.' },
           { goal: 'Take $p=13$. Find a number of order $5$.', setup: start(13, 3), impossible: true, check: () => need(13) || now(), why: 'The orders that occur are $1,2,3,4,6,12$. The order divides $p-1=12$: the powers of $g$ are a subgroup, and we use the theorem of Lagrange.' },
         ],
         onSelect: () => draw(),
@@ -176,8 +176,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [p, S.v],
         targets: [
-          { goal: 'Take $p=13$. Find an $a$ with exactly two points in the upper half.', setup: start(13, 5), check: () => need(13) || mu() === 2 || `there are $${mu()}$.`, hint: 'Small numbers $a$ stay long in the lower half.', why: 'For $a=3$ the points are $3,6,9,12,2,5$, and $9$ and $12$ lie in the upper half. So $\\mu=2$, and $3$ is a square modulo $13$: $4^2=16\\equiv3$. The only other number with $\\mu=2$ is $a=9$.' },
-          { goal: 'Take $p=11$. Find an $a$ for which all points lie in the upper half.', setup: start(11, 5), check: () => need(11) || mu() === 5 || `there are $${mu()}$ points in the upper half.`, hint: 'The first point has the height $a$, the second one has $2a$ or $2a-11$, and so on.', why: 'For $a=10\\equiv-1$ the heights are $10,9,8,7,6$. For each $p$ the number $-1$ sends all $\\frac{p-1}2$ points to the upper half. This gives $\\bigl(\\frac{-1}p\\bigr)$ once more.' },
+          { goal: 'Take $p=13$. Find an $a$ with exactly two points in the upper half.', setup: start(13, 5), check: () => need(13) || mu() === 2 || `there are $${mu()}$.`, hint: 'Small numbers $a$ stay long in the lower half.', why: 'For $a=3$ the points are $3,6,9,12,2,5$, and $9$ and $12$ lie in the upper half. So there are two points, an even number, and $3$ is a square modulo $13$: $4^2=16\\equiv3$. We see below why this fits. The only other number with exactly two points is $a=9$.' },
+          { goal: 'Take $p=11$. Find an $a$ for which all points lie in the upper half.', setup: start(11, 5), check: () => need(11) || mu() === 5 || `there are $${mu()}$ points in the upper half.`, hint: 'The first point has the height $a$, the second one has $2a$ or $2a-11$, and so on.', why: 'For $a=10\\equiv-1$ the heights are $10,9,8,7,6$. For each $p$ the number $-1$ sends all $\\frac{p-1}2$ points to the upper half. With the lemma below this gives $\\bigl(\\frac{-1}p\\bigr)$ once more.' },
           { goal: 'Find $p$ and $a$ for which two points have the same height after the reflection.', setup: start(13, 5), impossible: true, check: () => 'all heights are different.', why: 'If $ia\\equiv\\pm ja$, then $p$ divides $i\\mp j$. But $0\\lt i+j\\lt p$ and $|i-j|\\lt p$, so $i=j$. This is the heart of the proof below.' },
         ],
         onSelect: () => draw(),
