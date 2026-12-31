@@ -245,7 +245,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Find a $u$ with the boundary $3B-3A$.', setup: start, check: () => Sx.v + Sy.v === 3 || 'the boundary is a different one.', hint: 'Each pass contributes $B-A$.', why: 'The two valleys differ by a boundary. So in homology $A$ and $B$ are the same class, and $H_0=\\mathbb Z$: the land is connected.' },
           { goal: 'Find a cycle that is not $0$.', setup: start, check: () => (!Sx.v && !Sy.v ? 'this is $0$.' : Sx.v + Sy.v === 0 || 'the boundary is not $0$.'), hint: 'The two contributions must cancel.', why: 'The lines from $A$ over $s$ to $B$ and back over $t$ form a closed loop around the hill.' },
-          { goal: 'Find a cycle that is not a multiple of the boundary of the hill.', setup: start, impossible: true, check: () => (Sx.v + Sy.v !== 0 ? 'the boundary is not $0$.' : 'this is a multiple of $s-t$.'), why: 'The cycles are $x(s-t)$, and $s-t$ is the boundary of $m$. So $H_1=0$. This is right, because the land without its holes is a disk: the hill fills the loop.' },
+          { goal: 'Find a cycle that is not a multiple of the boundary of the hill.', setup: start, impossible: true, check: () => (Sx.v + Sy.v !== 0 ? 'the boundary is not $0$.' : 'this is a multiple of $s-t$.'), why: 'The cycles are $x(s-t)$, and $s-t$ is the boundary of $m$. So $H_1=0$. This is right, because the whole map is a disk: the hill fills the loop.' },
         ],
         onSelect: () => draw(),
       });
@@ -261,7 +261,7 @@ export const FIGURES = {
       function draw() {
         S.show(num(S.v)); fig.clear(); P.path(corners(-112, -112, k, k), { close: 1, fill: 'var(--inset)', stroke: paint('mute'), 'stroke-width': 1.5 }); const f = ring(S.v); for (const h of [-2.5, -1.7, -0.5, 0.5, 1.7, 2.5]) for (const run of contour(f, h, [-0.25, 0.75, -0.25, 0.75])) P.path(run.map(at), { stroke: paint('line'), 'stroke-width': 1 }); for (const [q, h] of /** @type {[number, string][]} */ ([[1, 'blue'], [2, 'yellow']])) for (const d of descents(S.v, q)) for (const run of pieces(d.path)) P.path(run.map(at), { stroke: paint(h), 'stroke-width': 2.5 });
         PEAKS(S.v).forEach((z, i) => { const p = at(/** @type {Pt} */ ([mod(z[0] + 0.25) - 0.25, mod(z[1] + 0.25) - 0.25])); P.dot(p, 11, paint(['green', 'blue', 'yellow', 'pink'][i]), WHITE); P.text(p, String([0, 1, 1, 2][i]), { ...NUM, fill: 'var(--on-accent)', 'pointer-events': 'none' }, 0, 5); });
-        const l = lines(fig, 300), e = ends(); l(48, `tilt: ${neg(S.v)}`, BOLD); l(84, 'lines from the upper saddle', bold('yellow')); l(108, e[0] === e[1] ? `both end at the ${NAME[e[0]]}` : `end at the ${NAME[e[0]]} and the ${NAME[e[1]]}`); l(144, 'lines from the lower saddle', bold('blue')); l(168, 'both end at the minimum'); l(204, e.includes(1) ? 'not a Morse–Smale flow' : 'a Morse–Smale flow', bold(e.includes(1) ? 'pink' : 'green')); l(240, 'numbers: index');
+        const l = lines(fig, 300), e = ends(); l(48, `tilt: ${neg(S.v)}`, BOLD); l(84, 'lines from the upper saddle', bold('yellow')); l(108, e[0] === e[1] ? `both end at the ${NAME[e[0]]}` : `end at the ${NAME[e[0]]} and the ${NAME[e[1]]}`); l(144, 'lines from the lower saddle', bold('blue')); l(168, 'both end at the minimum'); l(204, e.includes(1) ? 'a line joins the two saddles' : 'no line joins the saddles', bold(e.includes(1) ? 'pink' : 'green')); l(240, 'numbers: index');
       }
       const start = (/** @type {number} */ v) => () => { S.v = v; };
       const goals = fig.goals({
@@ -295,7 +295,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Make the point in the middle a saddle.', setup: start, check: () => (same() < 3 ? 'this is not a Morse function.' : ind(2) === 1 || `the point in the middle has the index $${ind(2)}$.`), hint: 'The number $c$ must lie between $a$ and $b$.', why: 'Near the point $(0,0,1)$ we have $f=c+(a-c)x^2+(b-c)y^2$. So the index is the number of coefficients that are smaller than $c$.' },
           { goal: 'Make a circle of critical points.', setup: start, check: () => same() === 2 || (same() === 1 ? 'here all points are critical.' : 'all critical points are isolated.'), hint: 'What happens if two of the three numbers are equal?', why: 'Along the circle the function is constant. In the direction across the circle the second derivative is not $0$. Bott has extended the theory to such functions.' },
-          { goal: 'Make a Morse function on the projective plane with only two critical points.', setup: start, impossible: true, check: () => (same() < 3 ? 'this is not a Morse function.' : 'there are three critical points on the projective plane.'), why: 'No Morse function on the projective plane can do this. By the theorem of Reeb below, a closed manifold with only two critical points is homeomorphic to a sphere.' },
+          { goal: 'Make a Morse function on the projective plane with only two critical points.', setup: start, impossible: true, check: () => (same() < 3 ? 'this is not a Morse function.' : 'there are three critical points on the projective plane.'), why: 'No Morse function on the projective plane can do this. By the theorem of Reeb above, a closed manifold with only two critical points is homeomorphic to a sphere.' },
         ],
         onSelect: () => draw(),
       });
