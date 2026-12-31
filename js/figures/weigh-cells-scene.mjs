@@ -55,8 +55,8 @@ const NONE = 'this plan does not determine all three weights.';
 export const GOALS = {
   plan: [
     {
-      goal: 'Use only the left pan, and bring all three variances below $0.8\\,\\sigma^2$.',
-      check: (s) => { const q = variances(s); return s.v.includes(-1) ? 'something lies in the right pan.' : !q ? NONE : Math.max(...q) < 0.8 || worst(q); },
+      goal: 'Use only the left pan, and bring all three variances below $0.75\\,\\sigma^2$.',
+      check: (s) => { const q = variances(s); return s.v.includes(-1) ? 'something lies in the right pan.' : !q ? NONE : Math.max(...q) < 0.75 - 1e-9 || worst(q); },
       why: 'Objects weighed together share one error, but each object is now weighed several times.',
       hint: 'Weigh the objects in pairs, and use the fourth weighing as well.',
     },

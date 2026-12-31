@@ -115,7 +115,7 @@ export const GOALS = {
       goal: 'Make the sum of squares smaller than $1$.',
       impossible: true,
       check: ({ a, b }) => `the sum is $${num(errors(a, b)[0])}$.`,
-      why: 'The best line leaves $1$. This rest is the distance of the data from the plane of all lines, and no choice of $a$ and $b$ makes it smaller.',
+      why: 'The best line leaves $1$. This rest is the square of the distance of the data from the plane of all lines, and no choice of $a$ and $b$ makes it smaller.',
     },
   ],
   lever: [
@@ -135,7 +135,7 @@ export const GOALS = {
       goal: 'Leave the pink point at $x=3$ and change the slope with it.',
       impossible: true,
       check: (s) => (s.u !== 3 ? 'the point is not at $x=3$.' : 'the slope is still $0.50$.'),
-      why: 'The mean of the other places is $3$. A point there lifts the line or lowers it, but does not turn it. It has no lever.',
+      why: 'The mean of the other places is $3$. A point there lifts the line or lowers it, but does not turn it. Its leverage is the smallest possible, $\\tfrac16$.',
     },
   ],
   groups: [
@@ -155,7 +155,7 @@ export const GOALS = {
       goal: 'Make the three means equal and $F$ larger than $1$.',
       impossible: true,
       check: (s) => (s.m !== 0 ? 'the means are different.' : '$F$ is $0.00$.'),
-      why: 'Here the part between the groups is $0$. In a real experiment the measured means differ a little by chance, even if the true means are equal, and then $F$ is usually near $1$.',
+      why: 'Here the part between the groups is $0$. In a real experiment the measured means differ a little by chance, even if the true means are equal, and then $F$ is about $1$ on average. It varies a lot: values between $0$ and $4$ are common.',
     },
   ],
   shrink: [
