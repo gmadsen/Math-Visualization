@@ -6,33 +6,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $H([15:-9:24])\\in\\mathbb{P}^2(\\mathbb{Q})$. (Reduce to coprime integer coordinates first.)",
-          "answer": 8,
-          "tol": 1e-9,
-          "explain": "$\\gcd(15,9,24)=3$, so $[15:-9:24]=[5:-3:8]$. Then $H=\\max(|5|,|-3|,|8|)=8$."
+          "q": "What is $H(P)$ for the fraction $-\\frac{12}{18}$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "In lowest terms it is $-\\frac23$, and $\\max(2,3)=3$."
         },
         {
           "type": "mcq",
-          "q": "Why must we clear common factors before reading off $H$?",
+          "q": "Why do we divide by the common factor before we take the maximum?",
           "choices": [
-            "$H$ is only defined for points whose coordinates are pairwise coprime.",
-            "Projective coordinates are defined only up to a common scalar, so $\\max|x_i|$ would otherwise depend on the representative.",
-            "The naive height is multiplicative and would double-count primes in $\\gcd$."
+            "Because the coordinates of a point are only determined up to a factor",
+            "Because the maximum must be a prime number",
+            "Because otherwise the height would be negative",
+            "Because the coordinates must be positive"
           ],
-          "answer": 1,
-          "explain": "Multiplying every coordinate by a constant gives the same projective point, so a coordinate-free $H$ requires picking the smallest integer representative — equivalently, dividing through by the gcd."
+          "answer": 0,
+          "explain": "$[2:3]$ and $[4:6]$ are the same point. The definition needs one special choice of coordinates, and coprime integers are unique up to the sign."
         },
         {
           "type": "mcq",
-          "q": "In $\\mathbb{P}^1(\\mathbb{Q})$, the point $[a:b]$ with $\\gcd(a,b)=1$ corresponds to $a/b\\in\\mathbb{Q}$. Then $H([a:b])$ equals:",
+          "q": "Which number has the largest height?",
           "choices": [
-            "$|a|+|b|$",
-            "$|a|\\cdot|b|$",
-            "$\\max(|a|,|b|)$",
-            "$|a/b|$"
+            "$1000$",
+            "$\\frac{999}{1000}$",
+            "$\\frac{1}{1001}$",
+            "$-500$"
           ],
           "answer": 2,
-          "explain": "By definition $H([a:b])=\\max(|a|,|b|)$. So $H(3/4)=4$, $H(7)=H([7:1])=7$, etc."
+          "explain": "The height of $\\frac1{1001}$ is $1001$. The others have the heights $1000$, $1000$ and $500$. The size of a number and its height are different things."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We use the coordinates $\\bigl(\\frac12,\\frac13\\bigr)$ for a point of $\\mathbb P^1(\\mathbb Q)$. What is its height $H$?",
+          "choices": [
+            "$3$",
+            "$2$",
+            "$\\frac12$",
+            "$6$"
+          ],
+          "answer": 0,
+          "explain": "We multiply by $6$ and get $[3:2]$, so $H=3$.",
+          "hint": "Find coprime integer coordinates."
+        },
+        {
+          "type": "numeric",
+          "q": "The product formula: let $\\lambda=\\frac{20}{7}$. What is $|\\lambda|_2\\cdot|\\lambda|_5\\cdot|\\lambda|_7$?",
+          "answer": 0.35,
+          "tol": 0.000001,
+          "explain": "The factors are $\\frac14$, $\\frac15$ and $7$, with the product $\\frac7{20}=0.35$. Together with $|\\lambda|_\\infty=\\frac{20}7$ we get $1$.",
+          "hint": "$20=2^2\\cdot5$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many points of $\\mathbb P^1(\\mathbb Q)$ have $H(P)\\le2$?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "They are $[1:0]$, $0$, $\\pm1$, $\\pm2$ and $\\pm\\frac12$.",
+          "hint": "Do not forget the point at infinity $[1:0]$."
         }
       ]
     },
@@ -41,35 +73,79 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Northcott's finiteness theorem says that the number of $P\\in\\mathbb{P}^n(\\bar{\\mathbb{Q}})$ with $h(P)\\le B$ and $[\\mathbb{Q}(P):\\mathbb{Q}]\\le d$ is:",
+          "q": "Which numbers have the height $0$?",
           "choices": [
-            "Always zero for $B<\\log 2$.",
-            "Finite for every $B$ and $d$.",
-            "Finite if you also fix the field of definition; otherwise infinite.",
-            "Polynomial in $B$ but exponential in $d$."
+            "Only $0$",
+            "Only $0$, $1$ and $-1$",
+            "All integers",
+            "$0$ and all roots of unity"
           ],
-          "answer": 1,
-          "explain": "The whole point of Northcott is that bounding height AND degree (over $\\mathbb{Q}$) is enough — you do not have to fix the number field in advance."
+          "answer": 3,
+          "explain": "This is the theorem of Kronecker. Among the rational numbers only $0$, $1$ and $-1$ remain."
         },
         {
           "type": "mcq",
-          "q": "Why does dropping the degree bound make Northcott fail?",
+          "q": "The theorem of Northcott needs a bound for the height and one more bound. Which one?",
           "choices": [
-            "Roots of unity have height $0$ and arbitrary degree, so $\\{P:h(P)=0\\}$ is infinite in $\\bar{\\mathbb{Q}}$.",
-            "The naive height is not Galois-invariant for large extensions.",
-            "Heights on $\\mathbb{P}^n$ depend on the choice of basis once $n\\ge 2$.",
-            "There is no canonical way to define $H$ outside $\\mathbb{Q}$."
+            "A bound for the ordinary absolute value",
+            "A bound for the degree",
+            "A bound for the number of prime factors",
+            "A bound for the class number"
           ],
-          "answer": 0,
-          "explain": "All cyclotomic numbers $\\zeta_m$ have height $0$, and there are infinitely many of them across all degrees. Bounding the degree kills this."
+          "answer": 1,
+          "explain": "Without a bound for the degree there are infinitely many numbers of height $0$, the roots of unity."
         },
         {
-          "type": "numeric",
-          "q": "How many points of $\\mathbb{P}^1(\\mathbb{Q})$ have $H([a:b])\\le 2$? (Use coprime integer reps; remember $[a:b]=[-a:-b]$.)",
-          "answer": 8,
-          "tol": 0.5,
-          "hint": "List the coprime pairs $(a,b)$ with $\\max(|a|,|b|)\\le 2$, then identify $(a,b)$ with $(-a,-b)$.",
-          "explain": "The coprime pairs with $\\max(|a|,|b|)\\le 2$, taken up to sign, are $[0:1]$, $[1:0]$, $[1:1]$, $[1:-1]$, $[1:2]$, $[1:-2]$, $[2:1]$ and $[2:-1]$. These are the points $0,\\infty,\\pm1,\\pm2,\\pm\\frac12$, so there are $8$."
+          "type": "mcq",
+          "q": "Let $\\alpha=\\sqrt2$. What is $h(\\alpha)$?",
+          "choices": [
+            "$\\log2$",
+            "$\\frac12\\log2$",
+            "$2\\log2$",
+            "$0$"
+          ],
+          "answer": 1,
+          "explain": "We have $2h(\\sqrt2)=h(2)=\\log2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is $h(\\sqrt[5]{3})$?",
+          "choices": [
+            "$5\\log3$",
+            "$\\log3$",
+            "$\\frac13\\log5$",
+            "$\\frac15\\log3$"
+          ],
+          "answer": 3,
+          "explain": "With $\\alpha=\\sqrt[5]3$ we have $5h(\\alpha)=h(\\alpha^5)=h(3)=\\log3$.",
+          "hint": "Use $h(\\alpha^m)=|m|h(\\alpha)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $h(\\alpha)=h\\bigl(\\frac1\\alpha\\bigr)$ for $\\alpha\\ne0$?",
+          "choices": [
+            "Because $[\\alpha:1]=[1:\\frac1\\alpha]$, and the order of the coordinates does not matter",
+            "Because $|\\alpha|=\\bigl|\\frac1\\alpha\\bigr|$",
+            "Because $\\alpha$ and $\\frac1\\alpha$ are conjugates",
+            "Because the height is additive"
+          ],
+          "answer": 0,
+          "explain": "Scaling does not change the point, and the maximum does not depend on the order. In general $\\alpha$ and $\\frac1\\alpha$ are not conjugates."
+        },
+        {
+          "type": "mcq",
+          "q": "The proof of Kronecker's theorem uses all powers of a number $\\alpha$ with $h(\\alpha)=0$. Which fact makes the set of powers finite?",
+          "choices": [
+            "The powers are integers",
+            "The powers tend to $0$",
+            "The powers lie in one field $\\mathbb Q(\\alpha)$ and all have the height $0$",
+            "The powers are conjugates of $\\alpha$"
+          ],
+          "answer": 2,
+          "explain": "So both the height and the degree of the powers are bounded, and the theorem of Northcott applies.",
+          "hint": "Which two bounds does the theorem of Northcott need?"
         }
       ]
     },
@@ -78,39 +154,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is the precise sense in which the Weil height $h_{X,L}$ depends on the choice of embedding $X\\hookrightarrow\\mathbb{P}^n$ defining $L$?",
+          "q": "A map $f\\colon\\mathbb P^1\\to\\mathbb P^1$ over $\\mathbb Q$ has the degree $3$. What do we know about $h(f(P))$?",
           "choices": [
-            "It is independent: different embeddings give literally the same function.",
-            "It is well-defined up to a bounded function: any two choices differ by $O(1)$.",
-            "It is well-defined up to a constant additive shift.",
-            "It depends multiplicatively on the choice and is only well-defined up to scaling."
+            "It is exactly $3h(P)$",
+            "It is $h(P)+3$",
+            "It differs from $3h(P)$ by a bounded amount",
+            "It is at most $h(P)$"
           ],
-          "answer": 1,
-          "explain": "$h_{X,L}$ is canonical only modulo bounded functions on $X(\\bar K)$. This is enough for Northcott (which is insensitive to $O(1)$) but not enough to define a quadratic form — that needs the canonical-height refinement."
+          "answer": 2,
+          "explain": "This is the theorem of the section. The bound depends on $f$ but not on $P$."
         },
         {
           "type": "mcq",
-          "q": "Functoriality of Weil heights says: for $f:X\\to Y$ and a line bundle $L$ on $Y$,",
+          "q": "Let $f(x)=\\frac{x^2+1}{2x}$. What is $f\\bigl(\\frac35\\bigr)$ in lowest terms?",
           "choices": [
-            "$h_{X,f^*L}=h_{Y,L}\\circ f$ exactly.",
-            "$h_{X,f^*L}=h_{Y,L}\\circ f+O(1)$.",
-            "$h_{X,f^*L}=(\\deg f)\\cdot h_{Y,L}\\circ f$.",
-            "There is no general relation; it depends on $f$."
+            "$\\frac{17}{15}$",
+            "$\\frac{34}{30}$",
+            "$\\frac{9}{25}$",
+            "$\\frac{16}{15}$"
           ],
-          "answer": 1,
-          "explain": "The standard Weil-height machine: pullback intertwines heights up to a bounded function. The $O(1)$ is unavoidable since the heights themselves are only well-defined up to $O(1)$."
+          "answer": 0,
+          "explain": "$9+25=34$ and $2\\cdot15=30$. Both $3$ and $5$ are odd, so a factor $2$ cancels."
         },
         {
           "type": "mcq",
-          "q": "The Weil-height machine assigns a height to each line bundle. On which group structure is this assignment a homomorphism (modulo $O(1)$)?",
+          "q": "The height $h_L$ of a line bundle is unique up to what?",
           "choices": [
-            "$\\mathrm{Aut}(X)$",
-            "$\\mathrm{Pic}(X)$",
-            "$X(\\bar K)$",
-            "$H^1(X,\\mathcal{O}_X)$"
+            "A constant factor",
+            "The sign",
+            "Nothing, it is unique",
+            "A bounded function"
+          ],
+          "answer": 3,
+          "explain": "A different embedding with the same line bundle changes the height by a bounded function."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The rule $[x:y:z]\\mapsto[yz:xz:xy]$ has the degree $2$. Why does it not double the heights?",
+          "choices": [
+            "It is not injective",
+            "It is not defined at three points of $\\mathbb P^2$",
+            "It has complex coefficients",
+            "Its degree is really $1$"
           ],
           "answer": 1,
-          "explain": "$L\\mapsto h_{X,L}$ is a homomorphism $\\mathrm{Pic}(X)\\to\\{\\text{functions }X(\\bar K)\\to\\mathbb{R}\\}/O(1)$. Tensor product of line bundles becomes addition of heights."
+          "explain": "It is not defined at $[1:0:0]$, $[0:1:0]$ and $[0:0:1]$. The lower bound in the proof needs polynomials without a common zero.",
+          "hint": "Where are all three polynomials $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A map $f\\colon\\mathbb P^1\\to\\mathbb P^1$ of degree $2$ has a fixed point $P$ in $\\mathbb P^1(\\mathbb Q)$. If $|h(f(Q))-2h(Q)|\\le c$ for all $Q$, what follows?",
+          "choices": [
+            "$h(P)\\ge c$",
+            "$h(P)\\le c$",
+            "$h(P)=2c$",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "We have $h(f(P))=h(P)$, so $|h(P)-2h(P)|=h(P)\\le c$. In the same way all periodic points have a bounded height, so there are only finitely many over $\\mathbb Q$.",
+          "hint": "Insert $f(P)=P$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $L$ and $M$ be line bundles on $X$, and $h_L(P_n)=5n$, $h_M(P_n)=2n$ for points $P_1,P_2,\\dots$. What is the limit of $\\frac1nh_{L\\otimes L\\otimes M}(P_n)$?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "The height of the tensor product is $2h_L+h_M$ up to a bounded function, and this is $12n+O(1)$.",
+          "hint": "Tensor products become sums."
         }
       ]
     },
@@ -118,40 +230,66 @@
       "title": "Canonical height",
       "questions": [
         {
-          "type": "mcq",
-          "q": "On an elliptic curve, the Néron–Tate height $\\hat h$ is defined by Tate's limit",
-          "choices": [
-            "$\\hat h(P)=\\lim_n h(x([n]P))/n$",
-            "$\\hat h(P)=\\lim_n h(x([n]P))/n^2$",
-            "$\\hat h(P)=\\lim_n h(x([2^n]P))/2^n$",
-            "$\\hat h(P)=\\sup_n h(x([n]P))/n^2$"
-          ],
-          "answer": 1,
-          "explain": "Doubling on $E$ acts as multiplication-by-$4$ on a Weil height attached to a symmetric ample bundle, so dividing by $n^2$ is the right normalisation. Equivalently, $\\hat h=\\lim_n h(x(2^n P))/4^n$ — the form usually written down."
+          "type": "numeric",
+          "q": "A point $P$ has $\\hat h(P)=0.5$. What is $\\hat h(3P)$?",
+          "answer": 4.5,
+          "tol": 0.000001,
+          "explain": "$\\hat h(nP)=n^2\\hat h(P)$, so it is $9\\cdot0.5$."
         },
         {
           "type": "mcq",
-          "q": "Which property of $\\hat h$ on an elliptic curve fails for the naive Weil height $h$?",
+          "q": "When is $\\hat h(P)=0$?",
           "choices": [
-            "$h$ is non-negative on $E(\\mathbb{Q})$.",
-            "$h(P)$ is finite for every rational point.",
-            "$h$ is exactly quadratic, i.e. $h([n]P)=n^2 h(P)$.",
-            "Northcott finiteness on $E(\\mathbb{Q})$."
+            "Only for $P=O$",
+            "If $x(P)=0$",
+            "If $x(P)$ is an integer",
+            "Exactly if $P$ is a torsion point"
+          ],
+          "answer": 3,
+          "explain": "The multiples of $P$ then have bounded heights, and by Northcott there are only finitely many of them."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the limit $\\lim4^{-m}h_x(2^mP)$ exist?",
+          "choices": [
+            "Because neighbours in the sequence differ by at most $\\frac c{4^{m+1}}$",
+            "Because the sequence is constant",
+            "Because $h_x(P)$ is an integer",
+            "Because the heights $h_x(2^mP)$ are bounded"
+          ],
+          "answer": 0,
+          "explain": "These differences have a finite sum, so the sequence is a Cauchy sequence. The heights themselves are usually not bounded."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $\\hat h(P)=1$, $\\hat h(Q)=2$ and $\\hat h(P+Q)=4$. What is $\\hat h(P-Q)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The parallelogram law gives $\\hat h(P-Q)=2\\cdot1+2\\cdot2-4=2$.",
+          "hint": "Use the parallelogram law."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\hat h(P)=1$, $\\hat h(Q)=2$ and $\\hat h(P+Q)=4$. What is the determinant of the matrix of the pairings of $P$ and $Q$?",
+          "answer": 1.75,
+          "tol": 0.000001,
+          "explain": "$\\langle P,Q\\rangle=\\frac12(4-1-2)=\\frac12$, so the determinant is $1\\cdot2-\\frac14=1.75$.",
+          "hint": "First compute $\\langle P,Q\\rangle$."
+        },
+        {
+          "type": "mcq",
+          "q": "$P$ is a point with $\\hat h(P)=1$, and $T$ is a torsion point. What is $\\hat h(P+T)$?",
+          "choices": [
+            "$0$",
+            "$2$",
+            "$1$",
+            "It depends on $T$"
           ],
           "answer": 2,
-          "explain": "The naive height satisfies $h([n]P)=n^2 h(P)+O(1)$ but not equality. Tate's averaging absorbs the $O(1)$; the resulting $\\hat h$ is exactly quadratic and gives a positive-definite pairing on $E(\\mathbb{Q})/\\mathrm{tors}$."
-        },
-        {
-          "type": "mcq",
-          "q": "$\\hat h(P)=0$ iff:",
-          "choices": [
-            "$P$ is the identity $O$.",
-            "$P$ is a torsion point.",
-            "$P$ has integer coordinates.",
-            "$P$ has $x$-coordinate $0$."
-          ],
-          "answer": 1,
-          "explain": "Quadratic + Northcott + invariance under $[n]$ forces $\\hat h$ to vanish exactly on the torsion subgroup. This is what makes $\\hat h$ a positive-definite form on $E(\\mathbb{Q})/\\mathrm{tors}$ and gives a regulator."
+          "explain": "If $nT=O$, then $n^2\\hat h(P+T)=\\hat h(nP+nT)=\\hat h(nP)=n^2$. So the height is a function on the group modulo torsion.",
+          "hint": "Multiply $P+T$ by the order of $T$."
         }
       ]
     },
@@ -160,34 +298,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $M(f)$ for $f(x)=2x^2-3x+1=2(x-1)(x-1/2)$. (Mahler measure = $|a|\\prod\\max(1,|\\alpha_i|)$.)",
+          "q": "What is $M(2x^2-10x+12)$? The roots are $2$ and $3$.",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "The leading coefficient is $2$, and both roots are outside of the unit circle: $2\\cdot2\\cdot3=12$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $M(f)$ for $f=x^2+x+1$?",
+          "choices": [
+            "$0$",
+            "$1$",
+            "$\\sqrt3$",
+            "$3$"
+          ],
+          "answer": 1,
+          "explain": "The roots are the two primitive third roots of unity. They lie on the unit circle."
+        },
+        {
+          "type": "mcq",
+          "q": "An algebraic number $\\alpha$ of degree $d$ has the minimal polynomial $f$ with coprime integer coefficients. What is $h(\\alpha)$?",
+          "choices": [
+            "$\\log M(f)$",
+            "$d\\log M(f)$",
+            "$\\frac1d\\log M(f)$",
+            "$\\frac1dM(f)$"
+          ],
           "answer": 2,
-          "tol": 1e-9,
-          "explain": "Roots are $1$ and $1/2$, both with $|\\alpha|\\le 1$, so each $\\max(1,|\\alpha|)=1$. Then $M(f)=|2|\\cdot 1\\cdot 1=2$."
+          "explain": "All $d$ conjugates have the same height, and the sum of their heights is $\\log M(f)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The number $\\alpha=\\frac{3+4i}5$ has the absolute value $1$. Its minimal polynomial is $5x^2-6x+5$. What is $h(\\alpha)$?",
+          "choices": [
+            "$\\frac12\\log5$",
+            "$0$",
+            "$\\log5$",
+            "$\\frac12\\log6$"
+          ],
+          "answer": 0,
+          "explain": "Both roots lie on the unit circle, so $M=5$ is only the leading coefficient. The number is not a root of unity.",
+          "hint": "The leading coefficient counts too."
         },
         {
           "type": "mcq",
-          "q": "Kronecker's theorem identifies the integer polynomials $f\\in\\mathbb{Z}[x]$ with $M(f)=1$ as exactly:",
+          "q": "Lehmer's question is open. What would a positive answer say?",
           "choices": [
-            "Polynomials with all roots on the unit circle.",
-            "Products of cyclotomic polynomials and a power of $x$.",
-            "Monic polynomials with $|f(0)|=1$.",
-            "Linear polynomials $\\pm x\\pm 1$."
+            "Heights of algebraic numbers are never below a constant $c\\gt0$, except for $0$",
+            "There are only finitely many polynomials with $M(f)\\lt2$",
+            "Every polynomial with $M(f)\\gt1$ has the degree $10$ or more",
+            "If $\\alpha\\ne0$ is not a root of unity, then $d\\,h(\\alpha)$ is at least a constant $c\\gt0$"
           ],
-          "answer": 1,
-          "explain": "Kronecker: a monic integer polynomial whose roots all have $|\\alpha|\\le 1$ has all its non-zero roots on the unit circle and being algebraic integers, they are roots of unity. So $M(f)=1$ iff $f=\\pm x^k\\prod\\Phi_{n_i}(x)$."
+          "answer": 3,
+          "explain": "The heights themselves can be as small as we like: $h(\\sqrt[n]2)=\\frac{\\log2}n$. The question is about the product of the degree and the height.",
+          "hint": "$d\\,h(\\alpha)=\\log M(f)$."
         },
         {
-          "type": "mcq",
-          "q": "Lehmer's open question (1933) asks:",
-          "choices": [
-            "Whether $M(f)\\in\\mathbb{Z}$ for every monic $f\\in\\mathbb{Z}[x]$.",
-            "Whether the spectrum of values $\\{M(f):f\\in\\mathbb{Z}[x]\\}\\setminus\\{1\\}$ has a positive lower bound.",
-            "Whether $M(f)$ can be irrational.",
-            "Whether every algebraic integer arises as a Mahler measure."
-          ],
-          "answer": 1,
-          "explain": "Lehmer's polynomial $L(x)=x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1$ has $M(L)\\approx 1.17628$, the smallest known value $>1$. Whether some $f$ can do better is the open problem; conjecturally Lehmer's value is the infimum."
+          "type": "numeric",
+          "q": "What is $M(x^4-2)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "All four roots have the absolute value $\\sqrt[4]2$, and the product is $2$.",
+          "hint": "What is the absolute value of each root?"
         }
       ]
     },
@@ -196,39 +370,79 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Faltings' theorem (1983) states that for a smooth projective curve $C$ over a number field $K$:",
+          "q": "Which curve can have infinitely many rational points?",
           "choices": [
-            "$C(K)$ is finite when the genus of $C$ is at least $1$.",
-            "$C(K)$ is finite when the genus of $C$ is at least $2$.",
-            "$C(K)$ is finite when $C$ has good reduction everywhere.",
-            "$C(K)$ is finitely generated as an abelian group."
+            "A smooth curve of genus $2$",
+            "A smooth curve of genus $1$",
+            "A smooth plane curve of degree $5$, of genus $6$",
+            "None of these"
           ],
           "answer": 1,
-          "explain": "Mordell's conjecture: genus-$\\ge 2$ forces finitely many rational points. Genus $0$ gives $\\mathbb{P}^1$ (infinitely many) and genus $1$ gives elliptic curves where $E(K)$ is finitely generated but typically infinite."
+          "explain": "By the theorem of Faltings the curves of genus $\\ge2$ have only finitely many. An elliptic curve of positive rank has infinitely many."
         },
         {
           "type": "mcq",
-          "q": "Heights enter Faltings' proof primarily through which finiteness statement?",
+          "q": "How does the number of rational points of height at most $\\log B$ grow on an elliptic curve of rank $r\\ge1$?",
           "choices": [
-            "Northcott applied directly to $C(K)$.",
-            "Finiteness of $K$-isomorphism classes of abelian varieties of bounded Faltings height (the Northcott property of $h_F$, used together with Shafarevich).",
-            "Finiteness of torsion on the Jacobian.",
-            "The Mordell–Weil theorem for $\\operatorname{Jac}(C)$."
+            "Like $B^2$",
+            "Like $(\\log B)^{r/2}$",
+            "Like $B^r$",
+            "It stays bounded"
           ],
           "answer": 1,
-          "explain": "A central step is the Northcott property for the Faltings height: only finitely many $K$-isomorphism classes of abelian varieties of fixed dimension with $h_F\\le C$. (The companion 'Faltings' isogeny theorem' — the Tate conjecture for Galois reps of abelian varieties — supplies the semisimplicity input separately.) Vojta's later proof replaces the moduli detour with a direct height inequality on $C\\times C$."
+          "explain": "We count the points of a lattice in $\\mathbb R^r$ in a ball of the radius $\\sqrt{\\log B}$."
         },
         {
           "type": "mcq",
-          "q": "Why does the genus-$1$ case fall outside Faltings (and instead live in Mordell–Weil)?",
+          "q": "Does the theorem of Northcott alone show that a curve of genus $2$ has finitely many rational points?",
           "choices": [
-            "Genus-$1$ curves have no canonical height.",
-            "The Jacobian of a genus-$1$ curve is the curve itself, so 'finite' would have to mean finitely generated — exactly the Mordell–Weil statement.",
-            "Heights are not well-defined on elliptic curves.",
-            "Faltings' proof requires $g\\ge 2$ for technical reasons that have since been removed."
+            "Yes, for each curve",
+            "Yes, if the curve lies in $\\mathbb P^2$",
+            "No, because the degree of the points is not bounded",
+            "No, we also need a bound for the heights of these points"
           ],
-          "answer": 1,
-          "explain": "An elliptic curve $E$ is its own Jacobian, and $E(K)$ can have positive rank — finitely many rational points is simply false. The right statement is finite generation, which is Mordell–Weil. Higher genus has trivial intersection with the Jacobian, allowing Faltings/Vojta's heavier finiteness."
+          "answer": 3,
+          "explain": "All rational points have the degree $1$. But without a bound for the heights Northcott says nothing. The inequality of Vojta gives such a bound."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $P$ and $Q=10P$ be points of an elliptic curve with $\\hat h(P)\\gt0$. What is $\\dfrac{\\langle P,Q\\rangle}{|P|\\,|Q|}$?",
+          "choices": [
+            "$1$",
+            "$\\frac34$",
+            "$\\frac1{10}$",
+            "$10$"
+          ],
+          "answer": 0,
+          "explain": "$\\langle P,10P\\rangle=10\\hat h(P)$ and $|10P|=10|P|$. So the points have the angle $0$, and the inequality of Vojta fails on curves of genus $1$.",
+          "hint": "$|10P|=\\sqrt{100\\,\\hat h(P)}$."
+        },
+        {
+          "type": "mcq",
+          "q": "The proof covers $\\mathbb R^r$ with narrow cones. Why are finitely many enough?",
+          "choices": [
+            "Because $C$ has finitely many points",
+            "Because the curve is compact",
+            "Because $\\mathbb R^r$ has finite dimension, by the theorem of Mordell and Weil",
+            "Because torsion points have the height $0$"
+          ],
+          "answer": 2,
+          "explain": "The directions form a sphere of finite dimension, which is compact. If $J(K)$ were not finitely generated, this step would fail.",
+          "hint": "Which theorem says that $r$ is finite?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these is not known for all curves of genus $\\ge2$ over $\\mathbb Q$?",
+          "choices": [
+            "That the number of rational points is finite",
+            "A bound for the number of points by $c^{1+r}$, where $c$ depends only on the genus",
+            "A method that finds all rational points",
+            "That the Jacobian has a finitely generated group of rational points"
+          ],
+          "answer": 2,
+          "explain": "The proofs do not tell how large the heights of the points can be, so we do not know when a search may stop."
         }
       ]
     },
@@ -237,40 +451,74 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Arakelov geometry's basic move is to:",
+          "q": "What does the place $\\infty$ add to $\\Spec\\mathbb Z$ in Arakelov geometry?",
           "choices": [
-            "Replace $\\operatorname{Spec}\\mathbb{Z}$ by its $p$-adic completion at every prime.",
-            "Compactify $\\operatorname{Spec}\\mathbb{Z}$ by adjoining the archimedean place, encoded by Hermitian metrics on line bundles.",
-            "Pass to étale cohomology on $\\operatorname{Spec}\\mathbb{Z}$.",
-            "Resolve all singularities of arithmetic surfaces."
+            "A norm on the line bundle over $\\mathbb R$",
+            "The prime number $0$",
+            "A new ring",
+            "The point $[1:0]$"
           ],
-          "answer": 1,
-          "explain": "$\\operatorname{Spec}\\mathbb{Z}$ has a 'missing' archimedean fibre at infinity. Arakelov fills it by demanding Hermitian metrics on line bundles over $X(\\mathbb{C})$; the resulting compactified geometry supports an arithmetic intersection theory."
+          "answer": 0,
+          "explain": "The norm $\\|s\\|$ takes the place of the order of vanishing at a prime."
         },
         {
           "type": "mcq",
-          "q": "In the Arakelov picture, the Néron–Tate height $\\hat h(P)$ is identified with:",
+          "q": "$L$ has the generator $v$ with $\\|v\\|=2$. What is $\\widehat{\\mathrm{deg}}\\,L$?",
           "choices": [
-            "The cardinality of $P^*\\bar L$ as a finite scheme.",
-            "An arithmetic intersection number (degree of $P^*\\bar L$) divided by $[K:\\mathbb{Q}]$.",
-            "The integral of the curvature form of $\\bar L$ over $X(\\mathbb{C})$.",
-            "The Faltings height of the Jacobian."
+            "$\\log2$",
+            "$2$",
+            "$0$",
+            "$-\\log2$"
           ],
-          "answer": 1,
-          "hint": "Pull the metrised line bundle $\\bar L$ back along the section $P:\\operatorname{Spec}\\mathcal{O}_K\\to X$. What number does a metrised line bundle on $\\operatorname{Spec}\\mathcal{O}_K$ have?",
-          "explain": "Pulling the metrised line bundle $\\bar L$ along the section $P:\\operatorname{Spec}\\mathcal{O}_K\\to X$, the arithmetic degree $\\widehat{\\mathrm{deg}}(P^*\\bar L)$ recovers $\\hat h(P)\\cdot[K:\\mathbb{Q}]$ — heights as intersection numbers in disguise."
+          "answer": 3,
+          "explain": "For $s=v$ the index is $1$, so the degree is $\\log1-\\log2$."
         },
         {
           "type": "mcq",
-          "q": "Why is the Hermitian-metric data necessary to make heights an intersection number?",
+          "q": "Why does $\\widehat{\\mathrm{deg}}\\,L$ not depend on $s$?",
           "choices": [
-            "Without a metric, line bundles have no degree.",
-            "Without a metric, the contribution at the archimedean place is missing — finite-place intersection alone gives only a $p$-adic part of the height.",
-            "Without a metric, the Jacobian fails to be projective.",
-            "Without a metric, heights are only defined modulo torsion."
+            "Because all vectors have the same length",
+            "Because if we replace $s$ by $ms$, then the index and the length are both multiplied by $|m|$",
+            "Because the index is always $1$",
+            "Because $\\mathbb Z$ has only finitely many units"
           ],
           "answer": 1,
-          "explain": "Each finite place contributes a local intersection multiplicity; the archimedean place needs a curvature integral to balance the product formula. The Hermitian metric is exactly what supplies that archimedean local height."
+          "explain": "Both logarithms grow by $\\log|m|$, and the difference stays the same."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $s=(6,8)$ in the lattice $L_P$ of the point $P=[3:4]$. What is the index of $\\mathbb Zs$ in $L_P$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The generator is $(3,4)$, and $(6,8)$ is twice this vector."
+        },
+        {
+          "type": "mcq",
+          "q": "For which point is $-\\widehat{\\mathrm{deg}}\\,L_P$ with the Euclidean length equal to $h(P)$?",
+          "choices": [
+            "$[1:1]$",
+            "$[0:1]$",
+            "$[3:4]$",
+            "$[1:2]$"
+          ],
+          "answer": 1,
+          "explain": "We need $\\sqrt{a^2+b^2}=\\max(|a|,|b|)$, so one coordinate must be $0$. For $[1:1]$ the difference is $\\frac12\\log2$, the largest possible value.",
+          "hint": "Compare $\\sqrt{a^2+b^2}$ with the maximum."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens to $\\widehat{\\mathrm{deg}}\\,L$ if we multiply the norm by $e$?",
+          "choices": [
+            "It grows by $1$",
+            "It does not change",
+            "It is multiplied by $e$",
+            "It falls by $1$"
+          ],
+          "answer": 3,
+          "explain": "$\\log\\|s\\|$ grows by $1$ and has a minus sign. So a change of the metric by a bounded factor changes heights by a bounded amount.",
+          "hint": "The definition contains $-\\log\\|s\\|$."
         }
       ]
     },
@@ -279,34 +527,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Mordell–Weil theorem $E(K)\\cong\\mathbb{Z}^r\\oplus T$ is proved by combining two ingredients. They are:",
+          "q": "What does the theorem of Mordell say?",
           "choices": [
-            "Hasse's bound $|a_p|\\le 2\\sqrt p$ and the Birch–Swinnerton-Dyer conjecture.",
-            "Weak Mordell–Weil ($E(K)/2E(K)$ finite) and a height-driven descent that contracts every point into a Northcott-finite ball.",
-            "Faltings' theorem applied to the Jacobian of $E$.",
-            "The Hasse–Weil L-function and its meromorphic continuation."
+            "$E(\\mathbb Q)$ is finitely generated",
+            "$E(\\mathbb Q)$ is finite",
+            "$E(\\mathbb Q)$ is infinite",
+            "$E(\\mathbb Q)$ is cyclic"
           ],
-          "answer": 1,
-          "explain": "Weak Mordell–Weil gives finitely many cosets $Q_1,\\dots,Q_m$ for $E(K)/2E(K)$. Heights then provide the descent: $P=2P'+Q_i$ gives $\\hat h(2P')=4\\hat h(P')=\\hat h(P-Q_i)\\le 2\\hat h(P)+2\\hat h(Q_i)$ by parallelogram, so $\\hat h(P')\\le\\tfrac12\\hat h(P)+C$. Iterating drives every $P$ into a finite Northcott set, yielding a finite generating set."
-        },
-        {
-          "type": "numeric",
-          "q": "If $\\hat h(P)=400$ and the descent step gives $\\hat h(P')\\le\\tfrac12\\hat h(P)+C$ with $C=10$, what is the upper bound on $\\hat h(P')$ after one descent?",
-          "answer": 210,
-          "tol": 1e-6,
-          "explain": "$\\tfrac12(400)+10=200+10=210$. Each iteration shrinks the height by a factor of $2$ plus a bounded additive constant; after enough steps, $\\hat h$ is dominated by $2C$ alone — Northcott-finite."
+          "answer": 0,
+          "explain": "All rational points are sums of finitely many. The group itself can be finite or infinite."
         },
         {
           "type": "mcq",
-          "q": "Why is the *weak* Mordell–Weil step (finiteness of $E(K)/2E(K)$) the harder half conceptually, even though heights do the algorithmic work?",
+          "q": "Which two facts does the proof combine?",
           "choices": [
-            "Heights are only defined for elliptic curves with complex multiplication.",
-            "Without weak Mordell–Weil, there is no fixed finite list of coset representatives to descend toward — the height-shrinking iteration has nothing to terminate at.",
-            "Northcott's theorem fails on elliptic curves with positive rank.",
-            "The descent step requires $K=\\mathbb{Q}$, while weak Mordell–Weil works over any number field."
+            "$E(\\mathbb Q)/2E(\\mathbb Q)$ is finite, and halving makes heights smaller",
+            "$E(\\mathbb Q)$ has no torsion, and heights are integers",
+            "$E(\\mathbb R)$ is compact, and $E(\\mathbb Q)$ is dense in it",
+            "$E$ has good reduction at almost all primes, and heights are positive"
           ],
-          "answer": 1,
-          "explain": "The descent only narrows down a point modulo $2E(K)$. If that quotient were infinite, you could shrink heights forever without ever reaching a finite generating set. Weak MW supplies the cosets — its proof uses Galois cohomology, the Kummer pairing, and finiteness of class groups / unit groups of $K(E[2])$."
+          "answer": 0,
+          "explain": "The first fact gives finitely many $Q_i$. The second one, with Northcott, says that the descent ends in a finite set."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $C=1$ and $\\hat h(R)=20$. What is the largest possible value of $\\hat h(R')$ after one step, by the inequality of the proof?",
+          "answer": 11,
+          "tol": 0.000001,
+          "explain": "$\\hat h(R')\\le\\frac12\\hat h(R)+C=10+1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Is the finiteness of $G/2G$ enough to show that an abelian group $G$ is finitely generated?",
+          "choices": [
+            "Yes, always",
+            "No: for $G=\\mathbb Z$ the quotient is infinite",
+            "No: for $G=\\mathbb Q$ the quotient $G/2G$ is $0$, but $\\mathbb Q$ is not finitely generated",
+            "Yes, if $G$ has no torsion"
+          ],
+          "answer": 2,
+          "explain": "Each rational number can be halved again and again, and there is no height that stops this. The heights are really needed.",
+          "hint": "Try the group $\\mathbb Q$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the figure $R=3P+2Q$. Which point does the next step give?",
+          "choices": [
+            "$3P+Q$",
+            "$2P+Q$",
+            "$P+Q$",
+            "$P+2Q$"
+          ],
+          "answer": 2,
+          "explain": "The coefficient of $P$ is odd, so we subtract $P$: $R-P=2P+2Q=2(P+Q)$.",
+          "hint": "Which of $O$, $P$, $Q$, $P+Q$ must we subtract so that both coefficients are even?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $C=\\frac12\\max\\hat h(Q_i)$. Why does the proof stop at $2C+1$ and not go on to $\\hat h=0$?",
+          "choices": [
+            "Because the inequality no longer makes the height smaller if $\\hat h(R)\\le2C$",
+            "Because points of height $0$ do not exist",
+            "Because $E(\\mathbb Q)$ has rank $1$",
+            "Because $2C+1$ is an integer"
+          ],
+          "answer": 0,
+          "explain": "For $\\hat h(R)=2C$ the bound $\\frac12\\hat h(R)+C$ is again $2C$. For example $R=-Q_i$ gives $R'=R$.",
+          "hint": "Insert $\\hat h(R)=2C$ into the inequality."
         }
       ]
     },
@@ -314,35 +603,76 @@
       "title": "Vojta's conjecture",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The abc conjecture states that for coprime positive integers $a+b=c$ and any $\\varepsilon>0$:",
-          "choices": [
-            "$c\\le\\mathrm{rad}(abc)$ for all but finitely many triples.",
-            "$c\\le K_\\varepsilon\\cdot\\mathrm{rad}(abc)^{1+\\varepsilon}$ for some constant $K_\\varepsilon$.",
-            "$c\\le\\mathrm{rad}(abc)^{2}$ unconditionally.",
-            "$\\log c\\le(\\log\\mathrm{rad}(abc))^{1+\\varepsilon}$."
-          ],
-          "answer": 1,
-          "explain": "abc bounds $c$ by $\\mathrm{rad}(abc)^{1+\\varepsilon}$ up to a constant depending on $\\varepsilon$. The radical $\\mathrm{rad}(n)$ is the product of distinct primes dividing $n$, ignoring multiplicity — so it punishes $c$'s with lots of small prime power factors."
-        },
-        {
           "type": "numeric",
-          "q": "Compute $\\mathrm{rad}(abc)$ for the abc-triple $a=1,\\ b=8,\\ c=9$. (Recall $\\mathrm{rad}(n)$ is the product of distinct primes dividing $n$.)",
-          "answer": 6,
-          "tol": 1e-9,
-          "explain": "$abc=1\\cdot 8\\cdot 9 = 72 = 2^3\\cdot 3^2$. The distinct primes dividing $72$ are $\\{2,3\\}$, so $\\mathrm{rad}(72)=2\\cdot 3=6$. The 'quality' $\\log c/\\log\\mathrm{rad}=\\log 9/\\log 6\\approx 1.226$ — modest but nonzero, so $c>\\mathrm{rad}(abc)$ already here."
+          "q": "What is $\\operatorname{rad}(1\\cdot48\\cdot49)$?",
+          "answer": 42,
+          "tol": 0.000001,
+          "explain": "$48=2^4\\cdot3$ and $49=7^2$, so the radical is $2\\cdot3\\cdot7$."
         },
         {
           "type": "mcq",
-          "q": "Vojta's conjecture for a smooth projective $X/K$ with normal-crossings divisor $D$ predicts an inequality of shape $h_{K_X+D}(P)\\le\\varepsilon\\cdot h_A(P)+m_S(P,D)+O(1)$. Which classical theorem is the easiest dimension-1 special case?",
+          "q": "What does the abc conjecture say about sums with $c\\gt\\operatorname{rad}(abc)^{1.1}$?",
           "choices": [
-            "The Mordell–Weil theorem.",
-            "Roth's theorem on rational approximation to algebraic numbers.",
-            "The Riemann hypothesis for curves over finite fields.",
-            "Faltings' isogeny theorem."
+            "There are none",
+            "They all contain a power of $2$",
+            "There are infinitely many",
+            "There are only finitely many"
+          ],
+          "answer": 3,
+          "explain": "This is the case $\\varepsilon=0.1$. Such sums exist, for example $3+125=128$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which sum has a quality above $1$?",
+          "choices": [
+            "$2+3=5$",
+            "$1+8=9$",
+            "$4+5=9$",
+            "$1+15=16$"
           ],
           "answer": 1,
-          "explain": "Roth's theorem is the dimension-$1$ Vojta inequality on $\\mathbb{P}^1$ minus a single point: rational points cannot approximate an algebraic number $\\alpha$ better than $|p/q-\\alpha|\\gg q^{-2-\\varepsilon}$. Faltings sits on a higher-genus curve; abc lives on $\\mathbb{P}^1$ minus three points; Schmidt's subspace theorem is the multidim'l generalisation."
+          "explain": "$\\operatorname{rad}(72)=6\\lt9$. For the others the radicals are $30$, $30$ and $30$, larger than $c$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why must $a$, $b$ and $c$ be coprime in the conjecture?",
+          "choices": [
+            "Otherwise $a+b=c$ is impossible",
+            "Otherwise we could multiply $1+1=2$ by powers of $2$ and get infinitely many sums with the radical $2$",
+            "Otherwise the radical would be $0$",
+            "Otherwise $c$ could be negative"
+          ],
+          "answer": 1,
+          "explain": "The sums $2^n+2^n=2^{n+1}$ have the radical $2$, and $c$ is as large as we like.",
+          "hint": "What happens if we multiply all three numbers by the same power?"
+        },
+        {
+          "type": "mcq",
+          "q": "Suppose $c\\lt\\operatorname{rad}(abc)^2$ always holds. For which $n$ does $x^n+y^n=z^n$ then have no solution in coprime positive integers, by the argument of this section?",
+          "choices": [
+            "$n\\ge3$",
+            "$n\\ge6$",
+            "$n\\ge4$",
+            "Only for prime $n$"
+          ],
+          "answer": 1,
+          "explain": "$z^n\\lt(xyz)^2\\lt z^6$, so $n\\lt6$ for a solution.",
+          "hint": "$\\operatorname{rad}(x^ny^nz^n)=\\operatorname{rad}(xyz)\\le xyz$."
+        },
+        {
+          "type": "mcq",
+          "q": "The conjecture of Vojta with $D=0$ says $h_{K_X}(P)\\le\\varepsilon h_A(P)+O(1)$ outside of a closed subset. Why does it say nothing for $X=\\mathbb P^1$?",
+          "choices": [
+            "Because the canonical bundle of $\\mathbb P^1$ is ample",
+            "Because $\\mathbb P^1$ has no rational points",
+            "Because $\\mathbb P^1$ is not projective",
+            "Because $h_{K_X}=-2h$ is negative or $0$ there"
+          ],
+          "answer": 3,
+          "explain": "The left side is never positive, so the inequality is always true. This fits: $\\mathbb P^1$ has points of arbitrarily large height.",
+          "hint": "What is the degree of the canonical bundle of $\\mathbb P^1$?"
         }
       ]
     },
@@ -351,39 +681,73 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Bogomolov's conjecture (proved by Ullmo and Zhang for curves) says: for a curve $C$ of genus $\\ge 2$ embedded in $\\operatorname{Jac}(C)$ via an Abel–Jacobi map, the set $\\{P\\in C(\\bar K):\\hat h(P)<\\varepsilon\\}$ is:",
+          "q": "Different numbers $\\alpha_n\\ne0$ have heights that tend to $0$. Where do their conjugates lie for large $n$?",
           "choices": [
-            "Empty for $\\varepsilon$ small.",
-            "Finite for some $\\varepsilon>0$.",
-            "Always Zariski-dense in $C$.",
-            "Infinite but discrete on $C(\\mathbb{C})$."
+            "Spread evenly near the unit circle",
+            "Near $1$",
+            "Near $0$",
+            "On the real axis"
           ],
-          "answer": 1,
-          "explain": "Small-points-are-rare: for $\\varepsilon>0$ small enough, only finitely many points of $C$ have canonical height below $\\varepsilon$. Setting $\\varepsilon\\to 0$ recovers Manin–Mumford (torsion points of $\\operatorname{Jac}$ meeting $C$ are finite); setting $\\varepsilon$ moderate improves on Faltings by giving a uniform-style bound."
+          "answer": 0,
+          "explain": "This is the theorem of Bilu. The roots of unity are the simplest example."
         },
         {
           "type": "mcq",
-          "q": "Yuan's equidistribution theorem (a refinement of Szpiro–Ullmo–Zhang): if $P_n\\in A(\\bar K)$ is a generic sequence with $\\hat h(P_n)\\to 0$, then the Galois-orbit measures $\\mu_n=\\frac{1}{|\\operatorname{Gal}\\cdot P_n|}\\sum_{Q\\in\\operatorname{Gal}\\cdot P_n}\\delta_Q$ on $A(\\mathbb{C})$ converge weakly to:",
+          "q": "Why must the degrees of these numbers tend to infinity?",
           "choices": [
-            "The point-mass at the origin $0\\in A$.",
-            "The (translation-invariant) Haar / Lebesgue measure on $A(\\mathbb{C})$.",
-            "The pushforward of Brownian motion on the universal cover.",
-            "The arithmetic curvature form of the Hodge bundle."
-          ],
-          "answer": 1,
-          "explain": "Generic small points equidistribute against the natural Haar measure of the abelian variety viewed as a complex torus. This is the Diophantine cousin of Weyl's classical equidistribution — heights replace continued-fraction approximation as the smallness measure."
-        },
-        {
-          "type": "mcq",
-          "q": "Which statement is *not* a known consequence (or near-consequence) of the Bogomolov / equidistribution circle?",
-          "choices": [
-            "Manin–Mumford: only finitely many torsion points of $\\operatorname{Jac}(C)$ lie on $C\\hookrightarrow\\operatorname{Jac}(C)$.",
-            "Lehmer-style: heights of non-torsion points on $A$ are bounded below by a positive function of the degree (after suitable normalisation).",
-            "BSD: the analytic and algebraic ranks of $E/\\mathbb{Q}$ agree.",
-            "Effective uniform versions of Faltings' theorem when one fixes the Jacobian."
+            "Because the numbers are integers",
+            "Because of the product formula",
+            "Because of the theorem of Northcott",
+            "Because their absolute values grow"
           ],
           "answer": 2,
-          "explain": "BSD is a different beast — it ties $L$-function vanishing orders to ranks and lives in modular / motivic land, not on the height side. Manin–Mumford and Lehmer-style lower bounds are direct corollaries; uniform Bogomolov implies effective Faltings on fixed Jacobians (work of Dimitrov–Gao–Habegger, Kühne, Yuan)."
+          "explain": "For a bounded degree there are only finitely many numbers with a height of at most $1$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many conjugates does a primitive $12$-th root of unity have?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "There are $\\varphi(12)=4$ of them, with the exponents $1,5,7,11$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $C$ be a curve of genus $\\ge2$ in its Jacobian. Why does the statement about points of small height contain the one about torsion points?",
+          "choices": [
+            "Each point of small height is a torsion point",
+            "Torsion points are dense",
+            "Torsion points have $\\hat h=0$",
+            "Torsion points have rational coordinates"
+          ],
+          "answer": 2,
+          "explain": "Points with $\\hat h=0$ are among the points with $\\hat h\\le\\varepsilon$. The reverse is false: a point of small positive height is not torsion."
+        },
+        {
+          "type": "mcq",
+          "q": "The numbers $\\alpha_n=2^{1/n}$ are real. Does this contradict the theorem of Bilu?",
+          "choices": [
+            "No, because the theorem speaks about all conjugates of $\\alpha_n$, and these are the $2^{1/n}\\zeta$ with $\\zeta^n=1$",
+            "Yes, because they tend to $1$",
+            "No, because their heights do not tend to $0$",
+            "No, because the theorem speaks only about roots of unity"
+          ],
+          "answer": 0,
+          "explain": "$x^n-2$ is irreducible, so all its roots are conjugates. They form a regular $n$-gon near the unit circle.",
+          "hint": "What are the roots of $x^n-2$?"
+        },
+        {
+          "type": "mcq",
+          "q": "An elliptic curve $E$ is a curve in its Jacobian, which is $E$ itself. Why does the theorem need genus $\\ge2$?",
+          "choices": [
+            "On $E$ there are no torsion points",
+            "$E$ has only finitely many points",
+            "Heights on $E$ are always $0$",
+            "On $E$ all torsion points of the Jacobian lie on the curve, and there are infinitely many over $\\overline{\\mathbb Q}$"
+          ],
+          "answer": 3,
+          "explain": "$E$ has $n^2$ points with $nP=O$ over $\\overline{\\mathbb Q}$. The curve is itself a group here."
         }
       ]
     }

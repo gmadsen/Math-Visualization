@@ -99,6 +99,23 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Heights in arithmetic geometry, on the teaching patterns.
+    page: 'heights-arithmetic-geometry.html',
+    interact: [
+      { widget: 'w-ht-local', range: '#ha-i' },
+      { widget: 'w-ht-list', click: '#hb-d [data-v="1"]' },
+      { widget: 'w-ht-map', range: '#hc-a' },
+      { widget: 'w-ht-tate', click: '#hd-p [data-v="t"]' },
+      { widget: 'w-ht-roots', range: '#he-b' },
+      { widget: 'w-ht-count', click: '#hf-c [data-v="e"]' },
+      { widget: 'w-ht-metric', drag: '#w-ht-metric-board [data-key="s"]', by: [40, 0] },
+      { widget: 'w-ht-descent', click: '#hh-q [data-v="10"]' },
+      { widget: 'w-ht-abc', range: '#hi-c' },
+      { widget: 'w-ht-orbit', range: '#hj-n' },
+    ],
+    quiz: 'logarithmic-height-northcott',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just

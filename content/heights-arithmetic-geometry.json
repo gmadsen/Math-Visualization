@@ -1,38 +1,41 @@
 {
   "topic": "heights-arithmetic-geometry",
   "title": "Heights in arithmetic geometry — counting points by complexity",
-  "hero": "<section class=\"hero\">\n  <h1>Heights in arithmetic geometry</h1>\n  <p class=\"sub\">A height function turns \"how complicated is this number?\" into a real-valued invariant. From the digit-count of a fraction to the canonical quadratic form on a Mordell–Weil group, heights are the bridge between algebraic geometry and Diophantine finiteness.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Heights in arithmetic geometry</h1>\n  <p class=\"sub\">The numbers $\\frac12$ and $\\frac{500001}{1000000}$ are almost equal, but the second one is much more complicated. The height measures this. There are only finitely many points of bounded height, and so heights turn questions about infinitely many points into finite ones. With them we prove that the rational points of an elliptic curve come from finitely many.</p>\n</section>",
   "sections": [
     {
       "id": "naive",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"naive\">\n<h2>1. Naive height on projective space</h2>\n<p>A rational point of $\\mathbb{P}^n(\\mathbb{Q})$ is an equivalence class $[x_0:\\dots:x_n]$ under simultaneous rescaling. To pin down \"complexity\" we choose the canonical representative: clear denominators, divide out by $\\gcd(x_0,\\dots,x_n)$, and demand all $x_i\\in\\mathbb{Z}$ with overall $\\gcd=1$. The <strong>naive (multiplicative) height</strong> is\n$$H(P)\\;=\\;\\max_i|x_i|.$$\nOn $\\mathbb{P}^1(\\mathbb{Q})$, identifying $[a:b]$ with $a/b$ (in lowest terms), this is exactly $\\max(|a|,|b|)$ — the larger of numerator and denominator. So $H(3/4)=4$, $H(355/113)=355$, $H(7)=H(7/1)=7$.</p>\n\n<p>Why this and not, say, $|a|+|b|$ or $|a|\\cdot|b|$? Two reasons: first, $\\max$ is the only choice (up to constants) compatible with the product formula $\\prod_v|x|_v=1$ for $x\\in\\mathbb{Q}^*$; second, $H$ has a uniformly bounded multiplicative behaviour under polynomial maps, which is what lets it propagate.</p>\n\n"
+          "html": "<section id=\"naive\">\n<h2>1. The height of a rational point</h2>\n<p>A point $P=[x_0:\\dots:x_n]$ of $\\mathbb P^n(\\mathbb Q)$ has many coordinates: we may multiply all of them by the same number. We can choose integers without a common factor, and these are unique up to the sign.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $x_0,\\dots,x_n$ be coprime integers. The <strong>height</strong> of $P=[x_0:\\dots:x_n]$ is $H(P)=\\max_i|x_i|$, and its <strong>logarithmic height</strong> is $h(P)=\\log H(P)$.</div>\n<p>A fraction $\\frac ab$ in lowest terms is the point $[a:b]$ of $\\mathbb P^1$, so $H\\bigl(\\frac ab\\bigr)=\\max(|a|,|b|)$. For example $H\\bigl(\\frac34\\bigr)=4$ and $H(7)=7$.</p>\n<p>What if the coordinates are not coprime integers? There is a formula that works for all of them. It uses the absolute values of $\\mathbb Q$: the ordinary one, $|x|_\\infty=|x|$, and for each prime $p$ the <a href=\"./p-adic-numbers.html#abs\">$p$-adic one</a>, $|x|_p=p^{-v}$, where $p^v$ is the power of $p$ in $x$. We call $\\infty,2,3,5,\\dots$ the <strong>places</strong> of $\\mathbb Q$. The formula is</p>\n<p style=\"text-align:center\">$\\displaystyle h(P)=\\sum_v\\log\\max_i|x_i|_v,$</p>\n<p>where $v$ runs over all places. In the figure we multiply the coordinates of a point by $\\lambda=2^i3^j5^k$ and look at the terms of this sum.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "heights-naive-calculator",
+          "slug": "height-planes",
           "params": {
-            "widgetId": "w-height",
-            "title": "Reduce-and-measure",
-            "hint": "enter coordinates; the widget reduces and reads off $H$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$x_0$ <input id=\"h-x0\" type=\"text\" value=\"15\" size=\"6\"></label>\n    <label>$x_1$ <input id=\"h-x1\" type=\"text\" value=\"-9\" size=\"6\"></label>\n    <label>$x_2$ <input id=\"h-x2\" type=\"text\" value=\"24\" size=\"6\"></label>\n  </div>\n  <div class=\"readout\" id=\"h-out\">click reduce…</div>\n  <div class=\"row\"><span class=\"small\">Try $[15:{-9}:24]$, $[2:4:6]$, $[7:0:0]$, $[100:101:99]$.</span></div>",
-            "sectionComment": "============== SECTION 1 widget — naive-height reduce-and-measure ==============",
-            "bodyScript": "  const x0 = $('#h-x0'), x1 = $('#h-x1'), x2 = $('#h-x2');\n  const out = $('#h-out');\n  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }\n  function reduce(){\n    const a = parseInt(x0.value,10);\n    const b = parseInt(x1.value,10);\n    const c = parseInt(x2.value,10);\n    if([a,b,c].some(v=>!Number.isFinite(v))){\n      out.textContent = 'enter three integers';\n      return;\n    }\n    if(a===0 && b===0 && c===0){\n      out.textContent = '[0:0:0] is not a projective point.';\n      return;\n    }\n    const g = gcd(gcd(a,b), c);\n    let A = a/g, B = b/g, C = c/g;\n    // canonicalise sign: leading nonzero positive\n    const lead = [A,B,C].find(v=>v!==0);\n    if(lead < 0){ A=-A; B=-B; C=-C; }\n    const H = Math.max(Math.abs(A), Math.abs(B), Math.abs(C));\n    out.textContent =\n      `gcd(${a},${b},${c}) = ${g}\\n` +\n      `[${a}:${b}:${c}] = [${A}:${B}:${C}]   (coprime representative)\\n` +\n      `H(P) = max(${Math.abs(A)}, ${Math.abs(B)}, ${Math.abs(C)}) = ${H}\\n` +\n      `h(P) = log H = ${Math.log(H).toFixed(4)}`;\n  }\n  [x0, x1, x2].forEach((el) => el.addEventListener('input', reduce));\n  reduce();"
+            "widgetId": "w-ht-local",
+            "title": "Many coordinates, one height",
+            "hint": "choose a point and the exponents $i,j,k$; blue: the term of $\\infty$; green: the terms of the primes",
+            "figure": "local",
+            "controls": "<div class=\"row\" id=\"ha-p\" role=\"group\" aria-label=\"The point\"><span class=\"small\">$P$</span><button type=\"button\" data-v=\"a\">$[2:3]$</button><button type=\"button\" data-v=\"b\">$[5:4]$</button><button type=\"button\" data-v=\"c\">$[1:6]$</button></div><div class=\"row\"><label for=\"ha-i\">$i$</label><input id=\"ha-i\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The exponent i of 2\"><span id=\"ha-i-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ha-j\">$j$</label><input id=\"ha-j\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The exponent j of 3\"><span id=\"ha-j-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ha-k\">$k$</label><input id=\"ha-k\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The exponent k of 5\"><span id=\"ha-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The naive height is the elementary input, but already a deep object: estimating \"how many points of $\\mathbb{P}^n(\\mathbb{Q})$ have $H(P)\\le X$\" is an arithmetic statistics problem (Schanuel's theorem gives an asymptotic of the form $c_n X^{n+1}$). For us the more important question is qualitative — finiteness — and that requires the <em>logarithmic</em> form.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./projective-plane.html#homog\">Homogeneous equations and charts</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The sum does not depend on the choice of the coordinates, and it is $h(P)$.</div>\n<p><strong>Proof.</strong> Every $\\lambda\\in\\mathbb Q^*$ satisfies the <strong>product formula</strong> $\\prod_v|\\lambda|_v=1$: if $|\\lambda|=\\prod_pp^{v_p}$, then the primes contribute $\\prod_pp^{-v_p}$. If we multiply all coordinates by $\\lambda$, then the sum changes by $\\sum_v\\log|\\lambda|_v=0$. Now take coprime integers. For each prime $p$ all $|x_i|_p\\le1$, and one of them is $1$. So all primes contribute $0$, and $\\infty$ contributes $\\log\\max|x_i|$. $\\square$</p>\n<p>There are only finitely many points with $H(P)\\le X$, because there are finitely many integers of absolute value at most $X$. Schanuel counted them:</p>\n<p style=\"text-align:center\">$\\displaystyle \\#\\{P\\in\\mathbb P^n(\\mathbb Q):H(P)\\le X\\}\\sim\\frac{2^n}{\\zeta(n+1)}X^{n+1}\\qquad(X\\to\\infty).$</p>\n<p>For $\\mathbb P^1$ this is $\\frac{12}{\\pi^2}X^2$. The factor $\\frac1{\\zeta(n+1)}$ is the probability that $n+1$ integers are coprime.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#roth\">Continued fractions</a> · Roth's theorem</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#northcott\">Heights in arithmetic geometry</a> · Logarithmic height and Northcott finiteness</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#mahler\">Heights in arithmetic geometry</a> · Mahler measure and Lehmer's problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -41,11 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-height"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./projective-plane.html#homog\">Homogeneous equations and charts</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./continued-fractions.html#roth\">Continued fractions</a> · Roth's theorem</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#northcott\">Heights in arithmetic geometry</a> · Logarithmic height and Northcott finiteness</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#mahler\">Heights in arithmetic geometry</a> · Mahler measure and Lehmer's problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -54,31 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"northcott\">\n<h2>2. Logarithmic height and Northcott finiteness</h2>\n<p>Logs turn multiplicative bounds into additive ones, and turn the multiplicative product formula into a sum that we can analyse term-by-term. The <strong>logarithmic height</strong> is\n$$h(P)\\;=\\;\\log H(P).$$\nOn $\\mathbb{Q}$, this is just the number of decimal digits needed to write the point down (up to a constant factor). Extend it to $\\bar{\\mathbb{Q}}$ via places of any number field $K$ containing $P$:\n$$h(P)\\;=\\;\\frac{1}{[K:\\mathbb{Q}]}\\sum_{v\\in M_K}\\log\\max_i|x_i|_v.$$\nThis is independent of $K$ (extending the field doesn't change the value) and the right normalisation for a Galois-invariant function.</p>\n\n<div class=\"ok\"><strong>Northcott (1949).</strong> For every $B\\ge 0$ and every integer $d\\ge 1$, the set\n$$\\{\\,P\\in\\mathbb{P}^n(\\bar{\\mathbb{Q}})\\;:\\;h(P)\\le B,\\;\\;[\\mathbb{Q}(P):\\mathbb{Q}]\\le d\\,\\}$$\nis <em>finite</em>.</div>\n\n<p>The intuition: bounded height bounds the size of integer coordinates; bounded degree bounds the number of algebraic conjugates; together they bound the coefficients of the minimal polynomial of each coordinate, leaving only finitely many candidates. Dropping either bound breaks the theorem — the cyclotomic numbers $\\zeta_m\\in\\bar{\\mathbb{Q}}$ all have height $0$ but unbounded degree, and over $\\bar{\\mathbb{Q}}$ alone there are infinitely many low-height points.</p>\n\n"
+          "html": "<section id=\"northcott\">\n<h2>2. Algebraic numbers and the theorem of Northcott</h2>\n<p>We want heights for all algebraic numbers. Let $K$ be a number field. Each place $v$ of $\\mathbb Q$ has finitely many extensions $w$ to $K$, and we choose $|\\cdot|_w$ such that it agrees with $|\\cdot|_v$ on $\\mathbb Q$. Let $n_w=[K_w:\\mathbb Q_v]$ be the degree of the completions. For $P\\in\\mathbb P^n(K)$ we define</p>\n<p style=\"text-align:center\">$\\displaystyle h(P)=\\frac1{[K:\\mathbb Q]}\\sum_wn_w\\log\\max_i|x_i|_w .$</p>\n<p>By the product formula of $K$ this does not depend on the coordinates. It does not depend on the field either, and conjugate points have the same height. For a number $\\alpha$ let $h(\\alpha)=h([\\alpha:1])$.</p>\n<p><strong>Example.</strong> Let $\\alpha=\\sqrt2$ and $K=\\mathbb Q(\\sqrt2)$. There are two real places, and at both $|\\alpha|=\\sqrt2$. At all other places $|\\alpha|_w\\le1$. So $h(\\sqrt2)=\\frac12(\\log\\sqrt2+\\log\\sqrt2)=\\frac12\\log2$.</p>\n<p>From the definition we get for all algebraic numbers and all integers $m$</p>\n<p style=\"text-align:center\">$\\displaystyle h(\\alpha^m)=|m|\\,h(\\alpha),\\quad h(\\alpha\\beta)\\le h(\\alpha)+h(\\beta),\\quad h(\\alpha+\\beta)\\le h(\\alpha)+h(\\beta)+\\log2 .$</p>\n<p>How many numbers have a height of at most $\\log B$? The figure shows all of the degree $1$ or $2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "heights-northcott-enumerator",
+          "slug": "height-planes",
           "params": {
-            "widgetId": "w-north",
-            "title": "Bounded-height enumeration",
-            "hint": "list points of $\\mathbb{P}^1(\\mathbb{Q})$ with $H\\le N$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>bound $N$ <input id=\"n-bound\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"3\"></label>\n    <span id=\"n-bound-r\" class=\"pill\">N=3</span>\n  </div>\n  <div class=\"readout\" id=\"n-out\"></div>\n  <div class=\"row\"><span class=\"small\">Each $\\mathbb{Z}$-pair $(a,b)$ with $\\gcd=1$ and $\\max(|a|,|b|)\\le N$, modulo sign, gives one projective point. Count grows like $\\frac{12}{\\pi^2}N^2+O(N\\log N)$ — Schanuel's $\\mathbb{P}^1$ case.</span></div>",
-            "sectionComment": "============== SECTION 2 widget — bounded-height enumeration on P^1(Q) ==============",
-            "bodyScript": "  const N = $('#n-bound'), Nr = $('#n-bound-r'), out = $('#n-out');\n  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }\n  function update(){\n    const n = parseInt(N.value,10);\n    Nr.textContent = `N=${n}`;\n    const points = [];\n    // [0:1] and [1:0]\n    points.push('[0:1]'); points.push('[1:0]');\n    // [a:b] with gcd=1, max(|a|,|b|)<=n; identify ±\n    const seen = new Set();\n    for(let a = -n; a <= n; a++){\n      for(let b = 1; b <= n; b++){\n        if(a===0) continue;\n        if(gcd(Math.abs(a), b) !== 1) continue;\n        if(Math.max(Math.abs(a), b) > n) continue;\n        // canonical: b > 0 already; key = `${a}/${b}`\n        const key = `${a}/${b}`;\n        if(seen.has(key)) continue;\n        seen.add(key);\n        points.push(`[${a}:${b}]`);\n      }\n    }\n    points.sort();\n    out.textContent =\n      `count = ${points.length}\\n\\n` +\n      `${points.join('   ')}`;\n  }\n  N.addEventListener('input', update);\n  update();"
+            "widgetId": "w-ht-list",
+            "title": "All numbers up to a height",
+            "hint": "choose the degree and the bound $B$; pink: rational numbers; yellow: quadratic numbers",
+            "figure": "list",
+            "controls": "<div class=\"row\" id=\"hb-d\" role=\"group\" aria-label=\"The degree\"><span class=\"small\">degree</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$1$ or $2$</button></div><div class=\"row\"><label for=\"hb-b\">$B$</label><input id=\"hb-b\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"6\" aria-label=\"The bound B\"><span id=\"hb-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Northcott is the engine behind every \"finitely many points of bounded height and bounded degree\" theorem in arithmetic geometry. It is sharp: over $\\bar{\\mathbb{Q}}$ alone, infinitely many roots of unity have $h=0$. The interplay between bounded height (controlling size) and bounded degree (controlling field of definition) is the inviolable input.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Number fields and rings of integers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem of Northcott (1949).</strong> For all $B$ and $d$ there are only finitely many points $P\\in\\mathbb P^n(\\overline{\\mathbb Q})$ with $h(P)\\le B$ and $[\\mathbb Q(P):\\mathbb Q]\\le d$.</div>\n<p><strong>Proof.</strong> One of the coordinates is $1$ after scaling, and each other coordinate $\\alpha$ satisfies $h(\\alpha)\\le h(P)$ and has a degree of at most $d$. So it is enough to consider numbers $\\alpha$ of a fixed degree $d$. Let $\\alpha_1,\\dots,\\alpha_d$ be the conjugates, all with the same height, and let $s_1,\\dots,s_d$ be the coefficients of $\\prod(x-\\alpha_i)$. Each $s_k$ is up to sign a sum of at most $2^d$ products of distinct $\\alpha_i$. So at each place</p>\n<p style=\"text-align:center\">$\\displaystyle \\max(1,|s_1|_w,\\dots,|s_d|_w)\\le c_w\\prod_i\\max(1,|\\alpha_i|_w),$</p>\n<p>where $c_w=2^d$ for the places over $\\infty$ and $c_w=1$ for all others. We take logarithms and add: $h([1:s_1:\\dots:s_d])\\le d\\,h(\\alpha)+d\\log2$. This is a rational point of bounded height, and by section 1 there are only finitely many. So there are finitely many polynomials and finitely many $\\alpha$. $\\square$</p>\n<p>We need both bounds. All roots of unity have the height $0$, and all integers have the degree $1$.</p>\n<div class=\"ok\"><strong>Theorem of Kronecker (1857).</strong> An algebraic number $\\alpha\\ne0$ has the height $0$ exactly if it is a root of unity.</div>\n<p><strong>Proof.</strong> If $\\alpha^m=1$ with $m\\ge1$, then $m\\,h(\\alpha)=h(1)=0$. Now let $h(\\alpha)=0$. All powers $\\alpha,\\alpha^2,\\dots$ have the height $0$ and lie in $\\mathbb Q(\\alpha)$. By Northcott there are finitely many of them, so $\\alpha^i=\\alpha^j$ for some $i\\lt j$. $\\square$</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#mordell-weil\">Abelian varieties</a> · Mordell–Weil and Faltings finiteness</div>\n    <div><a href=\"./arithmetic-statistics.html#counting-fields\">Arithmetic statistics</a> · Counting number fields</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">Heights in arithmetic geometry</a> · Heights and Mordell–Faltings</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#weil\">Heights in arithmetic geometry</a> · Weil heights from line bundles</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -87,11 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-north"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#examples\">Number fields and rings of integers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#mordell-weil\">Abelian varieties</a> · Mordell–Weil and Faltings finiteness</div>\n    <div><a href=\"./arithmetic-statistics.html#counting-fields\">Arithmetic statistics</a> · Counting number fields</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">Heights in arithmetic geometry</a> · Heights and Mordell–Faltings</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#weil\">Heights in arithmetic geometry</a> · Weil heights from line bundles</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -100,23 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"weil\">\n<h2>3. Weil heights from line bundles</h2>\n<p>The naive height lives on $\\mathbb{P}^n$ and depends on the choice of homogeneous coordinates. To do geometry we want a height on each projective variety $X$, attached to geometric data — namely a line bundle $L$ on $X$.</p>\n\n<p>The recipe: a very ample $L$ defines an embedding $\\varphi_L:X\\hookrightarrow\\mathbb{P}^N$. Define\n$$h_{X,L}(P)\\;=\\;h(\\varphi_L(P)).$$\nA different choice of basis of global sections changes the embedding by a projective linear automorphism, which alters $h$ by an $O(1)$ — bounded function. So $h_{X,L}$ is well-defined <em>up to a bounded function</em>. Extend to general $L$ by writing $L=L_1\\otimes L_2^{-1}$ with $L_1,L_2$ very ample: $h_{X,L}=h_{X,L_1}-h_{X,L_2}+O(1)$. The result is the <strong>Weil-height machine</strong>:\n$$\\mathrm{Pic}(X)\\;\\to\\;\\{\\text{functions }X(\\bar K)\\to\\mathbb{R}\\}\\Big/O(1),\\qquad L\\mapsto h_{X,L}.$$\nThis is a homomorphism (tensor product becomes addition), and it is <strong>functorial</strong>: for any morphism $f:X\\to Y$ and any $L\\in\\mathrm{Pic}(Y)$,\n$$h_{X,f^*L}\\;=\\;h_{Y,L}\\circ f\\;+\\;O(1).$$</p>\n\n"
+          "html": "<section id=\"weil\">\n<h2>3. Heights and maps</h2>\n<p>What happens to the height of a point under a map? For $f(x)=x^2$ it is exactly doubled. For other maps this is almost true.</p>\n<p>A rational function of degree $2$, such as $f(x)=\\frac{x^2+1}{2x}$, is a map $\\mathbb P^1\\to\\mathbb P^1$. It sends $[a:b]$ to $[a^2+b^2:2ab]$. The figure shows the difference $h(f(P))-2h(P)$ for all fractions with numbers up to $12$. Can it become as large as we like?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "heights-weil-pullback",
+          "slug": "height-planes",
           "params": {
-            "widgetId": "w-weil",
-            "title": "Pull back, multiply, repeat",
-            "hint": "trace heights through degree-$d$ self-maps of $\\mathbb{P}^1$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>map $f(z)=z^d$, $d=$ <input id=\"w-d\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"2\"></label>\n    <span id=\"w-d-r\" class=\"pill\">d=2</span>\n  </div>\n  <div class=\"row\">\n    <label>start $a/b=$ <input id=\"w-a\" type=\"text\" value=\"3\" size=\"4\"></label>\n    <label>$/$ <input id=\"w-b\" type=\"text\" value=\"2\" size=\"4\"></label>\n    <label>iterations <input id=\"w-n\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\"></label>\n    <span id=\"w-n-r\" class=\"pill\">n=3</span>\n  </div>\n  <div class=\"readout\" id=\"w-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Functoriality predicts $h(f^n(P))=d^n\\cdot h(P)+O(1)$. The widget shows $h$ growing geometrically; the $O(1)$ is the wobble.</span></div>",
-            "sectionComment": "============== SECTION 3 widget — Weil-height pullback under z^d ==============",
-            "bodyScript": "  const D = $('#w-d'), Dr = $('#w-d-r');\n  const A = $('#w-a'), B = $('#w-b'), Nn = $('#w-n'), Nr = $('#w-n-r');\n  const out = $('#w-out');\n  // BigInt version of gcd\n  function gcdBI(a,b){\n    a = a<0n?-a:a; b = b<0n?-b:b;\n    while(b){ [a,b]=[b,a%b]; } return a||1n;\n  }\n  function update(){\n    const d = parseInt(D.value,10); Dr.textContent = `d=${d}`;\n    const n = parseInt(Nn.value,10); Nr.textContent = `n=${n}`;\n    let a, b;\n    try { a = BigInt(A.value.trim()); b = BigInt(B.value.trim()); }\n    catch(e){ out.textContent = 'enter integers'; return; }\n    if(b === 0n){ out.textContent = 'denominator b cannot be 0'; return; }\n    // reduce\n    const g0 = gcdBI(a, b);\n    a = a/g0; b = b/g0;\n    if(b < 0n){ a = -a; b = -b; }\n    const lines = [];\n    let cur_a = a, cur_b = b;\n    function logMaxAbs(x, y){\n      const ax = x<0n?-x:x, ay = y<0n?-y:y;\n      const m = ax > ay ? ax : ay;\n      return Math.log(Number(m));\n    }\n    lines.push(`P = ${cur_a}/${cur_b}    h(P) = ${logMaxAbs(cur_a,cur_b).toFixed(4)}`);\n    for(let k=1; k<=n; k++){\n      // f^k(P) = (a/b)^(d^k); compute d^k via BigInt exp\n      let dk = 1; for(let j=0;j<k;j++) dk *= d;\n      // raise BigInts\n      let na = 1n, nb = 1n;\n      for(let j=0;j<dk;j++){ na *= cur_a; nb *= cur_b; }\n      // small numbers? we already started from cur_a/cur_b; recompute from the ORIGINAL each iter\n      // simpler: recompute from a/b\n      na = 1n; nb = 1n;\n      for(let j=0;j<dk;j++){ na *= a; nb *= b; }\n      const g = gcdBI(na, nb);\n      na = na/g; nb = nb/g;\n      if(nb < 0n){ na = -na; nb = -nb; }\n      const h = logMaxAbs(na, nb);\n      const ratio = (h / logMaxAbs(a,b)).toFixed(3);\n      // truncate display if huge\n      const sa = na.toString(), sb = nb.toString();\n      const trunc = (s) => s.length > 28 ? s.slice(0,12)+'…'+s.slice(-12)+` (${s.length} digits)` : s;\n      lines.push(`f^${k}(P) = ${trunc(sa)}/${trunc(sb)}    h = ${h.toFixed(4)}    h/h(P) = ${ratio} ≈ d^${k} = ${dk}`);\n    }\n    out.textContent = lines.join('\\n');\n  }\n  D.addEventListener('input', update);\n  Nn.addEventListener('input', update);\n  A.addEventListener('input', update);\n  B.addEventListener('input', update);\n  update();"
+            "widgetId": "w-ht-map",
+            "title": "The height of the image",
+            "hint": "choose $f$ and the fraction $\\frac ab$; to the right: $h(P)$; upwards: $h(f(P))-2h(P)$",
+            "figure": "map",
+            "controls": "<div class=\"row\" id=\"hc-f\" role=\"group\" aria-label=\"The map f\"><span class=\"small\">$f(x)$</span><button type=\"button\" data-v=\"s\">$x^2$</button><button type=\"button\" data-v=\"i\">$\\frac{x^2+1}{2x}$</button><button type=\"button\" data-v=\"j\">$\\frac{x^2-1}{2x}$</button></div><div class=\"row\"><label for=\"hc-a\">$a$</label><input id=\"hc-a\" type=\"range\" min=\"-12\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The numerator a\"><span id=\"hc-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hc-b\">$b$</label><input id=\"hc-b\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"3\" aria-label=\"The denominator b\"><span id=\"hc-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>This is the universal way to attach a height to a polarised variety: pick a line bundle, get a height. Different bundles give genuinely different heights (e.g. an ample $L$ controls Northcott; a non-effective $L$ gives a function that need not be bounded below). Functoriality is the key payoff — it lets us track heights along morphisms, which is exactly what one needs to chase rational points across geometric constructions.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $f\\colon\\mathbb P^1\\to\\mathbb P^1$ be a map of degree $d$ over $\\mathbb Q$. Then there is a constant $c$ with $|h(f(P))-d\\,h(P)|\\le c$ for all $P\\in\\mathbb P^1(\\mathbb Q)$.</div>\n<p><strong>Proof.</strong> Let $f=[F:G]$ with homogeneous polynomials $F,G$ of degree $d$ with integer coefficients and without a common zero. For coprime $a,b$ let $M=\\max(|a|,|b|)$. The numbers $|F(a,b)|$ and $|G(a,b)|$ are at most $c_1M^d$. This is the upper bound. For the lower bound we use that $F$ and $G$ have no common zero. So there are polynomials with integer coefficients and an integer $R\\ne0$, the resultant, with</p>\n<p style=\"text-align:center\">$\\displaystyle A_1F+B_1G=R\\,x^{2d-1},\\qquad A_2F+B_2G=R\\,y^{2d-1}.$</p>\n<p>A common factor of $F(a,b)$ and $G(a,b)$ divides $Ra^{2d-1}$ and $Rb^{2d-1}$, so it divides $R$. Hence at most the factor $|R|$ cancels. The same equations show $M^{2d-1}\\le c_2M^{d-1}\\max(|F(a,b)|,|G(a,b)|)$, because $A_i$ and $B_i$ have the degree $d-1$. So the maximum is at least $M^d/c_2$. $\\square$</p>\n<p><strong>A warning.</strong> The map must be defined everywhere. The formula $[x:y:z]\\mapsto[yz:xz:xy]$ has the degree $2$, but it is not defined at $[1:0:0]$. It sends $[1:n:n^2]$ to $[n^2:n:1]$. The height stays $2\\log n$ and is not doubled.</p>\n<h3>Heights from line bundles</h3>\n<p>Let $X$ be a projective variety over a number field. An embedding $\\varphi\\colon X\\to\\mathbb P^N$ gives a height $h(\\varphi(P))$ on $X$. Up to a bounded function it depends only on the line bundle $L=\\varphi^*\\mathcal O(1)$. This can be extended to all line bundles.</p>\n<div class=\"ok\"><strong>Theorem (Weil's height machine).</strong> For each line bundle $L$ on $X$ there is a function $h_L\\colon X(\\overline{\\mathbb Q})\\to\\mathbb R$, unique up to bounded functions, such that\n<ol><li>on $\\mathbb P^n$ the height of $\\mathcal O(1)$ is $h$,</li>\n<li>$h_{L\\otimes M}=h_L+h_M+O(1)$,</li>\n<li>$h_{f^*L}=h_L\\circ f+O(1)$ for each morphism $f\\colon Y\\to X$.</li></ol>\nIf $L$ is ample, then there are only finitely many points with $h_L(P)\\le B$ and a degree of at most $d$.</div>\n<p>Here $O(1)$ stands for a bounded function. A map $f\\colon\\mathbb P^1\\to\\mathbb P^1$ of degree $d$ has $f^*\\mathcal O(1)=\\mathcal O(d)$. So the theorem above is a special case of 2 and 3.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -125,15 +174,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#arakelov\">Heights in arithmetic geometry</a> · Arakelov heights — a glimpse</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#canonical\">Heights in arithmetic geometry</a> · Néron–Tate canonical height</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#vojta\">Heights in arithmetic geometry</a> · Vojta's conjecture and the abc connection</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-weil"
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -142,31 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"canonical\">\n<h2>4. The Néron–Tate canonical height</h2>\n<p>On an abelian variety $A$ over a number field $K$ with a symmetric ample line bundle $L$ (e.g. on an elliptic curve, $L=2(O)$), the multiplication map $[n]:A\\to A$ acts on heights by</p>\n$$h_L([n]P)\\;=\\;n^2\\cdot h_L(P)\\;+\\;O(1).$$\n<p>The bounded-error term is annoying — the naive Weil height is not exactly quadratic. <strong>Tate's averaging trick</strong> kills it:\n$$\\hat h(P)\\;=\\;\\lim_{n\\to\\infty}\\frac{h_L([n]P)}{n^2}\\;=\\;\\lim_{m\\to\\infty}\\frac{h_L([2^m]P)}{4^m}.$$\nThe limit converges because the $O(1)$ telescopes geometrically. The resulting <strong>Néron–Tate canonical height</strong> is exactly quadratic:</p>\n\n<ul>\n  <li>$\\hat h([n]P)=n^2\\hat h(P)$ exactly, for every $n\\in\\mathbb{Z}$;</li>\n  <li>$\\hat h(P+Q)+\\hat h(P-Q)=2\\hat h(P)+2\\hat h(Q)$ — the parallelogram law;</li>\n  <li>$\\hat h(P)\\ge 0$ with equality iff $P\\in A(K)_{\\mathrm{tors}}$;</li>\n  <li>$\\hat h=h_L+O(1)$, so Northcott still applies.</li>\n</ul>\n\n<p>Polarising via $\\langle P,Q\\rangle=\\tfrac{1}{2}(\\hat h(P+Q)-\\hat h(P)-\\hat h(Q))$ produces a positive-definite symmetric bilinear pairing on $A(K)/\\mathrm{tors}\\otimes\\mathbb{R}\\cong\\mathbb{R}^r$. The <strong>regulator</strong> is the Gram determinant on a $\\mathbb{Z}$-basis $P_1,\\dots,P_r$:\n$$R\\;=\\;\\det\\!\\big(\\langle P_i,P_j\\rangle\\big)_{i,j=1}^r.$$\nThis is the volume of the Mordell–Weil lattice, and it is one of the factors in the refined Birch and Swinnerton-Dyer formula.</p>\n\n"
+          "html": "<section id=\"canonical\">\n<h2>4. The canonical height</h2>\n<p>Let $E\\colon y^2=x^3+ax+b$ be an elliptic curve over $\\mathbb Q$. We measure a point by its $x$-coordinate: $h_x(P)=h(x(P))$ and $h_x(O)=0$. The <a href=\"./elliptic-curves.html#group\">formula for doubling</a> gives $x(2P)$ as a rational function of degree $4$ in $x(P)$. By the last section there is a constant $c$ with</p>\n<p style=\"text-align:center\">$\\displaystyle |h_x(2P)-4h_x(P)|\\le c\\qquad\\text{for all }P .$</p>\n<p>So each doubling makes the height about four times as large. We can remove the error if we double again and again.</p>\n<div class=\"ok\"><strong>Theorem (Néron, Tate).</strong> The limit $\\hat h(P)=\\lim\\limits_{m\\to\\infty}4^{-m}h_x(2^mP)$ exists. It is called the <strong>canonical height</strong>, and\n<ol><li>$|\\hat h(P)-h_x(P)|\\le\\frac c3$ for all $P$,</li>\n<li>$\\hat h(P+Q)+\\hat h(P-Q)=2\\hat h(P)+2\\hat h(Q)$, the parallelogram law,</li>\n<li>$\\hat h(nP)=n^2\\hat h(P)$ for all integers $n$,</li>\n<li>$\\hat h(P)\\ge0$, and $\\hat h(P)=0$ exactly if $P$ is a torsion point.</li></ol></div>\n<p>The figure shows the heights of $P,2P,\\dots,12P$ for three points: $(1,1)$ on $y^2=x^3-x+1$, $(3,5)$ on $y^2=x^3-2$ and $(2,3)$ on $y^2=x^3+1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "heights-tate-averaging",
+          "slug": "height-planes",
           "params": {
-            "widgetId": "w-tate",
-            "title": "Tate averaging",
-            "hint": "watch $h_L([n]P)/n^2$ stabilise",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>seed $h_L(P)$ <input id=\"t-h\" type=\"range\" min=\"0.05\" max=\"3\" step=\"0.05\" value=\"1.20\"></label>\n    <span id=\"t-h-r\" class=\"pill\">h=1.20</span>\n  </div>\n  <div class=\"row\">\n    <label>noise amplitude <input id=\"t-w\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"0.4\"></label>\n    <span id=\"t-w-r\" class=\"pill\">w=0.40</span>\n  </div>\n  <svg id=\"t-svg\" viewBox=\"0 0 620 240\" width=\"620\" height=\"240\"><title>Tate averaging</title></svg>\n  <div class=\"readout\" id=\"t-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Bars: $h_L([n]P)/n^2$ for $n=1,\\dots,16$, simulated as $\\hat h(P)+\\varepsilon_n/n^2$ with bounded $\\varepsilon_n$. The $1/n^2$ damping is what makes the limit converge.</span></div>",
-            "sectionComment": "============== SECTION 4 widget — Tate averaging ==============",
-            "bodyScript": "  const H = $('#t-h'), Hr = $('#t-h-r');\n  const W = $('#t-w'), Wr = $('#t-w-r');\n  const svg = $('#t-svg'), out = $('#t-out');\n  // deterministic pseudo-random (so the picture is reproducible)\n  function prn(seed){ let s = seed; return () => { s = (s*9301+49297)%233280; return s/233280 - 0.5; }; }\n  function update(){\n    const h0 = parseFloat(H.value); Hr.textContent = `h=${h0.toFixed(2)}`;\n    const w  = parseFloat(W.value); Wr.textContent = `w=${w.toFixed(2)}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axes\n    const W0 = 620, H0 = 240, padL = 50, padR = 20, padT = 20, padB = 36;\n    const plotW = W0 - padL - padR, plotH = H0 - padT - padB;\n    // rendering: bars for n=1..16\n    const nMax = 16;\n    const ax = SVG('line',{x1:padL,y1:H0-padB,x2:W0-padR,y2:H0-padB,stroke:'var(--line)','stroke-width':1});\n    const ay = SVG('line',{x1:padL,y1:padT,x2:padL,y2:H0-padB,stroke:'var(--line)','stroke-width':1});\n    svg.appendChild(ax); svg.appendChild(ay);\n    // y-scale: 0..h0*2\n    // |eps| ≤ w, so the n = 1 bar can reach h0 + w: include it, or a small h0 with a large w runs the bar out of the frame.\n    const yMax = Math.max(h0*2.0, (h0 + w)*1.05, 0.1);\n    const yScale = v => (H0 - padB) - (v/yMax) * plotH;\n    // y=h0 line (target)\n    const target = SVG('line',{x1:padL,y1:yScale(h0),x2:W0-padR,y2:yScale(h0),\n      stroke:'var(--yellow)','stroke-width':1.4,'stroke-dasharray':'5 4'});\n    svg.appendChild(target);\n    const tlbl = SVG('text',{x:W0-padR-6, y:yScale(h0)-6, 'text-anchor':'end','font-size':12,fill:'var(--yellow)'});\n    tlbl.textContent = `ĥ(P) = ${h0.toFixed(2)}`;\n    svg.appendChild(tlbl);\n    // bars: simulate h_L([n]P)/n^2 = h0 + eps_n/n^2\n    const rng = prn(7919);\n    const xStep = plotW / nMax;\n    for(let n=1; n<=nMax; n++){\n      const eps = rng() * 2 * w; // bounded, scales ±w\n      const val = h0 + eps / (n*n);\n      const x = padL + (n - 0.5) * xStep;\n      const y = yScale(Math.max(0,val));\n      const bw = xStep * 0.65;\n      const fill = 'var(--blue)';\n      const r = SVG('rect',{x:x-bw/2, y:y, width:bw, height:(H0-padB)-y, fill, opacity:0.9});\n      svg.appendChild(r);\n      if(n===1 || n===2 || n===4 || n===8 || n===16){\n        const t = SVG('text',{x:x, y:H0-padB+14, 'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n        t.textContent = n;\n        svg.appendChild(t);\n      }\n    }\n    // axis labels\n    const xt = SVG('text',{x: padL+plotW/2, y: H0-4, 'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    xt.textContent = 'n';\n    svg.appendChild(xt);\n    const yt = SVG('text',{x: 12, y: padT+10, 'text-anchor':'start','font-size':11,fill:'var(--mute)'});\n    yt.textContent = 'h_L([n]P) / n²';\n    svg.appendChild(yt);\n    // readout\n    const rng2 = prn(7919);\n    let last;\n    for(let n=1;n<=nMax;n++){\n      const eps = rng2() * 2 * w;\n      last = h0 + eps/(n*n);\n    }\n    out.textContent =\n      `n=1:  h_L(P)/1 ≈ ${(h0 + (prn(7919)())*2*w).toFixed(4)}\\n` +\n      `n=16: h_L([16]P)/256 ≈ ${last.toFixed(4)}\\n` +\n      `ĥ(P) = lim h_L([n]P)/n² = ${h0.toFixed(4)}    (the noise telescopes — Tate's averaging)`;\n  }\n  H.addEventListener('input', update);\n  W.addEventListener('input', update);\n  update();"
+            "widgetId": "w-ht-tate",
+            "title": "The multiples of a point",
+            "hint": "choose $P$ and $n$; to the right: $n$; upwards: the height of $x(nP)$; dashed: $n^2$ times the limit",
+            "figure": "tate",
+            "controls": "<div class=\"row\" id=\"hd-p\" role=\"group\" aria-label=\"The point P\"><span class=\"small\">$P$</span><button type=\"button\" data-v=\"p\">$(1,1)$</button><button type=\"button\" data-v=\"q\">$(3,5)$</button><button type=\"button\" data-v=\"t\">$(2,3)$</button></div><div class=\"row\"><label for=\"hd-n\">$n$</label><input id=\"hd-n\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The number n\"><span id=\"hd-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>On an elliptic curve over $\\mathbb{Q}$, with $L=$ the divisor class of the origin $O$, this gives the celebrated $\\hat h$ that makes the rational-points group $E(\\mathbb{Q})/\\mathrm{tors}$ into a Euclidean lattice. Doubling a non-torsion point $P$ produces points whose $x$-coordinates have heights growing exactly quadratically — for $E:y^2=x^3-x+1$ with the integer generator $P=(0,1)$, the $x$-coordinate denominators of $[2^k]P$ explode in digit-count by a factor of $4$ per step, matching $\\hat h([2^k]P)=4^k\\hat h(P)$ (the descent widget in §8 prints the actual sequence).</p>\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bsd.html#regulator\">Birch and Swinnerton-Dyer</a> · the regulator $R$ in the refined BSD formula</li>\n    <li><a href=\"./elliptic-curves.html#mordell\">Elliptic curves</a> · Mordell–Weil and invariants</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p><strong>Proof.</strong> We apply the inequality to $2^mP$ and divide by $4^{m+1}$. Two neighbours in the sequence $4^{-m}h_x(2^mP)$ differ by at most $\\frac c{4^{m+1}}$. So it is a Cauchy sequence, and the limit differs from the first term $h_x(P)$ by at most $\\sum_{m\\ge0}\\frac c{4^{m+1}}=\\frac c3$. This is 1.</p>\n<p>For 2 we use without proof that $h_x(P+Q)+h_x(P-Q)=2h_x(P)+2h_x(Q)+O(1)$. We replace $P,Q$ by $2^mP,2^mQ$, divide by $4^m$, and the error disappears. For 3 take $P$ and $(n-1)P$ in the parallelogram law and use induction.</p>\n<p>4. Heights are not negative, so the limit is not negative. If $P$ is torsion, then its multiples have finitely many heights, and the limit is $0$. If $\\hat h(P)=0$, then $\\hat h(nP)=0$ for all $n$, and by 1 the numbers $h_x(nP)$ are at most $\\frac c3$. By Northcott there are only finitely many such points, so $nP=mP$ for some $n\\ne m$. $\\square$</p>\n<p>A function with the parallelogram law comes from a bilinear form:</p>\n<p style=\"text-align:center\">$\\displaystyle \\langle P,Q\\rangle=\\tfrac12\\bigl(\\hat h(P+Q)-\\hat h(P)-\\hat h(Q)\\bigr),\\qquad\\langle P,P\\rangle=\\hat h(P).$</p>\n<p>By the theorem of Mordell (section 8) $E(\\mathbb Q)$ modulo torsion is $\\mathbb Z^r$. One can show that $\\hat h$ is positive definite on $\\mathbb R^r$. So the rational points form a lattice in a Euclidean space, and $\\sqrt{\\hat h(P)}$ is the length of $P$. For a basis $P_1,\\dots,P_r$ the number $R=\\det\\langle P_i,P_j\\rangle$ is the <strong>regulator</strong>. It is the square of the volume of a cell of the lattice, and it occurs in the <a href=\"./bsd.html#regulator\">conjecture of Birch and Swinnerton-Dyer</a>.</p>\n<p>Some books divide $\\hat h$ by $2$. The same construction works on each abelian variety $A$ with an ample line bundle $L$ for which $(-1)^*L\\cong L$. Then $h_L(2P)=4h_L(P)+O(1)$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#selmer-averages\">Arithmetic statistics</a> · Bhargava's Selmer averages</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#arakelov\">Heights in arithmetic geometry</a> · Arakelov heights — a glimpse</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#bogomolov\">Heights in arithmetic geometry</a> · Bogomolov, equidistribution, and small points</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">Heights in arithmetic geometry</a> · Heights and Mordell–Faltings</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#descent\">Heights in arithmetic geometry</a> · Mordell–Weil descent: heights into finite generation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -175,11 +231,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-tate"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bsd.html#regulator\">Birch and Swinnerton-Dyer</a> · the regulator $R$ in the refined BSD formula</li>\n    <li><a href=\"./elliptic-curves.html#mordell\">Elliptic curves</a> · Mordell–Weil and invariants</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#selmer-averages\">Arithmetic statistics</a> · Bhargava's Selmer averages</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#arakelov\">Heights in arithmetic geometry</a> · Arakelov heights — a glimpse</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#bogomolov\">Heights in arithmetic geometry</a> · Bogomolov, equidistribution, and small points</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">Heights in arithmetic geometry</a> · Heights and Mordell–Faltings</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#descent\">Heights in arithmetic geometry</a> · Mordell–Weil descent: heights into finite generation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -188,23 +260,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mahler\">\n<h2>5. Mahler measure and Lehmer's problem</h2>\n<p>The naive height of an algebraic number $\\alpha\\in\\bar{\\mathbb{Q}}$ is computed via its minimal polynomial, and the cleanest formula uses the <strong>Mahler measure</strong>. For\n$$f(x)=a\\prod_{i=1}^{d}(x-\\alpha_i)\\;\\in\\;\\mathbb{Z}[x]\\qquad\\text{(non-zero, primitive)},$$\ndefine\n$$M(f)\\;=\\;|a|\\,\\prod_{i=1}^{d}\\max(1,|\\alpha_i|).$$\nEquivalently, by Jensen's formula, $M(f)=\\exp\\!\\left(\\int_0^1\\log|f(e^{2\\pi i t})|\\,dt\\right)$ — a logarithmic average over the unit circle. The connection to heights: for an algebraic number $\\alpha$ with minimal polynomial $f$,\n$$h(\\alpha)\\;=\\;\\frac{1}{\\deg f}\\log M(f).$$\nSo Mahler measure <em>is</em> the height, packaged via the polynomial.</p>\n\n"
+          "html": "<section id=\"mahler\">\n<h2>5. The Mahler measure</h2>\n<p>We can compute the height of an algebraic number from its polynomial.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Mahler measure</strong> of $f=a\\prod_{i=1}^d(x-\\alpha_i)$ with $a\\ne0$ is $M(f)=|a|\\prod_i\\max(1,|\\alpha_i|)$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f\\in\\mathbb Z[x]$ be the minimal polynomial of $\\alpha$ with coprime coefficients, and let $d$ be its degree. Then $h(\\alpha)=\\frac1d\\log M(f)$.</div>\n<p><strong>Proof.</strong> Let $K$ be a field that contains all conjugates. They have the same height, so $d\\,h(\\alpha)=\\sum_ih(\\alpha_i)$. For a place $w$ over a prime, the lemma of Gauss says that the largest absolute value of a coefficient is multiplicative. It is $1$ for $f$, because the coefficients are coprime. So $|a|_w\\prod_i\\max(1,|\\alpha_i|_w)=1$. The places over $\\infty$ all give $\\log\\prod_i\\max(1,|\\alpha_i|)=\\log M(f)-\\log|a|$. By the product formula for $a$ the terms with $a$ cancel. $\\square$</p>\n<p>Roots inside of the unit circle do not count. The figure shows the roots of $x^4+ax^3+bx^2+ax+1$. The coefficients are symmetric, so with each root $\\alpha$ also $\\frac1\\alpha$ is a root. The second button shows the polynomial of Lehmer,</p>\n<p style=\"text-align:center\">$\\displaystyle x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1 .$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "heights-mahler-measure",
+          "slug": "height-planes",
           "params": {
-            "widgetId": "w-mahler",
-            "title": "Mahler measure calculator",
-            "hint": "enter integer coefficients $a_d, a_{d-1},\\dots,a_0$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>coefficients (high → low) <input id=\"m-coef\" type=\"text\" value=\"1 1 0 -1 -1 -1 -1 -1 0 1 1\" size=\"40\"></label>\n  </div>\n  <div class=\"readout\" id=\"m-out\">click compute…</div>\n  <div class=\"row\"><span class=\"small\">Defaults: Lehmer's polynomial $L(x)=x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1$, $M(L)\\approx 1.17628$, the smallest known Mahler measure $>1$. Also try <code>1 -1 -1</code> (Pisot–Vijayaraghavan, $M=(1+\\sqrt 5)/2$) or <code>1 0 0 0 0 0 0 0 0 0 -1</code> (cyclotomic, $M=1$).</span></div>",
-            "sectionComment": "============== SECTION 5 widget — Mahler measure ==============",
-            "bodyScript": "  const C = $('#m-coef'), out = $('#m-out');\n  // Durand–Kerner root finder for real-coefficient polynomials\n  function findRoots(coeffs){\n    // coeffs[0] is leading; degree d = coeffs.length - 1\n    const d = coeffs.length - 1;\n    if(d === 0) return [];\n    if(d === 1) return [{re: -coeffs[1]/coeffs[0], im: 0}];\n    // initial guesses on circle\n    const roots = [];\n    for(let k=0; k<d; k++){\n      const ang = 2*Math.PI*k/d + 0.4;\n      const r = 0.4 + 0.05*k;\n      roots.push({re: r*Math.cos(ang), im: r*Math.sin(ang)});\n    }\n    // evaluate p(z) using Horner\n    function pAt(z){\n      let re = coeffs[0], im = 0;\n      for(let i=1; i<=d; i++){\n        const nre = re*z.re - im*z.im + coeffs[i];\n        const nim = re*z.im + im*z.re;\n        re = nre; im = nim;\n      }\n      return {re, im};\n    }\n    // Durand–Kerner iteration\n    for(let iter=0; iter<200; iter++){\n      let maxDelta = 0;\n      for(let i=0; i<d; i++){\n        const num = pAt(roots[i]);\n        let den = {re: coeffs[0], im: 0};\n        for(let j=0; j<d; j++){\n          if(i===j) continue;\n          const dx = roots[i].re - roots[j].re;\n          const dy = roots[i].im - roots[j].im;\n          const nre = den.re*dx - den.im*dy;\n          const nim = den.re*dy + den.im*dx;\n          den.re = nre; den.im = nim;\n        }\n        // num / den\n        const denMagSq = den.re*den.re + den.im*den.im;\n        if(denMagSq < 1e-30){ continue; }\n        const qre = (num.re*den.re + num.im*den.im) / denMagSq;\n        const qim = (num.im*den.re - num.re*den.im) / denMagSq;\n        roots[i].re -= qre;\n        roots[i].im -= qim;\n        const dMag = Math.hypot(qre, qim);\n        if(dMag > maxDelta) maxDelta = dMag;\n      }\n      if(maxDelta < 1e-12) break;\n    }\n    return roots;\n  }\n  function compute(){\n    const raw = C.value.trim().split(/\\s+/).map(s=>parseFloat(s));\n    if(raw.some(v=>!Number.isFinite(v))){\n      out.textContent = 'enter space-separated integer coefficients (high → low)';\n      return;\n    }\n    if(raw.length < 2){\n      out.textContent = 'need degree ≥ 1';\n      return;\n    }\n    const a = raw[0];\n    if(Math.abs(a) < 1e-12){\n      out.textContent = 'leading coefficient cannot be 0';\n      return;\n    }\n    const roots = findRoots(raw);\n    const lines = [];\n    lines.push(`f(x) of degree ${raw.length - 1}, leading coefficient ${a}`);\n    let logProd = 0;\n    const rstrs = [];\n    for(const r of roots){\n      const m = Math.hypot(r.re, r.im);\n      const cap = Math.max(1, m);\n      logProd += Math.log(cap);\n      rstrs.push(`${r.re.toFixed(4)}${r.im>=0?'+':''}${r.im.toFixed(4)}i  |α|=${m.toFixed(4)}`);\n    }\n    const M = Math.abs(a) * Math.exp(logProd);\n    lines.push('roots:');\n    for(const s of rstrs) lines.push('   '+s);\n    lines.push(`M(f) = |${a}| · ∏ max(1,|αᵢ|) = ${M.toFixed(6)}`);\n    lines.push(`log M(f) = ${Math.log(M).toFixed(6)}`);\n    if(Math.abs(M - 1) < 1e-4) lines.push('M(f) ≈ 1 → cyclotomic / roots of unity (Kronecker)');\n    out.textContent = lines.join('\\n');\n  }\n  C.addEventListener('input', compute);\n  compute();"
+            "widgetId": "w-ht-roots",
+            "title": "Roots outside of the circle",
+            "hint": "choose the polynomial and the coefficients $a$ and $b$; pink: roots outside of the unit circle",
+            "figure": "roots",
+            "controls": "<div class=\"row\" id=\"he-f\" role=\"group\" aria-label=\"The polynomial\"><button type=\"button\" data-v=\"four\">degree $4$</button><button type=\"button\" data-v=\"lehmer\">Lehmer's polynomial</button></div><div class=\"row\"><label for=\"he-a\">$a$</label><input id=\"he-a\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"-2\" aria-label=\"The coefficient a\"><span id=\"he-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"he-b\">$b$</label><input id=\"he-b\" type=\"range\" min=\"-4\" max=\"6\" step=\"1\" value=\"-1\" aria-label=\"The coefficient b\"><span id=\"he-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Kronecker (1857).</strong> If $f\\in\\mathbb{Z}[x]$ is monic with $M(f)=1$, then every root of $f$ is a root of unity. So $M(f)=1$ characterises the cyclotomic part of the integers. Equivalently, an algebraic integer with $h(\\alpha)=0$ is a root of unity.</div>\n\n<p><strong>Lehmer's question (1933).</strong> What is $\\inf\\{M(f):f\\in\\mathbb{Z}[x]\\text{ monic, }M(f)>1\\}$? Lehmer himself found\n$$L(x)=x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1,\\qquad M(L)\\approx 1.17628\\,081\\ldots$$\nand no one has found a smaller value in the ninety years since. The question is wide open. A positive answer (a <em>gap</em> below $M(L)$) would have spectacular Diophantine consequences; a negative answer (Mahler measures arbitrarily close to $1$) would already be wildly surprising. Smyth proved the analogous gap for non-reciprocal polynomials, and Dobrowolski's lower bound $M(f)\\ge 1+c\\,(\\log\\log d/\\log d)^3$ remains the best general bound.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A formula of Jensen gives $M(f)$ without the roots: $\\log M(f)$ is the mean value of $\\log|f|$ on the unit circle.</p>\n<p>By Kronecker's theorem $M(f)=1$ for a monic polynomial with integer coefficients exactly if each root is $0$ or a root of unity. What is the next value?</p>\n<p><strong>Lehmer's question (1933).</strong> Is there a number $c\\gt1$ such that each $f\\ne0$ in $\\mathbb Z[x]$ has $M(f)=1$ or $M(f)\\ge c$? In terms of heights: is $h(\\alpha)\\ge\\frac{\\log c}d$ for each $\\alpha\\ne0$ of degree $d$ that is not a root of unity?</p>\n<p>The question is open. The smallest known value above $1$ is $1.17628$, the one of Lehmer's polynomial. Two results:</p>\n<ul><li>Smyth (1971): if $\\frac1\\alpha$ is not a conjugate of $\\alpha$, and $\\alpha\\ne0$, then $M(f)=1$ or $M(f)\\ge1.3247$, the value of $x^3-x-1$.</li>\n<li>Dobrowolski (1979): $\\log M(f)\\ge c\\left(\\frac{\\log\\log d}{\\log d}\\right)^3$ with a constant $c\\gt0$, if $d\\ge3$ and $\\alpha\\ne0$ is not a root of unity.</li></ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -213,15 +296,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#bogomolov\">Heights in arithmetic geometry</a> · Bogomolov, equidistribution, and small points</div>\n    <div><a href=\"./zeta-values.html#zeta-mahler\">Zeta values — ζ at integers</a> · Zeta values and Mahler measure</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-mahler"
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -230,19 +317,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mordell-faltings\">\n<h2>6. Heights and the Mordell conjecture</h2>\n<p>The crowning Diophantine theorem of the twentieth century is</p>\n\n<div class=\"ok\"><strong>Faltings (1983, Mordell's conjecture, 1922).</strong> Let $C$ be a smooth projective curve of genus $g\\ge 2$ over a number field $K$. Then $C(K)$ is <em>finite</em>.</div>\n\n<p>This is a finiteness statement that fits naturally beside Northcott — but it does not follow from Northcott alone, because $C(K)$ can contain points of arbitrarily large height. The theorem says that despite this, only finitely many such points exist. The genus condition is sharp:</p>\n\n<table class=\"plain\">\n<thead><tr><th>genus</th><th>typical $C$</th><th>$C(K)$</th></tr></thead>\n<tbody>\n<tr><td>$0$</td><td>$\\mathbb{P}^1$</td><td>infinite (parametrise rationally)</td></tr>\n<tr><td>$1$</td><td>elliptic curve $E$</td><td>finitely generated abelian (Mordell–Weil); often infinite</td></tr>\n<tr><td>$\\ge 2$</td><td>e.g. $y^2=x^5-x+1$, Fermat $x^n+y^n=z^n$ for $n\\ge 4$</td><td>finite (Faltings)</td></tr>\n</tbody>\n</table>\n\n<p><em>Where do heights enter?</em> Faltings introduced his own <strong>Faltings height</strong> $h_F(A)$ on the moduli space of principally polarised abelian varieties of fixed dimension. A central step in his proof is a theorem of Northcott type:</p>\n\n<div class=\"note\"><strong>Northcott property of the Faltings height.</strong> For each bound $C$, the set of $K$-isomorphism classes of principally polarised abelian varieties over $K$ of dimension $g$ with $h_F\\le C$ is finite. (The name <em>Faltings' isogeny theorem</em> is conventionally reserved for the companion statement — the Tate conjecture for Galois representations of abelian varieties over number fields — also proved in the 1983 paper.) Combined with semisimplicity of Tate modules and the Shafarevich conjecture for abelian varieties, this forces only finitely many curves of genus $g\\ge 2$ with given good reduction set, and ultimately only finitely many rational points.</div>\n\n<p>Vojta's later (1991) proof replaces the moduli detour with a direct height inequality on $C\\times C$, of the form $\\hat h_\\Theta(P,Q)\\le\\varepsilon\\,(\\hat h(P)+\\hat h(Q))+O(1)$, whose iteration forces $\\hat h(P)$ to be bounded. The latter approach is the modern blueprint behind the Lang and Vojta conjectures.</p>\n\n"
+          "html": "<section id=\"mordell-faltings\">\n<h2>6. Rational points on curves</h2>\n<p>Let $C$ be a smooth projective curve over $\\mathbb Q$. How many rational points does it have? The figure compares three curves:</p>\n<ul><li>the circle $x^2+y^2=1$ of genus $0$,</li>\n<li>the elliptic curve $y^2+y=x^3+x^2-2x$ of genus $1$, whose rational points form a group $\\mathbb Z^2$,</li>\n<li>the curve $y^2=x(x-1)(x-2)(x-5)(x-6)$ of genus $2$.</li></ul>\n<p>We count the points whose height is at most $\\log B$, and then let $B$ grow. For the circle we take the height of $[x:y:1]$, for the other two the height of $x$, and the point at infinity always counts.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "heights-genus-growth",
+          "slug": "height-planes",
           "params": {
-            "widgetId": "w-mordell",
-            "title": "Genus growth",
-            "hint": "qualitative point counts as a function of $g$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>genus $g$ <input id=\"md-g\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"2\"></label>\n    <span id=\"md-g-r\" class=\"pill\">g=2</span>\n  </div>\n  <div class=\"readout\" id=\"md-out\">…</div>\n  <div class=\"row\"><span class=\"small\">A schematic illustration: at $g=0,1$ the count is infinite; at $g\\ge 2$ it is finite, but explicit upper bounds (Coleman–Chabauty in low rank, Vojta's explicit Faltings) are notoriously hard.</span></div>",
-            "sectionComment": "============== SECTION 6 widget — genus growth ==============",
-            "bodyScript": "  const G = $('#md-g'), Gr = $('#md-g-r'), out = $('#md-out');\n  function update(){\n    const g = parseInt(G.value, 10);\n    Gr.textContent = `g=${g}`;\n    let example, count, comment;\n    if(g === 0){\n      example = 'P^1, e.g. y² = 1 - x²  (rationally parametrised)';\n      count = 'infinite';\n      comment = 'Genus 0 curves with a rational point are isomorphic to P^1; rational parametrisation gives all rational points.';\n    } else if(g === 1){\n      example = 'E: y² = x³ - x + 1  (an elliptic curve)';\n      count = 'finitely generated abelian (Mordell–Weil); often infinite';\n      comment = 'For E of rank ≥ 1 (e.g. this one), E(Q) ≅ Z^r ⊕ tors with infinitely many points.';\n    } else if(g === 2){\n      example = 'C: y² = x^5 - x + 1  (smooth, hyperelliptic)';\n      count = 'finite (Faltings)';\n      comment = 'Genus 2 curves have finite C(K). Coleman–Chabauty often gives explicit upper bounds when the rank is small.';\n    } else {\n      example = 'Fermat: x^n + y^n = z^n,  n ≥ 4  (genus (n-1)(n-2)/2)';\n      count = 'finite (Faltings)';\n      comment = 'Faltings + Frey–Wiles: only the trivial points (xyz=0) for n ≥ 4. For general high-genus curves, Faltings gives finiteness with no explicit bound.';\n    }\n    out.textContent =\n      `genus = ${g}\\n` +\n      `example: ${example}\\n` +\n      `|C(K)| = ${count}\\n\\n` +\n      `${comment}`;\n  }\n  G.addEventListener('input', update);\n  update();"
+            "widgetId": "w-ht-count",
+            "title": "Count rational points",
+            "hint": "choose the curve and the bound $B$; to the right: $B$; upwards: the number of points; both axes show powers of $2$",
+            "figure": "count",
+            "controls": "<div class=\"row\" id=\"hf-c\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">genus</span><button type=\"button\" data-v=\"g\">$0$</button><button type=\"button\" data-v=\"e\">$1$</button><button type=\"button\" data-v=\"c\">$2$</button></div><div class=\"row\"><label for=\"hf-b\">$B$</label><input id=\"hf-b\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"3\" aria-label=\"The bound B\"><span id=\"hf-b-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>genus</th><th>rational points</th><th>number up to the height $\\log B$</th></tr></thead>\n<tbody>\n<tr><th>$0$</th><td>none, or infinitely many</td><td>about $c\\,B^{k}$ with $k\\gt0$</td></tr>\n<tr><th>$1$</th><td>none, or a group $\\mathbb Z^r\\times$ (finite group)</td><td>about $c\\,(\\log B)^{r/2}$</td></tr>\n<tr><th>$\\ge2$</th><td>finitely many</td><td>constant from some $B$ on</td></tr>\n</tbody></table>\n<div class=\"ok\"><strong>Theorem of Faltings (1983).</strong> A smooth projective curve of genus $\\ge2$ over a number field $K$ has only finitely many points over $K$.</div>\n<p>Mordell had conjectured this in 1922. The first proof uses a height for abelian varieties and shows that only finitely many of them have a given dimension and good reduction outside of a given finite set of primes. Vojta found a second proof in 1991. It uses the heights of this page, and we can see why it works.</p>\n<p>Suppose that $C$ has a rational point. Then $C$ lies in its Jacobian $J$, an abelian variety. By the theorem of Mordell and Weil $J(K)$ modulo torsion is a lattice in some $\\mathbb R^r$ with the length $|P|=\\sqrt{\\hat h(P)}$.</p>\n<div class=\"ok\"><strong>Inequality of Vojta.</strong> There are constants $c_1,c_2$, depending on $C$, such that for $P,Q\\in C(K)$ with $|P|\\ge c_1$ and $|Q|\\ge c_2|P|$ we have $\\langle P,Q\\rangle\\le\\frac34|P|\\,|Q|$.</div>\n<p>So two points of very different size have an angle of more than $41^\\circ$ between them. On an elliptic curve this is false, because all multiples of a point lie in one direction.</p>\n<p><strong>How finiteness follows.</strong> We cover $\\mathbb R^r$ with finitely many cones, so narrow that any two vectors in a cone have $\\langle P,Q\\rangle\\gt\\frac34|P||Q|$. If a cone contains a point $P$ of $C(K)$ with $|P|\\ge c_1$, then all points of $C(K)$ in this cone are shorter than $c_2|P|$. So the heights in each cone are bounded, and by Northcott there are finitely many points. $\\square$</p>\n<p>The proof does not tell how large the largest point is, because we do not know $P$. No method is known that finds all rational points of every such curve. But the number of points can be bounded: there is a constant $c$ that depends only on the genus, with $\\#C(K)\\le c^{1+r}$ (Dimitrov, Gao, Habegger and Kühne, 2021).</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -251,15 +353,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heights-arithmetic-geometry.html#vojta\">Heights in arithmetic geometry</a> · Vojta's conjecture and the abc connection</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-mordell"
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -268,23 +374,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"arakelov\">\n<h2>7. Arakelov heights — a glimpse</h2>\n<p>From the perspective of $\\Spec\\mathbb{Z}$, every prime $p$ is a finite point and there is one missing \"archimedean\" point at infinity. <strong>Arakelov geometry</strong> compactifies $\\Spec\\mathbb{Z}$ by attaching that infinite point — and the data needed to describe it turns out to be a <em>Hermitian metric</em> on each line bundle over $X(\\mathbb{C})$.</p>\n\n<p>Concretely: a metrised line bundle $\\bar L=(L,\\|\\cdot\\|)$ on a regular projective arithmetic scheme $\\bar X\\to\\Spec\\mathbb{Z}$ is an algebraic line bundle plus a smooth Hermitian metric on its complex-analytic incarnation $L_\\mathbb{C}$. With this data, Gillet–Soulé built an arithmetic intersection theory $\\widehat{\\mathrm{CH}}^*(\\bar X)$ refining classical Chow theory; the arithmetic degree\n$$\\widehat{\\mathrm{deg}}:\\widehat{\\mathrm{CH}}^d(\\bar X)\\to\\mathbb{R}\\qquad(\\dim\\bar X=d)$$\ntakes values in $\\mathbb{R}$ (not just $\\mathbb{Z}$) — the metric data smooths the discrete intersection numbers across the archimedean fibre.</p>\n\n<p>The key payoff for us: <em>heights are intersection numbers in disguise</em>. For a section $P:\\Spec\\mathcal{O}_K\\to\\bar X$ corresponding to a $K$-rational point,\n$$\\hat h_{\\bar L}(P)\\;=\\;\\frac{1}{[K:\\mathbb{Q}]}\\,\\widehat{\\mathrm{deg}}\\bigl(P^*\\bar L\\bigr).$$\nThe right-hand side decomposes as a sum over places $v\\in M_K$ of local heights; the finite places give the usual $p$-adic intersection multiplicities, and the archimedean place contributes a Green's-function integral whose role is forced by the product formula.</p>\n\n"
+          "html": "<section id=\"arakelov\">\n<h2>7. Heights as degrees</h2>\n<p>On a compact Riemann surface a line bundle has a degree: we take a section $s$ and count its zeros minus its poles. The result does not depend on $s$. Is a height something like this? The curve is now $\\Spec\\mathbb Z$, whose points are the primes. It is not compact, and the missing point is $\\infty$.</p>\n<p>A line bundle on $\\Spec\\mathbb Z$ is a free module $L$ with one generator. At $\\infty$ we add a norm $\\|\\cdot\\|$ on $L\\otimes\\mathbb R$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>arithmetic degree</strong> of $(L,\\|\\cdot\\|)$ is $\\widehat{\\mathrm{deg}}\\,L=\\log\\#(L/\\mathbb Zs)-\\log\\|s\\|$ for any $s\\in L$, $s\\ne0$.</div>\n<p>The first term counts the zeros of $s$ at the primes: if $s=mv$ for a generator $v$, then the index is $|m|=\\prod p^{v_p(m)}$. The second term belongs to $\\infty$.</p>\n<p>A point $P=[a:b]$ of $\\mathbb P^1(\\mathbb Q)$ is a line in $\\mathbb Q^2$. Let $L_P=\\mathbb Q(a,b)\\cap\\mathbb Z^2$, with the Euclidean length as the norm. In the figure we choose a vector $s\\in L_P$. The green arrow is a generator of $L_P$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "heights-arakelov-decomposition",
+          "slug": "height-planes",
           "params": {
-            "widgetId": "w-arak",
-            "title": "Local–global anatomy",
-            "hint": "decompose a height into per-place contributions",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$x = a/b$, $a$ <input id=\"ar-a\" type=\"text\" value=\"12\" size=\"6\"></label>\n    <label>$b$ <input id=\"ar-b\" type=\"text\" value=\"35\" size=\"6\"></label>\n  </div>\n  <div class=\"readout\" id=\"ar-out\">…</div>\n  <div class=\"row\"><span class=\"small\">For $x\\in\\mathbb{Q}^*$: $h(x)=\\sum_v\\log\\max(1,|x|_v)=\\log\\max(|a|,|b|)$ via the product formula. The widget lists each place's local term.</span></div>",
-            "sectionComment": "============== SECTION 7 widget — Arakelov local–global decomposition ==============",
-            "bodyScript": "  const A = $('#ar-a'), B = $('#ar-b'), out = $('#ar-out');\n  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }\n  function factor(n){\n    n = Math.abs(n);\n    if(n <= 1) return {};\n    const f = {};\n    for(let p=2; p*p<=n; p++){\n      while(n%p===0){ f[p] = (f[p]||0)+1; n/=p; }\n    }\n    if(n > 1) f[n] = (f[n]||0)+1;\n    return f;\n  }\n  function decompose(){\n    const a = parseInt(A.value,10);\n    const b = parseInt(B.value,10);\n    if(![a,b].every(Number.isFinite) || b === 0){\n      out.textContent = 'enter integers, b ≠ 0';\n      return;\n    }\n    if(a === 0){\n      out.textContent = 'h(0) is undefined as a projective point.';\n      return;\n    }\n    const g = gcd(a, b);\n    const A0 = a/g, B0 = Math.abs(b/g);\n    const facA = factor(A0), facB = factor(B0);\n    const primes = new Set([...Object.keys(facA).map(Number), ...Object.keys(facB).map(Number)]);\n    const pList = [...primes].sort((x,y)=>x-y);\n    const lines = [];\n    lines.push(`x = ${a}/${b} = ${A0}/${B0}  (reduced)`);\n    let total = 0;\n    // archimedean place\n    const archAbs = Math.abs(A0) / Math.abs(B0); // |x|_∞\n    const archLocal = Math.log(Math.max(1, archAbs));\n    total += archLocal;\n    lines.push(`  v = ∞:  |x|_∞ = ${archAbs.toFixed(4)}    log max(1, |x|_∞) = ${archLocal.toFixed(4)}`);\n    // finite places\n    for(const p of pList){\n      const eA = facA[p] || 0;\n      const eB = facB[p] || 0;\n      const ord = eA - eB;             // ord_p(x)\n      const xv  = Math.pow(p, -ord);   // |x|_p = p^{-ord}\n      const local = Math.log(Math.max(1, xv));\n      total += local;\n      lines.push(`  v = ${p}: ord_p(x) = ${ord}, |x|_p = ${xv.toFixed(6)}    log max(1, |x|_p) = ${local.toFixed(4)}`);\n    }\n    lines.push('');\n    lines.push(`h(x) = Σ_v log max(1, |x|_v) = ${total.toFixed(4)}`);\n    lines.push(`     = log max(|${A0}|, |${B0}|) = log ${Math.max(Math.abs(A0),Math.abs(B0))} = ${Math.log(Math.max(Math.abs(A0),Math.abs(B0))).toFixed(4)}    ✓`);\n    out.textContent = lines.join('\\n');\n  }\n  A.addEventListener('input', decompose);\n  B.addEventListener('input', decompose);\n  decompose();"
+            "widgetId": "w-ht-metric",
+            "title": "Length and index",
+            "hint": "drag the end of $s$; green: the shortest integer vector on the same line",
+            "figure": "metric"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>This frame unifies every height in this topic. The naive height comes from $\\mathcal{O}_{\\mathbb{P}^n}(1)$ with the Fubini–Study metric. The Néron–Tate height comes from a symmetric ample $L$ on an abelian scheme with the cubical metric supplied by the theta-function machinery. Even Faltings' height is an arithmetic degree, computed against the Hodge bundle on the moduli space of abelian varieties. Heights are not many objects — they are one object viewed at many compactifications.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The arithmetic degree does not depend on $s$, and $-\\widehat{\\mathrm{deg}}\\,L_P=\\log\\sqrt{a^2+b^2}$ for coprime integers $a,b$. This number differs from $h(P)$ by at most $\\frac12\\log2$.</div>\n<p><strong>Proof.</strong> If we replace $s$ by $ms$, then the index and the length are both multiplied by $|m|$. For the generator $s=(a,b)$ the index is $1$. Finally $\\max(|a|,|b|)\\le\\sqrt{a^2+b^2}\\le\\sqrt2\\max(|a|,|b|)$. $\\square$</p>\n<p>The lines $L_P$ form the bundle $\\mathcal O(-1)$ on $\\mathbb P^1$. Its dual is $\\mathcal O(1)$, and this explains the minus sign. If we take the norm $\\max(|a|,|b|)$ instead of the Euclidean one, then we get exactly $h(P)$. Different norms give heights that differ by a bounded function.</p>\n<h3>The general picture</h3>\n<p>Let $X$ be a projective variety over $\\mathbb Q$. In <strong>Arakelov geometry</strong> we choose equations with integer coefficients, so that we can reduce $X$ modulo each prime, and a line bundle $\\bar L$ with a metric at the place $\\infty$. A rational point $P$ becomes a curve $\\Spec\\mathbb Z\\to X$, and we define</p>\n<p style=\"text-align:center\">$\\displaystyle h_{\\bar L}(P)=\\widehat{\\mathrm{deg}}\\,P^*\\bar L=\\sum_v\\lambda_v(P),\\qquad\\lambda_v(P)=-\\log\\|s(P)\\|_v,$</p>\n<p>where $s$ is a rational section of $L$ without a zero or a pole at $P$. For a prime $p$ the term $\\lambda_p(P)$ tells how closely $P$ meets the zeros of $s$ modulo powers of $p$. So the height is an intersection number, and the place $\\infty$ contributes a real number. Gillet and Soulé built an intersection theory for all dimensions on this idea.</p>\n<p>The canonical height has this form too, for a special metric at each place. And the height that Faltings used for an abelian variety is the arithmetic degree of the bundle of its differential forms of top degree.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -293,11 +409,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-arak"
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -306,32 +422,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"descent\">\n<h2>8. Mordell–Weil descent: heights into finite generation</h2>\n<p>The crown application of canonical heights is a constructive proof that $E(K)$ is finitely generated. The argument cleaves into two halves:</p>\n<ul>\n  <li><strong>Weak Mordell–Weil:</strong> $E(K)/2E(K)$ is finite.</li>\n  <li><strong>Descent step:</strong> from finitely many coset representatives, every point shrinks under repeated halving.</li>\n</ul>\n\n<p>Weak Mordell–Weil is the harder half conceptually but invisible to heights. One picks a Galois extension $L=K(E[2])/K$ over which all $2$-torsion is rational, then sets up the Kummer pairing\n$$E(K)/2E(K)\\;\\hookrightarrow\\;\\Hom\\bigl(\\Gal(\\bar K/L),\\,E[2]\\bigr).$$\nThe image lies in homomorphisms unramified outside a finite set $S$ of bad primes; <em>finiteness of class numbers and unit groups of $L$</em> bounds such hom-sets. Conclusion: $|E(K)/2E(K)|<\\infty$.</p>\n\n<p>Pick coset representatives $Q_1,\\dots,Q_m$. Now <strong>heights take over</strong>. From $P=2P'+Q_i$ we get $P-Q_i=2P'$, so $\\hat h(P-Q_i)=4\\hat h(P')$. Apply the parallelogram law to $(P,Q_i)$:\n$$4\\,\\hat h(P')\\;=\\;\\hat h(P-Q_i)\\;\\le\\;2\\hat h(P)+2\\hat h(Q_i)-\\hat h(P+Q_i)\\;\\le\\;2\\hat h(P)+2\\hat h(Q_i),$$\nsince $\\hat h(P+Q_i)\\ge 0$. Dividing by $4$,\n$$\\hat h(P')\\;\\le\\;\\tfrac{1}{2}\\hat h(P)\\,+\\,C,\\qquad C=\\tfrac{1}{2}\\max_i\\hat h(Q_i).$$\nSo one descent step contracts heights by a factor of $2$, plus a bounded additive correction.</p>\n\n<p>Iterate $n$ times: $\\hat h(P^{(n)})\\le 2^{-n}\\hat h(P)+C\\sum_{k\\ge 0}2^{-k}=2^{-n}\\hat h(P)+2C$. Eventually $\\hat h(P^{(n)})\\le 2C+1$, which is a <em>fixed</em> bound independent of $P$. Northcott then says only finitely many points have height $\\le 2C+1$; that finite set, together with $Q_1,\\dots,Q_m$, generates all of $E(K)$.</p>\n\n<p>The widget below performs an explicit $2$-descent on the rank-$1$ curve $E\\colon y^2=x^3-x+1$ over $\\mathbb{Q}$. Starting from the integer point $P=(0,1)$, it generates $2P, 4P, 8P,\\dots$ via the duplication formula and reads off the canonical height growth $\\hat h([2^n]P)=4^n\\,\\hat h(P)$ — exactly the inverse of one descent step.</p>\n\n"
+          "html": "<section id=\"descent\">\n<h2>8. The theorem of Mordell</h2>\n<p>Now the main application. Let $E$ be an elliptic curve over $\\mathbb Q$.</p>\n<div class=\"ok\"><strong>Theorem of Mordell (1922).</strong> The group $E(\\mathbb Q)$ is finitely generated.</div>\n<p>Weil extended it to abelian varieties over number fields. The proof has two parts. The first one does not use heights, and we do not prove it here.</p>\n<div class=\"ok\"><strong>Weak theorem of Mordell.</strong> The group $E(\\mathbb Q)/2E(\\mathbb Q)$ is finite.</div>\n<p>If all points of order $2$ are rational, then $y^2=(x-e_1)(x-e_2)(x-e_3)$. The class of $P$ is determined by $x-e_1$ and $x-e_2$ up to squares, and only finitely many primes can occur in them with an odd exponent.</p>\n<p>So there are points $Q_1,\\dots,Q_k$ such that each $R\\in E(\\mathbb Q)$ has the form $R=Q_i+2R'$. A <strong>step of the descent</strong> replaces $R$ by $R'$. In the figure we do this for $y^2+y=x^3+x^2-2x$, with the generators $P=(-1,1)$ and $Q=(0,0)$. The four classes are those of $O$, $P$, $Q$ and $P+Q$. The square of the distance from the center is $\\hat h$, and $C$ is half of the largest $\\hat h(Q_i)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "inline-code-cell",
+          "slug": "height-planes",
           "params": {
-            "widgetId": "w-descent",
-            "title": "Descent on $y^2=x^3-x+1$",
-            "hint": "compute $[2^n]P$ on a rank-1 curve and watch the canonical height blow up by $4^n$",
-            "initialCode": "// Curve E : y^2 = x^3 - x + 1 over Q.   (rank 1, conductor 92, generator P0 = (0, 1))\n// Duplication formula on E: if P = (x, y) with y != 0,\n//    [2]P = (lambda^2 - 2x,   lambda*(x - x_new) - y)\n//    where lambda = (3x^2 + A) / (2y),  A = -1 here.\n//\n// The naive logarithmic height of (x, y) with x = a/b (lowest terms) is\n//    h(x) = log max(|a|, |b|).\n// The Néron–Tate canonical height satisfies  h_hat([n]P) = n^2 * h_hat(P).\n// We confirm this experimentally by reading off h(x_{2^n P}) and dividing by 4^n.\n\nfunction add(P, Q, A=-1n) {\n  if (P === null) return Q;\n  if (Q === null) return P;\n  const [x1,y1,d1] = P, [x2,y2,d2] = Q;            // (x_i, y_i) = (xi/d, yi/d) with common denom d\n  // To keep arithmetic exact we work with full rationals (num, den).\n  // We delegate to a generic rational implementation below; this stub is\n  // here just so the comment block reads cleanly.\n}\n\n// Rational arithmetic (exact, BigInt-backed).\nfunction gcdB(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a||1n;}\nfunction R(n,d=1n){if(d===0n)throw new Error('div by zero');if(d<0n){n=-n;d=-d;}const g=gcdB(n<0n?-n:n,d);return [n/g, d/g];}\nfunction add2([a,b],[c,d]){return R(a*d+c*b, b*d);}\nfunction sub2([a,b],[c,d]){return R(a*d-c*b, b*d);}\nfunction mul2([a,b],[c,d]){return R(a*c, b*d);}\nfunction div2([a,b],[c,d]){if(c===0n)throw new Error('div by zero');return R(a*d, b*c);}\nfunction eq2([a,b],[c,d]){return a*d===c*b;}\n\nfunction dbl([x,y]){\n  // lambda = (3x^2 + A) / (2y),  A = -1\n  const num = sub2(mul2([3n,1n], mul2(x,x)), [1n,1n]);\n  const den = mul2([2n,1n], y);\n  const lam = div2(num, den);\n  const xN = sub2(sub2(mul2(lam,lam), x), x);\n  const yN = sub2(mul2(lam, sub2(x, xN)), y);\n  return [xN, yN];\n}\n\nlet P = [[0n,1n], [1n,1n]];                       // P0 = (0, 1) on E\nconsole.log('n   x([2^n] P)                    h(x)            h(x)/4^n   (-> h_hat(P))');\nlet pt = P;\nfor (let n = 0; n <= 5; n++) {\n  const [num, den] = pt[0];                       // x = num/den\n  const a = num<0n ? -num : num;\n  const b = den<0n ? -den : den;\n  const big = a>b ? a : b;\n  const hLog = Math.log(Number(big));\n  const ratio = hLog / Math.pow(4, n);\n  console.log(`${n}   ${num}/${den}`.padEnd(34) + `${hLog.toFixed(4)}        ${ratio.toFixed(5)}`);\n  pt = dbl(pt);\n}\n// Reading the last column: it stabilises near h_hat(P0) ~ 0.0254 — Tate's averaging\n// applied to one point.  The descent step in the proof goes the OTHER direction:\n// from a point of height H, we reach a representative of height ~ H/4 + C.\n",
-            "prelude": "math",
-            "rows": 18,
-            "runLabel": "Run"
+            "widgetId": "w-ht-descent",
+            "title": "Halve a point again and again",
+            "hint": "set $R=mP+nQ$ with the sliders, then press a button: it subtracts $Q_i$ and takes the half",
+            "figure": "descent",
+            "controls": "<div class=\"row\" id=\"hh-q\" role=\"group\" aria-label=\"Subtract and halve\"><span class=\"small\">$Q_i$</span><button type=\"button\" data-v=\"00\">$O$</button><button type=\"button\" data-v=\"10\">$P$</button><button type=\"button\" data-v=\"01\">$Q$</button><button type=\"button\" data-v=\"11\">$P+Q$</button></div><div class=\"row\"><label for=\"hh-m\">$m$</label><input id=\"hh-m\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"5\" aria-label=\"The coefficient m of P\"><span id=\"hh-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hh-n\">$n$</label><input id=\"hh-n\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"-4\" aria-label=\"The coefficient n of Q\"><span id=\"hh-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-descent"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n<p>Reading the trajectory: the $x$-coordinate denominators of $[2^n]P_0$ explode like $4^n$ in their digit-count — exactly $\\hat h([2^n]P)=4^n\\hat h(P)$. The descent step <em>inverts</em> this: starting from a candidate $P$ of large height, we hunt for a $P'$ with $2P'\\equiv P\\pmod{Q_i}$ and read off a point of height $\\lesssim\\hat h(P)/2$.</p>\n\n<p>Crucially, descent gives a <strong>bounded search radius</strong>. After $n$ steps the iterates have height $\\le 2C+1$; one then enumerates the finite set of points with this height bound (Northcott) and works backwards to recover a generating set. For curves of small conductor the descent is fully algorithmic — it powers Cremona's tables and SageMath's <code>E.gens()</code>. For curves of large rank or large conductor, the bottleneck is computing $E(K)/2E(K)$ — not the height side — which is where Tate–Shafarevich obstructions enter.</p>\n\n<p>Three textbook subtleties hide in the contraction. First, the descent yields $E(K)/2^kE(K)$ in principle for any $k$, but $k=2$ is computationally cheapest. Second, the constant $C=\\tfrac12\\max\\hat h(Q_i)$ depends on the chosen coset reps; choosing them with small height accelerates termination. Third, descent over a number field $K\\ne\\mathbb{Q}$ requires control of the $S$-unit group of $K(E[2])$ — usually the binding constraint on which curves admit explicit descent.</p>\n\n"
+          "html": "<p><strong>Proof of the theorem.</strong> Let $C=\\frac12\\max_i\\hat h(Q_i)$. From $2R'=R-Q_i$ and the parallelogram law we get</p>\n<p style=\"text-align:center\">$\\displaystyle 4\\hat h(R')=\\hat h(R-Q_i)\\le2\\hat h(R)+2\\hat h(Q_i),\\qquad\\text{so}\\quad\\hat h(R')\\le\\tfrac12\\hat h(R)+C .$</p>\n<p>If $\\hat h(R)\\gt2C+1$, then $\\frac12\\hat h(R)+C\\lt\\hat h(R)-\\frac12$. So the height falls by more than $\\frac12$ in each step, and after finitely many steps we reach a point with $\\hat h\\le2C+1$. By Northcott the set $S$ of these points is finite. We go back through the steps: $R$ is a sum of multiples of the $Q_i$ and of a point of $S$. So the $Q_i$ and the points of $S$ generate $E(\\mathbb Q)$. $\\square$</p>\n<p>The proof is almost a method: if we know points $Q_i$ for all classes, then we search the points up to the height $2C+1$, and we have generators. The difficulty is to find the $Q_i$. For each candidate class we must decide if it contains a rational point, and no method is known that is proved to work for each curve. The <a href=\"./elliptic-curves.html#mordell\">page on elliptic curves</a> has more about the group.</p>\n<p><strong>An example.</strong> On $y^2=x^3-x+1$ the group is $\\mathbb Z$, with the generator $(1,1)$. The point $(0,1)$ looks just as simple, but it is not a generator: $(0,1)=-3\\,(1,1)$, and its canonical height is $9$ times as large.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#mordell\">Mordell–Weil and invariants</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -340,7 +458,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#mordell\">Mordell–Weil and invariants</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -349,183 +479,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"vojta\">\n<h2>9. Vojta's conjecture and the abc connection</h2>\n<p>If Faltings' theorem is the global Mordell statement, <strong>Vojta's conjecture</strong> is its quantitative refinement and grand unifier. The setup: $X$ a smooth projective variety over a number field $K$, $D=\\sum D_j$ a normal-crossings divisor on $X$, $A$ a fixed ample line bundle, $S$ a finite set of places of $K$. For $P\\in X(K)\\setminus D$, the <em>proximity function</em> $m_S(P,D)=\\sum_{v\\in S}\\lambda_{D,v}(P)$ measures how close $P$ is to $D$ at the bad places. Vojta predicts:</p>\n$$h_{K_X+D}(P)\\;\\le\\;\\varepsilon\\cdot h_A(P)\\,+\\,m_S(P,D)\\,+\\,O_\\varepsilon(1)\\qquad\\text{for all but finitely many $P$ outside a proper Zariski-closed set.}$$\n\n<p>Three classical theorems are visible as low-dimensional shadows:</p>\n<ul>\n  <li><strong>Roth (1955):</strong> $X=\\mathbb{P}^1$, $D=$ one algebraic point. $|p/q-\\alpha|\\gg q^{-2-\\varepsilon}$ for algebraic $\\alpha$ — Diophantine approximation has finite quality.</li>\n  <li><strong>Schmidt's subspace theorem:</strong> $X=\\mathbb{P}^n$, $D=$ a union of hyperplanes. Generalises Roth to higher dimension.</li>\n  <li><strong>Faltings (genus $\\ge 2$):</strong> $X=C$ a curve of genus $\\ge 2$, $D=\\emptyset$. Then $K_C$ is ample so the inequality bounds $h_{K_C}(P)$ by $\\varepsilon h_A$, forcing finite $C(K)$.</li>\n</ul>\n\n<p>The dazzling case: take $X=\\mathbb{P}^1$ and $D=\\{0,1,\\infty\\}$, three distinct points. Then $K_{\\mathbb{P}^1}+D=\\mathcal{O}(1)$, the height $h_{K_X+D}=h$ is the standard one, and the Vojta inequality reads</p>\n$$h(t)\\;\\le\\;m_S(t,\\{0,1,\\infty\\})+\\varepsilon\\, h(t)+O(1).$$\n<p>Specialising to the $S$-unit equation $a+b=c$ with $a,b,c$ coprime, $\\mathrm{rad}(abc)=\\prod_{p\\mid abc}p$, and setting $t=a/c$, the proximity sum becomes $\\log\\mathrm{rad}(abc)$ and $h(t)=\\log\\max(|a|,|c|)$. The result is the <strong>abc conjecture</strong>:</p>\n$$\\max(|a|,|b|,|c|)\\;\\ll_\\varepsilon\\;\\mathrm{rad}(abc)^{\\,1+\\varepsilon}.$$\n\n<p>The widget below browses concrete abc-style triples and reads off whether the inequality is satisfied at exponent $1+\\varepsilon$ for a few values of $\\varepsilon$ — the \"quality\" $\\log c/\\log\\mathrm{rad}(abc)$ measures how far the triple is from the conjectured threshold.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "counterexample-explorer",
-          "params": {
-            "widgetId": "w-vojta",
-            "title": "abc-flavoured triples vs. Vojta",
-            "hint": "pick a triple — read off how its quality compares to abc thresholds",
-            "viewBox": "0 0 320 160",
-            "hypotheses": [
-              {
-                "id": "q1",
-                "label": "Quality $\\le 1$ (i.e. $c\\le\\mathrm{rad}(abc)$)"
-              },
-              {
-                "id": "q12",
-                "label": "Quality $\\le 1.2$ (consistent with $\\varepsilon=0.2$)"
-              },
-              {
-                "id": "q14",
-                "label": "Quality $\\le 1.4$ (consistent with $\\varepsilon=0.4$)"
-              },
-              {
-                "id": "qabc",
-                "label": "Best known quality $\\approx 1.6299$ (would refute strong abc)"
-              }
-            ],
-            "cases": [
-              {
-                "name": "$1+8=9$",
-                "latex": "1 + 8 = 9,\\quad\\mathrm{rad}=2\\cdot 3=6",
-                "displayLabel": "q ≈ 1.226",
-                "hypotheses": {
-                  "q1": {
-                    "pass": false,
-                    "note": "$c=9>6=\\mathrm{rad}$ already breaches the strict bound"
-                  },
-                  "q12": {
-                    "pass": false,
-                    "note": "$\\log 9/\\log 6\\approx 1.226>1.2$, just over the line"
-                  },
-                  "q14": {
-                    "pass": true,
-                    "note": "comfortably under $1.4$"
-                  },
-                  "qabc": {
-                    "pass": true,
-                    "note": "far below the world record"
-                  }
-                }
-              },
-              {
-                "name": "$3+125=128$ ($5^3+3=2^7$)",
-                "latex": "3 + 5^3 = 2^7,\\quad\\mathrm{rad}=2\\cdot 3\\cdot 5=30",
-                "displayLabel": "q ≈ 1.427",
-                "hypotheses": {
-                  "q1": {
-                    "pass": false,
-                    "note": "$128>30$"
-                  },
-                  "q12": {
-                    "pass": false,
-                    "note": "$\\log 128/\\log 30\\approx 1.427$"
-                  },
-                  "q14": {
-                    "pass": false,
-                    "note": "a famous \"high-quality\" triple"
-                  },
-                  "qabc": {
-                    "pass": true,
-                    "note": "still well under $1.63$"
-                  }
-                }
-              },
-              {
-                "name": "$1+4374=4375$",
-                "latex": "1 + 2\\cdot 3^7 = 5^4\\cdot 7,\\quad\\mathrm{rad}=2\\cdot 3\\cdot 5\\cdot 7=210",
-                "displayLabel": "q ≈ 1.5679",
-                "hypotheses": {
-                  "q1": {
-                    "pass": false,
-                    "note": "$4375\\gg 210$"
-                  },
-                  "q12": {
-                    "pass": false,
-                    "note": "beyond $1.2$"
-                  },
-                  "q14": {
-                    "pass": false,
-                    "note": "beyond $1.4$"
-                  },
-                  "qabc": {
-                    "pass": true,
-                    "note": "a top-10 example, still under $1.63$"
-                  }
-                }
-              },
-              {
-                "name": "$2+3^{10}\\cdot 109=23^5$ (Reyssat)",
-                "latex": "2+3^{10}\\cdot 109 = 23^5,\\quad\\mathrm{rad}=2\\cdot 3\\cdot 23\\cdot 109=15042",
-                "displayLabel": "q ≈ 1.6299 (record)",
-                "hypotheses": {
-                  "q1": {
-                    "pass": false,
-                    "note": "far over"
-                  },
-                  "q12": {
-                    "pass": false,
-                    "note": "far over"
-                  },
-                  "q14": {
-                    "pass": false,
-                    "note": "far over"
-                  },
-                  "qabc": {
-                    "pass": false,
-                    "note": "this IS the current world record — anything strictly above would refute strong abc with $\\varepsilon\\le 0.6299$"
-                  }
-                }
-              },
-              {
-                "name": "$5+27=32$ ($2^5=5+3^3$)",
-                "latex": "5+3^3=2^5,\\quad\\mathrm{rad}=2\\cdot 3\\cdot 5=30",
-                "displayLabel": "q ≈ 1.0188",
-                "hypotheses": {
-                  "q1": {
-                    "pass": false,
-                    "note": "$32>30$ — barely"
-                  },
-                  "q12": {
-                    "pass": true,
-                    "note": "well below"
-                  },
-                  "q14": {
-                    "pass": true,
-                    "note": "well below"
-                  },
-                  "qabc": {
-                    "pass": true,
-                    "note": "far below the record"
-                  }
-                }
-              },
-              {
-                "name": "$1+2=3$ (smooth)",
-                "latex": "1+2=3,\\quad\\mathrm{rad}=2\\cdot 3=6",
-                "displayLabel": "q ≈ 0.613",
-                "hypotheses": {
-                  "q1": {
-                    "pass": true,
-                    "note": "$3<6$"
-                  },
-                  "q12": {
-                    "pass": true,
-                    "note": "far below"
-                  },
-                  "q14": {
-                    "pass": true,
-                    "note": "far below"
-                  },
-                  "qabc": {
-                    "pass": true,
-                    "note": "almost everyone is here — the \"generic\" case"
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-vojta"
+          "html": "<section id=\"vojta\">\n<h2>9. The abc conjecture</h2>\n<p>Heights also measure how two operations fit together. The numbers $2^a$ and $3^b$ are products of few primes. Their sums are usually not. How far can this go?</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>radical</strong> $\\operatorname{rad}(n)$ is the product of the different primes that divide $n$. For coprime positive integers with $a+b=c$ the <strong>quality</strong> is $q=\\dfrac{\\log c}{\\log\\operatorname{rad}(abc)}$.</div>\n<p>For example $\\operatorname{rad}(72)=2\\cdot3=6$. The radical of $abc$ is usually much larger than $c$, and then the quality is below $1$. The figure shows all sums with the chosen $c$. The number $a$ is the slider, and $b=c-a$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n<p>The \"quality\" of a triple is $q(a,b,c)=\\log\\max(|a|,|b|,|c|)/\\log\\mathrm{rad}(abc)$. The strong abc conjecture predicts $\\sup q\\le 1+\\varepsilon$ for any $\\varepsilon>0$ (only finitely many exceptions). The current record is $q\\approx 1.6299$ from Reyssat's triple $2+3^{10}\\cdot 109=23^5$; no one has ever found $q>1.63$ despite enormous searches. A single triple at any quality cannot algebraically refute strong abc (it permits finitely many exceptions for each $\\varepsilon$), but an <em>infinite family</em> with $q$ bounded away from $1$ — or a single triple flagrantly above the predicted ceiling, e.g. $q\\ge 2$ — would be devastating evidence against it, and a great deal of arithmetic geometry, including effective Faltings and uniform Mordell, would fall with it.</p>\n\n<p>The forward implications run deep. Granville's $p$-adic refinement of abc would yield Fermat's Last Theorem with no modularity, an effective Roth theorem (constants depending on $\\varepsilon$), and uniform bounds for the number of solutions of generalised Fermat equations $x^p+y^q=z^r$. Vojta's full conjecture goes further: it predicts effective height bounds for $C(K)$ when $C$ has genus $\\ge 2$, with constants depending only on the genus and $K$ — the elusive \"uniform Mordell\". Mochizuki's contested IUT framework, Kim's non-abelian Chabauty, and recent breakthroughs of Dimitrov–Gao–Habegger and Kühne all hover around this circle of ideas.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "height-planes",
+          "params": {
+            "widgetId": "w-ht-abc",
+            "title": "Sums of coprime numbers",
+            "hint": "choose $a$ and $c$; to the right: $\\log\\operatorname{rad}(abc)$; upwards: $\\log c$; on the green line both are equal",
+            "figure": "abc",
+            "controls": "<div class=\"row\"><label for=\"hi-a\">$a$</label><input id=\"hi-a\" type=\"range\" min=\"1\" max=\"64\" step=\"1\" value=\"5\" aria-label=\"The number a\"><span id=\"hi-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hi-c\">$c$</label><input id=\"hi-c\" type=\"range\" min=\"2\" max=\"128\" step=\"1\" value=\"12\" aria-label=\"The number c\"><span id=\"hi-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>The abc conjecture (Masser, Oesterlé, 1985).</strong> For each $\\varepsilon\\gt0$ there are only finitely many sums $a+b=c$ of coprime positive integers with $c\\gt\\operatorname{rad}(abc)^{1+\\varepsilon}$.</div>\n<p>The conjecture is open. Mochizuki announced a proof in 2012, but most experts do not accept it.</p>\n<p><strong>We cannot take $\\varepsilon=0$.</strong> Let $c=3^{2^n}$, $a=1$ and $b=c-1$, with $n\\ge1$. From $x^2-1=(x-1)(x+1)$ we see by induction that $2^{n+2}$ divides $b$. So $\\operatorname{rad}(b)\\le\\frac b{2^{n+1}}$, and $\\operatorname{rad}(abc)\\le\\frac{3b}{2^{n+1}}\\lt\\frac{3c}{2^{n+1}}$. So for $n\\ge1$ all these sums have $c\\gt\\operatorname{rad}(abc)$, and the quotient is not bounded.</p>\n<p><strong>What would follow.</strong> Suppose that $c\\lt\\operatorname{rad}(abc)^2$ for all sums. If $x^n+y^n=z^n$ with coprime positive integers, then $z^n\\lt\\operatorname{rad}(xyz)^2\\le(xyz)^2\\lt z^6$, so $n\\le5$. Except for small exponents, Fermat's last theorem would have a proof of one line.</p>\n<h3>Approximation and the conjecture of Vojta</h3>\n<p>Another theorem about heights is that of <a href=\"./continued-fractions.html#roth\">Roth (1955)</a>: let $\\alpha$ be a real algebraic number that is not rational, and $\\varepsilon\\gt0$. Then only finitely many fractions satisfy $\\left|\\frac pq-\\alpha\\right|\\lt q^{-2-\\varepsilon}$. A point cannot be very close to $\\alpha$ and have a small height.</p>\n<p>Vojta found one statement that contains many such theorems. Let $X$ be a smooth projective variety with the canonical bundle $K_X$, let $D$ be a divisor with normal crossings, let $A$ be ample, and let $S$ be a finite set of places. Let $m_S(D,P)\\ge0$ be a function that is large if $P$ is close to $D$ at the places in $S$.</p>\n<div class=\"ok\"><strong>Conjecture of Vojta (1987).</strong> For each $\\varepsilon\\gt0$ the inequality $m_S(D,P)+h_{K_X}(P)\\le\\varepsilon\\,h_A(P)+O(1)$ holds for all rational points $P$ outside of some proper closed subset of $X$.</div>\n<ul><li>For $X=\\mathbb P^1$ we have $h_{K_X}=-2h$. With $D=\\{\\alpha\\}$ and its conjugates this is the theorem of Roth.</li>\n<li>For a curve of genus $\\ge2$ the bundle $K_X$ is ample. With $D=0$ and $A=K_X$ the inequality says that the heights are bounded. This is the theorem of Faltings.</li>\n<li>The abc conjecture belongs to $X=\\mathbb P^1$ and $D=\\{0,1,\\infty\\}$, with the point $\\frac ac$. It needs a stronger form of the conjecture, in which each prime counts only once. That is what the radical does.</li></ul>\n<p><strong>Polynomials.</strong> For polynomials the analogue is an elementary theorem of Mason and Stothers: if $a+b=c$ with coprime polynomials over $\\mathbb C$ that are not all constant, then the largest degree is smaller than the number of different roots of $abc$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -534,7 +515,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -543,31 +528,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bogomolov\">\n<h2>10. Bogomolov, equidistribution, and small points</h2>\n<p>Northcott rules out infinite sets of bounded height. The opposite extreme — sets of <em>small</em> height — is the engine of arithmetic equidistribution. Three theorems organise the picture:</p>\n\n<ul>\n  <li><strong>Manin–Mumford</strong> (Raynaud 1983): on a curve $C\\hookrightarrow\\operatorname{Jac}(C)$ of genus $\\ge 2$, only finitely many torsion points of $\\operatorname{Jac}$ lie on $C$. Torsion points are precisely the $\\hat h=0$ points.</li>\n  <li><strong>Bogomolov</strong> (Ullmo 1998, Zhang 1998): the set $\\{P\\in C(\\bar K):\\hat h(P)<\\varepsilon\\}$ is <em>finite</em> for some $\\varepsilon>0$. Strengthens Manin–Mumford to a \"no almost-torsion\" statement.</li>\n  <li><strong>Yuan–Zhang equidistribution</strong> (refining Szpiro–Ullmo–Zhang): a generic sequence of points $P_n\\in A(\\bar K)$ with $\\hat h(P_n)\\to 0$ has its Galois orbits $\\mu_n=|G\\cdot P_n|^{-1}\\sum\\delta_Q$ converge weakly to the Haar measure on $A(\\mathbb{C})$.</li>\n</ul>\n\n<p>The unifying intuition: <em>small height = arithmetic randomness</em>. A torsion point lives in a finite Galois orbit by definition; a small-height non-torsion point lives in a Galois orbit so large that, projected to $A(\\mathbb{C})$, it spreads uniformly. The hidden mechanism is the Bost–Soulé–Gillet \"arithmetic Hilbert–Samuel\" formula, an Arakelov-theoretic Riemann–Roch that turns the asymptotic count of small sections into a positive intersection number — vanishing only when the orbit measure equidistributes.</p>\n\n<p>The widget below experiments with the simplest test case: roots of unity inside $\\mathbb{G}_m=\\mathbb{P}^1\\setminus\\{0,\\infty\\}$. There the canonical height of a primitive $n$th root of unity $\\zeta_n$ is $\\hat h(\\zeta_n)=0$ exactly (they are torsion); the equidistribution statement says that as $n$ ranges over a generic sequence, the $\\varphi(n)$ Galois conjugates $\\zeta_n^k$ spread uniformly around the unit circle $|z|=1$. A uniform orbit leaves no long arc empty, so the figure measures the longest gap.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-equidist",
-            "title": "How large a gap can a Galois orbit leave?",
-            "hint": "the points are the conjugates of ζₙ; which n cover the circle well?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"eq-n\">$n$</label><input type=\"range\" id=\"eq-n\" min=\"3\" max=\"300\" step=\"1\" value=\"12\" style=\"flex:1 1 260px\"></div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:14px;justify-content:center\">\n    <svg id=\"eq-circle\" viewBox=\"0 0 340 340\" width=\"340\" height=\"340\" style=\"flex:0 1 340px\"><title>The primitive n-th roots of unity on the unit circle, with the longest empty arc marked</title></svg>\n    <svg id=\"eq-plot\" viewBox=\"0 0 340 340\" width=\"340\" height=\"340\" style=\"flex:0 1 340px\"><title>The longest gap, as a share of the circle, for every n up to 300</title></svg>\n  </div>\n  <div class=\"readout\" id=\"eq-out\" aria-live=\"polite\"></div>\n  <div id=\"eq-teach\"></div>"
-              }
-            ],
-            "bodyScript": "  const ci = $('#eq-circle'), pl = $('#eq-plot'), sl = $('#eq-n'), out = $('#eq-out');\n  const gcd = (a,b) => b ? gcd(b, a % b) : a, MAX = 300, C = 170, R = 140;\n  // The orbit of ζ_n is ζ_n^k with k prime to n. gap: the longest arc free of it, in units of 1/n; at: where it starts.\n  const DATA = Array.from({length:MAX + 1},(_,n)=>{\n    if(n < 3) return null;\n    const ks = []; for(let k = 1; k < n; k++) if(gcd(k,n) === 1) ks.push(k);\n    let gap = 0, at = 0; ks.forEach((k,i)=>{ const g = (i + 1 < ks.length ? ks[i + 1] : ks[0] + n) - k; if(g > gap){ gap = g; at = k; } });\n    return { n, ks, gap, at, f:gap/n, up:ks.filter(k=>2*k < n).length };\n  });\n  const clear = s => s.querySelectorAll(':scope > :not(title)').forEach(e=>e.remove());\n  function text(s,x,y,t,o){ const e = SVG('text',{x,y,'font-size':14,...o}); e.textContent = t; s.appendChild(e); }\n  const cur = () => DATA[+sl.value], pct = f => (100*f).toFixed(f < 0.1 ? 1 : 0) + '\\\\%';\n  function draw(){\n    clear(ci); clear(pl);\n    const d = cur(), pt = (k,r = R) => { const w = 2*Math.PI*k/d.n; return [C + r*Math.cos(w),C - r*Math.sin(w)]; };\n    ci.appendChild(SVG('circle',{cx:C,cy:C,r:R,fill:'none',stroke:'var(--line)','stroke-width':1.6}));\n    const [a,b] = pt(d.at), [e,f] = pt(d.at + d.gap);\n    ci.appendChild(SVG('path',{d:'M' + a + ' ' + b + 'A' + R + ' ' + R + ' 0 ' + (d.f > 0.5 ? 1 : 0) + ' 0 ' + e + ' ' + f,fill:'none',stroke:'var(--pink)','stroke-width':7,'stroke-opacity':0.75}));\n    const r = d.ks.length > 120 ? 2.6 : d.ks.length > 40 ? 3.6 : 6;\n    for(const k of d.ks){ const [x,y] = pt(k); ci.appendChild(SVG('circle',{cx:x,cy:y,r,fill:'var(--cyan)'})); }\n    text(ci,C,C - 4,'n = ' + d.n,{'text-anchor':'middle','font-size':20,'font-weight':700}); text(ci,C,C + 20,d.ks.length + ' conjugates',{'text-anchor':'middle'});\n    // the longest gap for every n, on a logarithmic scale\n    const X = n => 46 + 280*n/MAX, Y = f => 300 - 280*Math.log(f/0.006)/Math.log(0.7/0.006);\n    for(const [f,t] of [[0.5,'50%'],[0.1,'10%'],[0.05,'5%'],[0.01,'1%']]){ pl.appendChild(SVG('line',{x1:46,y1:Y(f),x2:326,y2:Y(f),stroke:'var(--line)'})); text(pl,40,Y(f) + 5,t,{'text-anchor':'end',fill:'var(--mute)','font-size':13}); }\n    for(const n of [100,200,300]) text(pl,X(n),320,n,{'text-anchor':n === 300 ? 'end' : 'middle',fill:'var(--mute)','font-size':13});\n    text(pl,186,336,'n',{'text-anchor':'middle','font-style':'italic',fill:'var(--mute)'}); text(pl,326,20,'longest gap',{'text-anchor':'end',fill:'var(--mute)'});\n    for(let n = 3; n <= MAX; n++) pl.appendChild(SVG('circle',{cx:X(n),cy:Y(DATA[n].f),r:2,fill:'var(--mute)'}));\n    pl.appendChild(SVG('circle',{cx:X(d.n),cy:Y(d.f),r:7,fill:'var(--pink)',stroke:'var(--panel)','stroke-width':2}));\n    setMathHTML(out,'$n=' + d.n + '$: $\\\\varphi(n)=' + d.ks.length + '$ conjugates, and the longest gap is $\\\\tfrac{' + d.gap + '}{' + d.n + '}\\\\approx' + pct(d.f) + '$ of the circle.');\n  }\n  const goals = MVTeach.targets('#eq-teach', {\n    state:cur,\n    targets:[\n      { goal:'Find $n\\\\ge 100$ with at most $32$ conjugates.', check:d=>d.n < 100 ? '$n$ is below $100$.' : d.ks.length <= 32 ? true : 'there are $' + d.ks.length + '$.',\n        hint:'Each small prime dividing $n$ removes many $k$.', why:'$\\\\varphi(n)=n\\\\prod_{p\\\\mid n}(1-\\\\tfrac1p)$. The prime $101$ has $100$ conjugates, so $n$ alone does not measure the orbit.' },\n      { goal:'Find $n\\\\ge 20$ whose orbit misses a sixth of the circle or more.', check:d=>d.n < 20 ? '$n$ is below $20$.' : 6*d.gap >= d.n ? true : 'the longest gap is $' + pct(d.f) + '$.',\n        hint:'Look for an orbit that is still small.', why:'A small orbit can leave long arcs empty. The plot shows that this stops as $n$ grows.' },\n      { goal:'Leave no gap as long as $1\\\\%$ of the circle.', check:d=>100*d.gap < d.n ? true : 'the longest gap is $' + pct(d.f) + '$.',\n        hint:'For a prime $p$ only $\\\\zeta^0=1$ is missing.', why:'For a prime the longest gap is $\\\\tfrac2p$, around the point $1$. Every $n$ on the slider that does it is a power of a single prime.' },\n      { goal:'Find an orbit with more points above the real axis than below.', impossible:true, check:d=>2*d.up > d.ks.length ? true : 'there are $' + d.up + '$ above and $' + (d.ks.length - d.up) + '$ below.',\n        why:'Complex conjugation is one of the Galois automorphisms, so the orbit is its own mirror image. In the limit every rotation becomes a symmetry too.' }\n    ]\n  });\n  sl.addEventListener('input',()=>{ goals.update(); draw(); });\n  draw();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-equidist"
+          "html": "<section id=\"bogomolov\">\n<h2>10. Points of small height</h2>\n<p>At the end we ask for points whose height is positive, but very small. By Northcott their degree must be large. Where are their conjugates?</p>\n<p>The figure shows the conjugates of three kinds of numbers: a primitive $n$-th root of unity, $\\sqrt[n]2$, and a root of $x^n-x-1$. This polynomial is irreducible for all $n\\ge2$ (Selmer).</p>"
         },
         {
           "type": "raw",
-          "html": "\n<p>What matters is the size of the orbit, not of $n$ alone. For $n=12$ there are only $\\varphi(12)=4$ primitive roots, and they leave a third of the circle empty; $n=11$, with $10$ conjugates, leaves at most $\\tfrac2{11}$. For $n=2310=2\\cdot 3\\cdot 5\\cdot 7\\cdot 11$, whose orbit has $480$ points, the longest gap is $\\tfrac{14}{2310}$, about $0.6\\%$. For roots of unity (and for any sequence of distinct algebraic numbers with $\\hat h\\to 0$) this is <strong>Bilu's theorem</strong> (1997); Yuan–Zhang says <em>any generic sequence of small-height points</em> on any abelian variety equidistributes — roots of unity are just the testbed.</p>\n\n<p>The same theorem says what a failure of Lehmer's conjecture (§5) would look like. If the conjecture is false, there are non-torsion algebraic numbers $\\alpha_n$ with $\\deg(\\alpha_n)\\,\\hat h(\\alpha_n)\\to 0$. Their heights tend to $0$, so by Northcott their degrees tend to infinity, and their Galois orbits must spread uniformly around $|z|=1$, just as the roots of unity do. That is a constraint, not a contradiction: equidistribution alone does not settle Lehmer's question.</p>\n\n<p>The real power emerges when we move from $\\mathbb{G}_m$ to higher-dimensional abelian varieties. Pila–Wilkie's <em>o-minimal</em> point-counting theorem combined with Bogomolov gives effective Manin–Mumford. The Pila–Zannier strategy proves the André–Oort conjecture for moduli spaces of abelian varieties: the only \"special\" subvarieties of $\\mathcal{A}_g$ — those containing a Zariski-dense set of CM points — are themselves Shimura subvarieties. Heights, equidistribution, and o-minimality fuse into a single tool for understanding rational and torsion points on Shimura varieties.</p>\n\n<p>Where it all came from: Bogomolov's original conjecture (1981) lived inside Arakelov geometry, where height inequalities translate into volumes of arithmetic line bundles. Zhang's proof reduced it to the inequality $\\widehat{c_1}(\\bar L)^{n+1}>0$ — a positivity statement about arithmetic intersection numbers — and that, in turn, is what Arakelov's compactification was invented to make sense of. We have come full circle: the naive height of §1 is the same Arakelov degree of §7, and its smallest non-trivial values reveal the equidistribution structure of generic Galois orbits.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "height-planes",
+          "params": {
+            "widgetId": "w-ht-orbit",
+            "title": "Where are the conjugates?",
+            "hint": "choose the kind of number and $n$; yellow: all conjugates",
+            "figure": "orbit",
+            "controls": "<div class=\"row\" id=\"hj-k\" role=\"group\" aria-label=\"The kind of number\"><button type=\"button\" data-v=\"z\">root of unity</button><button type=\"button\" data-v=\"r\">$\\sqrt[n]2$</button><button type=\"button\" data-v=\"x\">$x^n=x+1$</button></div><div class=\"row\"><label for=\"hj-n\">$n$</label><input id=\"hj-n\" type=\"range\" min=\"2\" max=\"39\" step=\"1\" value=\"12\" aria-label=\"The number n\"><span id=\"hj-n-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem of Bilu (1997).</strong> Let $\\alpha_1,\\alpha_2,\\dots$ be different algebraic numbers, not $0$, with $h(\\alpha_n)\\to0$. Then the conjugates of $\\alpha_n$ spread evenly over the unit circle: for each bounded continuous function $f$ on $\\mathbb C^*$ the mean value of $f$ over the conjugates tends to the mean value of $f$ on the circle.</div>\n<p><strong>Proof for roots of unity.</strong> It is enough to test $f(z)=z^k$ with an integer $k\\ne0$, because sums of such functions approximate every continuous function on the circle. Let $\\zeta$ be a primitive $n$-th root of unity. Then $\\zeta^k$ is a primitive root of unity of the order $m=\\frac n{\\gcd(n,k)}$. Its conjugates have the sum $0$, $1$ or $-1$, and there are $\\varphi(m)$ of them. So the mean value has at most the absolute value $\\frac1{\\varphi(m)}$. For $n\\to\\infty$ also $m\\ge\\frac n{|k|}\\to\\infty$, and $\\varphi(m)\\to\\infty$. $\\square$</p>\n<h3>Small points on a curve</h3>\n<p>There is a similar theorem for abelian varieties, by Szpiro, Ullmo and Zhang (1997): the conjugates of points of small height spread evenly over the complex points $A(\\mathbb C)$, if each proper closed subvariety of $A$ contains only finitely many of the points. It is the key to a theorem about curves.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $C$ be a curve of genus $\\ge2$ in its Jacobian $J$, over a number field.\n<ol><li>(Raynaud 1983) Only finitely many torsion points of $J$ lie on $C$.</li>\n<li>(Ullmo 1998) There is an $\\varepsilon\\gt0$ such that only finitely many points $P\\in C(\\overline{\\mathbb Q})$ have $\\hat h(P)\\le\\varepsilon$.</li></ol></div>\n<p>The torsion points are exactly the points with $\\hat h=0$, so the second statement contains the first. Manin and Mumford had asked for the first one, and Bogomolov conjectured the second in 1981. Zhang proved it in 1998 for subvarieties of any dimension.</p>\n<p>Compare this with Northcott: there we need a bound for the degree. Here the points may have any degree, but they must lie on a curve that is not itself a group.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -576,7 +564,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
