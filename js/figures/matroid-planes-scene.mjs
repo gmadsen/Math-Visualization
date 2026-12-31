@@ -71,6 +71,7 @@ export const FIGURES = {
       const change = () => { goals.update(); draw(); }, take = (/** @type {number} */ i) => { if (S.includes(i) || addable(rule, S).includes(i)) { S = flip(S, i); change(); } };
       const pick = fig.choice('ms-r', () => rule, (/** @type {string} */ v) => { rule = v; S = []; change(); });
       function draw() {
+        pick();
         fig.clear(); const more = addable(rule, S), color = (/** @type {number} */ i) => (S.includes(i) ? 'blue' : more.includes(i) ? 'green' : 'mute');
         if (rule === 'g') edges(P, KITE, (i) => ({ color: color(i), width: S.includes(i) ? 6 : 2.5, ...(S.includes(i) || more.includes(i) ? {} : { dash: '5 5' }) }), take, (i) => S.includes(i));
         else { P.path([[-2.6, 0], [2.6, 0]], { stroke: paint('mute'), 'stroke-width': 2 }); for (let i = 0; i < 5; i++) { const z = /** @type {Pt} */ ([(i - 2) * 1.3, 0]), c = color(i); P.dot(z, 17, 'var(--panel)'); P.dot(z, 17, wash(c, S.includes(i) ? 40 : 10), { stroke: paint(c), 'stroke-width': S.includes(i) ? 4 : 2, ...(S.includes(i) || more.includes(i) ? {} : { 'stroke-dasharray': '4 4' }) }); P.text(z, String(i + 1), THICK, 0, 5); P.tap(`e${i + 1}`, `point ${i + 1}`, S.includes(i), circle(z, 0.5, 16), () => take(i)); } }
@@ -215,6 +216,7 @@ export const FIGURES = {
       const change = () => { goals.update(); draw(); }, N = [0, 1, 2].map((i) => fig.control(`mg-${i + 1}`, w[i]));
       const pick = fig.choice('mg-r', () => rule, (/** @type {string} */ v) => { rule = v; change(); });
       function draw() {
+        pick();
         N.forEach((e, i) => { e.value = String(w[i]); fig.control(`mg-${i + 1}-v`).textContent = String(w[i]); }); fig.clear(); const g = greedy(rule, w), b = best(rule, w), X = [-6, 0, 6];
         w.forEach((x, i) => { P.path(corners(X[i] - 1.1, -1.6, 2.2, x * 0.7), { close: 1, stroke: paint('blue'), 'stroke-width': 2, fill: wash('blue', 22) }); P.text([X[i], -1.6 + x * 0.7], String(x), THICK, 0, -7); });
         const row = (/** @type {number} */ y, /** @type {string} */ c, /** @type {number[]} */ S) => X.forEach((x, i) => { const on = S.includes(i), Q = corners(x - 2.4, y, 4.8, 1.25); P.path(Q, { close: 1, stroke: paint(on ? c : 'line'), 'stroke-width': on ? 2.5 : 1.2, fill: on ? wash(c, 18) : 'none' }); P.text([x, y + 0.62], on ? (c === 'yellow' ? 'greedy' : 'best') : '–', { ...THICK, 'font-size': 14, ...(on ? onWash(c) : mid('mute')) }, 0, 5); });
