@@ -4,8 +4,6 @@ Read this file before making any change to the repository. Read [`PLAN.md`](./PL
 
 Before writing or changing anything a reader sees — prose, a widget, a navigation surface — read [`docs/design-principles.md`](./docs/design-principles.md): the rules a page, a widget and the notebook's structure are held to, with ids (`P3`, `W4`, `S2`) to cite in reviews and PRs.
 
-`CLAUDE.md` is a symlink to this file — Claude and any other LLM agent that consults a name-specific entry point lands here.
-
 ## First-time setup per clone
 
 ```bash
@@ -271,3 +269,7 @@ Checks against textbooks follow the `maths-check` skill ([`.claude/skills/maths-
 - Don't commit scratch verification scripts or screenshots into the repo. The repo is public; keep it free of throwaway instrumentation.
 - Don't list the repo root to find topic pages or open `<slug>.html` by path: enumerate topics with `topicSlugs()` and read a page with `readTopicPage()` / `allPages()` from [`scripts/lib/site-files.mjs`](./scripts/lib/site-files.mjs), which know where rendered pages are written and fail on a missing one.
 - Don't re-implement concept / quiz / topic-HTML parsing in a new audit script. Import `loadContentModel()` from [`scripts/lib/content-model.mjs`](./scripts/lib/content-model.mjs) — it memoizes a normalized model across all topics (concepts, quiz banks, reverse adjacency, cross-topic edges, parsed HTML). Shared audit helpers live in [`scripts/lib/audit-utils.mjs`](./scripts/lib/audit-utils.mjs). Bespoke `JSON.parse` loops in new audits are a code-smell the reviewer will flag. *Exception: scripts that need raw verbatim JSON bytes with role-specific error semantics — the bundle builders (`build-concepts-bundle`, `build-quizzes-bundle`, `build-home-index`), `inject-index-stats`, `audit-starter-concepts`, and `validate-meta-pages` (validates index.html/meta-page internals the content model doesn't expose) — stay bespoke by design; and for widget-block instances in `content/*.json`, import [`scripts/lib/widget-instances.mjs`](./scripts/lib/widget-instances.mjs) instead (the content model never reads `content/*.json`).*
+
+## Working conventions
+
+Use an isolated worktree for shared checkout work. A pilot approval covers the pilot alone. Confirm scope before applying changes across pages. Test the local entry point through desktop Firefox and check mobile usability. Verify figure behavior, quiz choices and source pages. Keep private verification records outside this repository.
