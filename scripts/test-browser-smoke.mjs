@@ -604,6 +604,33 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
+    // Moduli spaces, on the teaching patterns.
+    page: 'moduli-spaces.html',
+    interact: [
+      { widget: 'w-ms-cross', drag: '#w-ms-cross-board [data-key="d"]', by: [-42, 0] },
+      { widget: 'w-ms-weights', drag: '#w-ms-weights-board [data-key="z"]', by: [27, 27] },
+      { widget: 'w-ms-map', range: '#ma-t' },
+      { widget: 'w-ms-glue', click: '#gl-s [data-v="r"]' },
+      { widget: 'w-ms-six', drag: '#w-ms-six-board [data-key="z"]', by: [-22, 0] },
+      { widget: 'w-ms-parts', click: '#pa-m [data-v="3"]' },
+    ],
+    quiz: 'fine-vs-coarse-moduli',
+  },
+  {
+    // Intersection theory, on the teaching patterns.
+    page: 'intersection-theory-chow.html',
+    interact: [
+      { widget: 'w-ch-level', drag: '#w-ch-level-board [data-key="t"]', by: [0, 40] },
+      { widget: 'w-ch-remove', range: '#re-e' },
+      { widget: 'w-ch-proper', drag: '#w-ch-proper-board [data-key="A"]', by: [38, 38] },
+      { widget: 'w-ch-quadric', range: '#qu-a' },
+      { widget: 'w-ch-blowup', range: '#bl-m' },
+      { widget: 'w-ch-bundle', range: '#bu-a' },
+      { widget: 'w-ch-euler', range: '#eu-d' },
+    ],
+    quiz: 'cycles-and-equivalence',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
