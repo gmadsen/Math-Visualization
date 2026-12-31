@@ -1244,6 +1244,20 @@ const PAGES = [
     quiz: 'quasi-category',
   },
   {
+    // Theta functions, on the teaching patterns.
+    page: 'theta-functions.html',
+    interact: [
+      { widget: 'w-th-path', range: '#th-x' },
+      { widget: 'w-th-period', range: '#th-s' },
+      { widget: 'w-th-cut', click: '#th-f [data-v="0"]' },
+      { widget: 'w-th-circle', range: '#th-m' },
+      { widget: 'w-th-beads', click: '[data-key="b4"]' },
+      { widget: 'w-th-powers', range: '#th-k' },
+      { widget: 'w-th-lattice', click: '#th-g [data-v="h"]' },
+    ],
+    quiz: 'theta-series-lattice',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
