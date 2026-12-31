@@ -11,6 +11,14 @@
           "html": "<section id=\"compare\">\n<h2>1. What does “about equal” mean?</h2>\n<p>Many quantities of mathematics and physics have no simple formula. But often one parameter is very large or very small, and then something simple appears. How large is $100!$? How does light behave near a shadow? What does a liquid with little friction do near a wall? This page collects the methods that answer such questions.</p>\n<p>We begin with words for “small compared to”. Let $x\\to\\infty$.</p>\n<table class=\"plain\"><thead><tr><th>We write</th><th>if</th><th>Example</th></tr></thead><tbody>\n<tr><td>$f=O(g)$</td><td>$|f|\\le C|g|$ for all large $x$, with some number $C$</td><td>$3x+\\sin x=O(x)$</td></tr>\n<tr><td>$f=o(g)$</td><td>$f/g\\to0$</td><td>$\\log x=o(x)$</td></tr>\n<tr><td>$f\\sim g$</td><td>$f/g\\to1$</td><td>$x^2+x\\sim x^2$</td></tr>\n</tbody></table>\n<p>The sign $\\sim$ speaks about the <em>ratio</em>. The difference may still grow: $x^2+x\\sim x^2$, but the difference is $x$.</p>\n<div class=\"note\"><strong>Definition</strong> (Henri Poincaré, 1886). The series $a_0+\\tfrac{a_1}x+\\tfrac{a_2}{x^2}+\\dots$ is an <strong>asymptotic expansion</strong> of $f$ if for <em>each</em> $N$\n$$f(x)=a_0+\\frac{a_1}x+\\dots+\\frac{a_N}{x^N}+O\\Bigl(\\frac1{x^{N+1}}\\Bigr)\\qquad(x\\to\\infty).$$</div>\n<p>Compare this with convergence. A <a href=\"./real-analysis.html#power-series-real\">convergent series</a> gives $f(x)$ for a <em>fixed</em> $x$, if we take more and more terms. An asymptotic expansion makes a promise for a <em>fixed</em> number of terms, if $x$ grows. It may diverge for every $x$.</p>\n<p>A function has at most one expansion of this kind, since the coefficients can be found one after the other as limits. But different functions can have the same expansion. For example $e^{-x}$ has the expansion $0+0+0+\\dots$, because it is smaller than each power of $\\tfrac1x$. We come back to this in section 9.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#numeric-series\">Numeric series & convergence tests</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#laplace\">Asymptotic methods</a> · Laplace’s method</div>\n    <div><a href=\"./asymptotic-methods.html#divergent\">Asymptotic methods</a> · Optimal truncation of a divergent series</div>\n    <div><a href=\"./asymptotic-methods.html#perturbation\">Asymptotic methods</a> · Regular and singular perturbation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "asy-compare",
           "html": "<div class=\"quiz\" data-concept=\"asy-compare\"></div>"
@@ -113,6 +121,14 @@
           "html": "<p>At the best place the first omitted term is about $\\sqrt{2\\pi x}\\,e^{-x}$, and the error is about half of it. So we do not reach every accuracy, but the error is <em>exponentially</em> small. For $x=10$ it is less than $0.0002$. To take a divergent series and to stop at the smallest term is called <strong>optimal truncation</strong>. Astronomers did this long before there was a theory.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#power-series-real\">Power series & radius of convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#beyond\">Asymptotic methods</a> · Stokes lines and Borel summation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "asy-divergent",
           "html": "<div class=\"quiz\" data-concept=\"asy-divergent\"></div>"
@@ -143,6 +159,14 @@
         {
           "type": "raw",
           "html": "<p><strong>Example.</strong> The <a href=\"./special-functions.html#gamma\">Gamma function</a> gives $n!=\\int_0^\\infty t^ne^{-t}dt$. Put $t=nu$. Then</p>\n$$n!=n^{n+1}\\int_0^\\infty e^{-n(u-\\log u)}du.$$\n<p>The function $h(u)=u-\\log u$ has its minimum at $u=1$ with $h(1)=1$ and $h''(1)=1$. This gives <strong>Stirling’s formula</strong></p>\n$$n!\\sim\\sqrt{2\\pi n}\\,\\Bigl(\\frac ne\\Bigr)^n.$$\n<p>For $n=10$ it gives $3\\,598\\,696$ in place of $3\\,628\\,800$, so it is wrong by less than one hundredth. The next terms are $1+\\tfrac1{12n}+\\tfrac1{288n^2}-\\dots$ as a factor. This series diverges, too.</p>\n<p>The same thought is behind the theory of <a href=\"./large-deviations.html#cramer\">large deviations</a>: of all ways in which something rare can happen, only the least unlikely one counts.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./special-functions.html#gamma\">Gamma function and the Bohr–Mollerup theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#stationary\">Asymptotic methods</a> · Method of stationary phase</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -177,6 +201,14 @@
           "html": "<p>The path is a part of the spiral of Leonhard Euler and Alfred Cornu. It tells how light goes around an edge. In general, light can be described as a sum over all ways. For a short wavelength only those ways count for which the travel time is stationary. These are the rays that we know: this is Fermat’s principle. In the same way classical mechanics comes out of <a href=\"./schrodinger-equation.html#path-integral\">quantum mechanics</a>. For pseudodifferential operators the method is a daily tool, see <a href=\"./microlocal-analysis.html#fio\">Fourier integral operators</a>.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#complex-numbers\">Complex numbers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#saddle\">Asymptotic methods</a> · Method of steepest descent</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "asy-stationary",
           "html": "<div class=\"quiz\" data-concept=\"asy-stationary\"></div>"
@@ -192,7 +224,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"saddle\">\n<h2>5. Change the path</h2>\n<p>For a <a href=\"./complex-analysis.html#cauchy-theorem\">holomorphic function</a> we may move the path of integration without changing the integral, if the ends stay and no singularity is in the way. So we can look for a better path. A good one goes through a point with $h'(c)=0$ in the direction in which $e^{-xh}$ falls most quickly.</p>\n<p>By the maximum principle $\\operatorname{Re}h$ has no true minimum in the complex plane. So $c$ is a <strong>saddle</strong>: in one direction the function $|e^{-xh}|$ falls to both sides, in the other one it rises. In the first direction the imaginary part of $h$ is constant along the best path, so nothing turns, and Laplace’s method applies. This is the <strong>method of steepest descent</strong>. Bernhard Riemann used it in a paper that appeared after his death, and Peter Debye published it in 1909 for Bessel functions.</p>\n<p><strong>Example: the Airy function.</strong> In 1838 George Airy studied the light near a rainbow and found the integral</p>\n$$\\operatorname{Ai}(x)=\\frac1\\pi\\int_0^\\infty\\cos\\Bigl(\\frac{t^3}3+xt\\Bigr)dt.$$\n<p>It solves the equation $y''=xy$. The phase $\\tfrac{t^3}3+xt$ has the derivative $t^2+x$.</p>\n<ul>\n<li>For $x\\lt0$ there are two real stationary points $\\pm\\sqrt{|x|}$. Two waves meet, and $\\operatorname{Ai}$ oscillates. These are the extra bows inside the main rainbow.</li>\n<li>For $x>0$ the saddles are $\\pm i\\sqrt x$. We move the path up to $i\\sqrt x$ and find\n$$\\operatorname{Ai}(x)\\sim\\frac{e^{-\\frac23x^{3/2}}}{2\\sqrt\\pi\\,x^{1/4}}.$$</li>\n</ul>\n<p>Airy could only compute the first two dark bands, because the convergent series needs too many terms. In 1850 George Stokes used the divergent series and got fifty of them with little work.</p>\n<p>With the same method Godfrey Hardy and Srinivasa Ramanujan found in 1918 how the number of <a href=\"./partitions-generating-functions.html#pn\">partitions</a> grows: $p(n)\\sim\\tfrac1{4n\\sqrt3}e^{\\pi\\sqrt{2n/3}}$.</p>\n"
+          "html": "<section id=\"saddle\">\n<h2>5. Change the path</h2>\n<p>For a <a href=\"./complex-analysis.html#cauchy-theorem\">holomorphic function</a> we may move the path of integration without changing the integral, if the ends stay and no singularity is in the way. So we can look for a better path. A good one goes through a point with $h'(c)=0$ in the direction in which $e^{-xh}$ falls most quickly.</p>\n<p>By the <a href=\"./harmonic-functions.html#maximum\" data-auto-inline-link=\"1\" data-concept-id=\"hf-maximum-principle\" data-blurb=\"Weak form: a harmonic $u$ on a bounded $\\Omega$ attains $\\sup u$ on $\\partial\\Omega$. Strong form: an interior maximum forces $u$ to be constant on the connected component. Together they yield uniqueness for the Dirichlet problem.\">maximum principle</a> $\\operatorname{Re}h$ has no true minimum in the complex plane. So $c$ is a <strong>saddle</strong>: in one direction the function $|e^{-xh}|$ falls to both sides, in the other one it rises. In the first direction the imaginary part of $h$ is constant along the best path, so nothing turns, and Laplace’s method applies. This is the <strong>method of steepest descent</strong>. Bernhard Riemann used it in a paper that appeared after his death, and Peter Debye published it in 1909 for Bessel functions.</p>\n<p><strong>Example: the Airy function.</strong> In 1838 George Airy studied the light near a rainbow and found the integral</p>\n$$\\operatorname{Ai}(x)=\\frac1\\pi\\int_0^\\infty\\cos\\Bigl(\\frac{t^3}3+xt\\Bigr)dt.$$\n<p>It solves the equation $y''=xy$. The phase $\\tfrac{t^3}3+xt$ has the derivative $t^2+x$.</p>\n<ul>\n<li>For $x\\lt0$ there are two real stationary points $\\pm\\sqrt{|x|}$. Two waves meet, and $\\operatorname{Ai}$ oscillates. These are the extra bows inside the main rainbow.</li>\n<li>For $x>0$ the saddles are $\\pm i\\sqrt x$. We move the path up to $i\\sqrt x$ and find\n$$\\operatorname{Ai}(x)\\sim\\frac{e^{-\\frac23x^{3/2}}}{2\\sqrt\\pi\\,x^{1/4}}.$$</li>\n</ul>\n<p>Airy could only compute the first two dark bands, because the convergent series needs too many terms. In 1850 George Stokes used the divergent series and got fifty of them with little work.</p>\n<p>With the same method Godfrey Hardy and Srinivasa Ramanujan found in 1918 how the number of <a href=\"./partitions-generating-functions.html#pn\">partitions</a> grows: $p(n)\\sim\\tfrac1{4n\\sqrt3}e^{\\pi\\sqrt{2n/3}}$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#cauchy-theorem\">Cauchy's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#beyond\">Asymptotic methods</a> · Stokes lines and Borel summation</div>\n    <div><a href=\"./asymptotic-methods.html#wkb\">Asymptotic methods</a> · WKB approximation</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -211,6 +251,14 @@
         {
           "type": "raw",
           "html": "<section id=\"perturbation\">\n<h2>6. A small number in an equation</h2>\n<p>Now the small number $\\varepsilon$ stands in an equation. The first idea is to put $\\varepsilon=0$ and to correct the result with powers of $\\varepsilon$. Sometimes this works, and sometimes it fails.</p>\n<p><strong>It works</strong> for $x^2+\\varepsilon x-1=0$. Put $x=1+a\\varepsilon+b\\varepsilon^2+\\dots$ and compare the powers of $\\varepsilon$. This gives $x=1-\\tfrac\\varepsilon2+\\tfrac{\\varepsilon^2}8+\\dots$, and the other root in the same way. Such a problem is called <strong>regular</strong>.</p>\n<p><strong>It fails</strong> for $\\varepsilon x^2+x-1=0$. For $\\varepsilon=0$ only one root is left, $x=1$. Where is the other one? It must be so large that the first term counts. Try all pairs of terms that could cancel each other. If the first two do, $\\varepsilon x^2\\approx-x$, then $x\\approx-\\tfrac1\\varepsilon$, and the third term is in fact small in comparison. So the second root runs to infinity for $\\varepsilon\\to0$. Such a problem is <strong>singular</strong>. The way to find the right pair is called <strong>dominant balance</strong>.</p>\n<p>There is another trap: a small effect can add up over a long time. Take a pendulum with a small swing,</p>\n$$y''+y-\\varepsilon y^3=0,\\qquad y(0)=1,\\quad y'(0)=0.$$\n<p>The simple series gives $y=\\cos t+\\varepsilon\\bigl(\\tfrac38t\\sin t+\\dots\\bigr)$. The term with $t\\sin t$ grows without bound, although the true solution is periodic. What went wrong? The pendulum swings a little slower than $\\cos t$, and we have expanded a shift in time.</p>\n<p>The cure is to expand the frequency, too: put $y=Y(\\omega t)$ with $\\omega=1+\\omega_1\\varepsilon+\\dots$, and choose $\\omega_1$ so that no growing term appears. This gives $\\omega=1-\\tfrac38\\varepsilon+\\dots$ Anders Lindstedt found the trick in 1882, and Poincaré made a theory of it for the motion of the planets. In the <a href=\"./three-body-problem.html\">three-body problem</a> the series that arise in this way mostly diverge.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./ordinary-differential-equations.html#linear\">Matrix exponential and Wronskian</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#layers\">Asymptotic methods</a> · Boundary layers and matching</div>\n    <div><a href=\"./asymptotic-methods.html#wkb\">Asymptotic methods</a> · WKB approximation</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -245,6 +293,10 @@
           "html": "<p>Ludwig Prandtl had this idea in 1904 for the flow around a wing. The friction of air is tiny, and without friction there is no drag at all in the theory. But at the surface the air stands still. So there must be a thin layer in which the speed changes quickly, and there the friction is important. See the page on <a href=\"./fluid-dynamics.html\">fluid dynamics</a>. That the boundary layer equations really describe the limit of small friction is proved only in special cases.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./ordinary-differential-equations.html#forced\">Variation of constants and resonance</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "asy-layers",
           "html": "<div class=\"quiz\" data-concept=\"asy-layers\"></div>"
@@ -261,6 +313,14 @@
         {
           "type": "raw",
           "html": "<section id=\"wkb\">\n<h2>8. Short waves in a changing medium</h2>\n<p>Take the equation $y''+x^2Q(t)\\,y=0$ with a large number $x$. If $Q$ is a constant, the solutions are waves $e^{\\pm ix\\sqrt Q\\,t}$. If $Q$ changes slowly compared to the wavelength, we expect a wave whose frequency and size change slowly. Put $y=e^{ixS_0+S_1+\\dots}$ and compare the powers of $x$. The result is</p>\n$$y\\approx\\frac1{Q(t)^{1/4}}\\exp\\Bigl(\\pm i\\,x\\int^t\\sqrt{Q(s)}\\,ds\\Bigr).$$\n<p>This is the <strong>WKB approximation</strong>, after Gregor Wentzel, Hendrik Kramers and Léon Brillouin, who used it in 1926 for the new quantum mechanics. Joseph Liouville and George Green had it already in 1837. The size $Q^{-1/4}$ says that the energy flow is constant: a water wave gets higher when it slows down near the beach.</p>\n<p>At a <strong>turning point</strong> $Q=0$ the approximation breaks down. Near a simple zero the equation looks like $y''=ty$ with a new scale, and this is the equation of section 5. So the Airy function builds the bridge from the side where $y$ oscillates to the side where it fades.</p>\n<p>For the <a href=\"./schrodinger-equation.html#stationary\">Schrödinger equation</a> $-\\tfrac{\\hbar^2}{2m}y''+V(t)y=Ey$ we have $Q=2m(E-V)$ and $x=\\tfrac1\\hbar$. A particle between two turning points $a$ and $b$ needs a wave that fits. The two bridges together give</p>\n$$\\int_a^b\\sqrt{2m(E-V(t))}\\,dt\\approx\\pi\\hbar\\bigl(n+\\tfrac12\\bigr),\\qquad n=0,1,2,\\dots$$\n<p>So only certain energies are possible. For the harmonic oscillator $V=\\tfrac12m\\omega^2t^2$ the integral is $\\tfrac{\\pi E}\\omega$, and we find $E=\\hbar\\omega(n+\\tfrac12)$. This happens to be exact. Where $E\\lt V$, the wave fades but does not vanish. A particle can come through a wall with a probability of about $e^{-\\frac2\\hbar\\int\\sqrt{2m(V-E)}}$. George Gamow, and independently Ronald Gurney and Edward Condon, explained radioactive decay in this way in 1928.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./schrodinger-equation.html#stationary\">Stationary states and the eigenvalue problem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./asymptotic-methods.html#beyond\">Asymptotic methods</a> · Stokes lines and Borel summation</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
