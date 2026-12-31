@@ -18,6 +18,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { FIGURES as BUNDLES, curvature as bandCurvature, field as planeField, parts as fixedParts, profile as surfaceProfile, signature as formSignature, signs as jointSigns, turns as fieldTurns, whitney as whitneyClasses } from '../js/figures/class-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -33,7 +34,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'class-planes': BUNDLES, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -480,3 +481,13 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('characteristic classes: signs, Pascal mod 2, turns, curvature, signature, localisation', () => {
+  const pm = [1, -1], all = pm.flatMap((a) => pm.flatMap((b) => pm.map((c) => [a, b, c])));
+  for (const t of all) for (const f of all) assert.equal(jointSigns(f, t).reduce((a, b) => a * b, 1), t[0] * t[1] * t[2]);
+  let row = [1]; for (let k = 1; k < 9; k++) { row = [1, ...row.slice(1).map((x, i) => x + row[i]), 1]; for (let n = 1; n < 8; n++) assert.deepEqual(whitneyClasses(k, n), row.map((x, i) => (x % 2 && i > 0 && i <= n ? i : 0)).filter(Boolean)); }
+  for (const k of [[1, 1], [1, -1], [-1, -1], [0, 1], [0, 0]]) assert.equal(fieldTurns((t) => planeField([[-1, 0.5], [2, -1]], k)([9 * Math.cos(t), 9 * Math.sin(t)])), k[0] + k[1]);
+  for (let s = -3; s < 7; s++) for (let t = 0; t < 5; t++) for (const kind of ['sphere', 'torus']) assert.ok(Math.abs(bandCurvature(surfaceProfile(kind, s / 10, t / 10), kind === 'torus').reduce((a, b) => a + b, 0) - (kind === 'torus' ? 0 : 2)) < 1e-9);
+  for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) for (let c = -2; c < 3; c++) { const r = Math.sqrt((a - c) ** 2 + 4 * b * b), e = [(a + c + r) / 2, (a + c - r) / 2]; assert.equal(formSignature(a, b, c), e.some((x) => Math.abs(x) < 1e-9) ? null : Math.sign(e[0]) + Math.sign(e[1])); }
+  for (const t of [[-1, 1, 2], [4, -3, 0], [1, 2, 3]]) [0, 0, 1, t[0] + t[1] + t[2]].forEach((want, m) => assert.ok(Math.abs(fixedParts(t, m).reduce((a, b) => a + b, 0) - want) < 1e-9));
+});

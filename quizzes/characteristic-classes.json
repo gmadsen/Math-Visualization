@@ -6,42 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which datum determines a rank-$n$ vector bundle $E \\to X$ up to isomorphism, given an open cover $\\{U_\\alpha\\}$ of $X$?",
+          "q": "When is a line bundle trivial?",
           "choices": [
-            "A choice of basis for each fibre $E_x$",
-            "Transition functions $g_{\\alpha\\beta}\\colon U_\\alpha \\cap U_\\beta \\to GL_n$ satisfying the cocycle condition $g_{\\alpha\\beta} g_{\\beta\\gamma} = g_{\\alpha\\gamma}$",
-            "A global section $s\\colon X \\to E$",
-            "A trivialisation $E \\cong X \\times \\mathbb{R}^n$"
+            "If it has a section",
+            "If its base is connected",
+            "If it has a section without zeros",
+            "If every section has a zero"
           ],
-          "answer": 1,
-          "hint": "Local triviality plus how the trivialisations agree on overlaps.",
-          "explain": "A bundle is glued from local trivialisations $E|_{U_\\alpha} \\cong U_\\alpha\\times\\mathbb{R}^n$, and the transition data $g_{\\alpha\\beta}$ — subject to the cocycle condition — determines the bundle. Global sections need not exist (a global trivialisation is too strong)."
+          "answer": 2,
+          "explain": "Such a section gives a basis of each fibre. Every bundle has a section, for example the zero section."
         },
         {
           "type": "mcq",
-          "q": "Which bundle is non-trivial?",
+          "q": "A strip has four pieces with the signs $+,-,-,-$ at the joints. What is it?",
           "choices": [
-            "The trivial bundle $S^1 \\times \\mathbb{R} \\to S^1$",
-            "The Möbius line bundle on $S^1$",
-            "$T\\mathbb{R}^n \\to \\mathbb{R}^n$",
-            "$T S^3 \\to S^3$"
+            "A Möbius strip",
+            "It depends on the arrows",
+            "A cylinder",
+            "There is no such strip"
           ],
-          "answer": 1,
-          "hint": "Which one has no nowhere-vanishing section that returns to the same value after one loop?",
-          "explain": "The Möbius bundle is the rank-$1$ bundle on $S^1$ whose monodromy multiplies by $-1$; it admits no nowhere-vanishing section, hence is non-trivial. $T\\mathbb{R}^n$ is trivial, and $TS^3$ is trivial because $S^3$ is parallelisable (it is a Lie group)."
+          "answer": 0,
+          "explain": "The product of the signs is $-1$. If we turn the arrows of a piece, two signs change, and the product stays."
         },
         {
           "type": "mcq",
-          "q": "Let $M$ be a smooth manifold and $f\\colon N \\to M$ a smooth map. The pullback $f^*TM$ is naturally identified with which bundle on $N$?",
+          "q": "What is the fibre of the tautological bundle over a point $\\ell$ of $\\mathbb{RP}^n$?",
           "choices": [
-            "$TN$",
-            "The bundle whose fibre over $p\\in N$ is $T_{f(p)}M$",
-            "The normal bundle of $f$",
-            "The trivial bundle $N\\times\\mathbb{R}^{\\dim M}$"
+            "The tangent space of $\\mathbb{RP}^n$",
+            "The space $\\mathbb R^{n+1}$",
+            "The orthogonal complement of $\\ell$",
+            "The line $\\ell$ itself"
+          ],
+          "answer": 3,
+          "explain": "A point of $\\mathbb{RP}^n$ is a line in $\\mathbb R^{n+1}$, and this line is the fibre."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$L$ is a real line bundle over the circle. What is $L\\otimes L$?",
+          "choices": [
+            "The Möbius strip",
+            "The cylinder",
+            "It depends on $L$",
+            "It has rank $2$"
           ],
           "answer": 1,
-          "hint": "Pullback rebuilds the fibres above $f(p)$ over $p$.",
-          "explain": "By definition $(f^*TM)_p = T_{f(p)}M$. When $f$ is an immersion, $f^*TM \\cong TN \\oplus \\nu_f$, but in general $f^*TM \\ne TN$."
+          "explain": "The transition functions are multiplied: $(-1)(-1)=1$.",
+          "hint": "What happens to the signs?"
+        },
+        {
+          "type": "mcq",
+          "q": "The trivialisations are changed by functions $h_i$. How does the transition function $g_{ij}$ change?",
+          "choices": [
+            "It becomes $h_ig_{ij}h_j^{-1}$",
+            "It becomes $h_ih_j$",
+            "It does not change",
+            "It becomes $g_{ij}^{-1}$"
+          ],
+          "answer": 0,
+          "explain": "We first go back with $h_j^{-1}$, then apply $g_{ij}$, then $h_i$.",
+          "hint": "Go from the new trivialisation on $U_j$ to the old one first."
+        },
+        {
+          "type": "numeric",
+          "q": "How many isomorphism classes of real line bundles over the circle are there?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The gluing map $v\\mapsto cv$ matters only through the sign of $c$.",
+          "hint": "Which numbers $c$ can be deformed into each other without passing $0$?"
         }
       ]
     },
@@ -50,42 +83,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does the vanishing of $w_1(E)$ measure for a real vector bundle $E \\to X$?",
+          "q": "What does $w_1(E)=0$ mean?",
           "choices": [
-            "Triviality of $E$",
-            "Orientability of $E$",
-            "Existence of a spin structure on $E$",
-            "Existence of a nowhere-vanishing section"
+            "$E$ is trivial",
+            "$E$ is orientable",
+            "$E$ has rank $1$",
+            "$E$ is complex"
           ],
           "answer": 1,
-          "hint": "It is the mod-$2$ obstruction to a coherent choice of frame orientation.",
-          "explain": "$w_1(E) \\in H^1(X;\\mathbb{Z}/2)$ classifies the determinant line bundle $\\det E$ up to isomorphism; it vanishes iff $E$ is orientable. Triviality is much stronger; a spin structure requires $w_2 = 0$ on top of $w_1 = 0$."
+          "explain": "The class $w_1$ says for each closed curve whether an orientation of the fibre comes back reversed."
         },
         {
           "type": "mcq",
-          "q": "By the Whitney sum formula, $w(E \\oplus F) = w(E) \\smile w(F)$. What is $w_2(E\\oplus F)$ in terms of the $w_i$?",
+          "q": "$w(E)=1+a$ and $w(F)=1+a$ over $\\mathbb{RP}^4$. What is $w(E\\oplus F)$?",
           "choices": [
-            "$w_2(E) + w_2(F)$",
-            "$w_2(E) + w_1(E)\\smile w_1(F) + w_2(F)$",
-            "$w_1(E)\\smile w_1(F)$",
-            "$w_2(E) \\smile w_2(F)$"
-          ],
-          "answer": 1,
-          "hint": "Expand $(1 + w_1(E) + w_2(E) + \\cdots)(1 + w_1(F) + w_2(F) + \\cdots)$ and read off the degree-$2$ piece.",
-          "explain": "Multiplying total classes and collecting degree-$2$ terms gives $w_2(E\\oplus F) = w_2(E) + w_1(E) w_1(F) + w_2(F)$. The cross term $w_1 \\smile w_1$ is exactly what $w_2$ feels under direct sum."
-        },
-        {
-          "type": "mcq",
-          "q": "For the tangent bundle of $\\mathbb{RP}^2$, which Stiefel–Whitney class is non-zero?",
-          "choices": [
-            "All $w_i$ vanish",
-            "$w_1(T\\mathbb{RP}^2) \\ne 0$ only",
-            "$w_2(T\\mathbb{RP}^2) \\ne 0$ only",
-            "Both $w_1$ and $w_2$ are non-zero"
+            "$2+2a$",
+            "$1+2a$",
+            "$1+a$",
+            "$1+a^2$"
           ],
           "answer": 3,
-          "hint": "$\\mathbb{RP}^2$ is non-orientable, and $\\chi(\\mathbb{RP}^2) = 1$ is odd.",
-          "explain": "$T\\mathbb{RP}^2 \\oplus \\mathbb{R} \\cong (\\gamma^*)^{\\oplus 3}$ gives $w(T\\mathbb{RP}^2) = (1+a)^3 = 1 + 3a + 3a^2 = 1 + a + a^2$ in $H^*(\\mathbb{RP}^2;\\mathbb{Z}/2) = \\mathbb{Z}/2[a]/(a^3)$, so $w_1 = a \\ne 0$ (non-orientable) and $w_2 = a^2 \\ne 0$ (no spin structure)."
+          "explain": "$(1+a)^2=1+2a+a^2$, and $2=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $n$ is $\\mathbb{RP}^n$ orientable?",
+          "choices": [
+            "For odd $n$",
+            "For all $n$",
+            "For no $n$",
+            "For even $n$"
+          ],
+          "answer": 0,
+          "explain": "$w_1(T\\mathbb{RP}^n)=(n+1)\\,a$, and this is $0$ exactly if $n+1$ is even."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is $w(T\\mathbb{RP}^4)$?",
+          "choices": [
+            "$1+a$",
+            "$1+a^4$",
+            "$1+a+a^4$",
+            "$1+a+a^2+a^3+a^4$"
+          ],
+          "answer": 2,
+          "explain": "$(1+a)^5=1+5a+10a^2+10a^3+5a^4+a^5$. The numbers $5,10,10,5$ are $1,0,0,1$ modulo $2$, and $a^5=0$.",
+          "hint": "Compute $(1+a)^5$ modulo $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can the tangent bundle of $\\mathbb{RP}^5$ not be trivial?",
+          "choices": [
+            "$\\mathbb{RP}^5$ is not orientable",
+            "The dimension is odd",
+            "$w_2(T\\mathbb{RP}^5)=a^2\\ne0$",
+            "$w_1(T\\mathbb{RP}^5)\\ne0$"
+          ],
+          "answer": 2,
+          "explain": "$(1+a)^6=(1+a^2)(1+a^4)=1+a^2+a^4$ modulo $2$ and $a^6=0$. A trivial bundle has $w=1$.",
+          "hint": "Compute $(1+a)^6=\\bigl((1+a)^2\\bigr)^3$."
+        },
+        {
+          "type": "mcq",
+          "q": "All classes $w_i(E)$ with $i>0$ are $0$. What follows?",
+          "choices": [
+            "$E$ is orientable, but it need not be trivial",
+            "$E$ is trivial",
+            "$E$ has rank $0$",
+            "$E$ has no section"
+          ],
+          "answer": 0,
+          "explain": "For example the tangent bundle of $S^2$ has $w=1$, and it is not trivial.",
+          "hint": "Is the condition sufficient or only necessary?"
         }
       ]
     },
@@ -93,43 +164,66 @@
       "title": "Chern classes",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In which cohomology group does the Chern class $c_i(E)$ of a complex rank-$n$ bundle $E \\to X$ live?",
-          "choices": [
-            "$H^i(X; \\mathbb{Z})$",
-            "$H^{2i}(X; \\mathbb{Z})$",
-            "$H^i(X; \\mathbb{Z}/2)$",
-            "$H^{2i}(X; \\mathbb{R})$"
-          ],
-          "answer": 1,
-          "hint": "Complex bundles double the cohomological degree compared with real ones.",
-          "explain": "Each Chern class lives in even integral degree: $c_i(E) \\in H^{2i}(X;\\mathbb{Z})$. The total Chern class $c(E) = 1 + c_1 + \\cdots + c_n$ assembles them in $H^{\\mathrm{even}}(X;\\mathbb{Z})$."
+          "type": "numeric",
+          "q": "What is the degree of $\\mathcal O(3)\\otimes\\mathcal O(-5)$ on $\\mathbb P^1$?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "The degrees are added: $3-5=-2$."
         },
         {
           "type": "mcq",
-          "q": "On $X = \\mathbb{CP}^1 = S^2$, complex line bundles are classified by which integer invariant?",
+          "q": "In which group does $c_2(E)$ live?",
           "choices": [
-            "The rank, always $1$",
-            "The integer $\\langle c_1(L), [\\mathbb{CP}^1] \\rangle \\in \\mathbb{Z}$",
-            "The Euler characteristic $\\chi(\\mathbb{CP}^1) = 2$",
-            "The signature"
+            "$H^2(X;\\mathbb Z)$",
+            "$H^2(X;\\mathbb Z/2)$",
+            "$H^8(X;\\mathbb Z)$",
+            "$H^4(X;\\mathbb Z)$"
           ],
-          "answer": 1,
-          "hint": "$H^2(\\mathbb{CP}^1;\\mathbb{Z}) \\cong \\mathbb{Z}$ and $c_1$ is the universal characteristic class.",
-          "explain": "Pic$(\\mathbb{CP}^1) \\cong \\mathbb{Z}$, with the isomorphism $L \\mapsto \\deg L = \\langle c_1(L), [\\mathbb{CP}^1]\\rangle$. The line bundle $\\mathcal{O}(d)$ has $c_1 = d \\cdot h$ where $h$ is the generator of $H^2$."
+          "answer": 3,
+          "explain": "$c_i$ lives in $H^{2i}(X;\\mathbb Z)$."
         },
         {
+          "type": "numeric",
+          "q": "What is the number $c_2$ of $\\mathcal O(2)\\oplus\\mathcal O(3)$ on $\\mathbb P^2$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$(1+2x)(1+3x)=1+5x+6x^2$."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "If $E \\to X$ is a complex rank-$n$ bundle, the top Chern class $c_n(E)$ agrees with which other class of the underlying real bundle?",
+          "q": "A bundle of rank $2$ over $\\mathbb P^2$ has $c_1=1$ and $c_2=1$. Is it a sum of two line bundles?",
           "choices": [
-            "$w_n(E_\\mathbb{R})$",
-            "$p_n(E_\\mathbb{R})$",
-            "The Euler class $e(E_\\mathbb{R})$ of the underlying oriented real $2n$-bundle",
-            "It has no real-bundle counterpart"
+            "Yes, $\\mathcal O(1)\\oplus\\mathcal O(1)$",
+            "No, because $t^2-t+1$ has no real root",
+            "Yes, $\\mathcal O(1)\\oplus\\mathcal O$",
+            "We cannot decide this from the classes"
           ],
+          "answer": 1,
+          "explain": "For $\\mathcal O(a)\\oplus\\mathcal O(b)$ the numbers $a$ and $b$ are the roots of $t^2-c_1t+c_2$. Here $1-4\\lt0$.",
+          "hint": "Which polynomial has the roots $a$ and $b$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$E$ has rank $2$ and the Chern roots $x_1,x_2$. The bundle $E\\otimes L$ with $c_1(L)=y$ has the roots $x_1+y$ and $x_2+y$. What is $c_1(E\\otimes L)-c_1(E)$, as a multiple of $y$?",
           "answer": 2,
-          "hint": "Both classes obstruct the existence of a nowhere-vanishing section.",
-          "explain": "A complex structure on a real bundle gives a canonical orientation, and the top Chern class $c_n(E) \\in H^{2n}(X;\\mathbb{Z})$ equals the Euler class $e(E_\\mathbb{R}) \\in H^{2n}(X;\\mathbb{Z})$ — both count zeros of a generic section."
+          "tol": 0.000001,
+          "explain": "$(x_1+y)+(x_2+y)=c_1(E)+2y$.",
+          "hint": "Add the two roots."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it enough to prove $\\operatorname{ch}(E\\otimes F)=\\operatorname{ch}(E)\\operatorname{ch}(F)$ for sums of line bundles?",
+          "choices": [
+            "Because every bundle is a sum of line bundles",
+            "Because after a pullback that is injective on cohomology, $E$ and $F$ are such sums",
+            "Because $\\operatorname{ch}$ depends only on the rank",
+            "Because tensor products are always trivial"
+          ],
+          "answer": 1,
+          "explain": "This is the splitting principle. We can apply it to $E$ and then to $F$.",
+          "hint": "What does the splitting principle say exactly?"
         }
       ]
     },
@@ -138,42 +232,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "By definition, $p_i(E) = ?$ for a real bundle $E$.",
+          "q": "How is $p_1(E)$ defined for a real bundle $E$?",
           "choices": [
-            "$c_i(E\\otimes\\mathbb{C})$",
-            "$(-1)^i c_{2i}(E\\otimes\\mathbb{C})$",
-            "$c_i(E)^2$",
-            "$w_{2i}(E)$ lifted to $\\mathbb{Z}$"
+            "$c_2(E\\otimes\\mathbb C)$",
+            "$w_1(E)^2$",
+            "$c_1(E\\otimes\\mathbb C)$",
+            "$-c_2(E\\otimes\\mathbb C)$"
           ],
-          "answer": 1,
-          "hint": "Take the complexification, keep only even Chern classes, and absorb a sign.",
-          "explain": "$p_i(E) := (-1)^i c_{2i}(E\\otimes\\mathbb{C}) \\in H^{4i}(X;\\mathbb{Z})$. The sign is conventional; odd Chern classes of $E\\otimes\\mathbb{C}$ are 2-torsion because $E\\otimes\\mathbb{C}\\cong \\overline{E\\otimes\\mathbb{C}}$ as complex bundles."
+          "answer": 3,
+          "explain": "$p_i(E)=(-1)^ic_{2i}(E\\otimes\\mathbb C)$."
+        },
+        {
+          "type": "numeric",
+          "q": "A complex bundle over $\\mathbb P^2$ has $c_1=2x$ and $c_2=3x^2$. For which number $m$ is $p_1=m\\,x^2$?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "$p_1=c_1^2-2c_2=(4-6)\\,x^2$."
         },
         {
           "type": "mcq",
-          "q": "What cohomological degree does $p_i(E)$ live in?",
+          "q": "What are the Pontryagin classes $p_i(TS^4)$ with $i>0$?",
           "choices": [
-            "$H^i(X;\\mathbb{Z})$",
-            "$H^{2i}(X;\\mathbb{Z})$",
-            "$H^{4i}(X;\\mathbb{Z})$",
-            "$H^{4i}(X;\\mathbb{Z}/2)$"
+            "They are all $0$",
+            "$p_1$ is $2$ times a generator",
+            "They are not defined",
+            "$p_1$ is $3$ times a generator"
+          ],
+          "answer": 0,
+          "explain": "$TS^4$ becomes trivial if we add a trivial line bundle, the normal bundle in $\\mathbb R^5$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why do $\\mathcal O(2)$ and $\\mathcal O(-2)$ have the same class $p_1$?",
+          "choices": [
+            "$p_1$ is always $0$ for line bundles",
+            "They have the same $c_1$",
+            "They are conjugate, so they are the same real bundle",
+            "They are both trivial"
           ],
           "answer": 2,
-          "hint": "Complexification doubles degrees, and we keep only even Chern classes.",
-          "explain": "Since $c_{2i}(E\\otimes\\mathbb{C}) \\in H^{4i}(X;\\mathbb{Z})$, Pontryagin classes are concentrated in degrees divisible by $4$."
+          "explain": "$p_1=c_1^2$ for a complex line bundle, and $(2x)^2=(-2x)^2$.",
+          "hint": "What happens to $c_1$ if we take the conjugate bundle?"
+        },
+        {
+          "type": "numeric",
+          "q": "$p_1(T\\mathbb P^3)=m\\,x^2$. What is $m$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$p(T\\mathbb P^3)=(1+x^2)^4=1+4x^2$, since $x^4=0$.",
+          "hint": "Use $c(T\\mathbb P^n)=(1+x)^{n+1}$ and square the roots."
         },
         {
           "type": "mcq",
-          "q": "Why are the odd Chern classes $c_{2i+1}(E\\otimes\\mathbb{C})$ ignored in defining Pontryagin classes?",
+          "q": "$E$ is a real bundle. What do we know about $c_3(E\\otimes\\mathbb C)$?",
           "choices": [
-            "They vanish identically",
-            "They are 2-torsion (annihilated by $2$), and the integral lift is captured by the even classes",
-            "They equal $w_{2i+1}$",
-            "They equal the Euler class"
+            "It is $0$ for every $E$",
+            "It is equal to $p_3(E)$",
+            "Two times this class is $0$",
+            "It is the Euler class of $E$"
           ],
-          "answer": 1,
-          "hint": "$E\\otimes\\mathbb{C}$ is isomorphic to its conjugate as a complex bundle.",
-          "explain": "The complexification of a real bundle is isomorphic to its complex conjugate, so $c_k(E\\otimes\\mathbb{C}) = (-1)^k c_k(E\\otimes\\mathbb{C})$, forcing $2 c_{2i+1}(E\\otimes\\mathbb{C}) = 0$. The honest integral information lives in even degrees."
+          "answer": 2,
+          "explain": "$E\\otimes\\mathbb C$ is isomorphic to its conjugate, so $c_3=(-1)^3c_3$.",
+          "hint": "Compare the bundle with its conjugate."
         }
       ]
     },
@@ -182,37 +304,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a closed oriented smooth manifold $M^n$, what does $\\langle e(TM), [M] \\rangle$ compute?",
+          "q": "A vector field on the torus has finitely many zeros. What is the sum of their indices?",
           "choices": [
-            "The signature $\\sigma(M)$",
-            "The Euler characteristic $\\chi(M)$",
-            "The first Pontryagin number $p_1(M)$",
-            "The first Stiefel–Whitney number $w_1(M)$"
+            "$0$",
+            "$1$",
+            "It depends on the field",
+            "$2$"
           ],
-          "answer": 1,
-          "hint": "Poincaré–Hopf: count signed zeros of any vector field.",
-          "explain": "By Poincaré–Hopf, for any vector field $X$ on $M$ with isolated zeros, $\\sum_p \\operatorname{ind}_p(X) = \\chi(M)$, and the same number is computed by pairing the Euler class with the fundamental class."
-        },
-        {
-          "type": "numeric",
-          "q": "Compute $\\chi(T^2)$ for the $2$-torus.",
           "answer": 0,
-          "tol": 0,
-          "hint": "$T^2 = S^1 \\times S^1$ is parallelisable, so $TT^2$ admits a nowhere-vanishing section.",
-          "explain": "The torus has a nowhere-vanishing vector field (e.g. $\\partial/\\partial\\theta_1$), so by Poincaré–Hopf $\\chi(T^2) = 0$. Equivalently, the Betti numbers $1,2,1$ give $\\chi = 1-2+1 = 0$."
+          "explain": "The sum is the Euler characteristic, and $\\chi=0$ for the torus."
         },
         {
           "type": "mcq",
-          "q": "On which space does an oriented rank-$n$ bundle fail to have a nowhere-vanishing section iff $e(E) \\ne 0$?",
+          "q": "An oriented bundle has a section without zeros. What follows?",
           "choices": [
-            "Only on contractible spaces",
-            "On any reasonable base — the Euler class is the universal primary obstruction in $H^n$",
-            "Only on closed manifolds of dimension $n$",
-            "Only on simply connected spaces"
+            "$E$ has rank $1$",
+            "$e(E)=1$",
+            "$E$ is trivial",
+            "$e(E)=0$"
+          ],
+          "answer": 3,
+          "explain": "The section spans a trivial line bundle inside $E$. The rest of $E$ can still be twisted."
+        },
+        {
+          "type": "numeric",
+          "q": "A vector field on the sphere has three zeros. Two of them have the index $1$. What is the index of the third one?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "The sum must be $2$. A zero of index $0$ can be removed by a small change of the field."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$M$ is a closed oriented manifold of dimension $5$. What is $\\int_Me(TM)$?",
+          "choices": [
+            "$5$",
+            "$0$",
+            "$2$",
+            "$1$"
           ],
           "answer": 1,
-          "hint": "Obstruction theory expresses non-vanishing of a rank-$n$ section as an obstruction in $H^n$.",
-          "explain": "For an oriented rank-$n$ bundle on a CW base, the primary obstruction to a nowhere-vanishing section is exactly the Euler class $e(E) \\in H^n(X;\\mathbb{Z})$. Higher obstructions can appear but the first one is always $e(E)$."
+          "explain": "For odd rank $2e=0$, and there are no elements of finite order in $H^5(M;\\mathbb Z)=\\mathbb Z$ except $0$.",
+          "hint": "What does $v\\mapsto-v$ do with the orientation?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\int_{\\mathbb P^2}e(T\\mathbb P^2)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$e=c_2=3x^2$. This is $\\chi(\\mathbb P^2)=1+1+1$.",
+          "hint": "For a complex bundle $e$ is the top Chern class."
+        },
+        {
+          "type": "mcq",
+          "q": "A field on the plane turns $-1$ times on every large circle. What is its index at $\\infty$ on the sphere?",
+          "choices": [
+            "$1$",
+            "$3$",
+            "$-1$",
+            "$2$"
+          ],
+          "answer": 1,
+          "explain": "$2-N=2-(-1)=3$. The indices in the plane have the sum $-1$, and $-1+3=2$.",
+          "hint": "The sum of all indices must be $2$."
         }
       ]
     },
@@ -221,42 +376,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Given a connection $\\nabla$ with curvature $F_\\nabla$ on a complex bundle, which polynomial gives the total Chern class?",
+          "q": "What does the class of $P(F)$ depend on, for an invariant polynomial $P$?",
           "choices": [
-            "$\\operatorname{tr}(F_\\nabla)$",
-            "$\\det(F_\\nabla)$",
-            "$\\det\\!\\left(I + \\frac{i}{2\\pi}F_\\nabla\\right)$",
-            "$\\operatorname{tr}(F_\\nabla^2)$"
+            "On the trivialisations",
+            "On the connection, but not on the bundle",
+            "On the metric",
+            "On the bundle, but not on the connection"
           ],
-          "answer": 2,
-          "hint": "The factor $\\frac{i}{2\\pi}$ is exactly the normalisation that produces integral classes.",
-          "explain": "Chern–Weil: $c(E) = \\det\\!\\big(I + \\frac{i}{2\\pi}F_\\nabla\\big)$ as a closed $\\mathrm{Ad}$-invariant form on $M$, whose de Rham class is independent of $\\nabla$. Expanding in degrees gives $c_k$."
+          "answer": 3,
+          "explain": "Two connections give forms that differ by an exact form."
         },
         {
           "type": "mcq",
-          "q": "On a closed oriented surface $\\Sigma$ with Riemannian metric, the Gauss–Bonnet theorem $\\int_\\Sigma K\\,dA = 2\\pi\\,\\chi(\\Sigma)$ is which Chern–Weil identity?",
+          "q": "A closed oriented surface has a metric with $K\\lt0$ everywhere. What do we know about $\\chi$?",
           "choices": [
-            "$c_2(T\\Sigma\\otimes\\mathbb{C})$ in degree $4$",
-            "$e(T\\Sigma)$ paired against $[\\Sigma]$, i.e. the rank-$1$ Chern–Weil formula",
-            "$p_1(T\\Sigma)$ paired against $[\\Sigma]$",
-            "$w_2(T\\Sigma)$ paired against $[\\Sigma]$"
+            "$\\chi\\lt0$",
+            "$\\chi>0$",
+            "$\\chi=0$",
+            "Nothing"
           ],
-          "answer": 1,
-          "hint": "$\\Sigma$ is $2$-dimensional, so we need a degree-$2$ class — and we are computing $\\chi$.",
-          "explain": "$T\\Sigma$ is an oriented rank-$2$ real bundle, equivalently a complex line bundle; the curvature $2$-form is $-K\\,dA$ (up to sign), and $\\frac{1}{2\\pi}\\int_\\Sigma K\\,dA = \\chi(\\Sigma)$ is the Chern–Weil expression of the Euler/first-Chern number."
+          "answer": 0,
+          "explain": "$2\\pi\\chi=\\int K\\,dA\\lt0$."
+        },
+        {
+          "type": "numeric",
+          "q": "A round sphere has the radius $3$. What is $\\frac1{2\\pi}\\int K\\,dA$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$K=\\frac19$ and the area is $36\\pi$, so the integral is $4\\pi$. The radius does not matter."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why must the polynomial $P$ be invariant?",
+          "choices": [
+            "Otherwise $P(F)$ has the wrong degree",
+            "Otherwise $P(F)=0$",
+            "Otherwise $P(F)$ depends on the trivialisation and is not a form on all of $M$",
+            "Otherwise $F$ is not closed"
+          ],
+          "answer": 2,
+          "explain": "On the overlap of two pieces the curvature matrices are $F$ and $gFg^{-1}$.",
+          "hint": "How does $F$ change if we change the trivialisation?"
         },
         {
           "type": "mcq",
-          "q": "Why is the de Rham class of $P(F_\\nabla)$ independent of the connection $\\nabla$?",
+          "q": "A complex line bundle $L$ has a connection with curvature $0$. What can we say about $c_1(L)\\in H^2(M;\\mathbb Z)$?",
           "choices": [
-            "Because $F_\\nabla = 0$ for any connection",
-            "Because $F_{\\nabla} = F_{\\nabla'}$ for any two connections",
-            "Because $P(F_{\\nabla'}) - P(F_\\nabla) = d\\,(\\text{transgression form})$ is exact",
-            "Because $P$ vanishes on commutators"
+            "It must be $0$",
+            "It is a generator",
+            "It has finite order",
+            "Nothing"
           ],
           "answer": 2,
-          "hint": "Two connections differ by an $\\mathrm{End}(E)$-valued $1$-form; build a path between them.",
-          "explain": "If $\\nabla_t = \\nabla + t(\\nabla' - \\nabla)$ is a path of connections, integrating $\\frac{d}{dt}P(F_{\\nabla_t})$ over $t \\in [0,1]$ produces an explicit primitive, the Chern–Simons / transgression form, so $[P(F_\\nabla)]$ is independent of $\\nabla$ in de Rham cohomology."
+          "explain": "In real cohomology it is $0$. So it can only be an element of finite order. There are examples where it is not $0$.",
+          "hint": "What does real cohomology not see?"
+        },
+        {
+          "type": "mcq",
+          "q": "$\\nabla$ and $\\nabla+\\alpha$ are two connections on a line bundle. How do their curvatures differ?",
+          "choices": [
+            "By $d\\alpha$",
+            "By $\\alpha\\wedge\\alpha\\ne0$",
+            "By $\\alpha$",
+            "They are equal"
+          ],
+          "answer": 0,
+          "explain": "$F=dA$ for a line bundle, so $A+\\alpha$ has the curvature $F+d\\alpha$.",
+          "hint": "For a line bundle $A\\wedge A=0$."
         }
       ]
     },
@@ -265,37 +453,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does the bijection $[X, BU(n)] \\xrightarrow{\\sim} \\{\\text{rank-}n \\text{ complex bundles on }X\\}/\\!\\sim$ send a homotopy class of maps $f$ to?",
+          "q": "Which data are the same as a complex bundle of rank $n$ over a compact space $X$, up to isomorphism?",
           "choices": [
-            "The trivial bundle of rank $n$",
-            "The pullback $f^*\\gamma_n$ of the tautological bundle",
-            "The tangent bundle of $X$",
-            "The dual bundle $f^*\\gamma_n^\\vee$"
+            "A map $BU(n)\\to X$",
+            "A map $X\\to\\mathbb C^n$",
+            "An element of $H^n(X)$",
+            "A homotopy class of maps $X\\to BU(n)$"
           ],
-          "answer": 1,
-          "hint": "$BU(n) = \\mathrm{Gr}_n(\\mathbb{C}^\\infty)$ carries a tautological rank-$n$ bundle.",
-          "explain": "The infinite Grassmannian $BU(n)$ has the tautological bundle $\\gamma_n\\to BU(n)$ whose fibre at a subspace $V$ is $V$ itself. Every rank-$n$ complex bundle on a paracompact $X$ is $f^*\\gamma_n$ for a unique homotopy class $f\\colon X\\to BU(n)$."
+          "answer": 3,
+          "explain": "The bundle is the pullback of the tautological bundle."
         },
         {
           "type": "mcq",
-          "q": "What is $H^*(BU(n);\\mathbb{Z})$ as a graded ring?",
+          "q": "What are the points of $BU(n)$?",
           "choices": [
-            "$\\mathbb{Z}$ in every even degree",
-            "$\\mathbb{Z}/2[w_1,\\ldots,w_n]$",
-            "$\\mathbb{Z}[c_1,\\ldots,c_n]$ with $|c_i| = 2i$",
-            "$\\Lambda_\\mathbb{Z}(c_1,\\ldots,c_n)$ exterior"
+            "The unitary matrices",
+            "The subspaces of dimension $n$ in $\\mathbb C^\\infty$",
+            "The bases of $\\mathbb C^n$",
+            "The complex bundles of rank $n$"
           ],
-          "answer": 2,
-          "hint": "Universal Chern classes generate freely in even degree.",
-          "explain": "$H^*(BU(n);\\mathbb{Z}) = \\mathbb{Z}[c_1,\\ldots,c_n]$, polynomial in the universal Chern classes $c_i$ of degree $2i$. A characteristic class is exactly a polynomial in the $c_i$. The mod-$2$ analogue $\\mathbb{Z}/2[w_1,\\ldots,w_n]$ is the cohomology of $BO(n)$."
+          "answer": 1,
+          "explain": "$BU(n)$ is the infinite Grassmannian. The fibre of $\\gamma_n$ over $V$ is $V$."
         },
         {
+          "type": "mcq",
+          "q": "What is $H^*(BU(2);\\mathbb Z)$?",
+          "choices": [
+            "$\\mathbb Z[c_2]$",
+            "$\\mathbb Z[c_1,c_2]$",
+            "$\\mathbb Z[w_1,w_2]$",
+            "$\\mathbb Z[c_1]/(c_1^3)$"
+          ],
+          "answer": 1,
+          "explain": "There are no relations between the Chern classes."
+        }
+      ],
+      "hard": [
+        {
           "type": "numeric",
-          "q": "On $\\mathbb{CP}^1\\cong S^2$, the line bundle $\\mathcal{O}(d)$ is classified by a map $\\mathbb{CP}^1 \\to BU(1) = \\mathbb{CP}^\\infty$ of degree $d$. Compute $\\langle c_1(\\mathcal{O}(d)),[\\mathbb{CP}^1]\\rangle$ when $d = 5$.",
-          "answer": 5,
-          "tol": 0,
-          "hint": "$c_1(\\mathcal{O}(d))$ is $d$ times the generator of $H^2(\\mathbb{CP}^1;\\mathbb{Z})$.",
-          "explain": "The classifying map for $\\mathcal{O}(d)$ has degree $d$ on $H^2$, and the universal $c_1$ pulls back to $d$ times the generator. Pairing with $[\\mathbb{CP}^1]$ gives $d = 5$. Equivalently, $\\mathcal{O}(d) = \\mathcal{O}(1)^{\\otimes d}$ and $c_1$ is additive on tensor products of line bundles."
+          "q": "How many independent characteristic classes of degree $6$ with coefficients in $\\mathbb Z$ do complex bundles of rank $2$ have? (The rank of $H^6(BU(2);\\mathbb Z)$.)",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The products of degree $6$ are $c_1^3$ and $c_1c_2$. For rank $2$ there is no $c_3$.",
+          "hint": "$c_1$ has degree $2$, $c_2$ has degree $4$."
+        },
+        {
+          "type": "mcq",
+          "q": "Lines in $\\mathbb R^3$, one for each point of a circle, make two half turns in a plane. What is true?",
+          "choices": [
+            "The family is the Möbius strip",
+            "It cannot be deformed at all",
+            "It has no section",
+            "It can be deformed into a constant family"
+          ],
+          "answer": 3,
+          "explain": "The bundle is trivial, and so is the closed curve in $\\mathbb{RP}^2$: two times the generator of $\\pi_1(\\mathbb{RP}^2)=\\mathbb Z/2$ is $0$.",
+          "hint": "Compare with the closed curves in $\\mathbb{RP}^\\infty$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does each class in $H^*(BU(n);\\mathbb Z)$ give a characteristic class?",
+          "choices": [
+            "We can take its pullback along the map $X\\to BU(n)$ of the bundle",
+            "Because $BU(n)$ is compact",
+            "Because each bundle is a sum of line bundles",
+            "We can integrate it over $X$"
+          ],
+          "answer": 0,
+          "explain": "Homotopic maps give the same pullback, so the class depends only on the bundle.",
+          "hint": "A bundle gives a map. What can we do with cohomology along a map?"
         }
       ]
     },
@@ -303,38 +529,71 @@
       "title": "Hirzebruch signature theorem",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A smooth closed oriented $4$-manifold has the signature $-2$. What is $\\int_Mp_1(TM)$?",
+          "answer": -6,
+          "tol": 0.000001,
+          "explain": "$\\int p_1=3\\sigma$."
+        },
+        {
           "type": "mcq",
-          "q": "What is the signature $\\sigma(M)$ of a closed oriented $4k$-manifold?",
+          "q": "What is the signature of the form $x^2+y^2-z^2$?",
           "choices": [
-            "The Euler characteristic $\\chi(M)$",
-            "$b_{2k}^+ - b_{2k}^-$, the index of the cup-product pairing on $H^{2k}(M;\\mathbb{R})$",
-            "The first Pontryagin number",
-            "The total Betti number $\\sum b_i$"
+            "$3$",
+            "$2$",
+            "$1$",
+            "$-1$"
           ],
-          "answer": 1,
-          "hint": "Diagonalise the cup-product pairing on the middle cohomology.",
-          "explain": "On a closed oriented $4k$-manifold, the cup-product pairing $Q(\\alpha,\\beta) = \\langle\\alpha\\smile\\beta,[M]\\rangle$ is a symmetric non-degenerate form on $H^{2k}(M;\\mathbb{R})$. Its signature $\\sigma(M) = b_{2k}^+ - b_{2k}^-$ is the Hirzebruch signature."
+          "answer": 2,
+          "explain": "Two positive and one negative value: $2-1=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the signature of $S^2\\times S^2$?",
+          "choices": [
+            "$2$",
+            "$4$",
+            "$0$",
+            "$1$"
+          ],
+          "answer": 2,
+          "explain": "The form is $2xy$. It has one positive direction, $(1,1)$, and one negative direction, $(1,-1)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Can $\\int_Mp_1(TM)=4$ happen for a smooth closed oriented $4$-manifold?",
+          "choices": [
+            "No, because the number must be divisible by $3$",
+            "Yes, for a product of surfaces",
+            "Yes, for $\\mathbb P^2$",
+            "No, because the number is always $0$"
+          ],
+          "answer": 0,
+          "explain": "It is $3\\sigma$, and the signature is a whole number.",
+          "hint": "What does the signature theorem say?"
         },
         {
           "type": "numeric",
-          "q": "For $\\mathbb{CP}^2$ the first Pontryagin number is $p_1[\\mathbb{CP}^2] = 3$. Compute $L_1[\\mathbb{CP}^2]$, hence $\\sigma(\\mathbb{CP}^2)$ via Hirzebruch.",
+          "q": "A closed oriented smooth $8$-manifold has $\\int p_1^2=4$ and $\\int p_2=7$. What is its signature?",
           "answer": 1,
-          "tol": 0,
-          "hint": "$L_1 = p_1/3$.",
-          "explain": "The first $L$-polynomial is $L_1 = p_1/3$, so $L_1[\\mathbb{CP}^2] = 3/3 = 1$. Hirzebruch's theorem gives $\\sigma(\\mathbb{CP}^2) = 1$, agreeing with the intersection form $(1)$ on $H^2(\\mathbb{CP}^2;\\mathbb{R})\\cong\\mathbb{R}$."
+          "tol": 0.000001,
+          "explain": "$\\frac{7\\cdot7-4}{45}=1$. These are the numbers of the quaternionic projective plane.",
+          "hint": "Use $\\frac{7p_2-p_1^2}{45}$."
         },
         {
           "type": "mcq",
-          "q": "Hirzebruch's theorem $\\sigma(M^{4k}) = \\langle L_k(p_1,\\ldots,p_k), [M]\\rangle$ has a striking integrality consequence. Which one?",
+          "q": "Why is it enough to check the theorem in dimension $4$ for $\\mathbb P^2$?",
           "choices": [
-            "Every $4k$-manifold has $\\sigma(M) = 0$",
-            "$L_k$ is a polynomial with integer coefficients",
-            "Pontryagin numbers like $p_1[M]$ on a $4$-manifold are divisible by $3$, since $\\sigma(M) = p_1[M]/3$ is an integer",
-            "Every closed $4k$-manifold has Euler characteristic divisible by $L_k$"
+            "Every $4$-manifold is homeomorphic to $\\mathbb P^2$",
+            "Because $\\mathbb P^2$ has the largest signature",
+            "Every form is $x^2$",
+            "Both sides depend only on the cobordism class, and every class comes from copies of $\\mathbb P^2$ with one of the two orientations"
           ],
-          "answer": 2,
-          "hint": "$L_1$ has a $3$ in the denominator but $\\sigma$ is always an integer.",
-          "explain": "The $L$-polynomial has rational coefficients ($L_1 = p_1/3$, $L_2 = (7p_2 - p_1^2)/45$, …), but $\\langle L_k,[M]\\rangle = \\sigma(M)\\in\\mathbb{Z}$ always. So $p_1[M]$ is divisible by $3$ on any closed oriented $4$-manifold — a non-trivial divisibility constraint forced by Hirzebruch."
+          "answer": 3,
+          "explain": "Both sides are additive, and both vanish on boundaries.",
+          "hint": "What happens to both sides if $M$ is a boundary?"
         }
       ]
     },
@@ -343,37 +602,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is $H^*_G(\\mathrm{pt};\\mathbb{Z})$ for $G$ a compact Lie group?",
+          "q": "$G$ acts freely on $X$, and $X\\to X/G$ is locally a product. What is $H^*_G(X)$?",
           "choices": [
-            "$\\mathbb{Z}$ in degree $0$ only",
-            "$H^*(BG;\\mathbb{Z})$",
-            "$H^*(G;\\mathbb{Z})$, the cohomology of the group itself",
-            "Always polynomial of rank $\\dim G$"
+            "$H^*(X)$",
+            "$H^*(X/G)$",
+            "$H^*(BG)$",
+            "$0$"
           ],
           "answer": 1,
-          "hint": "The Borel construction $X_G$ for $X = \\mathrm{pt}$ is just $BG$.",
-          "explain": "$H^*_G(X) := H^*((X\\times EG)/G;\\mathbb{Z})$, and for $X = \\mathrm{pt}$ this is $H^*(EG/G;\\mathbb{Z}) = H^*(BG;\\mathbb{Z})$. For $G = T = (S^1)^n$ this is the polynomial ring $\\mathbb{Z}[t_1,\\ldots,t_n]$ with $|t_i|=2$."
-        },
-        {
-          "type": "mcq",
-          "q": "In Atiyah–Bott $T$-localisation $\\int_X \\alpha = \\sum_{p\\in X^T} \\iota_p^*\\alpha / e^T(\\nu_p)$, what is $e^T(\\nu_p)$?",
-          "choices": [
-            "The ordinary Euler characteristic of $\\nu_p$",
-            "The equivariant Euler class of the normal bundle to the fixed-point component at $p$",
-            "The signature of $\\nu_p$",
-            "The first Chern class of $\\nu_p$"
-          ],
-          "answer": 1,
-          "hint": "Localisation pushes forward to the fixed locus; the denominator accounts for the normal directions.",
-          "explain": "$\\nu_p = T_pX$ is the (equivariant) normal bundle at the fixed point $p$, and $e^T(\\nu_p)\\in H^*(BT)$ is its equivariant Euler class — a non-zero polynomial in the $t_i$ (the weights of the $T$-action). Inverting it lives in the localised ring $\\mathrm{Frac}\\,H^*(BT)$."
+          "explain": "Then $(X\\times EG)/G\\to X/G$ has the contractible fibre $EG$."
         },
         {
           "type": "numeric",
-          "q": "On $\\mathbb{CP}^1$ with the standard $S^1$ action, the two fixed points $p_0, p_1$ have $T$-weights $t_0, t_1$ on $T_{p_0}\\mathbb{CP}^1$ and $T_{p_1}\\mathbb{CP}^1$ given by $t_1 - t_0$ and $t_0 - t_1$ respectively. Compute the Atiyah–Bott sum $\\frac{t_0}{t_1 - t_0} + \\frac{t_1}{t_0 - t_1}$ as a rational function of $t_0,t_1$, and enter the resulting integer.",
-          "answer": -1,
-          "tol": 0,
-          "hint": "Put both fractions over the common denominator $t_1 - t_0$.",
-          "explain": "$\\frac{t_0}{t_1 - t_0} + \\frac{t_1}{t_0 - t_1} = \\frac{t_0}{t_1-t_0} - \\frac{t_1}{t_1-t_0} = \\frac{t_0 - t_1}{t_1 - t_0} = -1$. The geometric integral $\\int_{\\mathbb{CP}^1} c_1(\\mathcal{O}(1)) = 1$ uses the orientation convention where the equivariant Euler class is $e^T(\\nu_{p_i}) = t_i - t_{1-i}$ (rather than $t_{1-i} - t_i$); flipping the sign convention flips the sum from $-1$ to $+1$. The miraculous fact that the answer is a constant — independent of $t_0, t_1$ — is the entire point of Atiyah–Bott."
+          "q": "A circle acts on a closed oriented manifold with exactly $4$ fixed points. What is its Euler characteristic?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "In the localisation formula for $e^T(TM)$ each fixed point adds $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which fixed point data does the localisation formula need?",
+          "choices": [
+            "Only the number of the fixed points",
+            "The restriction of $\\alpha$ and the Euler class of the tangent space at each fixed point",
+            "The volume of $M$",
+            "The curvature at each fixed point"
+          ],
+          "answer": 1,
+          "explain": "Each point adds $\\alpha|_p/e^T(T_pM)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A circle acts on $\\mathbb P^1$. The class $x=c_1^T(\\mathcal O(1))$ has the values $t_0=5$ and $t_1=2$ at the fixed points. What is $\\frac{t_0^2}{t_0-t_1}+\\frac{t_1^2}{t_1-t_0}$?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "$\\frac{25-4}{3}=7=t_0+t_1$.",
+          "hint": "$t_0^2-t_1^2=(t_0-t_1)(t_0+t_1)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Can a circle act on a closed oriented surface of genus $2$ with finitely many fixed points?",
+          "choices": [
+            "Yes, with $2$ fixed points",
+            "Yes, with $4$ fixed points",
+            "Yes, without fixed points",
+            "No, because $\\chi=-2$ is negative"
+          ],
+          "answer": 3,
+          "explain": "The number of fixed points would be $\\chi=-2$.",
+          "hint": "What does the number of fixed points tell us?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\sum_i\\frac{t_i}{\\prod_{j\\ne i}(t_i-t_j)}=0$ for three different numbers?",
+          "choices": [
+            "It is the integral of $x$ over $\\mathbb P^2$, and $x$ has too low a degree",
+            "Because each term is $0$",
+            "This is not true in general",
+            "Because the sum of the weights is $0$"
+          ],
+          "answer": 0,
+          "explain": "The integral lowers the degree by $4$. The class $x$ has degree $2$, so the result has a negative degree and must be $0$.",
+          "hint": "Which integral over $\\mathbb P^2$ gives this sum?"
         }
       ]
     }

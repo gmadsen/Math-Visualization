@@ -99,6 +99,23 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Characteristic classes, on the teaching patterns.
+    page: 'characteristic-classes.html',
+    interact: [
+      { widget: 'w-cc-strip', click: '#w-cc-strip-board [data-key="f1"]' },
+      { widget: 'w-cc-pascal', range: '#cp-k' },
+      { widget: 'w-cc-wind', click: '#cw-k [data-v="T"]' },
+      { widget: 'w-cc-split', drag: '#w-cc-split-board [data-key="z"]' },
+      { widget: 'w-cc-circle', drag: '#w-cc-circle-board [data-key="z"]' },
+      { widget: 'w-cc-field', click: '#cf-b [data-v="1"]' },
+      { widget: 'w-cc-surface', range: '#cs-s' },
+      { widget: 'w-cc-lines', range: '#cl-k' },
+      { widget: 'w-cc-form', range: '#cq-b' },
+      { widget: 'w-cc-fixed', click: '#cx-m [data-v="3"]' },
+    ],
+    quiz: 'cc-vector-bundles',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just

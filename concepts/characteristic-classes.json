@@ -10,7 +10,7 @@
       "prereqs": [
         "tangent-bundle"
       ],
-      "blurb": "A rank-$n$ vector bundle $E \\to X$ is locally trivial of fibre $\\mathbb{R}^n$ (or $\\mathbb{C}^n$); transition functions $g_{\\alpha\\beta}\\colon U_\\alpha \\cap U_\\beta \\to GL_n$ on a cover $\\{U_\\alpha\\}$ recover the bundle up to isomorphism. The tangent bundle $TM$, normal bundles, and line bundles like the Möbius bundle are the running examples.",
+      "blurb": "A vector bundle has a vector space over each point of $X$, and locally it is a product $U\\times\\mathbb R^n$. Transition functions $g_{ij}$ say how the pieces are glued. Over the circle there are exactly two real line bundles.",
       "tags": ["foundation", "fibration"]
     },
     {
@@ -21,7 +21,7 @@
         "cc-vector-bundles",
         "singular-homology"
       ],
-      "blurb": "A real rank-$n$ bundle $E \\to X$ has Stiefel–Whitney classes $w_i(E) \\in H^i(X; \\mathbb{Z}/2)$, $i=0,\\ldots,n$, satisfying naturality $w_i(f^*E) = f^*w_i(E)$, the Whitney sum formula $w(E\\oplus F) = w(E)\\smile w(F)$, and the normalisation $w_1(\\gamma_1) \\ne 0$ for the tautological line bundle on $\\mathbb{RP}^\\infty$. Vanishing of $w_1$ is orientability; vanishing of $w_2$ is the obstruction to a spin structure.",
+      "blurb": "The classes $w_i(E)\\in H^i(X;\\mathbb Z/2)$ of a real bundle are determined by four rules, among them $w(E\\oplus F)=w(E)w(F)$. $w_1=0$ means that $E$ is orientable. For real projective space $w(T\\mathbb{RP}^n)=(1+a)^{n+1}$.",
       "tags": ["cohomology", "classification"]
     },
     {
@@ -32,7 +32,7 @@
         "cc-vector-bundles",
         "singular-homology"
       ],
-      "blurb": "A complex rank-$n$ bundle $E \\to X$ has Chern classes $c_i(E) \\in H^{2i}(X; \\mathbb{Z})$, characterised by naturality, the Whitney sum $c(E\\oplus F) = c(E)\\smile c(F)$, and $c_1(\\mathcal{O}(1)) = $ generator of $H^2(\\mathbb{CP}^\\infty;\\mathbb{Z})$. The splitting principle reduces every computation to formal sums of line bundles, and the top Chern class $c_n(E)$ equals the Euler class of the underlying oriented real bundle.",
+      "blurb": "The classes $c_i(E)\\in H^{2i}(X;\\mathbb Z)$ of a complex bundle. For a line bundle on the sphere $c_1$ counts the turns of the gluing function. By the splitting principle we may calculate as if $E$ were a sum of line bundles.",
       "tags": ["cohomology", "classification"]
     },
     {
@@ -42,7 +42,7 @@
       "prereqs": [
         "cc-chern-classes"
       ],
-      "blurb": "For a real bundle $E \\to X$, complexify to $E\\otimes\\mathbb{C}$ and define $p_i(E) = (-1)^i c_{2i}(E\\otimes\\mathbb{C}) \\in H^{4i}(X;\\mathbb{Z})$. Odd Chern classes of a complexification are 2-torsion, so the surviving information sits in degrees divisible by $4$ — these classes are the building blocks of the signature theorem and the Hirzebruch $L$-genus.",
+      "blurb": "$p_i(E)=(-1)^ic_{2i}(E\\otimes\\mathbb C)$ in $H^{4i}(X;\\mathbb Z)$ for a real bundle $E$. If $E$ comes from a complex bundle with the Chern roots $x_i$, then $p(E)=\\prod(1+x_i^2)$.",
       "tags": ["cohomology"]
     },
     {
@@ -53,7 +53,7 @@
         "cc-vector-bundles",
         "singular-homology"
       ],
-      "blurb": "An oriented real rank-$n$ bundle $E \\to X$ has an Euler class $e(E) \\in H^n(X;\\mathbb{Z})$, the obstruction to a nowhere-vanishing section. For $E = TM$ on a closed oriented manifold, $\\langle e(TM), [M] \\rangle = \\chi(M)$ — the Poincaré–Hopf theorem expresses the Euler characteristic as the signed sum of zeros of any vector field.",
+      "blurb": "The class $e(E)\\in H^n(X;\\mathbb Z)$ of an oriented bundle of rank $n$ is $0$ if there is a section without zeros. For the tangent bundle it gives the Euler characteristic, which is the sum of the indices of a vector field.",
       "tags": ["cohomology", "duality"]
     },
     {
@@ -64,7 +64,7 @@
         "cc-chern-classes",
         "stokes-derham"
       ],
-      "blurb": "Pick a connection $\\nabla$ on a complex bundle $E \\to M$, take its curvature $F_\\nabla \\in \\Omega^2(M;\\mathrm{End}\\,E)$, and feed it into an $\\mathrm{Ad}$-invariant polynomial $P$. The form $P(F_\\nabla)$ is closed and its de Rham class is independent of $\\nabla$; the polynomials $\\det(I + \\tfrac{i}{2\\pi}F_\\nabla)$ recover the total Chern class. Gauss–Bonnet $\\int_\\Sigma K\\,dA = 2\\pi\\chi(\\Sigma)$ is the rank-$1$ Chern–Weil identity for $T\\Sigma$.",
+      "blurb": "An invariant polynomial in the curvature of a connection is a closed form, and its class does not depend on the connection. In this way $\\det(1+\\frac{i}{2\\pi}F)$ gives the Chern classes. For surfaces this is the theorem of Gauss and Bonnet.",
       "tags": ["cohomology", "functoriality"]
     },
     {
@@ -75,7 +75,7 @@
         "cc-vector-bundles",
         "cc-chern-classes"
       ],
-      "blurb": "Real (resp. complex) rank-$n$ bundles on a paracompact $X$ are classified by homotopy classes $[X, BO(n)]$ (resp. $[X, BU(n)]$) — every bundle is the pullback $f^*\\gamma_n$ of the tautological bundle along a unique map $f$. The cohomology rings are polynomial: $H^*(BO(n);\\mathbb{Z}/2) = \\mathbb{Z}/2[w_1,\\ldots,w_n]$ and $H^*(BU(n);\\mathbb{Z}) = \\mathbb{Z}[c_1,\\ldots,c_n]$. So characteristic classes are literally the cohomology of the classifying space, and naturality / Whitney sum / normalisation are just $f^*$ pulled back.",
+      "blurb": "Every bundle of rank $n$ is a pullback of the tautological bundle over the infinite Grassmannian. So characteristic classes are the cohomology classes of $BU(n)$ and $BO(n)$, which are polynomials in the $c_i$ and in the $w_i$.",
       "tags": ["classification", "functoriality", "cohomology"]
     },
     {
@@ -86,7 +86,7 @@
         "cc-pontryagin",
         "stokes-derham"
       ],
-      "blurb": "On a closed oriented $4k$-manifold $M$, the symmetric intersection form on $H^{2k}(M;\\mathbb{R})$ has a signature $\\sigma(M)\\in\\mathbb{Z}$. Hirzebruch: $\\sigma(M) = \\langle L_k(p_1,\\ldots,p_k),[M]\\rangle$, where the $L$-genus $L = \\prod x_i \\tanh^{-1}(x_i) / x_i$ is the multiplicative sequence with $L_1 = p_1/3$, $L_2 = (7p_2 - p_1^2)/45$. So a real-cohomology pairing of curvature polynomials computes a purely topological integer — the prototype of an index theorem.",
+      "blurb": "The signature of the cup product form of a closed oriented $4$-manifold is $\\frac13\\int p_1$. In dimension $4k$ it is the integral of a polynomial $L$ in the Pontryagin classes.",
       "tags": ["cohomology", "duality", "classification"]
     },
     {
@@ -97,7 +97,7 @@
         "cc-chern-classes",
         "cc-classifying-spaces"
       ],
-      "blurb": "For a compact Lie group $G$ acting on $X$, the Borel construction $X_G = (X\\times EG)/G$ has cohomology $H^*_G(X) := H^*(X_G;\\mathbb{Z})$, and a $G$-equivariant bundle $E\\to X$ produces equivariant Chern classes $c_i^G(E)\\in H^{2i}_G(X)$. Atiyah–Bott localisation: if $X$ is a smooth $S^1$-manifold with fixed-point set $F\\subset X$, integration on $X$ reduces to a sum over $F$, $\\int_X \\alpha = \\sum_{F_i}\\int_{F_i}\\iota_i^*\\alpha / e^{S^1}(\\nu_i)$ — characteristic numbers become weighted sums at fixed points.",
+      "blurb": "If a group acts on a space and on a bundle, the bundle has classes in equivariant cohomology. For a circle action with finitely many fixed points, integrals are sums over these points.",
       "tags": ["cohomology", "group-action", "duality"]
     }
   ]
