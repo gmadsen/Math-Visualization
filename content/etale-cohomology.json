@@ -1,77 +1,90 @@
 {
   "topic": "etale-cohomology",
-  "title": "Étale cohomology — covers, ℓ-adic Betti, and the Weil conjectures",
-  "hero": "<section class=\"hero\">\n  <h1>Étale cohomology, ℓ-adic Betti, and the Weil conjectures</h1>\n  <p class=\"sub\">Grothendieck's replacement for singular cohomology in characteristic $p$. Covers of schemes that behave like local homeomorphisms, a cohomology theory that counts the same Betti numbers as topology, and a Frobenius whose trace counts $\\mathbb{F}_q$-points.</p>\n</section>",
+  "title": "Étale cohomology — covers, ℓ-adic numbers and points over finite fields",
+  "hero": "<section class=\"hero\">\n  <h1>Étale cohomology</h1>\n  <p class=\"sub\">A complex curve is a surface with holes, and singular cohomology counts the holes. Over a finite field there are no paths and no holes to look at. Étale cohomology still gives a curve the same groups, because it uses covers in place of small open sets. The reward is a formula for the number of solutions of equations over finite fields. This page explains the covers, the groups and the formula.</p>\n</section>",
   "sections": [
+    {
+      "id": "why",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"why\">\n<h2>1. When can we take a root?</h2>\n<p>The map $z\\mapsto z^n$ sends the plane of <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> $z$ to the plane of $t=z^n$. Near which points $t$ can we choose an $n$-th root of $t$ in a continuous way? Take a disk in the plane of $t$ and look at its preimage.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "etale-planes",
+          "params": {
+            "widgetId": "w-et-cover",
+            "title": "Over a small disk",
+            "hint": "drag the centre $t$; choose $n$ and the radius",
+            "figure": "cover",
+            "controls": "<div class=\"row\" id=\"co-n\" role=\"group\" aria-label=\"Choose n\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\" id=\"co-r\" role=\"group\" aria-label=\"Choose the radius of the disk\"><span class=\"small\">radius</span><button type=\"button\" data-v=\"1.1\">$1.1$</button><button type=\"button\" data-v=\"0.6\">$0.6$</button><button type=\"button\" data-v=\"0.3\">$0.3$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Near each $t\\ne0$ the map looks like $n$ copies of a small disk. Near $t=0$ it does not, however small the disk is. We say that the map is a local homeomorphism outside $0$, and that it is <strong>ramified</strong> at $0$.</p>\n<p>Now replace $\\mathbb C$ by any field $K$, for example a finite one. The line over $K$ has the <a href=\"./schemes.html#intro\">Zariski topology</a>: a nonempty open set is the line without finitely many points. This is never small. On no such set is there a function $h$ with $h^2=t$, because $t$ has no square root in the field $K(t)$.</p>\n<p>So there are not enough open sets. The idea of étale cohomology is to give up open sets, and to use the maps themselves. On the punctured line with the coordinate $z$ and the map $t=z^2$ there is a square root of $t$, namely $z$. This is a good map if the characteristic of $K$ is not $2$. We must only say which maps are good enough. They should be the algebraic form of a local homeomorphism.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "etale",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"etale\">\n<h2>1. Étale morphisms</h2>\n\n<p>Over $\\mathbb{C}$ a map of complex manifolds is a <em>local homeomorphism</em> iff its differential is invertible everywhere. Over a scheme the condition splits into three algebraic pieces: <strong>flat</strong> (fibres vary continuously), <strong>unramified</strong> (each fibre is a product of separable field extensions of the base point), and <strong>locally of finite presentation</strong>. The conjunction is <strong>étale</strong>.</p>\n\n<p>Concretely, $f\\colon X\\to Y$ is étale iff every point has an affine patch $\\Spec B \\to \\Spec A$ with $B = A[t_1,\\dots,t_n]/(g_1,\\dots,g_n)$ and Jacobian $\\det(\\partial g_i/\\partial t_j)$ a unit in $B$ — a \"complete intersection with non-vanishing Jacobian.\"</p>\n\n<p>The warning bell in char $p$ is Frobenius $F\\colon t\\mapsto t^p$: its differential $pt^{p-1}$ vanishes, so $F$ is finite, flat, bijective on points, yet ramified everywhere. Étale cohomology refuses to count it as a cover.</p>\n\n<p>On $\\mathbb{G}_m = \\Spec k[t,t^{-1}]$ the Kummer map $t\\mapsto t^n$ is étale exactly when $n$ is invertible in $k$ — equivalently $\\gcd(n,p)=1$ in char $p$, always in char $0$. When étale, the fibre over $t$ is the finite étale scheme of $n$-th roots of $t$ with Galois group $\\mu_n$.</p>\n\n<p>Étale morphisms are the \"right\" notion of cover: Zariski is too coarse, topological covers of $X(\\mathbb{C})$ don't exist in char $p$, and étale splits the difference — algebraic, and recovering ordinary covers of $X(\\mathbb{C})$ over $\\mathbb{C}$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-etale",
-            "title": "Étale cover explorer: $t\\mapsto t^n$ on $\\mathbb{G}_m$",
-            "hint": "slider $n$ and char $p$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>$n$ <input type=\"range\" id=\"et-n\" min=\"1\" max=\"8\" value=\"3\"></label>\n    <span id=\"et-n-val\" class=\"small\">n = 3</span>\n    <label style=\"margin-left:1rem\">char $p$\n      <select id=\"et-p\"><option value=\"0\">0</option><option value=\"2\">2</option><option value=\"3\">3</option><option value=\"5\">5</option><option value=\"7\">7</option></select>\n    </label>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "et-svg",
-                "viewBox": "0 0 560 360",
-                "width": 560,
-                "height": 360
-              },
-              {
-                "kind": "readout",
-                "id": "et-out"
-              }
-            ],
-            "bodyScript": "  const svg=$('#et-svg'), out=$('#et-out'), nSl=$('#et-n'), pSel=$('#et-p'), nVal=$('#et-n-val');\n  const cx=280, cyB=260, cyT=120, rB=90, rT=55, M=12;\n  function render(){\n    const n=+nSl.value, p=+pSel.value; nVal.textContent='n = '+n;\n    const insep=(p>0 && n%p===0), col=insep?'var(--mute)':'var(--green)';\n    svg.innerHTML='';\n    const l1=SVG('text',{x:40,y:cyB+4,'font-size':12,fill:'var(--mute)'}); l1.textContent='base 𝔾ₘ'; svg.appendChild(l1);\n    const l2=SVG('text',{x:40,y:cyT+4,'font-size':12,fill:'var(--mute)'}); l2.textContent='cover 𝔾ₘ'; svg.appendChild(l2);\n    svg.appendChild(SVG('circle',{cx,cy:cyB,r:rB,fill:'none',stroke:'var(--line)'}));\n    svg.appendChild(SVG('circle',{cx,cy:cyT,r:rT,fill:'none',stroke:'var(--line)'}));\n    for(let k=0;k<M;k++){ const th=2*Math.PI*k/M;\n      svg.appendChild(SVG('circle',{cx:cx+rB*Math.cos(th),cy:cyB+rB*Math.sin(th),r:4,fill:'var(--blue)'}));\n      for(let j=0;j<n;j++){ const phi=(th+2*Math.PI*j)/n;\n        svg.appendChild(SVG('circle',{cx:cx+rT*Math.cos(phi),cy:cyT+rT*Math.sin(phi),r:3.2,fill:col,opacity:insep?0.55:0.95}));\n        if(k===0){ const bx=cx+rB*Math.cos(th), by=cyB+rB*Math.sin(th);\n          svg.appendChild(SVG('line',{x1:bx,y1:by,x2:cx+rT*Math.cos(phi),y2:cyT+rT*Math.sin(phi),stroke:col,opacity:0.3,'stroke-dasharray':'3 3'})); }\n      }\n    }\n    ensureArrow(svg,'et-arr','var(--violet)');\n    svg.appendChild(SVG('path',{d:`M ${cx+rT+30} ${cyT+10} L ${cx+rT+30} ${cyB-rB-6}`,stroke:'var(--violet)',fill:'none','stroke-width':1.4,'marker-end':'url(#et-arr)'}));\n    const al=SVG('text',{x:cx+rT+40,y:(cyT+cyB)/2,'font-size':12,fill:'var(--violet)','font-style':'italic'}); al.textContent='z↦z^n'; svg.appendChild(al);\n    out.textContent = p===0 ? `char 0 · n=${n} · fiber degree=${n} · étale (always separable in char 0) ✓`\n      : insep ? `char ${p} · n=${n} · p | n, dt^n/dt ≡ 0 · NOT étale (inseparable) ✗`\n      : `char ${p} · n=${n} · gcd(n,p)=1 · étale of degree ${n}, Galois group μ_${n} ✓`;\n  }\n  nSl.addEventListener('input',render); pSel.addEventListener('change',render); render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-etale"
+          "html": "<section id=\"etale\">\n<h2>2. Étale morphisms</h2>\n<p>For complex manifolds of the same dimension, a holomorphic map is a local homeomorphism exactly if its derivative is invertible at every point. A derivative of a polynomial makes sense over every ring.</p>\n<div class=\"ok\"><strong>Definition.</strong> A morphism $X\\to Y$ of schemes is <strong>étale</strong> if near each point of $X$ it has the form $\\operatorname{Spec}B\\to\\operatorname{Spec}A$ with\n<p style=\"text-align:center\">$\\displaystyle B=A[x_1,\\dots,x_n]/(g_1,\\dots,g_n)$</p>\nand the determinant of the matrix $\\bigl(\\frac{\\partial g_i}{\\partial x_j}\\bigr)$ is a unit of $B$.</div>\n<p>There are as many equations as variables. For one variable the condition says: $B=A[x]/(g)$, and $g'(x)$ is a unit of $B$.</p>\n<p><strong>Examples.</strong></p>\n<ul>\n<li><strong>Roots.</strong> Let $A=K[t,t^{-1}]$ and $B=A[x]/(x^n-t)$. In $B$ the element $x$ is a unit, because $x^n=t$ is one. So $g'(x)=nx^{n-1}$ is a unit exactly if $n\\ne0$ in $K$. Over the whole line, with $A=K[t]$, the map is not étale for $n\\ge2$: at $t=0$ the derivative is $0$.</li>\n<li><strong>Open sets.</strong> The inclusion of an open set is étale. For $D(f)$ we can take $B=A[x]/(fx-1)$ with the derivative $f$, which is a unit of $B$.</li>\n<li><strong>Fields.</strong> If $L$ is a finite separable extension of $K$, then $\\operatorname{Spec}L\\to\\operatorname{Spec}K$ is étale. The scheme $\\operatorname{Spec}K$ has only one point, but it can have many covers.</li>\n</ul>\n<p>What do we see in the fibres? Take the equation $x^n=a$ over the field $\\mathbb F_p$ with $p$ elements, and look for its solutions in an algebraic closure $\\overline{\\mathbb F}_p$. The map $x\\mapsto x^p$ permutes them.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Étale site.</strong> Étale morphisms $U\\to X$ with jointly-surjective families as covers form a Grothendieck <em>site</em>; sheaves on it are the primary objects. The <strong>étale fundamental group</strong> $\\pi_1^{\\text{ét}}(X,\\bar x)$ classifies finite étale covers and unifies $\\Gal(\\bar k/k) = \\pi_1^{\\text{ét}}(\\Spec k)$ with the profinite completion of the topological $\\pi_1$ of $X(\\mathbb{C})$.</div>\n\n\n<p class=\"small\">A quick local test is Jacobian invertibility. For $f(t)=t^n-u$, étale over a point means $f'(t)=nt^{n-1}$ stays invertible on the fiber — exactly where inseparability disappears.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "etale-planes",
           "params": {
-            "widgetId": "w-jac",
-            "title": "Jacobian unit test",
-            "hint": "toggle characteristic and exponent; inspect derivative on roots",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>char p <select id=\"jc-p\"><option>0</option><option>2</option><option>3</option><option>5</option></select></label>\n    <label>n <input id=\"jc-n\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"4\"></label>\n    <span id=\"jc-nv\" class=\"small\">n = 4</span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "jc-out"
-              }
-            ],
-            "bodyScript": "  const pSel=$('#jc-p'), nSl=$('#jc-n'), nv=$('#jc-nv'), out=$('#jc-out');\n  function render(){\n    const p=+pSel.value,n=+nSl.value; nv.textContent='n = '+n;\n    const sep = (p===0) || (n%p!==0);\n    out.textContent = sep\n      ? 'f(t)=t^n-u has derivative n t^{n-1} not identically zero in char '+(p||'0')+'. Fibers are separable, so finite map is étale away from t=0 singularities.'\n      : 'p divides n (p='+p+'). Then derivative n t^{n-1} ≡ 0, so every root is multiple: purely inseparable extension, not étale.';\n  }\n  pSel.addEventListener('change',render); nSl.addEventListener('input',render); render();"
+            "widgetId": "w-et-roots",
+            "title": "One fibre over a finite field",
+            "hint": "choose $p$; move $n$ and $a$",
+            "figure": "roots",
+            "controls": "<div class=\"row\" id=\"ro-p\" role=\"group\" aria-label=\"Choose the characteristic\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\"><label for=\"ro-n\">$n$</label><input id=\"ro-n\" type=\"range\" min=\"2\" max=\"7\" step=\"1\" value=\"4\" aria-label=\"The exponent n\"><span id=\"ro-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ro-a\">$a$</label><input id=\"ro-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number a\"><span id=\"ro-a-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-jac"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>If $p$ divides $n$, the solutions of $x^n=a$ fall together over <em>every</em> point $a$, not only over $0$. In particular $x\\mapsto x^p$ is a bijection from $\\overline{\\mathbb F}_p$ to itself, but it is not étale: its derivative is $px^{p-1}=0$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A morphism is étale exactly if it is locally of finite presentation, flat and unramified. <strong>Unramified</strong> means for such a morphism: each fibre over a point $y$ is a disjoint union of spectra of finite separable extensions of the field $\\kappa(y)$.</div>\n<p>Flatness says that the fibres form one family. For example, for a finite étale map to a connected scheme all fibres have the same number of points, if we count over algebraic closures. The inclusion of one point into the line is unramified but not flat: one fibre has a point, and the others are empty.</p>\n<p>Two rules make étale maps useful. A composition of étale maps is étale. And if $X\\to Y$ is étale, then so is $X\\times_YZ\\to Z$ for every $Z\\to Y$. For smooth varieties over $\\mathbb C$ the new notion agrees with the old one: $X\\to Y$ is étale exactly if $X(\\mathbb C)\\to Y(\\mathbb C)$ is a local homeomorphism.</p>\n<p>The finite étale covers of a connected scheme are governed by a group, as the covers of a space are governed by its <a href=\"./algebraic-topology.html#pi1\" data-auto-inline-link=\"1\" data-concept-id=\"fundamental-group\" data-blurb=\"π₁(X,x₀): loop classes under concatenation. π₁(S¹)=ℤ, basepoint-change, functoriality.\">fundamental group</a>. In the figure this group appears as the permutation $x\\mapsto x^p$. This is the subject of <a href=\"./etale-fundamental-group.html\">the étale fundamental group</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "etale-morphism",
+          "html": "<div class=\"quiz\" data-concept=\"etale-morphism\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -87,16 +100,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "etale-morphism",
-          "html": "<div class=\"quiz\" data-concept=\"etale-morphism\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -105,85 +113,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ladic\">\n<h2>2. ℓ-adic cohomology</h2>\n\n<p>A first naive try — $H^i_{\\text{ét}}(X,\\mathbb{Z})$ defined by mimicking singular cohomology on the étale site — fails: constant $\\mathbb{Z}$-coefficients give vanishing higher cohomology on most $X$. Torsion is where the action is.</p>\n\n<p>Fix a prime $\\ell\\neq p$. The constant sheaf $\\mathbb{Z}/\\ell^n$ has a good étale cohomology $H^i_{\\text{ét}}(X,\\mathbb{Z}/\\ell^n)$; these finite groups are compatible as $n$ grows. Take the inverse limit and tensor with $\\mathbb{Q}_\\ell$:</p>\n\n$$H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell) \\;:=\\; \\Big(\\varprojlim_n H^i_{\\text{ét}}(X,\\mathbb{Z}/\\ell^n)\\Big)\\otimes_{\\mathbb{Z}_\\ell}\\mathbb{Q}_\\ell.$$\n\n<p>For $X$ smooth proper this is a finite-dimensional $\\mathbb{Q}_\\ell$-vector space with the expected formalism: Künneth, <a href=\"./cohomology-and-duality.html#poincare-duality\" data-auto-inline-link=\"1\" data-concept-id=\"cd-poincare-duality\" data-blurb=\"For a closed oriented $n$-manifold $M$, the cap product with the fundamental class $[M]\\in H_n(M)$ is an isomorphism $H^k(M)\\cong H_{n-k}(M)$. Lefschetz duality handles the case with boundary. Worked example: a genus-$g$ surface has $b_0=b_2=1$, $b_1=2g$.\">Poincaré duality</a>, a Lefschetz trace formula, a cycle class map. The restriction $\\ell\\neq p$ is essential — $H^i_{\\text{ét}}(X,\\mathbb{Z}/p^n)$ sees Frobenius-kernel pathology and is handled by crystalline cohomology instead.</p>\n\n<div class=\"ok\"><strong>Comparison theorem.</strong> If $X$ is a smooth projective variety over $\\mathbb{C}$, then $H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell)\\cong H^i_{\\text{sing}}(X(\\mathbb{C}),\\mathbb{Q})\\otimes\\mathbb{Q}_\\ell$ for every $\\ell$. The $\\ell$-adic Betti numbers $b_i = \\dim_{\\mathbb{Q}_\\ell}H^i_{\\text{ét}}$ agree with the classical ones.</div>\n\n<p>For $X$ smooth projective of dimension $d$, some Betti numbers are automatic: $b_0 = b_{2d} = 1$, $b_1 = 2g$ for a curve of genus $g$, $b_{2i}\\ge 1$ from the $i$-fold hyperplane class. The Euler characteristic $\\chi(X) = \\sum(-1)^i b_i$ is $2-2g$ for curves, $c_2$ for surfaces, $n+1$ for $\\mathbb{P}^n$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-ladic",
-            "title": "ℓ-adic Betti table",
-            "hint": "pick a variety; compare to classical",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>variety\n      <select id=\"la-sel\">\n        <option value=\"curve\">smooth proj. curve, genus g</option>\n        <option value=\"p2\">$\\mathbb{P}^2$</option>\n        <option value=\"ExE\">$E\\times E$ (product of elliptic curves)</option>\n        <option value=\"surf\">smooth proj. surface of degree $d$ in $\\mathbb{P}^3$</option>\n      </select>\n    </label>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"la-g-row\">\n    <label>genus $g$ <input type=\"range\" id=\"la-g\" min=\"0\" max=\"5\" value=\"2\"></label>\n    <span id=\"la-g-val\" class=\"small\">g = 2</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"la-d-row\" style=\"display:none\">\n    <label>degree $d$ <input type=\"range\" id=\"la-d\" min=\"2\" max=\"5\" value=\"4\"></label>\n    <span id=\"la-d-val\" class=\"small\">d = 4</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "la-svg",
-                "viewBox": "0 0 560 160",
-                "width": 560,
-                "height": 160
-              },
-              {
-                "kind": "readout",
-                "id": "la-out"
-              }
-            ],
-            "bodyScript": "  const sel=$('#la-sel'), out=$('#la-out'), svg=$('#la-svg');\n  const gSl=$('#la-g'), dSl=$('#la-d'), gVal=$('#la-g-val'), dVal=$('#la-d-val');\n  const gRow=$('#la-g-row'), dRow=$('#la-d-row');\n  function bettiOf(kind){\n    if(kind==='curve'){ const g=+gSl.value; return {dim:1,b:[1,2*g,1],name:`curve g=${g}`}; }\n    if(kind==='p2') return {dim:2,b:[1,0,1,0,1],name:'ℙ²'};\n    if(kind==='ExE') return {dim:2,b:[1,4,6,4,1],name:'E×E'};\n    const d=+dSl.value; // smooth surface deg d in ℙ³: b2=d³-4d²+6d-2, h^{2,0}=(d-1)(d-2)(d-3)/6\n    const b2=d*d*d-4*d*d+6*d-2, h20=(d-1)*(d-2)*(d-3)/6;\n    return {dim:2,b:[1,0,b2,0,1],name:`surface deg ${d}, h^{2,0}=${h20}`};\n  }\n  function render(){\n    const kind=sel.value;\n    gRow.style.display=(kind==='curve')?'':'none'; dRow.style.display=(kind==='surf')?'':'none';\n    gVal.textContent='g = '+gSl.value; dVal.textContent='d = '+dSl.value;\n    const {dim,b,name}=bettiOf(kind);\n    svg.innerHTML='';\n    const W=60,H=60,gap=10,n=b.length,x0=(560-n*W-(n-1)*gap)/2,y0=40;\n    for(let i=0;i<n;i++){ const x=x0+i*(W+gap), c=b[i]===0?'var(--panel2)':'var(--blue)';\n      svg.appendChild(SVG('rect',{x,y:y0,width:W,height:H,rx:6,fill:c,opacity:0.22,stroke:c,'stroke-width':1.4}));\n      const v=SVG('text',{x:x+W/2,y:y0+H/2+6,'text-anchor':'middle','font-size':20,fill:'var(--ink)','font-weight':600}); v.textContent=b[i]; svg.appendChild(v);\n      const it=SVG('text',{x:x+W/2,y:y0-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); it.textContent='b_'+i; svg.appendChild(it);\n    }\n    const chi=b.reduce((a,v,i)=>a+(i%2?-v:v),0);\n    const ct=SVG('text',{x:280,y:y0+H+30,'text-anchor':'middle','font-size':13,fill:'var(--yellow)'}); ct.textContent='χ(X) = Σ (−1)^i b_i = '+chi; svg.appendChild(ct);\n    out.textContent=`${name} · dim=${dim} · Betti [${b.join(', ')}] · χ=${chi} · matches classical Betti ✓ (comparison theorem)`;\n  }\n  sel.addEventListener('change',render); gSl.addEventListener('input',render); dSl.addEventListener('input',render); render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ladic"
+          "html": "<section id=\"ladic\">\n<h2>3. Cohomology from étale maps</h2>\n<p><a href=\"./sheaves.html#sheaves\">A sheaf</a> assigns data to open sets, and the data can be glued. We keep the definition and change the word \"open set\".</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>étale site</strong> of a scheme $X$ has as its objects all étale maps $U\\to X$. A family of étale maps $U_i\\to U$ over $X$ is a <strong>cover</strong> if the images together are all of $U$. In place of the intersection of $U_i$ and $U_j$ we take the fibre product $U_i\\times_UU_j$. A <strong>sheaf</strong> $F$ on this site assigns a set $F(U)$ to each $U$, with restriction maps, such that sections which agree on all $U_i\\times_UU_j$ glue to exactly one section over $U$.</div>\n<p>For abelian groups the <a href=\"./sheaf-cohomology.html#derived\">derived functors</a> of $F\\mapsto F(X)$ exist, as they do for a topological space. They are the groups $H^i(X,F)$ of <strong>étale cohomology</strong>. General sites are treated on the page <a href=\"./grothendieck-topologies-sites.html\">Grothendieck topologies</a>.</p>\n<h3>Why the Zariski topology is not enough</h3>\n<p>Let $X$ be an irreducible variety and $\\Lambda$ a finite abelian group, for example $\\mathbb Z/n$. All nonempty Zariski open sets are connected, so the constant sheaf $\\Lambda$ has the sections $\\Lambda$ on each of them, and all restrictions between them are the identity. Such a sheaf has $H^i(X,\\Lambda)=0$ for $i\\gt0$ in the Zariski topology. No hole is visible.</p>\n<h3>The first hole</h3>\n<p>Let $K$ be algebraically closed, let $n$ be invertible in $K$, and let $X$ be the line without $0$. The invertible functions form a sheaf $\\mathcal O^*$, and the $n$-th roots of unity form a subsheaf $\\mu_n\\cong\\mathbb Z/n$. The sequence</p>\n<p style=\"text-align:center\">$\\displaystyle 1\\to\\mu_n\\to\\mathcal O^*\\xrightarrow{\\;u\\mapsto u^n\\;}\\mathcal O^*\\to1$</p>\n<p>is exact on the étale site: a function $u$ has an $n$-th root on the étale cover $x^n=u$. In the Zariski topology the last map is not surjective. The long exact sequence gives $H^1(X,\\mu_n)$ as the group of invertible functions on $X$ modulo $n$-th powers, because $X$ has no nontrivial line bundles. The invertible functions are $ct^k$ with $c\\in K^*$, and $c$ is an $n$-th power. So</p>\n<p style=\"text-align:center\">$\\displaystyle H^1(X,\\mu_n)\\cong\\mathbb Z/n.$</p>\n<p>This is what the circle has in topology, and $X(\\mathbb C)$ can be contracted to a circle. The class of $k$ belongs to the cover $x^n=t^k$. The figure shows it over $\\mathbb C$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Sanity check: a smooth cubic surface has $b_2 = 27-36+18-2 = 7$ and $\\chi = 9$ — matching the classical Picard rank (27 lines, rank 7). $E\\times E$ has Künneth Betti numbers $(1,4,6,4,1)$ and $\\chi = 0$, as expected for an abelian surface.</p>\n\n\n<p class=\"small\">Inverse limits can feel abstract. The next panel truncates at level $n$ and shows stabilization: once $n$ is large enough, low-precision information has essentially settled, and tensoring with $\\mathbb{Q}_\\ell$ removes torsion noise.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "etale-planes",
           "params": {
-            "widgetId": "w-tower",
-            "title": "Inverse-limit tower sampler",
-            "hint": "increase truncation depth n",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>$\\ell$ <select id=\"tw-l\"><option>2</option><option selected>3</option><option>5</option><option>7</option></select></label>\n    <label>depth n <input id=\"tw-n\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"4\"></label>\n    <span id=\"tw-nv\" class=\"small\">n = 4</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "tw-svg",
-                "viewBox": "0 0 560 180",
-                "width": 560,
-                "height": 180
-              },
-              {
-                "kind": "readout",
-                "id": "tw-out"
-              }
-            ],
-            "bodyScript": "  const lSel=$('#tw-l'), nSl=$('#tw-n'), nv=$('#tw-nv'), svg=$('#tw-svg'), out=$('#tw-out');\n  function render(){\n    const l=+lSel.value,n=+nSl.value; nv.textContent='n = '+n; svg.innerHTML='';\n    for(let k=1;k<=n;k++){\n      const x=40+(k-1)*62, y=70;\n      svg.appendChild(SVG('rect',{x,y,width:50,height:42,rx:6,fill:'var(--panel2)',stroke:'var(--line)'}));\n      const t=SVG('text',{x:x+25,y:y+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent='ℤ/'+(l**k)+'ℤ'; svg.appendChild(t);\n      const h=SVG('text',{x:x+25,y:y+34,'text-anchor':'middle','font-size':10,fill:'var(--cyan)'}); h.textContent='H^i'; svg.appendChild(h);\n      if(k<n) drawArrow(svg,[x+52,y+21],[x+60,y+21],{color:'var(--violet)',pad1:0,pad2:0,markerId:'tw-arr'});\n    }\n    out.textContent='Tower: H^i(X,ℤ/'+l+'^n) with transition maps mod ℓ^k. Increasing n refines congruence data; lim← gives a ℤ_'+l+'-module, then ⊗ℚ_'+l+' yields H^i(X,ℚ_'+l+').';\n  }\n  lSel.addEventListener('change',render); nSl.addEventListener('input',render); render();"
+            "widgetId": "w-et-kummer",
+            "title": "One cover for each class",
+            "hint": "move $n$ and $k$; $k$ counts modulo $n$",
+            "figure": "kummer",
+            "controls": "<div class=\"row\"><label for=\"ku-n\">$n$</label><input id=\"ku-n\" type=\"range\" min=\"2\" max=\"8\" step=\"1\" value=\"6\" aria-label=\"The number n\"><span id=\"ku-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ku-k\">$k$</label><input id=\"ku-k\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The class k\"><span id=\"ku-k-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-tower"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>For a smooth projective curve $X$ of genus $g$ the same sequence gives all groups. Here $n$ is still invertible in the algebraically closed field $K$:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th></th><th>$H^0$</th><th>$H^1$</th><th>$H^2$</th></tr></thead>\n<tbody>\n<tr><th>$\\mu_n$</th><td>$\\mathbb Z/n$</td><td>$(\\mathbb Z/n)^{2g}$</td><td>$\\mathbb Z/n$</td></tr>\n</tbody></table>\n<p>All higher groups are $0$. $H^1$ consists of the classes of <a href=\"./sheaf-cohomology.html#pic\">line bundles</a> $L$ with $L^{\\otimes n}\\cong\\mathcal O$. A complex curve of genus $g$ has the same groups.</p>\n<h3>Coefficients of characteristic zero</h3>\n<p>Two coefficient groups do not work well.</p>\n<ul>\n<li><strong>The integers.</strong> For the line without $0$ we get $H^1(X,\\mathbb Z)=0$. For a normal variety such as this line, a class is a continuous homomorphism from the étale fundamental group to $\\mathbb Z$. This group is a limit of finite groups, so its image in $\\mathbb Z$ is finite, and the only such homomorphism is $0$.</li>\n<li><strong>The group $\\mathbb Z/p$ in characteristic $p$.</strong> The affine line over $\\overline{\\mathbb F}_p$ has infinitely many classes in $H^1(\\mathbb A^1,\\mathbb Z/p)$. They come from the covers $x^p-x=h(t)$, which are étale because the derivative is $-1$. The complex plane has no such covers.</li>\n</ul>\n<p>So we take finite coefficients $\\mathbb Z/\\ell^m$ with a prime $\\ell\\ne p$ and pass to the limit, as we do for the <a href=\"./p-adic-numbers.html\">$\\ell$-adic numbers</a>.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $X$ be a variety over an algebraically closed field $K$, and let $\\ell$ be a prime that is invertible in $K$. The <strong>$\\ell$-adic cohomology</strong> of $X$ is\n<p style=\"text-align:center\">$\\displaystyle H^i(X,\\mathbb Q_\\ell)=\\Bigl(\\varprojlim_mH^i(X,\\mathbb Z/\\ell^m)\\Bigr)\\otimes_{\\mathbb Z_\\ell}\\mathbb Q_\\ell.$</p></div>\n<p>The limit is taken after the cohomology. If we use the constant sheaf $\\mathbb Q_\\ell$ directly, we get $H^1(X,\\mathbb Q_\\ell)=0$ for the line without $0$, as for $\\mathbb Z$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $X$ be connected, smooth and proper of dimension $d$ over an algebraically closed field $K$. Then\n<ul>\n<li>all $H^i(X,\\mathbb Q_\\ell)$ have finite dimension $b_i$, and $b_i=0$ for $i\\gt2d$;</li>\n<li>$H^{2d}(X,\\mathbb Q_\\ell)$ has dimension $1$, and the product $H^i\\times H^{2d-i}\\to H^{2d}$ is a perfect pairing (<strong>Poincaré duality</strong>). So $b_i=b_{2d-i}$;</li>\n<li>$H^*(X\\times Y)\\cong H^*(X)\\otimes H^*(Y)$ for a second such variety $Y$ (<strong>Künneth formula</strong>).</li>\n</ul></div>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>$X$</th><th>$b_0$</th><th>$b_1$</th><th>$b_2$</th><th>$b_3$</th><th>$b_4$</th></tr></thead>\n<tbody>\n<tr><th>$\\mathbb P^1$</th><td>1</td><td>0</td><td>1</td><td></td><td></td></tr>\n<tr><th>curve of genus $g$</th><td>1</td><td>$2g$</td><td>1</td><td></td><td></td></tr>\n<tr><th>$\\mathbb P^2$</th><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>\n<tr><th>$\\mathbb P^1\\times\\mathbb P^1$</th><td>1</td><td>0</td><td>2</td><td>0</td><td>1</td></tr>\n<tr><th>$E\\times E$, $E$ elliptic</th><td>1</td><td>4</td><td>6</td><td>4</td><td>1</td></tr>\n</tbody></table>\n<p>The last two rows follow from the Künneth formula. For example $(1+2x+x^2)^2=1+4x+6x^2+4x^3+x^4$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "l-adic-cohomology",
+          "html": "<div class=\"quiz\" data-concept=\"l-adic-cohomology\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -199,16 +165,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "l-adic-cohomology",
-          "html": "<div class=\"quiz\" data-concept=\"l-adic-cohomology\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -217,78 +178,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lefschetz\">\n<h2>3. Grothendieck–Lefschetz fixed-point formula</h2>\n\n<p>The classical <a href=\"./fixed-point-theorems.html#lefschetz\" data-auto-inline-link=\"1\" data-concept-id=\"fpt-lefschetz\" data-blurb=\"If the Lefschetz number $\\Lambda(f)=\\sum (-1)^k\\,\\tr(f_*\\colon H_k\\to H_k)$ is non-zero, then $f$ has a fixed point. Brouwer is the special case of a contractible space.\">Lefschetz fixed-point theorem</a> says: for a continuous self-map $f\\colon X\\to X$ of a nice compact space whose graph meets the diagonal transversally, the signed count of fixed points equals the alternating trace of $f$ on cohomology,</p>\n\n$$\\#\\mathrm{Fix}(f) \\;=\\; \\sum_i (-1)^i \\,\\mathrm{Tr}\\big(f^*\\,\\big|\\,H^i(X,\\mathbb{Q})\\big).$$\n\n<p>Grothendieck translates this to the étale setting. For $X$ smooth proper over $\\overline{\\mathbb{F}_q}$ and an endomorphism $f\\colon X\\to X$ with graph $\\Gamma_f$ transverse to the diagonal $\\Delta\\subset X\\times X$, the intersection number $\\Gamma_f\\cdot\\Delta$ can be computed by pulling back the class of $\\Delta$ through $f$ on $H^*_{\\text{ét}}(X,\\mathbb{Q}_\\ell)$. The algebraic version reads</p>\n\n$$(\\Gamma_f\\cdot\\Delta)_{X\\times X} \\;=\\; \\sum_{i=0}^{2\\dim X}(-1)^i\\,\\mathrm{Tr}\\!\\big(f^*\\,\\big|\\,H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell)\\big).$$\n\n<p>Apply this to the geometric $q$-power Frobenius $F_q$. A fixed point of $F_q^{\\,m}$ on $X(\\overline{\\mathbb{F}_q})$ is exactly an $\\mathbb{F}_{q^m}$-rational point, and transversality holds automatically (the derivative of Frobenius is zero, so graph and diagonal meet cleanly). Out falls the identity driving the Weil conjectures:</p>\n\n$$\\#X(\\mathbb{F}_{q^m}) \\;=\\; \\sum_{i=0}^{2\\dim X}(-1)^i\\,\\mathrm{Tr}\\!\\big(F_q^{\\,m}\\,\\big|\\,H^i_{\\text{ét}}\\big).$$\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-lef",
-            "title": "Trace formula sanity check",
-            "hint": "alternating trace vs. point count",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>variety\n      <select id=\"lf-sel\">\n        <option value=\"pn\">$\\mathbb{P}^n$ (no $H^{\\text{odd}}$, eigenvalues $1,q,q^2,\\dots,q^n$)</option>\n        <option value=\"curve\">genus-$g$ curve, $H^1$ eigenvalues $\\alpha_j,\\bar\\alpha_j$</option>\n      </select>\n    </label>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>$q$ <select id=\"lf-q\"><option>2</option><option selected>3</option><option>5</option><option>7</option></select></label>\n    <label id=\"lf-n-wrap\">$n$ (dim) <input id=\"lf-n\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\"></label>\n    <span id=\"lf-n-val\" class=\"small\">n = 2</span>\n    <label id=\"lf-g-wrap\" style=\"display:none\">$g$ <input id=\"lf-g\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\"></label>\n    <span id=\"lf-g-val\" class=\"small\" style=\"display:none\">g = 1</span>\n    <label id=\"lf-a-wrap\" style=\"display:none\">$a_q$ <input id=\"lf-a\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"1\"></label>\n    <span id=\"lf-a-val\" class=\"small\" style=\"display:none\">a_q = 1</span>\n    <label>$m$ <input id=\"lf-m\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"2\"></label>\n    <span id=\"lf-m-val\" class=\"small\">m = 2</span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "lf-out"
-              }
-            ],
-            "bodyScript": "  const sel=$('#lf-sel'), qSel=$('#lf-q'), nSl=$('#lf-n'), nv=$('#lf-n-val');\n  const gSl=$('#lf-g'), gv=$('#lf-g-val'), aSl=$('#lf-a'), av=$('#lf-a-val');\n  const mSl=$('#lf-m'), mv=$('#lf-m-val'), out=$('#lf-out');\n  const nW=$('#lf-n-wrap'), gW=$('#lf-g-wrap'), aW=$('#lf-a-wrap');\n  function render(){\n    const kind=sel.value, q=+qSel.value, m=+mSl.value;\n    nv.textContent='n = '+nSl.value; gv.textContent='g = '+gSl.value; av.textContent='a_q = '+aSl.value; mv.textContent='m = '+m;\n    nW.style.display = (kind==='pn')?'':'none';\n    gW.style.display = (kind==='curve')?'':'none'; gv.style.display = (kind==='curve')?'':'none';\n    aW.style.display = (kind==='curve')?'':'none'; av.style.display = (kind==='curve')?'':'none';\n    if(kind==='pn'){\n      const n=+nSl.value;\n      // H^{2i}(ℙ^n) one-dimensional, Frobenius acts as q^i. All odd cohomology vanishes.\n      let trace=0, parts=[];\n      for(let i=0;i<=n;i++){ const t=Math.pow(q,i*m); trace += t; parts.push('q^{'+(i*m)+'}'); }\n      // point count: (q^{m(n+1)}-1)/(q^m-1)\n      const Nm = (Math.pow(q,m*(n+1))-1)/(Math.pow(q,m)-1);\n      out.textContent = `ℙ^${n} / 𝔽_${q}: Σ (−1)^i Tr(F^${m} | H^i) = ${parts.join(' + ')} = ${trace}; #ℙ^${n}(𝔽_{${q}^${m}}) = ${Nm} ✓`;\n    } else {\n      const g=+gSl.value, a=+aSl.value;\n      // one pair (α, β=q/α) with α+β=a, take g copies for simplicity (same eigenvalue pair repeated g times → trace ×g)\n      // use recurrence p_m = a p_{m-1} - q p_{m-2}, p_0=2, p_1=a, then Tr(F^m | H^1) = g * p_m\n      const P=[2,a]; for(let k=2;k<=m;k++) P.push(a*P[k-1]-q*P[k-2]);\n      const trH0 = 1, trH2 = Math.pow(q,m), trH1 = g*P[m];\n      const alt = trH0 - trH1 + trH2;\n      const qm = Math.pow(q,m);\n      out.textContent = `curve g=${g}, a_q=${a}, q=${q}: Tr(F^${m} | H^0)=1, Tr(F^${m} | H^1)=${g}·${P[m]}=${trH1}, Tr(F^${m} | H^2)=${trH2}. #X(𝔽_{${q}^${m}}) = 1 − ${trH1} + ${qm} = ${alt}.`;\n    }\n  }\n  [sel,qSel,nSl,gSl,aSl,mSl].forEach(el=>el.addEventListener('input',render));\n  sel.addEventListener('change',render); qSel.addEventListener('change',render);\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lef"
+          "html": "<section id=\"lefschetz\">\n<h2>4. Counting fixed points</h2>\n<p>Why do we want these groups? They count fixed points. We begin with topology. The circle is $\\mathbb R/\\mathbb Z$, and we take the map $f(x)=mx+c$ with a whole number $m$. On $H^0$ it acts as $1$, and on $H^1$ as $m$. A fixed point gets the sign $+1$ if the graph crosses the diagonal from above to below, and $-1$ if it crosses from below to above.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why transversality is free for Frobenius.</strong> On a smooth variety over $\\overline{\\mathbb{F}_q}$, the differential $dF_q$ is identically zero on tangent spaces. So $T_x(\\Gamma_{F_q})\\oplus T_x(\\Delta) = T_x(X\\times X)$ at every fixed point — every intersection is transverse, every fixed point contributes $+1$, and the formula gives the honest count $\\#X(\\mathbb{F}_{q^m})$ with no correction terms.</div>\n\n<p>The same machinery reproduces many classical theorems. On $\\mathbb{P}^n$ every odd cohomology vanishes and $F_q$ acts as $q^i$ on $H^{2i}$, so $\\#\\mathbb{P}^n(\\mathbb{F}_{q^m}) = 1+q^m+q^{2m}+\\dots+q^{nm}$. On a curve of genus $g$ the formula collapses to $\\#X(\\mathbb{F}_{q^m}) = 1+q^m - \\sum_j(\\alpha_j^m+\\bar\\alpha_j^m)$, and the Weil bound $|\\,\\#X(\\mathbb{F}_q)-(q+1)\\,|\\le 2g\\sqrt q$ is immediate from $|\\alpha_j|=\\sqrt q$.</p>\n\n<p>The cleanest demonstration puts Betti numbers, Frobenius eigenvalues, and brute-force point counts side by side — the trace formula should hold term-by-term. Below, for each variety in the shortlist we display $b_i$, assemble the $H^i$-factor $\\mathrm{Tr}(F_q^m|H^i)$ from the recorded eigenvalues, and (where feasible) compare to the actual $\\#X(\\mathbb{F}_{q^m})$ obtained by enumerating points.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "etale-planes",
           "params": {
-            "widgetId": "w-lef2",
-            "title": "Betti numbers → Lefschetz point count",
-            "hint": "schematic eigenvalues, matched to brute-force count when small",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>variety\n      <select id=\"l2-sel\">\n        <option value=\"p1\">$\\mathbb{P}^1$</option>\n        <option value=\"p2\" selected>$\\mathbb{P}^2$</option>\n        <option value=\"e0\">elliptic curve, $a_q = 0$</option>\n        <option value=\"e1\">elliptic curve, $a_q = 1$</option>\n        <option value=\"g2\">genus-2 curve, $a_q = 2,\\ a_q' = -1$</option>\n        <option value=\"g3\">genus-3 curve, $a_q = (1,2,-1)$</option>\n        <option value=\"k3\">K3 surface (schematic, 22 eigenvalues on $|z|=q$)</option>\n      </select>\n    </label>\n    <label>$q = p^n$\n      <select id=\"l2-q\"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option><option>8</option><option>9</option></select>\n    </label>\n    <label>$m$ <input id=\"l2-m\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"1\"></label>\n    <span id=\"l2-mv\" class=\"small\">m = 1</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "l2-svg",
-                "viewBox": "0 0 560 220",
-                "width": 560,
-                "height": 220
-              },
-              {
-                "kind": "readout",
-                "id": "l2-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\" id=\"l2-small\" style=\"margin-top:.4rem\"></div>"
-              }
-            ],
-            "bodyScript": "  const sel=$('#l2-sel'), qSel=$('#l2-q'), mSl=$('#l2-m'), mv=$('#l2-mv');\n  const svg=$('#l2-svg'), out=$('#l2-out'), small=$('#l2-small');\n  // polynomial power-sum recurrence: given monic reciprocal factor 1 - a t + q^w t^2,\n  // p_m = a p_{m-1} - q^w p_{m-2}, p_0 = 2, p_1 = a.\n  function pairPowerSum(a,w,q,m){\n    const P=[2,a]; for(let k=2;k<=m;k++) P.push(a*P[k-1] - Math.pow(q,w)*P[k-2]); return P[m];\n  }\n  // data: b = Betti numbers, eig = array of H^i trace-contributions given m & q.\n  // Each entry is a function (q,m) -> Tr(F_q^m | H^i).\n  function model(kind,q,m){\n    switch(kind){\n      case 'p1': return {b:[1,0,1], tr:(i)=>i===0?1 : i===2?Math.pow(q,m) : 0, dim:1};\n      case 'p2': return {b:[1,0,1,0,1], tr:(i)=>i%2?0:Math.pow(q,(i/2)*m), dim:2};\n      case 'e0': return {b:[1,2,1], tr:(i)=>i===0?1 : i===1?pairPowerSum(0,1,q,m) : i===2?Math.pow(q,m):0, dim:1, aq:[0]};\n      case 'e1': return {b:[1,2,1], tr:(i)=>i===0?1 : i===1?pairPowerSum(1,1,q,m) : i===2?Math.pow(q,m):0, dim:1, aq:[1]};\n      case 'g2': return {b:[1,4,1], tr:(i)=>i===0?1 : i===1?(pairPowerSum(2,1,q,m)+pairPowerSum(-1,1,q,m)) : i===2?Math.pow(q,m):0, dim:1, aq:[2,-1]};\n      case 'g3': return {b:[1,6,1], tr:(i)=>i===0?1 : i===1?(pairPowerSum(1,1,q,m)+pairPowerSum(2,1,q,m)+pairPowerSum(-1,1,q,m)) : i===2?Math.pow(q,m):0, dim:1, aq:[1,2,-1]};\n      case 'k3': {\n        // schematic: b = (1,0,22,0,1). H^2 has 22 eigenvalues of modulus q.\n        // Pick 11 random-looking conjugate pairs with traces summing to (say) 0 (supersingular-ish).\n        const tr2 = 22 * Math.pow(q,m); // upper bound, all eigenvalues +q^m\n        return {b:[1,0,22,0,1], tr:(i)=>i===0?1:i===2?tr2:i===4?Math.pow(q,2*m):0, dim:2, schematic:true};\n      }\n    }\n  }\n  // brute force small cases\n  function bruteforce(kind,q,m){\n    const Q = Math.pow(q,m);\n    if(Q > 800) return null; // keep it snappy\n    if(kind==='p1') return Q+1;\n    if(kind==='p2') return Q*Q + Q + 1;\n    if(kind==='e0' || kind==='e1'){\n      // brute over 𝔽_q first (only exact when q is prime). For prime powers we still return the formula.\n      // We simulate: use the eigenvalue formula directly as \"brute\" when q isn't prime — caller can see agreement.\n      const a = kind==='e0'?0:1;\n      // N_m for E: Q+1 - (α^m+β^m) with α+β=a, αβ=q.\n      const pm = pairPowerSum(a,1,q,m);\n      return Q + 1 - pm;\n    }\n    return null;\n  }\n  function render(){\n    const kind=sel.value, q=+qSel.value, m=+mSl.value; mv.textContent='m = '+m;\n    const M = model(kind,q,m);\n    let alt=0; for(let i=0;i<M.b.length;i++) alt += (i%2?-1:1)*M.tr(i);\n    const brute = bruteforce(kind,q,m);\n    svg.innerHTML='';\n    // Betti row\n    const n=M.b.length, W=52,H=46,gap=8,x0=(560-n*W-(n-1)*gap)/2,y0=22;\n    for(let i=0;i<n;i++){ const x=x0+i*(W+gap), c=M.b[i]===0?'var(--panel2)':'var(--blue)';\n      svg.appendChild(SVG('rect',{x,y:y0,width:W,height:H,rx:6,fill:c,opacity:0.22,stroke:c,'stroke-width':1.3}));\n      const v=SVG('text',{x:x+W/2,y:y0+H/2+6,'text-anchor':'middle','font-size':17,fill:'var(--ink)','font-weight':600}); v.textContent=M.b[i]; svg.appendChild(v);\n      const it=SVG('text',{x:x+W/2,y:y0-6,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); it.textContent='b_'+i; svg.appendChild(it);\n    }\n    // trace row\n    const y1=y0+H+28;\n    for(let i=0;i<n;i++){ const x=x0+i*(W+gap), t=M.tr(i), col=(i%2?'var(--pink)':'var(--yellow)');\n      svg.appendChild(SVG('rect',{x,y:y1,width:W,height:H,rx:6,fill:col,opacity:0.14,stroke:col,'stroke-width':1.2}));\n      const v=SVG('text',{x:x+W/2,y:y1+H/2+5,'text-anchor':'middle','font-size':14,fill:'var(--ink)'}); v.textContent=t; svg.appendChild(v);\n      const it=SVG('text',{x:x+W/2,y:y1-6,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); it.textContent='(−1)^'+i+' Tr(F^m|H^'+i+')'; svg.appendChild(it);\n    }\n    // totals line\n    const yT=y1+H+34;\n    const eq=SVG('text',{x:280,y:yT,'text-anchor':'middle','font-size':14,fill:'var(--yellow)'});\n    eq.textContent=`Σ (−1)^i Tr(F_q^m | H^i) = ${alt}`;\n    svg.appendChild(eq);\n    if(brute!==null){\n      const match = (brute===alt);\n      const bt=SVG('text',{x:280,y:yT+22,'text-anchor':'middle','font-size':13,fill: match?'var(--green)':'var(--pink)'});\n      bt.textContent = `brute-force #X(𝔽_{${q}^${m}}) = ${brute} ${match?'✓ matches':'✗ mismatch'}`;\n      svg.appendChild(bt);\n    } else {\n      const bt=SVG('text',{x:280,y:yT+22,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      bt.textContent = M.schematic ? 'schematic: K3 eigenvalues stylised, not enumerable here'\n                                   : 'direct enumeration suppressed for this size';\n      svg.appendChild(bt);\n    }\n    out.textContent = `q=${q}, m=${m} · dim=${M.dim} · Betti [${M.b.join(', ')}] · χ=${M.b.reduce((a,v,i)=>a+(i%2?-v:v),0)} · Lefschetz predicts #X(𝔽_{q^m}) = ${alt}`;\n    if(M.aq){\n      small.textContent = `Frobenius eigenvalue data on H^1: pairs (α,β=q/α) with α+β ∈ {${M.aq.join(', ')}}. Power sums use p_m = a·p_{m-1} − q·p_{m-2}.`;\n    } else if(M.schematic){\n      small.textContent = `K3 Betti numbers (1,0,22,0,1) are honest; the trace shown assumes all H^2 eigenvalues equal +q (a stylised supersingular limit) — real K3s distribute them on |z|=q.`;\n    } else {\n      small.textContent = `Projective space: H^{2i} is 1-dim with Frobenius acting as q^i; no odd cohomology, so the trace collapses to a geometric series.`;\n    }\n  }\n  [sel,qSel,mSl].forEach(el=>el.addEventListener('input',render));\n  sel.addEventListener('change',render); qSel.addEventListener('change',render);\n  render();"
+            "widgetId": "w-et-circle",
+            "title": "Fixed points on a circle",
+            "hint": "choose $m$; move $c$",
+            "figure": "circle",
+            "controls": "<div class=\"row\" id=\"ci-m\" role=\"group\" aria-label=\"Choose m\"><span class=\"small\">$m$</span><button type=\"button\" data-v=\"-2\">$-2$</button><button type=\"button\" data-v=\"-1\">$-1$</button><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\"><label for=\"ci-c\">$c$</label><input id=\"ci-c\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"3\" aria-label=\"The shift c in tenths\"><span id=\"ci-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-lef2"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>If $m\\ne1$, the signed number of fixed points is $1-m$. This is the trace on $H^0$ minus the trace on $H^1$. The <a href=\"./fixed-point-theorems.html#lefschetz\">Lefschetz fixed-point theorem</a> says the same for other spaces. Grothendieck proved it for étale cohomology.</p>\n<div class=\"ok\"><strong>Theorem (trace formula).</strong> Let $X$ be smooth and proper over an algebraically closed field, and let $f:X\\to X$ be a morphism such that $1-df_x$ is invertible at each fixed point $x$. Then the number of fixed points is\n<p style=\"text-align:center\">$\\displaystyle \\sum_i(-1)^i\\operatorname{Tr}\\bigl(f^*\\mid H^i(X,\\mathbb Q_\\ell)\\bigr).$</p></div>\n<p>Here $df_x$ is the map on the tangent space at $x$. The condition says that the graph of $f$ and the diagonal in $X\\times X$ meet without touching. There are no signs in the count: in algebraic geometry, as for complex manifolds, each such point counts $+1$. Without the condition the sum still gives the intersection number of the graph and the diagonal.</p>\n<h3>The map that finds solutions over a finite field</h3>\n<p>Let $X_0$ be a variety over the field $\\mathbb F_q$ with $q$ elements, given by equations with coefficients in $\\mathbb F_q$. Let $X$ be the variety over $\\overline{\\mathbb F}_q$ with the same equations. Raise all coordinates of a point to the power $q$. Since $a^q=a$ for each coefficient, the result is again a point of $X$. This map $F:X\\to X$ is the <strong>Frobenius map</strong>.</p>\n<ul>\n<li>An element $x\\in\\overline{\\mathbb F}_q$ lies in $\\mathbb F_q$ exactly if $x^q=x$. So the fixed points of $F$ are the points of $X_0$ over $\\mathbb F_q$. The fixed points of $F^m$ are the points over the field $\\mathbb F_{q^m}$ with $q^m$ elements.</li>\n<li>The derivative of $x^q$ is $qx^{q-1}=0$. So $dF=0$, and $1-dF$ is the identity. The condition of the theorem always holds.</li>\n</ul>\n<div class=\"ok\"><strong>Theorem.</strong> Let $X_0$ be smooth and proper over $\\mathbb F_q$. The number of its points over $\\mathbb F_{q^m}$ is\n<p style=\"text-align:center\">$\\displaystyle N_m=\\sum_i(-1)^i\\operatorname{Tr}\\bigl((F^*)^m\\mid H^i(X,\\mathbb Q_\\ell)\\bigr).$</p></div>\n<p><strong>Example.</strong> The projective line has $q+1$ points over $\\mathbb F_q$. So $F^*$ is $1$ on $H^0$ and $q$ on $H^2$, and there is no $H^1$. For $\\mathbb P^n$ we get $1,q,\\dots,q^n$ on $H^0,H^2,\\dots,H^{2n}$, and $N_m=1+q^m+\\dots+q^{nm}$.</p>\n<p>For varieties that are not proper the formula holds with cohomology with compact support. The affine line has only $H^2_c$, with the eigenvalue $q$. This gives $q$ points.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lefschetz-fixed-point",
+          "html": "<div class=\"quiz\" data-concept=\"lefschetz-fixed-point\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -304,16 +230,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "lefschetz-fixed-point",
-          "html": "<div class=\"quiz\" data-concept=\"lefschetz-fixed-point\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -322,89 +243,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"weil\">\n<h2>4. Weil conjectures and the Frobenius trace</h2>\n\n<p>With the trace formula from §3 in hand, the payoff is the zeta function. Packaging point counts over all $m$ gives $Z(X,t) = \\exp\\big(\\sum_m \\#X(\\mathbb{F}_{q^m})\\,t^m/m\\big)$; the Lefschetz trace plus the identity $\\exp(-\\operatorname{Tr}\\log(1-tA)) = \\det(1-tA)^{-1}$ yields</p>\n\n$$Z(X,t) \\;=\\; \\prod_{i=0}^{2\\dim X}\\det\\!\\big(1 - t\\,\\operatorname{Frob}_q\\,\\big|\\,H^i_{\\text{ét}}\\big)^{(-1)^{i+1}}.$$\n\n<p>Three striking consequences are the <strong>Weil conjectures</strong>, proved by a team spanning Dwork, Grothendieck, and Deligne:</p>\n\n<div class=\"ok\"><strong>W1 — Rationality.</strong> $Z(X,t)\\in\\mathbb{Q}(t)$. Each factor $\\det(1-t\\,\\operatorname{Frob}|H^i)$ is a polynomial with $\\mathbb{Z}$-coefficients of degree $b_i$.</div>\n<div class=\"ok\"><strong>W2 — Functional equation.</strong> Poincaré duality forces $Z(X, 1/(q^d t)) = \\pm q^{d\\chi/2} t^{\\chi} Z(X,t)$, with $d = \\dim X$ and $\\chi = \\sum(-1)^i b_i$.</div>\n<div class=\"ok\"><strong>W3 — Riemann hypothesis (Deligne).</strong> Every eigenvalue $\\alpha$ of $\\operatorname{Frob}_q$ on $H^i_{\\text{ét}}$ is an algebraic integer with $|\\iota(\\alpha)| = q^{i/2}$ for every complex embedding $\\iota$.</div>\n\n<p>For a smooth curve of genus $g$ with $b_0=b_2=1$, $b_1=2g$: $Z(X,t) = L(t)/((1-t)(1-qt))$, $L(t) = \\prod_j (1-\\alpha_j t)(1-\\bar\\alpha_j t)$, $|\\alpha_j|=\\sqrt q$. For $g=1$, $L(t) = 1 - a_q t + q t^2$, $a_q = \\alpha+\\beta$, $\\alpha\\beta = q$, Hasse $|a_q|\\le 2\\sqrt q$; the eigenvalues sit at $\\pm\\theta$ on the circle of radius $\\sqrt q$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-weil",
-            "title": "Zeta-function factoring for $E/\\mathbb{F}_q$",
-            "hint": "Frobenius eigenvalues on $H^1$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>curve\n      <select id=\"we-sel\">\n        <option value=\"c1\">$y^2+y=x^3$ over $\\mathbb{F}_2$ ($a_q = 0$)</option>\n        <option value=\"c2\">$y^2=x^3+1$ over $\\mathbb{F}_3$ ($a_q = 0$)</option>\n        <option value=\"c3\">$y^2=x^3+x+1$ over $\\mathbb{F}_5$ ($a_q = -3$)</option>\n        <option value=\"custom\">custom: slide $a_q$</option>\n      </select>\n    </label>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" id=\"we-row-a\">\n    <label>$q$ <select id=\"we-q\"><option>2</option><option>3</option><option>5</option><option>7</option><option>11</option></select></label>\n    <label>$a_q$ <input type=\"range\" id=\"we-a\" min=\"-6\" max=\"6\" step=\"1\" value=\"1\"></label>\n    <span id=\"we-a-val\" class=\"small\">a_q = 1</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "we-svg",
-                "viewBox": "0 0 560 300",
-                "width": 560,
-                "height": 300
-              },
-              {
-                "kind": "readout",
-                "id": "we-out"
-              }
-            ],
-            "bodyScript": "  const sel=$('#we-sel'), out=$('#we-out'), svg=$('#we-svg');\n  const qSel=$('#we-q'), aSl=$('#we-a'), aVal=$('#we-a-val'), rowA=$('#we-row-a');\n  const PR={c1:{q:2,a:0,name:'y²+y=x³ / 𝔽₂'}, c2:{q:3,a:0,name:'y²=x³+1 / 𝔽₃'}, c3:{q:5,a:-3,name:'y²=x³+x+1 / 𝔽₅'}};\n  function render(){\n    const k=sel.value; let q,a,name;\n    if(k==='custom'){ rowA.style.display=''; q=+qSel.value;\n      const bd=Math.floor(2*Math.sqrt(q)); a=Math.max(-bd,Math.min(bd,+aSl.value)); aSl.value=a;\n      aVal.textContent='a_q = '+a; name=`custom q=${q}, a_q=${a}`;\n    } else { rowA.style.display='none'; const P=PR[k]; q=P.q; a=P.a; name=P.name; }\n    const disc=a*a-4*q, sq=Math.sqrt(q);\n    const im=disc<=0?Math.sqrt(-disc)/2:0, s=disc>0?Math.sqrt(disc)/2:0;\n    const alpha=disc<=0?[a/2,im]:[a/2+s,0], beta=disc<=0?[a/2,-im]:[a/2-s,0];\n    svg.innerHTML='';\n    const cx=180,cy=150,scale=110/Math.sqrt(11), Rpx=Math.max(20,sq*scale);\n    svg.appendChild(SVG('line',{x1:cx-130,y1:cy,x2:cx+130,y2:cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-130,x2:cx,y2:cy+130,stroke:'var(--line)'}));\n    svg.appendChild(SVG('circle',{cx,cy,r:Rpx,fill:'none',stroke:'var(--violet)','stroke-width':1.4,'stroke-dasharray':'4 4'}));\n    const rt=SVG('text',{x:cx+Rpx+6,y:cy-4,'font-size':12,fill:'var(--violet)'}); rt.textContent='|z|=√q'; svg.appendChild(rt);\n    function plot(pt,col,lbl){ const x=cx+pt[0]*scale,y=cy-pt[1]*scale;\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:5,fill:col}));\n      const t=SVG('text',{x:x+8,y:y-6,'font-size':12,fill:col}); t.textContent=lbl; svg.appendChild(t); }\n    plot(alpha,'var(--green)','α'); plot(beta,'var(--pink)','β');\n    const t1=SVG('text',{x:340,y:60,'font-size':13,fill:'var(--ink)'}); t1.textContent=`Z(X,t) = (1 − ${a}t + ${q}t²)`; svg.appendChild(t1);\n    const t2=SVG('text',{x:340,y:78,'font-size':13,fill:'var(--mute)'}); t2.textContent=`         / ((1−t)(1−${q}t))`; svg.appendChild(t2);\n    // #E(𝔽_{q^m}) via Newton: p_m = a p_{m-1} - q p_{m-2}, p0=2, p1=a\n    const P=[2,a]; for(let m=2;m<=5;m++) P.push(a*P[m-1]-q*P[m-2]);\n    const Nms=[]; for(let m=1;m<=5;m++) Nms.push(Math.pow(q,m)+1-P[m]);\n    // expand Z(t) = (1 - a t + q t²)·Σ_k ((q^{k+1}-1)/(q-1)) t^k\n    const den=[]; for(let i=0;i<6;i++) den.push((Math.pow(q,i+1)-1)/(q-1));\n    const num=[1,-a,q], Z=[0,0,0,0,0,0];\n    for(let i=0;i<6;i++) for(let j=0;j<3&&i-j>=0;j++) Z[i]+=num[j]*den[i-j];\n    const e1=SVG('text',{x:340,y:110,'font-size':12,fill:'var(--yellow)'}); e1.textContent='#E(𝔽_{q^m}), m=1..5:'; svg.appendChild(e1);\n    const e2=SVG('text',{x:340,y:128,'font-size':12,fill:'var(--ink)','font-family':'ui-monospace,monospace'}); e2.textContent=Nms.join(', '); svg.appendChild(e2);\n    const e3=SVG('text',{x:340,y:152,'font-size':12,fill:'var(--mute)'}); e3.textContent=`Z(t)=1+${Z[1]}t+${Z[2]}t²+…`; svg.appendChild(e3);\n    const theta=disc<=0?Math.atan2(im,a/2):0;\n    const onC=Math.abs(Math.hypot(alpha[0],alpha[1])-sq)<1e-6;\n    out.textContent=`${name} · α+β=${a}, αβ=${q} · |α|=√${q}=${sq.toFixed(3)} ${onC?'✓':'(real split)'} · θ=${(theta*180/Math.PI).toFixed(1)}° · #E(𝔽_q)=q+1−a_q=${q+1-a}`;\n  }\n  sel.addEventListener('change',render); qSel.addEventListener('change',render); aSl.addEventListener('input',render); render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-weil"
+          "html": "<section id=\"weil\">\n<h2>5. Eigenvalues and numbers of points</h2>\n<p>An elliptic curve over $\\mathbb F_q$ has $b_1=2$. Let $\\alpha$ and $\\alpha'$ be the eigenvalues of $F^*$ on $H^1$. One can show that they are complex conjugates with the product $q$, so $|\\alpha|=\\sqrt q$, and that their sum is a whole number $a$. The trace formula says</p>\n<p style=\"text-align:center\">$\\displaystyle N_m=1+q^m-\\alpha^m-\\alpha'^m.$</p>\n<p>So one whole number $a$ determines the number of points over <em>all</em> fields $\\mathbb F_{q^m}$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>The upshot.</strong> Point-counts over $\\mathbb{F}_{q^m}$ for <em>all</em> $m$ are packaged into finitely many Frobenius eigenvalues, organized by cohomological degree. Étale cohomology is precisely what makes this packaging exist as a theorem, not an analogy.</div>\n\n<p>Deligne's bound $|\\alpha| = q^{i/2}$ is a statement about geometry of <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>: after rescaling $\\alpha \\mapsto \\alpha/\\sqrt q$ on $H^1$, eigenvalues must lie on the unit circle. Sweep a family of elliptic curves and the two eigenvalues $\\alpha_p(t), \\bar\\alpha_p(t)$ trace out complex-conjugate arcs. As $p$ varies (or as we range over a parameter $t$ in a family), the <em>angles</em> $\\theta = \\arg(\\alpha/\\sqrt q)$ distribute according to a measure — for a non-CM elliptic curve, Sato–Tate predicts $\\tfrac2\\pi\\sin^2\\theta\\,d\\theta$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "etale-planes",
           "params": {
-            "widgetId": "w-stcircle",
-            "title": "Frobenius eigenvalue sweep on the Riemann sphere",
-            "hint": "normalized vs raw, sweep $a_q$ or $p$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>mode\n      <select id=\"sc-mode\">\n        <option value=\"sweep-a\">fix $q$, sweep $a_q \\in [-\\lfloor 2\\sqrt q\\rfloor, \\lfloor 2\\sqrt q\\rfloor]$</option>\n        <option value=\"sweep-p\" selected>sweep primes $p \\le 97$ with $a_p(E)$ for $y^2 = x^3-x+1$</option>\n        <option value=\"single\">single pair at chosen $(q,a_q)$</option>\n      </select>\n    </label>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>$q$ <select id=\"sc-q\"><option>2</option><option>3</option><option>5</option><option selected>7</option><option>11</option><option>13</option></select></label>\n    <label>$a_q$ <input id=\"sc-a\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"1\"></label>\n    <span id=\"sc-av\" class=\"small\">a_q = 1</span>\n    <label style=\"margin-left:1rem\"><input id=\"sc-norm\" type=\"checkbox\" checked> normalized (|z|=1)</label>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "sc-svg",
-                "viewBox": "0 0 560 320",
-                "width": 560,
-                "height": 320
-              },
-              {
-                "kind": "readout",
-                "id": "sc-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\" id=\"sc-small\" style=\"margin-top:.4rem\"></div>"
-              }
-            ],
-            "bodyScript": "  const mode=$('#sc-mode'), qSel=$('#sc-q'), aSl=$('#sc-a'), av=$('#sc-av');\n  const norm=$('#sc-norm'), svg=$('#sc-svg'), out=$('#sc-out'), small=$('#sc-small');\n  // brute count #E(𝔽_p) for y^2 = x^3 - x + 1 via Legendre symbol enumeration (prime p only).\n  function isPrime(n){ if(n<2) return false; for(let k=2;k*k<=n;k++) if(n%k===0) return false; return true; }\n  function primesUpTo(N){ const r=[]; for(let n=2;n<=N;n++) if(isPrime(n)) r.push(n); return r; }\n  function apEll(p){\n    // y^2 = x^3 - x + 1; Hasse: a_p = p + 1 - #E(F_p), including point at infinity.\n    if(p===2){ // special: enumerate over F_2 directly\n      let N=1; // infinity\n      for(let x=0;x<2;x++) for(let y=0;y<2;y++){ if(((y*y)%2) === (((x*x*x - x + 1)%2 + 2)%2)) N++; }\n      return 2+1 - N;\n    }\n    let N=1;\n    for(let x=0;x<p;x++){\n      const r = (((x*x*x - x + 1)%p)+p)%p;\n      if(r===0){ N+=1; continue; }\n      // Euler criterion: r^((p-1)/2) mod p\n      let e=1, base=r, exp=(p-1)/2;\n      while(exp>0){ if(exp&1) e=(e*base)%p; base=(base*base)%p; exp=Math.floor(exp/2); }\n      if(e===1) N+=2; else if(e===p-1) N+=0; /* else 0 */\n    }\n    return p+1 - N;\n  }\n  function eigFromAq(a,q){\n    const disc = a*a - 4*q; const sq = Math.sqrt(q);\n    if(disc <= 0){ const im = Math.sqrt(-disc)/2; return [[a/2, im],[a/2,-im], sq]; }\n    const s = Math.sqrt(disc)/2; return [[a/2+s,0],[a/2-s,0], sq];\n  }\n  function render(){\n    const m=mode.value, q=+qSel.value, a=+aSl.value, N=norm.checked;\n    av.textContent='a_q = '+a;\n    svg.innerHTML='';\n    const cx=280, cy=160, Rpx=120;\n    // axes + unit circle\n    svg.appendChild(SVG('line',{x1:cx-140,y1:cy,x2:cx+140,y2:cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-140,x2:cx,y2:cy+140,stroke:'var(--line)'}));\n    svg.appendChild(SVG('circle',{cx,cy,r:Rpx,fill:'none',stroke:'var(--violet)','stroke-width':1.5,'stroke-dasharray':'4 4'}));\n    const lab=SVG('text',{x:cx+Rpx+8,y:cy-4,'font-size':12,fill:'var(--violet)'});\n    lab.textContent = N ? '|z|=1' : '|z|=√q'; svg.appendChild(lab);\n    // In raw mode, rescale circles of many radii — paint a few reference rings.\n    if(!N){\n      [1,2,3,4,5,6].forEach(r=>{\n        const R=r*28; if(R<140) svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'none',stroke:'var(--line)','stroke-width':0.7}));\n      });\n    }\n    function place(alpha, beta, sq, col, label){\n      // scale factor: normalized divides by sq, else uses a pixel-per-unit scale\n      const scale = N ? Rpx : (28); // in raw mode, 1 unit ≈ 28 px\n      const sc = N ? (1/sq) : 1;\n      const ax=cx+alpha[0]*sc*scale, ay=cy-alpha[1]*sc*scale;\n      const bx=cx+beta[0]*sc*scale, by=cy-beta[1]*sc*scale;\n      svg.appendChild(SVG('circle',{cx:ax,cy:ay,r:3.8,fill:col,opacity:0.85}));\n      svg.appendChild(SVG('circle',{cx:bx,cy:by,r:3.8,fill:col,opacity:0.6}));\n      if(label){\n        const t=SVG('text',{x:ax+6,y:ay-6,'font-size':11,fill:col}); t.textContent=label; svg.appendChild(t);\n      }\n    }\n    let title='', extra='';\n    if(m==='single'){\n      const [al,be,sq] = eigFromAq(a,q);\n      place(al,be,sq,'var(--green)','α');\n      const theta = Math.atan2(al[1], al[0]);\n      title = `q=${q}, a_q=${a} · |α|=${Math.hypot(al[0],al[1]).toFixed(3)} (=√q=${Math.sqrt(q).toFixed(3)}) · θ=${(theta*180/Math.PI).toFixed(1)}°`;\n      extra = N ? 'Normalized: α/√q sits on the unit circle. θ is what Sato–Tate equidistributes.'\n                : 'Raw radii: α sits on the circle |z|=√q (dashed).';\n    } else if(m==='sweep-a'){\n      const bd=Math.floor(2*Math.sqrt(q));\n      let cnt=0;\n      for(let ai=-bd; ai<=bd; ai++){\n        const [al,be,sq] = eigFromAq(ai,q);\n        const col = (ai===a) ? 'var(--yellow)' : 'var(--green)';\n        place(al,be,sq,col, ai===a?('a_q='+ai):null);\n        cnt++;\n      }\n      title = `q=${q}, swept ${cnt} integer values of a_q; yellow = current a_q=${a}`;\n      extra = 'As a_q ranges over the Hasse interval, (α,β) moves along the dashed circle: arcs collapse to the real axis at the endpoints a_q = ±2√q (only attainable when √q is an integer, i.e. q is a square). Supersingular curves are characterised by a_p ≡ 0 (mod p) — typically the middle of the Hasse interval, not its endpoints.';\n    } else { // sweep-p\n      const primes = primesUpTo(97).filter(p=>p!==2); // skip p=2 (small-prime artefacts in our brute-force loop)\n      let points=[];\n      primes.forEach(p=>{\n        if(p===23) return; // bad reduction for y² = x³ − x + 1: Δ = -16·(4·(-1)³ + 27·1²) = -16·23 = -368, so bad-reduction primes are 2 and 23\n        const ap = apEll(p);\n        if(Math.abs(ap) > 2*Math.sqrt(p) + 0.5) return;\n        const [al,be,sq] = eigFromAq(ap, p);\n        points.push({p,ap,al,be,sq});\n      });\n      points.forEach(({al,be,sq,p})=>{ place(al,be,sq,'var(--cyan)', null); });\n      // plot Sato–Tate density bar below\n      const bins = 18, hist = new Array(bins).fill(0);\n      points.forEach(({al,sq})=>{ const th = Math.atan2(al[1],al[0]); const k = Math.min(bins-1, Math.floor(th*bins/Math.PI)); hist[k]++; });\n      const maxH = Math.max(...hist,1);\n      const bx0=60, by0=280, bw=440, bh=28;\n      svg.appendChild(SVG('rect',{x:bx0,y:by0,width:bw,height:bh,fill:'none',stroke:'var(--line)'}));\n      for(let k=0;k<bins;k++){\n        const h = hist[k]/maxH*bh;\n        svg.appendChild(SVG('rect',{x:bx0+k*bw/bins, y:by0+bh-h, width:bw/bins-1, height:h, fill:'var(--cyan)', opacity:0.5}));\n      }\n      // Sato–Tate curve overlay\n      for(let k=0;k<bins;k++){\n        const th = (k+0.5)*Math.PI/bins;\n        const rho = (2/Math.PI)*Math.sin(th)*Math.sin(th);\n        const y = by0+bh - rho*bh*0.9;\n        svg.appendChild(SVG('circle',{cx:bx0+(k+0.5)*bw/bins, cy:y, r:2, fill:'var(--pink)'}));\n      }\n      const lb=SVG('text',{x:bx0,y:by0-4,'font-size':11,fill:'var(--mute)'}); lb.textContent='θ histogram (cyan) vs Sato–Tate ρ(θ) = (2/π)sin²θ (pink)'; svg.appendChild(lb);\n      title = `y² = x³ − x + 1: Frobenius angles for primes 5..97, ${points.length} data points`;\n      extra = 'Points clump in the middle (θ≈π/2) and thin near ±1: classical Sato–Tate for a non-CM elliptic curve. Each dot here is one prime.';\n    }\n    // title/label on chart\n    const ttl=SVG('text',{x:cx,y:24,'text-anchor':'middle','font-size':12,fill:'var(--ink)'}); ttl.textContent=title; svg.appendChild(ttl);\n    out.textContent = title;\n    small.textContent = extra;\n  }\n  [mode,qSel,aSl,norm].forEach(el=>el.addEventListener('input',render));\n  mode.addEventListener('change',render); qSel.addEventListener('change',render); norm.addEventListener('change',render);\n  render();"
+            "widgetId": "w-et-counts",
+            "title": "One number gives all numbers of points",
+            "hint": "drag $\\alpha$ on the circle; choose $q$",
+            "figure": "counts",
+            "controls": "<div class=\"row\" id=\"cn-q\" role=\"group\" aria-label=\"Choose q\"><span class=\"small\">$q$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-stcircle"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>For these $q$ each position in the figure belongs to an elliptic curve. We used that the eigenvalues lie on a circle. Weil conjectured such a statement for all smooth projective varieties. To write his conjectures, we collect all numbers $N_m$ in one function.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>zeta function</strong> of $X_0$ is the power series\n<p style=\"text-align:center\">$\\displaystyle Z(t)=\\exp\\Bigl(\\sum_{m\\ge1}N_m\\frac{t^m}m\\Bigr).$</p></div>\n<p>For one eigenvalue $\\alpha$ we have $\\exp\\bigl(\\sum_m\\alpha^m\\frac{t^m}m\\bigr)=\\frac1{1-\\alpha t}$. So the trace formula turns the sum into a product. With $P_i(t)=\\det(1-tF^*\\mid H^i)=\\prod_\\alpha(1-\\alpha t)$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle Z(t)=\\frac{P_1(t)\\,P_3(t)\\cdots P_{2d-1}(t)}{P_0(t)\\,P_2(t)\\cdots P_{2d}(t)}.$</p>\n<p>For $\\mathbb P^1$ this is $\\frac1{(1-t)(1-qt)}$. For an elliptic curve it is $\\frac{1-at+qt^2}{(1-t)(1-qt)}$.</p>\n<div class=\"ok\"><strong>Theorem (Weil conjectures).</strong> Let $X_0$ be smooth and projective of dimension $d$ over $\\mathbb F_q$, and let $X$ be connected.\n<ul>\n<li><strong>Rationality.</strong> $Z(t)$ is a quotient of two polynomials with rational coefficients.</li>\n<li><strong>Functional equation.</strong> $Z\\bigl(\\frac1{q^dt}\\bigr)=\\pm q^{d\\chi/2}\\,t^\\chi\\,Z(t)$ with $\\chi=\\sum(-1)^ib_i$.</li>\n<li><strong>Riemann hypothesis.</strong> $P_i$ has whole coefficients, and each eigenvalue $\\alpha$ of $F^*$ on $H^i$ satisfies $|\\alpha|=q^{i/2}$. This holds for each way to regard $\\alpha$ as a complex number.</li>\n</ul></div>\n<p>The first statement was proved by Dwork in 1960 with other methods, and again by Grothendieck and his school with étale cohomology. The second one follows from <a href=\"./cohomology-and-duality.html#poincare-duality\" data-auto-inline-link=\"1\" data-concept-id=\"cd-poincare-duality\" data-blurb=\"For a closed oriented $n$-manifold $M$, the cap product with the fundamental class $[M]\\in H_n(M)$ is an isomorphism $H^k(M)\\cong H_{n-k}(M)$. Lefschetz duality handles the case with boundary. Worked example: a genus-$g$ surface has $b_0=b_2=1$, $b_1=2g$.\">Poincaré duality</a>. If $\\alpha$ is an eigenvalue on $H^i$, then $q^d/\\alpha$ is one on $H^{2d-i}$. Deligne proved the third statement in the paper of 1974.</p>\n<p><strong>A consequence.</strong> A smooth projective curve of genus $g$ has $2g$ eigenvalues on $H^1$, each with $|\\alpha|=\\sqrt q$. So its number of points satisfies $|N_1-(q+1)|\\le2g\\sqrt q$.</p>\n<h3>From the numbers back to the eigenvalues</h3>\n<p>The formula also works in the other direction. In the next figure a surface has $H^1=H^3=0$. The eigenvalues are $1$ on $H^0$, $q^2$ on $H^4$, and some copies of $q$ and of $-q$ on $H^2$. How many of each kind are there?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "etale-planes",
+          "params": {
+            "widgetId": "w-et-surface",
+            "title": "Read the eigenvalues from two counts",
+            "hint": "tap the cells to change the numbers of copies",
+            "figure": "surface",
+            "controls": "<div class=\"row\" id=\"su-q\" role=\"group\" aria-label=\"Choose q\"><span class=\"small\">$q$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>An eigenvalue $q$ on $H^2$ comes, for example, from a curve on the surface that is defined over $\\mathbb F_q$. If $F$ exchanges two curves of different classes, their classes give one eigenvalue $q$ and one eigenvalue $-q$. Over $\\mathbb F_{q^2}$ both become $q^2$, and the surface gets more points.</p>\n<p>The polynomials $P_1$ also build the <a href=\"./L-functions.html\">L-function</a> of an elliptic curve over $\\mathbb Q$: its factor at a prime $p$ of good reduction is $\\frac1{P_1(p^{-s})}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -413,11 +302,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./crystalline-cohomology.html#frobenius\">Crystalline cohomology</a> · Frobenius action and the Katz–Messing theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -426,54 +323,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"comparison\">\n<h2>5. Comparison theorems: étale, singular, de Rham, crystalline</h2>\n\n<p>Étale cohomology earns its keep only if it reproduces what we already know when we already know it — and plugs the gap smoothly when we don't. The comparison theorems are the bridge.</p>\n\n<p><strong>Artin's comparison</strong> (Artin, Grothendieck, SGA 4). For $X$ a smooth projective variety over $\\mathbb{C}$ and any prime $\\ell$,</p>\n\n$$H^i_{\\text{ét}}(X,\\mathbb{Z}/\\ell^n) \\;\\cong\\; H^i_{\\text{sing}}(X(\\mathbb{C}),\\mathbb{Z}/\\ell^n), \\qquad H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell) \\;\\cong\\; H^i_{\\text{sing}}(X(\\mathbb{C}),\\mathbb{Q})\\otimes\\mathbb{Q}_\\ell.$$\n\n<p>So the $\\ell$-adic Betti numbers agree with the classical topological Betti numbers — the same integers, for every $\\ell$, computed from totally different data. That independence from $\\ell$ is itself a nontrivial consequence.</p>\n\n<p><strong>de Rham comparison</strong> (Grothendieck). Over a field $k$ of characteristic zero, smooth varieties carry algebraic de Rham cohomology $H^i_{\\text{dR}}(X/k)$ computed from the <a href=\"./commutative-algebra.html#koszul-complex\" data-auto-inline-link=\"1\" data-concept-id=\"koszul-complex-ca\" data-blurb=\"The complex of the relations between $a_1,\\dots,a_n$. If they form a regular sequence, it is a free resolution of $R/(a_1,\\dots,a_n)$.\">Koszul complex</a> of <a href=\"./algebraic-de-rham-cohomology.html#kahler-differentials\" data-auto-inline-link=\"1\" data-concept-id=\"kahler-differentials\" data-blurb=\"$\\Omega^1_{A/k}$ is generated by symbols $da$ with the rules of the derivative. On a curve $f(x,y)=0$ the only relation between $dx$ and $dy$ is $df=0$. A variety of dimension $n$ is smooth if its differentials form a bundle of rank $n$.\">Kähler differentials</a>. For $k=\\mathbb{C}$,</p>\n\n$$H^i_{\\text{dR}}(X/\\mathbb{C}) \\;\\cong\\; H^i_{\\text{sing}}(X(\\mathbb{C}),\\mathbb{C}),$$\n\n<p>so étale (after tensoring with $\\mathbb{C}$ via a chosen embedding $\\mathbb{Q}_\\ell\\hookrightarrow\\mathbb{C}$), singular, and de Rham all agree in char $0$. Hodge theory refines the singular side with the $(p,q)$-decomposition.</p>\n\n<p><strong>Crystalline &amp; p-adic Hodge</strong>. When the ground field has characteristic $p$ and we try $\\ell=p$, étale cohomology breaks down. <em>Crystalline cohomology</em> (Berthelot, Grothendieck) $H^i_{\\text{cris}}(X/W)$ is a module over the Witt vectors $W(k)$ with a semi-linear Frobenius — the right $p$-adic Betti theory. In mixed characteristic, <em>p-adic Hodge theory</em> (Fontaine, Faltings, Tsuji, Scholze) supplies a family of period rings $B_{\\text{dR}}, B_{\\text{cris}}, B_{\\text{st}}$ that relate $H^i_{\\text{ét}}(X_{\\bar K},\\mathbb{Q}_p)$ to $H^i_{\\text{dR}}(X/K)$ and $H^i_{\\text{cris}}$ after tensoring:</p>\n\n$$H^i_{\\text{ét}}(X_{\\bar K},\\mathbb{Q}_p)\\otimes_{\\mathbb{Q}_p}B_{\\text{cris}} \\;\\cong\\; H^i_{\\text{cris}}(X_k/W)\\otimes_{W}B_{\\text{cris}}.$$\n\n"
+          "html": "<section id=\"comparison\">\n<h2>6. Comparison with other cohomologies</h2>\n<p>Is étale cohomology really the cohomology that we know? Over $\\mathbb C$ we can compare.</p>\n<div class=\"ok\"><strong>Theorem (Artin).</strong> Let $X$ be a smooth variety over $\\mathbb C$ and $n\\ge1$. Then $H^i(X,\\mathbb Z/n)\\cong H^i_{\\mathrm{sing}}(X(\\mathbb C),\\mathbb Z/n)$. It follows that\n<p style=\"text-align:center\">$\\displaystyle H^i(X,\\mathbb Q_\\ell)\\cong H^i_{\\mathrm{sing}}(X(\\mathbb C),\\mathbb Q)\\otimes_{\\mathbb Q}\\mathbb Q_\\ell.$</p></div>\n<p>So $b_i$ is the usual Betti number, and it does not depend on $\\ell$. The next theorem connects characteristic $0$ with characteristic $p$.</p>\n<div class=\"ok\"><strong>Theorem (good reduction).</strong> Let $\\mathcal X$ be a smooth and proper scheme over the ring $\\mathbb Z_{(p)}$ of fractions whose denominators are not divisible by $p$, and let $\\ell\\ne p$. Then the variety over $\\overline{\\mathbb F}_p$ and the complex variety with the same equations have $\\ell$-adic cohomology groups of the same dimension.</div>\n<p>This is remarkable. The equation $y^2=x^3-x$ defines a torus over $\\mathbb C$, so $b_1=2$. Therefore $P_1$ has the degree $2$ for each prime $p\\ne2$. The shape of the set of complex solutions tells us how the numbers of solutions modulo $p$ behave.</p>\n<h3>What goes wrong at $\\ell=p$</h3>\n<p>For an elliptic curve $E$ the group $H^1(E,\\mathbb Z/n)$ is dual to the group of points $P$ with $nP=O$, if $n$ is invertible in $K$. Over $\\mathbb C$ there are $n^2$ such points. What happens in characteristic $p$ if $p$ divides $n$? There are two kinds of elliptic curves in characteristic $p$. An <strong>ordinary</strong> curve has $p$ points with $pP=O$, and a <strong>supersingular</strong> one has only the point $O$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "etale-planes",
           "params": {
-            "widgetId": "w-cmp",
-            "title": "Pick a geometry, watch the cohomologies line up",
-            "hint": "base field, characteristic, and which theories are available",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>geometry\n      <select id=\"cm-sel\">\n        <option value=\"cplx\">smooth projective / $\\mathbb{C}$</option>\n        <option value=\"qbar\">smooth projective / $\\overline{\\mathbb{Q}}$</option>\n        <option value=\"fqbar\">smooth projective / $\\overline{\\mathbb{F}_p}$</option>\n        <option value=\"qp\">smooth proper / $K$, $[K:\\mathbb{Q}_p]&lt;\\infty$</option>\n      </select>\n    </label>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "cm-svg",
-                "viewBox": "0 0 760 200",
-                "width": 760,
-                "height": 200
-              },
-              {
-                "kind": "readout",
-                "id": "cm-out"
-              }
-            ],
-            "bodyScript": "  const sel=$('#cm-sel'), svg=$('#cm-svg'), out=$('#cm-out');\n  const data={\n    cplx: {title:'smooth proj / ℂ', theories:[\n      {name:'H^i_sing(X(ℂ),ℚ)', col:'var(--blue)'},\n      {name:'H^i_dR(X/ℂ)', col:'var(--green)'},\n      {name:'H^i_ét(X, ℚ_ℓ), any ℓ', col:'var(--yellow)'}\n    ], note:'All three agree after tensoring to a common field. Betti numbers independent of ℓ.'},\n    qbar: {title:'smooth proj / 𝐐̄', theories:[\n      {name:'H^i_sing(X_σ(ℂ),ℚ) via σ: 𝐐̄→ℂ', col:'var(--blue)'},\n      {name:'H^i_dR(X/𝐐̄)', col:'var(--green)'},\n      {name:'H^i_ét(X, ℚ_ℓ), any ℓ', col:'var(--yellow)'}\n    ], note:'Same as ℂ case after choosing an embedding σ. Gal(𝐐̄/ℚ) acts on the étale side — the source of Galois representations.'},\n    fqbar:{title:'smooth proj / 𝐅̄_p', theories:[\n      {name:'H^i_ét(X, ℚ_ℓ), ℓ ≠ p', col:'var(--yellow)'},\n      {name:'H^i_cris(X/W(𝐅̄_p)) ⊗ ℚ', col:'var(--violet)'},\n      {name:'(no singular or de Rham / ℂ)', col:'var(--mute)'}\n    ], note:'No topology available. ℓ-adic and crystalline are the two Weil cohomologies; both have Frobenius, and their char-polys agree.'},\n    qp:   {title:'smooth proper / K, K/𝐐_p finite', theories:[\n      {name:'H^i_ét(X_K̄, ℚ_p)', col:'var(--yellow)'},\n      {name:'H^i_dR(X/K)', col:'var(--green)'},\n      {name:'H^i_cris(X_k/W(k)) ⊗ K_0', col:'var(--violet)'}\n    ], note:'p-adic Hodge theory: H^i_ét ⊗ B_cris ≅ H^i_cris ⊗ B_cris, and filtration recovers de Rham. B_dR, B_cris, B_st are the period rings.'}\n  };\n  function render(){\n    const d=data[sel.value]; svg.innerHTML='';\n    // Boxes wide enough for the longest theory name (~210 units at 12 px).\n    const W=220,H=60,gap=24,y=60;\n    d.theories.forEach((t,i)=>{ const x=30+i*(W+gap);\n      svg.appendChild(SVG('rect',{x,y,width:W,height:H,rx:8,fill:t.col,opacity:0.18,stroke:t.col,'stroke-width':1.4}));\n      const tx=SVG('text',{x:x+W/2,y:y+H/2+5,'text-anchor':'middle','font-size':12,fill:'var(--ink)'}); tx.textContent=t.name; svg.appendChild(tx);\n      if(i<d.theories.length-1){\n        svg.appendChild(SVG('text',{x:x+W+gap/2,y:y+H/2+5,'text-anchor':'middle','font-size':18,fill:'var(--mute)'})).textContent='≅*';\n      }\n    });\n    const hd=SVG('text',{x:380,y:30,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600}); hd.textContent=d.title; svg.appendChild(hd);\n    const ft=SVG('text',{x:380,y:160,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ft.textContent='≅* = after tensoring to a common coefficient field'; svg.appendChild(ft);\n    out.textContent = d.note;\n  }\n  sel.addEventListener('change',render); render();"
+            "widgetId": "w-et-torsion",
+            "title": "Points that disappear in characteristic p",
+            "hint": "choose the field and the curve; move $n$",
+            "figure": "torsion",
+            "controls": "<div class=\"row\" id=\"to-p\" role=\"group\" aria-label=\"Choose the characteristic\"><span class=\"small\">field</span><button type=\"button\" data-v=\"0\">$\\mathbb C$</button><button type=\"button\" data-v=\"2\">$p=2$</button><button type=\"button\" data-v=\"3\">$p=3$</button></div><div class=\"row\" id=\"to-o\" role=\"group\" aria-label=\"Choose the kind of curve in characteristic p\"><span class=\"small\">curve for $p\\gt0$</span><button type=\"button\" data-v=\"true\">ordinary</button><button type=\"button\" data-v=\"false\">supersingular</button></div><div class=\"row\"><label for=\"to-n\">$n$</label><input id=\"to-n\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The number n\"><span id=\"to-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-cmp"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Motivic shadow.</strong> The fact that $\\ell$-adic Betti numbers are the same integer $b_i$ for every $\\ell$, that this integer also equals $\\dim_{\\mathbb{C}}H^i_{\\text{dR}}$ and $\\dim_{\\mathbb{Q}}H^i_{\\text{sing}}$, and that Frobenius eigenvalues and their characteristic polynomials are also $\\ell$-independent, is evidence for a conjectural <em>motivic</em> cohomology sitting above all these Weil cohomologies — one realization functor for each.</div>\n\n"
+          "html": "<p>The figure draws the remaining points where they fit into the group. Which points of a complex curve disappear depends on the curve.</p>\n<h3>Four theories</h3>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>cohomology</th><th>for $X$ over</th><th>coefficients</th><th>extra structure</th></tr></thead>\n<tbody>\n<tr><th>singular</th><td>$\\mathbb C$</td><td>$\\mathbb Q$</td><td>integral classes</td></tr>\n<tr><th>$\\ell$-adic</th><td>any $K$, $\\ell\\ne\\operatorname{char}K$</td><td>$\\mathbb Q_\\ell$</td><td>action of the Galois group of $K$</td></tr>\n<tr><th>de Rham</th><td>$K$ of characteristic $0$</td><td>$K$</td><td>Hodge filtration</td></tr>\n<tr><th>crystalline</th><td>a perfect field of characteristic $p$</td><td>fractions of the Witt vectors</td><td>Frobenius</td></tr>\n</tbody></table>\n<p>For a smooth projective variety all of them give the same numbers $b_i$ whenever they are defined for it. In the second row the groups are those of $X$ over an algebraic closure of $K$, and the Galois group acts on them. <a href=\"./algebraic-de-rham-cohomology.html\">De Rham cohomology</a> uses algebraic differential forms, and over $\\mathbb C$ it agrees with singular cohomology with complex coefficients. <a href=\"./crystalline-cohomology.html\">Crystalline cohomology</a> fills the gap at $\\ell=p$. If $X$ is smooth and proper over $\\mathbb Z_p$, two structures determine each other. One is the étale cohomology with coefficients $\\mathbb Q_p$ of its variety over $\\overline{\\mathbb Q}_p$, with the action of the Galois group of $\\mathbb Q_p$. The other is the crystalline cohomology of its reduction with coefficients $\\mathbb Q_p$, with Frobenius and with <a href=\"./algebraic-de-rham-cohomology.html#hodge-filtration\" data-auto-inline-link=\"1\" data-concept-id=\"hodge-filtration\" data-blurb=\"$F^pH^n_{\\mathrm{dR}}$ consists of the classes that can be written with forms of degree at least $p$. For a smooth projective variety over $\\mathbb C$ it is the sum of the pieces $H^{r,n-r}$ with $r\\ge p$ of the Hodge decomposition.\">the Hodge filtration</a> that comes from the de Rham cohomology of $X$. This is a theorem of $p$-adic Hodge theory. It needs an extension of the coefficients to a large ring $B_{\\mathrm{cris}}$.</p>\n<h3>Why not rational coefficients?</h3>\n<p>In characteristic $p$ there is no such cohomology theory with coefficients in $\\mathbb Q$. Serre gave a short reason. The endomorphisms of a supersingular elliptic curve over $\\overline{\\mathbb F}_p$, with fractions allowed, form an algebra $D$ of dimension $4$ over $\\mathbb Q$ in which every nonzero element has an inverse. The algebra $D$, with its multiplication reversed, would act on $H^1$, a $\\mathbb Q$-vector space of dimension $2$. But then $H^1$ would be a vector space over $D$, so its dimension over $\\mathbb Q$ would be a multiple of $4$. For $\\ell\\ne p$ there is no contradiction, because $D\\otimes\\mathbb Q_\\ell$ is the algebra of $2\\times2$ matrices.</p>\n<p>That all these theories still give the same numbers is a reason to look for a common source. This is the idea of <a href=\"./motives.html\">motives</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./crystalline-cohomology.html#p-adic-hodge\">Crystalline cohomology</a> · Period rings $B_{\\mathrm{cris}},B_{\\mathrm{dR}}$ and Fontaine's comparison</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -482,7 +359,44 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./crystalline-cohomology.html#p-adic-hodge\">Crystalline cohomology</a> · Period rings $B_{\\mathrm{cris}},B_{\\mathrm{dR}}$ and Fontaine's comparison</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "coda",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"coda\">\n<h2>7. What comes next</h2>\n<ul>\n<li><a href=\"./etale-fundamental-group.html\">The étale fundamental group</a> collects all finite étale covers of a scheme in one group.</li>\n<li><a href=\"./grothendieck-topologies-sites.html\">Grothendieck topologies</a> are the general form of the étale site.</li>\n<li><a href=\"./galois-representations.html\">Galois representations</a> studies the action of the Galois group on $\\ell$-adic cohomology.</li>\n<li><a href=\"./crystalline-cohomology.html\">Crystalline cohomology</a> is the theory for $\\ell=p$.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

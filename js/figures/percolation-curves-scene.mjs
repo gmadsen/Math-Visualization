@@ -50,7 +50,7 @@ const TABLE = [
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 4, 7, 11, 19, 30, 47, 73, 111, 165, 242, 349, 496, 695, 960, 1308, 1759, 2336, 3062, 3965, 5072, 6413, 8013, 9899, 12090, 14603, 17445, 20618, 24111, 27904, 31967, 36261, 40736, 45336, 50000],
 ];
 export const MAX_N = TABLE.length;
-/** The probability of the crossing at a p on the 0.01 grid. An entry 0 of the table is a chance that rounds to 0, so it stays above 0 here. For p above 1/2 the dual crossing has the probability of 1 − p. @param {number} n @param {number} p */
+/** The probability of the crossing at a p on the 0.01 grid. An entry 0 of the table is a chance that rounds to 0, so it stays above 0 here. For p above 1/2 the dual crossing has the probability of 1 − p. @param {number} n @param {number} p @returns {number} */
 export function crossing(n, p) {
   const k = Math.round(100 * p);
   if (k <= 0) return 0;

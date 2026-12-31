@@ -11,7 +11,7 @@
         "algebraic-structures",
         "lin-spectral-theorem"
       ],
-      "blurb": "The adjacency matrix $A$, degree matrix $D$, and combinatorial Laplacian $L=D-A$ — the discrete analogue of $-\\Delta$, with a real spectrum $0=\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_n$ and the Dirichlet energy form $f^\\top L f = \\sum_{ij\\in E}(f(i)-f(j))^2$.",
+      "blurb": "The Laplacian $L=D-A$ of a graph compares the value at each vertex with the values at its neighbours. $f^{\\mathsf T}Lf$ is the energy, the sum of $(f(i)-f(j))^2$ over the edges. So the eigenvalues are $0=\\lambda_1\\le\\lambda_2\\le\\dots\\le\\lambda_n$.",
       "tags": [
         "foundation"
       ]
@@ -23,7 +23,7 @@
       "prereqs": [
         "adjacency-and-laplacian"
       ],
-      "blurb": "The dimension of $\\ker L$ equals the number of connected components of $G$. Indicator vectors of components span the kernel; conversely $f^\\top L f = 0$ forces $f$ constant on each component.",
+      "blurb": "The multiplicity of the eigenvalue $0$ of $L$ is the number of components of the graph, because a function without energy is constant on each component.",
       "tags": [
         "duality"
       ]
@@ -35,7 +35,7 @@
       "prereqs": [
         "kernel-and-components"
       ],
-      "blurb": "$\\lambda_2$, the algebraic connectivity, is the smoothest mean-zero Dirichlet energy on $G$. It is positive iff $G$ is connected; its eigenvector — the Fiedler vector — sorts vertices for graph bisection."
+      "blurb": "$\\lambda_2$ is the smallest energy of a function whose values have the sum $0$ and whose squares have the sum $1$. It is positive exactly when the graph is connected. The signs of its eigenvector, the Fiedler vector, often show a good cut."
     },
     {
       "id": "cheeger-inequality",
@@ -44,7 +44,7 @@
       "prereqs": [
         "algebraic-connectivity-fiedler"
       ],
-      "blurb": "$\\lambda_2/2 \\le h(G) \\le \\sqrt{2 d \\lambda_2}$ relates the algebraic connectivity to the edge-expansion constant $h(G)$. The proof's upper bound is the spectral sweep cut — a constant-factor approximation algorithm for sparsest cut.",
+      "blurb": "$\\lambda_2/2\\le h(G)\\le\\sqrt{2d\\lambda_2}$ for a $d$-regular graph, where $h(G)$ is the smallest ratio $|\\partial S|/|S|$ of a set with at most half of the vertices. The upper bound comes with a fast method, the sweep cut.",
       "tags": [
         "duality"
       ]
@@ -58,7 +58,7 @@
         "markov-chains",
         "rw-mixing-time"
       ],
-      "blurb": "The walk's transition $P=D^{-1}A$ is similar to $I-\\mathcal{L}$ where $\\mathcal{L}=D^{-1/2}LD^{-1/2}$ is the normalised Laplacian. The spectral gap $\\gamma=\\min(\\nu_2,2-\\nu_n)$ controls mixing time: $t_{\\mathrm{mix}}\\le \\frac{1}{\\gamma}\\log\\frac{1}{\\pi_{\\mathrm{min}}\\varepsilon}$.",
+      "blurb": "The random walk has the matrix $P=D^{-1}A$ with the eigenvalues $1-\\nu_k$, where $\\nu_k$ are the eigenvalues of the normalized Laplacian. The walk forgets its start as fast as $\\rho^t$ gets small, where $\\rho$ is the largest $|1-\\nu_k|$ for $k\\ge2$.",
       "tags": [
         "group-action"
       ]
@@ -70,7 +70,7 @@
       "prereqs": [
         "random-walks-mixing"
       ],
-      "blurb": "$G$ is bipartite iff the normalised Laplacian achieves $\\nu_n=2$. Expander families have a uniform spectral gap; Alon–Boppana gives $\\liminf \\lambda_2(A) \\ge 2\\sqrt{d-1}$, with Ramanujan graphs (LPS construction via Hecke eigenvalues) saturating it.",
+      "blurb": "A connected graph is bipartite exactly when the largest eigenvalue of its normalized Laplacian is $2$. Expanders are families of $d$-regular graphs with $\\lambda_2\\ge c\\gt0$. By Alon and Boppana, $d-2\\sqrt{d-1}$ is the best possible limit, and Ramanujan graphs reach it.",
       "tags": [
         "classification"
       ]
@@ -83,7 +83,7 @@
         "algebraic-connectivity-fiedler",
         "cheeger-inequality"
       ],
-      "blurb": "Embed vertex $i\\mapsto (u_2(i),\\dots,u_{k+1}(i))\\in\\mathbb{R}^k$ via the bottom $k$ non-trivial Laplacian eigenvectors, then run $k$-means. Recovers cluster structure when the bottom-$k$ eigenvalues are nearly $0$.",
+      "blurb": "The eigenvectors for the $k$ smallest eigenvalues give each vertex a point in $\\mathbb R^k$. Vertices of the same dense group get nearby points, which can then be divided into $k$ groups.",
       "tags": [
         "foundation"
       ]
