@@ -1679,6 +1679,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Arithmetic statistics, on the teaching patterns.
+    page: 'arithmetic-statistics.html',
+    interact: [
+      { widget: 'w-ap-cubic', range: '#ap-x' },
+      { widget: 'w-ap-ranks', range: '#ap-r' },
+    ],
+    quiz: 'as-counting-fields',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

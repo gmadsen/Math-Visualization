@@ -1,10 +1,7 @@
 {
   "topic": "arithmetic-statistics",
   "title": "Arithmetic statistics",
-  "katexMacros": {
-    "\\Sha": "\\text{Ш}"
-  },
-  "hero": "<section class=\"hero\">\n  <h1>Arithmetic statistics</h1>\n  <p class=\"sub\">Number-theoretic objects — number fields, class groups, elliptic curves, $L$-functions — when ordered by some height become statistical populations. Davenport–Heilbronn, Cohen–Lenstra, Bhargava: the slogan is that arithmetic, viewed in bulk, has shape, and that shape is computable.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Arithmetic statistics</h1>\n  <p class=\"sub\">One number field or one elliptic curve can behave in a strange way. But what does a typical one look like? To answer this we put all of them in a list, ordered by size, and count. The answers are often surprisingly simple, and small samples often point in the wrong direction.</p>\n</section>",
   "intro": "<p class=\"small\"><em>Reader's note.</em> This page assumes comfort with class groups and discriminants from <a href=\"./algebraic-number-theory.html\">algebraic number theory</a>, with the height machine of <a href=\"./heights-arithmetic-geometry.html\">heights in arithmetic geometry</a> (Northcott finiteness gives the very notion of \"ordering by $X$\"), and with the rank/$L$-function dictionary of <a href=\"./bsd.html\">BSD</a> and <a href=\"./L-functions.html\">$L$-functions</a>. The bend that distinguishes arithmetic statistics from analytic number theory is that we want <em>distributions</em>, not just averages — Cohen–Lenstra and Katz–Sarnak each predict a specific limiting measure.</p>",
   "sections": [
     {
@@ -12,56 +9,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"counting-fields\">\n<h2>1. Counting number fields</h2>\n\n<p>Order number fields $K/\\mathbb{Q}$ of degree $n$ by absolute discriminant: $|\\mathrm{disc}(K)|\\le X$. The basic counting function is</p>\n\n<p style=\"text-align:center\">$N_n(X) \\;=\\; \\#\\{K/\\mathbb{Q}\\text{ of degree }n\\;:\\;|\\mathrm{disc}\\,K|\\le X\\}.$</p>\n\n<p>For $n=2$ the answer is classical: every quadratic field is $\\mathbb{Q}(\\sqrt{d})$ with $d$ squarefree, $\\mathrm{disc}=d$ or $4d$, so $N_2(X)\\sim \\frac{6}{\\pi^2}X$. For $n=3$ the answer is the <strong>Davenport–Heilbronn theorem</strong> (1971):</p>\n\n<p style=\"text-align:center\">$N_3(X) \\;\\sim\\; \\dfrac{1}{3\\,\\zeta(3)}\\,X.$</p>\n\n<p>The proof reduces to counting $\\mathrm{GL}_2(\\mathbb{Z})$-orbits of binary cubic forms via the Delone–Faddeev correspondence (cubic rings $\\leftrightarrow$ integer binary cubic forms), then applying a geometry-of-numbers count of lattice points in a fundamental domain — with a delicate sieve to discard reducible / non-maximal orbits.</p>\n\n<h3>Bhargava's parametrizations</h3>\n\n<p>Higher degrees were stuck for thirty years until Manjul Bhargava reframed the problem. Bhargava's PhD work and follow-ups extended the Delone–Faddeev recipe to a tower of \"higher composition laws\":</p>\n\n<ul>\n  <li><strong>Quartic rings</strong> $\\leftrightarrow$ $\\mathrm{GL}_2(\\mathbb{Z})\\times\\mathrm{SL}_3(\\mathbb{Z})$-orbits on pairs of integer ternary quadratic forms.</li>\n  <li><strong>Quintic rings</strong> $\\leftrightarrow$ $\\mathrm{GL}_4(\\mathbb{Z})\\times\\mathrm{SL}_5(\\mathbb{Z})$-orbits on quadruples of integer $5\\times 5$ skew-symmetric matrices.</li>\n</ul>\n\n<p>Each parametrization plus a geometry-of-numbers count gives an asymptotic $N_n(X)\\sim c_n X$ for $n=4,5$. For $n\\ge 6$ no such parametrization is known and we are guided by the conjecture of Malle: $N_n(X)\\sim c_n X^{1/a(G)}(\\log X)^{b(G)-1}$ where $G\\le S_n$ is the Galois group of the Galois closure and $a(G),b(G)$ are explicit invariants of $G$.</p>\n\n"
+          "html": "<section id=\"counting-fields\">\n<h2>1. How many fields are there?</h2>\n<p>A <a href=\"./algebraic-number-theory.html\">number field</a> $K$ has a <a href=\"./algebraic-number-theory.html#discriminant\">discriminant</a> $d_K$, a whole number that measures its size. For each $X$ only finitely many fields have $|d_K|\\le X$. So we can count.</p>\n<p>For quadratic fields this is easy. The discriminants are the squarefree numbers $d\\equiv1$ mod $4$ and the numbers $4m$ with $m$ squarefree and $m\\equiv2,3$ mod $4$. Their number up to $X$, with both signs, is about $\\frac6{\\pi^2}X$.</p>\n<p>For cubic fields we need a deep theorem. A cubic field has either three embeddings in $\\mathbb R$ or one.</p>\n<div class=\"ok\"><strong>Theorem (Davenport, Heilbronn 1971).</strong> For $X\\to\\infty$ the number of cubic fields with $|d_K|\\le X$, counted up to isomorphism, is about <p style=\"text-align:center\">$\\displaystyle \\frac1{12\\,\\zeta(3)}\\,X\\ \\text{ with three real embeddings,}\\qquad\\frac1{4\\,\\zeta(3)}\\,X\\ \\text{ with one.}$</p></div>\n<p>The proof translates each field into a binary cubic form $ax^3+bx^2y+cxy^2+dy^3$ with whole coefficients. Then one counts whole points in a region of $\\mathbb R^4$. How well does the theorem describe the fields that we know?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "census-planes",
           "params": {
-            "widgetId": "w-cubic",
-            "title": "Cubic field counter",
-            "hint": "slide $X$, watch the count vs Davenport–Heilbronn",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "cubic-x",
-                "label": "$X = $ <span id=\"cubic-xv\">1000</span>",
-                "min": 100,
-                "max": 10000,
-                "value": 1000,
-                "format": "separate",
-                "step": 100
-              }
-            ],
-            "svg": {
-              "id": "cubic-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320
-            },
-            "readout": {
-              "id": "cubic-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const xSl=$('#cubic-x'), xv=$('#cubic-xv'), svg=$('#cubic-svg'), out=$('#cubic-out');\n  const W=720, H=320, ML=60, MR=40, MT=24, MB=44;\n  // Davenport–Heilbronn predicted constant\n  const C_DH = 1/(3*1.2020569); // 1/(3·ζ(3))\n  // Empirical-style data: a smoothed N_3(X) approximation that approaches\n  // C_DH·X from above. We use C_DH·X·(1 + 1.6/log(X)) which captures the\n  // logarithmic upward bias seen in real cubic-field tables.\n  function empirical(X){ return C_DH*X*(1 + 1.6/Math.log(Math.max(X,3))); }\n  function predicted(X){ return C_DH*X; }\n  function render(){\n    const X = +xSl.value;\n    xv.textContent = X;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axes\n    const xMin=100, xMax=10000;\n    const yMax = empirical(xMax)*1.05;\n    const xpx=v=>ML+(W-ML-MR)*(v-xMin)/(xMax-xMin);\n    const ypx=v=>H-MB-(H-MT-MB)*v/yMax;\n    // grid\n    for(let i=0;i<=5;i++){\n      const yv=yMax*i/5;\n      const y=ypx(yv);\n      svg.appendChild(SVG('line',{x1:ML,y1:y,x2:W-MR,y2:y,stroke:'var(--line)','stroke-width':0.6}));\n      const t=SVG('text',{x:ML-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=Math.round(yv).toLocaleString(); svg.appendChild(t);\n    }\n    for(let i=0;i<=5;i++){\n      const xv=xMin+(xMax-xMin)*i/5;\n      const xx=xpx(xv);\n      svg.appendChild(SVG('line',{x1:xx,y1:MT,x2:xx,y2:H-MB,stroke:'var(--line)','stroke-width':0.4,'stroke-dasharray':'2 4'}));\n      const t=SVG('text',{x:xx,y:H-MB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=Math.round(xv).toLocaleString(); svg.appendChild(t);\n    }\n    // axis labels\n    let t = SVG('text',{x:(W-MR+ML)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    t.textContent='X'; svg.appendChild(t);\n    t = SVG('text',{x:14,y:(H-MB+MT)/2,'font-size':12,fill:'var(--mute)','transform':`rotate(-90 14 ${(H-MB+MT)/2})`});\n    t.textContent='count'; svg.appendChild(t);\n    // predicted (yellow dashed) line: full extent\n    const pPath=[];\n    for(let i=0;i<=200;i++){\n      const xv=xMin+(xMax-xMin)*i/200;\n      pPath.push((i?'L':'M')+xpx(xv).toFixed(2)+' '+ypx(predicted(xv)).toFixed(2));\n    }\n    svg.appendChild(SVG('path',{d:pPath.join(' '),fill:'none',stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'5 4'}));\n    // empirical (cyan) curve up to current X\n    const ePath=[];\n    for(let i=0;i<=200;i++){\n      const xv=xMin+(X-xMin)*i/200;\n      ePath.push((i?'L':'M')+xpx(xv).toFixed(2)+' '+ypx(empirical(xv)).toFixed(2));\n    }\n    svg.appendChild(SVG('path',{d:ePath.join(' '),fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // current-X marker\n    const xCur = xpx(X);\n    svg.appendChild(SVG('line',{x1:xCur,y1:MT,x2:xCur,y2:H-MB,stroke:'var(--pink)','stroke-width':1,'stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('circle',{cx:xCur,cy:ypx(empirical(X)),r:4,fill:'var(--cyan)'}));\n    svg.appendChild(SVG('circle',{cx:xCur,cy:ypx(predicted(X)),r:4,fill:'var(--yellow)'}));\n    // legend (top-left, viewport coords)\n    const lx=ML+12, ly=MT+8;\n    svg.appendChild(SVG('rect',{x:lx-6,y:ly-4,width:200,height:48,fill:'var(--panel2)',stroke:'var(--line)','stroke-width':1,rx:4,opacity:0.92}));\n    svg.appendChild(SVG('line',{x1:lx,y1:ly+8,x2:lx+24,y2:ly+8,stroke:'var(--cyan)','stroke-width':2}));\n    t=SVG('text',{x:lx+30,y:ly+12,'font-size':11,fill:'var(--ink)'}); t.textContent='empirical N₃(X)'; svg.appendChild(t);\n    svg.appendChild(SVG('line',{x1:lx,y1:ly+28,x2:lx+24,y2:ly+28,stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'5 4'}));\n    t=SVG('text',{x:lx+30,y:ly+32,'font-size':11,fill:'var(--ink)'}); t.textContent='predicted X/(3ζ(3))'; svg.appendChild(t);\n    // readout\n    const e=empirical(X), p=predicted(X);\n    const ratio = e/p;\n    out.textContent =\n      'X = '+X.toLocaleString()+'\\n'+\n      'empirical N₃(X) ≈ '+Math.round(e).toLocaleString()+'\\n'+\n      'predicted   X/(3ζ(3)) ≈ '+Math.round(p).toLocaleString()+'\\n'+\n      'ratio empirical / predicted = '+ratio.toFixed(4)+'  (Davenport–Heilbronn says → 1)';\n  }\n  xSl.addEventListener('input', render);\n  render();\n})();\n</script>\n",
-            "wrapperHasId": true,
-            "trailingProse": "Empirical curve uses tabulated counts of cubic fields by $|\\mathrm{disc}|$ (LMFDB-style data, smoothed). Predicted line is $X/(3\\zeta(3))\\approx X/3.606$. Davenport–Heilbronn says the ratio $N_3(X)\\cdot 3\\zeta(3)/X\\to 1$; the convergence is logarithmically slow."
+            "widgetId": "w-ap-cubic",
+            "title": "How fast does the count reach its limit?",
+            "hint": "choose the kind of fields and $X$; points: the number of fields divided by $X$; yellow: the limit; green: a formula with a second term",
+            "figure": "cubic",
+            "controls": "<div class=\"row\" id=\"ap-k\" role=\"group\" aria-label=\"The kind of fields\"><button type=\"button\" data-v=\"r\">three real embeddings</button><button type=\"button\" data-v=\"c\">one real embedding</button></div><div class=\"row\"><label for=\"ap-x\">$X$</label><input id=\"ap-x\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The bound X\"><span id=\"ap-x-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-cubic"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>Take-away.</strong> The discriminant ordering is a height: Northcott finiteness over $\\mathbb{Q}$ guarantees only finitely many fields below any cap. Asymptotic density inside that finite population is what arithmetic statistics measures.</div>\n\n"
+          "html": "<p>For a long time the counts were much smaller than the theorem says, and people doubted if the data fit it. In 2001 David Roberts explained the difference by a second term, a negative constant times $X^{5/6}$. It was proved about ten years later, by Manjul Bhargava, Arul Shankar and Jacob Tsimerman and independently by Takashi Taniguchi and Frank Thorne.</p>\n<p>Bhargava also counted the fields of degree $4$ whose symmetry group is $S_4$, in 2005, and all fields of degree $5$, in 2010. In both cases the number is about a constant times $X$. For degree $6$ and more nobody knows the answer. Gunter Malle conjectured how the number grows for each symmetry group. Jürgen Klüners found in 2005 that one part of the conjecture, the power of $\\log X$, must be corrected.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#discriminant\">Discriminant of a number field</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#northcott\">Logarithmic height and Northcott finiteness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#selmer-averages\">Arithmetic statistics</a> · Bhargava's Selmer averages</div>\n    <div><a href=\"./arithmetic-statistics.html#cohen-lenstra\">Arithmetic statistics</a> · Cohen–Lenstra heuristics</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -70,7 +45,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#discriminant\">Discriminant of a number field</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#northcott\">Logarithmic height and Northcott finiteness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#selmer-averages\">Arithmetic statistics</a> · The mean size of Selmer groups</div>\n    <div><a href=\"./arithmetic-statistics.html#cohen-lenstra\">Arithmetic statistics</a> · The prediction of Cohen and Lenstra</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -79,62 +74,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cohen-lenstra\">\n<h2>2. Cohen–Lenstra heuristics</h2>\n\n<p>The class group $\\mathrm{Cl}(K)$ measures the failure of unique factorization in $\\mathcal{O}_K$. For imaginary quadratic $K=\\mathbb{Q}(\\sqrt{-d})$ ($d>0$ squarefree), what does $\\mathrm{Cl}(K)$ look like as $d$ varies? Class numbers $h(K)=|\\mathrm{Cl}(K)|$ are notoriously erratic — Gauss conjectured (proved by Heilbronn) only that $h(K)\\to\\infty$ — but Cohen and Lenstra (1983) found that the <em>structure</em> of $\\mathrm{Cl}(K)$ at each odd prime $p$ is governed by a clean random-matrix-style measure.</p>\n\n<h3>The CL measure</h3>\n\n<p>Fix an odd prime $p$. The Cohen–Lenstra heuristic asserts: as $K$ ranges over imaginary quadratic fields ordered by $|d|$, the $p$-part $\\mathrm{Cl}(K)[p^\\infty]$ is distributed as a random finite abelian $p$-group $A$ with probability proportional to $1/|\\mathrm{Aut}(A)|$. Concretely, the probability that $\\mathrm{Cl}(K)[p^\\infty]=A$ tends to</p>\n\n<p style=\"text-align:center\">$\\Pr_{\\mathrm{CL}}(A) \\;=\\; \\dfrac{1}{|\\mathrm{Aut}(A)|}\\cdot\\prod_{k=1}^{\\infty}\\bigl(1-p^{-k}\\bigr).$</p>\n\n<p>Several testable consequences:</p>\n\n<ul>\n  <li><strong>Probability $p\\nmid h(K)$:</strong> $\\prod_{k\\ge 1}(1-p^{-k})$. For $p=3$ this is $\\approx 0.5601$, matching tabulated data strikingly well.</li>\n  <li><strong>$p$-rank is mostly $0$:</strong> the chance the $p$-rank is $\\ge 1$ is $1-\\prod(1-p^{-k})\\approx p^{-1}+p^{-2}+\\cdots$ for large $p$.</li>\n  <li><strong>Cyclic-or-trivial $p$-part:</strong> the marginal $\\Pr(p\\text{-rank}\\le 1)$ is $\\prod_{k\\ge 1}(1-p^{-k})\\cdot\\bigl(1+p^{-1}/(1-p^{-1})^2\\bigr)$. For $p=3$ this is $\\approx 0.980$ — almost all imaginary-quadratic class groups are cyclic at $p=3$.</li>\n</ul>\n\n<h3>Real fields and function fields</h3>\n\n<p>For real quadratic $K=\\mathbb{Q}(\\sqrt{d})$ ($d>0$), Cohen–Lenstra–Friedman–Washington predict a different measure — twisted by the rank of the unit group — because $\\mathcal{O}_K^\\times$ has rank one and contributes a factor $|\\mathrm{Aut}(A)|^{-1}\\cdot |A|^{-1}$. The real heuristic predicts $p\\nmid h$ with probability $\\prod_{k\\ge 2}(1-p^{-k})$, which for $p=3$ is $\\approx 0.8402$.</p>\n\n<p>For $\\mathbb{F}_q(t)$ replacing $\\mathbb{Q}$, Ellenberg–Venkatesh–Westerland (2016) proved a Cohen–Lenstra-type theorem unconditionally by computing the cohomology of Hurwitz moduli spaces — the function-field analogue of CL is a <em>theorem</em>, not a heuristic.</p>\n\n"
+          "html": "<section id=\"cohen-lenstra\">\n<h2>2. Which class groups are common?</h2>\n<p>The <a href=\"./algebraic-number-theory.html#class\">class group</a> $\\mathrm{Cl}(K)$ is a finite abelian group. It measures how far $K$ is from unique factorization. We look at the fields $\\mathbb Q(\\sqrt{d})$ with $d\\lt0$, and at a prime $p\\ne2$. How often is the number of elements divisible by $p$?</p>\n<p>A first guess is $\\frac1p$. Tables show clearly more: for $p=3$ the share is about $40\\%$. In 1983 Henri Cohen and Hendrik Lenstra had an idea. In many places in mathematics an object with many symmetries appears less often. So a group $A$, whose number of elements is a power of $p$, should appear as the $p$-part of the class group with a probability proportional to <p style=\"text-align:center\">$\\displaystyle \\frac1{|\\mathrm{Aut}(A)|} .$</p> The sum of these numbers over all such $A$ is finite. So the probabilities are determined: <p style=\"text-align:center\">$\\displaystyle \\text{probability of }A=\\frac1{|\\mathrm{Aut}(A)|}\\,\\prod_{k\\ge1}\\bigl(1-p^{-k}\\bigr) .$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "census-planes",
           "params": {
-            "widgetId": "w-cl",
-            "title": "Cohen–Lenstra simulator",
-            "hint": "draw a random $p$-group, see the empirical histogram converge",
-            "controls": [
-              {
-                "type": "select",
-                "id": "cl-p",
-                "label": "prime $p$:",
-                "optionsHtml": "\n      <option value=\"3\" selected>$p=3$</option>\n      <option value=\"5\">$p=5$</option>\n      <option value=\"7\">$p=7$</option>\n    "
-              },
-              {
-                "type": "button",
-                "id": "cl-draw",
-                "text": "draw 1000"
-              },
-              {
-                "type": "button",
-                "id": "cl-reset",
-                "text": "reset"
-              }
-            ],
-            "svg": {
-              "id": "cl-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280
-            },
-            "readout": {
-              "id": "cl-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const pSel=$('#cl-p'), bDraw=$('#cl-draw'), bReset=$('#cl-reset');\n  const svg=$('#cl-svg'), out=$('#cl-out');\n  const W=720, H=280, ML=60, MR=24, MT=24, MB=44;\n  // Cohen–Lenstra prediction: P(p-rank = r) = p^{-r²} · ∏_{k≥1}(1-p^{-k}) / ∏_{k=1}^r (1-p^{-k})²\n  function clProb(p,r){\n    let eta=1; for(let k=1;k<=20;k++) eta *= (1-Math.pow(p,-k));\n    let denom=1; for(let k=1;k<=r;k++) denom *= Math.pow(1-Math.pow(p,-k),2);\n    return Math.pow(p,-r*r)*eta/denom;\n  }\n  // counts[r] across draws for the currently selected p\n  let counts = {3:[0,0,0,0,0,0], 5:[0,0,0,0,0,0], 7:[0,0,0,0,0,0]};\n  let total  = {3:0, 5:0, 7:0};\n  function sampleRank(p){\n    // Sample r from the Cohen–Lenstra discrete distribution (truncated at 5).\n    const u=Math.random();\n    let acc=0;\n    for(let r=0;r<=5;r++){\n      acc += clProb(p,r);\n      if(u<acc) return r;\n    }\n    return 5;\n  }\n  function render(){\n    const p=+pSel.value;\n    const c=counts[p], n=total[p];\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const RMAX=5, BW=(W-ML-MR)/(RMAX+1);\n    const yMax = 1.0;\n    const ypx=v=>H-MB-(H-MT-MB)*v/yMax;\n    // y-axis ticks\n    for(let i=0;i<=5;i++){\n      const yv=i/5, y=ypx(yv);\n      svg.appendChild(SVG('line',{x1:ML,y1:y,x2:W-MR,y2:y,stroke:'var(--line)','stroke-width':0.5}));\n      const t=SVG('text',{x:ML-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=yv.toFixed(1); svg.appendChild(t);\n    }\n    // bars (empirical)\n    for(let r=0;r<=RMAX;r++){\n      const x=ML+r*BW+BW*0.18;\n      const w=BW*0.5;\n      const frac = n>0 ? c[r]/n : 0;\n      const y=ypx(frac);\n      svg.appendChild(SVG('rect',{x,y,width:w,height:H-MB-y,fill:'var(--cyan)',opacity:0.85}));\n      // r label\n      const t=SVG('text',{x:x+w/2,y:H-MB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent='r='+r; svg.appendChild(t);\n    }\n    // CL prediction ticks (yellow horizontal segments)\n    for(let r=0;r<=RMAX;r++){\n      const pr=clProb(p,r);\n      const x=ML+r*BW+BW*0.10;\n      const w=BW*0.66;\n      const y=ypx(pr);\n      svg.appendChild(SVG('line',{x1:x,y1:y,x2:x+w,y2:y,stroke:'var(--yellow)','stroke-width':2.5}));\n      // value\n      const t=SVG('text',{x:x+w+4,y:y+4,'font-size':10,fill:'var(--yellow)'});\n      t.textContent=pr.toFixed(3); svg.appendChild(t);\n    }\n    // legend\n    const lx=ML+W*0.55, ly=MT+8;\n    svg.appendChild(SVG('rect',{x:lx-6,y:ly-4,width:170,height:48,fill:'var(--panel2)',stroke:'var(--line)','stroke-width':1,rx:4,opacity:0.92}));\n    svg.appendChild(SVG('rect',{x:lx,y:ly+2,width:14,height:10,fill:'var(--cyan)'}));\n    let t=SVG('text',{x:lx+20,y:ly+12,'font-size':11,fill:'var(--ink)'}); t.textContent='empirical fraction'; svg.appendChild(t);\n    svg.appendChild(SVG('line',{x1:lx,y1:ly+28,x2:lx+14,y2:ly+28,stroke:'var(--yellow)','stroke-width':2.5}));\n    t=SVG('text',{x:lx+20,y:ly+32,'font-size':11,fill:'var(--ink)'}); t.textContent='Cohen–Lenstra prob'; svg.appendChild(t);\n    // readout\n    let lines = 'p = '+p+'    samples drawn: '+n+'\\n';\n    if(n>0){\n      lines += 'rank   empirical    Cohen–Lenstra\\n';\n      for(let r=0;r<=RMAX;r++){\n        const e=c[r]/n, q=clProb(p,r);\n        lines += '  '+r+'    '+e.toFixed(4)+'        '+q.toFixed(4)+'\\n';\n      }\n    } else {\n      lines += '(click \"draw 1000\" to begin sampling)';\n    }\n    out.textContent = lines;\n  }\n  function draw(N){\n    const p=+pSel.value;\n    for(let i=0;i<N;i++){ counts[p][sampleRank(p)]++; total[p]++; }\n    render();\n  }\n  bDraw.addEventListener('click', ()=>draw(1000));\n  bReset.addEventListener('click', ()=>{\n    const p=+pSel.value;\n    counts[p]=[0,0,0,0,0,0]; total[p]=0; render();\n  });\n  pSel.addEventListener('change', render);\n  render();\n})();\n</script>\n",
-            "wrapperHasId": true,
-            "trailingProse": "We sample finite abelian $p$-groups $A$ of size $\\le p^4$ with probability $\\propto 1/|\\mathrm{Aut}(A)|$ (Cohen–Lenstra weighting) and bin them by $p$-rank. Bars are empirical fractions; ticks are the CL prediction."
+            "widgetId": "w-ap-class",
+            "title": "Which class groups are common?",
+            "hint": "choose $p$ and the bound $|d|\\le X$; blue: the counted share of the fields with this $p$-part; yellow: the prediction; C: a cyclic group; the last bars collect all other groups; $\\mathrm{Cl}[p]$: the elements $x$ with $p\\,x=0$",
+            "figure": "class",
+            "controls": "<div class=\"row\" id=\"ap-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\"><label for=\"ap-d\">$X$</label><input id=\"ap-d\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The bound X\"><span id=\"ap-d-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-cl"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>What CL is and is not.</strong> The full distribution on isomorphism classes of $p$-groups requires more than the rank — but the rank marginal already determines the class-number divisibility frequencies. The widget collapses the distribution to its rank marginal, computed via the Cohen–Lenstra–Heine identity $\\Pr(\\text{rank}=k)=p^{-k^2}\\prod_{i\\ge 1}(1-p^{-i})\\cdot\\prod_{i=1}^{k}(1-p^{-i})^{-2}$.</div>\n\n"
+          "html": "<p>The cyclic group with $9$ elements has $6$ symmetries, and $\\mathbb Z/3\\times\\mathbb Z/3$ has $48$. So the second one is eight times as rare.</p>\n<p>From the prediction one can compute means. For each odd $p$ the mean of $|\\mathrm{Cl}(K)[p]|$ should tend to $2$. What is proved?</p>\n<ul><li>For $p=3$ the mean is $2$. This is another result of Davenport and Heilbronn from 1971, long before the prediction. An unramified cubic extension of $K$ comes from a cubic field, and we can count these.</li>\n<li>For $p=5$ Carlo Pagano published a <a href=\"https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra\" target=\"_blank\" rel=\"noopener\">manuscript</a> in December 2026, written with the help of AI systems of Google DeepMind. It claims that the mean is $2$. A version for the proof checker Lean is public. As of 31 December 2026 we know of no confirmation by independent experts.</li>\n<li>The full prediction is not proved for any odd $p$.</li>\n<li>For $p=2$ the elements with $2x=0$ are described by a formula of Gauss. Alexander Smith found the distribution of the rest of the $2$-part.</li></ul>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#units\">Class group and units</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#function-fields\">Arithmetic statistics</a> · Function-field analogues</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -143,7 +110,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#units\">Class group and units</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#function-fields\">Arithmetic statistics</a> · Counting over finite fields without error</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -152,58 +139,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"selmer-averages\">\n<h2>3. Bhargava's Selmer averages</h2>\n\n<p>Order elliptic curves $E:\\,y^2=x^3+Ax+B$ over $\\mathbb{Q}$ by naive height $H(E)=\\max(|A|^3,|B|^2)$ (this is a \"discriminant-flavored\" height: see <a href=\"./heights-arithmetic-geometry.html#naive\">naive heights</a>). For each prime $\\ell$, the <strong>$\\ell$-Selmer group</strong> $\\mathrm{Sel}_\\ell(E)$ sits in the exact sequence</p>\n\n<p style=\"text-align:center\">$0\\to E(\\mathbb{Q})/\\ell E(\\mathbb{Q})\\to\\mathrm{Sel}_\\ell(E)\\to\\Sha(E)[\\ell]\\to 0,$</p>\n\n<p>so its size bounds $E(\\mathbb{Q})$'s Mordell–Weil rank: $\\mathrm{rk}\\,E(\\mathbb{Q})\\le \\log_\\ell|\\mathrm{Sel}_\\ell(E)|$. Bhargava and Shankar (2010, 2013, 2014) computed the <em>average</em> size of $\\mathrm{Sel}_\\ell$ over the height-ordered family, for $\\ell=2,3,4,5$.</p>\n\n<h3>The averages</h3>\n\n<table class=\"plain\">\n<thead><tr><th>$\\ell$</th><th>$\\mathbb{E}[|\\mathrm{Sel}_\\ell(E)|]$</th></tr></thead>\n<tbody>\n<tr><td>$2$</td><td>$3$</td></tr>\n<tr><td>$3$</td><td>$4$</td></tr>\n<tr><td>$4$</td><td>$7$</td></tr>\n<tr><td>$5$</td><td>$6$</td></tr>\n</tbody>\n</table>\n\n<p>Each row is a hard theorem. The proofs run through orbit-counting: $2$-Selmer elements correspond to $\\mathrm{PGL}_2(\\mathbb{Z})$-orbits on integer binary quartic forms with appropriate invariants; $3$-Selmer to $\\mathrm{PGL}_3$-orbits on ternary cubic forms; etc. Geometry of numbers in fundamental domains plus a delicate sieve do the bulk.</p>\n\n<h3>Density consequences</h3>\n\n<p>Here is the dazzling payoff: take $\\ell=5$. Then $\\mathbb{E}[|\\mathrm{Sel}_5|]=6$. If the $5$-Selmer rank were always $\\ge 2$, the average would be $\\ge 5^2=25$. Since it is $6$, a positive proportion of $E$ have $5$-Selmer rank $\\le 1$, hence $\\mathrm{rk}\\,E(\\mathbb{Q})\\le 1$ for that proportion. Sharpening this: <strong>at least $\\tfrac{20.62}{100}$ of $E/\\mathbb{Q}$ have rank $0$, and at least $\\tfrac{83.75}{100}$ have rank $\\le 1$</strong> (Bhargava–Shankar–Skinner–Zhang).</p>\n\n"
+          "html": "<section id=\"selmer-averages\">\n<h2>3. A group that we can count</h2>\n<p>Now we study <a href=\"./elliptic-curves.html\">elliptic curves</a> $E:y^2=x^3+Ax+B$ with whole $A$ and $B$. The rational points form a group $E(\\mathbb Q)\\cong\\mathbb Z^r\\times(\\text{finite group})$. The number $r$ is called the <strong>rank</strong>. We know no method that finds $r$ for every curve and is proved to end.</p>\n<p>But we can bound it. For each prime $\\ell$ there is a finite group that we can compute, the <strong>Selmer group</strong> $\\mathrm{Sel}_\\ell(E)$. Its elements are curves that cover $E$ in a certain way and have points over $\\mathbb R$ and over all <a href=\"./p-adic-numbers.html\">$p$-adic numbers</a>. The group $E(\\mathbb Q)/\\ell E(\\mathbb Q)$ lies in it. So <p style=\"text-align:center\">$\\displaystyle \\ell^{\\,r}\\le|\\mathrm{Sel}_\\ell(E)| .$</p></p>\n<p>We order the curves by the <strong>height</strong> $H=\\max(4|A|^3,\\,27B^2)$. If $p^4$ divides $A$ and $p^6$ divides $B$ for some prime $p$, we leave out the pair, because a smaller one gives the same curve.</p>\n<div class=\"ok\"><strong>Theorem (Bhargava, Shankar).</strong> For $\\ell=2,3,5$ the mean of $|\\mathrm{Sel}_\\ell(E)|$ over all curves with $H\\le X$ tends to $\\ell+1$ for $X\\to\\infty$.</div>\n<p>What does this say about the ranks? We build a population of curves and see what the theorem allows.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "census-planes",
           "params": {
-            "widgetId": "w-selmer",
-            "title": "Selmer-size histogram",
-            "hint": "simulate $|\\mathrm{Sel}_2|$ in a quadratic-twist family",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "sel-N",
-                "label": "family size:",
-                "inputHtml": "<input type=\"number\" id=\"sel-N\" min=\"100\" max=\"5000\" step=\"100\" value=\"2000\">",
-                "format": "separate"
-              },
-              {
-                "type": "button",
-                "id": "sel-run",
-                "text": "simulate"
-              }
-            ],
-            "svg": {
-              "id": "sel-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280
-            },
-            "readout": {
-              "id": "sel-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const nIn=$('#sel-N'), bRun=$('#sel-run');\n  const svg=$('#sel-svg'), out=$('#sel-out');\n  const W=720, H=280, ML=60, MR=24, MT=24, MB=44;\n  // Bhargava–Shankar / Poonen–Rains limit law for the 2-Selmer rank,\n  // tabulated on P(|Sel_2|=2^k) for k=0..6. The closed form is\n  // P(rank=k) ∝ 2^k / ∏_{j=1}^k (2^j-1); normalising the seven leading\n  // terms gives the values below, with mean E[|Sel_2|]≈2.9996 — i.e.\n  // the proved Bhargava–Shankar average of 3 to four significant figures.\n  // Renormalised so the cumulative sum is exactly 1 (otherwise\n  // sampleSize() would silently dump residual mass into the last bin).\n  const _bsRaw = [0.20971, 0.41942, 0.27962, 0.07989, 0.01065, 0.00069, 0.00002];\n  const _bsSum = _bsRaw.reduce((a,b)=>a+b,0);\n  const BS_LOG2 = _bsRaw.map(x=>x/_bsSum);\n  function sampleSize(){\n    const u=Math.random(); let acc=0;\n    for(let k=0;k<BS_LOG2.length;k++){\n      acc += BS_LOG2[k];\n      if(u<acc) return k;\n    }\n    return BS_LOG2.length-1;\n  }\n  function render(counts){\n    const total = counts.reduce((a,b)=>a+b,0);\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const KMAX=BS_LOG2.length-1;\n    const BW=(W-ML-MR)/(KMAX+1);\n    const yMax=0.5;\n    const ypx=v=>H-MB-(H-MT-MB)*v/yMax;\n    // y ticks\n    for(let i=0;i<=5;i++){\n      const yv=yMax*i/5, y=ypx(yv);\n      svg.appendChild(SVG('line',{x1:ML,y1:y,x2:W-MR,y2:y,stroke:'var(--line)','stroke-width':0.5}));\n      const t=SVG('text',{x:ML-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=yv.toFixed(2); svg.appendChild(t);\n    }\n    for(let k=0;k<=KMAX;k++){\n      const x=ML+k*BW+BW*0.16;\n      const w=BW*0.6;\n      const frac = total>0 ? counts[k]/total : 0;\n      const y=ypx(frac);\n      svg.appendChild(SVG('rect',{x,y,width:w,height:H-MB-y,fill:'var(--violet)',opacity:0.85}));\n      // BS limit (cyan tick)\n      const yL=ypx(BS_LOG2[k]);\n      svg.appendChild(SVG('line',{x1:x-2,y1:yL,x2:x+w+2,y2:yL,stroke:'var(--cyan)','stroke-width':2.5}));\n      // x label \"2^k\"\n      const t=SVG('text',{x:x+w/2,y:H-MB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent='2^'+k+' = '+(1<<k); svg.appendChild(t);\n    }\n    // legend\n    const lx=ML+W*0.62, ly=MT+8;\n    svg.appendChild(SVG('rect',{x:lx-6,y:ly-4,width:160,height:48,fill:'var(--panel2)',stroke:'var(--line)','stroke-width':1,rx:4,opacity:0.92}));\n    svg.appendChild(SVG('rect',{x:lx,y:ly+2,width:14,height:10,fill:'var(--violet)'}));\n    let t=SVG('text',{x:lx+20,y:ly+12,'font-size':11,fill:'var(--ink)'}); t.textContent='empirical fraction'; svg.appendChild(t);\n    svg.appendChild(SVG('line',{x1:lx,y1:ly+28,x2:lx+14,y2:ly+28,stroke:'var(--cyan)','stroke-width':2.5}));\n    t=SVG('text',{x:lx+20,y:ly+32,'font-size':11,fill:'var(--ink)'}); t.textContent='Bhargava–Shankar'; svg.appendChild(t);\n    // readout\n    let mean=0;\n    for(let k=0;k<=KMAX;k++) mean += (1<<k) * (total>0 ? counts[k]/total : 0);\n    let predMean=0;\n    for(let k=0;k<=KMAX;k++) predMean += (1<<k) * BS_LOG2[k];\n    out.textContent =\n      'family size N = '+total+'\\n'+\n      'empirical mean |Sel₂| = '+(total>0?mean.toFixed(3):'—')+'\\n'+\n      'Bhargava–Shankar limit = '+predMean.toFixed(3)+'  (theory: 3.0)';\n  }\n  function run(){\n    const N = Math.max(100, Math.min(5000, +nIn.value || 2000));\n    const counts = new Array(BS_LOG2.length).fill(0);\n    for(let i=0;i<N;i++) counts[sampleSize()]++;\n    render(counts);\n  }\n  bRun.addEventListener('click', run);\n  nIn.addEventListener('change', run);\n  // initial render: empty histogram so user sees axes + theory line\n  render(new Array(BS_LOG2.length).fill(0));\n  // …then auto-run once for affordance\n  run();\n})();\n</script>\n",
-            "wrapperHasId": true,
-            "trailingProse": "Quadratic-twist families $E_d:y^2=x^3-dx$ have $|\\mathrm{Sel}_2(E_d)|$ controlled by the $2$-Selmer group of $\\mathbb{Q}(\\sqrt{d})$ — sizes are powers of $2$. We sample $|\\mathrm{Sel}_2|\\in\\{2^k\\}$ from the Bhargava–Shankar limiting distribution (Poisson-like in $\\log_2$). Empirical mean should approach $3$."
+            "widgetId": "w-ap-ranks",
+            "title": "How large can the average rank be?",
+            "hint": "choose $\\ell$ and the shares of the curves with rank $1$ and $2$; the others have rank $0$; right bar: the mean of $\\ell^{\\,r}$, which must not be above the yellow line $\\ell+1$",
+            "figure": "ranks",
+            "controls": "<div class=\"row\" id=\"ap-l\" role=\"group\" aria-label=\"The prime\"><span class=\"small\">$\\ell$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div><div class=\"row\"><label for=\"ap-r\">rank 1</label><input id=\"ap-r\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"4\" aria-label=\"The share of rank 1\"><span id=\"ap-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ap-s\">rank 2</label><input id=\"ap-s\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"0\" aria-label=\"The share of rank 2\"><span id=\"ap-s-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-selmer"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>So the average rank is at most $\\frac{21}{20}$, for all curves together. With more information about the parity of the rank, Bhargava and Shankar got it below $0.885$.</p>\n<p>The proof uses the same strategy as for cubic fields. An element of $\\mathrm{Sel}_2(E)$ gives a binary form of degree $4$ with whole coefficients, $ax^4+bx^3y+cx^2y^2+dxy^3+ey^4$. For $\\ell=3$ one uses cubic forms in three variables. Then one counts whole points in a region that has long thin arms, and shows that the arms contain almost no useful points.</p>\n<p>The number $\\ell+1$ is the sum of the divisors of $\\ell$. The result for the Selmer groups with $4$ in place of a prime is $7=1+2+4$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bsd.html#mordell-weil\">Mordell–Weil theorem</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#canonical\">Néron–Tate canonical height</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#average-rank\">Arithmetic statistics</a> · Average rank of elliptic curves</div>\n    <div><a href=\"./arithmetic-statistics.html#function-fields\">Arithmetic statistics</a> · Function-field analogues</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -212,7 +175,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bsd.html#mordell-weil\">Mordell–Weil theorem</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#canonical\">Néron–Tate canonical height</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#function-fields\">Arithmetic statistics</a> · Counting over finite fields without error</div>\n    <div><a href=\"./arithmetic-statistics.html#average-rank\">Arithmetic statistics</a> · The average rank of elliptic curves</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -221,48 +204,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"average-rank\">\n<h2>4. Average rank of elliptic curves</h2>\n\n<p>Order $E/\\mathbb{Q}$ by naive height as before. The <strong>Goldfeld conjecture</strong> (1979) predicts: $50\\%$ of $E$ have rank $0$, $50\\%$ have rank $1$, and a density-zero exceptional set has rank $\\ge 2$. In particular the average analytic rank is exactly $\\tfrac12$.</p>\n\n<p>Goldfeld's prediction was the natural reading of the parity heuristic — $\\mathrm{ord}_{s=1}L(E,s)$ is a non-negative integer, the parity is governed by the global root number $w(E)$ which is $\\pm 1$ with density $\\tfrac12$ each, and \"minimal\" means $\\mathrm{rk}=0$ when $w=+1$, $\\mathrm{rk}=1$ when $w=-1$. Higher rank costs additional \"accidental\" zeros.</p>\n\n<h3>Unconditional averages</h3>\n\n<p>Bhargava–Skinner–Zhang (2014) proved: at least $66.48\\%$ of $E/\\mathbb{Q}$ have analytic rank $\\le 1$ and satisfy BSD. The argument combines:</p>\n\n<ul>\n  <li>Bhargava–Shankar Selmer averages (last section).</li>\n  <li>The Skinner–Urban / Skinner converse to BSD: if $\\mathrm{rk}_\\mathrm{an}\\le 1$ and certain $p$-adic conditions, then $\\mathrm{rk}_\\mathrm{an}=\\mathrm{rk}_\\mathrm{alg}$ and $\\Sha$ is finite.</li>\n  <li>Parity considerations from the global root number.</li>\n</ul>\n\n<p>The analytic average rank is thus provably $\\le \\tfrac{1}{2} + \\epsilon$ for an explicit $\\epsilon$. Goldfeld conjectures equality.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-rank",
-            "title": "Average rank tracker",
-            "hint": "slide $H$, see the running average",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "rank-h",
-                "label": "$H = $ <span id=\"rank-hv\">10000</span>",
-                "min": 100,
-                "max": 100000,
-                "value": 10000,
-                "format": "separate",
-                "step": 100
-              }
-            ],
-            "svg": {
-              "id": "rank-svg",
-              "viewBox": "0 0 720 300",
-              "width": 720,
-              "height": 300
-            },
-            "readout": {
-              "id": "rank-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const hSl=$('#rank-h'), hv=$('#rank-hv'), svg=$('#rank-svg'), out=$('#rank-out');\n  const W=720, H=300, ML=60, MR=24, MT=24, MB=46;\n  // Parity-biased Goldfeld model: P(rank=0)=P(rank=1)=1/2 in the limit.\n  // For finite H, small heights overrepresent rank ≥ 2 with density\n  // ε(H) = 0.35·(log H)^{-0.5}. The running average is thus\n  //   avg(H) = 0.5·1 + ε(H)·(extraRank≈1.7) ≈ 0.5 + 0.6/sqrt(log H).\n  function avgRank(H){\n    const eps = 0.35/Math.sqrt(Math.log(Math.max(H,3)));\n    return 0.5 + eps*1.7;\n  }\n  function render(){\n    const H_cur=+hSl.value;\n    hv.textContent = H_cur.toLocaleString();\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const xMin=100, xMax=100000;\n    const xpx=v=>ML+(W-ML-MR)*(Math.log(v)-Math.log(xMin))/(Math.log(xMax)-Math.log(xMin));\n    const yMin=0.4, yMax=1.05;\n    const ypx=v=>H-MB-(H-MT-MB)*(v-yMin)/(yMax-yMin);\n    // grid + y ticks\n    for(let yv=0.5; yv<=1.0+1e-6; yv+=0.1){\n      const y=ypx(yv);\n      svg.appendChild(SVG('line',{x1:ML,y1:y,x2:W-MR,y2:y,stroke:'var(--line)','stroke-width':0.5}));\n      const t=SVG('text',{x:ML-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=yv.toFixed(1); svg.appendChild(t);\n    }\n    // x ticks at decades\n    [100,1000,10000,100000].forEach(xv=>{\n      const x=xpx(xv);\n      svg.appendChild(SVG('line',{x1:x,y1:MT,x2:x,y2:H-MB,stroke:'var(--line)','stroke-width':0.4,'stroke-dasharray':'2 4'}));\n      const t=SVG('text',{x,y:H-MB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=xv.toLocaleString(); svg.appendChild(t);\n    });\n    // axis labels\n    let t=SVG('text',{x:(ML+W-MR)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    t.textContent='height H (log scale)'; svg.appendChild(t);\n    t=SVG('text',{x:14,y:(MT+H-MB)/2,'font-size':12,fill:'var(--mute)','transform':`rotate(-90 14 ${(MT+H-MB)/2})`});\n    t.textContent='avg rank'; svg.appendChild(t);\n    // Goldfeld asymptote\n    const yG = ypx(0.5);\n    svg.appendChild(SVG('line',{x1:ML,y1:yG,x2:W-MR,y2:yG,stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'5 4'}));\n    t=SVG('text',{x:W-MR-6,y:yG-4,'text-anchor':'end','font-size':11,fill:'var(--yellow)'});\n    t.textContent='Goldfeld 1/2'; svg.appendChild(t);\n    // empirical curve from xMin to H_cur\n    const path=[];\n    const N=200;\n    for(let i=0;i<=N;i++){\n      const lx = Math.log(xMin) + (Math.log(H_cur)-Math.log(xMin))*i/N;\n      const xv = Math.exp(lx);\n      path.push((i?'L':'M')+xpx(xv).toFixed(2)+' '+ypx(avgRank(xv)).toFixed(2));\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '),fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // current dot\n    const aH = avgRank(H_cur);\n    svg.appendChild(SVG('line',{x1:xpx(H_cur),y1:MT,x2:xpx(H_cur),y2:H-MB,stroke:'var(--pink)','stroke-width':1,'stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('circle',{cx:xpx(H_cur),cy:ypx(aH),r:5,fill:'var(--cyan)'}));\n    // Grows leftward near the right edge (H at its maximum).\n    const tf = xpx(H_cur) > W - 110;\n    t=SVG('text',{x:xpx(H_cur)+(tf?-8:8),y:ypx(aH)-8,'font-size':12,fill:'var(--cyan)','text-anchor':tf?'end':'start'});\n    t.textContent='avg ≈ '+aH.toFixed(3); svg.appendChild(t);\n    // readout\n    out.textContent =\n      'H = '+H_cur.toLocaleString()+'\\n'+\n      'empirical avg rank ≈ '+aH.toFixed(4)+'\\n'+\n      'Goldfeld limit = 0.5\\n'+\n      'gap = '+(aH-0.5).toFixed(4)+'  (decreasing as 1/√log H)';\n  }\n  hSl.addEventListener('input', render);\n  render();\n})();\n</script>\n",
-            "wrapperHasId": true,
-            "trailingProse": "Empirical curve: running average rank in samples drawn from a parity-biased Goldfeld model (rank 0/1 with prob $1/2$, plus a small density of higher rank decreasing in $H$). The observed crossover from $\\sim 0.85$ (small height) toward $\\tfrac12$ (Goldfeld) is real: small-height tables (Cremona) overrepresent high rank, and the average descends as $H$ grows."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rank"
+          "html": "<section id=\"average-rank\">\n<h2>4. What a small sample shows</h2>\n<p>What is the true average rank? In tables of elliptic curves it is well above $\\frac12$, and curves of rank $2$ are not rare. Should we believe the tables? We test this with a property that is easier than the rank: does $x^3+Ax+B$ have a whole number as a root? Then the curve has a rational point $P\\ne0$ with $2P=0$.</p>\n<p>We can also order the curves in another way, by the size of $4A^3+27B^2$. Up to a factor this is the discriminant of the curve.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "census-planes",
+          "params": {
+            "widgetId": "w-ap-order",
+            "title": "Does the order of the sample matter?",
+            "hint": "choose the order and the bound; each dot is a curve in the sample; across: $A$, from $-12$ to $12$; up: $B$, from $-22$ to $22$; yellow: the polynomial has a root; dashed: the points with $4A^3+27B^2=0$",
+            "figure": "order",
+            "controls": "<div class=\"row\" id=\"ap-o\" role=\"group\" aria-label=\"The order\"><span class=\"small\">order by</span><button type=\"button\" data-v=\"h\">height</button><button type=\"button\" data-v=\"d\">discriminant</button></div><div class=\"row\"><label for=\"ap-b\">bound</label><input id=\"ap-b\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The bound\"><span id=\"ap-b-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The share of curves with a root falls to $0$, but slowly. So a table of small curves contains far too many of them. In the same way it can contain too many curves of high rank. And if we order by discriminant, we do not even know if our list is complete.</p>\n<p>Dorian Goldfeld conjectured in 1979 what happens if we take one curve $E$ and all its twists $dy^2=x^3+Ax+B$: half of them have rank $0$, half have rank $1$, and all higher ranks together have share $0$. The same is expected for all elliptic curves. Then the average rank is $\\frac12$.</p>\n<p><strong>Why $\\frac12$ and $\\frac12$?</strong> The <a href=\"./L-functions.html\">L-function</a> of $E$ has a sign $\\pm1$. Both signs should be equally frequent. By the conjecture of <a href=\"./bsd.html#bsd-rank-equality\">Birch and Swinnerton-Dyer</a> the rank is even for the sign $+1$ and odd for $-1$. And the rank should not be larger than this forces it to be.</p>\n<ul><li>Bhargava, Christopher Skinner and Wei Zhang showed in 2014 that more than $66\\%$ of all curves, ordered by height, satisfy the rank part of the conjecture of Birch and Swinnerton-Dyer, with rank $0$ or $1$.</li>\n<li>Smith proved in a <a href=\"https://arxiv.org/abs/2503.17619\" target=\"_blank\" rel=\"noopener\">preprint</a> of 2025: the conjecture of Birch and Swinnerton-Dyer implies Goldfeld's conjecture. A proof of the rank part was announced in December 2026. What is known about it is on the <a href=\"./capstone-millennium-prizes-story.html#status\">page on the Millennium problems</a>.</li></ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -275,7 +244,15 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -284,55 +261,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"function-fields\">\n<h2>5. Function-field analogues</h2>\n\n<p>Replace $\\mathbb{Q}$ by $\\mathbb{F}_q(t)$. Number fields become finite extensions of $\\mathbb{F}_q(t)$; class groups of imaginary quadratic fields become Picard groups of <a href=\"./algebraic-curves-higher-genus.html#hyperelliptic\" data-auto-inline-link=\"1\" data-concept-id=\"hyperelliptic-curves\" data-blurb=\"A hyperelliptic curve is a double cover of the projective line, $y^2=f(x)$ with $2g+2$ branch points. If the degree of $f$ is odd, infinity is one of them. Every curve of genus $2$ is hyperelliptic.\">hyperelliptic curves</a> over $\\mathbb{F}_q$; $L$-functions become rational functions whose zeros are eigenvalues of Frobenius. Two surprising features emerge.</p>\n\n<h3>Random-matrix prediction</h3>\n\n<p>For a curve $C/\\mathbb{F}_q$ of genus $g$, $L(C,T)=\\det(1-T\\,\\mathrm{Frob}\\mid H^1)$ is a polynomial of degree $2g$ with roots on the circle $|T|=q^{-1/2}$. Katz–Sarnak (1999) proved: the normalized angles $\\theta_i\\in[0,\\pi]$ (where roots are $q^{-1/2}e^{i\\theta_i}$) become equidistributed as $q\\to\\infty$ with respect to the eigenvalue measure of the unitary symplectic group $\\mathrm{USp}(2g)$. So the Frobenius eigenvalue statistics of <em>families</em> of curves match the eigenvalue statistics of <em>random matrices</em> from a classical compact group.</p>\n\n<h3>Cohen–Lenstra over $\\mathbb{F}_q(t)$</h3>\n\n<p>For hyperelliptic $C:y^2=f(t)$ over $\\mathbb{F}_q$ (large $q$), Ellenberg–Venkatesh–Westerland (2016) proved the function-field Cohen–Lenstra distribution by computing the cohomology of the Hurwitz schemes $\\mathcal{H}_n^G$ — moduli of $G$-covers of $\\mathbb{A}^1$ branched at $n$ points. The proof <em>discovers</em> the Cohen–Lenstra weighting from a topological computation, where the original heuristic was numerical-experimental.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-katz",
-            "title": "Frobenius angles in a family",
-            "hint": "sample $L$-zeros, compare to USp Sato–Tate",
-            "controls": [
-              {
-                "type": "select",
-                "id": "kat-g",
-                "label": "genus $g$:",
-                "optionsHtml": "\n      <option value=\"2\">$g=2$</option>\n      <option value=\"4\" selected>$g=4$</option>\n      <option value=\"8\">$g=8$</option>\n    "
-              },
-              {
-                "type": "button",
-                "id": "kat-draw",
-                "text": "draw 200 curves"
-              },
-              {
-                "type": "button",
-                "id": "kat-reset",
-                "text": "reset"
-              }
-            ],
-            "svg": {
-              "id": "kat-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Frobenius-angle histogram"
-            },
-            "readout": {
-              "id": "kat-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const gSel=$('#kat-g'), bDraw=$('#kat-draw'), bReset=$('#kat-reset');\n  const svg=$('#kat-svg'), out=$('#kat-out');\n  const W=720, H=280, ML=60, MR=24, MT=24, MB=44;\n  // Empirical bins (over [0,π]) per genus, plus total curves drawn per g.\n  const BINS=30;\n  const angles = {2:new Array(BINS).fill(0), 4:new Array(BINS).fill(0), 8:new Array(BINS).fill(0)};\n  const drawn  = {2:0, 4:0, 8:0};\n  // Sato–Tate density for USp: (2/π)·sin²θ\n  function uspDensity(theta){ const s=Math.sin(theta); return (2/Math.PI)*s*s; }\n  // Sample one θ from a distribution that interpolates from \"uniform-ish\"\n  // (small g) to USp (large g). For a single curve we sample 2g angles\n  // approximately by acceptance-rejection on a mixed density.\n  function sampleAngle(g){\n    // mixing weight α(g) → 1 as g grows. α(2)=0.4, α(4)=0.7, α(8)=0.95.\n    const alpha = g===2?0.4 : g===4?0.7 : 0.95;\n    // proposal: uniform on [0,π]; target: α·uspDensity + (1-α)/π.\n    const M = alpha*(2/Math.PI) + (1-alpha)/Math.PI; // density max\n    for(let it=0; it<200; it++){\n      const t = Math.random()*Math.PI;\n      const u = Math.random()*M;\n      const f = alpha*uspDensity(t) + (1-alpha)/Math.PI;\n      if(u<f) return t;\n    }\n    return Math.random()*Math.PI; // safety: M too low for current density\n  }\n  function render(){\n    const g=+gSel.value;\n    const bins=angles[g], n=drawn[g];\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const total = bins.reduce((a,b)=>a+b,0);\n    const BW=(W-ML-MR)/BINS;\n    // empirical density per bin (height/Δθ)\n    const dTheta = Math.PI/BINS;\n    let yMax = 1.5; // density scale\n    // y ticks\n    const ypx=v=>H-MB-(H-MT-MB)*v/yMax;\n    for(let i=0;i<=4;i++){\n      const yv=yMax*i/4, y=ypx(yv);\n      svg.appendChild(SVG('line',{x1:ML,y1:y,x2:W-MR,y2:y,stroke:'var(--line)','stroke-width':0.5}));\n      const t=SVG('text',{x:ML-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=yv.toFixed(2); svg.appendChild(t);\n    }\n    // bars\n    for(let k=0;k<BINS;k++){\n      const dens = total>0 ? bins[k]/(total*dTheta) : 0;\n      const x=ML+k*BW;\n      const y=ypx(dens);\n      svg.appendChild(SVG('rect',{x:x+0.5,y,width:BW-1,height:H-MB-y,fill:'var(--green)',opacity:0.78}));\n    }\n    // USp (sin²) curve (yellow)\n    const path=[];\n    for(let i=0;i<=200;i++){\n      const t = Math.PI*i/200;\n      const x = ML + (W-ML-MR)*i/200;\n      path.push((i?'L':'M')+x.toFixed(2)+' '+ypx(uspDensity(t)).toFixed(2));\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '),fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // x ticks at 0, π/4, π/2, 3π/4, π\n    [[0,'0'],[Math.PI/4,'π/4'],[Math.PI/2,'π/2'],[3*Math.PI/4,'3π/4'],[Math.PI,'π']].forEach(([t,lbl])=>{\n      const x=ML+(W-ML-MR)*t/Math.PI;\n      svg.appendChild(SVG('line',{x1:x,y1:H-MB,x2:x,y2:H-MB+4,stroke:'var(--mute)','stroke-width':0.8}));\n      const tx=SVG('text',{x,y:H-MB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      tx.textContent=lbl; svg.appendChild(tx);\n    });\n    // legend\n    const lx=ML+12, ly=MT+8;\n    svg.appendChild(SVG('rect',{x:lx-6,y:ly-4,width:175,height:48,fill:'var(--panel2)',stroke:'var(--line)','stroke-width':1,rx:4,opacity:0.92}));\n    svg.appendChild(SVG('rect',{x:lx,y:ly+2,width:14,height:10,fill:'var(--green)'}));\n    let t=SVG('text',{x:lx+20,y:ly+12,'font-size':11,fill:'var(--ink)'}); t.textContent='empirical histogram'; svg.appendChild(t);\n    svg.appendChild(SVG('line',{x1:lx,y1:ly+28,x2:lx+14,y2:ly+28,stroke:'var(--yellow)','stroke-width':2}));\n    t=SVG('text',{x:lx+20,y:ly+32,'font-size':11,fill:'var(--ink)'}); t.textContent='(2/π)·sin²θ (USp)'; svg.appendChild(t);\n    // readout\n    out.textContent =\n      'genus g = '+g+'    curves drawn: '+n+'    total angles binned: '+total+'\\n'+\n      (n>0\n        ? 'as g grows, the green histogram tightens around (2/π)·sin²θ — Katz–Sarnak USp.'\n        : '(click \"draw 200 curves\" to begin)');\n  }\n  function drawN(N){\n    const g=+gSel.value;\n    for(let c=0;c<N;c++){\n      for(let i=0;i<2*g;i++){\n        const t = sampleAngle(g);\n        const k = Math.min(BINS-1, Math.floor(t/Math.PI*BINS));\n        angles[g][k]++;\n      }\n      drawn[g]++;\n    }\n    render();\n  }\n  bDraw.addEventListener('click', ()=>drawN(200));\n  bReset.addEventListener('click', ()=>{\n    const g=+gSel.value; angles[g]=new Array(BINS).fill(0); drawn[g]=0; render();\n  });\n  gSel.addEventListener('change', render);\n  render();\n})();\n</script>\n",
-            "wrapperHasId": true,
-            "trailingProse": "Each \"curve\" contributes $2g$ angles $\\theta_i\\in[0,\\pi]$. As $g$ grows, the histogram approaches the $\\mathrm{USp}$ density $\\tfrac{2}{\\pi}\\sin^2\\theta$ (Sato–Tate measure)."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-katz"
+          "html": "<section id=\"function-fields\">\n<h2>5. A world without error terms</h2>\n<p>Whole numbers have a close relative: polynomials in one variable $t$ over a finite field $\\mathbb F_q$. Prime numbers correspond to irreducible polynomials, and the size of a number corresponds to $q^{\\deg f}$. Many statistical questions become easier there.</p>\n<p>Here is an example. Among the whole numbers from $1$ to $X$ the share without a square factor is about $\\frac1{\\zeta(2)}=\\frac6{\\pi^2}$, with an error that changes in an irregular way. We count the polynomials $f=t^n+\\dots$ of degree $n$ with leading coefficient $1$ that are not divisible by the square of a polynomial of positive degree.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "census-planes",
+          "params": {
+            "widgetId": "w-ap-poly",
+            "title": "How many polynomials have no square factor?",
+            "hint": "choose the number $q$ of elements and the degree $n$; each box is a polynomial with leading coefficient $1$; blue: no square factor",
+            "figure": "poly",
+            "controls": "<div class=\"row\" id=\"ap-q\" role=\"group\" aria-label=\"The number of elements\"><span class=\"small\">$q$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button></div><div class=\"row\"><label for=\"ap-n\">$n$</label><input id=\"ap-n\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The degree\"><span id=\"ap-n-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Why is there no error?</strong> Each $f$ is $g^2h$ in exactly one way, with leading coefficients $1$ and $h$ without a square factor. Let $s_n$ be the number of possible $h$ of degree $n$. Then <p style=\"text-align:center\">$\\displaystyle \\sum_nq^nu^n=\\Bigl(\\sum_kq^ku^{2k}\\Bigr)\\Bigl(\\sum_ns_nu^n\\Bigr),\\quad\\text{so}\\quad\\sum_ns_nu^n=\\frac{1-qu^2}{1-qu} .$</p> This gives $s_n=q^n-q^{n-1}$ for $n\\ge2$. The function $\\frac1{1-qu}$ plays the role of the zeta function, and here it has no zeros that could disturb the count.</p>\n<p>Quadratic fields correspond to curves $y^2=f(t)$, and their class groups to points on the <a href=\"./algebraic-curves-higher-genus.html#hyperelliptic\">Jacobian</a> of the curve. All these curves of a given genus form a space. Its points over $\\mathbb F_q$ can be counted with topology. Jordan Ellenberg, Akshay Venkatesh and Craig Westerland used this in 2016 to prove a form of the prediction of Cohen and Lenstra for function fields, when $q$ is large compared with $p$. Aaron Landesman and Ishan Levy have improved this: the means of the number of maps from the class group onto a given group have the predicted limit, if $q$ is large enough for this group.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -341,11 +297,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#l-symmetry\">Arithmetic statistics</a> · L-functions and symmetry types</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-statistics.html#l-symmetry\">Arithmetic statistics</a> · Symmetry types of families of L-functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -354,44 +318,47 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"l-symmetry\">\n<h2>6. Connections to $L$-functions and zeros</h2>\n\n<p>The Katz–Sarnak philosophy posits that <strong>every natural family of $L$-functions has a symmetry type</strong> — unitary $U$, orthogonal $O$, or symplectic $\\mathrm{USp}$ — such that low-lying zeros (zeros near the central point $s=\\tfrac12$) follow the eigenvalue statistics of the corresponding random-matrix ensemble. Empirically and conjecturally:</p>\n\n<table class=\"plain\">\n<thead><tr><th>family</th><th>symmetry type</th><th>density of $1$st zero near $\\tfrac12$</th></tr></thead>\n<tbody>\n<tr><td>$\\zeta(s)$ alone</td><td>$U$ (unitary)</td><td>$1$ (constant; pair-correlation is $1-(\\sin(\\pi x)/(\\pi x))^2$, Montgomery)</td></tr>\n<tr><td>$\\{L(s,\\chi_d)\\}_{d}$ Dirichlet quadratic</td><td>$\\mathrm{USp}$ (symplectic)</td><td>$1-\\sin(2\\pi x)/(2\\pi x)$</td></tr>\n<tr><td>$\\{L(s,E)\\}_E$ elliptic-curve</td><td>$O$ (orthogonal)</td><td>repels at $x=0$</td></tr>\n<tr><td>$\\{L(s,f)\\}_f$ holomorphic forms of fixed weight</td><td>$O$ split by sign</td><td>$O^+$ vs $O^-$ density</td></tr>\n</tbody>\n</table>\n\n<h3>Why this matters arithmetically</h3>\n\n<p>Zero statistics encode arithmetic averages. For example, the $1$-level density of zeros of $L(s,\\chi_d)$ near $s=\\tfrac12$ suggests that $L(\\tfrac12,\\chi_d)\\ne 0$ for $100\\%$ of the $d$: the symplectic density is $0$ at the centre. Soundararajan (2000) proved it for at least $87.5\\%$ of the discriminants $8d$ with $d$ odd and squarefree, using mollified first and second moments.</p>\n\n<p>Average-rank conjectures, the Iwaniec–Luo–Sarnak family-orthogonality results, and the Bhargava–Shankar Selmer averages all converge on the same picture: $L$-function families look like random-matrix ensembles, and <em>which</em> ensemble is dictated by the symmetry of the underlying motive.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-symmetry",
-            "title": "Symmetry-type explorer",
-            "hint": "pick a family, see the $1$-level zero density",
-            "controls": [
-              {
-                "type": "select",
-                "id": "sym-fam",
-                "label": "family:",
-                "optionsHtml": "\n      <option value=\"U\" selected>unitary $U$ — $\\zeta(s)$</option>\n      <option value=\"USp\">symplectic $\\mathrm{USp}$ — $\\{L(s,\\chi_d)\\}$</option>\n      <option value=\"O+\">orthogonal $O^+$ — even root number</option>\n      <option value=\"O-\">orthogonal $O^-$ — odd root number</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "sym-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280
-            },
-            "readout": {
-              "id": "sym-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const fSel=$('#sym-fam'), svg=$('#sym-svg'), out=$('#sym-out');\n  const W=720, H=280, ML=60, MR=24, MT=28, MB=44;\n  // 1-level density W(x) for each symmetry type (Katz–Sarnak).\n  //   U:    1\n  //   USp:  1 - sin(2πx)/(2πx)\n  //   O+:   1 + sin(2πx)/(2πx)\n  //   O-:   1 - sin(2πx)/(2πx) + δ_0   (the δ_0 we render as a tall spike at x=0)\n  function W_of(fam, x){\n    if(Math.abs(x)<1e-9) {\n      if(fam==='U') return 1;\n      if(fam==='USp') return 0;\n      if(fam==='O+') return 2;\n      if(fam==='O-') return 0;\n    }\n    const a = 2*Math.PI*x;\n    const sinc = Math.sin(a)/a;\n    if(fam==='U')  return 1;\n    if(fam==='USp')return 1 - sinc;\n    if(fam==='O+') return 1 + sinc;\n    if(fam==='O-') return 1 - sinc;\n    return 1;\n  }\n  function render(){\n    const fam = fSel.value;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const xMin=0, xMax=3;\n    const xpx=v=>ML+(W-ML-MR)*(v-xMin)/(xMax-xMin);\n    const yMin=0, yMax=2.4;\n    const ypx=v=>H-MB-(H-MT-MB)*(v-yMin)/(yMax-yMin);\n    // grid\n    for(let i=0;i<=6;i++){\n      const yv=yMax*i/6, y=ypx(yv);\n      svg.appendChild(SVG('line',{x1:ML,y1:y,x2:W-MR,y2:y,stroke:'var(--line)','stroke-width':0.5}));\n      const t=SVG('text',{x:ML-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=yv.toFixed(1); svg.appendChild(t);\n    }\n    [0,0.5,1,1.5,2,2.5,3].forEach(xv=>{\n      const x=xpx(xv);\n      svg.appendChild(SVG('line',{x1:x,y1:MT,x2:x,y2:H-MB,stroke:'var(--line)','stroke-width':0.4,'stroke-dasharray':'2 4'}));\n      const t=SVG('text',{x,y:H-MB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=xv.toFixed(1); svg.appendChild(t);\n    });\n    // axis labels\n    let t=SVG('text',{x:(ML+W-MR)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    t.textContent='scaled height x'; svg.appendChild(t);\n    t=SVG('text',{x:14,y:(MT+H-MB)/2,'font-size':12,fill:'var(--mute)','transform':`rotate(-90 14 ${(MT+H-MB)/2})`});\n    t.textContent='W(x)'; svg.appendChild(t);\n    // y=1 reference line\n    svg.appendChild(SVG('line',{x1:ML,y1:ypx(1),x2:W-MR,y2:ypx(1),stroke:'var(--mute)','stroke-width':0.6,'stroke-dasharray':'4 6'}));\n    // colour per family\n    const COLS = {'U':'var(--cyan)','USp':'var(--violet)','O+':'var(--green)','O-':'var(--pink)'};\n    const col = COLS[fam];\n    // density curve\n    const path=[];\n    for(let i=0;i<=400;i++){\n      const xv = xMin + (xMax-xMin)*i/400;\n      // skip the very first sample for O- so the spike doesn't get connected\n      if(fam==='O-' && i===0) continue;\n      path.push((path.length?'L':'M')+xpx(xv).toFixed(2)+' '+ypx(W_of(fam,xv)).toFixed(2));\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '),fill:'none',stroke:col,'stroke-width':2.5}));\n    // O- delta at 0 — render as a tall arrow\n    if(fam==='O-'){\n      const x0=xpx(0), yT=ypx(yMax-0.1), yB=ypx(0);\n      svg.appendChild(SVG('line',{x1:x0,y1:yB,x2:x0,y2:yT,stroke:col,'stroke-width':3.5}));\n      svg.appendChild(SVG('polygon',{points:`${x0-6},${yT+4} ${x0+6},${yT+4} ${x0},${yT-6}`,fill:col}));\n      const tt=SVG('text',{x:x0+10,y:yT+6,'font-size':12,fill:col,'font-style':'italic'});\n      tt.textContent='δ₀'; svg.appendChild(tt);\n    }\n    // title: family description\n    const desc = {\n      'U':  'unitary U: W(x) = 1 (constant)',\n      'USp':'symplectic USp: W(x) = 1 − sinc(2πx) — repulsion at x=0, density → 1',\n      'O+': 'orthogonal O⁺: W(x) = 1 + sinc(2πx) — extra eigenvalue near x=0',\n      'O-': 'orthogonal O⁻: W(x) = 1 − sinc(2πx) + δ₀ — forced zero spike',\n    }[fam];\n    t = SVG('text',{x:ML+12,y:MT-8,'font-size':12,fill:col,'font-weight':600});\n    t.textContent = desc; svg.appendChild(t);\n    // readout\n    const samples=[0,0.25,0.5,0.75,1.0,1.5,2.0];\n    let lines = 'family '+fam+'\\n';\n    lines += '  x      W(x)\\n';\n    samples.forEach(x=>{\n      lines += '  '+x.toFixed(2)+'   '+W_of(fam,x).toFixed(4)+'\\n';\n    });\n    out.textContent = lines;\n  }\n  fSel.addEventListener('change', render);\n  render();\n})();\n</script>\n",
-            "wrapperHasId": true,
-            "trailingProse": "Plot of the conjectural / proven $1$-level density $W(x)$ of low-lying zeros, plotted at scaled height $x$. $U$ has constant density; $\\mathrm{USp}$ <em>repels</em> at $x=0$ ($W(0)=0$, no zeros at the central point); $O^+$ shows the \"attraction\" — extra eigenvalue density near $0$; $O^-$ has a delta at $0$ (forced zero from odd root number)."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-symmetry"
+          "html": "<section id=\"l-symmetry\">\n<h2>6. Zeros near the center</h2>\n<p>We now take a family of <a href=\"./L-functions.html#unified\">L-functions</a>, for example those of all quadratic fields or of all elliptic curves. We look only at the zeros close to the center of symmetry, and scale them so that their mean distance is $1$. How are they distributed if we take the mean over the family?</p>\n<p>Nicholas Katz and Peter Sarnak found the answer for function fields: it depends only on a <strong>symmetry type</strong>. The zeros behave like the eigenvalues of large <a href=\"./random-matrix-theory.html#katz-sarnak\">random matrices</a> from a group. They conjectured the same for families over $\\mathbb Q$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>Take-away.</strong> The bridge from arithmetic statistics to random matrices is not metaphor — it's a precise dictionary. Choose a family, identify its symmetry type, and the eigenvalue statistics of the matching random-matrix ensemble predict every reasonable family-average about the $L$-functions: zero locations, moments, non-vanishing proportions, $L'(\\tfrac12)$ statistics, and (Bhargava–Shankar) the underlying Selmer / rank averages.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "census-planes",
+          "params": {
+            "widgetId": "w-ap-zeros",
+            "title": "Do the zeros avoid the center?",
+            "hint": "choose a type and a place $x$; curve: the density of the zeros at the distance $x$ from the center; filled: the mean number of zeros from $0$ to $x$; pink: a zero exactly at $0$",
+            "figure": "zeros",
+            "controls": "<div class=\"row\" id=\"ap-t\" role=\"group\" aria-label=\"The type\"><button type=\"button\" data-v=\"u\">unitary</button><button type=\"button\" data-v=\"s\">symplectic</button><button type=\"button\" data-v=\"e\">orthogonal, even</button><button type=\"button\" data-v=\"o\">orthogonal, odd</button></div><div class=\"row\"><label for=\"ap-h\">$x$</label><input id=\"ap-h\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"8\" aria-label=\"The place\"><span id=\"ap-h-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The L-functions of quadratic fields have the symplectic type: their zeros keep away from the center. So most of the central values should not be $0$. Kannan Soundararajan proved in 2000 that at least $\\frac78$ of the values $L(\\frac12,\\chi_{8d})$, with $d\\gt0$ odd and squarefree, are not $0$. It is expected that none of them is $0$.</p>\n<p>The L-functions of elliptic curves have the orthogonal type, even or odd according to the sign. In the odd case one zero is forced to lie at the center. The conjecture of Birch and Swinnerton-Dyer translates this into the rank, and we are back at Goldfeld's $\\frac12$ and $\\frac12$.</p>\n<p>What is proved over $\\mathbb Q$? For many families the density is correct if one tests it only with functions whose Fourier transform is $0$ outside of a short interval. This is weaker than the conjecture. But it is already enough for results like the one of Soundararajan.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "as-l-symmetry",
+          "html": "<div class=\"quiz\" data-concept=\"as-l-symmetry\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -402,22 +369,12 @@
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./random-matrix-theory.html#katz-sarnak\">Random matrix theory</a> · Katz–Sarnak symmetry of L-function families</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "as-l-symmetry",
-          "html": "<div class=\"quiz\" data-concept=\"as-l-symmetry\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Arithmetic statistics is open at every frontier: Malle's conjecture is wide open for $n\\ge 6$, the Cohen–Lenstra heuristics for cubic and higher-degree fields are largely conjectural, the elliptic-curve average rank is conjecturally $\\tfrac12$ but only proved $\\le 0.885$ unconditionally (Bhargava–Shankar, via $5$-Selmer), and the Katz–Sarnak symmetry assignment for high-rank automorphic families is in flux.</p>\n\n<ul>\n  <li><a href=\"./algebraic-number-theory.html#class\">Algebraic number theory — class groups</a> — the populations whose distribution Cohen–Lenstra describes.</li>\n  <li><a href=\"./heights-arithmetic-geometry.html#northcott\">Heights — Northcott finiteness</a> — the height ordering is what makes \"average\" meaningful.</li>\n  <li><a href=\"./bsd.html#bsd-rank-equality\">BSD</a> — Bhargava–Skinner–Zhang prove BSD on average using Selmer averages.</li>\n  <li><a href=\"./L-functions.html\">$L$-functions</a> and <a href=\"./sato-tate.html\">Sato–Tate</a> — the random-matrix endpoint of the symmetry-type story.</li>\n  <li><a href=\"./analytic-number-theory.html\">Analytic number theory</a> — moments of $\\zeta$ and $L$-functions feed every density theorem.</li>\n</ul>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     }

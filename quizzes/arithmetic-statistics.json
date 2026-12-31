@@ -6,37 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Davenport–Heilbronn (1971) gave the asymptotic count of cubic fields ordered by absolute discriminant. What is $N_3(X)\\sim\\,$?",
+          "q": "Which kind of cubic field is more frequent for large $X$?",
           "choices": [
-            "$X^2 / (3\\zeta(3))$",
-            "$X / (3\\zeta(3))$",
-            "$X\\log X$",
-            "$X / \\log X$"
+            "With three real embeddings",
+            "Both are equally frequent",
+            "With one real embedding, three times as frequent",
+            "With one real embedding, twelve times as frequent"
           ],
-          "answer": 1,
-          "explain": "$N_3(X)\\sim X/(3\\zeta(3))$. The proof reduces to $\\mathrm{GL}_2(\\mathbb{Z})$-orbits of binary cubic forms via Delone–Faddeev plus geometry-of-numbers in a fundamental domain plus a sieve to discard reducible / non-maximal orders."
+          "answer": 2,
+          "explain": "$\\frac1{4\\zeta(3)}$ is three times $\\frac1{12\\zeta(3)}$."
         },
         {
-          "type": "multi-select",
-          "q": "Which higher-degree counting results were unlocked by Bhargava's parametrizations? Select all that apply.",
+          "type": "mcq",
+          "q": "Why are the counts of cubic fields smaller than the main term?",
           "choices": [
-            "$N_4(X)\\sim c_4 X$ via $\\mathrm{GL}_2\\times\\mathrm{SL}_3$-orbits on pairs of integer ternary quadratic forms",
-            "$N_5(X)\\sim c_5 X$ via orbits on quadruples of $5\\times 5$ skew-symmetric matrices",
-            "$N_6(X)\\sim c_6 X$ via orbits on a representation of $\\mathrm{Spin}(6)$",
-            "Malle's conjecture for general $n$"
+            "Because the theorem is wrong",
+            "Because some fields were forgotten",
+            "Because the second term is negative and of size $X^{5/6}$",
+            "Because $\\zeta(3)$ is not rational"
           ],
-          "answer": [
-            0,
-            1
-          ],
-          "explain": "Bhargava parametrized quartic and quintic rings exactly as listed. For $n=6$ no analogous orbit-counting parametrization is known; Malle's conjecture remains conjectural for $n\\ge 6$."
+          "answer": 2,
+          "explain": "For $X=10^7$ this term is still about $15\\%$ of the main term, for three real embeddings."
         },
+        {
+          "type": "mcq",
+          "q": "In which form do cubic fields appear in the proof?",
+          "choices": [
+            "As binary cubic forms with whole coefficients",
+            "As elliptic curves",
+            "As matrices of size $3$",
+            "As prime numbers"
+          ],
+          "answer": 0,
+          "explain": "Then the problem is to count whole points in a region."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "The Davenport–Heilbronn constant in $N_3(X)\\sim cX$ is $c=1/(3\\zeta(3))$. Numerically, what is $c$ to three decimal places? Use $\\zeta(3)\\approx 1.20206$.",
-          "answer": 0.277,
-          "tol": 0.005,
-          "explain": "$1/(3\\cdot 1.20206)=1/3.60618\\approx 0.2773$. So $N_3(X)\\approx 0.277\\,X$ — about $277$ cubic fields with $|\\mathrm{disc}|\\le 1000$ (LMFDB confirms $\\approx 280$ when reducible/non-maximal cubics are excluded properly)."
+          "q": "About how many quadratic fields have $|d_K|\\le10000$? Use $\\frac6{\\pi^2}\\approx0.608$.",
+          "answer": 6080,
+          "tol": 60,
+          "explain": "$0.608\\cdot10^4$, with both signs together.",
+          "hint": "The number is about $\\frac6{\\pi^2}X$."
+        },
+        {
+          "type": "mcq",
+          "q": "The second term is about $c\\,X^{5/6}$. How does its size compare with the main term $C\\,X$ when $X$ grows by the factor $10^6$?",
+          "choices": [
+            "It does not change",
+            "It becomes $10^6$ times smaller",
+            "It becomes larger",
+            "It becomes $10$ times smaller"
+          ],
+          "answer": 3,
+          "explain": "The quotient is a constant times $X^{-1/6}$.",
+          "hint": "Divide the terms."
         }
       ]
     },
@@ -45,39 +70,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Cohen–Lenstra measure assigns each finite abelian $p$-group $A$ probability proportional to:",
+          "q": "Which group is most frequent as the $3$-part, by the prediction?",
           "choices": [
-            "$1/|A|$",
-            "$1/|\\mathrm{Aut}(A)|$",
-            "$|A|$",
-            "$|\\mathrm{Aut}(A)|$"
+            "$\\mathbb Z/3$",
+            "$\\mathbb Z/9$",
+            "$\\mathbb Z/3\\times\\mathbb Z/3$",
+            "The trivial group"
           ],
-          "answer": 1,
-          "explain": "The CL weighting is $1/|\\mathrm{Aut}(A)|$. Heuristic justification: $A$ should be \"as random as possible\" subject to whatever symmetry it has — a finite group that has many automorphisms is correspondingly less likely to appear because the underlying random-matrix-style sample is more likely to land on a less symmetric group."
+          "answer": 3,
+          "explain": "It has only one symmetry, so its weight $1$ is the largest."
         },
         {
           "type": "numeric",
-          "q": "Cohen–Lenstra predicts $\\Pr(p\\nmid h(K))=\\prod_{k\\ge 1}(1-p^{-k})$ for imaginary quadratic $K$. For $p=3$, what is this probability to three decimal places? Use the first 6 factors.",
-          "answer": 0.560,
-          "tol": 0.01,
-          "explain": "$\\prod_{k\\ge 1}(1-3^{-k})=(1-1/3)(1-1/9)(1-1/27)\\cdots\\approx 0.6667\\cdot 0.8889\\cdot 0.9630\\cdot 0.9877\\cdot 0.9959\\cdot 0.9986\\approx 0.5601$. Tabulated data for imaginary quadratic class numbers up to $|d|=10^9$ matches this $\\approx 56\\%$ figure to within sampling error."
+          "q": "How many symmetries has the cyclic group $\\mathbb Z/7$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "A generator can go to each of the $6$ elements other than $0$."
         },
         {
-          "type": "ordering",
-          "q": "Order these milestones in the development of Cohen–Lenstra-type heuristics chronologically (earliest to latest).",
-          "items": [
-            "Cohen–Lenstra heuristic for imaginary quadratic class groups (1983)",
-            "Friedman–Washington heuristic for real quadratic fields (1989)",
-            "Garton–Wood refinements with more general moments (2010s)",
-            "Ellenberg–Venkatesh–Westerland: function-field CL theorem (2016)"
+          "type": "numeric",
+          "q": "To which number should the mean of $|\\mathrm{Cl}(K)[7]|$ tend for the fields $\\mathbb Q(\\sqrt d)$ with $d\\lt0$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The predicted mean is $2$ for every odd prime."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$\\mathbb Z/5$ has $4$ symmetries, and $\\mathbb Z/5\\times\\mathbb Z/5$ has $480$. How many times as frequent should $\\mathbb Z/5$ be?",
+          "answer": 120,
+          "tol": 0.001,
+          "explain": "$\\frac{480}4$.",
+          "hint": "The probabilities are proportional to $\\frac1{|\\mathrm{Aut}|}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the share of fields with $3\\mid|\\mathrm{Cl}(K)|$ exceed $\\frac13$?",
+          "choices": [
+            "Because $3$ is odd",
+            "Because class groups are not random numbers: groups are weighted by their symmetries",
+            "Because the class group is always cyclic",
+            "Because of the units of $K$"
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "explain": "Cohen–Lenstra (1983) → Friedman–Washington (1989) corrected for unit rank → Garton–Wood and others refined moments and to higher-degree fields → Ellenberg–Venkatesh–Westerland (2016) proved the function-field version using stable Hurwitz cohomology. The function-field theorem is a posteriori justification for the original number-field heuristic."
+          "answer": 1,
+          "explain": "The predicted share is $1-\\prod(1-3^{-k})\\approx0.44$.",
+          "hint": "What is weighted, numbers or groups?"
         }
       ]
     },
@@ -86,34 +124,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Bhargava–Shankar proved the average size of the $2$-Selmer group of $E/\\mathbb{Q}$, ordered by naive height, is:",
+          "q": "What does the Selmer group $\\mathrm{Sel}_\\ell(E)$ give us?",
           "choices": [
-            "$2$",
-            "$3$",
-            "$4$",
-            "$5$"
+            "The exact rank",
+            "A bound for the rank from above",
+            "A bound for the rank from below",
+            "The discriminant"
           ],
           "answer": 1,
-          "explain": "$\\mathbb{E}[|\\mathrm{Sel}_2(E)|]=3$. Pattern: for $\\ell=2,3,5$ the average is $\\ell+1$; for $\\ell=4$ it is $7$ (a non-prime exception). Each result follows from counting $\\mathrm{PGL}_n$-orbits on the appropriate representation by geometry of numbers."
-        },
-        {
-          "type": "mcq",
-          "q": "Why does $\\mathbb{E}[|\\mathrm{Sel}_5|]=6$ imply that a positive proportion of elliptic curves have rank $\\le 1$?",
-          "choices": [
-            "Because rank $\\ge 2$ would require $|\\mathrm{Sel}_5|\\ge 5^2=25$ for a positive proportion, which would force the average $\\ge 1+25\\cdot\\Pr(\\mathrm{rk}\\ge 2)$",
-            "Because $|\\mathrm{Sel}_5|$ is always either $1$, $5$, or $25$",
-            "Because the average uniquely determines the distribution",
-            "Because Goldfeld's conjecture is proved"
-          ],
-          "answer": 0,
-          "explain": "If $\\mathrm{rk}(E)\\ge 2$ then $|E(\\mathbb{Q})/5E(\\mathbb{Q})|\\ge 25$, so $|\\mathrm{Sel}_5(E)|\\ge 25$. If a proportion $\\delta>0$ of curves had rank $\\ge 2$, then $\\mathbb{E}[|\\mathrm{Sel}_5|]\\ge 25\\delta+(1-\\delta)\\ge 1+24\\delta$. Setting this $\\le 6$ forces $\\delta\\le 5/24<1$ — leaving a positive density with rank $\\le 1$."
+          "explain": "$\\ell^{\\,r}\\le|\\mathrm{Sel}_\\ell(E)|$."
         },
         {
           "type": "numeric",
-          "q": "Suppose $\\mathbb{E}[|\\mathrm{Sel}_3(E)|]=4$ and (heuristically) $|\\mathrm{Sel}_3|\\in\\{1,3,9,27,\\ldots\\}$. What upper bound on the density of $E$ with $\\mathrm{rk}\\ge 2$ does the average alone provide? (i.e. enter the largest $\\delta$ consistent with $\\mathbb{E}\\le 4$ in the worst-case model where $\\delta$-fraction has $|\\mathrm{Sel}_3|=9$ and the rest has $|\\mathrm{Sel}_3|=1$.)",
-          "answer": 0.375,
-          "tol": 0.01,
-          "explain": "If a fraction $\\delta$ has $|\\mathrm{Sel}_3|\\ge 9$ and the rest is $\\ge 1$, then $\\mathbb{E}\\ge 9\\delta+(1-\\delta)=1+8\\delta$. Setting $1+8\\delta\\le 4$ gives $\\delta\\le 3/8=0.375$. So at most $37.5\\%$ of $E$ have $3$-Selmer rank $\\ge 2$, hence at least $62.5\\%$ have $\\mathrm{rk}\\le 1$ as a Selmer-rank bound."
+          "q": "What is the mean of $|\\mathrm{Sel}_3(E)|$ over all elliptic curves, ordered by height?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "It is $\\ell+1$ for $\\ell=2,3,5$."
+        },
+        {
+          "type": "numeric",
+          "q": "$|\\mathrm{Sel}_2(E)|=8$. How large can the rank be at most?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$2^r\\le8$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Can $20\\%$ of all curves have rank $3$, if the mean of $|\\mathrm{Sel}_5|$ is $6$?",
+          "choices": [
+            "Yes, if all others have rank $0$",
+            "No, because $0.2\\cdot5^3=25$ is more than $6$",
+            "Yes, always",
+            "No, because $3$ is odd"
+          ],
+          "answer": 1,
+          "explain": "These curves alone would make the mean larger than $6$.",
+          "hint": "Compute their part of the mean."
+        },
+        {
+          "type": "numeric",
+          "q": "Suppose all curves have rank $0$ or $1$. What is the largest share of rank $1$, in percent, that the mean $3$ for $\\ell=2$ allows?",
+          "answer": 100,
+          "tol": 0.001,
+          "explain": "$2^1=2$ is less than $3$. So the theorem for $\\ell=2$ gives no restriction here.",
+          "hint": "What is the mean of $2^r$ if all ranks are $1$?"
         }
       ]
     },
@@ -122,39 +178,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Goldfeld's conjecture (1979) predicts that, ordered by naive height, the proportion of $E/\\mathbb{Q}$ of rank $0$ and rank $1$ are:",
+          "q": "What does Goldfeld's conjecture say about the twists of a curve?",
           "choices": [
-            "$1/3$ each, with $1/3$ of higher rank",
-            "$50\\%$ each, with density-zero exceptions of rank $\\ge 2$",
-            "$25\\%$ rank $0$, $75\\%$ rank $\\ge 1$",
-            "$100\\%$ rank $0$"
+            "All have rank $0$",
+            "Half have rank $2$",
+            "All ranks are equally frequent",
+            "Half have rank $0$ and half have rank $1$"
           ],
-          "answer": 1,
-          "explain": "Goldfeld: $50\\%$ rank $0$ ($w=+1$, no forced zero), $50\\%$ rank $1$ ($w=-1$, one forced zero, no extra), and density zero with rank $\\ge 2$ ('accidental' extra zeros). Average analytic rank is $\\tfrac12$ exactly. Unconditionally Bhargava–Skinner–Zhang prove average $\\le 1.17$ and at least $66.48\\%$ have rank $\\le 1$."
+          "answer": 3,
+          "explain": "Higher ranks may occur, but their share is $0$."
         },
         {
           "type": "mcq",
-          "q": "The parity heuristic for ranks of $E/\\mathbb{Q}$ is driven by which arithmetic invariant?",
+          "q": "Why can a table of small curves mislead us about the average rank?",
           "choices": [
-            "The $j$-invariant",
-            "The conductor $N$",
-            "The global root number $w(E)\\in\\{\\pm 1\\}$",
-            "The Tamagawa number"
+            "Because the shares can approach their limits very slowly",
+            "Because small curves have no rank",
+            "Because all curves in it have the same discriminant",
+            "Because the computers make errors"
           ],
-          "answer": 2,
-          "explain": "$w(E)=\\pm 1$ in the functional equation $\\Lambda(E,s)=w(E)\\Lambda(E,2-s)$ controls the parity of $\\mathrm{ord}_{s=1}L(E,s)$: $w=-1$ forces an odd-order zero (rank $\\ge 1$), $w=+1$ forces an even-order zero (rank $\\ge 0$, generically $0$). Empirically $w$ is $\\pm 1$ with density $\\tfrac12$ each in the height ordering."
+          "answer": 0,
+          "explain": "We saw this for curves with a root: $18\\%$ in a sample, $0\\%$ in the limit."
         },
         {
           "type": "mcq",
-          "q": "A student writes: 'The Cremona elliptic-curve database shows average rank $\\approx 0.85$ in the first $10^5$ curves, contradicting Goldfeld's $\\tfrac12$.' What is the error in the student's reasoning?",
+          "q": "What does the sign of the L-function determine, by the conjecture of Birch and Swinnerton-Dyer?",
           "choices": [
-            "Cremona's database is wrong",
-            "The Goldfeld conjecture is about analytic rank, but Cremona lists algebraic rank — they differ for high-rank curves",
-            "Goldfeld is an asymptotic claim as height $\\to\\infty$; small-height tables systematically overrepresent high rank because high-rank curves are concentrated at small conductor",
-            "The average rank is undefined for finite samples"
+            "The height",
+            "The rank",
+            "If the rank is even or odd",
+            "The number of points of finite order"
           ],
           "answer": 2,
-          "explain": "Goldfeld is asymptotic: as $H\\to\\infty$, the average rank tends to $\\tfrac12$. Small-height tables are biased upward because rank-$\\ge 2$ curves are overrepresented at small conductor; the average descends only logarithmically as one expands the height range. Watkins' computation up to height $10^{14}$ shows the average descending past $0.7$ but still well above $\\tfrac12$ — consistent with Goldfeld holding only in the limit."
+          "explain": "So both parities should be equally frequent."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A share of $0$ in the limit: what does it say about curves of rank $2$?",
+          "choices": [
+            "There are none",
+            "There are only finitely many",
+            "There may be infinitely many, but among all curves up to $X$ their part tends to $0$",
+            "They have no discriminant"
+          ],
+          "answer": 2,
+          "explain": "In the same way the square numbers have share $0$ among all whole numbers.",
+          "hint": "Think of the square numbers."
+        },
+        {
+          "type": "numeric",
+          "q": "In a family $50\\%$ of the curves have rank $0$, $40\\%$ have rank $1$ and $10\\%$ have rank $2$. What is the average rank?",
+          "answer": 0.6,
+          "tol": 0.001,
+          "explain": "$0.4\\cdot1+0.1\\cdot2$.",
+          "hint": "Multiply each rank by its share."
         }
       ]
     },
@@ -162,51 +241,58 @@
       "title": "Function-field analogues",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For a curve $C/\\mathbb{F}_q$ of genus $g$, the Frobenius eigenvalues on $H^1$ have absolute value:",
-          "choices": [
-            "$1$",
-            "$q$",
-            "$q^{1/2}$",
-            "$q^{2g}$"
-          ],
-          "answer": 2,
-          "explain": "Weil's Riemann hypothesis for curves: the eigenvalues $\\alpha_i$ satisfy $|\\alpha_i|=q^{1/2}$. Equivalently, the reciprocal roots of $L(C,T)$ lie on $|T|=q^{-1/2}$. The normalized angles $\\theta_i=\\arg(\\alpha_i/q^{1/2})\\in[0,\\pi]$ are what Katz–Sarnak studies."
+          "type": "numeric",
+          "q": "How many polynomials $t^4+\\dots$ over $\\mathbb F_3$ have no square factor?",
+          "answer": 54,
+          "tol": 0.001,
+          "explain": "$3^4-3^3=81-27$."
         },
         {
           "type": "mcq",
-          "q": "Katz–Sarnak proved that, as $q\\to\\infty$, the normalized Frobenius angles of curves of genus $g$ over $\\mathbb{F}_q$ become equidistributed with respect to which measure?",
+          "q": "What corresponds to the size of a whole number?",
           "choices": [
-            "Lebesgue on $[0,\\pi]$ (uniform)",
-            "Eigenvalue measure of $\\mathrm{USp}(2g)$",
-            "Eigenvalue measure of $\\mathrm{U}(g)$",
-            "Sato–Tate $(2/\\pi)\\sin^2\\theta$ for each individual angle"
+            "The number $q^{\\deg f}$",
+            "The leading coefficient of the polynomial",
+            "The number of zeros of $f$",
+            "The number $q$"
+          ],
+          "answer": 0,
+          "explain": "It is the number of elements of $\\mathbb F_q[t]/(f)$, as $|n|$ is the number of elements of $\\mathbb Z/n$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are statistics for function fields often easier?",
+          "choices": [
+            "Because there are only finitely many polynomials",
+            "Because there are no primes",
+            "Because all class groups are trivial",
+            "Because the objects are points of geometric spaces, which can be counted with topology"
+          ],
+          "answer": 3,
+          "explain": "This is how Ellenberg, Venkatesh and Westerland worked."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$s_n=q^n-q^{n-1}$ for $n\\ge2$. What is $s_1$?",
+          "choices": [
+            "$q-1$",
+            "$q$",
+            "$1$",
+            "$0$"
           ],
           "answer": 1,
-          "explain": "The full $2g$-tuple of angles equidistributes against the eigenvalue measure of $\\mathrm{USp}(2g)$ — the unitary symplectic group of rank $g$. As $g\\to\\infty$, the marginal of one angle limits to $(2/\\pi)\\sin^2\\theta$ (Sato–Tate), but the joint distribution carries finer information (level repulsion, $n$-point correlations)."
+          "explain": "A polynomial of degree $1$ is never divisible by a square of positive degree.",
+          "hint": "Can $t+a$ have a square factor?"
         },
         {
-          "type": "matching",
-          "q": "Match each function-field statistical phenomenon to the proof technique that established it.",
-          "left": [
-            "Cohen–Lenstra over $\\mathbb{F}_q(t)$",
-            "Frobenius equidistribution as $q\\to\\infty$",
-            "Davenport–Heilbronn over $\\mathbb{F}_q(t)$",
-            "Average rank of elliptic curves over $\\mathbb{F}_q(t)$"
-          ],
-          "right": [
-            "Cohomology of Hurwitz schemes (Ellenberg–Venkatesh–Westerland)",
-            "Deligne's Weil II + character variety equidistribution (Katz)",
-            "Counting cubic Galois covers (Bhargava–Shankar–Tsimerman)",
-            "Bhargava-style orbit counting transplanted to $\\mathbb{F}_q[t]$ (Thorne–others)"
-          ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "explain": "Each function-field result has a distinct topological/geometric heart: EVW use Hurwitz-scheme cohomology; Katz uses Deligne's Weil II to get equidistribution from purity; cubic-field counts in $\\mathbb{F}_q[t]$ use the Bhargava parametrization translated; elliptic-curve averages are Bhargava's orbit count adapted to function fields."
+          "type": "numeric",
+          "q": "Which share of the polynomials of degree $n\\ge2$ over a field with $q=101$ elements has a square factor? Give it as a decimal number.",
+          "answer": 0.0099,
+          "tol": 0.0002,
+          "explain": "It is $\\frac1q=\\frac1{101}$.",
+          "hint": "The others have the share $1-\\frac1q$."
         }
       ]
     },
@@ -215,44 +301,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the Katz–Sarnak philosophy, the family of quadratic Dirichlet $L$-functions $\\{L(s,\\chi_d)\\}_d$ has which symmetry type?",
+          "q": "What do zeros of the symplectic type do near the center?",
           "choices": [
-            "Unitary $U$",
-            "Symplectic $\\mathrm{USp}$",
-            "Orthogonal $O^+$",
-            "Orthogonal $O^-$"
+            "They gather there",
+            "They avoid it",
+            "One zero is always at the center",
+            "They are distributed evenly"
           ],
           "answer": 1,
-          "explain": "Quadratic Dirichlet $L$-functions form a symplectic family. Heuristic: $\\chi_d$ is real (self-dual), so its zeros come in pairs $\\tfrac12\\pm i\\gamma$, its root number is always $+1$, and the predicted $1$-level density is $1-\\sin(2\\pi x)/(2\\pi x)$, the symplectic eigenvalue density."
+          "explain": "The density $1-\\frac{\\sin2\\pi x}{2\\pi x}$ is $0$ at $x=0$."
         },
         {
           "type": "mcq",
-          "q": "Which family-symmetry pairing predicts that the $1$-level density at $x=0$ has a delta function (forced zero from odd root number)?",
+          "q": "Which type have L-functions of elliptic curves with the sign $-1$?",
           "choices": [
-            "Unitary $U$ — $\\zeta(s)$",
-            "Symplectic $\\mathrm{USp}$ — quadratic Dirichlet",
-            "Orthogonal $O^+$ — even root number subfamily",
-            "Orthogonal $O^-$ — odd root number subfamily"
+            "Unitary",
+            "Symplectic",
+            "Orthogonal, even",
+            "Orthogonal, odd"
           ],
           "answer": 3,
-          "explain": "$O^-$ corresponds to families where the global root number is $-1$, forcing every $L$-function in the family to have a zero of odd order at $s=\\tfrac12$. The $1$-level density therefore has a delta at the central point on top of the smooth orthogonal piece."
+          "explain": "The sign forces a zero at the center."
         },
         {
-          "type": "ordering",
-          "q": "Soundararajan proved that $L(\\tfrac12,\\chi_{8d})\\ne 0$ for at least $87.5\\%$ of the odd squarefree $d$. Order the steps of the argument.",
-          "items": [
-            "Choose a mollifier $M(d)$, a short sum that damps the large values of $L(\\tfrac12,\\chi_{8d})$",
-            "Compute the first and the second moment of $M(d)\\,L(\\tfrac12,\\chi_{8d})$ over $d$",
-            "Apply Cauchy–Schwarz: $\\#\\{d:L(\\tfrac12,\\chi_{8d})\\ne 0\\}\\ge (\\sum ML)^2 / \\sum (ML)^2$",
-            "With the best choice of the mollifier, read off the share $\\tfrac78$"
+          "type": "mcq",
+          "q": "Where did Katz and Sarnak prove their description?",
+          "choices": [
+            "For function fields",
+            "For elliptic curves over $\\mathbb Q$",
+            "For Riemann's zeta function",
+            "For quadratic fields"
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
+          "answer": 0,
+          "explain": "Over $\\mathbb Q$ it is a conjecture with partial results."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the density for the even orthogonal type at $x=0$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$1+\\frac{\\sin2\\pi x}{2\\pi x}$ tends to $1+1$.",
+          "hint": "$\\frac{\\sin u}u\\to1$ for $u\\to0$."
+        },
+        {
+          "type": "mcq",
+          "q": "At $x=1$ all four densities are equal. What is their value?",
+          "choices": [
+            "$0$",
+            "$\\frac12$",
+            "$1$",
+            "$2$"
           ],
-          "explain": "Without a mollifier a few large values make the second moment too big, and Cauchy–Schwarz gives no positive share. With the best mollifier it gives $\\tfrac78$. The symplectic density suggests that the true share is $100\\%$."
+          "answer": 2,
+          "explain": "$\\sin2\\pi=0$, so the correction disappears.",
+          "hint": "Compute $\\sin2\\pi x$ for $x=1$."
         }
       ]
     }
