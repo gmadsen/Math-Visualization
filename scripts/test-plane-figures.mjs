@@ -32,9 +32,11 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as FORBIDDEN from '../js/figures/forbidden-planes-scene.mjs';
+import * as GRAPHS from '../js/figures/graph-kit.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'forbidden-planes': FORBIDDEN.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -213,6 +215,24 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('extremal combinatorics: triangles, groups, rectangles, colourings, families, removal', () => {
+  const { CLOSED, PATTERNS, SETS, SEVEN, between, fits, full, inside, loose, pairs, rectangle, schur, size, triangles } = FORBIDDEN, { complete, joined } = GRAPHS;
+  // All graphs with six vertices.
+  assert.ok(SEVEN.length === 7 && full(6, SEVEN) && !triangles(6, SEVEN).length); const six = complete([0, 1, 2, 3, 4, 5]); let most = 0, small = 0; for (let m = 0; m < 2 ** 15; m++) { const E = six.filter((_, i) => (m >> i) & 1); if (E.length < 5 || triangles(6, E).length) continue; most = Math.max(most, E.length); if (E.length === 5 && full(6, E)) { small++; assert.ok([0, 1, 2, 3, 4, 5].some((v) => E.every((e) => e.includes(v)))); } } assert.equal(most, 9); assert.equal(small, 6);
+  // Eight vertices in groups.
+  const best = [0, 0, 0, 0, 0]; for (let m = 0; m < 4 ** 7; m++) { const g = [1]; for (let q = m, i = 1; i < 8; i++) { g.push((q % 4) + 1); q = Math.floor(q / 4); } const u = new Set(g).size; best[u] = Math.max(best[u], between(g).length); } assert.deepEqual(best, [0, 0, 16, 21, 24]);
+  // All tables with four rows and four columns.
+  let ones = 0, blocked = 99; for (let m = 0; m < 2 ** 16; m++) { const M = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => (m >> (4 * i + j)) & 1)); if (rectangle(M)) continue; const n = M.flat().reduce((a, b) => a + b, 0); ones = Math.max(ones, n); assert.ok(M.reduce((s, r) => s + pairs(r.reduce((a, b) => a + b, 0)), 0) <= 6); if (n < blocked && M.every((r, i) => r.every((x, j) => x || rectangle(M.map((q, a) => q.map((y, b) => (a === i && b === j ? 1 : y))))))) blocked = n; } assert.deepEqual([ones, blocked], [9, 7]);
+  // How many groups the three graphs need.
+  const need = (E, n) => { for (let k = 1; ; k++) for (let m = 0; m < k ** n; m++) { const g = Array.from({ length: n }, (_, i) => (Math.floor(m / k ** i) % k) + 1); if (!inside(E, g).length) return k; } }; assert.deepEqual(['octa', 'five', 'wheel'].map((k) => need(PATTERNS[k].E, PATTERNS[k].at.length)), [3, 3, 4]);
+  // Colourings without a sum in one colour.
+  const colourings = (n, k) => { let c = [[]]; for (let i = 0; i < n; i++) c = c.flatMap((x) => Array.from({ length: k }, (_, j) => [...x, j + 1]).filter((y) => !schur(y))); return c.length; }; assert.deepEqual([colourings(4, 2), colourings(5, 2), colourings(13, 3), colourings(14, 3)], [2, 0, 18, 0]); assert.deepEqual(schur([1, 1]), [1, 1, 2]);
+  // Families that cannot grow: with one, two, three, four or six sets.
+  const sizes = new Set(); const grow = (F, k) => { if (F.length && !fits(F).length) { sizes.add(F.length); if (F.length === 2) assert.deepEqual(F.map(size).sort(), [1, 3]); } for (let i = k; i < 16; i++) if (loose([...F, SETS[i]])) grow([...F, SETS[i]], i + 1); }; grow([], 0); assert.deepEqual([...sizes].sort(), [1, 2, 3, 4, 6]);
+  // The fewest edges to destroy all triangles.
+  const fewest = (E) => { let b = 99; for (let m = 0; m < 2 ** E.length; m++) { const R = E.filter((_, i) => (m >> i) & 1); if (E.length - R.length < b && !triangles(6, R).length) b = E.length - R.length; } return b; }; assert.equal(triangles(6, CLOSED.book.E).length, 4); assert.equal(triangles(6, CLOSED.octa.E).length, 8); assert.deepEqual([fewest(CLOSED.book.E), fewest(CLOSED.octa.E)], [1, 4]); assert.ok(joined(CLOSED.book.E, 0, 1));
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

@@ -1175,6 +1175,20 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Extremal combinatorics. Plane figures of js/figures/forbidden-planes.mjs: vertices, edges, cells and sets to tap, buttons.
+    page: 'extremal-combinatorics.html',
+    interact: [
+      { widget: 'w-ex-triangle', click: '#w-ex-triangle-board [data-key="v0"]' },
+      { widget: 'w-ex-groups', click: '#w-ex-groups-board [data-key="v0"]' },
+      { widget: 'w-ex-ones', click: '#w-ex-ones-board [data-key="c03"]' },
+      { widget: 'w-ex-fit', click: '#ft-h [data-v="five"]' },
+      { widget: 'w-ex-sums', click: '#sc-n [data-v="13"]' },
+      { widget: 'w-ex-family', click: '#w-ex-family-board [data-key="v6"]' },
+      { widget: 'w-ex-removal', click: '#w-ex-removal-board [data-key="e1"]' },
+    ],
+    quiz: 'turan-theorem',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

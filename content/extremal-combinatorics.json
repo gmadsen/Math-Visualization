@@ -1,26 +1,58 @@
 {
   "topic": "extremal-combinatorics",
   "title": "Extremal combinatorics — Turán, Ramsey, Sperner, removal",
-  "hero": "<section class=\"hero\">\n  <h1>Extremal combinatorics</h1>\n  <p class=\"sub\">How dense can a graph be before it must contain a triangle? How many edges force a $K_{2,2}$? How big an antichain fits in the Boolean lattice? Extremal combinatorics asks \"what is the maximum size of a structure avoiding a forbidden pattern?\" — and answers in sharp asymptotics. The five landmark theorems on this page (Turán, Kővári–Sós–Turán, Erdős–Stone–Simonovits, Ramsey, Sperner) plus the removal-lemma machinery sit at the centre of the field; together they exhibit a recurring move where a counting inequality compresses local restrictions into a global density bound.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Extremal combinatorics</h1>\n  <p class=\"sub\">How many edges can a graph have if it contains no triangle? How many sets can we choose if none lies in another one? In this chapter something is forbidden, and we look for the largest example without it. Often the answer is surprisingly exact, and it tells us that enough of something always brings the forbidden pattern with it.</p>\n</section>",
   "sections": [
     {
       "id": "turan",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"turan\">\n<h2>1. Turán's theorem</h2>\n<p>The founding result of extremal graph theory. Fix integers $r \\ge 1$ and $n \\ge 1$. The <strong>Turán number</strong> $\\mathrm{ex}(n, K_{r+1})$ is the maximum number of edges in a simple graph on $n$ vertices that contains no copy of the complete graph $K_{r+1}$. Turán (1941) determined it exactly.</p>\n\n<p><strong>Theorem (Turán, 1941).</strong> For all $n, r \\ge 1$,\n$$\\mathrm{ex}(n, K_{r+1}) \\;=\\; \\Big(1 - \\tfrac{1}{r}\\Big)\\,\\frac{n^2}{2} \\;-\\; O(1),$$\nand the unique extremal graph is the <strong>Turán graph</strong> $T(n, r)$ — the complete $r$-partite graph on $n$ vertices with parts of sizes as equal as possible.</p>\n\n<h3>The Turán graph $T(n, r)$</h3>\n<p>Partition $\\{1, \\ldots, n\\}$ into $r$ parts $V_1, \\ldots, V_r$ with $|V_i| \\in \\{\\lfloor n/r \\rfloor, \\lceil n/r \\rceil\\}$. Connect $u$ to $v$ iff they lie in <em>different</em> parts. So $T(n, r)$ has no independent set of size $r+1$ inside any single part — actually it has no $K_{r+1}$ at all, because $K_{r+1}$ would require $r+1$ vertices pairwise adjacent, hence in $r+1$ distinct parts, contradiction. The number of edges is\n$$e(T(n, r)) \\;=\\; \\binom{n}{2} - \\sum_{i=1}^{r} \\binom{|V_i|}{2}.$$\nWhen $r \\mid n$ this simplifies to $\\frac{r-1}{r} \\cdot \\frac{n^2}{2}$, the limiting density.</p>\n\n<h3>Proof idea — vertex-shifting / weight-pushing</h3>\n<p>Among all $K_{r+1}$-free graphs on $n$ vertices with the maximum number of edges, take one whose largest independent neighbourhood is as large as possible. A short argument shows that for non-adjacent $u, v$ with $\\deg(u) \\ge \\deg(v)$, replacing $v$ by a copy of $u$ does not decrease the edge count and preserves $K_{r+1}$-freeness. Iterating produces a complete multi-partite graph; balancing the parts maximizes edges by convexity. This is sometimes called <em>Zykov symmetrization</em>.</p>\n\n<div class=\"note\"><strong>The \"right\" parameter is density.</strong> Dividing both sides by $\\binom{n}{2}$, Turán's theorem reads $\\mathrm{ex}(n, K_{r+1}) / \\binom{n}{2} \\to 1 - 1/r$ as $n \\to \\infty$. The number $1 - 1/r$ is the <strong>Turán density</strong> $\\pi(K_{r+1})$. It depends only on the chromatic number of the forbidden graph — a foreshadowing of Erdős–Stone–Simonovits in §&nbsp;3.</div>\n\n"
+          "html": "<section id=\"turan\">\n<h2>1. Many edges, no triangle</h2>\n<p>We take $n$ vertices and draw edges, but there must be no triangle. How many edges are possible? We could simply add edges until each further one makes a triangle. In the figure you begin with such a graph.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "extremal-combinatorics-turan",
+          "slug": "forbidden-planes",
           "params": {
-            "widgetId": "w-turan",
-            "title": "Turán graph $T(n, r)$",
-            "hint": "drag the sliders to see how parts and edges scale",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"turan-n\">$n$</label>\n    <input type=\"range\" id=\"turan-n\" min=\"3\" max=\"14\" step=\"1\" value=\"9\">\n    <span id=\"turan-nv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">n = 9</span>\n    <label for=\"turan-r\">$r$</label>\n    <input type=\"range\" id=\"turan-r\" min=\"1\" max=\"6\" step=\"1\" value=\"3\">\n    <span id=\"turan-rv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">r = 3</span>\n  </div>\n  <svg id=\"turan-svg\" viewBox=\"0 0 620 360\" width=\"620\" height=\"360\"><title>Turán graph $T(n,r)$</title></svg>\n  <div class=\"readout\" id=\"turan-out\"></div>\n  <div class=\"small\">Vertices are split into $r$ parts (each part one colour); every edge runs between different parts. The graph is $K_{r+1}$-free because any clique of size $r+1$ would need $r+1$ pairwise-different parts. The dashed-line target shows the limiting edge count $(1-1/r)\\,n^2/2$.</div>",
-            "sectionComment": "============================ widget 1: Turán graph ============================",
-            "bodyScript": "  const nIn = $('#turan-n'), rIn = $('#turan-r');\n  const nv = $('#turan-nv'), rv = $('#turan-rv');\n  const svg = $('#turan-svg'), out = $('#turan-out');\n  const palette = ['var(--yellow)','var(--blue)','var(--green)','var(--pink)','var(--violet)','var(--cyan)'];\n\n  function partition(n, r){\n    const parts = Array.from({length:r}, ()=>[]);\n    for(let i=0;i<n;i++) parts[i % r].push(i);\n    return parts;\n  }\n  function edgeCount(parts){\n    const total = parts.reduce((s,p)=>s+p.length,0);\n    let same = 0;\n    for(const p of parts) same += p.length*(p.length-1)/2;\n    return total*(total-1)/2 - same;\n  }\n  function render(){\n    const n = parseInt(nIn.value,10);\n    const r = Math.min(parseInt(rIn.value,10), n);\n    rIn.max = String(Math.min(6, n));\n    if(parseInt(rIn.value,10) > n){ rIn.value = String(n); }\n    nv.textContent = `n = ${n}`;\n    rv.textContent = `r = ${r}`;\n\n    const parts = partition(n, r);\n    const W = 620, H = 360, cx = W/2, cy = H/2 - 10, R = Math.min(W,H)*0.36;\n\n    svg.innerHTML = '';\n    // place vertices on a circle, grouped by part (so part-arcs stay together)\n    const order = [];\n    for(let i=0;i<r;i++) for(const v of parts[i]) order.push({v, part:i});\n    const pos = new Map();\n    order.forEach((o, idx)=>{\n      const t = -Math.PI/2 + 2*Math.PI*idx/n;\n      pos.set(o.v, {x: cx + R*Math.cos(t), y: cy + R*Math.sin(t), part: o.part});\n    });\n    // edges\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      const pi = pos.get(i), pj = pos.get(j);\n      if(pi.part === pj.part) continue;\n      svg.appendChild(SVG('line',{x1:pi.x,y1:pi.y,x2:pj.x,y2:pj.y, stroke:'var(--line)', 'stroke-width':1, opacity:0.55}));\n    }\n    // vertices\n    for(let i=0;i<n;i++){\n      const p = pos.get(i);\n      svg.appendChild(SVG('circle',{cx:p.x, cy:p.y, r:9, fill:palette[p.part % palette.length], stroke:'var(--panel2)', 'stroke-width':1.5}));\n    }\n    // legend / readout\n    const e = edgeCount(parts);\n    const limit = (1 - 1/r) * n*n/2;\n    const denom = n*(n-1)/2;\n    const sizes = parts.map(p=>p.length).join(' + ');\n    out.textContent =\n      `n = ${n},  r = ${r}\\n` +\n      `parts: ${sizes}    (sum = ${n})\\n` +\n      `e(T(n,r))   = ${e}    (= edges between distinct parts)\\n` +\n      `density e/(n choose 2) = ${(e/denom).toFixed(4)}    target 1 − 1/r = ${(1-1/r).toFixed(4)}\\n` +\n      `limiting (1−1/r)·n²/2 = ${limit.toFixed(2)}    Turán bound on n=${n} vertices`;\n    // top label\n    const lbl = SVG('text', {x:cx, y:H-12, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    lbl.textContent = `T(${n}, ${r}) — ${e} edges, ${r} colour classes`;\n    svg.appendChild(lbl);\n  }\n  nIn.addEventListener('input', render);\n  rIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-ex-triangle",
+            "title": "As many edges as possible",
+            "hint": "pink edges belong to a triangle",
+            "figure": "triangle"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Mantel 1907). A graph with $n$ vertices and no triangle has at most $\\frac{n^2}4$ edges.</div>\n<p><strong>Proof.</strong> Let $m$ be the number of edges. If $u$ and $v$ are joined, they have no common neighbour, so $\\deg(u)+\\deg(v)\\le n$. We add this up over all $m$ edges. On the left each vertex $v$ appears $\\deg(v)$ times, so</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_v\\deg(v)^2\\le nm.$</p>\n<p>The mean of the degrees is $\\frac{2m}n$, and the mean of their squares is at least the square of the mean. So the left side is at least $n\\bigl(\\frac{2m}n\\bigr)^2=\\frac{4m^2}n$. From $\\frac{4m^2}n\\le nm$ we get $m\\le\\frac{n^2}4$. $\\square$</p>\n<p>If we divide the vertices into two groups, as equal as possible, and join all pairs from different groups, we get $\\lfloor\\frac{n^2}4\\rfloor$ edges. So the bound cannot be better.</p>\n<h3>More groups</h3>\n<p>Now we forbid the complete graph $K_{r+1}$, in which $r+1$ vertices are all joined to each other. We can use the same idea with $r$ groups. Among $r+1$ vertices two are in the same group, and they are not joined. How large should the groups be?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "forbidden-planes",
+          "params": {
+            "widgetId": "w-ex-groups",
+            "title": "Which groups give the most edges?",
+            "hint": "vertices with different numbers are joined",
+            "figure": "groups"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The graph with $r$ groups whose sizes differ by at most $1$ is called the <strong>Turán graph</strong> $T(n,r)$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Turán 1941). Among all graphs with $n$ vertices that do not contain $K_{r+1}$, the graph $T(n,r)$ has the most edges, and it is the only one with so many. The number of its edges is at most $\\bigl(1-\\frac1r\\bigr)\\frac{n^2}2$.</div>\n<p><strong>Idea of the proof</strong> (Zykov). Take a graph without $K_{r+1}$ that has as many edges as possible. Suppose that $x$ is not joined to $y$ and $y$ is not joined to $z$. We show that then $x$ is not joined to $z$. If $x$ had a larger degree than $y$, we could replace $y$ by a copy of $x$, which has the same neighbours as $x$ and is not joined to $x$. No $K_{r+1}$ would arise, but there would be more edges. So $\\deg(x)\\le\\deg(y)$, and also $\\deg(z)\\le\\deg(y)$. If $x$ and $z$ were joined, we could replace both by copies of $y$. We would lose $\\deg(x)+\\deg(z)-1$ edges and gain $2\\deg(y)$. Again there would be more edges. So “not joined” divides the vertices into groups, and all pairs from different groups are joined. There are at most $r$ groups, and in the figure we have seen that equal groups are best. $\\square$</p>"
         },
         {
           "type": "raw",
@@ -33,7 +65,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -41,98 +81,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-turan"
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-mantel",
-            "svgId": "mantel-svg",
-            "outputId": "mantel-out",
-            "title": "Build a triangle-free graph: race Mantel's bound ⌊n²/4⌋",
-            "hint": "build any graph — click empty space to add a vertex, drag between two vertices to toggle an edge, click a vertex to delete it. A triangle turns its three vertices pink; while you stay triangle-free, Mantel's theorem (Turán with $r=2$) caps you at $\\lfloor n^2/4\\rfloor$ edges, attained by the balanced complete bipartite graph. Try to beat it.",
-            "svgTitle": "Editable graph; triangles are highlighted, and the edge count is compared to Mantel's bound floor(n^2/4).",
-            "viewBox": "0 0 640 380",
-            "svgWidth": 640,
-            "svgHeight": 380,
-            "nodeRadius": 15,
-            "pad": 24,
-            "initialNodes": [
-              [
-                180,
-                140
-              ],
-              [
-                180,
-                260
-              ],
-              [
-                460,
-                90
-              ],
-              [
-                460,
-                200
-              ],
-              [
-                460,
-                310
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                2
-              ],
-              [
-                0,
-                3
-              ],
-              [
-                0,
-                4
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                1,
-                3
-              ],
-              [
-                1,
-                4
-              ]
-            ],
-            "outputInitial": "start: K(2,3), triangle-free with 6 = ⌊25/4⌋ edges — the extremal graph",
-            "bodyScript": "function draw(g){\n  while(G.firstChild)G.removeChild(G.firstChild);\n  var byId={}; g.nodes.forEach(function(n){byId[n.id]=n;});\n  var S={}; g.nodes.forEach(function(n){S[n.id]={};});\n  g.edges.forEach(function(e){ S[e.u][e.v]=1; S[e.v][e.u]=1; });\n  var tri=null;\n  for(var i=0;i<g.edges.length && !tri;i++){ var e=g.edges[i];\n    for(var w in S[e.u]){ if(S[e.v][w]){ tri={}; tri[e.u]=1; tri[e.v]=1; tri[w]=1; break; } } }\n  g.edges.forEach(function(e){ var a=byId[e.u],b=byId[e.v]; if(!a||!b)return;\n    var hot=tri&&tri[e.u]&&tri[e.v];\n    G.appendChild(SVG('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:hot?'var(--pink)':'var(--line)','stroke-width':hot?3.5:2.5})); });\n  g.nodes.forEach(function(nd){ var hot=tri&&tri[nd.id];\n    G.appendChild(SVG('circle',{cx:nd.x,cy:nd.y,r:g.R,fill:hot?'var(--pink)':'var(--cyan)',stroke:'var(--ink)','stroke-width':1.5})); });\n  var n=g.n, m=g.m, B=Math.floor(n*n/4);\n  if(n===0){ out.innerHTML='empty graph \\u2014 click empty space to add a vertex'; return; }\n  if(tri){ out.innerHTML=n+' vertices \\u00b7 '+m+' edges \\u00b7 <b style=\\\"color:var(--pink)\\\">contains a triangle</b> \\u00b7 Mantel caps a triangle-free graph at \\u230An\\u00b2/4\\u230B = '+B+' edges'; }\n  else { out.innerHTML=n+' vertices \\u00b7 '+m+' edges \\u00b7 <b style=\\\"color:var(--cyan)\\\">triangle-free</b> \\u00b7 Mantel bound \\u230An\\u00b2/4\\u230B = '+B+(m===B&&m>0?' \\u00b7 <b>extremal \\u2014 you hit the bound</b>':''); }\n}"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mantel"
-        },
-        {
-          "type": "raw",
           "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -141,19 +94,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kst\">\n<h2>2. Kővári–Sós–Turán &amp; the Zarankiewicz problem</h2>\n<p>Turán's theorem handles forbidden complete graphs $K_{r+1}$, all of which have chromatic number $\\ge 3$. The bipartite case ($\\chi = 2$) is fundamentally different: forbidding $K_{2,2}$ allows only $O(n^{3/2})$ edges, not $\\Theta(n^2)$. The first general bound is Kővári–Sós–Turán (1954).</p>\n\n<p><strong>Theorem (KST).</strong> For $2 \\le s \\le t$,\n$$\\mathrm{ex}(n, K_{s,t}) \\;\\le\\; \\tfrac{1}{2}\\,(t-1)^{1/s}\\,(n - s + 1)\\,n^{1 - 1/s} + \\tfrac{s-1}{2}\\,n.$$\nIn particular, $\\mathrm{ex}(n, K_{s,t}) = O(n^{2 - 1/s})$.</p>\n\n<h3>Proof — double counting cherries</h3>\n<p>Let $G$ be a $K_{s,t}$-free graph on $n$ vertices with $m$ edges. Count pairs $(v, S)$ where $v \\in V(G)$, $S \\subseteq N(v)$, and $|S| = s$. On one side this equals $\\sum_v \\binom{\\deg(v)}{s}$; by convexity (Jensen) this is at least $n \\binom{2m/n}{s}$. On the other side, each $s$-subset $S$ of vertices is the neighbourhood of at most $t-1$ vertices (else $S$ has $t$ common neighbours, forming $K_{s,t}$). So $\\sum_v \\binom{\\deg(v)}{s} \\le (t-1) \\binom{n}{s}$. Solving for $m$ gives the stated bound.</p>\n\n<h3>The Zarankiewicz problem</h3>\n<p>The bipartite version: $z(m, n; s, t)$ is the maximum number of $1$s in an $m \\times n$ $0/1$-matrix with no $s \\times t$ all-ones sub-matrix. Equivalently, maximum edges in a bipartite graph $G \\subseteq K_{m, n}$ with no $K_{s, t}$. KST gives $z(n, n; 2, 2) = O(n^{3/2})$; the constant is sharp via the <strong>Erdős–Rényi polarity construction</strong>: vertices are points and lines of a projective plane $\\mathrm{PG}(2, q)$, edges given by incidence. This achieves $\\Theta(n^{3/2})$, matching KST up to constants.</p>\n\n<table class=\"plain\">\n  <thead><tr><th>forbidden $H$</th><th>$\\chi(H)$</th><th>$\\mathrm{ex}(n, H)$</th><th>extremal example</th></tr></thead>\n  <tbody>\n    <tr><td>$K_3$ (triangle)</td><td>$3$</td><td>$\\lfloor n^2/4 \\rfloor$</td><td>$T(n, 2)$ — the balanced bipartite</td></tr>\n    <tr><td>$K_{r+1}$</td><td>$r+1$</td><td>$\\sim (1 - 1/r)\\,n^2/2$</td><td>$T(n, r)$</td></tr>\n    <tr><td>$K_{2,2} = C_4$</td><td>$2$</td><td>$\\Theta(n^{3/2})$</td><td>incidence graph of $\\mathrm{PG}(2,q)$</td></tr>\n    <tr><td>$K_{3,3}$</td><td>$2$</td><td>$\\Theta(n^{5/3})$</td><td>norm-graph (Kollár–Rónyai–Szabó)</td></tr>\n    <tr><td>$K_{s,t}$, $t \\ge (s-1)!+1$</td><td>$2$</td><td>$\\Theta(n^{2 - 1/s})$</td><td>random algebraic / norm graphs</td></tr>\n  </tbody>\n</table>\n\n"
+          "html": "<section id=\"kst\">\n<h2>2. No rectangle</h2>\n<p>In a complete graph all pairs are joined. Now we forbid something with much fewer edges: a cycle with four vertices. This is the same as $K_{2,2}$, two groups of two vertices with all edges between the groups. A graph with two groups can be written as a table: the rows are the vertices of the first group, the columns are the vertices of the second group, and a $1$ means an edge. Then $K_{2,2}$ is a rectangle with four ones as its corners.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "extremal-combinatorics-kst",
+          "slug": "forbidden-planes",
           "params": {
-            "widgetId": "w-kst",
-            "title": "KST exponent $2 - 1/s$",
-            "hint": "slide $s$ to see the bound shrink toward $n^2$ but never reach it",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"kst-s\">$s$</label>\n    <input type=\"range\" id=\"kst-s\" min=\"2\" max=\"6\" step=\"1\" value=\"2\">\n    <span id=\"kst-sv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">s = 2</span>\n    <label for=\"kst-t\">$t$</label>\n    <input type=\"range\" id=\"kst-t\" min=\"2\" max=\"8\" step=\"1\" value=\"2\">\n    <span id=\"kst-tv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">t = 2</span>\n  </div>\n  <svg id=\"kst-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>KST exponent</title></svg>\n  <div class=\"readout\" id=\"kst-out\"></div>\n  <div class=\"small\">$\\mathrm{ex}(n, K_{s,t}) \\le \\tfrac{1}{2}(t-1)^{1/s} n^{2-1/s} + O(n)$. As $s\\to\\infty$, the exponent $2-1/s$ approaches $2$ — the bound for forbidden bipartite graphs is always strictly subquadratic but can be arbitrarily close to it.</div>",
-            "sectionComment": "============================ widget 2: KST exponent ============================",
-            "bodyScript": "  const sIn = $('#kst-s'), tIn = $('#kst-t');\n  const sv = $('#kst-sv'), tv = $('#kst-tv');\n  const svg = $('#kst-svg'), out = $('#kst-out');\n\n  function render(){\n    const s = parseInt(sIn.value,10);\n    const t = Math.max(s, parseInt(tIn.value,10));\n    tIn.min = String(s);\n    if(parseInt(tIn.value,10) < s){ tIn.value = String(s); }\n    sv.textContent = `s = ${s}`;\n    tv.textContent = `t = ${t}`;\n\n    const W = 620, H = 280, padL = 56, padR = 24, padT = 24, padB = 36;\n    const Nmin = 8, Nmax = 100;\n\n    svg.innerHTML = '';\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n\n    // pick a y-scale so that n^2/2 at n=Nmax is at the top\n    const yMax = Nmax*Nmax/2;\n    const xs = (n) => padL + (n - Nmin) / (Nmax - Nmin) * (W - padL - padR);\n    const ys = (e) => (H - padB) - (e / yMax) * (H - padT - padB);\n\n    // n^2/2 reference (the trivial Turán with r=∞)\n    const dRef = [];\n    for(let n=Nmin; n<=Nmax; n+=1) dRef.push(`${dRef.length?'L':'M'} ${xs(n).toFixed(2)} ${ys(n*n/2).toFixed(2)}`);\n    svg.appendChild(SVG('path',{d:dRef.join(' '), fill:'none', stroke:'var(--mute)', 'stroke-width':1.2, 'stroke-dasharray':'4 4', opacity:0.7}));\n\n    // KST upper bound: 0.5 * (t-1)^{1/s} * n^{2-1/s}\n    const C = 0.5 * Math.pow(t-1, 1/s);\n    const expo = 2 - 1/s;\n    const dKst = [];\n    for(let n=Nmin; n<=Nmax; n+=1){\n      const y = C * Math.pow(n, expo);\n      dKst.push(`${dKst.length?'L':'M'} ${xs(n).toFixed(2)} ${ys(y).toFixed(2)}`);\n    }\n    svg.appendChild(SVG('path',{d:dKst.join(' '), fill:'none', stroke:'var(--cyan)', 'stroke-width':2.4}));\n\n    // Turán reference for r=2 (the K_3 case): n^2/4\n    const dT2 = [];\n    for(let n=Nmin; n<=Nmax; n+=1) dT2.push(`${dT2.length?'L':'M'} ${xs(n).toFixed(2)} ${ys(n*n/4).toFixed(2)}`);\n    svg.appendChild(SVG('path',{d:dT2.join(' '), fill:'none', stroke:'var(--yellow)', 'stroke-width':1.6, 'stroke-dasharray':'2 5', opacity:0.85}));\n\n    // axis labels\n    const axx = SVG('text',{x:(W-padL-padR)/2 + padL, y:H-8, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    axx.textContent = 'n (vertices)';\n    svg.appendChild(axx);\n    const axy = SVG('text',{x:14, y:padT + (H-padT-padB)/2, 'text-anchor':'middle','font-size':12, fill:'var(--mute)', transform:`rotate(-90 14 ${padT + (H-padT-padB)/2})`});\n    axy.textContent = 'edges (upper bound)';\n    svg.appendChild(axy);\n\n    // tick labels\n    [Nmin, 30, 60, 100].forEach(n=>{\n      const t = SVG('text',{x:xs(n), y:H-padB+14,'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n      t.textContent = String(n);\n      svg.appendChild(t);\n    });\n\n    // legend\n    const legX = padL + 12, legY = padT + 10;\n    const items = [\n      ['var(--cyan)',   `KST: ½·(t−1)^{1/s}·n^{${expo.toFixed(3)}}`],\n      ['var(--yellow)', `Turán K₃: n²/4`],\n      ['var(--mute)',   `trivial: n²/2`]\n    ];\n    items.forEach((it, i)=>{\n      svg.appendChild(SVG('rect',{x:legX, y:legY + i*16, width:14, height:3, fill:it[0]}));\n      const t = SVG('text',{x:legX + 20, y:legY + i*16 + 5,'font-size':11, fill:'var(--ink)'});\n      t.textContent = it[1];\n      svg.appendChild(t);\n    });\n\n    out.textContent =\n      `s = ${s},  t = ${t}\\n` +\n      `KST upper bound: ex(n, K_{s,t}) ≤ ${C.toFixed(3)} · n^{${expo.toFixed(3)}} + O(n)\\n` +\n      `at n = 100:   bound = ${(C*Math.pow(100,expo)).toFixed(0)} edges\\n` +\n      `compare:    n²/4 = 2500    n²/2 = 5000\\n` +\n      `as s → ∞ the exponent 2 − 1/s approaches 2 but never equals it.`;\n  }\n  sIn.addEventListener('input', render);\n  tIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-ex-ones",
+            "title": "Ones without a rectangle",
+            "hint": "tap a cell to put in a one or to take it away",
+            "figure": "ones"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The figure shows the main idea: <strong>count the same thing in two ways</strong>. Let the table have $n$ rows and $n$ columns, and let $d_1,\\dots,d_n$ be the numbers of ones in the rows. The row $i$ contains $\\binom{d_i}2$ pairs of ones. No pair of columns may be used by two rows, so</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{i=1}^n\\binom{d_i}2\\le\\binom n2.$</p>\n<p>Let $m=d_1+\\dots+d_n$. As in the proof of Mantel’s theorem, $\\sum d_i^2\\ge\\frac{m^2}n$. So $\\frac{m^2}n-m\\le n(n-1)$, and this gives</p>\n<div class=\"ok\">A table with $n$ rows, $n$ columns and no rectangle has at most $\\frac n2\\bigl(1+\\sqrt{4n-3}\\bigr)$ ones.</div>\n<p>This is about $n^{3/2}$ for large $n$, much less than all $n^2$ cells. It can be reached: take a projective plane with $n$ points and $n$ lines, and write a $1$ if the point lies on the line. Two points lie on only one common line, so there is no rectangle. For $n=7$ this is the <a href=\"./designs.html#finite-pp\">Fano plane</a> with $21$ ones, and $\\frac72(1+\\sqrt{25})=21$.</p>\n<p>For graphs in general we write $\\mathrm{ex}(n,H)$ for the largest number of edges in a graph with $n$ vertices that does not contain $H$. So Turán’s theorem gives $\\mathrm{ex}(n,K_{r+1})$. For $K_{s,t}$ the same method works, with sets of $s$ columns instead of pairs:</p>\n<div class=\"ok\"><strong>Theorem</strong> (Kővári, Sós and Turán 1954). Let $2\\le s\\le t$. There is a number $c$ that depends only on $s$ and $t$ with $\\mathrm{ex}(n,K_{s,t})\\le c\\,n^{2-1/s}$ for all $n\\ge1$.</div>\n<p>For $K_{2,2}$ and $K_{3,3}$ the exponents $\\frac32$ and $\\frac53$ are right. For $K_{4,4}$ nobody knows whether there are graphs with about $n^{7/4}$ edges.</p>"
         },
         {
           "type": "raw",
@@ -166,23 +129,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./extremal-combinatorics.html#erdos-stone\">Extremal combinatorics</a> · Erdős–Stone–Simonovits: the chromatic threshold</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-kst"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -191,19 +150,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"erdos-stone\">\n<h2>3. Erdős–Stone–Simonovits</h2>\n<p>What if we forbid an arbitrary graph $H$? The answer involves only one number: the chromatic number $\\chi(H)$.</p>\n\n<p><strong>Theorem (Erdős–Stone, 1946; Erdős–Simonovits, 1966).</strong> For any graph $H$ with at least one edge,\n$$\\mathrm{ex}(n, H) \\;=\\; \\Big(1 - \\tfrac{1}{\\chi(H) - 1}\\Big)\\,\\frac{n^2}{2} \\;+\\; o(n^2).$$\nEquivalently, $\\pi(H) := \\lim_{n \\to \\infty} \\mathrm{ex}(n, H) / \\binom{n}{2} = 1 - 1/(\\chi(H) - 1)$.</p>\n\n<h3>What this says</h3>\n<p>The leading-order Turán density depends <em>only</em> on the chromatic number — not on the structure, not even on the number of vertices of $H$. Forbidding $K_4$ gives the same density as forbidding the Petersen graph (both have $\\chi = 4$), namely $2/3$. Two consequences:</p>\n<ul>\n<li><strong>Bipartite case ($\\chi(H) = 2$).</strong> The leading term is $0 \\cdot n^2/2 = 0$, so $\\mathrm{ex}(n, H) = o(n^2)$. The whole game becomes determining the lower-order rate — KST exponents, $C_{2k}$ exponents, and the celebrated <em>Sidorenko conjecture</em> ($\\mathrm{ex}(n, H) \\le \\mathrm{ex}(n, \\text{star})$ for bipartite $H$) live here.</li>\n<li><strong>Non-bipartite case.</strong> The Turán graph $T(n, \\chi(H) - 1)$ is asymptotically extremal: it has chromatic number $\\chi(H) - 1$, so it is $H$-free, and it has the right edge count.</li>\n</ul>\n\n<h3>Proof sketch — embedding via supersaturation</h3>\n<p>The lower bound is exhibited by $T(n, \\chi(H) - 1)$. The upper bound: if $G$ has more than $(1 - 1/(\\chi(H)-1))\\,n^2/2 + \\varepsilon n^2$ edges, then $G$ contains many copies of $K_{\\chi(H), \\chi(H), \\ldots, \\chi(H)}$ (the balanced complete multipartite with one part per colour class of $H$), into which $H$ embeds. The supersaturation step — \"many edges $\\Rightarrow$ many copies, not just one\" — is the workhorse.</p>\n\n"
+          "html": "<section id=\"erdos-stone\">\n<h2>3. Any forbidden graph</h2>\n<p>Now let $H$ be any graph with at least one edge. The Turán graph $T(n,r)$ is a natural candidate. When does it contain $H$? The vertices of $H$ would have to lie in the $r$ groups, and no edge of $H$ can be inside a group. So for large $n$ the question is whether we can put the vertices of $H$ into $r$ groups in this way.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "extremal-combinatorics-erdos-stone",
+          "slug": "forbidden-planes",
           "params": {
-            "widgetId": "w-erdos-stone",
-            "title": "Turán density vs $\\chi(H)$",
-            "hint": "step the chromatic number to read off the density curve",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"es-chi\">$\\chi(H)$</label>\n    <input type=\"range\" id=\"es-chi\" min=\"2\" max=\"8\" step=\"1\" value=\"3\">\n    <span id=\"es-chiv\" class=\"readout\" style=\"min-width:80px;flex:0 0 auto\">χ(H) = 3</span>\n  </div>\n  <svg id=\"es-svg\" viewBox=\"0 0 620 300\" width=\"620\" height=\"300\"><title>Erdős–Stone density</title></svg>\n  <div class=\"readout\" id=\"es-out\"></div>\n  <div class=\"small\">For each $\\chi$, the Turán density $\\pi(H) = 1 - 1/(\\chi-1)$ is the height of the dot. Below at $\\chi=2$, the density is $0$ — bipartite forbidden subgraphs are $o(n^2)$, the regime of KST. As $\\chi \\to \\infty$, $\\pi \\to 1$ — every graph eventually appears as a subgraph of any sufficiently dense host.</div>",
-            "sectionComment": "============================ widget 3: Erdős–Stone density ============================",
-            "bodyScript": "  const chiIn = $('#es-chi');\n  const chiv = $('#es-chiv');\n  const svg = $('#es-svg'), out = $('#es-out');\n\n  const examples = {\n    2: 'bipartite (e.g. C_4, K_{2,2}, trees)',\n    3: 'triangle K_3, C_5',\n    4: 'K_4, Petersen graph',\n    5: 'K_5',\n    6: 'K_6',\n    7: 'K_7',\n    8: 'K_8'\n  };\n\n  function render(){\n    const chi = parseInt(chiIn.value,10);\n    chiv.textContent = `χ(H) = ${chi}`;\n\n    const W = 620, H = 300, padL = 56, padR = 24, padT = 24, padB = 40;\n    const xs = c => padL + (c - 2) / (8 - 2) * (W - padL - padR);\n    const ys = pi => (H - padB) - pi * (H - padT - padB);\n\n    svg.innerHTML = '';\n    // axes\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n\n    // density curve\n    const pts = [];\n    for(let c=2; c<=8; c++){\n      const pi = c===2 ? 0 : 1 - 1/(c-1);\n      pts.push({c, pi});\n    }\n    const path = pts.map((p,i)=>`${i?'L':'M'} ${xs(p.c).toFixed(2)} ${ys(p.pi).toFixed(2)}`).join(' ');\n    svg.appendChild(SVG('path',{d:path, fill:'none', stroke:'var(--cyan)', 'stroke-width':2}));\n\n    // dots and labels\n    for(const p of pts){\n      const isCur = p.c === chi;\n      svg.appendChild(SVG('circle',{cx:xs(p.c), cy:ys(p.pi), r: isCur?7:4, fill: isCur?'var(--yellow)':'var(--cyan)', stroke:'var(--panel2)','stroke-width':1.2}));\n      const lbl = SVG('text',{x:xs(p.c), y:ys(p.pi)-12, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n      lbl.textContent = p.c===2 ? '0' : `${p.pi.toFixed(3)}`;\n      svg.appendChild(lbl);\n    }\n\n    // x-axis chi labels\n    for(let c=2; c<=8; c++){\n      const t = SVG('text',{x:xs(c), y:H-padB+16,'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n      t.textContent = `χ=${c}`;\n      svg.appendChild(t);\n    }\n    // y-axis ticks\n    [0, 0.5, 1].forEach(v=>{\n      const yy = ys(v);\n      svg.appendChild(SVG('line',{x1:padL-4, y1:yy, x2:padL, y2:yy, stroke:'var(--mute)','stroke-width':1}));\n      const t = SVG('text',{x:padL-8, y:yy+4,'text-anchor':'end','font-size':10, fill:'var(--mute)'});\n      t.textContent = v.toFixed(1);\n      svg.appendChild(t);\n    });\n    const axy = SVG('text',{x:18, y:padT + (H-padT-padB)/2, 'text-anchor':'middle','font-size':12, fill:'var(--mute)', transform:`rotate(-90 18 ${padT + (H-padT-padB)/2})`});\n    axy.textContent = 'Turán density π(H)';\n    svg.appendChild(axy);\n\n    const pi = chi===2 ? 0 : 1 - 1/(chi-1);\n    out.textContent =\n      `χ(H) = ${chi}    typical example: ${examples[chi]}\\n` +\n      `Turán density π(H) = ${chi===2?'0   (bipartite — sub-quadratic, see KST §2)':`1 − 1/${chi-1} = ${pi.toFixed(4)}`}\\n` +\n      `extremal example: T(n, ${chi-1})    (complete ${chi-1}-partite, balanced)\\n` +\n      `at n = 1000: ex(n, H) ≈ ${(pi * 1000*1000/2).toFixed(0)} edges`;\n  }\n  chiIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-ex-fit",
+            "title": "Into how many groups does it fit?",
+            "hint": "pink edges lie inside a group",
+            "figure": "fit",
+            "controls": "<div class=\"row\" id=\"ft-h\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph</span><button type=\"button\" data-v=\"octa\">octahedron</button><button type=\"button\" data-v=\"five\">cycle</button><button type=\"button\" data-v=\"wheel\">wheel</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The smallest possible number of groups is the <a href=\"./graph-theory-fundamentals.html#coloring\">chromatic number</a> $\\chi(H)$: the groups are the colours. So $T(n,\\chi(H)-1)$ never contains $H$. The surprise is that for large $n$ nothing is much better.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Erdős and Stone 1946, Erdős and Simonovits 1966). Let $H$ have at least one edge, and let $r=\\chi(H)-1$. Then\n$$\\frac{\\mathrm{ex}(n,H)}{\\binom n2}\\to1-\\frac1r\\qquad\\text{as }n\\to\\infty.$$</div>\n<p>So of all the properties of $H$ only one number counts. The cycle with five vertices and the octahedron both need three colours. If we forbid one of them, then about half of all pairs can be edges, just as for the triangle. For the wheel it is two thirds.</p>\n<p><strong>Why this is so.</strong> Suppose that a large graph has clearly more edges than $T(n,r)$, by a fixed part of all pairs. By Turán’s theorem it contains $K_{r+1}$. But then it contains not only one $K_{r+1}$ but very many: most of its large parts also have too many edges, and each of them contains one. If there are so many of them, some of them fit together to $r+1$ groups of $t$ vertices with all edges between different groups, for any $t$ that we want. This contains $H$, since $H$ has $r+1$ colours.</p>\n<p>If $\\chi(H)=2$, then the limit is $0$. So the theorem says only that $\\mathrm{ex}(n,H)$ is small compared with $n^2$. How small it is remains a question for each $H$, as in section 2.</p>"
         },
         {
           "type": "raw",
@@ -216,23 +186,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./extremal-combinatorics.html#removal\">Extremal combinatorics</a> · Triangle removal lemma and Szemerédi regularity</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-erdos-stone"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -241,19 +207,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ramsey\">\n<h2>4. Ramsey numbers</h2>\n<p>Turán-type theorems forbid one specific subgraph globally; Ramsey-type theorems insist that <em>any</em> partition produces a forbidden monochromatic copy. The slogan: <em>complete disorder is impossible</em>.</p>\n\n<p><strong>Ramsey's theorem (graph form).</strong> For every $k, \\ell \\ge 2$ there exists a smallest integer $R(k, \\ell)$ such that every $2$-edge-coloring of $K_{R(k,\\ell)}$ contains a monochromatic $K_k$ in colour $1$ <em>or</em> a monochromatic $K_\\ell$ in colour $2$.</p>\n\n<p>The numbers $R(k, \\ell)$ — and their diagonal versions $R(k) := R(k, k)$ — are notoriously hard to compute. Only a handful of exact values are known.</p>\n\n<table class=\"plain\">\n  <thead><tr><th></th><th>$R(3, \\ell)$</th><th>$R(k, k)$</th></tr></thead>\n  <tbody>\n    <tr><td>$3$</td><td>$R(3,3) = 6$</td><td>$R(3,3) = 6$</td></tr>\n    <tr><td>$4$</td><td>$R(3,4) = 9$</td><td>$R(4,4) = 18$</td></tr>\n    <tr><td>$5$</td><td>$R(3,5) = 14$</td><td>$43 \\le R(5,5) \\le 48$ (open)</td></tr>\n    <tr><td>$6$</td><td>$R(3,6) = 18$</td><td>$102 \\le R(6,6) \\le 165$ (open)</td></tr>\n    <tr><td>$\\Theta$</td><td>$R(3, \\ell) = \\Theta(\\ell^2 / \\log \\ell)$</td><td>$\\sqrt{2}^k \\le R(k,k) \\le 4^k$</td></tr>\n  </tbody>\n</table>\n\n<h3>$R(3, 3) = 6$</h3>\n<p>The lower bound $R(3, 3) > 5$ is exhibited by the $5$-cycle $C_5$ together with its complement (also $C_5$) — neither contains a triangle. The upper bound $R(3, 3) \\le 6$ is the pigeonhole gem: in any $2$-coloring of $K_6$, fix a vertex $v$; among its $5$ incident edges, three share a colour (say red); those three endpoints either form a red triangle (with $v$) or include a blue edge, which closes a blue triangle.</p>\n\n<h3>The probabilistic lower bound</h3>\n<p>Erdős (1947) proved $R(k, k) \\ge (1 + o(1))\\frac{k}{e \\sqrt{2}} 2^{k/2}$ by colouring $K_n$ uniformly at random. The expected number of monochromatic $K_k$s is $\\binom{n}{k} \\cdot 2^{1 - \\binom{k}{2}}$; if this is less than $1$ then with positive probability no monochromatic clique exists, so $R(k,k) > n$. This was the founding example of the <strong>probabilistic method</strong>: an existence proof using only an inequality on a random structure.</p>\n\n<h3>Schur's theorem &amp; sum-free sets</h3>\n<p>An arithmetic Ramsey relative: <em>for every $r$, there is $S(r)$ such that any $r$-colouring of $\\{1, \\ldots, S(r)\\}$ contains a monochromatic solution to $x + y = z$.</em> Equivalently, $\\{1, \\ldots, n\\}$ cannot be partitioned into $r$ <em>sum-free</em> sets (those containing no $x + y = z$) once $n \\ge S(r)$. Proof: apply graph Ramsey to the colouring of edges of $K_n$ by $c(\\{i, j\\}) := $ colour-of$(|i - j|)$; a monochromatic $K_3$ on $\\{a < b < c\\}$ gives the equation $(c-b) + (b-a) = (c-a)$ with the same colour on all three differences.</p>\n\n<div class=\"note\"><strong>The exponential gap.</strong> The diagonal Ramsey bounds $\\sqrt{2}^k \\le R(k,k) \\le 4^k$ have only been improved by lower-order factors since 1947 — until 2023, when Campos, Griffiths, Morris, and Sahasrabudhe proved $R(k,k) \\le (4 - \\varepsilon)^k$ for an explicit $\\varepsilon > 0$. The lower bound is still essentially Erdős's. Bridging this gap is one of the great unsolved problems.</div>\n\n"
+          "html": "<section id=\"ramsey\">\n<h2>4. No colouring can avoid it</h2>\n<p>So far we have looked for one large graph. Now we divide everything into a few parts and ask whether one part must contain the pattern. Here is a first example with numbers. We colour $1,2,\\dots,n$. A solution of $x+y=z$ in one colour is forbidden; $x$ and $y$ may be equal.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "extremal-combinatorics-ramsey",
+          "slug": "forbidden-planes",
           "params": {
-            "widgetId": "w-ramsey",
-            "title": "$R(3, 3) = 6$ — colour the edges",
-            "hint": "click an edge to flip its colour; can you avoid both a red $K_3$ and a blue $K_3$?",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"ramsey-clear\">all red</button>\n    <button id=\"ramsey-c5\">load $C_5$ red, $\\overline{C_5}$ blue</button>\n    <label><input type=\"checkbox\" id=\"ramsey-n6\"> use $K_6$ instead of $K_5$</label>\n  </div>\n  <svg id=\"ramsey-svg\" viewBox=\"0 0 620 380\" width=\"620\" height=\"380\"><title>$R(3,3)$ explorer</title></svg>\n  <div class=\"readout\" id=\"ramsey-out\"></div>\n  <div class=\"small\">The $5$-vertex case admits the $C_5$ colouring (red cycle, blue chords) with no monochromatic triangle — proving $R(3,3) > 5$. Switch to $K_6$ and try; you will fail. Triangles found are listed in the readout.</div>",
-            "sectionComment": "============================ widget 4: R(3,3) explorer ============================",
-            "bodyScript": "  const svg = $('#ramsey-svg'), out = $('#ramsey-out');\n  const btnClear = $('#ramsey-clear'), btnC5 = $('#ramsey-c5'), chk6 = $('#ramsey-n6');\n\n  let n = 5;            // vertices\n  let coloring = {};    // 'i-j' -> 0 (red) or 1 (blue)\n  function key(i,j){ return i<j? `${i}-${j}` : `${j}-${i}`; }\n\n  function reset(){\n    coloring = {};\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) coloring[key(i,j)] = 0; // all red\n  }\n  reset();\n\n  function loadC5(){\n    n = 5; chk6.checked = false;\n    coloring = {};\n    // C_5 edges = (0,1),(1,2),(2,3),(3,4),(4,0) red; chords blue\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      const cyclic = (j === i+1) || (i===0 && j===n-1);\n      coloring[key(i,j)] = cyclic ? 0 : 1;\n    }\n  }\n\n  function vertices(){\n    const cx = 310, cy = 180, R = 130;\n    const vs = [];\n    for(let i=0;i<n;i++){\n      const t = -Math.PI/2 + 2*Math.PI*i/n;\n      vs.push({x: cx + R*Math.cos(t), y: cy + R*Math.sin(t)});\n    }\n    return vs;\n  }\n\n  function findMonoTriangles(){\n    const reds = [], blues = [];\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++){\n      const a = coloring[key(i,j)], b = coloring[key(j,k)], c = coloring[key(i,k)];\n      if(a===0 && b===0 && c===0) reds.push([i+1,j+1,k+1]);\n      if(a===1 && b===1 && c===1) blues.push([i+1,j+1,k+1]);\n    }\n    return {reds, blues};\n  }\n\n  function render(){\n    svg.innerHTML = '';\n    const vs = vertices();\n    const {reds, blues} = findMonoTriangles();\n\n    // edges\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      const k = key(i,j);\n      const colour = coloring[k]===0 ? 'var(--pink)' : 'var(--blue)';\n      // visible line\n      const ln = SVG('line',{x1:vs[i].x, y1:vs[i].y, x2:vs[j].x, y2:vs[j].y, stroke:colour, 'stroke-width':3, opacity:0.92});\n      svg.appendChild(ln);\n      // hit area\n      const hit = SVG('line',{x1:vs[i].x, y1:vs[i].y, x2:vs[j].x, y2:vs[j].y, stroke:'transparent','stroke-width':14});\n      hit.style.cursor = 'pointer';\n      hit.addEventListener('click', ()=>{\n        coloring[k] = 1 - coloring[k];\n        render();\n      });\n      svg.appendChild(hit);\n    }\n    // vertices\n    for(let i=0;i<n;i++){\n      svg.appendChild(SVG('circle',{cx:vs[i].x, cy:vs[i].y, r:14, fill:'var(--panel2)', stroke:'var(--ink)','stroke-width':1.6}));\n      const t = SVG('text',{x:vs[i].x, y:vs[i].y+5, 'text-anchor':'middle','font-size':13,'font-weight':600});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n    }\n\n    // readout\n    const lines = [];\n    lines.push(`vertices: K_${n}    edges: ${n*(n-1)/2}`);\n    lines.push(`red triangles:  ${reds.length}    ${reds.slice(0,4).map(t=>`{${t.join(',')}}`).join('  ')}${reds.length>4?'  …':''}`);\n    lines.push(`blue triangles: ${blues.length}    ${blues.slice(0,4).map(t=>`{${t.join(',')}}`).join('  ')}${blues.length>4?'  …':''}`);\n    if(reds.length === 0 && blues.length === 0){\n      lines.push('');\n      lines.push(`✓ no monochromatic triangle.    R(3,3) > ${n}.`);\n    } else {\n      lines.push('');\n      lines.push(`a monochromatic K_3 exists.    K_${n} cannot escape.`);\n    }\n    out.textContent = lines.join('\\n');\n\n    // legend\n    svg.appendChild(SVG('rect',{x:14, y:14, width:14, height:6, fill:'var(--pink)'}));\n    const lp = SVG('text',{x:34, y:22,'font-size':12, fill:'var(--ink)'});\n    lp.textContent = 'red';\n    svg.appendChild(lp);\n    svg.appendChild(SVG('rect',{x:80, y:14, width:14, height:6, fill:'var(--blue)'}));\n    const lb = SVG('text',{x:100, y:22,'font-size':12, fill:'var(--ink)'});\n    lb.textContent = 'blue';\n    svg.appendChild(lb);\n    const tip = SVG('text',{x:14, y:H-12,'font-size':11, fill:'var(--mute)'});\n    tip.textContent = 'click an edge to toggle its colour';\n    svg.appendChild(tip);\n  }\n  const H = 380;\n\n  btnClear.addEventListener('click', ()=>{ for(const k in coloring) coloring[k]=0; render(); });\n  btnC5.addEventListener('click', ()=>{ loadC5(); render(); });\n  chk6.addEventListener('change', ()=>{ n = chk6.checked ? 6 : 5; reset(); render(); });\n  render();"
+            "widgetId": "w-ex-sums",
+            "title": "No sum in one colour",
+            "hint": "the sum of two numbers with the same colour must have another colour",
+            "figure": "sums",
+            "controls": "<div class=\"row\" id=\"sc-n\" role=\"group\" aria-label=\"The largest number n\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"13\">$13$</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Schur 1916). For each number $k$ of colours there is an $n$ such that each colouring of $1,\\dots,n$ with $k$ colours has a solution of $x+y=z$ in one colour.</div>\n<p>The proof uses graphs. If we colour the <em>edges</em> of a large complete graph, then some triangle has all its edges in one colour. For two colours six vertices are enough:</p>\n<div class=\"ok\">If the edges of $K_6$ are red or blue, then there is a red triangle or a blue triangle.</div>\n<p><strong>Proof.</strong> Take a vertex $v$. Of its five edges, at least three have the same colour, say red. They lead to $a$, $b$ and $c$. If one of the edges between $a$, $b$ and $c$ is red, it forms a red triangle with $v$. If none is red, then $a$, $b$, $c$ form a blue triangle. $\\square$</p>\n<p>For $K_5$ this is not true: colour the edges of a pentagon red and its diagonals blue. With more colours one needs more vertices, but the same idea works. Now let the numbers $1,\\dots,n$ be coloured, and take a complete graph with the vertices $0,1,\\dots,n$. We give the edge between $i\\lt j$ the colour of the number $j-i$. If $n$ is large enough, there is a triangle $i\\lt j\\lt l$ in one colour. Then $x=j-i$, $y=l-j$ and $z=l-i$ have the same colour, and $x+y=z$. This proves Schur’s theorem.</p>\n<p>In the same way one can ask for larger complete graphs than triangles.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Ramsey 1930). For all $k,l\\ge2$ there is a smallest number $R(k,l)$ such that for $n\\ge R(k,l)$ each colouring of the edges of $K_n$ in red and blue has a red $K_k$ or a blue $K_l$.</div>\n<p>We have seen $R(3,3)=6$. Also $R(3,4)=9$ and $R(4,4)=18$ are known. But of $R(5,5)$ we know only that it lies between $43$ and $46$ (the upper bound is from 2024). More about this is on the page on <a href=\"./ramsey-theory.html#pigeonhole\">Ramsey theory</a>, and the <a href=\"./probabilistic-method.html#ramsey\">probabilistic method</a> shows that these numbers grow very fast.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ramsey-numbers",
+          "html": "<div class=\"quiz\" data-concept=\"ramsey-numbers\"></div>"
         },
         {
           "type": "raw",
@@ -264,25 +250,12 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#sample\">Sample spaces, events, and probability measures</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "ramsey-numbers",
-          "html": "<div class=\"quiz\" data-concept=\"ramsey-numbers\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ramsey"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -291,19 +264,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sperner\">\n<h2>5. Sperner's theorem &amp; the LYM inequality</h2>\n<p>Switch from graphs to set systems. The <strong>Boolean lattice</strong> $2^{[n]}$ has $2^n$ subsets of $[n] = \\{1, \\ldots, n\\}$, ordered by inclusion. An <strong>antichain</strong> is a family $\\mathcal{F} \\subseteq 2^{[n]}$ no member of which contains another. How big can an antichain be?</p>\n\n<p><strong>Theorem (Sperner, 1928).</strong> For every $n \\ge 1$,\n$$\\max\\{|\\mathcal{F}| : \\mathcal{F} \\subseteq 2^{[n]}\\ \\text{is an antichain}\\} \\;=\\; \\binom{n}{\\lfloor n/2 \\rfloor}.$$\nThe extremal antichains are exactly the middle layer $\\binom{[n]}{\\lfloor n/2 \\rfloor}$ (and, for odd $n$, the upper-middle layer).</p>\n\n<h3>The LYM inequality</h3>\n<p>Sperner is a corollary of the <strong>LYM inequality</strong> (Lubell, Yamamoto, Meshalkin, Bollobás), which is itself a counting argument over <em>maximal chains</em> in the Boolean lattice. For an antichain $\\mathcal{F}$ in $2^{[n]}$,\n$$\\sum_{F \\in \\mathcal{F}} \\frac{1}{\\binom{n}{|F|}} \\;\\le\\; 1.$$</p>\n\n<p><strong>Proof.</strong> A <em>maximal chain</em> $\\emptyset = C_0 \\subset C_1 \\subset \\cdots \\subset C_n = [n]$ is determined by a permutation of $[n]$: there are $n!$ of them. A given $F$ with $|F| = k$ lies on exactly $k!\\,(n-k)! = n! / \\binom{n}{k}$ chains. Since $\\mathcal{F}$ is an antichain, no chain contains two elements of $\\mathcal{F}$, so summing over $F \\in \\mathcal{F}$,\n$$\\sum_{F \\in \\mathcal{F}} \\frac{n!}{\\binom{n}{|F|}} \\;\\le\\; n!,$$\ngiving LYM. Sperner now follows: each summand is at least $1 / \\binom{n}{\\lfloor n/2 \\rfloor}$, so $|\\mathcal{F}| \\le \\binom{n}{\\lfloor n/2 \\rfloor}$.</p>\n\n<h3>BLYM and Bollobás's set-pair</h3>\n<p>The \"B\" in BLYM is Bollobás's strengthening: for any antichain $\\mathcal{F}$ with $a_k = |\\{F \\in \\mathcal{F} : |F| = k\\}|$, one has $\\sum_k a_k / \\binom{n}{k} \\le 1$. The same chain-counting works with weights, and yields the more general two-family theorem: if $A_1, \\ldots, A_m$ and $B_1, \\ldots, B_m$ are sets with $A_i \\cap B_i = \\emptyset$ but $A_i \\cap B_j \\ne \\emptyset$ for $i \\ne j$, then $\\sum_i 1/\\binom{|A_i|+|B_i|}{|A_i|} \\le 1$. This bookkeeping argument fuels much of probabilistic combinatorics.</p>\n\n"
+          "html": "<section id=\"sperner\">\n<h2>5. Families of sets</h2>\n<p>The same questions can be asked for sets. A family of subsets of $\\{1,\\dots,n\\}$ is called an <strong>antichain</strong> if none of its sets lies in another one. How large can it be? And what happens if we only add sets as long as this is possible?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "extremal-combinatorics-sperner",
+          "slug": "forbidden-planes",
           "params": {
-            "widgetId": "w-sperner",
-            "title": "Boolean lattice antichains",
-            "hint": "click subsets of $[n]$ to assemble an antichain; the LYM sum updates live",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"sperner-n\">$n$</label>\n    <input type=\"range\" id=\"sperner-n\" min=\"2\" max=\"5\" step=\"1\" value=\"4\">\n    <span id=\"sperner-nv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">n = 4</span>\n    <button id=\"sperner-mid\">load middle layer</button>\n    <button id=\"sperner-clear\">clear</button>\n  </div>\n  <svg id=\"sperner-svg\" viewBox=\"0 0 620 360\" width=\"620\" height=\"360\"><title>Boolean lattice antichain explorer</title></svg>\n  <div class=\"readout\" id=\"sperner-out\"></div>\n  <div class=\"small\">Subsets are arranged by rank (size). Yellow = picked; pink = your pick is dominated by another pick (or vice versa) — fails the antichain condition. Sperner's bound for the current $n$ is $\\binom{n}{\\lfloor n/2 \\rfloor}$.</div>",
-            "sectionComment": "============================ widget 5: Sperner ============================",
-            "bodyScript": "  const svg = $('#sperner-svg'), out = $('#sperner-out');\n  const nIn = $('#sperner-n'), nv = $('#sperner-nv');\n  const btnMid = $('#sperner-mid'), btnClear = $('#sperner-clear');\n  let n = 4;\n  let picks = new Set(); // mask -> picked\n\n  function bits(mask){ const xs=[]; for(let i=0;i<n;i++) if(mask&(1<<i)) xs.push(i+1); return xs; }\n  function fmt(mask){ const xs = bits(mask); return xs.length? '{'+xs.join(',')+'}' : '∅'; }\n  function popcount(m){ let c=0; while(m){ c+=m&1; m>>=1; } return c; }\n  function comb(n,k){ if(k<0||k>n) return 0; let r=1; for(let i=0;i<k;i++){ r = r*(n-i)/(i+1); } return Math.round(r); }\n  function isSubset(a,b){ return (a & b) === a; }\n\n  function render(){\n    svg.innerHTML = '';\n    const W = 620, H = 360, padT = 28, padB = 28;\n    const ranks = []; for(let k=0;k<=n;k++) ranks.push([]);\n    for(let m=0;m<(1<<n);m++) ranks[popcount(m)].push(m);\n    const rowH = (H - padT - padB) / (n+1);\n\n    // detect violations\n    const picked = [...picks];\n    const bad = new Set();\n    for(let i=0;i<picked.length;i++) for(let j=0;j<picked.length;j++){\n      if(i===j) continue;\n      if(picked[i] !== picked[j] && isSubset(picked[i], picked[j])){\n        bad.add(picked[i]); bad.add(picked[j]);\n      }\n    }\n\n    // draw rank rows\n    for(let k=0;k<=n;k++){\n      const items = ranks[k];\n      const y = padT + (n - k) * rowH;\n      // rank label\n      const lbl = SVG('text',{x:14, y:y+5, 'font-size':11, fill:'var(--mute)'});\n      lbl.textContent = `rank ${k}: ${comb(n,k)}`;\n      svg.appendChild(lbl);\n      const xstart = 90, xend = W-30;\n      const slot = (xend - xstart) / Math.max(1, items.length+1);\n      items.forEach((m, idx) => {\n        const x = xstart + slot*(idx+1);\n        const isPick = picks.has(m);\n        const isBad = bad.has(m);\n        const color = isPick ? (isBad ? 'var(--pink)' : 'var(--yellow)') : 'var(--panel2)';\n        const stroke = isPick ? (isBad ? 'var(--pink)' : 'var(--yellow)') : 'var(--line)';\n        const w = 70, h = rowH * 0.72;\n        const g = SVG('g',{});\n        const r = SVG('rect',{x:x-w/2, y:y-h/2, width:w, height:h, fill:color, stroke, 'stroke-width':1.4, rx:5, opacity: isPick?0.95:0.6});\n        r.style.cursor = 'pointer';\n        r.addEventListener('click', ()=>{\n          if(picks.has(m)) picks.delete(m); else picks.add(m);\n          render();\n        });\n        g.appendChild(r);\n        const t = SVG('text',{x, y:y+4, 'text-anchor':'middle', 'font-size':11, fill: isPick? 'var(--on-accent)':'var(--ink)'});\n        t.textContent = fmt(m);\n        t.style.pointerEvents = 'none';\n        g.appendChild(t);\n        svg.appendChild(g);\n      });\n    }\n\n    // LYM sum\n    let sum = 0;\n    for(const m of picks){ const k = popcount(m); sum += 1 / comb(n, k); }\n\n    const sperner = comb(n, Math.floor(n/2));\n    const lines = [];\n    lines.push(`n = ${n}    Sperner bound: ⌊n/2⌋-layer has ${sperner} elements`);\n    lines.push(`picked: ${picks.size} subsets`);\n    lines.push(`LYM sum  Σ 1/C(n, |F|) = ${sum.toFixed(4)}    ${sum<=1.0+1e-9 ? '≤ 1 ✓ (LYM holds)' : '> 1 ✗ (impossible — these CANNOT all be antichain)'}`);\n    if(bad.size === 0 && picks.size > 0) lines.push(`✓ antichain confirmed — no two picks are nested`);\n    else if(bad.size > 0) lines.push(`✗ ${bad.size/2|0} nested pair(s) — pink boxes violate the antichain property`);\n    out.textContent = lines.join('\\n');\n  }\n\n  function loadMiddle(){\n    picks.clear();\n    const k = Math.floor(n/2);\n    for(let m=0; m<(1<<n); m++) if(popcount(m) === k) picks.add(m);\n    render();\n  }\n  nIn.addEventListener('input', ()=>{\n    n = parseInt(nIn.value, 10);\n    nv.textContent = `n = ${n}`;\n    picks.clear();\n    render();\n  });\n  btnMid.addEventListener('click', loadMiddle);\n  btnClear.addEventListener('click', ()=>{ picks.clear(); render(); });\n  render();"
+            "widgetId": "w-ex-family",
+            "title": "When can nothing be added?",
+            "hint": "green sets can still be added",
+            "figure": "family"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A family to which nothing can be added may be small. The largest possible size is known:</p>\n<div class=\"ok\"><strong>Theorem</strong> (Sperner 1928). An antichain of subsets of $\\{1,\\dots,n\\}$ has at most $\\binom n{\\lfloor n/2\\rfloor}$ sets.</div>\n<p>On the page on <a href=\"./order-theory-and-lattices.html#sperner\">order theory</a> this is proved by counting chains. Here we get it from a stronger theorem with a very short proof.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Bollobás 1965). Let $A_1,\\dots,A_m$ and $B_1,\\dots,B_m$ be finite sets. Let $A_i$ and $B_i$ have no common element for each $i$, but let $A_i$ and $B_j$ have one whenever $i\\ne j$. Let $a_i=|A_i|$ and $b_i=|B_i|$. Then\n$$\\sum_{i=1}^m\\frac1{\\binom{a_i+b_i}{a_i}}\\le1.$$</div>\n<p><strong>Proof.</strong> Put all elements into a random order. Let $E_i$ be the event that all elements of $A_i$ come before all elements of $B_i$. Of the $a_i+b_i$ elements the first $a_i$ must be exactly those of $A_i$, so the probability of $E_i$ is $1/\\binom{a_i+b_i}{a_i}$. We show that two such events never happen together. Let $i\\ne j$. There is an $x$ in both $A_i$ and $B_j$, and a $y$ in both $A_j$ and $B_i$. If $E_i$ happens, then $x$ comes before $y$. If $E_j$ happens, then $y$ comes before $x$. This is not possible at the same time. So the sum of the probabilities is at most $1$. $\\square$</p>\n<p>Now let $A_1,\\dots,A_m$ be an antichain, and let $B_i$ be the set of all elements of $\\{1,\\dots,n\\}$ outside $A_i$. For $i\\ne j$ the set $A_i$ does not lie in $A_j$, so it has an element in $B_j$. The theorem gives the <strong>LYM inequality</strong></p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{i=1}^m\\frac1{\\binom n{|A_i|}}\\le1.$</p>\n<p>Each term is at least $1/\\binom n{\\lfloor n/2\\rfloor}$, because the binomial coefficient in the middle is the largest one. So $m\\le\\binom n{\\lfloor n/2\\rfloor}$, and this is Sperner’s theorem.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sperner-lym",
+          "html": "<div class=\"quiz\" data-concept=\"sperner-lym\"></div>"
         },
         {
           "type": "raw",
@@ -315,28 +307,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./order-theory-and-lattices.html#sperner\">Order theory and lattices</a> · Sperner &amp; the Boolean lattice</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "sperner-lym",
-          "html": "<div class=\"quiz\" data-concept=\"sperner-lym\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sperner"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -345,19 +328,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"removal\">\n<h2>6. The triangle removal lemma &amp; Szemerédi regularity</h2>\n<p>The deepest tool of modern extremal graph theory. The <strong>triangle removal lemma</strong> says: a graph that is \"almost\" triangle-free is in fact \"almost\" a triangle-free graph after deleting a small number of edges.</p>\n\n<p><strong>Theorem (Ruzsa–Szemerédi triangle removal lemma).</strong> For every $\\varepsilon > 0$ there exists $\\delta = \\delta(\\varepsilon) > 0$ such that every graph $G$ on $n$ vertices containing fewer than $\\delta n^3$ triangles can be made triangle-free by deleting at most $\\varepsilon n^2$ edges.</p>\n\n<h3>Why the contrapositive matters</h3>\n<p>The reformulation is potent: if $G$ contains <em>at least one</em> triangle and is \"robust\" (you must delete $\\ge \\varepsilon n^2$ edges to destroy all triangles), then it contains $\\ge \\delta n^3$ triangles — so triangles come in <strong>supersaturated</strong> packs. This is the recurring pattern in extremal combinatorics: a single forbidden copy compresses to a quadratic-density-many copies as a counting threshold.</p>\n\n<h3>Application: Roth's theorem on $3$-term progressions</h3>\n<p>The triangle removal lemma yields Roth's theorem (1953): every set $A \\subseteq \\{1, \\ldots, N\\}$ free of $3$-term arithmetic progressions has size $|A| = o(N)$. Sketch: take $N$ odd (so $2$ is invertible in $\\mathbb{Z}/N\\mathbb{Z}$) and build a tripartite graph on three copies of $\\mathbb{Z}/N\\mathbb{Z}$ with edges $(x, y)$ if $y - x \\in A$, $(y, z)$ if $z - y \\in A$, $(x, z)$ if $(z - x)/2 \\in A$. Triangles correspond to $3$-APs in $A$; the \"trivial\" triangles indexed by $(x, a) \\in \\mathbb{Z}/N\\mathbb{Z} \\times A$ — the triples $(x,\\, x+a,\\, x+2a)$, which satisfy all three edge conditions because $y-x = z-y = (z-x)/2 = a$ — number exactly $|A| \\cdot N$, are edge-disjoint, and force the graph to be supersaturated. So by removal there is a non-trivial $3$-AP (one with common difference $\\ne 0$ involving distinct $x,y,z$) unless $|A|/N \\to 0$.</p>\n\n<h3>Szemerédi regularity (the engine room)</h3>\n<p><strong>Regularity Lemma (Szemerédi, 1975).</strong> For every $\\varepsilon > 0$ there exists $K = K(\\varepsilon)$ such that every graph $G$ on $n$ vertices admits a partition $V = V_0 \\cup V_1 \\cup \\cdots \\cup V_k$ with $k \\le K$, $|V_0| \\le \\varepsilon n$, $|V_i| = |V_j|$ for $i, j \\ge 1$, and all but $\\varepsilon k^2$ pairs $(V_i, V_j)$ are <strong>$\\varepsilon$-regular</strong> (their bipartite density is robust to taking large sub-pairs).</p>\n\n<p>Translation: every dense graph looks, when viewed at the right resolution, like a quasi-random graph between roughly equal blobs. The bound $K(\\varepsilon)$ is a tower of twos of height $\\varepsilon^{-O(1)}$ — Gowers (1997) showed this is sharp. Counterintuitively, it is the <em>partition</em>, not the <em>blocks</em>, that does the work: a counting lemma converts the regularity decomposition into approximate copies of any fixed pattern.</p>\n\n<div class=\"note\"><strong>The whole package.</strong> Regularity + Counting + Removal is the standard argumentative loop. Regularity decomposes $G$; the counting lemma estimates copies of a fixed $H$ in regular pairs; if $H$-copies are scarce in $G$, all \"rich\" pairs can be cleaned out, removing few edges and leaving an $H$-free graph. Roth, Szemerédi's theorem on long APs, the Green–Tao theorem on primes — all run on this loop, though the higher-$k$ cases require strictly more: Szemerédi's theorem on $k$-APs ($k \\ge 4$) needs <em>hypergraph</em> regularity / removal (Gowers; Rödl–Skokan; Nagle–Rödl–Schacht–Skokan), and Green–Tao layers a relative Szemerédi theorem on top to handle the primes' sparse setting.</div>\n\n"
+          "html": "<section id=\"removal\">\n<h2>6. Few triangles</h2>\n<p>A large graph may contain a few triangles. Can we destroy all of them by taking away a few edges? In small graphs the numbers of triangles and of needed edges can be quite different.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "extremal-combinatorics-removal",
+          "slug": "forbidden-planes",
           "params": {
-            "widgetId": "w-removal",
-            "title": "Removal-lemma toy: $\\delta n^3$ triangles vs $\\varepsilon n^2$ edges",
-            "hint": "slide $\\varepsilon$ to see the implied $\\delta$ frontier; toggle \"robust\" to see supersaturation",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"rm-eps\">$\\varepsilon$</label>\n    <input type=\"range\" id=\"rm-eps\" min=\"0.05\" max=\"0.5\" step=\"0.01\" value=\"0.15\">\n    <span id=\"rm-epsv\" class=\"readout\" style=\"min-width:80px;flex:0 0 auto\">ε = 0.15</span>\n    <label for=\"rm-n\">$n$</label>\n    <input type=\"range\" id=\"rm-n\" min=\"20\" max=\"200\" step=\"10\" value=\"100\">\n    <span id=\"rm-nv\" class=\"readout\" style=\"min-width:80px;flex:0 0 auto\">n = 100</span>\n  </div>\n  <svg id=\"rm-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Removal lemma frontier</title></svg>\n  <div class=\"readout\" id=\"rm-out\"></div>\n  <div class=\"small\">Cyan curve: removable region — graphs whose triangle count $T \\le \\delta\\,n^3$ require deleting $\\le \\varepsilon\\,n^2$ edges to become triangle-free. Yellow line: $\\varepsilon n^2$ at the chosen $\\varepsilon$. Pink dot: a \"robust\" graph with $T = \\varepsilon n^3 / 6$ triangles — far above $\\delta n^3$, hence supersaturated.</div>",
-            "sectionComment": "============================ widget 6: removal-lemma frontier ============================",
-            "bodyScript": "  const epsIn = $('#rm-eps'), nIn = $('#rm-n');\n  const epsv = $('#rm-epsv'), nv = $('#rm-nv');\n  const svg = $('#rm-svg'), out = $('#rm-out');\n\n  function render(){\n    const eps = parseFloat(epsIn.value);\n    const n = parseInt(nIn.value, 10);\n    epsv.textContent = `ε = ${eps.toFixed(2)}`;\n    nv.textContent = `n = ${n}`;\n\n    // a *toy* delta(eps) — the actual delta is tower-type tiny; we use delta = eps^3 / 6 for the visualisation\n    // (chosen so the chart is readable; the qualitative story — small delta -> many triangles -> supersaturation — is the point.)\n    const delta = Math.pow(eps, 3) / 6;\n    const T_threshold = delta * Math.pow(n, 3);\n    const T_robust = eps * Math.pow(n, 3) / 6;\n    const E_remove = eps * n * n;\n\n    const W = 620, H = 280, padL = 64, padR = 24, padT = 26, padB = 36;\n\n    svg.innerHTML = '';\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)','stroke-width':1}));\n\n    // x: epsilon in [0.05, 0.5]; y: triangle count, normalised by n^3\n    const xs = e => padL + (e - 0.05) / (0.5 - 0.05) * (W - padL - padR);\n    const yMax = 1.0/6;  // n^3/6 is a rough upper limit for triangle count\n    const ys = T => (H - padB) - (T / Math.pow(n,3)) / yMax * (H - padT - padB);\n\n    // delta curve: T = (e^3/6) n^3\n    const pts = [];\n    for(let e=0.05; e<=0.5; e+=0.005) pts.push(`${pts.length?'L':'M'} ${xs(e).toFixed(2)} ${ys((e*e*e/6)*Math.pow(n,3)).toFixed(2)}`);\n    svg.appendChild(SVG('path',{d:pts.join(' '), fill:'none', stroke:'var(--cyan)', 'stroke-width':2.4}));\n\n    // robust curve: T = (e/6) n^3  (linear in e)\n    const robustPts = [];\n    for(let e=0.05; e<=0.5; e+=0.005) robustPts.push(`${robustPts.length?'L':'M'} ${xs(e).toFixed(2)} ${ys((e/6)*Math.pow(n,3)).toFixed(2)}`);\n    svg.appendChild(SVG('path',{d:robustPts.join(' '), fill:'none', stroke:'var(--pink)', 'stroke-width':2, 'stroke-dasharray':'5 4'}));\n\n    // current point: (eps, robust)\n    svg.appendChild(SVG('circle',{cx:xs(eps), cy:ys(T_robust), r:6, fill:'var(--pink)', stroke:'var(--panel2)','stroke-width':1.5}));\n    svg.appendChild(SVG('circle',{cx:xs(eps), cy:ys(T_threshold), r:6, fill:'var(--cyan)', stroke:'var(--panel2)','stroke-width':1.5}));\n\n    // axis labels\n    [0.05, 0.15, 0.25, 0.35, 0.5].forEach(e=>{\n      const t = SVG('text',{x:xs(e), y:H-padB+14,'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n      t.textContent = e.toFixed(2);\n      svg.appendChild(t);\n    });\n    const axx = SVG('text',{x:padL + (W-padL-padR)/2, y:H-6, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    axx.textContent = 'ε';\n    svg.appendChild(axx);\n    const axy = SVG('text',{x:18, y:padT + (H-padT-padB)/2,'text-anchor':'middle','font-size':12, fill:'var(--mute)', transform:`rotate(-90 18 ${padT + (H-padT-padB)/2})`});\n    axy.textContent = 'triangle count / n³';\n    svg.appendChild(axy);\n\n    // legend\n    const legX = padL + 14, legY = padT + 6;\n    const items = [\n      ['var(--cyan)', 'δ(ε)·n³ = (ε³/6)·n³  (toy threshold)'],\n      ['var(--pink)', '\"robust\" graph: εn³/6 triangles'],\n    ];\n    items.forEach((it, i)=>{\n      svg.appendChild(SVG('rect',{x:legX, y:legY + i*16, width:14, height:3, fill:it[0]}));\n      const t = SVG('text',{x:legX + 20, y:legY + i*16 + 5,'font-size':11, fill:'var(--ink)'});\n      t.textContent = it[1];\n      svg.appendChild(t);\n    });\n\n    out.textContent =\n      `n = ${n}, ε = ${eps.toFixed(2)}    (toy demonstration; real δ(ε) is a tower-type function)\\n` +\n      `removable region: ≤ δ(ε)·n³ ≈ ${T_threshold.toFixed(0)} triangles can be wiped out by ≤ ε·n² = ${E_remove.toFixed(0)} edge removals\\n` +\n      `robust example:   εn³/6 ≈ ${T_robust.toFixed(0)} triangles ≫ δ(ε)·n³ — supersaturation\\n` +\n      `lesson: a graph cannot have a \"small but non-zero\" triangle count when it is robustly non-removable.`;\n  }\n  epsIn.addEventListener('input', render);\n  nIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-ex-removal",
+            "title": "Destroy all triangles",
+            "hint": "pink edges belong to a triangle",
+            "figure": "removal",
+            "controls": "<div class=\"row\" id=\"rm-g\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph</span><button type=\"button\" data-v=\"book\">first</button><button type=\"button\" data-v=\"octa\">second</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The figure shows a simple bound: if there are $k$ triangles of which no two have a common edge, then at least $k$ edges must go. For very large graphs there is a deep theorem in the other direction. A graph with $n$ vertices has at most $\\binom n3$ triangles, which is less than $n^3$.</p>\n<div class=\"ok\"><strong>Triangle removal lemma</strong> (Ruzsa and Szemerédi). For each $\\varepsilon\\gt0$ there is a $\\delta\\gt0$ with the following property. If a graph with $n$ vertices has at most $\\delta n^3$ triangles, then we can destroy all of them by taking away at most $\\varepsilon n^2$ edges.</div>\n<p>This is less obvious than it sounds. With few triangles, less than $n^3$ but perhaps more than $n^2$, one could think that many edges are needed. The known proofs are difficult. The first one uses the <strong>regularity lemma</strong> of Szemerédi. It says, roughly, that the vertices of each large graph can be divided into a limited number of groups of equal size such that between almost all pairs of groups the edges look like random ones.</p>\n<h3>An application to numbers</h3>\n<p>Three numbers $a,c,b$ with the same distance, $c-a=b-c\\ne0$, form an <strong>arithmetic progression</strong>. How many of the numbers $1,\\dots,N$ can we choose without such a progression?</p>\n<div class=\"ok\"><strong>Theorem</strong> (Roth 1953). For each $\\eta\\gt0$ the following is true for all large $N$: each set of at least $\\eta N$ of the numbers $1,\\dots,N$ contains an arithmetic progression of three numbers.</div>\n<p><strong>Proof with the lemma.</strong> Let $A$ be a set without such a progression. We make a graph with three groups of vertices: $x$ from $1$ to $N$, $y$ from $1$ to $2N$, and $z$ from $1$ to $3N$. We join</p>\n<ul>\n<li>$x$ and $y$ if $y-x$ is in $A$;</li>\n<li>$y$ and $z$ if $z-y$ is in $A$;</li>\n<li>$x$ and $z$ if $\\frac{z-x}2$ is in $A$.</li>\n</ul>\n<p>A triangle gives $a=y-x$, $b=z-y$ and $c=\\frac{z-x}2$ in $A$ with $a+b=2c$. Since $A$ has no progression, $a=b=c$. So each triangle has the form $x,\\ x+a,\\ x+2a$, and there are exactly $N\\cdot|A|$ of them. This is at most $N^2$, very few compared with $(6N)^3$. By the lemma we can destroy them by taking away $\\varepsilon(6N)^2$ edges, for any $\\varepsilon\\gt0$ if $N$ is large. But no two of these triangles have a common edge, because each edge determines $x$ and $a$. So we need at least $N\\cdot|A|$ edges. Together $|A|\\le36\\,\\varepsilon N$, and $\\varepsilon$ can be as small as we like. $\\square$</p>\n<p>Roth’s own proof was different. In 1975 Szemerédi proved the same for progressions of any length. For three numbers, Kelley and Meka found a much better bound in 2023.</p>"
         },
         {
           "type": "raw",
@@ -370,19 +364,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-removal"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -391,7 +377,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Extremal combinatorics asks \"how big can an object with property $P$ be?\". The bridges below are where the same question is answered by a different toolset.</p>\n\n<h3>Probabilistic existence proofs</h3>\n\n<p>The matching lower bounds for most extremal numbers come from the <a href=\"./probabilistic-method.html\">probabilistic method</a>; a deterministic upper bound and a random lower bound are the basic shape of extremal arguments.</p>\n\n<h3>Spectral and algebraic methods</h3>\n\n<p><a href=\"./spectral-graph-theory.html\">Spectral graph theory</a> provides eigenvalue-based upper bounds (Hoffman, Alon–Boppana, Friedman) on Ramsey-type quantities; the polynomial method and finite-field arithmetic give field-theoretic upper bounds.</p>\n\n<h3>Simplicial and topological methods</h3>\n\n<p><a href=\"./simplicial-complexes-combinatorial.html\">Simplicial complexes</a> appear via the Borsuk–Ulam-style topological lower bounds (Kneser–Lovász), where the chromatic number of a graph is bounded by the connectivity of its neighbourhood complex.</p>\n\n<h3>Matroid-style independence and duality</h3>\n\n<p><a href=\"./matroid-theory.html\">Matroid theory</a> supplies the abstraction in which \"independent set\" / \"matching\" / \"transversal\" arguments are clean — Edmonds’s matroid intersection and union theorems are the structural backbone.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: the structure-vs-randomness dichotomy (Tao–Ziegler, Green–Tao), removal lemmas at every uniformity (regularity, hypergraph regularity, arithmetic regularity), and flag-algebra computer-assisted proofs of long-standing extremal conjectures.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<p>Again and again the best example was very regular: equal groups, a projective plane, the middle row. And again and again we proved the bound by counting one thing in two ways. Some ways to continue:</p>\n<ul>\n<li><a href=\"./ramsey-theory.html#pigeonhole\">Ramsey theory</a> goes on with colourings of graphs, numbers and words.</li>\n<li><a href=\"./designs.html#finite-pp\">Designs</a> contain the tables without rectangles that are as full as possible.</li>\n<li><a href=\"./probabilistic-method.html#existence\">The probabilistic method</a> finds large examples by throwing coins.</li>\n<li><a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Spectral graph theory</a> gets bounds from the eigenvalues of a graph.</li>\n<li><a href=\"./additive-number-theory.html\">Additive number theory</a> asks which patterns every large set of numbers contains.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
