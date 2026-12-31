@@ -1,0 +1,375 @@
+{
+  "topic": "special-functions",
+  "title": "Special functions",
+  "hero": "<section class=\"hero\">\n  <h1>The functions that deserve a name</h1>\n  <p class=\"sub\">The factorial of one half, the sound of a drum, the field of a planet and the swing of a pendulum lead to functions with names. Where do they come from, and why are there so few of them?</p>\n</section>",
+  "sections": [
+    {
+      "id": "gamma",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gamma\">\n<h2>1. The factorial between the numbers</h2>\n<p>What is $\\tfrac12!$ ? The factorial counts orders of $n$ things, and half a thing has no order. But the rule $n!=n\\cdot(n-1)!$ makes sense for all numbers. So we look for a function $f$ on the positive numbers with</p>\n$$f(1)=1,\\qquad f(x+1)=x\\,f(x).$$\n<p>Then $f(n)=(n-1)!$ for all whole numbers $n\\ge1$. Euler found one such function, an integral:</p>\n$$\\Gamma(x)=\\int_0^\\infty t^{x-1}e^{-t}\\,dt.$$\n<p>One integration by parts gives $\\Gamma(x+1)=x\\,\\Gamma(x)$. It is the <strong>Gamma function</strong>. But it is not the only solution. We can multiply it by any positive function that has the value $1$ at $x=1$ and repeats after each step of $1$. In the figure this is $1+s\\sin2\\pi x$. What is so special about $\\Gamma$?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "function-charts",
+          "params": {
+            "widgetId": "w-gamma",
+            "mode": "gamma",
+            "title": "Many curves through the factorials",
+            "hint": "change the wave with the slider; the dashed curve is Γ, and on the thick pink parts the logarithm of f bends down; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem</strong> (Bohr–Mollerup). $\\Gamma$ is the only function $f>0$ on the positive numbers with $f(1)=1$, $f(x+1)=x\\,f(x)$ and $\\log f$ convex.</div>\n<p>So the smoothest way through the factorials is the right one. It gives $\\Gamma(\\tfrac12)=\\sqrt\\pi$, and $\\tfrac12!=\\Gamma(\\tfrac32)=\\tfrac12\\sqrt\\pi\\approx0.886$.</p>\n<p>Three more facts are used all the time.</p>\n<ul>\n<li>The integral also works for complex $x$ with a positive real part. With $\\Gamma(x)=\\Gamma(x+1)/x$ one then goes to the left. $\\Gamma$ has poles at $0,-1,-2,\\dots$ and no zeros. The <strong>reflection formula</strong> says $\\Gamma(x)\\,\\Gamma(1-x)=\\dfrac{\\pi}{\\sin\\pi x}$.</li>\n<li>The <strong>beta integral</strong> is $\\displaystyle\\int_0^1t^{x-1}(1-t)^{y-1}\\,dt=\\frac{\\Gamma(x)\\,\\Gamma(y)}{\\Gamma(x+y)}$ for $x,y>0$.</li>\n<li><strong>Stirling’s formula</strong> says how fast $\\Gamma$ grows: $\\Gamma(x+1)$ divided by $\\sqrt{2\\pi x}\\,\\left(\\tfrac xe\\right)^x$ goes to $1$. For $10!=3\\,628\\,800$ it gives about $3\\,598\\,696$, which is $0.8\\,\\%$ too small.</li>\n</ul>\n<p>The name <strong>special function</strong> has no exact meaning. It is a function that appears so often that it has a name, a table, and a list of formulas. On this page we look for the reasons behind the formulas.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#riemann-integral\">Riemann integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./special-functions.html#hypergeometric\">Special functions</a> · Hypergeometric function of Gauss</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-gamma",
+          "html": "<div class=\"quiz\" data-concept=\"sf-gamma\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "orthogonal",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"orthogonal\">\n<h2>2. Polynomials at right angles</h2>\n<p>The powers $1,x,x^2,\\dots$ are a bad basis for computing. On $[-1,1]$ the functions $x^{10}$ and $x^{12}$ look almost the same. We would like a basis like the axes of a coordinate system, in which each direction has nothing to do with the others.</p>\n<p>For this we need a scalar product. Take a weight $w>0$ on an interval such that all integrals $\\int|x|^n\\,w(x)\\,dx$ are finite, and set</p>\n$$\\langle f,g\\rangle=\\int f(x)\\,g(x)\\,w(x)\\,dx.$$\n<p>Now go through the powers one by one. From $x^n$ take away its <a href=\"./linear-algebra.html#projection\">projection</a> to all polynomials of smaller degree. What remains is a polynomial $p_n$ of degree $n$ that is orthogonal to all of these. The $p_n$ are the <strong>orthogonal polynomials</strong> for $w$. They are unique up to a factor.</p>\n<p>For $w=1$ on $[-1,1]$ and with the condition $P_n(1)=1$ we get the <strong>Legendre polynomials</strong>:</p>\n$$P_0=1,\\quad P_1=x,\\quad P_2=\\tfrac12(3x^2-1),\\quad P_3=\\tfrac12(5x^3-3x),\\ \\dots$$\n<p>The figure shows the product of two of them. The green area counts as positive, the pink one as negative. Guess for which degrees they cancel.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "function-charts",
+          "params": {
+            "widgetId": "w-product",
+            "mode": "product",
+            "title": "The area under a product",
+            "hint": "choose the two degrees with the sliders and compare the green and the pink area; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Other weights give other famous families.</p>\n<table class=\"plain\"><thead><tr><th>name</th><th>interval</th><th>weight</th><th>where it appears</th></tr></thead><tbody>\n<tr><td>Legendre $P_n$</td><td>$[-1,1]$</td><td>$1$</td><td>functions on a sphere</td></tr>\n<tr><td>Chebyshev $T_n$</td><td>$[-1,1]$</td><td>$\\tfrac1{\\sqrt{1-x^2}}$</td><td><a href=\"./approximation-theory.html#chebyshev\">approximation</a>, $T_n(\\cos\\theta)=\\cos n\\theta$</td></tr>\n<tr><td>Laguerre $L_n$</td><td>$[0,\\infty)$</td><td>$e^{-x}$</td><td>the hydrogen atom</td></tr>\n<tr><td>Hermite $H_n$</td><td>$(-\\infty,\\infty)$</td><td>$e^{-x^2}$</td><td>the quantum oscillator, the normal distribution</td></tr>\n</tbody></table>\n<p>For these four weights every $f$ with $\\int f^2w\\lt \\infty$ is a series $\\sum c_np_n$ that converges in the mean square, and each $c_n$ can be computed alone:</p>\n$$c_n=\\frac{\\langle f,p_n\\rangle}{\\langle p_n,p_n\\rangle}.$$\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#projection\">Inner products and orthogonal projection</a></li>\n    <li><a href=\"./real-analysis.html#riemann-integral\">Riemann integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./special-functions.html#sphere\">Special functions</a> · Spherical harmonics and Legendre polynomials</div>\n    <div><a href=\"./special-functions.html#zeros\">Special functions</a> · Zeros and three-term recurrence of orthogonal polynomials</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-orthogonal",
+          "html": "<div class=\"quiz\" data-concept=\"sf-orthogonal\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "zeros",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"zeros\">\n<h2>3. Zeros and a short recurrence</h2>\n<p>The integral $\\int P_n\\,w$ is $0$ for $n\\ge1$, so $P_n$ must change its sign. In fact it does so as often as a polynomial of its degree can. This is true for every weight. In the figure $n=3$ and $w=1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-zeros",
+            "title": "Why all zeros are real",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 322 112",
+            "steps": [
+              {
+                "title": "What we know",
+                "body": "Let $p_n$ be orthogonal to all polynomials of degree less than $n$, on an interval $I$ with a weight $w>0$. We want: $p_n$ has $n$ different zeros inside $I$.",
+                "svgInner": "<path d=\"M31,58H291\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"26\" y=\"63\" font-size=\"13\" text-anchor=\"end\">−1</text><text x=\"297\" y=\"63\" font-size=\"13\" text-anchor=\"start\">1</text><path d=\"M31.0,102.0L33.6,96.9L36.2,92.0L38.8,87.3L41.4,82.9L44.0,78.8L46.6,74.9L49.2,71.2L51.8,67.8L54.4,64.5L57.0,61.5L59.6,58.7L62.2,56.1L64.8,53.7L67.4,51.5L70.0,49.5L72.6,47.7L75.2,46.1L77.8,44.6L80.4,43.3L83.0,42.2L85.6,41.2L88.2,40.4L90.8,39.7L93.4,39.1L96.0,38.8L98.6,38.5L101.2,38.3L103.8,38.3L106.4,38.4L109.0,38.6L111.6,39.0L114.2,39.4L116.8,39.9L119.4,40.5L122.0,41.2L124.6,41.9L127.2,42.8L129.8,43.7L132.4,44.7L135.0,45.7L137.6,46.8L140.2,47.9L142.8,49.1L145.4,50.3L148.0,51.5L150.6,52.8L153.2,54.1L155.8,55.4L158.4,56.7L161.0,58.0L163.6,59.3L166.2,60.6L168.8,61.9L171.4,63.2L174.0,64.5L176.6,65.7L179.2,66.9L181.8,68.1L184.4,69.2L187.0,70.3L189.6,71.3L192.2,72.3L194.8,73.2L197.4,74.1L200.0,74.8L202.6,75.5L205.2,76.1L207.8,76.6L210.4,77.0L213.0,77.4L215.6,77.6L218.2,77.7L220.8,77.7L223.4,77.5L226.0,77.3L228.6,76.9L231.2,76.3L233.8,75.6L236.4,74.8L239.0,73.8L241.6,72.7L244.2,71.4L246.8,69.9L249.4,68.3L252.0,66.5L254.6,64.5L257.2,62.3L259.8,59.9L262.4,57.3L265.0,54.5L267.6,51.5L270.2,48.2L272.8,44.8L275.4,41.1L278.0,37.2L280.6,33.1L283.2,28.7L285.8,24.0L288.4,19.1L291.0,14.0\" fill=\"none\" style=\"stroke:var(--blue);stroke-width:2.6\"/>"
+              },
+              {
+                "title": "Look at the sign changes",
+                "body": "Let $z_1,\\dots,z_k$ be the points inside $I$ where $p_n$ changes its sign. Each of them is a zero, so $k\\le n$. We must show that $k$ is not less than $n$.",
+                "svgInner": "<path d=\"M31,58H291\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"26\" y=\"63\" font-size=\"13\" text-anchor=\"end\">−1</text><text x=\"297\" y=\"63\" font-size=\"13\" text-anchor=\"start\">1</text><path d=\"M31.0,102.0L33.6,96.9L36.2,92.0L38.8,87.3L41.4,82.9L44.0,78.8L46.6,74.9L49.2,71.2L51.8,67.8L54.4,64.5L57.0,61.5L59.6,58.7L62.2,56.1L64.8,53.7L67.4,51.5L70.0,49.5L72.6,47.7L75.2,46.1L77.8,44.6L80.4,43.3L83.0,42.2L85.6,41.2L88.2,40.4L90.8,39.7L93.4,39.1L96.0,38.8L98.6,38.5L101.2,38.3L103.8,38.3L106.4,38.4L109.0,38.6L111.6,39.0L114.2,39.4L116.8,39.9L119.4,40.5L122.0,41.2L124.6,41.9L127.2,42.8L129.8,43.7L132.4,44.7L135.0,45.7L137.6,46.8L140.2,47.9L142.8,49.1L145.4,50.3L148.0,51.5L150.6,52.8L153.2,54.1L155.8,55.4L158.4,56.7L161.0,58.0L163.6,59.3L166.2,60.6L168.8,61.9L171.4,63.2L174.0,64.5L176.6,65.7L179.2,66.9L181.8,68.1L184.4,69.2L187.0,70.3L189.6,71.3L192.2,72.3L194.8,73.2L197.4,74.1L200.0,74.8L202.6,75.5L205.2,76.1L207.8,76.6L210.4,77.0L213.0,77.4L215.6,77.6L218.2,77.7L220.8,77.7L223.4,77.5L226.0,77.3L228.6,76.9L231.2,76.3L233.8,75.6L236.4,74.8L239.0,73.8L241.6,72.7L244.2,71.4L246.8,69.9L249.4,68.3L252.0,66.5L254.6,64.5L257.2,62.3L259.8,59.9L262.4,57.3L265.0,54.5L267.6,51.5L270.2,48.2L272.8,44.8L275.4,41.1L278.0,37.2L280.6,33.1L283.2,28.7L285.8,24.0L288.4,19.1L291.0,14.0\" fill=\"none\" style=\"stroke:var(--blue);stroke-width:2.6\"/><circle cx=\"60.3\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"74.3\" y=\"78\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₁</text><circle cx=\"161.0\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"149\" y=\"78\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₂</text><circle cx=\"261.7\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"275.7\" y=\"78\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₃</text>",
+                "ask": {
+                  "prompt": "Which points inside $I$ should we mark?",
+                  "options": [
+                    "the points where $p_n$ is largest",
+                    "the points where $p_n$ changes its sign",
+                    "the end points of $I$"
+                  ],
+                  "answer": 1,
+                  "why": "At a sign change there is a zero, and signs tell us something about integrals."
+                }
+              },
+              {
+                "title": "Remove the sign changes",
+                "body": "Let $q(x)=(x-z_1)\\cdots(x-z_k)$. Then $p_n\\,q$ never changes its sign inside $I$, so $\\int p_n\\,q\\,w\\ne0$. The picture shows $P_3\\,q$, made larger by a factor.",
+                "svgInner": "<path d=\"M31,58H291\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"26\" y=\"63\" font-size=\"13\" text-anchor=\"end\">−1</text><text x=\"297\" y=\"63\" font-size=\"13\" text-anchor=\"start\">1</text><path d=\"M31.0,58V15.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M36.2,58V32.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M41.4,58V44.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M46.6,58V51.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M51.8,58V55.9\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M67.4,58V57.1\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M72.6,58V55.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M77.8,58V54.1\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M83.0,58V52.5\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M88.2,58V51.2\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M93.4,58V50.2\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M98.6,58V49.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M103.8,58V49.6\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M109.0,58V49.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M114.2,58V50.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M119.4,58V51.3\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M124.6,58V52.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M129.8,58V53.5\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M135.0,58V54.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M140.2,58V55.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M145.4,58V56.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M150.6,58V57.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M171.4,58V57.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M176.6,58V56.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M181.8,58V55.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M187.0,58V54.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M192.2,58V53.5\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M197.4,58V52.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M202.6,58V51.3\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M207.8,58V50.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M213.0,58V49.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M218.2,58V49.6\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M223.4,58V49.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M228.6,58V50.2\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M233.8,58V51.2\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M239.0,58V52.5\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M244.2,58V54.1\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M249.4,58V55.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M254.6,58V57.1\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M270.2,58V55.9\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M275.4,58V51.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M280.6,58V44.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M285.8,58V32.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M291.0,58V15.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M31.0,15.8L33.6,25.1L36.2,32.8L38.8,39.2L41.4,44.4L44.0,48.6L46.6,51.8L49.2,54.2L51.8,55.9L54.4,57.1L57.0,57.7L59.6,58.0L62.2,57.9L64.8,57.6L67.4,57.1L70.0,56.4L72.6,55.7L75.2,54.9L77.8,54.1L80.4,53.3L83.0,52.5L85.6,51.8L88.2,51.2L90.8,50.7L93.4,50.2L96.0,49.9L98.6,49.7L101.2,49.6L103.8,49.6L106.4,49.6L109.0,49.8L111.6,50.1L114.2,50.4L116.8,50.8L119.4,51.3L122.0,51.8L124.6,52.4L127.2,52.9L129.8,53.5L132.4,54.1L135.0,54.7L137.6,55.2L140.2,55.8L142.8,56.3L145.4,56.7L148.0,57.1L150.6,57.4L153.2,57.7L155.8,57.8L158.4,58.0L161.0,58.0L163.6,58.0L166.2,57.8L168.8,57.7L171.4,57.4L174.0,57.1L176.6,56.7L179.2,56.3L181.8,55.8L184.4,55.2L187.0,54.7L189.6,54.1L192.2,53.5L194.8,52.9L197.4,52.4L200.0,51.8L202.6,51.3L205.2,50.8L207.8,50.4L210.4,50.1L213.0,49.8L215.6,49.6L218.2,49.6L220.8,49.6L223.4,49.7L226.0,49.9L228.6,50.2L231.2,50.7L233.8,51.2L236.4,51.8L239.0,52.5L241.6,53.3L244.2,54.1L246.8,54.9L249.4,55.7L252.0,56.4L254.6,57.1L257.2,57.6L259.8,57.9L262.4,58.0L265.0,57.7L267.6,57.1L270.2,55.9L272.8,54.2L275.4,51.8L278.0,48.6L280.6,44.4L283.2,39.2L285.8,32.8L288.4,25.1L291.0,15.8\" fill=\"none\" style=\"stroke:var(--green);stroke-width:2.6\"/><circle cx=\"60.3\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"60.3\" y=\"80\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₁</text><circle cx=\"161.0\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"161\" y=\"80\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₂</text><circle cx=\"261.7\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"261.7\" y=\"80\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₃</text>",
+                "ask": {
+                  "prompt": "By which polynomial $q$ do we multiply, so that $p_nq$ has only one sign?",
+                  "options": [
+                    "$q=(x-z_1)\\cdots(x-z_k)$",
+                    "$q=x^k$",
+                    "$q=p_n'$"
+                  ],
+                  "answer": 0,
+                  "why": "It changes its sign at the same points as $p_n$, and two changes cancel."
+                }
+              },
+              {
+                "title": "Use orthogonality",
+                "body": "If $k\\lt n$, then $q$ has a degree less than $n$, and $\\int p_n\\,q\\,w=0$. This is a contradiction. So $k=n$: there are $n$ sign changes, and no zero is double or complex.",
+                "svgInner": "<path d=\"M31,58H291\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"26\" y=\"63\" font-size=\"13\" text-anchor=\"end\">−1</text><text x=\"297\" y=\"63\" font-size=\"13\" text-anchor=\"start\">1</text><path d=\"M31.0,58V15.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M36.2,58V32.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M41.4,58V44.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M46.6,58V51.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M51.8,58V55.9\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M67.4,58V57.1\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M72.6,58V55.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M77.8,58V54.1\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M83.0,58V52.5\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M88.2,58V51.2\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M93.4,58V50.2\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M98.6,58V49.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M103.8,58V49.6\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M109.0,58V49.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M114.2,58V50.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M119.4,58V51.3\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M124.6,58V52.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M129.8,58V53.5\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M135.0,58V54.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M140.2,58V55.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M145.4,58V56.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M150.6,58V57.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M171.4,58V57.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M176.6,58V56.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M181.8,58V55.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M187.0,58V54.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M192.2,58V53.5\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M197.4,58V52.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M202.6,58V51.3\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M207.8,58V50.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M213.0,58V49.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M218.2,58V49.6\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M223.4,58V49.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M228.6,58V50.2\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M233.8,58V51.2\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M239.0,58V52.5\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M244.2,58V54.1\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M249.4,58V55.7\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M254.6,58V57.1\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M270.2,58V55.9\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M275.4,58V51.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M280.6,58V44.4\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M285.8,58V32.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M291.0,58V15.8\" stroke=\"var(--green)\" stroke-width=\"2.4\" stroke-opacity=\"0.5\"/><path d=\"M31.0,15.8L33.6,25.1L36.2,32.8L38.8,39.2L41.4,44.4L44.0,48.6L46.6,51.8L49.2,54.2L51.8,55.9L54.4,57.1L57.0,57.7L59.6,58.0L62.2,57.9L64.8,57.6L67.4,57.1L70.0,56.4L72.6,55.7L75.2,54.9L77.8,54.1L80.4,53.3L83.0,52.5L85.6,51.8L88.2,51.2L90.8,50.7L93.4,50.2L96.0,49.9L98.6,49.7L101.2,49.6L103.8,49.6L106.4,49.6L109.0,49.8L111.6,50.1L114.2,50.4L116.8,50.8L119.4,51.3L122.0,51.8L124.6,52.4L127.2,52.9L129.8,53.5L132.4,54.1L135.0,54.7L137.6,55.2L140.2,55.8L142.8,56.3L145.4,56.7L148.0,57.1L150.6,57.4L153.2,57.7L155.8,57.8L158.4,58.0L161.0,58.0L163.6,58.0L166.2,57.8L168.8,57.7L171.4,57.4L174.0,57.1L176.6,56.7L179.2,56.3L181.8,55.8L184.4,55.2L187.0,54.7L189.6,54.1L192.2,53.5L194.8,52.9L197.4,52.4L200.0,51.8L202.6,51.3L205.2,50.8L207.8,50.4L210.4,50.1L213.0,49.8L215.6,49.6L218.2,49.6L220.8,49.6L223.4,49.7L226.0,49.9L228.6,50.2L231.2,50.7L233.8,51.2L236.4,51.8L239.0,52.5L241.6,53.3L244.2,54.1L246.8,54.9L249.4,55.7L252.0,56.4L254.6,57.1L257.2,57.6L259.8,57.9L262.4,58.0L265.0,57.7L267.6,57.1L270.2,55.9L272.8,54.2L275.4,51.8L278.0,48.6L280.6,44.4L283.2,39.2L285.8,32.8L288.4,25.1L291.0,15.8\" fill=\"none\" style=\"stroke:var(--green);stroke-width:2.6\"/><circle cx=\"60.3\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"60.3\" y=\"80\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₁</text><circle cx=\"161.0\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"161\" y=\"80\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₂</text><circle cx=\"261.7\" cy=\"58\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"261.7\" y=\"80\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">z₃</text>",
+                "ask": {
+                  "prompt": "What would happen if $k\\lt n$?",
+                  "options": [
+                    "The degree of $p_nq$ would be too large.",
+                    "$q$ would be constant.",
+                    "The integral of $p_n\\,q\\,w$ would be $0$."
+                  ],
+                  "answer": 2,
+                  "why": "$p_n$ is orthogonal to every polynomial of smaller degree, and $q$ would be one."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-zeros"
+        },
+        {
+          "type": "raw",
+          "html": "<p>There is a second general fact. To compute $p_{n+1}$ one does not need all earlier polynomials, but only two. Let the $p_n$ have the leading coefficient $1$. Then</p>\n$$p_{n+1}=(x-\\alpha_n)\\,p_n-\\beta_n\\,p_{n-1},\\qquad\\beta_n>0\\quad(n\\ge1).$$\n<p>Why? Write $x\\,p_n$ in the basis $p_0,\\dots,p_{n+1}$. The coefficient of $p_k$ comes from $\\langle xp_n,p_k\\rangle=\\langle p_n,xp_k\\rangle$. For $k\\lt n-1$ the polynomial $xp_k$ has a degree less than $n$, so this is $0$. Only three terms are left. For Legendre’s polynomials the rule reads</p>\n$$(n+1)\\,P_{n+1}=(2n+1)\\,x\\,P_n-n\\,P_{n-1}.$$\n<p>For example, $3P_3=5xP_2-2P_1=\\tfrac{5}{2}(3x^3-x)-2x$ gives $P_3=\\tfrac12(5x^3-3x)$.</p>\n<p>One can read the rule as a statement about matrices. Multiplication by $x$ is, in the basis of the normalized $p_n$, a symmetric matrix with entries only on the diagonal and next to it. The zeros of $p_n$ are the eigenvalues of its first $n$ rows and columns. This gives a second proof that they are real. It also shows that between two neighbouring zeros of $p_{n+1}$ there is exactly one zero of $p_n$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#spectral\">The spectral theorem for symmetric maps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./special-functions.html#gauss-rule\">Special functions</a> · Gaussian quadrature at the zeros</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-zeros",
+          "html": "<div class=\"quiz\" data-concept=\"sf-zeros\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "gauss-rule",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gauss-rule\">\n<h2>4. The best places to measure</h2>\n<p>We want to compute $\\int_{-1}^1f(x)\\,dx$, but each value of $f$ is expensive. We may measure at two points $a$ and $b$ only. Where?</p>\n<p>A natural rule replaces $f$ by the straight line through its values at $a$ and $b$ and takes the area under the line. This is a sum $u\\,f(a)+v\\,f(b)$ with weights $u,v$ that depend only on $a$ and $b$. For $f=1$ and $f=x$ it is exact, wherever the points are. Can we do better with a good choice? In the figure $f(x)=x^k$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "function-charts",
+          "params": {
+            "widgetId": "w-nodes",
+            "mode": "nodes",
+            "title": "Two points for an integral",
+            "hint": "drag the points a and b along the curve, or move them with the arrow keys; choose the power with the slider; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Two free points give two more degrees. In general:</p>\n<div class=\"note\"><strong>Theorem</strong> (Gauss). Let $x_1,\\dots,x_n$ be the zeros of the orthogonal polynomial $p_n$. Then there are weights $w_i>0$ such that\n$$\\int f\\,w\\,dx=\\sum_{i=1}^nw_i\\,f(x_i)$$\nfor every polynomial $f$ of degree at most $2n-1$. No rule with $n$ points can do this for degree $2n$.</div>\n<p>Why is it exact? One division shows it. Write $f=q\\,p_n+r$ with $q$ and $r$ of degree less than $n$. The integral of $q\\,p_n\\,w$ is $0$ by orthogonality. The sum of $q\\,p_n$ is $0$ because we measure at the zeros of $p_n$. And for $r$, of degree less than $n$, the weights are chosen to be exact. That the weights are positive follows if we put in the square of a polynomial that is $0$ at all points but one. And the square of $(x-x_1)\\cdots(x-x_n)$, of degree $2n$, is $0$ at all points, while its integral is positive.</p>\n<p>How good is it for a function that is not a polynomial? For $\\int_{-1}^1e^x\\,dx=2.350402\\dots$ we get</p>\n<table class=\"plain\"><thead><tr><th>points</th><th>result</th><th>error</th></tr></thead><tbody>\n<tr><td>$2$, at $\\pm\\tfrac1{\\sqrt3}$</td><td>$2.342696$</td><td>$0.0077$</td></tr>\n<tr><td>$3$, at $0$ and $\\pm\\sqrt{3/5}$</td><td>$2.350337$</td><td>$0.000065$</td></tr>\n</tbody></table>\n<p>How this rule compares with others in practice is a topic of <a href=\"./numerical-analysis.html#quadrature\">numerical analysis</a>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-gauss",
+          "html": "<div class=\"quiz\" data-concept=\"sf-gauss\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sphere",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sphere\">\n<h2>5. Waves on a sphere</h2>\n<p>On a circle the pure waves are $\\cos n\\theta$ and $\\sin n\\theta$. What are the pure waves on a sphere? A good way to find them is to look one dimension higher. On the plane, the polynomials $\\operatorname{Re}(x+iy)^n$ and $\\operatorname{Im}(x+iy)^n$ are harmonic, and on the unit circle they are exactly these waves.</p>\n<p>So take the polynomials in $x,y,z$ in which every term has the degree $l$ and which are <a href=\"./harmonic-functions.html#laplace-equation\">harmonic</a>. Their restrictions to the unit sphere are the <strong>spherical harmonics</strong> of degree $l$. For $l=1$ we find $x,y,z$. For $l=2$ we find</p>\n$$xy,\\quad yz,\\quad zx,\\quad x^2-y^2,\\quad 2z^2-x^2-y^2.$$\n<p>In general there are $2l+1$ independent ones. Each of them satisfies</p>\n$$-\\Delta_{S^2}Y=l(l+1)\\,Y$$\n<p>with the Laplace operator of the sphere. Different degrees are orthogonal, and every function with $\\int|f|^2\\lt \\infty$ on the sphere is a series of spherical harmonics. In chemistry they give the shapes of the <a href=\"./schrodinger-equation.html#hydrogen\">orbitals of an atom</a>.</p>\n<p>And where is Legendre? For each $l$ there is, up to a factor, exactly one spherical harmonic that does not change when we turn the sphere around the $z$ axis. It is $P_l(\\cos\\theta)$, where $\\theta$ is the angle from the axis.</p>\n<p>Legendre himself met them in another way, with gravity. Let a mass sit on the axis at the distance $t$ from the center. Its potential at a point of the unit sphere is one over the distance, and by the law of cosines</p>\n$$\\frac1{\\sqrt{1-2xt+t^2}}=\\sum_{l=0}^\\infty P_l(x)\\,t^l,\\qquad x=\\cos\\theta,\\ 0\\le t\\lt1.$$\n<p>How many terms does one need?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "function-charts",
+          "params": {
+            "widgetId": "w-multipole",
+            "mode": "multipole",
+            "title": "A mass seen term by term",
+            "hint": "choose the distance t of the mass and the last term L with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>If the mass is far inside, a few terms are enough. This is why a planet that is not quite round acts on a distant satellite almost like a point, with a small correction from $P_2$. The terms are called monopole, dipole, quadrupole and so on.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-functions.html#laplace-equation\">Laplace's equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./special-functions.html#symmetry\">Special functions</a> · Addition theorems and Bochner’s classification</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-sphere",
+          "html": "<div class=\"quiz\" data-concept=\"sf-sphere\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "bessel",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bessel\">\n<h2>6. The sound of a drum</h2>\n<p>A string has the tones $1,2,3,\\dots$ times its lowest frequency. A round drum does not, and we hear it: a drum has no clear note. Why?</p>\n<p>In polar coordinates we try a shape $u(r)\\cos n\\theta$ that swings with the frequency $k$. The wave equation then leaves an equation for $u$. With $x=kr$ it is <a href=\"./ordinary-differential-equations.html#series\">Bessel’s equation</a></p>\n$$x^2u''+x\\,u'+(x^2-n^2)\\,u=0.$$\n<p>Up to a factor, only one solution stays finite in the center. It is the <strong>Bessel function</strong></p>\n$$J_n(x)=\\sum_{k=0}^\\infty\\frac{(-1)^k}{k!\\,(n+k)!}\\left(\\frac x2\\right)^{2k+n}=\\frac1\\pi\\int_0^\\pi\\cos(n\\theta-x\\sin\\theta)\\,d\\theta.$$\n<p>The skin is fixed at the edge $r=1$, so $J_n(k)=0$. The frequencies of the drum are the zeros of the Bessel functions. The first zeros of $J_0$ are $2.405$, $5.520$ and $8.654$, the first positive one of $J_1$ is $3.832$, and that of $J_2$ is $5.136$. So the first tones above the lowest one have the ratios $1.593$ and $2.136$ to it, and these do not fit together as in a string.</p>\n<p>Far out, $J_n$ looks like a wave that becomes slowly smaller. The figure compares</p>\n$$J_n(x)\\qquad\\text{and}\\qquad\\sqrt{\\frac2{\\pi x}}\\,\\cos\\left(x-\\frac{n\\pi}2-\\frac\\pi4\\right).$$\n"
+        },
+        {
+          "type": "widget",
+          "slug": "function-charts",
+          "params": {
+            "widgetId": "w-bessel",
+            "mode": "bessel",
+            "title": "A wave from the center",
+            "hint": "choose the order with the slider, and drag the point x along the curve; the arrow keys move it too; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The factor $\\tfrac1{\\sqrt x}$ has a simple reason: the energy of a ring wave is spread over a circle of length $2\\pi x$. The difference between the two curves is at most a constant times $x^{-3/2}$, where the constant depends on $n$. That is why one has to wait longer for a large $n$.</p>\n<p>The integral formula says that the $J_n(x)$ are Fourier coefficients:</p>\n$$e^{ix\\sin\\theta}=\\sum_{n=-\\infty}^\\infty J_n(x)\\,e^{in\\theta},\\qquad J_{-n}=(-1)^nJ_n.$$\n<p>The left side is a plane wave, so this formula cuts a plane wave into ring waves. Since $|e^{ix\\sin\\theta}|=1$, the sum of the squares of the coefficients is $1$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-series\">Fourier series on the circle</a></li>\n    <li><a href=\"./ordinary-differential-equations.html#series\">Series solutions at regular singular points</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./special-functions.html#symmetry\">Special functions</a> · Addition theorems and Bochner’s classification</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-bessel",
+          "html": "<div class=\"quiz\" data-concept=\"sf-bessel\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "hypergeometric",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hypergeometric\">\n<h2>7. One series for many functions</h2>\n<p>In a geometric series, the ratio of two neighbouring terms is constant. What if the ratio is a fraction with $k$ in it? The simplest rich case is the <strong>hypergeometric series</strong> of Gauss. It starts with $1$, and the coefficients satisfy</p>\n$$\\frac{c_{k+1}}{c_k}=\\frac{(a+k)(b+k)}{(c+k)(1+k)}.$$\n<p>Its sum is written $F(a,b;c;x)$. The number $c$ must not be $0,-1,-2,\\dots$ If the series does not stop, it converges for $|x|<1$ and not for $|x|>1$. Try some numbers and see how many old friends you meet.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hyper-cells",
+          "params": {
+            "widgetId": "w-hyper",
+            "mode": "gauss",
+            "title": "Three numbers make a function",
+            "hint": "press a value for a, b and c, or reach them with the arrow keys and press Enter; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The function solves the <strong>hypergeometric equation</strong></p>\n$$x(1-x)\\,u''+\\bigl(c-(a+b+1)x\\bigr)\\,u'-ab\\,u=0.$$\n<p>It has three singular points, $0$, $1$ and $\\infty$, and all are <a href=\"./ordinary-differential-equations.html#series\">regular</a>. This explains why it is everywhere. Take any linear equation of second order on the <a href=\"./complex-analysis.html#riemann-sphere\">Riemann sphere</a> whose only singular points are three regular ones. A <a href=\"./mobius-transformations.html\">Möbius map</a> moves them to $0,1,\\infty$. After we take out factors $x^\\alpha(1-x)^\\beta$, the equation is always this one. So three singular points leave no freedom except three numbers $a$, $b$, $c$. With four points something new happens: one more number, which the local behaviour does not determine.</p>\n<p>Legendre’s equation has the singular points $1$, $-1$ and $\\infty$, and indeed</p>\n$$P_n(x)=F\\left(-n,\\,n+1;\\,1;\\,\\tfrac{1-x}2\\right).$$\n<p>For $c>b>0$ and $|x|<1$, Euler’s integral gives the function as an average:</p>\n$$F(a,b;c;x)=\\frac{\\Gamma(c)}{\\Gamma(b)\\,\\Gamma(c-b)}\\int_0^1t^{b-1}(1-t)^{c-b-1}(1-xt)^{-a}\\,dt.$$\n<p>And Bessel, Hermite and Laguerre? Let $b$ go to infinity in $F(a,b;c;\\tfrac xb)$. The singular point that was at $1$ now lies at $x=b$. It moves to $\\infty$ and melts together with the one there. The limit is</p>\n$$ {}_1F_1(a;c;x)=\\sum_{k=0}^\\infty\\frac{a(a+1)\\cdots(a+k-1)}{c(c+1)\\cdots(c+k-1)}\\,\\frac{x^k}{k!},$$\n<p>the <strong>confluent</strong> series. With $a=c$ it is $e^x$. The Laguerre and the Hermite polynomials are cases in which it stops, and $J_n$ is one of its values times simple factors.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#riemann-sphere\">Riemann sphere</a></li>\n    <li><a href=\"./ordinary-differential-equations.html#series\">Series solutions at regular singular points</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./special-functions.html#elliptic\">Special functions</a> · Elliptic integrals and the arithmetic-geometric mean</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-hypergeometric",
+          "html": "<div class=\"quiz\" data-concept=\"sf-hypergeometric\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "elliptic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"elliptic\">\n<h2>8. A pendulum and two averages</h2>\n<p>For small swings a pendulum needs the same time for each one. For large swings it needs longer. If the largest angle is $\\theta_0$, the time is $4\\sqrt{L/g}\\;K(k)$ with $k=\\sin\\tfrac{\\theta_0}2$ and</p>\n$$K(k)=\\int_0^{\\pi/2}\\frac{d\\varphi}{\\sqrt{1-k^2\\sin^2\\varphi}}=\\frac\\pi2\\,F\\left(\\tfrac12,\\tfrac12;1;k^2\\right).$$\n<p>This is a <strong>complete elliptic integral</strong>. The name comes from the length of an ellipse, which leads to a similar integral. Liouville showed that the integral up to a variable angle is not an elementary function of that angle, for $0\\lt k\\lt1$. How can one compute $K$ then?</p>\n<p>There is a wonderful way. Lagrange found it, and so did Gauss on his own, who saw how much is in it. Take two positive numbers and replace them again and again by their arithmetic and their geometric mean:</p>\n$$a_{n+1}=\\frac{a_n+b_n}2,\\qquad b_{n+1}=\\sqrt{a_nb_n}.$$\n<p>Both go to the same limit $M(a_0,b_0)$, the <strong>arithmetic-geometric mean</strong>. For a pendulum that swings up to $90°$, we start with $1$ and $\\cos45°$:</p>\n<table class=\"plain\"><thead><tr><th>step</th><th>$a_n$</th><th>$b_n$</th></tr></thead><tbody>\n<tr><td>$0$</td><td>$1$</td><td>$0.70710678$</td></tr>\n<tr><td>$1$</td><td>$0.85355339$</td><td>$0.84089642$</td></tr>\n<tr><td>$2$</td><td>$0.84722490$</td><td>$0.84720127$</td></tr>\n<tr><td>$3$</td><td>$0.84721308$</td><td>$0.84721308$</td></tr>\n</tbody></table>\n<p>Three steps give eight digits, since the number of right digits about doubles each time. And now the theorem:</p>\n$$K(k)=\\frac{\\pi}{2\\,M\\!\\left(1,\\sqrt{1-k^2}\\right)}.$$\n<p>So the swing takes $1/0.84721308\\approx1.180$ times as long as a small one. The proof is a substitution in the integral that changes $a,b$ into their two means and does not change the value. After infinitely many steps both numbers are equal, and then the integral is easy.</p>\n<p>The angle of the pendulum as a function of time is even more interesting. Through $\\sin\\tfrac\\theta2$ it leads to a function with a real period, and, if we allow complex time, with a second period that is imaginary. Such <strong>elliptic functions</strong> live on a torus, and this is the door to <a href=\"./elliptic-curves.html#complex\">elliptic curves</a>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-elliptic",
+          "html": "<div class=\"quiz\" data-concept=\"sf-elliptic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "symmetry",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"symmetry\">\n<h2>9. What they have in common</h2>\n<p>Why just these functions? One answer is that most of them solve the simplest differential equations, those with few singular points. ($\\Gamma$ is an exception. It solves no algebraic differential equation, only $f(x+1)=x\\,f(x)$.) A second answer is symmetry. Laplace’s equation does not change under rotations and shifts. So its solutions can be sorted by how they behave under a group, and the special functions appear as the entries of the matrices of that group.</p>\n<table class=\"plain\"><thead><tr><th>group</th><th>functions</th><th>formula that comes from the group law</th></tr></thead><tbody>\n<tr><td>shifts of the line</td><td>$e^{ax}$</td><td>$e^{a(x+y)}=e^{ax}e^{ay}$</td></tr>\n<tr><td>rotations of the plane</td><td>$\\cos n\\theta$, $\\sin n\\theta$</td><td>$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$</td></tr>\n<tr><td>rotations of space</td><td>spherical harmonics, $P_l$</td><td>$P_l(\\cos\\gamma)=\\dfrac{4\\pi}{2l+1}\\displaystyle\\sum_{m=1}^{2l+1}Y_m(p)\\,Y_m(q)$</td></tr>\n<tr><td>motions of the plane</td><td>$J_n$</td><td>$J_n(x+y)=\\displaystyle\\sum_{k=-\\infty}^\\infty J_k(x)\\,J_{n-k}(y)$</td></tr>\n</tbody></table>\n<p>In the third row $\\gamma$ is the angle between the points $p$ and $q$ of the unit sphere, and $Y_1,\\dots,Y_{2l+1}$ is an orthonormal basis of the real spherical harmonics of degree $l$. In the last row you can check the formula yourself. Multiply the series of $e^{ix\\sin\\theta}$ and $e^{iy\\sin\\theta}$ from section 6 and compare the coefficients.</p>\n<p>The Gamma function fits in too. The number $\\Gamma(x)=\\int_0^\\infty t^x\\,e^{-t}\\,\\tfrac{dt}t$ pairs a function that is good for multiplication, $t^x$, with one that is good for addition, $e^{-t}$. Its relative over a finite field is the Gauss sum.</p>\n<p>How long is the list? For orthogonal polynomials there is a precise answer. Suppose that all $p_n$, $n\\ge0$, are orthogonal for a positive weight and satisfy one equation</p>\n$$A(x)\\,p_n''+B(x)\\,p_n'=\\lambda_n\\,p_n$$\n<p>with $A$ and $B$ independent of $n$. Up to a change $x\\mapsto\\alpha x+\\beta$ there are then only three families (Bochner, 1929): Hermite, Laguerre with the weights $x^\\alpha e^{-x}$ on $[0,\\infty)$, and Jacobi with the weights $(1-x)^\\alpha(1+x)^\\beta$ on $[-1,1]$, where $\\alpha,\\beta>-1$. Legendre and Chebyshev are cases of Jacobi. If one allows difference equations instead of differential equations, a larger but still finite list appears, the <strong>Askey scheme</strong>.</p>\n<p>So the long tables of formulas have a small number of sources: a recurrence, an equation with few singular points, an integral, and a group. If you meet a new formula, ask from which of these it comes.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./representation-theory.html#def\">Group representations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sf-symmetry",
+          "html": "<div class=\"quiz\" data-concept=\"sf-symmetry\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
