@@ -17,6 +17,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
+import { FIGURES as STATISTICS, LEVELS, SPREADS, TURNS, TWO as HYPOTHESES, below as normalBelow, bell as normalBell, draws, error, errors, exact as exactSpread, hump, loglik, relative } from '../js/figures/statistics-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
 import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
@@ -29,7 +30,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'statistics-planes': STATISTICS, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -417,3 +418,22 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('mathematical statistics: errors, likelihoods, variances, tests, intervals, posteriors, the delta method', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), h = 1e-4, inside = (/** @type {(x: number) => number} */ f, /** @type {number} */ a, /** @type {number} */ b, n = 4000) => { let s = 0; for (let i = 0; i < n; i++) s += f(a + ((i + 0.5) * (b - a)) / n); return (s * (b - a)) / n; };
+  near(error(1, 4, 1.7), 0.25); near(error(0.5, 1, 1), 0.5); for (const t of [-2, 0, 1]) assert.ok(error(1.1, 4, t) > 0.25);
+  // The best bell has the mean of the data and the mean square of the distances from it.
+  for (const s of [0.5, 1, 2]) for (const m of [0.9, 1.1]) assert.ok(loglik(m, s) < loglik(1, s)); const top = loglik(1, Math.sqrt(2.3)); assert.ok(top < -9.1 && loglik(1, 1.5) > -9.2 && loglik(1, 1.4) < top && loglik(1, 1.6) < top);
+  near(relative(0.7, 40), 1); near(relative(0.5, 10), (0.5 / 0.7) ** 7 * (0.5 / 0.3) ** 3); assert.ok(Math.abs(relative(0.86, 10) - relative(0.5, 10)) < 0.02 && relative(0.6, 160) < 0.1 && relative(0.6, 40) > 0.1);
+  // The variances of the mean, the median and the middle, integrated from the density of the order statistics.
+  const F = { normal: [normalBell, normalBelow, 8], peak: [(/** @type {number} */ x) => Math.exp(-Math.abs(x)) / 2, (/** @type {number} */ x) => (x < 0 ? Math.exp(x) / 2 : 1 - Math.exp(-x) / 2), 30], flat: [(/** @type {number} */ x) => (Math.abs(x) < 1 ? 0.5 : 0), (/** @type {number} */ x) => Math.max(0, Math.min(1, (x + 1) / 2)), 1] };
+  for (const k in F) { const [f, G, L] = /** @type {any} */ (F)[k]; for (const n of [5, 25, 101]) { const v = /** @type {any} */ (SPREADS)[k].of[n], m = (n - 1) / 2; let c = n; for (let i = 1; i <= m; i++) c *= (m + i) / i;
+    near(v[0], inside((x) => x * x * f(x), -L, L), 1e-3); near(v[1], n * inside((x) => x * x * f(x) * c * (G(x) * (1 - G(x))) ** m, -L, L), 2e-3);
+    if (n === 5) near(v[2], n * inside((x) => inside((y) => ((x + y) / 2) ** 2 * n * (n - 1) * (G(y) - G(x)) ** (n - 2) * f(x) * f(y), x, L, 200), -L, L, 400), 0.03); } }
+  // No set of outcomes with a false alarm of at most 0.1 has more than the power 0.5.
+  for (let s = 0; s < 64; s++) { const of = HYPOTHESES.map((p) => p.reduce((t, x, i) => t + ((s >> i) & 1 ? x : 0), 0)); assert.ok(of[0] > 0.1 + 1e-9 || of[1] < 0.5 + 1e-9); }
+  near(errors(0.5, 16)[0], normalBelow(-2)); near(errors(0.5, 16)[1], normalBelow(-2)); for (let c = -0.5; c < 1.5; c += 0.05) assert.ok(Math.max(...errors(c, 9)) > 0.05); assert.ok(errors(0.85, 4)[0] < 0.05 && errors(0.85, 4)[1] < 0.4);
+  for (const k in LEVELS) { const z = /** @type {any} */ (LEVELS)[k]; near(2 * normalBelow(z) - 1, +k / 100, 1e-5); let miss = 0; for (let s = 1; s <= 200; s++) miss += draws(s).filter((x) => Math.abs(x) > z).length; near(miss / 4000, 1 - +k / 100, 0.02); }
+  near(hump(8, 2, 7 / 8), 1); near(hump(3, 5, 0.6) / hump(3, 5, 0.2), (0.6 / 0.2) ** 2 * (0.4 / 0.8) ** 4);
+  for (const k in TURNS) { const { g, slope } = /** @type {any} */ (TURNS)[k]; for (const p of [0.1, 0.4, 0.9]) { near((g(p + h) - g(p - h)) / (2 * h), slope(p), 1e-5); near(exactSpread(g, p), (slope(p) * Math.sqrt(p * (1 - p))) / 10, 0.003); } }
+});

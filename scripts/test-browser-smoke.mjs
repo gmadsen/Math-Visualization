@@ -604,6 +604,22 @@ const PAGES = [
     quiz: 'de-rham-complex',
   },
   {
+    // Mathematical statistics. Plane figures of js/figures/statistics-planes.mjs.
+    page: 'mathematical-statistics.html',
+    interact: [
+      { widget: 'w-ms-aim', drag: '#w-ms-aim-board [data-key="t"]', by: [-60, 0] },
+      { widget: 'w-ms-fit', drag: '#w-ms-fit-board [data-key="m"]', by: [40, 0] },
+      { widget: 'w-ms-curve', click: '#cu-n [data-v="160"]' },
+      { widget: 'w-ms-floor', click: '#fl-k [data-v="peak"]' },
+      { widget: 'w-ms-choose', click: '#w-ms-choose-board [data-key="o5"]' },
+      { widget: 'w-ms-test', drag: '#w-ms-test-board [data-key="c"]', by: [40, 0] },
+      { widget: 'w-ms-cover', click: '#co-go [data-v="new"]' },
+      { widget: 'w-ms-agree', click: '#ag-go [data-v="t10"]' },
+      { widget: 'w-ms-delta', drag: '#w-ms-delta-board [data-key="p"]', by: [40, 0] },
+    ],
+    quiz: 'ms-estimators',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
