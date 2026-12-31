@@ -2141,6 +2141,10 @@ test('Continued fractions: expansions, best approximations, periods, Pell, Marko
   // Jumps keep the equation; no number is divisible by 3.
   let L = [[1, 1, 1]]; for (let n = 0; n < 5; n++) L = L.flatMap((t) => [0, 1, 2].map((i) => T.jump(t, i))); for (const [a, b, c] of L) { assert.equal(a * a + b * b + c * c, 3 * a * b * c); assert.ok(a % 3 && b % 3 && c % 3); }
   assert.ok(Math.abs(T.constant(5) - Math.sqrt(221) / 5) < 1e-12);
+  // A drag of the slope reaches each k/60: the snap of the pointer is finer than one step of k.
+  const drawn = record(T.FIGURES.slope.draw), top = () => /** @type {any} */ (drawn.handles.get('s')); for (let i = 0; i < 80; i++) top().by([0, -1]);
+  const places = [[...top().z]]; for (let k = 1; k <= 60; k++) { top().by([0, 1]); places.push([...top().z]); } assert.equal(new Set(places.map(String)).size, 61);
+  for (let i = 0; i <= 60; i++) { const k = (37 * i) % 61; top().go(places[k]); assert.deepEqual([...top().z], places[k], `slope ${k}/60`); }
 });
 
 test('Operator algebras: norms, powers, projections, commutants, balls in groups', () => {
