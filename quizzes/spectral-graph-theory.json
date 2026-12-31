@@ -312,18 +312,18 @@
       "hard": [
         {
           "type": "numeric",
-          "q": "The normalized Laplacian has the eigenvalues $0,\\ 0.3,\\ 1.1,\\ 1.6$. What is $\\rho$, the largest $|1-\\nu_k|$ for $k\\ge2$?",
-          "answer": 0.7,
+          "q": "The normalized Laplacian has the eigenvalues $0,\\ 0.5,\\ 1.5,\\ 1.5,\\ 1.5$ if the graph consists of two triangles that share one vertex. What is $\\rho$, the largest $|1-\\nu_k|$ for $k\\ge2$?",
+          "answer": 0.5,
           "tol": 0.000001,
-          "explain": "$|1-0.3|=0.7$, $|1-1.1|=0.1$ and $|1-1.6|=0.6$.",
-          "hint": "There are three numbers to compare."
+          "explain": "$|1-0.5|=0.5$ and $|1-1.5|=0.5$.",
+          "hint": "Compute $|1-\\nu_k|$ for both values."
         },
         {
           "type": "numeric",
-          "q": "Now the walk with these eigenvalues, $0,\\ 0.3,\\ 1.1,\\ 1.6$, gets pauses with probability $1/2$. What is the largest $|1-\\nu_k/2|$ for $k\\ge2$?",
-          "answer": 0.85,
+          "q": "Now the walk with these eigenvalues, $0,\\ 0.5,\\ 1.5,\\ 1.5,\\ 1.5$, gets pauses with probability $1/2$. What is the largest $|1-\\nu_k/2|$ for $k\\ge2$?",
+          "answer": 0.75,
           "tol": 0.000001,
-          "explain": "$1-0.15=0.85$ is the largest one. So here the pauses make the walk slower. They help only if the largest eigenvalue is the problem.",
+          "explain": "$1-0.25=0.75$ is the largest one, and without pauses it was $0.5$. So here the pauses make the walk slower. They help only if the largest eigenvalue is the problem.",
           "hint": "Use $\\nu_k/2$ in place of $\\nu_k$."
         },
         {
@@ -426,7 +426,7 @@
             "Those of the $k$ smallest eigenvalues"
           ],
           "answer": 3,
-          "explain": "Small eigenvalues belong to functions that change little along edges, so they are almost constant on a group."
+          "explain": "Small eigenvalues belong to vectors for which $u(i)/\\sqrt{d_i}$ changes little along edges, so this quotient is almost constant on a group."
         },
         {
           "type": "mcq",
@@ -469,7 +469,7 @@
         },
         {
           "type": "mcq",
-          "q": "Why are the points of a group not all equal if there are a few edges to other groups?",
+          "q": "All vertices of a graph have the same degree. Why are the points of a group not all equal if there are a few edges to other groups?",
           "choices": [
             "Because the eigenvectors are only computed approximately",
             "Because $k$-means moves the points",
@@ -477,7 +477,7 @@
             "Because the eigenvectors for small positive eigenvalues are only almost constant on a group"
           ],
           "answer": 3,
-          "explain": "Only an eigenvector for the eigenvalue $0$ is given by constants on the pieces. The $k$-means method moves the centres and not the points.",
+          "explain": "For the eigenvalue $0$ the eigenvectors are constant on each component. With a few edges between the groups this is in general only almost true. The $k$-means method moves the centres and not the points.",
           "hint": "What changes when $0$ becomes a small positive eigenvalue?"
         },
         {
