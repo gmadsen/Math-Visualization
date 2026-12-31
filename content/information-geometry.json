@@ -1,56 +1,45 @@
 {
   "topic": "information-geometry",
   "title": "Information geometry",
-  "hero": "<section class=\"hero\">\n  <h1>Information geometry</h1>\n  <p class=\"sub\">A family of probability distributions is a curved manifold, and the natural way to measure distance on it — the Fisher information — turns statistics into Riemannian geometry, with KL divergence as its squared infinitesimal length.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Information geometry</h1>\n  <p class=\"sub\">Which two coins are more alike: one with $50\\,\\%$ and one with $60\\,\\%$ heads, or one with $1\\,\\%$ and one with $11\\,\\%$? The difference is the same. But the second pair is much easier to tell apart by tossing. So there is a better way to measure the distance between two distributions. It turns families of distributions into curved surfaces with shortest paths and right angles, and it shows how to go downhill on them.</p>\n</section>",
   "sections": [
     {
       "id": "statistical-manifold",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"statistical-manifold\">\n<h2>1. Statistical manifolds</h2>\n<p>The founding idea of information geometry: a parametric family of probability distributions is not just a set, it is a <strong>manifold</strong>. Fix a sample space and a family $\\mathcal{M}=\\{p_\\theta : \\theta\\in\\Theta\\}$ smoothly parameterized by $\\theta=(\\theta^1,\\dots,\\theta^d)$. Then $\\theta$ is a coordinate chart, each distribution is a point, and a smooth curve $\\theta(t)$ is a path through distribution space.</p>\n<p>What is a tangent vector? Moving infinitesimally along the coordinate $\\theta^i$ changes the log-density, so the natural representative of the direction $\\partial_i$ is the <strong>score</strong></p>\n<p style=\"text-align:center\">$\\partial_i\\,\\ell_\\theta(x)\\ =\\ \\partial_i\\log p_\\theta(x), \\qquad \\ell_\\theta:=\\log p_\\theta.$</p>\n<div class=\"note\"><strong>The score is mean-zero.</strong> For any regular family, differentiating the normalization $\\int p_\\theta\\,dx=1$ gives\n$$\\mathbb{E}_\\theta[\\partial_i\\ell_\\theta]\\ =\\ \\int \\frac{\\partial_i p_\\theta}{p_\\theta}\\,p_\\theta\\,dx\\ =\\ \\partial_i\\!\\int p_\\theta\\,dx\\ =\\ 0.$$\nSo the score lives in the space of mean-zero random variables — and its covariance, computed in the next section, will be the metric.</div>\n<p>Identifying tangent vectors with score functions makes the tangent space at $\\theta$ an inner-product space inside $L^2(p_\\theta)$. That inner product is the Fisher metric, and it is what makes $\\mathcal{M}$ <em>Riemannian</em>. The whole subject is the study of this one geometric structure on families of distributions.</p>\n\n<h3>Worked mini-example: the Gaussian upper half-plane</h3>\n<p>Take the one-dimensional Gaussian family $N(\\mu,\\sigma^2)$ with $p_{(\\mu,\\sigma)}(x)=\\tfrac{1}{\\sigma\\sqrt{2\\pi}}\\exp\\!\\big(-\\tfrac{(x-\\mu)^2}{2\\sigma^2}\\big)$. The coordinates are $\\mu\\in\\mathbb{R}$ and $\\sigma > 0$, so as a manifold the family is the open <strong>upper half-plane</strong> $\\{(\\mu,\\sigma):\\sigma > 0\\}$. The two scores are $\\partial_\\mu\\ell=(x-\\mu)/\\sigma^2$ and $\\partial_\\sigma\\ell=\\big((x-\\mu)^2-\\sigma^2\\big)/\\sigma^3$, each manifestly mean-zero under $p_{(\\mu,\\sigma)}$.</p>\n\n<p>The widget puts a point at $(\\mu,\\sigma)$ in the upper half-plane and draws the Gaussian density it names. Drag the sliders and watch the same point on the manifold correspond to a moving bell curve.</p>\n\n"
+          "html": "<section id=\"statistical-manifold\">\n<h2>1. A map of bell curves</h2>\n<p>A bell curve is given by its mean $m$ and its spread $s$, the standard deviation. So we can draw a map in which each bell curve is one point. Now somebody measures a number $x$. The bell curve would like to fit it better. In which direction should its point move?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "fisher-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-manifold",
-            "svgId": "manifold-svg",
-            "outputId": "manifold-out",
-            "title": "Each point is a distribution",
-            "hint": "drag (μ, σ) in the half-plane (top) — the Gaussian density it names is drawn below",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "svgTitle": "The Gaussian family as the upper half-plane: a point (mu, sigma) and the bell curve it names",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "mf-mu",
-                "outId": "mf-mu-lbl",
-                "label": "mean $\\mu$:",
-                "min": -3,
-                "max": 3,
-                "step": 0.1,
-                "init": 0
-              },
-              {
-                "id": "mf-sig",
-                "outId": "mf-sig-lbl",
-                "label": "std. dev. $\\sigma$:",
-                "min": 0.3,
-                "max": 3,
-                "step": 0.1,
-                "init": 1
-              }
-            ],
-            "bodyScript": "  const svg=$('#manifold-svg'), out=$('#manifold-out'), muSl=$('#mf-mu'), muL=$('#mf-mu-lbl'), sgSl=$('#mf-sig'), sgL=$('#mf-sig-lbl');\n  const W=640,H=360;\n  // top panel: the (mu, sigma) upper half-plane manifold\n  const mp={x0:48,x1:W-18,y0:24,y1:150};   // y0 top (sigma max), y1 bottom (sigma=0)\n  const MU0=-3,MU1=3, SG1=3.2;             // sigma in (0, SG1]\n  const MX=mu=>mp.x0+(mu-MU0)/(MU1-MU0)*(mp.x1-mp.x0);\n  const MY=sg=>mp.y1-(sg/SG1)*(mp.y1-mp.y0);\n  // bottom panel: the density p(x)\n  const dp={x0:48,x1:W-18,y0:H-30,y1:200};\n  const A=-7,B=7;\n  const DX=x=>dp.x0+(x-A)/(B-A)*(dp.x1-dp.x0);\n  let dlo=0,dhi=1.4; const DY=y=>dp.y0-(y-dlo)/(dhi-dlo)*(dp.y0-dp.y1);\n  function dens(x,mu,sg){ return Math.exp(-(x-mu)*(x-mu)/(2*sg*sg))/(sg*Math.sqrt(2*Math.PI)); }\n  function render(){\n    svg.innerHTML='';\n    const mu=+muSl.value, sg=+sgSl.value; muL.textContent='μ = '+mu.toFixed(1); sgL.textContent='σ = '+sg.toFixed(1);\n    // ---- manifold panel ----\n    svg.appendChild(SVG('rect',{x:mp.x0,y:mp.y0,width:mp.x1-mp.x0,height:mp.y1-mp.y0,fill:'none',stroke:'var(--line)'}));\n    // sigma=0 boundary (the deleted edge of the half-plane)\n    svg.appendChild(SVG('line',{x1:mp.x0,y1:mp.y1,x2:mp.x1,y2:mp.y1,stroke:'var(--pink)','stroke-width':1.5,'stroke-dasharray':'4 3'}));\n    const bl=SVG('text',{x:mp.x1-4,y:mp.y1-5,'text-anchor':'end','font-size':10,fill:'var(--pink)'}); bl.textContent='σ = 0 (boundary, not in M)'; svg.appendChild(bl);\n    const tlt=SVG('text',{x:mp.x0+4,y:mp.y0+13,'font-size':11,fill:'var(--mute)'}); tlt.textContent='manifold M = upper half-plane (μ, σ)'; svg.appendChild(tlt);\n    const axm=SVG('text',{x:(mp.x0+mp.x1)/2,y:mp.y1+15,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); axm.textContent='μ'; svg.appendChild(axm);\n    // a faint grid of sample points\n    for(let gm=-3;gm<=3;gm+=1) for(let gs=0.5;gs<=3;gs+=0.5){ svg.appendChild(SVG('circle',{cx:MX(gm),cy:MY(gs),r:1.3,fill:'var(--line)'})); }\n    // the chosen point\n    svg.appendChild(SVG('circle',{cx:MX(mu),cy:MY(sg),r:5.5,fill:'var(--yellow)',stroke:'#111','stroke-width':1}));\n    const pFlip=MX(mu)>mp.x1-30, pLow=MY(sg)<mp.y0+14;\n    const plbl=SVG('text',{x:MX(mu)+(pFlip?-9:9),y:MY(sg)+(pLow?17:-7),'font-size':11,fill:'var(--yellow)','text-anchor':pFlip?'end':'start'}); plbl.textContent='p_θ'; svg.appendChild(plbl);\n    // ---- density panel ----\n    svg.appendChild(SVG('line',{x1:dp.x0,y1:dp.y0,x2:dp.x1,y2:dp.y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:dp.x0,y1:dp.y0,x2:dp.x0,y2:dp.y1,stroke:'var(--line)'}));\n    const axd=SVG('text',{x:(dp.x0+dp.x1)/2,y:H-6,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); axd.textContent='x'; svg.appendChild(axd);\n    const ayd=SVG('text',{x:dp.x0+6,y:dp.y1-4,'font-size':11,fill:'var(--mute)'}); ayd.textContent='p_θ(x)'; svg.appendChild(ayd);\n    let d='M', N=240;\n    for(let i=0;i<=N;i++){ const x=A+(B-A)*i/N; d+=` ${DX(x).toFixed(1)} ${DY(dens(x,mu,sg)).toFixed(1)}`; }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2.2}));\n    // mark the mean\n    svg.appendChild(SVG('line',{x1:DX(mu),y1:dp.y0,x2:DX(mu),y2:DY(dens(mu,mu,sg)),stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'3 3'}));\n    out.textContent =\n      `point on M:  (μ, σ) = (${mu.toFixed(2)}, ${sg.toFixed(2)})\\n`+\n      `scores at a sample x:  ∂_μℓ = (x−μ)/σ²,  ∂_σℓ = ((x−μ)²−σ²)/σ³\\n`+\n      `both have E_θ[score] = 0  —  the tangent space sits in mean-zero L²(p_θ)`;\n  }\n  muSl.addEventListener('input',render);\n  sgSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-ig-pull",
+            "title": "What does one observation want?",
+            "hint": "drag the yellow bell curve and the green observation",
+            "figure": "pull"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-manifold"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We look at many distributions at once, one for each value of some parameters $\\theta=(\\theta_1,\\dots,\\theta_d)$. We write $p_\\theta(x)$ for the probability of the result $x$, or for its density. Such a family is called a <strong>statistical model</strong>. If the parameters are good coordinates for it, it is a <a href=\"./smooth-manifolds.html\">manifold</a>: a space with maps, like the surface of the earth. Each point of this space is a whole distribution.</p>\n<p>To make the observation $x$ more likely, we should make $\\ln p_\\theta(x)$ larger.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>score</strong> of the observation $x$ is the vector of the derivatives <p style=\"text-align:center\">$\\displaystyle \\partial_i\\ln p_\\theta(x),\\qquad i=1,\\dots,d.$</p> It points in the direction in which $\\ln p_\\theta(x)$ grows fastest in our map.</div>\n<p><strong>Example.</strong> For the bell curve $\\ln p(x)=-\\ln s-\\frac{(x-m)^2}{2s^2}-\\ln\\sqrt{2\\pi}$. So the score has the two parts <p style=\"text-align:center\">$\\displaystyle \\frac{x-m}{s^2}\\qquad\\text{and}\\qquad\\frac{(x-m)^2-s^2}{s^3}.$</p> The first one asks for a mean closer to $x$. The second one asks for a larger spread if $x$ is farther away than $s$, and for a smaller one if it is closer.</p>\n<p>For a bell curve a single observation always asks for a change. But look at all observations together.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $x$ really comes from $p_\\theta$, the mean of each part of the score is $0$.</div>\n<p><strong>Proof.</strong> We have $\\partial_i\\ln p_\\theta=\\frac{\\partial_ip_\\theta}{p_\\theta}$. So the mean is $\\sum_xp_\\theta(x)\\,\\frac{\\partial_ip_\\theta(x)}{p_\\theta(x)}=\\partial_i\\sum_xp_\\theta(x)=\\partial_i1=0$. For densities there is an integral in place of the sum. We always assume that derivative and integral may be exchanged. $\\square$</p>\n<p>So the true distribution is in balance: its own observations pull at it from all sides, and on average the pulls cancel.</p>\n<p><strong>Example.</strong> A coin shows heads ($x=1$) with the probability $p$ and tails ($x=0$) with $1-p$. The score is $\\frac1p$ for heads and $-\\frac1{1-p}$ for tails. The mean is $p\\cdot\\frac1p-(1-p)\\cdot\\frac1{1-p}=0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ig-statistical-manifold",
+          "html": "<div class=\"quiz\" data-concept=\"ig-statistical-manifold\"></div>"
         },
         {
           "type": "raw",
@@ -62,16 +51,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-geometry.html#exponential-families\">Information geometry</a> · Exponential families &amp; dual coordinates</div>\n    <div><a href=\"./information-geometry.html#fisher-metric\">Information geometry</a> · The Fisher information metric</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "ig-statistical-manifold",
-          "html": "<div class=\"quiz\" data-concept=\"ig-statistical-manifold\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-geometry.html#exponential-families\">Information geometry</a> · Exponential families &amp; dual coordinates</div>\n    <div><a href=\"./information-geometry.html#fisher-metric\">Information geometry</a> · The Fisher information metric</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -80,55 +72,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fisher-metric\">\n<h2>2. The Fisher information metric</h2>\n<p>The tangent space at $\\theta$ is spanned by scores; equip it with the $L^2(p_\\theta)$ inner product of scores and you get the <strong>Fisher information metric</strong></p>\n<p style=\"text-align:center\">$g_{ij}(\\theta)\\ =\\ \\mathbb{E}_\\theta\\!\\big[\\,\\partial_i\\ell_\\theta\\,\\partial_j\\ell_\\theta\\,\\big].$</p>\n<p>Differentiating the mean-zero identity $\\mathbb{E}_\\theta[\\partial_j\\ell_\\theta]=0$ once more in $\\theta^i$ produces a second, equivalent form — the metric is also <em>minus</em> the expected Hessian of the log-likelihood:</p>\n<div class=\"note\"><strong>Two faces of one matrix.</strong>\n$$g_{ij}(\\theta)\\ =\\ \\mathbb{E}_\\theta[\\partial_i\\ell_\\theta\\,\\partial_j\\ell_\\theta]\\ =\\ -\\,\\mathbb{E}_\\theta[\\partial_i\\partial_j\\ell_\\theta].$$\nThe first form shows $G(\\theta)=(g_{ij})$ is a covariance, hence symmetric positive semidefinite; the second connects it to the curvature of the log-likelihood. It is a genuine $(0,2)$-tensor: under a smooth reparameterization $\\theta\\mapsto\\phi$ with Jacobian $J$, $G_\\phi=J^{-\\top}G_\\theta J^{-1}$, so geodesic distances between distributions are <strong>coordinate-free</strong>.</div>\n<p>Because $G$ transforms tensorially, the length of a curve of distributions $\\int\\!\\sqrt{\\dot\\theta^\\top G(\\theta)\\,\\dot\\theta}\\,dt$ depends only on the path of distributions, not on how we labeled them. This is the precise sense in which the Fisher metric is the <em>intrinsic</em> geometry of a statistical model — and Cramér–Rao gives it its statistical meaning: the inverse metric $G^{-1}$ lower-bounds the covariance of any unbiased estimator, $\\operatorname{Var}_\\theta(\\hat\\theta)\\succeq G(\\theta)^{-1}$.</p>\n\n<h3>Worked mini-example: the Gaussian is hyperbolic</h3>\n<p>For $N(\\mu,\\sigma^2)$, using the scores from §1: $g_{\\mu\\mu}=\\mathbb{E}[(x-\\mu)^2]/\\sigma^4=1/\\sigma^2$, the cross term $g_{\\mu\\sigma}=0$ by symmetry, and $g_{\\sigma\\sigma}=\\mathbb{E}[((x-\\mu)^2-\\sigma^2)^2]/\\sigma^6=2/\\sigma^2$. So</p>\n<p style=\"text-align:center\">$G(\\mu,\\sigma)=\\operatorname{diag}\\!\\Big(\\tfrac{1}{\\sigma^2},\\ \\tfrac{2}{\\sigma^2}\\Big).$</p>\n<p>This is (up to the constant $2$) <a href=\"./upper-half-plane-hyperbolic.html#metric\" data-auto-inline-link=\"1\" data-concept-id=\"hyperbolic-metric\" data-blurb=\"The length of a path in $\\mathbb H$, where each short step at the height $y$ has its usual length divided by $y$. The real axis is infinitely far away.\">the hyperbolic metric</a> of the upper half-plane: a Fisher ball of fixed radius is <em>small</em> in $(\\mu,\\sigma)$ coordinates when $\\sigma$ is small, because the factor $1/\\sigma^2$ blows up there — nearby small-variance Gaussians are easy to tell apart, so they are far in Fisher length.</p>\n\n<p>The widget draws unit Fisher balls $\\{\\delta:\\delta^\\top G(\\theta)\\delta=r^2\\}$ across the half-plane and compares the Fisher distance of a step to its Euclidean length. Move the base point toward small $\\sigma$ and watch the balls shrink.</p>\n\n"
+          "html": "<section id=\"fisher-metric\">\n<h2>2. How far apart are two distributions?</h2>\n<p>Back to the coins. The first ruler in the figure shows the probability of heads. The second one shows the logarithm of the odds, $\\ln\\frac p{1-p}$, which many statisticians use. Which of them shows how easily two coins can be told apart?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "fisher-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-fisher",
-            "svgId": "fisher-svg",
-            "outputId": "fisher-out",
-            "title": "The Fisher metric is hyperbolic",
-            "hint": "move (μ, σ); the ellipses are unit Fisher balls — they shrink as σ → 0",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "svgTitle": "Unit Fisher balls on the Gaussian half-plane shrink toward sigma = 0",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "fm-mu",
-                "outId": "fm-mu-lbl",
-                "label": "base $\\mu$:",
-                "min": -2.5,
-                "max": 2.5,
-                "step": 0.1,
-                "init": 0
-              },
-              {
-                "id": "fm-sig",
-                "outId": "fm-sig-lbl",
-                "label": "base $\\sigma$:",
-                "min": 0.4,
-                "max": 3,
-                "step": 0.1,
-                "init": 2
-              }
-            ],
-            "buttons": [
-              {
-                "id": "fm-balls",
-                "label": "field of balls"
-              }
-            ],
-            "bodyScript": "  const svg=$('#fisher-svg'), out=$('#fisher-out'), muSl=$('#fm-mu'), muL=$('#fm-mu-lbl'), sgSl=$('#fm-sig'), sgL=$('#fm-sig-lbl'), bBtn=$('#fm-balls');\n  const W=640,H=360, padL=50,padR=20,padT=24,padB=40;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const MU0=-3,MU1=3, SG0=0,SG1=3.4;\n  const MX=mu=>x0+(mu-MU0)/(MU1-MU0)*(x1-x0);\n  const MY=sg=>y0-(sg-SG0)/(SG1-SG0)*(y0-y1);\n  let showField=true;\n  // Fisher metric of the Gaussian: G = diag(1/sig^2, 2/sig^2). A unit ball delta^T G delta = r^2\n  // has semi-axes r*sig (mu-direction) and r*sig/sqrt(2) (sigma-direction).\n  function ball(mu,sg,r,color,wd){\n    // axis lengths in parameter space, mapped to pixels\n    const aMu=r*sg, aSg=r*sg/Math.SQRT2;\n    const rxPix=Math.abs(MX(mu+aMu)-MX(mu));\n    const ryPix=Math.abs(MY(sg+aSg)-MY(sg));\n    svg.appendChild(SVG('ellipse',{cx:MX(mu),cy:MY(sg),rx:rxPix,ry:ryPix,fill:'none',stroke:color,'stroke-width':wd}));\n  }\n  function render(){\n    svg.innerHTML='';\n    const mu=+muSl.value, sg=+sgSl.value; muL.textContent='μ = '+mu.toFixed(1); sgL.textContent='σ = '+sg.toFixed(1);\n    // frame + axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const axm=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); axm.textContent='μ'; svg.appendChild(axm);\n    const axs=SVG('text',{x:16,y:(y0+y1)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 16 ${(y0+y1)/2})`}); axs.textContent='σ'; svg.appendChild(axs);\n    // field of unit Fisher balls\n    if(showField){\n      for(let gm=-2.5;gm<=2.5;gm+=1.25) for(let gs=0.4;gs<=3.0;gs+=0.55){ ball(gm,gs,0.5,'var(--violet)',1); }\n    }\n    // highlighted ball at the base point\n    ball(mu,sg,0.5,'var(--cyan)',2.2);\n    svg.appendChild(SVG('circle',{cx:MX(mu),cy:MY(sg),r:4,fill:'var(--yellow)'}));\n    // a step of fixed Euclidean size and its Fisher length\n    const dMu=0.6, dSg=0.6;\n    const gMM=1/(sg*sg), gSS=2/(sg*sg);\n    const fisherLen=Math.sqrt(gMM*dMu*dMu + gSS*dSg*dSg);\n    const euclLen=Math.hypot(dMu,dSg);\n    drawArrow(svg,[MX(mu),MY(sg)],[MX(mu+dMu),MY(sg+dSg)],{color:'var(--yellow)',markerId:'fm-arr',width:2});\n    out.textContent =\n      `base (μ, σ) = (${mu.toFixed(2)}, ${sg.toFixed(2)})\\n`+\n      `Fisher matrix G = diag(1/σ², 2/σ²) = diag(${gMM.toFixed(3)}, ${gSS.toFixed(3)})\\n`+\n      `a step δ = (0.6, 0.6):  Euclidean ‖δ‖ = ${euclLen.toFixed(3)},  Fisher ‖δ‖_G = ${fisherLen.toFixed(3)}\\n`+\n      (sg<1 ? '→ small σ: G is large, the same parameter step is LONG in Fisher length'\n            : '→ large σ: G is small, the same parameter step is SHORT in Fisher length');\n  }\n  muSl.addEventListener('input',render);\n  sgSl.addEventListener('input',render);\n  bBtn.addEventListener('click',()=>{ showField=!showField; bBtn.classList.toggle('active',!showField); render(); });\n  render();"
+            "widgetId": "w-ig-rulers",
+            "title": "Three rulers for one coin",
+            "hint": "drag the two coins on the upper ruler",
+            "figure": "rulers"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fisher"
         },
         {
           "type": "raw",
@@ -136,60 +94,33 @@
         },
         {
           "type": "raw",
-          "html": "<p>Each point of the upper half-plane below is a Gaussian $\\mathcal N(\\mu,\\sigma^2)$, and the Fisher information metric makes it <strong>hyperbolic</strong>: $ds^2=(d\\mu^2+2\\,d\\sigma^2)/\\sigma^2$. Drag the two distributions and watch the <em>geodesic</em> — the curve of shortest statistical distance — bow away from the naive straight line, curving toward <em>larger</em> $\\sigma$: a detour through small $\\sigma$ is costly, because where distributions are sharp even a tiny shift in $\\mu$ makes them easy to tell apart, so the shortest path keeps clear of the $\\sigma\\to0$ boundary. The readout gives the Fisher–Rao distance; for two Gaussians with the same mean it is exactly $\\sqrt2\\,|\\ln(\\sigma_2/\\sigma_1)|$, so doubling the standard deviation costs the same whether it starts small or large — the signature of hyperbolic, scale-invariant geometry.</p>"
+          "html": "<p>Neither of them. We need a third ruler. If all observations pull only weakly, a small change of $\\theta$ hardly changes any probability, and nobody notices it. If the pulls are strong, a small change is easy to notice. So we measure the size of the pulls.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Fisher information</strong> of the model at $\\theta$ is the matrix $G(\\theta)$ with the entries <p style=\"text-align:center\">$\\displaystyle g_{ij}(\\theta)=\\mathbb E_\\theta\\bigl[\\partial_i\\ln p_\\theta\\;\\partial_j\\ln p_\\theta\\bigr].$</p> A small step $v$ from $\\theta$ has the length $\\sqrt{v^TG(\\theta)\\,v}$. The length of a curve $\\theta(t)$ is <p style=\"text-align:center\">$\\displaystyle \\int\\sqrt{\\theta'(t)^T\\,G(\\theta(t))\\,\\theta'(t)}\\,dt.$</p> The <strong>Fisher distance</strong> of two distributions of the model is the length of the shortest curve between them.</div>\n<p>We assume that no step except $v=0$ has the length $0$. Then this is a <a href=\"./riemannian-geometry.html#metric\">Riemannian metric</a>: a rule that gives lengths and angles for small steps at each point.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The length of a curve of distributions does not depend on the parameters that we use for them.</div>\n<p><strong>Proof.</strong> Let $u_t(x)$ be the derivative of $\\ln p_{\\theta(t)}(x)$ by $t$. By the chain rule $u_t=\\sum_i\\theta_i'(t)\\,\\partial_i\\ln p_\\theta$. So $\\mathbb E[u_t^2]=\\theta'^TG\\,\\theta'$, and the length is $\\int\\sqrt{\\mathbb E[u_t^2]}\\,dt$. In this formula only the distributions occur, and not their names. $\\square$</p>\n<h3>Coins on a circle</h3>\n<p>For a coin $g(p)=p\\cdot\\frac1{p^2}+(1-p)\\cdot\\frac1{(1-p)^2}=\\frac1{p(1-p)}$. In the middle this is $4$. For $p=0.01$ it is about $101$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Look at the model of all distributions $(p_1,\\dots,p_k)$ with positive probabilities on $k$ results. The map $(p_1,\\dots,p_k)\\mapsto(2\\sqrt{p_1},\\dots,2\\sqrt{p_k})$ sends them to the sphere of radius $2$, and it keeps the length of each curve. For two coins $p$ and $q$ the Fisher distance is <p style=\"text-align:center\">$\\displaystyle \\bigl|\\,2\\arcsin\\sqrt p-2\\arcsin\\sqrt q\\,\\bigr|.$</p></div>\n<p><strong>Proof.</strong> We have $\\sum(2\\sqrt{p_i})^2=4$, so the points lie on the sphere. For a curve $\\mathbb E[u_t^2]=\\sum p_i\\bigl(\\frac{p_i'}{p_i}\\bigr)^2=\\sum\\frac{p_i'^2}{p_i}=\\sum\\bigl((2\\sqrt{p_i})'\\bigr)^2$. This is the square of the usual speed on the sphere. For a coin $k=2$. The point $(2\\sqrt{1-p},2\\sqrt p)$ of the circle has the angle $\\arcsin\\sqrt p$, and with the radius $2$ the arc is twice as long as the angle. $\\square$</p>\n<p><strong>The first question.</strong> The coins $0.5$ and $0.6$ have the distance $0.201$, the coins $0.01$ and $0.11$ the distance $0.476$. If one tosses a coin $n$ times and marks the share of heads on the Fisher ruler, its mark typically misses the true place by about $\\frac1{\\sqrt n}$. Suppose that we want the distance $d$ to be four times as large. Then we need about $\\bigl(\\frac4d\\bigr)^2$ tosses. These are about $395$ tosses for the first pair and $71$ for the second.</p>\n<p>The same matrix appears in the <a href=\"./mathematical-statistics.html#cramer-rao\">theorem of Cramér and Rao</a>: no estimate without a systematic error can have a smaller variance than $\\frac1{n\\,g(\\theta)}$. And N. Chentsov proved around 1972 that there is essentially no other choice. The Fisher length is, up to a constant factor, the only one on distributions with finitely many results that does not change when one rewrites the data without losing information.</p>\n<h3>The map of the bell curves is curved</h3>\n<p>For the bell curves the scores of section 1 give $g_{mm}=\\frac1{s^2}$, $g_{ss}=\\frac2{s^2}$ and $g_{ms}=0$. So a small step $(dm,ds)$ has the length <p style=\"text-align:center\">$\\displaystyle \\sqrt{\\frac{dm^2+2\\,ds^2}{s^2}}.$</p></p>\n<p>Which way from one bell curve to another is the shortest?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "draggable-points-2d",
+          "slug": "fisher-planes",
           "params": {
-            "widgetId": "w-fisher-geo",
-            "svgId": "fisher-geo-svg",
-            "outputId": "fisher-geo-out",
-            "title": "Drag two Gaussians: the Fisher–Rao geodesic",
-            "hint": "the statistical manifold is hyperbolic",
-            "svgTitle": "Two Gaussians on the (mu, sigma) upper half-plane with the curved Fisher-Rao geodesic between them, illustrating the hyperbolic Fisher information geometry",
-            "viewBox": "0 0 520 320",
-            "svgWidth": 520,
-            "svgHeight": 320,
-            "points": [
-              {
-                "id": "g1",
-                "x": 154,
-                "y": 239.7,
-                "color": "var(--cyan)",
-                "minX": 48,
-                "maxX": 472,
-                "minY": 26,
-                "maxY": 274.2857142857143,
-                "name": "First Gaussian"
-              },
-              {
-                "id": "g2",
-                "x": 366,
-                "y": 132.9,
-                "color": "var(--pink)",
-                "minX": 48,
-                "maxX": 472,
-                "minY": 26,
-                "maxY": 274.2857142857143,
-                "name": "Second Gaussian"
-              }
-            ],
-            "bodyScript": "\n  const MX0=48, MX1=472, SY0=290, STOP=26, SMAX=4.2, R2=Math.SQRT2;\n  const mOf = px => -4 + (px-MX0)/(MX1-MX0)*8;\n  const sOf = py => (SY0-py)/(SY0-STOP)*SMAX;\n  const mpx = m => MX0 + (m+4)/8*(MX1-MX0);\n  const spx = sg => SY0 - sg/SMAX*(SY0-STOP);\n  const frDist=(m1,s1,m2,s2)=>R2*Math.acosh(1+((m1-m2)*(m1-m2)/2+(s1-s2)*(s1-s2))/(2*s1*s2));\n  function pointValue(p){ return 'mean '+mOf(p.x).toFixed(1)+', standard deviation '+sOf(p.y).toFixed(2); }\n  function draw(){\n    G.innerHTML='';\n    // boundary sigma=0 and gridlines\n    G.appendChild(SVG('line',{x1:MX0,y1:SY0,x2:MX1,y2:SY0,stroke:'var(--line)','stroke-width':1.5}));\n    G.appendChild(SVG('line',{x1:MX0,y1:STOP,x2:MX0,y2:SY0,stroke:'var(--line)','stroke-width':1}));\n    var b0=SVG('text',{x:MX1-4,y:SY0+15,'font-size':10,fill:'var(--mute)','text-anchor':'end','pointer-events':'none'}); b0.textContent='\\u03c3\\u21920: distributions collapse'; G.appendChild(b0);\n    G.appendChild((function(){var t=SVG('text',{x:MX1,y:SY0+15,'font-size':11,fill:'var(--mute)','text-anchor':'end','pointer-events':'none'});t.textContent='';return t;})());\n    var xl=SVG('text',{x:(MX0+MX1)/2,y:SY0+15,'font-size':11,fill:'var(--mute)','text-anchor':'middle','pointer-events':'none'}); xl.textContent='mean \\u03bc'; G.appendChild(xl);\n    for(var gm=-2;gm<=2;gm+=2){ G.appendChild(SVG('line',{x1:mpx(gm),y1:STOP,x2:mpx(gm),y2:SY0,stroke:'var(--line)','stroke-width':0.5,'stroke-opacity':0.3,'pointer-events':'none'})); }\n    var p1=pts.byId['g1'], p2=pts.byId['g2'];\n    var m1=mOf(p1.x), s1=sOf(p1.y), m2=mOf(p2.x), s2=sOf(p2.y);\n    // straight chord (naive Euclidean) for contrast\n    G.appendChild(SVG('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'4 4','pointer-events':'none'}));\n    // Fisher-Rao geodesic: semi-ellipse (mu-mu0)^2/2 + sigma^2 = r^2\n    var d='';\n    if(Math.abs(m1-m2)<0.02){ d='M'+p1.x.toFixed(1)+' '+p1.y.toFixed(1)+'L'+p2.x.toFixed(1)+' '+p2.y.toFixed(1); }\n    else { var mu0=(m1+m2)/2-(s2*s2-s1*s1)/(m1-m2); var r=Math.sqrt((m1-mu0)*(m1-mu0)/2+s1*s1);\n      var th1=Math.atan2(s1,(m1-mu0)/R2), th2=Math.atan2(s2,(m2-mu0)/R2);\n      var N=48; for(var i=0;i<=N;i++){ var th=th1+(th2-th1)*i/N; var mm=mu0+R2*r*Math.cos(th), ss=r*Math.sin(th); d+=(i?'L':'M')+mpx(mm).toFixed(1)+' '+spx(ss).toFixed(1)+' '; } }\n    G.appendChild(SVG('path',{d:d,fill:'none',stroke:'var(--violet)','stroke-width':2.5,'pointer-events':'none'}));\n    // mini-gaussian glyph at each point\n    [{p:p1,m:m1,s:s1,c:'var(--cyan)'},{p:p2,m:m2,s:s2,c:'var(--pink)'}].forEach(function(o){\n      var g=''; for(var k=-14;k<=14;k++){ var xx=o.p.x+k; var z=(k/14)*3; var yy=o.p.y-18-10*Math.exp(-z*z/2); g+=(k===-14?'M':'L')+xx.toFixed(1)+' '+yy.toFixed(1)+' '; }\n      G.appendChild(SVG('path',{d:g,fill:'none',stroke:o.c,'stroke-width':1.2,'stroke-opacity':0.7,'pointer-events':'none'})); });\n    var d12=frDist(m1,s1,m2,s2);\n    out.innerHTML='$P_1=\\\\mathcal N('+m1.toFixed(1)+','+(s1*s1).toFixed(2)+')$, $P_2=\\\\mathcal N('+m2.toFixed(1)+','+(s2*s2).toFixed(2)+')$ &nbsp;\\u00b7&nbsp; Fisher\\u2013Rao distance <b>'+d12.toFixed(2)+'</b> &nbsp;\\u00b7&nbsp; <span style=\\\"color:var(--mute)\\\">drag either Gaussian. The <span style=\\\"color:var(--violet)\\\">bold geodesic</span> bows toward <em>larger</em> $\\\\sigma$, away from the $\\\\sigma\\\\to0$ boundary \\u2014 the metric $ds^2=(d\\\\mu^2+2\\\\,d\\\\sigma^2)/\\\\sigma^2$ is hyperbolic, so the shortest path is <em>not</em> the dashed straight line. Same-mean Gaussians sit $\\\\sqrt2\\\\,|\\\\ln(\\\\sigma_2/\\\\sigma_1)|$ apart.</span>';\n    if(window.renderMathInElement) try{ renderMathInElement(out,{throwOnError:false,delimiters:[{left:'$',right:'$',display:false}]}); }catch(e){}\n  }\n",
-            "outputInitial": ""
+            "widgetId": "w-ig-path",
+            "title": "The way through the wide curves",
+            "hint": "drag the two bell curves",
+            "figure": "path"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-fisher-geo"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#fisher-cramer-rao\">Fisher information and the Cramér–Rao bound</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>At the lower edge everything is far apart: two very narrow bell curves are easy to tell apart, even if their means are close. At the top everything is close together. So the shortest path makes a detour upwards.</p>\n<p>If we use $\\frac m{\\sqrt2}$ in place of $m$, the length is $\\sqrt2$ times the one of the <a href=\"./upper-half-plane-hyperbolic.html#metric\">hyperbolic half-plane</a>. There the shortest paths are half circles around points of the edge. In our map they are half ellipses. This plane is curved, and a triangle in it has an angle sum below $180°$. The means and spreads of bell curves follow the rules of non-Euclidean geometry.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-geometry.html#kl-fisher\">Information geometry</a> · KL divergence &amp; its local metric</div>\n    <div><a href=\"./information-geometry.html#natural-gradient\">Information geometry</a> · The natural gradient</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -198,7 +129,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#fisher-cramer-rao\">Fisher information and the Cramér–Rao bound</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-geometry.html#kl-fisher\">Information geometry</a> · KL divergence &amp; its local metric</div>\n    <div><a href=\"./information-geometry.html#natural-gradient\">Information geometry</a> · The natural gradient</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -207,49 +158,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kl-fisher\">\n<h2>3. KL divergence &amp; its local metric</h2>\n<p>The most natural measure of how different two distributions are is the <strong>Kullback–Leibler divergence</strong></p>\n<p style=\"text-align:center\">$\\mathrm{KL}(p\\,\\|\\,q)\\ =\\ \\mathbb{E}_{p}\\!\\Big[\\log\\tfrac{p(x)}{q(x)}\\Big]\\ \\ge\\ 0,$</p>\n<p>with equality iff $p=q$. But KL is <em>not</em> a distance: it is <strong>asymmetric</strong>, $\\mathrm{KL}(p\\,\\|\\,q)\\ne\\mathrm{KL}(q\\,\\|\\,p)$, and it fails the triangle inequality. So how does it relate to the Riemannian Fisher metric of §2?</p>\n<div class=\"note\"><strong>KL is locally the Fisher quadratic.</strong> Fix $\\theta$ and expand $\\mathrm{KL}(p_\\theta\\,\\|\\,p_{\\theta+\\delta})$ in the small displacement $\\delta$. At $\\delta=0$ the value is $0$ (a minimum) and the gradient is $0$, so the leading term is the Hessian — and that Hessian is exactly the Fisher matrix:\n$$\\mathrm{KL}(p_\\theta\\,\\|\\,p_{\\theta+\\delta})\\ =\\ \\tfrac12\\,\\delta^\\top G(\\theta)\\,\\delta\\ +\\ O(\\|\\delta\\|^3).$$\nThe same expansion holds for the reversed $\\mathrm{KL}(p_{\\theta+\\delta}\\,\\|\\,p_\\theta)$ — the asymmetry of KL only appears at <em>third</em> order, so to second order both directions agree and equal the symmetric Fisher form.</div>\n<p>This is the bridge between statistics and geometry: KL has no metric structure globally, but its infinitesimal behaviour <em>is</em> a metric, and that metric is Fisher. Squared Riemannian length, in the small, is twice the KL divergence. It is why minimizing KL (as in maximum likelihood) is, locally, steepest descent in the Fisher geometry — the subject of §4.</p>\n\n<h3>Worked mini-example: two Bernoullis vs. the Fisher quadratic</h3>\n<p>For Bernoulli$(p)$ the Fisher information is $g(p)=1/(p(1-p))$. Compare the exact KL of two nearby Bernoullis with the quadratic approximation: at $p=0.5$, $g=4$, so $\\mathrm{KL}(p\\,\\|\\,p+\\delta)\\approx \\tfrac12\\cdot 4\\cdot\\delta^2=2\\delta^2$. For $\\delta=0.02$ this predicts $0.0008$; the exact KL is $0.000800\\ldots$ — agreement to the digits shown, with the gap growing only like $\\delta^3$.</p>\n\n<p>The widget overlays exact $\\mathrm{KL}(p_\\theta\\,\\|\\,p_{\\theta+\\delta})$ against the parabola $\\tfrac12 g(\\theta)\\delta^2$ as a function of $\\delta$. Shrink the window and watch the two curves become indistinguishable near $\\delta=0$.</p>\n\n"
+          "html": "<section id=\"kl-fisher\">\n<h2>3. How surprised will you be?</h2>\n<p>You believe that a coin shows heads with the probability $q$. In truth it is $p$. How much worse are your predictions, on average? The usual measure is the <a href=\"./information-theory.html#kl-divergence\">divergence of Kullback and Leibler</a>: <p style=\"text-align:center\">$\\displaystyle \\mathrm{KL}(p,q)=\\sum_xp(x)\\,\\ln\\frac{p(x)}{q(x)}.$</p> It is the mean of the additional surprise for somebody who believes in $q$. Often one writes $\\mathrm{KL}(p\\,\\|\\,q)$. It is $0$ only for $p=q$. Is it a distance?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "fisher-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-klfisher",
-            "svgId": "klfisher-svg",
-            "outputId": "klfisher-out",
-            "title": "KL ≈ ½ Fisher",
-            "hint": "shrink the window — exact KL and the Fisher parabola agree to 2nd order",
-            "viewBox": "0 0 640 340",
-            "svgWidth": 640,
-            "svgHeight": 340,
-            "svgTitle": "Exact KL divergence versus the Fisher quadratic as the displacement shrinks",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "kf-p",
-                "outId": "kf-p-lbl",
-                "label": "base $\\theta=p$:",
-                "min": 0.1,
-                "max": 0.9,
-                "step": 0.05,
-                "init": 0.5
-              },
-              {
-                "id": "kf-win",
-                "outId": "kf-win-lbl",
-                "label": "window $|\\delta|\\le$:",
-                "min": 0.02,
-                "max": 0.4,
-                "step": 0.02,
-                "init": 0.3
-              }
-            ],
-            "bodyScript": "  const svg=$('#klfisher-svg'), out=$('#klfisher-out'), pSl=$('#kf-p'), pL=$('#kf-p-lbl'), wSl=$('#kf-win'), wL=$('#kf-win-lbl');\n  const W=640,H=340, padL=56,padR=20,padT=24,padB=40;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  // Bernoulli(p): KL(p || q) and Fisher g(p)=1/(p(1-p))\n  function klBer(p,q){ q=Math.min(0.999,Math.max(0.001,q));\n    let s=0; if(p>0) s+=p*Math.log(p/q); if(p<1) s+=(1-p)*Math.log((1-p)/(1-q)); return s; }\n  function fisher(p){ return 1/(p*(1-p)); }\n  function render(){\n    svg.innerHTML='';\n    const p=+pSl.value, win=+wSl.value; pL.textContent='p = '+p.toFixed(2); wL.textContent='±'+win.toFixed(2);\n    const g=fisher(p);\n    // y-range: max of the two curves at the window edge\n    const yMax=Math.max(klBer(p,p+win), klBer(p,p-win), 0.5*g*win*win)*1.15 + 1e-6;\n    const DX=d=>x0+(d+win)/(2*win)*(x1-x0);\n    const DY=v=>y0-(v/yMax)*(y0-y1);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:DX(0),y1:y0,x2:DX(0),y2:y1,stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    const axd=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); axd.textContent='displacement δ'; svg.appendChild(axd);\n    const axv=SVG('text',{x:18,y:(y0+y1)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 18 ${(y0+y1)/2})`}); axv.textContent='divergence'; svg.appendChild(axv);\n    const N=200; let dk='M', df='M', maxRel=0;\n    for(let i=0;i<=N;i++){ const d=-win+2*win*i/N; const kl=klBer(p,p+d); const fq=0.5*g*d*d;\n      dk+=` ${DX(d).toFixed(1)} ${DY(kl).toFixed(1)}`; df+=` ${DX(d).toFixed(1)} ${DY(fq).toFixed(1)}`;\n      if(kl>1e-6) maxRel=Math.max(maxRel,Math.abs(kl-fq)/kl); }\n    svg.appendChild(SVG('path',{d:dk,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    svg.appendChild(SVG('path',{d:df,fill:'none',stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'6 4'}));\n    function leg(x,y,co,t,dash){ const ln=SVG('line',{x1:x,y1:y,x2:x+22,y2:y,stroke:co,'stroke-width':2.4}); if(dash) ln.setAttribute('stroke-dasharray','6 4'); svg.appendChild(ln); const tt=SVG('text',{x:x+28,y:y+4,'font-size':11,fill:'var(--mute)'}); tt.textContent=t; svg.appendChild(tt); }\n    leg(x0+10,y1+8,'var(--yellow)','exact KL(p∥p+δ)');\n    leg(x0+10,y1+24,'var(--cyan)','½ g(p) δ²  (Fisher)',true);\n    const klEdge=klBer(p,p+win), fqEdge=0.5*g*win*win;\n    out.textContent =\n      `p = ${p.toFixed(2)},  Fisher g(p) = 1/(p(1−p)) = ${g.toFixed(3)}\\n`+\n      `at δ = +${win.toFixed(2)}:  exact KL = ${klEdge.toFixed(5)},  ½ g δ² = ${fqEdge.toFixed(5)}\\n`+\n      `max relative gap on window = ${(maxRel*100).toFixed(1)}%  (→ 0 like δ as the window shrinks)`;\n  }\n  pSl.addEventListener('input',render);\n  wSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-ig-parabola",
+            "title": "A curve and its parabola",
+            "hint": "drag the true coin on the lower edge and the other coin on the curve",
+            "figure": "parabola"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-klfisher"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>No. If one exchanges the two coins, the value changes. For $p=\\frac12$ and $q=0.02$ we get $1.27$, and with exchanged roles $0.60$. But for small steps this difference disappears, and we meet the Fisher information again.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For a small step $v$ <p style=\"text-align:center\">$\\displaystyle \\mathrm{KL}(p_\\theta,p_{\\theta+v})=\\tfrac12\\,v^TG(\\theta)\\,v+\\text{terms of the order }\\|v\\|^3,$</p> and the same is true for $\\mathrm{KL}(p_{\\theta+v},p_\\theta)$.</div>\n<p><strong>Proof.</strong> Let $\\ell=\\ln p_\\theta$. We expand $\\mathrm{KL}(p_\\theta,p_{\\theta+v})=-\\mathbb E_\\theta[\\ln p_{\\theta+v}-\\ln p_\\theta]$ in powers of $v$. The first derivatives give $-\\sum v_i\\,\\mathbb E_\\theta[\\partial_i\\ell]=0$. The second derivatives give $-\\frac12\\sum v_iv_j\\,\\mathbb E_\\theta[\\partial_i\\partial_j\\ell]$. So we need this mean. We have $\\sum_xp_\\theta\\,\\partial_j\\ell=0$ for all $\\theta$. The derivative by $\\theta_i$ is $\\sum_x\\bigl(p_\\theta\\,\\partial_i\\ell\\,\\partial_j\\ell+p_\\theta\\,\\partial_i\\partial_j\\ell\\bigr)=0$. So <p style=\"text-align:center\">$\\displaystyle \\mathbb E_\\theta[\\partial_i\\partial_j\\ell]=-g_{ij}(\\theta).$</p></p>\n<p>This gives the first formula. For the second one apply it at the point $\\theta+v$ with the step $-v$, and note that $G(\\theta+v)$ differs from $G(\\theta)$ only by terms of the order $\\|v\\|$. $\\square$</p>\n<p>So the Fisher information has a second meaning. It is the mean curvature of $-\\ln p_\\theta(x)$. If this curve is sharp, the data show the right $\\theta$ clearly.</p>\n<p><strong>Example.</strong> For $p=0.1$ and $q=0.11$ the parabola gives $\\frac12\\cdot\\frac{0.01^2}{0.09}\\approx0.000556$. The exact values are $0.000525$ and, with exchanged roles, $0.000540$.</p>\n<p>So the Fisher distance and the divergence say the same for near distributions: the divergence is half of the squared distance. For far ones they are different. The Fisher distance of two coins is at most $\\pi$, but the divergence can be as large as you like.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ig-kl-fisher",
+          "html": "<div class=\"quiz\" data-concept=\"ig-kl-fisher\"></div>"
         },
         {
           "type": "raw",
@@ -261,16 +201,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-geometry.html#dual-geometry\">Information geometry</a> · Dual connections &amp; the Pythagorean theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "ig-kl-fisher",
-          "html": "<div class=\"quiz\" data-concept=\"ig-kl-fisher\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-geometry.html#dual-geometry\">Information geometry</a> · Dual connections &amp; the Pythagorean theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -279,49 +222,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"natural-gradient\">\n<h2>4. The natural gradient</h2>\n<p>Gradient descent updates $\\theta\\leftarrow\\theta-\\eta\\,\\nabla L(\\theta)$. But $\\nabla L$ is a <strong>covector</strong> — it transforms with the inverse Jacobian under reparameterization — whereas a step in parameter space is a <strong>vector</strong>. Subtracting a covector from a vector is geometrically illegitimate, and the practical symptom is that ordinary gradient descent depends on how you coordinatize the model: rescale or skew $\\theta$ and the trajectory changes.</p>\n<p>The fix is to raise the index with the Fisher metric. The <strong>natural gradient</strong> is</p>\n<p style=\"text-align:center\">$\\tilde\\nabla L(\\theta)\\ =\\ G(\\theta)^{-1}\\,\\nabla L(\\theta).$</p>\n<div class=\"note\"><strong>Steepest descent in the Fisher metric.</strong> Among all unit-Fisher-length steps $\\delta^\\top G\\,\\delta=\\varepsilon^2$, the one that decreases $L$ fastest points along $-G^{-1}\\nabla L$. Because $G^{-1}$ is exactly the metric raising-of-index, $\\tilde\\nabla L$ is a true tangent vector, and the flow $\\dot\\theta=-G^{-1}\\nabla L$ traces the <strong>same curve of distributions</strong> in every parameterization. The ordinary gradient flow does not.</div>\n<p>Two consequences. First, <strong>invariance</strong>: the natural-gradient path is intrinsic to the model, immune to the arbitrary choice of coordinates. Second, <strong>conditioning</strong>: where the Fisher metric is badly anisotropic — a parameter that the data constrains tightly in one direction and loosely in another — the $G^{-1}$ factor automatically rescales each direction, so natural-gradient descent does not zig-zag down narrow valleys the way vanilla descent does. In maximum likelihood this is exactly Fisher scoring, and it underlies the asymptotic efficiency of the MLE.</p>\n\n<h3>Worked mini-example: a skewed reparameterization</h3>\n<p>Take a likelihood whose level sets are circles in coordinates $\\theta$, so vanilla GD heads straight to the optimum. Now reparameterize by stretching one axis by a factor of $10$. In the new coordinates the level sets are thin ellipses; vanilla GD zig-zags badly because it ignores the metric. The natural gradient, using $G^{-1}$, undoes the stretch and again heads straight — its path matches the original, confirming invariance.</p>\n\n<p>The widget runs vanilla and natural gradient descent side by side on an ill-conditioned quadratic. Crank the skew and watch the vanilla path zig-zag while the natural-gradient path stays straight.</p>\n\n"
+          "html": "<section id=\"natural-gradient\">\n<h2>4. Which way is down?</h2>\n<p>We look for the bell curve that fits our data best. The data have the mean $0$ and the variance $1$, so the best point is $m=0$, $s=1$. As the loss we take the divergence of a bell curve from the best one. We start somewhere and go downhill, always in the steepest direction. Now a friend does the same, but uses $\\ln s$ as the second coordinate in place of $s$. Will both walk along the same way?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "fisher-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-natgrad",
-            "svgId": "natgrad-svg",
-            "outputId": "natgrad-out",
-            "title": "Natural gradient ignores the coordinates",
-            "hint": "raise the skew — the vanilla path zig-zags, the natural-gradient path stays straight",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "svgTitle": "Vanilla versus natural gradient descent on an ill-conditioned objective",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "ng-skew",
-                "outId": "ng-skew-lbl",
-                "label": "coordinate skew $\\kappa$:",
-                "min": 1,
-                "max": 12,
-                "step": 0.5,
-                "init": 6
-              },
-              {
-                "id": "ng-lr",
-                "outId": "ng-lr-lbl",
-                "label": "step size $\\eta$:",
-                "min": 0.02,
-                "max": 0.3,
-                "step": 0.01,
-                "init": 0.04
-              }
-            ],
-            "bodyScript": "  const svg=$('#natgrad-svg'), out=$('#natgrad-out'), kSl=$('#ng-skew'), kL=$('#ng-skew-lbl'), lrSl=$('#ng-lr'), lrL=$('#ng-lr-lbl');\n  const W=640,H=360, padL=44,padR=18,padT=22,padB=38;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const A=-2.6,B=2.6;   // both axes\n  const SX=u=>x0+(u-A)/(B-A)*(x1-x0);\n  const SY=v=>y0-(v-A)/(B-A)*(y0-y1);\n  // Objective in skewed coords (u,v): L = 1/2 (u^2 + (v/kappa)^2)*?  We model an ill-conditioned\n  // quadratic L(z)=1/2 z^T H z with H=diag(1, kappa^2) so the v-direction is steep.\n  // Fisher metric of the model in these coords is G=diag(1, kappa^2) (matching the conditioning).\n  // Vanilla GD: z <- z - eta*grad,  grad=H z.   Natural GD: z <- z - eta*G^{-1} grad = z - eta*(H/G) z.\n  function render(){\n    svg.innerHTML='';\n    const kappa=+kSl.value, eta=+lrSl.value; kL.textContent='κ = '+kappa.toFixed(1); lrL.textContent='η = '+eta.toFixed(2);\n    const Huu=1, Hvv=kappa*kappa;       // Hessian / conditioning\n    const Guu=1, Gvv=kappa*kappa;       // Fisher metric matches the conditioning\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:SY(0),x2:x1,y2:SY(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:SX(0),y1:y0,x2:SX(0),y2:y1,stroke:'var(--line)'}));\n    const oc=SVG('text',{x:SX(0)+6,y:SY(0)-6,'font-size':10,fill:'var(--mute)'}); oc.textContent='θ*'; svg.appendChild(oc);\n    // contour ellipses of L: u^2 + kappa^2 v^2 = c\n    for(const c of [0.4,1.0,1.8,2.8]){ const ru=Math.sqrt(c), rv=Math.sqrt(c)/kappa;\n      const rxPix=Math.abs(SX(ru)-SX(0)), ryPix=Math.abs(SY(rv)-SY(0));\n      svg.appendChild(SVG('ellipse',{cx:SX(0),cy:SY(0),rx:rxPix,ry:ryPix,fill:'none',stroke:'var(--line)','stroke-width':1})); }\n    // run both descents from the same start\n    const start=[2.2, 2.0/kappa + 0.4];   // start off-axis so the zig-zag is visible\n    function run(natural){ let u=start[0], v=start[1]; const path=[[u,v]];\n      for(let s=0;s<60;s++){ let gu=Huu*u, gv=Hvv*v; if(natural){ gu/=Guu; gv/=Gvv; } u-=eta*gu; v-=eta*gv; path.push([u,v]); if(Math.hypot(u,v)<1e-3 || Math.abs(u)>1e3 || Math.abs(v)>1e3) break; } return path; }\n    function drawPath(path,color,dash){ let d='M'; for(const[u,v] of path) d+=` ${SX(u).toFixed(1)} ${SY(v).toFixed(1)}`;\n      const pth=SVG('path',{d,fill:'none',stroke:color,'stroke-width':2}); if(dash) pth.setAttribute('stroke-dasharray','6 4'); svg.appendChild(pth);\n      for(const[u,v] of path) svg.appendChild(SVG('circle',{cx:SX(u),cy:SY(v),r:1.8,fill:color})); }\n    const vp=run(false), np=run(true);\n    drawPath(vp,'var(--pink)',false);\n    drawPath(np,'var(--cyan)',true);\n    svg.appendChild(SVG('circle',{cx:SX(start[0]),cy:SY(start[1]),r:4.5,fill:'var(--yellow)'}));\n    function leg(x,y,co,t,dash){ const ln=SVG('line',{x1:x,y1:y,x2:x+22,y2:y,stroke:co,'stroke-width':2.4}); if(dash) ln.setAttribute('stroke-dasharray','6 4'); svg.appendChild(ln); const tt=SVG('text',{x:x+28,y:y+4,'font-size':11,fill:'var(--mute)'}); tt.textContent=t; svg.appendChild(tt); }\n    leg(x1-180,y1+8,'var(--pink)','vanilla GD');\n    leg(x1-180,y1+24,'var(--cyan)','natural GD',true);\n    const vEnd=Math.hypot(vp[vp.length-1][0],vp[vp.length-1][1]);\n    const nEnd=Math.hypot(np[np.length-1][0],np[np.length-1][1]);\n    const vDiv = !isFinite(vEnd) || vEnd > 50;\n    out.textContent =\n      `condition number κ² = ${(kappa*kappa).toFixed(0)},  step η = ${eta.toFixed(2)}\\n`+\n      (vDiv ? `vanilla GD DIVERGES here (η·κ² = ${(eta*kappa*kappa).toFixed(1)} > 2): the step overshoots the steep axis\\n` : `after 60 steps:  vanilla dist to θ* = ${vEnd.toFixed(3)},  natural dist = ${nEnd.toFixed(3)}\\n`)+\n      `G⁻¹∇L rescales each axis by the metric: the natural path is straight & κ-independent`;\n  }\n  kSl.addEventListener('input',render);\n  lrSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-ig-walks",
+            "title": "Downhill in different coordinates",
+            "hint": "drag the start, and choose the coordinate for the spread",
+            "figure": "walks",
+            "controls": "<div class=\"row\" id=\"wa-k\" role=\"group\" aria-label=\"Which coordinate do we use for the spread?\"><span class=\"small\">coordinates: m and</span><button type=\"button\" data-v=\"s\">$s$</button><button type=\"button\" data-v=\"ln\">$\\ln s$</button><button type=\"button\" data-v=\"inv\">$\\frac1{s^2}$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-natgrad"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>No! The gradient consists of the derivatives $\\frac{\\partial L}{\\partial\\theta_i}$. It answers the question: in which direction does $L$ fall fastest if all steps of the same length <em>in the coordinates</em> are allowed? Another coordinate means another length. But we have a length that does not depend on the coordinates.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>natural gradient</strong> of a function $L$ on a statistical model is <p style=\"text-align:center\">$\\displaystyle \\widetilde\\nabla L(\\theta)=G(\\theta)^{-1}\\,\\nabla L(\\theta).$</p></div>\n<div class=\"ok\"><strong>Theorem (S. Amari 1998).</strong> Let $\\nabla L(\\theta)\\ne0$. Among all directions $v$ with the Fisher length $1$, $L$ falls fastest in the direction of $-\\widetilde\\nabla L$. And the walk $\\theta'(t)=-\\widetilde\\nabla L(\\theta(t))$ goes through the same distributions at the same times, whatever coordinates we use.</div>\n<p><strong>Proof.</strong> Let $w=\\widetilde\\nabla L$, so $\\nabla L=Gw$. In the direction $v$ the function changes at the rate $\\nabla L\\cdot v=w^TGv$. This is the inner product of $w$ and $v$ for the Fisher length. For a given length of $v$ it is smallest if $v$ points against $w$.</p>\n<p>Now let $\\varphi$ be other coordinates, and let $J$ be the matrix of the derivatives $\\frac{\\partial\\varphi_i}{\\partial\\theta_j}$. By the chain rule $\\nabla_\\theta L=J^T\\nabla_\\varphi L$, and the scores change in the same way, so $G_\\theta=J^TG_\\varphi J$. Thus $\\varphi'=J\\theta'=-J\\,(J^TG_\\varphi J)^{-1}J^T\\,\\nabla_\\varphi L=-G_\\varphi^{-1}\\nabla_\\varphi L$. This is the same rule in the new coordinates. $\\square$</p>\n<p>The ordinary gradient gets the factor $JJ^T$ instead, and thus another direction.</p>\n<p><strong>Example.</strong> Let $L$ be the loss of a coin with the best value $q$, $L(p)=\\mathrm{KL}(q,p)$. Then $L'(p)=\\frac{p-q}{p(1-p)}$. The ordinary gradient is huge near the ends. The natural one is $p(1-p)\\cdot L'(p)=p-q$. So $p$ goes to $q$ with the speed $q-p$, and the distance to $q$ shrinks like $e^{-t}$.</p>\n<p><strong>In practice</strong> one makes steps of a finite size, and then the coordinates have a small influence again. And for a network with millions of weights the matrix $G$ is far too large. One uses approximations, for example one block for each layer. How the usual gradient descent behaves for networks is described on the page on <a href=\"./deep-learning-theory.html#optimization\">deep learning theory</a>.</p>"
         },
         {
           "type": "raw",
@@ -334,7 +258,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -343,46 +271,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"exponential-families\">\n<h2>5. Exponential families &amp; dual coordinates</h2>\n<p>Information geometry is sharpest on <strong>exponential families</strong>, the models</p>\n<p style=\"text-align:center\">$p_\\theta(x)\\ =\\ \\exp\\!\\big(\\theta\\cdot T(x)-\\psi(\\theta)\\big),$</p>\n<p>where $T(x)$ is the sufficient statistic, $\\theta$ the <strong>natural parameter</strong>, and $\\psi(\\theta)=\\log\\!\\int e^{\\theta\\cdot T(x)}\\,dx$ the <strong>log-partition function</strong> (a normalizer). Gaussians, Bernoulli, Poisson, exponential, gamma — all of them.</p>\n<div class=\"note\"><strong>The log-partition does all the work.</strong> $\\psi$ is convex, and its derivatives are moments of $T$:\n$$\\nabla\\psi(\\theta)=\\mathbb{E}_\\theta[T]=:\\eta,\\qquad \\nabla^2\\psi(\\theta)=\\operatorname{Cov}_\\theta[T]=G(\\theta).$$\nThe gradient of $\\psi$ defines the <strong>dual (expectation) coordinates</strong> $\\eta$ — the mean of the sufficient statistic — and the Hessian of $\\psi$ <em>is the Fisher metric</em>. Convexity of $\\psi$ and positive-semidefiniteness of $G$ are the same fact.</div>\n<p>Because $\\psi$ is convex, its <strong>Legendre–Fenchel transform</strong> $\\psi^*(\\eta)=\\sup_\\theta(\\theta\\cdot\\eta-\\psi(\\theta))$ exists, and the map $\\theta\\mapsto\\eta=\\nabla\\psi(\\theta)$ is a bijection with inverse $\\eta\\mapsto\\theta=\\nabla\\psi^*(\\eta)$. So an exponential family carries <strong>two</strong> coordinate systems, dual under Legendre: the natural parameters $\\theta$ (in which the family is exponentially “flat”) and the expectation parameters $\\eta$ (in which mixtures are flat). This is the <strong>dually-flat</strong> structure that §6 exploits.</p>\n\n<h3>Worked mini-example: Bernoulli is the logit–probability duality</h3>\n<p>Bernoulli$(p)$ with $T(x)=x\\in\\{0,1\\}$ is exponential-family with natural parameter $\\theta=\\log\\!\\frac{p}{1-p}$ (the <strong>logit</strong>) and log-partition $\\psi(\\theta)=\\log(1+e^\\theta)$. Then</p>\n<p style=\"text-align:center\">$\\eta=\\psi'(\\theta)=\\frac{e^\\theta}{1+e^\\theta}=\\sigma(\\theta)=p,\\qquad \\psi''(\\theta)=p(1-p)=G(\\theta).$</p>\n<p>So the natural-to-mean map $\\theta\\mapsto\\eta$ is exactly the logistic sigmoid $\\sigma$, i.e. the inverse of the logit — the same logit–probability pair every classifier uses. The dual potential is $\\psi^*(\\eta)=\\eta\\log\\eta+(1-\\eta)\\log(1-\\eta)$, the negative binary entropy.</p>\n\n<p>The widget shows the convex $\\psi$, the tangent line of slope $\\eta$ at the chosen $\\theta$, and the Legendre dual point. Slide $\\theta$ and watch $\\eta=\\nabla\\psi(\\theta)$ sweep through the mean coordinate.</p>\n\n"
+          "html": "<section id=\"exponential-families\">\n<h2>5. One convex function knows everything</h2>\n<p>The curve in the figure is $\\psi(t)=\\ln(1+e^t)$. Each of its points stands for a coin with the log odds $t$. Look at the slope of the curve, and at the gap between the curve and a tangent. What do you notice?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "fisher-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-expfam",
-            "svgId": "expfam-svg",
-            "outputId": "expfam-out",
-            "title": "θ ↔ η by Legendre duality",
-            "hint": "slide θ; η = ∇ψ(θ) is the tangent slope and the mean coordinate",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "svgTitle": "The convex log-partition and its Legendre dual mean coordinate for Bernoulli / Gaussian",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "ef-theta",
-                "outId": "ef-theta-lbl",
-                "label": "natural $\\theta$:",
-                "min": -4,
-                "max": 4,
-                "step": 0.1,
-                "init": 0.5
-              }
-            ],
-            "buttons": [
-              {
-                "id": "ef-fam",
-                "label": "Bernoulli / Gaussian-mean"
-              }
-            ],
-            "bodyScript": "  const svg=$('#expfam-svg'), out=$('#expfam-out'), thSl=$('#ef-theta'), thL=$('#ef-theta-lbl'), famBtn=$('#ef-fam');\n  const W=640,H=360, padL=52,padR=20,padT=24,padB=40;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  let bernoulli=true;\n  // Bernoulli: psi(t)=log(1+e^t), eta=sigma(t) in (0,1).\n  // Gaussian with known variance 1, mean theta: psi(t)=t^2/2, eta=t (the mean).\n  function psi(t){ return bernoulli ? Math.log(1+Math.exp(t)) : 0.5*t*t; }\n  function dpsi(t){ return bernoulli ? 1/(1+Math.exp(-t)) : t; }       // eta\n  function d2psi(t){ const s=1/(1+Math.exp(-t)); return bernoulli ? s*(1-s) : 1; } // Fisher\n  const A=-4,B=4;\n  const SX=t=>x0+(t-A)/(B-A)*(x1-x0);\n  function render(){\n    svg.innerHTML='';\n    const th=+thSl.value; thL.textContent='θ = '+th.toFixed(2);\n    famBtn.textContent = bernoulli ? 'family: Bernoulli' : 'family: Gaussian mean';\n    // y-range of psi over the window\n    let pmax=Math.max(psi(A),psi(B))*1.1+0.5;\n    const SY=v=>y0-(v/pmax)*(y0-y1);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:SX(0),y1:y0,x2:SX(0),y2:y1,stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    const axt=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); axt.textContent='natural parameter θ'; svg.appendChild(axt);\n    const axp=SVG('text',{x:18,y:(y0+y1)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 18 ${(y0+y1)/2})`}); axp.textContent='ψ(θ)'; svg.appendChild(axp);\n    // convex psi\n    let d='M', N=200; for(let i=0;i<=N;i++){ const t=A+(B-A)*i/N; d+=` ${SX(t).toFixed(1)} ${SY(psi(t)).toFixed(1)}`; }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--violet)','stroke-width':2.4}));\n    // tangent at theta: slope = eta = dpsi(theta)\n    const eta=dpsi(th), p0=psi(th);\n    const tL=A, tR=B; const yL=p0+eta*(tL-th), yR=p0+eta*(tR-th);\n    svg.appendChild(SVG('line',{x1:SX(tL),y1:SY(yL),x2:SX(tR),y2:SY(yR),stroke:'var(--cyan)','stroke-width':1.4,'stroke-dasharray':'5 4'}));\n    // point of tangency\n    svg.appendChild(SVG('circle',{cx:SX(th),cy:SY(p0),r:5,fill:'var(--yellow)'}));\n    // mark the slope-eta as a little rise/run triangle\n    // Near the right edge the label grows leftward; near the top it goes below the point.\n    const triFlip=SX(th)>W-150;\n    const tri=SVG('text',{x:SX(th)+(triFlip?-10:10),y:SY(p0)<y1+20?SY(p0)+18:SY(p0)-8,'font-size':11,fill:'var(--cyan)','text-anchor':triFlip?'end':'start'}); tri.textContent='slope = η = '+eta.toFixed(3); svg.appendChild(tri);\n    const fisher=d2psi(th);\n    out.textContent =\n      `family: ${bernoulli?'Bernoulli (θ = logit)':'Gaussian, known σ=1 (θ = mean)'}\\n`+\n      `natural θ = ${th.toFixed(2)}   →   dual η = ∇ψ(θ) = ${eta.toFixed(4)}` + (bernoulli?'  = σ(θ) = p':'  = mean') + `\\n`+\n      `Fisher G(θ) = ψ″(θ) = ${fisher.toFixed(4)}` + (bernoulli?'  = p(1−p)':'  = 1') + `\\n`+\n      `θ ↔ η is the Legendre transform; ψ convex ⇔ G ⪰ 0`;\n  }\n  thSl.addEventListener('input',render);\n  famBtn.addEventListener('click',()=>{ bernoulli=!bernoulli; famBtn.classList.toggle('active',!bernoulli); render(); });\n  render();"
+            "widgetId": "w-ig-gap",
+            "title": "A tangent and a gap",
+            "hint": "drag the two coins along the curve",
+            "figure": "gap"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-expfam"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The slope is the probability of heads, and the gap is the divergence. This is not a special property of coins.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>exponential family</strong> consists of the distributions <p style=\"text-align:center\">$\\displaystyle p_\\theta(x)=h(x)\\,e^{\\theta\\cdot T(x)-\\psi(\\theta)}.$</p> Here $h(x)\\ge0$ is a fixed function, $T(x)$ a vector of numbers that one computes from the data, and $\\psi(\\theta)=\\ln\\sum_xh(x)\\,e^{\\theta\\cdot T(x)}$ makes the total probability $1$. The $\\theta_i$ are called the <strong>natural parameters</strong>.</div>\n<p>For a density there is an integral in place of the sum. We allow all $\\theta$ for which $\\psi(\\theta)$ is finite, and assume that they form an open set.</p>\n<p><strong>Examples.</strong></p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>family</th><th>$T(x)$</th><th>$\\theta$</th><th>$\\psi(\\theta)$</th></tr></thead>\n<tbody>\n<tr><th>coin</th><td>$x$</td><td>$\\ln\\frac p{1-p}$</td><td>$\\ln(1+e^\\theta)$</td></tr>\n<tr><th>Poisson</th><td>$x$</td><td>$\\ln\\lambda$</td><td>$e^\\theta$</td></tr>\n<tr><th>bell curve, $s=1$</th><td>$x$</td><td>$m$</td><td>$\\frac{\\theta^2}2$</td></tr>\n<tr><th>bell curve</th><td>$(x,x^2)$</td><td>$\\bigl(\\frac m{s^2},-\\frac1{2s^2}\\bigr)$</td><td>$\\frac{m^2}{2s^2}+\\ln s$</td></tr>\n</tbody></table>\n<p>For the bell curves $h$ is the constant $\\frac1{\\sqrt{2\\pi}}$, and in the family with the fixed spread $s=1$ it is the standard bell curve.</p>\n<div class=\"ok\"><strong>Theorem.</strong> In an exponential family let $\\eta(\\theta)=\\mathbb E_\\theta[T]$. Then <p style=\"text-align:center\">$\\displaystyle \\nabla\\psi(\\theta)=\\eta(\\theta),\\qquad\\nabla^2\\psi(\\theta)=\\mathrm{Cov}_\\theta(T)=G(\\theta),$</p> so $\\psi$ is convex. And the divergence is the gap above the tangent: <p style=\"text-align:center\">$\\displaystyle \\mathrm{KL}(p_\\theta,p_{\\theta'})=\\psi(\\theta')-\\psi(\\theta)-\\nabla\\psi(\\theta)\\cdot(\\theta'-\\theta).$</p></div>\n<p><strong>Proof.</strong> The score is $\\partial_i\\ln p_\\theta=T_i-\\partial_i\\psi$. Its mean is $0$, so $\\partial_i\\psi=\\mathbb E_\\theta[T_i]$. Then $g_{ij}=\\mathbb E_\\theta[(T_i-\\eta_i)(T_j-\\eta_j)]$ is the covariance. And $-\\partial_i\\partial_j\\ln p_\\theta=\\partial_i\\partial_j\\psi$ does not depend on $x$, so by section 3 it is equal to $g_{ij}$. Finally, $\\ln\\frac{p_\\theta(x)}{p_{\\theta'}(x)}=(\\theta-\\theta')\\cdot T(x)-\\psi(\\theta)+\\psi(\\theta')$, and the mean of $T$ is $\\nabla\\psi(\\theta)$. $\\square$</p>\n<h3>Two coordinate systems</h3>\n<p>So each distribution of the family has two addresses: the natural parameters $\\theta$ and the means $\\eta$. If $G$ is always positive definite, different $\\theta$ have different $\\eta$, since the gap above a tangent is positive. For the coin they are the log odds and the probability. The way back also comes from a convex function, the <a href=\"./convex-optimization.html#convex-sets-functions\">conjugate</a> $\\psi^*(\\eta)=\\theta\\cdot\\eta-\\psi(\\theta)$. Its slope is $\\nabla\\psi^*(\\eta)=\\theta$. For the coin it is $\\psi^*(\\eta)=\\eta\\ln\\eta+(1-\\eta)\\ln(1-\\eta)$, the negative entropy.</p>\n<p><strong>Fitting is easy here.</strong> Let the data have the mean $\\bar T$ of $T$. The logarithm of their probability is $n\\bigl(\\theta\\cdot\\bar T-\\psi(\\theta)\\bigr)$ plus a constant. Its slope is $0$ exactly if $\\eta(\\theta)=\\bar T$. So the best distribution is the one that has the means of the data, if there is one.</p>\n<div class=\"ok\"><strong>Theorem.</strong> In an exponential family let $L(\\theta)=\\psi(\\theta)-\\theta\\cdot\\bar T$. The natural gradient walk satisfies <p style=\"text-align:center\">$\\displaystyle \\eta(t)-\\bar T=e^{-t}\\,\\bigl(\\eta(0)-\\bar T\\bigr).$</p></div>\n<p><strong>Proof.</strong> $\\nabla L=\\eta-\\bar T$, and $\\eta'=\\nabla^2\\psi\\;\\theta'=G\\,\\theta'=-G\\,G^{-1}\\nabla L=-(\\eta-\\bar T)$. $\\square$</p>\n<p>So in the coordinates $\\eta$ the yellow walk of section 4 is a straight line, with the same speed for each family. For the bell curves these coordinates are the mean and the mean of $x^2$, so $m$ and $m^2+s^2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ig-exponential-families",
+          "html": "<div class=\"quiz\" data-concept=\"ig-exponential-families\"></div>"
         },
         {
           "type": "raw",
@@ -394,16 +314,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-geometry.html#dual-geometry\">Information geometry</a> · Dual connections &amp; the Pythagorean theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "ig-exponential-families",
-          "html": "<div class=\"quiz\" data-concept=\"ig-exponential-families\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-geometry.html#dual-geometry\">Information geometry</a> · Dual connections &amp; the Pythagorean theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -412,64 +335,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dual-geometry\">\n<h2>6. Dual connections &amp; the Pythagorean theorem</h2>\n<p>The dually-flat structure of §5 means a statistical manifold carries not one but a <strong>pair</strong> of flat affine connections. The <strong>e-connection</strong> (exponential) makes the natural coordinates $\\theta$ affine — its geodesics are exponential mixtures $p_t\\propto p_0^{1-t}p_1^{t}$. The <strong>m-connection</strong> (mixture) makes the expectation coordinates $\\eta$ affine — its geodesics are ordinary mixtures $p_t=(1-t)p_0+t\\,p_1$.</p>\n<div class=\"note\"><strong>Dual connections.</strong> The pair $(\\nabla^{(e)},\\nabla^{(m)})$ is dual with respect to the Fisher metric $g$:\n$$X\\,g(Y,Z)\\ =\\ g\\big(\\nabla^{(e)}_X Y,\\,Z\\big)\\ +\\ g\\big(Y,\\,\\nabla^{(m)}_X Z\\big).$$\nNeither connection alone is the Levi-Civita connection of $g$ (their average is). KL divergence is the <strong>canonical (Bregman) divergence</strong> of this structure: $\\mathrm{KL}(p_{\\theta_1}\\,\\|\\,p_{\\theta_2})=B_\\psi(\\theta_2,\\theta_1)=\\psi(\\theta_2)-\\psi(\\theta_1)-\\nabla\\psi(\\theta_1)\\cdot(\\theta_2-\\theta_1)$.</div>\n<p>The payoff is a genuinely geometric law for KL. Define orthogonality by the Fisher metric. Then:</p>\n<div class=\"ok\"><strong>Information-geometric Pythagorean theorem.</strong> If the m-geodesic from $p$ to $q$ meets the e-geodesic from $q$ to $r$ <em>orthogonally</em> at $q$, then\n$$\\mathrm{KL}(p\\,\\|\\,r)\\ =\\ \\mathrm{KL}(p\\,\\|\\,q)\\ +\\ \\mathrm{KL}(q\\,\\|\\,r).$$</div>\n<p>This is the engine behind <strong>information projection</strong>: projecting a distribution onto a model is dropping a geodesic perpendicular, and the projection is the KL-closest point. It is the geometry of the <strong>EM algorithm</strong> (alternating e- and m-projections), of maximum-entropy inference, and of mean-field variational methods.</p>\n\n<h3>Worked mini-example: projecting onto a 2-D Gaussian submanifold</h3>\n<p>Take the family of unit-variance bivariate Gaussians $N(\\eta, I_2)$, coordinatized by the mean $\\eta=(\\eta_1,\\eta_2)$. Here KL is exactly a squared Euclidean distance, $\\mathrm{KL}(N(a)\\,\\|\\,N(b))=\\tfrac12\\|a-b\\|^2$, so the Fisher metric is the flat $I_2$ and the dual connections coincide with ordinary lines. Fix an <strong>e-flat submanifold</strong> $S$ (a line of means) and a point $p$ off it. Let $q$ be the foot of the perpendicular from $p$ to $S$ — the information (m-)projection — and let $r$ be any other point of $S$. The leg $p\\to q$ is perpendicular to the leg $q\\to r$ along $S$, so the right triangle gives, exactly, $\\mathrm{KL}(p\\,\\|\\,r)=\\mathrm{KL}(p\\,\\|\\,q)+\\mathrm{KL}(q\\,\\|\\,r)$ — literally the Pythagorean theorem.</p>\n\n<p>The widget puts $p$, the submanifold $S$, and a movable $r\\in S$ in the mean plane; “snap $q$” drops the perpendicular foot. Watch the three KLs become additive exactly when the legs are orthogonal at $q$.</p>\n\n"
+          "html": "<section id=\"dual-geometry\">\n<h2>6. Right angles between distributions</h2>\n<p>Somebody tosses two coins together, very often, and writes down the shares of $0$, $1$ and $2$ heads. This gives a point $P$ in a triangle. If both coins are equal and do not influence each other, the point must lie on the green curve. But it does not. Which point of the curve is the nearest one, in the sense of the divergence?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "fisher-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-pythag",
-            "svgId": "pythag-svg",
-            "outputId": "pythag-out",
-            "title": "The KL Pythagorean theorem",
-            "hint": "place q on the foot of the perpendicular — the three KLs become additive",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "svgTitle": "An e-geodesic meeting an m-geodesic orthogonally makes KL additive",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "py-py",
-                "outId": "py-py-lbl",
-                "label": "$p$ height $\\eta_{p,2}$:",
-                "min": 0.5,
-                "max": 3.5,
-                "step": 0.1,
-                "init": 2.6
-              },
-              {
-                "id": "py-ang",
-                "outId": "py-ang-lbl",
-                "label": "submanifold $S$ angle:",
-                "min": -40,
-                "max": 40,
-                "step": 1,
-                "init": 16
-              },
-              {
-                "id": "py-q",
-                "outId": "py-q-lbl",
-                "label": "$q$ along $S$:",
-                "min": -3,
-                "max": 3,
-                "step": 0.1,
-                "init": -0.4
-              }
-            ],
-            "buttons": [
-              {
-                "id": "py-snap",
-                "label": "snap q to the foot"
-              }
-            ],
-            "bodyScript": "  const svg=$('#pythag-svg'), out=$('#pythag-out'), pySl=$('#py-py'), pyL=$('#py-py-lbl'), angSl=$('#py-ang'), angL=$('#py-ang-lbl'), qSl=$('#py-q'), qL=$('#py-q-lbl'), snapBtn=$('#py-snap');\n  const W=640,H=360, padL=46,padR=18,padT=22,padB=38;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  // 2-D Gaussians N(eta, I): KL(N(a)||N(b)) = 1/2 |a-b|^2 — a true squared Euclidean distance,\n  // so Fisher = I, e- and m-geodesics are straight lines, and the Pythagorean theorem is exact\n  // when the legs meet at a right angle. S is an e-flat line; r is a fixed point of S; q slides\n  // along S. The additive identity holds exactly when q is the perpendicular foot of p onto S.\n  // ±3.8 so p at the slider's top (η₂ = 3.5) and its label stay in frame.\n  const A=-3.8,B=3.8;\n  const SX=u=>x0+(u-A)/(B-A)*(x1-x0);\n  const SY=v=>y0-(v-A)/(B-A)*(y0-y1);\n  function kl(a,b){ const dx=a[0]-b[0], dy=a[1]-b[1]; return 0.5*(dx*dx+dy*dy); }\n  // S passes through the fixed anchor c0 with direction set by the angle slider; r sits at s=2.2.\n  const c0=[-0.4,0.2], rS=2.2;\n  function render(){\n    svg.innerHTML='';\n    const py=+pySl.value, ang=(+angSl.value)*Math.PI/180, qt=+qSl.value;\n    pyL.textContent='η_p,2 = '+py.toFixed(1); angL.textContent=(+angSl.value)+'°'; qL.textContent='s = '+qt.toFixed(1);\n    const dir=[Math.cos(ang),Math.sin(ang)];                 // unit direction of S\n    const p=[0.6, py];                                       // point off the submanifold\n    const r=[c0[0]+rS*dir[0], c0[1]+rS*dir[1]];              // r: fixed point of S\n    const q=[c0[0]+qt*dir[0], c0[1]+qt*dir[1]];              // q: slides along S\n    // perpendicular foot of p onto S, as an s-value\n    const footS=(p[0]-c0[0])*dir[0]+(p[1]-c0[1])*dir[1];\n    const onFoot=Math.abs(qt-footS)<0.06;\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:SY(0),x2:x1,y2:SY(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:SX(0),y1:y0,x2:SX(0),y2:y1,stroke:'var(--line)'}));\n    const axu=SVG('text',{x:x1-6,y:SY(0)-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); axu.textContent='η₁'; svg.appendChild(axu);\n    const axv=SVG('text',{x:SX(0)+6,y:y1+10,'font-size':11,fill:'var(--mute)'}); axv.textContent='η₂'; svg.appendChild(axv);\n    // the e-flat submanifold S (a full line through the frame)\n    const tBig=8; const sa=[c0[0]-tBig*dir[0],c0[1]-tBig*dir[1]], sb=[c0[0]+tBig*dir[0],c0[1]+tBig*dir[1]];\n    svg.appendChild(SVG('line',{x1:SX(sa[0]),y1:SY(sa[1]),x2:SX(sb[0]),y2:SY(sb[1]),stroke:'var(--violet)','stroke-width':2}));\n    // Labelled at s = 2.6 along S, growing back toward the middle (the line's far end is off the frame).\n    const sl=[c0[0]+2.6*dir[0], c0[1]+2.6*dir[1]];\n    const slbl=SVG('text',{x:SX(sl[0]),y:SY(sl[1])-8,'text-anchor':dir[0]>0?'end':'start','font-size':11,fill:'var(--violet)','font-style':'italic'}); slbl.textContent='e-flat submanifold S'; svg.appendChild(slbl);\n    // legs: m-geodesic p->q and e-geodesic (along S) q->r\n    drawArrow(svg,[SX(p[0]),SY(p[1])],[SX(q[0]),SY(q[1])],{color:'var(--cyan)',markerId:'py-m',width:2.4,label:'m-geodesic'});\n    drawArrow(svg,[SX(q[0]),SY(q[1])],[SX(r[0]),SY(r[1])],{color:'var(--pink)',markerId:'py-e',width:2.4,label:'e-geodesic'});\n    // little right-angle square at q when q is the perpendicular foot\n    if(onFoot){ const u=dir, n=[-dir[1],dir[0]]; const sz=0.28;\n      const k1=[q[0]+sz*u[0],q[1]+sz*u[1]], k2=[q[0]+sz*u[0]+sz*n[0],q[1]+sz*u[1]+sz*n[1]], k3=[q[0]+sz*n[0],q[1]+sz*n[1]];\n      svg.appendChild(SVG('path',{d:`M${SX(q[0])} ${SY(q[1])} L${SX(k1[0])} ${SY(k1[1])} L${SX(k2[0])} ${SY(k2[1])} L${SX(k3[0])} ${SY(k3[1])} Z`,fill:'none',stroke:'var(--green)','stroke-width':1.4})); }\n    // points\n    function pt(z,color,lab,dx,dy){ svg.appendChild(SVG('circle',{cx:SX(z[0]),cy:SY(z[1]),r:5.5,fill:color,stroke:'#111','stroke-width':1})); const tt=SVG('text',{x:SX(z[0])+dx,y:SY(z[1])+dy,'font-size':12,fill:color,'font-weight':600}); tt.textContent=lab; svg.appendChild(tt); }\n    pt(p,'var(--yellow)','p',9,-7); pt(q,'var(--green)','q',9,16); pt(r,'var(--pink)','r',9,-7);\n    // the three KLs\n    const klpr=kl(p,r), klpq=kl(p,q), klqr=kl(q,r);\n    const sum=klpq+klqr, resid=sum-klpr;\n    out.textContent =\n      `KL(N(a)∥N(b)) = ½|a−b|²  (unit-variance 2-D Gaussians, Fisher = I)\\n`+\n      `KL(p∥q) = ${klpq.toFixed(4)},  KL(q∥r) = ${klqr.toFixed(4)},  KL(p∥r) = ${klpr.toFixed(4)}\\n`+\n      `KL(p∥q)+KL(q∥r) = ${sum.toFixed(4)}   vs   KL(p∥r) = ${klpr.toFixed(4)}   (residual ${resid>=0?'+':''}${resid.toFixed(4)})\\n`+\n      (onFoot ? '✓ Pythagorean: m-leg ⟂ e-leg at q — KL is exactly additive'\n              : '→ q is off the perpendicular foot: residual ' + resid.toFixed(3) + ' (snap q to the foot for KL additivity)');\n  }\n  pySl.addEventListener('input',render);\n  angSl.addEventListener('input',render);\n  qSl.addEventListener('input',render);\n  snapBtn.addEventListener('click',()=>{\n    const py=+pySl.value, ang=(+angSl.value)*Math.PI/180; const dir=[Math.cos(ang),Math.sin(ang)]; const p=[0.6,py];\n    const footS=(p[0]-c0[0])*dir[0]+(p[1]-c0[1])*dir[1];\n    qSl.value=Math.max(-3.0,Math.min(3.0,footS)); render();\n  });\n  render();"
+            "widgetId": "w-ig-triangle",
+            "title": "The foot of the perpendicular",
+            "hint": "drag $P$ in the triangle and $Q$, $R$ along the curve",
+            "figure": "triangle"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-pythag"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The two addresses of section 5 give two kinds of straight lines.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $p$ and $q$ be two distributions with positive probabilities. The <strong>mixture line</strong> between them consists of the distributions $(1-t)\\,p+t\\,q$. The <strong>exponential line</strong> consists of the distributions that are proportional to $p^{1-t}q^t$.</div>\n<p>On a mixture line the probabilities change linearly, and so do all means $\\eta$. On an exponential line the logarithms of the probabilities change linearly, up to a constant that makes the total $1$. In an exponential family it is a straight line in $\\theta$. In the triangle the mixture lines are the usual straight ones. The green curve is an exponential line: the probabilities $(1-c)^2,\\,2c(1-c),\\,c^2$ are proportional to $h(x)\\,e^{\\theta x}$ with $h=(1,2,1)$ and $\\theta=\\ln\\frac c{1-c}$.</p>\n<div class=\"ok\"><strong>Theorem (Pythagoras for the divergence).</strong> Let $p$, $q$, $r$ be distributions with positive probabilities. If the mixture line from $q$ to $p$ and the exponential line from $q$ to $r$ meet at $q$ at a right angle for the Fisher length, then <p style=\"text-align:center\">$\\displaystyle \\mathrm{KL}(p,r)=\\mathrm{KL}(p,q)+\\mathrm{KL}(q,r).$</p> If they do not, the two sides are different.</div>\n<p><strong>Proof.</strong> We compute the difference: <p style=\"text-align:center\">$\\displaystyle \\mathrm{KL}(p,r)-\\mathrm{KL}(p,q)-\\mathrm{KL}(q,r)=\\sum_x\\bigl(p(x)-q(x)\\bigr)\\ln\\frac{q(x)}{r(x)}.$</p> Now look at the two lines at $q$. The Fisher product of two directions is $\\sum_xq\\,u\\,w$, where $u$ and $w$ are the derivatives of the logarithm of the probability. For the mixture line $u=\\frac{p-q}q$. For the exponential line $w=\\ln\\frac rq$ plus a constant. The constant does not matter, since $\\sum(p-q)=0$. So the product is $\\sum(p-q)\\ln\\frac rq$, and this is the difference above with the opposite sign. $\\square$</p>\n<p>So the divergence behaves like the <em>square</em> of a distance.</p>\n<h3>The nearest point</h3>\n<div class=\"ok\"><strong>Theorem.</strong> Let $p$ be a distribution, and suppose that an exponential family with the same results contains $q$ with $\\mathbb E_q[T]=\\mathbb E_p[T]$. Then for each $r$ of the family $\\mathrm{KL}(p,r)=\\mathrm{KL}(p,q)+\\mathrm{KL}(q,r)$. So $q$ is the nearest point of the family, and the only one.</div>\n<p><strong>Proof.</strong> The function $\\ln\\frac qr$ is a constant plus a sum of multiples of the $T_i$. The means of all $T_i$ are the same for $p$ and $q$. So the sum in the last proof is $0$. $\\square$</p>\n<p><strong>In the figure</strong> $T$ is the number of heads. So $P$ and $Q$ need the same mean, and the pink line stands upright. For the shares $0.55,\\,0.10,\\,0.35$ the mean is $0.8$, and the nearest curve point is $c=0.4$. This is the usual estimate: the share of heads among all tosses. In section 5 we found the same rule for data. Fitting an exponential family means dropping a perpendicular.</p>\n<p><strong>Where this is used.</strong> Many methods look for the nearest point again and again, for example the EM algorithm for data with missing parts. It goes back and forth between a model and the set of all distributions that agree with the data. And there is the other direction: among all distributions with given means the one with the largest entropy belongs to an exponential family.</p>"
         },
         {
           "type": "raw",
@@ -482,7 +370,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -491,7 +383,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Information geometry sits at the meeting point of statistics, differential geometry, and machine learning. It is far from closed: the geometry of <em>singular</em> models (neural networks, mixtures) where the Fisher metric degenerates is the subject of Watanabe's singular learning theory, and the right geometry for non-parametric and quantum statistical models is still being worked out. What surprises a beginner is that the “obvious” Euclidean distance between parameters is almost never the right one — the Fisher metric, forced on us by invariance, is.</p>\n\n<ul>\n<li><a href=\"./riemannian-geometry.html#metric\">Riemannian geometry — Riemannian metrics</a> — the Fisher metric makes a statistical model a Riemannian manifold, so geodesics, curvature, and volume all carry over.</li>\n<li><a href=\"./information-theory.html#fisher-cramer-rao\">Information theory — Fisher information &amp; Cramér–Rao</a> — the same matrix $G$ that is our metric is the estimation-theoretic information bound $\\operatorname{Var}(\\hat\\theta)\\succeq G^{-1}$.</li>\n<li><a href=\"./information-theory.html#kl-divergence\">Information theory — KL divergence</a> — the global divergence whose infinitesimal form is the Fisher metric and whose Bregman identity gives the Pythagorean theorem.</li>\n<li><a href=\"./mathematical-statistics.html#mle\">Mathematical statistics — maximum likelihood</a> and <a href=\"./mathematical-statistics.html#cramer-rao\">Cramér–Rao</a> — natural-gradient ascent is Fisher scoring, and asymptotic efficiency of the MLE is the statement that its covariance attains $G^{-1}$.</li>\n<li><a href=\"./convex-optimization.html#convex-sets-functions\">Convex optimization — convex functions &amp; the Legendre transform</a> — the convex log-partition $\\psi$ and its Legendre dual $\\psi^*$ are exactly the dual coordinates of an exponential family.</li>\n<li><a href=\"./deep-learning-theory.html#optimization\">Deep learning theory — non-convex optimization</a> — natural-gradient and its approximations (K-FAC) are how the Fisher geometry enters the training of large models.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Where this leads</h2>\n<ul>\n<li><strong>Surfaces and shortest paths.</strong> The general theory of lengths, shortest paths and curvature is on the page on <a href=\"./riemannian-geometry.html#geodesics\">Riemannian geometry</a>.</li>\n<li><strong>How good can an estimate be?</strong> See the <a href=\"./information-theory.html#fisher-cramer-rao\">bound of Cramér and Rao</a> and the <a href=\"./mathematical-statistics.html#mle\">method of maximum likelihood</a>.</li>\n<li><strong>Another distance.</strong> One can also ask how much work it takes to move one distribution into another. This gives a different geometry. See <a href=\"./optimal-transport.html#wasserstein\">optimal transport</a>.</li>\n<li><strong>When the map has folds.</strong> In a neural network different weights can give the same function. There some steps have the Fisher length $0$, and the theory of this page does not apply directly. S. Watanabe and others study such singular models. Many questions are open.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

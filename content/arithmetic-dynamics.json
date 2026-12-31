@@ -1,0 +1,339 @@
+{
+  "topic": "arithmetic-dynamics",
+  "title": "Arithmetic dynamics",
+  "hero": "<section class=\"hero\">\n  <h1>Arithmetic dynamics: what happens to fractions when a formula repeats</h1>\n  <p class=\"sub\">Square a fraction and add a constant, again and again. Most orbits run away and their digits explode. Only a few fractions come back. Heights explain why, elliptic curves are a special case, and one great question may have been answered in December 2026.</p>\n</section>",
+  "sections": [
+    {
+      "id": "orbits",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"orbits\">\n<h2>1. Repeat a formula with fractions</h2>\n<p>Take a fraction $x$, square it, and add a fixed fraction $c$. Do the same with the result, again and again. This page asks what happens to the fractions themselves: how large their numerators and denominators get, and whether they ever repeat. It joins <a href=\"./dynamical-systems.html#maps\">iterated maps</a> with number theory.</p>\n<p>In general let $\\varphi$ be a quotient of two polynomials with rational coefficients. The <strong>orbit</strong> of $x$ is the sequence</p>\n$$x,\\quad\\varphi(x),\\quad\\varphi(\\varphi(x)),\\quad\\varphi^3(x),\\ \\dots$$\n<p>Here $\\varphi^n$ means that $\\varphi$ is used $n$ times. A point is <strong>periodic</strong> if the orbit comes back to it. Its orbit is then a <strong>cycle</strong>, and the number of different points is the length of the cycle. A point is <strong>preperiodic</strong> if its orbit is finite. Then the orbit runs into a cycle after some steps.</p>\n<p>The <strong>degree</strong> $d$ of $\\varphi$ is the larger one of the degrees of numerator and denominator, in lowest terms. We always take $d\\ge2$.</p>\n<p>In the figure $\\varphi(x)=x^2+c$ with $c=\\tfrac a{b^2}$. It shows <em>all</em> rational numbers with a finite orbit, and an arrow from each one to its image. Yellow points are periodic, blue ones are not.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "orbit-charts",
+          "params": {
+            "widgetId": "w-points",
+            "mode": "points",
+            "title": "All fractions with a finite orbit",
+            "hint": "choose $a$ and $b$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why do we take a square $b^2$ as the denominator? If a prime $p$ divides the denominator of $x$ too often or not often enough, then its power in the denominator grows with each step, and the orbit is infinite. For $x^2+c$ only one power is possible, and this needs a square in the denominator of $c$. So the denominators in a finite orbit are all the same.</p>\n<p>Among the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> there can be many more. For $c=-2$ the orbit of each $x$ between $-2$ and $2$ stays there, and infinitely many of these $x$ are periodic. But only few of them are rational. The figure never shows more than eight.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#maps\">Iterated maps and the logistic family</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#reduction\">Arithmetic dynamics</a> · Cycles modulo a prime</div>\n    <div><a href=\"./arithmetic-dynamics.html#northcott\">Arithmetic dynamics</a> · Finitely many preperiodic points</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-orbits",
+          "html": "<div class=\"quiz\" data-concept=\"ady-orbits\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "reduction",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"reduction\">\n<h2>2. Count on a clock</h2>\n<p>To test whether a number can be periodic, one looks at remainders. On a clock with $m$ hours there are only $m$ values, so every orbit is finite there. The figure shows the orbit of $0$ under $x^2+c$ on such a clock. The blue part comes only once, the yellow part is the cycle, and the pink point is the first value that comes again.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "orbit-charts",
+          "params": {
+            "widgetId": "w-clock",
+            "mode": "clock",
+            "title": "The orbit of 0 on a clock",
+            "hint": "choose the number of hours and $c$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>If you draw the orbit as a tail with a circle, it looks like the Greek letter $\\rho$. John Pollard used this in 1975 to find factors of large numbers.</p>\n<p>Now take a prime $p$ that does not make trouble: $\\varphi$ keeps its degree if one reads its coefficients modulo $p$, and numerator and denominator still have no common zero. Then $\\varphi$ has <strong>good reduction</strong> at $p$. A rational cycle of $\\varphi$ gives a cycle modulo $p$, perhaps a shorter one.</p>\n<div class=\"note\"><strong>Theorem</strong> (Patrick Morton and Joseph Silverman, Michael Zieve). Let $\\varphi$ have good reduction at $p$. Let $n$ be the length of a rational cycle, and $m$ the length of its image modulo $p$. Let $\\lambda$ be the derivative of $\\varphi^m$ on this image. Then\n$$n=m,\\qquad n=mr,\\qquad\\text{or}\\qquad n=mrp^e\\ \\text{ with } e\\ge1,$$\nwhere $r$ is the smallest exponent with $\\lambda^r=1$ modulo $p$. (If $\\lambda=0$, only $n=m$ is possible.)</div>\n<p>So two small primes give a finite list of possible lengths. A polynomial with whole coefficients and the leading coefficient $1$ has good reduction at every prime. For such a polynomial the answer is much shorter, and one needs no theorem for it.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-jumps",
+            "title": "Whole numbers have only short cycles",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 132",
+            "steps": [
+              {
+                "title": "What is given",
+                "body": "Let $\\varphi$ be a polynomial with whole coefficients, and let $x_1\\to x_2\\to\\dots\\to x_n\\to x_1$ be a cycle of whole numbers with $n\\ge2$. Look at the jumps $d_i=x_{i+1}-x_i$.",
+                "svgInner": "<path d=\"M8,66H184\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M24,66Q40,2 56,66M35,29L44,34L35,39\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.5\"/><path d=\"M56,66Q88,2 120,66M83,29L92,34L83,39\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.5\"/><path d=\"M120,66Q104,130 88,66M109,93L100,98L109,103\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.5\"/><circle cx=\"24\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"56\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"120\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"88\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"198\" y=\"58\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a cycle of</text><text x=\"198\" y=\"77\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">whole numbers</text>"
+              },
+              {
+                "title": "Jumps divide each other",
+                "body": "The number $u-v$ divides $u^k-v^k$, so it divides $\\varphi(u)-\\varphi(v)$. So $d_i$ divides $d_{i+1}$.",
+                "svgInner": "<path d=\"M8,66H184\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M24,66Q40,2 56,66M35,29L44,34L35,39\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M56,66Q88,2 120,66M83,29L92,34L83,39\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.5\"/><text x=\"40\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">d</text><text x=\"88\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">2d</text><circle cx=\"24\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"56\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"120\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"198\" y=\"58\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">each jump divides</text><text x=\"198\" y=\"77\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the next one</text>",
+                "ask": {
+                  "prompt": "What does $u-v$ divide, for whole numbers $u\\ne v$?",
+                  "options": [
+                    "$\\varphi(u)+\\varphi(v)$",
+                    "$\\varphi(u)$ and $\\varphi(v)$",
+                    "$\\varphi(u)-\\varphi(v)$"
+                  ],
+                  "answer": 2,
+                  "why": "Because $u^k-v^k=(u-v)(u^{k-1}+u^{k-2}v+\\dots+v^{k-1})$."
+                }
+              },
+              {
+                "title": "All have the same length",
+                "body": "Go once around the cycle: $d_1$ divides $d_2$, this divides $d_3$, and at the end $d_n$ divides $d_1$. So all $|d_i|$ are the same number.",
+                "svgInner": "<path d=\"M8,66H184\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M24,66Q48,2 72,66M43,29L52,34L43,39\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M72,66Q96,2 120,66M91,29L100,34L91,39\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M120,66Q144,2 168,66M139,29L148,34L139,39\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><circle cx=\"24\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"72\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"120\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"168\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"198\" y=\"58\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">all jumps have</text><text x=\"198\" y=\"77\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the same length</text>",
+                "ask": {
+                  "prompt": "$d_1$ divides $d_2$, and so on, and $d_n$ divides $d_1$. What follows?",
+                  "options": [
+                    "All $d_i$ are $1$.",
+                    "All $d_i$ are equal up to the sign.",
+                    "Each $d_i$ is larger than the one before."
+                  ],
+                  "answer": 1,
+                  "why": "If a number divides the next one, it is not longer. Around the cycle, no length can grow."
+                }
+              },
+              {
+                "title": "There is a turn",
+                "body": "The sum of all jumps is $0$, so not all have the same sign. Somewhere $d_{i+1}=-d_i$, and then $x_{i+2}=x_i$. So the cycle has the length $2$.",
+                "svgInner": "<path d=\"M8,66H184\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M48,66Q88,2 128,66M83,29L92,34L83,39\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><path d=\"M128,66Q88,130 48,66M93,93L84,98L93,103\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.5\"/><circle cx=\"48\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><circle cx=\"128\" cy=\"66\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"198\" y=\"58\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a turn leads back</text><text x=\"198\" y=\"77\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">after two steps</text>",
+                "ask": {
+                  "prompt": "Why must some jump go back?",
+                  "options": [
+                    "Because the cycle ends where it began.",
+                    "Because $\\varphi$ has a largest value.",
+                    "Because the jumps get longer."
+                  ],
+                  "answer": 0,
+                  "why": "Jumps in one direction only would never return."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-jumps"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-reduction",
+          "html": "<div class=\"quiz\" data-concept=\"ady-reduction\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#p-adic\">Arithmetic dynamics</a> · Orbits in p-adic distance</div>\n    <div><a href=\"./arithmetic-dynamics.html#uniform\">Arithmetic dynamics</a> · Uniform boundedness of preperiodic points</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "northcott",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"northcott\">\n<h2>3. Why there are only finitely many</h2>\n<p>How complicated is a fraction? The <a href=\"./heights-arithmetic-geometry.html#northcott\">height</a> of $x=\\tfrac pq$ in lowest terms is</p>\n$$h(x)=\\log\\max(|p|,|q|).$$\n<p>So $h(\\tfrac12)=\\log2$, but $h(\\tfrac{501}{1000})=\\log1000$, although the numbers are close to each other. Two facts make the height useful.</p>\n<ul>\n<li>Below each bound there are only finitely many fractions.</li>\n<li>One step of $\\varphi$ multiplies the height by $d$, up to an error that is bounded: there is a number $C$, which depends only on $\\varphi$, with\n$$|h(\\varphi(x))-d\\,h(x)|\\le C\\quad\\text{for all }x.$$</li>\n</ul>\n<p>For $x^2+c$ one inequality is easy to see: the numerator is squared, and so is the denominator. The other one says that not much cancels.</p>\n<div class=\"note\"><strong>Theorem</strong> (Douglas Northcott, 1950). A map $\\varphi$ of degree $d\\ge2$ has only finitely many rational preperiodic points.</div>\n<p>The proof has three lines. If $h(x)\\gt\\tfrac C{d-1}$, then $h(\\varphi(x))\\ge d\\,h(x)-C\\gt h(x)$. So the height grows, and it stays above the bound. It grows at least by a fixed factor from then on, so the orbit is infinite. Hence all preperiodic points have a height of at most $\\tfrac C{d-1}$, and there are only finitely many such fractions.</p>\n<p>The same holds in each <a href=\"./algebraic-number-theory.html#examples\">number field</a>, and in higher dimension. It does not hold over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>, where there are always infinitely many periodic points.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./heights-arithmetic-geometry.html#northcott\">Logarithmic height and Northcott finiteness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#canonical\">Arithmetic dynamics</a> · Canonical height of a map</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-northcott",
+          "html": "<div class=\"quiz\" data-concept=\"ady-northcott\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "canonical",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"canonical\">\n<h2>4. The canonical height</h2>\n<p>The error $C$ is ugly. John Tate found a way to remove it: divide by $d^n$ and go to the limit. Gregory Call and Silverman used it for all maps in 1993.</p>\n<div class=\"note\"><strong>Definition and theorem.</strong> The limit\n$$\\hat h(x)=\\lim_{n\\to\\infty}\\frac{h(\\varphi^n(x))}{d^n}$$\nexists. It is called the <strong>canonical height</strong> of $x$ for $\\varphi$. It satisfies\n<ul>\n<li>$\\hat h(\\varphi(x))=d\\,\\hat h(x)$, exactly,</li>\n<li>$|\\hat h(x)-h(x)|\\le\\tfrac C{d-1}$,</li>\n<li>$\\hat h(x)=0$ exactly if $x$ is preperiodic.</li>\n</ul></div>\n<p>The limit exists because one more step changes the quotient by at most $\\tfrac C{d^{n+1}}$, and the sum of these numbers is finite. The last point follows from the finiteness: if $\\hat h(x)=0$, then all points of the orbit have $\\hat h=0$ and so a bounded height, and there are only finitely many of them.</p>\n<p>The figure shows $h(\\varphi^n(x))/2^n$ for $\\varphi(x)=x^2-\\tfrac{29}{16}$ and $x=\\tfrac pq$. The dashed line is the limit.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "orbit-charts",
+          "params": {
+            "widgetId": "w-height",
+            "mode": "height",
+            "title": "Watch the limit",
+            "hint": "choose $x=\\tfrac pq$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So the number of digits of $\\varphi^n(x)$ grows like $\\hat h(x)\\,d^n$: it doubles with each step here, if the orbit is infinite. This is why one cannot follow such an orbit for long, even with a computer.</p>\n<p>How small can $\\hat h(x)$ be if it is not $0$? For polynomials $x^2+c$ one expects a lower bound that grows with the height of $c$. Such a bound says that a point which is not preperiodic must show it soon.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-canonical",
+          "html": "<div class=\"quiz\" data-concept=\"ady-canonical\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#elliptic\">Arithmetic dynamics</a> · Lattès maps</div>\n    <div><a href=\"./arithmetic-dynamics.html#primes\">Arithmetic dynamics</a> · Whole numbers and primes in orbits</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "elliptic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"elliptic\">\n<h2>5. A bridge to elliptic curves</h2>\n<p>Let $E$ be the <a href=\"./elliptic-curves.html#group\">elliptic curve</a> $y^2=x^3+ax+b$. One can add its points. The $x$-coordinate of $2P$ depends only on the $x$-coordinate of $P$:</p>\n$$x(2P)=\\varphi(x(P)),\\qquad\\varphi(x)=\\frac{x^4-2ax^2-8bx+a^2}{4(x^3+ax+b)}.$$\n<p>This is a map of degree $4$. It is called a <strong>Lattès map</strong>, after Samuel Lattès, who studied such maps in 1918. To use $\\varphi$ again and again means to form $2P,4P,8P,\\dots$</p>\n<table class=\"plain\"><thead><tr><th>On the curve</th><th>For the map</th></tr></thead><tbody>\n<tr><td>$P$ has finite order: $nP=0$ for some $n\\ge1$</td><td>$x(P)$ is preperiodic</td></tr>\n<tr><td>the height of Néron and Tate</td><td>the canonical height, up to a constant factor</td></tr>\n<tr><td>there are finitely many rational points of finite order</td><td>the theorem of Northcott</td></tr>\n</tbody></table>\n<p>The first line is easy to see. If $x(P)$ is preperiodic, then two of the points $2^kP$ have the same $x$-coordinate, so $2^kP=\\pm2^lP$, and $P$ has finite order.</p>\n<p>Now a deep theorem comes in. Barry Mazur showed in 1977 that an elliptic curve over $\\mathbb Q$ has at most $16$ rational points of finite order, whatever $a$ and $b$ are. Loïc Merel showed in 1996 that also over number fields there is a bound that depends only on the degree of the field. Is there such a bound for all maps?</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#group\">Group law on cubic curves</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#canonical\">Néron–Tate canonical height</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#uniform\">Arithmetic dynamics</a> · Uniform boundedness of preperiodic points</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-elliptic",
+          "html": "<div class=\"quiz\" data-concept=\"ady-elliptic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "uniform",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"uniform\">\n<h2>6. How many can there be?</h2>\n<p>Northcott’s theorem gives a finite number for each map. But the bound $C$ depends on the coefficients. Morton and Silverman asked for more.</p>\n<div class=\"note\"><strong>Conjecture</strong> (uniform boundedness, Morton and Silverman, 1994). For each $d\\ge2$ and each $D\\ge1$ there is a number $B$ with this property: a map of degree $d$ over a number field of degree $D$ has at most $B$ preperiodic points in this field. (They also stated it for maps in more variables.)</div>\n<p>For the maps of section 5 this contains the theorem of Merel. So it cannot be easy.</p>\n<p>For $x^2+c$ over $\\mathbb Q$ one knows a lot:</p>\n<ul>\n<li>Cycles of the lengths $1$, $2$ and $3$ occur for infinitely many $c$.</li>\n<li>Length $4$ does not occur (Morton, 1998).</li>\n<li>Length $5$ does not occur (Victor Flynn, Bjorn Poonen and Edward Schaefer, 1997).</li>\n<li>Length $6$ does not occur, if the conjecture of Birch and Swinnerton-Dyer holds for one certain variety (Michael Stoll, 2008).</li>\n<li>If there are no cycles longer than $3$, there are at most $9$ preperiodic points (Poonen, 1998). This counts the point $\\infty$, which goes to itself. The value $c=-\\tfrac{29}{16}$ has all $9$.</li>\n</ul>\n<p>The method is always the same. A cycle of length $n$ for some $c$ is a point on a certain curve. The curve does not depend on $c$, and it gets complicated if $n$ grows. From length $4$ on, it has only finitely many rational points by the <a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">theorem of Faltings</a>. The work is to find all of them.</p>\n<p>Nicole Looper took another way in a paper of 2021. She showed that the <a href=\"./heights-arithmetic-geometry.html#vojta\">abc conjecture</a> gives the uniform bound for all polynomials $x^d+c$ with a fixed $d\\ge5$. Section 9 tells what happened in December 2026.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">Heights and Mordell–Faltings</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#lines\">Arithmetic dynamics</a> · The dynamical Mordell–Lang conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-uniform",
+          "html": "<div class=\"quiz\" data-concept=\"ady-uniform\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "primes",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"primes\">\n<h2>7. Whole numbers and primes in an orbit</h2>\n<p>The orbit of $0$ under $x^2+1$ is</p>\n$$0,\\ 1,\\ 2,\\ 5,\\ 26,\\ 677,\\ 458330,\\ \\dots$$\n<p>All of them are whole numbers. For a polynomial with whole coefficients this is no surprise. Can it happen for other maps?</p>\n<div class=\"note\"><strong>Theorem</strong> (Silverman, 1993). Let $\\varphi$ be a quotient of polynomials over $\\mathbb Q$ with degree $d\\ge2$, such that $\\varphi^2$ is not a polynomial. Then each orbit contains only finitely many different whole numbers.</div>\n<p>The proof uses a theorem of Carl Ludwig Siegel on whole points of curves. The condition is about $\\varphi^2$, because $\\varphi(x)=\\tfrac1{x^2}$ is not a polynomial, but $\\varphi^2(x)=x^4$ is one.</p>\n<p>Now look at the prime factors. A prime is <strong>new</strong> at the place $n$ if it divides the $n$-th number of the orbit, but none of the earlier ones that are not $0$. The orbit above has the new primes $2$, then $5$, then $13$ (since $26=2\\cdot13$), then $677$. And $458330=2\\cdot5\\cdot45833$ has the new prime $45833$.</p>\n<p>For many polynomials one can prove that, from some place on, each number of the orbit has a new prime. Brian Rice showed this in 2007 for polynomials with whole coefficients and the leading coefficient $1$, other than $x^d$, if $0$ is preperiodic and the orbit is infinite. So the orbit meets infinitely many primes. (For $x^2+1$ the orbit of $0$ is infinite, so this polynomial is not one of Rice’s.) But they are rare: Rafe Jones proved in 2008 that the primes which divide some number in an orbit of $x^2+1$ have density $0$ among all primes.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-primes",
+          "html": "<div class=\"quiz\" data-concept=\"ady-primes\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "p-adic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"p-adic\">\n<h2>8. Another way to measure distance</h2>\n<p>For a prime $p$ two whole numbers are close in the <a href=\"./p-adic-numbers.html#abs\">$p$-adic distance</a> if their difference is divisible by a high power of $p$. One can study orbits with this distance, too. For a polynomial with whole coefficients nothing dramatic happens: by the argument of section 2, $x-y$ divides $\\varphi(x)-\\varphi(y)$. So close points stay close for all time.</p>\n<p>It is different if $p$ stands in a denominator. Take $p=2$ and</p>\n$$\\varphi(x)=\\frac{x^2-x}2.$$\n<p>This sends whole numbers to whole numbers, because $x^2-x$ is even. If $x-y$ is even, then</p>\n$$\\varphi(x)-\\varphi(y)=\\frac{(x-y)(x+y-1)}2,$$\n<p>and $x+y-1$ is odd. So one factor $2$ is lost: the $2$-adic distance doubles with each step. Close points move apart, as in a <a href=\"./mathematical-chaos.html\">chaotic system</a>.</p>\n<p>The figure takes two whole numbers $x$ and $y$. Each row shows whether the numbers of the orbit are odd (filled) or even. The dashed line stands where the rows differ for the first time.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "orbit-charts",
+          "params": {
+            "widgetId": "w-bits",
+            "mode": "bits",
+            "title": "Odd or even?",
+            "hint": "choose the two starts; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The first $k$ places of the row know exactly the remainder of $x$ modulo $2^k$. In the limit this gives a perfect dictionary between the $2$-adic whole numbers $\\mathbb Z_2$ and all infinite sequences of “odd” and “even”. One step of $\\varphi$ removes the first place of the sequence. So this map is the <a href=\"./symbolic-dynamics.html\">shift</a> in another dress, and it has cycles of every length in $\\mathbb Z_2$. The same works for each prime $p$ with $\\tfrac{x^p-x}p$.</p>\n<p>All primes together build the canonical height. It is a sum of local parts: one for the usual distance and one for each prime. For $x^2+c$ the part of $p$ says how fast $x$ runs away in the $p$-adic distance.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#abs\">p-adic norm and completion</a></li>\n    <li><a href=\"./symbolic-dynamics.html#shifts\">Shift spaces and their entropy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#lines\">Arithmetic dynamics</a> · The dynamical Mordell–Lang conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-p-adic",
+          "html": "<div class=\"quiz\" data-concept=\"ady-p-adic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "lines",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lines\">\n<h2>9. When does an orbit meet a curve? And the year 2026</h2>\n<p>Let $f$ be a map of the plane given by polynomials, such as $f(x,y)=(-x,y+1)$. Take a start $P$ and a curve $V$. For which $n$ does $f^n(P)$ lie on $V$? In the example with $P=(1,0)$ and the line $x=1$ these are the even $n$. Without a pattern of this kind, one expects only finitely many hits.</p>\n<div class=\"note\"><strong>Conjecture</strong> (dynamical Mordell–Lang; Dragos Ghioca and Thomas Tucker, 2009). Let $f:X\\to X$ be a map of an algebraic variety over $\\mathbb C$, $V\\subset X$ a closed subvariety, and $P\\in X$. Then the set of all $n\\ge0$ with $f^n(P)\\in V$ is a union of finitely many single numbers and finitely many arithmetic progressions.</div>\n<p>For linear maps this is an old theorem of Thoralf Skolem, Kurt Mahler and Christer Lech about the zeros of sequences such as the Fibonacci numbers. Many of the known proofs use $p$-adic numbers: one finds a $p$-adic power series in $n$ that is $0$ at the hits, and such a series has only finitely many zeros or is $0$ everywhere. Jason Bell, Ghioca and Tucker proved the conjecture in 2010 for maps without critical points (étale maps), and Junyi Xie, with other methods, for polynomial maps of the plane. In general it is open.</p>\n<p>What is new? (As of December 2026.)</p>\n<ul>\n<li><strong>The uniform bound of section 6.</strong> In December 2026 Levent Alpöge announced proofs of the abc conjecture and of many related statements. He found them together with a colleague, whose name he did not give, and with the AI model Claude. The proofs are written in the computer language Lean. When Andrew Sutherland checked them, he found more theorems than were announced. One of them is a uniform bound as in the conjecture of Morton and Silverman, for maps in any number of variables. It depends only on the degree of the map, the number of variables and the degree of the field, and it is gigantic. Several programs accept the proof. But no paper explains it, and we know of no review by an expert. So we do not call it a theorem yet.</li>\n<li><strong>The abc conjecture itself.</strong> OpenAI published a second proof in the same month, also in Lean. If abc is true, Looper’s theorem gives a bound for all $x^d+c$ with rational $c$ and a fixed $d\\ge5$. In a preprint of September 2026 Robin Zhang claims such a bound without abc, for each number field and each $d\\ge4$, and over $\\mathbb Q$ also for $d=3$. For $x^2+c$ that method gives no answer.</li>\n<li><strong>Cycles of length $6$.</strong> Stoll’s result needs the conjecture of Birch and Swinnerton-Dyer. OpenAI has published a proof of it in Lean, and programs accept it. Here, too, we know of no review by an expert. So the condition in section 6 stays for now.</li>\n<li><strong>Extreme examples.</strong> In January 2026 Benjamin Hutz let a computer search with a method that imitates evolution. For maps of degree $2$ it found again the known records: $9$ preperiodic points for a polynomial, with $\\infty$, and $14$ for a quotient of polynomials. For polynomials of the degrees $3$ and $5$ to $8$ it found fewer points than the best known examples. So these records are hard to beat.</li>\n</ul>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ady-lines",
+          "html": "<div class=\"quiz\" data-concept=\"ady-lines\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

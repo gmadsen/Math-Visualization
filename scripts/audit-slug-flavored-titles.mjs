@@ -54,11 +54,15 @@ const CONNECTING = new Set([
 // they technically match the heuristic ("Naive set theory" is canonical).
 // Keep small and curated.
 const WHITELIST = new Set([
+  'Probabilistic number theory',
+  'Topological vector spaces',
   'Naive set theory',
   'Class field theory',
   'Conformal field theory',
   'Real algebraic geometry',
   'Linear algebraic groups',
+  'Locally compact groups',
+  'Statistical decision theory',
   'Ordinary differential equations',
   'Elementary topos theory',
   'Algebraic number theory',

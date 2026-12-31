@@ -116,22 +116,36 @@ function pageWidget(topic, id, hz = 60) {
   const script = [...doc.querySelectorAll('script:not([src])')].find((s) => s.textContent.includes(control) && s.textContent.includes('playback('));
   return stage(doc.getElementById(id).outerHTML, script.textContent, hz);
 }
+// Two small figures that use playback in its two ways: smooth motion, and steps with an end and a reset.
 const EXAMPLES = [
-  { topic: 'string-theory', id: 'w-worldsheet', play: '#ws-play', at: (s) => +s.$('#ws-tau').value },
-  { topic: 'kalman-filtering-and-state-estimation', id: 'w-track', play: '#trk-play', at: (s) => +(/t=(\d+)/.exec(s.$('#trk-out').textContent) || [0, 0])[1] },
+  {
+    name: 'smooth motion', at: (s) => +s.$('#pos').value,
+    html: '<div id="w"><svg id="fig"></svg><input type="range" id="pos" min="0" max="1000" value="0"><button id="go">play</button></div>',
+    script: `let x = 0;
+      playback($('#go'), { figure: $('#fig'), slider: $('#pos'), frame: (dt) => { x = Math.min(1000, x + 40 * dt); $('#pos').value = x; return x < 1000; } });`,
+  },
+  {
+    name: 'steps', at: (s) => +s.$('#out').textContent,
+    html: '<div id="w"><svg id="fig"></svg><span id="out">0</span><button id="go">play</button><button id="reset">reset</button></div>',
+    script: `let n = 0;
+      const show = (k) => { n = k; $('#out').textContent = n; };
+      const player = playback($('#go'), { figure: $('#fig'), every: 40, onStart: () => { if (n >= 140) show(0); }, step: () => { show(n + 1); return n < 140; } });
+      $('#reset').addEventListener('click', () => { player.pause(); show(0); });`,
+  },
 ];
-for (const { topic, id, play, at } of EXAMPLES) {
-  test(`playback on ${topic}: the same distance in the same time at 60 and 120 Hz`, () => {
+for (const { name, html, script, at } of EXAMPLES) {
+  const play = '#go';
+  test(`playback, ${name}: the same distance in the same time at 60 and 120 Hz`, () => {
     const [a, b] = [60, 120].map((hz) => {
-      const s = pageWidget(topic, id, hz), from = at(s);
+      const s = stage(html, script, hz), from = at(s);
       s.$(play).click(); s.run(800);
       return at(s) - from;
     });
     assert.ok(a > 10, `moved only ${a}`);
     assert.ok(Math.abs(a - b) <= 1, `${a} at 60 Hz, ${b} at 120 Hz`);
   });
-  test(`playback on ${topic}: holds off screen and in a hidden tab, goes on without a jump, and keeps a pause`, () => {
-    const s = pageWidget(topic, id);
+  test(`playback, ${name}: holds off screen and in a hidden tab, goes on without a jump, and keeps a pause`, () => {
+    const s = stage(html, script, 60);
     s.$(play).click(); s.run(200);
     for (const [leave, back] of [[() => s.inView(false), () => s.inView(true)], [() => s.hide(true), () => s.hide(false)]]) {
       const left = at(s);
@@ -150,15 +164,14 @@ for (const { topic, id, play, at } of EXAMPLES) {
     assert.equal(s.loops(), 0);
   });
 }
-test('playback on the Kalman tracker: stops at the end, and reset stops it at the start', () => {
-  const s = pageWidget('kalman-filtering-and-state-estimation', 'w-track');
-  const at = EXAMPLES[1].at;
-  s.$('#trk-play').click(); s.run(7000);
-  assert.deepEqual([at(s), s.$('#trk-play').textContent, s.loops()], [140, 'play', 0]);
-  s.$('#trk-play').click(); s.run(400);
+test('playback, steps: stops at the end, and reset stops it at the start', () => {
+  const { html, script, at } = EXAMPLES[1], s = stage(html, script, 60);
+  s.$('#go').click(); s.run(7000);
+  assert.deepEqual([at(s), s.$('#go').textContent, s.loops()], [140, 'play', 0]);
+  s.$('#go').click(); s.run(400);
   assert.ok(at(s) > 5 && at(s) < 15, `replays from the start, at ${at(s)}`);
-  s.$('#trk-reset').click(); s.run(1000);
-  assert.deepEqual([at(s), s.$('#trk-play').textContent, s.loops()], [0, 'play', 0]);
+  s.$('#reset').click(); s.run(1000);
+  assert.deepEqual([at(s), s.$('#go').textContent, s.loops()], [0, 'play', 0]);
 });
 
 for (const { id, slider, play, step, max } of [

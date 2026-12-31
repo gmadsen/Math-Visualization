@@ -1,0 +1,125 @@
+{
+  "topic": "statistical-decision-theory",
+  "title": "Statistical decision theory",
+  "page": "statistical-decision-theory.html",
+  "concepts": [
+    {
+      "id": "dec-risk",
+      "title": "Loss and risk",
+      "anchor": "risk",
+      "prereqs": [
+        "ms-estimators",
+        "expectation-moments"
+      ],
+      "blurb": "The risk of a decision rule is its expected loss, as a function of the unknown state.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "dec-bayes",
+      "title": "Bayes rules",
+      "anchor": "bayes",
+      "prereqs": [
+        "dec-risk",
+        "ms-bayesian"
+      ],
+      "blurb": "The rule with the smallest mean risk under a prior. One finds it separately for each value of the data.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "dec-admissible",
+      "title": "Admissible rules",
+      "anchor": "admissible",
+      "prereqs": [
+        "dec-bayes",
+        "co-convex-sets-functions"
+      ],
+      "blurb": "Rules for which no other rule is better. For finitely many states they are all Bayes rules.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "dec-minimax",
+      "title": "Minimax rules",
+      "anchor": "minimax",
+      "prereqs": [
+        "dec-bayes",
+        "gt-minimax"
+      ],
+      "blurb": "Rules with the smallest risk in the worst state. A Bayes rule with constant risk is one of them.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "dec-stein",
+      "title": "Stein’s paradox",
+      "anchor": "stein",
+      "prereqs": [
+        "dec-admissible",
+        "lm-shrinkage"
+      ],
+      "blurb": "For normal data in dimension $3$ or more, one gets a smaller risk if one pulls the estimate to a fixed point.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "dec-tests",
+      "title": "Tests as decisions",
+      "anchor": "tests",
+      "prereqs": [
+        "dec-bayes",
+        "ms-hypothesis-testing"
+      ],
+      "blurb": "The best tests between two states compare the likelihood ratio with a bound that comes from prior and costs.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "dec-symmetry",
+      "title": "Equivariant rules",
+      "anchor": "symmetry",
+      "prereqs": [
+        "dec-minimax",
+        "ha-amenable"
+      ],
+      "blurb": "Rules that respect the symmetry of a problem. Often there is a best one, and for amenable groups it is minimax.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "dec-sequential",
+      "title": "Sequential tests",
+      "anchor": "sequential",
+      "prereqs": [
+        "dec-tests",
+        "sp-optional-stopping",
+        "it-kl-divergence"
+      ],
+      "blurb": "Look at the data as they come and stop when they are clear. The sequential probability ratio test needs the fewest observations on average.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "dec-many",
+      "title": "Minimax rates",
+      "anchor": "many",
+      "prereqs": [
+        "dec-minimax",
+        "dec-stein"
+      ],
+      "blurb": "How fast the best worst-case risk goes to $0$ for functions and sparse vectors, and the news of 2026.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}

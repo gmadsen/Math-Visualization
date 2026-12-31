@@ -124,7 +124,7 @@ export function readoutTeX(mode, s) {
   }
   if (mode === 'form') { const q = tits(s.m, s.x, s.y); return `$d=(${s.x},${s.y})$: group $${s.x ** 2 + s.y ** 2}$, representations $${s.m * s.x * s.y}$, so $q(d)=${q}$.`; }
   if (mode === 'knit') { const T = translate(s.M); return `$M=${bar(s.M)}$, $N=${bar(s.N)}$, ${T ? `$\\tau M=${bar(T)}$` : '$M$ is projective'}. Dimensions: $\\operatorname{Hom}(M,N)=${hom(s.M, s.N)}$, $\\operatorname{Hom}(N,M)=${hom(s.N, s.M)}$, $\\operatorname{Ext}^1(M,N)=${ext(s.M, s.N)}$.`; }
-  const L = directions(s), slope = ([x, y]) => (Math.abs(x) < 1e-9 ? '\\infty' : num(y / x));
+  const L = directions(s), slope = (/** @type {V} */ [x, y]) => (Math.abs(x) < 1e-9 ? '\\infty' : num(y / x));
   return `Slopes after the map: $${L.map(slope).join(',\\ ')}$. Cross-ratio: $${num(crossRatio(L), 1)}$.`;
 }
 
@@ -259,7 +259,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
   }
   const out = fig.finish(), size = measure ?? ((/** @type {string} */ t, /** @type {number} */ p) => /** @type {[number, number]} */ ([Math.ceil(t.length * p * 0.62), Math.ceil(p * 1.35)]));
   for (const { id, text, color, z, up = 0 } of names) {
-    const [cx, y] = px(0, z), cy = y - up, [a, b] = size(text, 14), label = { id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b } }, old = out.labels.findIndex((l) => l.id === id);
+    const [cx, y] = px(0, z), cy = y - up, [a, b] = size(text, 14), label = { id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b }, ok: true }, old = out.labels.findIndex((l) => l.id === id);
     if (old < 0) out.labels.push(label); else out.labels[old] = label;
   }
   if (mode !== 'form') for (const c of out.charts) { c.spines = []; c.ticks = []; c.tickLabels = []; } // pictures, not plots: no axes

@@ -5,40 +5,61 @@
       "title": "Universal approximation",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The universal approximation theorem for one-hidden-layer networks $f(x)=\\sum_i c_i\\,\\sigma(w_i\\cdot x+b_i)$ is fundamentally a statement about:",
-          "choices": [
-            "the depth of the network",
-            "the width (number of hidden units) of the network",
-            "the smoothness of the activation $\\sigma$",
-            "the dimension $n$ of the input"
-          ],
-          "answer": 1,
-          "explain": "Cybenko/Hornik show a single hidden layer already gives density in $C(K)$; the resource that must grow to reach accuracy $\\varepsilon$ is the number of units $m$ — the width. Depth is not required (and the theorem says nothing about it)."
+          "type": "numeric",
+          "q": "A broken line on $[0,1]$ has $7$ corners inside the interval. How many units are enough for a network with one layer?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "One unit for the slope of the first piece, and one for each corner."
         },
         {
           "type": "mcq",
-          "q": "For the finite sums $\\sum_i c_i\\,\\sigma(w_i\\cdot x+b_i)$ to be dense in $C(K)$, the activation $\\sigma$ must be:",
+          "q": "What does the theorem about approximation promise?",
           "choices": [
-            "bounded and monotone",
-            "continuous and non-polynomial",
-            "infinitely differentiable",
-            "a sigmoid specifically"
+            "The number of units does not depend on $\\varepsilon$.",
+            "Gradient descent finds such a network.",
+            "For each $\\varepsilon$ there is some network that is close enough.",
+            "Each network with many units is close to the function."
           ],
-          "answer": 1,
-          "explain": "Leshno et al. (1993) gave the sharp condition: a continuous $\\sigma$ yields a universal approximator iff it is not a polynomial. A polynomial activation only ever produces polynomials of bounded degree — a finite-dimensional space that cannot be dense in $C(K)$."
+          "answer": 2,
+          "explain": "It only says that such a network exists. How large it is and how to find it are other questions."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements about the universal approximation theorem are correct?",
+          "type": "numeric",
+          "q": "Let $f(x)=2\\sigma(x)-3\\sigma(x-1)$ with $\\sigma(t)=\\max(0,t)$. What is $f(3)$?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "$2\\cdot3-3\\cdot2=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the slope of $f(x)=\\sigma(x)+4\\sigma(x-1)-7\\sigma(x-2)$ for $x\\gt2$?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "All three units are on, so the slopes add up: $1+4-7=-2$.",
+          "hint": "Which units are on there?"
+        },
+        {
+          "type": "mcq",
+          "q": "Somebody uses $\\sigma(t)=t^2$ in place of the ReLU function. Which functions of one variable can a network with one layer then represent?",
           "choices": [
-            "It guarantees that a suitable network exists for any target accuracy $\\varepsilon$",
-            "It bounds how many units are needed (polynomially in $1/\\varepsilon$)",
-            "It guarantees gradient descent will find the approximating weights",
-            "It is an existence (density) result, not a constructive or trainability result"
+            "Only polynomials of degree at most two",
+            "All polynomials",
+            "All continuous functions, but only approximately",
+            "Only squares"
           ],
-          "answer": [0, 3],
-          "explain": "The theorem is purely existential: an approximant exists for every $\\varepsilon$, but the width needed can be exponential in $1/\\varepsilon$ for hard targets, and the theorem says nothing about whether optimization can find the weights — those are the separate optimization and generalization questions."
+          "answer": 0,
+          "explain": "Each unit gives $(wx+b)^2$, and a sum of such terms with a constant has degree at most two. More units do not help.",
+          "hint": "Multiply out $(wx+b)^2$."
+        },
+        {
+          "type": "numeric",
+          "q": "We replace $g(x)=x^2$ on $[0,1]$ by a broken line with $n$ equal pieces and the corners on the curve. The largest distance is $\\frac1{4n^2}$. What is the smallest $n$ for which it is at most $0.0001$?",
+          "answer": 50,
+          "tol": 0.000001,
+          "explain": "$4n^2\\ge10000$, so $n\\ge50$.",
+          "hint": "Solve $\\frac1{4n^2}\\le10^{-4}$."
         }
       ]
     },
@@ -46,35 +67,61 @@
       "title": "Depth & expressivity",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the largest number of regions into which four lines can cut the plane?",
+          "answer": 11,
+          "tol": 0.000001,
+          "explain": "$1+4+\\frac{4\\cdot3}2=11$."
+        },
+        {
           "type": "mcq",
-          "q": "A feedforward network with ReLU activations computes a function that is:",
+          "q": "A unit is off in a region. We change its weights a little, so that it stays off there. What happens to the output in this region?",
           "choices": [
-            "smooth (infinitely differentiable) everywhere",
-            "continuous and piecewise-linear",
-            "always convex",
-            "a polynomial of degree equal to the depth"
+            "It changes its sign.",
+            "It changes a little.",
+            "It becomes zero.",
+            "Nothing"
           ],
-          "answer": 1,
-          "explain": "Each ReLU is piecewise-linear, and sums and compositions of piecewise-linear maps are piecewise-linear. So the whole network is continuous and piecewise-linear, partitioning the input into linear regions on each of which it is affine."
+          "answer": 3,
+          "explain": "The unit gives $0$ before and after. Training with an example from this region does not change this unit either."
         },
         {
           "type": "numeric",
-          "q": "The tent map $T$ has one peak; its $L$-fold composition $T^{\\circ L}$ has $2^L$ linear regions, built from $L$ layers of $2$ units each. With depth $L=6$, how many linear regions does the network produce?",
+          "q": "How many straight pieces does the graph of $T^6$ have on $[0,1]$, where $T$ is one fold?",
           "answer": 64,
-          "tol": 0,
-          "explain": "$2^L = 2^6 = 64$ linear regions from only $2L=12$ ReLU units — exponential in depth, linear in width. A shallow network would need $\\Omega(2^6)$ units to match it."
+          "tol": 0.000001,
+          "explain": "Each fold doubles the number: $2^6=64$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The function $T^5$ is built with $5$ layers of $2$ units. How many units does a network with a single layer need at least for the same function?",
+          "answer": 32,
+          "tol": 0.000001,
+          "explain": "It needs $2^5=32$ units, instead of $10$.",
+          "hint": "Count the corners, and think of the slope of the first piece."
         },
         {
           "type": "mcq",
-          "q": "Depth separation (Telgarsky) says that some functions a deep ReLU net represents with $O(L)$ units require a shallow net to have:",
+          "q": "Three units give $2^3=8$ patterns of “on” and “off”, but only $7$ regions in the plane. Why?",
           "choices": [
-            "$O(L)$ units as well",
-            "$O(L^2)$ units",
-            "exponentially many, $2^{\\Omega(L)}$, units",
-            "no shallow net can ever represent them"
+            "Three lines do not meet in enough points, so one pattern never occurs.",
+            "One unit is always on.",
+            "Two patterns always belong to the same region.",
+            "The outer region does not count."
           ],
-          "answer": 2,
-          "explain": "The sawtooth with $2^L$ oscillations is computed by $O(L)$ units when depth is allowed, but any constant-depth network needs $2^{\\Omega(L)}$ units to approximate it. Shallow nets can represent it — just at exponential width cost."
+          "answer": 0,
+          "explain": "The third line crosses at most three of the four regions of the first two lines. In space, three planes give all $8$ patterns.",
+          "hint": "Into how many parts is the third line cut?"
+        },
+        {
+          "type": "numeric",
+          "q": "At how many places in $[0,1]$ does $T^4$ have the value $0$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "There are $16$ pieces between $0$ and $1$. The value $0$ is taken at each second one of the $17$ ends: $0,\\frac18,\\frac28,\\dots,1$.",
+          "hint": "Draw the graph with two or three folds first."
         }
       ]
     },
@@ -83,39 +130,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The neural tangent kernel is defined as:",
+          "q": "In what is the tangent model linear?",
           "choices": [
-            "$\\Theta(x,x') = f(x;\\theta_0)\\,f(x';\\theta_0)$",
-            "$\\Theta(x,x') = \\langle\\nabla_\\theta f(x;\\theta_0),\\,\\nabla_\\theta f(x';\\theta_0)\\rangle$",
-            "$\\Theta(x,x') = \\langle x, x'\\rangle$",
-            "$\\Theta(x,x') = \\exp(-\\|x-x'\\|^2)$"
+            "In the input $x$",
+            "In the weights",
+            "In the number of units",
+            "In the number of steps"
           ],
           "answer": 1,
-          "explain": "The NTK is the inner product of the parameter-gradients of the network output at initialization: $\\Theta(x,x')=\\langle\\nabla_\\theta f(x;\\theta_0),\\nabla_\\theta f(x';\\theta_0)\\rangle$. It is the kernel governing how the linearized network evolves under gradient descent."
+          "explain": "As a function of $x$ it is as bent as the network. The weights appear only linearly."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f(x)=a\\,w\\,x$ with the two weights $a,w$ and the start $a=1$, $w=2$. What is $\\Theta(1,1)$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The derivatives are $wx=2$ and $ax=1$. So $\\Theta(1,1)=2^2+1^2=5$."
         },
         {
           "type": "mcq",
-          "q": "In the infinite-width limit, training a network by gradient descent on the squared loss is equivalent to:",
+          "q": "What happens to the single weights during the training if the network is very wide?",
           "choices": [
-            "minimizing a non-convex loss with no closed form",
-            "kernel regression with the fixed kernel $\\Theta_\\infty$",
-            "principal component analysis of the data",
-            "a random forest"
+            "They all go to zero.",
+            "Each one moves only a little.",
+            "Most of them become very large.",
+            "They all become equal."
           ],
           "answer": 1,
-          "explain": "As width $\\to\\infty$, $\\Theta$ becomes deterministic and stays constant during training, so the net stays equal to its linearization and gradient descent drives it to the kernel-regression solution $f_\\infty(x)=\\Theta_\\infty(x,X)\\,\\Theta_\\infty(X,X)^{-1}y$."
+          "explain": "Many units share the work. The movement of a single weight is about $\\frac1{\\sqrt m}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $f(x)=a\\,w\\,x$ with the start $a=1$, $w=2$. What is $\\Theta(1,3)$?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "The derivatives at $x=1$ are $(2,1)$, and at $x=3$ they are $(6,3)$. The inner product is $12+3=15$.",
+          "hint": "Compute the two derivatives at $x=1$ and at $x=3$."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements describe the 'lazy training' / NTK regime of an infinitely wide network?",
+          "type": "numeric",
+          "q": "With the tangent model and one example, the kernel value is $\\Theta(x_1,x_1)=5$. By which factor does one step with $\\eta=0.1$ multiply the error?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The factor is $1-\\eta\\,\\Theta(x_1,x_1)=1-0.5$.",
+          "hint": "The errors become $(I-\\eta\\,\\Theta(X,X))\\,r$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which property of real networks does the limit of infinite width not show?",
           "choices": [
-            "Individual weights move by only $O(1/\\sqrt{\\text{width}})$ during training",
-            "The tangent kernel $\\Theta$ changes substantially as training proceeds",
-            "The network stays approximately equal to its linearization around $\\theta_0$",
-            "Feature learning (the kernel adapting to data) is captured by this regime"
+            "Their output depends on all weights.",
+            "They can fit all examples.",
+            "They start with random weights.",
+            "They learn new features, so that the kernel changes."
           ],
-          "answer": [0, 2],
-          "explain": "In the lazy regime the weights barely move and the net behaves like its linearization with a fixed kernel. Precisely what the linearization throws away is feature learning — the kernel changing during training — which is believed to be where finite-width nets beat fixed kernels."
+          "answer": 3,
+          "explain": "In the limit the kernel stays fixed. So the network can only use the features that it had at the start.",
+          "hint": "What stays constant in the limit?"
         }
       ]
     },
@@ -124,39 +197,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Polyak–Łojasiewicz (PL) inequality $\\tfrac12\\|\\nabla L(\\theta)\\|^2 \\ge \\mu\\,(L(\\theta)-L^\\star)$ guarantees that gradient descent:",
+          "q": "Which places of rest does the loss $(uv-1)^2$ have?",
           "choices": [
-            "converges only if $L$ is convex",
-            "converges linearly to the global minimum value even when $L$ is non-convex",
-            "may converge to a bad local minimum",
-            "diverges unless the step size is tiny"
+            "All points with $uv=1$, and the origin",
+            "Only $(1,1)$ and $(-1,-1)$",
+            "Only the origin",
+            "All points with $u=v$"
           ],
-          "answer": 1,
-          "explain": "PL does not require convexity — it only demands that the gradient is large whenever the loss is far from optimal. Under PL with smoothness, GD contracts the suboptimality by a factor $(1-\\mu/\\ell)$ each step, i.e. linear convergence to the global minimum value."
+          "answer": 0,
+          "explain": "$(uv-1)v=0$ and $(uv-1)u=0$ mean that $uv=1$, or that $u$ and $v$ are both $0$."
+        },
+        {
+          "type": "numeric",
+          "q": "A loss satisfies the condition of Polyak and Łojasiewicz with $\\mu=1$, and $\\ell=4$. By which factor is the distance to the smallest loss multiplied in each step, at most?",
+          "answer": 0.75,
+          "tol": 0.000001,
+          "explain": "$1-\\frac14$."
         },
         {
           "type": "mcq",
-          "q": "Why does overparameterization help optimization of a non-convex training loss?",
+          "q": "What does this condition say in words?",
           "choices": [
-            "It makes the loss exactly convex",
-            "It removes all critical points",
-            "It makes the global-minimizer set a high-dimensional manifold and the landscape PL-like near init, so descent directions always exist until the loss is zero",
-            "It shrinks the number of parameters to optimize"
+            "There is only one best point.",
+            "The loss is convex.",
+            "Where the loss is large, the slope is large.",
+            "The loss has no saddles, but it can have bad valleys."
           ],
           "answer": 2,
-          "explain": "With far more parameters than data, the zero-loss set is a high-dimensional connected manifold, bad isolated minima essentially vanish, and a PL-type condition (driven by the positive-definite tangent kernel near init) holds — so the gradient cannot vanish until the loss does."
+          "explain": "At a place of rest the slope is $0$, so the loss there must be the smallest one. There can be many best points, and the loss need not be convex."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "For the loss $(uv-1)^2$ the walk can come to rest near a point with $uv=1$ only if $\\eta\\,(u^2+v^2)\\le1$. We use $\\eta=0.2$. What is the largest possible value of $u^2+v^2$ there?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$u^2+v^2\\le\\frac1{0.2}=5$.",
+          "hint": "Solve the condition for the sum of the squares."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements about training deep nets with SGD are correct?",
+          "type": "mcq",
+          "q": "We start the loss $(uv-1)^2$ at $u=1$, $v=-1$ with small steps. Where does the walk end?",
           "choices": [
-            "The training loss as a function of the weights is non-convex",
-            "SGD's gradient noise biases iterates toward flat minima",
-            "Convexity is necessary for gradient descent to reach a global minimum",
-            "A PL condition can replace convexity to guarantee global convergence"
+            "At $(-1,-1)$, with the loss $0$",
+            "At $(1,1)$, with the loss $0$",
+            "At $(0,0)$, with the loss $1$",
+            "It runs away."
           ],
-          "answer": [0, 1, 3],
-          "explain": "The loss is non-convex, yet a PL condition (not convexity) suffices for global linear convergence, and SGD's anisotropic noise biases the iterate toward flat minima that tend to generalize. Convexity is sufficient but not necessary."
+          "answer": 2,
+          "explain": "If $v=-u$, both weights change by the same factor with the same symmetry. So the walk stays on this line and ends at its best point, the saddle.",
+          "hint": "Show that $v=-u$ stays true after a step."
+        },
+        {
+          "type": "numeric",
+          "q": "We minimize $L(\\theta)=2\\theta^2$ with the step size $\\eta=0.4$. By which number is $\\theta$ multiplied in each step?",
+          "answer": -0.6,
+          "tol": 0.000001,
+          "explain": "The slope is $4\\theta$, so $\\theta$ becomes $(1-1.6)\\,\\theta$. The walk jumps from side to side, but it comes to rest.",
+          "hint": "Compute $\\theta-\\eta\\,L'(\\theta)$."
         }
       ]
     },
@@ -165,39 +264,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Deep nets can fit a training set of completely random labels to zero error. The consequence for classical uniform-convergence bounds $R\\le\\widehat R + O(\\sqrt{d/n})$ is that they are:",
+          "q": "What did the experiment with random labels show?",
           "choices": [
-            "tight and informative",
-            "vacuous — the bound exceeds 1 because the effective capacity $d$ is enormous",
-            "exactly zero",
-            "negative"
+            "Networks can learn a list of examples completely by heart.",
+            "Networks fail if the labels are random.",
+            "Random labels make networks better on new data.",
+            "Networks always find the true rule."
           ],
-          "answer": 1,
-          "explain": "Fitting random labels means the effective capacity (VC dimension) is astronomically larger than the sample size $n$, so $\\sqrt{d/n}\\gg1$ and the bound on the $[0,1]$-valued risk exceeds 1 — true but useless. Capacity-counting is the wrong lens for interpolating nets."
+          "answer": 0,
+          "explain": "So a small error on the examples does not prove that something was understood. And it is not the size of the network that explains its success with right labels."
         },
         {
           "type": "mcq",
-          "q": "In the double-descent curve of test error versus model size $p$, the error peaks at:",
+          "q": "There are $20$ examples. For which number $p$ of features is the least squares fit the wildest?",
           "choices": [
-            "$p=0$ (no parameters)",
-            "the interpolation threshold $p=n$, where the model just barely fits every training point",
-            "$p\\to\\infty$",
-            "$p = n/2$"
+            "$p=200$",
+            "$p=1$",
+            "$p=10$",
+            "$p=20$"
           ],
-          "answer": 1,
-          "explain": "At $p=n$ there is essentially one interpolant, determined by an ill-conditioned system, so tiny label noise is amplified and test error spikes. Below $p=n$ it is the classical U; above $p=n$ a second descent sets in."
+          "answer": 3,
+          "explain": "Then there is exactly one solution that hits all examples, and it must follow the noise."
         },
         {
-          "type": "mcq",
-          "q": "Why does test error often DESCEND again once the model is overparameterized ($p>n$)?",
-          "choices": [
-            "more parameters always memorize less",
-            "the variance term vanishes identically",
-            "many interpolants exist, and gradient descent's implicit bias selects a smooth, low-norm one",
-            "the training loss stops being zero"
-          ],
+          "type": "numeric",
+          "q": "Use the theorem with $n=21$ examples and $p=10$ features. By which factor is the noise $\\tau^2$ multiplied in the error on new data?",
           "answer": 2,
-          "explain": "Past the threshold the interpolation problem is underdetermined, so the learner can choose among many zero-loss solutions; GD's implicit bias toward the minimum-norm interpolant acts as a strong regularizer, and test error falls. Capacity and complexity decouple."
+          "tol": 0.000001,
+          "explain": "$1+\\frac{10}{21-10-1}=2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Use the theorem with $n=20$, $p=41$, $B=1$ and $\\tau^2=0$. What is the error on new data?",
+          "answer": 0.512,
+          "tol": 0.001,
+          "explain": "$1-\\frac{20}{41}\\approx0.512$. There is no noise, but $20$ examples cannot show all $41$ weights.",
+          "hint": "Only the first term remains for $p\\ge n+2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the influence of the noise become smaller if $p$ grows far beyond $n$?",
+          "choices": [
+            "The examples are no longer hit exactly.",
+            "It is spread over many weights, and each of them stays small.",
+            "The noise itself becomes smaller.",
+            "The additional features are not used."
+          ],
+          "answer": 1,
+          "explain": "The noise term is $\\tau^2\\frac n{p-n-1}$. The examples are still hit exactly, but by a short vector of weights.",
+          "hint": "Look at the noise term of the theorem."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $n=20$, $B=0$ and $\\tau^2=1$. For which $p\\ge22$ is the error on new data $1.5$?",
+          "answer": 61,
+          "tol": 0.000001,
+          "explain": "$\\frac{20}{p-21}=0.5$ gives $p=61$. With $22$ features the error is $21$.",
+          "hint": "Only the term with $\\tau^2$ remains."
         }
       ]
     },
@@ -205,35 +330,66 @@
       "title": "Implicit bias of gradient descent",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Gradient descent for $\\frac12(3u+4v-25)^2$ starts at $(0,0)$ with small steps. What is the length of the solution at which it ends?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "It ends at $(3,4)$, the point of the line that is nearest to the origin: $9+16=25$."
+        },
+        {
           "type": "mcq",
-          "q": "Gradient descent from $w_0=0$ on the squared loss of an underdetermined system $Xw=y$ ($p>n$) converges to:",
+          "q": "Why does gradient descent from $0$ end at the shortest solution?",
           "choices": [
-            "an arbitrary interpolant depending on the random seed",
-            "the minimum-$\\ell_2$-norm interpolant $w_\\star = X^\\top(XX^\\top)^{-1}y$",
-            "the all-zeros vector",
-            "the maximum-norm interpolant"
+            "The loss contains a penalty on the length.",
+            "Each step is a sum of rows of the matrix, and only the shortest solution lies in the space of the rows.",
+            "There is only one solution.",
+            "The step size becomes smaller and smaller."
           ],
           "answer": 1,
-          "explain": "Gradients of the squared loss lie in the row space of $X$, so iterates from $0$ never leave $\\mathrm{row}(X)$; the unique interpolant there is the minimum-$\\ell_2$-norm solution $X^\\top(XX^\\top)^{-1}y$. GD implicitly minimizes $\\|w\\|_2$ with no explicit penalty."
+          "explain": "The loss does not mention the length. The geometry of the steps decides."
+        },
+        {
+          "type": "mcq",
+          "q": "We start at $w_0\\ne0$. At which solution of $Xw=y$ does gradient descent with small steps end?",
+          "choices": [
+            "At the one with the largest distance from $w_0$",
+            "At the shortest one",
+            "At a random one",
+            "At the one nearest to $w_0$"
+          ],
+          "answer": 3,
+          "explain": "The way is orthogonal to the set of solutions. For $w_0=0$ the nearest one is the shortest one."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Gradient descent for $\\frac12(u+v-4)^2$ starts at $(3,-1)$ with small steps. What is $u$ at the end?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The walk has the direction $(1,1)$. At the start $u+v=2$, so both numbers must grow by $1$. It ends at $(4,0)$.",
+          "hint": "Both weights change by the same amount."
+        },
+        {
+          "type": "mcq",
+          "q": "Two classes can be separated by a line through $0$. The loss is $\\sum_ie^{-y_iw\\cdot x_i}$. What does gradient descent with small steps do in the long run?",
+          "choices": [
+            "$w$ grows without a bound, but its direction settles.",
+            "$w$ comes to rest at the best place.",
+            "$w$ goes to $0$.",
+            "The direction of $w$ turns forever."
+          ],
+          "answer": 0,
+          "explain": "The loss can always be made smaller by a longer $w$. The direction goes to the one that, among all that answer every example correctly, has the largest distance from its boundary to the nearest example.",
+          "hint": "What happens to the loss if one takes $2w$ in place of $w$, when all answers are right?"
         },
         {
           "type": "numeric",
-          "q": "For the single equation $w_1 + 2w_2 = 5$ in $\\mathbb{R}^2$, the minimum-$\\ell_2$-norm solution is $X^\\top(XX^\\top)^{-1}y$ with $X=[1\\ 2]$, $y=5$. What is $\\|w_\\star\\|^2$ (the squared norm of that solution)?",
-          "answer": 5,
-          "tol": 0.01,
-          "explain": "$XX^\\top=1^2+2^2=5$, so $w_\\star=[1,2]^\\top\\cdot(5/5)=(1,2)$ and $\\|w_\\star\\|^2=1+4=5$. Any other interpolant, e.g. $(5,0)$ with norm$^2=25$, is larger — GD from $0$ lands on $(1,2)$."
-        },
-        {
-          "type": "mcq",
-          "q": "On linearly separable data with the logistic (or exponential) loss, gradient descent has no finite minimizer, but the weight DIRECTION $w(t)/\\|w(t)\\|$ converges to:",
-          "choices": [
-            "a random direction",
-            "the $\\ell_2$ max-margin (hard-SVM) separator",
-            "the average of the data points",
-            "the first principal component"
-          ],
-          "answer": 1,
-          "explain": "Soudry et al. (2018): the loss pushes $\\|w\\|\\to\\infty$, but the normalized direction converges to the maximum-margin separator $\\arg\\min\\|w\\|$ s.t. $y_i(w\\cdot x_i)\\ge1$. GD implicitly maximizes the margin — implicit regularization for classification."
+          "q": "Two examples, $(1,0)$ and $(1,1)$, both have the label $1$. We look for the shortest $w$ with $w\\cdot x\\ge1$ for both. What is its second coordinate?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "The conditions are $w_1\\ge1$ and $w_1+w_2\\ge1$. The shortest vector is $(1,0)$. It satisfies both conditions exactly.",
+          "hint": "Draw the set of all allowed $w$, and look for the point nearest to the origin."
         }
       ]
     }

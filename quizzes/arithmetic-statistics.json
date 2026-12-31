@@ -223,7 +223,7 @@
             "Orthogonal $O^-$"
           ],
           "answer": 1,
-          "explain": "Quadratic Dirichlet $L$-functions form a symplectic family. Heuristic: $\\chi_d$ is real (self-dual), the functional equation pins zeros to be real on the critical line in pairs, and the family-averaged $1$-level density is $1+\\sin(2\\pi x)/(2\\pi x)-\\cos(2\\pi x)$, the symplectic eigenvalue density."
+          "explain": "Quadratic Dirichlet $L$-functions form a symplectic family. Heuristic: $\\chi_d$ is real (self-dual), so its zeros come in pairs $\\tfrac12\\pm i\\gamma$, its root number is always $+1$, and the predicted $1$-level density is $1-\\sin(2\\pi x)/(2\\pi x)$, the symplectic eigenvalue density."
         },
         {
           "type": "mcq",
@@ -239,12 +239,12 @@
         },
         {
           "type": "ordering",
-          "q": "Soundararajan and Conrey–Soundararajan proved that at least $87.5\\%$ of $L(\\tfrac12,\\chi_d)$ are non-vanishing. Order the steps of the moment-method argument.",
+          "q": "Soundararajan proved that $L(\\tfrac12,\\chi_{8d})\\ne 0$ for at least $87.5\\%$ of the odd squarefree $d$. Order the steps of the argument.",
           "items": [
-            "Compute the first moment $\\sum_d L(\\tfrac12,\\chi_d)$ by Selberg–Tate or the approximate functional equation",
-            "Compute the second moment $\\sum_d L(\\tfrac12,\\chi_d)^2$ — harder, requires shifted convolution sums",
-            "Apply Cauchy–Schwarz: $\\#\\{d:L(\\tfrac12,\\chi_d)\\ne 0\\}\\ge (\\sum L)^2 / \\sum L^2$",
-            "Conclude $\\ge 87.5\\%$ non-vanishing — the constant is the Katz–Sarnak symplectic ratio of moments"
+            "Choose a mollifier $M(d)$, a short sum that damps the large values of $L(\\tfrac12,\\chi_{8d})$",
+            "Compute the first and the second moment of $M(d)\\,L(\\tfrac12,\\chi_{8d})$ over $d$",
+            "Apply Cauchy–Schwarz: $\\#\\{d:L(\\tfrac12,\\chi_{8d})\\ne 0\\}\\ge (\\sum ML)^2 / \\sum (ML)^2$",
+            "With the best choice of the mollifier, read off the share $\\tfrac78$"
           ],
           "answer": [
             0,
@@ -252,7 +252,7 @@
             2,
             3
           ],
-          "explain": "The mollifier-style Cauchy–Schwarz lower bound is the standard approach: first and second moments give a non-vanishing density, with the precise constant $87.5\\%$ being the Katz–Sarnak symplectic ratio. Better bounds (97%) come from using ratios conjectures and longer mollifiers."
+          "explain": "Without a mollifier a few large values make the second moment too big, and Cauchy–Schwarz gives no positive share. With the best mollifier it gives $\\tfrac78$. The symplectic density suggests that the true share is $100\\%$."
         }
       ]
     }
