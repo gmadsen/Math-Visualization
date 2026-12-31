@@ -10,7 +10,7 @@
       "prereqs": [
         "limits-colimits"
       ],
-      "blurb": "An elementary topos is a finitely complete cartesian closed category with a subobject classifier $\\Omega$. The three pieces — limits, exponentials, $\\Omega$ — together let a category function as a universe of generalized sets in which set-theoretic constructions and intuitionist logic make sense.",
+      "blurb": "An elementary topos is a category with finite limits, exponentials $B^A$ and a subobject classifier $\\Omega$. We can work in it almost as with sets. Examples are sets, sets that change in time, directed graphs and sheaves.",
       "tags": [
         "foundation",
         "universal-property"
@@ -25,7 +25,7 @@
         "universal-properties",
         "sieves"
       ],
-      "blurb": "The subobject classifier $\\Omega$ is an object equipped with a map $\\mathrm{true}\\colon 1 \\to \\Omega$ such that every monomorphism $S \\hookrightarrow X$ is the pullback of $\\mathrm{true}$ along a unique characteristic map $\\chi_S\\colon X \\to \\Omega$. In $\\mathbf{Set}$, $\\Omega = \\{\\bot, \\top\\}$ and $\\chi_S$ is the indicator function.",
+      "blurb": "An object $\\Omega$ with a map $\\mathrm{true}\\colon1\\to\\Omega$ such that each monomorphism $S\\hookrightarrow X$ is the pullback of $\\mathrm{true}$ along exactly one map $\\chi\\colon X\\to\\Omega$. So $\\operatorname{Sub}(X)\\cong\\operatorname{Hom}(X,\\Omega)$.",
       "tags": [
         "universal-property",
         "classification"
@@ -38,7 +38,7 @@
       "prereqs": [
         "subobject-classifier"
       ],
-      "blurb": "Every subobject of $X$ is named by exactly one map $X \\to \\Omega$, so $\\Omega$ doubles as the object of \"truth values\" of the topos. Logical operations on subobjects (intersection, union, implication) become operations on $\\Omega$ that the topos sees natively.",
+      "blurb": "The characteristic map $\\chi\\colon X\\to\\Omega$ gives each point its truth value. The operations and, or, implies and not are maps between powers of $\\Omega$. They follow the rules of logic without “$p$ or not $p$”.",
       "tags": [
         "universal-property",
         "classification"
@@ -51,7 +51,7 @@
       "prereqs": [
         "subobject-classifier"
       ],
-      "blurb": "The power object $P(A) = \\Omega^A$ represents subobjects of $A$ in the same sense $\\mathcal{P}(A)$ does in $\\mathbf{Set}$: maps $X \\to P(A)$ correspond to subobjects of $X \\times A$. Power objects make every topos a model of the basic comprehension principle.",
+      "blurb": "The power object $P(A)=\\Omega^A$ satisfies $\\operatorname{Sub}(X\\times A)\\cong\\operatorname{Hom}(X,P(A))$. Finite limits and power objects alone already define a topos.",
       "tags": [
         "universal-property"
       ]
@@ -65,7 +65,7 @@
         "functors-natural-transformations",
         "sieves"
       ],
-      "blurb": "For any small category $C$, the functor category $\\hat{C}$ is a topos. Limits and exponentials are computed pointwise; $\\Omega(c)$ classifies sieves on $c$. Presheaf toposes are the source of most topos-theoretic intuition outside $\\mathbf{Set}$.",
+      "blurb": "The functors $C^{\\mathrm{op}}\\to\\mathbf{Set}$ on a small category $C$ form a topos. Its truth values at $c$ are the sieves on $c$. For directed graphs an edge has five truth values.",
       "tags": [
         "functoriality"
       ]
@@ -78,7 +78,7 @@
         "presheaf-topos",
         "cayley-tables"
       ],
-      "blurb": "For a group $G$, the category of left $G$-sets is a topos: it's the presheaf topos on $\\mathbf{B}G$ (the one-object groupoid). Because $\\mathbf{B}G$ is a groupoid, the topos is Boolean and $\\Omega = \\{\\bot,\\top\\}$ with trivial $G$-action — subobjects are $G$-stable subsets (unions of orbits), classified by their indicator function.",
+      "blurb": "The sets with an action of a group $G$ form a topos. Subobjects are unions of orbits, $\\Omega$ has two elements, and each subobject has a complement. The axiom of choice fails for $G\\ne\\{1\\}$.",
       "tags": [
         "group-action"
       ]
@@ -92,7 +92,7 @@
         "presheaf-topos",
         "adjunctions"
       ],
-      "blurb": "A geometric morphism $f\\colon \\mathcal{F} \\to \\mathcal{E}$ is an adjoint pair $f^* \\dashv f_*$ with $f^*$ left exact. They are the natural notion of \"map between toposes,\" generalizing continuous maps between spaces and ring homomorphisms in the algebraic-geometric direction.",
+      "blurb": "A geometric morphism $f\\colon\\mathcal F\\to\\mathcal E$ is a pair of functors $f^*\\dashv f_*$ such that $f^*$ preserves finite limits. A continuous map gives such a pair for sheaves, and a point of a topos is a geometric morphism from $\\mathbf{Set}$.",
       "tags": [
         "functoriality",
         "universal-property"
