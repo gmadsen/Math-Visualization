@@ -149,6 +149,20 @@ const PAGES = [
     ],
   },
   {
+    // Lie groups. Plane figures of js/figures/lie-planes.mjs: points to drag, tapped entries, buttons, sliders.
+    page: 'lie-groups.html',
+    interact: [
+      { widget: 'w-affine', drag: '#w-affine-board [data-key="h"]', by: [20, 0] },
+      { widget: 'w-lie-tangent', click: '#w-lie-tangent-board [data-key="m0"]' },
+      { widget: 'w-expso3', range: '#ba-t' },
+      { widget: 'w-flows', range: '#fl-b' },
+      { widget: 'w-comm', range: '#pa-t' },
+      { widget: 'w-cover', range: '#li-t' },
+      { widget: 'w-lie-killing', range: '#cn-q' },
+      { widget: 'w-roots', click: '#ro-a [data-v="120"]', verify: goalState('open') },
+    ],
+  },
+  {
     // Galois theory. Plane figures of js/figures/galois-planes.mjs: tapped tiles, buttons, sliders.
     page: 'galois.html',
     interact: [

@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
 import { EQUATIONS, FIGURES as RINGS, NONZERO, PLANE_CURVES, above, away, bezout, colength, components, depth5, factors, fibreDim, minimal, primes as primeFactors, quotient, times, val } from '../js/figures/ring-planes-scene.mjs';
 import { FIGURES as SCHEMES, TILES, chainOf, cubic, fibre, meet, primesOf, valueAt } from '../js/figures/scheme-planes-scene.mjs';
 import { FIGURES as REPRESENTATIONS, INDUCED, TABLES, clebsch, dimension, fourier, inPower, inner, integrand, orbit as orbitOfColours, partsS3, smaller, spanOfLetters } from '../js/figures/representation-planes-scene.mjs';
@@ -24,7 +25,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -155,6 +156,22 @@ test('Galois theory: permutations, automorphisms, fixed fields, derived series, 
   for (const [name, sizes] of Object.entries(CLASSES)) { const G = GROUPS[name], seen = new Set(), out = []; for (const a of G) { if (seen.has(key(a))) continue; const c = new Set(G.map((g) => key(then(then(g, a), inverse(g))))); c.forEach((x) => seen.add(x)); out.push(c.size); } assert.deepEqual(out.sort((a, b) => a - b), sizes); }
   assert.deepEqual([0, 2, 4, 6, 8, 10].map((a) => realRoots(a).length), [1, 1, 3, 3, 3, 3]);
   assert.deepEqual(Array.from({ length: 58 }, (_, i) => i + 3).filter((n) => powerOfTwo(phi(n))), [3, 4, 5, 6, 8, 10, 12, 15, 16, 17, 20, 24, 30, 32, 34, 40, 48, 51, 60]); assert.equal(factored(60), '2^2 · 3 · 5');
+});
+
+test('Lie groups: products, rotations, exponentials, commutators, conjugation, reflections', () => {
+  const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), times = (a, b) => a.map((r) => b[0].map((_, j) => r.reduce((s, x, k) => s + x * b[k][j], 0))), same = (a, b, e = 1e-9) => a.forEach((r, i) => r.forEach((x, j) => near(x, b[i][j], e)));
+  const exp = (X) => { let S = X.map((r, i) => r.map((_, j) => +(i === j))), T = S; for (let k = 1; k < 60; k++) { T = times(T, X).map((r) => r.map((x) => x / k)); S = S.map((r, i) => r.map((x, j) => x + T[i][j])); } return S; };
+  assert.deepEqual(after([1, 2], [-0.5, 0.5]), [0, 1]); assert.deepEqual(after([1, 2], [1, 3]), [3, 6]);
+  for (const v of [[0, 0, 0], [1, 2, -0.5], [Math.PI, 0, 0], [0, -4, 1]]) { const [x, y, z] = v; same(rotation(v), exp([[0, -z, y], [z, 0, -x], [-y, x, 0]]), 1e-7); }
+  assert.ok(equal(rotation([Math.PI / 2, 0, 0]), rotation([-1.5 * Math.PI, 0, 0])) && !equal(rotation([1, 0, 0]), rotation([0, 1, 0])));
+  for (const [b, c] of [[2, 2], [-3, 3], [0, 4], [1, -4], [4, 4]]) { const E = exp([[0, b], [c, 0]]); near(E[0][0] + E[1][1], traceExp(b * c), 1e-7); assert.ok(traceExp(b * c) >= -2); }
+  // The four moves of the car, as matrices, and their leading term.
+  const go = (s) => [[1, 0, s], [0, 1, 0], [0, 0, 1]], turn = (t) => [[Math.cos(t), -Math.sin(t), 0], [Math.sin(t), Math.cos(t), 0], [0, 0, 1]];
+  for (const [s, t] of [[1, 0.5], [2, 1.5]]) { const M = [go(s), turn(t), go(-s), turn(-t)].reduce(times), p = parked(s, t); same(M, [[1, 0, p[0]], [0, 1, p[1]], [0, 0, 1]]); near(Math.hypot(...p), 2 * s * Math.sin(t / 2)); }
+  for (const q of [0.5, 2]) { const [u, v] = [1.5, 0.5], [a, b] = conjugated([u, v], q), r = Math.sqrt(q); same(times(times([[r, 0], [0, 1 / r]], [[0, u + v], [u - v, 0]]), [[1 / r, 0], [0, r]]), [[0, a + b], [a - b, 0]]); near(a * a - b * b, u * u - v * v); }
+  assert.deepEqual(kinds([0, -1, 1, 0]), { skew: true, traceless: true }); assert.deepEqual(kinds([1, 0, 0, -1]), { skew: false, traceless: true });
+  const count = (d, r) => closure([1, 0], [Math.sqrt(r) * Math.cos((d * Math.PI) / 180), Math.sqrt(r) * Math.sin((d * Math.PI) / 180)]).length;
+  assert.deepEqual([[90, 1], [120, 1], [135, 2], [150, 3], [144, 1], [120, 2], [144, 2]].map(([d, r]) => count(d, r)), [4, 6, 8, 12, 10, 12, 20]);
 });
 
 test('commutative algebra: quotients, fractions, monomial ideals, digits, curves, components, valuations', () => {
