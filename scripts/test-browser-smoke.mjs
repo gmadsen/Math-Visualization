@@ -1566,6 +1566,25 @@ const PAGES = [
     quiz: 'power-series-radius-analytic',
   },
   {
+    // Advanced complex analysis, on the teaching patterns.
+    page: 'advanced-complex-analysis.html',
+    interact: [
+      { widget: 'w-cx-growth', range: '#cx-r' },
+      { widget: 'w-cx-near', range: '#cx-e' },
+      { widget: 'w-cx-bloch', range: '#cx-n' },
+      { widget: 'w-cx-zeros', range: '#cx-k' },
+      { widget: 'w-cx-poles', range: '#cx-p' },
+      { widget: 'w-cx-sector', range: '#cx-a' },
+      { widget: 'w-cx-circles', range: '#cx-s' },
+      { widget: 'w-cx-count', range: '#cx-c' },
+      { widget: 'w-cx-edge', range: '#cx-t' },
+      { widget: 'w-cx-kernel', range: '#cx-u' },
+      { widget: 'w-cx-ellipse', range: '#cx-m' },
+      { widget: 'w-cx-shell', range: '#cx-j' },
+    ],
+    quiz: 'aca-overview',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
