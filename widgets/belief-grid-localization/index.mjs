@@ -131,7 +131,7 @@ export function renderScript(params) {
     // readout
     var obsTxt = lastObs ? SNAME.filter(function(_,i){return lastObs[i]===1;}).join(' ')||'(open on all sides)' : '—';
     var head='move noise <b>'+(moveNoise*100).toFixed(0)+'%</b> &nbsp;\\u00b7&nbsp; sensor noise <b>'+(sensorNoise*100).toFixed(0)+'%</b> &nbsp;\\u00b7&nbsp; ';
-    if(lastObs==null){ out.innerHTML=head+'<span style=\\"color:var(--mute)\\">belief uniform over free cells. Press a direction to <b>move &amp; sense</b> (predict then Bayes-correct), or <b>sense only</b>. <span style=\\"color:var(--pink)\\">●</span> = hidden true cell, <span style=\\"color:var(--yellow)\\">▢</span> = most-likely cell. Click a cell to toggle a wall.</span>'; }
+    if(lastObs==null){ out.innerHTML=head+'<span style=\\"color:var(--mute)\\">belief uniform over free cells. Press a direction to <b>move &amp; sense</b> (first the belief spreads, then it is corrected by what is felt), or <b>sense only</b>. <span style=\\"color:var(--pink)\\">●</span> = hidden true cell, <span style=\\"color:var(--yellow)\\">▢</span> = most-likely cell. Click a cell to toggle a wall.</span>'; }
     else { var amOK = amk && truePos && amk===key(truePos[0],truePos[1]);
       out.innerHTML=head+'sensed walls <b>'+obsTxt+'</b> &nbsp;\\u00b7&nbsp; belief peak <b>'+(mx).toFixed(2)+'</b>, entropy <b>'+entropy().toFixed(2)+'</b> bits &nbsp;\\u00b7&nbsp; <span style=\\"color:'+(amOK?'var(--green)':'var(--mute)')+'\\">argmax '+(amOK?'= true cell ✓':'≠ true cell')+'</span>'; }
   }
