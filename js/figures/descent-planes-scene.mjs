@@ -91,7 +91,7 @@ export const FIGURES = {
         state: () => [a(), b()],
         targets: [
           { goal: 'Reach the point $-1$.', setup: start, check: () => (zero() ? 'take $w\\ne0$.' : is([-1, 0, 1]) || 'the quotient is another point.'), why: 'For example $w=i$. Here $\\frac{i}{-i}=-1$.' },
-          { goal: 'Reach the point $\\frac{3+4i}5$.', setup: start, check: () => (zero() ? 'take $w\\ne0$.' : is([3, 4, 5]) || 'the quotient is another point.'), why: '$w=2+i$. The equation $3^2+4^2=5^2$ comes from $w^2=3+4i$. All equations of this kind arise in this way.' },
+          { goal: 'Reach the point $\\frac{3+4i}5$.', setup: start, check: () => (zero() ? 'take $w\\ne0$.' : is([3, 4, 5]) || 'the quotient is another point.'), why: '$w=2+i$. The equation $3^2+4^2=5^2$ comes from $w^2=3+4i$. Up to a common factor and the order of the two squares, all equations of this kind arise in this way.' },
           { goal: 'Reach the point of the circle at the angle $45^\\circ$.', setup: start, impossible: true, check: () => (zero() ? 'take $w\\ne0$.' : `the angle is $${neg(+deg(Q()[0], Q()[1]).toFixed(1))}^\\circ$.`), why: 'This point is $\\frac{1+i}{\\sqrt2}$. Its parts are not rational numbers, but the parts of a quotient are always rational.' },
         ],
         onSelect: () => draw(),
