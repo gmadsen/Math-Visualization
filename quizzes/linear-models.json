@@ -1,0 +1,326 @@
+{
+  "topic": "linear-models",
+  "quizzes": {
+    "lm-model": {
+      "title": "The linear model y = Xβ + ε",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which of these is not a linear model?",
+          "choices": [
+            "$y=\\beta_0+\\beta_1x+\\beta_2x^2+\\varepsilon$",
+            "$y=\\beta_0+e^{\\beta_1x}+\\varepsilon$",
+            "$y=\\beta_0+\\beta_1\\sin x+\\varepsilon$"
+          ],
+          "answer": 1,
+          "explain": "There $\\beta_1$ stands inside a function. In the others $\\beta$ enters linearly, and $x^2$ or $\\sin x$ is just a column of $X$.",
+          "hint": "Linear in what?"
+        },
+        {
+          "type": "numeric",
+          "q": "We fit a parabola $\\beta_0+\\beta_1x+\\beta_2x^2$ to $20$ points. How many columns does $X$ have?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "One column for each unknown number: $1$, $x$ and $x^2$.",
+          "hint": "Count the unknown numbers."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of the parts of $y=X\\beta+\\varepsilon$ can we see?",
+          "choices": [
+            "$y$ and $X$",
+            "$y$ and $\\varepsilon$",
+            "all of them"
+          ],
+          "answer": 0,
+          "explain": "$\\beta$ and $\\varepsilon$ stay hidden. We can only estimate them.",
+          "hint": "Do we ever know the exact error?"
+        }
+      ]
+    },
+    "lm-projection": {
+      "title": "Least squares and the normal equations",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The points are $(0,0)$, $(1,1)$ and $(2,5)$. What is the slope of the best line?",
+          "answer": 2.5,
+          "tol": 1e-06,
+          "explain": "$\\bar x=1$, $\\bar y=2$. The sums are $(-1)(-2)+0+1\\cdot3=5$ and $2$.",
+          "hint": "Use the formula with $\\bar x$ and $\\bar y$."
+        },
+        {
+          "type": "mcq",
+          "q": "At the best fit the residual vector is",
+          "choices": [
+            "$0$",
+            "parallel to $y$",
+            "at a right angle to all columns of $X$"
+          ],
+          "answer": 2,
+          "explain": "This is what the normal equations say.",
+          "hint": "Think of the nearest point on a plane."
+        },
+        {
+          "type": "numeric",
+          "q": "A model with $4$ columns is fitted to $30$ points. What is the trace of $H$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "The trace of a projection is the dimension of the space onto which it projects.",
+          "hint": "$H$ is a projection."
+        }
+      ]
+    },
+    "lm-gauss-markov": {
+      "title": "The Gauss–Markov theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which assumption does the Gauss–Markov theorem <em>not</em> need?",
+          "choices": [
+            "The errors are normal.",
+            "The errors have the mean $0$.",
+            "The errors have equal variances."
+          ],
+          "answer": 0,
+          "explain": "The proof uses only means, variances and that the errors are uncorrelated.",
+          "hint": "Go through the steps of the proof."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\sigma^2=8$, and let the places of the measurements be $x=-1,0,0,1$. What is the variance of the estimated slope?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$\\sum(x_i-\\bar x)^2=2$, and $\\tfrac82=4$.",
+          "hint": "Divide $\\sigma^2$ by $\\sum(x_i-\\bar x)^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Can an estimate have a smaller mean squared error than least squares under the assumptions of the theorem?",
+          "choices": [
+            "No, never.",
+            "Yes, but only if it is unbiased and linear.",
+            "Yes, for example a biased one."
+          ],
+          "answer": 2,
+          "explain": "The theorem compares only unbiased estimates that are linear in $y$.",
+          "hint": "Read the theorem again: among which estimates?"
+        }
+      ]
+    },
+    "lm-noise": {
+      "title": "Error bars and Student’s t distribution",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A line is fitted to $12$ points, and the squares of the residuals add up to $5$. What is $s^2$?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "$n-p=12-2=10$.",
+          "hint": "A line has two unknown numbers."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does one divide by $n-p$ and not by $n$?",
+          "choices": [
+            "It makes the interval shorter.",
+            "The residuals live in a space with $n-p$ dimensions.",
+            "Some of the points are not used."
+          ],
+          "answer": 1,
+          "explain": "The fit has used up $p$ dimensions. So the residuals are on average smaller than the errors.",
+          "hint": "How large are the residuals if $n=p$?"
+        },
+        {
+          "type": "mcq",
+          "q": "We measure four times as often, at the same places $x$. What happens to the error bar of the slope, roughly?",
+          "choices": [
+            "It becomes half as long.",
+            "It becomes a quarter as long.",
+            "It stays the same."
+          ],
+          "answer": 0,
+          "explain": "$\\sum(x_i-\\bar x)^2$ becomes four times as large, and the standard error contains its square root.",
+          "hint": "Variance or standard error?"
+        }
+      ]
+    },
+    "lm-several": {
+      "title": "Regression with several predictors",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Two columns of $X$ are almost the same. What happens?",
+          "choices": [
+            "The fit of $y$ becomes bad.",
+            "Both coefficients become $0$.",
+            "The two single coefficients become very uncertain."
+          ],
+          "answer": 2,
+          "explain": "The data show what the two do together, but not which one does it.",
+          "hint": "What is left of one column when the other one has explained it?"
+        },
+        {
+          "type": "numeric",
+          "q": "The other columns explain $R_j^2=0.75$ of the variation of $x_j$. By which factor is the variance of $\\hat\\beta_j$ larger than with $R_j^2=0$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$\\tfrac1{1-0.75}=4$.",
+          "hint": "Use the factor $\\tfrac1{1-R_j^2}$."
+        },
+        {
+          "type": "mcq",
+          "q": "In a model with age and shoe size, the coefficient of the shoe size compares",
+          "choices": [
+            "children of the same age",
+            "children with different ages",
+            "all children with each other"
+          ],
+          "answer": 0,
+          "explain": "The other columns are held fixed.",
+          "hint": "What does “all else being equal” mean here?"
+        }
+      ]
+    },
+    "lm-leverage": {
+      "title": "Leverage and influential points",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A line is fitted to the places $x=0,0,0,4$. What is the leverage of the last point?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$\\bar x=1$, and $\\tfrac14+\\tfrac{9}{1+1+1+9}=1$. The line always goes through this point.",
+          "hint": "Use the formula with $n=4$ and $\\bar x=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "A point has a tiny residual. What can we conclude?",
+          "choices": [
+            "It fits to the others.",
+            "It has a small leverage.",
+            "Not much, if its leverage is large."
+          ],
+          "answer": 2,
+          "explain": "A point with a large leverage pulls the line toward itself.",
+          "hint": "Remember the second goal of the figure."
+        },
+        {
+          "type": "numeric",
+          "q": "A point has the residual $0.5$ and the leverage $0.9$. How far is it from the line fitted without it?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{0.5}{1-0.9}=5$.",
+          "hint": "Divide by $1-h_{ii}$."
+        }
+      ]
+    },
+    "lm-anova": {
+      "title": "Analysis of variance",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "There are $4$ groups with $6$ measurements each. The sum of squares is $30$ between and $40$ within the groups. What is $F$?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{30/3}{40/20}=\\tfrac{10}2$.",
+          "hint": "The dimensions are $k-1$ and $n-k$."
+        },
+        {
+          "type": "mcq",
+          "q": "If all true means are equal, which value does $F$ have on average, roughly?",
+          "choices": [
+            "near $0$",
+            "very large",
+            "near $1$"
+          ],
+          "answer": 2,
+          "explain": "Chance is spread evenly over all dimensions, so both parts per dimension are about $\\sigma^2$.",
+          "hint": "Compare the squares per dimension."
+        },
+        {
+          "type": "mcq",
+          "q": "$F$ is very large. What do we know?",
+          "choices": [
+            "Every mean differs from every other.",
+            "The means are probably not all equal.",
+            "The differences are important in practice."
+          ],
+          "answer": 1,
+          "explain": "The test does not say which mean is different. And with many exact measurements also a tiny difference gives a large $F$.",
+          "hint": "What is the opposite of “all equal”?"
+        }
+      ]
+    },
+    "lm-shrinkage": {
+      "title": "Ridge regression and shrinkage",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The columns of $X$ are orthonormal, and least squares gives the coefficient $6$. What does ridge regression with $\\lambda=2$ give?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$\\tfrac6{1+2}=2$.",
+          "hint": "Divide by $1+\\lambda$."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens to bias and variance when $\\lambda$ grows?",
+          "choices": [
+            "Both become smaller.",
+            "The bias becomes larger, the variance smaller.",
+            "The bias becomes smaller, the variance larger."
+          ],
+          "answer": 1,
+          "explain": "For $\\lambda\\to\\infty$ the estimate is $0$: no variance, but a bias as large as $\\beta$.",
+          "hint": "What is the estimate for a very large $\\lambda$?"
+        },
+        {
+          "type": "mcq",
+          "q": "For how many normal means does the James–Stein estimate beat the plain one for every $\\beta$?",
+          "choices": [
+            "for three or more",
+            "for any number",
+            "for exactly one"
+          ],
+          "answer": 0,
+          "explain": "For one or two means nothing beats the plain estimate for every $\\beta$.",
+          "hint": "Look at the factor $p-2$."
+        }
+      ]
+    },
+    "lm-design": {
+      "title": "Design of experiments",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why does one let chance decide who gets which treatment?",
+          "choices": [
+            "So that the groups are equally large.",
+            "So that no unknown property goes together with the treatment, except by chance.",
+            "So that the error becomes smaller."
+          ],
+          "answer": 1,
+          "explain": "This is what allows us to read a difference as an effect of the treatment.",
+          "hint": "What could go wrong if the doctor chooses?"
+        },
+        {
+          "type": "numeric",
+          "q": "Eight objects are weighed eight times, with a plan given by a Hadamard matrix, and $\\sigma^2=16$. What is the variance of each estimated weight?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$X^{\\mathsf T}X=8I$, so the variance is $\\tfrac{16}8$.",
+          "hint": "What is $(X^{\\mathsf T}X)^{-1}$?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many combinations does a full factorial experiment with $5$ factors at two values each have?",
+          "answer": 32,
+          "tol": 1e-06,
+          "explain": "$2^5=32$.",
+          "hint": "Each factor doubles the number."
+        }
+      ]
+    }
+  }
+}

@@ -6,75 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "$X$ is the affine line over $\\mathbb C$ without the point $0$. Which function on $X$ gives an étale map from $X$ to the affine line?",
+          "q": "Which of the following is **not** part of the definition of an étale morphism of schemes?",
           "choices": [
-            "$(x-1)^2$",
-            "The constant $1$",
-            "$x^3$",
-            "$x+\\frac1x$"
-          ],
-          "answer": 2,
-          "explain": "The derivative $3x^2$ is not $0$ on $X$. The derivatives of $(x-1)^2$ and of $x+\\frac1x$ are $0$ at $x=1$, and the derivative of a constant is $0$ everywhere."
-        },
-        {
-          "type": "mcq",
-          "q": "$K$ has characteristic $5$. For which $n$ is $x\\mapsto x^n$ on the line without $0$ étale?",
-          "choices": [
-            "For all $n$ that $5$ does not divide",
-            "Only for $n=1$",
-            "For all $n\\ge1$",
-            "Only for the powers of $5$"
-          ],
-          "answer": 0,
-          "explain": "The derivative is $nx^{n-1}$, and $x$ is a unit. So we need $n\\ne0$ in $K$."
-        },
-        {
-          "type": "mcq",
-          "q": "What is the fibre of an étale morphism $X\\to Y$ over a point $y$?",
-          "choices": [
-            "Always the spectrum of $\\kappa(y)[\\varepsilon]/(\\varepsilon^2)$",
-            "Always exactly one point",
-            "A curve over $\\kappa(y)$",
-            "A disjoint union of spectra of finite separable extensions of $\\kappa(y)$"
+            "flat",
+            "unramified",
+            "smooth of relative dimension 0",
+            "proper"
           ],
           "answer": 3,
-          "explain": "This is the meaning of the word unramified."
+          "explain": "Étale = flat + unramified (equivalently: smooth of relative dimension $0$). Properness is a separate condition; étale morphisms are by definition of finite presentation but need not be proper."
+        },
+        {
+          "type": "numeric",
+          "q": "Consider the map $f\\colon \\mathbb{A}^1_{\\mathbb{C}}\\to \\mathbb{A}^1_{\\mathbb{C}}$, $z\\mapsto z^5$. Away from the origin it is étale. Over a point $t\\neq 0$, how many geometric points does the fibre have?",
+          "answer": 5,
+          "tol": 0.0001,
+          "explain": "The fibre over $t\\neq 0$ is $\\{z : z^5 = t\\}$, i.e. $5$ distinct fifth roots, so the étale degree is $5$. Over $t=0$ the fibre collapses to a single ramified point $z=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "The map $\\operatorname{Spec}\\mathbb{F}_p[t,t^{-1}]\\to\\operatorname{Spec}\\mathbb{F}_p[t,t^{-1}]$ sending $t\\mapsto t^n$ is étale exactly when:",
+          "choices": [
+            "always",
+            "$n$ is coprime to $p$",
+            "$n$ is a power of $p$",
+            "never"
+          ],
+          "answer": 1,
+          "explain": "The derivative $nt^{n-1}$ must be invertible on $\\mathbb{G}_m$; over $\\mathbb{F}_p$ that holds iff $p\\nmid n$. Otherwise the map is inseparable (Frobenius-like) and ramified."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Why is $\\operatorname{Spec}\\mathbb C\\to\\operatorname{Spec}\\mathbb R$ étale?",
+          "q": "Which is the correct order of steps in verifying a morphism $f:X\\to Y$ is étale using the infinitesimal lifting criterion?",
           "choices": [
-            "Because both have one point",
-            "Because $\\mathbb C=\\mathbb R[x]/(x^2+1)$, and $2x$ is a unit of $\\mathbb C$",
-            "Because $\\mathbb C$ is algebraically closed",
-            "Because $\\mathbb R$ is a subset of $\\mathbb C$"
+            "Show $f$ is flat, then check the diagonal $\\Delta_{X/Y}$ is an open immersion, then conclude unramifiedness.",
+            "Check unramifiedness (diagonal is open immersion), then check flatness, then conclude étaleness.",
+            "Check smoothness of the total space, then restrict to relative dimension $0$ fibres, then verify properness.",
+            "Verify $\\Omega^1_{X/Y}=0$ (unramified), then verify liftings of nilpotent thickenings are unique (formally étale), then check finite presentation."
           ],
-          "answer": 1,
-          "explain": "The inverse of $2i$ is $-\\frac i2$. In general a finite extension of fields is étale exactly if it is separable.",
-          "hint": "Write $\\mathbb C$ with one variable and one equation."
+          "answer": 3,
+          "hint": "Unramifiedness then flatness, then finite type.",
+          "explain": "The standard verification: $\\Omega^1_{X/Y}=0$ detects unramifiedness; unique lifting of $T\\hookrightarrow T'$ (any nilpotent thickening) gives formal étaleness; adding finite presentation gives étaleness. Flatness follows automatically from formal étaleness + finite presentation."
         },
         {
           "type": "mcq",
-          "q": "$K$ is algebraically closed of characteristic $p$. What is true for the map $x\\mapsto x^p$ from the line over $K$ to itself?",
+          "q": "Let $f:\\operatorname{Spec}\\mathbb{C}[[t]]\\to\\operatorname{Spec}\\mathbb{C}[[s]]$ be given by $s\\mapsto t^2$. This map is **not** étale at the closed point. Which failure is the direct obstruction?",
           "choices": [
-            "It is étale, because it is bijective on points.",
-            "It is bijective on points, but not étale.",
-            "It is étale outside $0$.",
-            "It is not surjective."
+            "Failure of flatness: $\\mathbb{C}[[t]]$ is not a flat $\\mathbb{C}[[s]]$-module.",
+            "Failure of unramifiedness: $\\Omega^1_{\\mathbb{C}[[t]]/\\mathbb{C}[[s]]}\\neq 0$ because the residue field extension $\\mathbb{C}/\\mathbb{C}$ is inseparable.",
+            "Failure of unramifiedness: $\\Omega^1_{\\mathbb{C}[[t]]/\\mathbb{C}[[s]]}\\neq 0$ because $ds=2t\\,dt$ vanishes mod $t$, so $dt$ is a free nonzero differential.",
+            "Failure of finite presentation: power series rings are not finitely presented."
           ],
-          "answer": 1,
-          "explain": "Each $a$ has exactly one $p$-th root in $K$. The derivative is $px^{p-1}=0$ everywhere.",
-          "hint": "Compute the derivative."
+          "answer": 2,
+          "hint": "Check for ramification: $s = t^2$ has nontrivial differential.",
+          "explain": "$\\mathbb{C}[[t]]$ is flat over $\\mathbb{C}[[s]]$ (torsion-free over a DVR). The residue fields are both $\\mathbb{C}$, so separability of the extension is not the issue. The obstruction is that $\\Omega^1_{\\mathbb{C}[[t]]/\\mathbb{C}[[s]]}$ is generated by $dt$ with relation $2t\\,dt=0$; since $2t$ is not a unit (it lies in the maximal ideal), $dt\\neq 0$ and the module is nonzero — the map is ramified."
         },
         {
           "type": "numeric",
-          "q": "How many different solutions has $x^{12}=2$ in an algebraic closure of $\\mathbb F_3$?",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "$12=3\\cdot4$ and $2^3=2$ in $\\mathbb F_3$, so $x^{12}-2=(x^4-2)^3$. The polynomial $x^4-2$ has $4$ different zeros, because $4\\ne0$ in $\\mathbb F_3$.",
-          "hint": "In characteristic $3$ we have $u^3-b^3=(u-b)^3$."
+          "q": "The Artin–Schreier map $\\wp:\\mathbb{A}^1_{\\mathbb{F}_2}\\to\\mathbb{A}^1_{\\mathbb{F}_2}$, $x\\mapsto x^2-x$, is a $\\mathbb{Z}/2$-torsor (hence étale). How many geometric points lie over $0\\in\\mathbb{A}^1(\\overline{\\mathbb{F}_2})$?",
+          "answer": 2,
+          "tol": 0.0001,
+          "hint": "Artin-Schreier is a separable covering of degree $2$.",
+          "explain": "The fibre over $0$ is $\\{x\\in\\overline{\\mathbb{F}_2}: x^2-x=0\\}=\\{x(x-1)=0\\}=\\{0,1\\}$, giving $2$ geometric points. This confirms the étale degree is $p=2$ and the torsor is everywhere unramified."
         }
       ]
     },
@@ -83,70 +78,71 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What takes the place of the intersection of two open sets in the étale site?",
+          "q": "Why do we take the prime $\\ell$ distinct from the characteristic $p$ of the ground field?",
           "choices": [
-            "The union of $U_i$ and $U_j$",
-            "The point where they meet",
-            "The larger one of $U_i$ and $U_j$",
-            "The fibre product $U_i\\times_UU_j$"
+            "Because $H^i_{\\text{ét}}(X,\\mathbb{Z}/p)$ sees only $p$-torsion and is badly behaved.",
+            "Because working with $\\ell = p$ collapses étale cohomology to singular cohomology.",
+            "There is no such restriction; any prime works.",
+            "Because Frobenius has no action when $\\ell = p$."
           ],
-          "answer": 3,
-          "explain": "For two open subsets of $U$ the fibre product is the intersection."
+          "answer": 0,
+          "explain": "In characteristic $p$, the étale cohomology $H^i_{\\text{ét}}(X,\\mathbb{Z}/p^n)$ is pathological (one uses crystalline cohomology instead). For $\\ell \\neq p$ the theory is well-behaved and gives the right Betti numbers."
         },
         {
           "type": "numeric",
-          "q": "$X$ is a smooth projective curve of genus $3$. What is the dimension of $H^1(X,\\mathbb Q_\\ell)$?",
+          "q": "Let $E$ be a smooth projective curve of genus $g$ over an algebraically closed field. What is $\\dim_{\\mathbb{Q}_\\ell} H^1_{\\text{ét}}(E, \\mathbb{Q}_\\ell)$ for $g = 3$?",
           "answer": 6,
-          "tol": 0.000001,
-          "explain": "The dimension is $2g$."
+          "tol": 0.0001,
+          "explain": "For a smooth projective curve of genus $g$, $\\dim H^1_{\\text{ét}}(E,\\mathbb{Q}_\\ell) = 2g$. With $g=3$ this is $6$ — matching the classical Betti number $b_1 = 2g$ for a complex curve."
         },
         {
           "type": "mcq",
-          "q": "$X$ is a curve over an algebraically closed field of characteristic $7$. For which $\\ell$ did we define $H^i(X,\\mathbb Q_\\ell)$?",
+          "q": "The $\\ell$-adic cohomology $H^i_{\\text{ét}}(X, \\mathbb{Q}_\\ell)$ is constructed as:",
           "choices": [
-            "For all primes $\\ell\\ne7$",
-            "For all primes $\\ell$",
-            "Only for $\\ell=7$",
-            "Only for $\\ell\\lt7$"
+            "$\\varinjlim_n H^i_{\\text{ét}}(X, \\mathbb{Z}/\\ell^n) \\otimes \\mathbb{Q}$",
+            "$(\\varprojlim_n H^i_{\\text{ét}}(X, \\mathbb{Z}/\\ell^n)) \\otimes_{\\mathbb{Z}_\\ell} \\mathbb{Q}_\\ell$",
+            "$H^i_{\\text{ét}}(X, \\mathbb{Q})$ directly",
+            "$\\bigoplus_n H^i_{\\text{ét}}(X, \\mathbb{Z}/\\ell^n)$"
           ],
-          "answer": 0,
-          "explain": "$\\ell$ must be invertible in the field."
+          "answer": 1,
+          "hint": "Étale cohomology behaves well for torsion sheaves such as $\\mathbb{Z}/\\ell^n$. How do you get from those to a module over $\\mathbb{Z}_\\ell$, and then to a vector space?",
+          "explain": "One takes the inverse limit over torsion sheaves $\\mathbb{Z}/\\ell^n$ to land in $\\mathbb{Z}_\\ell$-modules, then tensors with $\\mathbb{Q}_\\ell$ to get a finite-dimensional $\\mathbb{Q}_\\ell$-vector space."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Why is the constant sheaf $\\mathbb Z/n$ in the Zariski topology of an irreducible variety not interesting?",
+          "q": "Why does the naive colimit $\\varinjlim_n H^i_{\\text{ét}}(X,\\mathbb{Z}/\\ell^n)$ fail to give a useful $\\mathbb{Q}_\\ell$-vector space, and what goes wrong?",
           "choices": [
-            "It has no sections.",
-            "It is not a sheaf.",
-            "Its cohomology depends on the choice of a cover.",
-            "Every section on a nonempty open set comes from a global one, and all higher cohomology groups are $0$."
+            "The colimit is always zero because the transition maps are zero.",
+            "The colimit gives a $\\mathbb{Z}[1/\\ell]$-module, not a $\\mathbb{Z}_\\ell$-module, so the $\\ell$-adic topology is lost.",
+            "The colimit is not functorial in $X$.",
+            "The colimit gives a $\\mathbb{Q}$-vector space independent of $\\ell$, making it useless for distinguishing primes."
           ],
-          "answer": 3,
-          "explain": "All nonempty open sets are connected. So a section is one element of $\\mathbb Z/n$ on each of them.",
-          "hint": "Are the nonempty open sets connected?"
-        },
-        {
-          "type": "mcq",
-          "q": "$X$ is the line without $0$ over $\\mathbb C$. Which cover belongs to the class $0$ in $H^1(X,\\mu_4)$?",
-          "choices": [
-            "$x^4=t^2$",
-            "$x^4=t$",
-            "$x^4=1$, which consists of four copies of $X$",
-            "$x^4=t^3$"
-          ],
-          "answer": 2,
-          "explain": "$x^4=t^k$ belongs to $k$ modulo $4$. For $k=0$ the cover is trivial.",
-          "hint": "Set $k=0$."
+          "answer": 1,
+          "hint": "Colimit does not respect the torsion-free tower structure.",
+          "explain": "The direct limit inverts $\\ell$ and yields a $\\mathbb{Z}[1/\\ell]$-module, which loses the $\\ell$-adic topology and completeness structure. The inverse limit $\\varprojlim_n H^i(X,\\mathbb{Z}/\\ell^n)$ instead gives a profinite $\\mathbb{Z}_\\ell$-module; tensoring with $\\mathbb{Q}_\\ell$ then yields the correct finite-dimensional $\\ell$-adic cohomology."
         },
         {
           "type": "numeric",
-          "q": "$C$ is a smooth projective curve of genus $2$ and $E$ an elliptic curve. What is $b_2$ of $C\\times E$?",
-          "answer": 10,
-          "tol": 0.000001,
-          "explain": "By the Künneth formula $b_2=1\\cdot1+4\\cdot2+1\\cdot1=10$.",
-          "hint": "Multiply $1+4x+x^2$ and $1+2x+x^2$."
+          "q": "Let $X = \\mathbb{P}^3_{\\overline{\\mathbb{F}_q}}$. Using $\\dim H^{2k}_{\\text{ét}}(\\mathbb{P}^n,\\mathbb{Q}_\\ell)=1$ for $0\\leq k\\leq n$ and $0$ otherwise, compute $\\sum_{i=0}^{6}\\dim H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell)$.",
+          "answer": 4,
+          "tol": 0.0001,
+          "hint": "Sum $\\dim H^{2k}$ for $k = 0, 1, 2, 3$.",
+          "explain": "For $\\mathbb{P}^3$ the nonzero cohomology groups are $H^0,H^2,H^4,H^6$, each of dimension $1$. All odd-degree groups vanish. The total is $1+1+1+1=4$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which chain of constructions correctly assembles the Tate module $T_\\ell(E)$ of an elliptic curve $E$ over $\\overline{\\mathbb{F}_p}$ (with $\\ell\\neq p$) into $H^1_{\\text{ét}}(E,\\mathbb{Q}_\\ell)$?",
+          "choices": [
+            "$T_\\ell(E)=\\varinjlim_n E[\\ell^n]$, then $V_\\ell(E)=T_\\ell(E)\\otimes_{\\mathbb{Z}_\\ell}\\mathbb{Q}_\\ell\\cong H^1_{\\text{ét}}(E,\\mathbb{Q}_\\ell)^\\vee$",
+            "$T_\\ell(E)=\\varprojlim_n E[\\ell^n]$, then $V_\\ell(E)=T_\\ell(E)\\otimes_{\\mathbb{Z}_\\ell}\\mathbb{Q}_\\ell\\cong H^1_{\\text{ét}}(E,\\mathbb{Q}_\\ell)^\\vee$",
+            "$T_\\ell(E)=\\varprojlim_n E[\\ell^n]$ and $V_\\ell(E)\\cong H^1_{\\text{ét}}(E,\\mathbb{Q}_\\ell)$ on the nose without any dual.",
+            "$T_\\ell(E)$ is defined only for $\\ell=p$ via the $p$-divisible group."
+          ],
+          "answer": 1,
+          "hint": "Take inverse limit over $n$ of $E[\\ell^n]$ and tensor with $\\mathbb{Q}_\\ell$.",
+          "explain": "The Tate module is the inverse limit $T_\\ell(E)=\\varprojlim_n E[\\ell^n]$ under the multiplication-by-$\\ell$ maps — this is a free $\\mathbb{Z}_\\ell$-module of rank $2g=2$. Inverting $\\ell$ gives $V_\\ell(E)$, which is the dual of $H^1_{\\text{ét}}(E,\\mathbb{Q}_\\ell)$ (or canonically $H^1$ depending on sign conventions)."
         }
       ]
     },
@@ -154,71 +150,72 @@
       "title": "Grothendieck–Lefschetz fixed-point formula",
       "questions": [
         {
+          "type": "mcq",
+          "q": "For an endomorphism $f\\colon X\\to X$ of a smooth projective variety with $\\Gamma_f$ transverse to the diagonal, the Grothendieck–Lefschetz trace formula says $\\#\\mathrm{Fix}(f)$ equals:",
+          "choices": [
+            "$\\sum_i \\mathrm{Tr}(f^*\\mid H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell))$",
+            "$\\sum_i (-1)^i \\mathrm{Tr}(f^*\\mid H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell))$",
+            "$\\sum_i \\dim H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell)$",
+            "$\\det(f^* \\mid H^*_{\\text{ét}}(X,\\mathbb{Q}_\\ell))$"
+          ],
+          "answer": 1,
+          "explain": "The count is an **alternating** sum of traces: odd-degree cohomology contributes with a minus sign, matching the classical topological Lefschetz formula $L(f) = \\sum (-1)^i \\mathrm{Tr}(f^*\\mid H^i)$."
+        },
+        {
           "type": "numeric",
-          "q": "A map $f$ of the circle to itself acts on $H^1$ as $-4$. What is the signed number of its fixed points?",
-          "answer": 5,
-          "tol": 0.000001,
-          "explain": "$1-(-4)=5$."
+          "q": "Apply the trace formula to $X = \\mathbb{P}^2_{\\mathbb{F}_q}$ with $q=3$ and $f = F_q$ (geometric Frobenius), so $F^*$ acts as $q^i$ on $H^{2i}$ and odd cohomology vanishes. Compute $\\#\\mathbb{P}^2(\\mathbb{F}_3)$.",
+          "answer": 13,
+          "tol": 0.0001,
+          "explain": "$\\sum_i (-1)^i \\mathrm{Tr}(F^*\\mid H^i) = 1 + q + q^2 = 1+3+9 = 13$, matching $\\#\\mathbb{P}^2(\\mathbb{F}_3) = (3^3-1)/(3-1) = 13$."
         },
         {
           "type": "mcq",
-          "q": "Which points of $X$ are fixed by the Frobenius map $F$ for $\\mathbb F_q$?",
+          "q": "Why is transversality between $\\Gamma_{F_q}$ and the diagonal automatic in characteristic $p$?",
           "choices": [
-            "The points with all coordinates $0$ or $1$",
-            "All points",
-            "The points over $\\mathbb F_q$",
-            "The points over $\\mathbb F_{q^2}$"
+            "Because Frobenius is finite étale.",
+            "Because $dF_q = 0$ on tangent spaces, so $T_x(\\Gamma_{F_q})$ and $T_x(\\Delta)$ span $T_x(X\\times X)$.",
+            "Because $\\mathbb{F}_q$ is a perfect field.",
+            "Transversality is never automatic; it has to be imposed."
           ],
-          "answer": 2,
-          "explain": "$x^q=x$ holds exactly for the elements of $\\mathbb F_q$."
-        },
-        {
-          "type": "mcq",
-          "q": "Why does each fixed point of $F$ count with the number $1$ in the trace formula?",
-          "choices": [
-            "Because $dF=0$, so $1-dF$ is invertible",
-            "Because $X$ has only finitely many points",
-            "Because $F$ is the identity near a fixed point",
-            "Because $F$ has no fixed points in general"
-          ],
-          "answer": 0,
-          "explain": "The derivative of $x^q$ is $qx^{q-1}$, and $q=0$ in $\\mathbb F_q$."
+          "answer": 1,
+          "hint": "What is the derivative of $x\\mapsto x^q$ in characteristic $p$? Use it to compare the tangent space of the graph of Frobenius with that of the diagonal.",
+          "explain": "The derivative of $x\\mapsto x^q$ is identically zero, so the tangent space of the graph at a fixed point is just $T_x(\\Delta)$'s complement inside $T_x(X\\times X)$ — the two subspaces are transverse, and every fixed point contributes $+1$ to the intersection."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "What is the trace of $F^*$ on $H^2(\\mathbb P^2,\\mathbb Q_\\ell)$ for $\\mathbb P^2$ over $\\mathbb F_7$?",
-          "answer": 7,
-          "tol": 0.000001,
-          "explain": "$\\mathbb P^2$ has $1+7+49$ points over $\\mathbb F_7$. The three terms belong to $H^0$, $H^2$ and $H^4$.",
-          "hint": "Split the number of points of $\\mathbb P^2$ into three terms."
+          "q": "Using the Lefschetz trace formula, compute $\\#\\mathbb{P}^3(\\mathbb{F}_2)$. Frobenius acts as $q^k$ on $H^{2k}$, odd cohomology vanishes, and $q=2$.",
+          "answer": 15,
+          "tol": 0.0001,
+          "hint": "Compute $1 + 2 + 4 + 8 = 15$.",
+          "explain": "$\\#\\mathbb{P}^3(\\mathbb{F}_2)=1+q+q^2+q^3=1+2+4+8=15$, which equals $\\sum_{k=0}^{3}(-1)^{2k}q^k=\\sum_{k=0}^{3}q^k$ since only even-degree cohomology contributes."
         },
         {
           "type": "mcq",
-          "q": "$X_0$ is a smooth projective curve over $\\mathbb F_q$ without points over $\\mathbb F_q$, and $X$ is connected. What is the trace of $F^*$ on $H^1$?",
+          "q": "Suppose $f:X\\to X$ has $\\Gamma_f$ **not** transverse to $\\Delta$. Which statement about applying the Lefschetz trace formula is correct?",
           "choices": [
-            "$0$",
-            "$-1-q$",
-            "$q$",
-            "$1+q$"
+            "The formula $\\#\\mathrm{Fix}(f)=\\sum_i(-1)^i\\mathrm{Tr}(f^*)$ still holds with the geometric intersection number replaced by a scheme-theoretic count.",
+            "The alternating trace still equals $\\#\\mathrm{Fix}(f)$ counted with multiplicities from the tangent obstruction.",
+            "The formula breaks down: the right-hand side $\\sum_i(-1)^i\\mathrm{Tr}(f^*)$ computes the intersection number $\\Gamma_f\\cdot\\Delta$ (possibly $>\\#\\mathrm{Fix}(f)$), not the naive set-theoretic count.",
+            "Non-transversality is impossible for endomorphisms of smooth projective varieties."
           ],
-          "answer": 3,
-          "explain": "$0=1-\\operatorname{Tr}(F^*\\mid H^1)+q$.",
-          "hint": "Put $N_1=0$ into the trace formula."
+          "answer": 2,
+          "hint": "Non-transverse intersection needs multiplicity corrections.",
+          "explain": "The trace formula computes the intersection number $[\\Gamma_f]\\cdot[\\Delta]$ in $H^*(X\\times X)$. Without transversality this intersection number can exceed the naive count of fixed points (each non-transverse fixed point contributes a local intersection multiplicity $>1$). Transversality (guaranteed by $dF_q=0$ for Frobenius) ensures each fixed point contributes exactly $1$."
         },
         {
           "type": "mcq",
-          "q": "The affine line over $\\mathbb F_q$ has $q$ points. Which part of the theorem for $N_m$ does not apply to it?",
+          "q": "Which step in proving the Lefschetz trace formula for the Frobenius endomorphism uses a **cohomological** computation rather than a geometric one?",
           "choices": [
-            "The affine line is not smooth.",
-            "The affine line is not proper.",
-            "$F$ is not defined on the affine line.",
-            "$F$ has no fixed points on the affine line."
+            "Identifying $\\mathbb{F}_q$-points with fixed points of the geometric Frobenius $F_q$.",
+            "Using Poincaré duality on $H^*(X\\times X,\\mathbb{Q}_\\ell)$ to turn $[\\Gamma_f]\\cdot[\\Delta]$ into a trace.",
+            "Verifying that $dF_q=0$ makes $\\Gamma_{F_q}$ transverse to $\\Delta$.",
+            "Counting geometric points of fibres to define the degree of $F_q$."
           ],
           "answer": 1,
-          "explain": "We must use cohomology with compact support. Then only $H^2_c$ is left, with the eigenvalue $q$.",
-          "hint": "Which point is missing from the projective line?"
+          "hint": "Frobenius eigenvalue computation uses the comparison theorem.",
+          "explain": "The geometric step is identifying fixed points with $\\mathbb{F}_q$-rational points and checking transversality. The purely cohomological step is the application of Poincaré duality on $X\\times X$: it converts the intersection number $[\\Gamma_f]\\cdot[\\Delta]$ into a trace formula via the Künneth decomposition of the diagonal class."
         }
       ]
     },
@@ -227,65 +224,68 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "An elliptic curve over $\\mathbb F_7$ has $\\alpha+\\alpha'=3$. How many points does it have over $\\mathbb F_7$?",
-          "answer": 5,
-          "tol": 0.000001,
-          "explain": "$N_1=1+7-3$."
+          "q": "Let $E/\\mathbb{F}_q$ be an elliptic curve and write the Frobenius eigenvalues on $H^1_{\\text{ét}}$ as $\\alpha, \\beta$ with $\\alpha\\beta = q$. If $q = 5$ and $\\alpha + \\beta = 3$, compute $\\#E(\\mathbb{F}_5)$.",
+          "answer": 3,
+          "tol": 0.0001,
+          "explain": "$\\#E(\\mathbb{F}_q) = q + 1 - (\\alpha+\\beta) = 5 + 1 - 3 = 3$. The trace $\\alpha+\\beta$ is the standard $a_q$."
         },
         {
-          "type": "mcq",
-          "q": "$\\alpha$ is an eigenvalue of $F^*$ on $H^3$ of a smooth projective variety over $\\mathbb F_4$. What is $|\\alpha|$?",
-          "choices": [
-            "$4$",
-            "$8$",
-            "$12$",
-            "$64$"
+          "type": "complex",
+          "q": "For a smooth projective variety $X$ over $\\mathbb{F}_q$, Deligne's theorem says each eigenvalue $\\alpha$ of Frobenius on $H^i_{\\text{ét}}$ has $|\\alpha| = q^{i/2}$. Give one allowed eigenvalue (as a complex number $a+bi$) on $H^1$ for $q = 4$, assuming the eigenvalue lies on the positive imaginary axis.",
+          "answer": [
+            0,
+            2
           ],
-          "answer": 1,
-          "explain": "$|\\alpha|=q^{i/2}=4^{3/2}$."
+          "tol": 0.001,
+          "explain": "On $H^1$ with $q=4$ we need $|\\alpha| = \\sqrt{4} = 2$. On the positive imaginary axis that is $\\alpha = 2i$."
         },
         {
           "type": "mcq",
-          "q": "What is the zeta function of $\\mathbb P^1$ over $\\mathbb F_q$?",
+          "q": "Which statement is part of the **Weil conjectures** for a smooth projective $X/\\mathbb{F}_q$ of dimension $d$?",
           "choices": [
-            "$(1-t)(1-qt)$",
-            "$\\frac{1-qt}{1-t}$",
-            "$\\frac1{1-(q+1)t}$",
-            "$\\frac1{(1-t)(1-qt)}$"
+            "The zeta function $Z(X,t)$ is a rational function of $t$.",
+            "$Z(X,t)$ has a functional equation relating $t$ and $1/(q^d t)$.",
+            "The zeros and poles of $Z(X,t)$ lie at $|t| = q^{-i/2}$ for $0\\leq i\\leq 2d$ (Riemann hypothesis).",
+            "All of the above."
           ],
           "answer": 3,
-          "explain": "$N_m=1+q^m$, so there are the eigenvalues $1$ and $q$, both in even degree."
+          "explain": "Rationality, functional equation, and the analog of the Riemann hypothesis are the three Weil conjectures (with Betti numbers matching topology a fourth). Étale cohomology with its Frobenius action is what makes them provable."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "An elliptic curve over $\\mathbb F_3$ has $4$ points over $\\mathbb F_3$. How many points does it have over $\\mathbb F_9$?",
-          "answer": 16,
-          "tol": 0.000001,
-          "explain": "$a=1+3-4=0$, so $\\alpha^2+\\alpha'^2=a^2-2\\cdot3=-6$ and $N_2=1+9+6=16$.",
-          "hint": "Find $a$, and use $\\alpha^2+\\alpha'^2=(\\alpha+\\alpha')^2-2\\alpha\\alpha'$."
-        },
-        {
-          "type": "numeric",
-          "q": "What is the largest number of points that the bound $|N_1-(q+1)|\\le2g\\sqrt q$ allows for a curve of genus $2$ over $\\mathbb F_9$?",
-          "answer": 22,
-          "tol": 0.000001,
-          "explain": "$9+1+2\\cdot2\\cdot3=22$.",
-          "hint": "Compute $2g\\sqrt q$ first."
+          "q": "Let $E/\\mathbb{F}_3$ be an elliptic curve with Frobenius eigenvalues $\\alpha,\\beta$ on $H^1_{\\text{ét}}$ satisfying $\\alpha\\beta=3$ and $\\alpha+\\beta=-2$. Compute $\\#E(\\mathbb{F}_9)$ using $\\#E(\\mathbb{F}_{q^2})=q^2+1-(\\alpha^2+\\beta^2)$.",
+          "answer": 12,
+          "tol": 0.0001,
+          "hint": "Use $\\alpha + \\beta = a_3$ and $\\alpha\\beta = 3$.",
+          "explain": "$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=(-2)^2-2\\cdot 3=4-6=-2$. Hence $\\#E(\\mathbb{F}_9)=9+1-(-2)=12$."
         },
         {
           "type": "mcq",
-          "q": "$\\alpha$ is an eigenvalue of $F^*$ on $H^1$ of a smooth projective surface over $\\mathbb F_q$. Which number is an eigenvalue on $H^3$?",
+          "q": "For the Artin–Tate conjecture, the zeta function $Z(X,t)$ of a smooth projective curve $C/\\mathbb{F}_q$ of genus $g$ factors as $Z(C,t) = \\frac{P_1(t)}{(1-t)(1-qt)}$. What is $\\deg P_1(t)$?",
           "choices": [
-            "$\\frac{q^2}\\alpha$",
-            "$\\alpha^3$",
-            "$-\\alpha$",
-            "$q\\alpha^2$"
+            "$g$",
+            "$2g$",
+            "$2g+2$",
+            "$g+1$"
           ],
-          "answer": 0,
-          "explain": "By Poincaré duality the products of eigenvalues on $H^1$ and $H^3$ land in $H^4$, where $F^*$ is $q^2$. Its absolute value is $q^{3/2}$, as it must be.",
-          "hint": "On $H^4$ the map $F^*$ is $q^2$."
+          "answer": 1,
+          "hint": "Factor $Z(C, t) = P_1(t) / ((1-t)(1-qt))$ with $P_1$ of degree $2g$.",
+          "explain": "$P_1(t)=\\det(1-tF^*\\mid H^1_{\\text{ét}})$ and $\\dim H^1_{\\text{ét}}(C,\\mathbb{Q}_\\ell)=2g$, so $P_1$ has degree $2g$. Its roots are the reciprocals of Frobenius eigenvalues, all of absolute value $q^{1/2}$ by the Riemann hypothesis."
+        },
+        {
+          "type": "mcq",
+          "q": "Deligne's proof of the Weil Riemann hypothesis ($|\\alpha_{i,j}|=q^{i/2}$) proceeds by which high-level strategy?",
+          "choices": [
+            "Reduce to the one-dimensional case and apply the Hasse bound for elliptic curves directly.",
+            "Use a Lefschetz pencil to reduce to a curve fibration, then apply a monodromy argument and the hard Lefschetz theorem for $\\ell$-adic sheaves.",
+            "Apply crystalline cohomology and compare Frobenius slopes with the Newton polygon.",
+            "Use the étale fundamental group to show all eigenvalues are roots of unity."
+          ],
+          "answer": 1,
+          "hint": "Deligne used geometric monodromy and the Leray-type argument for weights.",
+          "explain": "Deligne (Weil II, 1980) chooses a Lefschetz pencil $X\\to\\mathbb{P}^1$, applies the Picard–Lefschetz formula to control monodromy, invokes the hard Lefschetz theorem to upgrade a weight bound on the generic fibre, and runs an induction on dimension. The key input is that the local monodromy operators are unipotent, which forces the eigenvalues of Frobenius to have the correct absolute values."
         }
       ]
     },
@@ -294,70 +294,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "$X$ is a smooth projective variety over $\\mathbb C$. How does the dimension of $H^i(X,\\mathbb Q_\\ell)$ depend on $\\ell$?",
+          "q": "Artin's comparison theorem states that for a smooth projective variety $X$ over $\\mathbb{C}$ and any prime $\\ell$:",
           "choices": [
-            "It is $0$ for almost all $\\ell$.",
-            "It grows with $\\ell$.",
-            "It does not depend on $\\ell$.",
-            "It is divisible by $\\ell$."
+            "$H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell) \\cong H^i_{\\text{sing}}(X(\\mathbb{C}),\\mathbb{Q})\\otimes\\mathbb{Q}_\\ell$",
+            "$H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell) \\cong H^i_{\\text{dR}}(X/\\mathbb{C})$",
+            "$H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell) = 0$ for $i>0$",
+            "$H^i_{\\text{ét}}$ depends nontrivially on $\\ell$"
           ],
-          "answer": 2,
-          "explain": "It is the dimension of $H^i_{\\mathrm{sing}}(X(\\mathbb C),\\mathbb Q)$ for each $\\ell$."
+          "answer": 0,
+          "explain": "Artin's theorem: étale cohomology of a complex variety agrees with topological singular cohomology after tensoring to $\\mathbb{Q}_\\ell$. In particular $\\dim H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell)$ is the classical Betti number $b_i$, independent of $\\ell$."
         },
         {
           "type": "numeric",
-          "q": "How many points $P$ with $5P=O$ has an elliptic curve over an algebraically closed field of characteristic $7$?",
-          "answer": 25,
-          "tol": 0.000001,
-          "explain": "$5$ is invertible in the field, so there are $5^2$ points, as over $\\mathbb C$."
+          "q": "Using the comparison theorem, compute the $\\ell$-adic Betti number $b_2 = \\dim_{\\mathbb{Q}_\\ell} H^2_{\\text{ét}}(X,\\mathbb{Q}_\\ell)$ for $X = \\mathbb{P}^1 \\times \\mathbb{P}^1$ over $\\mathbb{C}$.",
+          "answer": 2,
+          "tol": 0.0001,
+          "explain": "By Künneth and comparison, $H^2(\\mathbb{P}^1\\times\\mathbb{P}^1) = H^2(\\mathbb{P}^1)\\otimes H^0(\\mathbb{P}^1) \\oplus H^0\\otimes H^2$, giving $b_2 = 1+1 = 2$. The two classes are the pullbacks of the hyperplane class from each factor."
         },
         {
           "type": "mcq",
-          "q": "Which theory fills the gap at $\\ell=p$ for a smooth projective variety over $\\overline{\\mathbb F}_p$?",
+          "q": "Over $\\overline{\\mathbb{F}_p}$, why can we NOT use $\\ell = p$ in $\\ell$-adic cohomology, and what replaces it?",
           "choices": [
-            "Singular cohomology",
-            "Zariski cohomology of $\\mathbb Z/p$",
-            "Crystalline cohomology",
-            "Cohomology with coefficients in $\\mathbb Q$"
+            "Nothing is wrong; $\\ell=p$ works fine.",
+            "$H^i_{\\text{ét}}(X,\\mathbb{Q}_p)$ is pathological; crystalline cohomology $H^i_{\\text{cris}}(X/W(k))$ is the correct $p$-adic Weil cohomology.",
+            "One uses singular cohomology of $X(\\mathbb{C})$ instead.",
+            "One uses de Rham cohomology of the generic fiber."
           ],
-          "answer": 2,
-          "explain": "Its coefficients are the fractions of the Witt vectors, a field of characteristic $0$."
+          "answer": 1,
+          "explain": "Étale cohomology with $\\mathbb{Z}/p^n$ coefficients sees Frobenius-kernel pathology in characteristic $p$. Crystalline cohomology (Berthelot–Grothendieck) replaces it, producing a $W(k)$-module with semi-linear Frobenius whose characteristic polynomial matches the $\\ell$-adic ones for $\\ell\\neq p$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "$\\mathcal X$ is a smooth projective curve over $\\mathbb Z_{(11)}$, and the complex curve $\\mathcal X(\\mathbb C)$ is a surface with $4$ holes. What do we know about its reduction modulo $11$?",
+          "q": "Artin's comparison isomorphism $H^i_{\\text{ét}}(X,\\mathbb{Z}/n)\\cong H^i_{\\text{sing}}(X(\\mathbb{C}),\\mathbb{Z}/n)$ requires $X$ to be defined over $\\mathbb{C}$. Which step in the proof is the key algebraic–topological input?",
           "choices": [
-            "$P_1(t)$ has the degree $8$.",
-            "It has $4$ points over $\\mathbb F_{11}$.",
-            "It is an elliptic curve.",
-            "$P_1(t)$ has the degree $4$."
+            "Showing that every étale cover of $X$ comes from a topological cover of $X(\\mathbb{C})$ via the analytification functor.",
+            "Applying the proper base-change theorem to reduce to a finite field.",
+            "Invoking the Mayer–Vietoris sequence for Zariski open covers.",
+            "Using the comparison between de Rham and Dolbeault cohomology."
           ],
           "answer": 0,
-          "explain": "$b_1=2g=8$ is the same for the complex curve and for the curve over $\\overline{\\mathbb F}_{11}$.",
-          "hint": "The degree of $P_1$ is $b_1$."
+          "hint": "Proper smooth complex schemes are needed for the comparison.",
+          "explain": "The core of Artin's theorem is that analytification gives an equivalence between finite étale covers of $X$ (in the algebraic category) and finite topological covers of $X(\\mathbb{C})$. This makes the étale site over $\\mathbb{C}$ equivalent to the site of locally contractible opens on the analytic space, from which the comparison of cohomology with $\\mathbb{Z}/n$ coefficients follows."
         },
         {
           "type": "numeric",
-          "q": "How many points $P$ with $15P=O$ has a supersingular elliptic curve over an algebraically closed field of characteristic $5$?",
-          "answer": 9,
-          "tol": 0.000001,
-          "explain": "There are $9$ points with $3P=O$, and only $O$ satisfies $5P=O$.",
-          "hint": "Treat the factors $3$ and $5$ of $15$ one after the other."
+          "q": "Let $X$ be a smooth projective K3 surface over $\\mathbb{C}$. The singular Betti numbers are $b_0=b_4=1$, $b_1=b_3=0$, $b_2=22$. Using the comparison theorem, compute $\\chi_{\\ell}(X)=\\sum_i(-1)^i\\dim H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell)$.",
+          "answer": 24,
+          "tol": 0.0001,
+          "hint": "Sum Betti numbers: $1 + 0 + 22 + 0 + 1 = 24$.",
+          "explain": "$\\chi_{\\ell}(X)=b_0-b_1+b_2-b_3+b_4=1-0+22-0+1=24$. By comparison with singular cohomology, $\\chi_{\\ell}$ equals the topological Euler characteristic $\\chi(X(\\mathbb{C}))=24$ for any $\\ell$."
         },
         {
           "type": "mcq",
-          "q": "Why can $H^1$ of a supersingular elliptic curve not have coefficients in $\\mathbb Q$?",
+          "q": "Which statement correctly describes a **failure** of the comparison theorem outside its hypotheses?",
           "choices": [
-            "Because the curve has too few points",
-            "Because $\\mathbb Q$ is not complete",
-            "Because $F^*$ has no eigenvalues in $\\mathbb Q$",
-            "An algebra of dimension $4$ in which we can divide cannot act on a $\\mathbb Q$-vector space of dimension $2$."
+            "For a smooth proper variety over $\\mathbb{Q}_p$, $H^i_{\\text{ét}}(X_{\\overline{\\mathbb{Q}}_p},\\mathbb{Q}_\\ell)$ with $\\ell\\neq p$ can have dimension different from the complex Betti number.",
+            "For $X$ smooth projective over $\\mathbb{C}$, the dimensions $\\dim H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell)$ depend on $\\ell$.",
+            "For $X$ a smooth quasi-projective (non-proper) complex variety, the comparison $H^i_{\\text{ét}}(X,\\mathbb{Q}_\\ell)\\cong H^i_{\\text{sing}}(X(\\mathbb{C}),\\mathbb{Q})\\otimes\\mathbb{Q}_\\ell$ can fail to be an isomorphism.",
+            "The comparison theorem requires $\\ell=2$; for odd primes it is only an injection."
           ],
-          "answer": 3,
-          "explain": "A vector space over this algebra has a dimension over $\\mathbb Q$ that is a multiple of $4$.",
-          "hint": "Which algebra acts on $H^1$?"
+          "answer": 2,
+          "hint": "Characteristic-$p$ issues break the comparison outside characteristic zero.",
+          "explain": "For smooth **projective** varieties over $\\mathbb{C}$ the comparison holds in all degrees. For non-proper (quasi-projective) varieties it can fail: étale cohomology with constant coefficients $\\mathbb{Q}_\\ell$ computes the cohomology of a singular complex, which need not agree with singular cohomology in high degrees (one needs compactly supported or mixed Hodge-theoretic corrections). The theorem in its clean form requires properness."
         }
       ]
     }
