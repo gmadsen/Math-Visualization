@@ -1,7 +1,7 @@
 {
   "topic": "galois-cohomology-and-brauer",
   "title": "Galois cohomology and Brauer groups",
-  "hero": "<section class=\"hero\">\n  <h1>Galois cohomology and Brauer groups</h1>\n  <p class=\"sub\">Cocycles on a Galois group know about twisted forms, central simple algebras, and the obstructions to local-to-global lifting — one cohomological machine, six concrete payoffs.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Galois cohomology and Brauer groups</h1>\n  <p class=\"sub\">Two equations can look the same over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> and still differ over the rational numbers. The symmetries of the larger field remember the difference. They tell us when an equation has a solution, when a field fits into a larger one, and when we can divide in an algebra.</p>\n</section>",
   "intro": "<p>Fix a finite Galois extension $L/K$ with $G=\\Gal(L/K)$, or — for the absolute version — the absolute Galois group $G_K=\\Gal(\\bar K/K)$, regarded as a profinite group. A <strong>Galois module</strong> is an abelian group $M$ on which $G_K$ acts continuously. Galois cohomology $H^i(K,M):=H^i_{\\mathrm{cts}}(G_K,M)$ is just continuous group cohomology of $G_K$ in this module — same bar resolution, same coboundary, only with continuity.</p>\n\n<p>Three theorems organise the entire subject. <em>Hilbert 90</em> kills $H^1$ of the multiplicative group of the algebraic closure. <em>$H^2$ is the Brauer group</em> — the pool of central simple algebras over $K$. And <em>local Tate duality</em> turns Galois cohomology over a $p$-adic field into a perfect pairing landing in $\\mathbb{Q}/\\mathbb{Z}$, the cohomological avatar of local class field theory. Six sections, six widgets.</p>",
   "sections": [
     {
@@ -9,31 +9,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cocycles\">\n<h2>1. Galois cocycles and $H^i(G,M)$</h2>\n\n<p>For a finite Galois extension $L/K$ and a $G$-module $M$, the inhomogeneous bar complex computes</p>\n$$H^i(G,M)\\;=\\;\\frac{\\{i\\text{-cocycles}\\,c:G^i\\to M\\}}{\\{i\\text{-coboundaries}\\}}.$$\n<p>Degree zero gives fixed points: $H^0(G,M)=M^G$. A 1-cocycle is a <em>crossed homomorphism</em> $\\varphi:G\\to M$ satisfying $\\varphi(gh)=\\varphi(g)+g\\cdot\\varphi(h)$, modulo the principal ones $g\\mapsto g\\cdot m-m$.</p>\n\n<p>The clean miracle of Galois cohomology is <strong>Hilbert's Theorem 90</strong>: for any finite Galois extension $L/K$,</p>\n$$H^1(\\Gal(L/K),L^\\times)\\;=\\;1.$$\n<p>So 1-cocycles to $L^\\times$ are <em>always</em> coboundaries. Consequently, taking $L=\\bar K$, we get $H^1(G_K,\\bar K^\\times)=0$ — and the next-degree cohomology, $H^2(G_K,\\bar K^\\times)$, becomes the most arithmetically interesting object on the page: the Brauer group.</p>\n\n"
+          "html": "<section id=\"cocycles\">\n<h2>1. Numbers of size one</h2>\n<p>Let $L=\\mathbb Q(i)$ be the field of all $a+bi$ with rational $a$ and $b$. Its only symmetry besides the identity is $\\sigma(a+bi)=a-bi$. Take a number $w\\ne0$ and divide it by $\\sigma(w)$. The result has the absolute value $1$, because $w$ and $\\sigma(w)$ have the same one. Do we get all such numbers of $L$ in this way?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gcb-cocycle-tester",
+          "slug": "descent-planes",
           "params": {
-            "widgetId": "w-coc",
-            "title": "1-cocycles for $\\Gal(\\mathbb{Q}(i)/\\mathbb{Q})$ on $\\mathbb{Q}(i)^\\times$",
-            "hint": "enter $\\varphi(\\sigma)$, get the cocycle test",
-            "bodyMarkup": "  <div class=\"row\">\n    <span class=\"small\">$G=\\langle\\sigma\\rangle\\cong\\mathbb{Z}/2$ with $\\sigma(a+bi)=a-bi$. The cocycle identity in cyclic form: $\\varphi(\\sigma^2)=\\varphi(\\sigma)\\cdot\\sigma\\varphi(\\sigma) = N_{L/K}(\\varphi(\\sigma))$, so $\\varphi(\\sigma)$ must be a norm-one element.</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"coc-pick\">$\\varphi(\\sigma) = $</label>\n    <select id=\"coc-pick\">\n      <option value=\"3,4,5\">$(3+4i)/5$</option>\n      <option value=\"5,12,13\" selected>$(5+12i)/13$</option>\n      <option value=\"8,15,17\">$(8+15i)/17$</option>\n      <option value=\"0,1,1\">$i$</option>\n      <option value=\"-1,0,1\">$-1$</option>\n      <option value=\"2,0,1\">$2$ (norm 4 — not a cocycle!)</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"coc-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Hilbert 90: every norm-one $\\beta$ has the form $\\sigma(\\alpha)/\\alpha$. Take $\\alpha=1/(1+\\beta)$ (when $1+\\beta\\ne 0$); since $\\sigma(\\beta)=\\bar\\beta=\\beta^{-1}$, $\\sigma(1+\\beta)=(1+\\beta)/\\beta$, so $\\sigma(\\alpha)/\\alpha=\\beta$. Up to a positive real scale this is $\\alpha=(c+a)-bi$. The readout displays the witness and verifies the trivialisation, confirming $H^1=1$.</span></div>",
-            "sectionComment": "=============================== SECTION 1: 1-cocycles ===============================",
-            "bodyScript": "  const sel = $(\"#coc-pick\"), out = $(\"#coc-out\");\n  if(!sel) return;\n  function compute(){\n    const [a,b,c] = sel.value.split(\",\").map(Number);\n    const lines = [];\n    const norm = a*a + b*b;\n    lines.push(`varphi(sigma) = (${a} + ${b} i) / ${c}`);\n    lines.push(`Norm  N(varphi(sigma)) = (a^2 + b^2) / c^2 = ${norm} / ${c*c} = ${norm/(c*c)}`);\n    lines.push(\"\");\n    if(norm !== c*c){\n      lines.push(`Norm != 1, so varphi cannot be extended to a 1-cocycle G -> Q(i)^*.`);\n      lines.push(`(Cyclic cocycle identity demands varphi(sigma^2) = N(varphi(sigma)) = 1, but here it is ${norm/(c*c)}.)`);\n      out.textContent = lines.join(\"\\n\");\n      return;\n    }\n    lines.push(`Norm = 1 -- Hilbert 90 promises an alpha in Q(i)^* with sigma(alpha)/alpha = beta.`);\n    // Witness: alpha = 1/(1 + beta).  Clearing denominators (multiply by (c+a)+b·i\n    // bar then by 2(c+a)) leaves a positive-real-scalar multiple alpha ∝ (c+a) − b·i.\n    const aRe = c + a, aIm = -b;\n    if(aRe === 0 && aIm === 0){\n      lines.push(\"\");\n      lines.push(`Special case beta = -1: take alpha = i. Then sigma(alpha) = -i, sigma(alpha)/alpha = -1 = beta. OK`);\n      out.textContent = lines.join(\"\\n\");\n      return;\n    }\n    lines.push(\"\");\n    const fmt = (x) => x >= 0 ? `+ ${x}` : `- ${-x}`;\n    lines.push(`Trivialise: alpha = 1/(1 + beta) ∝ (c+a) − b i = ${aRe} ${fmt(aIm)} i`);\n    lines.push(`sigma(alpha) = ${aRe} ${fmt(-aIm)} i`);\n    const numRe = aRe*aRe - aIm*aIm;\n    const numIm = -2*aRe*aIm;\n    const denom = aRe*aRe + aIm*aIm;\n    lines.push(`sigma(alpha)/alpha = (${numRe} + ${numIm} i) / ${denom} = ${(numRe/denom).toFixed(4)} + ${(numIm/denom).toFixed(4)} i`);\n    const ok = Math.abs(numRe/denom - a/c) < 1e-9 && Math.abs(numIm/denom - b/c) < 1e-9;\n    lines.push(ok ? \"matches beta -- so [varphi] = 0 in H^1, confirming Hilbert 90.\" : \"mismatch (numerical) -- check inputs.\");\n    out.textContent = lines.join(\"\\n\");\n  }\n  sel.addEventListener(\"change\", compute);\n  compute();"
+            "widgetId": "w-bu-norm",
+            "title": "Which points of the circle do we reach?",
+            "hint": "choose $w=a+bi$; yellow: $w$; green: the quotient $w/\\sigma(w)$ on the blue circle of radius $1$",
+            "figure": "norm",
+            "controls": "<div class=\"row\"><label for=\"bu-a\">$a$</label><input id=\"bu-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"4\" aria-label=\"The first part of w\"><span id=\"bu-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"bu-b\">$b$</label><input id=\"bu-b\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The second part of w\"><span id=\"bu-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The Kummer sequence $1\\to\\mu_n\\to\\bar K^\\times\\xrightarrow{n}\\bar K^\\times\\to 1$ (when $\\mathrm{char}(K)\\nmid n$ and $\\mu_n\\subset K$) gives the long exact sequence</p>\n$$1\\to\\mu_n(K)\\to K^\\times\\xrightarrow{n} K^\\times\\xrightarrow{\\delta} H^1(K,\\mu_n)\\to H^1(K,\\bar K^\\times)=0,$$\n<p>so $H^1(K,\\mu_n)=K^\\times/(K^\\times)^n$ — Kummer theory in cohomological dress.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#galois\">Field extensions and automorphisms</a></li>\n    <li><a href=\"./galois.html#solvable\">Fundamental theorem of Galois theory</a></li>\n    <li><a href=\"./group-cohomology.html#h1\">$H^1$, crossed homomorphisms, and Hilbert 90</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Hilbert 1897, \"Theorem 90\", for the field $\\mathbb Q(i)$).</strong> If $z\\cdot\\sigma(z)=1$, then $z=\\frac w{\\sigma(w)}$ for some $w\\in L$.</div>\n<p>Proof: for $z\\ne-1$ take $w=1+z$. Then $z\\,\\sigma(w)=z+z\\,\\sigma(z)=z+1=w$. For $z=-1$ take $w=i$.</p>\n<p>Now let $L$ be any finite <a href=\"./galois.html\">Galois extension</a> of a field $K$, with the group $G$ of symmetries. Let $G$ also act on a group $M$, for example on $M=L^\\times$, the numbers of $L$ without $0$. A <strong>cocycle</strong> is a choice of $c_\\sigma\\in M$ for each $\\sigma\\in G$ with <p style=\"text-align:center\">$\\displaystyle c_{\\sigma\\tau}=c_\\sigma\\cdot\\sigma(c_\\tau) .$</p> For each $w\\in M$ the numbers $c_\\sigma=\\frac w{\\sigma(w)}$ form a cocycle. We call it trivial. If $M$ is commutative, the cocycles modulo the trivial ones form the group $H^1(G,M)$. This is the <a href=\"./group-cohomology.html\">cohomology</a> of the group $G$.</p>\n<p>In our example a cocycle is given by one number $z=c_\\sigma$ with $z\\,\\sigma(z)=1$. So the theorem says $H^1(G,L^\\times)=0$. This holds for every $L$. The proof is the same: choose $x\\in L$ so that $w=\\sum_\\tau c_\\tau\\,\\tau(x)$ is not $0$. Such an $x$ exists, because different symmetries of a field are linearly independent. Then $c_\\sigma\\,\\sigma(w)=\\sum_\\tau c_\\sigma\\,\\sigma(c_\\tau)\\,\\sigma\\tau(x)=\\sum_\\tau c_{\\sigma\\tau}\\,\\sigma\\tau(x)=w$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#torsors\">Galois cohomology and Brauer groups</a> · $H^1$ classifies torsors and twisted forms</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#extensions\">Galois cohomology and Brauer groups</a> · $H^2$ and group extensions</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#cup-product\">Galois cohomology and Brauer groups</a> · Cup product and Tate local duality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -42,7 +45,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois.html#galois\">Field extensions and automorphisms</a></li>\n    <li><a href=\"./galois.html#solvable\">Fundamental theorem of Galois theory</a></li>\n    <li><a href=\"./group-cohomology.html#h1\">$H^1$, crossed homomorphisms, and Hilbert 90</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#extensions\">Galois cohomology and Brauer groups</a> · Obstructions in $H^2$</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#torsors\">Galois cohomology and Brauer groups</a> · Torsors and twisted forms</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -51,23 +74,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"torsors\">\n<h2>2. $H^1$ classifies torsors and twisted forms</h2>\n\n<p>Let $A$ be a $G$-group (possibly non-abelian). A <strong>$G$-torsor under $A$</strong> is a non-empty set $X$ with commuting actions of $G$ and $A$ such that $A$ acts simply transitively. The trivial torsor is $A$ acting on itself; a torsor is trivial iff it has a $G$-fixed point.</p>\n\n<p>Picking a base point $x_0\\in X$ (after passing to $\\bar K$ if necessary) defines a 1-cocycle $\\varphi:G\\to A$ by $g\\cdot x_0 = \\varphi(g)\\cdot x_0$. Changing the base point changes $\\varphi$ by a coboundary. The result:</p>\n\n<div class=\"ok\"><strong>Galois descent.</strong> Isomorphism classes of $G$-torsors under $A$ are in bijection with the pointed cohomology set $H^1(G,A)$. The trivial class is the trivial torsor.</div>\n\n<p>The deep payoff is the <em>Galois descent</em> dictionary. Suppose $X$ is a $K$-object (vector space, algebra, quadratic form, variety, …) and $X_{\\bar K}=X\\otimes_K\\bar K$ is its base change to the algebraic closure. The set of $K$-objects $Y$ with $Y_{\\bar K}\\cong X_{\\bar K}$ — the <em>$\\bar K/K$-twisted forms</em> of $X$ — is identified with</p>\n$$H^1(G_K,\\,\\mathrm{Aut}(X_{\\bar K})).$$\n\n<p>Here are the canonical examples:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>$X_{\\bar K}$ object</th><th>$\\mathrm{Aut}$</th><th>Twisted forms</th></tr></thead>\n  <tbody>\n    <tr><td>$\\bar K^n$ (vector space)</td><td>$\\mathrm{GL}_n(\\bar K)$</td><td>only $K^n$ &mdash; $H^1=1$</td></tr>\n    <tr><td>$M_n(\\bar K)$ (matrix algebra)</td><td>$\\mathrm{PGL}_n(\\bar K)$</td><td>central simple $K$-algebras of degree $n$</td></tr>\n    <tr><td>$(\\bar K^n,q_0)$ (quad. form)</td><td>$\\mathrm{O}(q_0)$</td><td>quadratic forms over $K$ of same rank/disc.</td></tr>\n    <tr><td>elliptic curve $E_{\\bar K}$</td><td>$\\mathrm{Aut}(E_{\\bar K})$</td><td>twists of $E$ over $K$</td></tr>\n  </tbody>\n</table>\n\n\n<p>The smallest case is $A=\\mu_2=\\{\\pm1\\}$ over a field $K$ of characteristic not $2$. For $d\\in K^\\times$ the two square roots of $d$ in $\\bar K$ form a torsor: $\\mu_2$ swaps them, and the Galois group permutes them. It is the double cover $\\Spec K[t]/(t^2-d)\\to\\Spec K$, and every $\\mu_2$-torsor over $K$ arises this way.</p>\n\n"
+          "html": "<section id=\"torsors\">\n<h2>2. Copies without a starting point</h2>\n<p>Look at the equation $x^n=a$ with a rational number $a\\ne0$. Its $n$ complex solutions form a regular polygon. Two different groups act on them.</p>\n<ul><li>The numbers $\\zeta$ with $\\zeta^n=1$ form the group $\\mu_n$. They act by multiplication. This turns the polygon, and it leads each solution to each other one.</li>\n<li>The symmetries of the field of all algebraic numbers permute the solutions. We write $G_{\\mathbb Q}$ for their group. Two solutions are in the same group of dots below if such a symmetry leads one to the other. Each group belongs to one factor of $x^n-a$ over $\\mathbb Q$.</li></ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gcb-mu2-torsor-visualizer",
+          "slug": "descent-planes",
           "params": {
-            "widgetId": "w-tor",
-            "title": "When does $t^2=d$ become the trivial torsor?",
-            "hint": "pick $d$ and a field $K$: are the two square roots of $d$ already in $K$?",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"tor-pick\">$d$</label>\n    <select id=\"tor-pick\"><option>4</option><option value=\"-1\" selected>−1</option><option>2</option><option value=\"-2\">−2</option><option value=\"-4\">−4</option><option>5</option><option>8</option></select>\n    <label for=\"tor-field\">field $K$</label>\n    <select id=\"tor-field\"><option value=\"Q\">ℚ</option><option value=\"i\">ℚ(i)</option><option value=\"s2\">ℚ(√2)</option><option value=\"R\">ℝ</option><option value=\"Q5\">ℚ₅</option></select>\n  </div>\n  <svg id=\"tor-svg\" viewBox=\"0 0 640 270\" width=\"640\" height=\"270\"><title>The two square roots of d over an algebraic closure, above the single point Spec K</title></svg>\n  <div id=\"tor-teach\"></div>",
-            "sectionComment": "=============================== SECTION 2: μ₂-torsors over several fields ===============================",
-            "bodyScript": "  const svg = $('#tor-svg'), sel = $('#tor-pick'), fld = $('#tor-field');\n  if(!svg) return;\n  const NAME = { Q:'ℚ', i:'ℚ(i)', s2:'ℚ(√2)', R:'ℝ', Q5:'ℚ₅' };\n  const TEX = { Q:'\\\\mathbb Q', i:'\\\\mathbb Q(i)', s2:'\\\\mathbb Q(\\\\sqrt2)', R:'\\\\mathbb R', Q5:'\\\\mathbb Q_5' };\n  const root = n => { const r = Math.round(Math.sqrt(Math.abs(n))); return n >= 0 && r*r === n ? r : null; };\n  // Is d a square in K, and why. In Q(√m): exactly when d or d·m is a square in Q.\n  function square(d,K){\n    if(root(d) !== null) return {yes:true, why:'$' + d + '=' + root(d) + '^2$ already in $\\\\mathbb Q$'};\n    if(K === 'R') return d > 0 ? {yes:true, why:'positive numbers have real square roots'} : {yes:false, why:'squares in $\\\\mathbb R$ are not negative'};\n    if(K === 'i' || K === 's2'){\n      const m = K === 'i' ? -1 : 2, r = root(d*m);\n      if(r !== null){ const c = r/Math.abs(m); return {yes:true, why:'$' + d + '=(' + (c === 1 ? '' : c) + (K === 'i' ? 'i' : '\\\\sqrt2') + ')^2$'}; }\n      return {yes:false, why:'neither $' + d + '$ nor $' + d + '\\\\cdot(' + m + ')=' + d*m + '$ is a square in $\\\\mathbb Q$'};\n    }\n    if(K === 'Q5'){\n      if(d % 5 === 0) return {yes:false, why:'$5$ divides $' + d + '$ an odd number of times'};\n      const u = ((d % 5) + 5) % 5, r = [1,2].find(x=>x*x % 5 === u);\n      return r ? {yes:true, why:'$' + d + '\\\\equiv ' + r + '^2 \\\\pmod 5$, and Hensel’s lemma lifts the root to $\\\\mathbb Q_5$'} : {yes:false, why:'$' + d + '\\\\equiv ' + u + '$ is not a square mod $5$'};\n    }\n    return {yes:false, why:'$' + d + '$ is not the square of a rational number'};\n  }\n  let shown = false;\n  const D = () => +sel.value, sq = () => square(D(), fld.value);\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'font-size':14,fill:'var(--ink)','text-anchor':'middle',...o}); t.textContent = s; svg.appendChild(t); }\n  const ink = h => 'color-mix(in srgb, ' + h + ' var(--accent-text-mix), var(--ink))';\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const d = String(D()).replace('-','−'), yes = sq().yes, y = 100, xL = 240, xR = 400;\n    // closed points of Spec K[t]/(t² − d): one oval per Galois orbit\n    if(shown && yes) for(const x of [xL,xR]) svg.appendChild(SVG('ellipse',{cx:x,cy:y+6,rx:48,ry:30,fill:'none',stroke:'var(--green)','stroke-width':2}));\n    if(shown && !yes) svg.appendChild(SVG('ellipse',{cx:320,cy:y+6,rx:136,ry:34,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    if(shown) text(480,y+11,yes ? 'two points of the cover' : 'one point of the cover',{'text-anchor':'start',fill:ink(yes ? 'var(--green)' : 'var(--pink)')});\n    for(const [x,s] of [[xL,''],[xR,'−']]){\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:6,fill:'var(--yellow)'}));\n      text(x,y+24,s + '√' + (D() < 0 ? '(' + d + ')' : d));\n    }\n    drawArrow(svg,[xL,y],[xR,y],{color:'var(--cyan)',markerId:'arr-tor-a',curve:-64,pad1:9,pad2:10});\n    drawArrow(svg,[xR,y],[xL,y],{color:'var(--cyan)',markerId:'arr-tor-b',curve:44,pad1:9,pad2:10});\n    text(320,44,'μ₂ always swaps them: t ↦ −t',{fill:ink('var(--cyan)')});\n    if(shown) text(320,162,yes ? 'every Galois automorphism over ' + NAME[fld.value] + ' fixes both' : 'some Galois automorphism over ' + NAME[fld.value] + ' swaps them',{fill:ink('var(--violet)')});\n    drawArrow(svg,[320,172],[320,232],{color:'var(--mute)',markerId:'arr-tor-pr',pad1:2,pad2:8});\n    svg.appendChild(SVG('circle',{cx:320,cy:236,r:5,fill:'var(--mute)'}));\n    text(334,241,'Spec ' + NAME[fld.value],{'text-anchor':'start',fill:'var(--mute)'});\n  }\n  const prompt = () => 'Over $K=' + TEX[fld.value] + '$, is the $\\\\mu_2$-torsor $t^2=' + D() + '$ trivial?';\n  const ask = MVTeach.commit('#tor-teach', {\n    prompt:prompt(),\n    options:[{value:true,label:'trivial: it has a $K$-point'},{value:false,label:'not trivial: no $K$-point'}],\n    answer:()=>sq().yes,\n    explain:yes=>'<strong>' + (yes ? 'Trivial' : 'Not trivial') + '</strong>, since ' + sq().why + '. The class of $' + D() + '$ in $H^1(K,\\\\mu_2)=K^\\\\times/(K^\\\\times)^2$ is ' + (yes ? 'trivial.' : 'not trivial.'),\n    onReveal:()=>{ shown = true; draw(); }, onHide:()=>{ shown = false; draw(); }\n  });\n  function change(){ ask.reset(); ask.setPrompt(prompt()); draw(); }\n  sel.addEventListener('change',change); fld.addEventListener('change',change);\n  draw();"
+            "widgetId": "w-bu-points",
+            "title": "Which solutions belong together?",
+            "hint": "choose $n$ and $a$; same color: solutions that a symmetry of the numbers can exchange; yellow ring: one solution, which you can multiply by $\\zeta=e^{2\\pi i/n}$ or reflect by complex conjugation; the size of the polygon is always drawn the same",
+            "figure": "points",
+            "controls": "<div class=\"row\" id=\"bu-n\" role=\"group\" aria-label=\"The exponent n\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"6\">$6$</button></div><div class=\"row\"><label for=\"bu-r\">$a$</label><input id=\"bu-r\" type=\"range\" min=\"0\" max=\"15\" step=\"1\" value=\"8\" aria-label=\"The number a\"><span id=\"bu-r-v\" class=\"small\"></span></div><div class=\"row\" id=\"bu-m\" role=\"group\" aria-label=\"Move the yellow ring\"><button type=\"button\" data-v=\"z\">times $\\zeta$</button><button type=\"button\" data-v=\"c\">reflect</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Hilbert 90 reappears as a special case: $H^1(K,\\mathrm{GL}_n(\\bar K))=1$ — the only $\\bar K/K$-twisted form of $K^n$ as a vector space is $K^n$ itself. But when we mod out by scalars to get $\\mathrm{PGL}_n$, the $H^1$ explodes into the central simple $K$-algebras of degree $n$ — the <em>Brauer group</em>, in §4.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $a=1$ the solution $x=1$ is a natural starting point. For $a=2$ there is no such point. We say that the solutions form a <strong>torsor</strong> of $\\mu_n$: the group moves each point to each other one in exactly one way, but no point is the first one. A torsor with a rational point is called trivial.</p>\n<p>A torsor gives a cocycle. Choose a solution $x$. A symmetry $\\sigma$ leads it to another solution, so $\\sigma(x)=c_\\sigma^{-1}x$ with $c_\\sigma\\in\\mu_n$. If we choose another solution, $c$ changes by a trivial cocycle. So we get</p>\n<div class=\"ok\"><strong>Theorem.</strong> The torsors of a group $A$ over $K$, up to isomorphism, correspond to the elements of $H^1(G_K,A)$. The trivial torsor corresponds to the trivial cocycle.</div>\n<p>Here $G_K$ is infinite. We only allow cocycles that depend on a finite extension of $K$. The group $A$ may also be non-commutative, but then $H^1$ is only a set.</p>\n<p>From Theorem 90 it follows that $H^1(G_K,\\mu_n)=K^\\times/(K^\\times)^n$, if $n\\ne0$ in $K$: each torsor of $\\mu_n$ is given by an equation $x^n=a$, and $a$ and $a\\,b^n$ give the same one.</p>\n<p>The same idea describes objects that become equal over a larger field. If $X$ is an object over $K$ with the symmetry group $A$, the objects that become isomorphic to $X$ over the larger field correspond to $H^1(G_K,A)$. They are called <strong>twisted forms</strong> of $X$. For a vector space $A$ is the group of invertible matrices, and $H^1$ has only one element. So vector spaces have no twisted forms. In section 4 we see an object that has many.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -76,11 +110,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#brauer\">Galois cohomology and Brauer groups</a> · Brauer group $\\mathrm{Br}(K) = H^2(K,\\bar K^\\times)$</div>\n    <div><a href=\"./linear-algebraic-groups.html#fields\">Linear algebraic groups</a> · Algebraic groups over other fields</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#cup-product\">Galois cohomology and Brauer groups</a> · Cup product and local Tate duality</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#brauer\">Galois cohomology and Brauer groups</a> · Quaternion algebras and the Brauer group</div>\n    <div><a href=\"./linear-algebraic-groups.html#fields\">Linear algebraic groups</a> · Algebraic groups over other fields</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -89,31 +131,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"extensions\">\n<h2>3. $H^2$ classifies central extensions</h2>\n\n<p>A <strong>central extension</strong> of $G$ by an abelian group $A$ is a short exact sequence</p>\n$$1\\;\\to\\;A\\;\\to\\;E\\;\\xrightarrow{\\pi}\\;G\\;\\to\\;1$$\n<p>with $A\\subseteq Z(E)$. Choose a set-theoretic section $s:G\\to E$ with $s(1)=1$; the failure of $s$ to be a homomorphism is recorded by</p>\n$$s(g)\\,s(h)\\;=\\;c(g,h)\\cdot s(gh),\\qquad c:G\\times G\\to A.$$\n<p>Associativity in $E$ forces $c$ to be a 2-cocycle; changing the section by $s\\mapsto a\\cdot s$ for $a:G\\to A$ changes $c$ by the coboundary $da$.</p>\n\n<div class=\"ok\"><strong>Schreier's theorem.</strong> Equivalence classes of central extensions $1\\to A\\to E\\to G\\to 1$ are in bijection with $H^2(G,A)$. The split extension corresponds to the zero class.</div>\n\n<p>The case $A=\\mathbb{C}^\\times$ is special: $H^2(G,\\mathbb{C}^\\times)=:M(G)$ is the <strong>Schur multiplier</strong> of $G$, and it controls projective representations. Every projective rep $\\rho:G\\to\\mathrm{PGL}(V)$ lifts to a linear rep of a central extension by some element of $M(G)$; for finite simple $G$ this is the universal cover (the <em>Schur cover</em>).</p>\n\n"
+          "html": "<section id=\"extensions\">\n<h2>3. Fitting a field into a larger one</h2>\n<p>The field $\\mathbb Q(\\sqrt d)$ has a symmetry group with two elements, if $d$ is not a square. Is there a larger field that contains it and whose symmetry group is the cyclic group $C_4$ with four elements? If $d=x^2+y^2$ with $x,y\\ne0$, we can add the root of $d+x\\sqrt d$. This works, because the product <p style=\"text-align:center\">$\\displaystyle (d+x\\sqrt d)(d-x\\sqrt d)=d^2-x^2d=d\\,y^2$</p> is $d$ times a square.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gcb-central-extension-browser",
+          "slug": "descent-planes",
           "params": {
-            "widgetId": "w-ext",
-            "title": "2-cocycles and Schur multipliers",
-            "hint": "browse representative central extensions",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"ext-pick\">extension $1\\to A\\to E\\to G\\to 1$:</label>\n    <select id=\"ext-pick\">\n      <option value=\"V4\" selected>$\\mathbb{Z}/2 \\to V_4 \\to \\mathbb{Z}/2$ (split)</option>\n      <option value=\"C4\">$\\mathbb{Z}/2 \\to C_4 \\to \\mathbb{Z}/2$ (nonsplit)</option>\n      <option value=\"Q8\">$\\mathbb{Z}/2 \\to Q_8 \\to V_4$ (Schur cover)</option>\n      <option value=\"An\">$\\mathbb{Z}/2 \\to 2.A_n \\to A_n$ (binary alternating)</option>\n      <option value=\"Heis\">$\\mathbb{Z}/p \\to H_p \\to (\\mathbb{Z}/p)^2$ (Heisenberg)</option>\n    </select>\n  </div>\n  <svg id=\"ext-svg\" viewBox=\"0 0 720 240\" width=\"720\" height=\"240\"><title>2-cocycle / extension picker</title></svg>\n  <div class=\"readout\" id=\"ext-out\">…</div>\n  <div class=\"row\"><span class=\"small\">For abelian $G=\\mathbb{Z}/2$: $H^2(\\mathbb{Z}/2,\\mathbb{Z}/2)=\\mathbb{Z}/2$ — exactly two extension classes ($V_4$ and $C_4$). For $G=V_4$: $M(V_4)=\\mathbb{Z}/2$, the nontrivial cover is $Q_8$. For $G=A_n$ ($n\\geq 4$): $M(A_n)=\\mathbb{Z}/2$ except $A_6,A_7$ where it is $\\mathbb{Z}/6$.</span></div>",
-            "sectionComment": "=============================== SECTION 3: 2-cocycles ===============================",
-            "bodyScript": "  const svg = $(\"#ext-svg\"), sel = $(\"#ext-pick\"), out = $(\"#ext-out\");\n  if(!svg) return;\n  const data = {\n    V4: {\n      label: \"V_4 = Z/2 x Z/2\",\n      A: \"Z/2\", G: \"Z/2\", E: \"V_4\",\n      cocycle: \"c(sigma, sigma) = 0  (split)\",\n      classH2: \"[c] = 0  in  H^2(Z/2, Z/2) = Z/2\",\n      schur: \"Trivial cocycle -- s: Z/2 -> V_4 is a homomorphism, so E = A x G.\"\n    },\n    C4: {\n      label: \"C_4\",\n      A: \"Z/2\", G: \"Z/2\", E: \"C_4\",\n      cocycle: \"c(sigma, sigma) = a  (the nonzero element of Z/2)\",\n      classH2: \"[c] != 0  in  H^2(Z/2, Z/2) = Z/2\",\n      schur: \"s(sigma)^2 = a*s(1) = a, so s(sigma) has order 4 in E -- E = C_4.\"\n    },\n    Q8: {\n      label: \"Q_8 (Hamilton's quaternion group of order 8)\",\n      A: \"Z/2 (= centre)\", G: \"V_4\", E: \"Q_8\",\n      cocycle: \"c(i, j) = -1, c(i, i) = -1, ...  (representative 2-cocycle)\",\n      classH2: \"[c] != 0 in M(V_4) = H^2(V_4, C^*) = Z/2  -- the Schur cover\",\n      schur: \"Every irreducible projective rep of V_4 lifts via Q_8 -- the standard 2-dim spin rep.\"\n    },\n    An: {\n      label: \"Binary alternating 2.A_n  (n >= 4)\",\n      A: \"Z/2 = Z(2.A_n)\", G: \"A_n\", E: \"2.A_n\",\n      cocycle: \"Schur cover cocycle (universal nontrivial extension)\",\n      classH2: \"[c] generates M(A_n) = Z/2  for n != 6,7  (and Z/6 for n = 6,7)\",\n      schur: \"Spin reps of A_n live on 2.A_n.  Compare the Spin double cover SO(n) -> SO^+.\"\n    },\n    Heis: {\n      label: \"Heisenberg H_p  (mod p)\",\n      A: \"Z/p\", G: \"(Z/p)^2\", E: \"H_p (3 x 3 upper unitriangular)\",\n      cocycle: \"c((a1,b1), (a2,b2)) = a1 b2  (alternating bilinear)\",\n      classH2: \"[c] generates the line in H^2((Z/p)^2, Z/p) = Z/p  given by symplectic forms\",\n      schur: \"H_p / Z(H_p) = (Z/p)^2; the central Z/p records the symplectic pairing.\"\n    }\n  };\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const d = data[sel.value];\n    const W = 720;\n    drawNode(svg, 130, 110, d.A, {r:30, fill:\"var(--panel2)\", stroke:\"var(--green)\", fontSize:12});\n    drawNode(svg, 360, 110, d.E, {r:36, fill:\"var(--panel2)\", stroke:\"var(--yellow)\", fontSize:13});\n    drawNode(svg, 590, 110, d.G, {r:30, fill:\"var(--panel2)\", stroke:\"var(--blue)\", fontSize:12});\n    drawArrow(svg, [160, 110], [325, 110], {color:\"var(--ink)\", markerId:\"arr-aE\", label:\"i\"});\n    drawArrow(svg, [395, 110], [560, 110], {color:\"var(--ink)\", markerId:\"arr-Eg\", label:\"pi\"});\n    const t = SVG(\"text\", {x:W/2, y:50, \"text-anchor\":\"middle\", \"font-size\":15, fill:\"var(--yellow)\", \"font-weight\":600});\n    t.textContent = d.label;\n    svg.appendChild(t);\n    const t2 = SVG(\"text\", {x:W/2, y:185, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"});\n    t2.textContent = \"1 -> A -> E -> G -> 1  (central extension)\";\n    svg.appendChild(t2);\n    out.textContent = `Cocycle:  ${d.cocycle}\\n${d.classH2}\\n\\n${d.schur}`;\n  }\n  sel.addEventListener(\"change\", render);\n  render();"
+            "widgetId": "w-bu-sum",
+            "title": "Can the symmetry have order four?",
+            "hint": "choose $d$; blue: the circle $x^2+y^2=d$; green: its points with whole coordinates",
+            "figure": "sum",
+            "controls": "<div class=\"row\"><label for=\"bu-d\">$d$</label><input id=\"bu-d\" type=\"range\" min=\"0\" max=\"28\" step=\"1\" value=\"1\" aria-label=\"The number d\"><span id=\"bu-d-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./group-cohomology.html#h2\">$H^2$ classifies group extensions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If $d$ is not a square, then $\\mathbb Q(\\sqrt d)$ lies in a field with the symmetry group $C_4$ exactly if $d$ is a sum of two squares.</div>\n<p>One direction we have seen. For the other one, let $\\sigma$ generate $C_4$. The field is generated by a root $r$ of some $\\alpha\\in\\mathbb Q(\\sqrt d)$, and $\\sigma^2(r)=-r$. Let $s=r\\,\\sigma(r)$. Then $\\sigma(s)=\\sigma(r)\\cdot(-r)=-s$, so $s=y\\sqrt d$ with a rational $y$. The square is $\\alpha\\,\\sigma(\\alpha)=d\\,y^2$. If $\\alpha=u+v\\sqrt d$, this says $u^2-dv^2=dy^2$. So $u^2=d(v^2+y^2)$, and $d$ is a quotient of $u^2$ and a sum of two squares. Such a number is again a sum of two rational squares.</p>\n<p>What stands in the way for $d=3$? The group $C_4$ is an extension of $C_2$ by $\\{1,-1\\}$. We have a map $G_{\\mathbb Q}\\to C_2$ and want to lift it to $C_4$. For each $\\sigma$ we can choose a lift, but the product of two lifts may be wrong by a sign $c_{\\sigma,\\tau}$. These signs form a cocycle with two indices. If we can remove them by other choices, there is a homomorphism to $C_4$. So the obstruction is an element of a second group, <p style=\"text-align:center\">$\\displaystyle H^2(G_{\\mathbb Q},\\{1,-1\\}) .$</p> In general <a href=\"./group-cohomology.html#h2\">$H^2(G,A)$</a> describes the extensions of $G$ by a commutative group $A$. Its zero element is the extension in which $G$ has a homomorphic lift.</p>\n<p>Which group extension appears here? We will see that the obstruction is an algebra, and that it has the name $(d,-1)$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#brauer\">Galois cohomology and Brauer groups</a> · Brauer group $\\mathrm{Br}(K) = H^2(K,\\bar K^\\times)$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -122,7 +167,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./group-cohomology.html#h2\">$H^2$ classifies group extensions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#brauer\">Galois cohomology and Brauer groups</a> · Quaternion algebras and the Brauer group</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -131,23 +196,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"brauer\">\n<h2>4. The Brauer group $\\mathrm{Br}(K)=H^2(K,\\bar K^\\times)$</h2>\n\n<p>A <strong>central simple $K$-algebra (CSA)</strong> is a finite-dimensional $K$-algebra $A$ whose centre is exactly $K$ and which has no two-sided ideals besides $0$ and $A$. By Wedderburn, every CSA is $A\\cong M_n(D)$ for a unique <em>central division algebra</em> $D/K$. Two CSAs $A,B$ are <em>Brauer-equivalent</em>, $A\\sim B$, iff $M_m(A)\\cong M_n(B)$ for some $m,n$ — iff they have isomorphic underlying division algebras.</p>\n\n<p>The set of equivalence classes forms a group under $\\otimes_K$: this is the <strong>Brauer group</strong> $\\mathrm{Br}(K)$, with identity the class of $K$ (i.e. $M_n(K)$ for any $n$) and inverse $[A]^{-1}=[A^{\\mathrm{op}}]$.</p>\n\n<div class=\"ok\"><strong>Cohomological Brauer.</strong> There is a canonical isomorphism\n$$\\mathrm{Br}(K)\\;\\cong\\;H^2(\\Gal(\\bar K/K),\\bar K^\\times).$$\nThe map sends a CSA $A$ to the cocycle that records the twisting of $A\\otimes_K\\bar K\\cong M_n(\\bar K)$ as $G_K$ acts.</div>\n\n<p>The most explicit families of Brauer classes are the <em>cyclic algebras</em>. Suppose $\\mu_n\\subset K$ and $a,b\\in K^\\times$. The <strong>cyclic algebra</strong> $(a,b)_n$ is the $K$-algebra generated by $x,y$ subject to</p>\n$$x^n=a,\\qquad y^n=b,\\qquad yx=\\zeta_n\\,xy,$$\n<p>where $\\zeta_n$ is a primitive $n$th root of unity. It has dimension $n^2$ over $K$ and represents the cup product $\\bar a\\cup\\bar b\\in H^2(K,\\mu_n\\otimes\\mu_n)\\cong H^2(K,\\mu_n)$ of $\\bar a,\\bar b\\in K^\\times/(K^\\times)^n=H^1(K,\\mu_n)$.</p>\n\n"
+          "html": "<section id=\"brauer\">\n<h2>4. Algebras that look like matrices</h2>\n<p>In 1843 William Rowan Hamilton found the quaternions: numbers $x+yi+zj+wk$ with $i^2=j^2=-1$ and $k=ij=-ji$. We can replace the two numbers $-1$. For $a,b\\in K$, both not $0$, the <strong>quaternion algebra</strong> $(a,b)$ is given by <p style=\"text-align:center\">$\\displaystyle i^2=a,\\qquad j^2=b,\\qquad k=ij=-ji .$</p> Over the complex numbers it is always the algebra of all $2\\times2$ matrices. Over $K$ there are two cases (we assume $2\\ne0$ in $K$).</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $ax^2+by^2=z^2$ has a solution in $K$ other than $(0,0,0)$, then $(a,b)$ is the algebra of $2\\times2$ matrices. If not, each element of $(a,b)$ except $0$ has an inverse.</div>\n<p>We ask for solutions with $z=1$. They are points with rational coordinates on a conic section.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gcb-cyclic-algebra-tester",
+          "slug": "descent-planes",
           "params": {
-            "widgetId": "w-br",
-            "title": "Cyclic algebras & Brauer classes",
-            "hint": "test when $(a,b)_n$ is split",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"br-field\">field $K$:</label>\n    <select id=\"br-field\">\n      <option value=\"R\" selected>$\\mathbb{R}$</option>\n      <option value=\"Q3\">$\\mathbb{Q}_3$ (Hilbert symbol)</option>\n      <option value=\"Q5\">$\\mathbb{Q}_5$</option>\n      <option value=\"C\">$\\mathbb{C}$ (everything trivial)</option>\n    </select>\n    <label for=\"br-n\">$n=$</label>\n    <select id=\"br-n\"><option value=\"2\" selected>2</option></select>\n  </div>\n  <div class=\"row\">\n    <label for=\"br-a\">$a=$</label>\n    <input id=\"br-a\" type=\"number\" value=\"-1\" size=\"4\">\n    <label for=\"br-b\">$b=$</label>\n    <input id=\"br-b\" type=\"number\" value=\"-1\" size=\"4\">\n  </div>\n  <div class=\"readout\" id=\"br-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Over $\\mathbb{R}$: $(a,b)_2 = \\mathbb{H}$ (quaternions) iff $a,b<0$, else split. Over $\\mathbb{Q}_p$ for odd $p$: the Hilbert symbol $(a,b)_p$ takes values in $\\{0,1/2\\}\\subset\\mathbb{Q}/\\mathbb{Z}$; reciprocity globalises to $\\sum_v(a,b)_v=0$.</span></div>",
-            "sectionComment": "=============================== SECTION 4: cyclic algebras ===============================",
-            "bodyScript": "  const fSel = $(\"#br-field\"), nSel = $(\"#br-n\");\n  const aIn = $(\"#br-a\"), bIn = $(\"#br-b\"), out = $(\"#br-out\");\n  if(!fSel) return;\n\n  function legendre(u, p){\n    u = ((u % p) + p) % p;\n    if(u === 0) return 0;\n    let r = 1;\n    let base = u, e = (p-1)/2;\n    while(e > 0){\n      if(e & 1) r = (r * base) % p;\n      base = (base * base) % p;\n      e = Math.floor(e/2);\n    }\n    return r === 1 ? 1 : -1;\n  }\n  function vp(n, p){\n    n = Math.abs(n);\n    if(n === 0) return 0;\n    let v = 0;\n    while(n % p === 0){ n = n / p; v++; }\n    return v;\n  }\n  function hilbertSymbolOdd(a, b, p){\n    if(a === 0 || b === 0) return 0;\n    const va = vp(a, p), vb = vp(b, p);\n    const ua = a / Math.pow(p, va), ub = b / Math.pow(p, vb);\n    const eps = ((p - 1) / 2) % 2;\n    let s = (((va * vb) % 2) * eps) % 2;\n    let term = Math.pow(legendre(ua, p), vb) * Math.pow(legendre(ub, p), va);\n    const sign = ((s === 1) ? -1 : 1) * term;\n    return sign === 1 ? 0 : 0.5;\n  }\n\n  function compute(){\n    const f = fSel.value, n = parseInt(nSel.value);\n    const a = parseFloat(aIn.value), b = parseFloat(bIn.value);\n    const lines = [];\n    let kLabel = \"K\";\n    if(f === \"R\") kLabel = \"R\";\n    else if(f === \"C\") kLabel = \"C\";\n    else if(f === \"Q3\") kLabel = \"Q_3\";\n    else if(f === \"Q5\") kLabel = \"Q_5\";\n    lines.push(`Cyclic algebra (a,b)_n with a=${a}, b=${b}, n=${n} over K = ${kLabel}.`);\n    lines.push(\"\");\n    if(f === \"C\"){\n      lines.push(\"K = C: every CSA is a matrix algebra. (a,b)_n is split, [(a,b)_n] = 0 in Br(C) = 0.\");\n    } else if(f === \"R\"){\n      const split = !(a < 0 && b < 0);\n      lines.push(`Real Hilbert symbol (a,b)_inf = ${split ? \"+1\" : \"-1\"}.`);\n      lines.push(split ? \"Algebra is split: (a,b)_2 ~ M_2(R).\" : \"Algebra is not split: (a,b)_2 ~ H (Hamilton quaternions).\");\n      lines.push(`Class [(a,b)_2] = ${split ? \"0\" : \"1/2\"} in Br(R) = Z/2.`);\n    } else {\n      const p = (f === \"Q3\") ? 3 : 5;\n      const ai = Math.round(a), bi = Math.round(b);\n      if(ai === 0 || bi === 0){\n        lines.push(\"Need nonzero a and b.\");\n      } else {\n        const inv = hilbertSymbolOdd(ai, bi, p);\n        lines.push(`Local invariant inv_${p} (a,b)_2 = ${inv === 0 ? \"0\" : \"1/2\"}  in  Br(Q_${p}) = Q/Z.`);\n        lines.push(inv === 0 ? `(a,b)_2 is split locally at p=${p}.` : `(a,b)_2 is the local quaternion division algebra at p=${p}.`);\n      }\n    }\n    out.textContent = lines.join(\"\\n\");\n  }\n  fSel.addEventListener(\"change\", compute);\n  nSel.addEventListener(\"change\", compute);\n  aIn.addEventListener(\"input\", compute);\n  bIn.addEventListener(\"input\", compute);\n  compute();"
+            "widgetId": "w-bu-conic",
+            "title": "Is there a rational point?",
+            "hint": "choose $a$ and $b$; blue: the curve $ax^2+by^2=1$; green: points with rational coordinates and a denominator up to $12$",
+            "figure": "conic",
+            "controls": "<div class=\"row\"><label for=\"bu-x\">$a$</label><input id=\"bu-x\" type=\"range\" min=\"0\" max=\"13\" step=\"1\" value=\"7\" aria-label=\"The number a\"><span id=\"bu-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"bu-y\">$b$</label><input id=\"bu-y\" type=\"range\" min=\"0\" max=\"13\" step=\"1\" value=\"7\" aria-label=\"The number b\"><span id=\"bu-y-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Some sample Brauer-group computations: $\\mathrm{Br}(\\bar K)=0$ (algebraically closed); $\\mathrm{Br}(\\mathbb{F}_q)=0$ (Wedderburn — no finite division ring beyond a field); $\\mathrm{Br}(\\mathbb{R})=\\mathbb{Z}/2$ (matrix algebras and quaternions $\\mathbb{H}$); $\\mathrm{Br}(\\mathbb{Q}_p)=\\mathbb{Q}/\\mathbb{Z}$ (the local invariant of CFT); for a number field $K$, the Hasse–Brauer–Noether sequence</p>\n$$0\\to\\mathrm{Br}(K)\\to\\bigoplus_v\\mathrm{Br}(K_v)\\xrightarrow{\\,\\sum\\mathrm{inv}_v\\,}\\mathbb{Q}/\\mathbb{Z}\\to 0$$\n<p>says: a Brauer class is determined by its local invariants, which sum to zero — reciprocity in cohomological clothing.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>One half of the proof: if $z^2=ax^2+by^2$, then $(z+xi+yj)(z-xi-yj)=z^2-ax^2-by^2=0$. So two elements different from $0$ have the product $0$, and there is no division.</p>\n<p>A <strong>central simple algebra</strong> over $K$ is an algebra of finite dimension that becomes the algebra of all $n\\times n$ matrices over some larger field. So these algebras are the twisted forms of the matrices. The symmetries of the matrix algebra are $X\\mapsto gXg^{-1}$, by a theorem of Skolem and Noether.</p>\n<p>Joseph Wedderburn showed in 1907 that each such algebra consists of all matrices of some size over a division algebra $D$. In a division algebra each element except $0$ has an inverse. We say that two algebras are equivalent if they have the same $D$. The <a href=\"./commutative-algebra.html\">tensor product</a> makes the classes a group, the <strong>Brauer group</strong> $\\mathrm{Br}(K)$, named after Richard Brauer. The matrices are its zero element.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $\\mathrm{Br}(K)\\cong H^2(G_K,\\bar K^\\times)$, where $\\bar K$ is the largest field we get from $K$ by adding roots of separable polynomials.</div>\n<p>Some examples:</p>\n<ul><li>$\\mathrm{Br}(\\mathbb C)=0$, and $\\mathrm{Br}(K)=0$ for each finite field $K$.</li>\n<li>$\\mathrm{Br}(\\mathbb R)$ has two elements: the matrices and Hamilton's quaternions.</li>\n<li>For the numbers $\\mathbb Q_p$ of section 5 we have $\\mathrm{Br}(\\mathbb Q_p)\\cong\\mathbb Q/\\mathbb Z$ (Helmut Hasse, around 1931).</li></ul>\n<p>In the Brauer group we have $(a,b)+(a,c)=(a,bc)$. So $2\\,(a,b)=(a,b^2)=0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -156,11 +232,76 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#applications\">Galois cohomology and Brauer groups</a> · Applications: Hasse principle, Selmer, descent</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#cup-product\">Galois cohomology and Brauer groups</a> · Cup product and Tate local duality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#places\">Galois cohomology and Brauer groups</a> · Local values of an algebra</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"places\">\n<h2>5. One prime at a time</h2>\n<p>It is hard to see if $ax^2+by^2=z^2$ has a rational solution. It is easy to see if it has a solution modulo all powers of a prime $p$. This is the same as a solution in the field $\\mathbb Q_p$ of the <a href=\"./p-adic-numbers.html\">$p$-adic numbers</a>. So for each prime $p$ we can decide if $(a,b)$ is a division algebra over $\\mathbb Q_p$. We do the same for $\\mathbb R$. The primes and $\\mathbb R$ together are called the <strong>places</strong> of $\\mathbb Q$.</p>\n<p>We give the algebra a value at each place: $0$ if it consists of matrices there, and $\\frac12$ if it is a division algebra.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "descent-planes",
+          "params": {
+            "widgetId": "w-bu-places",
+            "title": "Where does the algebra stay a division algebra?",
+            "hint": "choose $a$ and $b$; in each disk: the place, and below it the value of $(a,b)$; for these numbers all other primes have the value $0$",
+            "figure": "places",
+            "controls": "<div class=\"row\"><label for=\"bu-g\">$a$</label><input id=\"bu-g\" type=\"range\" min=\"0\" max=\"29\" step=\"1\" value=\"15\" aria-label=\"The number a\"><span id=\"bu-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"bu-h\">$b$</label><input id=\"bu-h\" type=\"range\" min=\"0\" max=\"29\" step=\"1\" value=\"15\" aria-label=\"The number b\"><span id=\"bu-h-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Albert, Brauer, Hasse, Noether, 1931 and 1932).</strong> An algebra is determined by its values at all places. Only finitely many values are not $0$, and their sum is a whole number. Every such choice of values occurs.</div>\n<p>For general algebras the value at a prime can be any element of $\\mathbb Q/\\mathbb Z$, and at $\\mathbb R$ it is $0$ or $\\frac12$. So we have the exact sequence <p style=\"text-align:center\">$\\displaystyle 0\\to\\mathrm{Br}(\\mathbb Q)\\to\\bigoplus_v\\mathrm{Br}(\\mathbb Q_v)\\to\\mathbb Q/\\mathbb Z\\to0 .$</p></p>\n<p>The first part has a consequence that Hermann Minkowski and Hasse knew before: if $ax^2+by^2=z^2$ has solutions other than zero at all places, it has a rational one. The statement about the sum contains the law of <a href=\"./quadratic-reciprocity.html\">quadratic reciprocity</a>. For two odd primes $p\\ne q$ the algebra $(p,q)$ can have the value $\\frac12$ only at $2$, $p$ and $q$. At $p$ this happens if $q$ is not a square modulo $p$, and at $q$ in the same way. At $2$ it happens if both primes have the form $4k+3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#hensel\">Hensel lifting</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#cup-product\">Galois cohomology and Brauer groups</a> · Cup product and local Tate duality</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#applications\">Galois cohomology and Brauer groups</a> · The Brauer–Manin obstruction</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "gcb-local-invariants",
+          "html": "<div class=\"quiz\" data-concept=\"gcb-local-invariants\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -169,23 +310,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cup-product\">\n<h2>5. Cup product and local Tate duality</h2>\n\n<p>The <strong>cup product</strong> on group cohomology is a graded-commutative product</p>\n$$H^p(G,M)\\;\\otimes\\;H^q(G,N)\\;\\xrightarrow{\\,\\cup\\,}\\;H^{p+q}(G,M\\otimes N).$$\n<p>Concretely, on cocycles: $(\\alpha\\cup\\beta)(g_1,\\dots,g_{p+q}) = \\alpha(g_1,\\dots,g_p)\\otimes(g_1\\cdots g_p)\\cdot\\beta(g_{p+1},\\dots,g_{p+q})$. It is graded-commutative on cohomology and natural in both modules.</p>\n\n<p>For a non-archimedean local field $K$ (e.g. $K=\\mathbb{Q}_p$) and a finite Galois module $M$, the dual module is $M^*=\\Hom(M,\\bar K^\\times)$. Cup product followed by the local invariant gives</p>\n$$H^i(K,M)\\;\\otimes\\;H^{2-i}(K,M^*)\\;\\xrightarrow{\\,\\cup\\,}\\;H^2(K,\\bar K^\\times)\\;\\xrightarrow{\\,\\mathrm{inv}\\,}\\;\\mathbb{Q}/\\mathbb{Z}.$$\n\n<div class=\"ok\"><strong>Local Tate duality.</strong> For $K$ a non-archimedean local field, $M$ finite of order prime to $\\mathrm{char}(K)$, and $0\\le i\\le 2$: the cup product pairing\n$$H^i(K,M)\\;\\times\\;H^{2-i}(K,M^*)\\;\\to\\;\\mathbb{Q}/\\mathbb{Z}$$\nis a perfect pairing of finite groups.</div>\n\n<p>This is the cohomological backbone of <em>local class field theory</em>: taking $M=\\mathbb{Z}/n$, $M^*=\\mu_n$ produces the perfect pairing $K^\\times/(K^\\times)^n\\times K^\\times/(K^\\times)^n\\to\\mu_n\\subset\\mathbb{Q}/\\mathbb{Z}$ — the Hilbert symbol.</p>\n\n"
+          "html": "<section id=\"cup-product\">\n<h2>6. A perfect pairing</h2>\n<p>Two torsors give an algebra: from $x^2=a$ and $x^2=b$ we get $(a,b)$. This is a special case of a product <p style=\"text-align:center\">$\\displaystyle H^1(G_K,M)\\times H^1(G_K,N)\\to H^2(G_K,M\\otimes N) ,$</p> the <strong>cup product</strong>. For cocycles $c$ and $d$ it is given by $c_\\sigma\\otimes\\sigma(d_\\tau)$.</p>\n<p>Let $K=\\mathbb Q_p$ with an odd prime $p$. Up to squares there are only four numbers in $\\mathbb Q_p$ except $0$: $1$, $u$, $p$ and $up$, where $u$ is a whole number that is not a square modulo $p$. The <strong>symbol</strong> $(a,b)$ is $1$ if the algebra consists of matrices, and $-1$ if not.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gcb-tate-pairing-table",
+          "slug": "descent-planes",
           "params": {
-            "widgetId": "w-cup",
-            "title": "Local Tate pairing for $K=\\mathbb{Q}_p$, $M=\\mu_2$",
-            "hint": "read the Hilbert symbol off the table",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"cup-p\">$p=$</label>\n    <select id=\"cup-p\"><option value=\"3\" selected>3</option><option value=\"5\">5</option><option value=\"7\">7</option></select>\n  </div>\n  <div class=\"row\">\n    <label for=\"cup-a\">$\\bar a\\in\\mathbb{Q}_p^\\times/(\\mathbb{Q}_p^\\times)^2$:</label>\n    <select id=\"cup-a\">\n      <option value=\"1\" selected>1 (unit, square)</option>\n      <option value=\"u\">u (unit nonsquare)</option>\n      <option value=\"p\">p (uniformiser)</option>\n      <option value=\"up\">up</option>\n    </select>\n    <label for=\"cup-b\">$\\bar b$:</label>\n    <select id=\"cup-b\">\n      <option value=\"1\">1</option>\n      <option value=\"u\">u</option>\n      <option value=\"p\" selected>p</option>\n      <option value=\"up\">up</option>\n    </select>\n  </div>\n  <svg id=\"cup-svg\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\"><title>local Tate pairing diagram</title></svg>\n  <div class=\"readout\" id=\"cup-out\">…</div>\n  <div class=\"row\"><span class=\"small\">For odd $p$: $\\mathbb{Q}_p^\\times/(\\mathbb{Q}_p^\\times)^2=\\{1,u,p,up\\}\\cong(\\mathbb{Z}/2)^2$. The Hilbert symbol $(\\bar a,\\bar b)=\\bar a\\cup\\bar b\\in H^2(\\mathbb{Q}_p,\\mu_2)\\cong\\tfrac{1}{2}\\mathbb{Z}/\\mathbb{Z}$ records whether the cyclic algebra $(a,b)_2$ is split (0) or quaternion (1/2).</span></div>",
-            "sectionComment": "=============================== SECTION 5: Tate pairing ===============================",
-            "bodyScript": "  const svg = $(\"#cup-svg\"), out = $(\"#cup-out\");\n  const pSel = $(\"#cup-p\"), aSel = $(\"#cup-a\"), bSel = $(\"#cup-b\");\n  if(!svg) return;\n  /* Hilbert symbol on K^x/(K^x)^2 = {1, u, p, up} for odd p.\n   * Indexing: 0 = 1, 1 = u, 2 = p, 3 = up.\n   * For p == 3 mod 4 (p = 3, 7): (-1) is a nonsquare, so (-1, p) = 1/2.\n   * For p == 1 mod 4 (p = 5):    (-1) is a square,    so (p, p) = 0.\n   */\n  const pairings = {\n    3: [[0,0,0,0],[0,0,1,1],[0,1,1,0],[0,1,0,1]],\n    5: [[0,0,0,0],[0,0,1,1],[0,1,0,1],[0,1,1,0]],\n    7: [[0,0,0,0],[0,0,1,1],[0,1,1,0],[0,1,0,1]]\n  };\n  const labels = [\"1\", \"u\", \"p\", \"up\"];\n  function idx(s){ return ({1:0, u:1, p:2, up:3})[s]; }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const p = parseInt(pSel.value);\n    const ai = idx(aSel.value), bi = idx(bSel.value);\n    const tab = pairings[p];\n    const v = tab[ai][bi];\n    const x0 = 230, y0 = 30, cell = 38;\n    for(let j = 0; j < 4; j++){\n      const lbl = SVG(\"text\", {x:x0 + j*cell + cell/2, y:y0, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--mute)\"});\n      lbl.textContent = labels[j];\n      svg.appendChild(lbl);\n    }\n    for(let i = 0; i < 4; i++){\n      const lbl = SVG(\"text\", {x:x0 - 12, y:y0 + 18 + i*cell + cell/2, \"text-anchor\":\"end\", \"font-size\":12, fill:\"var(--mute)\"});\n      lbl.textContent = labels[i];\n      svg.appendChild(lbl);\n      for(let j = 0; j < 4; j++){\n        const cx = x0 + j*cell, cy = y0 + 12 + i*cell;\n        const val = tab[i][j];\n        const fill = val === 1 ? \"var(--pink)\" : \"var(--panel2)\";\n        const isPick = (i === ai && j === bi);\n        svg.appendChild(SVG(\"rect\", {x:cx, y:cy, width:cell - 2, height:cell - 2, fill, stroke:isPick ? \"var(--yellow)\" : \"var(--line)\", \"stroke-width\":isPick ? 2.5 : 1}));\n        const txt = SVG(\"text\", {x:cx + (cell-2)/2, y:cy + (cell-2)/2 + 5, \"text-anchor\":\"middle\", \"font-size\":12, fill:val === 1 ? \"var(--on-accent)\" : \"var(--mute)\"});\n        txt.textContent = val === 1 ? \"1/2\" : \"0\";\n        svg.appendChild(txt);\n      }\n    }\n    const head = SVG(\"text\", {x:30, y:55, \"font-size\":13, fill:\"var(--ink)\"});\n    head.textContent = \"Hilbert symbol\";\n    svg.appendChild(head);\n    const sub = SVG(\"text\", {x:30, y:75, \"font-size\":11, fill:\"var(--mute)\"});\n    sub.textContent = `K = Q_${p},  values in (1/2) Z/Z`;\n    svg.appendChild(sub);\n    const expl = SVG(\"text\", {x:30, y:120, \"font-size\":11, fill:\"var(--mute)\"});\n    expl.textContent = `(${aSel.value}, ${bSel.value})_${p}`;\n    svg.appendChild(expl);\n    const expl2 = SVG(\"text\", {x:30, y:140, \"font-size\":13, fill:v === 0 ? \"var(--green)\" : \"var(--pink)\", \"font-weight\":600});\n    expl2.textContent = \"= \" + (v === 0 ? \"0\" : \"1/2\");\n    svg.appendChild(expl2);\n    out.textContent = `(${aSel.value}, ${bSel.value})_${p} = ${v === 0 ? \"0\" : \"1/2\"}\\n` +\n      (v === 0 ? `Pairing trivial: cyclic algebra (a,b)_2 splits over Q_${p}.` : `Pairing nontrivial: cyclic algebra (a,b)_2 is the quaternion division algebra over Q_${p}.`) + \"\\n\" +\n      `Lands in H^2(Q_${p}, mu_2) -> Br(Q_${p})[2] -> (1/2) Z/Z subset Q/Z.`;\n  }\n  [pSel, aSel, bSel].forEach(s => s.addEventListener(\"change\", render));\n  render();"
+            "widgetId": "w-bu-pairing",
+            "title": "Is there a number that no other number notices?",
+            "hint": "choose $p$ and one of the four numbers; the table shows the symbols of all pairs; yellow: the row of your number",
+            "figure": "pairing",
+            "controls": "<div class=\"row\" id=\"bu-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"13\">$13$</button></div><div class=\"row\"><label for=\"bu-c\">number</label><input id=\"bu-c\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"Your number\"><span id=\"bu-c-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The global counterpart — the Cassels–Tate pairing on the Tate–Shafarevich group of an abelian variety — is built from cup product plus the Hasse–Brauer–Noether reciprocity sequence; we meet it in §6.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (John Tate, around 1960).</strong> Let $M$ be a finite commutative group on which $G=G_{\\mathbb Q_p}$ acts, and let $M'$ be the group of all homomorphisms from $M$ to the roots of unity. Then the cup product <p style=\"text-align:center\">$\\displaystyle H^i(G,M)\\times H^{2-i}(G,M')\\to H^2(G,\\bar{\\mathbb Q}_p^\\times)=\\mathbb Q/\\mathbb Z\\qquad(i=0,1,2)$</p> is perfect: only $0$ has the product $0$ with everything, on both sides. All these groups are finite.</div>\n<p>For $M=\\mu_2$ and $i=1$ this is the table above. So $H^2$ needs no separate computation: it has as many elements as $H^0$ of $M'$, and $H^0$ consists of the elements that $G$ does not move.</p>\n<p>The symbols for $M=\\mu_n$ are the start of <a href=\"./class-field-theory.html\">class field theory</a>. An algebra $(a,b)$ vanishes exactly if $b$ is a norm, that is $b=z^2-ax^2$ for some $x,z$, if $a$ is not a square.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -194,11 +346,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-cohomology-and-brauer.html#applications\">Galois cohomology and Brauer groups</a> · Applications: Hasse principle, Selmer, descent</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -207,23 +363,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Hasse principle, Brauer–Manin, Selmer</h2>\n\n<p>The <strong>Hasse principle</strong> for a class $\\mathcal{C}$ of $K$-varieties says: $X\\in\\mathcal{C}$ has a $K$-point iff it has a $K_v$-point for every place $v$. It holds for quadratic forms in $\\geq 3$ variables (Hasse–Minkowski) and for Severi–Brauer varieties (CSAs split locally everywhere $\\Rightarrow$ split globally — Albert–Brauer–Hasse–Noether). It <em>fails</em> for cubic surfaces and many higher-degree varieties.</p>\n\n<p>The <strong>Brauer–Manin obstruction</strong> explains many failures. For a smooth proper $K$-variety $X$, every Brauer class $\\alpha\\in\\mathrm{Br}(X)$ pairs against an adelic point $(P_v)\\in X(\\mathbb{A}_K)$ via</p>\n$$\\langle\\alpha,(P_v)\\rangle\\;=\\;\\sum_v\\mathrm{inv}_v\\,\\alpha(P_v)\\;\\in\\;\\mathbb{Q}/\\mathbb{Z}.$$\n<p>Reciprocity forces the sum to vanish on global points $X(K)\\subseteq X(\\mathbb{A}_K)^{\\mathrm{Br}}$. Failure of equality is the obstruction.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>7. When local solutions are not enough</h2>\n<p>For the conics of section 4 solutions at all places give a rational solution. For other equations this can fail, and the Brauer group can explain it. Vasily Iskovskikh found this example in 1971: <p style=\"text-align:center\">$\\displaystyle y^2+z^2=(3-t^2)(t^2-2) .$</p> We choose $t$ and ask at which places there are solutions $y,z$. If there is one, we also note the value of the algebra $(3-t^2,\\,-1)$ at this place.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "gcb-hasse-counterexample-gallery",
+          "slug": "descent-planes",
           "params": {
-            "widgetId": "w-app",
-            "title": "Counterexamples gallery",
-            "hint": "click for the local invariants",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"app-pick\">variety / equation:</label>\n    <select id=\"app-pick\">\n      <option value=\"cassels\" selected>Selmer: $3X^3+4Y^3+5Z^3=0$</option>\n      <option value=\"lind\">Lind: $2Y^2 = 1 - 17X^4$</option>\n      <option value=\"reichardt\">Reichardt: $X^4 - 17 = 2Y^2$</option>\n      <option value=\"quartic\">Quartic with Brauer–Manin obstruction</option>\n    </select>\n  </div>\n  <svg id=\"app-svg\" viewBox=\"0 0 720 240\" width=\"720\" height=\"240\"><title>Hasse-principle counterexample local invariants</title></svg>\n  <div class=\"readout\" id=\"app-out\">…</div>\n  <div class=\"row\"><span class=\"small\">Each row of the diagram is a place $v$ of $\\mathbb{Q}$; coloured boxes record $\\mathrm{inv}_v\\,\\alpha(P_v)\\in\\mathbb{Q}/\\mathbb{Z}$ for a chosen Brauer class. When the sum is non-zero, no global point exists despite local solubility everywhere.</span></div>",
-            "sectionComment": "=============================== SECTION 6: Hasse / Brauer-Manin ===============================",
-            "bodyScript": "  const svg = $(\"#app-svg\"), sel = $(\"#app-pick\"), out = $(\"#app-out\");\n  if(!svg) return;\n  const data = {\n    cassels: {\n      eq: \"3 X^3 + 4 Y^3 + 5 Z^3 = 0  over Q\",\n      story: \"Selmer 1951: solvable in every Q_p and over R, but no nonzero Q-solution.\",\n      places: [\n        [\"R\",     0, \"smooth real solubility\"],\n        [\"Q_2\",   0, \"lifts via Hensel\"],\n        [\"Q_3\",   0, \"smooth\"],\n        [\"Q_5\",   0, \"smooth\"],\n        [\"Q_7\",   0, \"smooth\"],\n        [\"Q_p (p > 5)\", 0, \"good reduction => smooth\"]\n      ],\n      sum: \"0\",\n      reason: \"Locally everywhere yes, globally no -- the obstruction is detected by the Brauer class on the Severi-Brauer cover, not visible at any single place.\"\n    },\n    lind: {\n      eq: \"2 Y^2 = 1 - 17 X^4  over Q\",\n      story: \"Lind 1940: solvable in every completion, no rational point.\",\n      places: [\n        [\"R\",      0, \"smooth real curve\"],\n        [\"Q_2\",    0, \"Hensel lift via 2-adic series\"],\n        [\"Q_17\",   0, \"smooth modulo 17\"],\n        [\"Q_p (p ne 2,17)\", 0, \"good reduction\"]\n      ],\n      sum: \"0\",\n      reason: \"No quartic-twist of an elliptic curve has a Q-point; the obstruction sits in III(E/Q), and on this 2-cover the III[2] class is detected by the Cassels-Tate pairing.\"\n    },\n    reichardt: {\n      eq: \"X^4 - 17 = 2 Y^2  over Q\",\n      story: \"Reichardt-Lind 1942: the canonical Hasse-failure example.\",\n      places: [\n        [\"R\",     0, \"X^4 = 17 + 2 Y^2 -- always solvable\"],\n        [\"Q_2\",   0, \"X = 1 lifts via 2-adic series\"],\n        [\"Q_17\",  0, \"X = 0 (mod 17) lifts\"],\n        [\"Q_p (p ne 2,17)\", 0, \"good reduction\"]\n      ],\n      sum: \"0\",\n      reason: \"Hasse principle fails despite local solubility; the cover gives a nonzero element of III for the associated CM elliptic curve.\"\n    },\n    quartic: {\n      eq: \"Generic quartic surface with non-trivial Brauer class alpha\",\n      story: \"Brauer-Manin: pair (P_v) with alpha at every place, sum the local invariants.\",\n      places: [\n        [\"R\",     0,    \"alpha(P_inf) = 0\"],\n        [\"Q_2\",   0.5,  \"alpha(P_2)   = 1/2\"],\n        [\"Q_3\",   0,    \"alpha(P_3)   = 0\"],\n        [\"Q_5\",   0,    \"alpha(P_5)   = 0\"],\n        [\"Q_p (p >> 0)\", 0, \"unramified Brauer class is trivial there\"]\n      ],\n      sum: \"1/2\",\n      reason: \"Sum of local invariants is 1/2 != 0, contradicting reciprocity -- so no global rational point exists, even though every local point set is nonempty.\"\n    }\n  };\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const d = data[sel.value];\n    const W = 720;\n    const t = SVG(\"text\", {x:W/2, y:24, \"text-anchor\":\"middle\", \"font-size\":14, fill:\"var(--yellow)\", \"font-weight\":600});\n    t.textContent = d.eq;\n    svg.appendChild(t);\n    const x0 = 80, y0 = 50, rowH = 26;\n    d.places.forEach((row, i) => {\n      const place = row[0], inv = row[1], comment = row[2];\n      const yy = y0 + i*rowH;\n      svg.appendChild(SVG(\"rect\", {x:x0, y:yy, width:120, height:rowH - 4, fill:\"var(--panel2)\", stroke:\"var(--line)\"}));\n      const pl = SVG(\"text\", {x:x0 + 60, y:yy + rowH/2 + 3, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--ink)\"});\n      pl.textContent = place;\n      svg.appendChild(pl);\n      const ix = x0 + 130;\n      const fill = inv === 0 ? \"var(--panel2)\" : \"var(--pink)\";\n      svg.appendChild(SVG(\"rect\", {x:ix, y:yy, width:60, height:rowH - 4, fill, stroke:\"var(--line)\"}));\n      const iv = SVG(\"text\", {x:ix + 30, y:yy + rowH/2 + 3, \"text-anchor\":\"middle\", \"font-size\":12, fill:inv === 0 ? \"var(--mute)\" : \"var(--ink)\", \"font-weight\":inv === 0 ? \"normal\" : \"bold\"});\n      iv.textContent = inv === 0 ? \"0\" : \"1/2\";\n      svg.appendChild(iv);\n      const cm = SVG(\"text\", {x:ix + 80, y:yy + rowH/2 + 3, \"font-size\":11, fill:\"var(--mute)\"});\n      cm.textContent = comment;\n      svg.appendChild(cm);\n    });\n    const sy = y0 + d.places.length*rowH + 14;\n    const ssum = SVG(\"text\", {x:x0, y:sy, \"font-size\":13, fill:d.sum === \"0\" ? \"var(--mute)\" : \"var(--pink)\", \"font-weight\":600});\n    ssum.textContent = `sum_v inv_v = ${d.sum}` + (d.sum === \"0\" ? \"  (consistent with reciprocity)\" : \"  (!= 0  =>  no global point)\");\n    svg.appendChild(ssum);\n    out.textContent = `${d.story}\\n\\n${d.reason}`;\n  }\n  sel.addEventListener(\"change\", render);\n  render();"
+            "widgetId": "w-bu-hidden",
+            "title": "Is there a solution everywhere at the same time?",
+            "hint": "choose $t=\\frac mn$; pink: places without a solution; green: places with a solution, and the value of $(3-t^2,-1)$ there",
+            "figure": "hidden",
+            "controls": "<div class=\"row\"><label for=\"bu-t\">$m$</label><input id=\"bu-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The numerator m\"><span id=\"bu-t-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"bu-u\">$n$</label><input id=\"bu-u\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The denominator n\"><span id=\"bu-u-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p><strong>Descent on elliptic curves.</strong> For $E/K$ an elliptic curve and $n\\geq 2$, the Kummer sequence $0\\to E[n]\\to E\\xrightarrow{n}E\\to 0$ produces the connecting map $\\delta:E(K)/nE(K)\\hookrightarrow H^1(K,E[n])$. The $n$-Selmer group is the local-global kernel</p>\n$$\\mathrm{Sel}_n(E/K)\\;=\\;\\ker\\!\\left(H^1(K,E[n])\\;\\to\\;\\prod_v H^1(K_v,E)\\right),$$\n<p>and it sits in the exact sequence</p>\n$$0\\;\\to\\;E(K)/nE(K)\\;\\to\\;\\mathrm{Sel}_n(E/K)\\;\\to\\;\\mathrm{III}(E/K)[n]\\;\\to\\;0,$$\n<p>where $\\mathrm{III}(E/K)$ is the <em>Tate–Shafarevich group</em>. Selmer is finite and computable; the rank $\\mathrm{rk}(E(K))$ is determined by Selmer modulo $\\mathrm{III}[n]$ — which is why $\\mathrm{III}$ is the only thing standing between cohomology and the rank, the heart of BSD.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>At each place there are solutions for some $t$. But there is no rational solution at all. Suppose there is one, with a rational $t$. Then the algebra $(3-t^2,-1)$ has a value at each place, and the sum must be a whole number. Let us compute the values.</p>\n<ul><li>At $\\mathbb R$: the two factors $3-t^2$ and $t^2-2$ have the sum $1$ and a product that is not negative. So both are at least $0$, and the value is $0$.</li>\n<li>At a prime $p=4k+1$: here $-1$ is a square in $\\mathbb Q_p$. So the value is $0$.</li>\n<li>At a prime $p=4k+3$: a sum of two squares contains $p$ an even number of times. As the factors have the sum $1$, they can't both be divisible by $p$. So each of them contains $p$ an even number of times, also if $p$ divides the denominator of $t$. Then the value is $0$.</li>\n<li>At $p=2$: one can check that $3-t^2$ is never a sum of two squares in $\\mathbb Q_2$ if there is a solution. So the value is $\\frac12$.</li></ul>\n<p>The sum is $\\frac12$. This is not a whole number, and so there is no rational solution. (The product is never $0$ for a rational $t$, so the algebra is always defined.) Yuri Manin described this method in general in 1970. It is called the <strong>Brauer–Manin obstruction</strong>.</p>\n<p>Two more uses of these groups:</p>\n<ul><li>Let $E$ be an <a href=\"./elliptic-curves.html\">elliptic curve</a> over $\\mathbb Q$. A rational point $P$ gives a torsor: all points $Q$ with $nQ=P$. So $E(\\mathbb Q)/nE(\\mathbb Q)$ lies in $H^1(G_{\\mathbb Q},E[n])$, where $E[n]$ consists of the points with $nQ=0$. The elements that come from points at each place form a finite group, the <strong>Selmer group</strong>. It gives a bound for the <a href=\"./bsd.html\">rank</a>.</li>\n<li>For varieties of higher dimension even the Brauer–Manin obstruction is not enough. Alexei Skorobogatov gave the first example in 1999: a surface without rational points, on which the Brauer group finds no reason.</li></ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -232,59 +399,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-coc"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tor"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ext"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-br"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cup"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-app"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "</section>\n"
         }
       ]
     }

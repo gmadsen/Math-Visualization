@@ -1678,6 +1678,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // Galois cohomology, on the teaching patterns.
+    page: 'galois-cohomology-and-brauer.html',
+    interact: [
+      { widget: 'w-bu-norm', range: '#bu-a' },
+      { widget: 'w-bu-places', range: '#bu-g' },
+    ],
+    quiz: 'gcb-cocycle-cohomology',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
