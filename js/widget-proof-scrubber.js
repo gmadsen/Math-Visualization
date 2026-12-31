@@ -74,7 +74,7 @@
   }
 
   // Mirrors the macro set installed by topic-page <head> blocks (see
-  // CLAUDE.md "House conventions"). Without these, \Spec / \Gal / \Hom etc.
+  // AGENTS.md "House conventions"). Without these, \Spec / \Gal / \Hom etc.
   // are unknown to KaTeX inside scrubber-rendered nodes since the page-level
   // renderMathInElement call has already finished.
   var SCRUBBER_MACROS = {
