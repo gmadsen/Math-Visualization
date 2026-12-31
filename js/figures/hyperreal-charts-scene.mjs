@@ -60,7 +60,7 @@ const CHARTS = {
   sizes: [{ x: [0, 20.6], y: [0, 9.6], title: 'x and y', every: { x: 5, y: 2 } }, { x: [0, 20.6], y: [0, 9.6], title: 'the product xy', every: { x: 5, y: 2 } }],
   vote: [{ x: [-1.4, 1.4], y: [-1.4, 1.4], square: true, title: 'n modulo 6' }, { x: [-0.6, 17.6], y: [-1.25, 1.25], title: 'the sequence', every: { x: 6, y: 1 } }],
   zoom: [{ x: [-2, 2], y: [0, 3.2], title: 'the curve', every: { x: 1, y: 1 } }, { x: [-1, 1], y: [-1, 1], square: true, title: 'the window' }],
-  walk: [{ x: [0, 1], y: [-3, 3], title: 'the walk', every: { x: 0.5, y: 1 } }, { x: [0, 6.4], y: [0, 4], title: 'typical end', every: { x: 1, y: 1 } }],
+  walk: [{ x: [0, 1], y: [-4, 4], title: 'the walk', every: { x: 0.5, y: 2 } }, { x: [0, 6.4], y: [0, 4], title: 'typical end', every: { x: 1, y: 1 } }],
 };
 /** The size the build draws each mode at. @param {Mode} _mode @returns {[number, number]} */
 export const sizeOf = (_mode) => [640, 320];
@@ -100,7 +100,7 @@ const num = (v) => (v >= 0.01 || v === 0 ? String(+v.toFixed(3)) : v.toFixed(5))
 export function readoutTeX(mode, s) {
   if (mode === 'sizes') return `$x=[${power(1, s.p)}]$ is ${says(1, s.p)}. $y=[${power(s.c, s.q)}]$ is ${says(s.c, s.q)}. The product $xy=[${power(s.c, s.p + s.q)}]$ is ${says(s.c, s.p + s.q)}.`;
   if (mode === 'vote') return `$k=${s.k}$. The numbers $n$ with the remainder $${s.r}$ form a large set. On it $s_n=${half(wave(s.k, s.r))}$. So $[s_n]=${half(wave(s.k, s.r))}$.`;
-  if (mode === 'zoom') return corner(s.a) ? `At $a=${s.a}$ the curve has a corner. The window is $${2 ** s.z}$ times enlarged, and the corner looks the same at each zoom.` : `At $a=${s.a}$ the tangent has the slope $${+slope(s.a).toFixed(1)}$. The window is $${2 ** s.z}$ times enlarged. In it the curve leaves the tangent by up to $${num(100 * bend(s))}\\,\\%$ of half its width.`;
+  if (mode === 'zoom') return corner(s.a) ? `At $a=${s.a}$ the curve has a corner. The window is $${2 ** s.z}$ times enlarged, and the corner stays at each zoom.` : `At $a=${s.a}$ the tangent has the slope $${+slope(s.a).toFixed(1)}$. The window is $${2 ** s.z}$ times enlarged. In it the curve leaves the tangent by up to $${num(100 * bend(s))}\\,\\%$ of half its width.`;
   return `$N=${4 ** s.j}$ steps of the size $N^{-${s.e}}=${num(4 ** (-s.j * s.e))}$. The typical end is at the distance $${num(typical(s.e, s.j))}$ from $0$. All steps together have the length $${num(length(s.e, s.j))}$.`;
 }
 
@@ -136,7 +136,7 @@ export const GOALS = {
     },
     {
       goal: 'Find a sequence with only two values, and make $[s_n]=-1$.',
-      check: (s) => (s.k !== 3 ? 'the sequence has more than two values.' : wave(s.k, s.r) === -1 || `$[s_n]=${half(wave(s.k, s.r))}$.`),
+      check: (s) => (s.k === 1 ? 'the sequence has more than two values.' : s.k === 2 ? 'the sequence has only two values, but $-1$ is not one of them.' : wave(s.k, s.r) === -1 || `$[s_n]=${half(wave(s.k, s.r))}$.`),
       why: 'For $k=3$ the sequence is $1,-1,1,-1,\\dots$ Either the even or the odd numbers form a large set, never both.',
       hint: 'Look for $1,-1,1,-1,\\dots$, and let odd numbers decide.',
     },
@@ -234,7 +234,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     pieces('near', 1, within(range(400).map((u) => /** @type {V} */ ([2 * u - 1, (curveAt(s.a + (2 * u - 1) * H) - y0) / H])), -1, 1), bold);
     pieces('tangent', 1, corner(s.a) ? [] : within([[-1, -slope(s.a)], [1, slope(s.a)]], -1, 1), flat); dots('middle', 1, [[0, 0]], 'pink', 9);
   } else {
-    pieces('walk', 0, within(path(s), -3, 3), 'stroke:var(--yellow);stroke-width:1.8;stroke-linejoin:round');
+    pieces('walk', 0, within(path(s), -4, 4), 'stroke:var(--yellow);stroke-width:1.8;stroke-linejoin:round');
     curve('one', 1, [[0, 1], [6.4, 1]], flat, false); pieces('typical', 1, within(range(120).map((u) => /** @type {V} */ ([6 * u, typical(s.e, 6 * u)])), 0, 4), bold); const y = typical(s.e, s.j); dots('here', 1, y <= 4 ? [[s.j, y]] : [], 'pink', 12);
   }
   const out = fig.finish();
