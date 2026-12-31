@@ -18,11 +18,11 @@
         },
         {
           "type": "mcq",
-          "q": "Why do the geographic coordinates fail at the north pole?",
+          "q": "Why do the longitude and latitude fail at the north pole?",
           "choices": [
             "The vector $x_u$ is $0$ there",
             "The sphere has a tip there",
-            "The width is $0$ there",
+            "The latitude is $0$ there",
             "The sphere has no tangent plane there"
           ],
           "answer": 0,
@@ -66,7 +66,7 @@
       ]
     },
     "first-second-fundamental": {
-      "title": "First and second fundamental forms",
+      "title": "The first fundamental form",
       "questions": [
         {
           "type": "mcq",
@@ -82,7 +82,7 @@
         },
         {
           "type": "numeric",
-          "q": "On the unit sphere, at the width of $60$ degrees, how many degrees of a great circle is one degree of length worth?",
+          "q": "On the unit sphere, at the latitude of $60$ degrees, how many degrees of a great circle is one degree of length worth?",
           "answer": 0.5,
           "tol": 0.001,
           "explain": "$\\cos60^\\circ=\\frac12$."
@@ -116,7 +116,7 @@
         },
         {
           "type": "numeric",
-          "q": "What is the area of the part of the unit sphere with a width between $0$ and $30$ degrees? Give it as a multiple of $\\pi$.",
+          "q": "What is the area of the part of the unit sphere with a latitude between $0$ and $30$ degrees? Give it as a multiple of $\\pi$.",
           "answer": 1,
           "tol": 0.001,
           "explain": "$2\\pi\\int_0^{\\pi/6}\\cos v\\,dv=2\\pi\\cdot\\frac12=\\pi$.",
@@ -125,7 +125,7 @@
       ]
     },
     "gauss-map": {
-      "title": "Gauss map and shape operator",
+      "title": "Gauss map and Gaussian curvature",
       "questions": [
         {
           "type": "numeric",
@@ -198,12 +198,12 @@
           "q": "Which curves are geodesics on the sphere?",
           "choices": [
             "All circles",
-            "The circles of constant width",
+            "The circles of constant latitude",
             "The great circles",
             "The curves of shortest height"
           ],
           "answer": 2,
-          "explain": "Of the circles of constant width only the equator is one."
+          "explain": "Of the circles of constant latitude only the equator is one."
         },
         {
           "type": "numeric",
@@ -374,7 +374,7 @@
         },
         {
           "type": "mcq",
-          "q": "Why does the rotation number stay the same if we deform the curve slowly and smoothly?",
+          "q": "Why does the rotation number stay the same if we deform the curve slowly and smoothly, and the velocity is never $0$?",
           "choices": [
             "The curvature stays the same at each point",
             "The length stays the same",
@@ -438,7 +438,7 @@
         },
         {
           "type": "mcq",
-          "q": "An ant measures circles around a point and finds that they are longer than $2\\pi r$. What does it know?",
+          "q": "An ant measures small circles around a point. Their length is about $2\\pi r+r^3$. What does it know?",
           "choices": [
             "$K=0$",
             "$K\\lt0$ at this point",
@@ -446,7 +446,7 @@
             "It lives on a sphere"
           ],
           "answer": 1,
-          "explain": "The length is about $2\\pi r-\\frac\\pi3Kr^3$."
+          "explain": "The length is about $2\\pi r-\\frac\\pi3Kr^3$. So $K=-\\frac3\\pi$ at this point."
         }
       ],
       "hard": [
@@ -519,7 +519,7 @@
         },
         {
           "type": "numeric",
-          "q": "A closed surface is divided into triangles. It has $7$ corners and $21$ edges. What is $\\chi$?",
+          "q": "A closed, connected and oriented surface is divided into triangles. It has $7$ corners and $21$ edges. What is $\\chi$?",
           "answer": 0,
           "tol": 0.000001,
           "explain": "$3F=2E$ gives $F=14$. So $7-21+14=0$, and it is a ring.",
