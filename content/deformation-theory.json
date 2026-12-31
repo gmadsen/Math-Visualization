@@ -1,27 +1,29 @@
 {
   "topic": "deformation-theory",
   "title": "Deformation theory",
-  "hero": "<section class=\"hero\">\n  <h1>Deformation theory</h1>\n  <p class=\"sub\">First-order deformations live in $H^1(T)$, obstructions in $H^2(T)$ — the cotangent complex unifies them.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Deformation theory</h1>\n  <p class=\"sub\">Change the equation of a curve by a very small amount. Sometimes we get the same curve in other coordinates, and sometimes a new one. How many really different changes are there? And if a change is possible for a first tiny step, can we always go on? We answer these questions with a number $\\varepsilon$ whose square is $0$.</p>\n</section>",
   "sections": [
     {
       "id": "first-order-deformation",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"first-order-deformation\">\n<h2>1. First-order deformations</h2>\n<p>Let $k$ be a field and $X_0$ a scheme over $k$ — for now think of an affine variety, but the definition is local and globalises with no friction. Write $D = k[\\epsilon]/(\\epsilon^2)$ for the <strong>ring of dual numbers</strong>; geometrically $\\Spec\\,D$ is a \"fattened point\", a single closed point with a one-dimensional tangent direction. A <strong>first-order deformation</strong> of $X_0$ is a flat $D$-scheme $X$ together with a Cartesian square</p>\n<p style=\"text-align:center\">$$\\begin{array}{ccc} X_0 & \\hookrightarrow & X \\\\ \\downarrow & & \\downarrow \\\\ \\Spec\\,k & \\hookrightarrow & \\Spec\\,D \\end{array}$$</p>\n<p>identifying the special fibre $X \\otimes_D k$ with $X_0$. <em>Flatness is the key word</em>: it is what stops $X$ from being just a disjoint pair of fibres or an arbitrary thickening, and it is the algebraic incarnation of \"the family deforms continuously\". Two first-order deformations $X, X'$ are <strong>equivalent</strong> if there is a $D$-isomorphism $X \\to X'$ restricting to the identity on $X_0$. The set of equivalence classes is denoted $\\mathrm{Def}_{X_0}(D)$, or simply $T^1_{X_0}$.</p>\n\n<p>Why is the dual-number axis the right \"tangent direction\"? Functorially, a $D$-point of any moduli space $\\mathcal{M}$ is a pair (a $k$-point $[X_0]$, plus a tangent vector at $[X_0]$). So $\\mathrm{Def}_{X_0}(D)$ literally <em>is</em> the tangent space to the moduli problem at $X_0$ — provided we have a moduli space at all. (Hartshorne, Sernesi, and Illusie all open with this observation; it is the gateway to every later structure theorem.)</p>\n\n<p>The simplest non-example shows what flatness does. Take $X_0 = \\Spec\\,k[x,y]/(xy)$, the node. The <strong>trivial deformation</strong> is $X_0 \\times_k \\Spec\\,D = \\Spec\\,k[x,y,\\epsilon]/(xy, \\epsilon^2)$ — a node with a fattened point glued to it but no actual smoothing. Replacing $xy$ by $xy - \\epsilon$ gives a <em>different</em> deformation $\\Spec\\,k[x,y,\\epsilon]/(xy - \\epsilon, \\epsilon^2)$, which is again flat over $D$ but now <em>not</em> equivalent to the trivial one — it is the first-order trace of smoothing the node to a hyperbola $xy = t$. Deformation cohomology sees this as a non-zero class in $T^1_{X_0} = \\mathrm{Ext}^1_{\\mathcal{O}_{X_0}}(\\Omega^1_{X_0}, \\mathcal{O}_{X_0})$ (the local-to-global $T^1$, which for the affine singular $X_0$ is genuinely nonzero even though $H^1(X_0, T_{X_0})=0$); the proof-scrubber below is the bridge. <em>Caveat:</em> the identity $T^1_{X_0} = H^1(X_0, T_{X_0})$ holds for $X_0$ <strong>smooth</strong>; on a singular scheme one must use $T^1$ (or $\\mathrm{Ext}^1(\\Omega^1, \\mathcal{O})$, or §5's $\\mathrm{Ext}^1(L_{X_0/k}, \\mathcal{O})$) — they only agree when $X_0$ is smooth.</p>\n\n<p><strong>Worked example:</strong> for $X_0 = \\Spec\\,A_0$ affine smooth over $k$, every first-order deformation is trivial — equivalently, $T^1_{X_0} = H^1(X_0, T_{X_0}) = 0$ in the smooth affine case. The Čech computation behind this is exactly the obstruction-free patching the scrubber walks through. The interesting examples are global (projective) or singular.</p>\n\n"
+          "html": "<section id=\"first-order-deformation\">\n<h2>1. A number whose square is zero</h2>\n<p>In calculus we often write $f(x+h)=f(x)+f'(x)h+\\dots$ and drop the terms with $h^2$. Algebra can do this exactly. We take a field $k$ and add a new number $\\varepsilon$ with $\\varepsilon^2=0$. The result is the ring $k[\\varepsilon]$ of the <strong>dual numbers</strong> $a+b\\varepsilon$ with $a,b\\in k$.</p>\n<p>Let $f(x,y)=0$ be a plane curve, and $(a,b)$ a point on it. We look for solutions $x=a+u\\varepsilon$, $y=b+v\\varepsilon$ near this point. For a polynomial $f$ we get <p style=\"text-align:center\">$\\displaystyle f(a+u\\varepsilon,\\,b+v\\varepsilon)=f(a,b)+\\Bigl(\\frac{\\partial f}{\\partial x}(a,b)\\,u+\\frac{\\partial f}{\\partial y}(a,b)\\,v\\Bigr)\\varepsilon ,$</p> without any error. So the condition is one linear equation for the direction $(u,v)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "deformation-theory-first-order-scrubber",
+          "slug": "lift-planes",
           "params": {
-            "widgetId": "w-fod-scrub",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-fod-scrub\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  const host = document.getElementById('w-fod-scrub');\n  if(!host || !window.MVProofScrubber) return;\n  MVProofScrubber.init(host, {\n    title: \"Smoothing the node $xy = 0$ over $k[\\\\epsilon]/(\\\\epsilon^2)$\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 480 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"1. Pick the central fibre $X_0$\",\n        body: \"Take $X_0 = \\\\Spec\\\\,k[x,y]/(xy)$ — the union of the two coordinate axes meeting transversely at the origin (the standard node). Our task: classify the flat lifts of $X_0$ over $D = k[\\\\epsilon]/(\\\\epsilon^2)$ up to $D$-iso fixing $X_0$.\",\n        svgInner: \"<line x1='80' y1='50' x2='80' y2='190' stroke='var(--blue)' stroke-width='2'/><line x1='10' y1='120' x2='150' y2='120' stroke='var(--blue)' stroke-width='2'/><circle cx='80' cy='120' r='5' fill='var(--yellow)'/><text x='160' y='124' font-size='13' fill='var(--ink)'>X₀: xy = 0</text><text x='160' y='150' font-size='12' fill='var(--mute)'>node at the origin</text><text x='250' y='95' font-size='13' fill='var(--ink)'>over Spec k</text>\"\n      },\n      {\n        title: \"2. Form the trivial deformation $X_0 \\\\times_k \\\\Spec\\\\,D$\",\n        body: \"Base-change $X_0$ along $k \\\\hookrightarrow D$. As a ring this gives $k[x,y,\\\\epsilon]/(xy,\\\\epsilon^2)$ — still a node, just with $\\\\epsilon$-fuzz. This is the <em>identity</em> first-order deformation; every $X_0$ has it. Equivalence classes that match it are 'trivial'.\",\n        svgInner: \"<rect x='50' y='40' width='180' height='160' fill='none' stroke='var(--violet)' stroke-dasharray='3 3' stroke-width='1.5'/><line x1='140' y1='50' x2='140' y2='190' stroke='var(--blue)' stroke-width='2'/><line x1='70' y1='120' x2='210' y2='120' stroke='var(--blue)' stroke-width='2'/><circle cx='140' cy='120' r='5' fill='var(--yellow)'/><text x='250' y='100' font-size='13' fill='var(--violet)'>X₀ ×_k Spec D</text><text x='250' y='128' font-size='12' fill='var(--mute)'>= k[x,y,ε]/(xy, ε²)</text><text x='250' y='160' font-size='12' fill='var(--mute)'>node × fat point</text>\"\n      },\n      {\n        title: \"3. Try a non-trivial flat lift\",\n        body: \"Replace the equation $xy$ by $xy - \\\\epsilon$. Set $X = \\\\Spec\\\\,k[x,y,\\\\epsilon]/(xy - \\\\epsilon,\\\\, \\\\epsilon^2)$. Modulo $\\\\epsilon$ this is $xy = 0$, so the special fibre is still $X_0$ ✓. Flatness over $D$ holds because $xy - \\\\epsilon$ is a regular element. But $X$ is <em>not</em> $D$-isomorphic to the trivial one — there is no change of variables fixing $X_0$ that makes the equations match.\",\n        svgInner: \"<path d='M 60,180 Q 140,140 220,100' fill='none' stroke='var(--green)' stroke-width='2'/><path d='M 60,100 Q 140,140 220,180' fill='none' stroke='var(--green)' stroke-width='2'/><text x='250' y='90' font-size='13' fill='var(--green)'>xy − ε = 0 to first order</text><text x='250' y='118' font-size='12' fill='var(--mute)'>flat over D, special fibre = X₀</text><text x='250' y='148' font-size='12' fill='var(--mute)'>but NOT ≅ trivial deformation</text>\"\n      },\n      {\n        title: \"4. Čech-cohomology classification\",\n        body: \"Cover $X_0$ by affines $U_i$. On each $U_i$ flatness lets us trivialise the lift; the difference between two trivialisations on $U_i \\\\cap U_j$ is a derivation, i.e. a section of $T_{X_0}$. The cocycle condition on triples gives a class $[\\\\theta] \\\\in \\\\check H^1(X_0, T_{X_0})$, and equivalence classes of deformations correspond bijectively to $H^1$ classes. Trivial $\\\\leftrightarrow$ zero class; smoothing the node $\\\\leftrightarrow$ the non-zero class generated by $\\\\partial/\\\\partial(xy)$.\",\n        svgInner: \"<rect x='40' y='80' width='100' height='80' fill='none' stroke='var(--cyan)' stroke-width='1.5'/><rect x='110' y='80' width='100' height='80' fill='none' stroke='var(--cyan)' stroke-width='1.5'/><text x='90' y='75' font-size='11' fill='var(--cyan)' text-anchor='middle'>U_i</text><text x='160' y='75' font-size='11' fill='var(--cyan)' text-anchor='middle'>U_j</text><text x='125' y='185' font-size='12' fill='var(--yellow)' text-anchor='middle'>θ_{ij} ∈ T_{X₀}(U_i ∩ U_j)</text><text x='250' y='110' font-size='13' fill='var(--ink)'>δθ = 0 on triples</text><text x='250' y='140' font-size='12' fill='var(--mute)'>⇒ [θ] ∈ H¹(X₀, T_{X₀})</text>\"\n      },\n      {\n        title: \"5. Recovery: $\\\\mathrm{Def}_{X_0}(D) = H^1(X_0, T_{X_0})$\",\n        body: \"Conversely, every Čech cocycle $\\\\theta_{ij}$ glues the trivial pieces $U_i \\\\times \\\\Spec\\\\,D$ into a flat $D$-scheme $X$ with special fibre $X_0$. Coboundaries shift the trivialisations; the bijection $\\\\{\\\\text{first-order deformations}\\\\}/{\\\\sim} \\\\;\\\\longleftrightarrow\\\\; H^1(X_0, T_{X_0})$ is canonical and the foundation of every later result. For a singular affine $X_0$ such as the node, $H^1(X_0, T_{X_0}) = 0$ and the right invariant is $T^1 = \\\\operatorname{Ext}^1(\\\\Omega^1, \\\\mathcal{O}) = k$: one smoothing direction.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--yellow)'>Def_{X₀}(D) ⥲ H¹(X₀, T_{X₀})</text><text x='30' y='115' font-size='13' fill='var(--mute)'>natural k-vector-space structure inherited from H¹</text><text x='30' y='150' font-size='13' fill='var(--green)'>node: T¹ = Ext¹(Ω¹, 𝒪) = k, one smoothing direction</text><text x='30' y='185' font-size='13' fill='var(--mute)'>compatible with Hartshorne III.9 base-change of flatness</text>\"\n      }\n    ]\n  });\n  // Keyboard scrubber: ←/→ step through proof states when the host has focus.\n  host.tabIndex = 0;\n  host.addEventListener('keydown', (e) => {\n    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;\n    const slider = host.querySelector('input[type=\"range\"]');\n    if (!slider) return;\n    const dir = e.key === 'ArrowRight' ? 1 : -1;\n    const next = Math.min(+slider.max, Math.max(+slider.min, (+slider.value) + dir));\n    if (next !== +slider.value) {\n      slider.value = next;\n      slider.dispatchEvent(new Event('input', { bubbles: true }));\n    }\n    e.preventDefault();\n  });\n})();\n</script>"
+            "widgetId": "w-dn-dual",
+            "title": "A point with a direction",
+            "hint": "choose a curve $f=0$ and drag the arrow $(u,v)$; the text shows $f$ for the numbers $a+u\\varepsilon$ and $b+v\\varepsilon$",
+            "figure": "dual",
+            "controls": "<div class=\"row\" id=\"dn-c\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">$f=$</span><button type=\"button\" data-v=\"o\">$x^2+y^2-1$</button><button type=\"button\" data-v=\"s\">$y-x^2$</button><button type=\"button\" data-v=\"x\">$xy$</button></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fod-scrub"
         },
         {
           "type": "raw",
@@ -29,11 +31,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#flat\">Flat modules</a></li>\n    <li><a href=\"./schemes.html#intro\">Prime spectrum and Zariski topology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>So a solution in the dual numbers is a point together with a tangent direction. At a point where both derivatives are $0$, all directions are allowed.</p>\n<p>The same trick works for a whole object in place of a point. We take the equations of an object $X_0$ and add terms with $\\varepsilon$. For one equation $f=0$ we get $f+\\varepsilon g=0$ for any polynomial $g$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>first-order deformation</strong> of $X_0$ is an object $X$ over $k[\\varepsilon]$ that is <a href=\"./commutative-algebra.html#flat\">flat</a> over this ring and becomes $X_0$ for $\\varepsilon=0$. Two of them are <strong>equivalent</strong> if there is an isomorphism between them that is the identity for $\\varepsilon=0$. $X$ is <strong>trivial</strong> if it is equivalent to $X_0$ with unchanged equations.</div>\n<p>Flat means here: what is killed by $\\varepsilon$ is itself a multiple of $\\varepsilon$. So the object does not become smaller when $\\varepsilon$ is not $0$. For an equation $f+\\varepsilon g=0$ with $f\\ne0$ this always holds.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -46,11 +48,76 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./brill-noether.html#petri\">Brill–Noether theory</a> · Petri's theorem (smoothness)</div>\n    <div><a href=\"./deformation-theory.html#deformation-functor\">Deformation theory</a> · Deformation functors and Schlessinger's criteria</div>\n    <div><a href=\"./deformation-theory.html#tangent-space\">Deformation theory</a> · Tangent space of moduli is $H^1(X_0, T_{X_0})$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#flat\">Flat modules</a></li>\n    <li><a href=\"./schemes.html#intro\">Prime spectrum and Zariski topology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./brill-noether.html#petri\">Brill–Noether theory</a> · Petri's theorem (smoothness)</div>\n    <div><a href=\"./deformation-theory.html#singularities\">Deformation theory</a> · Deformations of a singular point</div>\n    <div><a href=\"./deformation-theory.html#tangent-space\">Deformation theory</a> · Gluing in a new way</div>\n    <div><a href=\"./deformation-theory.html#deformation-functor\">Deformation theory</a> · The deformation functor</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "singularities",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"singularities\">\n<h2>2. Which changes are real?</h2>\n<p>We look at a curve $f(x,y)=0$ in the plane, and add $\\varepsilon g$. When is the change trivial? We may use new coordinates $x\\mapsto x+\\varepsilon p$ and $y\\mapsto y+\\varepsilon q$ with polynomials $p$ and $q$. Then $f$ becomes <p style=\"text-align:center\">$\\displaystyle f+\\varepsilon\\Bigl(p\\,\\frac{\\partial f}{\\partial x}+q\\,\\frac{\\partial f}{\\partial y}\\Bigr).$</p> We may also multiply the equation by $1+\\varepsilon r$, which adds $\\varepsilon rf$. So these terms $g$ are trivial. All others give a real change.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The first-order deformations of the plane curve $f=0$, up to equivalence, are the elements of the quotient <p style=\"text-align:center\">$\\displaystyle T^1=k[x,y]\\Big/\\Bigl(f,\\ \\frac{\\partial f}{\\partial x},\\ \\frac{\\partial f}{\\partial y}\\Bigr).$</p></div>\n<p>In the figure the field is $\\mathbb R$. For $xy=0$ the derivatives are $y$ and $x$. So only the constant term $1$ is left.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "lift-planes",
+          "params": {
+            "widgetId": "w-dn-mono",
+            "title": "Which terms change the curve?",
+            "hint": "choose a curve and tap a term $x^iy^j$; thin: the curve; yellow: the curve after we add a quarter of this term; green boxes: trivial terms; pink boxes: essential terms",
+            "figure": "mono",
+            "controls": "<div class=\"row\" id=\"dn-s\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"s\">$y=x^2$</button><button type=\"button\" data-v=\"x\">$xy=0$</button><button type=\"button\" data-v=\"c\">$y^2=x^3$</button><button type=\"button\" data-v=\"t\">$y^2=x^4$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If the curve has no singular point, then $f$ and its two derivatives have no common zero, not even in a larger field. By the <a href=\"./commutative-algebra.html#radicals\">theorem of zeros</a> the ideal is then the whole ring, and $T^1=0$. So a smooth curve in the plane has only trivial first-order deformations. The deformations sit at the singular points.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "def-singularities",
+          "html": "<div class=\"quiz\" data-concept=\"def-singularities\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deformation-theory.html#cotangent-complex\">Deformation theory</a> · The cotangent complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -59,20 +126,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tangent-space\">\n<h2>2. Tangent space of moduli is $H^1(X_0, T_{X_0})$</h2>\n<p>Section 1 ended on the punchline that $\\mathrm{Def}_{X_0}(D) \\cong H^1(X_0, T_{X_0})$ for $X_0$ smooth (or, more generally, locally complete intersection with controlled singularities). This section unpacks <em>why</em> this is the tangent space to moduli: the construction is the standard \"patching\" pattern, and exhibiting the bijection on a small example is the right way to internalise it.</p>\n\n<p>The setup. Choose an affine open cover $\\{U_i\\}$ of $X_0$ with $X_0$ smooth. Flatness of any $D$-deformation $X$ is a local condition; on each $U_i$, smoothness gives a trivialisation $\\varphi_i\\colon X|_{U_i} \\xrightarrow{\\sim} U_i \\times_k \\Spec\\,D$ (Hartshorne III.9.9). On $U_i \\cap U_j$ we have two such trivialisations, and their difference $\\varphi_j \\circ \\varphi_i^{-1}$ is an automorphism of $(U_i \\cap U_j) \\times \\Spec\\,D$ that restricts to the identity modulo $\\epsilon$. Such an automorphism is precisely $\\mathrm{id} + \\epsilon \\cdot \\theta_{ij}$ for a unique derivation $\\theta_{ij} \\in T_{X_0}(U_i \\cap U_j)$. The cocycle condition $\\theta_{ij} + \\theta_{jk} = \\theta_{ik}$ on triples is forced; coboundaries arise from changes of trivialisation. Hence equivalence classes of first-order deformations $\\leftrightarrow \\check H^1(\\{U_i\\}, T_{X_0}) = H^1(X_0, T_{X_0})$.</p>\n\n<p>The geometric content: a class in $H^1(X_0, T_{X_0})$ encodes the obstruction to gluing the locally trivial pieces back into a globally trivial deformation. For $X_0 = \\mathbb{P}^1$, $T_{\\mathbb{P}^1} = \\mathcal{O}(2)$ and $H^1(\\mathbb{P}^1, \\mathcal{O}(2)) = 0$ — every first-order deformation of $\\mathbb{P}^1$ is trivial, i.e. $\\mathbb{P}^1$ is <strong>infinitesimally rigid</strong>. The same vanishing $H^1(\\mathbb{P}^n, T_{\\mathbb{P}^n}) = 0$ holds for all $n \\ge 1$ via the Euler sequence; $\\mathbb{P}^n$ has no moduli. By contrast for a smooth curve $C$ of genus $g \\ge 2$, Riemann–Roch and Serre duality give $\\dim H^1(C, T_C) = 3g - 3$, the classical dimension of $\\mathcal{M}_g$.</p>\n\n<p><strong>Worked example.</strong> For an elliptic curve $E$ over $k = \\bar k$, $T_E \\cong \\mathcal{O}_E$ (the tangent bundle of an abelian variety is trivial), so $H^1(E, T_E) \\cong H^1(E, \\mathcal{O}_E)$ has dimension $1$ — recovering the familiar fact that $\\mathcal{M}_{1,1}$ is one-dimensional, parametrised by the $j$-invariant.</p>\n\n"
+          "html": "<section id=\"tangent-space\">\n<h2>3. Gluing in a new way</h2>\n<p>So are all smooth objects rigid? No. There are many different tori, and one can move from one to the other. The reason is that a torus is not one piece in a plane or in space. It consists of several pieces that are glued. Each piece is rigid, but we can change the gluing.</p>\n<p>Let $X_0$ be smooth, and cut it into open pieces $U_i$ that are given by equations in an affine space. Over each piece the deformation is trivial. On the overlap $U_i\\cap U_j$ we glue by a map of the form $1+\\varepsilon\\theta_{ij}$. Here $\\theta_{ij}$ is a <strong>vector field</strong> on the overlap: it says in which direction each point moves. On triple overlaps the maps must fit, so $\\theta_{ij}+\\theta_{jk}=\\theta_{ik}$. And we may change the coordinates on $U_i$ by a vector field $\\theta_i$ on all of $U_i$. Then $\\theta_{ij}$ changes by $\\theta_j-\\theta_i$, up to the sign convention. This is exactly the first <a href=\"./sheaf-cohomology.html#cech\">Čech cohomology</a> of the sheaf $T_{X_0}$ of vector fields.</p>\n<div class=\"ok\"><strong>Theorem (Kodaira, Spencer).</strong> The first-order deformations of a smooth $X_0$, up to equivalence, form the vector space $H^1(X_0,T_{X_0})$.</div>\n<p>Let us compute such a group. The sphere, or projective line, has two pieces: one with the coordinate $z$, without the point $\\infty$, and one with $\\frac1z$, without the point $0$. A <a href=\"./riemann-surfaces.html#divisors\">line bundle</a> of degree $d$ has on the overlap the functions $z^k$ for all whole numbers $k$. Those with $k\\ge0$ extend to $0$, and those with $k\\le d$ extend to $\\infty$. The powers that do neither are left. They form a basis of $H^1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "deformation-theory-tangent-clickable",
+          "slug": "lift-planes",
           "params": {
-            "widgetId": "w-tangent-clickable",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-tangent-clickable\">\n  <div class=\"hd\"><div class=\"ttl\">Čech 1-cocycle ↔ first-order lift, on a 2-chart cover</div><div class=\"hint\">click a chart, an overlap, or the cocycle to see what it encodes</div></div>\n  <svg id=\"svg-tangent-clickable\" viewBox=\"0 0 480 250\" width=\"100%\"><title>Two open charts of X_0 glued by a derivation θ giving a first-order deformation</title>\n    <defs>\n      <marker id=\"tg-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/></marker>\n      <marker id=\"tg-arr-y\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--yellow)\"/></marker>\n    </defs>\n    <!-- two charts represented as rectangles -->\n    <rect class=\"tg-pick\" data-key=\"Ui\" x=\"40\" y=\"50\" width=\"160\" height=\"120\" fill=\"color-mix(in srgb, var(--blue) 12%, var(--panel2))\" stroke=\"var(--blue)\" stroke-width=\"1.5\" style=\"cursor:pointer\"/>\n    <text x=\"120\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" pointer-events=\"none\">U_i × Spec D</text>\n    <rect class=\"tg-pick\" data-key=\"Uj\" x=\"280\" y=\"50\" width=\"160\" height=\"120\" fill=\"color-mix(in srgb, var(--green) 12%, var(--panel2))\" stroke=\"var(--green)\" stroke-width=\"1.5\" style=\"cursor:pointer\"/>\n    <text x=\"360\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--ink)\" pointer-events=\"none\">U_j × Spec D</text>\n    <!-- overlap region -->\n    <rect class=\"tg-pick\" data-key=\"Uij\" x=\"170\" y=\"80\" width=\"140\" height=\"60\" fill=\"color-mix(in srgb, var(--cyan) 18%, var(--panel))\" stroke=\"var(--cyan)\" stroke-dasharray=\"4 3\" stroke-width=\"1.5\" style=\"cursor:pointer\"/>\n    <text x=\"240\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--cyan)\" pointer-events=\"none\">U_i ∩ U_j</text>\n    <!-- the cocycle θ_ij as an arrow above -->\n    <path class=\"tg-pick\" data-key=\"theta\" d=\"M 200 195 Q 240 235 280 195\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2\" marker-end=\"url(#tg-arr-y)\" style=\"cursor:pointer\"/>\n    <text x=\"240\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--yellow)\" pointer-events=\"none\">θ_{ij}</text>\n    <!-- arrow showing equivalent trivialisations differ by id + ε·θ -->\n    <text class=\"tg-pick\" data-key=\"lift\" x=\"240\" y=\"40\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--violet)\" style=\"cursor:pointer\">click here for the global lift X</text>\n  </svg>\n  <div class=\"readout\" id=\"tg-readout\">click any rectangle, the cyan dashed overlap region, the yellow curved arrow below, or the violet text at the top — each encodes one piece of the bijection $H^1(X_0, T_{X_0}) \\cong \\mathrm{Def}_{X_0}(D)$.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const ro = document.getElementById('tg-readout');\n  if(!ro) return;\n  const TXT = {\n    'Ui':    \"On the affine chart $U_i$, smoothness of $X_0$ gives a $D$-trivialisation $\\\\varphi_i\\\\colon X|_{U_i} \\\\xrightarrow{\\\\sim} U_i \\\\times_k \\\\Spec\\\\,D$. Locally, every flat lift is the boring product — the data lives entirely in how the charts <em>glue</em>.\",\n    'Uj':    \"Same story on $U_j$: the lift $X|_{U_j}$ is trivialised as $U_j \\\\times_k \\\\Spec\\\\,D$ via some $\\\\varphi_j$. There is no canonical choice — different $\\\\varphi_j$ differ by the action of $T_{X_0}(U_j)$, which is what gives coboundaries on the cohomology side.\",\n    'Uij':   \"On the overlap $U_i \\\\cap U_j$, both $\\\\varphi_i$ and $\\\\varphi_j$ trivialise. Their composite $\\\\varphi_j \\\\circ \\\\varphi_i^{-1}$ is an automorphism of $(U_i \\\\cap U_j) \\\\times \\\\Spec\\\\,D$ that is the identity modulo $\\\\epsilon$. Such an automorphism has the unique form $\\\\mathrm{id} + \\\\epsilon \\\\cdot \\\\theta_{ij}$.\",\n    'theta': \"The derivation $\\\\theta_{ij} \\\\in T_{X_0}(U_i \\\\cap U_j)$ is the <strong>Čech 1-cocycle</strong>. The cocycle condition $\\\\theta_{ij} + \\\\theta_{jk} = \\\\theta_{ik}$ on triple overlaps is automatic. Changing each $\\\\varphi_i$ by $\\\\mathrm{id} + \\\\epsilon\\\\xi_i$ shifts $\\\\theta_{ij}$ by the coboundary $\\\\xi_j - \\\\xi_i$. Hence $[\\\\theta] \\\\in H^1(X_0, T_{X_0})$.\",\n    'lift':  \"Conversely, every cocycle $[\\\\theta] \\\\in H^1(X_0, T_{X_0})$ assembles a flat $D$-scheme $X$ from the trivial pieces $U_i \\\\times \\\\Spec\\\\,D$ glued by $\\\\mathrm{id} + \\\\epsilon\\\\theta_{ij}$. The bijection $\\\\mathrm{Def}_{X_0}(D) \\\\xrightarrow{\\\\sim} H^1(X_0, T_{X_0})$ is a $k$-vector-space isomorphism — the tangent space to moduli at $[X_0]$.\",\n  };\n  document.querySelectorAll('#svg-tangent-clickable .tg-pick').forEach(el => {\n    el.addEventListener('click', () => {\n      const k = el.getAttribute('data-key');\n      ro.innerHTML = TXT[k] || '';\n      if(window.renderMathInElement){\n        renderMathInElement(ro, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n      }\n    });\n  });\n})();\n</script>"
+            "widgetId": "w-dn-glue",
+            "title": "What cannot be removed?",
+            "hint": "choose the degree $d$ and a power $k$; blue: extends to $0$; green: extends to $\\infty$; pink: stays",
+            "figure": "glue",
+            "controls": "<div class=\"row\"><label for=\"dn-d\">$d$</label><input id=\"dn-d\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"8\" aria-label=\"The degree d\"><span id=\"dn-d-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"dn-k\">$k$</label><input id=\"dn-k\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"2\" aria-label=\"The power k\"><span id=\"dn-k-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tangent-clickable"
         },
         {
           "type": "raw",
@@ -80,11 +149,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaf-cohomology.html#cech\">Čech cocycles and cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The vector fields on the sphere are the line bundle of degree $2$. For example, the field $\\frac{d}{dz}$ becomes $-w^2\\frac{d}{dw}$ for $w=\\frac1z$, so it has a double zero at $\\infty$. So $H^1=0$, and the sphere has no deformations. We say that it is <strong>rigid</strong>.</p>\n<p>If there is a space $\\mathcal M$ whose points are all objects of a kind, a <a href=\"./moduli-spaces.html\">moduli space</a>, then a first-order deformation of $X_0$ is a point of $\\mathcal M$ with a direction. So $H^1(X_0,T_{X_0})$ is the tangent space of $\\mathcal M$ at this point, if nothing in the construction of $\\mathcal M$ disturbs this, such as symmetries of $X_0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -97,36 +166,6 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deformation-theory.html#obstructions\">Deformation theory</a> · Obstructions live in $H^2(X_0, T_{X_0})$</div>\n    <div><a href=\"./deformation-theory.html#cotangent-complex\">Deformation theory</a> · The cotangent complex $L_{X/Y}$</div>\n    <div><a href=\"./deformation-theory.html#deformation-of-a-curve\">Deformation theory</a> · Worked example: deformations of a smooth curve</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "obstructions",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"obstructions\">\n<h2>3. Obstructions live in $H^2(X_0, T_{X_0})$</h2>\n<p>First-order deformations are the linear shadow of moduli; to \"integrate\" them — to extend a first-order lift over $D = k[\\epsilon]/(\\epsilon^2)$ to a second-order lift over $k[t]/(t^3)$, then $k[t]/(t^4)$, and onwards — generally requires solving a non-linear cocycle equation, and the obstruction to doing so lives one degree higher: in $H^2(X_0, T_{X_0})$.</p>\n\n<p>The mechanism. Start with a flat lift $X_n$ over $A_n = k[t]/(t^{n+1})$. Try to extend it to a lift $X_{n+1}$ over $A_{n+1} = k[t]/(t^{n+2})$. Locally — on each affine $U_i$ in your cover — extensions exist freely; the local automorphism groups are torsors over $T_{X_0}(U_i)$, exactly as before. Compatible local extensions glue iff a 2-cocycle $\\mathrm{ob}(X_n) \\in C^2(\\{U_i\\}, T_{X_0})$ vanishes; its cohomology class $[\\mathrm{ob}(X_n)] \\in H^2(X_0, T_{X_0})$ is the <strong>obstruction</strong>. If $[\\mathrm{ob}(X_n)] = 0$ the obstruction can be killed by re-choosing the local extensions, and a global lift $X_{n+1}$ exists. If not, no $X_{n+1}$ exists; the deformation is <strong>obstructed</strong> at order $n$.</p>\n\n<p>Two consequences worth memorising. (a) <strong>Unobstructed implies smooth moduli.</strong> If $H^2(X_0, T_{X_0}) = 0$ then every obstruction class is forced to vanish and every first-order deformation extends to all orders, giving a formal smoothness statement: $\\mathrm{Def}_{X_0}$ is pro-represented by a power-series ring $k[\\![t_1, \\ldots, t_d]\\!]$ with $d = \\dim H^1(X_0, T_{X_0})$. (b) <strong>Curves are special.</strong> For a smooth projective curve $C$ the dimension constraint $\\dim C = 1$ forces $H^2(C, T_C) = 0$ (any sheaf on a 1-dimensional space has no $H^{\\ge 2}$); this is why $\\mathcal{M}_g$ is smooth and why curves \"have no obstructions\" — the deeper reason behind the dimension count $3g-3$.</p>\n\n<p>Counter-classical examples. Calabi–Yau threefolds typically have non-zero $H^2(X, T_X)$ but a miraculous cancellation (Bogomolov–Tian–Todorov, Ran's $T^1$-lifting): the obstruction map vanishes nonetheless, and the deformation theory is unobstructed despite having non-trivial $H^2$. By contrast, <em>some</em> threefolds have genuinely obstructed deformations — Mukai-style classifying spaces with non-reduced moduli.</p>\n\n<p><strong>Worked example.</strong> Consider $X_0 = \\mathbb{P}^n$. The Euler sequence $0 \\to \\mathcal{O} \\to \\mathcal{O}(1)^{n+1} \\to T_{\\mathbb{P}^n} \\to 0$ shows $H^i(\\mathbb{P}^n, T_{\\mathbb{P}^n}) = 0$ for all $i \\ge 1$. Hence $\\mathbb{P}^n$ is rigid (no first-order deformations) <em>and</em> unobstructed (no obstructions to chase). The \"moduli space\" of $\\mathbb{P}^n$'s is a single point.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "deformation-theory-obstruction-graph",
-          "params": {
-            "widgetId": "w-obs-graph",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-obs-graph\">\n  <div class=\"hd\"><div class=\"ttl\">Lifting tower: where the obstruction class lives</div><div class=\"hint\">click a stage or an edge — green edge = obstruction vanishes, pink = obstructed</div></div>\n  <svg id=\"svg-obs-graph\" viewBox=\"0 0 580 240\" width=\"100%\"><title>Obstruction graph: lifts X_n over k[t]/t^(n+1) and the obstruction class to lifting further</title>\n    <defs>\n      <marker id=\"ob-arr-g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--green)\"/></marker>\n      <marker id=\"ob-arr-p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--pink)\"/></marker>\n      <marker id=\"ob-arr-i\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/></marker>\n    </defs>\n    <!-- four nodes for X_0, X_1, X_2, X_3 -->\n    <circle class=\"ob-pick\" data-key=\"X0\" cx=\"70\"  cy=\"120\" r=\"22\" fill=\"var(--panel2)\" stroke=\"var(--blue)\" stroke-width=\"1.8\" style=\"cursor:pointer\"/>\n    <text x=\"70\"  y=\"125\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" pointer-events=\"none\">X₀</text>\n    <circle class=\"ob-pick\" data-key=\"X1\" cx=\"200\" cy=\"120\" r=\"22\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"1.8\" style=\"cursor:pointer\"/>\n    <text x=\"200\" y=\"125\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" pointer-events=\"none\">X₁</text>\n    <circle class=\"ob-pick\" data-key=\"X2\" cx=\"350\" cy=\"120\" r=\"22\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"1.8\" style=\"cursor:pointer\"/>\n    <text x=\"350\" y=\"125\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" pointer-events=\"none\">X₂</text>\n    <circle class=\"ob-pick\" data-key=\"Xinf\" cx=\"500\" cy=\"120\" r=\"22\" fill=\"var(--panel2)\" stroke=\"var(--cyan)\" stroke-width=\"1.8\" style=\"cursor:pointer\"/>\n    <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" pointer-events=\"none\">X_∞</text>\n    <!-- ring labels under each node -->\n    <text x=\"70\"  y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mute)\">/k</text>\n    <text x=\"200\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mute)\">/k[t]/t²</text>\n    <text x=\"350\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mute)\">/k[t]/t³</text>\n    <text x=\"500\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mute)\">/k⟦t⟧</text>\n    <!-- edges between stages -->\n    <line class=\"ob-pick\" data-key=\"e01\" x1=\"92\"  y1=\"120\" x2=\"178\" y2=\"120\" stroke=\"var(--green)\" stroke-width=\"2\" marker-end=\"url(#ob-arr-g)\" style=\"cursor:pointer\"/>\n    <text x=\"135\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--green)\" pointer-events=\"none\">ob₀ = 0</text>\n    <line class=\"ob-pick\" data-key=\"e12\" x1=\"222\" y1=\"120\" x2=\"328\" y2=\"120\" stroke=\"var(--pink)\" stroke-width=\"2\" marker-end=\"url(#ob-arr-p)\" stroke-dasharray=\"5 4\" style=\"cursor:pointer\"/>\n    <text x=\"275\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--pink)\" pointer-events=\"none\">ob₁ ∈ H²(T_{X₀})</text>\n    <line class=\"ob-pick\" data-key=\"e2inf\" x1=\"372\" y1=\"120\" x2=\"478\" y2=\"120\" stroke=\"var(--green)\" stroke-width=\"2\" marker-end=\"url(#ob-arr-g)\" style=\"cursor:pointer\"/>\n    <text x=\"425\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--green)\" pointer-events=\"none\">ob₂ = 0 ⇒ formal lift</text>\n    <!-- bottom annotations -->\n    <text x=\"290\" y=\"220\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\">Tower of Artinian truncations: a class in H²(X₀, T_{X₀}) for each stage to lift further.</text>\n  </svg>\n  <div class=\"readout\" id=\"ob-readout\">click a node to see the lift, or an edge to inspect the obstruction class controlling that step.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const ro = document.getElementById('ob-readout');\n  if(!ro) return;\n  const TXT = {\n    'X0':    \"$X_0 = X \\\\otimes k$ — the central fibre we are deforming. Lives over $\\\\Spec\\\\,k$.\",\n    'X1':    \"$X_1$ — a flat lift over $A_1 = k[t]/(t^2)$. Equivalence classes of these are first-order deformations: $\\\\{X_1\\\\}/\\\\sim \\\\;\\\\cong\\\\; H^1(X_0, T_{X_0})$.\",\n    'X2':    \"$X_2$ — a flat lift over $A_2 = k[t]/(t^3)$ extending the chosen $X_1$. Existence of such an $X_2$ is governed by the obstruction class $\\\\mathrm{ob}_1 \\\\in H^2(X_0, T_{X_0})$.\",\n    'Xinf':  \"$X_\\\\infty$ — a formal lift over the complete local ring $k[\\\\![t]\\\\!]$. Existence is guaranteed when every $\\\\mathrm{ob}_n = 0$. If $H^2(X_0, T_{X_0}) = 0$, every $\\\\mathrm{ob}_n$ vanishes for free and the deformation is unobstructed at all orders.\",\n    'e01':   \"Step $X_0 \\\\rightsquigarrow X_1$. The 'obstruction' is trivially zero: a first-order lift always exists (e.g. the trivial one). The $H^1$-classification only kicks in once we ask <em>which</em> first-order lifts there are.\",\n    'e12':   \"Step $X_1 \\\\rightsquigarrow X_2$. The obstruction class $\\\\mathrm{ob}_1(X_1) \\\\in H^2(X_0, T_{X_0})$ is constructed as a 2-cocycle of local extensions — solving cocycle equations becomes non-linear at this order. If $[\\\\mathrm{ob}_1] = 0$ in $H^2$, an $X_2$ extending $X_1$ exists; if not, $X_1$ is genuinely obstructed.\",\n    'e2inf': \"Step $X_2 \\\\rightsquigarrow X_\\\\infty$. By induction, a formal lift exists iff every $\\\\mathrm{ob}_n = 0$. <strong>If $H^2(X_0, T_{X_0}) = 0$, all $\\\\mathrm{ob}_n$ are forced to vanish</strong>, and $\\\\mathrm{Def}_{X_0}$ is formally smooth — this is the smoothness criterion for moduli.\",\n  };\n  document.querySelectorAll('#svg-obs-graph .ob-pick').forEach(el => {\n    el.addEventListener('click', () => {\n      const k = el.getAttribute('data-key');\n      ro.innerHTML = TXT[k] || '';\n      if(window.renderMathInElement){\n        renderMathInElement(ro, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n      }\n    });\n  });\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-obs-graph"
-        },
-        {
-          "type": "raw",
           "html": "\n"
         },
         {
@@ -135,7 +174,51 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deformation-theory.html#deformation-of-a-curve\">Deformation theory</a> · Deformations of a curve</div>\n    <div><a href=\"./deformation-theory.html#obstructions\">Deformation theory</a> · Obstructions</div>\n    <div><a href=\"./deformation-theory.html#cotangent-complex\">Deformation theory</a> · The cotangent complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "obstructions",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"obstructions\">\n<h2>4. Can we go on?</h2>\n<p>A first step in $k[\\varepsilon]$ is only the beginning. We want a solution with $\\varepsilon^3=0$, then with $\\varepsilon^4=0$, and in the end a power series. We write $t$ in place of $\\varepsilon$, and study this for equations first.</p>\n<p>We start at the origin and put $x=at+a_2t^2+\\dots$ and $y=bt+b_2t^2+\\dots$ into the equation. We compare the coefficients of $t$, $t^2$, $t^3$ and so on. At each order there are new unknown numbers. But sometimes they do not occur in the new condition, and then we are stuck.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "lift-planes",
+          "params": {
+            "widgetId": "w-dn-lift",
+            "title": "Order by order",
+            "hint": "choose an equation and the first coefficients $a$ and $b$; the boxes show up to which order the later coefficients can be chosen well; the thick line is $x^2=0$",
+            "figure": "lift",
+            "controls": "<div class=\"row\" id=\"dn-e\" role=\"group\" aria-label=\"The equation\"><button type=\"button\" data-v=\"x\">$xy=0$</button><button type=\"button\" data-v=\"c\">$y^2=x^3$</button><button type=\"button\" data-v=\"s\">$y=x^2$</button><button type=\"button\" data-v=\"d\">$x^2=0$</button></div><div class=\"row\"><label for=\"dn-a\">$a$</label><input id=\"dn-a\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The coefficient a\"><span id=\"dn-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"dn-b\">$b$</label><input id=\"dn-b\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The coefficient b\"><span id=\"dn-b-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $xy=0$ the coefficient of $t^2$ is $ab$. If it is not $0$, no choice of $a_2$ and $b_2$ helps. This number is called the <strong>obstruction</strong>. For the parabola there is never an obstruction after the first order, because $b_n$ occurs alone in the equation of order $n$.</p>\n<p>For a smooth object $X_0$ the same thing happens with the gluing. Suppose that we have a deformation up to $t^n$. On each piece and on each overlap we can continue. But on triple overlaps the new maps may not fit. The error is a vector field for each triple overlap, and it gives an element of the <em>second</em> cohomology.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $X_0$ be smooth. A deformation over $k[t]/(t^n)$ can be continued to $k[t]/(t^{n+1})$ if and only if a certain element of $H^2(X_0,T_{X_0})$ is $0$. In particular, if $H^2(X_0,T_{X_0})=0$, then each deformation can be continued.</div>\n<p>The other direction is wrong. $H^2$ can be different from $0$, though all obstructions vanish. Bogomolov, Tian and Todorov proved this for <a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds</a>. On the other hand, moduli spaces can be as bad as we like: Ravi Vakil showed in 2006 that each singularity that is given by equations with whole coefficients occurs, up to a smooth factor, on some moduli space of smooth surfaces.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -148,11 +231,23 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deformation-theory.html#deformation-of-a-curve\">Deformation theory</a> · Worked example: deformations of a smooth curve</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaf-cohomology.html#cech\">Čech cocycles and cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deformation-theory.html#deformation-of-a-curve\">Deformation theory</a> · Deformations of a curve</div>\n    <div><a href=\"./deformation-theory.html#cotangent-complex\">Deformation theory</a> · The cotangent complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -161,20 +256,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"deformation-functor\">\n<h2>4. Deformation functors and Schlessinger's criteria</h2>\n<p>The two preceding sections gave a hands-on Čech construction. To talk about <em>moduli</em> abstractly — even when no actual moduli scheme exists — Grothendieck and Schlessinger formalised the data into a functor.</p>\n\n<p>Let $\\mathrm{Art}_k$ denote the category of <strong>Artin local $k$-algebras with residue field $k$</strong> (so $A$ is finite-dimensional over $k$ and has a unique maximal ideal $\\mathfrak{m}_A$ with $A/\\mathfrak{m}_A = k$). The <strong>deformation functor</strong> of $X_0$ is</p>\n<p style=\"text-align:center\">$\\mathrm{Def}_{X_0}\\colon \\mathrm{Art}_k \\to \\mathrm{Set}, \\quad A \\;\\longmapsto\\; \\{\\text{flat lifts } X/\\Spec\\,A \\text{ of } X_0\\}/\\!\\sim$</p>\n<p>where $\\sim$ is $A$-isomorphism fixing the special fibre $X_0$. The dual numbers $D = k[\\epsilon]/(\\epsilon^2)$ are an Artin local ring, so $\\mathrm{Def}_{X_0}(D) \\cong H^1(X_0, T_{X_0})$ from §1–2 fits cleanly into this language.</p>\n\n<p>The functor $\\mathrm{Def}_{X_0}$ is rarely <em>representable</em> in the strict sense (it would require a fine moduli scheme; deformations have automorphisms which obstruct this). Schlessinger's 1968 paper <em>Functors of Artin rings</em> identifies four conditions, traditionally numbered <strong>(H1)–(H4)</strong>, characterising when $\\mathrm{Def}_{X_0}$ has a <strong>hull</strong>:</p>\n\n<ul>\n<li><strong>(H1)</strong> For surjections $A' \\twoheadrightarrow A$ in $\\mathrm{Art}_k$ and any $A'' \\to A$, the natural map $\\mathrm{Def}(A' \\times_A A'') \\to \\mathrm{Def}(A') \\times_{\\mathrm{Def}(A)} \\mathrm{Def}(A'')$ is surjective.</li>\n<li><strong>(H2)</strong> When $A = k$ and $A' \\twoheadrightarrow k$ is a small extension, the map in (H1) is bijective.</li>\n<li><strong>(H3)</strong> $\\dim_k \\mathrm{Def}(D) < \\infty$ — the tangent space of the functor is finite-dimensional.</li>\n<li><strong>(H4)</strong> For every small extension $A' \\twoheadrightarrow A$, the diagonal map $\\mathrm{Def}(A' \\times_A A') \\to \\mathrm{Def}(A') \\times_{\\mathrm{Def}(A)} \\mathrm{Def}(A')$ is bijective. When (H4) holds along with (H1)–(H3), $\\mathrm{Def}_{X_0}$ is <strong>pro-representable</strong> by a complete local Noetherian $k$-algebra $R$.</li>\n</ul>\n\n<p>A <strong>hull</strong> is a complete local $k$-algebra $R$ together with a smooth, surjective natural transformation $h_R \\to \\mathrm{Def}_{X_0}$ inducing an isomorphism on <a href=\"./smooth-manifolds.html#tangent\" data-auto-inline-link=\"1\" data-concept-id=\"tangent-space-manifolds\" data-blurb=\"T_pM has three equivalent definitions — equivalence classes of curves, chart velocities, and derivations of C^∞(M) — all naturally isomorphic.\">tangent spaces</a>. Schlessinger's theorem: $\\mathrm{Def}_{X_0}$ has a hull iff (H1), (H2), and (H3) hold; it is pro-representable iff (H1)–(H4) all hold. For $X_0$ smooth projective, all four hold, and the hull lives at the heart of every deformation-space construction (Hilbert schemes, $\\mathrm{Quot}$-schemes, moduli of stable bundles).</p>\n\n<p><strong>Worked example.</strong> The functor $h_R \\colon \\mathrm{Art}_k \\to \\mathrm{Set}$, $A \\mapsto \\Hom_k\\text{-alg}(R, A)$, of any complete local $k$-algebra $R$ trivially satisfies (H1)–(H4); so a representable functor is its own hull. The interesting examples are deformation functors of <em>singular</em> schemes (a node, a cusp), where (H4) can genuinely fail and only a hull exists. The bridge to actual moduli stacks is then through Artin's algebraisation criteria.</p>\n\n"
+          "html": "<section id=\"deformation-functor\">\n<h2>5. All small rings at once</h2>\n<p>We used the rings $k[t]/(t^n)$. It is better to allow more of them. A <strong>small ring</strong> $A$ is a commutative ring that contains $k$, has finite dimension over $k$, and has only one maximal ideal $\\mathfrak m$, with $A/\\mathfrak m=k$. In such a ring each element of $\\mathfrak m$ has a power that is $0$. They are the <a href=\"./commutative-algebra.html#artinian-local\">Artinian local rings</a> with the residue field $k$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>deformation functor</strong> of $X_0$ assigns to each small ring $A$ the set $D(A)$ of the deformations of $X_0$ over $A$, up to equivalence.</div>\n<p>In the best case $D$ is given by equations. Let $R$ be a ring of power series modulo some equations. Then the maps from $R$ to $A$ are the solutions of the equations in $\\mathfrak m$. We count them for three equations: none, $x^2=0$ and $xy=0$. As field we take $\\mathbb F_p$, the whole numbers modulo $p$, and as ring $\\mathbb F_p[t]/(t^n)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "deformation-theory-schlessinger-diagram",
+          "slug": "lift-planes",
           "params": {
-            "widgetId": "w-schless-diagram",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-schless-diagram\">\n  <div class=\"hd\"><div class=\"ttl\">Schlessinger's pullback diagram</div><div class=\"hint\">click any corner or arrow to see what (H1)/(H2) tests there</div></div>\n  <svg id=\"schless-svg\" viewBox=\"0 0 460 240\" width=\"100%\"><title>The pullback square A' ×_A A'' that Schlessinger's conditions test</title>\n    <defs>\n      <marker id=\"sl-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/></marker>\n      <marker id=\"sl-arr-y\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--yellow)\"/></marker>\n    </defs>\n    <!-- pullback square -->\n    <text class=\"schless-pick\" data-key=\"pullback\" x=\"80\"  y=\"70\"  text-anchor=\"middle\" font-size=\"16\" fill=\"var(--ink)\" style=\"cursor:pointer\">A′ ×_A A″</text>\n    <text class=\"schless-pick\" data-key=\"App\"      x=\"320\" y=\"70\"  text-anchor=\"middle\" font-size=\"16\" fill=\"var(--ink)\" style=\"cursor:pointer\">A″</text>\n    <text class=\"schless-pick\" data-key=\"Ap\"       x=\"80\"  y=\"170\" text-anchor=\"middle\" font-size=\"16\" fill=\"var(--ink)\" style=\"cursor:pointer\">A′</text>\n    <text class=\"schless-pick\" data-key=\"A\"        x=\"320\" y=\"170\" text-anchor=\"middle\" font-size=\"16\" fill=\"var(--ink)\" style=\"cursor:pointer\">A</text>\n    <line x1=\"130\" y1=\"65\" x2=\"270\" y2=\"65\" stroke=\"var(--ink)\" stroke-width=\"1.4\" marker-end=\"url(#sl-arr)\"/>\n    <line x1=\"80\"  y1=\"80\" x2=\"80\"  y2=\"155\" stroke=\"var(--yellow)\" stroke-width=\"1.4\" marker-end=\"url(#sl-arr-y)\"/>\n    <line x1=\"320\" y1=\"80\" x2=\"320\" y2=\"155\" stroke=\"var(--yellow)\" stroke-width=\"1.4\" marker-end=\"url(#sl-arr-y)\"/>\n    <line x1=\"130\" y1=\"165\" x2=\"270\" y2=\"165\" stroke=\"var(--ink)\" stroke-width=\"1.4\" marker-end=\"url(#sl-arr)\"/>\n    <text x=\"200\" y=\"55\"  text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\">π″</text>\n    <text x=\"200\" y=\"180\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\"></text>\n    <!-- annotation -->\n    <text x=\"230\" y=\"220\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\">vertical arrows (yellow) are <em>surjections</em>; (H1) tests the induced Def-pullback.</text>\n  </svg>\n  <div class=\"readout\" id=\"schless-readout\">click a corner to see what role it plays in (H1)/(H2). The two vertical yellow arrows $A' \\to A$ and $A'' \\to A$ are the surjections Schlessinger's axioms quantify over.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const host = document.getElementById('w-schless-diagram');\n  const ro = host && host.querySelector('#schless-readout');\n  if (!host || !ro) return;\n  const TXT = {\n    pullback: \"Top-left: $A' \\\\times_A A''$ — the fibre product over the common quotient $A$. Schlessinger's (H1) demands $F(A' \\\\times_A A'') \\\\to F(A') \\\\times_{F(A)} F(A'')$ be <em>surjective</em> whenever $A' \\\\twoheadrightarrow A$ is surjective. (H2) strengthens this to <em>bijective</em> when $A = k$ and $A' \\\\twoheadrightarrow k$ is a <em>small extension</em>. (H1) gives the tangent space a vector-space structure; (H2) plus (H3) (finite-dim tangent space) yields a <strong>hull</strong> — a versal formal deformation.\",\n    App:      \"Top-right: $A''$ — one of the two Artin-local rings sitting over $A$. The map $A'' \\\\to A$ is the <em>small extension</em> with kernel a one-dimensional $k$-vector space (yellow arrow). Schlessinger uses these small extensions as the building blocks of his criterion — every surjection in $\\\\mathrm{Art}_k$ factors as a composite of small ones.\",\n    Ap:       \"Bottom-left: $A'$ — the other Artin-local ring over $A$. Under (H2), $A=k$ and $A' \\\\twoheadrightarrow k$ is the small extension (kernel a one-dim $k$-vector space). The pair $(A' \\\\to A, A'' \\\\to A)$ together with the cartesian square is the universe over which Schlessinger's pullback condition is tested.\",\n    A:        \"Bottom-right: $A$ — the common quotient. (H3) (not pictured) requires $F(k[\\\\epsilon]/\\\\epsilon^2)$ to be a <em>finite-dimensional</em> $k$-vector space; here $A = k$ recovers the tangent space $T_F = F(k[\\\\epsilon])$. (H4) is the additional strengthening that the pullback map of (H1) is <em>bijective</em> for arbitrary $A$, not just at $A=k$. The pullback test reads: lifting compatibly to $A'$ and $A''$ is the same as lifting to $A' \\\\times_A A''$ — a Mayer–Vietoris flavour.\",\n  };\n  function show(key){\n    const msg = TXT[key];\n    if (!msg) return;\n    ro.innerHTML = msg;\n    if (window.renderMathInElement) {\n      renderMathInElement(ro, {\n        delimiters: [\n          { left: '$$', right: '$$', display: true },\n          { left: '$',  right: '$',  display: false },\n        ],\n        throwOnError: false,\n      });\n    }\n  }\n  host.querySelectorAll('.schless-pick').forEach((el) => {\n    el.addEventListener('click', () => show(el.getAttribute('data-key')));\n  });\n})();\n</script>"
+            "widgetId": "w-dn-count",
+            "title": "Solutions in small rings",
+            "hint": "choose the equation, the prime and $n$; the bars show the number of solutions for $n=1$ to $6$, on a scale where equal factors have equal heights",
+            "figure": "count",
+            "controls": "<div class=\"row\" id=\"dn-r\" role=\"group\" aria-label=\"The equation\"><button type=\"button\" data-v=\"x\">$xy=0$</button><button type=\"button\" data-v=\"l\">a line, no equation</button><button type=\"button\" data-v=\"d\">$x^2=0$</button></div><div class=\"row\" id=\"dn-p\" role=\"group\" aria-label=\"The prime\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\"><label for=\"dn-n\">$n$</label><input id=\"dn-n\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The number n\"><span id=\"dn-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-schless-diagram"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>On the line each solution can be continued in the same number of ways. This is the general picture for a smooth space:</p>\n<div class=\"ok\"><strong>Theorem.</strong> $R$ is a ring of power series without equations if and only if for each surjective map $A'\\to A$ of small rings each solution in $A$ comes from a solution in $A'$.</div>\n<p>When is $D$ given by such a ring $R$? Michael Schlessinger answered this in 1968. He gave four conditions on how $D$ behaves when we glue two small rings along a third one. One of them says that the tangent space $D(k[\\varepsilon])$ has finite dimension. If all four hold, then $D(A)$ is the set of maps from $R$ to $A$. If only the first three hold, there is still a best ring $R$, called the <strong>hull</strong>. It gives all deformations, and the right tangent space, but one deformation can come from several maps. This happens when $X_0$ has symmetries.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "deformation-functor",
+          "html": "<div class=\"quiz\" data-concept=\"deformation-functor\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -190,16 +308,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "deformation-functor",
-          "html": "<div class=\"quiz\" data-concept=\"deformation-functor\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -208,20 +321,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cotangent-complex\">\n<h2>5. The cotangent complex $L_{X/Y}$</h2>\n<p>The Čech-cohomology pictures of §1–3 see $T_{X_0} = \\mathcal{H}om(\\Omega^1_{X_0/k}, \\mathcal{O}_{X_0})$ on the nose, but for $X_0$ singular the sheaf $\\Omega^1_{X_0/k}$ doesn't carry enough information — squashing higher derived structure into a single sheaf loses obstruction data. Illusie (and, independently, Quillen) discovered the correct replacement: a <strong>complex</strong> $L_{X/Y}$ in the derived category $D^{\\le 0}(\\mathcal{O}_X)$ whose Ext groups recover the deformation invariants in a uniform way.</p>\n\n<p>The construction starts from a general fact about commutative algebras. Given a morphism $f\\colon X \\to Y$, choose a \"free resolution\" of $\\mathcal{O}_X$ as an $\\mathcal{O}_Y$-algebra by polynomial algebras $P_\\bullet$ (a simplicial $\\mathcal{O}_Y$-algebra resolution). The <strong>cotangent complex</strong></p>\n<p style=\"text-align:center\">$L_{X/Y} \\;:=\\; \\Omega^1_{P_\\bullet/\\mathcal{O}_Y} \\otimes_{P_\\bullet} \\mathcal{O}_X$</p>\n<p>is an object in $D^{\\le 0}(\\mathcal{O}_X)$, well-defined up to quasi-isomorphism. The construction is the algebraic analogue of \"take a CW model and compute its tangent bundle\" — the resolution $P_\\bullet$ is a \"smooth approximation\" of $X \\to Y$, even when $f$ itself is singular.</p>\n\n<p>The structural facts that make this useful:</p>\n<ul>\n<li><strong>$f$ smooth $\\Rightarrow$ $L_{X/Y}$ is concentrated in degree $0$ and equals $\\Omega^1_{X/Y}[0]$.</strong> No new information beyond the relative differentials.</li>\n<li><strong>$f$ a regular embedding (l.c.i.) of codimension $r$ $\\Rightarrow$ $L_{X/Y} \\simeq (\\mathcal{I}/\\mathcal{I}^2)[1]$:</strong> the only cohomology is the conormal sheaf $\\mathcal{I}/\\mathcal{I}^2$, in degree $-1$, because $\\Omega^1_{X/Y} = 0$ for a closed embedding.</li>\n<li><strong>Transitivity triangle.</strong> For $X \\to Y \\to Z$ there is a distinguished triangle $f^* L_{Y/Z} \\to L_{X/Z} \\to L_{X/Y} \\to f^* L_{Y/Z}[1]$ — the derived analogue of the conormal exact sequence.</li>\n<li><strong>Deformation invariants.</strong> $\\mathrm{Def}_{X/Y}(D) = \\mathrm{Ext}^1_{\\mathcal{O}_X}(L_{X/Y}, \\mathcal{O}_X)$, the obstruction lives in $\\mathrm{Ext}^2_{\\mathcal{O}_X}(L_{X/Y}, \\mathcal{O}_X)$. For $X/Y$ smooth this recovers $H^1(X, T_{X/Y})$ and $H^2(X, T_{X/Y})$ — sections 1–3 are the smooth case of the Ext interpretation.</li>\n</ul>\n\n<p>The point is uniformity: even when $X_0$ is singular and $T_{X_0} = \\mathcal{H}om(\\Omega^1_{X_0}, \\mathcal{O}_{X_0})$ is the \"wrong\" object, $\\mathrm{Ext}^i(L_{X_0/k}, \\mathcal{O}_{X_0})$ is always the right one. Read Illusie's two-volume <em>Complexe cotangent et déformations</em> (SLN 239 + 283) once and the obstruction-theoretic fog clears.</p>\n\n<p><strong>Worked example.</strong> For $X_0 = \\Spec\\,k[x]/(x^2)$ (a fat point), the cotangent complex relative to the smooth ambient $\\mathbb{A}^1 = \\Spec\\,k[x]$ has $\\mathcal{H}^0(L_{X_0/\\mathbb{A}^1}) = \\Omega^1_{X_0/\\mathbb{A}^1} = 0$ and $\\mathcal{H}^{-1}(L_{X_0/\\mathbb{A}^1}) = (x^2)/(x^4) \\cong k\\cdot\\overline{x^2}\\oplus k\\cdot\\overline{x^3}$ (rank 1 as $\\mathcal{O}_{X_0} = k[x]/(x^2)$-module, $k$-dimension 2). For the absolute $L_{X_0/k}$, the transitivity triangle for $X_0\\to\\mathbb{A}^1\\to\\Spec\\,k$ then assembles $\\mathcal{H}^0 = \\Omega^1_{X_0/k}\\cong k\\cdot dx$ from $\\Omega^1_{\\mathbb{A}^1/k}|_{X_0}$. The deformation problem has $\\mathrm{Ext}^1(L, k) = k$ (one direction: $x^2 = t$, smoothing the fat point) and $\\mathrm{Ext}^2 = 0$ (no obstruction), correctly capturing $\\mathrm{Def}(\\text{fat point}) \\cong \\Spec\\,k[\\![t]\\!]$.</p>\n\n"
+          "html": "<section id=\"cotangent-complex\">\n<h2>6. One object for everything</h2>\n<p>For smooth objects the vector fields gave the answer, and for a plane curve the quotient $T^1$. Can we treat both cases in the same way?</p>\n<p>Let $B=k[x,y]/(f)$ be the ring of functions on the curve. The <a href=\"./algebraic-de-rham-cohomology.html#kahler-differentials\">differentials</a> of $B$ are generated by $dx$ and $dy$ with one relation, $df=0$. We do not divide by this relation. We keep it as a map: <p style=\"text-align:center\">$\\displaystyle L\\colon\\quad B\\ \\xrightarrow{\\ \\cdot\\,df\\ }\\ B\\,dx\\oplus B\\,dy,\\qquad df=\\frac{\\partial f}{\\partial x}\\,dx+\\frac{\\partial f}{\\partial y}\\,dy .$</p> This is a <a href=\"./homological.html#complexes\">complex</a> with two terms, the <strong>cotangent complex</strong> of the curve. Now we take all linear maps from it to $B$. We get the map $B^2\\to B$ that takes $(p,q)$ to $p\\frac{\\partial f}{\\partial x}+q\\frac{\\partial f}{\\partial y}$. Its kernel consists of the vector fields on the curve. And the quotient of $B$ by its image is exactly $T^1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "deformation-theory-cotangent-scrubber",
+          "slug": "lift-planes",
           "params": {
-            "widgetId": "w-cotangent-scrub",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-cotangent-scrub\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  const host = document.getElementById('w-cotangent-scrub');\n  if(!host || !window.MVProofScrubber) return;\n  MVProofScrubber.init(host, {\n    title: \"Building $L_{X/Y}$ from a polynomial resolution\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 480 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"1. Start with $\\\\Omega^1_{X/Y}$\",\n        body: \"The naive tangent/obstruction object is $\\\\Omega^1_{X/Y}$, the sheaf of relative Kähler differentials. For $X \\\\to Y$ smooth this is locally free and works. For singular $X$ — say $X_0 = \\\\Spec\\\\,k[x]/(x^2)$ — the sheaf $\\\\Omega^1$ misses information: the singular structure is invisible to it.\",\n        svgInner: \"<text x='30' y='80' font-size='14' fill='var(--ink)'>Ω¹_{X/Y} — relative differentials</text><text x='30' y='115' font-size='13' fill='var(--mute)'>locally free if X/Y smooth</text><text x='30' y='150' font-size='13' fill='var(--pink)'>obstructed for singular X — too coarse</text>\"\n      },\n      {\n        title: \"2. Take a simplicial resolution $P_\\\\bullet \\\\to \\\\mathcal{O}_X$\",\n        body: \"Resolve $\\\\mathcal{O}_X$ as an $\\\\mathcal{O}_Y$-algebra by a simplicial polynomial algebra $P_\\\\bullet$ — at each level $P_n$ is a polynomial ring on enough generators to surject onto whatever's left. This is the algebro-geometric analogue of a CW resolution, and the choice of $P_\\\\bullet$ is unique up to homotopy.\",\n        svgInner: \"<text x='30' y='60' font-size='14' fill='var(--ink)'>P₀ ↠ 𝒪_X,  P₁ ⇉ P₀,  P₂ ⇛ P₁,  …</text><text x='30' y='100' font-size='13' fill='var(--mute)'>each P_n a polynomial 𝒪_Y-algebra</text><text x='30' y='130' font-size='13' fill='var(--mute)'>simplicial = face/degeneracy maps in every direction</text><text x='30' y='170' font-size='13' fill='var(--green)'>'free resolution' for commutative algebras</text>\"\n      },\n      {\n        title: \"3. Define $L_{X/Y} := \\\\Omega^1_{P_\\\\bullet/\\\\mathcal{O}_Y} \\\\otimes_{P_\\\\bullet} \\\\mathcal{O}_X$\",\n        body: \"Apply $\\\\Omega^1$ to the resolution and tensor down to $\\\\mathcal{O}_X$. The result is a simplicial $\\\\mathcal{O}_X$-module, and its associated chain complex (Dold–Kan) lives in $D^{\\\\le 0}(\\\\mathcal{O}_X)$ — concentrated in non-positive cohomological degrees because the resolution sits in non-negative simplicial degrees.\",\n        svgInner: \"<text x='30' y='75' font-size='14' fill='var(--yellow)'>L_{X/Y} := Ω¹_{P•/𝒪_Y} ⊗_{P•} 𝒪_X ∈ D^(≤0)(𝒪_X)</text><text x='30' y='115' font-size='13' fill='var(--mute)'>ℋ⁰(L_{X/Y}) = Ω¹_{X/Y}</text><text x='30' y='145' font-size='13' fill='var(--mute)'>ℋ⁻¹(L_{X/Y}) = conormal sheaf when f is a regular embedding</text>\"\n      },\n      {\n        title: \"4. Tangent / obstruction via $\\\\mathrm{Ext}^i$\",\n        body: \"Deformations of $X$ over $\\\\Spec\\\\,A$ for $A \\\\in \\\\mathrm{Art}_k$ are governed by $\\\\mathrm{Ext}^1_{\\\\mathcal{O}_X}(L_{X/Y}, \\\\mathcal{O}_X)$ (tangent space) and $\\\\mathrm{Ext}^2_{\\\\mathcal{O}_X}(L_{X/Y}, \\\\mathcal{O}_X)$ (obstruction). For $X/Y$ smooth, $L_{X/Y} = \\\\Omega^1_{X/Y}[0]$ and these are $H^1(X, T_{X/Y})$ and $H^2(X, T_{X/Y})$ — exactly the previous sections.\",\n        svgInner: \"<text x='30' y='70' font-size='14' fill='var(--green)'>tangent: Ext¹(L_{X/Y}, 𝒪_X)</text><text x='30' y='105' font-size='14' fill='var(--pink)'>obstruction: Ext²(L_{X/Y}, 𝒪_X)</text><text x='30' y='150' font-size='13' fill='var(--mute)'>smooth case: matches H¹(T), H²(T)</text><text x='30' y='180' font-size='13' fill='var(--mute)'>singular case: only L_{X/Y} gets it right</text>\"\n      }\n    ]\n  });\n  // Keyboard scrubber: ←/→ step through proof states when the host has focus.\n  host.tabIndex = 0;\n  host.addEventListener('keydown', (e) => {\n    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;\n    const slider = host.querySelector('input[type=\"range\"]');\n    if (!slider) return;\n    const dir = e.key === 'ArrowRight' ? 1 : -1;\n    const next = Math.min(+slider.max, Math.max(+slider.min, (+slider.value) + dir));\n    if (next !== +slider.value) {\n      slider.value = next;\n      slider.dispatchEvent(new Event('input', { bubbles: true }));\n    }\n    e.preventDefault();\n  });\n})();\n</script>"
+            "widgetId": "w-dn-two",
+            "title": "Where do both derivatives vanish?",
+            "hint": "choose a curve and move the point; yellow: the direction of $df$, always drawn with the same length",
+            "figure": "two",
+            "controls": "<div class=\"row\" id=\"dn-q\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"c\">$y^2=x^3$</button><button type=\"button\" data-v=\"n\">$y^2=x^2(x+1)$</button><button type=\"button\" data-v=\"x\">$xy=0$</button><button type=\"button\" data-v=\"o\">$x^2+y^2=1$</button></div><div class=\"row\"><label for=\"dn-t\">place</label><input id=\"dn-t\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"11\" aria-label=\"The place of the point\"><span id=\"dn-t-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cotangent-scrub"
         },
         {
           "type": "raw",
@@ -229,11 +344,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#kahler-differentials\">Kähler differentials $\\Omega^1_{X/k}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Where $df\\ne0$, the map $B^2\\to B$ is surjective, and there is no contribution to $T^1$. So $T^1$ only sees the singular points.</p>\n<p>Michel André, Daniel Quillen and Luc Illusie constructed around 1970 such a complex $L_X$ for each $X$, also when it is given by many equations that depend on each other. Then one starts with polynomial rings that describe the equations, the relations between the equations, and so on without end. All questions of the last sections get one answer:</p>\n<div class=\"ok\"><strong>Theorem (Illusie).</strong> Put $T^i=\\operatorname{Ext}^i(L_X,\\mathcal O_X)$. Then $T^0$ consists of the vector fields on $X$, $T^1$ of the first-order deformations up to equivalence, and the obstructions lie in $T^2$.</div>\n<p>If $X$ is smooth, then $L_X$ is just the sheaf of differentials, and $T^i=H^i(X,T_X)$, as in sections 3 and 4. For a plane curve $T^2=0$, since the complex has only two terms. So plane curves have no obstructions.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#kahler-differentials\">Kähler differentials</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -242,7 +361,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -251,37 +378,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"deformation-of-a-curve\">\n<h2>6. Worked example: deformations of a smooth curve</h2>\n<p>The cleanest concrete instance of the §1–5 machinery: a smooth projective curve $C$ over $k = \\bar k$, of genus $g$. Two facts conspire to give a uniformly clean answer:</p>\n<ul>\n<li><strong>$\\dim C = 1 \\Rightarrow H^i(C, \\mathcal{F}) = 0$ for any $i \\ge 2$ and any coherent $\\mathcal{F}$.</strong> In particular $H^2(C, T_C) = 0$, so curves are <em>unobstructed</em> — every first-order deformation extends to all orders.</li>\n<li><strong>Riemann–Roch + Serre duality compute $H^1(C, T_C)$ explicitly.</strong> $T_C$ is a line bundle of degree $2 - 2g$ (it is the dual of the canonical bundle $\\Omega^1_C$, which has degree $2g - 2$). For $g \\ge 2$, $\\deg T_C = 2 - 2g < 0$, hence $H^0(C, T_C) = 0$ (no infinitesimal automorphisms). Riemann–Roch then gives</li>\n</ul>\n<p style=\"text-align:center\">$\\chi(T_C) = \\deg T_C - g + 1 = (2 - 2g) - g + 1 = 3 - 3g$,</p>\n<p>so $\\dim H^1(C, T_C) = -\\chi(T_C) = 3g - 3$. Equivalently, by Serre duality $H^1(C, T_C) \\cong H^0(C, \\Omega^1_C \\otimes \\Omega^1_C)^\\vee = H^0(C, \\Omega^{\\otimes 2}_C)^\\vee$ — the dual of the space of <strong>quadratic differentials</strong>, which has dimension $3g - 3$ by Riemann–Roch applied to $\\Omega^{\\otimes 2}_C$ (degree $4g - 4$).</p>\n\n<p>So for $g \\ge 2$ the moduli space $\\mathcal{M}_g$ is smooth of dimension $3g - 3$ at every point. The boundary cases:</p>\n<ul>\n<li><strong>$g = 0$:</strong> $C = \\mathbb{P}^1$, $T = \\mathcal{O}(2)$, $H^1 = 0$. Rigid: $\\mathcal{M}_0$ is a point.</li>\n<li><strong>$g = 1$:</strong> $C$ elliptic, $T_C = \\mathcal{O}_C$, $H^1(C, \\mathcal{O}_C) \\cong k$ has dimension $1$. $\\mathcal{M}_{1,1}$ is one-dimensional (the $j$-line). Note $h^0(T_C) = 1$ as well — non-trivial automorphisms appear, foreshadowing why $\\mathcal{M}_g$ for $g \\le 1$ is best treated as a stack.</li>\n<li><strong>$g \\ge 2$:</strong> $\\dim \\mathcal{M}_g = 3g - 3$, automorphism groups are finite, and $\\mathcal{M}_g$ is a quasi-projective variety (Deligne–Mumford).</li>\n</ul>\n\n<p><strong>Worked example.</strong> For $g = 4$: $\\dim \\mathcal{M}_4 = 3(4) - 3 = 9$. A canonical curve of genus $4$ embeds via $\\Omega^1$ into $\\mathbb{P}^3$ as a degree-$6$ curve, the complete intersection of a quadric and a cubic. The \"quadric or cubic\" choice (whether the quadric is smooth or a cone) gives a stratification of $\\mathcal{M}_4$ by trigonal versus general curves — the kind of geometric feature only made possible by knowing $\\mathcal{M}_g$ is $9$-dimensional and smooth here.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "deformation-theory-genus-tangent",
-          "params": {
-            "widgetId": "w-genus-tangent",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-genus-tangent\">\n  <div class=\"hd\"><div class=\"ttl\">$\\dim T_{[C]}\\mathcal{M}_g$ as a function of $g$</div><div class=\"hint\">drag $g$ — the formula $3g - 3$ kicks in for $g \\ge 2$</div></div>\n  <div class=\"row\">\n    <label for=\"dt-g\">genus $g$</label>\n    <input type=\"range\" id=\"dt-g\" min=\"0\" max=\"10\" step=\"1\" value=\"4\">\n    <span class=\"small\" id=\"dt-g-val\">g = 4</span>\n  </div>\n  <svg id=\"svg-genus-tangent\" viewBox=\"0 0 480 220\" width=\"100%\"><title>Plot of dim H^1(C, T_C) versus genus g</title>\n    <defs>\n      <marker id=\"dt-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/></marker>\n    </defs>\n  </svg>\n  <div class=\"readout\" id=\"dt-readout\"></div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-genus-tangent');\n  const out = document.getElementById('dt-readout');\n  const gEl = document.getElementById('dt-g');\n  const gVal = document.getElementById('dt-g-val');\n  if(!svg || !out || !gEl) return;\n\n  function dimH1T(g){\n    if(g === 0) return 0;        // P^1: rigid\n    if(g === 1) return 1;        // elliptic: 1-dim\n    return 3*g - 3;              // g >= 2: 3g - 3\n  }\n  function dimH0T(g){\n    if(g === 0) return 3;        // sl_2 = aut(P^1)\n    if(g === 1) return 1;        // translations\n    return 0;                    // g >= 2: no infinitesimal autos\n  }\n\n  function draw(){\n    svg.innerHTML = '';\n    // re-create the markers definitions\n    const defs = SVG('defs');\n    const m = SVG('marker',{id:'dt-arr', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});\n    m.appendChild(SVG('path',{d:'M0,0 L10,5 L0,10 z', fill:'var(--ink)'}));\n    defs.appendChild(m);\n    svg.appendChild(defs);\n\n    const g = +gEl.value;\n    gVal.textContent = 'g = ' + g;\n\n    // axes\n    const x0 = 60, y0 = 180, xMax = 440, yMax = 30;\n    const xPx = (gg) => x0 + (xMax - x0) * (gg / 10);\n    const yPx = (dd) => y0 - (y0 - yMax) * (dd / 30);\n\n    // axes lines\n    svg.appendChild(SVG('line',{x1:x0, y1:y0, x2:xMax+10, y2:y0, stroke:'var(--mute)','stroke-width':1.2, 'marker-end':'url(#dt-arr)'}));\n    svg.appendChild(SVG('line',{x1:x0, y1:y0, x2:x0, y2:yMax-10, stroke:'var(--mute)','stroke-width':1.2, 'marker-end':'url(#dt-arr)'}));\n    // axis labels\n    const xl = SVG('text',{x:xMax+12, y:y0+14, 'font-size':12, fill:'var(--mute)'});\n    xl.textContent = 'g'; svg.appendChild(xl);\n    const yl = SVG('text',{x:x0-50, y:yMax-14, 'font-size':12, fill:'var(--mute)'});\n    yl.textContent = 'dim'; svg.appendChild(yl);\n\n    // tick labels for g\n    for(let gg = 0; gg <= 10; gg += 2){\n      const tx = xPx(gg);\n      svg.appendChild(SVG('line',{x1:tx, y1:y0, x2:tx, y2:y0+4, stroke:'var(--mute)','stroke-width':1}));\n      const t = SVG('text',{x:tx, y:y0+16, 'text-anchor':'middle', 'font-size':10, fill:'var(--mute)'});\n      t.textContent = gg; svg.appendChild(t);\n    }\n    // tick labels for dim\n    for(let dd = 0; dd <= 30; dd += 5){\n      const ty = yPx(dd);\n      svg.appendChild(SVG('line',{x1:x0-4, y1:ty, x2:x0, y2:ty, stroke:'var(--mute)','stroke-width':1}));\n      const t = SVG('text',{x:x0-10, y:ty+4, 'text-anchor':'end', 'font-size':10, fill:'var(--mute)'});\n      t.textContent = dd; svg.appendChild(t);\n    }\n\n    // plot the dim H^1(T_C) curve as data points\n    for(let gg = 0; gg <= 10; gg += 1){\n      const dd = dimH1T(gg);\n      const cx = xPx(gg), cy = yPx(dd);\n      const isHere = (gg === g);\n      const c = SVG('circle',{cx, cy, r: isHere ? 7 : 4,\n        fill: isHere ? 'var(--yellow)' : 'var(--blue)',\n        stroke: isHere ? 'var(--ink)' : 'none',\n        'stroke-width': 1.5});\n      svg.appendChild(c);\n    }\n    // a 3g-3 reference line for g >= 2\n    let pathStr = '';\n    for(let gg = 2; gg <= 10; gg++){\n      pathStr += (pathStr ? ' L ' : 'M ') + xPx(gg) + ' ' + yPx(3*gg - 3);\n    }\n    svg.appendChild(SVG('path',{d:pathStr, fill:'none', stroke:'var(--violet)','stroke-width':1.2, 'stroke-dasharray':'4 3'}));\n    // label for the trend line\n    const ll = SVG('text',{x:xPx(8)+8, y:yPx(3*8 - 3)-8, 'font-size':11, fill:'var(--violet)'});\n    ll.textContent = 'y = 3g − 3 (g ≥ 2)';\n    svg.appendChild(ll);\n\n    // readout\n    const dim1 = dimH1T(g), dim0 = dimH0T(g);\n    let regime;\n    if(g === 0) regime = 'rigid (P¹ has no moduli)';\n    else if(g === 1) regime = 'elliptic curves: 1-parameter family (j-invariant)';\n    else regime = `M_g smooth of dim 3g − 3 = ${3*g-3}`;\n\n    out.innerHTML =\n      `genus $g = ${g}$ &nbsp;|&nbsp; ` +\n      `$\\\\dim H^1(C, T_C) = ${dim1}$ &nbsp;|&nbsp; ` +\n      `$\\\\dim H^0(C, T_C) = ${dim0}$ &nbsp;|&nbsp; ` +\n      `$H^2 = 0$ — ${regime}`;\n    if(window.renderMathInElement){\n      renderMathInElement(out, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n    }\n  }\n  gEl.addEventListener('input', draw);\n  draw();\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-genus-tangent"
+          "html": "<section id=\"deformation-of-a-curve\">\n<h2>7. How many curves are there?</h2>\n<p>We use everything for a smooth projective curve $C$ of genus $g$ over $\\mathbb C$, that is, for a closed surface with $g$ holes and a complex structure. A curve has dimension $1$, so $H^2(C,T_C)=0$. Hence there are no obstructions, and we only have to count.</p>\n<p>The bundle $T_C$ has degree $2-2g$. The <a href=\"./algebraic-curves-higher-genus.html#riemann-roch\">theorem of Riemann and Roch</a> says <p style=\"text-align:center\">$\\displaystyle \\dim H^0(C,T_C)-\\dim H^1(C,T_C)=(2-2g)+1-g=3-3g .$</p> For $g\\ge2$ the degree is negative, so there is no vector field except $0$, and $\\dim H^1=3g-3$.</p>\n<p>We compare this with the curves that have an equation $y^2=f(x)$. Such a curve is determined by the $2g+2$ points on the sphere where $f$ is $0$, one of them perhaps at $\\infty$. We can move three of them to $0$, $1$ and $\\infty$. So for $g\\ge1$ there are $2g-1$ parameters.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "deformation-theory-curve-sandbox",
+          "slug": "lift-planes",
           "params": {
-            "widgetId": "w-curve-sandbox",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-curve-sandbox\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  const host = document.getElementById('w-curve-sandbox');\n  if(!host || !window.MVInlineCodeCell) return;\n  MVInlineCodeCell.init(host, {\n    title: \"Curve-deformation sandbox: verify $h^1(C, T_C) = 3g - 3$\",\n    hint: \"edit and Cmd/Ctrl+Enter to run · prelude: gcd, mod, factor, isPrime, primes, pow\",\n    initialCode: \"// Verify the Riemann-Roch computation for h^1(C, T_C) on a smooth proj curve of genus g.\\n// T_C is the tangent line bundle, dual to the canonical Omega^1; deg T_C = 2 - 2g.\\n// Serre duality:  h^1(C, T_C) = h^0(C, Omega^(2)) = dim of quadratic differentials.\\n// Riemann-Roch on Omega^(2):  deg = 2(2g-2) = 4g-4, so for g >= 2 this is >= 2g-2 (the Serre bound)\\n// hence  h^0(Omega^(2)) = (4g-4) - g + 1 = 3g - 3.\\n\\nfunction h1Tc(g){\\n  if (g === 0) return 0;        // P^1: rigid\\n  if (g === 1) return 1;        // elliptic: 1-dim\\n  return 3*g - 3;               // g >= 2: 3g - 3\\n}\\n\\n// Compare to the chi(T_C) shortcut: chi = deg(T) - g + 1 = (2-2g) - g + 1 = 3 - 3g\\n// and h^0(T_C) = 0 for g >= 2, so h^1 = -chi = 3g - 3.\\nfunction h1TcViaChi(g){\\n  const degT = 2 - 2*g;\\n  const chi  = degT - g + 1;\\n  // for g >= 2:  h^0 = 0  =>  h^1 = -chi\\n  if (g >= 2) return -chi;\\n  if (g === 1) return 1;\\n  if (g === 0) return 0;\\n}\\n\\nfor (let g = 0; g <= 6; g++) {\\n  const a = h1Tc(g), b = h1TcViaChi(g);\\n  console.log('g = ' + g + ':  3g-3 formula = ' + a + ',  chi-route = ' + b + (a === b ? '  ok' : '  MISMATCH'));\\n}\\n\",\n    prelude: \"math\",\n    rows: 14,\n    runLabel: \"Run\",\n  });\n  // Click on widget chrome (header, padding) → focus the editor, so a tap\n  // on the title lands the caret in the textarea instead of just selecting text.\n  host.addEventListener('click', (e) => {\n    if (e.target === host || (e.target.classList && e.target.classList.contains('hd'))) {\n      const ta = host.querySelector('textarea');\n      if (ta) ta.focus();\n    }\n  });\n})();\n</script>"
+            "widgetId": "w-dn-genus",
+            "title": "Counting the deformations",
+            "hint": "choose the genus; each box is one dimension",
+            "figure": "genus",
+            "controls": "<div class=\"row\"><label for=\"dn-g\">$g$</label><input id=\"dn-g\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The genus\"><span id=\"dn-g-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-curve-sandbox"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For $g\\ge2$ the curves of genus $g$ depend on $3g-3$ complex parameters. The moduli space $\\mathcal M_g$ has dimension $3g-3$ at each point, and if we take the symmetries of the curves into account, it is smooth.</div>\n<p>Bernhard Riemann found this number in 1857. He called the parameters <em>moduli</em>, and the name has stayed. The page about <a href=\"./mapping-class-groups.html#teichmuller\">mapping class groups</a> counts the same space with <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>, and finds $6g-6$.</p>\n<p>For surfaces the group $H^2$ need not be $0$, and the count is only an estimate: the dimension of the moduli space lies between $\\dim H^1-\\dim H^2$ and $\\dim H^1$.</p>"
         },
         {
           "type": "raw",
@@ -292,17 +412,21 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html#riemann-roch\">Riemann–Roch on curves</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
           "type": "quiz",
           "concept": "deformation-of-a-curve",
           "html": "<div class=\"quiz\" data-concept=\"deformation-of-a-curve\"></div>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -311,7 +435,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Deformation theory studies what an object can become under infinitesimal perturbation. The places below are the standard receivers of its output.</p>\n\n<h3>Local algebra and Artin rings</h3>\n\n<p>First-order deformations of $X$ are classified by $\\mathrm{Ext}^1_{\\mathcal{O}_X}(\\Omega^1_X, \\mathcal{O}_X)$ (which agrees with $H^1(X, T_X)$ in the smooth case via $T_X = \\mathcal{H}om(\\Omega^1, \\mathcal{O}_X)$); <a href=\"./commutative-algebra.html\">commutative algebra</a> develops the local ring theory needed to interpret deformations over Artin local bases.</p>\n\n<h3>Schemes and obstruction theory</h3>\n\n<p>Smoothness of moduli at $[X]$ is the vanishing of $H^2$ of the tangent complex; <a href=\"./schemes.html\">schemes</a> and <a href=\"./sheaf-cohomology.html\">sheaf cohomology</a> supply the language. The pro-representable functor is exactly Schlessinger’s.</p>\n\n<h3>Moduli spaces</h3>\n\n<p><a href=\"./moduli-spaces.html\">Moduli spaces</a> and <a href=\"./stacks.html\">stacks</a> are the global completions of formal deformation problems — sometimes representable as algebraic spaces, sometimes only as stacks — and a smooth moduli at $[X]$ is exactly when $H^2$ of the deformation complex vanishes.</p>\n\n<h3>Derived deformation theory</h3>\n\n<p>The right home for obstruction theory is the cotangent complex; <a href=\"./derived-categories.html\">derived categories</a> and the dgla / $L_\\infty$-algebra controlling a deformation problem are now the standard packaging.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: derived deformation theory (Lurie–Pridham: every formal moduli problem in characteristic 0 is the Maurer–Cartan locus of an $L_\\infty$-algebra), shifted symplectic structures on derived moduli, and global deformation problems for Galois representations (Mazur’s <a href=\"./modularity-and-flt.html#deformation\" data-auto-inline-link=\"1\" data-concept-id=\"deformation-rings\" data-blurb=\"The lifts of an absolutely irreducible representation modulo $p$ to rings $A$, with ramification only at finitely many primes, are the homomorphisms from one ring $R$ to $A$ (Mazur). In dimension one $R$ can be computed by hand.\">deformation rings</a>, $R = T$ theorems).</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>8. Where this leads</h2>\n<p>The method works for many other objects. We can deform a vector bundle, a map, a subspace, or a representation. Each time there is a group for the symmetries, one for the first-order deformations, and one for the obstructions. For a representation of a group $G$ with matrices these are the <a href=\"./group-cohomology.html\">cohomology groups</a> $H^0$, $H^1$ and $H^2$ of $G$ with values in the matrices. Barry Mazur used this in 1989 for <a href=\"./galois-representations.html\">Galois representations</a>. It became the main tool in the proof of <a href=\"./modularity-and-flt.html\">Fermat's Last Theorem</a>.</p>\n<p>Over a field of characteristic $0$ there is a general principle, which goes back to Pierre Deligne and Vladimir Drinfeld, and which Jacob Lurie and Jonathan Pridham made into a theorem around 2010: each deformation problem of a suitable derived kind belongs to a <a href=\"./lie-algebras.html\">Lie algebra</a> with a differential.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

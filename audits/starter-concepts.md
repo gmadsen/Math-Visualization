@@ -19,7 +19,7 @@ reach into upstream foundations or stay within their own cluster.
 | Geometry & topology | 213 | 340 | 52 | 120 | 0.244 |
 | Number theory | 174 | 231 | 76 | 46 | 0.437 |
 | Modular forms & L-functions | 118 | 178 | 67 | 39 | 0.568 |
-| Algebraic geometry | 240 | 362 | 85 | 40 | 0.354 |
+| Algebraic geometry | 241 | 365 | 85 | 40 | 0.353 |
 | Combinatorics & graph theory | 120 | 122 | 46 | 10 | 0.383 |
 | Mathematical physics | 129 | 147 | 78 | 7 | 0.605 |
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
@@ -48,7 +48,7 @@ at brand-new progress alongside genuine entry points like
 | knot-polynomials | `kp-knots-and-links` | Knots, links and diagrams |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
-## THIN-NEW — new-arc concepts with intra-topic-only prereqs (16)
+## THIN-NEW — new-arc concepts with intra-topic-only prereqs (17)
 
 New-arc topics (capstone arc + Stacks-Project arc + cocartesian-fibrations)
 whose concepts list `prereqs` but every entry stays inside the same topic.
@@ -61,6 +61,7 @@ uses these to populate "See also" asides).
 | algebraic-spaces | `examples-of-algebraic-spaces` | Examples: free quotients and a non-scheme | `algebraic-space-definition` |
 | cocartesian-fibrations | `cocartesian-edge` | Cocartesian edges | `left-right-fibrations` |
 | cocartesian-fibrations | `cocartesian-fibration` | Cocartesian fibrations | `cocartesian-edge` |
+| deformation-theory | `def-singularities` | Deformations of a singular point | `first-order-deformation` |
 | derived-categories | `derived-category` | The derived category $D(\mathcal{A})$ | `quasi-isomorphisms` |
 | derived-categories | `quasi-isomorphisms` | Quasi-isomorphisms and localization | `homotopy-category-K` |
 | elementary-topos-theory | `characteristic-maps` | Characteristic maps as truth values | `subobject-classifier` |
