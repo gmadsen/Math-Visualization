@@ -31,15 +31,15 @@ export const FIGURES = {
   // One wave: both sides of the first-order equation as arrows.
   wave: {
     height: 290, last: 238,
-    desc: 'A plane with the yellow arrow u. The green arrow is a quarter of H u, and the blue ring marks a quarter of ω u. The equation holds if the green arrow ends in the ring.',
+    desc: 'A plane with the yellow arrow u. The green arrow is an eighth of H u, and the blue ring marks an eighth of ω u. The equation holds if the green arrow ends in the ring.',
     draw(fig) {
       const V = view(fig, 145, 140, 36, [0, 0], 3.6), q = fig.control('wa-k', 4), w = fig.control('wa-w', 5), qo = fig.control('wa-k-v'), wo = fig.control('wa-w-v'); /** @type {Pt} */ let u = [1, 1.5]; const k = () => +q.value, om = () => +w.value, change = () => { goals.update(); draw(); }; for (const i of [q, w]) i.addEventListener('input', change);
       const h = () => apply(k(), u), first = () => near(h()[0], om() * u[0]) && near(h()[1], om() * u[1]), square = () => near(om() ** 2, k() ** 2 + MASS ** 2);
       function draw() {
-        fig.clear(); qo.textContent = num(k()); wo.textContent = num(om()); V.frame(); const z = h(), t = /** @type {Pt} */ ([(om() * u[0]) / 4, (om() * u[1]) / 4]); V.path([[0, 0], u], { stroke: paint('yellow'), 'stroke-width': 3 });
-        V.arrow([0, 0], [z[0] / 4, z[1] / 4], 'green'); V.dot(t, 8, 'blue', { fill: 'none', stroke: paint('blue'), 'stroke-width': 3 });
+        fig.clear(); qo.textContent = num(k()); wo.textContent = num(om()); V.frame(); const z = h(), t = /** @type {Pt} */ ([(om() * u[0]) / 8, (om() * u[1]) / 8]); V.path([[0, 0], u], { stroke: paint('yellow'), 'stroke-width': 3 });
+        V.arrow([0, 0], [z[0] / 8, z[1] / 8], 'green'); V.dot(t, 8, 'blue', { fill: 'none', stroke: paint('blue'), 'stroke-width': 3 });
         V.drag('u', 'the end of the arrow u', u, { step: 0.5, ok: (/** @type {Pt} */ y) => Math.hypot(...y) <= 2.51 && Math.hypot(...y) > 0.1 }, (/** @type {Pt} */ y) => { u = y; change(); });
-        const l = lines(fig, 312); l(46, `u = ${pair(u)}`, bold('yellow')); l(70, `Hu = ${pair(z)}`, bold('green')); l(94, `ωu = ${pair([om() * u[0], om() * u[1]])}`, bold('blue')); l(118, 'Hu, ωu: drawn at a quarter'); l(166, `ω² = ${num(om() ** 2)}, k² + m² = ${num(k() ** 2 + MASS ** 2)}`); l(190, `squared equation: ${square() ? 'holds' : 'fails'}`, bold(square() ? 'green' : 'pink')); l(238, `Hu = ωu: ${first() ? 'holds' : 'fails'}`, bold(first() ? 'green' : 'pink'));
+        const l = lines(fig, 312); l(46, `u = ${pair(u)}`, bold('yellow')); l(70, `Hu = ${pair(z)}`, bold('green')); l(94, `ωu = ${pair([om() * u[0], om() * u[1]])}`, bold('blue')); l(118, 'Hu, ωu: drawn at an eighth'); l(166, `ω² = ${num(om() ** 2)}, k² + m² = ${num(k() ** 2 + MASS ** 2)}`); l(190, `squared equation: ${square() ? 'holds' : 'fails'}`, bold(square() ? 'green' : 'pink')); l(238, `Hu = ωu: ${first() ? 'holds' : 'fails'}`, bold(first() ? 'green' : 'pink'));
       }
       const start = (/** @type {number} */ a, /** @type {number} */ b, /** @type {Pt} */ c) => () => { q.value = a; w.value = b; u = c; }, no = () => (square() ? 'only the squared equation holds.' : 'here $\\omega^2\\ne k^2+m^2$.');
       const goals = fig.goals({
@@ -56,16 +56,16 @@ export const FIGURES = {
   },
   // Sixteen matrices: which of them anticommute?
   pairs: {
-    height: 290, last: 214,
-    desc: 'A table of sixteen matrices with four rows and four columns, named by two letters. Chosen matrices are yellow. A pink line joins two chosen matrices that commute.',
+    height: 290, last: 238,
+    desc: 'A table of sixteen matrices with four rows and four columns, named by two letters. Chosen matrices are yellow. A pink frame marks a chosen matrix that commutes with another chosen one.',
     draw(fig) {
       const V = view(fig, 145, 140, 48, [0, 0], 2.7), L = '1XYZ', at = (/** @type {string} */ s) => /** @type {Pt} */ ([L.indexOf(s[1]) - 1.15, 1.15 - L.indexOf(s[0])]), START = ['X1', 'Y1', 'Z1']; let S = [...START]; const change = () => { goals.update(); draw(); };
       const bad = () => S.flatMap((a, i) => S.slice(i + 1).filter((b) => commute(a, b)).map((b) => [a, b])), good = () => !bad().length;
       function draw() {
-        fig.clear(); V.region([[-2.7, -2.7], [2.7, -2.7], [2.7, 2.7], [-2.7, 2.7]], { fill: 'var(--inset)', stroke: paint('line') }); for (const c of L) { V.small([L.indexOf(c) - 1.15, 2.1], c, 0, 5); V.small([-2.1, 1.15 - L.indexOf(c)], c, 0, 5); }
-        for (const a of L) for (const b of L) { const s = a + b, [x, y] = at(s), on = S.includes(s), r = 0.44, box = /** @type {Pt[]} */ ([[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]]); V.region(box, { fill: on ? wash('yellow', 22) : 'var(--panel)', stroke: paint(on ? 'yellow' : 'line'), 'stroke-width': on ? 2.5 : 1 }); V.P.tap(s, `the matrix ${s}`, on, box, () => { S = on ? S.filter((t) => t !== s) : [...S, s]; change(); }); }
-        const c = bad(); for (const [a, b] of c) V.path([at(a), at(b)], { stroke: paint('pink'), 'stroke-width': 2 }); for (const a of L) for (const b of L) V.P.text(at(a + b), a + b, { ...THICK, fill: paint(S.includes(a + b) ? 'yellow' : 'ink'), class: 'halo' }, 0, 5);
-        const l = lines(fig, 312); l(46, `chosen: ${S.length} ${S.length === 1 ? 'matrix' : 'matrices'}`, bold('yellow')); l(70, !S.length ? 'none' : S.length <= 6 ? S.join(', ') : 'more than six', bold('yellow')); l(118, `pairs that commute: ${c.length}`, bold(c.length ? 'pink' : 'ink')); l(142, S.length < 2 ? 'there is no pair' : c.length ? 'not all pairs anticommute' : 'all pairs anticommute', bold(c.length || S.length < 2 ? 'ink' : 'green')); l(190, 'pink line: these two'); l(214, 'matrices commute');
+        fig.clear(); const c = bad(); V.region([[-2.7, -2.7], [2.7, -2.7], [2.7, 2.7], [-2.7, 2.7]], { fill: 'var(--inset)', stroke: paint('line') }); for (const c of L) { V.small([L.indexOf(c) - 1.15, 2.1], c, 0, 5); V.small([-2.1, 1.15 - L.indexOf(c)], c, 0, 5); }
+        for (const a of L) for (const b of L) { const s = a + b, [x, y] = at(s), on = S.includes(s), hit = c.some((p) => p.includes(s)), r = 0.44, box = /** @type {Pt[]} */ ([[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]]); V.region(box, { fill: on ? wash('yellow', 22) : 'var(--panel)', stroke: paint(hit ? 'pink' : on ? 'yellow' : 'line'), 'stroke-width': hit ? 3 : on ? 2 : 1 }); V.P.tap(s, `the matrix ${s}`, on, box, () => { S = on ? S.filter((t) => t !== s) : [...S, s]; change(); }); }
+        for (const a of L) for (const b of L) V.P.text(at(a + b), a + b, { ...THICK, fill: paint(S.includes(a + b) ? 'yellow' : 'ink'), class: 'halo' }, 0, 5);
+        const l = lines(fig, 312); l(46, `chosen: ${S.length} ${S.length === 1 ? 'matrix' : 'matrices'}`, bold('yellow')); l(70, !S.length ? 'none' : S.length <= 6 ? S.join(', ') : 'more than six', bold('yellow')); l(118, `pairs that commute: ${c.length}`, bold(c.length ? 'pink' : 'ink')); l(142, S.length < 2 ? 'there is no pair' : c.length ? 'not all pairs anticommute' : 'all pairs anticommute', bold(c.length || S.length < 2 ? 'ink' : 'green')); c.slice(0, 2).forEach(([a, b], i) => l(166 + 24 * i, `${a} commutes with ${b}`, bold('pink'))); if (c.length > 2) l(214, `and so on, ${c.length} pairs`, bold('pink')); l(238, 'pink frame: in such a pair');
       }
       const start = () => { S = [...START]; }, now = () => `$${S.length}$ are chosen, and $${bad().length}$ pairs commute.`;
       const goals = fig.goals({
