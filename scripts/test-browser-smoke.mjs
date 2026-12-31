@@ -757,9 +757,9 @@ const PAGES = [
       { widget: 'w-swap', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
       { widget: 'w-swap', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
       { widget: 'w-weyl', keys: '#w-weyl-m', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
-      { widget: 'w-words', keys: '#w-words-g', press: ['ArrowRight', 'ArrowRight'], verify: goalState('open') },
+      { widget: 'w-words', keys: '#w-words-g', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
     ],
-    outcomes: ['goal w-square#1 met', 'goal w-blocks#1 met', 'prediction w-swap#2 correct', 'goal w-weyl#1 met'],
+    outcomes: ['goal w-square#1 met', 'goal w-blocks#1 met', 'prediction w-swap#2 correct', 'goal w-weyl#1 met', 'goal w-words#1 met'],
     quiz: 'ncr-one-side',
   },
   {
