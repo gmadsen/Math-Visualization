@@ -165,7 +165,7 @@ export const FIGURES = {
         state: () => [n, seed],
         targets: [
           { goal: 'Find a section with a quotient of the two radii below $1.3$.', setup, check: () => Q() < 1.3 || `the quotient is $${num(Q(), 3)}$.`, hint: 'Take a high dimension and some new planes.', why: 'Nobody has told the plane to look for a round section. In dimension $1000$ almost every second plane does it.' },
-          { goal: 'Find a section of the ordinary cube ($n=3$) with a quotient of $1.6$ or more.', setup, check: () => (n !== 3 ? 'take $n=3$.' : Q() >= 1.6 || `the quotient is $${num(Q(), 3)}$.`), hint: 'Take new planes. A plane near a long edge gives a long section.', why: 'The largest possible value for $n=3$ is $\\sqrt3$: no point of the cube is farther away than a corner, and no point of the surface is nearer than $1$.' },
+          { goal: 'Find a section of the ordinary cube ($n=3$) with a quotient of $1.6$ or more.', setup, check: () => (n !== 3 ? 'take $n=3$.' : Q() >= 1.6 || `the quotient is $${num(Q(), 3)}$.`), hint: 'Take new planes. A plane near a long diagonal gives a long section.', why: 'The largest possible value for $n=3$ is $\\sqrt3$: no point of the cube is farther away than a corner, and no point of the surface is nearer than $1$.' },
           { goal: 'Find a section of the ordinary cube ($n=3$) with a quotient below $1.15$.', setup, impossible: true, check: () => (n !== 3 ? 'take $n=3$.' : `the quotient is $${num(Q(), 3)}$.`), why: 'The section has at most six sides, one for each side of the cube. For a polygon with six sides the quotient is at least $\\frac1{\\cos30^\\circ}\\approx1.155$.' },
         ],
         onSelect: () => draw(),
