@@ -18,6 +18,7 @@ import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, 
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
+import { FIGURES as LEARNING, CUTS, GROWTH, agree as agreement, best as bestCut, boxOf, complexity, dice, guesses, halfPlane, labelings, parts as errorParts, risk as cutRisk, rules as signRules, sample as examples, share as errorShare, shrink } from '../js/figures/learning-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
 import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
@@ -30,7 +31,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'learning-planes': LEARNING, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -425,3 +426,23 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('statistical learning: risks, lucky rules, labelings, growth, random signs, bias and variance, prices for weights', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+  const S = examples(3, 40000); for (const a of [0.1, 0.5, 0.8]) near(errorShare(S, a), cutRisk(a), 0.01); for (let s = 1; s <= 5; s++) { const T = examples(s, 10), b = bestCut(T); for (const a of CUTS) assert.ok(errorShare(T, a) >= b.low - 1e-9 && Math.abs(errorShare(T, a) - cutRisk(a)) <= b.off + 1e-9); assert.ok(cutRisk(b.at) <= 0.2 + 2 * b.off + 1e-9); }
+  for (let s = 1; s <= 8; s++) { const g = guesses(s, 1000, 500); assert.ok(Math.min(...g) >= 0.4 && Math.max(...g) <= 0.6 && Math.min(...guesses(s, 1000, 20)) <= 0.2); near(g.reduce((t, x) => t + x, 0) / 1000, 0.5, 0.01); }
+  // Four points: a half-plane found by trying many directions exists exactly where halfPlane() finds one, and never for all labelings.
+  const r = dice(5); for (let k = 0; k < 40; k++) { const ps = Array.from({ length: 4 }, () => /** @type {[number, number]} */ ([Math.round(r() * 20 - 10) / 4, Math.round(r() * 20 - 10) / 4])); if (new Set(ps.map(String)).size < 4) continue; let n = 0;
+    for (let b = 0; b < 16; b++) { const on = ps.map((_, i) => Boolean((b >> i) & 1)); let open = false; for (let t = 0; t < 1440 && !open; t++) { const c = Math.cos((t + 0.37) * Math.PI / 720), s = Math.sin((t + 0.37) * Math.PI / 720), v = ps.map((p) => c * p[0] + s * p[1]); open = Math.min(...v.filter((_, i) => on[i])) > Math.max(...v.filter((_, i) => !on[i])); } const h = halfPlane(ps, on); if (open) n++; assert.equal(Boolean(h), open); if (h) ps.forEach((p, i) => assert.equal(h.n[0] * p[0] + h.n[1] * p[1] > h.t, on[i])); }
+    assert.ok(n < 16); assert.equal(labelings(ps, halfPlane), n); }
+  assert.equal(labelings([[-2, 0], [2, 0], [0, 2], [0, -2]], boxOf), 16); assert.equal(labelings([[-2, -2], [2, -2], [-2, 2], [2, 2]], boxOf), 10);
+  // The numbers of labelings, counted on points in general position.
+  for (let m = 1; m <= 7; m++) { const line = Array.from({ length: m }, (_, i) => i), sets = new Set(); for (let a = 0; a <= m; a++) for (let b = a; b <= m; b++) sets.add(line.map((x) => +(x >= a && x < b)).join('')); assert.equal(sets.size, GROWTH.interval.of(m)); assert.equal(GROWTH.ray.of(m), m + 1); const round = line.map((x) => /** @type {[number, number]} */ ([3 * Math.cos((x * 2 * Math.PI) / m + 0.1), 3 * Math.sin((x * 2 * Math.PI) / m + 0.1)])); assert.equal(labelings(round, halfPlane), GROWTH.half.of(m)); }
+  assert.equal(GROWTH.half.of(15), 212); assert.ok(GROWTH.half.of(14) / 2 ** 14 > 0.01); assert.equal(GROWTH.half.of(10000), 99990002);
+  // Random signs.
+  near(complexity('const', 8), 70 * 8 / 2 ** 11); let full = 0, low = 1; for (const s of signRules('all', 8)) { const v = agreement(signRules('step', 8), s).v; if (v > 1 - 1e-9) full++; low = Math.min(low, v); } assert.equal(full, 16); near(low, 0.25); assert.equal(signRules('step', 8).length, 16); near(agreement(signRules('step', 8), [1, -1, 1, -1, 1, -1, 1, -1]).v, 0.25);
+  // Bias and variance: least squares on the 15 places, solved here with normal equations for a line.
+  const xs = Array.from({ length: 15 }, (_, i) => (i + 0.5) / 15), f = xs.map((x) => Math.sin(2 * Math.PI * x)), mx = 0.5, my = f.reduce((t, y) => t + y, 0) / 15, k = xs.reduce((t, x, i) => t + (x - mx) * (f[i] - my), 0) / xs.reduce((t, x) => t + (x - mx) ** 2, 0); near(errorParts(1).bias, xs.reduce((t, x, i) => t + (f[i] - my - k * (x - mx)) ** 2, 0) / 15); near(errorParts(1).variance, 0.012);
+  const sum = (/** @type {number} */ d) => errorParts(d).bias + errorParts(d).variance; for (let d = 0; d < 10; d++) if (d !== 3) assert.ok(sum(d) > sum(3) && !(errorParts(d).bias < errorParts(3).bias - 1e-12 && errorParts(d).variance < errorParts(3).variance));
+  for (const [kind, price] of /** @type {[string, (w: number) => number][]} */ ([['square', (w) => w * w], ['abs', Math.abs]])) for (const z of [-2, 0.5, 3]) for (const l of [0, 1, 3]) { const w = shrink(kind, l, z), v = (/** @type {number} */ x) => (x - z) ** 2 + l * price(x); for (let x = -4; x <= 4; x += 0.05) assert.ok(v(x) >= v(w) - 1e-9); }
+});

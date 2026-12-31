@@ -618,6 +618,21 @@ const PAGES = [
     quiz: 'de-rham-complex',
   },
   {
+    // Statistical learning theory. Plane figures of js/figures/learning-planes.mjs.
+    page: 'statistical-learning-theory.html',
+    interact: [
+      { widget: 'w-sl-gap', drag: '#w-sl-gap-board [data-key="a"]', by: [40, 0] },
+      { widget: 'w-sl-luck', click: '#lu-k [data-v="1000"]' },
+      { widget: 'w-sl-split', drag: '#w-sl-split-board [data-key="d"]', by: [0, 50] },
+      { widget: 'w-sl-grow', click: '#gr-k [data-v="half"]' },
+      { widget: 'w-sl-band', drag: '#w-sl-band-board [data-key="e"]', by: [0, -40] },
+      { widget: 'w-sl-noise', click: '#w-sl-noise-board [data-key="s2"]' },
+      { widget: 'w-sl-wiggle', click: '#wi-go [data-v="new"]' },
+      { widget: 'w-sl-shrink', drag: '#w-sl-shrink-board [data-key="z"]', by: [-40, 0] },
+    ],
+    quiz: 'slt-erm',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
