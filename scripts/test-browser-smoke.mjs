@@ -878,6 +878,23 @@ const PAGES = [
     quiz: 'microstates-ensembles',
   },
   {
+    // Hecke operators, on the teaching patterns.
+    page: 'hecke-operators.html',
+    interact: [
+      { widget: 'w-he-mix', range: '#mi-t' },
+      { widget: 'w-he-sub', drag: '#w-he-sub-board [data-key="v"]', by: [27, 0] },
+      { widget: 'w-he-points', click: '#po-p [data-v="3"]' },
+      { widget: 'w-he-coef', click: '#w-he-coef-board [data-key="c4"]' },
+      { widget: 'w-he-order', click: '#w-he-order-board [data-key="a1"]' },
+      { widget: 'w-he-chains', click: '#ch-a [data-v="2"]' },
+      { widget: 'w-he-space', drag: '#w-he-space-board [data-key="z"]', by: [0, 46] },
+      { widget: 'w-he-table', range: '#ta-2' },
+      { widget: 'w-he-adjoint', range: '#ad-w' },
+      { widget: 'w-he-roots', range: '#ro-p' },
+    ],
+    quiz: 'hecke-operator-tp',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
