@@ -19,6 +19,7 @@ import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, 
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
+import { FIGURES as MARTINGALE, MADE as made, between as untilWall, chances as chancesOf, decided as decidedAt, gain as winChance, mean as meanOf, motion as brownPath, split as trendAndRest, stopped, wander as gamePath } from '../js/figures/martingale-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
@@ -33,7 +34,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'martingale-planes': MARTINGALE, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -480,3 +481,17 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('stochastic processes: decided events, rules to stop, walls, trends, urns, martingales of Brownian motion', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), all = Array.from({ length: 256 }, (_, m) => Array.from({ length: 8 }, (_, i) => !!(m & (1 << i))));
+  // 2, 4, 16 and 256 events are decided at the times 0 to 3, and none with three outcomes at time 2.
+  for (const [n, c] of [[0, 2], [1, 4], [2, 16], [3, 256]]) assert.equal(all.filter((A) => decidedAt(A) <= n).length, c); assert.ok(all.every((A) => decidedAt(A) > 2 || A.filter(Boolean).length % 2 === 0)); assert.equal(all.filter((A) => chancesOf(A, 2).every((c) => c === 0.5)).length, 16);
+  // Each rule against all 2^n walks.
+  for (const n of [1, 5, 10]) for (const rule of ['end', 'first', 'top']) { const seen = new Map(); for (let m = 0; m < 2 ** n; m++) { let S = 0, top = 0, end = NaN; for (let i = 0; i < n; i++) { S += m & (1 << i) ? 1 : -1; top = Math.max(top, S); if (S === 1 && Number.isNaN(end)) end = 1; } const v = rule === 'end' ? S : rule === 'top' ? top : Number.isNaN(end) ? S : end; seen.set(v, (seen.get(v) ?? 0) + 1 / 2 ** n); } const d = stopped(rule, n); assert.equal(d.size, seen.size); for (const [k, p] of seen) near(d.get(k) ?? 0, p); }
+  for (let n = 1; n <= 40; n++) { near(meanOf(stopped('first', n)), 0); near(meanOf(stopped('end', n)), 0); assert.ok(meanOf(stopped('top', n)) > 0); } assert.ok(winChance(stopped('first', 40)) > 0.85 && meanOf(stopped('top', 24)) > 3);
+  for (const [a, b] of [[-6, 2], [-2, 6], [-4, 4]]) { let up = 0, time = 0; for (let s = 1; s <= 4000; s++) { const w = untilWall(a, b, s), e = w[w.length - 1]; assert.ok(e === a || e === b); up += +(e === b); time += w.length - 1; } near(up / 4000, -a / (b - a), 0.03); near(time / 4000 / (-a * b), 1, 0.06); }
+  // The rest X − A is fair: over both next steps its mean does not change.
+  for (const k of ['square', 'abs', 'tilt']) for (const s of [[], [1], [1, -1], [1, 1, -1, 1]]) { const p = k === 'tilt' ? 0.7 : 0.5, m = (/** @type {number[]} */ q) => { const { X, A } = trendAndRest(k, q); return X[q.length] - A[q.length]; }; near(p * m([...s, 1]) + (1 - p) * m([...s, -1]), m(s)); }
+  { const ends = Array.from({ length: 4000 }, (_, i) => gamePath('urn', 9, i + 1)[9] * 11); for (let k = 1; k <= 10; k++) near(ends.filter((x) => Math.abs(x - k) < 1e-6).length / 4000, 0.1, 0.02); assert.ok([1, 2, 3].some((s) => Array.from({ length: 8 }, (_, i) => gamePath('double', 20, 100 * s + i)).every((p) => p[20] === 0))); }
+  { const W = Array.from({ length: 4000 }, (_, i) => brownPath(i + 1)); near(W.reduce((s, w) => s + w[100] ** 2, 0) / 4000, 2, 0.12); near(W.filter((w) => made.square.at(2, w[100]) > 0).length / 4000, made.square.up(), 0.03); near(W.filter((w) => made.exp.at(2, w[100], 1) > 1).length / 4000, made.exp.up(2, 1), 0.03); near(W.reduce((s, w) => s + made.exp.at(2, w[100], 0.5), 0) / 4000, 1, 0.05); }
+});

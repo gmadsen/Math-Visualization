@@ -6,37 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A filtration $(\\mathcal{F}_n)_{n\\ge 0}$ on $(\\Omega,\\mathcal{F},\\mathbb{P})$ is required to satisfy:",
+          "q": "What does it mean that an event $A$ lies in $\\mathcal F_n$?",
           "choices": [
-            "$\\mathcal{F}_n\\subseteq\\mathcal{F}_{n+1}\\subseteq\\mathcal{F}$ for every $n$",
-            "$\\mathcal{F}_n=\\mathcal{F}$ for every $n$",
-            "$\\mathcal{F}_n\\cap\\mathcal{F}_{n+1}=\\varnothing$",
-            "$\\mathcal{F}_n$ is finite for every $n$"
+            "$A$ happens at time $n$.",
+            "At time $n$ we know if $A$ has happened.",
+            "$A$ has the probability $\\frac1n$.",
+            "$A$ is independent of the first $n$ steps."
           ],
-          "answer": 0,
-          "hint": "A filtration is an increasing chain of sub-$\\sigma$-algebras: information accumulates over time.",
-          "explain": "By definition the filtration is increasing: $\\mathcal{F}_n\\subseteq\\mathcal{F}_{n+1}$, and each $\\mathcal{F}_n$ is a sub-$\\sigma$-algebra of $\\mathcal{F}$. Information accumulates; nothing is forgotten."
+          "answer": 1,
+          "explain": "$\\mathcal F_n$ contains the events that are decided by what we have seen up to time $n$."
         },
         {
           "type": "mcq",
-          "q": "Let $(X_n)$ be a sequence of random variables and $\\mathcal{F}_n=\\sigma(X_0,\\ldots,X_n)$ the natural filtration. Which random time is a stopping time?",
+          "q": "Which of these is a stopping time for a random walk?",
           "choices": [
-            "$\\tau=\\inf\\{n:X_n\\ge 5\\}$",
-            "$\\tau=\\sup\\{n\\le 100:X_n\\ge 5\\}$",
-            "$\\tau=$ the time at which $\\sum X_n$ achieves its all-time maximum",
-            "$\\tau=$ the last $n$ at which $X_n=0$"
+            "The time of its largest value up to time $100$",
+            "The last visit to $0$ before time $100$",
+            "The time just before the first step down",
+            "The first time at which it is at $7$"
           ],
-          "answer": 0,
-          "hint": "A stopping time $\\tau$ requires $\\{\\tau\\le n\\}\\in\\mathcal{F}_n$ — you can decide at time $n$ whether stopping has happened, using only the information available so far.",
-          "explain": "$\\{\\tau\\le n\\}=\\{\\exists k\\le n: X_k\\ge 5\\}\\in\\mathcal{F}_n$, so the first hitting time is a stopping time. The other three involve looking into the future (last visit, all-time max), which $\\mathcal{F}_n$ cannot decide."
+          "answer": 3,
+          "explain": "At each moment we know if the walk has already been at $7$. For the other three one must know later steps."
         },
         {
           "type": "numeric",
-          "q": "Symmetric simple random walk $S_n$ on $\\mathbb{Z}$ starts at $S_0=0$. Let $\\tau=\\min\\{n\\ge 0: S_n\\in\\{-2,3\\}\\}$. What is $\\mathbb{P}(S_\\tau=3)$?",
-          "answer": 0.4,
-          "tol": 0.005,
-          "hint": "Gambler's ruin on $\\{-2,\\ldots,3\\}$: the probability of hitting $b=3$ before $a=-2$ starting at $0$ is $(0-(-2))/(3-(-2))=2/5$.",
-          "explain": "Gambler's ruin formula for symmetric walk on $\\{-2,\\ldots,3\\}$: $\\mathbb{P}(\\text{hit }3\\text{ first})=(0-(-2))/(3-(-2))=2/5=0.4$. The fact that $\\tau$ is a stopping time is what lets the formula apply."
+          "q": "A coin is thrown three times. How many events are decided after the first throw? (Count the impossible and the certain event too.)",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "There are two possible pasts, and each belongs to the event or not: $2^2=4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A coin is thrown four times. How many events are decided at time $2$?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "There are $4$ possible pasts of two throws, so $2^4=16$ events.",
+          "hint": "How many pasts are possible at time $2$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$X_n$ is the $n$-th throw, and $\\mathcal F_n$ is what we know after $n$ throws. Which sequence is predictable?",
+          "choices": [
+            "$H_n=X_n$",
+            "$H_n=X_1+\\dots+X_n$",
+            "$H_n=X_{n-1}+3$ for $n\\ge2$ and $H_1=0$",
+            "$H_n=X_{n+1}$"
+          ],
+          "answer": 2,
+          "explain": "$H_n$ must be known at time $n-1$. The first two need the throw $n$, and the last one needs even the throw $n+1$.",
+          "hint": "What do we know at time $n-1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$\\tau$ is a stopping time. Which of these is in general not a stopping time?",
+          "choices": [
+            "$\\tau+1$",
+            "$\\tau\\wedge10$",
+            "$\\max(\\tau-1,0)$",
+            "$2\\tau$"
+          ],
+          "answer": 2,
+          "explain": "To stop one step before $\\tau$ one must know that $\\tau$ comes next. The times $\\tau+1$ and $2\\tau$ come later than $\\tau$, so we know enough.",
+          "hint": "Which rule needs to look ahead?"
         }
       ]
     },
@@ -44,43 +77,66 @@
       "title": "Discrete-time martingales",
       "questions": [
         {
-          "type": "mcq",
-          "q": "An adapted, integrable process $(M_n)$ is a martingale when:",
-          "choices": [
-            "$\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=M_n$ for every $n$",
-            "$\\mathbb{E}[M_n]=0$ for every $n$",
-            "$M_{n+1}-M_n$ is independent of $\\mathcal{F}_n$",
-            "$M_n$ is monotone in $n$"
-          ],
-          "answer": 0,
-          "hint": "The martingale identity is the conditional one: given everything up to time $n$, the best predictor of $M_{n+1}$ is $M_n$.",
-          "explain": "The defining property is $\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=M_n$. Constant mean and independent increments are consequences (or stronger conditions) but not equivalent. Monotonicity contradicts the fair-game intuition."
+          "type": "numeric",
+          "q": "A martingale has the value $M_5=3$ now. What is the mean of $M_6$, given what we know now?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "This is the definition: $\\mathbb E[M_6\\mid\\mathcal F_5]=M_5$."
         },
         {
           "type": "mcq",
-          "q": "Let $(X_i)$ be i.i.d. with $\\mathbb{P}(X_i=+1)=\\mathbb{P}(X_i=-1)=1/2$ and $S_n=X_1+\\cdots+X_n$. Which of the following is also a martingale w.r.t. $\\mathcal{F}_n=\\sigma(X_1,\\ldots,X_n)$?",
+          "q": "$S_n$ is a fair walk with steps $\\pm1$. Which of these is a martingale?",
           "choices": [
-            "$M_n=S_n^2-n$",
-            "$M_n=S_n^2$",
-            "$M_n=|S_n|$",
-            "$M_n=n\\cdot S_n$"
+            "$S_n^2-n$",
+            "$|S_n|$",
+            "$S_n^2$",
+            "$S_n+n$"
           ],
           "answer": 0,
-          "hint": "Compute $\\mathbb{E}[S_{n+1}^2\\mid\\mathcal{F}_n]=\\mathbb{E}[(S_n+X_{n+1})^2\\mid\\mathcal{F}_n]=S_n^2+1$.",
-          "explain": "$\\mathbb{E}[S_{n+1}^2\\mid\\mathcal{F}_n]=S_n^2+\\mathbb{E}[X_{n+1}^2]+2S_n\\mathbb{E}[X_{n+1}]=S_n^2+1$, so $S_n^2-n$ subtracts off the predictable drift to give a martingale. $S_n^2$ is a submartingale; $|S_n|$ likewise; $nS_n$ has drift $S_n$."
+          "explain": "The mean of $S_{n+1}^2$, given the past, is $S_n^2+1$. If we subtract the time, the game is fair."
         },
         {
           "type": "mcq",
-          "q": "A Doob martingale is the process",
+          "q": "A player bets on a fair coin and doubles the bet after each loss, at most $10$ times. What is the mean of the win?",
           "choices": [
-            "$M_n=\\mathbb{E}[Z\\mid\\mathcal{F}_n]$ for an integrable $Z$",
-            "$M_n=Z_1+\\cdots+Z_n$ for i.i.d. mean-zero $Z_i$",
-            "$M_n=\\prod_i Z_i$ for i.i.d. mean-one $Z_i$",
-            "$M_n=$ the running maximum of an i.i.d. sequence"
+            "$0$",
+            "Positive, because the player wins almost always",
+            "Negative, because the losses are large",
+            "It depends on the first bet."
           ],
           "answer": 0,
-          "hint": "The Doob martingale of a random variable $Z$ is its sequence of conditional expectations along an increasing filtration; the tower property gives the martingale identity automatically.",
-          "explain": "By the tower property $\\mathbb{E}[\\mathbb{E}[Z\\mid\\mathcal{F}_{n+1}]\\mid\\mathcal{F}_n]=\\mathbb{E}[Z\\mid\\mathcal{F}_n]$, so $M_n=\\mathbb{E}[Z\\mid\\mathcal{F}_n]$ is a martingale. Sums and products of i.i.d. variables can be martingales too, but those are not the Doob construction."
+          "explain": "Each amount is known before the throw. So the sum of the wins is a martingale that starts at $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The steps are $+1$ with the probability $\\frac34$ and $-1$ with $\\frac14$. For which number $r\\ne1$ is $r^{S_n}$ a martingale, to three decimals?",
+          "answer": 0.333,
+          "tol": 0.0006,
+          "explain": "$r=\\frac qp=\\frac{1/4}{3/4}=\\frac13$. Test: $\\frac34\\cdot\\frac13+\\frac14\\cdot3=1$.",
+          "hint": "Solve $\\frac34r+\\frac14\\cdot\\frac1r=1$."
+        },
+        {
+          "type": "numeric",
+          "q": "$X_1,X_2,\\dots$ are independent and each is $2$ or $4$ with the probability $\\frac12$. For which $c$ is $\\dfrac{X_1X_2\\cdots X_n}{c^n}$ a martingale?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "Each factor $\\frac{X_k}c$ must have the mean $1$, and $\\mathbb E[X_k]=3$.",
+          "hint": "What is the mean of the next factor?"
+        },
+        {
+          "type": "mcq",
+          "q": "$M$ is a martingale with $\\mathbb E[M_n^2]\\lt\\infty$. What is $M_n^2$?",
+          "choices": [
+            "A martingale",
+            "A supermartingale",
+            "Neither of them in general",
+            "A submartingale"
+          ],
+          "answer": 3,
+          "explain": "$\\mathbb E[M_{n+1}^2\\mid\\mathcal F_n]=M_n^2+\\mathbb E[(M_{n+1}-M_n)^2\\mid\\mathcal F_n]\\ge M_n^2$.",
+          "hint": "Write $M_{n+1}=M_n+D$ and take the square."
         }
       ]
     },
@@ -88,38 +144,61 @@
       "title": "Optional stopping theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Doob's optional-stopping theorem $\\mathbb{E}[M_\\tau]=\\mathbb{E}[M_0]$ holds when $M$ is a martingale and $\\tau$ a stopping time provided",
-          "choices": [
-            "at least one of: $\\tau$ is bounded, $M$ is uniformly integrable, or $\\tau<\\infty$ a.s. and $(M_{n\\wedge\\tau})$ is bounded",
-            "always — no extra hypotheses needed",
-            "$\\tau$ is a constant",
-            "$\\tau<\\infty$ almost surely (and nothing else)"
-          ],
-          "answer": 0,
-          "hint": "Three classical sufficient hypotheses: bounded $\\tau$, uniform integrability of $M$, or a.s.-finite $\\tau$ with $(M_{n\\wedge\\tau})$ uniformly bounded.",
-          "explain": "All three are sufficient; the symmetric random walk stopped at $\\tau=\\inf\\{n:S_n=1\\}$ has $\\tau<\\infty$ a.s. but $\\mathbb{E}[S_\\tau]=1\\ne 0$, showing none of the hypotheses can be dropped."
+          "type": "numeric",
+          "q": "A fair walk starts at $0$ and ends at $-3$ or $6$. What is the probability that it ends at $6$, to three decimals?",
+          "answer": 0.333,
+          "tol": 0.0006,
+          "explain": "$\\frac{3}{3+6}=\\frac13$."
         },
         {
           "type": "numeric",
-          "q": "Symmetric random walk $S_0=0$, $\\tau=\\inf\\{n:S_n\\in\\{-3,5\\}\\}$. Use optional stopping on $S_n$ to compute $\\mathbb{P}(S_\\tau=5)$.",
-          "answer": 0.375,
-          "tol": 0.005,
-          "hint": "$\\tau$ is finite a.s. (though not bounded), and the stopped walk $S_{n\\wedge\\tau}$ is bounded by $\\max(|-3|,5)=5$, so optional stopping gives $0=\\mathbb{E}[S_\\tau]=5p+(-3)(1-p)$.",
-          "explain": "Optional stopping (case (c)): $0=\\mathbb{E}[S_0]=\\mathbb{E}[S_\\tau]=5p-3(1-p)=8p-3$, so $p=3/8=0.375$. The same trick with $S_n^2-n$ gives $\\mathbb{E}[\\tau]=15$."
+          "q": "The same walk with the walls $-3$ and $6$: how many steps does it need on average?",
+          "answer": 18,
+          "tol": 0.000001,
+          "explain": "$|a|\\,b=3\\cdot6$."
         },
         {
           "type": "mcq",
-          "q": "Wald's identity says: for i.i.d. integrable $X_i$ with $\\mathbb{E}[X_i]=\\mu$ and a stopping time $\\tau$ with $\\mathbb{E}[\\tau]<\\infty$,",
+          "q": "A player leaves a fair game at the first win, at the latest after $100$ throws. What is the mean of the money at the end?",
           "choices": [
-            "$\\mathbb{E}[X_1+\\cdots+X_\\tau]=\\mu\\,\\mathbb{E}[\\tau]$",
-            "$\\mathbb{E}[X_1+\\cdots+X_\\tau]=0$",
-            "$\\mathbb{E}[X_1+\\cdots+X_\\tau]=\\mu^\\tau$",
-            "$\\mathbb{E}[X_1+\\cdots+X_\\tau]=\\mu\\,\\sqrt{\\mathbb{E}[\\tau]}$"
+            "$1$",
+            "Almost $1$",
+            "Less than $0$",
+            "$0$"
           ],
-          "answer": 0,
-          "hint": "Apply optional stopping to the centred martingale $S_n-n\\mu$: under $\\mathbb{E}\\tau<\\infty$ one gets $\\mathbb{E}[S_\\tau-\\mu\\tau]=0$.",
-          "explain": "The martingale $M_n=S_n-n\\mu$ has $\\mathbb{E}[M_\\tau]=0$ by optional stopping (under $\\mathbb{E}\\tau<\\infty$ and appropriate integrability), giving $\\mathbb{E}[S_\\tau]=\\mu\\,\\mathbb{E}[\\tau]$. This is Wald's identity."
+          "answer": 3,
+          "explain": "The time has the bound $100$, so the theorem applies. The player wins almost always, but the rare losses are large."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The fair walk stops when it reaches $1$, without any limit of time. Which condition of the theorem fails?",
+          "choices": [
+            "It is not a stopping time.",
+            "The mean time is infinite, and the stopped walk has no lower bound.",
+            "The time is infinite with a positive probability.",
+            "The walk is not a martingale."
+          ],
+          "answer": 1,
+          "explain": "The walk ends at $1$ almost surely, so the mean at the end is $1$ and not $0$. The theorem is not wrong, because none of its three conditions holds.",
+          "hint": "Check the three conditions one after another."
+        },
+        {
+          "type": "numeric",
+          "q": "A coin shows heads with the probability $\\frac23$. A player starts with $1$ coin, bets $1$ on heads each time, and stops at $3$ coins or at $0$. What is the probability of reaching $3$, to three decimals?",
+          "answer": 0.571,
+          "tol": 0.0006,
+          "explain": "$r=\\frac{1/3}{2/3}=\\frac12$, $|a|=1$ and $b=2$: $P=\\frac{r-1}{r^3-1}=\\frac{1/2}{7/8}=\\frac47$.",
+          "hint": "Use the formula for an unfair coin with $r=\\frac qp$."
+        },
+        {
+          "type": "numeric",
+          "q": "A fair coin is thrown until heads appears three times in a row. How many throws does this need on average?",
+          "answer": 14,
+          "tol": 0.000001,
+          "explain": "When it stops, the last three players have $8$, $4$ and $2$.",
+          "hint": "Use the trick with the players. What do the last three have at the end?"
         }
       ]
     },
@@ -127,38 +206,61 @@
       "title": "Doob decomposition and quadratic variation",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$S$ is a fair walk with steps $\\pm1$. What is the trend $A_{20}$ of $S^2$ at time $20$?",
+          "answer": 20,
+          "tol": 0.000001,
+          "explain": "Each step adds $1$, whatever the walk does."
+        },
+        {
           "type": "mcq",
-          "q": "The Doob decomposition writes an adapted $L^1$ process $X_n$ uniquely as",
+          "q": "$X=X_0+M+A$ is the decomposition of a submartingale. What do we know about $A$?",
           "choices": [
-            "$X_n=X_0+M_n+A_n$ with $M$ a martingale and $A$ predictable, $A_0=0$",
-            "$X_n=M_n\\cdot A_n$ with $M$ a martingale and $A$ a stopping time",
-            "$X_n=X_0+M_n$ with $M$ a martingale",
-            "$X_n=A_n-M_n$ with $M$ and $A$ both martingales"
+            "It is a martingale.",
+            "It never falls.",
+            "It is constant.",
+            "It is always equal to $n$."
           ],
-          "answer": 0,
-          "hint": "Doob: every adapted $L^1$ process splits uniquely as a martingale plus a predictable compensator (with $A_0=0$).",
-          "explain": "The compensator is $A_n=\\sum_{k=1}^n\\mathbb{E}[X_k-X_{k-1}\\mid\\mathcal{F}_{k-1}]$ (predictable with $A_0=0$); subtracting it gives the martingale part. Sub/super-martingales are exactly those for which $A$ is non-decreasing/non-increasing."
+          "answer": 1,
+          "explain": "The step of $A$ is $\\mathbb E[X_k-X_{k-1}\\mid\\mathcal F_{k-1}]$, and this is $\\ge0$ for a submartingale."
         },
         {
           "type": "numeric",
-          "q": "Symmetric simple random walk $S_n$, $X_n=S_n^2$. The predictable compensator is $A_n=n$. What is $\\mathbb{E}[A_{10}]$?",
-          "answer": 10,
-          "tol": 0.001,
-          "hint": "Each step contributes $\\mathbb{E}[(S_k-S_{k-1})^2\\mid\\mathcal{F}_{k-1}]=1$, so $A_n=n$ deterministically.",
-          "explain": "$\\mathbb{E}[X_k-X_{k-1}\\mid\\mathcal{F}_{k-1}]=\\mathbb{E}[2S_{k-1}X_k+X_k^2\\mid\\mathcal{F}_{k-1}]=0+1=1$, so $A_n=n$. In particular $\\mathbb{E}[A_{10}]=10$, and $S_n^2-n$ is the martingale part."
+          "q": "A walk goes up with the probability $0.6$ and down with $0.4$. What is its trend after $10$ steps?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "Each step has the mean $0.6-0.4=0.2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A fair walk takes the steps up, down, up, up, down. What is the trend $A_5$ of $|S|$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The places are $0,1,0,1,2,1$. Before a step the walk is at $0$ at the times $0$ and $2$.",
+          "hint": "Count the times $k\\lt5$ with $S_k=0$."
+        },
+        {
+          "type": "numeric",
+          "q": "A player bets $1$, then $2$, then $3$ on fair throws $\\pm1$. What is the variance of the win $Y_3$?",
+          "answer": 14,
+          "tol": 0.000001,
+          "explain": "$\\mathbb E[Y_3^2]=\\mathbb E[\\langle Y\\rangle_3]=1+4+9$.",
+          "hint": "$Y_n^2-\\langle Y\\rangle_n$ is a martingale."
         },
         {
           "type": "mcq",
-          "q": "For a square-integrable martingale $M$ with $M_0=0$, the predictable quadratic variation $\\langle M\\rangle_n$ is",
+          "q": "A martingale $M$ with $M_0=0$ is also predictable. What follows?",
           "choices": [
-            "the predictable compensator of $M_n^2$",
-            "$\\sum_{k=1}^n(M_k-M_{k-1})^2$ (always)",
-            "$\\mathbb{E}[M_n^2]$",
-            "$M_n^2$ itself"
+            "$M_n$ grows without a bound.",
+            "$M_n=n$",
+            "$M$ is a fair walk.",
+            "$M_n=0$ for all $n$"
           ],
-          "answer": 0,
-          "hint": "By definition $\\langle M\\rangle$ is the unique predictable increasing process making $M_n^2-\\langle M\\rangle_n$ a martingale.",
-          "explain": "$\\langle M\\rangle_n$ is the Doob compensator of the submartingale $M_n^2$: predictable, increasing, $\\langle M\\rangle_0=0$, and $M_n^2-\\langle M\\rangle_n$ is a martingale. The pathwise sum $[M]_n=\\sum(\\Delta M_k)^2$ is the (different) optional quadratic variation."
+          "answer": 3,
+          "explain": "If $M_n$ is known at time $n-1$, then $M_n=\\mathbb E[M_n\\mid\\mathcal F_{n-1}]=M_{n-1}$. This is why the decomposition is unique.",
+          "hint": "What is $\\mathbb E[M_n\\mid\\mathcal F_{n-1}]$ if we know $M_n$ already?"
         }
       ]
     },
@@ -167,42 +269,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Doob's martingale convergence theorem says: if $(M_n)$ is a martingale with $\\sup_n\\mathbb{E}|M_n|<\\infty$, then",
+          "q": "Which martingale must have a limit almost surely?",
           "choices": [
-            "$M_n\\to M_\\infty$ almost surely for some $M_\\infty\\in L^1$",
-            "$M_n\\to\\mathbb{E}[M_0]$ almost surely",
-            "$M_n$ converges in $L^1$",
-            "$M_n$ is bounded"
+            "Each martingale with $M_n\\ge0$",
+            "Each martingale",
+            "The fair walk",
+            "Only constant martingales"
           ],
           "answer": 0,
-          "hint": "$L^1$-boundedness gives a.s. convergence to an $L^1$ limit; $L^1$-convergence requires the stronger uniform-integrability hypothesis.",
-          "explain": "$L^1$-boundedness implies a.s. convergence (Doob's upcrossing inequality) to an $L^1$ random variable $M_\\infty$. Without UI, $L^1$-convergence can fail and the limit need not equal $M_0$ in expectation."
+          "explain": "If $M_n\\ge0$, then $\\mathbb E|M_n|=\\mathbb E[M_0]$ for all $n$, and the theorem applies. The fair walk moves by $1$ at each step, so it has no limit."
         },
         {
           "type": "mcq",
-          "q": "Let $X_i$ be i.i.d. with $\\mathbb{P}(X_i=2)=\\mathbb{P}(X_i=0)=1/2$, and $M_n=\\prod_{i=1}^n X_i$ (product martingale). Which is true?",
+          "q": "An urn starts with one red and one blue ball. What happens to the share of red balls in the long run?",
           "choices": [
-            "$\\mathbb{E}[M_n]=1$ for all $n$ but $M_n\\to 0$ a.s.",
-            "$M_n\\to 1$ a.s. by the strong law",
-            "$M_n$ converges in $L^1$ to a random variable with mean $1$",
-            "$M_n$ does not converge"
+            "It goes to $\\frac12$.",
+            "It goes to $0$ or $1$.",
+            "It goes to a random number between $0$ and $1$.",
+            "It moves up and down for ever."
           ],
+          "answer": 2,
+          "explain": "The share is a bounded martingale, so it has a limit. The limit is uniform on $[0,1]$."
+        },
+        {
+          "type": "numeric",
+          "q": "Double or nothing: $M_n=2^n$ with the probability $2^{-n}$, otherwise $0$. What is the limit of $M_n$, almost surely?",
           "answer": 0,
-          "hint": "$\\mathbb{E}[X_i]=1$ so $\\mathbb{E}[M_n]=1$ by independence. But $M_n=0$ as soon as any $X_i=0$, which happens a.s. in finitely many steps.",
-          "explain": "$M_n$ is a non-negative martingale with $\\mathbb{E}[M_n]=1$, but $M_n=0$ once any $X_i$ takes the value $0$, which happens a.s. So $M_n\\to 0$ almost surely. The convergence is not in $L^1$ — this is the canonical $L^1$-bounded-but-not-UI example."
+          "tol": 0.000001,
+          "explain": "Sooner or later a throw is lost. The mean stays $1$ all the time."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "An urn starts with one red and one blue ball. After $9$ steps it has $11$ balls. What is the probability that exactly $4$ of them are red?",
+          "answer": 0.1,
+          "tol": 0.000001,
+          "explain": "Each number from $1$ to $10$ has the same probability.",
+          "hint": "Which numbers of red balls are possible, and how probable are they?"
         },
         {
           "type": "mcq",
-          "q": "For the $L^1$-convergence $M_n\\to M_\\infty$ in $L^1$ to hold, the additional hypothesis required is",
+          "q": "Why is the game double or nothing not uniformly integrable?",
           "choices": [
-            "uniform integrability of $(M_n)$",
-            "$M_n\\ge 0$",
-            "$M$ has independent increments",
-            "$\\sup_n\\mathbb{E}|M_n|^2<\\infty$ (this is necessary)"
+            "Its values are not bounded.",
+            "It has no limit.",
+            "For each $K$ and large $n$ the values above $K$ still carry the whole mean $1$.",
+            "Its mean goes to $0$."
           ],
-          "answer": 0,
-          "hint": "UI is exactly what closes the gap between $L^1$-bounded and $L^1$-convergent: $M_n\\to M_\\infty$ in $L^1$ iff $(M_n)$ is UI.",
-          "explain": "Uniform integrability is the precise condition: a martingale converges in $L^1$ iff it is uniformly integrable, in which case $M_n=\\mathbb{E}[M_\\infty\\mid\\mathcal{F}_n]$. $L^2$-boundedness is sufficient but stronger than necessary."
+          "answer": 2,
+          "explain": "For $2^n\\gt K$ we have $\\mathbb E\\bigl[M_n\\mathbf 1_{\\{M_n\\gt K\\}}\\bigr]=1$. Values without a bound alone are not a problem: a normal variable has them too.",
+          "hint": "Compute $\\mathbb E\\bigl[M_n\\mathbf 1_{\\{M_n\\gt K\\}}\\bigr]$ for large $n$."
+        },
+        {
+          "type": "numeric",
+          "q": "A martingale has $\\mathbb E|M_n|\\le3$ for all $n$. What is the bound of the proof for the mean number of times it goes up from below $1$ to above $3$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\frac{c+|a|}{b-a}=\\frac{3+1}2$.",
+          "hint": "Put $a=1$, $b=3$ and $c=3$ into the inequality."
         }
       ]
     },
@@ -211,37 +336,60 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Standard Brownian motion $W_t$ has",
-          "choices": [
-            "independent stationary increments with $W_t-W_s\\sim\\mathcal{N}(0,t-s)$ and continuous paths a.s.",
-            "differentiable paths with derivative $W_t'\\sim\\mathcal{N}(0,1)$",
-            "increments uniformly distributed on $[-1,1]$",
-            "paths of finite total variation"
-          ],
-          "answer": 0,
-          "hint": "$W_0=0$, increments are independent and $\\mathcal{N}(0,t-s)$-distributed for $0\\le s\\lt t$, and paths are continuous but nowhere differentiable.",
-          "explain": "Independent stationary Gaussian increments $W_t-W_s\\sim\\mathcal{N}(0,t-s)$ and continuous (but nowhere differentiable, infinite total variation) paths characterise Brownian motion."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following is NOT a martingale w.r.t. the natural filtration of Brownian motion?",
+          "q": "$W$ is a Brownian motion. Which of these is a martingale?",
           "choices": [
             "$W_t^2$",
-            "$W_t$",
+            "$W_t+t$",
             "$W_t^2-t$",
-            "$\\exp(\\theta W_t-\\theta^2 t/2)$ for fixed $\\theta\\in\\mathbb{R}$"
+            "$e^{W_t}$"
           ],
-          "answer": 0,
-          "hint": "$W_t^2$ is a submartingale; subtracting the predictable $t$ gives the martingale $W_t^2-t$.",
-          "explain": "$\\mathbb{E}[W_t^2\\mid\\mathcal{F}_s]=W_s^2+(t-s)>W_s^2$, so $W_t^2$ is a submartingale, not a martingale. The compensator $t$ subtracts off, leaving $W_t^2-t$ as the martingale; the exponential martingale is the engine of Girsanov."
+          "answer": 2,
+          "explain": "$\\mathbb E[W_t^2]=t$, so one must subtract $t$. For $e^{W_t}$ the mean is $e^{t/2}$. One must multiply by $e^{-t/2}$."
         },
         {
           "type": "numeric",
-          "q": "For Brownian motion on $[0,T]$, the quadratic variation $[W]_T$ along a refining partition converges (in probability) to what value when $T=2$?",
-          "answer": 2,
-          "tol": 0.001,
-          "hint": "$[W]_t=t$ a.s. — quadratic variation along any sequence of partitions with mesh $\\to 0$ converges in probability to $t$.",
-          "explain": "$\\sum_k(W_{t_{k+1}}-W_{t_k})^2\\to t$ in probability as the mesh shrinks; at $t=T=2$ this equals $2$. This is the signature of Brownian paths: finite quadratic variation, infinite total variation."
+          "q": "What is the mean of $e^{3W_2-9}$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "This is $e^{\\theta W_t-\\theta^2t/2}$ with $\\theta=3$ and $t=2$. A martingale that starts at $1$ has the mean $1$."
+        },
+        {
+          "type": "numeric",
+          "q": "Brownian motion starts at $0$. How long does it take on average to leave the interval $[-2,\\,5]$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$|a|\\,b=2\\cdot5$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$[0,1]$ is divided into $N=200$ equal parts. What is the variance of $Q_N=\\sum(W_{t_k}-W_{t_{k-1}})^2$?",
+          "answer": 0.01,
+          "tol": 0.000001,
+          "explain": "$\\frac{2t^2}N=\\frac2{200}$.",
+          "hint": "The $N$ terms are independent, and the square of a normal variable with the variance $1$ has the variance $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "A martingale $M$ with continuous paths and $M_0=0$ has the quadratic variation $[M]_t=t$. What is $M$?",
+          "choices": [
+            "A Brownian motion",
+            "The function $t$",
+            "$W_t^2-t$",
+            "This does not determine its distribution."
+          ],
+          "answer": 0,
+          "explain": "This is Lévy's theorem. The clock runs as for Brownian motion, so the martingale is one.",
+          "hint": "Which theorem speaks about the clock?"
+        },
+        {
+          "type": "numeric",
+          "q": "$\\tau$ is the first time at which Brownian motion is at $2$. What is $\\mathbb E[e^{-2\\tau}]$, to four decimals?",
+          "answer": 0.0183,
+          "tol": 0.00006,
+          "explain": "$e^{-b\\sqrt{2\\lambda}}$ with $b=2$ and $\\lambda=2$ is $e^{-4}\\approx0.0183$.",
+          "hint": "Use $\\theta=\\sqrt{2\\lambda}$ with $\\lambda=2$."
         }
       ]
     }

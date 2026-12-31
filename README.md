@@ -116,7 +116,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 
 ### Probability & statistics
 - [Probability theory](https://gmadsen.github.io/Math-Visualization/probability-theory.html) — measure-theoretic foundations, expectation, independence, limit theorems, characteristic functions
-- [Stochastic processes and martingales](https://gmadsen.github.io/Math-Visualization/stochastic-processes-and-martingales.html) — filtrations, Markov chains, martingale convergence, optional stopping
+- [Stochastic processes and martingales](https://gmadsen.github.io/Math-Visualization/stochastic-processes-and-martingales.html) — what a player knows, fair games, when to stop, walks between two walls, Doob\'s theorems, martingales made of Brownian motion
 - [Stochastic calculus](https://gmadsen.github.io/Math-Visualization/stochastic-calculus.html) — Brownian motion, Itô integral, SDEs, Girsanov, Feynman–Kac
 - [Stochastic PDEs](https://gmadsen.github.io/Math-Visualization/stochastic-pdes.html) — space-time white noise, the stochastic heat equation, mild solutions, roughness and scaling, multiplicative noise, the KPZ equation, Wick renormalization, regularity structures, stochastic quantization
 - [Random walks and mixing](https://gmadsen.github.io/Math-Visualization/random-walks-and-mixing.html) — recurrence, return times, mixing time, spectral gap, expander mixing

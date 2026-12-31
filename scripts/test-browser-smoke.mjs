@@ -635,6 +635,20 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Stochastic processes and martingales. Plane figures of js/figures/martingale-planes.mjs.
+    page: 'stochastic-processes-and-martingales.html',
+    interact: [
+      { widget: 'w-sp-known', click: '#w-sp-known-board [data-key="o1"]' },
+      { widget: 'w-sp-fair', drag: '#w-sp-fair-board [data-key="HH"]', by: [0, -20] },
+      { widget: 'w-sp-rule', click: '#ru-k [data-v="first"]' },
+      { widget: 'w-sp-walls', drag: '#w-sp-walls-board [data-key="b"]', by: [0, 26] },
+      { widget: 'w-sp-drift', click: '#dr-go [data-v="up"]' },
+      { widget: 'w-sp-settle', click: '#se-k [data-v="urn"]' },
+      { widget: 'w-sp-cloud', click: '#cl-k [data-v="square"]' },
+    ],
+    quiz: 'sp-filtrations',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
