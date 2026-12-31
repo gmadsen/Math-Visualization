@@ -185,7 +185,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Algebraic number theory](https://gmadsen.github.io/Math-Visualization/algebraic-number-theory.html) — rings of integers, class groups, Minkowski
 - [Geometry of numbers](https://gmadsen.github.io/Math-Visualization/geometry-of-numbers.html) — lattices and their bases, Minkowski's convex body theorem, sums of two squares, successive minima, LLL, dense lattice packings, covering radius and dual lattice, the space of lattices, and what is open in 2026
 - [p-adic numbers](https://gmadsen.github.io/Math-Visualization/p-adic-numbers.html) — inverse limits, Hensel lifting, p-adic metrics
-- [Adèles & idèles](https://gmadsen.github.io/Math-Visualization/adeles-and-ideles.html) — restricted products, strong approximation, Tate's thesis sketch
+- [Adèles & idèles](https://gmadsen.github.io/Math-Visualization/adeles-and-ideles.html) — the product formula, restricted products, the rational numbers as a lattice, idèle classes, strong approximation, Tate's integral
 - [Frobenius & reciprocity](https://gmadsen.github.io/Math-Visualization/frobenius-and-reciprocity.html) — splitting types, Frobenius classes, reciprocity dictionary
 - [Class field theory](https://gmadsen.github.io/Math-Visualization/class-field-theory.html) — Artin reciprocity, ideles, abelian extensions
 - [Heights in arithmetic geometry](https://gmadsen.github.io/Math-Visualization/heights-arithmetic-geometry.html) — naive & Weil heights, Northcott finiteness, Néron–Tate canonical $\hat h$, Mahler measure, Mordell–Faltings via heights

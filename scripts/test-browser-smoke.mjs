@@ -1566,6 +1566,19 @@ const PAGES = [
     quiz: 'power-series-radius-analytic',
   },
   {
+    // Adèles and idèles, on the teaching patterns.
+    page: 'adeles-and-ideles.html',
+    interact: [
+      { widget: 'w-ae-product', range: '#ae-b' },
+      { widget: 'w-ae-tuple', click: '#ae-t [data-v="i"]' },
+      { widget: 'w-ae-lattice', range: '#ae-la' },
+      { widget: 'w-ae-idele', range: '#ae-m0' },
+      { widget: 'w-ae-near', range: '#ae-n' },
+      { widget: 'w-ae-shell', range: '#ae-k' },
+    ],
+    quiz: 'places-and-local-fields',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

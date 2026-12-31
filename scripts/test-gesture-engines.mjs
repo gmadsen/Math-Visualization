@@ -299,7 +299,6 @@ const CLASSIC_FAMILIES = new Set([
   'button-stepper',
   'slider-svg-2d',
   'clickable-diagram',
-  'clickable-graph',
   'parametric-plot',
   'svg-illustration',
 ]);
