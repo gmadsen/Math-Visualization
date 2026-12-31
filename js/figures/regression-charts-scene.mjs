@@ -54,8 +54,8 @@ export const risk = (t, l) => ({ bias: (t * l / (1 + l)) ** 2, noise: 1 / (1 + l
 export const CHARTS = {
   line: [{ x: [-0.4, 4.4], y: [-1, 6], title: 'x across, y up', every: { x: 1, y: 1 } }],
   lever: [{ x: [0, 12.6], y: [-0.6, 7.4], title: 'x across, y up', every: { x: 2, y: 2 } }],
-  groups: [{ x: [0, 4], y: [0, 10.6], title: 'three groups, value up', every: { y: 2 } }],
-  shrink: [{ x: [0, 5], y: [0, 3], title: 'penalty λ across, error up', every: { x: 1, y: 1 } }],
+  groups: [{ x: [0, 4], y: [0, 10.6], title: 'three groups, value up', every: { x: 5, y: 2 } }],
+  shrink: [{ x: [0, 5], y: [0, 3.7], title: 'penalty λ across, error up', every: { x: 1, y: 1 } }],
 };
 /** The size the build draws each mode at. @returns {[number, number]} */
 export const sizeOf = () => [640, 360];
@@ -71,7 +71,7 @@ export const MARKS = {
 /** @type {Record<Mode, Slider[]>} */
 export const SLIDERS = {
   line: [{ key: 'a', label: 'height $a$', min: 0, max: 3, step: 0.25, digits: 2 }, { key: 'b', label: 'slope $b$', min: -0.5, max: 1.5, step: 0.25, digits: 2 }],
-  lever: [{ key: 'u', label: 'place $x$', min: 0, max: 12, step: 1, digits: 0 }, { key: 'z', label: 'height $y$', min: 0, max: 7, step: 0.5, digits: 1 }],
+  lever: [{ key: 'u', label: 'place $x$', min: 0, max: 12, step: 1, digits: 0 }, { key: 'z', label: 'height $y$', min: 0, max: 6, step: 0.5, digits: 1 }],
   groups: [{ key: 'm', label: 'distance of means', min: 0, max: 2, step: 0.25, digits: 2 }, { key: 'w', label: 'spread', min: 0.25, max: 1.5, step: 0.25, digits: 2 }],
   shrink: [{ key: 't', label: 'true $\\beta$', min: 0.5, max: 2, step: 0.25, digits: 2 }, { key: 'l', label: 'penalty $\\lambda$', min: 0, max: 5, step: 0.25, digits: 2 }],
 };
@@ -204,7 +204,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('line', 0, along((x) => s.a + s.b * x), MAIN);
     DATA.forEach((p, i) => mark(`p${i}`, '', 'blue', 0, [p]));
   } else if (mode === 'lever') {
-    const { old, now } = sixth(s), top = 6.4; // the names stand above this height; the pink point may pass them
+    const { old, now } = sixth(s), top = 6.4; // the names stand above this height
     curve('old', 0, along((x) => old.at0 + old.slope * x, top), `stroke:var(--blue);stroke-width:2${DASH}`);
     curve('res', 0, [[s.u, s.z], [s.u, now.at0 + now.slope * s.u]], RES);
     curve('line', 0, along((x) => now.at0 + now.slope * x, top), MAIN);
@@ -218,12 +218,12 @@ export function scene(mode, s, w, h, { measure } = {}) {
       g.forEach((y, i) => mark(`g${k}${i}`, '', hue, 0, [[k + 0.76 + 0.16 * i, y]]));
     });
   } else {
-    const top = 2.35;
+    const top = 3;
     curve('bias', 0, along((l) => risk(s.t, l).bias, top), 'stroke:var(--pink);stroke-width:2.2');
     curve('noise', 0, along((l) => risk(s.t, l).noise, top), 'stroke:var(--blue);stroke-width:2.2');
     curve('sum', 0, along((l) => risk(s.t, l).sum, top), MAIN);
-    key('n-bias', 'bias\u00b2', 'pink', 0.15, 2.7); key('n-noise', 'variance', 'blue', 1.6, 2.7); key('n-sum', 'sum', 'yellow', 3.55, 2.7);
-    mark('now', '', 'yellow', 0, [[s.l, Math.min(top, risk(s.t, s.l).sum)]]);
+    key('n-bias', 'bias\u00b2', 'pink', 0.15, 3.4); key('n-noise', 'variance', 'blue', 1.6, 3.4); key('n-sum', 'sum', 'yellow', 3.55, 3.4);
+    mark('now', '', 'yellow', 0, [[s.l, risk(s.t, s.l).sum]]);
   }
   return fig.finish();
 }

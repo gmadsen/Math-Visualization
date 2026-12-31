@@ -57,3 +57,11 @@ test('readouts are short, curves stay inside, labels stay in the frame and apart
   }
   for (const mode of MODES) for (const { key, min, max } of SLIDERS[mode]) { const v = opening(mode)[key]; assert.ok(v >= min && v <= max); }
 });
+
+test('no line runs through a name in a key', () => {
+  const hits = ([x0, y0], [x1, y1], b) => { for (let i = 0; i <= 40; i++) { const x = x0 + ((x1 - x0) * i) / 40, y = y0 + ((y1 - y0) * i) / 40; if (x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) return true; } return false; };
+  for (const mode of MODES) for (const [w, h] of [sizeOf(), [320, 256], [320, 420]]) for (const s of states(mode)) {
+    const sc = scene(mode, s, w, h), keys = sc.labels.filter((l) => l.id.startsWith('n-'));
+    for (const x of sc.strokes) if (!x.id.startsWith('k-')) { const ps = [...x.d.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)].map((m) => [+m[1], +m[2]]); for (let i = 1; i < ps.length; i++) for (const l of keys) assert.ok(!hits(ps[i - 1], ps[i], l.box), `${mode} ${x.id} through ${l.id} at ${w}`); }
+  }
+});
