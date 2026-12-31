@@ -5,6 +5,7 @@
 // change; js/figures/plane-scene.mjs record() says what `fig` offers.
 
 import { abs, add, circle, mul, num, pol, sub } from './plane-scene.mjs';
+import { nameDots } from './plane-chart.mjs';
 
 /** @typedef {[number, number]} Pt */
 
@@ -58,6 +59,9 @@ const step = (z, d) => { const c = coords(z); return place(d[0] ? [c[0] + d[0], 
 function grid(P, a, b) { P.path([[-a, -b], [a, -b], [a, b], [-a, b]], { close: 1, fill: 'var(--inset)', stroke: paint('line') }); for (let n = -4; n <= 4; n++) for (let m = -6; m <= 6; m++) { const z = place([m, n]); if (Math.abs(z[0]) < a - 0.05 && Math.abs(z[1]) < b - 0.05) P.dot(z, 2, paint('mute')); } }
 const CORNERS = [0, 1, 2].map((k) => pol(1, (2 * Math.PI * k) / 3));
 
+/** The two axes in a box. @param {number} a @returns {Pt[][]} */
+const axes = (a) => [[[-a, 0], [a, 0]], [[0, -a], [0, a]]];
+
 export const FIGURES = {
   // The roots of a cubic modulo p and the permutation of its complex roots.
   cubic: {
@@ -99,10 +103,11 @@ export const FIGURES = {
         const both = /** @type {[string, Pt, Pt, string][]} */ ([['u', u, v, 'yellow'], ['v', v, u, 'blue']]);
         for (const [, z, , c] of both) arrow(P, [0, 0], place(z), paint(c), 0);
         for (const [k, z, w, c] of both) {
-          const at = place(z), d = pol(20, Math.atan2(at[1], at[0])), over = Math.abs(at[0] * P.u + d[0]) > 122 || Math.abs(at[1] * P.u + d[1]) > 122, e = over ? /** @type {Pt} */ ([-d[1], d[0]]) : d; P.text(at, k, { ...THICK, ...mid(c), class: 'halo' }, e[0], 5 - e[1]);
+          const at = place(z);
           const ok = (/** @type {Pt} */ q) => Math.abs(q[0]) <= 2.3 && Math.abs(q[1]) <= 2.3 && onGrid(q) && Math.abs(coords(q)[0] * w[1] - coords(q)[1] * w[0]) > 0, set = (/** @type {Pt} */ q) => { if (!ok(q)) return; if (k === 'u') u = coords(q); else v = coords(q); change(); };
           P.drag(k, `the basis vector ${k}`, at, { ok, step: [0.5, H], color: paint(c), say: (/** @type {Pt} */ q) => { const n = coords(q); return `${num(n[0])} + ${num(n[1])} ω`; }, by: (/** @type {Pt} */ d) => step(at, d) }, set);
         }
+        const e = pol(5, Math.PI / 3); nameDots(P, 2.6, 2.6, both.map(([, z]) => [place(z), 10]), both.map(([k, z, , c]) => [place(z), k, { ...THICK, ...mid(c), class: 'halo' }]), [[...CORNERS, CORNERS[0]], ...both.map(([, z]) => /** @type {Pt[]} */ ([[0, 0], place(z)])), ...(g === 'flip' ? [/** @type {Pt[]} */ ([[-e[0], -e[1]], e])] : [])]);
         const l = lines(fig, 312), m = M(); l(40, 'the matrix in this basis'); l(70, 'first row', bold('mute')); l(94, `${frac(m[0])}\u2003 ${frac(m[1])}`, BOLD); l(122, 'second row', bold('mute')); l(146, `${frac(m[2])}\u2003 ${frac(m[3])}`, BOLD); l(190, `trace ${num(m[0] + m[3])}`, bold('green')); l(214, `determinant ${num(m[0] * m[3] - m[1] * m[2])}`, bold('green')); l(238, g === 'turn' ? 't² + t + 1' : 't² − 1', bold('green'));
       }
       const start = (/** @type {string} */ x) => () => { g = x; u = [1, 0]; v = [0, 1]; }, now = () => { const m = M(); return `the trace is $${num(m[0] + m[3])}$.`; };
@@ -177,7 +182,7 @@ export const FIGURES = {
       function draw() {
         fig.clear(); show(); out.textContent = String(p()); P.path(circle([0, 0], 1), { stroke: paint('mute'), 'stroke-width': 1.5 }); const l = lines(fig, 312); l(46, `p = ${p()}`, bold('yellow'));
         if (bad()) { l(86, 'modulo this prime', bold('pink')); l(110, 'the curve has a singular point'); return; }
-        const x = a() / (2 * Math.sqrt(p())), z = /** @type {Pt} */ ([x, Math.sqrt(1 - x * x)]), w = /** @type {Pt} */ ([x, -z[1]]); P.path([z, w], { stroke: paint('green'), 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }); P.dot(z, 8, paint('yellow')); P.dot(w, 8, paint('blue')); const k = 24; P.text(z, 'α', { ...THICK, ...mid('yellow') }, k * z[0], 5 - k * z[1]); P.text(w, 'β', { ...THICK, ...mid('blue') }, k * w[0], 5 - k * w[1]);
+        const x = a() / (2 * Math.sqrt(p())), z = /** @type {Pt} */ ([x, Math.sqrt(1 - x * x)]), w = /** @type {Pt} */ ([x, -z[1]]); P.path([z, w], { stroke: paint('green'), 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }); P.dot(z, 8, paint('yellow')); P.dot(w, 8, paint('blue')); nameDots(P, 1.35, 1.35, [[z, 8], [w, 8]], [[z, 'α', { ...THICK, ...mid('yellow') }], [w, 'β', { ...THICK, ...mid('blue') }]], [circle([0, 0], 1), [z, w], ...axes(1.35)]);
         l(74, `${points(c, p())} points modulo ${p()}`); l(98, `trace: ${p()} + 1 − ${points(c, p())} = ${num(a())}`, bold('green')); l(138, `t² ${a() ? `${a() > 0 ? '−' : '+'} ${Math.abs(a()) === 1 ? '' : Math.abs(a())}t ` : ''}+ ${p()}`, BOLD); l(178, 'the picture shows'); l(202, `α and β divided by √${p()}`);
       }
       const setup = () => { c = '11'; s.value = 0; }, now = () => (bad() ? 'the curve has a singular point modulo this prime.' : `the curve has $${points(c, p())}$ points modulo $${p()}$, and the trace is $${num(a()).replace('−', '-')}$.`);
@@ -225,7 +230,7 @@ export const FIGURES = {
     draw(fig) {
       const P = fig.plane(145, 145, 104, 1.35, 1.35), s = fig.control('pw-k', 1), out = fig.control('pw-k-v'); let a = -1; const k = () => +s.value, T = () => powerTrace(a, 2, k()), N = (/** @type {number} */ j) => 2 ** j + 1 - powerTrace(a, 2, j), change = () => { goals.update(); draw(); }; s.addEventListener('input', change); const show = fig.choice('pw-a', () => a, (/** @type {string} */ v) => { a = +v; change(); }), at = (/** @type {number} */ j) => pol(1, j * Math.acos(a / (2 * Math.SQRT2))), real = () => T() ** 2 === 4 * 2 ** k();
       function draw() {
-        fig.clear(); show(); out.textContent = String(k()); P.path(circle([0, 0], 1), { stroke: paint('mute'), 'stroke-width': 1.5 }); P.path(Array.from({ length: k() }, (_, i) => at(i + 1)), { stroke: paint('line'), 'stroke-width': 1.5 }); for (let j = 1; j < k(); j++) P.dot(at(j), 5, paint('blue')); P.path([[0, 0], at(k())], { stroke: paint('yellow'), 'stroke-width': 2 }); P.dot(at(k()), 8, paint('yellow')); const z = at(k()); P.text(z, `α^${k()}`, { ...THICK, ...mid('yellow') }, 24 * z[0], 5 - 24 * z[1]);
+        fig.clear(); show(); out.textContent = String(k()); P.path(circle([0, 0], 1), { stroke: paint('mute'), 'stroke-width': 1.5 }); P.path(Array.from({ length: k() }, (_, i) => at(i + 1)), { stroke: paint('line'), 'stroke-width': 1.5 }); for (let j = 1; j < k(); j++) P.dot(at(j), 5, paint('blue')); P.path([[0, 0], at(k())], { stroke: paint('yellow'), 'stroke-width': 2 }); P.dot(at(k()), 8, paint('yellow')); const z = at(k()); nameDots(P, 1.35, 1.35, Array.from({ length: k() }, (_, i) => [at(i + 1), i + 1 === k() ? 8 : 5]), [[z, `α^${k()}`, { ...THICK, ...mid('yellow') }]], [circle([0, 0], 1), [[0, 0], z], Array.from({ length: k() }, (_, i) => at(i + 1)), ...axes(1.35)]);
         const l = lines(fig, 312); l(46, `k = ${k()}`, bold('yellow')); l(74, `α^${k()} + β^${k()} = ${num(T())}`, bold('green')); l(114, `the field with ${2 ** k()} elements:`); l(138, `${2 ** k()} + 1 ${T() < 0 ? '+' : '−'} ${Math.abs(T())} = ${N(k())}`); l(162, `${N(k())} ${N(k()) === 1 ? 'point' : 'points'} on the curve`, bold('blue')); l(202, `modulo 2: ${N(1)} ${N(1) === 1 ? 'point' : 'points'}`);
       }
       const start = (/** @type {number} */ b) => () => { a = b; s.value = 1; }, now = () => `there are $${N(k())}$ points over the field with $${2 ** k()}$ elements, and $${N(1)}$ over $\\mathbb F_2$.`;
