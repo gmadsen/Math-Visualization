@@ -1,77 +1,63 @@
 {
   "topic": "probabilistic-graphical-models",
   "title": "Probabilistic graphical models",
-  "hero": "<section class=\"hero\">\n  <h1>Probabilistic graphical models</h1>\n  <p class=\"sub\">A graph drawn over <a href=\"./probability-theory.html#rv\" data-auto-inline-link=\"1\" data-concept-id=\"random-variables\" data-blurb=\"A random variable is a measurable function $X:\\Omega\\to\\mathbb{R}$; its law $\\mathbb{P}_X$ is the push-forward measure on $(\\mathbb{R},\\mathcal{B})$.\">random variables</a> turns an exponentially large joint distribution into a product of small local factors — and the same graph tells you which inferences are easy, which are hard, and how to approximate the rest.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Probabilistic graphical models</h1>\n  <p class=\"sub\">Ice cream sales and sunburns rise together, but neither causes the other. A drawing with three dots and two arrows explains why. With such drawings one can describe hundreds of <a href=\"./probability-theory.html#rv\" data-auto-inline-link=\"1\" data-concept-id=\"random-variables\" data-blurb=\"A random variable is a measurable function $X:\\Omega\\to\\mathbb{R}$; its law $\\mathbb{P}_X$ is the push-forward measure on $(\\mathbb{R},\\mathcal{B})$.\">random variables</a> at once, see which ones tell something about which others, and compute with them. This page starts with a wet lawn and ends with methods that work when an exact answer would take longer than the age of the universe.</p>\n</section>",
   "sections": [
     {
       "id": "bayes-nets",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bayes-nets\">\n<h2>1. Bayesian networks</h2>\n<p>A joint distribution over $n$ binary variables has $2^n-1$ free parameters — hopeless to store or learn for any interesting $n$. A <strong>Bayesian network</strong> tames this by drawing a <strong>directed acyclic graph</strong> (DAG) over the variables and asserting that each variable depends directly only on its parents. The chain rule for a DAG then factorizes the joint into a product of small <em>local conditionals</em>:</p>\n<p style=\"text-align:center\">$p(x_1,\\dots,x_n)=\\prod_{i=1}^{n} p\\big(x_i \\mid \\mathrm{pa}(i)\\big),$</p>\n<p>where $\\mathrm{pa}(i)$ is the set of parents of node $i$. Each factor is a small conditional probability table indexed only by a node and its parents, so the parameter count drops from exponential in $n$ to a sum of small local tables.</p>\n\n<div class=\"note\"><strong>Worked mini-example — counting parameters.</strong> Take the classic alarm network with $C\\to A$, $C\\to R$ (a cause $C$ with two effects $A,R$), all binary. The factorization $p(C)\\,p(A \\mid C)\\,p(R \\mid C)$ needs $1+2+2=5$ parameters. The full joint over three binary variables needs $2^3-1=7$. The savings grow explosively with the network: structure <em>is</em> compression.</div>\n\n<h3>Conditional independence and d-separation</h3>\n<p>The graph encodes more than a factorization — it encodes a whole list of conditional independence statements, read off purely topologically by <strong>d-separation</strong>. A path between $A$ and $B$ is <em>blocked</em> by a conditioning set $Z$ according to the three local structures it passes through:</p>\n<ul>\n<li><strong>Chain</strong> $A\\to C\\to B$: blocked iff $C\\in Z$.</li>\n<li><strong>Fork</strong> $A\\leftarrow C\\to B$ (common cause): blocked iff $C\\in Z$.</li>\n<li><strong>Collider</strong> $A\\to C\\leftarrow B$ (common effect, the <em>v-structure</em>): blocked iff <em>neither</em> $C$ nor any descendant of $C$ is in $Z$.</li>\n</ul>\n<p>If every path from $A$ to $B$ is blocked by $Z$, then $A\\perp B \\mid Z$. The collider rule is the famous trap and runs <em>opposite</em> to the other two: an unobserved collider blocks the path (so $A\\perp B$ marginally), while <strong>observing</strong> the collider — or any of its descendants — <em>opens</em> it, making $A$ and $B$ dependent. This is <em>explaining away</em>: two independent causes of an observed effect become coupled once the effect is known.</p>\n\n<div class=\"note\"><strong>Worked mini-example — a collider query.</strong> In the network $\\text{Rain}\\to\\text{WetGrass}\\leftarrow\\text{Sprinkler}$, rain and the sprinkler are independent causes: $\\text{Rain}\\perp\\text{Sprinkler}$. But once you <em>observe</em> wet grass, learning it did not rain makes the sprinkler more likely — they are now dependent: $\\text{Rain}\\not\\perp\\text{Sprinkler}\\mid\\text{WetGrass}$. Observing the collider opened the path.</div>\n\n<p>Toggle evidence on the sprinkler/rain/wet-grass network below, read off the factorization and a posterior, and run a d-separation query to watch the collider rule flip the verdict.</p>\n\n"
+          "html": "<section id=\"bayes-nets\">\n<h2>1. Arrows between variables</h2>\n<p>You see that somebody has a sunburn. Is it now more probable that they ate ice cream today? And does it change anything if you know that the day was hot? Compare three small stories.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "graph-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-bn",
-            "svgId": "bn-svg",
-            "outputId": "bn-out",
-            "title": "The sprinkler network: factorization, posterior & d-separation",
-            "hint": "toggle evidence; the collider rule flips when WetGrass is observed",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "A three-node Bayesian network with Rain and Sprinkler as causes of WetGrass; toggle evidence and run a d-separation query",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "bn-pr",
-                "outId": "bn-pr-lbl",
-                "label": "prior $P(\\text{Rain})$:",
-                "min": 0.05,
-                "max": 0.95,
-                "step": 0.05,
-                "init": 0.3
-              }
-            ],
-            "buttons": [
-              {
-                "id": "bn-rain",
-                "label": "observe Rain"
-              },
-              {
-                "id": "bn-spr",
-                "label": "observe Sprinkler"
-              },
-              {
-                "id": "bn-wet",
-                "label": "observe WetGrass"
-              },
-              {
-                "id": "bn-clear",
-                "label": "clear evidence"
-              }
-            ],
-            "bodyScript": "  const svg=$('#bn-svg'), out=$('#bn-out'), pr=$('#bn-pr'), prL=$('#bn-pr-lbl');\n  const bRain=$('#bn-rain'), bSpr=$('#bn-spr'), bWet=$('#bn-wet'), bClear=$('#bn-clear');\n  const W=640,H=300;\n  // fixed CPTs (R=rain, S=sprinkler, both causes of W=wet grass)\n  const pS=0.4;                     // P(Sprinkler)\n  function pWgivenRS(r,s){           // P(WetGrass=1 | R=r, S=s)\n    if(r&&s) return 0.99; if(r&&!s) return 0.9; if(!r&&s) return 0.9; return 0.05;\n  }\n  // evidence: each of R,S,W is null (unobserved) or 0/1\n  let ev={R:null,S:null,W:null};\n  // enumerate full joint over (R,S,W) consistent with evidence; return posteriors + Z\n  function infer(){\n    const pR=+pr.value;\n    let Z=0; const post={R:[0,0],S:[0,0],W:[0,0]};\n    for(let r=0;r<2;r++) for(let s=0;s<2;s++) for(let w=0;w<2;w++){\n      if(ev.R!==null&&ev.R!==r) continue;\n      if(ev.S!==null&&ev.S!==s) continue;\n      if(ev.W!==null&&ev.W!==w) continue;\n      const pw=pWgivenRS(r,s); const pjoint=(r?pR:1-pR)*(s?pS:1-pS)*(w?pw:1-pw);\n      Z+=pjoint; post.R[r]+=pjoint; post.S[s]+=pjoint; post.W[w]+=pjoint;\n    }\n    for(const k of ['R','S','W']){ post[k][0]/=Z; post[k][1]/=Z; }\n    return {post,Z};\n  }\n  // d-separation of R and S given current evidence set Z (here the only path is the collider R->W<-S)\n  function rsDependentGivenW(){ return ev.W!==null; } // observing collider W (a descendant set is empty here) opens the path\n  function nodeColor(name){ const v=ev[name]; if(v===null) return 'var(--panel2)'; return v? 'var(--green)' : 'var(--pink)'; }\n  function render(){\n    svg.innerHTML='';\n    prL.textContent='P(Rain) = '+(+pr.value).toFixed(2);\n    bRain.classList.toggle('active', ev.R!==null);\n    bSpr.classList.toggle('active', ev.S!==null);\n    bWet.classList.toggle('active', ev.W!==null);\n    // node positions: Rain (top-left), Sprinkler (top-right), WetGrass (bottom-center)\n    const R=[180,80], S=[460,80], Wn=[320,210];\n    drawArrow(svg, R, Wn, {color:'var(--blue)', markerId:'arr-bn', width:1.8});\n    drawArrow(svg, S, Wn, {color:'var(--blue)', markerId:'arr-bn', width:1.8});\n    drawNode(svg, R[0],R[1],'R',{r:26,fill:nodeColor('R'),stroke:'var(--cyan)'});\n    drawNode(svg, S[0],S[1],'S',{r:26,fill:nodeColor('S'),stroke:'var(--cyan)'});\n    drawNode(svg, Wn[0],Wn[1],'W',{r:26,fill:nodeColor('W'),stroke:'var(--yellow)'});\n    function cap(x,y,t,c){ const e=SVG('text',{x,y,'text-anchor':'middle','font-size':12,fill:c||'var(--mute)'}); e.textContent=t; svg.appendChild(e); }\n    cap(R[0],R[1]-34,'Rain'); cap(S[0],S[1]-34,'Sprinkler'); cap(Wn[0],Wn[1]+44,'WetGrass');\n    const {post,Z}=infer();\n    const dep=rsDependentGivenW();\n    function ed(name){ const v=ev[name]; return v===null?'—':(v?'true':'false'); }\n    out.textContent =\n      'factorization:  p(R,S,W) = P(R)·P(S)·P(W | R,S)\\n'+\n      'evidence:  R='+ed('R')+',  S='+ed('S')+',  W='+ed('W')+'   (green=true, pink=false, grey=unobserved)\\n'+\n      'posteriors:  P(Rain=1 | evidence) = '+post.R[1].toFixed(3)+',   P(Sprinkler=1 | evidence) = '+post.S[1].toFixed(3)+',   P(WetGrass=1 | evidence) = '+post.W[1].toFixed(3)+'\\n'+\n      'd-separation query  Rain ⟂ Sprinkler ?  the only path is the collider R→W←S:\\n'+\n      (dep ? '  WetGrass observed ⇒ collider OPEN ⇒ Rain and Sprinkler are DEPENDENT (explaining away)'\n           : '  WetGrass unobserved ⇒ collider BLOCKED ⇒ Rain ⟂ Sprinkler (independent)');\n  }\n  function toggle(name){ ev[name] = (ev[name]===null) ? 1 : (ev[name]===1 ? 0 : null); render(); }\n  bRain.addEventListener('click',()=>toggle('R'));\n  bSpr.addEventListener('click',()=>toggle('S'));\n  bWet.addEventListener('click',()=>toggle('W'));\n  bClear.addEventListener('click',()=>{ ev={R:null,S:null,W:null}; render(); });\n  pr.addEventListener('input',render);\n  render();"
+            "widgetId": "w-pgm-middle",
+            "title": "Three stories",
+            "hint": "choose the arrows, and choose what is known about the middle",
+            "figure": "middle",
+            "controls": "<div class=\"row\" id=\"mi-s\" role=\"group\" aria-label=\"Choose the arrows\"><button type=\"button\" data-v=\"fork\">from the middle</button><button type=\"button\" data-v=\"chain\">through the middle</button><button type=\"button\" data-v=\"collider\">into the middle</button></div><div class=\"row\" id=\"mi-m\" role=\"group\" aria-label=\"What is known about the middle?\"><span class=\"small\">middle:</span><button type=\"button\" data-v=\"open\">unknown</button><button type=\"button\" data-v=\"yes\">true</button><button type=\"button\" data-v=\"no\">false</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-bn"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Two random variables $A$ and $B$ are <strong>independent</strong> if knowing one of them changes nothing for the other. They are independent <strong>given</strong> $M$ if this holds as soon as $M$ is known, for each value of $M$. In formulas: $p(a,b\\mid m)=p(a\\mid m)\\,p(b\\mid m)$. In the first two stories knowledge of the middle removes a dependence. In the third one it creates a dependence.</p>\n<h3>From the drawing to the probabilities</h3>\n<p>If there is an arrow from $X$ to $Y$, we call $X$ a <strong>parent</strong> of $Y$. We allow no round trips along the arrows.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>Bayesian network</strong> is a drawing with arrows and without round trips, together with random variables $X_1,\\dots,X_n$, one at each dot, such that <p style=\"text-align:center\">$\\displaystyle p(x_1,\\dots,x_n)=\\prod_{i=1}^np\\bigl(x_i\\mid\\text{values of the parents of }X_i\\bigr).$</p></div>\n<p><strong>Example.</strong> For the hot day $M$, the ice cream $A$ and the sunburn $B$ this says $p(a,m,b)=p(m)\\,p(a\\mid m)\\,p(b\\mid m)$. The figure uses $p(\\text{hot})=0.3$. On a hot day ice cream has the chance $0.8$ and sunburn $0.5$, on other days $0.2$ and $0.1$. So the chance of “hot, ice cream, sunburn” is $0.3\\cdot0.8\\cdot0.5=0.12$, and of “not hot, ice cream, sunburn” it is $0.7\\cdot0.2\\cdot0.1=0.014$.</p>\n<p>What is the chance of ice cream if we see a sunburn? The chance of a sunburn is $0.3\\cdot0.5+0.7\\cdot0.1=0.22$. So we get $\\frac{0.12+0.014}{0.22}\\approx0.609$, as in the figure.</p>\n<p><strong>What do we gain?</strong> A full table for $20$ yes-or-no variables has $2^{20}$ entries, more than a million. They must add up to $1$, so $2^{20}-1$ of them are free. If each variable has at most two parents, then each one needs at most $4$ numbers, one for each case of its parents. Together these are at most $80$ numbers.</p>\n<h3>Reading independence from the drawing</h3>\n<p>In larger drawings there can be many paths between two variables. For a path we ignore the direction of the arrows. At each dot in its middle the path has one of the three shapes of the figure. If both arrows go into the dot, the dot is called a <strong>collider</strong> of the path.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $Z$ be the set of the known variables. A path is <strong>closed</strong> if at least one of these is true: <br>(1) a dot in its middle is known and is not a collider of the path; <br>(2) a collider of the path is unknown, and all variables that one can reach from it along the arrows are unknown too. <br>Otherwise the path is <strong>open</strong>. The set $Z$ <strong>separates</strong> $A$ and $B$ if all paths between them are closed. This is called <em>d-separation</em>, where d stands for “directed”.</div>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability and Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "graph-planes",
+          "params": {
+            "widgetId": "w-pgm-paths",
+            "title": "Close the paths",
+            "hint": "tap $C$, $D$, $E$ and $F$ to say if they are known",
+            "figure": "paths"
+          }
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#scm\">Causal inference</a> · Structural causal models</div>\n    <div><a href=\"./probabilistic-graphical-models.html#inference\">Probabilistic graphical models</a> · Exact inference</div>\n    <div><a href=\"./probabilistic-graphical-models.html#mrf\">Probabilistic graphical models</a> · Markov random fields</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If $Z$ separates $A$ and $B$ in the drawing of a Bayesian network, then $A$ and $B$ are independent given $Z$.</div>\n<p><strong>Proof for three dots.</strong> <em>From the middle:</em> $p(a,b\\mid m)=\\frac{p(m)p(a\\mid m)p(b\\mid m)}{p(m)}=p(a\\mid m)\\,p(b\\mid m)$. <em>Through the middle:</em> $p(a,m,b)=p(a)\\,p(m\\mid a)\\,p(b\\mid m)=p(a,m)\\,p(b\\mid m)$, and dividing by $p(m)$ gives the same. <em>Into the middle:</em> $p(a,m,b)=p(a)\\,p(b)\\,p(m\\mid a,b)$. If we do not know $m$, we add over its values. The last factor adds up to $1$, and $p(a,b)=p(a)\\,p(b)$ is left. $\\square$</p>\n<p>The general proof cuts the drawing down to the variables that matter and then uses section 2. The other direction holds in this form: if $Z$ does not separate $A$ and $B$, there are probabilities for this drawing for which $A$ and $B$ are dependent given $Z$.</p>\n<p><strong>Do arrows mean causes?</strong> Not in the definition. “Through the middle” from left to right, from right to left, and “from the middle” all describe the same distributions. The drawing only promises independence. If the arrows are meant as causes, one can do more: see <a href=\"./causal-inference.html\">causal inference</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -80,7 +66,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability and Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#scm\">Causal inference</a> · Structural causal models</div>\n    <div><a href=\"./probabilistic-graphical-models.html#inference\">Probabilistic graphical models</a> · Exact inference</div>\n    <div><a href=\"./probabilistic-graphical-models.html#mrf\">Probabilistic graphical models</a> · Markov random fields</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -89,127 +95,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mrf\">\n<h2>2. Markov random fields</h2>\n<p>Not every dependency has a natural direction. Pixels in an image, spins in a magnet, words in a sentence influence their neighbors <em>symmetrically</em>. For these we use an <strong>undirected</strong> graphical model — a <strong>Markov random field</strong> (MRF), also called a Markov network. There are no parents and no conditional tables; instead the joint factorizes over the <strong>cliques</strong> of the graph as a product of nonnegative <strong>potentials</strong> $\\psi_c$:</p>\n<p style=\"text-align:center\">$p(x)=\\frac1Z\\prod_{c\\in\\mathcal{C}}\\psi_c(x_c),\\qquad Z=\\sum_{x}\\prod_{c}\\psi_c(x_c).$</p>\n<p>Writing each potential as $\\psi_c(x_c)=\\exp(-E_c(x_c))$ turns the product into the <strong>Gibbs / Boltzmann</strong> form</p>\n<p style=\"text-align:center\">$p(x)=\\frac1Z\\exp\\!\\Big(-\\sum_{c} E_c(x_c)\\Big),$</p>\n<p>where $E_c$ is the energy of clique $c$ and $Z$ is the partition function. Low-energy configurations are exponentially more probable; the temperature (built into the scale of $E$) controls how sharply.</p>\n\n<div class=\"note\"><strong>Hammersley–Clifford.</strong> The deep fact tying the graph to the factorization: for a <strong>strictly positive</strong> distribution $p(x) > 0$, $p$ is Markov with respect to a graph $G$ (i.e. separation in $G$ implies conditional independence) <em>if and only if</em> $p$ is a Gibbs distribution factoring over the cliques of $G$. Strict positivity cannot be dropped — deterministic constraints (zeros in $p$) can satisfy the Markov property without admitting a clique factorization.</div>\n\n<h3>The Markov blanket</h3>\n<p>In an MRF the <strong>Markov blanket</strong> of a node is simply its set of graph <em>neighbors</em>: conditioned on its neighbors, a node is independent of every other variable. Hence the <em>full conditional</em> simplifies dramatically,</p>\n<p style=\"text-align:center\">$p(x_i \\mid x_{-i}) = p\\big(x_i \\mid x_{\\mathcal{N}(i)}\\big)\\propto \\prod_{c\\ni i}\\psi_c(x_c),$</p>\n<p>and — crucially — the intractable global $Z$ <em>cancels</em>, leaving only a local normalization over the few values of $x_i$. This is exactly what makes Gibbs sampling (§6) cheap. (In a directed network the blanket is larger: parents, children, and the children's other co-parents.)</p>\n\n<div class=\"note\"><strong>Worked mini-example — the Ising model.</strong> Spins $x_i\\in\\{-1,+1\\}$ on a grid with edge potentials favoring agreement: $E=-J\\sum_{(i,j)\\in\\text{edges}} x_i x_j$. The full conditional of one spin is $p(x_i=+1 \\mid x_{\\mathcal{N}(i)})=\\sigma\\!\\big(2J\\sum_{j\\in\\mathcal{N}(i)} x_j\\big)$, a logistic in the sum of its four neighbors — local, and $Z$-free. At low temperature (large $J$) neighbors align into large domains; at high temperature the grid is a random speckle.</div>\n\n<p>Slide the temperature on a small Ising grid below and watch the energy, the magnetization, and the local conditional of the highlighted spin respond.</p>\n\n"
+          "html": "<section id=\"mrf\">\n<h2>2. Networks without arrows</h2>\n<p>Think of a photo. Neighbouring points often have the same colour, but no point is the cause of the other. For this there is a model without arrows. We take a small picture with $16$ squares, blue or pink. Each pair of neighbours with the same colour multiplies the weight of the picture by a number $w$. The probability of a picture is its weight, divided by the sum of all weights. The square with the thick border is marked. How probable is it that it is blue, if all the others are as you see them?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "graph-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-mrf",
-            "svgId": "mrf-svg",
-            "outputId": "mrf-out",
-            "title": "Ising MRF: energy & a local conditional",
-            "hint": "lower temperature ⇒ neighbors align; the conditional uses only the Markov blanket. The button runs stochastic Gibbs sweeps (sampling), not deterministic energy minimization.",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "A 6 by 6 Ising grid colored by spin, with the energy and a single spin's full conditional from its four neighbors",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "mrf-T",
-                "outId": "mrf-T-lbl",
-                "label": "temperature $T$:",
-                "min": 0.2,
-                "max": 5,
-                "step": 0.1,
-                "init": 2.2
-              }
-            ],
-            "buttons": [
-              {
-                "id": "mrf-relax",
-                "label": "run 200 Gibbs sweeps"
-              },
-              {
-                "id": "mrf-reset",
-                "label": "reset random"
-              }
-            ],
-            "bodyScript": "  const svg=$('#mrf-svg'), out=$('#mrf-out'), Tsl=$('#mrf-T'), TL=$('#mrf-T-lbl'), relax=$('#mrf-relax'), reset=$('#mrf-reset');\n  const W=640,H=320, N=6, J=1;\n  // deterministic PRNG so the page is reproducible\n  let seed=12345; function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }\n  let spin=[];\n  function initGrid(){ seed=12345; spin=[]; for(let i=0;i<N;i++){ spin.push([]); for(let j=0;j<N;j++) spin[i].push(rnd()<0.5?-1:1); } }\n  function neigh(i,j){ const ns=[]; if(i>0)ns.push([i-1,j]); if(i<N-1)ns.push([i+1,j]); if(j>0)ns.push([i,j-1]); if(j<N-1)ns.push([i,j+1]); return ns; }\n  function energy(){ let E=0; for(let i=0;i<N;i++) for(let j=0;j<N;j++){ if(i<N-1) E-=J*spin[i][j]*spin[i+1][j]; if(j<N-1) E-=J*spin[i][j]*spin[i][j+1]; } return E; }\n  function magnet(){ let m=0; for(let i=0;i<N;i++) for(let j=0;j<N;j++) m+=spin[i][j]; return m/(N*N); }\n  function sweep(){ const T=+Tsl.value; for(let i=0;i<N;i++) for(let j=0;j<N;j++){ let s=0; for(const [a,b] of neigh(i,j)) s+=spin[a][b]; const pPlus=1/(1+Math.exp(-2*J*s/T)); spin[i][j]= rnd()<pPlus?1:-1; } }\n  const cx=2, cy=2; // highlighted spin for the conditional readout\n  function render(){\n    svg.innerHTML='';\n    TL.textContent='T = '+(+Tsl.value).toFixed(1);\n    const gx=40, gy=30, cell=42;\n    for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n      const up=spin[i][j]===1;\n      svg.appendChild(SVG('rect',{x:gx+j*cell,y:gy+i*cell,width:cell-3,height:cell-3,rx:5,fill:up?'var(--cyan)':'var(--violet)',opacity:0.85}));\n    }\n    // highlight the (cx,cy) spin and its blanket\n    svg.appendChild(SVG('rect',{x:gx+cy*cell-2,y:gy+cx*cell-2,width:cell+1,height:cell+1,rx:6,fill:'none',stroke:'var(--yellow)','stroke-width':3}));\n    for(const [a,b] of neigh(cx,cy)) svg.appendChild(SVG('rect',{x:gx+b*cell-1,y:gy+a*cell-1,width:cell-1,height:cell-1,rx:5,fill:'none',stroke:'var(--green)','stroke-width':2,'stroke-dasharray':'4 3'}));\n    function leg(x,y,c,t){ svg.appendChild(SVG('rect',{x,y:y-9,width:14,height:14,rx:3,fill:c})); const tt=SVG('text',{x:x+20,y:y+3,'font-size':12,fill:'var(--mute)'}); tt.textContent=t; svg.appendChild(tt); }\n    leg(330,60,'var(--cyan)','spin = +1'); leg(330,86,'var(--violet)','spin = −1');\n    const t1=SVG('text',{x:330,y:120,'font-size':12,fill:'var(--yellow)'}); t1.textContent='yellow box: the highlighted spin'; svg.appendChild(t1);\n    const t2=SVG('text',{x:330,y:140,'font-size':12,fill:'var(--green)'}); t2.textContent='green dashes: its Markov blanket'; svg.appendChild(t2);\n    const t3=SVG('text',{x:330,y:160,'font-size':12,fill:'var(--mute)'}); t3.textContent='(= its neighbors, all the conditional needs)'; svg.appendChild(t3);\n    // local conditional for the highlighted spin\n    const T=+Tsl.value; let s=0; for(const [a,b] of neigh(cx,cy)) s+=spin[a][b];\n    const pPlus=1/(1+Math.exp(-2*J*s/T));\n    out.textContent =\n      'p(x) = (1/Z) exp(−E),   E = −J Σ x_i x_j   over edges,   J = 1\\n'+\n      'energy E = '+energy().toFixed(1)+',    magnetization = '+magnet().toFixed(3)+'\\n'+\n      'highlighted spin: neighbor sum Σ x_j = '+s+'\\n'+\n      'full conditional  p(x = +1 | blanket) = σ(2J·Σ x_j / T) = '+pPlus.toFixed(3)+'   — uses only the 4 neighbors; Z cancels';\n  }\n  Tsl.addEventListener('input',render);\n  relax.addEventListener('click',()=>{ for(let k=0;k<200;k++) sweep(); render(); });\n  reset.addEventListener('click',()=>{ initGrid(); render(); });\n  initGrid(); render();"
+            "widgetId": "w-pgm-grid",
+            "title": "A picture with weights",
+            "hint": "tap the squares to change their colour, and choose $w$",
+            "figure": "grid",
+            "controls": "<div class=\"row\"><label for=\"gr-w\">$w$</label><input id=\"gr-w\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The weight of an equal pair, five steps from 1 to 5\"><span id=\"gr-w-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mrf"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>In a drawing without arrows a <strong>clique</strong> is a set of dots that are all connected with each other. A single dot and a pair with a line are cliques.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>Markov random field</strong> for a drawing with lines consists of random variables $X_1,\\dots,X_n$ at the dots with <p style=\"text-align:center\">$\\displaystyle p(x)=\\frac1Z\\prod_{c}\\psi_c(x_c).$</p> Here $c$ runs through cliques, $x_c$ are the values at the dots of $c$, and each $\\psi_c\\ge0$ is a function that gives a weight. The number $Z\\gt0$ is the sum of all the products, over all values of $x$. It is called the <strong>partition function</strong>.</div>\n<p>In physics one writes $\\psi_c=e^{-E_c}$. Then $\\sum_cE_c$ is the energy, and states with a small energy are more probable. The coloured squares are the <em>Ising model</em> of a magnet.</p>\n<p><strong>The problem with $Z$.</strong> Our board has $2^{16}=65536$ pictures, and $Z$ is a sum with one term for each. For $100\\times100$ squares the sum has $2^{10000}$ terms. No computer can add them. But many questions do not need $Z$.</p>\n<p><strong>Example.</strong> We know all squares but one. This one has $k$ blue and $4-k$ pink neighbours. If it is blue, the weight of the picture has the factor $w^k$ from these four pairs, if it is pink, the factor $w^{4-k}$. All other factors are the same in both cases, and so is $Z$. So</p>\n<p style=\"text-align:center\">$\\displaystyle p(\\text{blue}\\mid\\text{all others})=\\frac{w^k}{w^k+w^{4-k}}.$</p>\n<p>For $w=2$ and $k=3$ this is $\\frac8{8+2}=0.8$.</p>\n<h3>Separation without arrows</h3>\n<p>Here the rule is simple. A set $S$ separates $A$ and $B$ if each path from $A$ to $B$ goes through $S$. There are no colliders.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $S$ separate two sets of dots $A$ and $B$ in the drawing of a Markov random field. Then $X_A$ and $X_B$ are independent given $X_S$. In particular, each variable is independent of all the others if its neighbours are known.</div>\n<p><strong>Proof.</strong> Let $A'$ be all dots that can be reached from $A$ without going through $S$, and $B'$ the rest outside of $S$. No line connects $A'$ and $B'$. So no clique has dots in both, and the product splits: $p(x)=f(x_{A'},x_S)\\,g(x_{B'},x_S)$. For fixed $x_S$ this is a function of $x_{A'}$ times a function of $x_{B'}$. So $X_{A'}$ and $X_{B'}$ are independent given $X_S$. And $A$ is a part of $A'$, $B$ a part of $B'$. $\\square$</p>\n<p>The neighbours of a dot are called its <strong>Markov blanket</strong>.</p>\n<div class=\"ok\"><strong>Theorem (Hammersley and Clifford).</strong> If $p(x)\\gt0$ for all $x$, the other direction is also true: if the independence of the last theorem holds for each separation in the drawing, then $p$ is a product of weights $\\psi_c$ of cliques.</div>\n<p><strong>Proof.</strong> Choose one value for each variable and call it $0$. For a set $T$ of dots let $x^T$ be $x$ with all values outside of $T$ replaced by $0$. We define</p>\n<p style=\"text-align:center\">$\\displaystyle \\varphi_T(x)=\\sum_{U\\subseteq T}(-1)^{|T|-|U|}\\log p(x^U).$</p>\n<p>If we add up all $\\varphi_T$, each $\\log p(x^U)$ except the last one, $\\log p(x)$, cancels. So $p(x)=\\prod_Te^{\\varphi_T(x)}$. Now let $T$ be no clique. Then $T$ contains two dots $i$ and $j$ without a line. We collect the terms in groups of four: for $U$ without $i$ and $j$ we get, up to the sign,</p>\n<p style=\"text-align:center\">$\\displaystyle \\log\\frac{p(x^U)\\,p(x^{U\\cup\\{i,j\\}})}{p(x^{U\\cup\\{i\\}})\\,p(x^{U\\cup\\{j\\}})}.$</p>\n<p>All other variables have the same values in the four terms. Given these, $X_i$ and $X_j$ are independent, so the quotient is $1$. So $\\varphi_T=0$, and only cliques are left. $\\square$</p>\n<p><strong>Without $p\\gt0$ it is wrong.</strong> Take four bits in a ring, and give the eight states $0000,1000,1100,1110,1111,0111,0011,0001$ the probability $\\frac18$. If two opposite bits are known, one of the other two is fixed. So the independence holds. But each pair of neighbours takes all four values $00,01,10,11$. So no weight of a pair may be $0$, and then all $16$ states would be possible.</p>\n<h3>From arrows to lines</h3>\n<p>A Bayesian network is also a Markov random field. Each factor $p(x_i\\mid\\text{parents})$ needs a clique of $X_i$ and its parents. So we connect all parents of a common child and forget the directions. For the wet lawn we get a triangle. This drawing no longer shows that rain and the sprinkler are independent if nothing is known. So both kinds of drawings are useful.</p>"
         },
         {
           "type": "raw",
-          "html": "\n  <p>The Ising grid above is one fixed graph with a temperature dial. Now build the graph yourself. $A$ (cyan) and $B$ (yellow) are designated; on every edit the widget re-runs Bron–Kerbosch for the <strong>maximal cliques</strong> (the factors of $\\tfrac1Z\\prod_c\\psi_c$; size-$3{+}$ cliques are shaded), rings $A$’s neighbours — its <strong>Markov blanket</strong> — and finds a <strong>minimal separator</strong> $S$ (pink): a smallest set with $X_A \\perp X_B \\mid X_S$. That implication is the easy, positivity-free direction (factorization $\\Rightarrow$ global Markov) — Hammersley–Clifford proper is the converse in the note above. The blanket always separates $A$ from everything else, but the minimal separator can be smaller — at boot it is the single bottleneck node, not the blanket. And unlike §1’s directed case there are no colliders: conditioning only ever <em>blocks</em>. Wire $A$ straight to $B$ and no conditioning set can separate them; cut every path and they decouple outright.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-mrf-build",
-            "svgId": "mrf-build-svg",
-            "outputId": "mrf-build-out",
-            "title": "Build the MRF — cliques, blanket, separator",
-            "hint": "click empty space to add a node, drag node&rarr;node to toggle an edge, click a node to delete it. Close a triangle and watch a size-3 clique replace three pairwise potentials; thicken the $A$–$B$ paths and watch the minimal separator grow",
-            "svgTitle": "An editable Markov random field whose maximal cliques, Markov blanket of A, and minimal A–B separator recompute on every edit",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "initialNodes": [
-              [
-                120,
-                180
-              ],
-              [
-                540,
-                180
-              ],
-              [
-                260,
-                90
-              ],
-              [
-                260,
-                270
-              ],
-              [
-                420,
-                180
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                2
-              ],
-              [
-                0,
-                3
-              ],
-              [
-                2,
-                4
-              ],
-              [
-                3,
-                4
-              ],
-              [
-                1,
-                4
-              ]
-            ],
-            "outputInitial": "&nbsp;",
-            "bodyScript": "\n  // A = node id 0, B = node id 1. The widget reports the clique\n  // factorization (Bron-Kerbosch maximal cliques), A's Markov blanket\n  // (= its neighbours), and a minimal separator S with X_A \\u22a5 X_B | S\n  // (exhaustive over subsets; Hammersley-Clifford's separation side).\n  const MAXN=10;\n  function draw(g){\n    while(G.firstChild) G.removeChild(G.firstChild);\n    const byId={}; g.nodes.forEach(function(n){ byId[n.id]=n; });\n    const hasA=(0 in byId), hasB=(1 in byId);\n    function drawNode2(n, isBlanket, inSep){\n      const isA=n.id===0, isB=n.id===1;\n      G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,\n        fill:isA?'var(--cyan)':(isB?'var(--yellow)':(inSep?'var(--pink)':'var(--violet)')),\n        'fill-opacity':0.85,stroke:(isBlanket?'var(--cyan)':'var(--bg)'),'stroke-width':isBlanket?3:2}));\n      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});\n      t.textContent=isA?'A':(isB?'B':String(n.id)); G.appendChild(t);\n    }\n    // edges first (under nodes)\n    g.edges.forEach(function(e){\n      const a=byId[e.u], b=byId[e.v];\n      G.appendChild(SVG('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'var(--line)','stroke-width':2,'pointer-events':'none'}));\n    });\n    if(!hasA||!hasB){\n      g.nodes.forEach(function(n){ drawNode2(n,false,false); });\n      var missing=[]; if(!hasA) missing.push('A'); if(!hasB) missing.push('B');\n      out.innerHTML='<span class=\"bad\">'+missing.join(' and ')+(missing.length>1?' were':' was')+' deleted \\u2014 hit Reset</span>';\n      return;\n    }\n    if(g.n>MAXN){\n      g.nodes.forEach(function(n){ drawNode2(n,false,false); });\n      out.innerHTML='more than '+MAXN+' nodes \\u2014 too many to analyse exactly; remove some';\n      return;\n    }\n    // ---- maximal cliques (Bron-Kerbosch) ----\n    const cliques=[];\n    (function bk(R,P,X){\n      if(!P.length&&!X.length){ if(R.length) cliques.push(R.slice()); return; }\n      P.slice().forEach(function(v){\n        bk(R.concat([v]),\n           P.filter(function(w){ return g.adj[v].indexOf(w)>=0; }),\n           X.filter(function(w){ return g.adj[v].indexOf(w)>=0; }));\n        P.splice(P.indexOf(v),1); X.push(v);\n      });\n    })([], g.nodes.map(function(n){return n.id;}), []);\n    const sizes=cliques.map(function(c){return c.length;});\n    const maxC=sizes.length?Math.max.apply(null,sizes):0;\n    // ---- minimal separator of A from B ----\n    function connectedAvoiding(S){\n      if(S.indexOf(0)>=0||S.indexOf(1)>=0) return false;\n      const seen={0:1}, st=[0];\n      while(st.length){\n        const v=st.pop();\n        g.adj[v].forEach(function(w){ if(S.indexOf(w)<0&&!seen[w]){ seen[w]=1; st.push(w); } });\n      }\n      return !!seen[1];\n    }\n    var sep=null, adjacentAB=g.adj[0].indexOf(1)>=0;\n    if(!adjacentAB){\n      const cand=g.nodes.map(function(n){return n.id;}).filter(function(id){ return id!==0&&id!==1; });\n      for(var m=0;m<(1<<cand.length);m++){\n        const S=cand.filter(function(_,i){ return m&(1<<i); });\n        if(!connectedAvoiding(S)){ if(sep===null||S.length<sep.length) sep=S; }\n      }\n    }\n    cliques.forEach(function(c){\n      if(c.length<3) return;\n      const ptsC=c.map(function(id){return byId[id];});\n      const cx0=ptsC.reduce(function(t,n){return t+n.x;},0)/ptsC.length;\n      const cy0=ptsC.reduce(function(t,n){return t+n.y;},0)/ptsC.length;\n      ptsC.sort(function(a,b){return Math.atan2(a.y-cy0,a.x-cx0)-Math.atan2(b.y-cy0,b.x-cx0);});\n      var dd='M'+ptsC.map(function(n){return n.x+' '+n.y;}).join(' L ')+' Z';\n      G.insertBefore(SVG('path',{d:dd,fill:'var(--violet)','fill-opacity':0.15,stroke:'none','pointer-events':'none'}), G.firstChild);\n    });\n    const blanket=g.adj[0].slice().sort(function(a,b){return a-b;});\n    const sepSet={}; (sep||[]).forEach(function(s){ sepSet[s]=1; });\n    g.nodes.forEach(function(n){ drawNode2(n, blanket.indexOf(n.id)>=0, !!sepSet[n.id]); });\n    var msg='maximal cliques: <b>'+cliques.length+'</b> (largest size '+maxC+') \\u2014 p(x) = (1/Z)\\u03a0\\u03c8<sub>C</sub> over '+cliques.length+' potentials';\n    msg+=' \\u00b7 blanket of A (ringed): '+(blanket.length?('{'+blanket.join(', ')+'}'):'\\u2205');\n    if(adjacentAB){\n      msg+=' \\u00b7 <span class=\"bad\">A and B are neighbours \\u2014 no conditioning set separates them</span>';\n    } else if(sep&&sep.length===0){\n      msg+=' \\u00b7 <span class=\"ok\">A and B are disconnected \\u2014 X_A \\u22a5 X_B outright</span>';\n    } else if(sep){\n      msg+=' \\u00b7 <span class=\"ok\">minimal separator (pink): X_A \\u22a5 X_B | {'+sep.join(', ')+'}</span>';\n    }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mrf-build"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -218,11 +131,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./probabilistic-graphical-models.html#sampling\">Probabilistic graphical models</a> · MCMC &amp; Gibbs sampling</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -231,54 +152,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"inference\">\n<h2>3. Exact inference</h2>\n<p>Having a compact factorization is only half the battle; we still need to answer queries. The two basic ones are the <strong>marginal</strong> $p(x_q)=\\sum_{x_{-q}}p(x)$ — summing out everything but the query — and the <strong>MAP</strong> $\\arg\\max_x p(x)$. Done naively, the sum runs over exponentially many configurations. <strong>Variable elimination</strong> makes it tractable by exploiting distributivity: a sum only interacts with the factors that mention the variable being summed.</p>\n<p style=\"text-align:center\">$\\sum_{x_k}\\prod_{c}\\psi_c(x_c) = \\Big(\\prod_{c:\\,x_k\\notin c}\\psi_c\\Big)\\underbrace{\\sum_{x_k}\\prod_{c:\\,x_k\\in c}\\psi_c}_{\\text{new factor }\\tau(\\cdot)}.$</p>\n<p>So to eliminate $x_k$: gather the factors containing it, multiply them, sum out $x_k$, and reinsert the resulting factor $\\tau$ over the remaining variables. Repeat down an <strong>elimination order</strong> until only the query remains.</p>\n\n<div class=\"note\"><strong>Worked mini-example — a chain marginal.</strong> For the chain MRF $X_1 - X_2 - X_3 - X_4$ with pairwise potentials, compute $p(x_4)$ by eliminating left to right: $\\tau_2(x_2)=\\sum_{x_1}\\psi_{12}(x_1,x_2)$, then $\\tau_3(x_3)=\\sum_{x_2}\\psi_{23}(x_2,x_3)\\,\\tau_2(x_2)$, then $\\tau_4(x_4)=\\sum_{x_3}\\psi_{34}(x_3,x_4)\\,\\tau_3(x_3)$, and normalize. Every intermediate factor is over a single variable, so each step is cheap — the chain has treewidth 1.</div>\n\n<h3>Treewidth — the cost of inference</h3>\n<p>The expense is not the number of variables but the size of the largest intermediate factor produced. When you eliminate a variable you create a factor over all of its <em>current</em> neighbors, which also adds <em>fill-in</em> edges connecting those neighbors. The largest such scope, over the best possible elimination order, defines the <strong>treewidth</strong> of the graph, and the running time is exponential in it:</p>\n<p style=\"text-align:center\">$\\text{cost}\\approx \\sum_k (\\text{values})^{\\,|\\text{factor at step }k|}\\ =\\ O\\!\\big(n\\cdot v^{\\,w+1}\\big),$</p>\n<p>with $w$ the induced width of the order and $v$ the variable arity. Trees and chains have $w=1$ (linear-time inference); a dense $m\\times m$ grid has $w=O(m)$ (intractable). Choosing the optimal order is itself NP-hard, but good heuristics (min-fill, min-degree) work well. The <strong>junction tree</strong> algorithm organizes the surviving factors into a tree of cliques so that <em>all</em> marginals can be read off in one calibration — the foundation of belief propagation in §4.</p>\n\n<p>Pick an elimination order on a small chain network below and watch the factors combine step by step into the requested marginal — and see the induced width the order produces.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-ve",
-            "svgId": "ve-svg",
-            "outputId": "ve-out",
-            "title": "Variable elimination on a chain",
-            "hint": "step through the eliminations; watch factors combine into the marginal",
-            "viewBox": "0 0 640 280",
-            "svgWidth": 640,
-            "svgHeight": 280,
-            "svgTitle": "Variable elimination on a four-node chain, eliminating one variable per step to produce the marginal of the query node",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "ve-coupling",
-                "outId": "ve-coupling-lbl",
-                "label": "edge coupling (agreement strength):",
-                "min": 0,
-                "max": 3,
-                "step": 0.1,
-                "init": 1.2
-              }
-            ],
-            "buttons": [
-              {
-                "id": "ve-step",
-                "label": "eliminate next variable"
-              },
-              {
-                "id": "ve-reset",
-                "label": "reset"
-              }
-            ],
-            "bodyScript": "  const svg=$('#ve-svg'), out=$('#ve-out'), cpl=$('#ve-coupling'), cplL=$('#ve-coupling-lbl'), step=$('#ve-step'), reset=$('#ve-reset');\n  const W=640,H=280, N=4; // chain X1-X2-X3-X4, binary, query = X4\n  // edge potential ψ(a,b) = exp(coupling) if a==b else 1\n  function psi(a,b){ return a===b ? Math.exp(+cpl.value) : 1; }\n  // node singleton biases (deterministic, mild) to make the marginal non-uniform\n  const bias=[[1,1.4],[1,1],[1.3,1],[1,1.1]]; // [P~(0),P~(1)] up to scale, per node\n  // factors: start with singletons f_i(x_i) and pairwise g_{i,i+1}(x_i,x_{i+1})\n  // elimination order eliminates X1, then X2, then X3, leaving marginal over X4.\n  let elimStep=0; // 0..3 (3 = done, marginal ready)\n  // compute the chain marginal of X4 by eliminating X1,X2,X3 in order; capture intermediate τ\n  function run(){\n    // tau over current frontier variable; start as singleton on X1\n    let tau=[bias[0][0], bias[0][1]]; // factor over X1\n    const log=[];\n    log.push('start: τ(X1) = singleton bias = ['+tau.map(t=>t.toFixed(2)).join(', ')+']');\n    // eliminate X1: τ2(x2) = Σ_{x1} τ(x1) ψ(x1,x2) · bias(X2)\n    function elimInto(prevTau, nextNode){\n      const res=[0,0];\n      for(let xn=0;xn<2;xn++){ let s=0; for(let xp=0;xp<2;xp++) s+=prevTau[xp]*psi(xp,xn); res[xn]=s*bias[nextNode][xn]; }\n      return res;\n    }\n    let cur=tau; const taus=[tau];\n    for(let k=1;k<N;k++){ cur=elimInto(cur,k); taus.push(cur);\n      log.push('eliminate X'+k+':  τ(X'+(k+1)+') = Σ_{x'+k+'} τ(X'+k+')·ψ(x'+k+',x'+(k+1)+')·b(X'+(k+1)+') = ['+cur.map(t=>t.toFixed(3)).join(', ')+']');\n    }\n    const Z=cur[0]+cur[1]; const marg=[cur[0]/Z,cur[1]/Z];\n    return {taus,log,marg};\n  }\n  function render(){\n    svg.innerHTML='';\n    cplL.textContent='coupling = '+(+cpl.value).toFixed(1);\n    const {taus,log,marg}=run();\n    // draw chain\n    const xs=[110,250,390,530], y=90;\n    for(let i=0;i<N-1;i++){\n      const eliminated = i < elimStep; // edge consumed if its left endpoint already eliminated\n      svg.appendChild(SVG('line',{x1:xs[i],y1:y,x2:xs[i+1],y2:y,stroke:eliminated?'var(--line)':'var(--blue)','stroke-width':eliminated?1:2.4,'stroke-dasharray':eliminated?'4 4':null}));\n    }\n    for(let i=0;i<N;i++){\n      const gone = i < elimStep;\n      const isQuery = i===N-1;\n      drawNode(svg, xs[i], y, 'X'+(i+1), {r:24, fill: gone?'var(--panel)':(isQuery?'var(--yellow)':'var(--panel2)'), stroke: gone?'var(--line)':(isQuery?'var(--yellow)':'var(--cyan)'), textColor: gone?'var(--mute)':(isQuery?'var(--on-accent)':'var(--ink)')});\n      if(gone){ const x=SVG('text',{x:xs[i],y:y-32,'text-anchor':'middle','font-size':16,fill:'var(--pink)'}); x.textContent='Σ'; svg.appendChild(x); }\n    }\n    const lbl=SVG('text',{x:xs[N-1],y:y+44,'text-anchor':'middle','font-size':12,fill:'var(--yellow)'}); lbl.textContent='query'; svg.appendChild(lbl);\n    // status text in svg\n    const st=SVG('text',{x:W/2,y:160,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    st.textContent = elimStep===0 ? 'press “eliminate next variable” to push the sum inward' : (elimStep>=N-1 ? 'all of X1,X2,X3 eliminated — marginal over X4 ready' : 'eliminated X1.. so far');\n    svg.appendChild(st);\n    const shown = log.slice(0, elimStep+1).join('\\n');\n    out.textContent =\n      'chain X1—X2—X3—X4 (binary), edge ψ(a,b)=exp(coupling)·[a=b]+[a≠b], query = X4\\n'+\n      shown+'\\n'+\n      (elimStep>=N-1 ? ('\\nmarginal  p(X4) = ['+marg.map(m=>m.toFixed(3)).join(', ')+']  (normalized)\\ninduced width of this left-to-right order = 1  ⇒  linear-time (treewidth 1)' )\n                     : '\\n(induced width so far = 1: each τ is over a single variable)');\n  }\n  cpl.addEventListener('input',render);\n  step.addEventListener('click',()=>{ if(elimStep<N-1){ elimStep++; render(); } });\n  reset.addEventListener('click',()=>{ elimStep=0; render(); });\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ve"
+          "html": "<section id=\"inference\">\n<h2>3. Sums in a clever order</h2>\n<p>We have a model with many variables, and we want the distribution of one of them. So we have to add over all values of the others. With $100$ yes-or-no variables this looks hopeless. But we can move sums inside the product. For a chain $X_1-X_2-X_3-X_4$ with weights on its three lines we write</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{x_1,x_2,x_3}\\psi(x_1,x_2)\\,\\psi(x_2,x_3)\\,\\psi(x_3,x_4)=\\sum_{x_3}\\psi(x_3,x_4)\\sum_{x_2}\\psi(x_2,x_3)\\underbrace{\\sum_{x_1}\\psi(x_1,x_2)}_{\\tau(x_2)}.$</p>\n<p>The last sum gives a small table $\\tau(x_2)$. The variable $x_1$ is gone. This is called <strong>variable elimination</strong>. For a chain of $100$ yes-or-no variables each step needs only a table with $4$ numbers, instead of $2^{100}$ numbers at once.</p>\n<p>In general, to sum over $x$ we first multiply all weights that contain $x$. We need a table for $x$ and all its neighbours. After the sum there is a new weight that contains all the neighbours. So they are now connected with each other. The order matters. Try it.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "graph-planes",
+          "params": {
+            "widgetId": "w-pgm-order",
+            "title": "Keep the tables small",
+            "hint": "tap the variables in the order in which you want to sum over them",
+            "figure": "order",
+            "controls": "<div class=\"row\" id=\"or-g\" role=\"group\" aria-label=\"Choose the network\"><button type=\"button\" data-v=\"star\">star</button><button type=\"button\" data-v=\"ring\">ring</button></div><div class=\"row\" id=\"or-go\" role=\"group\" aria-label=\"Start again\"><button type=\"button\" data-v=\"go\">start again</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> For an order of the variables let $m$ be the number of variables in the largest table. The <strong>treewidth</strong> of a drawing is the smallest possible $m-1$, over all orders.</div>\n<p>If each variable has $r$ values, then the largest table has $r^{m}$ entries. So with the best order $n$ variables need about $n\\cdot r^{t+1}$ steps, where $t$ is the treewidth.</p>\n<p><strong>Examples.</strong> A tree with at least two dots has the treewidth $1$: there is always a leaf, and we take the leaves first. A ring has the treewidth $2$. If all $n$ dots are connected with each other, it is $n-1$. And a square grid with $k\\times k$ dots has the treewidth $k$. So a photo with $1000\\times1000$ points cannot be computed in this way.</p>\n<p><strong>No trick helps in general.</strong> It is NP-hard to find the best order. And exact answers for general networks are at least as hard as counting the solutions of a logic puzzle. If one could do this quickly in general, one could solve all problems in NP quickly.</p>\n<h3>Other questions with the same method</h3>\n<ul>\n<li><strong>Something is known.</strong> If we know $x_3=1$, we put this value into all weights and sum over the others.</li>\n<li><strong>The most probable state.</strong> We take the maximum instead of the sum. This works because $\\mathrm{max}(ab,ac)=a\\,\\mathrm{max}(b,c)$ for $a\\ge0$, just as $ab+ac=a(b+c)$. For chains with hidden states this is the <em>Viterbi algorithm</em>.</li>\n</ul>\n<p><strong>Example with numbers.</strong> A chain $a-b-c$ of yes-or-no variables. Equal neighbours have the weight $6$, others $1$. The variable $a$ has the weight $3$ for yes and $1$ for no. What is the chance that $b$ is yes? Summing over $c$ gives $6+1=7$ in both cases, so $c$ does not matter. Summing over $a$ gives $3\\cdot6+1\\cdot1=19$ for $b$ = yes and $3\\cdot1+1\\cdot6=9$ for $b$ = no. So the chance is $\\frac{19}{28}\\approx0.679$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -287,11 +188,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./probabilistic-graphical-models.html#belief-propagation\">Probabilistic graphical models</a> · Belief propagation</div>\n    <div><a href=\"./probabilistic-graphical-models.html#variational\">Probabilistic graphical models</a> · Variational inference</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -300,54 +209,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"belief-propagation\">\n<h2>4. Belief propagation</h2>\n<p>Variable elimination answers <em>one</em> marginal at a time and repeats work for each query. <strong>Belief propagation</strong> (BP), the <strong>sum–product</strong> algorithm, computes <em>all</em> marginals at once by passing local <strong>messages</strong> along the edges of a <strong>factor graph</strong> — a bipartite graph with a node for each variable and a square node for each factor. Two kinds of message flow:</p>\n<p style=\"text-align:center\">$\\mu_{x\\to f}(x)=\\!\\!\\prod_{g\\in\\mathcal{N}(x)\\setminus f}\\!\\!\\mu_{g\\to x}(x),\\qquad \\mu_{f\\to x}(x)=\\sum_{x_{\\mathcal{N}(f)\\setminus x}}\\!\\! f(x_{\\mathcal{N}(f)})\\!\\!\\prod_{y\\in\\mathcal{N}(f)\\setminus x}\\!\\!\\mu_{y\\to f}(y).$</p>\n<p>A variable's message to a factor is the product of everything it has heard from its <em>other</em> factors; a factor's message to a variable sums the factor against everything it has heard from its <em>other</em> variables. Once messages have flowed, the marginal at a node is the (normalized) product of all incoming factor messages:</p>\n<p style=\"text-align:center\">$p(x)\\ \\propto\\ \\prod_{f\\in\\mathcal{N}(x)}\\mu_{f\\to x}(x).$</p>\n\n<div class=\"note\"><strong>Exact on trees.</strong> When the factor graph is a tree, there is a unique path between any two nodes, so messages never double-count. A single sweep of leaves-to-root followed by root-to-leaves messages computes <em>every</em> marginal exactly — belief propagation is variable elimination run simultaneously in all directions, sharing the intermediate factors. This is the junction-tree calibration of §3 specialized to a tree.</div>\n\n<h3>Loopy belief propagation</h3>\n<p>On a graph with <strong>cycles</strong> the message equations still make sense, and iterating them — <strong>loopy BP</strong> — is one of the most successful approximate inference methods (it underlies modern error-correcting decoders). But the guarantees evaporate: evidence can circulate around a loop and be counted more than once, the iteration may oscillate rather than converge, and even at a fixed point the marginals are only approximate. It works astonishingly well in practice on many graphs nonetheless.</p>\n\n<div class=\"note\"><strong>Worked mini-example — a three-node chain.</strong> For the tree factor graph $X_1 - f_{12} - X_2 - f_{23} - X_3$, the message from the left leaf is $\\mu_{f_{12}\\to X_2}(x_2)=\\sum_{x_1} f_{12}(x_1,x_2)\\,\\mu_{X_1\\to f_{12}}(x_1)$, and symmetrically from the right. The marginal $p(x_2)\\propto\\mu_{f_{12}\\to X_2}(x_2)\\,\\mu_{f_{23}\\to X_2}(x_2)$ — the two halves of the chain meet at $X_2$. Compare with the §3 elimination: same arithmetic, organized for reuse.</div>\n\n<p>Step the messages through a small tree factor graph below and watch them combine into the node marginals — exactly, in two sweeps.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-bp",
-            "svgId": "bp-svg",
-            "outputId": "bp-out",
-            "title": "Sum–product messages on a tree",
-            "hint": "step the sweeps; marginals are products of incoming messages",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Belief propagation messages flowing along a three-variable chain factor graph and combining into node marginals",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "bp-agree",
-                "outId": "bp-agree-lbl",
-                "label": "pairwise agreement strength:",
-                "min": 0,
-                "max": 3,
-                "step": 0.1,
-                "init": 1.3
-              }
-            ],
-            "buttons": [
-              {
-                "id": "bp-step",
-                "label": "advance one message"
-              },
-              {
-                "id": "bp-reset",
-                "label": "reset"
-              }
-            ],
-            "bodyScript": "  const svg=$('#bp-svg'), out=$('#bp-out'), ag=$('#bp-agree'), agL=$('#bp-agree-lbl'), step=$('#bp-step'), reset=$('#bp-reset');\n  const W=640,H=300; // chain factor graph: X1 - f12 - X2 - f23 - X3, binary\n  function f(a,b){ return a===b ? Math.exp(+ag.value) : 1; }     // pairwise factor\n  const node=[[0.6,1.4],[1,1],[1.3,0.7]];                         // X1,X2,X3 singleton factors\n  function norm(v){ const s=v[0]+v[1]; return [v[0]/s, v[1]/s]; }\n  // messages we will fill, in sweep order (leaves -> center -> leaves)\n  // step 0: none; 1: μ f12->X2 ; 2: μ f23->X2 ; 3: marginal X2 ; 4: μ f12->X1 & f23->X3 + marginals X1,X3 (done)\n  let s=0;\n  function compute(){\n    // incoming variable->factor from leaves are just the leaf singletons\n    const mX1f=[node[0][0],node[0][1]];\n    const mX3f=[node[2][0],node[2][1]];\n    // μ f12 -> X2 (x2) = Σ_x1 f(x1,x2)·mX1f(x1)\n    const mf12_X2=[0,0]; for(let x2=0;x2<2;x2++){ let t=0; for(let x1=0;x1<2;x1++) t+=f(x1,x2)*mX1f[x1]; mf12_X2[x2]=t; }\n    const mf23_X2=[0,0]; for(let x2=0;x2<2;x2++){ let t=0; for(let x3=0;x3<2;x3++) t+=f(x2,x3)*mX3f[x3]; mf23_X2[x2]=t; }\n    // marginal X2 ∝ node(X2)·mf12_X2·mf23_X2\n    const margX2=norm([node[1][0]*mf12_X2[0]*mf23_X2[0], node[1][1]*mf12_X2[1]*mf23_X2[1]]);\n    // back-sweep: μ X2->f12 = node(X2)·mf23_X2 ; μ f12->X1(x1)=Σ_x2 f(x1,x2)·μ X2->f12(x2)\n    const mX2_f12=[node[1][0]*mf23_X2[0], node[1][1]*mf23_X2[1]];\n    const mf12_X1=[0,0]; for(let x1=0;x1<2;x1++){ let t=0; for(let x2=0;x2<2;x2++) t+=f(x1,x2)*mX2_f12[x2]; mf12_X1[x1]=t; }\n    const mX2_f23=[node[1][0]*mf12_X2[0], node[1][1]*mf12_X2[1]];\n    const mf23_X3=[0,0]; for(let x3=0;x3<2;x3++){ let t=0; for(let x2=0;x2<2;x2++) t+=f(x2,x3)*mX2_f23[x2]; mf23_X3[x3]=t; }\n    const margX1=norm([node[0][0]*mf12_X1[0], node[0][1]*mf12_X1[1]]);\n    const margX3=norm([node[2][0]*mf23_X3[0], node[2][1]*mf23_X3[1]]);\n    return {mf12_X2:norm(mf12_X2),mf23_X2:norm(mf23_X2),margX1,margX2,margX3};\n  }\n  function render(){\n    svg.innerHTML='';\n    agL.textContent='agreement = '+(+ag.value).toFixed(1);\n    const r=compute();\n    const y=90; const X1=[90,y],F12=[210,y],X2=[330,y],F23=[450,y],X3=[570,y];\n    // edges\n    [[X1,F12],[F12,X2],[X2,F23],[F23,X3]].forEach(([a,b])=>svg.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--line)','stroke-width':2})));\n    // factors as squares\n    function fac(p){ svg.appendChild(SVG('rect',{x:p[0]-12,y:p[1]-12,width:24,height:24,fill:'var(--panel2)',stroke:'var(--pink)','stroke-width':1.8})); }\n    fac(F12); fac(F23);\n    drawNode(svg,X1[0],X1[1],'X₁',{r:22,stroke:'var(--cyan)'});\n    drawNode(svg,X2[0],X2[1],'X₂',{r:22,stroke:'var(--cyan)'});\n    drawNode(svg,X3[0],X3[1],'X₃',{r:22,stroke:'var(--cyan)'});\n    function flbl(p,t){ const e=SVG('text',{x:p[0],y:p[1]+30,'text-anchor':'middle','font-size':11,fill:'var(--pink)'}); e.textContent=t; svg.appendChild(e); }\n    flbl(F12,'f₁₂'); flbl(F23,'f₂₃');\n    // animate message arrows up to step s\n    function msg(a,b,color){ drawArrow(svg,a,b,{color,markerId:'arr-bp-'+color.replace(/[^a-z]/g,''),width:2,curve:-22}); }\n    if(s>=1) msg(F12,X2,'var(--yellow)');\n    if(s>=2) msg(F23,X2,'var(--yellow)');\n    if(s>=4){ msg(F12,X1,'var(--green)'); msg(F23,X3,'var(--green)'); }\n    const steps=[\n      'press “advance one message” to flow the sum–product messages',\n      'forward: μ(f₁₂→X₂) = Σ_{x₁} f₁₂(x₁,x₂)·μ(X₁→f₁₂)(x₁) = ['+r.mf12_X2.map(v=>v.toFixed(3)).join(', ')+']',\n      'forward: μ(f₂₃→X₂) = Σ_{x₃} f₂₃(x₂,x₃)·μ(X₃→f₂₃)(x₃) = ['+r.mf23_X2.map(v=>v.toFixed(3)).join(', ')+']',\n      'marginal at X₂ ∝ b(X₂)·μ(f₁₂→X₂)·μ(f₂₃→X₂)  ⇒  p(X₂) = ['+r.margX2.map(v=>v.toFixed(3)).join(', ')+']',\n      'back-sweep done: p(X₁) = ['+r.margX1.map(v=>v.toFixed(3)).join(', ')+'],  p(X₃) = ['+r.margX3.map(v=>v.toFixed(3)).join(', ')+']  — all marginals exact in two sweeps'\n    ];\n    out.textContent =\n      'factor graph  X₁ — f₁₂ — X₂ — f₂₃ — X₃  (binary), f(a,b)=exp(agreement)·[a=b]+[a≠b]\\n'+\n      steps.slice(0, s+1).join('\\n');\n  }\n  ag.addEventListener('input',render);\n  step.addEventListener('click',()=>{ if(s<4){ s++; render(); } });\n  reset.addEventListener('click',()=>{ s=0; render(); });\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bp"
+          "html": "<section id=\"belief-propagation\">\n<h2>4. Neighbours send messages</h2>\n<p>Elimination gives one variable. If we want all of them, we would have to start again each time and compute the same tables many times. There is a better way: each variable tells its neighbours what it knows.</p>\n<p>In the figure four yes-or-no variables stand in a chain or a ring. Equal neighbours have the weight $6$, others $1$. A hint for yes multiplies the weight of “yes” at this place by $3$, a hint for no multiplies the weight of “no” by $3$. In each round every variable sends a message to each neighbour.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "graph-planes",
+          "params": {
+            "widgetId": "w-pgm-messages",
+            "title": "True chances and messages",
+            "hint": "tap the variables to change their hints, and choose the number of rounds",
+            "figure": "messages",
+            "controls": "<div class=\"row\" id=\"me-g\" role=\"group\" aria-label=\"Choose the network\"><button type=\"button\" data-v=\"path\">chain</button><button type=\"button\" data-v=\"ring\">ring</button></div><div class=\"row\"><label for=\"me-t\">rounds</label><input id=\"me-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The number of rounds, from 0 to 12\"><span id=\"me-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Let each dot have a weight $\\psi_i(x_i)$ and each line a weight $\\psi_{ij}(x_i,x_j)$. The message from $i$ to its neighbour $j$ is a function of $x_j$:</p>\n<p style=\"text-align:center\">$\\displaystyle m_{i\\to j}(x_j)=\\sum_{x_i}\\psi_i(x_i)\\,\\psi_{ij}(x_i,x_j)\\prod_{k\\ne j}m_{k\\to i}(x_i).$</p>\n<p>The product runs over the other neighbours $k$ of $i$. So $i$ tells $j$ everything that it has heard from the others, but not what it has heard from $j$ itself. At the start all messages are $1$. After some rounds the variable $i$ believes that its distribution is $\\psi_i(x_i)\\prod_km_{k\\to i}(x_i)$, divided by the sum over $x_i$. This method is called <strong>belief propagation</strong>.</p>\n<p><strong>Example.</strong> The hint at $a$ is $3:1$ for yes. The message to $b$ is $3\\cdot6+1:3+6$, so $19:9$. The message from $b$ to $c$ is $19\\cdot6+9:19+9\\cdot6$, so $123:73$. This gives the chance $\\frac{123}{196}\\approx0.628$ at $c$. With each step the news becomes weaker.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If the drawing is a tree, then after as many rounds as the longest path has lines, all beliefs are the exact distributions.</div>\n<p><strong>Proof.</strong> Remove the line between $i$ and $j$. The tree falls into two parts. Let $T$ be the part with $i$. We claim that in the end $m_{i\\to j}(x_j)$ is the sum, over all values in $T$, of the product of all weights in $T$ and of $\\psi_{ij}$. If $i$ is a leaf, this is the formula with an empty product. Otherwise $T$ consists of $i$ and of the parts behind its other neighbours $k$. By induction their sums are the messages $m_{k\\to i}(x_i)$. These parts have no common variable, so the sum over all of them is the product of the messages. Then we add over $x_i$. In the same way the belief at $i$ is the sum over all other variables. $\\square$</p>\n<p>So two messages on each line are enough for all distributions at once.</p>\n<h3>What if there are rings?</h3>\n<p>The formula still makes sense, and one can simply go on for many rounds. But now the news of a variable comes back to it, and it cannot see that this is its own news. The beliefs become too sure, as you have seen. With many rings the messages may even never settle. In practice the method often works well all the same, if the rings are long. The decoders of <em>LDPC codes</em>, which are used in Wi-Fi and in mobile phones, send such messages on a network with rings.</p>\n<p><strong>Weights with more than two variables.</strong> Then one draws an extra square for each weight and connects it with its variables. This is called a <strong>factor graph</strong>. The variables send messages to the squares, and the squares send messages to the variables. The theorem holds in the same way if this drawing is a tree.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -356,7 +245,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -365,58 +258,56 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"variational\">\n<h2>5. Variational inference</h2>\n<p>When the graph has high treewidth and loopy BP is unreliable, we abandon exactness and <em>optimize</em> instead. <strong>Variational inference</strong> picks a tractable family $\\mathcal{Q}$ and finds the member $q(z)$ closest to the true posterior $p(z \\mid x)$ in <a href=\"./information-theory.html#kl-divergence\">Kullback–Leibler divergence</a>:</p>\n<p style=\"text-align:center\">$q^\\star=\\arg\\min_{q\\in\\mathcal{Q}}\\ \\mathrm{KL}\\big(q(z)\\,\\|\\,p(z \\mid x)\\big).$</p>\n<p>We cannot evaluate that KL directly — it contains the intractable $p(z \\mid x)$. The trick is the <strong>evidence lower bound</strong> (ELBO). Starting from $\\log p(x)$ and inserting $q$,</p>\n<p style=\"text-align:center\">$\\log p(x) = \\underbrace{\\mathbb{E}_{q}\\!\\big[\\log p(x,z)\\big]-\\mathbb{E}_{q}\\!\\big[\\log q(z)\\big]}_{\\mathrm{ELBO}(q)}\\ +\\ \\underbrace{\\mathrm{KL}\\big(q(z)\\,\\|\\,p(z \\mid x)\\big)}_{\\ge\\, 0}.$</p>\n\n<div class=\"note\"><strong>The key inequality.</strong> Since $\\mathrm{KL}\\ge 0$ always (with equality iff $q=p(\\cdot \\mid x)$), the identity gives $\\mathrm{ELBO}(q)=\\log p(x)-\\mathrm{KL}\\le\\log p(x)$ — the ELBO is a <em>lower bound</em> on the log-evidence. And because $\\log p(x)$ does not depend on $q$, <strong>maximizing the ELBO is exactly minimizing $\\mathrm{KL}(q\\,\\|\\,p(\\cdot \\mid x))$.</strong> The intractable posterior never appears in the ELBO — only the tractable joint $p(x,z)$ and the entropy of $q$ — so we can actually optimize it.</div>\n\n<h3>Mean-field and coordinate ascent</h3>\n<p>The simplest tractable family is <strong>mean-field</strong>: assume $q$ factorizes over the latent variables,</p>\n<p style=\"text-align:center\">$q(z)=\\prod_{j} q_j(z_j).$</p>\n<p>Holding every other factor fixed and maximizing the ELBO over $q_j$ gives the closed-form <strong>coordinate-ascent</strong> (CAVI) update</p>\n<p style=\"text-align:center\">$\\log q_j(z_j)\\ =\\ \\mathbb{E}_{q_{-j}}\\!\\big[\\log p(x,z)\\big] + \\text{const},$</p>\n<p>i.e. each factor is the expected log-joint under the <em>other</em> factors, exponentiated and normalized. Cycling these updates monotonically increases the ELBO to a local optimum. The price of the factorization: $q$ cannot represent posterior correlations, and mean-field characteristically <em>under</em>estimates posterior variance.</p>\n\n<div class=\"note\"><strong>Worked mini-example — the ELBO gap.</strong> Approximate a correlated bivariate Gaussian posterior by a factorized $q=q_1(z_1)q_2(z_2)$. CAVI drives $q$ to the product of the conditionals' shapes; as it iterates, the ELBO climbs toward $\\log p(x)$ and the gap $\\mathrm{KL}(q\\,\\|\\,p)$ shrinks — but it cannot reach zero, because no product distribution can capture the tilt of a correlated Gaussian. The residual gap is the cost of the mean-field assumption.</div>\n\n<p>Run CAVI on a target below and watch the ELBO rise while $\\mathrm{KL}(q\\,\\|\\,p)$ falls as the bound tightens.</p>\n\n"
+          "html": "<section id=\"variational\">\n<h2>5. A bound from below</h2>\n<p>We see data $x$ and want to know something hidden, $z$. The model gives $p(x,z)$. The answer would be $p(z\\mid x)=\\frac{p(x,z)}{p(x)}$, but $p(x)=\\sum_zp(x,z)$ is a sum that we cannot compute. So we guess a distribution $q(z)$ and try to make it better. How can we see how good it is, if we do not know the answer?</p>\n<p>First a tiny case. The hidden $z$ is $0$ or $1$, and $p(x,1)=0.12$ and $p(x,0)=0.28$. The guess is one number, $q=q(1)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "graph-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-vi",
-            "svgId": "vi-svg",
-            "outputId": "vi-out",
-            "title": "Mean-field CAVI: ELBO up, KL down",
-            "hint": "step coordinate ascent; ELBO + KL = log p(x) stays fixed",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Coordinate-ascent variational inference tightening the evidence lower bound while the KL divergence to the posterior shrinks",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "vi-corr",
-                "outId": "vi-corr-lbl",
-                "label": "target correlation $\\rho$:",
-                "min": 0,
-                "max": 0.9,
-                "step": 0.05,
-                "init": 0.6
-              }
-            ],
-            "buttons": [
-              {
-                "id": "vi-step",
-                "label": "CAVI step"
-              },
-              {
-                "id": "vi-reset",
-                "label": "reset"
-              }
-            ],
-            "bodyScript": "  const svg=$('#vi-svg'), out=$('#vi-out'), corr=$('#vi-corr'), corrL=$('#vi-corr-lbl'), step=$('#vi-step'), reset=$('#vi-reset');\n  const W=640,H=300, padL=70, padR=20, padT=24, padB=46;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  // target: zero-mean bivariate Gaussian, unit variances, correlation ρ.\n  // log p(x) ≡ 0 reference (we measure ELBO relative to the constant evidence; report ELBO and KL).\n  // For a unit-variance correlated Gaussian, the optimal mean-field q has variances (1-ρ²) each.\n  // Track CAVI's q-variance v (shared by symmetry) starting at 1 (prior), converging to 1-ρ².\n  let history=[]; // {iter, elbo, kl}\n  let v=1.0;\n  const maxIter=14;\n  function klAndElbo(vq){\n    const rho=+corr.value;\n    // KL(q ‖ p) for zero-mean Gaussians with Σ_q=diag(vq,vq), Σ_p=[[1,ρ],[ρ,1]]\n    const detP=1-rho*rho;\n    // Σ_p^{-1} = 1/detP [[1,-ρ],[-ρ,1]]\n    const trace=(1/detP)*(vq+vq); // tr(Σp^{-1} Σq) = (1/detP)(1·vq + 1·vq)\n    const k=2;\n    const logdet=Math.log(detP) - 2*Math.log(vq); // ln(detΣp/detΣq), detΣq = vq²\n    const kl=0.5*(trace - k + logdet);\n    // evidence log p(x): use a fixed reference value so ELBO = ref - kl is displayable\n    const logpx=0; // reference\n    return {kl:Math.max(kl,0), elbo:logpx-Math.max(kl,0)};\n  }\n  function reseed(){ v=1.0; history=[]; const r=klAndElbo(v); history.push({iter:0,elbo:r.elbo,kl:r.kl}); }\n  function doStep(){\n    if(history.length-1>=maxIter) return;\n    const rho=+corr.value; const target=1-rho*rho;\n    v = v + 0.55*(target - v); // damped move toward CAVI fixed point (monotone)\n    const r=klAndElbo(v); history.push({iter:history.length, elbo:r.elbo, kl:r.kl});\n  }\n  function render(){\n    svg.innerHTML='';\n    corrL.textContent='ρ = '+(+corr.value).toFixed(2);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const klMax=Math.max(0.5, ...history.map(h=>h.kl), 1e-6);\n    const lo=-klMax*1.05, hi=klMax*1.05; // ELBO = −KL is negative, KL positive: the range covers both curves\n    const SX=i=>x0+(i/maxIter)*(x1-x0);\n    const SY=val=>y0+(val-lo)/((hi-lo)||1)*(y1-y0);\n    // zero line (log p(x) reference)\n    svg.appendChild(SVG('line',{x1:x0,y1:SY(0),x2:x1,y2:SY(0),stroke:'var(--mute)','stroke-dasharray':'5 4'}));\n    const zt=SVG('text',{x:x1-6,y:SY(0)-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); zt.textContent='log p(x) (evidence)'; svg.appendChild(zt);\n    // ELBO curve (rising toward 0)\n    let de='M', dk='M';\n    history.forEach((h,i)=>{ de+=' '+SX(h.iter).toFixed(1)+' '+SY(h.elbo).toFixed(1); dk+=' '+SX(h.iter).toFixed(1)+' '+SY(h.kl).toFixed(1); });\n    svg.appendChild(SVG('path',{d:de,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    svg.appendChild(SVG('path',{d:dk,fill:'none',stroke:'var(--pink)','stroke-width':2.4}));\n    history.forEach(h=>{ svg.appendChild(SVG('circle',{cx:SX(h.iter),cy:SY(h.elbo),r:3,fill:'var(--yellow)'})); svg.appendChild(SVG('circle',{cx:SX(h.iter),cy:SY(h.kl),r:3,fill:'var(--pink)'})); });\n    function leg(x,y,c,t){ svg.appendChild(SVG('line',{x1:x,y1:y,x2:x+20,y2:y,stroke:c,'stroke-width':2.4})); const tt=SVG('text',{x:x+26,y:y+4,'font-size':11,fill:'var(--mute)'}); tt.textContent=t; svg.appendChild(tt); }\n    // Top right: the KL curve starts at the top left.\n    leg(x1-120,y1+10,'var(--yellow)','ELBO(q)'); leg(x1-120,y1+28,'var(--pink)','KL(q ‖ p)');\n    const cap=SVG('text',{x:(x0+x1)/2,y:H-10,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); cap.textContent='CAVI iteration'; svg.appendChild(cap);\n    const last=history[history.length-1]; const rho=+corr.value; const resid=klAndElbo(1-rho*rho).kl;\n    out.textContent =\n      'log p(x) = ELBO(q) + KL(q ‖ p(·|x)),  KL ≥ 0  ⇒  ELBO ≤ log p(x)\\n'+\n      'iteration '+last.iter+' of '+maxIter+':   ELBO = '+last.elbo.toFixed(4)+'   (relative to evidence reference 0)\\n'+\n      'KL(q ‖ p) = '+last.kl.toFixed(4)+'   — every CAVI step raises the ELBO and lowers this gap\\n'+\n      (rho>0.001 ? ('mean-field cannot capture correlation ρ='+rho.toFixed(2)+': KL bottoms out at '+resid.toFixed(4)+' > 0 (the cost of factorizing)')\n                 : 'ρ = 0: target already factorizes, so CAVI drives KL all the way to 0 (ELBO meets log p(x))');\n  }\n  corr.addEventListener('input',()=>{ reseed(); render(); });\n  step.addEventListener('click',()=>{ doStep(); render(); });\n  reset.addEventListener('click',()=>{ reseed(); render(); });\n  reseed(); render();"
+            "widgetId": "w-pgm-bound",
+            "title": "Push the bound up",
+            "hint": "drag the point to change the guess $q$",
+            "figure": "bound"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-vi"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>evidence lower bound</strong> (ELBO) of a guess $q$ is <p style=\"text-align:center\">$\\displaystyle \\mathcal L(q)=\\sum_zq(z)\\log\\frac{p(x,z)}{q(z)}.$</p></div>\n<div class=\"ok\"><strong>Theorem.</strong> <p style=\"text-align:center\">$\\displaystyle \\log p(x)=\\mathcal L(q)+\\mathrm{KL}\\bigl(q(z)\\,\\|\\,p(z\\mid x)\\bigr).$</p> So $\\mathcal L(q)\\le\\log p(x)$, and the two are equal only for $q(z)=p(z\\mid x)$.</div>\n<p><strong>Proof.</strong> The <a href=\"./information-theory.html#kl-divergence\">Kullback–Leibler divergence</a> is $\\mathrm{KL}(q\\,\\|\\,r)=\\sum_zq(z)\\log\\frac{q(z)}{r(z)}$. For $r=p(z\\mid x)=\\frac{p(x,z)}{p(x)}$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_zq(z)\\log\\frac{q(z)\\,p(x)}{p(x,z)}=\\log p(x)-\\mathcal L(q).$</p>\n<p>A divergence is never negative, and it is $0$ only if the two distributions are equal. $\\square$</p>\n<p>This is the trick. We cannot compute the divergence, but we can compute $\\mathcal L(q)$, because it contains only $p(x,z)$ and $q$. And $\\log p(x)$ does not depend on $q$. So if we push $\\mathcal L$ up, the divergence must go down by the same amount. This is called <strong>variational inference</strong>.</p>\n<h3>Simple guesses for many variables</h3>\n<p>For many hidden variables also $q$ needs a simple form. The simplest choice is a product, $q(z)=q_1(z_1)\\cdots q_n(z_n)$. This is called <strong>mean field</strong>. It pretends that the hidden variables are independent. What does one lose?</p>\n<p>In the next figure $p$ is the distribution of two normal variables with the mean $0$, the variance $1$ and the correlation $\\rho$. The guess $q$ consists of two independent normal variables with the mean $0$ and the spread $s$, which means the standard deviation.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#kl-divergence\">Kullback–Leibler divergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "graph-planes",
+          "params": {
+            "widgetId": "w-pgm-tilt",
+            "title": "A round guess",
+            "hint": "choose the correlation $\\rho$ of $p$ and the spread $s$ of $q$",
+            "figure": "tilt",
+            "controls": "<div class=\"row\"><label for=\"ti-r\">$\\rho$</label><input id=\"ti-r\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"8\" aria-label=\"The correlation, from 0 to 0.9\"><span id=\"ti-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ti-s\">$s$</label><input id=\"ti-s\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"8\" aria-label=\"The spread of q, from 0.2 to 1.2\"><span id=\"ti-s-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For this case the divergence is</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathrm{KL}(q\\,\\|\\,p)=\\frac{s^2}{1-\\rho^2}-1+\\frac12\\log\\frac{1-\\rho^2}{s^4}.$</p>\n<p>The derivative with respect to $s$ is $\\frac{2s}{1-\\rho^2}-\\frac2s$. It is $0$ for $s^2=1-\\rho^2$. The true variance is $1$. So mean field finds the right mean here, but it is too sure of itself. The reason is the direction of the divergence. It punishes $q$ hard at places where $p$ is almost $0$. So $q$ stays inside of $p$.</p>\n<h3>Better step by step</h3>\n<p>How does one find the best product? One changes one factor at a time and keeps the others.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let all factors except $q_j$ be fixed. Then $\\mathcal L$ is largest for <p style=\"text-align:center\">$\\displaystyle q_j(z_j)=\\frac1c\\,\\exp\\Bigl(\\mathbb E\\bigl[\\log p(x,z)\\bigr]\\Bigr),$</p> where the mean is taken over all $z_i$ with $i\\ne j$, with their distributions $q_i$, and the number $c$ makes the sum equal to $1$.</div>\n<p><strong>Proof.</strong> Call the right side $r(z_j)$. As a function of $q_j$ alone, $\\mathcal L=\\sum_{z_j}q_j(z_j)\\log r(z_j)-\\sum_{z_j}q_j(z_j)\\log q_j(z_j)+\\text{constant}=-\\mathrm{KL}(q_j\\,\\|\\,r)+\\text{constant}$. This is largest for $q_j=r$. $\\square$</p>\n<p>One goes through all factors again and again. The bound rises in each step or stays the same. But there can be several local maxima.</p>\n<p><strong>Example.</strong> For the two normal variables with the correlation $\\rho$ the rule gives a normal $q_1$ with the variance $1-\\rho^2$ and the mean $\\rho\\,\\mathbb E[z_2]$, and the same for $q_2$. With $\\rho=0.8$ and the first mean $1$ the means are $1,\\ 0.8,\\ 0.64,\\ 0.512,\\dots$. They go to the true mean $0$. The larger the correlation, the slower.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -425,7 +316,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#kl-divergence\">Kullback–Leibler divergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -434,58 +337,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sampling\">\n<h2>6. MCMC &amp; Gibbs sampling</h2>\n<p>Variational inference is fast but biased by its family. The complementary approach is to <em>sample</em>: draw configurations $x^{(1)},x^{(2)},\\dots$ whose distribution converges to the target $p$, then estimate any expectation by a long-run average, $\\mathbb{E}_p[h]\\approx\\frac1M\\sum_t h(x^{(t)})$. We cannot sample $p$ directly — it has an intractable $Z$ — so we build a <strong>Markov chain</strong> whose <strong>stationary distribution</strong> is exactly $p$. This is <strong>Markov chain Monte Carlo</strong> (MCMC).</p>\n\n<h3>Gibbs sampling</h3>\n<p>The workhorse for graphical models is <strong>Gibbs sampling</strong>. Sweep the variables in turn, and resample each from its <strong>full conditional</strong> given the current values of all the others:</p>\n<p style=\"text-align:center\">$x_i^{(t+1)}\\ \\sim\\ p\\big(x_i \\mid x_{-i}^{(t)}\\big)\\ =\\ p\\big(x_i \\mid x_{\\mathcal{N}(i)}^{(t)}\\big).$</p>\n<p>The second equality is the §2 Markov-blanket property: the full conditional depends only on $x_i$'s neighbors, and the intractable global $Z$ <em>cancels</em>, so each draw is a cheap local computation. Each update leaves $p$ invariant; for a connected (ergodic) model the chain forgets its start and its marginal converges to $p$.</p>\n\n<div class=\"note\"><strong>Why it works.</strong> Resampling $x_i$ from $p(x_i \\mid x_{-i})$ preserves $p$ as the stationary distribution: if $x_{-i}$ is already distributed as $p$'s marginal, then redrawing $x_i$ from the exact conditional returns a sample from the full $p$. Composing such moves keeps $p$ invariant, and ergodicity then forces convergence — regardless of where the chain started. The samples are <em>correlated</em> across sweeps, not independent; that autocorrelation (the mixing time) is the price of MCMC.</div>\n\n<div class=\"note\"><strong>Worked mini-example — Gibbs on two variables.</strong> For a correlated bivariate target, alternately draw $z_1\\sim p(z_1 \\mid z_2)$ then $z_2\\sim p(z_2 \\mid z_1)$. Each conditional of a Gaussian is itself Gaussian (a closed form), so each step is trivial; the chain traces a staircase that fills out the correlated cloud. The empirical histogram of the visited states converges to the true joint as the number of sweeps grows.</div>\n\n<p>Run Gibbs sampling on the Ising grid below — each spin is resampled from its Markov-blanket conditional — and watch the empirical magnetization distribution settle toward the target as the chain mixes.</p>\n\n"
+          "html": "<section id=\"sampling\">\n<h2>6. Let chance do the work</h2>\n<p>Another idea: if we could draw random examples from $p$, we could simply count. How often is this square blue? But to draw a whole picture at once we would need $Z$. We can however change one variable at a time, because for this we need only its neighbours.</p>\n<div class=\"ok\"><strong>Definition.</strong> <strong>Gibbs sampling.</strong> Start with any state $x$ with $p(x)\\gt0$. Go through the variables one after another. Replace $x_i$ by a random value from $p(x_i\\mid\\text{all other values as they are now})$. After all variables have had their turn, one round is over. Repeat.</div>\n<p>For the coloured squares of section 2 the marked square becomes blue with the chance $\\frac{w^k}{w^k+w^{4-k}}$. One needs only to count its blue neighbours.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $x$ has the distribution $p$ before a step, it also has the distribution $p$ after it. If there are finitely many states, and the steps can lead from each state with $p\\gt0$ to each other one, then the share of time in each state goes to $p$, for each start.</div>\n<p><strong>Proof.</strong> A step at $i$ does not change the other values $x_{-i}$, so they keep their distribution $p(x_{-i})$. The new $x_i$ is drawn from $p(x_i\\mid x_{-i})$. So the new state has the distribution $p(x_{-i})\\,p(x_i\\mid x_{-i})=p(x)$. The rounds form a Markov chain on the states with $p\\gt0$. The second part is the <a href=\"./probability-theory.html#lln\" data-auto-inline-link=\"1\" data-concept-id=\"law-of-large-numbers\" data-blurb=\"For i.i.d.\\ integrable $X_n$ with mean $\\mu$, $\\bar X_N\\to\\mu$ — weakly by Chebyshev (WLLN), strongly by Kolmogorov (SLLN).\">law of large numbers</a> for Markov chains (the ergodic theorem). Stationary distributions are explained on the page on <a href=\"./random-walks-and-mixing.html#stationary\">random walks</a>. $\\square$</p>\n<p>How long does it take? Take two bits $x$ and $y$. With the probability $d$ they are different, and otherwise equal. All is symmetric, so each bit alone is $1$ with the probability $\\frac12$. A step copies the other bit with the chance $1-d$ and takes the opposite with the chance $d$. The runs start with $x=y=1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "graph-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-gibbs",
-            "svgId": "gibbs-svg",
-            "outputId": "gibbs-out",
-            "title": "Gibbs sampling on the Ising grid",
-            "hint": "each spin resampled from its Markov blanket; the histogram converges to the target",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "Gibbs sampling sweeps over a 6 by 6 Ising grid, with a running histogram of the magnetization converging to the stationary distribution",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "gibbs-T",
-                "outId": "gibbs-T-lbl",
-                "label": "temperature $T$:",
-                "min": 0.5,
-                "max": 5,
-                "step": 0.1,
-                "init": 2.6
-              }
-            ],
-            "buttons": [
-              {
-                "id": "gibbs-step",
-                "label": "run 50 sweeps"
-              },
-              {
-                "id": "gibbs-reset",
-                "label": "reset chain"
-              }
-            ],
-            "bodyScript": "  const svg=$('#gibbs-svg'), out=$('#gibbs-out'), Tsl=$('#gibbs-T'), TL=$('#gibbs-T-lbl'), step=$('#gibbs-step'), reset=$('#gibbs-reset');\n  const W=640,H=320, N=6, J=1;\n  let seed=98765; function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }\n  let spin=[], samples=[], sweeps=0;\n  const BINS=11; // magnetization buckets from -1..1\n  function initGrid(){ seed=98765; spin=[]; for(let i=0;i<N;i++){ spin.push([]); for(let j=0;j<N;j++) spin[i].push(rnd()<0.5?-1:1); } samples=new Array(BINS).fill(0); sweeps=0; }\n  function neigh(i,j){ const ns=[]; if(i>0)ns.push([i-1,j]); if(i<N-1)ns.push([i+1,j]); if(j>0)ns.push([i,j-1]); if(j<N-1)ns.push([i,j+1]); return ns; }\n  function magnet(){ let m=0; for(let i=0;i<N;i++) for(let j=0;j<N;j++) m+=spin[i][j]; return m/(N*N); }\n  function gibbsSweep(){ const T=+Tsl.value; for(let i=0;i<N;i++) for(let j=0;j<N;j++){ let s=0; for(const [a,b] of neigh(i,j)) s+=spin[a][b]; const pPlus=1/(1+Math.exp(-2*J*s/T)); spin[i][j]= rnd()<pPlus?1:-1; } }\n  function record(){ const m=magnet(); let b=Math.round((m+1)/2*(BINS-1)); b=Math.max(0,Math.min(BINS-1,b)); samples[b]++; }\n  function run(k){ for(let t=0;t<k;t++){ gibbsSweep(); record(); sweeps++; } }\n  function render(){\n    svg.innerHTML='';\n    TL.textContent='T = '+(+Tsl.value).toFixed(1);\n    // left: grid\n    const gx=24, gy=40, cell=34;\n    for(let i=0;i<N;i++) for(let j=0;j<N;j++){ const up=spin[i][j]===1; svg.appendChild(SVG('rect',{x:gx+j*cell,y:gy+i*cell,width:cell-3,height:cell-3,rx:4,fill:up?'var(--cyan)':'var(--violet)',opacity:0.85})); }\n    const gl=SVG('text',{x:gx,y:gy-12,'font-size':12,fill:'var(--mute)'}); gl.textContent='current state (cyan +1 / violet −1)'; svg.appendChild(gl);\n    // right: histogram of magnetization\n    const hx0=300, hx1=W-24, hy0=H-50, hy1=50;\n    svg.appendChild(SVG('line',{x1:hx0,y1:hy0,x2:hx1,y2:hy0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:hx0,y1:hy0,x2:hx0,y2:hy1,stroke:'var(--line)'}));\n    const total=samples.reduce((a,b)=>a+b,0)||1;\n    const maxFrac=Math.max(0.1, ...samples.map(c=>c/total));\n    const bw=(hx1-hx0)/BINS;\n    for(let b=0;b<BINS;b++){ const frac=samples[b]/total; const h=(frac/maxFrac)*(hy0-hy1); svg.appendChild(SVG('rect',{x:hx0+b*bw+2,y:hy0-h,width:bw-4,height:h,rx:2,fill:'var(--yellow)',opacity:0.9})); }\n    const hl=SVG('text',{x:(hx0+hx1)/2,y:hy1-16,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); hl.textContent='empirical P(magnetization)'; svg.appendChild(hl);\n    const ax=SVG('text',{x:(hx0+hx1)/2,y:H-18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); ax.textContent='magnetization  −1 ……… 0 ……… +1'; svg.appendChild(ax);\n    out.textContent =\n      'Gibbs: resample each spin x_i ~ p(x_i | blanket) = σ(2J·Σ_neighbors / T)  — Z cancels, blanket only\\n'+\n      'sweeps so far: '+sweeps+',   current magnetization = '+magnet().toFixed(3)+'\\n'+\n      'the chain leaves the Ising distribution invariant ⇒ stationary = target; the histogram is the empirical P(magnetization)\\n'+\n      (sweeps<60 ? 'still warming up — run more sweeps to let the chain mix' : (+Tsl.value<1.6 ? 'low T: target concentrates on aligned states (peaks near ±1) — slow mixing' : 'high T: target spreads around 0 — fast mixing'));\n  }\n  Tsl.addEventListener('input',render);\n  step.addEventListener('click',()=>{ run(50); render(); });\n  reset.addEventListener('click',()=>{ initGrid(); render(); });\n  initGrid(); render();"
+            "widgetId": "w-pgm-runs",
+            "title": "Does it reach one half?",
+            "hint": "choose $d$, and take new runs",
+            "figure": "runs",
+            "controls": "<div class=\"row\" id=\"ru-d\" role=\"group\" aria-label=\"The probability that the bits differ\"><span class=\"small\">$d$ =</span><button type=\"button\" data-v=\"a\">0</button><button type=\"button\" data-v=\"b\">0.02</button><button type=\"button\" data-v=\"c\">0.2</button><button type=\"button\" data-v=\"d\">0.5</button></div><div class=\"row\" id=\"ru-go\" role=\"group\" aria-label=\"Take a new run\"><button type=\"button\" data-v=\"new\">take a new run</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-gibbs"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p><strong>What the figure shows.</strong> In one round $x$ changes if exactly one of the two steps takes the opposite. This has the probability $2d(1-d)$. For $d=0.02$ this is $0.0392$, about once in $25$ rounds. The correlation of $x$ in two rounds one after another is $(1-2d)^2\\approx0.92$. One can show that for the mean $200$ such rounds are worth only about $200\\cdot\\frac{1-0.92}{1+0.92}\\approx8$ independent throws of a coin.</p>\n<p>For $d=0$ the condition of the theorem fails. The states $00$ and $11$ both have the probability $\\frac12$, but no step leads from one to the other.</p>\n<p><strong>In practice</strong> one throws away the first rounds, because they still depend on the start. One starts several runs at different places and compares them. If they do not agree, one has not waited long enough. The opposite is no proof: all runs can be stuck in the same region.</p>\n<p><strong>A sharp border.</strong> On a very large board of coloured squares something remarkable happens at $w=1+\\sqrt2\\approx2.41$. Below this value far squares know almost nothing of each other. Above it one colour wins on most of the board, and Gibbs sampling needs extremely long to change from one colour to the other. This is the <em>phase transition</em> of <a href=\"./statistical-mechanics.html#ising-phase-transitions\" data-auto-inline-link=\"1\" data-concept-id=\"ising-phase-transitions\" data-blurb=\"Arrows on a lattice like to agree with their neighbours. In the plane they form a magnet below $T_c\\approx2.27$, on a line never. Mean-field theory uses the equation $m=\\tanh\\frac{m+h}T$.\">the Ising model</a>. More on it is on the page on <a href=\"./statistical-mechanics.html\">statistical mechanics</a>.</p>\n<h3>Which method?</h3>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>method</th><th>answer</th><th>good if</th></tr></thead>\n<tbody>\n<tr><th>elimination</th><td>exact</td><td>the treewidth is small</td></tr>\n<tr><th>messages</th><td>exact on trees</td><td>there are no short rings</td></tr>\n<tr><th>variational</th><td>too sure, but fast</td><td>there is very much data</td></tr>\n<tr><th>sampling</th><td>exact in the long run</td><td>the chain moves well</td></tr>\n</tbody></table>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -494,7 +373,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro — pedagogy reviewer's templated closure pattern.\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -503,7 +394,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Graphical models are the grammar that lets probability scale: the same factorization that compresses the joint also tells you, structurally, which inferences are linear-time and which are NP-hard, and the inference toolkit — elimination, message passing, variational bounds, MCMC — recurs across every quantitative science. Open frontiers are mostly about <em>learning</em> the structure and parameters from data, doing inference at the scale of deep models (amortized and stochastic variational inference, normalizing flows), and pushing causal versions of d-separation into reliable causal discovery. A beginner is often surprised that exact inference is hopeless in general (it is #P-hard) — the elegance of the factorization does not buy tractable answers for free.</p>\n\n<ul>\n<li><a href=\"./probability-theory.html#bayes\">Probability theory — conditional probability &amp; Bayes' rule</a> — every directed factor $p(x_i\\mid\\mathrm{pa}(i))$ and every posterior query is Bayes' rule applied locally on the graph.</li>\n<li><a href=\"./probability-theory.html#markov\">Probability theory — Markov chains</a> — MCMC <em>is</em> a Markov chain engineered to have the target as its stationary distribution; convergence rests on that theory.</li>\n<li><a href=\"./information-theory.html#kl-divergence\">Information theory — KL divergence</a> — the ELBO is built from the KL between the variational $q$ and the true posterior, so variational inference is information geometry in disguise.</li>\n<li><a href=\"./statistical-learning-theory.html#erm\">Statistical learning theory — empirical risk minimization</a> — fitting a graphical model's parameters by maximum likelihood is regularized ERM, and the structure controls the model's capacity.</li>\n<li><a href=\"./random-walks-and-mixing.html#mcmc\">Random walks &amp; mixing — MCMC and mixing times</a> — how fast Gibbs sampling gives usable estimates is exactly a mixing-time question about the chain's spectral gap.</li>\n</ul>\n\n<p class=\"small\">A <a href=\"./kernel-methods-and-rkhs.html#gp\">Gaussian process</a> is itself a graphical model — a jointly Gaussian field whose covariance kernel induces the (dense) dependency graph — so the kernel machinery and the graphical-model machinery describe the same object from two directions. Forward to come: deep generative models and probabilistic programming, where the graph is written as code and inference is automatic.</p>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where this leads</h2>\n<ul>\n<li><strong>Causes.</strong> A drawing can also say what happens if we <em>do</em> something, for example turn on the sprinkler, instead of only looking. See <a href=\"./causal-inference.html\">causal inference</a>.</li>\n<li><strong>Learning.</strong> We assumed that the probabilities and the drawing are known. If all variables are seen in the data, the probabilities of a Bayesian network can be found by counting. To find the drawing itself is much harder.</li>\n<li><strong>Images from noise.</strong> The <a href=\"./diffusion-and-score-based-models.html\">diffusion models</a> that make pictures are long chains of hidden variables, trained with the lower bound of section 5.</li>\n<li><strong>Curves.</strong> The <a href=\"./kernel-methods-and-rkhs.html#gp\">Gaussian processes</a> are models with one normal variable at each place. For them all sums can be computed with matrices.</li>\n<li><strong>How long must one sample?</strong> This is the question of the page on <a href=\"./random-walks-and-mixing.html#mcmc\">random walks and mixing</a>.</li>\n</ul>\n<p><strong>Books.</strong> D. Koller and N. Friedman, <em>Probabilistic Graphical Models</em>, covers everything on this page in detail. C. Bishop, <em>Pattern Recognition and Machine Learning</em>, has a shorter introduction in the chapters 8, 10 and 11. J. Pearl, <em>Probabilistic Reasoning in Intelligent Systems</em> (1988), is the book in which much of this began.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

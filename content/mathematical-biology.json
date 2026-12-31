@@ -1,79 +1,41 @@
 {
   "topic": "mathematical-biology",
   "title": "Mathematical biology",
-  "hero": "<section class=\"hero\">\n  <h1>Mathematical biology</h1>\n  <p class=\"sub\">Genetic variation is a stochastic process: the allele frequencies in a finite population drift, mutate, and are filtered by selection. Wright–Fisher and Moran put a Markov chain on the gene pool; Kimura's diffusion takes the continuum limit; Kingman's coalescent traces ancestry backward. The deterministic side — Lotka–Volterra predator–prey, replicator dynamics on the simplex, mutation–selection balance — sits inside the same toolkit. This page is the population-genetics half of the section; ecology and evolutionary game theory are on the back half.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Mathematical biology</h1>\n  <p class=\"sub\">Why does a gene disappear although nothing is wrong with it? How long ago did the common ancestor of a group live? Why do the numbers of predators and prey go up and down? This page looks at living things with two simple tools: chance, and equations for growth.</p>\n</section>",
   "sections": [
     {
       "id": "wright-fisher",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"wright-fisher\">\n<h2>1. The Wright–Fisher model</h2>\n\n<p>Fix a haploid population of $N$ individuals carrying $2N$ alleles at a single locus (the diploid convention). The <strong>Wright–Fisher model</strong> evolves the population in discrete, non-overlapping generations: each of the $2N$ offspring in generation $n+1$ independently picks a parent uniformly at random from the $2N$ alleles in generation $n$. If $X_n$ is the count of the <em>A</em>-allele at time $n$, then conditionally on $X_n=k$,</p>\n\n<p style=\"text-align:center\">$X_{n+1}\\mid X_n=k \\;\\sim\\; \\mathrm{Binomial}\\!\\left(2N,\\;\\tfrac{k}{2N}\\right).$</p>\n\n<p>Two features make this the founding object of mathematical population genetics:</p>\n\n<ul>\n  <li><strong>Markov chain.</strong> The next generation depends only on the current allele count — no memory of how the population got here.</li>\n  <li><strong>Absorbing endpoints.</strong> $0$ and $2N$ are absorbing states; from any interior state both are reachable in finite expected time. Every neutral allele eventually <em>fixes</em> (reaches $2N$) or is <em>lost</em> (reaches $0$).</li>\n</ul>\n\n<p>The <strong>fixation probability</strong> from initial count $k$ is, by the martingale property $\\mathbb{E}[X_{n+1}\\mid X_n]=X_n$ plus optional stopping,</p>\n\n<p style=\"text-align:center\">$\\mathbb{P}_k[\\text{fix}]\\;=\\;\\frac{k}{2N}.$</p>\n\n<p>That is: with no selection, every founder allele's fate is decided by genetic drift alone, and the fairness of the lottery is exactly its initial share. Heterozygosity $H_n = 2 p_n(1-p_n)$ decays in expectation by a factor $1-\\tfrac{1}{2N}$ per generation — variation bleeds out at rate $\\sim 1/(2N)$.</p>\n\n"
+          "html": "<section id=\"wright-fisher\">\n<h2>1. Chance alone</h2>\n<p>A gene comes in two versions, A and B. Both are equally good. On $12$ islands there are populations in which half of the genes are A. We come back after $100$ generations. What do we find?</p>\n<p>We need a rule for one generation. Let the population have $N$ genes at this place, and let $N$ stay the same.</p>\n<div class=\"ok\"><strong>Definition (model of Wright and Fisher).</strong> Each of the $N$ genes of the next generation is a copy of a gene of the present generation. This parent is chosen by chance, for each child independently, and all $N$ parents are equally probable.</div>\n<p>If $k$ of the $N$ genes are A, each child is A with the probability $\\frac kN$. So the number $X_{n+1}$ of copies of A in the next generation has the binomial distribution with $N$ throws and the chance $\\frac kN$. The sequence $X_0,X_1,\\dots$ is a <a href=\"./probability-theory.html#markov\">Markov chain</a>: only the present number matters.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "life-planes",
           "params": {
-            "widgetId": "w-wf",
-            "title": "Allele-frequency trajectories",
-            "hint": "slide $N$ · resample · watch fixation odds",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "wf-n",
-                "label": "$2N$ alleles: <span id=\"wf-nv\">40</span>",
-                "min": 10,
-                "max": 200,
-                "value": 40,
-                "format": "separate",
-                "step": 2
-              },
-              {
-                "type": "slider",
-                "id": "wf-p",
-                "label": "initial freq $p_0$: <span id=\"wf-pv\">0.50</span>",
-                "min": 0.05,
-                "max": 0.95,
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "button",
-                "id": "wf-resample",
-                "text": "resample 8 trajectories"
-              }
-            ],
-            "svg": {
-              "id": "wf-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Wright–Fisher trajectories"
-            },
-            "readout": {
-              "id": "wf-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const nSl=$('#wf-n'), nv=$('#wf-nv'), pSl=$('#wf-p'), pv=$('#wf-pv'), svg=$('#wf-svg'), out=$('#wf-out');\n  const W=720, H=320, ML=46, MR=140, MT=20, MB=40;\n  const NLINES=8;\n  const MAXGEN=240;\n  function rng(){ return Math.random(); }\n  // binomial sampler — inverse-cdf for small n, Box-Muller normal approx for large.\n  function binom(n,p){\n    if(p<=0) return 0;\n    if(p>=1) return n;\n    if(n<60){\n      let k=0;\n      for(let i=0;i<n;i++) if(rng()<p) k++;\n      return k;\n    } else {\n      // normal approx with continuity correction\n      const u=Math.max(rng(),1e-12), v=rng();\n      const z = Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);\n      const mu = n*p, sig = Math.sqrt(n*p*(1-p));\n      let k = Math.round(mu + sig*z);\n      if(k<0) k=0; if(k>n) k=n;\n      return k;\n    }\n  }\n  function simulate(twoN, p0){\n    const trajs=[];\n    let fixed=0;\n    const NREPS=200;\n    for(let r=0;r<NREPS;r++){\n      let X = Math.round(p0*twoN);\n      for(let t=0;t<MAXGEN;t++){\n        if(X===0||X===twoN) break;\n        X = binom(twoN, X/twoN);\n      }\n      if(X===twoN) fixed++;\n    }\n    // also keep 8 full trajectories for plotting\n    for(let r=0;r<NLINES;r++){\n      const xs=[Math.round(p0*twoN)];\n      for(let t=0;t<MAXGEN;t++){\n        const last=xs[xs.length-1];\n        if(last===0||last===twoN){ xs.push(last); continue; }\n        xs.push(binom(twoN, last/twoN));\n      }\n      trajs.push(xs);\n    }\n    return {trajs, fixedRate: fixed/NREPS};\n  }\n  let twoN=40, p0=0.5;\n  let sim = simulate(twoN,p0);\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const PL=W-MR;\n    const xp = t => ML + (PL-ML)*t/MAXGEN;\n    const yp = p => MT + (H-MT-MB)*(1-p);\n    // axes\n    svg.appendChild(SVG('line',{x1:ML,y1:MT,x2:ML,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:ML,y1:H-MB,x2:PL,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    // tick marks\n    for(let i=0;i<=4;i++){\n      const py=yp(i/4);\n      svg.appendChild(SVG('line',{x1:ML-4,y1:py,x2:ML,y2:py,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:ML-8,y:py+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); t.textContent=(i/4).toFixed(2); svg.appendChild(t);\n    }\n    // absorbing barriers\n    svg.appendChild(SVG('line',{x1:ML,y1:yp(1),x2:PL,y2:yp(1),stroke:'var(--mute)','stroke-width':0.7,'stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('line',{x1:ML,y1:yp(0),x2:PL,y2:yp(0),stroke:'var(--mute)','stroke-width':0.7,'stroke-dasharray':'3 3'}));\n    // p0 reference\n    svg.appendChild(SVG('line',{x1:ML,y1:yp(p0),x2:PL,y2:yp(p0),stroke:'var(--yellow)','stroke-width':0.8,'stroke-dasharray':'4 4',opacity:0.5}));\n    // trajectories\n    const colors=['var(--cyan)','var(--pink)','var(--violet)','var(--yellow)','var(--green)','var(--blue)','var(--cyan)','var(--pink)'];\n    for(let r=0;r<NLINES;r++){\n      const xs = sim.trajs[r];\n      let d='';\n      for(let t=0;t<xs.length;t++){\n        const px=xp(t), py=yp(xs[t]/twoN);\n        d += (t===0?'M':'L') + px.toFixed(2)+' '+py.toFixed(2)+' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:colors[r%colors.length],'stroke-width':1.2,opacity:0.85}));\n    }\n    // axis labels\n    const xt=SVG('text',{x:(ML+PL)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); xt.textContent='generation'; svg.appendChild(xt);\n    const yt=SVG('text',{x:14,y:MT+(H-MT-MB)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${MT+(H-MT-MB)/2})`}); yt.textContent='allele frequency p_n'; svg.appendChild(yt);\n    // side panel: fixation rate bar\n    const BX = PL + 22, BW = MR - 40;\n    const barTop = MT+30, barH = H-MT-MB-60;\n    svg.appendChild(SVG('rect',{x:BX,y:barTop,width:BW,height:barH,fill:'var(--panel2)',stroke:'var(--line)'}));\n    // theoretical p0 line\n    const tY = barTop + barH*(1-p0);\n    svg.appendChild(SVG('line',{x1:BX-4,y1:tY,x2:BX+BW+4,y2:tY,stroke:'var(--yellow)','stroke-width':1.6}));\n    const tlbl=SVG('text',{x:BX+BW+6,y:tY+4,'font-size':10,fill:'var(--yellow)'}); tlbl.textContent='p₀'; svg.appendChild(tlbl);\n    // empirical fixation rate\n    const eY = barTop + barH*(1-sim.fixedRate);\n    svg.appendChild(SVG('rect',{x:BX,y:eY,width:BW,height:barTop+barH-eY,fill:'var(--cyan)',opacity:0.55}));\n    const elbl=SVG('text',{x:BX+BW/2,y:barTop-6,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); elbl.textContent='P[fix] (200 reps)'; svg.appendChild(elbl);\n    const eVal=SVG('text',{x:BX+BW/2,y:barTop+barH+18,'text-anchor':'middle','font-size':11,fill:'var(--ink)'}); eVal.textContent=sim.fixedRate.toFixed(2); svg.appendChild(eVal);\n    out.textContent =\n      'population: 2N = '+twoN+'    initial freq p₀ = '+p0.toFixed(2)+'\\n'+\n      'martingale identity: E[p_{n+1} | p_n] = p_n   ⇒   P[fix] = p₀  (theoretical)\\n'+\n      'empirical fixation rate over 200 simulated populations: '+sim.fixedRate.toFixed(3)+'\\n'+\n      'expected time to absorption ≈ -4N·(p₀ ln p₀ + (1-p₀) ln (1-p₀))  generations.';\n  }\n  nSl.addEventListener('input', () => { twoN = +nSl.value; nv.textContent = twoN; sim = simulate(twoN,p0); render(); });\n  pSl.addEventListener('input', () => { p0 = +pSl.value; pv.textContent = p0.toFixed(2); sim = simulate(twoN,p0); render(); });\n  $('#wf-resample').addEventListener('click', () => { sim = simulate(twoN,p0); render(); });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "We simulate 8 independent Wright–Fisher trajectories. Each line is $p_n = X_n/(2N)$; the dashed grey line is the absorbing barrier at $1$. Note the variance $\\mathrm{Var}(p_{n+1}\\mid p_n) = p_n(1-p_n)/(2N)$ — small $N$ means big jumps, fast fixation. The bar chart on the right shows the empirical fixation rate against the theoretical $p_0$."
+            "widgetId": "w-life-drift",
+            "title": "Twelve islands",
+            "hint": "choose the size $N$, drag the share at the start, and take new populations",
+            "figure": "drift",
+            "controls": "<div class=\"row\"><label for=\"dr-n\">$N$</label><input id=\"dr-n\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The size, five steps from 10 to 200\"><span id=\"dr-n-v\" class=\"small\"></span></div><div class=\"row\" id=\"dr-go\" role=\"group\" aria-label=\"Take new populations\"><button type=\"button\" data-v=\"new\">take new populations</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-wf"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why $2N$ and not $N$.</strong> The doubling counts alleles, not individuals. For a diploid species each individual carries two copies, so the effective gene pool is $2N$. Plant and animal populations swap between diploid and haploid conventions; bacterial models drop the factor entirely. The takeaway: <em>effective population size</em> $N_e$ replaces literal census size $N$, and demographic effects (bottlenecks, sex bias) shrink $N_e$ below $N$.</div>\n\n"
+          "html": "<p>The share of A wanders up and down. This is called <strong>genetic drift</strong>. If it reaches $0$, the gene is lost. If it reaches $1$, the gene has won: B is gone. Then nothing changes any more.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Start with $k$ copies of A among $N$ genes. Then A wins with the probability $\\frac kN$, and is lost with the probability $1-\\frac kN$.</div>\n<p><strong>Proof.</strong> The mean of the binomial distribution is $N\\cdot\\frac kN=k$. So the expected number of copies does not change: $X_n$ is a <a href=\"./stochastic-processes-and-martingales.html#discrete-martingales\">martingale</a>, and $\\mathbb E[X_n]=k$ for all $n$. From each state the chain reaches $0$ or $N$ in one step with at least the probability $N^{-N}$. So it is decided at some time with probability $1$. For large $n$ the number $X_n$ is then $N$ with the probability $w$ of a win, and otherwise $0$, up to cases whose probability goes to $0$. So $k=Nw$. $\\square$</p>\n<p><strong>Another way to see it.</strong> After a long time all genes come from a single gene of the start. All $N$ genes of the start have the same chance to be this one, and $k$ of them are A.</p>\n<h3>Variety gets lost</h3>\n<p>Take two genes by chance, with replacement. They are different with the probability $H=2p(1-p)$, where $p$ is the share of A. We call $H$ the <strong>variety</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> In each generation the expected variety is multiplied by $1-\\frac1N$.</div>\n<p><strong>Proof.</strong> Let $p$ be the share now and $p'$ the share in the next generation. Then $\\mathbb E[p']=p$, and the variance of $p'$ is $\\frac{p(1-p)}N$. So <p style=\"text-align:center\">$\\displaystyle \\mathbb E[2p'(1-p')]=2p-2\\Bigl(p^2+\\frac{p(1-p)}N\\Bigr)=2p(1-p)\\Bigl(1-\\frac1N\\Bigr).\\;\\square$</p></p>\n<p><strong>Example.</strong> For $N=100$ the expected variety after $100$ generations is $0.99^{100}\\approx37\\,\\%$ of the variety at the start. For $N=10$ it is $0.003\\,\\%$.</p>\n<p><strong>People and most animals</strong> have two copies of each gene. A population of $M$ individuals then has $N=2M$ genes. In books one often finds $2N$ where we write $N$. Also, real populations are not as well mixed as in the model. One uses the number $N$ for which the model loses variety as fast as the real population. It is often much smaller than the number of individuals.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-biology.html#kimura\">Mathematical biology</a> · Genetic drift and the Kimura diffusion</div>\n    <div><a href=\"./mathematical-biology.html#coalescent\">Mathematical biology</a> · Kingman's coalescent</div>\n    <div><a href=\"./mathematical-biology.html#moran\">Mathematical biology</a> · The Moran process</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -82,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-biology.html#kimura\">Mathematical biology</a> · Genetic drift and the Kimura diffusion</div>\n    <div><a href=\"./mathematical-biology.html#coalescent\">Mathematical biology</a> · Kingman's coalescent</div>\n    <div><a href=\"./mathematical-biology.html#moran\">Mathematical biology</a> · The Moran process</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -91,63 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"moran\">\n<h2>2. The Moran process</h2>\n\n<p>Wright–Fisher is discrete-generation: every individual dies and is replaced every step. <strong>Moran</strong>'s 1958 alternative is continuous-time and overlapping: at each \"event\" (Poisson clock rate $N$), one individual is picked uniformly to die and one is picked uniformly to reproduce (independently — possibly the same one). The chain $X_n\\in\\{0,1,\\dots,2N\\}$ now jumps by $\\pm 1$ or stays put.</p>\n\n<p style=\"text-align:center\">$\\mathbb{P}[X_{n+1}=k+1\\mid X_n=k]\\;=\\;\\mathbb{P}[X_{n+1}=k-1\\mid X_n=k]\\;=\\;\\frac{k(2N-k)}{(2N)^2}.$</p>\n\n<p>The crucial feature: the chain is a <strong>simple symmetric random walk</strong> on $\\{0,1,\\dots,2N\\}$ — biased only by the probability of <em>doing nothing</em>. Both absorbing endpoints are still $0$ and $2N$. The fixation probability from $k$ is again $k/(2N)$ (gambler's ruin on the integers), so Wright–Fisher and Moran agree on this fundamental quantity even though the timescales differ by a factor of $\\sim N/2$.</p>\n\n<h3>What Moran buys you</h3>\n\n<p>Selection enters by giving the focal allele relative fitness $r=1+s$: when an individual is chosen to reproduce, the type-A individuals are sampled with weight proportional to $r$. Standard manipulation gives the explicit fixation probability with selection,</p>\n\n<p style=\"text-align:center\">$\\rho_k \\;=\\; \\frac{1 - r^{-k}}{1 - r^{-2N}},$</p>\n\n<p>which is a clean closed form Wright–Fisher cannot match. For $r=1$ (neutral) one recovers $\\rho_k = k/(2N)$ by L'Hôpital; for a single advantageous mutant ($k=1$, $r$ slightly above $1$), $\\rho_1 \\approx 1 - r^{-1} = s/(1+s) \\approx s$ — Haldane's classic \" probability of fixation of a new beneficial mutation is approximately its selection coefficient.\"</p>\n\n"
+          "html": "<section id=\"moran\">\n<h2>2. A better gene</h2>\n<p>Now A has an advantage: genes of type A have $10\\,\\%$ more children. One single A appears in a large population. Will it win?</p>\n<p>For this question another model is easier. Here not all genes are replaced at the same time.</p>\n<div class=\"ok\"><strong>Definition (model of Moran).</strong> In each step one gene is copied, and then one of the $N$ old genes is removed; the copy takes its place. The gene to be removed is chosen by chance, all with the same probability. The gene to be copied is chosen with weights: a gene A has the weight $r$, a gene B the weight $1$. The number $r$ is the <strong>fitness</strong> of A.</div>\n<p>In each step the number $k$ of copies of A goes up by one, goes down by one, or stays the same.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "life-planes",
           "params": {
-            "widgetId": "w-moran",
-            "title": "Moran: fixation vs selection",
-            "hint": "slide $r$ and the initial count $k$; watch the curve",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "mor-r",
-                "label": "relative fitness $r$: <span id=\"mor-rv\">1.05</span>",
-                "min": 0.5,
-                "max": "2.0",
-                "value": 1.05,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "slider",
-                "id": "mor-n",
-                "label": "$2N$: <span id=\"mor-nv\">100</span>",
-                "min": 10,
-                "max": 500,
-                "value": 100,
-                "format": "separate",
-                "step": 5
-              }
-            ],
-            "svg": {
-              "id": "mor-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Moran fixation probability"
-            },
-            "readout": {
-              "id": "mor-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const rSl=$('#mor-r'), rv=$('#mor-rv'), nSl=$('#mor-n'), nv=$('#mor-nv'), svg=$('#mor-svg'), out=$('#mor-out');\n  const W=720, H=280, ML=50, MR=20, MT=20, MB=40;\n  function fixProb(k, twoN, r){\n    if(Math.abs(r-1)<1e-9) return k/twoN;\n    // (1-r^{-k}) / (1-r^{-2N})\n    const a = 1 - Math.pow(r, -k);\n    const b = 1 - Math.pow(r, -twoN);\n    return a/b;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const r=+rSl.value, twoN=+nSl.value;\n    rv.textContent=r.toFixed(2); nv.textContent=twoN;\n    const xp = k => ML + (W-ML-MR)*k/twoN;\n    const yp = v => MT + (H-MT-MB)*(1-v);\n    // axes\n    svg.appendChild(SVG('line',{x1:ML,y1:MT,x2:ML,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:ML,y1:H-MB,x2:W-MR,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    // ticks\n    for(let i=0;i<=4;i++){\n      const py=yp(i/4);\n      svg.appendChild(SVG('line',{x1:ML-4,y1:py,x2:ML,y2:py,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:ML-8,y:py+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); t.textContent=(i/4).toFixed(2); svg.appendChild(t);\n    }\n    for(let i=0;i<=4;i++){\n      const px=xp(twoN*i/4);\n      svg.appendChild(SVG('line',{x1:px,y1:H-MB,x2:px,y2:H-MB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:px,y:H-MB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=Math.round(twoN*i/4); svg.appendChild(t);\n    }\n    // neutral reference\n    let d='';\n    for(let k=0;k<=twoN;k++){\n      const px=xp(k), py=yp(k/twoN);\n      d += (k===0?'M':'L')+px.toFixed(2)+' '+py.toFixed(2)+' ';\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':1.2,'stroke-dasharray':'4 3',opacity:0.75}));\n    // selection curve\n    d='';\n    for(let k=0;k<=twoN;k++){\n      const px=xp(k), py=yp(fixProb(k,twoN,r));\n      d += (k===0?'M':'L')+px.toFixed(2)+' '+py.toFixed(2)+' ';\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':2.2}));\n    // axis labels\n    const xt=SVG('text',{x:(ML+W-MR)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); xt.textContent='initial count k'; svg.appendChild(xt);\n    const yt=SVG('text',{x:14,y:MT+(H-MT-MB)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${MT+(H-MT-MB)/2})`}); yt.textContent='P[fix]'; svg.appendChild(yt);\n    // legend\n    const lx=W-MR-160, ly=MT+14;\n    svg.appendChild(SVG('line',{x1:lx,y1:ly,x2:lx+18,y2:ly,stroke:'var(--cyan)','stroke-width':2}));\n    let tt=SVG('text',{x:lx+24,y:ly+4,'font-size':11,fill:'var(--ink)'}); tt.textContent='Moran  ρ_k(r)'; svg.appendChild(tt);\n    svg.appendChild(SVG('line',{x1:lx,y1:ly+16,x2:lx+18,y2:ly+16,stroke:'var(--yellow)','stroke-width':2,'stroke-dasharray':'4 3'}));\n    tt=SVG('text',{x:lx+24,y:ly+20,'font-size':11,fill:'var(--ink)'}); tt.textContent='neutral  k/2N'; svg.appendChild(tt);\n    // readout\n    const rho1 = fixProb(1,twoN,r);\n    const haldane = r>1 ? (r-1)/r : 0;\n    out.textContent =\n      'relative fitness r = '+r.toFixed(3)+'  (selection coeff s = '+(r-1).toFixed(3)+')\\n'+\n      'P[fix from a single mutant]  ρ₁ = '+rho1.toFixed(4)+'\\n'+\n      \"Haldane approximation  s/(1+s) ≈ \"+haldane.toFixed(4)+'   (good when 2N is large and r ≈ 1)\\n'+\n      'P[fix from k = 2N/2] = '+fixProb(Math.round(twoN/2),twoN,r).toFixed(4)+'  vs neutral 0.500';\n  }\n  rSl.addEventListener('input',render);\n  nSl.addEventListener('input',render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Cyan curve: theoretical $\\rho_k=(1-r^{-k})/(1-r^{-2N})$. Yellow dashed: neutral reference $k/(2N)$. The asymmetry between fixation of a \"tiny mutant\" ($k\\ll 2N$) and a \"near-fixed\" allele ($k$ close to $2N$) shows selection's strongest effect is at low frequency. Haldane's $s/(1+s)$ approximation kicks in at $k=1$."
+            "widgetId": "w-life-moran",
+            "title": "The chance to win",
+            "hint": "drag the number of copies at the start, and choose the size and the fitness",
+            "figure": "moran",
+            "controls": "<div class=\"row\"><label for=\"mo-n\">$N$</label><input id=\"mo-n\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The size, four steps from 10 to 100\"><span id=\"mo-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-r\">$r$</label><input id=\"mo-r\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"5\" aria-label=\"The fitness, nine steps from 0.8 to 2\"><span id=\"mo-r-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-moran"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>Drift vs. selection threshold.</strong> When $|2Ns|\\ll 1$ the Moran fixation curve is indistinguishable from the neutral line — selection is invisible. When $|2Ns|\\gg 1$ the curve hugs $0$ or $1$. The crossover happens at $2Ns\\sim 1$: this is exactly Ohta's <em>nearly neutral</em> regime, and the reason small populations are dominated by drift while large ones obey deterministic selection.</div>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> In the model of Moran $k$ copies of A win with the probability <p style=\"text-align:center\">$\\displaystyle \\frac{1-r^{-k}}{1-r^{-N}}\\quad(r\\ne1),\\qquad\\frac kN\\quad(r=1).$</p></div>\n<p><strong>Proof.</strong> With $k$ copies, A is copied and B removed with the probability $\\frac{rk}{rk+N-k}\\cdot\\frac{N-k}N$. B is copied and A removed with the probability $\\frac{N-k}{rk+N-k}\\cdot\\frac kN$. The first is $r$ times the second. So among the steps in which something changes, the number goes up with the probability $\\frac r{1+r}$, whatever $k$ is. This is a player who wins each round with the probability $\\frac r{1+r}$ and plays until they have $0$ or $N$. Now $r^{-k}$ is a martingale:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac r{1+r}\\,r^{-(k+1)}+\\frac1{1+r}\\,r^{-(k-1)}=\\frac{r^{-k}+r^{-k+1}}{1+r}=r^{-k}.$</p>\n<p>So by the theorem on <a href=\"./stochastic-processes-and-martingales.html#optional-stopping\">stopping times</a> $r^{-k}=w\\,r^{-N}+(1-w)\\cdot1$, where $w$ is the chance to win. We solve for $w$. For $r=1$ the number $k$ itself is a martingale. $\\square$</p>\n<p><strong>A new gene.</strong> One copy in a very large population wins with about the probability $1-\\frac1r$, if $r\\gt1$. For $r=1.1$ this is $9\\,\\%$. So a gene with a clear advantage is lost in $91$ of $100$ cases! While there are only a few copies, bad luck is stronger than quality.</p>\n<p><strong>When does an advantage count?</strong> Write $r=1+s$ with a small $s$. If $N|s|$ is much smaller than $1$, the formula gives almost $\\frac kN$, as without selection. If $N|s|$ is much larger than $1$, selection decides, apart from the first few steps. So in a small population slightly harmful genes can win by chance. This is a danger for rare species.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-processes-and-martingales.html#discrete-martingales\">Discrete-time martingales</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -156,7 +109,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-processes-and-martingales.html#discrete-martingales\">Discrete-time martingales</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -165,57 +130,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kimura\">\n<h2>3. Genetic drift and the Kimura diffusion</h2>\n\n<p>The CLT story for allele frequencies: rescale time by $2N$ generations and let $N\\to\\infty$. With selection scaled as $s = \\sigma/(2N)$ (so $2Ns=\\sigma$ remains $O(1)$), the discrete Wright–Fisher chain $p_n = X_n/(2N)$ converges in distribution to the <strong>Kimura diffusion</strong> on $[0,1]$:</p>\n\n<p style=\"text-align:center\">$dp_t \\;=\\; \\sigma\\, p(1-p)\\,dt \\;+\\; \\sqrt{p(1-p)}\\,dW_t.$</p>\n\n<p>This is an Itô SDE on the unit interval: the drift $\\sigma p(1-p)$ is the selection pressure, the diffusion coefficient $p(1-p)$ degenerates at the absorbing boundaries $\\{0,1\\}$. <a href=\"./semigroup-theory-evolution-equations.html#generator\" data-auto-inline-link=\"1\" data-concept-id=\"sg-infinitesimal-generator\" data-blurb=\"The generator $A$ of $T(t)$ is $Ax=\\lim_{t\\to 0^+}(T(t)x-x)/t$ on the dense subspace $D(A)$ where the strong limit exists. $A$ is closed, generally unbounded, and uniquely determines $T$ — knowing the resolvent set and the values of $A$ on $D(A)$ is equivalent to knowing every $T(t)$. The differentiation identity $\\frac{d}{dt}T(t)x=AT(t)x=T(t)Ax$ holds on $D(A)$, making $u(t)=T(t)u_0$ a classical $C^1$ solution of $u&#39;=Au$ when $u_0\\in D(A)$, and a mild solution otherwise. Concrete domains record the Sobolev regularity $A$ requires: heat has $D(\\Delta)=H^2$, translation $D(\\partial_x)=W^{1,p}$, multiplication by bounded $m$ has $D(A)=L^2$ ($A$ already bounded). Boundedness of $A$ is equivalent to uniform continuity of $T$.\">The infinitesimal generator</a> is</p>\n\n<p style=\"text-align:center\">$\\mathcal{L} \\;=\\; \\tfrac{1}{2}\\,p(1-p)\\,\\partial_p^2 \\;+\\; \\sigma\\, p(1-p)\\,\\partial_p,$</p>\n\n<p>and the backward Kolmogorov equation $\\partial_t u = \\mathcal{L} u$ gives the fixation probability $u(p)=\\mathbb{P}_p[\\text{fix at }1]$ as the solution of $\\mathcal{L} u = 0$ with $u(0)=0$, $u(1)=1$:</p>\n\n<p style=\"text-align:center\">$u(p) \\;=\\; \\frac{1 - e^{-2\\sigma p}}{1 - e^{-2\\sigma}}.$</p>\n\n<p>This is the continuous-time Moran formula with $r\\to e^{s}$ and $k/(2N)\\to p$. It is the exact answer to the question \"what is the fixation probability of a mutant present at frequency $p$ with selection coefficient $s$?\", and is the reference point for every population-genetics calculation that follows.</p>\n\n"
+          "html": "<section id=\"kimura\">\n<h2>3. One number decides</h2>\n<p>A population of $10$ genes with an advantage of $20\\,\\%$, and a population of $1000$ genes with an advantage of $0.2\\,\\%$. Which gives a gene with the share $\\frac12$ a better chance? We go back to the model of Wright and Fisher and let the parents of type A have the weight $1+s$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "life-planes",
           "params": {
-            "widgetId": "w-kimura",
-            "title": "Kimura's fixation curve",
-            "hint": "drag $\\sigma = 2Ns$ from drift-dominated to selection-dominated",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "km-s",
-                "label": "selection $\\sigma = 2Ns$: <span id=\"km-sv\">2.0</span>",
-                "min": -8,
-                "max": 8,
-                "value": 2,
-                "format": "separate",
-                "step": 0.1
-              }
-            ],
-            "svg": {
-              "id": "km-svg",
-              "viewBox": "0 0 720 300",
-              "width": 720,
-              "height": 300,
-              "title": "Kimura fixation probability"
-            },
-            "readout": {
-              "id": "km-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sSl=$('#km-s'), sv=$('#km-sv'), svg=$('#km-svg'), out=$('#km-out');\n  const W=720, H=300, ML=50, MR=20, MT=20, MB=40;\n  function u(p, sigma){\n    if(Math.abs(sigma)<1e-7) return p;\n    const num = 1 - Math.exp(-2*sigma*p);\n    const den = 1 - Math.exp(-2*sigma);\n    return num/den;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const sigma=+sSl.value;\n    sv.textContent=sigma.toFixed(1);\n    const xp = v => ML + (W-ML-MR)*v;\n    const yp = v => MT + (H-MT-MB)*(1-v);\n    // grid\n    svg.appendChild(SVG('line',{x1:ML,y1:MT,x2:ML,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:ML,y1:H-MB,x2:W-MR,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    for(let i=0;i<=4;i++){\n      const px=xp(i/4), py=yp(i/4);\n      svg.appendChild(SVG('line',{x1:px,y1:H-MB,x2:px,y2:H-MB+4,stroke:'var(--mute)'}));\n      svg.appendChild(SVG('line',{x1:ML-4,y1:py,x2:ML,y2:py,stroke:'var(--mute)'}));\n      const tx=SVG('text',{x:px,y:H-MB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); tx.textContent=(i/4).toFixed(2); svg.appendChild(tx);\n      const ty=SVG('text',{x:ML-8,y:py+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); ty.textContent=(i/4).toFixed(2); svg.appendChild(ty);\n    }\n    // neutral diagonal\n    svg.appendChild(SVG('line',{x1:xp(0),y1:yp(0),x2:xp(1),y2:yp(1),stroke:'var(--yellow)','stroke-width':1.2,'stroke-dasharray':'4 3',opacity:0.75}));\n    // u curve\n    let d='';\n    for(let k=0;k<=200;k++){\n      const p=k/200, px=xp(p), py=yp(u(p,sigma));\n      d += (k===0?'M':'L')+px.toFixed(2)+' '+py.toFixed(2)+' ';\n    }\n    const colour = sigma>0?'var(--green)':sigma<0?'var(--pink)':'var(--cyan)';\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:colour,'stroke-width':2.2}));\n    // axis labels\n    const xt=SVG('text',{x:(ML+W-MR)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); xt.textContent='initial frequency p'; svg.appendChild(xt);\n    const yt=SVG('text',{x:14,y:MT+(H-MT-MB)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${MT+(H-MT-MB)/2})`}); yt.textContent='u(p) = P[fix]'; svg.appendChild(yt);\n    // legend\n    const lx=W-MR-180, ly=MT+14;\n    svg.appendChild(SVG('line',{x1:lx,y1:ly,x2:lx+18,y2:ly,stroke:colour,'stroke-width':2}));\n    let tt=SVG('text',{x:lx+24,y:ly+4,'font-size':11,fill:'var(--ink)'});\n    tt.textContent = 'Kimura: σ = '+sigma.toFixed(1); svg.appendChild(tt);\n    svg.appendChild(SVG('line',{x1:lx,y1:ly+16,x2:lx+18,y2:ly+16,stroke:'var(--yellow)','stroke-width':2,'stroke-dasharray':'4 3'}));\n    tt=SVG('text',{x:lx+24,y:ly+20,'font-size':11,fill:'var(--ink)'}); tt.textContent='neutral: u(p) = p'; svg.appendChild(tt);\n    // readout\n    const u1 = u(1/100, sigma);\n    const u50 = u(0.5, sigma);\n    const regime = Math.abs(sigma)<1 ? 'drift-dominated' : Math.abs(sigma)<4 ? 'mixed' : 'selection-dominated';\n    out.textContent =\n      'σ = 2Ns = '+sigma.toFixed(2)+'    regime: '+regime+'\\n'+\n      'P[fix | p = 0.01]  =  '+u1.toFixed(4)+'    (neutral would be 0.01)\\n'+\n      'P[fix | p = 0.50]  =  '+u50.toFixed(4)+'    (neutral would be 0.50)\\n'+\n      'limit σ → 0:  u(p) → p  (recover neutral martingale)\\n'+\n      'limit σ → +∞: u(p) → 1 for any p > 0  (deterministic fixation)';\n  }\n  sSl.addEventListener('input',render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "The dimensionless parameter $\\sigma = 2Ns$ is the only thing that matters — not $N$ and $s$ separately. When $|\\sigma|\\le 1$ the curve is approximately the neutral diagonal $u(p)=p$; once $|\\sigma|\\gtrsim 4$, a rare mutant at frequency $p$ has fixation probability $\\approx 2\\sigma p/(1-e^{-2\\sigma})$ (so a single new mutant at $p=1/(2N)$ fixes with probability $\\approx 2s/(1-e^{-2\\sigma})$, recovering Haldane's $\\approx 2s$ in the strong-selection limit). The shape is the population-genetics analogue of an Arrhenius factor."
+            "widgetId": "w-life-limit",
+            "title": "Exact chances and a formula",
+            "hint": "choose the size and the advantage, and drag the share at the start",
+            "figure": "limit",
+            "controls": "<div class=\"row\"><label for=\"li-n\">$N$</label><input id=\"li-n\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The size, four steps from 10 to 80\"><span id=\"li-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"li-s\">$s$</label><input id=\"li-s\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"7\" aria-label=\"The advantage, eight steps from −0.1 to 0.2\"><span id=\"li-s-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-kimura"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why $2Ns$ and not $s$.</strong> The diffusion limit only sees one parameter, the product $\\sigma = 2Ns$. This is one of the cleanest examples of a \"scaling regime\" in stochastic analysis: the discrete chain has two free parameters ($N$ and $s$); after CLT-style rescaling they collapse into one. Numerically: a $1\\%$ selection coefficient ($s=0.01$) is invisible in a population of $50$ ($\\sigma=1$, drift-dominated) and a juggernaut in a population of $10^6$ ($\\sigma=2\\times 10^4$, deterministic).</div>\n\n"
+          "html": "<p>The dots are computed exactly, from $N-1$ linear equations. The blue curve is a formula that knows only the product $\\sigma=Ns$. For large $N$ the two are very close.</p>\n<h3>Where the formula comes from</h3>\n<p>Let $p$ be the share of A. In one generation its expected value changes by about $s\\,p(1-p)$, and its variance is about $\\frac{p(1-p)}N$. Now we take $N$ generations as the unit of time, and let $N$ grow while $\\sigma=Ns$ stays fixed. In the limit the share follows a <a href=\"./stochastic-calculus.html#sde\">stochastic differential equation</a>:</p>\n<p style=\"text-align:center\">$\\displaystyle dp_t=\\sigma\\,p_t(1-p_t)\\,dt+\\sqrt{p_t(1-p_t)}\\;dW_t.$</p>\n<p>Here $W$ is a Brownian motion. The first term is selection, the second is chance. At $p=0$ and $p=1$ both are $0$: there the process stays forever.</p>\n<div class=\"ok\"><strong>Theorem (Kimura).</strong> From the share $p$ the solution reaches $1$ before $0$ with the probability <p style=\"text-align:center\">$\\displaystyle u(p)=\\frac{1-e^{-2\\sigma p}}{1-e^{-2\\sigma}}\\quad(\\sigma\\ne0),\\qquad u(p)=p\\quad(\\sigma=0).$</p></div>\n<p><strong>Proof.</strong> We look for a function $u$ such that $u(p_t)$ is a martingale. By the <a href=\"./stochastic-calculus.html#ito-formula\">formula of Itô</a> the $dt$ part of $u(p_t)$ is $\\bigl(\\sigma u'+\\frac12u''\\bigr)p(1-p)$. It is $0$ if $u''=-2\\sigma u'$, so $u'$ is a multiple of $e^{-2\\sigma p}$. With $u(0)=0$ and $u(1)=1$ we get the formula. The process $u(p_t)$ is bounded, and it ends at $0$ or $1$ with probability $1$. So its value at the start is the probability of the end at $1$. $\\square$</p>\n<p><strong>Example.</strong> For $p=\\frac12$ the formula becomes $\\frac1{1+e^{-\\sigma}}$. In both populations at the beginning of this section $\\sigma=2$, so the formula gives about $88\\,\\%$ for both. (For the smaller one the exact value is $86.2\\,\\%$.) An advantage of $1\\,\\%$ means little for $50$ genes ($\\sigma=\\frac12$), but it is overwhelming for a million genes ($\\sigma=10\\,000$).</p>\n<p><strong>A single new gene</strong> has $p=\\frac1N$. If $s$ is small and $Ns$ is large, its chance is $1-e^{-2s}\\approx2s$. In the model of Moran we found about $s$. The two models differ, because in the model of Moran the numbers of children vary twice as much. So chance is stronger there.</p>\n<p><strong>How long does it take?</strong> Without selection it takes on average about $-2N\\bigl(p\\ln p+(1-p)\\ln(1-p)\\bigr)$ generations until one version has won. For $p=\\frac12$ this is about $1.39\\,N$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#brownian\">Brownian motion</a></li>\n    <li><a href=\"./stochastic-calculus.html#sde\">Stochastic differential equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-biology.html#mutation-selection\">Mathematical biology</a> · Mutation–selection balance</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -224,7 +166,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#brownian\">Brownian motion</a></li>\n    <li><a href=\"./stochastic-calculus.html#sde\">Stochastic differential equations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-biology.html#mutation-selection\">Mathematical biology</a> · Mutation–selection balance</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -233,67 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coalescent\">\n<h2>4. Kingman's coalescent</h2>\n\n<p>Wright–Fisher and Moran run time <em>forward</em>: pick parents, watch frequencies drift. The clever inversion (Kingman, 1982) runs time <em>backward</em>: given a present-day sample of $n$ individuals, ask what their genealogy looks like.</p>\n\n<p>Take a single generation under Wright–Fisher: two distinct sampled lineages share a parent (i.e. coalesce) with probability $1/(2N)$. With $k$ lineages drawn from the sample, the probability that <em>any</em> pair coalesces in a given generation is $\\binom{k}{2}/(2N) + O(1/N^2)$. Rescaling time by $2N$ generations and letting $N\\to\\infty$ converts this geometric waiting time into an exponential:</p>\n\n<p style=\"text-align:center\">$T_k \\;\\sim\\; \\mathrm{Exp}\\!\\left(\\binom{k}{2}\\right),\\qquad \\mathbb{E}[T_k] \\;=\\; \\frac{1}{\\binom{k}{2}}\\;=\\;\\frac{2}{k(k-1)}.$</p>\n\n<p>The <strong>$n$-coalescent</strong> is the random binary tree obtained by: start with $n$ leaves at the present, wait $T_n\\sim\\mathrm{Exp}(\\binom{n}{2})$, merge a uniformly random pair, repeat with $n-1$ lineages, $\\ldots$, until one lineage remains (the most recent common ancestor, MRCA). The total height is</p>\n\n<p style=\"text-align:center\">$\\mathbb{E}[T_{\\mathrm{MRCA}}]\\;=\\;\\sum_{k=2}^{n}\\frac{2}{k(k-1)}\\;=\\;2\\!\\left(1 - \\tfrac{1}{n}\\right) \\;\\xrightarrow[n\\to\\infty]{}\\; 2,$</p>\n\n<p>in units of $2N$ generations. The MRCA depth is bounded by $2$ regardless of sample size — most of the genealogy lives near the leaves, and adding more samples gives diminishing depth returns.</p>\n\n"
+          "html": "<section id=\"coalescent\">\n<h2>4. Back in time</h2>\n<p>Until now we went forward. Now take $n$ genes of today and ask: who were their parents, and the parents of these? Sometimes two of them have the same parent. Then their lines <strong>meet</strong>. In the end there is one line left: the youngest common ancestor. How far back is it for $10$ genes? And for $1000$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "life-planes",
           "params": {
-            "widgetId": "w-coal",
-            "title": "Sample a coalescent tree",
-            "hint": "click leaves to highlight ancestral lineage · resample for a new realization",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "cl-n",
-                "label": "sample size $n$: <span id=\"cl-nv\">8</span>",
-                "min": 3,
-                "max": 14,
-                "value": 8,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "button",
-                "id": "cl-resample",
-                "text": "resample tree"
-              },
-              {
-                "type": "button",
-                "id": "cl-clear",
-                "text": "clear highlight"
-              }
-            ],
-            "svg": {
-              "id": "cl-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Kingman coalescent tree"
-            },
-            "readout": {
-              "id": "cl-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const nSl=$('#cl-n'), nv=$('#cl-nv'), svg=$('#cl-svg'), out=$('#cl-out');\n  const W=720, H=320, ML=40, MR=20, MT=20, MB=50;\n  let n=8;\n  let tree=null; // {nodes, edges, times}\n  let highlighted=new Set();\n  function exp(rate){ return -Math.log(1-Math.random())/rate; }\n  function sample(n){\n    // nodes: each leaf is {id, x, y(=0 initially), parent: null}\n    // We build coalescent times T_n, T_{n-1}, ..., T_2.\n    // At each step pick a uniform pair, merge into a new internal node.\n    const leaves = [];\n    for(let i=0;i<n;i++) leaves.push({id:i, x:(i+0.5)/n, t:0, parent:null, leaf:true});\n    let active = leaves.slice();\n    const internals = [];\n    const events = [];\n    let t=0;\n    let nextId=n;\n    while(active.length>1){\n      const k=active.length;\n      const dt = exp(k*(k-1)/2);\n      t += dt;\n      // pick uniform pair\n      const i=Math.floor(Math.random()*k);\n      let j=Math.floor(Math.random()*(k-1)); if(j>=i) j++;\n      const a=active[i], b=active[j];\n      const node = {id:nextId++, x:(a.x+b.x)/2, t, parent:null, leaf:false, children:[a,b]};\n      a.parent=node; b.parent=node;\n      internals.push(node);\n      active = active.filter(x=>x!==a && x!==b);\n      active.push(node);\n      events.push({k, dt});\n    }\n    return {leaves, internals, root:active[0], events, tMRCA:t};\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    if(!tree){ return; }\n    const tMax = tree.tMRCA*1.05;\n    const xp = u => ML + (W-ML-MR)*u;\n    const yp = t => H-MB - (H-MT-MB)*(t/tMax);\n    // y axis with ticks\n    svg.appendChild(SVG('line',{x1:ML,y1:MT,x2:ML,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    for(let i=0;i<=4;i++){\n      const py=yp(tMax*i/4);\n      svg.appendChild(SVG('line',{x1:ML-4,y1:py,x2:ML,y2:py,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:ML-8,y:py+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); t.textContent=(tMax*i/4).toFixed(2); svg.appendChild(t);\n    }\n    const yLabel=SVG('text',{x:14,y:MT+(H-MT-MB)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${MT+(H-MT-MB)/2})`}); yLabel.textContent='time backward (×2N gen)'; svg.appendChild(yLabel);\n    // Helper: for each node, give its parent's position\n    function drawEdge(node, hl){\n      if(!node.parent) return;\n      const p = node.parent;\n      const x1=xp(node.x), y1=yp(node.t), x2=xp(p.x), y2=yp(p.t);\n      const colour = hl ? 'var(--yellow)' : 'var(--mute)';\n      const w = hl ? 2.4 : 1.2;\n      // vertical segment then horizontal at top\n      svg.appendChild(SVG('line',{x1,y1,x2:x1,y2,stroke:colour,'stroke-width':w}));\n      svg.appendChild(SVG('line',{x1:x1,y1:y2,x2:x2,y2,stroke:colour,'stroke-width':w}));\n    }\n    // First pass: draw all edges in mute\n    for(const node of [...tree.leaves, ...tree.internals]){\n      drawEdge(node, false);\n    }\n    // Second pass: re-draw highlighted lineages on top\n    if(highlighted.size>0){\n      for(const lid of highlighted){\n        const leaf = tree.leaves[lid];\n        let cur = leaf;\n        while(cur.parent){\n          drawEdge(cur, true);\n          cur = cur.parent;\n        }\n      }\n    }\n    // Draw leaves as clickable nodes\n    for(const leaf of tree.leaves){\n      const x=xp(leaf.x), y=yp(0);\n      const isHl = highlighted.has(leaf.id);\n      const c = SVG('circle',{cx:x,cy:y,r:7,fill: isHl?'var(--yellow)':'var(--cyan)',stroke:'var(--ink)','stroke-width':1.2, style:'cursor:pointer'});\n      c.dataset.leaf = leaf.id;\n      svg.appendChild(c);\n      const t = SVG('text',{x,y:y+22,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent = String(leaf.id+1);\n      svg.appendChild(t);\n    }\n    // Coalescence event markers\n    for(const node of tree.internals){\n      const x=xp(node.x), y=yp(node.t);\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:3.5,fill:'var(--violet)'}));\n    }\n    // Click handler on SVG\n    svg.onclick = (e) => {\n      const t = e.target;\n      if(t.tagName==='circle' && t.dataset.leaf!==undefined){\n        const id=+t.dataset.leaf;\n        if(highlighted.has(id)) highlighted.delete(id); else highlighted.add(id);\n        render();\n      }\n    };\n    // readout\n    let evtxt = 'coalescence events (in units of 2N gens):\\n';\n    let acc=0;\n    for(let i=0;i<tree.events.length;i++){\n      const e = tree.events[i];\n      acc += e.dt;\n      evtxt += '  k='+e.k+' → '+(e.k-1)+'   wait Δ='+e.dt.toFixed(3)+'   absolute t='+acc.toFixed(3)+'\\n';\n    }\n    out.textContent =\n      'sample size n = '+n+'    T_MRCA = '+tree.tMRCA.toFixed(3)+'  (expected ≈ '+(2*(1-1/n)).toFixed(3)+')\\n'+\n      evtxt +\n      'click a leaf to trace its ancestral path; click again to toggle off.';\n  }\n  function reset(){ highlighted = new Set(); tree = sample(n); render(); }\n  nSl.addEventListener('input', () => { n = +nSl.value; nv.textContent = n; reset(); });\n  $('#cl-resample').addEventListener('click', reset);\n  $('#cl-clear').addEventListener('click', () => { highlighted=new Set(); render(); });\n  reset();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "The horizontal axis is \"leaf position\" (no biological meaning — just spreads the tree out). The vertical axis is time in units of $2N$ generations, with the present at the bottom and the MRCA at the top. Click any leaf to highlight its ancestral lineage all the way to the root."
+            "widgetId": "w-life-tree",
+            "title": "A family tree",
+            "hint": "choose the number $n$ of genes, and take new trees; the last two lines are yellow",
+            "figure": "tree",
+            "controls": "<div class=\"row\"><label for=\"tr-n\">$n$</label><input id=\"tr-n\" type=\"range\" min=\"2\" max=\"20\" step=\"1\" value=\"9\" aria-label=\"The number of genes in the sample\"><span id=\"tr-n-v\" class=\"small\"></span></div><div class=\"row\" id=\"tr-go\" role=\"group\" aria-label=\"Take a new tree\"><button type=\"button\" data-v=\"new\">take a new tree</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-coal"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>What the coalescent is actually good for.</strong> It is the engine of modern population genetics: every neutral genetic-variation statistic on a sample is a functional of its underlying tree, and the coalescent is the prior over trees implied by Wright–Fisher. Tajima's $D$, the site-frequency spectrum, $F_{ST}$ between populations, the rejection sampler at the heart of ABC — all of them are coalescent computations. Hudson's <code>ms</code> simulator and its successors (<code>msprime</code>) sample coalescent trees in seconds for $n\\sim 10^5$.</div>\n\n"
+          "html": "<p>In the model of Wright and Fisher (without selection) two genes have the same parent with the probability $\\frac1N$. If $k$ lines are left, there are $\\binom k2=\\frac{k(k-1)}2$ pairs. So in one generation some pair meets with about the probability $\\binom k2\\frac1N$. For a large $N$ we can neglect that three lines meet at once, or two pairs in the same generation.</p>\n<div class=\"ok\"><strong>Theorem (Kingman).</strong> Let $n$ be fixed and $N\\to\\infty$, with $N$ generations as the unit of time. Then the family tree goes to the following random tree. While there are $k$ lines, one waits for a time $T_k$ that has the <a href=\"./probability-theory.html\">exponential distribution</a> with the mean $\\frac2{k(k-1)}$. Then two lines, chosen by chance among all pairs, meet. All waiting times and choices are independent.</div>\n<p>This tree is called <strong>Kingman's coalescent</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The mean height of the tree is $2\\bigl(1-\\frac1n\\bigr)$. The mean of the total length of all lines is $2\\bigl(1+\\frac12+\\frac13+\\dots+\\frac1{n-1}\\bigr)$.</div>\n<p><strong>Proof.</strong> The height is $T_n+T_{n-1}+\\dots+T_2$, and $\\frac2{k(k-1)}=2\\bigl(\\frac1{k-1}-\\frac1k\\bigr)$. In the sum all terms cancel except $2\\bigl(1-\\frac1n\\bigr)$. For the length each $T_k$ counts $k$ times, with the mean $k\\cdot\\frac2{k(k-1)}=\\frac2{k-1}$. $\\square$</p>\n<p>So for $10$ genes the ancestor lived on average $1.8N$ generations ago, and for $1000$ genes $1.998N$. The last two lines alone need the time $T_2$ with the mean $1$. This is at least half of the whole.</p>\n<h3>Reading the past from genes</h3>\n<p>Mutations fall on the lines like raindrops: a line of the length of one generation gets a mutation with a small probability $\\mu$. Let each mutation hit a new place. Two genes of today are separated by two lines of on average $N$ generations. So they differ on average at</p>\n<p style=\"text-align:center\">$\\displaystyle \\theta=2N\\mu$</p>\n<p>places. We can count differences, and from this we can compute $N$!</p>\n<p><strong>Example.</strong> At one place of the human genome two copies differ with the probability of about $\\frac1{1000}$. The mutation rate is about $1.2\\cdot10^{-8}$ for each place and generation. So $N\\approx\\frac{0.001}{2.4\\cdot10^{-8}}\\approx42\\,000$ genes, or about $21\\,000$ people. We are billions, but our genes look like those of a small group. In the long past our ancestors were few.</p>\n<p>How to estimate $\\theta$ and past sizes from real data is shown on the page on <a href=\"./computational-molecular-biology.html#coalescent-inference\">computational molecular biology</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-molecular-biology.html#coalescent-inference\">Computational molecular biology</a> · The coalescent in population inference</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -302,7 +231,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-molecular-biology.html#coalescent-inference\">Computational molecular biology</a> · The coalescent in population inference</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -311,113 +260,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lotka-volterra\">\n<h2>5. Lotka–Volterra predator–prey</h2>\n\n<p>Switch from stochastic alleles to deterministic populations. Lotka (1925) and Volterra (1926) — independently, motivated by the Adriatic fishery records — wrote down the simplest coupled ODE for two species in a predator–prey relationship:</p>\n\n<p style=\"text-align:center\">$\\dot x \\;=\\; a x - b x y,\\qquad \\dot y \\;=\\; -c y + d x y,\\qquad a,b,c,d>0.$</p>\n\n<p>Here $x(t)$ is the prey biomass, $y(t)$ the predator biomass. Without predators ($y=0$) the prey grow exponentially at rate $a$; without prey ($x=0$) the predators decay at rate $c$. The interaction terms $b x y$ and $d x y$ encode mass-action kinetics — predation rate is proportional to encounter probability.</p>\n\n<h3>Fixed points and the conserved quantity</h3>\n\n<p>Setting $\\dot x = \\dot y = 0$ gives two fixed points: the trivial $(0,0)$ (saddle: unstable along $x$, stable along $y$) and the non-trivial $(c/d, a/b)$. Linearizing at the non-trivial equilibrium yields eigenvalues $\\pm i\\sqrt{ac}$ — purely imaginary, so the fixed point is a <strong>centre</strong> (closed orbits with linearized period $2\\pi/\\sqrt{ac}$, distinct from a spiral, which would require a non-zero real part). Centres are non-generic: the centre status survives the linearization only because Lotka–Volterra has a global conserved quantity. Direct calculation:</p>\n\n<p style=\"text-align:center\">$H(x,y) \\;=\\; d x - c \\ln x \\;+\\; b y - a \\ln y$</p>\n\n<p>is constant along orbits ($\\dot H = 0$ by the chain rule). Each level set $\\{H = \\mathrm{const}\\}$ is a closed curve around the centre, so orbits are <strong>periodic</strong>. Period depends on amplitude — there's no single oscillation frequency, in contrast to a harmonic oscillator.</p>\n\n"
+          "html": "<section id=\"lotka-volterra\">\n<h2>5. Predators and prey</h2>\n<p>During the First World War there was less fishing in the Adriatic Sea. Afterwards the share of sharks and other predators in the markets had gone up. Why should less fishing help the sharks more than the small fish? The biologist U. D'Ancona asked the mathematician V. Volterra, who later became his father-in-law.</p>\n<p>Now the numbers are large, and we leave out chance. Let $x(t)$ be the amount of prey and $y(t)$ the amount of predators. A. Lotka and Volterra used the equations</p>\n<p style=\"text-align:center\">$\\displaystyle x'=ax-bxy,\\qquad y'=-cy+dxy\\qquad(a,b,c,d\\gt0).$</p>\n<p>Without predators the prey grows. Without prey the predators starve. The product $xy$ counts how often they meet.</p>\n<p><strong>The directions.</strong> The first equation is $x'=x(a-by)$. So the prey grows if $y\\lt\\frac ab$, and falls if $y\\gt\\frac ab$. The second is $y'=y(dx-c)$: the predators grow if $x\\gt\\frac cd$. The two lines $y=\\frac ab$ and $x=\\frac cd$ cut the plane into four parts. In each part both signs are fixed. In the figure all four constants are $1$. Predict the direction first, then look at the path.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "life-planes",
           "params": {
-            "widgetId": "w-lv",
-            "title": "Lotka–Volterra phase portrait",
-            "hint": "tune $a,b,c,d$ · drag initial condition to see different orbits",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lv-a",
-                "label": "$a$ (prey growth): <span id=\"lv-av\">1.20</span>",
-                "min": 0.3,
-                "max": "2.0",
-                "value": 1.2,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "slider",
-                "id": "lv-c",
-                "label": "$c$ (pred. death): <span id=\"lv-cv\">0.80</span>",
-                "min": 0.3,
-                "max": "2.0",
-                "value": 0.8,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "slider",
-                "id": "lv-x0",
-                "label": "init $x_0$: <span id=\"lv-x0v\">1.40</span>",
-                "min": 0.4,
-                "max": "3.0",
-                "value": 1.4,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "slider",
-                "id": "lv-y0",
-                "label": "init $y_0$: <span id=\"lv-y0v\">1.40</span>",
-                "min": 0.4,
-                "max": "3.0",
-                "value": 1.4,
-                "format": "separate",
-                "step": 0.05
-              }
-            ],
-            "svg": {
-              "id": "lv-svg",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "Lotka–Volterra orbit and time series"
-            },
-            "readout": {
-              "id": "lv-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const aSl=$('#lv-a'), av=$('#lv-av'), cSl=$('#lv-c'), cv=$('#lv-cv');\n  const x0Sl=$('#lv-x0'), x0v=$('#lv-x0v'), y0Sl=$('#lv-y0'), y0v=$('#lv-y0v');\n  const svg=$('#lv-svg'), out=$('#lv-out');\n  const W=720, H=360, MT=20, MB=40;\n  // two panels: left phase, right time-series\n  // The right panel ends at x = 700: ML + PWL + PWGap + 30 + PWR (with PWR = 320 it ran to 760).\n  const PWL=340, PWR=260, PWGap=20, ML=50;\n  function rk4(f, x0, y0, dt, n){\n    const xs=[x0], ys=[y0];\n    let x=x0, y=y0;\n    for(let i=0;i<n;i++){\n      const k1=f(x,y);\n      const k2=f(x+dt*k1[0]/2, y+dt*k1[1]/2);\n      const k3=f(x+dt*k2[0]/2, y+dt*k2[1]/2);\n      const k4=f(x+dt*k3[0], y+dt*k3[1]);\n      x += dt*(k1[0]+2*k2[0]+2*k3[0]+k4[0])/6;\n      y += dt*(k1[1]+2*k2[1]+2*k3[1]+k4[1])/6;\n      xs.push(x); ys.push(y);\n    }\n    return {xs,ys};\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const a=+aSl.value, c=+cSl.value, b=1, d=1;\n    const x0=+x0Sl.value, y0=+y0Sl.value;\n    av.textContent=a.toFixed(2); cv.textContent=c.toFixed(2);\n    x0v.textContent=x0.toFixed(2); y0v.textContent=y0.toFixed(2);\n    // integrate\n    const dt=0.01, NSTEP=2000;\n    const f=(x,y)=>[a*x-b*x*y, -c*y+d*x*y];\n    const traj = rk4(f, x0, y0, dt, NSTEP);\n    // ranges for phase portrait\n    let xmax=Math.max(...traj.xs)*1.1+0.2, ymax=Math.max(...traj.ys)*1.1+0.2;\n    xmax=Math.max(xmax, 2.5); ymax=Math.max(ymax, 2.5);\n    // left panel: phase\n    const Lx0=ML, Lx1=ML+PWL;\n    const xp = v => Lx0 + (Lx1-Lx0)*v/xmax;\n    const yp = v => H-MB - (H-MT-MB)*v/ymax;\n    // axes\n    svg.appendChild(SVG('line',{x1:Lx0,y1:MT,x2:Lx0,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:Lx0,y1:H-MB,x2:Lx1,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    // ticks\n    for(let i=0;i<=4;i++){\n      const px=xp(xmax*i/4), py=yp(ymax*i/4);\n      svg.appendChild(SVG('line',{x1:px,y1:H-MB,x2:px,y2:H-MB+4,stroke:'var(--mute)'}));\n      svg.appendChild(SVG('line',{x1:Lx0-4,y1:py,x2:Lx0,y2:py,stroke:'var(--mute)'}));\n      const tx=SVG('text',{x:px,y:H-MB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); tx.textContent=(xmax*i/4).toFixed(1); svg.appendChild(tx);\n      const ty=SVG('text',{x:Lx0-8,y:py+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'}); ty.textContent=(ymax*i/4).toFixed(1); svg.appendChild(ty);\n    }\n    // nullclines: x_dot=0 ⇒ y=a/b ; y_dot=0 ⇒ x=c/d\n    svg.appendChild(SVG('line',{x1:Lx0,y1:yp(a/b),x2:Lx1,y2:yp(a/b),stroke:'var(--mute)','stroke-width':0.7,'stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('line',{x1:xp(c/d),y1:MT,x2:xp(c/d),y2:H-MB,stroke:'var(--mute)','stroke-width':0.7,'stroke-dasharray':'3 3'}));\n    // orbit\n    let dpath='';\n    for(let i=0;i<traj.xs.length;i++){\n      const px=xp(traj.xs[i]), py=yp(traj.ys[i]);\n      dpath += (i===0?'M':'L')+px.toFixed(2)+' '+py.toFixed(2)+' ';\n    }\n    svg.appendChild(SVG('path',{d:dpath,fill:'none',stroke:'var(--cyan)','stroke-width':1.6}));\n    // fixed point\n    svg.appendChild(SVG('circle',{cx:xp(c/d),cy:yp(a/b),r:5,fill:'var(--yellow)'}));\n    // initial-condition marker\n    svg.appendChild(SVG('circle',{cx:xp(x0),cy:yp(y0),r:4,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1}));\n    // labels\n    const xtl=SVG('text',{x:(Lx0+Lx1)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); xtl.textContent='prey x'; svg.appendChild(xtl);\n    const ytl=SVG('text',{x:14,y:MT+(H-MT-MB)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${MT+(H-MT-MB)/2})`}); ytl.textContent='predator y'; svg.appendChild(ytl);\n    // right panel: time series\n    const Rx0=Lx1+PWGap+30, Rx1=Rx0+PWR;\n    const tMax=NSTEP*dt;\n    const txp = t => Rx0 + (Rx1-Rx0)*t/tMax;\n    const tyMax = Math.max(...traj.xs.concat(traj.ys))*1.05;\n    const typ = v => H-MB - (H-MT-MB)*v/tyMax;\n    svg.appendChild(SVG('line',{x1:Rx0,y1:MT,x2:Rx0,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:Rx0,y1:H-MB,x2:Rx1,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    for(let i=0;i<=4;i++){\n      const px=txp(tMax*i/4);\n      svg.appendChild(SVG('line',{x1:px,y1:H-MB,x2:px,y2:H-MB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:px,y:H-MB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); t.textContent=(tMax*i/4).toFixed(0); svg.appendChild(t);\n    }\n    // x(t) cyan, y(t) pink\n    let dx='', dy='';\n    for(let i=0;i<traj.xs.length;i++){\n      const px=txp(i*dt), pyx=typ(traj.xs[i]), pyy=typ(traj.ys[i]);\n      dx += (i===0?'M':'L')+px.toFixed(2)+' '+pyx.toFixed(2)+' ';\n      dy += (i===0?'M':'L')+px.toFixed(2)+' '+pyy.toFixed(2)+' ';\n    }\n    svg.appendChild(SVG('path',{d:dx,fill:'none',stroke:'var(--cyan)','stroke-width':1.4}));\n    svg.appendChild(SVG('path',{d:dy,fill:'none',stroke:'var(--pink)','stroke-width':1.4}));\n    const ttl=SVG('text',{x:(Rx0+Rx1)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ttl.textContent='time t'; svg.appendChild(ttl);\n    // legend\n    const lx=Rx0+8, ly=MT+12;\n    svg.appendChild(SVG('line',{x1:lx,y1:ly,x2:lx+18,y2:ly,stroke:'var(--cyan)','stroke-width':2}));\n    let lbl=SVG('text',{x:lx+24,y:ly+4,'font-size':11,fill:'var(--ink)'}); lbl.textContent='prey x(t)'; svg.appendChild(lbl);\n    svg.appendChild(SVG('line',{x1:lx,y1:ly+16,x2:lx+18,y2:ly+16,stroke:'var(--pink)','stroke-width':2}));\n    lbl=SVG('text',{x:lx+24,y:ly+20,'font-size':11,fill:'var(--ink)'}); lbl.textContent='predator y(t)'; svg.appendChild(lbl);\n    // readout\n    const H0 = d*x0 - c*Math.log(x0) + b*y0 - a*Math.log(y0);\n    const period = 2*Math.PI/Math.sqrt(a*c);\n    out.textContent =\n      'parameters: a='+a.toFixed(2)+'  b=1.00  c='+c.toFixed(2)+'  d=1.00\\n'+\n      'fixed point  (c/d, a/b) = ('+(c/d).toFixed(2)+', '+(a/b).toFixed(2)+')\\n'+\n      'conserved quantity  H(x₀,y₀) = '+H0.toFixed(3)+'  (constant along the orbit ± numerical RK4 drift)\\n'+\n      'linearized angular frequency  √(ac) = '+Math.sqrt(a*c).toFixed(3)+'  → small-orbit period '+period.toFixed(2)+'\\n'+\n      'orbit period grows monotonically with amplitude (anharmonic).';\n  }\n  for(const sl of [aSl,cSl,x0Sl,y0Sl]) sl.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Left panel: phase portrait $(x,y)$. The yellow fixed-point dot marks the non-trivial fixed point $(c/d,a/b)$, the cyan orbit curve is the trajectory from the slider-set initial condition. Right panel: time series $x(t)$ (cyan) and $y(t)$ (pink) showing the classic predator-prey phase lag of $\\pi/2$ — prey peak first, predators follow. We fix $b=d=1$ to reduce parameter dimension; the conserved $H$ is plotted in the readout."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lv"
-        },
-        {
-          "type": "widget",
-          "slug": "vector-field-flow-2d",
-          "params": {
-            "widgetId": "w-lv-flow",
-            "svgId": "lv-flow-svg",
-            "outputId": "lv-flow-out",
-            "title": "Lotka–Volterra: click to release a predator–prey cycle",
-            "hint": "click anywhere in the positive quadrant to release a trajectory of the Lotka–Volterra system $\\dot x = x(1-y),\\ \\dot y = y(x-1)$ — prey $x$, predator $y$. The quantity $V = x - \\ln x + y - \\ln y$ is conserved, so populations cycle on closed orbits around the coexistence point $(1,1)$: a prey boom is chased by a predator boom that crashes the prey, then the predators starve and the cycle repeats. Bigger loops mean wilder swings.",
-            "svgTitle": "Lotka–Volterra predator–prey phase portrait; click to integrate a closed population cycle around (1,1).",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "x0": 0,
-            "x1": 4.5,
-            "y0": 0,
-            "y1": 3.5,
-            "dt": 0.02,
-            "steps": 1100,
-            "gridNX": 21,
-            "gridNY": 13,
-            "initialSeeds": [
-              [
-                1.6,
-                1
-              ],
-              [
-                2.4,
-                1
-              ],
-              [
-                3.2,
-                1
-              ]
-            ],
-            "outputInitial": "click in the quadrant to release a population cycle around (1,1)",
-            "bodyScript": "function field(x,y){ return {dx: x*(1-y), dy: y*(x-1)}; }\nfunction decorate(BG){\n  BG.appendChild(SVG('line',{x1:PX(1),y1:PY(Y0),x2:PX(1),y2:PY(Y1),stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'4 4',opacity:0.6}));\n  BG.appendChild(SVG('line',{x1:PX(X0),y1:PY(1),x2:PX(X1),y2:PY(1),stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'4 4',opacity:0.6}));\n  BG.appendChild(SVG('circle',{cx:PX(1),cy:PY(1),r:4,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.2}));\n  var t=SVG('text',{x:PX(1)+9,y:PY(1)-7,'font-size':12,fill:'var(--mute)'}); t.textContent='coexistence (1,1)'; BG.appendChild(t);\n}"
+            "widgetId": "w-life-web",
+            "title": "Predict, then look",
+            "hint": "drag the start, choose the directions, then let them live",
+            "figure": "web",
+            "controls": "<div class=\"row\" id=\"we-x\" role=\"group\" aria-label=\"What does the prey do?\"><span class=\"small\">prey</span><button type=\"button\" data-v=\"up\">grows</button><button type=\"button\" data-v=\"down\">falls</button></div><div class=\"row\" id=\"we-y\" role=\"group\" aria-label=\"What do the predators do?\"><span class=\"small\">predators</span><button type=\"button\" data-v=\"up\">grow</button><button type=\"button\" data-v=\"down\">fall</button></div><div class=\"row\" id=\"we-go\" role=\"group\" aria-label=\"Show the path\"><button type=\"button\" data-v=\"go\">let them live</button></div>"
           }
         },
         {
@@ -425,8 +282,23 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-lv-flow"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For a start with $x,y\\gt0$ the quantity <p style=\"text-align:center\">$\\displaystyle H(x,y)=dx-c\\ln x+by-a\\ln y$</p> does not change in time. Each path is a closed curve around the point of rest $\\bigl(\\frac cd,\\frac ab\\bigr)$, except for the point itself.</div>\n<p><strong>Proof.</strong> By the chain rule $H'=\\bigl(d-\\frac cx\\bigr)x'+\\bigl(b-\\frac ay\\bigr)y'=(dx-c)(a-by)+(by-a)(dx-c)=0$. The function $dx-c\\ln x$ first falls, then grows, has its only minimum at $\\frac cd$, and goes to $\\infty$ at both ends. The same holds for $by-a\\ln y$. So the points with $H=h$, for $h$ above the minimum, form a closed curve around the point of rest. On this curve there is no point of rest. So the path runs along it with a speed that stays above a positive number, and it comes back to its start. $\\square$</p>\n<p>The prey reaches its maximum first, and the predators follow a quarter of the way round later. Near the point of rest one turn takes about the time $\\frac{2\\pi}{\\sqrt{ac}}$. Large turns take longer.</p>\n<h3>The answer for D'Ancona</h3>\n<div class=\"ok\"><strong>Theorem (Volterra).</strong> The mean over one turn is $\\frac cd$ for the prey and $\\frac ab$ for the predators, whatever the start is.</div>\n<p><strong>Proof.</strong> We have $(\\ln x)'=\\frac{x'}x=a-by$. Over one turn $\\ln x$ comes back to its value. So the mean of $a-by$ is $0$, and the mean of $y$ is $\\frac ab$. In the same way $(\\ln y)'=dx-c$ gives the mean of $x$. $\\square$</p>\n<p>Fishing takes away a part of both. This makes $a$ smaller and $c$ larger. So with more fishing the mean of the prey <em>grows</em>, and the mean of the predators falls (as long as $a$ stays positive). With less fishing it is the other way round: more sharks! The same happens if a poison is used against an insect and also kills its enemies. In the end there can be more insects than before.</p>\n<h3>How much can we trust the model?</h3>\n<p>Closed curves are fragile. Let the prey also hinder itself, for example because there is not enough grass: $x'=x(1-ex-y)$ and $y'=y(x-1)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "life-planes",
+          "params": {
+            "widgetId": "w-life-crowd",
+            "title": "If the prey hinders itself",
+            "hint": "choose the hindrance $e$ and drag the start",
+            "figure": "crowd",
+            "controls": "<div class=\"row\"><label for=\"cr-e\">$e$</label><input id=\"cr-e\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The hindrance, from 0 to 1.2\"><span id=\"cr-e-v\" class=\"small\"></span></div>"
+          }
         },
         {
           "type": "raw",
@@ -434,15 +306,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"bad\"><strong>Why centres are biologically suspicious.</strong> A centre is a non-generic structure: arbitrarily small perturbations turn it into a spiral (either inward — stable focus — or outward — unstable focus). Adding a self-limitation term $-\\varepsilon x^2$ to the prey equation collapses the closed orbits into a stable spiral converging to a new equilibrium. So the conserved-orbit picture is a structurally unstable artefact of the conservation law; real predator-prey dynamics seldom show truly periodic boom-bust cycles — but the qualitative phase-lag prediction (prey peak slightly before predators) survives generically.</div>\n\n"
+          "html": "<p>For each $e\\gt0$ the swings fade away. For $e\\lt1$ the path goes to $(1,1-e)$, and for $e\\ge1$ the predators die out. So the pure model cannot explain swings that go on forever. More careful models can: if predators can eat only a limited amount per day, there can be one single closed curve to which all others go. See the page on <a href=\"./dynamical-systems.html\">dynamical systems</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#fixed\">Fixed points and linearization</a></li>\n    <li><a href=\"./dynamical-systems.html#phase\">Phase portraits in 2D</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-biology.html#replicator\">Mathematical biology</a> · The replicator equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -451,7 +319,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#fixed\">Fixed points and linearization</a></li>\n    <li><a href=\"./dynamical-systems.html#phase\">Phase portraits in 2D</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-biology.html#replicator\">Mathematical biology</a> · The replicator equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -460,49 +348,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"replicator\">\n<h2>6. The replicator equation</h2>\n\n<p>Replicator dynamics is the deterministic limit of an evolutionary game played by a continuum of agents. Strategies $\\{1,\\dots,m\\}$ have frequencies $x_i \\in [0,1]$ with $\\sum x_i = 1$ (the simplex $\\Delta^{m-1}$). Given a payoff matrix $A\\in\\mathbb{R}^{m\\times m}$, the <em>fitness</em> of strategy $i$ in the current mix is $f_i(x) = (Ax)_i$, and the population-average fitness is $\\bar f(x) = x^\\top A x$. The <strong>replicator equation</strong> says each strategy grows at a rate proportional to its excess fitness:</p>\n\n<p style=\"text-align:center\">$\\dot x_i \\;=\\; x_i\\bigl(f_i(x) - \\bar f(x)\\bigr),\\qquad i=1,\\dots,m.$</p>\n\n<p>This is the right form: it preserves the simplex ($\\sum \\dot x_i = 0$) and the boundary faces (if $x_i=0$ then $\\dot x_i = 0$, so empty strategies stay empty). The fixed points are the points where either $x_i = 0$ or $f_i(x) = \\bar f(x)$ — and the latter is exactly the Nash equilibrium condition. So <strong>Nash equilibria are the interior fixed points of replicator dynamics.</strong></p>\n\n<h3>Rock-paper-scissors and the heteroclinic cycle</h3>\n\n<p>Take $m=3$ with the antisymmetric payoff matrix</p>\n\n<p style=\"text-align:center\">$A \\;=\\; \\begin{pmatrix} 0 & -1 & +1 \\\\ +1 & 0 & -1 \\\\ -1 & +1 & 0 \\end{pmatrix}.$</p>\n\n<p>Rock beats scissors, scissors beats paper, paper beats rock. The barycentre $(1/3, 1/3, 1/3)$ is the unique interior fixed point (a Nash equilibrium for the mixed strategy \"play each with probability $1/3$\"). Linearizing there gives imaginary eigenvalues — another centre — and the same conservation argument as Lotka–Volterra: $H(x) = -\\sum_i \\ln x_i$ (up to constants) is preserved by the antisymmetric replicator flow. Orbits cycle around the barycentre. Adding the slightest payoff asymmetry sends them to either a heteroclinic cycle on the boundary or a stable spiral inward.</p>\n\n"
+          "html": "<section id=\"replicator\">\n<h2>6. Games of life</h2>\n<p>Some lizards in California play rock, paper, scissors. The males have throats of three colours, and three ways to win females. Orange ones are strong and take the places of blue ones. Blue ones guard their female well against yellow ones. Yellow ones look like females and sneak into the large areas of orange ones. Who wins in the long run?</p>\n<p>Let there be $m$ types with the shares $x_1,\\dots,x_m$ and the sum $1$. If a type $i$ meets a type $j$, it gets $a_{ij}$. In a well mixed population the type $i$ then gets on average $f_i=\\sum_ja_{ij}x_j$. The mean of all is $\\bar f=\\sum_ix_if_i$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>replicator equation</strong> is <p style=\"text-align:center\">$\\displaystyle x_i'=x_i\\,(f_i-\\bar f)\\qquad(i=1,\\dots,m).$</p></div>\n<p>A type grows if it does better than the mean. The sum of the shares stays $1$, because $\\sum x_if_i-\\bar f\\sum x_i=0$. A type with the share $0$ stays at $0$.</p>\n<p>In the figure a win gives $v$, a loss $-1$, and a draw $0$. The three shares are the point in the triangle: it is close to a corner if this type is frequent.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "life-planes",
           "params": {
-            "widgetId": "w-rep",
-            "title": "Replicator on the 2-simplex",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "rep-rps",
-                    "className": "active",
-                    "label": "rock-paper-scissors"
-                  },
-                  {
-                    "id": "rep-hawk",
-                    "label": "hawk-dove-retaliator"
-                  },
-                  {
-                    "id": "rep-clear",
-                    "label": "clear"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "rep-svg",
-                "viewBox": "0 0 540 460",
-                "width": 540,
-                "height": 460,
-                "titleText": "Replicator dynamics on a 2-simplex"
-              },
-              {
-                "kind": "readout",
-                "id": "rep-out"
-              }
-            ],
-            "hint": "click strategies to pick initial point · choose game · trajectory winds around the centre",
-            "trailingExplainer": "The 2-simplex $\\Delta^2 = \\{(x_1,x_2,x_3): x_i\\ge 0,\\ \\sum x_i=1\\}$ as an equilateral triangle, vertices = pure strategies. Click inside to seed an initial condition and integrate forward; multiple clicks layer trajectories. Rock-paper-scissors gives closed orbits around the barycentre (Nash); the hawk-dove-retaliator game converges to an interior stable rest point (illustrative payoffs, not the canonical Maynard Smith $V,C$ parameterization — visualizing the spiral-in attractor, not certifying ESS in the strict $A\\bar x = $ const sense).",
-            "bodyScript": "  const svg=$('#rep-svg'), out=$('#rep-out');\n  const bRPS=$('#rep-rps'), bHWK=$('#rep-hawk'), bCLR=$('#rep-clear');\n  // games\n  const games = {\n    rps: { name:'rock-paper-scissors', A:[[0,-1,1],[1,0,-1],[-1,1,0]], labels:['R','P','S'] },\n    hwk: { name:'hawk-dove-retaliator', A:[[-0.5, 4, 1],[0, 2, 1.5],[2, 2, 1.5]], labels:['H','D','Rt'] }\n  };\n  let game = 'rps';\n  // simplex geometry\n  const cx=270, cy=260, R=180;\n  const V = [\n    {x:cx,         y:cy-R},       // top\n    {x:cx-R*Math.sin(Math.PI/3), y:cy+R/2},   // bottom-left\n    {x:cx+R*Math.sin(Math.PI/3), y:cy+R/2}    // bottom-right\n  ];\n  // barycentric → cartesian: x = x1*V[0] + x2*V[1] + x3*V[2]\n  function bcToXY(x){\n    return { x: x[0]*V[0].x + x[1]*V[1].x + x[2]*V[2].x, y: x[0]*V[0].y + x[1]*V[1].y + x[2]*V[2].y };\n  }\n  // cartesian → barycentric (point to triple)\n  function xyToBC(px,py){\n    // solve for x1,x2,x3 with x1+x2+x3=1\n    const x1 = ((V[1].y - V[2].y)*(px - V[2].x) + (V[2].x - V[1].x)*(py - V[2].y)) /\n               ((V[1].y - V[2].y)*(V[0].x - V[2].x) + (V[2].x - V[1].x)*(V[0].y - V[2].y));\n    const x2 = ((V[2].y - V[0].y)*(px - V[2].x) + (V[0].x - V[2].x)*(py - V[2].y)) /\n               ((V[1].y - V[2].y)*(V[0].x - V[2].x) + (V[2].x - V[1].x)*(V[0].y - V[2].y));\n    return [x1, x2, 1-x1-x2];\n  }\n  function replicator(x, A){\n    const f = [0,0,0];\n    for(let i=0;i<3;i++) for(let j=0;j<3;j++) f[i] += A[i][j]*x[j];\n    const phi = x[0]*f[0]+x[1]*f[1]+x[2]*f[2];\n    return x.map((xi,i) => xi*(f[i]-phi));\n  }\n  function step(x, A, dt){\n    const k1=replicator(x,A);\n    const x2=[x[0]+dt*k1[0]/2, x[1]+dt*k1[1]/2, x[2]+dt*k1[2]/2];\n    const k2=replicator(x2,A);\n    const x3=[x[0]+dt*k2[0]/2, x[1]+dt*k2[1]/2, x[2]+dt*k2[2]/2];\n    const k3=replicator(x3,A);\n    const x4=[x[0]+dt*k3[0], x[1]+dt*k3[1], x[2]+dt*k3[2]];\n    const k4=replicator(x4,A);\n    let ret = x.map((xi,i) => xi + dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);\n    // clip to simplex\n    ret = ret.map(v => Math.max(0,v));\n    const s = ret[0]+ret[1]+ret[2];\n    return ret.map(v=>v/s);\n  }\n  const trajectories = []; // list of {points: [{x1,x2,x3}], color}\n  const colors = ['var(--cyan)','var(--pink)','var(--violet)','var(--yellow)','var(--green)','var(--blue)'];\n  function integrate(x0){\n    const A = games[game].A;\n    const pts=[x0]; let x=x0;\n    const dt=0.02, NSTEP=1200;\n    for(let i=0;i<NSTEP;i++){\n      x = step(x,A,dt);\n      pts.push(x);\n    }\n    trajectories.push({points: pts, color: colors[trajectories.length % colors.length]});\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // triangle boundary\n    const tri = `M${V[0].x} ${V[0].y} L${V[1].x} ${V[1].y} L${V[2].x} ${V[2].y} Z`;\n    svg.appendChild(SVG('path',{d:tri,fill:'var(--panel2)',stroke:'var(--line)','stroke-width':1.2}));\n    // vertex labels\n    const labels = games[game].labels;\n    const labelOff = [{dx:0,dy:-14},{dx:-14,dy:14},{dx:14,dy:14}];\n    for(let i=0;i<3;i++){\n      const t = SVG('text',{x:V[i].x+labelOff[i].dx,y:V[i].y+labelOff[i].dy,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n      t.textContent = labels[i]; svg.appendChild(t);\n    }\n    // barycentre marker\n    const b = bcToXY([1/3,1/3,1/3]);\n    svg.appendChild(SVG('circle',{cx:b.x,cy:b.y,r:4,fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':0.8}));\n    const blbl=SVG('text',{x:b.x,y:b.y-10,'text-anchor':'middle','font-size':10,fill:'var(--yellow)'}); blbl.textContent='barycentre'; svg.appendChild(blbl);\n    // trajectories\n    for(const tr of trajectories){\n      let d='';\n      for(let i=0;i<tr.points.length;i++){\n        const p = bcToXY(tr.points[i]);\n        d += (i===0?'M':'L')+p.x.toFixed(2)+' '+p.y.toFixed(2)+' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:tr.color,'stroke-width':1.4,opacity:0.85}));\n      // initial dot\n      const p0 = bcToXY(tr.points[0]);\n      svg.appendChild(SVG('circle',{cx:p0.x,cy:p0.y,r:3.5,fill:tr.color,stroke:'var(--ink)','stroke-width':0.8}));\n    }\n    // simplex info\n    const A = games[game].A;\n    let mtxStr='payoff matrix:\\n';\n    for(let i=0;i<3;i++){\n      mtxStr += '   '+A[i].map(v=>(v>=0?' ':'')+v.toFixed(1)).join('  ')+'\\n';\n    }\n    out.textContent =\n      'game: '+games[game].name+'\\n'+\n      mtxStr+\n      'trajectories drawn: '+trajectories.length+'\\n'+\n      (game==='rps'\n        ? 'rock-paper-scissors is anti-symmetric; orbits are closed (centre at the barycentre).'\n        : 'hawk-dove-retaliator (illustrative payoffs): orbits spiral to a stable interior rest point.');\n  }\n  // Use pointer events on the parent (more reliable in some browsers than addEventListener on SVG)\n  function onClick(ev){\n    const rect = svg.getBoundingClientRect();\n    const px = (ev.clientX - rect.left)*(svg.viewBox.baseVal.width/rect.width);\n    const py = (ev.clientY - rect.top)*(svg.viewBox.baseVal.height/rect.height);\n    const bc = xyToBC(px,py);\n    if(bc[0]<0||bc[1]<0||bc[2]<0) return;\n    // pad away from corners to avoid degeneracy\n    const eps=0.01;\n    const padded = bc.map(v => Math.max(v, eps));\n    const s = padded[0]+padded[1]+padded[2];\n    integrate(padded.map(v=>v/s));\n    render();\n  }\n  svg.addEventListener('click', onClick);\n  function setGame(g){\n    game=g;\n    bRPS.classList.toggle('active', g==='rps');\n    bHWK.classList.toggle('active', g==='hwk');\n    trajectories.length=0;\n    render();\n  }\n  bRPS.addEventListener('click', () => setGame('rps'));\n  bHWK.addEventListener('click', () => setGame('hwk'));\n  bCLR.addEventListener('click', () => { trajectories.length=0; render(); });\n  // seed one default trajectory off the centre\n  integrate([0.55,0.30,0.15]);\n  render();"
+            "widgetId": "w-life-game",
+            "title": "Rock, paper, scissors",
+            "hint": "drag the start inside the triangle and choose the worth $v$ of a win",
+            "figure": "game",
+            "controls": "<div class=\"row\"><label for=\"ga-v\">$v$</label><input id=\"ga-v\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"3\" aria-label=\"The worth of a win, six steps from 0.5 to 3\"><span id=\"ga-v-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -510,16 +370,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-rep"
+          "type": "raw",
+          "html": "<p><strong>Why does $v=1$ decide?</strong> Look at the product $P=x_1x_2x_3$. We have $\\frac{P'}P=f_1+f_2+f_3-3\\bar f$. Each type appears once as a winner and once as a loser, so $f_1+f_2+f_3=(v-1)(x_1+x_2+x_3)=v-1$. And $\\bar f=(v-1)(x_1x_2+x_2x_3+x_3x_1)$. Together</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{P'}P=(v-1)\\bigl(1-3(x_1x_2+x_2x_3+x_3x_1)\\bigr),$</p>\n<p>and the last factor is $\\frac12\\bigl((x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_1)^2\\bigr)\\ge0$. For $v=1$ the product stays the same, and the paths are closed. For $v\\gt1$ it grows until all shares are $\\frac13$. For $v\\lt1$ it falls, and the path comes closer and closer to the edge.</p>\n<h3>Games and points of rest</h3>\n<p>A mixture $x$ is a <a href=\"./game-theory.html#nash\">Nash equilibrium</a> (of the symmetric game) if no type does better against $x$ than the mean: $f_i\\le\\bar f$ for all $i$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Each Nash equilibrium is a point of rest of the replicator equation. Each point of rest in which all shares are positive is a Nash equilibrium.</div>\n<p><strong>Proof.</strong> Let $f_i\\le\\bar f$ for all $i$. Since $\\sum x_i(f_i-\\bar f)=0$ and no term is positive, all terms are $0$. These are the right sides of the equation. For the second part: if $x_i\\gt0$ and $x_i'=0$, then $f_i=\\bar f$. $\\square$</p>\n<p>The corners are always points of rest, but often no equilibria: if all play rock, a few with paper do better. One can show that a <em>stable</em> point of rest is always a Nash equilibrium. So animals can find an equilibrium without thinking.</p>\n<p><strong>The same equations again.</strong> If one uses the quotients $\\frac{x_i}{x_m}$ and another measure of time, the replicator equation for $m$ types becomes an equation of the Lotka–Volterra kind for $m-1$ species. This was shown by J. Hofbauer in 1981.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Replicator vs. Lotka–Volterra.</strong> The two are conjugate in $m=3$: the projection $(x_1,x_2,x_3)\\to(x_1/x_3, x_2/x_3)$ from the simplex onto the positive quadrant turns generic replicator dynamics into Lotka–Volterra dynamics with $m-1 = 2$ \"effective species.\" So Lotka–Volterra and replicator are not two different theories — they are the same theory in different coordinates. Smith and Price's evolutionary stable strategies (ESS) are an additional stability concept beyond Nash that picks out the replicator-stable fixed points.</div>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#orbits\">Orbits, flows, and vector fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -528,7 +384,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#orbits\">Orbits, flows, and vector fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -537,59 +405,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mutation-selection\">\n<h2>7. Mutation–selection balance</h2>\n\n<p>Real alleles aren't neutral or static — there's a constant flux of new mutants. Let $A$ be the wildtype with relative fitness $1$ and $a$ a deleterious mutant with fitness $1-s$ (so $s>0$ is the selection coefficient against $a$). Each generation, every wildtype mutates to $a$ with probability $u$ (the per-locus mutation rate, $u\\sim 10^{-8}$ for point mutations in mammals).</p>\n\n<p>In a large population (ignore drift), the deleterious-allele frequency $q$ obeys</p>\n\n<p style=\"text-align:center\">$\\Delta q \\;=\\; \\underbrace{u(1-q)}_{\\text{mutational input}} \\;-\\; \\underbrace{s\\, q(1-q)}_{\\text{selection removal}}.$</p>\n\n<p>Setting $\\Delta q = 0$ and assuming $u\\ll s\\ll 1$ gives the <strong>mutation–selection balance</strong> equilibrium</p>\n\n<p style=\"text-align:center\">$\\hat q \\;\\approx\\; \\frac{u}{s}.$</p>\n\n<p>The mutational load — the average fitness reduction relative to a hypothetical mutation-free population — is $L = s\\hat q = u$, <em>independent of the selection coefficient</em>. This is <strong>Haldane–Muller's principle</strong>: load depends only on the mutation rate, not on how harmful each mutation is. Strongly deleterious mutations are kept rare; weakly deleterious ones accumulate, but their per-individual cost is small. The total cost is the same either way.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-msbalance",
-            "title": "Mutation–selection equilibrium",
-            "hint": "drag $u, s$; watch $\\hat q$ trace $u/s$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "ms-u",
-                "label": "mutation rate $u$ (×10⁻⁴): <span id=\"ms-uv\">1.0</span>",
-                "min": 0.1,
-                "max": 50,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "slider",
-                "id": "ms-s",
-                "label": "selection $s$: <span id=\"ms-sv\">0.020</span>",
-                "min": 0.0005,
-                "max": 0.2,
-                "value": 0.02,
-                "format": "separate",
-                "step": 0.0005
-              }
-            ],
-            "svg": {
-              "id": "ms-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "Mutation–selection trajectory"
-            },
-            "readout": {
-              "id": "ms-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const uSl=$('#ms-u'), uv=$('#ms-uv'), sSl=$('#ms-s'), sv=$('#ms-sv'), svg=$('#ms-svg'), out=$('#ms-out');\n  const W=720, H=280, ML=60, MR=20, MT=20, MB=40;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const u = +uSl.value * 1e-4;\n    const s = +sSl.value;\n    uv.textContent = (+uSl.value).toFixed(1);\n    sv.textContent = s.toFixed(4);\n    // theoretical equilibrium (assuming u ≪ s)\n    const qEq = u/s;\n    const qEqExact = (function(){\n      // solve u(1-q) = s q(1-q): u(1-q) = s q (1-q). Either q=1 or u = sq, so q = u/s.\n      // exact at small u/s; q can saturate at 1.\n      return Math.min(u/s, 1);\n    })();\n    // simulate\n    const NSTEP = Math.min(2000, Math.max(200, Math.round(20/s)));\n    const qs = [0];\n    for(let t=0;t<NSTEP;t++){\n      const q = qs[qs.length-1];\n      const dq = u*(1-q) - s*q*(1-q);\n      let qn = q + dq;\n      if(qn<0) qn=0; if(qn>1) qn=1;\n      qs.push(qn);\n    }\n    // axes\n    const tMax = NSTEP;\n    const yMax = Math.max(qEqExact*1.4, 0.005);\n    const xp = t => ML + (W-ML-MR)*t/tMax;\n    const yp = q => MT + (H-MT-MB)*(1-q/yMax);\n    svg.appendChild(SVG('line',{x1:ML,y1:MT,x2:ML,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:ML,y1:H-MB,x2:W-MR,y2:H-MB,stroke:'var(--line)','stroke-width':0.8}));\n    // ticks\n    for(let i=0;i<=4;i++){\n      const py=yp(yMax*i/4);\n      svg.appendChild(SVG('line',{x1:ML-4,y1:py,x2:ML,y2:py,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:ML-8,y:py+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'}); t.textContent=(yMax*i/4).toExponential(1); svg.appendChild(t);\n    }\n    for(let i=0;i<=5;i++){\n      const px=xp(tMax*i/5);\n      svg.appendChild(SVG('line',{x1:px,y1:H-MB,x2:px,y2:H-MB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:px,y:H-MB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); t.textContent=Math.round(tMax*i/5); svg.appendChild(t);\n    }\n    // equilibrium line\n    svg.appendChild(SVG('line',{x1:ML,y1:yp(qEqExact),x2:W-MR,y2:yp(qEqExact),stroke:'var(--yellow)','stroke-width':1.2,'stroke-dasharray':'4 3'}));\n    // trajectory\n    let d='';\n    for(let t=0;t<qs.length;t++){\n      const px=xp(t), py=yp(qs[t]);\n      d += (t===0?'M':'L')+px.toFixed(2)+' '+py.toFixed(2)+' ';\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':1.8}));\n    // labels\n    const xt=SVG('text',{x:(ML+W-MR)/2,y:H-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); xt.textContent='generation t'; svg.appendChild(xt);\n    const yt=SVG('text',{x:20,y:MT+(H-MT-MB)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 20 ${MT+(H-MT-MB)/2})`}); yt.textContent='deleterious freq q'; svg.appendChild(yt);\n    // legend / readout\n    const finalQ = qs[qs.length-1];\n    const load = s*finalQ;\n    out.textContent =\n      'mutation rate u = '+u.toExponential(2)+'   selection s = '+s.toFixed(4)+'\\n'+\n      'Haldane–Muller equilibrium:  q̂ = u/s = '+qEq.toExponential(3)+'\\n'+\n      'simulated q after '+NSTEP+' gens = '+finalQ.toExponential(3)+'\\n'+\n      'mutation load  L = s·q̂ ≈ u = '+u.toExponential(2)+'  (independent of s!)\\n'+\n      'relaxation timescale  ~1/s ≈ '+Math.round(1/s)+' generations.';\n  }\n  uSl.addEventListener('input', render);\n  sSl.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Cyan: deterministic trajectory $q_{n+1} = q_n + u(1-q_n) - s q_n(1-q_n)$ starting from $q_0 = 0$. Yellow dashed: theoretical equilibrium $\\hat q = u/s$. The relaxation timescale is $\\sim 1/s$ generations — strongly deleterious mutations reach balance fast; weakly deleterious mutations approach $u/s$ slowly but eventually arrive at a higher equilibrium frequency."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-msbalance"
+          "html": "<section id=\"mutation-selection\">\n<h2>7. Why harmful genes stay</h2>\n<p>Selection removes harmful genes. Why are there still so many hereditary diseases? Because copying is never perfect. In each generation a good gene becomes a harmful one with the small probability $u$. A harmful gene has the fitness $1-s$ instead of $1$. The population is large, so we leave out chance.</p>\n<p>Let $q$ be the share of the harmful gene. The mean fitness is $1-sq$. After selection the good genes have the share $\\frac{1-q}{1-sq}$, and the part $1-u$ of them stays good:</p>\n<p style=\"text-align:center\">$\\displaystyle 1-q'=\\frac{(1-q)(1-u)}{1-sq}.$</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>The mutation-load paradox in plain English.</strong> If every individual carries thousands of deleterious mutations (a real measurement for mammals with $u \\sim 1$ deleterious mutation per genome per generation), how does any population survive? Haldane's answer: load is the cost of <em>generating</em> mutations, not the cost of carrying them. Population fitness drops by $u$ — typically a few percent — and stays there. Crow's mutational-meltdown corollary: if $Ns \\ll 1$, drift overpowers selection, mutations accumulate without bound, and small populations (endangered species, isolated lineages) can spiral to extinction.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "life-planes",
+          "params": {
+            "widgetId": "w-life-load",
+            "title": "Mutation against selection",
+            "hint": "drag the share at the start, and choose the disadvantage $s$ and the mutation rate $u$",
+            "figure": "load",
+            "controls": "<div class=\"row\"><label for=\"lo-s\">$s$</label><input id=\"lo-s\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The disadvantage, six steps from 0.02 to 1\"><span id=\"lo-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"lo-u\">$u$</label><input id=\"lo-u\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The mutation rate, four steps from 0.005 to 0.05\"><span id=\"lo-u-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $0\\lt u\\lt s\\le1$. From each start with $q\\lt1$ the share goes to $\\hat q=\\frac us$. There the mean fitness is $1-u$. It does not depend on $s$.</div>\n<p><strong>Proof.</strong> At a point of rest with $q\\lt1$ we have $1-sq=1-u$, so $q=\\frac us$. Now take $z=\\frac1{1-q}$. From the rule we get</p>\n<p style=\"text-align:center\">$\\displaystyle z'=\\frac{1-sq}{(1-q)(1-u)}=\\frac{(1-s)\\,z+s}{1-u},$</p>\n<p>because $1-sq=(1-s)+s(1-q)$. This is a straight line with the slope $\\frac{1-s}{1-u}\\lt1$, and so $z$ goes to its fixed value. $\\square$</p>\n<p>The loss $s\\hat q=u$ of the mean fitness is called the <strong>mutational load</strong>. J. B. S. Haldane found this in 1937. A very harmful gene is rare, a mildly harmful one is frequent, and both cost the population the same.</p>\n<p><strong>Two copies.</strong> For animals and people the result depends on what happens to those who have one good and one harmful copy. If a single harmful copy already does damage, the share is about $\\frac us$ with the damage $s$ of one copy, and the load is about $2u$. If only two harmful copies do damage (the gene is recessive), then $sq^2\\approx u$. So the share is about $\\sqrt{\\frac us}$, and the load is about $u$.</p>\n<p><strong>Example.</strong> A recessive disease kills all children who have it ($s=1$), and $u=10^{-6}$. Then the share of the gene is about $\\frac1{1000}$. One person in $500$ carries it without knowing, and one child in a million is ill. This is why such genes never disappear.</p>\n<p><strong>Small populations.</strong> There chance can let slightly harmful genes win, one after the other. Without sex or fresh blood from outside, the fitness then falls step by step, and the population may become even smaller. This is called mutational meltdown.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -598,7 +441,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -607,7 +454,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Population genetics sits at the intersection of probability, dynamical systems, and biology. The frontier today is multi-locus stochastic processes (genealogies on recombining DNA, the ancestral recombination graph), models with structured populations (geographic and demographic effects on coalescent shape), and explicit modelling of selection at very many sites at once (the \"background selection\" and \"genetic draft\" theories of Gillespie). Statistical inference from genomic data — ABC, composite likelihood, deep learning on coalescent simulations — is currently the most active applied direction.</p>\n\n<ul>\n  <li><a href=\"./probability-theory.html#markov\">Probability theory — Markov chains</a> — Wright–Fisher and Moran are the canonical biology examples of finite-state Markov chains with absorbing boundaries.</li>\n  <li><a href=\"./stochastic-processes-and-martingales.html#discrete-martingales\">Stochastic processes — discrete martingales</a> — the Wright–Fisher allele frequency is a bounded martingale; fixation probabilities follow from optional stopping.</li>\n  <li><a href=\"./stochastic-calculus.html#sde\">Stochastic calculus — SDE foundations</a> — the Kimura diffusion is the diffusion limit of Wright–Fisher; questions of well-posedness at the degenerate boundary motivated Feller's classification.</li>\n  <li><a href=\"./dynamical-systems.html#phase\">Dynamical systems — phase portraits</a> — Lotka–Volterra and the replicator are textbook 2D ODEs whose conserved-quantity-and-centre structure is non-generic but pedagogically clean.</li>\n  <li><a href=\"./large-deviations.html\">Large deviations</a> — fixation times in the strongly deleterious regime ($Ns\\gg 1$) are large-deviation events; the rate function is Kimura's $1-e^{-2Ns}$.</li>\n  <li><a href=\"./information-theory.html\">Information theory</a> — Fisher information on allele frequencies (the basis of mutation-rate inference from polymorphism data) and entropy of the site-frequency spectrum.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where this leads</h2>\n<ul>\n<li><strong>Genes and computers.</strong> Comparing sequences, finding family trees of species, and estimating past population sizes: see <a href=\"./computational-molecular-biology.html\">computational molecular biology</a>.</li>\n<li><strong>Chance in time.</strong> The tools of sections 1 to 3 are on the pages on <a href=\"./stochastic-processes-and-martingales.html\">martingales</a> and <a href=\"./stochastic-calculus.html\">stochastic calculus</a>.</li>\n<li><strong>Games.</strong> More about equilibria is on the page on <a href=\"./game-theory.html\">game theory</a>.</li>\n<li><strong>Epidemics, nerves, patterns.</strong> The spread of a disease follows equations much like those of predators and prey: the ill are the predators, and the healthy are the prey. Nerves and the stripes of a zebra lead to further equations of the same kind, with diffusion added.</li>\n</ul>\n<p><strong>Books.</strong> W. Ewens, <em>Mathematical Population Genetics</em>, has sections 1 to 4 with all details. R. Durrett, <em>Probability Models for DNA Sequence Evolution</em>, is a good start for the coalescent. J. Hofbauer and K. Sigmund, <em>Evolutionary Games and Population Dynamics</em>, covers sections 5 and 6. J. D. Murray, <em>Mathematical Biology</em>, is the classical book on populations, epidemics and patterns.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

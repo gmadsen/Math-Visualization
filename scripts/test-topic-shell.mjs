@@ -82,6 +82,19 @@ try {
   rmSync(tmp, { recursive: true, force: true });
 }
 
+// A widget that typesets a readout with options of its own gets the page's macros.
+{
+  const html = await renderDoc(JSON.parse(readFileSync(join(repoRoot, 'content', 'category-theory.json'), 'utf8')));
+  const loader = html.match(/<script>\nwindow\.MVKatexMacros=[\s\S]*?<\/script>/)[0].replace(/<\/?script>/g, '');
+  const seen = [];
+  const window = { renderMathInElement: (el, o) => seen.push(o) };
+  new Function('window', 'document', 'renderMathInElement', loader)(window, { readyState: 'complete', body: {} }, window.renderMathInElement);
+  window.renderMathInElement({}, { delimiters: [] });
+  window.renderMathInElement({}, { macros: { '\\own': 'x' } });
+  check('loader: page macros are the default for widgets', seen[1]?.macros?.['\\Spec'] === '\\operatorname{Spec}' && seen[1].throwOnError === false);
+  check('loader: own macros win', seen[2]?.macros?.['\\own'] === 'x');
+}
+
 if (failures.length) {
   console.log(`test-topic-shell: FAIL — ${failures.length} failure(s)`);
   process.exit(1);
