@@ -202,25 +202,7 @@
     });
     document.title = byId(id).name + ' — ' + baseTitle;
     if (panes.getBoundingClientRect().top < 0) panes.scrollIntoView({ block: 'start' });
-    revealInStrip();
   }
-
-  // On a narrow screen the field links are one row that scrolls sideways:
-  // move it just far enough to show the selected field and the edge of the
-  // next one. Only the row moves, never the page or the focus.
-  var strip = jump.querySelector('ul');
-  function revealInStrip() {
-    if (!selected || strip.scrollWidth <= strip.clientWidth) return;
-    var link = byId(selected).link.getBoundingClientRect();
-    var row = strip.getBoundingClientRect();
-    var spare = Math.max(0, Math.min(48, (row.width - link.width) / 2));
-    if (link.left < row.left + spare) strip.scrollLeft -= row.left + spare - link.left;
-    else if (link.right > row.right - spare) strip.scrollLeft += link.right - row.right + spare;
-  }
-  // Again when the row's own width changes (the rail becomes a row, a phone is
-  // turned) and when the text face arrives and changes every link's.
-  if (typeof ResizeObserver === 'function') new ResizeObserver(revealInStrip).observe(strip);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealInStrip);
 
   function fromLocation() { show(C.fieldFromHash(location.hash, ids) || defaultField()); }
   window.addEventListener('hashchange', fromLocation);

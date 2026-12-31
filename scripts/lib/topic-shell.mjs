@@ -334,7 +334,7 @@ function renderHead(doc, ctx, bodyText, isTourStop) {
 // opens it as a drawer below 1181px), the notebook's name, where you are
 // (js/breadcrumb.js fills it on a topic page; `here` names a page that is not
 // a topic), then search, the site's ways in (`current` marks this page's own)
-// and the reader's display menu (js/display-prefs.js). Up to 1180px wide the
+// and the reader's display menu (js/display-prefs.js). Up to 700px wide the
 // bar is one row and #toc-more is a panel behind the "more" button
 // (js/breadcrumb.js); wider it is display:contents. A topic page's section
 // anchors (`toc`) are never shown: js/sidetoc.js builds the rail from them.

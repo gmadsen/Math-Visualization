@@ -6,35 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For the linear time-invariant system $\\dot x = Ax + Bu$ on $\\mathbb{R}^n$, which is the classical Kalman criterion for controllability?",
+          "q": "Why is the place alone not enough as the state of the car?",
           "choices": [
-            "$A$ has full rank",
-            "$\\operatorname{rank}[B \\mid AB \\mid A^2 B \\mid \\cdots \\mid A^{n-1}B] = n$",
-            "$B$ has full row rank",
-            "Every eigenvalue of $A$ has negative real part"
+            "The place can be negative.",
+            "The fuel is missing.",
+            "The next place also depends on the speed.",
+            "The mark is at $0$."
           ],
-          "answer": 1,
-          "explain": "The Kalman controllability matrix $\\mathcal{C}=[B\\mid AB\\mid\\cdots\\mid A^{n-1}B]$ has columns spanning the reachable subspace from the origin. Full rank $n$ means every state direction is reachable — i.e. the system is controllable. This is purely linear algebra; the Cayley-Hamilton theorem stops the construction at $A^{n-1}$ because higher powers are linearly dependent."
-        },
-        {
-          "type": "mcq",
-          "q": "Filippov's existence theorem for optimal controls requires which structural hypothesis on $f(x,u,t)$ as a function of $u$?",
-          "choices": [
-            "Smoothness of $f$ in $u$",
-            "Linearity of $f$ in $u$ (or convexity of $f(x,U,t)$ at each $x,t$)",
-            "Lipschitz dependence on $u$",
-            "Periodicity of $f$ in $u$"
-          ],
-          "answer": 1,
-          "explain": "Without convexity of the velocity set $f(x,U,t)\\subseteq\\mathbb{R}^n$, a minimising sequence of controls can \"chatter\" between values whose convex combinations the dynamics cannot actually realise; the weak-* limit then sits outside the admissible set. Linearity in $u$ (or convexity of $f(x,U,t)$) is the optimal-control analog of weak lower-semicontinuity in the calculus of variations.",
-          "hint": "Convexity of the velocity set is the optimal-control counterpart of weak lower-semicontinuity — it's what prevents minimising sequences from chattering out of the admissible set."
+          "answer": 2,
+          "explain": "The state must contain all that is needed for the future."
         },
         {
           "type": "numeric",
-          "q": "For the double integrator $\\ddot q = u$, $|u|\\le 1$, started at rest from the origin, what is the maximum reachable position $q$ at time $T=2$? (Use bang-bang with one switch at the midpoint.)",
-          "answer": 1.0,
-          "tol": 0.01,
-          "explain": "Bang-bang with $u=+1$ on $[0,1]$, $u=-1$ on $[1,2]$ gives $\\dot q(1)=1$, $q(1)=0.5$, then $q(2) = 0.5 + 1\\cdot 1 - 0.5\\cdot 1^2 = 1.0$ with $\\dot q(2)=0$. This is the maximum-position bang-bang policy — Pontryagin already in disguise."
+          "q": "The car starts at rest at $0$. The pushes are $1,1,1$. At which place is it after three steps?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$x_3=2u_1+u_2=3$. The third push does not move it yet."
+        },
+        {
+          "type": "mcq",
+          "q": "A condition for the end is added, for example “the car rests”. What happens to the set of starts from which the problem can be solved?",
+          "choices": [
+            "It gets smaller or stays the same.",
+            "It gets larger.",
+            "It is always empty.",
+            "It does not depend on this."
+          ],
+          "answer": 0,
+          "explain": "Every way that satisfies the new condition was possible before."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The car starts at rest at $-1$ and must rest at $0$ after three steps. Which pushes work?",
+          "choices": [
+            "$1,0,-1$",
+            "$0,1,0$",
+            "$1,-1,1$",
+            "$1,-1,0$"
+          ],
+          "answer": 3,
+          "explain": "$2u_1+u_2=1$ and $u_1+u_2+u_3=0$.",
+          "hint": "Compute $x_3$ and $v_3$."
+        },
+        {
+          "type": "numeric",
+          "q": "The car starts at $0$ with the speed $1$. It must be at $0$ again after three steps, with as little fuel as possible. What is its speed then?",
+          "answer": -1,
+          "tol": 0.000001,
+          "explain": "$0=3+2u_1+u_2$, so $u_1=u_2=-1$, and $u_3=0$ saves fuel. Then $v_3=1-2=-1$.",
+          "hint": "Which values of $2u_1+u_2$ are possible?"
+        },
+        {
+          "type": "mcq",
+          "q": "Now there are four steps. The car starts at rest and must rest at $0$. What is the largest distance from which this is possible?",
+          "choices": [
+            "$2$",
+            "$4$",
+            "$6$",
+            "$3$"
+          ],
+          "answer": 1,
+          "explain": "$x_4=3u_1+2u_2+u_3$ with the pushes $1,1,-1,-1$ is $4$.",
+          "hint": "Speed up for half of the time."
         }
       ]
     },
@@ -43,41 +78,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "When does the optimal-control problem collapse to a pure calculus-of-variations problem?",
+          "q": "Why does a change by $\\varepsilon h$ make no difference in the first order at the best path?",
           "choices": [
-            "When the dynamics $f$ is linear",
-            "When the control set $U$ is open and the dynamics is $\\dot x = u$ (control equals velocity)",
-            "When the terminal cost $\\Phi$ vanishes",
-            "When the running cost $L$ is quadratic"
+            "Because $h$ is small.",
+            "Because $J$ is linear.",
+            "Because otherwise a small $\\varepsilon$ of one sign would make $J$ smaller.",
+            "Because the path is straight."
           ],
-          "answer": 1,
-          "explain": "If $\\dot x = u$ and $U$ is open (e.g. $U=\\mathbb{R}^m$), then $u$ is just $\\dot x$ with no constraint, and the cost $\\int L(x,u,t)\\,dt$ becomes $\\int L(x,\\dot x,t)\\,dt$ — exactly the classical calculus-of-variations integrand. Euler-Lagrange $\\frac{d}{dt}\\partial_{\\dot x}L=\\partial_x L$ is the necessary condition.",
-          "hint": "The control becomes the velocity; with no constraint $U$, perturbations are free and you recover the classical setup."
+          "answer": 2,
+          "explain": "This needs both signs of $\\varepsilon$."
         },
         {
           "type": "mcq",
-          "q": "The Bolza, Mayer, and Lagrange cost formulations are interconvertible. The trick that converts a Lagrange cost $\\int_0^T L\\,dt$ to a Mayer cost $\\Phi(x(T))$ is:",
+          "q": "What is the condition at the end, if the end costs nothing and is free?",
           "choices": [
-            "Differentiate the running cost",
-            "Augment the state with a new coordinate $x_{n+1}(t)=\\int_0^t L\\,ds$ satisfying $\\dot x_{n+1}=L$",
-            "Apply Pontryagin's principle to extract a boundary term",
-            "Take the Legendre transform of $L$"
+            "$x=0$",
+            "$\\frac{\\partial L}{\\partial\\dot x}=0$",
+            "$\\frac{\\partial L}{\\partial x}=0$",
+            "$L=0$"
           ],
           "answer": 1,
-          "explain": "Add a coordinate whose ODE is exactly the running cost: $\\dot x_{n+1}=L$, $x_{n+1}(0)=0$. Then $x_{n+1}(T)=\\int_0^T L\\,dt$, and the Lagrange cost becomes a terminal evaluation on the augmented state — pure Mayer form. The reverse direction (Mayer to Lagrange) is trivial with $L\\equiv 0$."
+          "explain": "$\\frac{\\partial L}{\\partial\\dot x}=-\\Phi'$ and $\\Phi=0$."
         },
         {
           "type": "mcq",
-          "q": "Why does the Euler-Lagrange equation fail to capture the optimum when $U$ is a closed bounded set?",
+          "q": "Let $L=\\frac12\\dot x^2$. Which paths satisfy the equation of Euler and Lagrange?",
           "choices": [
-            "$L$ is no longer smooth",
-            "The variations $\\delta u$ are constrained to a cone — pointwise extremum requires $H$-maximisation over $U$, not $\\partial_u H=0$",
-            "Integration by parts no longer holds",
-            "The state $x$ becomes discontinuous"
+            "$x=\\cos t$",
+            "$x=t^2$",
+            "$x=e^t$",
+            "$x=c+dt$"
           ],
-          "answer": 1,
-          "explain": "Euler-Lagrange's $\\partial_u L = 0$-type stationarity rests on perturbing $u$ in every direction. When $u\\in U$ closed, admissible variations form a cone, not a vector space; the first-order condition becomes the variational inequality \"directional derivative non-negative in every admissible direction\" — which is Pontryagin's $H$-maximisation over $U$, possibly attained at the boundary.",
-          "hint": "Constraint qualifications change the first-order condition from an equation to an inequality — the same way KKT conditions generalise the gradient-zero rule in finite-dimensional optimisation."
+          "answer": 3,
+          "explain": "$\\frac d{dt}\\dot x=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $J=\\frac12\\int_0^1\\dot x^2dt+\\frac12x(1)^2$ and $x(0)=1$. Where does the best path end?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The path is a straight line with the slope $x(1)-1$. At the end $x(1)-1=-x(1)$.",
+          "hint": "Use the condition at the end."
+        },
+        {
+          "type": "mcq",
+          "q": "Which cost has the equation $\\ddot x=-x$?",
+          "choices": [
+            "$\\frac12(\\dot x^2-x^2)$",
+            "$\\frac12\\dot x^2+x$",
+            "$\\dot x\\,x$",
+            "$\\frac12(\\dot x^2+x^2)$"
+          ],
+          "answer": 0,
+          "explain": "$\\frac d{dt}\\dot x=-x$. This is the spring of mechanics.",
+          "hint": "Compute both sides of the equation for each cost."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the theorem not work for a car whose best push is at the limit?",
+          "choices": [
+            "The car has two numbers as its state.",
+            "The end is given.",
+            "Only changes in one direction are allowed there.",
+            "The cost is not an integral."
+          ],
+          "answer": 2,
+          "explain": "With $u=1$ one can only push less. Then the derivative need not be $0$.",
+          "hint": "Where does the proof use $\\varepsilon\\lt0$?"
         }
       ]
     },
@@ -86,40 +155,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Pontryagin's control Hamiltonian (in the maximise-$H$ convention used here) is",
+          "q": "Which control does the theorem of Pontryagin choose at each time?",
           "choices": [
-            "$H = L - \\lambda^\\top f$",
-            "$H = \\lambda^\\top f - L$",
-            "$H = \\lambda^\\top f + L$",
-            "$H = -\\lambda^\\top \\dot x$"
+            "The one with $\\frac{\\partial H}{\\partial u}=0$",
+            "The one that makes $L$ smallest",
+            "The one that makes $H$ largest",
+            "The largest allowed one"
           ],
-          "answer": 1,
-          "explain": "With the maximise-$H$ sign convention, $H(x,u,\\lambda,t) = \\lambda^\\top f(x,u,t) - L(x,u,t)$. The state-costate equations are then $\\dot x = \\partial_\\lambda H = f$ and $\\dot \\lambda = -\\partial_x H = -\\lambda^\\top\\partial_x f + \\partial_x L$, exactly Hamilton's canonical equations. Flipping signs $\\lambda\\mapsto-\\lambda$ recovers the minimise-$H$ convention."
+          "answer": 2,
+          "explain": "The derivative need not be $0$, because the best $u$ can be at the edge of $U$."
+        },
+        {
+          "type": "numeric",
+          "q": "The car starts at rest at the place $-9$, with pushes between $-1$ and $1$. What is the least time to come to rest at $0$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "Half of the way needs $\\frac{t^2}2=4.5$, so $t=3$, and the whole way $6$."
         },
         {
           "type": "mcq",
-          "q": "The Pontryagin co-state $\\lambda(t)$ evolves backward in time. The terminal condition is the *transversality condition*:",
+          "q": "Why does the push of the car change its sign at most once?",
           "choices": [
-            "$\\lambda(T) = 0$ always",
-            "$\\lambda(T) = -\\partial_x \\Phi(x^*(T))$ for free-terminal-state problems",
-            "$\\lambda(T) = x(T)$",
-            "$\\lambda(T)$ is determined by initial conditions"
+            "Because $\\lambda_2$ is a linear function of the time.",
+            "Because $\\lambda_1$ changes its sign.",
+            "Because the speed is limited.",
+            "Because the car has no more fuel."
+          ],
+          "answer": 0,
+          "explain": "$\\dot\\lambda_2=-\\lambda_1$, and $\\lambda_1$ is constant. A linear function that is not $0$ has at most one zero."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $\\dot x=u$ with $0\\le u\\le1$, and let $J=\\int_0^T u\\,dt-2x(T)$. Which control is the best?",
+          "choices": [
+            "$u=0$",
+            "$u=1$",
+            "$u=\\frac12$",
+            "Every control is equally good."
           ],
           "answer": 1,
-          "explain": "Variation $\\delta x(T)$ is free when the terminal state is unconstrained; collecting its coefficient in $\\delta\\widetilde J$ gives $\\lambda(T) + \\partial_x \\Phi(x^*(T)) = 0$, hence $\\lambda(T) = -\\partial_x \\Phi$. For a fixed terminal state $x(T)=x_T$, this transversality condition is replaced by the terminal constraint; the co-state is unconstrained at $T$ and pinned at the start by the dynamics."
+          "explain": "$H=(\\lambda-1)u$ and $\\lambda=2$ for all times. So $u=1$.",
+          "hint": "Compute $\\lambda$ first. $H$ does not depend on $x$."
         },
         {
           "type": "mcq",
-          "q": "When the control Hamiltonian $H$ is affine in $u$ on a box $U=[u_{\\mathrm{min}},u_{\\mathrm{max}}]$, the Pontryagin-optimal control $u^*(t)$ has which characteristic structure?",
+          "q": "Now the push costs $L=\\frac12u^2$, and $|u|\\le1$. What does $H=\\lambda u-\\frac12u^2$ give for $\\lambda=\\frac13$?",
           "choices": [
-            "$u^*(t)$ is constant",
-            "$u^*(t)$ is bang-bang: $u^*(t)\\in\\{u_{\\mathrm{min}},u_{\\mathrm{max}}\\}$, switching when $\\partial_u H$ crosses zero",
-            "$u^*(t) = -\\partial_u H$",
-            "$u^*(t)$ is always the midpoint $(u_{\\mathrm{min}}+u_{\\mathrm{max}})/2$"
+            "$u=1$",
+            "$u=0$",
+            "$u=-\\frac13$",
+            "$u=\\frac13$"
           ],
+          "answer": 3,
+          "explain": "The top of the parabola is at $u=\\lambda$, and this is allowed. So the best control is not always at the limit.",
+          "hint": "Where is the top of this parabola?"
+        },
+        {
+          "type": "numeric",
+          "q": "The car starts at $0$ with the speed $1$. It must come to rest, at any place. What is the least time?",
           "answer": 1,
-          "explain": "Maximising a linear function of $u$ over a box always lands at a vertex unless the coefficient is exactly zero. Hence $u^*(t)\\in\\{u_{\\mathrm{min}},u_{\\mathrm{max}}\\}$ — the *bang-bang* control law — and switches happen on the zero set of the *switching function* $\\sigma(t) = \\partial_u H(x^*,u,\\lambda^*,t)$. The minimum-time double-integrator problem is the textbook example.",
-          "hint": "Maximising a linear function over a convex polytope: the answer always lives at a vertex."
+          "tol": 0.000001,
+          "explain": "It brakes with $u=-1$.",
+          "hint": "The place does not matter."
         }
       ]
     },
@@ -128,40 +227,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Hamilton-Jacobi-Bellman equation for the value function $V(x,t)$ takes the form",
+          "q": "What is $V(x,t)$?",
           "choices": [
-            "$\\partial_t V + \\Delta V = 0$",
-            "$-\\partial_t V = \\inf_{u\\in U}\\{L(x,u,t) + \\partial_x V \\cdot f(x,u,t)\\}$",
-            "$\\partial_t V = V$",
-            "$\\partial_t V + \\partial_x V = 0$"
+            "The cost that was already paid at the time $t$",
+            "The least cost from the state $x$ at the time $t$ to the end",
+            "The best control at the time $t$",
+            "The speed at the place $x$"
           ],
           "answer": 1,
-          "explain": "Bellman's principle of optimality plus a Taylor expansion of $V(x+f\\,\\delta t,t+\\delta t)$ gives the dynamic programming PDE $-\\partial_t V = \\inf_u\\{L + \\partial_x V\\cdot f\\}$ with terminal condition $V(x,T)=\\Phi(x)$. It is first-order, nonlinear (because of the $\\inf$), and runs backward in time."
+          "explain": "It looks only at the future."
         },
         {
           "type": "mcq",
-          "q": "How does the HJB equation relate to Pontryagin's maximum principle?",
+          "q": "In the corridor the left exit costs $6$ and the right one $0$. Its length is $10$. From which place are both ways equally good?",
           "choices": [
-            "They are independent results with no formal connection",
-            "Pontryagin extremals are characteristic curves of the HJB PDE, with $\\lambda(t)=-\\partial_x V(x^*(t),t)$",
-            "HJB is a special case of Pontryagin for the linear-quadratic problem only",
-            "Pontryagin gives sufficiency; HJB gives necessity"
+            "$8$",
+            "$2$",
+            "$6$",
+            "$5$"
           ],
           "answer": 1,
-          "explain": "HJB is a first-order nonlinear PDE for $V$; its characteristics (in the method-of-characteristics sense) are the Pontryagin state-costate ODEs, with co-state $\\lambda(t)=-\\partial_x V(x^*(t),t)$. Pontryagin is necessary (every optimum is an extremal); HJB is necessary-and-sufficient (every viscosity solution = the value function) but harder to solve in high dimensions.",
-          "hint": "First-order PDEs and Hamilton's canonical ODEs: the method of characteristics is the bridge — exactly the same bridge between classical action and Hamilton-Jacobi in mechanics."
+          "explain": "$2+6=8+0$."
         },
         {
           "type": "mcq",
-          "q": "Why is the *viscosity solution* concept needed for HJB?",
+          "q": "What is the advantage of a rule $u(x,t)$ over a plan $u(t)$?",
           "choices": [
-            "Because the value function is always smooth and viscosity is just a formality",
-            "Because $V$ is generically only Lipschitz — characteristics collide, $\\partial_x V$ has shocks, and classical pointwise solutions don't exist or aren't unique",
-            "Because the equation is parabolic and viscosity stabilises numerics",
-            "Because the boundary conditions are stochastic"
+            "It is cheaper even without disturbances.",
+            "It is always bang-bang.",
+            "It needs no state.",
+            "It also knows what to do after a disturbance."
           ],
+          "answer": 3,
+          "explain": "Without disturbances both give the same path."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $\\dot x=u$, $L=\\frac12u^2$ and $\\Phi(x)=\\frac12x^2$, with one unit of time left. What is $V(2)$?",
           "answer": 1,
-          "explain": "Even for smooth $f,L,\\Phi$, the HJB value function $V$ typically has \"kink\" lines where two optimal trajectories from different directions meet — exactly the analog of shocks in conservation laws. The classical pointwise interpretation fails; the Crandall-Lions viscosity solution (test-function differential inequalities) is unique, stable under perturbation, and coincides with $V$."
+          "tol": 0.000001,
+          "explain": "With constant $u$ the cost is $\\frac12u^2+\\frac12(2+u)^2$. It is smallest for $u=-1$: $\\frac12+\\frac12=1$.",
+          "hint": "The best speed is constant. Which one?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of the test we had $\\frac d{dt}W\\ge-L$. Where does this come from?",
+          "choices": [
+            "From the fact that the minimum over $u$ is at most the value for the control that we use",
+            "From the end condition",
+            "From $L\\ge0$",
+            "From $\\partial_tW\\ge0$"
+          ],
+          "answer": 0,
+          "explain": "$-\\partial_tW=\\min_u(L+\\partial_xW\\cdot f)\\le L+\\partial_xW\\cdot f$.",
+          "hint": "Compare the minimum with one of its candidates."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function satisfies $|V'|=1$ at all places without a kink, but is not the value in the corridor for $a=b=0$?",
+          "choices": [
+            "$\\min(x,10-x)$",
+            "$x+1$ for all $x$",
+            "A zigzag line with the values $0$ at $0$, $1$ at $1$, $0$ at $2$, and so on",
+            "$\\frac{x^2}2$"
+          ],
+          "answer": 2,
+          "explain": "It has the right values at both ends and the slopes $\\pm1$, but it has kinks that point downwards. At $x=2$ it says that leaving costs nothing.",
+          "hint": "The function must have the value $0$ at both ends."
         }
       ]
     },
@@ -170,35 +304,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Plugging the quadratic ansatz $V(x,t)=\\tfrac12 x^\\top P(t)\\,x$ into the HJB equation for the linear-quadratic problem $\\dot x = Ax+Bu$, $L=\\tfrac12(x^\\top Q x + u^\\top R u)$ yields which matrix ODE for $P(t)$?",
+          "q": "Which form does the best control of the LQR problem have?",
           "choices": [
-            "$\\dot P = AP + PA^\\top$",
-            "$-\\dot P = A^\\top P + PA - PBR^{-1}B^\\top P + Q$",
-            "$\\dot P = -BR^{-1}B^\\top$",
-            "$\\dot P = Q P$"
+            "It is constant.",
+            "It is always at the limit.",
+            "It is a matrix times the state.",
+            "It depends on $x^\\top x$."
           ],
-          "answer": 1,
-          "explain": "The pointwise minimisation gives $u^*=-R^{-1}B^\\top Px$. Substituting back, the quadratic form in $x$ on each side of HJB matches if and only if $P$ satisfies the *Riccati differential equation* $-\\dot P = A^\\top P + PA - PBR^{-1}B^\\top P + Q$ with terminal condition $P(T)=S$. It runs backward in time."
+          "answer": 2,
+          "explain": "$u=-R^{-1}B^\\top P(t)\\,x$."
         },
         {
           "type": "mcq",
-          "q": "The infinite-horizon LQR optimal feedback under controllability of $(A,B)$ is given by $u^*=-R^{-1}B^\\top \\bar P\\,x$ where $\\bar P$ satisfies",
+          "q": "In which direction do we compute $P(t)$?",
           "choices": [
-            "the linear Lyapunov equation $A^\\top \\bar P + \\bar P A + Q = 0$",
-            "the algebraic Riccati equation $A^\\top \\bar P + \\bar P A - \\bar P B R^{-1}B^\\top \\bar P + Q = 0$",
-            "$\\bar P = Q + R$",
-            "$\\bar P = (A^\\top A)^{-1}Q$"
+            "From the end to the start",
+            "From the start to the end",
+            "In both directions at once",
+            "It is not computed at all."
           ],
-          "answer": 1,
-          "explain": "Setting $\\dot P = 0$ in the Riccati ODE gives the *algebraic Riccati equation*, a quadratic matrix equation. Under controllability of $(A,B)$ and observability of $(A,Q^{1/2})$, it has a unique positive semidefinite solution $\\bar P$ for which $A_{\\mathrm{cl}}=A-BR^{-1}B^\\top\\bar P$ is Hurwitz (stable). This is the steady-state LQR feedback."
+          "answer": 0,
+          "explain": "We know $P(T)=S$."
         },
         {
           "type": "numeric",
-          "q": "Scalar LQR: $\\dot x = u$ (so $A=0$, $B=1$), $Q=1$, $R=1$. Compute the algebraic Riccati root $\\bar P$.",
-          "answer": 1.0,
-          "tol": 0.01,
-          "explain": "Algebraic Riccati: $0\\cdot \\bar P + \\bar P\\cdot 0 - \\bar P^2 + 1 = 0$, so $\\bar P^2 = 1$, $\\bar P = 1$ (taking the positive root). Feedback gain $K = \\bar P/R = 1$, closed-loop pole $A_{\\mathrm{cl}} = 0 - 1 = -1$ — open-loop integrator stabilised to a stable mode by the LQR controller.",
-          "hint": "For the scalar problem the Riccati is $-\\bar P^2 + 1 = 0$; solve for the non-negative root."
+          "q": "Take $\\dot x=x+u$ and $J=\\int_0^\\infty(3x^2+0.2\\,u^2)\\,dt$. Which $k$ is the best in $u=-kx$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$1+\\sqrt{1+15}=5$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Take $\\dot x=u$ and $J=\\int_0^\\infty(4x^2+u^2)\\,dt$. Which $k$ is the best?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "With $A=0$, $B=1$, $Q=4$, $R=1$ a constant $P$ solves $P^2=4$, and $k=P$.",
+          "hint": "Write down the equation of Riccati for a constant $P$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the example $\\dot x=x+u$ the push gets extremely expensive. What happens to the best $k$?",
+          "choices": [
+            "It goes to $0$.",
+            "It goes to $1$.",
+            "It goes to infinity.",
+            "It goes to $2$."
+          ],
+          "answer": 3,
+          "explain": "$1+\\sqrt{1+\\frac3r}\\to2$. The state then shrinks as fast as it would have grown.",
+          "hint": "Use the formula for $k$ with a very large $r$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why must $R\\gt0$ hold in the theorem?",
+          "choices": [
+            "Otherwise the square $(u+Kx)^\\top R(u+Kx)$ could be $0$ or negative for other controls.",
+            "Otherwise $A$ would have no inverse.",
+            "Otherwise the state would not be a vector.",
+            "Otherwise $Q$ would be negative."
+          ],
+          "answer": 0,
+          "explain": "Also $R^{-1}$ is in the formulas.",
+          "hint": "Look at the last line of the proof."
         }
       ]
     },
@@ -206,41 +375,71 @@
       "title": "Discrete-time DP and Bellman equation",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Bellman operator $T$ on bounded value functions $V\\colon X\\to\\mathbb{R}$ is defined by $(TV)(x)=\\min_u\\{c(x,u)+\\gamma V(f(x,u))\\}$ with $\\gamma\\in[0,1)$. What metric property does $T$ enjoy?",
-          "choices": [
-            "$T$ is a $\\gamma$-contraction in $\\sup$-norm",
-            "$T$ is an isometry",
-            "$T$ is linear",
-            "$T$ is non-expansive but not contracting"
-          ],
-          "answer": 0,
-          "explain": "For any $V,V'$, $|(TV)(x)-(TV')(x)| \\le \\gamma\\|V-V'\\|_\\infty$ pointwise (proof: pick the $u^*$ optimising $TV(x)$; the inequality follows from monotonicity of $\\min$). Taking $\\sup$ over $x$ gives $\\|TV-TV'\\|_\\infty\\le\\gamma\\|V-V'\\|_\\infty$. Banach's fixed-point theorem then guarantees a unique fixed point and geometric convergence of value iteration."
+          "type": "numeric",
+          "q": "There are $20$ steps, $5$ states and $3$ controls. How many small steps does dynamic programming need at most?",
+          "answer": 300,
+          "tol": 0.000001,
+          "explain": "$20\\cdot5\\cdot3=300$. To try all ways one would need $3^{20}$, more than three billion."
         },
         {
           "type": "mcq",
-          "q": "Howard's policy iteration converges in finitely many steps on a finite state-action space because:",
+          "q": "Why is it enough to know the best rest from each next cell?",
           "choices": [
-            "The Bellman operator is linear",
-            "There are only finitely many deterministic stationary policies, and policy improvement produces a strictly better one whenever the current is suboptimal",
-            "Discount factor $\\gamma$ vanishes",
-            "Value iteration is faster"
+            "All rests cost the same.",
+            "A best way always continues with a best rest.",
+            "The first step is always the cheapest one.",
+            "The ways do not cross."
           ],
           "answer": 1,
-          "explain": "On a finite $|X|\\cdot|U|$ space, there are only $|U|^{|X|}$ deterministic stationary policies. Policy improvement either keeps the current policy (which is then optimal by the Bellman equation) or strictly decreases the value at some state — and on a finite set strict decrease can happen only finitely many times. Hence finite termination."
+          "explain": "A worse rest could be replaced."
         },
         {
           "type": "mcq",
-          "q": "For a problem with $|X|=100$ states, $|U|=4$ actions, horizon $N=20$, what is the speedup of backward dynamic programming over naïve enumeration of control sequences?",
+          "q": "At which step does the computation begin?",
           "choices": [
-            "Roughly $4^{20}/(20\\cdot 100\\cdot 4) \\approx 10^{8}$",
-            "Roughly $20$",
-            "About a factor of $100$",
-            "No speedup"
+            "At the first one",
+            "At the cheapest one",
+            "At the last one",
+            "In the middle"
           ],
-          "answer": 0,
-          "explain": "Naïve search costs $|U|^N = 4^{20}\\approx 1.1\\cdot 10^{12}$ policy evaluations. Backward DP costs $N\\cdot|X|\\cdot|U| = 20\\cdot 100\\cdot 4 = 8000$. Ratio is $\\approx 1.4\\cdot 10^{8}$ — eight orders of magnitude. This *is* Bellman's principle of optimality: subproblems are reused, never re-solved.",
-          "hint": "Compare $|U|^N$ against $N\\cdot|X|\\cdot|U|$ for the given numbers."
+          "answer": 2,
+          "explain": "At the end the values are known: $V_N=\\Phi$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "From a state one can go to $A$ for the price $4$ or to $B$ for the price $1$. The rest from $A$ costs $3$, and from $B$ it costs $8$. What is the value of the state?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "$\\min(4+3,\\,1+8)=7$.",
+          "hint": "Add price and rest for both."
+        },
+        {
+          "type": "mcq",
+          "q": "After one round with the factor $\\gamma=\\frac12$, the largest error of $V$ was $8$. How large can it be after three more rounds?",
+          "choices": [
+            "$4$",
+            "$1$",
+            "$2$",
+            "$\\frac83$"
+          ],
+          "answer": 1,
+          "explain": "$8\\cdot\\frac18=1$.",
+          "hint": "Each round multiplies the error by at most $\\gamma$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the curse of dimensionality?",
+          "choices": [
+            "The number of steps is too large.",
+            "The number of states grows extremely fast with the number of coordinates.",
+            "The costs become negative.",
+            "The best way is not unique."
+          ],
+          "answer": 1,
+          "explain": "With $100$ values for each of $10$ numbers there are $10^{20}$ states.",
+          "hint": "What must be stored for each state?"
         }
       ]
     },
@@ -249,35 +448,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For the controlled SDE $dx_t = b(x,u,t)\\,dt + \\sigma(x,u,t)\\,dW_t$, the stochastic HJB equation is",
+          "q": "You have two throws and the first one shows $3$. What is best?",
           "choices": [
-            "first-order, like deterministic HJB",
-            "second-order: $-\\partial_t V = \\inf_u\\{L + b\\cdot\\nabla V + \\tfrac12\\operatorname{tr}(\\sigma\\sigma^\\top D^2 V)\\}$",
-            "an integral equation",
-            "linear in $V$"
+            "Stop, because $3$ is safe",
+            "It makes no difference",
+            "Throw again, because the mean of a throw is $3.5$",
+            "Stop, because the next throw could be a $1$"
           ],
-          "answer": 1,
-          "explain": "Bellman's principle plus Itô's formula now produces a *second-order* PDE because $\\mathcal{L}^u\\phi = b\\cdot\\nabla\\phi + \\tfrac12\\operatorname{tr}(\\sigma\\sigma^\\top D^2\\phi)$ is the controlled-diffusion generator, carrying the Laplacian-like Itô correction $\\tfrac12\\sigma\\sigma^\\top$. The $\\sigma\\to 0$ limit recovers the first-order deterministic HJB."
+          "answer": 2,
+          "explain": "$3.5\\gt3$."
         },
         {
           "type": "mcq",
-          "q": "In Merton's portfolio problem with CRRA utility $u(c)=c^{1-\\gamma}/(1-\\gamma)$, the optimal risky fraction is $u^* = (\\mu-r)/(\\gamma\\sigma^2)$. Which striking feature does this have?",
+          "q": "What does the rule in a problem with chance look at?",
           "choices": [
-            "It depends linearly on current wealth",
-            "It is independent of wealth and horizon — only the market parameters $\\mu,r,\\sigma$ and the agent's $\\gamma$ matter",
-            "It is the constant zero",
-            "It depends on the consumption rate"
+            "Only at the start",
+            "Only at the time",
+            "At the results of the future",
+            "At the state now"
           ],
-          "answer": 1,
-          "explain": "The CRRA structure makes the value function homogeneous in wealth: $V(X)=KX^{1-\\gamma}/(1-\\gamma)$. The HJB minimisation in the risky fraction $u$ is over a quadratic in $u$ whose coefficients are wealth-independent. Hence $u^*$ is a *constant* fraction. This is Merton's celebrated result — a strong recommendation that risk allocation should stay constant rather than \"de-risk with age\" (though deviations from CRRA bring the lifecycle effect back)."
+          "answer": 3,
+          "explain": "The state contains all that matters for the future."
         },
         {
+          "type": "mcq",
+          "q": "Noise is added to the LQR problem with one number as state. What changes?",
+          "choices": [
+            "The least cost grows, but the rule stays the same.",
+            "The best rule gets stronger.",
+            "The best rule gets weaker.",
+            "Nothing changes."
+          ],
+          "answer": 0,
+          "explain": "The new term $\\sigma^2P$ does not contain $u$."
+        }
+      ],
+      "hard": [
+        {
           "type": "numeric",
-          "q": "With $\\mu-r=0.06$, $\\sigma=0.20$, $\\gamma=2$, compute Merton's $u^*$.",
-          "answer": 0.75,
-          "tol": 0.01,
-          "explain": "$u^* = 0.06/(2\\cdot 0.04) = 0.06/0.08 = 0.75$. The agent puts 75% of wealth in the risky asset. With $\\gamma=1$ (log utility) the same numbers give $u^*=1.5$ — leveraged. With $\\gamma=4$, $u^*=0.375$. Risk aversion $\\gamma$ rules the dial.",
-          "hint": "Plug into $u^*=(\\mu-r)/(\\gamma\\sigma^2)$ with $\\sigma^2=0.04$."
+          "q": "You throw a coin with the numbers $0$ and $10$ on its sides, at most twice, and may stop after the first throw. What is the best mean?",
+          "answer": 7.5,
+          "tol": 0.000001,
+          "explain": "Stop at $10$, else throw again: $\\frac12\\cdot10+\\frac12\\cdot5=7.5$.",
+          "hint": "What is the mean of the last throw?"
+        },
+        {
+          "type": "mcq",
+          "q": "You have four throws of the die. At which results do you stop after the first one?",
+          "choices": [
+            "From $4$ on",
+            "From $3$ on",
+            "Only at $6$",
+            "At $5$ and $6$"
+          ],
+          "answer": 3,
+          "explain": "The game with three throws has the mean $4.667$. This is less than $5$ and more than $4$.",
+          "hint": "Compare with the mean of the game with three throws."
+        },
+        {
+          "type": "mcq",
+          "q": "Which term does the noise add to the equation of Hamilton, Jacobi and Bellman?",
+          "choices": [
+            "$\\sigma\\,\\partial_xV$",
+            "$\\sigma^2V$",
+            "$\\frac12\\sigma^2\\,\\partial_x^2V$",
+            "$\\frac12\\sigma^2\\,\\partial_t^2V$"
+          ],
+          "answer": 2,
+          "explain": "It comes from the formula of Itô, where $(dB)^2$ counts like $dt$.",
+          "hint": "Which term does the formula of Itô have in addition to the chain rule?"
         }
       ]
     }
