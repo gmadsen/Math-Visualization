@@ -19,7 +19,7 @@
 // schema (steps / durationMs / loop), validated against ./schema.json.
 
 export function renderMarkup(params) {
-  const { widgetId, svgId, outputId, title, hint, steps = 120 } = params;
+  const { widgetId, svgId, outputId, title, hint, steps = 120, legend = [] } = params;
   const viewBox = params.viewBox || '0 0 640 380';
   const svgWidth = params.svgWidth != null ? params.svgWidth : 640;
   const svgHeight = params.svgHeight != null ? params.svgHeight : 380;
@@ -27,10 +27,15 @@ export function renderMarkup(params) {
   const playLabel = params.playLabel || '▶ Play';
   const outputInitial = params.outputInitial != null ? params.outputInitial : '&nbsp;';
   const hintHtml = hint ? `<div class="hint">${hint}</div>` : '';
+  // Under the drawing, not in it: on a phone the drawing is shrunk to fit and the legend must stay readable.
+  const legendHtml = legend.length
+    ? `  <div class="row">` + legend.map((l) => `<span><span aria-hidden="true" style="display:inline-block;width:1.4em;height:${l.mark === 'bar' ? '.6em' : '3px'};margin-right:.4em;vertical-align:middle;background:var(--${l.color})${l.mark === 'bar' ? ';opacity:.55' : ''}"></span>${l.label}</span>`).join('') + `</div>\n`
+    : '';
   return (
     `<div class="widget" id="${widgetId}">\n` +
     `  <div class="hd"><div class="ttl">${title}</div>${hintHtml}</div>\n` +
-    `  <svg id="${svgId}" viewBox="${viewBox}" width="${svgWidth}" height="${svgHeight}"><title>${svgTitle}</title></svg>\n` +
+    `  <svg id="${svgId}" viewBox="${viewBox}" width="${svgWidth}" height="${svgHeight}" data-fit="whole"><title>${svgTitle}</title></svg>\n` +
+    legendHtml +
     `  <div class="row">\n` +
     `    <button id="${widgetId}-play" type="button" aria-pressed="false">${playLabel}</button>\n` +
     `    <input id="${widgetId}-scrub" type="range" min="0" max="${steps}" value="0" step="1" aria-label="Scrub timeline" style="flex:1">\n` +
