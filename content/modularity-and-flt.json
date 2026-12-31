@@ -4,99 +4,50 @@
   "katexMacros": {
     "\\GL": "\\operatorname{GL}"
   },
-  "css": "  table.plain td.match{color:var(--green)}",
-  "hero": "<section class=\"hero\">\n  <h1>Modularity and Fermat's Last Theorem</h1>\n  <p class=\"sub\">Three ideas, one proof. A phantom solution $a^p + b^p = c^p$ conjures an elliptic curve so peculiar that modularity and level-lowering cannot both accommodate it. The contradiction that closes the tile is Wiles' theorem; the lever that flips the key is Ribet's. &nbsp;<a href=\"./capstone-flt-story.html\" style=\"color:var(--yellow)\">Story →</a></p>\n  <p class=\"small\">Prerequisites: <a href=\"./elliptic-curves.html\">elliptic curves</a>, <a href=\"./modular-forms.html\">modular forms</a>, <a href=\"./galois-representations.html\">Galois representations</a>, <a href=\"./L-functions.html\">$L$-functions</a>.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Modularity and Fermat's Last Theorem</h1>\n  <p class=\"sub\">The equation $a^p+b^p=c^p$ speaks only about whole numbers. The proof that it has no solution goes a long way around: from a solution to an elliptic curve, from the curve to a modular form, and from there to a form that cannot exist. We follow this way step by step. For the people and the years, read <a href=\"./capstone-flt-story.html\">the story of the proof</a>.</p>\n</section>",
   "sections": [
     {
       "id": "frey",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"frey\">\n<h2>1. The Frey curve</h2>\n\n<p>Suppose, for contradiction, that there are pairwise coprime nonzero integers $a, b, c$ and a prime $p \\ge 5$ with\n$$a^p + b^p = c^p.$$\nGerhard Frey's 1985 insight was that this hypothetical triple gives rise to a very concrete elliptic curve:\n$$E_{a,b,c}: \\ y^2 \\ =\\ x\\,(x - a^p)\\,(x + b^p).$$\nIf $a^p + b^p = c^p$, then the three roots $0,\\, a^p,\\, -b^p$ of the right-hand side have pairwise differences $a^p,\\, b^p,\\, a^p + b^p = c^p$ — every gap between roots is itself a perfect $p$-th power. That is the hidden piece of multiplicative structure baked into the curve.</p>\n\n<p>The curve's <strong>discriminant</strong> is the square of the product of root differences (times a standard factor). Here the differences are $a^p,\\, b^p,\\, a^p + b^p = c^p$, giving\n$$\\Delta(E_{a,b,c}) \\ =\\ 16\\,(a^p \\, b^p \\, c^p)^2 \\ =\\ 16\\,(abc)^{2p}.$$\nPassing to a minimal Weierstrass model absorbs a factor of $2^8$, leaving the cleaner formula\n$$\\Delta \\ =\\ \\frac{(abc)^{2p}}{2^{8}}.$$</p>\n\n<div class=\"note\"><strong>Frey's key observation.</strong> At every odd prime $\\ell \\mid abc$, the discriminant has multiplicity $2p$ — a perfect square, in fact a perfect $2p$-th power. Tate's algorithm then says $E$ has <em>multiplicative</em> reduction at $\\ell$: the reduction mod $\\ell$ is a nodal cubic, not a cusp. So $E$ is <strong>semistable</strong> away from $2$, and its conductor $N_E$ is squarefree outside $2$.</div>\n\n<p>Semistability is a very strong regularity condition on an elliptic curve. It means the $\\ell$-adic Galois representation $\\overline\\rho_{E,p}: G_\\mathbb{Q} \\to \\mathrm{GL}_2(\\mathbb{F}_p)$ is <em>unramified</em> at every odd $\\ell \\nmid N_E$ and tamely ramified with a very simple shape at the bad primes. This tame ramification is the hook that Ribet's theorem in §3 will exploit.</p>\n\n<p>There is a second piece of structure: the three <strong>2-torsion</strong> points $(0,0),\\ (a^p, 0),\\ (-b^p, 0)$ are all rational, so $E[2](\\mathbb{Q}) \\cong (\\mathbb{Z}/2)^2$. The mod-2 Galois representation is already trivial, and the mod-$p$ representation $\\overline\\rho_{E,p}$ is the interesting one.</p>\n\n"
+          "html": "<section id=\"frey\">\n<h2>1. From a solution to a curve</h2>\n<p>Fermat claimed that $a^n+b^n=c^n$ has no solution in positive whole numbers if $n\\gt2$. It is enough to look at special exponents. Each $n\\gt2$ is divisible by $4$ or by an odd prime, and a solution for $n=mk$ gives one for $k$, because $a^{mk}=(a^m)^k$. Fermat himself settled the exponent $4$, and Euler the exponent $3$. So let $p\\ge5$ be a prime number, and suppose that</p>\n<p style=\"text-align:center\">$\\displaystyle a^p+b^p=c^p$</p>\n<p>with $abc\\ne0$. We also allow negative numbers. If a number divides two of $a,b,c$, it divides the third. So we can assume that they have no common factor. Then exactly one of them is even.</p>\n<p>We can move terms from one side to the other, because $(-a)^p=-a^p$. So we may assume that $b$ is even. If we change the signs of all three numbers, $a^p$ changes its remainder modulo $4$ from $1$ to $3$ or back. So we may also assume that $a^p$ has the remainder $3$. Now write down the curve</p>\n<p style=\"text-align:center\">$\\displaystyle E:\\quad y^2=x\\,(x-a^p)\\,(x+b^p) .$</p>\n<p>This is the <strong>Frey curve</strong>. It is <a href=\"./elliptic-curves.html\">an elliptic curve</a>, because the three roots $0,\\ a^p,\\ -b^p$ are different. Their differences are $a^p$, $b^p$ and $c^p$. That is why the equation of Fermat is hidden in it.</p>\n<p>We can make such a curve from each sum of coprime numbers $a+b=c$, with $a$ and $b$ in place of $a^p$ and $b^p$. We always take $16\\mid b$. An odd prime is <strong>bad</strong> for the curve if two of the roots become equal modulo this prime. The prime $2$ needs a better equation, which comes below. To measure how bad it is, we use the <strong>discriminant</strong>. In the best equation with whole coefficients it is</p>\n<p style=\"text-align:center\">$\\displaystyle \\Delta=\\frac{(abc)^2}{2^8} .$</p>\n<p>The product of the bad primes is the <strong>conductor</strong> $N$. In the figure you see the exponent of each prime in $\\Delta$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "frey-planes",
           "params": {
-            "widgetId": "w-frey",
-            "title": "Widget 1 · Frey curve explorer",
-            "hint": "sliders for $a, b$; dropdown for exponent $p$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"fr-a\">$a$</label><input id=\"fr-a\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"3\"><span id=\"fr-aVal\" class=\"pill\">3</span>\n    <label for=\"fr-b\">$b$</label><input id=\"fr-b\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"4\"><span id=\"fr-bVal\" class=\"pill\">4</span>\n    <label for=\"fr-p\">$p$</label>\n    <select id=\"fr-p\"><option>3</option><option selected>5</option><option>7</option><option>11</option></select>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "fr-svg",
-                "viewBox": "0 0 640 260",
-                "width": 640,
-                "height": 260
-              },
-              {
-                "kind": "readout",
-                "id": "fr-out",
-                "content": "…"
-              }
-            ],
-            "bodyScript": "  const aSl=$('#fr-a'), bSl=$('#fr-b'), pSel=$('#fr-p');\n  const aV=$('#fr-aVal'), bV=$('#fr-bVal');\n  const svg=$('#fr-svg'), out=$('#fr-out');\n  function draw(){\n    const a=+aSl.value, b=+bSl.value, p=+pSel.value;\n    aV.textContent=a; bV.textContent=b;\n    const A = Math.pow(a,p), B = Math.pow(b,p);\n    const C = Math.pow(A+B, 1/p);       // numerical c (not integer)\n    const logDelta = 2*p*Math.log10(a*b*C) - 8*Math.log10(2);\n    // roots: x = -B, 0, A.   domain [-B-1, A+1]\n    svg.innerHTML='';\n    const W=640, H=260, pad=30;\n    const xmin=-B-1, xmax=A+1;\n    // If too extreme, compress via signed log\n    const sx = v => {\n      const s = Math.sign(v), lv = s*Math.log10(1+Math.abs(v));\n      return lv;\n    };\n    const u0=sx(xmin), u1=sx(xmax);\n    const X = v => pad + (sx(v)-u0)/(u1-u0) * (W-2*pad);\n    // y axis: f(x)=x(x-A)(x+B); sample to find range of y=±sqrt(f)\n    const N=400;\n    let ymax=1;\n    const xs=[], fs=[];\n    for(let i=0;i<=N;i++){\n      const t=i/N; const x = xmin + t*(xmax-xmin);\n      const f = x*(x-A)*(x+B);\n      xs.push(x); fs.push(f);\n      if(f>0) ymax = Math.max(ymax, Math.sqrt(f));\n    }\n    ymax = Math.max(ymax, 1);\n    const Y = y => H/2 - (y/ymax)*(H/2 - pad);\n    // axes\n    svg.appendChild(SVG('line',{x1:pad,y1:H/2,x2:W-pad,y2:H/2,stroke:'var(--line)'}));\n    // roots as yellow dots + labels\n    [[-B,'−bᵖ'],[0,'0'],[A,'aᵖ']].forEach(([v,lab])=>{\n      svg.appendChild(SVG('circle',{cx:X(v),cy:H/2,r:4,fill:'var(--yellow)'}));\n      const t=SVG('text',{x:X(v),y:H/2+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent = lab;\n      svg.appendChild(t);\n    });\n    // curve: upper branch where f>=0, then lower branch\n    let dU='', dL='';\n    let upOpen=false, lowOpen=false;\n    for(let i=0;i<xs.length;i++){\n      const x=xs[i], f=fs[i];\n      if(f>=0){\n        const yy=Math.sqrt(f);\n        const px=X(x), pyU=Y(yy), pyL=Y(-yy);\n        dU += (upOpen?' L':'M')+px+' '+pyU;\n        dL += (lowOpen?' L':'M')+px+' '+pyL;\n        upOpen=true; lowOpen=true;\n      } else { upOpen=false; lowOpen=false; }\n    }\n    svg.appendChild(SVG('path',{d:dU,fill:'none',stroke:'var(--cyan)','stroke-width':1.8}));\n    svg.appendChild(SVG('path',{d:dL,fill:'none',stroke:'var(--cyan)','stroke-width':1.8}));\n    // legend\n    const lg=SVG('text',{x:W-pad,y:20,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    lg.textContent = 'E : y² = x(x − aᵖ)(x + bᵖ)';\n    svg.appendChild(lg);\n\n    out.textContent =\n      `a=${a},  b=${b},  p=${p}\\n`+\n      `aᵖ = ${A}    bᵖ = ${B}    cᵖ = aᵖ+bᵖ = ${A+B}    c ≈ ${C.toFixed(4)}\\n`+\n      `2-torsion: (0,0),  (aᵖ,0) = (${A},0),  (−bᵖ,0) = (${-B},0)\\n`+\n      `Δ = (abc)^{2p}/2^{8}   →   log₁₀ Δ ≈ ${logDelta.toFixed(2)}\\n`+\n      `(semistable away from 2; conductor N_E squarefree outside 2)`;\n  }\n  aSl.oninput=draw; bSl.oninput=draw; pSel.onchange=draw;\n  draw();"
+            "widgetId": "w-mf-abc",
+            "title": "From a sum to a curve",
+            "hint": "choose $a$ and $b$",
+            "figure": "abc",
+            "controls": "<div class=\"row\"><label for=\"mf-a\">$a$</label><input id=\"mf-a\" type=\"range\" min=\"0\" max=\"14\" step=\"1\" value=\"4\" aria-label=\"The odd number a\"><span id=\"mf-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mf-b\">$b$</label><input id=\"mf-b\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"0\" aria-label=\"The even number b\"><span id=\"mf-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-frey"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">The discriminant $\\Delta = (abc)^{2p}/2^{8}$ stores the <em>arithmetic</em> of the hypothetical triple. Each odd prime $\\ell \\mid abc$ appears in $\\Delta$ with exponent $2p$: a perfect square (even, so multiplicative reduction) and a perfect $p$-th power (hence invisible to $\\overline\\rho_{E,p}$ away from its $\\ell$-adic inertia). These two facts together are what makes the Frey curve a fixed point of Ribet's knife: each odd bad prime is both <strong>present in the conductor</strong> and <strong>removable in the level</strong>. The calculator below makes the bookkeeping explicit.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-cond",
-            "title": "Widget 1b · Frey conductor calculator",
-            "hint": "enter $a, b$; read off $N_E$, bad primes, and the level-lowering target",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"cd-a\">$a$</label><input id=\"cd-a\" type=\"number\" min=\"1\" max=\"999\" step=\"1\" value=\"5\" style=\"width:5.5rem\">\n    <label for=\"cd-b\">$b$</label><input id=\"cd-b\" type=\"number\" min=\"1\" max=\"999\" step=\"1\" value=\"12\" style=\"width:5.5rem\">\n    <label for=\"cd-p\">$p$</label>\n    <select id=\"cd-p\"><option>3</option><option selected>5</option><option>7</option><option>11</option></select>\n    <label for=\"cd-preset\">preset</label>\n    <select id=\"cd-preset\">\n      <option value=\"\">(custom)</option>\n      <option value=\"3,5\">a=3, b=5 (Euler-style near-miss)</option>\n      <option value=\"7,9\">a=7, b=9</option>\n      <option value=\"12,35\">a=12, b=35 (mostly-coprime, many bad primes)</option>\n      <option value=\"27,84\">a=27, b=84 (not coprime — flag)</option>\n      <option value=\"5,12\">a=5, b=12 (two odd bad primes: 3, 5)</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "cd-svg",
-                "viewBox": "0 0 640 200",
-                "width": 640,
-                "height": 200
-              },
-              {
-                "kind": "readout",
-                "id": "cd-out",
-                "content": "…"
-              },
-              {
-                "kind": "raw",
-                "html": "<p class=\"small\">$N_E$ is computed as $2 \\cdot \\prod_{\\ell \\mid abc,\\ \\ell\\text{ odd}} \\ell$ (the semistable-squarefree-outside-2 rule). The ramification at $2$ can grow to $\\mathrm{ord}_2(N_E) \\le 8$ in the worst cases; here we cap it at the semistable value.</p>"
-              }
-            ],
-            "bodyScript": "  const aI=$('#cd-a'), bI=$('#cd-b'), pSel=$('#cd-p'), pre=$('#cd-preset');\n  const svg=$('#cd-svg'), out=$('#cd-out');\n  // small-prime sieve\n  const PRIMES = (()=>{ const lim=2000, ok=new Array(lim+1).fill(true); ok[0]=ok[1]=false;\n    for(let i=2;i*i<=lim;i++) if(ok[i]) for(let j=i*i;j<=lim;j+=i) ok[j]=false;\n    return ok.map((v,i)=>v?i:-1).filter(i=>i>0);\n  })();\n  function factor(n){\n    n = Math.abs(n|0);\n    const f = {};\n    if(n<=1) return f;\n    for(const q of PRIMES){\n      if(q*q>n) break;\n      while(n%q===0){ f[q]=(f[q]||0)+1; n=n/q; }\n    }\n    if(n>1) f[n]=(f[n]||0)+1;\n    return f;\n  }\n  function gcd(a,b){ a=Math.abs(a|0); b=Math.abs(b|0); while(b){ [a,b]=[b,a%b]; } return a; }\n  function fmtFact(f){\n    const ks = Object.keys(f).map(k=>+k).sort((x,y)=>x-y);\n    if(!ks.length) return '1';\n    return ks.map(k => f[k]===1 ? String(k) : `${k}^${f[k]}`).join(' · ');\n  }\n  pre.addEventListener('change', ()=>{\n    const v = pre.value; if(!v) return;\n    const [x,y] = v.split(',').map(s=>+s);\n    aI.value = x; bI.value = y; draw();\n  });\n  function draw(){\n    const a=Math.max(1,Math.min(999,+aI.value||1));\n    const b=Math.max(1,Math.min(999,+bI.value||1));\n    const p=+pSel.value;\n    const g = gcd(a,b);\n    const c = a+b;                              // integer stand-in for c = (a^p+b^p)^{1/p}; we only need primes dividing abc\n    const fa = factor(a), fb = factor(b), fc = factor(c);\n    // odd primes dividing abc:\n    const oddSupport = new Set();\n    for(const f of [fa,fb,fc]) for(const q of Object.keys(f)){ const Q=+q; if(Q!==2) oddSupport.add(Q); }\n    const oddList = [...oddSupport].sort((x,y)=>x-y);\n    // conductor (semistable model): N_E = 2 * prod(odd bad primes)\n    const N = 2 * oddList.reduce((s,q)=>s*q, 1);\n\n    // draw a linear \"factor tower\": primes as boxes along a number line, with exponent 2p shown\n    svg.innerHTML='';\n    const W=640, H=200, pad=40;\n    // headline: Δ = (abc)^{2p}/2^8, conductor below\n    const hd = SVG('text',{x:W/2, y:24, 'text-anchor':'middle','font-size':13, fill:'var(--mute)'});\n    hd.textContent = `Δ = (abc)^{2p}/2^{8}    with abc = ${a}·${b}·${c} = ${a*b*c}`;\n    svg.appendChild(hd);\n\n    // top row: the primes from factor(abc) with combined exponents (scaled by 2p for odd, and the raw exponent − 8/p-ish shown schematically for 2)\n    const abcF = {};\n    for(const f of [fa,fb,fc]) for(const [q,e] of Object.entries(f)){ abcF[q]=(abcF[q]||0)+e; }\n    const qs = Object.keys(abcF).map(k=>+k).sort((x,y)=>x-y);\n    const box = 72, gap = 14;\n    const total = qs.length*box + Math.max(qs.length-1,0)*gap;\n    let x0 = (W-total)/2;\n    qs.forEach((q,i)=>{\n      const ex = abcF[q];\n      const isTwo = (q===2);\n      const cx = x0 + i*(box+gap) + box/2;\n      const color = isTwo ? 'var(--pink)' : 'var(--cyan)';\n      svg.appendChild(SVG('rect',{x:cx-box/2, y:50, width:box, height:52, rx:6,\n        fill:'var(--panel2)', stroke:color, 'stroke-width':1.5}));\n      const t1 = SVG('text',{x:cx, y:72, 'text-anchor':'middle','font-size':14, fill:color,'font-weight':600});\n      t1.textContent = 'ℓ = '+q;\n      svg.appendChild(t1);\n      const t2 = SVG('text',{x:cx, y:92, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n      t2.textContent = isTwo ? `v_2(abc)=${ex}` : `v_ℓ(Δ)=${2*p*ex}`;\n      svg.appendChild(t2);\n      // exponent decoration: odd primes carry an exponent that is a multiple of 2p → double circle\n      if(!isTwo){\n        svg.appendChild(SVG('circle',{cx, cy:50-6, r:6, fill:'var(--cyan)','opacity':0.35}));\n        svg.appendChild(SVG('circle',{cx, cy:50-6, r:3, fill:'var(--cyan)'}));\n      }\n    });\n\n    // bottom: conductor formula\n    const cond = SVG('text',{x:W/2, y:135, 'text-anchor':'middle','font-size':14, fill:'var(--yellow)','font-weight':600});\n    cond.textContent = `N_E  =  2 · ${oddList.length?oddList.join(' · '):'1'}  =  ${N}`;\n    svg.appendChild(cond);\n\n    const ribetTarget = SVG('text',{x:W/2, y:160, 'text-anchor':'middle','font-size':12, fill:'var(--green)'});\n    ribetTarget.textContent = oddList.length\n      ? `Ribet strips ${oddList.length} odd prime${oddList.length>1?'s':''} → target level = 2`\n      : `Already at level 2 — nothing to strip.`;\n    svg.appendChild(ribetTarget);\n\n    const flt = SVG('text',{x:W/2, y:184, 'text-anchor':'middle','font-size':12, fill:'var(--pink)','font-style':'italic'});\n    flt.textContent = 'dim S_2(Γ_0(2)) = 0 → no such newform exists → no (a,b,c,p) triple exists';\n    svg.appendChild(flt);\n\n    // readout\n    const notCo = (g!==1);\n    const parts = [];\n    parts.push(`a = ${a}   =  ${fmtFact(fa)||'1'}`);\n    parts.push(`b = ${b}   =  ${fmtFact(fb)||'1'}`);\n    parts.push(`c = a+b = ${c}   =  ${fmtFact(fc)||'1'}     (primes dividing c shown as proxy for c^p)`);\n    parts.push(`gcd(a,b) = ${g}${notCo?'  ⚠ a,b not coprime — FLT reduces to the coprime case, so the widget warns but still computes':''}`);\n    parts.push(`odd primes dividing abc : ${oddList.length?oddList.join(', '):'(none)'}`);\n    parts.push(`bad reduction primes of E_{a,b,c}: { 2, ${oddList.join(', ')} }`);\n    parts.push(`Δ prime factorization (symbolic):  2^{v_2(abc)·2p − 8} · ${oddList.map(q=>`${q}^{${2*p*(abcF[q]||0)}}`).join(' · ')||'1'}`);\n    parts.push(`conductor N_E = 2 · ∏(odd ℓ | abc) ℓ = ${N}`);\n    parts.push(`Ribet goal: level ${N} → … → 2.  Target space S_2(Γ_0(2)) is empty, so the chain cannot terminate.`);\n    parts.push(`VERDICT: the hypothetical Frey curve for (a,b,p) = (${a},${b},${p}) would be modular (Wiles §2) yet force level-lowering to the empty space S_2(Γ_0(2)) — contradiction.`);\n    out.textContent = parts.join('\\n');\n  }\n  aI.addEventListener('input',draw); bI.addEventListener('input',draw); pSel.addEventListener('change',draw);\n  draw();"
-          }
+          "html": "<p>Where does $2^8$ come from? The first equation has the discriminant $16(abc)^2$. Put $x=4X$ and $y=8Y+4X$ and divide by $64$:</p>\n<p style=\"text-align:center\">$\\displaystyle Y^2+XY=X^3+\\frac{b-a-1}4\\,X^2-\\frac{ab}{16}\\,X .$</p>\n<p>The coefficients are whole numbers, because $a$ has the remainder $3$ modulo $4$ and $16$ divides $b$. The change divides the discriminant by $2^{12}$, and $16/2^{12}=1/2^8$. In this equation the prime $2$ is only bad if $32$ divides $b$.</p>\n<p>At each bad prime just two roots come together, never all three, since $a$ and $b$ have no common factor. The curve modulo this prime has a double point with two different tangents, a <em>node</em>. A curve for which all bad primes are of this kind is called <strong>semistable</strong>. For a semistable curve the conductor is exactly the product of the bad primes. In general there may be higher powers in it.</p>\n<p>For a solution of Fermat's equation we get</p>\n<p style=\"text-align:center\">$\\displaystyle \\Delta=\\frac{(abc)^{2p}}{2^8} .$</p>\n<p>So for each odd prime the exponent in $\\Delta$ is divisible by $p$. For true sums $a+b=c$ this almost never happens. Frey suspected in 1984 that such a curve is too strange to exist. (Hellegouarch had studied these curves already around 1970.) But what exactly is wrong with it?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-cond"
+          "type": "quiz",
+          "concept": "frey-curve",
+          "html": "<div class=\"quiz\" data-concept=\"frey-curve\"></div>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -108,20 +59,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./modularity-and-flt.html#modularity\">Modularity and FLT</a> · Modularity theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./modularity-and-flt.html#torsion\">Modularity and FLT</a> · What the p-torsion can see</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "frey-curve",
-          "html": "<div class=\"quiz\" data-concept=\"frey-curve\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -130,43 +76,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"modularity\">\n<h2>2. The modularity theorem</h2>\n\n<p>The punchline of the second half of the 20th century in arithmetic:</p>\n\n<div class=\"ok\"><strong>Modularity theorem</strong> (Wiles + Taylor–Wiles 1995, semistable; Breuil–Conrad–Diamond–Taylor 2001, general). Let $E/\\mathbb{Q}$ be an elliptic curve of conductor $N_E$. Then there exists a weight-2 newform $f_E \\in S_2(\\Gamma_0(N_E))$ such that\n$$a_p(E) \\ =\\ a_p(f_E) \\qquad \\text{for every prime } p \\nmid N_E,$$\nwhere $a_p(E) = p + 1 - \\#E(\\mathbb{F}_p)$ is the Frobenius trace and $a_p(f_E)$ is the $p$-th Fourier coefficient of $f_E$.</div>\n\n<p>The correspondence is extraordinary: on the left, an algebraic object (points on a cubic mod $p$); on the right, a transcendental one (a holomorphic function on the upper half-plane). Modularity says the two bookkeepers agree — and more than agree, they are two descriptions of a single Galois representation\n$$\\rho_{E,\\ell}: G_\\mathbb{Q} \\to \\mathrm{GL}_2(\\mathbb{Q}_\\ell)$$\nwith the same characteristic polynomial of Frobenius on both sides.</p>\n\n<p>The simplest nontrivial example is the curve $E: y^2 + y = x^3 - x^2$ of conductor $N_E = 11$ (Cremona label <code>11a1</code>). Its newform is the eta quotient\n$$f_E(\\tau) \\ =\\ \\eta(\\tau)^2\\,\\eta(11\\tau)^2 \\ =\\ q\\prod_{n\\ge 1}(1-q^n)^2(1-q^{11n})^2,$$\nwhose $q$-expansion we can match term-by-term with Frobenius traces computed by counting points on $E \\bmod p$.</p>\n\n"
+          "html": "<section id=\"modularity\">\n<h2>2. Two sources for the same numbers</h2>\n<p>Let $\\ell$ be a prime that is not bad for $E$. We count the points of $E$ modulo $\\ell$, together with the point at infinity. The number is close to $\\ell+1$, and we call the difference</p>\n<p style=\"text-align:center\">$\\displaystyle a_\\ell(E)=\\ell+1-|E(\\mathbb F_\\ell)| .$</p>\n<p>By <a href=\"./elliptic-curves.html#torsion\">a theorem of Hasse</a> it lies between $-2\\sqrt\\ell$ and $2\\sqrt\\ell$. Is there a law behind these numbers? Take the curve $y^2+y=x^3-x^2$. Its only bad prime is $11$. Now multiply out the infinite product</p>\n<p style=\"text-align:center\">$\\displaystyle q\\prod_{n\\ge1}(1-q^n)^2(1-q^{11n})^2=q-2q^2-q^3+2q^4+q^5+2q^6-2q^7-\\cdots$</p>\n<p>and compare in the figure.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "frey-planes",
           "params": {
-            "widgetId": "w-mod",
-            "title": "Let the modular form count the points",
-            "hint": "read $a_p$ off the $q$-series: how many points must the curve have mod $p$?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"md-pick\">curve</label>\n    <select id=\"md-pick\"><option value=\"11a\">y² + y = x³ − x², conductor 11</option><option value=\"14a\">y² + xy + y = x³ + 4x − 6, conductor 14</option><option value=\"15a\">y² + xy + y = x³ + x² − 10x − 10, conductor 15</option><option value=\"32a\">y² = x³ − x, conductor 32</option><option value=\"36a\">y² = x³ + 1, conductor 36</option></select>\n    <label for=\"md-p\">prime $p$</label><select id=\"md-p\"></select>\n  </div>\n  <div class=\"readout\" id=\"md-q\"></div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start\">\n    <svg id=\"md-svg\" viewBox=\"0 0 345 350\" width=\"345\" height=\"350\" style=\"flex:0 1 345px\"><title>The p by p grid of pairs (x, y) mod p, with the points of the curve marked after the prediction</title></svg>\n    <div id=\"md-teach\" style=\"flex:1 1 280px\"></div>\n  </div>"
-              }
-            ],
-            "bodyScript": "  // Two independent computations: a_n from the eta product, and #E(F_p) by trying every (x, y).\n  // w = [a1, a2, a3, a4, a6]: y² + a1 xy + a3 y = x³ + a2 x² + a4 x + a6. eta: the factors η(kτ).\n  const CURVES = {\n    '11a':{w:[0,-1,1,0,0],    eta:[1,1,11,11], tex:'\\\\eta(\\\\tau)^2\\\\eta(11\\\\tau)^2', bad:[11]},\n    '14a':{w:[1,0,1,4,-6],    eta:[1,2,7,14],  tex:'\\\\eta(\\\\tau)\\\\eta(2\\\\tau)\\\\eta(7\\\\tau)\\\\eta(14\\\\tau)', bad:[2,7]},\n    '15a':{w:[1,1,1,-10,-10], eta:[1,3,5,15],  tex:'\\\\eta(\\\\tau)\\\\eta(3\\\\tau)\\\\eta(5\\\\tau)\\\\eta(15\\\\tau)', bad:[3,5]},\n    '32a':{w:[0,0,0,-1,0],    eta:[4,4,8,8],   tex:'\\\\eta(4\\\\tau)^2\\\\eta(8\\\\tau)^2', bad:[2]},\n    '36a':{w:[0,0,0,0,1],     eta:[6,6,6,6],   tex:'\\\\eta(6\\\\tau)^4', bad:[2,3]}\n  };\n  const PRIMES = [2,3,5,7,11,13,17,19,23], N = 23;\n  const pick = $('#md-pick'), pS = $('#md-p'), qOut = $('#md-q'), svg = $('#md-svg');\n  // The exponents 24 | Σk make the leading power q^1: η-product = q · ∏ ∏ (1 − q^{kn}).\n  function series(eta){\n    const c = new Array(N).fill(0); c[0] = 1;\n    for(const k of eta) for(let n = k; n < N; n += k) for(let i = N - 1; i >= n; i--) c[i] -= c[i - n];\n    return c;                         // c[i] is the coefficient of q^{i+1}\n  }\n  function points(w,p){\n    const [a1,a2,a3,a4,a6] = w, out = [], m = v => ((v % p) + p) % p;\n    for(let x = 0; x < p; x++) for(let y = 0; y < p; y++)\n      if(m(y*y + a1*x*y + a3*y - (x*x*x + a2*x*x + a4*x + a6)) === 0) out.push([x,y]);\n    return out;\n  }\n  let shown = false;\n  const C = () => CURVES[pick.value], P = () => +pS.value, ap = () => series(C().eta)[P() - 1];\n  function qText(){\n    const c = series(C().eta), p = P(); let s = '';\n    c.forEach((v,i)=>{ if(!v && i + 1 !== p) return;\n      const n = i + 1, a = Math.abs(v), t = (n > 1 && a === 1 ? '' : a) + 'q' + (n > 1 ? '^{' + n + '}' : '');\n      s += (s ? ' $' + (v < 0 ? '-' : '+') + '\\\\,' : '') + (n === p ? '\\\\boxed{' + (n === 1 ? 'q' : t) + '}' : n === 1 ? 'q' : t) + '$'; });\n    setMathHTML(qOut, '$f=' + C().tex + '=' + s + ' $+\\\\cdots$');\n  }\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const p = P(), u = 290/p, X = x => 45 + (x + 0.5)*u, Y = y => 300 - (y + 0.5)*u, r = Math.min(4, u*0.18);\n    svg.appendChild(SVG('rect',{x:45,y:10,width:290,height:290,fill:'var(--inset)',stroke:'var(--line)'}));\n    for(let x = 0; x < p; x++) for(let y = 0; y < p; y++) svg.appendChild(SVG('circle',{cx:X(x),cy:Y(y),r,fill:'var(--mute)','fill-opacity':0.45}));\n    if(shown) for(const [x,y] of points(C().w,p)) svg.appendChild(SVG('circle',{cx:X(x),cy:Y(y),r:Math.min(11,u*0.42),fill:'var(--yellow)'}));\n    const t = (x,y,s) => { const e = SVG('text',{x,y,'text-anchor':'middle','font-size':14,fill:'var(--mute)'}); e.textContent = s; svg.appendChild(e); };\n    t(190,342,'x mod ' + p); t(10,160,'y');\n    if(p <= 13) for(let k = 0; k < p; k++) if(p < 8 || k % 2 === 0){ t(X(k),319,k); t(32,Y(k) + 5,k); }\n  }\n  let ask = null;\n  function start(){\n    const p = P(), a = ap(), host = $('#md-teach');\n    shown = false; host.innerHTML = '';\n    // the tempting wrong answers: sign the other way, forgetting ∞, ignoring a_p\n    const opts = [...new Set([p + 1 - a, p + 1 + a, p - a, p + 1])];\n    for(let k = 2; opts.length < 4; k++) if(!opts.includes(p + k)) opts.push(p + k);\n    opts.sort((x,y)=>x - y);\n    ask = MVTeach.commit(host, {\n      prompt:'The boxed coefficient is $a_{' + p + '}=' + a + '$. How many points does the curve have over $\\\\mathbb F_{' + p + '}$, counting the one at infinity?',\n      options:opts.map(v=>({value:v,label:String(v)})),\n      answer:()=>points(C().w,p).length + 1,\n      explain:n=>'The grid has $' + (n - 1) + '$ marked points, and $\\\\infty$ makes $' + n + '$. From the form: $p+1-a_p=' + p + '+1-(' + a + ')=' + (p + 1 - a) + '$. ' + (n === p + 1 - a ? 'They agree.' : 'They differ.'),\n      onReveal:()=>{ shown = true; draw(); }, onHide:()=>{ shown = false; draw(); }\n    });\n    qText(); draw();\n  }\n  function curve(){\n    const old = P(), good = PRIMES.filter(p=>!C().bad.includes(p));\n    pS.innerHTML = '';\n    for(const p of good){ const o = document.createElement('option'); o.value = p; o.textContent = p; pS.appendChild(o); }\n    pS.value = good.includes(old) ? old : 5;\n    if(!pS.value) pS.value = good[2];\n    start();\n  }\n  pick.addEventListener('change', curve); pS.addEventListener('change', start);\n  curve();"
+            "widgetId": "w-mf-count",
+            "title": "Count points and compare",
+            "hint": "choose the prime $\\ell$",
+            "figure": "count",
+            "controls": "<div class=\"row\"><label for=\"mf-p\">$\\ell$</label><input id=\"mf-p\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The prime ell\"><span id=\"mf-p-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mod"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#rep\">Galois representations and examples</a></li>\n    <li><a href=\"./hecke-operators.html#eigen\">Eigenforms and Euler factors</a></li>\n    <li><a href=\"./modular-forms.html#forms\">Definition of modular forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -174,11 +99,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-representations.html#mod\">Galois representations</a> · Residual reps, deformations, modularity</div>\n    <div><a href=\"./langlands-program.html#modularity\">The Langlands program</a> · Modularity: the proven $\\GL_2$ case</div>\n    <div><a href=\"./modular-curves.html#jacobian\">Modular curves</a> · The Jacobian $J_0(N)$ and Eichler–Shimura</div>\n    <div><a href=\"./modularity-and-flt.html#ribet\">Modularity and FLT</a> · Ribet's level lowering</div>\n    <div><a href=\"./modularity-and-flt.html#rt\">Modularity and FLT</a> · The R = T theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>The two numbers are equal for each prime $\\ell\\ne11$. The product is <a href=\"./modular-forms.html#forms\">a modular form</a>. It is a function $f$ on the upper half-plane with $q=e^{2\\pi i\\tau}$, and for all whole numbers $a,b,c,d$ with $ad-bc=1$ for which $11$ divides $c$, it satisfies</p>\n<p style=\"text-align:center\">$\\displaystyle f\\Bigl(\\frac{a\\tau+b}{c\\tau+d}\\Bigr)=(c\\tau+d)^2f(\\tau) .$</p>\n<p>We say that $f$ has the <strong>weight</strong> $2$ and the <strong>level</strong> $11$. For the level $N$ one asks for $N\\mid c$. We only use <strong>cusp forms</strong>. These are the forms that tend to $0$ at all <a href=\"./modular-forms.html#cusps\">cusps</a>. The forms of weight $2$ and level $N$ make a vector space of finite dimension. On it act <a href=\"./hecke-operators.html#tp\">the Hecke operators</a> $T_\\ell$. An <strong>eigenform</strong> $f=q+a_2q^2+a_3q^3+\\cdots$ is an eigenvector of all of them, and $a_\\ell$ is the eigenvalue of $T_\\ell$. So eigenforms are the second source of our numbers.</p>\n<div class=\"ok\"><strong>Modularity theorem</strong> (Wiles, Taylor and Wiles 1995 for semistable curves; Breuil, Conrad, Diamond and Taylor 2001 for all). For each elliptic curve $E$ over $\\mathbb Q$ with the conductor $N$ there is an eigenform $f$ of weight $2$ and level $N$ with\n<p style=\"text-align:center\">$\\displaystyle a_\\ell(E)=a_\\ell(f)\\quad\\text{for all primes }\\ell\\text{ that do not divide }N .$</p></div>\n<p>We say that $E$ is <strong>modular</strong>. Before the proof this was called the conjecture of Taniyama, Shimura and Weil. The other direction was known earlier: Eichler and Shimura made <a href=\"./modular-curves.html#jacobian\">an elliptic curve from each eigenform</a> of weight $2$ with rational coefficients.</p>\n<p>A consequence is that <a href=\"./L-functions.html#modularity\">the $L$-function of $E$</a> is the $L$-function of $f$. So it can be continued to all <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>. For most curves no other way to prove this is known.</p>\n<p>What does the theorem say about a Frey curve? If there is a solution of $a^p+b^p=c^p$, then there is an eigenform whose level is the product of all primes that divide $abc$. This is not yet a contradiction, because for a large level there are many forms. We need a way to make the level smaller.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -187,7 +112,84 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#rep\">Galois representations and examples</a></li>\n    <li><a href=\"./hecke-operators.html#eigen\">Eigenforms and Euler factors</a></li>\n    <li><a href=\"./modular-forms.html#forms\">Definition of modular forms</a></li>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./galois-representations.html#mod\">Galois representations</a> · Residual reps, deformations, modularity</div>\n    <div><a href=\"./langlands-program.html#modularity\">The Langlands program</a> · Modularity: the proven $\\GL_2$ case</div>\n    <div><a href=\"./modular-curves.html#jacobian\">Modular curves</a> · The Jacobian $J_0(N)$ and Eichler–Shimura</div>\n    <div><a href=\"./modularity-and-flt.html#ribet\">Modularity and FLT</a> · Ribet's theorem on the level</div>\n    <div><a href=\"./modularity-and-flt.html#rt\">Modularity and FLT</a> · The theorem R = T</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "torsion",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"torsion\">\n<h2>3. What the $p$-torsion can see</h2>\n<p>The points $P$ of $E$ with $pP=0$ form a group $E[p]\\cong(\\mathbb Z/p)^2$. Their coordinates are algebraic numbers. The group $G_{\\mathbb Q}$ of all symmetries of the algebraic numbers permutes these points, and so we get <a href=\"./galois-representations.html#tate\">a representation</a></p>\n<p style=\"text-align:center\">$\\displaystyle \\bar\\rho:G_{\\mathbb Q}\\to\\operatorname{GL}_2(\\mathbb F_p) .$</p>\n<p>A prime $\\ell$ is <strong>ramified</strong> in $\\bar\\rho$ if <a href=\"./galois-representations.html#ram\">the inertia group</a> at $\\ell$ moves some of the points. Roughly speaking, one then needs a root of $\\ell$ to write down the points. If $\\ell\\ne p$ is not a bad prime of $E$, then $\\bar\\rho$ is unramified at $\\ell$. But what happens at a bad prime?</p>\n<p>Here Tate found a beautiful description. Work with the $\\ell$-adic numbers, and let $\\bar{\\mathbb Q}_\\ell$ be <a href=\"./p-adic-numbers.html#padic-ramification\">their algebraic closure</a>. If $\\ell$ is a bad prime with a node, there is a number $u$ that is divisible by $\\ell$ such that the points of $E$ are</p>\n<p style=\"text-align:center\">$\\displaystyle \\bar{\\mathbb Q}_\\ell^*/u^{\\mathbb Z} .$</p>\n<p>So we multiply numbers and treat $u$ as $1$. (In some cases this needs an additional square root, but this one is unramified.) The highest power of $\\ell$ that divides $u$ is $\\ell^v$, where $v$ is exactly the exponent of $\\ell$ in $\\Delta$.</p>\n<p>Which elements have the order $p$? We need $z^p=1$ or $z^p=u^j$. So the $p$-torsion consists of the numbers $\\zeta^i\\,u^{j/p}$, where $\\zeta$ is a $p$-th root of $1$. The number $u^{j/p}$ is divisible by $\\ell$ exactly $\\frac{jv}p$ times. In the figure these numbers are marked on a line from $0$ to $v$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "frey-planes",
+          "params": {
+            "widgetId": "w-mf-roots",
+            "title": "Which roots are needed?",
+            "hint": "choose $p$ and the exponent $v$",
+            "figure": "roots",
+            "controls": "<div class=\"row\" id=\"mf-l\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\"><label for=\"mf-v\">$v$</label><input id=\"mf-v\" type=\"range\" min=\"1\" max=\"14\" step=\"1\" value=\"3\" aria-label=\"The exponent v\"><span id=\"mf-v-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Tate).</strong> Let $\\ell\\ne p$ be a bad prime of $E$ with a node, and let $v$ be its exponent in $\\Delta$. Then $\\bar\\rho$ is unramified at $\\ell$ exactly if $p$ divides $v$.</div>\n<p><strong>Proof.</strong> Write $u=\\ell^vw$, where $w$ is not divisible by $\\ell$. For $\\ell\\ne p$ the $p$-th roots of $1$ and of $w$ are unramified. So only $\\ell^{v/p}$ matters. If $p\\mid v$, it is a power of $\\ell$, and no symmetry moves it. If $p\\nmid v$, then $v/p$ is not a whole number. But in an unramified extension each number is divisible by $\\ell$ a whole number of times. $\\square$</p>\n<p>For $\\ell=p$ the question is different, because $\\zeta$ itself is ramified at $p$. The right condition is that $E[p]$ looks like the $p$-torsion of a curve for which $p$ is not bad. One says that $\\bar\\rho$ is <strong>finite flat</strong> at $p$. Again this holds exactly if $p\\mid v$.</p>\n<p><strong>The Frey curve.</strong> For an odd prime $\\ell$ that divides $abc$, the exponent is $v=2p\\cdot k$, where $\\ell^k$ is the power in $abc$. It is divisible by $p$! So $\\bar\\rho$ does not see this prime. For $\\ell=2$ the exponent is $2pk-8$. It is not divisible by $p$, because $p\\ge5$. We get:</p>\n<ul>\n  <li>$\\bar\\rho$ is ramified at $2$,</li>\n  <li>it is finite flat at $p$,</li>\n  <li>it is unramified at all other primes.</li>\n</ul>\n<p>The curve may have hundreds of bad primes, but its $p$-torsion hardly notices. There is a second fact. A representation is <strong>irreducible</strong> if no line in the plane is mapped to itself by all of $G_{\\mathbb Q}$. Here this follows from <a href=\"./modular-curves.html#mazur-torsion\">the work of Mazur</a> on rational points of modular curves and from an argument of Serre.</p>\n<div class=\"ok\"><strong>Theorem (Mazur, Serre).</strong> For the Frey curve of a solution with $p\\ge5$ the representation $\\bar\\rho$ on $E[p]$ is irreducible.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#ram\">Inertia, ramification, and the conductor</a></li>\n    <li><a href=\"./galois-representations.html#rep\">Galois representations and examples</a></li>\n    <li><a href=\"./modular-curves.html#mazur-torsion\">Mazur's torsion theorem via $X_1(N)$</a></li>\n    <li><a href=\"./p-adic-numbers.html#padic-ramification\">Extensions of Q_p and ramification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./modularity-and-flt.html#ribet\">Modularity and FLT</a> · Ribet's theorem on the level</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mod-p-ramification",
+          "html": "<div class=\"quiz\" data-concept=\"mod-p-ramification\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -196,127 +198,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ribet\">\n<h2>3. Ribet's level lowering and the FLT chain</h2>\n\n<p>By §1, a Fermat solution forces an elliptic curve $E_{a,b,c}$ that is semistable with conductor $N_E = 2 \\cdot \\!\\!\\!\\prod_{\\ell \\mid abc,\\ \\ell\\text{ odd}}\\!\\!\\! \\ell$. By §2, $E_{a,b,c}$ is modular: its mod-$p$ Galois representation $\\overline\\rho_{E,p}$ comes from a weight-2 newform in $S_2(\\Gamma_0(N_E))$.</p>\n\n<p>Now Ribet's theorem strips the big primes out of the level:</p>\n\n<div class=\"ok\"><strong>Ribet's level-lowering theorem (1990).</strong> If $\\overline\\rho$ is an irreducible modular mod-$p$ Galois representation arising from a newform of level $N\\ell$ (with $\\ell \\ne p$ and $\\ell \\nmid N$), and $\\overline\\rho$ is <em>unramified at the \"extra\" prime $\\ell$</em>, then $\\overline\\rho$ already arises from a newform of level $N$. For Frey's curve, the extra ramification at every odd prime $\\ell \\mid abc$ is carried entirely by a $p$-th power — it becomes invisible mod $p$, and Ribet lets us remove that $\\ell$.</div>\n\n<p>Iterating, Ribet lowers the level of $\\overline\\rho_{E_{a,b,c},p}$ all the way from $N_E$ down to $N = 2$. The representation must now come from a weight-2 newform in $S_2(\\Gamma_0(2))$.</p>\n\n<p>But the modular curve $X_0(2)$ has genus $0$, so\n$$\\dim S_2(\\Gamma_0(2)) \\ =\\ \\mathrm{genus}\\,X_0(2) \\ =\\ 0.$$\nThere is no weight-2 newform of level 2 for $\\overline\\rho$ to come from. The chain terminates in a vacancy, and the original assumption $a^p + b^p = c^p$ must have been false.</p>\n\n<div class=\"bad\"><strong>Fermat's Last Theorem.</strong> For every integer $n \\ge 3$, the equation $x^n + y^n = z^n$ has no solutions in positive integers. <span class=\"small\">(Reduction to prime exponents $p \\ge 5$ is elementary; the cases $p=3,4$ are classical.)</span></div>\n\n"
+          "html": "<section id=\"ribet\">\n<h2>4. Lower the level</h2>\n<p>Suppose that $E$ is modular, with the eigenform $f$ of level $N$. Then we have two objects for the same numbers, and $E[p]$ is described by the $a_\\ell$ modulo $p$. For $\\ell\\nmid Np$ the trace of <a href=\"./galois-representations.html#frob\">the Frobenius at $\\ell$</a> is $a_\\ell$ modulo $p$.</p>\n<p>But for $\\bar\\rho$ some of the primes in $N$ are superfluous, because it is unramified there. Serre conjectured that then there is also a form without these primes in its level. It need not be equal to $f$, but it must be congruent to $f$ modulo $p$. Ribet proved this in 1986 (the paper appeared in 1990). Here is what we need of it.</p>\n<div class=\"ok\"><strong>Theorem (Ribet).</strong> Let $E$ be a semistable modular elliptic curve with the conductor $N$, and let $p\\ge3$ be a prime for which $E[p]$ is irreducible. Remove from $N$ all primes whose exponent in $\\Delta$ is divisible by $p$, and call the result $N'$. Then there is an eigenform $g$ of weight $2$ and level $N'$ with\n<p style=\"text-align:center\">$\\displaystyle a_\\ell(g)\\equiv a_\\ell(E)\\ \\text{ modulo a prime above }p,\\quad\\text{for all }\\ell\\nmid Np .$</p></div>\n<p>The coefficients of $g$ are algebraic integers and need not be rational. That is why we need a prime ideal above $p$. The proof compares the Jacobians of different modular curves and of curves that belong to quaternion algebras.</p>\n<p>In the figure $p=5$. The first curve belongs to an imagined solution of Fermat's equation. The second one belongs to the true sum $243+16=259$. The number of independent cusp forms of weight $2$ is <a href=\"./modular-curves.html#genus\">the genus of the modular curve</a> $X_0(N)$, and it can be computed from the primes in $N$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "frey-planes",
           "params": {
-            "widgetId": "w-chain",
-            "title": "Widget 3 · The contradiction chain",
-            "hint": "click a node for the reasoning at that step",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "ch-svg",
-                "viewBox": "0 0 700 380",
-                "width": 700,
-                "height": 380
-              },
-              {
-                "kind": "readout",
-                "id": "ch-out",
-                "content": "Click any node to expand the step."
-              }
-            ],
-            "bodyScript": "  const svg=$('#ch-svg'), out=$('#ch-out');\n  const nodes = [\n    {id:'assume', x:110, y:50,  label:'Assume',\n      text:'Assume integers a,b,c pairwise coprime, p ≥ 5 prime, with a^p + b^p = c^p. We will derive a contradiction, so this assumption is false — no such triple exists.'},\n    {id:'frey',   x:350, y:50,  label:'Frey E',\n      text:'Attach the Frey curve E_{a,b,c}: y² = x(x−aᵖ)(x+bᵖ). Its three 2-torsion points are rational, and Δ(E) = (abc)^{2p}/2⁸ is a perfect 2p-th power away from 2.'},\n    {id:'semi',   x:590, y:50,  label:'semi­stable',\n      text:'At every odd prime ℓ | abc, ℓ appears in Δ with multiplicity 2p (a square). Tate\\'s algorithm → multiplicative reduction, so E is semistable. Conductor N_E is squarefree away from 2.'},\n    {id:'wiles',  x:590, y:180, label:'Wiles',\n      text:'Modularity theorem (Wiles + Taylor–Wiles, semistable case): E is modular. Its mod-p Galois representation ρ̄_{E,p} comes from a weight-2 newform in S_2(Γ_0(N_E)).'},\n    {id:'ribet',  x:350, y:180, label:'Ribet',\n      text:'Level lowering: because the ramification at every odd ℓ | abc is carried by a p-th power, ρ̄_{E,p} is unramified at ℓ mod p. Ribet\\'s theorem peels ℓ off the level. Iterating, the level drops from N_E down to 2.'},\n    {id:'empty',  x:110, y:180, label:'S₂(Γ₀(2))',\n      text:'But dim S_2(Γ_0(2)) = genus X_0(2) = 0. There is no weight-2 newform of level 2 for ρ̄_{E,p} to come from.'},\n    {id:'flt',    x:350, y:320, label:'FLT ✓',\n      text:'Contradiction. The assumption fails, so Fermat\\'s equation has no nontrivial integer solutions. QED — a 350-year proof, in one page.'},\n  ];\n  const edges = [\n    ['assume','frey'], ['frey','semi'], ['semi','wiles'],\n    ['wiles','ribet'], ['ribet','empty'], ['empty','flt'],\n  ];\n  let active=null;\n  function draw(){\n    svg.innerHTML='';\n    // edges\n    for(const [u,v] of edges){\n      const A=nodes.find(n=>n.id===u), B=nodes.find(n=>n.id===v);\n      drawArrow(svg,[A.x,A.y],[B.x,B.y],{color:'var(--violet)',markerId:'ch-arr',pad1:38,pad2:42,width:1.6});\n    }\n    // nodes\n    for(const n of nodes){\n      const hl = (n.id===active);\n      const stroke = (n.id==='flt') ? 'var(--green)'\n                   : (n.id==='empty') ? 'var(--pink)'\n                   : hl ? 'var(--yellow)' : 'var(--blue)';\n      drawNode(svg,n.x,n.y,n.label,{r:34,stroke,fontSize:12,fill:hl?'var(--tint-yellow)':'var(--panel2)'});\n      // click target\n      const r = SVG('rect',{x:n.x-40,y:n.y-40,width:80,height:80,fill:'transparent',\n        style:'cursor:pointer','data-nid':n.id});\n      svg.appendChild(r);\n    }\n  }\n  svg.addEventListener('click', e=>{\n    const t = e.target.closest('[data-nid]');\n    if(!t) return;\n    active = t.getAttribute('data-nid');\n    const n = nodes.find(x=>x.id===active);\n    out.textContent = `[${n.label}] ${n.text}`;\n    draw();\n  });\n  draw();"
+            "widgetId": "w-mf-level",
+            "title": "Lower the level",
+            "hint": "choose the curve, and tap primes to remove them",
+            "figure": "level",
+            "controls": "<div class=\"row\" id=\"mf-e\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">Curve</span><button type=\"button\" data-v=\"f\">from a solution</button><button type=\"button\" data-v=\"r\">from $243+16$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-chain"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n\n<p class=\"small\">Ribet's theorem is iterative. This final control lets you stage the level-lowering process prime-by-prime and see exactly when the target level 2 is reached.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-level",
-            "title": "Level-lowering simulator",
-            "hint": "add odd bad primes, then peel them off mod p",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>odd bad primes dividing abc</label>\n    <button class=\"lv-add\" data-q=\"3\">+3</button>\n    <button class=\"lv-add\" data-q=\"5\">+5</button>\n    <button class=\"lv-add\" data-q=\"7\">+7</button>\n    <button class=\"lv-add\" data-q=\"11\">+11</button>\n    <button id=\"lv-step\">lower one prime</button>\n    <button id=\"lv-reset\">reset</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "lv-out"
-              }
-            ],
-            "bodyScript": "  const adds=$$('.lv-add'), step=$('#lv-step'), reset=$('#lv-reset'), out=$('#lv-out');\n  let S=[];\n  function level(){ return 2*S.reduce((a,v)=>a*v,1); }\n  function draw(){ out.textContent=`Current odd support: ${S.length?S.join('·'):'(none)'}\nConductor model N_E = 2·∏ℓ = ${level()}\nRibet step removes one ℓ when ρ̄ is unramified mod p at ℓ. Goal: level 2.`; }\n  adds.forEach(b=>b.addEventListener('click',()=>{ const q=+b.dataset.q; if(!S.includes(q)) S.push(q); S.sort((a,b)=>a-b); draw(); }));\n  step.addEventListener('click',()=>{ if(S.length) S.pop(); draw(); });\n  reset.addEventListener('click',()=>{ S=[]; draw(); });\n  draw();"
-          }
+          "html": "<p>Why are there no forms of level $2$? If $f$ is a cusp form of weight $2$, then $f(\\tau)\\,d\\tau$ does not change under the maps of level $2$. So it is a holomorphic differential form on the compact surface $X_0(2)$. This surface has the genus $0$. It is <a href=\"./riemann-surfaces.html#sphere\">a sphere</a>, and on a sphere the only holomorphic differential form is $0$.</p>\n<p>The levels without cusp forms of weight $2$ are $1$ to $10$, $12$, $13$, $16$, $18$ and $25$. No elliptic curve over $\\mathbb Q$ has one of them as its conductor. The smallest conductor is $11$, the one of the curve in section 2.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-level"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Textual bookkeeping is fine, but the level-lowering process is fundamentally geometric — a chain of Hecke-algebra quotients, with an arrow at each step labelled by the prime being removed. The diagram stepper below stages that descent. At each click you watch the level drop, the residual representation $\\overline\\rho$ hold fixed, and the list of \"still ramified\" primes shrink.  The chain terminates either at the target level $N_\\infty = 2$ (contradiction) or, in the toy settings that are not FLT-flavored, at some bigger floor.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-step",
-            "title": "Widget 3b · Ribet level-lowering stepper",
-            "hint": "pick an initial conductor, click \"next step\" to peel a prime",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"st-pick\">start conductor $N_E$</label>\n    <select id=\"st-pick\">\n      <option value=\"30\" selected>N = 2·3·5 = 30</option>\n      <option value=\"42\">N = 2·3·7 = 42</option>\n      <option value=\"2310\">N = 2·3·5·7·11 = 2310</option>\n      <option value=\"6\">N = 2·3 = 6</option>\n    </select>\n    <button id=\"st-next\">next step →</button>\n    <button id=\"st-auto\">auto-run</button>\n    <button id=\"st-reset\">reset</button>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "st-svg",
-                "viewBox": "0 0 700 260",
-                "width": 700,
-                "height": 260
-              },
-              {
-                "kind": "readout",
-                "id": "st-out",
-                "content": "…"
-              },
-              {
-                "kind": "raw",
-                "html": "<p class=\"small\">Arrows are labelled by the prime $\\ell$ being removed. Each step requires that $\\overline\\rho_{E,p}$ be unramified mod $p$ at $\\ell$ — always true for the Frey curve because $v_\\ell(\\Delta) = 2p$ is a perfect $p$-th power. The terminal box is flagged red when level $2$ is reached, because $\\dim S_2(\\Gamma_0(2)) = 0$ makes that box uninhabitable.</p>"
-              }
-            ],
-            "bodyScript": "  const pick=$('#st-pick'), next=$('#st-next'), auto=$('#st-auto'), reset=$('#st-reset');\n  const svg=$('#st-svg'), out=$('#st-out');\n  let chain = []; // array of {level, odds, removed}  where odds=[odd primes still present], removed=the prime just stripped\n  let autoTimer = null;\n  function factorOdd(N){\n    const out = []; let n = Math.abs(N|0); if(n%2===0) n=n/2; // strip the 2\n    for(let q=3; q*q<=n; q+=2){ while(n%q===0){ out.push(q); n=n/q; } }\n    if(n>1) out.push(n);\n    // dedupe (semistable → squarefree)\n    return [...new Set(out)].sort((a,b)=>a-b);\n  }\n  function start(){\n    const N = +pick.value;\n    const odds = factorOdd(N);\n    chain = [{ level:N, odds, removed:null }];\n  }\n  function stepOnce(){\n    const last = chain[chain.length-1];\n    if(!last.odds.length) return; // already at level 2 (or no more odd primes)\n    // strip the largest odd prime (cosmetic — Ribet works one prime at a time; order matters for bookkeeping but not the result)\n    const odds = last.odds.slice();\n    const removed = odds.pop();\n    const level = last.level / removed;\n    chain.push({ level, odds, removed });\n  }\n  function draw(){\n    svg.innerHTML='';\n    const W=700, H=260;\n    const n = chain.length;\n    // layout: horizontal chain of boxes\n    const boxW=120, boxH=66;\n    const totalW = n*boxW + (n-1)*60;\n    const x0 = (W-totalW)/2;\n    const y = 90;\n    // arrows (behind boxes)\n    for(let i=0;i<n-1;i++){\n      const ax = x0 + i*(boxW+60) + boxW;\n      const bx = x0 + (i+1)*(boxW+60);\n      const midx = (ax+bx)/2;\n      drawArrow(svg, [ax, y+boxH/2], [bx, y+boxH/2],\n        {color:'var(--violet)', markerId:'st-arr', pad1:4, pad2:8, width:1.5, label:'drop ℓ='+chain[i+1].removed, labelSide:1});\n    }\n    // boxes\n    for(let i=0;i<n;i++){\n      const node = chain[i];\n      const bx = x0 + i*(boxW+60);\n      const atTwo = (node.level===2);\n      const stroke = atTwo ? 'var(--pink)' : (i===n-1 ? 'var(--yellow)' : 'var(--blue)');\n      svg.appendChild(SVG('rect',{x:bx, y, width:boxW, height:boxH, rx:8,\n        fill:'var(--panel2)', stroke, 'stroke-width':1.8}));\n      const t1 = SVG('text',{x:bx+boxW/2, y:y+22, 'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n      t1.textContent = 'level '+node.level;\n      svg.appendChild(t1);\n      const t2 = SVG('text',{x:bx+boxW/2, y:y+40, 'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t2.textContent = node.odds.length ? 'odd: '+node.odds.join(',') : 'odd: (none)';\n      svg.appendChild(t2);\n      const t3 = SVG('text',{x:bx+boxW/2, y:y+56, 'text-anchor':'middle','font-size':11,fill:'var(--cyan)'});\n      t3.textContent = 'ρ̄ modular';\n      svg.appendChild(t3);\n    }\n    // legend line\n    const lg = SVG('text',{x:W/2, y:30, 'text-anchor':'middle','font-size':13, fill:'var(--mute)'});\n    lg.textContent = 'ρ̄ = mod-p Galois representation of the Frey curve — fixed across the chain; only the newform level changes';\n    svg.appendChild(lg);\n\n    // termination flag\n    const last = chain[chain.length-1];\n    if(last.level===2){\n      const flag = SVG('text',{x:W/2, y:y+boxH+36, 'text-anchor':'middle','font-size':13,fill:'var(--pink)','font-weight':600});\n      flag.textContent = 'Landed at level 2 — but dim S_2(Γ_0(2)) = 0. No newform here. ✗';\n      svg.appendChild(flag);\n      const flt = SVG('text',{x:W/2, y:y+boxH+56, 'text-anchor':'middle','font-size':12,fill:'var(--green)','font-style':'italic'});\n      flt.textContent = 'Contradiction ⇒ Fermat\\u2019s last theorem.';\n      svg.appendChild(flt);\n    } else if(!last.odds.length){\n      const flag = SVG('text',{x:W/2, y:y+boxH+36, 'text-anchor':'middle','font-size':13,fill:'var(--yellow)'});\n      flag.textContent = 'No more odd primes to strip; level stabilizes at '+last.level+'.';\n      svg.appendChild(flag);\n    }\n\n    // readout\n    const lines = chain.map((c,i)=>{\n      const arrow = (i===0) ? 'start' : `via ℓ=${c.removed}`;\n      return `[step ${i}]  level=${c.level}  odd support=${c.odds.length?c.odds.join('·'):'(none)'}   (${arrow})`;\n    });\n    lines.push('');\n    if(last.level===2) lines.push('→ Ribet chain terminates in the empty space S_2(Γ_0(2)). FLT closed.');\n    else if(!last.odds.length) lines.push('→ Chain stops: no odd prime remains to strip.');\n    else lines.push('→ Click \"next step\" to remove ℓ = '+last.odds[last.odds.length-1]+' from the level.');\n    out.textContent = lines.join('\\n');\n  }\n  function stopAuto(){ if(autoTimer){ clearInterval(autoTimer); autoTimer=null; auto.classList.remove('active'); auto.textContent='auto-run'; } }\n  pick.addEventListener('change', ()=>{ stopAuto(); start(); draw(); });\n  next.addEventListener('click', ()=>{ stopAuto(); stepOnce(); draw(); });\n  reset.addEventListener('click', ()=>{ stopAuto(); start(); draw(); });\n  auto.addEventListener('click', ()=>{\n    if(autoTimer){ stopAuto(); return; }\n    auto.classList.add('active'); auto.textContent='pause';\n    autoTimer = setInterval(()=>{\n      const last = chain[chain.length-1];\n      if(!last.odds.length){ stopAuto(); return; }\n      stepOnce(); draw();\n    }, 750);\n  });\n  start(); draw();"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-step"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#mod\">Residual reps, deformations, modularity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -325,7 +234,71 @@
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Coda — beyond semistable, toward Langlands</h3>\n\n<p>Wiles' 1995 proof covered semistable elliptic curves (enough for FLT). In 2001 Breuil, Conrad, Diamond, and Taylor extended modularity to <em>every</em> elliptic curve over $\\mathbb{Q}$, completing the Shimura–Taniyama conjecture. Since then the picture has generalized spectacularly:</p>\n\n<ul>\n  <li><strong>Serre's conjecture</strong> (Khare–Wintenberger 2009): every odd, irreducible, 2-dimensional mod-$p$ Galois representation of $G_\\mathbb{Q}$ is modular.</li>\n  <li><strong>Potential modularity</strong> (Taylor and collaborators): many Galois representations become modular after restriction to a suitable totally real extension — enough for the Sato–Tate conjecture.</li>\n  <li><strong>Modularity lifting</strong>: the Wiles–Taylor technology has matured into a general method for proving modularity of $n$-dimensional Galois representations, feeding the broader Langlands program.</li>\n</ul>\n\n<p>Each of these is, at heart, a tiny echo of the same bet Wiles and Ribet won: that an arithmetic object's Galois representation is controlled by an automorphic form, and that <em>that single identification</em> is powerful enough to settle Diophantine questions that integer-by-integer chase cannot touch.</p>\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#mod\">Residual reps, deformations, modularity</a></li>\n    <li><a href=\"./modular-curves.html#genus\">Genus formulas for $X_0(N)$, $X_1(N)$, $X(N)$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./modularity-and-flt.html#chain\">Modularity and FLT</a> · The proof of Fermat's Last Theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"chain\">\n<h2>5. The proof of Fermat’s Last Theorem</h2>\n<p>Now all pieces are on the table. Which of them do we need, and where is the contradiction? In the figure each round button is a theorem. If you use it, the statement below it lights up.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "frey-planes",
+          "params": {
+            "widgetId": "w-mf-chain",
+            "title": "Which theorems are needed?",
+            "hint": "tap a letter to use the theorem",
+            "figure": "chain"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Wiles 1995).</strong> For $n\\gt2$ there are no positive whole numbers with $a^n+b^n=c^n$.</div>\n<p><strong>Proof.</strong> By section 1 it is enough to exclude a solution $a^p+b^p=c^p$ with a prime $p\\ge5$, with coprime numbers, $b$ even and $a^p$ of the remainder $3$ modulo $4$.</p>\n<ol>\n  <li>The Frey curve $E$ is semistable. Its conductor $N$ is the product of the primes in $abc$.</li>\n  <li>$E$ is modular, by the theorem of Wiles and Taylor.</li>\n  <li>$E[p]$ is irreducible, by the theorem of Mazur and Serre.</li>\n  <li>The exponent of each odd prime in $\\Delta$ is divisible by $p$, and the exponent of $2$ is not.</li>\n  <li>By the theorem of Ribet there is an eigenform of weight $2$ and level $2$.</li>\n  <li>But there are no cusp forms of weight $2$ and level $2$ except $0$, because $X_0(2)$ has the genus $0$.</li>\n</ol>\n<p>The statements 5 and 6 contradict each other. So there is no solution. $\\square$</p>\n<p>Where does the proof fail for $p=2$? It must fail, because $3^2+4^2=5^2$. One reason is that Ribet's theorem needs $p\\ge3$. And $E[2]$ is never irreducible: the three points $(0,0)$, $(a^p,0)$ and $(-b^p,0)$ are rational.</p>\n<p><strong>Another way.</strong> Serre conjectured that each odd irreducible representation $\\bar\\rho:G_{\\mathbb Q}\\to\\operatorname{GL}_2(\\bar{\\mathbb F}_p)$ comes from an eigenform, and he said which weight and level it has. Khare and Wintenberger proved this in 2009. For the Frey curve the recipe gives the weight $2$ and the level $2$ directly.</p>\n<p><strong>Checked by a computer.</strong> In September 2026 a complete proof in the language of the program Lean was <a href=\"https://www.anthropic.com/research/formalizing-fermats-last-theorem\">announced by Anthropic</a>. It was written by AI systems, and the program accepts each step. In December Andrew Sutherland <a href=\"https://math.mit.edu/~drew/flt/\">checked this on his own computers</a>. (State of December 2026.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "flt-proof",
+          "html": "<div class=\"quiz\" data-concept=\"flt-proof\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -334,44 +307,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"deformation\">\n<h2>4. Deformation rings</h2>\n\n<p>The engine that drives modularity lifting is Mazur's theory of <strong>deformations of Galois representations</strong>. Fix a residual representation\n$$\\overline\\rho : G_\\mathbb{Q} \\to \\mathrm{GL}_2(\\mathbb{F}_p)$$\n(thought of as the mod-$p$ reduction of some unknown $p$-adic lift). A <em>deformation</em> of $\\overline\\rho$ to a complete Noetherian local $\\mathbb{Z}_p$-algebra $(A, \\mathfrak{m}_A)$ with residue field $\\mathbb{F}_p$ is a continuous lift\n$$\\rho : G_\\mathbb{Q} \\to \\mathrm{GL}_2(A), \\qquad \\rho \\bmod \\mathfrak{m}_A \\ =\\ \\overline\\rho,$$\ntaken up to conjugation by $\\ker(\\mathrm{GL}_2(A) \\to \\mathrm{GL}_2(\\mathbb{F}_p))$.</p>\n\n<p>Mazur (1989) proved that — assuming $\\overline\\rho$ is absolutely irreducible — this functor $A \\mapsto \\{\\text{deformations of }\\overline\\rho\\text{ to }A\\}$ is <em>representable</em>. There is a universal complete Noetherian local ring $R^{\\mathrm{univ}}$ and a universal deformation\n$$\\rho^{\\mathrm{univ}} : G_\\mathbb{Q} \\to \\mathrm{GL}_2(R^{\\mathrm{univ}})$$\nfrom which every other deformation arises by unique base change along a ring map $R^{\\mathrm{univ}} \\to A$. The ring $R^{\\mathrm{univ}}$ is the <em>formal moduli space</em> of $p$-adic lifts of $\\overline\\rho$.</p>\n\n<div class=\"note\"><strong>Cutting down by ramification data.</strong> In practice one fixes a finite set of primes $\\Sigma$ (containing $p$ and the ramification primes of $\\overline\\rho$) and imposes local conditions at each $\\ell \\in \\Sigma$: unramified outside $\\Sigma$, ordinary at $p$, Steinberg at a Steinberg prime, etc. These cut out a quotient $R_\\Sigma$ of $R^{\\mathrm{univ}}$ — still a complete Noetherian local ring, but now with tangent space computed by a <em>Selmer group</em>\n$$\\dim_{\\mathbb{F}_p} \\mathfrak{m}_{R_\\Sigma}/(\\mathfrak{m}_{R_\\Sigma}^2, p) \\ =\\ \\dim_{\\mathbb{F}_p} H^1_\\Sigma(G_\\mathbb{Q}, \\mathrm{Ad}\\,\\overline\\rho).$$\nSelmer groups are the bookkeeping device: they count the infinitesimal directions $\\overline\\rho$ can deform subject to the chosen local conditions.</div>\n\n"
+          "html": "<section id=\"deformation\">\n<h2>6. All lifts at once</h2>\n<p>How can one prove that a curve is modular? The idea of Wiles is to begin with $E[p]$ for a small $p$. Its representation $\\bar\\rho$ takes values modulo $p$. The points of order $p^2,p^3,\\dots$ give representations modulo $p^2,p^3,\\dots$, and together they form a representation $\\rho$ over <a href=\"./p-adic-numbers.html#inv\">the $p$-adic integers</a> $\\mathbb Z_p$. So $\\rho$ is a <strong>lift</strong> of $\\bar\\rho$. Suppose that we know that $\\bar\\rho$ comes from a modular form. Can we show that all its lifts do?</p>\n<p>For this we first need an overview of all lifts. We begin with the smallest case, representations of dimension $1$. Let $p=3$, and let $\\bar\\rho$ be the trivial character, which sends everything to $1$. We look for its lifts modulo $27$, and we allow ramification only at one prime $\\ell\\ne3$. By <a href=\"./class-field-theory.html#ray\">class field theory</a> such a lift is a homomorphism from $(\\mathbb Z/\\ell)^*$ to the numbers modulo $27$ that have the remainder $1$ modulo $3$. The group $(\\mathbb Z/\\ell)^*$ has a generator. We only have to choose its image $t$, and the only condition is $t^{\\ell-1}=1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "frey-planes",
           "params": {
-            "widgetId": "w-def",
-            "title": "Widget 4 · Deformation ring dimension counter",
-            "hint": "toggle local conditions; track the Selmer dimension",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>allow ramification at $\\ell=3$?</label>\n    <button class=\"df-tog\" data-k=\"ram3\">off</button>\n    <label>allow ramification at $\\ell=5$?</label>\n    <button class=\"df-tog\" data-k=\"ram5\">off</button>\n    <label>ordinary at $p$?</label>\n    <button class=\"df-tog\" data-k=\"ord\">on</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "df-out",
-                "content": "…"
-              }
-            ],
-            "bodyScript": "  const state = { ram3:false, ram5:false, ord:true };\n  const btns = $$('.df-tog'), out = $('#df-out');\n  function render(){\n    // toy model: dim = base 0 + 1 per extra ramification prime + 1 if non-ordinary (irregular local condition)\n    let dim = 0;\n    let narr = [];\n    narr.push('Residual $\\\\overline\\\\rho$ ramified at $\\\\{2, p\\\\}$; start with trivial Selmer.');\n    if(state.ram3){ dim++; narr.push('allow ramification at 3 → +1 local tangent direction'); }\n    if(state.ram5){ dim++; narr.push('allow ramification at 5 → +1 local tangent direction'); }\n    if(!state.ord){ dim++; narr.push('drop ordinary condition at p → +1 Selmer dimension'); }\n    btns.forEach(b=>{ const k=b.dataset.k; b.textContent = state[k] ? 'on' : 'off'; b.classList.toggle('active', state[k]); });\n    out.textContent =\n      narr.map(s=>'• '+s.replace(/\\$/g,'').replace(/\\\\overline\\\\rho/g,'ρ̅').replace(/\\\\rho/g,'ρ').replace(/\\\\([{}])/g,'$1')).join('\\n') + '\\n' +\n      `Relative Selmer dim (toy count): ${dim}\\n`+\n      `R_Σ is a quotient of Z_p[[x_1,…,x_${Math.max(dim,1)}]] (dim ≤ ${dim}).`;\n  }\n  btns.forEach(b=>b.addEventListener('click',()=>{ state[b.dataset.k] = !state[b.dataset.k]; render(); }));\n  render();"
+            "widgetId": "w-mf-lifts",
+            "title": "Count the lifts of a character",
+            "hint": "choose the prime $\\ell$",
+            "figure": "lifts",
+            "controls": "<div class=\"row\"><label for=\"mf-q\">$\\ell$</label><input id=\"mf-q\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The prime ell\"><span id=\"mf-q-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-def"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Why is $R_\\Sigma$ the right object? Because modularity is, at its core, the assertion that this formal moduli space of Galois lifts is <em>not bigger than</em> the space of lifts coming from modular forms. The modular side of the equation is a <strong>Hecke algebra</strong> — and §5 forces the two rings to coincide.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#frob\">Frobenius traces and compatibility</a></li>\n    <li><a href=\"./galois-representations.html#rep\">Galois representations and examples</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -379,11 +330,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./modularity-and-flt.html#rt\">Modularity and FLT</a> · The R = T theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>Write $t=1+x$. Let $3^e$ be the highest power of $3$ that divides $\\ell-1$. Then the condition is $(1+x)^{3^e}=1$, also for other rings in place of the numbers modulo $27$. So all lifts are described by one ring:</p>\n<p style=\"text-align:center\">$\\displaystyle R=\\mathbb Z_3[[x]]\\,/\\,\\bigl((1+x)^{3^e}-1\\bigr) .$</p>\n<p>A lift with values in a ring $A$ is the same as a homomorphism $R\\to A$: we only say where $x$ goes. This works for representations of dimension $2$ too.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $\\bar\\rho:G_{\\mathbb Q}\\to\\operatorname{GL}_2(\\mathbb F_p)$ be a representation, and let $A$ be a complete Noetherian local ring with $A/\\mathfrak m=\\mathbb F_p$. A <strong>deformation</strong> of $\\bar\\rho$ to $A$ is a continuous representation $\\rho:G_{\\mathbb Q}\\to\\operatorname{GL}_2(A)$ that gives $\\bar\\rho$ modulo $\\mathfrak m$. Two of them count as the same if a matrix that is the identity modulo $\\mathfrak m$ transforms one into the other.</div>\n<p>We also fix conditions: a finite set of primes where ramification is allowed, <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a>, and the behaviour at $p$.</p>\n<div class=\"ok\"><strong>Theorem (Mazur 1989).</strong> Let $\\bar\\rho$ be absolutely irreducible, which means irreducible also over larger fields, and allow ramification only at a fixed finite set of primes. Then there are a ring $R$ and a deformation $\\rho^{\\mathrm{univ}}$ to $R$ such that each deformation to $A$ comes from exactly one homomorphism $R\\to A$.</div>\n<p>$R$ is the <strong>universal deformation ring</strong>. The theorem also holds with further conditions, such as finite flat at $p$. How large is $R$? It is a quotient of a power series ring $\\mathbb Z_p[[x_1,\\dots,x_g]]$. The smallest possible $g$ is the number of independent directions in which $\\bar\\rho$ can move a little, that is, the dimension of the space of deformations to $\\mathbb F_p[\\varepsilon]$ with $\\varepsilon^2=0$. This space is <a href=\"./group-cohomology.html\">a cohomology group</a>. The same idea appears for <a href=\"./deformation-theory.html#tangent-space\">deformations of varieties</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -392,7 +343,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#frob\">Frobenius traces and compatibility</a></li>\n    <li><a href=\"./galois-representations.html#rep\">Galois representations and examples</a></li>\n    <li><a href=\"./p-adic-numbers.html#expand\">p-adic expansions and topology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./modularity-and-flt.html#rt\">Modularity and FLT</a> · The theorem R = T</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -401,55 +372,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rt\">\n<h2>5. The R = T theorem</h2>\n\n<p>Fix the same $\\Sigma$ as in §4, and consider the <strong>Hecke algebra</strong>\n$$\\mathbb{T}_\\Sigma \\ \\subseteq\\ \\mathrm{End}_{\\mathbb{Z}_p}\\!\\big( S_2(\\Gamma_0(N_\\Sigma); \\mathbb{Z}_p)_\\mathfrak{m} \\big)$$\ngenerated by the operators $T_\\ell$ for $\\ell \\notin \\Sigma$ acting on the localization at a maximal ideal $\\mathfrak{m}$ corresponding to $\\overline\\rho$. Each system of Hecke eigenvalues in $\\mathbb{T}_\\Sigma$ gives, via Eichler–Shimura and Deligne, a Galois lift of $\\overline\\rho$ — so modular lifts of $\\overline\\rho$ are parametrized by $\\mathbb{T}_\\Sigma$.</p>\n\n<p>The universal property of $R_\\Sigma$ then produces a canonical surjection of complete Noetherian local rings\n$$\\varphi : R_\\Sigma \\ \\twoheadrightarrow\\ \\mathbb{T}_\\Sigma.$$\nSurjectivity is easy (the modular Galois representations visibly land in $R_\\Sigma$). The miracle is:</p>\n\n<div class=\"ok\"><strong>Modularity lifting (Wiles 1995, Taylor–Wiles 1995).</strong> Under mild hypotheses on $\\overline\\rho$ (irreducible, modular, odd), the map $\\varphi: R_\\Sigma \\twoheadrightarrow \\mathbb{T}_\\Sigma$ is an <em>isomorphism</em>. Equivalently, <strong>every</strong> deformation of $\\overline\\rho$ with ramification data $\\Sigma$ is modular.</div>\n\n<p>This is the celebrated \"$R = T$\" theorem. It is proved by the <strong>Taylor–Wiles patching argument</strong>: one chooses an infinite system of auxiliary sets of \"Taylor–Wiles primes\" $Q_n$ where, at each level, the augmented rings $R_{\\Sigma \\cup Q_n}$ and $\\mathbb{T}_{\\Sigma \\cup Q_n}$ acquire enough room to be isomorphic to a power series ring over $\\mathbb{Z}_p$ modulo a regular sequence of the same length. Passing to a compatible limit collapses the auxiliary primes and forces $R_\\Sigma \\cong \\mathbb{T}_\\Sigma$.</p>\n\n"
+          "html": "<section id=\"rt\">\n<h2>7. Why all lifts are modular</h2>\n<p>There is a second ring. Take the cusp forms of weight $2$ and a level that fits to our conditions. The Hecke operators $T_\\ell$ on them generate a commutative ring. We keep only the part that belongs to eigenforms congruent to $\\bar\\rho$ and call it $\\mathbb T$. A homomorphism $\\mathbb T\\to\\mathbb Z_p$ is <a href=\"./hecke-operators.html#eigen\">an eigenform</a> with coefficients in $\\mathbb Z_p$: it sends $T_\\ell$ to $a_\\ell$.</p>\n<p>So $R$ knows all lifts, and $\\mathbb T$ knows the modular ones. Suppose that $\\bar\\rho$ is modular. Then all eigenforms in $\\mathbb T$ together give a deformation of $\\bar\\rho$ to $\\mathbb T$, and so a homomorphism</p>\n<p style=\"text-align:center\">$\\displaystyle R\\to\\mathbb T .$</p>\n<p>It sends the trace of the Frobenius at $\\ell$ to $T_\\ell$. So all generators are reached, and the map is onto.</p>\n<div class=\"ok\"><strong>Theorem (Wiles, Taylor and Wiles 1995).</strong> Let $p\\ge3$, let $\\bar\\rho$ be modular, and let it stay absolutely irreducible over $\\mathbb Q(\\sqrt{\\pm p})$, where the sign is the one with $\\pm p\\equiv1$ modulo $4$. Then for suitable conditions $R\\to\\mathbb T$ is an isomorphism.</div>\n<p>This proves what we want. If $E$ is a semistable curve, the representation on its points of order $p,p^2,\\dots$ is a homomorphism $R\\to\\mathbb Z_p$. Because of $R=\\mathbb T$ it is an eigenform. Its coefficients are the $a_\\ell(E)$, so $E$ is modular.</p>\n<p>Why is the map injective? The trick is to make both rings larger. Allow ramification at $r$ more primes $\\ell_1,\\dots,\\ell_r$ with $\\ell_i\\equiv1$ modulo $p^n$. In section 6 we saw that such primes give many new lifts. If one chooses them well, one can pass to a limit for $n\\to\\infty$. In the limit</p>\n<ul>\n  <li>the first ring is a quotient of a power series ring $\\mathbb Z_p[[x_1,\\dots,x_g]]$,</li>\n  <li>the second one is finite and free over a power series ring $\\mathbb Z_p[[y_1,\\dots,y_r]]$, with one variable for each new prime.</li>\n</ul>\n<p>A power series ring over $\\mathbb Z_p$ with $n$ variables has <a href=\"./commutative-algebra.html#dim\">the dimension</a> $n+1$. The prime $p$ itself counts as one direction. In the figure you compare the two dimensions.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "frey-planes",
           "params": {
-            "widgetId": "w-rt",
-            "title": "Widget 5 · Taylor–Wiles patching",
-            "hint": "grow the auxiliary prime set and watch $R_n, T_n$ equalize",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"rt-n\">patching level $n$</label>\n    <input id=\"rt-n\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"0\">\n    <span id=\"rt-nv\" class=\"pill\">n=0</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "rt-svg",
-                "viewBox": "0 0 640 245",
-                "width": 640,
-                "height": 245
-              },
-              {
-                "kind": "readout",
-                "id": "rt-out",
-                "content": "…"
-              }
-            ],
-            "bodyScript": "  const sl=$('#rt-n'), sv=$('#rt-nv'), svg=$('#rt-svg'), out=$('#rt-out');\n  function draw(){\n    const n=+sl.value; sv.textContent='n='+n;\n    svg.innerHTML='';\n    // Tall enough for the 7 boxes of a stack at n = 6.\n    const W=640,H=245,pad=30;\n    // two stacks of boxes: R on left, T on right; each grows with n\n    const boxH = 22, gap = 4;\n    function stack(x, label, count, color){\n      const t = SVG('text',{x, y:30, 'text-anchor':'middle','font-size':14,fill:color,'font-weight':600});\n      t.textContent = label; svg.appendChild(t);\n      for(let i=0;i<count;i++){\n        svg.appendChild(SVG('rect',{x:x-60, y:50+i*(boxH+gap), width:120, height:boxH,\n          fill:'var(--panel2)', stroke:color, 'stroke-width':1.5, rx:4}));\n        const tt = SVG('text',{x, y:50+i*(boxH+gap)+boxH*0.7, 'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n        tt.textContent = (label==='R_n' ? 'x_'+(i+1) : 'T_{ℓ_'+(i+1)+'}');\n        svg.appendChild(tt);\n      }\n    }\n    stack(180, 'R_n', n+1, 'var(--violet)');\n    stack(460, 'T_n', n+1, 'var(--cyan)');\n    // equal sign when n≥6 (limit reached in this toy)\n    const eq = SVG('text',{x:320, y:120, 'text-anchor':'middle','font-size':28,\n      fill: n>=6 ? 'var(--green)' : 'var(--mute)', 'font-weight':700});\n    eq.textContent = (n>=6 ? 'R = T' : 'R ↠ T');\n    svg.appendChild(eq);\n\n    out.textContent =\n      `Patching level n = ${n}\\n`+\n      `Auxiliary Taylor–Wiles primes Q_n: |Q_n| = ${n}.\\n`+\n      `R_n := R_{Σ∪Q_n},   T_n := T_{Σ∪Q_n}.\\n`+\n      `At each finite n, R_n ≅ Z_p[[x_1,…,x_${n+1}]]/I_n and T_n has the same form.\\n`+\n      (n<6 ? 'Surjection R_n ↠ T_n; equality not yet forced.' :\n             'Limit: R_Σ ≅ T_Σ. Every Σ-ramified deformation of ρ̄ is modular.');\n  }\n  sl.oninput = draw; draw();"
+            "widgetId": "w-mf-bars",
+            "title": "Compare two dimensions",
+            "hint": "choose the numbers $g$ and $r$ of variables",
+            "figure": "bars",
+            "controls": "<div class=\"row\"><label for=\"mf-g\">$g$</label><input id=\"mf-g\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"4\" aria-label=\"The number g of variables on the left\"><span id=\"mf-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mf-r\">$r$</label><input id=\"mf-r\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The number r of new primes\"><span id=\"mf-r-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rt"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>R = T closes the circle. The Frey curve's mod-$p$ representation $\\overline\\rho_{E,p}$ lands inside some $\\mathbb{T}_\\Sigma$ because $E$ is modular (§2); $R = T$ says all its $p$-adic deformations — the whole formal family around $\\overline\\rho_{E,p}$ — must also be modular; and Ribet's level lowering (§3) then forces that modular source down to a space known to be empty. The three ideas interlock, and Fermat's 350-year equation has nowhere left to hide.</p>\n\n"
+          "html": "<p>A duality in Galois cohomology shows that for good primes one can reach $g=r$. Then we are done: $\\mathbb Z_p[[x_1,\\dots,x_g]]$ has no zero divisors, so each proper quotient has a smaller dimension. The second ring has the full dimension $r+1$. So nothing is lost, and the two large rings are equal. At the end we put all $y_i=0$ and get $R=\\mathbb T$ back. In this form the argument is due to Diamond and to Fujiwara. They work with a module of modular forms in place of the second ring. The first version of Taylor and Wiles compared numerical invariants of the two rings.</p>\n<p><strong>Where does one begin?</strong> We need one $p$ for which $E[p]$ is modular. For $p=3$ there is such a theorem.</p>\n<ol>\n  <li>The group $\\operatorname{GL}_2(\\mathbb F_3)$ has $48$ elements and is solvable. For such representations Langlands and Tunnell had proved modularity. If $E[3]$ is irreducible, then $E$ is modular.</li>\n  <li>If $E[3]$ is not irreducible, use $E[5]$. Wiles found another semistable curve $E'$ with $E'[5]\\cong E[5]$ for which $E'[3]$ is irreducible. By step 1 the curve $E'$ is modular. So $E[5]$ is modular too, and then so is $E$.</li>\n  <li>If both $E[3]$ and $E[5]$ are not irreducible, then $E$ has a rational subgroup of order $15$. Up to isomorphism over $\\bar{\\mathbb Q}$ there are only four such curves, and none of them is semistable.</li>\n</ol>\n<p>Wiles announced the proof in June 1993. A gap was found, and in September 1994 he closed it together with Richard Taylor. Exactly the argument with the new primes was missing. Today the comparison of $R$ and $\\mathbb T$ is one of the main tools of <a href=\"./langlands-program.html#modularity\">the Langlands program</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hecke-operators.html#algebra\">Commuting Hecke algebra</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -458,7 +408,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./hecke-operators.html#algebra\">Commuting Hecke algebra</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

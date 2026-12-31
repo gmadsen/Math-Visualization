@@ -17,15 +17,15 @@ reach into upstream foundations or stay within their own cluster.
 | Analysis | 333 | 571 | 83 | 129 | 0.249 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
 | Geometry & topology | 206 | 333 | 54 | 120 | 0.262 |
-| Number theory | 172 | 231 | 76 | 43 | 0.442 |
-| Modular forms & L-functions | 116 | 174 | 63 | 39 | 0.543 |
-| Algebraic geometry | 236 | 357 | 85 | 39 | 0.360 |
+| Number theory | 174 | 231 | 76 | 46 | 0.437 |
+| Modular forms & L-functions | 118 | 178 | 67 | 39 | 0.568 |
+| Algebraic geometry | 236 | 357 | 85 | 40 | 0.360 |
 | Combinatorics & graph theory | 120 | 122 | 46 | 10 | 0.383 |
 | Mathematical physics | 129 | 147 | 78 | 7 | 0.605 |
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
 | Learning theory & data science | 74 | 78 | 41 | 4 | 0.554 |
 
-## EMPTY — concepts with no prereqs (9)
+## EMPTY — concepts with no prereqs (10)
 
 Concepts whose `prereqs` field is `[]` and whose owning topic is *not*
 a foundation/prereq topic. Almost always indicates a missing cross-
@@ -38,6 +38,7 @@ at brand-new progress alongside genuine entry points like
 | additive-number-theory | `sumset-size` | The size of a sumset |
 | advanced-complex-analysis | `aca-overview` | The graduate landscape |
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
+| continued-fractions | `cf-expansion` | Continued fractions |
 | convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
 | discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
 | discrete-geometry | `dg-tilings` | Aperiodic tilings |

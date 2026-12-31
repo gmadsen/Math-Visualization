@@ -4,13 +4,20 @@
   "page": "continued-fractions.html",
   "concepts": [
     {
+      "id": "cf-expansion",
+      "title": "Continued fractions",
+      "anchor": "euclid",
+      "prereqs": [],
+      "blurb": "The numbers of squares that fill a rectangle step by step give $\\alpha=[a_0;a_1,a_2,\\dots]$. The list ends exactly if $\\alpha$ is rational. This is Euclid's algorithm."
+    },
+    {
       "id": "cf-convergents",
-      "title": "Convergents and best approximations",
+      "title": "Convergents and best approximation",
       "anchor": "convergents",
       "prereqs": [
-        "field-extensions-galois"
+        "cf-expansion"
       ],
-      "blurb": "The continued-fraction algorithm $\\alpha=a_0+1/(a_1+1/(a_2+\\cdots))$ produces partial quotients $a_n=\\lfloor\\alpha_n\\rfloor$ and convergents $p_n/q_n$ via the recursion $p_n=a_n p_{n-1}+p_{n-2}$, $q_n=a_n q_{n-1}+q_{n-2}$. Each convergent is a best rational approximation: no $p/q$ with $q\\lt q_n$ comes closer to $\\alpha$. Lagrange's theorem characterises real quadratic irrationals as exactly those whose continued fraction is eventually periodic.",
+      "blurb": "The fractions $\\frac{p_n}{q_n}=[a_0;\\dots,a_n]$ are the best approximations: no smaller denominator gives a smaller $|q\\alpha-p|$. Their error is below $\\frac1{a_{n+1}q_n^2}$.",
       "tags": [
         "foundation",
         "classification"
@@ -18,26 +25,34 @@
     },
     {
       "id": "cf-hurwitz",
-      "title": "Hurwitz's theorem and the constant $\\sqrt{5}$",
+      "title": "The theorem of Hurwitz",
       "anchor": "hurwitz",
       "prereqs": [
         "cf-convergents"
       ],
-      "blurb": "For every irrational $\\alpha$ there are infinitely many $p/q\\in\\mathbb{Q}$ with $|\\alpha-p/q|<1/(\\sqrt{5}\\,q^2)$, and the constant $\\sqrt{5}$ cannot be improved: the golden ratio $\\varphi=(1+\\sqrt{5})/2$ is the extremal irrational, and the worst-approximable numbers are exactly the noble numbers (continued fraction tail $[\\dots;1,1,1,\\dots]$).",
+      "blurb": "Each irrational number has infinitely many fractions with an error below $\\frac1{\\sqrt5\\,q^2}$. The golden ratio $[1;1,1,\\dots]$ shows that $\\sqrt5$ is the best constant.",
       "tags": [
         "density",
         "classification"
       ]
     },
     {
+      "id": "cf-periodic",
+      "title": "Periodic continued fractions",
+      "anchor": "periodic",
+      "prereqs": [
+        "cf-convergents"
+      ],
+      "blurb": "The continued fraction repeats exactly for the irrational solutions of quadratic equations with whole coefficients (Lagrange). For $\\sqrt D$ the period gives the solutions of $x^2-Dy^2=\\pm1$."
+    },
+    {
       "id": "cf-liouville",
-      "title": "Liouville numbers and the first transcendence proof",
+      "title": "Liouville's theorem on approximation",
       "anchor": "liouville",
       "prereqs": [
-        "cf-convergents",
-        "number-fields-integers"
+        "cf-convergents"
       ],
-      "blurb": "If $\\alpha$ is algebraic of degree $d\\ge 2$ then $|\\alpha-p/q|>C/q^d$ for some $C=C(\\alpha)>0$. So any irrational that admits rational approximations $p/q$ with $|\\alpha-p/q|<1/q^n$ for arbitrary $n$ must be transcendental — Liouville (1844) used this to exhibit $\\sum 10^{-k!}$ as the first explicitly proven transcendental number.",
+      "blurb": "An algebraic number of degree $d\\ge2$ has no fractions closer than $\\frac C{q^d}$. The number $\\sum10^{-k!}$ has fractions that are closer for each $d$, so it is transcendental.",
       "tags": [
         "foundation",
         "density"
@@ -48,10 +63,9 @@
       "title": "Roth's theorem",
       "anchor": "roth",
       "prereqs": [
-        "cf-liouville",
-        "naive-height-projective"
+        "cf-liouville"
       ],
-      "blurb": "Roth (1955, Fields Medal) sharpened Liouville: for every algebraic irrational $\\alpha$ and $\\varepsilon>0$, there are only finitely many $p/q\\in\\mathbb{Q}$ with $|\\alpha-p/q|\\lt q^{-2-\\varepsilon}$. The exponent $2$ is best possible by Dirichlet. The proof is famously ineffective — it gives no bound on the number or size of the exceptional $p/q$. The Schmidt subspace theorem is the multidimensional generalisation.",
+      "blurb": "For an algebraic irrational number and $\\varepsilon\\gt0$ only finitely many fractions have an error below $\\frac1{q^{2+\\varepsilon}}$. The degree does not matter. The theorem gives no bound for the exceptions.",
       "tags": [
         "finiteness",
         "density"
@@ -59,12 +73,13 @@
     },
     {
       "id": "cf-markoff",
-      "title": "Markoff spectrum and Markoff numbers",
+      "title": "Markoff numbers and the Lagrange spectrum",
       "anchor": "markoff",
       "prereqs": [
-        "cf-hurwitz"
+        "cf-hurwitz",
+        "cf-periodic"
       ],
-      "blurb": "The Lagrange spectrum collects the limsup constants $L(\\alpha)=\\limsup_q\\,1/(q^2|\\alpha-p/q|)$ as $\\alpha$ ranges over irrationals. Below $3$ the spectrum is discrete: it consists exactly of $\\sqrt{9-4/m^2}$ for Markoff numbers $m\\in\\{1,2,5,13,29,\\dots\\}$ — the $m$-coordinates of integer solutions to $x^2+y^2+z^2=3xyz$. Above $3$ the spectrum has positive measure (Hall's ray).",
+      "blurb": "The solutions of $x^2+y^2+z^2=3xyz$ form a tree. Their numbers $m$ give the constants $\\sqrt{9-4/m^2}$, and these are all values of the Lagrange spectrum below $3$.",
       "tags": [
         "classification",
         "density"
@@ -72,13 +87,13 @@
     },
     {
       "id": "cf-padic-roth",
-      "title": "$p$-adic Roth and the subspace theorem",
+      "title": "The theorems of Ridout and Schmidt",
       "anchor": "padic-roth",
       "prereqs": [
         "cf-roth",
         "padic-norm-completion"
       ],
-      "blurb": "Mahler and Ridout extended Roth to $p$-adic absolute values: for algebraic $\\alpha\\in\\mathbb{Q}_p$ the analogous bound $|\\alpha-p/q|_p>q^{-2-\\varepsilon}$ holds with finitely many exceptions, and one can mix archimedean with finitely many $p$-adic places simultaneously. Schmidt's subspace theorem (1972) packages all of this: integer points on $L_1(x)\\cdots L_n(x)\\le\\|x\\|^{-\\varepsilon}$ for linearly independent linear forms $L_i$ lie on finitely many proper subspaces.",
+      "blurb": "If numerator and denominator have only fixed prime factors, the exponent $\\varepsilon$ is enough (Ridout). So $2^i-3^j=c$ has only finitely many solutions. The subspace theorem is the version for more variables.",
       "tags": [
         "completion",
         "finiteness"

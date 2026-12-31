@@ -10,38 +10,61 @@
       "prereqs": [
         "elliptic-curve-definition"
       ],
-      "blurb": "From a hypothetical solution $a^p + b^p = c^p$ to Fermat, Frey attaches $E_{a,b,c}: y^2 = x(x - a^p)(x + b^p)$. Its discriminant is $2^{-8}(abc)^{2p}$: a perfect $2p$-th power away from 2, which makes the curve semistable and forces very mild ramification.",
+      "blurb": "A sum $a+b=c$ gives the curve $y^2=x(x-a)(x+b)$ with $\\Delta=(abc)^2/2^8$ after the best choice of signs. For a solution of $a^p+b^p=c^p$ the exponents of all odd primes in $\\Delta$ are divisible by $p$.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "modularity-theorem",
-      "title": "Modularity theorem",
+      "title": "The modularity theorem",
       "anchor": "modularity",
       "prereqs": [
-        "frey-curve",
+        "elliptic-curve-definition",
         "modular-form-definition",
-        "eigenforms-and-euler-factors",
-        "galois-rep-definition"
+        "eigenforms-and-euler-factors"
       ],
-      "blurb": "Every elliptic curve $E/\\mathbb{Q}$ of conductor $N$ corresponds to a weight-2 newform $f_E \\in S_2(\\Gamma_0(N))$ with matching Frobenius traces $a_p(E) = a_p(f_E)$. Wiles + Taylor–Wiles (1995) handled the semistable case; BCDT (2001) extended to all $E/\\mathbb{Q}$.",
+      "blurb": "For each elliptic curve over $\\mathbb Q$ with the conductor $N$ there is an eigenform of weight $2$ and level $N$ whose coefficients $a_\\ell$ count the points modulo $\\ell$ (Wiles, Taylor and Wiles 1995; all curves 2001).",
       "tags": [
         "classification"
       ]
     },
     {
+      "id": "mod-p-ramification",
+      "title": "What the p-torsion can see",
+      "anchor": "torsion",
+      "prereqs": [
+        "frey-curve",
+        "galois-rep-definition",
+        "ramification-galois-rep",
+        "padic-extensions-ramification",
+        "mc-mazur-torsion"
+      ],
+      "blurb": "At a bad prime $\\ell\\ne p$ with a node, $E[p]$ is unramified exactly if $p$ divides the exponent of $\\ell$ in $\\Delta$. So the $p$-torsion of the Frey curve of a solution sees only $2$ and $p$."
+    },
+    {
       "id": "ribet-level-lowering",
-      "title": "Ribet's level lowering",
+      "title": "Ribet's theorem on the level",
       "anchor": "ribet",
       "prereqs": [
         "modularity-theorem",
-        "modularity-and-deformations"
+        "mod-p-ramification",
+        "modularity-and-deformations",
+        "mc-genus-formula"
       ],
-      "blurb": "Ribet's $\\varepsilon$-theorem: if $\\overline\\rho_{E,p}$ is modular of level $Np$ and unramified at $p$, it is modular at level $N$. Applied to the Frey curve this collapses the level to $2$, where $S_2(\\Gamma_0(2)) = 0$ contradicts the Fermat solution.",
+      "blurb": "If $E$ is semistable and modular and $E[p]$ is irreducible for a prime $p\\ge3$, then all primes that $E[p]$ does not see can be removed from the level (Ribet). For the Frey curve of a solution only the level $2$ is left.",
       "tags": [
         "lifting"
       ]
+    },
+    {
+      "id": "flt-proof",
+      "title": "The proof of Fermat's Last Theorem",
+      "anchor": "chain",
+      "prereqs": [
+        "ribet-level-lowering"
+      ],
+      "blurb": "A solution would give an eigenform of weight $2$ and level $2$. But there is none, because $X_0(2)$ has the genus $0$. So $a^n+b^n=c^n$ has no solution in positive whole numbers for $n\\gt2$."
     },
     {
       "id": "deformation-rings",
@@ -49,9 +72,10 @@
       "anchor": "deformation",
       "prereqs": [
         "galois-rep-definition",
-        "frobenius-traces"
+        "frobenius-traces",
+        "padic-expansions"
       ],
-      "blurb": "Given a residual $\\overline\\rho\\colon G_\\mathbb{Q} \\to \\mathrm{GL}_2(\\mathbb{F}_p)$, Mazur's universal deformation ring $R_\\Sigma$ represents lifts to complete Noetherian local rings with prescribed ramification $\\Sigma$; it is the formal moduli of Galois deformations.",
+      "blurb": "The lifts of an absolutely irreducible representation modulo $p$ to rings $A$, with ramification only at finitely many primes, are the homomorphisms from one ring $R$ to $A$ (Mazur). In dimension one $R$ can be computed by hand.",
       "tags": [
         "lifting",
         "moduli",
@@ -60,14 +84,14 @@
     },
     {
       "id": "r-equals-t",
-      "title": "The R = T theorem",
+      "title": "The theorem R = T",
       "anchor": "rt",
       "prereqs": [
         "deformation-rings",
         "modularity-theorem",
         "hecke-algebra-commuting"
       ],
-      "blurb": "Wiles' lifting engine identifies $R_\\Sigma$ with the localized Hecke algebra $\\mathbb{T}_\\Sigma$ on weight-2 cusp forms; the Taylor–Wiles patching argument upgrades $R_\\Sigma \\twoheadrightarrow \\mathbb{T}_\\Sigma$ to an isomorphism, so every deformation is modular.",
+      "blurb": "$R$ describes all lifts with given conditions, the Hecke ring $\\mathbb T$ the modular ones. Taylor and Wiles showed $R=\\mathbb T$ by comparing dimensions after adding more primes. So all these lifts are modular.",
       "tags": [
         "lifting"
       ]

@@ -6,34 +6,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute the first few partial quotients of $\\pi=3.14159265\\ldots$ The expansion begins $[a_0;a_1,a_2,a_3,\\ldots]$ with $a_0=3$, $a_1=7$, $a_2=15$, $a_3=1$. What is the convergent $p_3/q_3$ as a fraction (enter the numerator $p_3$)?",
-          "answer": 355,
-          "tol": 0.5,
-          "explain": "The recursion $p_n=a_n p_{n-1}+p_{n-2}$, $q_n=a_n q_{n-1}+q_{n-2}$ with $p_{-1}=1, p_0=3$ and $q_{-1}=0, q_0=1$ gives $p_1=22, q_1=7$ (so $22/7$), then $p_2=333, q_2=106$, then $p_3=355, q_3=113$. The famous approximation $355/113$ is accurate to seven decimal places — far better than $q^{-2}$ would predict, because $a_4=292$ is large."
+          "q": "The convergents of $\\pi$ begin with $\\frac31,\\frac{22}7$, and the next partial quotient is $15$. What is the next denominator?",
+          "answer": 106,
+          "tol": 0.000001,
+          "explain": "$q_2=15\\cdot7+1=106$."
         },
         {
           "type": "mcq",
-          "q": "Lagrange's theorem characterises which real numbers as having an eventually periodic continued fraction?",
+          "q": "When is a convergent especially good?",
           "choices": [
-            "exactly the rationals",
-            "exactly the algebraic numbers",
-            "exactly the real quadratic irrationals (degree-2 algebraic over $\\mathbb{Q}$)",
-            "exactly the transcendental numbers"
+            "If its denominator is even",
+            "If the partial quotient before it is $1$",
+            "If the next partial quotient is large",
+            "If $\\alpha$ is large"
           ],
           "answer": 2,
-          "explain": "Rationals have terminating expansions; transcendental numbers have aperiodic expansions of unknown structure (no pattern is known for $\\pi$ or $e^2$). The continued fraction of $\\alpha$ is eventually periodic iff $\\alpha$ satisfies a quadratic equation over $\\mathbb{Q}$ — for example $\\sqrt{2}=[1;\\overline{2}]$ and $\\varphi=[\\overline{1}]$."
+          "explain": "The error is smaller than $\\frac1{a_{n+1}q_n^2}$."
         },
         {
           "type": "mcq",
-          "q": "Why are convergents called 'best approximations'?",
+          "q": "Where do the convergents of an irrational number lie?",
           "choices": [
-            "They minimise $|\\alpha-p/q|$ among all rationals.",
-            "If $p/q$ is any rational with $0\\lt q\\lt q_n$, then $|q\\alpha-p|>|q_n\\alpha-p_n|$ — no rational of smaller denominator gets closer in the weighted sense.",
-            "They are the only rationals with $|\\alpha-p/q|<1/q^2$.",
-            "They are the unique rationals $p/q$ with $q$ a Fibonacci number."
+            "All below $\\alpha$",
+            "Below and above $\\alpha$ in turn",
+            "All above $\\alpha$",
+            "In no order"
           ],
           "answer": 1,
-          "explain": "The 'best approximation' property is in the weighted form $|q\\alpha-p|$: no rational with denominator strictly smaller than $q_n$ comes closer in this sense. This is stronger than minimising $|\\alpha-p/q|$ — any non-convergent fraction with comparable denominator is strictly further away."
+          "explain": "Neighbouring convergents lie on different sides of the line."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$\\frac pq$ satisfies $|\\alpha-\\frac pq|\\lt\\frac1{2q^2}$. What follows?",
+          "choices": [
+            "$\\frac pq$ is a convergent of $\\alpha$",
+            "$\\alpha$ is rational",
+            "$q$ is at most $2$",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "This is the theorem of Legendre.",
+          "hint": "Look for a theorem with $2q^2$."
+        },
+        {
+          "type": "numeric",
+          "q": "Two neighbouring convergents have the denominators $7$ and $106$. What is $742$ times their distance?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "The distance is $\\frac1{q_nq_{n+1}}=\\frac1{742}$.",
+          "hint": "$p_{n+1}q_n-p_nq_{n+1}=\\pm1$."
         }
       ]
     },
@@ -42,37 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Hurwitz's theorem (1891) states: for every irrational $\\alpha$, there are infinitely many $p/q\\in\\mathbb{Q}$ with $|\\alpha-p/q|\\lt C/q^2$. What is the optimal constant $C$?",
+          "q": "What is the continued fraction of the golden ratio?",
           "choices": [
-            "$C=1$",
-            "$C=1/2$",
-            "$C=1/\\sqrt{5}$",
-            "$C=1/\\sqrt{8}$"
+            "$[1;2,2,2,\\dots]$",
+            "$[2;1,1,1,\\dots]$",
+            "$[1;2,3,4,\\dots]$",
+            "$[1;1,1,1,\\dots]$"
           ],
-          "answer": 2,
-          "explain": "Hurwitz's constant is $1/\\sqrt{5}\\approx 0.4472$. Replacing it by anything smaller fails for the golden ratio $\\varphi=(1+\\sqrt{5})/2$, which is the extremal irrational. Restricting to irrationals not equivalent to $\\varphi$ (i.e. without $1$s in the tail) lets you push the constant down to $1/\\sqrt{8}$ (Markoff)."
+          "answer": 3,
+          "explain": "$\\varphi=1+\\frac1\\varphi$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the golden ratio hard to approximate?",
+          "choices": [
+            "It is transcendental",
+            "All its partial quotients are as small as possible",
+            "It has no convergents",
+            "Its convergents have even denominators"
+          ],
+          "answer": 1,
+          "explain": "Small partial quotients mean large errors."
         },
         {
           "type": "numeric",
-          "q": "The golden ratio $\\varphi=(1+\\sqrt{5})/2$ has the slowest possible convergent approximation. For its $n$-th convergent $p_n/q_n=F_{n+1}/F_n$ (Fibonacci ratios), the error satisfies $q_n^2|\\varphi-p_n/q_n|\\to 1/\\sqrt{5}$. What is this limit numerically (3 decimals)?",
+          "q": "The numbers $q_n^2|\\varphi-\\frac{p_n}{q_n}|$ tend to a limit. What is it? Give three decimals.",
           "answer": 0.447,
-          "tol": 0.005,
-          "explain": "$1/\\sqrt{5}\\approx 0.4472$. So $q_n^2|\\varphi-p_n/q_n|$ never drops far below $0.447$ — pictorially the golden ratio sits exactly on the boundary of Hurwitz's bound. Every other irrational has at least one tail value of $a_i\\ge 2$ in its continued fraction, which lets it occasionally do better."
+          "tol": 0.001,
+          "explain": "$\\frac1{\\sqrt5}=0.4472\\dots$"
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "For $\\sqrt2=[1;2,2,\\dots]$ the tail is $1+\\sqrt2$, and $\\frac{q_{n-1}}{q_n}$ tends to $\\sqrt2-1$. What is the limit of $q_n^2|\\sqrt2-\\frac{p_n}{q_n}|$? Give three decimals.",
+          "answer": 0.354,
+          "tol": 0.001,
+          "explain": "$\\frac1{(1+\\sqrt2)+(\\sqrt2-1)}=\\frac1{2\\sqrt2}=\\frac1{\\sqrt8}$.",
+          "hint": "Use the exact formula in section 3."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following continued-fraction tails describe an irrational that achieves the worst-case Hurwitz bound (constant $\\sqrt{5}$)?",
+          "type": "mcq",
+          "q": "Can the constant $\\sqrt5$ be replaced by $3$ if we exclude the golden ratio only?",
           "choices": [
-            "$[\\overline{1}]$ — the golden ratio $\\varphi$",
-            "$[1;\\overline{2}]=\\sqrt{2}$",
-            "$[2;1,1,1,1,\\ldots]$ — eventually all $1$s, equivalent to $\\varphi$ under $\\mathrm{GL}_2(\\mathbb{Z})$",
-            "$[3;\\overline{6}]=\\sqrt{10}$"
+            "Yes, for all other numbers",
+            "No, $\\sqrt2$ also excludes it",
+            "Yes, but only for quadratic numbers",
+            "No, because $3\\lt\\sqrt5$"
           ],
-          "answer": [
-            0,
-            2
-          ],
-          "explain": "Hurwitz's constant $\\sqrt{5}$ is achieved exactly on the $\\mathrm{GL}_2(\\mathbb{Z})$-orbit of $\\varphi$ — i.e. irrationals whose continued-fraction tail is eventually $1,1,1,\\ldots$. Quadratic irrationals like $\\sqrt{2}$ and $\\sqrt{10}$ have tails containing $a_i\\ge 2$, so they enjoy infinitely many approximations strictly better than $1/(\\sqrt{5}q^2)$."
+          "answer": 1,
+          "explain": "For $\\sqrt2$ the largest constant is $\\sqrt8\\approx2.83$. There are also more numbers with the constant $\\sqrt5$.",
+          "hint": "What is the constant of $\\sqrt2$?"
         }
       ]
     },
@@ -81,34 +124,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Liouville's bound says: if $\\alpha$ is algebraic of degree $d$ with minimal polynomial $m(x)\\in\\mathbb{Z}[x]$, then for every $p/q\\ne\\alpha$,",
+          "q": "What does Liouville's theorem say about an algebraic number of degree $d$?",
           "choices": [
-            "$|\\alpha-p/q|=0$ for some $p/q$",
-            "$|\\alpha-p/q|>C/q^d$ for some constant $C=C(\\alpha)>0$",
-            "$|\\alpha-p/q|>C/q^2$ regardless of degree",
-            "$|\\alpha-p/q|>1$ for all but finitely many $p/q$"
+            "It has no good fractions at all",
+            "Its continued fraction repeats",
+            "It is a sum of $d$ fractions",
+            "Each fraction has at least the distance $\\frac C{q^d}$"
           ],
-          "answer": 1,
-          "explain": "The proof uses $|m(p/q)|\\ge 1/q^d$ (since $q^d m(p/q)\\in\\mathbb{Z}$ is non-zero) combined with the mean-value bound $|m(p/q)|\\le M\\cdot|\\alpha-p/q|$ for $M=\\sup|m'|$ near $\\alpha$. So $|\\alpha-p/q|\\ge 1/(M q^d)$. The key feature: the exponent $d$ is the algebraic degree."
+          "answer": 3,
+          "explain": "The constant $C$ depends on the number, but not on the fraction."
         },
         {
           "type": "numeric",
-          "q": "Liouville's constant is the explicit transcendental $L=\\sum_{n=1}^\\infty 10^{-n!}$. Its truncation $L_k=\\sum_{n=1}^k 10^{-n!}$ has the form $p_k/q_k$ with $q_k=10^{k!}$. What is the rational error exponent $r_k$ defined by $|L-L_k|\\lt q_k^{-r_k}$, in the limit $k\\to\\infty$? (Enter $\\infty$ as a large number, say 999.)",
-          "answer": 999,
-          "tol": 1,
-          "explain": "$|L-L_k|<2\\cdot 10^{-(k+1)!}$ and $q_k^n=10^{n\\cdot k!}$. So $|L-L_k|\\lt q_k^{-r_k}$ holds iff $r_k\\le (k+1)!/k!-\\epsilon = k+1-\\epsilon$. The rational exponent $r_k\\to\\infty$, violating Liouville's bound for any algebraic degree $d$. So $L$ is transcendental — the first known transcendental, exhibited by Liouville in 1844, three decades before Hermite's $e$."
+          "q": "In $\\lambda=\\sum10^{-k!}$, at which decimal place stands the fifth digit $1$?",
+          "answer": 120,
+          "tol": 0.000001,
+          "explain": "$5!=120$."
         },
         {
           "type": "mcq",
-          "q": "What is the contradiction Liouville extracts from a number $\\alpha$ admitting infinitely many rationals with $|\\alpha-p/q|\\lt q^{-n}$ for arbitrary $n$?",
+          "q": "Why is $q^df(\\frac pq)$ at least $1$ in absolute value?",
           "choices": [
-            "It contradicts Roth's theorem.",
-            "If $\\alpha$ were algebraic of degree $d$, then $|\\alpha-p/q|>C/q^d$, but the assumption gives $|\\alpha-p/q|\\lt q^{-n}\\lt C/q^d$ for $n>d$ and $q$ large — contradiction. So $\\alpha$ is transcendental.",
-            "It implies $\\alpha\\in\\mathbb{Q}$.",
-            "It contradicts Hurwitz's theorem."
+            "It is a whole number different from $0$",
+            "$f$ is a large polynomial",
+            "$q$ is at least $1$",
+            "$f$ has $d$ roots"
           ],
-          "answer": 1,
-          "explain": "The whole proof is a clean contrapositive of Liouville's bound. Algebraic numbers cannot be approximated arbitrarily well in the polynomial-rate sense; any $\\alpha$ that beats every polynomial rate must be transcendental. This was the first transcendence proof — predating Hermite ($e$, 1873) and Lindemann ($\\pi$, 1882)."
+          "answer": 0,
+          "explain": "All denominators divide $q^d$, and $f$ has no rational root."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A number $\\alpha$ has infinitely many fractions with $|\\alpha-\\frac pq|\\lt\\frac1{q^{10}}$. What can we say with Liouville's theorem?",
+          "choices": [
+            "It is algebraic of degree $10$",
+            "It is transcendental",
+            "It is not an algebraic number of a degree from $2$ to $9$",
+            "It is rational"
+          ],
+          "answer": 2,
+          "explain": "For $d\\le9$ we would have $\\frac C{q^d}\\lt\\frac1{q^{10}}$ for infinitely many $q$. This is impossible.",
+          "hint": "For which $d$ is there a contradiction?"
+        },
+        {
+          "type": "mcq",
+          "q": "Is $\\lambda+1$ transcendental?",
+          "choices": [
+            "No, since $1$ is algebraic",
+            "Only if $\\lambda$ is positive",
+            "Yes, with the fractions of $\\lambda$ plus $1$",
+            "This is not known"
+          ],
+          "answer": 2,
+          "explain": "Adding $1$ changes neither the denominators nor the errors.",
+          "hint": "Look at the fractions $\\frac pq+1$."
         }
       ]
     },
@@ -117,42 +188,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Roth's theorem (1955) states: for every algebraic irrational $\\alpha$ and every $\\varepsilon>0$, there are only finitely many $p/q\\in\\mathbb{Q}$ with",
+          "q": "Which exponent is the limit in Roth's theorem?",
           "choices": [
-            "$|\\alpha-p/q|\\lt q^{-d-\\varepsilon}$ where $d=\\deg\\alpha$",
-            "$|\\alpha-p/q|\\lt q^{-2-\\varepsilon}$",
-            "$|\\alpha-p/q|\\lt q^{-2}$",
-            "$|\\alpha-p/q|\\lt q^{-3-\\varepsilon}$"
+            "$2$, for each degree",
+            "The degree $d$",
+            "$1$",
+            "$\\sqrt{2d}$"
           ],
-          "answer": 1,
-          "explain": "Roth replaced Liouville's exponent $d$ by the universal $2+\\varepsilon$, independent of degree. The exponent $2$ is sharp: Dirichlet's theorem produces infinitely many $p/q$ with $|\\alpha-p/q|\\lt q^{-2}$ for every irrational. So Roth's bound is the best possible polynomial-rate statement."
+          "answer": 0,
+          "explain": "For each $\\varepsilon\\gt0$ only finitely many fractions have an error below $\\frac1{q^{2+\\varepsilon}}$."
         },
         {
           "type": "mcq",
-          "q": "Why is Roth's theorem called 'ineffective'?",
+          "q": "Why can one not go below the exponent $2$?",
           "choices": [
-            "Because the proof uses non-constructive logic (axiom of choice).",
-            "Because the proof yields a bound on the NUMBER of exceptional $p/q$ but not on their SIZE — given $\\alpha$ and $\\varepsilon$, no algorithm currently produces a $Q_0(\\alpha,\\varepsilon)$ such that the bound holds for $q\\ge Q_0$.",
-            "Because Roth could not compute a single example.",
-            "Because the theorem is conjectural."
+            "The proof is too difficult",
+            "Algebraic numbers are rational",
+            "This is an open question",
+            "Each irrational number has infinitely many fractions with an error below $\\frac1{q^2}$"
           ],
-          "answer": 1,
-          "explain": "Roth's index argument bounds the count of exceptional approximations but cannot pin down where they lie. Effective versions (e.g. Baker's logarithmic forms) give weaker exponents but explicit $Q_0$. This trade-off is structural: Roth's theorem and Faltings' theorem on Mordell share the same effectiveness gap."
+          "answer": 3,
+          "explain": "The convergents have this property."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are TRUE about Roth's theorem and its descendants?",
+          "type": "mcq",
+          "q": "What does it mean that the theorem is ineffective?",
           "choices": [
-            "The Schmidt subspace theorem (1972) generalises Roth to systems of linear forms in several variables.",
-            "Roth's theorem implies that the equation $x^n-2y^n=k$ has only finitely many integer solutions for $n\\ge 3$, $k\\ne 0$ (Thue–Roth).",
-            "Roth's theorem gives an effective algorithm to list all integer solutions of a Thue equation.",
-            "Roth's theorem applies to transcendental $\\alpha$ as well as algebraic ones."
+            "It is false for small degrees",
+            "It gives no bound for the denominators of the exceptions",
+            "It has no applications",
+            "It needs a computer"
           ],
-          "answer": [
-            0,
-            1
+          "answer": 1,
+          "explain": "We know that there are finitely many, but not where to stop searching."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is Liouville's exponent not enough for the equation $x^3-2y^3=m$?",
+          "choices": [
+            "The equation has no solutions",
+            "Solutions give an error of about $\\frac{\\text{constant}}{y^3}$, and the exponent is $3$ as well",
+            "$\\sqrt[3]2$ is not algebraic",
+            "Liouville's theorem needs $d=2$"
           ],
-          "explain": "Schmidt's subspace theorem is the higher-dimensional sequel; Thue equations $F(x,y)=k$ for irreducible $F$ of degree $\\ge 3$ have finitely many integer solutions by Roth. The theorem is ineffective (it gives no algorithm for listing solutions), and transcendental $\\alpha$ can be approximated to arbitrary order, so Roth fails for them (e.g. Liouville numbers)."
+          "answer": 1,
+          "explain": "Each exponent below $3$ gives finitely many solutions.",
+          "hint": "Compare the two exponents."
+        },
+        {
+          "type": "numeric",
+          "q": "Which exponent does the theorem of Thue give for a number of degree $6$?",
+          "answer": 4,
+          "tol": 0.01,
+          "explain": "$\\frac62+1=4$.",
+          "hint": "Thue: $\\frac d2+1$."
         }
       ]
     },
@@ -160,35 +251,63 @@
       "title": "Markoff spectrum",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Markoff equation is",
-          "choices": [
-            "$x^2+y^2=z^2$",
-            "$x^2+y^2+z^2=3xyz$",
-            "$x^3+y^3=z^3$",
-            "$x^2+y^2+z^2+w^2=4xyzw$"
-          ],
-          "answer": 1,
-          "explain": "The Markoff equation $x^2+y^2+z^2=3xyz$ has integer solutions $(1,1,1)$, $(1,1,2)$, $(1,2,5)$, $(1,5,13)$, $(2,5,29)$, ... All solutions form a tree generated by Vieta jumps $(x,y,z)\\mapsto(x,y,3xy-z)$ from $(1,1,1)$. The Markoff numbers are the largest coordinates: $1,2,5,13,29,34,89,\\ldots$"
-        },
-        {
-          "type": "mcq",
-          "q": "Below the value $3$, the Lagrange spectrum is:",
-          "choices": [
-            "an interval $[\\sqrt{5},3)$",
-            "a discrete set, namely $\\{\\sqrt{9-4/m^2}\\}$ as $m$ runs over Markoff numbers",
-            "empty",
-            "a Cantor set of measure zero"
-          ],
-          "answer": 1,
-          "explain": "The spectrum starts at $\\sqrt{5}$ (golden ratio), then jumps to $\\sqrt{8}$ ($m=2$), $\\sqrt{221}/5$ ($m=5$), $\\sqrt{1517}/13$ ($m=13$), $\\ldots$ accumulating at $3$. Above $3$, Hall (1947) showed the spectrum contains a half-line (\"Hall's ray\"), i.e. has positive Lebesgue measure."
-        },
-        {
           "type": "numeric",
-          "q": "The smallest three Markoff numbers are $1, 2, 5$. What is the next one?",
-          "answer": 13,
-          "tol": 0.5,
-          "explain": "From $(1,2,5)$ the Vieta jump gives $(1,5, 3\\cdot 1\\cdot 5-2)=(1,5,13)$. The Markoff numbers $1,2,5,13,29,34,89,169,\\ldots$ form OEIS sequence A002559. The famous open question is the unicity conjecture: each Markoff number determines its triple uniquely up to permutation."
+          "q": "$(1,5,13)$ is a solution. Replace the $1$ by the other root. Which number do you get?",
+          "answer": 194,
+          "tol": 0.000001,
+          "explain": "$3\\cdot5\\cdot13-1=194$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these is a Markoff number?",
+          "choices": [
+            "$3$",
+            "$4$",
+            "$7$",
+            "$13$"
+          ],
+          "answer": 3,
+          "explain": "$(1,5,13)$ is a solution: $1+25+169=195=3\\cdot1\\cdot5\\cdot13$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which value of the spectrum comes directly after $\\sqrt5$?",
+          "choices": [
+            "$\\sqrt8$",
+            "$3$",
+            "$\\sqrt6$",
+            "$\\frac{\\sqrt{221}}5$"
+          ],
+          "answer": 0,
+          "explain": "It belongs to $m=2$: $\\sqrt{9-1}=\\sqrt8$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $3xy-z$ again a whole number that solves the equation?",
+          "choices": [
+            "It is always a prime number",
+            "It is smaller than $z$",
+            "It equals $x+y$",
+            "It is the second root of the quadratic equation for $z$"
+          ],
+          "answer": 3,
+          "explain": "The sum of the two roots of $z^2-3xyz+x^2+y^2$ is $3xy$.",
+          "hint": "Fix $x$ and $y$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the conjecture of Frobenius say?",
+          "choices": [
+            "There are infinitely many Markoff numbers",
+            "All Markoff numbers are odd",
+            "Each Markoff number is the largest number of only one solution",
+            "The spectrum ends at $3$"
+          ],
+          "answer": 2,
+          "explain": "The order of the three numbers does not count.",
+          "hint": "Could one number be the largest in two solutions?"
         }
       ]
     },
@@ -197,42 +316,175 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Mahler–Ridout theorem extends Roth to which setting?",
+          "q": "Which fractions does the special case of Ridout's theorem describe?",
           "choices": [
-            "Approximating algebraic $\\alpha\\in\\mathbb{R}$ by elements of $\\mathbb{Z}[i]$.",
-            "Replacing the archimedean absolute value $|\\cdot|_\\infty$ by a $p$-adic absolute value $|\\cdot|_p$, or mixing several places at once.",
-            "Replacing $\\mathbb{Q}$ by $\\mathbb{C}$ on the approximator side.",
-            "Removing the irrationality hypothesis on $\\alpha$."
+            "Fractions with prime denominators",
+            "All fractions",
+            "Fractions whose numerator and denominator have only the chosen prime factors",
+            "Fractions below $1$"
           ],
-          "answer": 1,
-          "explain": "If $\\alpha\\in\\mathbb{Q}_p$ is algebraic over $\\mathbb{Q}$ and $\\varepsilon>0$, then $|\\alpha-p/q|_p>q^{-2-\\varepsilon}$ for all but finitely many $p/q\\in\\mathbb{Q}$. The statement combines naturally with the archimedean Roth: one can demand simultaneous good approximation at finitely many places of $\\mathbb{Q}$, and the count of exceptions is still finite."
+          "answer": 2,
+          "explain": "For the primes $2$ and $3$ one example is $\\frac{256}{243}$."
+        },
+        {
+          "type": "numeric",
+          "q": "Which whole number $i$ solves $2^i-3^3=5$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$32-27=5$."
         },
         {
           "type": "mcq",
-          "q": "Schmidt's subspace theorem (1972) packages Roth in $n$ dimensions. The conclusion: for linearly independent linear forms $L_1,\\ldots,L_n$ with algebraic coefficients and $\\varepsilon>0$, the integer solutions of $|L_1(x)\\cdots L_n(x)|<\\|x\\|^{-\\varepsilon}$ in $\\mathbb{Z}^n$ are",
+          "q": "What does the theorem say about $2^i-3^j=c$ for a fixed $c\\ne0$?",
           "choices": [
-            "finite in number",
-            "contained in a finite union of proper rational subspaces of $\\mathbb{Q}^n$",
-            "dense in $\\mathbb{R}^n$",
-            "always lie on a single line"
+            "There are only finitely many solutions",
+            "There is always exactly one solution",
+            "There are infinitely many solutions",
+            "There is no solution"
           ],
-          "answer": 1,
-          "explain": "The conclusion is geometric: solutions concentrate on finitely many proper subspaces, each of which can be analysed inductively. The case $n=2$ recovers Roth (one form is $x_1-\\alpha x_2$, the other is $x_2$); the higher-dimensional version proves finiteness of integer points on many varieties — the modern proof of Mordell's conjecture (Faltings) and the proof of the Mordell–Lang conjecture (Vojta, Faltings) ride on subspace-theorem-style ideas."
+          "answer": 0,
+          "explain": "The difference of the powers grows with the powers."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $2^i-3^j=1$ impossible for $i\\ge3$ and $j\\ge0$?",
+          "choices": [
+            "$3^j$ is always larger than $2^i$",
+            "Ridout's theorem excludes it directly",
+            "$2^i$ is odd",
+            "$3^j$ never has the remainder $7$ modulo $8$"
+          ],
+          "answer": 3,
+          "explain": "$2^i-1$ has the remainder $7$ modulo $8$, but $3^j$ has the remainder $1$ or $3$.",
+          "hint": "Compute modulo $8$."
         },
         {
-          "type": "multi-select",
-          "q": "Which problems are settled (or substantially attacked) by the subspace theorem?",
+          "type": "mcq",
+          "q": "How does the subspace theorem for $n=2$ give Roth's theorem?",
           "choices": [
-            "Finiteness of integral points on hyperbolic curves of genus $\\ge 1$ (Siegel + refinements).",
-            "Effective bounds on solutions of Thue equations.",
-            "The Mordell–Lang conjecture for subvarieties of semiabelian varieties (Faltings, Vojta).",
-            "The Riemann Hypothesis."
+            "With $L_1=p$ and $L_2=q$",
+            "With $L_1=q\\alpha-p$ and $L_2=q$",
+            "It does not",
+            "With only one linear form"
           ],
-          "answer": [
-            0,
-            2
+          "answer": 1,
+          "explain": "The product is $q^2|\\alpha-\\frac pq|$, and each line through $0$ contains only one fraction.",
+          "hint": "Which product gives $q^2|\\alpha-\\frac pq|$?"
+        }
+      ]
+    },
+    "cf-expansion": {
+      "title": "Continued fractions",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $[2;3]$ as a decimal number? Give at least three decimals.",
+          "answer": 2.3333,
+          "tol": 0.001,
+          "explain": "$2+\\frac13=\\frac73$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the continued fraction of $\\frac{17}5$?",
+          "choices": [
+            "$[3;5,2]$",
+            "$[3;2,2]$",
+            "$[2;3,3]$",
+            "$[3;2,5]$"
           ],
-          "explain": "The subspace theorem is fundamentally non-effective (just like Roth), so it gives no effective bounds for Thue equations. It powers Siegel-style finiteness results and Vojta–Faltings on Mordell–Lang. The Riemann hypothesis lives in a different world (analytic continuation, $\\zeta$-zeros) and has no known link to Diophantine approximation."
+          "answer": 1,
+          "explain": "$17=3\\cdot5+2$, $5=2\\cdot2+1$, $2=2\\cdot1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which numbers have a continued fraction that ends?",
+          "choices": [
+            "All real numbers",
+            "Exactly the square roots",
+            "Only whole numbers",
+            "Exactly the rational numbers"
+          ],
+          "answer": 3,
+          "explain": "The steps for a fraction are Euclid's algorithm, and it ends."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many squares does one need in total to fill a rectangle with the sides $34$ and $21$ in this way?",
+          "answer": 8,
+          "tol": 0.01,
+          "explain": "$\\frac{34}{21}=[1;1,1,1,1,1,2]$, and the sum is $8$.",
+          "hint": "Add the partial quotients."
+        },
+        {
+          "type": "mcq",
+          "q": "The list $[1;2,1]$ does not come out of the algorithm. Why?",
+          "choices": [
+            "The last number must be at least $2$",
+            "The first number must be $0$",
+            "The numbers must grow",
+            "There must be an even number of entries"
+          ],
+          "answer": 0,
+          "explain": "$2+\\frac11=3$, so $[1;2,1]=[1;3]$. The algorithm gives $[1;3]$.",
+          "hint": "Compute the value."
+        }
+      ]
+    },
+    "cf-periodic": {
+      "title": "Periodic continued fractions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which number has a continued fraction that repeats from some point on?",
+          "choices": [
+            "$\\sqrt7$",
+            "$\\pi$",
+            "$\\frac{22}7$",
+            "$e$"
+          ],
+          "answer": 0,
+          "explain": "$\\sqrt7$ satisfies $x^2-7=0$. The list of $\\frac{22}7$ ends."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $x=[3;3,3,3,\\dots]$. Then $x^2=3x+c$. What is $c$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$x=3+\\frac1x$, so $x^2=3x+1$."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\sqrt{26}=[5;a,a,a,\\dots]$. What is $a$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "The period ends with twice the whole part, and here it has the length $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The period of $\\sqrt D$ has the length $4$. Which equation does the convergent before the end of the first period solve?",
+          "choices": [
+            "$x^2-Dy^2=-1$",
+            "$x^2-Dy^2=4$",
+            "$x^2-Dy^2=0$",
+            "$x^2-Dy^2=1$"
+          ],
+          "answer": 3,
+          "explain": "The sign is $(-1)^4=1$.",
+          "hint": "The sign depends on the length."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\sqrt{14}=[3;1,2,1,6,\\dots]$. The smallest solution of $x^2-14y^2=1$ with $y\\gt0$ is a convergent. What is $x$?",
+          "answer": 15,
+          "tol": 0.01,
+          "explain": "The convergents are $3,\\ 4,\\ \\frac{11}3,\\ \\frac{15}4$, and $15^2-14\\cdot4^2=225-224=1$.",
+          "hint": "Compute $[3;1,2,1]$."
         }
       ]
     }
