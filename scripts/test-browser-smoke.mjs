@@ -431,26 +431,20 @@ const PAGES = [
     outcomes: ['prediction w-moments shown'],
   },
   {
-    // Mathematical physics. Goals met by keyboard, taps and a drag, impossible ones conceded, and
-    // seeded samples (js/figures/bell-samples.mjs) that appear only after a prediction.
+    // Quantum information. Plane figures of js/figures/qubit-planes.mjs: sliders, gates to press, numbers and qubits to change.
     page: 'quantum-information.html',
     interact: [
-      { widget: 'w-bell-joint', keys: '[data-key=b]', press: Array(18).fill('ArrowLeft'), verify: goalState('met') },
-      { widget: 'w-bell-joint', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
-      { widget: 'w-bell-joint', click: '.mv-targets-acts .mv-linkbtn', verify: goalState('conceded') },
-      { widget: 'w-bell-tables', click: '[data-key=t2]', verify: goalState('met') },
-      { widget: 'w-bell-tables', click: '.mv-target-tab >> nth=2', verify: goalState('open') },
-      { widget: 'w-bell-tables', click: '#bt-add', verify: goalState('open') },
-      { widget: 'w-bell-tables', click: '[data-key=t2]' },
-      { widget: 'w-bell-tables', click: '#bt-add', verify: goalState('met') },
-      { widget: 'w-bell-directions', keys: '[data-key=b1]', press: Array(15).fill('ArrowLeft'), verify: goalState('met') },
-      { widget: 'w-bell-directions', drag: '[data-key=a1]', by: [40, 60], verify: goalState('met') },
-      { widget: 'w-bell-samples', click: '.mv-choice >> nth=0', verify: async (w) => assert(!(await w.locator('#w-bell-samples-n').isVisible()), 'the samples move before a prediction') },
-      { widget: 'w-bell-samples', click: '.mv-commit-reveal', verify: chartSays('17 from tables', 1) },
-      { widget: 'w-bell-samples', range: '#w-bell-samples-n', verify: chartSays('Estimates above', 1) },
+      { widget: 'w-qi-sphere', range: '#sp-p' },
+      { widget: 'w-qi-gates', click: '#ga-g [data-v="H"]' },
+      { widget: 'w-qi-pair', click: '#w-qi-pair-board [data-key="m1"]' },
+      { widget: 'w-qi-boxes', range: '#bo-f' },
+      { widget: 'w-qi-joint', range: '#jo-b' },
+      { widget: 'w-qi-table', click: '#w-qi-table-board [data-key="t1"]' },
+      { widget: 'w-qi-angles', range: '#an-c' },
+      { widget: 'w-qi-search', range: '#se-h' },
+      { widget: 'w-qi-code', click: '#w-qi-code-board [data-key="q2"]' },
     ],
-    outcomes: ['goal w-bell-joint#1 met', 'goal w-bell-joint#3 met', 'goal w-bell-tables#1 met', 'goal w-bell-tables#3 met', 'goal w-bell-directions#1 met', 'prediction w-bell-samples wrong'],
-    quiz: 'qi-chsh',
+    quiz: 'qi-qubits',
   },
   {
     // Analysis. The two-chart figure module (js/figures/mobius-three-points.mjs):
