@@ -138,8 +138,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [n(), ...m()],
         targets: [
-          { goal: 'Write $c(2)$ as a sum with exactly one representation of dimension $1$.', setup: start, check: () => (n() !== 2 ? 'take $c(2)$.' : R().one < 0 ? 'the sum is too large.' : R().one === 1 || 'there are more of dimension $1$.'), why: '$21493760=21296876+196883+1$. This is the second equation of McKay.' },
-          { goal: 'Write $c(2)$ in another way: with a representation of dimension $196883$, but without one of dimension $21296876$.', setup: start, check: () => (n() !== 2 ? 'take $c(2)$.' : R().one < 0 ? 'the sum is too large.' : C.v ? 'leave out the dimension $21296876$.' : B.v > 0 || 'use the dimension $196883$.'), why: 'This works too, but we need millions of trivial representations. So a sum of dimensions alone proves nothing.' },
+          { goal: 'Write $c(2)$ as a sum with exactly one representation of dimension $1$.', setup: start, check: () => (n() !== 2 ? 'take $c(2)$.' : R().one < 0 ? 'the sum is too large.' : R().one === 1 || 'there are more of dimension $1$.'), why: '$21493760=21296876+196883+1$. This is the next equation, found by John Thompson.' },
+          { goal: 'Write $c(2)$ in another way: with a representation of dimension $196883$, but without one of dimension $21296876$.', setup: start, check: () => (n() !== 2 ? 'take $c(2)$.' : R().one < 0 ? 'the sum is too large.' : C.v ? 'leave out the dimension $21296876$.' : B.v > 0 || 'use the dimension $196883$.'), why: 'This works too, but with so few copies we need millions of trivial representations. So a sum of dimensions alone proves nothing.' },
           { goal: 'Write $c(1)$ without a representation of dimension $1$.', setup: start, impossible: true, check: () => (n() !== 1 ? 'take $c(1)$.' : R().one < 0 ? 'the sum is too large.' : 'there is still a rest for dimension $1$.'), why: '$196884$ is not divisible by $196883$, and all other dimensions are too large. So a vector is left that every element of the Monster fixes.' },
         ],
         onSelect: () => draw(),
