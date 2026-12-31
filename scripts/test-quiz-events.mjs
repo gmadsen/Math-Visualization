@@ -91,6 +91,53 @@ test('the hard tier publishes its own answers and mastery', async () => {
   assert.deepEqual(got, [answerEvent('hard:1', 'wrong', 'hard'), answerEvent('hard:1', 'correct', 'hard'), masteryEvent('hard')]);
 });
 
+// Makes the page's storage refuse writes until the returned function is called.
+function fillStorage(w) {
+  const proto = w.Storage.prototype, setItem = proto.setItem;
+  proto.setItem = () => { throw new w.DOMException('full', 'QuotaExceededError'); };
+  return () => { proto.setItem = setItem; };
+}
+
+for (const [how, retry] of [
+  ['"Save again"', (w, tier) => w.document.querySelector(`[data-role="${tier}-tier"] [data-role="save-again"]`).click()],
+  ['checking an answer again', (w, tier) => check(w, tier, 0)],
+]) {
+  test(`a tier whose save failed says so and is saved once by ${how}`, async () => {
+    const virtualConsole = new VirtualConsole();
+    const { w, got } = await boot({}, { virtualConsole });
+    const masteries = () => got.filter((d) => d.kind === 'mastery');
+    const badge = () => w.document.querySelector('[data-role="badge"]').textContent;
+    const tier = (t) => w.document.querySelector(`[data-role="${t}-tier"]`).textContent;
+
+    let restore = fillStorage(w);
+    answerAllV1(w);
+    assert.match(tier('v1'), /could not save your progress/);
+    assert.equal(w.document.querySelector('[data-role="v1-tier"] [data-role="numin"]').value, '2', 'the answers stay');
+    retry(w, 'v1');
+    assert.match(tier('v1'), /could not save your progress/, 'a retry that fails still says so');
+    assert.deepEqual([masteries(), badge(), w.MVProgress.isMastered('c1', 'v1')], [[], '', false]);
+    assert.equal(w.document.querySelector('[data-role="unlock-hard"]'), null);
+
+    restore();
+    retry(w, 'v1');
+    assert.deepEqual(masteries(), [masteryEvent('v1')]);
+    assert.match(badge(), /mastered/);
+    assert.equal(w.MVProgress.isMastered('c1', 'v1'), true);
+    assert.doesNotMatch(tier('v1'), /could not save/);
+    assert.match(tier('v1'), /progress is saved/);
+
+    w.document.querySelector('[data-role="unlock-hard"]').click();
+    restore = fillStorage(w);
+    answer(w, 'hard', 0, 0);
+    assert.match(tier('hard'), /could not save your progress/);
+    restore();
+    retry(w, 'hard');
+    check(w, 'hard', 0);
+    assert.deepEqual(masteries(), [masteryEvent('v1'), masteryEvent('hard')]);
+    assert.match(badge(), /hard-tier mastered/);
+  });
+}
+
 test('MVProgress itself publishes nothing: mastery restored from elsewhere is not an outcome', async () => {
   const { w, got } = await boot();
   w.MVProgress.setMastered('c1', 'v1', true);

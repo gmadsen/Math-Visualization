@@ -593,12 +593,37 @@
     };
   }
 
-  // Render a single tier's questions into `container`. onAllCorrect fires
-  // exactly once per render when every question in this tier is graded
-  // correct. Inputs stay editable so retakes still refresh the explain text.
+  // Render a single tier's questions into `container`. When every question in
+  // this tier is graded correct, onAllCorrect() records it and returns whether
+  // that was saved. Once it is, onAllCorrect is not called again; until then the
+  // tier says so, and "Save again" or any further correct check retries.
+  // Inputs stay editable so retakes still refresh the explain text.
   function renderTier(container, conceptId, tier, questions, onAllCorrect){
     const passed = new Set();
-    let fired = false;
+    let saved = false;
+    const saveNote = document.createElement('div');
+
+    function complete(){
+      const retrying = saveNote.contains(document.activeElement);
+      const failedBefore = saveNote.childNodes.length > 0;
+      saved = onAllCorrect();
+      if(!saved){
+        container.appendChild(saveNote);
+        saveNote.innerHTML = `
+          <div class="bad" role="alert" style="margin-top:.5rem">
+            Every answer is right, but this browser could not save your progress: its storage is full or
+            blocked for this site. Free some space or allow storage, then save again. Your answers stay
+            here until you leave the page.
+            <button data-role="save-again" style="margin-left:.4rem">Save again</button>
+          </div>`;
+        const again = saveNote.querySelector('[data-role="save-again"]');
+        again.addEventListener('click', complete);
+        if(retrying) again.focus();
+      } else if(failedBefore){
+        saveNote.innerHTML = '<div class="ok" role="status" tabindex="-1" style="margin-top:.5rem">Your progress is saved.</div>';
+        if(retrying) saveNote.firstChild.focus();
+      }
+    }
 
     questions.forEach((q, i) => {
       const qDiv = document.createElement('div');
@@ -792,10 +817,7 @@
           passed.add(i);
           explainEl.style.display = 'block';
           typeset(explainEl);
-          if(!fired && passed.size === questions.length){
-            fired = true;
-            onAllCorrect();
-          }
+          if(!saved && passed.size === questions.length) complete();
         }
       });
 
@@ -907,12 +929,15 @@
     // Records a tier as mastered and publishes it only if it is new: a retake
     // of a mastered tier re-asserts it silently. Mastery written by anything
     // else (pathway's manual marks, a record restored from the service) goes
-    // straight to MVProgress, which publishes nothing.
+    // straight to MVProgress, which publishes nothing. Returns false when the
+    // browser refused to store it: then nothing is recorded or published.
     function master(tier){
-      if(!global.MVProgress) return;
+      if(!global.MVProgress) return true;
       const was = global.MVProgress.isMastered(conceptId, tier);
-      global.MVProgress.setMastered(conceptId, tier, true);
+      try { global.MVProgress.setMastered(conceptId, tier, true); }
+      catch(e){ console.warn('[quiz] progress not saved:', e); return false; }
       if(!was) publish(host, { kind: 'mastery', concept: conceptId, tier, item: tier, outcome: 'mastered' });
+      return true;
     }
 
     function setBadge(){
@@ -950,8 +975,9 @@
       `;
       const qs = expertHost.querySelector('[data-role="expert-qs"]');
       renderTier(qs, conceptId, 'expert', quiz.expert, () => {
-        master('expert');
+        if(!master('expert')) return false;
         setBadge();
+        return true;
       });
     }
 
@@ -996,9 +1022,10 @@
       `;
       const qs = hardHost.querySelector('[data-role="hard-qs"]');
       renderTier(qs, conceptId, 'hard', quiz.hard, () => {
-        master('hard');
+        if(!master('hard')) return false;
         setBadge();
         mountExpertGate();
+        return true;
       });
     }
 
@@ -1034,10 +1061,11 @@
       // Detect transition: only render "Just unlocked" if v1 was NOT already
       // mastered when this quiz was mounted.
       const isTransition = !v1AlreadyAtMount;
-      master('v1');
+      if(!master('v1')) return false;
       setBadge();
       mountHardGate();
       if(isTransition) renderJustUnlocked(justUnlockedHost, conceptId);
+      return true;
     });
 
     // If v1 is already mastered from a prior session, expose the hard gate.
