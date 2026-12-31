@@ -219,7 +219,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => z,
         targets: [
-          { goal: 'Find a divisor with $\\ell(D)=2$ that has the same two numbers as its partner.', setup, check: () => (w()[0] === z[0] && z[1] === 2) || now(), hint: 'The degrees add up to $2g-2=6$.', why: 'The degree is $g-1=3$. Then Riemann–Roch says $\\ell(D)=\\ell(K-D)$. A function with three poles gives a map of degree $3$ to the projective line.' },
+          { goal: 'Find a divisor with $\\ell(D)=2$ that has the same two numbers as its partner.', setup, check: () => (w()[0] === z[0] && z[1] === 2) || now(), hint: 'The degrees add up to $2g-2=6$.', why: 'The degree is $g-1=3$. Then Riemann–Roch says $\\ell(D)=\\ell(K-D)$. If no divisor of degree $2$ has $\\ell=2$, the functions of $L(D)$ give a map of degree $3$ to the projective line.' },
           { goal: 'Find the smallest degree with $\\ell(D)=2$ that occurs.', setup, check: () => (z[0] === 2 && z[1] === 2) || (why() ? 'this pair does not occur.' : now()), hint: 'A point at $\\ell=2$ must be blue.', why: 'The degree is $2$. This happens only on special curves. The partner is $(4,3)$.' },
           { goal: 'Find a divisor of degree $2$ with $\\ell(D)=3$ that occurs.', setup, impossible: true, check: () => (z[0] === 2 && z[1] === 3 ? 'this pair does not occur.' : now()), why: 'The theorem of Clifford, below, allows at most $\\frac d2+1=2$. A curve of genus $0$ has such a divisor, but no curve of higher genus.' },
         ],
@@ -243,7 +243,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [way, +B.value],
         targets: [
-          { goal: 'Find a line with four different real common points.', setup, check: () => M().length === 4 || now(), hint: 'The line must cut through two ovals.', why: 'These four points are the zeros of one regular form. Every line gives such a form.' },
+          { goal: 'Find a line with four different real common points.', setup, check: () => M().length === 4 || now(), hint: 'Try a line that cuts through two ovals.', why: 'These four points are the zeros of one regular form. Every line gives such a form.' },
           { goal: 'Find a line that touches the curve at two different points.', setup, check: () => (M().length === 2 && M().every((p) => p.m === 2)) || (M().length === 2 ? 'the line crosses the curve at these two points.' : now()), hint: 'Move the line slowly from four common points to none.', why: 'Such a line is called a bitangent. The form has two double zeros. Over $\\mathbb C$ a smooth plane curve of degree $4$ has $28$ bitangents, if we count a line that touches with order $4$ too. On this curve all of them are real.' },
           { goal: 'Find a line with five common points.', setup, impossible: true, check: () => now(), why: 'On a line the equation of the curve becomes a polynomial of degree $4$ in one variable. It has four roots, if we count them with multiplicity and include the complex ones and the point at infinity.' },
         ],
