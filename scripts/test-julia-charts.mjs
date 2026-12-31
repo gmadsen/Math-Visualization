@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { GOALS, ROOTS, SLIDERS, critical, descent, describe, escape, fate, moved, newton, nudged, opening, pointAt, orbit, readoutTeX, scene, sizeOf } from '../js/figures/julia-charts-scene.mjs';
+import { GOALS, ROOTS, SLIDERS, critical, descent, describe, escape, fate, moved, near, newton, nudged, opening, pointAt, orbit, readoutTeX, scene, sizeOf } from '../js/figures/julia-charts-scene.mjs';
 
 const MODES = ['spiral', 'pair', 'newton'];
 function* states(mode) {
@@ -33,6 +33,24 @@ test('the heart has a fixed point, the disc |c + 1| < 1/4 a cycle of 2, and |c| 
     if (Math.hypot(s.p, s.q) > 2) assert.notEqual(out, null);
     if (out === null) assert.equal(escape(0, 0, s.p, s.q, 200), 200);
   }
+});
+
+test('thin sets are drawn: the interval for c = -2, the set for c = i, and the needle of M', () => {
+  const runs = (s, id, chart) => {
+    const sc = scene('pair', { ...opening('pair'), ...s }, 640, 360), c = sc.charts[chart], [ox, oy] = c.px(0, 0);
+    return [...sc.strokes.find((x) => x.id === id).d.matchAll(/M([\d.]+),([\d.]+)L([\d.]+),/g)].map(([, l, y, r]) => [(l - ox) / c.kx, (r - ox) / c.kx, (oy - y) / c.ky]);
+  };
+  const line = runs({ p: -2, q: 0 }, 'K', 1);
+  assert.ok(Math.min(...line.map((r) => r[0])) < -1.95 && Math.max(...line.map((r) => r[1])) > 1.95 && line.every((r) => Math.abs(r[2]) < 0.05));
+  assert.ok(runs({ p: 0, q: 1 }, 'K', 1).length > 60);
+  assert.ok(Math.min(...runs({}, 'M', 0).map((r) => r[0])) < -1.97);
+  assert.ok(near(0, 0.01, -2, 0, 60, 0.03) && !near(0, 0.1, -2, 0, 60, 0.03) && !near(0, 0, 0.6, 0.6, 200, 0.02, true));
+});
+
+test('the path of Newton steps comes back into the frame', () => {
+  const at = (id) => scene('newton', { ...opening('newton'), x: 0.25, y: 0.25 }, 640, 360).strokes.find((s) => s.id === id).d;
+  assert.ok(at('path').split('L').length > 4 && at('dots').split('M').length > 4);
+  assert.match(readoutTeX('newton', { ...opening('newton'), x: -0.5, y: 0 }), /\$1\$ step to/);
 });
 
 test('a dragged point lands on the steps of the sliders, and pointAt undoes px', () => {

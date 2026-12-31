@@ -1,59 +1,49 @@
 {
   "topic": "lie-groups",
   "title": "Lie groups, Lie algebras, and the exponential map",
-  "css": "  .matgrid{display:inline-grid;grid-template-columns:repeat(3,minmax(74px,1fr));gap:4px;\n    font-family:ui-monospace,monospace;font-size:.92rem}\n  .matgrid > div{background:var(--inset);border:1px solid var(--line);border-radius:4px;\n    padding:.35rem .45rem;text-align:right;color:var(--readout-ink)}\n  .matgrid.m2{grid-template-columns:repeat(2,minmax(74px,1fr))}\n  .tabs{display:flex;gap:.4rem;margin-bottom:.6rem}",
-  "helpers": "// numeric helpers shared across widgets\nfunction fmt(x, p=3){\n  if(!isFinite(x)) return 'NaN';\n  if(Math.abs(x) < 1e-9) x = 0;\n  const s = x.toFixed(p);\n  return (x >= 0 ? ' ' : '') + s;\n}\nfunction matMul(A,B){\n  const n = A.length, m = B[0].length, k = B.length;\n  const C = Array.from({length:n}, ()=>new Array(m).fill(0));\n  for(let i=0;i<n;i++) for(let j=0;j<m;j++){\n    let s=0; for(let l=0;l<k;l++) s += A[i][l]*B[l][j];\n    C[i][j]=s;\n  }\n  return C;\n}\nfunction matSub(A,B){\n  return A.map((row,i)=>row.map((v,j)=>v - B[i][j]));\n}\nfunction matAdd(A,B){\n  return A.map((row,i)=>row.map((v,j)=>v + B[i][j]));\n}\nfunction matScale(A,s){\n  return A.map(row=>row.map(v=>v*s));\n}\nfunction eye(n){\n  const I = Array.from({length:n}, ()=>new Array(n).fill(0));\n  for(let i=0;i<n;i++) I[i][i]=1;\n  return I;\n}\nfunction matExpSeries(A, terms=24){\n  const n = A.length;\n  let S = eye(n);\n  let term = eye(n);\n  for(let k=1;k<=terms;k++){\n    term = matScale(matMul(term, A), 1/k);\n    S = matAdd(S, term);\n  }\n  return S;\n}\n// Rodrigues for so(3): exp of skew-symmetric K with axis omega\nfunction rodrigues(omega, theta){\n  // omega assumed unit; if zero handle below\n  const n = Math.hypot(omega[0],omega[1],omega[2]);\n  if(n < 1e-12 || Math.abs(theta) < 1e-12) return eye(3);\n  const u = [omega[0]/n, omega[1]/n, omega[2]/n];\n  const c = Math.cos(theta), s = Math.sin(theta), C = 1-c;\n  const [x,y,z] = u;\n  return [\n    [c + x*x*C,    x*y*C - z*s, x*z*C + y*s],\n    [y*x*C + z*s,  c + y*y*C,   y*z*C - x*s],\n    [z*x*C - y*s,  z*y*C + x*s, c + z*z*C  ]\n  ];\n}\n// Render a NxN matrix into a .matgrid container\nfunction renderMat(container, M, p=3){\n  const n = M.length, m = M[0].length;\n  container.innerHTML = '';\n  container.style.gridTemplateColumns = `repeat(${m},minmax(70px,1fr))`;\n  for(let i=0;i<n;i++) for(let j=0;j<m;j++){\n    const d = document.createElement('div');\n    d.textContent = fmt(M[i][j], p);\n    container.appendChild(d);\n  }\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Lie groups, Lie algebras, and the exponential map</h1>\n  <p class=\"sub\">Smooth manifolds that are also groups, and their tangent spaces at the identity. The exponential map turns infinitesimal data — a Lie algebra — into one-parameter subgroups, and the bracket records the failure of two flows to commute. We end with a glimpse of root systems, the combinatorics that classify the simple Lie algebras.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Lie groups and Lie algebras</h1>\n  <p class=\"sub\">The rotations of space form a group, and they also form a smooth space of dimension $3$. We study such groups through their tangent space at the identity. It is a vector space with a product, the bracket, and it knows almost everything about the group.</p>\n</section>",
   "sections": [
     {
       "id": "intro",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"intro\">\n<h2>1. Lie groups: smooth manifolds with a compatible group law</h2>\n<p>A <strong>Lie group</strong> $G$ is a smooth manifold equipped with a group structure such that multiplication $\\mu : G\\times G \\to G$ and inversion $\\iota : G\\to G$ are smooth maps. The geometry constrains the algebra: any smooth homomorphism between Lie groups is, up to its derivative at the identity, controlled by linear data. Conversely, the algebra constrains the geometry: most of what one wants to know about $G$ near $e$ is encoded in $T_eG$ and a single bilinear bracket on it.</p>\n\n<p>The classical examples are matrix Lie groups — closed subgroups of $\\mathrm{GL}_n(\\mathbb{R})$ or $\\mathrm{GL}_n(\\mathbb{C})$. A theorem of von Neumann and Cartan asserts that every closed subgroup of $\\mathrm{GL}_n$ is automatically a smooth submanifold, hence a Lie group. So our zoo is large.</p>\n\n<table class=\"plain\">\n<thead><tr><th>group</th><th>defining condition</th><th>$\\dim_{\\mathbb{R}}$</th><th>compact?</th><th>connected?</th></tr></thead>\n<tbody>\n<tr><td>$\\mathrm{GL}_n(\\mathbb{R})$</td><td>$\\det A \\ne 0$</td><td>$n^2$</td><td>no</td><td>no (2 cmps)</td></tr>\n<tr><td>$\\mathrm{SL}_n(\\mathbb{R})$</td><td>$\\det A = 1$</td><td>$n^2-1$</td><td>no</td><td>yes</td></tr>\n<tr><td>$\\mathrm{O}(n)$</td><td>$A^\\top A = I$</td><td>$\\binom{n}{2}$</td><td>yes</td><td>no (2 cmps)</td></tr>\n<tr><td>$\\mathrm{SO}(n)$</td><td>$A^\\top A=I$, $\\det A=1$</td><td>$\\binom{n}{2}$</td><td>yes</td><td>yes</td></tr>\n<tr><td>$\\mathrm{U}(n)$</td><td>$A^*A = I$</td><td>$n^2$</td><td>yes</td><td>yes</td></tr>\n<tr><td>$\\mathrm{SU}(n)$</td><td>$A^*A=I$, $\\det A = 1$</td><td>$n^2-1$</td><td>yes</td><td>yes</td></tr>\n<tr><td>$\\mathrm{Sp}(2n,\\mathbb{R})$</td><td>$A^\\top J A = J$</td><td>$n(2n+1)$</td><td>no</td><td>yes</td></tr>\n</tbody>\n</table>\n\n<p>The dimensions are not arbitrary: each is the dimension of the tangent space at $I$, which we will identify in §2 with a vector space of matrices satisfying a linearised version of the defining equation.</p>\n\n<p>Here is a working visualization of $\\mathrm{SO}(3)$, the rotation group of $\\mathbb{R}^3$. A rotation is determined by an axis $\\hat n\\in S^2$ and an angle $\\theta\\in[0,\\pi]$, with the boundary identification $(\\hat n,\\pi)\\sim(-\\hat n,\\pi)$ (a half-turn about $\\hat n$ equals a half-turn about $-\\hat n$), giving $\\mathrm{SO}(3)\\cong\\mathbb{RP}^3$, a closed 3-manifold of dimension $\\binom{3}{2}=3$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-so3rot",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-so3rot",
-            "title": "SO(3) rotation visualizer",
-            "titleTag": "span",
-            "hintTag": "span",
-            "hint": "axis–angle → $3\\times3$ matrix &amp; rotated cube",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"so3-az\">azimuth $\\varphi$</label><input type=\"range\" id=\"so3-az\" min=\"-180\" max=\"180\" step=\"1\" value=\"35\"><span class=\"readout\" id=\"so3-az-r\" style=\"min-width:60px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"so3-el\">elevation $\\vartheta$</label><input type=\"range\" id=\"so3-el\" min=\"-90\" max=\"90\" step=\"1\" value=\"20\"><span class=\"readout\" id=\"so3-el-r\" style=\"min-width:60px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"so3-th\">angle $\\theta$</label><input type=\"range\" id=\"so3-th\" min=\"0\" max=\"360\" step=\"1\" value=\"55\"><span class=\"readout\" id=\"so3-th-r\" style=\"min-width:60px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" style=\"align-items:flex-start;gap:1.2rem\">\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">$R(\\hat n,\\theta)\\in\\mathrm{SO}(3)$</div>\n    <div class=\"matgrid\" id=\"so3-mat\"></div>\n  </div>\n  <svg id=\"so3-svg\" viewBox=\"0 0 320 260\" width=\"320\" height=\"260\"><title>SO(3) rotation visualizer</title></svg>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\" id=\"so3-info\"></div>"
-              }
-            ],
-            "bodyScript": "  const az = $('#so3-az'), el = $('#so3-el'), th = $('#so3-th');\n  const azR = $('#so3-az-r'), elR = $('#so3-el-r'), thR = $('#so3-th-r');\n  const matEl = $('#so3-mat'), svg = $('#so3-svg'), info = $('#so3-info');\n  // axonometric projection: (x,y,z) -> 2D\n  // Use isometric-ish projection\n  const cx = 160, cy = 130, scale = 55;\n  function project(p){\n    // rotated isometric: x right, y up, z back-up-right\n    const a = Math.PI/6, b = Math.PI/6;\n    const X =  Math.cos(a)*p[0] - Math.cos(b)*p[2];\n    const Y = -Math.sin(a)*p[0] + p[1] - Math.sin(b)*p[2];\n    return [cx + scale*X, cy - scale*Y];\n  }\n  // unit cube corners\n  const cube = [];\n  for(const x of [-0.5,0.5]) for(const y of [-0.5,0.5]) for(const z of [-0.5,0.5]) cube.push([x,y,z]);\n  const edges = [];\n  for(let i=0;i<8;i++) for(let j=i+1;j<8;j++){\n    let d = 0;\n    for(let k=0;k<3;k++) if(cube[i][k]!==cube[j][k]) d++;\n    if(d===1) edges.push([i,j]);\n  }\n  function applyR(R, v){\n    return [R[0][0]*v[0]+R[0][1]*v[1]+R[0][2]*v[2],\n            R[1][0]*v[0]+R[1][1]*v[1]+R[1][2]*v[2],\n            R[2][0]*v[0]+R[2][1]*v[1]+R[2][2]*v[2]];\n  }\n  function update(){\n    const phi = +az.value * Math.PI/180;\n    const theta = +el.value * Math.PI/180;\n    const ang = +th.value * Math.PI/180;\n    azR.textContent = az.value+'°';\n    elR.textContent = el.value+'°';\n    thR.textContent = th.value+'°';\n    // axis from spherical (phi,theta)\n    const ax = [Math.cos(theta)*Math.cos(phi), Math.sin(theta), Math.cos(theta)*Math.sin(phi)];\n    const R = rodrigues(ax, ang);\n    renderMat(matEl, R);\n    // draw cube\n    svg.innerHTML = '';\n    // axes\n    const aProj = project([0,0,0]);\n    const xEnd = project([1.1,0,0]), yEnd = project([0,1.1,0]), zEnd = project([0,0,1.1]);\n    const axCol = ['var(--cyan)','var(--yellow)','var(--pink)'];\n    const lblTxt = ['x','y','z'];\n    [xEnd,yEnd,zEnd].forEach((p,i)=>{\n      svg.appendChild(SVG('line',{x1:aProj[0],y1:aProj[1],x2:p[0],y2:p[1],\n        stroke:axCol[i],'stroke-width':1,opacity:.55}));\n      const t = SVG('text',{x:p[0]+4,y:p[1]+4,'font-size':10,fill:axCol[i]});\n      t.textContent = lblTxt[i]; svg.appendChild(t);\n    });\n    // rotated cube edges\n    const rotatedCorners = cube.map(v => applyR(R,v));\n    const projCorners = rotatedCorners.map(project);\n    // approximate depth ordering by z\n    edges.forEach(([i,j])=>{\n      const [a,b] = [projCorners[i], projCorners[j]];\n      const zMid = (rotatedCorners[i][2] + rotatedCorners[j][2])/2;\n      const op = 0.55 + 0.4 * (zMid + 0.7);\n      svg.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],\n        stroke:'var(--blue)','stroke-width':1.4,opacity:Math.max(.25,Math.min(1,op))}));\n    });\n    // draw axis of rotation\n    const axA = project([-1.4*ax[0], -1.4*ax[1], -1.4*ax[2]]);\n    const axB = project([ 1.4*ax[0],  1.4*ax[1],  1.4*ax[2]]);\n    svg.appendChild(SVG('line',{x1:axA[0],y1:axA[1],x2:axB[0],y2:axB[1],\n      stroke:'var(--yellow)','stroke-width':1.4,'stroke-dasharray':'4 3'}));\n    info.textContent = `axis = (${ax.map(v=>v.toFixed(2)).join(', ')}),  angle = ${(+th.value).toFixed(0)}°,  det R = ${(determinant3(R)).toFixed(3)}`;\n  }\n  function determinant3(M){\n    return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])\n         - M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])\n         + M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);\n  }\n  [az,el,th].forEach(s => s.addEventListener('input', update));\n  update();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-so3rot"
+          "html": "<section id=\"intro\">\n<h2>1. Groups that are smooth spaces</h2>\n<p>We look at the maps $x\\mapsto ax+b$ of the real line, with $a\\gt0$. We can apply one after the other, and each one has an inverse. So they form a group. Each map is given by two numbers, so the group is also a half plane. For two maps $g$ and $h$ let $gh$ be the map “first $h$, then $g$”.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Move the sliders: the matrix updates by Rodrigues's formula and the cube rigidly rotates about the dashed axis. Two facts to internalise: $R^\\top R = I$ holds at every parameter setting (orthogonality is a closed condition), and $\\det R = +1$ is automatic — flipping sign would take you out of $\\mathrm{SO}(3)$ into the other component of $\\mathrm{O}(3)$.</p>\n\n<div class=\"note\"><strong>Local vs global.</strong> Lie groups can have intricate global topology — $\\mathrm{SO}(3)\\cong\\mathbb{RP}^3$ has fundamental group $\\mathbb{Z}/2$, $\\mathrm{SU}(n)$ is simply connected, $\\mathrm{GL}_n(\\mathbb{R})$ has two components. But locally near $e$, every Lie group looks like its Lie algebra, and the bracket determines the local group law completely (Baker–Campbell–Hausdorff).</div>\n\n<h3>Why these specific groups?</h3>\n\n<p>The classical groups are not an arbitrary collection. Each one is the isometry group of a particular bilinear form on a vector space:</p>\n<ul>\n  <li>$\\mathrm{O}(n)$ preserves the standard inner product $\\langle v,w\\rangle = \\sum v_iw_i$ on $\\mathbb{R}^n$.</li>\n  <li>$\\mathrm{U}(n)$ preserves the Hermitian form $\\langle v,w\\rangle = \\sum \\bar v_iw_i$ on $\\mathbb{C}^n$.</li>\n  <li>$\\mathrm{Sp}(2n,\\mathbb{R})$ preserves a non-degenerate skew-symmetric form $\\omega$ on $\\mathbb{R}^{2n}$.</li>\n  <li>$\\mathrm{SL}_n$ preserves the top exterior form $e_1\\wedge\\cdots\\wedge e_n$ (i.e., volume).</li>\n</ul>\n<p>The $S$-prefixes isolate the identity component by imposing $\\det = 1$. On the physics side, each group governs a different kind of symmetry: rotations ($\\mathrm{SO}(3)$), phases ($\\mathrm{U}(1)$), internal spin ($\\mathrm{SU}(2)$), the Standard Model gauge group ($\\mathrm{U}(1)\\times\\mathrm{SU}(2)\\times\\mathrm{SU}(3)$), and symplectic evolution in classical mechanics ($\\mathrm{Sp}(2n)$).</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "lie-planes",
+          "params": {
+            "widgetId": "w-affine",
+            "title": "A group on a half plane",
+            "hint": "drag $g$ and $h$: $b$ is measured to the right, $a$ upwards",
+            "figure": "affine"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If $g$ is $x\\mapsto ax+b$ and $h$ is $x\\mapsto cx+d$, then $gh$ is $x\\mapsto acx+(ad+b)$. The coordinates of $gh$ are smooth functions of the coordinates of $g$ and $h$, and those of $g^{-1}$ are smooth too.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>Lie group</strong> is a smooth manifold $G$ with a group structure for which the maps $G\\times G\\to G,\\ (g,h)\\mapsto gh$ and $G\\to G,\\ g\\mapsto g^{-1}$ are smooth.</div>\n<p>The group $\\mathrm{GL}_n(\\mathbb R)$ of the invertible $n\\times n$ matrices is a Lie group. It is the open set $\\det A\\ne0$ in $\\mathbb R^{n^2}$, and products and inverses are given by polynomials, divided by $\\det A$ for the inverse. Most examples are subgroups of it.</p>\n<div class=\"ok\"><strong>Theorem</strong> (von Neumann, Cartan). A subgroup of $\\mathrm{GL}_n(\\mathbb R)$ that is a closed subset of $\\mathrm{GL}_n(\\mathbb R)$ is a smooth submanifold. So it is a Lie group. We call it a <strong>matrix group</strong>.</div>\n<p>A complex $n\\times n$ matrix is also a real $2n\\times2n$ matrix, so complex matrices are included. An equation between continuous functions gives a closed set:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Group</th><th>Condition</th><th>Dimension</th><th>Compact</th><th>Connected</th></tr></thead>\n<tbody>\n<tr><th>$\\mathrm{GL}_n(\\mathbb R)$</th><td>$\\det A\\ne0$</td><td>$n^2$</td><td>no</td><td>no</td></tr>\n<tr><th>$\\mathrm{SL}_n(\\mathbb R)$</th><td>$\\det A=1$</td><td>$n^2-1$</td><td>no</td><td>yes</td></tr>\n<tr><th>$\\mathrm O(n)$</th><td>$A^\\mathsf TA=I$</td><td>$\\frac{n(n-1)}2$</td><td>yes</td><td>no</td></tr>\n<tr><th>$\\mathrm{SO}(n)$</th><td>$A^\\mathsf TA=I,\\ \\det A=1$</td><td>$\\frac{n(n-1)}2$</td><td>yes</td><td>yes</td></tr>\n<tr><th>$\\mathrm U(n)$</th><td>$A^*A=I$</td><td>$n^2$</td><td>yes</td><td>yes</td></tr>\n<tr><th>$\\mathrm{SU}(n)$</th><td>$A^*A=I,\\ \\det A=1$</td><td>$n^2-1$</td><td>yes</td><td>yes</td></tr>\n<tr><th>$\\mathrm{Sp}(2n,\\mathbb R)$</th><td>$A^\\mathsf TJA=J$</td><td>$n(2n+1)$</td><td>no</td><td>yes</td></tr>\n</tbody></table>\n<p>The table is for $n\\ge2$. Here $A^*$ is the conjugate transpose, and $J=\\begin{pmatrix}0&I\\\\-I&0\\end{pmatrix}$. The groups with a condition on $A^\\mathsf TA$, $A^*A$ or $A^\\mathsf TJA$ consist of the matrices that keep a product of vectors: $\\mathrm O(n)$ keeps the lengths in $\\mathbb R^n$, and $\\mathrm U(n)$ keeps the lengths in $\\mathbb C^n$. $\\mathrm{SL}_n(\\mathbb R)$ keeps volumes and the orientation. The dimensions come from the next section.</p>\n<p>$\\mathrm{SO}(3)$ is the group of the rotations of space. A rotation is given by an axis, which needs two numbers, and an angle. So the dimension is $3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lie-group-definition",
+          "html": "<div class=\"quiz\" data-concept=\"lie-group-definition\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -69,16 +59,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "lie-group-definition",
-          "html": "<div class=\"quiz\" data-concept=\"lie-group-definition\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -87,7 +72,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"algebra\">\n<h2>2. The Lie algebra: tangent space at the identity</h2>\n\n<p>The <strong>Lie algebra</strong> of a Lie group $G$ is</p>\n$$\\mathfrak{g} = T_e G,$$\n<p>the tangent space at the identity element. Equivalently, it is the space of left-invariant vector fields on $G$. The bracket $[\\,,\\,]$ on $\\mathfrak{g}$ is the commutator of vector fields, restricted to $T_eG$; for matrix groups it is just $[X,Y] = XY-YX$.</p>\n\n<p>To compute $\\mathfrak{g}$ for a matrix group, differentiate the defining equation along a smooth curve $A(t)$ with $A(0) = I$, $A'(0) = X$:</p>\n\n<table class=\"plain\">\n<thead><tr><th>group $G$</th><th>defining equation</th><th>linearised at $I$</th><th>Lie algebra $\\mathfrak{g}$</th><th>$\\dim$</th></tr></thead>\n<tbody>\n<tr><td>$\\mathrm{GL}_n(\\mathbb{R})$</td><td>$\\det A\\ne 0$</td><td>(open condition)</td><td>$\\mathfrak{gl}_n = M_n(\\mathbb{R})$</td><td>$n^2$</td></tr>\n<tr><td>$\\mathrm{SL}_n$</td><td>$\\det A = 1$</td><td>$\\tr X = 0$</td><td>$\\mathfrak{sl}_n$ (traceless)</td><td>$n^2-1$</td></tr>\n<tr><td>$\\mathrm{O}(n)$</td><td>$A^\\top A = I$</td><td>$X^\\top + X = 0$</td><td>$\\mathfrak{so}(n)$ (skew-symmetric)</td><td>$\\binom{n}{2}$</td></tr>\n<tr><td>$\\mathrm{U}(n)$</td><td>$A^*A = I$</td><td>$X^* + X = 0$</td><td>$\\mathfrak{u}(n)$ (skew-Hermitian)</td><td>$n^2$</td></tr>\n<tr><td>$\\mathrm{SU}(n)$</td><td>$A^*A=I,\\ \\det A=1$</td><td>$X^*+X=0,\\ \\tr X = 0$</td><td>$\\mathfrak{su}(n)$</td><td>$n^2-1$</td></tr>\n<tr><td>$\\mathrm{Sp}(2n,\\mathbb{R})$</td><td>$A^\\top JA=J$</td><td>$X^\\top J + JX = 0$</td><td>$\\mathfrak{sp}(2n)$</td><td>$n(2n+1)$</td></tr>\n</tbody>\n</table>\n\n<p>For $\\mathrm{O}(n)$: differentiate $A(t)^\\top A(t) = I$ at $t=0$ to get $X^\\top + X = 0$. So $\\mathfrak{so}(n) = \\mathfrak{o}(n)$ is the space of $n\\times n$ skew-symmetric matrices, with the bracket $[X,Y] = XY - YX$ (one checks the result is again skew). Note that $\\mathfrak{o}(n) = \\mathfrak{so}(n)$ even though $\\mathrm{O}(n)\\ne\\mathrm{SO}(n)$: the disconnected piece carries no extra infinitesimal information.</p>\n\n<p>For $\\mathrm{SU}(n)$: the determinant condition $\\det A(t) = 1$ linearises (using $\\det e^{tX} = e^{t\\tr{}X}$) to $\\tr X = 0$. So $\\mathfrak{su}(n)$ consists of $n\\times n$ traceless skew-Hermitian matrices, and $\\dim_{\\mathbb{R}}\\mathfrak{su}(n) = n^2-1$. In particular $\\mathfrak{su}(2)$ is 3-dimensional with basis</p>\n$$\\frac{1}{2i}\\sigma_1,\\ \\frac{1}{2i}\\sigma_2,\\ \\frac{1}{2i}\\sigma_3,$$\n<p>where $\\sigma_k$ are the Pauli matrices.</p>\n\n<div class=\"note\"><strong>Two definitions, one object.</strong> Abstractly, a <em>Lie algebra</em> is a vector space $\\mathfrak{g}$ with a bilinear, antisymmetric bracket satisfying the Jacobi identity $[X,[Y,Z]] + [Y,[Z,X]] + [Z,[X,Y]] = 0$. Lie's three theorems say: every finite-dimensional real Lie algebra arises as $T_eG$ for some Lie group $G$, and the simply-connected $G$ realising a given $\\mathfrak{g}$ is unique. So Lie algebras and simply-connected Lie groups are essentially the same data.</div>\n\n<h3>The bracket on $\\mathfrak{so}(3)$</h3>\n<p>A skew-symmetric $3\\times3$ matrix has the form</p>\n$$X = \\begin{pmatrix} 0 & -c & b \\\\ c & 0 & -a \\\\ -b & a & 0 \\end{pmatrix},$$\n<p>and the map $X\\leftrightarrow(a,b,c)$ identifies $\\mathfrak{so}(3)$ with $\\mathbb{R}^3$ — write $X\\leftrightarrow\\vec v$, $Y\\leftrightarrow\\vec w$. Under this identification one computes $[X,Y]\\leftrightarrow \\vec v\\times \\vec w$, i.e., the Lie bracket on $\\mathfrak{so}(3)$ is the cross product on $\\mathbb{R}^3$. This is the prototype for everything in §6 — the adjoint action of a Lie group on its Lie algebra.</p>\n\n<h3>Why the left-invariant picture</h3>\n\n<p>There is a choice to make: a tangent vector at $e$ extends uniquely to a left-invariant vector field by $X^L_g = (dL_g)_e(X)$, where $L_g : h\\mapsto gh$ is left translation. This construction turns $\\mathfrak{g}$ into a Lie algebra of <em>vector fields</em> on $G$ — all invariant under left translation — and the bracket of vector fields restricts correctly to the tangent space at $e$.</p>\n\n<p>The slightly subtle sign convention: some texts use right-invariant fields, which produces the same $\\mathfrak{g}$ as a vector space but flips the bracket ($[X,Y]_{\\text{right}} = -[X,Y]_{\\text{left}}$). For matrix groups the matrix commutator corresponds to the <em>left</em>-invariant convention. Either choice is fine as long as you are consistent.</p>\n\n<h3>Sub-algebras, ideals, quotients</h3>\n\n<p>Just as for groups, $\\mathfrak{g}$ has a natural notion of sub-structure. A <em>subalgebra</em> is a vector subspace closed under $[\\,,\\,]$. An <em>ideal</em> $\\mathfrak{i}\\subset\\mathfrak{g}$ satisfies $[\\mathfrak{g},\\mathfrak{i}]\\subset\\mathfrak{i}$; the quotient $\\mathfrak{g}/\\mathfrak{i}$ inherits a Lie bracket. Ideals correspond to normal Lie subgroups by Lie's correspondence, and simple Lie algebras (no nontrivial ideals, $\\dim > 1$) correspond to simple Lie groups.</p>\n\n<p>Two structural ideals deserve names. The <strong>centre</strong> $Z(\\mathfrak{g}) = \\{X : [X,Y] = 0\\ \\forall Y\\}$ is the kernel of $\\ad$. The <strong>derived algebra</strong> $[\\mathfrak{g},\\mathfrak{g}]$ is the ideal generated by all brackets. A Lie algebra is <em>abelian</em> iff $[\\mathfrak{g},\\mathfrak{g}] = 0$, <em>perfect</em> iff $[\\mathfrak{g},\\mathfrak{g}] = \\mathfrak{g}$ (e.g., $\\mathfrak{sl}_n$ for $n\\ge 2$), and <em>semisimple</em> iff it has no nonzero abelian ideals.</p>\n\n"
+          "html": "<section id=\"algebra\">\n<h2>2. Velocities at the identity</h2>\n<p>Let $A(t)$ be a smooth curve in a matrix group with $A(0)=I$. Its velocity at $t=0$ is a matrix $X=A'(0)$. It moves each vector $v$ with the velocity $Xv$. Which matrices $X$ belong to which group? In the figure the blue curve shows the points $v+0.3\\,Xv$ for $v$ on the circle.</p>"
         },
         {
           "type": "raw",
@@ -95,20 +80,25 @@
         },
         {
           "type": "widget",
-          "slug": "lie-algebra-tangent",
+          "slug": "lie-planes",
           "params": {
             "widgetId": "w-lie-tangent",
-            "title": "The Lie algebra is the tangent space at the identity",
-            "hint": "Pick a group; its Lie algebra is the matrices satisfying the linearised defining equation."
+            "title": "A matrix as a field of velocities",
+            "hint": "click an entry of $X$ to change it",
+            "figure": "linear"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-lie-tangent"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> Let $G$ be a matrix group. The <strong>Lie algebra</strong> $\\mathfrak g$ of $G$ is the set of all matrices $A'(0)$ for smooth curves $A(t)$ in $G$ with $A(0)=I$. This is the tangent space of $G$ at the identity.</div>\n<p>To find it, we differentiate the condition of the group. For $\\mathrm O(n)$ we get from $A(t)^\\mathsf TA(t)=I$ the equation $X^\\mathsf T+X=0$. For $\\mathrm{SL}_n(\\mathbb R)$ we use $\\det(I+tX)=1+t\\operatorname{tr}X+\\cdots$, and get $\\operatorname{tr}X=0$.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Lie algebra</th><th>Condition on $X$</th><th>Dimension</th></tr></thead>\n<tbody>\n<tr><th>$\\mathfrak{gl}_n(\\mathbb R)$</th><td>none</td><td>$n^2$</td></tr>\n<tr><th>$\\mathfrak{sl}_n(\\mathbb R)$</th><td>$\\operatorname{tr}X=0$</td><td>$n^2-1$</td></tr>\n<tr><th>$\\mathfrak{so}(n)$</th><td>$X^\\mathsf T=-X$</td><td>$\\frac{n(n-1)}2$</td></tr>\n<tr><th>$\\mathfrak u(n)$</th><td>$X^*=-X$</td><td>$n^2$</td></tr>\n<tr><th>$\\mathfrak{su}(n)$</th><td>$X^*=-X,\\ \\operatorname{tr}X=0$</td><td>$n^2-1$</td></tr>\n<tr><th>$\\mathfrak{sp}(2n,\\mathbb R)$</th><td>$X^\\mathsf TJ+JX=0$</td><td>$n(2n+1)$</td></tr>\n</tbody></table>\n<p>The groups $\\mathrm O(n)$ and $\\mathrm{SO}(n)$ have the same Lie algebra, $\\mathfrak{so}(n)$. A curve that starts at $I$ cannot jump to determinant $-1$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $\\mathfrak g$ is a real vector space of the same dimension as $G$. For $X,Y\\in\\mathfrak g$ the <strong>bracket</strong> $[X,Y]=XY-YX$ lies in $\\mathfrak g$.</div>\n<p><strong>Proof.</strong> Let $A(t)$ and $B(t)$ be curves in $G$ with the velocities $X$ and $Y$ at $I$. The curves $A(ct)$ and $A(t)B(t)$ have the velocities $cX$ and $X+Y$. The dimension of a tangent space is the dimension of the manifold. For $g\\in G$ the curve $gB(t)g^{-1}$ has the velocity $gYg^{-1}$, so this lies in $\\mathfrak g$. Now take $g=A(s)$ and differentiate at $s=0$. The result is $XY-YX$, and it lies in $\\mathfrak g$, because $\\mathfrak g$ is a closed subset. $\\square$</p>\n<p>In general, a <strong>Lie algebra</strong> is a vector space with a bilinear bracket for which $[X,X]=0$ and the <strong>Jacobi identity</strong> holds:</p>\n<p style=\"text-align:center\">$\\displaystyle [X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$</p>\n<p>For the bracket of matrices both are short computations. If $G$ is a Lie group that does not consist of matrices, then $\\mathfrak g=T_eG$. A vector $X\\in T_eG$ gives a vector field on $G$ that does not change under the maps $h\\mapsto gh$, and the bracket of $\\mathfrak g$ is the bracket of these vector fields.</p>\n<p><strong>Example.</strong> The matrices in $\\mathfrak{so}(3)$ are</p>\n<p style=\"text-align:center\">$\\displaystyle \\hat v=\\begin{pmatrix}0&-v_3&v_2\\\\v_3&0&-v_1\\\\-v_2&v_1&0\\end{pmatrix},\\qquad \\hat v\\,w=v\\times w.$</p>\n<p>So $\\mathfrak{so}(3)$ is $\\mathbb R^3$ in another form, and the bracket is the cross product: $[\\hat v,\\hat w]=\\hat u$ with $u=v\\times w$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -133,7 +123,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -142,64 +136,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"exp\">\n<h2>3. The exponential map</h2>\n\n<p>The bridge from algebra back to group is the <strong>exponential map</strong></p>\n$$\\exp : \\mathfrak{g} \\to G.$$\n<p>For a matrix Lie group it is given by the absolutely-convergent power series</p>\n$$\\exp(X) = \\sum_{k=0}^\\infty \\frac{X^k}{k!} = I + X + \\tfrac{1}{2}X^2 + \\tfrac{1}{6}X^3 + \\cdots.$$\n\n<p>Three structural facts make $\\exp$ the right notion:</p>\n<ul>\n  <li>$\\exp(0) = e$ and $d\\exp_0 = \\mathrm{id} : \\mathfrak{g}\\to\\mathfrak{g}$, so $\\exp$ is a local diffeomorphism near $0$.</li>\n  <li>For each $X\\in\\mathfrak{g}$, the curve $\\gamma_X(t) = \\exp(tX)$ is the unique <em>one-parameter subgroup</em> with $\\gamma_X'(0) = X$. That is, $\\gamma_X : \\mathbb{R}\\to G$ is a smooth homomorphism from the additive group $\\mathbb{R}$.</li>\n  <li>If $G$ is connected and compact, $\\exp$ is surjective — every group element is the exponential of some Lie algebra element. In general $\\exp$ surjects onto the identity component, but only after taking <em>products</em> of exponentials.</li>\n</ul>\n\n<p>The crucial caveat: $\\exp(X+Y) \\ne \\exp(X)\\exp(Y)$ unless $X$ and $Y$ commute. The defect is exactly the bracket, as we will see in §4.</p>\n\n<h3>$\\exp$ on $\\mathfrak{so}(3)$ via Rodrigues</h3>\n<p>For a skew-symmetric $X = \\theta K$ with $K$ unit (i.e., $K = \\hat n^\\wedge$ for some unit axis $\\hat n$ and $\\theta = \\|X\\|$), the series telescopes because $K^3 = -K$. The result is <strong>Rodrigues's formula</strong>:</p>\n$$\\exp(\\theta K) = I + \\sin\\theta\\,K + (1-\\cos\\theta)\\,K^2.$$\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-expso3",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-expso3",
-            "title": "Exponential map for $\\mathfrak{so}(3)$",
-            "titleTag": "span",
-            "hintTag": "span",
-            "hint": "$X\\in\\mathfrak{so}(3)$ → $\\exp(tX)\\in\\mathrm{SO}(3)$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"ex-x1\">$x_1$</label><input type=\"range\" id=\"ex-x1\" min=\"-1.5\" max=\"1.5\" step=\"0.01\" value=\"0.6\"><span class=\"readout\" id=\"ex-x1-r\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"ex-x2\">$x_2$</label><input type=\"range\" id=\"ex-x2\" min=\"-1.5\" max=\"1.5\" step=\"0.01\" value=\"0.4\"><span class=\"readout\" id=\"ex-x2-r\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"ex-x3\">$x_3$</label><input type=\"range\" id=\"ex-x3\" min=\"-1.5\" max=\"1.5\" step=\"0.01\" value=\"0.7\"><span class=\"readout\" id=\"ex-x3-r\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"ex-t\">parameter $t$</label><input type=\"range\" id=\"ex-t\" min=\"0\" max=\"6.28\" step=\"0.01\" value=\"0\"><span class=\"readout\" id=\"ex-t-r\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" style=\"align-items:flex-start;gap:1.2rem;flex-wrap:wrap\">\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">$X$ (skew-symmetric)</div>\n    <div class=\"matgrid\" id=\"ex-X\"></div>\n  </div>\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">$\\exp(tX)\\in\\mathrm{SO}(3)$</div>\n    <div class=\"matgrid\" id=\"ex-eX\"></div>\n  </div>\n  <svg id=\"ex-svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\"><title>Exponential map for $\\mathfrak{so}(3)$</title></svg>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\" id=\"ex-info\"></div>"
-              }
-            ],
-            "bodyScript": "  const x1 = $('#ex-x1'), x2 = $('#ex-x2'), x3 = $('#ex-x3'), tS = $('#ex-t');\n  const x1R = $('#ex-x1-r'), x2R = $('#ex-x2-r'), x3R = $('#ex-x3-r'), tR = $('#ex-t-r');\n  const Xgrid = $('#ex-X'), Egrid = $('#ex-eX');\n  const svg = $('#ex-svg'), info = $('#ex-info');\n  // axonometric projection same as previous\n  const cx = 160, cy = 120, scale = 60;\n  function project(p){\n    const a = Math.PI/6, b = Math.PI/6;\n    const X =  Math.cos(a)*p[0] - Math.cos(b)*p[2];\n    const Y = -Math.sin(a)*p[0] + p[1] - Math.sin(b)*p[2];\n    return [cx + scale*X, cy - scale*Y];\n  }\n  function update(){\n    const a = +x1.value, b = +x2.value, c = +x3.value;\n    const t = +tS.value;\n    x1R.textContent = a.toFixed(2); x2R.textContent = b.toFixed(2);\n    x3R.textContent = c.toFixed(2); tR.textContent = t.toFixed(2);\n    // X with axis (a,b,c)\n    const X = [\n      [0, -c,  b],\n      [c,  0, -a],\n      [-b, a,  0]\n    ];\n    renderMat(Xgrid, X, 2);\n    // omega = (a,b,c); for tX, axis same, theta = t * |omega|\n    const norm = Math.hypot(a,b,c);\n    const theta = t * norm;\n    const R = rodrigues([a,b,c], theta);\n    renderMat(Egrid, R, 3);\n    // draw axis and a sample probe point (e1) under the rotation, plus the great circle traced\n    svg.innerHTML = '';\n    // base axes faint\n    const O = project([0,0,0]);\n    [[1,0,0],[0,1,0],[0,0,1]].forEach((u,i)=>{\n      const p = project(u);\n      svg.appendChild(SVG('line',{x1:O[0],y1:O[1],x2:p[0],y2:p[1],\n        stroke:'color-mix(in srgb, var(--mute) 35%, transparent)','stroke-width':1}));\n    });\n    // axis of rotation\n    if(norm > 1e-9){\n      const u = [a/norm, b/norm, c/norm];\n      const A = project([-1.3*u[0],-1.3*u[1],-1.3*u[2]]);\n      const B = project([ 1.3*u[0], 1.3*u[1], 1.3*u[2]]);\n      svg.appendChild(SVG('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],\n        stroke:'var(--yellow)','stroke-width':1.4,'stroke-dasharray':'4 3'}));\n    }\n    // path of e1 under exp(sX) for s in [0, t]\n    const pts = [];\n    const N = 80;\n    for(let k=0;k<=N;k++){\n      const s = (t * k)/N;\n      const Rk = rodrigues([a,b,c], s * norm);\n      const v = [Rk[0][0], Rk[1][0], Rk[2][0]]; // R e1\n      pts.push(project(v));\n    }\n    if(pts.length > 1){\n      const d = pts.map((p,i)=> (i===0?'M':'L') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--cyan)','stroke-width':1.6}));\n    }\n    // probe point e1 under current R\n    const v = [R[0][0], R[1][0], R[2][0]];\n    const pv = project(v);\n    svg.appendChild(SVG('circle',{cx:pv[0], cy:pv[1], r:5, fill:'var(--green)'}));\n    const tx = SVG('text',{x:pv[0]+8,y:pv[1]+4,'font-size':11,fill:'var(--green)'});\n    tx.textContent = 'R e₁'; svg.appendChild(tx);\n    info.textContent = `‖X‖ = ${norm.toFixed(3)},  effective angle θ = t·‖X‖ = ${theta.toFixed(3)} rad`;\n  }\n  [x1,x2,x3,tS].forEach(s => s.addEventListener('input', update));\n  update();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-expso3"
+          "html": "<section id=\"exp\">\n<h2>3. From a velocity to the group</h2>\n<p>A vector $v\\in\\mathbb R^3$ describes a rotation: the direction of $v$ is the axis, and the length is the angle. The matrix $\\hat v$ is the velocity of this rotation, and we get the rotation itself if we follow the velocity for the time $1$. In the figure $v$ lies in the plane of the axes $1$ and $2$, and its grid has the step $\\frac\\pi2$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The slider $t$ sweeps the one-parameter subgroup $t\\mapsto\\exp(tX)$. Note: scaling $X\\mapsto cX$ rescales the parameter (it does <em>not</em> change the trajectory in $G$, only its speed), so what matters for the orbit is the line $\\mathbb{R}\\cdot X\\subset\\mathfrak{g}$. The little green dot traces a circle on $S^2$ — the orbit of $e_1$ under the one-parameter subgroup, a great circle perpendicular to $\\hat n$.</p>\n\n<h3>One-parameter subgroup on $\\mathrm{SU}(2)$</h3>\n\n<p>Let us repeat the construction for $\\mathrm{SU}(2)$. The Lie algebra $\\mathfrak{su}(2)$ consists of $2\\times2$ traceless skew-Hermitian matrices, with basis</p>\n$$T_k = -\\tfrac{i}{2}\\sigma_k, \\qquad \\sigma_1=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\ \\sigma_2=\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix},\\ \\sigma_3=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}.$$\n<p>An element is $X = -\\tfrac{i}{2}(a\\sigma_1 + b\\sigma_2 + c\\sigma_3)$, and a short computation shows $\\exp(tX) = \\cos(t\\rho/2)\\,I - i\\sin(t\\rho/2)\\,\\hat n\\cdot\\vec\\sigma$, where $\\rho = \\sqrt{a^2+b^2+c^2}$ and $\\hat n = (a,b,c)/\\rho$. The image is a great circle on $S^3 = \\mathrm{SU}(2)$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-su2path",
-          "slug": "surface-viewer",
+          "slug": "lie-planes",
           "params": {
-            "interaction": "bare",
-            "widgetId": "w-su2path",
-            "bodyMarkup": "<div class=\"hd\"><span class=\"ttl\">One-parameter subgroup on $\\mathrm{SU}(2)\\cong S^3$</span><span class=\"hint\">stereographic projection from the north pole</span></div>\n<div class=\"row\"><label for=\"su-a\">$a$ (σ₁)</label><input type=\"range\" id=\"su-a\" min=\"-2\" max=\"2\" step=\"0.01\" value=\"1.0\"><span class=\"readout\" id=\"su-a-r\" style=\"min-width:55px\"></span></div>\n<div class=\"row\"><label for=\"su-b\">$b$ (σ₂)</label><input type=\"range\" id=\"su-b\" min=\"-2\" max=\"2\" step=\"0.01\" value=\"0.4\"><span class=\"readout\" id=\"su-b-r\" style=\"min-width:55px\"></span></div>\n<div class=\"row\"><label for=\"su-c\">$c$ (σ₃)</label><input type=\"range\" id=\"su-c\" min=\"-2\" max=\"2\" step=\"0.01\" value=\"0.6\"><span class=\"readout\" id=\"su-c-r\" style=\"min-width:55px\"></span></div>\n<div class=\"row\"><label for=\"su-t\">parameter $t$</label><input type=\"range\" id=\"su-t\" min=\"0\" max=\"12.56\" step=\"0.02\" value=\"2.5\"><span class=\"readout\" id=\"su-t-r\" style=\"min-width:55px\"></span></div>\n<div class=\"row\" style=\"align-items:flex-start;gap:1.2rem;flex-wrap:wrap\">\n  <svg id=\"su-svg\" viewBox=\"-150 -150 300 300\" width=\"320\" height=\"320\"><title>One-parameter subgroup on $\\mathrm{SU}(2)\\cong S^3$</title></svg>\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">current $\\exp(tX)\\in\\mathrm{SU}(2)$</div>\n    <div class=\"readout\" id=\"su-mat\" style=\"min-width:280px\"></div>\n  </div>\n</div>\n<div class=\"small\" id=\"su-info\"></div>",
-            "bodyScript": "  const a = $('#su-a'), b = $('#su-b'), c = $('#su-c'), tS = $('#su-t');\n  const aR = $('#su-a-r'), bR = $('#su-b-r'), cR = $('#su-c-r'), tR = $('#su-t-r');\n  const svg = $('#su-svg'), matEl = $('#su-mat'), info = $('#su-info');\n  // SU(2) elements parametrise S^3 via q = (q0, q1, q2, q3); stereographic from N=(1,0,0,0) projects (q1,q2,q3)/(1-q0)\n  function stereo(q){\n    const denom = 1 - q[0];\n    if(Math.abs(denom) < 1e-6) return null; // near pole\n    return [q[1]/denom, q[2]/denom, q[3]/denom];\n  }\n  // 3D->2D using same axonometric proj\n  function proj3(p){\n    const a = Math.PI/6, b = Math.PI/6;\n    const X =  Math.cos(a)*p[0] - Math.cos(b)*p[2];\n    const Y = -Math.sin(a)*p[0] + p[1] - Math.sin(b)*p[2];\n    return [60*X, -60*Y];\n  }\n  function update(){\n    const A = +a.value, B = +b.value, C = +c.value, t = +tS.value;\n    aR.textContent = A.toFixed(2); bR.textContent = B.toFixed(2);\n    cR.textContent = C.toFixed(2); tR.textContent = t.toFixed(2);\n    const rho = Math.hypot(A,B,C) || 1e-9;\n    // current quaternion\n    function quatAt(s){\n      const ang = s * rho / 2;\n      return [Math.cos(ang),\n              -Math.sin(ang)*A/rho,\n              -Math.sin(ang)*B/rho,\n              -Math.sin(ang)*C/rho];\n    }\n    svg.innerHTML = '';\n    // background: unit sphere wireframe (the projected image of S^3 is all of R^3 union infty)\n    // draw a faint sphere of radius ~80 in projection space as reference\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:90,fill:'none',stroke:'var(--line)','stroke-width':1}));\n    // ellipses to suggest 3D\n    svg.appendChild(SVG('ellipse',{cx:0,cy:0,rx:90,ry:30,fill:'none',stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('ellipse',{cx:0,cy:0,rx:30,ry:90,fill:'none',stroke:'var(--line)','stroke-width':1}));\n    // path\n    const N = 200;\n    const pts = [];\n    const inFrame = p => Math.abs(p[0]) <= 144 && Math.abs(p[1]) <= 144;\n    for(let k=0;k<=N;k++){\n      const s = (t * k)/N;\n      const q = quatAt(s);\n      const p3 = stereo(q);\n      if(p3){\n        // Points near the pole project far away: keep only those that land inside the 300×300 frame.\n        const pp = proj3(p3);\n        if(inFrame(pp)){\n          pts.push(pp);\n        } else {\n          pts.push(null); // gap\n        }\n      } else {\n        pts.push(null);\n      }\n    }\n    let d = '';\n    for(let k=0;k<pts.length;k++){\n      if(pts[k]==null){ continue; }\n      d += (d.length===0 || pts[k-1]==null ? 'M' : 'L') + pts[k][0].toFixed(1) + ' ' + pts[k][1].toFixed(1) + ' ';\n    }\n    if(d) svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':1.6}));\n    // current point\n    const qNow = quatAt(t);\n    const p3now = stereo(qNow);\n    if(p3now && inFrame(proj3(p3now))){\n      const p2 = proj3(p3now);\n      svg.appendChild(SVG('circle',{cx:p2[0],cy:p2[1],r:5,fill:'var(--yellow)'}));\n    }\n    // start point (identity = (1,0,0,0))\n    // identity is the north pole, projects to infty: indicate origin's preimage as N label\n    const tlabel = SVG('text',{x:0,y:-100,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    tlabel.textContent = 'stereographic image of S³ ⊂ ℝ⁴';\n    svg.appendChild(tlabel);\n    // matrix readout\n    const ang = t * rho / 2;\n    const c0 = Math.cos(ang), s0 = Math.sin(ang);\n    // exp(tX) = c0 I - i s0 (n·σ)/|n| ... but we used 1/2 in T_k => = c0 I + s0 * X/||X||·something\n    // direct: cos(tρ/2) I + sin(tρ/2) (-i (a/ρ σ1 + b/ρ σ2 + c/ρ σ3))\n    // 2x2 complex, write as real string\n    // M = [[c0 - i s0 c/ρ, -s0(b/ρ) - i s0 a/ρ], [s0(b/ρ) - i s0 a/ρ, c0 + i s0 c/ρ]]\n    const m11r = c0,             m11i = -s0 * C/rho;\n    const m12r = -s0 * B/rho,    m12i = -s0 * A/rho;\n    const m21r =  s0 * B/rho,    m21i = -s0 * A/rho;\n    const m22r =  c0,            m22i =  s0 * C/rho;\n    function cstr(re,im){\n      const r = re.toFixed(3), i = Math.abs(im).toFixed(3);\n      const sgn = im >= 0 ? '+' : '-';\n      return `${r} ${sgn} ${i}i`;\n    }\n    matEl.textContent =\n      `[ ${cstr(m11r,m11i)},  ${cstr(m12r,m12i)} ]\\n` +\n      `[ ${cstr(m21r,m21i)},  ${cstr(m22r,m22i)} ]`;\n    info.textContent = `‖X‖ = ${rho.toFixed(3)},  effective half-angle = tρ/2 = ${(t*rho/2).toFixed(3)},  period in t = ${(4*Math.PI/rho).toFixed(3)}`;\n  }\n  [a,b,c,tS].forEach(s => s.addEventListener('input', update));\n  update();"
+            "widgetId": "w-expso3",
+            "title": "Rotations from vectors",
+            "hint": "drag $v$ and move $t$",
+            "figure": "ball",
+            "controls": "<div class=\"row\"><label for=\"ba-t\">$t$</label><input id=\"ba-t\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"10\" aria-label=\"The part t of the turn\"><span id=\"ba-t-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -207,12 +158,35 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-su2path"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> For a square matrix $X$ the <strong>exponential</strong> is\n<p style=\"text-align:center\">$\\displaystyle \\exp(X)=e^X=\\sum_{k=0}^\\infty\\frac{X^k}{k!}=I+X+\\tfrac12X^2+\\cdots$</p></div>\n<p>The series converges for every $X$. The curve $t\\mapsto e^{tX}$ is the solution of $A'(t)=XA(t)$ with $A(0)=I$. It satisfies $e^{(s+t)X}=e^{sX}e^{tX}$, so it is a homomorphism from $\\mathbb R$ to the group. We call it a <strong>one-parameter group</strong>. Also $\\det e^X=e^{\\operatorname{tr}X}$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $G$ be a matrix group with the Lie algebra $\\mathfrak g$.\n<ul>\n<li>$X\\in\\mathfrak g$ if and only if $e^{tX}\\in G$ for all $t\\in\\mathbb R$.</li>\n<li>$\\exp:\\mathfrak g\\to G$ maps a neighbourhood of $0$ to a neighbourhood of $I$, bijectively and smoothly in both directions.</li>\n<li>If $G$ is connected, every element of $G$ is a product $e^{X_1}\\cdots e^{X_m}$ with $X_i\\in\\mathfrak g$. If $G$ is also compact, every element is an exponential $e^X$.</li>\n</ul></div>\n<p>The first part comes from the formula $e^{tX}=\\lim_{n\\to\\infty}A(\\frac tn)^n$ for a curve $A$ in $G$ with $A(0)=I$ and $A'(0)=X$. All $A(\\frac tn)^n$ lie in $G$, and $G$ is closed in $\\mathrm{GL}_n(\\mathbb R)$.</p>\n<p>For $\\mathfrak{so}(3)$ the series has a closed form. If $|n|=1$, then $\\hat n^3=-\\hat n$, and we get the <strong>formula of Rodrigues</strong>:</p>\n<p style=\"text-align:center\">$\\displaystyle \\exp(\\theta\\hat n)=I+\\sin\\theta\\;\\hat n+(1-\\cos\\theta)\\;\\hat n^2$</p>\n<p>$\\mathrm{SO}(3)$ is compact and connected, so $\\exp$ is surjective. This is the theorem of Euler: every rotation of space has an axis.</p>\n<h3>Not every element is an exponential</h3>\n<p>For a real $2\\times2$ matrix with trace $0$ we have $X^2=k\\,I$ with $k=-\\det X$. So the series is a combination of $I$ and $X$. The figure shows the directions of the velocities $Xv$ for $X=\\begin{pmatrix}0&b\\\\c&0\\end{pmatrix}$. The points move along these directions under $e^{tX}$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two things stand out. First, the trajectory is closed: $\\exp(tX)$ comes back to $I$ at $t = 4\\pi/\\rho$ (not $2\\pi/\\rho$ — this is the \"spinor sign\" that distinguishes $\\mathrm{SU}(2)$ from $\\mathrm{SO}(3)$). Second, the projection sometimes \"escapes to infinity\": that is the moment the trajectory passes through the north pole $q_0=1$, the antipode of the origin in $S^3$, the place where stereographic projection is undefined.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "lie-planes",
+          "params": {
+            "widgetId": "w-flows",
+            "title": "Three kinds of motion",
+            "hint": "move $b$ and $c$",
+            "figure": "flows",
+            "controls": "<div class=\"row\"><label for=\"fl-b\">$b$</label><input id=\"fl-b\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The entry b\"><span id=\"fl-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fl-c\">$c$</label><input id=\"fl-c\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The entry c\"><span id=\"fl-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So $\\exp:\\mathfrak{sl}_2(\\mathbb R)\\to\\mathrm{SL}_2(\\mathbb R)$ is not surjective, although $\\mathrm{SL}_2(\\mathbb R)$ is connected. The matrix with the entries $-2$ and $-\\frac12$ on the diagonal is a product of two exponentials: $-I$ is a turn by $\\pi$, and the matrix with the entries $2$ and $\\frac12$ is $e^X$ for a diagonal $X$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -229,7 +203,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -238,46 +216,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bracket\">\n<h2>4. The bracket captures commutators</h2>\n\n<p>The bracket $[X,Y] = XY-YX$ on $\\mathfrak{g}$ measures how badly $\\exp(X)$ and $\\exp(Y)$ fail to commute. To lowest order this failure is exactly second-order:</p>\n$$\\exp(tX)\\exp(tY)\\exp(-tX)\\exp(-tY) = \\exp\\!\\big(t^2[X,Y] + O(t^3)\\big).$$\n\n<p>Take logarithm and divide by $t^2$ on both sides; the limit as $t\\to 0$ is $[X,Y]$. The full statement is the <strong>Baker–Campbell–Hausdorff</strong> formula</p>\n$$\\log(\\exp X \\exp Y) = X + Y + \\tfrac12[X,Y] + \\tfrac{1}{12}\\!\\big([X,[X,Y]] + [Y,[Y,X]]\\big) + \\cdots,$$\n<p>an iterated bracket series. The remarkable point: it expresses the group product entirely in terms of the bracket. Up to convergence issues, the group is reconstructible from the algebra.</p>\n\n<p>The bracket also satisfies the <strong>Jacobi identity</strong>:</p>\n$$[X,[Y,Z]] + [Y,[Z,X]] + [Z,[X,Y]] = 0.$$\n<p>For matrices this is a one-line check. Conceptually it says that $\\ad_X = [X,\\cdot] : \\mathfrak{g}\\to\\mathfrak{g}$ is a derivation: $\\ad_X[Y,Z] = [\\ad_X Y, Z] + [Y,\\ad_X Z]$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-comm",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-comm",
-            "title": "Commutator and BCH numerical check",
-            "titleTag": "span",
-            "hintTag": "span",
-            "hint": "$\\exp(tX)\\exp(tY)\\exp(-tX)\\exp(-tY)\\stackrel{?}{=}I + t^2[X,Y]$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n  <label for=\"cm-basis\">basis:</label>\n  <select id=\"cm-basis\">\n    <option value=\"sl2\">𝔰𝔩₂ basis (e, f, h)</option>\n    <option value=\"so3\">𝔰𝔬(3) basis (E₁, E₂, E₃)</option>\n  </select>\n  <label for=\"cm-X\" style=\"margin-left:1rem\">$X$:</label><select id=\"cm-X\"></select>\n  <label for=\"cm-Y\">$Y$:</label><select id=\"cm-Y\"></select>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"cm-t\">parameter $t$</label><input type=\"range\" id=\"cm-t\" min=\"0.01\" max=\"0.6\" step=\"0.005\" value=\"0.15\"><span class=\"readout\" id=\"cm-t-r\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" style=\"align-items:flex-start;gap:1.2rem;flex-wrap:wrap\">\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">$X$</div>\n    <div class=\"matgrid\" id=\"cm-Xm\"></div>\n  </div>\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">$Y$</div>\n    <div class=\"matgrid\" id=\"cm-Ym\"></div>\n  </div>\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">$[X,Y]$ (exact)</div>\n    <div class=\"matgrid\" id=\"cm-Bm\"></div>\n  </div>\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">$\\frac{1}{t^2}\\log\\big(e^{tX}e^{tY}e^{-tX}e^{-tY}\\big)$</div>\n    <div class=\"matgrid\" id=\"cm-Lm\"></div>\n  </div>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\" id=\"cm-info\"></div>"
-              }
-            ],
-            "bodyScript": "  const basisSel = $('#cm-basis'), Xsel = $('#cm-X'), Ysel = $('#cm-Y'), tS = $('#cm-t'), tR = $('#cm-t-r');\n  const Xm = $('#cm-Xm'), Ym = $('#cm-Ym'), Bm = $('#cm-Bm'), Lm = $('#cm-Lm');\n  const info = $('#cm-info');\n  const sl2 = {\n    e: [[0,1],[0,0]],\n    f: [[0,0],[1,0]],\n    h: [[1,0],[0,-1]]\n  };\n  const so3 = {\n    'E₁': [[0,0,0],[0,0,-1],[0,1,0]],\n    'E₂': [[0,0,1],[0,0,0],[-1,0,0]],\n    'E₃': [[0,-1,0],[1,0,0],[0,0,0]]\n  };\n  function fillSelectors(){\n    const which = basisSel.value === 'sl2' ? sl2 : so3;\n    const keys = Object.keys(which);\n    Xsel.innerHTML = ''; Ysel.innerHTML = '';\n    keys.forEach(k=>{\n      const o1=document.createElement('option'); o1.value=k; o1.textContent=k; Xsel.appendChild(o1);\n      const o2=document.createElement('option'); o2.value=k; o2.textContent=k; Ysel.appendChild(o2);\n    });\n    Xsel.value = keys[0];\n    Ysel.value = keys[1] ?? keys[0];\n  }\n  // matrix log via Schur-free fallback: M = I + N with small N => log M = N - N^2/2 + N^3/3 - ...\n  function matLog(M, terms=30){\n    const n = M.length;\n    const N = matSub(M, eye(n));\n    let res = Array.from({length:n}, ()=>new Array(n).fill(0));\n    let term = N.map(r=>r.slice());\n    for(let k=1;k<=terms;k++){\n      res = matAdd(res, matScale(term, ((-1)**(k+1))/k));\n      term = matMul(term, N);\n    }\n    return res;\n  }\n  function frob(A){ let s=0; for(const r of A) for(const v of r) s += v*v; return Math.sqrt(s); }\n  function update(){\n    const which = basisSel.value === 'sl2' ? sl2 : so3;\n    const keys = Object.keys(which);\n    if(!keys.includes(Xsel.value)) Xsel.value = keys[0];\n    if(!keys.includes(Ysel.value)) Ysel.value = keys[1] ?? keys[0];\n    const X = which[Xsel.value], Y = which[Ysel.value];\n    const t = +tS.value;\n    tR.textContent = t.toFixed(3);\n    renderMat(Xm, X, 2); renderMat(Ym, Y, 2);\n    const B = matSub(matMul(X,Y), matMul(Y,X));\n    renderMat(Bm, B, 2);\n    // numerical: M = exp(tX) exp(tY) exp(-tX) exp(-tY)\n    const tX = matScale(X, t), tY = matScale(Y, t);\n    const eX = matExpSeries(tX), eY = matExpSeries(tY);\n    const emX = matExpSeries(matScale(X,-t)), emY = matExpSeries(matScale(Y,-t));\n    const M = matMul(matMul(matMul(eX, eY), emX), emY);\n    const L = matLog(M);\n    const Lscaled = matScale(L, 1/(t*t));\n    renderMat(Lm, Lscaled, 3);\n    const diff = frob(matSub(B, Lscaled));\n    info.textContent = `‖[X,Y] - log(M)/t²‖ = ${diff.toExponential(2)}.  As t → 0 this should drop like O(t).`;\n  }\n  basisSel.addEventListener('change', ()=>{ fillSelectors(); update(); });\n  Xsel.addEventListener('change', update);\n  Ysel.addEventListener('change', update);\n  tS.addEventListener('input', update);\n  fillSelectors();\n  update();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-comm"
+          "html": "<section id=\"bracket\">\n<h2>4. What the bracket measures</h2>\n<p>A car can drive forward and back, and it can turn on the spot. It cannot drive to the side. We make four moves: forward by $s$, a turn by $\\theta$ to the left, back by $s$, and a turn by $\\theta$ to the right. Each move is undone later. Does the car come back to the start?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Slide $t$ down: the right grid converges to the bracket grid, with error proportional to $t$. The $\\mathfrak{sl}_2$ basis $(e,f,h)$ satisfies the famous relations $[h,e] = 2e$, $[h,f] = -2f$, $[e,f] = h$ — the same relations that drive the rep-theory page's weight diagram. The $\\mathfrak{so}(3)$ basis $(E_1, E_2, E_3)$ satisfies $[E_i, E_j] = \\varepsilon_{ijk} E_k$, the cross product on $\\mathbb{R}^3$.</p>\n\n<div class=\"note\"><strong>Why second order?</strong> First order: $\\exp(tX)\\exp(tY) = I + t(X+Y) + O(t^2)$, which is symmetric in $X,Y$ — no commutator yet. The four-fold product is constructed precisely to kill the symmetric part: $X+Y-X-Y = 0$, so the leading nonzero contribution is the antisymmetric piece $t^2(XY-YX)$.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "lie-planes",
+          "params": {
+            "widgetId": "w-comm",
+            "title": "How to park a car",
+            "hint": "move $s$ and $\\theta$",
+            "figure": "parking",
+            "controls": "<div class=\"row\"><label for=\"pa-s\">$s$</label><input id=\"pa-s\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"8\" aria-label=\"The distance s\"><span id=\"pa-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pa-t\">$\\theta$</label><input id=\"pa-t\" type=\"range\" min=\"0\" max=\"18\" step=\"1\" value=\"12\" aria-label=\"The angle θ\"><span id=\"pa-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The positions of the car form a Lie group: the group of the motions of the plane, with the matrices $\\begin{pmatrix}\\cos\\varphi&-\\sin\\varphi&x\\\\\\sin\\varphi&\\cos\\varphi&y\\\\0&0&1\\end{pmatrix}$. Let $X$ be the velocity of driving, $Y$ the velocity of turning. We compute $[X,Y]=XY-YX$ and find the velocity of a shift to the right side of the car. The four moves are $e^{sX}e^{\\theta Y}e^{-sX}e^{-\\theta Y}$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For matrices $X$ and $Y$ and $t\\to0$ we have\n<p style=\"text-align:center\">$\\displaystyle e^{tX}e^{tY}e^{-tX}e^{-tY}=I+t^2\\,[X,Y]+O(t^3).$</p></div>\n<p><strong>Proof.</strong> We multiply the four series. The terms with $t$ cancel: $X+Y-X-Y=0$. The squares give $4\\cdot\\frac12$ terms, $X^2+Y^2$. The products of two different factors, in their order, give $XY-X^2-XY-YX-Y^2+XY$. The sum of all terms with $t^2$ is $XY-YX$. $\\square$</p>\n<p>If $XY=YX$, then $e^Xe^Y=e^{X+Y}$. In general there is a correction, and it uses only brackets:</p>\n<div class=\"ok\"><strong>Theorem</strong> (Baker, Campbell, Hausdorff). If $X$ and $Y$ are small enough, then $e^Xe^Y=e^Z$ with\n<p style=\"text-align:center\">$\\displaystyle Z=X+Y+\\tfrac12[X,Y]+\\tfrac1{12}\\bigl([X,[X,Y]]+[Y,[Y,X]]\\bigr)+\\cdots$</p>\nand all further terms are brackets of brackets of $X$ and $Y$.</div>\n<p>So near the identity the bracket determines the multiplication of the group. For a connected group $G$ this means: $G$ is commutative if and only if $[X,Y]=0$ for all $X,Y\\in\\mathfrak g$.</p>\n<p>We can read the Jacobi identity as a product rule: $[X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]]$. The map $[X,\\,\\cdot\\,]$ acts on a bracket as a derivative acts on a product.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -294,7 +260,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -303,54 +273,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"so3su2\">\n<h2>5. SO(3), SU(2), and the double cover</h2>\n\n<p>The same Lie algebra can underlie different Lie groups. A clean example: $\\mathfrak{su}(2)\\cong\\mathfrak{so}(3)$ as real Lie algebras (both are 3-dimensional with bracket given by the cross product), but the global groups differ:</p>\n\n<table class=\"plain\">\n<thead><tr><th>group</th><th>topology</th><th>$\\pi_1$</th><th>$\\pi_3$</th></tr></thead>\n<tbody>\n<tr><td>$\\mathrm{SU}(2)$</td><td>$S^3$ (3-sphere)</td><td>$0$</td><td>$\\mathbb{Z}$</td></tr>\n<tr><td>$\\mathrm{SO}(3)$</td><td>$\\mathbb{RP}^3$</td><td>$\\mathbb{Z}/2$</td><td>$\\mathbb{Z}$</td></tr>\n</tbody>\n</table>\n\n<p>$\\mathrm{SU}(2)$ is the universal cover of $\\mathrm{SO}(3)$. There is a smooth surjective homomorphism</p>\n$$\\pi : \\mathrm{SU}(2) \\twoheadrightarrow \\mathrm{SO}(3), \\qquad \\ker\\pi = \\{\\pm I\\},$$\n<p>making $\\mathrm{SU}(2)$ a 2:1 cover. Concretely, identify $\\mathrm{SU}(2)$ with unit quaternions $q = a + b\\mathbf{i} + c\\mathbf{j} + d\\mathbf{k}$ (with $a^2+b^2+c^2+d^2=1$), and let $q$ act on $\\vec v\\in\\mathbb{R}^3 = \\operatorname{Im}\\mathbb{H}$ by conjugation $\\vec v\\mapsto q\\vec v q^{-1}$. This is an orthogonal transformation of determinant $+1$, so an element of $\\mathrm{SO}(3)$. The map $q\\mapsto (\\vec v\\mapsto q\\vec v q^{-1})$ is the double cover, and its kernel is exactly $\\pm 1$.</p>\n\n<p>In matrix terms, given $q = (a,b,c,d)$, the corresponding rotation is</p>\n$$R(q) = \\begin{pmatrix}\na^2+b^2-c^2-d^2 & 2(bc-ad) & 2(bd+ac) \\\\\n2(bc+ad) & a^2-b^2+c^2-d^2 & 2(cd-ab) \\\\\n2(bd-ac) & 2(cd+ab) & a^2-b^2-c^2+d^2\n\\end{pmatrix}.$$\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-cover",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-cover",
-            "title": "SU(2) → SO(3) double cover",
-            "titleTag": "span",
-            "hintTag": "span",
-            "hint": "$q\\mapsto R(q) = R(-q)$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"qv-a\">$a$</label><input type=\"range\" id=\"qv-a\" min=\"-1\" max=\"1\" step=\"0.005\" value=\"0.7\"><span class=\"readout\" id=\"qv-ar\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"qv-b\">$b$</label><input type=\"range\" id=\"qv-b\" min=\"-1\" max=\"1\" step=\"0.005\" value=\"0.4\"><span class=\"readout\" id=\"qv-br\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"qv-c\">$c$</label><input type=\"range\" id=\"qv-c\" min=\"-1\" max=\"1\" step=\"0.005\" value=\"0.3\"><span class=\"readout\" id=\"qv-cr\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\"><label for=\"qv-d\">$d$</label><input type=\"range\" id=\"qv-d\" min=\"-1\" max=\"1\" step=\"0.005\" value=\"0.5\"><span class=\"readout\" id=\"qv-dr\" style=\"min-width:55px\"></span></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\" style=\"align-items:flex-start;gap:1.2rem;flex-wrap:wrap\">\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">normalised quaternion $q$</div>\n    <div class=\"readout\" id=\"qv-q\" style=\"min-width:280px\"></div>\n    <div style=\"margin-top:.6rem\">\n      <button id=\"qv-flip\">flip $q \\to -q$</button>\n      <button id=\"qv-rand\">random</button>\n    </div>\n  </div>\n  <div>\n    <div class=\"small\" style=\"margin-bottom:.3rem\">$R(q)\\in\\mathrm{SO}(3)$</div>\n    <div class=\"matgrid\" id=\"qv-R\"></div>\n  </div>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\" id=\"qv-info\"></div>"
-              }
-            ],
-            "bodyScript": "  const sa = $('#qv-a'), sb = $('#qv-b'), sc = $('#qv-c'), sd = $('#qv-d');\n  const ra = $('#qv-ar'), rb = $('#qv-br'), rc = $('#qv-cr'), rd = $('#qv-dr');\n  const qOut = $('#qv-q'), Rgrid = $('#qv-R'), info = $('#qv-info');\n  const flip = $('#qv-flip'), rand = $('#qv-rand');\n  let lastR = null;\n  function update(){\n    let a=+sa.value, b=+sb.value, c=+sc.value, d=+sd.value;\n    const N = Math.hypot(a,b,c,d) || 1;\n    a/=N; b/=N; c/=N; d/=N;\n    ra.textContent = a.toFixed(3); rb.textContent = b.toFixed(3);\n    rc.textContent = c.toFixed(3); rd.textContent = d.toFixed(3);\n    qOut.textContent = `q = ${a.toFixed(3)} + ${b.toFixed(3)}i + ${c.toFixed(3)}j + ${d.toFixed(3)}k\\n‖q‖ = ${(a*a+b*b+c*c+d*d).toFixed(4)}`;\n    const R = [\n      [a*a+b*b-c*c-d*d, 2*(b*c-a*d),       2*(b*d+a*c)],\n      [2*(b*c+a*d),     a*a-b*b+c*c-d*d,   2*(c*d-a*b)],\n      [2*(b*d-a*c),     2*(c*d+a*b),       a*a-b*b-c*c+d*d]\n    ];\n    renderMat(Rgrid, R, 3);\n    let same = '';\n    if(lastR){\n      let diff = 0;\n      for(let i=0;i<3;i++) for(let j=0;j<3;j++) diff += Math.abs(R[i][j] - lastR[i][j]);\n      same = diff < 1e-6 ? '  ←  identical to previous (kernel element ±I)' : '';\n    }\n    lastR = R;\n    info.textContent = `det R = ${(R[0][0]*(R[1][1]*R[2][2]-R[1][2]*R[2][1]) - R[0][1]*(R[1][0]*R[2][2]-R[1][2]*R[2][0]) + R[0][2]*(R[1][0]*R[2][1]-R[1][1]*R[2][0])).toFixed(4)}${same}`;\n  }\n  [sa,sb,sc,sd].forEach(s => s.addEventListener('input', update));\n  flip.addEventListener('click', ()=>{\n    sa.value = -(+sa.value);\n    sb.value = -(+sb.value);\n    sc.value = -(+sc.value);\n    sd.value = -(+sd.value);\n    update();\n  });\n  rand.addEventListener('click', ()=>{\n    sa.value = (Math.random()*2-1).toFixed(3);\n    sb.value = (Math.random()*2-1).toFixed(3);\n    sc.value = (Math.random()*2-1).toFixed(3);\n    sd.value = (Math.random()*2-1).toFixed(3);\n    update();\n  });\n  update();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cover"
+          "html": "<section id=\"so3su2\">\n<h2>5. Two groups with one Lie algebra</h2>\n<p>A homomorphism $\\varphi:G\\to H$ of Lie groups has a derivative $d\\varphi:\\mathfrak g\\to\\mathfrak h$ at the identity. It respects brackets, and $\\varphi(e^X)=e^{d\\varphi(X)}$. So if $G$ is connected, $d\\varphi$ determines $\\varphi$. But two different groups can have the same Lie algebra.</p>\n<p>The unit <a href=\"./quaternions-octonions-and-division-algebras.html#rotations\">quaternions</a> $q=a+bi+cj+dk$ with $a^2+b^2+c^2+d^2=1$ form a group. It is the sphere $S^3$. For a unit vector $n$, written as $n_1i+n_2j+n_3k$, and an angle $\\theta$ let $q=\\cos\\frac\\theta2+\\sin\\frac\\theta2\\,n$. Then the map $v\\mapsto qvq^{-1}$ is the rotation by $\\theta$ around $n$. The figure shows both, the rotation and $q$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Click \"flip $q\\to -q$\" and watch the matrix not change a single digit. That is the kernel of the double cover laid bare. Geometrically: a $360°$ rotation in $\\mathrm{SO}(3)$ is the identity, but in $\\mathrm{SU}(2)$ it is $-I$; you have to go around twice to come back to $+I$. This is the spinor sign, and it is the reason fermions are \"real\" — they live in a representation of $\\mathrm{SU}(2)$ that does not descend to $\\mathrm{SO}(3)$.</p>\n\n<div class=\"note\"><strong>Topological summary.</strong> $\\mathrm{SU}(2) = S^3$ is simply connected. The quotient by $\\pm I$ identifies antipodes, giving $\\mathbb{RP}^3 = \\mathrm{SO}(3)$, which has $\\pi_1 = \\mathbb{Z}/2$. The nontrivial loop in $\\mathrm{SO}(3)$ — a continuous 360° rotation about a fixed axis — lifts to a path from $I$ to $-I$ in $\\mathrm{SU}(2)$. Doing it twice (720°) lifts to a closed loop, which is contractible. This is the celebrated \"belt trick\" or \"Dirac plate trick\".</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "lie-planes",
+          "params": {
+            "widgetId": "w-cover",
+            "title": "One turn is not enough",
+            "hint": "move $\\theta$",
+            "figure": "lift",
+            "controls": "<div class=\"row\"><label for=\"li-t\">$\\theta$</label><input id=\"li-t\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"2\" aria-label=\"The angle θ\"><span id=\"li-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The unit quaternions are the group $\\mathrm{SU}(2)$: the quaternion $q$ belongs to the matrix $\\begin{pmatrix}\\alpha&\\beta\\\\-\\bar\\beta&\\bar\\alpha\\end{pmatrix}$ with $\\alpha=a+bi$ and $\\beta=c+di$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The map $\\mathrm{SU}(2)\\to\\mathrm{SO}(3)$ that sends $q$ to $v\\mapsto qvq^{-1}$ is a surjective homomorphism with the kernel $\\{1,-1\\}$. Its derivative $\\mathfrak{su}(2)\\to\\mathfrak{so}(3)$ is an isomorphism.</div>\n<p><strong>Proof.</strong> The map keeps lengths, because $|qvq^{-1}|=|v|$, and $S^3$ is connected, so the determinant is $1$. Every rotation has an axis $n$ and an angle $\\theta$, so the map is surjective. If $qv=vq$ for $v=i,j,k$, then $q$ is a real number, so $q=\\pm1$. The curve $q(t)=\\cos\\frac t2+\\sin\\frac t2\\,n$ goes to the rotations by $t$ around $n$, so the derivative is not $0$ on any vector except $0$. Both spaces have the dimension $3$. $\\square$</p>\n<p>So $\\mathrm{SO}(3)$ is the sphere $S^3$ with opposite points identified, the projective space $\\mathbb{RP}^3$. The sphere $S^3$ is simply connected, and it is the <a href=\"./algebraic-topology.html#covers\">universal cover</a> of $\\mathrm{SO}(3)$. The fundamental group of $\\mathrm{SO}(3)$ is $\\mathbb Z/2$. The path of one full turn cannot be contracted, but the path of two full turns can.</p>\n<p>$\\mathrm{SU}(2)$ acts on $\\mathbb C^2$, and $-I$ acts as $-1$. So this is not a representation of $\\mathrm{SO}(3)$. In physics it describes a particle with spin $\\frac12$, for example an electron: a turn by $360^\\circ$ changes the sign of its state.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For every real Lie algebra $\\mathfrak g$ of finite dimension there is exactly one simply connected Lie group with this Lie algebra, up to isomorphism. If $G$ is simply connected, then every homomorphism of Lie algebras $\\mathfrak g\\to\\mathfrak h$ is the derivative of exactly one homomorphism $G\\to H$.</div>\n<p>Here a simply connected space is also connected. Every other connected group with the same Lie algebra is a quotient of it by a discrete subgroup of the centre. The centre of $\\mathrm{SU}(2)$ is $\\{I,-I\\}$, so $\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ are the only two connected groups with the Lie algebra $\\mathfrak{so}(3)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -367,7 +317,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -376,7 +330,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"adjoint\">\n<h2>6. The adjoint representation</h2>\n\n<p>A Lie group acts on its own Lie algebra by conjugation. For each $g\\in G$, define</p>\n$$\\mathrm{Ad}_g : \\mathfrak{g}\\to\\mathfrak{g}, \\qquad \\mathrm{Ad}_g(X) = g X g^{-1}$$\n<p>(for matrix groups; in general it is the differential of conjugation $h\\mapsto ghg^{-1}$ at $e$). This gives a homomorphism $\\mathrm{Ad} : G\\to\\mathrm{GL}(\\mathfrak{g})$, the <strong>adjoint representation</strong> of the group.</p>\n\n<p>Differentiate at the identity: $\\mathrm{Ad}_{\\exp(tX)}(Y) = e^{tX} Y e^{-tX}$, and</p>\n$$\\frac{d}{dt}\\bigg|_{t=0} e^{tX} Y e^{-tX} = XY - YX = [X,Y].$$\n<p>So the differential $d\\mathrm{Ad}_e : \\mathfrak{g}\\to\\mathrm{End}(\\mathfrak{g})$ is</p>\n$$\\ad_X(Y) = [X,Y],$$\n<p>the <strong>adjoint representation of the Lie algebra</strong>. Jacobi's identity is the statement that $\\ad_{[X,Y]} = [\\ad_X, \\ad_Y]$, i.e., $\\ad$ itself is a Lie algebra homomorphism $\\mathfrak{g}\\to\\mathfrak{gl}(\\mathfrak{g})$.</p>\n\n<h3>The Killing form</h3>\n\n<p>From $\\ad$ one builds a canonical symmetric bilinear form on $\\mathfrak{g}$, the <strong>Killing form</strong>:</p>\n$$B(X,Y) = \\tr\\!\\big(\\ad_X\\ad_Y\\big).$$\n<p>For $\\mathfrak{so}(3)$ the Killing form is negative definite (all eigenvalues of $\\ad_X$ are imaginary, square gives negatives); for $\\mathfrak{sl}_2(\\mathbb{R})$ it is indefinite of signature $(2,1)$. The sign tells you whether the corresponding compact group is compact ($B<0$) or not.</p>\n\n<p><strong>Cartan's criterion.</strong> A Lie algebra is <em>semisimple</em> iff its Killing form is non-degenerate. This single algebraic condition classifies an enormous class of Lie algebras and is the entry point to the root system theory of §7.</p>\n\n<div class=\"note\"><strong>Adjoint orbits.</strong> The orbits of $G$ on $\\mathfrak{g}$ under $\\mathrm{Ad}$ are remarkable submanifolds: for $G = \\mathrm{SU}(n)$ they are flag manifolds carrying $G$-invariant symplectic structures (Kirillov–Kostant–Souriau), and they parametrise the irreducible unitary representations of $G$ in a precise way (orbit method). For $G = \\mathrm{SO}(3)$ the orbits are concentric spheres in $\\mathbb{R}^3 = \\mathfrak{so}(3)$ — radius $r$ corresponds to the spin-$r$ phase space.</div>\n\n"
+          "html": "<section id=\"adjoint\">\n<h2>6. The group acts on its Lie algebra</h2>\n<p>In section 2 we saw that $gXg^{-1}\\in\\mathfrak g$ for $g\\in G$ and $X\\in\\mathfrak g$. What stays the same if we replace $X$ by $gXg^{-1}$?</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>adjoint representation</strong> of $G$ is $\\operatorname{Ad}_g(X)=gXg^{-1}$. The adjoint representation of $\\mathfrak g$ is $\\operatorname{ad}_X(Y)=[X,Y]$. The <strong>Killing form</strong> of $\\mathfrak g$ is\n<p style=\"text-align:center\">$\\displaystyle B(X,Y)=\\operatorname{tr}(\\operatorname{ad}_X\\operatorname{ad}_Y).$</p></div>\n<p>The two are connected by $\\operatorname{Ad}_{e^X}=e^{\\operatorname{ad}_X}$, because the derivative of $e^{tX}Ye^{-tX}$ at $t=0$ is $XY-YX$. The Killing form is symmetric, and conjugation does not change it: $B(\\operatorname{Ad}_gX,\\operatorname{Ad}_gY)=B(X,Y)$. The Jacobi identity says $\\operatorname{ad}_{[X,Y]}=\\operatorname{ad}_X\\operatorname{ad}_Y-\\operatorname{ad}_Y\\operatorname{ad}_X$.</p>\n<p><strong>Example.</strong> $\\mathfrak{sl}_2(\\mathbb R)$ has the basis $h=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$, $e=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$, $f=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$, with $[h,e]=2e$, $[h,f]=-2f$ and $[e,f]=h$. In this basis $\\operatorname{ad}_h$ is diagonal with the entries $0,2,-2$, so $B(h,h)=8$. For $X=\\begin{pmatrix}a&b\\\\c&-a\\end{pmatrix}$ we get $B(X,X)=8(a^2+bc)$. The figure shows the plane $a=0$, and conjugation with $g=\\begin{pmatrix}r&0\\\\0&\\frac1r\\end{pmatrix}$.</p>"
         },
         {
           "type": "raw",
@@ -384,20 +338,35 @@
         },
         {
           "type": "widget",
-          "slug": "lie-adjoint-killing",
+          "slug": "lie-planes",
           "params": {
             "widgetId": "w-lie-killing",
-            "title": "The adjoint representation and the Killing form",
-            "hint": "ad_X = [X,·]; the Killing form B(X,Y)=tr(ad_X ad_Y) and its signature tell compact from split."
+            "title": "A number that conjugation keeps",
+            "hint": "drag $X$ and move $r^2$",
+            "figure": "cone",
+            "controls": "<div class=\"row\"><label for=\"cn-q\">$r^2$</label><input id=\"cn-q\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The square of r\"><span id=\"cn-q-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-lie-killing"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The sign of $B(X,X)$ tells the three kinds of motion from section 3 apart, because $X^2=(a^2+bc)\\,I$.</p>\n<p>For $\\mathfrak{so}(3)$ we have $\\operatorname{ad}_{\\hat v}\\hat w=\\hat u$ with $u=v\\times w$, so $B(\\hat v,\\hat w)=-2\\,v\\cdot w$. This is negative definite. The adjoint representation of $\\mathrm{SO}(3)$ on $\\mathfrak{so}(3)=\\mathbb R^3$ is the usual rotation of vectors.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>ideal</strong> of $\\mathfrak g$ is a subspace $\\mathfrak a$ with $[X,Y]\\in\\mathfrak a$ for all $X\\in\\mathfrak g$ and $Y\\in\\mathfrak a$. The Lie algebra $\\mathfrak g$ is <strong>simple</strong> if it has a bracket that is not always $0$ and no ideals except $0$ and $\\mathfrak g$. It is <strong>semisimple</strong> if it is a direct sum of simple ideals.</div>\n<div class=\"ok\"><strong>Theorem</strong> (Cartan). A real or complex Lie algebra $\\mathfrak g\\ne0$ of finite dimension is semisimple if and only if its Killing form is not degenerate, that is, only $X=0$ satisfies $B(X,Y)=0$ for all $Y$.</div>\n<p>The sign of the Killing form is related to <a href=\"./point-set-topology.html#compact\" data-auto-inline-link=\"1\" data-concept-id=\"compactness\" data-blurb=\"Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.\">compactness</a>. If $G$ is compact, then $B(X,X)\\le0$ for all $X\\in\\mathfrak g$. If $B$ is negative definite and $G$ is connected, then $G$ is compact (Weyl).</p>\n<p>The Lie algebra of the group $x\\mapsto ax+b$ from section 1 has a basis $X,Y$ with $[X,Y]=Y$. The multiples of $Y$ are an ideal, and $B(Y,X)=B(Y,Y)=0$. So it is not semisimple.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "adjoint-representation-killing",
+          "html": "<div class=\"quiz\" data-concept=\"adjoint-representation-killing\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -413,16 +382,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "adjoint-representation-killing",
-          "html": "<div class=\"quiz\" data-concept=\"adjoint-representation-killing\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -431,45 +395,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"roots\">\n<h2>7. Root systems preview: $A_1$ and $A_2$</h2>\n\n<p>For a complex semisimple Lie algebra $\\mathfrak{g}_\\mathbb{C}$, the structural classification rests on a beautiful piece of combinatorics: the <strong>root system</strong>. Pick a maximal abelian subalgebra $\\mathfrak{h}\\subset\\mathfrak{g}_\\mathbb{C}$ on which all $\\ad_H$ ($H\\in\\mathfrak{h}$) are simultaneously diagonalisable — a <em>Cartan subalgebra</em>. The simultaneous eigenspace decomposition is</p>\n$$\\mathfrak{g}_\\mathbb{C} = \\mathfrak{h} \\oplus \\bigoplus_{\\alpha\\in\\Phi} \\mathfrak{g}_\\alpha,$$\n<p>where $\\Phi\\subset\\mathfrak{h}^*\\setminus\\{0\\}$ is the finite set of <strong>roots</strong>: nonzero linear functionals $\\alpha:\\mathfrak{h}\\to\\mathbb{C}$ such that $[H,X] = \\alpha(H)X$ for all $H\\in\\mathfrak{h}$ and $X\\in\\mathfrak{g}_\\alpha$.</p>\n\n<h3>Type $A_1$: the algebra $\\mathfrak{sl}_2$</h3>\n<p>For $\\mathfrak{g} = \\mathfrak{sl}_2(\\mathbb{C})$ with basis $h,e,f$ as in the rep-theory page, take $\\mathfrak{h} = \\mathbb{C}\\cdot h$. One computes</p>\n$$[h,e] = 2e, \\qquad [h,f] = -2f, \\qquad [h,h]=0.$$\n<p>So $\\ad_h$ acts diagonally with eigenvalues $0, +2, -2$. The roots are $\\alpha:h\\mapsto 2$ and $-\\alpha:h\\mapsto -2$. As a picture in $\\mathfrak{h}^*\\cong\\mathbb{R}$:</p>\n\n<h3>Type $A_2$: the algebra $\\mathfrak{sl}_3$</h3>\n<p>For $\\mathfrak{sl}_3(\\mathbb{C})$, $\\mathfrak{h}$ is the 2-dimensional space of traceless diagonal matrices $\\operatorname{diag}(h_1,h_2,h_3)$ with $\\sum h_i = 0$. Define $\\varepsilon_i\\in\\mathfrak{h}^*$ by $\\varepsilon_i(H) = h_i$. The roots are the six functionals $\\varepsilon_i - \\varepsilon_j$ ($i\\ne j$): they form a regular hexagon in the plane $\\{\\sum h_i = 0\\}\\cong\\mathbb{R}^2$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-roots",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-roots",
-            "title": "Root systems $A_1$ and $A_2$",
-            "titleTag": "span",
-            "hintTag": "span",
-            "hint": "click a root to apply the Weyl reflection through its perpendicular hyperplane",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"tabs\">\n  <button id=\"rt-a1\" class=\"active\">$A_1$ (𝔰𝔩₂)</button>\n  <button id=\"rt-a2\">$A_2$ (𝔰𝔩₃)</button>\n</div>"
-              },
-              {
-                "kind": "svg",
-                "id": "rt-svg",
-                "viewBox": "-180 -160 360 320",
-                "width": 360,
-                "height": 320
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\" id=\"rt-info\"></div>"
-              }
-            ],
-            "bodyScript": "  const a1Btn = $('#rt-a1'), a2Btn = $('#rt-a2'), svg = $('#rt-svg'), info = $('#rt-info');\n  let mode = 'A1';\n  let highlight = null; // index of hovered root\n  let reflectAxis = null; // root index whose reflection to display\n\n  function clear(){ svg.innerHTML = ''; }\n  function drawAxes(){\n    svg.appendChild(SVG('line',{x1:-160,y1:0,x2:160,y2:0,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-140,x2:0,y2:140,stroke:'var(--line)','stroke-width':1}));\n  }\n  function drawRoot(p, label, opts={}){\n    const {color='var(--blue)', simple=false, highest=false} = opts;\n    const O = [0,0];\n    const dx = p[0], dy = p[1];\n    const L = Math.hypot(dx,dy);\n    const ux = dx/L, uy = dy/L;\n    const tip = [p[0] - ux*8, p[1] - uy*8];\n    // arrow\n    const aid = 'rt-' + Math.abs(Math.round(p[0]+p[1]*7));\n    ensureArrow(svg, aid, color);\n    const path = SVG('path',{\n      d:`M0 0 L${tip[0]} ${tip[1]}`,\n      stroke:color, 'stroke-width': simple || highest ? 2.6 : 1.6,\n      fill:'none', 'marker-end':`url(#${aid})`\n    });\n    svg.appendChild(path);\n    // dot at tip\n    svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:5,fill:color}));\n    // label\n    const lbl = SVG('text',{x:p[0]+10*Math.sign(p[0]||1),y:p[1]+5+(p[1]<0?-8:12),\n      'font-size':12,fill:color,'text-anchor':'middle'});\n    lbl.textContent = label;\n    svg.appendChild(lbl);\n    if(simple){\n      const tag = SVG('text',{x:p[0]*0.55, y:p[1]*0.55-6, 'font-size':10, fill:'var(--yellow)','text-anchor':'middle','font-style':'italic'});\n      tag.textContent = 'simple'; svg.appendChild(tag);\n    }\n    if(highest){\n      const tag = SVG('text',{x:p[0]+6, y:p[1]-12, 'font-size':10, fill:'var(--green)','text-anchor':'middle','font-style':'italic'});\n      tag.textContent = 'highest'; svg.appendChild(tag);\n    }\n    return path;\n  }\n  function drawReflectionLine(axis){\n    // perpendicular line through origin (perpendicular to root axis)\n    const [ax,ay] = axis;\n    const L = Math.hypot(ax,ay);\n    if(L < 1e-9) return;\n    const px = -ay/L, py = ax/L;\n    svg.appendChild(SVG('line',{\n      x1: -150*px, y1: -150*py, x2: 150*px, y2: 150*py,\n      stroke:'var(--pink)','stroke-width':1.4,'stroke-dasharray':'5 4',opacity:.85\n    }));\n  }\n  function drawA1(){\n    clear(); drawAxes();\n    // roots ±α at ±100 on x-axis (matches rep-theory weights ±2 picture)\n    const R = 110;\n    const roots = [\n      {p:[ R, 0], label:'α',  simple:true,  highest:true},\n      {p:[-R, 0], label:'−α', simple:false, highest:false}\n    ];\n    roots.forEach(r => drawRoot(r.p, r.label, r));\n    // weights 1,-1 of standard rep ghosted (matches rep-theory page weights for std)\n    [[ R/2,0],[-R/2,0]].forEach(p=>{\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:3,fill:'var(--mute)'}));\n    });\n    const tip = SVG('text',{x:0,y:130,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    tip.textContent = 'roots = {±α} on the line ℝ·h*; grey dots = weights ±1 of the standard rep';\n    svg.appendChild(tip);\n    info.textContent = 'A₁: rank 1, two roots, simple root α, highest root α, Weyl group ℤ/2 (reflection x↦−x).';\n  }\n  function drawA2(){\n    clear(); drawAxes();\n    const R = 110;\n    // 6 roots at angles 0,60,...,300\n    const roots = [];\n    for(let k=0;k<6;k++){\n      const ang = k*Math.PI/3;\n      roots.push({p:[R*Math.cos(ang), -R*Math.sin(ang)], label:'', idx:k});\n    }\n    // label them: α1 = root at 0°, α2 at 120°, then α1+α2 at 60° = highest, and the negatives\n    roots[0].label = 'α₁'; roots[0].simple = true;\n    roots[2].label = 'α₂'; roots[2].simple = true;\n    roots[1].label = 'α₁+α₂'; roots[1].highest = true;\n    roots[3].label = '−α₁';\n    roots[4].label = '−α₁−α₂';\n    roots[5].label = '−α₂';\n    roots.forEach((r,i) => {\n      const path = drawRoot(r.p, r.label, {\n        color: r.simple ? 'var(--yellow)' : (r.highest ? 'var(--green)' : 'var(--blue)'),\n        simple: r.simple, highest: r.highest\n      });\n      // make hoverable\n      const hit = SVG('circle',{cx:r.p[0],cy:r.p[1],r:14,fill:'transparent','pointer-events':'all',style:'cursor:pointer'});\n      hit.addEventListener('mouseenter', ()=>{ reflectAxis = r.p; render(); });\n      hit.addEventListener('mouseleave', ()=>{ reflectAxis = null; render(); });\n      svg.appendChild(hit);\n    });\n    if(reflectAxis){\n      drawReflectionLine(reflectAxis);\n      // show that reflection through this axis permutes the 6 roots\n      const [ax,ay] = reflectAxis;\n      const L2 = ax*ax+ay*ay;\n      roots.forEach(r=>{\n        const dot = (r.p[0]*ax + r.p[1]*ay)/L2;\n        const refl = [r.p[0] - 2*dot*ax, r.p[1] - 2*dot*ay];\n        svg.appendChild(SVG('circle',{cx:refl[0],cy:refl[1],r:3,fill:'var(--pink)'}));\n        svg.appendChild(SVG('line',{x1:r.p[0],y1:r.p[1],x2:refl[0],y2:refl[1],\n          stroke:'var(--pink)','stroke-width':0.7,opacity:.5,'stroke-dasharray':'2 2'}));\n      });\n    }\n    const tip = SVG('text',{x:0,y:148,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    tip.textContent = 'hover any root to see its Weyl reflection (perpendicular hyperplane)';\n    svg.appendChild(tip);\n    info.textContent = 'A₂: rank 2, six roots at 60° apart, simple roots {α₁,α₂} with angle 120°, highest root α₁+α₂, Weyl group S₃ (six reflections/rotations of the hexagon).';\n  }\n  function render(){\n    if(mode === 'A1') drawA1(); else drawA2();\n  }\n  a1Btn.addEventListener('click', ()=>{\n    mode='A1'; a1Btn.classList.add('active'); a2Btn.classList.remove('active'); reflectAxis=null; render();\n  });\n  a2Btn.addEventListener('click', ()=>{\n    mode='A2'; a2Btn.classList.add('active'); a1Btn.classList.remove('active'); reflectAxis=null; render();\n  });\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-roots"
+          "html": "<section id=\"roots\">\n<h2>7. Roots</h2>\n<p>In $\\mathfrak{sl}_2$ the map $\\operatorname{ad}_h$ has the eigenvalues $0,2,-2$. For larger matrices we take all diagonal matrices together. Let $\\mathfrak g=\\mathfrak{sl}_n(\\mathbb C)$, and let $E_{ij}$ be the matrix with a $1$ in row $i$ and column $j$ and $0$ elsewhere. For $H=\\operatorname{diag}(h_1,\\dots,h_n)$ with trace $0$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle [H,E_{ij}]=(h_i-h_j)\\,E_{ij}.$</p>\n<p>So all $\\operatorname{ad}_H$ are diagonal in the same basis. The eigenvalue of $E_{ij}$ is a linear function of $H$, namely $\\alpha_{ij}(H)=h_i-h_j$.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $\\mathfrak g$ be a complex semisimple Lie algebra. A <strong>Cartan subalgebra</strong> $\\mathfrak h$ is a maximal subspace of elements that commute with each other and for which $\\operatorname{ad}_H$ is diagonalisable. A <strong>root</strong> is a linear function $\\alpha\\ne0$ on $\\mathfrak h$ for which there is an $X\\ne0$ with $[H,X]=\\alpha(H)X$ for all $H\\in\\mathfrak h$. The dimension of $\\mathfrak h$ is the <strong>rank</strong> of $\\mathfrak g$.</div>\n<p>For each root these $X$ form a space $\\mathfrak g_\\alpha$ of dimension $1$. If $\\Phi$ is the set of the roots, then $\\mathfrak g=\\mathfrak h\\oplus\\bigoplus_{\\alpha\\in\\Phi}\\mathfrak g_\\alpha$. So the dimension of $\\mathfrak g$ is the rank plus the number of roots. $\\mathfrak{sl}_3(\\mathbb C)$ has the rank $2$ and six roots, and $2+6=8$.</p>\n<p>The Killing form gives lengths and angles for the roots. They are then very symmetric. In the figure we start with two vectors $\\alpha$ and $\\beta$, and reflect each vector that we have in the line perpendicular to each other one, until nothing new appears.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The $A_1$ picture is the same as the rep-theory page's weight diagram for $\\mathfrak{sl}_2$: roots are weights of $\\ad$, and the \"weight 2\" arrow on the right is the eigenvalue of $h$ on $e$. The $A_2$ hexagon is the prototype for everything in semisimple theory: pick two adjacent roots as <em>simple roots</em>, the reflections through their perpendicular hyperplanes generate the <strong>Weyl group</strong> (here $S_3$), and the integers $\\langle\\alpha,\\beta^\\vee\\rangle\\in\\mathbb{Z}$ assemble into the Cartan matrix.</p>\n\n<table class=\"plain\">\n<thead><tr><th>system</th><th>rank</th><th>$|\\Phi|$</th><th>Weyl group</th><th>Lie algebra</th></tr></thead>\n<tbody>\n<tr><td>$A_1$</td><td>1</td><td>2</td><td>$\\mathbb{Z}/2$</td><td>$\\mathfrak{sl}_2$</td></tr>\n<tr><td>$A_2$</td><td>2</td><td>6</td><td>$S_3$</td><td>$\\mathfrak{sl}_3$</td></tr>\n<tr><td>$A_n$</td><td>$n$</td><td>$n(n+1)$</td><td>$S_{n+1}$</td><td>$\\mathfrak{sl}_{n+1}$</td></tr>\n<tr><td>$B_n$</td><td>$n$</td><td>$2n^2$</td><td>$(\\mathbb{Z}/2)^n\\rtimes S_n$</td><td>$\\mathfrak{so}(2n+1)$</td></tr>\n<tr><td>$D_n$</td><td>$n$</td><td>$2n(n-1)$</td><td>$(\\mathbb{Z}/2)^{n-1}\\rtimes S_n$</td><td>$\\mathfrak{so}(2n)$</td></tr>\n<tr><td>$E_8$</td><td>8</td><td>240</td><td>order $696{,}729{,}600$</td><td>$\\mathfrak{e}_8$</td></tr>\n</tbody>\n</table>\n\n<div class=\"note\"><strong>Killing–Cartan classification.</strong> The complex simple Lie algebras are exactly those with root system in the four infinite families $A_n, B_n, C_n, D_n$ and the five exceptionals $G_2, F_4, E_6, E_7, E_8$. This is one of the deepest classification results in mathematics — and the proof is essentially combinatorial, working entirely with root systems and Dynkin diagrams.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "lie-planes",
+          "params": {
+            "widgetId": "w-roots",
+            "title": "Two vectors and all their reflections",
+            "hint": "choose the angle between $\\alpha$ and $\\beta$, and the ratio of their lengths",
+            "figure": "roots",
+            "controls": "<div class=\"row\" id=\"ro-a\" role=\"group\" aria-label=\"Choose the angle\"><span class=\"small\">angle</span><button type=\"button\" data-v=\"90\">$90^\\circ$</button><button type=\"button\" data-v=\"120\">$120^\\circ$</button><button type=\"button\" data-v=\"135\">$135^\\circ$</button><button type=\"button\" data-v=\"144\">$144^\\circ$</button><button type=\"button\" data-v=\"150\">$150^\\circ$</button></div><div class=\"row\" id=\"ro-r\" role=\"group\" aria-label=\"Choose the ratio of the lengths\"><span class=\"small\">ratio</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$\\sqrt2$</button><button type=\"button\" data-v=\"3\">$\\sqrt3$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>root system</strong> is a finite set $\\Phi$ of vectors $\\ne0$ that generate a Euclidean space, such that for all $\\alpha,\\beta\\in\\Phi$:\n<ul>\n<li>the reflection $\\beta-\\frac{2(\\alpha\\cdot\\beta)}{\\alpha\\cdot\\alpha}\\,\\alpha$ lies in $\\Phi$,</li>\n<li>the number $\\frac{2(\\alpha\\cdot\\beta)}{\\alpha\\cdot\\alpha}$ is a whole number,</li>\n<li>the only multiples of $\\alpha$ in $\\Phi$ are $\\alpha$ and $-\\alpha$.</li>\n</ul></div>\n<p>The two whole numbers of a pair $\\alpha,\\beta$ have the product $4\\cos^2\\theta$, where $\\theta$ is the angle between them. If $\\beta\\ne\\pm\\alpha$, this product is $0$, $1$, $2$ or $3$. So $\\theta$ can only be $90^\\circ$, $60^\\circ$ or $120^\\circ$, $45^\\circ$ or $135^\\circ$, $30^\\circ$ or $150^\\circ$. In the plane there are only four root systems up to isomorphism, with $4$, $6$, $8$ and $12$ roots. For the one with $4$ roots, where all angles are $90^\\circ$, the ratio of the two lengths is free. For the others the angle also fixes the ratio.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Killing, Cartan). The roots of a complex semisimple Lie algebra form a root system, and the root system determines the Lie algebra. The simple Lie algebras belong to the families $A_n$, $B_n$, $C_n$, $D_n$ and to the five systems $E_6$, $E_7$, $E_8$, $F_4$, $G_2$.</div>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>System</th><th>Lie algebra</th><th>Rank</th><th>Roots</th></tr></thead>\n<tbody>\n<tr><th>$A_n$</th><td>$\\mathfrak{sl}_{n+1}(\\mathbb C)$</td><td>$n$</td><td>$n(n+1)$</td></tr>\n<tr><th>$B_n$</th><td>$\\mathfrak{so}_{2n+1}(\\mathbb C)$</td><td>$n$</td><td>$2n^2$</td></tr>\n<tr><th>$C_n$</th><td>$\\mathfrak{sp}_{2n}(\\mathbb C)$</td><td>$n$</td><td>$2n^2$</td></tr>\n<tr><th>$D_n$</th><td>$\\mathfrak{so}_{2n}(\\mathbb C)$</td><td>$n$</td><td>$2n(n-1)$</td></tr>\n<tr><th>$G_2$</th><td>$\\mathfrak g_2$</td><td>$2$</td><td>$12$</td></tr>\n<tr><th>$E_8$</th><td>$\\mathfrak e_8$</td><td>$8$</td><td>$240$</td></tr>\n</tbody></table>\n<p>The algebras $D_n$ are simple for $n\\ge3$. The reflections generate a finite group, the <strong>Weyl group</strong>. For $A_n$ it is $S_{n+1}$, which permutes the numbers $h_1,\\dots,h_{n+1}$. The page on <a href=\"./lie-algebras.html#classification\">Lie algebras</a> has the classification with its diagrams.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -486,7 +439,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -495,7 +452,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>8. Connections</h2>\n\n<p>Lie groups sit at the centre of the notebook, and what we have built here connects outward in several directions.</p>\n\n<ul>\n  <li><strong>Representation theory.</strong> The rep-theory page's analysis of $\\mathfrak{sl}_2(\\mathbb{C})$-modules — highest weight vectors, weight-string structure, the irreducible $V_n$ of dimension $n+1$ — is the local model for representation theory of every semisimple Lie algebra. The roots we drew in §7 are the <em>weights of the adjoint representation</em>, and a general highest-weight $V_\\lambda$ is built by raising and lowering between weight spaces just as we did for $V_n$.</li>\n  <li><strong>Differential geometry.</strong> The one-parameter subgroups $t\\mapsto\\exp(tX)$ are exactly the geodesics through $e$ for any left-invariant Riemannian metric on $G$ (provided one uses the right connection — the Levi-Civita connection of a bi-invariant metric, which exists when $G$ is compact). So the exponential map of §3 <em>is</em> the Riemannian exponential of differential geometry. The differential-geometry page builds this picture from the manifold side.</li>\n  <li><strong>Differential forms.</strong> On any Lie group, the <em>Maurer–Cartan form</em> $\\omega = g^{-1}dg$ is a $\\mathfrak{g}$-valued 1-form satisfying the structural equation $d\\omega + \\tfrac12[\\omega,\\omega] = 0$. The bracket appears as the curvature of trivial connection — and this equation is the prototype for connection 1-forms in gauge theory. Lie algebra cohomology, on the algebra side, mirrors de Rham cohomology of the group.</li>\n  <li><strong>Topology.</strong> $\\pi_3(G) = \\mathbb{Z}$ for every compact simple Lie group $G$ — generated, in $\\mathrm{SU}(2) = S^3$, by the identity map. The integer is the <em>instanton number</em> in physics, and the same integer measures Chern–Simons levels in 3-manifold invariants.</li>\n  <li><strong>Algebraic geometry.</strong> Algebraic groups (e.g., $\\mathrm{GL}_n$ as a group scheme over $\\Spec\\,\\mathbb{Z}$) bring Lie-theoretic ideas into the world of schemes. Their representations classify principal bundles, and the Borel–Weil theorem realises every irreducible $G$-module as global sections of a line bundle on the flag variety $G/B$.</li>\n</ul>\n\n<p>From here it is a short hop to almost everything else: physics (Yang–Mills, the Standard Model, Wigner classification of particles), geometry (symmetric spaces, locally homogeneous structures), number theory (automorphic forms on $G(\\mathbb{A}_F)$), and combinatorics (Schubert calculus, Kazhdan–Lusztig polynomials). The bracket on a 3-dimensional vector space — a one-line definition — really is the seed of an enormous subject.</p>\n\n<p class=\"small\" style=\"margin-top:1.6rem\">Suggested next stops in the notebook: <a href=\"./representation-theory.html\">representation theory</a> for the highest-weight machinery on $\\mathfrak{sl}_2$; <a href=\"./differential-geometry.html\">differential geometry</a> for connections, geodesics, and curvature; <a href=\"./algebraic-topology.html\">algebraic topology</a> for fundamental groups and covering spaces.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>8. Where to go next</h2>\n<p>A Lie group is a curved space, and its Lie algebra is a flat one. We computed in the flat one, and the exponential map carried the results to the group.</p>\n<ul>\n<li><strong>Representations.</strong> The page on <a href=\"./representation-theory.html#sl2\">representation theory</a> finds all representations of $\\mathfrak{sl}_2$ of finite dimension with the same three matrices $h,e,f$. The roots are the weights of the adjoint representation that are not $0$.</li>\n<li><strong>Lie algebras.</strong> The page on <a href=\"./lie-algebras.html\">Lie algebras</a> studies ideals, solvable and nilpotent Lie algebras, and the classification.</li>\n<li><strong>Geometry.</strong> A compact Lie group has a metric that does not change under multiplication from the left and from the right. For this metric the curves $e^{tX}$ are the <a href=\"./differential-geometry.html#geodesics\">geodesics</a> through the identity.</li>\n<li><strong>Physics.</strong> In <a href=\"./gauge-theory.html\">gauge theory</a> a field takes its values in a Lie algebra, and the bracket gives the interaction of the field with itself.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
