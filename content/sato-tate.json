@@ -1,57 +1,29 @@
 {
   "topic": "sato-tate",
   "title": "Sato–Tate — Frobenius angles, semicircle law, symmetric powers",
-  "hero": "<section class=\"hero\">\n  <h1>Sato–Tate: semicircles from elliptic curves</h1>\n  <p class=\"sub\">For a non-CM elliptic curve $E/\\mathbb{Q}$, the Frobenius traces $a_p$ fill the Hasse interval $[-2\\sqrt{p},2\\sqrt{p}]$ by a universal law — the semicircle density $(2/\\pi)\\sin^2\\theta\\,d\\theta$. It is the arithmetic shadow of <a href=\"./locally-compact-groups.html#haar\" data-auto-inline-link=\"1\" data-concept-id=\"ha-haar\" data-blurb=\"Each locally compact group has a left invariant measure, and only one up to a factor.\">Haar measure</a> on $\\mathrm{SU}(2)$.</p>\n  <p class=\"small\" style=\"margin-top:-.4rem\"><a href=\"./capstone-satotate-story.html\" style=\"color:var(--cyan);text-decoration:none\">Story →</a> &nbsp;<span style=\"color:var(--mute)\">long-form narrative: from Sato's histograms to the automorphy of every $\\mathrm{Sym}^n$.</span></p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>The Sato–Tate law</h1>\n  <p class=\"sub\">Take one equation, such as $y^2=x^3+x+1$, and count its solutions modulo each prime. The number is always near to $p+1$, and the difference looks like chance. But over many primes a clear shape appears, the same one for almost all such curves. It is the shape that we get from random $2\\times2$ matrices. We count, look at the shape, and see where it comes from.</p>\n</section>",
   "sections": [
     {
       "id": "angle",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"angle\">\n<h2>1. The Frobenius angle</h2>\n\n<p>Fix a prime $p$ of good reduction for $E$. The <em>trace of Frobenius</em> $a_p = p+1-\\#E(\\mathbb{F}_p)$ is an integer, and by <a href=\"./elliptic-curves.html\">Hasse's theorem</a> $|a_p|\\le 2\\sqrt{p}$. The characteristic polynomial of Frobenius on the Tate module factors as\n$$T^2 - a_p T + p = (T-\\alpha_p)(T-\\beta_p),\\qquad \\alpha_p\\beta_p=p,\\ \\alpha_p+\\beta_p=a_p,$$\nand Hasse is equivalent to $|\\alpha_p|=|\\beta_p|=\\sqrt{p}$.</p>\n\n<p>Thus $\\alpha_p=\\sqrt{p}\\,e^{i\\theta_p}$, $\\beta_p=\\sqrt{p}\\,e^{-i\\theta_p}$ for a unique <em>Frobenius angle</em>\n$$\\theta_p\\in[0,\\pi],\\qquad a_p=2\\sqrt{p}\\cos\\theta_p.$$\nAfter rescaling, Frobenius is a conjugacy class in $\\mathrm{SU}(2)$.</p>\n\n<div class=\"ok\"><b>Hasse bound, geometric form.</b> The map $\\theta\\mapsto 2\\sqrt{p}\\cos\\theta$ is a bijection $[0,\\pi]\\to[-2\\sqrt{p},2\\sqrt{p}]$. The Hasse bound is the exact statement that Frobenius eigenvalues sit on the circle $|z|=\\sqrt{p}$.</div>\n\n<p>At $\\theta_p=0$ or $\\pi$ the trace saturates Hasse ($a_p=\\pm 2\\sqrt{p}$) — impossible at good primes because $\\sqrt{p}\\notin\\mathbb{Z}$. At $\\theta_p=\\pi/2$ we have $a_p=0$, eigenvalues $\\pm i\\sqrt{p}$: $p$ is <strong>supersingular</strong>.</p>\n\n<p>Slide $a_p$ to watch $\\alpha_p,\\beta_p$ move along the Hasse circle; the supersingular locus $\\theta=\\pi/2$ is marked in violet.</p>\n\n"
+          "html": "<section id=\"angle\">\n<h2>1. A prime gives an angle</h2>\n<p>Let $E$ be an <a href=\"./elliptic-curves.html#intro\">elliptic curve</a> $y^2=x^3+ax+b$ with whole numbers $a$ and $b$. For a prime $p$ we count the pairs $(x,y)$ of remainders modulo $p$ that solve the equation, and add $1$ for the point at infinity. We call the result $N$. We leave out the primes $2$ and $3$ and the <strong>bad</strong> primes, which divide $4a^3+27b^2$. There are only finitely many of them.</p>\n<p>What do we expect? For each $x$ the value $x^3+ax+b$ is a square modulo $p$ in about half of the cases, and then there are two values of $y$. So $N$ should be about $p+1$. We write $a_p=p+1-N$ for the difference.</p>\n<div class=\"ok\"><strong>Theorem (Hasse, 1933).</strong> $|a_p|\\le2\\sqrt p$.</div>\n<p>So the number $\\frac{a_p}{2\\sqrt p}$ lies between $-1$ and $1$, and it is the cosine of exactly one angle $\\theta_p$ between $0$ and $180$ degrees:</p>\n<p style=\"text-align:center\">$\\displaystyle a_p=2\\sqrt p\\,\\cos\\theta_p .$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "trace-planes",
           "params": {
-            "widgetId": "w-angle",
-            "title": "Frobenius eigenvalues on the Hasse circle",
-            "hint": "drag $a_p$ · pick a prime",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "ang-svg",
-                "viewBox": "0 0 620 320",
-                "width": 620,
-                "height": 320
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"ang-p\">prime $p$</label>\n    <select id=\"ang-p\">\n      <option value=\"5\">5</option><option value=\"7\">7</option>\n      <option value=\"11\" selected>11</option><option value=\"13\">13</option>\n      <option value=\"23\">23</option><option value=\"37\">37</option>\n      <option value=\"101\">101</option>\n    </select>\n    <label for=\"ang-a\">$a_p$</label>\n    <input id=\"ang-a\" type=\"range\" step=\"0.01\">\n    <span id=\"ang-aval\" class=\"small\"></span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "ang-out"
-              }
-            ],
-            "bodyScript": "  const svg=$('#ang-svg'), pSel=$('#ang-p'), aSl=$('#ang-a'), aVal=$('#ang-aval'), out=$('#ang-out');\n  function state(){\n    const p = +pSel.value;\n    const bound = 2*Math.sqrt(p);\n    aSl.min = (-bound).toFixed(3); aSl.max = bound.toFixed(3);\n    if(+aSl.value < -bound || +aSl.value > bound) aSl.value = 0;\n    const a = +aSl.value;\n    const c = Math.max(-1, Math.min(1, a/(2*Math.sqrt(p))));\n    const theta = Math.acos(c);\n    return {p, a, theta, bound};\n  }\n  function render(){\n    const {p,a,theta,bound} = state();\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cx=310, cy=160, R = 120; // visual radius (represents √p)\n    // axes\n    svg.appendChild(SVG('line',{x1:cx-R-30,y1:cy,x2:cx+R+30,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-R-30,x2:cx,y2:cy+R+30,stroke:'var(--line)','stroke-width':1}));\n    // circle of radius √p\n    svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'none',stroke:'var(--blue)','stroke-width':1.4,'stroke-dasharray':'4 4'}));\n    // label axes\n    let t;\n    t=SVG('text',{x:cx+R+36,y:cy+4,'font-size':12,fill:'var(--mute)'}); t.textContent='Re'; svg.appendChild(t);\n    t=SVG('text',{x:cx+8,y:cy-R-18,'font-size':12,fill:'var(--mute)'}); t.textContent='Im'; // beside the axis tip; above it was cut by the frame svg.appendChild(t);\n    t=SVG('text',{x:cx+R+8,y:cy-6,'font-size':11,fill:'var(--blue)','font-style':'italic'}); t.textContent='|z|=√p'; svg.appendChild(t);\n    // supersingular markers at ±i (θ=π/2)\n    svg.appendChild(SVG('circle',{cx,cy:cy-R,r:3,fill:'var(--violet)'}));\n    svg.appendChild(SVG('circle',{cx,cy:cy+R,r:3,fill:'var(--violet)'}));\n    // eigenvalue points\n    const ex = cx + R*Math.cos(theta), ey1 = cy - R*Math.sin(theta), ey2 = cy + R*Math.sin(theta);\n    // angle arcs\n    function arc(a0,a1,col,r){\n      const x0=cx+r*Math.cos(a0), y0=cy-r*Math.sin(a0);\n      const x1=cx+r*Math.cos(a1), y1=cy-r*Math.sin(a1);\n      const sweep = a1>a0?0:1;\n      const p = SVG('path',{d:`M ${x0} ${y0} A ${r} ${r} 0 0 ${sweep} ${x1} ${y1}`,\n        fill:'none',stroke:col,'stroke-width':1.5});\n      svg.appendChild(p);\n    }\n    arc(0, theta, 'var(--yellow)', 36);\n    arc(0, -theta, 'var(--yellow)', 30);\n    // radii to eigenvalues\n    svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:ex,y2:ey1,stroke:'var(--yellow)','stroke-width':1.2}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy,x2:ex,y2:ey2,stroke:'var(--yellow)','stroke-width':1.2,'stroke-dasharray':'3 3'}));\n    // eigenvalue dots\n    svg.appendChild(SVG('circle',{cx:ex,cy:ey1,r:5,fill:'var(--yellow)'}));\n    svg.appendChild(SVG('circle',{cx:ex,cy:ey2,r:5,fill:'var(--pink)'}));\n    t=SVG('text',{x:ex+10,y:ey1-6,'font-size':12,fill:'var(--yellow)'});\n    t.textContent='α_p = √p·e^{iθ}'; svg.appendChild(t);\n    t=SVG('text',{x:ex+10,y:ey2+14,'font-size':12,fill:'var(--pink)'});\n    t.textContent='β_p = √p·e^{-iθ}'; svg.appendChild(t);\n    // a_p mark on real axis (projection)\n    const ax = cx + R*Math.cos(theta); // same as Re(α) = √p cos θ\n    svg.appendChild(SVG('line',{x1:ax,y1:cy,x2:ax,y2:cy+R+18,stroke:'var(--green)','stroke-width':1,'stroke-dasharray':'2 3'}));\n    t=SVG('text',{x:ax,y:cy+R+32,'font-size':11,fill:'var(--green)','text-anchor':'middle'});\n    t.textContent='aₚ / 2'; svg.appendChild(t);\n    // theta label\n    t=SVG('text',{x:cx+50,y:cy-6,'font-size':12,fill:'var(--yellow)'});\n    t.textContent='θ_p'; svg.appendChild(t);\n\n    // readout\n    aVal.textContent = 'a_p = ' + a.toFixed(3);\n    const supersingular = Math.abs(theta - Math.PI/2) < 1e-3;\n    const deg = (theta*180/Math.PI);\n    out.textContent =\n      'p = '+p+'    Hasse bound: |a_p| ≤ 2√p ≈ '+bound.toFixed(4)+'\\n'+\n      'a_p = 2√p · cos θ_p\\n'+\n      '  θ_p = '+theta.toFixed(4)+' rad  ('+deg.toFixed(2)+'°)\\n'+\n      '  α_p = √p · e^{iθ_p}  ≈  '+(Math.sqrt(p)*Math.cos(theta)).toFixed(3)+' + '+(Math.sqrt(p)*Math.sin(theta)).toFixed(3)+'·i\\n'+\n      '  β_p = √p · e^{-iθ_p} ≈  '+(Math.sqrt(p)*Math.cos(theta)).toFixed(3)+' − '+(Math.sqrt(p)*Math.sin(theta)).toFixed(3)+'·i\\n'+\n      (supersingular ? '  ⟵ supersingular: θ_p = π/2, a_p = 0, eigenvalues ±i√p.' : '');\n  }\n  pSel.addEventListener('change', render);\n  aSl.addEventListener('input', render);\n  // initialize\n  aSl.min=-6.633; aSl.max=6.633; aSl.value=2.5;\n  render();"
+            "widgetId": "w-sx-count",
+            "title": "A prime gives an angle",
+            "hint": "choose a curve and a prime; blue: all solutions modulo $p$; green: the place of $a_p$ between $-2\\sqrt p$ and $2\\sqrt p$; yellow: the angle",
+            "figure": "count",
+            "controls": "<div class=\"row\" id=\"sx-c\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">$y^2=$</span><button type=\"button\" data-v=\"g\">x³ + x + 1</button><button type=\"button\" data-v=\"i\">x³ − x</button><button type=\"button\" data-v=\"w\">x³ + 1</button></div><div class=\"row\"><label for=\"sx-p\">$p$</label><input id=\"sx-p\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"3\" aria-label=\"The prime p\"><span id=\"sx-p-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-angle"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n    <li><a href=\"./complex-analysis.html#complex-numbers\">Complex numbers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -59,11 +31,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./bsd.html#point-counting-heuristic\">Birch and Swinnerton-Dyer</a> · Birch–Swinnerton-Dyer heuristic</div>\n    <div><a href=\"./sato-tate.html#weyl\">Sato–Tate</a> · Equidistribution and Weyl's criterion</div>\n    <div><a href=\"./sato-tate.html#measure\">Sato–Tate</a> · The Sato–Tate measure</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>There is also a reason for the angle. The <a href=\"./galois-representations.html#frob\">Frobenius</a> map $(x,y)\\mapsto(x^p,y^p)$ has a characteristic polynomial $T^2-a_pT+p$. By Hasse's theorem its two roots are $\\sqrt p\\,e^{i\\theta_p}$ and $\\sqrt p\\,e^{-i\\theta_p}$. If we divide by $\\sqrt p$, we get the eigenvalues $e^{\\pm i\\theta_p}$ of a $2\\times2$ matrix with determinant $1$. So each prime gives a matrix, up to conjugation. We keep this in mind.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -72,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#complex-numbers\">Complex numbers</a></li>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./bsd.html#point-counting-heuristic\">Birch and Swinnerton-Dyer</a> · Birch–Swinnerton-Dyer heuristic</div>\n    <div><a href=\"./sato-tate.html#haar\">Sato–Tate</a> · The angle of a random matrix</div>\n    <div><a href=\"./sato-tate.html#weyl\">Sato–Tate</a> · Weyl's test</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -81,46 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"weyl\">\n<h2>2. Equidistribution and Weyl's criterion</h2>\n\n<p>Before specializing to $\\mathrm{SU}(2)$, remember what <em>equidistribution</em> means on a compact space $K$ equipped with a probability measure $\\mu$. A sequence $(x_n)\\subset K$ equidistributes with respect to $\\mu$ if\n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{n\\le N} f(x_n) = \\int_K f\\,d\\mu\\qquad\\text{for every } f\\in C(K).$$\nBy Stone–Weierstrass, a dense subset of $C(K)$ is enough. When $K$ is a compact Lie group (or a space of conjugacy classes in one), the Peter–Weyl theorem hands us a preferred dense family: the characters of irreducible unitary representations.</p>\n\n<div class=\"note\"><b>Weyl's criterion (group form).</b> Let $K$ be a compact Hausdorff group with normalized Haar measure $\\mu$. A sequence $(x_n)$ equidistributes with respect to $\\mu$ iff for every non-trivial irreducible character $\\chi$ of $K$,\n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{n\\le N}\\chi(x_n)=0.$$</div>\n\n<p>For Sato–Tate the \"sequence\" is indexed by primes, not integers, so the relevant statistic is a <em>prime average</em> $\\pi(X)^{-1}\\sum_{p\\le X}\\chi(\\operatorname{Frob}_p)$. This is the same flavor of statement as <a href=\"./frobenius-and-reciprocity.html#chebotarev\">Chebotarev's density theorem</a> — for a finite Galois extension, Frobenius classes equidistribute in $\\Gal(L/K)$ against counting measure. Sato–Tate lifts this from a finite group to a compact Lie group via the $\\ell$-adic <a href=\"./galois-representations.html\">Galois representation</a> of $E$.</p>\n\n<p>The semicircle density $(2/\\pi)\\sin^2\\theta\\,d\\theta$ is not chosen by hand: it is the pushforward of Haar on $\\mathrm{SU}(2)$ to conjugacy classes. The irreducible characters of $\\mathrm{SU}(2)$ are the <a href=\"./approximation-theory.html#chebyshev\" data-auto-inline-link=\"1\" data-concept-id=\"ap-chebyshev\" data-blurb=\"$T_n(\\cos\\theta)=\\cos n\\theta$. Among the polynomials $x^n+\\dots$, $2^{1-n}T_n$ stays closest to $0$ on $[-1,1]$. Its zeros are good nodes.\">Chebyshev polynomials</a> $U_n(\\cos\\theta)$; Weyl's criterion for Frobenius angles is\n$$\\lim_{X\\to\\infty}\\frac{1}{\\pi(X)}\\sum_{p\\le X}U_n(\\cos\\theta_p)=\\delta_{n,0}\\qquad(n\\ge 0),$$\nthe exact input to the symmetric-power $L$-function argument of §5.</p>\n\n<p>Below, sample points from two competing distributions — a target $\\mu$ (semicircle, uniform, or a supersingular-biased mix) and an \"observed\" sequence — and watch the partial averages of a fixed test function converge (or fail to converge) to $\\int f\\,d\\mu$.</p>\n\n"
+          "html": "<section id=\"weyl\">\n<h2>2. When is a sequence spread evenly?</h2>\n<p>We get one angle for each prime. How can we say that such a list follows a law? We begin with an easier question. When does a sequence $x_1,x_2,\\dots$ of numbers from $0$ to $1$ fill this interval evenly?</p>\n<p>We can cut the interval into boxes, and ask whether each box gets its share. Or we can put the points on a circle, with the angle $2\\pi kx_n$ for a whole number $k\\ge1$, and ask whether their mean goes to the center.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "trace-planes",
           "params": {
-            "widgetId": "w-weyl",
-            "title": "Weyl test function tracker",
-            "hint": "pick a target · a test function · watch the running average",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "weyl-svg",
-                "viewBox": "0 0 640 270",
-                "width": 640,
-                "height": 270
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"weyl-target\">target</label>\n    <select id=\"weyl-target\">\n      <option value=\"st\" selected>semicircle (2/π)sin²θ</option>\n      <option value=\"unif\">uniform 1/π</option>\n      <option value=\"mix\">½·δ_{π/2} + ½·uniform  (CM-like)</option>\n    </select>\n    <label for=\"weyl-f\">test $f$</label>\n    <select id=\"weyl-f\">\n      <option value=\"u1\" selected>U_1(cos θ) = 2 cos θ</option>\n      <option value=\"u2\">U_2(cos θ)</option>\n      <option value=\"u3\">U_3(cos θ)</option>\n      <option value=\"cos2\">cos(2θ)</option>\n    </select>\n    <label>N <input id=\"weyl-n\" type=\"range\" min=\"100\" max=\"6000\" step=\"100\" value=\"1500\"></label>\n    <span id=\"weyl-nv\" class=\"small\">N = 1500</span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "weyl-out"
-              }
-            ],
-            "bodyScript": "  const svg=$('#weyl-svg'), tgt=$('#weyl-target'), fSel=$('#weyl-f'),\n        nSl=$('#weyl-n'), nv=$('#weyl-nv'), out=$('#weyl-out');\n  function stSample(){\n    const u=Math.random(); let t=Math.PI*u;\n    for(let i=0;i<20;i++){\n      const F=t/Math.PI - Math.sin(2*t)/(2*Math.PI);\n      const Fp=(2/Math.PI)*Math.sin(t)*Math.sin(t);\n      if(Fp<1e-10) break;\n      const d=(F-u)/Fp; t-=d; if(Math.abs(d)<1e-9) break;\n    }\n    return Math.max(0,Math.min(Math.PI,t));\n  }\n  function unifSample(){ return Math.random()*Math.PI; }\n  function mixSample(){ return Math.random()<0.5 ? Math.PI/2 : Math.random()*Math.PI; }\n  function U(n,θ){ const s=Math.sin(θ); if(Math.abs(s)<1e-7) return (Math.cos(θ)>=0?1:(-1)**n)*(n+1); return Math.sin((n+1)*θ)/s; }\n  function testEval(key,θ){\n    if(key==='u1') return U(1,θ);\n    if(key==='u2') return U(2,θ);\n    if(key==='u3') return U(3,θ);\n    if(key==='cos2') return Math.cos(2*θ);\n    return 0;\n  }\n  function exactMean(tgtKey,fKey){\n    // numerical: ∫ f(θ) dμ_target\n    const K=4000; let s=0;\n    for(let i=0;i<=K;i++){\n      const θ=Math.PI*i/K, w=(i===0||i===K)?0.5:1;\n      let dens;\n      if(tgtKey==='st') dens=(2/Math.PI)*Math.sin(θ)*Math.sin(θ);\n      else if(tgtKey==='unif') dens=1/Math.PI;\n      else dens=0.5*(1/Math.PI); // mix: continuous part only\n      s += w*testEval(fKey,θ)*dens;\n    }\n    let I = s*(Math.PI/K);\n    if(tgtKey==='mix') I += 0.5*testEval(fKey,Math.PI/2); // atom\n    return I;\n  }\n  function render(){\n    const tgtKey=tgt.value, fKey=fSel.value, N=+nSl.value;\n    nv.textContent='N = '+N;\n    const S = tgtKey==='st' ? stSample : tgtKey==='unif' ? unifSample : mixSample;\n    const run=[]; let acc=0;\n    for(let i=1;i<=N;i++){ acc += testEval(fKey, S()); run.push(acc/i); }\n    svg.innerHTML='';\n    const W=640,H=270,pad={l:48,r:16,t:14,b:34},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;\n    const target=exactMean(tgtKey,fKey);\n    const vmax=Math.max(1.2, Math.abs(target)*1.3, ...run.slice(20).map(v=>Math.abs(v)*1.15));\n    const X=i=>pad.l+pw*i/N, Y=v=>pad.t+ph*(1-(v+vmax)/(2*vmax));\n    // zero line\n    svg.appendChild(SVG('line',{x1:pad.l,y1:Y(0),x2:pad.l+pw,y2:Y(0),stroke:'var(--line)'}));\n    // target line\n    svg.appendChild(SVG('line',{x1:pad.l,y1:Y(target),x2:pad.l+pw,y2:Y(target),stroke:'var(--violet)','stroke-dasharray':'5 5','stroke-width':1.2}));\n    // running average\n    let d='';\n    for(let i=0;i<N;i++){ d += (i===0?'M':' L') + X(i+1).toFixed(2) + ' ' + Y(run[i]).toFixed(2); }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':1.8}));\n    // axes\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:pad.t+ph,stroke:'var(--line)'}));\n    // labels\n    let t=SVG('text',{x:pad.l+pw-4,y:Y(target)-6,'text-anchor':'end','font-size':11,fill:'var(--violet)'});\n    t.textContent='∫ f dμ ≈ '+target.toFixed(3); svg.appendChild(t);\n    t=SVG('text',{x:pad.l+8,y:pad.t+14,'font-size':11,fill:'var(--yellow)'});\n    t.textContent='(1/N) Σ f(x_n)'; svg.appendChild(t);\n    t=SVG('text',{x:W/2,y:H-10,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t.textContent='N'; svg.appendChild(t);\n    for(const vv of [-Math.round(vmax*10)/10, 0, Math.round(vmax*10)/10]){\n      const y=Y(vv);\n      svg.appendChild(SVG('line',{x1:pad.l-5,y1:y,x2:pad.l,y2:y,stroke:'var(--line)'}));\n      const tt=SVG('text',{x:pad.l-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      tt.textContent=vv.toFixed(1); svg.appendChild(tt);\n    }\n    const final=run[N-1], gap=Math.abs(final-target);\n    out.textContent =\n      'target μ: '+(tgtKey==='st'?'semicircle':tgtKey==='unif'?'uniform':'½·δ_{π/2} + ½·uniform')+'\\n'+\n      'test f: '+fKey+'\\n'+\n      '∫ f dμ = '+target.toFixed(4)+'   running avg = '+final.toFixed(4)+'   |gap| = '+gap.toFixed(4)+'\\n'+\n      (Math.abs(target)<1e-6\n        ? '  Weyl: for this f the exact integral is 0 → running avg must drift to 0.'\n        : '  Running average should track the violet target line, not 0.');\n  }\n  [tgt,fSel,nSl].forEach(e=>e.addEventListener('input',render));\n  render();"
+            "widgetId": "w-sx-spread",
+            "title": "Boxes and means",
+            "hint": "choose a sequence, the number of points and $k$; green: the fair share $\\frac1{10}$; yellow: the mean of the points on the circle; only the part after the decimal point counts",
+            "figure": "spread",
+            "controls": "<div class=\"row\" id=\"sx-s\" role=\"group\" aria-label=\"The sequence\"><span class=\"small\">$x_n=$</span><button type=\"button\" data-v=\"l\">log₁₀ n</button><button type=\"button\" data-v=\"r\">n√2</button><button type=\"button\" data-v=\"f\">n/5</button></div><div class=\"row\"><label for=\"sx-n\">points</label><input id=\"sx-n\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number of points\"><span id=\"sx-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sx-k\">$k$</label><input id=\"sx-k\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The number k\"><span id=\"sx-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-weyl"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">The semicircle target keeps $\\int U_n\\,d\\mu = \\delta_{n,0}$, so a non-CM elliptic curve's $U_n$ averages should vanish — exactly the symmetric-power moments we track in §5. The \"CM-like\" mix puts a $\\delta$ at $\\pi/2$, so $\\int U_n\\,d\\mu = \\tfrac12 U_n(0) + \\tfrac12\\cdot 0 \\ne 0$ for even $n$, and a running average converging to a non-zero limit would flag Weyl failure for Sato–Tate on that curve.</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (Hermann Weyl, 1916).</strong> The sequence is <strong>equidistributed</strong>, that is, each interval of length $\\ell$ gets the share $\\ell$ in the long run, if and only if for each $k\\ge1$ <p style=\"text-align:center\">$\\displaystyle \\frac1N\\sum_{n=1}^Ne^{2\\pi ikx_n}\\;\\longrightarrow\\;0\\qquad(N\\to\\infty).$</p></div>\n<p><strong>Idea of the proof.</strong> The sums of waves $e^{2\\pi ikx}$ come as near as we like to each continuous function with $f(0)=f(1)$. So if the means of all waves are right, the means of all these functions are right. And the function that is $1$ on an interval and $0$ outside lies between two of them whose integrals are almost equal. $\\square$</p>\n<p>The idea works for other laws too. We need a list of test functions whose sums come near to each continuous function, and for each of them the right mean. We will use this in section 6.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -129,7 +109,7 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./frobenius-and-reciprocity.html#chebotarev\">Chebotarev density</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -137,11 +117,72 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./sato-tate.html#symn\">Sato–Tate</a> · Symmetric-power L-functions</div>\n    <div><a href=\"./sato-tate.html#measure\">Sato–Tate</a> · The Sato–Tate measure</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./sato-tate.html#symn\">Sato–Tate</a> · Test functions and symmetric powers</div>\n    <div><a href=\"./sato-tate.html#measure\">Sato–Tate</a> · The Sato–Tate law</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "haar",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"haar\">\n<h2>3. A random matrix</h2>\n<p>Which law should the angles follow? One could guess that all angles are equally likely. But an angle belongs to a matrix, and there may be many more matrices with one angle than with another one. So we take a <em>random</em> matrix and look at its angle.</p>\n<p>The group $SU(2)$ consists of the matrices <p style=\"text-align:center\">$\\displaystyle \\begin{pmatrix}a&b\\\\-\\bar b&\\bar a\\end{pmatrix},\\qquad a,b\\in\\mathbb C,\\quad|a|^2+|b|^2=1 .$</p> With $a=x_1+ix_2$ and $b=x_3+ix_4$ the condition is $x_1^2+x_2^2+x_3^2+x_4^2=1$. So $SU(2)$ is the unit sphere in a space of dimension $4$. Multiplication by a matrix of the group turns this sphere. Therefore a random matrix is a random point of the sphere, and each piece has a chance in proportion to its size.</p>\n<p>The eigenvalues are $e^{\\pm i\\theta}$, and the trace is $2x_1=2\\cos\\theta$. So $\\theta$ is the angle from the top of the sphere. The figure cannot show four dimensions. It shows the layers in a flat picture, and the bars show their true size.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "trace-planes",
+          "params": {
+            "widgetId": "w-sx-globe",
+            "title": "How large is each layer?",
+            "hint": "move the layer; the bars show the share of all matrices with an angle in this layer",
+            "figure": "globe",
+            "controls": "<div class=\"row\"><label for=\"sx-j\">angle</label><input id=\"sx-j\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"2\" aria-label=\"The layer\"><span id=\"sx-j-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For a random matrix in $SU(2)$ the angle has the density $\\frac2\\pi\\sin^2\\theta$ on the interval from $0$ to $\\pi$.</div>\n<p><strong>Proof.</strong> The points with the angle $\\theta$ are those with $x_1=\\cos\\theta$ and $x_2^2+x_3^2+x_4^2=\\sin^2\\theta$. This is an ordinary sphere with radius $\\sin\\theta$ and area $4\\pi\\sin^2\\theta$. A layer of thickness $d\\theta$ has the size $4\\pi\\sin^2\\theta\\,d\\theta$. The integral from $0$ to $\\pi$ is $2\\pi^2$, and we divide by it. $\\square$</p>\n<p>The trace $t=2\\cos\\theta$ then has the density $\\frac1{2\\pi}\\sqrt{4-t^2}$. This is half of an ellipse, and after a change of scale a half circle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./lie-groups.html#so3su2\">SO(3), SU(2), and the double cover</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./sato-tate.html#measure\">Sato–Tate</a> · The Sato–Tate law</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "st-random-matrix",
+          "html": "<div class=\"quiz\" data-concept=\"st-random-matrix\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -150,132 +191,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"measure\">\n<h2>3. The Sato–Tate measure</h2>\n\n<p>Every prime $p$ of good reduction hands us an angle $\\theta_p\\in[0,\\pi]$. The <strong>Sato–Tate conjecture</strong> — proved for non-CM elliptic curves over totally real fields by Clozel, Harris, Shepherd-Barron, Taylor, Barnet-Lamb and Geraghty (2008–11) — specifies how they distribute.</p>\n\n<div class=\"note\"><b>Sato–Tate (theorem, non-CM case).</b> For $E/\\mathbb{Q}$ non-CM elliptic and any continuous $f\\colon[0,\\pi]\\to\\mathbb{R}$,\n$$\\lim_{X\\to\\infty}\\frac{1}{\\pi(X)}\\sum_{p\\le X}f(\\theta_p)=\\int_0^\\pi f\\,d\\mu_{ST},\\qquad d\\mu_{ST}=\\frac{2}{\\pi}\\sin^2\\theta\\,d\\theta.$$</div>\n\n<p>Why that density? The Haar probability measure on $\\mathrm{SU}(2)$, pushed to conjugacy classes $\\operatorname{diag}(e^{i\\theta},e^{-i\\theta})$, is $(2/\\pi)\\sin^2\\theta\\,d\\theta$. Sato–Tate is <em>Chebotarev for a compact Lie group</em>: rescaled Frobenius classes equidistribute with respect to Haar measure on $\\mathrm{SU}(2)$.</p>\n\n<p>The density vanishes quadratically at the endpoints (reflecting Hasse saturation) and peaks at $\\theta=\\pi/2$ — supersingular angles are the modal event even though $a_p=0$ has measure zero on the real line.</p>\n\n<p>CM breaks universality. For $E:y^2=x^3-x$ (CM by $\\mathbb{Z}[i]$), roughly half of primes are supersingular (a Dirac mass at $\\pi/2$) and the rest equidistribute uniformly as $(1/\\pi)\\,d\\theta$ — the Haar measure of the normalizer of a torus, not the full $\\mathrm{SU}(2)$.</p>\n\n<p>Below, we draw $\\sim\\!4000$ samples from $\\mu_{ST}$ by Newton-inverting the CDF\n$$F(\\theta)=\\frac{\\theta}{\\pi}-\\frac{\\sin 2\\theta}{2\\pi},$$\nbin into 24 bins, and overlay the exact density. Toggle \"CM mode\" for the degenerate uniform-plus-spike distribution.</p>\n\n"
+          "html": "<section id=\"measure\">\n<h2>4. The law</h2>\n<p>Now we can compare. Around 1963 Mikio Sato looked at such counts with the help of computers, and John Tate found theoretical reasons. They came to the same guess. We can repeat the experiment in the browser. All bars in the figure come from real counts.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "trace-planes",
           "params": {
-            "widgetId": "w-hist",
-            "title": "Sato–Tate histogram (4000 samples)",
-            "hint": "resample · toggle CM / non-CM",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "hist-svg",
-                "viewBox": "0 0 640 280",
-                "width": 640,
-                "height": 280
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <button id=\"hist-resample\">resample</button>\n    <button id=\"hist-mode\" class=\"active\" data-mode=\"nonCM\">non-CM · $y^2=x^3-x+1$</button>\n    <button id=\"hist-mode-cm\" data-mode=\"CM\">CM · $y^2=x^3-x$</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "hist-out"
-              }
-            ],
-            "bodyScript": "  const svg=$('#hist-svg'), btn=$('#hist-resample'),\n        bNon=$('#hist-mode'), bCM=$('#hist-mode-cm'), out=$('#hist-out');\n  const N = 4000, B = 24;\n  let mode = 'nonCM';\n\n    function sampleCM(){\n    // Half probability: supersingular θ=π/2. Else uniform on [0,π].\n    if(Math.random() < 0.5) return Math.PI/2;\n    return Math.random()*Math.PI;\n  }\n  let samples = [];\n  function resample(){\n    samples = [];\n    const S = (mode==='CM') ? sampleCM : sampleST;\n    for(let i=0;i<N;i++) samples.push(S());\n    render();\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=640, H=280, pad={l:46,r:20,t:14,b:38};\n    const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;\n    // bin\n    const counts = new Array(B).fill(0);\n    const h = Math.PI / B;\n    for(const θ of samples){\n      let k = Math.floor(θ/h);\n      if(k >= B) k = B-1;\n      if(k < 0) k = 0;\n      counts[k]++;\n    }\n    // normalize counts to density (# per bin / total / h)\n    const dens = counts.map(c => c/(N*h));\n    // y scale: max density ≈ 2/π ≈ 0.637 for non-CM; CM can spike very high → clip\n    const yMax = 0.85;\n    const xmap = θ => pad.l + plotW * θ/Math.PI;\n    const ymap = v => pad.t + plotH * (1 - Math.min(v,yMax)/yMax);\n    // bars\n    for(let k=0;k<B;k++){\n      const x0=xmap(k*h), x1=xmap((k+1)*h);\n      const y = ymap(dens[k]);\n      const r = SVG('rect',{x:x0+1,y:y,width:(x1-x0-2),height:(ymap(0)-y),\n        fill:'var(--blue)',opacity:0.55,stroke:'var(--blue)','stroke-width':0.6});\n      svg.appendChild(r);\n    }\n    // true density curve\n    let d='';\n    for(let k=0;k<=120;k++){\n      const θ=Math.PI*k/120, v=(2/Math.PI)*Math.sin(θ)*Math.sin(θ);\n      d += (k===0?'M':' L') + xmap(θ).toFixed(2)+' '+ymap(v).toFixed(2);\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // CM overlay: flat line at 1/(2π)*... (half-mass uniform) + arrow at π/2\n    if(mode==='CM'){\n      let d2='';\n      for(let k=0;k<=30;k++){\n        const θ=Math.PI*k/30, v=0.5*(1/Math.PI);\n        d2 += (k===0?'M':' L') + xmap(θ).toFixed(2)+' '+ymap(v).toFixed(2);\n      }\n      svg.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--pink)','stroke-width':1.6,'stroke-dasharray':'4 4'}));\n      // spike marker at π/2\n      const xs = xmap(Math.PI/2);\n      svg.appendChild(SVG('line',{x1:xs,y1:ymap(0),x2:xs,y2:pad.t+4,stroke:'var(--pink)','stroke-width':2}));\n      const t=SVG('text',{x:xs+6,y:pad.t+14,'font-size':11,fill:'var(--pink)'});\n      t.textContent='½ mass at π/2 (supersingular)'; svg.appendChild(t);\n    }\n    // axes\n    svg.appendChild(SVG('line',{x1:pad.l,y1:ymap(0),x2:pad.l+plotW,y2:ymap(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:ymap(0),stroke:'var(--line)'}));\n    // x ticks\n    const xticks=[0, Math.PI/4, Math.PI/2, 3*Math.PI/4, Math.PI];\n    const xlabs=['0','π/4','π/2','3π/4','π'];\n    for(let i=0;i<xticks.length;i++){\n      const x=xmap(xticks[i]);\n      svg.appendChild(SVG('line',{x1:x,y1:ymap(0),x2:x,y2:ymap(0)+5,stroke:'var(--line)'}));\n      const t=SVG('text',{x,y:ymap(0)+19,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=xlabs[i]; svg.appendChild(t);\n    }\n    // y ticks\n    for(const v of [0, 0.2, 0.4, 0.6, 0.8]){\n      const y=ymap(v);\n      svg.appendChild(SVG('line',{x1:pad.l-5,y1:y,x2:pad.l,y2:y,stroke:'var(--line)'}));\n      const t=SVG('text',{x:pad.l-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=v.toFixed(1); svg.appendChild(t);\n    }\n    // legend\n    let t=SVG('text',{x:pad.l+plotW-8,y:pad.t+14,'text-anchor':'end','font-size':11,fill:'var(--yellow)'});\n    t.textContent='(2/π) sin²θ'; svg.appendChild(t);\n    t=SVG('text',{x:W/2,y:H-8,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t.textContent='θ'; svg.appendChild(t);\n\n    // readout: χ² rough and max-abs-deviation\n    let chi = 0, maxDev = 0;\n    for(let k=0;k<B;k++){\n      const θmid=(k+0.5)*h, exp=(2/Math.PI)*Math.sin(θmid)*Math.sin(θmid);\n      const o=dens[k];\n      if(exp>1e-6) chi += (o-exp)*(o-exp)/exp;\n      maxDev = Math.max(maxDev, Math.abs(o-exp));\n    }\n    out.textContent =\n      (mode==='CM' ? 'mode: CM ( y² = x³ − x ) — half supersingular + uniform residual'\n                   : 'mode: non-CM ( y² = x³ − x + 1 ) — Sato–Tate semicircle law') + '\\n' +\n      'samples: '+N+'   bins: '+B+'   ∫ density ≈ '+\n        (dens.reduce((s,v)=>s+v,0)*h).toFixed(3) +\n      '   max |obs − (2/π)sin²θ|: '+ maxDev.toFixed(3);\n  }\n\n  btn.addEventListener('click', resample);\n  bNon.addEventListener('click', ()=>{\n    mode='nonCM';\n    bNon.classList.add('active'); bCM.classList.remove('active');\n    resample();\n  });\n  bCM.addEventListener('click', ()=>{\n    mode='CM';\n    bCM.classList.add('active'); bNon.classList.remove('active');\n    resample();\n  });\n  resample();"
+            "widgetId": "w-sx-bars",
+            "title": "Real primes",
+            "hint": "choose a curve and a limit for the primes; each bar is the share of the angles in a piece of $20$ degrees; green: the density $\\frac2\\pi\\sin^2\\theta$",
+            "figure": "bars",
+            "controls": "<div class=\"row\" id=\"sx-d\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">$y^2=$</span><button type=\"button\" data-v=\"g\">x³ + x + 1</button><button type=\"button\" data-v=\"h\">x³ − x + 1</button></div><div class=\"row\"><label for=\"sx-x\">primes up to</label><input id=\"sx-x\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The limit for the primes\"><span id=\"sx-x-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hist"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n<p class=\"small\">A second diagnostic is cumulative: instead of looking at bars, compare empirical CDF $\\hat F(\\theta)$ against the model $F_{ST}(\\theta)=\\theta/\\pi-\\sin(2\\theta)/(2\\pi)$. Uniformly tiny gaps are exactly what equidistribution means.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-cdf",
-            "title": "CDF gap tester",
-            "hint": "change sample size · compare non-CM and CM against the Sato–Tate CDF",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "cdf-svg",
-                "viewBox": "0 0 640 260",
-                "width": 640,
-                "height": 260
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>samples <input id=\"cdf-n\" type=\"range\" min=\"500\" max=\"6000\" step=\"100\" value=\"2000\"></label>\n    <span id=\"cdf-nv\" class=\"small\">N = 2000</span>\n    <button id=\"cdf-run\">resample</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "cdf-out"
-              }
-            ],
-            "bodyScript": "  const svg=$('#cdf-svg'), nSl=$('#cdf-n'), nv=$('#cdf-nv'), run=$('#cdf-run'), out=$('#cdf-out');\n  function stSample(){\n    const u=Math.random(); let t=Math.PI*u;\n    for(let i=0;i<20;i++){\n      const F=t/Math.PI - Math.sin(2*t)/(2*Math.PI);\n      const Fp=(2/Math.PI)*Math.sin(t)*Math.sin(t);\n      if(Fp<1e-10) break;\n      const d=(F-u)/Fp; t-=d; if(Math.abs(d)<1e-9) break;\n    }\n    return Math.max(0,Math.min(Math.PI,t));\n  }\n  function cmSample(){ return Math.random()<0.5 ? Math.PI/2 : Math.random()*Math.PI; }\n  function cdfST(t){ return t/Math.PI - Math.sin(2*t)/(2*Math.PI); }\n  function ecdf(arr,t){ let k=0; while(k<arr.length && arr[k]<=t) k++; return k/arr.length; }\n  function render(){\n    const N=+nSl.value; nv.textContent='N = '+N;\n    const A=[...Array(N)].map(stSample).sort((a,b)=>a-b);\n    const B=[...Array(N)].map(cmSample).sort((a,b)=>a-b);\n    svg.innerHTML='';\n    const W=640,H=260,pad={l:44,r:14,t:14,b:32}, pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;\n    const X=t=>pad.l+pw*t/Math.PI, Y=v=>pad.t+ph*(1-v);\n    svg.appendChild(SVG('line',{x1:pad.l,y1:Y(0),x2:W-pad.r,y2:Y(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:Y(0),stroke:'var(--line)'}));\n    let d0='',d1='',d2='';\n    let dks=0,dksCm=0;\n    for(let i=0;i<=180;i++){\n      const t=Math.PI*i/180, f=cdfST(t), e=ecdf(A,t), e2=ecdf(B,t);\n      d0+=(i?' L':'M')+X(t).toFixed(2)+' '+Y(f).toFixed(2);\n      d1+=(i?' L':'M')+X(t).toFixed(2)+' '+Y(e).toFixed(2);\n      d2+=(i?' L':'M')+X(t).toFixed(2)+' '+Y(e2).toFixed(2);\n      dks=Math.max(dks,Math.abs(e-f)); dksCm=Math.max(dksCm,Math.abs(e2-f));\n    }\n    svg.appendChild(SVG('path',{d:d0,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    svg.appendChild(SVG('path',{d:d1,fill:'none',stroke:'var(--blue)','stroke-width':1.8}));\n    svg.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--pink)','stroke-width':1.6,'stroke-dasharray':'5 4'}));\n    [['model F_ST','var(--yellow)'],['non-CM empirical','var(--blue)'],['CM empirical','var(--pink)']].forEach((x,i)=>{ const t=SVG('text',{x:W-12,y:20+i*14,'text-anchor':'end','font-size':11,fill:x[1]}); t.textContent=x[0]; svg.appendChild(t); });\n    out.textContent=`Kolmogorov gap sup|F̂−F_ST|: non-CM ${dks.toFixed(3)} · CM ${dksCm.toFixed(3)}\nSmall gap indicates genuine Sato–Tate behavior; CM stays visibly off because of its π/2 atom.`;\n  }\n  nSl.addEventListener('input',render); run.addEventListener('click',render); render();"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cdf"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>The samples above are synthetic — drawn from $\\mu_{ST}$ by Newton-inverting its CDF, so convergence is guaranteed by construction. The real test is replacing the sampler with actual arithmetic: compute $a_p = p + 1 - \\#E(\\mathbb{F}_p)$ by brute-force point-counting on $y^2 = x^3 + Ax + B$ over $\\mathbb{F}_p$, convert to $\\theta_p = \\arccos(a_p/(2\\sqrt{p}))$, and see whether the histogram of angles matches $(2/\\pi)\\sin^2\\theta$.</p>\n<p>For each $x\\in\\mathbb{F}_p$, the count of solutions $y^2 \\equiv x^3+Ax+B \\pmod{p}$ is $1 + \\bigl(\\tfrac{x^3+Ax+B}{p}\\bigr)$ via the Legendre symbol (plus the point at infinity). Summing gives $\\#E(\\mathbb{F}_p)$ in $O(p)$ work per prime. The widget below walks this loop for every good prime $p\\le N$ and overlays the Sato–Tate density for comparison.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-frob",
-            "title": "Frobenius-angle histogram from actual primes",
-            "hint": "pick a curve · raise $N$ · read $\\chi^2$ distance to $\\mu_{ST}$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "frob-svg",
-                "viewBox": "0 0 640 300",
-                "width": 640,
-                "height": 300
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"frob-curve\">curve</label>\n    <select id=\"frob-curve\">\n      <option value=\"0\" selected>$y^2 = x^3 - x + 1$ (non-CM, conductor 92)</option>\n      <option value=\"1\">$y^2 = x^3 + 17$ (non-CM)</option>\n      <option value=\"2\">$y^2 = x^3 - 43x + 166$ (non-CM, conductor 37)</option>\n      <option value=\"3\">$y^2 = x^3 - x$ (CM by $\\mathbb{Z}[i]$)</option>\n    </select>\n    <label>$N$ <input id=\"frob-n\" type=\"range\" min=\"300\" max=\"3000\" step=\"100\" value=\"1500\"></label>\n    <span id=\"frob-nv\" class=\"small\">N = 1500</span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "frob-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<p class=\"small\">Blue bars: empirical density of $\\theta_p$ over good primes $p\\le N$, with $B=20$ uniform bins on $[0,\\pi]$. Pink curve: Sato–Tate density $(2/\\pi)\\sin^2\\theta$. Supersingular primes (those with $a_p=0$, $\\theta_p=\\pi/2$) are listed in the readout; the $\\chi^2$ score uses bin midpoints $\\theta_k$ and reports $\\sum_k (o_k - e_k)^2 / e_k$ on the densities, which should drift to $0$ as $N\\to\\infty$ for non-CM curves and stay large for CM.</p>"
-              }
-            ],
-            "bodyScript": "  const svg=$('#frob-svg'), sel=$('#frob-curve'), nSl=$('#frob-n'),\n        nv=$('#frob-nv'), out=$('#frob-out');\n  // curves: [A, B, label]\n  const CURVES = [\n    {A:-1, B:1, lbl:'y² = x³ − x + 1', cm:false},\n    {A:0,  B:17, lbl:'y² = x³ + 17',    cm:false},\n    {A:-43,B:166,lbl:'y² = x³ − 43x + 166', cm:false},\n    {A:-1, B:0, lbl:'y² = x³ − x  (CM)', cm:true}\n  ];\n  function sieve(N){\n    const s=new Uint8Array(N+1), P=[];\n    for(let i=2;i<=N;i++){ if(!s[i]){ P.push(i); for(let j=i*i;j<=N;j+=i) s[j]=1; } }\n    return P;\n  }\n  function legendre(a,p){\n    a = ((a%p)+p)%p;\n    if(a===0) return 0;\n    let r=1, b=a, e=(p-1)>>1;\n    while(e>0){ if(e&1) r=(r*b)%p; b=(b*b)%p; e>>=1; }\n    return r===1 ? 1 : -1;\n  }\n  function ap(A,B,p){\n    // bad reduction if 4A³+27B² ≡ 0 mod p\n    const disc = ((4*A*A*A%p + 27*B*B%p)%p + p)%p;\n    if(disc===0) return NaN;\n    let s=0;\n    for(let x=0;x<p;x++){\n      const y = (((x*x%p)*x%p + A*x + B)%p + p) % p;\n      s += legendre(y, p);\n    }\n    return -s;\n  }\n  function compute(){\n    const C = CURVES[+sel.value], N = +nSl.value;\n    const pr = sieve(N);\n    const angles=[], supersingular=[], bad=[];\n    let nGood=0;\n    for(const p of pr){\n      if(p<=3) continue;\n      const a = ap(C.A, C.B, p);\n      if(!Number.isFinite(a)){ bad.push(p); continue; }\n      nGood++;\n      const c = Math.max(-1, Math.min(1, a/(2*Math.sqrt(p))));\n      const th = Math.acos(c);\n      angles.push(th);\n      if(a===0) supersingular.push(p);\n    }\n    return {C, N, angles, supersingular, bad, nGood};\n  }\n  function render(){\n    nv.textContent = 'N = '+nSl.value;\n    const {C,N,angles,supersingular,bad,nGood} = compute();\n    const B=20, h=Math.PI/B;\n    const counts = new Array(B).fill(0);\n    for(const th of angles){ let k=Math.floor(th/h); if(k>=B) k=B-1; if(k<0) k=0; counts[k]++; }\n    const dens = counts.map(c => nGood>0 ? c/(nGood*h) : 0);\n    // chi-squared on binned density vs semicircle\n    let chi=0;\n    for(let k=0;k<B;k++){\n      const thm=(k+0.5)*h, e=(2/Math.PI)*Math.sin(thm)*Math.sin(thm);\n      const o=dens[k];\n      if(e>1e-8) chi += (o-e)*(o-e)/e;\n    }\n    // draw\n    svg.innerHTML='';\n    const W=640, H=300, pad={l:46,r:16,t:16,b:40};\n    const pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;\n    const yMax = Math.max(0.9, ...dens.map(v=>Math.min(v,1.8)))*1.05;\n    const X = th => pad.l + pw*th/Math.PI;\n    const Y = v  => pad.t + ph*(1 - Math.min(v,yMax)/yMax);\n    // bars\n    for(let k=0;k<B;k++){\n      const x0=X(k*h), x1=X((k+1)*h), y=Y(dens[k]);\n      svg.appendChild(SVG('rect',{x:x0+1, y, width:(x1-x0-2), height:(Y(0)-y),\n        fill:'var(--blue)', opacity:0.6, stroke:'var(--blue)', 'stroke-width':0.6}));\n    }\n    // semicircle overlay\n    let ds='';\n    for(let k=0;k<=140;k++){\n      const th=Math.PI*k/140, v=(2/Math.PI)*Math.sin(th)*Math.sin(th);\n      ds += (k===0?'M':' L')+X(th).toFixed(2)+' '+Y(v).toFixed(2);\n    }\n    svg.appendChild(SVG('path',{d:ds, fill:'none', stroke:'var(--pink)', 'stroke-width':2}));\n    // supersingular marker at π/2\n    if(supersingular.length>0){\n      const xs = X(Math.PI/2);\n      svg.appendChild(SVG('line',{x1:xs, y1:Y(0), x2:xs, y2:pad.t+6,\n        stroke:'var(--violet)', 'stroke-width':1.5, 'stroke-dasharray':'3 3'}));\n      const t = SVG('text',{x:xs+5, y:pad.t+14, 'font-size':10, fill:'var(--violet)'});\n      t.textContent = supersingular.length + ' supersingular'; svg.appendChild(t);\n    }\n    // axes\n    svg.appendChild(SVG('line',{x1:pad.l,y1:Y(0),x2:pad.l+pw,y2:Y(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:Y(0),stroke:'var(--line)'}));\n    const xt=[0, Math.PI/4, Math.PI/2, 3*Math.PI/4, Math.PI];\n    const xl=['0','π/4','π/2','3π/4','π'];\n    for(let i=0;i<xt.length;i++){\n      const x=X(xt[i]);\n      svg.appendChild(SVG('line',{x1:x,y1:Y(0),x2:x,y2:Y(0)+5,stroke:'var(--line)'}));\n      const t=SVG('text',{x,y:Y(0)+19,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=xl[i]; svg.appendChild(t);\n    }\n    for(const v of [0,0.3,0.6,0.9]){\n      const y=Y(v);\n      svg.appendChild(SVG('line',{x1:pad.l-5,y1:y,x2:pad.l,y2:y,stroke:'var(--line)'}));\n      const t=SVG('text',{x:pad.l-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=v.toFixed(1); svg.appendChild(t);\n    }\n    // legend\n    let t=SVG('text',{x:pad.l+pw-8,y:pad.t+14,'text-anchor':'end','font-size':11,fill:'var(--pink)'});\n    t.textContent='(2/π) sin²θ'; svg.appendChild(t);\n    t=SVG('text',{x:pad.l+pw-8,y:pad.t+28,'text-anchor':'end','font-size':11,fill:'var(--blue)'});\n    t.textContent='empirical θ_p'; svg.appendChild(t);\n    t=SVG('text',{x:W/2,y:H-10,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t.textContent='θ'; svg.appendChild(t);\n    // readout\n    const ssList = supersingular.length===0\n      ? '(none up to N)'\n      : (supersingular.length <= 18\n          ? '{'+supersingular.join(', ')+'}'\n          : '{'+supersingular.slice(0,18).join(', ')+', … ('+supersingular.length+' total)}');\n    const badList = bad.length===0 ? '(none)' :\n      (bad.length<=12 ? '{'+bad.join(', ')+'}' : '{'+bad.slice(0,12).join(', ')+', …}');\n    const ssFrac = nGood>0 ? supersingular.length/nGood : 0;\n    out.textContent =\n      'curve: '+C.lbl+(C.cm?'   [CM]':'   [non-CM]')+'\\n'+\n      'good primes 5 ≤ p ≤ '+N+': '+nGood+'   bad primes: '+badList+'\\n'+\n      'supersingular primes (a_p = 0): '+supersingular.length+'   fraction: '+ssFrac.toFixed(3)+\n        '   (expected: 0 non-CM · 0.5 CM)\\n'+\n      'supersingular set: '+ssList+'\\n'+\n      'χ² distance to (2/π)sin²θ (on '+B+' bins, density scale): '+chi.toFixed(4)+\n        (C.cm ? '   — large because CM puts an atom at π/2' : '   — should shrink as N grows');\n  }\n  sel.addEventListener('change', render);\n  nSl.addEventListener('input', render);\n  render();"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-frob"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./frobenius-and-reciprocity.html#chebotarev\">Chebotarev density</a></li>\n    <li><a href=\"./quadratic-reciprocity.html#legendre\">The Legendre symbol</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -283,11 +214,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./sato-tate.html#cm\">Sato–Tate</a> · CM vs. non-CM: two equidistribution laws</div>\n    <div><a href=\"./sato-tate.html#symn\">Sato–Tate</a> · Symmetric-power L-functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (law of Sato and Tate).</strong> Let $E$ be an elliptic curve over $\\mathbb Q$ without complex multiplication. Then the share of the primes with $\\alpha\\le\\theta_p\\le\\beta$ goes to <p style=\"text-align:center\">$\\displaystyle \\int_\\alpha^\\beta\\frac2\\pi\\sin^2\\theta\\,d\\theta .$</p></div>\n<p>Section 5 explains the condition. The proof took more than forty years. Laurent Clozel, Michael Harris, Nicholas Shepherd-Barron and Richard Taylor proved the law for all curves whose <a href=\"./elliptic-curves.html#j\">$j$-invariant</a> is not a whole number. Their papers appeared from 2008 to 2010. The curve $y^2=x^3+x+1$ is one of these, with $j=\\frac{6912}{31}$. In 2011 Thomas Barnet-Lamb, David Geraghty, Harris and Taylor proved it for all curves without complex multiplication, and for many modular forms.</p>\n<p>So the matrices of the primes behave as if someone had picked them from $SU(2)$ by chance. The <a href=\"./frobenius-and-reciprocity.html#chebotarev\">theorem of Chebotarev</a> says the same thing for finite Galois groups. The page <a href=\"./capstone-satotate-story.html\">The story of Sato and Tate</a> tells the history.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -296,7 +227,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./frobenius-and-reciprocity.html#chebotarev\">Chebotarev density</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./sato-tate.html#cm\">Sato–Tate</a> · Curves with complex multiplication</div>\n    <div><a href=\"./sato-tate.html#symn\">Sato–Tate</a> · Test functions and symmetric powers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -305,54 +256,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cm\">\n<h2>4. CM vs. non-CM: two equidistribution laws</h2>\n\n<p>The semicircle density governs only the <em>non-CM</em> case. When $E$ has <a href=\"./elliptic-curves.html#complex\">complex multiplication</a> by an order in an imaginary quadratic field $K$, the Frobenius $\\alpha_p$ is a Hecke Grössencharacter value, and the $\\ell$-adic Galois representation lands in the normalizer $N(T)\\subset\\mathrm{SU}(2)$ of a maximal torus $T$ instead of being Zariski-dense. Sato–Tate still holds — but against Haar measure on $N(T)$, not on all of $\\mathrm{SU}(2)$.</p>\n\n<div class=\"note\"><b>CM Sato–Tate (Hecke, Deuring, 1950s).</b> Let $E/\\mathbb{Q}$ have CM by an order in $K=\\mathbb{Q}(\\sqrt{-d})$. Then:\n<br>• for primes $p$ <em>inert</em> in $K$ (density $\\tfrac12$), $a_p=0$ — $p$ is supersingular, $\\theta_p=\\pi/2$;\n<br>• for primes $p$ <em>split</em> in $K$ (density $\\tfrac12$), the angles $\\theta_p$ equidistribute <em>uniformly</em> on $[0,\\pi]$ with density $1/\\pi$.\n<br>The combined Frobenius distribution is therefore $\\tfrac12\\delta_{\\pi/2} + \\tfrac12\\cdot\\frac{1}{\\pi}\\,d\\theta$, i.e. the pushforward of Haar measure on $N(T)$ to $N(T)$-conjugacy classes in $\\mathrm{SU}(2)$.</div>\n\n<p>The split-prime story is genuinely different: for $p=\\mathfrak{p}\\bar{\\mathfrak{p}}$ with $\\mathfrak{p}\\in K$ above $p$, the Grössencharacter $\\psi$ satisfies $\\psi(\\mathfrak{p})\\bar\\psi(\\mathfrak{p})=p$, and $a_p=\\psi(\\mathfrak{p})+\\bar\\psi(\\mathfrak{p})$. Equidistribution of the arguments $\\arg\\psi(\\mathfrak{p})$ in $\\mathbb{R}/2\\pi\\mathbb{Z}$ is classical — it follows from equidistribution of the arguments of ideals in an ideal class via Hecke $L$-functions, and predates the full Sato–Tate conjecture by half a century.</p>\n\n<p>The inert-prime story is algebraic. For $p$ inert, reducing $E\\bmod p$ lands in the supersingular locus; Frobenius has trace $0$ because $\\mathrm{End}(E_{\\overline{\\mathbb{F}_p}})$ is a quaternion order and the CM embedding forces $a_p=0$. There is no distribution to speak of: every such prime contributes the atom at $\\pi/2$.</p>\n\n<p>This is why the <em>Sato–Tate group</em> of $E$ is the right invariant: it is $\\mathrm{SU}(2)$ for non-CM, and $N(T)\\cong U(1)\\rtimes\\mathbb{Z}/2$ for CM. Both project to the \"conjugacy space\" with a measure that matches the observed Frobenius angles.</p>\n\n"
+          "html": "<section id=\"cm\">\n<h2>5. The exceptions</h2>\n<p>In the first figure $y^2=x^3-x$ had $a_p=0$ surprisingly often. This curve has a symmetry that most curves do not have: the map $(x,y)\\mapsto(-x,iy)$ with $i^2=-1$ takes solutions to solutions. We say that the curve has <a href=\"./elliptic-curves.html#cm\">complex multiplication</a>, here by $\\mathbb Z[i]$. The curve $y^2=x^3+1$ has it too, with $x\\mapsto\\omega x$, where $\\omega^3=1$ and $\\omega\\ne1$.</p>\n<p>How do such curves treat the primes? We sort the primes by their remainders.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "trace-planes",
           "params": {
-            "widgetId": "w-cm",
-            "title": "Four curves on the same histogram axes",
-            "hint": "compare $E:y^2=x^3+1$, $y^2=x^3-x$, $y^2=x^3+x$, $y^2=x^3-2$ on $p\\le P_{\\mathrm{max}}$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "cm-svg",
-                "viewBox": "0 0 640 300",
-                "width": 640,
-                "height": 300
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"cm-curve\">curve</label>\n    <select id=\"cm-curve\">\n      <option value=\"0\" selected>$y^2=x^3+1$  (CM by $\\mathbb{Z}[\\zeta_3]$)</option>\n      <option value=\"1\">$y^2=x^3-x$  (CM by $\\mathbb{Z}[i]$)</option>\n      <option value=\"2\">$y^2=x^3+x$  (CM by $\\mathbb{Z}[i]$)</option>\n      <option value=\"3\">$y^2=x^3-2$  (non-CM)</option>\n    </select>\n    <label>$P_{\\mathrm{max}}$ <input id=\"cm-pmax\" type=\"range\" min=\"200\" max=\"3000\" step=\"100\" value=\"1500\"></label>\n    <span id=\"cm-pv\" class=\"small\">P = 1500</span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "cm-out"
-              }
-            ],
-            "bodyScript": "  const svg=$('#cm-svg'), sel=$('#cm-curve'), pSl=$('#cm-pmax'), pv=$('#cm-pv'), out=$('#cm-out');\n  // sieve primes up to N\n  function primes(N){\n    const s=new Uint8Array(N+1); const P=[];\n    for(let i=2;i<=N;i++){ if(!s[i]){ P.push(i); for(let j=i*i;j<=N;j+=i) s[j]=1; } }\n    return P;\n  }\n  // count points on y² = x³ + A x + B over F_p by Legendre formula: N = p + 1 + Σ_x (f(x)/p).\n  // So a_p = -Σ_{x=0..p-1} legendre(x³+Ax+B, p).\n  function legendre(a,p){\n    a=((a%p)+p)%p; if(a===0) return 0;\n    // compute a^((p-1)/2) mod p\n    let r=1,b=a,e=(p-1)>>1;\n    while(e>0){ if(e&1) r=(r*b)%p; b=(b*b)%p; e>>=1; }\n    return r===1?1:-1;\n  }\n  function ap(A,B,p){\n    if(p<=3) return NaN;\n    // skip primes of bad reduction: 4A³+27B² ≡ 0 mod p\n    const disc=((4*A*A*A + 27*B*B) % p + p) % p;\n    if(disc===0) return NaN;\n    let s=0;\n    for(let x=0;x<p;x++){\n      const y=((x*x%p)*x + A*x + B)%p;\n      s += legendre(((y%p)+p)%p, p);\n    }\n    return -s;\n  }\n  const CURVES=[\n    {A:0,B:1,lbl:'y²=x³+1 (CM)',cm:true},\n    {A:-1,B:0,lbl:'y²=x³-x (CM)',cm:true},\n    {A:1,B:0,lbl:'y²=x³+x (CM)',cm:true},\n    {A:0,B:-2,lbl:'y²=x³-2 (non-CM)',cm:false}\n  ];\n  function render(){\n    const ci=+sel.value, P=+pSl.value; pv.textContent='P = '+P;\n    const C=CURVES[ci];\n    const pr=primes(P);\n    const angles=[]; let nSup=0, nGood=0;\n    for(const p of pr){\n      if(p<=3) continue;\n      const a=ap(C.A,C.B,p);\n      if(!Number.isFinite(a)) continue;\n      nGood++;\n      const c=Math.max(-1,Math.min(1,a/(2*Math.sqrt(p))));\n      const θ=Math.acos(c);\n      angles.push(θ);\n      if(a===0) nSup++;\n    }\n    const B=20, h=Math.PI/B;\n    const counts=new Array(B).fill(0);\n    for(const θ of angles){ let k=Math.floor(θ/h); if(k>=B) k=B-1; if(k<0) k=0; counts[k]++; }\n    const dens=counts.map(c=>c/(angles.length*h));\n    svg.innerHTML='';\n    const W=640,H=300,pad={l:46,r:16,t:14,b:38},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;\n    const yMax=Math.max(0.9, ...dens.map(v=>Math.min(v,2)))*1.05;\n    const X=θ=>pad.l+pw*θ/Math.PI, Y=v=>pad.t+ph*(1-Math.min(v,yMax)/yMax);\n    // bars\n    for(let k=0;k<B;k++){\n      const x0=X(k*h), x1=X((k+1)*h), y=Y(dens[k]);\n      svg.appendChild(SVG('rect',{x:x0+1,y,width:(x1-x0-2),height:(Y(0)-y),\n        fill: C.cm?'var(--pink)':'var(--blue)',opacity:0.55}));\n    }\n    // semicircle\n    let ds='';\n    for(let k=0;k<=120;k++){ const θ=Math.PI*k/120, v=(2/Math.PI)*Math.sin(θ)*Math.sin(θ); ds+=(k===0?'M':' L')+X(θ).toFixed(2)+' '+Y(v).toFixed(2); }\n    svg.appendChild(SVG('path',{d:ds,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // CM uniform flat at 1/(2π) on continuous part\n    if(C.cm){\n      let df='';\n      for(let k=0;k<=30;k++){ const θ=Math.PI*k/30, v=1/(2*Math.PI); df+=(k===0?'M':' L')+X(θ).toFixed(2)+' '+Y(v).toFixed(2); }\n      svg.appendChild(SVG('path',{d:df,fill:'none',stroke:'var(--violet)','stroke-width':1.8,'stroke-dasharray':'5 4'}));\n    }\n    // axes\n    svg.appendChild(SVG('line',{x1:pad.l,y1:Y(0),x2:pad.l+pw,y2:Y(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:Y(0),stroke:'var(--line)'}));\n    const xticks=[0,Math.PI/4,Math.PI/2,3*Math.PI/4,Math.PI];\n    const xlabs=['0','π/4','π/2','3π/4','π'];\n    for(let i=0;i<xticks.length;i++){\n      const x=X(xticks[i]);\n      svg.appendChild(SVG('line',{x1:x,y1:Y(0),x2:x,y2:Y(0)+5,stroke:'var(--line)'}));\n      const tt=SVG('text',{x,y:Y(0)+19,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      tt.textContent=xlabs[i]; svg.appendChild(tt);\n    }\n    for(const v of [0,0.3,0.6,0.9]){\n      const y=Y(v);\n      svg.appendChild(SVG('line',{x1:pad.l-5,y1:y,x2:pad.l,y2:y,stroke:'var(--line)'}));\n      const tt=SVG('text',{x:pad.l-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      tt.textContent=v.toFixed(1); svg.appendChild(tt);\n    }\n    // legend\n    let t=SVG('text',{x:pad.l+pw-8,y:pad.t+14,'text-anchor':'end','font-size':11,fill:'var(--yellow)'});\n    t.textContent='(2/π) sin²θ  (non-CM)'; svg.appendChild(t);\n    if(C.cm){\n      t=SVG('text',{x:pad.l+pw-8,y:pad.t+30,'text-anchor':'end','font-size':11,fill:'var(--violet)'});\n      t.textContent='1/(2π)  (CM continuous part)'; svg.appendChild(t);\n    }\n    t=SVG('text',{x:W/2,y:H-10,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t.textContent='θ'; svg.appendChild(t);\n\n    const ssFrac = nGood>0 ? nSup/nGood : 0;\n    out.textContent =\n      'curve: '+C.lbl+'\\n'+\n      'good primes 5 ≤ p ≤ '+P+': '+nGood+'\\n'+\n      'supersingular (a_p = 0): '+nSup+'   → fraction ≈ '+ssFrac.toFixed(3)+\n        '   (expected: 0.5 CM · 0 non-CM)\\n'+\n      (C.cm\n        ? 'CM prediction: ½·δ_{π/2} + ½·(1/π)dθ   — bars should match violet line on [0,π] minus a spike at π/2.'\n        : 'non-CM prediction: (2/π)sin²θ dθ   — bars should track the yellow curve.');\n  }\n  sel.addEventListener('change',render);\n  pSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-sx-half",
+            "title": "Half of the primes are silent",
+            "hint": "all primes up to $2000$; choose a curve and a class of primes; green: the law of Sato and Tate; pink: all angles equally likely",
+            "figure": "half",
+            "controls": "<div class=\"row\" id=\"sx-e\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">$y^2=$</span><button type=\"button\" data-v=\"g\">x³ + x + 1</button><button type=\"button\" data-v=\"i\">x³ − x</button><button type=\"button\" data-v=\"w\">x³ + 1</button></div><div class=\"row\" id=\"sx-r\" role=\"group\" aria-label=\"The class of primes\"><span class=\"small\">primes</span><button type=\"button\" data-v=\"a\">all</button><button type=\"button\" data-v=\"f1\">4k + 1</button><button type=\"button\" data-v=\"f3\">4k + 3</button><button type=\"button\" data-v=\"t1\">3k + 1</button><button type=\"button\" data-v=\"t2\">3k + 2</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cm"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p class=\"small\">The supersingular-prime fraction is the cleanest diagnostic: CM curves converge to $\\tfrac12$ as $P\\to\\infty$, non-CM curves to $0$ (Elkies proved infinitely many supersingular primes exist for every $E$, but their density is $0$ in the non-CM case). Try $y^2=x^3-2$ and confirm the bars lean toward the yellow semicircle with almost no spike.</p>\n\n"
+          "html": "<p>For $y^2=x^3-x$ the primes $p=4k+3$ all have $a_p=0$. A prime $p=4k+1$ is a sum of two squares, $p=u^2+v^2=(u+iv)(u-iv)$. If $u$ is the odd one, then $a_p=\\pm2u$. So $\\theta_p$ is just the angle of the complex number $\\pm u\\pm iv$. And the angles of these numbers have no preferred direction.</p>\n<div class=\"ok\"><strong>Theorem (Deuring, Hecke).</strong> Let $E$ be an elliptic curve over $\\mathbb Q$ with complex multiplication in the field $K$. For half of the primes, those that stay prime in $K$, we have $a_p=0$. For the other half the angles are equidistributed: all of them are equally likely.</div>\n<p>In the language of matrices: here the primes choose from a smaller group. It consists of the diagonal matrices in $SU(2)$, and of those with zeros on the diagonal. The second kind has trace $0$.</p>\n<p>Curves without complex multiplication have primes with $a_p=0$ too. Noam Elkies proved in 1987 that there are always infinitely many. But their share is $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#complex\">Complex uniformization and CM</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -361,7 +296,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -370,118 +313,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"symn\">\n<h2>5. Symmetric powers and the $L$-function strategy</h2>\n\n<p>Proof of equidistribution flows through harmonic analysis on $\\mathrm{SU}(2)$. Its irreducibles are the symmetric powers $\\mathrm{Sym}^n\\mathbb{C}^2$ ($n\\ge 0$), with characters\n$$\\chi_n(\\theta)=U_n(\\cos\\theta)=\\sum_{k=0}^{n}e^{i(n-2k)\\theta}=\\frac{\\sin((n+1)\\theta)}{\\sin\\theta},$$\nthe Chebyshev polynomials of the second kind. They are an orthonormal basis of $L^2([0,\\pi],d\\mu_{ST})$:\n$$\\int_0^\\pi U_m(\\cos\\theta)\\,U_n(\\cos\\theta)\\,\\tfrac{2}{\\pi}\\sin^2\\theta\\,d\\theta=\\delta_{m,n}.$$</p>\n\n<div class=\"note\"><b>Symmetric-power $L$-function.</b> At good primes,\n$$L_p(\\mathrm{Sym}^n E,s)=\\prod_{k=0}^{n}\\bigl(1-\\alpha_p^{n-k}\\beta_p^{k}\\,p^{-s}\\bigr)^{-1},$$\ncollecting the $n{+}1$ Frobenius eigenvalues on $\\mathrm{Sym}^n$. Globally $L(\\mathrm{Sym}^n E,s)=\\prod_p L_p$.</div>\n\n<p>The trace of $\\mathrm{Sym}^n\\operatorname{Frob}_p$ is $\\sum_k\\alpha_p^{n-k}\\beta_p^{k}=p^{n/2}U_n(\\cos\\theta_p)$. By Wiener–Ikehara, equidistribution with respect to $\\mu_{ST}$ is equivalent to\n$$\\lim_{X\\to\\infty}\\frac{1}{\\pi(X)}\\sum_{p\\le X}U_n(\\cos\\theta_p)=\\delta_{n,0},\\qquad n\\ge 0,$$\nwhich follows from <a href=\"./complex-analysis.html#analytic-continuation\" data-auto-inline-link=\"1\" data-concept-id=\"analytic-continuation\" data-blurb=\"The identity theorem lets a holomorphic germ extend uniquely along paths; loops around branch points produce monodromy, and $\\log z$ or $\\sqrt z$ live naturally on a Riemann surface rather than $\\mathbb{C}\\setminus\\{0\\}$.\">analytic continuation</a> and non-vanishing of each $L(\\mathrm{Sym}^n E,s)$ on $\\operatorname{Re}s=1$.</p>\n\n<div class=\"ok\"><b>Sato–Tate ⇔ symmetric-power analyticity.</b> For non-CM $E/\\mathbb{Q}$, Sato–Tate holds iff $L(\\mathrm{Sym}^n E,s)$ is holomorphic and non-vanishing on $\\operatorname{Re}s\\ge 1$ for every $n\\ge 1$. The cited 2008–11 theorems supply exactly this.</div>\n\n<p>Slide $\\theta$ and $n$ to watch $U_n(\\cos\\theta)$ oscillate; its $n$ zeros are evenly spaced, and $(2/\\pi)\\sin^2\\theta$ weights the curve so that $\\int U_n^2\\,d\\mu_{ST}=1$.</p>\n\n"
+          "html": "<section id=\"symn\">\n<h2>6. The test functions</h2>\n<p>How can one prove a law about all primes? By the idea of Weyl we need good test functions for the density $\\frac2\\pi\\sin^2\\theta$. The following ones fit:</p>\n<p style=\"text-align:center\">$\\displaystyle U_n(\\theta)=\\frac{\\sin((n+1)\\theta)}{\\sin\\theta}=e^{in\\theta}+e^{i(n-2)\\theta}+\\dots+e^{-in\\theta},\\qquad n=1,2,3,\\dots$</p>\n<p>For example, $U_1=2\\cos\\theta$ and $U_2=4\\cos^2\\theta-1$. They are polynomials in $\\cos\\theta$, one for each degree. So together with the constants they come near to each continuous function. And their means for the law are $0$: <p style=\"text-align:center\">$\\displaystyle \\int_0^\\pi U_n(\\theta)\\,\\frac2\\pi\\sin^2\\theta\\,d\\theta=\\frac2\\pi\\int_0^\\pi\\sin((n+1)\\theta)\\sin\\theta\\,d\\theta=0 .$</p></p>\n<p>So the law of Sato and Tate says: for each $n\\ge1$ the mean of $U_n(\\theta_p)$ over the primes up to $X$ goes to $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "trace-planes",
           "params": {
-            "widgetId": "w-symn",
-            "title": "Chebyshev $U_n$ and $\\mathrm{SU}(2)$ characters",
-            "hint": "slide $n$ and $\\theta$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "symn-svg",
-                "viewBox": "0 0 640 280",
-                "width": 640,
-                "height": 280
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"symn-n\">$n$</label>\n    <input id=\"symn-n\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\">\n    <span id=\"symn-nv\" class=\"small\"></span>\n    <label for=\"symn-t\">$\\theta$</label>\n    <input id=\"symn-t\" type=\"range\" min=\"0\" max=\"3.14159\" step=\"0.001\" value=\"1.047\">\n    <span id=\"symn-tv\" class=\"small\"></span>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "symn-out"
-              }
-            ],
-            "bodyScript": "  const svg=$('#symn-svg'), nSl=$('#symn-n'), tSl=$('#symn-t'),\n        nv=$('#symn-nv'), tv=$('#symn-tv'), out=$('#symn-out');\n  function U(n,ct){\n    // evaluate U_n(cos θ) = sin((n+1)θ)/sin θ; numerically stable near θ=0,π\n    const θ = Math.acos(Math.max(-1,Math.min(1,ct)));\n    const s = Math.sin(θ);\n    if(Math.abs(s) < 1e-6){\n      // limit: U_n(1) = n+1, U_n(-1) = (-1)^n (n+1)\n      return (ct>=0 ? 1 : ((-1)**n)) * (n+1);\n    }\n    return Math.sin((n+1)*θ)/s;\n  }\n  function orthIntegral(m,n){\n    // numerical integral of U_m U_n * (2/π) sin²θ on [0,π]\n    const K=4000; let s=0;\n    for(let i=0;i<=K;i++){\n      const θ=Math.PI*i/K, c=Math.cos(θ), w=(i===0||i===K)?0.5:1;\n      s += w*U(m,c)*U(n,c)*(2/Math.PI)*Math.sin(θ)*Math.sin(θ);\n    }\n    return s*(Math.PI/K);\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n=+nSl.value, θc=+tSl.value;\n    const W=640,H=280, pad={l:42,r:20,t:14,b:34};\n    const plotW=W-pad.l-pad.r, plotH=H-pad.t-pad.b;\n    const yMax = n+1.5; // U_n peaks at n+1 at θ=0\n    const xmap = θ => pad.l + plotW * θ/Math.PI;\n    const ymap = v => pad.t + plotH * (1 - (v+yMax)/(2*yMax));\n    // zero axis\n    svg.appendChild(SVG('line',{x1:pad.l,y1:ymap(0),x2:pad.l+plotW,y2:ymap(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:pad.t+plotH,stroke:'var(--line)'}));\n    // semicircle weight overlay (scaled)\n    let dw='';\n    for(let k=0;k<=120;k++){\n      const θ=Math.PI*k/120, v=(2/Math.PI)*Math.sin(θ)*Math.sin(θ)*(n+1);\n      dw += (k===0?'M':' L')+xmap(θ).toFixed(2)+' '+ymap(v).toFixed(2);\n    }\n    svg.appendChild(SVG('path',{d:dw,fill:'none',stroke:'var(--violet)','stroke-width':1,'stroke-dasharray':'3 4',opacity:0.7}));\n    // U_n curve\n    let d='';\n    for(let k=0;k<=300;k++){\n      const θ=Math.PI*k/300, v=U(n,Math.cos(θ));\n      d += (k===0?'M':' L')+xmap(θ).toFixed(2)+' '+ymap(v).toFixed(2);\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // current θ marker\n    const xC = xmap(θc), yC = ymap(U(n,Math.cos(θc)));\n    svg.appendChild(SVG('line',{x1:xC,y1:pad.t,x2:xC,y2:pad.t+plotH,stroke:'var(--pink)','stroke-width':1,'stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('circle',{cx:xC,cy:yC,r:5,fill:'var(--pink)'}));\n    // axis labels\n    const xticks=[0,Math.PI/4,Math.PI/2,3*Math.PI/4,Math.PI];\n    const xlabs=['0','π/4','π/2','3π/4','π'];\n    for(let i=0;i<xticks.length;i++){\n      const x=xmap(xticks[i]);\n      svg.appendChild(SVG('line',{x1:x,y1:ymap(0),x2:x,y2:ymap(0)+5,stroke:'var(--line)'}));\n      const t=SVG('text',{x,y:ymap(0)+19,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=xlabs[i]; svg.appendChild(t);\n    }\n    for(const v of [-Math.floor(yMax), 0, Math.floor(yMax)]){\n      const y=ymap(v);\n      svg.appendChild(SVG('line',{x1:pad.l-5,y1:y,x2:pad.l,y2:y,stroke:'var(--line)'}));\n      const t=SVG('text',{x:pad.l-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=v.toFixed(0); svg.appendChild(t);\n    }\n    // legend\n    let t=SVG('text',{x:pad.l+8,y:pad.t+14,'font-size':11,fill:'var(--yellow)'});\n    t.textContent='U_'+n+'(cos θ)'; svg.appendChild(t);\n    t=SVG('text',{x:pad.l+8,y:pad.t+30,'font-size':11,fill:'var(--violet)'});\n    t.textContent='(scaled) (2/π) sin²θ'; svg.appendChild(t);\n\n    // readouts\n    nv.textContent = 'n='+n;\n    tv.textContent = 'θ='+θc.toFixed(3);\n    const Uval = U(n, Math.cos(θc));\n    const norm = orthIntegral(n,n);\n    const cross = orthIntegral(n, (n===1?2:1));\n    out.textContent =\n      'U_'+n+'(cos θ) = sin(('+(n+1)+')θ)/sin θ   evaluated at θ = '+θc.toFixed(3)+':\\n'+\n      '  value = '+Uval.toFixed(4)+'\\n'+\n      'zeros of U_'+n+' on (0,π): k·π/('+(n+1)+'), k=1..'+n+'\\n'+\n      '∫ U_'+n+'² dμ_ST ≈ '+norm.toFixed(4)+'  (should be 1)\\n'+\n      '∫ U_'+n+'·U_'+(n===1?2:1)+' dμ_ST ≈ '+cross.toFixed(4)+'  (should be 0)';\n  }\n  nSl.addEventListener('input', render);\n  tSl.addEventListener('input', render);\n  render();"
+            "widgetId": "w-sx-test",
+            "title": "Six tests",
+            "hint": "each bar is the mean of $U_n(\\theta_p)$ for one $n$; yellow: the chosen $n$",
+            "figure": "test",
+            "controls": "<div class=\"row\" id=\"sx-f\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">$y^2=$</span><button type=\"button\" data-v=\"g\">x³ + x + 1</button><button type=\"button\" data-v=\"i\">x³ − x</button><button type=\"button\" data-v=\"w\">x³ + 1</button></div><div class=\"row\"><label for=\"sx-y\">primes up to</label><input id=\"sx-y\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The limit for the primes\"><span id=\"sx-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sx-m\">$n$</label><input id=\"sx-m\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The number n\"><span id=\"sx-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n<p class=\"small\">Footnote: $\\int_0^\\pi U_n^2\\,d\\mu_{ST}=1$ for every $n\\ge 0$ — the analytic content of equidistribution.</p>\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-symn"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n\n<p>Characters also let us inspect prime data directly. If Sato–Tate holds, the prime average of $U_n(\\cos\\theta_p)$ should trend to $0$ for $n\\ge1$. The figure below computes these averages from point counts, for a curve without complex multiplication and for two curves with it, where the limits are not all $0$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "sato-tate-moments",
-          "params": {
-            "widgetId": "w-moments",
-            "title": "Averages of $U_n(\\cos\\theta_p)$ over real primes",
-            "hint": "Which averages can tell that a curve is not Sato–Tate?"
-          }
+          "html": "<p>These functions are no accident. $U_n$ is the <a href=\"./representation-theory.html#characters\">character</a> of the group $SU(2)$ in dimension $n+1$, the $n$-th <strong>symmetric power</strong>. For each $n$ we put the primes into one function:</p>\n<p style=\"text-align:center\">$\\displaystyle L_n(s)=\\prod_p\\prod_{k=0}^n\\frac1{1-e^{i(n-2k)\\theta_p}\\,p^{-s}} .$</p>\n<p>The product runs over the good primes, and it converges for $\\operatorname{Re}s\\gt1$. For $n=0$ it is the zeta function, up to finitely many factors. If we take the logarithm, the main part is $\\sum_pU_n(\\theta_p)\\,p^{-s}$. So the behavior of $L_n$ near $s=1$ knows the means of $U_n$.</p>\n<div class=\"ok\"><strong>Theorem (Serre, following Tate).</strong> Suppose that for each $n\\ge1$ the function $L_n$ can be extended to a neighborhood of $\\operatorname{Re}s\\ge1$, without poles and without zeros there. Then the law of Sato and Tate holds for $E$.</div>\n<p>This is the way in which one proves the <a href=\"./analytic-number-theory.html#pnt\">prime number theorem</a> from $\\zeta(s)\\ne0$ on the line $\\operatorname{Re}s=1$. For $n=1$ we get the <a href=\"./L-functions.html#elliptic\">$L$-function of the curve</a>, shifted by $\\frac12$: $L_1(s)=L(E,s+\\frac12)$, up to finitely many factors. The condition follows from its connection with modular forms. For large $n$ the condition is hard. Taylor and the others showed that $L_n$ belongs to an <a href=\"./automorphic-forms-adelic.html#auto-form\">automorphic form</a> at least over a larger number field, and this suffices. In 2021 James Newton and Jack Thorne proved that it does so over $\\mathbb Q$ itself, for each $n$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Moments are a blunt instrument — they test a single statistic at a time. The sharper object is the $\\mathrm{Sym}^n$ $L$-function itself. Fix $n\\ge 1$ and a non-CM curve $E$. For each good prime $p$ with Frobenius eigenvalues $\\alpha_p=\\sqrt{p}\\,e^{i\\theta_p}$ and $\\beta_p=\\sqrt{p}\\,e^{-i\\theta_p}$, the local Euler factor at $s$ is\n$$L_p(\\mathrm{Sym}^n E, s) = \\prod_{k=0}^{n}\\bigl(1 - \\alpha_p^{n-k}\\beta_p^{k}\\,p^{-s}\\bigr)^{-1} = \\prod_{k=0}^{n}\\bigl(1 - p^{n/2 - s}\\,e^{i(n-2k)\\theta_p}\\bigr)^{-1}.$$\nSato–Tate for $E$ is equivalent to $L(\\mathrm{Sym}^n E,s)$ being holomorphic and non-vanishing on $\\operatorname{Re}(s)\\ge 1$ for all $n\\ge 1$, where the natural normalization places the edge of the critical strip at $\\operatorname{Re}(s)=1$ (the analytic conductor absorbs the $p^{n/2}$ factor; the widget plots $L_p$ with this centered normalization, putting the expected non-vanishing edge at $\\sigma=1$).</p>\n\n<p>The next toy treats this schematically: it samples Sato–Tate angles for a prime cap, builds the partial Euler product $\\prod_{p\\le P} L_p(\\mathrm{Sym}^n E, \\sigma + i\\tau)$ along a horizontal strip $\\sigma\\in[0.5, 1.5]$ at fixed imaginary height $\\tau$, and plots $\\log|L|$ against $\\sigma$. The crossing $\\sigma=1$ is highlighted — a conjectured non-vanishing line. For small $n$ the partial product should stay smooth across $\\sigma=1$; as $n$ grows, the cumulative Dirichlet partial sum $\\sum_{p\\le P}\\log L_p$ accumulates variance and the \"signal\" becomes noisier even though the true $L$ remains non-vanishing.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-symstrip",
-            "title": "Sym$^n$ Euler-factor strip visualizer",
-            "hint": "slide $n$ · imaginary height $\\tau$ · prime cap $P$",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "strip-svg",
-                "viewBox": "0 0 640 300",
-                "width": 640,
-                "height": 300
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label>$n$ <input id=\"strip-n\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"1\"></label>\n    <span id=\"strip-nv\" class=\"small\">n = 1</span>\n    <label>$\\tau$ <input id=\"strip-t\" type=\"range\" min=\"0\" max=\"14\" step=\"0.5\" value=\"4\"></label>\n    <span id=\"strip-tv\" class=\"small\">τ = 4.0</span>\n    <label>$P$ <input id=\"strip-p\" type=\"range\" min=\"50\" max=\"600\" step=\"25\" value=\"200\"></label>\n    <span id=\"strip-pv\" class=\"small\">P = 200</span>\n    <button id=\"strip-run\">resample angles</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "strip-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<p class=\"small\">Blue: $\\log|L_{\\le P}(\\mathrm{Sym}^n E, \\sigma + i\\tau)|$ for the partial Euler product. Yellow dashed: the conjectured non-vanishing line $\\sigma=1$. Pink: cumulative Dirichlet partial sum $\\log|\\prod_{p\\le P} L_p|$ evaluated at $\\sigma=1+i\\tau$, shown as a dot whose vertical position is $\\log|\\text{partial}|$. Angles $\\theta_p$ are resampled from $\\mu_{ST}$ (non-CM assumption); in a research-grade tool you would substitute actual Frobenius angles of a specific curve.</p>"
-              }
-            ],
-            "bodyScript": "  const svg=$('#strip-svg'), nSl=$('#strip-n'), tSl=$('#strip-t'), pSl=$('#strip-p'),\n        nv=$('#strip-nv'), tv=$('#strip-tv'), pv=$('#strip-pv'),\n        run=$('#strip-run'), out=$('#strip-out');\n  function sieve(N){\n    const s=new Uint8Array(N+1), P=[];\n    for(let i=2;i<=N;i++){ if(!s[i]){ P.push(i); for(let j=i*i;j<=N;j+=i) s[j]=1; } }\n    return P;\n  }\n    // cached angle list keyed by prime index\n  let ANG = null, CAP = 0;\n  function freshAngles(P){\n    const pr = sieve(P).filter(p => p>=5);\n    ANG = new Map();\n    for(const p of pr) ANG.set(p, sampleST());\n    CAP = P;\n    return pr;\n  }\n  // log|1 - r·e^{iφ}| = 0.5·log(1 - 2r cos φ + r²)\n  function logOneMinus(r, phi){\n    const x = 1 - 2*r*Math.cos(phi) + r*r;\n    return 0.5*Math.log(Math.max(x, 1e-30));\n  }\n  // log|L_p(Sym^n, s)| with s = σ + iτ, centered so Re(s)=1 is the conjectural edge.\n  // Local factor: Π_{k=0..n} (1 - p^{n/2 - s} e^{i(n-2k)θ})^{-1}\n  // Inverse factor: (1 - r_k e^{iφ_k}) with r_k = p^{n/2 - σ}, φ_k = (n-2k)θ - τ log p\n  // log|L_p| = -Σ_k log|1 - r e^{iφ_k}|\n  function logLocal(p, n, theta, sigma, tau){\n    const r = Math.pow(p, n/2 - sigma);\n    const lp = Math.log(p);\n    let s = 0;\n    for(let k=0;k<=n;k++){\n      const phi = (n - 2*k)*theta - tau*lp;\n      s -= logOneMinus(r, phi);\n    }\n    return s;\n  }\n  function render(){\n    const n=+nSl.value, tau=+tSl.value, P=+pSl.value;\n    nv.textContent='n = '+n;\n    tv.textContent='τ = '+tau.toFixed(1);\n    pv.textContent='P = '+P;\n    if(!ANG || CAP !== P) freshAngles(P);\n    const primes = [...ANG.keys()];\n    // evaluate partial log|L| across σ grid\n    const G = 121;\n    const sigmaArr=[], logLArr=[];\n    for(let i=0;i<G;i++){\n      const sigma = 0.5 + i*(1.0/(G-1));\n      let total = 0;\n      for(const p of primes){\n        const th = ANG.get(p);\n        total += logLocal(p, n, th, sigma, tau);\n      }\n      sigmaArr.push(sigma); logLArr.push(total);\n    }\n    // also compute partial Dirichlet sum Σ_p log L_p evaluated at σ=1 (cumulative across primes)\n    const cumByPrime=[]; let running=0;\n    for(const p of primes){\n      const th = ANG.get(p);\n      running += logLocal(p, n, th, 1.0, tau);\n      cumByPrime.push(running);\n    }\n    // plot\n    svg.innerHTML='';\n    const W=640, H=300, pad={l:58, r:18, t:18, b:38};\n    const pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;\n    const ymin=Math.min(...logLArr), ymax=Math.max(...logLArr);\n    const pmin = Math.min(ymin, Math.min(...cumByPrime));\n    const pmax = Math.max(ymax, Math.max(...cumByPrime));\n    const pad_y = 0.05*Math.max(1, pmax-pmin);\n    const yLo = pmin - pad_y, yHi = pmax + pad_y;\n    const X = sig => pad.l + pw*(sig - 0.5)/1.0;\n    const Y = v   => pad.t + ph*(1 - (v - yLo)/(yHi - yLo));\n    // zero line\n    svg.appendChild(SVG('line',{x1:pad.l,y1:Y(0),x2:pad.l+pw,y2:Y(0),stroke:'var(--line)','stroke-dasharray':'3 4'}));\n    // σ=1 vertical line\n    svg.appendChild(SVG('line',{x1:X(1),y1:pad.t,x2:X(1),y2:pad.t+ph,stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'4 4'}));\n    const lab=SVG('text',{x:X(1)+6,y:pad.t+12,'font-size':11,fill:'var(--yellow)'});\n    lab.textContent='σ=1 (conj. non-vanishing)'; svg.appendChild(lab);\n    // curve log|L_≤P|\n    let d='';\n    for(let i=0;i<G;i++){\n      d += (i===0?'M':' L')+X(sigmaArr[i]).toFixed(2)+' '+Y(logLArr[i]).toFixed(2);\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':2}));\n    // cumulative Dirichlet partial-sum curve, plotted at σ=1 as a function of prime index\n    // (shown as a faint overlay from x=pad.l→pad.l+pw mapped over primes → interpreted horizontally as \"progress\")\n    // We plot the cumByPrime trajectory along the full σ-range for visual context, from 0.5→1.5 ~ prime-index 0→|P|\n    let dc='';\n    const NP = cumByPrime.length;\n    for(let j=0;j<NP;j++){\n      const sigMap = 0.5 + 1.0*j/(NP-1);\n      dc += (j===0?'M':' L')+X(sigMap).toFixed(2)+' '+Y(cumByPrime[j]).toFixed(2);\n    }\n    svg.appendChild(SVG('path',{d:dc,fill:'none',stroke:'var(--pink)','stroke-width':1.2,'stroke-dasharray':'2 3',opacity:0.85}));\n    // final cumulative dot at σ=1\n    const final = cumByPrime[NP-1];\n    svg.appendChild(SVG('circle',{cx:X(1),cy:Y(final),r:5,fill:'var(--pink)'}));\n    // axes\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t+ph,x2:pad.l+pw,y2:pad.t+ph,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:pad.t+ph,stroke:'var(--line)'}));\n    const xt=[0.5, 0.75, 1.0, 1.25, 1.5];\n    for(const v of xt){\n      const x=X(v);\n      svg.appendChild(SVG('line',{x1:x,y1:pad.t+ph,x2:x,y2:pad.t+ph+5,stroke:'var(--line)'}));\n      const t=SVG('text',{x,y:pad.t+ph+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=v.toFixed(2); svg.appendChild(t);\n    }\n    const ytArr=[yLo, (yLo+yHi)/2, yHi];\n    for(const v of ytArr){\n      const y=Y(v);\n      svg.appendChild(SVG('line',{x1:pad.l-5,y1:y,x2:pad.l,y2:y,stroke:'var(--line)'}));\n      const t=SVG('text',{x:pad.l-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=v.toFixed(2); svg.appendChild(t);\n    }\n    let t=SVG('text',{x:pad.l+pw/2,y:pad.t+ph+32,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t.textContent='σ = Re(s)'; svg.appendChild(t);\n    t=SVG('text',{x:14,y:pad.t+ph/2,'text-anchor':'middle','font-size':11,fill:'var(--mute)',transform:`rotate(-90 14 ${pad.t+ph/2})`});\n    t.textContent='log |L_≤P|'; svg.appendChild(t);\n    // legend\n    t=SVG('text',{x:pad.l+pw-8,y:pad.t+14,'text-anchor':'end','font-size':11,fill:'var(--blue)'});\n    t.textContent='log|L_≤P(Sym^'+n+', σ+iτ)|'; svg.appendChild(t);\n    t=SVG('text',{x:pad.l+pw-8,y:pad.t+28,'text-anchor':'end','font-size':11,fill:'var(--pink)'});\n    t.textContent='cumulative log|L| at σ=1'; svg.appendChild(t);\n    // readout\n    // sample value at σ=1\n    const iMid = Math.round((1.0 - 0.5)/(1.0) * (G-1));\n    const Lat1 = logLArr[iMid];\n    const Lat12 = logLArr[Math.round(0.7*(G-1))]; // σ≈1.2\n    const slope = (logLArr[G-1] - logLArr[0])/(1.0);\n    // heuristic non-vanishing flag: partial log|L| near σ=1 close to final cumulative ⇒ consistent with non-vanishing conjecture\n    const cumSpread = Math.max(...cumByPrime) - Math.min(...cumByPrime);\n    const flag = Math.abs(Lat1 - final) < 0.2*Math.max(1, Math.abs(final)) + 0.5\n      ? 'consistent with conjectured non-vanishing on Re(s)=1'\n      : 'partial product deviates from cumulative — variance still dominant at this P';\n    out.textContent =\n      'Sym^'+n+' E · partial Euler product over '+primes.length+' primes (5 ≤ p ≤ '+P+')\\n'+\n      's = σ + i·'+tau.toFixed(2)+'   (τ fixed, σ ∈ [0.5, 1.5])\\n'+\n      '  log|L_≤P| at σ=0.5 :  '+logLArr[0].toFixed(3)+'   (left edge of critical strip; |L| expected to blow up for true L in general)\\n'+\n      '  log|L_≤P| at σ=1.0 :  '+Lat1.toFixed(3)+'   (conjectured non-vanishing edge)\\n'+\n      '  log|L_≤P| at σ≈1.2 :  '+Lat12.toFixed(3)+'   (interior of half-plane of absolute convergence)\\n'+\n      'cumulative Σ_{p≤P} log|L_p| at σ=1 : '+final.toFixed(3)+'   (partial-sum variance ≈ '+cumSpread.toFixed(2)+')\\n'+\n      'diagnostic: '+flag;\n  }\n  nSl.addEventListener('input', render);\n  tSl.addEventListener('input', render);\n  pSl.addEventListener('input', ()=>{ ANG=null; render(); });\n  run.addEventListener('click', ()=>{ ANG=null; render(); });\n  render();"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-symstrip"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#euler\">Euler products and multiplicativity</a></li>\n    <li><a href=\"./L-functions.html#modularity\">Arithmetic data and modularity links</a></li>\n    <li><a href=\"./modular-forms.html#forms\">Definition of modular forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./langlands-program.html#capstone\">The Langlands program</a> · Universal reciprocity — the philosophy realised</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -490,7 +349,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#euler\">Euler products and multiplicativity</a></li>\n    <li><a href=\"./L-functions.html#modularity\">Arithmetic data and modularity links</a></li>\n    <li><a href=\"./representation-theory.html#characters\">Characters and orthogonality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./langlands-program.html#capstone\">The Langlands program</a> · Universal reciprocity — the philosophy realised</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -499,10 +378,17 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coda\">\n<h2>Coda: open horizons</h2>\n<p>Sato–Tate for a single non-CM elliptic curve is the $\\mathrm{GL}_2$ slice of a larger picture. The <em>generalized Sato–Tate conjecture</em> predicts Satake parameters of any cuspidal automorphic representation equidistribute against Haar measure on a compact form of the associated $L$-group; for $\\mathrm{GL}_n$ forms and higher-rank abelian varieties most cases remain open. The dual <strong>Katz–Sarnak heuristic</strong> matches zeros of $L$-function families to unitary/orthogonal/symplectic random-matrix ensembles, binding Sato–Tate to the spectral side of analytic number theory.</p>\n<p>See also: <a href=\"./L-functions.html\">$L$-functions</a>, <a href=\"./galois-representations.html\">Galois representations</a>, <a href=\"./modular-forms.html\">modular forms</a>.</p>\n</section>\n"
+          "html": "<section id=\"coda\">\n<h2>7. Other laws</h2>\n<p>The recipe is general. An equation gives a group of matrices, and its primes should behave like random elements of this group. For curves $y^2=f(x)$ with $f$ of degree $5$ or $6$ and without repeated roots, Francesc Fité, Kiran Kedlaya, Víctor Rotger and Andrew Sutherland found in 2012 that exactly $52$ groups are possible if the coefficients may come from any number field, and $34$ of them if the coefficients are rational. The law itself is proved only for some of them. For curves without extra symmetries, where the group is the largest one, it is still a conjecture.</p>\n<p>One can also fix the prime and change the curve. Bryan Birch showed in 1968 that the angles of all elliptic curves modulo $p$ follow the same density $\\frac2\\pi\\sin^2\\theta$ when $p$ grows. This is much easier than the law for one curve. The eigenvalues of <a href=\"./random-matrix-theory.html#wigner\">large random matrices</a> follow a half circle too, but for a different reason.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
-  ],
-  "helpers": "// One draw of θ from the Sato–Tate measure (2/π)·sin²θ dθ on [0, π], by inverting its CDF\n// F(θ) = θ/π − sin(2θ)/(2π). Bisection, because F is increasing: Newton's method overshoots\n// where F′ is small near 0 and π, and a draw clamped back to an endpoint is not a Sato–Tate draw.\nfunction sampleST(){\n  const u = Math.random();\n  let lo = 0, hi = Math.PI;\n  for(let i = 0; i < 45; i++){\n    const t = (lo + hi)/2;\n    if(t/Math.PI - Math.sin(2*t)/(2*Math.PI) < u) lo = t; else hi = t;\n  }\n  return (lo + hi)/2;\n}"
+  ]
 }

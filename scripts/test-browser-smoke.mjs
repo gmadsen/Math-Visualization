@@ -543,15 +543,6 @@ const PAGES = [
     quiz: 'euler-product-structure',
   },
   {
-    // Real point counts: the bound rises when the prediction is revealed, and n = 4 and 8 show the curve is not Sato–Tate.
-    page: 'sato-tate.html',
-    interact: [
-      { widget: 'w-moments', click: '[data-curve=gauss]', verify: async (w) => { await chartSays('up to', 1)(w); assert(!(await w.locator('#w-moments-x').isVisible()), 'the bound moves before a prediction'); } },
-      { widget: 'w-moments', click: '#w-moments-teach .mv-linkbtn', verify: chartSays('average', 1) },
-    ],
-    outcomes: ['prediction w-moments shown'],
-  },
-  {
     // Quantum information. Plane figures of js/figures/qubit-planes.mjs: sliders, gates to press, numbers and qubits to change.
     page: 'quantum-information.html',
     interact: [
@@ -1564,6 +1555,32 @@ const PAGES = [
       { widget: 'w-ct-zeta', keys: '[data-key="s"]', press: ['ArrowUp'] },
     ],
     quiz: 'power-series-radius-analytic',
+  },
+  {
+    // Adèles and idèles, on the teaching patterns.
+    page: 'adeles-and-ideles.html',
+    interact: [
+      { widget: 'w-ae-product', range: '#ae-b' },
+      { widget: 'w-ae-tuple', click: '#ae-t [data-v="i"]' },
+      { widget: 'w-ae-lattice', range: '#ae-la' },
+      { widget: 'w-ae-idele', range: '#ae-m0' },
+      { widget: 'w-ae-near', range: '#ae-n' },
+      { widget: 'w-ae-shell', range: '#ae-k' },
+    ],
+    quiz: 'places-and-local-fields',
+  },
+  {
+    // The Sato–Tate law, on the teaching patterns.
+    page: 'sato-tate.html',
+    interact: [
+      { widget: 'w-sx-count', range: '#sx-p' },
+      { widget: 'w-sx-spread', range: '#sx-n' },
+      { widget: 'w-sx-globe', range: '#sx-j' },
+      { widget: 'w-sx-bars', range: '#sx-x' },
+      { widget: 'w-sx-half', click: '#sx-r [data-v="f3"]' },
+      { widget: 'w-sx-test', range: '#sx-y' },
+    ],
+    quiz: 'hasse-bound-angle',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.

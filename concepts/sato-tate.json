@@ -5,55 +5,66 @@
   "concepts": [
     {
       "id": "hasse-bound-angle",
-      "title": "Hasse bound and the Frobenius angle",
+      "title": "A prime gives an angle",
       "anchor": "angle",
       "prereqs": [
         "complex-numbers",
         "elliptic-curve-definition"
       ],
-      "blurb": "For E/Q with good reduction at p, write a_p = 2√p · cos θ_p with θ_p ∈ [0, π]. The Frobenius eigenvalues are e^{±iθ_p}√p on the unit circle (after rescaling).",
+      "blurb": "For a good prime $p$ let $a_p=p+1-N$, where $N$ is the number of points modulo $p$. By Hasse's theorem $a_p=2\\sqrt p\\cos\\theta_p$ for exactly one angle $\\theta_p$ from $0$ to $\\pi$.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "equidistribution-weyl",
-      "title": "Equidistribution and Weyl's criterion",
+      "title": "Weyl's test",
       "anchor": "weyl",
       "prereqs": [
-        "hasse-bound-angle",
-        "chebotarev-density"
+        "hasse-bound-angle"
       ],
-      "blurb": "A sequence on a compact space equidistributes with respect to a measure μ iff prime-averaged characters of every non-trivial irreducible tend to 0 — the Weyl/Wiener–Ikehara framework that Sato–Tate fits into.",
+      "blurb": "A sequence between $0$ and $1$ is spread evenly if and only if the mean of $e^{2\\pi ikx_n}$ goes to $0$ for each $k\\ge1$. For other laws one uses other test functions.",
       "tags": [
         "compactness",
         "duality"
       ]
     },
     {
-      "id": "sato-tate-measure",
-      "title": "The Sato–Tate measure",
-      "anchor": "measure",
+      "id": "st-random-matrix",
+      "title": "The angle of a random matrix",
+      "anchor": "haar",
       "prereqs": [
         "hasse-bound-angle",
-        "chebotarev-density",
-        "equidistribution-weyl",
-        "legendre-symbol"
+        "so3-su2-double-cover"
       ],
-      "blurb": "For non-CM E, the angles θ_p equidistribute on [0, π] with respect to the semicircular density (2/π) sin²θ dθ.",
+      "blurb": "$SU(2)$ is the unit sphere in dimension $4$. A random matrix in it has the eigenvalues $e^{\\pm i\\theta}$, and $\\theta$ has the density $\\frac2\\pi\\sin^2\\theta$.",
+      "tags": [
+        "equidistribution"
+      ]
+    },
+    {
+      "id": "sato-tate-measure",
+      "title": "The Sato–Tate law",
+      "anchor": "measure",
+      "prereqs": [
+        "st-random-matrix",
+        "equidistribution-weyl",
+        "chebotarev-density"
+      ],
+      "blurb": "For an elliptic curve over $\\mathbb Q$ without complex multiplication the angles $\\theta_p$ follow the density $\\frac2\\pi\\sin^2\\theta$, like the angles of random matrices in $SU(2)$.",
       "tags": [
         "compactness"
       ]
     },
     {
       "id": "cm-vs-non-cm-sato-tate",
-      "title": "CM vs. non-CM: two equidistribution laws",
+      "title": "Curves with complex multiplication",
       "anchor": "cm",
       "prereqs": [
         "sato-tate-measure",
         "complex-multiplication"
       ],
-      "blurb": "CM curves equidistribute against the Haar measure of the normalizer of a torus in SU(2) — half the primes are supersingular and the rest fill [0,π] uniformly — while non-CM curves follow the full semicircle law.",
+      "blurb": "For a curve with complex multiplication half of the primes have $a_p=0$. For the other half all angles are equally likely.",
       "tags": [
         "classification",
         "compactness"
@@ -61,16 +72,16 @@
     },
     {
       "id": "symmetric-power-l-functions",
-      "title": "Symmetric-power L-functions",
+      "title": "Test functions and symmetric powers",
       "anchor": "symn",
       "prereqs": [
         "sato-tate-measure",
+        "equidistribution-weyl",
         "arithmetic-data-lfunctions",
         "euler-product-structure",
-        "modular-form-definition",
-        "equidistribution-weyl"
+        "characters-orthogonality"
       ],
-      "blurb": "Sato–Tate is equivalent to non-vanishing and holomorphy of L(Sym^n E, s) on Re(s) ≥ 1 for every n ≥ 1.",
+      "blurb": "The functions $U_n(\\theta)=\\sin((n+1)\\theta)/\\sin\\theta$ test the law. It follows if the function $L_n(s)$ made from them has no poles and no zeros for $\\operatorname{Re}s\\ge1$, for each $n\\ge1$.",
       "tags": [
         "duality"
       ]
