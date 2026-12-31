@@ -1,0 +1,346 @@
+{
+  "topic": "locally-compact-groups",
+  "quizzes": {
+    "ha-groups": {
+      "title": "Topological groups",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which group is not locally compact?",
+          "choices": [
+            "$\\mathbb Z$ with the discrete topology",
+            "$\\mathbb Q$ with the topology of the line",
+            "$GL_2(\\mathbb R)$, the invertible $2\\times2$ matrices over $\\mathbb R$"
+          ],
+          "answer": 1,
+          "explain": "In each neighbourhood of $0$ there are sequences of rational numbers with an irrational limit, so no neighbourhood is compact.",
+          "hint": "Which one has holes everywhere?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it enough to look for a compact neighbourhood of the identity?",
+          "choices": [
+            "Translations carry it to every other point.",
+            "Every group is compact near the identity.",
+            "The identity is the only closed point."
+          ],
+          "answer": 0,
+          "explain": "The map $x\\mapsto gx$ is a homeomorphism that sends $1$ to $g$.",
+          "hint": "What does the map $x\\mapsto gx$ do?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the distance between the points $\\tfrac12e_1$ and $\\tfrac12e_2$ in a Hilbert space with the orthonormal vectors $e_1,e_2$? Give two decimals.",
+          "answer": 0.71,
+          "tol": 0.01,
+          "explain": "$\\sqrt{\\tfrac14+\\tfrac14}=\\tfrac1{\\sqrt2}\\approx0.71$.",
+          "hint": "Use the theorem of Pythagoras."
+        }
+      ]
+    },
+    "ha-haar": {
+      "title": "Haar measure",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "On $\\mathbb Q_3$ let $\\mu(\\mathbb Z_3)=1$. What is $\\tfrac1{\\mu(9\\mathbb Z_3)}$?",
+          "answer": 9,
+          "tol": 1e-06,
+          "explain": "$\\mathbb Z_3$ consists of $9$ translates of $9\\mathbb Z_3$, so $\\mu(9\\mathbb Z_3)=\\tfrac19$.",
+          "hint": "How many translates of $9\\mathbb Z_3$ fill $\\mathbb Z_3$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two intervals of positive numbers: $[1,3]$ and $[2,6]$. What is true for the measure $\\tfrac{dx}x$?",
+          "choices": [
+            "Both have the same size.",
+            "The second one is twice as large.",
+            "The first one is larger."
+          ],
+          "answer": 0,
+          "explain": "Both give $\\log3$. The second one is the first one multiplied by $2$.",
+          "hint": "Look at the quotient of the ends."
+        },
+        {
+          "type": "mcq",
+          "q": "How unique is the Haar measure?",
+          "choices": [
+            "There is exactly one.",
+            "It is unique up to a positive factor.",
+            "It is unique up to sets of measure $0$."
+          ],
+          "answer": 1,
+          "explain": "With $\\mu$ also $2\\mu$ is a left Haar measure.",
+          "hint": "What about $2\\mu$?"
+        }
+      ]
+    },
+    "ha-modular": {
+      "title": "Modular function of a group",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which group is not unimodular?",
+          "choices": [
+            "$GL_2(\\mathbb R)$, the invertible $2\\times2$ matrices over $\\mathbb R$",
+            "the circle group, the complex numbers of modulus $1$",
+            "the invertible upper triangular $2\\times2$ matrices over $\\mathbb R$"
+          ],
+          "answer": 2,
+          "explain": "It contains the maps $x\\mapsto ax+b$ as matrices, and there left and right differ.",
+          "hint": "Which one is close to the group in the figure?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is a compact group unimodular?",
+          "choices": [
+            "The image of $\\Delta$ is a compact subgroup of $(0,\\infty)$.",
+            "Every compact group is abelian, and then left and right agree.",
+            "Every compact group is finite, and one can count its elements."
+          ],
+          "answer": 0,
+          "explain": "If it contained some $t\\ne1$, it would contain all powers of $t$, and they are not bounded.",
+          "hint": "Which subgroups of $(0,\\infty)$ are compact?"
+        },
+        {
+          "type": "numeric",
+          "q": "For $g(x)=4x+7$ and the left Haar measure $\\mu$ of the maps $x\\mapsto ax+b$, what is $\\tfrac{\\mu(Bg)}{\\mu(B)}$?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "$\\Delta(g)=\\tfrac1s=\\tfrac14$. The shift does not matter.",
+          "hint": "Use $\\Delta(g)=\\tfrac1s$."
+        }
+      ]
+    },
+    "ha-compact": {
+      "title": "Haar measure on compact groups",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A locally compact group has a finite Haar measure. What follows?",
+          "choices": [
+            "It is finite.",
+            "It is compact.",
+            "It is discrete."
+          ],
+          "answer": 1,
+          "explain": "This is the theorem that we proved in steps. The circle is an example that is not finite.",
+          "hint": "Think of the circle."
+        },
+        {
+          "type": "numeric",
+          "q": "A finite group has irreducible representations of the dimensions $1$, $1$ and $2$ and no others. How many elements has it?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "$1^2+1^2+2^2=6$. The space $L^2(G)$ has the dimension $|G|$.",
+          "hint": "Add the squares."
+        },
+        {
+          "type": "mcq",
+          "q": "How does one get a scalar product that a compact group keeps?",
+          "choices": [
+            "by choosing the smallest scalar product",
+            "this is impossible in general",
+            "by taking the mean value of any scalar product over the group"
+          ],
+          "answer": 2,
+          "explain": "The mean value does not change if we move by a group element, because the Haar measure is invariant.",
+          "hint": "What can one do with a finite invariant measure?"
+        }
+      ]
+    },
+    "ha-quotients": {
+      "title": "Invariant measures on quotients",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which subgroup of $\\mathbb R^2$ is a lattice?",
+          "choices": [
+            "$\\mathbb Z\\times\\{0\\}$",
+            "$\\mathbb Q\\times\\mathbb Q$",
+            "$\\mathbb Z\\times2\\mathbb Z$"
+          ],
+          "answer": 2,
+          "explain": "The quotient has the area $2$. For $\\mathbb Z\\times\\{0\\}$ the area is infinite, and $\\mathbb Q\\times\\mathbb Q$ is not discrete.",
+          "hint": "The quotient must have a finite area."
+        },
+        {
+          "type": "mcq",
+          "q": "A group $G$ is not unimodular. What follows?",
+          "choices": [
+            "$G$ has no lattice.",
+            "$G$ has no Haar measure.",
+            "$G$ is compact."
+          ],
+          "answer": 0,
+          "explain": "A group with a lattice is unimodular.",
+          "hint": "Read the last lines of the section."
+        },
+        {
+          "type": "numeric",
+          "q": "The area of the fundamental domain of $SL_2(\\mathbb Z)$ is $\\tfrac\\pi3$. A subgroup of index $6$ has a fundamental domain that consists of $6$ copies. What is its area, divided by $\\pi$? (Both groups contain $-1$.)",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$6\\cdot\\tfrac\\pi3=2\\pi$.",
+          "hint": "Multiply by the index."
+        }
+      ]
+    },
+    "ha-duality": {
+      "title": "Duality of locally compact abelian groups",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the dual group of $\\mathbb Z$?",
+          "choices": [
+            "$\\mathbb Z$",
+            "$\\mathbb T$",
+            "$\\mathbb R$"
+          ],
+          "answer": 1,
+          "explain": "A character is fixed by the image of $1$, which can be any point of the circle.",
+          "hint": "Where can the element $1$ go?"
+        },
+        {
+          "type": "mcq",
+          "q": "The group $G$ is compact. What is its dual group?",
+          "choices": [
+            "discrete",
+            "compact",
+            "finite"
+          ],
+          "answer": 0,
+          "explain": "For example, the dual group of the circle is $\\mathbb Z$.",
+          "hint": "Think of the circle."
+        },
+        {
+          "type": "numeric",
+          "q": "A function on $\\mathbb Z/12$ is not $0$ at exactly $3$ places. At how many places, at least, is its transform not $0$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "The product of the two numbers is at least $12$. The subgroup $\\{0,4,8\\}$ reaches it.",
+          "hint": "Use the third goal of the figure."
+        }
+      ]
+    },
+    "ha-convolution": {
+      "title": "The group algebra",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "When does $L^1(G)$ have a unit?",
+          "choices": [
+            "always",
+            "exactly if $G$ is discrete",
+            "exactly if $G$ is abelian"
+          ],
+          "answer": 1,
+          "explain": "On a discrete group the unit is the function that is $1$ at the identity and $0$ elsewhere.",
+          "hint": "The unit would have to live at one point."
+        },
+        {
+          "type": "mcq",
+          "q": "$f$ and $g$ are the densities of two independent random elements of $G$. What is $f*g$?",
+          "choices": [
+            "the density of the larger one",
+            "the density of their product",
+            "the product of the two functions"
+          ],
+          "answer": 1,
+          "explain": "One adds up over all ways to write $x=y\\cdot(y^{-1}x)$.",
+          "hint": "Look at the formula: $y$ times $y^{-1}x$ is $x$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the theorem of Gelfand and Raikov say?",
+          "choices": [
+            "Irreducible unitary representations can tell the elements of $G$ apart.",
+            "Every unitary representation has finite dimension.",
+            "Every group is abelian or compact."
+          ],
+          "answer": 0,
+          "explain": "For each $g\\ne1$ one of them has $\\pi(g)\\ne1$.",
+          "hint": "It says that there are enough representations."
+        }
+      ]
+    },
+    "ha-amenable": {
+      "title": "Amenable groups",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A square in $\\mathbb Z^2$ has $10\\times10$ elements. How many steps lead out of it?",
+          "answer": 40,
+          "tol": 1e-06,
+          "explain": "Each of the four sides has $10$ steps out.",
+          "hint": "Count at one side first."
+        },
+        {
+          "type": "mcq",
+          "q": "Which group is not amenable?",
+          "choices": [
+            "$\\mathbb Z^{5}$",
+            "the free group with three generators",
+            "the group of all permutations of $100$ elements"
+          ],
+          "answer": 1,
+          "explain": "It contains $F_2$. Abelian and finite groups are amenable.",
+          "hint": "Which one contains $F_2$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A discrete group is amenable and has property (T). What follows?",
+          "choices": [
+            "It is free.",
+            "It is abelian.",
+            "It is finite."
+          ],
+          "answer": 2,
+          "explain": "Such groups are compact, and a compact discrete group is finite.",
+          "hint": "Which discrete groups are compact?"
+        }
+      ]
+    },
+    "ha-structure": {
+      "title": "Structure of locally compact groups",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the answer to Hilbert’s fifth problem?",
+          "choices": [
+            "A group that looks locally like $\\mathbb R^n$ is a Lie group.",
+            "Every topological group is a Lie group.",
+            "Some groups that look locally like $\\mathbb R^n$ are not Lie groups."
+          ],
+          "answer": 0,
+          "explain": "Gleason, Montgomery and Zippin proved it in 1952.",
+          "hint": "Does one need to assume that the operations are differentiable?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which group must one exclude to prove the Hilbert–Smith conjecture?",
+          "choices": [
+            "the circle",
+            "the free group $F_2$",
+            "$\\mathbb Z_p$"
+          ],
+          "answer": 2,
+          "explain": "One must show that $\\mathbb Z_p$ cannot act faithfully on a connected manifold.",
+          "hint": "Read the first point of the list."
+        },
+        {
+          "type": "mcq",
+          "q": "What is special about Thompson’s group $F$, if the proofs of 2026 are right?",
+          "choices": [
+            "It is not amenable, although it contains no $F_2$.",
+            "It is amenable and contains $F_2$.",
+            "It is finite."
+          ],
+          "answer": 0,
+          "explain": "Olshanskii found the first groups of this kind in 1980.",
+          "hint": "Does it contain a free group?"
+        }
+      ]
+    }
+  }
+}

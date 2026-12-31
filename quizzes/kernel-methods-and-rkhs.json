@@ -5,35 +5,66 @@
       "title": "Positive-definite kernels & the kernel trick",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A symmetric function $k\\colon\\mathcal{X}\\times\\mathcal{X}\\to\\mathbb{R}$ is a positive-definite (Mercer) kernel precisely when:",
-          "choices": [
-            "$k(x,y) > 0$ for all $x,y$",
-            "$k(x,x) = 1$ for all $x$",
-            "For every finite set $x_1,\\dots,x_n$, the Gram matrix $K=[k(x_i,x_j)]$ is positive semidefinite",
-            "$k$ is continuous and bounded"
-          ],
-          "answer": 2,
-          "explain": "Positive-definiteness of a kernel is a statement about every finite Gram matrix being PSD ($c^\\top K c \\ge 0$ for all $c$), not about the sign of $k$'s values. The RBF kernel, for instance, is everywhere positive but that is irrelevant; what matters is $K\\succeq 0$, which is equivalent (Mercer) to $k(x,y)=\\langle\\varphi(x),\\varphi(y)\\rangle$ for some feature map."
+          "type": "numeric",
+          "q": "$k(x,y)=(1+xy)^2$. What is $k(2,3)$?",
+          "answer": 49,
+          "tol": 0.000001,
+          "explain": "$(1+6)^2$. With the features $(1,\\sqrt2x,x^2)$ one gets $1+2\\cdot6+4\\cdot9=49$ too."
         },
         {
-          "type": "multi-select",
-          "q": "Let $k_1,k_2$ be PD kernels on $\\mathcal{X}$. Select every construction that is guaranteed to yield a PD kernel.",
+          "type": "mcq",
+          "q": "Three points have the Gram matrix with $1$ on the diagonal and $k(x_1,x_2)=k(x_2,x_3)=1$, $k(x_1,x_3)=0$. Which weights show that $k$ is not positive definite?",
           "choices": [
-            "$k_1+k_2$",
-            "$k_1 - k_2$",
-            "$k_1\\cdot k_2$ (pointwise product)",
-            "$c\\,k_1$ for a constant $c \\ge 0$"
+            "$(1,1,1)$",
+            "$(1,0,-1)$",
+            "$(1,-1,1)$",
+            "$(0,1,0)$"
           ],
-          "answer": [0, 2, 3],
-          "explain": "PD kernels form a convex cone closed under products: sums, nonnegative scalings, and pointwise (Schur/Hadamard) products of PSD Gram matrices stay PSD. The difference $k_1-k_2$ can fail — subtracting can make an eigenvalue negative, so it is not guaranteed PD."
+          "answer": 2,
+          "explain": "The sum is $3+2\\cdot(-1)+2\\cdot(-1)=-1$. The others give $7$, $2$ and $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does one use kernels instead of computing the features?",
+          "choices": [
+            "The kernel is one short formula, even if there are infinitely many features.",
+            "Kernels need no data.",
+            "The features are always wrong.",
+            "Features exist only for numbers."
+          ],
+          "answer": 0,
+          "explain": "The bell kernel has infinitely many features, but its value is one exponential."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$k(x,x)=k(y,y)=1$ and $k(x,y)=0.28$. What is the distance $\\|\\varphi(x)-\\varphi(y)\\|$ of the features?",
+          "answer": 1.2,
+          "tol": 0.0005,
+          "explain": "$\\|\\varphi(x)-\\varphi(y)\\|^2=1+1-2\\cdot0.28=1.44$.",
+          "hint": "Multiply out $\\|\\varphi(x)-\\varphi(y)\\|^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function of two numbers is <em>not</em> a positive definite kernel?",
+          "choices": [
+            "$xy$",
+            "$(1+xy)^3$",
+            "$e^{xy}$",
+            "$-(x-y)^2$"
+          ],
+          "answer": 3,
+          "explain": "With the points $0$ and $1$ and the weights $1,1$ the sum is $-1-1=-2$. The others are sums and products of kernels, or a limit of these.",
+          "hint": "Try two points and the weights $1,1$."
         },
         {
           "type": "numeric",
-          "q": "For the RBF kernel $k(x,y)=\\exp(-\\lVert x-y\\rVert^2/(2\\sigma^2))$, what is $k(x,x)$ for any single point $x$?",
-          "answer": 1,
-          "tol": 1e-9,
-          "explain": "$\\lVert x-x\\rVert^2=0$, so $k(x,x)=\\exp(0)=1$. Every RBF Gram matrix therefore has all-ones diagonal, and because $k(x,y)\\le 1$ off the diagonal it is a correlation-matrix-like PSD matrix — confirming the RBF is a valid PD kernel."
+          "q": "How many features does $(1+xy)^5$ have for numbers $x,y$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "Multiplied out it has the terms $1,xy,\\dots,(xy)^5$, each with a positive factor.",
+          "hint": "Multiply out with the binomial formula."
         }
       ]
     },
@@ -42,39 +73,60 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The defining (reproducing) property of the RKHS $\\mathcal{H}_k$ of a kernel $k$ is that for every $f\\in\\mathcal{H}_k$ and every point $x$:",
+          "q": "What is the reproducing property?",
           "choices": [
-            "$f(x) = \\langle f, k(x,\\cdot)\\rangle_{\\mathcal{H}_k}$",
-            "$f(x) = \\lVert f\\rVert_{\\mathcal{H}_k}\\, k(x,x)$",
-            "$\\langle f, f\\rangle_{\\mathcal{H}_k} = \\int f(x)^2\\,dx$",
-            "$f(x) = \\sum_i f(x_i)$"
+            "$k(x,y)=k(y,x)$",
+            "$f(x)=\\langle f,k(x,\\cdot)\\rangle$",
+            "$\\|f\\|=1$",
+            "$f(x)=k(x,x)$"
           ],
-          "answer": 0,
-          "explain": "Evaluation at $x$ is realized as an inner product against the representer $k(x,\\cdot)$: $f(x)=\\langle f,k(x,\\cdot)\\rangle$. Taking $f=k(y,\\cdot)$ recovers $k(y,x)=\\langle k(y,\\cdot),k(x,\\cdot)\\rangle$, so the kernel is the Gram of its own representers."
+          "answer": 1,
+          "explain": "A value of $f$ is an inner product with the bump at this place."
+        },
+        {
+          "type": "numeric",
+          "q": "$f=2k(x_1,\\cdot)-k(x_2,\\cdot)$ with $k(x_1,x_1)=k(x_2,x_2)=1$ and $k(x_1,x_2)=0.5$. What is $\\|f\\|^2$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$4\\cdot1+1\\cdot1-2\\cdot2\\cdot1\\cdot0.5=3$."
+        },
+        {
+          "type": "numeric",
+          "q": "The same $f$. What is the value $f(x_1)$?",
+          "answer": 1.5,
+          "tol": 0.0005,
+          "explain": "$2\\cdot1-0.5$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "In an RKHS we have $k(x,x)=4$ and $\\|f\\|=3$. How large can $|f(x)|$ be at most?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$|f(x)|\\le\\|f\\|\\sqrt{k(x,x)}=3\\cdot2$.",
+          "hint": "Use the inequality of Cauchy and Schwarz."
+        },
+        {
+          "type": "numeric",
+          "q": "Take $k(x,y)=\\min(x,y)$ on $[0,1]$ and $f(x)=3x$. What is $\\|f\\|^2$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "$\\int_0^1f'(t)^2\\,dt=\\int_0^19\\,dt$.",
+          "hint": "The norm is given by the derivative."
         },
         {
           "type": "mcq",
-          "q": "Why does the bounded-evaluation requirement force the existence of the representer $k(x,\\cdot)$?",
+          "q": "Why is $L^2[0,1]$ not an RKHS?",
           "choices": [
-            "Because every Hilbert space is finite-dimensional",
-            "Because the evaluation functional $\\delta_x\\colon f\\mapsto f(x)$ is a bounded linear functional, so the Riesz representation theorem supplies a unique vector representing it",
-            "Because $k$ is continuous",
-            "Because the Gram matrix is invertible"
+            "It has no inner product.",
+            "A small norm does not bound the value at a point.",
+            "It has infinitely many dimensions.",
+            "Its functions are all continuous."
           ],
           "answer": 1,
-          "explain": "An RKHS is exactly a Hilbert space of functions on which every evaluation functional $\\delta_x$ is bounded. The Riesz representation theorem then gives a unique $g_x\\in\\mathcal{H}$ with $\\delta_x(f)=\\langle f,g_x\\rangle$; that representer is $k(x,\\cdot)$, which is how the kernel is recovered from the space."
-        },
-        {
-          "type": "mcq",
-          "q": "Moore–Aronszajn says that:",
-          "choices": [
-            "Every Hilbert space is an RKHS",
-            "Every positive-definite kernel corresponds to a unique RKHS for which it is the reproducing kernel",
-            "Every RKHS is finite-dimensional",
-            "Two different kernels can share the same RKHS norm"
-          ],
-          "answer": 1,
-          "explain": "The Moore–Aronszajn theorem establishes a bijection: each PD kernel $k$ has exactly one RKHS $\\mathcal{H}_k$ reproducing it (built by completing the span of $\\{k(x,\\cdot)\\}$ under $\\langle k(x,\\cdot),k(y,\\cdot)\\rangle=k(x,y)$). Not every Hilbert space of functions is an RKHS — $L^2$ is not, since evaluation is not even well defined there."
+          "explain": "A thin, high peak has a small norm in $L^2$. Infinite dimension is no obstacle: the RKHS of the bell kernel has it too.",
+          "hint": "What does the definition of an RKHS ask for?"
         }
       ]
     },
@@ -83,34 +135,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The representer theorem guarantees that any minimizer of $\\sum_{i=1}^n L(f(x_i),y_i)+\\lambda\\lVert f\\rVert_{\\mathcal{H}}^2$ over the (possibly infinite-dimensional) RKHS $\\mathcal{H}$ has the form:",
+          "q": "There are $50$ data points. How many numbers does one need to describe the solution?",
           "choices": [
-            "$f = \\sum_{i=1}^n \\alpha_i\\, k(x_i,\\cdot)$ for some coefficients $\\alpha_i\\in\\mathbb{R}$",
-            "$f$ is a constant function",
-            "$f$ is the kernel $k$ itself",
-            "$f = \\sum_{i=1}^n \\alpha_i\\, x_i$ (a linear combination of the inputs)"
+            "$2500$",
+            "Infinitely many",
+            "Always exactly $2$",
+            "At most $50$"
           ],
-          "answer": 0,
-          "explain": "Decompose any candidate $f=f_\\parallel+f_\\perp$ into its projection onto $\\mathrm{span}\\{k(x_i,\\cdot)\\}$ and an orthogonal part. By the reproducing property $f_\\perp$ does not change any $f(x_i)$ (the data fit), yet it strictly increases $\\lVert f\\rVert^2$; so the optimum has $f_\\perp=0$, collapsing an infinite-dimensional search to the $n$ coefficients $\\alpha_i$."
-        },
-        {
-          "type": "mcq",
-          "q": "For kernel ridge regression with squared loss, the optimal coefficient vector $\\alpha$ (where $f=\\sum_i\\alpha_i k(x_i,\\cdot)$) satisfies:",
-          "choices": [
-            "$\\alpha = K^{-1} y$",
-            "$\\alpha = (K+\\lambda I)^{-1} y$, where $K=[k(x_i,x_j)]$ is the Gram matrix",
-            "$\\alpha = (K^\\top K)^{-1}K^\\top y$",
-            "$\\alpha = \\lambda K y$"
-          ],
-          "answer": 1,
-          "explain": "Substituting $f=\\sum_i\\alpha_i k(x_i,\\cdot)$ gives objective $\\lVert K\\alpha-y\\rVert^2+\\lambda\\alpha^\\top K\\alpha$; setting the gradient to zero yields $K(K+\\lambda I)\\alpha=Ky$, hence $\\alpha=(K+\\lambda I)^{-1}y$. The $\\lambda I$ shift also makes the system well-conditioned even when $K$ is singular."
+          "answer": 3,
+          "explain": "One weight for the bump at each data point."
         },
         {
           "type": "numeric",
-          "q": "Two points with Gram matrix $K=\\left(\\begin{smallmatrix}1&0\\\\0&1\\end{smallmatrix}\\right)$ (so $k(x_1,x_2)=0$), targets $y=(2,4)^\\top$, regularization $\\lambda=1$. Using $\\alpha=(K+\\lambda I)^{-1}y$, what is $\\alpha_1$?",
+          "q": "One data point $(x_1,3)$ with $k(x_1,x_1)=1$, and $\\lambda=0.5$. What is $\\alpha$ for kernel ridge regression?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\alpha=\\frac3{1+0.5}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens to the fit if $\\lambda$ becomes very large?",
+          "choices": [
+            "It goes to $0$.",
+            "It swings more and more.",
+            "It goes through all points.",
+            "It becomes a straight line through the points."
+          ],
+          "answer": 0,
+          "explain": "All weights $\\alpha=(K+\\lambda I)^{-1}y$ go to $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Kernel ridge regression with $\\lambda=0.1$ gives $\\alpha_3=-4$ for the third data point with the value $y_3=2$. What is the fitted value $f(x_3)$?",
+          "answer": 2.4,
+          "tol": 0.0005,
+          "explain": "$y-K\\alpha=\\lambda\\alpha$, so $f(x_3)=2-0.1\\cdot(-4)$.",
+          "hint": "Start from $(K+\\lambda I)\\alpha=y$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof $f=g+h$, where $h$ is orthogonal to the bumps at the data. Why does $h$ not change the errors?",
+          "choices": [
+            "$h$ is very small.",
+            "$h(x_i)=\\langle h,k(x_i,\\cdot)\\rangle=0$",
+            "$L$ is a square.",
+            "$\\lambda$ is positive."
+          ],
           "answer": 1,
-          "tol": 1e-9,
-          "explain": "$K+\\lambda I=\\left(\\begin{smallmatrix}2&0\\\\0&2\\end{smallmatrix}\\right)$, so $\\alpha=\\tfrac12 y=(1,2)^\\top$ and $\\alpha_1=1$. With orthogonal features the two coordinates decouple and each is shrunk by the factor $1/(1+\\lambda)=\\tfrac12$."
+          "explain": "This is the reproducing property. And $h$ makes the norm larger, so the best choice is $h=0$.",
+          "hint": "What is $h$ at a data point?"
+        },
+        {
+          "type": "numeric",
+          "q": "Two points with $K=\\begin{pmatrix}1&0.5\\\\0.5&1\\end{pmatrix}$, $y=(1,1)$, $\\lambda=0.5$. What is $\\alpha_1$?",
+          "answer": 0.5,
+          "tol": 0.0005,
+          "explain": "By symmetry $\\alpha_1=\\alpha_2=\\alpha$, and $1.5\\alpha+0.5\\alpha=1$.",
+          "hint": "Both weights are equal."
         }
       ]
     },
@@ -118,40 +201,66 @@
       "title": "Support vector machines",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The soft-margin SVM dual is $\\max_\\alpha \\sum_i\\alpha_i-\\tfrac12\\sum_{i,j}\\alpha_i\\alpha_j y_i y_j k(x_i,x_j)$ subject to $0\\le\\alpha_i\\le C$ and $\\sum_i\\alpha_i y_i=0$. Why is this the gateway to nonlinear classification?",
-          "choices": [
-            "Because it eliminates the bias term $b$",
-            "Because the data enter only through inner products $k(x_i,x_j)$, so replacing the linear kernel by any PD kernel gives a nonlinear boundary at no extra cost",
-            "Because it has fewer variables than the primal",
-            "Because $\\alpha_i$ are always integers"
-          ],
-          "answer": 1,
-          "explain": "The dual depends on the inputs solely through the Gram entries $k(x_i,x_j)=\\langle\\varphi(x_i),\\varphi(x_j)\\rangle$. The kernel trick then swaps in an RBF or polynomial kernel to learn a linear separator in feature space — a curved boundary in the original space — without ever forming $\\varphi$."
+          "type": "numeric",
+          "q": "A separating line has $\\|w\\|=0.5$ after the scaling $|\\langle w,x_i\\rangle+b|=1$ for the closest points. What is the distance of the closest points?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\frac1{\\|w\\|}$."
         },
         {
           "type": "mcq",
-          "q": "After solving the SVM dual, the support vectors are exactly the training points with:",
+          "q": "You remove a point that is <em>not</em> a support vector and solve again. What happens?",
           "choices": [
-            "the largest norm $\\lVert x_i\\rVert$",
-            "label $y_i=+1$",
-            "nonzero dual coefficient $\\alpha_i>0$ — the points on or inside the margin",
-            "the smallest training loss"
+            "The border moves towards the point.",
+            "The strip becomes narrower.",
+            "The border stays the same.",
+            "There is no solution any more."
           ],
           "answer": 2,
-          "explain": "Complementary slackness in the KKT conditions forces $\\alpha_i=0$ for points strictly outside the margin (correctly classified with room to spare). Only points on the margin or violating it get $\\alpha_i>0$; these support vectors alone determine $w=\\sum_i\\alpha_i y_i\\varphi(x_i)$ and hence the decision boundary."
+          "explain": "Its $\\alpha_i$ is $0$, so it does not appear in the formula."
         },
         {
           "type": "mcq",
-          "q": "What role does the regularization parameter $C$ play in the soft-margin SVM?",
+          "q": "What does a very large price $C$ do?",
           "choices": [
-            "It sets the kernel bandwidth",
-            "It bounds the dual variables ($0\\le\\alpha_i\\le C$) and trades margin width against the hinge-loss penalty on violations — large $C$ penalizes misclassification harder",
-            "It is the number of support vectors",
-            "It scales the labels $y_i$"
+            "It makes the strip wider.",
+            "It makes all points support vectors.",
+            "It avoids violations almost at any cost.",
+            "It switches off the kernel."
           ],
+          "answer": 2,
+          "explain": "Then the border follows even unusual points. A small $C$ accepts some violations."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Two points, one in each group, have $k(x_+,x_+)=k(x_-,x_-)=1$ and $k(x_+,x_-)=-1$ (no limit $C$). What is the margin in the space of features?",
           "answer": 1,
-          "explain": "$C$ weights the slack penalty $C\\sum_i\\xi_i$ in the primal; in the dual it caps each $\\alpha_i$ at $C$. Large $C$ insists on few violations (narrow, hard margin, more overfitting risk); small $C$ tolerates violations for a wider margin (more regularization)."
+          "tol": 0.000001,
+          "explain": "The squared distance is $1+1+2=4$, so $D=2$ and the margin is $\\frac D2$.",
+          "hint": "Compute the distance $D$ of the two features."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can one use a kernel in the support vector machine?",
+          "choices": [
+            "The dual problem and the final rule contain the data only in inner products.",
+            "The number of support vectors is small.",
+            "The margin is positive.",
+            "The groups can always be separated."
+          ],
+          "answer": 0,
+          "explain": "Each inner product $\\langle x_i,x_j\\rangle$ can be replaced by $k(x_i,x_j)$. The vector $w$ itself is never needed.",
+          "hint": "Look at where the points appear in the theorem."
+        },
+        {
+          "type": "numeric",
+          "q": "Three support vectors have $\\alpha=0.4$, $\\alpha=0.3$ (both with $y=1$) and one with $y=-1$. What is the $\\alpha$ of the last one?",
+          "answer": 0.7,
+          "tol": 0.0005,
+          "explain": "$\\sum\\alpha_iy_i=0$.",
+          "hint": "Use the condition that comes from $b$."
         }
       ]
     },
@@ -160,39 +269,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A Gaussian process $f\\sim\\mathcal{GP}(m,k)$ is best described as:",
+          "q": "What is the kernel for a Gaussian process?",
           "choices": [
-            "A single Gaussian random variable",
-            "A distribution over functions such that every finite vector $(f(x_1),\\dots,f(x_n))$ is jointly Gaussian with covariance $[k(x_i,x_j)]$",
-            "A kernel that integrates to one",
-            "A neural network with Gaussian weights"
+            "The mean of the curve",
+            "The size of the errors",
+            "The number of measurements",
+            "The covariance of the values at two places"
           ],
-          "answer": 1,
-          "explain": "A GP is specified by a mean function and a covariance kernel; its defining property is that any finite collection of function values is multivariate Gaussian with covariance given by the kernel Gram matrix. The kernel thus encodes prior beliefs about smoothness and length scale of the unknown function."
+          "answer": 3,
+          "explain": "$k(x,y)$ says how strongly $f(x)$ and $f(y)$ vary together."
+        },
+        {
+          "type": "numeric",
+          "q": "One measurement $y_1=2$ at $x_1$, with $k(x_1,x_1)=1$ and $\\sigma^2=0.25$. What is the mean of $f(x_1)$ after it?",
+          "answer": 1.6,
+          "tol": 0.0005,
+          "explain": "$\\frac1{1.25}\\cdot2$."
         },
         {
           "type": "mcq",
-          "q": "For noisy GP regression with observations $y=f(X)+\\varepsilon$, $\\varepsilon\\sim\\mathcal{N}(0,\\sigma^2 I)$, the posterior mean at a test point $x_*$ is:",
+          "q": "Where is the band widest?",
           "choices": [
-            "$m(x_*)=k_*^\\top K^{-1} y$ with no noise term",
-            "$m(x_*)=k_*^\\top (K+\\sigma^2 I)^{-1} y$, where $k_*=(k(x_*,x_i))_i$",
-            "$m(x_*)=k(x_*,x_*)$",
-            "$m(x_*)=\\tfrac1n\\sum_i y_i$"
+            "At the measurements",
+            "Far from all measurements",
+            "Where the values are large",
+            "It is equally wide everywhere."
           ],
           "answer": 1,
-          "explain": "Conditioning the joint Gaussian on the data gives posterior mean $m(x_*)=k_*^\\top(K+\\sigma^2 I)^{-1}y$ — identical in form to kernel ridge with $\\lambda=\\sigma^2$. The matching predictive variance is $k(x_*,x_*)-k_*^\\top(K+\\sigma^2 I)^{-1}k_*$, which the point-estimate ridge regression does not provide."
+          "explain": "There $k_x$ is almost $0$, and the variance is almost $k(x,x)$, as before measuring."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "One measurement at $x_1$, $k(x,x)=1$, $k(x,x_1)=0.6$ and $\\sigma^2=0.44$. What is the variance of $f(x)$ after it?",
+          "answer": 0.75,
+          "tol": 0.0005,
+          "explain": "$1-\\frac{0.36}{1.44}$.",
+          "hint": "Use $k(x,x)-\\frac{k(x,x_1)^2}{1+\\sigma^2}$."
         },
         {
           "type": "mcq",
-          "q": "How does the GP posterior predictive variance $k(x_*,x_*)-k_*^\\top(K+\\sigma^2 I)^{-1}k_*$ behave as $x_*$ moves far from all training points (for a kernel like the RBF that decays with distance)?",
+          "q": "A friend repeats your experiment at the same places and gets other values. How does the band differ?",
           "choices": [
-            "It shrinks to zero",
-            "It grows back toward the prior variance $k(x_*,x_*)$, because $k_*\\to 0$ leaves the subtracted term negligible",
-            "It becomes negative",
-            "It stays exactly constant everywhere"
+            "It is wider.",
+            "It has the same width, but another middle.",
+            "It is exactly the same.",
+            "It is narrower."
           ],
           "answer": 1,
-          "explain": "Far from data the cross-covariances $k_*$ decay to $0$, so the subtracted term vanishes and the variance returns to the prior $k(x_*,x_*)$ — the GP reports high uncertainty where it has seen no data. Near training points $k_*$ is large and the variance collapses, giving the characteristic narrowing uncertainty band."
+          "explain": "The variance depends only on the places, the mean depends on the values.",
+          "hint": "In which of the two formulas does $y$ appear?"
+        },
+        {
+          "type": "mcq",
+          "q": "The mean of a Gaussian process after measurements is the same curve as kernel ridge regression. For which $\\lambda$?",
+          "choices": [
+            "$\\lambda=0$",
+            "$\\lambda=1$",
+            "$\\lambda=\\frac1{\\sigma^2}$",
+            "$\\lambda=\\sigma^2$"
+          ],
+          "answer": 3,
+          "explain": "Both are $\\sum\\alpha_ik(x_i,x)$ with $\\alpha=(K+\\sigma^2I)^{-1}y$. More error means a stronger penalty.",
+          "hint": "Compare the two formulas for $\\alpha$."
         }
       ]
     },
@@ -200,35 +340,66 @@
       "title": "Mercer's theorem & feature maps",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Mercer's theorem expands a continuous PD kernel on a compact domain as $k(x,y)=\\sum_j\\lambda_j\\varphi_j(x)\\varphi_j(y)$. What are the $(\\lambda_j,\\varphi_j)$?",
-          "choices": [
-            "Arbitrary orthonormal functions and weights",
-            "The eigenvalues and eigenfunctions of the integral operator $T_k f=\\int k(\\cdot,y)f(y)\\,dy$, with $\\lambda_j\\ge 0$",
-            "The training labels and inputs",
-            "The Fourier coefficients of $x\\mapsto x$"
-          ],
-          "answer": 1,
-          "explain": "Mercer is the spectral theorem applied to the compact, self-adjoint, positive integral operator $T_k$: it has a discrete nonnegative spectrum $\\lambda_j$ with orthonormal eigenfunctions $\\varphi_j$, and $k$ is the resulting eigen-expansion. This makes $\\varphi(x)=(\\sqrt{\\lambda_j}\\,\\varphi_j(x))_j$ an explicit feature map with $k(x,y)=\\langle\\varphi(x),\\varphi(y)\\rangle$."
+          "type": "numeric",
+          "q": "The features $\\cos(vx),\\sin(vx)$ with $v=\\pi$ give the kernel $\\cos(\\pi(x-y))$. What is its value for $x-y=1$?",
+          "answer": -1,
+          "tol": 0.000001,
+          "explain": "$\\cos\\pi=-1$. A positive definite kernel may have negative values!"
         },
         {
           "type": "mcq",
-          "q": "Random Fourier features approximate the RBF kernel by sampling frequencies $\\omega$ and using features $z(x)=\\sqrt{2/D}\\,\\cos(\\omega^\\top x+b)$. Which theorem licenses this?",
+          "q": "With $100$ random waves the error is about $0.1$. How many does one need for about $0.01$?",
           "choices": [
-            "The representer theorem",
-            "Bochner's theorem: a continuous shift-invariant PD kernel is the Fourier transform of a nonnegative measure, so $k(x-y)=\\mathbb{E}_\\omega[\\cos(\\omega^\\top(x-y))]$",
-            "The central limit theorem",
-            "The Riesz representation theorem"
+            "$10\\,000$",
+            "$1000$",
+            "$200$",
+            "$1\\,000\\,000$"
           ],
-          "answer": 1,
-          "explain": "Bochner's theorem identifies shift-invariant PD kernels with Fourier transforms of nonnegative (here Gaussian) spectral measures. Writing $k(x-y)$ as an expectation of $\\cos(\\omega^\\top(x-y))$ over that measure lets a Monte-Carlo average of $D$ random features give an unbiased, finite-dimensional approximation $z(x)^\\top z(y)\\approx k(x,y)$ that converges as $D\\to\\infty$."
+          "answer": 0,
+          "explain": "The error falls like $\\frac1{\\sqrt D}$. Ten times less error needs a hundred times more waves."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the theorem of Mercer give?",
+          "choices": [
+            "The best width of the bell kernel",
+            "A random list of waves",
+            "A list of features made for the kernel, ordered by their weight",
+            "A bound for the error on new data"
+          ],
+          "answer": 2,
+          "explain": "The features are $\\sqrt{\\lambda_j}\\,e_j$, with $\\lambda_1\\ge\\lambda_2\\ge\\dots$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "For $k(x,y)=\\min(x,y)$ on $[0,1]$, what is $\\lambda_2$, to three decimals?",
+          "answer": 0.045,
+          "tol": 0.0006,
+          "explain": "$\\frac1{(1.5\\,\\pi)^2}\\approx0.0450$, nine times smaller than $\\lambda_1$.",
+          "hint": "Put $j=2$ into $\\frac1{(j-\\frac12)^2\\pi^2}$."
         },
         {
           "type": "numeric",
-          "q": "Mercer requires the integral operator $T_k$ to be positive, i.e. all its eigenvalues satisfy $\\lambda_j\\ge L$. What is the value of this lower bound $L$?",
-          "answer": 0,
-          "tol": 1e-9,
-          "explain": "A PD kernel yields a positive (semidefinite) integral operator, so every eigenvalue is $\\ge 0$; the lower bound is $L=0$. Strictly positive-definite kernels push all $\\lambda_j>0$, but the theorem only needs $\\lambda_j\\ge 0$ for the eigen-expansion and the feature map $\\sqrt{\\lambda_j}\\varphi_j$ to be real."
+          "q": "A kernel on $[0,1]$ has $k(x,x)=1$ for all $x$. What is the sum of all its numbers $\\lambda_j$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Put $y=x$ into the formula of Mercer and integrate: $\\int_0^1k(x,x)\\,dx=\\sum\\lambda_j$.",
+          "hint": "Integrate the formula for $y=x$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can “near or not” ($1$ if $|x-y|\\le1$, otherwise $0$) not be a mean of waves $\\cos(v(x-y))$?",
+          "choices": [
+            "It is never negative.",
+            "It has only two values.",
+            "Each mean of waves is positive definite, and this function is not.",
+            "It is symmetric."
+          ],
+          "answer": 2,
+          "explain": "In section 1 the weights $1,-1,1$ gave the sum $-1$. For a mean of waves no such sum is negative.",
+          "hint": "What did we find in section 1?"
         }
       ]
     }

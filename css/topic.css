@@ -159,6 +159,14 @@ button.active{background:var(--yellow);color:var(--on-accent);border-color:var(-
 .bad{border-left:3px solid var(--pink);padding:.3rem .9rem;color:var(--bad-ink);background:var(--bad-bg);
   margin:1rem 0;border-radius:0 6px 6px 0}
 svg{display:block;margin:0 auto;max-width:100%}
+/* Points the reader moves (widgets/draggable-points-2d): keyboard focus shows as a
+   ring around the point, and a line under the figure says which keys move it. */
+svg .drag-handle{outline:none}
+svg .drag-ring{fill:none;stroke:transparent;stroke-width:3;pointer-events:none}
+svg .drag-handle:focus-visible + .drag-ring{stroke:var(--ink)}
+.widget .drag-keys{color:var(--mute);font-size:.82rem;line-height:1.45;margin:.4rem 0 .6rem}
+/* Touch alone has no keys to press; aria-describedby still reads the hidden line. */
+@media (hover:none) and (pointer:coarse){.widget .drag-keys{display:none}}
 /* An SVG label follows the theme's ink unless its author chose a colour: a
    CSS rule beats a fill="…" presentation attribute, so the ink rule must skip
    text that has one, on itself or on an enclosing <g>. :where keeps the rule
@@ -349,6 +357,13 @@ aside.sidetoc .st-mark{width:.5rem;height:.5rem;border-radius:50%;border:1.5px s
 aside.sidetoc .st-mark.is-done{background:var(--green);border-color:var(--green)}
 aside.sidetoc .st-mark.is-part{background:linear-gradient(90deg,var(--green) 50%,transparent 50%);border-color:var(--green)}
 /* ---------- The opening ---------- */
+.mv-return-bar{display:inline-flex;align-items:center;gap:.5rem;margin:2.6rem 0 -2rem;padding:.28rem .65rem;
+  border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:.88rem;line-height:1.3}
+.mv-return-link{color:var(--ink);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:.35rem}
+.mv-return-link:hover{text-decoration:underline;text-underline-offset:.18em}
+.mv-return-link:focus-visible,.mv-return-dismiss:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.mv-return-dismiss{background:none;border:0;color:var(--mute);cursor:pointer;padding:0 .2rem;font-size:.85rem;line-height:1}
+.mv-return-dismiss:hover{color:var(--ink);background:none}
 .page-field{margin:0;padding-top:3.2rem;font-size:.95rem}
 .page-field a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
 .page-field a::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--section-accent)}
@@ -368,6 +383,14 @@ main .hero h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0
 .ctx-more{background:none;border:0;padding:0;font:inherit;color:var(--mute);text-decoration:underline;
   text-decoration-style:dotted;text-underline-offset:.18em;cursor:pointer}
 .ctx-more:hover{color:var(--ink);background:none}
+/* S6 declared maturity status row inside .page-context. */
+.maturity-pill{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);vertical-align:baseline;margin-right:.35rem}
+.page-maturity[data-maturity="reviewed"] .maturity-pill{border-color:color-mix(in srgb,var(--green) 55%,var(--line));
+  background:color-mix(in srgb,var(--green) 14%,var(--panel));color:color-mix(in srgb,var(--green) var(--accent-text-mix),var(--ink))}
+.page-maturity[data-maturity="reworked"] .maturity-pill{border-color:color-mix(in srgb,var(--yellow) 55%,var(--line));
+  background:color-mix(in srgb,var(--yellow) 14%,var(--panel));color:color-mix(in srgb,var(--yellow) var(--accent-text-mix),var(--ink))}
+.maturity-detail{color:var(--mute)}
 /* On a phone: a smaller title, and each line's label above its links. */
 @media (max-width:700px){
   main .hero h1{font-size:2.1rem;overflow-wrap:break-word}

@@ -6,32 +6,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "How many ways are there to choose a $3$-subset from $\\{1,2,\\ldots,7\\}$?",
-          "answer": 35,
-          "tol": 0,
-          "explain": "$\\binom{7}{3} = \\frac{7!}{3!\\,4!} = \\frac{7\\cdot 6\\cdot 5}{6} = 35$.",
-          "hint": "Compute $\\binom{7}{3}$."
+          "q": "How many ways are there to choose $2$ of $7$ people?",
+          "answer": 21,
+          "tol": 0.000001,
+          "explain": "$\\binom72=\\frac{7\\cdot6}2=21$."
         },
         {
           "type": "numeric",
-          "q": "How many non-negative integer solutions does $x_1+x_2+x_3+x_4 = 6$ have?",
-          "answer": 84,
-          "tol": 0,
-          "explain": "Stars-and-bars: $\\binom{n+r-1}{r-1} = \\binom{6+3}{3} = \\binom{9}{3} = 84$.",
-          "hint": "Use $\\binom{n+r-1}{r-1}$ with $n=6$, $r=4$."
+          "q": "How many ways are there to write $5$ as a sum of three numbers $0,1,2,\\dots$, if the order matters?",
+          "answer": 21,
+          "tol": 0.000001,
+          "explain": "There are $5$ stars and $2$ bars, so $\\binom72=21$."
         },
         {
           "type": "mcq",
-          "q": "How many ways are there to arrange the letters of MISSISSIPPI?",
+          "q": "Which row of stars and bars belongs to the sum $0+2+0$?",
           "choices": [
-            "$11!$",
-            "$\\binom{11}{4,4,2,1}$",
-            "$\\binom{11}{1,4,4,2}$",
-            "Both of the multinomial coefficients (they are equal)"
+            "bar, star, star, bar",
+            "star, bar, star, bar",
+            "star, star, bar, bar",
+            "bar, bar, star, star"
           ],
-          "answer": 3,
-          "explain": "The multinomial coefficient $\\binom{11}{1,4,4,2}=\\frac{11!}{1!\\,4!\\,4!\\,2!}=34650$ is symmetric in the bin sizes, so any ordering of $\\{1,4,4,2\\}$ gives the same value. The plain $11!$ overcounts because it treats identical letters as distinguishable.",
-          "hint": "M·1, I·4, S·4, P·2."
+          "answer": 0,
+          "explain": "Nothing stands before the first bar, two stars are between the bars, and nothing comes after the second bar."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many ways are there to write $6$ as a sum of three <em>positive</em> integers, if the order matters?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "Give $1$ to each part first. Then $3$ is left, and it is written as a sum of three numbers $0,1,2,\\dots$ in $\\binom52=10$ ways.",
+          "hint": "First put one star into each part. How many stars are left?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\binom nk=\\binom n{n-k}$?",
+          "choices": [
+            "Because $k!=(n-k)!$",
+            "Because the numbers in Pascal’s triangle are even",
+            "Because each set of $k$ numbers can be paired with the numbers that were not chosen",
+            "This holds only for $n=2k$."
+          ],
+          "answer": 2,
+          "explain": "If we send a set to the set of the other numbers, we get a pairing, and doing it twice leads back.",
+          "hint": "If you choose $k$ people for a team, what else have you chosen?"
+        },
+        {
+          "type": "numeric",
+          "q": "In how many different orders can the letters of the word BANANA be written?",
+          "answer": 60,
+          "tol": 0.000001,
+          "explain": "$\\frac{6!}{1!\\,3!\\,2!}=\\frac{720}{12}=60$.",
+          "hint": "The letters appear $1$, $3$ and $2$ times."
         }
       ]
     },
@@ -40,32 +68,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute the derangement number $D_4$ (permutations of $\\{1,2,3,4\\}$ with no fixed points).",
-          "answer": 9,
-          "tol": 0,
-          "explain": "$D_4 = 4!\\sum_{k=0}^{4}(-1)^k/k! = 24(1 - 1 + 1/2 - 1/6 + 1/24) = 24 - 24 + 12 - 4 + 1 = 9$.",
-          "hint": "$D_n = n!\\sum_{k=0}^n (-1)^k/k!$."
+          "q": "$|A|=20$, $|B|=15$ and $|A\\cap B|=5$. How many elements does $A\\cup B$ have?",
+          "answer": 30,
+          "tol": 0.000001,
+          "explain": "$20+15-5=30$."
         },
         {
           "type": "numeric",
-          "q": "In a group of $100$ people, $60$ speak French, $50$ speak German, and $20$ speak both. How many speak at least one of the two languages?",
-          "answer": 90,
-          "tol": 0,
-          "explain": "$|F\\cup G| = |F| + |G| - |F\\cap G| = 60 + 50 - 20 = 90$.",
-          "hint": "Two-set inclusion–exclusion."
+          "q": "How many of the numbers $1,\\dots,30$ are divisible by $2$ or by $3$?",
+          "answer": 20,
+          "tol": 0.000001,
+          "explain": "$15+10-5=20$, since $5$ of them are divisible by $6$."
         },
         {
           "type": "mcq",
-          "q": "How many integers in $\\{1,\\ldots,100\\}$ are divisible by neither $2$ nor $5$?",
+          "q": "An element lies in all three sets $A$, $B$, $C$. How often is it counted by $|A|+|B|+|C|-|A\\cap B|-|A\\cap C|-|B\\cap C|$?",
           "choices": [
-            "30",
-            "40",
-            "50",
-            "60"
+            "Not at all",
+            "Three times",
+            "Twice",
+            "Once"
+          ],
+          "answer": 0,
+          "explain": "$3-3=0$. So we must add $|A\\cap B\\cap C|$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "An element lies in exactly four of the sets $A_1,\\dots,A_n$. How often is it counted by the sum over the pairs, $\\sum_{i\\lt j}|A_i\\cap A_j|$?",
+          "choices": [
+            "$4$ times",
+            "Twice",
+            "$8$ times",
+            "$6$ times"
+          ],
+          "answer": 3,
+          "explain": "It is counted once for each pair of the four sets, and $\\binom42=6$.",
+          "hint": "How many pairs of these four sets are there?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many permutations of $1,2,3,4$ have exactly one number at its own place?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "Choose this number in $4$ ways. The other three must form a derangement, and $D_3=2$. So $4\\cdot2=8$.",
+          "hint": "First choose the number that stays. What must the others do?"
+        },
+        {
+          "type": "mcq",
+          "q": "$1000$ people take their hats at random. Which statement about the chance that nobody gets their own hat is true?",
+          "choices": [
+            "It is nearly $0$, because there are so many people.",
+            "It is about $0.37$.",
+            "It is nearly $1$, because each single hat is unlikely.",
+            "It is exactly $\\frac1{1000}$."
           ],
           "answer": 1,
-          "explain": "Divisible by 2: 50; by 5: 20; by both (i.e. by 10): 10. So divisible by 2 or 5 is $50+20-10=60$, and the complement is $100-60=40$.",
-          "hint": "Count the bad set, subtract from $100$."
+          "explain": "$\\frac{D_n}{n!}$ is near $\\frac1e\\approx0.368$ already for small $n$. Each person has a smaller chance, but there are more people.",
+          "hint": "Look at the table of $\\frac{D_n}{n!}$."
         }
       ]
     },
@@ -73,33 +134,71 @@
       "title": "Generating functions",
       "questions": [
         {
-          "type": "numeric",
-          "q": "What is the coefficient of $x^4$ in $(1-x)^{-1} = \\sum_{n\\ge 0} x^n$?",
+          "type": "mcq",
+          "q": "Which sequence has the generating function $\\frac1{1-x}$?",
+          "choices": [
+            "$1,0,0,0,\\dots$",
+            "$1,1,1,1,\\dots$",
+            "$1,-1,1,-1,\\dots$",
+            "$0,1,2,3,\\dots$"
+          ],
           "answer": 1,
-          "tol": 0,
-          "explain": "Every coefficient of the geometric series $\\sum x^n$ is $1$.",
-          "hint": "It is the geometric series."
+          "explain": "$(1-x)(1+x+x^2+\\cdots)=1$."
         },
         {
           "type": "numeric",
-          "q": "Compute the Catalan number $C_4 = \\frac{1}{5}\\binom{8}{4}$.",
+          "q": "What is the coefficient of $x^3$ in $(1+x+x^2+x^3+\\cdots)^2$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$1\\cdot1$ for each of the pairs $0+3$, $1+2$, $2+1$, $3+0$."
+        },
+        {
+          "type": "numeric",
+          "q": "The Catalan numbers begin with $1,1,2,5$. What is $C_4$?",
           "answer": 14,
-          "tol": 0,
-          "explain": "$\\binom{8}{4} = 70$, so $C_4 = 70/5 = 14$. The first Catalan numbers are $1, 1, 2, 5, 14, 42, \\ldots$.",
-          "hint": "$\\binom{8}{4}=70$, divide by $5$."
+          "tol": 0.000001,
+          "explain": "$C_4=1\\cdot5+1\\cdot2+2\\cdot1+5\\cdot1=14$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The sequence $1,2,4,8,\\dots$ is given by $a_0=1$ and $a_n=2a_{n-1}$. What is its generating function?",
+          "choices": [
+            "$1-2x$",
+            "$\\frac2{1-x}$",
+            "$\\frac1{1-x^2}$",
+            "$\\frac1{1-2x}$"
+          ],
+          "answer": 3,
+          "explain": "$(1-2x)A(x)=1$, since $a_n-2a_{n-1}=0$ for $n\\ge1$.",
+          "hint": "By which polynomial must we multiply so that only $1$ is left?"
         },
         {
           "type": "mcq",
-          "q": "Which functional equation does the Catalan generating function $C(x) = \\sum_{n\\ge 0} C_n x^n$ satisfy?",
+          "q": "$A(x)$ is the generating function of $a_0,a_1,a_2,\\dots$. To which sequence does $\\frac{A(x)}{1-x}$ belong?",
           "choices": [
-            "$C(x) = 1 + x C(x)$",
-            "$C(x) = 1 + x C(x)^2$",
-            "$C(x) = x + C(x)^2$",
-            "$C(x) = 1/(1 - x C(x))$"
+            "$a_0,a_0+a_1,a_0+a_1+a_2,\\dots$",
+            "$a_0,a_1-a_0,a_2-a_1,\\dots$",
+            "$0,a_0,a_1,a_2,\\dots$",
+            "$a_0,a_0a_1,a_0a_1a_2,\\dots$"
+          ],
+          "answer": 0,
+          "explain": "Multiplying by $1+x+x^2+\\cdots$ adds up all coefficients up to the place $n$.",
+          "hint": "Write $\\frac1{1-x}$ as a series and multiply."
+        },
+        {
+          "type": "mcq",
+          "q": "In the equation $C(x)=1+x\\,C(x)^2$, where does the factor $x$ come from?",
+          "choices": [
+            "From the empty path",
+            "From the first step up and its step down, which do not belong to the two smaller paths",
+            "From the two smaller paths, which are equal",
+            "It makes the series converge."
           ],
           "answer": 1,
-          "explain": "The recurrence $C_{n+1}=\\sum_{k=0}^n C_k C_{n-k}$ becomes $C(x) - 1 = x\\,C(x)^2$, i.e. $C(x) = 1 + x C(x)^2$. Solving gives $C(x) = (1-\\sqrt{1-4x})/(2x)$.",
-          "hint": "A Dyck path is empty, or starts with an up-step, then a Dyck path, then a down-step, then a Dyck path."
+          "explain": "A path with $2(n+1)$ steps gives two paths with $2n$ steps together. The power of $x$ counts pairs of steps, so one $x$ is left.",
+          "hint": "Count the steps before and after the path is taken apart."
         }
       ]
     },
@@ -108,32 +207,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "How many inversions does the permutation $\\sigma = (3, 1, 4, 2)$ in one-line notation have? (An inversion is a pair $i\\lt j$ with $\\sigma(i) > \\sigma(j)$.)",
-          "answer": 3,
-          "tol": 0,
-          "explain": "Inverted pairs: $(3,1), (3,2), (4,2)$. Total $= 3$.",
-          "hint": "List all $i\\lt j$ where $\\sigma(i) > \\sigma(j)$."
+          "q": "How many inversions does the order $3\\ 1\\ 2$ have?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The pairs $3,1$ and $3,2$."
         },
         {
           "type": "numeric",
-          "q": "How many descents does $\\sigma = (2, 4, 1, 3, 5)$ have? (A descent is a position $i$ with $\\sigma(i) > \\sigma(i+1)$.)",
-          "answer": 1,
-          "tol": 0,
-          "explain": "Compare adjacent: $2<4$, $4>1$ (descent at $i=2$), $1<3$, $3<5$. One descent.",
-          "hint": "Look at adjacent positions."
+          "q": "How many descents does the order $2\\ 4\\ 1\\ 5\\ 3$ have?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "After $4$ comes $1$, and after $5$ comes $3$."
         },
         {
           "type": "mcq",
-          "q": "What is $\\sum_{k=1}^n c(n,k)$ where $c(n,k)$ is the number of permutations of $[n]$ with exactly $k$ cycles?",
+          "q": "What are the cycles of the order $2\\ 3\\ 1$, where $1$ goes to $2$, $2$ to $3$ and $3$ to $1$?",
           "choices": [
-            "$2^n$",
-            "$n!$",
-            "$n^n$",
-            "$\\binom{2n}{n}$"
+            "$(1)(2)(3)$",
+            "$(1\\ 2)(3)$",
+            "$(1\\ 2\\ 3)$",
+            "$(1\\ 3)(2)$"
           ],
-          "answer": 1,
-          "explain": "Every permutation has some number of cycles, so summing over $k$ recovers $|S_n| = n!$. Equivalently, $\\sum_k c(n,k) x^k = x(x+1)(x+2)\\cdots(x+n-1)$ specialised at $x=1$.",
-          "hint": "Each permutation gets counted once."
+          "answer": 2,
+          "explain": "We go from $1$ to $2$, from there to $3$, and back to $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many permutations of $1,2,3,4$ have exactly one inversion?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "It is the coefficient of $q$ in $(1+q)(1+q+q^2)(1+q+q^2+q^3)$. These orders come from one swap of two neighbours.",
+          "hint": "Take $q$ from one factor and $1$ from the others."
+        },
+        {
+          "type": "mcq",
+          "q": "An order of $1,\\dots,n$ has $v$ inversions. We write it backwards. How many inversions has the new order?",
+          "choices": [
+            "$v$",
+            "$n-v$",
+            "$\\binom n2-v$",
+            "$0$"
+          ],
+          "answer": 2,
+          "explain": "For each of the $\\binom n2$ pairs exactly one of the two orders has an inversion.",
+          "hint": "What happens to one single pair?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many permutations of $1,2,3,4$ have exactly one cycle?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "It is the coefficient of $x$ in $x(x+1)(x+2)(x+3)$, and this is $1\\cdot2\\cdot3=6$.",
+          "hint": "Find the coefficient of $x$ in the product."
         }
       ]
     },
@@ -142,37 +269,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Compute $p(5)$, the number of partitions of $5$.",
+          "q": "What is $p(5)$, the number of partitions of $5$?",
           "answer": 7,
-          "tol": 0,
-          "explain": "The partitions of $5$ are: $5$, $4{+}1$, $3{+}2$, $3{+}1{+}1$, $2{+}2{+}1$, $2{+}1{+}1{+}1$, $1{+}1{+}1{+}1{+}1$. Seven of them.",
-          "hint": "List them by largest part."
+          "tol": 0.000001,
+          "explain": "$5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+1+1+1$ and $1+1+1+1+1$."
         },
         {
           "type": "mcq",
-          "q": "Euler's generating function for $p(n)$ is:",
+          "q": "What is the mirror image of the partition $4+1$?",
           "choices": [
-            "$\\sum_{n\\ge 0} p(n) q^n = \\prod_{k\\ge 1}(1 - q^k)$",
-            "$\\sum_{n\\ge 0} p(n) q^n = \\prod_{k\\ge 1}(1 - q^k)^{-1}$",
-            "$\\sum_{n\\ge 0} p(n) q^n = \\prod_{k\\ge 1}(1 + q^k)$",
-            "$\\sum_{n\\ge 0} p(n) q^n = \\sum_{k\\ge 1} q^k/(1 - q^k)$"
+            "$2+1+1+1$",
+            "$1+4$",
+            "$3+2$",
+            "$1+1+1+1+1$"
           ],
-          "answer": 1,
-          "explain": "Each part of size $k$ may be used $0, 1, 2, \\ldots$ times, contributing the geometric series $1 + q^k + q^{2k} + \\cdots = (1-q^k)^{-1}$. The product over $k$ gives Euler's product.",
-          "hint": "Geometric series for each part size."
+          "answer": 0,
+          "explain": "The columns of the diagram have the lengths $2,1,1,1$."
         },
         {
           "type": "mcq",
-          "q": "Euler's identity says: partitions of $n$ into distinct parts are equinumerous with partitions of $n$ into…",
+          "q": "Which product is the generating function for partitions into parts $1$ and $2$ only?",
           "choices": [
-            "even parts",
-            "odd parts",
-            "parts $\\equiv \\pm 1 \\pmod{5}$",
-            "parts at most $\\sqrt{n}$"
+            "$(1+q)(1+q^2)$",
+            "$\\frac1{1-q-q^2}$",
+            "$\\frac1{1-q^2}$",
+            "$\\frac1{(1-q)(1-q^2)}$"
+          ],
+          "answer": 3,
+          "explain": "There is one factor for each size that is allowed."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which partitions does the product $(1+q)(1+q^2)(1+q^3)\\cdots$ count?",
+          "choices": [
+            "Partitions with at most two parts",
+            "Partitions in which all parts are different",
+            "All partitions",
+            "Partitions with odd parts only"
           ],
           "answer": 1,
-          "explain": "The generating-function proof: $\\prod_k (1+q^k) = \\prod_k \\frac{1-q^{2k}}{1-q^k} = \\prod_k \\frac{1}{1-q^{2k-1}}$ (the even factors cancel). The right-hand side counts partitions into odd parts.",
-          "hint": "$1+q^k = (1-q^{2k})/(1-q^k)$."
+          "explain": "From the factor $1+q^k$ we take the part $k$ or not. So no part appears twice.",
+          "hint": "How often can the part $k$ be used?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many partitions of $6$ have largest part $3$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$3+3$, $3+2+1$ and $3+1+1+1$. By the mirror these are as many as the partitions of $6$ with exactly three parts: $4+1+1$, $3+2+1$ and $2+2+2$.",
+          "hint": "After the first part $3$, how can the rest be written?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which partition of $9$ has two parts that differ by less than $2$, so that it is not of the first kind in the theorem of Rogers and Ramanujan?",
+          "choices": [
+            "$8+1$",
+            "$5+3+1$",
+            "$6+3$",
+            "$5+4$"
+          ],
+          "answer": 3,
+          "explain": "$5-4=1$. In the other three partitions all differences are at least $2$.",
+          "hint": "Compare neighbouring parts."
         }
       ]
     },
@@ -180,38 +340,66 @@
       "title": "Bijective proofs",
       "questions": [
         {
-          "type": "numeric",
-          "q": "How many triangulations does a convex hexagon have? (Use $C_4$.)",
-          "answer": 14,
-          "tol": 0,
-          "explain": "Triangulations of a convex $(n+2)$-gon are counted by $C_n$. A hexagon has $n+2 = 6$, so $n = 4$ and $C_4 = 14$.",
-          "hint": "$C_n$ counts triangulations of an $(n+2)$-gon."
-        },
-        {
           "type": "mcq",
-          "q": "Which family is NOT counted by Catalan numbers $C_n$?",
+          "q": "What must we show if we want to prove that a rule from $X$ to $Y$ is a bijection?",
           "choices": [
-            "Dyck paths from $(0,0)$ to $(2n, 0)$",
-            "Triangulations of a convex $(n+2)$-gon",
-            "Permutations of $[n]$ avoiding the pattern $231$",
-            "Set partitions of $[n]$"
-          ],
-          "answer": 3,
-          "explain": "All but the last are Catalan. Set partitions of $[n]$ are counted by the Bell number $B_n$, not the Catalan number. ($B_4 = 15 \\ne 14 = C_4$.)",
-          "hint": "Set partitions are counted by Bell numbers."
-        },
-        {
-          "type": "mcq",
-          "q": "The RSK correspondence is a bijection between matrices with non-negative integer entries and:",
-          "choices": [
-            "pairs $(P, Q)$ of standard Young tableaux of the same shape",
-            "pairs $(P, Q)$ of semistandard Young tableaux of the same shape",
-            "single semistandard Young tableaux",
-            "permutations of $[n]$"
+            "That $X$ and $Y$ are finite",
+            "That there is a way back, and that both round trips lead to the start",
+            "That the rule is easy to compute",
+            "That each element of $X$ has a partner"
           ],
           "answer": 1,
-          "explain": "RSK in full generality bijects $\\mathbb{Z}_{\\ge 0}$-matrices with pairs of semistandard tableaux of the same shape. Restricted to permutation matrices it gives the Robinson–Schensted bijection between $S_n$ and pairs of standard Young tableaux of the same shape.",
-          "hint": "Matrices have repeated entries, so the tableaux are semistandard."
+          "explain": "If each element has only some partner, two elements could share it, or an element of $Y$ could be left over."
+        },
+        {
+          "type": "numeric",
+          "q": "In how many ways can a pentagon be cut into triangles by diagonals that do not cross?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "A pentagon has $3+2$ corners, and $C_3=5$. Each time two diagonals start at one of the five corners."
+        },
+        {
+          "type": "numeric",
+          "q": "How many diagonals are needed to cut a convex polygon with $10$ corners into triangles?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "There are $8$ triangles. Each diagonal makes one part more, so we need $7$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The triangle at the base of a triangulation has nothing on its left. How does the path begin?",
+          "choices": [
+            "Up, up",
+            "Down, up",
+            "This cannot be known.",
+            "Up, down"
+          ],
+          "answer": 3,
+          "explain": "The left polygon gives the empty path. So after “up” comes “down” at once.",
+          "hint": "Which path belongs to “nothing”?"
+        },
+        {
+          "type": "mcq",
+          "q": "A path has the form “up, $P$, down, $Q$”, where $P$ has $6$ steps and $Q$ has $4$ steps. How many triangles does the triangulation have, and how many of them are to the left of the triangle at the base?",
+          "choices": [
+            "$6$ in all, $3$ on the left",
+            "$5$ in all, $3$ on the left",
+            "$12$ in all, $6$ on the left",
+            "$6$ in all, $2$ on the left"
+          ],
+          "answer": 0,
+          "explain": "Each triangle gives two steps. $P$ gives $3$ triangles, $Q$ gives $2$, and there is the triangle at the base.",
+          "hint": "How many steps does one triangle give?"
+        },
+        {
+          "type": "numeric",
+          "q": "The partitions of $4$ have $1,3,2,3,1$ standard Young tableaux. What is the sum of the squares of these numbers?",
+          "answer": 24,
+          "tol": 0.000001,
+          "explain": "$1+9+4+9+1=24=4!$, as the pairing of Robinson and Schensted says.",
+          "hint": "You can add, or use the theorem."
         }
       ]
     }

@@ -131,6 +131,42 @@ test('targets: onSelect runs after the new goal is checked, so a redraw shows th
   assert.deepEqual(log, ['setup b', 'check b', 'draw 1']);
 });
 
+// A button that hides itself, or is replaced, hands its focus on: otherwise the
+// next Tab starts again from the top of the page.
+test('commit: focus stays in the panel through reveal and "ask again", also when the widget rebuilds the panel', () => {
+  for (const rebuild of [false, true]) {
+    const w = boot('widget-teach.js'), d = w.document, host = d.getElementById('h');
+    const build = () => {
+      host.innerHTML = '';
+      w.MVTeach.commit(host, { prompt: 'q', options: [{ value: 1, label: 'a' }, { value: 2, label: 'b' }], answer: () => 1, onHide: () => { if (rebuild) build(); } });
+    };
+    build();
+    btns(w, '.mv-choice')[0].click();
+    const press = (sel) => { const b = d.querySelector(sel); b.focus(); b.click(); };
+    press('.mv-commit-reveal');
+    assert.equal(d.activeElement, d.querySelector('.mv-commit-again'));
+    press('.mv-commit-again');
+    assert.ok(host.contains(d.activeElement) && !d.activeElement.hidden, `rebuild ${rebuild}: focus left the panel`);
+    d.activeElement.blur();
+    const at = d.activeElement;
+    build();
+    assert.equal(d.activeElement, at, 'a rebuild the reader did not ask for takes no focus');
+  }
+});
+
+test('targets: calling a goal impossible and going to the next goal keep the focus on a button that shows', () => {
+  const w = boot('widget-teach.js'), d = w.document;
+  w.MVTeach.targets('#h', { state: () => 0, targets: [
+    { goal: 'no', impossible: true, check: () => 'never' }, { goal: 'yes', check: () => 'not yet' }] });
+  const [imp, next] = [d.querySelector('.mv-linkbtn'), d.querySelector('.mv-targets-next')];
+  imp.focus(); imp.click();
+  assert.equal(d.activeElement, next);
+  next.click();
+  assert.equal(d.activeElement, imp);
+  imp.click();
+  assert.equal(d.activeElement, btns(w, '.mv-target-tab')[1]);
+});
+
 test('boundary: records the crossing once and keeps it after returning inside', () => {
   const w = boot('widget-teach.js');
   const st = { x: 1 };

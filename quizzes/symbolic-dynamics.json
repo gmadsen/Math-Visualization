@@ -1,0 +1,342 @@
+{
+  "topic": "symbolic-dynamics",
+  "quizzes": {
+    "sd-shifts": {
+      "title": "Shift spaces and their entropy",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many words of the length $3$ occur in the golden mean shift, where $11$ is forbidden?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$000$, $001$, $010$, $100$ and $101$.",
+          "hint": "Write down all eight words, and remove those with $11$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the entropy of the full shift with $4$ symbols?",
+          "choices": [
+            "$4$",
+            "$0$",
+            "$\\log4$"
+          ],
+          "answer": 2,
+          "explain": "There are $4^n$ words of the length $n$, and $\\tfrac1n\\log4^n=\\log4$.",
+          "hint": "Count the words of the length $n$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which set of sequences is <em>not</em> a shift space?",
+          "choices": [
+            "the sequences with exactly one $1$",
+            "the constant sequences",
+            "the sequences without the word $101$"
+          ],
+          "answer": 0,
+          "explain": "Shift such a sequence far away. The limit is $\\dots000\\dots$, and it has no $1$. So the set is not closed.",
+          "hint": "Which of these sets is not closed?"
+        }
+      ]
+    },
+    "sd-finite-type": {
+      "title": "Shifts of finite type",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A graph has the matrix $\\begin{pmatrix}0&3\\\\3&0\\end{pmatrix}$. What is $\\lambda$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "The eigenvalues are $3$ and $-3$.",
+          "hint": "How many choices are there at each step?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the entry $(1,2)$ of $A^5$ count?",
+          "choices": [
+            "the walks of the length $5$ from vertex $1$ to vertex $2$",
+            "the arrows from $1$ to $2$ in five graphs",
+            "the closed walks of the length $5$"
+          ],
+          "answer": 0,
+          "explain": "Each product of five entries belongs to one way through the graph.",
+          "hint": "Look at $A^2$ first."
+        },
+        {
+          "type": "mcq",
+          "q": "Which number is not a Perron number?",
+          "choices": [
+            "$2$",
+            "$\\tfrac{1+\\sqrt5}2$",
+            "$\\sqrt2$"
+          ],
+          "answer": 2,
+          "explain": "Its conjugate $-\\sqrt2$ has the same absolute value.",
+          "hint": "Compare each number with its conjugates."
+        }
+      ]
+    },
+    "sd-periodic": {
+      "title": "The zeta function of a shift",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many points with $\\sigma^3x=x$ does the full shift with two symbols have?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "A word of the length $3$ is repeated, and there are $2^3$ such words.",
+          "hint": "Choose three symbols and repeat them."
+        },
+        {
+          "type": "mcq",
+          "q": "A shift has $\\zeta(t)=\\tfrac1{1-3t}$. How many fixed points does it have?",
+          "choices": [
+            "$3$",
+            "$1$",
+            "$9$"
+          ],
+          "answer": 0,
+          "explain": "$\\log\\zeta(t)=3t+\\dots$, and the coefficient of $t$ is $p_1$.",
+          "hint": "Compare with the full shift."
+        },
+        {
+          "type": "numeric",
+          "q": "The golden mean shift has $p_1=1$ and $p_2=3$. What is $p_3$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$p_3=p_2+p_1$, because $\\lambda^3=\\lambda^2+\\lambda$ for both eigenvalues.",
+          "hint": "The points come from the words $000$, $001$, $010$ and $100$."
+        }
+      ]
+    },
+    "sd-sofic": {
+      "title": "Sofic shifts and sliding block codes",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which word is forbidden in the even shift?",
+          "choices": [
+            "$1001$",
+            "$10001$",
+            "$11$"
+          ],
+          "answer": 1,
+          "explain": "There are three zeros between the ones.",
+          "hint": "Count the zeros between the ones."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the even shift not of finite type?",
+          "choices": [
+            "It has too many symbols for a finite graph.",
+            "It has no periodic points except the fixed ones.",
+            "No finite list of forbidden words is enough."
+          ],
+          "answer": 2,
+          "explain": "The word $10^n1$ for a large odd $n$ contains no shorter forbidden word.",
+          "hint": "How much memory is needed after many zeros?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the theorem of Curtis, Hedlund and Lyndon say about a continuous map that commutes with the shift?",
+          "choices": [
+            "Each new symbol depends only on a window of fixed length.",
+            "It has an inverse, which is continuous as well.",
+            "It sends each point to a point that is fixed by the shift."
+          ],
+          "answer": 0,
+          "explain": "It is a sliding block code.",
+          "hint": "What does the word sliding mean?"
+        }
+      ]
+    },
+    "sd-sturmian": {
+      "title": "Sturmian sequences",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many different words of the length $10$ does a Sturmian sequence have?",
+          "answer": 11,
+          "tol": 1e-06,
+          "explain": "$n+1=11$.",
+          "hint": "Use $p(n)=n+1$."
+        },
+        {
+          "type": "mcq",
+          "q": "A sequence that is infinite in both directions has exactly $5$ different words of the length $6$. What follows?",
+          "choices": [
+            "It is periodic.",
+            "It is Sturmian.",
+            "It is constant."
+          ],
+          "answer": 0,
+          "explain": "$p(6)=5\\le6$, so the theorem of Morse and Hedlund applies.",
+          "hint": "Compare the number of words with the length."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the next word after $10110$, if $1$ is replaced by $10$ and $0$ by $1$?",
+          "choices": [
+            "$1011010$",
+            "$10110101$",
+            "$10101101$"
+          ],
+          "answer": 1,
+          "explain": "$1\\to10$, $0\\to1$, $1\\to10$, $1\\to10$, $0\\to1$ gives $10\\,1\\,10\\,10\\,1$.",
+          "hint": "Replace the letters one after the other."
+        }
+      ]
+    },
+    "sd-coding": {
+      "title": "Coding maps by symbols",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many points $x$ in $[0,1)$ satisfy $T^3(x)=x$ for $T(x)=2x$ modulo $1$?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "$8x-x$ is an integer, so $x=\\tfrac j7$ with $j=0,\\dots,6$.",
+          "hint": "Solve $8x=x+j$ with an integer $j$."
+        },
+        {
+          "type": "mcq",
+          "q": "How does one get a point with a dense orbit?",
+          "choices": [
+            "Take a rational number with a very large denominator.",
+            "Write all finite words one after the other as digits.",
+            "Take $x=0$ and change finitely many digits."
+          ],
+          "answer": 1,
+          "explain": "Then the orbit comes near every point, because every beginning occurs.",
+          "hint": "Which beginnings of digits must occur in the orbit?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which points does a horseshoe describe by sequences in $\\{0,1\\}^{\\mathbb Z}$?",
+          "choices": [
+            "the fixed points and nothing else",
+            "all points of the plane, except the origin",
+            "the points that stay in the square for all times"
+          ],
+          "answer": 2,
+          "explain": "At each time, in the past and in the future, the symbol says in which part of the square the point is.",
+          "hint": "Why are the sequences infinite in both directions?"
+        }
+      ]
+    },
+    "sd-conjugacy": {
+      "title": "Conjugacy of shifts of finite type",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "$A=\\begin{pmatrix}1&2\\end{pmatrix}\\begin{pmatrix}1\\\\1\\end{pmatrix}$. Which matrix gives a conjugate shift?",
+          "choices": [
+            "$\\begin{pmatrix}1&2\\\\1&2\\end{pmatrix}$",
+            "$\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}$",
+            "$(2)$"
+          ],
+          "answer": 0,
+          "explain": "This is the product in the other order. Both give the full shift with three symbols.",
+          "hint": "Compute $SR$."
+        },
+        {
+          "type": "mcq",
+          "q": "What did Kim and Roush show about Williams’s conjecture?",
+          "choices": [
+            "It is false: shift equivalence is weaker than conjugacy.",
+            "It is true.",
+            "It is true only for irreducible graphs."
+          ],
+          "answer": 0,
+          "explain": "They found counterexamples in 1992 and in 1999.",
+          "hint": "Read the paragraph after the definition of shift equivalence."
+        },
+        {
+          "type": "mcq",
+          "q": "Two shifts have the same entropy. What follows?",
+          "choices": [
+            "They are conjugate, because the entropy decides everything.",
+            "They have the same graph, only with other names for the vertices.",
+            "Not much alone: they may even have different numbers of fixed points."
+          ],
+          "answer": 2,
+          "explain": "See the example with $\\zeta(t)=\\tfrac1{1-2t}$ and $\\tfrac1{1-4t^2}$.",
+          "hint": "Think of the graph without loops in section 3."
+        }
+      ]
+    },
+    "sd-automata": {
+      "title": "Cellular automata",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Which number has the rule that copies the left neighbour, $f(a,b,c)=a$?",
+          "answer": 240,
+          "tol": 1e-06,
+          "explain": "$f=1$ for the four numbers $4a+2b+c=4,5,6,7$, and $2^4+2^5+2^6+2^7=240$.",
+          "hint": "Add $2^{4a+2b+c}$ for all $(a,b,c)$ with $a=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "A cellular automaton on $\\mathbb Z$ is injective. What follows?",
+          "choices": [
+            "It changes nothing.",
+            "It is a shift.",
+            "It is surjective."
+          ],
+          "answer": 2,
+          "explain": "This follows from the Garden of Eden theorem.",
+          "hint": "Think of the third goal of the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "What is undecidable?",
+          "choices": [
+            "whether a finite graph has an infinite walk",
+            "whether a shift of finite type on $\\mathbb Z^2$ is empty",
+            "whether a rule in dimension $1$ is surjective"
+          ],
+          "answer": 1,
+          "explain": "This is Berger’s theorem.",
+          "hint": "Is it a question about the line or about the plane?"
+        }
+      ]
+    },
+    "sd-open": {
+      "title": "Open questions on shifts",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "For which groups did Gromov and Weiss prove that injective automata are surjective?",
+          "choices": [
+            "for all groups",
+            "only for $\\mathbb Z$",
+            "for sofic groups"
+          ],
+          "answer": 2,
+          "explain": "These are the groups that can be approximated by finite permutations.",
+          "hint": "Read the second point of the list."
+        },
+        {
+          "type": "mcq",
+          "q": "Which case of Furstenberg’s question on measures is open?",
+          "choices": [
+            "measures with atoms",
+            "measures of the entropy $0$",
+            "measures of positive entropy"
+          ],
+          "answer": 1,
+          "explain": "Rudolph proved the case of positive entropy in 1990.",
+          "hint": "Which case did Rudolph prove?"
+        },
+        {
+          "type": "numeric",
+          "q": "Suppose that a colouring of $\\mathbb Z^2$ has $N$ different $4\\times5$ patterns. Up to which $N$ does the theorem of Cyr and Kra give a period?",
+          "answer": 10,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{mn}2=\\tfrac{20}2=10$.",
+          "hint": "Use $\\tfrac{mn}2$."
+        }
+      ]
+    }
+  }
+}

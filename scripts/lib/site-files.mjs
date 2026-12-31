@@ -10,9 +10,7 @@ import { join, relative } from 'node:path';
 // dropped too: actions/upload-pages-artifact excludes those anyway (tar
 // --exclude=.[^/]*), and doing it here keeps a local build identical to what
 // is deployed. scripts/ is build-time only and no served page links into it
-// (validate-built-site would catch one that did). CLAUDE.md is a symlink to
-// AGENTS.md; upload-pages-artifact archives with --dereference, so serving it
-// would just publish a second copy.
+// (validate-built-site would catch one that did). Keep the legacy symlink exclusion for older checkouts.
 // app/, service/ and compose.yaml are the web app's sources (app/README.md):
 // build-site.mjs takes what the site serves from app/dist, never from app/.
 const EXCLUDED_PREFIXES = ['scripts/', 'app/', 'service/'];

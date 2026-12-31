@@ -11,7 +11,7 @@
         "bounded-operators-fa",
         "spectrum-classification"
       ],
-      "blurb": "For $T\\in B(H)$, $\\sigma(T)=\\{\\lambda\\in\\mathbb{C} : T-\\lambda I \\text{ is not invertible}\\}$ is a non-empty compact subset of the closed disk of radius $\\|T\\|$, decomposing into point, continuous, and residual parts.",
+      "blurb": "The spectrum of $T$ is the set of all $\\lambda$ for which $T-\\lambda I$ has no bounded inverse. It is compact and not empty. It contains the eigenvalues, but also other points: for multiplication by $x$ on $L^2[0,1]$ it is $[0,1]$, and there is no eigenvalue.",
       "tags": [
         "compactness",
         "classification"
@@ -25,7 +25,7 @@
         "st-bounded-operators-spectrum",
         "adjoint-hilbert"
       ],
-      "blurb": "Self-adjoint operators have $\\sigma(T)\\subset\\mathbb{R}$, and the spectral radius equals the operator norm: $r(T)=\\|T\\|$. Residual spectrum is empty.",
+      "blurb": "The spectrum of a bounded self-adjoint operator is real and consists of approximate eigenvalues. The norm is the largest $|\\lambda|$ in the spectrum, and the norm of $(T-\\lambda I)^{-1}$ is $1$ divided by the distance to the spectrum.",
       "tags": [
         "classification"
       ]
@@ -39,7 +39,7 @@
         "banach-hilbert-spaces",
         "lin-spectral-theorem"
       ],
-      "blurb": "A compact self-adjoint operator $K$ on a separable Hilbert space admits an orthonormal eigenbasis $(\\varphi_n)$ with real eigenvalues $\\lambda_n\\to 0$, and $K=\\sum_n\\lambda_n\\langle\\varphi_n,\\cdot\\rangle\\varphi_n$.",
+      "blurb": "A compact self-adjoint operator has an orthonormal basis of eigenvectors, and its eigenvalues tend to $0$. This solves boundary value problems such as $-u''=f$ by a series.",
       "tags": [
         "compactness",
         "classification"
@@ -54,7 +54,7 @@
         "cstar-basics",
         "lebesgue-measure"
       ],
-      "blurb": "Every bounded self-adjoint operator $T$ admits a unique projection-valued measure $E$ on $\\sigma(T)$ such that $T=\\int_{\\sigma(T)}\\lambda\\,dE_\\lambda$, giving a continuous functional calculus $f\\mapsto f(T)$.",
+      "blurb": "Each bounded self-adjoint operator has a unique projection-valued measure $E$ with $T=\\int\\lambda\\,dE(\\lambda)$. For a vector $x$ it gives a measure on the spectrum, and it defines $f(T)$ for bounded functions $f$. Equivalently, $T$ is multiplication by a function on some $L^2$ space.",
       "tags": [
         "classification",
         "duality"
@@ -67,7 +67,7 @@
       "prereqs": [
         "st-spectral-theorem-bounded"
       ],
-      "blurb": "Densely defined closed operators (Laplacian, momentum, position) admit a spectral resolution $T=\\int\\lambda\\,dE_\\lambda$ on their domain; Stone's theorem then identifies self-adjoint $T$ with strongly continuous unitary groups $e^{itT}$.",
+      "blurb": "Operators such as $-i\\frac d{dx}$ are defined only on a dense domain, and the domain decides if they are self-adjoint. By Stone's theorem the self-adjoint operators $A$ are exactly those that generate a motion $e^{-itA}$ by unitary operators.",
       "tags": [
         "classification"
       ]
@@ -79,7 +79,7 @@
       "prereqs": [
         "st-unbounded-operators"
       ],
-      "blurb": "Observables in QM are self-adjoint operators whose spectra are measurable energies; eigenvalue problems for elliptic PDE invoke the compact spectral theorem; Fourier transform diagonalizes translation-invariant operators."
+      "blurb": "In quantum mechanics the spectrum of a self-adjoint operator gives the possible results of a measurement, and the spectral measure gives their probabilities. The heat, wave and Schrödinger equations are solved by functions of the Laplacian."
     },
     {
       "id": "st-compact-fredholm",
@@ -89,7 +89,7 @@
         "st-spectral-theorem-compact",
         "compact-operators"
       ],
-      "blurb": "Compact operators $K$ are norm-limits of finite-rank ones; for any $\\lambda\\ne 0$, $T-\\lambda I$ with $T=K$ is Fredholm of index $0$, so $\\dim\\ker(K-\\lambda I)=\\dim\\mathrm{coker}(K-\\lambda I)$ — the dichotomy \"$Kx-\\lambda x=y$ is solvable iff $y\\perp\\ker(K^*-\\bar\\lambda)$.\"",
+      "blurb": "For compact $K$ and $\\lambda\\ne0$ the operator $K-\\lambda I$ behaves like a square matrix. In general the index $\\dim\\ker T-\\dim\\ker T^*$ of a Fredholm operator does not change under compact perturbations. For a Toeplitz operator it counts the turns of a curve.",
       "tags": [
         "compactness",
         "duality"
@@ -102,7 +102,7 @@
       "prereqs": [
         "st-compact-fredholm"
       ],
-      "blurb": "Singular values $s_n(T)$ filter $B(H)$ into ideals: $\\mathcal{S}_2$ (Hilbert–Schmidt, $\\sum s_n^2<\\infty$) and $\\mathcal{S}_1$ (trace-class, $\\sum s_n<\\infty$). The trace $\\operatorname{tr}(T)=\\sum\\langle Te_n,e_n\\rangle$ is basis-independent on $\\mathcal{S}_1$, $\\mathcal{S}_2$ is itself a Hilbert space, and $\\mathcal{S}_1$ is the predual of $B(H)$.",
+      "blurb": "The singular values of a compact operator measure its size. If their sum is finite, the operator has a trace. If the sum of their squares is finite, it is a Hilbert–Schmidt operator, for example an integral operator with a kernel in $L^2$.",
       "tags": [
         "compactness",
         "duality"
@@ -116,7 +116,7 @@
         "st-unbounded-operators",
         "pde-laplace-equation"
       ],
-      "blurb": "For the Dirichlet Laplacian $-\\Delta$ on a bounded domain $\\Omega\\subset\\mathbb{R}^d$, the eigenvalue counting function $N(\\lambda)=\\#\\{\\lambda_n\\le\\lambda\\}$ satisfies $N(\\lambda)\\sim\\frac{\\omega_d|\\Omega|}{(2\\pi)^d}\\lambda^{d/2}$ — so the leading-order asymptotics recover the volume and dimension. \"Hearing the shape of a drum\" asks how much more the spectrum tells you.",
+      "blurb": "The number of eigenvalues $\\le\\lambda$ of the Laplacian on a plane region grows like the area times $\\frac\\lambda{4\\pi}$. For a rectangle this is a count of points in a quarter of an ellipse.",
       "tags": [
         "compactness"
       ]

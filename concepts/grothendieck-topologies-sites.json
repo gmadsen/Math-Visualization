@@ -11,7 +11,7 @@
         "categories-morphisms",
         "presheaf-functor"
       ],
-      "blurb": "A sieve on $c$ is a downward-closed family of arrows into $c$ — equivalently a subfunctor of the representable presheaf $h_c$. Sieves are the building blocks of Grothendieck topologies and play the role that open covers do for ordinary topology.",
+      "blurb": "A sieve on $c$ is a set of arrows with target $c$ that contains with $f$ also every composite $fg$. It is the same thing as a subfunctor of $\\operatorname{Hom}(-,c)$. For open sets: a family that contains with $V$ also every smaller open set.",
       "tags": [
         "foundation",
         "descent"
@@ -24,7 +24,7 @@
       "prereqs": [
         "sieves"
       ],
-      "blurb": "A Grothendieck topology on $C$ assigns to each object $c$ a collection of \"covering\" sieves, satisfying maximality, stability under pullback, and a transitivity axiom. The data $(C, J)$ is called a site; sheaves on a site generalize sheaves on a topological space.",
+      "blurb": "A Grothendieck topology says which sieves cover an object. The maximal sieve covers, pullbacks of covering sieves cover, and a sieve covers if it does so on each member of a covering sieve. A category with such a topology is a site.",
       "tags": [
         "descent"
       ]
@@ -37,7 +37,7 @@
         "grothendieck-topology",
         "etale-morphism"
       ],
-      "blurb": "The small Zariski site of a scheme has open immersions for covers; the étale site loosens to surjective étale maps; the fpqc site is even coarser. Each gives a different sheaf theory — Zariski-locally trivial $\\ne$ étale-locally trivial, the difference detecting Galois descent.",
+      "blurb": "On a scheme we can cover by open subsets (Zariski), by étale maps, or by flat maps (fppf, fpqc). Each step has more covers. The equation $x^n=1$ splits on an étale cover if $n$ is invertible, but often on no open cover.",
       "tags": [
         "descent",
         "classification"
@@ -51,7 +51,7 @@
         "grothendieck-topology",
         "sheafification-functor"
       ],
-      "blurb": "A sheaf on $(C, J)$ is a presheaf $F$ such that for every covering sieve $S$ of $c$, $F(c)$ is the limit of $F$ over $S$. The sheafification functor is the left adjoint of the inclusion of sheaves into presheaves; it averages a presheaf over all covering sieves.",
+      "blurb": "A presheaf on a site is a sheaf if every matching family on a covering sieve comes from exactly one element. Sheafification is left adjoint to the inclusion of sheaves into presheaves, and it preserves finite limits.",
       "tags": [
         "descent",
         "universal-property"
@@ -65,7 +65,7 @@
         "sheaves-on-a-site",
         "topos-definition"
       ],
-      "blurb": "The category $\\mathrm{Sh}(C, J)$ of sheaves on a site is a Grothendieck topos — a particular kind of elementary topos that has all small colimits and a small generating set. Every Grothendieck topos arises this way (Giraud's theorem).",
+      "blurb": "The sheaves on a small site form a Grothendieck topos. It has all limits and colimits, and closed sieves classify subsheaves. The theorem of Giraud describes such categories without a site.",
       "tags": [
         "classification"
       ]
@@ -78,7 +78,7 @@
         "topos-of-sheaves",
         "geometric-morphisms-intro"
       ],
-      "blurb": "A continuous map of sites $f\\colon (D, K) \\to (C, J)$ induces a geometric morphism $\\mathrm{Sh}(D, K) \\to \\mathrm{Sh}(C, J)$. This is how site theory provides examples of geometric morphisms: pullback along $f$ on the level of sites pulls sheaves back.",
+      "blurb": "A geometric morphism is a pair of functors $f^*$ and $f_*$, where $f^*$ is left adjoint to $f_*$ and preserves finite limits. A functor between sites that preserves finite limits and covers gives one in the opposite direction.",
       "tags": [
         "functoriality"
       ]

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Unit tests for js/page-helpers.js, the globals every topic page's widget scripts call.
-// ABOUTME: Runs the real file (and the pinned KaTeX auto-render) in jsdom; focus is setMathHTML.
+// ABOUTME: Runs the real file (and the pinned KaTeX auto-render) in jsdom; setMathHTML, and playback on the widgets that use it.
 //
 // setMathHTML(el, html) has two regimes a widget hits in practice: its first
 // render runs while the page parses, before the deferred KaTeX scripts load
@@ -13,6 +13,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+
+import { readTopicPage } from './lib/site-files.mjs';
 
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(scriptsDir, '..');
@@ -77,3 +79,128 @@ test('the other helpers still load: SVG builds namespaced elements', () => {
   assert.equal(el.namespaceURI, 'http://www.w3.org/2000/svg');
   assert.equal(el.getAttribute('r'), '3');
 });
+
+// playback: the clock, the frame rate, the viewport and the tab are all driven by hand.
+function stage(html, script, hz) {
+  const dom = new JSDOM(`<!doctype html><body>${html}</body>`, { runScripts: 'outside-only' });
+  const w = dom.window;
+  let now = 0, id = 0, frames = new Map(), hidden = false, observers = [];
+  w.requestAnimationFrame = (fn) => { frames.set(++id, fn); return id; };
+  w.cancelAnimationFrame = (k) => { frames.delete(k); };
+  w.IntersectionObserver = class {
+    constructor(cb) { this.cb = cb; }
+    observe() { observers.push(this); }
+    disconnect() { observers = observers.filter((o) => o !== this); }
+  };
+  Object.defineProperty(w.document, 'hidden', { get: () => hidden });
+  w.eval(HELPERS + '\n' + script);
+  return {
+    w, $: (s) => w.document.querySelector(s), loops: () => frames.size,
+    run(ms, rate = hz) {
+      for (let k = Math.round(ms * rate / 1000); k > 0; k--) {
+        now += 1000 / rate;
+        const due = [...frames.values()];
+        frames = new Map();
+        for (const fn of due) fn(now);
+      }
+    },
+    inView(v) { for (const o of [...observers]) o.cb([{ isIntersecting: v }]); },
+    hide(v) { hidden = v; w.document.dispatchEvent(new w.Event('visibilitychange')); },
+    input(sel, v) { const e = this.$(sel); e.value = v; e.dispatchEvent(new w.Event('input', { bubbles: true })); },
+  };
+}
+// The widget as its page ships it: markup and driving script from the rendered page.
+function pageWidget(topic, id, hz = 60) {
+  const doc = new JSDOM(readTopicPage(repoRoot, topic)).window.document;
+  const control = doc.querySelector(`#${id} input[type=range]`).id;
+  const script = [...doc.querySelectorAll('script:not([src])')].find((s) => s.textContent.includes(control) && s.textContent.includes('playback('));
+  return stage(doc.getElementById(id).outerHTML, script.textContent, hz);
+}
+// Two small figures that use playback in its two ways: smooth motion, and steps with an end and a reset.
+const EXAMPLES = [
+  {
+    name: 'smooth motion', at: (s) => +s.$('#pos').value,
+    html: '<div id="w"><svg id="fig"></svg><input type="range" id="pos" min="0" max="1000" value="0"><button id="go">play</button></div>',
+    script: `let x = 0;
+      playback($('#go'), { figure: $('#fig'), slider: $('#pos'), frame: (dt) => { x = Math.min(1000, x + 40 * dt); $('#pos').value = x; return x < 1000; } });`,
+  },
+  {
+    name: 'steps', at: (s) => +s.$('#out').textContent,
+    html: '<div id="w"><svg id="fig"></svg><span id="out">0</span><button id="go">play</button><button id="reset">reset</button></div>',
+    script: `let n = 0;
+      const show = (k) => { n = k; $('#out').textContent = n; };
+      const player = playback($('#go'), { figure: $('#fig'), every: 40, onStart: () => { if (n >= 140) show(0); }, step: () => { show(n + 1); return n < 140; } });
+      $('#reset').addEventListener('click', () => { player.pause(); show(0); });`,
+  },
+];
+for (const { name, html, script, at } of EXAMPLES) {
+  const play = '#go';
+  test(`playback, ${name}: the same distance in the same time at 60 and 120 Hz`, () => {
+    const [a, b] = [60, 120].map((hz) => {
+      const s = stage(html, script, hz), from = at(s);
+      s.$(play).click(); s.run(800);
+      return at(s) - from;
+    });
+    assert.ok(a > 10, `moved only ${a}`);
+    assert.ok(Math.abs(a - b) <= 1, `${a} at 60 Hz, ${b} at 120 Hz`);
+  });
+  test(`playback, ${name}: holds off screen and in a hidden tab, goes on without a jump, and keeps a pause`, () => {
+    const s = stage(html, script, 60);
+    s.$(play).click(); s.run(200);
+    for (const [leave, back] of [[() => s.inView(false), () => s.inView(true)], [() => s.hide(true), () => s.hide(false)]]) {
+      const left = at(s);
+      leave(); s.run(5000);
+      assert.equal(at(s), left);
+      assert.match(s.$(play).textContent, /pause/);
+      back(); s.run(50);
+      assert.ok(at(s) - left <= 3, `jumped from ${left} to ${at(s)}`);
+      s.run(200);
+      assert.ok(at(s) > left);
+    }
+    s.$(play).click();
+    const paused = at(s);
+    s.inView(false); s.hide(true); s.hide(false); s.inView(true); s.run(1000);
+    assert.equal(at(s), paused);
+    assert.equal(s.loops(), 0);
+  });
+}
+test('playback, steps: stops at the end, and reset stops it at the start', () => {
+  const { html, script, at } = EXAMPLES[1], s = stage(html, script, 60);
+  s.$('#go').click(); s.run(7000);
+  assert.deepEqual([at(s), s.$('#go').textContent, s.loops()], [140, 'play', 0]);
+  s.$('#go').click(); s.run(400);
+  assert.ok(at(s) > 5 && at(s) < 15, `replays from the start, at ${at(s)}`);
+  s.$('#reset').click(); s.run(1000);
+  assert.deepEqual([at(s), s.$('#go').textContent, s.loops()], [0, 'play', 0]);
+});
+
+for (const { id, slider, play, step, max } of [
+  { id: 'w-handles', slider: '#h-c', play: '#h-play', step: 1, max: 110 },
+  { id: 'w-cerf', slider: '#cf-t', play: '#cf-play', step: 2, max: 100 },
+]) {
+  test(`playback on morse-theory ${id}: moving the slider pauses it there, and play goes on from there`, () => {
+    const s = pageWidget('morse-theory', id);
+    const at = () => +s.$(slider).value;
+    for (const v of [10, max - step]) {
+      s.$(play).click(); s.run(500);
+      assert.equal(s.$(play).textContent, 'pause');
+      s.input(slider, v);
+      assert.deepEqual([at(), s.$(play).textContent, s.loops()], [v, 'play', 0]);
+      s.run(1000);
+      assert.equal(at(), v);
+      s.$(play).click();
+      assert.equal(s.loops(), 1);
+      s.run(100);
+      assert.equal(at(), v + step);
+      s.$(play).click();
+    }
+    s.$(play).click(); s.run(100);
+    s.$(slider).dispatchEvent(new s.w.Event('pointerdown'));
+    assert.equal(s.$(play).textContent, 'play', 'taking hold of the slider pauses before it moves');
+    s.input(slider, max);
+    s.$(play).click(); s.run(100);
+    assert.ok(at() < 0, 'play at the end starts again');
+    s.run(20000);
+    assert.deepEqual([at(), s.$(play).textContent, s.loops()], [max, 'play', 0]);
+  });
+}

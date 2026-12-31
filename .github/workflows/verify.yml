@@ -24,3 +24,31 @@ jobs:
       - name: Rebuild (no-fix — mirrors local rebuild --no-fix, strict)
         run: node scripts/rebuild.mjs --no-fix
 
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install script dependencies and build vendor modules
+        run: npm ci --prefix scripts && node scripts/build-vendor.mjs
+      - name: Install app dependencies
+        working-directory: app
+        run: npm ci
+      - name: Typecheck app and figure modules
+        working-directory: app
+        run: npm run check
+      - name: Run app unit tests
+        working-directory: app
+        run: npm test
+
+  service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v5
+      - name: Run service unit tests
+        working-directory: service
+        run: uv run pytest
+

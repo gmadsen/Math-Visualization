@@ -5,35 +5,66 @@
       "title": "Markov chains and transition matrices",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$P=\\begin{pmatrix}0.5&0.5\\\\0.25&0.75\\end{pmatrix}$. What is the probability to go from the first state to the second in two steps?",
+          "answer": 0.625,
+          "tol": 0.000001,
+          "explain": "$0.5\\cdot0.5+0.5\\cdot0.75=0.625$."
+        },
+        {
           "type": "mcq",
-          "q": "A row-stochastic matrix $P$ on a finite state space $S$ encodes a Markov chain. Which of the following must hold for every $i\\in S$?",
+          "q": "Which matrix can be a transition matrix?",
           "choices": [
-            "$\\sum_{j\\in S} P_{ij} = 1$ and $P_{ij}\\ge 0$",
-            "$\\sum_{i\\in S} P_{ij} = 1$ for every column $j$",
-            "$P$ is symmetric",
-            "$P$ is invertible"
+            "$\\begin{pmatrix}1.2&-0.2\\\\0&1\\end{pmatrix}$",
+            "$\\begin{pmatrix}0.5&0.7\\\\0.5&0.3\\end{pmatrix}$",
+            "$\\begin{pmatrix}0.5&0.5\\\\0.7&0.3\\end{pmatrix}$",
+            "$\\begin{pmatrix}0.5&0\\\\0&0.5\\end{pmatrix}$"
+          ],
+          "answer": 2,
+          "explain": "All entries must be $\\ge0$, and each row must have the sum $1$. The columns can have other sums."
+        },
+        {
+          "type": "mcq",
+          "q": "A walker follows a Markov chain and is now at $x$. What do we need to know for the probabilities of the next state?",
+          "choices": [
+            "Only the state $x$ and the matrix $P$",
+            "The whole way so far",
+            "The start and the number of steps",
+            "The state $x$ and the state before"
           ],
           "answer": 0,
-          "explain": "Row-stochastic means each row is a probability distribution over next states: nonneg entries summing to $1$. Column sums need not be $1$ (that would be doubly stochastic), and $P$ need not be symmetric or invertible."
+          "explain": "The row of $x$ in $P$ contains these probabilities."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "In the graph of the first figure (A, B, C joined to each other, then C–D and D–E) a walker starts at C. What is the probability to be at C after two steps?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "Each neighbour has the probability $\\frac13$. From A and from B the walker goes to C with $\\frac12$, and from D with $\\frac12$. So $\\frac13\\cdot\\frac12\\cdot3=\\frac12$.",
+          "hint": "Add over the three places where the walker can be after one step."
+        },
+        {
+          "type": "mcq",
+          "q": "We throw a coin many times. Let $X_n$ be the number of heads in the throws $n$ and $n+1$. Why is $X_1,X_2,\\dots$ not a Markov chain?",
+          "choices": [
+            "$X_n$ takes three values.",
+            "$X_n$ and $X_{n+2}$ are independent.",
+            "The probabilities of $X_n$ change with $n$.",
+            "After $X_n=1$ it matters for the next value which of the two throws was a head, and the values before can say this."
+          ],
+          "answer": 3,
+          "explain": "For example, after $X_1=2$ and $X_2=1$ we know that throw $3$ is a tail. After $X_1=0$ and $X_2=1$ we know that it is a head.",
+          "hint": "What do we learn about throw $n+1$ from the values up to $X_n$?"
         },
         {
           "type": "numeric",
-          "q": "For the chain with $P=\\begin{pmatrix}0.5&0.5\\\\0.25&0.75\\end{pmatrix}$, compute the $(1,2)$ entry of $P^2$ (probability of going $1\\to 2$ in two steps).",
-          "answer": 0.625,
-          "tol": 0.005,
-          "explain": "$(P^2)_{12} = P_{11}P_{12}+P_{12}P_{22} = 0.5\\cdot 0.5 + 0.5\\cdot 0.75 = 0.25+0.375 = 0.625$."
-        },
-        {
-          "type": "mcq",
-          "q": "What does the Markov property $\\mathbb{P}(X_{n+1}=y\\mid X_0,\\ldots,X_n)=\\mathbb{P}(X_{n+1}=y\\mid X_n)$ assert?",
-          "choices": [
-            "the past and future are independent given the present",
-            "the chain is stationary",
-            "successive states are independent",
-            "the transition probabilities are time-dependent"
-          ],
-          "answer": 0,
-          "explain": "The Markov / memoryless property: conditional on the current state $X_n$, the future is independent of the past $X_0,\\ldots,X_{n-1}$. Stationarity is a separate condition (time-homogeneity)."
+          "q": "A chain has two states and changes the state in each step with the probability $0.1$. What is the probability that after two steps it is in the state in which it began?",
+          "answer": 0.82,
+          "tol": 0.000001,
+          "explain": "Either no change, $0.9^2=0.81$, or two changes, $0.1^2=0.01$.",
+          "hint": "There are two ways to be back."
         }
       ]
     },
@@ -41,35 +72,66 @@
       "title": "Stationary distributions",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A probability vector $\\pi$ is stationary for $P$ when:",
-          "choices": [
-            "$\\pi P = \\pi$",
-            "$P\\pi = \\pi$",
-            "$\\pi^\\top P\\pi = 1$",
-            "$P$ has $\\pi$ as a column"
-          ],
-          "answer": 0,
-          "explain": "Stationarity: applying one step leaves the distribution unchanged. As a row vector, $\\pi P=\\pi$. (Equivalently $P^\\top\\pi^\\top=\\pi^\\top$, but the right-multiplication form is the convention.)"
+          "type": "numeric",
+          "q": "$P=\\begin{pmatrix}0.6&0.4\\\\0.2&0.8\\end{pmatrix}$. What is $\\pi$ of the first state, for the stationary distribution $\\pi$?",
+          "answer": 0.3333333333333333,
+          "tol": 0.002,
+          "explain": "For two states, $\\pi_1\\cdot0.4=\\pi_2\\cdot0.2$. So $\\pi=(\\frac13,\\frac23)$."
         },
         {
           "type": "numeric",
-          "q": "Two-state chain with $P=\\begin{pmatrix}0.6&0.4\\\\0.2&0.8\\end{pmatrix}$. Solve $\\pi P=\\pi$ for $\\pi_1$ (mass on state 1).",
-          "answer": 0.3333,
-          "tol": 0.005,
-          "explain": "$0.6\\pi_1+0.2(1-\\pi_1)=\\pi_1$ gives $0.2=0.6\\pi_1$, so $\\pi_1=1/3$. Check: $\\pi_2=2/3$, and $0.4\\cdot 1/3 + 0.8\\cdot 2/3 = 2/3$."
+          "q": "A connected graph has $15$ edges, and the point $x$ has $6$ neighbours. What is $\\pi(x)$ for the simple random walk?",
+          "answer": 0.2,
+          "tol": 0.000001,
+          "explain": "$\\frac{d_x}{2m}=\\frac6{30}$."
         },
         {
           "type": "mcq",
-          "q": "A chain on $\\{1,2,3,4\\}$ has two closed classes $\\{1,2\\}$ and $\\{3,4\\}$, each with its own stationary distribution. How many stationary distributions does the full chain have?",
+          "q": "A graph has two parts that are not connected with each other, and each part has at least one edge. How many stationary distributions does the simple random walk have?",
           "choices": [
-            "exactly one",
-            "exactly two",
-            "infinitely many — a one-parameter family of convex combinations",
-            "none, because the chain is reducible"
+            "None",
+            "Infinitely many",
+            "Exactly two",
+            "Exactly one"
           ],
-          "answer": 2,
-          "explain": "Each closed class contributes a stationary $\\pi^{(k)}$; any convex combination $\\alpha\\pi^{(1)}+(1-\\alpha)\\pi^{(2)}$, $\\alpha\\in[0,1]$, is also stationary. Uniqueness needs irreducibility."
+          "answer": 1,
+          "explain": "Each part has its own stationary distribution, and we can mix the two in any proportion."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A knight stands in a corner of an empty chessboard and makes random moves, each possible move with the same probability. The graph of the moves has $168$ edges, and from the corner there are $2$ moves. After how many moves is the knight back on average?",
+          "answer": 168,
+          "tol": 0.000001,
+          "explain": "$\\pi(\\text{corner})=\\frac2{336}$, and the mean time to return is $\\frac1\\pi=168$.",
+          "hint": "Use $\\pi(x)=\\frac{d_x}{2m}$ and the theorem on the first return."
+        },
+        {
+          "type": "mcq",
+          "q": "All columns of the transition matrix of an irreducible chain with $n$ states have the sum $1$ too. What is the stationary distribution?",
+          "choices": [
+            "It depends on the entries of $P$.",
+            "The uniform distribution",
+            "All the probability is at one state.",
+            "There is none."
+          ],
+          "answer": 1,
+          "explain": "$\\sum_x\\frac1nP_{xy}=\\frac1n$. Because the chain is irreducible, there is no other one.",
+          "hint": "Put $\\pi(x)=\\frac1n$ into $\\sum_x\\pi(x)P_{xy}=\\pi(y)$."
+        },
+        {
+          "type": "mcq",
+          "q": "A walker on a ring with $5$ places goes one place to the right with the probability $\\frac23$ and one to the left with $\\frac13$. What is true?",
+          "choices": [
+            "The uniform distribution is stationary, and the chain is reversible.",
+            "The uniform distribution is not stationary.",
+            "There are two stationary distributions.",
+            "The uniform distribution is stationary, but the chain is not reversible."
+          ],
+          "answer": 3,
+          "explain": "Each place gets $\\frac23\\cdot\\frac15+\\frac13\\cdot\\frac15=\\frac15$. But from $x$ to its right neighbour flows $\\frac2{15}$, and back flows only $\\frac1{15}$.",
+          "hint": "Check $\\pi P=\\pi$ and detailed balance separately."
         }
       ]
     },
@@ -77,35 +139,71 @@
       "title": "Mixing time",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$\\mu=(0.6,0.4)$ and $\\nu=(0.3,0.7)$. What is their total variation distance?",
+          "answer": 0.3,
+          "tol": 0.000001,
+          "explain": "$\\frac12(0.3+0.3)=0.3$."
+        },
+        {
           "type": "mcq",
-          "q": "Total variation distance between probability measures $\\mu,\\nu$ on a finite set is",
+          "q": "Two distributions have the total variation distance $1$. What does this mean?",
           "choices": [
-            "$\\tfrac{1}{2}\\sum_x|\\mu(x)-\\nu(x)|$",
-            "$\\sum_x \\mu(x)\\nu(x)$",
-            "$\\max_x \\mu(x)/\\nu(x)$",
-            "$\\sum_x (\\mu(x)-\\nu(x))^2$"
+            "No element has a positive probability for both.",
+            "They are equal.",
+            "One of them is uniform.",
+            "They differ at exactly one element."
           ],
           "answer": 0,
-          "explain": "$\\|\\mu-\\nu\\|_{\\mathrm{TV}}=\\tfrac{1}{2}\\sum_x|\\mu(x)-\\nu(x)|=\\sup_A|\\mu(A)-\\nu(A)|$. The factor of $\\tfrac{1}{2}$ converts the L¹ norm into the supremum-of-events characterisation."
+          "explain": "There is a set $A$ with $\\mu(A)=1$ and $\\nu(A)=0$. One draw tells us which distribution it was."
         },
+        {
+          "type": "mcq",
+          "q": "Which simple random walk does not come close to its stationary distribution, although it is irreducible?",
+          "choices": [
+            "On a triangle",
+            "On a ring with $7$ places",
+            "On a square",
+            "On five points that are all joined to each other"
+          ],
+          "answer": 2,
+          "explain": "On a square the walker is on one pair of opposite corners at even times and on the other pair at odd times. In the other graphs there is a round trip of odd length."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "If $\\mu=(0.6,0.4)$ and $\\nu=(0.3,0.7)$, what is $\\|\\mu-\\nu\\|_{\\mathrm{TV}}$?",
-          "answer": 0.3,
-          "tol": 0.005,
-          "explain": "$\\tfrac{1}{2}(|0.6-0.3|+|0.4-0.7|)=\\tfrac{1}{2}(0.3+0.3)=0.3$."
+          "q": "A deck of $4$ cards lies in a known order. We put the top card back at a random place, each of the $4$ places with the same probability. What is the distance from the uniform distribution on the $24$ orders after this one step?",
+          "answer": 0.8333333333333334,
+          "tol": 0.002,
+          "explain": "After one step $4$ orders are possible, each with the probability $\\frac14$. The best set $A$ consists of these $4$, and the distance is $1-\\frac4{24}=\\frac56$.",
+          "hint": "Which set $A$ of orders shows the difference best?"
         },
         {
           "type": "mcq",
-          "q": "The mixing time $t_{\\mathrm{mix}}(\\varepsilon)$ is defined as:",
+          "q": "$d(10)=\\frac14$ for some chain. What follows for $d(50)$?",
           "choices": [
-            "$\\min\\{t : \\max_x\\|P^t(x,\\cdot)-\\pi\\|_{\\mathrm{TV}}\\le\\varepsilon\\}$",
-            "the expected return time to the start",
-            "the period of the chain",
-            "$1/\\lambda_2$"
+            "$d(50)=\\frac1{20}$",
+            "$d(50)=0$",
+            "$d(50)\\le\\frac1{32}$",
+            "Nothing, it could be larger than $\\frac14$"
+          ],
+          "answer": 2,
+          "explain": "$t_{\\rm mix}\\le10$, and $d(5\\,t_{\\rm mix})\\le2^{-5}$. The distance never grows.",
+          "hint": "Use $d(k\\,t_{\\rm mix})\\le2^{-k}$."
+        },
+        {
+          "type": "mcq",
+          "q": "We add a rest of probability $\\frac12$ at each state to an irreducible chain $P$. Which statement is false?",
+          "choices": [
+            "The new chain always reaches a small distance faster than the old one.",
+            "The new chain is aperiodic.",
+            "The stationary distribution stays the same.",
+            "The new matrix is $\\frac12(I+P)$."
           ],
           "answer": 0,
-          "explain": "Mixing time is the first time the worst-case TV distance to $\\pi$ drops below $\\varepsilon$ (the convention $\\varepsilon=1/4$ or $1/(2e)$ is common). Return times and the spectral gap are related but distinct."
+          "explain": "For a chain that is already aperiodic, the rest usually makes it slower. The others are true: $\\pi\\cdot\\frac12(I+P)=\\pi$, and $P_{xx}\\gt0$ gives the period $1$.",
+          "hint": "Think of the ring with $5$ places in the figure."
         }
       ]
     },
@@ -113,35 +211,61 @@
       "title": "Spectral gap and rapid mixing",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A reversible chain has the eigenvalues $1,\\ 0.7,\\ 0.2,\\ -0.9$. What is its absolute spectral gap?",
+          "answer": 0.1,
+          "tol": 0.000001,
+          "explain": "The largest size besides the first is $|-0.9|=0.9$."
+        },
+        {
           "type": "mcq",
-          "q": "For a reversible irreducible aperiodic Markov chain with transition matrix $P$, the eigenvalues lie in $[-1,1]$ with $\\lambda_1=1$. The (absolute) spectral gap is",
+          "q": "An irreducible reversible chain has $\\lambda_2=0.999$. What can we say?",
           "choices": [
-            "$\\gamma_* = 1 - \\max(|\\lambda_2|,|\\lambda_n|)$",
-            "$\\lambda_2 - \\lambda_n$",
-            "$\\lambda_1 + \\lambda_2$",
-            "$1 - \\det(P)$"
+            "It has no stationary distribution.",
+            "It mixes in a few steps.",
+            "Its period is $2$.",
+            "It mixes slowly."
           ],
-          "answer": 0,
-          "explain": "The absolute gap is $1$ minus the second-largest eigenvalue in magnitude. The relevant nontrivial eigenvalues are $\\lambda_2$ (slow-mixing direction) and $\\lambda_n$ (parity / near-bipartite); both can be the bottleneck."
+          "answer": 3,
+          "explain": "$d(n)\\ge\\frac12\\cdot0.999^n$, so it needs at least about $700$ steps until $d(n)\\le\\frac14$."
         },
         {
           "type": "numeric",
-          "q": "A reversible chain has $\\lambda_2 = 0.9$ and $\\pi_{\\mathrm{min}}=0.01$. The spectral mixing-time bound is $t_{\\mathrm{mix}}(\\varepsilon)\\le\\frac{1}{1-\\lambda_2}\\log\\frac{1}{\\pi_{\\mathrm{min}}\\varepsilon}$. With $\\varepsilon=1/4$, give the bound (rounded to nearest integer).",
-          "answer": 60,
-          "tol": 2,
-          "explain": "$\\frac{1}{1-0.9}=10$, and $\\log\\frac{1}{0.01\\cdot 0.25}=\\log 400\\approx 5.99$, so $t_{\\mathrm{mix}}\\le 10\\cdot 5.99\\approx 60$."
+          "q": "The simple random walk on a ring with $8$ places. What is the eigenvalue of the wave $\\cos\\frac{2\\pi\\cdot2j}8$ (that is, $k=2$)?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "$\\cos\\frac{2\\pi\\cdot2}8=\\cos\\frac\\pi2=0$. The two neighbours cancel."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$P$ has the eigenvalue $-0.6$. We add a rest of probability $\\frac12$ at each state. What does this eigenvalue become?",
+          "answer": 0.2,
+          "tol": 0.000001,
+          "explain": "$\\frac12(1+(-0.6))=0.2$, with the same eigenvector.",
+          "hint": "The new matrix is $\\frac12(I+P)$."
         },
         {
           "type": "mcq",
-          "q": "If a chain has $\\lambda_2$ very close to $1$, what can you conclude about mixing?",
+          "q": "Two complete graphs with $100$ points each are joined by one edge. The walker rests half of the time. Why is the gap small?",
           "choices": [
-            "mixing is fast — close to one step",
-            "mixing is slow — there is a near-bottleneck and convergence to $\\pi$ takes order $1/(1-\\lambda_2)$",
-            "the chain is bipartite",
-            "the chain has no stationary distribution"
+            "There are many eigenvalues.",
+            "One half of the points has a very small flow to the other half.",
+            "$\\pi$ is not uniform.",
+            "The graph has a round trip of odd length."
           ],
           "answer": 1,
-          "explain": "$\\lambda_2\\to 1$ corresponds to a near-disconnection (Cheeger): a slowly-decaying mode persists for time $\\sim 1/(1-\\lambda_2)$, so mixing is slow. Bipartiteness is the $\\lambda_n=-1$ end."
+          "explain": "For $A$ one of the two graphs, $\\pi(A)=\\frac12$ and $Q(A)$ is only $\\frac12\\cdot\\frac1{2m}$ with $m=9901$. So $\\gamma\\le2\\Phi$ is tiny.",
+          "hint": "Look at the bottleneck."
+        },
+        {
+          "type": "numeric",
+          "q": "An irreducible reversible chain that rests half of the time has $\\pi_{\\mathrm{min}}=\\frac1{100}$ and $\\lambda_2=0.9$. Which upper bound does the theorem of this page give for $d(44)$? (Take $0.9^{44}=0.0097$.)",
+          "answer": 0.0485,
+          "tol": 0.001,
+          "explain": "$\\frac{\\lambda_*^n}{2\\sqrt{\\pi_{\\mathrm{min}}}}=\\frac{0.0097}{2\\cdot0.1}=0.0485$. Because of the rest no eigenvalue is negative, so $\\lambda_*=\\lambda_2$.",
+          "hint": "$\\sqrt{\\pi_{\\mathrm{min}}}=0.1$."
         }
       ]
     },
@@ -150,34 +274,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The coupling inequality says that for any coupling $(X_t,Y_t)$ of two copies of the chain with arbitrary starting laws,",
+          "q": "Two walkers of the same chain start at $x$ and $y$, and after $n$ steps they have met with the probability $0.9$. After they meet, they stay together. What follows?",
           "choices": [
-            "$\\|\\mathcal{L}(X_t)-\\mathcal{L}(Y_t)\\|_{\\mathrm{TV}}\\le \\mathbb{P}(X_t\\ne Y_t)$",
-            "$\\|\\mathcal{L}(X_t)-\\mathcal{L}(Y_t)\\|_{\\mathrm{TV}}=\\mathbb{P}(X_t=Y_t)$",
-            "$X_t$ and $Y_t$ become independent",
-            "the chains converge a.s. to the same value"
+            "$\\|P^n(x,\\cdot)-P^n(y,\\cdot)\\|=0.9$",
+            "$\\|P^n(x,\\cdot)-P^n(y,\\cdot)\\|\\le0.1$",
+            "$\\|P^n(x,\\cdot)-P^n(y,\\cdot)\\|\\ge0.1$",
+            "$P^n(x,\\cdot)=P^n(y,\\cdot)$"
           ],
-          "answer": 0,
-          "explain": "The fundamental coupling inequality: TV distance is bounded by the probability that the two copies have not yet met under the coupling. To prove rapid mixing, design a coupling under which meeting is fast."
+          "answer": 1,
+          "explain": "The distance is at most the probability that they have not met."
         },
         {
           "type": "numeric",
-          "q": "Lazy random walk on the hypercube $\\{0,1\\}^n$ with $n=10$: at each step, pick a coordinate uniformly and flip it with probability $1/2$. Coupon-collector heuristics give mixing time $\\Theta(n\\log n)$. Estimate $n\\log n$ for $n=10$ (use natural log, round to integer).",
-          "answer": 23,
-          "tol": 2,
-          "explain": "$n\\log n = 10\\ln 10\\approx 10\\cdot 2.30=23.0$. The standard coupling — couple coordinates as soon as both copies have updated each one — gives the upper bound $n\\log n + O(n)$ via coupon collector. The sharper $\\tfrac{1}{2}n\\log n$ cutoff (Aldous) requires different methods."
+          "q": "Two walkers on a ring with $10$ places move in turns, at the start $3$ places apart. How many steps does it take on average until they meet?",
+          "answer": 21,
+          "tol": 0.000001,
+          "explain": "$k(N-k)=3\\cdot7$."
         },
         {
           "type": "mcq",
-          "q": "Why does coupling only provide an upper bound on mixing time (and not also a matching lower bound)?",
+          "q": "Two walkers move with a rule that makes them meet very late. What does this say about the mixing time?",
           "choices": [
-            "any specific coupling overestimates the meeting time",
-            "the coupling inequality is tight: TV distance equals the meeting probability under some coupling",
-            "TV distance is symmetric, so couplings are useless for lower bounds",
-            "couplings only work for reversible chains"
+            "The chain mixes slowly.",
+            "The chain does not mix at all.",
+            "The chain is not reversible.",
+            "Nothing. Another rule can be much better."
           ],
-          "answer": 1,
-          "explain": "There exists an optimal coupling for which the inequality is an equality (Strassen / Aldous). But finding it is usually impossible, so a constructed coupling gives only an upper bound; lower bounds require different tools (conductance, distinguishing statistics)."
+          "answer": 3,
+          "explain": "A coupling gives only an upper bound. With the rule \"same steps\" the walkers on the ring never meet, but the walk mixes."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$X$ and $Y$ are the results of two throws of a die, but the second die is false: it shows $6$ with the probability $\\frac12$ and each other number with $\\frac1{10}$. What is the smallest possible value of $\\mathbb P(X\\ne Y)$ for a coupling?",
+          "answer": 0.3333333333333333,
+          "tol": 0.002,
+          "explain": "This is the total variation distance. Only $6$ is more probable for the false die, so it is $\\frac12-\\frac16=\\frac13$.",
+          "hint": "The best coupling reaches the total variation distance."
+        },
+        {
+          "type": "mcq",
+          "q": "A state is a row of $n$ bits. In each step we choose one of the $n$ positions at random and replace the bit there by a new random bit. Two walkers use the same position and the same new bit. When are they surely equal?",
+          "choices": [
+            "When each position has been chosen at least once",
+            "After $n$ steps",
+            "When one position has been chosen $n$ times",
+            "Never"
+          ],
+          "answer": 0,
+          "explain": "After a position has been chosen, both have the same bit there. As for the cards, this gives $d(t)\\le n\\,e^{-t/n}$.",
+          "hint": "What happens at one position?"
+        },
+        {
+          "type": "numeric",
+          "q": "We shuffle $20$ cards by moving a random card to the top. Which bound does $n\\,e^{-t/n}$ give for $d(t)$ after $t=100$ steps? (Take $e^{-5}=0.0067$.)",
+          "answer": 0.135,
+          "tol": 0.002,
+          "explain": "$20\\cdot e^{-5}\\approx0.135$.",
+          "hint": "$\\frac tn=5$."
         }
       ]
     },
@@ -185,35 +340,66 @@
       "title": "Markov-chain Monte Carlo",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In Metropolis–Hastings with target distribution $\\pi$ and proposal density $q(y\\mid x)$, the acceptance probability is",
-          "choices": [
-            "$\\min\\!\\big(1,\\;\\frac{\\pi(y)q(x\\mid y)}{\\pi(x)q(y\\mid x)}\\big)$",
-            "$\\pi(y)/\\pi(x)$",
-            "$q(y\\mid x)$",
-            "$1$ if $\\pi(y)>\\pi(x)$, else $0$"
-          ],
-          "answer": 0,
-          "explain": "Metropolis–Hastings acceptance ratio. The factor $q(x\\mid y)/q(y\\mid x)$ is the proposal-asymmetry correction; for symmetric proposals (Metropolis) it reduces to $\\pi(y)/\\pi(x)$. Detailed balance with $\\pi$ holds by construction."
+          "type": "numeric",
+          "q": "In the rule of Metropolis the walker is at $x$ with $w(x)=8$, and the proposal $y$ has $w(y)=2$. With which probability is it taken?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "$\\min\\bigl(1,\\frac28\\bigr)=\\frac14$."
         },
         {
           "type": "mcq",
-          "q": "Why is mixing time the relevant cost of MCMC sampling, rather than total runtime?",
+          "q": "Why can we use the rule of Metropolis if we do not know the sum of all weights?",
           "choices": [
-            "consecutive samples are correlated, so $t_{\\mathrm{mix}}$ steps yield $\\approx 1$ effectively independent draw",
-            "MCMC is always $O(1)$ per sample",
-            "the proposal density $q$ has cost $t_{\\mathrm{mix}}$",
-            "mixing time controls memory, not time"
+            "The sum is always $1$.",
+            "The walk computes the sum first.",
+            "Only the ratio of two weights is used, and the sum cancels.",
+            "The proposals do not depend on the weights."
           ],
-          "answer": 0,
-          "explain": "After $t_{\\mathrm{mix}}$ steps the chain has 'forgotten' its start — past samples are essentially unrelated to the current one. So drawing $N$ approximately-independent samples costs $\\sim N\\cdot t_{\\mathrm{mix}}$ chain steps."
+          "answer": 2,
+          "explain": "$\\frac{\\pi(y)}{\\pi(x)}=\\frac{w(y)}{w(x)}$."
+        },
+        {
+          "type": "mcq",
+          "q": "A proposal is rejected. What happens?",
+          "choices": [
+            "The walker goes back to the state before.",
+            "The step is not counted.",
+            "The walker stays, and the state counts once more.",
+            "The walker starts again."
+          ],
+          "answer": 2,
+          "explain": "Without counting the rest, the states with a large weight would appear too rarely."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "From the state $a$ only $b$ can be proposed, and from $b$ only $a$. The weights are $w(a)=1$ and $w(b)=4$. In the long run, which part of the steps from $b$ are rejected?",
+          "answer": 0.75,
+          "tol": 0.000001,
+          "explain": "The proposal to go from $b$ to $a$ is taken with the probability $\\frac14$.",
+          "hint": "Compute the probability with which the proposal is taken."
         },
         {
           "type": "numeric",
-          "q": "A symmetric Metropolis sampler targeting $\\pi(x)\\propto e^{-x^2/2}$ on $\\mathbb{R}$ proposes $y=x+\\eta$ with $\\eta\\sim\\mathcal{N}(0,1)$. From $x=0$, what is the acceptance probability for $y=2$? (Round to 3 decimals.)",
-          "answer": 0.135,
-          "tol": 0.005,
-          "explain": "$\\pi(2)/\\pi(0) = e^{-2}/e^0 = e^{-2}\\approx 0.135$. Symmetric proposal so the $q$-ratio is $1$; acceptance is $\\min(1,\\pi(y)/\\pi(x))=e^{-2}$."
+          "q": "$\\operatorname{Var}_\\pi(f)=4$ and $\\gamma=0.02$. How many steps does the theorem of this page need, so that the variance of the mean is at most $0.01$?",
+          "answer": 40000,
+          "tol": 0.000001,
+          "explain": "$\\frac2{0.02\\,t}\\cdot4\\le0.01$ gives $t\\ge40000$. Independent samples would need $400$.",
+          "hint": "Solve $\\frac2{\\gamma t}\\operatorname{Var}_\\pi(f)=0.01$ for $t$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the figure with two hills and jumps of length $1$, the mean over the first $20$ steps from the place $3$ is almost the same for each new walk. What does this show?",
+          "choices": [
+            "The mean is close to the mean of the target.",
+            "The chain has mixed.",
+            "The target is not stationary.",
+            "Only that the walks agree. All of them may have missed the other hill."
+          ],
+          "answer": 3,
+          "explain": "After $20$ steps the distance is still above $0.4$. We need walks with different starts, or a bound for the mixing time.",
+          "hint": "How much probability is on the right hill after $20$ steps?"
         }
       ]
     }

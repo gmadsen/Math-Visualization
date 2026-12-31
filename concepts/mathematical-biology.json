@@ -11,7 +11,7 @@
         "markov-chains",
         "random-variables"
       ],
-      "blurb": "Discrete-generation population of $2N$ haploid alleles: each generation, every offspring picks a parent uniformly at random from the previous generation. The allele-count $X_n\\in\\{0,1,\\dots,2N\\}$ is a Markov chain with transition $X_{n+1}\\mid X_n=k \\sim \\mathrm{Binomial}(2N,k/(2N))$; both endpoints $0$ and $2N$ are absorbing — every neutral allele eventually fixes or vanishes.",
+      "blurb": "In the model of Wright and Fisher each gene copies a parent chosen by chance. Without an advantage a gene wins with the probability $\\frac kN$, and the variety falls by the factor $1-\\frac1N$ in each generation.",
       "tags": [
         "foundation",
         "classification"
@@ -25,7 +25,7 @@
         "mb-wright-fisher",
         "sp-discrete-martingales"
       ],
-      "blurb": "Continuous-time analogue: at each event, one individual is chosen uniformly to die and one (possibly the same one) to reproduce. The allele frequency $p_n=X_n/(2N)$ is a martingale, so fixation probability from initial count $k$ is exactly $k/(2N)$. Cleaner formulas than Wright–Fisher with the same diffusion limit.",
+      "blurb": "In the model of Moran one gene is copied and one is removed in each step. A gene with the fitness $r$ wins from $k$ copies with the probability $\\frac{1-r^{-k}}{1-r^{-N}}$. Even a useful new gene is mostly lost.",
       "tags": [
         "foundation",
         "duality"
@@ -40,7 +40,7 @@
         "sc-sde-existence",
         "brownian-motion"
       ],
-      "blurb": "Rescale time by $2N$ generations and let $N\\to\\infty$ with selection $s=\\sigma/(2N)$: the allele-frequency process converges to the Kimura diffusion $dp_t=\\sigma p(1-p)\\,dt+\\sqrt{p(1-p)}\\,dW_t$, whose generator is $\\tfrac{1}{2}p(1-p)\\partial_p^2+\\sigma p(1-p)\\partial_p$. The dimensionless product $N\\!\\cdot\\! s$ — not $s$ alone — sets the regime: $|Ns|\\ll 1$ is drift-dominated, $|Ns|\\gg 1$ is selection-dominated.",
+      "blurb": "For large populations the share of a gene follows a stochastic differential equation that knows only $\\sigma=Ns$. The formula of Kimura gives the chance to win from each share.",
       "tags": [
         "completion",
         "classification"
@@ -54,7 +54,7 @@
         "mb-wright-fisher",
         "markov-chains"
       ],
-      "blurb": "Look backward in time: in a sample of $n$ lineages from a Wright–Fisher population of size $2N$, each pair coalesces independently at rate $1/(2N)$, so while $k$ lineages remain the next coalescence happens after an exponential time with mean $2N\\binom{k}{2}^{-1}$. In units of $2N$ generations, $\\mathbb{E}[T_{\\mathrm{MRCA}}]=2(1-1/n)$ — the genealogy is a random binary tree (a realisation of Kingman's $n$-coalescent).",
+      "blurb": "Back in time the lines of $n$ genes meet in pairs, and $k$ lines wait on average $\\frac2{k(k-1)}$ (unit: $N$ generations). The mean height of the tree is $2(1-\\frac1n)$.",
       "tags": [
         "duality",
         "completion"
@@ -68,7 +68,7 @@
         "dyn-phase-portraits",
         "dyn-fixed-linearization"
       ],
-      "blurb": "Deterministic ODE model: $\\dot x = ax - bxy$ (prey growth minus predation), $\\dot y = -cy + dxy$ (predator decay plus consumption). The non-trivial fixed point $(c/d,\\,a/b)$ is a centre; every orbit conserves $H(x,y)=d x - c\\ln x + b y - a\\ln y$, so solutions trace closed periodic curves in phase space — boom-and-bust cycles whose period depends on amplitude.",
+      "blurb": "Predators and prey after Lotka and Volterra: the paths are closed curves, because the quantity $H$ stays the same. The means over one turn do not depend on the start. A small hindrance of the prey destroys the closed curves.",
       "tags": [
         "foundation",
         "completion"
@@ -82,7 +82,7 @@
         "mb-lotka-volterra",
         "dyn-orbits-flows"
       ],
-      "blurb": "Frequency dynamics on the simplex: if $x_i$ is the share of strategy $i$ in a population playing payoff matrix $A$, then $\\dot x_i = x_i\\bigl(f_i(x) - \\bar f(x)\\bigr)$ with $f_i = (Ax)_i$ and $\\bar f = x^\\top A x$. Nash equilibria are exactly the rest points; rock-paper-scissors gives heteroclinic limit cycles around the barycentre. Bridges evolutionary biology to game theory.",
+      "blurb": "In the replicator equation a type grows if it does better than the mean. Nash equilibria are points of rest. In rock, paper, scissors the worth of a win decides between a balance, closed curves and dying out.",
       "tags": [
         "duality",
         "classification"
@@ -95,7 +95,7 @@
       "prereqs": [
         "mb-kimura-diffusion"
       ],
-      "blurb": "Recurrent deleterious mutation at rate $u$ per locus per generation is balanced by purifying selection of strength $s$: the equilibrium frequency of the deleterious allele is $\\hat q \\approx u/s$ (deterministic, $u\\ll s$), giving the Haldane–Muller principle that fitness load $L = \\bar w_{\\mathrm{max}}-\\bar w$ depends on $u$ alone, not on $s$. Mutational meltdown happens when $Ns\\ll 1$ kills the deterministic balance.",
+      "blurb": "Mutation makes harmful genes again and again, and selection removes them. At rest the share is $\\frac us$, and the loss of the mean fitness is $u$, however harmful the gene is.",
       "tags": [
         "completion"
       ]

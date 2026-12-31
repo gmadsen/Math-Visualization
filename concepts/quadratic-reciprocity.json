@@ -10,7 +10,7 @@
       "prereqs": [
         "sets-functions"
       ],
-      "blurb": "For p prime, the nonzero residues (Z/p)× form a cyclic group of order p-1 under multiplication. A primitive root g generates every nonzero residue as g, g^2, ..., g^{p-1} ≡ 1 — the cyclic structure that Legendre symbols and the entire reciprocity machinery rest on.",
+      "blurb": "For an odd prime $p$ the nonzero numbers modulo $p$ form a cyclic group: they are the powers of one number $g$, a primitive root. The squares are the even powers of $g$, so exactly half of the numbers are squares.",
       "tags": [
         "group-action",
         "foundation"
@@ -23,7 +23,7 @@
       "prereqs": [
         "multiplicative-group-mod-p"
       ],
-      "blurb": "For odd prime p, the symbol (a/p) detects whether a is a square mod p, taking values 1, -1, or 0.",
+      "blurb": "The symbol $\\left(\\frac ap\\right)$ is defined for an odd prime $p$. It is $1$ if $a$ is a square modulo $p$, $-1$ if it is not, and $0$ if $p$ divides $a$. It is multiplicative in $a$, and by Euler's criterion it is congruent to $a^{(p-1)/2}$.",
       "tags": [
         "classification",
         "group-action"
@@ -36,7 +36,7 @@
       "prereqs": [
         "legendre-symbol"
       ],
-      "blurb": "Explicit formulas for (-1/p) and (2/p) via p mod 4 and p mod 8 reduce many residue checks to parity facts.",
+      "blurb": "Let $p$ be an odd prime. The number $-1$ is a square modulo $p$ exactly for $p\\equiv1\\bmod4$, and $2$ is a square exactly for $p\\equiv\\pm1\\bmod8$. Square roots of $-1$ and $2$ come from elements of order $4$ and $8$.",
       "tags": [
         "classification"
       ]
@@ -48,7 +48,7 @@
       "prereqs": [
         "legendre-symbol"
       ],
-      "blurb": "The sign in (a/p) can be computed by counting how many multiples a,2a,...,(p-1)a/2 land past p/2.",
+      "blurb": "Reduce $a,2a,\\dots,\\frac{p-1}2a$ modulo $p$ and count how many of the remainders are larger than $\\frac p2$. The symbol of $a$ is $1$ if this number is even, and $-1$ if it is odd.",
       "tags": [
         "classification",
         "group-action"
@@ -60,12 +60,9 @@
       "anchor": "reciprocity",
       "prereqs": [
         "supplementary-laws-qr",
-        "gauss-lemma-qr",
-        "prime-ideals-factorization-ant",
-        "frobenius-element",
-        "splitting-types"
+        "gauss-lemma-qr"
       ],
-      "blurb": "For odd primes p,q: (p/q)(q/p)=(-1)^((p-1)(q-1)/4), exchanging residue problems between primes.",
+      "blurb": "For different odd primes $\\left(\\frac pq\\right)=\\left(\\frac qp\\right)$, except if both are $3$ modulo $4$: then the signs are opposite. The proof counts integer points in a rectangle on both sides of its diagonal.",
       "tags": [
         "duality"
       ]
@@ -77,7 +74,7 @@
       "prereqs": [
         "quadratic-reciprocity-law"
       ],
-      "blurb": "Extend (a/p) multiplicatively to odd composite n: reciprocity and both supplements survive, yielding a gcd-style O(log n) algorithm with no factoring required.",
+      "blurb": "The Jacobi symbol allows odd lower numbers that are not prime. All laws remain true, so we can calculate it like a greatest common divisor, without factoring. But the symbol $1$ no longer proves that $a$ is a square.",
       "tags": [
         "classification"
       ]

@@ -26,7 +26,7 @@ export function renderMarkup(params) {
   }
   // Empty bodyMarkup would render an invisible widget that still counts
   // toward audit-no-inline-widgets / stats-coverage — the exact silent-
-  // failure pattern CLAUDE.md forbids. bodyScript can be empty (static-
+  // failure pattern AGENTS.md forbids. bodyScript can be empty (static-
   // table widgets need no script) but markup cannot.
   if (params.bodyMarkup.trim() === '') {
     throw new Error(
