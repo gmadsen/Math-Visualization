@@ -93,7 +93,7 @@ export const FIGURES = {
   // Paths in the upper half-plane.
   halfplane: {
     height: 300,
-    desc: 'The upper half-plane with two points P and Q at the same small height, and a path that goes from P to a movable point M and on to Q. Faint circles have the same hyperbolic size everywhere. A higher path is shorter.',
+    desc: 'The upper half-plane with two points P and Q at the same small height, and a path that goes from P to a movable point M and on to Q. Faint circles have the same hyperbolic size everywhere. A path through larger heights can be shorter than the straight one.',
     draw(fig) {
       const Y = 1.35, P = fig.plane(290, 118, 80, 3, 1.42, true), s = (/** @type {Pt} */ z) => /** @type {Pt} */ ([z[0], z[1] - Y]), A = /** @type {Pt} */ ([-1.5, 0.5]), B = /** @type {Pt} */ ([1.5, 0.5]); let m = /** @type {Pt} */ ([0, 0.5]); const L = () => segment(A, m) + segment(m, B), change = () => { goals.update(); draw(); };
       function draw() {
