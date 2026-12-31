@@ -302,7 +302,6 @@ const BOOT_ONLY = [
   'build-a-formula',
   'complex-map-2d',
   'functional-equation-mirror',
-  'knot-crossing-toggle',
   'q-learning-grid-world',
   'sampling-box',
   'torus-orbit-explorer',
