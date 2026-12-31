@@ -749,6 +749,22 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Nonstandard analysis. The figure module js/figures/hyperreal-charts.mjs: a microscope, products, one piece decides, a walk.
+    page: 'nonstandard-analysis.html',
+    interact: [
+      { widget: 'w-zoom', keys: '#w-zoom-a', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'w-zoom', keys: '#w-zoom-z', press: Array(9).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-sizes', keys: '#w-sizes-c', press: Array(4).fill('ArrowRight'), verify: goalState('open') },
+      { widget: 'w-sizes', keys: '#w-sizes-q', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-vote', keys: '#w-vote-r', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-walk', keys: '#w-walk-e', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-bolzano', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-bolzano', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-zoom#1 met', 'goal w-sizes#1 met', 'goal w-vote#1 met', 'goal w-walk#1 met', 'prediction w-bolzano#2 correct'],
+    quiz: 'nsa-infinitesimals',
+  },
+  {
     // Inequalities. The figure module js/figures/inequality-charts.mjs: means, two areas, triples, averages.
     page: 'inequalities.html',
     interact: [
@@ -2463,6 +2479,7 @@ const PHONE_PAGES = [
   { page: 'topological-vector-spaces.html', phone: true, check: phoneWidthCheck },
   { page: 'hardy-spaces.html', phone: true, check: phoneWidthCheck },
   { page: 'inequalities.html', phone: true, check: phoneWidthCheck },
+  { page: 'nonstandard-analysis.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

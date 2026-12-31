@@ -1,0 +1,351 @@
+{
+  "topic": "nonstandard-analysis",
+  "title": "Nonstandard analysis",
+  "hero": "<section class=\"hero\">\n  <h1>Nonstandard analysis: calculus with infinitely small numbers</h1>\n  <p class=\"sub\">Leibniz computed with numbers that are smaller than each positive real number but not zero. One can build such numbers from sequences, and then limits become ordinary arithmetic.</p>\n</section>",
+  "sections": [
+    {
+      "id": "infinitesimals",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"infinitesimals\">\n<h2>1. Numbers that are infinitely small</h2>\n<p>Gottfried Wilhelm Leibniz computed with infinitely small quantities. To find the slope of $x^2$ he took a step $\\varepsilon$ that is not $0$ but smaller than each ordinary number:</p>\n$$\\frac{(x+\\varepsilon)^2-x^2}\\varepsilon=2x+\\varepsilon.$$\n<p>Then he left out $\\varepsilon$ and got $2x$. The results were right, but what is $\\varepsilon$? George Berkeley mocked it in 1734: such things were “the ghosts of departed quantities”. In the 19th century <a href=\"./real-analysis.html#real-continuity\">limits</a> took their place. In 1961 Abraham Robinson showed that the old way can be made exact, too. This page follows him.</p>\n<p>We need more numbers. Suppose that $^*\\mathbb R$ is a field with an order that contains $\\mathbb R$ and also other numbers. We will build one in section 3.</p>\n<div class=\"note\"><strong>Definition.</strong> A number $x\\in{}^*\\mathbb R$ is <strong>infinitesimal</strong> if $|x|\\lt r$ for each real $r\\gt0$. It is <strong>finite</strong> if $|x|\\lt r$ for some real $r$. Otherwise it is <strong>unlimited</strong>. We write $x\\approx y$, and say that $x$ is <strong>infinitely near</strong> to $y$, if $x-y$ is infinitesimal.</div>\n<p>The number $0$ is infinitesimal, but it is the only real one. If $\\varepsilon\\ne0$ is infinitesimal, then $1/\\varepsilon$ is unlimited, and the other way round. Sums and products of infinitesimal numbers are infinitesimal. A finite number times an infinitesimal one is infinitesimal.</p>\n<div class=\"note\"><strong>Theorem.</strong> Each finite $x\\in{}^*\\mathbb R$ is infinitely near to exactly one real number. It is called the <strong>standard part</strong> of $x$ and written $\\operatorname{st}(x)$.</div>\n<p><strong>Proof.</strong> The set of the real numbers $r\\lt x$ is not empty and has an upper bound in $\\mathbb R$. Let $s$ be its <a href=\"./real-analysis.html#real-numbers\">least upper bound</a>. If $|x-s|$ were larger than some real $d\\gt0$, then $s+d\\lt x$, so that $s$ is no upper bound, or $x\\lt s-d$, so that $s-d$ is a smaller one. Both are impossible. Two real numbers that are infinitely near to $x$ differ by a real infinitesimal number, and that is $0$. $\\square$</p>\n<p>So “leave out $\\varepsilon$” has an exact meaning: take the standard part. $\\operatorname{st}(2x+\\varepsilon)=2x$ for real $x$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-numbers\">Real numbers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./nonstandard-analysis.html#microscope\">Nonstandard analysis</a> · Derivatives under the infinitesimal microscope</div>\n    <div><a href=\"./nonstandard-analysis.html#sequences\">Nonstandard analysis</a> · Hyperreal numbers from sequences</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-infinitesimals",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-infinitesimals\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "microscope",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"microscope\">\n<h2>2. The microscope</h2>\n<p>Look at a curve near one of its points and enlarge the picture. A smooth curve looks more and more like a straight line. If one could enlarge it by the factor $1/\\varepsilon$ with an infinitesimal $\\varepsilon$, no real difference would be left. This is the derivative.</p>\n<div class=\"note\"><strong>Theorem</strong> (Robinson). Let $f$ be a real function near $a\\in\\mathbb R$.\n<ul>\n<li>$f$ is <strong>continuous</strong> at $a$ exactly if $f(x)\\approx f(a)$ for all $x\\approx a$.</li>\n<li>$f$ has the <strong>derivative</strong> $m$ at $a$ exactly if $\\operatorname{st}\\Bigl(\\dfrac{f(a+\\varepsilon)-f(a)}\\varepsilon\\Bigr)=m$ for all infinitesimal $\\varepsilon\\ne0$.</li>\n</ul></div>\n<p>Here $f$ is also applied to the new numbers; section 3 says how. The rules of calculus become short computations. For $h=fg$, for example, write $f(a+\\varepsilon)=f(a)+\\delta$ and $g(a+\\varepsilon)=g(a)+\\eta$. Then $\\dfrac{h(a+\\varepsilon)-h(a)}\\varepsilon=\\dfrac\\delta\\varepsilon g(a)+f(a)\\dfrac\\eta\\varepsilon+\\dfrac{\\delta\\eta}\\varepsilon$, and the last term is infinitesimal.</p>\n<p>In the figure you see the curve $y=|x^2-1|$. The pink window lies around the point with the coordinate $a$, and on the right it is enlarged. The dashed line is the tangent. A real microscope has only finite zooms, but you can see where the pictures go.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hyperreal-charts",
+          "params": {
+            "widgetId": "w-zoom",
+            "mode": "zoom",
+            "title": "What is left under the microscope?",
+            "hint": "choose the place $a$ and the zoom; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>One more word gets a simple meaning. A function is <a href=\"./real-analysis.html#uniform-convergence\">uniformly</a> continuous on an interval if $x\\approx y$ gives $f(x)\\approx f(y)$ for all numbers $x,y$ of the extended interval, not only near real ones. The function $x^2$ on $\\mathbb R$ fails this test. Take an unlimited $N$. Then $N$ and $N+\\frac1N$ are infinitely near, but their squares differ by $2+\\frac1{N^2}$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-differentiation\">Differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./nonstandard-analysis.html#proofs\">Nonstandard analysis</a> · Bolzano’s theorem on an infinitely fine grid</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-microscope",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-microscope\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sequences\">\n<h2>3. New numbers from sequences</h2>\n<p>Where do the new numbers come from? One builds the real numbers from sequences of fractions. In the same way one can build $^*\\mathbb R$ from sequences of real numbers. A sequence $x_1,x_2,x_3,\\dots$ stands for a number, which we write $[x_n]$. A real number $r$ is the constant sequence $r,r,r,\\dots$ We add and multiply term by term.</p>\n<p>When are two sequences the same number? It should not matter if we change finitely many terms. So we say:</p>\n<ul>\n<li>$[x_n]=[y_n]$ if $x_n=y_n$ for a <strong>large set</strong> of $n$,</li>\n<li>$[x_n]\\lt[y_n]$ if $x_n\\lt y_n$ for a large set of $n$.</li>\n</ul>\n<p>What a large set is will be the question of section 4. For now it is enough to know that a set is large if only finitely many numbers $n$ are missing in it. Then $[\\frac1n]$ is positive and infinitesimal: for each real $r\\gt0$ we have $\\frac1n\\lt r$ for all but finitely many $n$. And $[n]$ is unlimited.</p>\n<p>A function acts on the terms: $f([x_n])=[f(x_n)]$. A set $A\\subset\\mathbb R$ grows to the set $^*A$ of all $[x_n]$ with $x_n\\in A$ for a large set of $n$. So $^*\\mathbb N$ contains $\\mathbb N$ and the unlimited whole numbers, such as $[n]$ and $[n^2]$.</p>\n<p>In the figure $x=[n^p]$ and $y=[c\\,n^q]$. On the left you see the first $20$ terms, on the right those of the product. Terms larger than $8$ are left out.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hyperreal-charts",
+          "params": {
+            "widgetId": "w-sizes",
+            "mode": "sizes",
+            "title": "Infinitely small times infinitely large",
+            "hint": "choose $p$, $q$ and $c$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So there are many sizes of infinitesimal numbers. $[\\frac1{n^2}]$ is infinitely small even beside $[\\frac1n]$, because their quotient $[\\frac1n]$ is infinitesimal.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#equivalence\">Equivalence relations and quotients</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./nonstandard-analysis.html#ultrafilter\">Nonstandard analysis</a> · Free ultrafilters on the natural numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-sequences",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-sequences\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "ultrafilter",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"ultrafilter\">\n<h2>4. Which sets are large?</h2>\n<p>Take the sequence $1,-1,1,-1,\\dots$ It squares to $1$. A field has only two numbers whose square is $1$, so $[(-1)^n]$ must be $1$ or $-1$. We must decide: is the set of the even numbers large, or the set of the odd ones? Both cannot be, and one of them has to be. This holds for each set and its complement.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>free ultrafilter</strong> $U$ on $\\mathbb N$ is a collection of subsets of $\\mathbb N$, called large, with the following properties.\n<ul>\n<li>If $A$ and $B$ are large, then $A\\cap B$ is large.</li>\n<li>If $A$ is large and $A\\subset B$, then $B$ is large.</li>\n<li>For each $A\\subset\\mathbb N$ exactly one of the sets $A$ and $\\mathbb N\\setminus A$ is large.</li>\n<li>No finite set is large.</li>\n</ul></div>\n<p>Alfred Tarski proved in 1930 that there are such collections. The proof uses the <a href=\"./naive-set-theory.html#choice\">axiom of choice</a>. Nobody can write down an example, and there are very many. We fix one of them. With it $^*\\mathbb R$ is a field with an order. For example, let $[x_n]\\ne0$. Then $x_n\\ne0$ on a large set, and there we can take $\\frac1{x_n}$.</p>\n<p>If a large set is cut into finitely many pieces, exactly one of the pieces is large. In the figure we cut $\\mathbb N$ into six pieces by the remainder modulo $6$. You choose the remainder $r$ of the large piece. The sequence is $s_n=\\cos\\frac{\\pi kn}3$, which repeats after at most six terms. On the right you see it for $n=0,1,\\dots,17$, with the large piece in pink.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hyperreal-charts",
+          "params": {
+            "widgetId": "w-vote",
+            "mode": "vote",
+            "title": "One piece decides",
+            "hint": "choose the sequence with $k$ and the large piece with $r$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So each bounded sequence of real numbers gets a “limit”, the standard part of $[x_n]$. If the sequence converges, this is the ordinary limit. If not, it is one of its cluster points, and $U$ decides which one.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#choice\">Axiom of choice</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./nonstandard-analysis.html#transfer\">Nonstandard analysis</a> · The transfer principle of Łoś and Robinson</div>\n    <div><a href=\"./nonstandard-analysis.html#choice\">Nonstandard analysis</a> · Uniqueness of the hyperreal numbers and choice</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-ultrafilter",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-ultrafilter\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"transfer\">\n<h2>5. The transfer principle</h2>\n<p>Which laws of the real numbers hold for the new ones? Consider sentences that speak of numbers, with $+$, $\\cdot$, $\\lt$, with functions and sets that are named, and with “for all numbers” and “there is a number”. These are the sentences of <a href=\"./first-order-logic-and-completeness.html#semantics\">first-order logic</a>.</p>\n<div class=\"note\"><strong>Transfer principle</strong> (from a theorem of Jerzy Łoś, 1955). Such a sentence is true for $\\mathbb R$ exactly if it is true for $^*\\mathbb R$, when each function $f$ and each set $A$ in it is replaced by its extension.</div>\n<p>The reason is simple. A sentence about $[x_n],[y_n],\\dots$ is true exactly if it is true for $x_n,y_n,\\dots$ on a large set of $n$. The four properties of an ultrafilter are what one needs to carry this through “and”, “not” and “there is”.</p>\n<p><strong>Examples.</strong> “$\\sin^2x+\\cos^2x=1$ for all $x$” is transferred. So is “each number $x\\gt0$ lies between $n$ and $n+1$ for some whole $n\\ge0$, or is equal to $n$”. The $n$ is now taken from $^*\\mathbb N$ with $0$, and it can be unlimited.</p>\n<p>But one must be careful with sentences about <em>all sets</em>. “Each nonempty set with an upper bound has a least upper bound” is true for $\\mathbb R$. In $^*\\mathbb R$ the set of the infinitesimal numbers has the upper bound $1$, but no least one. For if $s$ were the least upper bound, then $s$ is positive. Is it infinitesimal? Then $2s$ is, too, and it is larger. Is it not? Then $\\frac s2$ is a smaller upper bound.</p>\n<p>Sets that come from sequences of sets behave well. For sets $A_n\\subset\\mathbb R$ let $[A_n]$ consist of all $[x_n]$ with $x_n\\in A_n$ on a large set. Such sets are called <strong>internal</strong>. The set $\\mathbb N$ inside $^*\\mathbb N$ is not internal, and neither is the set of the infinitesimal numbers.</p>\n<div class=\"note\"><strong>Overspill.</strong> If an internal set $A\\subset{}^*\\mathbb N$ contains all ordinary natural numbers, then it also contains an unlimited one.</div>\n<p>Otherwise $A$ would be exactly the set of the ordinary numbers in it, and $\\mathbb N$ would be internal.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#semantics\">Tarski semantics and structures</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./nonstandard-analysis.html#proofs\">Nonstandard analysis</a> · Bolzano’s theorem on an infinitely fine grid</div>\n    <div><a href=\"./nonstandard-analysis.html#sums\">Nonstandard analysis</a> · Hyperfinite sums and Loeb measure</div>\n    <div><a href=\"./nonstandard-analysis.html#use\">Nonstandard analysis</a> · Uses of ultraproducts and of Nelson’s axioms</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-transfer",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-transfer\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "proofs",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"proofs\">\n<h2>6. A theorem in four steps</h2>\n<p>How does one work with this? We prove the intermediate value theorem. In place of ever finer partitions we take one that is infinitely fine.</p>\n<div class=\"note\"><strong>Theorem</strong> (Bernard Bolzano, 1817). Let $f$ be continuous on $[0,1]$ with $f(0)\\lt0\\lt f(1)$. Then there is a $c$ between $0$ and $1$ with $f(c)=0$.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-bolzano",
+            "title": "An infinitely fine grid",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 144",
+            "steps": [
+              {
+                "title": "What must be shown",
+                "body": "$f$ is continuous, $f(0)\\lt0$ and $f(1)\\gt0$. We look for a real number $c$ with $f(c)=0$. The idea: walk from $0$ to $1$ in infinitely small steps, and stop at the first point where $f$ is no longer negative.",
+                "svgInner": "<path d=\"M16,78H266\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><path d=\"M24.0,105.9L27.8,105.1L31.7,104.4L35.5,103.6L39.3,102.8L43.2,102.1L47.0,101.3L50.8,100.6L54.7,99.9L58.5,99.2L62.3,98.6L66.2,97.9L70.0,97.3L73.8,96.7L77.7,96.2L81.5,95.6L85.3,95.1L89.2,94.6L93.0,94.1L96.8,93.6L100.7,93.2L104.5,92.8L108.3,92.3L112.2,91.9L116.0,91.5L119.8,91.1L123.7,90.6L127.5,90.2L131.3,89.7L135.2,89.2L139.0,88.7L142.8,88.1L146.7,87.5L150.5,86.9L154.3,86.2L158.2,85.4L162.0,84.5L165.8,83.5L169.7,82.5L173.5,81.4L177.3,80.1L181.2,78.8L185.0,77.3L188.8,75.6L192.7,73.9L196.5,72.0L200.3,69.9L204.2,67.7L208.0,65.3L211.8,62.8L215.7,60.0L219.5,57.1L223.3,54.0L227.2,50.7L231.0,47.2L234.8,43.5L238.7,39.6L242.5,35.5L246.3,31.1L250.2,26.6L254.0,21.8\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><text x=\"24\" y=\"96\" font-size=\"14\" text-anchor=\"middle\">0</text><text x=\"254\" y=\"96\" font-size=\"14\" text-anchor=\"middle\">1</text><text x=\"296\" y=\"30\" font-size=\"14\" text-anchor=\"middle\">f(1) &gt; 0</text><text x=\"66\" y=\"128\" font-size=\"14\" text-anchor=\"middle\">f(0) &lt; 0</text>"
+              },
+              {
+                "title": "Find the first point",
+                "body": "For each ordinary $n$ there is a smallest whole number $k$ with $f(\\frac kn)\\ge0$, since $f(\\frac nn)\\gt0$. By transfer this holds for each $n\\in{}^*\\mathbb N$ with $n\\ge1$. Take an unlimited $N$, and let $K$ be the smallest number in $^*\\mathbb N$ with $f(\\frac KN)\\ge0$.",
+                "svgInner": "<path d=\"M16,78H266\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><path d=\"M24.0,105.9L27.8,105.1L31.7,104.4L35.5,103.6L39.3,102.8L43.2,102.1L47.0,101.3L50.8,100.6L54.7,99.9L58.5,99.2L62.3,98.6L66.2,97.9L70.0,97.3L73.8,96.7L77.7,96.2L81.5,95.6L85.3,95.1L89.2,94.6L93.0,94.1L96.8,93.6L100.7,93.2L104.5,92.8L108.3,92.3L112.2,91.9L116.0,91.5L119.8,91.1L123.7,90.6L127.5,90.2L131.3,89.7L135.2,89.2L139.0,88.7L142.8,88.1L146.7,87.5L150.5,86.9L154.3,86.2L158.2,85.4L162.0,84.5L165.8,83.5L169.7,82.5L173.5,81.4L177.3,80.1L181.2,78.8L185.0,77.3L188.8,75.6L192.7,73.9L196.5,72.0L200.3,69.9L204.2,67.7L208.0,65.3L211.8,62.8L215.7,60.0L219.5,57.1L223.3,54.0L227.2,50.7L231.0,47.2L234.8,43.5L238.7,39.6L242.5,35.5L246.3,31.1L250.2,26.6L254.0,21.8\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><circle cx=\"24.0\" cy=\"105.9\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"43.2\" cy=\"102.1\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"62.3\" cy=\"98.6\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"81.5\" cy=\"95.6\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"100.7\" cy=\"93.2\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"119.8\" cy=\"91.1\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"139.0\" cy=\"88.7\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"158.2\" cy=\"85.4\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"177.3\" cy=\"80.1\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"196.5\" cy=\"72.0\" r=\"4.5\" fill=\"var(--pink)\"/><circle cx=\"215.7\" cy=\"60.0\" r=\"4.5\" fill=\"var(--pink)\"/><circle cx=\"234.8\" cy=\"43.5\" r=\"4.5\" fill=\"var(--pink)\"/><circle cx=\"254.0\" cy=\"21.8\" r=\"4.5\" fill=\"var(--pink)\"/><text x=\"192.5\" y=\"40\" font-size=\"14\" text-anchor=\"middle\">K/N</text><text x=\"292\" y=\"82\" font-size=\"14\" text-anchor=\"middle\">N steps</text>",
+                "ask": {
+                  "prompt": "There are infinitely many points $\\frac kN$. Why is there a first one with $f(\\frac kN)\\ge0$?",
+                  "options": [
+                    "Each set of numbers in $^*\\mathbb R$ has a smallest element.",
+                    "Only finitely many of the points $\\frac kN$ are different.",
+                    "It is true for each ordinary $n$, and this sentence is transferred."
+                  ],
+                  "answer": 2,
+                  "why": "The sentence speaks of numbers and of the function $f$ only."
+                }
+              },
+              {
+                "title": "Go back to a real number",
+                "body": "$\\frac KN$ lies between $0$ and $1$, so it is finite. Let $c=\\operatorname{st}(\\frac KN)$. Then $c\\in[0,1]$ and $\\frac KN\\approx c$. Since $f$ is continuous at $c$, we have $f(\\frac KN)\\approx f(c)$. But $f(\\frac KN)\\ge0$. So the real number $f(c)$ cannot be negative.",
+                "svgInner": "<rect x=\"70\" y=\"14\" width=\"190\" height=\"116\" rx=\"10\" fill=\"var(--panel2)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><path d=\"M78,72H252\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><path d=\"M92,112L238,32\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><circle cx=\"198\" cy=\"54\" r=\"6\" fill=\"var(--pink)\"/><text x=\"216\" y=\"92\" font-size=\"14\" text-anchor=\"middle\">K/N</text><text x=\"300\" y=\"60\" font-size=\"14\" text-anchor=\"middle\">near</text><text x=\"300\" y=\"78\" font-size=\"16\" text-anchor=\"middle\">c</text>",
+                "ask": {
+                  "prompt": "$\\frac KN$ need not be a real number. How do we get a real one?",
+                  "options": [
+                    "We take the standard part of $\\frac KN$.",
+                    "We take the whole number nearest to $K$.",
+                    "We make $N$ smaller until it is finite."
+                  ],
+                  "answer": 0,
+                  "why": "Each finite number is infinitely near to exactly one real number."
+                }
+              },
+              {
+                "title": "Look at the point before",
+                "body": "$K\\ne0$, since $f(0)\\lt0$. By the choice of $K$ we have $f(\\frac{K-1}N)\\lt0$. The two points differ by the infinitesimal number $\\frac1N$, so $\\frac{K-1}N\\approx c$, too, and $f(\\frac{K-1}N)\\approx f(c)$. So $f(c)$ cannot be positive. Hence $f(c)=0$. $\\square$",
+                "svgInner": "<rect x=\"70\" y=\"14\" width=\"190\" height=\"116\" rx=\"10\" fill=\"var(--panel2)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><path d=\"M78,72H252\" stroke=\"var(--mute)\" stroke-width=\"1.6\"/><path d=\"M92,112L238,32\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><circle cx=\"198\" cy=\"54\" r=\"6\" fill=\"var(--pink)\"/><text x=\"216\" y=\"92\" font-size=\"14\" text-anchor=\"middle\">K/N</text><circle cx=\"132\" cy=\"90\" r=\"6\" fill=\"var(--blue)\"/><text x=\"126\" y=\"62\" font-size=\"14\" text-anchor=\"middle\">(K−1)/N</text><text x=\"300\" y=\"60\" font-size=\"14\" text-anchor=\"middle\">near</text><text x=\"300\" y=\"78\" font-size=\"16\" text-anchor=\"middle\">c</text>",
+                "ask": {
+                  "prompt": "We know $f(c)\\ge0$. Which point shows $f(c)\\le0$?",
+                  "options": [
+                    "the point $0$, where $f$ is negative",
+                    "the point $\\frac{K-1}N$, just before the first one",
+                    "the point $\\frac{K+1}N$, just after the first one"
+                  ],
+                  "answer": 1,
+                  "why": "There $f$ is still negative, and it is infinitely near to $c$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-bolzano"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Topology gains, too. Robinson found a short description of <a href=\"./point-set-topology.html#compact\">compact</a> sets.</p>\n<div class=\"note\"><strong>Theorem.</strong> A set $K\\subset\\mathbb R$ is compact exactly if each $x\\in{}^*K$ is infinitely near to some point of $K$.</div>\n<p>The interval $(0,1)$ is not compact: $\\frac1N$ lies in its extension, but the only real number near to it is $0$. The set $\\mathbb R$ is not compact, because an unlimited number is near to no real one. With this theorem one sees in one line that a continuous function maps compact sets to compact sets. Let $y=f(x)$ with $x\\in{}^*K$. Take $c\\in K$ with $x\\approx c$. Then $y\\approx f(c)$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-proofs",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-proofs\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sums",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sums\">\n<h2>7. Sums with infinitely many terms</h2>\n<p>For an ordinary $n$ one can add $n$ numbers. By transfer one can also add $N$ numbers for an unlimited $N$, if they come from an internal list. Such sums are called <strong>hyperfinite</strong>. For a continuous function on $[0,1]$ the integral is one of them, up to an infinitesimal error:</p>\n$$\\int_0^1f(x)\\,dx=\\operatorname{st}\\Bigl(\\sum_{k=1}^Nf\\bigl(\\tfrac kN\\bigr)\\cdot\\tfrac1N\\Bigr).$$\n<p>Peter Loeb showed in 1975 that one can do the same for measures. Take the $N$ points $\\frac1N,\\frac2N,\\dots,1$, give an internal set $A$ of them the number $\\frac{\\text{number of points in }A}N$, and take the standard part. This extends to a measure in the usual sense. From it one gets the <a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a> on $[0,1]$: the measure of a set $B$ is the Loeb measure of the points whose standard part lies in $B$. So measuring becomes counting.</p>\n<p>Robert Anderson used this in 1976 for a simple picture of <a href=\"./stochastic-calculus.html#brownian\">Brownian motion</a>, the random path of a tiny particle. Toss a coin $N$ times. Each time go up or down by the same small step. How large should the step be? In the figure it is $N^{-e}$. On the left you see one such walk in the time from $0$ to $1$. On the right is the <strong>typical end</strong>, the root of the mean square of the last height, for different $N$. The dashed line is at $1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "hyperreal-charts",
+          "params": {
+            "widgetId": "w-walk",
+            "mode": "walk",
+            "title": "How large must the steps be?",
+            "hint": "choose the exponent $e$ and the number $N$ of steps; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>With an unlimited $N$ and steps of the size $\\frac1{\\sqrt N}$ the standard part of the walk is Brownian motion. One sees its strange rules directly. A step $\\Delta B$ in the time $\\Delta t=\\frac1N$ satisfies $(\\Delta B)^2=\\Delta t$, exactly. That is why the square of a step cannot be left out in the calculus of random paths, which leads to the formula of Kiyosi Itô.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n    <li><a href=\"./real-analysis.html#riemann-integral\">Riemann integral</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-sums",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-sums\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"use\">\n<h2>8. What is it good for?</h2>\n<p>Can one prove more with the new numbers? In principle not. A sentence about the ordinary objects of mathematics that has a proof with infinitesimal numbers also has one without them, from the same axioms of <a href=\"./zfc-and-ordinals.html#axioms\">set theory</a>: after all, we built $^*\\mathbb R$ with these axioms. But a proof can be easier to find.</p>\n<ul>\n<li><strong>Operators.</strong> Kennan Smith and Paul Halmos had asked whether an operator $T$ on a Hilbert space has an invariant subspace if $T^2$ is <a href=\"./functional-analysis.html#compact\">compact</a>. Allen Bernstein and Robinson proved it in 1966, also for each polynomial in $T$. They worked in a space whose dimension is an unlimited whole number, where one can use linear algebra. Halmos translated the proof into the usual language, and both papers appeared in the same volume.</li>\n<li><strong>Combinatorics.</strong> Statements about all large finite objects become statements about one infinite object. Take a sequence of finite groups, graphs or sets of numbers, and form one new object from it with an ultrafilter, as we did with numbers. This is called an <strong>ultraproduct</strong>. Ehud Hrushovski studied sets that are almost groups in this way. In 2012 Emmanuel Breuillard, Ben Green and Terence Tao built on it and described all finite sets of this kind.</li>\n<li><strong>Teaching.</strong> Howard Jerome Keisler wrote a calculus book with infinitesimal numbers and the microscope, which appeared in 1976.</li>\n</ul>\n<p>One can also change the axioms in place of the numbers. In 1977 Edward Nelson added one new word, <strong>standard</strong>, to set theory, with three axioms for it. In his theory there are no new numbers. The infinitesimal ones are already in $\\mathbb R$, but they are not standard, and the old axioms cannot speak about that. Nelson proved that his theory gives no new theorem about ordinary sets, so it is as safe as the old one.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#compact\">Compact operators and Fredholm alternative</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./nonstandard-analysis.html#choice\">Nonstandard analysis</a> · Uniqueness of the hyperreal numbers and choice</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-use",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-use\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"choice\">\n<h2>9. How many such fields, and how much choice?</h2>\n<p>We speak of $^*\\mathbb R$ as if there were only one. But it was built with an ultrafilter $U$. Does the field depend on $U$?</p>\n<div class=\"note\"><strong>Theorem.</strong> If the <a href=\"./zfc-and-ordinals.html#ch\">continuum hypothesis</a> holds, then all the fields $^*\\mathbb R$ built from sequences with free ultrafilters on $\\mathbb N$ are isomorphic, with their order. If it does not hold, then there are free ultrafilters that give fields that are not isomorphic.</div>\n<p>The usual axioms of set theory do not decide the continuum hypothesis. So they do not decide either whether the field is unique. For the work in sections 1 to 7 this does not matter, since transfer holds in each of them.</p>\n<p>The second question is about the axiom of choice. A free ultrafilter is a wild object. Wacław Sierpiński showed in 1938 that one gets from it a set of real numbers that is not Lebesgue measurable. Robert Solovay showed in 1970 that without the axiom of choice one cannot prove that such sets exist, if one accepts one more axiom about very large sets (an inaccessible cardinal). For a long time this was an argument against infinitesimal numbers.</p>\n<p>Two answers have been given:</p>\n<ul>\n<li>One need not choose. In 2004 Vladimir Kanovei and Saharon Shelah gave a definition of one particular field with the transfer principle. They put all ultrafilters to work together. To prove that it does what it should, one still uses the axiom of choice.</li>\n<li>One need not have choice. In 2021 Karel Hrbacek and Mikhail Katz published a theory with the word “standard”, called SPOT. It has infinitesimal numbers, transfer and the standard part. They proved that it gives no theorem about ordinary sets that one could not prove from the axioms without choice. It is strong enough for the calculus of sections 1 and 2 and for the integral of a continuous function.</li>\n</ul>\n<p>So Leibniz’s way of computing needs neither an ultrafilter nor the axiom of choice. It took more than three hundred years to see it.</p>\n<p>What remains to be done? For the more advanced parts, such as Loeb’s measures, one can ask how much choice is really needed. Hrbacek and Katz have continued in this direction since then. As of December 2026 this is a field of active work.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "nsa-choice",
+          "html": "<div class=\"quiz\" data-concept=\"nsa-choice\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
