@@ -130,7 +130,7 @@ export const GOALS = {
     {
       goal: 'Bring the yellow curve to at least $0.7$ after the time $4$.',
       check: (s) => kaplanMeier(leaving(s))[4] >= 0.7 - 1e-9 || `it is at $${num(kaplanMeier(leaving(s))[4], 3)}$.`,
-      why: 'Two of the first four persons must leave, and not the two earliest. A death counts more if fewer people are left.',
+      why: 'Two of the first four persons must leave, but not $1$ and $2$, and not $1$ and $3$. A death counts more if fewer people are left.',
       hint: 'Both persons must leave before the time $5$.',
     },
     {
