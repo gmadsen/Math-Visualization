@@ -8,7 +8,6 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
-import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -16,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
@@ -30,7 +30,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'mechanics-planes': MECHANICS, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -58,26 +58,6 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [-0.5, 0]);
   drawn.handles.get('z').by([1, 0]);
   assert.deepEqual(z, [0, 0]);
-});
-
-test('classical mechanics: the equations behind each figure', () => {
-const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), h = 1e-5;
-  for (const t of [0.3, 2, 5]) { const at = (s) => springState([1, -0.5], s), [q, p] = at(t); near((at(t + h)[0] - at(t - h)[0]) / (2 * h), p); near((at(t + h)[1] - at(t - h)[1]) / (2 * h), -q); }
-  // The momentum is the slope of L, every listed velocity has it, and dH/dp is the velocity.
-  for (const k in LAGRANGE) for (const v of [-1.5, -0.25, 0.5, 1.25]) { const { L, p, all } = LAGRANGE[k]; near((L(v + h) - L(v - h)) / (2 * h), p(v)); for (const w of all(p(v))) near(p(w), p(v)); near((energyOf(k, v + h) - energyOf(k, v - h)) / (p(v + h) - p(v - h)), v, 1e-4); }
-  assert.equal(LAGRANGE.pits.all(0.2).length, 3); assert.equal(LAGRANGE.pits.all(0.5).length, 1);
-  for (const q of [-1.2, 0.4]) near(pitsField([q, 0])[1], -(pits(q + h) - pits(q - h)) / (2 * h));
-  // The first rule multiplies q² + p² by 1 + h² in each step; the second one keeps areas and q² + p² − hqp.
-  for (const s of [0.05, 0.5, 1]) { const size = ([q, p]) => q * q + p * p; near(size(eulerWalk('old', s)[100]) / (1 + s * s) ** 100, 1); for (const [q, p] of eulerWalk('new', s)) near(q * q + p * p - s * q * p, 1); const a = eulerStep('new', [1, 0], s), b = eulerStep('new', [0, 1], s); near(a[0] * b[1] - a[1] * b[0], 1); }
-  // The action of a broken line against a sum over many small pieces.
-  for (const k of ['ball', 'spring']) { const v = [0, 1, 0.5, 2, 0], n = 4000; let S = 0; for (let i = 0; i < 4 * n; i++) { const t = (i + 0.5) / n, j = Math.floor(t), q = v[j] + (t - j) * (v[j + 1] - v[j]); S += ((v[j + 1] - v[j]) ** 2 / 2 - (k === 'ball' ? q : q * q / 2)) / n; } const [T, V] = brokenAction(k, v); near(T - V, S, 1e-5); }
-  for (const k in MASSES) { const { V, F } = MASSES[k], [a, b] = F(0.7, 1.9); near(a, -(V(0.7 + h, 1.9) - V(0.7 - h, 1.9)) / (2 * h)); near(b, -(V(0.7, 1.9 + h) - V(0.7, 1.9 - h)) / (2 * h)); const e = pairMotion(k, 3).at(-1), E = ([x, y, p, q]) => (p * p + q * q) / 2 + V(x, y); near(E(e), E([1, 3, 0.5, 0]), 1e-5); assert.equal(Math.abs(e[2] + e[3] - 0.5) < 1e-9, k === 'inner'); }
-  // The time of one round is the derivative of the area. For the pendulum it is 2π/AGM(1, √(1 − E/2)).
-  for (const k of ['spring', 'steep', 'pendulum']) for (const E of [0.25, 1, 1.75]) near((roundTrip(k, E + 1e-3).A - roundTrip(k, E - 1e-3).A) / 2e-3, roundTrip(k, E).T, 1e-3);
-  let a = 1, b = Math.sqrt(1 - 1.5 / 2); for (let i = 0; i < 20; i++) [a, b] = [(a + b) / 2, Math.sqrt(a * b)]; near(roundTrip('pendulum', 1.5).T, (2 * Math.PI) / a, 1e-3); near(roundTrip('spring', 0.8).T, 2 * Math.PI, 1e-6);
-  assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
-  // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
-  for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
@@ -395,6 +375,13 @@ for (const [page, figures] of Object.entries(PAGES)) {
     });
   }
 }
+
+test('sheaves: gluing, the two axioms, germs, connected parts, units and fibres', () => {
+  assert.deepEqual([agrees([0, 1, 0, 1.5]), agrees([1, 1, 0, 1.5])], [[true, true], [false, true]]);
+  assert.deepEqual([axioms([[1, 0], [0, 1]]), axioms([[1, 2], [1, 1]])], [{ locality: true, gluing: false }, { locality: false, gluing: true }]);
+  assert.deepEqual([equalOn('abs', 0.5, 0.5), equalOn('abs', 0.5, 1), equalOn('poly', 0.5, 0.25)], [true, false, false]);
+  assert.deepEqual(runs([true, true, false, true]), [[0, 1], [3, 3]]); assert.deepEqual([zeroIn(0, 1), zeroIn(0.9, 0.25)], [false, true]); assert.deepEqual(fibres(1, [0, 0, 0, 1]), [1, 1, 1, 2]);
+});
 
 test('Dirichlet series: sums over divisors, multiplicative sequences, characters and Perron\'s integral', () => {
   assert.deepEqual(divisorSums([1, -1, -1, 0, -1, 1, -1, 0, 0, 1]), [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
