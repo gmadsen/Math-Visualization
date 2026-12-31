@@ -19,6 +19,7 @@ import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, 
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { FIGURES as MODULI, S3 as CORNERS, bad as cubicDisc, cross as crossRatio, different, fits as keepsSides, jAt, jLambda, jOf, joined, rounds, six as sixValues } from '../js/figures/moduli-planes-scene.mjs';
+import { FIGURES as CHOW, MAPS as RATIONAL, common as commonPoints, euler as eulerNumber, gcd as commonDivisor, selfNumber } from '../js/figures/chow-planes-scene.mjs';
 import { FIGURES as LIEALG, GRID as DIAGONAL, PAIR as FLOWS, RANK2, SIX as ROOTS_SL3, ad, bracket as commutator, cartan, det as armsDet, killing, series as twoSeries, split as intoParts, spot, type as armsType, way } from '../js/figures/liealg-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
@@ -35,7 +36,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'liealg-planes': LIEALG, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'liealg-planes': LIEALG, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -495,6 +496,17 @@ test('Moduli spaces: the cross-ratio, j, the six values of λ, gluings and curve
   assert.deepEqual(['three', 'two', 'none'].map((k) => Object.keys(CORNERS).filter((s) => keepsSides(k, s)).join('')), ['eabcrs', 'ea', 'e']); assert.deepEqual([rounds('e').length, rounds('a').length, rounds('c').length, rounds('r').length], [1, 2, 1, 3]);
   // In a stable curve with two parts and m nodes the parameters are 3g − 3 + n − m, and genus 2 without points and with two nodes is not stable.
   for (let i = 0; i < 243; i++) { const [a, b, c, d, e] = [0, 1, 2, 3, 4].map((j) => Math.floor(i / 3 ** j) % 3), x = joined([a, b], [c, d], e + 1); if (!x.stable) continue; assert.equal(x.parts[0] + x.parts[1], 3 * x.genus - 3 + x.marks - (e + 1)); assert.ok(x.parts.every((q) => q >= 0)); assert.ok(!(x.genus === 2 && x.marks === 0 && e === 1)); }
+});
+
+test('Intersection theory: cycles of f = t, common points, self-intersections and Euler characteristics', () => {
+  // Every listed point solves f = t, also the ones that are not real, and the degree does not depend on t.
+  const f = /** @type {Record<string, (z: [number, number]) => [number, number]>} */ ({ cubic: ([x, y]) => [x ** 3 - 3 * x * y * y - 3 * x, 3 * x * x * y - y ** 3 - 3 * y], sum: ([x, y]) => [x + x / (x * x + y * y), y - y / (x * x + y * y)], square: ([x, y]) => [x * x - y * y, 2 * x * y] });
+  for (const [k, m] of Object.entries(RATIONAL)) for (let t = -2.5; t <= 2.5; t += 0.5) { const c = m.at(t); assert.equal(c.reduce((s, q) => s + q[2], 0), m.degree); for (const [x, y] of c) { const [a, b] = f[k]([x, y]); assert.ok(Math.hypot(a - t, b) < 1e-9); } }
+  assert.deepEqual([RATIONAL.cubic.at(2).length, RATIONAL.cubic.at(1).length, RATIONAL.sum.at(-2).length], [2, 3, 1]); assert.deepEqual([commonDivisor(6, 4), commonDivisor(3, 0), commonDivisor(2, 3)], [2, 3, 1]);
+  // The points in the plane and at infinity together give the number of the classes, if the curves meet properly.
+  for (let i = 0; i < 625; i++) { const [a, b, c, d] = [0, 1, 2, 3].map((j) => (Math.floor(i / 5 ** j) % 5) - 2); if (a === c && b === d) continue; for (const k of ['parabola', 'line']) { const r = commonPoints(k, [a, b], [c, d]); assert.equal(r.proper, !(k === 'line' && b === 1 && d === 1)); if (r.proper) assert.equal(r.plane.reduce((s, q) => s + q[2], 0) + r.far, r.n); for (const [x, y] of r.plane) if (!y) assert.ok(Math.abs((x - a) * (d - b) - ((k === 'line' ? 1 : x * x - 1) - b) * (c - a)) < 1e-9); } }
+  // d² − m² is never 2, and the Euler characteristic of O(d) is the number of monomials.
+  for (let d = -9; d < 10; d++) { for (let m = -9; m < 10; m++) assert.notEqual(selfNumber(d, m), 2); let n = 0; for (let i = 0; i <= d; i++) n += d - i + 1; const e = eulerNumber(d); if (d >= 0) assert.equal(e.chi, n); assert.equal(e.chi, eulerNumber(-3 - d).chi); assert.equal(e.chi, e.h0 + e.h2); assert.equal(e.chi, d * d / 2 + 3 * d / 2 + 1); }
 });
 
 test('Lie algebras: the loop, ad and the Killing form, the two series, roots, weights and diagrams', () => {

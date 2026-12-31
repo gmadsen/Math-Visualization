@@ -617,6 +617,20 @@ const PAGES = [
     quiz: 'fine-vs-coarse-moduli',
   },
   {
+    // Intersection theory, on the teaching patterns.
+    page: 'intersection-theory-chow.html',
+    interact: [
+      { widget: 'w-ch-level', drag: '#w-ch-level-board [data-key="t"]', by: [0, 40] },
+      { widget: 'w-ch-remove', range: '#re-e' },
+      { widget: 'w-ch-proper', drag: '#w-ch-proper-board [data-key="A"]', by: [38, 38] },
+      { widget: 'w-ch-quadric', range: '#qu-a' },
+      { widget: 'w-ch-blowup', range: '#bl-m' },
+      { widget: 'w-ch-bundle', range: '#bu-a' },
+      { widget: 'w-ch-euler', range: '#eu-d' },
+    ],
+    quiz: 'cycles-and-equivalence',
+  },
+  {
     // Lie algebras, on the teaching patterns.
     page: 'lie-algebras.html',
     interact: [
