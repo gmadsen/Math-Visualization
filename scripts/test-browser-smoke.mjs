@@ -158,6 +158,7 @@ const PAGES = [
       { widget: 'w-rad', click: '#w-rad-board [data-key="a6"]' },
       { widget: 'w-tens', range: '#te-m' },
       { widget: 'w-noeth', click: '#w-noeth-board [data-key="m11"]' },
+      { widget: 'w-noeth', click: '#mo-r button' },
       { widget: 'w-loc', range: '#lo-s' },
       { widget: 'w-commutative-algebra-completion', click: '#w-commutative-algebra-completion-board [data-key="d02"]', verify: goalState('open') },
       { widget: 'w-flat', click: '#fa-f [data-v="extra"]' },

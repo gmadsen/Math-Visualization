@@ -312,10 +312,10 @@ export const FIGURES = {
     height: 300,
     desc: 'The hyperbola xy = 1 and the line x + cy = u. The points where they meet are the points of the curve above u.',
     draw(fig) {
-      const P = fig.plane(145, 145, 31, 4.2), ci = fig.control('no-c', 0), co = fig.control('no-c-v'), ui = fig.control('no-u', 2), uo = fig.control('no-u-v'), c = () => +ci.value, u = () => +ui.value, A = () => above(c(), u()), change = () => { goals.update(); draw(); }; for (const el of [ci, ui]) el.addEventListener('input', change);
+      const P = fig.plane(145, 145, 30, 4.3), ci = fig.control('no-c', 0), co = fig.control('no-c-v'), ui = fig.control('no-u', 2), uo = fig.control('no-u-v'), c = () => +ci.value, u = () => +ui.value, A = () => above(c(), u()), change = () => { goals.update(); draw(); }; for (const el of [ci, ui]) el.addEventListener('input', change);
       function draw() {
         fig.clear(); co.textContent = 'c = ' + num(c()); uo.textContent = 'u = ' + num(u()); for (const s of [1, -1]) P.path(Array.from({ length: 61 }, (_, i) => { const x = 0.25 * 16 ** (i / 60); return /** @type {Pt} */ ([s * x, s / x]); }), { stroke: 'var(--blue)', 'stroke-width': 3 });
-        const y = c() ? [Math.max(-4.2, Math.min(4.2, (u() - 4.2) / c())), Math.max(-4.2, Math.min(4.2, (u() + 4.2) / c()))] : [-4.2, 4.2]; P.path(y.map((v) => /** @type {Pt} */ ([u() - c() * v, v])), { stroke: 'var(--green)', 'stroke-width': 2.5 }); for (const p of A().real) if (box(4.2)(p)) P.dot(p, 8, 'var(--yellow)');
+        const y = c() ? [Math.max(-4.3, Math.min(4.3, (u() - 4.3) / c())), Math.max(-4.3, Math.min(4.3, (u() + 4.3) / c()))] : [-4.3, 4.3]; P.path(y.map((v) => /** @type {Pt} */ ([u() - c() * v, v])), { stroke: 'var(--green)', 'stroke-width': 2.5 }); for (const p of A().real) if (box(4)(p)) P.dot(p, 8, 'var(--yellow)');
         const l = lines(fig, 310), k = (/** @type {number} */ x) => (Math.abs(x) === 1 ? '' : Math.abs(x)); l(44, `u = x${c() ? ` ${c() > 0 ? '+' : '−'} ${k(c())}y` : ''}`, bold('green')); l(80, `complex points above ${num(u())}: ${A().count}`, bold('yellow')); l(106, `real points: ${A().real.length}`); l(146, c() ? `x^2 − ux ${c() > 0 ? '+' : '−'} ${Math.abs(c())} = 0` : 'uy − 1 = 0', BOLD); l(172, c() ? 'x is integral over K[u]' : 'y is not integral over K[u]', bold(c() ? 'green' : 'pink'));
       }
       const setup = () => { ci.value = 0; ui.value = 2; }, now = () => `there ${A().count === 1 ? 'is' : 'are'} $${A().count}$ complex point${A().count === 1 ? '' : 's'} above $${u()}$.`;
