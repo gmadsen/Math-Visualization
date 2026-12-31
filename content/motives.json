@@ -1,133 +1,41 @@
 {
   "topic": "motives",
   "title": "Motives — universal cohomology and the Grothendieck dream",
-  "katexMacros": {
-    "\\Corr": "\\operatorname{Corr}",
-    "\\CH": "\\operatorname{CH}",
-    "\\Mot": "\\mathsf{Mot}",
-    "\\dR": "\\mathrm{dR}",
-    "\\et": "\\text{ét}",
-    "\\cris": "\\mathrm{cris}"
-  },
-  "hero": "<section class=\"hero\">\n  <h1>Motives</h1>\n  <p class=\"sub\">Algebraic geometry has many cohomology theories — Betti, de Rham, $\\ell$-adic étale, crystalline — that compute different invariants of the same variety yet share an uncannily parallel formal structure. Motives are Grothendieck's conjectural answer to <em>why</em>: a universal cohomology that all the rest are realizations of, with a Galois group acting on it that subsumes the classical $\\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})$. Half conjecture, half organising principle, the framework underwrites <a href=\"./hodge-theory.html#hodge-conjecture\" data-auto-inline-link=\"1\" data-concept-id=\"hodge-conjecture\" data-blurb=\"Hodge classes are rational classes of type $(p,p)$. The conjecture says that they all come from subvarieties, with rational coefficients. It is known for $H^2$ and for dimension at most $3$.\">the Hodge conjecture</a>, the Tate conjecture, and large stretches of the Langlands program.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Motives</h1>\n  <p class=\"sub\">A variety has not one cohomology but several: one from topology, one from differential forms, one for each prime number $\\ell$. They use different numbers, but they always tell the same story. Alexander Grothendieck suspected that behind all of them stands one object, the motive. A part of his theory is proved today. Another part still depends on open conjectures.</p>\n</section>",
   "sections": [
     {
       "id": "cohomology-zoo",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cohomology-zoo\">\n<h2>1. The cohomology zoo and the realization problem</h2>\n\n<p>Pick a smooth projective variety $X$ over $\\mathbb{Q}$. Several apparently-unrelated machines compute \"cohomology of $X$\":</p>\n\n<ul>\n  <li><b>Betti</b>: $H^*_B(X(\\mathbb{C}); \\mathbb{Q})$ — singular cohomology of the underlying topological space (after base change to $\\mathbb{C}$). Pure transcendental invariant; depends on the embedding $\\mathbb{Q} \\hookrightarrow \\mathbb{C}$.</li>\n  <li><b>Algebraic de Rham</b>: $H^*_{\\dR}(X/\\mathbb{Q})$ — derived from the algebraic Kähler-differentials complex $\\Omega^\\bullet_{X/\\mathbb{Q}}$ (specifically, the <em>hypercohomology</em> $\\mathbb{H}^*$, which is sheaf cohomology of a complex rather than a single sheaf — see <a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\" data-blurb=\"Sheaf cohomology of a complex of sheaves: derived functor of global sections applied to a complex, computed by a double Čech complex.\">algebraic de Rham</a>). Defined purely algebraically; carries a Hodge filtration $F^\\bullet$.</li>\n  <li><b>$\\ell$-adic étale</b>: $H^*_{\\et}(X_{\\overline{\\mathbb{Q}}}; \\mathbb{Q}_\\ell)$ — derived functors on the étale site. Carries a continuous action of $\\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})$ for each prime $\\ell$.</li>\n  <li><b>Crystalline</b>: $H^*_{\\mathrm{cris}}(X_{\\mathbb{F}_p}/W(\\mathbb{F}_p))$ — for the reduction of $X$ mod $p$, in characteristic-$p$ Witt vectors. Carries a Frobenius $\\varphi$ and a connection.</li>\n</ul>\n\n<p>These take values in genuinely different categories — $\\mathbb{Q}$-vector spaces, filtered $\\mathbb{Q}$-vector spaces, $\\mathbb{Q}_\\ell$-vector spaces with Galois action, $W(\\mathbb{F}_p)$-modules with Frobenius — yet for any fixed $X$ they produce numerically the same Betti numbers, satisfy parallel Künneth and Poincaré-duality formulas, both have cycle-class maps from $\\mathrm{CH}^*(X)$, and all admit a <a href=\"./fixed-point-theorems.html#lefschetz\" data-auto-inline-link=\"1\" data-concept-id=\"fpt-lefschetz\" data-blurb=\"The Lefschetz number $\\Lambda(f)=\\sum_k(-1)^k\\operatorname{tr}(f_*|H_k)$ is calculated from homology. If it is not $0$, then a continuous map $f$ of a finite complex has a fixed point.\">Lefschetz fixed-point theorem</a>.</p>\n\n<aside class=\"note\"><b>Slogan.</b> Each cohomology theory is a different orchestration of the same underlying motive. Just as a musical motif appears in strings, brass, and woodwinds with different timbre but the same melodic skeleton, a variety has one motive that the four realization functors play on different instruments.</aside>\n\n<p>Grothendieck's vision: there should exist a $\\mathbb{Q}$-linear category $\\mathsf{Mot}_k$ of <em>motives over $k$</em> together with a universal cohomology functor $h\\colon \\mathsf{SmProj}_k \\to \\mathsf{Mot}_k$, such that every \"reasonable\" cohomology theory factors uniquely as $h$ followed by a <em>realization functor</em>:</p>\n\n<svg viewBox=\"0 0 580 220\" width=\"580\" height=\"220\" style=\"margin:1rem auto\" role=\"img\" aria-labelledby=\"zoo-svg-title zoo-svg-desc\">\n  <title id=\"zoo-svg-title\">Realization functors on motives</title>\n  <desc id=\"zoo-svg-desc\">A category of smooth projective varieties maps via the universal cohomology functor h to the category Mot(k); from there four dashed arrows lead to Betti, de Rham, ℓ-adic, and crystalline cohomology — each a separate target category that the motivic data factors through.</desc>\n  <defs>\n    <marker id=\"arr-zoo\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/>\n    </marker>\n  </defs>\n  <rect x=\"20\" y=\"86\" width=\"148\" height=\"48\" rx=\"8\" fill=\"var(--panel2)\" stroke=\"var(--blue)\"/>\n  <text x=\"94\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\">SmProj/k</text>\n  <text x=\"94\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mute)\">smooth projective varieties</text>\n\n  <rect x=\"216\" y=\"86\" width=\"148\" height=\"48\" rx=\"8\" fill=\"var(--panel2)\" stroke=\"var(--violet)\"/>\n  <text x=\"290\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--violet)\">Mot(k)</text>\n  <text x=\"290\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--mute)\">category of motives</text>\n\n  <line x1=\"172\" y1=\"110\" x2=\"212\" y2=\"110\" stroke=\"var(--ink)\" stroke-width=\"1.5\" marker-end=\"url(#arr-zoo)\"/>\n  <text x=\"192\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"var(--ink)\" font-style=\"italic\">h</text>\n\n  <rect x=\"412\" y=\"14\" width=\"148\" height=\"34\" rx=\"6\" fill=\"var(--panel2)\" stroke=\"var(--cyan)\" stroke-width=\"1\"/>\n  <text x=\"486\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--cyan)\">Betti  H_B*(X(ℂ); ℚ)</text>\n\n  <rect x=\"412\" y=\"62\" width=\"148\" height=\"34\" rx=\"6\" fill=\"var(--panel2)\" stroke=\"var(--green)\" stroke-width=\"1\"/>\n  <text x=\"486\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--green)\">de Rham  H_dR*(X/k)</text>\n\n  <rect x=\"412\" y=\"110\" width=\"148\" height=\"34\" rx=\"6\" fill=\"var(--panel2)\" stroke=\"var(--pink)\" stroke-width=\"1\"/>\n  <text x=\"486\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--pink)\">ℓ-adic  H_ét*(X̄; ℚ_ℓ)</text>\n\n  <rect x=\"412\" y=\"158\" width=\"148\" height=\"34\" rx=\"6\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"1\"/>\n  <text x=\"486\" y=\"180\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--yellow)\">crystalline  H_cris*</text>\n\n  <line x1=\"368\" y1=\"100\" x2=\"408\" y2=\"32\"  stroke=\"var(--cyan)\"   stroke-width=\"1.3\" stroke-dasharray=\"3 2\" marker-end=\"url(#arr-zoo)\"/>\n  <line x1=\"368\" y1=\"106\" x2=\"408\" y2=\"80\"  stroke=\"var(--green)\"  stroke-width=\"1.3\" stroke-dasharray=\"3 2\" marker-end=\"url(#arr-zoo)\"/>\n  <line x1=\"368\" y1=\"118\" x2=\"408\" y2=\"128\" stroke=\"var(--pink)\"   stroke-width=\"1.3\" stroke-dasharray=\"3 2\" marker-end=\"url(#arr-zoo)\"/>\n  <line x1=\"368\" y1=\"124\" x2=\"408\" y2=\"176\" stroke=\"var(--yellow)\" stroke-width=\"1.3\" stroke-dasharray=\"3 2\" marker-end=\"url(#arr-zoo)\"/>\n  <text x=\"372\" y=\"206\" font-size=\"11\" fill=\"var(--mute)\" font-style=\"italic\">realizations factor through Mot(k)</text>\n</svg>\n\n<p>The dashed arrows are realization functors; the goal of the next several sections is to make the middle box rigorous. The unifying observation is that <em>every cohomology theory people care about (ordinary, $K$-theory, cobordism, étale, motivic) fits this template, with the Eilenberg–MacLane spectrum replaced by some other ring spectrum.</em> Motives are the universal target.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "motives-realization-comparison",
-          "params": {
-            "widgetId": "w-realizations",
-            "title": "One variety, four realizations",
-            "hint": "all four assign the same Betti numbers — only the extra structure differs; click a card",
-            "varieties": [
-              {
-                "id": "p1",
-                "label": "P^1 — projective line",
-                "betti": [
-                  1,
-                  0,
-                  1
-                ],
-                "note": "A line: H⁰ and H² are 1-dimensional, H¹ vanishes."
-              },
-              {
-                "id": "ell",
-                "label": "Elliptic curve E",
-                "betti": [
-                  1,
-                  2,
-                  1
-                ],
-                "note": "The genus-1 case: the whole arithmetic lives in b₁ = 2.",
-                "theoryNotes": {
-                  "betti": "H¹ carries a weight-1 Hodge structure, h¹⁰ = h⁰¹ = 1.",
-                  "ladic": "H¹ is the rank-2 Tate module V_ℓ(E); Frobenius trace a_p = p + 1 − #E(𝔽_p).",
-                  "crystalline": "Frobenius φ on a rank-2 W(𝔽_p)-module; char. poly x² − a_p x + p."
-                }
-              },
-              {
-                "id": "p2",
-                "label": "P^2 — projective plane",
-                "betti": [
-                  1,
-                  0,
-                  1,
-                  0,
-                  1
-                ],
-                "note": "Pure Tate type: b₂ᵢ = 1, odd Betti numbers vanish."
-              },
-              {
-                "id": "p1p1",
-                "label": "P^1 × P^1 — quadric surface",
-                "betti": [
-                  1,
-                  0,
-                  2,
-                  0,
-                  1
-                ],
-                "note": "Künneth: b₂ = 2 from the two ℙ¹ factors."
-              },
-              {
-                "id": "genus2",
-                "label": "Genus-2 curve C",
-                "betti": [
-                  1,
-                  4,
-                  1
-                ],
-                "note": "b₁ = 2g = 4; the Jacobian is an abelian surface.",
-                "theoryNotes": {
-                  "betti": "H¹ is a weight-1 Hodge structure of rank 4 (h¹⁰ = h⁰¹ = 2)."
-                }
-              }
-            ],
-            "theories": [
-              {
-                "key": "betti",
-                "name": "Betti",
-                "coeff": "ℚ-vector spaces",
-                "structure": "a Hodge structure after ⊗ℂ (the h^{p,q} decomposition)",
-                "color": "--cyan"
-              },
-              {
-                "key": "deRham",
-                "name": "de Rham",
-                "coeff": "filtered k-vector spaces",
-                "structure": "the Hodge filtration F^•",
-                "color": "--green"
-              },
-              {
-                "key": "ladic",
-                "name": "ℓ-adic",
-                "coeff": "ℚ_ℓ-vector spaces",
-                "structure": "a continuous Gal(k̄/k) action, one per prime ℓ",
-                "color": "--pink"
-              },
-              {
-                "key": "crystalline",
-                "name": "crystalline",
-                "coeff": "W(𝔽_p)-modules",
-                "structure": "a Frobenius φ and a connection (mod p)",
-                "color": "--yellow"
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-realizations"
+          "html": "<section id=\"cohomology-zoo\">\n<h2>1. Four theories, one variety</h2>\n<p>Let $X$ be a smooth projective variety over $\\mathbb Q$, for example an elliptic curve. We can attach vector spaces $H^i(X)$ to it in several ways.</p>\n<ul><li><strong>Betti:</strong> the <a href=\"./algebraic-topology.html\">singular cohomology</a> of the complex points, with coefficients in $\\mathbb Q$.</li>\n<li><strong>De Rham:</strong> cohomology of <a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">algebraic differential forms</a>, also over $\\mathbb Q$. It has a filtration by the number of $dz$, the Hodge filtration.</li>\n<li><strong>Étale:</strong> for each prime $\\ell$ the <a href=\"./etale-cohomology.html#ladic\">ℓ-adic cohomology</a> with coefficients in $\\mathbb Q_\\ell$. The Galois group $\\mathrm{Gal}(\\overline{\\mathbb Q}/\\mathbb Q)$ acts on it.</li>\n<li><strong>Crystalline:</strong> if $X$ has a good reduction modulo $p$, there is a theory over $\\mathbb Q_p$ with a map $\\varphi$, the Frobenius.</li></ul>\n<p>In all of them $H^i(X)$ has the same dimension. Can we even say that the spaces are the same?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "motive-planes",
+          "params": {
+            "widgetId": "w-mv-compare",
+            "title": "Over which numbers do two theories agree?",
+            "hint": "press two letters; the yellow line is their comparison, if there is a direct one; $\\ell$ is any prime, but the comparisons with a ring of Fontaine need $\\ell=p$",
+            "figure": "compare",
+            "controls": "<div class=\"row\" id=\"mv-t\" role=\"group\" aria-label=\"The theories\"><button type=\"button\" data-v=\"B\">B</button><button type=\"button\" data-v=\"D\">D</button><button type=\"button\" data-v=\"E\">E</button><button type=\"button\" data-v=\"C\">C</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The spaces become isomorphic only after we enlarge the numbers. For Betti and de Rham we need $\\mathbb C$, because the comparison is <a href=\"./algebraic-de-rham-cohomology.html#comparison-betti\">integration</a>: a form is evaluated on a cycle, and the results are numbers like $2\\pi i$. Jean-Marc Fontaine built special rings for the comparison with $p$-adic étale cohomology.</p>\n<p>So no theory contains the others. But the formulas are the same everywhere: for products, for duality, and for <a href=\"./fixed-point-theorems.html#lefschetz\">fixed points</a>. Is there an object $h(X)$ from which we get all theories? Its coefficients should be in $\\mathbb Q$.</p>\n<p>It cannot be a vector space over $\\mathbb Q$ for varieties in characteristic $p$. Jean-Pierre Serre gave the reason. There are elliptic curves over a field of characteristic $p$ whose endomorphisms form a <a href=\"./quaternions-octonions-and-division-algebras.html\">division algebra</a> of dimension $4$ over $\\mathbb Q$. It would act on $H^1$, a space of dimension $2$ over $\\mathbb Q$. But this algebra has no such representation. So $h(X)$ must be something new.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -136,15 +44,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#comparison-betti\">Comparison with Betti cohomology</a></li>\n    <li><a href=\"./etale-cohomology.html#ladic\">ℓ-adic cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#correspondences\">Motives</a> · Correspondences as morphisms</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#correspondences\">Motives</a> · Correspondences between varieties</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -153,28 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"correspondences\">\n<h2>2. Correspondences as morphisms</h2>\n\n<p>The first hard idea is that morphisms in $\\mathsf{Mot}_k$ are not the regular morphisms of varieties — they are <em>algebraic correspondences</em>: formal $\\mathbb{Q}$-linear combinations of subvarieties of products.</p>\n\n<p>For smooth projective varieties $X$ and $Y$ over $k$ of dimensions $d_X$ and $d_Y$, an algebraic correspondence of degree $r$ from $X$ to $Y$ is an element of</p>\n\n$$\\mathrm{Corr}^r(X, Y) := \\mathrm{CH}^{d_X + r}(X \\times Y) \\otimes \\mathbb{Q},$$\n\n<p>where $\\mathrm{CH}^*$ is the Chow group — algebraic cycles modulo rational equivalence. Composition is a pushforward / pullback formula on triple products: for $\\alpha \\in \\mathrm{Corr}(X, Y)$ and $\\beta \\in \\mathrm{Corr}(Y, Z)$,</p>\n\n$$\\beta \\circ \\alpha := (p_{XZ})_*\\bigl((p_{XY})^*\\alpha \\cdot (p_{YZ})^*\\beta\\bigr) \\in \\mathrm{Corr}(X, Z),$$\n\n<p>where the $p_{ij}$ are the projections from $X \\times Y \\times Z$ and \"$\\cdot$\" is intersection product on $\\mathrm{CH}^*$.</p>\n\n<p>Two correspondences worth seeing concretely:</p>\n\n<ul>\n  <li><b>Graphs of morphisms.</b> Any regular morphism $f\\colon X \\to Y$ has a graph $\\Gamma_f \\subset X \\times Y$, which is a degree-$0$ correspondence. Composition of graphs is the graph of the composition: $\\Gamma_g \\circ \\Gamma_f = \\Gamma_{g \\circ f}$. So the category of varieties embeds into the category of correspondences.</li>\n  <li><b>The transposed identity.</b> The diagonal $\\Delta_X \\subset X \\times X$ is the identity correspondence on $X$. Its <em>transpose</em> $\\Delta_X^t$ — viewed as a map $X \\to X$ — is also $\\Delta_X$, but viewed in $\\mathrm{Corr}^*(X, X)$ in the opposite direction. The transpose operation is what makes $\\mathsf{Mot}_k$ a category with duals.</li>\n</ul>\n\n<p>The crucial generalisation over morphisms: every cohomology theory turns a correspondence $\\alpha \\in \\mathrm{Corr}^r(X, Y)$ into a linear map $\\alpha_*\\colon H^*(X) \\to H^{*+2r}(Y)$ by $\\alpha_*(\\xi) = (p_Y)_*(\\mathrm{cl}(\\alpha) \\cdot p_X^*\\xi)$ where $\\mathrm{cl}$ is the cycle-class map. <em>That</em> is what motives need: a class of \"morphisms\" each cohomology theory can interpret consistently.</p>\n\n"
+          "html": "<section id=\"correspondences\">\n<h2>2. More maps than there are maps</h2>\n<p>Every map $f:Y\\to X$ gives a map $f^*:H^i(X)\\to H^i(Y)$. But there are more maps between cohomology groups that come from geometry. A map is determined by its graph, a subvariety of a product. We allow all subvarieties, and sums of them.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>correspondence</strong> from $X$ to $Y$ is a sum $Z=\\sum q_iZ_i$ of subvarieties $Z_i\\subset X\\times Y$ with $q_i\\in\\mathbb Q$, up to <a href=\"./intersection-theory-chow.html\">rational equivalence</a>. It acts on cohomology by <p style=\"text-align:center\">$\\displaystyle Z_*(\\alpha)=\\mathrm{pr}_{Y*}\\bigl(\\mathrm{pr}_X^*(\\alpha)\\cdot[Z]\\bigr) .$</p></div>\n<p>In words: pull $\\alpha$ back to the product, intersect it with $Z$, and push the result to $Y$. Correspondences can be composed. For graphs this is the composition of maps, and the diagonal $\\Delta\\subset X\\times X$ is the identity.</p>\n<p>The action on cohomology is the same in all theories, because it uses only products and maps. Here is an example. Let $E$ be an elliptic curve and take the map $P\\mapsto nP$. How many points stay fixed? They are the points where the graph meets the diagonal.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "motives-correspondences",
+          "slug": "motive-planes",
           "params": {
-            "widgetId": "w-corr",
-            "title": "Correspondences are the morphisms: composition = counting paths (matrix product)",
-            "hint": "pick a scenario; β∘α counts weighted paths through Y"
+            "widgetId": "w-mv-fix",
+            "title": "How many points stay fixed?",
+            "hint": "choose $n$; square: the torus of complex points of $E$, with opposite sides glued; yellow: the points with $nP=P$",
+            "figure": "fix",
+            "controls": "<div class=\"row\"><label for=\"mv-n\">$n$</label><input id=\"mv-n\" type=\"range\" min=\"-4\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The number n\"><span id=\"mv-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-corr"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Fixed point formula of Lefschetz.</strong> For a correspondence $Z$ from $X$ to $X$ of the dimension of $X$ <p style=\"text-align:center\">$\\displaystyle Z\\cdot\\Delta=\\sum_i(-1)^i\\,\\operatorname{tr}\\bigl(Z_*\\mid H^i(X)\\bigr) .$</p></div>\n<p>On the left there is geometry over any field, and the number does not mention a cohomology theory. So the sum on the right is the same for all theories. For varieties over a finite field one takes the Frobenius map in place of $n$. Its fixed points are the points with coordinates in the finite field. This is the way to the <a href=\"./etale-cohomology.html\">Weil conjectures</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -183,15 +109,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./intersection-theory-chow.html#chow-groups\">Chow groups $A_*(X)$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#chow-motives\">Motives</a> · Pure Chow motives</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#chow-motives\">Motives</a> · Chow motives</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -200,159 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"chow-motives\">\n<h2>3. Pure Chow motives</h2>\n\n<p>With correspondences as morphisms, the category of <b>pure Chow motives</b> $\\mathsf{Mot}_k^{\\mathrm{Chow}}$ is built in three steps.</p>\n\n<p><b>Step 1.</b> Take the category whose objects are smooth projective varieties over $k$ and whose morphisms are degree-$0$ correspondences modulo rational equivalence. This is already a $\\mathbb{Q}$-linear additive category.</p>\n\n<p><b>Step 2 — pseudo-abelian envelope.</b> Add the data of <em>idempotent splittings</em>: an object is now a pair $(X, p)$ where $p \\in \\Corr^0(X, X)$ satisfies $p^2 = p$, with morphisms $(X, p) \\to (Y, q)$ being correspondences $\\alpha$ such that $q \\alpha p = \\alpha$. A motive is now a \"piece\" of a variety cut out by a projector. Example: the diagonal of $\\mathbb{P}^1$ decomposes as $\\Delta = e_0 + e_2$ where $e_0 = \\mathbb{P}^1 \\times \\mathrm{pt}$ (the projector onto the $H^0$ piece) and $e_2 = \\mathrm{pt} \\times \\mathbb{P}^1$ (onto the $H^2$ piece) — orthogonal idempotents whose sum is $\\Delta$. This splits $h(\\mathbb{P}^1) = (\\mathbb{P}^1, e_0) \\oplus (\\mathbb{P}^1, e_2) = \\mathbf{1} \\oplus \\mathbb{L}$.</p>\n\n<p><b>Step 3 — Tate twists.</b> Formally invert tensoring with the <em>Lefschetz motive</em> $\\mathbb{L}$. Objects become triples $(X, p, n)$ with $n \\in \\mathbb{Z}$; the integer $n$ shifts cohomological degree by $2n$. (We meet $\\mathbb{L}$ properly in the next section.)</p>\n\n<p>The choice of equivalence relation on cycles produces different categories:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>Equivalence</th><th>Category</th><th>Status</th></tr></thead>\n  <tbody>\n    <tr><td>Rational</td><td>$\\mathsf{Mot}_k^{\\mathrm{Chow}}$ (Chow motives)</td><td>Largest; conjecturally Tannakian</td></tr>\n    <tr><td>Homological</td><td>$\\mathsf{Mot}_k^{\\mathrm{hom}}$ (homological motives)</td><td>Depends on choice of $H^*$; conjecturally indep.</td></tr>\n    <tr><td>Numerical</td><td>$\\mathsf{Mot}_k^{\\mathrm{num}}$ (numerical motives)</td><td>Smallest; semisimple (Jannsen)</td></tr>\n  </tbody>\n</table>\n\n<p>Whether these three categories actually coincide is the content of the <em>standard conjectures</em>; we return to this below.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "motives-chow-decomposition",
-          "params": {
-            "widgetId": "w-chow-decomp",
-            "title": "Decompose the motive h(X)",
-            "hint": "cyan = Tate motives 𝕃ⁱ; yellow = the transcendental h¹ pieces",
-            "varieties": [
-              {
-                "id": "p1",
-                "label": "P^1 — projective line",
-                "note": "h(ℙ¹) = 𝟙 ⊕ 𝕃, split by the orthogonal projectors e₀ + e₂ = Δ.",
-                "pieces": [
-                  {
-                    "label": "𝟙",
-                    "degree": 0,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  },
-                  {
-                    "label": "𝕃",
-                    "degree": 2,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  }
-                ]
-              },
-              {
-                "id": "p2",
-                "label": "P^2 — projective plane",
-                "note": "h(ℙⁿ) = 𝟙 ⊕ 𝕃 ⊕ ⋯ ⊕ 𝕃ⁿ — pure Tate, no transcendental part.",
-                "pieces": [
-                  {
-                    "label": "𝟙",
-                    "degree": 0,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  },
-                  {
-                    "label": "𝕃",
-                    "degree": 2,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  },
-                  {
-                    "label": "𝕃²",
-                    "degree": 4,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  }
-                ]
-              },
-              {
-                "id": "ell",
-                "label": "Elliptic curve E",
-                "note": "h(E) = 𝟙 ⊕ h¹(E) ⊕ 𝕃; the weight-1 piece h¹(E) (the Jacobian) carries the arithmetic.",
-                "pieces": [
-                  {
-                    "label": "𝟙",
-                    "degree": 0,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  },
-                  {
-                    "label": "h¹(E)",
-                    "degree": 1,
-                    "dim": 2,
-                    "mult": 1,
-                    "kind": "transcendental"
-                  },
-                  {
-                    "label": "𝕃",
-                    "degree": 2,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  }
-                ]
-              },
-              {
-                "id": "genus2",
-                "label": "Genus-2 curve C",
-                "note": "h(C) = 𝟙 ⊕ h¹(C) ⊕ 𝕃; dim h¹(C) = 2g = 4.",
-                "pieces": [
-                  {
-                    "label": "𝟙",
-                    "degree": 0,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  },
-                  {
-                    "label": "h¹(C)",
-                    "degree": 1,
-                    "dim": 4,
-                    "mult": 1,
-                    "kind": "transcendental"
-                  },
-                  {
-                    "label": "𝕃",
-                    "degree": 2,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  }
-                ]
-              },
-              {
-                "id": "p1p1",
-                "label": "P^1 × P^1 — quadric surface",
-                "note": "Künneth: h(ℙ¹×ℙ¹) = h(ℙ¹) ⊗ h(ℙ¹), which gives two copies of 𝕃 in degree 2.",
-                "pieces": [
-                  {
-                    "label": "𝟙",
-                    "degree": 0,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  },
-                  {
-                    "label": "𝕃",
-                    "degree": 2,
-                    "dim": 1,
-                    "mult": 2,
-                    "kind": "tate"
-                  },
-                  {
-                    "label": "𝕃²",
-                    "degree": 4,
-                    "dim": 1,
-                    "mult": 1,
-                    "kind": "tate"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-chow-decomp"
+          "html": "<section id=\"chow-motives\">\n<h2>3. Cutting a variety into pieces</h2>\n<p>The cohomology of $\\mathbb P^1$ has two parts, $H^0$ and $H^2$. No subvariety of $\\mathbb P^1$ corresponds to the part $H^2$ alone. But we can cut it out with a correspondence.</p>\n<p>On $\\mathbb P^1\\times\\mathbb P^1$ all curves are equivalent to $a\\,V+b\\,W$. Here $V$ is a vertical line $\\{pt\\}\\times\\mathbb P^1$ and $W$ a horizontal line $\\mathbb P^1\\times\\{pt\\}$. The class $V$ acts as the identity on $H^0$ and as $0$ on $H^2$. For $W$ it is the other way round. A $Z$ with $Z\\circ Z=Z$ is called a <strong>projector</strong>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "motive-planes",
+          "params": {
+            "widgetId": "w-mv-project",
+            "title": "Which correspondences are projectors?",
+            "hint": "choose $Z=a\\,V+b\\,W$; blue: vertical lines; green: horizontal lines; dashed: negative coefficients",
+            "figure": "project",
+            "controls": "<div class=\"row\"><label for=\"mv-a\">$a$</label><input id=\"mv-a\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"2\" aria-label=\"The coefficient a\"><span id=\"mv-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mv-b\">$b$</label><input id=\"mv-b\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"-1\" aria-label=\"The coefficient b\"><span id=\"mv-b-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>Chow motive</strong> is a triple $(X,p,n)$: a smooth projective variety $X$, a projector $p$ on $X$ and a whole number $n$. The maps from $(X,p,m)$ to $(Y,q,n)$ are $q\\circ Z\\circ p$, where $Z$ is a combination of subvarieties of $X\\times Y$ of codimension $\\dim X+n-m$.</div>\n<p>The motive of $X$ itself is $h(X)=(X,\\Delta,0)$. The number $n$ is explained in the next section. In the example the diagonal is $V+W$, and so <p style=\"text-align:center\">$\\displaystyle h(\\mathbb P^1)=\\mathbf 1\\oplus\\mathbb L,\\qquad\\mathbf 1=(\\mathbb P^1,V,0),\\quad\\mathbb L=(\\mathbb P^1,W,0) .$</p> The piece $\\mathbf 1$ is also the motive of a point. The piece $\\mathbb L$ is new. It is called the <strong>Lefschetz motive</strong>. In the same way $h(\\mathbb P^n)=\\mathbf 1\\oplus\\mathbb L\\oplus\\mathbb L^2\\oplus\\dots\\oplus\\mathbb L^n$. Counting points over a field with $q$ elements shows the same pieces: $\\mathbb P^n$ has $1+q+q^2+\\dots+q^n$ points.</p>\n<p><strong>Another example.</strong> If a finite group $G$ acts on $X$, the average $\\frac1{|G|}\\sum_{g\\in G}\\Gamma_g$ of all graphs is a projector. It cuts out the motive of the quotient $X/G$.</p>\n<p>One can also replace rational equivalence by a coarser relation. If we only ask whether two subvarieties have the same intersection numbers with all others, we get <strong>numerical motives</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -361,11 +174,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#tate-twist\">Motives</a> · The Tate twist Q(n)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#tate-twist\">Motives</a> · Weights and Tate twists</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -374,28 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tate-twist\">\n<h2>4. The Tate twist $\\mathbb{Q}(n)$</h2>\n\n<p>The simplest non-trivial motive after $\\mathbf{1}$ (the motive of a point) is the <b>Lefschetz motive</b> $\\mathbb{L} = h^2(\\mathbb{P}^1)$ — the \"top piece\" of the projective line. Its inverse is the <b>Tate motive</b> $\\mathbb{Q}(1) := \\mathbb{L}^{-1}$. Iterating, we have $\\mathbb{Q}(n) := \\mathbb{Q}(1)^{\\otimes n}$ for $n \\in \\mathbb{Z}$.</p>\n\n<p>Tate motives are the <em>building blocks</em> of all \"Tate-type\" structure in cohomology. Their realizations are:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>Realization</th><th>$\\mathbb{Q}(1)$ becomes</th></tr></thead>\n  <tbody>\n    <tr><td>Betti</td><td>$2\\pi i \\cdot \\mathbb{Q} \\subset \\mathbb{C}$ — a rank-1 $\\mathbb{Q}$-Hodge structure of weight $-2$, type $(-1, -1)$</td></tr>\n    <tr><td>de Rham</td><td>$\\mathbb{Q}$, with Hodge filtration $F^{-1} = $ everything, $F^0 = 0$</td></tr>\n    <tr><td>$\\ell$-adic</td><td>$\\mathbb{Q}_\\ell(1) = \\varprojlim \\mu_{\\ell^n}$, the cyclotomic character $\\chi_\\ell\\colon G_\\mathbb{Q} \\to \\mathbb{Z}_\\ell^\\times$</td></tr>\n    <tr><td>Crystalline</td><td>$\\mathbb{Q}_p$ as the underlying $\\varphi$-module, with Frobenius $\\varphi$ acting by multiplication by $\\tfrac{1}{p}$ (so $\\mathbb{Q}_p(1)$ has Newton slope $-1$)</td></tr>\n  </tbody>\n</table>\n\n<p>That last column hides the punchline: <em>every cohomology theory has its own incarnation of \"$2\\pi i$\" and they all agree as motives, even though their realizations are scattered across vector spaces, Galois reps, and Frobenius modules.</em> The number $2\\pi i$ is the period integral $\\int_{S^1} dz/z$ that pairs the Betti and de Rham realizations of $\\mathbb{Q}(1)$ — and it is transcendental over $\\mathbb{Q}$ (Hermite–Lindemann).</p>\n\n<aside class=\"note\"><b>Periods of $\\mathbb{Q}(n)$.</b> The <b>period matrix</b> of $\\mathbb{Q}(n)$ in the Betti-vs-de-Rham comparison is the scalar $(2\\pi i)^n$. Multiple zeta values $\\zeta(n_1, \\ldots, n_r)$ are periods of mixed Tate motives over $\\mathbb{Z}$ (Goncharov, Brown) — and the conjectural motivic Galois group of that subcategory acts on them, predicting every relation among MZVs from representation theory alone.</aside>\n\n"
+          "html": "<section id=\"tate-twist\">\n<h2>4. Weights and twists</h2>\n<p>What does $\\mathbb L$ look like in each theory? It is always a space of dimension $1$. In étale cohomology the Frobenius of $p$ acts on it by the number $p$. Pierre Deligne proved in general that on $H^i(X)$ all eigenvalues of the Frobenius have the absolute value $p^{i/2}$, if $X$ has a good reduction modulo $p$. We say that $H^i(X)$ has the <strong>weight</strong> $i$. So $\\mathbb L$ has the weight $2$.</p>\n<p>In a category of motives we want a dual for each object. So we also need an inverse of $\\mathbb L$. This is why the number $n$ is in the definition. We write $\\mathbb Q(1)=\\mathbb L^{-1}$ and call it the <strong>Tate motive</strong>. We set $M(n)=M\\otimes\\mathbb Q(1)^{\\otimes n}$, the $n$-th <strong>twist</strong> of $M$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "motives-tate-twist",
+          "slug": "motive-planes",
           "params": {
-            "widgetId": "w-mtate",
-            "title": "The Tate twist ℚ(n): one twist, every realization’s incarnation",
-            "hint": "slide n; ℚ(n) = L⁻ⁿ has weight −2n and Frobenius eigenvalue q⁻ⁿ"
+            "widgetId": "w-mv-twist",
+            "title": "How does a twist change the weight?",
+            "hint": "choose the degree $i$ and the twist $n$; blue: the weight of $H^i(X)$; yellow: the weight of $H^i(X)(n)$",
+            "figure": "twist",
+            "controls": "<div class=\"row\"><label for=\"mv-i\">$i$</label><input id=\"mv-i\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The degree i\"><span id=\"mv-i-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mv-w\">$n$</label><input id=\"mv-w\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The twist n\"><span id=\"mv-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mtate"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>In the four theories $\\mathbb Q(1)$ is</p>\n<ul><li>Betti: the subspace $2\\pi i\\,\\mathbb Q$ of $\\mathbb C$;</li>\n<li>de Rham: $\\mathbb Q$, with the filtration moved by one step;</li>\n<li>étale: the space on which a Galois element acts as on the roots of unity of order $\\ell^k$;</li>\n<li>crystalline: $\\mathbb Q_p$, where $\\varphi$ multiplies by $\\frac1p$.</li></ul>\n<p>A subvariety $W\\subset X$ of codimension $r$ has a class in $H^{2r}(X)$. This class is fixed by all Galois elements only if we put it into the twist $H^{2r}(X)(r)$, which has weight $0$. For $\\ell$-adic cohomology over a finitely generated field, John Tate conjectured the converse: all fixed classes come from subvarieties. The <a href=\"./hodge-theory.html#hodge-conjecture\">Hodge conjecture</a> is the analogous statement for Betti cohomology.</p>\n<p>Extensions of the motives $\\mathbb Q(n)$ among each other are called <strong>mixed Tate motives</strong>. Those over $\\mathbb Z$ are completely understood, and they explain many equations between <a href=\"./zeta-values.html#multiple-zeta\">multiple zeta values</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -404,11 +231,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./motives.html#motivic-galois\">Motives</a> · The motivic Galois group</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -417,33 +252,47 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tannakian\">\n<h2>5. Tannakian categories — representations of an invisible group</h2>\n\n<p>The structural payoff of motives requires one more piece of category theory: the <em>Tannakian formalism</em>. A neutral Tannakian category over $k$ is a $k$-linear rigid abelian symmetric monoidal category $\\mathcal{T}$ together with a faithful exact tensor functor $\\omega\\colon \\mathcal{T} \\to \\mathsf{Vect}_k$ (the \"fiber functor\"), satisfying enough axioms that $\\mathcal{T}$ is equivalent to the category of finite-dimensional representations of an affine group scheme:</p>\n\n$$\\mathcal{T} \\;\\simeq\\; \\mathsf{Rep}_k\\bigl(\\underline{\\mathrm{Aut}}^\\otimes(\\omega)\\bigr).$$\n\n<p>The right-hand side names the group $G = \\underline{\\mathrm{Aut}}^\\otimes(\\omega)$ — the <em>Tannakian <a href=\"./algebraic-topology.html#pi1\" data-auto-inline-link=\"1\" data-concept-id=\"fundamental-group\" data-blurb=\"π₁(X,x₀): loop classes under concatenation. π₁(S¹)=ℤ, basepoint-change, functoriality.\">fundamental group</a></em> — as the automorphism scheme of the fiber functor: it remembers everything about $\\mathcal{T}$ as the symmetries of one realization. Choose a different fiber functor and you get an isomorphic group; choose two fiber functors and you get a torsor between the corresponding groups.</p>\n\n<aside class=\"note\"><b>Slogan (rephrased).</b> A Tannakian category is \"the category of representations of a group you haven't computed yet.\" Solving the category $\\Leftrightarrow$ solving the group.</aside>\n\n<p>Examples:</p>\n<ul>\n  <li>$\\mathsf{Vect}_k$ itself — Tannakian with $G = 1$.</li>\n  <li>Finite-dimensional $\\mathbb{Q}$-Hodge structures — Tannakian, with $G$ the <b>Mumford-Tate group</b>.</li>\n  <li>Finite-dimensional $\\mathbb{Q}_\\ell$-representations of $\\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})$ — Tannakian, with $G$ the <em>algebraic envelope</em> (Zariski closure of the image inside $\\mathrm{GL}(V)$, taken as an affine $\\mathbb{Q}_\\ell$-group scheme), not a quotient of $G_\\mathbb{Q}$ itself: the absolute Galois group is profinite, while the Tannakian fundamental group is its associated algebraic group of $\\otimes$-symmetries.</li>\n  <li>Finite-dimensional $D$-modules with regular singularities on a complex variety — Tannakian, with $G$ a differential-Galois group.</li>\n</ul>\n\n"
+          "html": "<section id=\"tannakian\">\n<h2>5. A category that hides a group</h2>\n<p>Motives can be added and multiplied: $\\oplus$ comes from the disjoint union of varieties, $\\otimes$ from the product. The <a href=\"./representation-theory.html\">representations</a> of a group have the same two operations. Grothendieck’s idea was that this is not only an analogy. Can we find a group if we only know its representations?</p>\n<p>Let us try it with an example. Take vector spaces $V=\\bigoplus_wV_w$ with a grading by whole numbers, the weights. In a tensor product the weights are added: $V_a\\otimes W_b$ has the weight $a+b$. Now forget the grading, and look for all ways to act on every such space at once: one invertible linear map on each $V$, compatible with all maps that respect the grading and with $\\otimes$.</p>\n<p>Compatibility with the maps means that we multiply $V_w$ by a number $\\lambda_w$. Compatibility with $\\otimes$ means $\\lambda_{a+b}=\\lambda_a\\lambda_b$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "motives-tannakian",
+          "slug": "motive-planes",
           "params": {
-            "widgetId": "w-tann",
-            "title": "Tannakian categories: Rep(G)’s fusion table remembers the group",
-            "hint": "pick G; the tensor (Clebsch–Gordan) table + fiber functor recover G = Aut^⊗(ω)"
+            "widgetId": "w-mv-invisible",
+            "title": "Which scalings respect tensor products?",
+            "hint": "choose the numbers $\\lambda_1,\\lambda_2,\\lambda_3$; the height of a point is $\\log\\lambda_w$; dashed: the line through the first point",
+            "figure": "invisible",
+            "controls": "<div class=\"row\"><label for=\"mv-l1\">$\\lambda_1$</label><input id=\"mv-l1\" type=\"range\" min=\"-3\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The number λ₁\"><span id=\"mv-l1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mv-l2\">$\\lambda_2$</label><input id=\"mv-l2\" type=\"range\" min=\"-3\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number λ₂\"><span id=\"mv-l2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mv-l3\">$\\lambda_3$</label><input id=\"mv-l3\" type=\"range\" min=\"-3\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number λ₃\"><span id=\"mv-l3-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tann"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>So $\\lambda_w=t^w$ for one number $t\\ne0$. We found the group $\\mathbb G_m$ of all invertible numbers. And indeed, a graded vector space is the same thing as a representation of $\\mathbb G_m$: the number $t$ multiplies $V_w$ by $t^w$. The group was hidden in the category.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $\\mathcal T$ be an abelian category with a commutative tensor product, linear over a field $k$, in which each object has a dual and $\\operatorname{End}(\\mathbf 1)=k$. A <strong>fiber functor</strong> is an exact functor $\\omega$ from $\\mathcal T$ to finite-dimensional vector spaces over $k$ that respects tensor products. If there is one, $\\mathcal T$ is called a <strong>neutral Tannakian category</strong>.</div>\n<div class=\"ok\"><strong>Theorem.</strong> A neutral Tannakian category is equivalent to the category of representations of the group $G=\\operatorname{Aut}^\\otimes(\\omega)$ of all automorphisms of $\\omega$ that respect $\\otimes$.</div>\n<p>The theorem goes back to Tadao Tannaka, Mark Krein, Grothendieck and his student Neantro Saavedra Rivano. The group is in general a limit of matrix groups. It is the analog of <a href=\"./galois.html\">Galois theory</a>, where a group is hidden in the category of all finite extensions of a field.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
           "concept": "tannakian-categories",
           "html": "<div class=\"quiz\" data-concept=\"tannakian-categories\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -455,7 +304,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -464,28 +317,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"motivic-galois\">\n<h2>6. The motivic Galois group</h2>\n\n<p>Now the climax. The category $\\mathsf{Mot}_k^{\\mathrm{num}}$ of <em>numerical</em> pure motives is, by Jannsen's theorem (1992), $\\mathbb{Q}$-linear, abelian, and semisimple. Modulo the standard conjectures, it is also Tannakian; pick the Betti realization as a fiber functor (when $k \\subset \\mathbb{C}$) and the resulting Tannakian fundamental group is the <b>motivic Galois group</b>:</p>\n\n$$G_{\\mathrm{mot}}(k) \\;:=\\; \\underline{\\mathrm{Aut}}^\\otimes(\\omega_B).$$\n\n<p>Concretely, $G_{\\mathrm{mot}}(k)$ is a pro-reductive group scheme over $\\mathbb{Q}$ (subject to the conjectures), and motives over $k$ are <em>the same thing as</em> finite-dimensional $\\mathbb{Q}$-representations of $G_{\\mathrm{mot}}(k)$.</p>\n\n"
+          "html": "<section id=\"motivic-galois\">\n<h2>6. The group behind the motives</h2>\n<p>Now we apply this to motives. First we need an abelian category.</p>\n<div class=\"ok\"><strong>Theorem (Uwe Jannsen 1992).</strong> Numerical motives form an abelian category in which every object is a direct sum of simple ones. Among all relations between subvarieties that allow products and maps, only numerical equivalence has this property.</div>\n<p>This is proved without any conjecture. For a fiber functor we need more. Cohomology should not depend on the choice of a subvariety within its numerical class, and the projection from $H^*(X)$ to $H^i(X)$ should come from a correspondence. Both are conjectures, see section 8. If they hold, the motives over $\\mathbb Q$ are the representations of a group $G_{\\mathrm{mot}}$, the <strong>motivic Galois group</strong>.</p>\n<p>For a single variety we can already see the image of this group. Let $E$ be an elliptic curve. Then $H^1(E)$ has dimension $2$, and the group acts by a group of $2\\times2$ matrices. If $E$ has no extra symmetries, this is the whole group $\\mathrm{GL}_2$. If $E$ has <a href=\"./complex-multiplication.html\">complex multiplication</a>, the matrices must respect the additional maps, and the group is much smaller.</p>\n<p>The étale theory makes the difference visible in numbers. The Frobenius of $p$ is a matrix with determinant $p$ and trace $p+1-|E(\\mathbb F_p)|$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "motives-motivic-galois",
+          "slug": "motive-planes",
           "params": {
-            "widgetId": "w-gmot",
-            "title": "The motivic Galois group: one universal symmetry, three realization-quotients",
-            "hint": "click a spoke — Galois (étale), Mumford–Tate (Hodge), Frobenius (crystalline)"
+            "widgetId": "w-mv-frobenius",
+            "title": "Can you see the group in the numbers?",
+            "hint": "choose a curve and a bound for $p$; across: $p$; up: the trace of the Frobenius, divided by $2\\sqrt p$; yellow: trace $0$",
+            "figure": "frobenius",
+            "controls": "<div class=\"row\" id=\"mv-c\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"g\">$y^2=x^3-x+1$</button><button type=\"button\" data-v=\"c\">$y^2=x^3-x$</button></div><div class=\"row\"><label for=\"mv-p\">$p$</label><input id=\"mv-p\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The bound for p\"><span id=\"mv-p-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gmot"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The diagram is the motivic version of \"every classical group acting on cohomology comes from a single bigger group acting on the universal motive.\" Concretely:</p>\n\n<ul>\n  <li>The étale realization $G_{\\mathrm{mot}}(\\mathbb{Q}) \\to \\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})$ sends a motivic representation to its $\\ell$-adic Galois representation. <em>This is how classical Galois theory is recovered.</em></li>\n  <li>The Hodge realization $G_{\\mathrm{mot}}(\\mathbb{Q}) \\to \\mathrm{MT}(X)$ recovers Mumford-Tate groups; the Hodge conjecture asks whether the Hodge realization is full.</li>\n  <li>The crystalline realization recovers the Newton-and-Hodge polygons of the variety mod $p$.</li>\n</ul>\n\n<p>The motivic Galois group is to varieties what the Galois group $\\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})$ is to fields — but one categorical level up. Where classical Galois theory studied the symmetries of <em>algebraic numbers</em>, motivic Galois theory studies the symmetries of <em>algebraic-geometric cohomology in all theories at once</em>.</p>\n\n"
+          "html": "<p>For the curve $y^2=x^3-x$ the smaller group has two parts. The matrices in one part all have trace $0$, and half of the primes belong to this part. For the other curve Serre proved that the image of the Galois group is as large as possible, up to a finite index. So trace $0$ is rare. How the other values are distributed is the question of <a href=\"./sato-tate.html\">Sato and Tate</a>.</p>\n<p>The group $G_{\\mathrm{mot}}$ has well-known quotients and relatives.</p>\n<ul><li>Finite field extensions give varieties of dimension $0$. Their motives are the representations of the ordinary Galois group $\\mathrm{Gal}(\\overline{\\mathbb Q}/\\mathbb Q)$. So this group is a quotient of $G_{\\mathrm{mot}}$.</li>\n<li>The motives $\\mathbb Q(n)$ give the quotient $\\mathbb G_m$.</li>\n<li>If we keep only the Hodge structure of $X$, we get the <a href=\"./hodge-theory.html\">Mumford–Tate group</a>. It is a subgroup of the image of $G_{\\mathrm{mot}}$. If the Hodge conjecture is true, it is the connected part of the image.</li></ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -494,15 +353,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#rep\">Galois representations and examples</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#motivic-realization\">Hodge theory</a> · The Hodge realization</div>\n    <div><a href=\"./motives.html#realizations\">Motives</a> · Realizations: how Betti, de Rham, ℓ-adic, crystalline all come from one motive</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#motivic-realization\">Hodge theory</a> · The Hodge realization</div>\n    <div><a href=\"./motives.html#realizations\">Motives</a> · Realizations and periods</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -511,7 +382,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"realizations\">\n<h2>7. Realizations: how Betti, de Rham, ℓ-adic, crystalline all come from one motive</h2>\n\n<p>A <b>realization functor</b> on $\\mathsf{Mot}_k$ is a tensor functor $R\\colon \\mathsf{Mot}_k \\to \\mathcal{C}$ for some target category $\\mathcal{C}$ (depending on the realization). Each of the four cohomology theories from §1 is, conjecturally, such a functor:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>Realization</th><th>Target category</th><th>Extra structure on $h(X)$</th></tr></thead>\n  <tbody>\n    <tr><td>Betti $\\omega_B$</td><td>$\\mathbb{Q}$-vector spaces</td><td>$H^*_B(X(\\mathbb{C}); \\mathbb{Q})$ — a graded $\\mathbb{Q}$-vector space</td></tr>\n    <tr><td>de Rham $\\omega_{\\mathrm{dR}}$</td><td>filtered $k$-vector spaces</td><td>$H^*_{\\mathrm{dR}}(X/k)$ with Hodge filtration $F^\\bullet$</td></tr>\n    <tr><td>$\\ell$-adic $\\omega_\\ell$</td><td>$\\mathbb{Q}_\\ell[\\![G_k]\\!]$-modules</td><td>Galois representation; Frobenius eigenvalues at unramified primes</td></tr>\n    <tr><td>Crystalline $\\omega_{\\mathrm{cris}}$</td><td>filtered $\\varphi$-modules over $W(\\mathbb{F}_q)$</td><td>$H^*_{\\mathrm{cris}}(X_{\\mathbb{F}_q}/W)$ with Frobenius and connection</td></tr>\n  </tbody>\n</table>\n\n<p>The <b>comparison isomorphisms</b> tie them together. For $X / \\mathbb{Q}$ with $X_\\mathbb{C}$ smooth projective:</p>\n\n$$H^*_{\\mathrm{dR}}(X/\\mathbb{Q}) \\otimes_\\mathbb{Q} \\mathbb{C} \\;\\cong\\; H^*_B(X(\\mathbb{C}); \\mathbb{Q}) \\otimes_\\mathbb{Q} \\mathbb{C} \\quad(\\text{Grothendieck's comparison theorem}),$$\n\n<p>and the $\\ell$-adic Tate-comparison $H^*_B(X(\\mathbb{C}); \\mathbb{Q}) \\otimes \\mathbb{Q}_\\ell \\cong H^*_{\\et}(X_{\\overline{\\mathbb{Q}}}; \\mathbb{Q}_\\ell)$ (Artin), and Fontaine's $p$-adic comparison $B_{\\mathrm{cris}} \\otimes H^*_{\\mathrm{cris}} \\cong B_{\\mathrm{cris}} \\otimes H^*_{\\et}(X; \\mathbb{Q}_p)$ for varieties with good reduction at $p$.</p>\n\n<p>Whatever your favorite cohomology theory is, it factors through the same motivic data; the realizations are the windows you observe it through.</p>\n\n"
+          "html": "<section id=\"realizations\">\n<h2>7. What the comparison remembers</h2>\n<p>Each cohomology theory is a functor on motives that respects $\\otimes$. It is called a <strong>realization</strong>. Every functor forgets something. The comparison between two of them is a matrix, and its entries can tell us much about $X$.</p>\n<p>For Betti and de Rham cohomology the entries are integrals. They are called <strong>periods</strong>. Take the elliptic curve $C$ with the equation $y^2=(1-x^2)(1-k^2x^2)$ with $0\\lt k\\lt1$. Its $H^1$ has dimension $2$, so there are four periods. Up to simple factors they are <p style=\"text-align:center\">$\\displaystyle K=\\int_0^1\\!\\frac{dx}{\\sqrt{(1-x^2)(1-k^2x^2)}},\\qquad E=\\int_0^1\\!\\sqrt{\\frac{1-k^2x^2}{1-x^2}}\\,dx,$</p> and the same integrals $K'$ and $E'$ for $k'=\\sqrt{1-k^2}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "motive-planes",
+          "params": {
+            "widgetId": "w-mv-periods",
+            "title": "What do the four periods have in common?",
+            "hint": "choose $k^2$; the sides of the rectangle are $K$ and $K'$; the numbers are the four periods and a combination of them",
+            "figure": "periods",
+            "controls": "<div class=\"row\"><label for=\"mv-m\">$k^2$</label><input id=\"mv-m\" type=\"range\" min=\"1\" max=\"19\" step=\"1\" value=\"4\" aria-label=\"The parameter\"><span id=\"mv-m-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Legendre).</strong> $K\\,E'+E\\,K'-K\\,K'=\\frac\\pi2$ for all $k$ with $0\\lt k\\lt1$.</div>\n<p><strong>Why?</strong> Up to a rational factor and a power of $i$, the left side is <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> of the matrix of periods. A determinant belongs to the motive $\\Lambda^2H^1(C)=H^2(C)$. This is the Lefschetz motive $\\mathbb L$, for every elliptic curve $C$. Its only period is $2\\pi i$, up to a factor in $\\mathbb Q$. So the equation of integrals comes from an equation of motives.</p>\n<p>Grothendieck conjectured that this is always so: every polynomial equation with rational coefficients between the periods of $X$ comes from subvarieties of $X$ and its powers. This <strong>period conjecture</strong> is very strong. It would imply, for example, that $\\pi$ and the <a href=\"./zeta-values.html#odd-integer-values-apery\">numbers</a> $\\zeta(3),\\zeta(5),\\dots$ satisfy no such equation. For $H^1$, that is, for linear equations between periods of curves, the analogous statement was proved by Annette Huber and Gisbert Wüstholz, with methods of Alan Baker and Wüstholz.</p>\n<p>The étale realization gives another number: from the traces of the Frobenius for all $p$ one builds the <a href=\"./L-functions.html\">L-function</a> of a motive. A large part of number theory asks what its values say about the motive.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -520,11 +418,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#motivic-realization\">Hodge theory</a> · The Hodge realization</div>\n    <div><a href=\"./motives.html#standard-conjectures\">Motives</a> · The standard conjectures and the road forward</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#motivic-realization\">Hodge theory</a> · The Hodge realization</div>\n    <div><a href=\"./motives.html#standard-conjectures\">Motives</a> · The standard conjectures</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -533,75 +439,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"standard-conjectures\">\n<h2>8. The standard conjectures and the road forward</h2>\n\n<p>Many of the structural assertions used above are <em>still conjectures</em>. The <b>standard conjectures on algebraic cycles</b> (Grothendieck, 1968) are the technical specifications motives need; they are open in general and have been for sixty years.</p>\n\n<p>The classical formulation is in three pieces:</p>\n<ul>\n  <li><b>Lefschetz standard conjecture (B).</b> For $X$ smooth projective, the inverse of the Hard Lefschetz isomorphism $L^{n-i}\\colon H^i \\to H^{2n-i}$ is induced by an algebraic correspondence.</li>\n  <li><b>Künneth standard conjecture (C).</b> The Künneth components of the diagonal in $H^*(X \\times X)$ are algebraic.</li>\n  <li><b>Hodge standard conjecture (I).</b> The bilinear form on the primitive part of $H^*(X; \\mathbb{Q})$ is positive-definite — a \"polarisation\" property.</li>\n</ul>\n\n<p>Modulo (B) + (I) — Lefschetz plus the Hodge standard conjecture — Kleiman's theorem (1968) gives the bridge known as conjecture (D): homological and numerical equivalence agree, so $\\mathsf{Mot}_k^{\\mathrm{hom}}$ coincides with $\\mathsf{Mot}_k^{\\mathrm{num}}$, becomes Tannakian (after twisting the commutativity constraint by Künneth components), and the motivic Galois group exists in the form described in §6. The Künneth conjecture (C) is what produces those Künneth projectors algebraically (and so makes the grading of the motivic Galois group well-defined); the polarisation conjecture (I) is what bridges numerical to homological. Without these, the picture survives as a robust framework but the formalism is conjectural.</p>\n\n<aside class=\"bad\"><b>Open since 1968.</b> Lefschetz (B), Künneth (C), Hodge (I) are all known in characteristic 0 only for very specific classes — abelian varieties, surfaces, complete intersections of small degree. Even in characteristic $p$, the picture is fragmentary. Nobody has proven the standard conjectures in full generality, and \"we don't know how to prove the standard conjectures\" is the common one-line summary of why motives remain conjectural.</aside>\n\n<p><b>What's known unconditionally?</b> A surprising amount.</p>\n<ul>\n  <li><b>Numerical motives are abelian semisimple</b> (Jannsen, 1992) — without standard conjectures.</li>\n  <li><b>Mixed Tate motives over $\\mathbb{Z}$</b> have a fully-realised motivic Galois group, computed by Deligne–Goncharov + Brown. Periods include $\\zeta(n)$ for $n \\geq 2$ and all multiple zeta values; the Galois action is explicit.</li>\n  <li><b>Mixed Hodge structures</b> form an unconditionally Tannakian category over $\\mathbb{Q}$ — Deligne (1971-74). Their motivic Galois group is the Mumford-Tate group of all-of-Hodge-theory, computed for many varieties.</li>\n  <li><b>Voevodsky's triangulated category $\\mathsf{DM}(k)$</b> (early 2000s) gives a robust mixed-motives theory, sufficient to prove the Bloch–Kato conjecture (Fields Medal work).</li>\n  <li><b>$\\mathbb{A}^1$-homotopy theory</b> (Morel–Voevodsky) embeds motives into a homotopical setting; motivic spectra carry $K$-theory, motivic cobordism, motivic cohomology as objects of one $\\infty$-category.</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "motives-standard-conjectures",
-          "params": {
-            "widgetId": "w-standard-conj",
-            "title": "Standard conjectures — what is open, what is known",
-            "hint": "click an item for its statement and status",
-            "items": [
-              {
-                "id": "B",
-                "name": "Lefschetz (B)",
-                "statement": "inverse of hard Lefschetz is algebraic",
-                "status": "partial",
-                "reason": "Open in general. Known for abelian varieties (Lieberman) and surfaces. (B) implies the Künneth conjecture (C)."
-              },
-              {
-                "id": "C",
-                "name": "Künneth (C)",
-                "statement": "Künneth components of the diagonal are algebraic",
-                "status": "partial",
-                "reason": "Open in general; known for abelian varieties, curves, surfaces. Produces the Künneth projectors algebraically, so the motivic Galois group is graded. Implied by (B)."
-              },
-              {
-                "id": "I",
-                "name": "Hodge standard (I)",
-                "statement": "the form on primitive classes is positive-definite",
-                "status": "partial",
-                "reason": "Known in characteristic 0 for divisors (the Hodge index theorem); open for higher codimension, and largely open in characteristic p."
-              },
-              {
-                "id": "D",
-                "name": "num = hom (D)",
-                "statement": "numerical and homological equivalence agree",
-                "status": "open",
-                "reason": "Follows from (B) + (I) by Kleiman (1968); it makes Mot^hom = Mot^num, Tannakian, and lets the motivic Galois group exist. Open in general because (B), (I) are — though it holds in the special cases where they are known (abelian varieties, surfaces)."
-              },
-              {
-                "id": "jannsen",
-                "name": "Jannsen semisimplicity",
-                "statement": "numerical motives are abelian semisimple",
-                "status": "known",
-                "reason": "Proved unconditionally by Jannsen (1992) — no standard conjectures needed. The one part of the picture that is fully established."
-              },
-              {
-                "id": "mixedtate",
-                "name": "Mixed Tate over ℤ",
-                "statement": "motivic Galois group realized; periods = MZVs",
-                "status": "known",
-                "reason": "Fully realized by Deligne–Goncharov and Brown. Periods include ζ(n) for n ≥ 2 and all multiple zeta values; the Galois action is explicit."
-              },
-              {
-                "id": "voevodsky",
-                "name": "Voevodsky DM(k)",
-                "statement": "a robust triangulated category of mixed motives",
-                "status": "known",
-                "reason": "Constructed by Voevodsky (early 2000s); robust enough to prove the Bloch–Kato conjecture (Fields Medal work)."
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-standard-conj"
+          "html": "<section id=\"standard-conjectures\">\n<h2>8. What is missing?</h2>\n<p>Grothendieck formulated his <strong>standard conjectures</strong> in the 1960s. They all say that some map or some sign that we know from topology comes from subvarieties. Let $X$ have dimension $n$, and let $L$ be the product with the class $H$ of a hyperplane section.</p>\n<ul><li><strong>Künneth type:</strong> the projection $H^*(X)\\to H^i(X)$ is a correspondence.</li>\n<li><strong>Lefschetz type:</strong> the inverse of the isomorphism $L^{n-i}:H^i(X)\\to H^{2n-i}(X)$ is a correspondence.</li>\n<li><strong>Hodge type:</strong> on classes of subvarieties that $L$ makes as small as possible the intersection form has a fixed sign.</li>\n<li>A class of a subvariety that has intersection number $0$ with all others is already $0$ in cohomology.</li></ul>\n<p>The Lefschetz type implies the Künneth type. The Lefschetz type and the Hodge type together imply the last statement. The Hodge type is easy to see on a surface. On $E\\times E$ take the curves $E\\times0$ and $0\\times E$, and $\\delta=\\Delta-E\\times0-0\\times E$. Their intersection numbers are $(E\\times0)\\cdot(0\\times E)=1$ and $\\delta\\cdot\\delta=-2$, and all others are $0$. Let $H=E\\times0+0\\times E$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "motive-planes",
+          "params": {
+            "widgetId": "w-mv-index",
+            "title": "Which signs can a self-intersection have?",
+            "hint": "choose $D=x\\,(E\\times0)+y\\,(0\\times E)+z\\,\\delta$; up: the degree $D\\cdot H$; across: the size of the part of $D$ with degree $0$; green region: $D\\cdot D\\gt0$",
+            "figure": "index",
+            "controls": "<div class=\"row\"><label for=\"mv-x\">$x$</label><input id=\"mv-x\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The coefficient x\"><span id=\"mv-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mv-y\">$y$</label><input id=\"mv-y\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The coefficient y\"><span id=\"mv-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mv-z\">$z$</label><input id=\"mv-z\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The coefficient z\"><span id=\"mv-z-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Hodge index theorem.</strong> Let $H$ be an ample class on a surface. If $D\\cdot H=0$, then $D\\cdot D\\le0$. If moreover $D\\cdot D=0$, all intersection numbers of $D$ are $0$.</div>\n<p>André Weil used this sign to prove the Riemann hypothesis for curves over finite fields. Grothendieck wanted to do the same in all dimensions. Deligne found another proof, and the standard conjectures remained open.</p>\n<p><strong>What is known?</strong></p>\n<ul><li>In characteristic $0$ the Hodge type is true, by <a href=\"./hodge-theory.html\">Hodge theory</a>.</li>\n<li>The Lefschetz type is known for curves, surfaces and abelian varieties, and for some other classes.</li>\n<li>In October 2026 OpenAI published manuscripts on cycles on abelian varieties. A <a href=\"https://arxiv.org/abs/2612.32557\">report by James Milne</a> of December 2026 describes how they lead to important cases of the Tate conjecture and of the Hodge type for abelian varieties. We know of no version in a journal. For general varieties the conjectures are open.</li></ul>\n<p>Vladimir Voevodsky and others went another way. They defined a category that behaves like complexes of motives, also for varieties that are not smooth or not projective, and they needed no conjecture. In it one can compute, but it is not known if there is an abelian category of motives inside of it. Deligne and Goncharov found this abelian category for mixed Tate motives over $\\mathbb Z$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -610,16 +475,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Motives sit at the intersection of nearly every modern arithmetic-geometric program. The standard conjectures remain open, but the framework already organizes the L-functions of arithmetic geometry, predicts every cohomology-theoretic identity that has ever been observed, and is conjecturally the correct setting for the Langlands philosophy and the Hodge / Tate conjectures.</p>\n\n<ul>\n  <li><a href=\"./etale-cohomology.html\">Étale cohomology</a> — the $\\ell$-adic realization. The Weil conjectures are the first place where the motivic picture cashed out concretely.</li>\n  <li><a href=\"./algebraic-de-rham-cohomology.html#comparison-betti\">Algebraic de Rham + Hodge filtration</a> — the de Rham realization; the Hodge filtration is part of the data that pure motives carry.</li>\n  <li><a href=\"./galois-representations.html\">Galois representations</a> — the $\\ell$-adic realization of motives gives the Galois reps of arithmetic geometry; the Langlands program pairs these with automorphic forms.</li>\n  <li><a href=\"./L-functions.html\">L-functions</a> — every motive has an $L$-function $L(M, s) := \\prod_p \\det(1 - \\mathrm{Frob}_p \\cdot p^{-s} \\mid M_\\ell^{I_p})^{-1}$; the analytic-continuation + functional-equation properties are conjecturally automatic from the motivic data (Hasse-Weil).</li>\n  <li><a href=\"./category-theory.html#yoneda\">Tannakian formalism</a> — the foundational tool: a category equivalent to representations of an invisible group.</li>\n</ul>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     }

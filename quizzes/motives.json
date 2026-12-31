@@ -6,39 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why are Betti, de Rham, ℓ-adic, and crystalline cohomology often described as 'the same theory in different costumes'?",
+          "q": "Over which numbers do Betti and de Rham cohomology agree?",
           "choices": [
-            "They take values in the same target category",
-            "They produce numerically the same Betti numbers and satisfy parallel Künneth, Poincaré-duality, Lefschetz formulas",
-            "They are all defined for the same class of varieties using the same construction",
-            "They are pairwise isomorphic functors"
+            "Over $\\mathbb Q$",
+            "Over $\\mathbb Q_\\ell$",
+            "Over $\\mathbb C$",
+            "Over $\\mathbb Z$"
           ],
-          "answer": 1,
-          "explain": "They take values in genuinely different categories ($\\mathbb{Q}$-vector spaces / filtered vector spaces / $\\mathbb{Q}_\\ell$-Galois reps / $\\varphi$-modules), yet for any fixed $X$ they yield the same dimensions and satisfy the same formal identities — the unifying signal that motivates motives as their common source."
+          "answer": 2,
+          "explain": "The comparison uses integrals."
         },
         {
           "type": "mcq",
-          "q": "The motivic functor $h\\colon\\mathsf{SmProj}_k\\to\\mathsf{Mot}_k$ is supposed to be 'universal' in the sense that:",
+          "q": "Which extra structure does étale cohomology have?",
           "choices": [
-            "it is fully faithful",
-            "every cohomology functor on smooth projective varieties factors through $h$ (composed with a realization functor)",
-            "it sends every variety to a point",
-            "it is the unique additive functor on $\\mathsf{SmProj}_k$"
+            "An action of the Galois group",
+            "A metric",
+            "A map $\\varphi$",
+            "A filtration by differential forms"
           ],
-          "answer": 1,
-          "explain": "The defining property: realization functors $\\mathsf{Mot}_k \\to \\mathcal{C}_R$ recover Betti / de Rham / ℓ-adic / crystalline by post-composing with $h$. Universality is on the realization side — every reasonable cohomology theory factors uniquely through the motivic data."
+          "answer": 0,
+          "explain": "The Galois group acts on the points of $X$ over $\\overline{\\mathbb Q}$, and so on the cohomology."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following extra structures distinguish a *single* one of the four realizations from the other three?",
+          "type": "numeric",
+          "q": "Which dimension has $H^1$ of an elliptic curve in each theory?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The torus of complex points has two independent loops."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is there no theory with coefficients in $\\mathbb Q$ for all varieties in characteristic $p$?",
           "choices": [
-            "A continuous action of $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$",
-            "A finite-dimensional underlying vector space",
-            "A Frobenius automorphism on a Witt-vector module",
-            "Eigenvalues of Frobenius pinned to absolute value $q^{i/2}$ on weight $i$"
+            "Because $\\mathbb Q$ is not complete",
+            "Because $\\mathbb Q$ has characteristic $0$",
+            "Because all cohomology groups are $0$",
+            "Some elliptic curves have a division algebra of dimension $4$ as endomorphisms, and it cannot act on $\\mathbb Q^2$"
           ],
-          "answer": [0, 2],
-          "explain": "Galois action is special to ℓ-adic — none of the others carry a continuous $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$ action. Frobenius-on-Witt-vectors is special to crystalline. The other two are not single-realization markers: every realization takes values in finite-dimensional vector spaces (Betti over $\\mathbb{Q}$, dR over $k$, ℓ-adic over $\\mathbb{Q}_\\ell$, crystalline over $W(k)\\otimes\\mathbb{Q}$), and the Riemann hypothesis on Frobenius eigenvalues holds in *both* ℓ-adic and crystalline by Deligne / Katz–Messing, so it doesn't pick out one."
+          "answer": 3,
+          "explain": "This is Serre’s argument.",
+          "hint": "Which algebra would act on $H^1$?"
+        },
+        {
+          "type": "numeric",
+          "q": "A division algebra of dimension $4$ over $\\mathbb Q$ acts on $\\mathbb Q^m$, $m\\gt0$. What is the smallest possible $m$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "Each nonzero vector gives an injective map from the algebra to $\\mathbb Q^m$.",
+          "hint": "Take a vector $v\\ne0$. When can $av$ be $0$?"
         }
       ]
     },
@@ -47,39 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An algebraic correspondence of degree $0$ from $X$ to $Y$ (smooth projective of dimensions $d_X, d_Y$) is an element of:",
+          "q": "What is a correspondence from $X$ to $Y$?",
           "choices": [
-            "$\\mathrm{Hom}(X, Y)$",
-            "$\\mathrm{CH}^{d_X}(X \\times Y) \\otimes \\mathbb{Q}$",
-            "$\\mathrm{CH}^*(X) \\otimes \\mathrm{CH}^*(Y)$",
-            "$H^*(X \\times Y)$"
+            "A map from $X$ to $Y$",
+            "A combination of subvarieties of $X\\times Y$",
+            "A pair of points",
+            "An isomorphism of cohomology groups"
           ],
           "answer": 1,
-          "explain": "Correspondences live in $\\mathrm{CH}^{d_X+r}(X\\times Y)\\otimes\\mathbb{Q}$ where $r$ is the degree; degree $0$ pins it to codimension equal to $\\dim X$ in the product. The graph $\\Gamma_f$ of any morphism $f\\colon X\\to Y$ is one canonical degree-$0$ class."
+          "explain": "Graphs of maps are special cases."
         },
         {
           "type": "mcq",
-          "q": "Composition of correspondences $\\beta\\circ\\alpha$ is defined as:",
+          "q": "Which correspondence is the identity of $X$?",
           "choices": [
-            "$\\alpha\\cup\\beta$ on the product",
-            "$(p_{XZ})_*((p_{XY})^*\\alpha\\cdot(p_{YZ})^*\\beta)$ on the triple product $X\\times Y\\times Z$",
-            "intersection $\\alpha\\cap\\beta$ on $X\\times Z$",
-            "tensor product of cohomology classes"
+            "$X\\times X$",
+            "The diagonal",
+            "A point of $X\\times X$",
+            "The empty set"
           ],
           "answer": 1,
-          "explain": "Composition pulls $\\alpha$ and $\\beta$ back to the triple product, intersects them, and pushes forward to $X\\times Z$. The graph identity $\\Gamma_g\\circ\\Gamma_f=\\Gamma_{g\\circ f}$ is the sanity check — composition of correspondences specialises to composition of morphisms via graphs."
+          "explain": "It is the graph of the identity map."
+        },
+        {
+          "type": "numeric",
+          "q": "How many points of an elliptic curve over $\\mathbb C$ satisfy $5P=P$?",
+          "answer": 16,
+          "tol": 0.001,
+          "explain": "$4P=0$ has $4^2$ solutions."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A map from $\\mathbb P^1$ to itself has degree $3$. It acts on $H^0$ by $1$ and on $H^2$ by $3$. How many fixed points does it have, with multiplicity?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$1-0+3=4$.",
+          "hint": "Use the formula of Lefschetz. $H^1=0$."
         },
         {
           "type": "mcq",
-          "q": "Which correspondence is the identity on the motive $h(X)$?",
+          "q": "Why does the sum of traces in the formula of Lefschetz not depend on the cohomology theory?",
           "choices": [
-            "the empty cycle",
-            "the diagonal $\\Delta_X \\subset X \\times X$",
-            "$X \\times X$ itself",
-            "the projector onto $H^0(X)$"
+            "Because all theories have the same coefficients",
+            "Because the traces are $0$",
+            "Because the diagonal is smooth",
+            "Because it is equal to an intersection number"
           ],
-          "answer": 1,
-          "explain": "The diagonal $\\Delta_X$, viewed in $\\mathrm{Corr}^0(X,X)=\\mathrm{CH}^{\\dim X}(X\\times X)\\otimes\\mathbb{Q}$, acts as the identity under composition. Its decomposition into Künneth components $\\Delta = \\sum \\pi_i$ — when those components are algebraic — yields the projectors $(X,\\pi_i)$ that split $h(X)$ by cohomological degree."
+          "answer": 3,
+          "explain": "The number $Z\\cdot\\Delta$ is defined without cohomology.",
+          "hint": "Look at the left side."
         }
       ]
     },
@@ -88,39 +124,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An object of $\\mathsf{Mot}_k^{\\mathrm{Chow}}$ is which of the following data?",
+          "q": "What is a projector?",
           "choices": [
-            "a smooth projective variety $X$",
-            "a triple $(X, p, n)$ with $X$ smooth projective, $p\\in\\mathrm{Corr}^0(X,X)$ idempotent, and $n\\in\\mathbb{Z}$",
-            "a coherent sheaf",
-            "a Galois representation"
+            "A correspondence $Z$ with $Z\\circ Z=Z$",
+            "A correspondence $Z$ with $Z\\circ Z=0$",
+            "A map from $X$ to a point",
+            "A subvariety of $X$"
           ],
-          "answer": 1,
-          "explain": "After taking the pseudo-abelian envelope (to split idempotents) and inverting the Lefschetz motive (the $n$ Tate-twist parameter), motives are triples $(X,p,n)$. Plain varieties live inside as $(X,\\Delta,0)$ — the diagonal projector and trivial twist."
+          "answer": 0,
+          "explain": "It cuts a piece out of $X$."
         },
         {
           "type": "mcq",
-          "q": "The motive of the projective line $\\mathbb{P}^1$ decomposes as:",
+          "q": "What is $h(\\mathbb P^1)$?",
           "choices": [
-            "$h(\\mathbb{P}^1) = \\mathbf{1}$",
-            "$h(\\mathbb{P}^1) = \\mathbf{1}\\oplus\\mathbb{L}$ where $\\mathbb{L}$ is the Lefschetz motive",
-            "$h(\\mathbb{P}^1) = \\mathbb{L}\\otimes\\mathbb{L}$",
-            "$h(\\mathbb{P}^1)$ is simple (no decomposition)"
+            "$\\mathbb L$",
+            "$\\mathbf 1$",
+            "$\\mathbf 1\\oplus\\mathbb L$",
+            "$\\mathbf 1\\oplus\\mathbf 1$"
           ],
-          "answer": 1,
-          "explain": "The diagonal $\\Delta = e_0 + e_2$ where $e_0 = \\mathbb{P}^1\\times\\{\\mathrm{pt}\\}$, $e_2 = \\{\\mathrm{pt}\\}\\times\\mathbb{P}^1$ are orthogonal idempotents projecting onto $H^0$ and $H^2$. So $h(\\mathbb{P}^1) = (\\mathbb{P}^1,e_0,0)\\oplus(\\mathbb{P}^1,e_2,0) = \\mathbf{1}\\oplus\\mathbb{L}$."
+          "answer": 2,
+          "explain": "The two pieces belong to $H^0$ and $H^2$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many points does $\\mathbb P^2$ have over the field with $3$ elements?",
+          "answer": 13,
+          "tol": 0.001,
+          "explain": "$1+3+9$. These are the pieces $\\mathbf 1$, $\\mathbb L$ and $\\mathbb L^2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$h(\\mathbb P^1\\times\\mathbb P^1)=\\mathbf 1\\oplus m\\,\\mathbb L\\oplus\\mathbb L^2$. What is $m$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$(\\mathbf 1\\oplus\\mathbb L)\\otimes(\\mathbf 1\\oplus\\mathbb L)$.",
+          "hint": "Multiply out."
         },
         {
           "type": "mcq",
-          "q": "Three flavors of pure motives — Chow, homological, numerical — differ in:",
+          "q": "A group $G$ with $2$ elements acts on $X$ by $1$ and $\\sigma$. Why is $p=\\frac12(\\Delta+\\Gamma_\\sigma)$ a projector?",
           "choices": [
-            "the underlying field $k$",
-            "the equivalence relation imposed on algebraic cycles in correspondence groups",
-            "the dimension of the varieties allowed",
-            "the choice of cohomology theory"
+            "Because $\\Gamma_\\sigma\\circ\\Gamma_\\sigma=0$",
+            "Because $\\frac12$ is positive",
+            "Because $p\\circ p=\\frac14(\\Delta+2\\,\\Gamma_\\sigma+\\Delta)=p$",
+            "Because $\\sigma$ has fixed points"
           ],
-          "answer": 1,
-          "explain": "All three use $\\mathrm{CH}^*(X\\times Y)\\otimes\\mathbb{Q}$ but quotient by different equivalence relations: rational (Chow, finest), homological (mod a chosen $H^*$), numerical (coarsest, two cycles equivalent if they intersect every other cycle the same number of times). Standard conjectures predict they collapse to one."
+          "answer": 2,
+          "explain": "We use $\\Gamma_\\sigma\\circ\\Gamma_\\sigma=\\Delta$.",
+          "hint": "Compute $p\\circ p$."
         }
       ]
     },
@@ -128,46 +182,58 @@
       "title": "The Tate twist Q(n)",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match the realization of $\\mathbb{Q}(1)$ to its underlying object:",
-          "left": [
-            "Betti realization",
-            "de Rham realization",
-            "$\\ell$-adic realization",
-            "Crystalline realization"
-          ],
-          "right": [
-            "the cyclotomic character $\\chi_\\ell\\colon G_\\mathbb{Q} \\to \\mathbb{Z}_\\ell^\\times$, equivalently $\\varprojlim_n \\mu_{\\ell^n}$",
-            "$\\mathbb{Q}_p$ with Frobenius $\\varphi$ acting by multiplication by $\\frac{1}{p}$",
-            "$2\\pi i \\cdot \\mathbb{Q} \\subset \\mathbb{C}$ — a rank-1 $\\mathbb{Q}$-Hodge structure of weight $-2$, type $(-1,-1)$",
-            "$\\mathbb{Q}$ with Hodge filtration shifted: $F^{-1}$ everything, $F^0 = 0$"
-          ],
-          "answer": [2, 3, 0, 1],
-          "explain": "Each realization carries its own incarnation of $\\mathbb{Q}(1)$ — Betti as $2\\pi i\\,\\mathbb{Q}$, de Rham as a 1-dim space with shifted filtration, ℓ-adic as the cyclotomic character, crystalline as a $\\varphi$-module with $\\varphi = 1/p$. The fact that *all four objects describe the same motive* — and that $(2\\pi i)^n$ is the period matrix tying Betti and de Rham — is the punchline of §4."
+          "type": "numeric",
+          "q": "Which weight does $\\mathbb Q(1)$ have?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "It is the inverse of $\\mathbb L$, which has the weight $2$."
         },
         {
           "type": "mcq",
-          "q": "In Betti realization, $\\mathbb{Q}(1)$ is which Hodge structure?",
+          "q": "What is $\\mathbb Q(1)$ in Betti cohomology?",
           "choices": [
-            "rank-1, weight $0$, type $(0,0)$",
-            "rank-1, weight $-2$, type $(-1,-1)$",
-            "rank-2, weight $0$",
-            "trivial"
+            "$2\\pi i\\,\\mathbb Q$",
+            "$\\mathbb Z$",
+            "$\\mathbb Q\\sqrt2$",
+            "$0$"
           ],
-          "answer": 1,
-          "explain": "$\\mathbb{Q}(1)$ realizes as $2\\pi i\\cdot\\mathbb{Q}\\subset\\mathbb{C}$, a rank-1 $\\mathbb{Q}$-Hodge structure of weight $-2$ pure of Hodge type $(-1,-1)$. The shift to weight $-2$ is the source of the 'shift by $-2$ in cohomological degree' under Tate-twist."
+          "answer": 0,
+          "explain": "The number $2\\pi i$ is the integral of $\\frac{dz}z$ around $0$."
         },
         {
           "type": "mcq",
-          "q": "What controls multiple zeta values $\\zeta(n_1,\\ldots,n_r)$ from a motivic standpoint?",
+          "q": "Why did Grothendieck add the inverse of $\\mathbb L$?",
           "choices": [
-            "the motivic Galois group of pure abelian varieties",
-            "the motivic Galois group of mixed Tate motives over $\\mathbb{Z}$",
-            "the étale fundamental group of $\\mathbb{P}^1$",
-            "no motivic structure — they are just analytic"
+            "So that cohomology is finite",
+            "So that all motives have weight $0$",
+            "So that $\\mathbb P^1$ becomes a point",
+            "So that each motive has a dual"
+          ],
+          "answer": 3,
+          "explain": "For example, the dual of $\\mathbb L$ must be $\\mathbb L^{-1}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "For which $n$ does $H^6(X)(n)$ have weight $0$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$6-2n=0$.",
+          "hint": "A twist by $n$ changes the weight by $-2n$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the class of a curve in a surface lie in $H^2(X)(1)$ and not only in $H^2(X)$?",
+          "choices": [
+            "Because curves have dimension $1$",
+            "Because the Frobenius multiplies it by $p$ in $H^2(X)$, but fixes it in the twist",
+            "Because the twist changes the dimension",
+            "Because $H^2(X)$ is $0$"
           ],
           "answer": 1,
-          "explain": "Deligne–Goncharov–Brown: MZVs are periods of mixed Tate motives over $\\mathbb{Z}$. The motivic Galois group of that subcategory acts on the periods; predicted relations among MZVs are reps-of-the-group statements. This is a rare case where the motivic framework is fully unconditional."
+          "explain": "The twist has weight $0$. There the class can be fixed by the Galois group.",
+          "hint": "How does the Frobenius act on $\\mathbb L$?"
         }
       ]
     },
@@ -176,43 +242,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A neutral Tannakian category over $k$ comes with a faithful exact tensor functor $\\omega\\colon\\mathcal{T}\\to\\mathsf{Vect}_k$ (a fiber functor). Why is $\\omega$ called 'neutral'?",
+          "q": "What does a fiber functor do?",
           "choices": [
-            "its image is the zero object",
-            "its target is just vector spaces over the base field $k$ (as opposed to a category of $L$-vector spaces for $L\\supsetneq k$)",
-            "it is full",
-            "it is the identity on objects"
+            "It turns a group into a category",
+            "It gives each object a vector space and respects $\\otimes$",
+            "It counts the objects",
+            "It gives each object its dual"
           ],
           "answer": 1,
-          "explain": "'Neutral' means the fiber functor lands in $\\mathsf{Vect}_k$ over the very same field. Non-neutral Tannakian categories have a fiber functor only after extending scalars to a field $L\\supsetneq k$ — and the resulting affine scheme is a torsor (gerbe) rather than a group."
+          "explain": "The group consists of its automorphisms."
         },
         {
           "type": "mcq",
-          "q": "For a neutral Tannakian category $\\mathcal{T}$ with fiber functor $\\omega$, the Tannakian theorem identifies $\\mathcal{T}$ with:",
+          "q": "Which group belongs to vector spaces with a grading by whole numbers?",
           "choices": [
-            "$\\mathsf{Set}$",
-            "$\\mathsf{Rep}_k(G)$ for $G = \\underline{\\mathrm{Aut}}^\\otimes(\\omega)$, the affine group scheme of tensor-automorphisms of $\\omega$",
-            "the opposite category of itself",
-            "$\\mathsf{Vect}_k$"
+            "$\\mathrm{GL}_2$",
+            "$\\mathbb Z$ with addition",
+            "The trivial group",
+            "$\\mathbb G_m$"
           ],
-          "answer": 1,
-          "explain": "$\\mathcal{T}\\simeq\\mathsf{Rep}_k(G)$ where $G=\\underline{\\mathrm{Aut}}^\\otimes(\\omega)$ encodes the natural tensor-automorphisms of $\\omega$. The slogan 'a Tannakian category is the representations of an invisible group' is literal — the group is reconstructed from $(\\mathcal{T},\\omega)$."
+          "answer": 3,
+          "explain": "The number $t$ acts on the part of weight $w$ by $t^w$."
         },
         {
-          "type": "matching",
-          "q": "Match each Tannakian category with the group whose finite-dim representations it is equivalent to:",
-          "left": [
-            "$\\mathbb{Q}$-Hodge structures",
-            "$\\mathbb{Q}_\\ell$-Galois representations of $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$",
-            "regular-singular $D$-modules on a complex variety"
+          "type": "numeric",
+          "q": "$\\lambda_{a+b}=\\lambda_a\\lambda_b$ and $\\lambda_1=3$. What is $\\lambda_4$?",
+          "answer": 81,
+          "tol": 0.001,
+          "explain": "$3^4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which group belongs to the category of vector spaces without any further structure?",
+          "choices": [
+            "The trivial group",
+            "$\\mathrm{GL}_n$ for all $n$",
+            "There is none",
+            "$\\mathbb G_m$"
           ],
-          "right": [
-            "differential-Galois group",
-            "Mumford-Tate group",
-            "(an $\\ell$-adic completion of) $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$"
+          "answer": 0,
+          "explain": "The maps must commute with all linear maps, so they are multiplications by one number. Because of $\\otimes$ this number is $1$.",
+          "hint": "Which linear maps commute with all others? What does $\\mathbf 1\\otimes\\mathbf 1=\\mathbf 1$ say?"
+        },
+        {
+          "type": "mcq",
+          "q": "Vector spaces with a grading by $\\mathbb Z/2$ (even and odd part, usual tensor product). Which group do they have?",
+          "choices": [
+            "$\\mathbb G_m$",
+            "The group with one element",
+            "The group $\\{1,-1\\}$",
+            "$\\mathbb Z$"
           ],
-          "answer": [2, 0, 1],
-          "explain": "Each is a textbook Tannakian-category-with-named-group: Hodge structures see Mumford-Tate; Galois reps see the Galois group itself; regular $D$-modules see the differential Galois group. The motivic story is the union — one Tannakian category housing all three."
+          "answer": 2,
+          "explain": "$\\lambda_1^2=\\lambda_0=1$, so $\\lambda_1=\\pm1$.",
+          "hint": "What is $\\lambda_1\\lambda_1$?"
         }
       ]
     },
@@ -221,39 +306,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Jannsen's theorem (1992) shows that — *unconditionally* — the category of numerical motives over $k$ is:",
+          "q": "What did Jannsen prove?",
           "choices": [
-            "Tannakian",
-            "$\\mathbb{Q}$-linear, abelian, and semisimple",
-            "trivial",
-            "equivalent to $\\mathsf{Vect}_\\mathbb{Q}$"
+            "The Hodge conjecture",
+            "All standard conjectures",
+            "Numerical motives form an abelian category, and each object is a sum of simple ones",
+            "That there are only finitely many motives"
           ],
-          "answer": 1,
-          "explain": "Jannsen proved $\\mathsf{Mot}_k^{\\mathrm{num}}$ is $\\mathbb{Q}$-linear, abelian, and semisimple — without any standard conjecture. Tannakianness on top of that requires the standard conjectures (so the category has a fiber functor compatible with the tensor structure)."
+          "answer": 2,
+          "explain": "No conjecture is needed for this."
         },
         {
           "type": "mcq",
-          "q": "Modulo the standard conjectures, the motivic Galois group $G_{\\mathrm{mot}}(k) = \\underline{\\mathrm{Aut}}^\\otimes(\\omega_B)$ is a:",
+          "q": "Which quotient of $G_{\\mathrm{mot}}$ belongs to varieties of dimension $0$?",
           "choices": [
-            "finite group",
-            "pro-reductive affine group scheme over $\\mathbb{Q}$",
-            "topological group with no algebraic structure",
-            "compact Lie group"
+            "$\\mathrm{Gal}(\\overline{\\mathbb Q}/\\mathbb Q)$",
+            "The trivial group",
+            "$\\mathrm{GL}_2$",
+            "$\\mathbb G_m$"
           ],
-          "answer": 1,
-          "explain": "Pro-reductive (each finite-dim representation is semisimple) and pro-algebraic (limit of affine algebraic groups), reflecting that motives are pieces of varieties ranging over all dimensions. Classical $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$ — a profinite group — is recovered as the étale-realization quotient of $G_{\\mathrm{mot}}(\\mathbb{Q})$."
+          "answer": 0,
+          "explain": "Such a variety is a finite set of points on which the Galois group acts."
+        },
+        {
+          "type": "numeric",
+          "q": "For $p=7$ the curve $y^2=x^3-x$ has $8$ points, with the point at infinity. What is the trace of the Frobenius?",
+          "answer": 0,
+          "tol": 0.001,
+          "explain": "$7+1-8=0$. Indeed $7\\equiv3$ mod $4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is the group of an elliptic curve with complex multiplication smaller?",
+          "choices": [
+            "Because $H^1$ has a smaller dimension",
+            "Because the curve has fewer points",
+            "Because the curve is not smooth",
+            "Because the group must respect additional maps of the motive"
+          ],
+          "answer": 3,
+          "explain": "More correspondences mean more conditions for the group.",
+          "hint": "The group respects everything that comes from correspondences."
         },
         {
           "type": "mcq",
-          "q": "The Hodge realization gives a homomorphism $G_{\\mathrm{mot}}(\\mathbb{Q}) \\twoheadrightarrow \\mathrm{MT}(X)$. The Hodge conjecture is equivalent to which property of this map?",
+          "q": "An elliptic curve has trace $0$ for about half of all primes. What do we expect?",
           "choices": [
-            "injectivity",
-            "surjectivity — i.e. every Hodge cycle on $X$ is algebraic",
-            "$\\mathrm{MT}(X)$ being finite",
-            "the kernel being a torus"
+            "It has no points",
+            "It has complex multiplication",
+            "Its group is $\\mathrm{GL}_2$",
+            "It is not defined over $\\mathbb Q$"
           ],
           "answer": 1,
-          "explain": "A Hodge cycle is a class in $H^{2p}(X;\\mathbb{Q})$ of pure Hodge type $(p,p)$. The Hodge conjecture predicts every such class is the cycle class of an algebraic correspondence — i.e. comes from $\\mathrm{CH}^p(X)\\otimes\\mathbb{Q}$ via the cycle-class map. Equivalent reformulation in the Tannakian language: the Hodge realization $G_{\\mathrm{mot}}(\\mathbb{Q}) \\to \\mathrm{MT}(X)$ is *surjective* — the Mumford-Tate group is a literal quotient of the motivic Galois group, not a proper subquotient."
+          "explain": "Half of the primes belong to the part of the group in which all matrices have trace $0$.",
+          "hint": "Compare the two curves in the figure."
         }
       ]
     },
@@ -262,39 +370,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Grothendieck's comparison theorem (1966) says that for $X$ smooth projective over a subfield $k\\subset\\mathbb{C}$:",
+          "q": "What is a period?",
           "choices": [
-            "$H^*_B(X(\\mathbb{C});\\mathbb{Q}) = H^*_{\\mathrm{dR}}(X/k)$ as $\\mathbb{Q}$-vector spaces",
-            "$H^*_{\\mathrm{dR}}(X/k)\\otimes_k\\mathbb{C} \\cong H^*_B(X(\\mathbb{C});\\mathbb{C})$ — algebraic de Rham equals topological after tensoring with $\\mathbb{C}$",
-            "$H^*_{\\mathrm{dR}}(X/k)$ is always zero",
-            "$H^*_{\\mathrm{dR}}(X/k)$ depends on $\\ell$"
+            "The order of a Galois element",
+            "An integral that compares de Rham and Betti cohomology",
+            "A dimension of a cohomology group",
+            "A prime with a bad reduction"
           ],
           "answer": 1,
-          "explain": "After tensoring up to $\\mathbb{C}$ — i.e. after evaluating both realizations at the same Hodge-de-Rham fiber functor — they become canonically isomorphic. Periods $(2\\pi i)^n$ etc. record the discrepancy *before* tensoring, since the comparison is not defined over $\\mathbb{Q}$."
+          "explain": "A form with rational coefficients is integrated over a cycle."
         },
         {
           "type": "mcq",
-          "q": "Fontaine's $p$-adic comparison theorem ties:",
+          "q": "Which motive explains Legendre’s equation?",
           "choices": [
-            "Betti and de Rham",
-            "$\\ell$-adic étale ($\\ell\\neq p$) and de Rham",
-            "$p$-adic étale and crystalline (via the period ring $B_{\\mathrm{cris}}$)",
-            "numerical and homological motives"
+            "$H^1(C)$ itself",
+            "$H^0(C)$",
+            "The motive of a point",
+            "$\\Lambda^2H^1(C)=\\mathbb L$"
           ],
-          "answer": 2,
-          "explain": "The $p$-adic Hodge theory of Fontaine produces an isomorphism $B_{\\mathrm{cris}}\\otimes H^*_{\\mathrm{cris}}(X_{\\mathbb{F}_p}/W)\\cong B_{\\mathrm{cris}}\\otimes H^*_{\\mathrm{\\acute{e}t}}(X_{\\overline{\\mathbb{Q}}_p};\\mathbb{Q}_p)$ for varieties of good reduction. This lets the $p$-adic Galois rep be read off the crystalline data."
+          "answer": 3,
+          "explain": "The determinant of the four periods is a period of $\\mathbb L$."
         },
         {
+          "type": "numeric",
+          "q": "How many periods does $H^1$ of an elliptic curve have (entries of the matrix)?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "Two forms and two loops."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "Artin's comparison theorem identifies which two realizations of a smooth projective variety $X / \\mathbb{Q}$ after a base change?",
+          "q": "What does the period conjecture of Grothendieck say?",
           "choices": [
-            "Betti $H^*_B(X(\\mathbb{C});\\mathbb{Q})$ and de Rham $H^*_{\\mathrm{dR}}(X/\\mathbb{Q})$ after $\\otimes_\\mathbb{Q} \\mathbb{C}$",
-            "Betti $H^*_B(X(\\mathbb{C});\\mathbb{Q})$ and ℓ-adic $H^*_{\\text{ét}}(X_{\\overline{\\mathbb{Q}}};\\mathbb{Q}_\\ell)$ after $\\otimes_\\mathbb{Q} \\mathbb{Q}_\\ell$",
-            "$\\ell$-adic and crystalline via the period ring $B_{\\mathrm{cris}}$",
-            "de Rham and crystalline via the de Rham–Witt complex"
+            "Each polynomial equation between periods comes from geometry",
+            "All periods are rational",
+            "All periods are powers of $\\pi$",
+            "There are only finitely many periods"
           ],
-          "answer": 1,
-          "explain": "Artin's comparison: $H^*_B(X(\\mathbb{C});\\mathbb{Q}) \\otimes_\\mathbb{Q} \\mathbb{Q}_\\ell \\cong H^*_{\\text{ét}}(X_{\\overline{\\mathbb{Q}}};\\mathbb{Q}_\\ell)$. Betti and de Rham over $\\mathbb{C}$ is Grothendieck's comparison (Betti↔dR over $\\mathbb{C}$). $\\ell$-adic and crystalline via $B_{\\mathrm{cris}}$ is Fontaine's $p$-adic comparison theorem (crystalline ↔ $p$-adic étale via $B_{\\mathrm{cris}}$). de Rham and crystalline is Bloch–Illusie / Berthelot–Ogus (de Rham–Witt). Each comparison theorem is a non-trivial bridge between two realizations of the *same* motive."
+          "answer": 0,
+          "explain": "So there should be no accidental equations.",
+          "hint": "What is the reason for Legendre’s equation?"
+        },
+        {
+          "type": "numeric",
+          "q": "For $k^2=\\frac12$ we have $K=K'$ and $E=E'$. What is $\\frac{2KE-K^2}\\pi$?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "Legendre’s equation becomes $2KE-K^2=\\frac\\pi2$.",
+          "hint": "Put $K'=K$ and $E'=E$ into the equation."
         }
       ]
     },
@@ -303,39 +429,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Lefschetz standard conjecture (B) asserts that:",
+          "q": "What do the standard conjectures have in common?",
           "choices": [
-            "Hard Lefschetz holds for every smooth projective variety",
-            "the inverse of the Hard Lefschetz isomorphism $L^{n-i}\\colon H^i\\to H^{2n-i}$ is induced by an algebraic correspondence",
-            "every variety has an even Euler characteristic",
-            "every cohomology class is algebraic"
+            "They count the points of a variety",
+            "They are about prime numbers",
+            "They say that something known from topology comes from subvarieties",
+            "They were proved by Deligne"
           ],
-          "answer": 1,
-          "explain": "Hard Lefschetz itself is a theorem (over $\\mathbb{C}$); (B) asks that its inverse is algebraic — i.e. comes from a class in $\\mathrm{CH}^*(X\\times X)\\otimes\\mathbb{Q}$. (B) plus the Künneth conjecture (known as C) imply numerical and homological equivalence agree, unblocking Tannakianness of $\\mathsf{Mot}_k^{\\mathrm{hom}}$."
+          "answer": 2,
+          "explain": "Examples are the projections to $H^i$ and the inverse of $L^{n-i}$."
         },
         {
           "type": "mcq",
-          "q": "Voevodsky's triangulated category $\\mathsf{DM}(k)$ functions as a substitute for the still-conjectural abelian category of mixed motives. What concrete role does it play in the proof of the Bloch–Kato conjecture?",
+          "q": "$D\\cdot H=0$ for an ample $H$ on a surface. What do we know about $D\\cdot D$?",
           "choices": [
-            "$\\mathsf{DM}(k)$ collapses the standard conjectures to a single statement, which the proof verifies",
-            "Motivic cohomology $H^{p,q}_{\\mathrm{mot}}(X;\\mathbb{Z})$ is computed as $\\operatorname{Hom}_{\\mathsf{DM}(k)}(M(X), \\mathbb{Z}(q)[p])$ — a Hom-formula in $\\mathsf{DM}(k)$ that turns Bloch–Kato (a statement about mod-$\\ell$ Galois cohomology vs. Milnor K-theory) into a comparison of realization functors",
-            "$\\mathsf{DM}(k)$ is equivalent to the category of Galois representations, reducing Bloch–Kato to a Galois computation",
-            "$\\mathsf{DM}(k)$ is finite-dimensional, enabling a brute-force enumeration"
+            "It is $1$",
+            "It is at least $0$",
+            "It is at most $0$",
+            "Nothing"
           ],
-          "answer": 1,
-          "explain": "The technical role of $\\mathsf{DM}(k)$ in Voevodsky's program is the Hom-formula: motivic cohomology is intrinsically defined as Hom-groups in $\\mathsf{DM}(k)$ between the motive $M(X)$ and Tate-twist shifts $\\mathbb{Z}(q)[p]$. Bloch–Kato (Milnor K-theory mod $\\ell$ ≅ Galois cohomology with $\\mu_\\ell^{\\otimes *}$ coefficients) becomes a statement comparing two realizations of motivic cohomology: a Galois realization on one side, a Milnor-K realization on the other. The standard conjectures stay open."
+          "answer": 2,
+          "explain": "This is the Hodge index theorem."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is the *unconditionally true* version of the Tannakian motivic picture?",
+          "q": "Which standard conjecture is known in characteristic $0$?",
           "choices": [
-            "Pure Chow motives over $\\overline{\\mathbb{Q}}$",
-            "Mixed Tate motives over $\\mathbb{Z}$ (Deligne-Goncharov-Brown)",
-            "Mixed motives in characteristic $p$",
-            "All of the above"
+            "The Hodge type",
+            "The Lefschetz type",
+            "None",
+            "All"
           ],
-          "answer": 1,
-          "explain": "Mixed Tate motives over $\\mathbb{Z}$ are fully constructed unconditionally and have an explicit motivic Galois group acting on multiple zeta values. The other two require some form of the standard conjectures (still open in general) to be Tannakian."
+          "answer": 0,
+          "explain": "There it follows from Hodge theory."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "On $E\\times E$ with the numbers of section 8: what is $D\\cdot D$ for $D=2\\,(E\\times0)+3\\,(0\\times E)+\\delta$?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "$2\\cdot2\\cdot3-2=10$.",
+          "hint": "$D\\cdot D=2xy-2z^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "How is Voevodsky’s category related to the conjectures?",
+          "choices": [
+            "It assumes all of them",
+            "It proves all of them",
+            "It disproves the Hodge type",
+            "It is defined without them, but it is not known if an abelian category of motives sits in it"
+          ],
+          "answer": 3,
+          "explain": "It behaves like a category of complexes of motives.",
+          "hint": "What did he need for the definition?"
         }
       ]
     }
