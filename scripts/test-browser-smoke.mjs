@@ -1270,6 +1270,19 @@ const PAGES = [
     quiz: 'theta-series-lattice',
   },
   {
+    // Simplicial sets and the nerve, on the teaching patterns.
+    page: 'simplicial-sets-and-nerve.html',
+    interact: [
+      { widget: 'w-ss-maps', click: '[data-key="p1"]' },
+      { widget: 'w-ss-faces', click: '#ss-d [data-v="0"]' },
+      { widget: 'w-ss-glue', click: '#ss-e0 [data-v="a"]' },
+      { widget: 'w-ss-build', click: '[data-key="f"]' },
+      { widget: 'w-ss-horn', range: '#ss-p' },
+      { widget: 'w-ss-paths', drag: '#w-ss-paths-board [data-key="h"]', by: [30, 0] },
+    ],
+    quiz: 'simplex-category',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

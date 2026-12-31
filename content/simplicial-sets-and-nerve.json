@@ -1,14 +1,28 @@
 {
   "topic": "simplicial-sets-and-nerve",
   "title": "Simplicial sets and nerve",
-  "hero": "<section class=\"hero\">\n  <h1>Simplicial sets and nerve</h1>\n  <p class=\"sub\">Combinatorial models of spaces: $\\Delta$, simplicial sets, geometric realization, and the nerve $N(C)$.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Simplicial sets and the nerve</h1>\n  <p class=\"sub\">We build spaces from points, edges, triangles and so on, and write down only which piece is glued to which. The same lists also describe categories: an arrow is an edge, and a composition is a triangle. This page shows how spaces and categories meet in one picture.</p>\n</section>",
   "sections": [
     {
       "id": "simplex-category",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"simplex-category\">\n<h2>1. The simplex category $\\Delta$</h2>\n<p>The <strong>simplex category</strong> $\\Delta$ is the category whose objects are the finite non-empty totally ordered sets $[n] = \\{0 < 1 < \\cdots < n\\}$ and whose morphisms $[m] \\to [n]$ are weakly order-preserving maps. It is small (a skeleton of the category of finite non-empty totally ordered sets) and combinatorial: the entire structure is captured by two families of generating morphisms.</p>\n<p>The <strong>cofaces</strong> $d^i\\colon [n-1] \\to [n]$ ($0 \\le i \\le n$) are the unique injective order-preserving maps that miss the value $i$; they correspond geometrically to the $i$-th face inclusion of the standard $n$-simplex. The <strong>codegeneracies</strong> $s^j\\colon [n+1] \\to [n]$ ($0 \\le j \\le n$) are the unique surjective order-preserving maps that double the value $j$; they collapse two adjacent vertices into one. Every morphism in $\\Delta$ factors uniquely as a composite of codegeneracies followed by cofaces, and the relations among the generators are the <strong>cosimplicial identities</strong>:</p>\n$$d^j d^i = d^i d^{j-1}\\;(i&lt;j),\\quad s^j s^i = s^i s^{j+1}\\;(i\\le j),\\quad s^j d^i = \\begin{cases} d^i s^{j-1} & i < j \\\\ \\mathrm{id} & i \\in \\{j, j+1\\} \\\\ d^{i-1} s^j & i > j+1.\\end{cases}$$\n<p>The morphism count is a useful sanity check: order-preserving maps $[m] \\to [n]$ correspond to weakly increasing sequences of length $m+1$ in $\\{0,\\ldots,n\\}$, equivalently multisets of size $m+1$ from $n+1$ symbols, giving $\\binom{m+n+1}{m+1}$. So $\\Delta([1],[3]) = \\binom{5}{2} = 10$. Two of these are degenerate (the constants); the rest split into compositions of the four cofaces and the lone $s^0\\colon [1]\\to[0]$ — which, taken together with the cosimplicial identities, is enough to generate $\\Delta$.</p>\n<p>The reason this matters: a presheaf on $\\Delta$ — a contravariant functor $\\Delta^{\\mathrm{op}} \\to \\mathbf{Set}$ — is exactly determined by sets $X_n$ together with the dualised generators $d_i\\colon X_n \\to X_{n-1}$ and $s_j\\colon X_n \\to X_{n+1}$ satisfying the dual <strong>simplicial identities</strong>. That is the data of a simplicial set, the subject of §2.</p>\n"
+          "html": "<section id=\"simplex-category\">\n<h2>1. Lists of vertices and maps between them</h2>\n<p>A <strong>simplex</strong> of dimension $n$ is a point, an edge, a triangle, a tetrahedron, and so on. It has $n+1$ vertices. We number them, and so give them an order. On this page we work only with the numbers. For $n\\ge0$ let</p>\n<p style=\"text-align:center\">$\\displaystyle [n]=\\{0\\lt1\\lt\\cdots\\lt n\\} .$</p>\n<p>A map $f\\colon[m]\\to[n]$ <strong>keeps the order</strong> if $i\\le j$ implies $f(i)\\le f(j)$. Equal values are allowed. In the figure we look for such maps from $[2]$ to $[3]$. The map $d^1$ in the first goal is the map that is injective and leaves out the $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "nerve-planes",
+          "params": {
+            "widgetId": "w-ss-maps",
+            "title": "A map that keeps the order",
+            "hint": "tap the blue points on the left",
+            "figure": "maps"
+          }
         },
         {
           "type": "raw",
@@ -16,20 +30,16 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>simplex category</strong> $\\Delta$ has the objects $[0],[1],[2],\\dots$, and its morphisms are the maps that keep the order.</div>\n<p>Two families of maps are enough to build all the others:</p>\n<ul>\n<li>$d^i\\colon[n-1]\\to[n]$ is injective and leaves out the value $i$. It is called a <strong>coface map</strong>.</li>\n<li>$s^j\\colon[n+1]\\to[n]$ is surjective and takes the value $j$ twice. It is called a <strong>codegeneracy map</strong>.</li>\n</ul>\n<div class=\"ok\"><strong>Theorem.</strong> Each morphism $f\\colon[m]\\to[n]$ of $\\Delta$ can be written in exactly one way as a surjective morphism $[m]\\to[k]$ followed by an injective morphism $[k]\\to[n]$. The first one is a composite of maps $s^j$, and the second one is a composite of maps $d^i$.</div>\n<p><strong>Proof.</strong> Let $k+1$ be the number of values of $f$. We number the values in their order by $0,\\dots,k$. This gives the two maps, and there is no other choice. A surjective map puts neighbours together, one pair after the other. An injective map leaves out some values, one after the other. $\\square$</p>\n<p>If we leave out two values, the order of the steps does not matter, but the numbers change. This gives the rule</p>\n<p style=\"text-align:center\">$\\displaystyle d^j d^i=d^i d^{j-1}\\qquad\\text{for }i\\lt j .$</p>\n<p>There are similar rules for two maps $s^j$, and for a $d^i$ followed by an $s^j$. For example, $s^jd^j$ is the identity: we leave out $j$, and then the two numbers $j$ and $j+1$ become one.</p>\n<p><strong>How many maps are there?</strong> A morphism $[m]\\to[n]$ is a list of $m+1$ numbers from $0$ to $n$ that never falls. There are $\\binom{m+n+1}{m+1}$ such lists. For $[2]\\to[3]$ we get $\\binom63=20$. Four of them are injective, four are constant, and twelve have two values.</p>"
         },
         {
-          "type": "widget",
-          "slug": "simplicial-sets-delta-generators",
-          "params": {
-            "widgetId": "w-simplicial-sets-and-nerve-placeholder",
-            "bodyMarkup": "  <div class=\"hd\"><div class=\"ttl\">Cofaces and codegeneracies</div><div class=\"hint\">click a generating morphism to see what it does on $[n]$</div></div>\n  <svg id=\"svg-delta-generators\" viewBox=\"0 0 560 280\" width=\"560\" height=\"280\" role=\"img\" aria-label=\"Generators of the simplex category\"><title>Generators of the simplex category</title></svg>\n  <div class=\"row\">\n    <button id=\"delta-reset\" type=\"button\">reset</button>\n    <span class=\"small\">click a labelled arrow on the diagram</span>\n  </div>\n  <div class=\"readout\" id=\"delta-readout\">click a generating morphism…</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-delta-generators');\n  const out = document.getElementById('delta-readout');\n  const reset = document.getElementById('delta-reset');\n  if(!svg) return;\n  // four columns: [0], [1], [2], [3]\n  const COLS = [\n    { name:'[0]', x: 80,  vertices:[140] },\n    { name:'[1]', x: 220, vertices:[100, 200] },\n    { name:'[2]', x: 360, vertices:[ 60, 140, 220] },\n    { name:'[3]', x: 500, vertices:[ 30, 100, 170, 240] },\n  ];\n  // Generators rendered as arrows between adjacent columns, with explanation.\n  // Cofaces d^i: [n] -> [n+1] inject and miss value i. Codegeneracies s^j: [n+1] -> [n] surject doubling j.\n  const GENS = [\n    // [0] -> [1]: d^0 hits 1, d^1 hits 0.\n    { id:'d0_01', kind:'face',   src:0, tgt:1, label:'d⁰',\n      desc:'d⁰ : [0] → [1] sends 0 ↦ 1 — the inclusion missing vertex 0.', srcMap:[140], tgtPick:[200] },\n    { id:'d1_01', kind:'face',   src:0, tgt:1, label:'d¹',\n      desc:'d¹ : [0] → [1] sends 0 ↦ 0 — the inclusion missing vertex 1.', srcMap:[140], tgtPick:[100], offset:18 },\n    { id:'s0_10', kind:'degen',  src:1, tgt:0, label:'s⁰',\n      desc:'s⁰ : [1] → [0] is the unique surjection — collapses both vertices to 0.' },\n    // [1] -> [2]: three cofaces.\n    { id:'d0_12', kind:'face',   src:1, tgt:2, label:'d⁰',\n      desc:'d⁰ : [1] → [2] sends (0,1) ↦ (1,2) — inclusion missing vertex 0.' },\n    { id:'d1_12', kind:'face',   src:1, tgt:2, label:'d¹',\n      desc:'d¹ : [1] → [2] sends (0,1) ↦ (0,2) — inclusion missing vertex 1.', offset:18 },\n    { id:'d2_12', kind:'face',   src:1, tgt:2, label:'d²',\n      desc:'d² : [1] → [2] sends (0,1) ↦ (0,1) — inclusion missing vertex 2.', offset:36 },\n    // [2] -> [1]: two codegens.\n    { id:'s0_21', kind:'degen',  src:2, tgt:1, label:'s⁰',\n      desc:'s⁰ : [2] → [1] sends (0,1,2) ↦ (0,0,1) — doubles vertex 0.' },\n    { id:'s1_21', kind:'degen',  src:2, tgt:1, label:'s¹',\n      desc:'s¹ : [2] → [1] sends (0,1,2) ↦ (0,1,1) — doubles vertex 1.', offset:18 },\n    // [2] -> [3]: a sample coface.\n    { id:'d1_23', kind:'face',   src:2, tgt:3, label:'d¹',\n      desc:'d¹ : [2] → [3] sends (0,1,2) ↦ (0,2,3) — inclusion missing vertex 1.' },\n    { id:'s0_32', kind:'degen',  src:3, tgt:2, label:'s⁰',\n      desc:'s⁰ : [3] → [2] sends (0,1,2,3) ↦ (0,0,1,2) — doubles vertex 0.' },\n  ];\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(t,a){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }\n  let active = null;\n\n  function drawCols(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // defs marker\n    const defs = el('defs');\n    const mk = el('marker',{id:'arr-delta', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});\n    mk.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z', fill:'var(--blue)'}));\n    defs.appendChild(mk);\n    const mkY = el('marker',{id:'arr-delta-y', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});\n    mkY.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z', fill:'var(--yellow)'}));\n    defs.appendChild(mkY);\n    svg.appendChild(defs);\n\n    // column labels and vertices\n    for(const c of COLS){\n      const t = el('text',{x:c.x, y:14, 'text-anchor':'middle', 'font-size':13, fill:'var(--mute)'});\n      t.textContent = c.name; svg.appendChild(t);\n      c.vertices.forEach((y,i)=>{\n        svg.appendChild(el('circle',{cx:c.x, cy:y, r:4, fill:'var(--ink)'}));\n        const lab = el('text',{x:c.x+10, y:y+4, 'font-size':11, fill:'var(--mute)'});\n        lab.textContent = String(i); svg.appendChild(lab);\n      });\n    }\n    // arrows\n    for(const g of GENS){\n      const c1 = COLS[g.src], c2 = COLS[g.tgt];\n      const y1 = (c1.vertices.reduce((a,b)=>a+b,0)/c1.vertices.length);\n      const y2 = (c2.vertices.reduce((a,b)=>a+b,0)/c2.vertices.length);\n      const dir = c2.x > c1.x ? 1 : -1;\n      const off = (g.offset||0) * (g.kind==='face' ? -1 : 1);\n      const x1 = c1.x + dir*22, x2 = c2.x - dir*22;\n      const my = (y1+y2)/2 + off;\n      const color = (active===g.id) ? 'var(--yellow)' : (g.kind==='face' ? 'var(--blue)' : 'var(--green)');\n      const markerId = (active===g.id) ? 'arr-delta-y' : 'arr-delta';\n      const pathStr = `M${x1} ${y1} Q ${(x1+x2)/2} ${my} ${x2} ${y2}`;\n      const p = el('path',{d:pathStr, fill:'none', stroke:color, 'stroke-width':1.7, 'marker-end':`url(#${markerId})`});\n      svg.appendChild(p);\n      // label\n      const lt = el('text',{x:(x1+x2)/2, y:my-6, 'text-anchor':'middle', 'font-size':11,\n        fill:color, 'font-style':'italic'});\n      lt.textContent = g.label;\n      svg.appendChild(lt);\n      // hit-rect for click\n      const r = el('rect',{x:Math.min(x1,x2)-2, y:Math.min(y1,y2,my)-12,\n        width:Math.abs(x2-x1)+4, height:Math.abs(y2-y1)+Math.abs(off)+24,\n        fill:'transparent', style:'cursor:pointer', 'data-gid':g.id});\n      svg.appendChild(r);\n    }\n    // legend\n    const lg = el('g',{transform:'translate(20, 252)'});\n    const lt1 = el('text',{x:0,y:0,'font-size':11,fill:'var(--blue)'});\n    lt1.textContent = 'blue: cofaces dⁱ (inject, miss i)'; lg.appendChild(lt1);\n    const lt2 = el('text',{x:0,y:16,'font-size':11,fill:'var(--green)'});\n    lt2.textContent = 'green: codegens sⁱ (surject, double i)'; lg.appendChild(lt2);\n    svg.appendChild(lg);\n  }\n\n  function showState(){\n    if(!active){ out.textContent = 'click a generating morphism…'; return; }\n    const g = GENS.find(x=>x.id===active);\n    if(!g) return;\n    const tag = g.kind==='face' ? 'COFACE' : 'CODEGENERACY';\n    let extra = '';\n    if(g.id==='d0_12') extra = '\\n\\nrelation: dʲdⁱ = dⁱdʲ⁻¹ for i<j (inserting two missing vertices is order-independent)';\n    if(g.id==='d2_12') extra = '\\n\\nthe simplex with vertices (0,1) sits as the bottom face of [2] when we miss vertex 2';\n    if(g.id==='s0_21') extra = '\\n\\nrelation: sʲsⁱ = sⁱsʲ⁺¹ for i≤j (doubling twice with adjacent indices commutes after a shift)';\n    if(g.id==='s1_21') extra = '\\n\\nthe pair s⁰, s¹ : [2]→[1] are exactly the two ways to be the surjection [2]↠[1] in Δ';\n    if(g.id==='d1_23') extra = '\\n\\nthird cosimplicial identity sʲdⁱ has three branches in i vs j+1; with i=1, j=0 we are in the middle branch i ∈ {j, j+1}, where sʲdⁱ = id. So s⁰d¹ = id_[1].';\n    out.textContent = `${tag}: ${g.desc}${extra}`;\n  }\n\n  svg.addEventListener('click', (e)=>{\n    const gid = e.target && e.target.getAttribute && e.target.getAttribute('data-gid');\n    if(gid){ active = gid; drawCols(); showState(); }\n  });\n  reset.addEventListener('click', ()=>{ active=null; drawCols(); showState(); });\n\n  drawCols(); showState();\n})();\n</script>"
-          }
+          "type": "raw",
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-simplicial-sets-and-nerve-placeholder"
+          "type": "quiz",
+          "concept": "simplex-category",
+          "html": "<div class=\"quiz\" data-concept=\"simplex-category\"></div>"
         },
         {
           "type": "raw",
@@ -41,16 +51,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#simplicial-set\">Simplicial sets and the nerve</a> · Simplicial sets as $\\Delta^{\\mathrm{op}} \\to \\mathbf{Set}$</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "simplex-category",
-          "html": "<div class=\"quiz\" data-concept=\"simplex-category\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#simplicial-set\">Simplicial sets and the nerve</a> · Simplicial sets as $\\Delta^{\\mathrm{op}} \\to \\mathbf{Set}$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -59,7 +72,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"simplicial-set\">\n<h2>2. Simplicial sets as $\\Delta^{\\mathrm{op}} \\to \\mathbf{Set}$</h2>\n<p>A <strong>simplicial set</strong> is a presheaf on $\\Delta$, i.e. a functor $X\\colon \\Delta^{\\mathrm{op}} \\to \\mathbf{Set}$. Concretely it is the data of a sequence of sets $X_0, X_1, X_2, \\ldots$ (the \"$n$-simplices\" $X_n$) together with face operators $d_i\\colon X_n \\to X_{n-1}$ ($0 \\le i \\le n$) and degeneracy operators $s_j\\colon X_n \\to X_{n+1}$ ($0 \\le j \\le n$) satisfying the (dualised) <strong>simplicial identities</strong> — the relations dual to those of §1. Maps of simplicial sets are natural transformations, equivalently graded maps respecting all $d_i, s_j$. The category $\\mathbf{sSet} = \\mathbf{Set}^{\\Delta^{\\mathrm{op}}}$ inherits a presheaf topos structure: it has all small <a href=\"./category-theory.html#lim-deep\" data-auto-inline-link=\"1\" data-concept-id=\"limits-colimits\" data-blurb=\"A (co)limit is the universal (co)cone on a diagram; products, equalizers, pullbacks and their duals are all special cases of the same representability problem.\">limits and colimits</a>, exponentials, and a subobject classifier.</p>\n<p>The motivating examples are the <strong>standard simplices</strong> $\\Delta^n = \\Delta(-, [n])\\colon [m] \\mapsto \\Delta([m],[n])$ — the representable presheaves. By Yoneda, maps $\\Delta^n \\to X$ are exactly the elements of $X_n$, so each $n$-simplex $\\sigma \\in X_n$ <em>is</em> a map $\\sigma\\colon \\Delta^n \\to X$. Faces and degeneracies of $\\sigma$ are the precompositions of $\\sigma$ with the cofaces and codegeneracies of $\\Delta$.</p>\n<p>The <strong>boundary</strong> $\\partial \\Delta^n \\subset \\Delta^n$ is the subobject consisting of all simplices that factor through some $d^i\\colon \\Delta^{n-1} \\to \\Delta^n$ — the union of the $n+1$ codimension-$1$ faces. The <strong>horn</strong> $\\Lambda^n_k \\subset \\partial \\Delta^n$ is the further subobject obtained by removing the $k$-th face: it is the union of all faces <em>except</em> the one opposite vertex $k$. The horn is <em>inner</em> when $0 < k < n$ and <em>outer</em> otherwise.</p>\n<p>A useful structural fact: every simplex factors uniquely as a degeneracy of a non-degenerate one (the <strong>Eilenberg–Zilber lemma</strong>). For $\\sigma \\in X_n$ there exist a unique surjection $\\alpha\\colon [n] \\twoheadrightarrow [k]$ in $\\Delta$ and a unique non-degenerate $\\tau \\in X_k$ with $\\sigma = X(\\alpha)(\\tau)$. This is what eventually lets the geometric realization of §3 land in CW-complexes — one cell per non-degenerate simplex.</p>\n"
+          "html": "<section id=\"simplicial-set\">\n<h2>2. Simplicial sets</h2>\n<p>Take a tetrahedron with the vertices $0,1,2,3$. We name each part of it by a list of vertices that never falls: $[1,3]$ is an edge, $[0,2,3]$ a triangle. There are two kinds of operations on such lists. The operation $d_i$ leaves out the entry with the number $i$, and $s_i$ writes this entry twice. We count the entries from $0$ on.</p>\n<p>A list with a repeated entry, such as $[1,1,3]$, is a triangle that is pressed flat. We call such a list <strong>degenerate</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "nerve-planes",
+          "params": {
+            "widgetId": "w-ss-faces",
+            "title": "Leave out or write twice",
+            "hint": "press the buttons",
+            "figure": "faces",
+            "controls": "<div class=\"row\" id=\"ss-d\" role=\"group\" aria-label=\"Leave out the entry with this number\"><span class=\"small\">leave out</span><button type=\"button\" data-v=\"0\">0</button><button type=\"button\" data-v=\"1\">1</button><button type=\"button\" data-v=\"2\">2</button><button type=\"button\" data-v=\"3\">3</button></div><div class=\"row\" id=\"ss-s\" role=\"group\" aria-label=\"Write the entry with this number twice\"><span class=\"small\">write twice</span><button type=\"button\" data-v=\"0\">0</button><button type=\"button\" data-v=\"1\">1</button><button type=\"button\" data-v=\"2\">2</button></div>"
+          }
         },
         {
           "type": "raw",
@@ -67,32 +95,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "simplicial-sets-faces-degeneracies",
-          "params": {
-            "widgetId": "w-sset-faces",
-            "bodyMarkup": "  <div class=\"hd\"><div class=\"ttl\">Faces and degeneracies of $\\Delta^2$</div><div class=\"hint\">click an $n$-simplex to see $d_i \\sigma$ and $s_j \\sigma$</div></div>\n  <svg id=\"svg-sset-faces\" viewBox=\"0 0 560 320\" width=\"560\" height=\"320\" role=\"img\" aria-label=\"Faces and degeneracies on the standard 2-simplex\"><title>Faces and degeneracies on Δ²</title></svg>\n  <div class=\"readout\" id=\"sset-readout\">click a vertex, edge, or the interior of the triangle…</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-sset-faces');\n  const out = document.getElementById('sset-readout');\n  if(!svg) return;\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(t,a){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }\n\n  // Vertices of Δ² laid out as a triangle, edges labeled (01), (02), (12), interior the unique 2-simplex.\n  const V = [ {id:'v0', x:280, y:60,  label:'(0)'},\n              {id:'v1', x:120, y:240, label:'(1)'},\n              {id:'v2', x:440, y:240, label:'(2)'} ];\n  const E = [\n    {id:'e01', a:0, b:1, label:'(0,1)', faces:'d₀(0,1)=(1), d₁(0,1)=(0); degens s₀(0,1)=(0,0,1), s₁(0,1)=(0,1,1).'},\n    {id:'e02', a:0, b:2, label:'(0,2)', faces:'d₀(0,2)=(2), d₁(0,2)=(0); degens s₀(0,2)=(0,0,2), s₁(0,2)=(0,2,2).'},\n    {id:'e12', a:1, b:2, label:'(1,2)', faces:'d₀(1,2)=(2), d₁(1,2)=(1); degens s₀(1,2)=(1,1,2), s₁(1,2)=(1,2,2).'}\n  ];\n  const T = { id:'t012', label:'(0,1,2)',\n              faces:'d₀(0,1,2)=(1,2), d₁(0,1,2)=(0,2), d₂(0,1,2)=(0,1).' };\n\n  let active = null;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // shaded interior\n    const tri = el('polygon',{points:V.map(v=>`${v.x},${v.y}`).join(' '),\n      fill: active==='t012' ? 'color-mix(in srgb, var(--yellow) 28%, var(--panel2))'\n                              : 'color-mix(in srgb, var(--violet) 18%, var(--panel2))',\n      stroke:'var(--violet)', 'stroke-width':1.2,\n      style:'cursor:pointer', 'data-id':'t012'});\n    svg.appendChild(tri);\n    // edges\n    for(const e of E){\n      const a=V[e.a], b=V[e.b];\n      const stroke = active===e.id ? 'var(--yellow)' : 'var(--blue)';\n      const w = active===e.id ? 3.4 : 2.2;\n      svg.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y, stroke, 'stroke-width':w,\n        style:'cursor:pointer','data-id':e.id}));\n      // edge label\n      const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;\n      const lab = el('text',{x:mx, y:my-8, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n      lab.textContent = e.label; svg.appendChild(lab);\n    }\n    // vertices\n    for(const v of V){\n      const fill = active===v.id ? 'var(--yellow)' : 'var(--ink)';\n      svg.appendChild(el('circle',{cx:v.x, cy:v.y, r:6, fill, style:'cursor:pointer','data-id':v.id}));\n      const t = el('text',{x:v.x, y:v.y - 12, 'text-anchor':'middle','font-size':12, fill:'var(--ink)'});\n      t.textContent = v.label; svg.appendChild(t);\n    }\n    // top-2-simplex label\n    const cx = (V[0].x+V[1].x+V[2].x)/3, cy = (V[0].y+V[1].y+V[2].y)/3;\n    const tlab = el('text',{x:cx, y:cy+5, 'text-anchor':'middle','font-size':13,\n      fill:'var(--ink)','font-style':'italic'});\n    tlab.textContent = T.label; svg.appendChild(tlab);\n  }\n  function showState(){\n    if(!active){ out.textContent = 'click a vertex, edge, or the interior of the triangle…'; return; }\n    if(active.startsWith('v')){\n      const v = V.find(x=>x.id===active);\n      out.textContent = `0-SIMPLEX ${v.label} — no faces; s₀${v.label} = ${v.label.replace(')','')},${v.label.slice(1)} (the constant edge).`;\n    } else if(active.startsWith('e')){\n      const e = E.find(x=>x.id===active);\n      out.textContent = `1-SIMPLEX ${e.label}\\n${e.faces}`;\n    } else {\n      out.textContent = `2-SIMPLEX (0,1,2) — the unique non-degenerate 2-simplex of Δ².\\n${T.faces}\\n\\nDegens: s₀ doubles vertex 0, s₁ doubles 1, s₂ doubles 2 — three distinct 3-simplices in (Δ²)₃, plus more iterated degens of (0,1,2) for higher n.`;\n    }\n  }\n  svg.addEventListener('click', (e)=>{\n    const id = e.target && e.target.getAttribute && e.target.getAttribute('data-id');\n    if(id){ active = id; draw(); showState(); }\n  });\n  draw(); showState();\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sset-faces"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>simplicial set</strong> $X$ is a functor $X\\colon\\Delta^{\\mathrm{op}}\\to\\mathbf{Set}$. A map of simplicial sets is a natural transformation.</div>\n<p>So $X$ consists of a set $X_n$ for each $n\\ge0$, whose elements are called the <strong>$n$-simplices</strong> of $X$. And each $f\\colon[m]\\to[n]$ gives a map $f^*\\colon X_n\\to X_m$ in the other direction. For the maps $d^i$ and $s^j$ we write</p>\n<p style=\"text-align:center\">$\\displaystyle d_i\\colon X_n\\to X_{n-1}\\quad\\text{(the faces)},\\qquad s_j\\colon X_n\\to X_{n+1}\\quad\\text{(the degeneracies)} .$</p>\n<p>By the theorem of section 1 it is enough to know these maps. The rules become $d_id_j=d_{j-1}d_i$ for $i\\lt j$, and so on. An $n$-simplex is called degenerate if it is $s_jy$ for some $y\\in X_{n-1}$ and some $j$.</p>\n<p><strong>The standard simplex.</strong> The tetrahedron of the figure is the simplicial set $\\Delta^3$. In general $\\Delta^n$ has the $m$-simplices</p>\n<p style=\"text-align:center\">$\\displaystyle (\\Delta^n)_m=\\operatorname{Hom}_\\Delta([m],[n]) .$</p>\n<p>By the <a href=\"./category-theory.html#yoneda\">Yoneda lemma</a> a map $\\Delta^n\\to X$ is the same as an $n$-simplex $x\\in X_n$. So we can think of each simplex of $X$ as a picture of $\\Delta^n$ in $X$. The vertices of $x$ may coincide: a loop is an edge $x$ with $d_0x=d_1x$. This is not possible in a <a href=\"./simplicial-complexes-combinatorial.html\">simplicial complex</a>, where a simplex is determined by its set of vertices.</p>\n<div class=\"ok\"><strong>Theorem (Eilenberg and Zilber).</strong> Each simplex $x\\in X_m$ can be written in exactly one way as $x=f^*y$, where $f\\colon[m]\\to[n]$ is surjective and $y\\in X_n$ is not degenerate.</div>\n<p>So the simplices that are not degenerate carry the information. In $\\Delta^n$ they are the nonempty subsets of $\\{0,\\dots,n\\}$, and there are $2^{n+1}-1$ of them. The <strong>boundary</strong> $\\partial\\Delta^n$ consists of all lists in which at least one of the numbers $0,\\dots,n$ is missing.</p>\n<p><strong>Constructions.</strong> Products, disjoint unions and quotients are formed for each $n$ separately. For example, $(X\\times Y)_n=X_n\\times Y_n$. Simplicial sets are the presheaves on $\\Delta$, so they form a <a href=\"./elementary-topos-theory.html#presheaf-topos\">topos</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elementary-topos-theory.html#presheaf-topos\">Presheaf toposes $\\hat{C} = [C^{\\mathrm{op}}, \\mathbf{Set}]$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#geometric-realization\">Simplicial sets and the nerve</a> · Geometric realization $|X|$</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#kan-complex\">Simplicial sets and the nerve</a> · Kan complexes</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#nerve-of-category\">Simplicial sets and the nerve</a> · The nerve $N(C)$ of a category</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -101,7 +108,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elementary-topos-theory.html#presheaf-topos\">Presheaf toposes $\\hat{C} = [C^{\\mathrm{op}}, \\mathbf{Set}]$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#geometric-realization\">Simplicial sets and the nerve</a> · Geometric realization $|X|$</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#kan-complex\">Simplicial sets and the nerve</a> · Kan complexes</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#nerve-of-category\">Simplicial sets and the nerve</a> · The nerve $N(C)$ of a category</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -110,20 +137,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"geometric-realization\">\n<h2>3. Geometric realization $|X|$</h2>\n<p>The <strong>geometric realization</strong> functor $|{-}|\\colon \\mathbf{sSet} \\to \\mathbf{Top}$ is the left Kan extension of the cosimplicial space $[n] \\mapsto |\\Delta^n|$ (the standard topological $n$-simplex) along the Yoneda embedding $\\Delta \\hookrightarrow \\mathbf{sSet}$. Concretely:</p>\n$$|X| \\;=\\; \\Bigl( \\coprod_{n \\ge 0} X_n \\times |\\Delta^n| \\Bigr) \\,\\Big/\\, \\sim,$$\n<p>where the equivalence relation glues $(\\sigma, \\alpha_*(t)) \\sim (\\alpha^*\\sigma, t)$ for every $\\alpha\\colon [m] \\to [n]$ in $\\Delta$, every $\\sigma \\in X_n$, and every $t \\in |\\Delta^m|$. This is exactly the colimit over the category of simplices of $X$ of the diagram sending each simplex to its standard topological simplex.</p>\n<p>Geometric realization is the <strong>left adjoint</strong> to the <em>singular complex</em> functor $\\mathrm{Sing}\\colon \\mathbf{Top} \\to \\mathbf{sSet}$ defined by $\\mathrm{Sing}(Y)_n = \\mathbf{Top}(|\\Delta^n|, Y)$. The adjunction $|{-}| \\dashv \\mathrm{Sing}$ is the bedrock of the simplicial approach to homotopy theory. Quillen's theorem upgrades it to a Quillen equivalence of model categories, so the homotopy theories of Kan complexes and topological spaces (with weak equivalences) agree.</p>\n<p>Three computations make the picture concrete: $|\\Delta^n|$ is the standard $n$-simplex; $|\\partial \\Delta^n| \\cong S^{n-1}$ (its boundary is the $(n-1)$-sphere); and $|\\Lambda^n_k|$ is the union of all faces but one — for $n=2$ this is two segments meeting at a vertex, contractible. Because of the Eilenberg–Zilber lemma, $|X|$ has a canonical CW-structure with one $n$-cell per non-degenerate $n$-simplex of $X$. Walk through the construction step by step below.</p>\n"
+          "html": "<section id=\"geometric-realization\">\n<h2>3. From lists to a space</h2>\n<p>A simplicial set is a plan for building a space: take a real simplex for each simplex of $X$, and glue. Let us do this with one triangle and one vertex. All three corners become the same point. Each side is a loop $a$, a loop $b$, or it is degenerate. A degenerate side is pressed to the point.</p>\n<p>The space can be recognized by its <a href=\"./algebraic-topology.html#homology\">homology</a>. The boundary of the triangle is $d_0-d_1+d_2$. Here $d_0$ is the side from $1$ to $2$, $d_1$ the side from $0$ to $2$, and $d_2$ the side from $0$ to $1$. A degenerate side counts as $0$. The group $H_1$ consists of all combinations of the loops, where this boundary is set to $0$. The group $H_2$ is $\\mathbb Z$ if the boundary is $0$, and otherwise it is $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-sets-realization-stepper",
+          "slug": "nerve-planes",
           "params": {
-            "widgetId": "w-realization-stepper",
-            "bodyMarkup": "  <div class=\"hd\"><div class=\"ttl\">Building $|\\Delta^2|$ and $|\\partial \\Delta^2|$</div><div class=\"hint\">step through the gluing</div></div>\n  <svg id=\"svg-realization\" viewBox=\"0 0 560 280\" width=\"560\" height=\"280\" role=\"img\" aria-label=\"Constructing the geometric realization of Delta-2\"><title>Constructing |Δ²|</title></svg>\n  <div class=\"row\">\n    <button id=\"real-prev\" type=\"button\">◀ prev</button>\n    <button id=\"real-next\" type=\"button\">next ▶</button>\n    <span class=\"small\" id=\"real-counter\">step 1 / 5</span>\n  </div>\n  <div class=\"readout\" id=\"real-readout\">step description appears here…</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-realization');\n  const out = document.getElementById('real-readout');\n  const prev = document.getElementById('real-prev');\n  const next = document.getElementById('real-next');\n  const counter = document.getElementById('real-counter');\n  if(!svg) return;\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(t,a){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }\n\n  // Triangle vertices\n  const V = [{x:280,y:60},{x:120,y:240},{x:440,y:240}];\n\n  let step = 0;\n  const STEPS = [\n    { title: 'STEP 1 / 5 — start with the disjoint coproduct',\n      desc: 'For Δ² we have non-degenerate simplices: 3 vertices in dim 0, 3 edges in dim 1, 1 triangle in dim 2. Form the disjoint union of the corresponding topological simplices: three points, three closed intervals, and one filled triangle.',\n      draw: ()=>{\n        // three isolated points (left), three intervals (middle), one triangle (right)\n        for(let i=0;i<3;i++) svg.appendChild(el('circle',{cx:60+18*i, cy:80, r:5, fill:'var(--blue)'}));\n        for(let i=0;i<3;i++){\n          svg.appendChild(el('line',{x1:50, y1:140+22*i, x2:130, y2:140+22*i,\n            stroke:'var(--green)','stroke-width':3}));\n          svg.appendChild(el('circle',{cx:50, cy:140+22*i, r:3, fill:'var(--ink)'}));\n          svg.appendChild(el('circle',{cx:130, cy:140+22*i, r:3, fill:'var(--ink)'}));\n        }\n        // floating triangle\n        svg.appendChild(el('polygon',{points:'400,80 350,200 460,200',\n          fill:'color-mix(in srgb, var(--violet) 28%, var(--panel2))', stroke:'var(--violet)','stroke-width':1.4}));\n        const t = el('text',{x:280,y:24,'font-size':12,fill:'var(--mute)','text-anchor':'middle'});\n        t.textContent = '∐ Xₙ × |Δⁿ| — disjoint coproduct, no gluing yet'; svg.appendChild(t);\n      } },\n    { title: 'STEP 2 / 5 — glue via face inclusions',\n      desc: 'For each face map d_i: X_n → X_{n-1} we identify (σ, d_i(t)) ∈ X_n × |Δⁿ| with (d_i σ, t) ∈ X_{n-1} × |Δ^{n-1}|. Effect: the three edges glue to specific vertices via their endpoints.',\n      draw: ()=>{\n        // edges + vertices in their target positions: 3 edges form an outer triangle of the eventual realization\n        // place vertices at triangle corners, edges between them\n        const A=V[0], B=V[1], C=V[2];\n        svg.appendChild(el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y, stroke:'var(--green)','stroke-width':3}));\n        svg.appendChild(el('line',{x1:A.x,y1:A.y,x2:C.x,y2:C.y, stroke:'var(--green)','stroke-width':3}));\n        svg.appendChild(el('line',{x1:B.x,y1:B.y,x2:C.x,y2:C.y, stroke:'var(--green)','stroke-width':3}));\n        for(const v of V) svg.appendChild(el('circle',{cx:v.x,cy:v.y,r:6,fill:'var(--blue)'}));\n        const t = el('text',{x:280,y:24,'font-size':12,fill:'var(--mute)','text-anchor':'middle'});\n        t.textContent = 'edges glue to vertices via face maps — boundary ∂Δ² takes shape';\n        svg.appendChild(t);\n      } },\n    { title: 'STEP 3 / 5 — this is |∂Δ²|',\n      desc: 'After all face-map gluings (and we still have NO 2-cell attached), what we have is the realization of the boundary subobject ∂Δ² ⊂ Δ². Topologically it is the triangle perimeter — a circle S¹.',\n      draw: ()=>{\n        const A=V[0], B=V[1], C=V[2];\n        svg.appendChild(el('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y, stroke:'var(--cyan)','stroke-width':4}));\n        svg.appendChild(el('line',{x1:A.x,y1:A.y,x2:C.x,y2:C.y, stroke:'var(--cyan)','stroke-width':4}));\n        svg.appendChild(el('line',{x1:B.x,y1:B.y,x2:C.x,y2:C.y, stroke:'var(--cyan)','stroke-width':4}));\n        for(const v of V) svg.appendChild(el('circle',{cx:v.x,cy:v.y,r:6,fill:'var(--blue)'}));\n        const t = el('text',{x:280,y:24,'font-size':13,fill:'var(--cyan)','text-anchor':'middle'});\n        t.textContent = '|∂Δ²| ≅ S¹'; svg.appendChild(t);\n      } },\n    { title: 'STEP 4 / 5 — attach the 2-cell',\n      desc: 'The unique non-degenerate 2-simplex (0,1,2) ∈ (Δ²)₂ contributes a copy of |Δ²|. Its three edges are glued to the three edges of |∂Δ²| along d₀, d₁, d₂. Result: the disk filled in.',\n      draw: ()=>{\n        const A=V[0], B=V[1], C=V[2];\n        svg.appendChild(el('polygon',{points:`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`,\n          fill:'color-mix(in srgb, var(--violet) 30%, var(--panel2))', stroke:'var(--violet)','stroke-width':2}));\n        for(const v of V) svg.appendChild(el('circle',{cx:v.x,cy:v.y,r:6,fill:'var(--blue)'}));\n        const t = el('text',{x:280,y:24,'font-size':13,fill:'var(--violet)','text-anchor':'middle'});\n        t.textContent = '|Δ²| ≅ D² (the closed 2-disk)'; svg.appendChild(t);\n      } },\n    { title: 'STEP 5 / 5 — degenerate simplices contribute nothing new',\n      desc: 'Eilenberg–Zilber: every degenerate simplex factors through a non-degenerate one via a surjection α. The relation (σ, α_*(t)) ∼ (α^*σ, t) collapses the entire copy of |Δⁿ| above a degenerate σ onto a copy of a lower-dim |Δᵏ|. The CW structure has exactly one cell per NON-degenerate simplex.',\n      draw: ()=>{\n        const A=V[0], B=V[1], C=V[2];\n        svg.appendChild(el('polygon',{points:`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`,\n          fill:'color-mix(in srgb, var(--violet) 30%, var(--panel2))', stroke:'var(--violet)','stroke-width':2}));\n        for(const v of V) svg.appendChild(el('circle',{cx:v.x,cy:v.y,r:6,fill:'var(--blue)'}));\n        // annotate cells\n        const lab = el('text',{x:280,y:165,'font-size':11,fill:'var(--ink)','text-anchor':'middle'});\n        lab.textContent = '1 two-cell, 3 one-cells, 3 zero-cells'; svg.appendChild(lab);\n        const t = el('text',{x:280,y:24,'font-size':13,fill:'var(--green)','text-anchor':'middle'});\n        t.textContent = 'CW-complex: one cell per non-degenerate simplex'; svg.appendChild(t);\n      } }\n  ];\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    STEPS[step].draw();\n    counter.textContent = `step ${step+1} / ${STEPS.length}`;\n    out.textContent = STEPS[step].title + '\\n\\n' + STEPS[step].desc;\n    prev.disabled = step===0;\n    next.disabled = step===STEPS.length-1;\n  }\n  prev.addEventListener('click', ()=>{ if(step>0){ step--; render(); }});\n  next.addEventListener('click', ()=>{ if(step<STEPS.length-1){ step++; render(); }});\n  render();\n})();\n</script>"
+            "widgetId": "w-ss-glue",
+            "title": "One triangle, many spaces",
+            "hint": "choose what the three sides become",
+            "figure": "glue",
+            "controls": "<div class=\"row\" id=\"ss-e2\" role=\"group\" aria-label=\"The side from 0 to 1\"><span class=\"small\">$0\\to1$</span><button type=\"button\" data-v=\"a\">a</button><button type=\"button\" data-v=\"b\">b</button><button type=\"button\" data-v=\"p\">point</button></div><div class=\"row\" id=\"ss-e0\" role=\"group\" aria-label=\"The side from 1 to 2\"><span class=\"small\">$1\\to2$</span><button type=\"button\" data-v=\"a\">a</button><button type=\"button\" data-v=\"b\">b</button><button type=\"button\" data-v=\"p\">point</button></div><div class=\"row\" id=\"ss-e1\" role=\"group\" aria-label=\"The side from 0 to 2\"><span class=\"small\">$0\\to2$</span><button type=\"button\" data-v=\"a\">a</button><button type=\"button\" data-v=\"b\">b</button><button type=\"button\" data-v=\"p\">point</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-realization-stepper"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With the letters $a,a,a$ we get a space called the <strong>dunce hat</strong>. It has no homology except $H_0$, and it can even be contracted to a point, though this is hard to see.</p>\n<p>Now the general definition. Let $|\\Delta^n|$ be the real simplex: the points $(t_0,\\dots,t_n)$ with $t_i\\ge0$ and $\\sum t_i=1$. A morphism $f\\colon[m]\\to[n]$ gives a map $f_*\\colon|\\Delta^m|\\to|\\Delta^n|$ that sends the vertex $i$ to the vertex $f(i)$ and is linear in between.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>geometric realization</strong> of $X$ is the space\n<p style=\"text-align:center\">$\\displaystyle |X|=\\Big(\\bigsqcup_{n}X_n\\times|\\Delta^n|\\Big)\\Big/\\!\\sim ,\\qquad (f^*x,t)\\sim(x,f_*t) .$</p></div>\n<p>For $f=d^i$ the rule says that the simplex $d_ix$ is glued to the $i$-th side of $x$. For $f=s^j$ it says that a degenerate simplex is pressed onto the simplex it comes from. So $|X|$ is a <a href=\"./algebraic-topology.html\">CW complex</a> with exactly one $n$-cell for each $n$-simplex that is not degenerate.</p>\n<p><strong>From a space to lists.</strong> For a topological space $Y$ let $\\operatorname{Sing}(Y)_n$ be the set of all continuous maps $|\\Delta^n|\\to Y$. This is a simplicial set, and usually a very large one. The two constructions are <a href=\"./category-theory.html#adj\">adjoint</a>:</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Hom}(|X|,Y)\\;\\cong\\;\\operatorname{Hom}(X,\\operatorname{Sing}(Y)) .$</p>\n<p>A continuous map on $|X|$ is the same as a map on each simplex that fits with the gluing. This is what the right side says.</p>\n<p><strong>Products.</strong> The square $\\Delta^1\\times\\Delta^1$ has two triangles that are not degenerate: $(0,0),(0,1),(1,1)$ and $(0,0),(1,0),(1,1)$. Each of them is a pair of <em>degenerate</em> triangles of $\\Delta^1$. So the degenerate simplices are really needed. Milnor (1957) showed that $|X\\times Y|\\cong|X|\\times|Y|$. (For very large $X$ and $Y$ the product on the right needs a slightly finer topology.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "geometric-realization",
+          "html": "<div class=\"quiz\" data-concept=\"geometric-realization\"></div>"
         },
         {
           "type": "raw",
@@ -135,16 +181,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "geometric-realization",
-          "html": "<div class=\"quiz\" data-concept=\"geometric-realization\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -153,20 +194,61 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"nerve-of-category\">\n<h2>4. The nerve $N(C)$ of a category</h2>\n<p>For a small category $C$, the <strong>nerve</strong> $N(C)$ is the simplicial set with</p>\n$$N(C)_n \\;=\\; \\mathbf{Cat}([n], C) \\;=\\; \\{\\, x_0 \\xrightarrow{f_1} x_1 \\xrightarrow{f_2} \\cdots \\xrightarrow{f_n} x_n \\,\\},$$\n<p>the set of length-$n$ composable strings of arrows in $C$ (where we view $[n]$ as the linear poset $0 < 1 < \\cdots < n$, hence as a category with a unique arrow $i \\to j$ whenever $i \\le j$). The face maps $d_i$ act on $(f_1, \\ldots, f_n)$ as: $d_0$ drops $f_1$, $d_n$ drops $f_n$, and for $0 < i < n$ the operator $d_i$ <em>composes</em> $f_{i+1} \\circ f_i$. The degeneracies $s_j$ insert an identity at position $j$.</p>\n<p>This bridges category theory and homotopy theory: $N\\colon \\mathbf{Cat} \\to \\mathbf{sSet}$ is a fully faithful right adjoint, with left adjoint $h$ — the <em>homotopy / fundamental category</em> functor that sends a simplicial set $X$ to the category with objects $X_0$, generating arrows $X_1$, and relations $d_1 \\sigma = d_0 \\sigma \\circ d_2 \\sigma$ for $\\sigma \\in X_2$. Because $N$ is fully faithful, two small categories are equivalent iff their nerves are equivalent in the Joyal model structure on $\\mathbf{sSet}$.</p>\n<p>Two computations to keep in mind. First, for a poset $P$ viewed as a category, $N(P)_n$ is the set of weakly increasing length-$(n+1)$ chains in $P$. Second, for a group $G$ regarded as a one-object groupoid $BG$, $N(BG)_n = G^n$ — the standard simplicial model for the classifying space, with $|N(BG)| \\simeq BG$ a $K(G,1)$.</p>\n"
+          "html": "<section id=\"nerve-of-category\">\n<h2>4. The nerve of a category</h2>\n<p>Now we draw a picture of a <a href=\"./category-theory.html\">category</a>. The objects are points and the arrows are edges. What should a triangle be? A triangle with the sides $f$, $g$ and $h$ should say: $h$ is the composite of $f$ and $g$.</p>\n<p>The figure shows a category with three objects. The arrows $f\\colon0\\to1$ and $g\\colon1\\to2$ have the composite $h=g\\circ f$. There is one more arrow $k\\colon0\\to2$, and $k\\ne h$. The identities are not drawn. Put the picture together, piece by piece.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-sets-nerve-2simplex",
+          "slug": "nerve-planes",
           "params": {
-            "widgetId": "w-nerve-cat",
-            "bodyMarkup": "  <div class=\"hd\"><div class=\"ttl\">A 2-simplex in $N(C)$ is a composable pair</div><div class=\"hint\">click an arrow $f$, then a composable arrow $g$ — see the 2-simplex</div></div>\n  <svg id=\"svg-nerve-cat\" viewBox=\"0 0 560 280\" width=\"560\" height=\"280\" role=\"img\" aria-label=\"Nerve of a 3-object category\"><title>Nerve of a 3-object category</title></svg>\n  <div class=\"row\">\n    <button id=\"nerve-reset\" type=\"button\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"nerve-readout\">click an arrow…</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-nerve-cat');\n  const out = document.getElementById('nerve-readout');\n  const reset = document.getElementById('nerve-reset');\n  if(!svg) return;\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(t,a){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }\n\n  // C: three objects A,B,C with f:A→B, g:B→C, h=g∘f:A→C, plus identities (implicit)\n  const OBJ = { A:{x:120, y:200, label:'A'}, B:{x:280, y:60,  label:'B'}, C:{x:440, y:200, label:'C'} };\n  const ARR = [\n    {id:'f', src:'A', tgt:'B', label:'f', curve:18},\n    {id:'g', src:'B', tgt:'C', label:'g', curve:18},\n    {id:'h', src:'A', tgt:'C', label:'h = g∘f', curve:30}\n  ];\n  let picks = []; // sequence of arrow ids\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const defs = el('defs');\n    for(const c of ['blue','yellow','mute']){\n      const m = el('marker',{id:'arr-nerve-'+c, viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});\n      m.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z', fill:`var(--${c})`}));\n      defs.appendChild(m);\n    }\n    svg.appendChild(defs);\n    // arrows\n    for(const a of ARR){\n      const s = OBJ[a.src], t = OBJ[a.tgt];\n      const dx = t.x-s.x, dy = t.y-s.y, L = Math.hypot(dx,dy);\n      const ux = dx/L, uy = dy/L;\n      const x1 = s.x + ux*22, y1 = s.y + uy*22;\n      const x2 = t.x - ux*22, y2 = t.y - uy*22;\n      const mx = (x1+x2)/2 - uy*a.curve, my = (y1+y2)/2 + ux*a.curve;\n      let color = 'var(--blue)', mid = 'arr-nerve-blue';\n      if(picks.includes(a.id)){ color='var(--yellow)'; mid='arr-nerve-yellow'; }\n      const path = el('path',{d:`M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`, fill:'none',\n        stroke:color, 'stroke-width':2, 'marker-end':`url(#${mid})`});\n      svg.appendChild(path);\n      // hit-area\n      const hit = el('path',{d:`M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`, fill:'none',\n        stroke:'transparent', 'stroke-width':18, 'data-aid':a.id, style:'cursor:pointer'});\n      svg.appendChild(hit);\n      const lt = el('text',{x:mx, y:my-6, 'text-anchor':'middle','font-size':12, fill:color,'font-style':'italic'});\n      lt.textContent = a.label; svg.appendChild(lt);\n    }\n    // nodes\n    for(const k in OBJ){\n      const o = OBJ[k];\n      svg.appendChild(el('circle',{cx:o.x, cy:o.y, r:18, fill:'var(--panel2)', stroke:'var(--blue)','stroke-width':1.5}));\n      const t = el('text',{x:o.x, y:o.y+5, 'text-anchor':'middle','font-size':14,'font-weight':600, fill:'var(--ink)'});\n      t.textContent = o.label; svg.appendChild(t);\n    }\n    // if we have a composable pair selected, sketch the 2-simplex (filled triangle)\n    if(picks.length===2){\n      const p = ARR.find(x=>x.id===picks[0]);\n      const q = ARR.find(x=>x.id===picks[1]);\n      if(p && q && p.tgt===q.src){\n        const a = OBJ[p.src], b = OBJ[p.tgt], c = OBJ[q.tgt];\n        svg.appendChild(el('polygon',{\n          points:`${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y}`,\n          fill:'color-mix(in srgb, var(--yellow) 22%, transparent)',\n          stroke:'var(--yellow)', 'stroke-width':1.5,\n          'stroke-dasharray':'5 4'\n        }));\n      }\n    }\n    // legend\n    const lg = el('g',{transform:'translate(20, 250)'});\n    const ll = el('text',{x:0,y:0,'font-size':11,fill:'var(--mute)'});\n    ll.textContent = 'objects of C, arrows = N(C)₁; pairs = N(C)₂'; lg.appendChild(ll);\n    svg.appendChild(lg);\n  }\n  function showState(){\n    if(picks.length===0){ out.textContent = 'click an arrow — it represents a 1-simplex of N(C).'; return; }\n    if(picks.length===1){\n      const a = ARR.find(x=>x.id===picks[0]);\n      out.textContent = `1-SIMPLEX f = ${a.label} : ${a.src} → ${a.tgt}\\n\\n  d₀(f) = ${a.tgt} (target),  d₁(f) = ${a.src} (source).\\n\\nNow click a SECOND arrow to form a composable pair (its source must match this one's target).`;\n      return;\n    }\n    const p = ARR.find(x=>x.id===picks[0]);\n    const q = ARR.find(x=>x.id===picks[1]);\n    if(!p || !q) return;\n    if(p.tgt !== q.src){\n      out.textContent = `${p.label} : ${p.src}→${p.tgt}\\n${q.label} : ${q.src}→${q.tgt}\\n\\nNOT composable: target of first (${p.tgt}) ≠ source of second (${q.src}). Pairs (f, g) ∈ N(C)₂ require g.src = f.tgt.`;\n      return;\n    }\n    // composable\n    const compName = (p.id==='f' && q.id==='g') ? 'h = g∘f' : `${q.label} ∘ ${p.label}`;\n    out.textContent =\n      `2-SIMPLEX σ = (${p.label}, ${q.label}) ∈ N(C)₂\\n\\n` +\n      `  d₀ σ = ${q.label}  (drop the first arrow)\\n` +\n      `  d₁ σ = ${compName}  (compose: this is the COMPOSITION face)\\n` +\n      `  d₂ σ = ${p.label}  (drop the last arrow)\\n\\n` +\n      `In particular d₁(σ) is the unique morphism ${p.src} → ${q.tgt} obtained by composition — and the existence + uniqueness of this filler is exactly why N(C) is a quasi-category with unique inner-horn fillers (§6).`;\n  }\n  svg.addEventListener('click', (e)=>{\n    const aid = e.target && e.target.getAttribute && e.target.getAttribute('data-aid');\n    if(!aid) return;\n    if(picks.length<2) picks.push(aid); else picks=[aid];\n    draw(); showState();\n  });\n  reset.addEventListener('click', ()=>{ picks=[]; draw(); showState(); });\n  draw(); showState();\n})();\n</script>"
+            "widgetId": "w-ss-build",
+            "title": "When may we fill the triangle?",
+            "hint": "tap an arrow, or the middle of the triangle",
+            "figure": "build"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-nerve-cat"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>nerve</strong> $N(C)$ of a small category $C$ is the simplicial set whose $n$-simplices are the chains of $n$ arrows\n<p style=\"text-align:center\">$\\displaystyle x_0\\xrightarrow{f_1}x_1\\xrightarrow{f_2}\\cdots\\xrightarrow{f_n}x_n .$</p></div>\n<p>The face $d_i$ leaves out the object $x_i$. For $0\\lt i\\lt n$ the two arrows at $x_i$ are replaced by their composite. For $i=0$ or $i=n$ the first or the last arrow is dropped. The degeneracy $s_i$ inserts the identity of $x_i$. In short, $N(C)_n$ is the set of functors $[n]\\to C$, where we see the ordered set $[n]$ as a category with one arrow $i\\to j$ for $i\\le j$.</p>\n<p>From $N(C)$ we can read off the whole category: the objects, the arrows, the identities and the composition. More precisely:</p>\n<div class=\"ok\"><strong>Theorem.</strong> The maps $N(C)\\to N(D)$ of simplicial sets are the same as the functors $C\\to D$.</div>\n<p><strong>Proof.</strong> A map $N(C)\\to N(D)$ sends objects to objects and arrows to arrows. It respects identities, because it commutes with $s_0$. It respects composites, because it commutes with $d_1$ on triangles. So we get a functor. And an $n$-simplex of $N(D)$ is determined by its $n$ arrows, so the functor determines the whole map. $\\square$</p>\n<p><strong>Ordered sets.</strong> An ordered set $P$ is a category with one arrow $x\\to y$ for $x\\le y$. The simplices of $N(P)$ that are not degenerate are the chains $x_0\\lt x_1\\lt\\cdots\\lt x_n$. So even a very small order gives an interesting space.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "nerve-planes",
+          "params": {
+            "widgetId": "w-ss-order",
+            "title": "A circle from four elements",
+            "hint": "tap a side of the square to add or remove the relation",
+            "figure": "order",
+            "controls": "<div class=\"row\" id=\"ss-top\" role=\"group\" aria-label=\"The element e that is larger than all others\"><span class=\"small\">the element $e$</span><button type=\"button\" data-v=\"0\">without</button><button type=\"button\" data-v=\"1\">with</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Natural transformations are homotopies.</strong> The nerve respects products: $N(C\\times D)=N(C)\\times N(D)$. And $N([1])=\\Delta^1$ is an interval. A <a href=\"./category-theory.html#nat\">natural transformation</a> between functors $F,G\\colon C\\to D$ is the same as a functor $C\\times[1]\\to D$. So it gives a homotopy between the maps $|N(F)|$ and $|N(G)|$. Two consequences:</p>\n<ul>\n<li>If $C$ has a <strong>terminal object</strong> $e$, to which each object has exactly one arrow, then $|N(C)|$ can be contracted. The arrows $x\\to e$ form a natural transformation from the identity to a constant functor.</li>\n<li>If a functor has an adjoint, it gives a homotopy equivalence of the spaces.</li>\n</ul>\n<p><strong>Groups.</strong> A group $G$ is a category with one object, and its arrows are the elements of $G$. We write $BG$ for this category. Then $N(BG)_n=G^n$. The space $|N(BG)|$ has the <a href=\"./algebraic-topology.html#pi1\">fundamental group</a> $G$, and all its <a href=\"./homotopy-theory.html#pi-n\" data-auto-inline-link=\"1\" data-concept-id=\"ht-pi-n\" data-blurb=\"$\\pi_n(X,x_0)=[(S^n,*),(X,x_0)]$ — homotopy classes of based maps from the $n$-sphere. Eckmann–Hilton: $\\pi_n$ is abelian for $n\\ge 2$ because the two natural compositions on a double-loop space agree. Worked examples: $\\pi_n(S^n)=\\mathbb{Z}$ (Brouwer degree), $\\pi_3(S^2)=\\mathbb{Z}$ (Hopf invariant). The long exact sequence of a fibration $F\\to E\\to B$ relates $\\pi_*F$, $\\pi_*E$, and $\\pi_*B$, computing many homotopy groups by induction.\">higher homotopy groups</a> are trivial. For $G=\\mathbb Z$ it is a circle, up to homotopy. For $G=\\mathbb Z/2$ it is the infinite projective space $\\mathbb{RP}^\\infty$. Its homology is the <a href=\"./group-cohomology.html\">homology of the group</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "nerve-of-category",
+          "html": "<div class=\"quiz\" data-concept=\"nerve-of-category\"></div>"
         },
         {
           "type": "raw",
@@ -186,16 +268,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "nerve-of-category",
-          "html": "<div class=\"quiz\" data-concept=\"nerve-of-category\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -204,24 +281,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kan-complex\">\n<h2>5. Kan complexes</h2>\n<p>A simplicial set $X$ is a <strong>Kan complex</strong> (or satisfies the <strong>Kan extension condition</strong>) if every horn extends to a full simplex: for every $n \\ge 1$, every $0 \\le k \\le n$, and every map of simplicial sets $\\Lambda^n_k \\to X$, there exists a (not necessarily unique) extension $\\Delta^n \\to X$:</p>\n$$\\begin{array}{ccc} \\Lambda^n_k & \\to & X \\\\ \\downarrow & \\nearrow & \\\\ \\Delta^n & & \\end{array}$$\n<p>Equivalently, $X \\to *$ is a <em>Kan fibration</em>: the unique map to the terminal object has the right lifting property against every horn inclusion $\\Lambda^n_k \\hookrightarrow \\Delta^n$. Kan complexes are the fibrant objects in the Kan–Quillen model structure on $\\mathbf{sSet}$ — the model structure that makes $|{-}| \\dashv \\mathrm{Sing}$ into a Quillen equivalence with $\\mathbf{Top}$.</p>\n<p>The motivating example is the <strong>singular complex</strong> $\\mathrm{Sing}(Y)$ of a topological space $Y$: $|\\Lambda^n_k|$ is a strong deformation retract of $|\\Delta^n|$, so any continuous map $|\\Lambda^n_k| \\to Y$ extends to $|\\Delta^n|$, and translating across the realization–singular adjunction gives the Kan condition. By Quillen's theorem, $|{-}|\\dashv \\mathrm{Sing}$ descends to an equivalence between the homotopy category of Kan complexes and the homotopy category of CW-complexes (or, equivalently, of all topological spaces with weak equivalences inverted).</p>\n<p>Crucially, the nerve $N(C)$ of a category $C$ is a Kan complex iff $C$ is a <em>groupoid</em>. The reason is the outer horn: an outer horn $\\Lambda^2_0 \\to N(C)$ is a pair $f\\colon a \\to b$ and $h\\colon a \\to c$, and a filler asks for $g\\colon b \\to c$ with $h = g \\circ f$ — this is right-divisibility, and it holds for every pair iff every morphism is invertible. Inner horns alone are easier (they correspond to ordinary composition), and they motivate §6.</p>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "simplicial-sets-horns-stepper",
-          "params": {
-            "widgetId": "w-kan-horns",
-            "bodyMarkup": "  <div class=\"hd\"><div class=\"ttl\">Inner vs. outer horns of $\\Delta^2$</div><div class=\"hint\">step through $\\Lambda^2_0$, $\\Lambda^2_1$, $\\Lambda^2_2$ and see which extension data each provides</div></div>\n  <svg id=\"svg-horns\" viewBox=\"0 0 560 280\" width=\"560\" height=\"280\" role=\"img\" aria-label=\"Inner versus outer horns of the 2-simplex\"><title>Horns of Δ²</title></svg>\n  <div class=\"row\">\n    <button id=\"horn-prev\" type=\"button\">◀ prev</button>\n    <button id=\"horn-next\" type=\"button\">next ▶</button>\n    <span class=\"small\" id=\"horn-counter\">1 / 3</span>\n  </div>\n  <div class=\"readout\" id=\"horn-readout\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-horns');\n  const out = document.getElementById('horn-readout');\n  const prev = document.getElementById('horn-prev');\n  const next = document.getElementById('horn-next');\n  const counter = document.getElementById('horn-counter');\n  if(!svg) return;\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(t,a){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }\n\n  const V = [{x:280,y:60,label:'0'},{x:120,y:240,label:'1'},{x:440,y:240,label:'2'}];\n  function arrow(p, q, color){\n    const dx = q.x-p.x, dy = q.y-p.y, L = Math.hypot(dx,dy);\n    const ux=dx/L, uy=dy/L;\n    const x1=p.x+ux*22, y1=p.y+uy*22, x2=q.x-ux*22, y2=q.y-uy*22;\n    return el('line',{x1,y1,x2,y2,stroke:color,'stroke-width':3,'marker-end':'url(#arr-horn)'});\n  }\n  function defs(){\n    const d = el('defs');\n    const m = el('marker',{id:'arr-horn', viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});\n    m.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z', fill:'var(--yellow)'}));\n    d.appendChild(m); return d;\n  }\n\n  // Each horn omits the face OPPOSITE vertex k. So Λ²_k contains the two edges through vertex k.\n  // For Λ²_0: edges (0,1) and (0,2) — both starting at 0, sharing source.\n  // For Λ²_1: edges (0,1) and (1,2) — composable f then g.\n  // For Λ²_2: edges (0,2) and (1,2) — both ending at 2, sharing target.\n  const STATES = [\n    { name:'Λ²_0 (OUTER horn)',\n      edges: [[0,1],[0,2]],\n      caption:\n        'OUTER horn Λ²_0 — the two edges emanating from vertex 0.\\n\\n' +\n        'Filler data needed: an edge (1,2). In a category C: given f:0→1 and h:0→2, find g:1→2 with h = g∘f.\\n\\n' +\n        'EXTENSION HOLDS for arbitrary C iff f is right-divisible by every morphism out of a — i.e., iff C is a groupoid.\\n\\n' +\n        '⇒ N(C) is a Kan complex iff C is a groupoid.' },\n    { name:'Λ²_1 (INNER horn)',\n      edges: [[0,1],[1,2]],\n      caption:\n        'INNER horn Λ²_1 — the two edges through vertex 1: a composable pair f:0→1, g:1→2.\\n\\n' +\n        'Filler data needed: an edge (0,2) and a 2-simplex with d₁ = (0,2). In a category C this is just COMPOSITION g∘f — exists and is unique.\\n\\n' +\n        '⇒ N(C) ALWAYS has unique inner-horn fillers, for any C. This is what makes N(C) a quasi-category and what §6 makes precise.' },\n    { name:'Λ²_2 (OUTER horn)',\n      edges: [[0,2],[1,2]],\n      caption:\n        'OUTER horn Λ²_2 — the two edges arriving at vertex 2: h:0→2 and g:1→2.\\n\\n' +\n        'Filler data needed: an edge (0,1). In C: given h and g, find f:0→1 with h = g∘f.\\n\\n' +\n        'Same story as Λ²_0 — extension iff g is left-divisible by every morphism into c, iff C is a groupoid.' }\n  ];\n  let step = 0;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(defs());\n    const s = STATES[step];\n    // outline of full Δ² in muted dashed\n    svg.appendChild(el('polygon',{points:V.map(v=>`${v.x},${v.y}`).join(' '),\n      fill:'transparent', stroke:'var(--mute)', 'stroke-width':1, 'stroke-dasharray':'4 4'}));\n    // present edges\n    for(const [a,b] of s.edges){\n      svg.appendChild(arrow(V[a], V[b], 'var(--yellow)'));\n    }\n    // vertices\n    for(const v of V){\n      svg.appendChild(el('circle',{cx:v.x, cy:v.y, r:14, fill:'var(--panel2)', stroke:'var(--yellow)','stroke-width':1.5}));\n      const t = el('text',{x:v.x, y:v.y+5, 'text-anchor':'middle','font-size':12,'font-weight':600, fill:'var(--ink)'});\n      t.textContent = v.label; svg.appendChild(t);\n    }\n    // missing-edge label in faded\n    const all = [[0,1],[0,2],[1,2]];\n    const present = new Set(s.edges.map(e=>e.join(',')));\n    for(const [a,b] of all){\n      if(present.has(`${a},${b}`)) continue;\n      const A = V[a], B = V[b];\n      const mx=(A.x+B.x)/2, my=(A.y+B.y)/2;\n      const t = el('text',{x:mx, y:my-4, 'text-anchor':'middle','font-size':11, fill:'var(--mute)','font-style':'italic'});\n      t.textContent = `(${a},${b}) — missing`; svg.appendChild(t);\n    }\n    const ttl = el('text',{x:280, y:24, 'text-anchor':'middle','font-size':14, fill:'var(--ink)','font-weight':600});\n    ttl.textContent = s.name; svg.appendChild(ttl);\n    counter.textContent = `${step+1} / ${STATES.length}`;\n    out.textContent = s.caption;\n    prev.disabled = step===0;\n    next.disabled = step===STATES.length-1;\n  }\n  prev.addEventListener('click', ()=>{ if(step>0){ step--; render(); }});\n  next.addEventListener('click', ()=>{ if(step<STATES.length-1){ step++; render(); }});\n  render();\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-kan-horns"
+          "html": "<section id=\"kan-complex\">\n<h2>5. Horns and Kan complexes</h2>\n<p>Take a triangle and remove its inside and one side. What remains looks like a <strong>horn</strong>. We write $\\Lambda^2_k$ if the side opposite to the vertex $k$ is missing. In general $\\Lambda^n_k\\subset\\Delta^n$ is the boundary without the face opposite to $k$. The horn is called <strong>inner</strong> if $0\\lt k\\lt n$, and <strong>outer</strong> if $k=0$ or $k=n$.</p>\n<p>Let a horn in $X$ be given, that is, a map $\\Lambda^n_k\\to X$. Can we fill it? This means: is there an $n$-simplex of $X$ whose faces are the given ones?</p>\n<p>The numbers $\\mathbb N=\\{0,1,2,\\dots\\}$ with addition form a category with one object, where each number is an arrow and the composite of $p$ and $q$ is $p+q$. The same works for $\\mathbb Z$. The figure shows horns in their nerves. All three vertices are the same object.</p>"
         },
         {
           "type": "raw",
-          "html": "\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#paths\">Paths and homotopy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "nerve-planes",
+          "params": {
+            "widgetId": "w-ss-horn",
+            "title": "Find the third side",
+            "hint": "choose the missing side and the two given numbers",
+            "figure": "horn",
+            "controls": "<div class=\"row\" id=\"ss-k\" role=\"group\" aria-label=\"The horn: the missing side lies opposite to this vertex\"><span class=\"small\">horn $\\Lambda^2_k$, $k=$</span><button type=\"button\" data-v=\"0\">0</button><button type=\"button\" data-v=\"1\">1</button><button type=\"button\" data-v=\"2\">2</button></div><div class=\"row\" id=\"ss-m\" role=\"group\" aria-label=\"The numbers\"><span class=\"small\">numbers</span><button type=\"button\" data-v=\"N\">$\\mathbb N$</button><button type=\"button\" data-v=\"Z\">$\\mathbb Z$</button></div><div class=\"row\"><label for=\"ss-p\">first</label><input id=\"ss-p\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The first given number\"><span id=\"ss-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ss-q\">second</label><input id=\"ss-q\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The second given number\"><span id=\"ss-q-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A simplicial set $X$ is a <strong>Kan complex</strong> if each horn $\\Lambda^n_k\\to X$ with $n\\ge1$ and $0\\le k\\le n$ can be filled.</div>\n<p>The filling need not be unique. Two examples show how different simplicial sets are:</p>\n<ul>\n<li>For each space $Y$ the simplicial set $\\operatorname{Sing}(Y)$ is a Kan complex. For we can press the real simplex $|\\Delta^n|$ onto the horn $|\\Lambda^n_k|$, such that the points of the horn stay fixed. So each map on the horn extends to the simplex.</li>\n<li>The simplex $\\Delta^1$ is not a Kan complex. Take the horn $\\Lambda^2_0$ whose side $0\\to1$ is the edge $[0,1]$ and whose side $0\\to2$ is the degenerate edge $[0,0]$. The third side would have to go from $1$ to $0$, and there is no such edge.</li>\n</ul>\n<div class=\"ok\"><strong>Theorem.</strong> The nerve $N(C)$ is a Kan complex if and only if each arrow of $C$ is an isomorphism.</div>\n<p>A category in which each arrow is an isomorphism is called a <strong>groupoid</strong>.</p>\n<p><strong>Proof.</strong> Let $N(C)$ be a Kan complex and $f\\colon x\\to y$ an arrow. We fill the horn $\\Lambda^2_0$ with the sides $f\\colon x\\to y$ and $\\mathrm{id}\\colon x\\to x$. The third side is an arrow $g\\colon y\\to x$ with $g\\circ f=\\mathrm{id}_x$. In the same way we find with $\\Lambda^2_2$ an arrow $g'$ with $f\\circ g'=\\mathrm{id}_y$. Then $g=g\\circ f\\circ g'=g'$, so $f$ is an isomorphism.</p>\n<p>Now let $C$ be a groupoid. A horn with $n=1$ is a point, and the identity fills it. For $n=2$ we solve $h=g\\circ f$ for the missing arrow. For $n=3$ all edges are given, and we must check that the missing triangle commutes too. This follows from the other three triangles, because we may cancel isomorphisms. For $n\\ge4$ all edges and all triangles are given already. $\\square$</p>\n<p><strong>What are Kan complexes good for?</strong> In a Kan complex $X$ we can define homotopy groups without any <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>. Two vertices are in the same piece if an edge joins them. The filling of horns shows that this is an equivalence relation: a horn lets us reverse an edge and compose two edges. The elements of $\\pi_n(X,x)$ are represented by the $n$-simplices all of whose faces are $x$ (degenerate).</p>\n<div class=\"ok\"><strong>Theorem (Milnor, Kan, Quillen).</strong> The map $|\\operatorname{Sing}(Y)|\\to Y$ gives isomorphisms on all homotopy groups. For a Kan complex $X$ the map $X\\to\\operatorname{Sing}(|X|)$ is a homotopy equivalence. So Kan complexes and CW complexes have the same homotopy theory.</div>\n<p>The language for this “same homotopy theory” is that of <a href=\"./model-categories.html\">model categories</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -234,11 +321,23 @@
         },
         {
           "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#paths\">Paths and homotopy</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./infinity-categories.html#quasi-category\">$\\infty$-categories (quasi-categories)</a> · Quasi-categories</div>\n    <div><a href=\"./simplicial-sets-and-nerve.html#horn-filling\">Simplicial sets and the nerve</a> · Inner-horn filling and quasi-categorical nerves</div>\n    <div><a href=\"./type-theory-and-hott.html#models\">Type theory and HoTT</a> · Models of HoTT</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -247,20 +346,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"horn-filling\">\n<h2>6. Inner-horn filling and quasi-categorical nerves</h2>\n<p>The Kan condition asks for fillers of <em>every</em> horn, including the outer ones $\\Lambda^n_0$ and $\\Lambda^n_n$ that encode invertibility. Demanding fillers <strong>only</strong> for <em>inner</em> horns ($0 < k < n$) gives a strictly weaker condition that nevertheless captures all the algebra of composition. A simplicial set in which every inner horn extends is called a <strong>quasi-category</strong> (or weak Kan complex), and these are the fibrant objects of the <strong>Joyal model structure</strong> on $\\mathbf{sSet}$.</p>\n<p>Quasi-categories are Boardman–Vogt and Joyal–Lurie's model for $(\\infty, 1)$-categories. The picture: $0$-simplices are objects, $1$-simplices are morphisms, $2$-simplices witness compositions ($d_1$ is \"the composite of $d_0$ and $d_2$\", but the composite is determined only up to homotopy, giving an entire space of composites), and higher simplices encode coherences between coherences ad infinitum. Inner-horn filling is exactly the assertion \"every composable string admits a composition\".</p>\n<p>The fundamental theorem of nerves: <strong>$X = N(C)$ for some small category $C$ iff $X$ is a quasi-category in which every inner horn has a <em>unique</em> filler.</strong> Existence of fillers is \"$X$ has compositions\"; uniqueness is \"the composition is a function, not a higher structure\" — i.e., $X$ is a $1$-category. This is the precise sense in which classical category theory is the \"$1$-truncated\" piece of $\\infty$-category theory.</p>\n<p>Two further refinements. (a) The Kan complexes (all horns fill, possibly non-uniquely) sit inside quasi-categories as those with all morphisms invertible — the $\\infty$-groupoids. (b) For an arbitrary quasi-category $\\mathcal{C}$, the homotopy category $h\\mathcal{C}$ is obtained by quotienting $\\mathcal{C}_1$ by homotopy of $1$-simplices; this $h\\mathcal{C}$ is an honest $1$-category. The functor $h \\dashv N$ is a Quillen pair between the Joyal model on $\\mathbf{sSet}$ and $\\mathbf{Cat}$, restricting to the inclusion $\\mathbf{Cat} \\hookrightarrow \\mathbf{sSet}$ on the nerve side.</p>\n"
+          "html": "<section id=\"horn-filling\">\n<h2>6. Inner horns and weak composition</h2>\n<p>An inner horn $\\Lambda^2_1$ consists of two arrows, one after the other. In a nerve it can always be filled, and in exactly one way: by the composite. This property tells us which simplicial sets are nerves.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A simplicial set $X$ is isomorphic to the nerve of a category if and only if each inner horn $\\Lambda^n_k\\to X$, $0\\lt k\\lt n$, can be filled in exactly one way.</div>\n<p><strong>Idea of the proof.</strong> The horns $\\Lambda^2_1$ give the composite of two arrows. For three arrows $f,g,h$ look at the horn $\\Lambda^3_1$. Three of its triangles say what $g\\circ f$, $h\\circ g$ and $(h\\circ g)\\circ f$ are. When it is filled, the fourth triangle says that $h\\circ(g\\circ f)$ is the same arrow. So the composition is associative.</p>\n<p>Now we ask for less: each inner horn can be filled, but perhaps in many ways. A good example is $\\operatorname{Sing}(Y)$ for a plane $Y$ with a hole. Its edges are paths. A triangle with the sides $f$, $g$, $h$ is a continuous map from a triangle to $Y$. In the figure it exists exactly if the closed path along $f$, $g$ and back along $h$ does not go around the hole.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-sets-inner-horn-filler",
+          "slug": "nerve-planes",
           "params": {
-            "widgetId": "w-inner-horn",
-            "bodyMarkup": "  <div class=\"hd\"><div class=\"ttl\">Filling $\\Lambda^2_1 \\hookrightarrow N(C)$</div><div class=\"hint\">click \"fill\" to compose</div></div>\n  <svg id=\"svg-inner-horn\" viewBox=\"0 0 560 280\" width=\"560\" height=\"280\" role=\"img\" aria-label=\"Inner horn extension\"><title>Filling Λ²₁</title></svg>\n  <div class=\"row\">\n    <button id=\"ih-fill\" type=\"button\">fill the horn</button>\n    <button id=\"ih-reset\" type=\"button\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"ih-readout\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  const svg = document.getElementById('svg-inner-horn');\n  const out = document.getElementById('ih-readout');\n  const fillBtn = document.getElementById('ih-fill');\n  const reset = document.getElementById('ih-reset');\n  if(!svg) return;\n  const NS = 'http://www.w3.org/2000/svg';\n  function el(t,a){ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; }\n\n  let filled = false;\n  const V = [{x:120,y:200,label:'a'},{x:280,y:60,label:'b'},{x:440,y:200,label:'c'}];\n\n  function defs(){\n    const d = el('defs');\n    for(const c of ['yellow','green','mute']){\n      const m = el('marker',{id:'arr-ih-'+c, viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'});\n      m.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z', fill:`var(--${c})`}));\n      d.appendChild(m);\n    }\n    return d;\n  }\n  function arrow(p, q, color, mid, label, lyShift){\n    const dx = q.x-p.x, dy = q.y-p.y, L = Math.hypot(dx,dy);\n    const ux=dx/L, uy=dy/L;\n    const x1=p.x+ux*22, y1=p.y+uy*22, x2=q.x-ux*22, y2=q.y-uy*22;\n    const path = el('line',{x1,y1,x2,y2,stroke:color,'stroke-width':2.5,'marker-end':`url(#arr-ih-${mid})`});\n    const mx=(x1+x2)/2, my=(y1+y2)/2;\n    const lt = el('text',{x:mx, y:my+(lyShift||-8), 'text-anchor':'middle','font-size':12,\n      fill:color,'font-style':'italic'});\n    lt.textContent = label;\n    return [path, lt];\n  }\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(defs());\n    if(filled){\n      // shaded 2-simplex\n      svg.appendChild(el('polygon',{points:V.map(v=>`${v.x},${v.y}`).join(' '),\n        fill:'color-mix(in srgb, var(--green) 22%, transparent)',\n        stroke:'var(--green)', 'stroke-width':1.5}));\n    }\n    // f: a→b\n    arrow(V[0], V[1], 'var(--yellow)', 'yellow', 'f').forEach(n=>svg.appendChild(n));\n    // g: b→c\n    arrow(V[1], V[2], 'var(--yellow)', 'yellow', 'g').forEach(n=>svg.appendChild(n));\n    // h = g∘f: a→c (only if filled)\n    if(filled){\n      arrow(V[0], V[2], 'var(--green)', 'green', 'h = g∘f', 16).forEach(n=>svg.appendChild(n));\n    } else {\n      // ghost dashed missing edge\n      const a=V[0], b=V[2];\n      const dx = b.x-a.x, dy = b.y-a.y, L = Math.hypot(dx,dy);\n      const ux=dx/L, uy=dy/L;\n      const x1=a.x+ux*22, y1=a.y+uy*22, x2=b.x-ux*22, y2=b.y-uy*22;\n      svg.appendChild(el('line',{x1,y1,x2,y2, stroke:'var(--mute)','stroke-width':1.5,\n        'stroke-dasharray':'5 4', 'marker-end':'url(#arr-ih-mute)'}));\n      const mx=(x1+x2)/2, my=(y1+y2)/2;\n      const lt = el('text',{x:mx, y:my+16, 'text-anchor':'middle','font-size':12, fill:'var(--mute)','font-style':'italic'});\n      lt.textContent = 'd₁σ — needed'; svg.appendChild(lt);\n    }\n    // nodes\n    for(const v of V){\n      svg.appendChild(el('circle',{cx:v.x, cy:v.y, r:18, fill:'var(--panel2)', stroke:'var(--blue)','stroke-width':1.5}));\n      const t = el('text',{x:v.x, y:v.y+5, 'text-anchor':'middle','font-size':14,'font-weight':600, fill:'var(--ink)'});\n      t.textContent = v.label; svg.appendChild(t);\n    }\n    const ttl = el('text',{x:280,y:22,'text-anchor':'middle','font-size':13,\n      fill: filled ? 'var(--green)' : 'var(--yellow)', 'font-weight':600});\n    ttl.textContent = filled ? 'σ ∈ N(C)₂ — the unique filler' : 'Λ²₁ → N(C): inner horn given by (f, g)';\n    svg.appendChild(ttl);\n  }\n  function showState(){\n    if(!filled){\n      out.textContent =\n        'STATE: an inner horn Λ²₁ → N(C) consisting of f : a→b and g : b→c.\\n\\n' +\n        'To extend to a 2-simplex Δ² → N(C) we need (i) the third edge d₁σ : a→c and (ii) the 2-simplex σ itself.\\n\\n' +\n        'Click \"fill the horn\" to invoke composition.';\n    } else {\n      out.textContent =\n        'FILLED: σ = (f, g) ∈ N(C)₂.\\n\\n' +\n        '  d₂σ = f, d₀σ = g, d₁σ = g∘f.\\n\\n' +\n        'Existence of σ ⇔ (f, g) is composable in C — always true in a 1-category. UNIQUENESS of σ ⇔ composition is a function, not just defined up to homotopy. Both hold for N(C); only existence holds in a general quasi-category.\\n\\n' +\n        'CHARACTERISATION: a quasi-category X is the nerve of a 1-category iff every inner-horn filler is unique.';\n    }\n  }\n  fillBtn.addEventListener('click', ()=>{ filled=true; draw(); showState(); });\n  reset.addEventListener('click', ()=>{ filled=false; draw(); showState(); });\n  draw(); showState();\n})();\n</script>"
+            "widgetId": "w-ss-paths",
+            "title": "Many composites of two paths",
+            "hint": "drag the yellow point",
+            "figure": "paths"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-inner-horn"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition (Boardman and Vogt, 1973).</strong> A <strong>quasi-category</strong> is a simplicial set in which each inner horn can be filled. It is also called an <strong>$\\infty$-category</strong>.</div>\n<p>Vertices are its objects and edges are its arrows. A triangle with the sides $f$, $g$, $h$ says that $h$ is <em>a</em> composite of $f$ and $g$. There can be many, but any two of them are related by higher simplices. In fact all composites, together with their triangles, form a Kan complex that can be contracted to a point (a theorem of Joyal). So “the composite” is well defined up to a choice that does not matter.</p>\n<p><strong>Two extremes.</strong></p>\n<ul>\n<li>Nerves of categories: each inner horn has exactly one filling.</li>\n<li>Kan complexes: the outer horns can be filled too. This means that each arrow can be reversed, up to homotopy. Here we have the paths in a space.</li>\n</ul>\n<p>From each simplicial set $X$ we get an ordinary category $h(X)$. Its arrows are generated by the edges of $X$, and each triangle gives a relation. For a quasi-category we can say it more simply: the arrows of $h(X)$ are the edges of $X$, where two edges $f,g\\colon x\\to y$ are identified if there is a triangle with the sides $f$, $\\mathrm{id}_y$ and $g$. For $X=\\operatorname{Sing}(Y)$ we get the points of $Y$ with the homotopy classes of paths. The functor $h$ is left adjoint to $N$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Hom}(h(X),C)\\;\\cong\\;\\operatorname{Hom}(X,N(C)) .$</p>\n<div class=\"ok\"><strong>Theorem (Joyal, 2002).</strong> A quasi-category $X$ is a Kan complex if and only if $h(X)$ is a groupoid.</div>\n<p>So one kind of object contains both categories and spaces. The page on <a href=\"./infinity-categories.html\">$\\infty$-categories</a> continues here.</p>"
         },
         {
           "type": "raw",
@@ -281,7 +389,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
