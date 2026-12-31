@@ -1029,6 +1029,20 @@ const PAGES = [
     quiz: 'cc-vector-bundles',
   },
   {
+    // Class field theory, on the teaching patterns.
+    page: 'class-field-theory.html',
+    interact: [
+      { widget: 'w-cf-paths', click: '#cp-n [data-v="8"]' },
+      { widget: 'w-cf-lattice', range: '#cl-d' },
+      { widget: 'w-cf-tower', range: '#ct-p' },
+      { widget: 'w-cf-artin', click: '#w-cf-artin-board [data-key="q13"]' },
+      { widget: 'w-cf-ray', drag: '#w-cf-ray-board [data-key="z"]', by: [56, 0] },
+      { widget: 'w-cf-field', click: '#w-cf-field-board [data-key="a11"]' },
+      { widget: 'w-cf-conductor', click: '#cc-k [data-v="even"]' },
+    ],
+    quiz: 'idele-class-groups',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
