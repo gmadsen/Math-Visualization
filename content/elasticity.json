@@ -1,0 +1,309 @@
+{
+  "topic": "elasticity",
+  "title": "Elasticity",
+  "hero": "<section class=\"hero\">\n  <h1>Bodies that spring back</h1>\n  <p class=\"sub\">What separates a change of shape from a mere turn? From this question grow the equations of solid bodies: earthquake waves, columns that buckle, cracks that run, and a balloon that is hardest to blow up at the start.</p>\n</section>",
+  "sections": [
+    {
+      "id": "strain",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"strain\">\n<h2>1. What is a change of shape?</h2>\n<p>Press a rubber eraser. Each of its points moves a little. Let $u(x)$ be the way that the point $x$ has moved. This vector field is the <strong>displacement</strong>. If $u$ is the same everywhere, the eraser has only been carried to another place. So what counts are the differences, that is, the derivatives of $u$.</p>\n<p>Near a point, $u(x+h)\\approx u(x)+\\nabla u\\,h$, where $\\nabla u$ is the matrix with the entry $\\partial_ju_i$ in row $i$ and column $j$. But not all of this matrix is a change of shape. If we turn the eraser by a small angle, then $\\nabla u$ is not $0$ either. What does change the lengths? For small $\\nabla u$ the new length of $h$ satisfies</p>\n$$|h+\\nabla u\\,h|^2=|h|^2+h^{\\mathsf T}\\bigl(\\nabla u+\\nabla u^{\\mathsf T}\\bigr)h+\\dots$$\n<p>So only the symmetric part of the matrix matters.</p>\n<div class=\"note\"><strong>Definition.</strong> The <strong>strain</strong> is $e(u)=\\tfrac12(\\nabla u+\\nabla u^{\\mathsf T})$, with the entries $e_{ij}=\\tfrac12(\\partial_iu_j+\\partial_ju_i)$. The antisymmetric rest $\\tfrac12(\\nabla u-\\nabla u^{\\mathsf T})$ is a small turn.</div>\n<p>In the figure $\\partial_1u_1=\\partial_2u_2=0$, and you choose the two mixed derivatives. The dashed square is the old one, and the green curve was a circle.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "solid-charts",
+          "params": {
+            "widgetId": "w-strain",
+            "mode": "strain",
+            "title": "Turn or change of shape?",
+            "hint": "choose the two mixed derivatives with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The strain is a symmetric matrix. So by the <a href=\"./linear-algebra.html#spectral\">spectral theorem</a> there are three directions at right angles in which the material is only stretched or shortened. The eigenvalues of $e$ say by how much. Their sum $e_{11}+e_{22}+e_{33}=\\operatorname{div}u$ is the relative change of the volume.</p>\n<p>Which displacements have no strain at all? Exactly $u(x)=a+\\omega\\times x$, a shift and a small turn. Here the domain must be connected. One often forgets this simple fact: a body that is not held can always move in this way, and no force of elasticity prevents it.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-strain",
+          "html": "<div class=\"quiz\" data-concept=\"els-strain\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"stress\">\n<h2>2. Forces inside</h2>\n<p>Cut a loaded body in thought along a plane. The part on one side pulls or pushes on the other part through the cut. The force per area is the <strong>traction</strong> $t$. It depends on the point and on the direction $n$ of the normal of the cut. How does it depend on $n$?</p>\n<div class=\"note\"><strong>Theorem</strong> (Cauchy, published 1823 to 1827). The traction is linear in the normal: there is a matrix $\\sigma(x)$ with $t=\\sigma\\,n$. It is symmetric. It is called the <strong>stress</strong>.</div>\n<p>The reason is a matter of size. Take a tiny tetrahedron of size $r$, with three faces along the coordinate planes and one with the normal $n$. The forces on its faces are like $r^2$, but its weight and its mass are only like $r^3$. So for $r\\to0$ the forces on the faces must cancel by themselves. This expresses $t(n)$ through the tractions on the three other faces, with the entries of $n$ as factors. In the same way one compares the torques on a tiny cube. They cancel only if $\\sigma_{12}=\\sigma_{21}$, and so on.</p>\n<p>Since $\\sigma$ is symmetric, there are again three directions at right angles, the <strong>principal directions</strong>. A cut across one of them is only pulled or pressed. On all other cuts there is also a force <em>along</em> the cut, the <strong>shear</strong>.</p>\n<p>In the figure the principal stresses are $\\sigma_1=2$, horizontal, and $\\sigma_2$, vertical. The blue arrow is the pull across the cut (or a pressure, if it points toward the cut), and the pink one is the shear.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "solid-charts",
+          "params": {
+            "widgetId": "w-cut",
+            "mode": "cut",
+            "title": "The same stress on different cuts",
+            "hint": "turn the cut, change the second principal stress, and watch the yellow point on the right; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Let $n=(\\cos\\theta,\\sin\\theta)$. Then the pull is $\\tfrac{\\sigma_1+\\sigma_2}2+\\tfrac{\\sigma_1-\\sigma_2}2\\cos2\\theta$, and the shear has the size $\\bigl|\\tfrac{\\sigma_1-\\sigma_2}2\\sin2\\theta\\bigr|$. So the point (pull, shear) runs around a circle, and twice as fast as the cut turns. Otto Mohr drew this circle in 1882. The shear is largest at $45^\\circ$. This is why a column of clay that is pressed often fails along a slanted plane.</p>\n<p>If the body is at rest, the forces on every part of it must cancel. The force on a part $V$ through its surface is $\\int_{\\partial V}\\sigma n$, and this is $\\int_V\\operatorname{div}\\sigma$ by the divergence theorem. With a force $f$ per volume, for example the weight, we get the <strong>equation of balance</strong></p>\n$$\\operatorname{div}\\sigma+f=0,\\qquad\\text{that is,}\\quad\\sum_j\\partial_j\\sigma_{ij}+f_i=0.$$\n<p>These are three equations for the six different entries of $\\sigma$. They cannot be enough. The material has to say something too.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-stress",
+          "html": "<div class=\"quiz\" data-concept=\"els-stress\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "hooke",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hooke\">\n<h2>3. Hooke’s law</h2>\n<p>“As the extension, so the force”, wrote Robert Hooke in 1678. For small strains this is true of most solid materials: the stress is a linear function of the strain. How many numbers does such a law contain? The strain has $6$ different entries, and so has the stress. This makes $36$ numbers. If the work done on the material is stored as energy, then the $6\\times6$ matrix is symmetric, and $21$ remain.</p>\n<p>For a material that is the same in all directions only two are left.</p>\n<div class=\"note\"><strong>Hooke’s law</strong> for an isotropic material:\n$$\\sigma=2\\mu\\,e+\\lambda\\,(\\operatorname{tr}e)\\,I.$$\nThe numbers $\\lambda$ and $\\mu$ are the <strong>Lamé constants</strong>.</div>\n<p>To see it, note that a law without a preferred direction must have the same principal directions for $\\sigma$ and $e$. So each principal stress is a linear function of the principal strains $e_1,e_2,e_3$, and it treats the two others alike: $\\sigma_1=\\alpha e_1+\\lambda(e_2+e_3)=(\\alpha-\\lambda)\\,e_1+\\lambda\\,(e_1+e_2+e_3)$.</p>\n<p>Engineers prefer two other numbers, because they can be measured by pulling a rod. If the pull is $s$ per area and the sides are free, the rod becomes longer by the part $s/E$ and thinner by the part $\\nu s/E$. Here $E$ is <strong>Young’s modulus</strong> and $\\nu$ is <strong>Poisson’s ratio</strong>. From the law one finds</p>\n$$E=\\frac{\\mu(3\\lambda+2\\mu)}{\\lambda+\\mu},\\qquad\\nu=\\frac{\\lambda}{2(\\lambda+\\mu)}.$$\n<table class=\"plain\"><thead><tr><th>What is done</th><th>Number that answers</th><th>Law</th></tr></thead><tbody>\n<tr><td>pull a rod</td><td>$E$</td><td>pull $=E\\cdot$ relative extension</td></tr>\n<tr><td>shear a block by the angle $\\gamma$</td><td>$\\mu$</td><td>shear $=\\mu\\,\\gamma$</td></tr>\n<tr><td>press from all sides</td><td>$K=\\lambda+\\tfrac23\\mu$</td><td>pressure $=-K\\cdot$ relative change of the volume</td></tr>\n</tbody></table>\n<p>The stored energy per volume is $W=\\mu\\,|e|^2+\\tfrac\\lambda2(\\operatorname{tr}e)^2$, where $|e|^2=\\sum e_{ij}^2$. A material is stable if every strain costs energy. Split $e$ into a part without a change of volume and a multiple of $I$. Then $W=\\mu\\,|e_0|^2+\\tfrac K2(\\operatorname{tr}e)^2$, so the condition is $\\mu>0$ and $K>0$. In terms of $E$ and $\\nu$ this means</p>\n$$E>0,\\qquad-1\\lt\\nu\\lt\\tfrac12.$$\n<p>Rubber has $\\nu$ close to $\\tfrac12$: its volume hardly changes. Steel has about $0.3$, cork about $0$. Negative values are allowed, and there are foams that become <em>thicker</em> when they are pulled.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-hooke",
+          "html": "<div class=\"quiz\" data-concept=\"els-hooke\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"balance\">\n<h2>4. One equation, and one solution</h2>\n<p>Put Hooke’s law into the equation of balance. If $\\lambda$ and $\\mu$ are constant, we get an equation for the displacement alone:</p>\n$$\\mu\\,\\Delta u+(\\lambda+\\mu)\\,\\nabla\\operatorname{div}u+f=0.$$\n<p>These are the <strong>Navier equations</strong> of elasticity. At each place of the boundary one gives either $u$ itself (the body is held there) or the traction $\\sigma n$ (somebody pulls there, or the surface is free, $\\sigma n=0$).</p>\n<p>There is a second way to say the same. Among all displacements that are permitted at the held part $\\Gamma$ of the boundary, the real one makes the total energy as small as possible:</p>\n$$\\int_\\Omega\\Bigl(\\mu\\,|e(u)|^2+\\tfrac\\lambda2(\\operatorname{div}u)^2-f\\cdot u\\Bigr)dx.$$\n<p>If tractions are given on the rest of the boundary, their work is subtracted too. The <a href=\"./variational-methods.html#euler-lagrange\">Euler–Lagrange equations</a> are the equations above. Is there always a smallest value, and is it attained at one displacement only? As in the <a href=\"./partial-differential-equations.html#weak-solutions\">weak theory of the Laplace equation</a>, everything follows if the energy controls all derivatives of $u$ in the space $L^2$. But the energy contains only the symmetric half of $\\nabla u$. Can the other half be large while the strain is small?</p>\n<div class=\"note\"><strong>Korn’s first inequality</strong> (1908). If $u=0$ on the whole boundary, then\n$$\\int_\\Omega|\\nabla u|^2\\le2\\int_\\Omega|e(u)|^2.$$</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-korn",
+            "title": "The strain controls the turn",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "What is to be shown",
+                "body": "Let $u$ be smooth and $0$ near the boundary. The general case follows by a limit. We want to bound the sum of the squares of <em>all</em> entries of $\\nabla u$ by the strain.",
+                "svgInner": "<rect x=\"20\" y=\"24\" width=\"46\" height=\"34\" rx=\"4\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"46\" font-size=\"14\" text-anchor=\"middle\">∂<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"72\" y=\"24\" width=\"46\" height=\"34\" rx=\"4\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"46\" font-size=\"14\" text-anchor=\"middle\">∂<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"20\" y=\"64\" width=\"46\" height=\"34\" rx=\"4\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"86\" font-size=\"14\" text-anchor=\"middle\">∂<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"72\" y=\"64\" width=\"46\" height=\"34\" rx=\"4\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"86\" font-size=\"14\" text-anchor=\"middle\">∂<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><text x=\"140\" y=\"64\" font-size=\"15\" text-anchor=\"start\">all entries: |∇u|²</text>"
+              },
+              {
+                "title": "Multiply out",
+                "body": "From $e_{ij}=\\tfrac12(\\partial_iu_j+\\partial_ju_i)$ we get $2|e|^2=\\sum_{i,j}(\\partial_iu_j)^2+\\sum_{i,j}\\partial_iu_j\\,\\partial_ju_i=|\\nabla u|^2+\\sum_{i,j}\\partial_iu_j\\,\\partial_ju_i$. We have to show that the integral of the last sum is not negative.",
+                "svgInner": "<rect x=\"20\" y=\"24\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"46\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"72\" y=\"24\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"46\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"20\" y=\"64\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"72\" y=\"64\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><text x=\"140\" y=\"64\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">yellow pair: a product</text>",
+                "ask": {
+                  "prompt": "What is $2|e|^2-|\\nabla u|^2$?",
+                  "options": [
+                    "the sum of all $\\partial_iu_j\\,\\partial_ju_i$",
+                    "$0$",
+                    "the square of the turn"
+                  ],
+                  "answer": 0,
+                  "why": "Squaring $\\tfrac12(a+b)$ gives $\\tfrac14(a^2+b^2)+\\tfrac12ab$, and each pair occurs twice."
+                }
+              },
+              {
+                "title": "Let the derivatives change places",
+                "body": "Integrate by parts twice. There are no boundary terms, because $u=0$ there. So $\\int\\partial_iu_j\\,\\partial_ju_i=-\\int u_j\\,\\partial_i\\partial_ju_i=\\int\\partial_ju_j\\,\\partial_iu_i$.",
+                "svgInner": "<rect x=\"20\" y=\"24\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"46\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"72\" y=\"24\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"46\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"20\" y=\"64\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--yellow) 22%, transparent)\" stroke=\"var(--yellow)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"72\" y=\"64\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--blue) 22%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><text x=\"140\" y=\"64\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the pair changes places</text>",
+                "ask": {
+                  "prompt": "At a single point the mixed products can be negative. What helps?",
+                  "options": [
+                    "to take $\\Omega$ small",
+                    "to assume $\\operatorname{div}u=0$",
+                    "to integrate by parts"
+                  ],
+                  "answer": 2,
+                  "why": "Only the integral has to be nonnegative, and integration by parts moves the derivatives."
+                }
+              },
+              {
+                "title": "A square appears",
+                "body": "Sum over $i$ and $j$: $\\int\\sum_{i,j}\\partial_ju_j\\,\\partial_iu_i=\\int(\\operatorname{div}u)^2\\ge0$. So $2\\int|e|^2=\\int|\\nabla u|^2+\\int(\\operatorname{div}u)^2\\ge\\int|\\nabla u|^2$.",
+                "svgInner": "<rect x=\"20\" y=\"24\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"46\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"72\" y=\"24\" width=\"46\" height=\"34\" rx=\"4\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"46\" font-size=\"14\" text-anchor=\"middle\">∂<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"20\" y=\"64\" width=\"46\" height=\"34\" rx=\"4\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.6\"/><text x=\"43\" y=\"86\" font-size=\"14\" text-anchor=\"middle\">∂<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">1</tspan><tspan dy=\"-3\">&#8203;</tspan></text><rect x=\"72\" y=\"64\" width=\"46\" height=\"34\" rx=\"4\" fill=\"color-mix(in srgb, var(--green) 22%, transparent)\" stroke=\"var(--green)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">∂<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan>u<tspan dy=\"3\" font-size=\"10\">2</tspan><tspan dy=\"-3\">&#8203;</tspan></text><text x=\"140\" y=\"64\" font-size=\"15\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">a square: (div u)²</text>",
+                "ask": {
+                  "prompt": "What is the sum of all $\\partial_ju_j\\,\\partial_iu_i$?",
+                  "options": [
+                    "$|\\nabla u|^2$",
+                    "$(\\operatorname{div}u)^2$",
+                    "$|e|^2$"
+                  ],
+                  "answer": 1,
+                  "why": "It is the product of the sum over $j$ with the sum over $i$, and both sums are $\\operatorname{div}u$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-korn"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If only a part $\\Gamma$ of the boundary with positive area is held, the inequality still holds, but with a constant that depends on the body, and the proof is harder. For a long thin rod or a thin plate the constant is large. This is not a weakness of the proof: thin bodies really turn a lot under little strain. Think of a ruler that you bend.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let $\\Omega$ be bounded with a Lipschitz boundary, held on a part of the boundary with positive area, and let $\\mu>0$, $K>0$. Then for all forces with finite $L^2$ norm there is exactly one displacement of finite energy that satisfies the equations in the weak sense.</div>\n<p>Computers find it with <a href=\"./numerical-analysis.html#fem\">finite elements</a>. In fact the method was developed in the 1950s for just this problem, to compute wings of aeroplanes.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-balance",
+          "html": "<div class=\"quiz\" data-concept=\"els-balance\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "waves",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"waves\">\n<h2>5. Two kinds of waves</h2>\n<p>If the body is not at rest, the forces accelerate it. With the density $\\rho$ the equation is</p>\n$$\\rho\\,\\partial_t^2u=\\mu\\,\\Delta u+(\\lambda+\\mu)\\,\\nabla\\operatorname{div}u.$$\n<p>Take a plane wave $u=a\\,g(x\\cdot n-ct)$ that runs in the direction $n$ with $|n|=1$. The equation becomes $\\rho c^2a=\\mu\\,a+(\\lambda+\\mu)(a\\cdot n)\\,n$. So $a$ is an eigenvector of a simple matrix, and there are two possibilities:</p>\n<ul>\n<li>$a$ is parallel to $n$: the points swing <em>along</em> the way of the wave. The speed is $c_P=\\sqrt{\\dfrac{\\lambda+2\\mu}\\rho}$.</li>\n<li>$a$ is perpendicular to $n$: the points swing <em>across</em> the way. The speed is $c_S=\\sqrt{\\dfrac\\mu\\rho}$.</li>\n</ul>\n<p>More generally, every displacement is a sum of a part without rotation and a part without divergence. For constant $\\lambda$ and $\\mu$ each part satisfies its own <a href=\"./partial-differential-equations.html#wave\">wave equation</a>.</p>\n<p>Since $\\lambda+2\\mu=K+\\tfrac43\\mu$ and $K>0$, we always have $c_P>\\sqrt{\\tfrac43}\\,c_S$. So the first kind arrives first. Seismologists call them <strong>P waves</strong>, for “primary”, and <strong>S waves</strong>, for “secondary”.</p>\n<p><strong>Example.</strong> In the upper crust of the Earth $c_P\\approx6$ km/s and $c_S\\approx3.5$ km/s. A station feels the S wave $10$ seconds after the P wave. How far away is the earthquake? If the distance is $d$, then $\\tfrac d{3.5}-\\tfrac d6=10$, so $d=84$ km. Three stations determine the place.</p>\n<p>In a liquid $\\mu=0$, and there are no S waves. Behind the core of the Earth, seen from an earthquake, no direct S waves arrive. From this Harold Jeffreys concluded in 1926 that the core, or at least its outer part, is liquid.</p>\n<p>At a free surface a third kind appears. Lord Rayleigh found in 1885 waves that stay near the surface and fade with the depth. They are a little slower than S waves: for $\\nu=\\tfrac14$ the speed is about $0.92\\,c_S$. They spread in two dimensions only and not in three, so far from an earthquake they are often the strongest.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-waves",
+          "html": "<div class=\"quiz\" data-concept=\"els-waves\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "buckling",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"buckling\">\n<h2>6. Bending and buckling</h2>\n<p>For a thin rod we need not solve the equations in three dimensions. Bend it slightly. The fibres on the outer side become longer, those on the inner side shorter, and in the middle there is a layer that keeps its length. If the curvature is $\\kappa$, the strain at the distance $z$ from this layer is $\\kappa z$. So the torque that holds the bend is</p>\n$$M=E\\,I\\,\\kappa,\\qquad I=\\int z^2\\,dA,$$\n<p>where the integral is taken over the cross section. For a rectangle of width $b$ and thickness $h$ it is $I=\\tfrac{bh^3}{12}$. Twice as thick means eight times as stiff. This is why a beam stands on its narrow side, and why the wings of an I-beam are far from its middle.</p>\n<p>Now press a straight column of length $L$ from above with the force $P$. Its ends can turn but not move sideways. Let $\\vartheta(s)$ be the angle to the vertical at the distance $s$ along the column. The balance of the torques gives</p>\n$$E\\,I\\,\\vartheta''+P\\sin\\vartheta=0,\\qquad\\vartheta'(0)=\\vartheta'(L)=0.$$\n<p>This is the equation of a pendulum, with the length $s$ in place of the time. One solution is $\\vartheta=0$, for every $P$: the column stands straight. Are there others? For small angles $\\sin\\vartheta\\approx\\vartheta$, and we get $\\vartheta=A\\cos\\tfrac{n\\pi s}L$, but only if $P=n^2\\pi^2EI/L^2$.</p>\n<div class=\"note\"><strong>Euler’s critical load</strong> (1744). Up to $P_c=\\dfrac{\\pi^2EI}{L^2}$ the straight state is the only one. Beyond it there are bent states, and the straight state is no longer stable.</div>\n<p>The figure shows the exact solution. The load is given as a multiple of $P_c$, and you choose to which side the column was pushed. On the right are all states of rest: the straight one is dashed where it is unstable.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "solid-charts",
+          "params": {
+            "widgetId": "w-column",
+            "mode": "column",
+            "title": "A column gives way",
+            "hint": "choose the load and the side of the push with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Example.</strong> A steel ruler with $L=30$ cm, $b=25$ mm and $h=1$ mm has $E\\approx2\\cdot10^{11}$ N/m² and $I\\approx2.1\\cdot10^{-12}$ m⁴. This gives $P_c\\approx46$ N, the weight of about $4.7$ kg. To crush the steel itself would take more than a hundred times as much. Thin columns do not fail because the material is weak. They fail because another shape is cheaper.</p>\n<p>What happens at $P_c$ is a <a href=\"./dynamical-systems.html#bifurcation\">bifurcation</a>. Mathematically it is a warning too. The linear theory of sections 3 and 4 has exactly one solution. So it cannot see buckling at all: here it is essential that the angles, though not the strains, may become large.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-buckling",
+          "html": "<div class=\"quiz\" data-concept=\"els-buckling\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "holes",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"holes\">\n<h2>7. Holes and cracks</h2>\n<p>A large plate is pulled up and down with the stress $s$. Now drill a small round hole. How much larger is the stress near it? One would guess that it depends on the size of the hole. Ernst Gustav Kirsch solved the equations in 1898. Along the rim, at the angle $\\varphi$ from the horizontal line through the centre, the stress is $s\\,(1+2\\cos2\\varphi)$. So at the sides it is $3s$, <em>however small the hole is</em>, and at the top it is $-s$.</p>\n<p>Charles Inglis found the answer for an ellipse in 1913. Let $a$ be half of its width, across the pull, and $b$ half of its height. The largest stress is at the sides:</p>\n$$s\\Bigl(1+\\frac{2a}b\\Bigr).$$\n<p>On the right the figure shows the stress along the rim, as a multiple of $s$, from the side (yellow) to the top (pink). The angle there is the parameter $t$ of the point $(a\\cos t,b\\sin t)$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "solid-charts",
+          "params": {
+            "widgetId": "w-hole",
+            "mode": "hole",
+            "title": "Stress at the rim of a hole",
+            "hint": "change the width a and the height b of the hole with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>What happens for $b\\to0$? The hole becomes a <strong>crack</strong> of the length $2a$, and the factor grows without bound. Near the tip of a crack the linear theory gives a stress that is infinite at the tip: at the distance $r$ in front of it, it behaves like</p>\n$$\\frac{s\\sqrt{\\pi a}}{\\sqrt{2\\pi r}}.$$\n<p>If a stress above the strength of the material meant that the body breaks, then every body with the tiniest scratch would break under the slightest load. Alan Griffith asked in 1921 a better question, a question about energy. Let the plate have the thickness $1$. A crack of the length $2a$ sets free the elastic energy $\\tfrac{\\pi a^2s^2}E$. But it also creates two new surfaces, and with $\\gamma$ per area this costs $4a\\gamma$. The crack grows by itself if the gain rises faster than the cost, that is, if $\\tfrac{2\\pi as^2}E>4\\gamma$, or</p>\n$$s>\\sqrt{\\frac{2E\\gamma}{\\pi a}}.$$\n<p>So the length of the crack decides. Small cracks are harmless and long ones run. This is why one drills a round hole at the end of a crack to stop it, why the windows of aeroplanes have round corners, and why one scratches glass before breaking it.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-holes",
+          "html": "<div class=\"quiz\" data-concept=\"els-holes\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "large",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"large\">\n<h2>8. Large deformations</h2>\n<p>Rubber can be stretched to several times its length. Then the approximation of section 1 is useless, and we must start again. Let $y(x)$ be the new place of the point $x$, and $F=\\nabla y$ its derivative, a matrix with $\\det F>0$. By the <a href=\"./linear-algebra.html#singular\">singular value decomposition</a> $F=RU$ with a rotation $R$ and a symmetric positive $U$. So nearby each deformation is a stretch in three directions at right angles, followed by a turn.</p>\n<p>An elastic material has an energy $W(F)$ per volume. What can we demand of it?</p>\n<ul>\n<li>A turn afterwards costs nothing: $W(RF)=W(F)$ for every rotation $R$. So $W$ depends only on $U$.</li>\n<li>To press a piece of matter to nothing costs an infinite amount: $W(F)\\to\\infty$ for $\\det F\\to0$.</li>\n</ul>\n<p>The simplest model of rubber keeps the volume, $\\det F=1$, and takes $W=\\tfrac\\mu2(|F|^2-3)$. It is called <strong>neo-Hookean</strong>. The model of Mooney and Rivlin adds a second term with the squares of the $2\\times2$ minors of $F$. Its share is called $c$ in the figure.</p>\n<p>Now blow up a balloon. If its radius grows by the factor $\\lambda$, the rubber is stretched by $\\lambda$ in two directions and becomes thinner by $\\lambda^{-2}$. The energy per volume is $\\tfrac\\mu2(2\\lambda^2+\\lambda^{-4}-3)$. We compare its growth with the work of the air. For a thin wall of thickness $H$ and a radius $R$ at the start, the pressure is</p>\n$$p=\\frac{2\\mu H}R\\Bigl(\\frac1\\lambda-\\frac1{\\lambda^7}\\Bigr),$$\n<p>and with the second term it gets the additional factor $1+c\\lambda^2$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "solid-charts",
+          "params": {
+            "widgetId": "w-balloon",
+            "mode": "balloon",
+            "title": "Why the first breath is the hardest",
+            "hint": "blow up the balloon with the first slider and change the rubber with the second one; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Connect two equal balloons, both far beyond the top of the curve with $c=0$, and let one be a little smaller. In the smaller one the pressure is higher. So the air flows from the small one into the large one.</p>\n<p>In which sense is there a solution now? We look for the deformation with the least energy $\\int W(\\nabla y)$. The <a href=\"./variational-methods.html#direct-method\">direct method</a> would be simple if $W$ were convex. But it <em>cannot</em> be convex: a mixture of two rotations is not a rotation, so in the middle between two free states the energy would have to be the lowest one too, although there the body is pressed together. In the plane the middle between a turn by $90^\\circ$ and one by $-90^\\circ$ is even the matrix $0$, and there the energy is infinite. John Ball found the way out in 1977.</p>\n<div class=\"note\"><strong>Definition.</strong> $W$ is <strong>polyconvex</strong> if it is a convex function of $F$, its $2\\times2$ minors and $\\det F$ together.</div>\n<p>Why the minors? If a sequence of deformations converges only weakly, squares and most other functions of $\\nabla y$ do not pass to the limit. The minors do, because they are divergences: for example $\\partial_1y_1\\,\\partial_2y_2-\\partial_2y_1\\,\\partial_1y_2=\\partial_1(y_1\\,\\partial_2y_2)-\\partial_2(y_1\\,\\partial_1y_2)$. So for a polyconvex $W$ that grows fast enough a state of least energy exists. The models of rubber above belong to this class.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-large",
+          "html": "<div class=\"quiz\" data-concept=\"els-large\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. What is not known</h2>\n<p>Elasticity is one of the oldest theories of mathematical physics. Yet its nonlinear part has simple questions without an answer. Several are on a list that Ball published in 2002.</p>\n<ul>\n<li><strong>Does the state of least energy satisfy the equations?</strong> Ball’s theorem gives a deformation $y$ with the least energy. The usual way to get the equation of balance is to vary $y$ a little. But a small variation can make $\\det\\nabla y$ negative or $0$ somewhere, where the energy is infinite. Certain weaker equations are known, for which one varies in a special way. As of 31 December 2026 we know of no reviewed answer to the general question.</li>\n<li><strong>Is it smooth?</strong> Can singularities appear inside of a perfect material under smooth forces? For some energies that do not grow fast enough the answer is yes: a hole can open in the middle of a ball that is pulled outward. Such holes are really seen in rubber.</li>\n<li><strong>What is the right condition on $W$?</strong> The property that fits the direct method exactly is <strong>quasiconvexity</strong>, which Charles Morrey introduced in 1952: no small wrinkle, periodic or fixed at the edge, can lower the energy of a homogeneous state. It is hard to test. A condition that is easy to test is <strong>rank-one convexity</strong>: $W$ is convex along every line $F+t\\,a\\otimes n$. The first implies the second. Morrey asked whether the two are the same.</li>\n</ul>\n<p>In three dimensions they are not. Vladimír Šverák found a counterexample in 1992, for maps with at least three components. For maps from the plane to the plane the question is still open. Preprints of 2026 give counterexamples for all other cases with more than one component and more than one variable. For the plane itself a proof has been announced more than once, but none is accepted.</p>\n<p>And what happens if $W$ is <em>not</em> quasiconvex? Then the material lowers its energy by a fine mixture. Some alloys do this. When they are cooled, their crystals want to stretch in one of several directions, and they arrange themselves in thin layers, too fine for the eye. This fine structure is the reason why wires of such an alloy remember their shape.</p>\n<p>A theorem of 2002 shows how far one has come with thin bodies. By section 1, a displacement without strain is a rigid motion. How close is a deformation with a <em>small</em> change of shape to one single rotation, if turns may be large? Friesecke, James and Müller proved</p>\n$$\\min_R\\int_\\Omega|\\nabla y-R|^2\\le C\\int_\\Omega\\operatorname{dist}\\bigl(\\nabla y,\\,SO(n)\\bigr)^2,$$\n<p>with a constant that depends only on $\\Omega$. It is Korn’s inequality for large turns. With it they derived the theory of bent plates from the energy in three dimensions, about $150$ years after Kirchhoff had found it by intuition.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "els-open",
+          "html": "<div class=\"quiz\" data-concept=\"els-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
