@@ -242,7 +242,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Keep the level $95\\,\\%$ and make the intervals shorter than $0.5$.', setup, check: () => (level !== '95' ? 'take the level $95\\,\\%$.' : 2 * half() < 0.5 || `the length is $${num(2 * half(), 3)}$.`), hint: 'A more precise mean gives a shorter interval.', why: 'The length is $2\\cdot1.96\\cdot\\frac1{\\sqrt n}$. For half the length we need four times as many measurements.' },
           { goal: 'Get at least five intervals that miss $\\theta$.', setup, check: () => misses() >= 5 || `${misses()} of the intervals ${misses() === 1 ? 'misses' : 'miss'} it.`, hint: 'Take a lower level, and repeat the experiments if necessary.', why: 'At the level $68\\,\\%$ about one of three intervals misses. A low level gives short intervals, but they are often wrong.' },
-          { goal: 'Change the number of intervals that miss by moving $\\theta$.', setup, impossible: true, check: () => (t === 0 ? 'move $\\theta$.' : 'the number has not changed.'), why: 'The measurements lie around $\\theta$, so the intervals move with it. The probability to miss is $5\\,\\%$ for each $\\theta$. This is what the level means: it speaks about the experiments, not about one interval.' },
+          { goal: 'Change the number of intervals that miss by moving $\\theta$.', setup, impossible: true, check: () => (t === 0 ? 'move $\\theta$.' : 'the number has not changed.'), why: 'The measurements lie around $\\theta$, so the intervals move with it. At the level $95\\,\\%$ the probability to miss is $5\\,\\%$ for each $\\theta$. This is what the level means: it speaks about the experiments, not about one interval.' },
         ],
         onSelect: () => draw(),
       });
