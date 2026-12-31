@@ -1076,6 +1076,23 @@ const PAGES = [
     quiz: 'logarithmic-height-northcott',
   },
   {
+    // Quadratic reciprocity, on the teaching patterns.
+    page: 'quadratic-reciprocity.html',
+    interact: [
+      { widget: 'w-qr-rows', click: '#qa-m [data-v="20"]' },
+      { widget: 'w-qr-wheel', range: '#qb-g' },
+      { widget: 'w-qr-squares', drag: '#w-qr-squares-board [data-key="a"]', by: [0, -40] },
+      { widget: 'w-qr-roots', range: '#qd-x' },
+      { widget: 'w-qr-half', click: '#qe-p [data-v="17"]' },
+      { widget: 'w-qr-rect', range: '#qf-p' },
+      { widget: 'w-qr-circle', click: '#qg-a [data-v="-3"]' },
+      { widget: 'w-qr-grid', drag: '#w-qr-grid-board [data-key="a"]', by: [40, 0] },
+      { widget: 'w-qr-machine', click: '#qi-r [data-v="flip"]' },
+      { widget: 'w-qr-sum', range: '#qj-p' },
+    ],
+    quiz: 'legendre-symbol',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
