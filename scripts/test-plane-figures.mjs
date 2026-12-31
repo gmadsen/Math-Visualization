@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
+import { FIGURES as STEERING, CELLS as roadCells, bend as pathBend, best as bestGain, bill as gainBill, dice as diceChances, drive as driveCar, mean as diceMean, park as parkCar, reach as carReach, rest as roadRest, toll as pathToll } from '../js/figures/steering-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -55,7 +56,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'walk-planes': WALK, 'statistics-planes': STATISTICS, 'learning-planes': LEARNING, 'rare-planes': RARE, 'highdim-planes': HIGHDIM, 'martingale-planes': MARTINGALE, 'harmonic-planes': HARMONIC, 'liealg-planes': LIEALG, 'frobenius-planes': FROBENIUS, 'sobolev-planes': SOBOLEV, 'morphism-planes': MORPHISMS, 'curve-planes': ALGEBRAIC, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'steering-planes': STEERING, 'walk-planes': WALK, 'statistics-planes': STATISTICS, 'learning-planes': LEARNING, 'rare-planes': RARE, 'highdim-planes': HIGHDIM, 'martingale-planes': MARTINGALE, 'harmonic-planes': HARMONIC, 'liealg-planes': LIEALG, 'frobenius-planes': FROBENIUS, 'sobolev-planes': SOBOLEV, 'morphism-planes': MORPHISMS, 'curve-planes': ALGEBRAIC, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -103,6 +104,22 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
+});
+
+test('Optimal control: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The car reaches the mark exactly if |x + 3v| ≤ 3, and from rest it can stop there only from |x| ≤ 2.
+  for (let x = -8; x <= 8; x++) for (let v = -4; v <= 4; v++) { assert.equal(carReach([x, v]) > 0, Math.abs(x + 3 * v) <= 3); if (!v) assert.equal(carReach([x, 0]) === 2, Math.abs(x) <= 2); } assert.deepEqual(driveCar([-2, 0], [1, 0, -1]).at(-1), [0, 0]);
+  // The formula for the cost of a path agrees with the integral.
+  for (const [e, b, s] of [[0.65, 0, 0], [0.3, 0.4, 4], [1, -0.5, 1]]) { let J = (s * e * e) / 2; const N = 4000; for (let i = 0; i < N; i++) { const t = (i + 0.5) / N, h = 1e-4; J += (pathBend(e, b, t) ** 2 + ((pathBend(e, b, t + h) - pathBend(e, b, t - h)) / (2 * h)) ** 2) / (2 * N); } near(J, pathToll(e, b, s), 1e-5); }
+  // Parking: the known times, and no start on a grid is faster than the bound for a rest at 0.
+  near(parkCar([-4, 0], 1, 2).stop, 0); near(parkCar([-4, 0], 1, 2).time, 4); near(parkCar([-0.5, -1], 1, 2).stop, 0); near(parkCar([-0.5, -1], 1, 2).time, 3); assert.equal(parkCar([0, 1], 1, 0).time, 1); assert.equal(parkCar([0, 1], -1, 0).stop, null);
+  // The best gain: no other one on a fine grid is cheaper, and the cost agrees with r·k.
+  for (const [r, k] of [[0.2, 5], [1, 3], [2.4, 2.5]]) { near(bestGain(r), k); near(gainBill(k, r), r * k); for (let q = 1.05; q < 9; q += 0.05) assert.ok(gainBill(q, r) >= gainBill(k, r) - 1e-12); }
+  // The road: the values from the end agree with all ways, and the greedy way costs 9.
+  { let low = Infinity; const walk = (c, r, s) => { if (c === 3) { low = Math.min(low, s); return; } for (const q of [r - 1, r, r + 1]) if (q >= 0 && q < 3) walk(c + 1, q, s + roadCells[c + 1][q]); }; for (let r = 0; r < 3; r++) walk(0, r, roadCells[0][r]); assert.equal(low, 7); assert.equal(Math.min(...[0, 1, 2].map((r) => roadCells[0][r] + roadRest(0, r))), 7); let r = 0, s = 1; for (let c = 1; c < 4; c++) { r = [r - 1, r, r + 1].filter((q) => q >= 0 && q < 3).sort((a, b) => roadCells[c][a] - roadCells[c][b])[0]; s += roadCells[c][r]; } assert.equal(s, 9); }
+  // The die: the chances add up to 1, and the best rules have the means 4.25 and 14/3.
+  { let two = 0, three = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) { near(diceChances(3, a, b).reduce((x, y) => x + y), 1); two = Math.max(two, diceMean(diceChances(2, a, b))); three = Math.max(three, diceMean(diceChances(3, a, b))); } near(two, 4.25); near(three, 14 / 3); near(diceMean(diceChances(3, 5, 4)), 14 / 3); }
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {

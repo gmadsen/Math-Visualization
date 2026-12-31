@@ -791,6 +791,20 @@ const PAGES = [
     quiz: 'fourier-series-circle',
   },
   {
+    // Optimal control. Plane figures of js/figures/steering-planes.mjs: starts to drag, cells to press, buttons and sliders.
+    page: 'optimal-control-and-dynamic-programming.html',
+    interact: [
+      { widget: 'w-oc-push', drag: '#w-oc-push-board [data-key="z"]', by: [30, 0] },
+      { widget: 'w-oc-path', range: '#pa-e' },
+      { widget: 'w-oc-switch', range: '#sw-t' },
+      { widget: 'w-oc-value', range: '#va-x' },
+      { widget: 'w-oc-gain', click: '#ga-r [data-v="0.2"]' },
+      { widget: 'w-oc-road', click: '#w-oc-road-board [data-key="c01"]' },
+      { widget: 'w-oc-dice', range: '#di-a' },
+    ],
+    quiz: 'oc-problem',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
