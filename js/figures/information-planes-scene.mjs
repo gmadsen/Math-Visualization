@@ -47,6 +47,9 @@ export const fisher = (t) => 1 / (t * (1 - t));
 
 const SOURCE = [0.5, 0.25, 0.125, 0.125], WEIGHTS = [4, 2, 2, 1, 1];
 
+/** @param {number} x @param {number} [k] */
+const bits = (x, k = 2) => `${num(x, k)} ${num(x, k) === '1' ? 'bit' : 'bits'}`;
+
 export const FIGURES = {
   // Lengths of code words for four letters.
   lengths: {
@@ -65,7 +68,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Find a code with an average length below $2$.', setup, check: () => no() || avg() < 2 - 1e-9 || `the average length is $${num(avg(), 3)}$.`, hint: 'Give the frequent letter a short word. The others must then become longer.', why: 'The lengths $1,2,3,3$ fit exactly, for example with the words $0$, $10$, $110$, $111$. The average length is $1.75$.' },
           { goal: 'Find a code in which $D$ has a word of length $1$.', setup, check: () => (L[3] !== 1 ? `the word for $D$ has the length $${L[3]}$.` : fits() || 'the other words need more room.'), hint: 'This word takes half of the room. The other three must share the other half.', why: 'The code is possible, but bad: the rare letter gets the short word. The average length is at least $2.25$.' },
-          { goal: 'Find a code with an average length below $1.75$.', setup, impossible: true, check: () => no() || `the average length is $${num(avg(), 3)}$.`, why: 'We will see that no code has an average length below the entropy of the source, and here the entropy is $1.75$.' },
+          { goal: 'Find a code with an average length below $1.75$.', setup, impossible: true, check: () => no() || `the average length is $${num(avg(), 3)}$.`, why: 'Section 2 shows why: for these frequencies $1.75$ is the smallest average length that is possible.' },
         ],
         onSelect: () => draw(),
       });
@@ -80,7 +83,7 @@ export const FIGURES = {
       const C = chart(fig, 150, 132, 250, 230, [-0.13, 1.05], [-0.06, 1.1]); let p = 0.2; const change = () => { goals.update(); draw(); }, s = fig.control('en-p', 20), out = fig.control('en-p-v'); s.addEventListener('input', () => { p = +s.value / 100; change(); });
       function draw() {
         s.value = String(Math.round(100 * p)); out.textContent = `p = ${num(p)}`; fig.clear(); C.frame([0, 0.5, 1], [0, 0.5, 1]); under(C, [0, 0.5, 1], -0.06); C.line(Array.from({ length: 201 }, (_, i) => /** @type {Pt} */ ([i / 200, h2(i / 200)])), { stroke: paint('blue'), 'stroke-width': 3 }); C.line([[p, 0], [p, h2(p)]], { stroke: paint('mute'), 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }); C.dot([p, h2(p)], 8, paint('yellow'));
-        const l = lines(fig, 312), info = (/** @type {number} */ q) => (q > 0 ? `${num(-Math.log2(q))} bits` : 'never happens'); l(46, `1 has the probability ${num(p)}`, BOLD); l(70, `surprise: ${info(p)}`, START); l(106, `0 has the probability ${num(1 - p)}`, BOLD); l(130, `surprise: ${info(1 - p)}`, START); l(172, 'average surprise:', START); l(198, `h(p) = ${num(h2(p), 3)} bits`, bold('yellow')); l(236, 'across: p, up: h(p)', mute);
+        const l = lines(fig, 312), info = (/** @type {number} */ q) => (q > 0 ? bits(-Math.log2(q)) : 'never happens'); l(46, `1 has the probability ${num(p)}`, BOLD); l(70, `surprise: ${info(p)}`, START); l(106, `0 has the probability ${num(1 - p)}`, BOLD); l(130, `surprise: ${info(1 - p)}`, START); l(172, 'average surprise:', START); l(198, `h(p) = ${bits(h2(p), 3)}`, bold('yellow')); l(236, 'across: p, up: h(p)', mute);
       }
       const setup = () => { p = 0.2; };
       const goals = fig.goals({
@@ -126,11 +129,11 @@ export const FIGURES = {
     height: 300,
     desc: 'A triangle whose points are the distributions on three letters A, B, C. The corners are the certain letters. The fixed distribution p = (1/2, 1/4, 1/4) is marked, and a point q can be moved. The two divergences between p and q are shown.',
     draw(fig) {
-      const P = fig.plane(148, 142, 108, 1.28, 1.22, true), R3 = Math.sqrt(3), V = /** @type {Pt[]} */ ([[0, 1], [-R3 / 2, -0.5], [R3 / 2, -0.5]]), p = [4, 2, 2]; let q = [2, 3, 3]; const at = (/** @type {number[]} */ w) => /** @type {Pt} */ ([0, 1].map((k) => w.reduce((s, x, i) => s + (x / 8) * V[i][k], 0))), D = (/** @type {number[]} */ a, /** @type {number[]} */ b) => divergence(a.map((x) => x / 8), b.map((x) => x / 8)), say = (/** @type {number} */ x) => (x === Infinity ? '∞' : num(x, 3)), change = () => { goals.update(); draw(); };
+      const P = fig.plane(148, 142, 108, 1.28, 1.3, true), R3 = Math.sqrt(3), V = /** @type {Pt[]} */ ([[0, 1], [-R3 / 2, -0.5], [R3 / 2, -0.5]]), p = [4, 2, 2]; let q = [2, 3, 3]; const at = (/** @type {number[]} */ w) => /** @type {Pt} */ ([0, 1].map((k) => w.reduce((s, x, i) => s + (x / 8) * V[i][k], 0))), D = (/** @type {number[]} */ a, /** @type {number[]} */ b) => divergence(a.map((x) => x / 8), b.map((x) => x / 8)), say = (/** @type {number} */ x) => (x === Infinity ? '∞' : num(x, 3)), change = () => { goals.update(); draw(); };
       const grid = /** @type {number[][]} */ ([]); for (let i = 0; i <= 8; i++) for (let j = 0; i + j <= 8; j++) grid.push([i, j, 8 - i - j]);
       const closest = (/** @type {Pt} */ z) => grid.reduce((m, w) => (Math.hypot(at(w)[0] - z[0], at(w)[1] - z[1]) < Math.hypot(at(m)[0] - z[0], at(m)[1] - z[1]) ? w : m));
       function draw() {
-        fig.clear(); P.path(V, { close: 1, stroke: paint('mute'), 'stroke-width': 2, fill: wash('blue', 8) }); for (const w of grid) if (Math.min(...w)) P.dot(at(w), 2, paint('mute')); P.text(V[0], 'A', THICK, 0, -10); P.text(V[1], 'B', THICK, -10, 18); P.text(V[2], 'C', THICK, 10, 18);
+        fig.clear(); P.path(V, { close: 1, stroke: paint('mute'), 'stroke-width': 2, fill: wash('blue', 8) }); for (const w of grid) if (Math.min(...w)) P.dot(at(w), 2, paint('mute')); P.text(V[0], 'A', THICK, 0, -18); P.text(V[1], 'B', THICK, -21, 25); P.text(V[2], 'C', THICK, 21, 25);
         P.drag('q', 'the distribution q', at(q), { step: 0.01, r: 9, ok: () => true, say: () => `${q.join(', ')} eighths`, by: (/** @type {Pt} */ d) => at(closest([at(q)[0] + 0.2 * d[0], at(q)[1] + 0.2 * d[1]])) }, (/** @type {Pt} */ z) => { const w = closest(z); if (w.join() !== q.join()) { q = w; change(); } }); P.dot(at(p), 5, paint('blue'));
         const l = lines(fig, 312); l(46, 'p = (4/8, 2/8, 2/8)', bold('blue')); l(72, `q = (${q.map((x) => `${x}/8`).join(', ')})`, bold('yellow')); l(118, `D(p ‖ q) = ${say(D(p, q))}`, BOLD); l(142, 'extra bits: letters from p,', START); l(162, 'code made for q', START); l(202, `D(q ‖ p) = ${say(D(q, p))}`, BOLD); l(226, 'the other way round', START);
       }
@@ -140,7 +143,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Make $D(p\\parallel q)$ infinite.', setup, check: () => D(p, q) === Infinity || `$D(p\\parallel q)=${say(D(p, q))}$.`, hint: 'The code for $q$ must have no word for a letter that $p$ uses.', why: 'On the border of the triangle $q$ gives some letter the probability $0$. $p$ uses this letter. $D(q\\parallel p)$ stays finite, because $p$ has all letters.' },
           { goal: 'Find a $q\\ne p$ with $D(p\\parallel q)\\lt0.1$.', setup, check: () => (q.join() === p.join() ? 'this is $p$.' : D(p, q) < 0.1 || `$D(p\\parallel q)=${say(D(p, q))}$.`), hint: 'Go close to $p$.', why: 'Near $p$ the divergence grows only with the square of the distance. A code for a slightly wrong distribution costs little.' },
-          { goal: 'Make $D(p\\parallel q)$ negative.', setup, impossible: true, check: () => `$D(p\\parallel q)=${say(D(p, q))}$.`, why: 'By Gibbs\' inequality $D(p\\parallel q)\\ge0$, and it is $0$ only for $q=p$. A code for the wrong distribution is never better on average.' },
+          { goal: 'Make $D(p\\parallel q)$ negative.', setup, impossible: true, check: () => `$D(p\\parallel q)=${say(D(p, q))}$.`, why: 'By the theorem below $D(p\\parallel q)\\ge0$, and it is $0$ only for $q=p$. A code for the wrong distribution is never better on average.' },
         ],
         onSelect: () => draw(),
       });
@@ -205,7 +208,7 @@ export const FIGURES = {
       function draw() {
         fig.clear(); C.frame([0, 0.5, 1], [0, 1, 2]); under(C, [0, 0.5, 1], -0.15); const pts = Array.from({ length: 121 }, (_, i) => 2 ** (-5.2 + (5.2 * i) / 120)).map((D) => /** @type {Pt} */ ([D, f(D)])); pts.push([1.25, 0]); C.plane.path([...pts, /** @type {Pt} */ ([1.25, 2.6])].map(C.at), { close: 1, stroke: 'none', fill: wash('green', 14) }); C.line(pts, { stroke: paint('green'), 'stroke-width': 3 });
         const back = (/** @type {Pt} */ w) => /** @type {Pt} */ ([0.54 + (w[0] / 125) * 0.71, 1.225 + (w[1] / 120) * 1.375]); const S = C.at(z); C.plane.drag('z', 'the point (D, R)', S, { step: 0.01, r: 9, color: ok() ? 'var(--yellow)' : 'var(--pink)', ok: () => true, say: () => `D = ${num(z[0], 4)}, R = ${num(z[1])}`, by: (/** @type {Pt} */ d) => C.at([Math.max(0.0625, Math.min(1.1875, z[0] + 0.0625 * d[0])), Math.max(0, Math.min(2.5, z[1] + 0.25 * d[1]))]) }, (/** @type {Pt} */ w) => { const u = back(w), v = /** @type {Pt} */ ([Math.max(0.0625, Math.min(1.1875, Math.round(16 * u[0]) / 16)), Math.max(0, Math.min(2.5, Math.round(4 * u[1]) / 4))]); if (v[0] !== z[0] || v[1] !== z[1]) { z = v; change(); } });
-        const l = lines(fig, 312); l(46, `R = ${num(z[1])} bits for each number`, BOLD); l(70, `mean squared error D = ${num(z[0], 4)}`, BOLD); l(112, `needed for this D: ${num(f(z[0]), 3)} bits`, bold('green')); l(136, `best error for this R: ${num(4 ** -z[1], 4)}`, bold('green')); l(178, ok() ? 'possible' : 'not possible', bold(ok() ? 'green' : 'pink')); l(218, 'across: D, up: R', mute);
+        const l = lines(fig, 312); l(46, `R = ${bits(z[1])} for each number`, BOLD); l(70, `mean squared error D = ${num(z[0], 4)}`, BOLD); l(112, `needed for this D: ${bits(f(z[0]), 3)}`, bold('green')); l(136, `best error for this R: ${num(4 ** -z[1], 4)}`, bold('green')); l(178, ok() ? 'possible' : 'not possible', bold(ok() ? 'green' : 'pink')); l(218, 'across: D, up: R', mute);
       }
       const setup = () => { z = [0.75, 1.5]; }, no = () => !ok() && 'this point is not possible.';
       const goals = fig.goals({
