@@ -49,7 +49,7 @@
           "type": "numeric",
           "q": "Let $C=[-1,4]\\subset\\mathbb R$. What is $p_C(-3)$?",
           "answer": 3,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$-3\\in tC=[-t,4t]$ holds exactly for $t\\ge3$.",
           "hint": "For which $t$ does $[-t,4t]$ contain $-3$?"
         },
@@ -86,7 +86,7 @@
           "type": "numeric",
           "q": "Let $f(x)=\\sin 5x$ on $[0,\\pi]$. What is $p_2(f)$?",
           "answer": 25,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$f''(x)=-25\\sin5x$.",
           "hint": "Differentiate twice."
         },
@@ -123,7 +123,7 @@
           "type": "numeric",
           "q": "Let $p=\\tfrac12$. What is the size $\\|\\cdot\\|_p$ of the average of $4$ unit vectors?",
           "answer": 4,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$n^{1/p-1}=4^{2-1}=4$. Directly: $(4\\cdot\\tfrac12)^2=4$.",
           "hint": "Each of the four entries is $\\tfrac14$."
         },
@@ -184,7 +184,7 @@
           "type": "numeric",
           "q": "In the plane let $K=\\{x\\le0\\}$, let $\\ell(x,y)=2x$ and take the point $(3,1)$. How large is the middle between $\\sup_K\\ell$ and $\\ell(3,1)$?",
           "answer": 3,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$\\sup_K\\ell=0$ and $\\ell(3,1)=6$. So $s=3$ separates.",
           "hint": "Compute both values first."
         }
@@ -209,7 +209,7 @@
           "type": "numeric",
           "q": "Let $A$ be the disc with the centre $0$ and the radius $4$ in the plane. What is the radius of its polar?",
           "answer": 0.25,
-          "tol": 0.000001,
+          "tol": 1e-06,
           "explain": "$|sx+ty|\\le1$ on $A$ means $4\\sqrt{s^2+t^2}\\le1$.",
           "hint": "How large is $sx+ty$ at most on $A$?"
         },
@@ -317,8 +317,8 @@
           "q": "What does the manuscript say about separable quotients of Banach spaces?",
           "choices": [
             "The usual axioms do not decide the question.",
-            "Each Banach space has one.",
-            "No Banach space has one."
+            "Each infinite-dimensional Banach space has one.",
+            "No infinite-dimensional Banach space has one."
           ],
           "answer": 0,
           "explain": "The answer depends on further axioms, for example on the continuum hypothesis.",
