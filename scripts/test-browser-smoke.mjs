@@ -181,6 +181,7 @@ const PAGES = [
     page: 'galois.html',
     interact: [
       { widget: 'w-permute', click: '#w-permute-board [data-key="i0"]' },
+      { widget: 'w-permute', click: '#pe-r button' },
       { widget: 'w-gal', click: '#ro-f [data-v="true"]', verify: goalState('met') },
       { widget: 'w-galois-normsep', click: '#ad-f [data-v="cube"]', verify: goalState('met') },
       { widget: 'w-galois-primitive', range: '#co-c' },
@@ -202,6 +203,7 @@ const PAGES = [
       { widget: 'w-rad', click: '#w-rad-board [data-key="a6"]' },
       { widget: 'w-tens', range: '#te-m' },
       { widget: 'w-noeth', click: '#w-noeth-board [data-key="m11"]' },
+      { widget: 'w-noeth', click: '#mo-r button' },
       { widget: 'w-loc', range: '#lo-s' },
       { widget: 'w-commutative-algebra-completion', click: '#w-commutative-algebra-completion-board [data-key="d02"]', verify: goalState('open') },
       { widget: 'w-flat', click: '#fa-f [data-v="extra"]' },
@@ -814,6 +816,71 @@ const PAGES = [
     ],
     outcomes: ['goal w-leader#3 met', 'prediction w-descent#2 correct', 'goal w-commit#1 met', 'prediction w-race correct'],
     quiz: 'ol-regret',
+  },
+  {
+    // Mathematical physics. The figure module js/figures/field-charts.mjs: flux out of a loop, polarised light, a moving observer, a pushed charge.
+    page: 'electromagnetism.html',
+    interact: [
+      { widget: 'w-loop', keys: '#w-loop-r', press: ['ArrowRight'] },
+      { widget: 'w-loop', keys: '#w-loop-c', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-current', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-current', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-polar', keys: '#w-polar-d', press: Array(3).fill('ArrowRight') },
+      { widget: 'w-polar', keys: '#w-polar-a', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-observer', keys: '#w-observer-v', press: Array(10).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-news', keys: '#w-news-t', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-loop#1 met', 'prediction w-current#2 correct', 'goal w-polar#1 met', 'goal w-observer#1 met', 'goal w-news#1 met'],
+    quiz: 'em-fields',
+  },
+  {
+    // Analysis. The figure modules js/figures/transform-charts.mjs and shadow-cells.mjs: a damped area, shadows of nine cells, steps for an integral equation, an error.
+    page: 'integral-transforms.html',
+    interact: [
+      { widget: 'w-laplace', keys: '#w-laplace-s', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-shadow', keys: '#w-shadow-board [data-cell="10"]', press: ['ArrowRight', 'Enter', 'ArrowDown', 'Enter', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-memory', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-memory', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-steps', keys: '#w-steps-n', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-ripple', keys: '#w-ripple-w', press: Array(15).fill('ArrowRight') },
+      { widget: 'w-ripple', keys: '#w-ripple-e', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-laplace#1 met', 'goal w-shadow#1 met', 'prediction w-memory#2 correct', 'goal w-steps#1 met', 'goal w-ripple#1 met'],
+    quiz: 'kr-kernel',
+  },
+  {
+    // Analysis. The figure modules js/figures/function-charts.mjs and hyper-cells.mjs: Gamma, Legendre, a rule with two nodes, a multipole series, Bessel, Gauss's series.
+    page: 'special-functions.html',
+    interact: [
+      { widget: 'w-gamma', keys: '#w-gamma-s', press: Array(2).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-product', keys: '#w-product-m', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-zeros', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-zeros', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-nodes', keys: '#w-nodes-board [data-mark=b]', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-multipole', keys: '#w-multipole-l', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-bessel', keys: '#w-bessel-board [data-mark=x]', press: ['PageUp', ...Array(8).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-hyper', click: '[data-cell="13"]' },
+      { widget: 'w-hyper', click: '[data-cell="33"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-gamma#1 met', 'goal w-product#1 met', 'prediction w-zeros#2 correct', 'goal w-nodes#1 met', 'goal w-multipole#1 met', 'goal w-bessel#1 met', 'goal w-hyper#1 met'],
+    quiz: 'sf-gamma',
+  },
+  {
+    // Analysis. The figure modules js/figures/ode-charts.mjs and series-cells.mjs: a slope field, Picard steps, resonance, a string, Hermite's equation.
+    page: 'ordinary-differential-equations.html',
+    interact: [
+      { widget: 'w-slope', keys: '#w-slope-board [data-mark=p]', press: Array(10).fill('ArrowUp'), verify: goalState('met') },
+      { widget: 'w-wait', keys: '#w-wait-board [data-mark=c]', press: ['PageUp'], verify: goalState('met') },
+      { widget: 'w-iterate', keys: '#w-iterate-n', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-contract', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-contract', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-resonance', keys: '#w-resonance-g', press: Array(4).fill('ArrowLeft') },
+      { widget: 'w-resonance', keys: '#w-resonance-board [data-mark=w]', press: ['PageUp'], verify: goalState('met') },
+      { widget: 'w-shoot', keys: '#w-shoot-l', press: Array(16).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-series', click: '[data-cell="14"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-slope#1 met', 'goal w-wait#1 met', 'goal w-iterate#1 met', 'prediction w-contract#2 correct', 'goal w-resonance#1 met', 'goal w-shoot#1 met', 'goal w-series#1 met'],
+    quiz: 'ode-fields',
   },
   {
     // Algebraic geometry. The figure modules js/figures/root-charts.mjs and digit-cells.mjs: digits, roots of 2, powers, ramification.
@@ -1806,6 +1873,7 @@ const META_PAGES = [
       await page.locator('#results .hit .label.question').first()
         .waitFor({ timeout: 5000 })
         .catch(() => { throw new Error('search for "Yoneda" returned no quiz question'); });
+      await searchEnterCheck(page);
     },
   },
   {
@@ -2027,6 +2095,10 @@ const PHONE_PAGES = [
   { page: 'stochastic-pdes.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-dims', 'n']], 'w-average') },
   { page: 'conformal-field-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cross', 'z']], 'w-ring') },
   { page: 'perfectoid-spaces.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-values', 'x']], 'w-values') },
+  { page: 'ordinary-differential-equations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-slope', 'p']], 'w-slope') },
+  { page: 'special-functions.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-nodes', 'b']], 'w-nodes') },
+  { page: 'integral-transforms.html', phone: true, check: phoneWidthCheck },
+  { page: 'electromagnetism.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
@@ -2171,6 +2243,56 @@ async function phoneBarCheck(page) {
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
 }
 
+// search.html: Enter opens a result of the query in the field, never of the
+// one before it, however soon it follows. Pasting and the keys after it are
+// sent in one task, so they always beat the delay before a typed search.
+// Links are recorded instead of followed. Ends with a search on screen.
+async function searchEnterCheck(page) {
+  await page.evaluate(() => {
+    window.__opened = [];
+    document.getElementById('results').addEventListener('click', (e) => {
+      const a = e.target.closest('a.hit');
+      if (a) { e.preventDefault(); window.__opened.push(a.querySelector('.htitle').textContent); }
+    });
+    localStorage.removeItem('mvnb.search.recent.v1');
+  });
+  const pasteThen = (text, ...keys) => page.evaluate(([t, ks]) => {
+    const q = document.getElementById('q');
+    window.__opened.length = 0;
+    q.value = t;
+    q.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
+    for (const key of ks) q.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    return { opened: [...window.__opened], recent: JSON.parse(localStorage.getItem('mvnb.search.recent.v1') || '[]'),
+      titles: [...document.querySelectorAll('#results .hit .htitle')].map((x) => x.textContent) };
+  }, [text, keys]);
+
+  let got = await pasteThen('Galois', 'Enter');
+  assert(got.opened.length === 1 && /galois/i.test(got.opened[0]), `"Galois" pasted over "Yoneda", then Enter, opened [${got.opened}]`);
+  assert(got.recent[0] === 'Galois' && !got.recent.includes('Yoneda'), `it left the recent searches [${got.recent}]`);
+  got = await pasteThen('zzqxj', 'Enter');
+  assert(got.opened.length === 0, `a query with no results opened "${got.opened}"`);
+  got = await pasteThen('Yoneda', 'ArrowDown', 'ArrowDown', 'Enter');
+  assert(got.titles.length > 1 && got.opened[0] === got.titles[1], `pasting, two ArrowDowns and Enter opened "${got.opened}", not the second result "${got.titles[1]}"`);
+  assert(!got.recent.includes('zzqxj'), 'a query with no results is in the recent searches');
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen(',', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `a query of only a comma opened "${got.opened}"`);
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen('', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `Enter in the cleared field opened "${got.opened}"`);
+
+  // At a reader's pace: the arrow keys choose, and the choice outlasts a pause.
+  await page.locator('#q').fill('Yoneda');
+  await page.locator('#results .hit').first().waitFor({ timeout: 5000 });
+  await page.waitForTimeout(200);
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowUp');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('Enter');
+  const [opened, second] = await page.evaluate(() => [window.__opened.join(), document.querySelectorAll('#results .hit .htitle')[1].textContent]);
+  assert(opened === second, `three ArrowDowns, an ArrowUp and Enter opened "${opened}", not the second result "${second}"`);
+}
+
 // pathway.html (see its PAGES entry).
 async function pathwayCheck(page) {
   const terminus = page.locator('.pw-terminus .pw-row');
@@ -2224,6 +2346,7 @@ async function pathwayCheck(page) {
   await page.locator('#pw-status [data-act="undo"]').click();
   await page.waitForTimeout(100);
   assert(/^0 of /.test(await progress()), `Undo did not restore the progress: "${await progress()}"`);
+  await pathwayUndoCheck(page);
 
   // A topic heading opens and closes its concepts.
   const head = page.locator('.pw-head').first();
@@ -2300,6 +2423,44 @@ async function pathwayCheck(page) {
   await terminus.click();
   const whys = await page.locator('.pw-terminus .pw-detail li').evaluateAll((ls) => ls.map((l) => !!l.querySelector('.pw-why')));
   assert(whys.length > 0 && whys.every(Boolean), `${whys.filter((w) => !w).length} of the goal's ${whys.length} prerequisites do not say what they are for`);
+}
+
+// "Mark as not mastered", Undo and a reload keep the record a concept had, at
+// each tier; a record another tab has changed in between is left alone. Ends
+// with nothing mastered and the page as it was before.
+async function pathwayUndoCheck(page) {
+  const url = page.url();
+  const id = await page.locator('.pw-terminus .pw-c').getAttribute('data-id');
+  const read = () => page.evaluate((k) => JSON.parse(localStorage.getItem('mvnb.progress.v1') || '{}')[k], id);
+  const write = (rec) => page.evaluate(([k, r]) => localStorage.setItem('mvnb.progress.v1', JSON.stringify(r ? { [k]: r } : {})), [id, rec]);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const unmark = async (rec) => {
+    await write(rec);
+    await load(page, url.replace(/[?#].*$/, '') + `?goal=${encodeURIComponent(id)}&selected=${encodeURIComponent(id)}`);
+    await page.locator('.pw-terminus [data-act="unknow"]').click();
+    assert((await read()) === undefined, `"Mark as not mastered" left ${JSON.stringify(await read())}`);
+  };
+  const undo = async () => {
+    await page.locator('#pw-status [data-act="undo"]').click();
+    return page.locator('#pw-status').innerText();
+  };
+  const at = 1700000000000;
+  for (const rec of [{ v1: true, hard: false, expert: false, at }, { v1: true, hard: true, expert: false, at }, { v1: true, hard: true, expert: true, at }]) {
+    await unmark(rec);
+    const said = await undo();
+    assert(/is as it was/.test(said), `after Undo the page says "${said}"`);
+    await load(page, page.url());
+    assert(same(await read(), rec), `after unmark, Undo and reload the record is ${JSON.stringify(await read())}, was ${JSON.stringify(rec)}`);
+    assert(await page.locator('.pw-terminus [data-act="unknow"]').isVisible(), 'after Undo and a reload the concept is not shown as mastered');
+  }
+  const newer = { v1: true, hard: false, expert: false, at: at + 1 };
+  await unmark({ v1: true, hard: true, expert: true, at });
+  await write(newer);
+  const said = await undo();
+  assert(/has changed since/.test(said), `Undo after another tab's change says "${said}"`);
+  assert(same(await read(), newer), `Undo overwrote another tab's record: ${JSON.stringify(await read())}`);
+  await write(null);
+  await load(page, url);
 }
 
 async function pathwayPhoneCheck(page) {
