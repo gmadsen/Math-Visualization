@@ -122,7 +122,7 @@ const bends = (/** @type {number} */ s) => Array.from({ length: 351 }, (_, i) =>
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {
   if (mode === 'gamma') return `$s=${num(s.s, 1)}$: $f(1)=1$, $f(2)=1$, $f(3)=2$, $f(4)=6$. ${bends(s.s).length ? 'On the pink parts $\\log f$ bends down.' : 'The function $\\log f$ bends up everywhere.'}`;
-  if (mode === 'product') return `The signed area under $P_{${s.m}}(x)\\,P_{${s.n}}(x)$ is $${s.m === s.n ? `\\tfrac2{${2 * s.n + 1}}\\approx${num(area(s.m, s.n), 3)}` : '0'}$.`;
+  if (mode === 'product') return `The signed area under $P_{${s.m}}(x)\\,P_{${s.n}}(x)$ is $${s.m === s.n && s.n === 0 ? '2' : s.m === s.n ? `\\tfrac2{${2 * s.n + 1}}\\approx${num(area(s.m, s.n), 3)}` : '0'}$.`;
   if (mode === 'nodes') { const [u, v] = weights(s.a, s.b); return `The rule is $${num(u)}\\,f(a)${v < 0 ? '-' : '+'}${num(Math.abs(v))}\\,f(b)$. For $x^{${s.k}}$ it is wrong by $${num(miss(s.a, s.b, s.k), 3)}$.`; }
   if (mode === 'multipole') return `Distance $t=${num(s.t, 1)}$, terms up to $L=${s.l}$: the sum and the potential differ by ${s.t === 1 ? 'any amount near $x=1$' : worst(s.l, s.t) < 1e-12 ? 'nothing' : worst(s.l, s.t) < 0.001 ? 'less than $0.001$' : `at most $${num(worst(s.l, s.t), 3)}$`}.`;
   return `At $x=${num(s.x, 1)}$ we have $J_{${s.n}}(x)=${num(bessel(s.n, s.x), 4)}$, and the wave has the value $${num(far(s.n, s.x), 4)}$.`;
