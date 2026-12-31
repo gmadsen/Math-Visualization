@@ -17,19 +17,27 @@ async function importRepo<T>(rel: string): Promise<T> {
 type BodyPart = { kind: 'shell' | 'field'; content: string } | { kind: 'sections' };
 interface BlockRange { sectionIdx: number; blockIdx: number; render: string }
 interface RenderDocModule {
-  renderDocPage(doc: unknown): Promise<{
+  renderDocPage(doc: unknown, opts?: { barExtra?: string }): Promise<{
     head: string; section: string; body: BodyPart[]; blocks: BlockRange[];
   }>;
 }
 interface ShellModule {
   topicMacros(doc: unknown): Record<string, string>;
-  renderSiteBar(opts: { here?: string }): string;
+  renderSiteBar(opts: { here?: string; extra?: string }): string;
 }
+
+/**
+ * The small mark every page carries (design principle A6): "static" until the history client finds the service,
+ * then "connected"; the client (src/client/history.ts) flips it in place. It goes in the top bar's panel, last:
+ * src/styles/app.css pins it to a corner on a wide screen and leaves it in the "more" panel on a narrow one.
+ */
+export const SERVICE_MARK = '<a class="mv-service-mark" href="./record.html" data-state="static" aria-live="polite"'
+  + ' title="Static site: nothing is sent anywhere. Your record page explains more.">static</a>';
 
 /** The site's top bar as the template writes it, for a page of the app's own named `here`. */
 export async function siteBar(here: string): Promise<string> {
   const { renderSiteBar } = await importRepo<ShellModule>('scripts/lib/topic-shell.mjs');
-  return renderSiteBar({ here });
+  return renderSiteBar({ here, extra: SERVICE_MARK });
 }
 
 /** Where an island goes: right after the widget block with this id. */
@@ -54,7 +62,7 @@ export interface TopicPage {
   widgetParams: Record<string, Record<string, unknown>>;
 }
 
-export async function loadTopic(slug: string, islandsAfter: string[] = []): Promise<TopicPage> {
+export async function loadTopic(slug: string, islandsAfter: string[] = [], barExtra = ''): Promise<TopicPage> {
   const entry = await getEntry('topics', slug);
   const conceptsEntry = await getEntry('concepts', slug);
   if (!entry || !conceptsEntry) throw new Error(`topic ${slug}: no content or concepts entry`);
@@ -63,7 +71,7 @@ export async function loadTopic(slug: string, islandsAfter: string[] = []): Prom
   const { renderDocPage } = await importRepo<RenderDocModule>('scripts/lib/render-doc.mjs');
   const { topicMacros } = await importRepo<ShellModule>('scripts/lib/topic-shell.mjs');
   // The template loads KaTeX from ./vendor/katex/; this site serves it there (scripts/sync-legacy-assets.mjs).
-  const page = await renderDocPage(doc);
+  const page = await renderDocPage(doc, { barExtra });
   const macros = topicMacros(doc);
 
   const widgetParams: Record<string, Record<string, unknown>> = {};

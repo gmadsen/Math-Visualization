@@ -206,6 +206,11 @@ svg text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-lin
   /* A control row's items (a label holding a select, a formula dropdown, a
      readout) shrink to the row instead of pushing past it. */
   .row > *{min-width:0;max-width:100%}
+  /* A slider keeps a track a finger can use and moves to the next line, its
+     value with it, before it gets shorter than that. In a row of several
+     sliders each label starts a line, so none reads as the slider before's. */
+  input[type="range"]{min-width:9rem}
+  .row:has(> input[type="range"] ~ input[type="range"]) > label:has(+ input[type="range"]){flex:0 0 100%}
   .ks-wrap{max-width:100%}
   .ks-wrap > .ks-button{max-width:100%}
 }
@@ -273,11 +278,12 @@ nav.toc .bar-search{margin-left:auto}
   nav.toc{flex-wrap:nowrap;align-items:center;gap:.35rem;padding:.3rem max(.5rem, calc(var(--frame-left) - .5rem))}
   nav.toc .toc-home{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
     min-width:44px;min-height:44px;padding:0 .35rem;border-radius:6px;font-family:var(--font-body)}
-  nav.toc .breadcrumb{flex:1 1 auto;min-width:0;margin-left:.6rem;display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
+  nav.toc .breadcrumb{flex:1 1 0;min-width:0;margin-left:.6rem;display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
   nav.toc .breadcrumb > *{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   nav.toc .breadcrumb .bc-section{display:block;font-size:.72rem;color:var(--mute)}
   nav.toc .breadcrumb .bc-here{display:block;color:var(--ink);font-size:.95rem}
-  nav.toc .sidetoc-drawer-toggle{order:-1;flex:0 0 auto;min-height:44px;margin:0;padding:0 .55rem;border-color:var(--line);background:var(--panel2)}
+  /* With enlarged text this button gives way, so "more" stays on the screen. */
+  nav.toc .sidetoc-drawer-toggle{order:-1;flex:0 1 auto;min-width:44px;overflow:hidden;min-height:44px;margin:0;padding:0 .55rem;border-color:var(--line);background:var(--panel2)}
   nav.toc .toc-more-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
     flex:0 0 auto;padding:0 .5rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;
     font-size:1.25rem;line-height:1}
@@ -311,7 +317,6 @@ nav.toc .bar-search{margin-left:auto}
   nav.toc{padding:.3rem .5rem}
   nav.toc .breadcrumb{margin-left:0}
   nav.toc .toc-more.is-open{right:.5rem}
-  main .hero h1{font-size:2.1rem}
   nav.toc .toc-home-mark{display:inline;font-size:1.25rem;line-height:1}
   nav.toc .toc-home-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   aside.sidetoc a{min-height:44px;align-content:center}
@@ -363,6 +368,12 @@ main .hero h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0
 .ctx-more{background:none;border:0;padding:0;font:inherit;color:var(--mute);text-decoration:underline;
   text-decoration-style:dotted;text-underline-offset:.18em;cursor:pointer}
 .ctx-more:hover{color:var(--ink);background:none}
+/* On a phone: a smaller title, and each line's label above its links. */
+@media (max-width:700px){
+  main .hero h1{font-size:2.1rem;overflow-wrap:break-word}
+  .page-context,.page-context .page-lineage{row-gap:.7rem}
+  .ctx-row{grid-template-columns:minmax(0,1fr);overflow-wrap:break-word}
+}
 .small{font-size:.88rem;color:var(--mute)}
 footer{color:var(--mute);font-size:.88rem;text-align:center;margin-top:4rem}
 /* ---------- The page end ---------- */
