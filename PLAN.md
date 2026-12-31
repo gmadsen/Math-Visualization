@@ -47,7 +47,7 @@ A reader should be able to predict a change, move a control, see the same change
 
 ### 1. Establish the baseline
 
-Record the four figures below at desktop and phone widths. Capture the first view, a meaningful intermediate state and the result. Note where a reader loses the controls, the object being tracked or the original prediction. Coordinate with [phone control sizing](https://github.com/gmadsen/Math-Visualization/issues/843), [keyboard access](https://github.com/gmadsen/Math-Visualization/issues/829) and [playback timing](https://github.com/gmadsen/Math-Visualization/issues/837). These repairs can proceed independently.
+Record the four figures below at desktop and phone widths. Capture the first view, a meaningful intermediate state and the result. Note where a reader loses the controls, the object being tracked or the original prediction. Coordinate with [playback timing](https://github.com/gmadsen/Math-Visualization/issues/837), which can proceed independently.
 
 ### 2. Pilot the interaction, then extract shared behaviour
 
