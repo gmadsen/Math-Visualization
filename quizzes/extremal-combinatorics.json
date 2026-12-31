@@ -5,35 +5,66 @@
       "title": "Turán's theorem",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the largest number of edges in a graph with $10$ vertices and no triangle?",
+          "answer": 25,
+          "tol": 0.000001,
+          "explain": "$\\frac{10^2}4=25$. Two groups of five reach it."
+        },
+        {
           "type": "mcq",
-          "q": "What is the unique extremal graph for $\\mathrm{ex}(n, K_{r+1})$ when $r \\mid n$?",
+          "q": "Which graph with $n$ vertices has the most edges among those without $K_4$?",
           "choices": [
-            "The complete graph $K_n$",
-            "The complete bipartite graph $K_{n/2, n/2}$, regardless of $r$",
-            "The balanced complete $r$-partite graph $T(n, r)$",
-            "Any $K_{r+1}$-free graph achieves the bound"
+            "Two equal groups, all pairs from different groups joined",
+            "One vertex joined to all others",
+            "Three groups, as equal as possible, all pairs from different groups joined",
+            "Four equal groups, all pairs from different groups joined"
           ],
           "answer": 2,
-          "explain": "Turán's theorem identifies $T(n, r)$ — the complete $r$-partite graph with parts as equal as possible — as the unique edge-maximizer among $K_{r+1}$-free graphs."
+          "explain": "This is the Turán graph $T(n,3)$. With four groups there would be a $K_4$."
         },
         {
           "type": "numeric",
-          "q": "How many edges does the balanced Turán graph $T(6, 3)$ have?",
-          "answer": 12,
-          "tol": 0,
-          "explain": "$T(6,3)$ has three parts of size $2$. Edge count $= \\binom{6}{2} - 3\\binom{2}{2} = 15 - 3 = 12$, equivalently $(1 - 1/3) \\cdot 6^2/2 = 12$."
+          "q": "How many edges does $T(9,3)$ have?",
+          "answer": 27,
+          "tol": 0.000001,
+          "explain": "Three groups of three: $3\\cdot3\\cdot3=27$. Or $\\binom92-3\\cdot3=36-9$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "No edge can be added to a graph without making a triangle, and there is no triangle yet. What follows?",
+          "choices": [
+            "It can still have far fewer edges than possible.",
+            "The graph has two equal groups.",
+            "The graph has as many edges as possible.",
+            "The graph has no edges."
+          ],
+          "answer": 0,
+          "explain": "One vertex that is joined to all others is an example with only $n-1$ edges.",
+          "hint": "Think of a graph in which all edges meet in one vertex."
         },
         {
           "type": "mcq",
-          "q": "What is the limiting Turán density $\\pi(K_4) = \\lim_{n\\to\\infty} \\mathrm{ex}(n, K_4) / \\binom{n}{2}$?",
+          "q": "Three groups have the sizes $5,3,1$. We move one vertex from the first group to the last one. What happens to the number of edges between the groups?",
           "choices": [
-            "$1/2$",
-            "$2/3$",
-            "$3/4$",
-            "$1$"
+            "It grows by $3$.",
+            "It grows by $1$.",
+            "It stays the same.",
+            "It falls by $3$."
           ],
-          "answer": 1,
-          "explain": "$\\pi(K_{r+1}) = 1 - 1/r$. For $K_4 = K_{3+1}$, $r = 3$ and $\\pi(K_4) = 1 - 1/3 = 2/3$."
+          "answer": 0,
+          "explain": "The vertex loses its edge to $1$ vertex of the last group and gains edges to the $4$ others of its old group. So the number grows by $4-1=3$, from $23$ to $26$.",
+          "hint": "Which edges of the vertex disappear, and which are new?"
+        },
+        {
+          "type": "numeric",
+          "q": "Eight persons are at a party. Among any three of them, some two do not know each other. How many pairs can know each other at most?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "The graph of acquaintances has no triangle, so there are at most $\\frac{8^2}4=16$ pairs.",
+          "hint": "Draw an edge for each pair that know each other. What is forbidden?"
         }
       ]
     },
@@ -42,43 +73,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which best describes the asymptotic order of $\\mathrm{ex}(n, K_{s,t})$ from KST?",
+          "q": "A table has no rectangle with ones at its corners. Two rows have ones in the same column. What else can they have in common?",
           "choices": [
-            "$\\Theta(n)$",
-            "$O(n^{2-1/s})$",
-            "$\\Theta(n^2/\\log n)$",
-            "$\\Theta(n^2)$"
+            "Another such column",
+            "Two more such columns",
+            "Any number of such columns",
+            "No other column in which both have a one"
           ],
-          "answer": 1,
-          "explain": "KST gives $\\mathrm{ex}(n, K_{s,t}) \\le \\frac{1}{2}(t-1)^{1/s} n^{2-1/s} + O(n)$. The exponent $2 - 1/s$ is sharp for $s = 2$ (incidence-graph construction) and conjectured sharp in general."
+          "answer": 3,
+          "explain": "A second common column would give a rectangle."
+        },
+        {
+          "type": "numeric",
+          "q": "A row of the table has $5$ ones. How many pairs of columns does it use?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$\\binom52=10$."
         },
         {
           "type": "mcq",
-          "q": "What construction shows $\\mathrm{ex}(n, K_{2,2}) = \\Theta(n^{3/2})$?",
+          "q": "How does the largest number of ones in a table with $n$ rows, $n$ columns and no rectangle grow?",
           "choices": [
-            "Random graph $G(n, 1/2)$",
-            "The Kneser graph",
-            "The point-line incidence graph of a projective plane $\\mathrm{PG}(2, q)$",
-            "A Cayley graph of $(\\mathbb{Z}/n\\mathbb{Z})^*$"
+            "Like $n$",
+            "Like $2^n$",
+            "Like $n^2$",
+            "Like $n^{3/2}$"
           ],
-          "answer": 2,
-          "explain": "Erdős–Rényi: take vertices = points and lines of $\\mathrm{PG}(2, q)$, with $n \\approx 2(q^2 + q + 1)$ vertices. Incidence as edges gives a $C_4$-free graph with $\\Theta(n^{3/2})$ edges."
+          "answer": 3,
+          "explain": "The bound is $\\frac n2(1+\\sqrt{4n-3})$, and projective planes reach it."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A table has $13$ rows and $13$ columns and no rectangle. What does the bound $\\frac n2(1+\\sqrt{4n-3})$ say about the number of ones?",
+          "answer": 52,
+          "tol": 0.000001,
+          "explain": "$\\sqrt{4\\cdot13-3}=7$, so $\\frac{13}2\\cdot8=52$. It is reached by the projective plane with $13$ points and $4$ points on each line.",
+          "hint": "$4\\cdot13-3=49$."
         },
         {
-          "type": "multi-select",
-          "q": "Select all true statements about the proof of KST.",
+          "type": "mcq",
+          "q": "Where does the proof use that there is no rectangle?",
           "choices": [
-            "It double-counts pairs $(v, S)$ where $S \\subseteq N(v)$ has size $s$",
-            "It uses Jensen's (convexity) inequality on $\\sum_v \\binom{\\deg v}{s}$",
-            "It uses the fact that no $s$-subset has $\\ge t$ common neighbours, else $K_{s,t}$ appears",
-            "It relies on Szemerédi regularity"
+            "In the statement that $\\sum d_i=m$",
+            "In the statement that no pair of columns is used by two rows",
+            "In the estimate of $\\sum d_i^2$",
+            "Nowhere"
           ],
-          "answer": [
-            0,
-            1,
-            2
+          "answer": 1,
+          "explain": "So the pairs in the rows are all different, and there are at most $\\binom n2$ of them.",
+          "hint": "Look at the inequality with $\\binom n2$ on the right."
+        },
+        {
+          "type": "mcq",
+          "q": "Can a table with $3$ rows and $3$ columns have $7$ ones without a rectangle?",
+          "choices": [
+            "Yes, if the zeros are in one row",
+            "No, since there would be more than $3$ pairs in the rows",
+            "Yes, if the zeros are on the diagonal",
+            "No, since $7$ is odd"
           ],
-          "explain": "The proof is a clean three-line counting argument: count cherries / common-neighbour patterns two ways and apply convexity. Regularity is overkill — KST predates it by 21 years."
+          "answer": 1,
+          "explain": "With $7$ ones the rows contain at least $3+1+1=5$ pairs, for example with $3,2,2$ ones. But there are only $3$ pairs of columns. So six is the largest number.",
+          "hint": "Count the pairs of ones in the rows, and the pairs of columns."
         }
       ]
     },
@@ -87,39 +145,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "According to Erdős–Stone–Simonovits, the leading term of $\\mathrm{ex}(n, H)$ depends on which property of $H$?",
+          "q": "Which property of $H$ decides the limit of $\\mathrm{ex}(n,H)/\\binom n2$?",
           "choices": [
-            "The number of vertices of $H$",
-            "The number of edges of $H$",
-            "The chromatic number $\\chi(H)$",
-            "Whether $H$ is bipartite"
+            "The number of vertices",
+            "The number of edges",
+            "The largest degree",
+            "The chromatic number"
           ],
-          "answer": 2,
-          "explain": "$\\mathrm{ex}(n, H) = (1 - 1/(\\chi(H)-1))\\,n^2/2 + o(n^2)$. The leading term sees only $\\chi(H)$ — neither vertex count nor edge count nor any finer structure."
+          "answer": 3,
+          "explain": "With $r=\\chi(H)-1$ the limit is $1-\\frac1r$."
+        },
+        {
+          "type": "numeric",
+          "q": "The forbidden graph is a cycle with $7$ vertices. What is the limit of $\\mathrm{ex}(n,H)/\\binom n2$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "A cycle of odd length has the chromatic number $3$. So $r=2$, and the limit is $1-\\frac12$."
         },
         {
           "type": "mcq",
-          "q": "If $H$ is a graph with $\\chi(H) = 4$ (e.g. $K_4$), what is its Turán density $\\pi(H)$?",
+          "q": "The forbidden graph is a cycle with $6$ vertices. What does the theorem say?",
           "choices": [
-            "$1/3$",
-            "$1/2$",
-            "$2/3$",
-            "$3/4$"
+            "The limit is $0$.",
+            "The limit is $\\frac12$.",
+            "The limit is $\\frac23$.",
+            "Nothing, since the length is even."
+          ],
+          "answer": 0,
+          "explain": "Two colours are enough, so $r=1$ and $1-\\frac11=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the Turán graph $T(n,r)$ not contain a graph $H$ with $\\chi(H)=r+1$?",
+          "choices": [
+            "It has too few vertices.",
+            "It has too few edges.",
+            "The groups would give a colouring of $H$ with $r$ colours.",
+            "$H$ has a triangle."
           ],
           "answer": 2,
-          "explain": "By Erdős–Stone, $\\pi(H) = 1 - 1/(\\chi(H) - 1)$. For $\\chi(H) = 4$, $\\pi(H) = 1 - 1/3 = 2/3$. The asymptotic extremal example is $T(n, 3)$, the balanced tripartite graph."
+          "explain": "Vertices in the same group are not joined. So the groups would be colours for $H$.",
+          "hint": "What do the groups mean for the vertices of $H$?"
         },
         {
           "type": "mcq",
-          "q": "If $H$ is bipartite (i.e. $\\chi(H) = 2$), what does Erdős–Stone give for $\\mathrm{ex}(n, H)$?",
+          "q": "The Petersen graph has $10$ vertices, no triangle and the chromatic number $3$. For which other forbidden graph is the limit the same?",
           "choices": [
-            "$\\Theta(n^2)$",
-            "$o(n^2)$ — leading term vanishes",
-            "$\\Theta(n^{3/2})$ exactly",
-            "$\\Theta(n \\log n)$"
+            "$K_4$",
+            "$K_{2,2}$",
+            "The triangle",
+            "The wheel with a cycle of five vertices outside"
           ],
-          "answer": 1,
-          "explain": "$1 - 1/(2-1) = 0$, so the leading $n^2$ coefficient vanishes. $\\mathrm{ex}(n, H) = o(n^2)$ — but Erdős–Stone gives no rate. Determining the rate (KST exponents, even-cycle bounds, the Sidorenko conjecture) is the bipartite extremal industry."
+          "answer": 2,
+          "explain": "The triangle also needs three colours. $K_4$ and the wheel need four, and $K_{2,2}$ needs two.",
+          "hint": "Which of these graphs needs exactly three colours?"
+        },
+        {
+          "type": "mcq",
+          "q": "$H$ is a graph with $\\chi(H)=4$. A graph with $n$ vertices has $0.7\\binom n2$ edges, and $n$ is very large. What follows?",
+          "choices": [
+            "It contains $H$.",
+            "It does not contain $H$.",
+            "It contains $K_5$.",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "The limit is $1-\\frac13=0.66\\dots$. So for large $n$ a graph without $H$ has fewer than $0.7\\binom n2$ edges. The limit for $K_5$ is $0.75$, so $K_5$ need not appear.",
+          "hint": "Compare $0.7$ with $1-\\frac1r$."
         }
       ]
     },
@@ -127,35 +221,71 @@
       "title": "Ramsey numbers",
       "questions": [
         {
-          "type": "numeric",
-          "q": "What is the Ramsey number $R(3, 3)$?",
-          "answer": 6,
-          "tol": 0,
-          "explain": "$R(3,3) = 6$. Lower bound: the $5$-cycle $C_5$ together with its complement is triangle-free in both colours. Upper bound: pigeonhole at any vertex of $K_6$ — three of its five edges are the same colour, then either those endpoints form a monochromatic triangle or include the missing colour."
-        },
-        {
           "type": "mcq",
-          "q": "Erdős's probabilistic argument shows what for the diagonal Ramsey number $R(k, k)$?",
+          "q": "The edges of $K_6$ are red or blue. What is always true?",
           "choices": [
-            "$R(k, k) = 2^k$ exactly",
-            "$R(k, k) \\le 4^k$ (upper bound)",
-            "$R(k, k) \\ge (1 + o(1))\\frac{k}{e\\sqrt{2}}\\, 2^{k/2}$ (lower bound)",
-            "$R(k, k) = O(k^2 / \\log k)$"
+            "There is a red triangle.",
+            "All triangles have one colour.",
+            "There is a $K_4$ in one colour.",
+            "There is a triangle in one colour."
           ],
-          "answer": 2,
-          "explain": "Random $2$-edge-coloring of $K_n$: expected monochromatic $K_k$ count is $\\binom{n}{k} 2^{1 - \\binom{k}{2}}$. Setting this $< 1$ yields the lower bound $\\sim 2^{k/2}$. The upper bound $4^k$ is from Erdős–Szekeres."
+          "answer": 3,
+          "explain": "This is $R(3,3)\\le6$. We cannot say which of the colours it is."
         },
         {
           "type": "mcq",
-          "q": "Schur's theorem says: for every $r$ there is $S(r)$ such that any $r$-colouring of $\\{1, \\ldots, S(r)\\}$ contains a monochromatic solution to which equation?",
+          "q": "$1$ is red, and no sum $x+y=z$ may have one colour. What do we know about $2$?",
           "choices": [
-            "$x \\cdot y = z$",
-            "$x + y = z$",
-            "$x^2 + y^2 = z^2$",
-            "$x + y + z = 0$"
+            "It is red.",
+            "It is not red.",
+            "Nothing",
+            "It is blue in every such colouring, also with three colours."
           ],
           "answer": 1,
-          "explain": "Schur: every $r$-colouring of a long enough initial segment contains a monochromatic Schur triple $x + y = z$. The proof reduces to graph Ramsey on $K_n$ via colour-by-difference."
+          "explain": "$1+1=2$. With two colours it must be blue, with three it can also have the third colour."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the largest $n$ such that $1,\\dots,n$ can be coloured with two colours without a sum in one colour?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "For $n=4$ we use $1,4$ and $2,3$. For $n=5$ it is not possible."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Vertex $v$ of a complete graph has $9$ edges, each red, blue or green. At least how many of them have the same colour?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "Three colours with two edges each would give only $6$. With $9$ edges some colour appears at least $3$ times, and $3+3+3$ shows that no more is certain.",
+          "hint": "Divide $9$ by the number of colours."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of Schur’s theorem, which colour does the edge between $i$ and $j$ with $i\\lt j$ get?",
+          "choices": [
+            "The colour of $i$",
+            "The colour of $j-i$",
+            "The colour of $i+j$",
+            "Any colour"
+          ],
+          "answer": 1,
+          "explain": "In a triangle $i\\lt j\\lt l$ the three differences satisfy $(j-i)+(l-j)=l-i$.",
+          "hint": "Which three numbers in a triangle satisfy $x+y=z$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$R(3,4)=9$. What does this say about $K_8$?",
+          "choices": [
+            "Each colouring of its edges has a red triangle.",
+            "Some colouring of its edges has no red triangle and no blue $K_4$.",
+            "Its edges cannot be coloured.",
+            "Each colouring has a blue $K_4$."
+          ],
+          "answer": 1,
+          "explain": "$9$ is the smallest number for which such a pattern is always there. So for $8$ vertices some colouring avoids it.",
+          "hint": "What does “smallest number” mean?"
         }
       ]
     },
@@ -164,34 +294,75 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the maximum size of an antichain in $2^{[5]}$?",
-          "answer": 10,
-          "tol": 0,
-          "explain": "Sperner: max size $= \\binom{n}{\\lfloor n/2 \\rfloor}$. For $n = 5$, this is $\\binom{5}{2} = \\binom{5}{3} = 10$, attained by either of the two middle layers."
+          "q": "What is the largest size of an antichain of subsets of $\\{1,\\dots,6\\}$?",
+          "answer": 20,
+          "tol": 0.000001,
+          "explain": "$\\binom63=20$."
         },
         {
           "type": "mcq",
-          "q": "The LYM inequality states that for any antichain $\\mathcal{F} \\subseteq 2^{[n]}$:",
+          "q": "Nothing can be added to an antichain. Must it be as large as possible?",
           "choices": [
-            "$|\\mathcal{F}| \\le 2^n$",
-            "$\\sum_{F\\in\\mathcal{F}} 1/\\binom{n}{|F|} \\le 1$",
-            "$|\\mathcal{F}| \\le n!$",
-            "$\\prod_{F\\in\\mathcal{F}} |F| \\le n^n$"
+            "Yes, always",
+            "No, but it has at least half the largest size.",
+            "Yes, if $n$ is even",
+            "No. $\\{1\\}$ and $\\{2,3,4\\}$ among the subsets of $\\{1,2,3,4\\}$ are an example."
           ],
-          "answer": 1,
-          "explain": "LYM (Lubell–Yamamoto–Meshalkin): the chain-counting bound $\\sum_F 1/\\binom{n}{|F|} \\le 1$. Sperner's theorem follows by bounding each summand below by $1/\\binom{n}{\\lfloor n/2\\rfloor}$."
+          "answer": 3,
+          "explain": "These are only two sets, and the largest size is $6$."
         },
         {
           "type": "mcq",
-          "q": "What is the proof technique behind LYM?",
+          "q": "Which condition on the sets $A_i$ and $B_i$ does the theorem of Bollobás need?",
           "choices": [
-            "Random projection",
-            "Counting maximal chains in the Boolean lattice",
-            "Generating functions",
-            "Linear programming duality"
+            "$A_i$ and $B_j$ have a common element exactly if $i\\ne j$.",
+            "$A_i$ lies in $B_i$.",
+            "All $A_i$ have a common element.",
+            "All sets have the same size."
           ],
-          "answer": 1,
-          "explain": "Each maximal chain $\\emptyset = C_0 \\subset \\cdots \\subset C_n = [n]$ is a permutation — there are $n!$ of them. A given $F$ with $|F|=k$ lies on $k!(n-k)! = n!/\\binom{n}{k}$ chains. An antichain meets each chain at most once, so $\\sum_F n!/\\binom{n}{|F|} \\le n!$."
+          "answer": 0,
+          "explain": "For $i=j$ they have none."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "All $A_i$ have two elements and all $B_i$ have three, and the conditions of Bollobás hold. How many pairs $A_i,B_i$ are possible at most?",
+          "choices": [
+            "$5$",
+            "$6$",
+            "$10$",
+            "$32$"
+          ],
+          "answer": 2,
+          "explain": "Each term is $1/\\binom52=\\frac1{10}$, so there are at most $10$. The number of elements in all sets together does not matter.",
+          "hint": "What is each term of the sum?"
+        },
+        {
+          "type": "mcq",
+          "q": "An antichain of subsets of $\\{1,2,3,4\\}$ contains two sets with one element. What does the LYM inequality say about the other sets?",
+          "choices": [
+            "There are exactly four.",
+            "There are none.",
+            "Their terms have a sum of at most $\\frac12$.",
+            "They all have two elements."
+          ],
+          "answer": 2,
+          "explain": "Each of the two sets contributes $\\frac14$. Together this is $\\frac12$, and the whole sum is at most $1$.",
+          "hint": "$\\binom41=4$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof with a random order, why can $E_i$ and $E_j$ not happen together?",
+          "choices": [
+            "Because some $x$ would come before some $y$, and also $y$ before $x$",
+            "Because $A_i$ and $A_j$ have no common element",
+            "Because the sets are finite",
+            "Because their probabilities are small"
+          ],
+          "answer": 0,
+          "explain": "$x$ lies in $A_i$ and $B_j$, and $y$ lies in $A_j$ and $B_i$.",
+          "hint": "Take an element of $A_i$ that is also in $B_j$, and one of $A_j$ that is also in $B_i$."
         }
       ]
     },
@@ -200,39 +371,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The triangle removal lemma says: for every $\\varepsilon > 0$ there is $\\delta > 0$ such that...",
+          "q": "A graph has $5$ triangles, and no two of them have a common edge. How many edges must we take away at least to destroy all triangles?",
           "choices": [
-            "Every triangle-free graph has at most $\\varepsilon n^2$ edges",
-            "Every graph with at most $\\delta n^3$ triangles can be made triangle-free by deleting at most $\\varepsilon n^2$ edges",
-            "Every graph contains at most $\\delta n^3$ triangles",
-            "Every dense graph contains a triangle"
+            "$1$",
+            "$2$",
+            "$3$",
+            "$5$"
+          ],
+          "answer": 3,
+          "explain": "One edge can destroy only one of these triangles."
+        },
+        {
+          "type": "mcq",
+          "q": "Which numbers form an arithmetic progression?",
+          "choices": [
+            "$2,4,8$",
+            "$3,7,11$",
+            "$1,2,4$",
+            "$1,4,9$"
           ],
           "answer": 1,
-          "explain": "Removal lemma: few triangles $\\Rightarrow$ few edges suffice to destroy them all. Equivalently (contrapositive): a graph that is robustly non-triangle-free is supersaturated with triangles."
+          "explain": "$7-3=11-7=4$."
         },
         {
           "type": "mcq",
-          "q": "Which classical theorem follows from the triangle removal lemma?",
+          "q": "What does the triangle removal lemma say about a large graph with very few triangles compared with $n^3$?",
           "choices": [
-            "Turán's theorem",
-            "Ramsey's theorem",
-            "Roth's theorem on $3$-term arithmetic progressions in $\\{1,\\ldots,N\\}$",
-            "The Erdős–Ko–Rado theorem"
+            "It has no triangles.",
+            "A few edges, compared with $n^2$, are enough to destroy all triangles.",
+            "It has few edges.",
+            "Its triangles have no common edges."
           ],
-          "answer": 2,
-          "explain": "Roth (1953): any $A \\subseteq \\{1,\\ldots,N\\}$ free of $3$-APs has $|A| = o(N)$. Proof via removal: build a tripartite graph whose triangles correspond to $3$-APs in $A$; trivial APs force supersaturation, so non-trivial ones must exist when $|A|/N$ is bounded below."
+          "answer": 1,
+          "explain": "“Few” is made exact by $\\delta$ and $\\varepsilon$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the smallest number of edges that we must take away from $K_5$ to destroy all triangles?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "By Mantel’s theorem at most $\\lfloor\\frac{25}4\\rfloor=6$ of the $10$ edges can stay, and two groups with $2$ and $3$ vertices reach this.",
+          "hint": "How many edges can a graph with five vertices and no triangle have?"
         },
         {
           "type": "mcq",
-          "q": "What does Szemerédi's regularity lemma assert about the partition size $K(\\varepsilon)$?",
+          "q": "In the proof of Roth’s theorem, what does a triangle $x,y,z$ in the graph give?",
           "choices": [
-            "$K(\\varepsilon) = O(1/\\varepsilon)$",
-            "$K(\\varepsilon) = O(1/\\varepsilon^2)$",
-            "$K(\\varepsilon)$ is a tower of twos of height $\\varepsilon^{-O(1)}$",
-            "$K(\\varepsilon)$ depends linearly on $n$"
+            "A number outside $A$",
+            "Three numbers of $A$ with the sum $0$",
+            "Three equal numbers of $A$, in each case",
+            "Three numbers $a,b,c$ of $A$ with $a+b=2c$"
           ],
-          "answer": 2,
-          "explain": "Szemerédi gives an explicit tower-type bound; Gowers (1997) showed it is essentially sharp — no polynomial in $1/\\varepsilon$ suffices. This is what makes regularity proofs ineffective in practice for small $\\varepsilon$."
+          "answer": 3,
+          "explain": "$a=y-x$, $b=z-y$, $c=\\frac{z-x}2$. If they are different, then $a,c,b$ is a progression. Only if $A$ has no progression, all three must be equal.",
+          "hint": "Add $y-x$ and $z-y$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the proof of Roth’s theorem need that the triangles $x,\\ x+a,\\ x+2a$ have no common edges?",
+          "choices": [
+            "So that at least as many edges must go as there are triangles",
+            "So that $A$ has no progression",
+            "So that the graph has three groups",
+            "So that there are only few triangles"
+          ],
+          "answer": 0,
+          "explain": "The lemma says that few edges are enough. But $N\\cdot|A|$ edges are needed. So $|A|$ must be small compared with $N$.",
+          "hint": "Which lower bound did we see in the figure?"
         }
       ]
     }

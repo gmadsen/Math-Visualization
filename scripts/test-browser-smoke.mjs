@@ -586,12 +586,17 @@ const PAGES = [
     outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'goal w-sphere#1 met', 'prediction w-invert wrong', 'prediction w-invert correct', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-orbit wrong', 'prediction w-orbit correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct', 'goal w-modular#1 met', 'prediction w-weight wrong', 'prediction w-sky wrong', 'prediction w-sky correct'],
   },
   {
-    // Combinatorics & graph theory. graph-edit-2d engine (click empty space
-    // adds a vertex) plus a mixed-type quiz (numeric + mcq + multi-select).
+    // Graph theory. Plane figures of js/figures/network-planes.mjs: vertices and edges to tap, vertices to drag, buttons.
     page: 'graph-theory-fundamentals.html',
     interact: [
-      { widget: 'w-forest', clickAt: '#forest-svg', at: [0.93, 0.88] },
-      { widget: 'w-hand', click: '#hand-add' },
+      { widget: 'w-gt-degrees', click: '#w-gt-degrees-board [data-key="v0"]' },
+      { widget: 'w-gt-roads', click: '#w-gt-roads-board [data-key="r0"]' },
+      { widget: 'w-gt-code', click: '#w-gt-code-board [data-key="c0"]' },
+      { widget: 'w-gt-walk', click: '#w-gt-walk-board [data-key="v0"]' },
+      { widget: 'w-gt-crossing', click: '#pl-g [data-v="five"]' },
+      { widget: 'w-gt-greedy', click: '#w-gt-greedy-board [data-key="v0"]' },
+      { widget: 'w-gt-jobs', click: '#ma-t [data-v="second"]' },
+      { widget: 'w-gt-same', click: '#is-p [data-v="three"]' },
     ],
     quiz: 'gtf-basics',
   },
@@ -1890,6 +1895,47 @@ const PAGES = [
       { widget: 'w-tt-space', click: '#w-tt-space-board [data-key="k2"]' },
     ],
     quiz: 'tt-pi-sigma',
+  },
+  {
+    // Computability. Plane figures of js/figures/machine-planes.mjs: digits, cells and tiles to tap, buttons, a slider.
+    page: 'computability-and-decidability.html',
+    interact: [
+      { widget: 'w-co-tape', click: '#tu-s [data-v="s"]' },
+      { widget: 'w-co-search', click: '#mu-s [data-v="s"]' },
+      { widget: 'w-co-table', click: '#w-co-table-board [data-key="c00"]' },
+      { widget: 'w-co-wait', click: '#wa-s [data-v="L"]' },
+      { widget: 'w-co-tiles', click: '#w-co-tiles-board [data-key="t1"]' },
+      { widget: 'w-co-numbers', click: '#go-s [data-v="3"]' },
+    ],
+    quiz: 'comp-halting-problem',
+  },
+  {
+    // Order theory. Plane figures of js/figures/order-planes.mjs: elements, cells and points to tap, buttons.
+    page: 'order-theory-and-lattices.html',
+    interact: [
+      { widget: 'w-or-chains', click: '#w-or-chains-board [data-key="v0"]' },
+      { widget: 'w-or-build', click: '#w-or-build-board [data-key="v1"]' },
+      { widget: 'w-or-law', click: '#dl-l [data-v="diamond"]' },
+      { widget: 'w-or-cover', click: '#w-or-cover-board [data-key="v0"]' },
+      { widget: 'w-or-sperner', click: '#w-or-sperner-board [data-key="v5"]' },
+      { widget: 'w-or-moebius', click: '#w-or-moebius-board [data-key="v1"]' },
+      { widget: 'w-or-fixed', click: '#w-or-fixed-board [data-key="c00"]' },
+    ],
+    quiz: 'ot-posets',
+  },
+  {
+    // Extremal combinatorics. Plane figures of js/figures/forbidden-planes.mjs: vertices, edges, cells and sets to tap, buttons.
+    page: 'extremal-combinatorics.html',
+    interact: [
+      { widget: 'w-ex-triangle', click: '#w-ex-triangle-board [data-key="v0"]' },
+      { widget: 'w-ex-groups', click: '#w-ex-groups-board [data-key="v0"]' },
+      { widget: 'w-ex-ones', click: '#w-ex-ones-board [data-key="c03"]' },
+      { widget: 'w-ex-fit', click: '#ft-h [data-v="five"]' },
+      { widget: 'w-ex-sums', click: '#sc-n [data-v="13"]' },
+      { widget: 'w-ex-family', click: '#w-ex-family-board [data-key="v6"]' },
+      { widget: 'w-ex-removal', click: '#w-ex-removal-board [data-key="e1"]' },
+    ],
+    quiz: 'turan-theorem',
   },
   {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
