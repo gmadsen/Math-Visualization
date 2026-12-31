@@ -135,7 +135,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Find the smallest energy for which the curve goes back to $0$ on the right.', setup: start(2), check: () => (!good() ? runs : E() === 1 || 'there is a smaller one.'), hint: 'For a small energy the curve runs away upwards. When does this change?', why: 'For $E=1$ the solution is $e^{-x^2/2}$. The smallest energy is not $0$: a particle at rest at the lowest point is not possible.' },
           { goal: 'Find an energy for which the curve goes back to $0$ and has exactly two zeros.', setup: start(6), check: () => (!good() ? runs : Z() === 2 || `the curve has $${Z()}$ ${Z() === 1 ? 'zero' : 'zeros'}.`), hint: 'Each allowed energy has one more zero than the one before.', why: 'For $E=5$ the solution is $(2x^2-1)e^{-x^2/2}$. The allowed energies are $1,3,5,7,\\dots$' },
-          { goal: 'Find an energy between $3$ and $5$, not one of the two, for which the curve goes back to $0$.', setup: start(15), impossible: true, check: () => (E() <= 3 || E() >= 5 ? 'this is not between $3$ and $5$.' : good() || runs), why: 'From $3$ to $5$ the curve runs away downwards, and at $5$ it changes to upwards. In section 3 we prove that only the odd numbers are allowed.' },
+          { goal: 'Find an energy between $3$ and $5$, not one of the two, for which the curve goes back to $0$.', setup: start(15), impossible: true, check: () => (E() <= 3 || E() >= 5 ? 'this is not between $3$ and $5$.' : good() || runs), why: 'From $3$ to $5$ the curve runs away upwards, and at $5$ it changes to downwards. In section 3 we prove that only the odd numbers are allowed.' },
         ],
         onSelect: () => draw(),
       });
@@ -161,7 +161,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [n, c2],
         targets: [
-          { goal: 'Go to the energy $7$.', setup: start, check: () => (c2 === 0 ? 'the vector is $0$.' : n === 3 || `the energy is $${2 * n + 1}$.`), hint: 'Each step changes the energy by $2$.', why: 'Three steps lead from $1$ to $7$. The vector is $\\sqrt1\\cdot\\sqrt2\\cdot\\sqrt3\\,\\varphi_3=\\sqrt6\\,\\varphi_3$.' },
+          { goal: 'Go to the energy $7$.', setup: start, check: () => (c2 === 0 ? 'the vector is $0$.' : n === 3 || `the energy is $${2 * n + 1}$.`), hint: 'Each step changes the energy by $2$.', why: 'Three steps lead from $1$ to $7$. If you go there directly, the vector is $\\sqrt1\\cdot\\sqrt2\\cdot\\sqrt3\\,\\varphi_3=\\sqrt6\\,\\varphi_3$.' },
           { goal: 'Make the vector $2\\varphi_1$.', setup: start, check: () => (c2 === 0 ? 'the vector is $0$.' : n !== 1 ? 'this is not a multiple of $\\varphi_1$.' : c2 === 4 || `the number is $${Number.isInteger(Math.sqrt(c2)) ? Math.sqrt(c2) : `\\sqrt{${c2}}`}$.`), hint: 'A step up to $\\varphi_n$ gives the number $\\sqrt n$. The step back gives it again.', why: 'Up, up, down gives $1\\cdot\\sqrt2\\cdot\\sqrt2=2$. A step up and the same step down together multiply by $n$.' },
           { goal: 'Make a vector that is not $0$ with an energy below $1$.', setup: start, impossible: true, check: () => (c2 === 0 ? 'the vector is $0$, and it has no energy.' : 2 * n + 1 < 1 || `the energy is $${2 * n + 1}$.`), why: 'The energy of a state $\\psi$ of length $1$ is $2\\|a\\psi\\|^2+1$. This is never below $1$. So the ladder must end, and it ends because $a\\varphi_0=0$.' },
         ],
@@ -236,7 +236,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [k, a()],
         targets: [
-          { goal: 'Take $\\hbar=1$. Make the sum longer than it would be with all paths.', setup: start('one', 6), check: () => (k !== 'one' ? 'this is another $\\hbar$.' : sum() > all(1) || now()), hint: 'Add paths as long as the arrows still point forwards.', why: 'The next arrows point backwards and make the sum shorter again. In the end they turn in smaller and smaller circles round one point.' },
+          { goal: 'Take $\\hbar=1$. Make the sum longer than it would be with all paths.', setup: start('one', 6), check: () => (k !== 'one' ? 'this is another $\\hbar$.' : sum() > all(1) || now()), hint: 'Add paths as long as the arrows still point forwards.', why: 'From about $|y|=1.5$ on the arrows point backwards and make the sum shorter again. In the end they turn in smaller and smaller circles round one point.' },
           { goal: 'Take only the paths with $|y|\\le0.4$. Make the sum at least as long as with all paths.', setup: start('one', 4), check: () => (a() !== 0.4 ? 'these are other paths.' : sum() >= all(H()) || now()), hint: 'The slider for the paths must stay. What else can you change?', why: 'For a small $\\hbar$ the arrows turn round sooner. So a thin bundle round the straight path already gives the full size.' },
           { goal: 'Make the sum longer than $1.5$ times the sum of all paths.', setup: start('one', 12), impossible: true, check: () => sum() > 1.5 * all(H()) || `it is $${tex(sum() / all(H()), 3)}$ times as long.`, why: 'The largest quotient is about $1.34$, for every $\\hbar$. A smaller $\\hbar$ only makes the same curve smaller.' },
         ],
