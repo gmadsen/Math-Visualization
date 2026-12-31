@@ -1435,6 +1435,96 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Number theory. The figure module js/figures/orbit-charts.mjs: finite orbits, a clock, canonical heights, odd and even.
+    page: 'arithmetic-dynamics.html',
+    interact: [
+      { widget: 'w-points', keys: '#w-points-a', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-clock', keys: '#w-clock-c', press: Array(7).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-jumps', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-jumps', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-height', keys: '#w-height-q', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-bits', keys: '#w-bits-x', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-points#1 met', 'goal w-clock#1 met', 'prediction w-jumps#2 correct', 'goal w-height#1 met', 'goal w-bits#1 met'],
+    quiz: 'ady-orbits',
+  },
+  {
+    // Probability. The figure module js/figures/life-charts.mjs: hazards, Kaplan and Meier, Cox, a group with frail persons.
+    page: 'survival-analysis.html',
+    interact: [
+      { widget: 'w-hazard', keys: '#w-hazard-k', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-steps', keys: '#w-steps-i', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-partial', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-partial', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-cox', keys: '#w-cox-b', press: Array(13).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-mix', keys: '#w-mix-f', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-hazard#1 met', 'goal w-steps#1 met', 'prediction w-partial#2 correct', 'goal w-cox#1 met', 'goal w-mix#1 met'],
+    quiz: 'sv-hazard',
+  },
+  {
+    // Probability. The figure module js/figures/risk-charts.mjs: risk curves, the region of risks, a pull to 0, a sequential test.
+    page: 'statistical-decision-theory.html',
+    interact: [
+      { widget: 'w-coin', keys: '#w-coin-a', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-rules', keys: '#w-rules-w', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-constant', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-constant', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-shrink', keys: '#w-shrink-c', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-stop', keys: '#w-stop-u', press: Array(4).fill('ArrowRight'), verify: goalState('open') },
+      { widget: 'w-stop', keys: '#w-stop-l', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-coin#1 met', 'goal w-rules#1 met', 'prediction w-constant#2 correct', 'goal w-shrink#1 met', 'goal w-stop#1 met'],
+    quiz: 'dec-risk',
+  },
+  {
+    // Analysis. The figure module js/figures/haar-charts.mjs: dx/x, left and right translates, a transform, borders of sets.
+    page: 'locally-compact-groups.html',
+    interact: [
+      { widget: 'w-scale', keys: '[data-mark="q"]', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-affine', keys: '#w-affine-s', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-finite', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-finite', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-dual', keys: '#w-dual-d', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-border', keys: '#w-border-n', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-scale#1 met', 'goal w-affine#1 met', 'prediction w-finite#2 correct', 'goal w-dual#1 met', 'goal w-border#1 met'],
+    quiz: 'ha-groups',
+  },
+  {
+    // Algebra. The figure module js/figures/table-charts.mjs: laws of a table, a congruence, three lattices, two-input functions.
+    page: 'universal-algebra.html',
+    interact: [
+      { widget: 'w-law', keys: '#w-law-a', press: ['ArrowRight'] },
+      { widget: 'w-law', keys: '#w-law-b', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-glue', keys: '[data-mark="v"]', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-birkhoff', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-birkhoff', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-triple', keys: '#w-triple-l', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-gate', keys: '#w-gate-f', press: ['ArrowLeft'] },
+      { widget: 'w-gate', keys: '#w-gate-g', press: Array(7).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-law#1 met', 'goal w-glue#1 met', 'prediction w-birkhoff#2 correct', 'goal w-triple#1 met', 'goal w-gate#1 met'],
+    quiz: 'ua-algebras',
+  },
+  {
+    // Analysis. The figure module js/figures/shift-charts.mjs: walks on a graph, words, binary digits, cellular automata.
+    page: 'symbolic-dynamics.html',
+    interact: [
+      { widget: 'w-graph', keys: '#w-graph-d', press: ['ArrowLeft'] },
+      { widget: 'w-graph', keys: '#w-graph-c', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-word', keys: '#w-word-s', press: ['ArrowRight'] },
+      { widget: 'w-word', keys: '#w-word-n', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-morse', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-morse', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-code', keys: '[data-mark="x"]', press: ['ArrowLeft'] },
+      { widget: 'w-code', keys: '#w-code-m', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-rule', keys: '#w-rule-r', press: Array(25).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-graph#1 met', 'goal w-word#1 met', 'prediction w-morse#2 correct', 'goal w-code#1 met', 'goal w-rule#1 met'],
+    quiz: 'sd-shifts',
+  },
+  {
     // Algebra. The figure module js/figures/borel-charts.mjs: kept lines, orbits of a torus, two flags, two roots.
     page: 'linear-algebraic-groups.html',
     interact: [
@@ -1988,6 +2078,19 @@ const PAGES = [
       { widget: 'w-ex-removal', click: '#w-ex-removal-board [data-key="e1"]' },
     ],
     quiz: 'turan-theorem',
+  },
+  {
+    // Simplicial complexes. Plane figures of js/figures/simplex-planes.mjs: sets, edges and triangles to tap, points to move, sliders.
+    page: 'simplicial-complexes-combinatorial.html',
+    interact: [
+      { widget: 'w-sc-sets', click: '#w-sc-sets-board [data-key="s12"]' },
+      { widget: 'w-sc-numbers', range: '#nu-e' },
+      { widget: 'w-sc-glue', click: '#w-sc-glue-board [data-key="e14"]' },
+      { widget: 'w-sc-order', click: '#w-sc-order-board [data-key="t6"]' },
+      { widget: 'w-sc-ring', click: '#w-sc-ring-board [data-key="f23"]' },
+      { widget: 'w-sc-scales', range: '#sc-s' },
+    ],
+    quiz: 'abstract-simplicial-complex',
   },
   {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
@@ -3252,6 +3355,12 @@ const PHONE_PAGES = [
   { page: 'geometry-of-numbers.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-basis', 'u'], ['w-pack', 'z']], 'w-basis') },
   { page: 'discrete-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-lines', 'p6'], ['w-convex', 'p5'], ['w-unit', 'p3'], ['w-plane', 'A']], 'w-lines') },
   { page: 'linear-algebraic-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-matrix', 'v'], ['w-orbit', 'z'], ['w-flags', 'q'], ['w-roots', 'b']], 'w-matrix') },
+  { page: 'symbolic-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-code', 'x']], 'w-code') },
+  { page: 'universal-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-glue', 'v']], 'w-glue') },
+  { page: 'locally-compact-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-scale', 'q']], 'w-scale') },
+  { page: 'statistical-decision-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'survival-analysis.html', phone: true, check: phoneWidthCheck },
+  { page: 'arithmetic-dynamics.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'tags.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'updates.html', phone: true, meta: true, check: async (page) => {
@@ -3387,7 +3496,8 @@ async function phoneDragCheck(page, attr, points, swiped) {
     await page.waitForTimeout(200);
     const now = await handle.boundingBox(), moved = await page.evaluate(() => scrollY) - top;
     assert(moved === 0, `${widget}: dragging ${mark} with a finger scrolled the page ${moved}px`);
-    assert(await handle.getAttribute('aria-label') !== said && now.y < box.y - 5, `${widget}: ${mark} did not follow the finger`);
+    // A mark that lives on a horizontal axis can follow the finger to the right only.
+    assert(await handle.getAttribute('aria-label') !== said && (now.y < box.y - 5 || (Math.abs(now.y - box.y) < 1 && now.x > box.x + 5)), `${widget}: ${mark} did not follow the finger`);
   }
   // Off its points a chart still holds the page; the tick numbers beside it scroll it, so a reader can get past.
   const board = page.locator(`#${swiped}-board`);
