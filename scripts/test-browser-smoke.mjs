@@ -1431,6 +1431,25 @@ const PAGES = [
     quiz: 'cf-convergents',
   },
   {
+    // Operator algebras, on the teaching patterns.
+    page: 'operator-algebras.html',
+    interact: [
+      { widget: 'w-oa-ellipse', drag: '[data-key="c0"]', by: [-30, 30] },
+      { widget: 'w-oa-radius', range: '#oa-c' },
+      { widget: 'w-oa-calculus', click: '#oa-f [data-v="q"]' },
+      { widget: 'w-oa-maps', click: '[data-key="x1"]' },
+      { widget: 'w-oa-cone', drag: '[data-key="z"]', by: [30, 30] },
+      { widget: 'w-oa-states', drag: '[data-key="z"]', by: [-40, 30] },
+      { widget: 'w-oa-gns', click: '[data-key="w3"]' },
+      { widget: 'w-oa-lines', range: '#oa-w' },
+      { widget: 'w-oa-commute', click: '[data-key="d0"]' },
+      { widget: 'w-oa-hotel', range: '#oa-d' },
+      { widget: 'w-oa-halving', range: '#oa-n' },
+      { widget: 'w-oa-folner', click: '#oa-g [data-v="F"]' },
+    ],
+    quiz: 'cstar-basics',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
