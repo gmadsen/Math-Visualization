@@ -38,12 +38,14 @@ Common pitfall: when renaming a section, its `id` attribute and the concept's `a
 
 ## Topic registration
 
-A new topic file must be registered in two places:
+A new topic file must be registered in three places:
 
 - **`concepts/index.json`** — the master list of topics. Drives bundle generation, `pathway.html`, and `search.html`.
 - **`concepts/sections.json`** — maps each topic to one of the 13 subjects (Logic & Foundations, Algebra & homological, Higher categories & toposes, Analysis, Probability & statistics, Geometry & topology, Number theory, Modular forms & L-functions, Algebraic geometry, Combinatorics & graph theory, Mathematical physics, Control theory & optimization, Learning theory & data science). `validate-concepts.mjs` fails if a registered topic is missing from `sections.json`; the page template also reads it for the page's `data-section`.
 
-`node scripts/new-topic.mjs <slug> <section>` does both registrations.
+- **`concepts/subjects.json`** — the areas of the Mathematics Subject Classification (MSC2020) the topic belongs to, the main one first: a class and a letter (`"14F"`), or the two digits alone for a class the file does not split. `validate-concepts.mjs` fails if a topic has none or a code is unknown; `stats-subjects.mjs` writes `audits/subject-coverage.md`, the areas no topic covers.
+
+`node scripts/new-topic.mjs <slug> <section>` does the first two; choose the subject codes by hand.
 
 If the new page is a **capstone**, also extend `concepts/capstones.json` with a capstone entry. Each capstone entry needs a `section` field (one of the subject names) — `pathway.html`'s goal picker lists goals by it (a field, then a goal in it).
 

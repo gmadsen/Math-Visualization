@@ -80,6 +80,8 @@ Banks without `hard` or `expert` keys keep behaving as before — nothing change
 { "type": "numeric", "q": "...", "answer": 5, "tol": 1e-6, "explain": "..." }
 ```
 
+The reader types a decimal (`-3`, `.5`, `1.2e-3`) or a fraction of two (`1/2`). In every question type with number boxes (`numeric`, `complex`, `guess-my-rule`) the whole entry must read as a number: anything else (`12xyz`, `1e`, `50%`, a blank) is not graded, and the question says which forms it takes.
+
 ### `complex` — `[re, im]` answer within absolute tolerance per component
 
 ```json

@@ -312,10 +312,10 @@ export const FIGURES = {
     height: 300,
     desc: 'The hyperbola xy = 1 and the line x + cy = u. The points where they meet are the points of the curve above u.',
     draw(fig) {
-      const P = fig.plane(145, 145, 31, 4.2), ci = fig.control('no-c', 0), co = fig.control('no-c-v'), ui = fig.control('no-u', 2), uo = fig.control('no-u-v'), c = () => +ci.value, u = () => +ui.value, A = () => above(c(), u()), change = () => { goals.update(); draw(); }; for (const el of [ci, ui]) el.addEventListener('input', change);
+      const P = fig.plane(145, 145, 30, 4.3), ci = fig.control('no-c', 0), co = fig.control('no-c-v'), ui = fig.control('no-u', 2), uo = fig.control('no-u-v'), c = () => +ci.value, u = () => +ui.value, A = () => above(c(), u()), change = () => { goals.update(); draw(); }; for (const el of [ci, ui]) el.addEventListener('input', change);
       function draw() {
         fig.clear(); co.textContent = 'c = ' + num(c()); uo.textContent = 'u = ' + num(u()); for (const s of [1, -1]) P.path(Array.from({ length: 61 }, (_, i) => { const x = 0.25 * 16 ** (i / 60); return /** @type {Pt} */ ([s * x, s / x]); }), { stroke: 'var(--blue)', 'stroke-width': 3 });
-        const y = c() ? [Math.max(-4.2, Math.min(4.2, (u() - 4.2) / c())), Math.max(-4.2, Math.min(4.2, (u() + 4.2) / c()))] : [-4.2, 4.2]; P.path(y.map((v) => /** @type {Pt} */ ([u() - c() * v, v])), { stroke: 'var(--green)', 'stroke-width': 2.5 }); for (const p of A().real) if (box(4.2)(p)) P.dot(p, 8, 'var(--yellow)');
+        const y = c() ? [Math.max(-4.3, Math.min(4.3, (u() - 4.3) / c())), Math.max(-4.3, Math.min(4.3, (u() + 4.3) / c()))] : [-4.3, 4.3]; P.path(y.map((v) => /** @type {Pt} */ ([u() - c() * v, v])), { stroke: 'var(--green)', 'stroke-width': 2.5 }); for (const p of A().real) if (box(4)(p)) P.dot(p, 8, 'var(--yellow)');
         const l = lines(fig, 310), k = (/** @type {number} */ x) => (Math.abs(x) === 1 ? '' : Math.abs(x)); l(44, `u = x${c() ? ` ${c() > 0 ? '+' : '−'} ${k(c())}y` : ''}`, bold('green')); l(80, `complex points above ${num(u())}: ${A().count}`, bold('yellow')); l(106, `real points: ${A().real.length}`); l(146, c() ? `x^2 − ux ${c() > 0 ? '+' : '−'} ${Math.abs(c())} = 0` : 'uy − 1 = 0', BOLD); l(172, c() ? 'x is integral over K[u]' : 'y is not integral over K[u]', bold(c() ? 'green' : 'pink'));
       }
       const setup = () => { ci.value = 0; ui.value = 2; }, now = () => `there ${A().count === 1 ? 'is' : 'are'} $${A().count}$ complex point${A().count === 1 ? '' : 's'} above $${u()}$.`;
@@ -339,7 +339,7 @@ export const FIGURES = {
       const P = fig.plane(290, 85, 1, 250, 78, true); /** @type {string[]} */ let on = []; const change = () => { goals.update(); draw(); }, C = () => components(on), NAME = ['the whole space', 'plane', 'line', 'point'], list = () => C().map((s) => (s.length ? `${NAME[s.length]} ${s.join(' = ')} = 0` : NAME[0])), dim = () => 3 - Math.min(...C().map((s) => s.length));
       function draw() {
         fig.clear(); panel(P, 250, 78); EQUATIONS.forEach((e, i) => { const x = -160 + 160 * (i % 3), y = 36 - 72 * Math.floor(i / 3), t = on.includes(e); cell(P, x, y, 140, 52, `${e} = 0`, t ? 'yellow' : null); P.tap(e, `the equation ${e} = 0`, t, corners(x - 70, y - 26, 140, 52), () => { on = t ? on.filter((v) => v !== e) : [...on, e]; change(); }); });
-        const L = list(); fig.write(290, 196, `${on.length} equation${on.length === 1 ? '' : 's'}, dimension ${dim()}`, { ...THICK, ...mid('yellow') }); L.forEach((s, i) => fig.write(290, 222 + 24 * i, s));
+        const L = list(); fig.write(290, 196, `${on.length} equation${on.length === 1 ? '' : 's'}, dimension ${dim()}`, { ...THICK, ...mid('yellow') }); [0, 1, 2].forEach((i) => fig.write(290, 222 + 24 * i, L[i] ?? '\u00a0')); // always three lines, so that a phone reserves room for them
       }
       const setup = () => { on = []; }, sizes = () => C().map((s) => s.length).sort().join(), now = () => `$${on.length}$ equation${on.length === 1 ? '' : 's'} and ${list().length === 1 ? 'one component' : `$${list().length}$ components`}, of dimension $${dim()}$ at most.`;
       const goals = fig.goals({

@@ -199,7 +199,7 @@ export const FIGURES = {
   },
   // Chord and tangent.
   chord: {
-    height: 320,
+    height: 320, last: 196,
     desc: 'The curve y² = x³ − 4x + 1 with two movable points P and Q, the line through them, its third point on the curve, and the reflection of this point.',
     draw(fig) {
       const xs = /** @type {Pt} */ ([-3, 5]), ys = /** @type {Pt} */ ([-6, 6]), G = stage(fig, TWO, 145, 145, 268, 276, xs, ys, TWO_AT), { K } = G, P0 = /** @type {Pt} */ ([-1, 2]), Q0 = /** @type {Pt} */ ([0, 1]); let p = P0, q = Q0;

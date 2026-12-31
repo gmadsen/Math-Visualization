@@ -1,0 +1,330 @@
+{
+  "topic": "electromagnetism",
+  "quizzes": {
+    "em-fields": {
+      "title": "Electric and magnetic fields",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A particle with $m=2$, $q=1$ and the speed $v=0.03$, far below that of light, moves at a right angle to a constant field $B=4$, and $E=0$. What is the radius of its circle?",
+          "answer": 0.015,
+          "tol": 1e-06,
+          "explain": "$r=\\tfrac{mv}{qB}=\\tfrac{0.06}4$.",
+          "hint": "Use the formula for the radius."
+        },
+        {
+          "type": "mcq",
+          "q": "Only a magnetic field acts on a particle. What stays constant?",
+          "choices": [
+            "its speed",
+            "its velocity",
+            "its place"
+          ],
+          "answer": 0,
+          "explain": "The force is always at a right angle to the motion. It does no work.",
+          "hint": "Compute $v\\cdot(v\\times B)$."
+        },
+        {
+          "type": "numeric",
+          "q": "Fields $E=1$ and $B=2$ are at a right angle to each other, and a charge flies at a right angle to both. At which speed can the two forces cancel?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "We need $qE=qvB$, so $v=\\tfrac EB$. This is how one selects particles of one speed.",
+          "hint": "Set the sizes of the two forces equal."
+        }
+      ]
+    },
+    "em-gauss": {
+      "title": "Gauss’s law for the electric flux",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Charges $5$, $-2$ and $4$ lie in a ball, and a charge $10$ lies outside. What is the flux of $E$ out of the ball?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "Only the charges inside count: $5-2+4$.",
+          "hint": "Which charges count?"
+        },
+        {
+          "type": "mcq",
+          "q": "How does the field of a long straight charged wire fall with the distance $r$?",
+          "choices": [
+            "like $\\tfrac1r$",
+            "like $\\tfrac1{r^2}$",
+            "it is constant"
+          ],
+          "answer": 0,
+          "explain": "The area of a tube around the wire grows like $r$, and the flux stays the same.",
+          "hint": "How does the area of a tube grow?"
+        },
+        {
+          "type": "mcq",
+          "q": "The flux out of a closed surface is $0$. What follows?",
+          "choices": [
+            "$E=0$ on the surface.",
+            "There are no charges inside.",
+            "The total charge inside is $0$."
+          ],
+          "answer": 2,
+          "explain": "There may be charges $1$ and $-1$ inside, and a field on the surface.",
+          "hint": "Think of an empty tube near a charged wire."
+        }
+      ]
+    },
+    "em-maxwell": {
+      "title": "Maxwell’s equations",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which equation says that there are no magnetic charges?",
+          "choices": [
+            "$\\operatorname{curl}E=-\\partial_tB$",
+            "$\\operatorname{div}E=\\rho$",
+            "$\\operatorname{div}B=0$"
+          ],
+          "answer": 2,
+          "explain": "Compare it with $\\operatorname{div}E=\\rho$. The right side would be the density of magnetic charge.",
+          "hint": "Which one is Gauss’s law for $B$?"
+        },
+        {
+          "type": "numeric",
+          "q": "The flux of $B$ through a loop falls evenly from $6$ to $2$ in the time $0.5$. What is the sum of $E$ along the loop during this time?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "It is minus the change per time: $-\\tfrac{2-6}{0.5}=8$.",
+          "hint": "Take care of the sign."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the term $\\partial_tE$ needed?",
+          "choices": [
+            "An experiment before Maxwell had shown it.",
+            "It makes the equations linear.",
+            "Without it, the law contradicts the conservation of charge."
+          ],
+          "answer": 2,
+          "explain": "$\\operatorname{div}\\operatorname{curl}B=0$ would force $\\operatorname{div}j=0$.",
+          "hint": "Think of the disc and the bag."
+        }
+      ]
+    },
+    "em-waves": {
+      "title": "Electromagnetic waves and polarisation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A light wave travels upward. In which directions can $E$ point?",
+          "choices": [
+            "only up and down",
+            "in all directions",
+            "in any horizontal direction"
+          ],
+          "answer": 2,
+          "explain": "Light swings at a right angle to the direction of travel.",
+          "hint": "What does $n\\cdot f=0$ say?"
+        },
+        {
+          "type": "numeric",
+          "q": "In a plane wave $|E|=0.3$ at some place and time. What is $|B|$ there, in our units?",
+          "answer": 0.3,
+          "tol": 1e-06,
+          "explain": "$B=n\\times E$ with a unit vector $n$ at a right angle to $E$.",
+          "hint": "How long is $n\\times E$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The two parts of $E$ are $\\cos t$ and $\\cos(t-90^\\circ)$. Which path does $E$ follow?",
+          "choices": [
+            "a line",
+            "a circle",
+            "an ellipse that is not a circle"
+          ],
+          "answer": 1,
+          "explain": "$\\cos(t-90^\\circ)=\\sin t$, and $(\\cos t,\\sin t)$ is a point on the unit circle.",
+          "hint": "Simplify $\\cos(t-90^\\circ)$."
+        }
+      ]
+    },
+    "em-energy": {
+      "title": "Energy and momentum of the field",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "At some point $|E|=2$ and $|B|=4$. What is the energy per volume there?",
+          "answer": 10,
+          "tol": 1e-06,
+          "explain": "$\\tfrac12(4+16)=10$.",
+          "hint": "Use the formula for $u$."
+        },
+        {
+          "type": "mcq",
+          "q": "A straight wire with resistance is heated by a current. From where does the energy enter the wire?",
+          "choices": [
+            "through its two ends",
+            "from the side, through the space around the wire",
+            "it is made in the wire"
+          ],
+          "answer": 1,
+          "explain": "$E$ points along the wire and $B$ around it, so $E\\times B$ points inward.",
+          "hint": "In which direction does $E\\times B$ point?"
+        },
+        {
+          "type": "mcq",
+          "q": "Light falls on a mirror and then on a black surface of the same size. Where is the pressure larger?",
+          "choices": [
+            "on the black surface",
+            "on the mirror",
+            "it is the same"
+          ],
+          "answer": 1,
+          "explain": "The mirror sends the light back. So the change of momentum is twice as large.",
+          "hint": "Compare a ball that sticks with a ball that bounces."
+        }
+      ]
+    },
+    "em-two-form": {
+      "title": "Maxwell’s equations as two equations for a two-form",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many components does a two-form have in five dimensions?",
+          "answer": 10,
+          "tol": 1e-06,
+          "explain": "$\\binom52=10$. Only in dimension $4$ do they fit to two vectors with three components each.",
+          "hint": "Choose two of the five coordinates."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does $d{*F}=J$ imply that charge is conserved?",
+          "choices": [
+            "Since $dd=0$, we have $dJ=0$.",
+            "Since $**F=-F$.",
+            "Since $dF=0$."
+          ],
+          "answer": 0,
+          "explain": "$dJ=0$ is the equation $\\partial_t\\rho+\\operatorname{div}j=0$.",
+          "hint": "Apply $d$ to both sides."
+        },
+        {
+          "type": "mcq",
+          "q": "In empty space $F$ is a solution with the fields $E$ and $B$. Which fields does the solution $*F$ have?",
+          "choices": [
+            "$-E$ as the electric and $-B$ as the magnetic field",
+            "$2E$ as the electric and $2B$ as the magnetic field",
+            "$-B$ as the electric and $E$ as the magnetic field"
+          ],
+          "answer": 2,
+          "explain": "Compare the formula for $*F$ with the one for $F$.",
+          "hint": "Which vector stands before $dt$ in $*F$?"
+        }
+      ]
+    },
+    "em-observer": {
+      "title": "Fields for a moving observer",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "One observer measures $E=5$ and $B=3$ at a right angle to each other. Another one sees no magnetic field. Which strength of $E$ does this observer measure?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$E^2-B^2=25-9=16$ is the same for both.",
+          "hint": "Use $|E|^2-|B|^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Is there an observer for whom a plane light wave is a purely electric field?",
+          "choices": [
+            "No.",
+            "Yes, one who flies toward it.",
+            "Yes, one who flies along with it."
+          ],
+          "answer": 0,
+          "explain": "$|E|^2-|B|^2=0$ for everyone. If $B=0$, then also $E=0$.",
+          "hint": "Which number is $0$ for light?"
+        },
+        {
+          "type": "numeric",
+          "q": "At rest $E=0$ and $B=2$ along $z$. An observer flies along $x$ with $v=0.6$, so $\\gamma=1.25$. How strong is the electric field for this observer?",
+          "answer": 1.5,
+          "tol": 1e-06,
+          "explain": "$E_2'=\\gamma(0-0.6\\cdot2)=-1.5$. The strength is $1.5$.",
+          "hint": "Use the formula for $E_2'$."
+        }
+      ]
+    },
+    "em-potentials": {
+      "title": "Electromagnetic potentials and gauge freedom",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which change of $A$ does not change the fields?",
+          "choices": [
+            "$A\\mapsto A+d\\chi$",
+            "$A\\mapsto2A$",
+            "$A\\mapsto A+x\\,dy$"
+          ],
+          "answer": 0,
+          "explain": "$d(A+d\\chi)=dA$. In the last case $B_3$ grows by $1$.",
+          "hint": "Apply $d$."
+        },
+        {
+          "type": "numeric",
+          "q": "The potential at rest is $\\varphi=3x+y^2$, with $\\vec A=0$. What is $E_2$, the second component of $E$, at $y=2$?",
+          "answer": -4,
+          "tol": 1e-06,
+          "explain": "$E=-\\nabla\\varphi=(-3,-2y,0)$.",
+          "hint": "Take minus the derivative in $y$."
+        },
+        {
+          "type": "mcq",
+          "q": "Outside a long coil $F=0$. Can the integral of $A$ along a loop around the coil be different from $0$?",
+          "choices": [
+            "No, since $dA=0$ there.",
+            "Yes, it is the magnetic flux in the coil.",
+            "Only if the loop is a circle."
+          ],
+          "answer": 1,
+          "explain": "The region outside has a hole. By Stokes the integral is the flux through the whole disc, and that includes the coil.",
+          "hint": "Use Stokes for the disc with the loop as its edge."
+        }
+      ]
+    },
+    "em-radiation": {
+      "title": "Radiation of an accelerated charge",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A charge doubles its acceleration. By which factor does the energy that it radiates per unit of time grow?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$P$ is proportional to $a^2$.",
+          "hint": "Look at Larmor’s formula."
+        },
+        {
+          "type": "mcq",
+          "q": "Which charge does not radiate?",
+          "choices": [
+            "one that moves in a circle with constant speed",
+            "one that moves with constant velocity",
+            "one that swings back and forth"
+          ],
+          "answer": 1,
+          "explain": "In a circle the direction of the velocity changes, and this is also an acceleration.",
+          "hint": "Which one has the acceleration $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does light from far away reach us at all, while the field of a charge at rest is soon too weak?",
+          "choices": [
+            "The field of light falls like $\\tfrac1r$, that of a charge at rest like $\\tfrac1{r^2}$.",
+            "Light is faster than the field of a charge.",
+            "Light does not become weaker."
+          ],
+          "answer": 0,
+          "explain": "So the energy through a sphere stays the same for light.",
+          "hint": "Compare how the two fields fall."
+        }
+      ]
+    }
+  }
+}

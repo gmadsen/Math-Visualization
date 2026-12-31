@@ -1,0 +1,351 @@
+{
+  "topic": "electromagnetism",
+  "title": "Electromagnetism",
+  "hero": "<section class=\"hero\">\n  <h1>One field, seen from many sides</h1>\n  <p class=\"sub\">Charges, magnets and light follow from four equations, and the four are really two. What is a field, why is there light, and what do observers with different speeds agree on?</p>\n</section>",
+  "sections": [
+    {
+      "id": "fields",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fields\">\n<h2>1. Two fields and one force</h2>\n<p>Rub a balloon on your hair, and it pulls the hair up without touching it. A compass needle turns, and nothing touches it either. Physics describes both with <strong>fields</strong>. At each point of space and at each time there are two vectors, the electric field $E$ and the magnetic field $B$. We notice them only through what they do. A particle with the charge $q$ and the velocity $v$ feels the <strong>Lorentz force</strong></p>\n$$F=q\\,(E+v\\times B).$$\n<p>The electric part pushes also a particle at rest. The magnetic part acts only on a moving particle, and always at a right angle to its motion. So a magnetic field changes the direction of a particle, but never its speed: $v\\cdot(v\\times B)=0$.</p>\n<p><strong>Example.</strong> Let $E=0$, let $B$ be constant, and let the particle with the mass $m$ move at a right angle to $B$. The force always has the size $qvB$ and points to one side. The path is a circle, and $\\tfrac{mv^2}r=qvB$ gives its radius:</p>\n$$r=\\frac{mv}{qB}.$$\n<p>One turn takes the time $\\tfrac{2\\pi r}v=\\tfrac{2\\pi m}{qB}$. The speed has cancelled: fast particles make larger circles in the same time. The first machines that accelerated particles in a circle were built on this fact. For speeds near that of light it fails, and one must correct for it.</p>\n<p>Where do the fields come from? From charges. A charge $q$ at rest makes the field that <strong>Coulomb</strong> measured in 1785. It points away from the charge if $q>0$ and toward it if $q\\lt0$, and at the distance $r$ it has the size</p>\n$$|E|=\\frac{|q|}{4\\pi r^2}.$$\n<p>The fields of several charges add up. That is why the theory is linear, and why one can solve so much of it.</p>\n<div class=\"note\"><strong>Units.</strong> We measure time in seconds and lengths in light-seconds, so the speed of light is $1$. We also choose the unit of charge such that no other constants appear. In the usual units (SI) there are two constants $\\varepsilon_0$ and $\\mu_0$, for example $|E|=\\tfrac q{4\\pi\\varepsilon_0r^2}$, and they are tied to the speed of light by $\\varepsilon_0\\mu_0=\\tfrac1{c^2}$.</div>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./ordinary-differential-equations.html#fields\">Slope fields and initial value problems</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#gauss\">Electromagnetism</a> · Gauss’s law for the electric flux</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-fields",
+          "html": "<div class=\"quiz\" data-concept=\"em-fields\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "gauss",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gauss\">\n<h2>2. Counting charge from outside</h2>\n<p>Take a closed surface and add up how much of $E$ goes out through it: at each point the part of $E$ in the direction $n$ straight out of the surface. This sum is the <strong>flux</strong>. For a sphere around one charge it is</p>\n$$\\frac q{4\\pi r^2}\\cdot4\\pi r^2=q.$$\n<p>The radius has cancelled, because the field falls exactly as fast as the sphere grows. <strong>Gauss’s law</strong> says that this is no accident of spheres. For every closed surface</p>\n$$\\int_{\\partial V}E\\cdot n\\,dA=\\text{the charge in }V.$$\n<p>In the figure there are two long straight wires with charges $+2$ and $-1$ per unit of length. We see them from the end. The surface is a tube around some part of space, and we see it as a circle. Now the flux is counted per unit of length.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "field-charts",
+          "params": {
+            "widgetId": "w-loop",
+            "mode": "loop",
+            "title": "What comes out of the loop",
+            "hint": "move the loop and change its size with the sliders; green arrows go out, pink arrows go in, and a longer arrow means a stronger field; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Each arrow depends on both charges. Their sum over the loop does not care about a charge outside, since what goes in on one side comes out on the other.</p>\n<p>The law is useful in two ways. First, with enough symmetry it gives the field without any integral. For a long wire with the charge $\\lambda$ per unit of length the field must point straight away from the wire, and its size depends only on the distance $r$. A tube of the length $1$ has the area $2\\pi r$, so $|E|=\\tfrac\\lambda{2\\pi r}$.</p>\n<p>Second, it has a local form. The <a href=\"./differential-forms.html#integration\">divergence theorem</a> turns the flux into an integral of $\\operatorname{div}E$ over $V$. The law holds for all $V$, however small, so</p>\n$$\\operatorname{div}E=\\rho,$$\n<p>where $\\rho$ is the charge per unit of volume. If nothing changes in time, then $E=-\\nabla\\varphi$ with a <strong>potential</strong> $\\varphi$, and the law becomes the equation $-\\Delta\\varphi=\\rho$. In empty space $\\varphi$ is a <a href=\"./harmonic-functions.html#maximum\">harmonic function</a>. It has no maximum and no minimum there. So the forces of charges at rest alone can never hold another charge in a stable place (Earnshaw, 1842). Such a place would need an extreme value of $\\varphi$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#integration\">Integration of forms over chains</a></li>\n    <li><a href=\"./harmonic-functions.html#laplace-equation\">Laplace's equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#maxwell\">Electromagnetism</a> · Maxwell’s equations</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-gauss",
+          "html": "<div class=\"quiz\" data-concept=\"em-gauss\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "maxwell",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"maxwell\">\n<h2>3. The four equations</h2>\n<p>In 1865 Maxwell put together what was known about both fields. In today’s form there are four equations. Each has a version for surfaces and loops, and a version for single points. Here $\\rho$ is the charge per volume and $j$ the current: its direction is that of the flow, and its size is the charge that passes through a unit of area per unit of time.</p>\n<table class=\"plain\"><thead><tr><th>in words</th><th>at a point</th></tr></thead><tbody>\n<tr><td>The flux of $E$ out of a closed surface is the charge inside.</td><td>$\\operatorname{div}E=\\rho$</td></tr>\n<tr><td>The flux of $B$ out of a closed surface is $0$. There are no magnetic charges.</td><td>$\\operatorname{div}B=0$</td></tr>\n<tr><td>The sum of $E$ along a loop is minus the change per time of the flux of $B$ through it.</td><td>$\\operatorname{curl}E=-\\partial_tB$</td></tr>\n<tr><td>The sum of $B$ along a loop is the current through it plus the change per time of the flux of $E$.</td><td>$\\operatorname{curl}B=j+\\partial_tE$</td></tr>\n</tbody></table>\n<p>The third equation is Faraday’s discovery, and it runs many generators: turn a magnet near a loop of wire, and a current flows. In the last equation the part with $j$ was known from Ampère. The part $\\partial_tE$ is Maxwell’s own. Nobody had measured it. He came to it through a mechanical model. Today we see a better reason: without it the law contradicts itself. Here is the argument with a wire that is cut and ends in two plates.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-current",
+            "title": "The missing term",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 322 130",
+            "steps": [
+              {
+                "title": "A wire with a gap",
+                "body": "A current $I$ flows onto the left plate and away from the right plate. The old law says: the sum of $B$ along the loop is the current through a surface that has the loop as its edge. It does not say which surface.",
+                "svgInner": "<path d=\"M8,66H150M196,66H312\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.5\"/><path d=\"M150,42V90M196,42V90\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\"/><path d=\"M22,60L32,66L22,72M268,60L278,66L268,72\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.5\"/><ellipse cx=\"70\" cy=\"66\" rx=\"9\" ry=\"32\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><text x=\"70\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">loop</text><text x=\"27\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">I</text><text x=\"273\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">I</text>"
+              },
+              {
+                "title": "The disc",
+                "body": "Take the flat disc in the loop. The wire goes through it, so the sum of $B$ along the loop is $I$.",
+                "svgInner": "<ellipse cx=\"70\" cy=\"66\" rx=\"9\" ry=\"32\" fill=\"var(--yellow)\" fill-opacity=\"0.35\"/><path d=\"M8,66H150M196,66H312\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.5\"/><path d=\"M150,42V90M196,42V90\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\"/><path d=\"M22,60L32,66L22,72M268,60L278,66L268,72\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.5\"/><ellipse cx=\"70\" cy=\"66\" rx=\"9\" ry=\"32\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><text x=\"70\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">loop</text><text x=\"27\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">I</text><text x=\"273\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">I</text><text x=\"70\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">disc</text>",
+                "ask": {
+                  "prompt": "How much current passes through the disc?",
+                  "options": [
+                    "$0$",
+                    "$I$",
+                    "$2I$"
+                  ],
+                  "answer": 1,
+                  "why": "The wire meets the disc once."
+                }
+              },
+              {
+                "title": "The bag",
+                "body": "Now pull the surface out into a bag that passes between the plates. It has the same edge. But no charge crosses the gap, so the sum of $B$ along the same loop would be $0$. The old law contradicts itself.",
+                "svgInner": "<path d=\"M70,34H146Q172,34 172,60V72Q172,98 146,98H70\" fill=\"var(--violet)\" fill-opacity=\"0.12\"/><path d=\"M70,34H146Q172,34 172,60V72Q172,98 146,98H70\" fill=\"none\" stroke=\"var(--violet)\" stroke-width=\"2\"/><path d=\"M8,66H150M196,66H312\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.5\"/><path d=\"M150,42V90M196,42V90\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\"/><path d=\"M22,60L32,66L22,72M268,60L278,66L268,72\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.5\"/><ellipse cx=\"70\" cy=\"66\" rx=\"9\" ry=\"32\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><text x=\"70\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">loop</text><text x=\"27\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">I</text><text x=\"273\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">I</text><text x=\"128\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))\">bag</text>",
+                "ask": {
+                  "prompt": "How much current passes through the bag?",
+                  "options": [
+                    "$0$",
+                    "$I$",
+                    "$-I$"
+                  ],
+                  "answer": 0,
+                  "why": "The bag does not meet the wire. It passes through the empty gap."
+                }
+              },
+              {
+                "title": "What does pass through",
+                "body": "Disc and bag together enclose the left plate. If its charge is $Q$, the flux of $E$ out of them is $Q$, and it grows by $\\tfrac{dQ}{dt}=I$ per unit of time. So add to the current the change of the flux of $E$: then disc and bag give the same result.",
+                "svgInner": "<path d=\"M70,34H146Q172,34 172,60V72Q172,98 146,98H70\" fill=\"var(--violet)\" fill-opacity=\"0.12\"/><path d=\"M70,34H146Q172,34 172,60V72Q172,98 146,98H70\" fill=\"none\" stroke=\"var(--violet)\" stroke-width=\"2\"/><path d=\"M154,48H191M185,44L191,48L185,52\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><path d=\"M154,60H191M185,56L191,60L185,64\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><path d=\"M154,72H191M185,68L191,72L185,76\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><path d=\"M154,84H191M185,80L191,84L185,88\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"1.8\"/><path d=\"M8,66H150M196,66H312\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.5\"/><path d=\"M150,42V90M196,42V90\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\"/><path d=\"M22,60L32,66L22,72M268,60L278,66L268,72\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.5\"/><ellipse cx=\"70\" cy=\"66\" rx=\"9\" ry=\"32\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><text x=\"70\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">loop</text><text x=\"27\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">I</text><text x=\"273\" y=\"50\" font-size=\"14\" text-anchor=\"middle\">I</text><text x=\"128\" y=\"24\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))\">bag</text><text x=\"218\" y=\"38\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">E</text>",
+                "ask": {
+                  "prompt": "Something in the gap grows at exactly the rate $I$. What?",
+                  "options": [
+                    "the number of charges in the gap",
+                    "the width of the gap",
+                    "the flux of $E$ through the bag, if we neglect the field outside the gap"
+                  ],
+                  "answer": 2,
+                  "why": "By Gauss’s law the flux is the charge on the plate."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-current"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For points the same argument is one line. The divergence of a curl is always $0$. So the last equation gives $0=\\operatorname{div}j+\\partial_t\\operatorname{div}E$, that is,</p>\n$$\\partial_t\\rho+\\operatorname{div}j=0.$$\n<p>Charge is never lost: if it becomes less in some region, it has flowed out. Without $\\partial_tE$ we would get $\\operatorname{div}j=0$, and no plate could ever be charged.</p>\n<p>The first two equations contain no time derivative. They are conditions on the state at one moment. If they hold at the time $0$, then the other two and the conservation of charge keep them true for all times.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-maxwell",
+          "html": "<div class=\"quiz\" data-concept=\"em-maxwell\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#waves\">Electromagnetism</a> · Electromagnetic waves and polarisation</div>\n    <div><a href=\"./electromagnetism.html#two-form\">Electromagnetism</a> · Maxwell’s equations as two equations for a two-form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "waves",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"waves\">\n<h2>4. Light</h2>\n<p>Now look at empty space, with $\\rho=0$ and $j=0$. A changing $B$ makes an $E$, and a changing $E$ makes a $B$. Can the two keep each other going without any charge? Take the curl of the third equation and put in the fourth:</p>\n$$\\operatorname{curl}\\operatorname{curl}E=-\\partial_t\\operatorname{curl}B=-\\partial_t^2E.$$\n<p>For every vector field $\\operatorname{curl}\\operatorname{curl}E=\\nabla\\operatorname{div}E-\\Delta E$, and here $\\operatorname{div}E=0$. So each component of $E$, and in the same way of $B$, satisfies the <a href=\"./partial-differential-equations.html#wave\">wave equation</a></p>\n$$\\partial_t^2E=\\Delta E.$$\n<p>Waves of the fields travel through empty space with the speed $1$, or in the usual units with $\\tfrac1{\\sqrt{\\varepsilon_0\\mu_0}}$. Both constants can be measured with batteries and coils on a table. The number that came out was the known speed of light, about $300\\,000$ km per second. Maxwell concluded that light is such a wave. In 1887 and 1888 Hertz made waves of this kind with sparks and wires.</p>\n<p>The simplest solutions are <strong>plane waves</strong>. With a unit vector $n$ for the direction of travel,</p>\n$$E=f(n\\cdot x-t),\\qquad B=n\\times E,\\qquad n\\cdot f=0.$$\n<p>The first and the third equation force the last two conditions, up to fields that do not change in time. So $E$, $B$ and $n$ are at right angles to each other, and $E$ and $B$ are equally strong. Light shakes sideways, not forward and back.</p>\n<p>Sideways means in a plane, and a plane has two directions. If the wave comes straight at us, with one frequency, then the two parts of $E$ at one place are two swings of the same speed. In the figure they are $a\\cos t$ and $\\cos(t-\\delta)$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "field-charts",
+          "params": {
+            "widgetId": "w-polar",
+            "mode": "polar",
+            "title": "How light swings",
+            "hint": "change the first part and the delay with the sliders; the spokes show the field at equal steps of time; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>This is the <strong>polarisation</strong> of light. A filter in sunglasses lets through only one direction of $E$. Light reflected by water swings mostly from side to side, and so the glasses remove the glare. The general path is an ellipse. In the language of <a href=\"./linear-algebra.html#singular\">linear algebra</a> it is the image of a circle under a $2\\times2$ matrix, and its two half axes are the singular values.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#wave\">Wave equation and d'Alembert</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#energy\">Electromagnetism</a> · Energy and momentum of the field</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-waves",
+          "html": "<div class=\"quiz\" data-concept=\"em-waves\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"energy\">\n<h2>5. Energy in empty space</h2>\n<p>Sunlight warms our skin. It has come through empty space for eight minutes, so on the way the energy was in the fields. How much is where, and where does it go? Let</p>\n$$u=\\tfrac12\\left(|E|^2+|B|^2\\right),\\qquad S=E\\times B.$$\n<div class=\"note\"><strong>Theorem</strong> (Poynting, 1884). From Maxwell’s equations follows\n$$\\partial_tu+\\operatorname{div}S=-\\,j\\cdot E.$$</div>\n<p><strong>Proof.</strong> The two equations with a time derivative give</p>\n$$\\partial_tu=E\\cdot\\partial_tE+B\\cdot\\partial_tB=E\\cdot(\\operatorname{curl}B-j)-B\\cdot\\operatorname{curl}E.$$\n<p>And for all vector fields $\\operatorname{div}(E\\times B)=B\\cdot\\operatorname{curl}E-E\\cdot\\operatorname{curl}B$. Add the two. $\\square$</p>\n<p>Read it as an account. $j\\cdot E$ is the work per time and volume that the field does on the charges. Whatever $u$ loses either goes into this work or flows away, and $S$ is the flow: energy per area and time. So $u$ is the energy of the field per volume.</p>\n<p><strong>Example.</strong> In a plane wave $|B|=|E|$, so $u=|E|^2$, and $S=E\\times(n\\times E)=|E|^2\\,n$. The energy moves in the direction $n$ with the speed $1$, as it should.</p>\n<p><strong>Example.</strong> A current flows through a straight wire with resistance and heats it. At its surface $E$ has a part along the wire, and $B$ goes around it. This part of $E$ gives an $S=E\\times B$ that points into the wire, from the side. The energy that becomes heat does not come through the wire. It comes through the space around it.</p>\n<p>Fields also carry momentum, $S$ per unit of volume in our units. So light pushes. At the earth, above the air, sunlight brings about $1361$ watts per square metre. Divided by the speed of light this is a pressure of about $4.5$ millionths of a newton per square metre on a black surface, and twice as much on a mirror. It is tiny, but it drives solar sails, and it helps to bend the tails of comets away from the sun.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-energy",
+          "html": "<div class=\"quiz\" data-concept=\"em-energy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#radiation\">Electromagnetism</a> · Radiation of an accelerated charge</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "two-form",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"two-form\">\n<h2>6. Two equations instead of four</h2>\n<p>The equations with $\\operatorname{curl}$ and $\\operatorname{div}$ hide something. In <a href=\"./special-relativity.html#minkowski\">special relativity</a> space and time are parts of one four-dimensional space. What single object on it are $E$ and $B$ together? They have six components. A vector in four dimensions has four, but a <a href=\"./differential-forms.html#wedge\">two-form</a> has $\\binom42=6$. So we put</p>\n$$F=(E_1\\,dx+E_2\\,dy+E_3\\,dz)\\wedge dt+B_1\\,dy\\wedge dz+B_2\\,dz\\wedge dx+B_3\\,dx\\wedge dy.$$\n<p>This fits what the fields are for. We integrate $B$ over surfaces and $E$ along curves, and with the time added also $E\\wedge dt$ belongs to a surface. Now compute $dF$. The parts without $dt$ give $\\operatorname{div}B$, and the parts with $dt$ give $\\partial_tB+\\operatorname{curl}E$. So two of Maxwell’s equations say together</p>\n$$dF=0.$$\n<p>For the other two we need the metric, here with the signs $-+++$ and the order $t,x,y,z$. The <strong>Hodge star</strong> takes each two-form to the one at a right angle to it: $*(dx\\wedge dt)=dy\\wedge dz$ and $*(dy\\wedge dz)=-dx\\wedge dt$, and in the same way for the others. So</p>\n$$*F=E_1\\,dy\\wedge dz+E_2\\,dz\\wedge dx+E_3\\,dx\\wedge dy-(B_1\\,dx+B_2\\,dy+B_3\\,dz)\\wedge dt.$$\n<p>The star puts $E$ in the place of $B$, and $-B$ in the place of $E$. Charge and current become a three-form,</p>\n$$J=\\rho\\,dx\\wedge dy\\wedge dz-(j_1\\,dy\\wedge dz+j_2\\,dz\\wedge dx+j_3\\,dx\\wedge dy)\\wedge dt,$$\n<p>and the other two equations are</p>\n$$d{*F}=J.$$\n<div class=\"note\">Maxwell’s equations are $dF=0$ and $d{*F}=J$.</div>\n<p>Three facts are now easy to see:</p>\n<ul>\n<li><strong>Charge is conserved.</strong> Since $dd=0$, we have $dJ=0$, and this is $\\partial_t\\rho+\\operatorname{div}j=0$. The long argument of section 3 is one symbol.</li>\n<li><strong>All observers agree.</strong> $d$ needs no coordinates, and the star needs only the metric and the order of the axes, right-handed or left-handed. So a change of the observer that keeps both also keeps the equations. A moving observer does. The same two lines are true in the curved space of <a href=\"./general-relativity.html#spacetime\">general relativity</a>.</li>\n<li><strong>There is a symmetry.</strong> In empty space, with $J=0$, if $F$ is a solution then so is $*F$. This works because $**F=-F$. It puts $-B$ for $E$ and $E$ for $B$. With charges the symmetry is broken, because nobody has found a magnetic charge.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#d\">Exterior derivative</a></li>\n    <li><a href=\"./special-relativity.html#minkowski\">Minkowski metric and the spacetime interval</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#potentials\">Electromagnetism</a> · Electromagnetic potentials and gauge freedom</div>\n    <div><a href=\"./electromagnetism.html#observer\">Electromagnetism</a> · Fields for a moving observer</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-two-form",
+          "html": "<div class=\"quiz\" data-concept=\"em-two-form\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"observer\">\n<h2>7. Electric for you, magnetic for me</h2>\n<p>A charge flies past a magnet. We say: it moves, and the magnetic field bends its path. Now fly along with the charge. For you it is at rest, so $v\\times B=0$, and yet it is pushed. So you must say: there is an electric field. Einstein began his paper of 1905 with a puzzle of this kind.</p>\n<p>The two-form answers it. An observer who moves with the speed $v$ along the $x$ axis uses the coordinates $t'$, $x'$ of a <a href=\"./special-relativity.html#lorentz\">Lorentz transformation</a>. Write the same $F$ in them, with $\\gamma=\\tfrac1{\\sqrt{1-v^2}}$, and read off the new components:</p>\n$$\\begin{aligned}E_1'&=E_1,&E_2'&=\\gamma(E_2-vB_3),&E_3'&=\\gamma(E_3+vB_2),\\\\B_1'&=B_1,&B_2'&=\\gamma(B_2+vE_3),&B_3'&=\\gamma(B_3-vE_2).\\end{aligned}$$\n<p>So “electric” and “magnetic” are like “in front” and “on the left”. They depend on who looks. In the figure $E$ points along $y$ with the size $1$, and $B$ along $z$. The curve shows what the observers with speeds from $-0.8$ to $0.8$ measure.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "field-charts",
+          "params": {
+            "widgetId": "w-observer",
+            "mode": "observer",
+            "title": "The same field, other observers",
+            "hint": "choose the magnetic field at rest and the speed of the observer with the sliders; the violet point is the observer at rest; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>What do all agree on? From $F$ one can make two numbers at each point that need no coordinates:</p>\n$$F\\wedge{*F}=(|B|^2-|E|^2)\\,dt\\wedge dx\\wedge dy\\wedge dz,\\qquad F\\wedge F=-2\\,(E\\cdot B)\\,dt\\wedge dx\\wedge dy\\wedge dz.$$\n<p>So $|E|^2-|B|^2$ and $E\\cdot B$ are the same for everyone. In a plane wave both are $0$. Therefore light is light for all observers: no speed makes it purely electric or purely magnetic. If you run after it, it only becomes weaker and redder. If $E\\cdot B=0$ and the fields are not equally strong, some observer sees only one of them.</p>\n<p><strong>Example.</strong> A wire has as many positive as negative charges, and the negative ones flow. If we neglect its resistance, it has a magnetic field outside but no electric one. A charge outside that moves along with the flow is pulled or pushed by the magnetic field. In its own system it is at rest, and there it sees an electric field. The distances between moving charges are <a href=\"./special-relativity.html#time-length\">shortened</a>, by a different amount for the two kinds, and so for this observer the wire is charged. On average the electrons in a wire drift by less than a few millimetres per second. We notice the effect only because there are so many of them.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./special-relativity.html#lorentz\">Lorentz transformations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-observer",
+          "html": "<div class=\"quiz\" data-concept=\"em-observer\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "potentials",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"potentials\">\n<h2>8. Potentials</h2>\n<p>Since $dF=0$, the <a href=\"./differential-forms.html#deRham\">Poincaré lemma</a> gives a one-form $A$ with $F=dA$, at least in any region without holes. Write $A=-\\varphi\\,dt+A_1dx+A_2dy+A_3dz$, and let $\\vec A=(A_1,A_2,A_3)$. Then $F=dA$ says</p>\n$$E=-\\nabla\\varphi-\\partial_t\\vec A,\\qquad B=\\operatorname{curl}\\vec A.$$\n<p>Half of Maxwell’s equations are now true automatically. The price is that $A$ is not unique. For every function $\\chi$ the form $A+d\\chi$ gives the same $F$, since $dd\\chi=0$. This freedom is called a <strong>gauge</strong>. One can use it to make the other half simple. Choose $A$ with $\\partial_t\\varphi+\\operatorname{div}\\vec A=0$. Then $d{*dA}=J$ splits into four separate wave equations:</p>\n$$(\\partial_t^2-\\Delta)\\,\\varphi=\\rho,\\qquad(\\partial_t^2-\\Delta)\\,\\vec A=j.$$\n<p>There is also a principle behind it, as for <a href=\"./hamiltonians-classical-mechanics.html#noether\">mechanics</a>. The equation $d{*dA}=J$ says exactly that small changes of $A$ that vanish near the edge of the region do not change, to first order, the integral</p>\n$$\\int\\left(-\\tfrac12\\,dA\\wedge{*dA}+A\\wedge J\\right).$$\n<p>Replace $A$ by $A+d\\chi$. The first term does not notice, and the second changes only by terms at the edge if $dJ=0$. So the freedom of the gauge and the conservation of charge are two sides of one fact.</p>\n<p>Is $A$ only a tool? Take a long coil. Inside is a magnetic field, and outside $F=0$. But the space outside has a hole, and around it $A$ need not be $d\\chi$. Its integral along a loop around the coil is the flux $\\Phi$ inside. In quantum mechanics a particle with the charge $q$ on the two sides of the coil gets two phases that differ by $q\\,\\Phi$, with $\\hbar=1$. This shifts the stripes on a screen, although the particle never meets the field. Ehrenberg and Siday described this in 1949, Aharonov and Bohm in 1959, and it was observed from 1960 on. One sees only the phase $e^{iq\\Phi}$. So nature knows the integrals of $A$ along loops, up to multiples of $\\tfrac{2\\pi}q$, and nothing more. This is where <a href=\"./gauge-theory.html#principal-bundles-connections\">gauge theory</a> begins.</p>\n<p>The same thought has a famous consequence. Suppose there were one magnetic charge $g$ somewhere. Then on a sphere around it $F$ is closed, but it is not $dA$, because the flux $g$ is not $0$. Dirac showed in 1931 that quantum mechanics allows this only if $\\tfrac{qg}{2\\pi}$ is a whole number for every electric charge $q$. A single magnetic charge in the universe would explain why all electric charges are multiples of one unit.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./electromagnetism.html#radiation\">Electromagnetism</a> · Radiation of an accelerated charge</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-potentials",
+          "html": "<div class=\"quiz\" data-concept=\"em-potentials\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "radiation",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"radiation\">\n<h2>9. How to make light</h2>\n<p>Now solve the wave equation for $\\varphi$ with a given $\\rho$. If nothing moves, the answer is Coulomb’s: add up $\\tfrac1{4\\pi r}$ for all charges. If they move, only one thing changes in the integral over the density $\\rho$. The news needs time:</p>\n$$\\varphi(x,t)=\\int\\frac{\\rho\\bigl(y,\\;t-|x-y|\\bigr)}{4\\pi\\,|x-y|}\\,dy.$$\n<p>This is the <strong>retarded potential</strong>. At each place $y$ the charge counts that was there when the news left. For $\\vec A$ there is the same formula with $j$. For a single moving charge the integral is not simply $\\tfrac q{4\\pi r}$ with the old place. There is one more factor, $\\tfrac1{1-v_r}$, where $v_r$ is the part of its velocity toward us: a charge that comes toward us is counted for longer.</p>\n<p>What does this look like? A charge was at rest at $0$ for a long time. At the time $0$ it gets a sudden push and then moves on with the speed $v$. Outside the circle with the radius $t$ nobody knows about it yet. There the field lines still come from the old place. Inside they come from the place where the charge is now. No line can end in empty space, since $\\operatorname{div}E=0$, so the ends must be joined along the circle.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "field-charts",
+          "params": {
+            "widgetId": "w-news",
+            "mode": "news",
+            "title": "The news of a push",
+            "hint": "change the speed and the time with the sliders; yellow pieces join the lines on the ring; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The yellow pieces are light. They run outward with the speed $1$, and the field in them points along the ring, at a right angle to the direction of travel. How strong is it? In a push that lasts a short but fixed time the ring has a fixed width, while the yellow pieces grow in proportion to $r$. So in the ring the ratio of the sideways field to the field outward grows like $r$. The field outward falls like $\\tfrac1{r^2}$, and so the sideways field falls only like $\\tfrac1r$:</p>\n$$|E_{\\text{light}}|=\\frac{q\\,a\\,\\sin\\theta}{4\\pi r},$$\n<p>for speeds much smaller than $1$. Here $a$ is the acceleration at the time when the news left, and $\\theta$ is the angle to it. Straight ahead there is no light.</p>\n<p>The energy flow is $|E|^2\\sim\\tfrac1{r^2}$, and a sphere has the area $4\\pi r^2$. So the energy that crosses a large sphere does not depend on its radius. It has left for good. The integral of $\\sin^2\\theta$ over the unit sphere is $\\tfrac{8\\pi}3$, and the energy lost per unit of time is <strong>Larmor’s formula</strong></p>\n$$P=\\frac{q^2a^2}{16\\pi^2}\\cdot\\frac{8\\pi}3=\\frac{q^2a^2}{6\\pi}.$$\n<p>A charge with a constant velocity does not shine, and an accelerated one does. This explains much of what we see:</p>\n<ul>\n<li>In an antenna electrons swing back and forth. If the antenna is short, the waves are strongest at a right angle to it.</li>\n<li>Sunlight makes the electrons in the air swing. They are bound to their molecules, and light is slower than their own swing. So for the same $E$ they move equally far at each frequency $\\omega$. The acceleration then grows like $\\omega^2$, and $P$ grows like $\\omega^4$. Blue is scattered much more than red, and the sky is blue (Rayleigh).</li>\n<li>An electron that circles around an atomic nucleus is accelerated all the time. By this formula it should lose its energy and fall into the nucleus in about $10^{-11}$ seconds. Atoms exist, so the theory cannot be complete. The answer was <a href=\"./schrodinger-equation.html\">quantum mechanics</a>.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./special-relativity.html#causality\">Causality, light cones, and the relativity of simultaneity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "em-radiation",
+          "html": "<div class=\"quiz\" data-concept=\"em-radiation\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
