@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1695-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1758-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -59,11 +59,13 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Permutation groups and finite simple groups](https://gmadsen.github.io/Math-Visualization/permutation-groups.html) — groups given by moves, blocks, multiply transitive groups, Jordan's theorem, stabiliser chains, wreath products, transfer, the classification and its uses
 - [Category theory](https://gmadsen.github.io/Math-Visualization/category-theory.html) — objects, arrows, functors, Yoneda, adjunctions
 - [Representation theory](https://gmadsen.github.io/Math-Visualization/representation-theory.html) — characters, orthogonality, $\mathfrak{sl}_2$
+- [Quiver representations](https://gmadsen.github.io/Math-Visualization/quiver-representations.html) — representations of a quiver, bars of a chain, path algebras, the Tits form, Gabriel's theorem, reflection functors, Auslander–Reiten quivers, tame and wild quivers, the finitistic dimension conjecture
 - [Commutative algebra](https://gmadsen.github.io/Math-Visualization/commutative-algebra.html) — ideals, localization, tensor, flatness
 - [Homological algebra](https://gmadsen.github.io/Math-Visualization/homological.html) — chain complexes, Ext, Tor, spectral sequences
 - [Derived categories](https://gmadsen.github.io/Math-Visualization/derived-categories.html) — $K(\mathcal{A}) \to D(\mathcal{A})$, triangulated structure, derived functors, $t$-structures
 - [Group cohomology](https://gmadsen.github.io/Math-Visualization/group-cohomology.html) — bar resolution, $H^0=M^G$ → $H^1$ crossed homs (Hilbert 90) → $H^2$ extensions; Galois cohomology + Brauer
 - [Lie algebras](https://gmadsen.github.io/Math-Visualization/lie-algebras.html) — Lie brackets, Killing form, Cartan subalgebras, root systems, Dynkin classification
+- [Linear algebraic groups](https://gmadsen.github.io/Math-Visualization/linear-algebraic-groups.html) — matrix groups given by equations, the Jordan decomposition, orbits, tori and weights, Borel's fixed point theorem, the Bruhat decomposition, roots, the classification of semisimple groups, and other fields
 - [Galois cohomology and Brauer groups](https://gmadsen.github.io/Math-Visualization/galois-cohomology-and-brauer.html) — $H^1$ cocycles, Brauer $\mathrm{Br}(k)$, Skolem–Noether, central simple algebras
 - [Quaternions, octonions, and division algebras](https://gmadsen.github.io/Math-Visualization/quaternions-octonions-and-division-algebras.html) — $\mathbb{H}$, $\mathbb{O}$, Hurwitz's theorem, composition algebras
 - [Quantum groups](https://gmadsen.github.io/Math-Visualization/quantum-groups.html) — Drinfeld–Jimbo $U_q(\mathfrak{g})$, $R$-matrices, $q$-Yang–Baxter, ribbon categories
@@ -81,6 +83,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Simplicial sets and the nerve](https://gmadsen.github.io/Math-Visualization/simplicial-sets-and-nerve.html) — $\Delta$, geometric realization, nerve $N(C)$, Kan complexes, inner-horn filling
 - [∞-categories (quasi-categories)](https://gmadsen.github.io/Math-Visualization/infinity-categories.html) — Joyal's model, $h(\mathcal{C})$, ∞-functors / limits / adjunctions / Kan extensions
 - [Cocartesian fibrations & the Grothendieck construction](https://gmadsen.github.io/Math-Visualization/cocartesian-fibrations.html) — left/right/cocartesian fibrations, straightening ↔ functors $\mathcal{B} \to \mathrm{Cat}_\infty$
+- [Operads](https://gmadsen.github.io/Math-Visualization/operads.html) — partial compositions, algebras over an operad, free operads and trees, associahedra and A-infinity structures, the Eckmann–Hilton argument, little discs and loop spaces, Koszul duality, homotopy transfer, the Grothendieck–Teichmüller group
 - [∞-topoi (Lurie)](https://gmadsen.github.io/Math-Visualization/infinity-topoi.html) — accessible left-exact localization, ∞-Giraud, hypercompletion, internal HoTT — capstone
 
 ### Analysis
@@ -116,18 +119,18 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 
 ### Probability & statistics
 - [Probability theory](https://gmadsen.github.io/Math-Visualization/probability-theory.html) — measure-theoretic foundations, expectation, independence, limit theorems, characteristic functions
-- [Stochastic processes and martingales](https://gmadsen.github.io/Math-Visualization/stochastic-processes-and-martingales.html) — filtrations, Markov chains, martingale convergence, optional stopping
+- [Stochastic processes and martingales](https://gmadsen.github.io/Math-Visualization/stochastic-processes-and-martingales.html) — what a player knows, fair games, when to stop, walks between two walls, Doob\'s theorems, martingales made of Brownian motion
 - [Stochastic calculus](https://gmadsen.github.io/Math-Visualization/stochastic-calculus.html) — Brownian motion, Itô integral, SDEs, Girsanov, Feynman–Kac
 - [Stochastic PDEs](https://gmadsen.github.io/Math-Visualization/stochastic-pdes.html) — space-time white noise, the stochastic heat equation, mild solutions, roughness and scaling, multiplicative noise, the KPZ equation, Wick renormalization, regularity structures, stochastic quantization
-- [Random walks and mixing](https://gmadsen.github.io/Math-Visualization/random-walks-and-mixing.html) — recurrence, return times, mixing time, spectral gap, expander mixing
+- [Random walks and mixing](https://gmadsen.github.io/Math-Visualization/random-walks-and-mixing.html) — transition matrices, stationary distributions, mixing time, spectral gap, coupling, Markov chain Monte Carlo
 - [Percolation](https://gmadsen.github.io/Math-Visualization/percolation.html) — critical probability, path counting and the Peierls argument, trees and branching processes, duality and the value one half, the giant component, universality
 - [Queueing theory](https://gmadsen.github.io/Math-Visualization/queueing-theory.html) — Lindley's recursion, Little's law, Poisson arrivals and the bus paradox, M/M/1 and M/M/c, Erlang's loss formula, Pollaczek–Khinchine, shortest job first, Burke's and Jackson's theorems
 - [Extreme value theory](https://gmadsen.github.io/Math-Visualization/extreme-value-theory.html) — the law of a maximum, records, the Gumbel limit, the Fisher–Tippett–Gnedenko theorem, domains of attraction, return periods, peaks over a threshold, one big jump, the extremal index
 - [Information theory](https://gmadsen.github.io/Math-Visualization/information-theory.html) — entropy, KL divergence, mutual information, Shannon coding, AEP, Fisher–Cramér–Rao
-- [Large deviations](https://gmadsen.github.io/Math-Visualization/large-deviations.html) — Cramér, Sanov, Varadhan's lemma, rate functions
+- [Large deviations](https://gmadsen.github.io/Math-Visualization/large-deviations.html) — Cramér, Sanov, Gärtner–Ellis, rate functions, rare paths
 - [Mathematical statistics](https://gmadsen.github.io/Math-Visualization/mathematical-statistics.html) — sufficiency, MLE, Cramér–Rao, asymptotic normality, hypothesis tests
 - [Linear models and the design of experiments](https://gmadsen.github.io/Math-Visualization/linear-models.html) — least squares as a projection, the Gauss–Markov theorem, error bars, several predictors, leverage, analysis of variance, shrinkage, planning experiments
-- [High-dimensional geometry](https://gmadsen.github.io/Math-Visualization/high-dimensional-geometry.html) — concentration of measure, Johnson–Lindenstrauss, isoperimetry, random projections
+- [High-dimensional geometry](https://gmadsen.github.io/Math-Visualization/high-dimensional-geometry.html) — where the volume of a ball lies, almost round slices of a cube, random projections (Johnson–Lindenstrauss), concentration of measure
 - [Random matrix theory](https://gmadsen.github.io/Math-Visualization/random-matrix-theory.html) — eigenvalue statistics of large random matrices: Wigner's semicircle, Marchenko–Pastur, Tracy–Widom universality, Voiculescu's free probability, and the Katz–Sarnak dictionary between $L$-function families and random-matrix ensembles.
 - [Computational molecular biology](https://gmadsen.github.io/Math-Visualization/computational-molecular-biology.html) — sequence alignment (Needleman–Wunsch, Smith–Waterman), suffix arrays and the Burrows–Wheeler transform, HMMs and Viterbi, phylogenetic inference (UPGMA, neighbor-joining, Felsenstein pruning), the coalescent in inference, RNA secondary-structure DP, and protein contact maps
 
@@ -142,11 +145,13 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Riemann surfaces](https://gmadsen.github.io/Math-Visualization/riemann-surfaces.html) — branched covers, uniformization
 - [Characteristic classes](https://gmadsen.github.io/Math-Visualization/characteristic-classes.html) — Stiefel–Whitney, Chern, Pontryagin, Euler; obstruction theory
 - [Morse theory](https://gmadsen.github.io/Math-Visualization/morse-theory.html) — critical points, gradient flows, handle decompositions, Morse inequalities
+- [Singularity theory](https://gmadsen.github.io/Math-Visualization/singularity-theory.html) — germs and the Morse lemma, the Milnor number, finite determinacy, the simple singularities A, D, E, unfoldings and catastrophes, caustics and Whitney's maps, the Milnor fibre and its link, monodromy, Zariski's question
 - [K-theory](https://gmadsen.github.io/Math-Visualization/k-theory.html) — topological $K^0/K^1$, Bott periodicity, $K$-homology, Atiyah index pairing
 - [Symplectic manifolds](https://gmadsen.github.io/Math-Visualization/symplectic-manifolds.html) — Darboux, Hamiltonian vector fields, Lagrangian submanifolds, Floer hints
 - [Knot polynomials](https://gmadsen.github.io/Math-Visualization/knot-polynomials.html) — Alexander, Jones, HOMFLY, Vassiliev invariants, Khovanov categorification
 - [Ricci flow](https://gmadsen.github.io/Math-Visualization/ricci-flow.html) — Hamilton's equation, neckpinches, Perelman entropy, geometrization
 - [Atiyah–Singer index theorem](https://gmadsen.github.io/Math-Visualization/atiyah-singer-index-theorem.html) — Dirac operators, analytic vs topological index, heat-kernel proof
+- [Noncommutative geometry](https://gmadsen.github.io/Math-Visualization/noncommutative-geometry.html) — C*-algebras as spaces, bad quotients, the noncommutative torus and Hofstadter's butterfly, irrational traces, cyclic cohomology, spectral triples, Weyl's law and the Dixmier trace, the Baum–Connes conjecture and the counterexamples of 2026
 - [Mostow rigidity](https://gmadsen.github.io/Math-Visualization/mostow-rigidity.html) — hyperbolic $n\ge 3$ lattices are rigid; quasiconformal maps on the boundary
 - [Cohomology and duality](https://gmadsen.github.io/Math-Visualization/cohomology-and-duality.html) — singular cohomology, cup product, Mayer–Vietoris, Künneth, Poincaré duality, de Rham, spectral sequences
 - [Cobordism](https://gmadsen.github.io/Math-Visualization/cobordism.html) — cobordism as equivalence relation, Stiefel–Whitney/Pontryagin numbers, Thom spectrum $MO$, $\Omega_*^{SO}$, surgery, $h$-cobordism, TQFT
@@ -164,6 +169,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Quadratic reciprocity](https://gmadsen.github.io/Math-Visualization/quadratic-reciprocity.html) — Legendre symbols and reciprocity law
 - [Quadratic forms & genus theory](https://gmadsen.github.io/Math-Visualization/quadratic-forms-genus-theory.html) — binary forms, genus classes, representation of primes
 - [Algebraic number theory](https://gmadsen.github.io/Math-Visualization/algebraic-number-theory.html) — rings of integers, class groups, Minkowski
+- [Geometry of numbers](https://gmadsen.github.io/Math-Visualization/geometry-of-numbers.html) — lattices and their bases, Minkowski's convex body theorem, sums of two squares, successive minima, LLL, dense lattice packings, covering radius and dual lattice, the space of lattices, and what is open in 2026
 - [p-adic numbers](https://gmadsen.github.io/Math-Visualization/p-adic-numbers.html) — inverse limits, Hensel lifting, p-adic metrics
 - [Adèles & idèles](https://gmadsen.github.io/Math-Visualization/adeles-and-ideles.html) — restricted products, strong approximation, Tate's thesis sketch
 - [Frobenius & reciprocity](https://gmadsen.github.io/Math-Visualization/frobenius-and-reciprocity.html) — splitting types, Frobenius classes, reciprocity dictionary
@@ -254,6 +260,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Order theory and lattices](https://gmadsen.github.io/Math-Visualization/order-theory-and-lattices.html) — posets and Hasse diagrams, lattices with meet/join, Dilworth's and Sperner's theorems on chains and antichains, Möbius functions and inversion (generalizing inclusion–exclusion), and Knaster–Tarski fixed points on complete lattices.
 - [Algebraic combinatorics](https://gmadsen.github.io/Math-Visualization/algebraic-combinatorics.html) — integer partitions and Young tableaux, the hook length formula, symmetric functions (monomial/elementary/complete/power-sum) and the Schur basis, the RSK correspondence, and the partition-indexed irreducibles of Sₙ and GLₙ.
 - [Polytopes and Ehrhart theory](https://gmadsen.github.io/Math-Visualization/polytopes-and-ehrhart.html) — convex polytopes (V/H-representations, the face lattice, the Euler relation), Pick's theorem, the Ehrhart polynomial counting lattice points in dilates, Ehrhart–Macdonald reciprocity, and the h\*-vector / Ehrhart series.
+- [Discrete geometry](https://gmadsen.github.io/Math-Visualization/discrete-geometry.html) — the Sylvester–Gallai theorem, the happy ending problem, Helly and Radon, Szemerédi–Trotter, unit and distinct distances, the chromatic number of the plane, aperiodic tilings, and what changed in 2026
 
 ### Mathematical physics
 - [Schrödinger equation](https://gmadsen.github.io/Math-Visualization/schrodinger-equation.html) — wave functions, eigenstates, harmonic oscillator, hydrogen atom, scattering

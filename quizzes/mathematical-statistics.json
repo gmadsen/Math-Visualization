@@ -5,35 +5,66 @@
       "title": "Point estimators: bias, consistency, MSE, sufficiency",
       "questions": [
         {
+          "type": "numeric",
+          "q": "An estimator has the bias $0.3$ and the variance $0.16$. What is its mean squared error?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "$0.3^2+0.16=0.09+0.16$."
+        },
+        {
           "type": "mcq",
-          "q": "Let $X_1,\\ldots,X_n$ be i.i.d. with mean $\\mu$ and variance $\\sigma^2$. Which estimator of $\\sigma^2$ is unbiased?",
+          "q": "What does it mean that an estimator has no bias?",
           "choices": [
-            "$\\hat\\sigma^2_{\\text{MLE}}=\\tfrac{1}{n}\\sum (X_i-\\bar X)^2$",
-            "$S^2=\\tfrac{1}{n-1}\\sum (X_i-\\bar X)^2$",
-            "$\\tfrac{1}{n}\\sum X_i^2$",
-            "$\\bar X^2$"
+            "It always gives the true value.",
+            "Its variance is $0$.",
+            "Its mean is $\\theta$, for each true value $\\theta$.",
+            "It becomes better for more data."
           ],
-          "answer": 1,
-          "explain": "The Bessel-corrected sample variance $S^2=\\tfrac{1}{n-1}\\sum(X_i-\\bar X)^2$ has $\\mathbb{E}[S^2]=\\sigma^2$. The $1/n$ MLE version is biased downward by a factor $(n-1)/n$ because $\\bar X$ already absorbed one degree of freedom."
+          "answer": 2,
+          "explain": "For single data it can be far from $\\theta$. Only the mean over many repetitions is right."
         },
         {
           "type": "numeric",
-          "q": "Estimator $\\hat\\theta$ has bias $0.2$ and variance $0.09$ at the true parameter. What is its MSE?",
-          "answer": 0.13,
-          "tol": 0.0001,
-          "explain": "$\\mathrm{MSE}=\\mathrm{bias}^2+\\mathrm{var}=0.04+0.09=0.13$. The bias-variance decomposition is the basic accounting identity for risk under squared loss."
+          "q": "The data are $1,\\ 3,\\ 8$. Compute $S^2$, the estimator of the variance without bias.",
+          "answer": 13,
+          "tol": 0.000001,
+          "explain": "$\\bar x=4$, and $\\frac12(9+1+16)=13$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We throw a coin $n$ times and always use the estimator $\\hat p=\\frac12$. What is true?",
+          "choices": [
+            "Its mean squared error is $0$ for $p=\\frac12$, but it is not consistent.",
+            "It has no bias, but it is not consistent.",
+            "It is consistent.",
+            "Its mean squared error is large for each $p$."
+          ],
+          "answer": 0,
+          "explain": "For $p=\\frac12$ it is always right. For other $p$ the error $(\\frac12-p)^2$ does not become smaller for more data.",
+          "hint": "What is the mean squared error of a constant?"
+        },
+        {
+          "type": "numeric",
+          "q": "$X_1$ and $X_2$ are independent with the same mean $\\mu$, and with the variances $1$ and $4$. For which $a$ does $aX_1+(1-a)X_2$ have the smallest variance?",
+          "answer": 0.8,
+          "tol": 0.000001,
+          "explain": "The variance is $a^2+4(1-a)^2$, with the derivative $2a-8(1-a)$. This is $0$ for $a=\\frac45$. The more precise measurement gets more weight.",
+          "hint": "Write the variance as a function of $a$ and take the derivative."
         },
         {
           "type": "mcq",
-          "q": "By the Fisher–Neyman factorisation theorem, $T(X)$ is sufficient for $\\theta$ iff the joint density factors as:",
+          "q": "$X_1,\\dots,X_n$ are independent and uniform on $[0,\\theta]$. Which function of the data is sufficient for $\\theta$?",
           "choices": [
-            "$f(x;\\theta)=g(T(x);\\theta)\\,h(x)$",
-            "$f(x;\\theta)=g(x)\\,h(\\theta)$",
-            "$f(x;\\theta)=\\sum_t g(t;\\theta)\\mathbf{1}_{T(x)=t}$",
-            "$f(x;\\theta)=g(T(x))\\,h(\\theta)$"
+            "The largest value",
+            "The first value",
+            "The smallest value",
+            "The difference $X_1-X_2$"
           ],
           "answer": 0,
-          "explain": "Fisher–Neyman: $T$ is sufficient iff $f(x;\\theta)$ splits as a piece $g$ that depends on the data only through $T(x)$ times a $\\theta$-free piece $h(x)$. Equivalently, the conditional law of $X$ given $T$ is free of $\\theta$."
+          "explain": "The density of the data is $\\theta^{-n}$ if $\\max x_i\\le\\theta$ and $0$ otherwise (for data $\\ge0$). So it depends on $\\theta$ and the largest value only.",
+          "hint": "Write down the density of all data and use the factorization."
         }
       ]
     },
@@ -42,29 +73,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For i.i.d. $X_i\\sim\\mathrm{Exp}(\\lambda)$ (density $\\lambda e^{-\\lambda x}$, $x>0$), compute the MLE of $\\lambda$ when $n=5$ and $\\sum X_i=10$.",
-          "answer": 0.5,
-          "tol": 0.0001,
-          "explain": "$\\ell(\\lambda)=n\\log\\lambda-\\lambda\\sum X_i$; setting $\\ell'=n/\\lambda-\\sum X_i=0$ gives $\\hat\\lambda=n/\\sum X_i=5/10=0.5$. The MLE for an exponential rate is the reciprocal of the sample mean."
-        },
-        {
-          "type": "numeric",
-          "q": "For $X_i\\sim\\mathcal{N}(\\theta,1)$, the Fisher information per sample is $I(\\theta)=$?",
-          "answer": 1,
-          "tol": 0.0001,
-          "explain": "$\\log f=-\\tfrac{1}{2}(x-\\theta)^2+\\text{const}$, so $\\partial_\\theta\\log f=x-\\theta$ and $I(\\theta)=\\mathbb{E}[(X-\\theta)^2]=\\sigma^2=1$. Asymptotic variance of $\\hat\\theta_{\\mathrm{MLE}}=\\bar X$ is $1/(nI)=1/n$, matching $\\mathrm{Var}(\\bar X)$ exactly."
+          "q": "A coin shows $12$ heads in $40$ throws. What is the maximum likelihood estimate of $p$?",
+          "answer": 0.3,
+          "tol": 0.000001,
+          "explain": "$\\hat p=\\frac kn=\\frac{12}{40}$."
         },
         {
           "type": "mcq",
-          "q": "MLE corresponds to minimising which divergence between the empirical distribution $\\hat p_n$ and the model family $\\{p_\\theta\\}$?",
+          "q": "What is the likelihood?",
           "choices": [
-            "Total variation $\\|\\hat p_n-p_\\theta\\|_{\\mathrm{TV}}$",
-            "Hellinger distance",
-            "Kullback–Leibler $D(\\hat p_n\\,\\|\\,p_\\theta)$",
-            "Wasserstein-2 distance"
+            "The probability that $\\theta$ is the true value",
+            "The largest value of the density",
+            "The probability that the estimate is right",
+            "The density of the observed data, as a function of $\\theta$"
           ],
-          "answer": 2,
-          "explain": "$D(\\hat p_n\\,\\|\\,p_\\theta)=-\\tfrac{1}{n}\\sum\\log p_\\theta(X_i)+\\text{const}(\\hat p_n)$, so minimising KL in $\\theta$ maximises $\\sum\\log p_\\theta(X_i)$ — the log-likelihood. This is exactly why MLE inherits Sanov-style asymptotics."
+          "answer": 3,
+          "explain": "The data are fixed and $\\theta$ varies. It says nothing about probabilities of $\\theta$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the Fisher information $I(p)$ of one throw of a coin with $p=\\frac12$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\frac1{p(1-p)}=\\frac1{1/4}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The times between calls have the density $\\lambda e^{-\\lambda x}$ for $x\\ge0$. The data are $1,\\ 2,\\ 5$. What is the maximum likelihood estimate of $\\lambda$?",
+          "answer": 0.375,
+          "tol": 0.001,
+          "explain": "$\\ell(\\lambda)=3\\ln\\lambda-8\\lambda$, so $\\hat\\lambda=\\frac38$.",
+          "hint": "Write down $\\ell(\\lambda)$ and take the derivative."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\hat\\theta$ is the maximum likelihood estimate of $\\theta\\gt0$ from some data. We describe the same distributions by $\\eta=\\theta^2$ instead. What is the maximum likelihood estimate of $\\eta$?",
+          "choices": [
+            "$\\hat\\theta$",
+            "$\\hat\\theta^2$",
+            "$2\\hat\\theta$",
+            "It cannot be found without the data."
+          ],
+          "answer": 1,
+          "explain": "Each $\\eta$ describes the same distribution as $\\theta=\\sqrt\\eta$, so the likelihood has the same values. The largest one lies at $\\hat\\eta=\\hat\\theta^2$.",
+          "hint": "Do the possible values of the likelihood change?"
+        },
+        {
+          "type": "numeric",
+          "q": "A coin has $p=0.2$. For many throws the estimate $\\hat p$ is almost normal. How many throws are needed so that its standard deviation is $0.02$?",
+          "answer": 400,
+          "tol": 0.000001,
+          "explain": "The variance is $\\frac{p(1-p)}n=\\frac{0.16}n$, and it must be $0.0004$.",
+          "hint": "Use the variance $\\frac1{n\\,I(p)}$."
         }
       ]
     },
@@ -73,34 +135,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For i.i.d. $X_i\\sim\\mathcal{N}(\\mu,\\sigma^2)$ with $\\sigma^2$ known, the Cramér–Rao lower bound on $\\mathrm{Var}(\\hat\\mu)$ for unbiased $\\hat\\mu$ from $n$ samples equals $\\sigma^2/(cn)$. What is $c$?",
-          "answer": 1,
-          "tol": 0.0001,
-          "explain": "$I(\\mu)=1/\\sigma^2$ per observation, so the CRLB is $1/(nI)=\\sigma^2/n$, i.e. $c=1$. The sample mean $\\bar X$ achieves it — $\\bar X$ is UMVU for $\\mu$."
+          "q": "One measurement has the Fisher information $I(\\theta)=5$. What is the smallest possible variance of an estimator without bias from $20$ measurements?",
+          "answer": 0.01,
+          "tol": 0.000001,
+          "explain": "$\\frac1{20\\cdot5}$."
         },
         {
           "type": "mcq",
-          "q": "Rao–Blackwell says: given an unbiased estimator $W$ and a sufficient statistic $T$, the estimator $W^*=\\mathbb{E}[W\\mid T]$:",
+          "q": "For which distribution does the bound of Cramér and Rao not hold?",
           "choices": [
-            "Is biased but lower variance",
-            "Is unbiased with variance $\\le$ that of $W$",
-            "Equals $W$ exactly",
-            "Has variance $0$"
+            "Normal with unknown mean",
+            "Uniform on $[\\theta-1,\\theta+1]$",
+            "A coin with unknown $p$ between $0$ and $1$",
+            "Normal with unknown variance"
           ],
           "answer": 1,
-          "explain": "By tower, $\\mathbb{E}[W^*]=\\mathbb{E}[W]=\\theta$ (still unbiased). Conditional Jensen / law of total variance gives $\\mathrm{Var}(W^*)\\le\\mathrm{Var}(W)$, with equality iff $W$ was already a function of $T$. Combined with completeness (Lehmann–Scheffé), this gives UMVU."
+          "explain": "The interval of possible values depends on $\\theta$. The middle between the smallest and the largest value has a variance of the order $\\frac1{n^2}$."
         },
         {
           "type": "mcq",
-          "q": "Which estimator achieves the Cramér–Rao bound?",
+          "q": "What does the step $W\\to\\mathbb E[W\\mid T]$ do, if $T$ is sufficient?",
           "choices": [
-            "Any consistent estimator",
-            "Any unbiased estimator with finite variance",
-            "An efficient estimator (typically the MLE in regular models, asymptotically)",
-            "The method-of-moments estimator"
+            "The estimator now uses more data than there are.",
+            "The bias becomes $0$ for each estimator.",
+            "The variance becomes $0$.",
+            "The variance does not grow, and the mean stays the same."
           ],
-          "answer": 2,
-          "explain": "An estimator hitting the CRLB is called efficient. Generically, only special unbiased estimators (e.g. $\\bar X$ for Gaussian mean) hit it exactly; the MLE achieves it asymptotically — $\\sqrt n(\\hat\\theta_{\\mathrm{MLE}}-\\theta)\\to\\mathcal{N}(0,1/I(\\theta))$."
+          "answer": 3,
+          "explain": "We replace $W$ by its mean over all data with the same $T$. This removes a part of the randomness that has nothing to do with $\\theta$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The estimator $\\hat\\theta=0$ has the variance $0$. Why does this not contradict the bound of Cramér and Rao?",
+          "choices": [
+            "The estimator has a bias.",
+            "The number of data is too small.",
+            "The bound holds only for normal data.",
+            "The Fisher information is infinite."
+          ],
+          "answer": 0,
+          "explain": "The proof uses $\\mathbb E_\\theta[\\hat\\theta]=\\theta$ for all $\\theta$.",
+          "hint": "Which condition of the theorem fails?"
+        },
+        {
+          "type": "numeric",
+          "q": "We throw a coin $5$ times. The estimator $W$ is $1$ if the first two throws are both heads, and $0$ otherwise. It has the mean $p^2$. What is $\\mathbb E[W\\mid T=3]$, where $T$ is the number of heads?",
+          "answer": 0.3,
+          "tol": 0.000001,
+          "explain": "Given three heads, each order is equally probable. The first throw is heads with $\\frac35$, and then the second with $\\frac24$.",
+          "hint": "All orders of $3$ heads and $2$ tails have the same probability."
+        },
+        {
+          "type": "numeric",
+          "q": "The number of calls in an hour has the probabilities $e^{-\\lambda}\\frac{\\lambda^k}{k!}$, with the mean $\\lambda$ and the variance $\\lambda$. The score is $\\frac k\\lambda-1$. What is the Fisher information for $\\lambda=4$?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "$I(\\lambda)=\\operatorname{Var}\\bigl(\\frac X\\lambda\\bigr)=\\frac\\lambda{\\lambda^2}=\\frac1\\lambda$. So the mean of $n$ hours, with the variance $\\frac\\lambda n$, reaches the bound.",
+          "hint": "The information is the variance of the score."
         }
       ]
     },
@@ -109,34 +202,60 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For testing $H_0:\\theta=\\theta_0$ vs $H_1:\\theta=\\theta_1$ (both simple), the Neyman–Pearson lemma says the most powerful level-$\\alpha$ test rejects when:",
+          "q": "A test has the size $0.05$. What does this mean?",
           "choices": [
-            "$|X-\\theta_0|$ is large",
-            "$L(\\theta_1;x)/L(\\theta_0;x)>k$ for an $\\alpha$-calibrated $k$",
-            "$\\hat\\theta_{\\mathrm{MLE}}$ is closer to $\\theta_1$ than $\\theta_0$",
-            "The $p$-value under $H_0$ is $<\\alpha$, regardless of the form of the rejection set"
+            "If we reject, $H_0$ is true with the probability $0.05$.",
+            "If $H_1$ is true, we reject with the probability $0.05$.",
+            "If $H_0$ is true, we reject with the probability $0.05$.",
+            "$5\\,\\%$ of the data are wrong."
           ],
-          "answer": 1,
-          "explain": "Neyman–Pearson is constructive: fix $\\alpha=\\mathbb{P}_{\\theta_0}(\\Lambda>k)$, then rejection region $\\{\\Lambda>k\\}$ is the most powerful at level $\\alpha$ — every other size-$\\alpha$ test has power $\\le 1-\\beta_{\\text{NP}}$."
+          "answer": 2,
+          "explain": "The size is the probability of a false alarm. It is computed under $H_0$."
         },
         {
           "type": "numeric",
-          "q": "A z-test of $H_0:\\mu=0$ vs $H_1:\\mu>0$ (one-sided, known $\\sigma=1$, $n=25$ samples) rejects at level $\\alpha=0.05$ when $\\bar X>1.645/\\sqrt{25}$. What is the threshold on $\\bar X$? (Round to 4 decimals.)",
-          "answer": 0.329,
-          "tol": 0.0005,
-          "explain": "Under $H_0$, $\\bar X\\sim\\mathcal{N}(0,1/n)$. The $0.95$ quantile of $\\mathcal{N}(0,1/n)$ is $z_{0.95}/\\sqrt n=1.645/5=0.329$. Reject when $\\bar X>0.329$."
+          "q": "Under $H_0$ an outcome has the probability $0.02$, and under $H_1$ it has $0.3$. What is its likelihood ratio $\\frac{f_1}{f_0}$?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "$\\frac{0.3}{0.02}=15$. A best test rejects for the outcomes with the largest ratios."
+        },
+        {
+          "type": "numeric",
+          "q": "$25$ normal measurements with the variance $1$ have the mean $2$. What is the upper end of the confidence interval with the level $95\\,\\%$?",
+          "answer": 2.392,
+          "tol": 0.002,
+          "explain": "$2+\\frac{1.96}{\\sqrt{25}}=2+0.392$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "We test $H_0:\\theta=0$ with $16$ normal measurements with the variance $1$, and we reject if the mean is larger than $0.41$. What is the power if the true value is $0.41$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The mean is normal around $0.41$, so it is larger than $0.41$ with the probability $\\frac12$.",
+          "hint": "How is the mean of the data distributed for this true value?"
         },
         {
           "type": "mcq",
-          "q": "The $p$-value of an observation $x_{\\text{obs}}$ is best described as:",
+          "q": "From the data we get the confidence interval $[1.2,\\,1.8]$ with the level $95\\,\\%$. Which statement is right?",
           "choices": [
-            "The probability that $H_0$ is true given the data",
-            "The probability of observing data at least as extreme as $x_{\\text{obs}}$ assuming $H_0$",
-            "Type-II error probability",
-            "$1$ minus the power of the test"
+            "$\\theta$ lies in $[1.2,\\,1.8]$ with the probability $0.95$.",
+            "$95\\,\\%$ of the data lie in $[1.2,\\,1.8]$.",
+            "A method that gives an interval with $\\theta$ in it in $95\\,\\%$ of the experiments has given this interval.",
+            "If we repeat the experiment, the mean lies in $[1.2,\\,1.8]$ with the probability $0.95$."
           ],
-          "answer": 1,
-          "explain": "$p=\\mathbb{P}_{H_0}(T(X)\\ge T(x_{\\text{obs}}))$ — a probability under the null, not a posterior on $H_0$. Confusing the two is the canonical frequentist–Bayesian fallacy."
+          "answer": 2,
+          "explain": "The level belongs to the method. For a statement about the probability of $\\theta$ we would need a distribution for $\\theta$.",
+          "hint": "What was random, the interval or $\\theta$?"
+        },
+        {
+          "type": "numeric",
+          "q": "$1000$ statements are tested with the size $0.05$ and the power $0.9$. In $100$ of them $H_1$ is true. How many of the rejections are false alarms, on average?",
+          "answer": 45,
+          "tol": 0.000001,
+          "explain": "$H_0$ is true for $900$ statements, and $0.05\\cdot900=45$. Together with the $90$ right rejections, one third of all $135$ is false.",
+          "hint": "For how many statements is $H_0$ true?"
         }
       ]
     },
@@ -144,35 +263,66 @@
       "title": "Bayesian inference: posteriors, conjugates, credible intervals",
       "questions": [
         {
+          "type": "numeric",
+          "q": "The prior for a coin is a beta distribution with $a=2$ and $b=2$. We see $5$ heads and $1$ tail. What is the mean of the posterior?",
+          "answer": 0.7,
+          "tol": 0.000001,
+          "explain": "The posterior has $a=7$ and $b=3$, so the mean is $\\frac7{10}$."
+        },
+        {
           "type": "mcq",
-          "q": "Beta–Binomial conjugacy: with $\\theta\\sim\\mathrm{Beta}(\\alpha,\\beta)$ prior and $X\\sim\\mathrm{Binom}(n,\\theta)$ data, the posterior is:",
+          "q": "How does one get the posterior, up to a constant factor?",
           "choices": [
-            "$\\mathrm{Beta}(\\alpha+x,\\beta+n-x)$",
-            "$\\mathrm{Beta}(\\alpha+n,\\beta+n)$",
-            "$\\mathrm{Beta}(\\alpha x,\\beta(n-x))$",
-            "$\\mathrm{Normal}(x/n,\\,x(n-x)/n^3)$"
+            "Prior times likelihood",
+            "Likelihood divided by prior",
+            "The mean of prior and likelihood",
+            "Prior plus likelihood"
           ],
           "answer": 0,
-          "explain": "Posterior $\\propto\\theta^{\\alpha-1}(1-\\theta)^{\\beta-1}\\cdot\\theta^x(1-\\theta)^{n-x}=\\theta^{\\alpha+x-1}(1-\\theta)^{\\beta+n-x-1}$ — a $\\mathrm{Beta}(\\alpha+x,\\beta+n-x)$. Conjugate priors are exactly the families closed under this update."
+          "explain": "This is Bayes' rule. The factor is chosen so that the integral is $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two persons have different priors, both positive on $(0,1)$ and continuous, and neither of them is very concentrated. They see the same $10000$ throws of a coin. What is true?",
+          "choices": [
+            "One of them must be wrong.",
+            "Their posteriors are as different as their priors.",
+            "Their posteriors are exactly the same.",
+            "Their posteriors are almost the same."
+          ],
+          "answer": 3,
+          "explain": "For many data the likelihood is very narrow, and the prior is almost constant there."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The prior is normal with mean $0$ and variance $4$. One measurement with the variance $4$ gives $6$. What is the mean of the posterior?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "Both precisions are $\\frac14$, so the weights are equal: $\\frac{0+6}2$.",
+          "hint": "The weights are the precisions."
         },
         {
           "type": "numeric",
-          "q": "Flat prior $\\theta\\sim\\mathrm{Beta}(1,1)$ on a coin's heads-probability; observe $7$ heads in $10$ flips. The posterior is $\\mathrm{Beta}(8,4)$. Compute the posterior mean.",
-          "answer": 0.6666666667,
-          "tol": 0.001,
-          "explain": "$\\mathbb{E}[\\theta\\mid x]=\\alpha'/(\\alpha'+\\beta')=8/12=2/3\\approx 0.667$. The MLE was $7/10=0.7$; the prior pulls the estimate slightly toward $1/2$."
+          "q": "For a disease the prior probability is $0.01$. A test shows the disease with the probability $0.99$ if it is there, and with $0.02$ if it is not. What is the probability of the disease after a positive result, to two decimals?",
+          "answer": 0.33,
+          "tol": 0.006,
+          "explain": "$\\frac{0.01\\cdot0.99}{0.01\\cdot0.99+0.99\\cdot0.02}=\\frac{0.99}{0.99+1.98}=\\frac13$.",
+          "hint": "Multiply prior and likelihood for both cases."
         },
         {
           "type": "mcq",
-          "q": "MAP and posterior mean coincide when:",
+          "q": "The loss is the square of the error. The posterior gives $\\theta=0$ the probability $0.9$ and $\\theta=10$ the probability $0.1$. Which number has the smallest mean loss?",
           "choices": [
-            "The likelihood is Gaussian",
-            "The posterior is symmetric and unimodal (e.g. Gaussian, symmetric Beta)",
-            "Always",
-            "The prior is flat"
+            "$0$",
+            "$1$",
+            "$5$",
+            "$10$"
           ],
           "answer": 1,
-          "explain": "For symmetric unimodal posteriors, mode = mean. Asymmetric posteriors (e.g. $\\mathrm{Beta}(2,5)$) have mode $\\neq$ mean. MAP minimises a $0$–$1$ loss; posterior mean minimises squared-error loss."
+          "explain": "The mean of the posterior is $0.9\\cdot0+0.1\\cdot10=1$. The mean loss is then $0.9\\cdot1+0.1\\cdot81=9$, and for $0$ it is $10$.",
+          "hint": "Which point of the posterior is best for this loss?"
         }
       ]
     },
@@ -181,34 +331,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Apply the delta method: if $\\sqrt n(\\hat\\theta_n-\\theta)\\xrightarrow{d}\\mathcal{N}(0,1)$ and $g(\\theta)=\\theta^2$ with $\\theta=3$, then $\\sqrt n(g(\\hat\\theta_n)-g(\\theta))\\xrightarrow{d}\\mathcal{N}(0,v)$. Compute $v$.",
-          "answer": 36,
-          "tol": 0.0001,
-          "explain": "Delta method: $v=g'(\\theta)^2\\sigma^2=(2\\theta)^2\\cdot 1=4\\theta^2=4\\cdot 9=36$. The Jacobian of $g$ stretches the asymptotic variance by $g'(\\theta)^2$."
+          "q": "An estimator $\\hat\\theta$ is almost normal around $3$ with the standard deviation $0.1$. What is the standard deviation of $\\hat\\theta^2$, by the delta method?",
+          "answer": 0.6,
+          "tol": 0.000001,
+          "explain": "$g'(3)=6$, and $6\\cdot0.1=0.6$."
         },
         {
           "type": "mcq",
-          "q": "Wilks' theorem says that under $H_0$, the LRT statistic $-2\\log\\Lambda_n$ converges in distribution to:",
+          "q": "Why may we replace $\\sigma$ by $S$ in $\\frac{\\sqrt n(\\bar X-\\mu)}\\sigma$ if there are many data?",
           "choices": [
-            "$\\mathcal{N}(0,1)$",
-            "$\\chi^2_r$ where $r=\\dim\\Theta-\\dim\\Theta_0$",
-            "$F$-distribution",
-            "$\\mathrm{Exp}(1)$"
+            "$S$ is always equal to $\\sigma$.",
+            "$S$ goes to $\\sigma$ in probability, and Slutsky's theorem allows the replacement.",
+            "$S$ and $\\bar X$ have the same distribution.",
+            "The error is always $0$ for normal data."
           ],
           "answer": 1,
-          "explain": "$-2\\log\\Lambda_n\\xrightarrow{d}\\chi^2_r$ with $r$ the difference in dimensions. This is what calibrates LRT-based confidence regions: $\\{\\theta:-2\\log\\Lambda(\\theta)<\\chi^2_{r,1-\\alpha}\\}$ has asymptotic coverage $1-\\alpha$."
+          "explain": "$\\frac\\sigma S\\xrightarrow p1$, and a factor that goes to $1$ does not change the limit."
+        },
+        {
+          "type": "numeric",
+          "q": "The null hypothesis fixes $2$ of $5$ parameters. How many degrees of freedom has the limit of $-2\\ln\\Lambda$ if it is true?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The number of parameters that are fixed, $r=2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The time between calls has the mean $\\mu$ and the standard deviation $\\mu$. We estimate the rate $\\frac1\\mu$ by $\\frac1{\\bar X}$ from $100$ times. For $\\mu=0.5$, what is the standard deviation of $\\frac1{\\bar X}$, by the delta method?",
+          "answer": 0.2,
+          "tol": 0.000001,
+          "explain": "$\\bar X$ has the standard deviation $\\frac{0.5}{10}=0.05$. The slope of $\\frac1x$ at $0.5$ has the size $4$.",
+          "hint": "What is the slope of $\\frac1x$ at $x=0.5$?"
         },
         {
           "type": "mcq",
-          "q": "Slutsky's theorem says: if $X_n\\xrightarrow{d}X$ and $Y_n\\xrightarrow{p}c$ (constant), then:",
+          "q": "$\\sqrt n(\\hat\\theta_n-\\theta)$ goes to a normal variable. Let $\\theta=0$ and $g(t)=t^2$. What is true for $g(\\hat\\theta_n)$?",
           "choices": [
-            "$X_n+Y_n\\xrightarrow{d}X+c$ and $X_nY_n\\xrightarrow{d}cX$",
-            "$X_n+Y_n\\xrightarrow{p}X+c$",
-            "$Y_nX_n\\xrightarrow{d}\\mathcal{N}(c,1)$",
-            "Convergence fails unless $X$ is Gaussian"
+            "$\\sqrt n\\,g(\\hat\\theta_n)$ goes to a normal variable with a positive variance.",
+            "$g(\\hat\\theta_n)$ does not go to $0$.",
+            "$g(\\hat\\theta_n)$ is negative half of the time.",
+            "$\\sqrt n\\,g(\\hat\\theta_n)$ goes to $0$, and $n\\,g(\\hat\\theta_n)$ has a limit that is not normal."
           ],
-          "answer": 0,
-          "explain": "Slutsky lets you replace a consistent nuisance estimate by its limit inside a converging-in-distribution sequence. Used constantly: $\\sqrt n(\\bar X-\\mu)/S\\xrightarrow{d}\\mathcal{N}(0,1)$ because $S\\xrightarrow{p}\\sigma$."
+          "answer": 3,
+          "explain": "Here $g'(0)=0$. And $n\\,\\hat\\theta_n^2=\\bigl(\\sqrt n\\,\\hat\\theta_n\\bigr)^2$ goes to the square of a normal variable.",
+          "hint": "What is $g'(0)$?"
+        },
+        {
+          "type": "numeric",
+          "q": "For normal data with the variance $1$ and $H_0:\\mu=0$ one has $-2\\ln\\Lambda=n\\,\\bar x^2$. What is the smallest $n$ for which $\\bar x=0.2$ gives a value larger than $3.84$?",
+          "answer": 97,
+          "tol": 0.000001,
+          "explain": "$0.04\\,n\\gt3.84$ means $n\\gt96$.",
+          "hint": "Solve $n\\cdot0.04\\gt3.84$."
         }
       ]
     }

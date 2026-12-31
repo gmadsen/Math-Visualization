@@ -1,39 +1,41 @@
 {
   "topic": "mathematical-statistics",
   "title": "Mathematical statistics",
-  "helpers": "// standard normal pdf\nfunction phi(x){ return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI); }\n// standard normal cdf via erf approximation (Abramowitz & Stegun 7.1.26)\nfunction Phi(x){\n  const a1=0.254829592, a2=-0.284496736, a3=1.421413741,\n        a4=-1.453152027, a5=1.061405429, p=0.3275911;\n  const sign = x<0 ? -1 : 1;\n  const ax = Math.abs(x)/Math.SQRT2;\n  const t = 1.0/(1.0 + p*ax);\n  const y = 1.0 - (((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-ax*ax);\n  return 0.5*(1.0 + sign*y);\n}\n// log-gamma via Lanczos\nfunction logGamma(z){\n  const g = 7;\n  const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,\n             771.32342877765313, -176.61502916214059, 12.507343278686905,\n             -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];\n  if(z < 0.5){\n    return Math.log(Math.PI/Math.sin(Math.PI*z)) - logGamma(1-z);\n  }\n  z -= 1;\n  let x = c[0];\n  for(let i=1;i<g+2;i++) x += c[i]/(z+i);\n  const t = z + g + 0.5;\n  return 0.5*Math.log(2*Math.PI) + (z+0.5)*Math.log(t) - t + Math.log(x);\n}\n// Beta pdf\nfunction betaPdf(x, a, b){\n  if(x<=0 || x>=1) return 0;\n  const logB = logGamma(a) + logGamma(b) - logGamma(a+b);\n  return Math.exp((a-1)*Math.log(x) + (b-1)*Math.log(1-x) - logB);\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Mathematical statistics</h1>\n  <p class=\"sub\">From samples to inference: estimators with bias and variance, maximum likelihood and the Fisher information bound, Neyman–Pearson tests, Bayesian posteriors with conjugate updates, and the asymptotic apparatus (delta method, Slutsky, Wilks) that makes finite-sample procedures honest as $n\\to\\infty$. Probability theory supplies the random variables; statistics asks what those samples tell you about the law.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Mathematical statistics</h1>\n  <p class=\"sub\">Probability theory begins with a known coin and asks what the throws will look like. Statistics goes the other way: we have seen the throws, and we want to know the coin. This page shows how to guess a number from data, how good a guess can be, and what we can say about its error.</p>\n</section>",
   "sections": [
     {
       "id": "estimators",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"estimators\">\n<h2>1. Point estimators: bias, consistency, MSE, sufficiency</h2>\n\n<p>Given i.i.d. samples $X_1,\\ldots,X_n$ from a parametric family $\\{f(x;\\theta):\\theta\\in\\Theta\\}$, an <strong>estimator</strong> is any measurable function $\\hat\\theta_n=T(X_1,\\ldots,X_n)$ taking values in $\\Theta$. Two estimators of the same $\\theta$ can differ wildly in their behaviour as $n$ grows — the language for comparing them is bias, variance, and risk.</p>\n\n<p>The <strong>bias</strong> at $\\theta$ is $b(\\theta)=\\mathbb{E}_\\theta[\\hat\\theta_n]-\\theta$; the <strong>variance</strong> is $\\mathrm{Var}_\\theta(\\hat\\theta_n)$; and the <strong>mean-square error</strong> decomposes:\n$$\\mathrm{MSE}_\\theta(\\hat\\theta_n)=\\mathbb{E}_\\theta[(\\hat\\theta_n-\\theta)^2]=b(\\theta)^2+\\mathrm{Var}_\\theta(\\hat\\theta_n).$$\nA <em>biased</em> estimator with low variance can have lower MSE than an unbiased one — the statistical free lunch from accepting some bias.</p>\n\n<p><strong>Consistency.</strong> $\\hat\\theta_n$ is consistent if $\\hat\\theta_n\\xrightarrow{p}\\theta$ as $n\\to\\infty$. Strong consistency upgrades to almost-sure convergence. Consistency is essentially asking that bias and variance both go to zero.</p>\n\n<div class=\"note\"><strong>Sufficiency.</strong> A statistic $T(X)$ is <em>sufficient</em> for $\\theta$ when the conditional law of $X$ given $T$ is free of $\\theta$. The Fisher–Neyman factorisation criterion makes this practical: $T$ is sufficient iff\n$$f(x;\\theta)=g(T(x);\\theta)\\,h(x).$$\nFor i.i.d. $\\mathcal{N}(\\mu,\\sigma^2)$ samples, $(\\sum X_i,\\sum X_i^2)$ is sufficient — once you know the sample sum and sum of squares, the individual $X_i$ values carry no further information about $(\\mu,\\sigma^2)$.</div>\n\n<p><strong>Worked example: sample variance.</strong> Two natural variance estimators are\n$$\\hat\\sigma^2_{\\mathrm{MLE}}=\\tfrac{1}{n}\\sum(X_i-\\bar X)^2,\\qquad S^2=\\tfrac{1}{n-1}\\sum(X_i-\\bar X)^2.$$\nThe first has bias $-\\sigma^2/n$ (downward); $S^2$ is unbiased — Bessel's correction. But $\\hat\\sigma^2_{\\mathrm{MLE}}$ has smaller variance, so $\\mathrm{MSE}(\\hat\\sigma^2_{\\mathrm{MLE}})<\\mathrm{MSE}(S^2)$ for every $n\\ge 2$ in the Gaussian case (and in fact the $1/(n+1)$-divisor estimator dominates both). Bias is not the only thing to optimise.</p>\n\n"
+          "html": "<section id=\"estimators\">\n<h2>1. A guess and its error</h2>\n<p>We measure the same length $n$ times. Each time a small random error comes in. What is the length? Most people take the mean of the measurements. But is this the best that one can do?</p>\n<p>We need some words. The data $X_1,\\dots,X_n$ are independent random variables with the same distribution. This distribution depends on a number $\\theta$ that we do not know, the <strong>parameter</strong>. We write $\\mathbb P_\\theta$ and $\\mathbb E_\\theta$ for probabilities and means if $\\theta$ is the true value.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>estimator</strong> of $\\theta$ is a function $\\hat\\theta=\\hat\\theta(X_1,\\dots,X_n)$ of the data. Its <strong>bias</strong> is $\\mathbb E_\\theta[\\hat\\theta]-\\theta$. Its <strong>mean squared error</strong> is $\\mathbb E_\\theta\\bigl[(\\hat\\theta-\\theta)^2\\bigr]$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> The mean squared error is the square of the bias plus the variance of $\\hat\\theta$.</div>\n<p><strong>Proof.</strong> Let $m=\\mathbb E_\\theta[\\hat\\theta]$. Then $(\\hat\\theta-\\theta)^2=(\\hat\\theta-m)^2+2(\\hat\\theta-m)(m-\\theta)+(m-\\theta)^2$. The mean of the second term is $0$. $\\square$</p>\n<p><strong>Example.</strong> Let $X_i$ have the mean $\\theta$ and the variance $1$. The mean $\\bar X=\\frac1n(X_1+\\dots+X_n)$ has no bias and the variance $\\frac1n$. Now we multiply it by a number $c$. The bias of $c\\bar X$ is $(c-1)\\theta$, and its variance is $\\frac{c^2}n$. Can this be useful?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ms-bias-variance",
+          "slug": "statistics-planes",
           "params": {
-            "widgetId": "w-mse",
-            "title": "Bias–variance tradeoff",
-            "hint": "two estimators of $\\sigma^2$, $n=10$",
-            "bodyMarkup": "  <svg id=\"mse-svg\" viewBox=\"0 0 760 280\" width=\"760\" height=\"280\"><title>MSE bars for biased vs unbiased variance estimator</title></svg>\n  <div class=\"row\">\n    <label for=\"mse-sigma\">true $\\sigma^2$</label>\n    <input id=\"mse-sigma\" type=\"range\" min=\"0.5\" max=\"4\" step=\"0.1\" value=\"1.5\">\n    <span id=\"mse-sigma-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"mse-n\">sample size $n$</label>\n    <input id=\"mse-n\" type=\"range\" min=\"3\" max=\"40\" step=\"1\" value=\"10\">\n    <span id=\"mse-n-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"mse-out\"></div>",
-            "sectionComment": "=============================== §1 Bias-variance bars ===============================",
-            "bodyScript": "  const svg = $('#mse-svg'), out = $('#mse-out');\n  const sig = $('#mse-sigma'), nctl = $('#mse-n');\n  const sigv = $('#mse-sigma-v'), nv = $('#mse-n-v');\n  const W=760, H=280;\n  function draw(){\n    const sigma2 = +sig.value, n = +nctl.value;\n    sigv.textContent = sigma2.toFixed(2);\n    nv.textContent = n;\n    // For Gaussian, Var(S^2) = 2 sigma^4/(n-1); Var(MLE) = (n-1)/n * Var(S^2) = 2(n-1)sigma^4/n^2\n    // bias(MLE) = -sigma^2/n; bias(S^2) = 0\n    const biasM = -sigma2/n, biasS = 0;\n    const varM = 2*(n-1)*sigma2*sigma2/(n*n);\n    const varS = 2*sigma2*sigma2/(n-1);\n    const mseM = biasM*biasM + varM;\n    const mseS = biasS*biasS + varS;\n    svg.innerHTML='';\n    const x0=80, y0=40, plotH=180, plotW=600;\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0+plotH,x2:x0+plotW,y2:y0+plotH,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y0+plotH,stroke:'var(--mute)','stroke-width':1}));\n    // labels\n    const yt = SVG('text',{x:x0-50,y:y0+plotH/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)','transform':`rotate(-90 ${x0-50} ${y0+plotH/2})`});\n    yt.textContent='MSE'; svg.appendChild(yt);\n    const maxMSE = Math.max(mseM, mseS) * 1.15;\n    function bar(x, w, biasSq, vari, label, color){\n      const h1 = (biasSq/maxMSE)*plotH;\n      const h2 = (vari/maxMSE)*plotH;\n      // variance (bottom)\n      svg.appendChild(SVG('rect',{x,y:y0+plotH-h2,width:w,height:h2,\n        fill:color,opacity:0.85,stroke:'var(--ink)','stroke-width':0.5}));\n      // bias^2 (stacked on top)\n      svg.appendChild(SVG('rect',{x,y:y0+plotH-h2-h1,width:w,height:h1,\n        fill:'var(--pink)',opacity:0.85,stroke:'var(--ink)','stroke-width':0.5}));\n      const lt = SVG('text',{x:x+w/2,y:y0+plotH+22,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n      lt.textContent = label; svg.appendChild(lt);\n      const mt = SVG('text',{x:x+w/2,y:y0+plotH-h2-h1-8,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      mt.textContent = 'MSE='+(biasSq+vari).toFixed(3); svg.appendChild(mt);\n    }\n    bar(x0+120, 100, biasM*biasM, varM, 'MLE  (1/n)', 'var(--yellow)');\n    bar(x0+340, 100, biasS*biasS, varS, 'S²  (1/(n-1))', 'var(--cyan)');\n    // legend\n    svg.appendChild(SVG('rect',{x:x0+plotW-160,y:y0+10,width:14,height:14,fill:'var(--pink)',opacity:0.85}));\n    const lt1 = SVG('text',{x:x0+plotW-140,y:y0+22,'font-size':12,fill:'var(--ink)'});\n    lt1.textContent='bias²'; svg.appendChild(lt1);\n    svg.appendChild(SVG('rect',{x:x0+plotW-160,y:y0+32,width:14,height:14,fill:'var(--cyan)',opacity:0.85}));\n    const lt2 = SVG('text',{x:x0+plotW-140,y:y0+44,'font-size':12,fill:'var(--ink)'});\n    lt2.textContent='variance'; svg.appendChild(lt2);\n    out.textContent = `n=${n}, σ²=${sigma2.toFixed(2)}\\nMLE: bias²=${(biasM*biasM).toFixed(4)}, var=${varM.toFixed(4)}, MSE=${mseM.toFixed(4)}\\nS²:  bias²=${biasS.toFixed(4)},  var=${varS.toFixed(4)}, MSE=${mseS.toFixed(4)}\\n${mseM<mseS?'MLE wins on MSE — accepted bias for less variance.':'S² wins on MSE.'}`;\n  }\n  [sig, nctl].forEach(el => el.addEventListener('input', draw));\n  draw();"
+            "widgetId": "w-ms-aim",
+            "title": "A little bias",
+            "hint": "move the green point, the true value $\\theta$; choose $c$ and $n$; yellow is the error of $c\\bar X$, blue that of $\\bar X$",
+            "figure": "aim",
+            "controls": "<div class=\"row\"><label for=\"ai-c\">$c$</label><input id=\"ai-c\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"10\" aria-label=\"The factor c, in tenths\"><span id=\"ai-c-v\" class=\"small\"></span></div><div class=\"row\" id=\"ai-n\" role=\"group\" aria-label=\"Choose the number of measurements\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"16\">$16$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#expectation\">Expectation, variance, and moments</a></li>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>So there is no estimator that is best for every $\\theta$. One can ask for more, for example that the bias is $0$. Or one can ask what happens for many data.</p>\n<div class=\"ok\"><strong>Definition.</strong> A sequence of estimators $\\hat\\theta_n$, one for each number $n$ of data, is <strong>consistent</strong> if for each $\\theta$ and each $\\varepsilon\\gt0$ the probability $\\mathbb P_\\theta\\bigl(|\\hat\\theta_n-\\theta|\\gt\\varepsilon\\bigr)$ goes to $0$ for $n\\to\\infty$.</div>\n<p>If the mean squared error goes to $0$, the sequence is consistent. This follows from Markov's inequality: the probability is at most $\\frac1{\\varepsilon^2}\\mathbb E_\\theta[(\\hat\\theta_n-\\theta)^2]$.</p>\n<h3>Why divide by n − 1?</h3>\n<p>Let $X_i$ have the mean $\\mu$ and the variance $\\sigma^2$, both unknown. For $\\sigma^2$ we use the squares of the distances from $\\bar X$. We have</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_i(X_i-\\bar X)^2=\\sum_i(X_i-\\mu)^2-n(\\bar X-\\mu)^2.$</p>\n<p>The mean of the right side is $n\\sigma^2-n\\cdot\\frac{\\sigma^2}n=(n-1)\\sigma^2$. The distances from $\\bar X$ are a little too small, because $\\bar X$ lies in the middle of the data. So $S^2=\\frac1{n-1}\\sum_i(X_i-\\bar X)^2$ has no bias, for $n\\ge2$.</p>\n<p>For normal data the variance of $\\sum_i(X_i-\\bar X)^2$ is $2(n-1)\\sigma^4$. If we divide the sum by $n+1$ instead of $n-1$, there is some bias, but the mean squared error becomes as small as possible among all such divisors.</p>\n<h3>Which part of the data matters?</h3>\n<p>We throw a coin $n$ times. Is it enough to know the number $T$ of heads, or does the order help too?</p>\n<div class=\"ok\"><strong>Definition.</strong> A function $T$ of the data is <strong>sufficient</strong> for $\\theta$ if the distribution of the data, given the value of $T$, does not depend on $\\theta$.</div>\n<p><strong>Example.</strong> A sequence of throws with $k$ heads has the probability $p^k(1-p)^{n-k}$. There are $\\binom nk$ such sequences. Given $T=k$, each of them has the probability $1/\\binom nk$, whatever $p$ is. So $T$ is sufficient, and the order tells us nothing about $p$.</p>\n<div class=\"ok\"><strong>Theorem (factorization).</strong> Let the data have the probabilities or densities $f_\\theta(x)$. Then $T$ is sufficient if and only if $f_\\theta(x)=g_\\theta(T(x))\\,h(x)$ with some functions $g_\\theta\\ge0$ and $h\\ge0$, where $h$ does not depend on $\\theta$.</div>\n<p><strong>Proof</strong> for discrete data. Let $T$ be sufficient, and let $T(x)=t$. Then $f_\\theta(x)=\\mathbb P_\\theta(T=t)\\cdot\\mathbb P(X=x\\mid T=t)$, and the second factor does not depend on $\\theta$. In the other direction, $\\mathbb P_\\theta(X=x\\mid T=t)=\\frac{g_\\theta(t)h(x)}{\\sum_yg_\\theta(t)h(y)}=\\frac{h(x)}{\\sum_yh(y)}$, where the sums run over the $y$ with $T(y)=t$. $\\square$</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#estimation\">Causal inference</a> · Estimating causal effects</div>\n    <div><a href=\"./linear-models.html#gauss-markov\">Linear models and the design of experiments</a> · The Gauss–Markov theorem</div>\n    <div><a href=\"./mathematical-statistics.html#cramer-rao\">Mathematical statistics</a> · Cramér–Rao bound, UMVU, Rao–Blackwell</div>\n    <div><a href=\"./mathematical-statistics.html#mle\">Mathematical statistics</a> · Maximum likelihood and the score equation</div>\n    <div><a href=\"./statistical-learning-theory.html#bias-variance\">Statistical learning theory</a> · Bias–variance, regularization &amp; SRM</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -42,15 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mse"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#expectation\">Expectation, variance, and moments</a></li>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#estimation\">Causal inference</a> · Estimating causal effects</div>\n    <div><a href=\"./linear-models.html#gauss-markov\">Linear models and the design of experiments</a> · The Gauss–Markov theorem</div>\n    <div><a href=\"./mathematical-statistics.html#cramer-rao\">Mathematical statistics</a> · Cramér–Rao bound, UMVU, Rao–Blackwell</div>\n    <div><a href=\"./mathematical-statistics.html#mle\">Mathematical statistics</a> · Maximum likelihood and the score equation</div>\n    <div><a href=\"./statistical-learning-theory.html#bias-variance\">Statistical learning theory</a> · Bias–variance, regularization &amp; SRM</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -59,104 +73,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mle\">\n<h2>2. Maximum likelihood and the score equation</h2>\n\n\n<p>Once we have an estimator framework, the next question is: which estimator do we pick? The answer for most parametric models is *the one that maximises the likelihood of the data we observed* — and the surprise is how often this strategy is asymptotically optimal.</p><p>The <strong>likelihood</strong> $L(\\theta)=\\prod_i f(X_i;\\theta)$ is, viewed as a function of $\\theta$ with the data fixed, just the joint density evaluated at the observed sample. Its log is the <strong>log-likelihood</strong>:\n$$\\ell(\\theta)=\\sum_{i=1}^n\\log f(X_i;\\theta).$$\nThe <strong>maximum likelihood estimator</strong> is $\\hat\\theta_{\\mathrm{MLE}}=\\arg\\max_\\theta\\ell(\\theta)$. Differentiating and setting to zero gives the <em>score equation</em>:\n$$\\partial_\\theta\\ell(\\theta)=\\sum_i\\frac{\\partial_\\theta f(X_i;\\theta)}{f(X_i;\\theta)}=0.$$</p>\n\n<p><strong>Fisher information</strong> measures the curvature of the log-likelihood:\n$$I(\\theta)=\\mathbb{E}_\\theta[(\\partial_\\theta\\log f(X;\\theta))^2]=-\\mathbb{E}_\\theta[\\partial_\\theta^2\\log f(X;\\theta)].$$\nThe two expressions agree under regularity (differentiating $\\int f=1$ twice). The score has mean zero and variance $I(\\theta)$.</p>\n\n<p>Under regularity, the MLE is consistent and satisfies the <strong>asymptotic normality</strong>\n$$\\sqrt n\\bigl(\\hat\\theta_n-\\theta\\bigr)\\xrightarrow{d}\\mathcal{N}\\bigl(0,\\,1/I(\\theta)\\bigr).$$\nThe Fisher information sets the asymptotic precision; we will see in §3 that it is also a hard floor.</p>\n\n<div class=\"note\"><strong>MLE = empirical KL minimiser.</strong> Let $\\hat p_n$ be the empirical distribution of the sample. Then\n$$D(\\hat p_n\\,\\|\\,p_\\theta)=\\mathbb{E}_{\\hat p_n}[\\log\\hat p_n]-\\tfrac{1}{n}\\ell(\\theta).$$\nMinimising $D(\\hat p_n\\,\\|\\,p_\\theta)$ in $\\theta$ is the same problem as maximising $\\ell(\\theta)$. So MLE is the statistical shadow of <a href=\"./information-theory.html#kl-divergence\">KL divergence</a>, and Sanov's theorem governs how fast the empirical law concentrates on the truth.</div>\n\n<p><strong>Worked example: exponential rate.</strong> For $X_i\\sim\\mathrm{Exp}(\\lambda)$, $\\log f=\\log\\lambda-\\lambda x$, so $\\ell(\\lambda)=n\\log\\lambda-\\lambda\\sum X_i$ and $\\hat\\lambda_{\\mathrm{MLE}}=n/\\sum X_i=1/\\bar X$. Fisher information is $I(\\lambda)=1/\\lambda^2$, so $\\sqrt n(\\hat\\lambda-\\lambda)\\xrightarrow{d}\\mathcal{N}(0,\\lambda^2)$.</p>\n\n"
+          "html": "<section id=\"mle\">\n<h2>2. The value that explains the data best</h2>\n<p>Where do estimators come from? There is a method that works for almost every problem. We ask for each possible value of the parameter: how probable would these data be? Then we take the value for which they are most probable.</p>\n<p>Here are five measurements. We suppose that they come from a normal distribution with mean $\\mu$ and standard deviation $\\sigma$. The green lines show the density at the data. Their product measures how well the bell explains the data.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ms-likelihood-curve",
+          "slug": "statistics-planes",
           "params": {
-            "widgetId": "w-mle",
-            "title": "Likelihood curve and score",
-            "hint": "Bernoulli($\\theta$), drag samples",
-            "bodyMarkup": "  <svg id=\"mle-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Log-likelihood curve with MLE marked</title></svg>\n  <div class=\"row\">\n    <label for=\"mle-k\">heads observed (k)</label>\n    <input id=\"mle-k\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"7\">\n    <span id=\"mle-k-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"mle-n\">total flips (n)</label>\n    <input id=\"mle-n\" type=\"range\" min=\"2\" max=\"20\" step=\"1\" value=\"10\">\n    <span id=\"mle-n-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"mle-out\"></div>",
-            "sectionComment": "=============================== §2 Likelihood curve ===============================",
-            "bodyScript": "  const svg = $('#mle-svg'), out = $('#mle-out');\n  const kctl=$('#mle-k'), nctl=$('#mle-n');\n  const kv=$('#mle-k-v'), nv=$('#mle-n-v');\n  const W=760, H=320;\n  function draw(){\n    let n = +nctl.value, k = Math.min(+kctl.value, n);\n    kv.textContent = k; nv.textContent = n;\n    kctl.max = n;\n    svg.innerHTML='';\n    const x0=80, y0=40, plotW=600, plotH=220;\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0+plotH,x2:x0+plotW,y2:y0+plotH,stroke:'var(--mute)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y0+plotH,stroke:'var(--mute)'}));\n    // x-axis ticks\n    for(let i=0;i<=10;i++){\n      const xx = x0 + i*plotW/10;\n      svg.appendChild(SVG('line',{x1:xx,y1:y0+plotH,x2:xx,y2:y0+plotH+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xx,y:y0+plotH+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=(i/10).toFixed(1); svg.appendChild(t);\n    }\n    const xlabel = SVG('text',{x:x0+plotW/2,y:y0+plotH+38,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xlabel.textContent='θ (heads probability)'; svg.appendChild(xlabel);\n    const ylabel = SVG('text',{x:x0-50,y:y0+plotH/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)','transform':`rotate(-90 ${x0-50} ${y0+plotH/2})`});\n    ylabel.textContent='log L(θ)'; svg.appendChild(ylabel);\n    // log-likelihood curve\n    function logL(theta){\n      if(theta<=0 || theta>=1) return -1e9;\n      return k*Math.log(theta) + (n-k)*Math.log(1-theta);\n    }\n    const N=200;\n    const ys=[];\n    for(let i=1;i<N;i++){\n      const t = i/N;\n      ys.push([t, logL(t)]);\n    }\n    const ymax = Math.max(...ys.map(p=>p[1]));\n    const ymin = ymax - 8;\n    function px(t){ return x0 + t*plotW; }\n    function py(v){ return y0 + plotH - (v-ymin)/(ymax-ymin)*plotH; }\n    let d='';\n    ys.forEach((p,i)=>{\n      const yp = Math.max(p[1], ymin);\n      d += (i===0?'M':'L')+px(p[0])+' '+py(yp)+' ';\n    });\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--cyan)', 'stroke-width':2}));\n    // MLE\n    const mle = k/n;\n    if(mle>0 && mle<1){\n      svg.appendChild(SVG('line',{x1:px(mle),y1:y0,x2:px(mle),y2:y0+plotH,\n        stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'4,4'}));\n      svg.appendChild(SVG('circle',{cx:px(mle),cy:py(logL(mle)),r:6,\n        fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1.5}));\n      const lab=SVG('text',{x:px(mle)+8,y:y0+18,'font-size':12,fill:'var(--yellow)'});\n      lab.textContent='θ̂_MLE = '+mle.toFixed(3); svg.appendChild(lab);\n    }\n    // Asymptotic CI band: theta_hat ± 1.96/sqrt(n*I(theta))\n    if(mle>0 && mle<1){\n      const fisher = 1/(mle*(1-mle));\n      const sd = 1/Math.sqrt(n*fisher);\n      const lo = Math.max(0.001, mle - 1.96*sd);\n      const hi = Math.min(0.999, mle + 1.96*sd);\n      svg.appendChild(SVG('rect',{x:px(lo),y:y0+plotH-6,width:px(hi)-px(lo),height:6,\n        fill:'var(--yellow)',opacity:0.35}));\n      const ci=SVG('text',{x:x0+plotW-8,y:y0+plotH-12,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      ci.textContent=`95% CI ≈ [${lo.toFixed(3)}, ${hi.toFixed(3)}]`; svg.appendChild(ci);\n    }\n    out.textContent = `Bernoulli MLE: θ̂ = k/n = ${k}/${n} = ${mle.toFixed(4)}\\nFisher info I(θ̂) = 1/(θ̂(1-θ̂)) = ${(mle>0&&mle<1?(1/(mle*(1-mle))).toFixed(3):'∞')}\\nAsymptotic SD = 1/√(nI) = ${(mle>0&&mle<1?(1/Math.sqrt(n/(mle*(1-mle)))).toFixed(4):'—')}`;\n  }\n  [kctl, nctl].forEach(el => el.addEventListener('input', draw));\n  draw();"
+            "widgetId": "w-ms-fit",
+            "title": "Fit the bell by hand",
+            "hint": "drag the top of the bell and choose $\\sigma$",
+            "figure": "fit",
+            "controls": "<div class=\"row\"><label for=\"fi-s\">$\\sigma$</label><input id=\"fi-s\" type=\"range\" min=\"5\" max=\"30\" step=\"1\" value=\"10\" aria-label=\"The standard deviation, in tenths\"><span id=\"fi-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "<p>Maximum likelihood reads the parameters straight off the data. For a Gaussian sample the score equation $\\partial_\\mu\\ell=\\sum_i(x_i-\\mu)/\\sigma^2=0$ solves to $\\hat\\mu=\\bar x$, and $\\hat\\sigma^2=\\tfrac1n\\sum_i(x_i-\\hat\\mu)^2$ — the fitted bell that makes the observed sample most probable. Drag the data points below and watch the MLE bell track them. Slide one point far from the rest: the mean and variance both lurch toward it, because likelihood weights every residual equally — a first look at why MLE is efficient but <em>not</em> robust.</p>"
-        },
-        {
-          "type": "widget",
-          "slug": "draggable-points-2d",
-          "params": {
-            "widgetId": "w-mle-fit",
-            "svgId": "mle-fit-svg",
-            "outputId": "mle-fit-out",
-            "title": "Drag the data: the maximum-likelihood fit",
-            "hint": "$\\hat\\mu=\\bar x$ from the score equation",
-            "svgTitle": "Dragging data points along an axis while the maximum-likelihood Gaussian fit (mean and variance) tracks them",
-            "viewBox": "0 0 540 300",
-            "svgWidth": 540,
-            "svgHeight": 300,
-            "points": [
-              {
-                "id": "d0",
-                "x": 157,
-                "y": 242,
-                "color": "var(--cyan)",
-                "lockY": true,
-                "minX": 44,
-                "maxX": 496
-              },
-              {
-                "id": "d1",
-                "x": 215.8,
-                "y": 242,
-                "color": "var(--cyan)",
-                "lockY": true,
-                "minX": 44,
-                "maxX": 496
-              },
-              {
-                "id": "d2",
-                "x": 251.9,
-                "y": 242,
-                "color": "var(--cyan)",
-                "lockY": true,
-                "minX": 44,
-                "maxX": 496
-              },
-              {
-                "id": "d3",
-                "x": 297.1,
-                "y": 242,
-                "color": "var(--cyan)",
-                "lockY": true,
-                "minX": 44,
-                "maxX": 496
-              },
-              {
-                "id": "d4",
-                "x": 333.3,
-                "y": 242,
-                "color": "var(--cyan)",
-                "lockY": true,
-                "minX": 44,
-                "maxX": 496
-              },
-              {
-                "id": "d5",
-                "x": 405.6,
-                "y": 242,
-                "color": "var(--cyan)",
-                "lockY": true,
-                "minX": 44,
-                "maxX": 496
-              }
-            ],
-            "bodyScript": "\n  const PX0=44, PX1=496, DY=242, HEIGHT=178;\n  const vOf = px => -5 + (px-PX0)/(PX1-PX0)*10;\n  const xpx = v => PX0 + (v+5)/10*(PX1-PX0);\n  function draw(){\n    G.innerHTML='';\n    G.appendChild(SVG('line',{x1:PX0,y1:DY,x2:PX1,y2:DY,stroke:'var(--line)','stroke-width':1.5}));\n    for(var t=-4;t<=4;t+=2){ G.appendChild(SVG('line',{x1:xpx(t),y1:DY-4,x2:xpx(t),y2:DY+4,stroke:'var(--line)','stroke-width':1,'pointer-events':'none'}));\n      var tl=SVG('text',{x:xpx(t),y:DY+18,'font-size':10,fill:'var(--mute)','text-anchor':'middle','pointer-events':'none'}); tl.textContent=t; G.appendChild(tl); }\n    var xs=pts.map(function(p){return vOf(p.x);}), n=xs.length;\n    var mu=0; for(var i=0;i<n;i++) mu+=xs[i]; mu/=n;\n    var v=0; for(var i2=0;i2<n;i2++){ var d=xs[i2]-mu; v+=d*d; } v/=n;                       // true MLE variance (reported)\n    var vDraw=(v<0.04)?0.04:v;  // floor only the DRAWN bell so it stays a curve, not a spike\n    // MLE Gaussian bell, peak normalised to HEIGHT (shape = centre + width)\n    var dd=''; for(var sx=-5;sx<=5.0001;sx+=0.05){ var f=Math.exp(-(sx-mu)*(sx-mu)/(2*vDraw)); dd+=(sx===-5?'M':'L')+xpx(sx).toFixed(1)+' '+(DY-f*HEIGHT).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:dd,fill:'var(--violet)','fill-opacity':0.12,stroke:'var(--violet)','stroke-width':2.5,'pointer-events':'none'}));\n    // mean line + sigma marks\n    G.appendChild(SVG('line',{x1:xpx(mu),y1:DY,x2:xpx(mu),y2:DY-HEIGHT,stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'4 3','pointer-events':'none'}));\n    var ml=SVG('text',{x:xpx(mu),y:DY-HEIGHT-4,'font-size':11,fill:'var(--yellow)','text-anchor':'middle','pointer-events':'none'}); ml.textContent='\\u03bc\\u0302'; G.appendChild(ml);\n    // ticks where data sit (under the handles)\n    for(var k=0;k<n;k++){ G.appendChild(SVG('line',{x1:xpx(xs[k]),y1:DY-6,x2:xpx(xs[k]),y2:DY+6,stroke:'var(--cyan)','stroke-width':1,'stroke-opacity':0.5,'pointer-events':'none'})); }\n    out.innerHTML='$n='+n+'$ samples &nbsp;\\u00b7&nbsp; MLE for a Gaussian: $\\\\hat\\\\mu=\\\\bar x='+mu.toFixed(2)+'$, $\\\\hat\\\\sigma^2='+v.toFixed(2)+'$ &nbsp;\\u00b7&nbsp; <span style=\\\"color:var(--mute)\\\">the score equation $\\\\partial_\\\\mu\\\\ell=\\\\sum(x_i-\\\\mu)/\\\\sigma^2=0$ gives $\\\\hat\\\\mu=\\\\bar x$. Drag a point and the fit chases it; drag one far out to watch the mean and variance lurch \\u2014 maximum likelihood is <em>not</em> robust to outliers.</span>';\n    if(window.renderMathInElement) try{ renderMathInElement(out,{throwOnError:false,delimiters:[{left:'$',right:'$',display:false}]}); }catch(e){}\n  }\n",
-            "outputInitial": ""
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mle-fit"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> Let $f_\\theta$ be the density, or the probabilities, of one measurement. For given data $x_1,\\dots,x_n$ the function <p style=\"text-align:center\">$\\displaystyle L(\\theta)=\\prod_{i=1}^nf_\\theta(x_i)$</p> is the <strong>likelihood</strong>, and $\\ell(\\theta)=\\ln L(\\theta)=\\sum_i\\ln f_\\theta(x_i)$ is the <strong>log-likelihood</strong>. A value $\\hat\\theta$ at which $L$ is largest is a <strong>maximum likelihood estimate</strong>.</div>\n<p>The likelihood is a function of $\\theta$. It is not a density for $\\theta$: its integral over $\\theta$ is usually not $1$.</p>\n<p><strong>Example: the normal distribution.</strong> Here $\\ell(\\mu,\\sigma)=-n\\ln\\sigma-\\frac n2\\ln(2\\pi)-\\frac1{2\\sigma^2}\\sum_i(x_i-\\mu)^2$. For each $\\sigma$ the best $\\mu$ makes the sum of the squares smallest, and this is $\\hat\\mu=\\bar x$. Then the derivative in $\\sigma$ is $-\\frac n\\sigma+\\frac1{\\sigma^3}\\sum_i(x_i-\\bar x)^2$. It is $0$ for $\\hat\\sigma^2=\\frac1n\\sum_i(x_i-\\bar x)^2$. So this method divides by $n$ and has a bias.</p>\n<p><strong>Example: a coin.</strong> For $k$ heads in $n$ throws $\\ell(p)=k\\ln p+(n-k)\\ln(1-p)$. The derivative $\\frac kp-\\frac{n-k}{1-p}$ is $0$ for $\\hat p=\\frac kn$. (For $k=0$ and $k=n$ the largest value lies at the end, at $p=0$ or $p=1$.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "statistics-planes",
+          "params": {
+            "widgetId": "w-ms-curve",
+            "title": "The same data, many coins",
+            "hint": "the data stay as they are; move $p$ and see how well each coin explains them",
+            "figure": "curve",
+            "controls": "<div class=\"row\" id=\"cu-n\" role=\"group\" aria-label=\"Choose the number of throws\"><span class=\"small\">throws</span><button type=\"button\" data-v=\"10\">$10$</button><button type=\"button\" data-v=\"40\">$40$</button><button type=\"button\" data-v=\"160\">$160$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<h3>How sharp is the top?</h3>\n<p>If the curve is narrow, the data say much about $\\theta$. We measure this for one measurement. The derivative $s_\\theta(x)=\\partial_\\theta\\ln f_\\theta(x)$ is the <strong>score</strong>. In the following we suppose that $f_\\theta$ is smooth in $\\theta$, that the set where $f_\\theta\\gt0$ does not depend on $\\theta$, and that we may take derivatives in $\\theta$ under the integral.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Fisher information</strong> of one measurement is $I(\\theta)=\\mathbb E_\\theta\\bigl[s_\\theta(X)^2\\bigr]$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> $\\mathbb E_\\theta[s_\\theta(X)]=0$, and $I(\\theta)=-\\mathbb E_\\theta\\bigl[\\partial_\\theta^2\\ln f_\\theta(X)\\bigr]$.</div>\n<p><strong>Proof.</strong> We take the derivative of $\\int f_\\theta\\,dx=1$. Since $\\partial_\\theta f_\\theta=s_\\theta f_\\theta$, we get $\\int s_\\theta f_\\theta\\,dx=0$. We take the derivative once more: $\\int(\\partial_\\theta s_\\theta)f_\\theta\\,dx+\\int s_\\theta^2f_\\theta\\,dx=0$. $\\square$</p>\n<p>So $I(\\theta)$ is both the variance of the score and the mean curvature of the log-likelihood. For $n$ independent measurements the scores are added, so the information is $n\\,I(\\theta)$.</p>\n<p><strong>Examples.</strong> For the normal distribution with known $\\sigma$ the score for $\\mu$ is $\\frac{x-\\mu}{\\sigma^2}$, so $I(\\mu)=\\frac1{\\sigma^2}$. For one throw of a coin the score is $\\frac1p$ for heads and $-\\frac1{1-p}$ for tails, so $I(p)=\\frac1p+\\frac1{1-p}=\\frac1{p(1-p)}$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Under some conditions on $f_\\theta$ the maximum likelihood estimates $\\hat\\theta_n$ are consistent, and for $n\\to\\infty$ the distribution of $\\sqrt n\\,(\\hat\\theta_n-\\theta)$ goes to the normal distribution with mean $0$ and variance $\\frac1{I(\\theta)}$.</div>\n<p><strong>Idea of the proof.</strong> By the <a href=\"./probability-theory.html#lln\" data-auto-inline-link=\"1\" data-concept-id=\"law-of-large-numbers\" data-blurb=\"For i.i.d.\\ integrable $X_n$ with mean $\\mu$, $\\bar X_N\\to\\mu$ — weakly by Chebyshev (WLLN), strongly by Kolmogorov (SLLN).\">law of large numbers</a> $\\frac1n\\ell(\\theta')$ goes to $\\mathbb E_\\theta[\\ln f_{\\theta'}(X)]$ for each $\\theta'$. The difference $\\mathbb E_\\theta[\\ln f_\\theta(X)]-\\mathbb E_\\theta[\\ln f_{\\theta'}(X)]$ is the <a href=\"./information-theory.html#kl-divergence\">relative entropy</a> of the two distributions. It is $\\ge0$, and it is $0$ only if they are equal. If different $\\theta$ give different distributions, the top lies at the true value in the limit. Near the top we use Taylor's formula: $0=\\ell'(\\hat\\theta_n)\\approx\\ell'(\\theta)+\\ell''(\\theta)(\\hat\\theta_n-\\theta)$, so</p>\n<p style=\"text-align:center\">$\\displaystyle \\sqrt n\\,(\\hat\\theta_n-\\theta)\\approx\\frac{\\frac1{\\sqrt n}\\ell'(\\theta)}{-\\frac1n\\ell''(\\theta)}.$</p>\n<p>The numerator is a sum of independent scores. By the <a href=\"./probability-theory.html#clt\">central limit theorem</a> it becomes normal with the variance $I(\\theta)$. The denominator goes to $I(\\theta)$ by the law of large numbers. The quotient has the variance $\\frac{I(\\theta)}{I(\\theta)^2}$.</p>\n<p>The conditions are important. For measurements that are uniform on $[0,\\theta]$ the likelihood is $\\theta^{-n}$ for $\\theta\\ge\\max x_i$ and $0$ for smaller $\\theta$. So $\\hat\\theta=\\max x_i$. It has an error of the order $\\frac1n$, which is much smaller than $\\frac1{\\sqrt n}$, and this error is not normal.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -165,15 +132,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mle"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -181,11 +140,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-theory.html#fisher-cramer-rao\">Information theory</a> · Fisher information and the Cramér–Rao bound</div>\n    <div><a href=\"./mathematical-statistics.html#asymptotics\">Mathematical statistics</a> · Asymptotics: delta method, Slutsky, Wilks</div>\n    <div><a href=\"./mathematical-statistics.html#bayesian\">Mathematical statistics</a> · Bayesian inference: posteriors, conjugate priors, credible intervals</div>\n    <div><a href=\"./mathematical-statistics.html#cramer-rao\">Mathematical statistics</a> · Cramér–Rao bound, UMVU, Rao–Blackwell</div>\n    <div><a href=\"./mathematical-statistics.html#testing\">Mathematical statistics</a> · Hypothesis testing: Neyman–Pearson and likelihood ratios</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -194,23 +161,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cramer-rao\">\n<h2>3. Cramér–Rao bound, UMVU, Rao–Blackwell</h2>\n\n<p>How small can $\\mathrm{Var}_\\theta(\\hat\\theta_n)$ be made among unbiased estimators? The <strong>Cramér–Rao inequality</strong> gives a sharp floor:\n$$\\mathrm{Var}_\\theta(\\hat\\theta_n)\\ge\\frac{1}{nI(\\theta)}\\quad\\text{whenever}\\quad\\mathbb{E}_\\theta[\\hat\\theta_n]=\\theta.$$\nInformation bounds variance — there is no free lunch on precision below what the score equation allows.</p>\n\n<p>An estimator achieving the floor is <strong>efficient</strong>; uniformly across $\\theta$ it is the <strong>UMVU</strong> (uniformly minimum-variance unbiased) estimator. Sample mean $\\bar X$ is UMVU for $\\mathcal{N}(\\mu,\\sigma^2)$'s mean — its variance $\\sigma^2/n$ exactly equals $1/(nI)$.</p>\n\n<div class=\"note\"><strong>Rao–Blackwell.</strong> If $W$ is unbiased and $T$ is sufficient, then $W^*=\\mathbb{E}[W\\mid T]$ is also unbiased and has $\\mathrm{Var}(W^*)\\le\\mathrm{Var}(W)$. The proof is a one-line application of the conditional Jensen inequality plus the law of total variance:\n$$\\mathrm{Var}(W)=\\mathbb{E}[\\mathrm{Var}(W\\mid T)]+\\mathrm{Var}(\\mathbb{E}[W\\mid T])\\ge\\mathrm{Var}(W^*).$$\n<strong>Lehmann–Scheffé:</strong> if $T$ is also <em>complete</em>, $W^*$ is the unique UMVU estimator of $\\theta$. Conditioning on a complete sufficient statistic projects you onto the optimal estimator.</div>\n\n<p><strong>Worked example.</strong> For $X_i\\sim\\mathcal{N}(\\mu,\\sigma^2)$ with $\\sigma^2$ known, $I(\\mu)=1/\\sigma^2$ per sample, so the CRLB on unbiased estimators of $\\mu$ is $\\sigma^2/n$. The sample mean achieves this exactly — $\\bar X$ is UMVU and efficient. For estimating $\\sigma^2$ with $\\mu$ known, the CRLB is $2\\sigma^4/n$, and the MLE $\\tfrac{1}{n}\\sum(X_i-\\mu)^2$ achieves it.</p>\n\n"
+          "html": "<section id=\"cramer-rao\">\n<h2>3. A bound for all estimators</h2>\n<p>We look for the centre of a density that is symmetric. There are several natural estimators: the mean of the data, the <strong>median</strong> (the value in the middle, if the data are put in order), or the middle between the smallest and the largest value. None of them has a bias. Which one has the smallest variance?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ms-crlb-envelope",
+          "slug": "statistics-planes",
           "params": {
-            "widgetId": "w-cr",
-            "title": "CRLB envelope",
-            "hint": "unbiased estimators live above the curve",
-            "bodyMarkup": "  <svg id=\"cr-svg\" viewBox=\"0 0 760 300\" width=\"760\" height=\"300\"><title>Cramér–Rao envelope: variance vs sample size</title></svg>\n  <div class=\"row\">\n    <label for=\"cr-fisher\">Fisher info I(θ)</label>\n    <input id=\"cr-fisher\" type=\"range\" min=\"0.2\" max=\"4\" step=\"0.05\" value=\"1\">\n    <span id=\"cr-fisher-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"cr-out\"></div>",
-            "sectionComment": "=============================== §3 CRLB envelope ===============================",
-            "bodyScript": "  const svg=$('#cr-svg'), out=$('#cr-out');\n  const fctl=$('#cr-fisher'), fv=$('#cr-fisher-v');\n  function draw(){\n    const I = +fctl.value;\n    fv.textContent = I.toFixed(2);\n    svg.innerHTML='';\n    const x0=80, y0=40, plotW=600, plotH=220;\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0+plotH,x2:x0+plotW,y2:y0+plotH,stroke:'var(--mute)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y0+plotH,stroke:'var(--mute)'}));\n    const nMin=2, nMax=50;\n    // y range: max at n=2\n    const yMax = 1/(nMin*I) * 1.2;\n    function px(n){ return x0 + (n-nMin)/(nMax-nMin)*plotW; }\n    function py(v){ return y0 + plotH - Math.min(v,yMax)/yMax*plotH; }\n    // CRLB curve\n    let d='';\n    for(let n=nMin;n<=nMax;n+=0.5){\n      const v = 1/(n*I);\n      d += (n===nMin?'M':'L')+px(n)+' '+py(v)+' ';\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2.5}));\n    // Fill below CRLB (forbidden)\n    let dfill = d + ' L'+px(nMax)+' '+py(yMax)+' L'+px(nMin)+' '+py(yMax)+' Z';\n    svg.appendChild(SVG('path',{d:dfill,fill:'var(--pink)',opacity:0.08}));\n    // Sample \"estimator\" points: efficient (on curve), inefficient (above)\n    function dot(n, v, color, label){\n      svg.appendChild(SVG('circle',{cx:px(n),cy:py(v),r:5,fill:color,stroke:'var(--ink)','stroke-width':1}));\n      if(label){\n        const t=SVG('text',{x:px(n)+8,y:py(v)+4,'font-size':11,fill:color});\n        t.textContent=label; svg.appendChild(t);\n      }\n    }\n    [5,10,20,40].forEach(n => dot(n, 1/(n*I), 'var(--yellow)', null));\n    dot(10, 1.5/(10*I), 'var(--pink)', 'inefficient');\n    dot(20, 1.0/(20*I), 'var(--cyan)', 'efficient');\n    // labels\n    for(let n=10;n<=50;n+=10){\n      const t=SVG('text',{x:px(n),y:y0+plotH+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=n; svg.appendChild(t);\n    }\n    const xlabel=SVG('text',{x:x0+plotW/2,y:y0+plotH+38,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xlabel.textContent='sample size n'; svg.appendChild(xlabel);\n    const ylabel=SVG('text',{x:x0-50,y:y0+plotH/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)','transform':`rotate(-90 ${x0-50} ${y0+plotH/2})`});\n    ylabel.textContent='Var(θ̂)'; svg.appendChild(ylabel);\n    // Legend (viewport coords)\n    svg.appendChild(SVG('text',{x:x0+plotW-160,y:y0+18,'font-size':11,fill:'var(--yellow)'}));\n    const lg1=SVG('text',{x:x0+plotW-150,y:y0+22,'font-size':11,fill:'var(--yellow)'});\n    lg1.textContent='1/(nI(θ))  CRLB'; svg.appendChild(lg1);\n    const lg2=SVG('text',{x:x0+plotW-150,y:y0+40,'font-size':11,fill:'var(--pink)'});\n    lg2.textContent='forbidden region'; svg.appendChild(lg2);\n    out.textContent = `Fisher info I(θ) = ${I.toFixed(2)}\\nCRLB at n=10:  Var(θ̂) ≥ ${(1/(10*I)).toFixed(4)}\\nCRLB at n=20:  Var(θ̂) ≥ ${(1/(20*I)).toFixed(4)}\\nUMVU/efficient estimators sit ON the yellow curve;\\nany unbiased estimator must lie above it.`;\n  }\n  fctl.addEventListener('input', draw);\n  draw();"
+            "widgetId": "w-ms-floor",
+            "title": "Three ways to find the centre",
+            "hint": "choose the density and the number of measurements; the pink line is a bound that we prove below",
+            "figure": "floor",
+            "controls": "<div class=\"row\" id=\"fl-k\" role=\"group\" aria-label=\"Choose the density\"><button type=\"button\" data-v=\"normal\">normal</button><button type=\"button\" data-v=\"peak\">$\\frac12e^{-|x-\\theta|}$</button><button type=\"button\" data-v=\"flat\">uniform on $[\\theta-1,\\theta+1]$</button></div><div class=\"row\" id=\"fl-n\" role=\"group\" aria-label=\"Choose the number of measurements\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"25\">$25$</button><button type=\"button\" data-v=\"101\">$101$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Cramér–Rao).</strong> Let the density be as in section 2, and let $\\hat\\theta$ be an estimator without bias, computed from $n$ independent measurements, with a finite variance. Then <p style=\"text-align:center\">$\\displaystyle \\operatorname{Var}_\\theta(\\hat\\theta)\\ge\\frac1{n\\,I(\\theta)}.$</p></div>\n<p><strong>Proof.</strong> Let $s=\\sum_is_\\theta(X_i)$ be the score of all data, and let $f_\\theta(x)$ be their common density. The estimator has no bias, so $\\int\\hat\\theta(x)f_\\theta(x)\\,dx=\\theta$ for all $\\theta$. We take the derivative in $\\theta$ (again we suppose that we may do this under the integral) and get $\\mathbb E_\\theta[\\hat\\theta\\,s]=1$. Since $\\mathbb E_\\theta[s]=0$, also $\\mathbb E_\\theta[(\\hat\\theta-\\theta)\\,s]=1$. The inequality of Cauchy and Schwarz gives $1\\le\\operatorname{Var}_\\theta(\\hat\\theta)\\cdot\\operatorname{Var}_\\theta(s)$, and $\\operatorname{Var}_\\theta(s)=n\\,I(\\theta)$. $\\square$</p>\n<p><strong>Example.</strong> For the normal distribution with known $\\sigma$ the bound for $\\mu$ is $\\frac{\\sigma^2}n$. This is the variance of $\\bar X$. So no estimator without bias is better than the mean.</p>\n<p>For the density $\\frac12e^{-|x-\\theta|}$ the information is also $1$, because the score is $\\pm1$. (The density has a corner at $\\theta$, but the theorem still holds.) Here the median is the maximum likelihood estimate, and for large $n$ it comes close to the bound. The variance of the mean stays twice as large.</p>\n<p>For the uniform distribution the set of possible values moves with $\\theta$. So the theorem says nothing, and variances of the order $\\frac1{n^2}$ are possible.</p>\n<h3>How to improve an estimator</h3>\n<p>Take a coin and the estimator $W=1$ if the first throw is heads and $W=0$ otherwise. It has no bias, but it ignores all other throws. We can improve it: we replace $W$ by its mean over all sequences with the same number of heads.</p>\n<div class=\"ok\"><strong>Theorem (Rao–Blackwell).</strong> Let $W$ be an estimator without bias and with a finite variance, and let $T$ be sufficient. Then $W^*=\\mathbb E[W\\mid T]$ is an estimator without bias, and $\\operatorname{Var}_\\theta(W^*)\\le\\operatorname{Var}_\\theta(W)$ for all $\\theta$.</div>\n<p><strong>Proof.</strong> Because $T$ is sufficient, the mean of $W$ given $T$ does not depend on $\\theta$. So we can compute $W^*$ from the data. Its mean is $\\mathbb E_\\theta[W]=\\theta$. Moreover $W-\\theta=(W-W^*)+(W^*-\\theta)$. Given $T$, the first part has the mean $0$ and the second part is constant. So the mean of the product is $0$, and $\\operatorname{Var}_\\theta(W)=\\mathbb E_\\theta[(W-W^*)^2]+\\operatorname{Var}_\\theta(W^*)$. $\\square$</p>\n<p><strong>Example.</strong> For the coin, given $T=k$ each order of the $k$ heads is equally probable. So the first throw is heads with the probability $\\frac kn$, and $W^*=\\frac Tn$. From a bad estimator we get the usual one. Its variance $\\frac{p(1-p)}n$ is the bound of Cramér and Rao.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -219,19 +197,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-theory.html#fisher-cramer-rao\">Information theory</a> · Fisher information and the Cramér–Rao bound</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cr"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -240,23 +218,79 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"testing\">\n<h2>4. Hypothesis testing: Neyman–Pearson and likelihood ratios</h2>\n\n\n<p>Estimation tells us where $\\theta$ probably is; testing tells us whether $\\theta$ is plausibly some specific value $\\theta_0$. Once estimation is in place, hypothesis testing is the natural next move.</p><p>A <strong>statistical test</strong> partitions the sample space into a rejection region $R$ and its complement; we reject $H_0:\\theta\\in\\Theta_0$ in favour of $H_1:\\theta\\in\\Theta_1$ when $X\\in R$. Two error types:</p>\n\n<table class=\"plain\">\n<tr><th></th><th>$H_0$ true</th><th>$H_1$ true</th></tr>\n<tr><td>reject $H_0$</td><td><span class=\"bad\" style=\"margin:0;padding:.1rem .4rem;display:inline-block\">type I, prob $\\alpha$</span></td><td>correct, prob $1-\\beta$ (power)</td></tr>\n<tr><td>accept $H_0$</td><td>correct, prob $1-\\alpha$</td><td><span class=\"bad\" style=\"margin:0;padding:.1rem .4rem;display:inline-block\">type II, prob $\\beta$</span></td></tr>\n</table>\n\n<p>The <strong>size</strong> $\\alpha=\\sup_{\\theta\\in\\Theta_0}\\mathbb{P}_\\theta(X\\in R)$ is the worst-case type-I error rate; the <strong>power function</strong> is $\\theta\\mapsto\\mathbb{P}_\\theta(X\\in R)$, which we want large on $\\Theta_1$ for fixed $\\alpha$.</p>\n\n<div class=\"note\"><strong>Neyman–Pearson lemma.</strong> For simple-vs-simple $H_0:\\theta=\\theta_0$ vs $H_1:\\theta=\\theta_1$, the level-$\\alpha$ test that rejects when\n$$\\Lambda(x)=\\frac{L(\\theta_1;x)}{L(\\theta_0;x)}>k$$\n(with $k$ chosen so $\\mathbb{P}_{\\theta_0}(\\Lambda>k)=\\alpha$) is <em>uniformly most powerful</em>: every other test of size $\\le\\alpha$ has power $\\le 1-\\beta_{\\mathrm{NP}}$. Likelihood ratios are the optimal test statistic.</div>\n\n<p>The <strong>$p$-value</strong> of an observation $x_{\\mathrm{obs}}$ is $p=\\mathbb{P}_{H_0}(T(X)\\ge T(x_{\\mathrm{obs}}))$ for the chosen test statistic $T$ — the smallest level at which $x_{\\mathrm{obs}}$ would have led to rejection. It is not $\\mathbb{P}(H_0\\mid x)$.</p>\n\n<p><strong>Worked example: one-sample z-test.</strong> Test $H_0:\\mu=0$ vs $H_1:\\mu>0$ with i.i.d.\\ $X_i\\sim\\mathcal{N}(\\mu,1)$ and $n=25$. Under $H_0$, $\\bar X\\sim\\mathcal{N}(0,1/25)$; reject at level $0.05$ when $\\bar X>z_{0.95}/\\sqrt n=1.645/5\\approx 0.329$. Power at $\\mu=0.5$:\n$$\\mathbb{P}_{0.5}(\\bar X>0.329)=1-\\Phi\\bigl(\\tfrac{0.329-0.5}{1/5}\\bigr)=1-\\Phi(-0.855)\\approx 0.804.$$</p>\n\n"
+          "html": "<section id=\"testing\">\n<h2>4. Yes or no</h2>\n<p>Sometimes we do not want a number but a decision. Does the new medicine help? Is the coin fair? We compare two statements about the distribution. The <strong>null hypothesis</strong> $H_0$ says that there is nothing new. The <strong>alternative</strong> $H_1$ says that there is something. A <strong>test</strong> is a set $R$ of possible data. If the data lie in $R$, we reject $H_0$.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th></th><th>$H_0$ is true</th><th>$H_1$ is true</th></tr></thead>\n<tbody>\n<tr><th>we reject</th><td>false alarm</td><td>right</td></tr>\n<tr><th>we do not reject</th><td>right</td><td>miss</td></tr>\n</tbody></table>\n<p>The probability of a false alarm is the <strong>size</strong> of the test. The probability to reject if $H_1$ is true is the <strong>power</strong>. We want a small size and a large power.</p>\n<p>First we take the simplest case: there is one measurement with six possible values, and each hypothesis gives exact probabilities. For which values should we reject?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ms-neyman-pearson",
+          "slug": "statistics-planes",
           "params": {
-            "widgetId": "w-np",
-            "title": "Neyman–Pearson rejection region",
-            "hint": "slide $\\alpha$, watch power follow",
-            "bodyMarkup": "  <svg id=\"np-svg\" viewBox=\"0 0 760 300\" width=\"760\" height=\"300\"><title>Type I and II errors as overlapping Gaussian areas</title></svg>\n  <div class=\"row\">\n    <label for=\"np-mu1\">true effect $\\mu_1$</label>\n    <input id=\"np-mu1\" type=\"range\" min=\"0.1\" max=\"2.5\" step=\"0.05\" value=\"1.0\">\n    <span id=\"np-mu1-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"np-alpha\">level $\\alpha$</label>\n    <input id=\"np-alpha\" type=\"range\" min=\"0.001\" max=\"0.25\" step=\"0.001\" value=\"0.05\">\n    <span id=\"np-alpha-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"np-out\"></div>",
-            "sectionComment": "=============================== §4 Neyman-Pearson regions ===============================",
-            "bodyScript": "  const svg=$('#np-svg'), out=$('#np-out');\n  const mu1=$('#np-mu1'), alpha=$('#np-alpha');\n  const mv=$('#np-mu1-v'), av=$('#np-alpha-v');\n  function invPhi(p){\n    // Beasley-Springer-Moro inversion (rough but adequate)\n    if(p<=0) return -10; if(p>=1) return 10;\n    const a = [-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,\n               1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];\n    const b = [-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,\n               6.680131188771972e+01,-1.328068155288572e+01];\n    const c = [-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,\n               -2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];\n    const d = [7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,\n               3.754408661907416e+00];\n    const pl=0.02425, ph=1-pl;\n    let q,r;\n    if(p<pl){\n      q=Math.sqrt(-2*Math.log(p));\n      return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])\n            /((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);\n    }\n    if(p<=ph){\n      q=p-0.5; r=q*q;\n      return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q\n            /(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);\n    }\n    q=Math.sqrt(-2*Math.log(1-p));\n    return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])\n            /((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);\n  }\n  function draw(){\n    const m1=+mu1.value, a=+alpha.value;\n    mv.textContent=m1.toFixed(2); av.textContent=a.toFixed(3);\n    svg.innerHTML='';\n    const x0=80, y0=40, plotW=600, plotH=220;\n    svg.appendChild(SVG('line',{x1:x0,y1:y0+plotH,x2:x0+plotW,y2:y0+plotH,stroke:'var(--mute)'}));\n    const xMin=-3, xMax=4;\n    function px(x){ return x0 + (x-xMin)/(xMax-xMin)*plotW; }\n    const peakY = phi(0);\n    function py(v){ return y0 + plotH - v/peakY*(plotH*0.92); }\n    // critical value: under H0~N(0,1), reject when X > z_{1-a}\n    const z = invPhi(1-a);\n    // H0 curve\n    let d0='';\n    for(let i=0;i<=200;i++){\n      const x=xMin+i/200*(xMax-xMin);\n      d0 += (i===0?'M':'L')+px(x)+' '+py(phi(x))+' ';\n    }\n    svg.appendChild(SVG('path',{d:d0,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // H1 curve (shifted by mu1)\n    let d1='';\n    for(let i=0;i<=200;i++){\n      const x=xMin+i/200*(xMax-xMin);\n      d1 += (i===0?'M':'L')+px(x)+' '+py(phi(x-m1))+' ';\n    }\n    svg.appendChild(SVG('path',{d:d1,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    // Type I (alpha): area under H0 to the right of z\n    let dA='M'+px(z)+' '+py(0);\n    for(let i=0;i<=80;i++){\n      const x=z+i/80*(xMax-z);\n      dA += ' L'+px(x)+' '+py(phi(x));\n    }\n    dA += ' L'+px(xMax)+' '+py(0)+' Z';\n    svg.appendChild(SVG('path',{d:dA,fill:'var(--cyan)',opacity:0.35}));\n    // Type II (beta): area under H1 to the LEFT of z\n    let dB='M'+px(xMin)+' '+py(0);\n    for(let i=0;i<=80;i++){\n      const x=xMin+i/80*(z-xMin);\n      dB += ' L'+px(x)+' '+py(phi(x-m1));\n    }\n    dB += ' L'+px(z)+' '+py(0)+' Z';\n    svg.appendChild(SVG('path',{d:dB,fill:'var(--pink)',opacity:0.25}));\n    // critical line\n    svg.appendChild(SVG('line',{x1:px(z),y1:y0,x2:px(z),y2:y0+plotH,\n      stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'4,4'}));\n    const cz=SVG('text',{x:px(z),y:y0-6,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});\n    cz.textContent='z='+z.toFixed(2); svg.appendChild(cz);\n    // x ticks\n    for(let x=xMin;x<=xMax;x++){\n      svg.appendChild(SVG('line',{x1:px(x),y1:y0+plotH,x2:px(x),y2:y0+plotH+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:px(x),y:y0+plotH+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=x; svg.appendChild(t);\n    }\n    // legend (viewport coords)\n    const lg1=SVG('text',{x:x0+plotW-130,y:y0+18,'font-size':11,fill:'var(--cyan)'});\n    lg1.textContent='H₀: N(0,1)'; svg.appendChild(lg1);\n    const lg2=SVG('text',{x:x0+plotW-130,y:y0+34,'font-size':11,fill:'var(--pink)'});\n    lg2.textContent=`H₁: N(${m1.toFixed(1)},1)`; svg.appendChild(lg2);\n    // power\n    const beta = Phi(z-m1);\n    const power = 1-beta;\n    out.textContent = `α = ${a.toFixed(3)}  (cyan area, type I)\\nβ = ${beta.toFixed(3)}  (pink area, type II)\\npower = 1−β = ${power.toFixed(3)}\\nrejection region: X > ${z.toFixed(3)}`;\n  }\n  [mu1, alpha].forEach(el => el.addEventListener('input', draw));\n  draw();"
+            "widgetId": "w-ms-choose",
+            "title": "Spend your false alarms well",
+            "hint": "tap an outcome to reject $H_0$ for it; blue are the probabilities under $H_0$, yellow those under $H_1$",
+            "figure": "choose"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Lemma (Neyman–Pearson).</strong> Let $f_0$ and $f_1$ be the probabilities or densities of the data under $H_0$ and $H_1$, and let $c\\ge0$. Let $R$ be the set of all $x$ with $f_1(x)\\gt c\\,f_0(x)$. Then no test whose size is at most the size of $R$ has more power than $R$.</div>\n<p><strong>Proof.</strong> Let $R'$ be another test. We write $r(x)=1$ for $x\\in R$ and $r(x)=0$ otherwise, and in the same way $r'$ for $R'$. Then $(r(x)-r'(x))(f_1(x)-c\\,f_0(x))\\ge0$ for all $x$: in $R$ both factors are $\\ge0$, and outside both are $\\le0$. We add over all $x$, or integrate. This gives</p>\n<p style=\"text-align:center\">$\\displaystyle \\text{power}(R)-\\text{power}(R')\\ge c\\,\\bigl(\\text{size}(R)-\\text{size}(R')\\bigr)\\ge0.\\qquad\\square$</p>\n<p>So the best tests use the <strong>likelihood ratio</strong> $\\frac{f_1(x)}{f_0(x)}$ and nothing else.</p>\n<p><strong>Example.</strong> Let $X_1,\\dots,X_n$ be normal with the variance $1$. Under $H_0$ the mean is $0$, and under $H_1$ it is $1$. The ratio is $e^{n\\bar x-\\frac n2}$. It grows with $\\bar x$, so the best tests reject if $\\bar x$ is larger than some number $c$. This is true for each other mean $\\gt0$ in $H_1$ too.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "statistics-planes",
+          "params": {
+            "widgetId": "w-ms-test",
+            "title": "Two errors, one threshold",
+            "hint": "drag the threshold $c$ and choose $n$; blue: false alarm, yellow: miss",
+            "figure": "test",
+            "controls": "<div class=\"row\" id=\"te-n\" role=\"group\" aria-label=\"Choose the number of measurements\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"9\">$9$</button><button type=\"button\" data-v=\"16\">$16$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<h3>The p-value</h3>\n<p>Often one reports a number instead of a decision. Suppose that a test rejects for large values of some function $T$ of the data, and we have observed the value $t$. The <strong>p-value</strong> is the probability, under $H_0$, that $T$ is $t$ or larger. If it is at most $\\alpha$, a test of the size $\\alpha$ rejects.</p>\n<p>It is not the probability that $H_0$ is true. Suppose that only one of $100$ tested medicines helps. We test at the level $0.05$ with the power $0.8$. Among $1000$ medicines, $10$ help and $8$ of them are found. Of the other $990$, about $50$ give a false alarm. So only $8$ of $58$ alarms are right.</p>\n<h3>An interval for the parameter</h3>\n<p>We can also give a range of values and say how reliable it is.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>confidence interval</strong> with the level $1-\\alpha$ is an interval $[A,B]$ that is computed from the data, such that $\\mathbb P_\\theta(A\\le\\theta\\le B)\\ge1-\\alpha$ for each $\\theta$.</div>\n<p><strong>Example.</strong> Let the $X_i$ be normal with mean $\\theta$ and variance $1$. Then $\\sqrt n(\\bar X-\\theta)$ is normal with mean $0$ and variance $1$. It lies between $-1.96$ and $1.96$ with the probability $0.95$. So $\\bar X\\pm\\frac{1.96}{\\sqrt n}$ is a confidence interval with the level $95\\,\\%$.</p>\n<p>In section 2 the data were fixed and we changed the parameter. Now the parameter is fixed and we repeat the experiment.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "statistics-planes",
+          "params": {
+            "widgetId": "w-ms-cover",
+            "title": "Twenty experiments",
+            "hint": "drag the true value $\\theta$; choose the level and $n$, or repeat the experiments",
+            "figure": "cover",
+            "controls": "<div class=\"row\" id=\"co-l\" role=\"group\" aria-label=\"Choose the level\"><span class=\"small\">level</span><button type=\"button\" data-v=\"68\">$68\\,\\%$</button><button type=\"button\" data-v=\"80\">$80\\,\\%$</button><button type=\"button\" data-v=\"95\">$95\\,\\%$</button><button type=\"button\" data-v=\"99\">$99\\,\\%$</button></div><div class=\"row\" id=\"co-n\" role=\"group\" aria-label=\"Choose the number of measurements\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"25\">$25$</button><button type=\"button\" data-v=\"100\">$100$</button></div><div class=\"row\" id=\"co-go\" role=\"group\" aria-label=\"Repeat the experiments\"><button type=\"button\" data-v=\"new\">repeat all experiments</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The interval is random, and $\\theta$ is not. After the experiment we have one interval. It contains $\\theta$ or it does not. The number $95\\,\\%$ says how often the method is right.</p>\n<p>Tests and intervals belong together. If for each value $\\theta_0$ we have a test of $\\theta=\\theta_0$ with the size $\\alpha$, then the set of all $\\theta_0$ that are not rejected contains the true value with the probability $1-\\alpha$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -265,19 +299,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./linear-models.html#noise\">Linear models and the design of experiments</a> · Error bars and Student’s t distribution</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-np"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -286,23 +320,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bayesian\">\n<h2>5. Bayesian inference: posteriors, conjugate priors, credible intervals</h2>\n\n\n<p>Frequentist statistics treats $\\theta$ as a fixed unknown and the data as random. Bayesian statistics flips this — $\\theta$ is random with a prior distribution, and observing data shrinks our uncertainty by Bayes' rule. The methodologies look different but agree on most asymptotic claims.</p><p><strong>Bayesian inference</strong> treats $\\theta$ as a random variable. Begin with a <em>prior</em> $\\pi(\\theta)$ encoding belief before data; observe $X$ with likelihood $L(\\theta;x)=f(x;\\theta)$; the <em>posterior</em> is\n$$\\pi(\\theta\\mid x)=\\frac{\\pi(\\theta)L(\\theta;x)}{\\int\\pi(\\theta')L(\\theta';x)\\,d\\theta'}\\propto\\pi(\\theta)L(\\theta;x).$$\nBayes' rule on parameters — the same identity that runs the medical-test posterior in <a href=\"./probability-theory.html#bayes\">probability theory</a>, applied to a continuous parameter.</p>\n\n<p><strong>Conjugate priors</strong> are families closed under updating: when prior and likelihood multiply to a posterior in the same family, only the hyperparameters change. The classics:</p>\n\n<table class=\"plain\">\n<tr><th>likelihood</th><th>conjugate prior</th><th>posterior</th></tr>\n<tr><td>Binomial$(n,\\theta)$</td><td>$\\mathrm{Beta}(\\alpha,\\beta)$</td><td>$\\mathrm{Beta}(\\alpha+x,\\beta+n-x)$</td></tr>\n<tr><td>Poisson$(\\lambda)$</td><td>$\\mathrm{Gamma}(\\alpha,\\beta)$</td><td>$\\mathrm{Gamma}(\\alpha+\\sum x_i,\\beta+n)$</td></tr>\n<tr><td>Normal$(\\mu,\\sigma^2)$, $\\sigma^2$ known</td><td>Normal$(\\mu_0,\\tau_0^2)$</td><td>Normal (precisions add)</td></tr>\n</table>\n\n<p><strong>Point summaries</strong> of the posterior:</p>\n<ul>\n  <li><strong>MAP</strong> $\\hat\\theta_{\\mathrm{MAP}}=\\arg\\max\\pi(\\theta\\mid x)$ — posterior mode; minimises a $0$–$1$ loss.</li>\n  <li><strong>Posterior mean</strong> $\\mathbb{E}[\\theta\\mid x]$ — minimises squared-error loss.</li>\n  <li><strong>Posterior median</strong> — minimises absolute-error loss.</li>\n</ul>\n<p>For symmetric unimodal posteriors all three coincide. A <strong>$1-\\alpha$ credible interval</strong> $C$ is any region with $\\mathbb{P}(\\theta\\in C\\mid x)=1-\\alpha$; the <em>highest posterior density</em> interval is the shortest such region.</p>\n\n<div class=\"note\"><strong>Frequentist vs Bayesian, in one line.</strong> A frequentist confidence interval has a coverage guarantee over <em>resampling</em> data with $\\theta$ fixed; a Bayesian credible interval is a probability statement about $\\theta$ <em>given the observed data</em>. They agree numerically with flat priors and Gaussian likelihoods; they diverge philosophically and at small $n$.</div>\n\n<p><strong>Worked example.</strong> Coin with $\\theta\\sim\\mathrm{Beta}(1,1)$ (uniform prior). Flip $n=10$ times, see $k=7$ heads. Posterior is $\\mathrm{Beta}(8,4)$, with mean $8/12\\approx 0.667$ and mode $7/10=0.700$ (= MLE). The MLE is the MAP under the flat prior — uniform priors recover frequentist point estimates as their posterior modes.</p>\n\n"
+          "html": "<section id=\"bayesian\">\n<h2>5. An opinion that learns</h2>\n<p>So far $\\theta$ was a fixed number. There is another way: we describe what we know about $\\theta$ by a probability distribution, and we change it when data come in. Then we may speak about the probability that $\\theta$ lies in some interval.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $\\pi(\\theta)$ be a density for the parameter, the <strong>prior</strong>. After the data $x$ with the likelihood $L(\\theta)$ the density is <p style=\"text-align:center\">$\\displaystyle \\pi(\\theta\\mid x)=\\frac{\\pi(\\theta)\\,L(\\theta)}{\\int\\pi(t)\\,L(t)\\,dt}.$</p> This is the <strong>posterior</strong>.</div>\n<p>This is <a href=\"./probability-theory.html#bayes\">Bayes' rule</a> for densities. The denominator is only a number that makes the integral $1$. In short: the posterior is proportional to the prior times the likelihood.</p>\n<p><strong>Example: a coin.</strong> The <strong>beta distribution</strong> with the numbers $a,b\\gt0$ has a density proportional to $p^{a-1}(1-p)^{b-1}$ on $[0,1]$. Its mean is $\\frac a{a+b}$. The likelihood of $h$ heads and $t$ tails is $p^h(1-p)^t$. The product is proportional to $p^{a+h-1}(1-p)^{b+t-1}$. So the posterior is again a beta distribution, with $a+h$ and $b+t$. We only add the numbers of heads and tails.</p>\n<p>Ada thinks that a coin mostly shows heads. Her prior has $a=8$ and $b=2$. Ben thinks the opposite, with $a=2$ and $b=8$. Now they see the same throws.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ms-beta-posterior",
+          "slug": "statistics-planes",
           "params": {
-            "widgetId": "w-bayes",
-            "title": "Beta posterior update",
-            "hint": "prior + new flips → posterior",
-            "bodyMarkup": "  <svg id=\"bayes-svg\" viewBox=\"0 0 760 300\" width=\"760\" height=\"300\"><title>Beta prior, likelihood, and posterior</title></svg>\n  <div class=\"row\">\n    <label for=\"ba-prior-a\">prior α</label>\n    <input id=\"ba-prior-a\" type=\"range\" min=\"0.5\" max=\"20\" step=\"0.5\" value=\"1\">\n    <span id=\"ba-prior-a-v\" class=\"small\"></span>\n    <label for=\"ba-prior-b\">prior β</label>\n    <input id=\"ba-prior-b\" type=\"range\" min=\"0.5\" max=\"20\" step=\"0.5\" value=\"1\">\n    <span id=\"ba-prior-b-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"ba-k\">heads observed</label>\n    <input id=\"ba-k\" type=\"range\" min=\"0\" max=\"50\" step=\"1\" value=\"7\">\n    <span id=\"ba-k-v\" class=\"small\"></span>\n    <label for=\"ba-n\">total flips</label>\n    <input id=\"ba-n\" type=\"range\" min=\"1\" max=\"50\" step=\"1\" value=\"10\">\n    <span id=\"ba-n-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"ba-out\"></div>",
-            "sectionComment": "=============================== §5 Bayesian update ===============================",
-            "bodyScript": "  const svg=$('#bayes-svg'), out=$('#ba-out');\n  const pa=$('#ba-prior-a'), pb=$('#ba-prior-b');\n  const kctl=$('#ba-k'), nctl=$('#ba-n');\n  const pav=$('#ba-prior-a-v'), pbv=$('#ba-prior-b-v');\n  const kv=$('#ba-k-v'), nv=$('#ba-n-v');\n  function draw(){\n    const a=+pa.value, b=+pb.value;\n    let n=+nctl.value, k=Math.min(+kctl.value, n);\n    pav.textContent=a.toFixed(1); pbv.textContent=b.toFixed(1);\n    kv.textContent=k; nv.textContent=n;\n    kctl.max=n;\n    svg.innerHTML='';\n    const x0=80, y0=40, plotW=600, plotH=220;\n    svg.appendChild(SVG('line',{x1:x0,y1:y0+plotH,x2:x0+plotW,y2:y0+plotH,stroke:'var(--mute)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y0+plotH,stroke:'var(--mute)'}));\n    function curve(alpha,beta,N){\n      const out=[];\n      for(let i=1;i<N;i++){\n        const t=i/N;\n        out.push([t, betaPdf(t,alpha,beta)]);\n      }\n      return out;\n    }\n    const N=240;\n    const post_a = a+k, post_b = b+n-k;\n    const c0 = curve(a,b,N);\n    const cP = curve(post_a, post_b, N);\n    // likelihood (normalised) ~ Beta(k+1, n-k+1)\n    const cL = curve(k+1, n-k+1, N);\n    const yMax = Math.max(...c0.map(p=>p[1]), ...cP.map(p=>p[1]), ...cL.map(p=>p[1])) * 1.1;\n    function px(t){ return x0 + t*plotW; }\n    function py(v){ return y0 + plotH - Math.min(v,yMax)/yMax*plotH; }\n    function plot(arr, color, dash, fillOp){\n      let d='';\n      arr.forEach((p,i)=>{ d += (i===0?'M':'L')+px(p[0])+' '+py(p[1])+' '; });\n      const path = SVG('path',{d, fill: fillOp ? color : 'none', stroke:color,'stroke-width':2, opacity: fillOp || 1});\n      if(dash) path.setAttribute('stroke-dasharray', dash);\n      svg.appendChild(path);\n    }\n    plot(c0, 'var(--violet)', '5,4');         // prior\n    plot(cL, 'var(--cyan)',   '2,3');         // likelihood\n    plot(cP, 'var(--yellow)', null);          // posterior\n    // posterior fill (credible region 95% via numeric quantile approximation)\n    // simple approach: fill 95% central\n    // x ticks\n    for(let i=0;i<=10;i++){\n      const xx=px(i/10);\n      svg.appendChild(SVG('line',{x1:xx,y1:y0+plotH,x2:xx,y2:y0+plotH+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xx,y:y0+plotH+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=(i/10).toFixed(1); svg.appendChild(t);\n    }\n    const xlabel=SVG('text',{x:x0+plotW/2,y:y0+plotH+38,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xlabel.textContent='θ'; svg.appendChild(xlabel);\n    // posterior mean and mode markers\n    const postMean = post_a/(post_a+post_b);\n    const postMode = (post_a>1 && post_b>1) ? (post_a-1)/(post_a+post_b-2) : null;\n    svg.appendChild(SVG('line',{x1:px(postMean),y1:y0+plotH,x2:px(postMean),y2:py(betaPdf(postMean,post_a,post_b)),\n      stroke:'var(--yellow)','stroke-width':1}));\n    if(postMode!==null){\n      svg.appendChild(SVG('circle',{cx:px(postMode),cy:py(betaPdf(postMode,post_a,post_b)),r:5,\n        fill:'var(--yellow)',stroke:'var(--ink)','stroke-width':1}));\n    }\n    // legend (viewport coords)\n    const lg1=SVG('text',{x:x0+plotW-150,y:y0+18,'font-size':11,fill:'var(--violet)'});\n    lg1.textContent=`prior  Beta(${a.toFixed(1)}, ${b.toFixed(1)})`; svg.appendChild(lg1);\n    const lg2=SVG('text',{x:x0+plotW-150,y:y0+34,'font-size':11,fill:'var(--cyan)'});\n    lg2.textContent=`likelihood (${k}/${n})`; svg.appendChild(lg2);\n    const lg3=SVG('text',{x:x0+plotW-150,y:y0+50,'font-size':11,fill:'var(--yellow)'});\n    lg3.textContent=`posterior  Beta(${post_a.toFixed(1)}, ${post_b.toFixed(1)})`; svg.appendChild(lg3);\n    out.textContent = `Posterior: Beta(${post_a.toFixed(1)}, ${post_b.toFixed(1)})\\nposterior mean = ${postMean.toFixed(4)}\\nposterior mode (MAP) = ${postMode!==null?postMode.toFixed(4):'(at boundary)'}\\nMLE k/n = ${(k/n).toFixed(4)}`;\n  }\n  [pa, pb, kctl, nctl].forEach(el => el.addEventListener('input', draw));\n  draw();"
+            "widgetId": "w-ms-agree",
+            "title": "Two opinions",
+            "hint": "choose what the coin shows; yellow is the density for Ada, blue the one for Ben, each drawn with height $1$",
+            "figure": "agree",
+            "controls": "<div class=\"row\" id=\"ag-go\" role=\"group\" aria-label=\"Add throws\"><button type=\"button\" data-v=\"h1\">$1$ head</button><button type=\"button\" data-v=\"t1\">$1$ tail</button><button type=\"button\" data-v=\"h10\">$10$ heads</button><button type=\"button\" data-v=\"t10\">$10$ tails</button><button type=\"button\" data-v=\"clear\">forget all throws</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The mean of the posterior is a mixture of the mean of the prior and the part of heads in the data. With $n=h+t$ throws</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{a+h}{a+b+n}=\\frac{a+b}{a+b+n}\\cdot\\frac a{a+b}+\\frac n{a+b+n}\\cdot\\frac hn.$</p>\n<p>The prior counts like $a+b$ earlier throws. For many data the likelihood decides.</p>\n<p><strong>Example: normal data.</strong> Let $X_1,\\dots,X_n$ be normal with mean $\\theta$ and variance $\\sigma^2$, and let the prior be normal with mean $m$ and variance $\\tau^2$. Then the posterior is normal. We call $\\frac1{\\text{variance}}$ the <strong>precision</strong>. The precision of the posterior is $\\frac1{\\tau^2}+\\frac n{\\sigma^2}$, and its mean is the mean of $m$ and $\\bar x$ with the weights $\\frac1{\\tau^2}$ and $\\frac n{\\sigma^2}$. For $m=0$ this is $c\\,\\bar x$ with some $c\\lt1$. This is the estimator of section 1.</p>\n<h3>Which number do we report?</h3>\n<p>From the posterior we can choose the number with the smallest mean loss.</p>\n<ul>\n<li>If the loss is the square of the error, the best number is the mean of the posterior.</li>\n<li>If the loss is the size of the error, it is the median.</li>\n<li>The place where the posterior is largest is also used. For a constant prior this is the maximum likelihood estimate.</li>\n</ul>\n<p>The first statement follows from $\\mathbb E[(\\theta-a)^2\\mid x]=\\operatorname{Var}(\\theta\\mid x)+(\\mathbb E[\\theta\\mid x]-a)^2$.</p>\n<p>An interval that contains $\\theta$ with the probability $0.95$ under the posterior is a <strong>credible interval</strong>. It makes a statement about $\\theta$ for these data, but it depends on the prior. A confidence interval makes a statement about the method, for each $\\theta$. For many data the two are usually almost the same.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -311,15 +356,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bayes"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -328,27 +369,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"asymptotics\">\n<h2>6. Asymptotics: delta method, Slutsky, Wilks</h2>\n\n<p>The CLT promotes any sample statistic with finite variance to an asymptotic Gaussian. Mathematical statistics builds three workhorses on top of it.</p>\n\n<p><strong>Delta method.</strong> If $\\sqrt n(\\hat\\theta_n-\\theta)\\xrightarrow{d}\\mathcal{N}(0,\\sigma^2)$ and $g$ is continuously differentiable at $\\theta$ with $g'(\\theta)\\neq 0$, then\n$$\\sqrt n\\bigl(g(\\hat\\theta_n)-g(\\theta)\\bigr)\\xrightarrow{d}\\mathcal{N}\\bigl(0,\\,g'(\\theta)^2\\sigma^2\\bigr).$$\nProof: Taylor expand $g(\\hat\\theta_n)\\approx g(\\theta)+g'(\\theta)(\\hat\\theta_n-\\theta)$ and apply Slutsky. The Jacobian rescales the asymptotic variance.</p>\n\n<p><strong>Slutsky's theorem.</strong> If $X_n\\xrightarrow{d}X$ and $Y_n\\xrightarrow{p}c$ (constant), then $X_n+Y_n\\xrightarrow{d}X+c$ and $X_nY_n\\xrightarrow{d}cX$. The lemma that lets you replace consistent nuisance estimates by their probability limits inside a converging sequence — for example, $\\sqrt n(\\bar X-\\mu)/S\\xrightarrow{d}\\mathcal{N}(0,1)$ because $S\\xrightarrow{p}\\sigma$.</p>\n\n<div class=\"note\"><strong>Wilks' theorem.</strong> For the LRT statistic $\\Lambda_n=\\sup_{\\Theta_0}L/\\sup_\\Theta L$ with $H_0$ specifying $r=\\dim\\Theta-\\dim\\Theta_0$ constraints, under $H_0$:\n$$-2\\log\\Lambda_n\\xrightarrow{d}\\chi^2_r.$$\nThis is the asymptotic calibration of the LRT — without simulation, you can read off the rejection threshold from $\\chi^2_r$ tables. The constant $-2$ comes from Taylor-expanding $\\log L$ around the unrestricted MLE; Fisher information turns the quadratic into a sum of $r$ squared standard normals.</div>\n\n<p><strong>Worked example.</strong> Estimate $\\theta=p^2$ for $p$ a binomial proportion. The MLE of $p$ is $\\hat p=k/n$ with $\\sqrt n(\\hat p-p)\\xrightarrow{d}\\mathcal{N}(0,p(1-p))$. Apply the delta method with $g(p)=p^2$, $g'(p)=2p$:\n$$\\sqrt n(\\hat p^2-p^2)\\xrightarrow{d}\\mathcal{N}(0,4p^2\\cdot p(1-p))=\\mathcal{N}(0,4p^3(1-p)).$$\nAt $p=1/2$, this is $\\mathcal{N}(0,1/4)$.</p>\n\n"
+          "html": "<section id=\"asymptotics\">\n<h2>6. Many data</h2>\n<p>For many data most estimators become normal. We already know this for $\\bar X$ and for maximum likelihood. But we often need a function of such an estimator. If $\\hat p$ is the part of heads in $100$ throws, how precise is $\\hat p^2$, our guess for the probability of two heads?</p>\n<p>In the figure $\\hat p$ lies in the blue strip, one standard deviation to each side of $p$. The function turns it into the yellow strip.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "ms-wilks-theorem",
+          "slug": "statistics-planes",
           "params": {
-            "widgetId": "w-asy",
-            "title": "Wilks' theorem visualisation",
-            "hint": "$-2\\log\\Lambda$ pools to $\\chi^2_r$",
-            "bodyMarkup": "  <svg id=\"asy-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Chi-squared limit of LRT statistic</title></svg>\n  <div class=\"row\">\n    <label for=\"asy-r\">degrees of freedom $r$</label>\n    <input id=\"asy-r\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"2\">\n    <span id=\"asy-r-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"asy-alpha\">level $\\alpha$</label>\n    <input id=\"asy-alpha\" type=\"range\" min=\"0.01\" max=\"0.20\" step=\"0.005\" value=\"0.05\">\n    <span id=\"asy-alpha-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"asy-out\"></div>",
-            "sectionComment": "=============================== §6 Wilks chi-squared ===============================",
-            "bodyScript": "  const svg=$('#asy-svg'), out=$('#asy-out');\n  const rctl=$('#asy-r'), actl=$('#asy-alpha');\n  const rv=$('#asy-r-v'), av=$('#asy-alpha-v');\n  function chi2pdf(x, r){\n    if(x<=0) return 0;\n    return Math.exp((r/2-1)*Math.log(x) - x/2 - logGamma(r/2) - (r/2)*Math.log(2));\n  }\n  // crude inverse via bisection on lower-tail integral\n  function chi2cdf(x, r){\n    // numerical integral via Simpson on [0,x]\n    if(x<=0) return 0;\n    const N=200;\n    const h=x/N;\n    let s=chi2pdf(0,r)+chi2pdf(x,r);\n    for(let i=1;i<N;i++){\n      s += (i%2===0?2:4)*chi2pdf(i*h, r);\n    }\n    return s*h/3;\n  }\n  function chi2inv(p, r){\n    // bisection\n    let lo=0, hi=Math.max(20, 2*r+20);\n    for(let i=0;i<60;i++){\n      const m=(lo+hi)/2;\n      if(chi2cdf(m, r) < p) lo=m; else hi=m;\n    }\n    return (lo+hi)/2;\n  }\n  function draw(){\n    const r=+rctl.value, a=+actl.value;\n    rv.textContent=r; av.textContent=a.toFixed(3);\n    svg.innerHTML='';\n    const x0=80, y0=40, plotW=600, plotH=220;\n    svg.appendChild(SVG('line',{x1:x0,y1:y0+plotH,x2:x0+plotW,y2:y0+plotH,stroke:'var(--mute)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y0+plotH,stroke:'var(--mute)'}));\n    const xMax = Math.max(15, 3*r+8);\n    function px(x){ return x0 + x/xMax*plotW; }\n    // y range\n    let yMax = 0;\n    const N=300;\n    for(let i=1;i<=N;i++){\n      const x = i/N*xMax;\n      const v = chi2pdf(x, r);\n      if(v>yMax) yMax=v;\n    }\n    yMax *= 1.15;\n    function py(v){ return y0 + plotH - Math.min(v,yMax)/yMax*plotH; }\n    // pdf curve\n    let d='';\n    for(let i=0;i<=N;i++){\n      const x = i/N*xMax;\n      d += (i===0?'M':'L')+px(x)+' '+py(chi2pdf(x, r))+' ';\n    }\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--cyan)', 'stroke-width':2}));\n    // critical value\n    const crit = chi2inv(1-a, r);\n    // shade tail\n    let dT='M'+px(crit)+' '+py(0);\n    for(let i=0;i<=80;i++){\n      const x = crit + i/80*(xMax-crit);\n      dT += ' L'+px(x)+' '+py(chi2pdf(x, r));\n    }\n    dT += ' L'+px(xMax)+' '+py(0)+' Z';\n    svg.appendChild(SVG('path',{d:dT, fill:'var(--pink)', opacity:0.35}));\n    svg.appendChild(SVG('line',{x1:px(crit),y1:y0,x2:px(crit),y2:y0+plotH,\n      stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'4,4'}));\n    const cl=SVG('text',{x:px(crit),y:y0-6,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});\n    cl.textContent='χ²_{r,1−α} = '+crit.toFixed(2); svg.appendChild(cl);\n    // x ticks\n    const step = Math.max(1, Math.floor(xMax/8));\n    for(let x=0;x<=xMax;x+=step){\n      svg.appendChild(SVG('line',{x1:px(x),y1:y0+plotH,x2:px(x),y2:y0+plotH+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:px(x),y:y0+plotH+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=x; svg.appendChild(t);\n    }\n    const xlabel=SVG('text',{x:x0+plotW/2,y:y0+plotH+38,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xlabel.textContent='−2 log Λₙ  (LRT statistic under H₀)'; svg.appendChild(xlabel);\n    const ylabel=SVG('text',{x:x0-50,y:y0+plotH/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)','transform':`rotate(-90 ${x0-50} ${y0+plotH/2})`});\n    ylabel.textContent='χ²_r density'; svg.appendChild(ylabel);\n    // legend\n    const lg1=SVG('text',{x:x0+plotW-160,y:y0+18,'font-size':11,fill:'var(--cyan)'});\n    lg1.textContent=`χ²_${r} pdf`; svg.appendChild(lg1);\n    const lg2=SVG('text',{x:x0+plotW-160,y:y0+34,'font-size':11,fill:'var(--pink)'});\n    lg2.textContent=`reject region (α=${a.toFixed(3)})`; svg.appendChild(lg2);\n    out.textContent = `r = ${r}  (= dim Θ − dim Θ₀, # constrained parameters)\\nα = ${a.toFixed(3)}\\ncritical value χ²_{r,1−α} = ${crit.toFixed(3)}\\nReject H₀ when −2 log Λₙ > ${crit.toFixed(3)}.`;\n  }\n  [rctl, actl].forEach(el => el.addEventListener('input', draw));\n  draw();"
+            "widgetId": "w-ms-delta",
+            "title": "Through a function",
+            "hint": "drag $p$ along the graph and choose the function",
+            "figure": "delta",
+            "controls": "<div class=\"row\" id=\"de-g\" role=\"group\" aria-label=\"Choose the function g\"><span class=\"small\">$g(p)$</span><button type=\"button\" data-v=\"square\">$p^2$</button><button type=\"button\" data-v=\"root\">$\\sqrt p$</button><button type=\"button\" data-v=\"angle\">$\\arcsin\\sqrt p$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#clt\">Central limit theorem</a></li>\n    <li><a href=\"./probability-theory.html#conv\">Modes of convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>We write $X_n\\xrightarrow dX$ if the distribution of $X_n$ goes to that of $X$, and $X_n\\xrightarrow pc$ if $\\mathbb P(|X_n-c|\\gt\\varepsilon)\\to0$ for each $\\varepsilon\\gt0$.</p>\n<div class=\"ok\"><strong>Theorem (Slutsky).</strong> If $X_n\\xrightarrow dX$ and $Y_n\\xrightarrow pc$ with a constant $c$, then $X_n+Y_n\\xrightarrow dX+c$ and $Y_nX_n\\xrightarrow dcX$.</div>\n<div class=\"ok\"><strong>Theorem (delta method).</strong> Suppose that $\\sqrt n\\,(\\hat\\theta_n-\\theta)$ goes in distribution to a normal variable $Z$ with mean $0$ and variance $\\sigma^2$, and let $g$ have a derivative at $\\theta$. Then $\\sqrt n\\,\\bigl(g(\\hat\\theta_n)-g(\\theta)\\bigr)$ goes in distribution to $g'(\\theta)\\,Z$. This is normal with mean $0$ and variance $g'(\\theta)^2\\sigma^2$.</div>\n<p><strong>Proof.</strong> Let $q(t)=\\frac{g(t)-g(\\theta)}{t-\\theta}$ for $t\\ne\\theta$ and $q(\\theta)=g'(\\theta)$. The function $q$ is continuous at $\\theta$. By Slutsky, $\\hat\\theta_n-\\theta=\\frac1{\\sqrt n}\\cdot\\sqrt n(\\hat\\theta_n-\\theta)$ goes to $0$ in probability. So $q(\\hat\\theta_n)\\xrightarrow pg'(\\theta)$. Now $\\sqrt n\\,\\bigl(g(\\hat\\theta_n)-g(\\theta)\\bigr)=q(\\hat\\theta_n)\\cdot\\sqrt n\\,(\\hat\\theta_n-\\theta)$, and Slutsky gives the claim. $\\square$</p>\n<p><strong>Example.</strong> For the coin $\\sigma^2=p(1-p)$. With $g(p)=p^2$ the variance of the limit is $4p^2\\cdot p(1-p)=4p^3(1-p)$. With $g(p)=\\arcsin\\sqrt p$ it is $\\frac14$ for each $p$ between $0$ and $1$.</p>\n<p>If $g'(\\theta)=0$, the limit is $0$. Then the error is smaller than the order $\\frac1{\\sqrt n}$, and one needs the second derivative.</p>\n<p><strong>Example.</strong> If $\\sigma$ is not known, we can put $S$ in its place, because $S\\xrightarrow p\\sigma$. By Slutsky $\\frac{\\sqrt n(\\bar X-\\mu)}S$ still goes to the normal distribution with mean $0$ and variance $1$. So $\\bar X\\pm1.96\\frac S{\\sqrt n}$ is a confidence interval whose level goes to $95\\,\\%$, for all data with a finite variance $\\sigma^2\\gt0$.</p>\n<h3>A test for almost every problem</h3>\n<p>Let the parameter $\\theta$ have $d$ coordinates. The null hypothesis fixes $r$ of them, for example $\\mu=0$ while $\\sigma$ is free. We compare the largest likelihood with and without this condition:</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda=\\frac{\\max_{\\theta\\in H_0}L(\\theta)}{\\max_\\theta L(\\theta)}\\le1.$</p>\n<p>If $\\Lambda$ is small, $H_0$ explains the data badly.</p>\n<div class=\"ok\"><strong>Theorem (Wilks).</strong> Under the conditions of section 2, and if $H_0$ is true, $-2\\ln\\Lambda$ goes in distribution to $Z_1^2+\\dots+Z_r^2$, where the $Z_j$ are independent and normal with mean $0$ and variance $1$. This is the <strong>chi-square distribution</strong> with $r$ degrees of freedom.</div>\n<p><strong>Idea of the proof</strong> for $d=r=1$ and $H_0:\\theta=\\theta_0$. By Taylor's formula at the top $\\hat\\theta$, where $\\ell'(\\hat\\theta)=0$, we have $-2\\ln\\Lambda=2\\bigl(\\ell(\\hat\\theta)-\\ell(\\theta_0)\\bigr)\\approx-\\ell''(\\hat\\theta)(\\hat\\theta-\\theta_0)^2\\approx n\\,I(\\theta_0)(\\hat\\theta-\\theta_0)^2$. By section 2 this is the square of a variable that becomes normal with mean $0$ and variance $1$.</p>\n<p><strong>Example.</strong> For $r=1$ the limit is larger than $3.84=1.96^2$ with the probability $0.05$. A coin shows $70$ heads in $100$ throws. For $H_0:p=\\frac12$ we get $-2\\ln\\Lambda=200\\,(0.7\\ln1.4+0.3\\ln0.6)\\approx16.5$. This speaks clearly against a fair coin.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -357,15 +405,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-asy"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#clt\">Central limit theorem</a></li>\n    <li><a href=\"./probability-theory.html#conv\">Modes of convergence</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -374,7 +426,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Mathematical statistics is the inferential face of probability — every result here treats samples drawn from a probability law and asks what those samples reveal. Live frontiers: high-dimensional asymptotics where $p/n$ does not vanish (random matrix corrections to MLE), causal inference (where conditional distributions encode <a href=\"./causal-inference.html#counterfactuals\" data-auto-inline-link=\"1\" data-concept-id=\"ci-counterfactuals\" data-blurb=\"The third rung of the ladder asks &#39;would $Y$ have differed had $X$ been $x&#39;$, given what actually happened?&#39;. On an SCM it is computed by abduction (infer the noise $U$ from the evidence), action ($\\operatorname{do}(X=x&#39;)$ on the updated model), and prediction. Potential outcomes $Y_x$ and the consistency rule $Y=Y_X$ connect this to the Neyman–Rubin framework.\">counterfactuals</a>, not just associations), and the bridge to learning theory (PAC bounds, empirical risk minimisation as MLE under model misspecification).</p>\n\n<ul>\n  <li><a href=\"./probability-theory.html#clt\">Probability theory — central limit theorem</a> — the asymptotic engine that makes MLE, delta method, and Wilks calibrate.</li>\n  <li><a href=\"./information-theory.html#kl-divergence\">Information theory — KL divergence</a> — MLE is empirical-KL minimisation, and Sanov's theorem governs how fast empirical laws concentrate.</li>\n  <li><a href=\"./large-deviations.html#sanov\">Large deviations — Sanov's theorem</a> — sharp exponential tail bounds for likelihood ratios; refines Wilks beyond first order.</li>\n  <li><a href=\"./stochastic-processes-and-martingales.html#filtrations\">Stochastic processes — filtrations</a> — sequential testing and martingale-based confidence sequences extend the static framework here.</li>\n  <li><a href=\"./information-theory.html#mutual-info\">Information theory — mutual information</a> — Fisher information is the local quadratic form of KL, hence the second derivative of relative entropy.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where this leads</h2>\n<ul>\n<li><strong>Several numbers at once.</strong> <a href=\"./linear-models.html\">Linear models</a> explain a measurement by several other quantities. There the maximum likelihood estimate for normal errors is the method of least squares.</li>\n<li><strong>Relative entropy.</strong> A maximum likelihood estimate makes the <a href=\"./information-theory.html#kl-divergence\">relative entropy</a> from the data to the model as small as possible. The Fisher information is its second derivative. This is the beginning of <a href=\"./information-geometry.html\">information geometry</a>.</li>\n<li><strong>Rare errors.</strong> How fast do the errors of a test go to $0$ for many data? <a href=\"./large-deviations.html#sanov\">Sanov's theorem</a> answers this.</li>\n<li><strong>Data one after another.</strong> If one looks at the data after each new measurement and stops when the result is good, the size of a test is no longer right. <a href=\"./stochastic-processes-and-martingales.html#optional-stopping\">Martingales</a> give tests that allow this.</li>\n<li><strong>Causes.</strong> Data can show that two things come together. To say what happens if we change one of them, we need more. See <a href=\"./causal-inference.html#interventions\">causal inference</a>.</li>\n<li><strong>Predictions.</strong> <a href=\"./statistical-learning-theory.html\">Statistical learning theory</a> asks how well a rule that was chosen with the help of data works for new data.</li>\n<li><strong>Many parameters.</strong> If the number of parameters grows with the number of data, much of this page is no longer true. In 1956 C. Stein showed this for normal data: if we estimate three or more means at once and add their squared errors, the usual estimator can be improved for all values of the parameters. <a href=\"./random-matrix-theory.html\">Random matrices</a> are a tool for such problems.</li>\n</ul>\n<p><strong>Books.</strong> G. Casella and R. Berger, <em>Statistical Inference</em>, is a good first book. E. Lehmann and G. Casella, <em>Theory of Point Estimation</em>, E. Lehmann and J. Romano, <em>Testing Statistical Hypotheses</em>, and A. van der Vaart, <em>Asymptotic Statistics</em>, go further.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
