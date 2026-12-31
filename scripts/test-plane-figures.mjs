@@ -16,6 +16,7 @@ import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, s
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as CONVEX, PAIRS, PRICES, RULES, bent, center as centralPoint, chordGap, descent, gap as setGap, nearest as nearestInTriangle, noisy, psd, shrink, slopes as slopesAt, spans } from '../js/figures/convex-planes-scene.mjs';
+import { FIGURES as FROBENIUS, POLY, PRIMES as SMALL, TYPES, above as idealsAbove, classes as splitClasses, eta as etaForm, factors as factorsMod, form as quadraticForm, moves, orbit as frobeniusOrbit, primesTo, roots as splitRoots, shape, shares } from '../js/figures/frobenius-planes-scene.mjs';
 import { BEST, FIGURES as SOBOLEV, bump as smoothBump, energy as stringEnergy, inclusion, integral, norms as lineNorms, potential, power as powerIn, slope as bumpSlope, smoothed } from '../js/figures/sobolev-planes-scene.mjs';
 import { FIGURES as MORPHISMS, cubicZeros, limits as arcLimits, over as fiberOver, overS, pairs as samePairs } from '../js/figures/morphism-planes-scene.mjs';
 import { FIGURES as ALGEBRAIC, OFFSETS, double as doubleCover, ell, forbidden, meet as meetQuartic, monomial, orders, oval, pinch, planeGenus, poly, quartic, zerosOf } from '../js/figures/curve-planes-scene.mjs';
@@ -41,7 +42,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'information-planes': INFORMATION, 'projective-planes': PROJECTIVE, 'hyperbolic-planes': HYPERBOLIC, 'galois-rep-planes': GALOIS_REP, 'convex-planes': CONVEX, 'symplectic-planes': SYMPLECTIC, 'curve-planes': ALGEBRAIC, 'morphism-planes': MORPHISMS, 'sobolev-planes': SOBOLEV, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'etale-planes': ETALE, 'riemannian-planes': RIEMANNIAN, 'information-planes': INFORMATION, 'projective-planes': PROJECTIVE, 'hyperbolic-planes': HYPERBOLIC, 'galois-rep-planes': GALOIS_REP, 'convex-planes': CONVEX, 'symplectic-planes': SYMPLECTIC, 'curve-planes': ALGEBRAIC, 'morphism-planes': MORPHISMS, 'sobolev-planes': SOBOLEV, 'frobenius-planes': FROBENIUS, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -386,6 +387,19 @@ for (const [page, figures] of Object.entries(PAGES)) {
     });
   }
 }
+
+test('Frobenius: factors modulo p, prime ideals, classes and the cubic of discriminant -23', () => {
+  // The types from the Frobenius map agree with the factors that a search finds, and the factors multiply to the polynomial.
+  for (const k of Object.keys(POLY)) for (const p of SMALL) { const F = factorsMod(k, p), prod = F.reduce((a, b) => { const c = Array.from({ length: a.length + b.length - 1 }, () => 0); a.forEach((x, i) => b.forEach((y, j) => { c[i + j] = (c[i + j] + x * y) % p; })); return c; }, [1]); assert.deepEqual(prod, [...POLY[k].low, 1].map((c) => (((c % p) + p) % p) + 0)); if (!POLY[k].bad.includes(p)) assert.deepEqual(F.map((f) => f.length - 1).sort(), shape(k, p)); }
+  for (const p of SMALL) { assert.notEqual(factorsMod('eighth', p).length, 1); for (const [k, n] of /** @type {[string, number][]} */ ([['cubic', 6], ['radical', 6], ['eighth', 4]])) { const { e, f, r } = idealsAbove(k, p); assert.equal(e * f * r, n); if (k === 'cubic') assert.ok(r > 1); } }
+  assert.deepEqual([frobeniusOrbit(16, 2, 1), frobeniusOrbit(16, 2, 5), frobeniusOrbit(16, 2, 0), frobeniusOrbit(9, 3, 1)], [[1, 2, 4, 8], [5, 10], [0], [1, 3]]);
+  assert.deepEqual([moves(5, 'c'), moves(7, 'a'), moves(7, 'r'), moves(2, 'r')], [[0, 2, 1], [1, 0], [0, 1], [0]]); for (const s of ['a', 'b', 'c', 'r', 's']) assert.ok(moves(31, s).every((j, i) => i !== j));
+  // The shares come close to the shares in the group.
+  for (const k of Object.keys(TYPES)) shares(k, 5000).forEach((h, i) => assert.ok(Math.abs(h - TYPES[k][i][1]) < 0.02)); assert.equal(shares('eighth', 5000)[2], 0); assert.equal(shares('cubic', 50)[0], 0);
+  const good = (/** @type {string} */ k) => Array.from({ length: 22 }, (_, i) => i + 3).filter((m) => splitClasses(k, m).every(([, s]) => s !== 'some')); assert.deepEqual([good('five'), good('two'), good('cubic')], [[5, 10, 15, 20], [8, 16, 24], []]);
+  // The number of roots, the coefficients of the eta product and the two forms agree.
+  const a = etaForm(300); for (const p of primesTo(300)) { if (p === 23) continue; assert.equal(splitRoots(p), 1 + a[p]); const by = (/** @type {string} */ k) => Array.from({ length: 51 * 31 }, (_, i) => [(i % 51) - 25, Math.floor(i / 51) - 15]).some(([x, y]) => quadraticForm(k, x, y) === p); assert.equal(by('main'), splitRoots(p) === 3); assert.equal(by('other'), splitRoots(p) === 0); }
+});
 
 test('Sobolev spaces: integration by parts, powers, inclusions, potentials and energies', () => {
   const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-4) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
