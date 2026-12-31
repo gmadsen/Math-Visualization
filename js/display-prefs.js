@@ -582,7 +582,9 @@
     document.addEventListener('mvtheme:change', sync);
     document.addEventListener('mvdisplay:change', sync);
 
-    function isOpen() { return !panel.hidden; }
+    // In the compact bar's panel the button is not displayed and the controls
+    // are always out: Escape there belongs to that panel (js/breadcrumb.js).
+    function isOpen() { return !panel.hidden && btn.getClientRects().length > 0; }
     function close(returnFocus) {
       if (!isOpen()) return;
       panel.hidden = true;
