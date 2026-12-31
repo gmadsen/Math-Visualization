@@ -6,34 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which hypothesis is essential for the Banach contraction principle to guarantee a unique fixed point?",
+          "q": "Which map of $[0,1]$ into itself is a contraction?",
           "choices": [
-            "the metric space is bounded",
-            "the metric space is complete and the map has Lipschitz constant $L<1$",
-            "the map is continuous and the space is connected",
-            "the map is differentiable on a compact set"
+            "$f(x)=x^2$",
+            "$f(x)=1-x$",
+            "$f(x)=\\frac{x+1}3$",
+            "$f(x)=\\sqrt x$"
           ],
-          "answer": 1,
-          "explain": "Completeness is needed for the Cauchy iteration $x_{n+1}=f(x_n)$ to have a limit; the strict contraction $L<1$ forces uniqueness and geometric convergence at rate $L$."
+          "answer": 2,
+          "explain": "The slope is $\\frac13$ everywhere. The slope of $x^2$ is $2$ at $x=1$, the slope of $1-x$ is $-1$, and the slope of $\\sqrt x$ is unbounded near $0$."
         },
         {
           "type": "numeric",
-          "q": "Let $f(x)=\\tfrac{1}{2}x+1$ on $\\mathbb{R}$. What is the unique fixed point?",
-          "answer": 2,
+          "q": "The map $f(x)=\\frac x4+3$ on $\\mathbb R$ has exactly one fixed point. What is it?",
+          "answer": 4,
           "tol": 0.000001,
-          "explain": "Solve $x=\\tfrac{1}{2}x+1$, giving $x=2$. The Lipschitz constant is $1/2<1$, so Picard iteration from any starting point converges to $2$."
+          "explain": "$x=\\frac x4+3$ gives $\\frac34x=3$."
         },
         {
           "type": "mcq",
-          "q": "Define $f\\colon\\mathbb{R}\\to\\mathbb{R}$ by $f(x)=x+e^{-x}$. Why does Banach's theorem fail to apply, even though $|f'(x)|<1$ for all $x$?",
+          "q": "The map $f(x)=\\frac x2$ on $(0,1]$ has no fixed point. Which condition of Banach's theorem fails?",
           "choices": [
-            "$f$ is not continuous",
-            "$\\mathbb{R}$ is not complete",
-            "there is no global Lipschitz constant $L<1$, only $|f'(x)|<1$ pointwise",
-            "$f$ has no fixed point"
+            "The space is not complete",
+            "$f$ does not map the set into itself",
+            "$f$ is not a contraction",
+            "$f$ is not continuous"
           ],
-          "answer": 2,
-          "explain": "Banach demands a uniform $L<1$, not merely $|f'(x)|<1$ at each point. Here $f'(x)=1-e^{-x}\\to 1$ as $x\\to\\infty$, so $\\sup|f'|=1$. Indeed $f(x)>x$ everywhere, so $f$ has no fixed point."
+          "answer": 0,
+          "explain": "Orbits run to $0$, and this point is missing."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $L=\\frac12$ and $d(x_0,x_1)=1$. For which smallest $n$ does the estimate $\\frac{L^n}{1-L}d(x_0,x_1)$ promise an error of at most $\\frac1{1000}$?",
+          "answer": 11,
+          "tol": 0.000001,
+          "explain": "The estimate is $2^{1-n}$. We need $2^{n-1}\\ge1000$, and $2^{10}=1024$.",
+          "hint": "Write the estimate as a power of $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "A map $f$ of a complete space satisfies $d(f(x),f(y))\\lt d(x,y)$ for $x\\ne y$. What follows?",
+          "choices": [
+            "Each orbit converges",
+            "There is exactly one fixed point",
+            "There is at least one fixed point, but there may be more",
+            "There is at most one fixed point, but there may be none"
+          ],
+          "answer": 3,
+          "explain": "Two different fixed points would contradict the inequality. The map $x+\\frac1x$ on $[1,\\infty)$ has none.",
+          "hint": "Look at the table of examples."
         }
       ]
     },
@@ -42,34 +65,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following spaces does NOT satisfy the Brouwer fixed-point property?",
+          "q": "For which set does each continuous map into itself have a fixed point?",
           "choices": [
-            "the closed disk $D^2$",
-            "the closed cube $[0,1]^n$",
-            "the circle $S^1$",
-            "any non-empty compact convex subset of $\\mathbb{R}^n$"
+            "A circle",
+            "A filled triangle with its sides",
+            "A ring with its edges",
+            "The whole plane"
           ],
-          "answer": 2,
-          "explain": "$S^1$ admits the antipodal map $x\\mapsto -x$, which is continuous and fixed-point-free. Brouwer requires a contractible (or just convex compact) domain; circles are not contractible."
+          "answer": 1,
+          "explain": "It is compact and convex. A circle and a ring can be turned, and the plane can be pushed."
         },
         {
           "type": "mcq",
-          "q": "The standard proof of Brouwer reduces to which auxiliary statement?",
+          "q": "What does Brouwer's theorem say about the number of fixed points?",
           "choices": [
-            "the Hairy Ball theorem",
-            "no retraction $D^n\\to S^{n-1}$ extends the identity on $S^{n-1}$",
-            "every polynomial has a root",
-            "the unit ball of $\\ell^2$ is compact"
+            "There is exactly one",
+            "There is at least one",
+            "The number is odd",
+            "The number is finite"
           ],
           "answer": 1,
-          "explain": "If $f\\colon D^n\\to D^n$ had no fixed point, the ray from $f(x)$ through $x$ defines a retraction $D^n\\to S^{n-1}$, contradicting the no-retraction lemma. The latter is proved by computing $H_{n-1}$ or the degree."
+          "explain": "The identity of the disk has infinitely many fixed points."
         },
         {
-          "type": "numeric",
-          "q": "For the constant map $f\\colon D^2\\to D^2$, $f(x)=(0,0)$, how many fixed points does $f$ have?",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$x=(0,0)$ is the unique fixed point. Brouwer guarantees at least one; this map shows the count can be exactly one (and the degree of $\\mathrm{id}-f$ is $1$)."
+          "type": "mcq",
+          "q": "In the proof a map without a fixed point gives a retraction $r\\colon D^n\\to S^{n-1}$. Why is this impossible for $n\\ge2$?",
+          "choices": [
+            "The ball has infinitely many points",
+            "The sphere is not compact",
+            "The map $r$ is not continuous",
+            "The identity of $H_{n-1}(S^{n-1})=\\mathbb Z$ would factor through $H_{n-1}(D^n)=0$"
+          ],
+          "answer": 3,
+          "explain": "The composition of the inclusion and $r$ is the identity of the sphere."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The map $x\\mapsto\\frac12x+(\\frac12,0)$ of the open unit disk has no fixed point in it. Why is this no contradiction to Brouwer's theorem?",
+          "choices": [
+            "The open disk is not compact",
+            "The map is a contraction",
+            "The map is not continuous",
+            "The open disk is not convex"
+          ],
+          "answer": 0,
+          "explain": "The solution of $x=\\frac12x+(\\frac12,0)$ is $(1,0)$, a point of the edge.",
+          "hint": "Calculate the fixed point in the plane."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $f\\colon D^2\\to\\mathbb R^2$ be continuous, and suppose that $f$ sends the edge of the disk into the disk. Must $f$ have a fixed point?",
+          "choices": [
+            "No, because $f$ can leave the disk",
+            "Only if $f$ is a contraction",
+            "Yes: move each value outside back to the nearest point of the disk, and use Brouwer's theorem",
+            "Only if $f$ is the identity on the edge"
+          ],
+          "answer": 2,
+          "explain": "Let $q$ be the map to the nearest point of the disk. Then $q\\circ f$ has a fixed point $x$. If $f(x)$ were outside, then $x=q(f(x))$ would lie on the edge. But there $f(x)$ is in the disk.",
+          "hint": "Change $f$ into a map of the disk into itself."
         }
       ]
     },
@@ -78,39 +134,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is the role of compactness in Schauder's theorem that distinguishes it from Brouwer's?",
+          "q": "Why does Brouwer's theorem fail for the closed unit ball of $\\ell^2$?",
           "choices": [
-            "compactness is automatic in any Banach space",
-            "in infinite dimensions the closed unit ball is not compact, so one assumes either a compact convex domain or that the operator is compact on a bounded set",
-            "compactness replaces continuity",
-            "no compactness is needed; convexity suffices"
+            "The ball is not convex",
+            "The ball is not closed",
+            "The ball is not compact",
+            "The ball is not bounded"
           ],
-          "answer": 1,
-          "explain": "In $\\mathbb{R}^n$ closed-bounded equals compact, so Brouwer needs no extra hypothesis. In a Banach space the unit ball is non-compact (Riesz's lemma), so Schauder demands the convex set be compact, or that $T$ be a compact operator on a closed bounded convex set."
+          "answer": 2,
+          "explain": "The points $(1,0,0,\\dots)$, $(0,1,0,\\dots)$ and so on have the distance $\\sqrt2$ from each other, so no subsequence converges."
         },
         {
           "type": "mcq",
-          "q": "Schauder is typically applied to PDEs and integral equations because:",
+          "q": "What is enough for Schauder's theorem, if the convex set $C$ is closed but not compact?",
           "choices": [
-            "linear operators are always compact",
-            "integral operators with continuous kernels on $C[a,b]$ are compact (Arzelà–Ascoli), making the Schauder hypotheses easy to verify",
-            "PDE solutions live in finite-dimensional spaces",
-            "the spectral theorem implies a fixed point"
+            "$f$ is continuous",
+            "$f$ is continuous and the closure of $f(C)$ is compact",
+            "$f$ is continuous and bounded",
+            "$f$ is linear"
           ],
           "answer": 1,
-          "explain": "Compact operators arise everywhere in analysis — Volterra, Fredholm, Green's functions. Arzelà–Ascoli guarantees the image of a bounded set is precompact, so $T$ maps a closed bounded convex set into a compact convex set."
+          "explain": "This is the second form of the theorem."
         },
         {
           "type": "mcq",
-          "q": "Why is convexity of the domain essential in Schauder's theorem?",
+          "q": "What does Peano's theorem need for $y'=g(t,y)$, and what does it give?",
           "choices": [
-            "only convex sets are compact",
-            "convexity is needed to approximate by finite-dimensional Brouwer applications via convex combinations",
-            "convexity replaces completeness",
-            "non-convex sets fail to be metric spaces"
+            "$g$ is continuous, and it gives a solution on a short interval",
+            "$g$ is continuous, and it gives exactly one solution",
+            "$g$ is differentiable, and it gives a solution for all $t$",
+            "$g$ is bounded, and it gives a periodic solution"
           ],
+          "answer": 0,
+          "explain": "The solution need not be unique. An example is $y'=2\\sqrt{|y|}$ with $y(0)=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "In the closed unit ball of $\\ell^2$ let $T(x)=(\\sqrt{1-|x|^2},x_1,x_2,\\dots)$ and $x=(\\frac35,0,0,\\dots)$. What is $|T(x)|$?",
           "answer": 1,
-          "explain": "Schauder's proof uses finite $\\varepsilon$-nets and Brouwer on their convex hulls. Without convexity the convex-hull retraction step fails, and indeed an annulus admits a fixed-point-free rotation."
+          "tol": 0.000001,
+          "explain": "$T(x)=(\\frac45,\\frac35,0,\\dots)$, and $\\frac{16}{25}+\\frac9{25}=1$. In fact $|T(x)|=1$ for each $x$.",
+          "hint": "First calculate $\\sqrt{1-|x|^2}$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof, the map $P$ sends a point $y$ to a mean of certain points $y_i$. Why is $|P(y)-y|\\lt\\varepsilon$?",
+          "choices": [
+            "Because $P$ is a contraction",
+            "Because $C$ has a diameter smaller than $\\varepsilon$",
+            "Because $y$ is one of the points $y_i$",
+            "Because only those $y_i$ are used that are closer than $\\varepsilon$ to $y$"
+          ],
+          "answer": 3,
+          "explain": "The weight $w_i(y)$ is $0$ for all other points. A ball is convex, so the mean of points in it stays in it.",
+          "hint": "When is the weight $w_i(y)$ positive?"
         }
       ]
     },
@@ -119,34 +198,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For the identity map $\\mathrm{id}\\colon T^2\\to T^2$ on the 2-torus, the homology Betti numbers are $b_0=1,\\,b_1=2,\\,b_2=1$. Compute the Lefschetz number $\\Lambda(\\mathrm{id})$.",
-          "answer": 0,
+          "q": "A map of the circle has the degree $-4$. What is its Lefschetz number?",
+          "answer": 5,
           "tol": 0.000001,
-          "explain": "$\\Lambda(\\mathrm{id})=\\sum(-1)^k b_k=1-2+1=0$, the Euler characteristic of the torus. Lefschetz gives no obstruction: indeed a non-trivial translation has no fixed points."
+          "explain": "$\\Lambda(f)=1-d=1+4$."
         },
         {
           "type": "mcq",
-          "q": "Which Brouwer-type theorem does Lefschetz recover when applied to a contractible space?",
+          "q": "What is $\\Lambda(\\mathrm{id})$ for a finite complex $X$?",
           "choices": [
-            "Brouwer fixed-point: contractible $\\Rightarrow$ $H_0=\\mathbb{Z}$, $H_k=0$ for $k>0$, so $\\Lambda(f)=1\\ne 0$",
-            "Schauder",
-            "Banach contraction",
-            "Kakutani"
+            "$1$",
+            "The Euler characteristic $\\chi(X)$",
+            "The number of points of $X$",
+            "$0$"
           ],
-          "answer": 0,
-          "explain": "On a contractible space all higher homology vanishes and $f_*\\colon H_0\\to H_0$ is the identity, so $\\Lambda(f)=1$. Non-zero Lefschetz number forces a fixed point — exactly Brouwer."
+          "answer": 1,
+          "explain": "The trace of the identity on $H_k$ is the dimension of $H_k$, and the alternating sum of the dimensions is $\\chi(X)$."
         },
         {
           "type": "mcq",
-          "q": "What does $\\Lambda(f)\\ne 0$ tell you, and what does $\\Lambda(f)=0$ tell you?",
+          "q": "A map has the Lefschetz number $0$. What follows?",
           "choices": [
-            "$\\Lambda(f)\\ne 0$ implies $f$ has a fixed point; $\\Lambda(f)=0$ is inconclusive",
-            "$\\Lambda(f)=0$ implies $f$ has no fixed point",
-            "$\\Lambda(f)$ counts fixed points exactly",
-            "$\\Lambda(f)$ is always non-negative"
+            "It has no fixed point",
+            "Nothing about fixed points",
+            "It has infinitely many fixed points",
+            "It is a rotation"
           ],
-          "answer": 0,
-          "explain": "Lefschetz is one-directional: non-zero trace forces a fixed point. A zero Lefschetz number is silent — a torus rotation has $\\Lambda=0$ and no fixed points; the identity also has $\\Lambda=\\chi$, often zero, yet fixes everything."
+          "answer": 1,
+          "explain": "A rotation of the circle and the identity of the circle both have $\\Lambda=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The map $x\\mapsto-x$ of the sphere $S^3$ has no fixed point. What is its degree?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$\\Lambda(f)=1+(-1)^3d=1-d$ must be $0$.",
+          "hint": "Use $\\Lambda(f)=1+(-1)^nd$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f\\colon\\mathbb{CP}^2\\to\\mathbb{CP}^2$ be a map with $f^*h=-2h$ on $H^2$. What is $\\Lambda(f)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$1+d+d^2=1-2+4$.",
+          "hint": "The trace on $H^4$ is $d^2$."
         }
       ]
     },
@@ -155,39 +252,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does Kakutani's theorem add to Brouwer's?",
+          "q": "What is a fixed point of a set-valued map $\\varphi$?",
           "choices": [
-            "it works in infinite dimensions",
-            "it allows set-valued maps $\\varphi(x)$ with non-empty closed convex values, requiring $x\\in\\varphi(x)$ at the fixed point",
-            "it removes the convexity requirement",
-            "it replaces compactness with completeness"
+            "A point with $\\varphi(x)=\\{x\\}$",
+            "A point that lies in all sets $\\varphi(y)$",
+            "A point where $\\varphi(x)$ is empty",
+            "A point with $x\\in\\varphi(x)$"
           ],
-          "answer": 1,
-          "explain": "Kakutani upgrades single-valued continuous maps to upper-hemicontinuous correspondences with non-empty compact convex images. The fixed-point condition becomes membership: $x\\in\\varphi(x)$."
+          "answer": 3,
+          "explain": "The set $\\varphi(x)$ may contain other points too."
         },
         {
           "type": "mcq",
-          "q": "Why is Kakutani — not Brouwer — the right tool for Nash equilibrium?",
+          "q": "Which two properties does Kakutani's theorem ask for?",
           "choices": [
-            "best-response maps are typically multi-valued (ties produce sets of best responses), and Nash needs a fixed point of this correspondence",
-            "Brouwer requires linearity",
-            "Brouwer gives uniqueness, which Nash forbids",
-            "Nash equilibria are always pure strategies"
+            "Convex non-empty values and a closed graph",
+            "Finite values and a bounded graph",
+            "Open values and a connected graph",
+            "One value for each point and a convex graph"
           ],
           "answer": 0,
-          "explain": "Each player's best-response set $B_i(\\sigma_{-i})$ is a non-empty compact convex subset of their mixed-strategy simplex, but generally not a singleton. Kakutani applied to $\\sigma\\mapsto\\prod_i B_i(\\sigma_{-i})$ produces a Nash equilibrium."
+          "explain": "Together with a compact convex set they give a fixed point."
         },
         {
           "type": "mcq",
-          "q": "Which property must $\\varphi$ satisfy beyond non-empty closed convex values?",
+          "q": "Why is the set of best answers of a player in mixed strategies convex?",
           "choices": [
-            "Lipschitz continuity",
-            "upper hemicontinuity (closed graph in the compact case)",
-            "differentiability",
-            "linearity"
+            "Because each player has only finitely many choices",
+            "Because the best answer is always unique",
+            "Because the payoff is linear in the own strategy",
+            "Because the players know the strategies of the others"
           ],
+          "answer": 2,
+          "explain": "If two strategies both give the best payoff, then a mixture of them gives the same payoff."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $\\varphi(x)=\\{1\\}$ for $x\\lt\\frac13$, $\\varphi(\\frac13)=[0,1]$ and $\\varphi(x)=\\{0\\}$ for $x\\gt\\frac13$ on $[0,1]$. How many fixed points are there?",
           "answer": 1,
-          "explain": "Upper hemicontinuity — equivalently, closed graph when the codomain is compact — is the analogue of continuity for set-valued maps and is exactly the regularity Kakutani requires."
+          "tol": 0.000001,
+          "explain": "Only $\\frac13$. For $x\\lt\\frac13$ we would need $x=1$, and for $x\\gt\\frac13$ we would need $x=0$.",
+          "hint": "Test the three cases one by one."
+        },
+        {
+          "type": "mcq",
+          "q": "Change the last example: let $\\varphi(\\frac13)=\\{0,1\\}$. What happens?",
+          "choices": [
+            "There is still a fixed point, because the graph is closed",
+            "There is no fixed point, and the graph is not closed",
+            "There is no fixed point: the graph is closed, but one value is not convex",
+            "There are two fixed points"
+          ],
+          "answer": 2,
+          "explain": "The number $\\frac13$ is not in $\\{0,1\\}$. The set $\\{0,1\\}$ is not convex.",
+          "hint": "Which property of the theorem is lost? Look at $\\varphi(\\frac13)$ in the example with $1$ on the left and $0$ on the right."
         }
       ]
     },
@@ -195,36 +315,58 @@
       "title": "Caristi's fixed-point theorem",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "Caristi's theorem $d(x,Tx)\\le\\varphi(x)-\\varphi(Tx)$ requires which of the following on the metric space $X$ and the weight $\\varphi$? (Select all that apply.)",
+          "type": "mcq",
+          "q": "Which property of $T$ does Caristi's theorem <em>not</em> ask for?",
           "choices": [
-            "$X$ complete",
-            "$\\varphi$ lower-semicontinuous",
-            "$\\varphi\\ge 0$ (or at least bounded below)",
-            "$T$ continuous",
-            "$T$ Lipschitz"
+            "$T$ maps $X$ into $X$",
+            "$d(x,T(x))\\le\\varphi(x)-\\varphi(T(x))$",
+            "$T$ is continuous",
+            "The inequality holds for all $x$"
           ],
-          "answer": [0, 1, 2],
-          "explain": "Caristi assumes only completeness of $X$, lower-semicontinuity of $\\varphi$, and a non-negative (equivalently bounded-below) $\\varphi$. The map $T$ need not be continuous and certainly not Lipschitz — that is the whole leverage over Banach. The proof never evaluates $T$ at the limit point; it constructs a Cauchy orbit from the inequality and uses lower-semicontinuity to conclude the displacement vanishes."
+          "answer": 2,
+          "explain": "Continuity is not needed. That is why the limit of an orbit need not be a fixed point."
         },
         {
           "type": "numeric",
-          "q": "Let $T\\colon[0,2]\\to[0,2]$ be a contraction with Lipschitz constant $L=1/3$. To recover Banach via Caristi using $\\varphi(x)=c\\cdot d(x,Tx)$, what is the smallest constant $c$ that makes Caristi's hypothesis hold?",
-          "answer": 1.5,
-          "tol": 0.01,
-          "explain": "With $\\varphi(x)=c\\cdot d(x,Tx)$, $\\varphi(x)-\\varphi(Tx)=c[d(x,Tx)-d(Tx,T^2x)]\\ge c(1-L)d(x,Tx)$. We need this to dominate $d(x,Tx)$, i.e. $c(1-L)\\ge 1$, so $c\\ge 1/(1-L)$. With $L=1/3$ that gives $c=3/2=1.5$. This is the standard recipe: $\\varphi=d(x,Tx)/(1-L)$ recovers Banach as a Caristi corollary."
+          "q": "Let $\\varphi(x_0)=7$ and $\\varphi\\ge0$. What is the largest possible length of the whole orbit of $x_0$?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "The lengths of the steps add up to at most $\\varphi(x_0)-\\lim\\varphi(x_n)$, and this is at most $7$."
         },
         {
           "type": "mcq",
-          "q": "On $X=[0,1]$ define $T(x)=x-x^2/2$ for $x\\in(0,1]$, $T(0)=0$. Why does Caristi (with $\\varphi(x)=2x$) succeed while Banach fails?",
+          "q": "What is a maximal element $m$ for the order in the proof?",
           "choices": [
-            "$X$ is not complete, so Banach's hypotheses do not hold",
-            "$T$ has no global Lipschitz constant $L<1$ (since $T'(0)=1$), but $\\varphi(x)-\\varphi(Tx)=x^2\\ge d(x,Tx)$ holds and Caristi has no Lipschitz requirement",
-            "$T$ is not continuous, so only Caristi applies",
-            "Banach's theorem applies — Caristi is unnecessary here"
+            "A point such that $m\\preceq y$ holds only for $y=m$",
+            "A point with the largest $\\varphi$",
+            "A point with $\\varphi(m)=0$",
+            "A point where $T$ is continuous"
           ],
+          "answer": 0,
+          "explain": "Because $m\\preceq T(m)$ always holds, such a point is fixed."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $X=[0,1]$, $T(x)=\\frac{x+1}2$ for $x\\lt1$ and $T(1)=0$. Take $\\varphi(x)=1-x$ for $x\\lt1$ and $\\varphi(1)=2$. The inequality holds for all $x$, but there is no fixed point. Why?",
+          "choices": [
+            "$X$ is not complete",
+            "$\\varphi$ takes negative values",
+            "$T$ is not continuous at $1$",
+            "$\\varphi$ is not lower semicontinuous at $1$"
+          ],
+          "answer": 3,
+          "explain": "For $x_n\\to1$ with $x_n\\lt1$ the values $\\varphi(x_n)$ go to $0$, but $\\varphi(1)=2$ is larger. The theorem does not ask for continuity of $T$.",
+          "hint": "Compare $\\varphi(1)$ with the values near $1$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f(x)=\\frac x3$ on $\\mathbb R$. The budget $\\varphi(x)=\\frac{d(x,f(x))}{1-L}$ with $L=\\frac13$ is $\\varphi(x)=c\\,|x|$. What is $c$?",
           "answer": 1,
-          "explain": "$T$ is smooth and continuous, but $T'(x)=1-x$ approaches $1$ as $x\\to 0$, so no uniform $L<1$ exists — Banach's contraction hypothesis fails. With $\\varphi(x)=2x$ one computes $\\varphi(x)-\\varphi(Tx)=2x-2(x-x^2/2)=x^2$, while $d(x,Tx)=x^2/2\\le x^2$. Caristi applies and produces the fixed point $0$. This kind of weight-function gymnastics is exactly why Caristi outranks Banach in non-smooth optimization."
+          "tol": 0.000001,
+          "explain": "$d(x,f(x))=\\frac23|x|$ and $1-L=\\frac23$. The orbit of $x$ runs straight to $0$, so its length is exactly $|x|$.",
+          "hint": "How long is the way from $x$ to $0$?"
         }
       ]
     },
@@ -233,45 +375,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On the standard simplex $\\Delta_n=\\mathrm{conv}\\{v_0,\\ldots,v_n\\}$, the KKM covering condition for closed sets $C_0,\\ldots,C_n$ asserts that for every $S\\subseteq\\{0,\\ldots,n\\}$:",
+          "q": "Which number of small triangles with three different labels is possible in Sperner's lemma?",
           "choices": [
-            "$\\bigcap_{i\\in S}C_i\\ne\\emptyset$",
-            "$\\mathrm{conv}\\{v_i:i\\in S\\}\\subseteq\\bigcup_{i\\in S}C_i$",
-            "$C_i\\cap C_j=\\emptyset$ whenever $i\\ne j$",
-            "each $C_i$ is convex"
+            "$0$",
+            "$3$",
+            "$2$",
+            "$4$"
           ],
           "answer": 1,
-          "explain": "The defining hypothesis of KKM: every face spanned by $\\{v_i:i\\in S\\}$ is covered by the same-indexed $C_i$. Specialising $S=\\{i\\}$ gives $v_i\\in C_i$; specialising to the full index set says the $C_i$ cover $\\Delta_n$. The conclusion — $\\bigcap_i C_i\\ne\\emptyset$ — is what makes KKM substantive."
-        },
-        {
-          "type": "matching",
-          "q": "Match each statement on the left to its discrete or topological cousin on the right.",
-          "left": [
-            "KKM lemma (closed-cover form)",
-            "Brouwer fixed-point theorem",
-            "Sperner's lemma",
-            "Fan-KKM with closed-graph $G$"
-          ],
-          "right": [
-            "Continuous self-map of $\\Delta_n$ has a fixed point",
-            "Fully-labelled small simplex in any proper labelling exists",
-            "Closed sets covering each face share a common point",
-            "Set-valued generalisation underlying von Neumann minimax"
-          ],
-          "answer": [1, 2, 0, 3],
-          "explain": "KKM is the closed-cover / common-point statement (right index 2); Brouwer is the continuous self-map fixed-point statement (right index 0); Sperner is the discrete combinatorial sibling counting fully labelled simplices (right index 1); Fan-KKM is the set-valued / closed-graph extension that gives the minimax theorem (right index 3). The four are mutually equivalent up to short reductions."
+          "explain": "The number is always odd."
         },
         {
           "type": "mcq",
-          "q": "In the KKM-based proof of Brouwer for continuous $f\\colon\\Delta_n\\to\\Delta_n$, the sets $C_i=\\{x:f(x)_i\\le x_i\\}$ satisfy the KKM covering condition because:",
+          "q": "Which labels are allowed for a point on the side between the corners $1$ and $3$?",
           "choices": [
-            "$f$ is uniformly continuous",
-            "for $x\\in\\Delta_S$, the barycentric coordinates of $f(x)$ sum to 1, so at least one $i\\in S$ must have $f(x)_i\\le x_i$ — otherwise the sum would exceed 1",
-            "each $C_i$ is convex by linearity of $f$",
-            "$\\Delta_n$ is contractible"
+            "Only $2$",
+            "$1$ and $3$",
+            "$1$, $2$ and $3$",
+            "Only $1$"
           ],
           "answer": 1,
-          "explain": "If every $i\\in S$ satisfied $f(x)_i>x_i$ at some $x\\in\\Delta_S$, then $\\sum_{i\\in S}f(x)_i>\\sum_{i\\in S}x_i=1$, but $\\sum_i f(x)_i=1$ and $f(x)_j\\ge 0$ for $j\\notin S$, contradiction. So $x\\in C_i$ for some $i\\in S$. KKM then gives a point $x_*\\in\\bigcap_i C_i$ where $f(x_*)_i\\le x_{*,i}$ for every $i$, and equality of sums forces $f(x_*)=x_*$."
+          "explain": "On a side only the labels of its two ends are allowed."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of Brouwer's theorem a point $p$ gets a label $i$ with $f(p)_i\\lt p_i$. Why does such an $i$ exist if $p$ is not fixed?",
+          "choices": [
+            "Because $f$ is a contraction",
+            "Because $p$ lies on a side",
+            "Because all coordinates of $p$ are positive",
+            "Because both points have coordinates with the sum $1$"
+          ],
+          "answer": 3,
+          "explain": "If no coordinate became smaller, then the equal sums would force $f(p)=p$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Take $C_i=\\{x\\in\\Delta:x_i\\ge t_i\\}$ in a triangle. For which numbers do the three sets have a common point?",
+          "choices": [
+            "$t=(\\frac12,\\frac13,\\frac16)$",
+            "$t=(\\frac12,\\frac13,\\frac13)$",
+            "$t=(\\frac12,\\frac12,\\frac12)$",
+            "$t=(1,\\frac14,0)$"
+          ],
+          "answer": 0,
+          "explain": "The sum of the numbers may be at most $1$. Here it is exactly $1$, and the only common point is $(\\frac12,\\frac13,\\frac16)$.",
+          "hint": "Add the three inequalities."
+        },
+        {
+          "type": "numeric",
+          "q": "Cut an interval into small intervals. Label the left end $1$, the right end $2$ and each point between with $1$ or $2$. There are $7$ small intervals. What is the largest possible number of small intervals with two different labels?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "The labels $1,2,1,2,1,2,1,2$ respect the rule, and each of the $7$ intervals has two labels. In dimension $1$ the number is odd too.",
+          "hint": "Let the labels alternate."
         }
       ]
     },
@@ -280,39 +439,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Picard–Lindelöf existence and uniqueness for $\\dot{x}=f(t,x)$ rests on which fixed-point theorem?",
+          "q": "Which theorem gives existence <em>and</em> uniqueness of the solution of $y'=g(t,y)$, if $|g(t,u)-g(t,v)|\\le C|u-v|$?",
           "choices": [
+            "Kakutani",
             "Brouwer",
-            "Banach contraction (applied to the Picard integral operator on $C([t_0-h,t_0+h])$)",
-            "Schauder",
+            "Banach",
             "Lefschetz"
           ],
-          "answer": 1,
-          "explain": "The integral operator $T(\\varphi)(t)=x_0+\\int_{t_0}^t f(s,\\varphi(s))\\,ds$ is a contraction on a small enough interval when $f$ is Lipschitz in $x$, giving the unique solution as its fixed point."
+          "answer": 2,
+          "explain": "On a short interval the operator $T$ is a contraction. Schauder's theorem gives existence without this condition, but not uniqueness."
+        },
+        {
+          "type": "numeric",
+          "q": "Start with $y_0(t)=1$ and iterate $(Ty)(t)=1+\\int_0^ty(s)\\,ds$ twice. What is the value of the result at $t=2$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The first step gives $1+t$, the second one $1+t+\\frac{t^2}2$. At $t=2$ this is $1+2+2$."
         },
         {
           "type": "mcq",
-          "q": "A finite-state Markov chain with stochastic matrix $P$ has a stationary distribution because:",
+          "q": "Why does each Markov chain with finitely many states have a stationary distribution?",
           "choices": [
-            "$P$ has a unique eigenvalue",
-            "the simplex $\\Delta$ is non-empty compact convex and $\\pi\\mapsto\\pi P$ is continuous, so Brouwer gives $\\pi^*\\in\\Delta$ with $\\pi^*P=\\pi^*$",
-            "$P$ is symmetric",
-            "every Markov chain is reversible"
+            "Because its matrix is invertible",
+            "Because all entries of $P$ are positive",
+            "Because the map $\\pi\\mapsto\\pi P$ sends the simplex of probability vectors into itself",
+            "Because each orbit converges"
           ],
-          "answer": 1,
-          "explain": "Brouwer applied to the simplex $\\Delta=\\{\\pi\\ge 0:\\sum\\pi_i=1\\}$ under $\\pi\\mapsto\\pi P$ produces a stationary distribution — no irreducibility or symmetry needed."
-        },
+          "answer": 2,
+          "explain": "The simplex is compact and convex, so Brouwer's theorem applies. For the chain that always jumps between two states not each orbit converges."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "The implicit function theorem can be derived from which fixed-point principle?",
+          "q": "The power $T^3$ of a map $T$ of a complete space is a contraction. What follows for $T$?",
           "choices": [
-            "Lefschetz",
-            "Banach contraction (the Newton-style operator $y\\mapsto y-A^{-1}F(x,y)$ is a contraction near the base point)",
-            "Kakutani",
-            "Schauder"
+            "$T$ has exactly one fixed point",
+            "$T$ is a contraction",
+            "$T$ has exactly three fixed points",
+            "Nothing"
           ],
-          "answer": 1,
-          "explain": "Linearizing $F(x,y)=0$ at the base point and applying Banach contraction to a Newton-iteration operator on a small ball yields the implicit function $y=g(x)$ with the desired smoothness."
+          "answer": 0,
+          "explain": "Let $x^*$ be the fixed point of $T^3$. Then $T(x^*)$ is also fixed by $T^3$, so $T(x^*)=x^*$. Each fixed point of $T$ is fixed by $T^3$, so there is only one.",
+          "hint": "Apply $T^3$ to $T(x^*)$."
+        },
+        {
+          "type": "numeric",
+          "q": "A chain has two states. From the first one it goes to the second one with probability $\\frac34$, and from the second one to the first one with probability $\\frac14$. Otherwise it stays. What is the stationary probability of the first state?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "In balance $\\frac34\\pi_1=\\frac14\\pi_2$, so $\\pi_2=3\\pi_1$ and $\\pi_1=\\frac14$.",
+          "hint": "In the stationary distribution the flows between the two states are equal."
         }
       ]
     }

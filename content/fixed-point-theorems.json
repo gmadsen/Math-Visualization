@@ -1,72 +1,41 @@
 {
   "topic": "fixed-point-theorems",
   "title": "Fixed-point theorems",
-  "hero": "<section class=\"hero\">\n  <h1>Fixed-point theorems</h1>\n  <p class=\"sub\">Four classical existence results — Banach, Brouwer, Schauder, Lefschetz — plus Kakutani's set-valued upgrade, organized by the structure they exploit: completeness, compactness, convexity, and homology.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Fixed-point theorems</h1>\n  <p class=\"sub\">A fixed point of a map $f$ is a point with $f(x)=x$. Many equations can be written in this form. This page explains when a fixed point must exist, when it is the only one, and when we can find it by applying $f$ again and again.</p>\n</section>",
   "sections": [
     {
       "id": "banach",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"banach\">\n<h2>1. Banach contraction principle</h2>\n<p>If $(X,d)$ is a <em>complete</em> metric space and $f\\colon X\\to X$ satisfies a uniform Lipschitz bound $d(f(x),f(y))\\le L\\,d(x,y)$ with $L<1$, then $f$ has exactly one fixed point. The proof is constructive: pick any $x_0$, iterate $x_{n+1}=f(x_n)$, and the sequence is Cauchy with geometric decay $d(x_n,x_*) \\le \\tfrac{L^n}{1-L}d(x_0,x_1)$.</p>\n<p>The two hypotheses are tight. Drop completeness and the iteration may flee the space; relax $L<1$ to $L\\le 1$ (or even $|f'(x)|<1$ pointwise) and a fixed point can fail to exist — try $f(x)=x+e^{-x}$ on $\\mathbb{R}$.</p>\n\n"
+          "html": "<section id=\"banach\">\n<h2>1. Contractions</h2>\n<p>Take any number and press the cosine key of a calculator again and again. The numbers settle at $0.739\\dots$, the solution of $\\cos x=x$. Why does this work? And when does it fail?</p>\n<p>Let $f$ be a map of a set into itself. The <strong>orbit</strong> of $x_0$ is the sequence $x_0$, $x_1=f(x_0)$, $x_2=f(x_1)$ and so on. If $f$ is continuous and the orbit has a limit $x^*$, then $f(x^*)=x^*$. In the figure the map of the interval $[0,1]$ is $f(x)=\\frac12+s\\,(x-\\frac12)$, cut off at $0$ and $1$. You choose the slope $s$. To follow an orbit, go up or down to the graph, then across to the diagonal, and repeat.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "fixpoint-planes",
           "params": {
-            "widgetId": "bp",
-            "title": "Picard iteration trajectory",
-            "hint": "Pick a contraction; watch $x_{n+1}=f(x_n)$ converge.",
-            "controls": [
-              {
-                "type": "select",
-                "id": "bp-map",
-                "label": "map: ",
-                "optionsHtml": "\n      <option value=\"half\">$f(x)=\\tfrac{1}{2}x+1$ &nbsp; ($L=1/2$, fp $=2$)</option>\n      <option value=\"cos\">$f(x)=\\cos(x)$ &nbsp; ($|f'(x_*)|\\approx 0.67$ at fp; not a Banach contraction on the slider domain — local convergence only)</option>\n      <option value=\"quart\">$f(x)=\\tfrac{1}{4}x+3$ &nbsp; ($L=1/4$, fp $=4$)</option>\n    ",
-                "format": "nested"
-              },
-              {
-                "type": "slider",
-                "id": "bp-x0",
-                "label": "$x_0$:",
-                "min": -3,
-                "max": 6,
-                "value": -2,
-                "step": 0.1
-              },
-              {
-                "type": "slider",
-                "id": "bp-n",
-                "label": "steps:",
-                "min": 1,
-                "max": 20,
-                "value": 8,
-                "step": 1
-              }
-            ],
-            "svg": {
-              "id": "bp-svg",
-              "viewBox": "0 0 560 320",
-              "width": "100%"
-            },
-            "readout": {
-              "id": "bp-out"
-            },
-            "bodyScript": "",
-            "trailingProse": "The cobweb diagram bounces between $y=f(x)$ and $y=x$. The horizontal step is $x_{n+1}-x_n$; the vertical step is $f(x_n)-x_n$. Slope $|f'|<1$ guarantees the spirals contract."
+            "widgetId": "w-fp-cobweb",
+            "title": "Follow an orbit",
+            "hint": "choose the slope of the graph and drag the start",
+            "figure": "cobweb",
+            "controls": "<div class=\"row\"><label for=\"fp-s\">slope $s$</label><input id=\"fp-s\" type=\"range\" min=\"-16\" max=\"16\" step=\"1\" value=\"4\" aria-label=\"The slope in the middle, in eighths\"><span id=\"fp-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#metric\">Metric spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The slope decides everything. The right condition makes sense in each <a href=\"./point-set-topology.html#metric\">metric space</a>.</p>\n<div class=\"ok\"><strong>Definition.</strong> A map $f\\colon X\\to X$ of a metric space is a <strong>contraction</strong> if there is a number $L\\lt1$ with\n<p style=\"text-align:center\">$\\displaystyle d(f(x),f(y))\\le L\\,d(x,y)\\qquad\\text{for all }x,y\\in X .$</p></div>\n<div class=\"ok\"><strong>Theorem (Banach 1922).</strong> Let $X$ be a non-empty complete metric space and $f\\colon X\\to X$ a contraction. Then $f$ has exactly one fixed point $x^*$, and each orbit converges to $x^*$. Moreover\n<p style=\"text-align:center\">$\\displaystyle d(x_n,x^*)\\le\\frac{L^n}{1-L}\\,d(x_0,x_1) .$</p></div>\n<p><strong>Proof.</strong> Each step of the orbit is at most $L$ times as long as the step before, so $d(x_n,x_{n+1})\\le L^n\\,d(x_0,x_1)$. We add these lengths. For $m\\gt n$ the geometric series gives</p>\n<p style=\"text-align:center\">$\\displaystyle d(x_n,x_m)\\le(L^n+L^{n+1}+\\cdots)\\,d(x_0,x_1)=\\frac{L^n}{1-L}\\,d(x_0,x_1) .$</p>\n<p>So the orbit is a Cauchy sequence. Because $X$ is complete, it has a limit $x^*$. A contraction is continuous, so $x^*$ is fixed, and $m\\to\\infty$ gives the estimate. If $y$ is fixed too, then $d(x^*,y)=d(f(x^*),f(y))\\le L\\,d(x^*,y)$, and this forces $d(x^*,y)=0$. $\\square$</p>\n<p><strong>Example.</strong> The map $f(x)=\\frac12\\left(x+\\frac2x\\right)$ sends $[1,2]$ into itself. Its derivative $\\frac12-\\frac1{x^2}$ lies between $-\\frac12$ and $\\frac14$, so $L=\\frac12$. The fixed point is $\\sqrt2$. From $x_0=1$ we get $1.5$, $1.4167$, $1.41422$. This is much faster than the estimate promises, because the derivative at $\\sqrt2$ is $0$.</p>\n<p>We need every condition:</p>\n<table class=\"plain\">\n<thead><tr><th>map</th><th>what is missing</th><th>result</th></tr></thead>\n<tbody>\n<tr><td>$1-x$ on $[0,1]$</td><td>$L\\lt1$</td><td>one fixed point, but orbits jump</td></tr>\n<tr><td>$\\frac x2$ on $(0,1]$</td><td>the space is not complete</td><td>no fixed point</td></tr>\n<tr><td>$\\frac x2+2$ on $[0,1]$</td><td>the map leaves the interval</td><td>no fixed point in $[0,1]$</td></tr>\n<tr><td>$x+\\frac1x$ on $[1,\\infty)$</td><td>one number $L\\lt1$ for all pairs</td><td>no fixed point</td></tr>\n</tbody>\n</table>\n<p>The last map does satisfy $d(f(x),f(y))\\lt d(x,y)$ for $x\\ne y$. On a <em>compact</em> space this weaker condition is enough for one and only one fixed point. For then the continuous function $d(x,f(x))$ has a smallest value, at a point $p$. If $f(p)\\ne p$, then the point $f(p)$ has a smaller value, and this is a contradiction.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fixed-point-theorems.html#applications\">Fixed-point theorems</a> · Applications across mathematics</div>\n    <div><a href=\"./fixed-point-theorems.html#brouwer\">Fixed-point theorems</a> · Brouwer fixed-point theorem</div>\n    <div><a href=\"./fixed-point-theorems.html#caristi\">Fixed-point theorems</a> · Caristi's fixed-point theorem</div>\n    <div><a href=\"./markov-decision-processes.html#value-iteration\">Markov decision processes</a> · Value iteration</div>\n    <div><a href=\"./ordinary-differential-equations.html#picard\">Ordinary differential equations</a> · Picard iteration</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -75,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#metric\">Metric spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fixed-point-theorems.html#applications\">Fixed-point theorems</a> · Applications across mathematics</div>\n    <div><a href=\"./fixed-point-theorems.html#brouwer\">Fixed-point theorems</a> · Brouwer fixed-point theorem</div>\n    <div><a href=\"./fixed-point-theorems.html#caristi\">Fixed-point theorems</a> · Caristi's fixed-point theorem</div>\n    <div><a href=\"./markov-decision-processes.html#value-iteration\">Markov decision processes</a> · Value iteration</div>\n    <div><a href=\"./ordinary-differential-equations.html#picard\">Ordinary differential equations</a> · Picard iteration</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -84,30 +73,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"brouwer\">\n<h2>2. Brouwer fixed-point theorem</h2>\n<p>Every continuous map $f\\colon D^n\\to D^n$ from the closed $n$-ball to itself has a fixed point. Equivalently, every continuous self-map of a non-empty compact convex subset of $\\mathbb{R}^n$ has a fixed point. The theorem fails on the circle $S^1$ (antipodal map) and on the open ball (translation toward the boundary), so both compactness and contractibility matter.</p>\n<p>The standard proof is a contradiction: if $f$ had no fixed point, the ray from $f(x)$ through $x$ would meet the boundary at a point $r(x)\\in S^{n-1}$, defining a continuous retraction $r\\colon D^n\\to S^{n-1}$. But $H_{n-1}(D^n)=0$ while $H_{n-1}(S^{n-1})=\\mathbb{Z}$, so the composition $S^{n-1}\\hookrightarrow D^n\\xrightarrow{r}S^{n-1}$ cannot be the identity — contradiction.</p>\n\n"
+          "html": "<section id=\"brouwer\">\n<h2>2. Brouwer's theorem</h2>\n<p>What can we say if we only know that $f$ is continuous? For the interval $[0,1]$ the answer is easy. The function $f(x)-x$ is at least $0$ for $x=0$ and at most $0$ for $x=1$. By the <a href=\"./real-analysis.html\">intermediate value theorem</a> it is $0$ somewhere.</p>\n<p>In the plane there is no such simple order. Let $D^2$ be the closed unit disk. In the figure the map shrinks the disk by the factor $1-s$, turns it by an angle, and pushes it to the right by $s$. The image always stays in the disk.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fpt-br",
+          "slug": "fixpoint-planes",
           "params": {
-            "widgetId": "br",
-            "title": "No-retraction lemma — the disk",
-            "hint": "Drag the test point to see the ray construction.",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">No-retraction lemma — the disk</div><div class=\"hint\">Drag the test point to see the ray construction.</div></div>\n  <svg id=\"br-svg\" viewBox=\"0 0 560 320\" width=\"100%\" style=\"touch-action:none\"><title>No-retraction lemma — the disk</title></svg>\n  <div class=\"readout\" id=\"br-out\">…</div>\n  <div class=\"note\">The blue draggable dot is $x$, the violet image dot tracking it is $f(x)$. The ray from $f(x)$ through $x$ hits the boundary at $r(x)$. A fixed-point-free $f$ would make $r$ continuous on all of $D^2$ — the contradiction. Drag $x$ inside the disk.</div>\n</div>",
-            "bodyScript": ""
+            "widgetId": "w-fp-disk",
+            "title": "Is there a point that does not move?",
+            "hint": "choose the map and drag $x$",
+            "figure": "disk",
+            "controls": "<div class=\"row\"><label for=\"fp-c\">$s$</label><input id=\"fp-c\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"3\" aria-label=\"The push s, in eighths\"><span id=\"fp-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fp-a\">angle</label><input id=\"fp-a\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The angle, in steps of 15 degrees\"><span id=\"fp-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n    <li><a href=\"./point-set-topology.html#connected\">Connectedness</a></li>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fixed-point-theorems.html#applications\">Fixed-point theorems</a> · Applications across mathematics</div>\n    <div><a href=\"./fixed-point-theorems.html#kakutani\">Fixed-point theorems</a> · Kakutani fixed-point theorem</div>\n    <div><a href=\"./fixed-point-theorems.html#kkm\">Fixed-point theorems</a> · Knaster–Kuratowski–Mazurkiewicz lemma</div>\n    <div><a href=\"./fixed-point-theorems.html#lefschetz\">Fixed-point theorems</a> · Lefschetz fixed-point theorem</div>\n    <div><a href=\"./fixed-point-theorems.html#schauder\">Fixed-point theorems</a> · Schauder fixed-point theorem</div>\n    <div><a href=\"./mathematical-chaos.html#sharkovsky\">Mathematical chaos</a> · Sharkovsky's theorem and 1D order</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Brouwer).</strong> Let $D^n$ be the closed unit ball in $\\mathbb R^n$. Each continuous map $f\\colon D^n\\to D^n$ has a fixed point.</div>\n<p><strong>Proof.</strong> Suppose that $f(x)\\ne x$ for each $x$. Then we can draw a ray from $f(x)$ through $x$. Let $r(x)$ be the point where it leaves the ball. The map $r\\colon D^n\\to S^{n-1}$ is continuous, and $r(x)=x$ for each point of the sphere $S^{n-1}$. Such a map is called a <strong>retraction</strong>. We show that it cannot exist, with <a href=\"./algebraic-topology.html#homology\">homology</a>. For $n\\ge2$ the composition</p>\n<p style=\"text-align:center\">$\\displaystyle S^{n-1}\\hookrightarrow D^n\\xrightarrow{\\ r\\ }S^{n-1}$</p>\n<p>is the identity. So the identity of $H_{n-1}(S^{n-1})=\\mathbb Z$ factors through $H_{n-1}(D^n)=0$, and this is impossible. For $n=1$ the interval is connected, and its two ends are not. $\\square$</p>\n<p>The theorem holds for each space that is homeomorphic to $D^n$. In particular it holds for each non-empty compact convex set $K\\subset\\mathbb R^n$. But it needs the conditions:</p>\n<ul>\n<li>The set must be closed. The open disk can be pushed towards its edge without a fixed point.</li>\n<li>The set must be bounded. The translation $x\\mapsto x+a$ of $\\mathbb R^n$ with $a\\ne0$ has no fixed point.</li>\n<li>The set may not have a hole. A ring in the plane can be turned.</li>\n</ul>\n<p>There is a price. Banach's theorem gives one fixed point and a way to it. Brouwer's theorem says only that there is at least one. The proof by contradiction does not tell us where it is.</p>"
         },
         {
           "type": "raw",
@@ -120,7 +109,75 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n    <li><a href=\"./point-set-topology.html#connected\">Connectedness</a></li>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fixed-point-theorems.html#applications\">Fixed-point theorems</a> · Applications across mathematics</div>\n    <div><a href=\"./fixed-point-theorems.html#kakutani\">Fixed-point theorems</a> · Kakutani fixed-point theorem</div>\n    <div><a href=\"./fixed-point-theorems.html#kkm\">Fixed-point theorems</a> · Knaster–Kuratowski–Mazurkiewicz lemma</div>\n    <div><a href=\"./fixed-point-theorems.html#lefschetz\">Fixed-point theorems</a> · Lefschetz fixed-point theorem</div>\n    <div><a href=\"./fixed-point-theorems.html#schauder\">Fixed-point theorems</a> · Schauder fixed-point theorem</div>\n    <div><a href=\"./mathematical-chaos.html#sharkovsky\">Mathematical chaos</a> · Sharkovsky's theorem and 1D order</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "kkm",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"kkm\">\n<h2>3. A proof by counting</h2>\n<p>There is a second proof of Brouwer's theorem, and it needs no homology. It uses a game with labels. Take a triangle with the corners $1$, $2$, $3$ and cut it into small triangles. Give each corner of a small triangle a label $1$, $2$ or $3$, with two rules:</p>\n<ul>\n<li>The corner $i$ of the large triangle has the label $i$.</li>\n<li>A point on the side between $i$ and $j$ has the label $i$ or $j$.</li>\n</ul>\n<p>Inside, all labels are allowed. In the figure a small triangle is green if its corners have three different labels.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "fixpoint-planes",
+          "params": {
+            "widgetId": "w-fp-sperner",
+            "title": "Label the corners",
+            "hint": "tap a point to change its label",
+            "figure": "sperner"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Sperner's lemma (1928).</strong> The number of small triangles with three different labels is odd. In particular there is at least one.</div>\n<p>In dimension $n$ we cut a simplex with $n+1$ corners into small simplices and use $n+1$ labels, and the same result holds.</p>\n<p><strong>Brouwer's theorem from Sperner's lemma.</strong> A point of the triangle has three coordinates $x_1,x_2,x_3\\ge0$ with $x_1+x_2+x_3=1$, and $x_i=1$ at the corner $i$. Let $f$ be a continuous map of the triangle into itself. If a corner $p$ of a small triangle is not fixed, then some coordinate becomes smaller, because the sum of the coordinates stays $1$. We give $p$ a label $i$ with $f(p)_i\\lt p_i$. Then $p_i\\gt0$, so the two rules hold. By the lemma there is a small triangle with all three labels.</p>\n<p>Now make the small triangles smaller and smaller. A subsequence of the green triangles shrinks to one point $x$. Because $f$ is continuous, $f(x)_i\\le x_i$ holds for $i=1,2,3$. But both sums are $1$, so all three are equalities, and $f(x)=x$. (If one of the corners is fixed at some stage, we are done anyway.) $\\square$</p>\n<p>This proof also gives a method: the green triangles lie near points that move very little.</p>\n<p><strong>From labels to closed sets.</strong> Let $\\Delta$ be the simplex with the corners $e_0,\\dots,e_n$. For a set $S$ of indices let $\\Delta_S$ be the face with the corners $e_i$, $i\\in S$.</p>\n<div class=\"ok\"><strong>Lemma (Knaster, Kuratowski, Mazurkiewicz 1929).</strong> Let $C_0,\\dots,C_n\\subset\\Delta$ be closed sets with\n<p style=\"text-align:center\">$\\displaystyle \\Delta_S\\subset\\bigcup_{i\\in S}C_i\\qquad\\text{for each non-empty }S .$</p>\nThen all these sets have a common point.</div>\n<p>The proof is again by labels. A point $p$ that lies inside the face $\\Delta_S$ gets a label $i\\in S$ with $p\\in C_i$. The rules hold, and the simplices with all labels shrink to a point that lies in each $C_i$. For short we call this result the <strong>KKM lemma</strong>.</p>\n<p><strong>Example.</strong> Take $C_i=\\{x\\in\\Delta:x_i\\ge t_i\\}$ with numbers $t_i\\ge0$. If $\\sum t_i\\le1$, then the condition holds: for a point of $\\Delta_S$ with $x_i\\lt t_i$ for all $i\\in S$ we would get $1=\\sum_{i\\in S}x_i\\lt\\sum_{i\\in S}t_i\\le1$. If $\\sum t_i\\gt1$, there is no common point, and the condition fails for the whole simplex.</p>\n<p>Sperner's lemma gives the KKM lemma, the KKM lemma gives Brouwer's theorem (take $C_i=\\{x:f(x)_i\\le x_i\\}$), and Brouwer's theorem gives the KKM lemma back. In 1961 Ky Fan extended the KKM lemma to infinite-dimensional spaces. It is a standard tool to prove that a minimum and a maximum may be exchanged.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "fpt-kkm",
+          "html": "<div class=\"quiz\" data-concept=\"fpt-kkm\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -129,26 +186,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"schauder\">\n<h2>3. Schauder fixed-point theorem</h2>\n<p>The infinite-dimensional generalisation: if $C$ is a non-empty closed convex subset of a Banach space $X$ and $T\\colon C\\to C$ is continuous with $T(C)$ contained in a compact set, then $T$ has a fixed point. The variant most used in PDE: a compact operator $T$ mapping a closed bounded convex set into itself has a fixed point.</p>\n<p>Why compactness can't be dropped: in any infinite-dimensional Banach space the closed unit ball is non-compact (Riesz's lemma), and one can construct fixed-point-free continuous self-maps of it — Kakutani's example $T(x_1,x_2,\\ldots) = (\\sqrt{1-\\|x\\|^2},x_1,x_2,\\ldots)$ on the closed unit ball of $\\ell^2$ is the textbook witness.</p>\n\n"
+          "html": "<section id=\"schauder\">\n<h2>4. Infinitely many dimensions</h2>\n<p>In analysis the unknown is often a function, so the space has infinitely many dimensions. Is Brouwer's theorem still true there? Take the space $\\ell^2$ of sequences $x=(x_1,x_2,\\dots)$ with finite length $|x|=\\left(\\sum x_i^2\\right)^{1/2}$, and its closed unit ball $B$. Two maps of $B$ into itself are</p>\n<p style=\"text-align:center\">$\\displaystyle \\begin{aligned}T(x)&=\\left(\\sqrt{1-|x|^2},\\ x_1,\\ x_2,\\ x_3,\\dots\\right),\\\\K(x)&=\\left(\\sqrt{1-|x|^2},\\ \\tfrac12x_1,\\ \\tfrac13x_2,\\ \\tfrac14x_3,\\dots\\right).\\end{aligned}$</p>\n<p>Both are continuous. The figure shows ten coordinates.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fpt-sc",
+          "slug": "fixpoint-planes",
           "params": {
-            "widgetId": "sc",
-            "title": "Compact image of a convex set",
-            "hint": "Toggle whether $T$ is compact; watch the image shrink.",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">Compact image of a convex set</div><div class=\"hint\">Toggle whether $T$ is compact; watch the image shrink.</div></div>\n  <div class=\"row\">\n    <button id=\"sc-compact\" class=\"active\">$T$ compact</button>\n    <button id=\"sc-noncompact\">$T$ non-compact</button>\n  </div>\n  <svg id=\"sc-svg\" viewBox=\"0 0 560 320\" width=\"100%\"><title>Compact image of a convex set</title></svg>\n  <div class=\"readout\" id=\"sc-out\">…</div>\n  <div class=\"note\">The outer yellow square is the domain $C$. The shaded region inside is the image $T(C)$. When $T$ is compact, the image is contained in a small (precompact) set inside $C$ — Schauder forces a fixed point. Without compactness the image can escape any precompact neighborhood.</div>\n</div>",
-            "bodyScript": ""
+            "widgetId": "w-fp-shift",
+            "title": "Move the coordinates",
+            "hint": "choose a map and go to the image, or halfway to it",
+            "figure": "shift",
+            "controls": "<div class=\"row\" id=\"fp-k\" role=\"group\" aria-label=\"The map\"><span class=\"small\">map</span><button type=\"button\" data-v=\"s\">$T$</button><button type=\"button\" data-v=\"c\">$K$</button></div><div class=\"row\" id=\"fp-t\" role=\"group\" aria-label=\"Move the point x\"><span class=\"small\">$x$ goes</span><button type=\"button\" data-v=\"t\">to the image</button><button type=\"button\" data-v=\"h\">halfway</button><button type=\"button\" data-v=\"0\">back to $0$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./functional-analysis.html#compact\">Compact operators and Fredholm alternative</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>So $T$ has no fixed point. The ball $B$ is closed, bounded and convex, but it is not compact, and there is room to escape in ever new directions. For $K$ this is not possible. The theorem asks for compactness, either of the set or of the image.</p>\n<div class=\"ok\"><strong>Theorem (Schauder 1930).</strong> Let $E$ be a <a href=\"./functional-analysis.html\">Banach space</a>.\n<ol>\n<li>If $C\\subset E$ is non-empty, convex and compact, then each continuous map $f\\colon C\\to C$ has a fixed point.</li>\n<li>If $C\\subset E$ is non-empty, convex and closed, and $f\\colon C\\to C$ is continuous and $\\overline{f(C)}$ is compact, then $f$ has a fixed point.</li>\n</ol></div>\n<p><strong>Proof of the first part.</strong> We go back to finitely many dimensions. Let $\\varepsilon\\gt0$. Because $C$ is compact, there are points $y_1,\\dots,y_m\\in C$ such that each point of $C$ is closer than $\\varepsilon$ to one of them. Put $w_i(y)=\\max(0,\\varepsilon-|y-y_i|)$ and</p>\n<p style=\"text-align:center\">$\\displaystyle P(y)=\\frac{\\sum w_i(y)\\,y_i}{\\sum w_i(y)} .$</p>\n<p>This is a mean of those $y_i$ that are closer than $\\varepsilon$ to $y$. So $|P(y)-y|\\lt\\varepsilon$. The map $P\\circ f$ sends the convex hull of $y_1,\\dots,y_m$ into itself. This hull is a compact convex set in a space of finite dimension, so by Brouwer's theorem there is a point $x_\\varepsilon$ with $P(f(x_\\varepsilon))=x_\\varepsilon$, and $|f(x_\\varepsilon)-x_\\varepsilon|\\lt\\varepsilon$. Let $\\varepsilon\\to0$. A subsequence of the points $x_\\varepsilon$ converges in $C$, and its limit is fixed. $\\square$</p>\n<p>For the second part we use the first one for the closed convex hull of $f(C)$. By a theorem of Mazur this hull is compact.</p>\n<p><strong>Example: a differential equation.</strong> Let $g$ be continuous. We look for a function with $y'(t)=g(t,y(t))$ and $y(0)=y_0$. This is a fixed point of</p>\n<p style=\"text-align:center\">$\\displaystyle (Ty)(t)=y_0+\\int_0^t g(s,y(s))\\,ds .$</p>\n<p>On a short interval, $T$ maps a closed ball of continuous functions into itself. The functions $Ty$ all have a bounded derivative, so by the theorem of Arzelà and Ascoli their set has a compact closure. Schauder's theorem gives a solution. This is <strong>Peano's theorem</strong>. The solution need not be unique: $y'=2\\sqrt{|y|}$ with $y(0)=0$ has the solutions $0$ and, for $t\\ge0$, $t^2$.</p>"
         },
         {
           "type": "raw",
@@ -161,7 +222,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./functional-analysis.html#compact\">Compact operators and Fredholm alternative</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -170,50 +243,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lefschetz\">\n<h2>4. Lefschetz fixed-point theorem</h2>\n<p>Let $X$ be a compact triangulable space and $f\\colon X\\to X$ continuous. The <em>Lefschetz number</em> is\n$$\\Lambda(f) = \\sum_{k\\ge 0} (-1)^k\\,\\tr\\bigl(f_*\\colon H_k(X;\\mathbb{Q})\\to H_k(X;\\mathbb{Q})\\bigr).$$\nIf $\\Lambda(f)\\ne 0$, then $f$ has a fixed point. The implication is one-way: $\\Lambda(f)=0$ is silent. For $f=\\mathrm{id}$ the trace on $H_k$ is $b_k$, so $\\Lambda(\\mathrm{id})=\\chi(X)$, the Euler characteristic — Lefschetz recovers the fact that a non-zero Euler characteristic forbids a fixed-point-free self-homeomorphism homotopic to the identity.</p>\n<p>Brouwer is the contractible special case: on $D^n$ all higher homology vanishes, so $\\Lambda(f)=\\tr(f_*\\colon H_0\\to H_0)=1\\ne 0$.</p>\n\n"
+          "html": "<section id=\"lefschetz\">\n<h2>5. Counting with homology</h2>\n<p>A circle can be turned without a fixed point, a disk cannot. What is the difference? Homology gives an answer. It even counts the fixed points.</p>\n<p>Write the circle as the interval $[0,1]$ with glued ends, $\\mathbb R/\\mathbb Z$. For an integer $d$ the map $f(x)=dx+c$ winds the circle $d$ times around itself. The number $d$ is its <strong>degree</strong>. It is also the factor by which $f$ multiplies the elements of $H_1=\\mathbb Z$. In the figure we draw the graph in a square with glued sides.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "fixpoint-planes",
           "params": {
-            "widgetId": "lf",
-            "title": "Lefschetz number computation",
-            "hint": "Pick a space and a self-map; read off $\\Lambda(f)$.",
-            "controls": [
-              {
-                "type": "select",
-                "id": "lf-space",
-                "label": "space: ",
-                "optionsHtml": "\n      <option value=\"point\">point &nbsp; ($H_0=\\mathbb{Z}$)</option>\n      <option value=\"disk\">$D^2$ &nbsp; ($H_0=\\mathbb{Z}$)</option>\n      <option value=\"sphere\">$S^2$ &nbsp; ($H_0=H_2=\\mathbb{Z}$)</option>\n      <option value=\"torus\">$T^2$ &nbsp; (Betti $1,2,1$)</option>\n    ",
-                "format": "nested"
-              },
-              {
-                "type": "select",
-                "id": "lf-map",
-                "label": "map: ",
-                "optionsHtml": "\n      <option value=\"id\">identity</option>\n      <option value=\"const\">constant</option>\n      <option value=\"antipode\">antipode (degree $\\pm 1$)</option>\n      <option value=\"rot\">rotation</option>\n    ",
-                "format": "nested"
-              }
-            ],
-            "svg": {
-              "id": "lf-svg",
-              "viewBox": "0 0 560 240",
-              "width": "100%"
-            },
-            "readout": {
-              "id": "lf-out"
-            },
-            "bodyScript": "",
-            "trailingProse": "$\\Lambda(f)\\ne 0$ forces a fixed point. The torus identity has $\\Lambda=0$ but fixes everything — proof that the converse fails."
+            "widgetId": "w-fp-circle",
+            "title": "Meet the diagonal",
+            "hint": "choose the degree and the shift of the map",
+            "figure": "circle",
+            "controls": "<div class=\"row\"><label for=\"fp-d\">$d$</label><input id=\"fp-d\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The degree d\"><span id=\"fp-d-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fp-e\">$c$</label><input id=\"fp-e\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"2\" aria-label=\"The shift c, in eighths\"><span id=\"fp-e-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For $d\\ne1$ the graph meets the diagonal exactly $|1-d|$ times. The number $1-d$ comes from homology.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $X$ be a finite complex and $f\\colon X\\to X$ continuous. The <strong>Lefschetz number</strong> is\n<p style=\"text-align:center\">$\\displaystyle \\Lambda(f)=\\sum_k(-1)^k\\operatorname{tr}\\bigl(f_*\\colon H_k(X;\\mathbb Q)\\to H_k(X;\\mathbb Q)\\bigr) .$</p></div>\n<div class=\"ok\"><strong>Theorem (Lefschetz).</strong> If $\\Lambda(f)\\ne0$, then $f$ has a fixed point.</div>\n<p><strong>Idea of the proof.</strong> Suppose that there is no fixed point. Then each point moves at least by some distance $\\delta\\gt0$. Cut $X$ into very small simplices and replace $f$ by a nearby map that respects them. Then no simplex is mapped onto itself. So in each dimension the matrix of the map on chains has only zeros on the diagonal, and its trace is $0$. A calculation with traces (Hopf) shows that the alternating sum of the traces is the same for chains and for homology. So $\\Lambda(f)=0$.</p>\n<table class=\"plain\">\n<thead><tr><th>space</th><th>map</th><th>$\\Lambda(f)$</th></tr></thead>\n<tbody>\n<tr><td>disk, or any contractible space</td><td>any</td><td>$1$</td></tr>\n<tr><td>any</td><td>identity</td><td>Euler characteristic $\\chi(X)$</td></tr>\n<tr><td>sphere $S^n$, $n\\ge1$</td><td>degree $d$</td><td>$1+(-1)^nd$</td></tr>\n<tr><td>$\\mathbb{CP}^2$</td><td>$f^*h=dh$ on $H^2$</td><td>$1+d+d^2$</td></tr>\n</tbody>\n</table>\n<p>Some consequences:</p>\n<ul>\n<li>The first row is Brouwer's theorem again.</li>\n<li>The number $\\Lambda(f)$ does not change if we deform $f$ continuously. So if $\\chi(X)\\ne0$, each map that can be deformed to the identity has a fixed point. This holds for the sphere $S^2$ with $\\chi=2$. That is why each vector field on $S^2$ has a zero.</li>\n<li>For an integer $d$ the number $1+d+d^2$ is never $0$. So each continuous map of $\\mathbb{CP}^2$ into itself has a fixed point.</li>\n</ul>\n<p>The theorem is only an implication. If $\\Lambda(f)=0$, there can be fixed points or not. The identity of the circle has $\\Lambda=0$, and all its points are fixed.</p>\n<p><strong>The exact count.</strong> Let $X$ be a closed smooth manifold and $f$ smooth. Suppose that at each fixed point $p$ the matrix $1-df_p$ is invertible. Then</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda(f)=\\sum_{f(p)=p}\\operatorname{sign}\\det(1-df_p) .$</p>\n<p>For $f(x)=dx+c$ each fixed point has the sign of $1-d$, so the sum is $1-d$. Number theory uses the same idea: the points of a variety over a finite field are the fixed points of the Frobenius map, and a formula of this kind counts them in <a href=\"./etale-cohomology.html\">étale cohomology</a>.</p>"
         },
         {
           "type": "raw",
@@ -226,7 +279,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -235,49 +300,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kakutani\">\n<h2>5. Kakutani fixed-point theorem</h2>\n<p>Replace single-valued continuous $f$ with a <em>set-valued</em> map $\\varphi\\colon C\\rightrightarrows C$ assigning to each $x\\in C$ a non-empty closed convex subset $\\varphi(x)\\subseteq C$. If $C$ is non-empty compact convex (in $\\mathbb{R}^n$) and $\\varphi$ has closed graph, then there exists $x^*\\in C$ with $x^*\\in\\varphi(x^*)$.</p>\n<p>The motivating example is Nash's existence proof: in a finite game each player's best-response set $B_i(\\sigma_{-i})$ is non-empty compact convex but typically not a singleton when ties occur. The product correspondence $\\sigma\\mapsto\\prod_i B_i(\\sigma_{-i})$ on the product of mixed-strategy simplices satisfies Kakutani's hypotheses, so a fixed point — a Nash equilibrium — exists.</p>\n\n"
+          "html": "<section id=\"kakutani\">\n<h2>6. Maps with many values</h2>\n<p>In a game each player looks for a best answer to what the others do. Often there are several best answers. So we need maps $\\varphi$ that send a point $x$ to a <em>set</em> $\\varphi(x)$. A <strong>fixed point</strong> is a point with $x\\in\\varphi(x)$.</p>\n<p>In the figure the map of $[0,1]$ has one value on the left of $0.45$ and another one on the right. At $0.45$ it jumps. With an open gap the value at $0.45$ is the right one. If we fill the gap, all numbers between the two values belong to $\\varphi(0.45)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "fixpoint-planes",
           "params": {
-            "widgetId": "kk",
-            "title": "Set-valued map on $[0,1]$",
-            "hint": "Drag the threshold; the graph is a closed convex set.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "kk-a",
-                "label": "threshold $a$:",
-                "min": 0,
-                "max": 1,
-                "value": 0.5,
-                "step": 0.01
-              }
-            ],
-            "svg": {
-              "id": "kk-svg",
-              "viewBox": "0 0 560 320",
-              "width": "100%"
-            },
-            "readout": {
-              "id": "kk-out"
-            },
-            "bodyScript": "",
-            "trailingProse": "$\\varphi(x)=\\{0\\}$ for $x\\lt a$, $\\varphi(a)=[0,1]$, $\\varphi(x)=\\{1\\}$ for $x>a$. The graph is closed, values are closed convex — Kakutani's hypotheses hold. The fixed point $x^*=a$ sits where the graph crosses the diagonal $y=x$, inside the vertical segment."
+            "widgetId": "w-fp-jump",
+            "title": "Fill the gap",
+            "hint": "choose the two values, and open or fill the gap",
+            "figure": "jump",
+            "controls": "<div class=\"row\"><label for=\"fp-l\">left</label><input id=\"fp-l\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"2\" aria-label=\"The value on the left, in tenths\"><span id=\"fp-l-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fp-r\">right</label><input id=\"fp-r\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"8\" aria-label=\"The value on the right, in tenths\"><span id=\"fp-r-v\" class=\"small\"></span></div><div class=\"row\" id=\"fp-g\" role=\"group\" aria-label=\"The gap\"><span class=\"small\">gap</span><button type=\"button\" data-v=\"0\">open</button><button type=\"button\" data-v=\"1\">filled</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fixed-point-theorems.html#applications\">Fixed-point theorems</a> · Applications across mathematics</div>\n    <div><a href=\"./game-theory.html#nash\">Game theory</a> · Nash equilibrium</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Kakutani 1941).</strong> Let $C\\subset\\mathbb R^n$ be non-empty, compact and convex. Let $\\varphi$ send each $x\\in C$ to a subset of $C$ with two properties:\n<ul>\n<li>Each $\\varphi(x)$ is non-empty and convex.</li>\n<li>The graph $\\{(x,y):y\\in\\varphi(x)\\}$ is closed.</li>\n</ul>\nThen there is a point $x$ with $x\\in\\varphi(x)$.</div>\n<p>If each $\\varphi(x)$ is a single point, then a closed graph means that the map is continuous, and we have Brouwer's theorem.</p>\n<p><strong>Proof for a simplex.</strong> Cut $C$ into small simplices. For each corner $v$ choose one point $f(v)\\in\\varphi(v)$, and extend $f$ linearly to each small simplex. This $f$ is continuous, so it has a fixed point $x=\\sum\\lambda_iv_i=\\sum\\lambda_if(v_i)$, where the $v_i$ are the corners of one small simplex. Now make the simplices smaller. For a subsequence the numbers $\\lambda_i$ and the points $f(v_i)$ converge, say to $\\mu_i$ and $w_i$, and all $v_i$ converge to the same point $x^*$. The graph is closed, so $w_i\\in\\varphi(x^*)$. Then $x^*=\\sum\\mu_iw_i$ is a mean of points of $\\varphi(x^*)$, and because this set is convex, $x^*\\in\\varphi(x^*)$. $\\square$</p>\n<p>Both properties are needed. If in the figure we take only the two end values at the jump, then the graph is closed, but $\\varphi(0.45)$ is not convex, and there need not be a fixed point.</p>\n<div class=\"ok\"><strong>Theorem (Nash 1950).</strong> Each game with finitely many players and finitely many choices has an equilibrium in mixed strategies: no player can do better by changing only their own strategy.</div>\n<p><strong>Proof.</strong> A mixed strategy gives a probability to each choice, so the strategies of one player form a simplex. Let $C$ be the product of these simplices. For $x\\in C$ let $\\varphi(x)$ be the set of all $y\\in C$ such that each $y_i$ is a best answer of player $i$ to the strategies of the others in $x$. A best answer exists, because the payoff is continuous. The payoff of player $i$ is linear in the own strategy, so the best answers form a convex set. The graph is closed, because the payoffs are continuous in all strategies. A fixed point of $\\varphi$ is an equilibrium. $\\square$</p>\n<p>More about this is on the page on <a href=\"./game-theory.html\">game theory</a>. There is also a version for infinite-dimensional spaces, by Fan and by Glicksberg (1952).</p>"
         },
         {
           "type": "raw",
@@ -290,7 +336,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./fixed-point-theorems.html#applications\">Fixed-point theorems</a> · Applications across mathematics</div>\n    <div><a href=\"./game-theory.html#nash\">Game theory</a> · Nash equilibrium</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -299,38 +365,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"caristi\">\n<h2>6. Caristi's fixed-point theorem</h2>\n<p>Banach's contraction is a metric inequality between $x$ and $Tx$; Caristi's theorem replaces it with a Lyapunov-style budget. There is no Lipschitz constant and the map need not be continuous — only the existence of a non-negative weight that the orbit consumes.</p>\n\n<div class=\"note\"><strong>Theorem (Caristi, 1976).</strong> Let $(X,d)$ be a complete metric space and $T\\colon X\\to X$ any map (continuity not assumed). Suppose there is a lower-semicontinuous function $\\varphi\\colon X\\to[0,\\infty)$ such that\n$$d\\bigl(x,T(x)\\bigr)\\;\\le\\;\\varphi(x)-\\varphi\\bigl(T(x)\\bigr)\\qquad\\text{for every }x\\in X.$$\nThen $T$ has a fixed point.</div>\n\n<p>Read the inequality as an accounting identity: each step of the orbit pays at least $d(x,Tx)$ out of the budget $\\varphi(x)$, and $\\varphi\\ge 0$ caps the total expenditure. Iterating gives $\\sum_{k\\ge 0} d(x_k,x_{k+1})\\le\\varphi(x_0)<\\infty$, so $\\{x_k\\}$ is Cauchy; completeness produces a limit $x_*$, and the lower-semicontinuity of $\\varphi$ at $x_*$ forces $d(x_*,Tx_*)=0$.</p>\n\n<p><strong>Banach as a special case.</strong> If $T$ is a Lipschitz contraction with constant $L<1$, set\n$$\\varphi(x)=\\frac{1}{1-L}\\,d\\bigl(x,T(x)\\bigr).$$\nA single application of the contraction inequality gives $d(Tx,T^2x)\\le L\\,d(x,Tx)$, hence\n$$\\varphi(x)-\\varphi(Tx)=\\tfrac{1}{1-L}\\bigl[d(x,Tx)-d(Tx,T^2x)\\bigr]\\ge\\tfrac{1-L}{1-L}\\,d(x,Tx)=d(x,Tx).$$\nCaristi's hypothesis holds and recovers Banach's fixed point. The leverage in Caristi is that $\\varphi$ need not be defined as a function of $T$ — any independent Lyapunov-style weight will do.</p>\n\n<p><strong>A concrete non-contraction.</strong> Let $X=[0,1]$ with the usual metric, $T(x)=x-x^2/2$ on $(0,1]$ and $T(0)=0$. Then $T'(1)=0$ but $T'(0)=1$, so no global Lipschitz constant $L<1$ exists — Banach does not apply. Take $\\varphi(x)=2x$: a quick computation yields\n$$\\varphi(x)-\\varphi(Tx)=2x-2(x-x^2/2)=x^2\\ge x^2/2=d(x,Tx),$$\nso Caristi forces a fixed point. (Indeed $0$ is fixed; the orbit from any $x_0\\in(0,1]$ decreases monotonically to $0$.)</p>\n\n<p><strong>Equivalence with Ekeland.</strong> Caristi's theorem is equivalent (logically and proof-wise) to <em>Ekeland's variational principle</em>: on a complete metric space, every lower-semicontinuous bounded-below $\\varphi$ has, near any near-minimizer, a strict minimizer of a small perturbation $\\varphi+\\varepsilon\\,d(\\cdot,x_0)$. The fixed-point form follows by selecting $T(x)$ to be any point that fails Ekeland's $\\varepsilon$-strict-minimum condition; the variational form follows by feeding Caristi the multivalued map $T(x)=\\{y:\\varphi(y)+d(x,y)\\le\\varphi(x)\\}$. This duality makes Caristi the workhorse behind existence proofs in non-smooth optimization, viscosity solutions of Hamilton–Jacobi equations, and metric-fixed-point theory on incomplete spaces.</p>\n\n<div class=\"note\"><strong>Why no continuity.</strong> Caristi's proof never evaluates $T$ at the limit $x_*$. It uses the inequality only to construct a Cauchy orbit and then shows $\\varphi$-equality forces the displacement to vanish. The price of dropping continuity of $T$ is that the fixed point need not be unique — there can be a whole set on which $\\varphi$ is locally constant.</div>\n\n"
+          "html": "<section id=\"caristi\">\n<h2>7. A budget instead of a contraction</h2>\n<p>In Banach's proof the important fact was that the whole orbit has a finite length. Can we ask for this directly? Suppose that a traveller has a budget $\\varphi(x)\\ge0$ at each point $x$, and that each step costs its length:</p>\n<p style=\"text-align:center\">$\\displaystyle d(x,T(x))\\le\\varphi(x)-\\varphi(T(x)) .$</p>\n<p>Then the whole way is at most $\\varphi(x_0)$. We do not even ask that $T$ is continuous. In the figure $T$ is a map of the interval $[0,2]$, with $T(x)=\\frac{x+1}2$ for $x\\lt1$ and $T(x)=\\frac{x+2}2$ for $x\\ge1$. The budget is $\\varphi(x)=2-x$.</p>"
         },
         {
           "type": "raw",
-          "html": "<p>The widget below makes the budget concrete on $T(x)=x-x^2/2$ with $\\varphi(x)=2x$. The yellow straight line is the budget $\\varphi$; vertical violet bars mark $\\varphi(x_k)$ at each iterate; horizontal pink segments on the axis show the displacement $|x_k-x_{k+1}|=x_k^2/2$ consumed at each step. Total displacement over the tail is bounded by $\\varphi(x_0)$ — that is the Caristi inequality, integrated.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "fixpoint-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-caristi",
-            "title": "Caristi: Lyapunov budget",
-            "hint": "Slide $x_0$; orbit displacement is capped by $\\varphi$.",
-            "svgId": "cs-svg",
-            "svgViewBox": "0 0 560 320",
-            "svgWidthAttr": "100%",
-            "svgHeightAttr": "320",
-            "svgTitle": "Caristi: Lyapunov budget",
-            "outputId": "cs-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"cs-x0\">$x_0$: <input type=\"range\" id=\"cs-x0\" min=\"0.05\" max=\"1\" step=\"0.01\" value=\"0.7\"></label>",
-            "scriptBodyLiteral": "/* === Caristi: Lyapunov budget === */\n(function(){\n  const svg = document.getElementById(\"cs-svg\");\n  const out = document.getElementById(\"cs-out\");\n  if(!svg) return;\n  const W=560, H=320, P=40;\n  const xmin=0, xmax=1, ymin=0, ymax=2.1;\n  const xS = x => P + (x-xmin)/(xmax-xmin)*(W-2*P);\n  const yS = y => H-P - (y-ymin)/(ymax-ymin)*(H-2*P);\n  // T(x) = x - x^2/2 on [0,1], phi(x) = 2x, fixed point at 0.\n  const Tmap = x => x - 0.5*x*x;\n  const phi  = x => 2*x;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const x0 = parseFloat(document.getElementById(\"cs-x0\").value);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:xS(0),y1:yS(0),x2:xS(1),y2:yS(0),stroke:\"var(--mute)\"}));\n    svg.appendChild(SVG(\"line\",{x1:xS(0),y1:yS(0),x2:xS(0),y2:yS(2),stroke:\"var(--mute)\"}));\n    // phi(x) = 2x\n    svg.appendChild(SVG(\"line\",{x1:xS(0),y1:yS(0),x2:xS(1),y2:yS(2),stroke:\"var(--yellow)\",\"stroke-width\":2}));\n    const tphi = SVG(\"text\",{x:xS(0.85),y:yS(1.78),\"font-size\":12,fill:\"var(--yellow)\"});\n    tphi.textContent = \"φ(x)=2x\"; svg.appendChild(tphi);\n    // T(x) on [0,1]\n    let dT = \"\";\n    for(let i=0;i<=120;i++){\n      const x = xmin + (xmax-xmin)*i/120;\n      const y = Tmap(x);\n      dT += (i===0?\"M\":\"L\") + xS(x) + \" \" + yS(y) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dT, fill:\"none\", stroke:\"var(--cyan)\",\"stroke-width\":1.6,\"stroke-dasharray\":\"3 3\"}));\n    // y=x\n    svg.appendChild(SVG(\"line\",{x1:xS(0),y1:yS(0),x2:xS(1),y2:yS(1),stroke:\"var(--mute)\",\"stroke-dasharray\":\"2 4\"}));\n    // orbit and budget bars\n    let x = x0;\n    const N = 8;\n    let totalDisp = 0;\n    for(let k=0;k<N;k++){\n      const Tx = Tmap(x);\n      const disp = Math.abs(x - Tx);\n      const drop = phi(x) - phi(Tx);\n      totalDisp += disp;\n      // budget bar: vertical segment at x from y=0 to y=phi(x)\n      svg.appendChild(SVG(\"line\",{x1:xS(x),y1:yS(0),x2:xS(x),y2:yS(phi(x)),stroke:\"var(--violet)\",\"stroke-width\":1,\"stroke-opacity\":0.45}));\n      // displacement segment along x-axis\n      svg.appendChild(SVG(\"line\",{x1:xS(Tx),y1:yS(-0.05),x2:xS(x),y2:yS(-0.05),stroke:\"var(--pink)\",\"stroke-width\":3}));\n      // dot at (x, phi(x))\n      svg.appendChild(SVG(\"circle\",{cx:xS(x),cy:yS(phi(x)),r:3.5,fill:\"var(--violet)\"}));\n      x = Tx;\n    }\n    // fixed point at 0\n    svg.appendChild(SVG(\"circle\",{cx:xS(0),cy:yS(0),r:6,fill:\"var(--green)\"}));\n    const tfp = SVG(\"text\",{x:xS(0)+10,y:yS(0)-8,\"font-size\":12,fill:\"var(--green)\"});\n    tfp.textContent = \"x* = 0\"; svg.appendChild(tfp);\n    // axis labels\n    const ax1 = SVG(\"text\",{x:xS(1)+4,y:yS(0)+4,\"font-size\":12,fill:\"var(--mute)\"}); ax1.textContent=\"x\"; svg.appendChild(ax1);\n    const ax2 = SVG(\"text\",{x:xS(0)-14,y:yS(2)+4,\"font-size\":12,fill:\"var(--mute)\"}); ax2.textContent=\"φ\"; svg.appendChild(ax2);\n    // legend\n    const lg1 = SVG(\"text\",{x:xS(0.45),y:yS(1.95),\"font-size\":11,fill:\"var(--cyan)\"}); lg1.textContent=\"T(x) = x - x^2/2\"; svg.appendChild(lg1);\n    const lg2 = SVG(\"text\",{x:xS(0.45),y:yS(1.78),\"font-size\":11,fill:\"var(--pink)\"}); lg2.textContent=\"pink = orbit displacement on axis\"; svg.appendChild(lg2);\n    const lg3 = SVG(\"text\",{x:xS(0.45),y:yS(1.61),\"font-size\":11,fill:\"var(--violet)\"}); lg3.textContent=\"violet bars = budget φ(x_k)\"; svg.appendChild(lg3);\n    out.textContent = `x_0=${x0.toFixed(3)} · sum_k |x_k - x_{k+1}| over 8 steps = ${totalDisp.toFixed(4)} · φ(x_0)=${phi(x0).toFixed(3)} (caps the entire tail). Inequality d(x,Tx) <= φ(x) - φ(Tx) holds: at x, x - Tx = x^2/2 <= 2x - 2(x - x^2/2) = x^2.`;\n  }\n  document.getElementById(\"cs-x0\").addEventListener(\"input\", draw);\n  draw();\n})();"
+            "widgetId": "w-fp-budget",
+            "title": "Spend the budget",
+            "hint": "do single steps, or go to the limit of the orbit",
+            "figure": "budget",
+            "controls": "<div class=\"row\" id=\"fp-b\" role=\"group\" aria-label=\"Move the point x\"><span class=\"small\">$x$ goes</span><button type=\"button\" data-v=\"t\">one step</button><button type=\"button\" data-v=\"l\">to the limit</button><button type=\"button\" data-v=\"0\">back to $0$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-caristi"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-continuity\">Continuity on R</a></li>\n    <li><a href=\"./real-analysis.html#metric-completeness-baire\">Metric completeness & Baire category</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>We need one weak condition for $\\varphi$. It is <strong>lower semicontinuous</strong> if $x_n\\to x$ implies $\\varphi(x)\\le\\liminf\\varphi(x_n)$. So in a limit the budget may jump down, but not up.</p>\n<div class=\"ok\"><strong>Theorem (Caristi 1976).</strong> Let $X$ be a non-empty complete metric space and $\\varphi\\colon X\\to[0,\\infty)$ lower semicontinuous. Each map $T\\colon X\\to X$ with $d(x,T(x))\\le\\varphi(x)-\\varphi(T(x))$ for all $x$ has a fixed point.</div>\n<p>The limit of an orbit need not be fixed, as we have seen. So the proof uses an order. We write</p>\n<p style=\"text-align:center\">$\\displaystyle x\\preceq y\\quad\\text{if}\\quad d(x,y)\\le\\varphi(x)-\\varphi(y) .$</p>\n<p>So $x\\preceq T(x)$ for each $x$. By the triangle inequality this is a partial order. If $m$ is a <em>maximal</em> element, then $m\\preceq T(m)$ gives $T(m)=m$. It remains to find a maximal element.</p>\n<p><strong>Proof.</strong> Let $S(x)=\\{y:x\\preceq y\\}$. This set is closed, because $\\varphi$ is lower semicontinuous. Start anywhere and choose $x_{n+1}\\in S(x_n)$ such that $\\varphi(x_{n+1})$ is larger than the infimum of $\\varphi$ on $S(x_n)$ by at most $2^{-n}$. The numbers $\\varphi(x_n)$ fall and are not negative, so they converge, and the way has a finite length. So $x_n$ converges to a point $m$. The sets $S(x_n)$ are closed and lie in each other, so $m$ is in all of them. Let $m\\preceq y$. Then $y$ is in all $S(x_n)$ too, so $\\varphi(y)\\ge\\varphi(x_{n+1})-2^{-n}$, and</p>\n<p style=\"text-align:center\">$\\displaystyle d(m,y)\\le\\varphi(m)-\\varphi(y)\\le\\varphi(x_{n+1})-\\varphi(y)\\le2^{-n} .$</p>\n<p>This holds for each $n$, so $y=m$. $\\square$</p>\n<p><strong>Banach's theorem is a special case.</strong> For a contraction take $\\varphi(x)=\\dfrac{d(x,f(x))}{1-L}$. Then</p>\n<p style=\"text-align:center\">$\\displaystyle \\varphi(x)-\\varphi(f(x))\\ge\\frac{d(x,f(x))-L\\,d(x,f(x))}{1-L}=d(x,f(x)) .$</p>\n<p>The proof has found a point $m$ with $\\varphi(y)\\gt\\varphi(m)-d(m,y)$ for all $y\\ne m$. This is a form of <strong>Ekeland's variational principle</strong>: even if $\\varphi$ has no minimum, a small change of $\\varphi$ has one. The theorem also characterizes complete spaces. If each such map $T$ of a metric space $X$ has a fixed point, for each such $\\varphi$, then $X$ is complete (Kirk 1976).</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -339,83 +401,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "kkm",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"kkm\">\n<h2>7. Knaster–Kuratowski–Mazurkiewicz lemma</h2>\n<p>Brouwer is topological — it speaks of continuous self-maps of a ball. The KKM lemma is its <em>covering</em> form: the same content stated as an intersection theorem for closed sets on a simplex. Out of KKM falls Brouwer, Sperner's lemma, the von Neumann minimax, and an entire fixed-point theory for set-valued maps.</p>\n\n<div class=\"note\"><strong>KKM lemma (Knaster–Kuratowski–Mazurkiewicz, 1929).</strong> Let $\\Delta_n=\\mathrm{conv}\\{v_0,\\ldots,v_n\\}$ be the standard $n$-simplex and let $C_0,\\ldots,C_n\\subseteq\\Delta_n$ be closed sets satisfying the <em>KKM covering condition</em>:\n$$\\mathrm{conv}\\{v_i:i\\in S\\}\\;\\subseteq\\;\\bigcup_{i\\in S}C_i\\qquad\\text{for every }S\\subseteq\\{0,\\ldots,n\\}.$$\nThen $\\bigcap_{i=0}^n C_i\\ne\\emptyset$.</div>\n\n<p>The covering condition says every face $\\Delta_S$ is covered by the $C_i$ whose vertices it contains. Specialising to $S=\\{i\\}$ forces $v_i\\in C_i$. Specialising to the full set $S=\\{0,\\ldots,n\\}$ forces $\\Delta_n\\subseteq\\bigcup C_i$, but the conclusion is far stronger than this single covering — it says all $n+1$ pieces share a common point, not merely that they tile the simplex.</p>\n\n<p><strong>Sperner's lemma — the discrete sibling.</strong> Triangulate $\\Delta_n$ and label every vertex of the triangulation with an integer in $\\{0,\\ldots,n\\}$, subject to the rule that a vertex on a face $\\Delta_S$ receives only labels from $S$. A small simplex of the triangulation is <em>fully labelled</em> if its vertices realise all $n+1$ labels. Sperner asserts: the number of fully labelled small simplices is odd, in particular non-zero. Letting the mesh shrink and applying compactness recovers KKM (each $C_i$ is the closure of vertices labelled $i$, the fully labelled cells condense to a common limit point), and conversely KKM implies Sperner via a generic-position argument. The combinatorial proof of Sperner is a one-page induction on dimension — making the entire Brouwer–KKM circle elementary.</p>\n\n<p><strong>KKM proves Brouwer.</strong> Given continuous $f\\colon\\Delta_n\\to\\Delta_n$, write $x=\\sum_i x_i v_i$ in barycentric coordinates and set\n$$C_i\\;=\\;\\{x\\in\\Delta_n:f(x)_i\\le x_i\\}.$$\nEach $C_i$ is closed by continuity. To check the KKM covering condition, pick any face $\\Delta_S$ and any $x\\in\\Delta_S$ (so $x_j=0$ for $j\\notin S$, and $\\sum_{i\\in S}x_i=1$). Since $f(x)\\in\\Delta_n$ also has barycentric coordinates summing to $1$, at least one index $i\\in S$ must satisfy $f(x)_i\\le x_i$ — otherwise every $i\\in S$ would have $f(x)_i>x_i$, summing to $>1$, contradiction. So $x\\in C_i$ for some $i\\in S$. KKM gives a common point $x_*\\in\\bigcap C_i$, where $f(x_*)_i\\le (x_*)_i$ for every $i$; equality of sums forces $f(x_*)=x_*$.</p>\n\n<p><strong>Fan-KKM and minimax.</strong> Ky Fan upgraded KKM to non-compact convex sets in topological vector spaces and dropped the closedness in favor of a closed-graph condition on a set-valued map $G\\colon\\Delta_n\\rightrightarrows\\Delta_n$ with $\\mathrm{conv}\\{v_i:i\\in S\\}\\subseteq\\bigcup_{i\\in S}G(v_i)$. The conclusion is the same — non-empty intersection — and applied to the map $G(y)=\\{x:f(x,y)\\le f(y,y)\\}$ for a continuous saddle function $f$, Fan-KKM yields the von Neumann minimax theorem. From there it is a short hop to Nash equilibrium (recovering Kakutani as a corollary) and to set-valued fixed-point theorems for upper-hemicontinuous correspondences with non-convex values via Browder's selection theorem.</p>\n\n<div class=\"note\"><strong>Why KKM is the cleanest gateway.</strong> Brouwer needs degree theory or singular homology; KKM needs only Sperner, which is a finite combinatorial argument. Once KKM is in hand, Brouwer, Schauder (via finite-dimensional approximation), Kakutani (via the Browder selection), and the von Neumann/Nash existence proofs all fall out by short reductions. Functional analysts often cite KKM as the right starting axiom for fixed-point theory.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<h3>Closed-star cover</h3>\n<p>The first widget realises the closed-cover form. Three closed stars $A_i = \\{x\\in\\Delta : x_i\\ge t_i\\}$ around each vertex. The KKM covering condition (every face $\\Delta_S$ covered by indexed $A_i$ for $i \\in S$) reduces, in this closed-star formulation, to the single inequality $\\sum_i t_i \\le 1$ — and KKM's conclusion is then exactly $\\bigcap_i A_i \\ne \\emptyset$, the green sub-triangle. The intersection contracts to a point as $\\sum t_i \\to 1$, and goes empty the moment the cover hypothesis fails: in this formulation cover and intersection are governed by the same condition, gating one another via KKM.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "clickable-diagram",
-          "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-kkm",
-            "title": "KKM cover on the 2-simplex",
-            "hint": "Three closed stars $A_i = \\{x_i \\ge t_i\\}$; intersection is the green sub-triangle.",
-            "svgId": "km-svg",
-            "svgViewBox": "0 0 560 380",
-            "svgWidthAttr": "100%",
-            "svgHeightAttr": "380",
-            "svgTitle": "KKM cover on the 2-simplex",
-            "outputId": "km-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"km-t0\">$t_0$: <input type=\"range\" id=\"km-t0\" min=\"0\" max=\"0.6\" step=\"0.01\" value=\"0.2\"></label>\n    <label for=\"km-t1\">$t_1$: <input type=\"range\" id=\"km-t1\" min=\"0\" max=\"0.6\" step=\"0.01\" value=\"0.25\"></label>\n    <label for=\"km-t2\">$t_2$: <input type=\"range\" id=\"km-t2\" min=\"0\" max=\"0.6\" step=\"0.01\" value=\"0.3\"></label>",
-            "scriptBodyLiteral": "/* === KKM lemma cover on the 2-simplex === */\n(function(){\n  const svg = document.getElementById(\"km-svg\");\n  const out = document.getElementById(\"km-out\");\n  if(!svg) return;\n  const W=560, H=380;\n  const cx = W/2, cy = H/2 + 30;\n  const R = 130;\n  const V = [\n    {x: cx,            y: cy - R},        // v_0 (top)\n    {x: cx - R*0.866,  y: cy + R*0.5},    // v_1 (bottom-left)\n    {x: cx + R*0.866,  y: cy + R*0.5}     // v_2 (bottom-right)\n  ];\n  function bary(b){\n    return {\n      x: b[0]*V[0].x + b[1]*V[1].x + b[2]*V[2].x,\n      y: b[0]*V[0].y + b[1]*V[1].y + b[2]*V[2].y\n    };\n  }\n  // Closed-star formulation: A_i = { x in Δ : x_i ≥ t_i }, the closed star at v_i.\n  // KKM cover-by-indexed-faces hypothesis:\n  //   • each face conv{v_i : i ∈ S} is covered by ⋃_{i ∈ S} A_i\n  //   • for the full simplex (S = {0,1,2}): Σ t_i ≤ 1\n  //   • for each edge (pair S = {i,j}): t_i + t_j ≤ 1  (implied by Σ ≤ 1 when t ≥ 0)\n  //   • for singletons: t_i ≤ 1 (automatic in slider range [0, 0.6])\n  // So the *single* governing condition is Σ t_i ≤ 1.\n  // KKM then concludes ⋂ A_i ≠ ∅, which directly is { x_i ≥ t_i ∀i } ≠ ∅, also ⟺ Σ t_i ≤ 1.\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t0 = parseFloat(document.getElementById(\"km-t0\").value);\n    const t1 = parseFloat(document.getElementById(\"km-t1\").value);\n    const t2 = parseFloat(document.getElementById(\"km-t2\").value);\n    const ts = [t0, t1, t2];\n    // outer triangle\n    svg.appendChild(SVG(\"polygon\",{\n      points: V.map(p => p.x+\",\"+p.y).join(\" \"),\n      fill:\"color-mix(in srgb, var(--ink) 2%, transparent)\", stroke:\"var(--ink)\",\"stroke-width\":1.6\n    }));\n    const colors = [\"var(--cyan)\",\"var(--yellow)\",\"var(--pink)\"];\n    // each A_i = closed star, drawn as the triangle with vertex v_i and opposite edge x_i = t_i\n    for(let i=0;i<3;i++){\n      const ti = ts[i];\n      const j = (i+1)%3, k = (i+2)%3;\n      const a = [0,0,0]; a[i]=1;\n      const b = [0,0,0]; b[i]=ti; b[j]=1-ti;\n      const c = [0,0,0]; c[i]=ti; c[k]=1-ti;\n      const pa = bary(a), pb = bary(b), pc = bary(c);\n      svg.appendChild(SVG(\"polygon\",{\n        points: `${pa.x},${pa.y} ${pb.x},${pb.y} ${pc.x},${pc.y}`,\n        fill: colors[i], \"fill-opacity\":0.22, stroke: colors[i], \"stroke-width\":1.4\n      }));\n    }\n    // intersection ⋂ A_i = { x_i ≥ t_i ∀i }\n    const tsum = t0+t1+t2;\n    const inter_ok = tsum <= 1 + 1e-9;\n    if(inter_ok){\n      const s = 1 - tsum;\n      const p0 = bary([t0+s, t1, t2]);\n      const p1 = bary([t0, t1+s, t2]);\n      const p2 = bary([t0, t1, t2+s]);\n      svg.appendChild(SVG(\"polygon\",{\n        points: `${p0.x},${p0.y} ${p1.x},${p1.y} ${p2.x},${p2.y}`,\n        fill:\"var(--green)\",\"fill-opacity\":0.6, stroke:\"var(--green)\",\"stroke-width\":1.6\n      }));\n      const ccx = (p0.x+p1.x+p2.x)/3, ccy = (p0.y+p1.y+p2.y)/3;\n      svg.appendChild(SVG(\"circle\",{cx:ccx,cy:ccy,r:5,fill:\"var(--green)\",stroke:\"var(--bg)\",\"stroke-width\":1.2}));\n    }\n    // vertex labels\n    const lbls = [\"v₀\",\"v₁\",\"v₂\"];\n    for(let i=0;i<3;i++){\n      const offX = (i===0?0:(i===1?-16:16));\n      const offY = (i===0?-12:20);\n      const t = SVG(\"text\",{x:V[i].x+offX,y:V[i].y+offY,\"font-size\":13,fill:colors[i],\"font-weight\":700,\"text-anchor\":(i===0?\"middle\":(i===1?\"end\":\"start\"))});\n      t.textContent = lbls[i]; svg.appendChild(t);\n    }\n    // legend\n    const lg = [\n      `A₀ = { x₀ ≥ ${t0.toFixed(2)} }`,\n      `A₁ = { x₁ ≥ ${t1.toFixed(2)} }`,\n      `A₂ = { x₂ ≥ ${t2.toFixed(2)} }`\n    ];\n    for(let i=0;i<3;i++){\n      const tt = SVG(\"text\",{x:20,y:24+i*18,\"font-size\":12,fill:colors[i]});\n      tt.textContent = lg[i]; svg.appendChild(tt);\n    }\n    const cover_ok = inter_ok; // same condition for closed-star formulation\n    const v1 = SVG(\"text\",{x:20,y:24+3*18+6,\"font-size\":12,fill: cover_ok?\"var(--green)\":\"var(--pink)\"});\n    v1.textContent = cover_ok\n      ? `KKM hypothesis: every face is covered by indexed A_i ✓  (Σ tᵢ = ${tsum.toFixed(2)} ≤ 1)`\n      : `KKM hypothesis FAILS: Σ tᵢ = ${tsum.toFixed(2)} > 1, the inner triangle x_i < t_i is uncovered`;\n    svg.appendChild(v1);\n    const v2 = SVG(\"text\",{x:20,y:24+4*18+4,\"font-size\":12,fill: inter_ok?\"var(--green)\":\"var(--pink)\"});\n    v2.textContent = inter_ok\n      ? `intersection ⋂ Aᵢ non-empty ✓  (the green sub-triangle of side 1 − Σ tᵢ)`\n      : `intersection ⋂ Aᵢ EMPTY  (no point satisfies all three xᵢ ≥ tᵢ when Σ tᵢ > 1)`;\n    svg.appendChild(v2);\n    out.textContent = inter_ok\n      ? `KKM hypothesis (Σ tᵢ ≤ ${tsum.toFixed(2)} ≤ 1) holds: closed stars cover every face. Conclusion: ⋂ Aᵢ ≠ ∅ — the green sub-triangle, which contracts to a point as Σ tᵢ → 1.`\n      : `Σ tᵢ = ${tsum.toFixed(2)} > 1: the inner triangle {x_i < t_i ∀ i} is non-empty, so the Aᵢ fail to cover Δ — and the intersection is also empty. (Both are governed by the single condition Σ tᵢ ≤ 1 in this closed-star formulation; they go non-empty together.)`;\n  }\n  [\"km-t0\",\"km-t1\",\"km-t2\"].forEach(id => {\n    document.getElementById(id).addEventListener(\"input\", draw);\n  });\n  draw();\n})();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-kkm"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-continuity\">Continuity on R</a></li>\n    <li><a href=\"./real-analysis.html#metric-completeness-baire\">Metric completeness & Baire category</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<h3>Sperner — discrete sibling</h3>\n<p>The combinatorial mirror image: triangulate $\\Delta$ at depth $n$, apply a Sperner labelling (vertex on face $\\Delta_S$ uses only labels from $S$), and count the rainbow sub-triangles. Sperner asserts the count is always <em>odd</em> — in particular non-zero — by a one-page parity argument on edge counts. As $n\\to\\infty$, by compactness the rainbow cells condense to a Brouwer fixed point of any continuous map represented by the labelling: this is precisely how §2 Brouwer falls out of the discrete combinatorics, with no degree theory or homology.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "clickable-diagram",
-          "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-sperner",
-            "title": "Sperner's lemma — count the rainbow triangles",
-            "hint": "Sperner labelling on a triangulation of mesh $n$. Count is always odd.",
-            "svgId": "sp-svg",
-            "svgViewBox": "0 0 560 380",
-            "svgWidthAttr": "100%",
-            "svgHeightAttr": "380",
-            "svgTitle": "Sperner's lemma — count the rainbow triangles",
-            "outputId": "sp-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"sp-n\">mesh $n$: <input type=\"range\" id=\"sp-n\" min=\"2\" max=\"8\" step=\"1\" value=\"5\"></label>\n    <label for=\"sp-seed\">seed: <input type=\"range\" id=\"sp-seed\" min=\"1\" max=\"50\" step=\"1\" value=\"7\"></label>",
-            "scriptBodyLiteral": "/* === Sperner's lemma on a triangulated 2-simplex === */\n(function(){\n  const svg = document.getElementById(\"sp-svg\");\n  const out = document.getElementById(\"sp-out\");\n  if(!svg) return;\n  const W=560, H=380;\n  const cx = W/2, cy = H/2 + 30;\n  const R = 130;\n  // 2-simplex vertices\n  const V0 = {x: cx,            y: cy - R};\n  const V1 = {x: cx - R*0.866,  y: cy + R*0.5};\n  const V2 = {x: cx + R*0.866,  y: cy + R*0.5};\n  // build triangulation of given depth n: vertices at barycentric (i/n, j/n, k/n) with i+j+k=n\n  function bary(b){\n    return {\n      x: b[0]*V0.x + b[1]*V1.x + b[2]*V2.x,\n      y: b[0]*V0.y + b[1]*V1.y + b[2]*V2.y\n    };\n  }\n  // deterministic pseudo-random label seeded by (i,j,k,seed)\n  // Constraint: vertex on face Delta_S only gets labels from S.\n  // S-membership: vertex (i,j,k)/n on face S iff coord at index notin S is 0.\n  function pickLabel(i,j,k,n,seed){\n    // allowed labels: indices c in {0,1,2} such that the c-th coord >0 OR coord-at-(other-than-c) being 0 doesn't matter --\n    // Sperner rule is: a vertex with coord_c = 0 may NOT receive label c.\n    // So allowed = { c : (i,j,k)[c] > 0 }.\n    const coords = [i,j,k];\n    const allowed = [];\n    for(let c=0;c<3;c++) if(coords[c] > 0) allowed.push(c);\n    // hash\n    let h = (i*73856093) ^ (j*19349663) ^ (k*83492791) ^ (seed*2654435761);\n    h = (h>>>0);\n    return allowed[h % allowed.length];\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n = parseInt(document.getElementById(\"sp-n\").value, 10);\n    const seed = parseInt(document.getElementById(\"sp-seed\").value, 10);\n    // outer triangle\n    svg.appendChild(SVG(\"polygon\",{\n      points: `${V0.x},${V0.y} ${V1.x},${V1.y} ${V2.x},${V2.y}`,\n      fill:\"color-mix(in srgb, var(--ink) 2%, transparent)\", stroke:\"var(--ink)\",\"stroke-width\":1.6\n    }));\n    const labelColors = [\"var(--cyan)\",\"var(--yellow)\",\"var(--pink)\"];\n    // collect labels at each lattice point\n    const lab = {};\n    for(let i=0;i<=n;i++) for(let j=0;j<=n-i;j++){\n      const k = n - i - j;\n      // forced labels at the corners\n      let L;\n      if(i===n) L = 0;\n      else if(j===n) L = 1;\n      else if(k===n) L = 2;\n      else L = pickLabel(i,j,k,n,seed);\n      lab[`${i}_${j}_${k}`] = L;\n    }\n    // draw small triangles\n    let fullCount = 0;\n    let fullTris = [];\n    for(let i=0;i<n;i++) for(let j=0;j<n-i;j++){\n      const k = n-i-j;\n      // upward triangle: (i+1,j,k-1), (i,j+1,k-1), (i,j,k)\n      const A = [i+1,j,k-1], B = [i,j+1,k-1], C = [i,j,k];\n      const pa = bary([A[0]/n,A[1]/n,A[2]/n]);\n      const pb = bary([B[0]/n,B[1]/n,B[2]/n]);\n      const pc = bary([C[0]/n,C[1]/n,C[2]/n]);\n      const lA = lab[`${A[0]}_${A[1]}_${A[2]}`];\n      const lB = lab[`${B[0]}_${B[1]}_${B[2]}`];\n      const lC = lab[`${C[0]}_${C[1]}_${C[2]}`];\n      const labels = new Set([lA,lB,lC]);\n      const isFull = labels.size === 3;\n      if(isFull){ fullCount++; fullTris.push([pa,pb,pc]); }\n      svg.appendChild(SVG(\"polygon\",{\n        points: `${pa.x},${pa.y} ${pb.x},${pb.y} ${pc.x},${pc.y}`,\n        fill: isFull?\"var(--green)\":\"none\", \"fill-opacity\": isFull?0.45:0,\n        stroke:\"var(--line)\", \"stroke-width\":0.7\n      }));\n      // downward triangle: (i+1,j,k-1), (i+1,j+1,k-2)... only when k>=2\n      if(k>=2){\n        const D = [i+1,j+1,k-2];\n        const pd = bary([D[0]/n,D[1]/n,D[2]/n]);\n        const lD = lab[`${D[0]}_${D[1]}_${D[2]}`];\n        const labs2 = new Set([lA,lB,lD]);\n        const isFull2 = labs2.size === 3;\n        if(isFull2){ fullCount++; fullTris.push([pa,pb,pd]); }\n        svg.appendChild(SVG(\"polygon\",{\n          points: `${pa.x},${pa.y} ${pb.x},${pb.y} ${pd.x},${pd.y}`,\n          fill: isFull2?\"var(--green)\":\"none\", \"fill-opacity\": isFull2?0.45:0,\n          stroke:\"var(--line)\", \"stroke-width\":0.7\n        }));\n      }\n    }\n    // draw labelled vertex dots\n    for(let i=0;i<=n;i++) for(let j=0;j<=n-i;j++){\n      const k = n-i-j;\n      const p = bary([i/n,j/n,k/n]);\n      const L = lab[`${i}_${j}_${k}`];\n      svg.appendChild(SVG(\"circle\",{cx:p.x,cy:p.y,r:5.5,fill:labelColors[L],stroke:\"var(--bg)\",\"stroke-width\":1}));\n      const t = SVG(\"text\",{x:p.x,y:p.y+3.5,\"text-anchor\":\"middle\",\"font-size\":9,fill:\"var(--on-accent)\",\"font-weight\":700});\n      t.textContent = L; svg.appendChild(t);\n    }\n    // legend\n    const tags = [\"label 0 (corner v_0)\",\"label 1 (corner v_1)\",\"label 2 (corner v_2)\"];\n    for(let i=0;i<3;i++){\n      svg.appendChild(SVG(\"circle\",{cx:30,cy:24+i*18,r:5,fill:labelColors[i],stroke:\"var(--bg)\",\"stroke-width\":1}));\n      const t = SVG(\"text\",{x:42,y:28+i*18,\"font-size\":12,fill:labelColors[i]});\n      t.textContent = tags[i]; svg.appendChild(t);\n    }\n    // verdict\n    const odd = fullCount % 2 === 1;\n    const v = SVG(\"text\",{x:20,y:H-20,\"font-size\":13,fill: odd?\"var(--green)\":\"var(--pink)\",\"font-weight\":600});\n    v.textContent = `fully-labelled triangles: ${fullCount} (${odd?\"odd -- Sperner holds\":\"even -- check labelling, should be impossible\"})`;\n    svg.appendChild(v);\n    out.textContent = `n=${n} (mesh), seed=${seed}: ${fullCount} fully-labelled small triangle(s) -- Sperner's lemma asserts the count is always odd, in particular nonzero. Shrinking the mesh and applying compactness recovers Brouwer; the constraint that a vertex on face Delta_S receives only labels in S is enforced.`;\n  }\n  [\"sp-n\",\"sp-seed\"].forEach(id => {\n    document.getElementById(id).addEventListener(\"input\", draw);\n  });\n  draw();\n})();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sperner"
-        },
-        {
-          "type": "quiz",
-          "concept": "fpt-kkm",
-          "html": "<div class=\"quiz\" data-concept=\"fpt-kkm\"></div>"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -424,57 +422,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>8. Applications across mathematics</h2>\n<p>Every theorem above shows up as the existence engine in a downstream result:</p>\n<ul>\n  <li><strong>Picard–Lindelöf for ODEs</strong> — Banach contraction. The Picard operator $T(\\varphi)(t)=x_0+\\int_{t_0}^t f(s,\\varphi(s))\\,ds$ is a contraction on $C([t_0-h,t_0+h])$ when $f$ is Lipschitz in its second argument and $h$ is small.</li>\n  <li><strong>Implicit function theorem</strong> — Banach contraction. A Newton-style operator $y\\mapsto y-D_yF(x_0,y_0)^{-1}F(x,y)$ is a contraction on a small ball, and its fixed point is the implicit solution $y=g(x)$.</li>\n  <li><strong>Markov-chain stationary distribution</strong> — Brouwer. The simplex $\\Delta\\subset\\mathbb{R}^n$ is non-empty compact convex; $\\pi\\mapsto\\pi P$ is continuous; a stationary $\\pi^*$ exists for any stochastic $P$.</li>\n  <li><strong>Existence of solutions to nonlinear elliptic PDEs</strong> — Schauder. A compact solution operator on a closed bounded set in a function space provides existence without uniqueness.</li>\n  <li><strong>Nash equilibrium</strong> — Kakutani. The best-response correspondence on the product simplex satisfies the hypotheses; its fixed point is the equilibrium.</li>\n</ul>\n\n"
+          "html": "<section id=\"applications\">\n<h2>8. What the theorems are used for</h2>\n<p><strong>Differential equations.</strong> In section 4 we saw that a solution of $y'=g(t,y)$, $y(0)=y_0$ is a fixed point of</p>\n<p style=\"text-align:center\">$\\displaystyle (Ty)(t)=y_0+\\int_0^tg(s,y(s))\\,ds .$</p>\n<p>Suppose in addition that $|g(t,u)-g(t,v)|\\le C\\,|u-v|$. We measure the distance of two functions on $[0,h]$ by the largest distance of their values. This space is complete, and</p>\n<p style=\"text-align:center\">$\\displaystyle |Tu-Tv|\\le Ch\\cdot|u-v| .$</p>\n<p>For $h\\lt\\frac1C$ the map $T$ is a contraction. So there is exactly one solution on a short interval, and we can calculate it step by step. This is the <strong>Picard–Lindelöf theorem</strong>. If the condition for $g$ holds only for values $y$ near $y_0$, then $h$ must also be so small that $T$ does not leave this region. In the figure the equation is $y'=y$ with $y(0)=1$, so $C=1$. We start with the constant function $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "fixpoint-planes",
           "params": {
-            "widgetId": "pl",
-            "title": "Picard–Lindelöf in action",
-            "hint": "Iterate the Picard operator on $\\dot{x}=f(t,x)$, $x(0)=x_0$.",
-            "controls": [
-              {
-                "type": "select",
-                "id": "pl-f",
-                "label": "$f(t,x)$: ",
-                "optionsHtml": "\n      <option value=\"x\">$f=x$ &nbsp; (true: $x_0 e^{t}$)</option>\n      <option value=\"tx\">$f=tx$ &nbsp; (true: $x_0 e^{t^2/2}$)</option>\n      <option value=\"sin\">$f=\\sin(x)$</option>\n    ",
-                "format": "nested"
-              },
-              {
-                "type": "slider",
-                "id": "pl-k",
-                "label": "iterations:",
-                "min": 0,
-                "max": 6,
-                "value": 3,
-                "step": 1
-              },
-              {
-                "type": "slider",
-                "id": "pl-x0",
-                "label": "$x_0$:",
-                "min": -2,
-                "max": 2,
-                "value": 1,
-                "step": 0.1
-              }
-            ],
-            "svg": {
-              "id": "pl-svg",
-              "viewBox": "0 0 560 280",
-              "width": "100%"
-            },
-            "readout": {
-              "id": "pl-out"
-            },
-            "bodyScript": "",
-            "trailingProse": "Each iterate $\\varphi_{k+1}(t)=x_0+\\int_0^t f(s,\\varphi_k(s))\\,ds$ moves toward the unique solution, which is the contraction's fixed point."
+            "widgetId": "w-fp-picard",
+            "title": "Approach the solution",
+            "hint": "choose the number of steps and the length $h$ of the interval",
+            "figure": "picard",
+            "controls": "<div class=\"row\"><label for=\"fp-n\">steps</label><input id=\"fp-n\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The number of steps\"><span id=\"fp-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fp-h\">$h$</label><input id=\"fp-h\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The length h of the interval, in halves\"><span id=\"fp-h-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The figure shows that the iteration also works on long intervals. The reason is that $n$ steps together satisfy $|T^nu-T^nv|\\le\\frac{(Ch)^n}{n!}|u-v|$, so some power $T^n$ is a contraction. This is enough: the only fixed point $x^*$ of $T^n$ is also fixed by $T$, because $T(x^*)$ is another fixed point of $T^n$.</p>\n<p><strong>The implicit function theorem.</strong> Let $F(a,b)=0$, and let the matrix $A=\\partial_yF(a,b)$ be invertible. We want to solve $F(x,y)=0$ for $y$ if $x$ is close to $a$. This is the same as finding a fixed point of</p>\n<p style=\"text-align:center\">$\\displaystyle y\\mapsto y-A^{-1}F(x,y) .$</p>\n<p>The derivative of this map in $y$ is $0$ at $(a,b)$, so near this point the map is a contraction with $L=\\frac12$. Banach's theorem gives exactly one solution $y(x)$ near $b$.</p>\n<p><strong><a href=\"./probability-theory.html#markov\" data-auto-inline-link=\"1\" data-concept-id=\"markov-chains\" data-blurb=\"A memoryless stochastic process on a state space; steps compose by multiplying transition matrices, and a finite chain that is irreducible and aperiodic converges to its unique stationary distribution.\">Markov chains</a>.</strong> Let $P$ be the matrix of the transition probabilities of a chain with finitely many states. The map $\\pi\\mapsto\\pi P$ sends the simplex of all probability vectors into itself. By Brouwer's theorem there is a vector with $\\pi P=\\pi$, a stationary distribution. If all entries of $P$ are positive, the map is even a contraction in the distance $\\sum|\\pi_i-\\pi'_i|$. Then the distribution is unique, and each start leads to it.</p>\n<p><strong>Decisions.</strong> If future rewards count less by a factor $\\gamma\\lt1$ in each step, then the equation for the best possible value is the fixed-point equation of a contraction with $L=\\gamma$. See <a href=\"./markov-decision-processes.html\">Markov decision processes</a>.</p>\n<p>The table helps to choose a theorem.</p>\n<table class=\"plain\">\n<thead><tr><th>theorem</th><th>set</th><th>map</th><th>result</th></tr></thead>\n<tbody>\n<tr><td>Banach</td><td>complete</td><td>contraction</td><td>one fixed point, and orbits find it</td></tr>\n<tr><td>Brouwer</td><td>compact, convex, in $\\mathbb R^n$</td><td>continuous</td><td>at least one</td></tr>\n<tr><td>Schauder</td><td>compact, convex, in a Banach space</td><td>continuous</td><td>at least one</td></tr>\n<tr><td>Lefschetz</td><td>finite complex</td><td>continuous, $\\Lambda(f)\\ne0$</td><td>at least one</td></tr>\n<tr><td>Kakutani</td><td>compact, convex, in $\\mathbb R^n$</td><td>convex values, closed graph</td><td>at least one</td></tr>\n<tr><td>Caristi</td><td>complete</td><td>each step is paid by a budget</td><td>at least one</td></tr>\n</tbody>\n</table>\n<p>There are other ways to a fixed point. In an ordered set where each subset has a supremum, each increasing map has a fixed point (Knaster and Tarski). It needs no distance at all.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -483,16 +458,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Fixed-point machinery is the existence proof of last resort across analysis, geometry, and economics. The frontier today: variational and topological methods (Conley index, mountain-pass) for fixed points of non-compact maps on infinite-dimensional manifolds; computational degree theory; and equilibrium existence for general-equilibrium economies where Kakutani is replaced by Eilenberg–Montgomery or Browder.</p>\n\n<ul>\n  <li><a href=\"./functional-analysis.html#compact\">Functional analysis — compact operators</a> — the natural input class for Schauder.</li>\n  <li><a href=\"./algebraic-topology.html#homology\">Algebraic topology — singular homology</a> — supplies the trace whose alternating sum is the Lefschetz number.</li>\n  <li><a href=\"./point-set-topology.html#compact\">Point-set topology — compactness</a> — the abstract hypothesis common to Brouwer, Schauder, Kakutani, and Lefschetz.</li>\n  <li><a href=\"./partial-differential-equations.html\">Partial differential equations</a> — Schauder gives existence for nonlinear elliptic problems via a compact solution operator.</li>\n  <li><a href=\"./dynamical-systems.html\">Dynamical systems</a> — periodic orbits are fixed points of iterated maps, opening the door to Lefschetz–Nielsen counting.</li>\n</ul>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     }
