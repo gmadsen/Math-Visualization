@@ -1059,6 +1059,23 @@ const PAGES = [
     quiz: 'st-self-adjoint-spectrum',
   },
   {
+    // Heights in arithmetic geometry, on the teaching patterns.
+    page: 'heights-arithmetic-geometry.html',
+    interact: [
+      { widget: 'w-ht-local', range: '#ha-i' },
+      { widget: 'w-ht-list', click: '#hb-d [data-v="1"]' },
+      { widget: 'w-ht-map', range: '#hc-a' },
+      { widget: 'w-ht-tate', click: '#hd-p [data-v="t"]' },
+      { widget: 'w-ht-roots', range: '#he-b' },
+      { widget: 'w-ht-count', click: '#hf-c [data-v="e"]' },
+      { widget: 'w-ht-metric', drag: '#w-ht-metric-board [data-key="s"]', by: [40, 0] },
+      { widget: 'w-ht-descent', click: '#hh-q [data-v="10"]' },
+      { widget: 'w-ht-abc', range: '#hi-c' },
+      { widget: 'w-ht-orbit', range: '#hj-n' },
+    ],
+    quiz: 'logarithmic-height-northcott',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

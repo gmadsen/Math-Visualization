@@ -10,7 +10,7 @@
       "prereqs": [
         "homogeneous-coordinates"
       ],
-      "blurb": "For a rational point $P=[x_0:\\dots:x_n]\\in\\mathbb{P}^n(\\mathbb{Q})$ with coprime integer coordinates, $H(P)=\\max_i|x_i|$ counts arithmetic complexity — roughly the digit-length needed to write the point down.",
+      "blurb": "The height of a rational point is the largest absolute value of its coordinates, written as coprime integers. It is also a sum over the ordinary absolute value and all primes, and by the product formula this sum does not depend on the coordinates.",
       "tags": [
         "finiteness"
       ]
@@ -23,7 +23,7 @@
         "naive-height-projective",
         "number-fields-integers"
       ],
-      "blurb": "Pass to $h(P)=\\log H(P)$ to get an additive invariant. Northcott's theorem: for any $B,d\\ge 0$, there are only finitely many points of $\\mathbb{P}^n(\\bar{\\mathbb{Q}})$ with $h(P)\\le B$ and $[\\mathbb{Q}(P):\\mathbb{Q}]\\le d$. The first finiteness theorem of Diophantine geometry.",
+      "blurb": "The logarithmic height extends to all algebraic numbers. There are only finitely many numbers of bounded height and bounded degree. The numbers of height $0$ are $0$ and the roots of unity.",
       "tags": [
         "finiteness"
       ]
@@ -35,7 +35,7 @@
       "prereqs": [
         "logarithmic-height-northcott"
       ],
-      "blurb": "Each line bundle $L$ on a projective variety $X$ over a number field gives a height $h_{X,L}:X(\\bar K)\\to\\mathbb{R}$, well-defined up to bounded functions. Pulling $\\mathcal{O}(1)$ back along $X\\hookrightarrow\\mathbb{P}^n$ recovers the naive height; functoriality $h_{X,f^*L}=h_{Y,L}\\circ f+O(1)$ makes this the universal height machine.",
+      "blurb": "A map of degree $d$ multiplies the height by $d$, up to a bounded error. In general each line bundle on a projective variety gives a height that is unique up to bounded functions and compatible with maps.",
       "tags": [
         "functoriality"
       ]
@@ -48,7 +48,7 @@
         "weil-height-line-bundle",
         "mordell-weil-ec"
       ],
-      "blurb": "On an abelian variety with a symmetric ample $L$, Tate's averaging $\\hat h(P)=\\lim_{n\\to\\infty} h_L([n]P)/n^2$ converges to a quadratic form on $A(\\bar K)$ that vanishes exactly on torsion. Polarising gives the Néron–Tate pairing whose Gram determinant on a Mordell–Weil basis is the regulator $R$ of refined BSD.",
+      "blurb": "On an elliptic curve the limit $\\hat h(P)=\\lim 4^{-m}h_x(2^mP)$ removes the error. It satisfies the parallelogram law and is $0$ exactly for torsion points. So the rational points modulo torsion form a lattice, whose determinant is the regulator.",
       "tags": [
         "duality"
       ]
@@ -60,7 +60,7 @@
       "prereqs": [
         "naive-height-projective"
       ],
-      "blurb": "For a polynomial $f(x)=a\\prod(x-\\alpha_i)\\in\\mathbb{Z}[x]$ the Mahler measure $M(f)=|a|\\prod\\max(1,|\\alpha_i|)$ is the height of $f$ as a point of projective space — and the height of any algebraic $\\alpha$ via its minimal polynomial. Lehmer's open question: is there a uniform gap between $M(f)=1$ (Kronecker: roots of unity) and the next-smallest non-cyclotomic value?",
+      "blurb": "The Mahler measure of a polynomial is the product of the leading coefficient and the absolute values of the roots outside of the unit circle. For a minimal polynomial its logarithm is the degree times the height. Lehmer asked how close to $1$ it can be.",
       "tags": [
         "finiteness",
         "classification"
@@ -74,7 +74,7 @@
         "neron-tate-canonical-height",
         "logarithmic-height-northcott"
       ],
-      "blurb": "Faltings' proof of Mordell's conjecture: a smooth projective curve of genus $\\ge 2$ over a number field has only finitely many rational points. Heights are central — both Faltings' height $h_F$ on the moduli space of abelian varieties and Vojta's later height-inequality proof. The bridge: Northcott bounds, height pairings, and a finiteness-of-isogeny-classes theorem.",
+      "blurb": "A curve of genus $\\ge2$ has only finitely many rational points. In the proof of Vojta, points of very different height have a large angle between them in the lattice of the Jacobian, and this bounds the heights.",
       "tags": [
         "finiteness",
         "moduli"
@@ -88,7 +88,7 @@
         "weil-height-line-bundle",
         "neron-tate-canonical-height"
       ],
-      "blurb": "Arakelov geometry compactifies $\\Spec\\mathbb{Z}$ by adjoining the archimedean place: Hermitian metrics on line bundles supply the missing data. Intersection numbers on $\\bar X=X\\cup X(\\mathbb{C})$ recover heights (e.g. $\\hat h(P)=\\widehat{\\mathrm{deg}}(P^*\\bar L)/[K:\\mathbb{Q}]$), unifying every height in this topic under one curvature-and-intersection formalism.",
+      "blurb": "The height of a point is the arithmetic degree of a line bundle on $\\operatorname{Spec}\\mathbb Z$ with a norm at $\\infty$. The primes count zeros of a section, and the norm takes the place of the missing point.",
       "tags": [
         "duality",
         "cohomology"
@@ -102,7 +102,7 @@
         "neron-tate-canonical-height",
         "mordell-weil-ec"
       ],
-      "blurb": "The proof that $E(K)$ is finitely generated splits into two halves. <strong>Weak Mordell–Weil:</strong> $E(K)/2E(K)$ is finite — a Galois-cohomology / Kummer-pairing argument bounded by the unit group and class group of $K(E[2])$. <strong>Descent via heights:</strong> from coset reps $Q_1,\\dots,Q_m$, every $P\\in E(K)$ writes as $P=2P'+Q_i$ with $\\hat h(P')\\le\\tfrac14\\hat h(P)+C$. Iterating contracts every point into a Northcott-finite ball, giving a finite generating set.",
+      "blurb": "The group $E(\\mathbb Q)$ is finitely generated. If $E(\\mathbb Q)/2E(\\mathbb Q)$ is finite, then each step $R=Q_i+2R'$ makes the height smaller, until $R$ lies in a finite set.",
       "tags": [
         "finiteness",
         "duality"
@@ -116,7 +116,7 @@
         "weil-height-line-bundle",
         "heights-mordell-faltings"
       ],
-      "blurb": "Vojta's conjecture is a Diophantine analog of Nevanlinna's second main theorem: for a smooth projective $X/K$, an effective normal-crossings divisor $D$, and any $\\varepsilon>0$, all but a proper Zariski-closed set of $K$-rational points satisfy $h_{K_X+D}(P)\\le\\varepsilon\\cdot h_A(P)+m_S(P,D)+O(1)$. Specialised to $\\mathbb{P}^1$ minus three points it implies the <strong>abc conjecture</strong>: for coprime $a+b=c$, $\\max(|a|,|b|,|c|)\\ll_\\varepsilon\\mathrm{rad}(abc)^{1+\\varepsilon}$. Faltings, Roth, and Schmidt's subspace theorem are visible as low-dimensional shadows.",
+      "blurb": "The abc conjecture says that for coprime $a+b=c$ the number $c$ is rarely much larger than the product of the primes in $abc$. Vojta's conjecture about heights contains it, in a strong form, and also the theorems of Roth and Faltings.",
       "tags": [
         "finiteness",
         "duality"
@@ -130,7 +130,7 @@
         "neron-tate-canonical-height",
         "mahler-measure-lehmer"
       ],
-      "blurb": "How rare are points of small canonical height? <strong>Bogomolov</strong> (Ullmo, Zhang 1998): on a curve $C$ of genus $\\ge 2$ embedded in its Jacobian by an Abel–Jacobi map, the points $P\\in C(\\bar K)$ with $\\hat h(P)<\\varepsilon$ are finite for some $\\varepsilon>0$. <strong>Yuan–Zhang equidistribution:</strong> any sequence $P_n\\in A(\\bar K)$ of generic small points ($\\hat h(P_n)\\to 0$) becomes equidistributed against the Haar measure on $A(\\mathbb{C})$. Lehmer's gap and the Manin–Mumford theorem are special cases.",
+      "blurb": "The conjugates of numbers of very small height spread evenly over the unit circle. A similar theorem on abelian varieties shows that a curve of genus $\\ge2$ contains only finitely many points of very small height, and only finitely many torsion points.",
       "tags": [
         "finiteness",
         "duality"
