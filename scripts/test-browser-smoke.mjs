@@ -2113,6 +2113,35 @@ const META_PAGES = [
         const text = (await page.locator(id).innerText()).trim();
         assert(text.length > 20, `${id} rendered no content`);
       }
+      // A due concept's Re-quiz opens its quiz, on the screen and focused, though quizzes are hidden; passing it and
+      // following the link back leaves the queue one shorter, at the row that took its place.
+      const base = page.url().replace(/[?#].*$/, '');
+      await page.evaluate(() => {
+        const at = (days) => ({ v1: true, hard: false, expert: false, at: Date.now() - days * 864e5 });
+        localStorage.setItem('mvnb.progress.v1', JSON.stringify({ countability: at(12), 'sets-functions': at(11), 'yoneda-lemma': at(10) }));
+        localStorage.setItem('mvnb.display', JSON.stringify({ quizzesHidden: true }));
+      });
+      await load(page, base);
+      const due = () => page.locator('#due-list .rv-row').evaluateAll((rows) => rows.map((r) => r.dataset.concept).join());
+      assert(await due() === 'countability,sets-functions,yoneda-lemma', `due: ${await due()}`);
+      await page.locator('#due-list [data-concept="sets-functions"] .rv-go').click();
+      await page.waitForURL(/naive-set-theory\.html\?review=sets-functions/);
+      const arrived = () => page.evaluate(() => {
+        const q = document.activeElement, r = q.getBoundingClientRect();
+        return q.dataset.concept === 'sets-functions' && r.top > 40 && r.top < 160;
+      });
+      await page.waitForLoadState('load');
+      for (let i = 0; i < 30 && !(await arrived()); i++) await page.waitForTimeout(100);
+      await page.waitForTimeout(500);
+      assert(await arrived(), 'Re-quiz did not bring the quiz to the top of the screen with the focus on it');
+      await answerQuiz(page, 'naive-set-theory', 'sets-functions');
+      await page.locator('.quiz[data-concept="sets-functions"] a[href*="review.html"]').click();
+      await page.waitForURL(/review\.html/);
+      await page.locator('#rv-last').filter({ hasText: 'next review in 3 days' }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the queue does not say when the passed concept is next due'); });
+      assert(await due() === 'countability,yoneda-lemma', `due after passing: ${await due()}`);
+      assert(await page.evaluate(() => document.activeElement.closest('.rv-row')?.dataset.concept) === 'yoneda-lemma', 'the reader is not back at the place in the queue');
+      await load(page, base);
     },
   },
   {

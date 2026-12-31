@@ -199,6 +199,10 @@ On v1 all-correct, the widget calls `setMastered(conceptId, 'v1', true)` and exp
 
 `pathway.html` shows only v1 mastery in its route (mastered / ready / locked); a concept's details there say when its harder (and expert) questions are passed too.
 
+## Arriving from the review queue
+
+`<topic>.html?review=<concept-id>&row=<list>-<n>#<section>` is the address `review.html` gives a concept's **Re-quiz** link. `js/quiz.js` finds that concept's quiz, shows it even if quizzes are hidden (the stored preference stays), brings it to the top of the screen in whichever reading view is on (`MVReadingView.showQuiz` in `js/reading-view.js`), puts the focus on it, and adds "Back to your review queue" at its end, which returns to the same row. A concept with no quiz on the page leaves the reader at its section.
+
 ## "Next up" panel
 
 After v1 mastery on a concept, the quiz widget renders a small "Next up" block listing up to 3 concepts that just became `ready` (their prereqs include the just-mastered concept and all other prereqs are also v1-mastered). Computed via `window.__MVConcepts` (on a topic page, from `concepts/pages/<topic>.js`); skipped silently on pages that don't load it.

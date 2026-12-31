@@ -1096,6 +1096,31 @@
     setBadge();
   }
 
+  // A reader sent here by the review queue: <topic>.html?review=<concept>&row=<row>#<section>.
+  // Shows that concept's quiz, even if the reader keeps quizzes hidden (for
+  // this visit: the preference is not touched), focuses it, and ends it with
+  // the way back to the same place in the queue. A concept with no quiz here
+  // leaves the reader at its section.
+  function arriveForReview(){
+    const params = new URLSearchParams(location.search), id = params.get('review');
+    const host = id && [...document.querySelectorAll('.widget.quiz[data-concept]')].find(q => q.getAttribute('data-concept') === id);
+    if(!host) return;
+    document.documentElement.removeAttribute('data-hide-quizzes');
+    const back = document.createElement('p');
+    back.style.cssText = 'margin:1rem 0 0;border-top:1px solid var(--line);padding-top:.7rem';
+    const a = document.createElement('a');
+    a.href = './review.html?last=' + encodeURIComponent(id) + '&row=' + encodeURIComponent(params.get('row') || '');
+    a.textContent = 'Back to your review queue';
+    back.appendChild(a);
+    host.appendChild(back);
+    host.setAttribute('role', 'group');
+    host.setAttribute('aria-label', 'Quiz');
+    // js/reading-view.js moves quizzes between views, so it knows where this one is; it starts once the page is parsed.
+    const show = () => global.MVReadingView && global.MVReadingView.showQuiz(host);
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(show, 0));
+    else setTimeout(show, 0);
+  }
+
   async function init(topicId){
     const placeholders = document.querySelectorAll('.quiz[data-concept]');
     if(placeholders.length === 0) return;
@@ -1116,6 +1141,7 @@
       if(!quiz){ ph.innerHTML = `<div class="bad">no quiz for <code>${id}</code></div>`; return; }
       renderQuiz(ph, id, quiz);
     });
+    arriveForReview();
   }
 
   global.MVQuiz = { init, grade,
