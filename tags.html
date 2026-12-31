@@ -9,6 +9,7 @@
 <script defer src="./vendor/katex/contrib/auto-render.min.js"></script>
 <script src="./js/theme-toggle.js"></script>
 <script src="./js/breadcrumb.js"></script>
+<script defer src="./js/collections-nav.js"></script>
 <script src="./js/display-prefs.js"></script>
 <script defer src="./js/progress.js"></script>
 <script defer src="./concepts/bundle.js"></script>
@@ -64,7 +65,7 @@ window.MVRenderMath = function(el){
      tag. Untagged-coverage view is a separate disclosure at the bottom. */
   .tag-progress{margin-top:.45rem;height:5px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
   .tag-progress .fill{height:100%;background:var(--green);min-width:3px}
-  .tag-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  .tag-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap:12px;margin:1.4rem 0}
   .tag-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
     padding:0.95rem 1.05rem;cursor:pointer;
@@ -118,18 +119,16 @@ window.MVRenderMath = function(el){
   .td-section[data-color="c"] h3{color:var(--cyan)}
   .td-section[data-color="o"] h3{color:var(--orange)}
   ul.td-list{list-style:none;padding:0;margin:0.4rem 0 0;
-    display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:6px}
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(min(260px, 100%), 1fr));gap:6px}
   ul.td-list li{margin:0}
-  ul.td-list a{display:flex;align-items:baseline;gap:0.5rem;text-decoration:none;
+  /* The title wraps in full; the topic it is taught in stands under it. */
+  ul.td-list a{display:grid;grid-template-columns:8px minmax(0,1fr);column-gap:0.6rem;text-decoration:none;
     color:var(--ink);padding:0.35rem 0.5rem;border-radius:5px;line-height:1.4;
     transition:background 130ms ease, color 130ms ease}
   ul.td-list a:hover{background:var(--panel2);color:var(--cyan)}
-  ul.td-list a .topic{color:var(--mute);font-size:0.78rem;
-    font-variant-numeric:tabular-nums;flex-shrink:0;
-    max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  ul.td-list a .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
-    white-space:nowrap}
-  ul.td-list a .pip{width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  ul.td-list a .topic{color:var(--mute);font-size:0.82rem;grid-column:2;overflow-wrap:anywhere}
+  ul.td-list a .ttl{grid-column:2;overflow-wrap:break-word}
+  ul.td-list a .pip{width:8px;height:8px;border-radius:50%;grid-row:1;margin-top:.5em;
     background:transparent;border:1.4px solid var(--mute);box-sizing:border-box}
   ul.td-list a .pip.ready{background:var(--blue);border-color:var(--blue)}
   ul.td-list a .pip.v1{background:var(--green);border-color:var(--green)}
@@ -177,7 +176,7 @@ window.MVRenderMath = function(el){
 
   <div class="tag-grid" id="tag-grid" role="navigation" aria-label="Theme grid"></div>
 
-  <section class="tag-detail" id="tag-detail" aria-live="polite">
+  <section class="tag-detail" id="tag-detail" aria-labelledby="td-title">
     <div class="td-head">
       <h2 id="td-title">—</h2>
       <span class="td-count" id="td-count"></span>
@@ -250,6 +249,7 @@ window.MVRenderMath = function(el){
         const entry = {
           topicId, conceptId: c.id, title: c.title,
           anchor: c.anchor, page: topic.page,
+          topicTitle: topic.title || topicId,
           sectionId: sec.id, sectionTitle: sec.title,
         };
         allConcepts.push(entry);
@@ -349,9 +349,9 @@ window.MVRenderMath = function(el){
           + '<p class="blurb">' + escapeHtml(t.blurb) + '</p>'
           + progressHtml
         + '</div>';
-      card.addEventListener('click', () => selectTag(t));
+      card.addEventListener('click', () => openTag(t));
       card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectTag(t); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTag(t); }
       });
       grid.appendChild(card);
     }
@@ -404,9 +404,10 @@ window.MVRenderMath = function(el){
           const a = document.createElement('a');
           a.href = './' + (e.page || (e.topicId + '.html')) + '#' + (e.anchor || '');
           const state = masteryState(e.conceptId);
-          a.innerHTML = '<span class="pip ' + state + '"></span>'
+          const said = { v1: 'mastered', ready: 'ready to learn', locked: 'needs earlier concepts first' }[state];
+          a.innerHTML = '<span class="pip ' + state + '"' + (said ? ' role="img" aria-label="' + said + '" title="' + said + '"' : '') + '></span>'
             + '<span class="ttl">' + escapeHtml(e.title) + '</span>'
-            + '<span class="topic">' + escapeHtml(e.topicId) + '</span>';
+            + '<span class="topic">' + escapeHtml(e.topicTitle) + '</span>';
           li.appendChild(a);
           ul.appendChild(li);
         }
@@ -416,6 +417,7 @@ window.MVRenderMath = function(el){
       if (!renderedSomething) {
         tdBody.innerHTML = '<p class="td-blurb"><em>No concepts carry this theme yet — the tagging pass is in flight.</em></p>';
       }
+      if (window.MVRenderMath) window.MVRenderMath(tdBody);
       detail.classList.add('shown');
       detail.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       // Move focus into the revealed detail panel so keyboard users continue
@@ -425,16 +427,53 @@ window.MVRenderMath = function(el){
       try { tdTitle.focus({ preventScroll: true }); } catch(_){ tdTitle.focus(); }
     }
 
-    tdClose.addEventListener('click', () => {
-      detail.classList.remove('shown');
-      [...grid.children].forEach(c => c.classList.remove('active'));
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && detail.classList.contains('shown')) {
-        detail.classList.remove('shown');
-        [...grid.children].forEach(c => c.classList.remove('active'));
+    // The address is the state: #<theme> shows that theme, no fragment the
+    // overview. Opening a theme adds a history entry; the overview's entry
+    // remembers the card and the scroll position it was left from, so closing
+    // the theme, or Back, returns to them.
+    const cardOf = (id) => [...grid.children].find(c => c.dataset.tag === id);
+    const tagInUrl = () => data.tags.tags.find(t => '#' + t.id === location.hash);
+    let shown = null;                  // the theme on screen
+
+    function openTag(t){
+      if (shown !== t) {
+        const fromOverview = !shown;
+        if (fromOverview) history.replaceState({ card: t.id, y: scrollY }, '');
+        history.pushState({ fromOverview }, '', '#' + t.id);
       }
-    });
+      shown = t;
+      selectTag(t);
+    }
+    function closeTag(){
+      if (!shown) return;
+      // The entry behind this one is the overview: go back to it rather than add another.
+      if (history.state && history.state.fromOverview) { history.back(); return; }
+      const card = shown.id;
+      history.pushState({ card }, '', location.pathname + location.search);
+      showOverview();
+    }
+    function showOverview(){
+      const left = history.state || {};
+      const card = cardOf(left.card || (shown && shown.id));
+      shown = null;
+      detail.classList.remove('shown');
+      [...grid.children].forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
+      if (!card) return;
+      const place = () => {
+        if (typeof left.y === 'number') scrollTo({ top: left.y, behavior: 'instant' });
+        const r = card.getBoundingClientRect();
+        if (r.top < 60 || r.bottom > innerHeight) card.scrollIntoView({ block: 'center', behavior: 'instant' });
+      };
+      card.focus({ preventScroll: true });
+      place();
+      requestAnimationFrame(place);    // after the browser's own restoring of the scroll position
+    }
+
+    tdClose.addEventListener('click', closeTag);
+    document.addEventListener('keydown', (e) => {
+      // Escape closes an open menu of the bar or Collections first; heard on the way down, before the menu closes itself.
+      if (e.key === 'Escape' && !document.querySelector('nav.toc .toc-more [aria-expanded="true"], .toc-more-btn[aria-expanded="true"], .mv-col-trigger[aria-expanded="true"]')) closeTag();
+    }, true);
 
     // Untagged list — alphabetical by topic, then concept title.
     untagged.sort((a, b) => (a.topicId + a.title).localeCompare(b.topicId + b.title));
@@ -442,23 +481,27 @@ window.MVRenderMath = function(el){
     for (const e of untagged) {
       const a = document.createElement('a');
       a.href = './' + (e.page || (e.topicId + '.html')) + '#' + (e.anchor || '');
-      a.innerHTML = '<span class="topic">' + escapeHtml(e.topicId) + '</span> · ' + escapeHtml(e.title);
+      a.innerHTML = '<span class="topic">' + escapeHtml(e.topicTitle) + '</span> · ' + escapeHtml(e.title);
       utList.appendChild(a);
     }
     if (untagged.length === 0) {
       utList.innerHTML = '<em>Every concept carries at least one theme.</em>';
     }
 
-    // URL-driven selection (e.g. tags.html#duality). Initial pass + listener
-    // so navigating via in-page anchor / browser back/forward also re-selects.
-    function applyHash(){
-      const h = (location.hash || '').replace(/^#/, '');
-      if (!h) return;
-      const found = data.tags.tags.find(t => t.id === h);
-      if (found) selectTag(found);
+    if (window.MVRenderMath) window.MVRenderMath(utList);
+
+    // Back, Forward, an edited address and the address the page was opened on.
+    function applyUrl(){
+      const t = tagInUrl();
+      if (t) {
+        shown = t; selectTag(t);
+        // Again after the browser's own restoring of the scroll position.
+        requestAnimationFrame(() => detail.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      }
+      else if (shown) showOverview();
     }
-    window.addEventListener('hashchange', applyHash);
-    applyHash();
+    window.addEventListener('popstate', applyUrl);
+    applyUrl();
   }
 
   // Now uses an init-time `byConceptId` lookup (built inside init() and

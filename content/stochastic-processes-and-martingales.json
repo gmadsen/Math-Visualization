@@ -1,31 +1,41 @@
 {
   "topic": "stochastic-processes-and-martingales",
   "title": "Stochastic processes",
-  "helpers": "// standard-normal helpers (used in several widgets)\nfunction randn(){\n  let u=0,v=0;\n  while(u===0) u=Math.random();\n  while(v===0) v=Math.random();\n  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Stochastic processes</h1>\n  <p class=\"sub\">Filtrations as a stream of expanding information; martingales as fair games whose conditional expectations don't drift; Doob's optional-stopping, decomposition, and convergence theorems as the three structural pillars; Brownian motion as the canonical continuous-time martingale with quadratic variation $[W]_t=t$. Every concept is paired with a small simulator you can run.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Stochastic processes and martingales</h1>\n  <p class=\"sub\">You bet on a coin, again and again. The coin is fair, but you are clever: you decide when to stop, and how much to bet each time. Can you win in the long run? This page describes what a player knows at each moment, what a fair game is, and what happens to it after a very long time. The answers help with random walks, prices, urns and Brownian motion.</p>\n</section>",
   "sections": [
     {
       "id": "filtrations",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"filtrations\">\n<h2>1. Filtrations and adapted processes</h2>\n\n<p>Fix a probability space $(\\Omega,\\mathcal{F},\\mathbb{P})$. A <strong>filtration</strong> is an increasing chain of sub-$\\sigma$-algebras\n$$\\mathcal{F}_0\\subseteq\\mathcal{F}_1\\subseteq\\mathcal{F}_2\\subseteq\\cdots\\subseteq\\mathcal{F}.$$\nRead $\\mathcal{F}_n$ as <em>the information available at time $n$</em>. Time advances: events that become decidable at later times can never be lost. The natural filtration of a process $(X_n)$ is $\\mathcal{F}_n^X=\\sigma(X_0,\\ldots,X_n)$ — the smallest $\\sigma$-algebra making every past observation measurable.</p>\n\n<p>A stochastic process $(Y_n)_{n\\ge 0}$ is <strong>adapted</strong> to $(\\mathcal{F}_n)$ if $Y_n$ is $\\mathcal{F}_n$-measurable for each $n$. Every process is adapted to its own natural filtration, by construction. <strong>Predictable</strong> is one step stricter: $(Y_n)$ is predictable if $Y_n$ is $\\mathcal{F}_{n-1}$-measurable — known one step ahead of time.</p>\n\n<div class=\"note\"><strong>Why filtrations?</strong> Conditional expectations $\\mathbb{E}[\\,\\cdot\\mid\\mathcal{F}_n]$ live inside the filtration. The martingale identity $\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=M_n$ is meaningful only once we have nailed down what counts as \"information at time $n$\". Without the filtration, \"fair game\" has no formal content.</div>\n\n<p><strong>Stopping times.</strong> A random time $\\tau\\colon\\Omega\\to\\{0,1,\\ldots\\}\\cup\\{\\infty\\}$ is a <strong>stopping time</strong> w.r.t. $(\\mathcal{F}_n)$ if\n$$\\{\\tau\\le n\\}\\in\\mathcal{F}_n\\quad\\text{for every }n.$$\nAt time $n$, looking only at the data so far, you can decide whether stopping has happened. The first hitting time $\\tau=\\inf\\{n:X_n\\in B\\}$ of a measurable set is always a stopping time; the <em>last</em> time the process was in $B$ before time $100$ is generally not — that requires looking at the future.</p>\n\n<p><strong>Worked example: hitting times of a random walk.</strong> Let $S_n$ be symmetric simple random walk on $\\mathbb{Z}$ with $S_0=0$, and $\\mathcal{F}_n=\\sigma(S_0,\\ldots,S_n)$. Then $\\tau_a=\\inf\\{n:S_n=a\\}$ is a stopping time: $\\{\\tau_a\\le n\\}=\\bigcup_{k\\le n}\\{S_k=a\\}\\in\\mathcal{F}_n$. The widget below lets you set bounds $a<0&lt;b$, watch the walk evolve, and observe at which step the stopping rule fires.</p>\n\n"
+          "html": "<section id=\"filtrations\">\n<h2>1. What do you know now?</h2>\n<p>A coin is thrown three times. After two throws a friend asks you: “Are there more heads than tails among the three?” Sometimes you can already answer, and sometimes you must wait. What you know grows from throw to throw.</p>\n<p>In the figure you choose an event $A$: click the outcomes on the right that belong to it. Each node of the tree is one possible past.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stoch-proc-filtration-stopping",
+          "slug": "martingale-planes",
           "params": {
-            "widgetId": "w-filtration",
-            "title": "Filtration & stopping time",
-            "hint": "$\\sigma$-algebras grow · $\\tau$ fires when $S_n\\in\\{a,b\\}$",
-            "bodyMarkup": "  <svg id=\"filt-svg\" viewBox=\"0 0 760 280\" width=\"760\" height=\"280\"><title>Filtration as expanding information; stopping time as first-hit of a boundary</title></svg>\n  <div class=\"row\">\n    <button id=\"filt-step\">step</button>\n    <button id=\"filt-step10\">×10</button>\n    <button id=\"filt-reset\">reset</button>\n    <label for=\"filt-a\">$a$</label>\n    <input id=\"filt-a\" type=\"range\" min=\"-8\" max=\"-1\" step=\"1\" value=\"-3\">\n    <span id=\"filt-av\" class=\"small\">-3</span>\n    <label for=\"filt-b\">$b$</label>\n    <input id=\"filt-b\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"4\">\n    <span id=\"filt-bv\" class=\"small\">4</span>\n  </div>\n  <div class=\"readout\" id=\"filt-out\"></div>",
-            "sectionComment": "§1 — filtration / stopping-time visualizer",
-            "bodyScript": "  const svg=$('#filt-svg'), out=$('#filt-out');\n  const aIn=$('#filt-a'), bIn=$('#filt-b'), aV=$('#filt-av'), bV=$('#filt-bv');\n  const W=760, H=280, x0=60, x1=W-30, y0=30, y1=H-40;\n  let path=[0], stopped=false, stopAt=null;\n  function step(){\n    if(stopped) return;\n    const a=+aIn.value, b=+bIn.value;\n    const last=path[path.length-1];\n    const next = last + (Math.random()<0.5 ? -1 : +1);\n    path.push(next);\n    if(next<=a || next>=b){ stopped=true; stopAt=path.length-1; }\n  }\n  function reset(){ path=[0]; stopped=false; stopAt=null; draw(); }\n  function draw(){\n    svg.innerHTML='';\n    aV.textContent=aIn.value; bV.textContent=bIn.value;\n    const a=+aIn.value, b=+bIn.value;\n    const N=Math.max(40, path.length+5);\n    const ymin=Math.min(a-1, ...path)-0.5;\n    const ymax=Math.max(b+1, ...path)+0.5;\n    const X = i => x0 + i/(N-1)*(x1-x0);\n    const Y = v => y1 - (v-ymin)/(ymax-ymin)*(y1-y0);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // boundary lines\n    svg.appendChild(SVG('line',{x1:x0,y1:Y(a),x2:x1,y2:Y(a),stroke:'var(--pink)','stroke-width':1.2,'stroke-dasharray':'4 3'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:Y(b),x2:x1,y2:Y(b),stroke:'var(--green)','stroke-width':1.2,'stroke-dasharray':'4 3'}));\n    const aT=SVG('text',{x:x1+4,y:Y(a)+4,'font-size':11,fill:'var(--pink)'}); aT.textContent='a='+a; svg.appendChild(aT);\n    const bT=SVG('text',{x:x1+4,y:Y(b)+4,'font-size':11,fill:'var(--green)'}); bT.textContent='b='+b; svg.appendChild(bT);\n    // zero\n    svg.appendChild(SVG('line',{x1:x0,y1:Y(0),x2:x1,y2:Y(0),stroke:'var(--mute)','stroke-dasharray':'2 4'}));\n    // path\n    let d='';\n    path.forEach((v,i)=>{\n      d += (i===0?'M':'L')+X(i)+','+Y(v)+' ';\n    });\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':1.6}));\n    // dots\n    path.forEach((v,i)=>{\n      svg.appendChild(SVG('circle',{cx:X(i),cy:Y(v),r:2.5,fill:'var(--yellow)'}));\n    });\n    // current point ring\n    const last=path.length-1;\n    svg.appendChild(SVG('circle',{cx:X(last),cy:Y(path[last]),r:6,\n      fill:'none',stroke: stopped ? 'var(--cyan)' : 'var(--yellow)','stroke-width':2}));\n    // stop marker\n    if(stopped){\n      const xs=X(stopAt), ys=Y(path[stopAt]);\n      svg.appendChild(SVG('line',{x1:xs,y1:y0,x2:xs,y2:y1,stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'3 3'}));\n      const tt=SVG('text',{x:xs+4,y:y0+12,'font-size':12,fill:'var(--cyan)'});\n      tt.textContent='τ = '+stopAt; svg.appendChild(tt);\n    }\n    // y ticks\n    for(let v=Math.ceil(ymin); v<=Math.floor(ymax); v++){\n      const yp=Y(v);\n      svg.appendChild(SVG('line',{x1:x0-4,y1:yp,x2:x0,y2:yp,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:x0-6,y:yp+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=v; svg.appendChild(t);\n    }\n    // x ticks\n    for(let k=0;k<N;k+=Math.max(1,Math.floor(N/8))){\n      const xp=X(k);\n      svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=k; svg.appendChild(t);\n    }\n    // title\n    const cap=SVG('text',{x:W/2,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap.textContent = `symmetric ±1 walk · 𝓕ₙ = σ(S₀,…,Sₙ) · τ = inf{n: Sₙ ∈ {a,b}}`;\n    svg.appendChild(cap);\n    // readout\n    const cur=path[last];\n    out.textContent =\n      `n = ${last}, S_n = ${cur}\\n`+\n      `boundaries: a = ${a} (lower, pink), b = ${b} (upper, green)\\n`+\n      (stopped\n        ? `τ fired at n = ${stopAt}, S_τ = ${path[stopAt]}\\nthe event {τ ≤ ${stopAt}} ∈ 𝓕_${stopAt} (a stopping time decision)`\n        : `τ has not yet fired — {τ ≤ ${last}} is decidable from S₀,…,S_${last} alone`);\n  }\n  $('#filt-step').addEventListener('click',()=>{step();draw();});\n  $('#filt-step10').addEventListener('click',()=>{for(let k=0;k<10;k++)step(); draw();});\n  $('#filt-reset').addEventListener('click',reset);\n  aIn.addEventListener('input',()=>{aV.textContent=aIn.value; draw();});\n  bIn.addEventListener('input',()=>{bV.textContent=bIn.value; draw();});\n  draw();"
+            "widgetId": "w-sp-known",
+            "title": "When is it decided?",
+            "hint": "click outcomes to put them into $A$ or to take them out; choose the number $n$ of throws that you have seen",
+            "figure": "known",
+            "controls": "<div class=\"row\"><label for=\"kn-n\">$n$</label><input id=\"kn-n\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number of throws that we know\"><span id=\"kn-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The events that are decided at time $n$ form a <a href=\"./measure-theory.html#sigma\">$\\sigma$-algebra</a> $\\mathcal F_n$. For three throws $\\mathcal F_1$ has $4$ events, $\\mathcal F_2$ has $16$, and $\\mathcal F_3$ has $2^8=256$.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $(\\Omega,\\mathcal F,\\mathbb P)$ be a probability space. A <strong>filtration</strong> is a sequence of $\\sigma$-algebras <p style=\"text-align:center\">$\\displaystyle \\mathcal F_0\\subseteq\\mathcal F_1\\subseteq\\mathcal F_2\\subseteq\\dots\\subseteq\\mathcal F.$</p> A sequence of random variables $X_0,X_1,\\dots$ is <strong>adapted</strong> if $X_n$ is $\\mathcal F_n$-measurable for each $n$: at time $n$ we know its value. A sequence $H_1,H_2,\\dots$ is <strong>predictable</strong> if $H_n$ is $\\mathcal F_{n-1}$-measurable: we know $H_n$ one step before.</div>\n<p>A sequence of <a href=\"./probability-theory.html#rv\" data-auto-inline-link=\"1\" data-concept-id=\"random-variables\" data-blurb=\"A random variable is a measurable function $X:\\Omega\\to\\mathbb{R}$; its law $\\mathbb{P}_X$ is the push-forward measure on $(\\mathbb{R},\\mathcal{B})$.\">random variables</a> is also called a <strong>stochastic process</strong>. Often $\\mathcal F_n$ is generated by $X_0,\\dots,X_n$. This is the knowledge of somebody who has only watched the process.</p>\n<p><strong>Example.</strong> A player bets on the $n$-th throw. The result $X_n=\\pm1$ is adapted. The amount $H_n$ that the player bets must be predictable: it may depend on all earlier throws, but not on the $n$-th one.</p>\n<h3>When to stop</h3>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>stopping time</strong> is a random time $\\tau$ with values in $\\{0,1,2,\\dots\\}\\cup\\{\\infty\\}$ such that $\\{\\tau\\le n\\}\\in\\mathcal F_n$ for each $n$.</div>\n<p>So at each moment the player knows if the time to stop has come.</p>\n<p><strong>Example.</strong> Let $X$ be adapted, and let $\\tau$ be the first $n$ with $X_n\\ge5$ (and $\\tau=\\infty$ if this never happens). Then $\\{\\tau\\le n\\}=\\{X_0\\ge5\\}\\cup\\dots\\cup\\{X_n\\ge5\\}$ lies in $\\mathcal F_n$. So $\\tau$ is a stopping time.</p>\n<p><strong>Not a stopping time.</strong> “Sell on the day before the price falls” is a rule that needs the future. Here is another example. Throw a coin again and again, and take a step $+1$ for heads and $-1$ for tails. The sum of the steps is called a <em>random walk</em>. The <em>last</em> time before $100$ at which it is at $0$ is not a stopping time: if the walk is at $0$ at time $60$, we do not know if it comes back.</p>\n<p>If $\\sigma$ and $\\tau$ are stopping times, so are the smaller one $\\sigma\\wedge\\tau$ and the larger one $\\sigma\\vee\\tau$. For example $\\{\\sigma\\wedge\\tau\\le n\\}=\\{\\sigma\\le n\\}\\cup\\{\\tau\\le n\\}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -34,7 +44,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -42,23 +52,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-processes-and-martingales.html#discrete-martingales\">Stochastic processes and martingales</a> · Discrete-time martingales</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-filtration"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -67,23 +73,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"discrete-martingales\">\n<h2>2. Discrete-time martingales</h2>\n\n<p>An adapted, $L^1$ process $(M_n)_{n\\ge 0}$ is a <strong>martingale</strong> w.r.t.\\ the filtration $(\\mathcal{F}_n)$ if\n$$\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=M_n\\qquad\\text{for every }n\\ge 0.$$\nReplace \"$=$\" with \"$\\ge$\" for a <em>submartingale</em>, \"$\\le$\" for a <em>supermartingale</em>. The martingale identity says: given everything you know at time $n$, the best predictor of the next value is the current value. It is the formal expression of \"fair game\" — and equivalently, the increments $\\Delta M_{n+1}=M_{n+1}-M_n$ have $\\mathbb{E}[\\Delta M_{n+1}\\mid\\mathcal{F}_n]=0$.</p>\n\n<p><strong>Examples.</strong></p>\n<ul>\n  <li><strong>Mean-zero random walk</strong>: $S_n=X_1+\\cdots+X_n$ with $X_i$ i.i.d., $\\mathbb{E}[X_i]=0$. Direct check: $\\mathbb{E}[S_{n+1}\\mid\\mathcal{F}_n]=S_n+\\mathbb{E}[X_{n+1}\\mid\\mathcal{F}_n]=S_n+0$.</li>\n  <li><strong>Doob martingale</strong>: $M_n=\\mathbb{E}[Z\\mid\\mathcal{F}_n]$ for any integrable $Z$. The tower property gives $\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=\\mathbb{E}[\\mathbb{E}[Z\\mid\\mathcal{F}_{n+1}]\\mid\\mathcal{F}_n]=\\mathbb{E}[Z\\mid\\mathcal{F}_n]=M_n$. Every UI martingale is of this form for some terminal $Z=M_\\infty$.</li>\n  <li><strong>Squared walk minus drift</strong>: with $\\mathrm{Var}(X_i)=\\sigma^2$, $S_n^2-n\\sigma^2$ is a martingale. Without the $-n\\sigma^2$ correction, $S_n^2$ is only a submartingale.</li>\n  <li><strong>Exponential martingale</strong>: for any $\\theta\\in\\mathbb{R}$ such that $\\varphi(\\theta)=\\mathbb{E}[e^{\\theta X_1}]<\\infty$, the process $M_n=e^{\\theta S_n}/\\varphi(\\theta)^n$ is a martingale (Wald's exponential).</li>\n</ul>\n\n<p><strong>Worked example: a biased random walk and a martingale fix.</strong> Let $X_i\\in\\{\\pm 1\\}$ with $\\mathbb{P}(X=+1)=p\\ne 1/2$ and $q=1-p$. Then $\\mathbb{E}[X_i]=p-q\\ne 0$, so $S_n$ is not a martingale. But the centred process $S_n-n(p-q)$ is, and the multiplicative process $M_n=(q/p)^{S_n}$ is a martingale too — the latter is the engine of the gambler's-ruin formula in §3.</p>\n\n"
+          "html": "<section id=\"discrete-martingales\">\n<h2>2. Fair games</h2>\n<p>What does it mean that a game is fair? Not that you win nothing, and not that the throws are independent. It means: whatever has happened so far, the mean of what you have after the next step is what you have now.</p>\n<p>In the figure you choose the values after two throws of a fair coin. The values before are computed as means, from right to left.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stoch-proc-random-walk-martingale",
+          "slug": "martingale-planes",
           "params": {
-            "widgetId": "w-mart",
-            "title": "Random-walk martingale",
-            "hint": "drift slider · raw $S_n$ vs. centered $S_n-n\\mu$",
-            "bodyMarkup": "  <svg id=\"mart-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Trajectories of S_n and centered S_n - n·μ for biased walk</title></svg>\n  <div class=\"row\">\n    <label for=\"mart-p\">$\\mathbb{P}(X=+1)=p$</label>\n    <input id=\"mart-p\" type=\"range\" min=\"0.1\" max=\"0.9\" step=\"0.01\" value=\"0.5\">\n    <span id=\"mart-pv\" class=\"small\">p = 0.50</span>\n    <label for=\"mart-K\">paths $K$</label>\n    <input id=\"mart-K\" type=\"range\" min=\"1\" max=\"40\" step=\"1\" value=\"20\">\n    <span id=\"mart-Kv\" class=\"small\">K = 20</span>\n    <button id=\"mart-new\">new sample</button>\n  </div>\n  <div class=\"readout\" id=\"mart-out\"></div>",
-            "sectionComment": "§2 — biased random walk: S_n vs centered S_n - n(p-q)",
-            "bodyScript": "  const svg=$('#mart-svg'), out=$('#mart-out');\n  const pIn=$('#mart-p'), pV=$('#mart-pv'), kIn=$('#mart-K'), kV=$('#mart-Kv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  const N=80;\n  let paths=[];\n  function regen(){\n    const K=+kIn.value, p=+pIn.value;\n    paths=[];\n    for(let k=0;k<K;k++){\n      const s=[0];\n      for(let n=1;n<=N;n++){\n        s.push(s[n-1] + (Math.random()<p ? +1 : -1));\n      }\n      paths.push(s);\n    }\n    draw();\n  }\n  function draw(){\n    svg.innerHTML='';\n    const p=+pIn.value, mu=2*p-1;\n    pV.textContent=`p = ${p.toFixed(2)} (μ = ${mu.toFixed(2)})`;\n    kV.textContent=`K = ${kIn.value}`;\n    const ymin=-Math.max(20, N*0.6), ymax=Math.max(20, N*0.6);\n    const X = n => x0 + n/N*(x1-x0);\n    const Y = v => y1 - (v-ymin)/(ymax-ymin)*(y1-y0);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // zero\n    svg.appendChild(SVG('line',{x1:x0,y1:Y(0),x2:x1,y2:Y(0),stroke:'var(--mute)','stroke-dasharray':'2 4'}));\n    // raw drift line nμ\n    let dr='';\n    for(let n=0;n<=N;n++) dr += (n===0?'M':'L')+X(n)+','+Y(n*mu)+' ';\n    svg.appendChild(SVG('path',{d:dr,fill:'none',stroke:'var(--violet)','stroke-width':1.2,'stroke-dasharray':'4 3'}));\n    // y-tick labels\n    for(const v of [-N*0.6, -N*0.3, 0, N*0.3, N*0.6]){\n      const yp=Y(v); svg.appendChild(SVG('line',{x1:x0-4,y1:yp,x2:x0,y2:yp,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:x0-6,y:yp+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=Math.round(v); svg.appendChild(t);\n    }\n    // x-tick labels\n    for(const n of [0,20,40,60,80]){\n      const xp=X(n); svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=n; svg.appendChild(t);\n    }\n    // raw paths in dim cyan\n    paths.forEach(s=>{\n      let d='';\n      s.forEach((v,n)=>{ d += (n===0?'M':'L')+X(n)+','+Y(v)+' '; });\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':0.7,opacity:0.45}));\n    });\n    // centered paths in yellow\n    paths.forEach(s=>{\n      let d='';\n      s.forEach((v,n)=>{ d += (n===0?'M':'L')+X(n)+','+Y(v - n*mu)+' '; });\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':0.9,opacity:0.7}));\n    });\n    // legend (viewport coords)\n    const lg1=SVG('text',{x:x1-10,y:y0+14,'text-anchor':'end','font-size':11,fill:'var(--cyan)'});\n    lg1.textContent='raw S_n (drift μ)'; svg.appendChild(lg1);\n    const lg2=SVG('text',{x:x1-10,y:y0+30,'text-anchor':'end','font-size':11,fill:'var(--yellow)'});\n    lg2.textContent='centered S_n − nμ (martingale)'; svg.appendChild(lg2);\n    const lg3=SVG('text',{x:x1-10,y:y0+46,'text-anchor':'end','font-size':11,fill:'var(--violet)'});\n    lg3.textContent='nμ (predictable drift)'; svg.appendChild(lg3);\n    // empirical means at n=N\n    const finals = paths.map(s=>s[N]);\n    const meanRaw = finals.reduce((a,b)=>a+b,0)/finals.length;\n    const meanCen = (finals.reduce((a,b)=>a+b,0)/finals.length) - N*mu;\n    out.textContent =\n      `K = ${paths.length} paths of length N = ${N}; p = ${p.toFixed(2)}, μ = 2p-1 = ${mu.toFixed(3)}\\n`+\n      `S_N empirical mean = ${meanRaw.toFixed(2)} (target Nμ = ${(N*mu).toFixed(2)})\\n`+\n      `(S_N − Nμ) empirical mean = ${meanCen.toFixed(2)} (target 0 — fair-game property)`;\n  }\n  pIn.addEventListener('input',regen);\n  kIn.addEventListener('input',regen);\n  $('#mart-new').addEventListener('click',regen);\n  regen();"
+            "widgetId": "w-sp-fair",
+            "title": "A game with two throws",
+            "hint": "drag the four yellow points",
+            "figure": "fair"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> An adapted sequence $M_0,M_1,\\dots$ with $\\mathbb E|M_n|\\lt\\infty$ is a <strong>martingale</strong> if <p style=\"text-align:center\">$\\displaystyle \\mathbb E[M_{n+1}\\mid\\mathcal F_n]=M_n\\qquad\\text{for all }n.$</p> With $\\ge$ instead of $=$ it is a <strong>submartingale</strong>, with $\\le$ a <strong>supermartingale</strong>.</div>\n<p>The <a href=\"./probability-theory.html#martingales\">conditional expectation</a> $\\mathbb E[X\\mid\\mathcal F_n]$ is the mean of $X$ if we know what has happened up to time $n$. We use two rules. If $Z$ is known at time $n$ (and everything is integrable), then $\\mathbb E[ZX\\mid\\mathcal F_n]=Z\\,\\mathbb E[X\\mid\\mathcal F_n]$. And for $m\\le n$ we have $\\mathbb E\\bigl[\\mathbb E[X\\mid\\mathcal F_n]\\mid\\mathcal F_m\\bigr]=\\mathbb E[X\\mid\\mathcal F_m]$.</p>\n<p>If we take the mean on both sides, we get $\\mathbb E[M_{n+1}]=\\mathbb E[M_n]$. So a martingale has the same mean at all times.</p>\n<h3>Examples</h3>\n<p>Let $X_1,X_2,\\dots$ be independent with the same distribution, let $S_n=X_1+\\dots+X_n$, and let $\\mathcal F_n$ be generated by $X_1,\\dots,X_n$.</p>\n<ul>\n<li><strong>A sum.</strong> If $\\mathbb E[X_i]=0$, then $S_n$ is a martingale: $\\mathbb E[S_{n+1}\\mid\\mathcal F_n]=S_n+\\mathbb E[X_{n+1}]=S_n$.</li>\n<li><strong>A square.</strong> Let also $\\mathbb E[X_i^2]=\\sigma^2$. Then $S_n^2-\\sigma^2n$ is a martingale, because $\\mathbb E[S_{n+1}^2\\mid\\mathcal F_n]=S_n^2+2S_n\\,\\mathbb E[X_{n+1}]+\\mathbb E[X_{n+1}^2]=S_n^2+\\sigma^2$.</li>\n<li><strong>A product.</strong> Let $\\varphi(\\theta)=\\mathbb E[e^{\\theta X_1}]$ be finite. Then $\\dfrac{e^{\\theta S_n}}{\\varphi(\\theta)^n}$ is a martingale. Each step multiplies it by $\\dfrac{e^{\\theta X_{n+1}}}{\\varphi(\\theta)}$, and this has the mean $1$.</li>\n<li><strong>A guess that becomes better.</strong> Let $Z$ be any integrable variable. Then $M_n=\\mathbb E[Z\\mid\\mathcal F_n]$, the best guess at time $n$, is a martingale by the second rule.</li>\n</ul>\n<p><strong>Example: an unfair coin.</strong> Let $X_i=1$ with the probability $p$ and $X_i=-1$ with $q=1-p$, where $0\\lt p\\lt1$. Then $\\bigl(\\frac qp\\bigr)^{S_n}$ is a martingale, because $p\\cdot\\frac qp+q\\cdot\\frac pq=q+p=1$. We use it in the next section.</p>\n<h3>A clever way to bet?</h3>\n<p>At each step the player chooses an amount $H_n$, which may also be negative. It is predictable. The step $M_n-M_{n-1}$ then brings $H_n(M_n-M_{n-1})$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $M$ be a martingale, and let $H$ be predictable with $|H_n|\\le c_n$ for some constants $c_n$. Then <p style=\"text-align:center\">$\\displaystyle Y_n=\\sum_{k=1}^nH_k\\,(M_k-M_{k-1})$</p> is a martingale with $Y_0=0$. In particular $\\mathbb E[Y_n]=0$.</div>\n<p><strong>Proof.</strong> The number $H_{n+1}$ is known at time $n$. So $\\mathbb E[Y_{n+1}-Y_n\\mid\\mathcal F_n]=H_{n+1}\\,\\mathbb E[M_{n+1}-M_n\\mid\\mathcal F_n]=0$. $\\square$</p>\n<p>So no system of bets makes a fair game profitable. If $M$ is a supermartingale and $H_n\\ge0$, the same proof shows that $Y$ is a supermartingale: a bad game stays bad.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -92,7 +108,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -100,23 +116,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-biology.html#moran\">Mathematical biology</a> · The Moran process</div>\n    <div><a href=\"./stochastic-processes-and-martingales.html#doob-decomposition\">Stochastic processes and martingales</a> · Doob decomposition and quadratic variation</div>\n    <div><a href=\"./stochastic-processes-and-martingales.html#convergence\">Stochastic processes and martingales</a> · Martingale convergence theorem</div>\n    <div><a href=\"./stochastic-processes-and-martingales.html#optional-stopping\">Stochastic processes and martingales</a> · Optional stopping theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mart"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -125,27 +137,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"optional-stopping\">\n<h2>3. Optional stopping theorem</h2>\n\n<p><strong>Doob's optional-stopping theorem.</strong> Let $(M_n)$ be a martingale and $\\tau$ a stopping time. If <em>at least one</em> of the following holds:\n<ol>\n  <li>$\\tau$ is bounded a.s.; or</li>\n  <li>$M$ is uniformly integrable; or</li>\n  <li>$\\tau<\\infty$ a.s.\\ and the stopped process $(M_{n\\wedge\\tau})$ is uniformly bounded;</li>\n</ol>\nthen\n$$\\mathbb{E}[M_\\tau]\\;=\\;\\mathbb{E}[M_0].$$\nThe theorem is a martingale's defining promise made global: the fair-game expectation persists across optional stopping rules — provided the stopping is \"honest\", in any of the three precise senses above.</p>\n\n<div class=\"bad\"><strong>Optional-stopping fails without the hypotheses.</strong> Symmetric simple random walk $S_n$ stopped at $\\tau=\\inf\\{n:S_n=1\\}$ has $\\tau<\\infty$ almost surely and $\\mathbb{E}[S_\\tau]=1\\ne 0=\\mathbb{E}[S_0]$ — none of the three sufficient conditions hold ($\\tau$ is a.s.\\ finite but unbounded; $M$ is not UI; $(S_{n\\wedge\\tau})$ wanders to $-\\infty$ unboundedly). Drop the hypotheses and the conclusion fails.</div>\n\n<p><strong>Worked example: gambler's ruin.</strong> Symmetric random walk on $\\{a,a+1,\\ldots,b\\}$ with $a<0&lt;b$ starting at $S_0=0$, stopped at $\\tau=\\inf\\{n:S_n\\in\\{a,b\\}\\}$. Both $S_n$ and $S_n^2-n$ are martingales; $(S_{n\\wedge\\tau})$ is bounded by $\\max(|a|,b)$ and $\\tau<\\infty$ a.s., so case (3) of optional-stopping applies. Setting $p=\\mathbb{P}(S_\\tau=b)$:\n$$0=\\mathbb{E}[S_\\tau]=p\\cdot b+(1-p)\\cdot a\\quad\\Rightarrow\\quad p=\\frac{-a}{b-a}.$$\nApplying optional stopping to $S_n^2-n$ then yields the expected exit time:\n$$0=\\mathbb{E}[S_\\tau^2-\\tau]=p\\,b^2+(1-p)\\,a^2-\\mathbb{E}[\\tau]\\quad\\Rightarrow\\quad \\mathbb{E}[\\tau]=|a|\\cdot b.$$</p>\n\n<p><strong>Wald's identity</strong> follows the same template. For i.i.d. $X_i$ with mean $\\mu$ and a stopping time $\\tau$ with $\\mathbb{E}\\tau<\\infty$, optional stopping on $S_n-n\\mu$ gives $\\mathbb{E}[S_\\tau]=\\mu\\,\\mathbb{E}[\\tau]$. Both gambler's ruin and Wald are one-line corollaries of optional stopping applied to the right martingale.</p>\n\n"
+          "html": "<section id=\"optional-stopping\">\n<h2>3. When to leave the game</h2>\n<p>If you cannot win by clever bets, perhaps you can win by leaving at the right moment? Three players bet $1$ on each throw of a fair coin. One plays to the end. One leaves as soon as the sum is $+1$. And one leaves at the highest point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stoch-proc-gamblers-ruin",
+          "slug": "martingale-planes",
           "params": {
-            "widgetId": "w-gambler",
-            "title": "Gambler's ruin",
-            "hint": "slide $a,b$ — empirical hitting probability vs. $-a/(b-a)$",
-            "bodyMarkup": "  <svg id=\"gr-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Gambler's ruin: hitting probabilities and exit times</title></svg>\n  <div class=\"row\">\n    <label for=\"gr-a\">$a$ (lower)</label>\n    <input id=\"gr-a\" type=\"range\" min=\"-12\" max=\"-1\" step=\"1\" value=\"-3\">\n    <span id=\"gr-av\" class=\"small\">a = -3</span>\n    <label for=\"gr-b\">$b$ (upper)</label>\n    <input id=\"gr-b\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"5\">\n    <span id=\"gr-bv\" class=\"small\">b = 5</span>\n    <button id=\"gr-run\">simulate 1000</button>\n    <button id=\"gr-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"gr-out\"></div>",
-            "sectionComment": "§3 — gambler's ruin simulator",
-            "bodyScript": "  const svg=$('#gr-svg'), out=$('#gr-out');\n  const aIn=$('#gr-a'), bIn=$('#gr-b'), aV=$('#gr-av'), bV=$('#gr-bv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  let runs=[]; // {Stau, tau}\n  function reset(){ runs=[]; draw(); }\n  function simulate(N){\n    const a=+aIn.value, b=+bIn.value;\n    for(let k=0;k<N;k++){\n      let s=0, n=0;\n      while(s>a && s<b){ s += (Math.random()<0.5 ? -1 : +1); n++; if(n>20000) break; }\n      runs.push({Stau:s, tau:n});\n    }\n    draw();\n  }\n  function draw(){\n    svg.innerHTML='';\n    const a=+aIn.value, b=+bIn.value;\n    aV.textContent=`a = ${a}`; bV.textContent=`b = ${b}`;\n    const pTheory = (-a)/(b-a);\n    const eTheory = (-a)*b;\n    const N=runs.length;\n    let hitB=0, sumTau=0;\n    runs.forEach(r=>{ if(r.Stau===b) hitB++; sumTau+=r.tau; });\n    const pEmp = N>0 ? hitB/N : 0;\n    const eEmp = N>0 ? sumTau/N : 0;\n    // Title\n    const cap=SVG('text',{x:W/2,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap.textContent=`symmetric walk on {a,…,b}, S₀=0; martingale S_n gives P(S_τ=b)=−a/(b−a); martingale S_n²−n gives E[τ]=|a|·b`;\n    svg.appendChild(cap);\n    // Two bar plots side-by-side: hitting prob and expected time\n    const cellW=300, cellH=180;\n    const leftX=80, midX=420, topY=60;\n    // -- hitting prob bar\n    svg.appendChild(SVG('rect',{x:leftX,y:topY,width:cellW,height:cellH,fill:'none',stroke:'var(--line)'}));\n    // theory bar\n    const thH = pTheory*cellH;\n    svg.appendChild(SVG('rect',{x:leftX+30,y:topY+cellH-thH,width:90,height:thH,\n      fill:'var(--violet)',opacity:0.7}));\n    const thT=SVG('text',{x:leftX+75,y:topY+cellH-thH-6,'text-anchor':'middle','font-size':11,fill:'var(--violet)'});\n    thT.textContent='theory '+pTheory.toFixed(3); svg.appendChild(thT);\n    // empirical bar\n    const empH = pEmp*cellH;\n    svg.appendChild(SVG('rect',{x:leftX+170,y:topY+cellH-empH,width:90,height:empH,\n      fill:'var(--yellow)',opacity:0.85}));\n    const empT=SVG('text',{x:leftX+215,y:topY+cellH-empH-6,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'});\n    empT.textContent='empirical '+pEmp.toFixed(3); svg.appendChild(empT);\n    // axis label\n    const ll1=SVG('text',{x:leftX+cellW/2,y:topY+cellH+22,'text-anchor':'middle','font-size':12,fill:'var(--ink)','font-weight':600});\n    ll1.textContent='P(S_τ = b)'; svg.appendChild(ll1);\n    // -- expected time bar\n    svg.appendChild(SVG('rect',{x:midX,y:topY,width:cellW,height:cellH,fill:'none',stroke:'var(--line)'}));\n    const eMax=Math.max(eTheory, eEmp, 1);\n    const ethH = (eTheory/eMax)*cellH;\n    svg.appendChild(SVG('rect',{x:midX+30,y:topY+cellH-ethH,width:90,height:ethH,\n      fill:'var(--violet)',opacity:0.7}));\n    const eth=SVG('text',{x:midX+75,y:topY+cellH-ethH-6,'text-anchor':'middle','font-size':11,fill:'var(--violet)'});\n    eth.textContent='theory '+eTheory.toFixed(1); svg.appendChild(eth);\n    const eemH = (eEmp/eMax)*cellH;\n    svg.appendChild(SVG('rect',{x:midX+170,y:topY+cellH-eemH,width:90,height:eemH,\n      fill:'var(--cyan)',opacity:0.85}));\n    const eem=SVG('text',{x:midX+215,y:topY+cellH-eemH-6,'text-anchor':'middle','font-size':11,fill:'var(--cyan)'});\n    eem.textContent='empirical '+eEmp.toFixed(1); svg.appendChild(eem);\n    const ll2=SVG('text',{x:midX+cellW/2,y:topY+cellH+22,'text-anchor':'middle','font-size':12,fill:'var(--ink)','font-weight':600});\n    ll2.textContent='E[τ]'; svg.appendChild(ll2);\n    // bottom note\n    const nbl=SVG('text',{x:W/2,y:topY+cellH+50,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    nbl.textContent = N>0 ? `${N} simulated runs` : 'click \"simulate 1000\" to populate';\n    svg.appendChild(nbl);\n    out.textContent =\n      `a = ${a}, b = ${b}; runs = ${N}\\n`+\n      `theory: P(S_τ=b) = (−a)/(b−a) = ${(-a)}/${b-a} = ${pTheory.toFixed(4)}\\n`+\n      `theory: E[τ] = |a|·b = ${(-a)*b}\\n`+\n      (N>0\n        ? `empirical: P(S_τ=b) ≈ ${pEmp.toFixed(4)}, E[τ] ≈ ${eEmp.toFixed(2)}`\n        : `(no simulations yet)`);\n  }\n  aIn.addEventListener('input',draw);\n  bIn.addEventListener('input',draw);\n  $('#gr-run').addEventListener('click',()=>simulate(1000));\n  $('#gr-reset').addEventListener('click',reset);\n  draw();"
+            "widgetId": "w-sp-rule",
+            "title": "Three rules",
+            "hint": "choose the rule and the largest number $n$ of throws; green bars are wins",
+            "figure": "rule",
+            "controls": "<div class=\"row\" id=\"ru-k\" role=\"group\" aria-label=\"Choose the rule\"><button type=\"button\" data-v=\"end\">play to the end</button><button type=\"button\" data-v=\"first\">stop at $+1$</button><button type=\"button\" data-v=\"top\">stop at the highest point</button></div><div class=\"row\"><label for=\"ru-n\">$n$</label><input id=\"ru-n\" type=\"range\" min=\"1\" max=\"40\" step=\"1\" value=\"10\" aria-label=\"The largest number of throws\"><span id=\"ru-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#martingales\">Martingales</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>We write $n\\wedge\\tau$ for the smaller one of $n$ and $\\tau$. The sequence $M_{n\\wedge\\tau}$ is the money of a player who stops at time $\\tau$ and then only watches.</p>\n<div class=\"ok\"><strong>Theorem (Doob).</strong> Let $M$ be a martingale and $\\tau$ a stopping time. Then $M_{n\\wedge\\tau}$ is a martingale, so $\\mathbb E[M_{n\\wedge\\tau}]=\\mathbb E[M_0]$ for all $n$. Moreover $\\mathbb E[M_\\tau]=\\mathbb E[M_0]$, if one of these conditions holds:<ul><li>$\\tau\\le N$ for a fixed number $N$;</li><li>$\\tau\\lt\\infty$ almost surely, and $|M_{n\\wedge\\tau}|\\le c$ for all $n$ with a constant $c$;</li><li>$\\mathbb E[\\tau]\\lt\\infty$, and $|M_{n+1}-M_n|\\le c$ for all $n$ with a constant $c$.</li></ul></div>\n<p><strong>Proof.</strong> The player bets $H_k=1$ as long as $k\\le\\tau$, and then $H_k=0$. This is predictable, because $\\{k\\le\\tau\\}$ is the opposite of $\\{\\tau\\le k-1\\}$. So $M_{n\\wedge\\tau}=M_0+\\sum_{k\\le n}H_k(M_k-M_{k-1})$ is a martingale by the last theorem. In the first case take $n=N$. In the other two $M_{n\\wedge\\tau}\\to M_\\tau$ for $n\\to\\infty$, and $|M_{n\\wedge\\tau}|$ is at most $c$ or at most $|M_0|+c\\,\\tau$. Both are integrable. So the <a href=\"./measure-theory.html#convergence\">dominated convergence theorem</a> gives $\\mathbb E[M_{n\\wedge\\tau}]\\to\\mathbb E[M_\\tau]$. $\\square$</p>\n<p><strong>The conditions are needed.</strong> Let the player with the rule “stop at $+1$” have no limit of time. One can show that a fair walk reaches $1$ with the probability $1$. Then the player always ends with $1$, and the mean is $1$, not $0$. But the mean time to wait is infinite, and the player needs unlimited credit.</p>\n<h3>Between two walls</h3>\n<p>You start with $4$ coins and play until you have $8$ or nothing. We put the start at $0$, so the walls are at $-4$ and $4$. What if the walls are not at the same distance?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "martingale-planes",
+          "params": {
+            "widgetId": "w-sp-walls",
+            "title": "Which wall comes first?",
+            "hint": "drag the two walls; blue is one random walk",
+            "figure": "walls",
+            "controls": "<div class=\"row\" id=\"wa-go\" role=\"group\" aria-label=\"Take a new walk\"><button type=\"button\" data-v=\"new\">take a new walk</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>The chances.</strong> Let the walls be $a\\lt0\\lt b$, both whole numbers, and let $\\tau$ be the first time at which the fair walk $S$ is at $a$ or $b$. From each place, $b-a$ steps up in a row lead out, so $\\tau$ is finite almost surely, and even $\\mathbb E[\\tau]\\lt\\infty$. We have $a\\le S_{n\\wedge\\tau}\\le b$. So $\\mathbb E[S_\\tau]=0$. If $p$ is the probability of ending at $b$, then $pb+(1-p)a=0$, and</p>\n<p style=\"text-align:center\">$\\displaystyle p=\\frac{|a|}{|a|+b}.$</p>\n<p><strong>The mean time.</strong> Now we use the martingale $S_n^2-n$. For each $n$ we get $\\mathbb E[n\\wedge\\tau]=\\mathbb E[S_{n\\wedge\\tau}^2]$, and for $n\\to\\infty$</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb E[\\tau]=\\mathbb E[S_\\tau^2]=p\\,b^2+(1-p)\\,a^2=|a|\\,b.$</p>\n<p><strong>An unfair coin.</strong> Let the steps be $+1$ with the probability $p\\ne\\frac12$ and $-1$ with $q=1-p$. With $r=\\frac qp$ the martingale $r^{S_n}$ gives $1=P\\,r^b+(1-P)\\,r^a$ for the probability $P$ of ending at $b$. So</p>\n<p style=\"text-align:center\">$\\displaystyle P=\\frac{r^{|a|}-1}{r^{|a|+b}-1}.$</p>\n<p><strong>Example: roulette.</strong> If one bets on red, $p=\\frac{18}{37}$, and $r=\\frac{19}{18}$. Somebody with $10$ coins who wants $10$ more succeeds with the probability $0.37$. With $100$ coins and the wish for $100$ more it is only $0.0045$. The game is almost fair, but time makes it terrible.</p>\n<h3>How long until two heads in a row?</h3>\n<p>Here is a famous trick. Before each throw a new player comes and bets $1$ on heads. If it is heads, the player has $2$ and bets them on heads again. After a loss the player leaves. We stop at the time $\\tau$ when two heads in a row appear. Up to then the players have paid $\\tau$. The last but one now has $4$, the last one has $2$, and all others have nothing. The game is fair, so $\\mathbb E[\\tau]=4+2=6$. For “heads, then tails” the same trick gives only $4$: the last player has bet on heads and lost.</p>\n<div class=\"ok\"><strong>Theorem (Wald).</strong> Let $X_1,X_2,\\dots$ be independent with the same distribution and the mean $\\mu$, and let $\\tau$ be a stopping time for the filtration generated by the $X_i$, with $\\mathbb E[\\tau]\\lt\\infty$. Then $\\mathbb E[X_1+\\dots+X_\\tau]=\\mu\\,\\mathbb E[\\tau]$.</div>\n<p><strong>Proof.</strong> The event $\\{k\\le\\tau\\}$ is known at time $k-1$, so it is independent of $X_k$. Hence $\\mathbb E\\bigl[\\sum_kX_k\\mathbf 1_{\\{k\\le\\tau\\}}\\bigr]=\\sum_k\\mu\\,\\mathbb P(\\tau\\ge k)=\\mu\\,\\mathbb E[\\tau]$. We may exchange sum and mean, because the same computation with $|X_k|$ gives a finite value. $\\square$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -154,19 +196,19 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gambler"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#martingales\">Martingales</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -175,23 +217,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"doob-decomposition\">\n<h2>4. Doob decomposition and quadratic variation</h2>\n\n<p><strong>Doob decomposition theorem.</strong> Every adapted $L^1$ process $(X_n)$ admits a unique decomposition\n$$X_n=X_0+M_n+A_n,$$\nwhere $(M_n)$ is a martingale with $M_0=0$ and $(A_n)$ is <em>predictable</em> (i.e.\\ $A_n$ is $\\mathcal{F}_{n-1}$-measurable) with $A_0=0$. Existence is constructive: set $A_n=\\sum_{k=1}^n\\mathbb{E}[X_k-X_{k-1}\\mid\\mathcal{F}_{k-1}]$ and $M_n=X_n-X_0-A_n$. Uniqueness follows because two predictable martingales with $A_0=0$ must vanish (predictable + martingale $=$ constant).</p>\n\n<p>The decomposition cleanly splits a process into \"drift\" ($A$, the predictable compensator) and \"noise\" ($M$, the unpredictable martingale increment). $X$ is a submartingale precisely when $A$ is non-decreasing; supermartingale when $A$ is non-increasing.</p>\n\n<div class=\"note\"><strong>Predictable quadratic variation.</strong> For a square-integrable martingale $(M_n)$ with $M_0=0$, the squared process $M_n^2$ is a submartingale. Its Doob compensator is the <strong>predictable quadratic variation</strong>\n$$\\langle M\\rangle_n=\\sum_{k=1}^n\\mathbb{E}[(M_k-M_{k-1})^2\\mid\\mathcal{F}_{k-1}],$$\nand $M_n^2-\\langle M\\rangle_n$ is a martingale. Heuristically: the variance of $M$ accumulates at the predictable rate $\\langle M\\rangle$.</div>\n\n<p><strong>Worked example: $S_n^2$ for symmetric simple random walk.</strong> With $X_i=\\pm 1$ each w.p. $1/2$ and $S_n=X_1+\\cdots+X_n$, the increments of $S_n^2$ are\n$$S_k^2-S_{k-1}^2=2S_{k-1}X_k+X_k^2.$$\nConditionally on $\\mathcal{F}_{k-1}$, $\\mathbb{E}[2S_{k-1}X_k\\mid\\mathcal{F}_{k-1}]=0$ and $\\mathbb{E}[X_k^2\\mid\\mathcal{F}_{k-1}]=1$, so the predictable compensator is $A_n=n$. The martingale part is $M_n=S_n^2-n$ — exactly the example from §2. The discrete predictable quadratic variation is $\\langle S\\rangle_n=n$, presaging the continuous-time identity $[W]_t=t$ in §6.</p>\n\n"
+          "html": "<section id=\"doob-decomposition\">\n<h2>4. Trend and chance</h2>\n<p>The square $S_n^2$ of a fair walk is not a fair game: on average it grows. How much of its growth is a trend that we could know before, and how much is chance? In the figure you decide each step of the walk yourself.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stoch-proc-doob-decomposition",
+          "slug": "martingale-planes",
           "params": {
-            "widgetId": "w-doob",
-            "title": "Doob decomposition: $S_n^2$",
-            "hint": "drift $A_n=n$ vs. martingale $M_n=S_n^2-n$",
-            "bodyMarkup": "  <svg id=\"doob-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Doob decomposition of S_n² into martingale and predictable parts</title></svg>\n  <div class=\"row\">\n    <button id=\"doob-new\">new path</button>\n    <button id=\"doob-many\">overlay 50</button>\n    <button id=\"doob-reset\">reset</button>\n    <label for=\"doob-N\">$N$</label>\n    <input id=\"doob-N\" type=\"range\" min=\"20\" max=\"200\" step=\"10\" value=\"80\">\n    <span id=\"doob-Nv\" class=\"small\">N = 80</span>\n  </div>\n  <div class=\"readout\" id=\"doob-out\"></div>",
-            "sectionComment": "§4 — Doob decomposition of S_n^2 = (S_n^2 - n) + n",
-            "bodyScript": "  const svg=$('#doob-svg'), out=$('#doob-out');\n  const nIn=$('#doob-N'), nV=$('#doob-Nv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  let paths=[];\n  function genPath(N){\n    const s=[0];\n    for(let n=1;n<=N;n++) s.push(s[n-1] + (Math.random()<0.5 ? -1 : +1));\n    return s;\n  }\n  function newOne(){ paths=[genPath(+nIn.value)]; draw(); }\n  function many(){\n    paths=[];\n    const N=+nIn.value;\n    for(let k=0;k<50;k++) paths.push(genPath(N));\n    draw();\n  }\n  function reset(){ paths=[]; draw(); }\n  function draw(){\n    svg.innerHTML='';\n    const N=+nIn.value;\n    nV.textContent=`N = ${N}`;\n    const ymin=-N*1.0, ymax=N*1.6;\n    const X = n => x0 + n/N*(x1-x0);\n    const Y = v => y1 - (v-ymin)/(ymax-ymin)*(y1-y0);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // y=0 line\n    svg.appendChild(SVG('line',{x1:x0,y1:Y(0),x2:x1,y2:Y(0),stroke:'var(--mute)','stroke-dasharray':'2 4'}));\n    // predictable compensator A_n = n\n    let dA='';\n    for(let n=0;n<=N;n++) dA += (n===0?'M':'L')+X(n)+','+Y(n)+' ';\n    svg.appendChild(SVG('path',{d:dA,fill:'none',stroke:'var(--violet)','stroke-width':1.6,'stroke-dasharray':'5 3'}));\n    // ticks\n    for(const v of [-N, 0, Math.round(N/2), N, Math.round(1.5*N)]){\n      const yp=Y(v); svg.appendChild(SVG('line',{x1:x0-4,y1:yp,x2:x0,y2:yp,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:x0-6,y:yp+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=v; svg.appendChild(t);\n    }\n    for(const n of [0, Math.round(N/4), Math.round(N/2), Math.round(3*N/4), N]){\n      const xp=X(n); svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=n; svg.appendChild(t);\n    }\n    // raw S_n^2 paths in cyan\n    paths.forEach(s=>{\n      let d='';\n      s.forEach((v,n)=>{ d += (n===0?'M':'L')+X(n)+','+Y(v*v)+' '; });\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':paths.length>1?0.6:1.4,opacity:paths.length>1?0.4:0.95}));\n    });\n    // martingale part S_n^2 - n in yellow\n    paths.forEach(s=>{\n      let d='';\n      s.forEach((v,n)=>{ d += (n===0?'M':'L')+X(n)+','+Y(v*v - n)+' '; });\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':paths.length>1?0.7:1.6,opacity:paths.length>1?0.5:0.95}));\n    });\n    // legend in viewport coords\n    const lg1=SVG('text',{x:x1-10,y:y0+14,'text-anchor':'end','font-size':11,fill:'var(--cyan)'});\n    lg1.textContent='S_n² (submartingale)'; svg.appendChild(lg1);\n    const lg2=SVG('text',{x:x1-10,y:y0+30,'text-anchor':'end','font-size':11,fill:'var(--yellow)'});\n    lg2.textContent='M_n = S_n² − n (martingale)'; svg.appendChild(lg2);\n    const lg3=SVG('text',{x:x1-10,y:y0+46,'text-anchor':'end','font-size':11,fill:'var(--violet)'});\n    lg3.textContent='A_n = n (predictable)'; svg.appendChild(lg3);\n    // empirical means\n    if(paths.length>0){\n      const N0=paths[0].length-1;\n      const Sq = paths.map(p=>p[N0]*p[N0]);\n      const Mn = paths.map(p=>p[N0]*p[N0] - N0);\n      const meanSq = Sq.reduce((a,b)=>a+b,0)/Sq.length;\n      const meanMn = Mn.reduce((a,b)=>a+b,0)/Mn.length;\n      out.textContent =\n        `${paths.length} path(s), N = ${N}\\n`+\n        `S_N² empirical mean = ${meanSq.toFixed(2)} (target N = ${N0})\\n`+\n        `(S_N² − N) empirical mean = ${meanMn.toFixed(2)} (target 0 — martingale)\\n`+\n        `Doob: S_n² = (S_n² − n) + n  =  M_n + A_n,  ⟨S⟩_n = n`;\n    } else {\n      out.textContent = 'click \"new path\" or \"overlay 50\" to simulate';\n    }\n  }\n  $('#doob-new').addEventListener('click',newOne);\n  $('#doob-many').addEventListener('click',many);\n  $('#doob-reset').addEventListener('click',reset);\n  nIn.addEventListener('input',()=>{nV.textContent=`N = ${nIn.value}`; if(paths.length){\n    if(paths.length===1) newOne(); else many();\n  } else draw();});\n  newOne();"
+            "widgetId": "w-sp-drift",
+            "title": "Take the trend away",
+            "hint": "build the walk step by step; blue is $X$, yellow the trend $A$, and green the rest $M$",
+            "figure": "drift",
+            "controls": "<div class=\"row\" id=\"dr-k\" role=\"group\" aria-label=\"Choose the process\"><span class=\"small\">$X=$</span><button type=\"button\" data-v=\"square\">$S^2$</button><button type=\"button\" data-v=\"abs\">$|S|$</button><button type=\"button\" data-v=\"tilt\">$S$ with an unfair coin</button></div><div class=\"row\" id=\"dr-go\" role=\"group\" aria-label=\"Take a step\"><button type=\"button\" data-v=\"up\">up</button><button type=\"button\" data-v=\"down\">down</button><button type=\"button\" data-v=\"back\">take back</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Doob).</strong> Let $X$ be adapted with $\\mathbb E|X_n|\\lt\\infty$. Then there is exactly one way (up to events of probability $0$) to write <p style=\"text-align:center\">$\\displaystyle X_n=X_0+M_n+A_n$</p> with a martingale $M$ and a predictable sequence $A$ such that $M_0=A_0=0$. The sequence $X$ is a submartingale if and only if almost surely $A_1\\le A_2\\le\\dots$ and $A_1\\ge0$.</div>\n<p><strong>Proof.</strong> If there is such a way, then $\\mathbb E[X_k-X_{k-1}\\mid\\mathcal F_{k-1}]=A_k-A_{k-1}$, because the step of $M$ has the mean $0$ and the step of $A$ is known. So we must take</p>\n<p style=\"text-align:center\">$\\displaystyle A_n=\\sum_{k=1}^n\\mathbb E[X_k-X_{k-1}\\mid\\mathcal F_{k-1}].$</p>\n<p>This is predictable, and $M_n=X_n-X_0-A_n$ is a martingale by the same computation. The steps of $A$ are $\\ge0$ exactly if $X$ is a submartingale. $\\square$</p>\n<p><strong>The three examples of the figure.</strong></p>\n<ul>\n<li>For $X=S^2$ each step adds $1$ to $A$, so $A_n=n$.</li>\n<li>For $X=|S|$ the step has the mean $0$ if $S\\ne0$, and it is $1$ if $S=0$. So $A_n$ is the number of times $k\\lt n$ with $S_k=0$. It follows that $\\mathbb E|S_n|$ is the mean number of visits to $0$ before the time $n$.</li>\n<li>For a coin with $p=0.7$ we have $A_n=(0.7-0.3)\\,n=0.4\\,n$.</li>\n</ul>\n<h3>The clock of a martingale</h3>\n<p>Let $M$ be a martingale with $\\mathbb E[M_n^2]\\lt\\infty$. Then $M^2$ is a submartingale, and its trend has a name.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>predictable quadratic variation</strong> of $M$ is <p style=\"text-align:center\">$\\displaystyle \\langle M\\rangle_n=\\sum_{k=1}^n\\mathbb E\\bigl[(M_k-M_{k-1})^2\\mid\\mathcal F_{k-1}\\bigr].$</p></div>\n<p>So $M_n^2-\\langle M\\rangle_n$ is a martingale. For the fair walk $\\langle S\\rangle_n=n$. In general $\\langle M\\rangle$ is a clock that runs fast when the next step is very uncertain, and that stands still when nothing happens. For a player who bets $H_k$ on the $k$-th throw it is $\\langle Y\\rangle_n=H_1^2+\\dots+H_n^2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -200,7 +253,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#martingales\">Martingales</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -208,19 +269,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-doob"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -229,23 +282,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"convergence\">\n<h2>5. Martingale convergence theorem</h2>\n\n<p><strong>Doob's martingale convergence theorem.</strong> If $(M_n)$ is a martingale (or more generally a submartingale) with\n$$\\sup_n\\mathbb{E}|M_n|<\\infty,$$\nthen there exists $M_\\infty\\in L^1$ with $M_n\\to M_\\infty$ <em>almost surely</em>. The proof goes through Doob's <em>upcrossing inequality</em>: $L^1$-boundedness limits the expected number of times $M_n$ crosses any interval $[a,b]$, so the sequence of values cannot oscillate forever.</p>\n\n<p>$L^1$-boundedness is genuinely weaker than $L^1$-convergence. To upgrade a.s.\\ convergence to $L^1$ convergence, we need <strong>uniform integrability</strong>: a family $\\{M_n\\}$ is UI if\n$$\\lim_{K\\to\\infty}\\sup_n\\mathbb{E}\\!\\left[|M_n|\\,\\mathbf{1}_{|M_n|>K}\\right]=0.$$\nFor a martingale, $L^1$-convergence is equivalent to UI. When $(M_n)$ is UI, $M_n\\to M_\\infty$ in $L^1$ as well as a.s., and $M_n=\\mathbb{E}[M_\\infty\\mid\\mathcal{F}_n]$ — every UI martingale is a Doob martingale of its terminal value.</p>\n\n<div class=\"bad\"><strong>$L^1$-bounded ≠ UI.</strong> Let $(X_i)$ be i.i.d. with $\\mathbb{P}(X_i=2)=\\mathbb{P}(X_i=0)=1/2$, and $M_n=\\prod_{i=1}^n X_i$. Then $\\mathbb{E}[M_n]=1$ for all $n$ (so the sup-norm is bounded), and $M_n\\ge 0$. But the first time some $X_i=0$ is a.s.\\ finite, after which $M_n=0$ forever. So $M_n\\to 0$ a.s. — yet $\\mathbb{E}[M_n]=1\\not\\to 0=\\mathbb{E}[M_\\infty]$. The convergence is a.s. but not in $L^1$, and the family is not UI.</div>\n\n<p><strong>Worked example: bounded martingales converge cleanly.</strong> Any martingale bounded above and below in absolute value is automatically UI (boundedness $\\Rightarrow$ UI), so it converges both a.s.\\ and in $L^1$. Doob martingales of bounded <a href=\"./probability-theory.html#rv\" data-auto-inline-link=\"1\" data-concept-id=\"random-variables\" data-blurb=\"A random variable is a measurable function $X:\\Omega\\to\\mathbb{R}$; its law $\\mathbb{P}_X$ is the push-forward measure on $(\\mathbb{R},\\mathcal{B})$.\">random variables</a> ($Z\\in L^\\infty$) are always UI; sums of i.i.d.\\ mean-zero variables truncated to a bounded set are not (they typically diverge). The widget contrasts a bounded martingale (converges to a definite limit) with the doubling product (converges a.s.\\ to $0$ while keeping mean $1$).</p>\n\n"
+          "html": "<section id=\"convergence\">\n<h2>5. After a very long time</h2>\n<p>An urn contains a red and a blue ball. You take a ball by chance, put it back, and add another ball of the same colour. You do this again and again. What happens to the share of red balls? Does it go to $\\frac12$, does it move for ever, or something else?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stoch-proc-convergence-regimes",
+          "slug": "martingale-planes",
           "params": {
-            "widgetId": "w-conv",
-            "title": "Two convergence regimes",
-            "hint": "bounded UI martingale vs. doubling product",
-            "bodyMarkup": "  <svg id=\"conv-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Bounded martingale converging in L¹ vs. doubling product converging a.s. but not in L¹</title></svg>\n  <div class=\"row\">\n    <label for=\"conv-mode\">family</label>\n    <select id=\"conv-mode\">\n      <option value=\"bounded\">bounded martingale (UI)</option>\n      <option value=\"double\">doubling product (a.s.\\ to 0, mean 1)</option>\n    </select>\n    <label for=\"conv-K\">paths $K$</label>\n    <input id=\"conv-K\" type=\"range\" min=\"1\" max=\"40\" step=\"1\" value=\"20\">\n    <span id=\"conv-Kv\" class=\"small\">K = 20</span>\n    <button id=\"conv-new\">new sample</button>\n  </div>\n  <div class=\"readout\" id=\"conv-out\"></div>",
-            "sectionComment": "§5 — bounded martingale vs. doubling product",
-            "bodyScript": "  const svg=$('#conv-svg'), out=$('#conv-out');\n  const mode=$('#conv-mode'), kIn=$('#conv-K'), kV=$('#conv-Kv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  const N=200;\n  let paths=[];\n  function genBounded(){\n    // Polya urn: draw with prob = current red fraction; M_n = red fraction is a bounded martingale in [0,1]\n    let red=1, total=2; // 1 red, 1 blue initially\n    const seq=[red/total];\n    for(let n=1;n<=N;n++){\n      if(Math.random() < red/total){ red++; }\n      total++;\n      seq.push(red/total);\n    }\n    return seq;\n  }\n  function genDoubling(){\n    const seq=[1];\n    let v=1;\n    for(let n=1;n<=N;n++){\n      v = v * (Math.random()<0.5 ? 2 : 0);\n      seq.push(v);\n    }\n    return seq;\n  }\n  function regen(){\n    const K=+kIn.value;\n    paths=[];\n    for(let k=0;k<K;k++){\n      paths.push(mode.value==='bounded' ? genBounded() : genDoubling());\n    }\n    draw();\n  }\n  function draw(){\n    svg.innerHTML='';\n    kV.textContent=`K = ${kIn.value}`;\n    const isBounded = mode.value==='bounded';\n    const ymin = isBounded ? 0 : 0;\n    const ymax = isBounded ? 1 : 4;\n    const X = n => x0 + n/N*(x1-x0);\n    const Y = v => y1 - (v-ymin)/(ymax-ymin)*(y1-y0);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // mean line\n    const meanLine = isBounded ? 0.5 : 1;\n    svg.appendChild(SVG('line',{x1:x0,y1:Y(meanLine),x2:x1,y2:Y(meanLine),\n      stroke:'var(--violet)','stroke-width':1.4,'stroke-dasharray':'4 3'}));\n    // ticks\n    const yTicks = isBounded ? [0,0.25,0.5,0.75,1] : [0,1,2,3,4];\n    for(const v of yTicks){\n      const yp=Y(v); svg.appendChild(SVG('line',{x1:x0-4,y1:yp,x2:x0,y2:yp,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:x0-6,y:yp+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=v; svg.appendChild(t);\n    }\n    for(const n of [0,50,100,150,200]){\n      const xp=X(n); svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=n; svg.appendChild(t);\n    }\n    // paths\n    paths.forEach(p=>{\n      let d='';\n      p.forEach((v,n)=>{\n        const yc = Math.min(ymax, Math.max(ymin, v));\n        d += (n===0?'M':'L')+X(n)+','+Y(yc)+' ';\n      });\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':0.9,opacity:0.6}));\n    });\n    // legend (viewport coords)\n    const lg=SVG('text',{x:x1-10,y:y0+14,'text-anchor':'end','font-size':11,fill:'var(--violet)'});\n    lg.textContent= isBounded ? 'mean = 1/2 (theoretical)' : 'mean = 1 (martingale)';\n    svg.appendChild(lg);\n    // empirical at n=N\n    const finals = paths.map(p=>p[N]);\n    const m = finals.reduce((a,b)=>a+b,0)/finals.length;\n    const zeroFrac = finals.filter(v=>v===0).length/finals.length;\n    if(isBounded){\n      const sd = Math.sqrt(finals.reduce((a,b)=>a+(b-m)**2,0)/finals.length);\n      out.textContent =\n        `Pólya urn: M_n = (red urns)/(total urns) ∈ [0,1]\\n`+\n        `${paths.length} paths, N = ${N}\\n`+\n        `M_N empirical mean = ${m.toFixed(3)} (target 0.500 by symmetry); empirical std ≈ ${sd.toFixed(3)}\\n`+\n        `bounded ⇒ UI ⇒ converges in L¹ to a (random) limit M_∞ ∈ [0,1] with E[M_∞] = 1/2 — in fact M_∞ ~ Uniform[0,1]`;\n    } else {\n      out.textContent =\n        `doubling product: X_i ∈ {0, 2}, M_n = ∏ X_i\\n`+\n        `${paths.length} paths, N = ${N}\\n`+\n        `M_N empirical mean = ${m.toFixed(3)} (theoretical mean = 1.000)\\n`+\n        `fraction of paths now at 0: ${(zeroFrac*100).toFixed(1)}% (a.s. all collapse as N→∞)\\n`+\n        `M_n → 0 a.s., but E[M_n] = 1 — so NOT in L¹; family is not UI`;\n    }\n  }\n  mode.addEventListener('change',regen);\n  kIn.addEventListener('input',regen);\n  $('#conv-new').addEventListener('click',regen);\n  regen();"
+            "widgetId": "w-sp-settle",
+            "title": "Do the paths settle?",
+            "hint": "choose the martingale and the time $n$; each line is one path",
+            "figure": "settle",
+            "controls": "<div class=\"row\" id=\"se-k\" role=\"group\" aria-label=\"Choose the martingale\"><button type=\"button\" data-v=\"urn\">urn</button><button type=\"button\" data-v=\"double\">double or nothing</button><button type=\"button\" data-v=\"walk\">fair walk</button></div><div class=\"row\"><label for=\"se-n\">$n$</label><input id=\"se-n\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The time, seven steps from 5 to 400\"><span id=\"se-n-v\" class=\"small\"></span></div><div class=\"row\" id=\"se-go\" role=\"group\" aria-label=\"Take new paths\"><button type=\"button\" data-v=\"new\">take new paths</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>The urn is a martingale.</strong> After $n$ steps there are $n+2$ balls. If $R$ of them are red and $M=\\frac R{n+2}$, the next share is $\\frac{R+1}{n+3}$ with the probability $M$ and $\\frac R{n+3}$ otherwise. The mean is $\\frac{R+M}{n+3}=\\frac{(n+2)M+M}{n+3}=M$.</p>\n<div class=\"ok\"><strong>Theorem (Doob).</strong> Let $M$ be a martingale with $\\mathbb E|M_n|\\le c$ for all $n$ and a constant $c$. Then $M_n$ goes to a finite limit $M_\\infty$ almost surely.</div>\n<p>This is remarkable: a fair game with bounded means cannot move for ever. It works for each martingale that is $\\ge0$, because then $\\mathbb E|M_n|=\\mathbb E[M_0]$.</p>\n<p><strong>Proof.</strong> Take two numbers $a\\lt b$. We play “buy low, sell high”: start to bet $1$ on each step when $M$ is below $a$, stop when it is above $b$, wait until it is below $a$ again, and so on. Let $U_n$ be the number of times that $M$ has gone up from below $a$ to above $b$ until the time $n$. Each time we win at least $b-a$. At time $n$ we may still be in a game that goes badly. It costs at most the amount by which $M_n$ is below $a$, so at most $|M_n|+|a|$. But our bets are predictable, so the mean of the whole win is $0$. Hence</p>\n<p style=\"text-align:center\">$\\displaystyle (b-a)\\,\\mathbb E[U_n]\\le\\mathbb E|M_n|+|a|\\le c+|a|.$</p>\n<p>So almost surely $M$ goes up from below $a$ to above $b$ only finitely often. This holds for all rational numbers $a\\lt b$ at once. If $M_n$ had no limit, then for some rational $a\\lt b$ it would be below $a$ and above $b$ infinitely often. So the limit exists, perhaps $\\pm\\infty$. By <a href=\"./measure-theory.html#convergence\">Fatou's lemma</a> $\\mathbb E|M_\\infty|\\le c$, so it is finite almost surely. $\\square$</p>\n<p><strong>The urn again.</strong> The share of red balls has a limit, but the limit is random. After $n$ steps each number $1,\\dots,n+1$ of red balls has the same probability $\\frac1{n+1}$. So the limit is uniform on $[0,1]$.</p>\n<h3>Does the mean survive?</h3>\n<p>In the game double or nothing one has $M_n=2^n$ with the probability $2^{-n}$, and $M_n=0$ otherwise. The limit is $0$, but all means are $1$. A tiny part of the paths carries the whole mean.</p>\n<div class=\"ok\"><strong>Definition.</strong> Random variables $M_0,M_1,\\dots$ are <strong>uniformly integrable</strong> if <p style=\"text-align:center\">$\\displaystyle \\sup_n\\mathbb E\\bigl[|M_n|\\,\\mathbf 1_{\\{|M_n|\\gt K\\}}\\bigr]\\to0\\qquad\\text{for }K\\to\\infty.$</p></div>\n<div class=\"ok\"><strong>Theorem.</strong> For a martingale $M$ the following are equivalent:<ul><li>$M$ is uniformly integrable;</li><li>$M_n$ converges in $L^1$: there is an $M_\\infty$ with $\\mathbb E|M_n-M_\\infty|\\to0$;</li><li>there is an integrable variable $Z$ with $M_n=\\mathbb E[Z\\mid\\mathcal F_n]$ for all $n$.</li></ul>In this case $\\mathbb E[M_\\infty]=\\mathbb E[M_0]$, and one can take $Z=M_\\infty$.</div>\n<p>Bounded martingales are uniformly integrable, for example the urn. It is also enough that $\\mathbb E[M_n^2]\\le c$ for all $n$, because $\\mathbb E\\bigl[|M_n|\\mathbf 1_{\\{|M_n|\\gt K\\}}\\bigr]\\le\\frac cK$.</p>\n<p><strong>Example: a sum with random signs.</strong> The series $1+\\frac12+\\frac13+\\dots$ is infinite, and $1-\\frac12+\\frac13-\\dots$ is finite. What happens if a fair coin chooses each sign? The sum $M_n=\\sum_{k\\le n}\\pm\\frac1k$ is a martingale with $\\mathbb E[M_n^2]=\\sum_{k\\le n}\\frac1{k^2}\\lt\\frac{\\pi^2}6$. So the series converges almost surely.</p>\n<p><strong>Example: learning.</strong> Let $A$ be an event that is decided by the whole infinite sequence of throws. Then $\\mathbb P(A\\mid\\mathcal F_n)$ goes to $1$ if $A$ happens and to $0$ if not, almost surely. This is a theorem of Lévy: if you watch long enough, you become certain.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -254,7 +318,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -262,23 +326,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-processes-and-martingales.html#continuous-martingales\">Stochastic processes and martingales</a> · Continuous-time martingales and Brownian motion</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-conv"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -287,23 +347,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"continuous-martingales\">\n<h2>6. Continuous-time martingales and Brownian motion</h2>\n\n<p>The discrete theory passes to continuous time once we replace $\\mathbb{N}$ by $[0,\\infty)$ and demand path regularity (right-continuity with left limits). The canonical example is <strong>Brownian motion</strong> $W_t$: $W_0=0$, increments $W_t-W_s\\sim\\mathcal{N}(0,t-s)$ are independent, and paths are continuous a.s.</p>\n\n<p><strong>Brownian motion as the prototype martingale.</strong> Three explicit martingales sit on top of $W$:\n<ul>\n  <li>$W_t$ itself, w.r.t.\\ its natural filtration.</li>\n  <li>$W_t^2-t$ — the continuous analogue of $S_n^2-n$. Its predictable quadratic variation is $\\langle W\\rangle_t=t$.</li>\n  <li>The exponential martingale $\\exp(\\theta W_t-\\theta^2 t/2)$, $\\theta\\in\\mathbb{R}$ — engine of Girsanov's change of measure.</li>\n</ul></p>\n\n<p><strong>Quadratic variation.</strong> For a partition $0=t_0&lt;t_1<\\cdots&lt;t_n=t$ of $[0,t]$ with mesh $\\to 0$,\n$$\\sum_{k}(W_{t_{k+1}}-W_{t_k})^2\\;\\xrightarrow{\\mathbb{P}}\\;t.$$\nThe limit is deterministic — the <em>quadratic variation</em> $[W]_t=t$ a.s. Compare this with the total variation: $\\sum_k|W_{t_{k+1}}-W_{t_k}|\\to+\\infty$. Brownian paths are wiggly enough that their quadratic variation is finite and linear in $t$, but rough enough that their total variation diverges. This is what makes ordinary Riemann–Stieltjes integration $\\int f\\,dW$ fail and forces the Itô integral.</p>\n\n<div class=\"note\"><strong>Burkholder–Davis–Gundy.</strong> For any continuous local martingale $M$ with $M_0=0$ and any $p\\ge 1$, there are universal constants $c_p,C_p$ with\n$$c_p\\,\\mathbb{E}\\!\\left[[M]_t^{p/2}\\right]\\;\\le\\;\\mathbb{E}\\!\\left[\\sup_{s\\le t}|M_s|^p\\right]\\;\\le\\;C_p\\,\\mathbb{E}\\!\\left[[M]_t^{p/2}\\right].$$\nBDG converts maximal-norm estimates of a martingale into estimates of its quadratic variation — the bridge to Itô calculus and SDE theory.</div>\n\n<p><strong>Worked example: Brownian quadratic variation.</strong> Simulate $W$ on $[0,1]$ with mesh $1/N$. Compute $Q_N=\\sum_{k=0}^{N-1}(W_{(k+1)/N}-W_{k/N})^2$. As $N$ grows, $Q_N\\to 1=t$ in probability — and the variance of the approximation is $\\mathrm{Var}(Q_N)=2t^2/N$ by direct calculation (Gaussian fourth moments). The widget plots $Q_N$ as a running sum alongside the constant line at $t$, so you watch the path's quadratic variation accumulate.</p>\n\n"
+          "html": "<section id=\"continuous-martingales\">\n<h2>6. Games without steps</h2>\n<p><a href=\"./probability-theory.html#brownian\">Brownian motion</a> $W_t$ is a random path with $t\\ge0$, $W_0=0$ and no jumps. Its change $W_t-W_s$ for $s\\lt t$ is normal with the mean $0$ and the variance $t-s$, and it is independent of everything up to the time $s$. A filtration is now a family $\\mathcal F_t$ with $\\mathcal F_s\\subseteq\\mathcal F_t$ for $s\\le t$, and $M$ is a martingale if $\\mathbb E[M_t\\mid\\mathcal F_s]=M_s$ for all $s\\le t$.</p>\n<p>From one path of $W$ we can make many fair games. Here are three. Each has the same mean at all times. Are you above the mean with the probability $\\frac12$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stoch-proc-brownian-quadratic-variation",
+          "slug": "martingale-planes",
           "params": {
-            "widgetId": "w-bm",
-            "title": "Brownian motion & quadratic variation",
-            "hint": "$W_t$ on $[0,1]$ · running $\\sum(\\Delta W)^2$ tracks $t$",
-            "bodyMarkup": "  <svg id=\"bm-svg\" viewBox=\"0 0 760 360\" width=\"760\" height=\"360\"><title>Brownian path and its accumulating quadratic variation</title></svg>\n  <div class=\"row\">\n    <button id=\"bm-new\">new path</button>\n    <button id=\"bm-many\">overlay 20 paths</button>\n    <button id=\"bm-reset\">reset</button>\n    <label for=\"bm-N\">steps $N$</label>\n    <input id=\"bm-N\" type=\"range\" min=\"100\" max=\"4000\" step=\"100\" value=\"800\">\n    <span id=\"bm-Nv\" class=\"small\">N = 800</span>\n  </div>\n  <div class=\"readout\" id=\"bm-out\"></div>",
-            "sectionComment": "§6 — Brownian motion + accumulating quadratic variation",
-            "bodyScript": "  const svg=$('#bm-svg'), out=$('#bm-out');\n  const nIn=$('#bm-N'), nV=$('#bm-Nv');\n  const W=760, H=360;\n  const padL=60, padR=30;\n  // top: path; bottom: QV\n  const topT=30, topB=180;\n  const botT=210, botB=H-40;\n  let paths=[];\n  function genPath(N){\n    const dt=1/N;\n    const w=[0]; const qv=[0];\n    for(let i=1;i<=N;i++){\n      const dW = Math.sqrt(dt)*randn();\n      w.push(w[i-1] + dW);\n      qv.push(qv[i-1] + dW*dW);\n    }\n    return {w,qv};\n  }\n  function newOne(){ paths=[genPath(+nIn.value)]; draw(); }\n  function many(){\n    paths=[];\n    for(let k=0;k<20;k++) paths.push(genPath(+nIn.value));\n    draw();\n  }\n  function reset(){ paths=[]; draw(); }\n  function draw(){\n    svg.innerHTML='';\n    const N=+nIn.value;\n    nV.textContent=`N = ${N}`;\n    // ----- top axes (path) -----\n    const ymin=-3, ymax=3;\n    const X = t => padL + t*(W-padL-padR);\n    const Yt = v => topB - (v-ymin)/(ymax-ymin)*(topB-topT);\n    svg.appendChild(SVG('line',{x1:padL,y1:topB,x2:W-padR,y2:topB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,y1:topT,x2:padL,y2:topB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,y1:Yt(0),x2:W-padR,y2:Yt(0),stroke:'var(--mute)','stroke-dasharray':'2 4'}));\n    // ±2√t band\n    let de='', du='';\n    for(let i=0;i<=100;i++){\n      const t=i/100, e=2*Math.sqrt(t);\n      de += (i===0?'M':'L')+X(t)+','+Yt(-e)+' ';\n      du += (i===0?'M':'L')+X(t)+','+Yt(e)+' ';\n    }\n    svg.appendChild(SVG('path',{d:de,fill:'none',stroke:'var(--violet)','stroke-width':1.0,'stroke-dasharray':'2 3'}));\n    svg.appendChild(SVG('path',{d:du,fill:'none',stroke:'var(--violet)','stroke-width':1.0,'stroke-dasharray':'2 3'}));\n    // y ticks\n    for(const v of [-3,-2,-1,0,1,2,3]){\n      const yp=Yt(v); svg.appendChild(SVG('line',{x1:padL-4,y1:yp,x2:padL,y2:yp,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:padL-6,y:yp+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=v; svg.appendChild(t);\n    }\n    // x ticks (top)\n    for(const tv of [0,0.25,0.5,0.75,1]){\n      const xp=X(tv); svg.appendChild(SVG('line',{x1:xp,y1:topB,x2:xp,y2:topB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:topB+16,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=tv; svg.appendChild(t);\n    }\n    // top label\n    const lblTop=SVG('text',{x:padL,y:topT-8,'font-size':12,fill:'var(--mute)'});\n    lblTop.textContent='W_t  (with ±2√t band)'; svg.appendChild(lblTop);\n    // path lines\n    paths.forEach(p=>{\n      const w=p.w; let d='';\n      w.forEach((v,i)=>{\n        const t=i/(w.length-1);\n        const yc=Math.min(ymax, Math.max(ymin, v));\n        d += (i===0?'M':'L')+X(t)+','+Yt(yc)+' ';\n      });\n      svg.appendChild(SVG('path',{d,fill:'none',\n        stroke: paths.length>1 ? 'var(--cyan)' : 'var(--yellow)',\n        'stroke-width': paths.length>1 ? 0.8 : 1.6,\n        opacity: paths.length>1 ? 0.5 : 1}));\n    });\n    // ----- bottom axes (QV) -----\n    const Yb = v => botB - v/1.4*(botB-botT);\n    svg.appendChild(SVG('line',{x1:padL,y1:botB,x2:W-padR,y2:botB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,y1:botT,x2:padL,y2:botB,stroke:'var(--line)'}));\n    // theoretical line QV = t\n    let dT='';\n    for(let i=0;i<=100;i++){\n      const t=i/100;\n      dT += (i===0?'M':'L')+X(t)+','+Yb(t)+' ';\n    }\n    svg.appendChild(SVG('path',{d:dT,fill:'none',stroke:'var(--violet)','stroke-width':1.4,'stroke-dasharray':'4 3'}));\n    // y ticks bottom\n    for(const v of [0,0.5,1.0]){\n      const yp=Yb(v); svg.appendChild(SVG('line',{x1:padL-4,y1:yp,x2:padL,y2:yp,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:padL-6,y:yp+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=v.toFixed(2); svg.appendChild(t);\n    }\n    // x ticks bottom\n    for(const tv of [0,0.25,0.5,0.75,1]){\n      const xp=X(tv); svg.appendChild(SVG('line',{x1:xp,y1:botB,x2:xp,y2:botB+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:botB+16,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=tv; svg.appendChild(t);\n    }\n    const lblBot=SVG('text',{x:padL,y:botT-8,'font-size':12,fill:'var(--mute)'});\n    lblBot.textContent='running quadratic variation Σ(ΔW)²  (target: t)'; svg.appendChild(lblBot);\n    // QV paths\n    paths.forEach(p=>{\n      const qv=p.qv; let d='';\n      qv.forEach((v,i)=>{\n        const t=i/(qv.length-1);\n        const yc=Math.min(1.4, v);\n        d += (i===0?'M':'L')+X(t)+','+Yb(yc)+' ';\n      });\n      svg.appendChild(SVG('path',{d,fill:'none',\n        stroke: paths.length>1 ? 'var(--green)' : 'var(--yellow)',\n        'stroke-width': paths.length>1 ? 0.8 : 1.6,\n        opacity: paths.length>1 ? 0.6 : 1}));\n    });\n    // legend bottom (viewport coords)\n    const lg=SVG('text',{x:W-padR-10,y:botT+14,'text-anchor':'end','font-size':11,fill:'var(--violet)'});\n    lg.textContent='theoretical [W]_t = t'; svg.appendChild(lg);\n    // readout\n    if(paths.length===1){\n      const p=paths[0];\n      const totQV = p.qv[p.qv.length-1];\n      const totTV = p.w.slice(1).reduce((a,v,i)=>a+Math.abs(v - p.w[i]),0);\n      out.textContent =\n        `single path with N = ${N} steps on [0,1]\\n`+\n        `W_1 sample = ${p.w[N].toFixed(4)}  (target: 𝒩(0,1))\\n`+\n        `quadratic variation [W]_1 ≈ ${totQV.toFixed(4)}  (target: 1)\\n`+\n        `total variation Σ|ΔW| ≈ ${totTV.toFixed(2)}  (diverges as N→∞)`;\n    } else if(paths.length>1){\n      const finals = paths.map(p=>p.qv[p.qv.length-1]);\n      const m = finals.reduce((a,b)=>a+b,0)/finals.length;\n      const sd = Math.sqrt(finals.reduce((a,b)=>a+(b-m)**2,0)/finals.length);\n      out.textContent =\n        `${paths.length} paths, N = ${N}\\n`+\n        `[W]_1 empirical mean = ${m.toFixed(4)} (target 1)\\n`+\n        `[W]_1 empirical std  ≈ ${sd.toFixed(4)} (target √(2/N) = ${Math.sqrt(2/N).toFixed(4)})`;\n    } else {\n      out.textContent='click \"new path\" to simulate';\n    }\n  }\n  $('#bm-new').addEventListener('click',newOne);\n  $('#bm-many').addEventListener('click',many);\n  $('#bm-reset').addEventListener('click',reset);\n  nIn.addEventListener('input',()=>{nV.textContent=`N = ${nIn.value}`; if(paths.length){\n    if(paths.length===1) newOne(); else many();\n  } else draw();});\n  newOne();"
+            "widgetId": "w-sp-cloud",
+            "title": "Three games made of one path",
+            "hint": "choose the martingale and the time $t$; yellow is the mean",
+            "figure": "cloud",
+            "controls": "<div class=\"row\" id=\"cl-k\" role=\"group\" aria-label=\"Choose the martingale\"><button type=\"button\" data-v=\"plain\">$W_t$</button><button type=\"button\" data-v=\"square\">$W_t^2-t$</button><button type=\"button\" data-v=\"exp\">$e^{\\theta W_t-\\theta^2t/2}$</button></div><div class=\"row\"><label for=\"cl-t\">$t$</label><input id=\"cl-t\" type=\"range\" min=\"1\" max=\"20\" step=\"1\" value=\"10\" aria-label=\"The time, in tenths\"><span id=\"cl-t-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cl-h\">$\\theta$</label><input id=\"cl-h\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number theta, in halves\"><span id=\"cl-h-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $W$ be a Brownian motion and $\\theta$ a real number. Then $W_t$, $W_t^2-t$ and $e^{\\theta W_t-\\theta^2t/2}$ are martingales.</div>\n<p><strong>Proof.</strong> Let $s\\lt t$ and $D=W_t-W_s$. This is independent of $\\mathcal F_s$ and normal with the mean $0$ and the variance $t-s$. So $\\mathbb E[W_t\\mid\\mathcal F_s]=W_s$. Next, $\\mathbb E[W_t^2\\mid\\mathcal F_s]=W_s^2+2W_s\\,\\mathbb E[D]+\\mathbb E[D^2]=W_s^2+t-s$. Finally $\\mathbb E[e^{\\theta D}]=e^{\\theta^2(t-s)/2}$. $\\square$</p>\n<h3>Walls in continuous time</h3>\n<p>The theorem on optional stopping also holds for martingales with continuous paths. So the results for the walk remain: from $0$ Brownian motion reaches $b\\gt0$ before $a\\lt0$ with the probability $\\frac{|a|}{|a|+b}$, and the mean time until it reaches one of them is $|a|\\,b$. Here $a$ and $b$ need not be whole numbers.</p>\n<p><strong>Example: the time to reach a level.</strong> Let $\\tau$ be the first time with $W_t=b\\gt0$, and let $\\lambda\\gt0$. Take $\\theta=\\sqrt{2\\lambda}$. Until the time $\\tau$ the martingale $e^{\\theta W_t-\\lambda t}$ lies between $0$ and $e^{\\theta b}$, and $\\tau$ is finite almost surely. So $1=e^{\\theta b}\\,\\mathbb E[e^{-\\lambda\\tau}]$, and</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb E[e^{-\\lambda\\tau}]=e^{-b\\sqrt{2\\lambda}}.$</p>\n<p>This formula determines the whole distribution of $\\tau$. The derivative at $\\lambda=0$ is infinite, so $\\mathbb E[\\tau]=\\infty$.</p>\n<h3>Quadratic variation</h3>\n<div class=\"ok\"><strong>Theorem.</strong> Divide $[0,t]$ into $N$ equal parts by $t_k=\\frac{kt}N$. Then $Q_N=\\sum_{k=1}^N(W_{t_k}-W_{t_{k-1}})^2$ has the mean $t$ and the variance $\\frac{2t^2}N$. So $Q_N\\to t$ in $L^2$.</div>\n<p><strong>Proof.</strong> The $N$ terms are independent. Each is $\\frac tN$ times the square of a normal variable with the mean $0$ and the variance $1$. Such a square has the mean $1$ and the variance $2$. So the mean of $Q_N$ is $N\\cdot\\frac tN=t$, and the variance is $N\\cdot\\frac{t^2}{N^2}\\cdot2$. $\\square$</p>\n<p>For a function with a continuous derivative the limit is $0$. Brownian paths are much rougher. The sum of the $|W_{t_k}-W_{t_{k-1}}|$ even goes to $\\infty$. This is why <a href=\"./stochastic-calculus.html\">stochastic calculus</a> has its own rules.</p>\n<p>In the same way each martingale $M$ with continuous paths has a <strong>quadratic variation</strong> $[M]_t$, the limit of the sums of squares in probability. If $\\mathbb E[M_t^2]\\lt\\infty$ for all $t$, then $M_t^2-[M]_t$ is a martingale. It is the clock of section 4. The clock knows almost everything:</p>\n<div class=\"ok\"><strong>Theorem (Lévy).</strong> Let $M$ be a martingale with continuous paths, $M_0=0$ and $[M]_t=t$ for all $t$. Then $M$ is a Brownian motion.</div>\n<div class=\"ok\"><strong>Theorem (Burkholder, Davis, Gundy).</strong> For each $p\\ge1$ there are numbers $c_p,C_p\\gt0$ such that for each martingale $M$ with continuous paths and $M_0=0$ and for each $t$ <p style=\"text-align:center\">$\\displaystyle c_p\\,\\mathbb E\\bigl[[M]_t^{p/2}\\bigr]\\le\\mathbb E\\Bigl[\\max_{s\\le t}|M_s|^p\\Bigr]\\le C_p\\,\\mathbb E\\bigl[[M]_t^{p/2}\\bigr].$</p></div>\n<p>So the clock also tells how far the path goes. The proofs need the integral of K. Itô, and they are in the books below.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -312,7 +383,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -320,19 +391,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./stochastic-calculus.html#ito-integral\">Stochastic calculus</a> · Itô integral</div>\n    <div><a href=\"./stochastic-pdes.html#noise\">Stochastic PDEs</a> · White noise in space and time</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bm"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -341,7 +412,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Martingales are the structural backbone of modern probability — once you see how filtrations, stopping times, and the optional-stopping theorem fit together, an enormous amount of probability theory falls into place.</p>\n\n<h3>Probability theory</h3>\n\n<p><a href=\"./probability-theory.html\">Probability theory</a> supplies the measure-theoretic foundation: $\\sigma$-algebras as information, conditional expectation as projection. Martingales are the most-structured class of random processes that natural arguments preserve.</p>\n\n<h3>Stochastic calculus</h3>\n\n<p><a href=\"./stochastic-calculus.html\">Itô calculus</a> is martingale theory in continuous time with quadratic-variation calculus on top. The Itô integral is itself a martingale; the BDG inequality gives moment bounds.</p>\n\n<h3>Random walks and mixing</h3>\n\n<p><a href=\"./random-walks-and-mixing.html\">Random walks</a> on graphs are martingales when the graph is regular; <a href=\"./complex-analysis.html#harmonic-functions\" data-auto-inline-link=\"1\" data-concept-id=\"harmonic-functions\" data-blurb=\"If $f = u + iv$ is holomorphic then $u$ and $v$ satisfy Laplace&#39;s equation $\\Delta u = 0$; on simply connected domains every harmonic $u$ has a harmonic conjugate recovering a holomorphic lift.\">harmonic functions</a> on the graph are martingales of the walk, and the Markov-property machinery overlaps strongly.</p>\n\n<h3>Mathematical finance</h3>\n\n<p>The fundamental theorem of asset pricing says no-arbitrage ⇔ existence of an equivalent martingale measure. Pricing and hedging are martingale representation theorems; <a href=\"./stochastic-calculus.html#girsanov\">Girsanov</a> implements the change of measure.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: backward SDEs and forward-backward systems (mathematical finance, stochastic control); rough-path theory for non-Brownian drivers; martingale optimal transport (Beiglböck, Henry-Labordère).</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where this leads</h2>\n<ul>\n<li><strong>Bets in continuous time.</strong> The sum $\\sum H_k(M_k-M_{k-1})$ becomes the <a href=\"./stochastic-calculus.html#ito-integral\">Itô integral</a> $\\int H\\,dW$. It is the main tool for equations with noise.</li>\n<li><strong>Prices.</strong> If nobody can win without a risk, then prices, after we remove the interest, are martingales for some other probability on the same paths. This is the central idea of <a href=\"./mathematical-finance.html\">mathematical finance</a>.</li>\n<li><strong>Networks.</strong> On a graph a function whose value at each point is the mean over the neighbours gives a martingale along a random walk. See <a href=\"./random-walks-and-mixing.html\">random walks</a>.</li>\n<li><strong>Many small steps.</strong> If each step of a martingale is bounded, large values are very improbable. The page on the <a href=\"./probabilistic-method.html#concentration\">probabilistic method</a> uses this for random graphs.</li>\n</ul>\n<p><strong>Books.</strong> D. Williams, <em>Probability with Martingales</em>, is short and lively, and sections 1 to 5 follow the same way. R. Durrett, <em>Probability: Theory and Examples</em>, has many more examples. For section 6 see J.-F. Le Gall, <em>Brownian Motion, Martingales, and Stochastic Calculus</em>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

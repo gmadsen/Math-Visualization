@@ -5,25 +5,25 @@
   "concepts": [
     {
       "id": "microstates-ensembles",
-      "title": "Microstates and ensembles",
+      "title": "Microstates, entropy and temperature",
       "anchor": "microstates-ensembles",
       "prereqs": [
         "random-variables",
         "hcm-hamilton-equations"
       ],
-      "blurb": "A microstate is a point in phase space; an ensemble is a probability measure on it. Liouville's theorem makes the symplectic volume invariant under Hamiltonian flow, and the microcanonical ensemble is the uniform measure on the energy shell $H = E$.",
+      "blurb": "The entropy is the logarithm of the number of microstates, $S=\\ln\\Omega(E)$, and $\\frac1T=\\frac{dS}{dE}$. Two bodies that touch come to the same temperature because this has the most ways.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "boltzmann-canonical",
-      "title": "Boltzmann distribution and the canonical ensemble",
+      "title": "The distribution of Boltzmann",
       "anchor": "boltzmann-canonical",
       "prereqs": [
         "microstates-ensembles"
       ],
-      "blurb": "Coupling a system to a heat bath at temperature $T = 1/(k_B\\beta)$ gives $\\rho \\propto e^{-\\beta H}$. The partition function $Z(\\beta) = \\tr\\,e^{-\\beta H}$ generates thermodynamics: $F = -\\beta^{-1}\\log Z$, $\\langle E\\rangle = -\\partial_\\beta\\log Z$.",
+      "blurb": "A small system in contact with a large body of the temperature $T$ is in a state of energy $E_i$ with the chance $\\frac{e^{-E_i/T}}Z$. The derivatives of $\\ln Z$ give the mean and the variance of the energy.",
       "tags": [
         "foundation",
         "duality"
@@ -31,25 +31,25 @@
     },
     {
       "id": "entropy-gibbs",
-      "title": "Entropy and the Gibbs distribution",
+      "title": "Largest entropy and free energy",
       "anchor": "entropy-gibbs",
       "prereqs": [
         "boltzmann-canonical",
         "it-shannon-entropy"
       ],
-      "blurb": "Gibbs entropy $S = -k_B\\sum p_i\\log p_i$ is maximized at fixed mean energy by exactly the Boltzmann distribution, with $\\beta$ as Lagrange multiplier. In the microcanonical limit it reduces to Boltzmann's $S = k_B\\log\\Omega$, and the second law is monotonicity of $S$ under Hamiltonian coupling.",
+      "blurb": "Among all distributions with a given mean energy, that of Boltzmann has the largest entropy $-\\sum p_i\\ln p_i$. At a fixed temperature $T\\gt0$ it has the smallest free energy $U-TS$.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "grand-canonical",
-      "title": "Grand canonical ensemble and chemical potential",
+      "title": "Changing numbers of particles",
       "anchor": "grand-canonical",
       "prereqs": [
         "boltzmann-canonical"
       ],
-      "blurb": "Allowing particle exchange with a reservoir gives $\\rho\\propto e^{-\\beta(H-\\mu N)}$, with grand partition function $\\Xi(\\beta,\\mu)$. In the thermodynamic limit ensembles agree on intensive quantities; ideal gases give Fermi-Dirac, Bose-Einstein, and Maxwell-Boltzmann occupations.",
+      "blurb": "With the chemical potential $\\mu$ the weights are $e^{-(E-\\mu N)/T}$. The mean number in a state is $\\frac1{e^x+1}$ for fermions and $\\frac1{e^x-1}$ for bosons, with $x=\\frac{\\varepsilon-\\mu}T$.",
       "tags": [
         "foundation",
         "finiteness"
@@ -57,12 +57,12 @@
     },
     {
       "id": "ising-phase-transitions",
-      "title": "The Ising model and phase transitions",
+      "title": "The Ising model",
       "anchor": "ising-phase-transitions",
       "prereqs": [
         "boltzmann-canonical"
       ],
-      "blurb": "Spins $\\sigma_i\\in\\{\\pm 1\\}$ on a lattice with nearest-neighbor coupling $-J\\sum_{\\langle ij\\rangle}\\sigma_i\\sigma_j$. Mean field predicts a transition at $T_c = qJ/k_B$; Onsager solved $d=2$ exactly with $T_c/J = 2/\\log(1+\\sqrt 2)$ and $\\beta = 1/8$.",
+      "blurb": "Arrows on a lattice like to agree with their neighbours. In the plane they form a magnet below $T_c\\approx2.27$, on a line never. Mean-field theory uses the equation $m=\\tanh\\frac{m+h}T$.",
       "tags": [
         "classification"
       ]
@@ -75,7 +75,7 @@
         "ising-phase-transitions",
         "perc-critical-point"
       ],
-      "blurb": "Coarse-grain and rescale: a flow on the space of couplings whose fixed points govern long-distance physics. Universality means the critical exponents depend only on the basin of attraction; relevant operators flow away, irrelevant ones flow in. The Wilson-Fisher fixed point lives at $\\epsilon = 4 - d$.",
+      "blurb": "Leaving out every second arrow gives a new coupling $K'$. On the square lattice a fixed point between $0$ and infinity is the critical point, and the slope there gives the critical exponents.",
       "tags": [
         "foundation",
         "classification"
@@ -83,13 +83,13 @@
     },
     {
       "id": "large-deviations-equilibrium",
-      "title": "Large deviations and equilibrium fluctuations",
+      "title": "Large deviations and noise",
       "anchor": "large-deviations-equilibrium",
       "prereqs": [
         "boltzmann-canonical",
         "ld-cramer-theorem"
       ],
-      "blurb": "Cramér's theorem gives $P(\\bar X_n\\approx x)\\asymp e^{-nI(x)}$ with rate $I$ a Legendre transform of the cumulant. In thermodynamics, free energy and entropy are exactly such Legendre dual rates; Kubo's formulas tie linear response to equilibrium correlations.",
+      "blurb": "The chance that the mean of $n$ parts deviates is about $e^{-nI}$, and $I$ comes from the free energy. The answer of a system to a small push is its variance divided by $T$.",
       "tags": [
         "finiteness",
         "duality",
