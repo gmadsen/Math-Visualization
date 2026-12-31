@@ -31,10 +31,8 @@ The table below covers the registry's **shared** modules (one renderer for many 
 | `button-stepper` | shared | SVG + button-only widgets (no sliders) — step through a sequence of states. |
 | `slider-svg-2d` | shared | the standard controls row (sliders / buttons / selects / number inputs) + SVG + readout chrome, with a typed `controls` list and the drawing in `bodyScript`. |
 | gesture engines | shared | self-contained direct-manipulation engines, one gesture each: `draggable-points-2d` (drag), `graph-edit-2d` (build a graph), `vector-field-flow-2d` (click to seed trajectories), `sketch-curve-2d` (draw), `animated-svg-2d` (play), `surface-3d` (rotate a surface), and more — see each `widgets/<slug>/README.md` and PLAN.md § "Widget-variety program". |
-| `input-form` | shared | text/number form inputs driving a readout. `labelWraps` flag available. |
 | `surface-viewer` | shared | 3D parametric-surface / polyhedron / trajectory viewers built on the page-global `make3DDraggable` + `proj3` helpers. `standard` interaction for the common header-controls-svg-readout layout; `bare` interaction carries idiosyncratic layouts as a `bodyMarkup` artifact. |
 | `svg-illustration` | shared | static SVG figures with no driving script. Registered for `meta` + portability (alternate frontends can pick an illustration-appropriate rendering strategy). `renderScript` always returns `''`. |
-| `declarative-host` | shared | empty host div + a single `<library>.init('#widgetId', config)` call. Today's libraries: `MVPatternInduction` (rule-induction grid), `MVDiagramEditor` (draggable commutative diagrams). Add a third by extending the schema's `library` enum. |
 | `proof-scrubber` | shared | declarative wrapper over `MVProofScrubber` (`js/widget-proof-scrubber.js`). `steps: [{title, body, svgInner?, ask?}]` — slider + play-pause walks through proof steps with synchronized SVG. Per-step state is data, not closures. A step with `ask` is a faded step (§ "Teaching patterns"). |
 | `recurrence-plotter` | shared | declarative wrapper over `MVRecurrencePlotter` (`js/widget-recurrence-plotter.js`). Iterates `x_{n+1} = f(x_n)` (or two-term) for a curated `kind` whitelist (logistic, quadratic, linear-2term); shows trajectory + cobweb. |
 | `modular-arithmetic-clock` | shared | declarative wrapper over `MVModularArithmeticClock` (`js/widget-modular-arithmetic-clock.js`). Z/n on a circular dial; `kind: addition` or `multiplication`; sliders for n, a, b. Highlights cycles and unit/zero-divisor structure. |
@@ -63,11 +61,9 @@ Pick by what the reader *does*, not by what's easiest to wire:
 | **drag a slider** to vary one parameter | `parametric-plot`, `recurrence-plotter`, `modular-arithmetic-clock`, `lattice-visualizer` | Parameter sweep, bifurcation, iteration, basis change, region morphing. Pick by what's being plotted. |
 | **drag a 3D view** | `surface-viewer`           | 3D surface, manifold, polyhedron, trajectory — yaw/pitch via `make3DDraggable`.                   |
 | **click** a node / region of an SVG | `clickable-diagram`, `clickable-graph` | Selection-driven exploration: pick a morphism / pick a graph node, see consequences in a readout.  |
-| **type / fill in** a number or expression | `input-form`               | Form-driven probes — "give me an n, I'll factor it" — no slider semantics fits.                     |
 | **browse a curated case library** | `counterexample-explorer`  | "Here are 4 candidates and 4 hypotheses; for each pair, does it pass?" Pure data, no eval.        |
 | **edit and run code** | `inline-code-cell`         | Computational asides — number-theory experiments, lattice searches, sieve playgrounds. JS in a Web Worker. |
 | **predict, build, find a limit, compare** | `MVTeach` / `MVFinSets` in a `button-stepper` body, or `proof-scrubber` with `ask` | The teaching patterns below: commit before a reveal, build to a checked target, push to a boundary, contrast two cases, fill in a worked proof. |
-| **everything else (rare)** | `declarative-host`         | Empty host div + `<library>.init` for `MVPatternInduction` / `MVDiagramEditor` etc. when the page-global library does the work. |
 
 A single concept page generally benefits from **at least two different
 gesture classes** — say, one slider widget and one click widget, or one
@@ -153,7 +149,7 @@ Some fields carry per-widget bytes that don't generalize (script bodies, markup,
 
 Two distinct levels of "registry adoption" exist in the corpus, each appropriate for different situations.
 
-- **Structured** slugs — `composition-explorer`, `declarative-host`, `natural-transformation-explorer`, etc. Their schemas describe the widget's *data* (objects, morphisms, presets, axes). An alternate frontend can re-render the widget purely from the params, ignoring `renderScript`. These are the highest-portability shape.
+- **Structured** slugs — `composition-explorer`, `natural-transformation-explorer`, etc. Their schemas describe the widget's *data* (objects, morphisms, presets, axes). An alternate frontend can re-render the widget purely from the params, ignoring `renderScript`. These are the highest-portability shape.
 - **Artifact-style** slugs — `<topic>-<widgetname>` slugs whose schemas carry `bodyMarkup` and/or `bodyScript` as opaque verbatim strings (annotated `x-artifact: true` plus a `description` explaining the rationale). The outer chrome (`<div class="widget">` + `.hd` header + widgetId) is structured, but everything inside the markup or the driving IIFE is opaque. AJV still validates the outer wrapper.
 
 **Artifact-style is the legitimate default for a one-off widget** (one slug, one topic, one gesture). The corpus today is one-off-dominated by design — most concepts get a bespoke figure, not a reused widget — and forcing every one-off into a sharp typed schema would either invent fake abstractions or block shipping. The wrapping pattern (slug + widgetId + artifact bytes) is enough to schema-gate the outer params, share the chrome, and surface the slug in registry audits.

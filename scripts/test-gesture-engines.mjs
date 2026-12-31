@@ -391,7 +391,6 @@ const CLASSIC_FAMILIES = new Set([
   'clickable-graph',
   'parametric-plot',
   'svg-illustration',
-  'declarative-host',
   'surface-viewer',
 ]);
 
