@@ -6,39 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What precisely distinguishes a reinforcement-learning problem from solving a Markov decision process by dynamic programming?",
+          "q": "What does a learner with $\\varepsilon=0$ do in the example with the machines?",
           "choices": [
-            "RL uses a discount factor and MDPs do not",
-            "In RL the transition kernel P and reward R are unknown and must be learned from sampled interaction",
-            "RL has no states, only actions",
-            "RL requires the environment to be deterministic"
+            "It always takes the best machine.",
+            "It always takes a random machine.",
+            "It always takes the machine with the best mean so far.",
+            "It never plays."
           ],
-          "answer": 1,
-          "explain": "An RL problem is an MDP whose model — the transition kernel $P(s'\\mid s,a)$ and reward $R(s,a)$ — is unknown. Value/policy iteration assume the model is given; RL instead learns optimal behaviour from sampled transitions $(s,a,r,s')$."
+          "answer": 2,
+          "explain": "This may be a bad machine that was lucky, or the only one that ever won."
+        },
+        {
+          "type": "numeric",
+          "q": "The rewards are $1,2,4$, and $\\gamma=\\frac12$. What is $G$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$1+\\frac12\\cdot2+\\frac14\\cdot4$."
         },
         {
           "type": "mcq",
-          "q": "Under an ε-greedy policy with ε = 0.1 in a state with 4 available actions, what is the probability the greedy (currently best) action is taken?",
+          "q": "What is unknown in reinforcement learning?",
           "choices": [
-            "0.10",
-            "0.90",
-            "0.925",
-            "0.25"
+            "The chances of the next state and of the rewards",
+            "One’s own actions",
+            "The present state",
+            "The number $\\gamma$"
           ],
-          "answer": 2,
-          "explain": "With probability $1-\\varepsilon=0.9$ you take the greedy action outright, and with probability $\\varepsilon=0.1$ you choose uniformly among all $4$ actions, which includes the greedy one with probability $1/4$. Total $= 0.9 + 0.1\\cdot\\tfrac14 = 0.9 + 0.025 = 0.925$."
+          "answer": 0,
+          "explain": "One learns only from what happens."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "One machine gives $0.8$ per round on average, the only other one $0.4$. A player knows the better one and still tries at random with $\\varepsilon=0.1$. What is the mean win per round?",
+          "answer": 0.78,
+          "tol": 0.001,
+          "explain": "$0.9\\cdot0.8+0.1\\cdot0.6$.",
+          "hint": "A random try takes each machine with the chance $\\frac12$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that correctly describes the exploration–exploitation tradeoff and the on/off-policy distinction.",
+          "type": "mcq",
+          "q": "Which change makes sense for the rule in the long run?",
           "choices": [
-            "Pure exploitation can lock onto a suboptimal action whose true value was never sampled",
-            "Off-policy methods can learn about a target policy while behaving under a different (exploratory) policy",
-            "On-policy methods evaluate and improve the same policy that generates the data",
-            "Exploration is unnecessary once any reward has been observed"
+            "Make $\\varepsilon$ larger with the time",
+            "Set $\\varepsilon=1$ after some time",
+            "Forget all means from time to time",
+            "Make $\\varepsilon$ smaller with the time, but not too fast"
           ],
-          "answer": [0, 1, 2],
-          "explain": "Exploitation alone risks committing to an action whose value estimate is high only by chance, so some exploration is needed for consistency. Off-policy learning separates the behaviour policy (which explores) from the target policy being learned; on-policy learning ties them together. Exploration stays necessary after the first reward — a single observed reward says nothing about untried alternatives."
+          "answer": 3,
+          "explain": "At the end one should mostly use the best machine, but each one must be tried often enough.",
+          "hint": "When is a random try most useful?"
         }
       ]
     },
@@ -46,35 +64,53 @@
       "title": "Monte Carlo prediction & control",
       "questions": [
         {
-          "type": "numeric",
-          "q": "An episode visits state $s$ then observes the reward sequence $r_1 = 1,\\ r_2 = 0,\\ r_3 = 2$ before terminating, with discount $\\gamma = 0.5$. What is the sampled return $G$ used to update $V(s)$?",
-          "answer": 1.5,
-          "tol": 0.001,
-          "explain": "$G = r_1 + \\gamma r_2 + \\gamma^2 r_3 = 1 + 0.5\\cdot 0 + 0.25\\cdot 2 = 1 + 0 + 0.5 = 1.5$. Monte Carlo uses this complete discounted return as its (unbiased) sample of $V^\\pi(s)$."
-        },
-        {
           "type": "mcq",
-          "q": "Why is the Monte Carlo estimate of $V^\\pi(s)$ — the average of sampled returns from $s$ — an unbiased estimator?",
+          "q": "When does the Monte Carlo method change the value of a state?",
           "choices": [
-            "Because it bootstraps from the current value estimates",
-            "Because each sampled return $G_t$ is itself a draw whose expectation given $s_t=s$ is exactly $V^\\pi(s)$",
-            "Because it requires knowing the transition kernel P",
-            "Because $\\gamma$ is set to 1"
+            "In each step",
+            "At the end of a journey",
+            "Before the journey",
+            "Never"
           ],
           "answer": 1,
-          "explain": "By definition $V^\\pi(s)=\\mathbb E_\\pi[G_t\\mid s_t=s]$, so each observed return is a sample whose mean is the target. Averaging samples is therefore unbiased — and crucially uses no model of $P$ or $R$. (Unlike TD, MC does not bootstrap.)"
+          "explain": "Only then the sum of all rewards is known."
         },
         {
+          "type": "numeric",
+          "q": "Three journeys through $s$ gave the sums $2$, $5$ and $8$ after the visit. What is the value of $s$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The mean of the three."
+        },
+        {
+          "type": "numeric",
+          "q": "How many times as many journeys does one need to make the typical error ten times smaller?",
+          "answer": 100,
+          "tol": 0.000001,
+          "explain": "The mean square error is $\\frac{\\sigma^2}n$, so the error falls like $\\frac1{\\sqrt n}$."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "What is the difference between first-visit and every-visit Monte Carlo for estimating $V^\\pi(s)$?",
+          "q": "In the row of five places, a journey starts at $C$ and visits $B$, $C$, $D$ and $E$, and wins. Which places get a new number $1$?",
           "choices": [
-            "First-visit averages the return only from the first time s is reached in each episode; every-visit averages from all visits",
-            "First-visit uses γ = 0 and every-visit uses γ = 1",
-            "First-visit is off-policy and every-visit is on-policy",
-            "There is no difference"
+            "Only $E$",
+            "$B$, $C$, $D$ and $E$",
+            "Only $C$",
+            "All five"
           ],
-          "answer": 0,
-          "explain": "First-visit MC averages the return following only the first occurrence of $s$ within each episode; every-visit MC averages the returns following every occurrence. Both converge to $V^\\pi(s)$ as the number of visits grows."
+          "answer": 1,
+          "explain": "All places on the journey, and $A$ was not on it.",
+          "hint": "Which places were visited?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is the variance of $G$ at the place $C$ of the row?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "explain": "$G$ is $0$ or $1$, each with the chance $\\frac12$.",
+          "hint": "What are the two possible sums?"
         }
       ]
     },
@@ -83,34 +119,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Apply one TD(0) update. Currently $V(s) = 2$ and $V(s') = 5$. The agent observes reward $r = 1$ on the transition $s \\to s'$, with $\\gamma = 0.9$ and step size $\\alpha = 0.1$. What is the TD error $\\delta = r + \\gamma V(s') - V(s)$?",
-          "answer": 3.5,
+          "q": "Let $V(s)=4$, $V(s')=6$, $r=1$ and $\\gamma=\\frac12$. What is the surprise $\\delta$?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "$1+\\frac12\\cdot6-4=0$."
+        },
+        {
+          "type": "numeric",
+          "q": "Now $\\delta=3$ and $\\alpha=0.1$. By how much does $V(s)$ change?",
+          "answer": 0.3,
           "tol": 0.001,
-          "explain": "$\\delta = r + \\gamma V(s') - V(s) = 1 + 0.9\\cdot 5 - 2 = 1 + 4.5 - 2 = 3.5$. The update is then $V(s)\\leftarrow V(s)+\\alpha\\delta = 2 + 0.1\\cdot 3.5 = 2.35$."
+          "explain": "By $\\alpha\\delta$."
         },
         {
           "type": "mcq",
-          "q": "What does it mean to say TD(0) 'bootstraps', and how does that contrast with Monte Carlo?",
+          "q": "What does temporal difference learning need after each step?",
           "choices": [
-            "TD waits for the episode to end; MC updates every step",
-            "TD updates toward a target r + γV(s′) built from its own current estimate; MC updates toward the full sampled return",
-            "TD requires the model P; MC does not",
-            "They are identical when γ = 0"
+            "The end of the journey",
+            "The chances of all steps",
+            "The best policy",
+            "The reward and the value of the next state"
+          ],
+          "answer": 3,
+          "explain": "$\\delta=r+\\gamma V(s')-V(s)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Two journeys: $A$, reward $0$, $B$, reward $2$, end. And $B$, reward $0$, end. Which value does $A$ get, if all mean surprises are $0$ and $\\gamma=1$?",
+          "choices": [
+            "$0$",
+            "$1$",
+            "$2$",
+            "$\\frac12$"
           ],
           "answer": 1,
-          "explain": "Bootstrapping means the update target $r+\\gamma V(s')$ reuses the current value estimate $V(s')$ rather than waiting for the actual return. Monte Carlo instead targets the complete sampled return $G_t$, which needs the episode to finish. This is the bias (TD) vs. variance (MC) tradeoff."
+          "explain": "$B$ is worth $\\frac{2+0}2=1$, and $A$ always leads to $B$ with the reward $0$.",
+          "hint": "First find the value of $B$."
         },
         {
           "type": "mcq",
-          "q": "At the true value function $V^\\pi$, what is the expected TD error $\\mathbb E[\\delta] = \\mathbb E[r + \\gamma V^\\pi(s') - V^\\pi(s)]$ for a transition out of state $s$ under policy π?",
+          "q": "Two journeys: $A$, reward $0$, $B$, reward $2$, end. And $B$, reward $0$, end. Which value does the Monte Carlo method give to $A$, with $\\gamma=1$?",
           "choices": [
-            "Strictly positive",
-            "Zero",
-            "Equal to γ",
-            "Undefined"
+            "$2$",
+            "$1$",
+            "$0$",
+            "$\\frac12$"
           ],
-          "answer": 1,
-          "explain": "The Bellman expectation equation says $V^\\pi(s)=\\mathbb E[r+\\gamma V^\\pi(s')]$, so $\\mathbb E[\\delta]=\\mathbb E[r+\\gamma V^\\pi(s')]-V^\\pi(s)=0$. The true value is exactly the TD fixed point: on average there is nothing left to correct."
+          "answer": 0,
+          "explain": "The only journey through $A$ got $2$.",
+          "hint": "Look only at the journeys through $A$."
         }
       ]
     },
@@ -119,34 +178,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Apply one Q-learning update. Currently $Q(s,a) = 4$. The agent takes $a$, gets reward $r = 2$, and lands in $s'$ where $Q(s',a_1') = 3$ and $Q(s',a_2') = 7$. With $\\gamma = 0.5$ and $\\alpha = 0.1$, what is the new $Q(s,a)$ after the update $Q(s,a) \\leftarrow Q(s,a) + \\alpha[r + \\gamma \\max_{a'} Q(s',a') - Q(s,a)]$?",
-          "answer": 4.15,
-          "tol": 0.001,
-          "explain": "The bootstrapped target uses $\\max_{a'}Q(s',a')=\\max(3,7)=7$: target $= r+\\gamma\\cdot 7 = 2 + 0.5\\cdot 7 = 5.5$. Then $Q(s,a)\\leftarrow 4 + 0.1\\,(5.5-4) = 4 + 0.1\\cdot 1.5 = 4.15$."
+          "q": "Let $r=1$, $\\gamma=\\frac12$, and $Q(s',\\cdot)$ has the values $2$, $6$ and $4$. Towards which number does Q-learning move $Q(s,a)$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$1+\\frac12\\cdot6$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $r=1$, $\\gamma=\\frac12$, and $Q(s',\\cdot)$ has the values $2$, $6$ and $4$. The learner uses SARSA and takes the action with the value $2$ next. Towards which number does it move $Q(s,a)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$1+\\frac12\\cdot2$."
         },
         {
           "type": "mcq",
-          "q": "What is the precise difference between the Q-learning and SARSA update targets?",
+          "q": "Why does Q-learning find the path along the cliff, although it falls down while learning?",
           "choices": [
-            "Q-learning uses $\\max_{a'} Q(s',a')$ (off-policy); SARSA uses $Q(s',a')$ for the action $a'$ actually taken next (on-policy)",
-            "Q-learning has no discount factor; SARSA does",
-            "SARSA uses the max and Q-learning uses the actual action",
-            "They differ only in the learning rate α"
-          ],
-          "answer": 0,
-          "explain": "Q-learning bootstraps off the greedy action $\\max_{a'}Q(s',a')$ regardless of what the behaviour policy does — off-policy. SARSA (state-action-reward-state-action) bootstraps off the action $a'$ the agent actually takes next under its current policy — on-policy."
-        },
-        {
-          "type": "mcq",
-          "q": "Q-learning's convergence to $Q^*$ is justified by stochastic-approximation theory. Which condition on the step sizes $\\alpha_t$ (Robbins–Monro) is required?",
-          "choices": [
-            "$\\alpha_t$ must be constant for all t",
-            "$\\sum_t \\alpha_t < \\infty$ and $\\sum_t \\alpha_t^2 = \\infty$",
-            "$\\sum_t \\alpha_t = \\infty$ and $\\sum_t \\alpha_t^2 < \\infty$",
-            "$\\alpha_t$ must increase over time"
+            "It does not see the falls.",
+            "It never takes random steps.",
+            "Its aim supposes that only best actions follow.",
+            "It likes risk."
           ],
           "answer": 2,
-          "explain": "The Robbins–Monro conditions $\\sum_t\\alpha_t=\\infty$ (steps large enough to reach anywhere) and $\\sum_t\\alpha_t^2<\\infty$ (steps shrink fast enough to average out sampling noise) make Q-learning a stochastic approximation to the fixed point of the Bellman-optimality operator — the same $\\gamma$-contraction that drives value iteration, now driven by samples."
+          "explain": "Without random steps the shortest path is safe."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which condition of the theorem fails if one never takes random steps?",
+          "choices": [
+            "$\\gamma\\lt1$",
+            "The rewards are bounded.",
+            "Each action is tried in each state infinitely often.",
+            "There are finitely many states."
+          ],
+          "answer": 2,
+          "explain": "Then some actions may never be tried, and nothing corrects their values.",
+          "hint": "Think of the players with $\\varepsilon=0$."
+        },
+        {
+          "type": "numeric",
+          "q": "A world without chance has $\\gamma=\\frac12$, and the largest error is $8$. How large can it be at most after each pair was visited three more times in full rounds, with $\\alpha=1$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Each round multiplies the bound by $\\gamma$: $8\\cdot\\frac18$.",
+          "hint": "What does one round do in the proof?"
         }
       ]
     },
@@ -154,40 +231,58 @@
       "title": "Function approximation",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "The 'deadly triad' names three ingredients whose combination can make value-based RL diverge. Select the three.",
+          "type": "mcq",
+          "q": "Why does one use a formula $V_w(s)$ and not a table?",
           "choices": [
-            "Bootstrapping (TD-style targets that reuse the current estimate)",
-            "Off-policy training (learning a target policy from data generated differently)",
-            "Function approximation (a parametric value function rather than a table)",
-            "Using a discount factor γ < 1"
+            "There are too many states for a table.",
+            "A formula is always exact.",
+            "A table cannot be changed.",
+            "A formula needs no data."
           ],
-          "answer": [0, 1, 2],
-          "explain": "The deadly triad is bootstrapping + off-policy training + function approximation. Each alone is fine; together the contraction guarantee can fail and the parameters can diverge. A discount $\\gamma<1$ is benign — indeed it is what makes the tabular operator a contraction."
+          "answer": 0,
+          "explain": "And what one learns about one state also helps for others."
+        },
+        {
+          "type": "numeric",
+          "q": "In the example with two places let $w=1$ and $\\gamma=\\frac12$. What is the surprise at the first place?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "$0+\\frac12\\cdot2-1=0$."
         },
         {
           "type": "mcq",
-          "q": "Why move from a tabular Q to a parametric $Q(s,a;w)$ with semi-gradient TD?",
+          "q": "When is learning with a linear formula sure to come to a limit?",
           "choices": [
-            "To guarantee convergence in every setting",
-            "To generalize value estimates across states when the state space is too large or continuous to enumerate",
-            "Because tables cannot store negative values",
-            "To eliminate the need for a reward signal"
+            "Always",
+            "Never",
+            "If one learns only at the first state",
+            "If one learns along the way that one really goes, with steps that become small in the right way"
           ],
-          "answer": 1,
-          "explain": "A lookup table needs one entry per state(-action), which is hopeless for large or continuous spaces. A parametric approximator shares parameters so that experience at one state informs nearby states — generalization, the same concern as empirical risk minimization in statistical learning. (It comes at the cost of the convergence guarantees the tabular case enjoys.)"
-        },
+          "answer": 3,
+          "explain": "This is the theorem of Tsitsiklis and Van Roy."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "Deep Q-networks (DQN) stabilize off-policy training with function approximation primarily by using:",
+          "q": "Which part of the proof needs that one learns at the states that one really visits?",
           "choices": [
-            "A larger discount factor",
-            "Experience replay and a slowly-updated target network",
-            "Removing the max operator",
-            "Switching to first-visit Monte Carlo"
+            "That $V$ is linear",
+            "That the rewards are $0$",
+            "That $\\gamma$ is positive",
+            "That $s'$ has the same distribution as $s$"
           ],
-          "answer": 1,
-          "explain": "DQN mitigates the deadly triad in practice with an experience-replay buffer (decorrelating samples and reusing data) and a separate target network whose weights are held fixed for many steps (stabilizing the bootstrap target). Neither removes the divergence risk in theory, but together they make deep value learning workable."
+          "answer": 3,
+          "explain": "Otherwise $E[V(s')^2]$ can be larger than $E[V(s)^2]$, as in the example.",
+          "hint": "Where are two means called equal?"
+        },
+        {
+          "type": "numeric",
+          "q": "In the example one learns only at the first place, with $w=1$, $\\alpha=0.1$ and $\\gamma=1$. What is $w$ after one step?",
+          "answer": 1.1,
+          "tol": 0.001,
+          "explain": "The surprise is $2-1=1$.",
+          "hint": "Compute $\\delta$ first."
         }
       ]
     },
@@ -196,39 +291,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The policy-gradient theorem gives $\\nabla_\\theta J(\\theta) = \\mathbb E_{\\pi_\\theta}[\\nabla_\\theta \\log \\pi_\\theta(a\\mid s)\\, Q^{\\pi_\\theta}(s,a)]$. What does REINFORCE use in place of $Q^{\\pi_\\theta}(s,a)$?",
+          "q": "What does one change in a policy gradient method?",
           "choices": [
-            "The known transition kernel P",
-            "The sampled (Monte Carlo) return $G_t$ from that state-action onward",
-            "The maximum over actions of Q",
-            "A fixed constant"
+            "The rewards",
+            "The numbers $\\theta$ in the policy",
+            "The states",
+            "The chances of the world"
           ],
           "answer": 1,
-          "explain": "REINFORCE is the Monte Carlo policy-gradient method: it replaces the unknown $Q^{\\pi_\\theta}(s,a)$ with the actual sampled return $G_t$, giving the unbiased estimator $\\nabla_\\theta\\log\\pi_\\theta(a_t\\mid s_t)\\,G_t$ that needs no model."
+          "explain": "One makes good actions more likely."
         },
         {
           "type": "mcq",
-          "q": "Subtracting a state-dependent baseline $b(s)$ to form $\\nabla_\\theta \\log \\pi_\\theta(a\\mid s)\\,[Q^{\\pi_\\theta}(s,a) - b(s)]$ has what effect on the gradient estimate?",
+          "q": "What does a number $b$ that does not depend on the action change?",
           "choices": [
-            "It introduces bias but lowers variance",
-            "It leaves the estimate unbiased and typically reduces its variance",
-            "It always increases the variance",
-            "It changes the optimal policy"
+            "The mean of the push",
+            "The variance of the push",
+            "Nothing at all",
+            "The best policy"
           ],
           "answer": 1,
-          "explain": "Because $\\mathbb E_a[\\nabla_\\theta\\log\\pi_\\theta(a\\mid s)\\,b(s)] = b(s)\\,\\nabla_\\theta\\sum_a\\pi_\\theta(a\\mid s)=b(s)\\,\\nabla_\\theta 1 = 0$, the baseline adds zero in expectation: the estimator stays unbiased. A well-chosen $b(s)$ (e.g. $\\approx V^{\\pi_\\theta}(s)$) shrinks the magnitude of the multiplier and so reduces variance."
+          "explain": "The mean stays the same."
         },
         {
+          "type": "numeric",
+          "q": "The chance of the first action is $p=0.8$, its reward is $5$ and $b=3$. How large is the push after this action?",
+          "answer": 0.4,
+          "tol": 0.001,
+          "explain": "$(5-3)\\cdot(1-0.8)$."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "What distinguishes an actor–critic method from plain REINFORCE?",
+          "q": "Why may one leave out the rewards before the time $t$?",
           "choices": [
-            "Actor–critic removes the policy and keeps only a value function",
-            "Actor–critic uses a learned value function (the critic) as the baseline / bootstrap, while the actor is the parameterized policy",
-            "Actor–critic requires a known model P",
-            "Actor–critic can only be applied to deterministic policies"
+            "They are not known.",
+            "They are always $0$.",
+            "They are too small.",
+            "The action at the time $t$ cannot change them, and their part has the mean $0$."
           ],
-          "answer": 1,
-          "explain": "Actor–critic keeps the parameterized policy (the actor) but replaces the Monte Carlo return with an estimate from a learned value function (the critic), which serves as the baseline and lets the actor update from incomplete episodes via bootstrapping — combining policy gradients with TD-style value learning."
+          "answer": 3,
+          "explain": "At the time $t$ they are fixed numbers, like $b$.",
+          "hint": "Look at the number $c$ in the proof."
+        },
+        {
+          "type": "numeric",
+          "q": "Two actions give $4$ and $8$. The first one has the chance $\\frac12$. For which $b$ is the variance of the push $0$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$(4-b)\\frac12=-(8-b)\\frac12$.",
+          "hint": "Both pushes must be equal."
         }
       ]
     }

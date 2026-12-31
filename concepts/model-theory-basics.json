@@ -11,7 +11,7 @@
         "fol-syntax",
         "fol-semantics"
       ],
-      "blurb": "A signature $\\sigma$ is a list of constant, function, and relation symbols with arities. A $\\sigma$-structure $\\mathfrak{A}=(A;c^{\\mathfrak{A}},f^{\\mathfrak{A}},R^{\\mathfrak{A}},\\ldots)$ interprets each symbol on a non-empty domain. Groups, ordered sets, graphs, and fields are all structures over the appropriate signature; model theory is the study of what first-order sentences see in them.",
+      "blurb": "A language is a list of constants, functions and relations. A structure is a nonempty set in which each symbol has a meaning. Its substructures are the nonempty subsets that contain the constants and are closed under the functions.",
       "tags": [
         "foundation"
       ]
@@ -24,7 +24,7 @@
         "mt-structures",
         "fol-semantics"
       ],
-      "blurb": "Two $\\sigma$-structures $\\mathfrak{A},\\mathfrak{B}$ are <em>elementarily equivalent</em>, written $\\mathfrak{A}\\equiv\\mathfrak{B}$, when they satisfy exactly the same first-order $\\sigma$-sentences. Elementary equivalence is much coarser than isomorphism: $(\\mathbb{Q},<)$ and $(\\mathbb{R},<)$ are elementarily equivalent but not isomorphic; $\\mathbb{N}$ and any non-standard model of arithmetic are elementarily equivalent by construction.",
+      "blurb": "Two structures are elementarily equivalent if each first-order sentence has the same answer in both. Isomorphic structures are. The orders $\\mathbb Q$ and $\\mathbb R$ are too, although they are not isomorphic. A theory is complete if all its models are equivalent.",
       "tags": [
         "foundation",
         "classification"
@@ -37,7 +37,7 @@
       "prereqs": [
         "mt-elementary-equivalence"
       ],
-      "blurb": "For finite structures the two notions coincide: $\\mathfrak{A}\\equiv\\mathfrak{B}$ implies $\\mathfrak{A}\\cong\\mathfrak{B}$, since the size and complete diagram pin down the isomorphism class. For infinite structures they part ways — Cantor's back-and-forth shows any two countable dense linear orders without endpoints are isomorphic, but $(\\mathbb{Q},<)\\equiv(\\mathbb{R},<)$ are non-isomorphic. The example $(\\mathbb{N},<)$ vs $(\\mathbb{Z},<)$ shows even elementary equivalence can fail.",
+      "blurb": "For finite structures, equivalent means isomorphic. For infinite ones it does not. By Cantor’s back and forth any two countable dense orders without ends are isomorphic, and so their theory is complete.",
       "tags": [
         "classification"
       ]
@@ -50,7 +50,7 @@
         "mt-elementary-equivalence",
         "fol-compactness"
       ],
-      "blurb": "An $n$-<em>type</em> over a parameter set $A$ is a maximal consistent set of formulas $p(x_1,\\ldots,x_n)$ with parameters from $A$ — a complete first-order description of an $n$-tuple. By compactness every type is realised in some elementary extension; a structure is $\\omega$-<em>saturated</em> if every type over a finite parameter set is already realised in it. Saturation is the model-theoretic analogue of compactness for spaces.",
+      "blurb": "The type of an element is everything that can be said about it with some parameters. In $(\\mathbb Q,\\lt)$ there are $2n+1$ types over $n$ parameters. An $\\omega$-saturated structure realizes each type over finitely many parameters.",
       "tags": [
         "foundation",
         "compactness"
@@ -63,7 +63,7 @@
       "prereqs": [
         "mt-elementary-equivalence"
       ],
-      "blurb": "The $n$-round EF game on structures $\\mathfrak{A},\\mathfrak{B}$ pits Spoiler — who picks elements trying to expose a difference — against Duplicator, who copies them across to preserve a partial isomorphism. Duplicator has a winning strategy in the $n$-round game iff $\\mathfrak{A}$ and $\\mathfrak{B}$ agree on every sentence of quantifier rank $\\le n$. EF games are the standard tool for proving non-definability results, e.g. that connectivity is not first-order definable on graphs.",
+      "blurb": "In a game with $k$ rounds one player shows differences and the other one hides them. The second player can always win exactly if no sentence with $k$ nested quantifiers separates the structures. So “connected” is not a first-order property.",
       "tags": [
         "foundation"
       ]
@@ -77,7 +77,7 @@
         "mt-elementary-equivalence",
         "field-extensions-basics"
       ],
-      "blurb": "ACF (algebraically closed fields) is a model-complete theory: every embedding between models is elementary, so first-order truth transfers freely along extensions. Compactness + the Lefschetz principle yield Ax–Grothendieck — every injective polynomial map $\\mathbb{C}^n\\to\\mathbb{C}^n$ is surjective — by reduction to algebraic closures of finite fields. These transfer principles are the standard model-theoretic tools used in algebraic geometry.",
+      "blurb": "Algebraically closed fields with the same characteristic are elementarily equivalent. So sentences move between $\\mathbb C$ and fields of large prime characteristic. This proves that each injective polynomial map from $\\mathbb C^n$ to itself is surjective.",
       "tags": [
         "classification"
       ]

@@ -1,47 +1,50 @@
 {
   "topic": "integrable-systems",
   "title": "Integrable systems",
-  "hero": "<section class=\"hero\">\n  <h1>Integrable systems</h1>\n  <p class=\"sub\">Exactly solvable nonlinearity: Liouville integrability and action-angle tori, KdV solitons, Lax pairs and isospectral flow, the inverse scattering transform, the Toda lattice, and the soliton zoo.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Integrable systems</h1>\n  <p class=\"sub\">Some systems move as regularly as the hands of a clock, and some waves pass through each other without harm. The reason is hidden: there are many numbers that never change. Here we find them as the eigenvalues of a matrix that moves.</p>\n</section>",
   "sections": [
     {
       "id": "integrability",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"integrability\">\n<h2>1. Liouville integrability and action-angle variables</h2>\n<p>Most Hamiltonian systems are chaotic. A rare and beautiful exception is an <strong>integrable</strong> system: one with $n$ degrees of freedom and $n$ independent conserved quantities $I_1,\\dots,I_n$ that are <em>in involution</em>, $\\{I_i,I_j\\}=0$. The <strong>Liouville–Arnold theorem</strong> says the common level sets are then $n$-dimensional tori, and there are <strong>action-angle</strong> coordinates $(I,\\theta)$ in which the dynamics is utterly simple: $\\dot I=0$, $\\dot\\theta=\\omega(I)$ — straight-line winding on a torus.</p>\n<p>The pendulum ($n=1$) already shows the picture: its energy $H=\\tfrac12 p^2-\\cos\\theta$ is the single integral, and the phase plane is foliated by its level curves — closed <em>libration</em> orbits inside, unbounded <em>rotation</em> orbits outside, separated by the <em>separatrix</em>. Each closed curve is a 1-torus carrying periodic motion.</p>\n"
+          "html": "<section id=\"integrability\">\n<h2>1. Motion on a torus</h2>\n<p>Most systems of mechanics cannot be solved by formulas, and many are chaotic. But some are as regular as a clock with several hands. Why? The simplest example has two hands that turn with fixed speeds. The state is a pair of angles, so it is a point of a square whose opposite sides are glued: a torus.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "soliton-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 240,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-int",
-            "svgId": "in-svg",
-            "outputId": "in-out",
-            "title": "Pendulum phase portrait: orbits as invariant tori",
-            "hint": "drag the energy",
-            "viewBox": "0 0 640 240",
-            "svgTitle": "Pendulum phase plane foliated by energy level sets",
-            "sliders": [
-              {
-                "id": "in-e",
-                "outId": "in-e-lbl",
-                "label": "energy $E$",
-                "min": -1,
-                "max": 2.4,
-                "step": 0.02,
-                "init": 0.4
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#in-svg'), out=$('#in-out');\n  const ev=$('#in-e'), eL=$('#in-e-lbl');\n  const cx=320, cy=140, sx=42, sy=70; // pixels per unit (theta in [-pi,pi]*?, p)\n  function render(){\n    svg.innerHTML='';\n    const E=+ev.value; eL.textContent='energy E = '+E.toFixed(2);\n    // pendulum H = p^2/2 - cos(theta) = E ; phase plane (theta,p)\n    const PX=function(th){ return cx + th*sx; };\n    const PY=function(p){ return cy - p*sy; };\n    // axes\n    svg.appendChild(SVG('line',{x1:PX(-Math.PI*1.6),y1:cy,x2:PX(Math.PI*1.6),y2:cy,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-110,x2:cx,y2:cy+110,stroke:'var(--line)'}));\n    // background level curves at several energies\n    const levels=[-0.6,0,0.6,1.0,1.6,2.4];\n    const curveFor=function(Elev,stroke,w){\n      // p = ± sqrt(2(Elev+cos theta)); sweep theta\n      const draw=function(sign){\n        let d='', started=false;\n        for(let th=-Math.PI*1.55; th<=Math.PI*1.55; th+=0.02){\n          const val=2*(Elev+Math.cos(th));\n          if(val<0){ started=false; continue; }\n          const p=sign*Math.sqrt(val);\n          d+=(started?'L':'M')+PX(th).toFixed(1)+' '+PY(p).toFixed(1)+' '; started=true;\n        }\n        if(d) svg.appendChild(SVG('path',{d:d,fill:'none',stroke:stroke,'stroke-width':w}));\n      };\n      draw(1); draw(-1);\n    };\n    for(const L of levels) curveFor(L,'var(--line)',1);\n    // separatrix E=1\n    curveFor(1.0,'var(--pink)',1.5);\n    // highlighted current level\n    curveFor(E,'var(--cyan)',2.5);\n    const lab=function(x,y,t,c){const e=SVG('text',{x:x,y:y,'font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(PX(Math.PI*1.6)-10,cy+16,'θ','var(--mute)'); lab(cx+8,cy-104,'p','var(--mute)');\n    let kind; if(Math.abs(E-1)<0.04) kind='the SEPARATRIX (E=1): the boundary orbit, infinite period';\n      else if(E<1) kind='LIBRATION: a closed orbit (1-torus) — the pendulum swings back and forth';\n      else kind='ROTATION: p never vanishes — the pendulum spins over the top';\n    out.textContent='pendulum  H(θ,p) = p²/2 − cos θ = E   (1 degree of freedom, 1 integral H)\\n'\n      +'the level set {H = E} is the cyan curve — an invariant 1-torus on which the motion is periodic (Liouville–Arnold)\\n'\n      +'→ '+kind;\n  }\n  ev.addEventListener('input',render); render();\n"
+            "widgetId": "w-is-torus",
+            "title": "Two hands of a clock",
+            "hint": "choose the ratio of the speeds and the time",
+            "figure": "torus",
+            "controls": "<div class=\"row\" id=\"to-w\" role=\"group\" aria-label=\"The ratio of the speeds\"><span class=\"small\">ratio:</span><button type=\"button\" data-v=\"b\">$\\frac32$</button><button type=\"button\" data-v=\"a\">$1$</button><button type=\"button\" data-v=\"c\">$\\sqrt2$</button></div><div class=\"row\"><label for=\"to-t\">time</label><input id=\"to-t\" type=\"range\" min=\"0\" max=\"48\" step=\"1\" value=\"1\" aria-label=\"The time, in quarters of a round\"><span id=\"to-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-int"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Now take a system with the coordinates $q_1,\\dots,q_n$, the momenta $p_1,\\dots,p_n$ and the energy $H(q,p)$. It moves by the <a href=\"./hamiltonians-classical-mechanics.html#hamilton-eq\">equations of Hamilton</a>, $\\dot q_i=\\frac{\\partial H}{\\partial p_i}$ and $\\dot p_i=-\\frac{\\partial H}{\\partial q_i}$. For two functions of the state the <strong><a href=\"./symplectic-manifolds.html#poisson\" data-auto-inline-link=\"1\" data-concept-id=\"sm-poisson-bracket\" data-blurb=\"The bracket $\\{f,g\\}=\\omega(X_f,X_g)$ is the speed with which $f$ changes along the motion of $g$. If $\\{f,H\\}=0$, then $f$ is conserved, and the motion of $f$ is a symmetry of $H$.\">Poisson bracket</a></strong> is <p style=\"text-align:center\">$\\displaystyle \\{F,G\\}=\\sum_i\\Bigl(\\frac{\\partial F}{\\partial q_i}\\frac{\\partial G}{\\partial p_i}-\\frac{\\partial F}{\\partial p_i}\\frac{\\partial G}{\\partial q_i}\\Bigr).$</p> (The page on Hamiltonian mechanics uses the opposite sign.) Along the motion $\\dot F=\\{F,H\\}$. So $F$ is conserved exactly if $\\{F,H\\}=0$.</p>\n<p>The system is called <strong>integrable</strong> if there are $n$ conserved functions $F_1=H,F_2,\\dots,F_n$ whose gradients are linearly independent (at almost all points) and with $\\{F_i,F_j\\}=0$ for all pairs.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Liouville and Arnold)<strong>.</strong> Let $M$ be a set on which all $F_i$ have fixed values and independent gradients. If $M$ is compact and connected, it is a torus with $n$ angles. One can choose the angles so that each of them turns with a constant speed.</div>\n<p><strong>Idea of the proof.</strong> We use each $F_i$ as an energy and let the state flow by its equations for the time $t_i$. Because all brackets are $0$, these $n$ flows stay in $M$, and their order does not matter. So each $(t_1,\\dots,t_n)$ in $\\mathbb R^n$ moves the points of $M$, and since the gradients are independent, one reaches every point of $M$ from one start. The vectors $t$ that bring the start back to itself form a lattice in $\\mathbb R^n$. As $M$ is compact, the lattice has $n$ independent vectors, and $\\mathbb R^n$ modulo such a lattice is a torus. The flow of $H$ is a straight line in $\\mathbb R^n$, so it is a line with constant speed on the torus. $\\square$</p>\n<p>So one needs as many conserved functions as there are degrees of freedom. For $n=1$ the energy is enough, for example for a pendulum. For a larger $n$ this is rare. In this page we shall meet systems with <em>infinitely</em> many.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "is-integrability",
+          "html": "<div class=\"quiz\" data-concept=\"is-integrability\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -49,12 +52,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integrable-systems.html#kdv\">Integrable systems</a> · The KdV equation and solitons</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "is-integrability",
-          "html": "<div class=\"quiz\" data-concept=\"is-integrability\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -67,40 +73,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kdv\">\n<h2>2. The KdV equation and solitons</h2>\n<p>Shallow water waves obey the <strong>Korteweg–de Vries</strong> equation</p>\n<p>$$u_t+6uu_x+u_{xxx}=0.$$</p>\n<p>The term $6uu_x$ steepens a wave (as in a breaking shock); the term $u_{xxx}$ disperses it. KdV is the exact balance, and it supports <strong>solitons</strong> $u=2\\kappa^2\\operatorname{sech}^2\\!\\big(\\kappa(x-4\\kappa^2t-x_0)\\big)$ — localized humps whose <em>speed $4\\kappa^2$ grows with amplitude $2\\kappa^2$</em>. In 1965 Zabusky and Kruskal found numerically that a tall soliton overtaking a short one passes straight through, both surviving intact up to a phase shift — particle-like behaviour that named the soliton and launched the field.</p>\n"
+          "html": "<section id=\"kdv\">\n<h2>2. A wave that does not break</h2>\n<p>In August 1834 John Scott Russell saw a single hump of water run along a canal. He followed it on his horse for more than a mile, and it hardly changed its shape. Usually waves spread or break. In shallow water one finds, after a choice of units and in a frame that moves along with long low waves, the equation of Korteweg and de Vries (1895): <p style=\"text-align:center\">$\\displaystyle u_t+6uu_x+u_{xxx}=0.$</p> Here $u(x,t)$ is the height of the water, and $u_t,u_x$ are its derivatives. The term $6uu_x$ makes high parts faster, so the wave becomes steep. The term $u_{xxx}$ makes it spread. Can the two be in balance?</p>\n<div class=\"ok\"><strong>Theorem.</strong> For each $\\kappa\\gt0$ the wave $u=2\\kappa^2\\operatorname{sech}^2\\bigl(\\kappa(x-4\\kappa^2t)\\bigr)$ solves the equation. (Here $\\operatorname{sech}y=\\frac1{\\cosh y}$.) Each other wave of a fixed shape that goes to $0$ on both sides, together with its derivatives, is one of these, moved to the side.</div>\n<p><strong>Proof.</strong> Put $u=f(y)$ with $y=x-ct$. The equation becomes $-cf'+6ff'+f'''=0$. We integrate once: $f''=cf-3f^2$. The constant is $0$ because $f$ and $f''$ go to $0$. We multiply by $2f'$ and integrate again: $f'^2=cf^2-2f^3=f^2(c-2f)$. So $c\\gt0$, and the highest point has $f=\\frac c2$. With $c=4\\kappa^2$ and $f=2\\kappa^2g^2$ this becomes $g'^2=\\kappa^2g^2(1-g^2)$, and $g=\\operatorname{sech}(\\kappa y)$ is the solution with $g(0)=1$. $\\square$</p>\n<p>So a higher wave is faster and narrower. What happens if a high wave catches up with a low one? The equation is not linear, so we cannot simply add them. In the figure the low wave has $\\kappa=1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "soliton-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 220,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-kdv",
-            "svgId": "kdv-svg",
-            "outputId": "kdv-out",
-            "title": "Two solitons: the tall one overtakes the short one",
-            "hint": "drag t through the collision",
-            "viewBox": "0 0 640 220",
-            "svgTitle": "Two KdV solitons of different amplitudes and speeds",
-            "sliders": [
-              {
-                "id": "kdv-t",
-                "outId": "kdv-t-lbl",
-                "label": "time $t$",
-                "min": -8,
-                "max": 8,
-                "step": 0.1,
-                "init": -5
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#kdv-svg'), out=$('#kdv-out');\n  const tv=$('#kdv-t'), tL=$('#kdv-t-lbl');\n  const W=640, xmin=-12, xmax=12, baseY=180;\n  const k1=1.0, k2=0.6; // taller (fast) and shorter (slow)\n  function render(){\n    svg.innerHTML='';\n    const t=+tv.value; tL.textContent='time t = '+t.toFixed(1);\n    const PX=function(x){ return 30+(x-xmin)*(W-60)/(xmax-xmin); };\n    const amp1=2*k1*k1, amp2=2*k2*k2, v1=4*k1*k1, v2=4*k2*k2;\n    const x1=v1*t-3, x2=v2*t+3;\n    const scale=26;\n    const PY=function(u){ return baseY-u*scale; };\n    const sol=function(k,amp,x0,stroke){\n      let d='';const N=400,dx=(xmax-xmin)/N;\n      for(let i=0;i<=N;i++){ const x=xmin+i*dx; const s=1/Math.cosh(k*(x-x0)); const u=amp*s*s; d+=(i?'L':'M')+PX(x).toFixed(1)+' '+PY(u).toFixed(1)+' '; }\n      svg.appendChild(SVG('path',{d:d,fill:'none',stroke:stroke,'stroke-width':2}));\n    };\n    svg.appendChild(SVG('line',{x1:PX(xmin),y1:baseY,x2:PX(xmax),y2:baseY,stroke:'var(--line)'}));\n    sol(k2,amp2,x2,'var(--violet)');\n    sol(k1,amp1,x1,'var(--cyan)');\n    const lab=function(x,y,tx,c){const e=SVG('text',{x:x,y:y,'font-size':12,fill:c});e.textContent=tx;svg.appendChild(e);};\n    lab(40,30,'cyan: tall soliton  κ=1.0, amp 2.0, speed 4.0','var(--cyan)');\n    lab(40,46,'violet: short soliton  κ=0.6, amp 0.72, speed 1.44','var(--violet)');\n    out.textContent='KdV solitons  u = 2κ² sech²(κ(x − 4κ²t − x₀)):  amplitude 2κ², speed 4κ² — taller means faster\\n'\n      +'tall soliton centre x₁ = '+x1.toFixed(2)+',   short soliton centre x₂ = '+x2.toFixed(2)+'\\n'\n      +'drag t through the collision: the fast soliton overtakes the slow one and both re-emerge with their exact shapes (only a phase shift). Shown as separate curves for clarity.';\n  }\n  tv.addEventListener('input',render); render();\n"
+            "widgetId": "w-is-waves",
+            "title": "Two waves on a canal",
+            "hint": "choose $\\kappa$ of the high wave and the time",
+            "figure": "waves",
+            "controls": "<div class=\"row\"><label for=\"wa-k\">$\\kappa$</label><input id=\"wa-k\" type=\"range\" min=\"5\" max=\"8\" step=\"1\" value=\"6\" aria-label=\"The number kappa of the high wave, in quarters\"><span id=\"wa-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wa-t\">time</label><input id=\"wa-t\" type=\"range\" min=\"-12\" max=\"12\" step=\"1\" value=\"-8\" aria-label=\"The time, in twentieths\"><span id=\"wa-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-kdv"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Zabusky and Kruskal saw this in 1965 on a computer. The waves go through each other, or perhaps they exchange their roles, and come out with the same shapes. They called such waves <strong>solitons</strong>, because they behave like particles. Only one trace is left: each wave is at another place than it would be alone. The high one has been moved forwards by $\\frac1{\\kappa}\\log\\frac{\\kappa+1}{\\kappa-1}$, and the low one backwards by $\\log\\frac{\\kappa+1}{\\kappa-1}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "is-kdv",
+          "html": "<div class=\"quiz\" data-concept=\"is-kdv\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -108,12 +117,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integrable-systems.html#lax\">Integrable systems</a> · Lax pairs and infinitely many conservation laws</div>\n    <div><a href=\"./integrable-systems.html#soliton-zoo\">Integrable systems</a> · The soliton zoo and integrable hierarchies</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "is-kdv",
-          "html": "<div class=\"quiz\" data-concept=\"is-kdv\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -126,40 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lax\">\n<h2>3. Lax pairs and infinitely many conservation laws</h2>\n<p>Why is KdV solvable? Lax’s insight: rewrite it as an <strong>isospectral deformation</strong> of a linear operator,</p>\n<p>$$\\dot L=[P,L]\\quad\\Longrightarrow\\quad L(t)=U(t)\\,L(0)\\,U(t)^{-1},$$</p>\n<p>a similarity transformation that <em>preserves the spectrum</em> of $L$. Every eigenvalue is thus a conserved quantity. For KdV the operator is precisely the Schrödinger operator $L=-\\partial_x^2-u(x,t)$, with $P=-4\\partial_x^3-6u\\partial_x-3u_x$; expanding $\\dot L=[P,L]$ regenerates the KdV equation and, through the spectral data, an infinite tower of conservation laws. The matrix demo shows the entries churning while the eigenvalues sit perfectly still.</p>\n"
+          "html": "<section id=\"lax\">\n<h2>3. Hidden numbers that stay</h2>\n<p>That two waves come out unchanged is no accident. Something must be conserved, and much more than the energy. Lax (1968) found a simple reason. We look at it first for the smallest possible example. The matrix <p style=\"text-align:center\">$\\displaystyle L=\\begin{pmatrix}a&b\\\\b&d\\end{pmatrix}\\quad\\text{moves by}\\quad\\dot a=2b^2,\\quad\\dot d=-2b^2,\\quad\\dot b=b(d-a).$</p> At the start $a=-0.6$, $b=0.8$ and $d=0.6$. All entries change. The figure can also compute the motion in steps: from each matrix it goes on for a short time $h$ in the direction given by the equations. This is the way of <a href=\"./ordinary-differential-equations.html\">Euler</a>, and it makes errors.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "soliton-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 240,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-lax",
-            "svgId": "lax-svg",
-            "outputId": "lax-out",
-            "title": "Isospectral flow: entries move, eigenvalues frozen",
-            "hint": "advance the flow",
-            "viewBox": "0 0 640 240",
-            "svgTitle": "A matrix evolving isospectrally with fixed eigenvalues",
-            "sliders": [
-              {
-                "id": "lax-t",
-                "outId": "lax-t-lbl",
-                "label": "flow time $t$",
-                "min": 0,
-                "max": 6.2832,
-                "step": 0.02,
-                "init": 0
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#lax-svg'), out=$('#lax-out');\n  const tv=$('#lax-t'), tL=$('#lax-t-lbl');\n  const lam=[3.0,1.0,-2.0]; // fixed eigenvalues\n  function render(){\n    svg.innerHTML='';\n    const t=+tv.value; tL.textContent='flow time t = '+t.toFixed(2);\n    // Build orthogonal Q(t) as product of three Givens rotations with t-dependent angles\n    const a1=0.7*t, a2=0.5*t+0.3, a3=0.9*t-0.2;\n    function givens(i,jj,ang){ const M=[[1,0,0],[0,1,0],[0,0,1]]; const c=Math.cos(ang),s=Math.sin(ang); M[i][i]=c;M[jj][jj]=c;M[i][jj]=-s;M[jj][i]=s; return M; }\n    function mul(A,B){ const C=[[0,0,0],[0,0,0],[0,0,0]]; for(let i=0;i<3;i++)for(let j=0;j<3;j++){let s=0;for(let k=0;k<3;k++)s+=A[i][k]*B[k][j];C[i][j]=s;} return C; }\n    function transpose(A){ return [[A[0][0],A[1][0],A[2][0]],[A[0][1],A[1][1],A[2][1]],[A[0][2],A[1][2],A[2][2]]]; }\n    let Q=mul(mul(givens(0,1,a1),givens(1,2,a2)),givens(0,2,a3));\n    const D=[[lam[0],0,0],[0,lam[1],0],[0,0,lam[2]]];\n    const L=mul(mul(Q,D),transpose(Q)); // L(t)=Q D Q^T, eigenvalues = lam (exact)\n    // draw matrix\n    const ox=90,oy=70,cw=78,ch=34;\n    const lab=function(x,y,t2,c,anc,sz){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'middle','font-size':sz||13,fill:c});e.textContent=t2;svg.appendChild(e);};\n    lab(ox+1.5*cw,oy-22,'L(t) = Q(t) D Q(t)ᵀ  (entries change…)','var(--cyan)');\n    for(let i=0;i<3;i++)for(let jj=0;jj<3;jj++){\n      lab(ox+jj*cw+cw/2, oy+i*ch+ch/2+4, L[i][jj].toFixed(2), 'var(--ink)');\n    }\n    // eigenvalue number line\n    const baseY=200, x0=80, x1=560;\n    const vmin=-3.5, vmax=3.5;\n    const EX=function(v){ return x0+(v-vmin)*(x1-x0)/(vmax-vmin); };\n    svg.appendChild(SVG('line',{x1:x0,y1:baseY,x2:x1,y2:baseY,stroke:'var(--line)'}));\n    for(const lv of lam){ svg.appendChild(SVG('circle',{cx:EX(lv),cy:baseY,r:6,fill:'var(--yellow)'})); lab(EX(lv),baseY+22,lv.toFixed(1),'var(--yellow)'); }\n    lab(320,baseY-16,'…but the eigenvalues (spectrum) stay fixed','var(--yellow)');\n    out.textContent='isospectral Lax flow  L̇ = [P, L]  ⇒  L(t) = Q(t) L(0) Q(t)ᵀ  (orthogonal conjugation)\\n'\n      +'the matrix entries evolve with t, yet the eigenvalues {3, 1, −2} are frozen\\n'\n      +'each conserved eigenvalue is a constant of motion — an integrable PDE gets infinitely many this way.';\n  }\n  tv.addEventListener('input',render); render();\n"
+            "widgetId": "w-is-lax",
+            "title": "A matrix that moves",
+            "hint": "choose the exact flow or a step, and the time",
+            "figure": "lax",
+            "controls": "<div class=\"row\" id=\"la-h\" role=\"group\" aria-label=\"The way of computing\"><span class=\"small\">steps:</span><button type=\"button\" data-v=\"exact\">exact</button><button type=\"button\" data-v=\"0.25\">$0.25$</button><button type=\"button\" data-v=\"0.1\">$0.1$</button><button type=\"button\" data-v=\"0.05\">$0.05$</button><button type=\"button\" data-v=\"0.01\">$0.01$</button></div><div class=\"row\"><label for=\"la-t\">time</label><input id=\"la-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"0\" aria-label=\"The time, in quarters\"><span id=\"la-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-lax"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The equations say $\\dot L=PL-LP$ with $P=\\begin{pmatrix}0&b\\\\-b&0\\end{pmatrix}$, as one checks by multiplying. This is a <strong>Lax pair</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If the matrices $L(t)$ and $P(t)$ satisfy $\\dot L=PL-LP$, then the eigenvalues of $L(t)$ do not change.</div>\n<p><strong>Proof.</strong> Let $U(t)$ be the solution of $\\dot U=PU$ with $U(0)=I$. It has an inverse, and $\\frac{d}{dt}U^{-1}=-U^{-1}P$. So <p style=\"text-align:center\">$\\displaystyle \\frac d{dt}\\bigl(U^{-1}LU\\bigr)=U^{-1}(-PL+\\dot L+LP)U=0.$</p> Therefore $L(t)=U(t)L(0)U(t)^{-1}$, and this matrix has the same eigenvalues as $L(0)$. $\\square$</p>\n<h3>The same for waves</h3>\n<p>For the equation of the canal the matrix is replaced by the operator of <a href=\"./schrodinger-equation.html\">Schrödinger</a> with the wave turned upside down as its potential: <p style=\"text-align:center\">$\\displaystyle L=-\\frac{d^2}{dx^2}-u(x,t),\\qquad P=-4\\frac{d^3}{dx^3}-6u\\frac d{dx}-3u_x.$</p> A computation shows that $PL-LP$ contains no derivatives. It is multiplication by $6uu_x+u_{xxx}$. And $\\dot L$ is multiplication by $-u_t$. So $\\dot L=PL-LP$ holds exactly if $u$ solves the equation!</p>\n<p>So all eigenvalues of $L$ are conserved, for each wave. From the other values of $L$ one gets an infinite list of conserved integrals. The first ones are <p style=\"text-align:center\">$\\displaystyle \\int u\\,dx,\\qquad\\int u^2\\,dx,\\qquad\\int\\bigl(u^3-\\tfrac12u_x^2\\bigr)dx.$</p></p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -168,7 +174,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integrable-systems.html#ist\">Integrable systems</a> · The inverse scattering transform</div>\n    <div><a href=\"./integrable-systems.html#toda\">Integrable systems</a> · The Toda lattice and finite-dimensional integrability</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -181,40 +195,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ist\">\n<h2>4. The inverse scattering transform</h2>\n<p>The <strong>inverse scattering transform</strong> (IST) is a nonlinear Fourier transform. Read the initial profile $u(x,0)$ as the potential of the Schrödinger operator $-\\partial_x^2-u$ and compute its <strong>scattering data</strong>: a reflection coefficient $r(k)$ on the continuous spectrum plus discrete eigenvalues $-\\kappa_n^2$ (bound states). The magic is that under KdV this data evolves <em>linearly and explicitly</em>; reconstructing $u(x,t)$ is then a (linear) Gelfand–Levitan–Marchenko integral equation.</p>\n<p>The dictionary is exact: each bound state is one soliton of amplitude $2\\kappa_n^2$, and a <strong>reflectionless</strong> potential ($r\\equiv0$) is a pure $N$-soliton solution. The Pöschl–Teller wells $-N(N+1)\\operatorname{sech}^2x$ are exactly reflectionless, with $N$ bound states at $E=-1,-4,\\dots,-N^2$.</p>\n"
+          "html": "<section id=\"ist\">\n<h2>4. Listen to the hump</h2>\n<p>Now we use the operator $L$ to solve the equation. We take a hump of water at the time $0$. Turned downwards it is a well for a quantum particle. The well has some <strong>bound states</strong>: solutions of $L\\psi=-\\kappa^2\\psi$ that go to $0$ on both sides. And a wave $e^{-ikx}$ that comes from the right is partly sent back by the well, as $r(k)\\,e^{ikx}$.</p>\n<p>By section 3 the numbers $\\kappa$ do not change with the time. Long after the start the solitons are far apart from each other. A soliton $2\\kappa^2\\operatorname{sech}^2(\\kappa x)$ has exactly one bound state, and its number is $\\kappa$. So we can see at the start how many solitons will come out, and how high they are. Try it for the humps $u=V\\operatorname{sech}^2x$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "soliton-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 240,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-ist",
-            "svgId": "ist-svg",
-            "outputId": "ist-out",
-            "title": "Reflectionless wells and their bound states",
-            "hint": "choose the soliton number",
-            "viewBox": "0 0 640 240",
-            "svgTitle": "Poschl-Teller reflectionless potential with N bound states",
-            "sliders": [
-              {
-                "id": "ist-n",
-                "outId": "ist-n-lbl",
-                "label": "soliton number $N$",
-                "min": 1,
-                "max": 4,
-                "step": 1,
-                "init": 2
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#ist-svg'), out=$('#ist-out');\n  const nv=$('#ist-n'), nL=$('#ist-n-lbl');\n  const W=640, xmin=-5, xmax=5;\n  function render(){\n    svg.innerHTML='';\n    const N=Math.round(+nv.value); nL.textContent='soliton number N = '+N;\n    const depth=N*(N+1); // Poschl-Teller -N(N+1) sech^2 x : reflectionless, N bound states E=-(N-j)^2\n    const baseY=45, eScale=170/depth; // autoscale so the deepest point fits for every N\n    const PX=function(x){ return 40+(x-xmin)*(W-70)/(xmax-xmin); };\n    const EY=function(E){ return baseY - E*eScale; }; // E negative -> below baseY... E<0 so -E*scale>0 downward\n    // potential curve V(x) = -depth sech^2 x\n    let d='';const M=400,dx=(xmax-xmin)/M;\n    for(let i=0;i<=M;i++){ const x=xmin+i*dx; const s=1/Math.cosh(x); const V=-depth*s*s; d+=(i?'L':'M')+PX(x).toFixed(1)+' '+EY(V).toFixed(1)+' '; }\n    svg.appendChild(SVG('line',{x1:PX(xmin),y1:EY(0),x2:PX(xmax),y2:EY(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('path',{d:d,fill:'none',stroke:'var(--violet)','stroke-width':2}));\n    const lab=function(x,y,t,c,anc){const e=SVG('text',{x:x,y:y,'text-anchor':anc||'start','font-size':12,fill:c});e.textContent=t;svg.appendChild(e);};\n    lab(PX(xmax)-4,EY(0)-6,'E=0','var(--mute)','end');\n    // bound state levels E_j = -(N-j)^2, j=0..N-1\n    let levels=[];\n    for(let kk=1;kk<=N;kk++){ const E=-(kk*kk); levels.push(E);\n      svg.appendChild(SVG('line',{x1:PX(-3.2),y1:EY(E),x2:PX(3.2),y2:EY(E),stroke:'var(--yellow)','stroke-dasharray':'5 3'}));\n      lab(PX(3.2)+4,EY(E)+4,'E = '+E,'var(--yellow)');\n    }\n    out.textContent='Pöschl–Teller well  V(x) = −N(N+1) sech²x = −'+depth+' sech²x  — a reflectionless potential (r(k) ≡ 0)\\n'\n      +'bound-state energies  −'+levels.map(function(e){return Math.abs(e);}).join(', −')+'   ('+N+' of them)\\n'\n      +'under KdV this evolves into a pure '+N+'-soliton solution: each bound state −κ² becomes a soliton of amplitude 2κ². No dispersive radiation, because there is no reflection.';\n  }\n  nv.addEventListener('input',render); render();\n"
+            "widgetId": "w-is-hump",
+            "title": "What is in a hump?",
+            "hint": "choose the height of the hump",
+            "figure": "hump",
+            "controls": "<div class=\"row\"><label for=\"hu-v\">$V$</label><input id=\"hu-v\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The height of the hump\"><span id=\"hu-v-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ist"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For $V=N(N+1)$ the operator $L=-\\frac{d^2}{dx^2}-V\\operatorname{sech}^2x$ has exactly the bound states $\\kappa=1,2,\\dots,N$, and no wave is sent back.</div>\n<p><strong>Proof.</strong> Let $L_N$ be this operator, and let $A=\\frac d{dx}+N\\tanh x$ and $A^*=-\\frac d{dx}+N\\tanh x$. We multiply out, using $\\tanh'=\\operatorname{sech}^2=1-\\tanh^2$: <p style=\"text-align:center\">$\\displaystyle A^*A=L_N+N^2,\\qquad AA^*=L_{N-1}+N^2.$</p> If $L_N\\psi=E\\psi$, then $L_{N-1}(A\\psi)=E(A\\psi)$, and $A^*$ goes back. So both operators have the same bound states, with one exception: those with $A\\psi=0$. This equation has the solution $\\psi=\\operatorname{sech}^Nx$, and for it $E=-N^2$. So each step from $N-1$ to $N$ adds the one state $\\kappa=N$. We begin with $L_0=-\\frac{d^2}{dx^2}$, which has no bound state. A wave $e^{ikx}$ of $L_0$ becomes a wave of $L_N$ by the maps $A^*$. Far away on both sides these only multiply $e^{ikx}$ by numbers. So no part of it runs back. $\\square$</p>\n<p>This is the way to solve the equation of the canal for each start that goes to $0$ fast enough (Gardner, Greene, Kruskal and Miura 1967):</p>\n<ol>\n<li>Find the numbers $\\kappa_n$ of the bound states, the size of each bound state far away, and the part $r(k)$ of each wave that is sent back.</li>\n<li>With the time the $\\kappa_n$ stay, and the other data are only multiplied by known factors: $r(k)$ by $e^{8ik^3t}$.</li>\n<li>Find the wave $u$ that belongs to the new data. This needs only a linear equation, that of Gelfand, Levitan and Marchenko.</li>\n</ol>\n<p>This is called the <strong>inverse scattering transform</strong>. It is like the <a href=\"./harmonic-analysis-fourier.html\">Fourier transform</a> for linear equations: we go to other data, where time is simple, and come back.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "is-ist",
+          "html": "<div class=\"quiz\" data-concept=\"is-ist\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -222,12 +239,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integrable-systems.html#soliton-zoo\">Integrable systems</a> · The soliton zoo and integrable hierarchies</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "is-ist",
-          "html": "<div class=\"quiz\" data-concept=\"is-ist\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -240,45 +260,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"toda\">\n<h2>5. The Toda lattice and finite-dimensional integrability</h2>\n<p>Integrability is not only a PDE phenomenon. The <strong>Toda lattice</strong> — point masses on a line coupled by exponential springs $V(r)=e^{-r}+r-1$ — is the discrete cousin of KdV and carries its own compression solitons. In Flaschka’s change of variables it becomes a <strong>Lax flow</strong> $\\dot L=[B,L]$ with $L$ a symmetric tridiagonal (Jacobi) matrix, so its eigenvalues are conserved and the finite lattice is Liouville integrable.</p>\n<p>The payoff reaches far: sampling this isospectral tridiagonal flow at integer times reproduces the <strong>QR algorithm</strong> for eigenvalues, and the same structures appear in random matrix theory. Integrable dynamics and numerical linear algebra are, surprisingly, the same story.</p>\n"
+          "html": "<section id=\"toda\">\n<h2>5. Particles that exchange their speeds</h2>\n<p>There is also a system with finitely many particles of this kind. Toda (1967) looked at particles on a line in which each one pushes its neighbours away with a force that falls off exponentially with the distance: <p style=\"text-align:center\">$\\displaystyle \\ddot q_i=e^{q_{i-1}-q_i}-e^{q_i-q_{i+1}}.$</p> For the first and the last particle the term with a missing neighbour is left out. In the figure three particles start at $-4$, $0$ and $4$. You choose their speeds.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "soliton-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 200,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-toda",
-            "svgId": "toda-svg",
-            "outputId": "toda-out",
-            "title": "A Toda soliton travelling along the chain",
-            "hint": "advance time",
-            "viewBox": "0 0 640 200",
-            "svgTitle": "A compression soliton moving along the Toda lattice",
-            "sliders": [
-              {
-                "id": "toda-t",
-                "outId": "toda-t-lbl",
-                "label": "time $t$",
-                "min": 0,
-                "max": 12,
-                "step": 0.1,
-                "init": 0
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#toda-svg'), out=$('#toda-out');\n  const tv=$('#toda-t'), tL=$('#toda-t-lbl');\n  const Np=14, W=640;\n  function render(){\n    svg.innerHTML='';\n    const t=+tv.value; tL.textContent='time t = '+t.toFixed(1);\n    const v=0.9; // soliton speed (sites per unit time)\n    const center=2 + v*t; // moving compression centre (site index)\n    const y=110;\n    // equilibrium spacing\n    const x0=40, dxeq=(W-80)/(Np-1);\n    const lab=function(x,yy,tx,c,anc){const e=SVG('text',{x:x,y:yy,'text-anchor':anc||'middle','font-size':12,fill:c});e.textContent=tx;svg.appendChild(e);};\n    // displacement: beads bunch toward the soliton centre; use derivative of a tanh kink as compression\n    const disp=function(n){ return -0.55*dxeq*Math.tanh(0.9*(n-center)); }; // sigmoid step => local compression\n    for(let n=0;n<Np;n++){\n      const x=x0+n*dxeq+disp(n);\n      const near=1/Math.cosh(0.9*(n-center));\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:5+3*near*near,fill:'var(--cyan)','fill-opacity':0.5+0.5*near*near}));\n    }\n    lab(W/2,40,'Toda lattice: a localized compression soliton travelling along the chain','var(--cyan)');\n    lab(W/2,y+44,'beads bunch up where the soliton is, then relax — moving at constant speed','var(--mute)');\n    out.textContent='Toda lattice: masses with exponential nearest-neighbour springs  V(r) = e^{−r} + r − 1\\n'\n      +'in Flaschka variables the dynamics is a Lax flow  L̇ = [B, L]  with L symmetric tridiagonal (Jacobi)\\n'\n      +'→ the eigenvalues of L are conserved, the finite lattice is Liouville integrable, and the same flow drives the QR eigenvalue algorithm.';\n  }\n  tv.addEventListener('input',render); render();\n"
+            "widgetId": "w-is-toda",
+            "title": "Three particles on a line",
+            "hint": "choose the speeds at the start",
+            "figure": "toda",
+            "controls": "<div class=\"row\"><label for=\"td-1\">blue</label><input id=\"td-1\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The speed of the lowest particle\"><span id=\"td-1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"td-2\">green</label><input id=\"td-2\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The speed of the middle particle\"><span id=\"td-2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"td-3\">orange</label><input id=\"td-3\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"-1\" aria-label=\"The speed of the highest particle\"><span id=\"td-3-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-toda"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let the particles come from far apart with $n$ different speeds. At the end they fly apart with the same $n$ speeds, in order: the lowest particle is the slowest and the highest one is the fastest.</div>\n<p><strong>Proof.</strong> Flaschka (1974) put $a_i=-\\frac12\\dot q_i$ and $b_i=\\frac12e^{(q_i-q_{i+1})/2}$. Let $L$ be the symmetric matrix with $a_1,\\dots,a_n$ on the diagonal and $b_1,\\dots,b_{n-1}$ on both sides of it, and let $P$ have the entries $b_i$ above and $-b_i$ below the diagonal. One checks that the equations of the particles are $\\dot L=PL-LP$. So the eigenvalues of $L$ are conserved. They are $n$ different numbers, as for each such matrix with all $b_i\\ne0$. The particles only push each other away, and it is known that all distances grow without end, for $t\\to\\infty$ and for $t\\to-\\infty$. Then all $b_i$ go to $0$, and $L$ becomes diagonal. So in both directions of time the numbers $-\\frac12\\dot q_i$ become the eigenvalues, and the speeds are the same set. For the distances to grow, the speeds must be in order from the lowest to the highest particle. $\\square$</p>\n<p>In the figure the particles do not come from very far away, so the rule holds up to a small error. The matrix of section 3 belongs to two particles.</p>\n<p>This flow sorts eigenvalues along the diagonal. Something similar is done by the most common way to compute eigenvalues, the <strong>QR algorithm</strong>: write a matrix as $QR$ with $Q$ orthogonal and $R$ upper triangular with a positive diagonal, take $RQ$, and repeat. Symes (1982) showed that both are the same: if one applies the QR algorithm to the matrix $e^{L(0)}$ and follows it for $k$ steps, one gets $e^{L(k)}$ for the flow at the time $k$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
           "concept": "is-toda",
           "html": "<div class=\"quiz\" data-concept=\"is-toda\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -291,63 +309,43 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"soliton-zoo\">\n<h2>6. The soliton zoo and integrable hierarchies</h2>\n<p>KdV has many integrable siblings, all solved by the Lax/IST machinery: the focusing <strong>nonlinear Schrödinger</strong> equation (bright envelope solitons in optics and deep water), <strong>sine-Gordon</strong> (topological kinks and oscillating breathers), and <strong>modified KdV</strong>. Each shares the defining features — a Lax pair, infinitely many conservation laws, and clean multi-soliton scattering.</p>\n<p>Moreover each equation is just one rung of an infinite <strong>hierarchy</strong> of commuting flows, generated by a <em>bi-Hamiltonian</em> (Magri) structure: two compatible Poisson brackets whose recursion operator manufactures the higher symmetries and conserved quantities. Integrability, once found, comes in towers.</p>\n"
+          "html": "<section id=\"soliton-zoo\">\n<h2>6. Other solitons</h2>\n<p>The equation of the canal is not the only one of its kind. Take a long row of pendulums on a common elastic wire. Each one is pulled down by its weight and turned by its neighbours. In the limit of very many small pendulums the angle $\\varphi(x,t)$ satisfies the <strong>sine-Gordon equation</strong> <p style=\"text-align:center\">$\\displaystyle \\varphi_{tt}-\\varphi_{xx}+\\sin\\varphi=0.$</p> Far away all pendulums hang down. But on the way from left to right the chain may have made a full turn.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "soliton-planes",
           "params": {
-            "interaction": "single-mode",
-            "svgWidth": 640,
-            "svgHeight": 200,
-            "outputInitial": "&nbsp;",
-            "widgetId": "w-zoo",
-            "svgId": "zoo-svg",
-            "outputId": "zoo-out",
-            "title": "The soliton gallery",
-            "hint": "pick an equation, scale κ",
-            "viewBox": "0 0 640 200",
-            "svgTitle": "Characteristic soliton profiles of four integrable equations",
-            "sliders": [
-              {
-                "id": "zoo-k",
-                "outId": "zoo-k-lbl",
-                "label": "parameter $\\kappa$",
-                "min": 0.4,
-                "max": 2,
-                "step": 0.05,
-                "init": 1
-              }
-            ],
-            "buttons": [
-              {
-                "id": "zoo-kdv",
-                "label": "KdV"
-              },
-              {
-                "id": "zoo-nls",
-                "label": "NLS"
-              },
-              {
-                "id": "zoo-sinegordon",
-                "label": "sine-Gordon"
-              },
-              {
-                "id": "zoo-mkdv",
-                "label": "mKdV"
-              }
-            ],
-            "bodyScript": "\n  const svg=$('#zoo-svg'), out=$('#zoo-out');\n  const kv=$('#zoo-k'), kL=$('#zoo-k-lbl');\n  let eq='KdV';\n  const W=640, xmin=-6, xmax=6, baseY=100;\n  function render(){\n    svg.innerHTML='';\n    const k=+kv.value; kL.textContent='parameter κ = '+k.toFixed(2);\n    const PX=function(x){ return 30+(x-xmin)*(W-60)/(xmax-xmin); };\n    let f, desc, prof;\n    if(eq==='KdV'){ f=function(x){ const s=1/Math.cosh(k*x); return 2*k*k*s*s; }; desc='KdV:  u = 2κ² sech²(κx)  — elevation soliton'; }\n    else if(eq==='NLS'){ f=function(x){ const s=1/Math.cosh(k*x); return k*s; }; desc='focusing NLS:  |ψ| = κ sech(κx)  — bright envelope soliton'; }\n    else if(eq==='sine-Gordon'){ f=function(x){ return (4*Math.atan(Math.exp(k*x)))/Math.PI - 1; }; desc='sine-Gordon kink:  u = 4 arctan(e^{κx})  (scaled) — a topological soliton 0→2π'; }\n    else { f=function(x){ const s=1/Math.cosh(k*x); return 2*k*s; }; desc='mKdV:  u = 2κ sech(κx)  — algebraic cousin of KdV'; }\n    // autoscale so the profile always fits within +/-72 px of the baseline\n    let maxabs=1e-6; for(let i=0;i<=400;i++){ const x=xmin+i*(xmax-xmin)/400; maxabs=Math.max(maxabs,Math.abs(f(x))); }\n    const sc=72/maxabs;\n    const PY=function(u){ return baseY-u*sc; };\n    svg.appendChild(SVG('line',{x1:PX(xmin),y1:baseY,x2:PX(xmax),y2:baseY,stroke:'var(--line)'}));\n    let d='';const M=400,dx=(xmax-xmin)/M;\n    for(let i=0;i<=M;i++){ const x=xmin+i*dx; d+=(i?'L':'M')+PX(x).toFixed(1)+' '+PY(f(x)).toFixed(1)+' '; }\n    svg.appendChild(SVG('path',{d:d,fill:'none',stroke:'var(--cyan)','stroke-width':2.5}));\n    out.textContent=desc+'\\n'\n      +'All four are integrable: each has a Lax pair / zero-curvature representation and is solved by the inverse scattering transform.\\n'\n      +'They share KdV’s structure — infinitely many conservation laws and clean multi-soliton interaction.';\n  }\n  ['KdV','NLS','sine-Gordon','mKdV'].forEach(function(name){ const id='zoo-'+name.toLowerCase().replace(/[^a-z]/g,''); const b=$('#'+id);\n    if(b) b.addEventListener('click',function(){ eq=name; document.querySelectorAll('[id^=zoo-]').forEach(function(x){ if(x.tagName==='BUTTON') x.classList.remove('active'); }); b.classList.add('active'); render(); }); });\n  const first=$('#zoo-kdv'); if(first) first.classList.add('active');\n  kv.addEventListener('input',render); render();\n"
+            "widgetId": "w-is-chain",
+            "title": "A row of pendulums",
+            "hint": "choose a wave and the time",
+            "figure": "chain",
+            "controls": "<div class=\"row\" id=\"ch-k\" role=\"group\" aria-label=\"The wave\"><button type=\"button\" data-v=\"one\">kink</button><button type=\"button\" data-v=\"two\">two kinks</button><button type=\"button\" data-v=\"pair\">kink and opposite</button><button type=\"button\" data-v=\"breather\">breather</button></div><div class=\"row\"><label for=\"ch-t\">time</label><input id=\"ch-t\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"-8\" aria-label=\"The time in steps\"><span id=\"ch-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-zoo"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A wave with one turn is called a <strong>kink</strong>. A kink at rest is $\\varphi=4\\arctan e^x$. A <strong>breather</strong> makes no turn: it swings at its place, for all times.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If the chain makes $n$ turns, its energy <p style=\"text-align:center\">$\\displaystyle E=\\int\\Bigl(\\tfrac12\\varphi_t^2+\\tfrac12\\varphi_x^2+1-\\cos\\varphi\\Bigr)dx$</p> is at least $8|n|$. A single kink at rest has the energy $8$.</div>\n<p><strong>Proof.</strong> We have $1-\\cos\\varphi=2\\sin^2\\frac\\varphi2$. For all numbers $\\frac12p^2+2s^2\\ge2|ps|$. So $E\\ge\\int2|\\sin\\frac\\varphi2|\\,|\\varphi_x|\\,dx$. While $\\varphi$ goes through one full turn, this integral grows by at least $\\int_0^{2\\pi}2\\sin\\frac\\varphi2\\,d\\varphi=8$. For equality we need $\\varphi_t=0$ and $\\varphi_x=2\\sin\\frac\\varphi2$, and $4\\arctan e^x$ satisfies this. $\\square$</p>\n<p>So a kink is stable for a simple reason: one cannot take the turn out with finite energy. This is a protection by shape. The solitons of the canal are protected in another way, by the conserved numbers. The sine-Gordon equation has both.</p>\n<table class=\"plain small\">\n<thead><tr><th>Equation</th><th>Where it occurs</th><th>Its solitons</th></tr></thead>\n<tbody>\n<tr><td>Korteweg–de Vries</td><td>shallow water</td><td>humps, the higher the faster</td></tr>\n<tr><td>sine-Gordon</td><td>pendulums, superconductors</td><td>kinks, breathers</td></tr>\n<tr><td>nonlinear Schrödinger equation</td><td>light in glass fibres, deep water</td><td>short packets of waves</td></tr>\n<tr><td>Toda</td><td>chains of particles</td><td>pushes that run along the chain</td></tr>\n</tbody></table>\n<p>All of them have a Lax pair. The three wave equations have infinitely many conserved functions $F_1,F_2,\\dots$ with $\\{F_i,F_j\\}=0$, and the chain of $n$ particles has $n$ of them. If one takes $F_3$ or $F_4$ as the energy, one gets a new equation with the same conserved functions. So each of these equations belongs to an infinite family, a <strong>hierarchy</strong>, in which all flows commute. Magri (1978) found a reason: there are two different Poisson brackets that fit together, and going from one to the other leads from each conserved function to the next.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
           "concept": "is-soliton-zoo",
           "html": "<div class=\"quiz\" data-concept=\"is-soliton-zoo\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -360,7 +358,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n<p>Integrable systems are a thin, exactly-solvable thread running through analysis, geometry, and algebra. The frontier is to recognize integrability when it hides — in random matrices, in the KPZ universality class, in supersymmetric gauge theory and the Bethe ansatz — and to understand the near-integrable regime where KAM theory governs the slow onset of chaos.</p>\n<ul>\n<li><a href=\"./hamiltonians-classical-mechanics.html#integrable\">Classical mechanics — integrable systems</a> — the Hamiltonian and action-angle setting this page builds on.</li>\n<li><a href=\"./partial-differential-equations.html#classification\">PDE — classification</a> — KdV and friends as dispersive nonlinear PDEs.</li>\n<li><a href=\"./schrodinger-equation.html#scattering\">Schrödinger equation — scattering</a> — the linear scattering problem the IST inverts.</li>\n<li><a href=\"./spectral-theory.html#self-adjoint\">Spectral theory — self-adjoint operators</a> — isospectral flows preserve exactly this spectrum.</li>\n<li><a href=\"./dynamical-systems.html#poincare\">Dynamical systems — Poincaré sections</a> — how integrability degrades into chaos under perturbation.</li>\n</ul>\n</section>\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<ul>\n<li>Energy, brackets and tori: <a href=\"./hamiltonians-classical-mechanics.html\">Hamiltonians and phase space</a>.</li>\n<li>What happens if a system is only almost integrable: <a href=\"./dynamical-systems.html\">dynamical systems</a>.</li>\n<li>Bound states and waves that are sent back: <a href=\"./schrodinger-equation.html#scattering\">the equation of Schrödinger</a>.</li>\n<li>Equations for waves: <a href=\"./partial-differential-equations.html\">partial differential equations</a>.</li>\n<li>Operators and their spectra: <a href=\"./spectral-theory.html\">spectral theory</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
