@@ -190,6 +190,7 @@ const STEPS = [
   { name: 'shadow-cells-unit', script: 'test-shadow-cells.mjs', fix: false },
   { name: 'field-charts-unit', script: 'test-field-charts.mjs', fix: false },
   { name: 'regression-charts-unit', script: 'test-regression-charts.mjs', fix: false },
+  { name: 'julia-charts-unit', script: 'test-julia-charts.mjs', fix: false },
   { name: 'weigh-cells-unit', script: 'test-weigh-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
