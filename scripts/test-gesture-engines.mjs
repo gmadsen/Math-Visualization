@@ -301,10 +301,8 @@ const BOOT_ONLY = [
   'belief-grid-localization',
   'build-a-formula',
   'complex-map-2d',
-  'eigenvector-explorer-2d',
   'functional-equation-mirror',
   'knot-crossing-toggle',
-  'osculating-circle-2d',
   'q-learning-grid-world',
   'sampling-box',
   'torus-orbit-explorer',
@@ -323,7 +321,6 @@ const CLASSIC_FAMILIES = new Set([
   'clickable-graph',
   'parametric-plot',
   'svg-illustration',
-  'surface-viewer',
 ]);
 
 // ---------------------------------------------------------------------------

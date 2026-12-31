@@ -229,12 +229,17 @@ const PAGES = [
     quiz: 'categories-morphisms',
   },
   {
-    // Geometry & topology. The 3D helper block (make3DDraggable) — rotating
-    // the Frenet-frame space curve — plus a surface-viewer slider.
+    // Differential geometry, on the teaching patterns, with the sphere of js/figures/holonomy-sphere.mjs.
     page: 'differential-geometry.html',
     interact: [
-      { widget: 'w-space', drag: 'svg', by: [160, 50] },
-      { widget: 'w-defect', range: '#df-lat' },
+      { widget: 'w-gu-curve', click: '#gu-c [data-v="w"]' },
+      { widget: 'w-gu-turn', range: '#gu-s' },
+      { widget: 'w-gu-patch', click: '#gu-f [data-v="t"]' },
+      { widget: 'w-gu-chart', drag: '[data-key="z0"]', by: [30, -30] },
+      { widget: 'w-gu-normal', range: '#gu-w' },
+      { widget: 'w-gu-paper', range: '#gu-b' },
+      { widget: 'w-gu-geodesic', click: '#gu-h [data-v="t"]' },
+      { widget: 'w-gu-triangle', drag: '[data-key="z0"]', by: [30, 0] },
       // The sphere's sliders, by mouse and by keyboard; no angle before the end; 180° has one right answer; at 90° a full turn.
       { widget: 'w-hol', range: '#w-hol-t', verify: holonomy(/^Progress(?!.*(?:Δ|Ω))/) },
       { widget: 'w-hol', keys: '#w-hol-t', press: ['End'], verify: holonomy(/^Loop complete.*90/) },
@@ -243,8 +248,10 @@ const PAGES = [
       { widget: 'w-hol', click: '.mv-commit-reveal', expect: 'Your prediction holds' },
       { widget: 'w-hol', keys: '#w-hol-theta', press: ['End'], verify: async (w) => assert(await w.locator('#w-hol-theta').inputValue() === '90' && await w.locator('#w-hol-theta-v').textContent() === '90°', 'the angle slider did not move to 90°') },
       { widget: 'w-hol', click: '#w-hol-play', verify: async (w) => { await w.locator('#w-hol-play').click(); await w.locator('#w-hol-t').press('End'); await holonomy(/points the same way as.*one full turn/)(w); } },
+      { widget: 'w-gu-profile', drag: '[data-key="r2"]', by: [0, 30] },
+      { widget: 'w-gu-half', drag: '[data-key="z0"]', by: [-30, 0] },
     ],
-    outcomes: ['prediction w-hol correct'],
+    outcomes: ['prediction w-hol correct', 'goal w-gu-profile#1 met'],
   },
   {
     // Analysis. Points moved in the plane by keys and by the mouse, a goal

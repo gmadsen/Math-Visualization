@@ -6,203 +6,175 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A local parametrization $\\mathbf{x}\\colon U\\subseteq\\mathbb{R}^2\\to S$ is regular at $q\\in U$ exactly when:",
+          "q": "When is a parametrization regular at a point?",
           "choices": [
-            "$\\mathbf{x}(q)$ is the origin",
-            "$\\mathbf{x}_u(q)$ and $\\mathbf{x}_v(q)$ are linearly independent (equivalently $\\mathbf{x}_u\\times\\mathbf{x}_v\\neq 0$)",
-            "$\\mathbf{x}$ is linear",
-            "$\\mathbf{x}_u(q)=\\mathbf{x}_v(q)$"
+            "If $x_u=x_v$",
+            "If $x_u\\cdot x_v=0$",
+            "If $x_u\\times x_v\\ne0$",
+            "If $x_u$ and $x_v$ have the length $1$"
           ],
-          "answer": 1,
-          "explain": "Regularity means $d\\mathbf{x}_q$ is injective, i.e. the two partial derivatives span a 2-plane; equivalently their cross product is nonzero."
+          "answer": 2,
+          "explain": "Then the two vectors span a plane, the tangent plane."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do the longitude and latitude fail at the north pole?",
+          "choices": [
+            "The vector $x_u$ is $0$ there",
+            "The sphere has a tip there",
+            "The latitude is $0$ there",
+            "The sphere has no tangent plane there"
+          ],
+          "answer": 0,
+          "explain": "If the longitude changes at the pole, the point does not move. The sphere itself is smooth there."
         },
         {
           "type": "numeric",
-          "q": "For the unit-speed circle $\\gamma(t)=(\\cos t,\\sin t)$ in the plane, what is the curvature $\\kappa$?",
-          "answer": 1,
+          "q": "Let $x(u,v)=(u,v,u^2+v^2)$. What is the third coordinate of $x_u$ at $u=3$, $v=1$?",
+          "answer": 6,
           "tol": 0.000001,
-          "explain": "A unit circle has $\\kappa=1/R=1$. In general $\\kappa=|\\ddot\\gamma|$ for a unit-speed planar curve, and here $|\\ddot\\gamma|=1$."
-        },
-        {
-          "type": "complex",
-          "q": "Let $\\mathbf{x}(u,v)=(u,v,u^2-v^2)$ (the saddle). At $(u,v)=(0,0)$, $\\mathbf{x}_u\\times\\mathbf{x}_v=(a,b,c)$. Give $a+bi$.",
-          "answer": [
-            0,
-            0
-          ],
-          "tol": 0.000001,
-          "explain": "$\\mathbf{x}_u=(1,0,2u)$, $\\mathbf{x}_v=(0,1,-2v)$. At $(0,0)$ the cross product is $(0,0,1)$, so $a=0,b=0$."
+          "explain": "$x_u=(1,0,2u)$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Frenet–Serret frame $(T,N,B)$ satisfies $T'=\\kappa N$, $N'=-\\kappa T+\\tau B$, $B'=-\\tau N$ for a unit-speed space curve. Which step in proving $B'$ is parallel to $N$ is the correct first step?",
+          "q": "For which $c$ does the theorem on $f=c$ not apply to $f=x^2+y^2-z^2$?",
           "choices": [
-            "Differentiate $B=T\\times N$ using the product rule for cross products and substitute $T'$ and $N'$",
-            "Use the fact that $B'=0$ for planar curves and extend by continuity",
-            "Note that $|B|=1$ implies $B\\cdot B'=0$, so $B'$ is perpendicular to $B$, hence in the span of $T$ and $N$; then show $B'\\cdot T=0$ by differentiating $B\\cdot T=0$",
-            "Define $\\tau=-B'\\cdot N$ by fiat without further justification"
+            "For every $c$",
+            "$c=1$",
+            "$c=-1$",
+            "$c=0$"
           ],
-          "answer": 2,
-          "hint": "Differentiate unit-length and orthogonality constraints to pin down the direction.",
-          "explain": "The clean argument: $|B|=1 \\Rightarrow B\\cdot B'=0$ (so $B'\\perp B$). Differentiating $B\\cdot T=0$ gives $B'\\cdot T+B\\cdot T'=B'\\cdot T+\\kappa B\\cdot N=B'\\cdot T=0$. Hence $B'$ is perpendicular to both $B$ and $T$, so $B'\\parallel N$, and we define $\\tau$ by $B'=-\\tau N$."
-        },
-        {
-          "type": "numeric",
-          "q": "The helix $\\gamma(t)=(\\cos t,\\sin t,t)/\\sqrt{2}$ is unit-speed. Its curvature $\\kappa=|\\gamma''|$. Compute $\\kappa$ (give an exact decimal or fraction).",
-          "answer": 0.7071067811865476,
-          "tol": 0.000001,
-          "hint": "Differentiate twice and use the helix formula $\\kappa = a/(a^2+b^2)$.",
-          "explain": "$\\gamma'(t)=(-\\sin t,\\cos t,1)/\\sqrt{2}$ has $|\\gamma'|=1$ (unit-speed). Differentiating: $\\gamma''(t)=(-\\cos t,-\\sin t,0)/\\sqrt{2}$. Then $|\\gamma''|=\\sqrt{\\cos^2t+\\sin^2t}/\\sqrt{2}=1/\\sqrt{2}\\approx 0.7071$. For a helix $(a\\cos t,a\\sin t,bt)$ the curvature formula is $\\kappa=a/(a^2+b^2)$; here after arc-length reparametrization $a=b=1/\\sqrt{2}$, giving $\\kappa=(1/\\sqrt{2})/(1/2+1/2)=1/\\sqrt{2}$."
+          "answer": 3,
+          "explain": "The gradient $(2x,2y,-2z)$ is $0$ only at the origin, and there $f=0$. The set $f=0$ is a cone with a tip.",
+          "hint": "Where is the gradient $0$?"
         },
         {
           "type": "mcq",
-          "q": "Which of these surfaces CANNOT be given an atlas of regular parametrizations as a smooth surface in $\\mathbb{R}^3$?",
+          "q": "The torus has a regular parametrization by two angles, defined on the whole plane. Why is it not a parametrization of the whole torus in the sense of our definition?",
           "choices": [
-            "The unit sphere $S^2$",
-            "The torus of revolution",
-            "The cone $\\{(x,y,z):z=\\sqrt{x^2+y^2}\\}$ including the apex $(0,0,0)$",
-            "An open hemisphere"
+            "The two arrows are parallel somewhere",
+            "It is not injective, because the angles repeat",
+            "It does not reach every point",
+            "It is not smooth"
           ],
-          "answer": 2,
-          "hint": "Look for a singular point where the tangent plane collapses.",
-          "explain": "At the apex of the cone, any attempted parametrization $\\mathbf{x}$ has $\\mathbf{x}_u\\times\\mathbf{x}_v=0$, so the regularity condition fails. The cone with its apex removed is a smooth surface, but the full cone (apex included) is not."
+          "answer": 1,
+          "explain": "Each angle repeats after $2\\pi$. On smaller regions it is a homeomorphism onto its image.",
+          "hint": "What happens if we add $2\\pi$ to an angle?"
         }
       ]
     },
     "first-second-fundamental": {
-      "title": "First and second fundamental forms",
+      "title": "The first fundamental form",
       "questions": [
         {
           "type": "mcq",
-          "q": "The first fundamental form $I=E\\,du^2+2F\\,du\\,dv+G\\,dv^2$ encodes:",
+          "q": "What can we compute from $E,F,G$ alone?",
           "choices": [
-            "the way $S$ bends in $\\mathbb{R}^3$",
-            "intrinsic lengths, angles, and areas on $S$",
-            "the Euler characteristic of $S$",
-            "only the orientation of $S$"
+            "The distance of the surface from the origin",
+            "The lengths of curves on the surface",
+            "The normal vector",
+            "The principal curvatures"
           ],
           "answer": 1,
-          "explain": "$I$ is the restricted Euclidean inner product on each tangent plane — it determines intrinsic length, angle, and area. Bending information lives in the second fundamental form."
+          "explain": "Lengths, angles and areas depend only on the first fundamental form."
         },
         {
           "type": "numeric",
-          "q": "For the cylinder $\\mathbf{x}(u,v)=(\\cos u,\\sin u,v)$, compute $E\\cdot G-F^2$.",
+          "q": "On the unit sphere, at the latitude of $60$ degrees, how many degrees of a great circle is one degree of longitude worth?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "$\\cos60^\\circ=\\frac12$."
+        },
+        {
+          "type": "mcq",
+          "q": "$E=4$, $F=0$, $G=9$ at a point. What is the factor for areas?",
+          "choices": [
+            "$36$",
+            "$6$",
+            "$5$",
+            "$13$"
+          ],
           "answer": 1,
-          "tol": 0.000001,
-          "explain": "$\\mathbf{x}_u=(-\\sin u,\\cos u,0)$, $\\mathbf{x}_v=(0,0,1)$, so $E=1$, $G=1$, $F=0$ and $EG-F^2=1$."
-        },
-        {
-          "type": "numeric",
-          "q": "For the sphere of radius $3$ with $\\mathbf{x}(u,v)=(3\\sin u\\cos v,3\\sin u\\sin v,3\\cos u)$, compute $E$ at any $(u,v)$.",
-          "answer": 9,
-          "tol": 0.000001,
-          "explain": "$\\mathbf{x}_u=(3\\cos u\\cos v,3\\cos u\\sin v,-3\\sin u)$, so $E=\\mathbf{x}_u\\cdot\\mathbf{x}_u=9\\cos^2u+9\\sin^2u=9$. For radius $R$, $E=R^2$."
+          "explain": "$\\sqrt{EG-F^2}=\\sqrt{36}=6$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Two surfaces have identical first fundamental forms (they are locally isometric). Which conclusion is definitely NOT warranted?",
+          "q": "A cylinder with the radius $1$ has $x(u,v)=(\\cos u,\\sin u,v)$. What is its first fundamental form?",
           "choices": [
-            "They have the same Gaussian curvature $K$ at corresponding points",
-            "Geodesics on one correspond to geodesics on the other",
-            "They have the same second fundamental form, hence the same mean curvature $H$",
-            "The Gauss–Bonnet integrals $\\int K\\,dA$ over corresponding compact regions are equal"
+            "$E=1,\\ F=0,\\ G=1$",
+            "$E=\\cos^2u,\\ F=0,\\ G=1$",
+            "$E=0,\\ F=1,\\ G=0$",
+            "$E=1,\\ F=u,\\ G=v$"
           ],
-          "answer": 2,
-          "hint": "Separate intrinsic invariants from those that need the embedding.",
-          "explain": "Theorema Egregium guarantees $K$ is intrinsic (determined by $I$ alone), and geodesics are also intrinsic. But the second fundamental form and mean curvature $H$ depend on the embedding — the classic example is a cylinder (locally isometric to a plane, $K=0$) yet $H=1/2\\neq 0$."
-        },
-        {
-          "type": "numeric",
-          "q": "For the torus $\\mathbf{x}(u,v)=((R+r\\cos u)\\cos v,(R+r\\cos u)\\sin v,r\\sin u)$ with $R=3,r=1$, compute $F=\\mathbf{x}_u\\cdot\\mathbf{x}_v$ at $(u,v)=(0,0)$.",
           "answer": 0,
-          "tol": 0.000001,
-          "hint": "The torus parametrization yields orthogonal coordinate curves.",
-          "explain": "$\\mathbf{x}_u=(-r\\sin u\\cos v,-r\\sin u\\sin v,r\\cos u)$ and $\\mathbf{x}_v=(-(R+r\\cos u)\\sin v,(R+r\\cos u)\\cos v,0)$. Their dot product is $r\\sin u(R+r\\cos u)\\sin v\\cos v - r\\sin u(R+r\\cos u)\\sin v\\cos v+0=0$ for all $(u,v)$, confirming $F=0$ everywhere on the torus."
+          "explain": "$x_u=(-\\sin u,\\cos u,0)$ and $x_v=(0,0,1)$. It is the same as for the flat plane.",
+          "hint": "Compute $x_u$ and $x_v$."
         },
         {
           "type": "numeric",
-          "q": "For the saddle $\\mathbf{x}(u,v)=(u,v,u^2-v^2)$, the second fundamental form coefficients at $(0,0)$ are $e=\\mathbf{x}_{uu}\\cdot\\mathbf{n}$, $f=\\mathbf{x}_{uv}\\cdot\\mathbf{n}$, $g=\\mathbf{x}_{vv}\\cdot\\mathbf{n}$. Compute $eg-f^2$ (which equals $K\\cdot(EG-F^2)$).",
-          "answer": -4,
-          "tol": 0.000001,
-          "hint": "Second derivatives of the saddle give opposite-sign principal curvatures.",
-          "explain": "At $(0,0)$: $\\mathbf{n}=(0,0,1)$ (unit normal from $\\mathbf{x}_u\\times\\mathbf{x}_v=(0,0,1)$). $\\mathbf{x}_{uu}=(0,0,2)$, $\\mathbf{x}_{uv}=(0,0,0)$, $\\mathbf{x}_{vv}=(0,0,-2)$. So $e=2$, $f=0$, $g=-2$, giving $eg-f^2=2\\cdot(-2)-0=-4$. Since $EG-F^2=1$ here, $K=-4$."
+          "q": "What is the area of the part of the unit sphere with a latitude between $0$ and $30$ degrees? Give it as a multiple of $\\pi$.",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$2\\pi\\int_0^{\\pi/6}\\cos v\\,dv=2\\pi\\cdot\\frac12=\\pi$.",
+          "hint": "The area element is $\\cos v\\,du\\,dv$."
         }
       ]
     },
     "gauss-map": {
-      "title": "Gauss map and shape operator",
+      "title": "Gauss map and Gaussian curvature",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the Gaussian curvature of a sphere with the radius $2$?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "explain": "Both principal curvatures have the absolute value $\\frac12$, and the product is $\\frac14$."
+        },
+        {
           "type": "mcq",
-          "q": "The shape operator $S_p = -dN_p$ on $T_pS$ is:",
+          "q": "$\\kappa_1=3$ and $\\kappa_2=-1$. What kind of point is this?",
           "choices": [
-            "skew-adjoint with respect to $I$, hence has purely imaginary eigenvalues",
-            "self-adjoint with respect to $I$, hence diagonalizable with real eigenvalues (the principal curvatures)",
-            "always a scalar multiple of the identity",
-            "nilpotent when $K\\neq 0$"
+            "A point as on an egg",
+            "A point as on a tube",
+            "A flat point",
+            "A saddle point"
           ],
-          "answer": 1,
-          "hint": "The shape operator $S_p$ is self-adjoint for the first fundamental form. What does the spectral theorem say about such an operator?",
-          "explain": "Differentiating $\\langle N,\\mathbf{x}_u\\rangle=\\langle N,\\mathbf{x}_v\\rangle=0$ shows $S_p$ is self-adjoint for $I$, so it diagonalizes over $\\mathbb{R}$ with eigenvalues $k_1\\ge k_2$ (the principal curvatures) along orthogonal principal directions."
+          "answer": 3,
+          "explain": "$K=-3\\lt0$."
         },
         {
           "type": "numeric",
-          "q": "On the round sphere of radius $R$ the Gauss map is $\\mathbf{n}(p)=p/R$, so $S_p=(1/R)\\,\\mathrm{id}$. Give the Gaussian curvature $K=\\det S_p$ when $R=3$.",
-          "answer": 0.1111111111111111,
+          "q": "$\\kappa_1=2$ and $\\kappa_2=6$. What is the normal curvature in the direction with the angle of $45$ degrees?",
+          "answer": 4,
           "tol": 0.000001,
-          "explain": "Both principal curvatures equal $1/R$, so $K=k_1k_2=1/R^2$. For $R=3$, $K=1/9\\approx 0.1111$."
-        },
-        {
-          "type": "mcq",
-          "q": "For a cylinder of radius $1$, the image of the Gauss map $\\mathbf{n}:S\\to S^2$ is:",
-          "choices": [
-            "a single point (the cylinder is flat-looking)",
-            "the whole sphere $S^2$",
-            "a great circle on $S^2$ (the equator)",
-            "two antipodal points"
-          ],
-          "answer": 2,
-          "explain": "On a cylinder the unit normal always lies in the horizontal plane, so $\\mathbf{n}$ traces out a great circle. The image has measure zero on $S^2$, consistent with $K\\equiv 0$."
+          "explain": "$2\\cdot\\frac12+6\\cdot\\frac12=4$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Gauss map area-distortion formula says the area of the Gauss map image $\\mathbf{n}(R)$ for a region $R\\subset S$ equals $\\int_R |K|\\,dA$ when $K$ does not change sign. For a compact surface where $K>0$ everywhere, which statement follows?",
+          "q": "The Gauss map of a surface has all its values on one great circle. What is $K$?",
           "choices": [
-            "The Gauss map is injective, so the surface must be a sphere",
-            "The total area of the Gauss map image (counted with multiplicity) equals $\\int_S K\\,dA = 2\\pi\\chi(S)$, which by Gauss–Bonnet equals $4\\pi$ for a convex surface homeomorphic to $S^2$",
-            "The Gauss map image has area exactly $4\\pi$ for any $K>0$ surface regardless of genus",
-            "The mean curvature $H$ must equal $K$ everywhere"
+            "$K=0$ everywhere",
+            "$K=1$ everywhere",
+            "$K\\lt0$ everywhere",
+            "We can't say"
           ],
-          "answer": 1,
-          "hint": "Couple Gauss-map degree to Gauss–Bonnet on a convex genus-zero surface.",
-          "explain": "For a convex closed surface ($K>0$), the Gauss map is a local diffeomorphism onto $S^2$. The total area counted with multiplicity is $\\int_S K\\,dA$. By Gauss–Bonnet this equals $2\\pi\\chi(S)=4\\pi$ for a genus-0 surface, matching the area of $S^2$ itself and confirming the Gauss map is degree 1."
+          "answer": 0,
+          "explain": "Then $dn$ sends the tangent plane to a line, so its determinant is $0$. An example is the tube.",
+          "hint": "What is the area of the image?"
         },
         {
           "type": "numeric",
-          "q": "For a surface with principal curvatures $k_1=3$ and $k_2=-1$, compute the mean curvature $H=(k_1+k_2)/2$.",
-          "answer": 1,
+          "q": "A surface has $H=3$ and $K=5$ at a point. What is the larger principal curvature?",
+          "answer": 5,
           "tol": 0.000001,
-          "hint": "Mean curvature is the average of principal curvatures.",
-          "explain": "$H=(k_1+k_2)/2=(3+(-1))/2=2/2=1$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which is the correct logical chain establishing that $K = eg - f^2$ (using second-fundamental-form coefficients) equals the determinant of the shape operator in the $\\{\\mathbf{x}_u,\\mathbf{x}_v\\}$ basis?",
-          "choices": [
-            "Write $S_p(\\mathbf{x}_u)=-N_u$ and $S_p(\\mathbf{x}_v)=-N_v$; express $N_u,N_v$ in the basis $\\{\\mathbf{x}_u,\\mathbf{x}_v\\}$ using the inverse of the metric matrix $(g_{ij})$; then $\\det(S_p)=\\det(g^{-1}\\cdot II)=(eg-f^2)/(EG-F^2)$, and $K=\\det S_p$",
-            "Directly compute $\\det S_p = e\\cdot g - f^2$ without dividing by $EG-F^2$",
-            "Set $K=H^2-(k_1-k_2)^2/4$ and substitute numerical values",
-            "Use Theorema Egregium to bypass the second fundamental form entirely"
-          ],
-          "answer": 0,
-          "hint": "Write the shape operator as metric-inverse times second fundamental form.",
-          "explain": "The shape operator in coordinate basis satisfies $[S_p]=(g_{ij})^{-1}(h_{ij})$ where $h_{ij}$ are the second-fundamental-form coefficients. Its determinant is $\\det(g^{-1})\\det(h)=(eg-f^2)/(EG-F^2)$. For an orthonormal eigenbasis $K=k_1 k_2=\\det(S_p)$, confirming the formula."
+          "explain": "$\\kappa_1+\\kappa_2=6$ and $\\kappa_1\\kappa_2=5$. So the two are $1$ and $5$.",
+          "hint": "You know the sum and the product."
         }
       ]
     },
@@ -211,65 +183,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Theorema Egregium says Gaussian curvature $K$ is:",
+          "q": "In which direction does a geodesic bend, seen from space?",
           "choices": [
-            "always zero on a compact surface",
-            "determined by the first fundamental form alone (an intrinsic invariant)",
-            "equal to the mean curvature",
-            "determined by the embedding in $\\mathbb{R}^3$ only"
+            "To the left",
+            "In the direction of its velocity",
+            "In the direction of the normal of the surface, or not at all",
+            "Towards the center of the space"
           ],
+          "answer": 2,
+          "explain": "On the surface it turns neither to the left nor to the right."
+        },
+        {
+          "type": "mcq",
+          "q": "Which curves are geodesics on the sphere?",
+          "choices": [
+            "All circles",
+            "The circles of constant latitude",
+            "The great circles",
+            "The curves of shortest height"
+          ],
+          "answer": 2,
+          "explain": "Of the circles of constant latitude only the equator is one."
+        },
+        {
+          "type": "numeric",
+          "q": "A body is turned around an axis. A geodesic starts at the distance $2$ from the axis with the angle of $60$ degrees to the circle there. What is the smallest distance to the axis that it can reach?",
           "answer": 1,
-          "explain": "Gauss's remarkable theorem: $K$ is computable from $(E,F,G)$ and their derivatives alone, so it is an isometric invariant — intrinsic."
-        },
-        {
-          "type": "numeric",
-          "q": "On the sphere of radius $R$, the Gaussian curvature is constant. Compute $K$ when $R=2$.",
-          "answer": 0.25,
-          "tol": 0.000001,
-          "explain": "For a round sphere of radius $R$, $K=1/R^2$. With $R=2$ that is $1/4=0.25$."
-        },
-        {
-          "type": "numeric",
-          "q": "A geodesic triangle on the unit sphere has interior angles $\\pi/2,\\pi/2,\\pi/2$. By Gauss–Bonnet, its area equals the angle excess. What is the area?",
-          "answer": 1.5707963267948966,
-          "tol": 0.000001,
-          "explain": "Angle sum is $3\\pi/2$; excess over $\\pi$ is $\\pi/2$. On the unit sphere $K=1$, so area $=\\int K\\,dA=\\pi/2\\approx 1.5708$."
+          "tol": 0.001,
+          "explain": "$\\rho\\cos\\alpha=2\\cdot\\frac12=1$, and $\\cos\\alpha\\le1$. So $\\rho\\ge1$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The geodesic equations on a surface (in isothermal coordinates where $E=G=\\lambda^2(u,v)$, $F=0$) reduce to a system of ODEs. Which statement correctly identifies the key property that makes great circles geodesics on the sphere?",
+          "q": "Two points on a tube are joined by a helix that goes around once. Is it a geodesic?",
           "choices": [
-            "Great circles minimize arc length because their curvature vector $\\gamma''$ lies entirely in the tangent plane of $S^2$, making the geodesic curvature $\\kappa_g=0$",
-            "Great circles are geodesics because they are fixed by the isometry (reflection) in their plane, and fixed-point sets of isometries are always geodesics",
-            "Great circles minimize arc length because they have zero torsion as space curves",
-            "The curvature-vector argument and the reflection argument are both correct characterizations; the first is the local definition and the second is the symmetry argument"
+            "Yes, because it becomes a straight line if we lay the tube flat",
+            "No, because it bends in space",
+            "No, because there is a shorter path",
+            "Only if it is closed"
           ],
-          "answer": 3,
-          "hint": "Both the vanishing geodesic curvature and symmetry arguments work.",
-          "explain": "Both are valid: locally, geodesics are characterized by $\\kappa_g=0$ (the acceleration $\\gamma''$ is normal to $S$), which holds for great circles. Globally, a reflection symmetry whose fixed-point set is a curve forces that curve to be a geodesic, since the geodesic from $p$ to $q$ must be mapped to itself."
+          "answer": 0,
+          "explain": "Geodesics depend only on the lengths on the surface. There can be a shorter geodesic, so not every geodesic is a shortest path.",
+          "hint": "Cut the tube open."
         },
         {
           "type": "numeric",
-          "q": "On the hyperbolic plane with $K\\equiv -1$, a geodesic triangle has angle sum $\\pi/6$. Compute its area using the Gauss–Bonnet formula $\\text{Area}=\\pi-(\\alpha+\\beta+\\gamma)$.",
-          "answer": 2.617993877991494,
-          "tol": 0.000001,
-          "hint": "Use the angle-defect area formula for $K=-1$.",
-          "explain": "$\\text{Area}=\\pi-\\pi/6=5\\pi/6\\approx 2.6180$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which counterexample shows that two surfaces with the same Gaussian curvature function need NOT be locally isometric?",
-          "choices": [
-            "A sphere and an ellipsoid can both have $K>0$ everywhere yet fail to be locally isometric, since $K$ varies on the ellipsoid while being constant on the sphere",
-            "The plane ($K=0$) and the cylinder ($K=0$) are locally isometric, so constant $K$ always implies local isometry",
-            "Any two surfaces of constant $K=1$ are locally isometric (Minding's theorem), so no counterexample exists for constant $K$",
-            "The catenoid and helicoid both have $K<0$ and are locally isometric, disproving the conjecture for negative $K$"
-          ],
-          "answer": 0,
-          "hint": "Minding only rescues local isometry when $K$ is constant.",
-          "explain": "Minding's theorem says surfaces of the same CONSTANT $K$ are locally isometric. But a sphere ($K=1$ everywhere) and a (non-round) ellipsoid (variable $K$, all positive) have the same sign of $K$ but are not locally isometric. So the sphere and the ellipsoid are the counterexample, with non-constant curvature. That surfaces of constant $K=1$ are locally isometric is actually true (Minding), and the catenoid and helicoid are a true example of an isometry."
+          "q": "How long can a geodesic on a sphere of radius $3$ be, at most, if it is a shortest path? Give the answer as a multiple of $\\pi$.",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "Half of a great circle has the length $3\\pi$.",
+          "hint": "It may go to the opposite point."
         }
       ]
     },
@@ -277,66 +241,353 @@
       "title": "Gauss–Bonnet theorem",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A triangle on the unit sphere has the angles $90$, $90$ and $60$ degrees. What is its area in degrees?",
+          "answer": 60,
+          "tol": 0.000001,
+          "explain": "$90+90+60-180=60$."
+        },
+        {
           "type": "mcq",
-          "q": "The global Gauss–Bonnet theorem states that for a compact oriented surface $S$ without boundary:",
+          "q": "What is the sum of the angles of a geodesic triangle on a surface with $K\\lt0$?",
           "choices": [
-            "$\\int_S K\\,dA = 0$ always",
-            "$\\int_S K\\,dA = 2\\pi\\chi(S)$",
-            "$\\int_S K\\,dA = 4\\pi g$, where $g$ is the genus",
-            "$\\int_S H\\,dA = 2\\pi\\chi(S)$ (mean curvature, not Gaussian)"
+            "Always $0$",
+            "Exactly $180$ degrees",
+            "Larger than $180$ degrees",
+            "Smaller than $180$ degrees"
+          ],
+          "answer": 3,
+          "explain": "The integral of $K$ over the triangle is negative."
+        },
+        {
+          "type": "mcq",
+          "q": "We carry an arrow around a triangle that is one eighth of the unit sphere. By how much is it turned?",
+          "choices": [
+            "It is not turned",
+            "By $90$ degrees",
+            "By $45$ degrees",
+            "By $360$ degrees"
           ],
           "answer": 1,
-          "explain": "Total Gaussian curvature equals $2\\pi$ times the Euler characteristic $\\chi(S)=V-E+F=2-2g$. It couples differential geometry ($K$) to topology ($\\chi$)."
+          "explain": "The integral of $K=1$ is the area $\\frac\\pi2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A geodesic triangle on a sphere of radius $2$ has the angles $90,90,90$ degrees. What is its area? Give it as a multiple of $\\pi$.",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$K=\\frac14$, so $\\frac A4=\\frac\\pi2$ and $A=2\\pi$. This is one eighth of $16\\pi$.",
+          "hint": "$\\int K\\,dA=\\frac A4$."
         },
         {
           "type": "numeric",
-          "q": "For a closed genus-$3$ orientable surface, compute $\\int_S K\\,dA$.",
-          "answer": -25.132741228718345,
-          "tol": 0.00001,
-          "explain": "$\\chi=2-2g=2-6=-4$, so $\\int_S K\\,dA=2\\pi\\chi=-8\\pi\\approx -25.1327$."
-        },
-        {
-          "type": "numeric",
-          "q": "A geodesic triangle on a surface of constant curvature $K=-1$ has interior angles $\\alpha+\\beta+\\gamma=\\pi/3$. By local Gauss–Bonnet, what is the area of the triangle?",
-          "answer": 2.0943951023931953,
+          "q": "What is the sum of the angles of a geodesic square on the unit sphere with the area $\\frac\\pi3$, in degrees?",
+          "answer": 420,
           "tol": 0.000001,
-          "explain": "For a geodesic triangle, local Gauss–Bonnet reduces to $(\\alpha+\\beta+\\gamma)-\\pi=\\int_\\triangle K\\,dA$. With $K\\equiv -1$ and $\\alpha+\\beta+\\gamma=\\pi/3$: $-2\\pi/3 = -\\mathrm{Area}$, so $\\mathrm{Area}=2\\pi/3\\approx 2.0944$."
+          "explain": "Two triangles give the sum $2\\cdot180$ degrees plus the area, which is $60$ degrees.",
+          "hint": "Cut the square into two triangles."
+        }
+      ]
+    },
+    "curve-curvature": {
+      "title": "Curvature of a curve",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the curvature of a circle with the radius $4$, driven against the clock?",
+          "answer": 0.25,
+          "tol": 0.001,
+          "explain": "$\\frac1r=\\frac14$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does $\\kappa=0$ at a point mean?",
+          "choices": [
+            "The curve ends there",
+            "At this point the tangent line fits better than any circle",
+            "The curve has a corner there",
+            "The curve is a line everywhere"
+          ],
+          "answer": 1,
+          "explain": "The direction does not turn at this moment. It may turn before and after."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the equation $T'=\\kappa N$ say, if we move with the speed $1$?",
+          "choices": [
+            "$N$ is parallel to $T$",
+            "The curvature tells how fast we move",
+            "The direction is constant",
+            "The curvature tells how fast the direction turns"
+          ],
+          "answer": 3,
+          "explain": "$T$ has the length $1$, so it can only turn. Its change is perpendicular to it."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the curvature of the parabola $y=x^2$ at the point $(0,0)$, for $x$ growing?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "With $x=t$, $y=t^2$ we have $x'=1$, $y'=0$, $x''=0$, $y''=2$ at $t=0$. So $\\kappa=2$.",
+          "hint": "Use the formula with $x=t$ and $y=t^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "A curve in space has a constant $\\kappa\\gt0$ and the torsion $\\tau=0$. What is it?",
+          "choices": [
+            "A part of a circle",
+            "A helix",
+            "A parabola",
+            "A straight line"
+          ],
+          "answer": 0,
+          "explain": "Without torsion it stays in a plane. A circle with this curvature is one solution, and the solution is unique up to a motion.",
+          "hint": "Can the curve leave its plane?"
+        }
+      ]
+    },
+    "turning-number": {
+      "title": "The total turn of a closed curve",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the total turn for an ellipse that is driven once against the clock?",
+          "choices": [
+            "It depends on the ellipse",
+            "$180$ degrees",
+            "$360$ degrees",
+            "$0$ degrees"
+          ],
+          "answer": 2,
+          "explain": "An ellipse has no crossings, so its rotation number is $1$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the rotation number of a figure eight?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "The left turn and the right turn cancel."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the rotation number stay the same if we deform the curve slowly and smoothly, and the velocity is never $0$?",
+          "choices": [
+            "The curvature stays the same at each point",
+            "The length stays the same",
+            "It changes only a little and is a whole number",
+            "The curve never crosses itself"
+          ],
+          "answer": 2,
+          "explain": "A quantity that changes without jumps and has only whole values is constant."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A circle with three small loops on its inner side is driven once against the clock. Each loop is driven against the clock too. What is the rotation number?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The circle gives $1$, and each loop adds $1$.",
+          "hint": "What did one inner loop add in the figure?"
+        },
+        {
+          "type": "mcq",
+          "q": "A closed curve in space has $\\int\\kappa\\,ds=3\\pi$. What can we say?",
+          "choices": [
+            "It is not knotted",
+            "It is knotted",
+            "It lies in a plane",
+            "Such a curve does not exist"
+          ],
+          "answer": 0,
+          "explain": "A knotted curve needs more than $4\\pi$.",
+          "hint": "Which theorem speaks about knotted curves?"
+        }
+      ]
+    },
+    "theorema-egregium": {
+      "title": "Theorema Egregium",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which quantity can change if we bend a surface without stretching?",
+          "choices": [
+            "The Gaussian curvature",
+            "The lengths of curves on it",
+            "The angles between curves on it",
+            "The mean curvature"
+          ],
+          "answer": 3,
+          "explain": "For the paper it changes from $0$ to $\\frac{\\kappa_1}2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is there no map of Germany that shows all lengths correctly?",
+          "choices": [
+            "Germany is too large for a sheet of paper",
+            "The earth has $K\\gt0$, and a flat map has $K=0$",
+            "The borders are not smooth",
+            "Maps can't show angles"
+          ],
+          "answer": 1,
+          "explain": "A map with correct lengths would have the same $K$ as the earth."
+        },
+        {
+          "type": "mcq",
+          "q": "An ant measures small circles around a point. Their length is about $2\\pi r+r^3$. What does it know?",
+          "choices": [
+            "$K=0$",
+            "$K\\lt0$ at this point",
+            "$K\\gt0$ at this point",
+            "It lives on a sphere"
+          ],
+          "answer": 1,
+          "explain": "The length is about $2\\pi r-\\frac\\pi3Kr^3$. So $K=-\\frac3\\pi$ at this point."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $E=1$, $F=0$ and $\\sqrt G=\\sinh u$. What is $K$?",
+          "answer": -1,
+          "tol": 0.000001,
+          "explain": "The second derivative of $\\sinh u$ is $\\sinh u$. So $K=-1$.",
+          "hint": "Use $K=-\\frac{(\\sqrt G)''}{\\sqrt G}$."
+        },
+        {
+          "type": "mcq",
+          "q": "A surface has $K=0$ everywhere. What does this say?",
+          "choices": [
+            "It is a plane",
+            "It has $H=0$",
+            "It is a closed surface",
+            "Each small piece can be laid flat without stretching"
+          ],
+          "answer": 3,
+          "explain": "Tubes and cones are examples. The converse is the theorem of Gauss.",
+          "hint": "Think of a tube."
+        }
+      ]
+    },
+    "total-curvature": {
+      "title": "Total curvature and the Euler characteristic",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the Euler characteristic of a surface with three holes?",
+          "answer": -4,
+          "tol": 0.000001,
+          "explain": "$2-2\\cdot3=-4$."
+        },
+        {
+          "type": "mcq",
+          "q": "We press a dent into a sphere. What happens to $\\int K\\,dA$?",
+          "choices": [
+            "It stays $4\\pi$",
+            "It becomes smaller",
+            "It becomes larger",
+            "It becomes $0$"
+          ],
+          "answer": 0,
+          "explain": "The number depends only on $\\chi$. New positive and negative parts cancel."
+        },
+        {
+          "type": "numeric",
+          "q": "At each corner of an octahedron four triangles with equal sides meet. How many degrees are missing at one corner?",
+          "answer": 120,
+          "tol": 0.000001,
+          "explain": "$360-4\\cdot60=120$. The six corners give $720$ degrees."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "A compact surface $S$ admits a Riemannian metric with $K>0$ everywhere. What does Gauss–Bonnet immediately imply about the topology of $S$?",
+          "q": "Which closed oriented surface can have $K=0$ everywhere, for a suitable metric?",
           "choices": [
-            "$S$ must be homeomorphic to $S^2$ or $\\mathbb{R}P^2$ (i.e. $\\chi(S)>0$)",
-            "$S$ can have any genus since curvature is a local condition",
-            "$S$ must have $\\chi(S)=0$, so it is a torus or Klein bottle",
-            "$\\int_S K\\,dA=4\\pi$ regardless of topology"
+            "The sphere",
+            "A surface with two holes",
+            "The ring",
+            "A surface with three holes"
           ],
-          "answer": 0,
-          "hint": "Positive integral of $K$ forces Euler characteristic positive.",
-          "explain": "If $K>0$ everywhere then $\\int_S K\\,dA>0$, so $2\\pi\\chi(S)>0$, forcing $\\chi(S)>0$. For orientable surfaces $\\chi(S)=2-2g$, so $g=0$ (sphere). Non-orientable surfaces with $\\chi>0$ are $\\mathbb{R}P^2$ ($\\chi=1$). Thus $K>0$ rules out genus $\\ge 1$."
+          "answer": 2,
+          "explain": "We need $\\chi=0$. In our space the ring always has curved points, but with an abstract metric it can be flat.",
+          "hint": "What must $\\chi$ be?"
         },
         {
           "type": "numeric",
-          "q": "Use the local Gauss–Bonnet formula for a geodesic polygon. A geodesic quadrilateral on the unit sphere ($K=1$) has interior angles $\\pi/2,\\pi/2,\\pi/2,\\pi/2+\\varepsilon$ with $\\varepsilon=\\pi/4$. Compute its area.",
-          "answer": 0.7853981633974483,
+          "q": "A closed, connected and oriented surface is divided into triangles. It has $7$ corners and $21$ edges. What is $\\chi$?",
+          "answer": 0,
           "tol": 0.000001,
-          "hint": "Area equals angle sum minus $(n-2)\\pi$ for a geodesic $n$-gon.",
-          "explain": "For a geodesic $n$-gon: Area $= \\sum_i\\alpha_i - (n-2)\\pi$. Here $n=4$, $\\sum\\alpha_i = 3(\\pi/2)+(\\pi/2+\\pi/4)=2\\pi+\\pi/4$. Area $=2\\pi+\\pi/4-2\\pi=\\pi/4\\approx 0.7854$."
+          "explain": "$3F=2E$ gives $F=14$. So $7-21+14=0$, and it is a ring.",
+          "hint": "Find the number of triangles from $3F=2E$."
+        }
+      ]
+    },
+    "abstract-metrics": {
+      "title": "Riemannian metrics",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is a Riemannian metric?",
+          "choices": [
+            "A distance between any two points of space",
+            "A map to the plane",
+            "An inner product on each tangent space that varies smoothly",
+            "A surface in space"
+          ],
+          "answer": 2,
+          "explain": "Lengths of curves, angles and areas follow from it."
         },
         {
           "type": "mcq",
-          "q": "Ordering the steps in a proof that the Euler characteristic $\\chi(S)$ is a topological invariant via Gauss–Bonnet: which sequence is logically correct?",
+          "q": "Which curves are geodesics of the upper half plane with $ds^2=\\frac{dx^2+dy^2}{y^2}$?",
           "choices": [
-            "(1) Triangulate $S$; (2) Apply local Gauss–Bonnet to each triangle; (3) Sum over triangles, noting interior angle sums at each vertex contribute $2\\pi$ and boundary geodesic-curvature terms cancel; (4) Conclude $\\int_S K\\,dA=2\\pi\\chi$; (5) Note $\\int_S K\\,dA$ is metric-independent (by Theorema Egregium under isometry), so $\\chi$ is topological",
-            "(1) Compute $\\int_S K\\,dA$ numerically; (2) Set equal to $2\\pi\\chi$; (3) Check against Euler formula $V-E+F$",
-            "(1) Use Mayer–Vietoris to compute $\\chi$; (2) Observe $\\int K\\,dA$ matches; (3) Conclude by coincidence",
-            "(1) Apply Stokes' theorem globally; (2) Identify the integrand as $K\\,dA$; (3) Obtain $\\chi$ without triangulation"
+            "Half circles with the center on the border, and vertical lines",
+            "Horizontal lines",
+            "All straight lines",
+            "Parabolas"
           ],
           "answer": 0,
-          "hint": "Triangulate, sum local angle defects, collapse to $V-E+F$.",
-          "explain": "The standard proof: triangulate, apply local Gauss–Bonnet to each geodesic triangle ($\\sum\\alpha_i-\\pi=\\int_{\\triangle_i}K\\,dA$), sum over all triangles. The angle contributions at interior vertices telescope to $2\\pi V$, and the combinatorial identity $2E=3F$ for a triangulation gives $V-E+F=\\chi$, yielding $\\int_S K\\,dA=2\\pi\\chi$. Since $\\chi$ is a topological invariant (homotopy type), so is this integral."
+          "explain": "It pays to go up, where lengths are small."
+        },
+        {
+          "type": "numeric",
+          "q": "How long is the vertical path from $(0,1)$ to $(0,e^2)$ in the hyperbolic plane?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$\\int_1^{e^2}\\frac{dy}y=2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A triangle in the hyperbolic plane has three angles of $0$ degrees, with its corners infinitely far away. What is its area?",
+          "choices": [
+            "$2\\pi$",
+            "Infinite",
+            "$0$",
+            "$\\pi$"
+          ],
+          "answer": 3,
+          "explain": "$\\pi-(0+0+0)=\\pi$. This is the largest possible area.",
+          "hint": "Use the formula for the area."
+        },
+        {
+          "type": "mcq",
+          "q": "What did Hilbert prove about the hyperbolic plane?",
+          "choices": [
+            "It does not exist",
+            "There is no smooth surface in space that is a copy of the whole plane",
+            "Each surface in space contains it",
+            "It is flat"
+          ],
+          "answer": 1,
+          "explain": "Pieces of it exist in space, for example on the pseudosphere.",
+          "hint": "Can we see all of it in space?"
         }
       ]
     }

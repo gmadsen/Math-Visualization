@@ -150,7 +150,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Algebraic topology](https://gmadsen.github.io/Math-Visualization/algebraic-topology.html) — fundamental groups, covers, homology
 - [Smooth manifolds](https://gmadsen.github.io/Math-Visualization/smooth-manifolds.html) — charts, tangent spaces, Lie brackets
 - [Differential forms](https://gmadsen.github.io/Math-Visualization/differential-forms.html) — $k$-forms, wedge, Stokes
-- [Differential geometry](https://gmadsen.github.io/Math-Visualization/differential-geometry.html) — curves, surfaces, Gauss–Bonnet
+- [Differential geometry](https://gmadsen.github.io/Math-Visualization/differential-geometry.html) — curvature and total turn of curves, tangent planes, first fundamental form, Gauss map, Theorema Egregium, geodesics, angles of triangles, holonomy, Gauss–Bonnet, the hyperbolic plane
 - [Riemannian geometry](https://gmadsen.github.io/Math-Visualization/riemannian-geometry.html) — metric, connection, curvature, geodesics
 - [Metric geometry](https://gmadsen.github.io/Math-Visualization/metric-geometry.html) — length spaces and shortest paths, curvature through comparison triangles, cones and polyhedra, fixed points in CAT(0) spaces, thin triangles, Gromov–Hausdorff distance, Lipschitz maps and embeddings
 - [Lie groups & algebras](https://gmadsen.github.io/Math-Visualization/lie-groups.html) — matrix groups, exponential map, root systems
