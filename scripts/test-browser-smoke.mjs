@@ -912,6 +912,20 @@ const PAGES = [
     quiz: 'sp-filtrations',
   },
   {
+    // Information geometry. Plane figures of js/figures/fisher-planes.mjs.
+    page: 'information-geometry.html',
+    interact: [
+      { widget: 'w-ig-pull', drag: '#w-ig-pull-board [data-key="x"]', by: [-60, 0] },
+      { widget: 'w-ig-rulers', drag: '#w-ig-rulers-board [data-key="b"]', by: [40, 0] },
+      { widget: 'w-ig-path', drag: '#w-ig-path-board [data-key="b"]', by: [-40, -30] },
+      { widget: 'w-ig-parabola', drag: '#w-ig-parabola-board [data-key="q"]', by: [40, 0] },
+      { widget: 'w-ig-walks', click: '#wa-k [data-v="ln"]' },
+      { widget: 'w-ig-gap', drag: '#w-ig-gap-board [data-key="t"]', by: [40, 0] },
+      { widget: 'w-ig-triangle', drag: '#w-ig-triangle-board [data-key="q"]', by: [-40, 0] },
+    ],
+    quiz: 'ig-statistical-manifold',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
