@@ -6,41 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which axiom for $\\mathcal{I} \\subseteq 2^E$ distinguishes a matroid from an arbitrary simplicial complex (a downward-closed family containing $\\emptyset$)?",
+          "q": "Which property distinguishes the independent sets of a matroid from the choices of points in a row?",
           "choices": [
-            "(I1) $\\emptyset \\in \\mathcal{I}$",
-            "(I2) $J \\subseteq I \\in \\mathcal{I} \\implies J \\in \\mathcal{I}$",
-            "(I3) if $|I| < |J|$ for $I,J \\in \\mathcal{I}$ then some $e \\in J\\setminus I$ has $I\\cup\\{e\\} \\in \\mathcal{I}$",
-            "$|E|$ is finite"
+            "The empty set is allowed.",
+            "Subsets of allowed sets are allowed.",
+            "A smaller independent set can always be enlarged by an element of a larger one.",
+            "All sets with two elements are allowed."
           ],
           "answer": 2,
-          "explain": "(I1) and (I2) define a simplicial complex. (I3) — the exchange or augmentation axiom — is the matroid-specific content; it forces all maximal independent sets to have the same size.",
-          "hint": "A simplicial complex has a non-empty hereditary family by definition; what extra fact about sizes does a matroid demand?"
-        },
-        {
-          "type": "multi-select",
-          "q": "Take $E = \\{a,b,c,d\\}$ and let $\\mathcal{I}$ contain $\\emptyset$, every singleton, and $\\{a,b\\}$, $\\{a,b,c\\}$. Which axioms FAIL?",
-          "choices": [
-            "(I1) $\\emptyset \\in \\mathcal{I}$",
-            "(I2) hereditary",
-            "(I3) exchange"
-          ],
-          "answer": [2],
-          "explain": "(I1) holds and (I2) holds (every subset of $\\{a,b,c\\}$ that's listed is closed under taking subsets among the listed sets). (I3) fails: take $I=\\{c\\}$ and $J=\\{a,b\\}$ — $|I|<|J|$ but neither $\\{a,c\\}$ nor $\\{b,c\\}$ is in $\\mathcal{I}$, so no element of $J\\setminus I$ extends $I$ to an independent set.",
-          "hint": "Look for two independent sets of different sizes whose smaller one cannot be augmented."
+          "explain": "This is the exchange property. The first two properties hold for the points, too."
         },
         {
           "type": "mcq",
-          "q": "Why does (I3) imply that all maximal independent sets in a matroid have the same cardinality?",
+          "q": "$I$ is a set of $3$ edges without a cycle, and $J$ one with $5$ edges, in the same graph. What do we know?",
           "choices": [
-            "Because $\\mathcal{I}$ is finite, so there's a unique largest size by definition",
-            "If $I, J$ are maximal with $|I| < |J|$, (I3) lets us extend $I$ — contradicting maximality",
-            "Because $\\emptyset \\in \\mathcal{I}$ and 0 is unique",
-            "Because the rank function is constant on maximal independent sets by definition"
+            "$I$ lies in $J$.",
+            "Each edge of $J$ can be added to $I$.",
+            "Some edge of $J$ can be added to $I$ without closing a cycle.",
+            "$I$ and $J$ have a common edge."
           ],
-          "answer": 1,
-          "explain": "Maximality means no element can be added without leaving $\\mathcal{I}$. If $|I| < |J|$ then (I3) supplies an $e \\in J \\setminus I$ with $I \\cup \\{e\\} \\in \\mathcal{I}$, contradicting $I$'s maximality. So all maxima have equal size — the rank.",
-          "hint": "Maximal means 'can't add anything'. (I3) says 'if you're smaller than someone, you can add something.'"
+          "answer": 2,
+          "explain": "$J$ gives fewer connected pieces than $I$, so an edge of $J$ joins two pieces of $I$."
+        },
+        {
+          "type": "numeric",
+          "q": "A graph has $10$ corners. A set of $6$ of its edges has no cycle. Into how many connected pieces does it divide the corners?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "Each edge joins two pieces: $10-6=4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$E=\\{1,2,3\\}$. The allowed sets are $\\varnothing$, $\\{1\\}$, $\\{2\\}$, $\\{3\\}$ and $\\{1,2\\}$. Is this a matroid?",
+          "choices": [
+            "No: the exchange fails for $\\{3\\}$ and $\\{1,2\\}$.",
+            "No, since $\\{1,2,3\\}$ is missing",
+            "No, since there are more sets with one element than with two",
+            "Yes"
+          ],
+          "answer": 0,
+          "explain": "Neither $\\{1,3\\}$ nor $\\{2,3\\}$ is allowed.",
+          "hint": "Compare a set with one element and a set with two."
+        },
+        {
+          "type": "mcq",
+          "q": "Each element has one of several colours, and a set is allowed if no colour occurs twice. Is this a matroid?",
+          "choices": [
+            "Only if all colours occur equally often",
+            "No, one can get stuck.",
+            "Only if there are two colours",
+            "Yes: a larger allowed set has a colour that the smaller one does not have."
+          ],
+          "answer": 3,
+          "explain": "Add the element with this new colour.",
+          "hint": "Compare the numbers of colours in $I$ and $J$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many sets of edges of a cycle with $5$ edges are independent?",
+          "answer": 31,
+          "tol": 0.000001,
+          "explain": "All $2^5=32$ subsets except the full cycle.",
+          "hint": "Which sets contain a cycle?"
         }
       ]
     },
@@ -49,37 +78,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For the uniform matroid $U_{3,5}$ (ground set of size $5$, every $3$-subset is a basis), what is $r(\\{1,2,4,5\\})$?",
-          "answer": 3,
-          "tol": 0,
-          "explain": "$r_{U_{r,n}}(S) = \\min(|S|, r)$. Here $|S|=4$ and $r=3$, so $r(S) = \\min(4,3) = 3$.",
-          "hint": "The rank of a subset in $U_{r,n}$ caps at $r$."
+          "q": "A connected graph has $12$ corners and $20$ edges. How many edges does each basis of its matroid have?",
+          "answer": 11,
+          "tol": 0.000001,
+          "explain": "A tree on $12$ corners has $11$ edges."
         },
         {
           "type": "mcq",
-          "q": "Which property of the rank function $r : 2^E \\to \\mathbb{Z}$ is the 'submodularity' inequality?",
+          "q": "Why do all bases have the same number of elements?",
           "choices": [
-            "$0 \\le r(S) \\le |S|$",
-            "$S \\subseteq T \\implies r(S) \\le r(T)$",
-            "$r(S \\cup T) + r(S \\cap T) \\le r(S) + r(T)$",
-            "$r(S) = |S|$ iff $S$ is independent"
-          ],
-          "answer": 2,
-          "explain": "The first is the bounding axiom (R1), the second is monotonicity (R2), the third is submodularity (R3). The fourth is true (a definition) but not labelled 'submodularity'.",
-          "hint": "Submodularity always involves both $S \\cup T$ and $S \\cap T$ on one side."
-        },
-        {
-          "type": "mcq",
-          "q": "Two bases $B = \\{a,b,c\\}$ and $B' = \\{a,d,e\\}$ in some matroid. By basis exchange, swapping $b$ out of $B$, which element of $B' \\setminus B$ is GUARANTEED to give a basis $(B \\setminus \\{b\\}) \\cup \\{?\\}$?",
-          "choices": [
-            "$a$ — it is in $B'$",
-            "Either $d$ or $e$ — at least one of them works (basis exchange)",
-            "Both $d$ and $e$ always work",
-            "None of $B' \\setminus B$ is guaranteed; you need an explicit construction"
+            "Because $E$ is finite",
+            "Because otherwise something could be added to the smaller one",
+            "Because each subset of a basis is independent",
+            "Because all bases have a common element"
           ],
           "answer": 1,
-          "explain": "Basis exchange: for any $x \\in B \\setminus B'$, there EXISTS $y \\in B' \\setminus B$ with $(B \\setminus \\{x\\}) \\cup \\{y\\}$ a basis. Existence — not 'all'. Here $B \\setminus B' = \\{b,c\\}$ and $B' \\setminus B = \\{d,e\\}$; some specific $y \\in \\{d,e\\}$ works for the swap of $b$, but not both in general.",
-          "hint": "The axiom guarantees existence of a swap partner, not that every candidate works."
+          "explain": "This follows from the exchange property, and then the smaller one would not be a basis."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the rank of a set of edges that forms a cycle with $4$ edges?",
+          "choices": [
+            "$4$",
+            "$3$",
+            "$2$",
+            "$1$"
+          ],
+          "answer": 1,
+          "explain": "The largest sets without a cycle in it have $3$ edges."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$B$ and $B'$ are bases, and $x$ is in $B$ but not in $B'$. What is true?",
+          "choices": [
+            "Each element of $B'$ can replace $x$.",
+            "No element of $B'$ can replace $x$.",
+            "Exactly one element of $B'$ can replace $x$.",
+            "At least one element of $B'$ can replace $x$."
+          ],
+          "answer": 3,
+          "explain": "The figure shows that some orange edges fit and others may not.",
+          "hint": "Remember the figure with the two trees."
+        },
+        {
+          "type": "numeric",
+          "q": "$r(S)=5$, $r(T)=4$ and $r(S\\cup T)=7$. What is the largest possible value of $r(S\\cap T)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$7+r(S\\cap T)\\le5+4$.",
+          "hint": "Use the third property of the rank."
+        },
+        {
+          "type": "numeric",
+          "q": "$B$ and $B'$ are bases with $6$ elements each, and they have $2$ elements in common. How many exchanges do we need from $B$ to $B'$, if we always take elements of $B'$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "Each exchange brings one of the $4$ missing elements of $B'$.",
+          "hint": "How many elements of $B'$ are missing at the beginning?"
         }
       ]
     },
@@ -88,37 +145,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "How many bases (= spanning trees) does the graphic matroid $M(K_4)$ have? (Cayley's formula: $K_n$ has $n^{n-2}$ spanning trees.)",
-          "answer": 16,
-          "tol": 0,
-          "explain": "$K_4$ has $4^{4-2} = 4^2 = 16$ spanning trees, so $M(K_4)$ has 16 bases.",
-          "hint": "$K_n$ has $n^{n-2}$ spanning trees by Cayley's formula."
+          "q": "How many bases does $U_{2,4}$ have?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "All sets with two of the four elements."
         },
         {
           "type": "mcq",
-          "q": "Which is a vector matroid representation of $M(K_3)$ (the triangle, $3$ edges, rank $2$)?",
+          "q": "Which vectors in a list are loops of its matroid?",
           "choices": [
-            "Columns $e_1, e_2, e_3$ — the standard basis of $\\mathbb{R}^3$",
-            "Columns $e_1 - e_2$, $e_1 - e_3$, $e_2 - e_3$ in $\\mathbb{R}^3$",
-            "Columns $(1,0), (0,1), (1,1)$ in $\\mathbb{F}_2^2$",
-            "Columns $1, 2, 3$ in $\\mathbb{R}^1$"
+            "The zero vectors",
+            "The vectors with length $1$",
+            "Vectors that occur twice",
+            "All vectors on one line"
           ],
-          "answer": 1,
-          "explain": "The signed-incidence representation maps edge $\\{i,j\\}$ to $e_i - e_j$. The three vectors $e_1-e_2, e_1-e_3, e_2-e_3$ have rank $2$ (they sum to zero) and any two are linearly independent — exactly mirroring 'any two edges of $K_3$ form a forest, all three edges form a cycle.' The standard-basis option gives all-independent, which is $U_{3,3}$, not $M(K_3)$.",
-          "hint": "You want a configuration where any two columns are independent but all three columns are dependent — matching 'any two edges form a forest, all three form a triangle.'"
+          "answer": 0,
+          "explain": "Only the zero vector is linearly dependent on its own."
         },
         {
           "type": "mcq",
-          "q": "The Vámos matroid $V_8$ on $8$ elements is famous because:",
+          "q": "Why does $U_{2,4}$ not come from vectors over the field with two elements?",
           "choices": [
-            "It has $V_8$ as a subgroup of automorphisms",
-            "It is not representable over any field",
-            "It is the smallest non-graphic matroid",
-            "It has the largest number of bases among rank-$4$ matroids on $8$ elements"
+            "It has too many bases.",
+            "It has a loop.",
+            "The plane over this field has only three nonzero vectors.",
+            "Its rank is too large."
           ],
-          "answer": 1,
-          "explain": "$V_8$ is the canonical example of a matroid that fails to be a vector matroid over any field — even with characteristic $0$ allowed. In contrast, $U_{2,4}$ is non-representable over $\\mathbb{F}_2$ but is fine over $\\mathbb{R}$.",
-          "hint": "The point of $V_8$ is what cannot be done with it as a vector matroid."
+          "answer": 2,
+          "explain": "We need four nonzero vectors in the plane, and no two may be equal."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A matroid has the elements $1,2,3$ and no loops. $1$ and $2$ are parallel, $2$ and $3$ are parallel. What about $1$ and $3$?",
+          "choices": [
+            "They are independent.",
+            "Both are possible.",
+            "They are parallel.",
+            "One of them is a loop."
+          ],
+          "answer": 2,
+          "explain": "If $\\{1,3\\}$ were independent, then the exchange with $\\{2\\}$ would make $\\{1,2\\}$ or $\\{2,3\\}$ independent.",
+          "hint": "Suppose that $\\{1,3\\}$ is independent, and use the exchange with $\\{2\\}$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the largest $n$ for which $U_{2,n}$ comes from vectors over the field with three elements?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The plane over this field has $9-1=8$ nonzero vectors, two on each line through the origin. So there are $4$ lines.",
+          "hint": "How many lines through the origin does this plane have?"
+        },
+        {
+          "type": "mcq",
+          "q": "Three people can do jobs: person $1$ job $a$; person $2$ job $a$; person $3$ jobs $a$ and $b$. Which sets are bases of the transversal matroid?",
+          "choices": [
+            "$\\{1,3\\}$ and $\\{2,3\\}$",
+            "$\\{1,2,3\\}$",
+            "$\\{3\\}$",
+            "$\\{1,2\\}$ and $\\{1,3\\}$"
+          ],
+          "answer": 0,
+          "explain": "Persons $1$ and $2$ both need job $a$, so they cannot be together. Person $3$ takes job $b$.",
+          "hint": "Which two people need the same job?"
         }
       ]
     },
@@ -127,42 +217,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the graphic matroid $M(G)$, what is $\\operatorname{cl}(\\{e\\})$ for a single edge $e$ that is not a loop?",
+          "q": "What is the closure of two edges of a triangle in a graph with only this triangle?",
           "choices": [
-            "$\\{e\\}$ itself",
-            "All edges of $G$",
-            "All edges parallel to $e$ together with $e$ (i.e. all edges with the same endpoint pair)",
-            "All edges sharing a vertex with $e$"
+            "Just these two edges",
+            "All three edges",
+            "Only the third edge",
+            "The empty set"
           ],
-          "answer": 2,
-          "explain": "$\\operatorname{cl}(\\{e\\})$ collects every $f$ with $r(\\{e,f\\}) = r(\\{e\\}) = 1$. That happens iff $\\{e,f\\}$ is dependent, iff $f$ has the same endpoints as $e$ — i.e. $f$ is parallel to $e$. So $\\operatorname{cl}(\\{e\\}) = \\{f : f$ parallel to $e\\}$ (including $e$).",
-          "hint": "$f \\in \\operatorname{cl}(\\{e\\})$ means adding $f$ to $\\{e\\}$ doesn't increase the rank — i.e. $\\{e,f\\}$ is already dependent."
+          "answer": 1,
+          "explain": "The ends of the third edge are already connected."
         },
         {
           "type": "mcq",
-          "q": "Mac Lane–Steinitz exchange in closure form says: if $y \\in \\operatorname{cl}(S \\cup \\{x\\}) \\setminus \\operatorname{cl}(S)$, then…",
+          "q": "When is $S$ a flat?",
           "choices": [
-            "$y \\in \\operatorname{cl}(S)$",
-            "$x \\in \\operatorname{cl}(S \\cup \\{y\\})$",
-            "$\\{x, y\\} \\subseteq S$",
-            "$x = y$"
+            "If $S$ is independent",
+            "If $S$ has as many elements as a basis",
+            "If $S$ contains a cycle",
+            "If each element outside $S$ raises the rank"
           ],
-          "answer": 1,
-          "explain": "(C4): if adding $x$ to $S$ brings $y$ into the closure (and $y$ wasn't already there), then by symmetry adding $y$ to $S$ brings $x$ into the closure. This is the closure-side avatar of the exchange axiom — same content as (I3).",
-          "hint": "The axiom is a 'swap' between $x$ and $y$."
+          "answer": 3,
+          "explain": "Then the closure adds nothing to $S$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many flats does $U_{2,3}$ have?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The empty set, the three single elements and the whole set. Any two elements already have the full rank."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many flats does the matroid of the figure have, the complete graph on $4$ points?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "One for each way to divide the four points into pieces: $1+6+7+1=15$. These are $1$ flat without edges, $6$ single edges, $4$ triangles and $3$ pairs of edges, and $1$ full graph.",
+          "hint": "Count the flats with $0,1,2,3$ and $6$ edges."
         },
         {
           "type": "mcq",
-          "q": "Birkhoff's theorem (1935) identifies which two structures?",
+          "q": "$y$ depends on $\\{a,x\\}$, but not on $\\{a\\}$. What follows?",
           "choices": [
-            "Lattices and Boolean algebras",
-            "Geometric lattices and simple matroids (i.e. matroids without loops or parallel elements)",
-            "Posets and topological spaces",
-            "Distributive lattices and partial orders"
+            "$a$ depends on $\\{x,y\\}$.",
+            "$x$ depends on $\\{a,y\\}$.",
+            "$x$ depends on $\\{y\\}$.",
+            "$y$ is a loop."
           ],
           "answer": 1,
-          "explain": "Geometric lattices = graded, atomistic, semimodular lattices. Birkhoff showed these are exactly the lattices of flats of simple matroids — providing the third major cryptomorphism (alongside bases ↔ rank ↔ closure).",
-          "hint": "The result is matroid-specific; one option is about general posets, the rest are not."
+          "explain": "This is the exchange property of the closure with $S=\\{a\\}$. But $a$ need not depend on $\\{x,y\\}$: perhaps $x$ and $y$ are parallel.",
+          "hint": "Think of vectors in space."
+        },
+        {
+          "type": "mcq",
+          "q": "Is the intersection of two flats a flat?",
+          "choices": [
+            "No, never",
+            "Yes, always",
+            "Only for graphs",
+            "Only if one contains the other"
+          ],
+          "answer": 1,
+          "explain": "What depends on the intersection depends on both flats, so it lies in both.",
+          "hint": "Suppose that $e$ depends on the intersection. Where does it lie?"
         }
       ]
     },
@@ -171,32 +289,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "The dual of the uniform matroid $U_{3,7}$ is $U_{?,7}$. What is the missing first index?",
-          "answer": 4,
-          "tol": 0,
-          "explain": "Bases of $U_{r,n}$ are the $r$-subsets; complementing each gives the $(n-r)$-subsets, which are the bases of $U_{n-r,n}$. So $(U_{3,7})^* = U_{4,7}$.",
-          "hint": "Replace each basis by its complement and read off the new basis size."
+          "q": "A matroid on $9$ elements has rank $4$. What is the rank of its dual?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$9-4=5$."
         },
         {
           "type": "mcq",
-          "q": "If $M$ is a rank-$3$ matroid on a $7$-element ground set, what is $r(M^*)$?",
-          "choices": ["3", "4", "7", "10"],
-          "answer": 1,
-          "explain": "$r(M) + r(M^*) = |E|$. Here $3 + r(M^*) = 7$, so $r(M^*) = 4$.",
-          "hint": "There is a clean rank identity linking $r(M)$, $r(M^*)$, and $|E|$."
-        },
-        {
-          "type": "mcq",
-          "q": "Whitney's planarity theorem says: a graph $G$ is planar if and only if…",
+          "q": "What are the bases of $M^*$?",
           "choices": [
-            "$M(G)^*$ is graphic — i.e. equals $M(G^*)$ for some graph $G^*$",
-            "$M(G)$ is binary",
-            "$G$ has no cycle of length 5",
-            "$M(G)$ has the largest possible number of bases among graphs on $|V(G)|$ vertices"
+            "The flats of $M$",
+            "The subsets of the bases of $M$",
+            "The dependent sets of $M$",
+            "The complements of the bases of $M$"
+          ],
+          "answer": 3,
+          "explain": "This is the definition."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the dual of $U_{2,5}$?",
+          "choices": [
+            "$U_{3,5}$",
+            "$U_{5,2}$",
+            "$U_{2,5}$",
+            "$U_{0,5}$"
           ],
           "answer": 0,
-          "explain": "Planarity is a matroid-theoretic statement about $M(G)$'s dual: $M(G)^*$ is graphic iff $G$ is planar, with the planar dual $G^*$ providing the witness graph. This subsumes Kuratowski's $K_5$/$K_{3,3}$ criterion.",
-          "hint": "The criterion is about whether the dual matroid is itself a graphic matroid."
+          "explain": "The complements of the sets with $2$ elements are the sets with $3$ elements."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "An element $e$ lies in every basis of $M$. What is it in $M^*$?",
+          "choices": [
+            "An element of every basis",
+            "One of two parallel elements",
+            "A loop",
+            "It is not an element of $M^*$."
+          ],
+          "answer": 2,
+          "explain": "It lies in no complement, so in no basis of $M^*$. Then even $\\{e\\}$ is dependent.",
+          "hint": "In which complements does $e$ lie?"
+        },
+        {
+          "type": "numeric",
+          "q": "A connected graph in the plane has $7$ corners and $12$ edges. How many countries does it have, with the outside?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "Blue trees have $6$ edges, so orange ones have $12-6=6$. They connect $7$ points.",
+          "hint": "How many edges does a tree in the dual graph have?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the picture the blue edges have a cycle. What does this mean for the orange lines?",
+          "choices": [
+            "They have a cycle, too.",
+            "They are a tree.",
+            "They are not connected.",
+            "There are none."
+          ],
+          "answer": 2,
+          "explain": "No orange line crosses the blue cycle, so the regions inside are cut off from the outside.",
+          "hint": "Can an orange line go from the inside of the cycle to the outside?"
         }
       ]
     },
@@ -205,42 +361,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Rado–Edmonds theorem says that for a non-empty hereditary family $\\mathcal{I}$ on a finite set, the greedy algorithm finds a maximum-weight member of $\\mathcal{I}$ for every non-negative weight function if and only if…",
+          "q": "Why is the greedy algorithm fast?",
           "choices": [
-            "$\\mathcal{I}$ contains $\\emptyset$",
-            "$\\mathcal{I}$ has a unique maximum-cardinality member",
-            "$\\mathcal{I}$ satisfies the exchange axiom (I3) — i.e. is a matroid",
-            "All members of $\\mathcal{I}$ have the same cardinality"
+            "It looks at each element once and never takes anything back.",
+            "It tries all sets.",
+            "It uses only two elements.",
+            "It guesses the weights."
           ],
-          "answer": 2,
-          "explain": "Rado–Edmonds: the optimality of greedy for ALL weights is exactly equivalent to $(E, \\mathcal{I})$ being a matroid. So matroids are characterized by the success of the greedy algorithm.",
-          "hint": "The theorem gives an iff between greedy-correctness and one of the matroid axioms."
+          "answer": 0,
+          "explain": "After sorting there is only one test for each element."
         },
         {
           "type": "mcq",
-          "q": "Kruskal's algorithm computes a minimum-spanning-tree. Which matroid is it the greedy algorithm for?",
+          "q": "Three points in a row have the weights $5,7,4$. Two neighbours are not allowed together. What does greedy find?",
           "choices": [
-            "$U_{|V|-1, |E|}$ (uniform of rank $|V|-1$)",
-            "The graphic matroid $M(G)$ with edge weights",
-            "The transversal matroid of the bipartite graph $V \\times E$",
-            "The dual matroid $M(G)^*$"
+            "The weight $9$, and this is the best.",
+            "The weight $7$, and this is the best.",
+            "The weight $12$",
+            "The weight $7$, but $9$ is possible."
+          ],
+          "answer": 3,
+          "explain": "Greedy takes the middle point and is stuck. The outer points give $9$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which families of allowed sets is greedy right for all weights?",
+          "choices": [
+            "For all families",
+            "For matroids, and only for them",
+            "For graphs, and only for them",
+            "For no family"
           ],
           "answer": 1,
-          "explain": "Kruskal sorts edges by weight (ascending — equivalent to greedy on $-w$) and adds each if it doesn't create a cycle, i.e. if independence in $M(G)$ is preserved. Output: a minimum spanning tree = a min-weight basis of $M(G)$.",
-          "hint": "Kruskal's 'add an edge if it doesn't form a cycle' is exactly an independence test in which matroid?"
+          "explain": "This is the theorem of Rado, Gale and Edmonds. We assume that subsets of allowed sets are allowed."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Four towns have roads with the costs $AB=1$, $BC=2$, $AC=3$, $CD=5$, $BD=4$, $AD=6$. What does the cheapest connected network cost?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "Take $AB$ and $BC$, leave out $AC$, take $BD$: $1+2+4=7$.",
+          "hint": "Take the cheapest roads first and avoid cycles."
         },
         {
           "type": "mcq",
-          "q": "Edmonds' matroid intersection theorem (1970) shows polynomial-time algorithms for the maximum common independent set in TWO matroids on a shared ground set. What is the analogous problem for THREE matroids?",
+          "q": "In the second part of the proof, why do the elements of $I$ get a slightly larger weight than those of $J$?",
           "choices": [
-            "Solvable in $O(n)$ time",
-            "Equivalent to matroid duality, hence polynomial",
-            "NP-hard",
-            "Equivalent to two-matroid intersection"
+            "So that $I$ is the best set",
+            "So that all weights are different",
+            "So that $I$ becomes a basis",
+            "So that greedy takes $I$ first and is then stuck"
           ],
-          "answer": 2,
-          "explain": "Two-matroid intersection captures bipartite matching, arborescences, and more in polynomial time. Three-matroid intersection encodes 3-dimensional matching, an NP-complete problem. Two is the boundary of tractability.",
-          "hint": "Three-dimensional matching is NP-complete — and three-matroid intersection encodes it."
+          "answer": 3,
+          "explain": "Afterwards no element of $J$ can be added, although $J$ is heavier.",
+          "hint": "Which elements does greedy look at first?"
+        },
+        {
+          "type": "mcq",
+          "q": "The best set for the weights $w$ in a matroid is known. Now all weights are doubled. What happens?",
+          "choices": [
+            "Another set may be the best.",
+            "The same set is the best.",
+            "Greedy fails.",
+            "There is no best set."
+          ],
+          "answer": 1,
+          "explain": "The order of the weights does not change, and only the order matters for greedy.",
+          "hint": "What does greedy use of the weights?"
         }
       ]
     },
@@ -249,37 +438,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does $T_M(1,1)$ equal?",
+          "q": "What does $T(1,1)$ count?",
           "choices": [
-            "The number of independent sets of $M$",
-            "The number of bases of $M$",
-            "$2^{|E|}$",
-            "The chromatic polynomial of $G$ at $1$, when $M = M(G)$"
+            "All subsets",
+            "The independent sets",
+            "The flats",
+            "The bases"
           ],
-          "answer": 1,
-          "explain": "Substituting $x=y=1$ into $\\sum_S (x-1)^{r(E)-r(S)}(y-1)^{|S|-r(S)}$ kills every term except those with both exponents zero: $r(E)=r(S)$ and $|S|=r(S)$. The first means $S$ spans, the second means $S$ is independent — together, $S$ is a basis. So $T_M(1,1) = $ number of bases.",
-          "hint": "At $(1,1)$ both shift factors vanish unless their exponents are both $0$ — and that pins down which subsets contribute."
-        },
-        {
-          "type": "mcq",
-          "q": "The deletion–contraction recursion for $T_M$ at a non-loop, non-coloop element $e$ is:",
-          "choices": [
-            "$T_M(x,y) = T_{M\\setminus e}(x,y) \\cdot T_{M/e}(x,y)$",
-            "$T_M(x,y) = T_{M\\setminus e}(x,y) + T_{M/e}(x,y)$",
-            "$T_M(x,y) = x \\cdot T_{M\\setminus e}(x,y) + y \\cdot T_{M/e}(x,y)$",
-            "$T_M(x,y) = T_{M\\setminus e}(y,x) + T_{M/e}(y,x)$"
-          ],
-          "answer": 1,
-          "explain": "When $e$ is neither a loop nor a coloop, $T_M = T_{M \\setminus e} + T_{M/e}$ — additive. Loops give $T_M = y \\cdot T_{M \\setminus e}$ and coloops give $T_M = x \\cdot T_{M/e}$. The polynomial form is independent of the order in which elements are deleted/contracted.",
-          "hint": "It's an additive split — and the same template as the deletion–contraction for the chromatic polynomial."
+          "answer": 3,
+          "explain": "Only sets with nothing missing and nothing too much remain."
         },
         {
           "type": "numeric",
-          "q": "How many proper $3$-colorings does $K_3$ have? (Equivalently, evaluate the chromatic polynomial $P_{K_3}(k) = k(k-1)(k-2)$ — the Tutte specialization $k^{c(G)} (-1)^{r(M)} T_{M(G)}(1-k, 0)$ — at $k=3$.)",
-          "answer": 6,
-          "tol": 0,
-          "explain": "The chromatic polynomial of $K_3$ is $P_{K_3}(k) = k(k-1)(k-2)$: $k$ choices for vertex 1, $k-1$ for vertex 2, $k-2$ for vertex 3. At $k=3$ this gives $3 \\cdot 2 \\cdot 1 = 6$. As a Tutte specialization with $T_{M(K_3)}(x,y) = x^2 + x + y$, $r=2$, $c=1$: $P_{K_3}(k) = k(-1)^2 T(1-k, 0) = k[(1-k)^2 + (1-k)] = k(1-k)(2-k)$, and $P(3) = 3 \\cdot (-2) \\cdot (-1) = 6$. ✓",
-          "hint": "Number the vertices and pick colors in order: $k \\cdot (k-1) \\cdot (k-2)$."
+          "q": "A matroid has $6$ elements. What is $T(2,2)$?",
+          "answer": 64,
+          "tol": 0.000001,
+          "explain": "Each subset counts $1$, and there are $2^6$."
+        },
+        {
+          "type": "mcq",
+          "q": "A cycle with three edges has $T=x^2+x+y$. How many independent sets are there?",
+          "choices": [
+            "$7$",
+            "$3$",
+            "$8$",
+            "$5$"
+          ],
+          "answer": 0,
+          "explain": "$T(2,1)=4+2+1=7$: all subsets except the full triangle."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A cycle with three edges has $T=x^2+x+y$. In how many ways can we colour its corners with $4$ colours so that the ends of each edge differ?",
+          "answer": 24,
+          "tol": 0.000001,
+          "explain": "$(-1)^2\\cdot4\\cdot T(-3,0)=4\\cdot(9-3)=24$, and this is $4\\cdot3\\cdot2$.",
+          "hint": "Use $P(k)=(-1)^rk^cT(1-k,0)$ with $r=2$ and $c=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "A tree has $5$ edges. What is its Tutte polynomial?",
+          "choices": [
+            "$x+y$",
+            "$y^5$",
+            "$x^5$",
+            "$5x$"
+          ],
+          "answer": 2,
+          "explain": "Each edge lies in every basis, so each one gives a factor $x$.",
+          "hint": "Use the rule for elements that lie in every basis."
+        },
+        {
+          "type": "mcq",
+          "q": "$M$ has $T=x^2+x+y$. What is $T$ for the dual matroid?",
+          "choices": [
+            "$x^2+x+y$",
+            "$x^2-x-y$",
+            "$y^2+y+x$",
+            "$x+y$"
+          ],
+          "answer": 2,
+          "explain": "Duality exchanges $x$ and $y$.",
+          "hint": "What happens to the two variables?"
         }
       ]
     }
