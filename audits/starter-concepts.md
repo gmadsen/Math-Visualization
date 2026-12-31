@@ -13,7 +13,7 @@ reach into upstream foundations or stay within their own cluster.
 |---|---:|---:|---:|---:|---:|
 | Logic & Foundations | 76 | 108 | 15 | 32 | 0.197 |
 | Algebra & homological | 202 | 310 | 29 | 159 | 0.144 |
-| Higher categories & toposes | 54 | 79 | 30 | 4 | 0.556 |
+| Higher categories & toposes | 57 | 83 | 30 | 4 | 0.526 |
 | Analysis | 333 | 571 | 83 | 129 | 0.249 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
 | Geometry & topology | 206 | 333 | 54 | 120 | 0.262 |
@@ -44,7 +44,7 @@ at brand-new progress alongside genuine entry points like
 | game-theory | `gt-normal-form` | Games and dominated choices |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
-## THIN-NEW — new-arc concepts with intra-topic-only prereqs (13)
+## THIN-NEW — new-arc concepts with intra-topic-only prereqs (16)
 
 New-arc topics (capstone arc + Stacks-Project arc + cocartesian-fibrations)
 whose concepts list `prereqs` but every entry stays inside the same topic.
@@ -63,7 +63,10 @@ uses these to populate "See also" asides).
 | elementary-topos-theory | `power-objects` | Power objects $P(A)$ | `subobject-classifier` |
 | etale-fundamental-group | `comparison-topological` | Comparison with topological $\pi_1$ | `etale-pi1` |
 | grothendieck-topologies-sites | `grothendieck-topology` | Grothendieck topology axioms | `sieves` |
-| heyting-algebras-toposes | `lem-failure` | Why LEM fails: double negation in toposes | `internal-language`, `kripke-joyal-semantics` |
+| heyting-algebras-toposes | `choice-excluded-middle` | Choice and excluded middle | `kripke-joyal-semantics` |
+| heyting-algebras-toposes | `heyting-implication` | Implication in a Heyting algebra | `heyting-algebra` |
+| heyting-algebras-toposes | `kripke-worlds` | Worlds of Kripke | `heyting-implication` |
+| heyting-algebras-toposes | `lem-failure` | Double negation and excluded middle | `internal-language`, `kripke-joyal-semantics` |
 | infinity-topoi | `hypercompletion` | Hypercompletion and Whitehead's theorem | `infty-topos-definition` |
 | simplicial-sets-and-nerve | `horn-filling` | Inner-horn filling and quasi-categorical nerves | `kan-complex`, `nerve-of-category` |
 | simplicial-sets-and-nerve | `kan-complex` | Kan complexes | `simplicial-set` |

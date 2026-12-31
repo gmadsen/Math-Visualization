@@ -10,21 +10,45 @@
       "prereqs": [
         "algebraic-structures"
       ],
-      "blurb": "A Heyting algebra is a bounded lattice with a binary operation $\\Rightarrow$ satisfying $a \\wedge b \\le c \\iff a \\le b \\Rightarrow c$. Boolean algebras are the special case where double-negation is the identity; topological open-set lattices are generic Heyting algebras.",
+      "blurb": "A Heyting algebra is a lattice with an implication: $c\\le(a\\Rightarrow b)$ exactly if $c\\wedge a\\le b$. The open sets of a space form one. There $\\neg U$ is the interior of the complement.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "heyting-implication",
+      "title": "Implication in a Heyting algebra",
+      "anchor": "implication",
+      "prereqs": [
+        "heyting-algebra"
+      ],
+      "blurb": "The implication $a\\Rightarrow b$ is the largest $c$ with $c\\wedge a\\le b$. From this follow the rules of intuitionistic logic, for example $\\neg\\neg\\neg a=\\neg a$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "kripke-worlds",
+      "title": "Worlds of Kripke",
+      "anchor": "worlds",
+      "prereqs": [
+        "heyting-implication"
+      ],
+      "blurb": "Worlds are ordered, and known facts stay known. A world supports $\\neg p$ if $p$ is known in no world above it. A formula is provable without excluded middle if all worlds of all finite orders support it.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "omega-as-heyting-algebra",
-      "title": "$\\Omega$ as an internal Heyting algebra",
+      "title": "The object of truth values",
       "anchor": "omega-heyting",
       "prereqs": [
         "subobject-classifier",
-        "heyting-algebra",
+        "heyting-implication",
         "sieves"
       ],
-      "blurb": "In any topos, the subobject classifier $\\Omega$ carries an internal Heyting-algebra structure: maps $\\Omega \\times \\Omega \\to \\Omega$ implementing $\\wedge, \\vee, \\Rightarrow$. Subobject lattices $\\mathrm{Sub}(X)$ become external Heyting algebras with these operations applied pointwise.",
+      "blurb": "The object $\\Omega$ contains the truth values of a topos. For sets that change in time they are times. The logical operations are maps $\\Omega\\times\\Omega\\to\\Omega$, and $\\Omega$ is a Heyting algebra.",
       "tags": [
         "foundation",
         "universal-property"
@@ -32,13 +56,13 @@
     },
     {
       "id": "internal-language",
-      "title": "The internal Mitchell–Bénabou language",
+      "title": "The internal language of a topos",
       "anchor": "internal-language",
       "prereqs": [
         "omega-as-heyting-algebra",
         "power-objects"
       ],
-      "blurb": "Every topos has an internal first-order language: types are objects, terms are morphisms, formulas are characteristic maps into $\\Omega$. Provability in this language tracks subobject inclusion, and the resulting logic is intuitionist (LEM may fail).",
+      "blurb": "Formulas can be interpreted in each topos. What is proved without excluded middle is true there. For sheaves on a space the real numbers are the continuous functions, and truth values are open sets.",
       "tags": [
         "foundation"
       ]
@@ -49,34 +73,47 @@
       "anchor": "kripke-joyal",
       "prereqs": [
         "internal-language",
-        "presheaf-topos"
+        "presheaf-topos",
+        "kripke-worlds"
       ],
-      "blurb": "Kripke–Joyal semantics interprets the internal language stage-by-stage: an object $X$ \"forces\" a formula $\\varphi$ when the corresponding subobject contains all of $X$. In presheaf toposes this collapses to Kripke's classical possible-world semantics for intuitionist logic.",
+      "blurb": "$U\\Vdash\\varphi$ means that $\\varphi$ holds on $U$. The statements \"or\" and \"there is\" need to hold only on the parts of a covering. So existence in a sheaf topos is local.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "lem-failure",
-      "title": "Why LEM fails: double negation in toposes",
+      "title": "Double negation and excluded middle",
       "anchor": "lem-failure",
       "prereqs": [
         "internal-language",
         "kripke-joyal-semantics"
       ],
-      "blurb": "Most toposes are not Boolean: $\\neg\\neg p = p$ generally fails internally. The double-negation topology on a topos extracts the largest Boolean sub-topos and is the algebraic shadow of \"forcing $p \\vee \\neg p$\"."
+      "blurb": "$p\\vee\\neg p$ can fail, but its double negation is always true. The elements with $\\neg\\neg a=a$ form a Boolean algebra, and the sheaves for $\\neg\\neg$ form a Boolean topos."
     },
     {
       "id": "geometric-morphisms-logic",
-      "title": "Geometric morphisms preserve geometric logic",
+      "title": "Geometric formulas",
       "anchor": "geometric-morphisms-logic",
       "prereqs": [
         "geometric-morphisms-intro",
         "internal-language"
       ],
-      "blurb": "Inverse image functors $f^*$ preserve finite limits and arbitrary colimits — exactly the connectives of geometric logic ($\\exists, \\wedge, \\bigvee$). This is why geometric formulas transport across geometric morphisms while implication and $\\forall$ generally do not.",
+      "blurb": "The functor $f^*$ respects $\\wedge$, any $\\bigvee$ and $\\exists$, but in general not $\\Rightarrow$, $\\neg$ and $\\forall$. So models of geometric theories can be moved from one topos to another and tested on stalks.",
       "tags": [
         "functoriality"
+      ]
+    },
+    {
+      "id": "choice-excluded-middle",
+      "title": "Choice and excluded middle",
+      "anchor": "choice",
+      "prereqs": [
+        "kripke-joyal-semantics"
+      ],
+      "blurb": "Theorem of Diaconescu: the axiom of choice gives excluded middle. Without them there are worlds in which all functions are continuous or can be computed.",
+      "tags": [
+        "foundation"
       ]
     }
   ]

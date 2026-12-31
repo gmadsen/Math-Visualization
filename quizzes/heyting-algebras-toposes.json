@@ -6,43 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On the open-set lattice $\\tau = \\{\\varnothing, \\{x\\}, \\{y\\}, \\{x,y\\}, X\\}$ of $X = \\{x,y,z\\}$, what is $\\{x\\} \\Rightarrow \\{y\\}$?",
+          "q": "Let $U=(2,4)$ be an open set of the line from $0$ to $10$. What is $\\neg U$?",
           "choices": [
-            "$\\{y\\}$",
-            "$\\{x,y\\}$",
-            "$\\varnothing$",
-            "$X$"
+            "$(0,2]\\cup[4,10)$",
+            "The empty set",
+            "$(0,2)\\cup(4,10)$",
+            "$(0,10)$"
           ],
-          "answer": 0,
-          "explain": "$a \\Rightarrow b$ is the largest $c$ with $a \\wedge c \\le b$. Test each candidate: $\\{x\\} \\cap \\{y\\} = \\varnothing \\subseteq \\{y\\}$ ✓, $\\{x\\} \\cap \\{x,y\\} = \\{x\\} \\not\\subseteq \\{y\\}$, $\\{x\\}\\cap X = \\{x\\}\\not\\subseteq\\{y\\}$. So the largest $c$ that works is $\\{y\\}$ itself.",
-          "hint": "Compute $\\{x\\} \\cap c$ for each $c$ in the lattice and check which lie inside $\\{y\\}$ — pick the largest."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which of the following finite lattices are Heyting algebras?",
-          "choices": [
-            "Every finite distributive lattice",
-            "The 5-element non-distributive lattice $N_5$",
-            "Every finite Boolean algebra",
-            "The 5-element diamond $M_3$",
-            "Every finite chain $0 < a_1 < \\cdots < a_n < 1$"
-          ],
-          "answer": [0, 2, 4],
-          "explain": "A finite lattice is Heyting iff it is distributive (then $b\\Rightarrow c$ exists as the join of all $x$ with $x\\wedge b\\le c$). $N_5$ and $M_3$ are the two forbidden non-distributive sublattices of Birkhoff's theorem, so they are not Heyting. Boolean algebras are distributive (in fact complemented). Finite chains are distributive.",
-          "hint": "Heyting ⇔ distributive (for finite lattices). The two non-distributive 5-element lattices are exactly $N_5$ and $M_3$."
+          "answer": 2,
+          "explain": "The complement contains the points $2$ and $4$. They do not lie in its interior."
         },
         {
           "type": "mcq",
-          "q": "In a Heyting algebra, which identity holds for <em>every</em> element $a$?",
+          "q": "What does excluded middle say?",
           "choices": [
-            "$\\neg\\neg a = a$",
-            "$a \\vee \\neg a = \\top$",
-            "$\\neg\\neg\\neg a = \\neg a$",
-            "$a \\Rightarrow \\bot = \\top$"
+            "$a\\vee\\neg a=\\top$",
+            "$a\\wedge\\neg a=\\bot$",
+            "$a\\le\\neg\\neg a$",
+            "$\\neg\\neg\\neg a=\\neg a$"
           ],
-          "answer": 2,
-          "explain": "$\\neg\\neg\\neg a = \\neg a$ is provable in intuitionist logic: from $a \\le \\neg\\neg a$ apply $\\neg$ (which reverses) to get $\\neg\\neg\\neg a \\le \\neg a$; combine with the dual instance. The first two are LEM/DNE — equivalent to being Boolean. The fourth fails when $a \\ne \\bot$.",
-          "hint": "Triple negation collapses to single negation in any Heyting algebra — but double negation does not collapse to identity."
+          "answer": 0,
+          "explain": "The other three laws hold in every Heyting algebra."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $U=(1,3)\\cup(3,6)$ on the line from $0$ to $10$. How many points are missing from $U\\cup\\neg U$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The points $1$, $3$ and $6$. The points $1$ and $6$ are ends of $U$, and $3$ is missing in both sets."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which open set $U$ of the real line satisfies $\\neg\\neg U\\ne U$?",
+          "choices": [
+            "$(0,1)$",
+            "$(0,1)\\cup(2,3)$",
+            "The empty set",
+            "The line without the point $0$"
+          ],
+          "answer": 3,
+          "explain": "Its negation is empty, so $\\neg\\neg U$ is the whole line.",
+          "hint": "Which of the sets has a hole that is too small for an open interval?"
+        },
+        {
+          "type": "mcq",
+          "q": "In which space do the open sets form a Boolean algebra?",
+          "choices": [
+            "The real line",
+            "A finite set in which all subsets are open",
+            "A closed interval",
+            "A circle"
+          ],
+          "answer": 1,
+          "explain": "If all sets are open, the negation is the complement.",
+          "hint": "When is the complement of an open set open?"
         }
       ]
     },
@@ -51,74 +70,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is the subobject classifier $\\Omega$ in the topos $\\mathbf{Set}$?",
+          "q": "What does the map $\\chi_A:E\\to\\Omega$ do?",
           "choices": [
-            "The empty set $\\varnothing$",
-            "The two-element set $\\{\\bot, \\top\\}$",
-            "The natural numbers $\\mathbb{N}$",
-            "Any infinite set"
+            "It sends each element to the time $0$",
+            "It sends each $x$ to the truth value of \"$x\\in A$\"",
+            "It sends each $x$ to an element of $A$",
+            "It counts the elements of $A$"
           ],
           "answer": 1,
-          "explain": "In $\\mathbf{Set}$, subobjects of $X$ are subsets, and a subset is determined by its indicator function $X \\to \\{\\bot,\\top\\}$. So $\\Omega = \\{\\bot,\\top\\}$ with $\\mathrm{true}(*)=\\top$. Two truth values — exactly the data needed for classical Boolean logic.",
-          "hint": "Subobjects of a set are subsets; an indicator function takes how many values?"
+          "explain": "Each subobject belongs to exactly one such map."
+        },
+        {
+          "type": "numeric",
+          "q": "Time has the five steps $0,1,2,3,4$. How many truth values are there at time $0$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "True from one of the five times on, or never."
         },
         {
           "type": "mcq",
-          "q": "In the topos $G$-$\\mathbf{Set}$ of left $G$-sets (for an abstract group $G$), $\\Omega$ as a $G$-set has underlying set:",
+          "q": "$p$ is true from time $2$ on and $q$ from time $1$ on. When is $p\\Rightarrow q$ true?",
           "choices": [
-            "The set of subgroups of $G$",
-            "The set of normal subgroups of $G$",
-            "$\\{\\bot, \\top\\}$ with trivial $G$-action",
-            "The set of conjugacy classes in $G$"
+            "Never",
+            "From time $1$ on",
+            "From time $2$ on",
+            "From the beginning"
           ],
-          "answer": 2,
-          "explain": "Sieves on the unique object $*$ of the one-object groupoid $\\mathbf{B}G$ are subsets $S \\subseteq G$ closed under precomposition by every $g \\in G$. In a *group* (every arrow invertible) the only such $S$ are $\\varnothing$ and $G$, so $\\Omega(*) = \\{\\bot, \\top\\}$, and $G$ acts trivially because $\\mathbf{B}G$ has no other object to mediate the action. Equivalently: subobjects of any $G$-set $X$ are $G$-stable subsets, classified by the indicator $\\chi_S\\colon X \\to \\{\\bot,\\top\\}$ that is constant on each orbit. The topos is Boolean.",
-          "hint": "Sieves on $*$ in a groupoid are closed under precomposition by all invertible arrows — so they collapse to $\\{\\varnothing, G\\}$."
-        },
-        {
-          "type": "matching",
-          "q": "Match each Heyting operation on $\\Omega$ with the subobject of $\\Omega \\times \\Omega$ it classifies.",
-          "left": [
-            "$\\wedge$",
-            "$\\vee$",
-            "$\\Rightarrow$"
-          ],
-          "right": [
-            "image of $1+1 \\to \\Omega \\times \\Omega$ via $(\\top, x), (x, \\top)$",
-            "the diagonal $\\langle\\mathrm{true},\\mathrm{true}\\rangle\\colon 1 \\hookrightarrow \\Omega\\times\\Omega$",
-            "the order relation $\\le$ on $\\Omega$, the equaliser of $\\wedge$ and $\\pi_1$"
-          ],
-          "answer": [1, 0, 2],
-          "explain": "$\\wedge$ classifies the singleton $(\\top,\\top)$; $\\vee$ classifies the union of the two true-lines; $\\Rightarrow$ classifies the order $\\le$. See Mac Lane–Moerdijk IV.8.",
-          "hint": "Conjunction is true only when both coordinates are true; implication is true when the first coordinate is below the second."
+          "answer": 3,
+          "explain": "At each time from which $p$ is true, $q$ is true too."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In $\\mathrm{Sh}(\\mathbb{R})$, the section $\\Omega(U)$ over an open $U \\subseteq \\mathbb{R}$ is:",
+          "q": "$p$ is true from time $1$ on and $q$ from time $3$ on. When is $p\\Rightarrow q$ true?",
           "choices": [
-            "$\\{\\bot, \\top\\}$",
-            "the set of open subsets of $U$",
-            "the set of all subsets of $U$",
-            "the closure operator on $U$"
+            "From time $3$ on",
+            "From time $1$ on",
+            "From the beginning",
+            "Never"
           ],
-          "answer": 1,
-          "explain": "In $\\mathrm{Sh}(X)$, $\\Omega$ is the sheaf $U \\mapsto \\{\\text{open subsets of } U\\}$ with $\\mathrm{true}_U = U$. A subobject of a sheaf $F$ over $U$ is a sub-sheaf, picked out by 'on which open does each section live.' This makes $\\Omega(U)$ a Heyting algebra under $\\cap, \\cup,$ and the formula $V \\Rightarrow W = \\mathrm{int}(U \\setminus V \\cup W)$.",
-          "hint": "Sub-sheaves of the terminal sheaf over $U$ are determined by the maximal open on which the section is defined."
+          "answer": 0,
+          "explain": "Before time $3$ there is always a later time, or the present one, at which $p$ is true and $q$ is not.",
+          "hint": "At which times does everything after it satisfy: if $p$, then $q$?"
         },
         {
           "type": "mcq",
-          "q": "Which morphism implements the operation $\\neg\\colon \\Omega \\to \\Omega$?",
+          "q": "Which subobject of $\\Omega\\times\\Omega$ describes $p\\Rightarrow q$?",
           "choices": [
-            "the identity $\\Omega \\to \\Omega$",
-            "$\\Omega \\xrightarrow{\\langle 1, !\\circ\\bot\\rangle} \\Omega \\times \\Omega \\xrightarrow{\\Rightarrow} \\Omega$",
-            "the swap automorphism of $\\Omega$",
-            "$\\Omega \\xrightarrow{\\langle 1, !\\circ\\top\\rangle} \\Omega \\times \\Omega \\xrightarrow{\\wedge} \\Omega$"
+            "The single pair $(\\text{true},\\text{true})$",
+            "The pairs with $p=\\text{true}$",
+            "The pairs with $p\\le q$",
+            "The pairs with $p=q$"
           ],
-          "answer": 1,
-          "explain": "$\\neg p = p \\Rightarrow \\bot$. The map pairs $p$ with the constant $\\bot$ (via the unique $\\Omega \\to 1$ then $\\bot\\colon 1 \\to \\Omega$) and applies $\\Rightarrow$. There is no canonical 'swap automorphism' on $\\Omega$ in non-Boolean toposes.",
-          "hint": "Negation is implication against falsehood."
+          "answer": 2,
+          "explain": "The value of $p\\Rightarrow q$ is \"true\" exactly if $p\\le q$.",
+          "hint": "When is $a\\Rightarrow b=\\top$?"
         }
       ]
     },
@@ -126,49 +133,68 @@
       "title": "The internal Mitchell–Bénabou language",
       "questions": [
         {
-          "type": "matching",
-          "q": "Match each piece of the internal language to its categorical interpretation.",
-          "left": [
-            "a closed term $t\\colon A$",
-            "a formula $\\varphi$ in context $\\Gamma$",
-            "$\\exists x{:}A.\\,\\varphi$",
-            "$\\forall x{:}A.\\,\\varphi$"
+          "type": "mcq",
+          "q": "What is the truth value of \"$f=0$\" for a continuous function $f$ on a space?",
+          "choices": [
+            "The set of all zeros of $f$",
+            "The complement of the zeros",
+            "The interior of the set of zeros",
+            "True or false"
           ],
-          "right": [
-            "right adjoint $\\Pi_{\\pi}$ to pullback along $\\pi\\colon\\Gamma\\times A \\to \\Gamma$",
-            "global section $1 \\to \\llbracket A \\rrbracket$",
-            "left adjoint $\\Sigma_{\\pi}$ to pullback (image)",
-            "morphism $\\llbracket\\Gamma\\rrbracket \\to \\Omega$, equivalently a subobject of $\\llbracket\\Gamma\\rrbracket$"
-          ],
-          "answer": [3, 0, 2, 1],
-          "explain": "Closed terms are global sections; formulas are characteristic maps (or equivalently subobjects); $\\exists$ is the image / left adjoint; $\\forall$ is the right adjoint to pullback. This is the standard Lawvere adjoint correspondence for quantifiers.",
-          "hint": "$\\exists$ is image-along-projection; $\\forall$ is dual."
+          "answer": 2,
+          "explain": "A truth value is an open set, and the statement must hold everywhere in it."
         },
         {
           "type": "mcq",
-          "q": "The formula $\\forall x.\\,(P(x) \\to Q(x))$ is interpreted in $\\mathrm{Sub}(1)$ as:",
+          "q": "Which statement about each real number $f$ is true for sheaves on an interval?",
           "choices": [
-            "$\\Sigma_{\\pi}\\big(\\{P\\} \\Rightarrow \\{Q\\}\\big)$",
-            "$\\Pi_{\\pi}\\big(\\{P\\} \\Rightarrow \\{Q\\}\\big)$, where $\\pi\\colon A \\to 1$",
-            "$\\{P\\} \\cap \\{Q\\}$",
-            "the union $\\{P\\} \\cup \\{Q\\}$"
+            "If $f$ has no inverse, then $f=0$",
+            "$f\\gt0$ or $f=0$ or $f\\lt0$",
+            "$f=0$ or $f$ has an inverse",
+            "$f$ has an inverse"
           ],
-          "answer": 1,
-          "explain": "First compute $\\{P \\to Q\\} = \\{P\\} \\Rightarrow \\{Q\\}$ in $\\mathrm{Sub}(A)$. Then quantify universally: $\\forall x.\\,$ becomes $\\Pi_\\pi$, the right adjoint to $\\pi^*\\colon \\mathrm{Sub}(1) \\to \\mathrm{Sub}(A)$. So the answer is $\\Pi_\\pi(\\{P\\} \\Rightarrow \\{Q\\})$.",
-          "hint": "Implication first, then $\\forall$ as right adjoint to pullback."
+          "answer": 0,
+          "explain": "If $f$ has no inverse on any smaller open set, then all its values are $0$."
         },
         {
           "type": "mcq",
-          "q": "Provability $\\Gamma \\vdash \\varphi$ in the Mitchell–Bénabou logic translates to which categorical condition?",
+          "q": "Which proof is not allowed in the internal language?",
           "choices": [
-            "$\\{\\varphi\\} = \\varnothing$ in $\\mathrm{Sub}(\\llbracket\\Gamma\\rrbracket)$",
-            "$\\{\\varphi\\} = \\llbracket\\Gamma\\rrbracket$ in $\\mathrm{Sub}(\\llbracket\\Gamma\\rrbracket)$",
-            "$\\llbracket\\varphi\\rrbracket$ is an isomorphism",
-            "$\\Omega = \\{\\bot,\\top\\}$"
+            "We prove $p$ and conclude $p\\vee q$",
+            "We assume $p$, find a contradiction, and conclude $\\neg p$",
+            "We prove $p$ and conclude $\\neg\\neg p$",
+            "We assume $\\neg p$, find a contradiction, and conclude $p$"
+          ],
+          "answer": 3,
+          "explain": "From the contradiction we get only $\\neg\\neg p$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $f(x)=x$ on the real line. On which open set is \"$f\\gt0$ or $f=0$ or $f\\lt0$\" true?",
+          "choices": [
+            "On the whole line",
+            "On the line without $0$",
+            "Only at $0$",
+            "Nowhere"
           ],
           "answer": 1,
-          "explain": "$\\Gamma \\vdash \\varphi$ means: in the context $\\Gamma$, $\\varphi$ is always true. In subobject terms, the subobject $\\{\\Gamma \\mid \\varphi\\}$ is everything — equal to the top of $\\mathrm{Sub}(\\llbracket\\Gamma\\rrbracket)$. The classifying map $\\llbracket\\varphi\\rrbracket$ is then $\\mathrm{true}\\circ !\\colon \\llbracket\\Gamma\\rrbracket \\to 1 \\to \\Omega$.",
-          "hint": "A formula provable from $\\Gamma$ holds on the entire context object."
+          "explain": "\"$f=0$\" is true on the empty set, because the only zero is a single point.",
+          "hint": "Where is \"$f=0$\" true?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does a proof without excluded middle give a theorem about sheaves?",
+          "choices": [
+            "Sheaves are sets",
+            "The proof is valid in the internal language of each topos",
+            "Each sheaf is constant",
+            "Excluded middle holds for sheaves"
+          ],
+          "answer": 1,
+          "explain": "The rules of intuitionistic logic are true in each topos.",
+          "hint": "Which logic is valid in every topos?"
         }
       ]
     },
@@ -176,72 +202,68 @@
       "title": "Kripke–Joyal forcing semantics",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "On the 2-world Kripke model with $C = (a \\to b)$ and valuation $\\llbracket p\\rrbracket(a)=\\varnothing$, $\\llbracket p\\rrbracket(b)=\\{*\\}$, which of the following are forced at world $b$?",
+          "type": "mcq",
+          "q": "What does $U\\Vdash\\exists y\\,\\varphi(y)$ mean?",
           "choices": [
-            "$b \\Vdash p$",
-            "$b \\Vdash \\neg p$",
-            "$b \\Vdash p \\vee \\neg p$",
-            "$b \\Vdash \\neg\\neg p \\to p$",
-            "$b \\Vdash p \\to \\neg\\neg p$"
+            "There is one $y$ on $U$ with $\\varphi(y)$",
+            "For each $y$ on $U$ we have $\\varphi(y)$",
+            "There is a point in $U$ with $\\varphi$",
+            "There are a covering of $U$ and a suitable $y_i$ on each part"
           ],
-          "answer": [0, 2, 3, 4],
-          "explain": "At $b$, take the formulas in turn. $b \\Vdash p$ since $\\llbracket p\\rrbracket(b) \\ne \\varnothing$. $b \\not\\Vdash \\neg p$ since $\\mathrm{id}_b$ forces $p$. $b \\Vdash p \\vee \\neg p$ via the left disjunct. $b \\Vdash \\neg\\neg p \\to p$: every accessible $Y \\to b$ that forces $\\neg\\neg p$ also forces $p$ — direct. $b \\Vdash p \\to \\neg\\neg p$: an intuitionist tautology. So everything except $\\neg p$ is forced at $b$. Note that LEM <em>holds at the maximal world</em> $b$ but <em>fails at the lower world</em> $a$.",
-          "hint": "At the highest world, you can verify $p$ directly; only $\\neg p$ requires no future to ever satisfy $p$, which fails."
+          "answer": 3,
+          "explain": "Existence is local. The $y_i$ need not fit together."
         },
         {
           "type": "mcq",
-          "q": "The Kripke–Joyal clause for implication $\\varphi \\to \\psi$ at $X$ is:",
+          "q": "$z$ turns $4$ times. For which $n$ is there no continuous $y$ with $y^n=z$ on the whole circle?",
           "choices": [
-            "$X \\Vdash \\varphi$ implies $X \\Vdash \\psi$",
-            "for every $f\\colon Y \\to X$, $Y \\Vdash \\varphi$ implies $Y \\Vdash \\psi$",
-            "there exists $f\\colon Y \\to X$ with $Y \\Vdash \\varphi$ and $Y \\Vdash \\psi$",
-            "$X \\not\\Vdash \\varphi$ or $X \\Vdash \\psi$"
+            "$n=3$",
+            "$n=1$",
+            "$n=2$",
+            "$n=4$"
           ],
-          "answer": 1,
-          "explain": "Kripke–Joyal $\\to$ quantifies over <em>every</em> generalised element $Y \\to X$ — this is the persistence/stability condition. Without this universal closure, $\\to$ would not be invariant under restriction along arrows, and the clauses wouldn't be sound for the topos's internal logic.",
-          "hint": "Implication in intuitionist Kripke semantics persists along the accessibility relation — the clause must quantify over all accessible worlds."
+          "answer": 0,
+          "explain": "$n$ must divide $4$."
         },
         {
           "type": "mcq",
-          "q": "In a sheaf topos $\\mathrm{Sh}(X)$, the Kripke–Joyal clause for $\\exists y.\\,\\varphi$ at an open $U$ becomes:",
+          "q": "$U$ forces $\\varphi$, and $V\\subseteq U$ is open. What follows?",
           "choices": [
-            "there is a section $b$ on $U$ with $U \\Vdash \\varphi(b)$",
-            "there is a covering family $\\{U_i \\to U\\}$ and sections $b_i$ on $U_i$ with $U_i \\Vdash \\varphi(b_i)$",
-            "for every refinement $\\{U_i \\to U\\}$ and every section $b$, $U_i \\Vdash \\varphi(b)$",
-            "$\\varphi$ is true on the stalk at every point of $U$"
+            "$V$ forces $\\neg\\varphi$",
+            "Nothing",
+            "$V$ forces $\\varphi$",
+            "$V=U$"
           ],
-          "answer": 1,
-          "explain": "Existential quantification in sheaf forcing is 'locally a witness exists': there is a covering family on which the witness can be chosen. This is why constructive analysis builds objects locally and glues them by descent rather than picking global sections.",
-          "hint": "Sheaves are about local data; existential is local existence of a witness."
+          "answer": 2,
+          "explain": "What is true on $U$ is true on each part of $U$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Consider the 3-world model $C$ with objects $a, b, c$ and arrows $a \\to b, a \\to c$ (no arrow $b \\leftrightarrow c$). Let $\\llbracket p\\rrbracket(b) = \\{*\\}$, $\\llbracket p\\rrbracket(a) = \\llbracket p\\rrbracket(c) = \\varnothing$. Where does $\\neg\\neg p$ hold?",
+          "q": "When does $U$ force \"$\\varphi$ or $\\psi$\"?",
           "choices": [
-            "Only at $b$",
-            "At $b$ and $a$",
-            "At all three worlds",
-            "Nowhere"
+            "If $U$ forces $\\varphi$ or $U$ forces $\\psi$, and in no other case",
+            "If each point of $U$ satisfies $\\varphi$",
+            "If $U$ is covered by open sets that force $\\varphi$ or force $\\psi$",
+            "If $U$ does not force $\\neg\\varphi$"
           ],
-          "answer": 0,
-          "explain": "$\\neg\\neg p$ at $b$: every $Y \\to b$ has $Y \\not\\Vdash \\neg p$? The only arrow into $b$ is $\\mathrm{id}_b$; $b \\Vdash p$ so $b \\not\\Vdash \\neg p$. So $b \\Vdash \\neg\\neg p$. ✓ At $a$: consider $a \\to c$. We have $c \\Vdash \\neg p$ (the only arrow into $c$ is $\\mathrm{id}_c$, and $c \\not\\Vdash p$). So there's an accessible world where $\\neg p$ holds, hence $a \\not\\Vdash \\neg\\neg p$. At $c$: $c \\Vdash \\neg p$ already, so $c \\not\\Vdash \\neg\\neg p$. Only at $b$.",
-          "hint": "$\\neg\\neg p$ at $X$ means: every accessible $Y$ has some $Z \\to Y$ where $Z \\Vdash p$. The branching at $a$ towards $c$ kills $\\neg\\neg p$ at $a$."
+          "answer": 2,
+          "explain": "On different parts different cases may hold. For example $U$ can consist of two separate pieces.",
+          "hint": "Think of a set with two pieces."
         },
         {
           "type": "mcq",
-          "q": "The Kripke–Joyal clause for disjunction in a topos requires a <em>cover</em> $\\{f_i\\colon X_i \\to X\\}$. In a presheaf topos $\\widehat{C}$, what is a cover of a representable $X = y(c)$?",
+          "q": "A sheaf $F$ on $X$ satisfies $X\\Vdash\\exists y\\,(y\\in F)$. What does this say?",
           "choices": [
-            "any single arrow $y(d) \\to y(c)$",
-            "the identity $\\mathrm{id}\\colon y(c) \\to y(c)$ alone — there are no proper covers",
-            "any family $\\{y(d_i) \\to y(c)\\}$ that is jointly epimorphic",
-            "any family of arrows $d_i \\to c$ in $C$"
+            "Each point has a neighborhood on which $F$ has an element",
+            "$F$ is constant",
+            "$F$ has exactly one element on $X$",
+            "$F$ has an element on all of $X$"
           ],
-          "answer": 1,
-          "explain": "In a presheaf topos $\\widehat{C}$ (no Grothendieck topology), the only cover of a representable $y(c)$ is the trivial cover $\\{\\mathrm{id}\\}$. This is why Kripke–Joyal forcing on $\\widehat{C}$ collapses to the classical Kripke clauses (no genuine 'covering' refinement). Switching to sheaves $\\mathrm{Sh}(C, J)$ on a non-trivial site adds genuine covers and is what enables descent.",
-          "hint": "Presheaf toposes have no Grothendieck topology beyond the trivial one — covers are trivial."
+          "answer": 0,
+          "explain": "An element on all of $X$ need not exist. For example the continuous square roots of $z$ form such a sheaf.",
+          "hint": "Use the rule for $\\exists$."
         }
       ]
     },
@@ -250,72 +272,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In which presheaf topos does LEM <em>fail</em>?",
+          "q": "Which open set is regular, that is, $\\neg\\neg U=U$?",
           "choices": [
-            "$\\widehat{*}$ (the topos of presheaves on the one-object terminal category)",
-            "$\\widehat{(a \\to b)}$ (presheaves on the two-object category with one non-identity arrow)",
-            "$\\widehat{G}$ for $G$ a group, viewed as a one-object groupoid",
-            "Every presheaf topos is Boolean"
+            "The plane without a point",
+            "The plane without a line",
+            "An open disk without its center",
+            "An open disk"
           ],
-          "answer": 1,
-          "explain": "$\\widehat{*}$ is just $\\mathbf{Set}$ (Boolean). $\\widehat{G}$ is $G$-$\\mathbf{Set}$, also Boolean (since $G$ is a groupoid). $\\widehat{(a\\to b)}$ is non-Boolean: $\\Omega(a)$ has 3 elements (the sieves $\\varnothing, \\{a\\}, \\{a, a\\to b\\}$ — really the latter two), and the 3-element chain is the smallest non-Boolean Heyting algebra. LEM fails. Theorem: $\\widehat{C}$ is Boolean iff $C$ is a groupoid.",
-          "hint": "$\\widehat{C}$ is Boolean iff $C$ is a groupoid — the arrow $a \\to b$ is not invertible."
-        },
-        {
-          "type": "multi-select",
-          "q": "Select all toposes in which the law of excluded middle holds (i.e. all <em>Boolean</em> toposes).",
-          "choices": [
-            "$\\mathbf{Set}$",
-            "$G$-$\\mathbf{Set}$ for $G$ a group",
-            "$\\mathrm{Sh}(\\mathbb{R})$",
-            "$\\widehat{(a \\to b)}$",
-            "$\\mathrm{Sh}_{\\neg\\neg}(\\widehat{C})$ for any small category $C$",
-            "$\\mathrm{Sh}(X)$ for $X$ a discrete topological space"
-          ],
-          "answer": [0, 1, 4, 5],
-          "explain": "$\\mathbf{Set}$ and $G$-$\\mathbf{Set}$ are Boolean (the Boolean groupoid case). $\\mathrm{Sh}_{\\neg\\neg}$ is by construction the largest Boolean subtopos. $\\mathrm{Sh}(X)$ is Boolean iff $X$ is discrete (every subset open ⇒ open-set lattice is the powerset, which is Boolean). $\\mathrm{Sh}(\\mathbb{R})$ is non-Boolean (the open-set lattice has non-trivial boundary). $\\widehat{(a\\to b)}$ is non-Boolean.",
-          "hint": "Boolean toposes: $\\mathbf{Set}$, $G$-$\\mathbf{Set}$, $\\mathrm{Sh}_{\\neg\\neg}$, sheaves on discrete spaces — and not much else."
+          "answer": 3,
+          "explain": "In the other sets the double negation fills the missing thin part."
         },
         {
           "type": "mcq",
-          "q": "The double-negation topology $\\neg\\neg\\colon \\Omega \\to \\Omega$ on a topos $\\mathcal{E}$ produces a subtopos $\\mathrm{Sh}_{\\neg\\neg}(\\mathcal{E}) \\hookrightarrow \\mathcal{E}$. What is its defining property?",
+          "q": "What is always true in a Heyting algebra?",
           "choices": [
-            "It is the smallest subtopos containing all $\\neg\\neg$-closed subobjects",
-            "It is the largest <em>Boolean</em> subtopos of $\\mathcal{E}$",
-            "It is the topos of $\\neg$-fixpoints of $\\Omega$",
-            "It is always equivalent to $\\mathbf{Set}$"
+            "$a\\vee\\neg a=\\top$",
+            "$\\neg\\neg(a\\vee\\neg a)=\\top$",
+            "$\\neg\\neg a=a$",
+            "$\\neg a\\vee\\neg\\neg a=\\top$"
           ],
           "answer": 1,
-          "explain": "$\\mathrm{Sh}_{\\neg\\neg}(\\mathcal{E})$ is the largest Boolean subtopos of $\\mathcal{E}$ (Mac Lane–Moerdijk V.2 / VI.9). When $\\mathcal{E}$ is the topos of $\\beta$-names for a forcing condition, $\\mathrm{Sh}_{\\neg\\neg}$ is the model of ZFC obtained by Cohen forcing — the topos-theoretic shadow of forcing.",
-          "hint": "Double-negation 'rounds down' all subobjects to their $\\neg\\neg$-stable parts, exactly the ones that obey LEM."
+          "explain": "$\\neg(a\\vee\\neg a)=\\neg a\\wedge\\neg\\neg a=\\bot$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does \"or\" mean in the Boolean algebra of regular elements?",
+          "choices": [
+            "$a\\vee b$",
+            "$\\neg\\neg(a\\vee b)$",
+            "$\\neg a\\vee\\neg b$",
+            "$a\\wedge b$"
+          ],
+          "answer": 1,
+          "explain": "$a\\vee b$ need not be regular. For $(0,1)$ and $(1,2)$ the point $1$ must be added."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Which subobjects of $\\mathbb{R}$ in $\\mathrm{Sh}(\\mathbb{R})$ are $\\neg\\neg$-stable (i.e. equal to their double-negation)?",
-          "choices": [
-            "All open subsets",
-            "All subsets",
-            "The <em>regular</em> open subsets — those equal to the interior of their closure",
-            "Only $\\varnothing$ and $\\mathbb{R}$"
-          ],
-          "answer": 2,
-          "explain": "$\\neg\\neg U = \\mathrm{int}(\\overline{U})$ in the open-set lattice. So $U = \\neg\\neg U$ iff $U = \\mathrm{int}(\\overline{U})$, the definition of a regular open set. The regular opens form a complete Boolean algebra, the Booleanisation of the Heyting algebra of opens.",
-          "hint": "$\\neg U = \\mathrm{int}(U^c)$, so $\\neg\\neg U = \\mathrm{int}(\\mathrm{int}(U^c)^c) = \\mathrm{int}(\\overline{U})$."
+          "type": "numeric",
+          "q": "Two intervals $(0,1)$ and $(1,2)$ generate regular open sets in the line from $0$ to $2$. How many regular open sets are there whose ends lie only in $0,1,2$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The empty set, the two intervals, and $(0,2)$. The union without the point $1$ is not regular.",
+          "hint": "Is the union without the point $1$ regular?"
         },
         {
           "type": "mcq",
-          "q": "The classical theorem 'every set has a cardinality' (every set is in bijection with an initial ordinal) requires the axiom of choice. In a topos $\\mathcal{E}$, what is the relationship between AC and LEM?",
+          "q": "$p\\vee\\neg p$ can be proved with excluded middle. What does the theorem of Glivenko give?",
           "choices": [
-            "AC and LEM are independent",
-            "AC implies LEM (Diaconescu's theorem)",
-            "LEM implies AC",
-            "They are equivalent in any topos"
+            "$p\\vee\\neg p$ can be proved without excluded middle",
+            "$\\neg p\\vee\\neg\\neg p$ can be proved without excluded middle",
+            "$p$ can be proved",
+            "$\\neg\\neg(p\\vee\\neg p)$ can be proved without excluded middle"
           ],
-          "answer": 1,
-          "explain": "Diaconescu's theorem (1975): if every epi splits internally in a topos $\\mathcal{E}$, then $\\mathcal{E}$ is Boolean. Constructive proof: from a 2-element quotient $\\{0,1\\}/{\\sim}$ where $\\sim$ depends on a proposition $\\varphi$, internal AC gives a section that decides $\\varphi$. The converse (LEM ⇒ AC) is false: $G$-$\\mathbf{Set}$ is Boolean but AC fails.",
-          "hint": "There's a famous theorem of Diaconescu connecting choice and excluded middle in any topos."
+          "answer": 3,
+          "explain": "The double negation can be proved, not the formula itself.",
+          "hint": "Put two negations in front of the formula."
         }
       ]
     },
@@ -323,46 +335,260 @@
       "title": "Geometric morphisms preserve geometric logic",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "Which of the following logical connectives are <em>always</em> preserved by the inverse image $f^*$ of a geometric morphism $f\\colon \\mathcal{F} \\to \\mathcal{E}$?",
+          "type": "mcq",
+          "q": "Which operation is always respected by $f^{-1}$?",
           "choices": [
-            "$\\wedge$ (binary conjunction)",
-            "$\\Rightarrow$ (implication)",
-            "$\\bigvee$ (arbitrary disjunction)",
-            "$\\forall$ (universal quantifier)",
-            "$\\exists$ (existential quantifier)",
-            "$=$ (equality)",
-            "$\\neg$ (negation)"
+            "Any union",
+            "Implication",
+            "Negation",
+            "The interior of any intersection"
           ],
-          "answer": [0, 2, 4, 5],
-          "explain": "Geometric logic is the fragment $\\{\\top, \\bot, \\wedge, \\bigvee, \\exists, =\\}$. $f^*$ preserves finite limits ($\\wedge$, $=$) and arbitrary colimits ($\\bigvee$, $\\exists$ as image). $\\Rightarrow$, $\\forall$, $\\neg$ are right-adjoint constructions; left adjoints don't commute with right adjoints in general.",
-          "hint": "Geometric formulas use $\\wedge, \\bigvee, \\exists, =$ — and only those — because $f^*$ preserves finite limits and arbitrary colimits."
+          "answer": 0,
+          "explain": "A point lies in $f^{-1}(\\bigcup U_i)$ exactly if $f(x)$ lies in one of the $U_i$."
         },
         {
           "type": "mcq",
-          "q": "Why does $f^*$ preserve $\\bigvee$ but not $\\bigwedge$ (infinitary conjunction)?",
+          "q": "Which axiom is geometric?",
           "choices": [
-            "$f^*$ has a right adjoint, so it preserves all colimits but not all limits",
-            "$f^*$ preserves $\\bigvee$ for infinitary cardinality reasons",
-            "$\\bigwedge$ is not a meaningful operation in any topos",
-            "$f^*$ does preserve both — the question is malformed"
+            "If $xy=0$ for all $y$, then $x=0$",
+            "If $x$ has no inverse, then $x=0$",
+            "If $x+y=1$, then $x$ or $y$ has an inverse",
+            "Not each $x$ is $0$"
           ],
-          "answer": 0,
-          "explain": "$f^* \\dashv f_*$, so $f^*$ is a left adjoint and preserves all colimits — including infinitary unions $\\bigvee$. It only preserves <em>finite</em> limits, not arbitrary ones; $\\bigwedge$ over an infinite index is an infinite limit, not preserved.",
-          "hint": "Left adjoints commute with colimits; $f^*$ is the left adjoint of the geometric morphism."
+          "answer": 2,
+          "explain": "\"Has an inverse\" is a formula with $\\exists$ and $=$. The others use \"not\" or \"for all\" in a forbidden place."
         },
         {
           "type": "mcq",
-          "q": "If $\\mathcal{T}$ is a geometric theory and $\\varphi \\vdash_x \\psi$ is a geometric sequent provable in the classifying topos $\\mathrm{Set}[\\mathcal{T}]$, then for any topos $\\mathcal{F}$ with a $\\mathcal{T}$-model $M$:",
+          "q": "Let $f$ be constant with the value $0$, and $U=(0,\\infty)$. What is $\\neg f^{-1}(U)$?",
           "choices": [
-            "$\\varphi \\vdash_x \\psi$ holds in $\\mathcal{F}$ at the model $M$",
-            "$\\varphi \\vdash_x \\psi$ may fail in $\\mathcal{F}$ unless $\\mathcal{F}$ is Boolean",
-            "$\\varphi \\vdash_x \\psi$ holds in $\\mathcal{F}$ iff $\\mathcal{F} = \\mathbf{Set}$",
-            "the sequent must be re-proved in $\\mathcal{F}$ from scratch"
+            "The empty set",
+            "A single point",
+            "The whole space",
+            "The set $U$"
+          ],
+          "answer": 2,
+          "explain": "$f^{-1}(U)$ is empty, and the negation of the empty set is everything."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$f:Y\\to X$ sends open sets to open sets. What is true then for all open $U$?",
+          "choices": [
+            "$f^{-1}(\\neg U)=\\neg f^{-1}(U)$",
+            "$f^{-1}(\\neg U)$ is empty",
+            "$f^{-1}(U)=U$",
+            "$f$ is a homeomorphism"
           ],
           "answer": 0,
-          "explain": "This is geometric soundness: a $\\mathcal{T}$-model in $\\mathcal{F}$ corresponds to a geometric morphism $\\mathcal{F} \\to \\mathrm{Set}[\\mathcal{T}]$; $f^*$ preserves geometric formulas, so anything provable geometrically in the classifying topos transports along $f^*$ to $\\mathcal{F}$. This is the central technical reason for restricting to geometric logic.",
-          "hint": "The whole point of the geometric fragment: it transports along arbitrary geometric morphisms, including those classifying models."
+          "explain": "Let $W=\\neg f^{-1}(U)$. Then $f(W)$ is open and does not meet $U$. So $f(W)\\subseteq\\neg U$, and $W\\subseteq f^{-1}(\\neg U)$.",
+          "hint": "Apply $f$ to the open set $\\neg f^{-1}(U)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it enough to look at the stalks for a geometric theory?",
+          "choices": [
+            "Stalks are open sets",
+            "Each stalk is a field",
+            "Each sheaf is determined by one stalk",
+            "Taking a stalk is the functor $f^*$ for the inclusion of a point"
+          ],
+          "answer": 3,
+          "explain": "So each stalk of a model is a model. Conversely, inclusions between subsheaves can be tested on stalks.",
+          "hint": "Which geometric morphism belongs to a point?"
+        }
+      ]
+    },
+    "heyting-implication": {
+      "title": "Implication in a Heyting algebra",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "When is $a\\Rightarrow b=\\top$?",
+          "choices": [
+            "Always",
+            "If $a\\le b$",
+            "If $a\\wedge b=\\bot$",
+            "If $b\\le a$"
+          ],
+          "answer": 1,
+          "explain": "$\\top\\le(a\\Rightarrow b)$ means $\\top\\wedge a\\le b$."
+        },
+        {
+          "type": "mcq",
+          "q": "On the line from $0$ to $10$ let $U=(2,8)$ and $V=(4,6)$. What is $U\\Rightarrow V$?",
+          "choices": [
+            "$(4,6)$",
+            "$(0,2)\\cup(4,6)\\cup(8,10)$",
+            "$(0,10)$",
+            "$(0,2)\\cup(8,10)$"
+          ],
+          "answer": 1,
+          "explain": "The points outside $U$ or in $V$ are $(0,2]\\cup(4,6)\\cup[8,10)$. We take the interior."
+        },
+        {
+          "type": "mcq",
+          "q": "Which law can fail in a Heyting algebra?",
+          "choices": [
+            "$a\\le\\neg\\neg a$",
+            "$\\neg(a\\vee b)=\\neg a\\wedge\\neg b$",
+            "$a\\wedge(a\\Rightarrow b)\\le b$",
+            "$\\neg(a\\wedge b)=\\neg a\\vee\\neg b$"
+          ],
+          "answer": 3,
+          "explain": "Two halves of a line with a common end give a counterexample."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A Heyting algebra has the elements $0\\lt1\\lt2\\lt3$ in a row. For how many pairs $(a,b)$ is $a\\Rightarrow b=\\top$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "We need $a\\le b$. There are $4+3+2+1=10$ such pairs.",
+          "hint": "$a\\Rightarrow b=\\top$ exactly if $a\\le b$."
+        },
+        {
+          "type": "mcq",
+          "q": "The elements stand in a row, and $a\\gt b$. What is $a\\Rightarrow b$?",
+          "choices": [
+            "$b$",
+            "$\\top$",
+            "$a$",
+            "$\\bot$"
+          ],
+          "answer": 0,
+          "explain": "We look for the largest $c$ with $c\\wedge a\\le b$. In a row $c\\wedge a$ is the smaller of the two, so we need $c\\le b$.",
+          "hint": "What is $c\\wedge a$ in a row?"
+        }
+      ]
+    },
+    "kripke-worlds": {
+      "title": "Worlds of Kripke",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "When does a world $w$ support $\\neg p$?",
+          "choices": [
+            "If $p$ is not known in $w$",
+            "If $p$ is known in no world above $w$, and not in $w$",
+            "If $p$ is known in all worlds above $w$",
+            "If $w$ is the highest world"
+          ],
+          "answer": 1,
+          "explain": "It is a promise about all possible futures."
+        },
+        {
+          "type": "numeric",
+          "q": "How many upper sets does the fork with three worlds have?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The empty set, the two single upper worlds, both upper worlds, and all three worlds."
+        },
+        {
+          "type": "mcq",
+          "q": "Which formula do the two worlds in a row always support?",
+          "choices": [
+            "$p\\vee\\neg p$",
+            "$\\neg\\neg p\\Rightarrow p$",
+            "$\\neg p\\vee\\neg\\neg p$",
+            "$p$"
+          ],
+          "answer": 2,
+          "explain": "If $p$ is known in the upper world, then the lowest world supports $\\neg\\neg p$. Otherwise it supports $\\neg p$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does a world with nothing above it support $p\\vee\\neg p$?",
+          "choices": [
+            "If $p$ is not known there, it will never be known",
+            "Because $p$ is known in each highest world",
+            "Because it supports every formula",
+            "It does not support it"
+          ],
+          "answer": 0,
+          "explain": "In a highest world the usual logic holds.",
+          "hint": "What does $\\neg p$ mean in a world without a future?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many upper sets does the diamond with four worlds have?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "The empty set, the highest world, the highest with the left one, with the right one, with both, and all four worlds.",
+          "hint": "Each upper set that is not empty contains the highest world."
+        }
+      ]
+    },
+    "choice-excluded-middle": {
+      "title": "Choice and excluded middle",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the theorem of Diaconescu say?",
+          "choices": [
+            "Excluded middle gives the axiom of choice",
+            "The axiom of choice is false",
+            "The axiom of choice gives excluded middle",
+            "Each topos is Boolean"
+          ],
+          "answer": 2,
+          "explain": "The converse is false: there are Boolean toposes without choice."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof, when are $0$ and $1$ in the same class?",
+          "choices": [
+            "If $\\neg p$ is true",
+            "Always",
+            "If $p$ is true",
+            "Never"
+          ],
+          "answer": 2,
+          "explain": "So the question \"are the classes equal?\" is the same as the question \"is $p$ true?\"."
+        },
+        {
+          "type": "mcq",
+          "q": "$X$ is an interval and $U=(a,b)$ a smaller open interval inside it. Why is there no continuous choice?",
+          "choices": [
+            "The set $U$ is too small",
+            "Continuous functions have no value on $U$",
+            "$U$ is not open",
+            "At the end of $U$ one of the two values would jump"
+          ],
+          "answer": 3,
+          "explain": "Outside the values are $0$ and $1$, on $U$ they are equal."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For which spaces $X$ can a choice exist for all open sets $U$?",
+          "choices": [
+            "For each connected space",
+            "Only if each open set of $X$ is also closed",
+            "For each compact space",
+            "For the real line"
+          ],
+          "answer": 1,
+          "explain": "A set $U$ with a choice has no end inside $X$. This says that $U$ is also closed.",
+          "hint": "Which sets $U$ had a choice in the figure?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where in the proof do we use that $s[0]$ and $s[1]$ are numbers in $\\{0,1\\}$?",
+          "choices": [
+            "To decide if they are equal",
+            "To show that $s$ is continuous",
+            "To add them",
+            "To show that $p$ is true"
+          ],
+          "answer": 0,
+          "explain": "For $0$ and $1$ we may say \"equal or not equal\" without excluded middle. For real numbers we may not.",
+          "hint": "Which step uses \"equal or not equal\"?"
         }
       ]
     }
