@@ -1262,6 +1262,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Algebraic combinatorics. Plane figures of js/figures/tableau-planes.mjs: boxes, monomials, numbers and diagrams to tap, buttons.
+    page: 'algebraic-combinatorics.html',
+    interact: [
+      { widget: 'w-ac-fill', click: '#w-ac-fill-board [data-key="b11"]' },
+      { widget: 'w-ac-hook', click: '#w-ac-hook-board [data-key="h22"]' },
+      { widget: 'w-ac-balance', click: '#w-ac-balance-board [data-key="m4"]' },
+      { widget: 'w-ac-collect', click: '#w-ac-collect-board [data-key="b1"]' },
+      { widget: 'w-ac-bump', click: '#w-ac-bump-board [data-key="i4"]' },
+      { widget: 'w-ac-branch', click: '#w-ac-branch-board [data-key="p2+2"]' },
+    ],
+    quiz: 'ac-partitions-tableaux',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
