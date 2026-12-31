@@ -128,7 +128,6 @@ before(() => {
   cpSync(storiesDir(repoRoot), storiesDir(fixture), { recursive: true });
   cpSync(join(repoRoot, 'tours.html'), join(fixture, 'tours.html'));
   mkdirSync(join(fixture, 'content'));
-  // Topics by name only: rendering them is not what this tests.
   for (const topic of new Set(stories.flatMap((s) => s.doc.relatedTopics))) cpSync(join(repoRoot, 'content', `${topic}.json`), join(fixture, 'content', `${topic}.json`));
   const added = { ...structuredClone(stories[0].doc), slug: 'one-more', legacyFile: 'one-more-story.html', title: 'One more', heading: 'One more story' };
   writeFileSync(join(storiesDir(fixture), 'one-more.json'), JSON.stringify(added));
@@ -145,6 +144,9 @@ test('a new story is one JSON file', async () => {
   assert.equal(valid.status, 0, valid.stderr);
   assert.match(valid.stdout, new RegExp(`${stories.length + 1} stories OK`));
 
+  // Topics are rendered by build-pages too, and tested elsewhere.
+  rmSync(join(fixture, 'content'), { recursive: true });
+  mkdirSync(join(fixture, 'content'));
   const missing = run('build-pages.mjs', '--check');
   assert.match(missing.stderr, /one-more\.html is missing/, '--check fails on a page not rendered');
   const built = run('build-pages.mjs');
