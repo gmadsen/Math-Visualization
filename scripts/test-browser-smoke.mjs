@@ -1357,6 +1357,20 @@ const PAGES = [
     quiz: 'two-squares-theorem',
   },
   {
+    // Mirror symmetry, on the teaching patterns.
+    page: 'mirror-symmetry.html',
+    interact: [
+      { widget: 'w-mi-flip', range: '#mi-b' },
+      { widget: 'w-mi-polygon', click: '[data-key="p33"]' },
+      { widget: 'w-mi-balance', range: '#mi-h' },
+      { widget: 'w-mi-ratio', range: '#mi-l' },
+      { widget: 'w-mi-peel', range: '#mi-d' },
+      { widget: 'w-mi-crossing', range: '#mi-f' },
+      { widget: 'w-mi-shears', click: '[data-key="sA"]' },
+    ],
+    quiz: 'ms-syz',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

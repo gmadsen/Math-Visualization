@@ -245,7 +245,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Deformation theory](https://gmadsen.github.io/Math-Visualization/deformation-theory.html) — first-order $H^1(T)$, obstructions $H^2(T)$, Schlessinger, cotangent complex
 - [Algebraic de Rham cohomology](https://gmadsen.github.io/Math-Visualization/algebraic-de-rham-cohomology.html) — Kähler differentials, $H^*_{dR}$, Hodge filtration, Hodge diamond
 - [Calabi–Yau manifolds](https://gmadsen.github.io/Math-Visualization/calabi-yau-manifolds.html) — Ricci-flat Kähler, holonomy $\mathrm{SU}(n)$, mirror pairs, string compactifications
-- [Mirror symmetry](https://gmadsen.github.io/Math-Visualization/mirror-symmetry.html) — A- and B-models, SYZ, homological mirror symmetry
+- [Mirror symmetry](https://gmadsen.github.io/Math-Visualization/mirror-symmetry.html) — Dual polygons, counting curves on the quintic, periods and the mirror map, homological mirror symmetry, dual tori
 - [Resolution of singularities](https://gmadsen.github.io/Math-Visualization/resolution-of-singularities.html) — Hironaka in characteristic 0, blowups, log resolution
 - [Motives](https://gmadsen.github.io/Math-Visualization/motives.html) — capstone of cohomology fanout: Tannakian categories, the motivic Galois group, realizations (Betti / de Rham / $\ell$-adic / crystalline), Tate twists, the standard conjectures and how Grothendieck's vision unifies the cohomology theories
 - [Hodge theory](https://gmadsen.github.io/Math-Visualization/hodge-theory.html) — capstone of complex algebraic geometry: pure Hodge decomposition for smooth projective varieties, the Hodge filtration as a structure in its own right, mixed Hodge structures (Deligne), period domains, the Hodge conjecture
