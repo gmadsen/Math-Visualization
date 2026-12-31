@@ -8,80 +8,105 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { JSDOM } from 'jsdom';
-import { renderDoc } from './lib/render-doc.mjs';
 import * as Dirichlet from '../js/figures/dirichlet-half-planes-scene.mjs';
 import * as Linear from '../js/figures/linear-plane-scene.mjs';
 import * as Functional from '../js/figures/functional-planes-scene.mjs';
+import * as Payoff from '../js/figures/payoff-planes-scene.mjs';
 import { record } from '../js/figures/plane-scene.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const near = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `expected ${a} ≈ ${b} (tol ${tol})`);
 
-// 1. Game theory (#554 / #632): verify actual plotted SVG line endpoints at p = 0 and p = 1,
-//    not merely the crossing point (which survives mirrored payoff lines).
-test('game-theory w-mixed: plotted payoff line endpoints match pure payoff cells at p = 0 and p = 1', async () => {
-  const doc = JSON.parse(readFileSync(join(repoRoot, 'content', 'game-theory.json'), 'utf8'));
-  const html = await renderDoc(doc);
-  const pageHelpers = readFileSync(join(repoRoot, 'js', 'page-helpers.js'), 'utf8');
+// Shared lightweight control/goal harness for plane-scene record(figure, page).
+function makePlaneHarness(buttonsById = {}, slidersById = {}) {
+  const controls = new Map();
+  const buttons = new Map();
+  for (const [id, vals] of Object.entries(buttonsById)) {
+    const list = vals.map((v) => {
+      const cls = new Set();
+      const attrs = new Map();
+      const handlers = [];
+      return {
+        dataset: { v },
+        classList: { toggle: (name, on) => (on ? cls.add(name) : cls.delete(name)), has: (name) => cls.has(name) },
+        setAttribute: (k, val) => attrs.set(k, val),
+        addEventListener: (ev, fn) => { if (ev === 'click') handlers.push(fn); },
+        click: () => { for (const fn of handlers) fn(); },
+      };
+    });
+    buttons.set(id, list);
+    controls.set(id, { querySelectorAll: () => list });
+  }
+  for (const [id, initial] of Object.entries(slidersById)) {
+    const handlers = [];
+    const ctrl = {
+      value: initial,
+      textContent: '',
+      addEventListener: (ev, fn) => { handlers.push({ ev, fn }); },
+      set(val) {
+        this.value = val;
+        for (const h of handlers) if (h.ev === 'input') h.fn();
+      },
+    };
+    controls.set(id, ctrl);
+  }
+  let capturedGoals = null;
+  const page = {
+    changed() {},
+    control: (id) => {
+      if (!controls.has(id)) controls.set(id, { value: 0, textContent: '', addEventListener() {} });
+      return controls.get(id);
+    },
+    goals: (opts) => {
+      capturedGoals = opts;
+      return { update() {} };
+    },
+  };
+  return { page, controls, buttons, getGoals: () => capturedGoals };
+}
 
-  const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://example.test/game-theory.html' });
-  const { window } = dom;
-  const ctx = dom.getInternalVMContext();
-  vm.runInContext(pageHelpers, ctx);
+// 1. Game theory (#554 / #632): verify payoff-planes-scene mixed-strategy endpoints,
+//    indifference crossings, Nash regret, and minimax saddle value against closed-form math.
+test('game-theory payoff-planes: plotted payoff endpoints, indifference crossings, Nash equilibria, and minimax agree with independent math', () => {
+  // A. Bridge mixed-strategy payoff lines: go(p) = 2(1-p) - c*p, wait(p) = 1 - p, crossing at p* = 1/(c+1).
+  const brH = makePlaneHarness({ 'br-c': ['1', '4', '9'] }, { 'br-p': 8 });
+  const brNow = record(Payoff.FIGURES.bridge.draw, brH.page);
 
-  // Execute only w-mixed's driving script (from the rendered widget section).
-  const widget = window.document.getElementById('w-mixed');
-  assert.ok(widget, 'w-mixed widget exists');
-  const scriptEl = widget.nextElementSibling?.tagName === 'SCRIPT'
-    ? widget.nextElementSibling
-    : widget.querySelector('script');
-  assert.ok(scriptEl?.textContent, 'w-mixed script found');
-  vm.runInContext(scriptEl.textContent, ctx);
+  for (const [c, expectedP] of [[1, 0.5], [9, 0.1]]) {
+    brH.buttons.get('br-c').find((b) => b.dataset.v === String(c)).click();
+    // Check endpoints at p = 0 and p = 1 via the plotted blue (go) and orange (wait) curves.
+    const blueCurve = brNow.items.find((it) => it.kind === 'path' && it.style?.stroke === 'var(--blue)' && it.runs?.[0]?.length > 2);
+    const orangeCurve = brNow.items.find((it) => it.kind === 'path' && it.style?.stroke === 'var(--orange)' && it.runs?.[0]?.length > 2);
+    assert.ok(blueCurve && orangeCurve, `c=${c}: both payoff curves rendered`);
+    const bPts = blueCurve.runs[0], oPts = orangeCurve.runs[0];
+    // At p=0: go(0)=2 > wait(0)=1; at p=1: go(1)=-c < wait(1)=0.
+    assert.ok(bPts[0][1] > oPts[0][1], `c=${c}: at p=0 go(2) must exceed wait(1)`);
+    assert.ok(bPts[bPts.length - 1][1] < oPts[oPts.length - 1][1], `c=${c}: at p=1 go(-${c}) must be below wait(0)`);
 
-  const svg = window.document.getElementById('mx-svg');
-  const sel = window.document.getElementById('mx-game');
-  assert.ok(svg && sel);
+    // Move slider to exact indifference point p* = 1/(c+1) and verify readout + green equilibrium dot.
+    brH.controls.get('br-p').set(Math.round(expectedP * 10));
+    const texts = brNow.items.filter((it) => it.kind === 'text' && it.plane === null).map((it) => String(it.s));
+    assert.ok(texts.includes('both are equally good for me'), `c=${c}: p=${expectedP} must show indifference`);
+    const eqDot = brNow.items.find((it) => it.kind === 'dot' && it.style?.fill === 'var(--green)');
+    assert.ok(eqDot, `c=${c}: green crossing dot appears at p=${expectedP}`);
+  }
 
-  // Switch to Battle of the Sexes: R = [[2, 0], [0, 1]].
-  // Independent math:
-  //   At p = 0 (Col plays Football, col 1): Opera pays 0, Football pays 1 -> Football is higher (smaller SVG y).
-  //   At p = 1 (Col plays Opera, col 0): Opera pays 2, Football pays 0 -> Opera is higher (smaller SVG y).
-  //   Crossing at p* = 1/3 with payoff 2/3.
-  sel.value = 'bos';
-  sel.dispatchEvent(new window.Event('change'));
+  // B. 2x2 Nash square: Battle of the Sexes ("date") mixed equilibrium at (p, q) = (3/5, 2/5),
+  //    Matching Pennies ("coins") unique equilibrium at (1/2, 1/2), Prisoner's Dilemma ("crime") at (0, 0).
+  near(Payoff.regret('date', 0.6, 0.4)[0], 0, 1e-12);
+  near(Payoff.regret('date', 0.6, 0.4)[1], 0, 1e-12);
+  near(Payoff.regret('coins', 0.5, 0.5)[0], 0, 1e-12);
+  near(Payoff.regret('coins', 0.5, 0.5)[1], 0, 1e-12);
+  assert.ok(Payoff.regret('coins', 1, 1)[1] > 0, 'Matching Pennies (1,1) is not Nash');
+  assert.ok(Payoff.regret('crime', 1, 1)[0] > 0 && Payoff.regret('crime', 1, 1)[1] > 0, 'Mutual cooperation has positive regret');
 
-  const payoffLines = [...svg.querySelectorAll('line')].filter((l) =>
-    l.getAttribute('stroke') === 'var(--cyan)' || l.getAttribute('stroke') === 'var(--pink)');
-  assert.equal(payoffLines.length, 2, 'two payoff lines drawn');
-  const opera = payoffLines.find((l) => l.getAttribute('stroke') === 'var(--cyan)');
-  const football = payoffLines.find((l) => l.getAttribute('stroke') === 'var(--pink)');
-
-  const yOperaAt0 = Number(opera.getAttribute('y1'));
-  const yOperaAt1 = Number(opera.getAttribute('y2'));
-  const yFootAt0 = Number(football.getAttribute('y1'));
-  const yFootAt1 = Number(football.getAttribute('y2'));
-
-  // SVG y increases downward: higher payoff = smaller y.
-  assert.ok(yFootAt0 < yOperaAt0, `At p=0 Football(1) must be above Opera(0): ${yFootAt0} vs ${yOperaAt0}`);
-  assert.ok(yOperaAt1 < yFootAt1, `At p=1 Opera(2) must be above Football(0): ${yOperaAt1} vs ${yFootAt1}`);
-  // Opera rises twice as far from p=0 to p=1 (0 -> 2) as Football falls (1 -> 0).
-  near((yOperaAt0 - yOperaAt1) / (yFootAt1 - yFootAt0), 2, 1e-3);
-
-  // Indifference label must report p* = 0.333 (1/3).
-  const indiffText = [...svg.querySelectorAll('text')].map((t) => t.textContent).find((s) => s.includes('p*'));
-  assert.ok(indiffText && indiffText.includes('0.333'), `expected p* = 0.333, got "${indiffText}"`);
-
-  // Verify Matching Pennies symmetry: R = [[1, -1], [-1, 1]], crossing at p* = 0.500.
-  sel.value = 'mp';
-  sel.dispatchEvent(new window.Event('change'));
-  const mpLines = [...svg.querySelectorAll('line')].filter((l) =>
-    l.getAttribute('stroke') === 'var(--cyan)' || l.getAttribute('stroke') === 'var(--pink)');
-  const heads = mpLines.find((l) => l.getAttribute('stroke') === 'var(--cyan)');
-  const tails = mpLines.find((l) => l.getAttribute('stroke') === 'var(--pink)');
-  near(Number(heads.getAttribute('y1')), Number(tails.getAttribute('y2')), 1e-3);
-  near(Number(heads.getAttribute('y2')), Number(tails.getAttribute('y1')), 1e-3);
-  assert.ok(Number(heads.getAttribute('y2')) < Number(heads.getAttribute('y1')), 'Heads rises with p');
+  // C. Minimax theorem on penalty kick: floor(p) <= 67 <= roof(q) with equality at p = 0.4, q = 0.3.
+  near(Payoff.floor(0.4), 67, 1e-9);
+  near(Payoff.roof(0.3), 67, 1e-9);
+  for (let i = 0; i <= 10; i++) {
+    assert.ok(Payoff.floor(i / 10) <= 67 + 1e-9);
+    assert.ok(Payoff.roof(i / 10) >= 67 - 1e-9);
+  }
 });
 
 // 2. Positive-characteristic algebraic geometry (#554 / #632): Witt vector addition in W_2(F_5).
@@ -120,58 +145,8 @@ test('functional-analysis: production opnorm (sym & shear) and spectral function
   assert.ok(Functional.FIGURES.opnorm, 'functional-planes opnorm figure exists');
   assert.ok(Functional.FIGURES.sym, 'functional-planes sym figure exists');
 
-  // Lightweight control/goal harness for plane-scene record(figure, page).
-  function makeHarness(buttonsById, slidersById) {
-    const listeners = new Map();
-    const controls = new Map();
-    const buttons = new Map();
-    for (const [id, vals] of Object.entries(buttonsById)) {
-      const list = vals.map((v) => {
-        const cls = new Set();
-        const attrs = new Map();
-        const handlers = [];
-        return {
-          dataset: { v },
-          classList: { toggle: (name, on) => (on ? cls.add(name) : cls.delete(name)), has: (name) => cls.has(name) },
-          setAttribute: (k, val) => attrs.set(k, val),
-          addEventListener: (ev, fn) => { if (ev === 'click') handlers.push(fn); },
-          click: () => { for (const fn of handlers) fn(); },
-        };
-      });
-      buttons.set(id, list);
-      controls.set(id, { querySelectorAll: () => list });
-    }
-    for (const [id, initial] of Object.entries(slidersById)) {
-      const handlers = [];
-      const ctrl = {
-        value: initial,
-        textContent: '',
-        addEventListener: (ev, fn) => { handlers.push({ ev, fn }); },
-        set(val) {
-          this.value = val;
-          for (const h of handlers) if (h.ev === 'input') h.fn();
-        },
-      };
-      listeners.set(id, handlers);
-      controls.set(id, ctrl);
-    }
-    let capturedGoals = null;
-    const page = {
-      changed() {},
-      control: (id) => {
-        if (!controls.has(id)) controls.set(id, { value: 0, textContent: '', addEventListener() {} });
-        return controls.get(id);
-      },
-      goals: (opts) => {
-        capturedGoals = opts;
-        return { update() {} };
-      },
-    };
-    return { page, controls, buttons, getGoals: () => capturedGoals };
-  }
-
   // --- Part A: opnorm figure (sym and shear branches) ---
-  const opH = makeHarness({ 'op-t': ['sym', 'shear', 'row'] }, { 'op-a': 0 });
+  const opH = makePlaneHarness({ 'op-t': ['sym', 'shear', 'row'] }, { 'op-a': 0 });
   const opNow = record(Functional.FIGURES.opnorm.draw, opH.page);
 
   const readNormText = (snap) => {
@@ -238,7 +213,7 @@ test('functional-analysis: production opnorm (sym & shear) and spectral function
   assert.equal(opH.getGoals().targets[1].check(), true, 'shear goal accepts 60°');
 
   // --- Part B: spectral functional calculus figure (eigenvalues {-1, 1, 2}) ---
-  const symH = makeHarness({}, {});
+  const symH = makePlaneHarness({}, {});
   const symNow = record(Functional.FIGURES.sym.draw, symH.page);
   const readSymTexts = (snap) => snap.items.filter((it) => it.kind === 'text' && it.plane === null).map((it) => String(it.s));
 
