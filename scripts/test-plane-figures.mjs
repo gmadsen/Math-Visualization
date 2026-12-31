@@ -31,9 +31,11 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as NETWORK from '../js/figures/network-planes-scene.mjs';
+import * as GRAPHS from '../js/figures/graph-kit.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'network-planes': NETWORK.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -212,6 +214,29 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('graph theory: pairs of graphs, roads, codes of trees, the house, crossings, greedy colouring, jobs', () => {
+  const { CROWN, DRAWN, HOUSE, PAIRS, ROADS, TEAMS, agree, crossings, greedy, jobs, onCycle, treeOf, used } = NETWORK, { complete, components, cycle, degrees, edge, joined, neighbours, pieces } = GRAPHS;
+  const orders = (l) => (l.length ? l.flatMap((x, i) => orders([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])) : [[]]), all = (n) => orders(Array.from({ length: n }, (_, i) => i));
+  // The first and the third pair are isomorphic, the second is not; no pair agrees at the beginning.
+  for (const [set, same] of [['one', true], ['two', false], ['three', true]]) { const { E, F, at, to } = PAIRS[set], n = at.length; assert.equal(to.length, n); assert.equal(E.length, F.length); assert.deepEqual(degrees(n, E).sort(), degrees(n, F).sort()); assert.ok(agree(E, F, all(n)[0]) < F.length); assert.equal(all(n).some((p) => agree(E, F, p) === F.length), same); }
+  // Six vertices: how many graphs with the degrees of the goals.
+  const six = complete([0, 1, 2, 3, 4, 5]); let two = 0, list = 0; for (let m = 0; m < 2 ** 15; m++) { const E = six.filter((_, i) => (m >> i) & 1), d = degrees(6, E); assert.equal(d.filter((x) => x % 2).length % 2, 0); if (d.every((x) => x === 2) && pieces(6, E) === 2) two++; if ([...d].sort().join('') === '122333') list++; } assert.equal(two, 10); assert.ok(list > 0);
+  // The roads: one bridge; at least five are needed, and five never keep a cycle.
+  assert.deepEqual(ROADS.filter((e) => !onCycle(6, ROADS, e)), [[4, 5]]); for (let m = 0; m < 256; m++) { const E = ROADS.filter((_, i) => (m >> i) & 1); if (E.length && pieces(6, E) === 1) { assert.ok(E.length >= 5); assert.equal(E.length > 5, E.some((e) => onCycle(6, E, e))); } }
+  // Each code gives another tree, and the degree is one more than the number of times in the code.
+  const trees = new Set(); for (let m = 0; m < 125; m++) { const c = [m % 5, Math.floor(m / 5) % 5, Math.floor(m / 25)], E = treeOf(c); assert.equal(E.length, 4); assert.equal(pieces(5, E), 1); degrees(5, E).forEach((x, i) => assert.equal(x, 1 + c.filter((y) => y === i).length)); trees.add(E.map(String).sort().join(' ')); } assert.equal(trees.size, 125); assert.deepEqual(treeOf([2, 2, 3]).map(String).sort(), ['0,2', '1,2', '2,3', '3,4']);
+  // The house: 88 trails with a given direction, all between a and b; it has a Hamilton cycle.
+  let trails = 0; const go = (w) => { if (used(w).length === 8) { trails++; assert.deepEqual([w[0], w[8]].sort(), [0, 1]); return; } for (const j of neighbours(5, HOUSE)[w[w.length - 1]]) if (!joined(used(w), w[w.length - 1], j)) go([...w, j]); }; for (let i = 0; i < 5; i++) go([i]); assert.equal(trails, 88);
+  // Good drawings of the cube and of K5 without an edge; K3,3 always has a crossing (random places).
+  assert.equal(crossings([[-2, -1.5], [2, -1.5], [2, 1.5], [-2, 1.5], [-1, -0.5], [1, -0.5], [1, 0.5], [-1, 0.5]], DRAWN.cube.E).length, 0); assert.equal(crossings([[0, -0.25], [0, 1.75], [-2, -1.5], [2, -1.5], [0, 0.5]], DRAWN.five.E).length, 0); for (const g of Object.values(DRAWN)) assert.ok(crossings(g.at, g.E).length > 0);
+  let r = 7; const rand = (n) => { r = (r * 48271) % 2147483647; return r % n; }; for (let q = 0; q < 3000; q++) assert.ok(crossings(Array.from({ length: 6 }, () => [rand(23) / 4 - 2.75, rand(15) / 4 - 1.75]), DRAWN.three.E).length > 0); assert.equal(crossings([[0, 0], [1, 0], [2, 0]], [[0, 1], [0, 2]]).length, 1); assert.equal(crossings([[0, 0], [2, 0], [1, 0], [1, 1]], [[0, 1], [2, 3]]).length, 1);
+  // All orders of the two rows need 2, 3 or 4 colours, and neighbours always differ.
+  const seen = new Set(); for (const o of all(8)) { const c = greedy(8, CROWN, o); seen.add(Math.max(...c)); } assert.deepEqual([...seen].sort(), [2, 3, 4]); assert.ok(CROWN.every(([i, j]) => { const c = greedy(8, CROWN, [0, 4, 1, 5, 2, 6, 3, 7]); return c[i] !== c[j]; }));
+  // The first team can be served, the second not, and there only one group is larger than its set of jobs.
+  const best = (can) => Math.max(...all(4).map((p) => p.filter((j, i) => can[i].includes(j)).length)), short = (can) => Array.from({ length: 16 }, (_, m) => [0, 1, 2, 3].filter((i) => (m >> i) & 1)).filter((g) => jobs(can, g).length < g.length); assert.equal(best(TEAMS.first), 4); assert.equal(best(TEAMS.second), 3); assert.deepEqual(short(TEAMS.first), []); assert.deepEqual(short(TEAMS.second), [[0, 1, 3]]);
+  assert.equal(components(5, cycle([0, 1, 2])).length, 5); assert.deepEqual(edge(3, 1), [1, 3]);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

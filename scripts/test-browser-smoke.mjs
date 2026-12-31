@@ -580,16 +580,6 @@ const PAGES = [
     outcomes: ['prediction w-lines wrong', 'prediction w-order correct', 'goal w-tangent#1 met', 'goal w-sphere#1 met', 'prediction w-invert wrong', 'prediction w-invert correct', 'prediction w-rigid wrong', 'prediction w-rigid correct', 'prediction w-orbit wrong', 'prediction w-orbit correct', 'prediction w-period wrong', 'prediction w-period correct', 'prediction w-torus wrong', 'prediction w-torus correct', 'goal w-modular#1 met', 'prediction w-weight wrong', 'prediction w-sky wrong', 'prediction w-sky correct'],
   },
   {
-    // Combinatorics & graph theory. graph-edit-2d engine (click empty space
-    // adds a vertex) plus a mixed-type quiz (numeric + mcq + multi-select).
-    page: 'graph-theory-fundamentals.html',
-    interact: [
-      { widget: 'w-forest', clickAt: '#forest-svg', at: [0.93, 0.88] },
-      { widget: 'w-hand', click: '#hand-add' },
-    ],
-    quiz: 'gtf-basics',
-  },
-  {
     // Sheaves. Plane figures of js/figures/sheaf-planes.mjs: points to drag, tapped cells, buttons.
     page: 'sheaves.html',
     interact: [
@@ -1145,6 +1135,21 @@ const PAGES = [
       { widget: 'w-fol-dense', drag: '#w-fol-dense-board [data-key="x1"]', by: [80, 0] },
     ],
     quiz: 'fol-semantics',
+  },
+  {
+    // Graph theory. Plane figures of js/figures/network-planes.mjs: vertices and edges to tap, vertices to drag, buttons.
+    page: 'graph-theory-fundamentals.html',
+    interact: [
+      { widget: 'w-gt-degrees', click: '#w-gt-degrees-board [data-key="v0"]' },
+      { widget: 'w-gt-roads', click: '#w-gt-roads-board [data-key="r0"]' },
+      { widget: 'w-gt-code', click: '#w-gt-code-board [data-key="c0"]' },
+      { widget: 'w-gt-walk', click: '#w-gt-walk-board [data-key="v0"]' },
+      { widget: 'w-gt-crossing', click: '#pl-g [data-v="five"]' },
+      { widget: 'w-gt-greedy', click: '#w-gt-greedy-board [data-key="v0"]' },
+      { widget: 'w-gt-jobs', click: '#ma-t [data-v="second"]' },
+      { widget: 'w-gt-same', click: '#is-p [data-v="three"]' },
+    ],
+    quiz: 'gtf-basics',
   },
   {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
