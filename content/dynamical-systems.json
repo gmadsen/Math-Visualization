@@ -1,88 +1,28 @@
 {
   "topic": "dynamical-systems",
   "title": "Dynamical systems — flows, chaos, and strange attractors",
-  "helpers": "/* RK4 integrator for a vector field f: (t,y)->ydot */\nfunction rk4Step(f, t, y, h){\n  const k1 = f(t, y);\n  const k2 = f(t+h/2, y.map((v,i)=>v+h*k1[i]/2));\n  const k3 = f(t+h/2, y.map((v,i)=>v+h*k2[i]/2));\n  const k4 = f(t+h,   y.map((v,i)=>v+h*k3[i]));\n  return y.map((v,i)=>v + h*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Dynamical systems — flows, chaos, and strange attractors</h1>\n  <p class=\"sub\">Classical dynamics: how the laws of change weave a geometry out of time. From a vector field on the plane to the Lorenz butterfly, we trace the short arc from \"orbit of a point\" to \"fractal attractor\" and meet the tools — linearization, Lyapunov exponents, Poincaré sections, ergodic averages — that make chaos intelligible.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Dynamical systems</h1>\n  <p class=\"sub\">A rule says how a state changes. What happens after a long time? The state can come to rest, it can repeat itself, or it can look like chance although the rule is exact. We look at pendulums, at oscillators, at one simple map of the interval, and at the butterfly of Lorenz.</p>\n</section>",
   "sections": [
     {
       "id": "orbits",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"orbits\">\n<h2>1. Orbits, flows, and vector fields</h2>\n<p>A <strong>continuous dynamical system</strong> on a smooth manifold $M$ is a smooth vector field $X\\colon M\\to TM$. The <em>initial-value problem</em> $\\dot\\gamma(t)=X(\\gamma(t)),\\ \\gamma(0)=p$ has, for each starting point $p$, a unique maximal integral curve $\\gamma_p$; when every such curve is defined for all $t\\in\\mathbb{R}$ we get a <strong>flow</strong>, a one-parameter group of diffeomorphisms</p>\n<p style=\"text-align:center\">$\\Phi\\colon \\mathbb{R}\\times M \\to M,\\qquad \\Phi_{t+s}=\\Phi_t\\circ\\Phi_s,\\qquad \\Phi_0=\\mathrm{id}_M.$</p>\n<p>The <strong>orbit</strong> of $p$ is the image $\\{\\Phi_t(p):t\\in\\mathbb{R}\\}\\subset M$; the <strong>forward orbit</strong> keeps $t\\ge 0$. A single orbit is either a fixed point ($X(p)=0$), a closed curve (periodic orbit), or a non-self-intersecting path that runs forever.</p>\n\n<div class=\"note\"><strong>Existence/uniqueness (Picard–Lindelöf).</strong> If $X$ is $C^1$ (Lipschitz suffices), then for each $p$ there is an $\\varepsilon>0$ and a unique smooth $\\gamma\\colon(-\\varepsilon,\\varepsilon)\\to M$ with $\\gamma(0)=p$ and $\\dot\\gamma=X(\\gamma)$. The flow $\\Phi_t$ is smooth in $(t,p)$ wherever it is defined.</div>\n\n<p>Not every flow is complete. The planar field $X(x)=x^2$ on $\\mathbb{R}$ starting at $x=1$ gives $x(t)=1/(1-t)$, which blows up at $t=1$. Completeness fails unless $X$ is bounded or $M$ is compact. The next sections assume all flows are complete; when in doubt, restrict to a forward-invariant compact region.</p>\n\n<p>Two vector fields, same <a href=\"./hamiltonians-classical-mechanics.html#phase-space\" data-auto-inline-link=\"1\" data-concept-id=\"hcm-phase-space\" data-blurb=\"The state of a system is its position $q$ together with its momentum $p=\\frac{\\partial L}{\\partial v}$. All states form the phase space $T^*Q$, which carries the symplectic form $\\omega=\\sum dq_i\\wedge dp_i$.\">phase space</a> — very different stories. The widget sweeps through three classics: a linear sink, the undamped pendulum, and a predator–prey system. Click anywhere in the box to drop an initial condition; the orbit plays forward.</p>\n\n"
+          "html": "<section id=\"orbits\">\n<h2>1. A rule for the next moment</h2>\n<p>A state is a point $p$ of a space $M$, for example the angle and the speed of a pendulum. A <strong>vector field</strong> $X$ gives a velocity at each point. A <strong>solution</strong> is a curve $\\gamma$ with $\\gamma'(t)=X(\\gamma(t))$. We write $\\Phi_t(p)$ for the point that the solution with $\\gamma(0)=p$ has reached at the time $t$. The set of all these points is the <strong>orbit</strong> of $p$.</p>\n<p>The figure has two fields in the plane: a pendulum with the angle $x$ and the speed $y$, so $x'=y$ and $y'=-\\sin x$, and the system $x'=-x$, $y'=-2y$. A point with $X(p)=0$ is <strong>at rest</strong>; it is also called a fixed point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-flow",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-flow",
-            "title": "Flow of a 2D vector field",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"fl-pick\">field:</label>\n    <select id=\"fl-pick\">\n      <option value=\"linear\" selected>linear sink (−x, −y/2)</option>\n      <option value=\"pendulum\">undamped pendulum (y, −sin x)</option>\n      <option value=\"predator\">predator–prey (x(1−y), y(x−1))</option>\n    </select>\n    <label for=\"fl-T\">T:</label>\n    <input type=\"range\" id=\"fl-T\" min=\"2\" max=\"40\" value=\"20\" step=\"1\">\n    <span class=\"small\" id=\"fl-Tval\">T=20</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"fl-svg\" viewBox=\"-10 -10 20 20\" width=\"100%\" style=\"max-width:520px;aspect-ratio:1/1\"><title>Flow of a 2D vector field with sample orbits</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "fl-out",
-                "content": "click the field to drop an initial condition…"
-              }
-            ],
-            "hint": "click to drop a starting point · orbit integrates with RK4",
-            "bodyScript": "  const svg = $('#fl-svg'), pick = $('#fl-pick'), Tslider=$('#fl-T'), Tval=$('#fl-Tval'), out=$('#fl-out');\n  const FIELDS = {\n    linear:   { f:(t,[x,y])=>[-x, -0.5*y],                   label:'linear sink', box:10 },\n    pendulum: { f:(t,[x,y])=>[y, -Math.sin(x)],              label:'pendulum',   box:7 },\n    predator: { f:(t,[x,y])=>[x*(1-y), y*(x-1)],             label:'predator–prey', box:4 }\n  };\n  const mk = { linear:[], pendulum:[], predator:[] };\n  let starts = [[2, 3]]; // default starting points\n  function render(){\n    const key = pick.value; const F = FIELDS[key];\n    const box = F.box;\n    svg.setAttribute('viewBox', `${-box} ${-box} ${2*box} ${2*box}`);\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // arrow grid\n    const N = 17, step = 2*box/N;\n    ensureArrow(svg, 'arr-field', 'var(--mute)');\n    for(let i=0;i<N;i++){\n      for(let j=0;j<N;j++){\n        const x = -box + (i+0.5)*step, y = -box + (j+0.5)*step;\n        const [vx,vy] = F.f(0,[x,y]);\n        const L = Math.hypot(vx,vy) || 1;\n        const s = step*0.35 / L;\n        const x2 = x + vx*s, y2 = y + vy*s;\n        const line = SVG('line',{x1:x,y1:-y,x2:x2,y2:-y2,stroke:'var(--mute)','stroke-width':0.04,'marker-end':'url(#arr-field)','opacity':0.55});\n        svg.appendChild(line);\n      }\n    }\n    // axes\n    svg.appendChild(SVG('line',{x1:-box,y1:0,x2:box,y2:0,stroke:'var(--line)','stroke-width':0.03}));\n    svg.appendChild(SVG('line',{x1:0,y1:-box,x2:0,y2:box,stroke:'var(--line)','stroke-width':0.03}));\n    // orbits\n    const T = Number(Tslider.value); const h = 0.01;\n    for(const s of starts){\n      const pts=[s]; let y=s.slice();\n      for(let t=0;t<T;t+=h){\n        y = rk4Step(F.f, t, y, h);\n        if(Math.abs(y[0])>2*box || Math.abs(y[1])>2*box) break;\n        if(pts.length && Math.hypot(y[0]-pts[pts.length-1][0], y[1]-pts[pts.length-1][1])>0.04) pts.push(y.slice());\n      }\n      const d = pts.map((p,i)=>(i?'L':'M')+p[0]+' '+(-p[1])).join(' ');\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--yellow)', 'stroke-width':0.08}));\n      svg.appendChild(SVG('circle',{cx:s[0], cy:-s[1], r:0.14, fill:'var(--yellow)'}));\n    }\n    out.textContent = `${F.label} · T=${T}\\nclick the field to drop an orbit — orbits integrate with RK4.`;\n  }\n  function pointerToWorld(e){\n    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;\n    const m = svg.getScreenCTM(); if(!m) return null;\n    const inv = m.inverse(); const w = pt.matrixTransform(inv);\n    return [w.x, -w.y];\n  }\n  svg.addEventListener('click', e=>{\n    const w = pointerToWorld(e); if(!w) return;\n    starts.push(w); if(starts.length>6) starts.shift();\n    render();\n  });\n  pick.addEventListener('change', ()=>{starts = []; render();});\n  Tslider.addEventListener('input', ()=>{ Tval.textContent = `T=${Tslider.value}`; render(); });\n  render();",
-            "sectionComment": "============================= SECTION 1: flow widget ============================="
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "vector-field-flow-2d",
-          "params": {
-            "widgetId": "w-spiral-flow",
-            "svgId": "spiral-flow-svg",
-            "outputId": "spiral-flow-out",
-            "title": "Release a particle: watch the orbit spiral in",
-            "hint": "click anywhere to release a particle into the flow $\\dot x = -ax - y,\\ \\dot y = x - ay$ (here $a=0.35$). The Jacobian has complex eigenvalues $-a \\pm i$ — a negative real part means every orbit spirals inward, and the imaginary part is the rotation: a damped oscillator. The origin is a stable focus that swallows every trajectory.",
-            "svgTitle": "Phase portrait of a damped linear oscillator; click to integrate an orbit that spirals into the stable focus at the origin.",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "x0": -2.5,
-            "x1": 2.5,
-            "y0": -2.5,
-            "y1": 2.5,
-            "dt": 0.02,
-            "steps": 1300,
-            "gridNX": 21,
-            "gridNY": 21,
-            "initialSeeds": [
-              [
-                2.1,
-                0
-              ],
-              [
-                -2.1,
-                0
-              ],
-              [
-                0,
-                2.1
-              ],
-              [
-                0,
-                -2.1
-              ],
-              [
-                1.6,
-                1.6
-              ]
-            ],
-            "outputInitial": "click to release a particle — its orbit spirals into the stable focus at the origin",
-            "bodyScript": "function field(x,y){ var a=0.35; return {dx: -a*x - y, dy: x - a*y}; }\nfunction decorate(BG){\n  BG.appendChild(SVG('circle',{cx:PX(0),cy:PY(0),r:5,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.2}));\n  var t=SVG('text',{x:PX(0)+9,y:PY(0)-7,'font-size':12,fill:'var(--mute)'}); t.textContent='stable focus'; BG.appendChild(t);\n}"
+            "widgetId": "w-ds-flow",
+            "title": "Follow an orbit",
+            "hint": "choose the system; drag the start $p$; choose the time",
+            "figure": "flow",
+            "controls": "<div class=\"row\" id=\"fl-k\" role=\"group\" aria-label=\"The system\"><button type=\"button\" data-v=\"swing\">pendulum</button><button type=\"button\" data-v=\"sink\">$x'=-x,\\ y'=-2y$</button></div><div class=\"row\"><label for=\"fl-t\">$t$</label><input id=\"fl-t\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"4\" aria-label=\"The time t\"><span id=\"fl-t-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -90,16 +30,21 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-spiral-flow"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (existence and uniqueness).</strong> Let $X$ be continuously differentiable. Then through each point $p$ there is exactly one solution, for some time interval around $0$.</div>\n<p>So two different orbits never meet. If all solutions exist for all times, then $\\Phi$ is called the <strong>flow</strong> of $X$, and</p>\n<p style=\"text-align:center\">$\\displaystyle \\Phi_0=\\mathrm{id},\\qquad\\Phi_{s+t}=\\Phi_s\\circ\\Phi_t.$</p>\n<p>This is not always so. For $x'=x^2$ and $x(0)=1$ the solution is $x(t)=\\frac1{1-t}$, and it goes to infinity for $t\\to1$. On a <a href=\"./smooth-manifolds.html#flows\">compact manifold</a> all solutions exist for all times.</p>\n<p><strong>Example.</strong> For the pendulum we look at the energy $E=\\frac12y^2-\\cos x$. Along an orbit its derivative is $y\\,y'+\\sin x\\cdot x'=-y\\sin x+y\\sin x=0$. So the energy does not change. At the top at rest, for $x=\\pi$ and $y=0$, it is $1$.</p>\n<p>In general an orbit is one of three things: a point at rest, a closed curve, or a curve that never comes back to a point where it was.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
+          "type": "quiz",
+          "concept": "dyn-orbits-flows",
+          "html": "<div class=\"quiz\" data-concept=\"dyn-orbits-flows\"></div>"
+        },
+        {
           "type": "raw",
-          "html": "\n\n<p>Things to notice:</p>\n<ul>\n  <li>The <em>linear sink</em> pulls every orbit toward the origin along the slow direction.</li>\n  <li>The <em>pendulum</em> is conservative: orbits are level sets of the energy $H=\\tfrac{1}{2}y^2 -\\cos x$. Small-amplitude orbits are ellipses; large-amplitude ones whip over the top.</li>\n  <li>The <em>predator–prey</em> Lotka–Volterra system has closed orbits around $(1,1)$: both populations cycle.</li>\n</ul>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -115,28 +60,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "dyn-orbits-flows",
-          "html": "<div class=\"quiz\" data-concept=\"dyn-orbits-flows\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-flow"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -145,111 +73,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fixed\">\n<h2>2. Fixed points and linearization</h2>\n<p>A <strong>fixed point</strong> $p^*$ is a zero of $X$: $X(p^*)=0$. Near $p^*$ the vector field looks like its linearization $DX(p^*)$, and the local dynamics is usually faithfully captured by this linear picture.</p>\n\n<div class=\"note\"><strong>Hartman–Grobman.</strong> If $DX(p^*)$ has no eigenvalue on the imaginary axis (the fixed point is <em>hyperbolic</em>), then there is a homeomorphism from a neighbourhood of $p^*$ in $M$ to a neighbourhood of $0$ in $\\mathbb{R}^n$ conjugating $\\Phi_t^X$ to the linear flow $e^{tDX(p^*)}$.</div>\n\n<p>Hyperbolicity is what makes the linearization honest. Saddles, sinks (all eigenvalues with negative real part), and sources (positive real parts) are hyperbolic and topologically pinned down by their eigenvalues. Centers ($\\pm i\\omega$) and degenerate fixed points ($0$ eigenvalue) are <em>not</em> — a vanishing linear part leaves the nonlinear terms in charge. The borderline example is $\\dot x=-x^3$: the linearization vanishes, but $V(x)=x^2$ decreases along orbits, so the origin is asymptotically stable despite the degenerate Jacobian.</p>\n\n<p>Stability classification in $\\mathbb{R}^n$ is a tale of eigenvalues:</p>\n<ul>\n  <li><strong>Sink</strong>: all $\\operatorname{Re}\\lambda_i<0$ — every nearby orbit converges to $p^*$.</li>\n  <li><strong>Source</strong>: all $\\operatorname{Re}\\lambda_i>0$ — every nearby orbit runs away.</li>\n  <li><strong>Saddle</strong>: some positive, some negative real parts — stable and unstable manifolds of complementary dimensions.</li>\n  <li><strong>Center</strong>: $\\operatorname{Re}\\lambda_i=0$ in 2D — orbits near $p^*$ close up (in the linear system; the nonlinear fate depends on higher-order terms).</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-lin",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-lin",
-            "title": "Linear flows in the plane: $\\dot x = Ax$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"li-a\">$a$</label><input type=\"range\" id=\"li-a\" min=\"-2\" max=\"2\" step=\"0.05\" value=\"-1\"><span class=\"small\" id=\"li-aval\">-1</span>\n    <label for=\"li-b\">$b$</label><input type=\"range\" id=\"li-b\" min=\"-2\" max=\"2\" step=\"0.05\" value=\"1\"><span class=\"small\" id=\"li-bval\">1</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"li-c\">$c$</label><input type=\"range\" id=\"li-c\" min=\"-2\" max=\"2\" step=\"0.05\" value=\"-1\"><span class=\"small\" id=\"li-cval\">-1</span>\n    <label for=\"li-d\">$d$</label><input type=\"range\" id=\"li-d\" min=\"-2\" max=\"2\" step=\"0.05\" value=\"-1\"><span class=\"small\" id=\"li-dval\">-1</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"li-svg\" viewBox=\"-5 -5 17.4 10\" width=\"100%\" style=\"max-width:860px\"><title>Orbits of a linear flow in the plane, and the position of its matrix in the trace–determinant plane</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "li-out"
-              }
-            ],
-            "hint": "change an entry of $A$: which region of the trace–determinant plane does the point enter, and what do the orbits do there?",
-            "bodyScript": "  const svg=$('#li-svg'), out=$('#li-out');\n  const sa=$('#li-a'), sb=$('#li-b'), sc=$('#li-c'), sd=$('#li-d');\n  const la=$('#li-aval'), lb=$('#li-bval'), lc=$('#li-cval'), ld=$('#li-dval');\n  function render(){\n    const a=+sa.value, b=+sb.value, c=+sc.value, d=+sd.value;\n    la.textContent=a.toFixed(2); lb.textContent=b.toFixed(2);\n    lc.textContent=c.toFixed(2); ld.textContent=d.toFixed(2);\n    const tr=a+d, det=a*d-b*c, disc=tr*tr-4*det;\n    let type;\n    if(Math.abs(det)<1e-9) type='degenerate: zero is an eigenvalue';\n    else if(det<0) type='saddle';\n    else if(Math.abs(tr)<1e-9) type='center';\n    else if(disc>=0){\n      if(tr<0) type='stable node';\n      else type='unstable node';\n    } else {\n      if(tr<0) type='stable spiral';\n      else type='unstable spiral';\n    }\n    const f=(t,[x,y])=>[a*x+b*y, c*x+d*y];\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-5,y1:0,x2:5,y2:0,stroke:'var(--line)','stroke-width':0.02}));\n    svg.appendChild(SVG('line',{x1:0,y1:-5,x2:0,y2:5,stroke:'var(--line)','stroke-width':0.02}));\n    const defs=SVG('defs'), clip=SVG('clipPath',{id:'li-clip'}); clip.appendChild(SVG('rect',{x:-5,y:-5,width:10,height:10})); defs.appendChild(clip); svg.appendChild(defs);\n    const g=SVG('g',{'clip-path':'url(#li-clip)'}); svg.appendChild(g);\n    // eigendirections, when the eigenvalues are real and A is not a multiple of the identity\n    if(disc>=0 && !(b===0 && c===0 && a===d)){\n      const s=Math.sqrt(disc);\n      (disc<1e-12 ? [tr/2] : [(tr+s)/2,(tr-s)/2]).forEach(l=>{\n        // (A - l) v = 0: v is orthogonal to a nonzero row of A - l\n        const r = Math.hypot(a-l,b) >= Math.hypot(c,d-l) ? [a-l,b] : [c,d-l], m=Math.hypot(r[0],r[1]);\n        const v=[-r[1]/m*8, r[0]/m*8];\n        g.appendChild(SVG('line',{x1:-v[0],y1:v[1],x2:v[0],y2:-v[1],stroke:'var(--yellow)','stroke-width':0.05,'stroke-dasharray':'0.2 0.14'}));\n      });\n    }\n    // orbits through a ring of points, followed forwards and backwards in time\n    const NIC=12, R=2.4;\n    for(let k=0;k<NIC;k++){\n      const ang = 2*Math.PI*(k+0.5)/NIC, p0=[R*Math.cos(ang), R*Math.sin(ang)];\n      const run=h=>{ let y=p0.slice(); const pts=[]; for(let i=0;i<800;i++){ y=rk4Step(f,0,y,h); if(!(Math.hypot(y[0],y[1])<9)) break; pts.push(y); } return pts; };\n      const pts=run(-0.01).reverse().concat([p0],run(0.01));\n      g.appendChild(SVG('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(3)+' '+(-p[1]).toFixed(3)).join(' '), fill:'none', stroke:'var(--cyan)', 'stroke-width':0.04, opacity:0.85}));\n      const w=f(0,p0), n=Math.hypot(w[0],w[1]);\n      if(n>1e-9){ const ux=w[0]/n, uy=-w[1]/n, x=p0[0], y=-p0[1];\n        g.appendChild(SVG('path',{d:'M'+(x+0.2*ux)+' '+(y+0.2*uy)+' L'+(x-0.12*ux-0.13*uy)+' '+(y-0.12*uy+0.13*ux)+' L'+(x-0.12*ux+0.13*uy)+' '+(y-0.12*uy-0.13*ux)+' Z',fill:'var(--cyan)'})); }\n    }\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:0.08,fill:'var(--yellow)'}));\n    // trace–determinant plane: trace in [-4,4], determinant in [-8,8], the whole range of the sliders\n    const TX=t=>8.8+t*0.8, TY=v=>-v*0.5;\n    const txt=(x,y,s,o)=>{ const t=SVG('text',Object.assign({x,y,'font-size':0.31,'text-anchor':'middle',fill:'var(--mute)'},o)); t.textContent=s; svg.appendChild(t); };\n    svg.appendChild(SVG('line',{x1:TX(-4),y1:0,x2:TX(4),y2:0,stroke:'var(--mute)','stroke-width':0.02}));\n    svg.appendChild(SVG('line',{x1:TX(0),y1:TY(-8),x2:TX(0),y2:TY(8),stroke:'var(--mute)','stroke-width':0.02}));\n    let par=''; for(let i=0;i<=40;i++){ const t=-4+i/5; par+=(i?'L':'M')+TX(t)+' '+TY(t*t/4)+' '; }\n    svg.appendChild(SVG('path',{d:par,fill:'none',stroke:'var(--violet)','stroke-width':0.035}));\n    txt(TX(0),-4.4,'trace across, determinant up');\n    txt(TX(-1.9),-3.2,'stable spiral'); txt(TX(1.9),-3.2,'unstable spiral');\n    txt(TX(-3.05),-0.1,'stable node'); txt(TX(3.05),-0.1,'unstable node'); txt(TX(-1.9),3.6,'saddle'); txt(TX(1.9),3.6,'saddle');\n    txt(TX(4),-2.2,'tr² = 4 det',{'text-anchor':'end',fill:'var(--violet)'});\n    svg.appendChild(SVG('circle',{cx:TX(tr),cy:TY(det),r:0.14,fill:'var(--yellow)',stroke:'var(--panel)','stroke-width':0.04}));\n    let eig;\n    if(disc>=0){ const s=Math.sqrt(disc); eig=((tr+s)/2).toFixed(2)+',\\\\ '+((tr-s)/2).toFixed(2); }\n    else eig=(Math.abs(tr)<1e-9?'':(tr/2).toFixed(2))+'\\\\pm '+(Math.sqrt(-disc)/2).toFixed(2)+'i';\n    setMathHTML(out, type.charAt(0).toUpperCase()+type.slice(1)+'. Trace $'+tr.toFixed(2)+'$, determinant $'+det.toFixed(2)+'$, eigenvalues $'+eig+'$.');\n  }\n  [sa,sb,sc,sd].forEach(s=>s.addEventListener('input', render));\n  render();"
-          }
+          "html": "<section id=\"fixed\">\n<h2>2. Close to a point at rest</h2>\n<p>Near a point at rest $p$ we replace $X$ by its derivative there. This is the matrix $A=DX(p)$ of the partial derivatives, and the <strong>linear part</strong> of the system is $z'=Az$. Is this allowed? We test it with</p>\n<p style=\"text-align:center\">$\\displaystyle x'=ax-y+c\\,x\\,r^2,\\qquad y'=x+ay+c\\,y\\,r^2,\\qquad r^2=x^2+y^2.$</p>\n<p>In polar coordinates it is $r'=ar+c\\,r^3$, $\\theta'=1$: the orbits turn with a constant speed. The linear part has no $c$. Its eigenvalues are $a\\pm i$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n<p>The dashed yellow lines are the real eigendirections: orbits on them move straight towards the origin or straight away from it. They exist only below the parabola $\\operatorname{tr}^2 = 4\\det$; above it the eigenvalues are complex and every orbit turns. Crossing the vertical axis above the origin passes through a centre and reverses stability; crossing the horizontal axis makes one eigenvalue change sign, which is how a node becomes a saddle.</p>\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "vector-field-flow-2d",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-nullcline-flow",
-            "svgId": "nullcline-flow-svg",
-            "outputId": "nullcline-flow-out",
-            "title": "Nullclines locate the fixed points: click to release a trajectory",
-            "hint": "a nonlinear flow $\\dot x = y - x^2,\\ \\dot y = x - y$. The fixed points sit where the two nullclines cross: the $\\dot x=0$ curve $y=x^2$ (yellow) and the $\\dot y=0$ line $y=x$ (violet) meet at $(0,0)$ and $(1,1)$. Linearising there classifies them — $(0,0)$ is a saddle, $(1,1)$ a stable node. Click anywhere to release a trajectory and watch the flow respect the nullclines (it crosses the yellow curve vertically and the violet line horizontally).",
-            "svgTitle": "Nonlinear phase portrait with nullclines y=x^2 and y=x; their intersections are the fixed points (0,0) saddle and (1,1) stable node.",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "x0": -1.4,
-            "x1": 2.2,
-            "y0": -1.4,
-            "y1": 2.2,
-            "dt": 0.02,
-            "steps": 1100,
-            "gridNX": 21,
-            "gridNY": 21,
-            "initialSeeds": [
-              [
-                2,
-                2
-              ],
-              [
-                2,
-                0.4
-              ],
-              [
-                0.4,
-                2
-              ],
-              [
-                1.7,
-                1.7
-              ],
-              [
-                -0.5,
-                1.5
-              ]
-            ],
-            "outputInitial": "click to release a trajectory — fixed points are where the nullclines cross",
-            "bodyScript": "function field(x,y){ return {dx: y - x*x, dy: x - y}; }\nfunction decorate(BG){\n  // x-nullcline (dx=0): y = x^2 (parabola)\n  var dp='',pen=false;for(var i=0;i<=160;i++){ var x=X0+(X1-X0)*i/160, y=x*x; if(y>=Y0&&y<=Y1){ dp+=(pen?'L':'M')+PX(x).toFixed(1)+' '+PY(y).toFixed(1)+' '; pen=true; } else pen=false; }\n  BG.appendChild(SVG('path',{d:dp,fill:'none',stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'5 4',opacity:0.8}));\n  // y-nullcline (dy=0): y = x (line)\n  var xa=Math.max(X0,Y0), xb=Math.min(X1,Y1);\n  BG.appendChild(SVG('line',{x1:PX(xa),y1:PY(xa),x2:PX(xb),y2:PY(xb),stroke:'var(--violet)','stroke-width':1.5,'stroke-dasharray':'5 4',opacity:0.8}));\n  // fixed points at intersections: (0,0) saddle, (1,1) stable node\n  BG.appendChild(SVG('circle',{cx:PX(0),cy:PY(0),r:5,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n  var t0=SVG('text',{x:PX(0)+9,y:PY(0)+16,'font-size':12,fill:'var(--pink)'}); t0.textContent='(0,0) saddle'; BG.appendChild(t0);\n  BG.appendChild(SVG('circle',{cx:PX(1),cy:PY(1),r:5,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.2}));\n  var t1=SVG('text',{x:PX(1)+9,y:PY(1)-7,'font-size':12,fill:'var(--mute)'}); t1.textContent='(1,1) stable node'; BG.appendChild(t1);\n  // legend, inside the plot's top-left corner (above it, the second row left the frame)\n  BG.appendChild(SVG('line',{x1:PX(X0)+14,y1:PY(Y1)+30,x2:PX(X0)+34,y2:PY(Y1)+30,stroke:'var(--yellow)','stroke-width':1.5,'stroke-dasharray':'5 4'}));\n  var lg1=SVG('text',{x:PX(X0)+40,y:PY(Y1)+34,'font-size':12,fill:'var(--mute)'});lg1.textContent='x-nullcline (\\u1e8b=0): y=x\\u00b2';BG.appendChild(lg1);\n  BG.appendChild(SVG('line',{x1:PX(X0)+14,y1:PY(Y1)+14,x2:PX(X0)+34,y2:PY(Y1)+14,stroke:'var(--violet)','stroke-width':1.5,'stroke-dasharray':'5 4'}));\n  var lg2=SVG('text',{x:PX(X0)+40,y:PY(Y1)+18,'font-size':12,fill:'var(--mute)'});lg2.textContent='y-nullcline (\\u1e8f=0): y=x';BG.appendChild(lg2);\n}"
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "eigenvector-explorer-2d",
-          "params": {
-            "widgetId": "w-lin-eig",
-            "svgId": "lin-eig-svg",
-            "outputId": "lin-eig-out",
-            "title": "Invariant directions: drag a direction to find the eigenvectors of the linearization",
-            "hint": "near a hyperbolic fixed point the flow is governed by the linearization $A=Df$. Drag the cyan unit vector $v$: its image $Av$ (pink) usually points elsewhere, but along an <strong>eigenvector</strong> $Av$ is parallel to $v$ — those are the <strong>invariant directions</strong>, tangent to the stable and unstable manifolds. The eigenvalues are the exponential rates: $\\lambda>0$ repels (unstable direction), $\\lambda<0$ attracts (stable direction). This $A$ is a <em>saddle</em> ($\\lambda=+1,-1$) and is <strong>not</strong> symmetric, so unlike the principal directions of a shape operator the two invariant lines are <em>not</em> orthogonal.",
-            "svgTitle": "Drag a direction v; where Av is parallel to v are the eigenvectors of the linearization (tangents to the stable/unstable manifolds).",
-            "range": 2.6,
-            "matrix": [
-              [
-                1,
-                1
-              ],
-              [
-                0,
-                -1
-              ]
-            ],
-            "initialAngleDeg": 34,
-            "eigenLabel": "rate"
+            "widgetId": "w-ds-linear",
+            "title": "The system and its linear part",
+            "hint": "left: the system; right: its linear part",
+            "figure": "linear",
+            "controls": "<div class=\"row\"><label for=\"li-a\">$a$</label><input id=\"li-a\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"li-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"li-c\">$c$</label><input id=\"li-c\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The number c\"><span id=\"li-c-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -257,16 +95,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-nullcline-flow"
+          "type": "raw",
+          "html": "<p>For $a\\ne0$ both pictures agree near $0$. For $a=0$ the linear part says “circles”, and the system can do something else.</p>\n<div class=\"ok\"><strong>Definition.</strong> A point at rest is <strong>hyperbolic</strong> if no eigenvalue of $DX(p)$ has the real part $0$.</div>\n<div class=\"ok\"><strong>Theorem (Hartman, Grobman).</strong> Let $p$ be a hyperbolic point at rest of a continuously differentiable vector field. Then there is a homeomorphism from a neighbourhood of $p$ to a neighbourhood of $0$ that maps the orbits of the system to orbits of its linear part and keeps the time.</div>\n<p>If all <a href=\"./linear-algebra.html#eigen\">eigenvalues</a> have a negative real part, then all orbits that start near $p$ go to $p$. Such a point is called a <strong>sink</strong>, and we say that it is <strong>stable</strong>. If all real parts are positive, it is a <strong>source</strong>. If there are both signs and no real part is $0$, it is a <strong>saddle</strong>. Sources and saddles are <strong>unstable</strong>: there are orbits that start as near as we want and go away.</p>\n<p><strong>Example.</strong> The pendulum has the derivative $\\begin{pmatrix}0&1\\\\-\\cos x&0\\end{pmatrix}$. At $x=\\pi$, where it stands on its head, the eigenvalues are $\\pm1$. This is a saddle. At $x=0$ they are $\\pm i$, and the theorem says nothing. There the energy helps: its level curves around $(0,0)$ are closed, and each orbit stays on one of them.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -283,27 +117,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dynamical-systems.html#bifurcation\">Dynamical systems</a> · Bifurcations</div>\n    <div><a href=\"./dynamical-systems.html#phase\">Dynamical systems</a> · Phase portraits in 2D</div>\n    <div><a href=\"./feedback-control.html#lyapunov\">Linear systems &amp; feedback control</a> · Lyapunov functions</div>\n    <div><a href=\"./mathematical-biology.html#lotka-volterra\">Mathematical biology</a> · Lotka–Volterra predator–prey</div>\n    <div><a href=\"./three-body-problem.html#restricted\">The three-body problem</a> · Restricted three-body problem &amp; Lagrange points</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lin"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lin-eig"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -312,142 +138,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"phase\">\n<h2>3. Phase portraits in 2D</h2>\n<p>In two dimensions, a full phase portrait is within reach. Start with the <em>linear</em> systems: the 2×2 Jacobian $A=\\begin{pmatrix}a&amp;b\\\\c&amp;d\\end{pmatrix}$ is classified by its <em>trace</em> $\\tr{}A=a+d$ and <em>determinant</em> $\\det A=ad-bc$. The $(\\tr,\\det)$-plane is the atlas of 2D linear dynamics:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>region</th><th>condition</th><th>type</th></tr></thead>\n  <tbody>\n    <tr><td>below axis</td><td>$\\det&lt;0$</td><td>saddle</td></tr>\n    <tr><td>parabola below</td><td>$\\det&gt;0,\\ \\tr^2&gt;4\\det$</td><td>node (stable iff $\\tr&lt;0$)</td></tr>\n    <tr><td>parabola above</td><td>$\\det&gt;0,\\ \\tr^2&lt;4\\det$</td><td>spiral (stable iff $\\tr&lt;0$)</td></tr>\n    <tr><td>y-axis $&gt;0$</td><td>$\\tr=0,\\det&gt;0$</td><td>center</td></tr>\n  </tbody>\n</table>\n\n"
+          "html": "<section id=\"phase\">\n<h2>3. All linear systems in the plane</h2>\n<p>A matrix $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ has the trace $T=a+d$ and <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> $D=ad-bc$. Its eigenvalues are the solutions of $\\lambda^2-T\\lambda+D=0$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\lambda=\\frac{T\\pm\\sqrt{T^2-4D}}2.$</p>\n<p>Their sum is $T$ and their product is $D$. So two numbers tell what the orbits of $z'=Az$ do near $0$. The dashed parabola in the figure is $T^2=4D$. The right side shows the orbits in a suitable basis.</p>"
         },
         {
           "type": "raw",
-          "html": "<p>That table is a <em>map</em> — so make it one you can walk. Drag the puck across the $(\\tr,\\det)$ plane below: the five shaded regimes match the rows above, the dashed parabola is $\\det=\\tr^2/4$ (the node–spiral boundary), and the readout names the eigenvalues live. The vertical line $\\tr=0,\\ \\det>0$ is the <strong>center</strong> wall — a codimension-one boundary you can only land on by moving in two directions at once, never by setting two sliders in turn.</p>\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "xy-parameter-pad",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-trdet",
-            "svgId": "trdet-svg",
-            "outputId": "trdet-out",
-            "title": "The trace–determinant plane: scrub the atlas of 2D linear systems",
-            "hint": "drag the puck anywhere in the $(\\tr A,\\ \\det A)$ plane. The eigenvalues of $A$ are $\\lambda=\\tfrac12\\left(\\tr A\\pm\\sqrt{\\tr^2A-4\\det A}\\right)$, so the sign of $\\det A$, the sign of $\\tr A$, and the sign of the discriminant $\\tr^2A-4\\det A$ (the dashed parabola) carve the plane into saddle / node / spiral, stable below $\\tr=0$. Try to land the puck exactly on the $\\tr=0$ center line.",
-            "svgTitle": "Drag a puck across the trace–determinant plane of a 2×2 linear system; regions are shaded saddle / node / spiral and the readout reports the eigenvalues.",
-            "x0": -4,
-            "x1": 4,
-            "y0": -3,
-            "y1": 6,
-            "xInit": -1,
-            "yInit": 2,
-            "xLabel": "tr A",
-            "yLabel": "det A",
-            "legendPos": "tl",
-            "regimes": [
-              {
-                "label": "saddle",
-                "color": "var(--violet)"
-              },
-              {
-                "label": "stable node",
-                "color": "var(--cyan)"
-              },
-              {
-                "label": "unstable node",
-                "color": "var(--pink)"
-              },
-              {
-                "label": "stable spiral",
-                "color": "var(--green)"
-              },
-              {
-                "label": "unstable spiral",
-                "color": "var(--blue)"
-              }
-            ],
-            "bodyScript": "function classify(t,d){\n  if(d<0) return 0;                 // saddle: real eigenvalues of opposite sign\n  var disc=t*t-4*d;\n  if(disc>=0) return t<0?1:2;       // real same-sign: node (stable iff tr<0)\n  return t<0?3:4;                   // complex: spiral (stable iff tr<0)\n}\nfunction decorate(D){\n  // the parabola disc=0  <=>  det = tr^2/4 : the node/spiral boundary\n  var dd=\"\", n=180;\n  for(var i=0;i<=n;i++){ var t=D.x0+(D.x1-D.x0)*i/n, d=t*t/4; if(d>D.y1) continue; dd+=(dd?\"L\":\"M\")+D.PX(t).toFixed(2)+\" \"+D.PY(d).toFixed(2)+\" \"; }\n  D.add(D.SVG(\"path\",{d:dd,fill:\"none\",stroke:\"var(--ink)\",\"stroke-width\":1.3,\"stroke-dasharray\":\"5 3\",opacity:0.55}));\n  var tl=D.x1*0.7, lab=D.SVG(\"text\",{x:D.PX(tl)+4,y:D.PY(tl*tl/4)-4,\"font-size\":10,fill:\"var(--ink)\",\"text-anchor\":\"start\",opacity:0.7}); lab.textContent=\"det = tr²/4\"; D.add(lab);\n}\nfunction readout(t,d){\n  var disc=t*t-4*d, eps=0.06;\n  if(Math.abs(d)<eps) return \"near the <b>det = 0</b> wall — a zero eigenvalue (non-hyperbolic, a line of fixed points) sits exactly at det = 0\";\n  if(Math.abs(t)<eps && d>0){ var bi=Math.sqrt(Math.max(0,-disc))/2; return \"near the <b>tr = 0 center wall</b> — eigenvalues \"+(t/2).toFixed(2)+\" ± \"+bi.toFixed(2)+\"i; a true <b>center</b> (purely imaginary ±\"+Math.sqrt(d).toFixed(2)+\"i) sits exactly at tr = 0, the seam between stable and unstable spirals\"; }\n  if(Math.abs(disc)<eps) return \"near the <b>tr² = 4·det</b> parabola — a <b>degenerate (improper) node</b> (repeated eigenvalue \"+(t/2).toFixed(2)+\") sits exactly on it, the seam between node and spiral\";\n  if(disc>0){ var sq=Math.sqrt(disc); return \"eigenvalues \"+((t-sq)/2).toFixed(2)+\", \"+((t+sq)/2).toFixed(2)+\" — real\"; }\n  var im=Math.sqrt(-disc)/2; return \"eigenvalues \"+(t/2).toFixed(2)+\" ± \"+im.toFixed(2)+\"i — complex\";\n}"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "<p>For a <em>nonlinear</em> system, the recipe is mechanical: (1) find all fixed points; (2) classify each by its Jacobian; (3) draw nullclines (zero sets of $\\dot x$ and $\\dot y$); (4) sample the direction field; (5) glue local pictures into a global portrait, respecting invariant sets and conserved quantities. The widget below lets you sweep a parameter $\\mu$ through a Hopf-like bifurcation in $\\dot x=\\mu x-y-x(x^2+y^2),\\ \\dot y=x+\\mu y-y(x^2+y^2)$ and watch the origin transition from stable spiral (negative $\\mu$) to unstable spiral enclosing a limit cycle (positive $\\mu$).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-phase",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-phase",
-            "title": "Phase portrait explorer",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"ph-pick\">system:</label>\n    <select id=\"ph-pick\">\n      <option value=\"hopf\" selected>Hopf normal form</option>\n      <option value=\"saddle\">saddle</option>\n      <option value=\"node\">stable node</option>\n      <option value=\"vanderpol\">Van der Pol</option>\n      <option value=\"predator\">predator–prey</option>\n    </select>\n    <label for=\"ph-mu\">μ:</label>\n    <input type=\"range\" id=\"ph-mu\" min=\"-1\" max=\"1\" step=\"0.02\" value=\"0.4\">\n    <span class=\"small\" id=\"ph-muval\">μ=0.40</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"ph-svg\" viewBox=\"-3 -3 6 6\" width=\"100%\" style=\"max-width:520px;aspect-ratio:1/1\"><title>Phase portrait with fixed points, nullclines, and trajectories</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "ph-out"
-              }
-            ],
-            "hint": "preset · morph by μ · orbits seeded from a ring of ICs",
-            "bodyScript": "  const svg=$('#ph-svg'), pick=$('#ph-pick'), mu=$('#ph-mu'), muv=$('#ph-muval'), out=$('#ph-out');\n  function render(){\n    const m = +mu.value; muv.textContent = `μ=${m.toFixed(2)}`;\n    let f, box=3, name='';\n    switch(pick.value){\n      case 'hopf':\n        f = (t,[x,y]) => [m*x - y - x*(x*x+y*y), x + m*y - y*(x*x+y*y)];\n        name='Hopf normal form'; break;\n      case 'saddle':\n        f = (t,[x,y]) => [x, -y*(1+m*0.4)]; name='saddle'; break;\n      case 'node':\n        f = (t,[x,y]) => [-(1+m*0.5)*x, -(2+m*0.3)*y]; name='stable node'; break;\n      case 'vanderpol':\n        f = (t,[x,y]) => [y, (0.5+m)*(1-x*x)*y - x]; name='Van der Pol'; break;\n      case 'predator':\n        f = (t,[x,y]) => [x*(1-y), y*(x-1)]; name='Lotka–Volterra (μ ignored)'; box=2.5; break;\n    }\n    svg.setAttribute('viewBox', `${-box} ${-box} ${2*box} ${2*box}`);\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // arrow field\n    const N=13;\n    for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n      const x=-box+(i+0.5)*2*box/N, y=-box+(j+0.5)*2*box/N;\n      const [u,v]=f(0,[x,y]); const L=Math.hypot(u,v)||1;\n      const s=2*box/N*0.3/L;\n      svg.appendChild(SVG('line',{x1:x,y1:-y,x2:x+u*s,y2:-(y+v*s),stroke:'var(--mute)','stroke-width':0.015,opacity:0.6}));\n    }\n    // axes\n    svg.appendChild(SVG('line',{x1:-box,y1:0,x2:box,y2:0,stroke:'var(--line)','stroke-width':0.015}));\n    svg.appendChild(SVG('line',{x1:0,y1:-box,x2:0,y2:box,stroke:'var(--line)','stroke-width':0.015}));\n    // integrate a ring of ICs\n    const NIC=10, R=box*0.7, T=15, h=0.01;\n    for(let k=0;k<NIC;k++){\n      const a=2*Math.PI*k/NIC;\n      let y=[R*Math.cos(a), R*Math.sin(a)];\n      const pts=[y.slice()];\n      for(let t=0;t<T;t+=h){\n        y=rk4Step(f,t,y,h);\n        if(Math.abs(y[0])>2*box||Math.abs(y[1])>2*box) break;\n        pts.push(y.slice());\n      }\n      const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+(-p[1])).join(' ');\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':0.02,opacity:0.9}));\n    }\n    // another ring closer to origin\n    for(let k=0;k<NIC;k++){\n      const a=2*Math.PI*k/NIC + Math.PI/NIC;\n      let y=[R*0.3*Math.cos(a), R*0.3*Math.sin(a)];\n      const pts=[y.slice()];\n      for(let t=0;t<T;t+=h){\n        y=rk4Step(f,t,y,h);\n        if(Math.abs(y[0])>2*box||Math.abs(y[1])>2*box) break;\n        pts.push(y.slice());\n      }\n      const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+(-p[1])).join(' ');\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':0.02,opacity:0.85}));\n    }\n    // origin as fixed point (most presets)\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:0.08,fill:'var(--pink)'}));\n    out.textContent = `${name} · μ=${m.toFixed(2)}\\nyellow = orbits from outer ring · cyan = orbits from inner ring.`;\n  }\n  pick.addEventListener('change',render); mu.addEventListener('input',render); render();"
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "vector-field-flow-2d",
-          "params": {
-            "widgetId": "w-phase-flow",
-            "svgId": "phase-flow-svg",
-            "outputId": "phase-flow-out",
-            "title": "Phase portrait: click to release a trajectory",
-            "hint": "click anywhere to drop a particle into the flow $\\dot x = x - x^3,\\ \\dot y = -y$ and watch its trajectory (integrated both ways through your click). Every start with $x>0$ flows to the sink $(1,0)$ and every $x<0$ to $(-1,0)$ — the dashed $y$-axis is the separatrix (the saddle's stable manifold) dividing the two basins of attraction.",
-            "svgTitle": "Phase portrait of the bistable flow x' = x - x^3, y' = -y; click to integrate a trajectory through the seed.",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "x0": -2,
-            "x1": 2,
-            "y0": -1.5,
-            "y1": 1.5,
-            "dt": 0.02,
-            "steps": 600,
-            "gridNX": 21,
-            "gridNY": 13,
-            "initialSeeds": [
-              [
-                -1.7,
-                1.2
-              ],
-              [
-                -1.7,
-                -1.2
-              ],
-              [
-                1.7,
-                1.2
-              ],
-              [
-                1.7,
-                -1.2
-              ],
-              [
-                -0.15,
-                1.35
-              ],
-              [
-                0.15,
-                1.35
-              ],
-              [
-                -0.7,
-                1.4
-              ],
-              [
-                0.7,
-                -1.4
-              ]
-            ],
-            "outputInitial": "click in the plane to release a trajectory — or watch the seeded ones settle into the two sinks",
-            "bodyScript": "function field(x,y){ return {dx: x - x*x*x, dy: -y}; }\nfunction decorate(BG){\n  BG.appendChild(SVG('line',{x1:PX(0),y1:PY(Y0),x2:PX(0),y2:PY(Y1),stroke:'var(--pink)','stroke-width':1.5,'stroke-dasharray':'5 4',opacity:0.75}));\n  BG.appendChild(SVG('circle',{cx:PX(1),cy:PY(0),r:5,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.5}));\n  BG.appendChild(SVG('circle',{cx:PX(-1),cy:PY(0),r:5,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.5}));\n  BG.appendChild(SVG('circle',{cx:PX(0),cy:PY(0),r:5,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n  var t1=SVG('text',{x:PX(1),y:PY(0)+22,'font-size':12,fill:'var(--mute)','text-anchor':'middle'}); t1.textContent='(1,0) sink'; BG.appendChild(t1);\n  var t2=SVG('text',{x:PX(-1),y:PY(0)+22,'font-size':12,fill:'var(--mute)','text-anchor':'middle'}); t2.textContent='(\\u22121,0) sink'; BG.appendChild(t2);\n  var t3=SVG('text',{x:PX(0),y:PY(0)-12,'font-size':12,fill:'var(--pink)','text-anchor':'middle'}); t3.textContent='(0,0) saddle'; BG.appendChild(t3);\n}"
+            "widgetId": "w-ds-trace",
+            "title": "A map of the linear systems",
+            "hint": "drag the point $(T,D)$",
+            "figure": "trace"
           }
         },
         {
@@ -455,16 +159,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-phase-flow"
+          "type": "raw",
+          "html": "<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>condition</th><th>eigenvalues</th><th>name</th></tr></thead>\n<tbody>\n<tr><th>$D\\lt0$</th><td>real, one positive and one negative</td><td>saddle</td></tr>\n<tr><th>$D\\gt0$, $T^2\\gt4D$</th><td>real, with the sign of $T$</td><td>node</td></tr>\n<tr><th>$D\\gt0$, $T^2\\lt4D$, $T\\ne0$</th><td>not real, with the real part $\\frac T2$</td><td>spiral</td></tr>\n<tr><th>$D\\gt0$, $T=0$</th><td>$\\pm i\\sqrt D$</td><td>centre</td></tr>\n<tr><th>$D=0$</th><td>one is $0$</td><td>not isolated: a line of points at rest, or all points</td></tr>\n</tbody></table>\n<p>Nodes and spirals are stable for $T\\lt0$ and unstable for $T\\gt0$. On the parabola we call the point a node too.</p>\n<p>A picture of the typical orbits is called a <strong>phase portrait</strong>. For a system that is not linear we find all points at rest, look at the linear part at each of them, and then ask how the orbits between them run. <strong>Example:</strong> $x'=x(1-y)$, $y'=y(x-1)$ is a simple model for prey $x$ and predators $y$. At $(0,0)$ the matrix is $\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$, a saddle. At $(1,1)$ it is $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$, a centre, and the linear part does not decide. But $x-\\ln x+y-\\ln y$ is constant on each orbit. So the orbits around $(1,1)$ are closed, and both numbers go up and down again and again.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -481,23 +181,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-phase"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-trdet"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -506,74 +194,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"limit-cycles\">\n<h2>4. Periodic orbits and limit cycles</h2>\n<p>A <strong>periodic orbit</strong> is a closed curve in phase space traced out by a non-constant solution. A <strong>limit cycle</strong> is an isolated periodic orbit: there is a neighbourhood containing no other periodic orbit. Limit cycles are the attractors that do not collapse to a point — self-sustained oscillators live there.</p>\n\n<div class=\"note\"><strong>Poincaré–Bendixson.</strong> Let $X$ be a smooth vector field on an open subset of $\\mathbb{R}^2$ and let $\\gamma(t)$ be a forward orbit whose closure is compact and contains only finitely many fixed points. Then the $\\omega$-limit set $\\omega(\\gamma)$ is either (i) a fixed point, (ii) a periodic orbit, or (iii) a union of fixed points connected by heteroclinic/homoclinic orbits. In particular, if $\\omega(\\gamma)$ contains no fixed point, it IS a periodic orbit.</div>\n\n<p>The theorem is sharp to 2D: in three dimensions, orbits can wander forever without either converging or repeating, producing chaotic attractors. In the plane, orbits cannot cross (Picard–Lindelöf), and that topological constraint forces them to settle.</p>\n\n<div class=\"note\"><strong>Bendixson–Dulac.</strong> If $D\\subset\\mathbb{R}^2$ is simply connected and there exists a smooth $\\phi>0$ on $D$ with $\\operatorname{div}(\\phi X)$ of constant sign and not identically zero on $D$, then $D$ contains no closed orbit.</div>\n\n<p>The prototype limit cycle is in polar coordinates: $\\dot r = r(1-r^2),\\ \\dot\\theta=1$. The fixed point at the origin is unstable, and the circle $r=1$ is a stable limit cycle attracting everything off the origin. The less trivial example below is the <strong>Van der Pol oscillator</strong> $\\ddot x +\\mu(x^2-1)\\dot x + x = 0$, equivalently $\\dot x=y,\\ \\dot y=\\mu(1-x^2)y-x$. Damping is <em>negative</em> when $|x|&lt;1$ (pushing outward) and <em>positive</em> when $|x|&gt;1$ (pulling inward). A stable limit cycle appears for every $\\mu&gt;0$. As $\\mu$ grows, the cycle becomes increasingly relaxation-like — a slow crawl along $y\\approx \\mu(x^3/3-x)$ punctuated by fast jumps.</p>\n\n"
+          "html": "<section id=\"limit-cycles\">\n<h2>4. A rhythm of its own</h2>\n<p>A heart does not beat like a pendulum. After a disturbance a pendulum without friction swings with another amplitude for ever, but the heart comes back to its rhythm. The oscillator of van der Pol does this too. It has a friction that depends on $x$:</p>\n<p style=\"text-align:center\">$\\displaystyle x''-\\mu(1-x^2)\\,x'+x=0,\\qquad\\text{or}\\qquad x'=y,\\quad y'=\\mu(1-x^2)\\,y-x.$</p>\n<p>For $|x|\\lt1$ and $\\mu\\gt0$ the friction is negative and drives the motion. For $|x|\\gt1$ it brakes. The green curve in the figure is a closed orbit.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-vdp",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-vdp",
-            "title": "Van der Pol limit cycle",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"vd-mu\">μ:</label><input type=\"range\" id=\"vd-mu\" min=\"0\" max=\"5\" step=\"0.05\" value=\"1.2\">\n    <span class=\"small\" id=\"vd-muval\">μ=1.20</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"vd-svg\" viewBox=\"-4 -4 8 8\" width=\"100%\" style=\"max-width:520px;aspect-ratio:1/1\"><title>Van der Pol oscillator phase portrait and limit cycle</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "vd-out"
-              }
-            ],
-            "hint": "slide μ · watch the cycle morph from near-circular to relaxation",
-            "bodyScript": "  const svg=$('#vd-svg'), mu=$('#vd-mu'), muv=$('#vd-muval'), out=$('#vd-out');\n  function render(){\n    const m=+mu.value; muv.textContent=`μ=${m.toFixed(2)}`;\n    const f=(t,[x,y])=>[y, m*(1-x*x)*y - x];\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-4,y1:0,x2:4,y2:0,stroke:'var(--line)','stroke-width':0.015}));\n    svg.appendChild(SVG('line',{x1:0,y1:-4,x2:0,y2:4,stroke:'var(--line)','stroke-width':0.015}));\n    // arrow field\n    const N=14;\n    for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n      const x=-4+(i+0.5)*8/N, y=-4+(j+0.5)*8/N;\n      const [u,v]=f(0,[x,y]); const L=Math.hypot(u,v)||1;\n      const s=8/N*0.3/L;\n      svg.appendChild(SVG('line',{x1:x,y1:-y,x2:x+u*s,y2:-(y+v*s),stroke:'var(--mute)','stroke-width':0.02,opacity:0.5}));\n    }\n    // multiple orbits\n    const starts = [[0.3,0.3],[3.5,0],[0,3.5],[-3.5,0],[0,-3.5]];\n    const colors = ['var(--yellow)','var(--cyan)','var(--cyan)','var(--cyan)','var(--cyan)'];\n    for(let k=0;k<starts.length;k++){\n      let y=starts[k].slice(); const pts=[y.slice()];\n      const T=30, h=0.005;\n      for(let t=0;t<T;t+=h){\n        y=rk4Step(f,t,y,h);\n        if(Math.abs(y[0])>6||Math.abs(y[1])>10) break;\n        pts.push(y.slice());\n      }\n      const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+(-p[1])).join(' ');\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:colors[k],'stroke-width':0.025,opacity:0.9}));\n    }\n    // origin\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:0.08,fill:'var(--pink)'}));\n    out.textContent = `Van der Pol · μ=${m.toFixed(2)}\\nyellow: inner start · cyan: outer starts. All spiral onto the unique stable limit cycle.`;\n  }\n  mu.addEventListener('input',render); render();"
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "vector-field-flow-2d",
-          "params": {
-            "widgetId": "w-vdp-flow",
-            "svgId": "vdp-flow-svg",
-            "outputId": "vdp-flow-out",
-            "title": "Van der Pol: click to watch orbits wind onto the limit cycle",
-            "hint": "click anywhere to release a trajectory of the Van der Pol oscillator $\\dot x = y,\\ \\dot y = \\mu(1-x^2)\\,y - x$ (here $\\mu=1$). Every orbit except the unstable spiral at the origin winds onto the same closed curve — the limit cycle. Seed inside and it spirals out; seed outside and it spirals in. (Each orbit is integrated forward and backward through your click; for a seed inside the cycle the backward half unwinds back toward the origin.)",
-            "svgTitle": "Phase portrait of the Van der Pol oscillator x'=y, y'=(1-x^2)y-x; click to integrate an orbit that winds onto the limit cycle.",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "x0": -3.2,
-            "x1": 3.2,
-            "y0": -3.6,
-            "y1": 3.6,
-            "dt": 0.02,
-            "steps": 900,
-            "gridNX": 21,
-            "gridNY": 13,
-            "initialSeeds": [
-              [
-                0.5,
-                0
-              ],
-              [
-                -0.5,
-                0
-              ],
-              [
-                2.7,
-                0
-              ],
-              [
-                -2.7,
-                0
-              ]
-            ],
-            "outputInitial": "click in the plane to release an orbit — watch it spiral onto the limit cycle",
-            "bodyScript": "function field(x,y){ var mu=1; return {dx: y, dy: mu*(1-x*x)*y - x}; }\nfunction decorate(BG){\n  BG.appendChild(SVG('circle',{cx:PX(0),cy:PY(0),r:5,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n  var t=SVG('text',{x:PX(0)+10,y:PY(0)-8,'font-size':12,fill:'var(--pink)'}); t.textContent='unstable focus'; BG.appendChild(t);\n}"
+            "widgetId": "w-ds-cycle",
+            "title": "Two ways to the same rhythm",
+            "hint": "choose $\\mu$; drag the yellow start",
+            "figure": "cycle",
+            "controls": "<div class=\"row\"><label for=\"cy-m\">$\\mu$</label><input id=\"cy-m\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number mu\"><span id=\"cy-m-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -581,16 +216,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-vdp-flow"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>limit cycle</strong> is a closed orbit, not a single point, that has a neighbourhood without other closed orbits.</div>\n<p>For each $\\mu\\gt0$ the oscillator of van der Pol has exactly one limit cycle, and every other orbit except the point $(0,0)$ approaches it. How can we find closed orbits in general?</p>\n<div class=\"ok\"><strong>Theorem (Poincaré, Bendixson).</strong> Let $X$ be a continuously differentiable vector field on an open set of the plane. Suppose that a solution stays for all $t\\ge0$ in a closed and bounded subset of this set in which there is no point at rest. Then its orbit is closed, or it approaches a closed orbit.</div>\n<p><strong>Example.</strong> Take $r'=r(1-r^2)$, $\\theta'=1$. On the circle $r=\\frac12$ all orbits go outwards, and on $r=2$ they go inwards. So an orbit that starts in the ring between them stays there. The ring contains no point at rest. So there is a closed orbit in it: the circle $r=1$.</p>\n<p>The theorem uses that a closed curve cuts the plane into two parts and that orbits do not cross. In three dimensions it is false, as the last section shows.</p>\n<div class=\"ok\"><strong>Theorem (Bendixson, Dulac).</strong> Let $G$ be an open set of the plane without holes, and let $\\varphi\\gt0$ be a continuously differentiable function on $G$. If the divergence of $\\varphi X$ is positive everywhere in $G$, or negative everywhere, then there is no closed orbit in $G$, except points at rest.</div>\n<p>The <strong>divergence</strong> of a field $(f,g)$ is $\\frac{\\partial f}{\\partial x}+\\frac{\\partial g}{\\partial y}$. The reason is Green's theorem: the integral of the divergence over the region inside a closed orbit is the flow through its boundary, and this is $0$, because the field is tangent to the orbit.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -607,19 +238,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-vdp"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -628,36 +251,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"maps\">\n<h2>5. Iterated maps and the logistic family</h2>\n<p>Discrete dynamics: pick a map $f\\colon X\\to X$ and iterate. The orbit of $x$ is the sequence $x,\\,f(x),\\,f^2(x),\\,\\ldots$ A <strong>fixed point</strong> satisfies $f(x^*)=x^*$; a <strong>period-$n$ point</strong> satisfies $f^n(x^*)=x^*$ with $n$ minimal. Linearization near a fixed point: $x_{k+1}-x^*\\approx f'(x^*)(x_k-x^*)$, so stability is governed by the <strong>multiplier</strong> $f'(x^*)$ — attracting iff $|f'(x^*)|&lt;1$.</p>\n\n<p>The workhorse is the <strong>logistic family</strong> $f_r(x)=rx(1-x)$ on $[0,1]$, where $r\\in[0,4]$. Fixed points: $x=0$ and $x^*=1-1/r$ (the nontrivial one, in $[0,1]$ for $r\\ge 1$). Multipliers: $f_r'(0)=r$, $f_r'(x^*)=2-r$. So $0$ is attracting for $r&lt;1$, loses stability at $r=1$; $x^*$ is attracting for $1&lt;r&lt;3$, and at $r=3$ the multiplier crosses $-1$ — a <em>period-doubling</em> bifurcation.</p>\n\n<div class=\"note\"><strong>Cobweb picture.</strong> Starting at $x_0$, step up to the curve $y=f(x)$, then across to the diagonal $y=x$ to locate $x_1$. Stability of a fixed point is \"does the cobweb spiral in?\" — it does iff the curve is <em>less steep than the diagonal</em> at the fixed point.</div>\n\n"
+          "html": "<section id=\"maps\">\n<h2>5. Step by step</h2>\n<p>Now the time goes in steps. We take a map $f\\colon X\\to X$ and look at $x$, $f(x)$, $f(f(x))$ and so on. We write $f^n$ for $f$ applied $n$ times. The sequence $x,f(x),f^2(x),\\dots$ is the <strong>orbit</strong> of $x$. A point with $f(x)=x$ is a <strong>fixed point</strong>.</p>\n<p>The <strong>logistic map</strong> $f(x)=r\\,x(1-x)$ with $0\\le r\\le4$ maps the interval $[0,1]$ to itself. It is a simple model for the size of a population, measured as a part of the largest possible size: for small $x$ it grows by the factor $r$, and for large $x$ there is not enough food.</p>\n<p>We can draw the orbit. From the start go up to the graph, then across to the diagonal $y=x$, up or down to the graph, and so on.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-cob",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-cob",
-            "title": "Cobweb of 1D maps",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"co-pick\">map:</label>\n    <select id=\"co-pick\">\n      <option value=\"logistic\" selected>logistic $rx(1-x)$</option>\n      <option value=\"tent\">tent map</option>\n      <option value=\"doubling\">doubling $2x\\bmod 1$</option>\n      <option value=\"sine\">$r\\sin(\\pi x)$</option>\n    </select>\n    <label for=\"co-r\">r:</label><input type=\"range\" id=\"co-r\" min=\"1\" max=\"4\" step=\"0.005\" value=\"2.9\"><span class=\"small\" id=\"co-rval\">r=2.90</span>\n    <label for=\"co-x0\">x₀:</label><input type=\"range\" id=\"co-x0\" min=\"0.02\" max=\"0.98\" step=\"0.01\" value=\"0.2\"><span class=\"small\" id=\"co-x0val\">x₀=0.20</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"co-svg\" viewBox=\"-0.12 -1.12 1.24 1.24\" width=\"100%\" style=\"max-width:520px;aspect-ratio:1/1\"><title>Cobweb plot of a 1D map</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "co-out"
-              }
-            ],
-            "hint": "pick a map · drag $x_0$ · watch 80 iterates spiral",
-            "bodyScript": "  const svg=$('#co-svg'), pick=$('#co-pick'), rs=$('#co-r'), xs=$('#co-x0');\n  const rv=$('#co-rval'), xv=$('#co-x0val'), out=$('#co-out');\n  function render(){\n    const r=+rs.value, x0=+xs.value;\n    rv.textContent=`r=${r.toFixed(3)}`; xv.textContent=`x₀=${x0.toFixed(2)}`;\n    let f; const p = pick.value;\n    switch(p){\n      case 'logistic': f = x=>r*x*(1-x); break;\n      case 'tent':     f = x=>(x<0.5 ? 2*x : 2*(1-x)); break;\n      case 'doubling': f = x=>(2*x)%1; break;\n      case 'sine':     f = x=>r/4*Math.sin(Math.PI*x); break;  // scale so max ≈ r/4\n    }\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // frame\n    svg.appendChild(SVG('rect',{x:0,y:-1,width:1,height:1,fill:'none',stroke:'var(--line)','stroke-width':0.003}));\n    // diagonal\n    svg.appendChild(SVG('line',{x1:0,y1:0,x2:1,y2:-1,stroke:'var(--mute)','stroke-width':0.004}));\n    // curve\n    const M=300;\n    let d='';\n    for(let i=0;i<=M;i++){ const x=i/M, y=f(x); d += (i?'L':'M')+x+' '+(-y); }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':0.006}));\n    // cobweb\n    let x=x0; let d2=`M${x} 0`;\n    for(let i=0;i<80;i++){\n      const y=f(x);\n      d2 += ` L${x} ${-y}`;\n      d2 += ` L${y} ${-y}`;\n      x = y;\n      if(!isFinite(x)) break;\n    }\n    svg.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--yellow)','stroke-width':0.004,opacity:0.95}));\n    svg.appendChild(SVG('circle',{cx:x0,cy:0,r:0.012,fill:'var(--yellow)'}));\n    const xlast = x;\n    out.textContent = `${p} · r=${r.toFixed(3)} · x₀=${x0.toFixed(2)}\\nafter 80 iterates, x ≈ ${xlast.toFixed(5)}`;\n  }\n  [pick, rs, xs].forEach(el=>el.addEventListener('input', render));\n  pick.addEventListener('change', render);\n  render();"
+            "widgetId": "w-ds-cobweb",
+            "title": "Up to the graph, across to the diagonal",
+            "hint": "choose $r$; drag the start",
+            "figure": "cobweb",
+            "controls": "<div class=\"row\"><label for=\"co-r\">$r$</label><input id=\"co-r\" type=\"range\" min=\"0\" max=\"40\" step=\"1\" value=\"15\" aria-label=\"The number r\"><span id=\"co-r-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The fixed points are the points where the graph meets the diagonal: $x=0$, and for $r\\gt1$ also $x^*=1-\\frac1r$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f$ be continuously differentiable and $f(x^*)=x^*$. If $|f'(x^*)|\\lt1$, then the orbits of all points close to $x^*$ go to $x^*$. If $|f'(x^*)|\\gt1$, then every orbit that starts close to $x^*$, but not at $x^*$, leaves some fixed neighbourhood of $x^*$.</div>\n<p><strong>Proof</strong> of the first part. Choose $q$ with $|f'(x^*)|\\lt q\\lt1$. In a small interval round $x^*$ we have $|f'|\\le q$. By the mean value theorem $|f(x)-x^*|\\le q\\,|x-x^*|$ there. So the distance after $n$ steps is at most $q^n$ times the first one. $\\square$</p>\n<p>In the first case $x^*$ is called <strong>stable</strong>. For the logistic map $f'(0)=r$ and $f'(x^*)=2-r$. So $x^*$ is stable for $1\\lt r\\lt3$. What happens after $r=3$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -674,19 +295,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cob"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -695,27 +308,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"period-doubling-cascade\">\n<h2>6. The period-doubling cascade</h2>\n<p>Zoom in on the logistic family at the boundary between order and chaos. As $r$ grows past $3$ the attracting fixed point $x^*=1-1/r$ loses stability and a stable 2-cycle is born; past $r_2\\approx 3.449$ the 2-cycle bifurcates to a 4-cycle; then to an 8-cycle, then 16, 32, $\\ldots$ The bifurcation values $r_n$ accumulate at $r_\\infty\\approx 3.5699$, beyond which the orbit becomes (generically) chaotic. The successive intervals $r_n-r_{n-1}$ shrink at a geometric rate</p>\n<p style=\"text-align:center\">$\\delta = \\lim_{n\\to\\infty}\\dfrac{r_{n-1}-r_{n-2}}{r_n-r_{n-1}} \\approx 4.66920\\ldots$</p>\n<p>The <strong>Feigenbaum constant</strong> $\\delta$ is universal: it appears in <em>any</em> smooth one-parameter family of unimodal maps with a quadratic maximum, far beyond the logistic map itself.</p>\n\n<p>Past $r_\\infty$ the picture is not a uniform sea of chaos: the bifurcation diagram is shot through with <strong>periodic windows</strong> where stable cycles of various periods reappear. The widest is the period-$3$ window opening at $r\\approx 3.8284$ (and Sharkovsky's theorem says \"period 3 implies all periods\" — so chaos is unavoidable beyond it). Drag $r$ in the widget below: try $r=3.0$ (just past the first doubling, a clean 2-cycle), $r=3.45$ (a 4-cycle), $r=3.57$ (the edge of chaos), and $r=3.83$ (the period-3 window).</p>\n\n"
+          "html": "<section id=\"period-doubling-cascade\">\n<h2>6. One point becomes two</h2>\n<p>For $r$ a little larger than $3$ the orbits jump between two numbers. A <strong>two-cycle</strong> consists of two different points $p$ and $q$ with $f(p)=q$ and $f(q)=p$. Both are fixed points of $f^2$. So we look at the graph of $f^2$. By the chain rule its slope is the same at both points:</p>\n<p style=\"text-align:center\">$\\displaystyle (f^2)'(p)=f'(f(p))\\cdot f'(p)=f'(q)\\,f'(p)=(f^2)'(q).$</p>\n<p>The cycle is called stable if the absolute value of this number is less than $1$. At the fixed point $x^*$ of $f$ the slope of $f^2$ is $(2-r)^2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-logistic-chaos",
-          "slug": "recurrence-plotter",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-logistic-chaos",
-            "title": "Logistic map: x_{n+1} = r·x_n·(1−x_n)",
-            "hint": "drag r through the period-doubling cascade — try r ≈ 3.0, 3.45, 3.57, 3.83",
-            "kind": "logistic",
-            "params": {
-              "r": 3.5,
-              "x0": 0.4,
-              "n": 80
-            }
+            "widgetId": "w-ds-second",
+            "title": "The second iterate meets the diagonal",
+            "hint": "choose $r$",
+            "figure": "second",
+            "controls": "<div class=\"row\"><label for=\"se-r\">$r$</label><input id=\"se-r\" type=\"range\" min=\"56\" max=\"72\" step=\"1\" value=\"56\" aria-label=\"The number r\"><span id=\"se-r-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We can compute the cycle. The equation $f^2(x)=x$ has degree $4$, and $0$ and $x^*$ are two of its solutions. The other two solve</p>\n<p style=\"text-align:center\">$\\displaystyle r^2x^2-r(r+1)\\,x+(r+1)=0,\\qquad p,q=\\frac{r+1\\pm\\sqrt{(r+1)(r-3)}}{2r}.$</p>\n<p>With $p+q=\\frac{r+1}r$ and $pq=\\frac{r+1}{r^2}$ we get $f'(p)\\,f'(q)=r^2(1-2p)(1-2q)=4+2r-r^2$. This number is $1$ for $r=3$ and $-1$ for $r=1+\\sqrt6\\approx3.449$. So the two-cycle is stable for $3\\lt r\\lt1+\\sqrt6$.</p>\n<h3>Again and again</h3>\n<p>At $r_2=1+\\sqrt6$ the same thing happens to $f^2$: the two-cycle loses its stability, and a stable cycle of $4$ points is born. Then come $8$ points, $16$ points, and so on. The values are</p>\n<p style=\"text-align:center\">$\\displaystyle r_1=3,\\quad r_2\\approx3.4495,\\quad r_3\\approx3.5441,\\quad r_4\\approx3.5644,\\quad\\dots\\quad\\to\\quad r_\\infty\\approx3.5699.$</p>\n<p>The steps become shorter, and the quotient of two neighbouring steps has a limit:</p>\n<p style=\"text-align:center\">$\\displaystyle \\delta=\\lim_{n\\to\\infty}\\frac{r_n-r_{n-1}}{r_{n+1}-r_n}\\approx4.6692.$</p>\n<p>This is the <strong>Feigenbaum constant</strong>. The surprise is that a large class of other families of maps with one smooth maximum, with a second derivative different from $0$ there, gives the same number $\\delta$.</p>\n<p>Beyond $r_\\infty$ many orbits never settle down. But there are also whole intervals of $r$ with a stable cycle again. The largest of them begins at $r=1+\\sqrt8\\approx3.8284$ with a cycle of $3$ points.</p>\n<div class=\"ok\"><strong>Theorem (Sharkovsky, a special case).</strong> If a continuous map of an interval to itself has a point of period $3$, then it has points of every period $n\\ge1$.</div>\n<p>Here a point has the <strong>period</strong> $n$ if $f^n(x)=x$ and $n\\ge1$ is the smallest such number. With <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> the family becomes $z\\mapsto z^2+c$. The place of the doublings on the real axis is then a part of the <a href=\"./complex-dynamics.html#mandelbrot\">Mandelbrot set</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -724,56 +344,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#feigenbaum\">Mathematical chaos</a> · The logistic map and Feigenbaum universality</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-logistic-chaos"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The cascade is not just a 1D phenomenon. The logistic map is conjugate (after a change of variable) to the real <em>quadratic family</em> $z\\mapsto z^2+c$, restricted to the real axis. Drop that constraint and let $c$ wander in the complex plane: the parameter values for which the orbit of $0$ stays bounded form the <strong>Mandelbrot set</strong>, and for each $c$ the points whose forward orbits stay bounded form the <strong>filled Julia set</strong> $K_c$. The real-axis period-doubling cascade is the visible cross-section of an enormous fractal: each doubling $r_n$ corresponds to a $c_n$ on the negative real axis where $K_c$ acquires a new pinch.</p>\n\n<p>The widget below renders $K_c$ for an interactively chosen $c$. The default $c=-1$ is the <strong>basilica</strong> — the Julia set of the first stable 2-cycle, exactly the complex-plane home of the cascade's first doubling. Drag the $\\Re(c)$ / $\\Im(c)$ sliders, or shift-click on the canvas to pin $c$ at a clicked point: every connected $K_c$ corresponds to a $c$ inside <a href=\"./complex-dynamics.html#mandelbrot\" data-auto-inline-link=\"1\" data-concept-id=\"cd-mandelbrot\" data-blurb=\"All $c$ for which the filled Julia set of $z^2+c$ is connected: a heart, bulbs for all fractions, and small copies.\">the Mandelbrot set</a>, and the disconnected dust-Julia sets (Fatou's theorem) sit outside it.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-julia-cascade",
-          "slug": "julia-playground",
-          "params": {
-            "widgetId": "w-julia-cascade",
-            "title": "Filled Julia set $K_c$ for $z\\mapsto z^2+c$",
-            "hint": "drag $\\Re(c)$ / $\\Im(c)$ to move $c$ · shift-click to pin · $c=-1$ is the basilica · $c=-3/4$ is the period-doubling bifurcation (cardioid meets period-2 disk) · $c=1/4$ is the cardioid cusp · the real-axis cascade lives at $c\\in[-2,\\,1/4]$",
-            "mode": "julia",
-            "cReal": -1,
-            "cImag": 0,
-            "xmin": -1.7,
-            "xmax": 1.7,
-            "ymin": -1.1,
-            "ymax": 1.1,
-            "maxIterations": 120,
-            "width": 520,
-            "height": 340,
-            "palette": "violet"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-julia-cascade"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -782,78 +365,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bifurcation\">\n<h2>7. Bifurcations</h2>\n<p>A <strong>bifurcation</strong> is a qualitative change in the phase portrait as a parameter crosses a critical value. Locally, every codimension-one bifurcation in a 1-parameter family looks (up to smooth change of coordinates) like one of a handful of <em>normal forms</em>:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>name</th><th>normal form</th><th>what happens</th></tr></thead>\n  <tbody>\n    <tr><td>saddle-node</td><td>$\\dot x=\\mu-x^2$</td><td>two fixed points collide and vanish</td></tr>\n    <tr><td>transcritical</td><td>$\\dot x=\\mu x-x^2$</td><td>two fixed points exchange stability</td></tr>\n    <tr><td>pitchfork (super)</td><td>$\\dot x=\\mu x-x^3$</td><td>one fixed point splits into three (needs $\\mathbb{Z}/2$-symmetry)</td></tr>\n    <tr><td>Hopf (super)</td><td>$\\dot r=\\mu r-r^3,\\ \\dot\\theta=1$</td><td>spiral loses stability; stable limit cycle is born</td></tr>\n    <tr><td>period-doubling</td><td>$x_{k+1}=-(1+\\mu)x_k+x_k^3$</td><td>fixed point loses stability; 2-cycle is born</td></tr>\n  </tbody>\n</table>\n\n<p>For iterated maps, the most spectacular cascade is the <strong>period-doubling route to chaos</strong> of the logistic family. As $r$ grows past $3$, the attracting fixed point bifurcates to a 2-cycle; past $r_2\\approx 3.449$ the 2-cycle bifurcates to a 4-cycle; then to an 8-cycle, and so on. The $r_n$ accumulate at $r_\\infty\\approx 3.5699\\ldots$, beyond which the attractor becomes (generically) chaotic. The <strong>Feigenbaum constant</strong></p>\n<p style=\"text-align:center\">$\\delta = \\lim_{n\\to\\infty}\\dfrac{r_{n-1}-r_{n-2}}{r_n-r_{n-1}} \\approx 4.66920\\ldots$</p>\n<p>is universal: it appears in any smooth one-parameter family of unimodal maps with quadratic maximum.</p>\n\n"
+          "html": "<section id=\"bifurcation\">\n<h2>7. When the picture changes</h2>\n<p>A system often depends on a parameter $\\mu$: a temperature, a load, a dose. For most values a small change of $\\mu$ changes the orbits only a little. At a <strong>bifurcation</strong> the kind of picture changes: for example, the number of points at rest or their stability.</p>\n<p>On a line the picture is simple. If $x'=g(x)$, then $x$ grows where $g\\gt0$ and falls where $g\\lt0$. A point at rest is stable if $g$ changes its sign from plus to minus there.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "bifurcation-1d",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-bifdial",
-            "svgId": "bifdial-svg",
-            "outputId": "bifdial-out",
-            "selectId": "bifdial-sel",
-            "title": "Turn the bifurcation dial: the codimension-one normal forms",
-            "hint": "pick a normal form, then <strong>drag the yellow $\\mu$-line</strong> across the diagram. Watch the fixed points (roots of $\\dot x=f(x;\\mu)$) collide, exchange stability, or split as $\\mu$ crosses $0$ — the phase line below shows the flow.",
-            "svgTitle": "Bifurcation diagram and phase line for 1-D normal forms; drag the mu-line.",
-            "xmin": -1.8,
-            "xmax": 1.8,
-            "muVar": "μ",
-            "cases": [
-              {
-                "label": "saddle-node:  x' = μ − x²",
-                "expr": "mu - x*x",
-                "mu0": -1.5,
-                "mu1": 1.5,
-                "muInit": -0.8,
-                "muCrit": 0
-              },
-              {
-                "label": "transcritical:  x' = μx − x²",
-                "expr": "mu*x - x*x",
-                "mu0": -1.5,
-                "mu1": 1.5,
-                "muInit": -0.8,
-                "muCrit": 0
-              },
-              {
-                "label": "pitchfork (super):  x' = μx − x³",
-                "expr": "mu*x - x*x*x",
-                "mu0": -1.5,
-                "mu1": 1.5,
-                "muInit": -0.8,
-                "muCrit": 0
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget",
-          "id": "w-bif",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-bif",
-            "title": "Logistic bifurcation diagram",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"bi-r\">r:</label><input type=\"range\" id=\"bi-r\" min=\"2.8\" max=\"4\" step=\"0.002\" value=\"3.56\"><span class=\"small\" id=\"bi-rval\">r=3.560</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"bi-svg\" viewBox=\"2.8 -1 1.2 1\" width=\"100%\" style=\"max-width:640px;aspect-ratio:1.2/1\"><title>Logistic map bifurcation diagram over r in [2.8, 4]</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "bi-out"
-              }
-            ],
-            "hint": "slide $r$ to pin a vertical line · watch the attractor change",
-            "bodyScript": "  const svg=$('#bi-svg'), rs=$('#bi-r'), rv=$('#bi-rval'), out=$('#bi-out');\n  // Precompute the attractor as a set of (r, x) dots.\n  const pts = [];\n  const R0 = 2.8, R1 = 4.0, STEPS = 500;\n  for(let k=0;k<STEPS;k++){\n    const r = R0 + (R1-R0)*k/(STEPS-1);\n    let x = 0.4;\n    for(let i=0;i<300;i++) x = r*x*(1-x);  // transient\n    for(let i=0;i<100;i++){ x = r*x*(1-x); pts.push([r,x]); }\n  }\n  function render(){\n    const r = +rs.value; rv.textContent = `r=${r.toFixed(3)}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // frame\n    svg.appendChild(SVG('rect',{x:R0,y:-1,width:R1-R0,height:1,fill:'var(--panel2)',opacity:0.4}));\n    // build a single path of dots as tiny 'M x -y h 0.0001'\n    let d = '';\n    for(const [rr, xx] of pts) d += `M${rr} ${-xx}h0.001 `;\n    svg.appendChild(SVG('path',{d,stroke:'var(--cyan)','stroke-width':0.003,fill:'none',opacity:0.85}));\n    // vertical line at r\n    svg.appendChild(SVG('line',{x1:r,y1:-1,x2:r,y2:0,stroke:'var(--yellow)','stroke-width':0.006,opacity:0.9}));\n    // Compute the attractor sample at r for readout\n    let x = 0.4; for(let i=0;i<400;i++) x = r*x*(1-x);\n    const sample = [];\n    for(let i=0;i<50;i++){ x = r*x*(1-x); sample.push(x); }\n    const uniq = new Set(sample.map(v=>v.toFixed(3)));\n    out.textContent = `r=${r.toFixed(3)} · distinct attractor values (after transient) ≈ ${uniq.size}\\n`\n      + `(1=fixed point · 2=2-cycle · 4=4-cycle · many=chaotic window)`;\n  }\n  rs.addEventListener('input', render); render();"
+            "widgetId": "w-ds-bifurcation",
+            "title": "Points at rest come and go",
+            "hint": "choose the family and $\\mu$",
+            "figure": "bifurcation",
+            "controls": "<div class=\"row\" id=\"bi-k\" role=\"group\" aria-label=\"The family\"><button type=\"button\" data-v=\"fold\">$\\mu-x^2$</button><button type=\"button\" data-v=\"cross\">$\\mu x-x^2$</button><button type=\"button\" data-v=\"fork\">$\\mu x-x^3$</button></div><div class=\"row\"><label for=\"bi-m\">$\\mu$</label><input id=\"bi-m\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The parameter mu\"><span id=\"bi-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The three families have names, and there are two more typical ones:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>name</th><th>example</th><th>what happens at $\\mu=0$</th></tr></thead>\n<tbody>\n<tr><th>saddle-node</th><td>$x'=\\mu-x^2$</td><td>a stable and an unstable point are born together</td></tr>\n<tr><th>transcritical</th><td>$x'=\\mu x-x^2$</td><td>two points meet and exchange their stability</td></tr>\n<tr><th>pitchfork</th><td>$x'=\\mu x-x^3$</td><td>a stable point becomes unstable, and two stable points appear beside it</td></tr>\n<tr><th>Hopf</th><td>$r'=\\mu r-r^3$, $\\theta'=1$</td><td>a stable spiral becomes unstable, and a stable limit cycle of the radius $\\sqrt\\mu$ appears</td></tr>\n<tr><th>period doubling</th><td>$x\\mapsto-(1+\\mu)x+x^3$</td><td>a fixed point becomes unstable, and a stable two-cycle appears</td></tr>\n</tbody></table>\n<p>In all cases something fails to be hyperbolic at $\\mu=0$. For flows an eigenvalue has the real part $0$. For maps a derivative has the absolute value $1$. Away from such values nothing happens near the point:</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $g(x,\\mu)$ be continuously differentiable, $g(x_0,\\mu_0)=0$ and $\\frac{\\partial g}{\\partial x}(x_0,\\mu_0)\\ne0$. Then for each $\\mu$ near $\\mu_0$ there is exactly one point at rest near $x_0$, and it has the same stability.</div>\n<p>This is the implicit function theorem, together with the continuity of $\\frac{\\partial g}{\\partial x}$. The first family is the normal case for one parameter. The third one needs a reason such as a symmetry: here $x\\mapsto-x$ maps solutions to solutions.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -866,27 +405,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dynamical-systems.html#chaos\">Dynamical systems</a> · Chaos and Lyapunov exponents</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dynamical-systems.html#chaos\">Dynamical systems</a> · Chaos and Lyapunov exponents</div>\n    <div><a href=\"./elasticity.html#buckling\">Elasticity</a> · Bending and Euler buckling</div>\n    <div><a href=\"./singularity-theory.html#catastrophes\">Singularity theory</a> · Unfoldings and elementary catastrophes</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bif"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bifdial"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -895,36 +422,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"chaos\">\n<h2>8. Chaos and Lyapunov exponents</h2>\n<p>Chaos, as formalized by Devaney, requires three things of a map $f\\colon X\\to X$:</p>\n<ul>\n  <li><strong>Sensitive dependence on initial conditions</strong> (SDIC): there exists $\\delta&gt;0$ such that for every $x\\in X$ and every neighbourhood $U\\ni x$, some $y\\in U$ and $n\\ge 0$ give $d(f^n(x),f^n(y))\\ge\\delta$.</li>\n  <li><strong>Topological transitivity</strong>: for every pair of non-empty open sets $U,V$, some $n$ gives $f^n(U)\\cap V\\neq\\emptyset$ — equivalently, a dense orbit exists.</li>\n  <li><strong>Dense periodic points</strong>.</li>\n</ul>\n\n<p>The standard quantitative surrogate for SDIC is the <strong>Lyapunov exponent</strong>. For a 1D map,</p>\n<p style=\"text-align:center\">$\\lambda(x_0) = \\lim_{N\\to\\infty}\\dfrac{1}{N}\\sum_{k=0}^{N-1}\\log|f'(x_k)|.$</p>\n<p>When $\\lambda&gt;0$, infinitesimal errors grow exponentially like $e^{\\lambda N}$; when $\\lambda&lt;0$, orbits contract onto a stable attractor. For the doubling map $f(x)=2x\\bmod 1$, $|f'|\\equiv 2$, so $\\lambda=\\log 2\\approx 0.693$. For the tent map, also $\\log 2$. For the logistic map at $r=4$, a semiconjugacy to the tent map gives $\\lambda=\\log 2$ again.</p>\n\n<div class=\"note\"><strong>Higher dimensions.</strong> An $n$-D flow has $n$ Lyapunov exponents $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge\\lambda_n$. For a non-trivial orbit of a smooth flow one exponent is always zero (the flow direction). The signature $(+,0,-)$ on a 3D attractor is the fingerprint of low-dimensional chaos; the Lorenz attractor has approximately $(+0.906,\\ 0,\\ -14.57)$.</div>\n\n"
+          "html": "<section id=\"chaos\">\n<h2>8. A small error grows</h2>\n<p>We know the rule exactly, but we know the start only up to a small error. Can we still say where the state will be? We take the logistic map with two starts, $0.3$ and $0.3+10^{-k}$.</p>\n<p>The last number in the figure measures how fast small distances grow. One step multiplies a small distance at $x$ by about $|f'(x)|$. After $N$ steps the factor is the product of these numbers. The mean value of the logarithms is</p>\n<p style=\"text-align:center\">$\\displaystyle \\lambda=\\lim_{N\\to\\infty}\\frac1N\\sum_{n=0}^{N-1}\\ln|f'(x_n)|,\\qquad x_n=f^n(x_0),$</p>\n<p>if the limit exists. It is called the <strong>Lyapunov exponent</strong>. A small distance is multiplied by about $e^{\\lambda N}$ in $N$ steps.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-lya",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-lya",
-            "title": "Lyapunov exponent of the logistic map",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"ly-r\">r:</label><input type=\"range\" id=\"ly-r\" min=\"2.8\" max=\"4\" step=\"0.002\" value=\"3.8\"><span class=\"small\" id=\"ly-rval\">r=3.800</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"ly-svg\" viewBox=\"2.8 -1.2 1.2 2\" width=\"100%\" style=\"max-width:640px;aspect-ratio:1.2/1\"><title>Lyapunov exponent of the logistic map across r</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "ly-out"
-              }
-            ],
-            "hint": "$\\lambda(r)$ across $r\\in[2.8,4]$ · chaos windows are where $\\lambda&gt;0$",
-            "bodyScript": "  const svg=$('#ly-svg'), rs=$('#ly-r'), rv=$('#ly-rval'), out=$('#ly-out');\n  const R0=2.8, R1=4.0;\n  // precompute lambda(r)\n  const data = [];\n  const NR=600, BURN=400, N=1000;\n  for(let k=0;k<NR;k++){\n    const r = R0 + (R1-R0)*k/(NR-1);\n    let x=0.4;\n    for(let i=0;i<BURN;i++) x = r*x*(1-x);\n    let s=0, m=0;\n    for(let i=0;i<N;i++){\n      x = r*x*(1-x);\n      const d = Math.abs(r - 2*r*x);\n      if(d>0){ s += Math.log(d); m++; }\n    }\n    data.push([r, s/m]);\n  }\n  function render(){\n    const r = +rs.value; rv.textContent = `r=${r.toFixed(3)}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // frame\n    svg.appendChild(SVG('rect',{x:R0,y:-1.2,width:R1-R0,height:2,fill:'var(--panel2)',opacity:0.4}));\n    // zero line\n    svg.appendChild(SVG('line',{x1:R0,y1:0,x2:R1,y2:0,stroke:'var(--mute)','stroke-width':0.005}));\n    // lambda curve  (note: svg y-axis flipped; lambda>0 is up, so y=-lambda)\n    let d = '';\n    for(let i=0;i<data.length;i++){\n      const [rr,ll] = data[i];\n      const y = -Math.max(-1.2, Math.min(0.8, ll));\n      d += (i?'L':'M')+rr+' '+y;\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':0.006}));\n    // vertical line at r\n    svg.appendChild(SVG('line',{x1:r,y1:-1.2,x2:r,y2:0.8,stroke:'var(--pink)','stroke-width':0.006,opacity:0.9}));\n    // lookup value\n    const idx = Math.min(data.length-1, Math.max(0, Math.round((r-R0)/(R1-R0)*(data.length-1))));\n    const lamHere = data[idx][1];\n    out.textContent = `λ(${r.toFixed(3)}) ≈ ${lamHere.toFixed(3)}\\n`\n      + `λ>0: chaotic (positive Lyapunov exponent) · λ<0: periodic attractor · windows of λ<0 inside chaos are periodic islands.`;\n  }\n  rs.addEventListener('input', render); render();"
+            "widgetId": "w-ds-chaos",
+            "title": "Two starts, almost the same",
+            "hint": "choose $r$ and $k$",
+            "figure": "chaos",
+            "controls": "<div class=\"row\"><label for=\"ch-r\">$r$</label><input id=\"ch-r\" type=\"range\" min=\"32\" max=\"40\" step=\"1\" value=\"40\" aria-label=\"The number r\"><span id=\"ch-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ch-k\">$k$</label><input id=\"ch-k\" type=\"range\" min=\"3\" max=\"10\" step=\"1\" value=\"6\" aria-label=\"The number k\"><span id=\"ch-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $r=4$ the exponent is $\\ln2\\approx0.69$ for almost all starts: on average the distance doubles in each step. So one more correct decimal digit of the start gives only three or four more steps.</p>\n<p>A positive exponent alone is not enough for a complicated motion: on the line, $x\\mapsto2x$ also doubles all distances, and all orbits except $0$ simply go to infinity. A common definition for maps on a metric space $X$ is this:</p>\n<div class=\"ok\"><strong>Definition (Devaney).</strong> A continuous map $f\\colon X\\to X$ is <strong>chaotic</strong> if\n<ul><li>for all nonempty open sets $U$ and $V$ there is an $n$ such that $f^n(U)$ meets $V$ (transitivity),</li>\n<li>the points that some $f^n$ with $n\\ge1$ fixes are dense in $X$,</li>\n<li>there is a $\\delta\\gt0$ such that arbitrarily close to each point $x$ there is a $y$ with $d(f^n(x),f^n(y))\\ge\\delta$ for some $n$ (sensitivity).</li></ul></div>\n<p>If $X$ is infinite, the third condition follows from the first two. The logistic map with $r=4$ is chaotic on $[0,1]$. The reason is the formula $\\sin^2(2\\theta)=4\\sin^2\\theta\\,(1-\\sin^2\\theta)$: with $x=\\sin^2\\theta$ the map becomes $\\theta\\mapsto2\\theta$.</p>\n<p>A computer has the same problem. It rounds each number to about $16$ digits. So after some $50$ steps its orbit has nothing to do with the exact orbit of the start.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -941,19 +466,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lya"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -962,78 +479,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"conservative\">\n<h2>9. Conservative vs dissipative flows</h2>\n<p>How does a flow treat phase-space volume? The answer is contained in the divergence of the vector field and <a href=\"./complex-analysis.html#liouville\" data-auto-inline-link=\"1\" data-concept-id=\"liouville\" data-blurb=\"Bounded entire ⇒ constant.\">Liouville's theorem</a>.</p>\n\n<div class=\"note\"><strong>Liouville's theorem.</strong> For a smooth vector field $X$ on $\\mathbb{R}^n$ (or a Riemannian manifold with volume form) and a bounded measurable set $U$,\n$$\\dfrac{d}{dt}\\,\\mathrm{vol}(\\Phi_t(U)) = \\int_{\\Phi_t(U)} \\operatorname{div}X\\,d\\mathrm{vol}.$$\nConsequences: $\\operatorname{div}X\\equiv 0$ ⇒ flow preserves volume (<em>conservative</em>). $\\operatorname{div}X&lt;0$ everywhere ⇒ volumes shrink exponentially (<em>dissipative</em>).</div>\n\n<p>Hamiltonian systems are the canonical conservative example. With coordinates $(q,p)$ on $\\mathbb{R}^{2n}$ and Hamiltonian $H$, the flow $\\dot q=\\partial H/\\partial p,\\ \\dot p=-\\partial H/\\partial q$ has</p>\n<p style=\"text-align:center\">$\\operatorname{div}X = \\sum_i \\dfrac{\\partial^2 H}{\\partial q_i\\partial p_i} - \\sum_i \\dfrac{\\partial^2 H}{\\partial p_i\\partial q_i} = 0$</p>\n<p>by equality of mixed partials. In fact Hamiltonian flows preserve much more than volume: they preserve the <a href=\"./symplectic-manifolds.html#form\" data-auto-inline-link=\"1\" data-concept-id=\"sm-symplectic-form\" data-blurb=\"A symplectic form $\\omega$ is a closed two-form for which no vector except $0$ is invisible. It adds signed areas in the planes $(q_i,p_i)$. The dimension must be even, and $\\omega^n$ is a volume form.\">symplectic form</a> $\\omega=\\sum dq_i\\wedge dp_i$.</p>\n\n<p>The Lorenz system is the poster child for dissipation: $\\operatorname{div}X = -\\sigma-1-\\beta = -41/3\\approx -13.67$ with classical parameters, so any 3-volume shrinks by a factor of $e^{-41/3}\\approx 1.2\\times 10^{-6}$ each unit time. The <em>attractor</em> (the $t\\to\\infty$ limit of forward images of a ball of initial conditions) therefore has Lebesgue 3-volume zero — yet it attracts a set of positive 3-volume. Reconciling these facts is exactly what \"strange attractor\" means.</p>\n\n"
+          "html": "<section id=\"conservative\">\n<h2>9. What happens to areas</h2>\n<p>We follow a whole set of starts instead of one. In the figure it is a disk of states of a pendulum with friction, $x'=y$ and $y'=-\\sin x-c\\,y$. The divergence of this field is $0+(-c)=-c$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-div",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-div",
-            "title": "Volume evolution under a 2D flow",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"dv-pick\">field:</label>\n    <select id=\"dv-pick\">\n      <option value=\"hamil\">Hamiltonian $\\dot x=y,\\ \\dot y=-x$</option>\n      <option value=\"damped\">damped osc $\\dot x=y,\\ \\dot y=-x-0.3y$</option>\n      <option value=\"expand\">expanding $\\dot x=x,\\ \\dot y=y$</option>\n    </select>\n    <label for=\"dv-T\">T:</label><input type=\"range\" id=\"dv-T\" min=\"0\" max=\"10\" step=\"0.05\" value=\"2\"><span class=\"small\" id=\"dv-Tval\">T=2.00</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"dv-svg\" viewBox=\"-4 -4 8 8\" width=\"100%\" style=\"max-width:520px;aspect-ratio:1/1\"><title>Volume evolution of a blob of ICs under three 2D flows</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "dv-out"
-              }
-            ],
-            "hint": "watch a blob of initial conditions deform · divergence $\\operatorname{div}X$ at the centroid",
-            "bodyScript": "  const svg=$('#dv-svg'), pick=$('#dv-pick'), Ts=$('#dv-T'), Tv=$('#dv-Tval'), out=$('#dv-out');\n  const FIELDS = {\n    hamil:  { f:(t,[x,y])=>[y, -x],        div:'0 (conservative)' },\n    damped: { f:(t,[x,y])=>[y, -x - 0.3*y], div:'-0.3 (dissipative)' },\n    expand: { f:(t,[x,y])=>[x, y],          div:'+2 (expanding)' }\n  };\n  function render(){\n    const T=+Ts.value; Tv.textContent=`T=${T.toFixed(2)}`;\n    const F = FIELDS[pick.value];\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-4,y1:0,x2:4,y2:0,stroke:'var(--line)','stroke-width':0.015}));\n    svg.appendChild(SVG('line',{x1:0,y1:-4,x2:0,y2:4,stroke:'var(--line)','stroke-width':0.015}));\n    // initial blob: ring of points in a disc at (2, 0) radius 0.6\n    const NB = 80;\n    const pts0 = [];\n    for(let k=0;k<NB;k++){\n      const a = 2*Math.PI*k/NB;\n      pts0.push([2 + 0.6*Math.cos(a), 0.6*Math.sin(a)]);\n    }\n    // initial outline\n    const d0 = pts0.map((p,i)=>(i?'L':'M')+p[0]+' '+(-p[1])).join(' ')+' Z';\n    svg.appendChild(SVG('path',{d:d0,fill:'none',stroke:'var(--mute)','stroke-width':0.03,'stroke-dasharray':'0.08 0.08'}));\n    // forward image\n    const h=0.01;\n    const pts = pts0.map(p=>{ let y=p.slice(); for(let t=0;t<T;t+=h) y=rk4Step(F.f,t,y,h); return y; });\n    const d1 = pts.map((p,i)=>(i?'L':'M')+p[0]+' '+(-p[1])).join(' ')+' Z';\n    svg.appendChild(SVG('path',{d:d1,fill:'var(--yellow)','fill-opacity':0.25,stroke:'var(--yellow)','stroke-width':0.03}));\n    // quick numerical volume (via shoelace)\n    function area(P){ let s=0; for(let i=0;i<P.length;i++){ const [x1,y1]=P[i], [x2,y2]=P[(i+1)%P.length]; s += x1*y2-x2*y1; } return Math.abs(s)/2; }\n    const A0 = area(pts0), A1 = area(pts);\n    out.textContent = `${pick.options[pick.selectedIndex].textContent.replace(/\\$/g,'').replace(/\\\\dot\\s*([A-Za-z])/g,(m,c)=>c+'̇').replace(/\\\\ /g,' ')} · div X = ${F.div}\\n`\n      + `vol(U) = ${A0.toFixed(3)} · vol(Φ_T(U)) = ${A1.toFixed(3)} · ratio = ${(A1/A0).toFixed(3)}`;\n  }\n  [pick,Ts].forEach(el=>el.addEventListener('input',render));\n  pick.addEventListener('change',render);\n  render();"
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "vector-field-flow-2d",
-          "params": {
-            "widgetId": "w-pend-flow",
-            "svgId": "pend-flow-svg",
-            "outputId": "pend-flow-out",
-            "title": "Pendulum: click to release an orbit — energy is conserved",
-            "hint": "click anywhere to release an orbit of the undamped pendulum $\\dot x = y,\\ \\dot y = -\\sin x$ (angle $x$, angular velocity $y$). Energy $H=\\tfrac12 y^2-\\cos x$ is conserved, so every orbit is a closed level curve — there are no attractors, the hallmark of a conservative flow. Inside the separatrix the pendulum swings back and forth (libration, closed loops around the center); push it harder and it goes over the top (rotation, the angle running off the edge). The saddles sit at $(\\pm\\pi,0)$.",
-            "svgTitle": "Phase portrait of the undamped pendulum x'=y, y'=-sin x; click to integrate a closed energy level-curve.",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "x0": -3.6,
-            "x1": 3.6,
-            "y0": -3,
-            "y1": 3,
-            "dt": 0.02,
-            "steps": 1000,
-            "gridNX": 23,
-            "gridNY": 13,
-            "initialSeeds": [
-              [
-                0.6,
-                0
-              ],
-              [
-                1.4,
-                0
-              ],
-              [
-                2.2,
-                0
-              ],
-              [
-                2.9,
-                0
-              ],
-              [
-                0,
-                1.5
-              ]
-            ],
-            "outputInitial": "click in the plane to release an orbit — closed loops (libration) inside the separatrix",
-            "bodyScript": "function field(x,y){ return {dx: y, dy: -Math.sin(x)}; }\nfunction decorate(BG){\n  var pi=Math.PI;\n  BG.appendChild(SVG('circle',{cx:PX(0),cy:PY(0),r:4,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.2}));\n  var tc=SVG('text',{x:PX(0)+9,y:PY(0)-7,'font-size':12,fill:'var(--mute)'}); tc.textContent='center'; BG.appendChild(tc);\n  [pi,-pi].forEach(function(xs){\n    BG.appendChild(SVG('circle',{cx:PX(xs),cy:PY(0),r:5,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    var ts=SVG('text',{x:PX(xs),y:PY(0)+22,'font-size':12,fill:'var(--pink)','text-anchor':'middle'}); ts.textContent=(xs>0?'(\\u03c0,0)':'(\\u2212\\u03c0,0)')+' saddle'; BG.appendChild(ts); });\n}"
+            "widgetId": "w-ds-area",
+            "title": "A disk of starts",
+            "hint": "choose the time and the friction $c$",
+            "figure": "area",
+            "controls": "<div class=\"row\"><label for=\"ar-t\">$t$</label><input id=\"ar-t\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"3\" aria-label=\"The time t\"><span id=\"ar-t-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ar-c\">$c$</label><input id=\"ar-c\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The friction c\"><span id=\"ar-c-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -1041,28 +501,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-pend-flow"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Liouville).</strong> Let $X$ be a continuously differentiable vector field on $\\mathbb R^n$ and $U$ a bounded measurable set. Then, as long as the solutions exist,\n<p style=\"text-align:center\">$\\displaystyle \\frac{d}{dt}\\operatorname{vol}\\Phi_t(U)=\\int_{\\Phi_t(U)}\\operatorname{div}X\\,dx.$</p></div>\n<p><strong>Proof.</strong> For small $s$ the map $\\Phi_s$ is $x\\mapsto x+s\\,X(x)$ up to an error that is small compared with $s$. The determinant of its derivative $I+s\\,DX$ is $1+s\\operatorname{div}X$ up to such an error, because $\\operatorname{div}X$ is the trace of $DX$. We integrate this over $\\Phi_t(U)$. $\\square$</p>\n<p>So if $\\operatorname{div}X=0$, the flow keeps all volumes. Such a flow is called <strong>conservative</strong> here. If $\\operatorname{div}X=-c$ with a constant $c\\gt0$, all volumes are multiplied by $e^{-ct}$. If volumes shrink, the flow is called <strong>dissipative</strong>.</p>\n<p><strong>Example.</strong> Let $H(q,p)$ be a function with continuous second derivatives, for example an energy. The <a href=\"./symplectic-manifolds.html#hamiltonian\">Hamiltonian system</a> is $q'=\\frac{\\partial H}{\\partial p}$, $p'=-\\frac{\\partial H}{\\partial q}$. Its divergence is $\\frac{\\partial^2H}{\\partial q\\,\\partial p}-\\frac{\\partial^2H}{\\partial p\\,\\partial q}=0$.</p>\n<p>A conservative flow has no sinks: near a sink a small ball of starts would shrink to a point. If the whole space has a finite volume, still more is true:</p>\n<div class=\"ok\"><strong>Theorem (Poincaré).</strong> Let a flow keep the volume of a set $M$ of finite volume, and let $U\\subset M$ be measurable. Then for almost all points $p\\in U$ there are arbitrarily large times $t$ with $\\Phi_t(p)\\in U$.</div>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms and wedge product</a></li>\n    <li><a href=\"./symplectic-manifolds.html#hamiltonian\">Hamiltonian vector fields and flows</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hamiltonians-classical-mechanics.html#integrable\">Hamiltonians and classical mechanics</a> · Integrable systems and KAM</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -1071,19 +515,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-div"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#wedge\">Differential forms and wedge product</a></li>\n    <li><a href=\"./symplectic-manifolds.html#hamiltonian\">Hamiltonian vector fields and flows</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hamiltonians-classical-mechanics.html#integrable\">Hamiltonians and classical mechanics</a> · Integrable systems and KAM</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -1092,36 +544,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"poincare\">\n<h2>10. Poincaré sections and return maps</h2>\n<p>How do you study a cycle without getting tangled in continuous time? Cut across it. Choose a codimension-1 submanifold $\\Sigma\\subset M$ transverse to the flow, and look at the sequence of <em>hits</em>.</p>\n\n<div class=\"note\"><strong>Poincaré map.</strong> Let $\\Sigma$ be smooth, codimension $1$, and transverse to $X$ at $p^*\\in\\Sigma$. For $x$ near $p^*$ there is a smooth first-return time $\\tau(x)$ with $\\Phi_{\\tau(x)}(x)\\in\\Sigma$. The <em>first-return map</em> is $P\\colon\\Sigma\\to\\Sigma$, $P(x)=\\Phi_{\\tau(x)}(x)$. $P$ is a diffeomorphism of a neighbourhood of $p^*$ into $\\Sigma$; $\\tau$ is smooth by the implicit function theorem applied to the crossing condition.</div>\n\n<p>A periodic orbit crossing $\\Sigma$ once per period becomes a <strong>fixed point</strong> of $P$. The stability of the cycle = the stability of that fixed point of $P$. Its derivative $dP(p^*)$ has eigenvalues called <em>Floquet multipliers</em>; the cycle is attracting iff all have modulus less than 1 (except for the trivial direction along the flow, which gets collapsed by working on $\\Sigma$). A 3D flow → 2D map → limit cycle stability reduces to a 2×2 eigenvalue problem.</p>\n\n<p>Poincaré sections also turn chaos into something you can draw. For a forced pendulum or the Rössler system, taking $\\Sigma=\\{z=0,\\dot z&gt;0\\}$ produces a scatter plot of return points — typically a fractal curve or a thin twisted sheet — that lets you see the chaotic attractor one slice at a time. The widget below sections the Rössler system with the standard parameters.</p>\n\n"
+          "html": "<section id=\"poincare\">\n<h2>10. Look only once per round</h2>\n<p>An orbit that goes round and round is easier to understand if we look at it once in each round. We choose a curve $\\Sigma$ that the orbits cross, not touch. In space we choose a surface. The <strong>return map</strong> $P$ sends a point of $\\Sigma$ to the next point where its orbit crosses $\\Sigma$ in the same direction. So a flow becomes a map, and the dimension becomes one less.</p>\n<p>In the figure $r'=a\\,r(1-r^2)$, $\\theta'=1$, and $\\Sigma$ is the positive $x$-axis. One round takes the time $2\\pi$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-poin",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-poin",
-            "title": "Poincaré section of the Rössler flow",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"po-c\">c:</label><input type=\"range\" id=\"po-c\" min=\"3\" max=\"10\" step=\"0.05\" value=\"5.7\"><span class=\"small\" id=\"po-cval\">c=5.70</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"po-svg\" viewBox=\"-10 -10 20 20\" width=\"100%\" style=\"max-width:520px;aspect-ratio:1/1\"><title>Poincaré section of the Rössler system at z=0</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "po-out"
-              }
-            ],
-            "hint": "crossings of $z=0$ with $\\dot z&gt;0$ · slide $c$ to watch the section morph",
-            "bodyScript": "  const svg=$('#po-svg'), cs=$('#po-c'), cv=$('#po-cval'), out=$('#po-out');\n  function render(){\n    const c=+cs.value; cv.textContent=`c=${c.toFixed(2)}`;\n    const a=0.2, b=0.2;\n    const f=(t,[x,y,z])=>[-y-z, x+a*y, b+z*(x-c)];\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-10,y1:0,x2:10,y2:0,stroke:'var(--line)','stroke-width':0.02}));\n    svg.appendChild(SVG('line',{x1:0,y1:-10,x2:0,y2:10,stroke:'var(--line)','stroke-width':0.02}));\n    // integrate, collect crossings of z=0 with zdot>0\n    let y=[0.1, 0.0, 0.0];\n    const h=0.01;\n    // skip transient\n    for(let i=0;i<20000;i++) y = rk4Step(f,0,y,h);\n    const pts=[];\n    let prevZ = y[2];\n    for(let i=0;i<200000 && pts.length<500;i++){\n      const yprev = y.slice();\n      y = rk4Step(f,0,y,h);\n      if(prevZ<0 && y[2]>=0){\n        // linear interp\n        const r = -prevZ/(y[2]-prevZ);\n        const xi = yprev[0] + r*(y[0]-yprev[0]);\n        const yi = yprev[1] + r*(y[1]-yprev[1]);\n        pts.push([xi,yi]);\n      }\n      prevZ = y[2];\n    }\n    for(const [x,y2] of pts){\n      svg.appendChild(SVG('circle',{cx:x, cy:-y2, r:0.05, fill:'var(--yellow)', opacity:0.85}));\n    }\n    out.textContent = `Rössler (a=0.2, b=0.2, c=${c.toFixed(2)}) · ${pts.length} crossings of z=0, ż>0\\nthin curve at small c (periodic) · fattens into a fractal as c grows (chaos).`;\n  }\n  cs.addEventListener('input', render); render();"
+            "widgetId": "w-ds-section",
+            "title": "Cross the green half-line",
+            "hint": "choose $a$; drag the start on the half-line",
+            "figure": "section",
+            "controls": "<div class=\"row\"><label for=\"po-a\">$a$</label><input id=\"po-a\" type=\"range\" min=\"-2\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"po-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Here we can compute the return map. With $u=\\frac1{r^2}-1$ the equation becomes $u'=-2a\\,u$, so</p>\n<p style=\"text-align:center\">$\\displaystyle P(r)=\\Bigl(1+\\bigl(\\tfrac1{r^2}-1\\bigr)\\,e^{-4\\pi a}\\Bigr)^{-1/2},\\qquad P(1)=1,\\qquad P'(1)=e^{-4\\pi a}.$</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let a closed orbit of a flow cross $\\Sigma$ exactly once in each round, at the point $p$. Then $P$ is defined near $p$ and has the fixed point $p$. If all eigenvalues of the derivative of $P$ at $p$ have an absolute value less than $1$, then all orbits that start near the closed orbit approach it.</div>\n<p>So the question about a closed orbit becomes the question about a fixed point of a map, as in section 5. A cycle of $P$ with $n$ points also belongs to a closed orbit of the flow. It crosses $\\Sigma$ exactly $n$ times.</p>\n<p>In three dimensions $\\Sigma$ is a surface, and one can draw the points where a single orbit crosses it. For many systems, such as a pendulum that is pushed periodically, these points form a picture with many fine layers. Poincaré had this idea when he studied <a href=\"./three-body-problem.html\">three bodies that attract each other</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -1138,19 +588,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-poin"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -1159,36 +601,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"symbolic\">\n<h2>11. Symbolic dynamics</h2>\n<p>Symbolic dynamics translates a dynamical system into a language on an alphabet. Partition state space into finitely many labelled cells $A_0,\\ldots,A_{k-1}$; the <strong>itinerary</strong> of $x$ is the sequence $\\sigma(x)=(a_0,a_1,a_2,\\ldots)$ where $a_n$ is the label of the cell containing $f^n(x)$. Under mild conditions the map $\\sigma$ becomes a topological conjugacy — or at least a semiconjugacy — to the <strong>shift</strong> $\\sigma_s\\colon (s_0,s_1,\\ldots)\\mapsto (s_1,s_2,\\ldots)$ on the sequence space $\\Omega_k=\\{0,\\ldots,k-1\\}^{\\mathbb{N}}$.</p>\n\n<p>The cleanest example is the <strong>doubling map</strong> $f(x)=2x\\bmod 1$ on $[0,1)$. Binary-expand $x=0.b_1b_2b_3\\ldots_2$. Then $f(x)=0.b_2b_3b_4\\ldots_2$ — the shift on binary sequences, word for word. The map is topologically conjugate to $(\\sigma_s,\\Omega_2)$ everywhere except at dyadic rationals (which have two binary expansions, a countable measure-zero set).</p>\n\n<p>Why bother? Because on $\\Omega_k$ the dynamics is trivially transparent: a sequence is periodic of period $n$ iff it repeats after $n$ shifts; periodic points are <em>dense</em> (fix any prefix, repeat forever); transitivity is \"a sequence containing every finite word generates a dense orbit.\" And every claim transports back to the original system via the conjugacy. Counting period-$n$ points of the full $k$-shift is elementary: there are $k^n$ length-$n$ words, so $k^n$ fixed points of $\\sigma_s^n$.</p>\n\n"
+          "html": "<section id=\"symbolic\">\n<h2>11. Write an orbit as a word</h2>\n<p>The <strong>doubling map</strong> is $f(x)=2x$ on the circle $\\mathbb R/\\mathbb Z$: we take the numbers from $0$ to $1$, forget the whole part of $2x$, and count $0$ and $1$ as the same point. If we write $x$ in base $2$, then doubling moves the point by one digit:</p>\n<p style=\"text-align:center\">$\\displaystyle x=0.b_1b_2b_3\\dots,\\qquad f(x)=0.b_2b_3b_4\\dots$</p>\n<p>The first digit tells whether $x$ lies in the left half ($0$) or in the right half ($1$). So the digits of $x$ tell in which halves the points $x,f(x),f^2(x),\\dots$ lie. A word that is repeated for ever gives a point that comes back.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-sym",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-sym",
-            "title": "Itinerary of the doubling map",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"sy-x\">x₀:</label><input type=\"range\" id=\"sy-x\" min=\"0.01\" max=\"0.99\" step=\"0.001\" value=\"0.37\"><span class=\"small\" id=\"sy-xval\">x₀=0.370</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"sy-svg\" viewBox=\"0 0 620 200\" width=\"100%\" style=\"max-width:640px;height:auto\"><title>Itinerary of the doubling map: binary digits of successive iterates</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "sy-out"
-              }
-            ],
-            "hint": "pick $x_0$ · see the binary expansion shift one place at a time",
-            "bodyScript": "  const svg=$('#sy-svg'), xs=$('#sy-x'), xv=$('#sy-xval'), out=$('#sy-out');\n  function render(){\n    const x0=+xs.value; xv.textContent=`x₀=${x0.toFixed(3)}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // grid of digits: ROWS iterates, COLS=16 bits shown per iterate\n    const ROWS=10, COLS=16;\n    const cellW=30, cellH=16;\n    let x=x0;\n    for(let r=0;r<ROWS;r++){\n      // compute first COLS binary digits of x\n      let t=x;\n      for(let c=0;c<COLS;c++){\n        t = t*2;\n        const b = t>=1 ? 1 : 0;\n        if(b) t -= 1;\n        // cell\n        const cx = 10 + c*cellW, cy = 5 + r*cellH;\n        svg.appendChild(SVG('rect',{x:cx, y:cy, width:cellW-2, height:cellH-2,\n          fill: b ? 'var(--yellow)' : 'var(--panel2)',\n          stroke:'var(--line)','stroke-width':0.5}));\n        const tx = SVG('text',{x:cx+(cellW-2)/2, y:cy+cellH-5, 'text-anchor':'middle','font-size':11,\n          fill: b ? 'var(--on-accent)' : 'var(--mute)'});\n        tx.textContent = b ? '1' : '0';\n        svg.appendChild(tx);\n      }\n      // label row\n      const lbl = SVG('text',{x:502, y:5+r*cellH+12, 'font-size':11, fill:'var(--mute)'});\n      lbl.textContent = `x_${r}≈${x.toFixed(4)}`;\n      svg.appendChild(lbl);\n      x = (2*x) % 1;\n    }\n    out.textContent = `iterate binary digits of x under f(x) = 2x mod 1; each row is the shift of the row above it.\\nitinerary = sequence of leading bits (read down the left column): gives σ(x) ∈ {0,1}^ℕ.`;\n  }\n  xs.addEventListener('input', render); render();"
+            "widgetId": "w-ds-words",
+            "title": "Digits that repeat",
+            "hint": "choose the number of digits; tap a digit to change it",
+            "figure": "words",
+            "controls": "<div class=\"row\"><label for=\"sy-n\">$n$</label><input id=\"sy-n\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The number of digits\"><span id=\"sy-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Let $\\Omega$ be the set of all sequences $(b_1,b_2,\\dots)$ of zeros and ones. Two sequences are close if they agree for a long time at the beginning. The <strong>shift</strong> $\\sigma$ removes the first digit. The map $\\pi(b)=0.b_1b_2\\dots$ from $\\Omega$ to the circle is continuous and onto, and $f\\circ\\pi=\\pi\\circ\\sigma$. It is not injective: $0.1000\\dots=0.0111\\dots$. This happens only at the fractions $\\frac k{2^m}$.</p>\n<p>Questions about orbits are now questions about words:</p>\n<ul><li>$\\sigma^n$ has exactly $2^n$ fixed sequences, one for each word of length $n$. The map $f^n$ has $2^n-1$ fixed points, because $000\\dots$ and $111\\dots$ are the same point of the circle.</li>\n<li>Sequences that repeat a word are dense: keep a long beginning of a sequence and repeat it for ever.</li>\n<li>Write all finite words one after the other. This sequence has a dense orbit.</li>\n<li>Two sequences that differ at the place $n$ differ at the first place after $n-1$ shifts.</li></ul>\n<p>So the shift is chaotic, and the doubling map is too. For other maps we divide the space into pieces with names and write down the names of the pieces that an orbit visits. This is called <strong>symbolic dynamics</strong>. Often not all words occur, and one has to find out which ones are allowed.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -1197,23 +637,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complex-dynamics.html#connected\">Complex dynamics</a> · Connected Julia sets and dust</div>\n    <div><a href=\"./mathematical-chaos.html#entropy\">Mathematical chaos</a> · Symbolic dynamics and topological entropy</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sym"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -1222,48 +658,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ergodic\">\n<h2>12. Ergodicity and invariant measures</h2>\n<p>Add a measure, and time averages turn into space averages. A measurable map $T\\colon X\\to X$ on a probability space $(X,\\mathcal{B},\\mu)$ is <strong>measure-preserving</strong> if $\\mu(T^{-1}A)=\\mu(A)$ for every $A\\in\\mathcal{B}$. It is <strong>ergodic</strong> if every $T$-invariant measurable set has measure $0$ or $1$.</p>\n\n<div class=\"note\"><strong>Birkhoff ergodic theorem.</strong> Let $T$ be measure-preserving on $(X,\\mathcal{B},\\mu)$ with $\\mu(X)=1$, and $f\\in L^1(\\mu)$. Then the time average\n$$A_N f(x)=\\frac{1}{N}\\sum_{k=0}^{N-1}f(T^k x)$$\nconverges almost everywhere to a $T$-invariant function $\\bar f\\in L^1$. If $T$ is ergodic, then $\\bar f = \\int f\\,d\\mu$ a.e.: <strong>time average = space average</strong>.</div>\n\n<p>This is the mathematical statement of the ergodic hypothesis. On the doubling map, $\\mu=$ Lebesgue is invariant and ergodic; applying Birkhoff to the indicator of $[1/2,1)$ recovers the <em>Borel normal-numbers theorem</em>: for a.e. $x\\in[0,1)$, the asymptotic frequency of $1$'s in the binary expansion of $x$ equals $1/2$. Applying Birkhoff to $f(x)=x$ gives a.e. convergence of $\\tfrac{1}{N}\\sum T^k(x)$ to $\\int_0^1 x\\,dx=1/2$.</p>\n\n<p>Ergodicity is a <em>rigidity</em>: no non-trivial observable remains conserved under iteration. Irrational rotations $T(x)=x+\\alpha\\bmod 1$ are ergodic (in fact uniquely ergodic); rational rotations split $[0,1)$ into finitely many cycles and are NOT ergodic; the identity is maximally non-ergodic. Bernoulli shifts on $\\{0,1\\}^{\\mathbb{N}}$ with product measure are mixing (hence ergodic) for every $p\\in(0,1)$.</p>\n\n"
+          "html": "<section id=\"ergodic\">\n<h2>12. The share of the time</h2>\n<p>If we cannot say where a point will be after many steps, we can ask another question: how often does its orbit visit a given set? We start with a very regular map, the <strong>rotation</strong> $x\\mapsto x+\\alpha$ of the circle $\\mathbb R/\\mathbb Z$ of length $1$. The set is a quarter of the circle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-erg",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-erg",
-            "title": "Time average of the doubling map",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"er-x\">x₀:</label><input type=\"range\" id=\"er-x\" min=\"0.005\" max=\"0.995\" step=\"0.001\" value=\"0.37\"><span class=\"small\" id=\"er-xval\">x₀=0.370</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"er-svg\" viewBox=\"0 -1.1 1 1.2\" width=\"100%\" style=\"max-width:640px;aspect-ratio:1/1.2\"><title>Ergodic time average under the doubling map converging to 1/2</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "er-out"
-              }
-            ],
-            "hint": "running $\\tfrac{1}{N}\\sum T^k(x_0)$ versus $N$ · pick $x_0$ and watch convergence to $1/2$",
-            "bodyScript": "  const svg=$('#er-svg'), xs=$('#er-x'), xv=$('#er-xval'), out=$('#er-out');\n  function render(){\n    const x0=+xs.value; xv.textContent=`x₀=${x0.toFixed(3)}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // frame: x-axis (N, plotted as fraction), y-axis 0..1\n    svg.appendChild(SVG('rect',{x:0,y:-1,width:1,height:1,fill:'var(--panel2)',opacity:0.3}));\n    // horizontal line at 1/2\n    svg.appendChild(SVG('line',{x1:0,y1:-0.5,x2:1,y2:-0.5,stroke:'var(--green)','stroke-width':0.003,opacity:0.7}));\n    // label\n    const lbl = SVG('text',{x:0.01, y:-0.52, 'font-size':0.03, fill:'var(--green)'}); lbl.textContent='1/2';\n    svg.appendChild(lbl);\n    // compute running average\n    let x=x0, sum=0;\n    const N=2000;\n    let d='';\n    for(let k=1;k<=N;k++){\n      x = (2*x) % 1;\n      sum += x;\n      const avg = sum/k;\n      const X = k/N, Y = -avg;\n      d += (k===1?'M':'L')+X+' '+Y;\n    }\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--yellow)', 'stroke-width':0.005}));\n    // last value\n    const xEnd = (function(){ let xx=x0, s=0; for(let i=0;i<N;i++){ xx=(2*xx)%1; s+=xx; } return s/N; })();\n    out.textContent = `x₀=${x0.toFixed(3)} · N=${N} · running mean ≈ ${xEnd.toFixed(4)} (space average = 0.5 by Birkhoff).`;\n  }\n  xs.addEventListener('input', render); render();"
+            "widgetId": "w-ds-rotation",
+            "title": "Visits in a quarter",
+            "hint": "choose $\\alpha$, the number $N$ of points and the start",
+            "figure": "rotation",
+            "controls": "<div class=\"row\" id=\"er-k\" role=\"group\" aria-label=\"The number alpha\"><span class=\"small\">$\\alpha$</span><button type=\"button\" data-v=\"third\">$\\frac13$</button><button type=\"button\" data-v=\"fifths\">$\\frac25$</button><button type=\"button\" data-v=\"golden\">$\\frac{\\sqrt5-1}2$</button></div><div class=\"row\"><label for=\"er-n\">$N$</label><input id=\"er-n\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The number of points\"><span id=\"er-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"er-x\">start</label><input id=\"er-x\" type=\"range\" min=\"0\" max=\"23\" step=\"1\" value=\"0\" aria-label=\"The start\"><span id=\"er-x-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Let $X$ be a space with a <a href=\"./measure-theory.html\">measure</a> $m$ and $m(X)=1$. A measurable map $f\\colon X\\to X$ <strong>keeps the measure</strong> if $m(f^{-1}(A))=m(A)$ for each measurable set $A$. Rotations do this with the length, and the doubling map too: the preimage of an arc consists of two arcs of half the length.</p>\n<div class=\"ok\"><strong>Definition.</strong> A map that keeps the measure is <strong>ergodic</strong> if each measurable set $A$ with $f^{-1}(A)=A$ has the measure $0$ or $1$.</div>\n<div class=\"ok\"><strong>Theorem (Birkhoff).</strong> Let $f$ keep the measure $m$ and be ergodic, and let $g$ be an integrable function on $X$. Then for almost all $x$\n<p style=\"text-align:center\">$\\displaystyle \\lim_{N\\to\\infty}\\frac1N\\sum_{n=0}^{N-1}g(f^n(x))=\\int_Xg\\,dm.$</p></div>\n<p>In words: the mean value over the time is the mean value over the space. If $g$ is $1$ on $A$ and $0$ elsewhere, we get: the share of the time in $A$ is $m(A)$.</p>\n<p>The rotation by $\\alpha$ is ergodic exactly if $\\alpha$ is irrational. For $\\alpha=\\frac pq$ in lowest terms take a small arc and all its images. This is a set $A$ with $f^{-1}(A)=A$, and its measure is neither $0$ nor $1$. For irrational $\\alpha$ and arcs the statement is even true for all starts $x$ (Weyl).</p>\n<p>The doubling map is ergodic too. For $A=[\\frac12,1)$ the theorem says that for almost all $x$ half of the digits in base $2$ are ones. This is Borel's theorem on normal numbers. More about this is on the page on <a href=\"./ergodic-theory.html\">ergodic theory</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#srb\">Mathematical chaos</a> · Ergodic theory and SRB measures</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -1272,19 +694,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-erg"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#srb\">Mathematical chaos</a> · Ergodic theory and SRB measures</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -1293,36 +723,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"attractors\">\n<h2>13. Strange attractors</h2>\n<p>A <strong>strange attractor</strong> is an invariant set $\\Lambda$ that</p>\n<ul>\n  <li>attracts a neighbourhood of positive Lebesgue volume,</li>\n  <li>has sensitive dependence on initial conditions on $\\Lambda$,</li>\n  <li>has a fractal (non-integer) dimension — and in a dissipative flow, necessarily Lebesgue-measure zero.</li>\n</ul>\n\n<p>The canonical 3D example is the <strong>Lorenz system</strong>:</p>\n<p style=\"text-align:center\">$\\dot x = \\sigma(y-x),\\quad \\dot y = \\rho x - y - xz,\\quad \\dot z = xy - \\beta z,$</p>\n<p>with classical parameters $(\\sigma,\\beta,\\rho)=(10,8/3,28)$. Three fixed points: the origin (a saddle), and two symmetric points $C_\\pm=(\\pm\\sqrt{\\beta(\\rho-1)},\\pm\\sqrt{\\beta(\\rho-1)},\\rho-1)$. For $\\rho&gt;\\rho_H\\approx 24.74$, $C_\\pm$ lose stability in a subcritical Hopf bifurcation; by $\\rho=28$ all three equilibria are unstable, yet trajectories remain bounded — and they wrap around $C_\\pm$ alternately on the famous butterfly-wing surface. Divergence is $-\\sigma-1-\\beta=-41/3$; the attractor therefore has zero 3-volume. Its box-counting dimension, computed numerically, is $\\approx 2.06$.</p>\n\n<div class=\"note\"><strong>Why \"strange\" is hard to prove.</strong> For the Lorenz system specifically, the existence of the strange attractor was conjectured by Lorenz in 1963 and only rigorously established by Warwick Tucker in 1999, using interval arithmetic and careful numerical analysis. The Rössler attractor $\\dot x=-y-z,\\ \\dot y=x+ay,\\ \\dot z=b+z(x-c)$ is a simpler model whose chaos is easier to analyze; it inhabits a similar fractal folded sheet.</div>\n\n"
+          "html": "<section id=\"attractors\">\n<h2>13. The butterfly</h2>\n<p>In 1963 Edward Lorenz studied a very simple model of a layer of air that is heated from below:</p>\n<p style=\"text-align:center\">$\\displaystyle x'=10\\,(y-x),\\qquad y'=x(\\rho-z)-y,\\qquad z'=xy-\\tfrac83z.$</p>\n<p>The number $\\rho$ belongs to the heating. The point $(0,0,0)$ is at rest. For $\\rho\\gt1$ there are two more points at rest, $x=y=\\pm\\sqrt{\\frac83(\\rho-1)}$, $z=\\rho-1$. The figure shows an orbit from the side. We say that it changes the side when $x$ changes its sign.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-lor",
-          "slug": "button-stepper",
+          "slug": "dynamics-planes",
           "params": {
-            "widgetId": "w-lor",
-            "title": "Lorenz attractor (3D, rotatable)",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"lo-s\">σ:</label><input type=\"range\" id=\"lo-s\" min=\"4\" max=\"20\" step=\"0.1\" value=\"10\"><span class=\"small\" id=\"lo-sval\">σ=10.0</span>\n    <label for=\"lo-b\">β:</label><input type=\"range\" id=\"lo-b\" min=\"0.5\" max=\"5\" step=\"0.05\" value=\"2.667\"><span class=\"small\" id=\"lo-bval\">β=2.67</span>\n    <label for=\"lo-r\">ρ:</label><input type=\"range\" id=\"lo-r\" min=\"1\" max=\"50\" step=\"0.1\" value=\"28\"><span class=\"small\" id=\"lo-rval\">ρ=28.0</span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"lo-svg\" viewBox=\"-260 -200 520 400\" width=\"100%\" style=\"max-width:620px;aspect-ratio:1.3/1\"><title>Lorenz attractor, 3D draggable</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "lo-out"
-              }
-            ],
-            "hint": "drag to rotate · σ, β, ρ sliders · defaults = classical (10, 8/3, 28)",
-            "bodyScript": "  const svg=$('#lo-svg');\n  const ss=$('#lo-s'), bs=$('#lo-b'), rs=$('#lo-r');\n  const sv=$('#lo-sval'), bv=$('#lo-bval'), rv=$('#lo-rval');\n  const out = svg.parentElement.querySelector('.readout');\n  // precomputed trajectory, recomputed when parameters change\n  let traj = [];\n  function integrate(sigma, beta, rho, N, h){\n    let y=[0.5, 0.5, 0.5]; const f=(t,[x,y2,z])=>[sigma*(y2-x), rho*x-y2-x*z, x*y2-beta*z];\n    // transient\n    for(let i=0;i<2000;i++) y = rk4Step(f,0,y,h);\n    const out=[];\n    for(let i=0;i<N;i++){ y = rk4Step(f,0,y,h); out.push(y.slice()); }\n    return out;\n  }\n  function recompute(){\n    const sigma=+ss.value, beta=+bs.value, rho=+rs.value;\n    sv.textContent=`σ=${sigma.toFixed(1)}`; bv.textContent=`β=${beta.toFixed(2)}`; rv.textContent=`ρ=${rho.toFixed(1)}`;\n    traj = integrate(sigma, beta, rho, 10000, 0.005);\n    draw();\n  }\n  function draw(){\n    const yaw = view.yaw, pitch = view.pitch;\n    const step = view.dragging ? 5 : 1; // decimate on drag\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // bounds: fixed viewBox, scale world coords\n    const scale = 6;\n    const cx = 0, cy = -50; // offset so the attractor sits near center\n    // project & build path\n    const pts = [];\n    for(let i=0;i<traj.length;i+=step){\n      const [x,y,z] = traj[i];\n      // center around (0,0,27)\n      const [X,Y,Z] = proj3([x*scale, y*scale, (z-27)*scale], yaw, pitch);\n      pts.push([X + cx, -Y + cy, Z]);  // SVG y flipped\n    }\n    // draw in segments colored by depth Z (front = brighter)\n    // simple single path for speed\n    let d = '';\n    for(let i=0;i<pts.length;i++){ d += (i?'L':'M')+pts[i][0]+' '+pts[i][1]; }\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--cyan)', 'stroke-width':0.7, opacity:0.9}));\n    // axes at origin (projected)\n    const O = proj3([0,0,-27*scale], yaw, pitch);\n    const Xax = proj3([5*scale,0,-27*scale], yaw, pitch);\n    const Yax = proj3([0,5*scale,-27*scale], yaw, pitch);\n    const Zax = proj3([0,0,-22*scale], yaw, pitch);\n    function vp(P){ return [P[0]+cx, -P[1]+cy]; }\n    svg.appendChild(SVG('line',{x1:vp(O)[0],y1:vp(O)[1],x2:vp(Xax)[0],y2:vp(Xax)[1],stroke:'var(--pink)','stroke-width':1,opacity:0.6}));\n    svg.appendChild(SVG('line',{x1:vp(O)[0],y1:vp(O)[1],x2:vp(Yax)[0],y2:vp(Yax)[1],stroke:'var(--green)','stroke-width':1,opacity:0.6}));\n    svg.appendChild(SVG('line',{x1:vp(O)[0],y1:vp(O)[1],x2:vp(Zax)[0],y2:vp(Zax)[1],stroke:'var(--violet)','stroke-width':1,opacity:0.6}));\n    // legend in viewport coords\n    const legend = SVG('g',{transform:'translate(-230, 170)'});\n    const lbl1 = SVG('text',{x:0,y:0,'font-size':11,fill:'var(--mute)'});\n    lbl1.textContent = `σ=${(+ss.value).toFixed(1)} · β=${(+bs.value).toFixed(2)} · ρ=${(+rs.value).toFixed(1)}`;\n    legend.appendChild(lbl1);\n    const lbl2 = SVG('text',{x:0,y:14,'font-size':11,fill:'var(--mute)'});\n    lbl2.textContent = `yaw=${yaw.toFixed(2)} · pitch=${pitch.toFixed(2)} — drag to rotate`;\n    legend.appendChild(lbl2);\n    svg.appendChild(legend);\n  }\n  const view = make3DDraggable(svg, draw, { yaw: 0.6, pitch: 0.4 });\n  [ss, bs, rs].forEach(s=>s.addEventListener('input', recompute));\n  recompute();"
+            "widgetId": "w-ds-lorenz",
+            "title": "From one wing to the other",
+            "hint": "choose $\\rho$ and the time",
+            "figure": "lorenz",
+            "controls": "<div class=\"row\" id=\"lo-r\" role=\"group\" aria-label=\"The number rho\"><span class=\"small\">$\\rho$</span><button type=\"button\" data-v=\"0.5\">$0.5$</button><button type=\"button\" data-v=\"10\">$10$</button><button type=\"button\" data-v=\"28\">$28$</button></div><div class=\"row\"><label for=\"lo-t\">$t$</label><input id=\"lo-t\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"2\" aria-label=\"The time t\"><span id=\"lo-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $\\rho=28$ all three points at rest are unstable. Still, no orbit goes to infinity: there is a large ellipsoid that every orbit enters and does not leave. The divergence is $-10-1-\\frac83=-\\frac{41}3$. So the volume of a set of starts is multiplied by $e^{-41/3}\\approx10^{-6}$ in each unit of time. After a long time all orbits are close to a set of volume $0$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A closed bounded set $\\Lambda$ is an <strong>attractor</strong> of a flow if\n<ul><li>$\\Phi_t(\\Lambda)=\\Lambda$ for all $t$,</li>\n<li>all orbits that start in some neighbourhood of $\\Lambda$ approach $\\Lambda$,</li>\n<li>some orbit is dense in $\\Lambda$.</li></ul></div>\n<p>A stable point at rest and a stable limit cycle are attractors. An attractor on which nearby orbits separate (sensitivity) is often called <strong>strange</strong>. The definitions in books differ a little. Many strange attractors are fractals: between a surface and a body, the attractor of Lorenz has a dimension of about $2.06$. This number comes from computations.</p>\n<p>How can orbits separate if volumes shrink? A small ball becomes long in one direction and very thin in another. Because all stays in a bounded region, the long pieces must be folded. Stretching and folding again and again gives the fine layers.</p>\n<p>In a computer the picture is easy to see, but it is hard to prove that it does not come from rounding errors. Warwick Tucker proved in 1999 that the system with $\\rho=28$ has a strange attractor. His proof uses a return map and a computer that takes account of all rounding errors.</p>\n<p>In the plane this cannot happen: by the theorem of Poincaré and Bendixson bounded orbits there approach points at rest, closed orbits, or curves that connect points at rest. More examples are on the page on <a href=\"./mathematical-chaos.html\">mathematical chaos</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -1331,15 +759,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#strange-attractors\">Mathematical chaos</a> · Strange attractors and the horseshoe</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lor"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#strange-attractors\">Mathematical chaos</a> · Strange attractors and the horseshoe</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -11,7 +11,7 @@
         "expectation-moments",
         "law-of-large-numbers"
       ],
-      "blurb": "For i.i.d.\\ $X_i$ with finite log-MGF $\\Lambda(\\theta)=\\log\\mathbb{E}[e^{\\theta X}]$, the empirical mean $\\bar X_n$ satisfies $\\mathbb{P}(\\bar X_n\\ge x)\\asymp e^{-nI(x)}$, where $I(x)=\\sup_\\theta\\{\\theta x-\\Lambda(\\theta)\\}$ is the Legendre transform of $\\Lambda$.",
+      "blurb": "The probability that the mean of $n$ independent values is at least $x$, above the true mean, falls like $e^{-n\\,I(x)}$. The rate is $I(x)=\\sup_\\theta(\\theta x-\\Lambda(\\theta))$ with $\\Lambda(\\theta)=\\ln\\mathbb E[e^{\\theta X}]$.",
       "tags": [
         "foundation"
       ]
@@ -23,7 +23,7 @@
       "prereqs": [
         "ld-cramer-theorem"
       ],
-      "blurb": "A rate function $I:\\mathcal{X}\\to[0,\\infty]$ is lower semicontinuous, equals $0$ at the LLN limit, and is convex when produced by a Legendre transform; its level sets are the compacts that govern the LDP.",
+      "blurb": "For the mean of independent values the rate function is convex. If $\\Lambda$ is finite around $0$, it is $0$ only at the true mean. Near the mean it is the parabola of the central limit theorem. For other sets only its smallest value on the set counts.",
       "tags": [
         "duality"
       ]
@@ -35,7 +35,7 @@
       "prereqs": [
         "ld-rate-function"
       ],
-      "blurb": "The empirical distribution $L_n=\\tfrac{1}{n}\\sum\\delta_{X_i}$ of i.i.d.\\ samples from $\\mu$ satisfies an LDP on the space of probability measures with rate $H(\\nu\\,\\|\\,\\mu)=\\int\\log(d\\nu/d\\mu)\\,d\\nu$ — Kullback–Leibler divergence is the canonical rate function.",
+      "blurb": "The shares of the values in $n$ independent throws are close to a distribution $\\nu$ with a probability of about $e^{-n\\,H(\\nu\\|\\mu)}$, where $H$ is the relative entropy. So a rare sample looks like the nearest distribution that fits.",
       "tags": [
         "duality"
       ]
@@ -48,7 +48,7 @@
         "ld-rate-function",
         "convergence-rv"
       ],
-      "blurb": "When $\\Lambda(\\theta)=\\lim_n\\tfrac{1}{n}\\log\\mathbb{E}[e^{n\\theta\\bar X_n}]$ exists, is finite, and is essentially smooth, the LDP holds with rate $I=\\Lambda^*$ — the Legendre transform extends Cramér beyond the i.i.d.\\ case to weakly dependent and Markov sums.",
+      "blurb": "For values that are not independent one needs only the limit of $\\frac1n\\ln\\mathbb E[e^{n\\theta Y_n}]$. If it is finite and has a derivative, the same formula gives the rate, for example for Markov chains.",
       "tags": [
         "duality"
       ]
@@ -61,7 +61,7 @@
         "ld-sanov-theorem",
         "ld-gartner-ellis"
       ],
-      "blurb": "Schilder's LDP for scaled Brownian paths, Freidlin–Wentzell for small-noise SDEs (rare exits via the action functional), and Boltzmann's $S=k\\log W$ recovered as the rate function of an ideal gas — large deviations is the rigorous bridge between probability and statistical mechanics."
+      "blurb": "A small Brownian path follows a given path with a probability of about $e^{-\\frac1{2\\varepsilon}\\int\\varphi'^2\\,dt}$. So one finds how a particle leaves a valley and how long this takes. Energies in a gas follow the Gibbs distribution for the same reason."
     }
   ]
 }

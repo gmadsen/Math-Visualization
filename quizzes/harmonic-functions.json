@@ -6,37 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following functions on $\\mathbb{R}^2$ is harmonic?",
+          "q": "Which function is harmonic on $\\mathbb R^2$?",
           "choices": [
-            "$u(x,y) = x^2 + y^2$",
-            "$u(x,y) = x^2 - y^2$",
-            "$u(x,y) = x^2 y$",
-            "$u(x,y) = e^{x+y}$"
+            "$x^2+y^2$",
+            "$x^3$",
+            "$x^2-y^2+5x$",
+            "$x^2y^2$"
           ],
-          "answer": 1,
-          "hint": "Compute $u_{xx} + u_{yy}$ and look for the one that vanishes.",
-          "explain": "$u = x^2 - y^2$ has $u_{xx}=2$, $u_{yy}=-2$, so $\\Delta u = 0$. It is the real part of $z^2$. The first option has $\\Delta u = 4$, the third $\\Delta u = 2y$, the fourth $\\Delta u = 2e^{x+y}$."
+          "answer": 2,
+          "explain": "$u_{xx}=2$ and $u_{yy}=-2$, so the sum is $0$. For $x^2+y^2$ it is $4$, for $x^3$ it is $6x$, and for $x^2y^2$ it is $2y^2+2x^2$."
         },
         {
           "type": "numeric",
-          "q": "If $u(x,y) = \\log(x^2 + y^2)$ on $\\mathbb{R}^2 \\setminus \\{0\\}$, compute $\\Delta u$ at the point $(1, 0)$.",
-          "answer": 0,
-          "tol": 1e-9,
-          "hint": "$\\log(x^2+y^2) = 2\\log r$ in polar coordinates, and $\\Delta(\\log r) = 0$ off the origin.",
-          "explain": "In polar form $u = 2\\log r$, and the radial Laplacian gives $\\Delta(2\\log r) = 2(r^{-1})' + 2(r^{-1})\\cdot r^{-1} = -2r^{-2} + 2r^{-2} = 0$. So $u$ is harmonic on the punctured plane (its singularity at the origin is the fundamental solution)."
+          "q": "For which number $c$ is $3x^2+cy^2$ harmonic?",
+          "answer": -3,
+          "tol": 0.000001,
+          "explain": "$\\Delta u=6+2c=0$ gives $c=-3$."
         },
         {
           "type": "mcq",
-          "q": "If $f = u + iv$ is holomorphic on a connected open $\\Omega \\subseteq \\mathbb{C}$, which statement is correct?",
+          "q": "What is a harmonic conjugate of $u=x^2-y^2$?",
           "choices": [
-            "Only $u$ is harmonic; $v$ need not be.",
-            "Both $u$ and $v$ are harmonic, and they are harmonic conjugates of each other.",
-            "$u$ and $v$ are harmonic only if $f$ is bounded.",
-            "Neither $u$ nor $v$ is harmonic in general."
+            "$2xy$",
+            "$x^2+y^2$",
+            "$-2xy$",
+            "$y^2-x^2$"
+          ],
+          "answer": 0,
+          "explain": "$z^2=(x+iy)^2=x^2-y^2+2xyi$. So $v=2xy$. For $-2xy$ the function $u+iv$ would not be holomorphic."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does $\\ln|z|$ have no harmonic conjugate on the plane without $0$?",
+          "choices": [
+            "It is not harmonic there",
+            "It is not bounded",
+            "Its conjugate is not real",
+            "The conjugate would have to change by $2\\pi$ on each round about $0$"
+          ],
+          "answer": 3,
+          "explain": "Locally the conjugate is the angle of $z$ plus a constant. After one round the angle has grown by $2\\pi$, so it is not a function on the whole region.",
+          "hint": "What is the imaginary part of a logarithm of $z$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$u$ and $v$ are harmonic on an open set of the plane. Which function is always harmonic?",
+          "choices": [
+            "$u\\,v$",
+            "$2u-v$",
+            "$u^2$",
+            "$|u|$"
           ],
           "answer": 1,
-          "hint": "Differentiate the Cauchy–Riemann equations $u_x = v_y$, $u_y = -v_x$ once more.",
-          "explain": "From $u_x = v_y$ and $u_y = -v_x$, differentiating gives $u_{xx} = v_{yx}$ and $u_{yy} = -v_{xy}$, so $\\Delta u = 0$ (and similarly $\\Delta v = 0$). The pair $(u,v)$ are called harmonic conjugates."
+          "explain": "$\\Delta$ is linear. For $u=v=x$ the product is $x^2$, and $\\Delta x^2=2$. The same example shows it for $u^2$, and $|x|$ is not even differentiable.",
+          "hint": "Test each one with $u=v=x$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $u=x$ on $\\mathbb R^2$. Which $f$ is holomorphic with $\\operatorname{Re}f=u$?",
+          "choices": [
+            "$f=x$",
+            "$f=x+iy+3i$",
+            "$f=|z|$",
+            "$f=x-iy$"
+          ],
+          "answer": 1,
+          "explain": "$z+3i$ has the real part $x$. The conjugate $v=y+3$ is unique up to a constant. $x-iy$ is not holomorphic.",
+          "hint": "The conjugate must satisfy $v_y=u_x=1$ and $v_x=-u_y=0$."
         }
       ]
     },
@@ -44,38 +82,71 @@
       "title": "Mean value property",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The mean value property says that if $u$ is harmonic on $\\Omega$ and $\\overline{B(x_0,r)} \\subset \\Omega$, then $u(x_0)$ equals…",
-          "choices": [
-            "the maximum of $u$ on the sphere $\\partial B(x_0,r)$.",
-            "the average of $u$ on the sphere $\\partial B(x_0,r)$.",
-            "zero, by the divergence theorem.",
-            "the integral $\\int_{B(x_0,r)} \\Delta u \\, dV$."
-          ],
-          "answer": 1,
-          "hint": "Harmonic = balanced — at the center $u$ takes the same value as the average of its neighbours.",
-          "explain": "The MVP states $u(x_0) = \\frac{1}{|\\partial B(x_0,r)|}\\int_{\\partial B(x_0,r)} u\\,dS$, and equivalently the volume average over the ball. This holds for every admissible ball and characterises harmonicity for continuous $u$."
+          "type": "numeric",
+          "q": "$u$ is harmonic on the plane, and the mean value of $u$ on the circle $|z|=5$ is $7$. What is $u(0)$?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "The value at the centre is the mean value on each circle."
         },
+        {
+          "type": "mcq",
+          "q": "The mean value of $\\ln|z|$ on the circle $|z-1|=2$ is not $\\ln1=0$. Why is this no contradiction?",
+          "choices": [
+            "$\\ln|z|$ is not harmonic anywhere",
+            "The circle is too large for every harmonic function",
+            "The mean value property holds only for polynomials",
+            "The point $0$ lies in the disk, and there the function is not defined"
+          ],
+          "answer": 3,
+          "explain": "The closed disk must lie in the region where $u$ is harmonic. Here it contains $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "$u$ is continuous on $\\Omega$ and has the mean value property for all closed balls in $\\Omega$. What follows?",
+          "choices": [
+            "$u$ is harmonic and has derivatives of every order",
+            "$u$ is constant",
+            "$u$ is linear",
+            "Nothing about derivatives"
+          ],
+          "answer": 0,
+          "explain": "This is the converse of the theorem. The function $x^2-y^2$ shows that $u$ need not be constant or linear."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "Let $u(x,y) = x^2 - y^2$ (harmonic on $\\mathbb{R}^2$). What is the average value of $u$ on the circle of radius $2$ centered at the origin?",
-          "answer": 0,
-          "tol": 1e-6,
-          "hint": "Use the MVP: the circular average equals $u(0,0)$.",
-          "explain": "By the MVP the average of a harmonic function on any sphere centered at a point is the value at that point. Here $u(0,0)=0$, so the average is $0$. (Direct computation with $x = 2\\cos\\theta$, $y = 2\\sin\\theta$ gives $\\int_0^{2\\pi} 4\\cos 2\\theta \\, d\\theta / (2\\pi) = 0$, confirming.)"
+          "q": "What is the mean value of $u=x^2+y^2$ on the circle of radius $3$ round $(1,2)$?",
+          "answer": 14,
+          "tol": 0.000001,
+          "explain": "The mean value is the value at the centre plus $r^2$: $5+9=14$.",
+          "hint": "Write $x=1+3\\cos t$ and $y=2+3\\sin t$ and take the mean value."
         },
         {
           "type": "mcq",
-          "q": "If a continuous $u$ on an open set satisfies the mean value property on every admissible ball, what can we conclude?",
+          "q": "Where does the proof of $m'(s)=0$ use that the whole ball lies in $\\Omega$?",
           "choices": [
-            "$u$ is bounded.",
-            "$u$ is harmonic and $C^\\infty$.",
-            "$u$ is monotone in each variable.",
-            "$u$ has compact support."
+            "For the limit $s\\to\\infty$",
+            "Nowhere; the sphere is enough",
+            "In the divergence theorem, which integrates $\\Delta u$ over the ball",
+            "To know that $u$ is positive"
           ],
-          "answer": 1,
-          "hint": "MVP characterises harmonicity, and harmonic functions enjoy elliptic regularity.",
-          "explain": "The mean value property is equivalent to harmonicity for continuous functions, and any harmonic $u$ is automatically $C^\\infty$ (in fact real-analytic) by the Poisson integral formula or elliptic regularity."
+          "answer": 2,
+          "explain": "The integral over the sphere becomes an integral over the ball. If $u$ is not defined at some point of the ball, this step fails.",
+          "hint": "Which step changes an integral over a sphere into one over a ball?"
+        },
+        {
+          "type": "mcq",
+          "q": "A harmonic function on a connected open set is $0$ on a small ball. What can we say?",
+          "choices": [
+            "It is bounded",
+            "It is $0$ only on this ball",
+            "It is $0$ everywhere",
+            "It has zeros only there"
+          ],
+          "answer": 2,
+          "explain": "Harmonic functions are given by power series near each point. So they are determined by their values on any small ball.",
+          "hint": "Compare with holomorphic functions."
         }
       ]
     },
@@ -84,37 +155,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Suppose $u$ is harmonic on a bounded open $\\Omega \\subset \\mathbb{R}^n$ and continuous on $\\overline{\\Omega}$. Where can $u$ attain its maximum?",
+          "q": "$u$ is harmonic on the open unit disk and continuous on the closed one. On the circle $-2\\le u\\le5$. What can $u(0)$ be?",
           "choices": [
-            "Only at an interior critical point.",
-            "Always on the boundary $\\partial\\Omega$ — and in the interior only if $u$ is constant.",
-            "At the centroid of $\\Omega$.",
-            "At the point where $\\nabla u = 0$."
+            "$4$",
+            "$-3$",
+            "$6$",
+            "$7$"
           ],
-          "answer": 1,
-          "hint": "Strong maximum principle: an interior max forces constancy on the connected component.",
-          "explain": "The weak max principle gives $\\sup_{\\overline\\Omega} u = \\sup_{\\partial\\Omega} u$. The strong form sharpens this: if $u$ attains its supremum at some interior point, then $u$ is constant on that component. Hence non-constant harmonic functions take their max only on the boundary."
+          "answer": 0,
+          "explain": "All values inside lie between the smallest and the largest value on the circle."
         },
         {
           "type": "mcq",
-          "q": "Two harmonic functions $u_1, u_2$ on a bounded $\\Omega$ are continuous on $\\overline{\\Omega}$ and agree on $\\partial\\Omega$. What follows?",
+          "q": "$u$ is harmonic on a connected open set and has a largest value there. What follows?",
           "choices": [
-            "$u_1 = u_2$ everywhere on $\\overline{\\Omega}$.",
-            "$u_1$ and $u_2$ may differ by a non-zero constant.",
-            "$u_1 = u_2$ only if both are bounded.",
-            "Nothing — boundary values do not determine harmonic functions."
+            "$u=0$",
+            "$u$ is linear",
+            "The set is bounded",
+            "$u$ is constant"
           ],
-          "answer": 0,
-          "hint": "Apply the maximum principle to $u_1 - u_2$, which is harmonic and zero on $\\partial\\Omega$.",
-          "explain": "The difference $w = u_1 - u_2$ is harmonic on $\\Omega$ and vanishes on $\\partial\\Omega$. By the weak max principle (applied to $\\pm w$), $\\sup |w| \\le \\sup_{\\partial\\Omega}|w| = 0$, so $w \\equiv 0$. This is uniqueness for the Dirichlet problem."
+          "answer": 3,
+          "explain": "The set of points with this largest value is open and closed and not empty. So it is everything."
+        },
+        {
+          "type": "mcq",
+          "q": "$u_1$ and $u_2$ solve the Dirichlet problem on a bounded set with the same boundary values. Why is $u_1=u_2$?",
+          "choices": [
+            "Both are polynomials",
+            "The difference is harmonic and $0$ on the boundary",
+            "Both are positive",
+            "Both have the same value at $0$"
+          ],
+          "answer": 1,
+          "explain": "The largest and the smallest value of the difference are taken on the boundary, so both are $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is the solution on the half-plane $y\\gt0$ with the boundary values $0$ not unique?",
+          "choices": [
+            "The half-plane is not connected",
+            "The half-plane is not bounded, and $u=y$ is a second solution",
+            "The boundary is not smooth",
+            "$0$ is not harmonic"
+          ],
+          "answer": 1,
+          "explain": "Both $0$ and $y$ are harmonic and are $0$ for $y=0$. The proof needs a largest value on a compact set.",
+          "hint": "Find a simple harmonic function that is $0$ on the line $y=0$."
         },
         {
           "type": "numeric",
-          "q": "$u$ is harmonic on the open unit disk and continuous on the closed disk, with boundary values $u(e^{i\\theta}) = 3 + 5\\cos\\theta$. Determine $u(0)$.",
-          "answer": 3,
-          "tol": 1e-6,
-          "hint": "Use the MVP at the center of the disk; integrate the boundary data over $[0, 2\\pi]$ and divide by $2\\pi$.",
-          "explain": "By the MVP, $u(0) = \\frac{1}{2\\pi}\\int_0^{2\\pi}(3 + 5\\cos\\theta)\\,d\\theta = 3$. Equivalently, $u(z) = 3 + 5\\,\\mathrm{Re}(z) = 3 + \\tfrac{5}{2}(z+\\bar z)$ is the harmonic extension and $u(0)=3$."
+          "q": "Two solutions on a bounded set have boundary values that differ by at most $0.01$ at each point. How much can the solutions differ inside, at most?",
+          "answer": 0.01,
+          "tol": 0.000001,
+          "explain": "$|u_1-u_2|\\le\\max|g_1-g_2|$.",
+          "hint": "Apply the maximum principle to the difference."
+        },
+        {
+          "type": "mcq",
+          "q": "At a point inside the region both first derivatives of a harmonic function $u$ are $0$, and $u_{xx}=3$. What kind of point is it?",
+          "choices": [
+            "A largest value nearby",
+            "A smallest value nearby",
+            "A saddle",
+            "This cannot happen"
+          ],
+          "answer": 2,
+          "explain": "$u_{yy}=-3$. So $u$ bends up in one direction and down in the other one.",
+          "hint": "What is $u_{yy}$?"
         }
       ]
     },
@@ -123,37 +232,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Poisson kernel on the unit disk is $P_r(\\theta) = \\dfrac{1-r^2}{1 - 2r\\cos\\theta + r^2}$ for $0\\le r<1$. Which property does it satisfy?",
+          "q": "What is the Poisson kernel $P(z,w)$ for $z=0$?",
           "choices": [
-            "$P_r$ is positive and $\\frac{1}{2\\pi}\\int_0^{2\\pi} P_r(\\theta)\\,d\\theta = 1$ for every $r$.",
-            "$P_r$ vanishes identically on the boundary $r=1$.",
-            "$P_r$ has total mass $1-r$ on $[0,2\\pi]$.",
-            "$P_r$ is harmonic in $\\theta$ for fixed $r$."
+            "$0$ for all $w$",
+            "$1$ for all $w$",
+            "$2\\pi$ for all $w$",
+            "$|w|^2-1$"
           ],
-          "answer": 0,
-          "hint": "It is an approximate identity: a positive kernel of total mass 1 concentrating at $\\theta = 0$ as $r \\to 1$.",
-          "explain": "Direct integration gives $\\frac{1}{2\\pi}\\int_0^{2\\pi} P_r\\,d\\theta = 1$, and $1 - 2r\\cos\\theta + r^2 = |1 - re^{i\\theta}|^2 > 0$ shows positivity. As $r\\to 1$, $P_r$ concentrates at $\\theta=0$, recovering the boundary data of a continuous $g$ pointwise."
+          "answer": 1,
+          "explain": "$\\frac{1-0}{|w|^2}=1$. All parts of the circle count equally, as in the mean value property."
         },
         {
           "type": "numeric",
-          "q": "The Dirichlet problem on the unit disk has boundary data $g(\\theta) = \\cos(2\\theta)$. The Poisson integral solution evaluated at $z = re^{i\\theta}$ is $u(re^{i\\theta}) = r^2\\cos(2\\theta)$. Compute $u(\\tfrac{1}{2}, 0)$.",
-          "answer": 0.25,
-          "tol": 1e-6,
-          "hint": "$z = \\tfrac{1}{2}$ means $r = \\tfrac{1}{2}$, $\\theta = 0$.",
-          "explain": "Plug in $r=\\tfrac{1}{2}$, $\\theta=0$: $u = (\\tfrac{1}{2})^2 \\cdot \\cos 0 = \\tfrac{1}{4}$. More generally, the Poisson integral acts on $e^{in\\theta}$ as multiplication by $r^{|n|}$, so $\\cos(n\\theta) = \\tfrac{1}{2}(e^{in\\theta}+e^{-in\\theta})$ extends to $r^n\\cos(n\\theta)$."
+          "q": "The kernel at $z=\\frac12$ for the point $w=1$ is $\\frac{1-\\frac14}{(1-\\frac12)^2}$. Compute it.",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac{3/4}{1/4}=3$. The nearest point of the circle counts three times as much as on average."
         },
         {
           "type": "mcq",
-          "q": "What does Fatou's theorem say about the Poisson integral $u$ of an $L^1$ boundary function $g$ on the unit circle?",
+          "q": "$g$ is $1$ on an arc and $0$ on the rest of the circle. The arc is not the whole circle. Which values can $u$ have inside?",
           "choices": [
-            "$u$ has continuous radial limits everywhere.",
-            "$u(re^{i\\theta}) \\to g(\\theta)$ as $r \\to 1^-$ for almost every $\\theta$.",
-            "$u$ extends to a holomorphic function on $|z|<1$.",
-            "$u$ vanishes identically on the boundary."
+            "Only $0$ and $1$",
+            "All numbers from $0$ to $1$, with $0$ and $1$ included",
+            "Also negative numbers",
+            "Only numbers strictly between $0$ and $1$"
           ],
-          "answer": 1,
-          "hint": "Boundary recovery is almost everywhere, not everywhere — measure-theoretic limits.",
-          "explain": "Fatou's theorem: for $g\\in L^1$ on the circle, the Poisson integral $u = P*g$ converges nontangentially (in particular radially) to $g$ at almost every boundary point. Continuity is not needed — only $L^1$."
+          "answer": 3,
+          "explain": "The kernel is positive and has the mean value $1$. So both the warm and the cold part count at every point."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$z$ goes to a point $w_0$ of the circle. What happens to the kernel $P(z,w)$ for a fixed $w\\ne w_0$ on the circle?",
+          "choices": [
+            "It goes to $0$",
+            "It goes to infinity",
+            "It goes to $1$",
+            "It becomes negative"
+          ],
+          "answer": 0,
+          "explain": "The numerator $1-|z|^2$ goes to $0$, and the denominator goes to $|w-w_0|^2\\ne0$.",
+          "hint": "Look at the numerator and the denominator separately."
+        },
+        {
+          "type": "numeric",
+          "q": "On a quarter of the circle $g=8$, on the rest $g=0$. What is $u(0)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$u(0)$ is the mean value of $g$: $\\frac14\\cdot8=2$.",
+          "hint": "At $0$ all parts of the circle count equally."
+        },
+        {
+          "type": "mcq",
+          "q": "$u$ is harmonic and bounded on the disk without its centre. Which function shows that \"bounded\" is needed for the extension?",
+          "choices": [
+            "$x^2-y^2$",
+            "$x+1$",
+            "$\\ln|z|$",
+            "The constant $3$"
+          ],
+          "answer": 2,
+          "explain": "$\\ln|z|$ is harmonic without $0$ and goes to $-\\infty$ at $0$. So it has no harmonic extension. The other three have one.",
+          "hint": "Which of these functions is not bounded near $0$?"
         }
       ]
     },
@@ -162,37 +304,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Let $u$ be positive and harmonic on the disk $B(0, R)$ in $\\mathbb{R}^2$, with $u(0) = 1$. Use Harnack's inequality at $r = R/2$ to give the largest possible value of $u(x)$ for $|x| = R/2$.",
-          "answer": 3,
-          "tol": 1e-6,
-          "hint": "Plug $r = R/2$ into the Harnack bound $\\tfrac{R+r}{R-r} u(0)$.",
-          "explain": "Harnack: $u(x) \\le \\tfrac{R+r}{R-r}u(0) = \\tfrac{R + R/2}{R - R/2}\\cdot 1 = \\tfrac{3R/2}{R/2} = 3$. Sharpness is achieved (in the limit) by Poisson kernels with mass concentrated near a single boundary point."
+          "q": "$u\\ge0$ is harmonic on the unit disk and $u(0)=2$. How large can $u$ be at a point with $|z|=\\frac12$, at most?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "The factor is $\\frac{1+1/2}{1-1/2}=3$, and $3\\cdot2=6$."
         },
         {
           "type": "mcq",
-          "q": "A positive harmonic function on all of $\\mathbb{R}^n$ must be…",
+          "q": "Which assumption of Harnack's inequality is essential?",
           "choices": [
-            "constant.",
-            "radially symmetric.",
-            "bounded but possibly nonconstant.",
-            "linear in each coordinate."
+            "$u$ is a polynomial",
+            "$u(0)=1$",
+            "$u\\ge0$",
+            "$u$ is bounded on the plane"
+          ],
+          "answer": 2,
+          "explain": "For $u=1+3x$ the upper bound fails for small $r$, because this function has negative values in the disk. The value $u(0)$ is arbitrary."
+        },
+        {
+          "type": "mcq",
+          "q": "$u$ is harmonic on all of $\\mathbb R^2$ and $u\\ge-10$. What follows?",
+          "choices": [
+            "$u$ is constant",
+            "$u$ is linear, but need not be constant",
+            "$u=-10$",
+            "Nothing"
           ],
           "answer": 0,
-          "hint": "Apply Harnack on balls of radius $R \\to \\infty$.",
-          "explain": "For positive harmonic $u$ on $\\mathbb{R}^n$, Harnack on $B(0,R)$ gives $\\tfrac{R-r}{R+r}u(0) \\le u(x) \\le \\tfrac{R+r}{R-r}u(0)$ for $|x|\\lt R$. Letting $R\\to\\infty$ with $r$ fixed pinches both bounds to $u(0)$, so $u\\equiv u(0)$. This is the harmonic Liouville theorem."
+          "explain": "$u+10\\ge0$ is harmonic on the whole plane, so it is constant."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Where does the proof use $u\\ge0$?",
+          "choices": [
+            "Otherwise $u(0)=0$",
+            "The kernel is positive only for such $u$",
+            "Otherwise $u$ is not harmonic",
+            "We multiply the bounds of the kernel by $u(w)$, and the inequalities must keep their direction"
+          ],
+          "answer": 3,
+          "explain": "If $u(w)$ were negative, multiplication would turn the inequality round.",
+          "hint": "What happens to $a\\le b$ if we multiply by a negative number?"
+        },
+        {
+          "type": "numeric",
+          "q": "$u\\ge0$ is harmonic on the disk of radius $10$ round $0$, and $u(0)=9$. What is the lower bound of Harnack for $|z|=5$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac{10-5}{10+5}\\cdot9=3$.",
+          "hint": "Use $\\frac{R-r}{R+r}$."
         },
         {
           "type": "mcq",
-          "q": "Why does Harnack's inequality fail without the positivity assumption?",
+          "q": "$u_1\\le u_2\\le\\dots$ are harmonic on a connected open set, and $u_n(p)\\to7$ at one point $p$. What do we know about another point $q$?",
           "choices": [
-            "It actually still holds — positivity is not needed.",
-            "Without positivity the multiplicative bounds become meaningless: a sign change makes $u(0)$ small while $u(x)$ stays large in absolute value.",
-            "The Laplacian is not linear without positivity.",
-            "The mean value property requires positivity."
+            "$u_n(q)\\to7$ too",
+            "$u_n(q)$ converges, and the limit function is harmonic",
+            "$u_n(q)$ need not converge",
+            "$u_n(q)$ can go to infinity"
           ],
           "answer": 1,
-          "hint": "Consider $u(x,y) = x$ on the disk: $u(0)=0$ but $u$ ranges over $[-1,1]$.",
-          "explain": "Harnack bounds are multiplicative in $u(0)$. If $u$ changes sign, $u(0)$ may equal $0$ while $u$ is large elsewhere; the bound $u(x) \\le C\\cdot u(0) = 0$ is then false. The proof via the Poisson kernel uses positivity of the kernel to compare oscillation."
+          "explain": "The differences $u_m-u_n\\ge0$ go to $0$ at $p$. By Harnack's inequality they go to $0$ at $q$ too.",
+          "hint": "Apply the inequality to the differences $u_m-u_n$."
         }
       ]
     },
@@ -201,42 +376,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A function $v$ is subharmonic on $\\Omega$ when…",
+          "q": "Which function is subharmonic on $\\mathbb R^2$, but not harmonic?",
           "choices": [
-            "$\\Delta v \\le 0$ (in the classical or distributional sense).",
-            "$\\Delta v \\ge 0$, equivalently $v(x) \\le$ the ball average over every admissible $B(x,r)$.",
-            "$v$ is bounded above by every harmonic function.",
-            "$v$ has no local maxima."
+            "$x^2-y^2$",
+            "$x^2+y^2$",
+            "$-x^2-y^2$",
+            "$x$"
           ],
           "answer": 1,
-          "hint": "Subharmonic = below harmonic majorants. Replace 'equals' in the MVP with 'less than or equal'.",
-          "explain": "Subharmonicity is $\\Delta v \\ge 0$ (sign convention: think of $-\\Delta$ as positive operator). Equivalently, an upper semicontinuous $v$ is subharmonic iff $v(x) \\le \\frac{1}{|B|}\\int_B v$ for every admissible ball. Every $|f|^p$ for holomorphic $f$ is subharmonic — a key source of examples."
+          "explain": "$\\Delta(x^2+y^2)=4\\gt0$. The function $-x^2-y^2$ has $\\Delta=-4\\lt0$, and the other two are harmonic."
         },
         {
           "type": "mcq",
-          "q": "Perron's method constructs a candidate Dirichlet solution as…",
+          "q": "$v$ is subharmonic and $h$ is harmonic on a bounded set, both are continuous up to the boundary, and $v=h$ on the boundary. What is true inside?",
           "choices": [
-            "the limit of Newton's method on $\\Delta u = 0$.",
-            "the supremum of all subharmonic functions on $\\Omega$ that are $\\le g$ on $\\partial\\Omega$.",
-            "the average of $g$ over $\\partial\\Omega$.",
-            "the harmonic conjugate of the boundary data."
+            "$v\\ge h$",
+            "$v=h$ always",
+            "Nothing in general",
+            "$v\\le h$"
           ],
-          "answer": 1,
-          "hint": "Build the largest subharmonic function below the boundary data; harmonicity follows from sub-mean-value pushforward.",
-          "explain": "Perron defines $u(x) = \\sup\\{v(x) : v \\text{ subharmonic on } \\Omega,\\ \\limsup_{y\\to\\zeta} v(y) \\le g(\\zeta)\\ \\forall \\zeta\\in\\partial\\Omega\\}$. Local 'harmonic lifting' on small balls (replace $v$ by its Poisson integral) shows $u$ is harmonic. Boundary regularity $u(\\zeta)=g(\\zeta)$ requires a barrier at $\\zeta$ — domains where every boundary point has a barrier are called regular."
+          "answer": 3,
+          "explain": "$v-h$ is subharmonic and $0$ on the boundary. So it is at most $0$ inside. This is why the name says \"sub\", below."
         },
         {
           "type": "mcq",
-          "q": "Which statement about subharmonic functions and the maximum principle is correct?",
+          "q": "What does Perron's method do?",
           "choices": [
-            "Subharmonic functions can attain interior maxima only on regular domains.",
-            "A subharmonic $v$ on a bounded $\\Omega$, continuous on $\\overline\\Omega$, satisfies $\\sup_{\\overline\\Omega} v = \\sup_{\\partial\\Omega} v$ — and an interior max forces constancy.",
-            "The maximum principle fails for subharmonic functions.",
-            "Subharmonic functions are bounded below by harmonic majorants only when $\\Omega$ is convex."
+            "It takes the supremum of all subharmonic functions that lie below the boundary values on the edge",
+            "It takes the mean value of all harmonic functions",
+            "It solves an ordinary differential equation",
+            "It guesses a polynomial"
           ],
-          "answer": 1,
-          "hint": "The MVP-style inequality $v(x) \\le$ ball average drives the max principle the same way.",
-          "explain": "Sub-mean-value implies the same max principle as for harmonic functions: $\\sup v$ is attained on the boundary, and an interior max forces local constancy. (Sub' for max — 'sub'harmonic functions sit below harmonic ones, and so can only push their values up to the boundary.) This is exactly the property Perron's method exploits."
+          "answer": 0,
+          "explain": "The supremum is harmonic. At regular boundary points it has the right limit."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$v_1$ and $v_2$ are subharmonic. Which function need not be subharmonic?",
+          "choices": [
+            "$v_1+v_2$",
+            "$\\max(v_1,v_2)$",
+            "$v_1-v_2$",
+            "$3v_1$"
+          ],
+          "answer": 2,
+          "explain": "Take $v_1=0$ and $v_2=x^2+y^2$. Then $v_1-v_2=-x^2-y^2$ has $\\Delta=-4$.",
+          "hint": "Try $v_1=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "On the disk without its middle point $0$ we ask for $u=0$ on the circle and $u\\to1$ at $0$. What does Perron's method give?",
+          "choices": [
+            "$u=1-|z|$",
+            "$u=-\\ln|z|$",
+            "$u=0$",
+            "No function at all"
+          ],
+          "answer": 2,
+          "explain": "The function of Perron is bounded and harmonic, so it extends to the whole disk. On the circle it is $0$, so it is $0$ everywhere. The point $0$ is not regular.",
+          "hint": "A bounded harmonic function on this region extends to the whole disk."
+        },
+        {
+          "type": "numeric",
+          "q": "On the board of the figure a cell has the neighbours $8$, $2$, $1$ and $1$. What is its value after a lift?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac{8+2+1+1}4=3$.",
+          "hint": "Take the mean value."
         }
       ]
     }
