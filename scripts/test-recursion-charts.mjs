@@ -21,6 +21,7 @@ test('terms from the powers of the roots', () => {
     else if (r[0] !== t[0]) { const A = (1 - t[0]) / (r[0] - t[0]); a.forEach((v, n) => near(A * r[0] ** n + (1 - A) * t[0] ** n, v)); }
     if (size(s) < 0.99) assert.ok(Math.abs(terms(s, 3000)[3000]) < 1e-6);
   }
+  for (const [p, q] of [[1, -0.5], [1.5, -0.75]]) assert.equal(GOALS.roots[1].check({ ...opening('roots'), p, q }), true); // an exact 0 stands between the signs
   assert.equal(period({ ...opening('roots'), p: 1, q: -1 }), 6); assert.equal(period({ ...opening('roots'), p: -1, q: -1 }), 3);
 });
 

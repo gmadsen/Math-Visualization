@@ -125,7 +125,7 @@ export const GOALS = {
     },
     {
       goal: 'Make a sequence that tends to $0$ and changes its sign again and again.',
-      check: (s) => { const a = terms(s, 200), late = a.slice(20, 60); if (size(s) >= 1 - 1e-9) return 'it does not tend to $0$.'; return late.some((v, i) => i && v * late[i - 1] < 0) || 'its later terms do not change their sign.'; },
+      check: (s) => { const a = terms(s, 200), late = a.slice(20, 60).filter((v) => v !== 0); if (size(s) >= 1 - 1e-9) return 'it does not tend to $0$.'; return late.some((v, i) => i && v * late[i - 1] < 0) || 'its later terms do not change their sign.'; },
       why: 'Both roots lie inside the circle, so the powers become small. The root with the largest modulus is not positive, and so the sign changes.',
       hint: 'Put both roots inside the circle, away from the positive axis.',
     },
