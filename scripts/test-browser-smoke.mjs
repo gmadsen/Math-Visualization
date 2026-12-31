@@ -618,6 +618,23 @@ const PAGES = [
     quiz: 'de-rham-complex',
   },
   {
+    // Stochastic calculus. Plane figures of js/figures/stochastic-planes.mjs.
+    page: 'stochastic-calculus.html',
+    interact: [
+      { widget: 'w-sc-stakes', click: '#w-sc-stakes-board [data-key="h0"]' },
+      { widget: 'w-sc-rough', click: '#ro-f [data-v="smooth"]' },
+      { widget: 'w-sc-sums', click: '#su-w [data-v="0.5"]' },
+      { widget: 'w-sc-bend', drag: '#w-sc-bend-board [data-key="x"]', by: [-50, 0] },
+      { widget: 'w-sc-growth', range: '#gr-s' },
+      { widget: 'w-sc-pull', drag: '#w-sc-pull-board [data-key="x"]', by: [0, 40] },
+      { widget: 'w-sc-tilt', range: '#ti-t' },
+      { widget: 'w-sc-reward', drag: '#w-sc-reward-board [data-key="x"]', by: [-60, 0] },
+      { widget: 'w-sc-copy', drag: '#w-sc-copy-board [data-key="lo"]', by: [0, 40] },
+      { widget: 'w-sc-call', click: '#ca-t [data-v="1"]' },
+    ],
+    quiz: 'sc-ito-integral',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
@@ -1116,6 +1133,20 @@ const PAGES = [
     quiz: 'tr-algebraic',
   },
   {
+    // First-order logic. Plane figures of js/figures/logic-planes.mjs: tapped cells, points to drag, buttons.
+    page: 'first-order-logic-and-completeness.html',
+    interact: [
+      { widget: 'w-fol-scope', click: '#w-fol-scope-board [data-key="v1"]' },
+      { widget: 'w-fol-relation', click: '#w-fol-relation-board [data-key="r10"]' },
+      { widget: 'w-fol-proof', click: '#pf-s [data-v="back"]' },
+      { widget: 'w-fol-terms', click: '#te-d [data-v="true"]' },
+      { widget: 'w-fol-nonstandard', click: '#ns-m [data-v="big"]' },
+      { widget: 'w-fol-sizes', click: '#w-fol-sizes-board [data-key="top"]' },
+      { widget: 'w-fol-dense', drag: '#w-fol-dense-board [data-key="x1"]', by: [80, 0] },
+    ],
+    quiz: 'fol-semantics',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
@@ -1189,9 +1220,21 @@ const PAGES = [
     quiz: 'fd-flow',
   },
   {
-    // Mathematical physics. Slider-driven Kepler orbit.
+    // Classical mechanics. Plane figures of js/figures/mechanics-planes.mjs: states and points to drag, sliders, buttons.
     page: 'hamiltonians-classical-mechanics.html',
-    interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
+    interact: [
+      { widget: 'w-hcm-state', drag: '#w-hcm-state-board [data-key="A"]', by: [0, -36] },
+      { widget: 'w-hcm-legendre', click: '#le-k [data-v="pits"]' },
+      { widget: 'w-hcm-well', drag: '#w-hcm-well-board [data-key="z"]', by: [33, 0] },
+      { widget: 'w-hcm-steps', click: '#sp-k [data-v="new"]' },
+      { widget: 'w-hcm-action', drag: '#w-hcm-action-board [data-key="q2"]', by: [0, -50] },
+      { widget: 'w-hcm-shift', click: '#sh-k [data-v="wall"]' },
+      { widget: 'w-hcm-period', range: '#pe-e' },
+      { widget: 'w-hcm-torus', range: '#to-n' },
+      { widget: 'w-hcm-kicked', range: '#ki-k' },
+      { widget: 'w-hcm-kepler', range: '#ke-v' },
+    ],
+    quiz: 'hcm-phase-space',
   },
   {
     // Control theory & optimization. sketch-curve-2d (draw with the mouse)
