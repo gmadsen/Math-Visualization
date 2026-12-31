@@ -33,9 +33,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as FORCING from '../js/figures/forcing-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'forcing-planes': FORCING.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -214,6 +215,26 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('forcing: dense sets, filters and antichains in the tree, forced statements, old sequences, rows, promises', () => {
+  const { FUNS, NODES, OLD, SAYS, SETS, apart, below, clashes, differs, least, together } = FORCING;
+  const upTo = (n) => { const L = ['']; for (const p of L) if (p.length < n) L.push(p + '0', p + '1'); return L; }, S = upTo(9); assert.deepEqual(upTo(3), NODES);
+  assert.ok(S.some((p) => p.startsWith('010') && SETS[0].has(p))); assert.ok(S.some((p) => p.startsWith('011') && SETS[0].has(p) && SETS[1].has(p))); assert.ok(!S.some((p) => p.startsWith('011') && SETS[2].has(p))); for (const p of upTo(4)) for (const i of [0, 1]) assert.ok(SETS[i].has(p + '11100000'));
+  // Filters are the paths from the top, antichains have at most eight elements.
+  let filters = 0, most = 0, five = 0; const with101 = [];
+  for (let m = 1; m < 2 ** 15; m++) { const F = NODES.filter((_, i) => (m >> i) & 1), ok = !below(F).length && !clashes(F).length; if (ok) { filters++; const top = F[F.length - 1]; assert.equal(F.length, top.length + 1); if (F.includes('101')) with101.push(F); assert.ok(!(F.includes('10') && F.includes('11'))); }
+    if (clashes(F).length === (F.length * (F.length - 1)) / 2) { most = Math.max(most, F.length); if (F.length === 5 && NODES.every((q) => F.some((p) => together(p, q)))) five++; } }
+  assert.equal(filters, 15); assert.equal(most, 8); assert.ok(five > 0); assert.deepEqual(with101, [['', '1', '10', '101']]);
+  // A statement about bits is forced exactly if all long extensions agree; the two others are true or false on a dense set.
+  for (const p of upTo(6)) for (const i of [0, 1, 4]) { const long = upTo(8).filter((q) => q.length === 8 && q.startsWith(p)).map((q) => SAYS[i].force(q)), T = long.includes(true), F = long.includes(false); assert.equal(SAYS[i].force(p), T && F ? null : i === 1 && p.length < 9 && long.includes(null) ? null : T); }
+  assert.equal(SAYS[2].force(''), true); assert.equal(SAYS[3].force(''), false); assert.ok(upTo(4).filter((p) => p.length < 4).every((p) => SAYS.some((s) => s.force(p) === null))); assert.ok(SAYS.every((s) => s.force('1000') !== null)); assert.ok(SAYS.some((s) => s.force('0000') === null));
+  // The old sequences: four strings with three bits are free, none with two.
+  const free = (n) => upTo(n).filter((p) => p.length === n && OLD.every((s) => differs(p, s) >= 0)).length; assert.equal(free(3), 4); assert.equal(free(2), 0); assert.equal(differs('01', '0010110'), 1);
+  // Rows: four cells never separate all three rows, three cells separate at most two pairs.
+  let best = [0, 0, 0, 0, 0, 0]; for (let m = 0; m < 3 ** 9; m++) { const g = [0, 1, 2].map((r) => [0, 1, 2].map((c) => [null, 0, 1][Math.floor(m / 3 ** (3 * r + c)) % 3])), n = g.flat().filter((x) => x !== null).length, k = [[0, 1], [0, 2], [1, 2]].filter(([i, j]) => apart(g, i, j)).length; if (n < 6) best[n] = Math.max(best[n], k); } assert.deepEqual(best, [0, 0, 1, 2, 2, 3]);
+  // Promises: all three can be kept with values up to 5; f₁ asks for 4 at the place 4.
+  for (let n = 0; n < 7; n++) { assert.ok(least([0, 1, 2], n) <= 5); assert.ok(FUNS.every((f) => f[n] < least([0, 1, 2], n))); } assert.equal(least([0], 4), 4); assert.equal(least([], 5), 0);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

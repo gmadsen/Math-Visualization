@@ -1189,6 +1189,20 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Forcing. Plane figures of js/figures/forcing-planes.mjs: buttons that add bits or values, strings and cells to tap.
+    page: 'forcing-and-independence.html',
+    interact: [
+      { widget: 'w-fo-dense', click: '#de-b [data-v="1"]' },
+      { widget: 'w-fo-filter', click: '#w-fo-filter-board [data-key="t0"]' },
+      { widget: 'w-fo-decide', click: '#fr-b [data-v="1"]' },
+      { widget: 'w-fo-old', click: '#ol-b [data-v="1"]' },
+      { widget: 'w-fo-rows', click: '#w-fo-rows-board [data-key="c00"]' },
+      { widget: 'w-fo-antichain', click: '#w-fo-antichain-board [data-key="t1"]' },
+      { widget: 'w-fo-above', click: '#ab-p [data-v="0"]' },
+    ],
+    quiz: 'forcing-posets',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
