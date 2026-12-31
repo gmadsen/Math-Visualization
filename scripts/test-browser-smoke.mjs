@@ -604,6 +604,19 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
+    // Klein-Gordon equation. Plane figures of js/figures/field-planes.mjs: sliders and buttons.
+    page: 'klein-gordon-equation.html',
+    interact: [
+      { widget: 'w-kg-wave', click: '#wv-m [data-v="3"]' },
+      { widget: 'w-kg-frames', range: '#fr-v' },
+      { widget: 'w-kg-packet', range: '#gr-t' },
+      { widget: 'w-kg-turn', range: '#tu-r' },
+      { widget: 'w-kg-charge', click: '#ch-w [data-v="-4"]' },
+      { widget: 'w-kg-slow', range: '#sl-k' },
+    ],
+    quiz: 'kg-derivation',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

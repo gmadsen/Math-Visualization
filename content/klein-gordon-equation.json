@@ -1,63 +1,41 @@
 {
   "topic": "klein-gordon-equation",
   "title": "Klein-Gordon equation",
-  "hero": "<section class=\"hero\">\n  <h1>Klein-Gordon equation</h1>\n  <p class=\"sub\">The simplest manifestly Lorentz-invariant wave equation. Quantizing $E^2 = p^2 c^2 + m^2 c^4$ produces a relativistic scalar field — and with it antiparticles, a probability problem, and the bridge to the Schrödinger limit.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>The equation of Klein and Gordon</h1>\n  <p class=\"sub\">The equation of Schrödinger is right only for slow particles. On this page we look for a wave equation that agrees with relativity. We find it quickly, and it has two surprises: each wave has a partner with negative frequency, and the density that is conserved can be negative.</p>\n</section>",
   "sections": [
     {
       "id": "derivation",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"derivation\">\n<h2>1. From $E^2=p^2+m^2$ to a wave operator</h2>\n\n<p>Special relativity hands quantum mechanics a non-negotiable starting point: the on-shell relation $E^2 = |\\vec p|^2 c^2 + m^2 c^4$ (\"on-shell\" = physical states satisfying this constraint, i.e. living on the relativistic mass-shell hyperboloid in 4-momentum space). The Schrödinger equation is built around the non-relativistic dispersion $E = |\\vec p|^2/(2m)$, so it cannot be the right equation for a particle whose energy and momentum are comparable to $mc^2$. To get a relativistic wave equation, we apply the standard quantization rules</p>\n\n$$E \\;\\mapsto\\; i\\hbar\\,\\partial_t,\\qquad \\vec p \\;\\mapsto\\; -i\\hbar\\,\\vec\\nabla$$\n\n<p>directly to the relativistic relation $E^2 - |\\vec p|^2 c^2 = m^2 c^4$. Both sides become operators, both sides act on a scalar field $\\phi(t,\\vec x)$, and the result is</p>\n\n$$-\\hbar^2\\,\\partial_t^2\\phi \\;=\\; -\\hbar^2 c^2\\,\\nabla^2\\phi + m^2 c^4\\,\\phi.$$\n\n<p>Setting $\\hbar = c = 1$ (natural units, used everywhere below) and writing the d'Alembertian $\\Box = \\partial_t^2 - \\nabla^2$ (mostly-minus convention, $\\Box = \\partial^\\mu\\partial_\\mu$ on a scalar with $\\eta_{\\mu\\nu} = \\mathrm{diag}(+1,-1,-1,-1)$), this collapses to the <strong>Klein-Gordon equation</strong></p>\n\n$$\\boxed{\\;(\\Box + m^2)\\,\\phi \\;=\\; 0.\\;}$$\n\n<p>It is second-order in time — a deliberate choice to keep both sides of $E^2=p^2+m^2$ symmetric. Schrödinger's $i\\partial_t\\psi = H\\psi$ is first-order in time but only because $H = p^2/(2m)$ is a polynomial in $\\vec p$ alone; the relativistic relation has $E^2$ on the left, so the time derivative comes squared. Dirac later extracted a first-order relativistic equation by formally taking the \"square root\" of the KG operator — at the cost of replacing $\\phi$ with a 4-component spinor.</p>\n\n"
+          "html": "<section id=\"derivation\">\n<h2>1. From an energy to a wave</h2>\n<p>The equation of Schrödinger belongs to the energy $E=\\frac{p^2}{2m}$ of a slow particle. A fast particle has another energy. In <a href=\"./special-relativity.html#energy-momentum\">special relativity</a> the energy $E$, the momentum $p$ and the mass $m$ satisfy\n<p style=\"text-align:center\">$\\displaystyle E^2=p^2c^2+m^2c^4.$</p>\nWhich equation do the waves of such a particle satisfy? On this page we use units in which the speed of light $c$ and the constant $\\hbar$ are $1$. Then a wave with the <strong>frequency</strong> $\\omega$ and the <strong>wave number</strong> $k$ belongs to a particle with the energy $E=\\omega$ and the momentum $p=k$. So we need waves with $\\omega^2=k^2+m^2$.</p>\n<p>We try the simplest wave, $\\varphi(x,t)=\\cos(kx-\\omega t)$. Its second derivative in time, the acceleration at a place, is $-\\omega^2\\varphi$. Its second derivative along the line is $-k^2\\varphi$. We ask for the equation\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\partial^2\\varphi}{\\partial t^2}=\\frac{\\partial^2\\varphi}{\\partial x^2}-m^2\\varphi.$</p>\nThere is a picture for it. A long string is pulled tight, and each point of it is also held by a small spring. The first term on the right is the pull of the string, and $-m^2\\varphi$ is the pull of the springs. The figure shows both sides of the equation at the time $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "field-planes",
           "params": {
-            "widgetId": "kg-deriv",
-            "title": "Schrödinger vs Klein-Gordon: side-by-side",
-            "hint": "slide $m$; watch the $m=0$ limit reduce to a wave equation",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "deriv-m",
-                "label": "$m$ (natural units)",
-                "min": 0,
-                "max": 2,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.01
-              }
-            ],
-            "svg": {
-              "id": "deriv-svg",
-              "viewBox": "-220 -110 440 220",
-              "width": "100%",
-              "height": 240,
-              "title": "Schrödinger vs Klein-Gordon operator card"
-            },
-            "readout": {
-              "id": "deriv-out"
-            },
-            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('deriv-svg');\n  const out = document.getElementById('deriv-out');\n  const mIn = document.getElementById('deriv-m');\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const m = parseFloat(mIn.value);\n    // Two cards: Schrödinger (left) and Klein-Gordon (right)\n    const cards = [\n      {x:-200, w:180, color:'var(--mute)', title:'Schrödinger', dispersion:'E = p²/(2m)', eq:'i∂ₜψ = −∇²/(2m) ψ + Vψ', order:'first-order in t'},\n      {x:  20, w:180, color:'var(--cyan)', title:'Klein-Gordon', dispersion:'E² = p² + m²',  eq:'(∂ₜ² − ∇² + m²) φ = 0',  order:'second-order in t'}\n    ];\n    for(const c of cards){\n      svg.appendChild(SVG('rect',{x:c.x,y:-90,width:c.w,height:170,rx:8,fill:'var(--panel2)',stroke:c.color,'stroke-width':1.4}));\n      const ttl = SVG('text',{x:c.x+c.w/2,y:-66,'text-anchor':'middle','font-size':13,fill:c.color,'font-weight':600}); ttl.textContent=c.title; svg.appendChild(ttl);\n      const dl = SVG('text',{x:c.x+c.w/2,y:-40,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); dl.textContent=c.dispersion; svg.appendChild(dl);\n      const eq = SVG('text',{x:c.x+c.w/2,y:-12,'text-anchor':'middle','font-size':12,fill:'var(--ink)','font-family':'ui-monospace,monospace'}); eq.textContent=c.eq; svg.appendChild(eq);\n      const od = SVG('text',{x:c.x+c.w/2,y:18,'text-anchor':'middle','font-size':10,fill:'var(--mute)','font-style':'italic'}); od.textContent=c.order; svg.appendChild(od);\n    }\n    // Highlight the m² term inside the KG card with a colored swatch\n    const swX = 20+90-22, swY = 40;\n    svg.appendChild(SVG('rect',{x:swX,y:swY,width:44,height:22,rx:4,fill:'var(--cyan)','fill-opacity':'0.16',stroke:'var(--cyan)','stroke-width':1}));\n    const swT = SVG('text',{x:swX+22,y:swY+15,'text-anchor':'middle','font-size':11,fill:'var(--cyan)','font-weight':600}); swT.textContent=`m² = ${(m*m).toFixed(2)}`; svg.appendChild(swT);\n    out.textContent = `m = ${m.toFixed(2)}    rest energy m² = ${(m*m).toFixed(3)}    Schrödinger: 1st-order in t.    Klein-Gordon: 2nd-order in t (one new branch of solutions).    m → 0 limit:  ${m < 1e-3 ? 'KG → wave equation □φ = 0  ✓ (massless scalar — same operator as the wave equation; the m=0 limit also describes a Goldstone boson, the massless excitation of a spontaneously broken continuous symmetry)' : 'massive scalar; relativistic dispersion E² = p² + m²'}`;\n  }\n  mIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-kg-wave",
+            "title": "What a wave does and what the equation asks for",
+            "hint": "choose $m$, $k$ and $\\omega$",
+            "figure": "wave",
+            "controls": "<div class=\"row\" id=\"wv-m\" role=\"group\" aria-label=\"The mass\"><span class=\"small\">$m=$</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"4\">$4$</button></div><div class=\"row\"><label for=\"wv-k\">$k$</label><input id=\"wv-k\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The wave number k\"><span id=\"wv-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wv-w\">$\\omega$</label><input id=\"wv-w\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The frequency\"><span id=\"wv-w-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "kg-deriv"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>So the equation holds exactly if $\\omega^2=k^2+m^2$. The same rule works for the energy: we replace $E$ by $i\\frac{\\partial}{\\partial t}$ and $p$ by $-i\\frac{\\partial}{\\partial x}$. On the complex wave $e^{i(kx-\\omega t)}$ these operators act as the numbers $\\omega$ and $k$.</p>\n<div class=\"ok\"><strong>The equation of Klein and Gordon</strong> (1926)<strong>.</strong> In three dimensions of space, with the usual units,\n<p style=\"text-align:center\">$\\displaystyle \\frac1{c^2}\\frac{\\partial^2\\varphi}{\\partial t^2}-\\Delta\\varphi+\\Bigl(\\frac{mc}\\hbar\\Bigr)^2\\varphi=0.$</p></div>\n<p>Why do we not take $E=\\sqrt{p^2+m^2}$, to get only one derivative in time as in the equation of Schrödinger? The root of an operator exists, but it is not a derivative. The value of $\\sqrt{-\\Delta+m^2}\\,\\varphi$ at a point depends on $\\varphi$ at all other points, also at places from which no light could come in time. So we take the square and get two derivatives in time. Sections 4 and 5 show what this costs.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./special-relativity.html#energy-momentum\">Relativistic energy-momentum</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#derivation\">Dirac equation</a> · From $E^2=p^2+m^2$ to a first-order operator</div>\n    <div><a href=\"./klein-gordon-equation.html#equation\">Klein-Gordon equation</a> · The Klein-Gordon equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -66,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./special-relativity.html#energy-momentum\">Relativistic energy-momentum</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#derivation\">Dirac equation</a> · From $E^2=p^2+m^2$ to a first-order operator</div>\n    <div><a href=\"./klein-gordon-equation.html#equation\">Klein-Gordon equation</a> · The equation of Klein and Gordon</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -75,58 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"equation\">\n<h2>2. The Klein-Gordon equation</h2>\n\n<p>The fully covariant statement, in mostly-minus signature $\\eta_{\\mu\\nu} = \\mathrm{diag}(+1,-1,-1,-1)$, is</p>\n\n$$\\boxed{\\;(\\Box + m^2)\\,\\phi(x) \\;=\\; 0,\\qquad \\Box \\;\\equiv\\; \\eta^{\\mu\\nu}\\,\\partial_\\mu\\partial_\\nu \\;=\\; \\partial_t^2 - \\nabla^2.\\;}$$\n\n<p>(Authors using mostly-plus signature $\\eta = \\mathrm{diag}(-,+,+,+)$ get $\\Box = -\\partial_t^2 + \\nabla^2$, which flips the relative sign of $m^2$: the equation becomes $(-\\Box + m^2)\\phi = 0$ or equivalently $(\\Box - m^2)\\phi = 0$. We use mostly-minus throughout this page so that $(\\Box + m^2)\\phi = 0$ as written.) This is the simplest second-order linear PDE that is (i) Lorentz-invariant — $\\Box$ is a Lorentz scalar, $m^2$ is a constant, and $\\phi$ is a scalar field; (ii) translationally invariant; (iii) free, in the sense that nothing nonlinear in $\\phi$ appears. It is the relativistic analogue of the wave equation $\\Box\\phi = 0$ with a single dimensionful parameter $m$ (the <em>reduced</em> Compton wavelength $\\hbar/(mc) = 1/m$ in natural units; the conventional Compton wavelength $h/(mc) = 2\\pi/m$ differs by a factor of $2\\pi$).</p>\n\n<p>Its physical role in the Standard Model:</p>\n\n<ul>\n  <li><strong>Higgs sector.</strong> The Higgs field is a scalar, and after symmetry breaking the physical Higgs boson satisfies a Klein-Gordon equation (with self-interactions and gauge couplings layered on, but the kinetic operator is $\\Box + m_H^2$).</li>\n  <li><strong>Pions and other spin-0 mesons.</strong> $\\pi^\\pm,\\pi^0,K^\\pm,\\ldots$ — composite quark-antiquark states, but as effective fields they obey KG dynamics.</li>\n  <li><strong>Gauge-fixed photon and gluon propagators.</strong> Each component of $A^\\mu$ in Lorenz gauge satisfies $\\Box A^\\mu = 0$ (the massless KG equation).</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "kg-wave",
-            "title": "A 1+1d wave packet evolving",
-            "hint": "$m=0$ stays narrow; $m>0$ spreads",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "wave-m",
-                "label": "$m$ (natural units)",
-                "min": 0,
-                "max": 1.5,
-                "value": 0.6,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "slider",
-                "id": "wave-t",
-                "label": "$t$",
-                "min": 0,
-                "max": 20,
-                "value": 0,
-                "format": "separate",
-                "step": 0.1
-              }
-            ],
-            "svg": {
-              "id": "wave-svg",
-              "viewBox": "-220 -110 440 220",
-              "width": "100%",
-              "height": 240,
-              "title": "Klein-Gordon wave packet at successive times"
-            },
-            "readout": {
-              "id": "wave-out"
-            },
-            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('wave-svg');\n  const out = document.getElementById('wave-out');\n  const mIn = document.getElementById('wave-m');\n  const tIn = document.getElementById('wave-t');\n  // Initial real packet  φ(0,x) = exp(-(x-x0)²/2σ²) cos(k0 x)\n  // Integrate Re ∫ A(k) exp(i(kx − ω(k) t)) dk with ω(k)=√(k²+m²) over the full k ∈ [-3,3] axis.\n  // The Gaussian amplitude is centered at k_0 = +1.2 with σ_k = 1/σ = 0.25, so the negative-k tail is\n  // doubly-exponentially suppressed (~e^{-(2.4)² × 16/2} ≈ 10⁻¹³); in practice the packet is right-moving.\n  function packet(x, t, m){\n    const k0 = 1.2, sigma = 4.0, x0 = -8;\n    let re = 0;\n    const N = 120;\n    for(let i=0;i<N;i++){\n      const k = -3 + 6*i/N;\n      const dk = 6/N;\n      // Gaussian amplitude in k-space (FT of position-Gaussian × cosine: peaks at ±k0)\n      const A = Math.exp(-Math.pow(k - k0,2) * sigma*sigma / 2) * sigma / Math.sqrt(2*Math.PI);\n      const omega = Math.sqrt(k*k + m*m);\n      re += A * Math.cos(k*(x - x0) - omega*t) * dk;\n    }\n    return re;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const m = parseFloat(mIn.value);\n    const t = parseFloat(tIn.value);\n    const W = 200, H = 90;\n    // axes\n    svg.appendChild(SVG('line',{x1:-W,y1:0,x2:W,y2:0,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-H,x2:0,y2:H,stroke:'var(--line)','stroke-width':0.5}));\n    const lx = SVG('text',{x:W-4,y:-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lx.textContent='x'; svg.appendChild(lx);\n    const ly = SVG('text',{x:6,y:-H+12,'font-size':11,fill:'var(--mute)'}); ly.textContent='Re φ(t,x)'; svg.appendChild(ly);\n    // Sample 200 points across x ∈ [-15, 15]\n    const path = [];\n    let maxAbs = 0;\n    const samples = [];\n    for(let i=0;i<=200;i++){\n      const x = -15 + 30*i/200;\n      const p = packet(x, t, m);\n      samples.push([x,p]);\n      if(Math.abs(p) > maxAbs) maxAbs = Math.abs(p);\n    }\n    const scale = maxAbs > 0 ? (H-15)/maxAbs : 1;\n    for(let i=0;i<samples.length;i++){\n      const [x,p] = samples[i];\n      const sx = x/15 * W;\n      const sy = -p * scale;\n      path.push(`${i===0?'M':'L'}${sx.toFixed(1)} ${sy.toFixed(2)}`);\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '),fill:'none',stroke:m < 0.05 ? 'var(--yellow)' : 'var(--cyan)','stroke-width':2}));\n    // Compute width (second moment of |φ|²)\n    let s2 = 0, w = 0, mean = 0;\n    for(const [x,p] of samples){ const w2 = p*p; w += w2; mean += x*w2; }\n    mean = w > 0 ? mean / w : 0;\n    for(const [x,p] of samples){ const w2 = p*p; s2 += (x-mean)*(x-mean)*w2; }\n    s2 = w > 0 ? Math.sqrt(s2/w) : 0;\n    out.textContent = `m = ${m.toFixed(2)}    t = ${t.toFixed(1)}    centroid ⟨x⟩ ≈ ${mean.toFixed(2)}    width σ_x ≈ ${s2.toFixed(2)}    ${m < 0.05 ? 'massless: shape preserved, group velocity = 1 (light-cone propagation)' : 'massive: dispersive — packet spreads because v_g(k) = k/√(k²+m²) depends on k'}`;\n  }\n  mIn.addEventListener('input', draw);\n  tIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "kg-wave"
+          "html": "<section id=\"equation\">\n<h2>2. The same equation for every observer</h2>\n<p>A law of relativity must look the same for all observers who move with constant speed. Another observer sees another frequency and another wave number, because a siren that comes towards us sounds higher. In the figure we see a wave with $\\omega=2$ and $k=1$. What do the others see? The yellow point is our wave, and the green point is the same wave for an observer with the speed $v$ to the right.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "field-planes",
+          "params": {
+            "widgetId": "w-kg-frames",
+            "title": "One wave for many observers",
+            "hint": "choose the speed of the observer",
+            "figure": "frames",
+            "controls": "<div class=\"row\"><label for=\"fr-v\">$v$</label><input id=\"fr-v\" type=\"range\" min=\"-4\" max=\"9\" step=\"1\" value=\"0\" aria-label=\"The speed of the observer, in tenths\"><span id=\"fr-v-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The phase $kx-\\omega t$ counts the crests. All observers must find the same phase at the same event. With the <a href=\"./special-relativity.html#lorentz\">formulas of Lorentz</a> for $x$ and $t$ this gives\n<p style=\"text-align:center\">$\\displaystyle \\omega'=\\frac{\\omega-vk}{\\sqrt{1-v^2}},\\qquad k'=\\frac{k-v\\omega}{\\sqrt{1-v^2}}.$</p>\nSo $(\\omega,k)$ changes in the same way as $(t,x)$, and $\\omega'^2-k'^2=\\omega^2-k^2$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $\\varphi$ satisfies the equation of Klein and Gordon for one observer, it satisfies the same equation with the same $m$ for every other observer.</div>\n<p><strong>Proof.</strong> We write $\\gamma=\\frac1{\\sqrt{1-v^2}}$. From $t'=\\gamma(t-vx)$ and $x'=\\gamma(x-vt)$ the chain rule gives\n<p style=\"text-align:center\">$\\displaystyle \\partial_t=\\gamma(\\partial_{t'}-v\\,\\partial_{x'}),\\qquad\\partial_x=\\gamma(\\partial_{x'}-v\\,\\partial_{t'}).$</p>\nWe square both and subtract. The mixed terms cancel, and the others give\n<p style=\"text-align:center\">$\\displaystyle \\partial_t^2-\\partial_x^2=\\gamma^2(1-v^2)\\bigl(\\partial_{t'}^2-\\partial_{x'}^2\\bigr)=\\partial_{t'}^2-\\partial_{x'}^2.$</p>\nThe directions $y$ and $z$ do not change. And $\\varphi$ is only a number at each event, so both observers find the same value. $\\square$</p>\n<p>The operator $\\Box=\\partial_t^2-\\Delta$ is called the <strong>wave operator</strong>, and the equation is short: $(\\Box+m^2)\\varphi=0$. For $m=0$ it is the <a href=\"./partial-differential-equations.html#wave\">wave equation</a>. A field that has just one number at each event, the same for all observers, is called a <strong>scalar</strong> field. Its particles have no spin. Pions and the Higgs particle are of this kind. An electron has a spin, and it needs <a href=\"./dirac-equation.html\">another equation</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -135,11 +109,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./klein-gordon-equation.html#current\">Klein-Gordon equation</a> · Conserved current and the probability problem</div>\n    <div><a href=\"./klein-gordon-equation.html#non-rel-limit\">Klein-Gordon equation</a> · Non-relativistic limit and applications</div>\n    <div><a href=\"./klein-gordon-equation.html#plane-waves\">Klein-Gordon equation</a> · Plane-wave solutions and the dispersion relation</div>\n    <div><a href=\"./quantum-field-theory.html#canonical-quantization\">Quantum field theory</a> · From classical fields to operator-valued distributions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./klein-gordon-equation.html#plane-waves\">Klein-Gordon equation</a> · Phase speed and group speed</div>\n    <div><a href=\"./klein-gordon-equation.html#non-rel-limit\">Klein-Gordon equation</a> · Slow particles</div>\n    <div><a href=\"./klein-gordon-equation.html#current\">Klein-Gordon equation</a> · The conserved charge</div>\n    <div><a href=\"./quantum-field-theory.html#canonical-quantization\">Quantum field theory</a> · From classical fields to operator-valued distributions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -148,58 +130,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"plane-waves\">\n<h2>3. Plane-wave solutions and the dispersion relation</h2>\n\n<p>Substitute the plane-wave ansatz $\\phi(t,\\vec x) = e^{-i(Et - \\vec p\\cdot\\vec x)}$ (in natural units, $\\hbar=c=1$). Both derivatives in $\\Box + m^2$ act diagonally:</p>\n\n$$(-E^2 + |\\vec p|^2 + m^2)\\,e^{-i(Et - \\vec p\\cdot\\vec x)} \\;=\\; 0,$$\n\n<p>so $\\phi$ is a solution iff</p>\n\n$$\\boxed{\\;E^2 \\;=\\; |\\vec p|^2 + m^2.\\;}$$\n\n<p>This is the relativistic energy-momentum relation, recovered as the dispersion relation of the field. There are <em>two</em> branches:</p>\n\n$$E_{\\pm}(\\vec p) \\;=\\; \\pm\\sqrt{|\\vec p|^2 + m^2}.$$\n\n<p>The positive branch is the expected one: its $\\vec p\\to 0$ limit is $E = m$ (rest energy), and for small $|\\vec p|$ it expands as $E \\approx m + |\\vec p|^2/(2m)$ — the rest energy plus Newtonian kinetic energy. The negative branch is <em>not</em> spurious and cannot be discarded: any Lorentz-invariant field satisfying a second-order equation has both. We come back to it in §4.</p>\n\n<p>Two velocities live on the dispersion curve. The <strong>phase velocity</strong> $v_\\phi = E/|\\vec p|$ exceeds $1$ for any massive mode ($v_\\phi > c$); the <strong>group velocity</strong> at which a wave packet's centroid moves is</p>\n\n$$v_g \\;=\\; \\frac{dE}{d|\\vec p|} \\;=\\; \\frac{|\\vec p|}{\\sqrt{|\\vec p|^2+m^2}} \\;=\\; \\frac{|\\vec p|}{E} \\;<\\; 1.$$\n\n<p>The faster-than-light phase velocity is harmless because it carries no information — only modulations of an envelope can encode signals, and those propagate at $v_g < c$. This is the same disclaimer that sustains $|v|&lt;c$ for matter and information in special relativity.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "kg-disp",
-            "title": "Dispersion relation $E^2 = p^2 + m^2$",
-            "hint": "slide $m$; both branches plotted; group velocity at a marker",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "disp-m",
-                "label": "$m$ (natural units)",
-                "min": 0,
-                "max": "2.0",
-                "value": 0.8,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "slider",
-                "id": "disp-p",
-                "label": "$p$",
-                "min": -3,
-                "max": 3,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.05
-              }
-            ],
-            "svg": {
-              "id": "disp-svg",
-              "viewBox": "-220 -130 440 260",
-              "width": "100%",
-              "height": 280,
-              "title": "Klein-Gordon dispersion E² = p² + m²"
-            },
-            "readout": {
-              "id": "disp-out"
-            },
-            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('disp-svg');\n  const out = document.getElementById('disp-out');\n  const mIn = document.getElementById('disp-m');\n  const pIn = document.getElementById('disp-p');\n  const W = 200, H = 110;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const m = parseFloat(mIn.value);\n    const p = parseFloat(pIn.value);\n    // axes\n    svg.appendChild(SVG('line',{x1:-W,y1:0,x2:W,y2:0,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-H,x2:0,y2:H,stroke:'var(--line)','stroke-width':1}));\n    const lx = SVG('text',{x:W-4,y:-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lx.textContent='p'; svg.appendChild(lx);\n    const ly = SVG('text',{x:6,y:-H+12,'font-size':11,fill:'var(--mute)'}); ly.textContent='E'; svg.appendChild(ly);\n    // hyperbolae E = ±√(p² + m²)  — define scales first so the light cone uses the same slope\n    // px per unit of E: the largest energy, √(3² + 2²) at both sliders' ends, reaches 115 px, inside the ±130 frame.\n    const E_to_y = 115/Math.sqrt(13);\n    const p_to_x = W/3.0; // px per unit of p, since slider range is [-3,3]\n    // light cone E = ±|p|, drawn with the same y/x scale as the hyperbolae so the curves' asymptotes match\n    const cone_dy = W * (E_to_y / p_to_x);\n    svg.appendChild(SVG('line',{x1:-W,y1: cone_dy,x2:W,y2:-cone_dy,stroke:'var(--yellow)','stroke-dasharray':'3 3','stroke-width':1,'stroke-opacity':.6}));\n    svg.appendChild(SVG('line',{x1:-W,y1:-cone_dy,x2:W,y2: cone_dy,stroke:'var(--yellow)','stroke-dasharray':'3 3','stroke-width':1,'stroke-opacity':.6}));\n    const tly = SVG('text',{x:W-4,y:-cone_dy+14,'text-anchor':'end','font-size':11,fill:'var(--yellow)'}); tly.textContent='|E| = |p| (m = 0)'; svg.appendChild(tly);\n    const upPath = [], dnPath = [];\n    for(let i=0;i<=200;i++){\n      const pp = -3 + 6*i/200;\n      const E = Math.sqrt(pp*pp + m*m);\n      const sx = pp * p_to_x;\n      const sy_up = -E * E_to_y;\n      const sy_dn =  E * E_to_y;\n      upPath.push(`${i===0?'M':'L'}${sx.toFixed(1)} ${sy_up.toFixed(1)}`);\n      dnPath.push(`${i===0?'M':'L'}${sx.toFixed(1)} ${sy_dn.toFixed(1)}`);\n    }\n    svg.appendChild(SVG('path',{d:upPath.join(' '),fill:'none',stroke:'var(--cyan)','stroke-width':2.2}));\n    svg.appendChild(SVG('path',{d:dnPath.join(' '),fill:'none',stroke:'var(--pink)','stroke-width':2.2,'stroke-dasharray':'5 3'}));\n    // mass gap labels\n    if(m > 0.02){\n      svg.appendChild(SVG('line',{x1:-3,y1:-m*E_to_y,x2:3,y2:-m*E_to_y,stroke:'var(--cyan)','stroke-width':1.4}));\n      svg.appendChild(SVG('line',{x1:-3,y1: m*E_to_y,x2:3,y2: m*E_to_y,stroke:'var(--pink)','stroke-width':1.4}));\n      const gap = SVG('text',{x:8,y:-m*E_to_y+4,'font-size':10,fill:'var(--cyan)'}); gap.textContent=`+m`; svg.appendChild(gap);\n      const gap2 = SVG('text',{x:8,y: m*E_to_y+4,'font-size':10,fill:'var(--pink)'}); gap2.textContent=`−m`; svg.appendChild(gap2);\n    }\n    // current marker on positive branch\n    const E = Math.sqrt(p*p + m*m);\n    const vg = p / E;\n    const sx = p * p_to_x;\n    const sy_up = -E * E_to_y;\n    svg.appendChild(SVG('circle',{cx:sx,cy:sy_up,r:5,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1}));\n    const sy_dn =  E * E_to_y;\n    svg.appendChild(SVG('circle',{cx:sx,cy:sy_dn,r:5,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1}));\n    // Tangent slope marker (group velocity)\n    const dx = 22;\n    const tang_dy = -vg * dx * (E_to_y / p_to_x);\n    svg.appendChild(SVG('line',{x1:sx-dx,y1:sy_up-tang_dy,x2:sx+dx,y2:sy_up+tang_dy,stroke:'var(--green)','stroke-width':1.8}));\n    // legend\n    const lg = SVG('g',{transform:`translate(${-W+10},${-H+8})`});\n    lg.appendChild(SVG('line',{x1:0,y1:0,x2:18,y2:0,stroke:'var(--cyan)','stroke-width':2}));\n    const lg1 = SVG('text',{x:24,y:4,'font-size':11,fill:'var(--cyan)'}); lg1.textContent='E = +√(p²+m²)'; lg.appendChild(lg1);\n    lg.appendChild(SVG('line',{x1:0,y1:14,x2:18,y2:14,stroke:'var(--pink)','stroke-dasharray':'5 3','stroke-width':2}));\n    const lg2 = SVG('text',{x:24,y:18,'font-size':11,fill:'var(--pink)'}); lg2.textContent='E = −√(p²+m²)'; lg.appendChild(lg2);\n    lg.appendChild(SVG('line',{x1:0,y1:28,x2:18,y2:28,stroke:'var(--green)','stroke-width':1.8}));\n    const lg3 = SVG('text',{x:24,y:32,'font-size':11,fill:'var(--green)'}); lg3.textContent='tangent = v_g'; lg.appendChild(lg3);\n    svg.appendChild(lg);\n    // Guards: v_φ diverges as p → 0 (prefer em-dash to giant numbers); v_g undefined when E = 0 (m = p = 0).\n    const small_p = Math.abs(p) < 1e-3 * Math.max(m, 1e-3);\n    const v_phi_str = small_p ? '— (v_φ → ∞ as p → 0)' : (E / Math.abs(p)).toFixed(3);\n    const v_g_str = E < 1e-6 ? '—' : vg.toFixed(3);\n    out.textContent = `m = ${m.toFixed(2)}    p = ${p.toFixed(2)}    E₊ = +${E.toFixed(3)}   E₋ = −${E.toFixed(3)}    v_g = p/E = ${v_g_str} (always |v_g| < 1)    v_φ = E/|p| = ${v_phi_str} (≥ 1 for massive modes; carries no info)`;\n  }\n  mIn.addEventListener('input', draw);\n  pIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "kg-disp"
+          "html": "<section id=\"plane-waves\">\n<h2>3. The speed of a crest and the speed of a particle</h2>\n<p>In the wave $\\cos(kx-\\omega t)$ a crest moves with the speed $\\frac\\omega k$. Because $\\omega=\\sqrt{k^2+m^2}\\gt k$, this is faster than light! Can we send a message with it?</p>\n<p>A single wave is the same everywhere. It has no beginning, so it carries no message. For a message we need a group of waves that is large only near one place. We build it from many waves with wave numbers near $k$. The green <strong>hill</strong> in the figure is the size of the group, and the blue curve is its real part. The mass is $3$. One dot follows a crest, the other one the middle of the hill.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "field-planes",
+          "params": {
+            "widgetId": "w-kg-packet",
+            "title": "A crest and the hill around it",
+            "hint": "choose $k$ and let the time run",
+            "figure": "packet",
+            "controls": "<div class=\"row\"><label for=\"gr-k\">$k$</label><input id=\"gr-k\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"16\" aria-label=\"The wave number k, in quarters\"><span id=\"gr-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gr-t\">time</label><input id=\"gr-t\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"0\" aria-label=\"The time, in quarters\"><span id=\"gr-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The crests run through the hill from the back to the front. There they become small and vanish.</p>\n<div class=\"ok\"><strong>Two speeds.</strong> For a group of waves with wave numbers near $k$, a crest moves with the <strong>phase speed</strong> $\\frac\\omega k$ and the hill with the <strong>group speed</strong>\n<p style=\"text-align:center\">$\\displaystyle v=\\frac{d\\omega}{dk}=\\frac k{\\sqrt{k^2+m^2}}=\\frac k\\omega=\\frac pE.$</p>\nThis is the speed of a particle with the momentum $p$ and the energy $E$. For $m\\gt0$ it is below $1$, and the product of the two speeds is $1$.</div>\n<p><strong>Why the hill moves like this.</strong> Take two waves with the wave numbers $k\\pm\\delta$ and the frequencies $\\omega\\pm\\varepsilon$. Then\n<p style=\"text-align:center\">$\\displaystyle \\cos\\bigl((k+\\delta)x-(\\omega+\\varepsilon)t\\bigr)+\\cos\\bigl((k-\\delta)x-(\\omega-\\varepsilon)t\\bigr)=2\\cos(\\delta x-\\varepsilon t)\\cos(kx-\\omega t).$</p>\nThe last factor has the crests. The factor before it is the slow change of the size, and it moves with the speed $\\frac\\varepsilon\\delta$. For small $\\delta$ this is nearly $\\frac{d\\omega}{dk}$. In a group of many waves the same holds for every pair near $k$. The speeds of the pairs differ a little, so the hill also gets wider with time.</p>\n<p>That nothing at all is faster than light needs one more argument, because the hill has thin tails on both sides. It is this theorem: if $\\varphi$ and $\\partial_t\\varphi$ are $0$ outside of an interval $[a,b]$ at the time $0$, then $\\varphi$ is $0$ outside of $[a-t,b+t]$ at the time $t\\gt0$. The proof is the same as for the <a href=\"./partial-differential-equations.html#wave\">wave equation</a>. The energy $\\frac12\\int(\\varphi_t^2+\\varphi_x^2+m^2\\varphi^2)dx$ outside of the interval cannot grow, because no energy flows faster than light.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -208,11 +166,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./klein-gordon-equation.html#negative-energy\">Klein-Gordon equation</a> · Negative-energy solutions and antiparticles</div>\n    <div><a href=\"./klein-gordon-equation.html#non-rel-limit\">Klein-Gordon equation</a> · Non-relativistic limit and applications</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./klein-gordon-equation.html#negative-energy\">Klein-Gordon equation</a> · Negative frequencies and antiparticles</div>\n    <div><a href=\"./klein-gordon-equation.html#non-rel-limit\">Klein-Gordon equation</a> · Slow particles</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -221,52 +187,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"negative-energy\">\n<h2>4. Negative-energy solutions and antiparticles</h2>\n\n<p>The negative branch $E_{-}(\\vec p) = -\\sqrt{|\\vec p|^2 + m^2}$ initially looks pathological. A particle with arbitrarily negative energy could keep emitting photons and tumble down forever; the spectrum has no minimum. In single-particle quantum mechanics this is fatal — yet the equation insists those modes are present, because a second-order PDE in time has a two-dimensional space of initial-data choices $(\\phi(0,\\vec x),\\,\\partial_t\\phi(0,\\vec x))$.</p>\n\n<p>The <strong>Feynman-Stückelberg reinterpretation</strong> repairs the spectrum without amputating the equation. Pick a negative-energy plane wave</p>\n\n$$\\phi_{-}(x) \\;=\\; e^{-i(-E)t + i\\vec p\\cdot\\vec x} \\;=\\; e^{+i(Et - \\vec p\\cdot\\vec x)},\\qquad E = +\\sqrt{|\\vec p|^2+m^2} > 0,$$\n\n<p>and read off the right-hand side: it is the complex conjugate of a positive-energy plane wave with reversed 3-momentum. Stückelberg (1941) and Feynman (1948) reinterpret this mode as a <em>positive-energy antiparticle</em> propagating with reversed 4-momentum — same mass, opposite charge, opposite direction in time relative to the original. With this reading the spectrum is bounded below by $E = +m$ for every species (particle <em>or</em> antiparticle), and the field $\\phi$ creates particles while $\\phi^*$ creates antiparticles. For a real-valued KG field, particle = antiparticle (the $\\pi^0$ is its own antiparticle); for a complex-valued field, the $U(1)$ phase symmetry distinguishes them (the $\\pi^\\pm$ pair).</p>\n\n<p>This is one of the first cases in physics where antimatter falls out of mathematics rather than experiment: Klein and Gordon wrote down the equation in 1926, the negative branch was problematic for years, and Feynman-Stückelberg's reinterpretation predated by decades the routine experimental confirmation of antimatter as a generic feature of relativistic quantum systems. (Dirac's 1928 hole-theory argument got there first for spin-$\\tfrac12$, but the KG reinterpretation generalizes cleanly to all spins.)</p>\n\n"
+          "html": "<section id=\"negative-energy\">\n<h2>4. Two solutions for each wave number</h2>\n<p>For the equation of Schrödinger, the wave at the time $0$ fixes the whole future. Here this is not enough. The string with springs needs a start position <em>and</em> a start velocity, because the equation has two derivatives in time.</p>\n<p>We take one wave number $k$ and look at the place $x=0$. With $\\omega=\\sqrt{k^2+m^2}$ there are two waves with this $k$. At our place they give\n<p style=\"text-align:center\">$\\displaystyle \\varphi(t)=a\\,e^{-i\\omega t}+b\\,e^{i\\omega t}.$</p>\nIn the complex plane this is a sum of two arrows. The arrow $a$ turns clockwise and the arrow $b$ counter-clockwise. In the figure the start value is always $\\varphi(0)=1$. The number $r$ gives the start velocity $\\varphi'(0)=-r\\,i\\omega$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "field-planes",
           "params": {
-            "widgetId": "kg-anti",
-            "title": "Particle ↔ antiparticle: 4-momentum flip",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "anti-toggle",
-                    "label": "Read as: <span id=\"anti-label\">positive-energy particle</span>"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "anti-svg",
-                "viewBox": "-180 -130 360 260",
-                "width": "100%",
-                "height": 280,
-                "titleText": "4-momentum flip under Feynman-Stückelberg reinterpretation"
-              },
-              {
-                "kind": "readout",
-                "id": "anti-out"
-              }
-            ],
-            "hint": "click to swap interpretation; same mode, two readings",
-            "bodyScript": "  const svg = document.getElementById('anti-svg');\n  const out = document.getElementById('anti-out');\n  const btn = document.getElementById('anti-toggle');\n  const lbl = document.getElementById('anti-label');\n  let particle = true; // true = positive-energy particle reading; false = antiparticle reading\n  const W = 150, H = 110;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axes: horizontal = p_x, vertical = E (energy axis, up = +)\n    svg.appendChild(SVG('line',{x1:-W,y1:0,x2:W,y2:0,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-H,x2:0,y2:H,stroke:'var(--line)','stroke-width':1}));\n    const lx = SVG('text',{x:W-4,y:-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lx.textContent='pₓ'; svg.appendChild(lx);\n    const ly = SVG('text',{x:6,y:-H+12,'font-size':11,fill:'var(--mute)'}); ly.textContent='E'; svg.appendChild(ly);\n    const lyn = SVG('text',{x:6,y:H-4,'font-size':11,fill:'var(--mute)'}); lyn.textContent='−E'; svg.appendChild(lyn);\n    // mass shells\n    const E_to_y = 30, p_to_x = 50;\n    const upPath = [], dnPath = [];\n    for(let i=0;i<=200;i++){\n      const pp = -3 + 6*i/200;\n      const Em = Math.sqrt(pp*pp + 1.0);\n      upPath.push(`${i===0?'M':'L'}${(pp*p_to_x).toFixed(1)} ${(-Em*E_to_y).toFixed(1)}`);\n      dnPath.push(`${i===0?'M':'L'}${(pp*p_to_x).toFixed(1)} ${( Em*E_to_y).toFixed(1)}`);\n    }\n    svg.appendChild(SVG('path',{d:upPath.join(' '),fill:'none',stroke:'var(--cyan)','stroke-width':1.6,'stroke-opacity':.7}));\n    svg.appendChild(SVG('path',{d:dnPath.join(' '),fill:'none',stroke:'var(--pink)','stroke-width':1.6,'stroke-opacity':.7,'stroke-dasharray':'5 3'}));\n    // 4-momentum arrow\n    const p_x = 1.0, E0 = Math.sqrt(p_x*p_x + 1.0);\n    const tip = particle ? [p_x*p_to_x, -E0*E_to_y] : [-p_x*p_to_x, E0*E_to_y];\n    const color = particle ? 'var(--cyan)' : 'var(--pink)';\n    ensureArrow(svg,'anti-arr',color);\n    svg.appendChild(SVG('line',{x1:0,y1:0,x2:tip[0],y2:tip[1],stroke:color,'stroke-width':2.6,'marker-end':'url(#anti-arr)'}));\n    // Annotations\n    const ann = SVG('text',{x:tip[0]+10,y:tip[1]-2,'font-size':12,fill:color,'font-weight':600});\n    ann.textContent = particle ? 'p^μ = (+E, +pₓ)' : 'p^μ = (−E, −pₓ) ≡ antiparticle (+E, +pₓ) in reverse';\n    svg.appendChild(ann);\n    // label both shells\n    const cyL = SVG('text',{x:W-6,y:-E0*E_to_y - 4,'text-anchor':'end','font-size':10,fill:'var(--cyan)'}); cyL.textContent='+E branch (particle)'; svg.appendChild(cyL);\n    const pkL = SVG('text',{x:W-6,y: E0*E_to_y + 14,'text-anchor':'end','font-size':10,fill:'var(--pink)'}); pkL.textContent='−E branch (negative-energy mode)'; svg.appendChild(pkL);\n    out.textContent = particle\n      ? 'Reading the mode as a positive-energy PARTICLE:  p^μ = (+E, +pₓ).  Energy bounded below by +m.  Charge = +q (say).'\n      : 'Reading the SAME mode as an ANTIPARTICLE travelling in the reversed direction:  p^μ = (−E, −pₓ).  Equivalent to a positive-energy antiparticle with (+E, +pₓ) and opposite charge −q.  Spectrum stays bounded below.';\n  }\n  btn.addEventListener('click', () => {\n    particle = !particle;\n    lbl.textContent = particle ? 'positive-energy particle' : 'positive-energy antiparticle (Stückelberg)';\n    draw();\n  });\n  draw();"
+            "widgetId": "w-kg-turn",
+            "title": "One start value and many motions",
+            "hint": "choose the start velocity $r$ and the time",
+            "figure": "turn",
+            "controls": "<div class=\"row\"><label for=\"tu-r\">$r$</label><input id=\"tu-r\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The start velocity r, in quarters\"><span id=\"tu-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"tu-t\">time</label><input id=\"tu-t\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"2\" aria-label=\"The time, in parts of a turn\"><span id=\"tu-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "kg-anti"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For a wave number $k$ and $\\omega=\\sqrt{k^2+m^2}\\gt0$, the start values $\\varphi(0)$ and $\\varphi'(0)$ determine the solution, and\n<p style=\"text-align:center\">$\\displaystyle a=\\frac12\\Bigl(\\varphi(0)+\\frac{i}{\\omega}\\varphi'(0)\\Bigr),\\qquad b=\\frac12\\Bigl(\\varphi(0)-\\frac i\\omega\\varphi'(0)\\Bigr).$</p></div>\n<p><strong>Proof.</strong> For a fixed $k$ the equation says $\\varphi''=-\\omega^2\\varphi$. Its solutions are the sums $ae^{-i\\omega t}+be^{i\\omega t}$. At the time $0$ this gives $a+b=\\varphi(0)$ and $-i\\omega(a-b)=\\varphi'(0)$, so $a-b=\\frac i\\omega\\varphi'(0)$. $\\square$</p>\n<h3>A particle with negative energy?</h3>\n<p>The wave $e^{i(kx+\\omega t)}$ has the frequency $-\\omega$. By the rule $E=\\omega$ its particle would have the energy $-\\sqrt{k^2+m^2}$. This cannot be right. Such a particle could give away energy without end. And we cannot simply forbid these waves. Real waves such as $\\cos(kx-\\omega t)$ need both parts, and a force can turn a wave of the first kind into a mix of both.</p>\n<p>The way out begins with a small observation. The complex conjugate of a solution is again a solution, and\n<p style=\"text-align:center\">$\\displaystyle \\overline{e^{i(kx+\\omega t)}}=e^{i(-kx-\\omega t)}.$</p>\nOn the right is a usual wave with positive frequency and the wave number $-k$. So we read a wave with negative frequency as the conjugate of the wave of <em>another</em> particle with positive energy. This is the <strong>antiparticle</strong>. It has the same mass and the opposite charge. Stückelberg (1941) and Feynman (1949) described it as a particle that runs backwards in time. The pions $\\pi^+$ and $\\pi^-$ are such a pair. A field with real values equals its conjugate. Its particle is its own antiparticle, like the pion $\\pi^0$.</p>\n<p>In <a href=\"./quantum-field-theory.html#canonical-quantization\">quantum field theory</a> this is more than a way of reading. There $\\varphi$ is an operator. Its part with $e^{-i\\omega t}$ removes a particle, and its part with $e^{i\\omega t}$ makes an antiparticle. All energies are positive.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -275,11 +223,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirac-equation.html#antiparticles\">Dirac equation</a> · Negative-energy sea and the prediction of antimatter</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -288,58 +244,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"current\">\n<h2>5. Conserved current and the probability problem</h2>\n\n<p>For a complex KG field $\\phi$, multiply the equation by $\\phi^*$ and subtract its conjugate to obtain</p>\n\n$$\\partial_\\mu\\,j^\\mu \\;=\\; 0,\\qquad\\text{where}\\qquad j^\\mu \\;=\\; i\\bigl(\\phi^*\\,\\partial^\\mu\\phi - \\phi\\,\\partial^\\mu\\phi^*\\bigr).$$\n\n<p>So $j^\\mu$ is a conserved 4-current — exactly what one would hope to use as a probability current, by analogy with $j^\\mu_\\text{Schr.} = (|\\psi|^2,\\,\\tfrac{1}{2mi}(\\psi^*\\nabla\\psi - \\psi\\nabla\\psi^*))$ in the non-relativistic theory. The catch is the time component:</p>\n\n$$j^0 \\;=\\; i\\bigl(\\phi^*\\,\\partial_t\\phi - \\phi\\,\\partial_t\\phi^*\\bigr).$$\n\n<p>Unlike $|\\psi|^2$ in the Schrödinger theory, this is <em>not</em> positive-definite. Take a superposition</p>\n\n$$\\phi(t,x) \\;=\\; A\\,e^{-i(Et-px)} + B\\,e^{+i(Et-px)}\\quad\\text{(positive- + negative-energy)};$$\n\n<p>then $j^0$ contains an interference term $2E\\bigl(|A|^2 - |B|^2\\bigr) + \\text{cross terms}$ that flips sign when $|B| > |A|$. A probability density cannot be negative, so $j^0$ disqualifies itself as a single-particle probability density.</p>\n\n<p>This was a real obstacle in the 1930s and forced the move from \"single-particle wavefunction\" to <strong>quantum field theory</strong>. The resolution: promote $\\phi$ to an operator-valued field on a Fock space, define creation/annihilation operators $a_{\\vec p}, b_{\\vec p}^\\dagger$ for particles and antiparticles, and reinterpret $j^\\mu$ not as a probability current but as a <strong>conserved charge current</strong> — particle number minus antiparticle number, weighted by the $U(1)$ charge. With this reading $j^0$ is allowed to be negative, and indeed must be: a region populated by antiparticles carries the opposite charge density of one populated by particles. The Schrödinger probability interpretation survives only in the non-relativistic limit where the negative branch decouples (§6).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "kg-curr",
-            "title": "$j^0$ for a $\\phi_+ + \\phi_-$ superposition",
-            "hint": "slide the relative weight; watch $j^0$ go negative",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "curr-r",
-                "label": "$|B|/|A|$ — antiparticle weight",
-                "min": 0,
-                "max": 2,
-                "value": 0.6,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "slider",
-                "id": "curr-phi",
-                "label": "relative phase $\\arg(B/A)$",
-                "min": 0,
-                "max": 6.28,
-                "value": 0,
-                "format": "separate",
-                "step": 0.02
-              }
-            ],
-            "svg": {
-              "id": "curr-svg",
-              "viewBox": "-220 -110 440 220",
-              "width": "100%",
-              "height": 240,
-              "title": "j^0 for a Klein-Gordon superposition"
-            },
-            "readout": {
-              "id": "curr-out"
-            },
-            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('curr-svg');\n  const out = document.getElementById('curr-out');\n  const rIn = document.getElementById('curr-r');\n  const phiIn = document.getElementById('curr-phi');\n  const W = 200, H = 90;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const r = parseFloat(rIn.value);    // |B|/|A|\n    const ph = parseFloat(phiIn.value);\n    // Two distinct-momentum modes: p_+ = +1 (positive-energy branch), p_- = -0.4 (negative-energy branch).\n    // φ = A e^{-i(E_+ t - p_+ x)} + B e^{-i(E_- t - p_- x)}, A = 1, B = r e^{i ph}, m = 1, t = 0.\n    // E_+ = +√(p_+² + m²),  E_- = −√(p_-² + m²)  (negative-energy branch carries minus sign).\n    // At t = 0:  φ(0,x) = e^{i p_+ x} + r e^{i(ph + p_- x)}\n    //           ∂t φ(0,x) = -i E_+ e^{i p_+ x}  + (-i E_-) r e^{i(ph + p_- x)}\n    // j^0 = -2 Im(φ* ∂t φ); cross-terms now ∝ cos((p_+ − p_-)x − ph) (E_+ + E_-) — explicit x and φ dependence.\n    const m = 1.0;\n    const p_plus = 1.0, p_minus = -0.4;\n    const E_plus = Math.sqrt(p_plus*p_plus + m*m);\n    const E_minus = -Math.sqrt(p_minus*p_minus + m*m);\n    // axes\n    svg.appendChild(SVG('line',{x1:-W,y1:0,x2:W,y2:0,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:0,y1:-H,x2:0,y2:H,stroke:'var(--line)','stroke-width':0.5}));\n    const lx = SVG('text',{x:W-4,y:-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lx.textContent='x'; svg.appendChild(lx);\n    const ly = SVG('text',{x:6,y:-H+12,'font-size':11,fill:'var(--mute)'}); ly.textContent='j⁰(x)'; svg.appendChild(ly);\n    const path = [];\n    let minJ = Infinity, maxJ = -Infinity;\n    const samples = [];\n    for(let i=0;i<=200;i++){\n      const x = -10 + 20*i/200;\n      // φ(0,x): real and imaginary parts\n      const A_re = Math.cos(p_plus*x),  A_im = Math.sin(p_plus*x);\n      const B_re = r*Math.cos(ph + p_minus*x), B_im = r*Math.sin(ph + p_minus*x);\n      const phi_re = A_re + B_re, phi_im = A_im + B_im;\n      // ∂t φ at t = 0:\n      //   -i E_+ (cos(p_+ x) + i sin(p_+ x))    → re =  E_+ sin(p_+ x),   im = -E_+ cos(p_+ x)\n      //   -i E_- r (cos(ph + p_- x) + i sin(.)) → re =  E_- r sin(.),     im = -E_- r cos(.)\n      const dt_re = E_plus*Math.sin(p_plus*x) + E_minus*r*Math.sin(ph + p_minus*x);\n      const dt_im = -E_plus*Math.cos(p_plus*x) - E_minus*r*Math.cos(ph + p_minus*x);\n      // j^0 = -2 Im(φ* ∂t φ) = -2 (phi_re * dt_im - phi_im * dt_re)\n      const j0 = -2*(phi_re*dt_im - phi_im*dt_re);\n      samples.push([x, j0]);\n      if(j0 < minJ) minJ = j0;\n      if(j0 > maxJ) maxJ = j0;\n    }\n    const range = Math.max(Math.abs(minJ), Math.abs(maxJ), 1);\n    const scale = (H-10)/range;\n    for(let i=0;i<samples.length;i++){\n      const [x,j0] = samples[i];\n      const sx = x/10 * W;\n      const sy = -j0 * scale;\n      path.push(`${i===0?'M':'L'}${sx.toFixed(1)} ${sy.toFixed(2)}`);\n    }\n    // shade where j^0 < 0\n    const shade = [];\n    let inNeg = false;\n    for(let i=0;i<samples.length;i++){\n      const [x,j0] = samples[i];\n      const sx = x/10 * W;\n      const sy = -j0 * scale;\n      if(j0 < 0){\n        if(!inNeg){ shade.push(`M${sx.toFixed(1)} 0`); inNeg = true; }\n        shade.push(`L${sx.toFixed(1)} ${sy.toFixed(2)}`);\n      } else if(inNeg){\n        const sxprev = i > 0 ? samples[i-1][0]/10*W : sx;\n        shade.push(`L${sxprev.toFixed(1)} 0 Z`);\n        inNeg = false;\n      }\n    }\n    if(inNeg){\n      const lastSx = samples[samples.length-1][0]/10*W;\n      shade.push(`L${lastSx.toFixed(1)} 0 Z`);\n    }\n    if(shade.length){\n      svg.appendChild(SVG('path',{d:shade.join(' '),fill:'var(--pink)','fill-opacity':'0.18',stroke:'none'}));\n    }\n    svg.appendChild(SVG('path',{d:path.join(' '),fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // baseline\n    svg.appendChild(SVG('line',{x1:-W,y1:0,x2:W,y2:0,stroke:'var(--mute)','stroke-width':0.5,'stroke-dasharray':'2 3'}));\n    const negLabel = minJ < -0.05 ? `j⁰ < 0 over part of x — pink shading.  Cannot be a probability density.`\n                                  : `j⁰ ≥ 0 everywhere here — increase the antiparticle weight or twist the phase to tip it negative.`;\n    out.textContent = `|B|/|A| = ${r.toFixed(2)}    arg(B/A) = ${ph.toFixed(2)}    p_+ = ${p_plus.toFixed(2)}, p_- = ${p_minus.toFixed(2)}, m = ${m.toFixed(2)}    E_+ = ${E_plus.toFixed(3)}, E_- = ${E_minus.toFixed(3)}    min j⁰ = ${minJ.toFixed(2)}    max j⁰ = ${maxJ.toFixed(2)}    ${negLabel}`;\n  }\n  rIn.addEventListener('input', draw);\n  phiIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "kg-curr"
+          "html": "<section id=\"current\">\n<h2>5. A density that can be negative</h2>\n<p>For the equation of Schrödinger $|\\psi|^2$ is the density of a chance, because its integral stays $1$. What is the density here? The integral of $|\\varphi|^2$ is not constant. In the figure above the value ran on an ellipse, and its size changed. But we can use the same trick as for the <a href=\"./schrodinger-equation.html#time-dep\">equation of Schrödinger</a> and look for a conserved quantity.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\varphi$ be a solution, and\n<p style=\"text-align:center\">$\\displaystyle \\rho=i\\Bigl(\\overline\\varphi\\,\\frac{\\partial\\varphi}{\\partial t}-\\varphi\\,\\frac{\\partial\\overline\\varphi}{\\partial t}\\Bigr),\\qquad j=-i\\bigl(\\overline\\varphi\\,\\nabla\\varphi-\\varphi\\,\\nabla\\overline\\varphi\\bigr).$</p>\nThen $\\frac{\\partial\\rho}{\\partial t}+\\operatorname{div}j=0$. If $\\varphi$ is small far outside, the integral of $\\rho$ over the whole space does not change with time.</div>\n<p><strong>Proof.</strong> In the derivative of $\\rho$ the products of two first derivatives cancel. The rest is $i(\\overline\\varphi\\,\\varphi_{tt}-\\varphi\\,\\overline\\varphi_{tt})$. We put in $\\varphi_{tt}=\\Delta\\varphi-m^2\\varphi$ and the same for $\\overline\\varphi$. The terms with $m^2$ cancel, and $i(\\overline\\varphi\\Delta\\varphi-\\varphi\\Delta\\overline\\varphi)=-\\operatorname{div}j$. $\\square$</p>\n<p>For one wave $a\\,e^{i(kx-\\omega t)}$ we get $\\rho=2\\omega|a|^2$. For negative frequencies $\\rho$ is negative, and a chance is never negative. Perhaps all is well if we use only positive frequencies? The figure adds two waves with the mass $1$: the wave $e^{-it}$ with $k=0$ and $\\omega=1$, and $b$ times a wave with $k=\\sqrt{15}$. The second frequency is $4$ or $-4$. The curve is $\\frac\\rho2$, so that the first wave alone has the density $1$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "field-planes",
+          "params": {
+            "widgetId": "w-kg-charge",
+            "title": "The density of two waves together",
+            "hint": "choose the second frequency, $b$ and the time",
+            "figure": "charge",
+            "controls": "<div class=\"row\" id=\"ch-w\" role=\"group\" aria-label=\"The second frequency\"><span class=\"small\">second $\\omega=$</span><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"-4\">$-4$</button></div><div class=\"row\"><label for=\"ch-b\">$b$</label><input id=\"ch-b\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The size b of the second wave, in eighths\"><span id=\"ch-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ch-t\">time</label><input id=\"ch-t\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"0\" aria-label=\"The time, in eighths\"><span id=\"ch-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For two waves with the frequencies $\\omega_1$ and $\\omega_2$ and the sizes $1$ and $b$ we have\n<p style=\"text-align:center\">$\\displaystyle \\tfrac12\\rho=\\omega_1+\\omega_2b^2+(\\omega_1+\\omega_2)\\,b\\cos\\bigl((k_2-k_1)x-(\\omega_2-\\omega_1)t\\bigr).$</p>\nThe mean over $x$ is $\\omega_1+\\omega_2b^2$, and it is constant. If both frequencies are positive, the smallest value is $(1-b)(\\omega_1-\\omega_2b)$. It is negative for $\\frac{\\omega_1}{\\omega_2}\\lt b\\lt1$. So $\\rho$ is <em>not</em> the density of a chance, not even for waves of one particle with positive energy.</p>\n<p>In 1934 Pauli and Weisskopf gave the right meaning: $\\rho$ is the density of the electric <strong>charge</strong>. The integral of $\\rho$ counts the particles minus the antiparticles. It is conserved, but particles and antiparticles can appear in pairs. So the equation cannot describe one single particle for all energies. We need a theory for any number of particles, and this is <a href=\"./quantum-field-theory.html\">quantum field theory</a>. Dirac looked for another way out. The density of his <a href=\"./dirac-equation.html#positive-current\">equation</a> is never negative, but there are still waves with negative frequency.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -348,7 +280,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -357,52 +293,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"non-rel-limit\">\n<h2>6. Non-relativistic limit and applications</h2>\n\n<p>How does the Klein-Gordon equation reduce to Schrödinger's at low momenta? Most of the rest energy $mc^2$ is just a constant offset, so factor it out: write</p>\n\n$$\\phi(t,\\vec x) \\;=\\; e^{-i m c^2 t/\\hbar}\\,\\psi(t,\\vec x).$$\n\n<p>Plug in. The first time derivative gives $\\partial_t\\phi = (-i m c^2/\\hbar)e^{-imc^2t/\\hbar}\\psi + e^{-imc^2t/\\hbar}\\partial_t\\psi$, and the second derivative produces three terms. After dividing through by $e^{-imc^2t/\\hbar}$ and simplifying, the KG equation $(\\Box + m^2c^2/\\hbar^2)\\phi = 0$ becomes (restoring $\\hbar,c$ for clarity)</p>\n\n$$2imc^2\\hbar\\,\\partial_t\\psi \\;=\\; -\\hbar^2 c^2\\,\\nabla^2\\psi + \\hbar^2\\,\\partial_t^2\\psi.$$\n\n<p>Now invoke the non-relativistic regime: the kinetic energy $|i\\hbar\\,\\partial_t\\psi|$ is tiny compared with the rest energy $mc^2|\\psi|$, so the second-time-derivative term $\\hbar^2 \\partial_t^2\\psi \\sim |i\\hbar\\partial_t\\psi|^2/(mc^2|\\psi|) \\cdot mc^2$ is suppressed by exactly that small ratio and can be dropped at leading order. Dividing by $2mc^2$ gives</p>\n\n$$\\boxed{\\;i\\hbar\\,\\partial_t\\psi \\;=\\; -\\frac{\\hbar^2}{2m}\\,\\nabla^2\\psi.\\;}$$\n\n<p>This is the free Schrödinger equation. The negative-energy branch decouples in this limit (its $e^{+imc^2t/\\hbar}$ phase counter-rotates against the prefactor and oscillates so fast that any non-relativistic probe averages over it). With this, we recover all of non-relativistic quantum mechanics — including the positive probability density $|\\psi|^2$, since the negative-energy contamination of $j^0$ is gone.</p>\n\n<p>Where is the KG equation actually used?</p>\n\n<ul>\n  <li><strong>Pionic atoms.</strong> Atoms in which an orbital electron is replaced by a $\\pi^-$ (or $K^-$). Because the pion is spin-0, its wavefunction satisfies KG (modified by the Coulomb potential), and the spectrum differs from hydrogen in measurable fine-structure-like ways.</li>\n  <li><strong>Higgs and effective scalar fields.</strong> The Higgs propagator is the KG propagator with $m^2 \\mapsto m_H^2$; perturbative scattering amplitudes are built from it via Feynman rules.</li>\n  <li><strong>Path-integral building block.</strong> $\\int e^{iS_\\text{KG}/\\hbar}\\mathcal{D}\\phi$ is the simplest bosonic functional integral, and it underlies the construction of more complicated theories (gauge bosons, gravitons via similar quadratic actions).</li>\n  <li><strong>Cosmological perturbations.</strong> Inflaton and dark-matter scalar field perturbations on FRW backgrounds satisfy a KG equation with a Hubble-friction term — same operator, curved spacetime.</li>\n</ul>\n\n"
+          "html": "<section id=\"non-rel-limit\">\n<h2>6. Slow particles</h2>\n<p>For slow particles we must get the equation of Schrödinger back. The energy of a slow particle is nearly the energy at rest, $m$, plus the energy of motion $\\frac{k^2}{2m}$. How good is this? The figure compares it with the exact energy of motion $\\sqrt{k^2+m^2}-m$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "field-planes",
           "params": {
-            "widgetId": "kg-nrl",
-            "title": "KG vs Schrödinger kinetic energy",
-            "hint": "they merge at low $|p|$, the difference grows once $|p| \\gtrsim m$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "nrl-p",
-                "label": "$p$ (in units of $m$)",
-                "min": 0,
-                "max": 3,
-                "value": 0.3,
-                "format": "separate",
-                "step": 0.01
-              }
-            ],
-            "svg": {
-              "id": "nrl-svg",
-              "viewBox": "-220 -130 440 220",
-              "width": "100%",
-              "height": 240,
-              "title": "KG vs Schrödinger kinetic-energy comparison"
-            },
-            "readout": {
-              "id": "nrl-out"
-            },
-            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('nrl-svg');\n  const out = document.getElementById('nrl-out');\n  const pIn = document.getElementById('nrl-p');\n  const W = 200, H = 90;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // Plot E_kin / m vs p/m for both:\n    //   KG:   E_KG/m = √(1 + (p/m)²) − 1\n    //   Schr: E_Schr/m = (1/2)(p/m)²\n    svg.appendChild(SVG('line',{x1:-W,y1:H-10,x2:W,y2:H-10,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:-W,y1:-H+10,x2:-W,y2:H-10,stroke:'var(--line)','stroke-width':1}));\n    const lx = SVG('text',{x:W-4,y:H-2,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lx.textContent='p/m'; svg.appendChild(lx);\n    const ly = SVG('text',{x:-W+4,y:-H+22,'font-size':11,fill:'var(--mute)'}); ly.textContent='E_kin / m'; svg.appendChild(ly);\n    const kgPath = [], schPath = [];\n    const E_to_y = 30; // px per unit of E/m, max plotted ~5\n    for(let i=0;i<=200;i++){\n      const pm = i/200 * 3;\n      const E_kg = Math.sqrt(1 + pm*pm) - 1;\n      const E_sc = 0.5 * pm*pm;\n      const sx = -W + (pm/3)*2*W;\n      const sy_kg = (H-10) - Math.min(E_kg, 5)*E_to_y;\n      const sy_sc = (H-10) - Math.min(E_sc, 5)*E_to_y;\n      kgPath.push(`${i===0?'M':'L'}${sx.toFixed(1)} ${sy_kg.toFixed(2)}`);\n      schPath.push(`${i===0?'M':'L'}${sx.toFixed(1)} ${sy_sc.toFixed(2)}`);\n    }\n    svg.appendChild(SVG('path',{d:schPath.join(' '),fill:'none',stroke:'var(--mute)','stroke-width':1.6,'stroke-dasharray':'4 3'}));\n    svg.appendChild(SVG('path',{d:kgPath.join(' '),fill:'none',stroke:'var(--cyan)','stroke-width':2.2}));\n    // current marker\n    const pm = parseFloat(pIn.value);\n    const E_kg = Math.sqrt(1 + pm*pm) - 1;\n    const E_sc = 0.5 * pm*pm;\n    const sx = -W + (pm/3)*2*W;\n    const sy_kg = (H-10) - Math.min(E_kg, 5)*E_to_y;\n    const sy_sc = (H-10) - Math.min(E_sc, 5)*E_to_y;\n    svg.appendChild(SVG('circle',{cx:sx,cy:sy_kg,r:5,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1}));\n    svg.appendChild(SVG('circle',{cx:sx,cy:sy_sc,r:4,fill:'var(--mute)'}));\n    // legend\n    const lg = SVG('g',{transform:`translate(${-W+10},${-H+8})`});\n    lg.appendChild(SVG('line',{x1:0,y1:0,x2:18,y2:0,stroke:'var(--cyan)','stroke-width':2}));\n    const lg1 = SVG('text',{x:24,y:4,'font-size':11,fill:'var(--cyan)'}); lg1.textContent='KG: √(1+(p/m)²) − 1'; lg.appendChild(lg1);\n    lg.appendChild(SVG('line',{x1:0,y1:14,x2:18,y2:14,stroke:'var(--mute)','stroke-dasharray':'4 3','stroke-width':1.6}));\n    const lg2 = SVG('text',{x:24,y:18,'font-size':11,fill:'var(--mute)'}); lg2.textContent='Schrödinger: (1/2)(p/m)²'; lg.appendChild(lg2);\n    svg.appendChild(lg);\n    const diff_pct = E_sc > 1e-6 ? Math.abs(E_kg - E_sc)/E_sc * 100 : 0;\n    const regime = pm < 0.2 ? 'non-relativistic — Schrödinger is excellent'\n                : pm < 1.0 ? 'mildly relativistic — first corrections visible'\n                           : 'relativistic — Schrödinger underestimates kinetic energy by O(1)';\n    out.textContent = `p/m = ${pm.toFixed(2)}    E_KG/m = ${E_kg.toFixed(4)}    E_Schr/m = ${E_sc.toFixed(4)}    discrepancy ${diff_pct.toFixed(1)}%    ${regime}`;\n  }\n  pIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-kg-slow",
+            "title": "The energy of motion in both theories",
+            "hint": "choose $m$ and $k$",
+            "figure": "slow",
+            "controls": "<div class=\"row\"><label for=\"sl-m\">$m$</label><input id=\"sl-m\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The mass m\"><span id=\"sl-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sl-k\">$k$</label><input id=\"sl-k\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The wave number k, in halves\"><span id=\"sl-k-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "kg-nrl"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Now the equation itself. The energy at rest gives a fast factor $e^{-imt}$. We take it out and write $\\varphi=e^{-imt}\\psi$. Then\n<p style=\"text-align:center\">$\\displaystyle \\varphi_{tt}=e^{-imt}\\bigl(\\psi_{tt}-2im\\,\\psi_t-m^2\\psi\\bigr).$</p>\nWe put this into $\\varphi_{tt}=\\Delta\\varphi-m^2\\varphi$. The terms with $m^2$ cancel, and without any approximation\n<p style=\"text-align:center\">$\\displaystyle i\\,\\psi_t=-\\frac1{2m}\\Delta\\psi+\\frac1{2m}\\psi_{tt}.$</p>\nFor a slow particle $\\psi$ changes slowly. If its energy of motion is $\\varepsilon$, the term on the left has the size $\\varepsilon|\\psi|$ and the last term the size $\\frac{\\varepsilon^2}{2m}|\\psi|$. The quotient is $\\frac\\varepsilon{2m}$, a small number. Without the last term we have the <a href=\"./schrodinger-equation.html#time-dep\">equation of Schrödinger</a> for a free particle. In the same way $\\rho$ becomes nearly $2m|\\psi|^2$, which is never negative.</p>\n<p>The part with the frequency $-\\omega$ does not fit into this. For it $\\psi$ would contain the fast factor $e^{2imt}$. We have to assume that this part is not there. This is a good assumption if all energies are far below $2m$, because a pair of a particle and an antiparticle costs at least this much.</p>\n<h3>Where the equation is used</h3>\n<p>Schrödinger tried the equation in 1925 for the electron in hydrogen, before he found his own. The small corrections to the energies did not agree with the measurements, because the electron has a spin. But for a negative pion that takes the place of an electron in an atom, the equation gives good results.</p>\n<p>Yukawa used it in 1935 for the force between the particles in an atomic nucleus. A source at rest at the point $0$ makes a field that does not depend on the time, with $-\\Delta\\varphi+m^2\\varphi=0$ outside of $0$. The solution that becomes small is\n<p style=\"text-align:center\">$\\displaystyle \\varphi(r)=\\frac{e^{-mr}}r.$</p>\nFor $m=0$ it is the potential $\\frac1r$ of the electric force, which reaches far. With a mass the force ends quickly, at distances of about $\\frac1m$. In the usual units this is $\\frac\\hbar{mc}$. The force in the nucleus reaches about $1.4\\cdot10^{-15}$ metres, so its particle should have a mass of about $140$ MeV (as an energy). The pion was found in 1947 and has nearly this mass.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./schrodinger-equation.html#time-dep\">Time-dependent Schrödinger equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -411,7 +329,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro.\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./schrodinger-equation.html#time-dep\">Time-dependent Schrödinger equation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -420,7 +350,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>The Klein-Gordon equation is the entry point to relativistic field theory: every step beyond it — adding spin, gauge symmetry, interactions, or curvature — keeps the second-order Lorentz-invariant kinetic operator and adds structure on top. The open frontier is not the equation itself but the renormalization, non-perturbative dynamics, and curved-spacetime regimes (Hawking radiation, inflaton perturbations) that genuine interacting scalar fields exhibit; the equation is settled, the theories built on top of it are not.</p>\n\n<ul>\n<li><a href=\"./special-relativity.html#energy-momentum\">Special relativity — relativistic energy-momentum</a> — the on-shell relation $E^2 = p^2 + m^2$ is what we quantize to get $\\Box + m^2$.</li>\n<li><a href=\"./schrodinger-equation.html#time-dep\">Schrödinger equation</a> — the non-relativistic limit, recovered by factoring out $e^{-imc^2t/\\hbar}$ and dropping $\\hbar^2\\partial_t^2\\psi$.</li>\n<li><a href=\"./partial-differential-equations.html#wave\">Partial differential equations — wave equation</a> — KG is the wave equation with a constant zero-th-order term; characteristics, Cauchy data, Green's functions all carry over.</li>\n<li><a href=\"./gauge-theory.html#curvature-yang-mills\">Gauge theory</a> — promote $\\partial_\\mu \\to D_\\mu = \\partial_\\mu + ieA_\\mu$ and KG becomes the equation of a charged scalar minimally coupled to electromagnetism (the Higgs sector, scalar QED).</li>\n<li><a href=\"./riemann-surfaces.html#intro\">Riemann surfaces</a> — the two branches $E = \\pm\\sqrt{p^2+m^2}$ are the two sheets of a Riemann surface; the analytic continuation across the branch cut is what threads the Feynman propagator's $+i\\epsilon$ prescription.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<ul>\n<li>One derivative in time and a spin: <a href=\"./dirac-equation.html\">the equation of Dirac</a>.</li>\n<li>Fields as operators, and any number of particles: <a href=\"./quantum-field-theory.html\">quantum field theory</a>.</li>\n<li>The wave equation and other equations with partial derivatives: <a href=\"./partial-differential-equations.html\">partial differential equations</a>.</li>\n<li>Waves on a curved space and time: <a href=\"./general-relativity.html\">general relativity</a>.</li>\n<li>Why a conserved quantity belongs to the symmetry $\\varphi\\mapsto e^{i\\alpha}\\varphi$, and what happens if $\\alpha$ may be different at each place: <a href=\"./gauge-theory.html\">gauge theory</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
+import { FIGURES as FIELD, bundle as fieldBundle, charge as fieldCharge, moved as waveSeen, omega as waveOmega, parts as turnParts } from '../js/figures/field-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -31,7 +32,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'field-planes': FIELD, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -59,6 +60,17 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [-0.5, 0]);
   drawn.handles.get('z').by([1, 0]);
   assert.deepEqual(z, [0, 0]);
+});
+
+test('Klein-Gordon equation: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  assert.equal(waveOmega(3, 4), 5); for (const [v, w, k] of [[0.5, Math.sqrt(3), 0], [0.8, 2, -1]]) { const z = waveSeen(2, 1, v); near(z[0], w); near(z[1], k); }
+  // The packet solves φ_tt = φ_xx − 9φ, starts as exp(−x²/4 + ikx), and its middle moves about with k/ω.
+  { const h = 1e-3, [k, t] = [4, 1.5]; for (const x of [0, 1.3]) for (const i of [0, 1]) { const f = (s, y) => fieldBundle(k, 3, s, y)[i], c = f(t, x); near((f(t + h, x) - 2 * c + f(t - h, x)) / (h * h), (f(t, x + h) - 2 * c + f(t, x - h)) / (h * h) - 9 * c, 1e-3); } near(fieldBundle(4, 3, 0, 1)[0], Math.exp(-0.25) * Math.cos(4), 1e-3); let a = 0, b = 0; for (let x = -10; x < 20; x += 0.02) { const s = Math.hypot(...fieldBundle(4, 3, 5, x)) ** 2; a += s; b += s * x; } near(b / a, 4, 0.12); }
+  for (const r of [-2, 0, 0.6, 1]) { const [a, b] = turnParts(r); near(a + b, 1); near(a - b, r); near(a * a - b * b, r); }
+  // The density is i(φ̄φ_t − φφ̄_t)/2 = −Im(φ̄φ_t).
+  for (const [b, w] of [[0.5, 4], [0.7, -4]]) { const [x, t] = [0.4, 0.9], K = Math.sqrt(15), p = K * x - w * t, re = Math.cos(t) + b * Math.cos(p), im = -Math.sin(t) + b * Math.sin(p), dr = -Math.sin(t) + w * b * Math.sin(p), di = -Math.cos(t) - w * b * Math.cos(p); near(fieldCharge(b, w, x, t), -(re * di - im * dr)); }
+  near(Math.min(...Array.from({ length: 4000 }, (_, i) => fieldCharge(0.625, 4, i / 1000, 0))), (1 - 0.625) * (1 - 2.5), 1e-3);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
