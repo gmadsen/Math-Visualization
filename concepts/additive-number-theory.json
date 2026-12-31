@@ -4,50 +4,57 @@
   "page": "additive-number-theory.html",
   "concepts": [
     {
+      "id": "sumset-size",
+      "title": "The size of a sumset",
+      "anchor": "sums",
+      "prereqs": [],
+      "blurb": "For a set $A$ of $n$ whole numbers the sumset $A+A$ has between $2n-1$ and $\\frac{n(n+1)}2$ elements. The smallest value occurs exactly for arithmetic progressions."
+    },
+    {
       "id": "two-squares-theorem",
-      "title": "Sum of two squares",
+      "title": "Sums of two squares",
       "anchor": "twosq",
       "prereqs": [
         "quadratic-reciprocity-law"
       ],
-      "blurb": "Prime splitting in Gaussian integers characterizes n=x^2+y^2.",
+      "blurb": "An odd prime is a sum of two squares exactly if it has the remainder $1$ modulo $4$. A number $n$ is a sum of two squares exactly if each prime $q\\equiv3$ modulo $4$ has an even exponent in $n$.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "gaussian-integer-splitting",
-      "title": "Gaussian integers and prime splitting",
+      "title": "Primes in the Gaussian integers",
       "anchor": "gaussian",
       "prereqs": [
         "two-squares-theorem"
       ],
-      "blurb": "Primes p≡1 mod 4 split in Z[i]; p≡3 mod 4 stay inert; p=2 ramifies — the structural reason behind Fermat's theorem.",
+      "blurb": "In $\\mathbb Z[i]$ the prime $2$ is a square up to a unit, primes $p\\equiv1$ modulo $4$ split into $\\pi\\bar\\pi$, and primes $q\\equiv3$ stay prime. Counting factors gives Jacobi's formula $r_2(n)=4(d_1(n)-d_3(n))$.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "three-squares-theorem",
-      "title": "Legendre three-square theorem",
+      "title": "The theorem on three squares",
       "anchor": "three",
       "prereqs": [
-        "gaussian-integer-splitting",
+        "two-squares-theorem",
         "genus-theory"
       ],
-      "blurb": "Integers not of form 4^a(8b+7) are sums of three squares.",
+      "blurb": "A number is a sum of three squares exactly if it does not have the form $4^a(8b+7)$. One half follows from remainders modulo $8$. The number of solutions is a multiple of a class number.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "four-squares-and-waring",
-      "title": "Four squares and Waring perspective",
+      "title": "Lagrange's theorem on four squares",
       "anchor": "four",
       "prereqs": [
-        "three-squares-theorem"
+        "two-squares-theorem"
       ],
-      "blurb": "Lagrange and Waring-type refinements show universal additive quadratic behavior.",
+      "blurb": "Lagrange: each number is a sum of four squares. Two sets of remainders modulo $p$ must meet, and this gives a multiple of $p$. The product formula of the quaternions makes it smaller.",
       "tags": [
         "classification",
         "finiteness"
@@ -55,140 +62,114 @@
     },
     {
       "id": "waring-problem",
-      "title": "Waring's problem: g(k) and G(k)",
+      "title": "Waring's problem and $g(k)$",
       "anchor": "waring",
       "prereqs": [
         "four-squares-and-waring"
       ],
-      "blurb": "Hilbert's theorem guarantees finitely many k-th powers suffice; g(k) and G(k) sharpen the count asymptotically.",
+      "blurb": "$g(k)$ is the smallest number of $k$-th powers that is enough for each whole number. A number just below a multiple of $2^k$ shows $g(k)\\ge2^k+\\lfloor(\\frac32)^k\\rfloor-2$. The values are $4,9,19,37,73$ for $k=2,\\dots,6$.",
       "tags": [
-        "finiteness"
-      ]
-    },
-    {
-      "id": "waring-problem-statement",
-      "title": "Waring's problem: g(k)",
-      "anchor": "statement",
-      "prereqs": [
-        "four-squares-and-waring"
-      ],
-      "blurb": "For each k, g(k) is the least s such that every n is a sum of s k-th powers: g(2)=4 (Lagrange), g(3)=9 (Wieferich), g(4)=19.",
-      "tags": [
-        "classification",
         "finiteness"
       ]
     },
     {
       "id": "g-k-vs-G-k",
-      "title": "g(k) versus G(k)",
+      "title": "$G(k)$: only large numbers count",
       "anchor": "gvsG",
       "prereqs": [
-        "waring-problem-statement"
+        "waring-problem"
       ],
-      "blurb": "G(k) is the asymptotic Waring constant (sufficiently large n); G(k) ≤ g(k), often strictly, and G(k) = O(k log k).",
+      "blurb": "$G(k)$ is the number of $k$-th powers that is enough for all sufficiently large numbers. Remainders give lower bounds: $G(3)\\ge4$ and $G(4)\\ge16$. In fact $G(2)=4$, $G(4)=16$ and $G(3)\\le7$.",
       "tags": [
         "finiteness"
       ]
     },
     {
       "id": "hilbert-waring-theorem",
-      "title": "Hilbert–Waring theorem",
+      "title": "Hilbert's theorem on Waring's problem",
       "anchor": "hilbert",
       "prereqs": [
-        "waring-problem-statement"
+        "waring-problem"
       ],
-      "blurb": "Hilbert (1909) proved g(k) is finite for every k — the first abstract proof, by a combinatorial identity, later superseded by the circle method.",
+      "blurb": "Hilbert proved in 1909 that $g(k)$ is finite for each $k$. He writes a power of $x_1^2+\\dots+x_4^2$ as a sum of higher powers of linear forms, and then uses Lagrange's theorem.",
       "tags": [
         "finiteness"
       ]
     },
     {
       "id": "circle-method-intro",
-      "title": "Circle method setup",
+      "title": "The circle method",
       "anchor": "circle",
       "prereqs": [
-        "hilbert-waring-theorem",
-        "dirichlet-series-basics"
+        "g-k-vs-G-k",
+        "fourier-series-circle"
       ],
-      "blurb": "Count representations as a Fourier integral: r_{s,k}(N) = ∫₀¹ f(α)^s e(−αN) dα with f(α)=Σ e(αn^k), then split the unit interval into major and minor arcs.",
+      "blurb": "With $f(\\alpha)=\\sum_{x\\le M}e(\\alpha x^k)$ the number of ways to write $N$ as a sum of $s$ powers is $\\int_0^1f(\\alpha)^se(-\\alpha N)\\,d\\alpha$.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "major-vs-minor-arcs",
-      "title": "Major arcs vs minor arcs",
+      "title": "Major and minor arcs",
       "anchor": "arcs",
       "prereqs": [
         "circle-method-intro"
       ],
-      "blurb": "Near rationals a/q with small q, f(α) is a Gauss-sum-weighted main term (major arcs); elsewhere Weyl bounds force cancellation (minor arcs) — the sum yields an asymptotic with singular series × singular integral.",
+      "blurb": "$f(\\alpha)$ is long near fractions with small denominators, the major arcs. They give the main term $\\mathfrak S(N)\\,c\\,N^{s/k-1}$. On the minor arcs Weyl's inequality shows that $f$ is short.",
       "tags": [
         "cancellation"
       ]
     },
     {
       "id": "faulhaber-formula",
-      "title": "Faulhaber's formula for power sums",
+      "title": "Sums of powers are polynomials",
       "anchor": "faulhaber",
       "prereqs": [
-        "algebraic-structures"
+        "riemann-integral"
       ],
-      "blurb": "The sum $\\sum_{k=1}^{n} k^m$ is a polynomial in $n$ of degree $m{+}1$, with coefficients assembled from binomial numbers and Bernoulli numbers.",
+      "blurb": "The sum $1^k+\\dots+n^k$ is a polynomial in $n$ of the degree $k+1$. It begins with $\\frac{n^{k+1}}{k+1}+\\frac{n^k}2$, the area under $x^k$ and a first correction.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "bernoulli-generating-function",
-      "title": "Bernoulli numbers and their generating function",
+      "title": "Bernoulli numbers",
       "anchor": "bernoulli",
       "prereqs": [
         "faulhaber-formula"
       ],
-      "blurb": "The Bernoulli numbers $B_n$ arise from $t/(e^t-1)=\\sum B_n t^n/n!$; all odd $B_n$ beyond $B_1$ vanish and the even ones alternate in sign.",
+      "blurb": "The Bernoulli numbers are defined by $\\frac t{e^t-1}=\\sum B_j\\frac{t^j}{j!}$. They give one formula for all sums of powers. After $B_1=-\\frac12$ all odd ones are $0$.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "zeta-special-values",
-      "title": "Euler's formula for $\\zeta(2n)$",
+      "title": "Euler’s formula for $\\zeta(2n)$",
       "anchor": "zeta",
       "prereqs": [
         "bernoulli-generating-function",
         "dirichlet-series-basics"
       ],
-      "blurb": "Euler expressed $\\zeta(2n)$ in closed form using Bernoulli numbers; the negative-integer values $\\zeta(-n)=-B_{n+1}/(n+1)$ are the shadow seen through the functional equation.",
+      "blurb": "The function $\\pi\\cot\\pi z$ is the sum over its poles. Two series for it give $\\zeta(2n)=(-1)^{n+1}\\frac{(2\\pi)^{2n}}{2(2n)!}B_{2n}$, for example $\\zeta(2)=\\frac{\\pi^2}6$.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "euler-maclaurin",
-      "title": "Euler-Maclaurin summation",
+      "title": "The formula of Euler and Maclaurin",
       "anchor": "em",
       "prereqs": [
         "bernoulli-generating-function",
-        "riemann-integral"
+        "zeta-special-values"
       ],
-      "blurb": "Euler-Maclaurin turns a finite sum into an integral plus endpoint corrections weighted by Bernoulli numbers, making asymptotic expansions of slowly-converging series accessible.",
+      "blurb": "A sum $\\sum f(x)$ is the integral, plus half of the two end values, plus corrections with $B_2,B_4,\\dots$ and derivatives at the ends. For most functions the corrections help first and harm later.",
       "tags": [
         "foundation",
         "finiteness"
-      ]
-    },
-    {
-      "id": "zeta-functional-equation-preview",
-      "title": "Functional equation preview via Mellin",
-      "anchor": "func-eq",
-      "prereqs": [
-        "zeta-special-values",
-        "mellin-transform-dirichlet"
-      ],
-      "blurb": "The completed zeta $\\xi(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ satisfies $\\xi(s)=\\xi(1-s)$; the Bernoulli-number values on both sides are the first consistency check of the reflection.",
-      "tags": [
-        "duality"
       ]
     }
   ]

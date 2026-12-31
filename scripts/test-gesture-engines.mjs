@@ -221,71 +221,6 @@ const DRIVERS = {
     assert.equal(svg.querySelectorAll('[tabindex]').length, draggable.length, 'pinned points are not tab stops');
   },
 
-  // Build the graph: click empty space (adds a vertex), then drag between two
-  // vertices (toggles an edge). Assert the author redraw changed the SVG.
-  'graph-edit-2d'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const vb = parseViewBox(svg);
-    const PAD = params.pad != null ? params.pad : 24;
-    const R = params.nodeRadius != null ? params.nodeRadius : 16;
-    const clampX = (x) => Math.max(PAD, Math.min(vb.w - PAD, x));
-    const clampY = (y) => Math.max(PAD, Math.min(vb.h - PAD, y));
-    const nodes = (params.initialNodes || []).map(([x, y]) => [clampX(x), clampY(y)]);
-
-    // find an empty spot ≥ 2.5R from every node
-    let spot = null;
-    outer: for (let gx = PAD + 4; gx < vb.w - PAD; gx += 23) {
-      for (let gy = PAD + 4; gy < vb.h - PAD; gy += 19) {
-        if (nodes.every(([nx, ny]) => (nx - gx) ** 2 + (ny - gy) ** 2 > (2.5 * R) ** 2)) {
-          spot = [gx, gy];
-          break outer;
-        }
-      }
-    }
-    assert.ok(spot, 'found an empty spot to add a vertex');
-
-    const before = svg.innerHTML;
-    ptr(w, svg, 'pointerdown', spot[0], spot[1]);
-    ptr(w, w, 'pointerup', spot[0], spot[1]);
-    assert.notEqual(svg.innerHTML, before, 'click on empty space should add a vertex and redraw');
-
-    // drag between two vertices to toggle an edge
-    const [a, b] = nodes.length >= 2 ? [nodes[0], nodes[1]] : [nodes[0] || spot, spot];
-    if (a && b && (a[0] !== b[0] || a[1] !== b[1])) {
-      const mid = svg.innerHTML;
-      ptr(w, svg, 'pointerdown', a[0], a[1]);
-      ptr(w, w, 'pointermove', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
-      ptr(w, w, 'pointermove', b[0], b[1]);
-      ptr(w, w, 'pointerup', b[0], b[1]);
-      assert.notEqual(svg.innerHTML, mid, 'vertex→vertex drag should toggle an edge and redraw');
-    }
-  },
-
-  // Click-seed a trajectory inside the data box; the engine writes a
-  // "seed (x, y) → …" message to the readout.
-  'vector-field-flow-2d'({ w, doc, params }) {
-    const svg = doc.getElementById(params.svgId);
-    const out = doc.getElementById(params.outputId);
-    const vb = parseViewBox(svg);
-    const padL = params.padL != null ? params.padL : 40;
-    const padR = params.padR != null ? params.padR : 20;
-    const padT = params.padT != null ? params.padT : 20;
-    const padB = params.padB != null ? params.padB : 36;
-    const bx0 = vb.x + padL;
-    const bx1 = vb.x + vb.w - padR;
-    const by1 = vb.y + padT;
-    const by0 = vb.y + vb.h - padB;
-    // off-centre so we don't seed exactly on a symmetric fixed point
-    const x = bx0 + 0.37 * (bx1 - bx0);
-    const y = by1 + 0.41 * (by0 - by1);
-    ptr(w, svg, 'click', x, y);
-    assert.match(
-      out.innerHTML,
-      /^seed \(/,
-      'click inside the box should seed a trajectory and report it'
-    );
-  },
-
   // Sketch a stroke across the plot: pointerdown + pointermove set sampled
   // columns and call the author's draw(ys); assert the widget re-rendered.
   'sketch-curve-2d'({ w, doc, params }) {
@@ -388,7 +323,6 @@ const CLASSIC_FAMILIES = new Set([
   'clickable-graph',
   'parametric-plot',
   'svg-illustration',
-  'declarative-host',
   'surface-viewer',
 ]);
 

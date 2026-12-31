@@ -1,69 +1,41 @@
 {
   "topic": "topological-data-analysis",
   "title": "Topological data analysis",
-  "hero": "<section class=\"hero\">\n  <h1>Topological data analysis</h1>\n  <p class=\"sub\">Hand a computer a finite point cloud and ask <em>what shape is this?</em> TDA's answer: thicken every point into a ball of radius $\\epsilon$, build the resulting simplicial complex, read off its homology, and watch how features are born and die as $\\epsilon$ grows. The persistence diagram is stable, computable in polynomial time, and the basis of an entire applied-topology toolkit.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Topological data analysis</h1>\n  <p class=\"sub\">A few points on paper have no shape. And yet we see a ring at once. How can a computer see it? One idea is to let a disc grow around each point and to watch how pieces join and how holes appear and fill. What stays for a long time belongs to the shape. What disappears at once is noise. This page makes the idea exact and shows how one computes it, why small errors do little harm, and what one must choose oneself.</p>\n</section>",
   "sections": [
     {
       "id": "filtrations",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"filtrations\">\n<h2>1. Point clouds &amp; filtrations</h2>\n\n<p>The starting datum is a finite set $X = \\{x_1, \\dots, x_n\\} \\subset \\mathbb{R}^d$. We want to assign a <em>shape</em> to $X$ — a topological invariant that does not depend on a particular triangulation or smoothing. The move is to <strong>thicken</strong>: replace each point by a closed ball $B(x_i, \\epsilon)$, study the union $X_\\epsilon = \\bigcup_i B(x_i,\\epsilon)$, and let the radius $\\epsilon$ vary.</p>\n\n<p>By the nerve theorem, the homotopy type of $X_\\epsilon$ is captured by an abstract simplicial complex. The <strong>Čech complex</strong> $\\check C_\\epsilon(X)$ has a $k$-simplex $\\sigma = \\{x_{i_0},\\dots,x_{i_k}\\}$ whenever $\\bigcap_j B(x_{i_j},\\epsilon) \\neq \\emptyset$. The <strong>Vietoris–Rips complex</strong> is the easier-to-compute cousin:</p>\n\n<p style=\"text-align:center\">$\\mathrm{VR}_\\epsilon(X) \\;=\\; \\{\\sigma \\subset X : \\mathrm{diam}(\\sigma) \\le 2\\epsilon\\}.$</p>\n\n<p>Rips uses pairwise distances only — no intersections of multiple balls — so it can be built from a distance matrix alone. The interleaving $\\check C_\\epsilon \\subseteq \\mathrm{VR}_\\epsilon \\subseteq \\check C_{\\sqrt{2}\\,\\epsilon}$ means the two have indistinguishable persistent homology up to a scale factor, which is why VR is the default in software.</p>\n\n<p>As $\\epsilon$ grows from $0$ to $\\infty$, complexes nest:</p>\n\n<p style=\"text-align:center\">$\\mathrm{VR}_{\\epsilon_0}(X) \\subseteq \\mathrm{VR}_{\\epsilon_1}(X) \\subseteq \\cdots \\subseteq \\mathrm{VR}_{\\epsilon_n}(X) = \\Delta^{n-1}.$</p>\n\n<p>This nested family is a <strong>filtration</strong>. At $\\epsilon=0$ it is $n$ isolated points; at $\\epsilon=\\infty$ it is the full simplex on $X$, which is contractible. Everything interesting happens between.</p>\n\n"
+          "html": "<section id=\"filtrations\">\n<h2>1. Discs that grow</h2>\n<p>Six points lie in a crooked ring. Let a disc grow around each of them. When does the ring appear, and when does it fill?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "shape-planes",
           "params": {
-            "widgetId": "w-tda-rips",
-            "title": "Vietoris–Rips filtration of a noisy circle",
-            "hint": "slide $\\epsilon$ to grow the balls; watch edges and triangles appear",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "tda-eps",
-                "label": "$\\epsilon$: <span id=\"tda-eps-v\">0.10</span>",
-                "min": 0,
-                "max": 160,
-                "value": 20,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "button",
-                "id": "tda-pattern",
-                "text": "cycle dataset"
-              }
-            ],
-            "svg": {
-              "id": "tda-rips-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Vietoris–Rips complex on a small point cloud as the scale grows"
-            },
-            "readout": {
-              "id": "tda-rips-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sl=$('#tda-eps'), ev=$('#tda-eps-v'), svg=$('#tda-rips-svg'), out=$('#tda-rips-out'), btn=$('#tda-pattern');\n  let dataset = 0;\n  const datasets = ['annulus','two-circle','random'];\n  function tdaSeed(seed){\n    let s = seed|0;\n    return function(){\n      s = (s + 0x6D2B79F5)|0;\n      let t = Math.imul(s ^ s>>>15, s | 1);\n      t ^= t + Math.imul(t ^ t>>>7, t | 61);\n      return ((t ^ t>>>14) >>> 0) / 4294967296;\n    };\n  }\n  function buildPoints(kind){\n    const rng = tdaSeed(0xC0FFEE);\n    const pts=[];\n    if(kind==='annulus'){\n      for(let i=0;i<22;i++){\n        const a = 2*Math.PI*i/22 + 0.07*(rng()-0.5);\n        const r = 1 + 0.08*(rng()-0.5);\n        pts.push([r*Math.cos(a), r*Math.sin(a)]);\n      }\n    } else if(kind==='two-circle'){\n      for(let i=0;i<14;i++){\n        const a = 2*Math.PI*i/14 + 0.05*(rng()-0.5);\n        pts.push([-1.1 + 0.6*Math.cos(a), 0.6*Math.sin(a)]);\n      }\n      for(let i=0;i<14;i++){\n        const a = 2*Math.PI*i/14 + 0.05*(rng()-0.5);\n        pts.push([ 1.1 + 0.6*Math.cos(a), 0.6*Math.sin(a)]);\n      }\n    } else {\n      for(let i=0;i<24;i++){ pts.push([2*rng()-1, 2*rng()-1]); }\n    }\n    return pts;\n  }\n  let pts = buildPoints(datasets[0]);\n  function pairDist(a,b){ const dx=a[0]-b[0], dy=a[1]-b[1]; return Math.sqrt(dx*dx+dy*dy); }\n  function uniteFind(parent,x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\n  function bettiCounts(n,edges,triangles){\n    const parent = Array.from({length:n},(_,i)=>i);\n    for(const [u,v] of edges){\n      const ru=uniteFind(parent,u), rv=uniteFind(parent,v);\n      if(ru!==rv) parent[ru]=rv;\n    }\n    const roots = new Set();\n    for(let i=0;i<n;i++) roots.add(uniteFind(parent,i));\n    const beta0 = roots.size;\n    const chi = n - edges.length + triangles.length;\n    // β₁ = β₀ − χ + β₂. The Vietoris–Rips complex is *abstract*, so the\n    // ambient dimension of the cloud places no a priori bound on its Betti\n    // numbers; β₂ can be nonzero in principle (e.g. octahedron-like 6-point\n    // configurations realise an S² at a narrow ε-band). For the small,\n    // generic 2-D demo clouds used here we don't enumerate triangle-pair\n    // boundaries, so we drop the β₂ term and clamp to ≥ 0 to surface any\n    // future violation rather than show a negative count.\n    const beta1 = Math.max(0, beta0 - chi);\n    return [beta0, beta1];\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const eps = (+sl.value)/100;\n    ev.textContent = eps.toFixed(2);\n    const W=720, H=320, midL=180, midR=540, midY=160, scale=120;\n    function px(p, cx){ return [cx + p[0]*scale, midY + p[1]*scale]; }\n    const edges=[];\n    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){\n      if(pairDist(pts[i],pts[j]) <= 2*eps) edges.push([i,j]);\n    }\n    const adj = Array.from({length:pts.length},()=>new Set());\n    for(const [u,v] of edges){ adj[u].add(v); adj[v].add(u); }\n    const triangles=[];\n    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){\n      if(!adj[i].has(j)) continue;\n      for(const k of adj[i]){\n        if(k>j && adj[j].has(k)) triangles.push([i,j,k]);\n      }\n    }\n    svg.appendChild(SVG('text',{x:midL, y:24, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'})).textContent = 'point cloud + balls';\n    for(const p of pts){\n      const [x,y] = px(p, midL);\n      svg.appendChild(SVG('circle',{cx:x, cy:y, r:eps*scale, fill:'var(--cyan)', 'fill-opacity':0.10, stroke:'var(--cyan)', 'stroke-opacity':0.35, 'stroke-width':0.8}));\n    }\n    svg.appendChild(SVG('text',{x:midR, y:24, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'})).textContent = 'Vietoris–Rips complex';\n    for(const [i,j,k] of triangles){\n      const [x1,y1]=px(pts[i],midR), [x2,y2]=px(pts[j],midR), [x3,y3]=px(pts[k],midR);\n      svg.appendChild(SVG('polygon',{points:`${x1},${y1} ${x2},${y2} ${x3},${y3}`, fill:'var(--yellow)','fill-opacity':0.18, stroke:'none'}));\n    }\n    for(const [u,v] of edges){\n      const [x1,y1]=px(pts[u],midL), [x2,y2]=px(pts[v],midL);\n      svg.appendChild(SVG('line',{x1,y1,x2,y2, stroke:'var(--blue)', 'stroke-width':1.2, 'stroke-opacity':0.55}));\n      const [x3,y3]=px(pts[u],midR), [x4,y4]=px(pts[v],midR);\n      svg.appendChild(SVG('line',{x1:x3,y1:y3,x2:x4,y2:y4, stroke:'var(--blue)', 'stroke-width':1.2}));\n    }\n    for(const p of pts){\n      const [xL,yL]=px(p,midL), [xR,yR]=px(p,midR);\n      svg.appendChild(SVG('circle',{cx:xL,cy:yL,r:3, fill:'var(--ink)'}));\n      svg.appendChild(SVG('circle',{cx:xR,cy:yR,r:3, fill:'var(--ink)'}));\n    }\n    const [b0,b1] = bettiCounts(pts.length, edges, triangles);\n    out.textContent =\n      `dataset: ${datasets[dataset]}   ε = ${eps.toFixed(2)}\\n` +\n      `|V| = ${pts.length}   |E| = ${edges.length}   |T| = ${triangles.length}\\n` +\n      `β₀ = ${b0}   β₁ = ${b1}     (β₀ = components, β₁ = independent loops)`;\n  }\n  sl.addEventListener('input', render);\n  btn.addEventListener('click', ()=>{\n    dataset = (dataset + 1) % datasets.length;\n    pts = buildPoints(datasets[dataset]);\n    render();\n  });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Points are drawn at radius $\\epsilon$. A pair of points is joined by an edge iff their distance is $\\le 2\\epsilon$; a triple becomes a filled triangle iff all three pairwise distances are $\\le 2\\epsilon$. The readout reports the number of vertices, edges, and triangles, plus the (rank-0, rank-1) Betti numbers $\\beta_0, \\beta_1$ computed by reduction. The \"annulus\" preset reveals a single loop ($\\beta_1 = 1$) over a clear window of $\\epsilon$."
+            "widgetId": "w-tda-balls",
+            "title": "From points to a ring",
+            "hint": "change the radius of the discs",
+            "figure": "balls",
+            "controls": "<div class=\"row\"><label for=\"ba-r\">radius</label><input id=\"ba-r\" type=\"range\" min=\"0\" max=\"21\" step=\"1\" value=\"5\" aria-label=\"The radius of the discs, from 0 to 2.1\"><span id=\"ba-r-v\" class=\"small\"></span></div><div class=\"row\" id=\"ba-k\" role=\"group\" aria-label=\"When is a triangle filled?\"><span class=\"small\">fill a triangle if</span><button type=\"button\" data-v=\"discs\">three discs meet</button><button type=\"button\" data-v=\"pairs\">its sides are there</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-tda-rips"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The thickening scale $\\epsilon$ is the new <em>axis of analysis</em>. Persistent homology, the centerpiece of TDA, asks: as we sweep $\\epsilon$ from $0$ to $\\infty$, what topological features (components, loops, voids) <em>persist</em> over wide ranges of $\\epsilon$, and which flicker briefly before dying?</p>\n\n"
+          "html": "<p>The points of the plane that lie in at least one disc form a region. It has infinitely many points. The computer needs something finite.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $P$ be a finite set of points in $\\mathbb R^m$ and $r\\ge0$. A <strong>cell</strong> is a set of one, two, three, … points of $P$: a point, an edge, a triangle and so on.<br>The <strong>Čech complex</strong> $C_r(P)$ contains a cell if the discs (or balls) of radius $r$ around its points have a common point.<br>The <strong>Vietoris–Rips complex</strong> $R_r(P)$ contains a cell if any two of its points have a distance of at most $2r$, so if any two of the discs meet.</div>\n<p>Both are <a href=\"./simplicial-complexes-combinatorial.html#complex\">simplicial complexes</a>: with a cell they also contain each part of it. The first one is exact. By the <strong>nerve theorem</strong> $C_r(P)$ has the same pieces and holes as the union of the discs, for each $r$. The second one is easier, because it needs only the distances between pairs of points. This also works for data that do not lie in a space, for example for genes with a measure of difference.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For points in the plane <p style=\"text-align:center\">$\\displaystyle C_r(P)\\;\\subseteq\\;R_r(P)\\;\\subseteq\\;C_{r'}(P)\\qquad\\text{with }r'=\\tfrac2{\\sqrt3}\\,r\\approx1.155\\,r.$</p></div>\n<p><strong>Proof.</strong> If all discs of a cell have a common point, any two of them meet. This is the first part. For the second one take a triangle with sides of at most $2r$. The smallest disc around it has a radius $\\varrho$, and its centre has the distance at most $\\varrho$ from the three corners. So the three discs of radius $\\varrho$ meet. How large is $\\varrho$? If the triangle has an angle of at least $90^\\circ$, the longest side is a diameter, and $\\varrho\\le r$. Otherwise the largest angle $\\alpha$ lies between $60^\\circ$ and $90^\\circ$. The opposite side $a$ satisfies $a=2\\varrho\\sin\\alpha$, so $\\varrho=\\frac a{2\\sin\\alpha}\\le\\frac{2r}{\\sqrt3}$. For larger cells one uses the theorem of Helly: if any three of several discs have a common point, all of them have one. $\\square$</p>\n<p>In $\\mathbb R^m$ the factor is $\\sqrt{\\frac{2m}{m+1}}$, always less than $\\sqrt2$ (H. Jung 1901). So the easier complex never differs much from the exact one.</p>\n<p>If $r$ grows, cells are added and none is removed. Such a growing family of complexes is called a <strong>filtration</strong>. We do not have to look for the best radius. We look at all of them.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./simplicial-complexes-combinatorial.html#complex\">Abstract simplicial complexes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-data-analysis.html#mapper\">Topological data analysis</a> · Mapper algorithm</div>\n    <div><a href=\"./topological-data-analysis.html#homology\">Topological data analysis</a> · Simplicial homology as a tool</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -72,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./simplicial-complexes-combinatorial.html#complex\">Abstract simplicial complexes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-data-analysis.html#mapper\">Topological data analysis</a> · Mapper algorithm</div>\n    <div><a href=\"./topological-data-analysis.html#homology\">Topological data analysis</a> · Simplicial homology as a tool</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -81,24 +73,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"homology\">\n<h2>2. Simplicial homology — the bookkeeping</h2>\n\n<p>Persistence runs simplicial homology in parallel at every scale, so we need the basics. Fix a field $k$ (typically $k=\\mathbb{F}_2$ in software). For each abstract simplicial complex $K$, let $C_n(K)$ be the $k$-vector space with basis the $n$-simplices. The <strong>boundary</strong> $\\partial_n : C_n \\to C_{n-1}$ sends an oriented simplex to the alternating sum of its codimension-$1$ faces:</p>\n\n<p style=\"text-align:center\">$\\partial_n[v_0,\\dots,v_n] \\;=\\; \\sum_{i=0}^{n} (-1)^i \\, [v_0,\\dots,\\widehat{v_i},\\dots,v_n].$</p>\n\n<p>The composite $\\partial_{n-1} \\circ \\partial_n = 0$, so the kernel and image nest: $\\mathrm{im}\\,\\partial_{n+1} \\subseteq \\ker\\partial_n \\subseteq C_n$. The $n$-th <strong>homology</strong> is the quotient</p>\n\n<p style=\"text-align:center\">$H_n(K; k) \\;=\\; \\ker \\partial_n / \\mathrm{im}\\, \\partial_{n+1}.$</p>\n\n<p>Cycles modulo boundaries. The dimension $\\beta_n = \\dim_k H_n$ is the $n$-th <strong>Betti number</strong>: $\\beta_0$ counts connected components, $\\beta_1$ counts independent $1$-dim holes, $\\beta_2$ counts enclosed voids. Over $\\mathbb{F}_2$ the orientation signs vanish and the computation is row-reduction over $\\mathbb{F}_2$ — fast, parallelisable, exactly what software wants.</p>\n\n"
+          "html": "<section id=\"homology\">\n<h2>2. What is a hole?</h2>\n<p>We see the hole. But how can one find it by counting? Choose some edges in the figure. When do they go around something?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "shape-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-tda-cycle",
-            "title": "Cycles vs. boundaries on the boundary of a triangle",
-            "svgId": "tda-cycle-svg",
-            "svgViewBox": "0 0 480 280",
-            "svgWidthAttr": "480",
-            "svgHeightAttr": "280",
-            "svgTitle": "A small simplicial complex with click-toggleable edges; readout reports cycle/boundary status",
-            "hint": "click an edge to toggle it; see whether the chain is a cycle or a boundary",
-            "outputId": "tda-cycle-out",
-            "trailingExplainer": "Three vertices, three edges. The current 1-chain $c$ is the formal $\\mathbb{F}_2$-sum of selected edges. The readout shows $\\partial c$ (the formal $\\mathbb{F}_2$-sum of endpoints, each counted mod 2) and answers two questions: is $c$ a <em>cycle</em> ($\\partial c = 0$)? Is $c$ a <em>boundary</em> (does the 2-simplex's boundary equal $c$)? Toggle the central 2-cell on/off to fill in or empty the triangle and see how homology changes.",
-            "scriptBodyLiteral": "(function(){\n  const svg=$('#tda-cycle-svg'), out=$('#tda-cycle-out');\n  const verts = [[120,220,'A'],[360,220,'B'],[240,60,'C']];\n  const edges = [[0,1,'AB'],[1,2,'BC'],[2,0,'CA']];\n  let sel = [0,0,0];\n  let filled = 0;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    if(filled){\n      const [a,b,c] = verts;\n      svg.appendChild(SVG('polygon',{points:`${a[0]},${a[1]} ${b[0]},${b[1]} ${c[0]},${c[1]}`, fill:'var(--yellow)', 'fill-opacity':0.18, stroke:'none'}));\n    }\n    for(let i=0;i<edges.length;i++){\n      const [u,v,name]=edges[i];\n      const [x1,y1]=verts[u], [x2,y2]=verts[v];\n      const color = sel[i] ? 'var(--cyan)' : 'var(--mute)';\n      const w = sel[i] ? 5 : 2;\n      const ln = SVG('line',{x1,y1,x2,y2, stroke:color, 'stroke-width':w, 'stroke-linecap':'round', style:'cursor:pointer'});\n      ln.addEventListener('click', ()=>{ sel[i] = 1 - sel[i]; render(); });\n      svg.appendChild(ln);\n      const mx=(x1+x2)/2, my=(y1+y2)/2;\n      const t = SVG('text',{x:mx+10,y:my-6,'font-size':12, fill:color});\n      t.textContent = name; t.style.pointerEvents='none';\n      svg.appendChild(t);\n    }\n    for(const [x,y,name] of verts){\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:8, fill:'var(--panel2)', stroke:'var(--ink)','stroke-width':1.5}));\n      const t = SVG('text',{x:x-14, y:y+5, 'font-size':13, fill:'var(--ink)','font-weight':600});\n      t.textContent = name;\n      svg.appendChild(t);\n    }\n    const fillT = SVG('text',{x:240, y:260, 'text-anchor':'middle', 'font-size':12, fill: filled?'var(--yellow)':'var(--mute)', style:'cursor:pointer'});\n    fillT.textContent = filled ? '[2-cell ABC: present — click to remove]' : '[2-cell ABC: absent — click to add]';\n    fillT.addEventListener('click', ()=>{ filled = 1 - filled; render(); });\n    svg.appendChild(fillT);\n    const v = [0,0,0];\n    if(sel[0]){ v[0]^=1; v[1]^=1; }\n    if(sel[1]){ v[1]^=1; v[2]^=1; }\n    if(sel[2]){ v[2]^=1; v[0]^=1; }\n    const chainName = ['AB','BC','CA'].filter((_,i)=>sel[i]).join(' + ') || '0';\n    const dName = ['A','B','C'].filter((_,i)=>v[i]).join(' + ') || '0';\n    const isCycle = (v[0]===0 && v[1]===0 && v[2]===0);\n    const isBoundary = filled && sel[0]===1 && sel[1]===1 && sel[2]===1;\n    const beta1Note = filled ? 'β₁ = 0  (filled triangle is contractible)' : 'β₁ = 1  (empty triangle has one loop)';\n    out.textContent =\n      `chain c = ${chainName}\\n` +\n      `∂c = ${dName}\\n` +\n      `cycle? ${isCycle ? 'yes' : 'no'}     boundary? ${isBoundary ? 'yes (∂[ABC] = AB+BC+CA)' : 'no'}\\n` +\n      `${beta1Note}`;\n  }\n  render();\n})();"
+            "widgetId": "w-tda-cycles",
+            "title": "Loose ends",
+            "hint": "tap edges to choose them",
+            "figure": "cycles"
           }
         },
         {
@@ -106,20 +94,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-tda-cycle"
+          "type": "raw",
+          "html": "<p>We calculate with sets of cells and with the numbers $0$ and $1$, where $1+1=0$. A cell that appears twice disappears.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>chain</strong> is a set of cells of the same dimension. Two chains are added by keeping the cells that are in exactly one of them. The <strong>boundary</strong> $\\partial$ of a triangle is the sum of its three edges, the boundary of an edge is the sum of its two ends. The boundary of a chain is the sum of the boundaries of its cells.</div>\n<p>So the boundary of a set of edges consists of the points with an odd number of ends, the loose ends in the figure. A chain with the boundary $0$ is called a <strong>cycle</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A boundary has no boundary: $\\partial\\partial c=0$ for each chain $c$.</div>\n<p><strong>Proof.</strong> It is enough to look at one cell. For a triangle $\\partial\\partial$ is the sum of the ends of its three edges. Each corner appears twice, so the sum is $0$. In general one takes away one point of the cell and then another one. Each pair of points is taken away in two orders, and the two results cancel. $\\square$</p>\n<p>So all boundaries are cycles. The holes are the cycles that are <em>not</em> boundaries. Two cycles show the same hole if their sum is a boundary.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $Z_k$ be the space of the cycles of dimension $k$ and $B_k$ the space of the boundaries of chains of dimension $k+1$. The <strong>homology</strong> is the quotient $H_k=Z_k/B_k$. Its dimension $\\beta_k=\\dim Z_k-\\dim B_k$ is called a <strong>Betti number</strong>.</div>\n<p>$\\beta_0$ is the number of pieces, $\\beta_1$ the number of independent holes that a loop can go around, $\\beta_2$ the number of closed empty spaces, like the inside of a ball.</p>\n<p><strong>Example.</strong> The figure has $6$ points, $12$ edges and $6$ triangles. It is one piece. To know a set of loose ends we need an even number of points, so the boundaries of chains of edges form a space of dimension $5$. So $\\dim Z_1=12-5=7$. The six triangles have independent boundaries, so $\\dim B_1=6$. Hence $\\beta_1=7-6=1$. One hole.</p>\n<p>All this is linear algebra. The boundary $\\partial$ is a matrix of zeros and ones, and one finds the dimensions by adding columns. More about homology is on the page on <a href=\"./algebraic-topology.html#homology\">algebraic topology</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Persistent homology will compute $H_n$ not for one complex but for the entire filtration $\\{K_i\\}$, tracking which cycles are born at which $\\epsilon$ and which boundaries kill them later.</p>\n\n<!-- ALGEBRAIC-TOPOLOGY callback intentionally below; audit-callbacks --fix injects automatically -->\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-data-analysis.html#persistence\">Topological data analysis</a> · Persistent homology and the barcode</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -128,7 +108,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-data-analysis.html#persistence\">Topological data analysis</a> · Persistent homology and the barcode</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -137,199 +137,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"persistence\">\n<h2>3. Persistent homology — birth, death, barcode</h2>\n\n<p>Fix a filtration $\\emptyset = K_0 \\subseteq K_1 \\subseteq \\cdots \\subseteq K_n = K$. Applying $H_k(-; k)$ to every inclusion gives a sequence of vector spaces and linear maps:</p>\n\n<p style=\"text-align:center\">$H_k(K_0) \\;\\xrightarrow{f_0}\\; H_k(K_1) \\;\\xrightarrow{f_1}\\; \\cdots \\;\\xrightarrow{f_{n-1}}\\; H_k(K_n).$</p>\n\n<p>This is a <strong>persistence module</strong>: a sequence of vector spaces tied together by maps. The data we want from it: when does a homology class first appear, and when does it become trivial?</p>\n\n<p>For each pair $i \\le j$, define the <strong>persistent homology group</strong></p>\n\n<p style=\"text-align:center\">$H_k^{i,j} \\;=\\; \\mathrm{im}\\bigl( H_k(K_i) \\to H_k(K_j) \\bigr),$</p>\n\n<p>the classes in $K_j$ already present back at scale $i$. A class is <strong>born at $i$</strong> if it lies in $H_k(K_i)$ but not in the image from $H_k(K_{i-1})$; it <strong>dies entering $K_j$</strong> if it maps to zero in $H_k(K_j)$ but is non-zero in $H_k(K_{j-1})$.</p>\n\n<p>Pack the bookkeeping into the <strong>persistence diagram</strong> (Cohen-Steiner–Edelsbrunner–Harer 2007): a multiset of points $(b,d) \\in \\mathbb{R}^2$ with $b < d$, one per born-then-killed class, plus the diagonal $\\{(t,t)\\}$ counted with infinite multiplicity. Equivalently, the <strong>barcode</strong>: one horizontal bar from $b$ to $d$ per feature. Long bars = robust features (e.g. a genuine loop in the data); short bars near the diagonal = topological noise.</p>\n\n"
+          "html": "<section id=\"persistence\">\n<h2>3. Bars</h2>\n<p>Now we let the complex grow, one cell after the other. Each new cell changes something. What are the possibilities?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "shape-planes",
           "params": {
-            "widgetId": "w-tda-barcode",
-            "title": "Persistence barcode of a noisy circle",
-            "hint": "slide $n$ to add/remove points; see how the $\\beta_1$ bar moves and lengthens",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "tda-n",
-                "label": "points: <span id=\"tda-n-v\">18</span>",
-                "min": 6,
-                "max": 30,
-                "value": 18,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "slider",
-                "id": "tda-noise",
-                "label": "noise: <span id=\"tda-noise-v\">0.10</span>",
-                "min": 0,
-                "max": 40,
-                "value": 10,
-                "format": "separate",
-                "step": 1
-              }
-            ],
-            "svg": {
-              "id": "tda-bc-svg",
-              "viewBox": "0 0 720 340",
-              "width": 720,
-              "height": 340,
-              "title": "Persistence barcode (β0 and β1) of a Vietoris–Rips filtration on a sampled circle"
-            },
-            "readout": {
-              "id": "tda-bc-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const nSl=$('#tda-n'), nV=$('#tda-n-v'), noiseSl=$('#tda-noise'), noiseV=$('#tda-noise-v');\n  const svg=$('#tda-bc-svg'), out=$('#tda-bc-out');\n  function tdaRng(seed){\n    let s = seed|0;\n    return function(){\n      s = (s + 0x6D2B79F5)|0;\n      let t = Math.imul(s ^ s>>>15, s | 1);\n      t ^= t + Math.imul(t ^ t>>>7, t | 61);\n      return ((t ^ t>>>14) >>> 0) / 4294967296;\n    };\n  }\n  function sampleCircle(n, noise){\n    const rng = tdaRng(20260513);\n    const pts=[];\n    for(let i=0;i<n;i++){\n      const a = 2*Math.PI*i/n;\n      const r = 1 + noise*(rng()-0.5);\n      pts.push([r*Math.cos(a), r*Math.sin(a)]);\n    }\n    return pts;\n  }\n  function pairDist(a,b){ const dx=a[0]-b[0], dy=a[1]-b[1]; return Math.sqrt(dx*dx+dy*dy); }\n  function persistence(pts){\n    const n = pts.length;\n    const edges=[];\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      edges.push([pairDist(pts[i],pts[j])/2, i, j]);\n    }\n    edges.sort((a,b)=>a[0]-b[0]);\n    const tris=[];\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++){\n      const t = Math.max(pairDist(pts[i],pts[j]), pairDist(pts[j],pts[k]), pairDist(pts[i],pts[k]))/2;\n      tris.push([t,i,j,k]);\n    }\n    tris.sort((a,b)=>a[0]-b[0]);\n    const parent = Array.from({length:n},(_,i)=>i);\n    function find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\n    const bars0 = [];\n    let cycleBars = [];\n    function ekey(i,j){ return i<j ? `${i}-${j}` : `${j}-${i}`; }\n    let ti = 0;\n    for(const [eps,i,j] of edges){\n      const ri = find(i), rj = find(j);\n      if(ri !== rj){\n        bars0.push([0, eps]);\n        parent[ri] = rj;\n      } else {\n        cycleBars.push({birth: eps, edges: new Set([ekey(i,j)])});\n      }\n      while(ti < tris.length && tris[ti][0] <= eps){\n        const [tt,a,b,c] = tris[ti];\n        const bd = new Set([ekey(a,b), ekey(b,c), ekey(a,c)]);\n        cycleBars.sort((x,y)=>y.birth - x.birth);\n        for(const cyc of cycleBars){\n          if(cyc.death !== undefined) continue;\n          let inter = 0;\n          for(const ek of cyc.edges) if(bd.has(ek)) inter++;\n          if(inter % 2 === 1){\n            cyc.death = tt;\n            break;\n          }\n        }\n        ti++;\n      }\n    }\n    const bars1 = [];\n    for(const c of cycleBars){\n      if(c.death === undefined) bars1.push([c.birth, Infinity]);\n      else bars1.push([c.birth, c.death]);\n    }\n    bars0.push([0, Infinity]);\n    return {bars0, bars1};\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n = +nSl.value; nV.textContent = n;\n    const noise = (+noiseSl.value)/100; noiseV.textContent = noise.toFixed(2);\n    const pts = sampleCircle(n, noise);\n    const ML=170, midY=170, scale=110;\n    svg.appendChild(SVG('text',{x:ML, y:24, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'})).textContent = `${n} points on noisy circle`;\n    for(const p of pts){\n      svg.appendChild(SVG('circle',{cx:ML + p[0]*scale, cy:midY + p[1]*scale, r:3, fill:'var(--ink)'}));\n    }\n    const {bars0, bars1} = persistence(pts);\n    const finiteVals = [...bars0.map(b=>b[1]).filter(Number.isFinite), ...bars1.map(b=>b[1]).filter(Number.isFinite)];\n    const xmax = Math.max(0.5, ...finiteVals) * 1.10;\n    const PX0=380, PX1=700, PY0=50, PYrow=12, infMark=PX1-10;\n    function toX(t){ return PX0 + (Math.min(t, xmax)/xmax) * (PX1 - PX0); }\n    svg.appendChild(SVG('text',{x:(PX0+PX1)/2, y:24, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'})).textContent = 'persistence barcode';\n    svg.appendChild(SVG('line',{x1:PX0,y1:PY0-2,x2:PX1,y2:PY0-2, stroke:'var(--line)','stroke-width':1}));\n    for(let t=0;t<=xmax;t += Math.max(0.1, xmax/5)){\n      const x = toX(t);\n      svg.appendChild(SVG('line',{x1:x,y1:PY0-4,x2:x,y2:PY0, stroke:'var(--mute)'}));\n      svg.appendChild(SVG('text',{x, y:PY0-8, 'text-anchor':'middle','font-size':10, fill:'var(--mute)'})).textContent = t.toFixed(1);\n    }\n    const sorted0 = bars0.slice().sort((a,b)=>(Number.isFinite(b[1])?b[1]:1e9)-(Number.isFinite(a[1])?a[1]:1e9));\n    let row=0;\n    for(const [b,d] of sorted0){\n      const x1 = toX(b);\n      const x2 = Number.isFinite(d) ? toX(d) : infMark;\n      const y = PY0 + 12 + row*PYrow;\n      svg.appendChild(SVG('line',{x1,x2,y1:y,y2:y, stroke:'var(--cyan)', 'stroke-width':3, 'stroke-linecap':'round'}));\n      if(!Number.isFinite(d)) svg.appendChild(SVG('text',{x:infMark+5, y:y+3, 'font-size':10, fill:'var(--cyan)'})).textContent = '∞';\n      row++;\n      if(row >= 12 && sorted0.length > 12){ const y = PY0 + 12 + row*PYrow; svg.appendChild(SVG('text',{x:PX0, y:y+3, 'font-size':10, fill:'var(--mute)','font-style':'italic'})).textContent = `+${sorted0.length-12} more β₀ bars (longest shown above)`; break; } if(row > 12) break;\n    }\n    svg.appendChild(SVG('text',{x:PX0, y:PY0 + 24 + Math.min(12,sorted0.length)*PYrow + (sorted0.length>12?PYrow:0), 'font-size':11, fill:'var(--yellow)'})).textContent = 'β₁ bars:';\n    let row1 = Math.min(12,sorted0.length) + 1;\n    const sorted1 = bars1.slice().sort((a,b)=>{\n      const dA = Number.isFinite(a[1]) ? a[1]-a[0] : 1e9;\n      const dB = Number.isFinite(b[1]) ? b[1]-b[0] : 1e9;\n      return dB - dA;\n    });\n    let longestBar1 = null;\n    for(const [b,d] of sorted1){\n      const x1 = toX(b);\n      const x2 = Number.isFinite(d) ? toX(d) : infMark;\n      const y = PY0 + 12 + row1*PYrow;\n      const lenCur = Number.isFinite(d) ? d-b : Infinity;\n      const lenBest = longestBar1 ? (Number.isFinite(longestBar1.d) ? longestBar1.d-longestBar1.b : Infinity) : -1;\n      if(lenCur > lenBest) longestBar1 = {b, d};\n      svg.appendChild(SVG('line',{x1,x2,y1:y,y2:y, stroke:'var(--yellow)', 'stroke-width':3, 'stroke-linecap':'round'}));\n      if(!Number.isFinite(d)) svg.appendChild(SVG('text',{x:infMark+5, y:y+3, 'font-size':10, fill:'var(--yellow)'})).textContent = '∞';\n      row1++;\n      if(row1 >= 22 && sorted1.length > (22 - Math.min(12,sorted0.length) - 1)){ const y = PY0 + 12 + row1*PYrow; svg.appendChild(SVG('text',{x:PX0, y:y+3, 'font-size':10, fill:'var(--mute)','font-style':'italic'})).textContent = `(more β₁ bars truncated — see β₁-count in readout)`; break; } if(row1 > 22) break;\n    }\n    const longest = longestBar1 ? `[${longestBar1.b.toFixed(2)}, ${Number.isFinite(longestBar1.d)?longestBar1.d.toFixed(2):'∞'}]` : 'none';\n    out.textContent =\n      `n = ${n} points,  noise = ${noise.toFixed(2)}\\n` +\n      `β₀ bars: ${bars0.length} (one persists to ∞ — the whole cloud is eventually connected)\\n` +\n      `β₁ bars: ${bars1.length}   longest: ${longest}\\n` +\n      `Reading: long β₁ bar = robust loop signature; bars near the diagonal = topological noise.`;\n  }\n  nSl.addEventListener('input', render);\n  noiseSl.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Sample $n$ points on a unit circle with Gaussian radial noise. The left panel shows the cloud. The right panel is the persistence barcode for $\\beta_0$ (cyan, components) and $\\beta_1$ (yellow, loops) computed by sweeping the Rips filtration. The longest yellow bar is the homological signature of the underlying circle; it persists across an interval whose width is roughly the distance from the sample to the next disruptive scale."
+            "widgetId": "w-tda-order",
+            "title": "One cell after the other",
+            "hint": "tap an edge or a triangle to add it",
+            "figure": "order",
+            "controls": "<div class=\"row\" id=\"or-b\" role=\"group\" aria-label=\"Take back the last step\"><span class=\"small\">last step</span><button type=\"button\" data-v=\"back\">take back</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-tda-barcode"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The map $X \\mapsto \\mathrm{Dgm}_k(X)$ from input filtration to persistence diagram is the central pipeline of TDA. The next two sections explain why it is well-behaved: it is stable under input perturbation (§4) and uniquely encoded as a barcode (§5).</p>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Add one cell $\\sigma$ of dimension $k$ whose sides are already there. Then either $\\beta_k$ grows by $1$, or $\\beta_{k-1}$ falls by $1$. No other Betti number changes.</div>\n<p><strong>Proof.</strong> $\\partial\\sigma$ is a cycle in the old complex. <em>First case:</em> it is already a boundary there, $\\partial\\sigma=\\partial c$. Then $\\sigma+c$ is a new cycle. All other new cycles differ from it by old ones, and no new boundary arises. So $\\beta_k$ grows by $1$. <em>Second case:</em> $\\partial\\sigma$ is not yet a boundary. Now it becomes one, and $\\beta_{k-1}$ falls by $1$. No new cycle arises: a cycle $\\sigma+c$ would give $\\partial\\sigma=\\partial c$, the first case. $\\square$</p>\n<p>So each cell either gives birth to something or ends something. We must only say what it ends. If an edge joins two pieces, which of them ends? The rule: the <strong>older one survives</strong>. The same rule holds for holes.</p>\n<div class=\"ok\"><strong>Definition.</strong> In a growing complex a feature is <strong>born</strong> with the cell that creates it, and it <strong>dies</strong> with the cell that ends it, by the rule that the older one survives. If it is born at the radius $b$ and dies at the radius $d$, it gives the <strong>bar</strong> $[b,d)$. All bars of one dimension form the <strong>barcode</strong>. If one draws the point $(b,d)$ for each bar, one gets the <strong>persistence diagram</strong>.</div>\n<p>One piece never dies and has a bar without end. Long bars show the shape, short ones are mostly noise.</p>\n<h3>How a computer does it</h3>\n<p>Write the cells in their order. For each cell $\\sigma$ take the column $\\partial\\sigma$ and look at its <em>youngest</em> cell, the one that came last. If an earlier column has the same youngest cell, add this column to it. The youngest cell cancels. Repeat this.</p>\n<ul>\n<li>If the column becomes $0$, $\\sigma$ gives birth to a feature.</li>\n<li>If a youngest cell $\\tau$ remains that no earlier column has, then $\\sigma$ ends the feature that was born with $\\tau$. The bar goes from $\\tau$ to $\\sigma$.</li>\n</ul>\n<p><strong>Example.</strong> In the square we add $AB$, $BC$, $AC$, then $ABC$. The column of $AC$ is $A+C$. We add the columns $B+C$ and $A+B$ and get $0$: the edge $AC$ gives birth to a hole. The column of $ABC$ is $AB+BC+AC$ with the youngest cell $AC$. So the triangle ends exactly this hole, one step after its birth.</p>\n<p>For $N$ cells this takes at most about $N^3$ steps. H. Edelsbrunner, D. Letscher and A. Zomorodian found the method around 2000. Cells that appear at the same radius can be put in any order that has the sides first. This only changes bars of length $0$, and we leave those out.</p>"
         },
         {
           "type": "raw",
-          "html": "\n  <p>Section 1’s scrubber swept $\\varepsilon$ across a <em>fixed</em> cloud. Now invert the experiment: keep the whole filtration in view at once — the barcode — and move the <em>data</em>. Ten points, every pairwise distance feeding the Vietoris–Rips complex, dims $0$ and $1$ recomputed live by row-reducing the boundary matrix over $\\mathbb{F}_2$ — exactly the bookkeeping of §2. Two clumps show up as one long $H_0$ bar (the last merge). Drag the points into a ring and watch a long $H_1$ bar appear out of the noise — persistence is the gap between signal and sampling artifact.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "draggable-points-2d",
-          "params": {
-            "widgetId": "w-tda-drag-cloud",
-            "svgId": "tda-drag-cloud-svg",
-            "outputId": "tda-drag-cloud-out",
-            "title": "Drag the cloud — the barcode responds",
-            "hint": "drag the cyan points: two clumps &rarr; one long $H_0$ bar; arrange them in a ring &rarr; a long $H_1$ bar is born — bar length (persistence) separates topology from noise",
-            "svgTitle": "Ten draggable points whose Vietoris–Rips persistence barcode (H0 and H1) recomputes live as the points move",
-            "viewBox": "0 0 640 380",
-            "svgWidth": 640,
-            "svgHeight": 380,
-            "points": [
-              {
-                "id": "pt0",
-                "x": 78,
-                "y": 105,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 1"
-              },
-              {
-                "id": "pt1",
-                "x": 112,
-                "y": 88,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 2"
-              },
-              {
-                "id": "pt2",
-                "x": 95,
-                "y": 142,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 3"
-              },
-              {
-                "id": "pt3",
-                "x": 130,
-                "y": 120,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 4"
-              },
-              {
-                "id": "pt4",
-                "x": 70,
-                "y": 150,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 5"
-              },
-              {
-                "id": "pt5",
-                "x": 205,
-                "y": 245,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 6"
-              },
-              {
-                "id": "pt6",
-                "x": 240,
-                "y": 262,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 7"
-              },
-              {
-                "id": "pt7",
-                "x": 222,
-                "y": 295,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 8"
-              },
-              {
-                "id": "pt8",
-                "x": 195,
-                "y": 280,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 9"
-              },
-              {
-                "id": "pt9",
-                "x": 252,
-                "y": 230,
-                "color": "var(--cyan)",
-                "minX": 28,
-                "maxX": 292,
-                "minY": 38,
-                "maxY": 342,
-                "name": "Data point 10"
-              }
-            ],
-            "bodyScript": "\n  // cloud panel (left) and barcode panel (right)\n  const CX0=20, CX1=300, CY0=30, CY1=350;\n  const BX0=340, BX1=620, BY0=30, BY1=350;\n  const EMAX=Math.hypot(CX1-CX0, CY1-CY0);   // largest possible pairwise distance\n  const EPX = v => BX0 + (v/EMAX)*(BX1-BX0);\n  // ---- Vietoris-Rips persistence, dims 0/1, simplices up to dim 2, Z/2 reduction ----\n  function rips(P){\n    const n=P.length, dd=function(i,j){ return Math.hypot(P[i][0]-P[j][0], P[i][1]-P[j][1]); };\n    const simp=[];\n    for(var i=0;i<n;i++) simp.push({d:0,v:0,vs:[i]});\n    for(var a=0;a<n;a++)for(var b=a+1;b<n;b++) simp.push({d:1,v:dd(a,b),vs:[a,b]});\n    for(var p=0;p<n;p++)for(var q=p+1;q<n;q++)for(var r=q+1;r<n;r++)\n      simp.push({d:2,v:Math.max(dd(p,q),dd(p,r),dd(q,r)),vs:[p,q,r]});\n    simp.sort(function(s,t){ return s.v-t.v || s.d-t.d; });\n    const idx={}; simp.forEach(function(s,i2){ idx[s.vs.join(',')]=i2; });\n    function bdry(s){ if(s.d===0) return [];\n      const f=[]; for(var r2=0;r2<s.vs.length;r2++){ f.push(idx[s.vs.filter(function(_,q2){return q2!==r2;}).join(',')]); }\n      return f.sort(function(x,y){return x-y;}); }\n    const low={}, pairs=[];\n    for(var j=0;j<simp.length;j++){\n      var col=bdry(simp[j]);\n      while(col.length){\n        var l=col[col.length-1];\n        if(!(l in low)) break;\n        var oth=low[l], mg=[], x2=0, y2=0;\n        while(x2<col.length||y2<oth.length){\n          if(x2<col.length&&(y2>=oth.length||col[x2]<oth[y2])) mg.push(col[x2++]);\n          else if(y2<oth.length&&(x2>=col.length||oth[y2]<col[x2])) mg.push(oth[y2++]);\n          else {x2++;y2++;}\n        }\n        col=mg;\n      }\n      if(col.length){ var l2=col[col.length-1]; low[l2]=col;\n        pairs.push({dim:simp[l2].d, b:simp[l2].v, e:simp[j].v}); }\n    }\n    return pairs;\n  }\n  function bar(y,b,e,color,inf){\n    G.appendChild(SVG('line',{x1:EPX(b),y1:y,x2:inf?BX1:EPX(e),y2:y,stroke:color,'stroke-width':5,'stroke-linecap':'round',opacity:0.9,'pointer-events':'none'}));\n    if(inf){ G.appendChild(SVG('path',{d:'M'+(BX1-7)+' '+(y-4)+' L'+BX1+' '+y+' L'+(BX1-7)+' '+(y+4),fill:'none',stroke:color,'stroke-width':1.6,'pointer-events':'none'})); }\n  }\n  function label(x,y,txt,color,anchor){\n    var t=SVG('text',{x:x,y:y,'font-size':11,fill:color||'var(--mute)','text-anchor':anchor||'start','pointer-events':'none'});\n    t.textContent=txt; G.appendChild(t); return t;\n  }\n  function draw(){\n    G.innerHTML='';\n    G.appendChild(SVG('rect',{x:CX0,y:CY0,width:CX1-CX0,height:CY1-CY0,fill:'none',stroke:'var(--line)','stroke-width':1,opacity:0.6,'pointer-events':'none'}));\n    G.appendChild(SVG('rect',{x:BX0,y:BY0,width:BX1-BX0,height:BY1-BY0,fill:'none',stroke:'var(--line)','stroke-width':1,opacity:0.6,'pointer-events':'none'}));\n    label((CX0+CX1)/2, CY0-8, 'the data (drag the points)', 'var(--mute)', 'middle');\n    label((BX0+BX1)/2, BY0-8, 'the barcode \\u03b5 \\u2192', 'var(--mute)', 'middle');\n    for(var tv2=0; tv2<=400; tv2+=100){\n      G.appendChild(SVG('line',{x1:EPX(tv2),y1:BY1,x2:EPX(tv2),y2:BY1+4,stroke:'var(--mute)','stroke-width':1,'pointer-events':'none'}));\n      label(EPX(tv2), BY1+15, '\\u03b5='+tv2, 'var(--mute)', 'middle');\n    }\n    const P=pts.map(function(p){ return [p.x, p.y]; });\n    const pairs=rips(P);\n    // H0: finite bars sorted by length desc, plus the one essential class\n    const h0=pairs.filter(function(p){return p.dim===0;}).sort(function(a,b2){return (b2.e-b2.b)-(a.e-a.b);});\n    const h1=pairs.filter(function(p){return p.dim===1 && p.e-p.b>1;}).sort(function(a,b2){return (b2.e-b2.b)-(a.e-a.b);});\n    var y=BY0+26; label(BX0+4, y-9, 'H\\u2080 (components): the top bar never dies', 'var(--cyan)');\n    bar(y, 0, 0, 'var(--cyan)', true); y+=14;             // the essential class: one component forever\n    for(var i=0;i<h0.length;i++){ bar(y, h0[i].b, h0[i].e, 'var(--cyan)', false); y+=14; }\n    y+=16; label(BX0+4, y-9, 'H\\u2081 (loops)', 'var(--violet)');\n    if(h1.length===0){ label(BX0+10, y+4, 'none yet', 'var(--mute)'); }\n    for(var k=0;k<Math.min(h1.length,8);k++){ bar(y, h1[k].b, h1[k].e, 'var(--violet)', false); y+=14; }\n    // readout: cluster merge + dominant loop\n    var merge=h0.length?h0[0].e:0;\n    var msg='last two clusters merge at \\u03b5 = <b>'+merge.toFixed(0)+'</b>';\n    if(h1.length){ var L=h1[0], pers=L.e-L.b;\n      msg+=' \\u00b7 longest H\\u2081 bar: born '+L.b.toFixed(0)+', dies '+L.e.toFixed(0)+' (persistence '+pers.toFixed(0)+')';\n      msg+=(pers>0.2*EMAX)?' \\u00b7 <span class=\"ok\">a genuine loop \\u2014 the long bar is the circle\\u2019s signature</span>'\n                          :' \\u00b7 a short bar \\u2014 at this scale a loop is indistinguishable from sampling noise';\n    } else { msg+=' \\u00b7 no 1-cycles in the filtration yet'; }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tda-drag-cloud"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -338,11 +173,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-data-analysis.html#beyond\">Topological data analysis</a> · Cohomology, zigzag, multi-parameter, software</div>\n    <div><a href=\"./topological-data-analysis.html#stability\">Topological data analysis</a> · Stability theorem</div>\n    <div><a href=\"./topological-data-analysis.html#decomposition\">Topological data analysis</a> · Structure theorem — interval decomposition</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -351,26 +194,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"stability\">\n<h2>4. Stability — small input perturbations cause small diagram perturbations</h2>\n\n<p>For TDA to be useful on real data, the persistence diagram must be robust to noise. The <strong>stability theorem</strong> of Cohen-Steiner, Edelsbrunner, and Harer (2007) supplies exactly that guarantee.</p>\n\n<p>Compare two filtrations by tame functions $f, g : K \\to \\mathbb{R}$ on the same complex (think: distance to two nearby point clouds). Define the <strong>bottleneck distance</strong> between their persistence diagrams as</p>\n\n<p style=\"text-align:center\">$W_\\infty\\bigl(\\mathrm{Dgm}(f), \\mathrm{Dgm}(g)\\bigr) \\;=\\; \\inf_{\\gamma} \\;\\sup_{p} \\; \\|p - \\gamma(p)\\|_\\infty,$</p>\n\n<p>where $\\gamma$ ranges over partial matchings between the two diagrams (with unmatched points sent to their nearest diagonal point). Then:</p>\n\n<div class=\"note\"><strong>Stability theorem.</strong> $W_\\infty\\bigl(\\mathrm{Dgm}(f), \\mathrm{Dgm}(g)\\bigr) \\;\\le\\; \\|f - g\\|_\\infty$.</div>\n\n<p>Persistence is $1$-Lipschitz with respect to the $L^\\infty$ norm on input filtrations. For point-cloud Rips filtrations, the same statement reads: the Hausdorff distance between two clouds bounds the bottleneck distance between their persistence diagrams. Noisy data $\\Rightarrow$ noisy diagrams, but only as noisy as the data.</p>\n\n"
+          "html": "<section id=\"stability\">\n<h2>4. Small errors, small changes</h2>\n<p>Measured points are never exact. What happens to the bars if the points are a little wrong?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "shape-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-tda-stability",
-            "title": "Stability proof — sketch in four slides",
-            "svgId": "tda-stab-svg",
-            "svgViewBox": "0 0 720 240",
-            "svgWidthAttr": "720",
-            "svgHeightAttr": "240",
-            "svgTitle": "Stability theorem proof scrubber",
-            "outputId": "tda-stab-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <button id=\"tda-stab-prev\">←</button>\n    <input type=\"range\" id=\"tda-stab-sl\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"Stability proof step scrubber\">\n    <button id=\"tda-stab-next\">→</button>\n    <span id=\"tda-stab-step\" class=\"small\"></span>",
-            "hint": "scrub to step through the setup / inclusion / interleaving / matching argument",
-            "trailingExplainer": "A scrubber through the four key moves: (0) hypotheses and setup; (1) sublevel-set inclusions $\\{f \\le t\\} \\subseteq \\{g \\le t+\\varepsilon\\}$ where $\\varepsilon = \\|f-g\\|_\\infty$; (2) these inclusions induce an $\\varepsilon$-interleaving of persistence modules; (3) the interleaving exhibits a matching of diagrams with $L^\\infty$-cost $\\le \\varepsilon$, so $W_\\infty(\\mathrm{Dgm}(f),\\mathrm{Dgm}(g)) \\le \\|f-g\\|_\\infty$.",
-            "scriptBodyLiteral": "(function(){\n  const sl=$('#tda-stab-sl'), prev=$('#tda-stab-prev'), nxt=$('#tda-stab-next');\n  const stepLabel=$('#tda-stab-step'), svg=$('#tda-stab-svg'), out=$('#tda-stab-out');\n  const steps = [\n    {\n      title: 'Setup',\n      readout: 'Hypothesis: f, g tame; ε = ‖f − g‖∞ controls how much g moves relative to f at every point.',\n      diagram: `<text x='100' y='40' font-size='13' fill='var(--mute)'>f(x)</text>\n                <path d='M 60 180 Q 180 60 300 140 T 540 90' stroke='var(--cyan)' stroke-width='2' fill='none'/>\n                <text x='100' y='205' font-size='13' fill='var(--mute)'>g(x)</text>\n                <path d='M 60 195 Q 180 78 300 150 T 540 100' stroke='var(--yellow)' stroke-width='2' fill='none' stroke-dasharray='5 3'/>\n                <text x='620' y='130' font-size='12' fill='var(--ink)'>‖f − g‖∞ = ε</text>`\n    },\n    {\n      title: 'Sublevel inclusions',\n      readout: 'Move A: every point where f ≤ t lies where g ≤ t+ε (and vice versa). This is a tautology from ε = sup|f−g|.',\n      diagram: `<rect x='80' y='60' width='240' height='100' fill='none' stroke='var(--cyan)' stroke-width='1.5'/>\n                <text x='200' y='55' text-anchor='middle' font-size='12' fill='var(--cyan)'>{f ≤ t}</text>\n                <rect x='60' y='40' width='280' height='140' fill='none' stroke='var(--yellow)' stroke-width='1.5' stroke-dasharray='5 3'/>\n                <text x='200' y='205' text-anchor='middle' font-size='12' fill='var(--yellow)'>{g ≤ t + ε}</text>\n                <text x='450' y='100' font-size='13' fill='var(--ink)'>i_t : {f ≤ t} → {g ≤ t+ε}</text>\n                <text x='450' y='140' font-size='13' fill='var(--mute)'>j_t : {g ≤ t} → {f ≤ t+ε}</text>`\n    },\n    {\n      title: 'ε-interleaving',\n      readout: 'Move B: H_k gives two families of maps F_t → G_{t+ε} and G_t → F_{t+ε} satisfying compatibility. This is the algebraic ε-interleaving.',\n      diagram: `<defs><marker id='stab-arr' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='var(--ink)'/></marker></defs>\n                <text x='90' y='80' font-size='14' fill='var(--cyan)'>F_t</text>\n                <text x='90' y='160' font-size='14' fill='var(--yellow)'>G_t</text>\n                <text x='340' y='80' font-size='14' fill='var(--cyan)'>F_{t+2ε}</text>\n                <text x='340' y='160' font-size='14' fill='var(--yellow)'>G_{t+2ε}</text>\n                <path d='M 115 90 L 320 150' stroke='var(--ink)' stroke-width='1.2' marker-end='url(#stab-arr)'/>\n                <path d='M 115 155 L 320 90' stroke='var(--ink)' stroke-width='1.2' marker-end='url(#stab-arr)'/>\n                <path d='M 120 80 L 320 80' stroke='var(--cyan)' stroke-width='1' stroke-dasharray='3 3' marker-end='url(#stab-arr)'/>\n                <path d='M 120 160 L 320 160' stroke='var(--yellow)' stroke-width='1' stroke-dasharray='3 3' marker-end='url(#stab-arr)'/>\n                <text x='450' y='130' font-size='12' fill='var(--mute)'>ε-interleaving</text>`\n    },\n    {\n      title: 'Matching ⇒ bottleneck bound',\n      readout: 'Move C (algebraic stability — Chazal–de Silva–Glisse–Oudot, *Structure and Stability of Persistence Modules*, arXiv 2012 / Springer 2016; building on the 2009 proximity-of-persistence-modules paper of Chazal–Cohen-Steiner–Glisse–Guibas–Oudot): any ε-interleaving of pointwise-finite-dim persistence modules induces a partial matching whose L^∞-cost ≤ ε. Conclusion: W_∞(Dgm(f), Dgm(g)) ≤ ‖f − g‖_∞. □',\n      diagram: `<line x1='80' y1='200' x2='580' y2='40' stroke='var(--mute)' stroke-dasharray='4 4'/>\n                <circle cx='200' cy='100' r='5' fill='var(--cyan)'/>\n                <circle cx='220' cy='110' r='5' fill='var(--yellow)'/>\n                <line x1='200' y1='100' x2='220' y2='110' stroke='var(--green)' stroke-width='1.5'/>\n                <circle cx='340' cy='80' r='5' fill='var(--cyan)'/>\n                <circle cx='350' cy='78' r='5' fill='var(--yellow)'/>\n                <line x1='340' y1='80' x2='350' y2='78' stroke='var(--green)' stroke-width='1.5'/>\n                <circle cx='450' cy='160' r='5' fill='var(--cyan)'/>\n                <line x1='450' y1='160' x2='460' y2='150' stroke='var(--green)' stroke-width='1.5' stroke-dasharray='3 2'/>\n                <text x='600' y='200' font-size='12' fill='var(--mute)'>diagonal (noise)</text>\n                <text x='340' y='225' font-size='12' fill='var(--green)' text-anchor='middle'>cost(γ) ≤ ε</text>`\n    }\n  ];\n  function render(){\n    const i = Math.min(+sl.value, steps.length-1);\n    const s = steps[i];\n    stepLabel.textContent = `step ${i+1} of ${steps.length} · ${s.title}`;\n    svg.innerHTML = s.diagram;\n    out.textContent = s.readout;\n  }\n  sl.addEventListener('input', render);\n  prev.addEventListener('click', ()=>{ sl.value = Math.max(0,(+sl.value)-1); render(); });\n  nxt.addEventListener('click', ()=>{ sl.value = Math.min(steps.length-1,(+sl.value)+1); render(); });\n  sl.max = steps.length-1;\n  render();\n})();"
+            "widgetId": "w-tda-move",
+            "title": "Move the points",
+            "hint": "drag the points and watch the bars",
+            "figure": "move"
           }
         },
         {
@@ -378,12 +215,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-tda-stability"
+          "type": "raw",
+          "html": "<p>We need a distance between two barcodes. We join each bar of the first one with a bar of the second one. Bars may also stay alone, but only short ones.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>bottleneck distance</strong> of two barcodes is the smallest $t$ for which one can join the bars in pairs such that in each pair both ends differ by at most $t$, and each bar that stays alone has a length of at most $2t$.</div>\n<p>Why $2t$? Such a bar can shrink to its middle, and then both ends move by at most $t$.</p>\n<div class=\"ok\"><strong>Theorem (stability).</strong> If each point of a finite cloud moves by at most $\\delta$, then the bottleneck distance of the old and the new barcode is at most $\\delta$. This holds for both complexes of section 1 and in each dimension.</div>\n<p><strong>Proof.</strong> Let $f(\\sigma)$ be the radius at which the cell $\\sigma$ appears, and $g(\\sigma)$ the same after the move. A common point of the old balls of radius $r$ also lies in the new balls of radius $r+\\delta$. A distance between two points changes by at most $2\\delta$, so half of it by at most $\\delta$. In both cases $|f(\\sigma)-g(\\sigma)|\\le\\delta$ for all cells.</p>\n<p>Now go slowly from $f$ to $g$: let $f_t=(1-t)f+tg$ for $0\\le t\\le1$. As long as the order of the cells stays the same, the method of section 3 joins the same cells to pairs. The ends of the bars are values $f_t(\\sigma)$, and these move with a speed of at most $\\delta$. At finitely many times two or more cells have the same value and then change their order. At this moment both orders are allowed, and they give the same bars, except bars of length $0$. So we can follow each bar through the change. In the whole time from $0$ to $1$ each end moves by at most $\\delta$. If a bar shrinks to length $0$ on the way, its old length was at most $2\\delta$. The same holds for a new bar that begins with length $0$. $\\square$</p>\n<p>D. Cohen-Steiner, H. Edelsbrunner and J. Harer proved the first theorem of this kind in 2007. The number of points may change, too: it is enough that each point of one cloud has a point of the other cloud within the distance $\\delta$, and the other way round.</p>\n<p><strong>What this is good for.</strong> Suppose that we know the errors to be at most $\\delta$. Then a bar longer than $2\\delta$ cannot come from the errors alone: there is a bar for the exact points, too. For shorter bars one cannot decide.</p>\n<p>But one single wrong point far from the others is not a small error. We come back to this in section 7.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two practical consequences: (i) Hausdorff-close point clouds yield bottleneck-close diagrams, so persistence-based features are <em>statistical</em>; (ii) noise floor estimation: bars with $d - b$ smaller than the input noise can be discarded.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -392,7 +229,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -401,15 +242,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"decomposition\">\n<h2>5. Structure theorem — barcodes are the complete invariant</h2>\n\n<p>What does a persistence module <em>look like</em> as an algebraic object? The classification is clean.</p>\n\n<p>For each interval $[b, d) \\subset \\mathbb{R}$ (allowing $d = +\\infty$), the <strong>interval module</strong> $\\mathbb{I}[b,d)$ is the persistence module that assigns $k$ to every $t \\in [b,d)$ and $0$ elsewhere, with all transition maps either the identity or zero. Pictorially, $\\mathbb{I}[b,d)$ is a single bar from $b$ to $d$.</p>\n\n<div class=\"note\"><strong>Structure theorem (Crawley-Boevey, Zomorodian–Carlsson).</strong> Every <em>pointwise-finite-dimensional</em> persistence module $M$ over a field decomposes uniquely (up to reordering) as a direct sum of interval modules:\n$$M \\;\\cong\\; \\bigoplus_{\\alpha} \\mathbb{I}[b_\\alpha, d_\\alpha).$$\nThe multiset $\\{(b_\\alpha, d_\\alpha)\\}$ is the persistence diagram of $M$.</div>\n\n<p>The persistence diagram is therefore a <strong>complete invariant</strong>: two pointwise-finite persistence modules are isomorphic iff their diagrams are equal as multisets. No hidden algebraic data beyond the bars.</p>\n\n<p>The proof goes via the category of finitely-presented graded modules over $k[t]$ — the same machinery as the structure theorem for finitely generated modules over a PID. The algebraic punchline is that $k[t]$ is a PID, and the indecomposable summands of a finitely generated graded $k[t]$-module are exactly the interval modules.</p>\n\n<p>The multi-parameter generalization is genuinely harder: a persistence module indexed by $\\mathbb{R}^2$ (e.g. density + scale) does not decompose into rectangles — there is no analogous structure theorem in two or more parameters. This is the active <strong>multi-parameter persistence</strong> frontier.</p>\n\n"
+          "html": "<section id=\"decomposition\">\n<h2>5. Why bars are enough</h2>\n<p>At each step we have a space, the homology. From each step to the next we have a linear map, because old cycles are still cycles in the larger complex. Do the dimensions of the spaces already give the bars?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "tda-interval-decomposition",
+          "slug": "shape-planes",
           "params": {
-            "widgetId": "w-tda-decomp",
-            "title": "Structure theorem: the barcode as a complete invariant",
-            "hint": "drag the threshold; watch components born/merge and the bars grow"
+            "widgetId": "w-tda-cells",
+            "title": "Same dimensions, other bars",
+            "hint": "tap the places to set the basis vectors",
+            "figure": "cells"
           }
         },
         {
@@ -417,12 +263,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-tda-decomp"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> Let $F$ be a field, for example the numbers $0$ and $1$. A <strong>persistence module</strong> is a sequence <p style=\"text-align:center\">$\\displaystyle V_1\\longrightarrow V_2\\longrightarrow\\cdots\\longrightarrow V_n$</p> of vector spaces over $F$ of finite dimension with linear maps. The <strong>bar module</strong> $I[i,j]$ is $F$ at the places $i,\\dots,j$ and $0$ at the others, and its maps from $F$ to $F$ are the identity.</div>\n<p>Here we count the last step at which a feature is alive as the end $j$ of its bar. In section 3 we took the first step at which it is gone.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Each persistence module is a direct sum of bar modules. The bars and how often each one occurs are determined by the module.</div>\n<p>In other words: one can choose bases of all spaces such that each basis vector goes to a basis vector or to $0$, and no two go to the same one. This is exactly the picture in the figure.</p>\n<p><strong>Proof that the bars are determined.</strong> Let $r(i,j)$ be the rank of the map from $V_i$ to $V_j$, with $r(i,i)=\\dim V_i$, and $r=0$ if $i\\lt1$ or $j\\gt n$. In a sum of bar modules this rank is the number of bars that contain both $i$ and $j$. So the number of bars that begin exactly at $i$ and end exactly at $j$ is <p style=\"text-align:center\">$\\displaystyle r(i,j)-r(i-1,j)-r(i,j+1)+r(i-1,j+1).$</p> From all bars that contain $i$ and $j$ we take away those that begin earlier and those that end later. Then those that do both have been taken away twice, so we add them again. The right side does not depend on any choice. $\\square$</p>\n<p>For a growing complex the method of section 3 also shows that such bases exist. For the general case there is a beautiful argument: put all spaces together, and let a variable $t$ act by moving one step on. This gives a module over the polynomials $F[t]$. In $F[t]$ one can divide with remainder, as in the whole numbers, and there is a <a href=\"./simplicial-complexes-combinatorial.html#persistence\">structure theorem</a> for such modules (A. Zomorodian and G. Carlsson 2005). In 2015 W. Crawley-Boevey proved the theorem also for spaces that are numbered by all <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>.</p>\n<p><strong>Example.</strong> The dimensions $1,2,2,1$ belong to the bars $[1,3],[2,4]$ and also to $[1,4],[2,3]$. The rank $r(1,4)$ tells which. It is $0$ in the first case and $1$ in the second.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -431,11 +277,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./topological-data-analysis.html#beyond\">Topological data analysis</a> · Cohomology, zigzag, multi-parameter, software</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -444,59 +298,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mapper\">\n<h2>6. Mapper — a skeleton of the data</h2>\n\n<p>Persistent homology summarizes a point cloud as a multiset of bars. <strong>Mapper</strong> (Singh, Mémoli &amp; Carlsson, 2007) summarizes it as a graph — a 1-dimensional skeleton showing the cloud's branching structure.</p>\n\n<p>The algorithm:</p>\n\n<ol>\n<li>Choose a <em>filter function</em> $f : X \\to \\mathbb{R}^k$ (e.g. $L^2$-norm, density estimate, first PCA coordinate, a learned embedding coordinate).</li>\n<li>Cover $f(X)$ by overlapping intervals (or hypercubes) $U_1,\\dots,U_m$ with overlap fraction $p$.</li>\n<li>For each $U_i$, run a clustering algorithm (single-linkage, DBSCAN) on $f^{-1}(U_i) \\cap X$. Each cluster is a Mapper <em>node</em>.</li>\n<li>Two nodes are connected by an edge iff they share a point in $X$ — i.e. their underlying clusters intersect. (Higher simplices for triple intersections, etc., make it a full simplicial complex; in practice the graph suffices.)</li>\n</ol>\n\n<p>The output is the <strong>nerve</strong> of the cover by clusters. The flexibility to pick $f$ and the cover is both a strength (it can be tuned to the question) and a hazard (it must be tuned <em>responsibly</em>).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-tda-mapper",
-            "title": "Mapper on a Y-shaped point cloud",
-            "hint": "drag the cover size; watch the topology of the skeleton change",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "tda-bins",
-                "label": "cover bins: <span id=\"tda-bins-v\">6</span>",
-                "min": 3,
-                "max": 10,
-                "value": 6,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "slider",
-                "id": "tda-ov",
-                "label": "overlap: <span id=\"tda-ov-v\">0.40</span>",
-                "min": 0,
-                "max": 80,
-                "value": 40,
-                "format": "separate",
-                "step": 1
-              }
-            ],
-            "svg": {
-              "id": "tda-mapper-svg",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "Mapper algorithm on a Y-shaped cloud: cover, clustering, nerve graph"
-            },
-            "readout": {
-              "id": "tda-mapper-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const bSl=$('#tda-bins'), bV=$('#tda-bins-v'), oSl=$('#tda-ov'), oV=$('#tda-ov-v');\n  const svg=$('#tda-mapper-svg'), out=$('#tda-mapper-out');\n  function rng(seed){\n    let s = seed|0;\n    return function(){\n      s = (s + 0x6D2B79F5)|0;\n      let t = Math.imul(s ^ s>>>15, s | 1);\n      t ^= t + Math.imul(t ^ t>>>7, t | 61);\n      return ((t ^ t>>>14) >>> 0) / 4294967296;\n    };\n  }\n  function buildY(){\n    const r = rng(424242);\n    const pts=[];\n    function arm(theta, n){\n      for(let i=0;i<n;i++){\n        const t = 0.05 + 0.95*i/(n-1);\n        const x = t*Math.cos(theta) + 0.04*(r()-0.5);\n        const y = t*Math.sin(theta) + 0.04*(r()-0.5);\n        pts.push([x,y]);\n      }\n    }\n    arm(0, 14);\n    arm(2.4, 14);\n    arm(-2.4, 14);\n    return pts;\n  }\n  const pts = buildY();\n  function clusterByDistance(indices, all, eps){\n    const parent = {};\n    for(const idx of indices) parent[idx] = idx;\n    function find(i){ while(parent[i]!==i){ parent[i] = parent[parent[i]]; i = parent[i]; } return i; }\n    for(let i=0;i<indices.length;i++) for(let j=i+1;j<indices.length;j++){\n      const a = all[indices[i]], b = all[indices[j]];\n      const d = Math.hypot(a[0]-b[0], a[1]-b[1]);\n      if(d <= eps){\n        const ri = find(indices[i]), rj = find(indices[j]);\n        if(ri!==rj) parent[ri] = rj;\n      }\n    }\n    const groups = new Map();\n    for(const idx of indices){\n      const root = find(idx);\n      if(!groups.has(root)) groups.set(root, []);\n      groups.get(root).push(idx);\n    }\n    return [...groups.values()];\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const nBins = +bSl.value; bV.textContent = nBins;\n    const overlap = (+oSl.value)/100; oV.textContent = overlap.toFixed(2);\n    const xs = pts.map(p=>p[0]);\n    const xmin = Math.min(...xs), xmax = Math.max(...xs);\n    const span = xmax - xmin;\n    const binW = span/nBins;\n    const slack = binW * overlap;\n    const bins = [];\n    for(let i=0;i<nBins;i++){\n      const lo = xmin + i*binW - slack;\n      const hi = xmin + (i+1)*binW + slack;\n      const inside = [];\n      for(let j=0;j<pts.length;j++){ if(pts[j][0] >= lo && pts[j][0] <= hi) inside.push(j); }\n      bins.push({lo,hi,inside});\n    }\n    const clusters = [];\n    for(let b=0;b<bins.length;b++){\n      const gs = clusterByDistance(bins[b].inside, pts, 0.22);\n      for(const g of gs){\n        let xc=0,yc=0;\n        for(const idx of g){ xc += pts[idx][0]; yc += pts[idx][1]; }\n        xc/=g.length; yc/=g.length;\n        clusters.push({bin:b, members:new Set(g), xc, yc, size:g.length});\n      }\n    }\n    const edges = [];\n    for(let i=0;i<clusters.length;i++) for(let j=i+1;j<clusters.length;j++){\n      let share = 0;\n      for(const m of clusters[i].members){ if(clusters[j].members.has(m)) { share++; break; } }\n      if(share) edges.push([i,j]);\n    }\n    const ML=180, midY=180, scale=120;\n    svg.appendChild(SVG('text',{x:ML, y:24, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'})).textContent = `Y cloud + bins (filter = x)`;\n    for(let b=0;b<bins.length;b++){\n      const x1 = ML + bins[b].lo*scale;\n      const x2 = ML + bins[b].hi*scale;\n      const fill = b%2===0 ? 'var(--cyan)' : 'var(--yellow)';\n      svg.appendChild(SVG('rect',{x:x1, y:80, width:x2-x1, height:200, fill, 'fill-opacity':0.07, stroke:'none'}));\n    }\n    for(const p of pts){\n      svg.appendChild(SVG('circle',{cx:ML + p[0]*scale, cy:midY + p[1]*scale, r:2.5, fill:'var(--ink)'}));\n    }\n    const PX=480, PY=180, R=120;\n    svg.appendChild(SVG('text',{x:PX+R/2, y:24, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'})).textContent = `nerve graph (${clusters.length} nodes, ${edges.length} edges)`;\n    for(const [i,j] of edges){\n      const a = clusters[i], b = clusters[j];\n      const x1 = PX + (a.bin + 0.5)/nBins * R*1.5;\n      const y1 = PY + a.yc*70;\n      const x2 = PX + (b.bin + 0.5)/nBins * R*1.5;\n      const y2 = PY + b.yc*70;\n      svg.appendChild(SVG('line',{x1,y1,x2,y2, stroke:'var(--mute)','stroke-width':1.5}));\n    }\n    for(const c of clusters){\n      const x = PX + (c.bin + 0.5)/nBins * R*1.5;\n      const y = PY + c.yc*70;\n      const r = 4 + 1.8*Math.sqrt(c.size);\n      svg.appendChild(SVG('circle',{cx:x, cy:y, r, fill:'var(--violet)', stroke:'var(--ink)','stroke-width':1}));\n    }\n    const deg = new Map();\n    for(const [i,j] of edges){ deg.set(i,(deg.get(i)||0)+1); deg.set(j,(deg.get(j)||0)+1); }\n    let branches = 0;\n    for(const d of deg.values()) if(d>=3) branches++;\n    out.textContent =\n      `bins = ${nBins}   overlap = ${overlap.toFixed(2)}\\n` +\n      `clusters = ${clusters.length}   edges = ${edges.length}   degree-≥3 nodes = ${branches}\\n` +\n      `Reading: a degree-3 node = Mapper recovered the Y's branch point. Tune the cover until it appears stably.`;\n  }\n  bSl.addEventListener('input', render);\n  oSl.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "A Y-shaped cloud has three arms meeting at a junction. We use the $x$-coordinate as the filter $f$. With too few bins, the entire Y collapses to a line; with finely tuned bins and modest overlap, the Y's branching point appears as a degree-3 node. Real applications use Mapper to surface unexpected branch points in patient-clustering or single-cell data (Singh–Mémoli–Carlsson 2007; Nicolau–Levine–Carlsson breast-cancer paper, 2011)."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tda-mapper"
+          "html": "<section id=\"mapper\">\n<h2>6. A sketch of the data</h2>\n<p>Bars say how many holes there are, but not where. Sometimes one would rather have a simple drawing of the data. How can one get it if the data have a hundred dimensions?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Mapper is the workhorse of \"exploratory TDA\" outside academia: Nicolau–Levine–Carlsson (2011, PNAS) used it to surface a previously unrecognised survival-favourable subgroup of breast cancers, and Li et al. (2015, Sci. Transl. Med.) later applied it to type-II diabetes patient stratification. Carlsson's company Ayasdi (founded 2008, acquired by SymphonyAI 2019) built a commercial platform around it. Caveats: Mapper graphs are <em>not</em> a topological invariant — they depend on $f$ and the cover — so they are best read as <em>hypothesis generators</em>, then validated with persistent homology or domain knowledge.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "shape-planes",
+          "params": {
+            "widgetId": "w-tda-mapper",
+            "title": "The Mapper graph",
+            "hint": "choose the point of view, the number of intervals and their overlap",
+            "figure": "mapper",
+            "controls": "<div class=\"row\" id=\"mp-f\" role=\"group\" aria-label=\"What do we look at?\"><span class=\"small\">look</span><button type=\"button\" data-v=\"up\">at the height</button><button type=\"button\" data-v=\"across\">from left to right</button><button type=\"button\" data-v=\"centre\">at the distance</button></div><div class=\"row\"><label for=\"mp-n\">intervals</label><input id=\"mp-n\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The number of intervals, from 1 to 8\"><span id=\"mp-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mp-p\">overlap</label><input id=\"mp-p\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The overlap of neighbouring intervals, from 0 to 40 percent\"><span id=\"mp-p-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Mapper</strong> is a method of G. Singh, F. Mémoli and G. Carlsson (2007).</p>\n<ol>\n<li>Choose a function $f$ that gives each data point a number, for example its height or how crowded its neighbourhood is.</li>\n<li>Cover the values of $f$ by intervals that overlap.</li>\n<li>For each interval take the points whose value lies in it. Divide them into groups of points that lie close together.</li>\n<li>Draw a node for each group. Join two nodes if their groups have a common point.</li>\n</ol>\n<p>In the figure two points belong to the same group if one can go from one to the other in steps of length at most $1$ within the interval.</p>\n<p>Behind this stands the nerve theorem again. The groups cover the data, and the graph shows which of them meet. If one takes the values of $f$ on a whole shape and lets the intervals become very small, one gets the <strong>Reeb graph</strong>: for each value $c$ it has one point for each piece of the set where $f=c$. The Reeb graph of the height on a circle is again a ring.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Without overlap the Mapper graph has no edges. If each interval overlaps only with its neighbours, then the graph has no triangles, and each edge joins groups of neighbouring intervals.</div>\n<p><strong>Proof.</strong> An edge needs a common point, so its value lies in two different intervals: two groups of the same interval have no common point. Without overlap this is impossible. In the second case the two intervals are neighbours. A triangle would need three intervals of which any two are neighbours, but the first and the third one are not. $\\square$</p>\n<p>In 2011 M. Nicolau, A. Levine and G. Carlsson used Mapper for breast cancer data and found a group of patients in which all survived and nobody got metastases in the time of the study. Such a graph is a good source of questions. But it is not a proof. Another function or other intervals can give another graph, as the figure shows. So one should try many choices and check what one finds with new data.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -505,7 +334,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -514,26 +347,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"beyond\">\n<h2>7. Cohomology, Reeb graphs, and the broader toolkit</h2>\n\n<p>Persistence has spawned a family of related constructions; the four worth knowing:</p>\n\n<h3>Persistent cohomology</h3>\n\n<p>By duality $H^k(K_i) = H_k(K_i)^*$ when $K_i$ is finite, so the cohomological bars equal the homological bars (over a field). What's gained operationally: cohomology yields cocycles, and certain cocycles (1-cocycles with $\\mathbb{S}^1$ coefficients, after lifting) can be used as <strong>circular coordinates</strong> — explicit angle-valued maps $X \\to S^1$ encoding loops in the data. Persistent cohomology is also strictly faster in practice than persistent homology (de Silva–Morozov–Vejdemo-Johansson 2011): the \"cohomology shortcut\" inverts the matrix once instead of computing column reductions.</p>\n\n<h3>Zigzag persistence</h3>\n\n<p>Standard persistence requires a single filtration direction. <strong>Zigzag persistence</strong> (Carlsson–de Silva 2010) allows the direction to switch: $K_0 \\to K_1 \\leftarrow K_2 \\to K_3 \\leftarrow \\cdots$ models filtrations with merges, sliding windows of time-varying point clouds, or two different filtrations to compare. The Gabriel-quiver classification of $A_n$-type representations still gives a barcode.</p>\n\n<h3>Multi-parameter persistence</h3>\n\n<p>A two-parameter persistence module $\\{V_{s,t}\\}$ indexed by $(s,t) \\in \\mathbb{R}^2$ does <em>not</em> decompose into rectangle-shaped indecomposables: the moduli of indecomposables is wild. Surrogate invariants (rank invariant, fibered barcode, persistence landscape, $\\Lambda$-Hilbert function, GRIL) are the field's active research direction.</p>\n\n<h3>Reeb graphs &amp; mergetrees</h3>\n\n<p>The <strong>Reeb graph</strong> of $(X, f : X \\to \\mathbb{R})$ identifies points of $X$ whose preimages lie in the same connected component of $f^{-1}(t)$ — a 1-D skeleton encoding the level-set topology. Mapper is a discrete approximation. <strong>Merge trees</strong> are the $\\beta_0$-only sub-summary, used in scalar-field visualization since the 1990s.</p>\n\n<h3>Software ecosystem</h3>\n\n<ul>\n<li><strong>Ripser</strong> (Bauer 2021) — fastest Rips persistence; the de facto standard for moderate-scale clouds.</li>\n<li><strong>GUDHI</strong> (INRIA) — broad C++/Python library: Rips, Čech, Alpha complexes, Mapper, multi-parameter, Wasserstein metrics.</li>\n<li><strong>Dionysus</strong> (Morozov) — research-oriented, supports zigzag and cohomology.</li>\n<li><strong>scikit-tda</strong> — Python umbrella (Ripser, Mapper-via-KeplerMapper, persim).</li>\n<li><strong>giotto-tda</strong> — sklearn-style API; emphasises ML pipelines.</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "tda-w6",
-          "params": {
-            "widgetId": "w-tda-ripser",
-            "title": "Persistence sandbox — Ripser-style on a custom cloud",
-            "hint": "edit the points · click Run · barcode printed in the output",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-tda-ripser\">\n  <div class=\"hd\"><div class=\"ttl\">Persistence sandbox — Ripser-style on a custom cloud</div><div class=\"hint\">edit the points · click Run · barcode printed in the output</div></div>\n  <p class=\"small\">A tiny in-page sandbox that runs Vietoris–Rips persistence (β₀ and β₁) on a JS-defined point cloud. Edit the array, click Run, and the output reports the bars and the longest β₁ bar — the loop signature. Try removing a few points to see when the loop bar shrinks. (Production code: <code>pip install ripser; ripser(pts).dgms</code>.)</p>\n  <p class=\"small\" id=\"tda-ripser-warn\"></p>\n  <textarea id=\"tda-ripser-code\" rows=\"9\" style=\"width:100%;background:var(--inset);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.5rem .6rem;font-family:ui-monospace,monospace;font-size:.88rem;line-height:1.45\">// Build a noisy circle and run Vietoris–Rips persistence (β₀, β₁).\nconst n = 16;\nconst pts = [];\nfor(let i=0;i<n;i++){\n  const a = 2*Math.PI*i/n;\n  pts.push([Math.cos(a) + 0.05*(i%3-1), Math.sin(a) + 0.05*((i+1)%3-1)]);\n}\nconst {bars0, bars1} = ripsPersistence(pts);\nconst longest = bars1.reduce((m,b)=>{\n  const dur = isFinite(b[1]) ? b[1]-b[0] : Infinity;\n  return dur > m.dur ? {b:b[0], d:b[1], dur} : m;\n}, {dur:0});\nconsole.log('β₀ bars:', bars0.length);\nconsole.log('β₁ bars:', bars1.length);\nconsole.log('longest β₁:', longest);\nconsole.log('first 3 β₁ bars:', bars1.slice(0,3));</textarea>\n  <div class=\"row\"><button id=\"tda-ripser-run\">Run</button></div>\n  <pre id=\"tda-ripser-out\" class=\"readout\" style=\"min-height:6em;margin-top:.6rem\"></pre>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const code=$('#tda-ripser-code'), runBtn=$('#tda-ripser-run'), outPre=$('#tda-ripser-out'), warn=$('#tda-ripser-warn');\n  const prelude = `\nfunction ripsPersistence(pts){\n  function pairDist(a,b){ const dx=a[0]-b[0], dy=a[1]-b[1]; return Math.sqrt(dx*dx+dy*dy); }\n  const n=pts.length;\n  const edges=[];\n  for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) edges.push([pairDist(pts[i],pts[j])/2,i,j]);\n  edges.sort((a,b)=>a[0]-b[0]);\n  const tris=[];\n  for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) for(let k=j+1;k<n;k++){\n    const t = Math.max(pairDist(pts[i],pts[j]), pairDist(pts[j],pts[k]), pairDist(pts[i],pts[k]))/2;\n    tris.push([t,i,j,k]);\n  }\n  tris.sort((a,b)=>a[0]-b[0]);\n  const parent=Array.from({length:n},(_,i)=>i);\n  function find(x){ while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; }\n  function ek(i,j){ return i<j ? i+'-'+j : j+'-'+i; }\n  const bars0=[]; const cycles=[];\n  let ti=0;\n  for(const [eps,i,j] of edges){\n    const ri=find(i), rj=find(j);\n    if(ri!==rj){ bars0.push([0,eps]); parent[ri]=rj; }\n    else { cycles.push({birth:eps, edges:new Set([ek(i,j)]), death:undefined}); }\n    while(ti<tris.length && tris[ti][0]<=eps){\n      const [tt,a,b,c]=tris[ti];\n      const bd=new Set([ek(a,b),ek(b,c),ek(a,c)]);\n      cycles.sort((x,y)=>y.birth-x.birth);\n      for(const cy of cycles){\n        if(cy.death!==undefined) continue;\n        let inter=0; for(const k of cy.edges) if(bd.has(k)) inter++;\n        if(inter%2===1){ cy.death=tt; break; }\n      }\n      ti++;\n    }\n  }\n  bars0.push([0,Infinity]);\n  const bars1 = cycles.map(c=>[c.birth, c.death===undefined?Infinity:c.death]);\n  return {bars0, bars1};\n}\n`;\n  function runSandboxed(source){\n    const log = [];\n    const sandbox = { console: { log: (...args)=>log.push(args.map(a=>JSON.stringify(a)).join(' ')) } };\n    try {\n      const fn = new Function('console', 'Math', 'JSON', prelude + '\\n' + source);\n      fn(sandbox.console, Math, JSON);\n      return { ok:true, log };\n    } catch(err){\n      return { ok:false, error: err.message, log };\n    }\n  }\n  runBtn.addEventListener('click', ()=>{\n    warn.textContent = 'running…';\n    const res = runSandboxed(code.value);\n    if(res.ok){\n      warn.textContent = 'ran successfully · ' + new Date().toLocaleTimeString();\n      outPre.textContent = res.log.join('\\n');\n    } else {\n      warn.textContent = 'error';\n      outPre.textContent = (res.log.length ? res.log.join('\\n') + '\\n' : '') + 'Error: ' + res.error;\n    }\n  });\n  runBtn.click();\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tda-ripser"
+          "html": "<section id=\"beyond\">\n<h2>7. One number is not enough</h2>\n<p>A ring of sixteen points, and three stray points inside. For our eyes the ring is still there. And for the bars?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "shape-planes",
+          "params": {
+            "widgetId": "w-tda-thin",
+            "title": "Three points spoil the ring",
+            "hint": "change the radius, and remove lonely points",
+            "figure": "thin",
+            "controls": "<div class=\"row\"><label for=\"th-k\">neighbours</label><input id=\"th-k\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"How many neighbours must a point have, from 0 to 3\"><span id=\"th-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"th-r\">radius</label><input id=\"th-r\" type=\"range\" min=\"0\" max=\"21\" step=\"1\" value=\"3\" aria-label=\"The radius of the discs, from 0 to 2.1\"><span id=\"th-r-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In the figure two points are neighbours if their distance is at most $1.5$. We keep the points with at least $k$ neighbours. So there are two numbers, $r$ and $k$. If $r$ grows, cells are added. If $k$ falls, cells are added, too.</p>\n<h3>Two directions</h3>\n<p>If we follow both numbers at the same time, we get a whole grid of spaces, with maps in two directions. Then the theorem of section 5 is lost. Not every such grid is a sum of simple blocks, and there is no list of all building blocks as simple as the bars. G. Carlsson and A. Zomorodian showed this in 2009. One still has the ranks $r(p,q)$ of all maps, but different grids can have the same ranks. What to compute instead is a question of present research.</p>\n<h3>There and back</h3>\n<p>Sometimes a complex grows and then loses cells again, for example if the data change with time. Then the maps go in both directions: $V_1\\to V_2\\leftarrow V_3\\to\\cdots$. Surprisingly the theorem still holds: each such sequence is a sum of bars. This is called <strong>zigzag persistence</strong> (G. Carlsson and V. de Silva 2010). It follows from a theorem of P. Gabriel (1972) in representation theory.</p>\n<h3>Functions in place of chains</h3>\n<p>One can also use <strong>cohomology</strong>. Here one works with functions on the cells, and all maps go backwards. The matrix of a map and its transpose have the same rank, so by the formula of section 5 the bars are the same. This has two advantages. A program often becomes much faster: Ripser by U. Bauer (2021) works in this way. And if one calculates with whole numbers, a hole gives a function with values on a circle: it tells for each data point where on the ring it lies.</p>\n<h3>Programs</h3>\n<p>Ripser computes the bars of Vietoris–Rips complexes. GUDHI is a large collection with many kinds of complexes. Both are free.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -542,7 +383,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -551,7 +396,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Connections</h2>\n\n<p>TDA sits at the meeting of algebraic topology, combinatorics, statistics, and applied computation. The frontier is plural: multi-parameter persistence (no structure theorem), differentiable persistence (gradient-based learning over diagrams), and \"topology-aware deep learning\" (persistence loss layers, persistence-stabilised features). The unsettled question is whether persistence buys real predictive lift on noisy real-world data or merely a sophisticated descriptor; the empirical jury is split.</p>\n\n<ul>\n<li><a href=\"./algebraic-topology.html#homology\">Algebraic topology — singular homology</a> — the textbook companion to the simplicial homology used pointwise here; the long exact sequence of a pair sits behind every persistence calculation.</li>\n<li><a href=\"./simplicial-complexes-combinatorial.html#persistence\">Simplicial complexes — combinatorial persistence</a> — sister page focused on the combinatorial $f$-vectors and Stanley–Reisner machinery underneath the Rips and Čech constructions.</li>\n<li><a href=\"./spectral-methods-data.html#graph-laplacian\">Spectral methods for massive data sets — graph Laplacian</a> — the linear-algebraic complement to TDA on data; the Laplacian eigenvectors recover $\\beta_0$ as the multiplicity of 0, but say nothing about higher-dimensional features.</li>\n<li><a href=\"./high-dimensional-geometry.html#sphere\">High-dimensional geometry — concentration of measure</a> — concentration phenomena explain why Mapper covers and Rips scales work at all: in high dimensions, typical pairwise distances cluster tightly, sharpening the persistence diagram's signal.</li>\n<li><a href=\"./homological.html#complexes\">Homological algebra — chain complexes &amp; exact sequences</a> — the algebraic backbone: every persistence computation is a chain-complex computation with the filtration imposed as a grading.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Where this leads</h2>\n<ul>\n<li><strong>Complexes.</strong> Nerves, Betti numbers and a cloud with its barcode are also on the page on <a href=\"./simplicial-complexes-combinatorial.html#persistence\">simplicial complexes</a>.</li>\n<li><strong>Functions on a surface.</strong> If water rises over a landscape, pieces and holes appear at the lowest points and at the passes, one after another. See <a href=\"./morse-theory.html\">Morse theory</a>.</li>\n<li><strong>Pieces by eigenvalues.</strong> The pieces of a graph can also be found with a matrix, and even almost separate pieces. See <a href=\"./spectral-methods-data.html#graph-laplacian\">spectral methods</a>.</li>\n<li><strong>Many dimensions.</strong> For random points in a space of many dimensions almost all distances are nearly equal. Then all edges appear at almost the same radius, and one must be careful with the bars. See <a href=\"./high-dimensional-geometry.html\">high-dimensional geometry</a>.</li>\n</ul>\n<p><strong>Books.</strong> H. Edelsbrunner and J. Harer, <em>Computational Topology</em>, is a friendly introduction with the algorithms. S. Oudot, <em>Persistence Theory: From Quiver Representations to Data Analysis</em>, explains the algebra of section 5.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

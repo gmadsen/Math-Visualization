@@ -1,53 +1,46 @@
 {
   "topic": "deep-learning-theory",
   "title": "Deep learning theory",
-  "hero": "<section class=\"hero\">\n  <h1>Deep learning theory</h1>\n  <p class=\"sub\">Why do deep neural networks work? Three questions — can they represent the target (approximation), can training find it (optimization), and does fitting the data control error on new data (generalization) — and the surprising answers that overturn the classical theory.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Deep learning theory</h1>\n  <p class=\"sub\">A neural network is a long formula with many adjustable numbers. Computers find these numbers from examples, and the result can recognize a face or translate a text. Why does this work? Three questions are behind it. Which functions can a network represent? Why does the search for good numbers succeed? And why does the result also work for new examples? Each of them has a surprising partial answer that one can see in a small picture.</p>\n</section>",
   "sections": [
     {
       "id": "universal-approximation",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"universal-approximation\">\n<h2>1. Universal approximation</h2>\n<p>Start with the most basic question: can a neural network even <em>represent</em> the function we want? A one-hidden-layer network with input $x\\in\\mathbb{R}^n$, $m$ hidden units, activation $\\sigma$, and a linear output computes</p>\n<p style=\"text-align:center\">$f(x)=\\sum_{i=1}^{m} c_i\\,\\sigma(w_i\\cdot x + b_i).$</p>\n<p>The <strong>universal approximation theorem</strong> (Cybenko 1989 for sigmoidal $\\sigma$; Hornik 1991 for any non-polynomial $\\sigma$; Leshno et al. 1993 for the sharp condition) says these finite sums are <strong>dense</strong> in $C(K)$, the continuous functions on a compact set $K\\subset\\mathbb{R}^n$, in the sup norm:</p>\n<div class=\"note\"><strong>Theorem (universal approximation).</strong> Let $\\sigma\\colon\\mathbb{R}\\to\\mathbb{R}$ be continuous and <em>not</em> a polynomial. Then for every $g\\in C(K)$ and every $\\varepsilon &gt; 0$ there exist $m\\in\\mathbb{N}$, weights $w_i$, biases $b_i$, and coefficients $c_i$ with\n$$\\sup_{x\\in K}\\Big|\\,g(x)-\\sum_{i=1}^{m} c_i\\,\\sigma(w_i\\cdot x+b_i)\\,\\Big| &lt; \\varepsilon.$$</div>\n<p>Two things to internalize. First, this is a statement about <strong>width</strong>, not depth: a single hidden layer suffices, but the number of units $m$ needed to reach accuracy $\\varepsilon$ is the resource that must grow. Second, the hypothesis on $\\sigma$ is tight — <em>non-polynomial</em> is exactly the condition. A polynomial activation would only ever produce polynomials of bounded degree, a finite-dimensional space that cannot be dense in $C(K)$.</p>\n<p>The theorem is an existence result: it promises an approximant exists but says nothing about how large $m$ must be (it can be exponential in $1/\\varepsilon$ for badly behaved targets) nor whether gradient descent can <em>find</em> the weights. Those are the optimization and generalization questions of the later sections.</p>\n\n<h3>Worked mini-example: a bump from two ReLUs</h3>\n<p>With $\\sigma=\\mathrm{ReLU}$, $\\sigma(t)=\\max(0,t)$, two units already build a one-sided ramp and four units a localized bump. The difference $\\mathrm{ReLU}(t)-\\mathrm{ReLU}(t-1)$ is a unit-height ramp that saturates; differencing two shifted ramps gives a plateau. Summing many narrow plateaus tiles any continuous profile — this is the constructive heart of the proof for $n=1$.</p>\n\n<p>The widget fits a fixed target curve with a one-hidden-layer ReLU network and reports the sup-norm error. Raise the width $m$ and watch the approximation tighten and the error fall.</p>\n\n"
+          "html": "<section id=\"universal-approximation\">\n<h2>1. Corners are enough</h2>\n<p>A curve is given, and you may only use a broken line. How close can you come with two corners, and how close with three?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "net-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-ua",
-            "svgId": "ua-svg",
-            "outputId": "ua-out",
-            "title": "Width buys accuracy",
-            "hint": "raise the number of hidden units — the sup-norm error falls",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "A one-hidden-layer ReLU network approximating a target curve as width grows",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "ua-m",
-                "outId": "ua-m-lbl",
-                "label": "hidden units $m$:",
-                "min": 1,
-                "max": 40,
-                "step": 1,
-                "init": 4
-              }
-            ],
-            "buttons": [
-              {
-                "id": "ua-act",
-                "label": "ReLU / sigmoid"
-              }
-            ],
-            "bodyScript": "  const svg=$('#ua-svg'), out=$('#ua-out'), mSl=$('#ua-m'), mL=$('#ua-m-lbl'), actBtn=$('#ua-act');\n  const W=640,H=320, padL=48,padR=18,padT=20,padB=36;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const A=-1, B=1;            // input domain [A,B]\n  let useRelu=true;\n  // target: a smooth bump-ish continuous function on [-1,1]\n  function target(x){ return 0.6*Math.sin(3*x) + 0.35*Math.exp(-9*(x-0.3)*(x-0.3)); }\n  // Build an interpolant of the target with m units.\n  // ReLU: fit a piecewise-linear interpolant through m+1 equally spaced knots, written in the ReLU basis.\n  // sigmoid: place m steep sigmoids as a staircase matching the target at knot midpoints.\n  function knots(m){ const ks=[]; for(let i=0;i<=m;i++) ks.push(A+(B-A)*i/m); return ks; }\n  function fReLU(x,m){\n    // piecewise-linear interpolant of target at m+1 knots\n    const ks=knots(m);\n    if(x<=ks[0]) return target(ks[0]);\n    for(let i=1;i<ks.length;i++){ if(x<=ks[i]){ const t=(x-ks[i-1])/(ks[i]-ks[i-1]); return target(ks[i-1])*(1-t)+target(ks[i])*t; } }\n    return target(ks[ks.length-1]);\n  }\n  function fSig(x,m){\n    // sum of m steep logistic ramps approximating the same interpolant\n    const ks=knots(m); const k=12; let s=target(ks[0]);\n    for(let i=1;i<ks.length;i++){ const step=target(ks[i])-target(ks[i-1]); const c=(ks[i-1]+ks[i])/2; s+=step/(1+Math.exp(-k*(x-c))); }\n    return s;\n  }\n  function net(x,m){ return useRelu?fReLU(x,m):fSig(x,m); }\n  const SX=x=>x0+(x-A)/(B-A)*(x1-x0);\n  let lo=-1.1, hi=1.1;\n  const SY=y=>y0+(y-lo)/(hi-lo)*(y1-y0);\n  function render(){\n    svg.innerHTML='';\n    const m=+mSl.value; mL.textContent=m+(m===1?' unit':' units');\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const ax=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ax.textContent='x'; svg.appendChild(ax);\n    const ay=SVG('text',{x:14,y:(y0+y1)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${(y0+y1)/2})`}); ay.textContent='f(x)'; svg.appendChild(ay);\n    // target curve\n    let dt='M', N=240;\n    for(let i=0;i<=N;i++){ const x=A+(B-A)*i/N; dt+=` ${SX(x).toFixed(1)} ${SY(target(x)).toFixed(1)}`; }\n    svg.appendChild(SVG('path',{d:dt,fill:'none',stroke:'var(--mute)','stroke-width':1.6,'stroke-dasharray':'5 4'}));\n    // network approximation + track sup error\n    let df='M', sup=0;\n    for(let i=0;i<=N;i++){ const x=A+(B-A)*i/N; const fv=net(x,m); df+=` ${SX(x).toFixed(1)} ${SY(fv).toFixed(1)}`; sup=Math.max(sup,Math.abs(fv-target(x))); }\n    svg.appendChild(SVG('path',{d:df,fill:'none',stroke:'var(--yellow)','stroke-width':2.2}));\n    // knot markers\n    const ks=knots(m);\n    for(const kx of ks) svg.appendChild(SVG('circle',{cx:SX(kx),cy:SY(net(kx,m)),r:2.6,fill:'var(--cyan)'}));\n    // legend\n    function leg(x,y,co,t){ svg.appendChild(SVG('line',{x1:x,y1:y,x2:x+20,y2:y,stroke:co,'stroke-width':2.4})); const tt=SVG('text',{x:x+26,y:y+4,'font-size':11,fill:'var(--mute)'}); tt.textContent=t; svg.appendChild(tt); }\n    leg(x1-150,y1+6,'var(--mute)','target g');\n    leg(x1-150,y1+22,'var(--yellow)',(useRelu?'ReLU net':'sigmoid net')+' (m='+m+')');\n    out.textContent =\n      `activation: ${useRelu?'ReLU':'sigmoid'},  hidden units m = ${m}\\n`+\n      `sup-norm error  max|f - g|  =  ${sup.toFixed(4)}\\n`+\n      (sup<0.02 ? '→ within ε = 0.02 — universal approximation realized'\n               : '→ raise m to drive the error toward 0');\n  }\n  mSl.addEventListener('input',render);\n  actBtn.addEventListener('click',()=>{ useRelu=!useRelu; actBtn.classList.toggle('active',!useRelu); render(); });\n  render();"
+            "widgetId": "w-net-fit",
+            "title": "Follow the curve",
+            "hint": "drag the corners; the ends stay on the curve",
+            "figure": "fit",
+            "controls": "<div class=\"row\" id=\"fi-n\" role=\"group\" aria-label=\"Choose the number of corners\"><span class=\"small\">corners</span><button type=\"button\" data-v=\"2\">2</button><button type=\"button\" data-v=\"3\">3</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ua"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The simplest network does the same. Its building block is the function $\\sigma(t)=\\max(0,t)$. It is $0$ up to $t=0$, and then it rises. It is called ReLU.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>network with one layer</strong> and $m$ units is a function <p style=\"text-align:center\">$\\displaystyle f(x)=c+\\sum_{i=1}^ma_i\\,\\sigma(w_i\\cdot x+b_i),\\qquad x\\in\\mathbb R^d,$</p> with $w_i\\in\\mathbb R^d$ and numbers $a_i,b_i,c$. All these numbers are called its <strong>weights</strong>. The $i$-th unit is <strong>on</strong> at $x$ if $w_i\\cdot x+b_i\\gt0$. If it is off, it gives $0$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> On $[0,1]$ each broken line with $n$ corners inside the interval is a network with one layer and $n+1$ units.</div>\n<p><strong>Proof.</strong> Let the corners be at $t_1\\lt\\dots\\lt t_n$, and let the pieces have the slopes $s_0,\\dots,s_n$. Then $f(x)=f(0)+s_0\\,\\sigma(x)+\\sum_{i=1}^n(s_i-s_{i-1})\\,\\sigma(x-t_i)$. At each corner one more unit goes on, and it changes the slope by the right amount. $\\square$</p>\n<p>A continuous function on $[0,1]$ does not change much on a very short interval. So a broken line with many short pieces is close to it everywhere. The same is true in each dimension.</p>\n<div class=\"ok\"><strong>Theorem (networks can approximate everything).</strong> Let $g$ be a continuous function on a closed and bounded set $K\\subset\\mathbb R^d$, and let $\\varepsilon\\gt0$. Then there is a network $f$ with one layer and $|f(x)-g(x)|\\lt\\varepsilon$ for all $x\\in K$.</div>\n<p><strong>Proof.</strong> Look at the finite sums $\\sum_ja_je^{w_j\\cdot x}$. The product of two of them is again such a sum, since $e^{u\\cdot x}e^{w\\cdot x}=e^{(u+w)\\cdot x}$. The constants are among them, and for $x\\ne y$ one of them has different values at $x$ and $y$. By the theorem of Stone and Weierstrass such a sum is within $\\frac\\varepsilon2$ of $g$ on all of $K$. Now each $w_j\\cdot x$ stays in a bounded interval for $x\\in K$. On this interval a broken line is as close to $e^t$ as we like. We replace each $e^t$ by such a line, with a total error below $\\frac\\varepsilon2$. A broken line in $t=w_j\\cdot x$ is a sum of units and a constant. $\\square$</p>\n<p>G. Cybenko and others proved such theorems around 1989, also for other functions $\\sigma$. M. Leshno and others showed in 1993 that a continuous $\\sigma$ works exactly if it is <em>not a polynomial</em>. For a polynomial of degree $k$ the network is always a polynomial of degree at most $k$, however many units it has.</p>\n<p><strong>What the theorem does not say.</strong> It does not say how many units are needed. In high dimensions this can be a huge number. And it does not say how to find the weights. These are the next questions.</p>\n<p><strong>Example.</strong> Let $g$ have a second derivative with $|g''|\\le M$. If we take $n$ equal pieces with the corners on the curve, the distance is at most $\\frac M{8n^2}$. For $g(x)=x^2$ and $n=10$ this is $\\frac2{800}=0.0025$. Twice as many pieces make it four times smaller.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dlt-universal-approximation",
+          "html": "<div class=\"quiz\" data-concept=\"dlt-universal-approximation\"></div>"
         },
         {
           "type": "raw",
@@ -59,16 +52,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#expressivity\">Deep learning theory</a> · Depth &amp; expressivity</div>\n    <div><a href=\"./deep-learning-theory.html#ntk\">Deep learning theory</a> · The neural tangent kernel</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "dlt-universal-approximation",
-          "html": "<div class=\"quiz\" data-concept=\"dlt-universal-approximation\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#expressivity\">Deep learning theory</a> · Depth &amp; expressivity</div>\n    <div><a href=\"./deep-learning-theory.html#ntk\">Deep learning theory</a> · The neural tangent kernel</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -77,40 +73,52 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"expressivity\">\n<h2>2. Depth &amp; expressivity</h2>\n<p>Universal approximation says width suffices — but at what cost? The companion question is <strong>expressivity</strong>: how complex a function can a network of a given size compute, and why is <em>depth</em> worth more than width? The cleanest setting is the ReLU network, because every such network computes a <strong>continuous piecewise-linear</strong> function.</p>\n<p>Each ReLU unit splits its input space with a hyperplane: it is linear on each side of $\\{w\\cdot x+b=0\\}$. Composing and summing units partitions the input domain into <strong>linear regions</strong>, on each of which the whole network is an affine map. Counting these regions measures expressive power.</p>\n<div class=\"note\"><strong>Region count: width vs. depth.</strong> A single layer of $m$ ReLU units on a $1$-D input creates at most $m+1$ linear pieces — the count grows <em>linearly</em> in width. But stacking $L$ layers can compose foldings: a layer that folds the line in half doubles the number of pieces of whatever it is applied to. So $L$ layers of width $w$ can produce on the order of $w^{L}$ regions — <em>exponential</em> in depth. (Telgarsky 2016 makes this a hard separation: there are functions a depth-$L$ network represents with $O(L)$ units that any depth-$O(1)$ network needs $2^{\\Omega(L)}$ units to approximate.)</div>\n<p>The mental image: each layer acts like a paper fold. One fold of a sawtooth doubles its teeth. After $L$ folds you have $2^{L}$ teeth from only $O(L)$ parameters — a depth that no shallow network can match without exponential width. This is the formal sense in which <em>deep</em> learning is more than <em>wide</em> learning.</p>\n\n<h3>Worked mini-example: the sawtooth</h3>\n<p>Let $T(x)=\\mathrm{ReLU}(2x)-\\mathrm{ReLU}(4x-2)$ on $[0,1]$ be the triangle (tent) map: it rises then falls, one peak. The $L$-fold composition $T^{\\circ L}$ is a sawtooth with $2^{L-1}$ peaks, hence $2^{L}$ linear regions — yet it is built from $L$ layers of just two units each. A shallow ReLU net needs $\\Omega(2^{L})$ units to match it.</p>\n\n<p>The widget composes the tent map to a chosen depth and reports the linear-region count growing exponentially while the unit count grows linearly.</p>\n\n"
+          "html": "<section id=\"expressivity\">\n<h2>2. Regions and folds</h2>\n<p>For points in the plane, a unit divides the plane by a line. On one side it is on, on the other side off. In the figure there are three units with the same strength. The network says “inside” if the sum of the three is less than $1$. What happens if you turn only one unit?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "net-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-ex",
-            "svgId": "ex-svg",
-            "outputId": "ex-out",
-            "title": "Depth folds the line",
-            "hint": "increase depth — linear regions grow exponentially, units only linearly",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "A composed ReLU tent map: linear regions double with each layer of depth",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "ex-L",
-                "outId": "ex-L-lbl",
-                "label": "depth $L$ (layers):",
-                "min": 1,
-                "max": 8,
-                "step": 1,
-                "init": 3
-              }
-            ],
-            "bodyScript": "  const svg=$('#ex-svg'), out=$('#ex-out'), LSl=$('#ex-L'), LL=$('#ex-L-lbl');\n  const W=640,H=320, padL=44,padR=18,padT=20,padB=36;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  // tent map T(x) = ReLU(2x) - ReLU(4x-2), maps [0,1]->[0,1], one peak at x=0.5\n  function tent(x){ return Math.max(0,2*x) - Math.max(0,4*x-2); }\n  function compose(x,L){ let v=x; for(let i=0;i<L;i++) v=tent(v); return v; }\n  const SX=x=>x0+x*(x1-x0);\n  const SY=y=>y0+y*(y1-y0);\n  function render(){\n    svg.innerHTML='';\n    const L=+LSl.value; LL.textContent='L = '+L;\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const ax=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ax.textContent='x'; svg.appendChild(ax);\n    const ay=SVG('text',{x:14,y:(y0+y1)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${(y0+y1)/2})`}); ay.textContent='f(x)'; svg.appendChild(ay);\n    // the composed sawtooth: sample finely (it is exactly piecewise linear with 2^L pieces)\n    const N=2048; let d='M';\n    for(let i=0;i<=N;i++){ const x=i/N; d+=` ${SX(x).toFixed(2)} ${SY(compose(x,L)).toFixed(2)}`; }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':1.8}));\n    const regions=Math.pow(2,L);   // linear regions of the L-fold tent\n    const peaks=Math.pow(2,L-1);\n    const units=2*L;               // 2 ReLU units per layer\n    out.textContent =\n      `depth L = ${L}   (2 units/layer → ${units} ReLU units total)\\n`+\n      `linear regions = 2^${L} = ${regions}\\n`+\n      `peaks (oscillations) = 2^(L-1) = ${peaks}\\n`+\n      `regions per unit = ${(regions/units).toFixed(2)}  — a shallow net needs ~${regions} units to match`;\n  }\n  LSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-net-regions",
+            "title": "Turn one unit",
+            "hint": "drag the ends of the arrows; tap regions to mark them",
+            "figure": "regions"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ex"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In each region it is fixed which units are on. So there the network is a sum of linear functions, and thus of the form $u\\cdot x+v$. The regions fit together without jumps. A network with ReLU units is a surface made of flat pieces.</p>\n<div class=\"ok\"><strong>Theorem.</strong> $m$ lines cut the plane into at most $1+m+\\frac{m(m-1)}2$ regions.</div>\n<p><strong>Proof.</strong> Draw the lines one after another. The $k$-th line meets the earlier ones in at most $k-1$ points. So it consists of at most $k$ parts, and each part divides one region into two. This gives at most $k$ new regions. The sum is $1+(1+2+\\dots+m)=1+\\frac{m(m+1)}2$, and this is the number above. $\\square$</p>\n<p>With $10$ units there are at most $56$ regions, although there are $2^{10}=1024$ patterns of “on” and “off”. On a line it is even less: $m$ units give at most $m$ corners and $m+1$ pieces.</p>\n<h3>More layers</h3>\n<p>Now we use the output of one layer as the input of the next one. Think of a strip of paper. If you fold it in the middle, a single cut later cuts it at two places. If you fold it five times, a single cut makes $32$ cuts.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "net-planes",
+          "params": {
+            "widgetId": "w-net-fold",
+            "title": "Fold again",
+            "hint": "choose the number of layers, and drag the yellow level",
+            "figure": "fold",
+            "controls": "<div class=\"row\"><label for=\"fo-n\">layers</label><input id=\"fo-n\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The number of layers, from 1 to 5\"><span id=\"fo-n-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>One fold is the function $T(x)=2\\sigma(x)-4\\sigma\\bigl(x-\\frac12\\bigr)$. On $[0,1]$ it goes up from $0$ to $1$ and down again to $0$. It needs two units.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $T^L=T\\circ T\\circ\\dots\\circ T$ with $L$ factors. This network has $L$ layers with two units each, and on $[0,1]$ its graph consists of $2^L$ straight pieces, each between $0$ and $1$. A network with one layer needs at least $2^L$ units for the same function on $[0,1]$.</div>\n<p><strong>Proof.</strong> We have $T^L=T^{L-1}\\circ T$. While $x$ runs from $0$ to $\\frac12$, $T(x)$ runs once from $0$ to $1$, so we see the whole graph of $T^{L-1}$, with half the width. From $\\frac12$ to $1$ we see it again, in the other direction. So the number of pieces doubles with each layer. Two neighbouring pieces have different slopes, so there are $2^L-1$ corners inside. A unit of a single layer makes at most one corner. So we need $2^L-1$ units for the corners.</p>\n<p>These are not yet enough. Suppose that there are no others. A unit with a corner in $(0,1)$ is on only on one side of it. If it changes the slope at its corner by $d$, it adds $0$ or $-d$ to the slope of the first piece. The slopes of the pieces of $T^L$ are $2^L,-2^L,2^L,\\dots$, so each change is $2^{L+1}$ or $-2^{L+1}$. Then the slope of the first piece would be a multiple of $2^{L+1}$. But it is $2^L$. So one more unit is needed. $\\square$</p>\n<p>So with $20$ layers and $40$ units one gets more than a million pieces. A single layer needs more than a million units for them. M. Telgarsky (2016) proved that a network with few layers and not enough units cannot even come close to such functions.</p>\n<p>This does not mean that trained networks use so many pieces. It shows what depth <em>can</em> do: it uses the same few weights again and again.</p>"
         },
         {
           "type": "raw",
@@ -123,7 +131,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -132,46 +144,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ntk\">\n<h2>3. The neural tangent kernel</h2>\n<p>How does training actually move the weights? In the <strong>infinite-width limit</strong> a startling simplification appears (Jacot, Gabriel &amp; Hongler 2018). Linearize the network around its initialization $\\theta_0$:</p>\n<p style=\"text-align:center\">$f(x;\\theta)\\ \\approx\\ f(x;\\theta_0)+\\nabla_\\theta f(x;\\theta_0)\\cdot(\\theta-\\theta_0).$</p>\n<p>Gradient descent on the squared loss then moves $\\theta$ only through this linear model, and the relevant geometry is captured by the <strong>neural tangent kernel</strong></p>\n<p style=\"text-align:center\">$\\Theta(x,x')\\ =\\ \\big\\langle\\nabla_\\theta f(x;\\theta_0),\\ \\nabla_\\theta f(x';\\theta_0)\\big\\rangle.$</p>\n<div class=\"note\"><strong>Theorem (NTK regime).</strong> As the width $\\to\\infty$ with the standard parametrization, (i) $\\Theta$ converges at initialization to a <em>deterministic</em> kernel $\\Theta_\\infty$ depending only on the architecture, and (ii) $\\Theta$ stays <em>constant</em> throughout training. Consequently full-batch gradient descent on the squared loss drives $f$ to the <strong>kernel regression</strong> solution with kernel $\\Theta_\\infty$:\n$$f_\\infty(x)=\\Theta_\\infty(x,X)\\,\\Theta_\\infty(X,X)^{-1}\\,y.$$</div>\n<p>This is the <strong>lazy training</strong> picture: the weights barely move (each individual weight changes by $O(1/\\sqrt{\\text{width}})$), the network stays essentially equal to its own linearization, and the whole nonlinear apparatus collapses to a fixed positive-definite kernel. Training a wide net by gradient descent <em>is</em> kernel regression — and the kernel is an <a href=\"./kernel-methods-and-rkhs.html#rkhs\">RKHS</a> kernel, so the entire representer-theorem machinery applies.</p>\n<p>The NTK is both a triumph and a limitation. It rigorously explains why overparameterized nets train to zero loss and generalize in a regime we understand. But real finite-width nets are <em>not</em> lazy — feature learning (the kernel changing during training) is exactly what the NTK linearization throws away, and is believed to be where deep learning's advantage over fixed kernels lives.</p>\n\n<h3>Worked mini-example: the NTK of a one-unit linear model</h3>\n<p>Take $f(x;w,a)=a\\,(w\\cdot x)$ with scalar $a$ and vector $w$. Then $\\nabla_a f=w\\cdot x$ and $\\nabla_w f=a\\,x$, so at init $(a_0,w_0)$,\n$$\\Theta(x,x')=(w_0\\cdot x)(w_0\\cdot x')+a_0^2\\,(x\\cdot x').$$\nIt is a deterministic positive-definite kernel built from inner products — already a kernel before any training, exactly as the theorem predicts.</p>\n\n<p>The widget trains a finite-width ReLU net by gradient descent and overlays the NTK kernel-regression prediction. Increase the width and watch the two curves converge.</p>\n\n"
+          "html": "<section id=\"ntk\">\n<h2>3. Very wide networks</h2>\n<p>Now we train a network. We have some examples $(x_1,y_1),\\dots,(x_n,y_n)$ and look for weights $\\theta$ with $f_\\theta(x_i)\\approx y_i$. We take the sum of the squared errors as the <strong>loss</strong> $L(\\theta)=\\frac12\\sum_i\\bigl(f_\\theta(x_i)-y_i\\bigr)^2$, start with random weights $\\theta_0$, and go downhill in small steps. This is called gradient descent: <p style=\"text-align:center\">$\\displaystyle \\theta_{t+1}=\\theta_t-\\eta\\,\\nabla L(\\theta_t).$</p> The number $\\eta\\gt0$ is the step size.</p>\n<p>All weights change together, in a complicated way. But look what happens if there are very many units.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "net-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-ntk",
-            "svgId": "ntk-svg",
-            "outputId": "ntk-out",
-            "title": "Wide net = kernel regression",
-            "hint": "increase width — the trained net converges to the NTK prediction",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "A trained finite-width ReLU network converging to the neural-tangent-kernel regression prediction as width grows",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "ntk-w",
-                "outId": "ntk-w-lbl",
-                "label": "width $m$:",
-                "min": 4,
-                "max": 300,
-                "step": 4,
-                "init": 40
-              }
-            ],
-            "buttons": [
-              {
-                "id": "ntk-re",
-                "label": "resample init"
-              }
-            ],
-            "bodyScript": "  const svg=$('#ntk-svg'), out=$('#ntk-out'), wSl=$('#ntk-w'), wL=$('#ntk-w-lbl'), reBtn=$('#ntk-re');\n  const W=640,H=320, padL=44,padR=18,padT=20,padB=36;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  let seed=12345;\n  function rng(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }\n  function gauss(){ let u=0,v=0; while(u===0)u=rng(); while(v===0)v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }\n  const A=-1,B=1;\n  function target(x){ return Math.sin(2.5*x)+0.3*x; }\n  let Xtr=[]; for(let i=0;i<8;i++) Xtr.push(A+(B-A)*i/7);\n  const Ytr=Xtr.map(target);\n  const relu=t=>Math.max(0,t), drelu=t=>t>0?1:0;\n  // Build a width-m 1-hidden-layer net at init (NTK parametrization: output scaled by 1/sqrt(m)).\n  function makeNet(m){\n    const w=[],b=[],a=[];\n    for(let i=0;i<m;i++){ w.push(gauss()); b.push(gauss()*0.5); a.push(gauss()); }\n    const sc=1/Math.sqrt(m);\n    function fwd(W,Bb,Aa,x){ let s=0; for(let i=0;i<m;i++) s+=Aa[i]*relu(W[i]*x+Bb[i]); return sc*s; }\n    return {w,b,a,sc,fwd:x=>fwd(w,b,a,x)};\n  }\n  // Parameter-gradient (Jacobian row) of net output at x for current params.\n  function grad(net,x){ const m=net.w.length, g=new Array(3*m); for(let i=0;i<m;i++){ const z=net.w[i]*x+net.b[i]; const h=relu(z), d=drelu(z);\n      g[i]=net.sc*net.a[i]*d*x;        // dw_i\n      g[m+i]=net.sc*net.a[i]*d;        // db_i\n      g[2*m+i]=net.sc*h;               // da_i\n    } return g; }\n  function dot(p,q){ let s=0; for(let i=0;i<p.length;i++) s+=p[i]*q[i]; return s; }\n  // Empirical NTK between two inputs at init.\n  function ntkEmp(net,x,xp){ return dot(grad(net,x),grad(net,xp)); }\n  function solve(Kmat,rhs){ const k=rhs.length; const M=Kmat.map((r,i)=>[...r,rhs[i]]);\n    for(let c=0;c<k;c++){ let p=c; for(let r=c+1;r<k;r++) if(Math.abs(M[r][c])>Math.abs(M[p][c])) p=r; [M[c],M[p]]=[M[p],M[c]]; const d=M[c][c]||1e-12; for(let j=c;j<=k;j++) M[c][j]/=d; for(let r=0;r<k;r++){ if(r===c)continue; const fct=M[r][c]; for(let j=c;j<=k;j++) M[r][j]-=fct*M[c][j]; } }\n    return M.map(r=>r[k]); }\n  // Frozen snapshot of a net's init params (train() mutates in place, so the kernel needs a copy).\n  function freeze(net){ const m=net.w.length, w=net.w.slice(),b=net.b.slice(),a=net.a.slice(),sc=net.sc;\n    return {w,b,a,sc,fwd:x=>{ let s=0; for(let i=0;i<m;i++) s+=a[i]*relu(w[i]*x+b[i]); return sc*s; }}; }\n  // Kernel regression with the empirical NTK around init: f0 + K(x,X) K(X,X)^-1 (y - f0(X)).\n  function ntkRegressor(net0){ const net=freeze(net0); const n=Xtr.length; const f0=Xtr.map(net.fwd);\n    const Kg=Array.from({length:n},()=>new Array(n).fill(0));\n    for(let i=0;i<n;i++) for(let j=0;j<n;j++){ Kg[i][j]=ntkEmp(net,Xtr[i],Xtr[j]); if(i===j) Kg[i][j]+=1e-6; }\n    const alpha=solve(Kg, Ytr.map((y,i)=>y-f0[i]));\n    return x=>{ let s=net.fwd(x); for(let i=0;i<n;i++) s+=alpha[i]*ntkEmp(net,x,Xtr[i]); return s; }; }\n  // Train the SAME net by gradient descent; also report the relative weight movement (lazy-training signature).\n  function train(net){ const m=net.w.length; const lr=1.0;\n    const w0=net.w.slice(),b0=net.b.slice(),a0=net.a.slice();\n    let trainLoss=0;\n    for(let ep=0; ep<9000; ep++){ const gw=new Array(m).fill(0),gb=new Array(m).fill(0),ga=new Array(m).fill(0);\n      trainLoss=0;\n      for(let s=0;s<Xtr.length;s++){ const x=Xtr[s]; const e=net.fwd(x)-Ytr[s]; trainLoss+=e*e;\n        for(let i=0;i<m;i++){ const z=net.w[i]*x+net.b[i]; const h=relu(z),d=drelu(z); ga[i]+=e*net.sc*h; const da=e*net.sc*net.a[i]*d; gw[i]+=da*x; gb[i]+=da; } }\n      const inv=lr/Xtr.length; for(let i=0;i<m;i++){ net.a[i]-=ga[i]*inv; net.w[i]-=gw[i]*inv; net.b[i]-=gb[i]*inv; } }\n    // relative parameter movement ‖θ−θ₀‖ / ‖θ₀‖\n    let num=0,den=0; for(let i=0;i<m;i++){ num+=(net.w[i]-w0[i])**2+(net.b[i]-b0[i])**2+(net.a[i]-a0[i])**2; den+=w0[i]**2+b0[i]**2+a0[i]**2; }\n    const rel=Math.sqrt(num)/Math.sqrt(den);\n    return {fwd:x=>net.fwd(x), rel, trainLoss:trainLoss/Xtr.length}; }\n  const SX=x=>x0+(x-A)/(B-A)*(x1-x0);\n  let lo=-1.6, hi=1.6; const SY=y=>y0+(y-lo)/(hi-lo)*(y1-y0);\n  function render(){\n    svg.innerHTML='';\n    const m=+wSl.value; wL.textContent='m = '+m;\n    const net=makeNet(m);                                      // one net\n    const ntkPred=ntkRegressor(net);                           // kernel regression at THIS net's init\n    const tr=train(net); const fwd=tr.fwd;                     // then train the SAME net by GD\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const ax=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ax.textContent='x'; svg.appendChild(ax);\n    let dn='M', N=160, diff=0;\n    for(let i=0;i<=N;i++){ const x=A+(B-A)*i/N; dn+=` ${SX(x).toFixed(1)} ${SY(ntkPred(x)).toFixed(1)}`; }\n    svg.appendChild(SVG('path',{d:dn,fill:'none',stroke:'var(--cyan)','stroke-width':2.4}));\n    let df='M';\n    for(let i=0;i<=N;i++){ const x=A+(B-A)*i/N; const fv=fwd(x); df+=` ${SX(x).toFixed(1)} ${SY(fv).toFixed(1)}`; diff=Math.max(diff,Math.abs(fv-ntkPred(x))); }\n    svg.appendChild(SVG('path',{d:df,fill:'none',stroke:'var(--yellow)','stroke-width':2,'stroke-dasharray':'6 4'}));\n    for(let i=0;i<Xtr.length;i++) svg.appendChild(SVG('circle',{cx:SX(Xtr[i]),cy:SY(Ytr[i]),r:4,fill:'var(--pink)'}));\n    function leg(x,y,co,t,dash){ const ln=SVG('line',{x1:x,y1:y,x2:x+20,y2:y,stroke:co,'stroke-width':2.4}); if(dash) ln.setAttribute('stroke-dasharray','6 4'); svg.appendChild(ln); const tt=SVG('text',{x:x+26,y:y+4,'font-size':11,fill:'var(--mute)'}); tt.textContent=t; svg.appendChild(tt); }\n    leg(x1-190,y1+6,'var(--cyan)','NTK kernel regression');\n    leg(x1-190,y1+22,'var(--yellow)','trained width-'+m+' net',true);\n    out.textContent =\n      `width m = ${m},  training loss = ${tr.trainLoss.toExponential(1)}\\n`+\n      `relative weight movement ‖θ−θ₀‖/‖θ₀‖ = ${tr.rel.toFixed(3)}   (→ 0 like 1/√m: lazy training)\\n`+\n      `max | trained net − NTK prediction | = ${diff.toFixed(3)}\\n`+\n      (tr.rel<0.35 ? '→ weights barely moved — the net ≈ its linearization = NTK kernel regression'\n                   : '→ at small width the weights move a lot; widen it to enter the lazy regime');\n  }\n  wSl.addEventListener('input',render);\n  reBtn.addEventListener('click',()=>{ seed=(seed*7+101)&0x7fffffff; render(); });\n  render();"
+            "widgetId": "w-net-tangent",
+            "title": "Does it move at all?",
+            "hint": "choose the number $m$ of units, or drag the data up and down",
+            "figure": "tangent",
+            "controls": "<div class=\"row\"><label for=\"ta-m\">$m$</label><input id=\"ta-m\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number of units: 8, 16, 64, 256 or 1024\"><span id=\"ta-m-v\" class=\"small\"></span></div><div class=\"row\" id=\"ta-go\" role=\"group\" aria-label=\"Take new random weights at the start\"><button type=\"button\" data-v=\"new\">new start</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ntk"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The yellow curve belongs to a much simpler model. In it we replace the network by its linear approximation at the start:</p>\n<p style=\"text-align:center\">$\\displaystyle f^{\\mathrm{lin}}_\\theta(x)=f_{\\theta_0}(x)+\\nabla_\\theta f_{\\theta_0}(x)\\cdot(\\theta-\\theta_0).$</p>\n<p>It is not linear in $x$. It is linear in the weights $\\theta$. We call it the <strong>tangent model</strong>. In the figure the start is chosen so that $f_{\\theta_0}=0$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>neural tangent kernel</strong> of the network at $\\theta_0$ is <p style=\"text-align:center\">$\\displaystyle \\Theta(x,x')=\\nabla_\\theta f_{\\theta_0}(x)\\cdot\\nabla_\\theta f_{\\theta_0}(x').$</p> It says how much a step for the example $x'$ changes the output at $x$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> Suppose that $f_{\\theta_0}=0$ and that the matrix $\\Theta(X,X)$ with the entries $\\Theta(x_i,x_j)$ can be inverted. Then gradient descent for the tangent model with small steps ends at the function <p style=\"text-align:center\">$\\displaystyle f(x)=\\sum_ic_i\\,\\Theta(x,x_i),\\qquad c=\\Theta(X,X)^{-1}y.$</p></div>\n<p><strong>Proof.</strong> Let $r$ be the vector of the errors $f(x_i)-y_i$. A step changes $\\theta$ by $-\\eta\\sum_ir_i\\nabla_\\theta f_{\\theta_0}(x_i)$. So the output at $x$ changes by $-\\eta\\sum_ir_i\\Theta(x,x_i)$, and the errors become $(I-\\eta\\,\\Theta(X,X))\\,r$. The matrix $\\Theta(X,X)$ is symmetric with positive eigenvalues. So for small $\\eta$ the errors go to $0$. All changes of $f$ are sums of the functions $\\Theta(x,x_i)$. So in the end $f(x)=\\sum c_i\\Theta(x,x_i)$, and this function has the values $y_i$ at the $x_i$. This determines $c$. $\\square$</p>\n<p>This is the interpolation with a kernel from the page on <a href=\"./kernel-methods-and-rkhs.html#representer\">kernel methods</a>. A. Jacot, F. Gabriel and C. Hongler found in 2018 how it is connected with real networks.</p>\n<div class=\"ok\"><strong>Theorem (Jacot, Gabriel, Hongler, in words).</strong> Let the weights at the start be independent random numbers, and let the output be scaled with $\\frac1{\\sqrt m}$, as in the figure. If $m\\to\\infty$, the kernel $\\Theta$ at the start approaches a fixed kernel that is no longer random. And it hardly changes during the training. So the trained network approaches the tangent model.</div>\n<p>They proved the second part, that the kernel hardly changes, for smooth functions in place of $\\sigma$. Our $\\sigma$ has a corner at $0$. For networks with this $\\sigma$ and one layer of units, related results came soon after.</p>\n<p><strong>Why is this so?</strong> We look at $f(x)=\\frac1{\\sqrt m}\\sum_ja_j\\,\\sigma(w_jx+b_j)$. Each partial derivative has the factor $\\frac1{\\sqrt m}$. So $\\Theta(x,x')$ is a mean of $m$ independent terms, one for each unit. By the <a href=\"./probability-theory.html#lln\">law of large numbers</a> it approaches a fixed number. And each unit has to do only a small part of the work. The single weights move by about $\\frac1{\\sqrt m}$. All $m$ units together change the output by about $m\\cdot\\frac1{\\sqrt m}\\cdot\\frac1{\\sqrt m}=1$. This is enough to fit the data, but the change of the kernel is small.</p>\n<p><strong>What is missing.</strong> In this limit the units keep almost the same corners as at the start. The network does not learn new features. Real networks do, and this is probably one reason why they are better than a fixed kernel. So this theorem explains one extreme case completely, but not everything.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dlt-ntk",
+          "html": "<div class=\"quiz\" data-concept=\"dlt-ntk\"></div>"
         },
         {
           "type": "raw",
@@ -183,16 +188,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#optimization\">Deep learning theory</a> · Non-convex optimization</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "dlt-ntk",
-          "html": "<div class=\"quiz\" data-concept=\"dlt-ntk\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#optimization\">Deep learning theory</a> · Non-convex optimization</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -201,96 +209,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"optimization\">\n<h2>4. Non-convex optimization</h2>\n<p>The training loss $L(\\theta)=\\frac1n\\sum_i(f(x_i;\\theta)-y_i)^2$ is <strong>non-convex</strong> in $\\theta$ — it has saddle points, flat regions, and in principle bad local minima. Classical optimization theory offers no guarantee that gradient descent reaches a global minimum. And yet stochastic gradient descent reliably drives deep nets to (near) zero training loss. Why?</p>\n<p>The modern answer is <strong>overparameterization</strong>: when the number of parameters far exceeds the number of data points, the loss landscape becomes <em>benign</em>. There are so many directions to descend that bad isolated minima essentially vanish, and the set of global minimizers forms a high-dimensional connected manifold. The sharp version uses the <strong>Polyak–Łojasiewicz (PL)</strong> condition.</p>\n<div class=\"note\"><strong>PL condition $\\Rightarrow$ linear convergence.</strong> $L$ satisfies the PL inequality with constant $\\mu &gt; 0$ if\n$$\\tfrac12\\,\\|\\nabla L(\\theta)\\|^2\\ \\ge\\ \\mu\\,\\big(L(\\theta)-L^\\star\\big)\\quad\\text{for all }\\theta.$$\nThis does <em>not</em> require convexity. Under PL with an $\\ell$-smooth $L$, gradient descent with step $\\eta=1/\\ell$ converges <strong>linearly</strong>:\n$$L(\\theta_t)-L^\\star\\ \\le\\ \\big(1-\\tfrac{\\mu}{\\ell}\\big)^{t}\\,\\big(L(\\theta_0)-L^\\star\\big).$$</div>\n<p>The point is that PL replaces \"the landscape is bowl-shaped (convex)\" with the far weaker \"the gradient is large whenever the loss is large.\" Overparameterized networks satisfy a PL-type condition in a neighborhood of initialization — essentially because the tangent kernel (§3) is positive-definite there, so the gradient cannot vanish until the loss does. That is enough for global linear convergence even though $L$ has no global convex structure.</p>\n<p>SGD adds a twist: its gradient noise is anisotropic, larger in sharp directions, which biases iterates toward <strong>flat minima</strong> — empirically the ones that generalize. So the optimizer's noise is not just tolerated but is part of why the solution it finds is good.</p>\n\n<h3>Worked mini-example: width smooths the landscape</h3>\n<p>Fit $f(x;\\theta)$ to two points with a one-unit model: the loss surface in the two weights has a curved valley with a saddle, and GD can stall. Add units: the global-minimum set inflates to a manifold, the saddles between basins disappear, and GD started anywhere flows straight down. The very thing that makes the model \"too big\" is what makes it easy to optimize.</p>\n\n<p>The widget runs gradient descent on a $1$-D loss landscape; a single knob interpolates from a rugged (under-parameterized) landscape to a benign PL landscape. Watch GD get stuck, then flow freely.</p>\n\n"
+          "html": "<section id=\"optimization\">\n<h2>4. Downhill, but where to?</h2>\n<p>The loss of a network is not a simple bowl. There can be saddles, flat parts and several valleys. Why does the way downhill still work? We take the smallest network that shows this: two weights $u,v$, the function $f(x)=u\\,v\\,x$, and one example, $f(1)=1$. The loss is $L(u,v)=(uv-1)^2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "net-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-opt",
-            "svgId": "opt-svg",
-            "outputId": "opt-out",
-            "title": "Overparameterization benigns the loss",
-            "hint": "raise overparameterization — the rugged landscape becomes PL and GD descends freely",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "Gradient descent on a 1-D loss landscape that becomes benign as overparameterization increases",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "opt-p",
-                "outId": "opt-p-lbl",
-                "label": "overparameterization:",
-                "min": 0,
-                "max": 100,
-                "step": 1,
-                "init": 10
-              },
-              {
-                "id": "opt-x",
-                "outId": "opt-x-lbl",
-                "label": "GD start $\\theta_0$:",
-                "min": -28,
-                "max": 28,
-                "step": 1,
-                "init": -22
-              }
-            ],
-            "buttons": [],
-            "bodyScript": "  const svg=$('#opt-svg'), out=$('#opt-out'), pSl=$('#opt-p'), pL=$('#opt-p-lbl'), xSl=$('#opt-x'), xL=$('#opt-x-lbl');\n  const W=640,H=320, padL=44,padR=18,padT=20,padB=36;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const A=-3,B=3; // theta domain\n  // Landscape interpolates: rugged (sin ripples + global bowl) -> pure bowl (PL) as p->1.\n  // L(t) = 0.5 t^2 + (1-p)*0.9*(1-cos(5t))  ; p in [0,1]. Rugged term vanishes -> convex bowl.\n  function lossP(t,p){ return 0.5*t*t + (1-p)*0.9*(1-Math.cos(5*t)); }\n  function dloss(t,p){ return t + (1-p)*0.9*5*Math.sin(5*t); }\n  const SX=t=>x0+(t-A)/(B-A)*(x1-x0);\n  let lo=0, hi=6; const SY=v=>y0+(v-lo)/(hi-lo)*(y1-y0);\n  function render(runPath){\n    svg.innerHTML='';\n    const p=(+pSl.value)/100; pL.textContent=Math.round(p*100)+'% (1−rugged='+p.toFixed(2)+')';\n    const t0=(+xSl.value)/10; xL.textContent='θ₀ = '+t0.toFixed(1);\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const ax=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ax.textContent='parameter θ'; svg.appendChild(ax);\n    const ay=SVG('text',{x:14,y:(y0+y1)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${(y0+y1)/2})`}); ay.textContent='loss L(θ)'; svg.appendChild(ay);\n    // landscape\n    let d='M', N=400;\n    for(let i=0;i<=N;i++){ const t=A+(B-A)*i/N; d+=` ${SX(t).toFixed(1)} ${SY(Math.min(hi,lossP(t,p))).toFixed(1)}`; }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--violet)','stroke-width':2}));\n    // run GD\n    let t=t0; const lr=0.06; const traj=[t];\n    for(let s=0;s<200;s++){ t=t-lr*dloss(t,p); t=Math.max(A,Math.min(B,t)); traj.push(t); }\n    // draw trajectory dots\n    for(let i=0;i<traj.length;i+=8){ const tt=traj[i]; svg.appendChild(SVG('circle',{cx:SX(tt),cy:SY(Math.min(hi,lossP(tt,p))),r:2.6,fill:'var(--yellow)',opacity:0.8})); }\n    // start + end markers\n    svg.appendChild(SVG('circle',{cx:SX(t0),cy:SY(Math.min(hi,lossP(t0,p))),r:5,fill:'var(--pink)'}));\n    svg.appendChild(SVG('circle',{cx:SX(t),cy:SY(Math.min(hi,lossP(t,p))),r:5,fill:'var(--green)'}));\n    const Lend=lossP(t,p);\n    const reached = Math.abs(t) < 0.15;\n    out.textContent =\n      `start θ₀ = ${t0.toFixed(2)},  GD landed at θ = ${t.toFixed(3)},  L = ${Lend.toFixed(4)}\\n`+\n      (p>0.85 ? 'landscape is (near) convex / PL — GD reaches the global min from anywhere'\n              : 'rugged landscape — GD can be trapped in a local basin near the start') + '\\n' +\n      (reached ? '✓ reached the global minimum θ* = 0' : '✗ stuck in a local minimum');\n  }\n  pSl.addEventListener('input',()=>render());\n  xSl.addEventListener('input',()=>render());\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-opt"
-        },
-        {
-          "type": "widget",
-          "slug": "vector-field-flow-2d",
-          "params": {
-            "widgetId": "w-gd-flow",
-            "svgId": "gd-flow-svg",
-            "outputId": "gd-flow-out",
-            "title": "Gradient descent on a non-convex loss: drop a ball",
-            "hint": "click anywhere to drop a ball onto the non-convex loss surface $f(x,y)=\\tfrac14(x^2-1)^2+\\tfrac14(y^2-1)^2$ and watch gradient descent $\\dot{\\mathbf{x}} = -\\nabla f$ carry it downhill. There are four local minima at $(\\pm1,\\pm1)$ (cyan) and a hilltop at the origin; the flow always settles into whichever basin you start in — it cannot climb back out, the central difficulty of non-convex optimization. The axes are the basin boundaries.",
-            "svgTitle": "Gradient-descent flow on a four-well non-convex loss; click to drop a ball and watch it settle into a local minimum.",
-            "viewBox": "0 0 640 420",
-            "svgWidth": 640,
-            "svgHeight": 420,
-            "x0": -2,
-            "x1": 2,
-            "y0": -2,
-            "y1": 2,
-            "dt": 0.02,
-            "steps": 700,
-            "gridNX": 21,
-            "gridNY": 21,
-            "initialSeeds": [
-              [
-                1.5,
-                1.3
-              ],
-              [
-                -1.5,
-                1.3
-              ],
-              [
-                1.5,
-                -1.3
-              ],
-              [
-                -1.5,
-                -1.3
-              ],
-              [
-                0.25,
-                0.4
-              ]
-            ],
-            "outputInitial": "click to drop a ball — gradient descent settles it into the nearest of four local minima",
-            "bodyScript": "function field(x,y){ return {dx: x - x*x*x, dy: y - y*y*y}; }\nfunction decorate(BG){\n  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(m){\n    BG.appendChild(SVG('circle',{cx:PX(m[0]),cy:PY(m[1]),r:5,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.2})); });\n  var lm=SVG('text',{x:PX(1),y:PY(1)-9,'font-size':12,fill:'var(--mute)','text-anchor':'middle'}); lm.textContent='local minima (\\u00b11,\\u00b11)'; BG.appendChild(lm);\n  BG.appendChild(SVG('circle',{cx:PX(0),cy:PY(0),r:5,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n  var lx=SVG('text',{x:PX(0)+9,y:PY(0)-7,'font-size':12,fill:'var(--pink)'}); lx.textContent='hilltop'; BG.appendChild(lx);\n}"
+            "widgetId": "w-net-valley",
+            "title": "Where does it stop?",
+            "hint": "drag the start, and choose the step size $\\eta$",
+            "figure": "valley",
+            "controls": "<div class=\"row\" id=\"va-s\" role=\"group\" aria-label=\"Choose the step size\"><span class=\"small\">$\\eta$</span><button type=\"button\" data-v=\"0.05\">0.05</button><button type=\"button\" data-v=\"0.1\">0.1</button><button type=\"button\" data-v=\"0.2\">0.2</button><button type=\"button\" data-v=\"0.3\">0.3</button></div>"
           }
         },
         {
@@ -298,12 +231,17 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-gd-flow"
+          "type": "raw",
+          "html": "<p>The slope is $\\nabla L=2(uv-1)\\,(v,u)$. It is $0$ exactly if $uv=1$ or $u=v=0$. So each place of rest has the loss $0$, except the origin. The origin is a <strong>saddle</strong>: along $u=v$ the loss falls, along $u=-v$ it rises. Only from special starts does the walk end there.</p>\n<h3>A condition that is enough</h3>\n<p>For a bowl, so for a convex function, there are good theorems on the page on <a href=\"./convex-optimization.html#gradient-proximal\">convex optimization</a>. This loss is not convex: the points $(1,1)$ and $(-1,-1)$ have the loss $0$, and the point in the middle has the loss $1$. But a weaker condition is enough. It says that the slope must be large where the loss is large.</p>\n<div class=\"ok\"><strong>Theorem (Polyak 1963, Łojasiewicz 1963).</strong> Let $L$ have the smallest value $L^*$, and suppose that for some $\\mu\\gt0$ <p style=\"text-align:center\">$\\displaystyle \\tfrac12\\|\\nabla L(\\theta)\\|^2\\ge\\mu\\,\\bigl(L(\\theta)-L^*\\bigr)\\quad\\text{for all }\\theta.$</p> Let also the slope change by at most $\\ell$ times the distance: $\\|\\nabla L(\\theta)-\\nabla L(\\theta')\\|\\le\\ell\\,\\|\\theta-\\theta'\\|$. Then gradient descent with the step size $\\frac1\\ell$ satisfies <p style=\"text-align:center\">$\\displaystyle L(\\theta_t)-L^*\\le\\Bigl(1-\\frac\\mu\\ell\\Bigr)^t\\bigl(L(\\theta_0)-L^*\\bigr).$</p></div>\n<p><strong>Proof.</strong> Let $g=\\nabla L(\\theta)$. Go from $\\theta$ in the direction $-g$. After the way $s\\,g$ the slope has changed by at most $\\ell s\\|g\\|$. So $L(\\theta-\\frac1\\ell g)\\le L(\\theta)-\\int_0^{1/\\ell}(1-\\ell s)\\|g\\|^2\\,ds=L(\\theta)-\\frac1{2\\ell}\\|g\\|^2$. By the condition this is at most $L(\\theta)-\\frac\\mu\\ell(L(\\theta)-L^*)$. So in each step the distance to $L^*$ is multiplied by at most $1-\\frac\\mu\\ell$. $\\square$</p>\n<p><strong>In the example</strong> $\\frac12\\|\\nabla L\\|^2=2(uv-1)^2(u^2+v^2)=2(u^2+v^2)\\,L$. So where $u^2+v^2\\ge\\rho^2$ for some $\\rho\\gt0$, the condition holds with $\\mu=2\\rho^2$. Near the origin it fails, and there is the saddle.</p>\n<p><strong>For wide networks</strong> take the loss of section 3 and let $r$ be the vector of the errors. Then $L=\\frac12\\|r\\|^2$, and $\\nabla L=\\sum_ir_i\\nabla_\\theta f(x_i)$, so <p style=\"text-align:center\">$\\displaystyle \\tfrac12\\|\\nabla L\\|^2=\\tfrac12\\,r^T\\Theta(X,X)\\,r\\ge\\lambda\\,L,$</p> where $\\lambda$ is the smallest eigenvalue of $\\Theta(X,X)$. So the condition holds with $\\mu=\\lambda$. In a very wide network the kernel hardly changes, so $\\lambda$ stays positive on the whole way. This is how one proves that gradient descent brings the loss of a very wide network to $0$.</p>\n<h3>Steep and flat valleys</h3>\n<p>At a point with $uv=1$ the loss rises along the direction $(v,u)$ like a parabola with the second derivative $2(u^2+v^2)$. For a parabola with the second derivative $h$ a step multiplies the distance to the lowest point by $1-\\eta h$. If $\\eta h\\gt2$, it grows. So with the step size $\\eta$ one can only come to rest where $u^2+v^2\\le\\frac1\\eta$. Large steps avoid steep valleys. Often one observes that networks from flatter valleys do better on new examples. But why, and in which sense, is not settled.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dlt-optimization",
+          "html": "<div class=\"quiz\" data-concept=\"dlt-optimization\"></div>"
         },
         {
           "type": "raw",
@@ -315,16 +253,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#implicit-bias\">Deep learning theory</a> · Implicit bias of gradient descent</div>\n    <div><a href=\"./deep-learning-theory.html#generalization\">Deep learning theory</a> · The generalization puzzle &amp; double descent</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "dlt-optimization",
-          "html": "<div class=\"quiz\" data-concept=\"dlt-optimization\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#implicit-bias\">Deep learning theory</a> · Implicit bias of gradient descent</div>\n    <div><a href=\"./deep-learning-theory.html#generalization\">Deep learning theory</a> · The generalization puzzle &amp; double descent</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -333,49 +274,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"generalization\">\n<h2>5. The generalization puzzle &amp; double descent</h2>\n<p>Here is the scandal. A deep net with millions of parameters can fit a training set of <strong>random labels</strong> to zero error (Zhang et al. 2017) — its capacity is effectively unbounded, its VC dimension astronomically larger than the sample size. The classical theory of §4 in <a href=\"./statistical-learning-theory.html#rademacher\">statistical learning theory</a> then predicts catastrophic overfitting: the uniform-convergence bound $R\\le\\widehat R+O(\\sqrt{d/n})$ is <strong>vacuous</strong> (the bound exceeds $1$). Yet on <em>real</em> labels the same network generalizes beautifully. The classical capacity-control picture is simply the wrong lens.</p>\n<p>The empirical signature of the modern regime is <strong>double descent</strong> (Belkin et al. 2019). Plot test error against model size:</p>\n<ul>\n<li><strong>Underparameterized</strong> ($p&lt;n$): the classical U-shaped bias–variance curve. Test error falls, then rises as the model starts to overfit.</li>\n<li><strong>Interpolation threshold</strong> ($p=n$): the model has just enough capacity to fit every training point exactly. Test error <em>peaks</em> here — the fit is forced through every point with no slack, so the interpolant is wildly unstable.</li>\n<li><strong>Overparameterized</strong> ($p&gt;n$): a <em>second descent</em>. With many interpolating solutions available, gradient descent's implicit bias (§6) selects a smooth, low-norm one, and test error falls again — often below the classical sweet spot.</li>\n</ul>\n<div class=\"note\"><strong>Why the peak, then descent.</strong> At $p=n$ there is exactly one interpolant and it is determined by an ill-conditioned linear system: tiny label noise blows up. For $p&gt;n$ the interpolant is underdetermined, so the learner gets to <em>choose</em> among many — and choosing the minimum-norm one (the next section) is a strong implicit regularizer. More parameters means more freedom to pick a <em>simpler</em> interpolant. Capacity and complexity come apart.</div>\n<p>So \"more parameters always overfits\" is false in the interpolating regime. The right complexity measure is not parameter count but something like the <em>norm</em> of the learned solution, which can shrink as the model grows.</p>\n\n<h3>Worked mini-example</h3>\n<p>Random-feature ridgeless regression with $p$ features on $n=40$ noisy points reproduces the curve exactly: test error climbs as $p\\to n$ (the Gram matrix becomes singular), spikes at $p=n$, then falls as $p$ grows past $n$ and the minimum-norm interpolant smooths out.</p>\n\n<p>The widget plots the double-descent test-error curve against model size, marking the interpolation threshold $p=n$.</p>\n\n"
+          "html": "<section id=\"generalization\">\n<h2>5. More weights than examples</h2>\n<p>A classical rule says: a model with too many adjustable numbers learns the examples by heart and fails on new ones. In 2017 C. Zhang and others gave networks pictures with <em>random</em> labels. The networks learned all of them without an error. So they are able to learn by heart. But with the right labels the same networks also worked well on new pictures. The classical rule cannot explain this.</p>\n<p>One can already see the effect for sums of features. We have $20$ examples and fit the numbers $\\beta_j$ in $y=\\sum_{j\\le p}\\beta_jx_j$ by least squares. If $p\\gt20$, there are many exact solutions, and we take the shortest one, with the smallest sum $\\sum\\beta_j^2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "net-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-gen",
-            "svgId": "gen-svg",
-            "outputId": "gen-out",
-            "title": "The double-descent curve",
-            "hint": "slide model size across the interpolation threshold p = n",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "Test error versus model size showing the classical U then a second descent past the interpolation threshold",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "gen-p",
-                "outId": "gen-p-lbl",
-                "label": "model size $p$:",
-                "min": 2,
-                "max": 200,
-                "step": 1,
-                "init": 20
-              },
-              {
-                "id": "gen-noise",
-                "outId": "gen-noise-lbl",
-                "label": "label noise:",
-                "min": 0,
-                "max": 100,
-                "step": 1,
-                "init": 30
-              }
-            ],
-            "bodyScript": "  const svg=$('#gen-svg'), out=$('#gen-out'), pSl=$('#gen-p'), pL=$('#gen-p-lbl'), nzSl=$('#gen-noise'), nzL=$('#gen-noise-lbl');\n  const W=640,H=320, padL=48,padR=18,padT=22,padB=40;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const n=40;       // training set size -> interpolation threshold at p = n\n  const pmin=2, pmax=200;\n  // Stylized but faithful double-descent test-error curve.\n  // classical bias-variance for p<n: bias ~ 1/p, variance ~ p/(n-p) (blows up as p->n^-)\n  // peak at p=n; for p>n minimum-norm interpolant: variance ~ n/(p-n) decaying, plus irreducible noise floor.\n  function testErr(p,nz){\n    const noise=nz; const floor=0.15+0.6*noise;\n    if(p<n){ const bias=1.2/p; const varc=noise*(p/(n-p+0.0001)); return floor*0.3 + bias + 0.04*varc; }\n    if(p===n){ return 3.5 + 4*noise; }\n    const over=p-n; const varc=noise*(n/(over+1)); return floor + 0.15 + 0.6*varc + 0.0; \n  }\n  const SX=p=>x0+(p-pmin)/(pmax-pmin)*(x1-x0);\n  function render(){\n    svg.innerHTML='';\n    const p=+pSl.value; const nz=(+nzSl.value)/100;\n    pL.textContent='p = '+p+(p===n?'  (= n: interpolation threshold)':(p<n?'  (< n)':'  (> n)'));\n    nzL.textContent='σ² = '+nz.toFixed(2);\n    // compute curve + y-scale\n    const ps=[]; const es=[];\n    for(let q=pmin;q<=pmax;q++){ ps.push(q); es.push(Math.min(8,testErr(q,nz))); }\n    const emax=Math.max(...es), emin=0;\n    const SY=v=>y0+(v-emin)/((emax-emin)||1)*(y1-y0);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const ax=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ax.textContent='model size p'; svg.appendChild(ax);\n    const ay=SVG('text',{x:14,y:(y0+y1)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${(y0+y1)/2})`}); ay.textContent='test error'; svg.appendChild(ay);\n    // interpolation threshold marker\n    svg.appendChild(SVG('line',{x1:SX(n),y1:y0,x2:SX(n),y2:y1,stroke:'var(--pink)','stroke-width':1.2,'stroke-dasharray':'4 4'}));\n    const tl=SVG('text',{x:SX(n)+4,y:y1+14,'font-size':11,fill:'var(--pink)'}); tl.textContent='p = n'; svg.appendChild(tl);\n    // curve\n    let d='M';\n    for(let i=0;i<ps.length;i++){ d+=` ${SX(ps[i]).toFixed(1)} ${SY(es[i]).toFixed(1)}`; }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2.2}));\n    // current marker\n    const ecur=Math.min(8,testErr(p,nz));\n    svg.appendChild(SVG('circle',{cx:SX(p),cy:SY(ecur),r:5,fill:'var(--cyan)'}));\n    let regime = p<n? 'under-parameterized: classical U-shape' : (p===n? 'AT the interpolation threshold — error peaks' : 'over-parameterized: second descent');\n    out.textContent =\n      `model size p = ${p},  data n = ${n},  noise σ² = ${nz.toFixed(2)}\\n`+\n      `test error ≈ ${ecur.toFixed(3)}\\n`+\n      `regime: ${regime}\\n`+\n      (p>n? '→ many interpolants exist; GD picks the min-norm one (see §6) and error drops' : (p<n? '→ raising p first helps (less bias) then hurts (variance) toward p=n' : '→ the single interpolant is ill-conditioned; classical bounds are vacuous here'));\n  }\n  pSl.addEventListener('input',render);\n  nzSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-net-peak",
+            "title": "What happens after the peak?",
+            "hint": "drag the number $p$ of features; choose how important they are, and the noise",
+            "figure": "peak",
+            "controls": "<div class=\"row\" id=\"pe-k\" role=\"group\" aria-label=\"How important are the features?\"><span class=\"small\">features</span><button type=\"button\" data-v=\"first\">the first ones matter most</button><button type=\"button\" data-v=\"same\">all matter equally</button></div><div class=\"row\" id=\"pe-o\" role=\"group\" aria-label=\"The variance of the noise\"><span class=\"small\">noise</span><button type=\"button\" data-v=\"0.1\">0.1</button><button type=\"button\" data-v=\"0.5\">0.5</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-gen"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For small $p$ we see the classical picture. Too few features miss something. Too many react to the noise. At $p=20$ there is exactly one solution that hits all examples, and it must twist wildly to do so. The error on new data becomes huge. But then it falls again! M. Belkin and others gave this the name <strong>double descent</strong> in 2019.</p>\n<div class=\"ok\"><strong>Theorem (Belkin, Hsu, Xu 2020).</strong> Let $y=\\sum_j\\beta_jx_j+\\text{noise}$, where all $x_j$ are independent and normally distributed with the mean $0$ and the variance $1$, and the noise is independent of them, normally distributed, and has the variance $s^2$. We use $n$ examples and the first $p$ features. Let $B$ be the sum of $\\beta_j^2$ over the used features, and $\\tau^2$ the sum over the others plus $s^2$. The mean squared error on new data is <p style=\"text-align:center\">$\\displaystyle \\tau^2\\Bigl(1+\\frac p{n-p-1}\\Bigr)\\ \\text{ for }p\\le n-2,\\qquad B\\Bigl(1-\\frac np\\Bigr)+\\tau^2\\Bigl(1+\\frac n{p-n-1}\\Bigr)\\ \\text{ for }p\\ge n+2.$</p></div>\n<p><strong>Idea of the proof.</strong> The features that we do not use act like more noise, so the total noise has the variance $\\tau^2$. This part is always in the error. Let $X$ be the table of the examples.</p>\n<p>For $p\\le n-2$ the fitted weights are wrong only because of the noise. Their mean squared error is $\\tau^2$ times the mean of the trace of $(X^TX)^{-1}$. For <a href=\"./probabilistic-number-theory.html#normal\" data-auto-inline-link=\"1\" data-concept-id=\"png-normal\" data-blurb=\"Almost all real numbers have random digits, but for $\\sqrt2$ or $\\pi$ nobody can prove it.\">normal numbers</a> this mean is known: $\\frac p{n-p-1}$.</p>\n<p>For $p\\ge n+2$ there are two errors. The shortest solution lies in the space that is spanned by the $n$ examples. This is a random space of dimension $n$ in $p$ dimensions, so on average it catches the share $\\frac np$ of $B$, and $B\\bigl(1-\\frac np\\bigr)$ is lost. And the noise gives $\\tau^2$ times the mean of the trace of $(XX^T)^{-1}$. By the same formula with $n$ and $p$ exchanged, this is $\\frac n{p-n-1}$. $\\square$</p>\n<p><strong>What do we see?</strong> The noise term is large only near $p=n$. For $p$ much larger than $n$ it is small again, because the noise is spread over many weights, and each of them stays small. More weights leave more freedom to choose a <em>calm</em> solution.</p>\n<p><strong>But it is no miracle.</strong> If the first features matter most, and one takes them in the right order, the best choice is a small $p$. If all matter equally and the noise is not too strong, many features win. So the second descent is useful if one does not know which features are important. And a well chosen penalty on the length of $\\beta$ can remove the peak completely.</p>\n<p>So the number of weights is not a good measure for how wild a model is. Bounds with the size of the weights are better. See the page on <a href=\"./statistical-learning-theory.html#rademacher\">statistical learning theory</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dlt-generalization",
+          "html": "<div class=\"quiz\" data-concept=\"dlt-generalization\"></div>"
         },
         {
           "type": "raw",
@@ -387,16 +318,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#implicit-bias\">Deep learning theory</a> · Implicit bias of gradient descent</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "dlt-generalization",
-          "html": "<div class=\"quiz\" data-concept=\"dlt-generalization\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#implicit-bias\">Deep learning theory</a> · Implicit bias of gradient descent</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -405,50 +339,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"implicit-bias\">\n<h2>6. Implicit bias of gradient descent</h2>\n<p>Double descent leaves a question hanging: when many parameter settings fit the training data perfectly, <em>which one</em> does gradient descent pick? The answer is the key to generalization without explicit regularization — GD has an <strong>implicit bias</strong> toward special, low-complexity solutions.</p>\n<h3>Least squares: the minimum-norm interpolant</h3>\n<p>Consider an underdetermined linear system $Xw=y$ with $X\\in\\mathbb{R}^{n\\times p}$, $p&gt;n$, so infinitely many $w$ interpolate. Gradient descent on the squared loss <strong>started from $w_0=0$</strong> stays in the row space of $X$ and converges to the unique <strong>minimum-$\\ell_2$-norm</strong> solution:</p>\n<p style=\"text-align:center\">$w_\\star\\ =\\ \\arg\\min_{Xw=y}\\|w\\|_2\\ =\\ X^{\\top}(XX^{\\top})^{-1}y.$</p>\n<p>No regularizer was written down — yet GD behaves <em>as if</em> it minimized $\\|w\\|_2$ subject to fitting the data. The reason is geometric: gradients of the squared loss lie in the row space of $X$, so iterates never leave $w_0+\\mathrm{row}(X)$; the unique interpolant there is the min-norm one.</p>\n<h3>Separable classification: the max-margin solution</h3>\n<p>For binary classification on linearly separable data with the logistic or exponential loss, the loss has no finite minimizer — the optimizer pushes $\\|w\\|\\to\\infty$. But the <em>direction</em> converges (Soudry et al. 2018): $w(t)/\\|w(t)\\|$ tends to the $\\ell_2$ <strong>max-margin</strong> (hard-SVM) separator</p>\n<p style=\"text-align:center\">$\\hat w\\ =\\ \\arg\\min\\|w\\|_2\\quad\\text{s.t.}\\quad y_i\\,(w\\cdot x_i)\\ge1\\ \\forall i.$</p>\n<div class=\"note\"><strong>The unified message.</strong> Among the infinitely many zero-loss solutions, gradient descent silently selects the one of <em>minimum norm</em> (regression) or <em>maximum margin</em> (classification). This implicit regularization — not any explicit penalty — is a leading explanation for why overparameterized networks generalize: the optimizer's geometry, not the model's size, controls complexity.</div>\n\n<h3>Worked mini-example: $w_\\star=X^{\\top}(XX^{\\top})^{-1}y$</h3>\n<p>Take $n=1$, $p=2$, the single equation $w_1+2w_2=5$. Infinitely many solutions; the minimum-norm one is found by $X^{\\top}(XX^{\\top})^{-1}y$ with $X=[1\\ 2]$: $XX^{\\top}=5$, so $w_\\star=[1,2]^{\\top}\\cdot 5/5=[1,2]^{\\top}$, giving $w_\\star=(1,2)$, $\\|w_\\star\\|^2=5$. Every other solution, e.g. $(5,0)$ with norm$^2=25$, is larger. GD from $0$ lands exactly on $(1,2)$.</p>\n\n<p>The widget runs GD from the origin on an underdetermined least-squares problem and shows the iterate converging to the minimum-norm point on the solution line; toggle to the separable-classification view to watch the boundary rotate to the max-margin direction.</p>\n\n"
+          "html": "<section id=\"implicit-bias\">\n<h2>6. Which solution does it choose?</h2>\n<p>If there are many exact solutions, the method decides which one we get. In the figure there are two weights and one equation, $u+2v=5$. All points of the green line are solutions. Where does gradient descent end?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "net-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-ib",
-            "svgId": "ib-svg",
-            "outputId": "ib-out",
-            "title": "GD picks the special solution",
-            "hint": "min-norm interpolant, or max-margin separator",
-            "viewBox": "0 0 640 340",
-            "svgWidth": 640,
-            "svgHeight": 340,
-            "svgTitle": "Gradient descent converging to the minimum-norm interpolant or the maximum-margin separator",
-            "outputInitial": "",
-            "pick": {
-              "id": "ib-mode",
-              "label": "implicit bias of:",
-              "options": [
-                {
-                  "value": "minnorm",
-                  "label": "least squares $\\to$ min-norm",
-                  "selected": true
-                },
-                {
-                  "value": "maxmargin",
-                  "label": "separable class. $\\to$ max-margin"
-                }
-              ]
-            },
-            "buttons": [],
-            "modes": {
-              "minnorm": {},
-              "maxmargin": {}
-            },
-            "initialMode": "minnorm",
-            "bodyScript": "  const svg=$('#ib-svg'), out=$('#ib-out'), modeSel=$('#ib-mode');\n  const W=640,H=340;\n  // ---------- view: w-space [-1,5] x [-1,5] mapped to pixels ----------\n  const padL=48,padR=18,padT=20,padB=40; const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const A=-1,B=5;\n  const SX=v=>x0+(v-A)/(B-A)*(x1-x0);\n  const SY=v=>y0+(v-A)/(B-A)*(y1-y0);  // note y0>y1, larger v higher up\n  function axes(xlab,ylab){\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const ax=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); ax.textContent=xlab; svg.appendChild(ax);\n    const ay=SVG('text',{x:14,y:(y0+y1)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',transform:`rotate(-90 14 ${(y0+y1)/2})`}); ay.textContent=ylab; svg.appendChild(ay);\n  }\n  // ---------- MIN-NORM mode: single eqn w1 + 2 w2 = 5 in R^2 ----------\n  function renderMinNorm(){\n    svg.innerHTML='';\n    axes('w₁','w₂');\n    // solution line w1 = 5 - 2 w2  (param by w2)\n    let d='M';\n    for(let i=0;i<=100;i++){ const w2=A+(B-A)*i/100; const w1=5-2*w2; d+=` ${SX(w1).toFixed(1)} ${SY(w2).toFixed(1)}`; }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--violet)','stroke-width':2}));\n    // Right-aligned at the line's lower end: left-aligned there it ran off the frame.\n    const sl=SVG('text',{x:SX(5)-4,y:SY(0.0)-8,'font-size':11,fill:'var(--violet)','text-anchor':'end'}); sl.textContent='w₁ + 2w₂ = 5 (interpolants)'; svg.appendChild(sl);\n    // GD from 0 on (1/2)(w1+2w2-5)^2 ; gradient = (w1+2w2-5)*[1,2]; stays in span([1,2]) -> min norm\n    let w=[0,0]; const lr=0.12; const traj=[[...w]];\n    for(let s=0;s<60;s++){ const r=w[0]+2*w[1]-5; w=[w[0]-lr*r*1, w[1]-lr*r*2]; traj.push([...w]); }\n    // draw trajectory\n    let dp='M';\n    for(let i=0;i<traj.length;i++){ dp+=` ${SX(traj[i][0]).toFixed(1)} ${SY(traj[i][1]).toFixed(1)}`; }\n    svg.appendChild(SVG('path',{d:dp,fill:'none',stroke:'var(--yellow)','stroke-width':1.8,'stroke-dasharray':'5 3'}));\n    svg.appendChild(SVG('circle',{cx:SX(0),cy:SY(0),r:4,fill:'var(--pink)'}));\n    const t=svg.appendChild(SVG('text',{x:SX(0)+6,y:SY(0)+14,'font-size':11,fill:'var(--mute)'})); t.textContent='start 0';\n    // analytic min-norm solution X^T (X X^T)^-1 y = [1,2]\n    const ws=[1,2];\n    svg.appendChild(SVG('circle',{cx:SX(ws[0]),cy:SY(ws[1]),r:6,fill:'var(--green)'}));\n    // a larger interpolant for contrast: (5,0)\n    svg.appendChild(SVG('circle',{cx:SX(5),cy:SY(0),r:4,fill:'none',stroke:'var(--mute)','stroke-width':1.5}));\n    const lab=SVG('text',{x:SX(5)-4,y:SY(0)-8,'font-size':10,fill:'var(--mute)','text-anchor':'end'}); lab.textContent='(5,0): ‖w‖²=25'; svg.appendChild(lab);\n    const wend=traj[traj.length-1];\n    out.textContent =\n      `system X w = y :  w₁ + 2w₂ = 5  (X = [1  2], underdetermined)\\n`+\n      `GD from 0 landed at w = (${wend[0].toFixed(3)}, ${wend[1].toFixed(3)})\\n`+\n      `min-norm solution Xᵀ(XXᵀ)⁻¹y = (1, 2),  ‖w*‖² = 5\\n`+\n      '→ GD from 0 selects the minimum-ℓ₂-norm interpolant (it stays in row space of X)';\n  }\n  // ---------- MAX-MARGIN mode: separable 2D data, watch direction ----------\n  function renderMaxMargin(){\n    svg.innerHTML='';\n    // data view in [-1,5]^2 input space\n    axes('x₁','x₂');\n    const pos=[[3.5,3.2],[4.0,2.4],[3.0,4.0]];\n    const neg=[[1.0,1.2],[0.5,2.0],[1.6,0.6]];\n    for(const p of pos) svg.appendChild(SVG('circle',{cx:SX(p[0]),cy:SY(p[1]),r:7,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1}));\n    for(const p of neg) svg.appendChild(SVG('rect',{x:SX(p[0])-6,y:SY(p[1])-6,width:12,height:12,fill:'var(--pink)',stroke:'var(--ink)','stroke-width':1}));\n    // logistic-loss GD on w (with bias), watch w(t)/||w(t)||\n    let w=[0,0], b=0; const lr=0.08; const data=[]; pos.forEach(p=>data.push([p,1])); neg.forEach(p=>data.push([p,-1]));\n    let steps=480;\n    for(let s=0;s<steps;s++){ let gw=[0,0],gb=0; for(const [p,yv] of data){ const z=yv*(w[0]*p[0]+w[1]*p[1]+b); const sig=1/(1+Math.exp(z)); const c=-yv*sig; gw[0]+=c*p[0]; gw[1]+=c*p[1]; gb+=c; } w=[w[0]-lr*gw[0],w[1]-lr*gw[1]]; b=b-lr*gb; }\n    // draw decision boundary w.x + b = 0 across the box\n    function lineFor(w,b,co,dash,lw){ // w0 x1 + w1 x2 + b = 0\n      let pts=[]; for(const xx of [A,B]){ if(Math.abs(w[1])>1e-6){ const yy=-(w[0]*xx+b)/w[1]; pts.push([xx,yy]); } }\n      if(pts.length===2){ const ln=SVG('line',{x1:SX(pts[0][0]),y1:SY(pts[0][1]),x2:SX(pts[1][0]),y2:SY(pts[1][1]),stroke:co,'stroke-width':lw}); if(dash) ln.setAttribute('stroke-dasharray','5 3'); svg.appendChild(ln); } }\n    lineFor(w,b,'var(--yellow)',false,2.4);\n    const norm=Math.hypot(w[0],w[1])||1;\n    // margin: distance of closest point\n    let marg=Infinity; for(const [p,yv] of data){ const dist=Math.abs(w[0]*p[0]+w[1]*p[1]+b)/norm; marg=Math.min(marg,dist); }\n    const dir=[w[0]/norm,w[1]/norm];\n    out.textContent =\n      `logistic-loss GD on separable data (no regularizer)\\n`+\n      `weight direction w/‖w‖ = (${dir[0].toFixed(3)}, ${dir[1].toFixed(3)})\\n`+\n      `‖w‖ = ${norm.toFixed(2)} (growing without bound), margin = ${marg.toFixed(3)}\\n`+\n      '→ the boundary converges in direction to the ℓ₂ max-margin (hard-SVM) separator';\n  }\n  function render(){ if(modeSel.value==='maxmargin') renderMaxMargin(); else renderMinNorm(); }\n  modeSel.addEventListener('change',render);\n  render();"
+            "widgetId": "w-net-least",
+            "title": "The end depends on the start",
+            "hint": "drag the start of the walk",
+            "figure": "least"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ib"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $X$ be a matrix, and suppose that $Xw=y$ has a solution. Gradient descent for $L(w)=\\frac12\\|Xw-y\\|^2$ from $w_0$ with small steps ends at the solution that is nearest to $w_0$. For $w_0=0$ this is the shortest solution.</div>\n<p><strong>Proof.</strong> The slope is $X^T(Xw-y)$. So each step is a sum of rows of $X$. Let $R$ be the space spanned by the rows. Then $w_t-w_0$ always lies in $R$. For a sufficiently small $\\eta$ the errors go to $0$ as in section 3. (There the matrix could be inverted. Here the errors always lie in the space of all vectors $Xv$, because the equations have a solution, and on this space $XX^T$ has only positive eigenvalues.) So the walk ends at a solution $w^*$ with $w^*-w_0\\in R$. Let $w$ be another solution. Then $X(w-w^*)=0$, so $w-w^*$ is orthogonal to all rows, and thus to $w^*-w_0$. By the theorem of Pythagoras $\\|w-w_0\\|^2=\\|w-w^*\\|^2+\\|w^*-w_0\\|^2$. This is larger than $\\|w^*-w_0\\|^2$. $\\square$</p>\n<p><strong>Example.</strong> For $u+2v=5$ and the start $(0,0)$ the walk has the direction $(1,2)$. It ends at $(1,2)$, with the length $\\sqrt5\\approx2.24$. The solution $(5,0)$ has the length $5$.</p>\n<p>Nobody asked for a short solution. The method prefers it by itself. This is called the <strong>implicit bias</strong> of gradient descent. In section 5 it has chosen the calm solution for us.</p>\n<h3>Two classes</h3>\n<p>Now let each example have a label $y_i=1$ or $y_i=-1$, and let the sign of $w\\cdot x$ be the answer. A usual loss is $\\sum_ie^{-y_i\\,w\\cdot x_i}$. Suppose that some $w$ answers all examples correctly. Then the loss becomes smaller and smaller if we multiply $w$ by large numbers. So there is no best $w$, and the length of $w$ grows forever. But what does its <em>direction</em> do?</p>\n<div class=\"ok\"><strong>Theorem (Soudry and others 2018).</strong> If some $w$ separates the examples correctly, then for sufficiently small steps the direction $\\frac{w_t}{\\|w_t\\|}$ approaches the direction that, among all that answer every example correctly, makes the smallest distance of an example to the boundary $w\\cdot x=0$ as large as possible.</div>\n<p><strong>Why?</strong> When $w$ is long, the numbers $e^{-y_iw\\cdot x_i}$ have very different sizes. The examples nearest to the boundary have by far the largest ones. So only they still pull at $w$, and they push the boundary away from themselves. This direction is the one of the <a href=\"./kernel-methods-and-rkhs.html#svm\">support vector machine</a>. But it is approached very slowly, like $\\frac1{\\ln t}$ in the number $t$ of steps.</p>\n<p><strong>And for real networks?</strong> For some other simple networks similar results are known. The preferred solution depends on the shape of the network, on the start and on the steps. Which one a large network chooses, nobody can say exactly.</p>"
         },
         {
           "type": "raw",
@@ -461,7 +374,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -470,7 +387,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>The three pillars above — approximation, optimization, generalization — are individually understood in idealized limits (infinite width, linearly separable data, kernel regimes) but the <em>finite-width, feature-learning</em> regime where deep learning's real power lives remains an open frontier. Why feature learning beats fixed kernels, what the right capacity measure is, how architecture (convolutions, attention, residual connections) shapes the inductive bias, and whether a single theory unifies all three pillars are all actively researched. A beginner expecting a settled subject is often surprised that the most basic question — <em>why does this work?</em> — is still being answered.</p>\n\n<ul>\n<li><a href=\"./statistical-learning-theory.html#rademacher\">Statistical learning theory — Rademacher complexity</a> — the classical capacity bounds that go vacuous for interpolating nets, and the norm/margin-based refinements built to replace them.</li>\n<li><a href=\"./kernel-methods-and-rkhs.html#rkhs\">Kernel methods and RKHS — reproducing kernel Hilbert spaces</a> — the NTK is an RKHS kernel; infinite-width training is exactly kernel regression there.</li>\n<li><a href=\"./convex-optimization.html#gradient-proximal\">Convex optimization — gradient and proximal methods</a> — the gradient/SGD machinery, here pushed into the non-convex regime where PL conditions take over from convexity.</li>\n<li><a href=\"./probabilistic-graphical-models.html#variational\">Probabilistic graphical models — variational inference</a> — the Bayesian counterpart: weight-space posteriors, the evidence lower bound, and PAC-Bayes generalization bounds.</li>\n<li><a href=\"./high-dimensional-geometry.html#talagrand\">High-dimensional geometry — concentration of measure</a> — the blessing of dimensionality behind why overparameterized landscapes are benign and random features concentrate.</li>\n</ul>\n\n<p class=\"small\">Forward to come: feature-learning beyond the NTK, scaling laws, and the inductive biases of transformers and convolutional architectures — the questions that turn this from a collection of limiting theorems into a theory of why deep learning works.</p>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>What is known, and what is not</h2>\n<p>Each theorem on this page looks at one simple case: one layer, an infinite width, two weights, or sums of features. Real networks have many layers and a finite width, and they learn new features. There is no complete theory for them yet.</p>\n<ul>\n<li><strong>How many examples?</strong> The classical answers, and bounds that use the size of the weights, are on the page on <a href=\"./statistical-learning-theory.html\">statistical learning theory</a>.</li>\n<li><strong>Kernels.</strong> The limit of very wide networks is a kernel method. See <a href=\"./kernel-methods-and-rkhs.html\">kernel methods</a>.</li>\n<li><strong>Going downhill.</strong> For convex functions the theory is much more complete. See <a href=\"./convex-optimization.html\">convex optimization</a>.</li>\n<li><strong>Many dimensions.</strong> Random vectors with many coordinates are almost orthogonal, and sums of many small parts are almost fixed. This is behind section 3. See <a href=\"./high-dimensional-geometry.html\">high-dimensional geometry</a>.</li>\n<li><strong>New pictures.</strong> Networks can also make data. How a picture comes out of pure noise is on the page on <a href=\"./diffusion-and-score-based-models.html\">diffusion models</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

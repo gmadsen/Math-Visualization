@@ -1,43 +1,41 @@
 {
   "topic": "hodge-theory",
   "title": "Hodge theory — refinement of cohomology by complex structure",
-  "katexMacros": {
-    "\\dR": "\\mathrm{dR}",
-    "\\Hdg": "\\mathrm{Hdg}",
-    "\\MT": "\\mathrm{MT}",
-    "\\HS": "\\mathsf{HS}",
-    "\\MHS": "\\mathsf{MHS}",
-    "\\CH": "\\operatorname{CH}"
-  },
-  "hero": "<section class=\"hero\">\n  <h1>Hodge theory</h1>\n  <p class=\"sub\">For a smooth projective variety over $\\mathbb{C}$, the rational cohomology $H^n(X; \\mathbb{Q})$ is not just a vector space — it carries a canonical decomposition $H^n(X; \\mathbb{C}) = \\bigoplus_{p+q=n} H^{p,q}$ that encodes the complex structure of $X$ and refines every cohomology calculation. Hodge theory is the study of this refinement: what it implies for the geometry of $X$, how it degenerates in families, how it organises invariants of singular and non-compact varieties (Deligne's mixed Hodge structures), and what the still-open Hodge conjecture predicts about which classes are algebraic.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Hodge theory</h1>\n  <p class=\"sub\">The cohomology of a surface with holes only counts the holes. A complex structure adds something: it splits each class into a holomorphic and an antiholomorphic part. This splitting changes when the surface changes its shape, and it even seems to know which classes come from curves inside a variety. We begin with a parallelogram, and at the end we arrive at one of the great open questions.</p>\n</section>",
   "sections": [
     {
       "id": "why-hodge",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"why-hodge\">\n<h2>1. Why Hodge structures? — cohomology gets refinement from complex structure</h2>\n\n<p>Take a smooth projective variety $X$ over $\\mathbb{C}$ and consider its singular cohomology $H^n(X; \\mathbb{Q})$ — a finite-dimensional $\\mathbb{Q}$-vector space. As a topologist sees it, that's the whole story: the data is \"$X$ has these Betti numbers, here are the cup products.\" But two facts make this incomplete.</p>\n\n<p><b>Fact 1.</b> $X(\\mathbb{C})$ is also a complex manifold. So $X$ has a sheaf $\\Omega^1_X$ of holomorphic 1-forms, and exterior powers $\\Omega^p_X$ of holomorphic $p$-forms. Sheaf cohomology $H^q(X, \\Omega^p_X)$ is a finite-dimensional $\\mathbb{C}$-vector space — the <em>Dolbeault cohomology</em> in bidegree $(p, q)$.</p>\n\n<p><b>Fact 2.</b> A complex projective variety is in particular a Kähler manifold (the Fubini–Study metric on $\\mathbb{P}^N$ restricts). On a Kähler manifold the Laplacian $\\Delta$ on differential forms commutes with the type decomposition $\\Omega^k_\\mathbb{C} = \\bigoplus_{p+q=k} \\Omega^{p,q}$, so harmonic forms decompose by type:</p>\n\n$$\\mathcal{H}^k(X; \\mathbb{C}) = \\bigoplus_{p+q=k} \\mathcal{H}^{p,q}(X).$$\n\n<p>And by Hodge theory on Riemannian manifolds, harmonic forms compute cohomology: $\\mathcal{H}^k \\cong H^k(X; \\mathbb{C})$. The two facts together force the Hodge decomposition: $H^n(X; \\mathbb{C}) = \\bigoplus_{p+q=n} H^{p,q}(X)$, with $H^{p,q} = H^q(X, \\Omega^p_X)$.</p>\n\n<aside class=\"note\"><b>Slogan.</b> A topologist sees a $\\mathbb{Q}$-vector space; an algebraic geometer sees the same vector space sliced into $(p, q)$ pieces by complex structure; the slicing is forced by Kähler geometry and rigid under continuous variation. <em>That extra rigidity is what makes Hodge theory more than topology with bookkeeping.</em></aside>\n\n<p>The data of \"rational vector space + Hodge decomposition of its complexification\" is what we abstract into a <em>Hodge structure</em>. The next several sections unpack what's in that data, what's preserved under varying $X$ in a family, and what the open questions are.</p>\n\n"
+          "html": "<section id=\"why-hodge\">\n<h2>1. A class has two parts</h2>\n<p>Take a complex number $\\tau$ with positive imaginary part. Glue the opposite sides of the parallelogram with the corners $0,\\ 1,\\ 1+\\tau,\\ \\tau$. The result is a torus $E$, and it is also <a href=\"./elliptic-curves.html#complex\">an elliptic curve</a>.</p>\n<p>A closed form on $E$ can be integrated along the two sides. The two numbers are its <strong>periods</strong>. Forms with the same periods differ only by some $df$, and we say that they are in the same <strong>class</strong>. So the classes form the space $H^1(E;\\mathbb C)\\cong\\mathbb C^2$. This space does not depend on $\\tau$.</p>\n<p>But on $E$ we have a complex coordinate $z=x+iy$, and with it two special forms, $dz=dx+i\\,dy$ and $d\\bar z=dx-i\\,dy$. Their periods are $1,\\tau$ and $1,\\bar\\tau$. Since $\\tau\\ne\\bar\\tau$, each class can be written in exactly one way as</p>\n<p style=\"text-align:center\">$\\displaystyle \\alpha\\,dz+\\beta\\,d\\bar z .$</p>\n<p>In the figure you choose two whole numbers $m$ and $n$ as periods. The blue lines cross the side $1$ exactly $|m|$ times and the side $\\tau$ exactly $|n|$ times. Then you can move $\\tau$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "hodge-theory-why-refinement",
+          "slug": "period-planes",
           "params": {
-            "widgetId": "w-whyhodge",
-            "title": "Why Hodge structures? The complex structure refines the Betti numbers into Hodge numbers",
-            "hint": "toggle topological ↔ Hodge: each Betti number b_n splits into a sum of h^{p,q}"
+            "widgetId": "w-ho-split",
+            "title": "Split a class on a torus",
+            "hint": "choose the periods, and move $\\tau$",
+            "figure": "split",
+            "controls": "<div class=\"row\"><label for=\"ho-m\">$m$</label><input id=\"ho-m\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The period along the side 1\"><span id=\"ho-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-n\">$n$</label><input id=\"ho-n\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The period along the side tau\"><span id=\"ho-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-whyhodge"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>We can compute the parts. The periods give two equations, $\\alpha+\\beta=m$ and $\\alpha\\tau+\\beta\\bar\\tau=n$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\alpha=\\frac{n-m\\bar\\tau}{\\tau-\\bar\\tau},\\qquad\\beta=\\overline{\\alpha}\\quad\\text{for real }m,n .$</p>\n<p>Forms $f\\,dz$ have the <strong>type</strong> $(1,0)$, and forms $f\\,d\\bar z$ have the type $(0,1)$. We write $H^{1,0}$ for the classes $\\alpha\\,dz$ and $H^{0,1}$ for the classes $\\beta\\,d\\bar z$. Then</p>\n<p style=\"text-align:center\">$\\displaystyle H^1(E;\\mathbb C)=H^{1,0}\\oplus H^{0,1},\\qquad\\overline{H^{1,0}}=H^{0,1} .$</p>\n<p>So there are two structures on one space. The first is the lattice of the classes with whole periods. It comes from topology. The second is the splitting. It comes from the complex structure. The interesting part is how they lie to each other. For the torus this position is one complex number, $\\tau$.</p>\n<p>In higher dimensions the forms have more types. On a complex manifold with the coordinates $z_1,\\dots,z_d$, a form of type $(p,q)$ is a sum of terms with $p$ factors $dz_i$ and $q$ factors $d\\bar z_j$. Does each class split in the same way? To answer this, we first need a good form in each class.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -46,7 +44,68 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">The algebraic de Rham complex $\\Omega^\\bullet_{X/k}$</a></li>\n    <li><a href=\"./complex-analysis.html#holomorphic-function\">Holomorphic functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">The algebraic de Rham complex $\\Omega^\\bullet_{X/k}$</a></li>\n    <li><a href=\"./complex-analysis.html#holomorphic-function\">Holomorphic functions</a></li>\n    <li><a href=\"./cohomology-and-duality.html#de-rham\">De Rham cohomology and the de Rham theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#harmonic\">Hodge theory</a> · Harmonic forms</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "harmonic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"harmonic\">\n<h2>2. The best form in a class</h2>\n<p>A class contains many forms, because we can add $df$ for each function $f$. Which one should we take? Hodge's idea was to measure forms. On a circle of length $1$ the <strong>energy</strong> of a form $\\omega=g(x)\\,dx$ is $\\int_0^1g(x)^2\\,dx$. In the figure we begin with</p>\n<p style=\"text-align:center\">$\\displaystyle \\omega=\\bigl(1+0.6\\cos2\\pi x-0.8\\sin2\\pi x\\bigr)dx$</p>\n<p>and add $df=(s\\cos2\\pi x+t\\sin2\\pi x)\\,dx$. The period of the form is the area under the graph, where the part below the axis counts as negative.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "period-planes",
+          "params": {
+            "widgetId": "w-ho-harmonic",
+            "title": "Find the form with the least energy",
+            "hint": "change $s$ and $t$",
+            "figure": "harmonic",
+            "controls": "<div class=\"row\"><label for=\"ho-s\">$s$</label><input id=\"ho-s\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The factor s of the cosine\"><span id=\"ho-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-t\">$t$</label><input id=\"ho-t\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The factor t of the sine\"><span id=\"ho-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>On a manifold with a <a href=\"./riemannian-geometry.html\">metric</a> each form has a length at each point, so it also has an energy. A form is called <strong>harmonic</strong> if it is closed and has the least energy in its class. We can say this without classes too. The operator $d$ has an adjoint $d^*$, and a form on a compact manifold is harmonic exactly if $d\\omega=0$ and $d^*\\omega=0$. Together this is the equation $\\Delta\\omega=0$ with the Laplace operator $\\Delta=dd^*+d^*d$.</p>\n<div class=\"ok\"><strong>Theorem (Hodge).</strong> On a compact oriented Riemannian manifold each class of closed forms contains exactly one harmonic form.</div>\n<p><strong>Why at most one?</strong> Let $\\omega$ be harmonic, and add some $d\\eta$. The inner product of $\\omega$ and $d\\eta$ is that of $d^*\\omega$ and $\\eta$, so it is $0$. By the theorem of Pythagoras the energy of $\\omega+d\\eta$ is the energy of $\\omega$ plus the energy of $d\\eta$. So it is larger, unless $d\\eta=0$.</p>\n<p>That a harmonic form <em>exists</em> is the difficult part. The proof solves the equation $\\Delta u=v$ with <a href=\"./partial-differential-equations.html\">methods for partial differential equations</a>. On the circle and on a flat torus the harmonic forms are easy: they are the ones with constant coefficients.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "harmonic-representatives",
+          "html": "<div class=\"quiz\" data-concept=\"harmonic-representatives\"></div>"
         },
         {
           "type": "raw",
@@ -54,7 +113,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -63,153 +126,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"decomposition\">\n<h2>2. The Hodge decomposition theorem</h2>\n\n<p>The central theorem (Hodge, 1941) says: for $X$ a compact Kähler manifold of complex dimension $d$,</p>\n\n$$H^n(X; \\mathbb{C}) \\;=\\; \\bigoplus_{p+q=n} H^{p,q}(X), \\qquad H^{p,q}(X) := H^q(X, \\Omega^p_X),$$\n\n<p>and the conjugation symmetry $\\overline{H^{p,q}} = H^{q,p}$ holds (where the bar is complex conjugation on $H^n(X; \\mathbb{C})$ relative to the real subspace $H^n(X; \\mathbb{R})$).</p>\n\n<p>The numbers $h^{p,q}(X) := \\dim_\\mathbb{C} H^{p,q}(X)$ are the <b>Hodge numbers</b>. They sit in the <b>Hodge diamond</b>:</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hodge-theory-hodge-diamond",
-          "params": {
-            "widgetId": "w-hodge-diamond",
-            "title": "Hodge diamonds — pick a variety",
-            "hint": "rows are degree n = p+q; click an entry for its Hodge-conjugate (green) and Poincaré-dual (cyan) partners",
-            "varieties": [
-              {
-                "id": "p1",
-                "label": "P^1 — projective line (d = 1)",
-                "h": [
-                  [
-                    1,
-                    0
-                  ],
-                  [
-                    0,
-                    1
-                  ]
-                ],
-                "note": "All cohomology is (p,p)-type — a pure Tate (Hodge–Tate) variety."
-              },
-              {
-                "id": "genus2",
-                "label": "Genus-2 curve (d = 1)",
-                "h": [
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    2,
-                    1
-                  ]
-                ],
-                "note": "h¹⁰ = g = 2 is the genus; b₁ = 2g = 4."
-              },
-              {
-                "id": "p2",
-                "label": "P^2 — projective plane (d = 2)",
-                "h": [
-                  [
-                    1,
-                    0,
-                    0
-                  ],
-                  [
-                    0,
-                    1,
-                    0
-                  ],
-                  [
-                    0,
-                    0,
-                    1
-                  ]
-                ],
-                "note": "Diagonal diamond: hᵖᵖ = 1, the rest 0 — pure Tate type."
-              },
-              {
-                "id": "k3",
-                "label": "K3 surface (d = 2)",
-                "h": [
-                  [
-                    1,
-                    0,
-                    1
-                  ],
-                  [
-                    0,
-                    20,
-                    0
-                  ],
-                  [
-                    1,
-                    0,
-                    1
-                  ]
-                ],
-                "note": "h¹¹ = 20, h²⁰ = 1; Euler characteristic 24."
-              },
-              {
-                "id": "ab2",
-                "label": "Abelian surface (d = 2)",
-                "h": [
-                  [
-                    1,
-                    2,
-                    1
-                  ],
-                  [
-                    2,
-                    4,
-                    2
-                  ],
-                  [
-                    1,
-                    2,
-                    1
-                  ]
-                ],
-                "note": "hᵖ·q = C(2,p)·C(2,q) — the exterior algebra on H¹; χ = 0."
-              },
-              {
-                "id": "quintic",
-                "label": "Quintic Calabi–Yau 3-fold (d = 3)",
-                "h": [
-                  [
-                    1,
-                    0,
-                    0,
-                    1
-                  ],
-                  [
-                    0,
-                    1,
-                    101,
-                    0
-                  ],
-                  [
-                    0,
-                    101,
-                    1,
-                    0
-                  ],
-                  [
-                    1,
-                    0,
-                    0,
-                    1
-                  ]
-                ],
-                "note": "h¹¹ = 1, h²¹ = 101; χ = 2(h¹¹ − h²¹) = −200."
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hodge-diamond"
+          "html": "<section id=\"decomposition\">\n<h2>3. The Hodge decomposition</h2>\n<p>Now let $X$ be a compact complex manifold with a metric. The harmonic form of a class is a sum of forms of different types. Are these parts again harmonic? For a general metric they are not even closed. But for a <a href=\"./kahler-geometry.html#kahler-form\">Kähler metric</a> they are, because then $\\Delta$ <a href=\"./kahler-geometry.html#kahler-identities\">does not mix the types</a>. Each smooth projective variety has such a metric: it gets one from the projective space around it.</p>\n<div class=\"ok\"><strong>Theorem (Hodge decomposition).</strong> Let $X$ be a compact Kähler manifold, and let $H^{p,q}(X)$ be the classes of closed forms of type $(p,q)$. Then\n<p style=\"text-align:center\">$\\displaystyle H^n(X;\\mathbb C)=\\bigoplus_{p+q=n}H^{p,q}(X),\\qquad\\overline{H^{p,q}}=H^{q,p},\\qquad H^{p,q}\\cong H^q(X,\\Omega^p) .$</p></div>\n<p>Here $\\Omega^p$ is the sheaf of holomorphic $p$-forms, and $H^q(X,\\Omega^p)$ is its <a href=\"./sheaf-cohomology.html\">sheaf cohomology</a>. The splitting does not depend on the choice of the Kähler metric. The dimensions $h^{p,q}$ are the <strong>Hodge numbers</strong>. We write them as a rhombus, the <strong>Hodge diamond</strong>, with $h^{0,0}$ at the bottom.</p>\n<p>A curve of genus $g$ has $h^{0,0}=1$, $h^{1,0}=h^{0,1}=g$ and $h^{1,1}=1$. For a product of two curves we multiply forms from both factors, and types add. So a class of type $(1,1)$ can come from $(0,0)+(1,1)$, $(1,0)+(0,1)$, $(0,1)+(1,0)$ or $(1,1)+(0,0)$. The figure uses this rule for the genera $g$ and $h$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For a surface $X$ (so $d = 2$), the Hodge numbers fill out a $3 \\times 3$ array $h^{p,q}$ with $0 \\le p, q \\le 2$ — <a href=\"./calabi-yau-manifolds.html#hodge\" data-auto-inline-link=\"1\" data-concept-id=\"cy-hodge-numbers\" data-blurb=\"A strict Calabi–Yau threefold has only two free Hodge numbers. The number $h^{1,1}$ counts the parameters of size and $h^{2,1}$ those of shape, and $\\chi=2(h^{1,1}-h^{2,1})$.\">the Hodge diamond</a> — with two axes of symmetry: <b>Hodge symmetry</b> $h^{p,q} = h^{q,p}$ (from complex conjugation) and <b><a href=\"./cohomology-and-duality.html#poincare-duality\" data-auto-inline-link=\"1\" data-concept-id=\"cd-poincare-duality\" data-blurb=\"On a closed oriented manifold of dimension $n$ a closed function on $k$-simplices is the same as a cycle of dimension $n-k$ made of dual cells. So $H^k(M)\\cong H_{n-k}(M)$, and $b_k=b_{n-k}$.\">Poincaré duality</a></b> $h^{p,q} = h^{d-p, d-q}$. So a surface has at most three independent Hodge numbers: $h^{1,0} = q$ (the irregularity), $h^{2,0} = p_g$ (the geometric genus), and $h^{1,1}$.</p>\n\n<p>The Betti numbers fall out of the diamond by row sums: $b_n = \\sum_{p+q=n} h^{p,q}$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "period-planes",
+          "params": {
+            "widgetId": "w-ho-diamond",
+            "title": "Build a diamond from two curves",
+            "hint": "choose the genera, and tap a place to see its sum",
+            "figure": "diamond",
+            "controls": "<div class=\"row\"><label for=\"ho-g\">$g$</label><input id=\"ho-g\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The genus of the first curve\"><span id=\"ho-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-h\">$h$</label><input id=\"ho-h\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The genus of the second curve\"><span id=\"ho-h-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The diamond has two symmetries. Conjugation gives $h^{p,q}=h^{q,p}$. And if $X$ has the complex dimension $d$, then <a href=\"./cohomology-and-duality.html#poincare-duality\">duality</a> gives $h^{p,q}=h^{d-p,d-q}$. The sum of each row is a Betti number: $b_n=\\sum_{p+q=n}h^{p,q}$.</p>\n<p>This has a consequence that is only about topology.</p>\n<div class=\"ok\"><strong>Corollary.</strong> On a compact Kähler manifold the Betti numbers $b_1,b_3,b_5,\\dots$ are even.</div>\n<p><strong>Proof.</strong> If $n$ is odd, then $p\\ne q$ in each type with $p+q=n$. So the types come in pairs $(p,q)$ and $(q,p)$ with equal dimensions. $\\square$</p>\n<p>So not all compact complex manifolds are Kähler. Divide $\\mathbb C^2\\setminus\\{0\\}$ by the group generated by $z\\mapsto2z$. The result is the <em>Hopf surface</em>. It looks like $S^1\\times S^3$, so $b_1=1$. It has no Kähler metric, and it is not a projective variety.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -218,11 +162,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#filtration\">Hodge theory</a> · The Hodge filtration $F^\\bullet$ — algebraic incarnation</div>\n    <div><a href=\"./kahler-geometry.html#kahler-identities\">Kähler geometry</a> · Kähler identities and Hodge decomposition</div>\n    <div><a href=\"./perfectoid-spaces.html#uses\">Perfectoid spaces</a> · Applications of perfectoid methods</div>\n    <div><a href=\"./positivity-and-ample-line-bundles.html#kodaira\">Positivity and ample line bundles</a> · Kodaira embedding theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#filtration\">Hodge theory</a> · The Hodge filtration</div>\n    <div><a href=\"./kahler-geometry.html#kahler-identities\">Kähler geometry</a> · Kähler identities and Hodge decomposition</div>\n    <div><a href=\"./perfectoid-spaces.html#uses\">Perfectoid spaces</a> · Applications of perfectoid methods</div>\n    <div><a href=\"./positivity-and-ample-line-bundles.html#kodaira\">Positivity and ample line bundles</a> · Kodaira embedding theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -231,133 +183,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"filtration\">\n<h2>3. The Hodge filtration $F^\\bullet$ — algebraic incarnation</h2>\n\n<p>The Hodge decomposition is gorgeous over $\\mathbb{C}$ but uses the Kähler metric and complex conjugation; neither is purely algebraic. The <em>Hodge filtration</em> packages the same data using only algebraic input. Define</p>\n\n$$F^p H^n(X; \\mathbb{C}) := \\bigoplus_{p' \\ge p} H^{p', n-p'}(X) \\;=\\; H^{p,n-p} \\oplus H^{p+1,n-p-1} \\oplus \\cdots \\oplus H^{n,0}.$$\n\n<p>Then $F^p$ is a decreasing filtration: $F^0 \\supset F^1 \\supset \\cdots \\supset F^n \\supset F^{n+1} = 0$, and the Hodge decomposition is recovered by the relation</p>\n\n$$H^n(X; \\mathbb{C}) = F^p \\oplus \\overline{F^{n-p+1}} \\quad \\text{for every } p.$$\n\n<p>So filtration + complex conjugation = decomposition. The pair $(H^n(X; \\mathbb{Q}), F^\\bullet H^n(X; \\mathbb{C}))$ is the Hodge data without invoking harmonic forms.</p>\n\n<p><b>Why this matters algebraically.</b> The de Rham complex $\\Omega^\\bullet_X$ has a \"stupid\" filtration $\\sigma^{\\ge p} \\Omega^\\bullet_X = (0 \\to \\cdots \\to 0 \\to \\Omega^p \\to \\Omega^{p+1} \\to \\cdots)$ — kill everything in degree $< p$. Taking hypercohomology gives a spectral sequence:</p>\n\n$$E_1^{p,q} = H^q(X, \\Omega^p_X) \\;\\Rightarrow\\; H^{p+q}_\\dR(X).$$\n\n<p>This is the <b>Hodge-to-de-Rham spectral sequence</b>. The miracle for smooth projective $X$ over $\\mathbb{C}$ is that it <em>degenerates at $E_1$</em>: $E_\\infty^{p,q} = E_1^{p,q}$. Equivalently, the Hodge filtration $F^p H^n_\\dR(X) := \\mathrm{im}(\\mathbb{H}^n(X, \\sigma^{\\ge p} \\Omega^\\bullet_X) \\to H^n_\\dR(X))$ is well-defined, and the associated graded $\\mathrm{gr}^p_F H^n_\\dR(X) = H^{n-p}(X, \\Omega^p_X)$.</p>\n\n<p>So algebraic de Rham cohomology with the Hodge filtration recovers the entire Dolbeault decomposition. The filtration is defined purely algebraically — over the same field $X$ is defined over (in particular it is rational when $X$ is) — while the conjugation-symmetric splitting into $H^{p,q} \\oplus H^{q,p}$ is not, since complex conjugation requires a real structure on $H^n(X; \\mathbb{C})$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hodge-theory-filtration-scrubber",
-          "params": {
-            "widgetId": "w-hodge-filtration",
-            "title": "The Hodge filtration F^p, step by step",
-            "hint": "pick a degree n, scrub the threshold p; yellow = the part inside F^p",
-            "varieties": [
-              {
-                "id": "p2",
-                "label": "P^2 — projective plane (d = 2)",
-                "h": [
-                  [
-                    1,
-                    0,
-                    0
-                  ],
-                  [
-                    0,
-                    1,
-                    0
-                  ],
-                  [
-                    0,
-                    0,
-                    1
-                  ]
-                ]
-              },
-              {
-                "id": "genus2",
-                "label": "Genus-2 curve (d = 1)",
-                "h": [
-                  [
-                    1,
-                    2
-                  ],
-                  [
-                    2,
-                    1
-                  ]
-                ]
-              },
-              {
-                "id": "k3",
-                "label": "K3 surface (d = 2)",
-                "h": [
-                  [
-                    1,
-                    0,
-                    1
-                  ],
-                  [
-                    0,
-                    20,
-                    0
-                  ],
-                  [
-                    1,
-                    0,
-                    1
-                  ]
-                ]
-              },
-              {
-                "id": "ab2",
-                "label": "Abelian surface (d = 2)",
-                "h": [
-                  [
-                    1,
-                    2,
-                    1
-                  ],
-                  [
-                    2,
-                    4,
-                    2
-                  ],
-                  [
-                    1,
-                    2,
-                    1
-                  ]
-                ]
-              },
-              {
-                "id": "quintic",
-                "label": "Quintic Calabi–Yau 3-fold (d = 3)",
-                "h": [
-                  [
-                    1,
-                    0,
-                    0,
-                    1
-                  ],
-                  [
-                    0,
-                    1,
-                    101,
-                    0
-                  ],
-                  [
-                    0,
-                    101,
-                    1,
-                    0
-                  ],
-                  [
-                    1,
-                    0,
-                    0,
-                    1
-                  ]
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hodge-filtration"
+          "html": "<section id=\"filtration\">\n<h2>4. The Hodge filtration</h2>\n<p>The splitting uses conjugation, and conjugation is not algebraic. Is there a part of it that can be described by polynomials alone? There is, if we do not ask for one type, but for all types from some point on:</p>\n<p style=\"text-align:center\">$\\displaystyle F^pH^n=\\bigoplus_{a\\ge p}H^{a,n-a},\\qquad H^n=F^0\\supseteq F^1\\supseteq\\dots\\supseteq F^n\\supseteq F^{n+1}=0 .$</p>\n<p>This is the <strong>Hodge filtration</strong>. For the torus it is $H^1\\supset F^1=H^{1,0}\\supset0$. The conjugate filtration is $\\overline{F^q}$. It contains the types $(a,b)$ with $b\\ge q$. In the figure each box is one type of weight $n$. The blue bar shows $F^p$, the yellow bar shows $\\overline{F^q}$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "period-planes",
+          "params": {
+            "widgetId": "w-ho-filtration",
+            "title": "Two filtrations and their overlap",
+            "hint": "choose the weight $n$ and the numbers $p$ and $q$",
+            "figure": "filtration",
+            "controls": "<div class=\"row\" id=\"ho-w\" role=\"group\" aria-label=\"The weight n\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\"><label for=\"ho-p\">$p$</label><input id=\"ho-p\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number p of the filtration\"><span id=\"ho-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-q\">$q$</label><input id=\"ho-q\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number q of the conjugate filtration\"><span id=\"ho-q-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So we lose nothing. From the filtration and conjugation we get the types back:</p>\n<p style=\"text-align:center\">$\\displaystyle H^{p,q}=F^p\\cap\\overline{F^q}\\quad(p+q=n),\\qquad H^n=F^p\\oplus\\overline{F^{\\,n-p+1}}\\quad\\text{for all }p .$</p>\n<p>Why is $F^p$ algebraic? For a smooth projective variety we have <a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">the algebraic de Rham complex</a> $\\mathcal O\\to\\Omega^1\\to\\Omega^2\\to\\cdots$, and its cohomology is $H^n(X;\\mathbb C)$. Replace all terms before $\\Omega^p$ by $0$. The cohomology of the shorter complex maps to $H^n$, and the image is $F^p$. If the equations of $X$ have rational coefficients, then $F^p$ is given over $\\mathbb Q$ too, inside algebraic de Rham cohomology (section 9).</p>\n<p>A spectral sequence compares the two sides:</p>\n<p style=\"text-align:center\">$\\displaystyle E_1^{p,q}=H^q(X,\\Omega^p)\\ \\Rightarrow\\ H^{p+q}(X;\\mathbb C) .$</p>\n<p>In general one can lose dimensions on the way from left to right. For smooth projective varieties nothing is lost. We say that the sequence <strong>degenerates at $E_1$</strong>. Over $\\mathbb C$ this follows from the Hodge decomposition, because the dimensions on both sides are equal. Deligne and Illusie found a purely algebraic proof in 1987. It works modulo a prime number.</p>\n<p>There is one more reason to prefer the filtration. If $X$ changes in a family, then $F^p$ changes in a holomorphic way. The space $H^{p,q}$ in general does not. We see this for the torus: $F^1$ is spanned by the class with the periods $(1,\\tau)$, and $H^{0,1}$ by the class with $(1,\\bar\\tau)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -366,15 +219,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-filtration\">algebraic de Rham cohomology · Hodge filtration</a> — the spectral-sequence story in detail.</li>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-numbers\">Hodge numbers</a> — the dimensions $h^{p,q}$ as basic invariants.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#pure-hodge\">Hodge theory</a> · Pure Hodge structures as a category</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-filtration\">algebraic de Rham cohomology · Hodge filtration</a> — the spectral-sequence story in detail.</li>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-numbers\">Hodge numbers</a> — the dimensions $h^{p,q}$ as basic invariants.</li>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#de-rham-complex\">The algebraic de Rham complex</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#pure-hodge\">Hodge theory</a> · Pure Hodge structures</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -383,28 +248,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pure-hodge\">\n<h2>4. Pure Hodge structures as a category</h2>\n\n<p>Strip away the variety: a <b>pure $\\mathbb{Q}$-Hodge structure of weight $n$</b> is a finite-dimensional $\\mathbb{Q}$-vector space $V_\\mathbb{Q}$ together with a decomposition</p>\n\n$$V_\\mathbb{C} := V_\\mathbb{Q} \\otimes_\\mathbb{Q} \\mathbb{C} \\;=\\; \\bigoplus_{p+q=n} V^{p,q}, \\qquad \\overline{V^{p,q}} = V^{q,p}.$$\n\n<p>Equivalently, it is $V_\\mathbb{Q}$ with a finite decreasing filtration $F^\\bullet V_\\mathbb{C}$ on the complexification, satisfying $V_\\mathbb{C} = F^p \\oplus \\overline{F^{n-p+1}}$ for every $p$. The cohomology of a smooth projective variety is the canonical example, with $H^n(X; \\mathbb{Q})$ as $V_\\mathbb{Q}$.</p>\n\n<p>Pure Hodge structures form a category $\\HS_\\mathbb{Q}^{\\mathrm{pure}}$ with morphisms that respect the decomposition (equivalently, the filtration). Tensor products and duals of Hodge structures stay pure. The unit $\\mathbb{Q}(0)$ has weight $0$ and type $(0,0)$. The Tate twist $\\mathbb{Q}(1)$ has weight $-2$ and type $(-1,-1)$ — same Tate twist that organises the motivic story; the Hodge realization of $\\mathbb{Q}(1)$ is $2\\pi i \\cdot \\mathbb{Q} \\subset \\mathbb{C}$.</p>\n\n<p>Polarisation upgrades a pure Hodge structure to a \"polarised\" one: a $(-1)^n$-symmetric bilinear form $V_\\mathbb{Q} \\times V_\\mathbb{Q} \\to \\mathbb{Q}$ that is positive on the primitive part. Cup product against the Kähler class gives polarisation on $H^n(X; \\mathbb{Q})$ for compact Kähler $X$. The category $\\HS_\\mathbb{Q}^{\\mathrm{pol}}$ of polarisable pure Hodge structures is <em>semisimple</em> — every short exact sequence splits.</p>\n\n<aside class=\"note\"><b>Tannakian frame.</b> $\\HS_\\mathbb{Q}$ is a neutral Tannakian category over $\\mathbb{Q}$ (with the forgetful $V \\mapsto V_\\mathbb{Q}$ as fiber functor), so it has a Tannakian fundamental group — <em>the Mumford-Tate group of all Hodge structures</em>. The Mumford-Tate group of a single Hodge structure $V$ is the Tannakian group of the smallest sub-Tannakian category containing $V$.</aside>\n\n"
+          "html": "<section id=\"pure-hodge\">\n<h2>5. Hodge structures</h2>\n<p>Now we forget the variety and keep only the linear algebra.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>pure Hodge structure of weight $n$</strong> is a finite-dimensional vector space $V$ over $\\mathbb Q$ with a splitting\n<p style=\"text-align:center\">$\\displaystyle V\\otimes\\mathbb C=\\bigoplus_{p+q=n}V^{p,q},\\qquad\\overline{V^{p,q}}=V^{q,p} .$</p>\nA <strong>morphism</strong> $V\\to W$ is a linear map over $\\mathbb Q$ that sends $V^{p,q}$ to $W^{p,q}$ for all $p,q$.</div>\n<p>So the cohomology $H^n(X;\\mathbb Q)$ of a smooth projective variety is a Hodge structure of weight $n$. We can build new ones:</p>\n<ul>\n  <li><strong>Tensor products.</strong> The types add. For $H=H^1(E;\\mathbb Q)$ the space $H\\otimes H$ has the types $(2,0)$, $(1,1)$ and $(0,2)$ with the dimensions $1,2,1$.</li>\n  <li><strong>The dual</strong> $V^*$. A type $(p,q)$ becomes $(-p,-q)$. So negative numbers are allowed.</li>\n  <li><strong>The Tate structures.</strong> $\\mathbb Q(k)$ has dimension $1$ and the type $(-k,-k)$. As a rational subspace of $\\mathbb C$ we take $(2\\pi i)^k\\,\\mathbb Q$. Section 9 shows where this number comes from. The product with $\\mathbb Q(k)$ is called a <strong>twist</strong>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "hodge-theory-pure-structure",
+          "slug": "period-planes",
           "params": {
-            "widgetId": "w-purehs",
-            "title": "Pure Hodge structures: the category, and the Tate twist V ↦ V(m)",
-            "hint": "pick an object; the Tate twist shifts (p,q)↦(p−m,q−m) and weight n↦n−2m"
+            "widgetId": "w-ho-types",
+            "title": "Move the types",
+            "hint": "choose a structure and twist it by $k$; the numbers are the dimensions",
+            "figure": "types",
+            "controls": "<div class=\"row\" id=\"ho-v\" role=\"group\" aria-label=\"The structure\"><span class=\"small\">start</span><button type=\"button\" data-v=\"H\">$H$</button><button type=\"button\" data-v=\"D\">$H^*$</button><button type=\"button\" data-v=\"S\">$H\\otimes H$</button></div><div class=\"row\"><label for=\"ho-k\">$k$</label><input id=\"ho-k\" type=\"range\" min=\"-1\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The twist k\"><span id=\"ho-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-purehs"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The rule for morphisms is strong. If $V$ and $W$ have different weights, then the only morphism $V\\to W$ is $0$, since they have no type in common.</p>\n<p>The cohomology of a variety has one more structure. For the torus take two classes $u,v$ with the periods $(u_1,u_2)$ and $(v_1,v_2)$. Then $\\int_Eu\\wedge v=u_1v_2-u_2v_1$ is a rational number for rational periods. And for the class of $dz$</p>\n<p style=\"text-align:center\">$\\displaystyle i\\int_Edz\\wedge d\\bar z=i(\\bar\\tau-\\tau)=2\\,\\mathrm{Im}\\,\\tau\\gt0 .$</p>\n<p>A bilinear form with values in $\\mathbb Q$ that has such signs on all types is called a <strong>polarization</strong>. Precisely, let $V$ have weight $n$. The form $Q$ is symmetric for even $n$ and antisymmetric for odd $n$, different types $V^{p,q}$ and $V^{r,s}$ are orthogonal unless $(r,s)=(q,p)$, and $i^{p-q}Q(v,\\bar v)\\gt0$ for each $v\\ne0$ in $V^{p,q}$. For a projective variety, one gets a polarization of $H^n(X;\\mathbb Q)$ from the cup product with <a href=\"./kahler-geometry.html#lefschetz\">the class of a hyperplane</a>, if one chooses the signs on the parts of the Lefschetz decomposition in the right way.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $V$ have a polarization. Then for each Hodge substructure $W\\subset V$ there is another one, $W'$, with $V=W\\oplus W'$.</div>\n<p><strong>Proof.</strong> Let $W'$ be the set of all $v$ with $Q(v,w)=0$ for all $w\\in W$. It is defined over $\\mathbb Q$, and it is a sum of types. If $v\\in W^{p,q}$ is not $0$, then $\\bar v\\in W$ and $Q(v,\\bar v)\\ne0$. So $Q$ is not degenerate on $W$, and this means $V=W\\oplus W'$. $\\square$</p>\n<p>So Hodge structures with a polarization break into simple pieces, like <a href=\"./representation-theory.html\">representations of a finite group</a>. In fact all Hodge structures form a <a href=\"./motives.html#tannakian\">Tannakian category</a>: they are the representations of a certain group.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -413,15 +284,27 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./motives.html#tannakian\">Tannakian categories — representations of an invisible group</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#mixed-hodge\">Hodge theory</a> · Mixed Hodge structures (Deligne)</div>\n    <div><a href=\"./hodge-theory.html#period-domains\">Hodge theory</a> · Period domains and variations of Hodge structure</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#mixed-hodge\">Hodge theory</a> · Mixed Hodge structures</div>\n    <div><a href=\"./hodge-theory.html#period-domains\">Hodge theory</a> · Periods in a family</div>\n    <div><a href=\"./hodge-theory.html#hodge-conjecture\">Hodge theory</a> · The Hodge conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -430,83 +313,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mixed-hodge\">\n<h2>5. Mixed Hodge structures (Deligne)</h2>\n\n<p>The Hodge decomposition fails for non-compact or singular varieties. As a first orientation: the cohomology of $\\mathbb{C}^* = \\mathbb{C} \\setminus \\{0\\}$ is $H^1(\\mathbb{C}^*; \\mathbb{Q}) \\cong \\mathbb{Q}$, and as a mixed Hodge structure it is in fact <em>pure of weight $2$</em> — namely the Tate twist $\\mathbb{Q}(-1)$ (the dual of $\\mathbb{Q}(1) = 2\\pi i\\,\\mathbb{Q} \\subset \\mathbb{C}$). So $\\mathbb{C}^*$ alone does not yet exhibit nontrivial weight-filtration extensions; for that one needs genuinely mixed examples. Two prototypes that <em>do</em> show extensions:</p>\n<ul>\n  <li><strong>Open elliptic curve $E \\setminus \\{p\\}$.</strong> Removing one point from a smooth elliptic curve gives $H^1(E \\setminus \\{p\\}; \\mathbb{Q})$ as a nontrivial extension $0 \\to H^1(E) \\to H^1(E \\setminus \\{p\\}) \\to \\mathbb{Q}(-1) \\to 0$, mixing the pure weight-$1$ piece $H^1(E)$ with a weight-$2$ quotient. The extension class is the Abel–Jacobi image of the divisor $(p) - (0)$ — this is exactly how mixed Hodge encodes algebraic-cycle data.</li>\n  <li><strong>Nodal cubic (singular projective).</strong> The projective nodal cubic $X\\colon y^2 z = x^2(x+z)$ has $H^1(X; \\mathbb{Q}) \\cong \\mathbb{Q}$, and that one-dimensional space is pure of weight $0$ (it records the loop around the node) — sitting inside the punctured-curve cohomology as the kernel of restriction to the normalization, which witnesses a nontrivial extension between weights $0$ and $1$.</li>\n</ul>\n\n<p>Deligne's <b>mixed Hodge structures</b> (1971-74) repair the failure. A mixed $\\mathbb{Q}$-Hodge structure is the data of:</p>\n<ul>\n  <li>a $\\mathbb{Q}$-vector space $V_\\mathbb{Q}$,</li>\n  <li>an increasing <em>weight filtration</em> $W_\\bullet$ on $V_\\mathbb{Q}$,</li>\n  <li>a decreasing <em>Hodge filtration</em> $F^\\bullet$ on $V_\\mathbb{C}$,</li>\n</ul>\n<p>such that the induced filtrations make each <em>graded piece</em> $\\mathrm{gr}^W_n V := W_n / W_{n-1}$ a pure Hodge structure of weight $n$ (with the induced Hodge filtration).</p>\n\n<p>So a mixed Hodge structure is \"pure Hodge structures glued by extensions across weights.\"</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hodge-theory-mixed-weight",
-          "params": {
-            "widgetId": "w-hodge-mixed",
-            "title": "Mixed Hodge structures — pick an example",
-            "hint": "each block is a graded piece gr^W_n, pure of weight n; >1 block = genuinely mixed",
-            "examples": [
-              {
-                "id": "smooth-E",
-                "label": "Smooth elliptic curve E",
-                "space": "H¹(E)",
-                "pieces": [
-                  {
-                    "weight": 1,
-                    "dim": 2,
-                    "label": "H¹(E)"
-                  }
-                ],
-                "note": "A smooth projective curve: H¹ is PURE of weight 1 (weight = cohomological degree) — the baseline before any mixing."
-              },
-              {
-                "id": "cstar",
-                "label": "ℂ* = ℂ ∖ {0}",
-                "space": "H¹(ℂ*)",
-                "pieces": [
-                  {
-                    "weight": 2,
-                    "dim": 1,
-                    "label": "ℚ(−1)"
-                  }
-                ],
-                "note": "H¹(ℂ*) is pure of weight 2 — the Tate twist ℚ(−1). Weight 2 ≠ degree 1: removing points raises weights."
-              },
-              {
-                "id": "open-E",
-                "label": "Open elliptic curve E ∖ {p}",
-                "space": "H¹(E ∖ {p})",
-                "pieces": [
-                  {
-                    "weight": 1,
-                    "dim": 2,
-                    "label": "H¹(E)"
-                  },
-                  {
-                    "weight": 2,
-                    "dim": 1,
-                    "label": "ℚ(−1)"
-                  }
-                ],
-                "note": "Genuinely MIXED: 0 → H¹(E) → H¹(E∖{p}) → ℚ(−1) → 0. A weight-1 piece extended by a weight-2 quotient; the extension class is the Abel–Jacobi image of (p) − (0)."
-              },
-              {
-                "id": "nodal",
-                "label": "Nodal cubic (projective)",
-                "space": "H¹(nodal cubic)",
-                "pieces": [
-                  {
-                    "weight": 0,
-                    "dim": 1,
-                    "label": "ℚ (loop at the node)"
-                  }
-                ],
-                "note": "H¹ is pure of weight 0 — it records the loop around the node, LOWER than a smooth curve’s weight-1 H¹. Singularities lower weights."
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hodge-mixed"
+          "html": "<section id=\"mixed-hodge\">\n<h2>6. Holes and singular points</h2>\n<p>What happens if a variety is not compact, or not smooth? Take $\\mathbb C^*$, a sphere without two points. Its $H^1$ has dimension $1$. This number is odd, so $H^1$ cannot be a pure structure of weight $1$. It is spanned by the form $\\frac{dz}z$.</p>\n<p>In the figure we begin with a compact smooth curve of genus $g$. We can remove $r$ points. And we can glue $d$ pairs of points, each to one point, which gives a singular curve. The dimension of $H^1$ grows in both cases, but the new classes are of different kinds.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Deligne's theorem: every complex variety $X$ — smooth or singular, compact or open — has a canonical mixed Hodge structure on $H^n(X; \\mathbb{Q})$, functorial in $X$. Smoothness controls the Hodge filtration; properness controls the weight filtration. The pure case (smooth + projective) collapses the weight filtration to a single weight $n$ — recovering the Hodge decomposition.</p>\n\n<p>The category $\\MHS_\\mathbb{Q}$ of mixed Hodge structures is abelian (not semisimple — extensions are nontrivial), Tannakian, and contains $\\HS_\\mathbb{Q}^{\\mathrm{pure}}$ as the full subcategory of pure objects.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "period-planes",
+          "params": {
+            "widgetId": "w-ho-weights",
+            "title": "Glue and remove points",
+            "hint": "choose $g$, $d$ and $r$",
+            "figure": "weights",
+            "controls": "<div class=\"row\"><label for=\"ho-c\">$g$</label><input id=\"ho-c\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The genus g\"><span id=\"ho-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-d\">$d$</label><input id=\"ho-d\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number d of glued pairs\"><span id=\"ho-d-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-r\">$r$</label><input id=\"ho-r\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number r of removed points\"><span id=\"ho-r-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Three kinds of classes appear.</p>\n<ul>\n  <li><strong>Weight $1$:</strong> the $2g$ classes of the compact smooth curve, with the types $(1,0)$ and $(0,1)$.</li>\n  <li><strong>Weight $2$:</strong> forms with simple poles at the removed points. They have the type $(1,1)$ like $\\frac{dz}z$. Their residues are numbers with the sum $0$. So there are only $r-1$ of them, not $r$.</li>\n  <li><strong>Weight $0$:</strong> for each glued pair there is a new loop, which goes from one point to the other. The class that measures it has the type $(0,0)$.</li>\n</ul>\n<div class=\"ok\"><strong>Definition (Deligne).</strong> A <strong>mixed Hodge structure</strong> is a finite-dimensional space $V$ over $\\mathbb Q$ with an increasing filtration $W_k$ over $\\mathbb Q$, the <strong>weight filtration</strong>, and a decreasing filtration $F^p$ on $V\\otimes\\mathbb C$, such that $F$ gives a pure Hodge structure of weight $k$ on each quotient $W_k/W_{k-1}$.</div>\n<div class=\"ok\"><strong>Theorem (Deligne, 1971 and 1974).</strong> The cohomology $H^n(X;\\mathbb Q)$ of each complex algebraic variety $X$ has a natural mixed Hodge structure. The weights lie between $0$ and $2n$. If $X$ is compact, they are at most $n$. If $X$ is smooth, they are at least $n$.</div>\n<p>Natural means that each map $X\\to Y$ of varieties gives a morphism. If $X$ is smooth and compact, both conditions hold, and only the weight $n$ is left.</p>\n<p>The pieces of different weights are not independent. Remove two points $a$ and $b$ from a torus $E$. Then there is an exact sequence</p>\n<p style=\"text-align:center\">$\\displaystyle 0\\to H^1(E)\\to H^1(E\\setminus\\{a,b\\})\\to\\mathbb Q(-1)\\to0 .$</p>\n<p>As vector spaces the middle is always a direct sum. As mixed Hodge structures it is one only if some multiple of $a-b$ is $0$ in <a href=\"./elliptic-curves.html#group\">the group of the curve</a>. So the structure knows how the two points lie on $E$. If we remove only one point, then $H^1$ does not change at all.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -515,11 +349,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#hodge-conjecture\">Hodge theory</a> · The Hodge conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -528,75 +366,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hodge-conjecture\">\n<h2>6. The Hodge conjecture</h2>\n\n<p>For $X$ smooth projective over $\\mathbb{C}$ and $0 \\le p \\le \\dim X$, the cycle-class map sends a codimension-$p$ algebraic cycle to a class in $H^{2p}(X; \\mathbb{Q})$:</p>\n\n$$\\mathrm{cl}\\colon \\CH^p(X) \\otimes \\mathbb{Q} \\;\\longrightarrow\\; H^{2p}(X; \\mathbb{Q}).$$\n\n<p>The image lands inside the <b>Hodge classes</b>: the rational classes of pure Hodge type $(p, p)$,</p>\n\n$$\\Hdg^p(X) := H^{2p}(X; \\mathbb{Q}) \\cap H^{p,p}(X) \\;\\subset\\; H^{2p}(X; \\mathbb{Q}).$$\n\n<p>The Hodge conjecture (1950) predicts that this is all of $\\Hdg^p(X)$ — every rational class of type $(p, p)$ comes from an algebraic cycle.</p>\n\n<aside class=\"bad\"><b>Open since 1950.</b> A Clay Millennium prize problem. Known for $p = 1$ (the <em>Lefschetz $(1,1)$-theorem</em>: every integral $(1,1)$-class is the cycle class of a divisor — comes from the exponential sequence and the de Rham comparison). Unconditionally known up to dimension $3$ (where Hodge classes appear only in codimensions $0, 1, 2, 3$, and the only nontrivial codimensions $1$ and $2$ follow from Lefschetz $(1,1)$ and hard Lefschetz/duality). In dimension $4$ the conjecture is known in selected cases (e.g. abelian fourfolds of CM type, certain hypersurface families) but is open in general — what is established for abelian varieties of all dimensions is Deligne's theorem (1982) that <em>every Hodge class is absolutely Hodge</em>, which is strictly weaker than algebraicity (it does not produce algebraic cycles). Calabi–Yau threefolds fall under the dimension-3 result; for Calabi–Yau fourfolds and beyond it is open in general — we don't know how to produce algebraic cycles to match every Hodge class. Counterexamples to the integral version are known (Atiyah-Hirzebruch, Totaro); the rational version remains the live problem.</aside>\n\n<p>Equivalent reformulations make the conjecture more tractable in special cases:</p>\n<ul>\n  <li><b>Tannakian.</b> The Hodge realization $G_{\\mathrm{mot}}(\\mathbb{Q}) \\twoheadrightarrow \\MT(X)$ should be <em>surjective</em> — every Mumford-Tate-group symmetry of cohomology comes from a motivic symmetry. (This is the formulation that makes contact with <a href=\"./motives.html#motivic-galois\">motives</a>.)</li>\n  <li><b>Absolute.</b> Deligne's \"absolute Hodge classes\" — those that remain Hodge under all conjugates by automorphisms of $\\mathbb{C}$ — are conjecturally exactly the algebraic ones. Known for abelian varieties (Deligne).</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hodge-theory-hodge-class-cases",
-          "params": {
-            "widgetId": "w-hodge-classes",
-            "title": "Hodge conjecture — what is known where",
-            "hint": "click a case for its status and the reason",
-            "cases": [
-              {
-                "id": "p1",
-                "variety": "Any smooth projective X",
-                "codim": "p = 1",
-                "status": "known",
-                "reason": "Lefschetz (1,1) theorem: every rational (1,1)-class is the cycle class of a divisor — from the exponential sheaf sequence plus the de Rham comparison. The cornerstone proven case."
-              },
-              {
-                "id": "dim3",
-                "variety": "Any X with dim X ≤ 3",
-                "codim": "all p",
-                "status": "known",
-                "reason": "Hodge classes live only in codimensions 0,1,2,3; codim 1 is Lefschetz (1,1) and codim 2 follows by hard Lefschetz / Poincaré duality. So the conjecture holds unconditionally through dimension 3."
-              },
-              {
-                "id": "k3",
-                "variety": "K3 surface",
-                "codim": "p = 1",
-                "status": "known",
-                "reason": "H¹·¹ ∩ H²(X;ℚ) = NS(X) ⊗ ℚ, the Néron–Severi group — all algebraic (divisors), again Lefschetz (1,1)."
-              },
-              {
-                "id": "cm-ab",
-                "variety": "Abelian variety of CM type",
-                "codim": "all p",
-                "status": "partial",
-                "reason": "Algebraicity is known in many CM cases. For abelian varieties in general, Deligne (1982) proved every Hodge class is ABSOLUTELY Hodge — strictly weaker than algebraic (it produces no cycle)."
-              },
-              {
-                "id": "ab4",
-                "variety": "General abelian fourfold",
-                "codim": "p = 2",
-                "status": "open",
-                "reason": "The first genuinely open codimension: Hodge classes exist that no one knows how to realise by an algebraic cycle."
-              },
-              {
-                "id": "cy4",
-                "variety": "Calabi–Yau fourfold",
-                "codim": "p = 2",
-                "status": "open",
-                "reason": "Past the unconditional dim ≤ 3 range. For Calabi–Yau fourfolds the Hodge conjecture is open in general — a major testing ground for realising middle-codimension Hodge classes by algebraic cycles."
-              },
-              {
-                "id": "integral",
-                "variety": "Integral Hodge conjecture (any X)",
-                "codim": "—",
-                "status": "false",
-                "reason": "The integral version is FALSE — counterexamples by Atiyah–Hirzebruch (1962) and Totaro. Only the rational version, Hdg^p(X) ⊂ H^{2p}(X;ℚ), remains the live Clay problem."
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hodge-classes"
+          "html": "<section id=\"hodge-conjecture\">\n<h2>7. The Hodge conjecture</h2>\n<p>Let $X$ be a smooth projective variety, and let $Z\\subset X$ be a subvariety of codimension $p$, that is, of dimension $d-p$. It has a class in $H^{2p}(X;\\mathbb Q)$: a form is integrated over $Z$. If the type of a form is not $(d-p,d-p)$, then it is $0$ on $Z$, because it has too many factors $dz_i$ or too many factors $d\\bar z_j$. By duality the class of $Z$ has the type $(p,p)$.</p>\n<p>A class that is rational and has the type $(p,p)$ is called a <strong>Hodge class</strong>. So the classes of subvarieties are Hodge classes, and also their combinations with rational coefficients. Are there others?</p>\n<p>Let us look at $X=E\\times E$. Its $H^2$ has dimension $6$, and three Hodge classes are easy to find: those of $E\\times\\{0\\}$, of $\\{0\\}\\times E$ and of the diagonal. There is a fourth one if $E$ has a special symmetry. Multiplication by a number $\\mu$ gives a map $E\\to E$ if it sends the lattice of all $a+b\\tau$ into itself. Then the graph of this map is a curve in $E\\times E$. Of course $\\mu\\cdot1=\\mu$ must lie in the lattice. The question is whether $\\mu\\tau$ does too.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "period-planes",
+          "params": {
+            "widgetId": "w-ho-lift",
+            "title": "Does multiplication keep the lattice?",
+            "hint": "choose $\\tau$, and move $\\mu$ to a point of the lattice",
+            "figure": "lift",
+            "controls": "<div class=\"row\" id=\"ho-x\" role=\"group\" aria-label=\"The number tau\"><span class=\"small\">$\\tau$</span><button type=\"button\" data-v=\"i\">$i$</button><button type=\"button\" data-v=\"r\">$i\\sqrt2$</button><button type=\"button\" data-v=\"g\">$0.3+i\\sqrt[3]2$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If only the whole numbers $\\mu$ keep the lattice, then the Hodge classes in $H^2(E\\times E;\\mathbb Q)$ have dimension $3$. If there are others, then $E$ has <a href=\"./complex-multiplication.html#cm-elliptic-c\">complex multiplication</a>, and the dimension is $4$. In both cases all Hodge classes come from curves. This is the statement that Hodge asked for in general.</p>\n<div class=\"ok\"><strong>Conjecture (Hodge, 1950).</strong> Let $X$ be a smooth projective variety over $\\mathbb C$. Then each Hodge class in $H^{2p}(X;\\mathbb Q)$ is a combination of classes of subvarieties with rational coefficients.</div>\n<p>What is known?</p>\n<ul>\n  <li><strong>Codimension $1$.</strong> Lefschetz proved it in 1924, even with whole numbers as coefficients. With <a href=\"./kahler-geometry.html#lefschetz\">the hard Lefschetz theorem</a> the case of curves in $X$ follows. So the conjecture is true if $X$ has dimension at most $3$.</li>\n  <li><strong>Whole coefficients.</strong> In higher codimension the statement is false with coefficients in $\\mathbb Z$. Atiyah and Hirzebruch found examples in 1962.</li>\n  <li><strong>Kähler manifolds.</strong> If $X$ is only a compact Kähler manifold, then there are too few subvarieties. Voisin showed in 2002 that even Chern classes of coherent sheaves do not give all Hodge classes.</li>\n  <li><strong>Abelian varieties.</strong> These are the projective tori of higher dimension. In 2025 Markman published a <a href=\"https://arxiv.org/abs/2509.23403\">preprint with a proof up to dimension $5$</a>. In October 2026 OpenAI published a preprint with a proof for all abelian varieties with complex multiplication, and <a href=\"https://github.com/openai/math/blob/main/history.md\">on 26 October a form for the proof checker Lean</a>. Van Hoften and Sempliner then wrote <a href=\"https://hexagonmath.org/2610.00259v2\">their own version of the proof</a>, and Milne sketches it in <a href=\"https://arxiv.org/abs/2612.32557\">a report on its consequences</a>. In December 2026 we know of no version in a journal.</li>\n</ul>\n<p>The general conjecture is open. It is one of <a href=\"./capstone-millennium-prizes-story.html#status\">the Millennium problems</a>. The first unknown case is that of surfaces in varieties of dimension $4$.</p>\n<p>One consequence of the conjecture could be proved without it. Let $X$ move in an algebraic family, and follow a rational class. If the conjecture is true, then the places where it is a Hodge class form a set that is given by polynomials. Cattani, Deligne and Kaplan proved this in 1995.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -605,15 +402,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./intersection-theory-chow.html#chow-groups\">Chow groups $A_*(X)$</a></li>\n    <li><a href=\"./motives.html#motivic-galois\">The motivic Galois group</a></li>\n    <li><a href=\"./motives.html#realizations\">Realizations: how Betti, de Rham, ℓ-adic, crystalline all come from one motive</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#motivic-realization\">Hodge theory</a> · Hodge as a motivic realization</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./intersection-theory-chow.html#chow-groups\">Chow groups $A_*(X)$</a></li>\n    <li><a href=\"./motives.html#motivic-galois\">The motivic Galois group</a></li>\n    <li><a href=\"./motives.html#realizations\">Realizations: how Betti, de Rham, ℓ-adic, crystalline all come from one motive</a></li>\n    <li><a href=\"./elliptic-curves.html#complex\">Complex uniformization and CM</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./hodge-theory.html#motivic-realization\">Hodge theory</a> · The Hodge realization</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -622,54 +431,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"period-domains\">\n<h2>7. Period domains and variations of Hodge structure</h2>\n\n<p>A <em>family</em> of varieties $\\pi\\colon \\mathcal{X} \\to S$ over a base $S$ produces, for each $s \\in S$, a Hodge structure on $H^n(\\mathcal{X}_s; \\mathbb{Q})$. As $s$ varies, the $\\mathbb{Q}$-vector space stays constant locally (over a simply-connected base) but the Hodge filtration $F^\\bullet$ moves. The resulting object is a <b>variation of Hodge structure</b> (VHS) — a flat $\\mathbb{Q}$-bundle plus a holomorphically-varying Hodge filtration.</p>\n\n<p>The receiving space is the <b>period domain</b> $D$ — a complex manifold parametrising all polarised Hodge structures of the given type (weight, dimension, polarisation). For weight-$1$ Hodge structures of dimension $2g$ with the standard symplectic polarisation, $D$ is the Siegel upper half-space $\\mathfrak{H}_g$ — and the period domain for an abelian variety's $H^1$ is exactly this. For higher weight the period domain is no longer Hermitian symmetric in general, which is a major source of the difficulty.</p>\n\n<p><b>Griffiths transversality.</b> The derivative of the period map $S \\to D$ is constrained: $\\nabla F^p \\subset F^{p-1} \\otimes \\Omega^1_S$. So the period map cannot move freely — its differential drops at most one step in the Hodge filtration per direction. This is what makes the period map <em>locally injective</em> on most families, and what makes the global period map (after taking a quotient by the monodromy) often algebraic.</p>\n\n<aside class=\"note\"><b>Key examples.</b> The period map for elliptic curves $\\mathcal{E} \\to \\mathcal{M}_{1,1}$ recovers the classical <em>j</em>-line via the Weierstrass <em>℘</em>-function. The period map for K3 surfaces lands in a 20-dimensional period domain and is generically a local isomorphism (Torelli theorem for K3s). For a generic Calabi-Yau threefold the period map is dominant onto its image but with Griffiths transversality as the binding constraint.</aside>\n\n"
+          "html": "<section id=\"period-domains\">\n<h2>8. Periods in a family</h2>\n<p>Let us now change the variety slowly. The curves</p>\n<p style=\"text-align:center\">$\\displaystyle E_\\lambda:\\ y^2=x(x-1)(x-\\lambda),\\qquad\\lambda\\ne0,1,$</p>\n<p>form a family of elliptic curves. On each of them there is the holomorphic form $\\frac{dx}y$. We integrate it along two loops, and the quotient of the two results is $\\tau$. If $\\lambda$ moves a little, we can carry the loops along. So the lattice of the whole classes stays the same, and the line $F^1$ moves. The figure shows $\\lambda$ on a circle around $0$, and $\\tau$ in the upper half plane.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "hodge-theory-period-elliptic",
+          "slug": "period-planes",
           "params": {
-            "widgetId": "w-period-elliptic",
-            "title": "The period map ℍ → j-line",
-            "hint": "move τ in the upper half-plane; it reduces into the SL₂(ℤ) fundamental domain and gives j(τ)",
-            "presets": [
-              {
-                "id": "i",
-                "label": "τ = i  (square lattice)",
-                "re": 0,
-                "im": 1
-              },
-              {
-                "id": "rho",
-                "label": "τ = ρ = e^(2πi/3)  (hexagonal)",
-                "re": -0.5,
-                "im": 0.8660254
-              },
-              {
-                "id": "twoi",
-                "label": "τ = 2i  (tall lattice)",
-                "re": 0,
-                "im": 2
-              },
-              {
-                "id": "gen",
-                "label": "τ = 0.3 + 0.9i  (generic)",
-                "re": 0.3,
-                "im": 0.9
-              }
-            ]
+            "widgetId": "w-ho-family",
+            "title": "Follow the period",
+            "hint": "move $\\lambda$ on its circle, and change the radius",
+            "figure": "family",
+            "controls": "<div class=\"row\"><label for=\"ho-a\">angle</label><input id=\"ho-a\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"3\" aria-label=\"The angle of lambda, in steps of 15 degrees\"><span id=\"ho-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-b\">radius</label><input id=\"ho-b\" type=\"range\" min=\"2\" max=\"7\" step=\"1\" value=\"5\" aria-label=\"The radius, in tenths\"><span id=\"ho-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-period-elliptic"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Two things can be seen here. First, $\\tau$ depends on $\\lambda$ in a holomorphic way. Second, after one trip around $0$ the loops have changed: the second one has become itself plus twice the first one. This change is called <strong>monodromy</strong>. It is a matrix with whole coefficients, here $\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}$.</p>\n<p>A <strong>variation of Hodge structure</strong> on a complex manifold $S$ is the general form of this. For each $s\\in S$ there is a Hodge structure. Their rational spaces are locally constant, and $F^p$ depends on $s$ in a holomorphic way. There is one more condition, which is empty for curves:</p>\n<div class=\"ok\"><strong>Theorem (Griffiths, 1968).</strong> In a family of smooth projective varieties, the derivative of $F^p$ in each direction lies in $F^{p-1}$.</div>\n<p>All Hodge structures with given dimensions and a fixed polarization form a complex manifold $D$, the <strong>period domain</strong>. For the torus it is the upper half plane: the condition $\\mathrm{Im}\\,\\tau\\gt0$ comes from the polarization. For $H^1$ of curves of genus $g$, it is Siegel's space of all symmetric $g\\times g$ matrices with positive definite imaginary part. In general the family gives a map from $S$ to the quotient of $D$ by the monodromy group, the <strong>period map</strong>.</p>\n<p>How much of a variety can we see from its periods? For an elliptic curve everything, since $\\tau$ determines the lattice. For curves of genus $g\\ge2$ the theorem of Torelli says the same, if we also use the polarization. For other varieties it can be false. But in many cases, such as <a href=\"./calabi-yau-manifolds.html\">Calabi–Yau manifolds</a>, the periods determine at least all small changes of the complex structure.</p>\n<p>The space $D$ is usually not algebraic, and neither is its quotient by the monodromy group. But the image of the period map is. Griffiths expected this, and Bakker, Brunebarbe and Tsimerman proved it in 2023.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./moduli-spaces.html#what\">Moduli problems and parameters</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -678,7 +467,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./moduli-spaces.html#what\">Moduli problems and parameters</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -687,11 +488,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"motivic-realization\">\n<h2>8. Hodge as a motivic realization</h2>\n\n<p>The Hodge realization functor $R_\\Hdg\\colon \\mathsf{Mot}_\\mathbb{Q} \\to \\HS_\\mathbb{Q}$ sends a motive to its Hodge structure. It is one of the four classical realizations from <a href=\"./motives.html#realizations\">§7 of motives</a>; the others are Betti, $\\ell$-adic étale, and crystalline.</p>\n\n<p>The Hodge-realization quotient $G_{\\mathrm{mot}}(\\mathbb{Q}) \\twoheadrightarrow \\MT$ is exactly what the Hodge conjecture asks to be surjective. So the conjecture is the statement: <em>every Hodge-theoretic symmetry of cohomology lifts to a motivic symmetry.</em> Modulo the standard conjectures + Hodge, motives over $\\mathbb{Q}$ would be entirely determined by their Hodge realizations — the Tannakian formalism would collapse to \"studying motives is studying their Hodge structures.\"</p>\n\n<p>The unconditional bridge is more modest but already powerful: the category $\\MHS_\\mathbb{Q}$ of mixed Hodge structures is unconditionally Tannakian, and Voevodsky's $\\mathsf{DM}(\\mathbb{Q})$ has a Hodge realization $\\mathsf{DM}(\\mathbb{Q}) \\to D^b(\\MHS_\\mathbb{Q})$ (Huber, Bondarko). So mixed motives — at least in their triangulated avatar — already factor through mixed Hodge structures, even without the standard conjectures.</p>\n\n<aside class=\"note\"><b>Mixed Tate Hodge.</b> The Hodge realization restricts to a fully faithful functor on mixed Tate motives over $\\mathbb{Z}$ (Deligne–Goncharov, Brown). This is the unconditionally-true motivic Galois group story: the category of mixed Tate Hodge structures captures multiple zeta values, and the explicit motivic Galois group acting on them is computed.</aside>\n\n"
+          "html": "<section id=\"motivic-realization\">\n<h2>9. Two rational structures</h2>\n<p>Let $X$ be a smooth variety whose equations have rational coefficients. Then its cohomology is rational in two ways. The first comes from topology: classes with rational periods. The second comes from algebra: <a href=\"./algebraic-de-rham-cohomology.html#comparison-betti\">algebraic de Rham cohomology</a>, which uses only forms with rational coefficients. Both spaces become equal after we allow complex coefficients. Are they equal before?</p>\n<p>The smallest example is $\\mathbb C^*$. On the side of algebra, $H^1$ is spanned by $\\frac{dz}z$. On the side of topology we have loops. In the figure you integrate this form along a loop with four corners.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./motives.html#motivic-galois\">The motivic Galois group</a></li>\n    <li><a href=\"./motives.html#realizations\">Realizations: how Betti, de Rham, ℓ-adic, crystalline all come from one motive</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "period-planes",
+          "params": {
+            "widgetId": "w-ho-loop",
+            "title": "Integrate along a loop",
+            "hint": "move the corners",
+            "figure": "loop"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The integral of a rational form along a rational loop is $2\\pi i$. So the two rational lines in $H^1(\\mathbb C^*;\\mathbb C)$ are different, and they differ by the factor $2\\pi i$. This is the Hodge structure $\\mathbb Q(-1)$ and the reason for the powers of $2\\pi i$ in section 5.</p>\n<p>Numbers that arise like this, as integrals of algebraic forms over domains given by algebraic inequalities with rational coefficients, are called <strong>periods</strong>. For an elliptic curve $y^2=4x^3-g_2x-g_3$ there are four of them: the integrals $\\omega_1,\\omega_2$ of $\\frac{dx}y$ and the integrals $\\eta_1,\\eta_2$ of $\\frac{x\\,dx}y$ along two loops. Legendre found one relation between them,</p>\n<p style=\"text-align:center\">$\\displaystyle \\omega_1\\eta_2-\\omega_2\\eta_1=\\pm2\\pi i .$</p>\n<p>The sign depends on the order of the loops. This relation is <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> of the comparison, and it says that $H^2(E)$ is $\\mathbb Q(-1)$ again.</p>\n<p>Grothendieck's idea of a <strong><a href=\"./motives.html\">motive</a></strong> explains why there are several cohomology theories. There should be one object behind them, and topology, de Rham cohomology and <a href=\"./etale-cohomology.html\">étale cohomology</a> are its <em>realizations</em>. The first two together, with the comparison between them, give the <strong>Hodge realization</strong>.</p>\n<p>How much does it lose? For pure motives over $\\mathbb C$ up to homological equivalence, morphisms are given by classes of subvarieties in products $X\\times Y$. Morphisms of Hodge structures are given by Hodge classes there. So we can say the Hodge conjecture in a new way:</p>\n<div class=\"ok\"><strong>The conjecture again.</strong> The Hodge conjecture is true exactly if each morphism between the Hodge realizations of two such motives over $\\mathbb C$ comes from a morphism of motives.</div>\n<p>In the language of groups, each Hodge structure $V$ with a polarization has a <a href=\"./motives.html#motivic-galois\">symmetry group</a>, the <em>Mumford–Tate group</em>. It consists of the linear maps that keep all Hodge classes in all tensor constructions of $V$, up to a factor for the twists. The motivic group keeps all classes of subvarieties. (That it exists for these motives depends on other conjectures, the standard conjectures.) There are perhaps fewer of these, so the motivic group contains the Mumford–Tate group. The conjecture says that the two are equal.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -700,16 +523,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Hodge theory is one of the great unifying threads of modern algebraic geometry. It cleans up cohomology with extra structure forced by complex geometry, packages that structure into a Tannakian category, and ties into nearly every current frontier — the Hodge conjecture remains a Clay Millennium problem, the period map underwrites Calabi-Yau enumerative geometry and mirror symmetry, mixed Hodge modules (Saito's massive 1980s extension) provide the right framework for $\\mathcal{D}$-modules with extra structure on singular varieties, and $p$-adic Hodge theory (a different beast — see Fontaine) does the analogous work over $p$-adic fields.</p>\n\n<ul>\n  <li><a href=\"./algebraic-de-rham-cohomology.html\">Algebraic de Rham cohomology</a> — the algebraic foundation; the Hodge filtration is defined here. The Hodge-to-de-Rham spectral sequence's $E_1$-degeneration is the algebraic mechanism behind §3.</li>\n  <li><a href=\"./motives.html\">Motives</a> — the Hodge realization is one of the four classical realizations; the Hodge conjecture rephrases as surjectivity of $G_{\\mathrm{mot}} \\twoheadrightarrow \\MT$.</li>\n  <li><a href=\"./calabi-yau-manifolds.html\">Calabi-Yau manifolds</a> — the period map is the central calculational tool; mirror symmetry exchanges Hodge numbers $h^{p,q} \\leftrightarrow h^{d-p, q}$.</li>\n  <li><a href=\"./moduli-spaces.html\">Moduli spaces</a> — variations of Hodge structure are the cohomological invariants of families; Torelli-type theorems say \"moduli is determined by periods\" for many classes of varieties.</li>\n  <li><a href=\"./mirror-symmetry.html\">Mirror symmetry</a> — the celebrated $h^{p,q}(X) = h^{d-p, q}(X^\\vee)$ exchange between mirror Calabi-Yau pairs is a Hodge-numerical statement; the categorical lift sits in $\\mathsf{DM}$ + mixed Hodge.</li>\n</ul>\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./motives.html#motivic-galois\">The motivic Galois group</a></li>\n    <li><a href=\"./motives.html#realizations\">Realizations: how Betti, de Rham, ℓ-adic, crystalline all come from one motive</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

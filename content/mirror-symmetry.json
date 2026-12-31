@@ -1,42 +1,97 @@
 {
   "topic": "mirror-symmetry",
   "title": "Mirror symmetry",
-  "hero": "<section class=\"hero\">\n  <h1>Mirror symmetry</h1>\n  <p class=\"sub\">Two Calabi–Yau 3-folds, one duality: a swap of Hodge numbers, a swap of A-model and B-model, and predictions about curve counts that nobody could compute any other way.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Mirror symmetry</h1>\n  <p class=\"sub\">Some spaces come in pairs. A question about curves in one space becomes a question about an integral on the other, and the integral is much easier. In 1991 physicists found in this way how many curves of each degree lie on the quintic threefold. We begin with a torus whose mirror you can draw, and at the end of section 5 we compute the first of these numbers, $2875$, by hand.</p>\n</section>",
   "sections": [
+    {
+      "id": "torus",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"torus\">\n<h2>1. The mirror of a torus</h2>\n<p>Take a rectangle with the sides $a$ and $b$ and glue opposite sides. This is a torus, the product of a circle of length $a$ and a circle of length $b$. Two numbers describe it:</p>\n<ul>\n  <li>its <strong>area</strong> $ab$,</li>\n  <li>its <strong>shape</strong> $\\frac ba$. It tells us which torus it is as a complex curve, because a change of scale is a holomorphic map.</li>\n</ul>\n<p>Now replace the second circle by a circle of length $\\frac1b$. We call the new torus the <strong>mirror</strong>. If we do this twice, we are back at the start.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "dual-planes",
+          "params": {
+            "widgetId": "w-mi-flip",
+            "title": "Turn one circle around",
+            "hint": "choose the sides of the yellow torus",
+            "figure": "flip",
+            "controls": "<div class=\"row\"><label for=\"mi-a\">$a$</label><input id=\"mi-a\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The side a\"><span id=\"mi-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mi-b\">$b$</label><input id=\"mi-b\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The side b\"><span id=\"mi-b-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The mirror has the area $\\frac ab$ and the shape $\\frac1{ab}$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\text{area of the mirror}=\\frac1{\\text{shape}},\\qquad \\text{shape of the mirror}=\\frac1{\\text{area}} .$</p>\n<p>The two kinds of geometry have changed places. The first kind is about sizes: lengths and areas are given by a form $\\omega$, and mathematicians call this <strong>symplectic geometry</strong>. The second kind is about angles and <a href=\"./complex-analysis.html#holomorphic-function\" data-auto-inline-link=\"1\" data-concept-id=\"holomorphic-function\" data-blurb=\"Complex-differentiable on an open set; infinitely more rigid than real.\">holomorphic functions</a>, and this is <strong>complex geometry</strong>. Mirror symmetry says that such an exchange is possible for a much larger family of spaces.</p>\n<p>Where does the length $\\frac1b$ come from? In string theory a closed string on a circle of length $b$ has two whole numbers. One counts how often it winds around the circle, and its energy grows with $b$. The other counts the steps of its momentum, and its energy grows with $\\frac1b$. If we exchange the two numbers and replace $b$ by $\\frac1b$, all energies stay the same (in suitable units). Physicists call this <em>T-duality</em>. For geometry there is a better description, and we need it in section 7: the points of the new circle are the possible <em>phases</em> that a wave can pick up on one trip around the old circle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./calabi-yau-manifolds.html#examples\">Examples: elliptic curves, K3, the quintic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mirror-symmetry.html#hms\">Mirror symmetry</a> · Homological mirror symmetry</div>\n    <div><a href=\"./mirror-symmetry.html#statement\">Mirror symmetry</a> · Mirror pairs and dual polytopes</div>\n    <div><a href=\"./mirror-symmetry.html#periods\">Mirror symmetry</a> · Periods and the mirror map</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ms-torus-mirror",
+          "html": "<div class=\"quiz\" data-concept=\"ms-torus-mirror\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "statement",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"statement\">\n<h2>1. The mirror pair statement</h2>\n\n<p>A <strong>Calabi–Yau 3-fold</strong> $X$ is a smooth complex projective 3-fold with trivial canonical bundle $K_X \\cong \\mathcal{O}_X$ and (for our purposes) $h^{1,0}(X) = h^{2,0}(X) = 0$. Its only non-trivial Hodge numbers are</p>\n\n$$h^{0,0} = h^{3,3} = 1, \\quad h^{1,1}, \\quad h^{2,1}, \\quad \\text{and the Serre/Hodge-symmetric mirrors of these.}$$\n\n<p>The <strong>mirror conjecture</strong> says: $X$ comes paired with another CY 3-fold $Y$, and</p>\n\n$$\\boxed{\\, h^{1,1}(X) \\;=\\; h^{2,1}(Y), \\qquad h^{2,1}(X) \\;=\\; h^{1,1}(Y). \\,}$$\n\n<p>The Hodge diamond of $Y$ is the Hodge diamond of $X$ <em>reflected about its 45° diagonal</em> (equivalently, rotated 90°: the $h^{1,1}$ slot becomes the $h^{2,1}$ slot, and conversely). Reflection about the vertical axis is the identity since the diamond is already left–right symmetric ($h^{p,q} = h^{q,p}$). More than a numerical coincidence, the swap is the shadow of a duality between two physical theories — the type-IIA string on $X$ and the type-IIB string on $Y$ — and corresponds to interchanging the <strong>A-model</strong> (symplectic / Kähler-moduli side) with the <strong>B-model</strong> (complex / complex-structure-moduli side).</p>\n\n"
+          "html": "<section id=\"statement\">\n<h2>2. Two numbers change places</h2>\n<p>The torus is a <strong>Calabi–Yau manifold</strong> of complex dimension $1$. These are compact Kähler manifolds with a holomorphic volume form $\\Omega$ that has no zeros (<a href=\"./calabi-yau-manifolds.html#definition\">definition</a>). In dimension $3$, and with the usual condition $h^{1,0}=h^{2,0}=0$, such an $X$ has only two free <a href=\"./calabi-yau-manifolds.html#hodge\">Hodge numbers</a>, and both have a meaning:</p>\n<ul>\n  <li>$h^{1,1}(X)$ is the number of parameters for the sizes in $X$, so for the form $\\omega$,</li>\n  <li>$h^{2,1}(X)$ is the number of parameters for the complex structure of $X$.</li>\n</ul>\n<div class=\"ok\"><strong>Mirror symmetry, first form.</strong> Calabi–Yau threefolds should come in pairs $X$, $Y$ with\n<p style=\"text-align:center\">$\\displaystyle h^{1,1}(X)=h^{2,1}(Y),\\qquad h^{2,1}(X)=h^{1,1}(Y) .$</p></div>\n<p>How can we find $Y$? There is a construction with polygons. Take a polygon whose corners have whole coordinates and which contains the point $0$ in its inside. Its <strong>dual</strong> is the set of all points $y$ with $x\\cdot y=x_1y_1+x_2y_2\\ge-1$ for each point $x$ of the polygon. In the figure you choose points, and they span the yellow polygon. The blue one is its dual. Sometimes the corners of the dual are whole too.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "mirror-hodge-diamond",
+          "slug": "dual-planes",
           "params": {
-            "widgetId": "hodge-swap-widget",
-            "title": "Hodge-diamond mirror",
-            "hint": "Pick a CY example; the right-hand diamond is its mirror.",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"hs-pick\">CY 3-fold:</label>\n    <select id=\"hs-pick\">\n      <option value=\"quintic\" data-h11=\"1\" data-h21=\"101\">Quintic in $\\mathbb{P}^4$</option>\n      <option value=\"bicubic\" data-h11=\"2\" data-h21=\"83\">Bicubic in $\\mathbb{P}^2 \\times \\mathbb{P}^2$</option>\n      <option value=\"33p5\" data-h11=\"1\" data-h21=\"73\">Complete intersection $(3,3) \\subset \\mathbb{P}^5$</option>\n      <option value=\"schoen\" data-h11=\"19\" data-h21=\"19\">Schoen 3-fold (self-mirror)</option>\n    </select>\n  </div>\n  <svg id=\"hs-svg\" viewBox=\"0 0 720 280\" width=\"720\" height=\"280\" aria-label=\"Hodge diamonds of X and its mirror Y\"></svg>\n  <div class=\"readout\" id=\"hs-readout\"></div>\n  <p class=\"note\">The <em>mirror</em> diamond is the original reflected: the $h^{1,1}$ slot becomes the $h^{2,1}$ slot. Euler characteristic flips sign: $\\chi(Y) = -\\chi(X)$.</p>",
-            "sectionComment": "── Widget 1: Hodge-diamond mirror swap ────────────────────────────────",
-            "bodyScript": "  const svg = document.getElementById(\"hs-svg\");\n  const sel = document.getElementById(\"hs-pick\");\n  const out = document.getElementById(\"hs-readout\");\n  if(!svg || !sel) return;\n\n  function diamond(cx, cy, h11, h21, label, mirror){\n    // diamond rows for a CY 3-fold:\n    // row 0:               1\n    // row 1:           0       0\n    // row 2:       0      h11      0\n    // row 3:   1     h21       h21    1\n    // row 4:       0      h11      0\n    // row 5:           0       0\n    // row 6:               1\n    const dy = 22, dx = 32;\n    const rows = [\n      [1],\n      [0, 0],\n      [0, h11, 0],\n      [1, h21, h21, 1],\n      [0, h11, 0],\n      [0, 0],\n      [1]\n    ];\n    rows.forEach((row, ri) => {\n      const y = cy + (ri - 3) * dy;\n      const start = -(row.length - 1) * dx / 2;\n      row.forEach((v, ci) => {\n        const x = cx + start + ci * dx;\n        const t = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n        t.setAttribute(\"x\", x);\n        t.setAttribute(\"y\", y + 5);\n        t.setAttribute(\"text-anchor\", \"middle\");\n        t.setAttribute(\"font-size\", 13);\n        // Highlight the swapped slots\n        const isH11 = (ri === 2 && ci === 1) || (ri === 4 && ci === 1);\n        const isH21 = (ri === 3 && (ci === 1 || ci === 2));\n        if(isH11) t.setAttribute(\"fill\", \"var(--cyan)\");\n        else if(isH21) t.setAttribute(\"fill\", \"var(--yellow)\");\n        else t.setAttribute(\"fill\", \"var(--mute)\");\n        t.textContent = String(v);\n        svg.appendChild(t);\n      });\n    });\n    const lab = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    lab.setAttribute(\"x\", cx);\n    lab.setAttribute(\"y\", cy + 4 * dy + 6);\n    lab.setAttribute(\"text-anchor\", \"middle\");\n    lab.setAttribute(\"font-size\", 14);\n    lab.setAttribute(\"font-weight\", 600);\n    lab.setAttribute(\"fill\", mirror ? \"var(--violet)\" : \"var(--blue)\");\n    lab.textContent = label;\n    svg.appendChild(lab);\n  }\n\n  function arrow(){\n    const path = document.createElementNS(\"http://www.w3.org/2000/svg\", \"path\");\n    path.setAttribute(\"d\", \"M340 140 L380 140 M340 140 L350 134 M340 140 L350 146 M380 140 L370 134 M380 140 L370 146\");\n    path.setAttribute(\"stroke\", \"var(--mute)\");\n    path.setAttribute(\"fill\", \"none\");\n    path.setAttribute(\"stroke-width\", 1.5);\n    svg.appendChild(path);\n    const t = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    t.setAttribute(\"x\", 360);\n    t.setAttribute(\"y\", 128);\n    t.setAttribute(\"text-anchor\", \"middle\");\n    t.setAttribute(\"font-size\", 12);\n    t.setAttribute(\"fill\", \"var(--mute)\");\n    t.setAttribute(\"font-style\", \"italic\");\n    t.textContent = \"mirror\";\n    svg.appendChild(t);\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const opt = sel.options[sel.selectedIndex];\n    const h11 = parseInt(opt.dataset.h11, 10);\n    const h21 = parseInt(opt.dataset.h21, 10);\n    diamond(180, 140, h11, h21, \"X\", false);\n    arrow();\n    diamond(540, 140, h21, h11, \"Y (mirror)\", true);\n    const chiX = 2 * (h11 - h21);\n    out.textContent = \"X: h^{1,1} = \" + h11 + \", h^{2,1} = \" + h21 + \", chi = \" + chiX\n      + \"   |   Y: h^{1,1} = \" + h21 + \", h^{2,1} = \" + h11 + \", chi = \" + (-chiX);\n  }\n  sel.addEventListener(\"change\", render);\n  render();"
+            "widgetId": "w-mi-polygon",
+            "title": "A polygon and its dual",
+            "hint": "tap points to add or remove them",
+            "figure": "polygon"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two boundary phenomena make the conjecture interesting rather than tautological. <strong>Rigid CYs</strong> with $h^{2,1} = 0$ have no complex-structure deformations, so a naive mirror would be a CY with $h^{1,1} = 0$ — but that contradicts projectivity ($h^{1,1} \\ge 1$ for a Kähler manifold). The resolution is that mirrors of rigid CYs are higher-dimensional or non-geometric; mirror symmetry is broader than a bijection on smooth varieties. <strong>Multiple mirrors</strong>: a CY can have several inequivalent mirrors, related by birational transformations on the Kähler side.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds — definition</a></li>\n    <li><a href=\"./calabi-yau-manifolds.html#hodge\">Calabi–Yau manifolds — Hodge numbers</a></li>\n    <li><a href=\"./calabi-yau-manifolds.html#mirror\">Calabi–Yau manifolds — mirror pair</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>If all corners of the dual are whole, the polygon is called <strong>reflexive</strong>. The dual is then reflexive too, and the dual of the dual is the first polygon. All this works in each dimension.</p>\n<p>What has this to do with equations? A point $(k,l)$ with whole coordinates stands for the monomial $x^ky^l$. So a polygon stands for the family of all equations $\\sum c_{kl}x^ky^l=0$ with the monomials in the polygon. A reflexive polygon gives a family of curves of genus $1$. A reflexive polytope of dimension $4$ gives a family of Calabi–Yau threefolds $X_\\Delta$, after a careful repair of singular points.</p>\n<div class=\"ok\"><strong>Theorem (Batyrev, 1994).</strong> Let $\\Delta$ be a reflexive polytope of dimension $4$ and $\\Delta^\\circ$ its dual. Then the Hodge numbers of $X_\\Delta$ and $X_{\\Delta^\\circ}$ change places:\n<p style=\"text-align:center\">$\\displaystyle h^{1,1}(X_\\Delta)=h^{2,1}(X_{\\Delta^\\circ}),\\qquad h^{2,1}(X_\\Delta)=h^{1,1}(X_{\\Delta^\\circ}) .$</p></div>\n<p><strong>The quintic.</strong> A homogeneous equation of degree $5$ in $x_1,\\dots,x_5$ has $\\binom94=126$ monomials. It describes a threefold $X$ in $\\mathbb P^4$, the <strong>quintic</strong>. We can change the coordinates with a matrix of size $5\\times5$, and this uses up $25$ parameters. So $126-25=101$ parameters remain, and $h^{2,1}(X)=101$. All sizes in $X$ come from the size of $\\mathbb P^4$, so $h^{1,1}(X)=1$. The large polytope with $126$ points has a small dual with only $6$ points: its $5$ corners and $0$. The corners stand for the monomials $x_i^5$, and $0$ stands for the product $x_1x_2x_3x_4x_5$. This gives the mirror family</p>\n<p style=\"text-align:center\">$\\displaystyle Y_\\psi:\\quad x_1^5+x_2^5+x_3^5+x_4^5+x_5^5=5\\psi\\,x_1x_2x_3x_4x_5,$</p>\n<p>divided by a group with $5^3$ elements that multiplies the coordinates by fifth roots of unity, and with the singular points resolved. It has one parameter $\\psi$, so $h^{2,1}(Y)=1$, and in fact $h^{1,1}(Y)=101$. Greene and Plesser found this pair in 1990.</p>\n<p>In dimension $4$ there are $473\\,800\\,776$ reflexive polytopes up to a change of coordinates, as Kreuzer and Skarke found with a computer. In the plane there are only $16$.</p>\n<p><strong>A limit of the first form.</strong> There are Calabi–Yau threefolds with $h^{2,1}=0$. A mirror would need $h^{1,1}=0$. But a Kähler manifold has the form $\\omega$, so $h^{1,1}\\ge1$. Such an $X$ has no mirror among these manifolds, and one must look for it among other objects.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mirror-symmetry.html#hms\">Mirror symmetry</a> · Homological mirror symmetry (Kontsevich)</div>\n    <div><a href=\"./mirror-symmetry.html#syz\">Mirror symmetry</a> · Strominger–Yau–Zaslow fibrations</div>\n    <div><a href=\"./mirror-symmetry.html#quintic\">Mirror symmetry</a> · The quintic prediction</div>\n    <div><a href=\"./string-theory.html#string-dualities\">String theory</a> · T-duality and mirrors</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -45,45 +100,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "quintic",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"quintic\">\n<h2>2. The quintic prediction</h2>\n<p><strong>Worked example: the quintic threefold.</strong> The mirror-symmetric prediction of curve counts on $X = \\{F_5 = 0\\} \\subset \\mathbb{P}^4$ is one of the great worked examples in modern geometry — the rest of this section walks through it step by step.</p>\n\n<p>The first hard test of mirror symmetry is the <strong>quintic 3-fold</strong> $X = \\{F = 0\\} \\subset \\mathbb{P}^4$, where $F$ is a generic homogeneous quintic. It has $h^{1,1}(X) = 1$ and $h^{2,1}(X) = 101$, so its mirror $Y$ should have $h^{1,1}(Y) = 101$ and $h^{2,1}(Y) = 1$. Greene and Plesser identified $Y$ as a crepant resolution of the orbifold</p>\n\n$$Y \\;=\\; \\widetilde{ \\{x_1^5 + x_2^5 + x_3^5 + x_4^5 + x_5^5 - 5\\psi\\, x_1 x_2 x_3 x_4 x_5 = 0\\} / (\\mathbb{Z}/5)^3 }.$$\n\n<p>$Y$ is a one-parameter family in $\\psi$ — its single complex modulus matches the single Kähler modulus of $X$. <strong>Candelas, de la Ossa, Green, and Parkes (1991)</strong> computed periods on $Y$, applied the mirror map, and read off — by mirror symmetry — the genus-zero <strong>Gromov–Witten invariants</strong> $n_d$ of $X$: the (suitably weighted) number of degree-$d$ rational curves on the quintic.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "mirror-quintic-counts",
-          "params": {
-            "widgetId": "quintic-table-widget",
-            "title": "CdGP curve counts",
-            "hint": "Hover or click a row — these were predictions before they were theorems.",
-            "bodyMarkup": "  <table class=\"plain\" id=\"qt-table\">\n    <thead>\n      <tr><th>degree $d$</th><th>name</th><th>$n_d$ (CdGP)</th><th>status</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>1</td><td>lines</td><td>2,875</td><td>known classically (Schubert, 1879)</td></tr>\n      <tr><td>2</td><td>conics</td><td>609,250</td><td>Katz, 1986</td></tr>\n      <tr><td>3</td><td>twisted cubics</td><td>317,206,375</td><td>predicted by CdGP, 1991</td></tr>\n      <tr><td>4</td><td>quartics</td><td>242,467,530,000</td><td>predicted by CdGP, 1991</td></tr>\n      <tr><td>5</td><td>quintics</td><td>229,305,888,887,625</td><td>predicted by CdGP, 1991</td></tr>\n    </tbody>\n  </table>\n  <div class=\"row\">\n    <button id=\"qt-toggle\">show generating-function form</button>\n  </div>\n  <div class=\"readout\" id=\"qt-readout\">Click a row above to see what mirror symmetry was predicting.</div>\n  <p class=\"note\">All-degree genus-zero proof: <strong>Givental (1996)</strong> and independently <strong>Lian–Liu–Yau (1997)</strong>.</p>",
-            "sectionComment": "── Widget 2: CdGP curve-counts table ──────────────────────────────────",
-            "bodyScript": "  const tbl = document.getElementById(\"qt-table\");\n  const out = document.getElementById(\"qt-readout\");\n  const btn = document.getElementById(\"qt-toggle\");\n  if(!tbl || !out) return;\n  const explain = {\n    \"1\": \"2,875 lines on a generic quintic — Schubert proved this in 1879 using intersection theory in the Grassmannian Gr(2,5).\",\n    \"2\": \"609,250 conics — Katz computed this in 1986 by a substantial degeneration argument. Hard.\",\n    \"3\": \"317,206,375 twisted cubics — first computed by mirror symmetry. No classical proof at the time.\",\n    \"4\": \"242,467,530,000 quartic rational curves — only mirror symmetry could see this number in 1991.\",\n    \"5\": \"229,305,888,887,625 quintic rational curves — predictions extended to all degrees as a generating function.\"\n  };\n  tbl.querySelectorAll(\"tbody tr\").forEach(tr => {\n    tr.style.cursor = \"pointer\";\n    tr.addEventListener(\"click\", () => {\n      const d = tr.firstElementChild.textContent.trim();\n      out.textContent = explain[d] || \"\";\n    });\n  });\n  let showing = false;\n  btn.addEventListener(\"click\", () => {\n    showing = !showing;\n    if(showing){\n      out.textContent = \"F_0(q) = sum_d N_d q^d = 2875 q + (4876875/8) q^2 + ... where N_d = sum_{k|d} n_{d/k}/k^3 packages multiple covers; the integer BPS counts n_d are 2875, 609250, 317206375, ...\";\n      btn.textContent = \"show row-explanations\";\n    } else {\n      out.textContent = \"Click a row above to see what mirror symmetry was predicting.\";\n      btn.textContent = \"show generating-function form\";\n    }\n  });"
-          }
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The lines count $2{,}875$ was already known to 19th-century algebraic geometers (Schubert calculus). The conics count $609{,}250$ was a hard theorem of Katz in 1986. Everything from cubics on was completely out of reach until CdGP wrote down a generating function in five lines of physics-flavoured calculus and let the mirror map do the work.</p>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds — definition</a></li>\n    <li><a href=\"./calabi-yau-manifolds.html#hodge\">Calabi–Yau manifolds — Hodge numbers</a></li>\n    <li><a href=\"./calabi-yau-manifolds.html#mirror\">Calabi–Yau manifolds — mirror pair</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "ms-quintic-prediction",
-          "html": "<div class=\"quiz\" data-concept=\"ms-quintic-prediction\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mirror-symmetry.html#quintic\">Mirror symmetry</a> · The numbers of curves on the quintic</div>\n    <div><a href=\"./string-theory.html#string-dualities\">String theory</a> · T-duality and mirrors</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -92,35 +129,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gw\">\n<h2>3. A-model: Gromov–Witten invariants</h2>\n\n<p>The <strong>A-model on $(X, \\omega)$</strong> is a topological field theory built from <em>pseudo-holomorphic curves</em>: smooth maps $f \\colon \\Sigma_g \\to X$ from a genus-$g$ Riemann surface satisfying the Cauchy–Riemann equation</p>\n\n$$\\overline{\\partial}_J f \\;=\\; 0$$\n\n<p>for an almost-complex structure $J$ tame against $\\omega$. Stable maps in homology class $\\beta \\in H_2(X, \\mathbb{Z})$ form a <strong>moduli space</strong> $\\overline{\\mathcal{M}}_{g,n}(X, \\beta)$ — compactified by allowing nodal source curves. For a CY 3-fold, the virtual dimension at $g = 0$, $n = 0$ is</p>\n\n$$\\dim_{\\mathrm{vir}}\\, \\overline{\\mathcal{M}}_{0,0}(X, \\beta) \\;=\\; \\int_\\beta c_1(X) + (\\dim X - 3) \\;=\\; 0$$\n\n<p>(using $c_1(X) = 0$ for CY). So the integral of $1$ over <a href=\"./donaldson-thomas-and-gw-invariants.html#virtual-class\" data-auto-inline-link=\"1\" data-concept-id=\"dtgw-virtual-fundamental-class\" data-blurb=\"When a moduli space $M$ is not smooth — or has the wrong dimension — Behrend–Fantechi&#39;s virtual fundamental class $[M]^{\\mathrm{vir}} \\in A_{\\mathrm{vd}}(M)$ replaces $[M]$. The construction needs a perfect obstruction theory: a 2-term complex $E^\\bullet \\to \\mathbb{L}_M$ on $M$ whose hypercohomology computes deformations and obstructions. The virtual dimension $\\mathrm{vd} = \\mathrm{rk}(E^\\bullet)$ matches the expected dimension predicted by deformation theory. For CY3 ideal-sheaf moduli the obstruction theory is Serre-dual to the tangent complex, forcing $\\mathrm{vd} = 0$ — DT invariants are integers.\">the virtual fundamental class</a> is a number:</p>\n\n$$N_\\beta \\;=\\; \\int_{[\\overline{\\mathcal{M}}_{0,0}(X, \\beta)]^{\\mathrm{vir}}} 1 \\;\\in\\; \\mathbb{Q}.$$\n\n"
+          "html": "<section id=\"gw\">\n<h2>3. Counting curves</h2>\n<p>On the first side of the mirror, the one with sizes, we count curves. We take curves that are images of the sphere $\\mathbb P^1$, the <strong>rational curves</strong>. A map $\\mathbb P^1\\to\\mathbb P^n$ of degree $d$ consists of $n+1$ homogeneous polynomials of degree $d$ in two variables. How many of them lie in the hypersurface of an equation $F=0$ of degree $e$? Let us count parameters and conditions.</p>\n<ul>\n  <li>The polynomials have $(n+1)(d+1)$ coefficients. A common factor changes nothing, and the coordinate on $\\mathbb P^1$ can be changed in a family with $3$ parameters. So we have $(n+1)(d+1)-4$ parameters for the curve.</li>\n  <li>If we insert the polynomials into $F$, we get a polynomial of degree $ed$. All its $ed+1$ coefficients must be $0$.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "mirror-stable-map",
+          "slug": "dual-planes",
           "params": {
-            "widgetId": "gw-stable-map-widget",
-            "title": "Stable maps to $X$",
-            "hint": "A genus-zero source ($\\mathbb{P}^1$ or a chain of $\\mathbb{P}^1$s) with a curve class $\\beta$ on $X$.",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"gw-deg\">degree $d$:</label>\n    <input type=\"range\" id=\"gw-deg\" min=\"1\" max=\"5\" value=\"3\" step=\"1\" />\n    <span class=\"readout\" style=\"min-width:5em;text-align:center\" id=\"gw-deg-readout\">3</span>\n  </div>\n  <svg id=\"gw-svg\" viewBox=\"0 0 720 280\" width=\"720\" height=\"280\" aria-label=\"Stable map from a genus-zero curve to a Calabi–Yau\"></svg>\n  <p class=\"note\">Marked points on the source curve become insertion points; for $n = 0$ on a CY 3-fold the count $N_\\beta$ is a rational number, and the integer-valued <em>BPS counts</em> $n_\\beta$ extract the curve count via $\\sum_\\beta N_\\beta q^\\beta = \\sum_\\beta n_\\beta \\sum_{k \\ge 1} k^{-3} q^{k\\beta}$.</p>",
-            "sectionComment": "── Widget 3: Stable map from genus-zero curve to X ────────────────────",
-            "bodyScript": "  const svg = document.getElementById(\"gw-svg\");\n  const slider = document.getElementById(\"gw-deg\");\n  const ro = document.getElementById(\"gw-deg-readout\");\n  if(!svg || !slider) return;\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const d = parseInt(slider.value, 10);\n    ro.textContent = String(d);\n\n    // Source curve on the left: a bouquet of d copies of P^1 meeting at nodes\n    const cx = 150, cy = 140;\n    const r = 36;\n    for(let i = 0; i < d; i++){\n      const angle = (i / d) * 2 * Math.PI - Math.PI / 2;\n      const ox = cx + Math.cos(angle) * r * 1.2;\n      const oy = cy + Math.sin(angle) * r * 1.2;\n      const c = document.createElementNS(\"http://www.w3.org/2000/svg\", \"circle\");\n      c.setAttribute(\"cx\", ox);\n      c.setAttribute(\"cy\", oy);\n      c.setAttribute(\"r\", r);\n      c.setAttribute(\"fill\", \"none\");\n      c.setAttribute(\"stroke\", \"var(--cyan)\");\n      c.setAttribute(\"stroke-width\", 1.6);\n      svg.appendChild(c);\n    }\n    const lab1 = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    lab1.setAttribute(\"x\", cx);\n    lab1.setAttribute(\"y\", cy + 100);\n    lab1.setAttribute(\"text-anchor\", \"middle\");\n    lab1.setAttribute(\"font-size\", 13);\n    lab1.setAttribute(\"fill\", \"var(--mute)\");\n    lab1.textContent = \"source: chain of \" + d + \" copy\" + (d===1?\"\":\"s\") + \" of P^1\";\n    svg.appendChild(lab1);\n\n    // Arrow\n    const arrow = document.createElementNS(\"http://www.w3.org/2000/svg\", \"path\");\n    arrow.setAttribute(\"d\", \"M260 140 L420 140 M420 140 L408 134 M420 140 L408 146\");\n    arrow.setAttribute(\"stroke\", \"var(--mute)\");\n    arrow.setAttribute(\"fill\", \"none\");\n    arrow.setAttribute(\"stroke-width\", 1.6);\n    svg.appendChild(arrow);\n    const flab = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    flab.setAttribute(\"x\", 340);\n    flab.setAttribute(\"y\", 130);\n    flab.setAttribute(\"text-anchor\", \"middle\");\n    flab.setAttribute(\"font-size\", 13);\n    flab.setAttribute(\"font-style\", \"italic\");\n    flab.setAttribute(\"fill\", \"var(--mute)\");\n    flab.textContent = \"f, [f] = d · H\";\n    svg.appendChild(flab);\n\n    // Target X on the right: a generic blob with the image curve traced on it\n    const tx = 560, ty = 140;\n    const blob = document.createElementNS(\"http://www.w3.org/2000/svg\", \"path\");\n    blob.setAttribute(\"d\", \"M\" + (tx-90) + \" \" + (ty-30) + \" C \" + (tx-110) + \" \" + (ty+50) + \", \" + (tx-30) + \" \" + (ty+80) + \", \" + (tx+40) + \" \" + (ty+70) + \" C \" + (tx+110) + \" \" + (ty+60) + \", \" + (tx+120) + \" \" + (ty-20) + \", \" + (tx+70) + \" \" + (ty-60) + \" C \" + (tx+10) + \" \" + (ty-95) + \", \" + (tx-70) + \" \" + (ty-90) + \", \" + (tx-90) + \" \" + (ty-30) + \" Z\");\n    blob.setAttribute(\"fill\", \"var(--panel2)\");\n    blob.setAttribute(\"stroke\", \"var(--violet)\");\n    blob.setAttribute(\"stroke-width\", 1.5);\n    svg.appendChild(blob);\n\n    // Image curve: a wiggly path inside the blob, length scaling with d\n    const seg = \"M\" + (tx-60) + \" \" + (ty+30) + \" \";\n    let path = seg;\n    const turns = d;\n    for(let i = 1; i <= turns * 6; i++){\n      const t = i / (turns * 6);\n      const xx = tx - 60 + 120 * t;\n      const yy = ty + 30 - 50 * Math.sin(t * Math.PI * turns);\n      path += \"L \" + xx.toFixed(1) + \" \" + yy.toFixed(1) + \" \";\n    }\n    const img = document.createElementNS(\"http://www.w3.org/2000/svg\", \"path\");\n    img.setAttribute(\"d\", path);\n    img.setAttribute(\"fill\", \"none\");\n    img.setAttribute(\"stroke\", \"var(--yellow)\");\n    img.setAttribute(\"stroke-width\", 1.8);\n    svg.appendChild(img);\n\n    const lab2 = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    lab2.setAttribute(\"x\", tx);\n    lab2.setAttribute(\"y\", ty + 100);\n    lab2.setAttribute(\"text-anchor\", \"middle\");\n    lab2.setAttribute(\"font-size\", 13);\n    lab2.setAttribute(\"fill\", \"var(--mute)\");\n    lab2.textContent = \"target: CY 3-fold X\";\n    svg.appendChild(lab2);\n  }\n  slider.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-mi-balance",
+            "title": "Parameters and conditions",
+            "hint": "choose the space and the degrees",
+            "figure": "balance",
+            "controls": "<div class=\"row\" id=\"mi-n\" role=\"group\" aria-label=\"The space\"><span class=\"small\">space</span><button type=\"button\" data-v=\"3\">$\\mathbb P^3$</button><button type=\"button\" data-v=\"4\">$\\mathbb P^4$</button></div><div class=\"row\"><label for=\"mi-h\">$e$</label><input id=\"mi-h\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The degree e of the equation\"><span id=\"mi-h-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mi-c\">$d$</label><input id=\"mi-c\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The degree d of the curves\"><span id=\"mi-c-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The A-model depends only on the symplectic class $[\\omega]$ — varying $J$ does not change $N_\\beta$ — so all of A-model lives on the <strong>complexified Kähler moduli space</strong>. The generating function for the quintic is</p>\n\n$$F^{X}_{0}(q) \\;=\\; \\sum_{d \\ge 1} N_d \\, q^d, \\qquad N_d \\;=\\; \\sum_{k \\mid d} \\frac{n_{d/k}}{k^3} \\quad\\text{(Aspinwall–Morrison multi-cover formula),}$$\n\n$$N_1 \\;=\\; 2{,}875, \\qquad N_2 \\;=\\; 609{,}250 + \\tfrac{2{,}875}{8} \\;=\\; \\tfrac{4{,}876{,}875}{8}, \\qquad N_3 \\;=\\; 317{,}206{,}375 + \\tfrac{2{,}875}{27}, \\;\\;\\ldots$$\n\n<p>The integer BPS / Gopakumar–Vafa counts $n_d = 2{,}875,\\ 609{,}250,\\ 317{,}206{,}375,\\ \\ldots$ are what one usually quotes; the rational $N_d$ in the generating function package the multiple-cover contributions of the embedded curves.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#form\">Symplectic manifolds — symplectic form</a></li>\n    <li><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds — definition</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For the quintic the numbers balance for <em>each</em> degree $d$. So we expect finitely many rational curves of each degree, and we can ask how many. This is an expectation and not a proof. A smooth surface of degree $4$ in $\\mathbb P^3$ shows the danger: the count predicts no rational curves at all, but such surfaces do contain some.</p>\n<p>The way out is to define a number that is always correct. The maps $f:\\mathbb P^1\\to X$ of degree $d$, together with limits in which the sphere breaks into several spheres, form a compact space. Its expected dimension is $0$. It may have parts that are too large, but it has a <a href=\"./donaldson-thomas-and-gw-invariants.html#virtual-class\">virtual fundamental class</a> of the expected dimension, and this class has a degree. It is the <strong>Gromov–Witten invariant</strong> $N_d$. It does not change if we deform $X$. It depends only on the symplectic side of $X$.</p>\n<p>$N_d$ need not be a whole number. If $C$ is a smooth rational curve of degree $k$ that cannot be moved, not even to first order, and $d=mk$, then the maps that cover $C$ exactly $m$ times also count. Together they contribute $\\frac1{m^3}$. So we define numbers $n_k$ by</p>\n<p style=\"text-align:center\">$\\displaystyle N_d=\\sum_{k\\mid d}\\frac{n_k}{(d/k)^3} .$</p>\n<p>The sum is over all divisors $k$ of $d$. For example $N_1=n_1$ and $N_2=n_2+\\frac{n_1}8$. For the quintic and the degrees up to $9$, the $n_k$ are the true numbers of curves. In degree $10$ there is a small correction, because some rational curves of degree $5$ cross themselves. Ionel and Parker proved in 2018 that the $n_k$ are always whole numbers.</p>\n<p>What was known before 1990? $n_1=2875$ is the number of lines on a general quintic, and it goes back to Schubert in the 19th century. $n_2=609250$, the number of conics, was found by Katz in 1986. For the cubics nobody had an answer.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./donaldson-thomas-and-gw-invariants.html#gw-invariants\">Donaldson–Thomas &amp; Gromov–Witten invariants</a> · Gromov–Witten invariants</div>\n    <div><a href=\"./tropical-geometry.html#trop-applications\">Tropical geometry</a> · Mikhalkin's correspondence and mirror symmetry</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -129,7 +165,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#form\">Symplectic manifolds — symplectic form</a></li>\n    <li><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds — definition</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./donaldson-thomas-and-gw-invariants.html#gw-invariants\">Donaldson–Thomas &amp; Gromov–Witten invariants</a> · Gromov–Witten invariants</div>\n    <div><a href=\"./mirror-symmetry.html#quintic\">Mirror symmetry</a> · The numbers of curves on the quintic</div>\n    <div><a href=\"./tropical-geometry.html#trop-applications\">Tropical geometry</a> · Mikhalkin's correspondence and mirror symmetry</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -138,35 +194,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"periods\">\n<h2>4. B-model: periods and Picard–Fuchs</h2>\n\n<p>The <strong>B-model on $Y$</strong> is governed by the holomorphic 3-form $\\Omega \\in H^{3,0}(Y)$, unique up to scale. Choose a basis $\\gamma_1, \\dots, \\gamma_{2 + 2 h^{2,1}}$ of $H_3(Y, \\mathbb{Z})$. The <strong>periods</strong></p>\n\n$$\\Pi_i(t) \\;=\\; \\int_{\\gamma_i} \\Omega(t)$$\n\n<p>are <a href=\"./complex-analysis.html#holomorphic-function\" data-auto-inline-link=\"1\" data-concept-id=\"holomorphic-function\" data-blurb=\"Complex-differentiable on an open set; infinitely more rigid than real.\">holomorphic functions</a> on the complex-structure moduli space (parameter $t$). As $t$ varies, $\\Omega(t)$ moves inside the finite-dimensional space $H^3(Y, \\mathbb{C})$, so the periods satisfy a linear ODE with polynomial coefficients — the <strong>Picard–Fuchs equation</strong>. For the mirror quintic with deformation parameter $\\psi$ (and convenient variable $z = \\psi^{-5}$), the Picard–Fuchs operator is</p>\n\n$$\\mathcal{L} \\;=\\; \\theta^4 \\;-\\; 5z\\, (5\\theta + 1)(5\\theta + 2)(5\\theta + 3)(5\\theta + 4), \\qquad \\theta = z\\, \\tfrac{d}{dz}.$$\n\n"
+          "html": "<section id=\"periods\">\n<h2>4. Periods on the other side</h2>\n<p>On the second side of the mirror we do not count. We integrate. Take a Calabi–Yau manifold $Y$ with the volume form $\\Omega$ and a closed cycle $\\gamma$ of the right dimension. The integral $\\int_\\gamma\\Omega$ is called a <strong>period</strong>. If $Y$ changes with a parameter, its periods are functions of this parameter.</p>\n<p>The simplest case is again a torus: the elliptic curve $y^2=x(x-1)(x-\\lambda)$ with $\\Omega=\\frac{dx}{2y}$. It has two independent cycles. For $0\\lt\\lambda\\lt1$ its periods are $2K(\\lambda)$ and $2i\\,K(1-\\lambda)$, up to signs, with</p>\n<p style=\"text-align:center\">$\\displaystyle K(\\lambda)=\\int_0^{\\pi/2}\\frac{d\\theta}{\\sqrt{1-\\lambda\\sin^2\\theta}}=\\frac\\pi2\\left(1+\\frac\\lambda4+\\frac{9\\lambda^2}{64}+\\cdots\\right) .$</p>\n<p>$\\Omega$ is only determined up to a factor, so a single period has no meaning for the geometry. The quotient $t=\\frac{K(1-\\lambda)}{K(\\lambda)}$ has one. Take $a=K(1-\\lambda)$ and $b=K(\\lambda)$ as the sides of the torus, up to a common factor. Then $t=\\frac ab$, and by section 1 this is the <em>area</em> of the mirror. The figure shows both periods, their quotient $t$ and the number $q=e^{-\\pi t}$, which is small if the mirror is large.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "mirror-quintic-periods",
+          "slug": "dual-planes",
           "params": {
-            "widgetId": "periods-widget",
-            "title": "Periods of the mirror quintic",
-            "hint": "Slide $z$ to follow $\\Pi_0(z)$ around the moduli space.",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"pd-z\">$z$:</label>\n    <input type=\"range\" id=\"pd-z\" min=\"-5\" max=\"-3\" step=\"0.02\" value=\"-4\" />\n    <span class=\"readout\" style=\"min-width:7em;text-align:center\" id=\"pd-z-readout\">z = −10^−4.00</span>\n  </div>\n  <svg id=\"pd-svg\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\" aria-label=\"Periods of the mirror quintic as functions of z\"></svg>\n  <div class=\"readout\" id=\"pd-readout\"></div>\n  <p class=\"note\">$\\Pi_0(z) = \\sum_{n \\ge 0} \\frac{(5n)!}{(n!)^5}\\, z^n$ is the holomorphic period; the other three solutions involve $\\log z$ to powers $1, 2, 3$ — encoding the monodromy around the conifold and large-volume points.</p>",
-            "sectionComment": "── Widget 4: Periods of the mirror quintic ────────────────────────────",
-            "bodyScript": "  const svg = document.getElementById(\"pd-svg\");\n  const slider = document.getElementById(\"pd-z\");\n  const ro = document.getElementById(\"pd-z-readout\");\n  const out = document.getElementById(\"pd-readout\");\n  if(!svg || !slider) return;\n\n  // Holomorphic period as a series sum_{n=0}^N (5n)!/(n!)^5 z^n\n  // We render it on log scale of |z| with z swept negative to positive.\n  // Domain: log10|z| from -4 to 0; the conifold is at z = 5^{-5} ~ 0.00032.\n  function pi0(z, N){\n    let s = 0, a = 1;\n    for(let n = 0; n <= N; n++){\n      if(n > 0){\n        // a_n = a_{n-1} * (5n-4)(5n-3)(5n-2)(5n-1)(5n) / n^5\n        const num = (5*n-4)*(5*n-3)*(5*n-2)*(5*n-1)*(5*n);\n        a = a * num / Math.pow(n, 5);\n      }\n      s += a * Math.pow(z, n);\n      if(!isFinite(s)) return s;\n    }\n    return s;\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const exp = parseFloat(slider.value);\n    ro.textContent = \"z = −10^\" + exp.toFixed(2).replace(\"-\", \"−\");\n    const W = 720, H = 220;\n    // axes\n    const axx = document.createElementNS(\"http://www.w3.org/2000/svg\", \"line\");\n    axx.setAttribute(\"x1\", 60); axx.setAttribute(\"y1\", H - 30);\n    axx.setAttribute(\"x2\", W - 30); axx.setAttribute(\"y2\", H - 30);\n    axx.setAttribute(\"stroke\", \"var(--line)\");\n    svg.appendChild(axx);\n    const axy = document.createElementNS(\"http://www.w3.org/2000/svg\", \"line\");\n    axy.setAttribute(\"x1\", 60); axy.setAttribute(\"y1\", 20);\n    axy.setAttribute(\"x2\", 60); axy.setAttribute(\"y2\", H - 30);\n    axy.setAttribute(\"stroke\", \"var(--line)\");\n    svg.appendChild(axy);\n\n    // Plot over log10|z| in [-5, -3], the same range as the slider. The sum converges only for\n    // |z| < 5^-5 (log10 ≈ -3.49); past it a partial sum is meaningless, so nothing is drawn there.\n    const conifoldExp = Math.log10(Math.pow(5, -5));\n    const xMin = -5, xMax = -3;\n    const xToPx = e => 60 + ((e - xMin) / (xMax - xMin)) * (W - 100);\n    const samples = 80;\n    const vals = [];\n    for(let i = 0; i <= samples; i++){\n      const e = xMin + (xMax - xMin) * (i / samples);\n      const z = -Math.pow(10, e); // negative so series converges nicely\n      if(e >= conifoldExp - 0.02) continue;\n      const v = pi0(z, 60);\n      vals.push({e, v});\n    }\n    const finite = vals.filter(p => isFinite(p.v));\n    const vMin = Math.min(...finite.map(p => p.v));\n    const vMax = Math.max(...finite.map(p => p.v));\n    const yToPx = v => (H - 30) - ((v - vMin) / (vMax - vMin || 1)) * (H - 60);\n\n    let path = \"\";\n    finite.forEach((p, i) => {\n      path += (i === 0 ? \"M\" : \"L\") + xToPx(p.e).toFixed(1) + \" \" + yToPx(p.v).toFixed(1) + \" \";\n    });\n    const pathEl = document.createElementNS(\"http://www.w3.org/2000/svg\", \"path\");\n    pathEl.setAttribute(\"d\", path);\n    pathEl.setAttribute(\"fill\", \"none\");\n    pathEl.setAttribute(\"stroke\", \"var(--cyan)\");\n    pathEl.setAttribute(\"stroke-width\", 2);\n    svg.appendChild(pathEl);\n\n    // marker for current z\n    const cx = xToPx(exp);\n    const z = -Math.pow(10, exp);\n    const v = pi0(z, 60);\n    if(exp < conifoldExp - 0.02){\n      const cy = yToPx(v);\n      const c = document.createElementNS(\"http://www.w3.org/2000/svg\", \"circle\");\n      c.setAttribute(\"cx\", cx); c.setAttribute(\"cy\", cy); c.setAttribute(\"r\", 5);\n      c.setAttribute(\"fill\", \"var(--yellow)\");\n      svg.appendChild(c);\n      out.textContent = \"Π₀(−10^\" + exp.toFixed(2) + \") ≈ \" + v.toFixed(4)\n        + \"   (sum of (5n)!/(n!)⁵ zⁿ, truncated at n = 60)\";\n    } else {\n      out.textContent = \"The series diverges for |z| ≥ 5⁻⁵ ≈ 3.2 × 10⁻⁴, the conifold radius: Π₀ continues analytically past it, but not by this sum.\";\n    }\n\n    // Mark the radius of convergence |z| = 5^-5 (the conifold point itself is z = +5^-5, off this negative sweep)\n    const cf = document.createElementNS(\"http://www.w3.org/2000/svg\", \"line\");\n    cf.setAttribute(\"x1\", xToPx(conifoldExp)); cf.setAttribute(\"x2\", xToPx(conifoldExp));\n    cf.setAttribute(\"y1\", 20); cf.setAttribute(\"y2\", H - 30);\n    cf.setAttribute(\"stroke\", \"var(--pink)\");\n    cf.setAttribute(\"stroke-dasharray\", \"4 3\");\n    svg.appendChild(cf);\n    const cflab = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    cflab.setAttribute(\"x\", xToPx(conifoldExp) - 4);\n    cflab.setAttribute(\"text-anchor\", \"end\");\n    cflab.setAttribute(\"y\", 32);\n    cflab.setAttribute(\"font-size\", 11);\n    cflab.setAttribute(\"fill\", \"var(--pink)\");\n    cflab.textContent = \"|z| = 5⁻⁵ (conifold radius)\";\n    svg.appendChild(cflab);\n\n    // x-axis labels\n    [-5, -4, -3].forEach(e => {\n      const t = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n      t.setAttribute(\"x\", xToPx(e));\n      t.setAttribute(\"y\", H - 14);\n      t.setAttribute(\"text-anchor\", \"middle\");\n      t.setAttribute(\"font-size\", 11);\n      t.setAttribute(\"fill\", \"var(--mute)\");\n      t.textContent = \"10\" + (e === -5 ? \"⁻⁵\" : e === -4 ? \"⁻⁴\" : \"⁻³\");\n      svg.appendChild(t);\n    });\n    const xlab = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    xlab.setAttribute(\"x\", W / 2);\n    xlab.setAttribute(\"y\", H - 2);\n    xlab.setAttribute(\"text-anchor\", \"middle\");\n    xlab.setAttribute(\"font-size\", 12);\n    xlab.setAttribute(\"fill\", \"var(--mute)\");\n    xlab.textContent = \"|z|  (z swept along negative real axis)\";\n    svg.appendChild(xlab);\n  }\n  slider.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-mi-ratio",
+            "title": "The quotient of two periods",
+            "hint": "change $\\lambda$",
+            "figure": "ratio",
+            "controls": "<div class=\"row\"><label for=\"mi-l\">$\\lambda$</label><input id=\"mi-l\" type=\"range\" min=\"1\" max=\"39\" step=\"1\" value=\"12\" aria-label=\"The number lambda\"><span id=\"mi-l-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The <strong>mirror map</strong> $z \\mapsto q$ is defined by $q = \\exp\\!\\left(\\Pi_1(z)/\\Pi_0(z)\\right)$ where $\\Pi_1$ is the period with a single $\\log z$. Substituting the mirror map into the period quotient $\\Pi_2/\\Pi_0$ produces a series in $q$ which — by mirror symmetry — equals the genus-zero Gromov–Witten generating function on the A-side. <strong>This is the prediction</strong>: extract the coefficients, invert the multiple-cover formula, recover the BPS counts $n_d$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./calabi-yau-manifolds.html#period\">Calabi–Yau manifolds — period map</a></li>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-filtration\">Algebraic de Rham — Hodge filtration</a></li>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The function $\\lambda\\mapsto q$ is the <strong>mirror map</strong>. It translates the parameter of the complex side into the parameter of the symplectic side. Near $\\lambda=0$ the first period stays finite, and the second one grows like $-\\frac12\\log\\frac\\lambda{16}$. This is why $q$ begins with $\\frac\\lambda{16}$.</p>\n<p>Both periods solve the same differential equation $4\\lambda(1-\\lambda)w''+4(1-2\\lambda)w'-w=0$. Such an equation always exists: the classes of $\\Omega,\\Omega',\\Omega'',\\dots$ lie in a cohomology space of finite dimension, so there is a linear relation between them. It is called the <strong>Picard–Fuchs equation</strong>.</p>\n<p><strong>The mirror of the quintic.</strong> For $Y_\\psi$ we use the parameter $z=\\frac1{(5\\psi)^5}$. One period is an integral over a torus on which all $|x_i|$ are equal. It leads to the integral of</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac1{1-u},\\qquad u=\\frac{x_1^5+\\dots+x_5^5}{5\\psi\\,x_1x_2x_3x_4x_5},$</p>\n<p>over all angles. We expand it as $1+u+u^2+\\cdots$, and only terms in which all $x_i$ cancel have a mean value different from $0$. They occur in $u^{5n}$, when each $x_i^5$ is chosen $n$ times. There are $\\frac{(5n)!}{(n!)^5}$ ways to do this. So the period is</p>\n<p style=\"text-align:center\">$\\displaystyle w_0(z)=\\sum_{n\\ge0}\\frac{(5n)!}{(n!)^5}\\,z^n=1+120z+113400z^2+\\cdots$</p>\n<p>With $\\theta=z\\frac d{dz}$ it satisfies the Picard–Fuchs equation</p>\n<p style=\"text-align:center\">$\\displaystyle \\theta^4w=5z\\,(5\\theta+1)(5\\theta+2)(5\\theta+3)(5\\theta+4)\\,w .$</p>\n<p>To check this, note that $\\theta z^n=nz^n$. So the equation says $n^4c_n=5(5n-4)(5n-3)(5n-2)(5n-1)\\,c_{n-1}$, and this is the quotient of two neighbours in the series. The equation has order $4$ and four solutions. The second one contains a logarithm:</p>\n<p style=\"text-align:center\">$\\displaystyle w_1(z)=w_0(z)\\log z+770z+\\cdots$</p>\n<p>As before, the mirror map is the exponential of the quotient:</p>\n<p style=\"text-align:center\">$\\displaystyle q=e^{w_1/w_0}=z\\,(1+770z+\\cdots) .$</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mirror-symmetry.html#quintic\">Mirror symmetry</a> · The quintic prediction</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -175,7 +230,84 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./calabi-yau-manifolds.html#period\">Calabi–Yau manifolds — period map</a></li>\n    <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-filtration\">Algebraic de Rham — Hodge filtration</a></li>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mirror-symmetry.html#quintic\">Mirror symmetry</a> · The numbers of curves on the quintic</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "quintic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"quintic\">\n<h2>5. The prediction</h2>\n<p>Now both sides come together. On the symplectic side we put the numbers of curves into one series. Three hyperplanes meet the quintic $X$ in $5$ points. We correct this number by the curves that meet all three hyperplanes. A curve of degree $k$ meets each hyperplane in $k$ points, so it counts $k^3$ times. With its coverings it contributes</p>\n<p style=\"text-align:center\">$\\displaystyle k^3\\,(q^k+q^{2k}+q^{3k}+\\cdots)=\\frac{k^3q^k}{1-q^k},$</p>\n<p>and we get the series</p>\n<p style=\"text-align:center\">$\\displaystyle K(q)=5+\\sum_{k\\ge1}n_k\\,\\frac{k^3q^k}{1-q^k} .$</p>\n<p>On the complex side there is a function with the same role, and it follows from the periods alone. Candelas, de la Ossa, Green and Parkes computed it in 1991:</p>\n<div class=\"ok\"><strong>Theorem (the mirror theorem for the quintic).</strong> With the mirror map $q=q(z)$\n<p style=\"text-align:center\">$\\displaystyle K(q)=\\frac5{(1-5^5z)\\,w_0(z)^2}\\left(\\frac{d\\log z}{d\\log q}\\right)^3 .$</p></div>\n<p><strong>The number of lines.</strong> We compute both sides up to the first power. From $\\log q=\\log z+770z+\\cdots$ we get $\\frac{d\\log q}{d\\log z}=1+770z+\\cdots$. So the factors are</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac1{1-5^5z}=1+3125z+\\cdots,\\qquad \\frac1{w_0^2}=1-240z+\\cdots,\\qquad \\left(\\frac{d\\log z}{d\\log q}\\right)^3=1-2310z+\\cdots$</p>\n<p>Together this is $5\\bigl(1+(3125-240-2310)z+\\cdots\\bigr)=5+2875z+\\cdots$. In this order $z$ and $q$ are equal. So $n_1=2875$, the number of lines! No geometry of lines was used.</p>\n<p>For higher degrees one needs more terms of the series, and the coefficient of $q^d$ is $\\sum_{k\\mid d}k^3n_k$. The figure shows it. Before we can read off $n_d$, we must remove what curves of smaller degrees contribute with their coverings.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "dual-planes",
+          "params": {
+            "widgetId": "w-mi-peel",
+            "title": "Remove the smaller degrees",
+            "hint": "choose $d$ and tap a blue box to remove it",
+            "figure": "peel",
+            "controls": "<div class=\"row\"><label for=\"mi-d\">$d$</label><input id=\"mi-d\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The degree d\"><span id=\"mi-d-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In this way we get</p>\n<p style=\"text-align:center\">$\\displaystyle n_1=2875,\\quad n_2=609250,\\quad n_3=317206375,\\quad n_4=242467530000,\\ \\dots$</p>\n<p>For the cubics the physicists had a competitor. The mathematicians Ellingsrud and Strømme had computed $n_3$ with a computer, and their number was different. Then they found an error in their program. The corrected result was $317206375$.</p>\n<p>The formula was a prediction, because nobody knew why the two sides are equal. Givental in 1996 and Lian, Liu and Yau in 1997 gave proofs. They work directly with the space of maps into $\\mathbb P^4$ and its symmetries, and do not use the mirror $Y$ as a space.</p>\n<p>One question remains. $n_d$ comes from the numbers $N_d$. Does a general quintic really have only finitely many rational curves of each degree? This is <em>Clemens' conjecture</em>. It is known for small degrees and open in general.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ms-quintic-prediction",
+          "html": "<div class=\"quiz\" data-concept=\"ms-quintic-prediction\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -184,31 +316,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hms\">\n<h2>5. Homological mirror symmetry</h2>\n\n<p>Hodge-number swaps and curve-count predictions are <em>numerical</em> mirror symmetry. <strong>Kontsevich (ICM 1994)</strong> proposed a vastly stronger structural form:</p>\n\n$$\\boxed{\\, D^b\\mathrm{Coh}(X) \\;\\;\\cong\\;\\; D^\\pi \\mathrm{Fuk}(Y) \\,}$$\n\n<p>as triangulated (or more precisely $A_\\infty$-) categories. The B-side is the <strong>bounded derived category of coherent sheaves</strong> on $X$ — see <a href=\"./derived-categories.html#d-coh\">Derived categories §$D^b\\mathrm{Coh}(X)$</a>. The A-side is the <strong>(split-closed) Fukaya category</strong> of $Y$, whose objects are Lagrangian submanifolds equipped with brane data (orientation, spin structure, grading, local system) and whose morphism complexes are <em>Lagrangian intersection Floer cohomologies</em>:</p>\n\n$$\\Hom_{\\mathrm{Fuk}}(L_0, L_1) \\;=\\; CF^*(L_0, L_1), \\quad d \\;=\\; \\text{count of pseudo-holomorphic strips.}$$\n\n\n<p>The simplest case can be checked by counting. Let $X$ be an elliptic curve and $L$ a line bundle of degree 1. Its mirror $Y$ is a flat torus, and a stable sheaf of rank $r$ and degree $d$ goes to a closed straight line of direction $(r,d)$, carrying a flat connection. The dimension of all maps between two sheaves, in all degrees, is then the number of points where their lines cross.</p>\n\n"
+          "html": "<section id=\"hms\">\n<h2>6. Lines and vector bundles</h2>\n<p>Numbers that agree are a sign of something deeper. In 1994 Kontsevich proposed what it is: not only numbers, but whole categories agree.</p>\n<ul>\n  <li>On the complex side take $X$ with its vector bundles and, more generally, its coherent sheaves and complexes of them. They form <a href=\"./derived-categories.html#d-coh\">the derived category $D^b\\mathrm{Coh}(X)$</a>.</li>\n  <li>On the symplectic side take $Y$ with its <strong>Lagrangian submanifolds</strong>. These are submanifolds of half the dimension on which $\\omega$ is $0$. Each carries a flat connection, that is, a phase for each closed loop. The maps between two of them come from the points where they meet. This is the <strong>Fukaya category</strong> $\\mathrm{Fuk}(Y)$.</li>\n</ul>\n<div class=\"ok\"><strong>Homological mirror symmetry (conjecture, Kontsevich 1994).</strong> If $X$ and $Y$ are mirrors, then\n<p style=\"text-align:center\">$\\displaystyle D^b\\mathrm{Coh}(X)\\ \\cong\\ D^\\pi\\mathrm{Fuk}(Y) .$</p></div>\n<p>Here $D^\\pi$ means that we also allow complexes of Lagrangian submanifolds and their direct summands. For a torus we can see it. Let $X$ be an elliptic curve. Its mirror $Y$ is a flat torus. On a surface each curve is Lagrangian, and the important ones are the closed straight lines. A vector bundle on $X$ has a rank $r$ and a degree $d$. If it is stable, it goes to a line with the direction $(r,d)$.</p>\n<p>In the figure the square with glued sides is $Y$. Count the points where the two lines cross.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "mirror-hms-pairing",
+          "slug": "dual-planes",
           "params": {
-            "widgetId": "hms-widget",
-            "title": "Counting maps by crossing lines",
-            "hint": "how many maps are there between two bundles? count where their mirror lines cross",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"hms-e1\">$E_1$ (cyan)</label><select id=\"hms-e1\"></select>\n    <label for=\"hms-e2\">$E_2$ (yellow)</label><select id=\"hms-e2\"></select>\n    <label for=\"hms-k\">tensor both by $L^k$, $k=$ <output id=\"hms-kv\">0</output></label><input id=\"hms-k\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\">\n  </div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start\">\n    <svg id=\"hms-svg\" viewBox=\"0 0 340 340\" width=\"340\" height=\"340\" style=\"flex:0 1 340px\"><title>A square torus with two closed curves, the mirrors of the two chosen objects</title></svg>\n    <div id=\"hms-teach\" style=\"flex:1 1 280px\"></div>\n  </div>",
-            "sectionComment": "── Widget 5: HMS on an elliptic curve, Ext dimensions as line crossings ──",
-            "bodyScript": "  // Polishchuk–Zaslow: on an elliptic curve X, a stable object of rank r and degree d goes to a closed\n  // geodesic of direction (r, d) on the square torus Y = R²/Z². Everything drawn and counted is on Y.\n  const svg = $('#hms-svg'), e1 = $('#hms-e1'), e2 = $('#hms-e2'), kIn = $('#hms-k'), kOut = $('#hms-kv');\n  // p: a point the line passes through; it only separates lines, generic so that no crossing sits on the square's edge.\n  const OBJ = [\n    {opt:'L⁻¹, degree −1', r:1, d:-1, p:[0,0.17]},\n    {opt:'𝒪, the trivial bundle', r:1, d:0, p:[0,0.29]},\n    {opt:'L, degree 1', r:1, d:1, p:[0,0.13]},\n    {opt:'L², degree 2', r:1, d:2, p:[0,0.08]},\n    {opt:'L³, degree 3', r:1, d:3, p:[0,0.21]},\n    {opt:'V, stable of rank 2, degree 1', r:2, d:1, p:[0,0.37]},\n    {opt:'skyscraper at x', r:0, d:1, p:[0.34,0]},\n    {opt:'skyscraper at another point y', r:0, d:1, p:[0.71,0]}\n  ];\n  for(const s of [e1,e2]) OBJ.forEach((o,i)=>{ const q = document.createElement('option'); q.value = i; q.textContent = o.opt; s.appendChild(q); });\n  e1.value = 1; e2.value = 4;\n  const S = 300, M = 20, X = x => M + x*S, Y = y => M + S - y*S, mod1 = v => ((v % 1) + 1) % 1;\n  const at = (s) => { const o = OBJ[+s.value], k = +kIn.value; return {r:o.r, d:o.d + k*o.r, p:o.p, i:+s.value}; };\n  function name(o){\n    if(o.r === 0) return '\\\\mathcal O_' + (o.i === 6 ? 'x' : 'y');\n    if(o.r === 1) return o.d === 0 ? '\\\\mathcal O' : o.d === 1 ? 'L' : 'L^{' + o.d + '}';\n    const m = (o.d - 1)/2; return m === 0 ? 'V' : 'V\\\\otimes L' + (m === 1 ? '' : '^{' + m + '}');\n  }\n  // Crossings on the torus, found from the two drawn curves. Different directions: p + t·v meets the other\n  // line where t·(v×w) + (p−q)×w is an integer. The same curve twice: Floer theory first pushes one copy\n  // off by a Hamiltonian isotopy, drawn as a wave with zero net area, which meets the line twice.\n  const cross = (a,b) => a[0]*b[1] - a[1]*b[0];\n  function crossings(a,b){\n    const v = [a.r,a.d], w = [b.r,b.d], D = cross(v,w), pts = [];\n    if(D !== 0){\n      const c = cross([a.p[0]-b.p[0], a.p[1]-b.p[1]], w);\n      for(let n = Math.ceil(Math.min(c, c + D)) - 1; n <= Math.max(c, c + D) + 1; n++){\n        const t = (n - c)/D;\n        if(t >= 0 && t < 1) pts.push([mod1(a.p[0] + t*v[0]), mod1(a.p[1] + t*v[1])]);\n      }\n    } else if(a.i === b.i) for(const t of WAVE0) pts.push([mod1(a.p[0] + t*v[0]), mod1(a.p[1] + t*v[1])]);\n    return pts;\n  }\n  const PH = 0.15, WAVE0 = [PH, PH + 0.5];\n  const el = (n,a) => { const e = SVG(n,a); svg.appendChild(e); return e; };\n  // The curve in unit pieces, broken where it leaves the square.\n  function curve(o, wave, hue){\n    const N = 480, len = Math.hypot(o.r,o.d) || 1, nx = -o.d/len, ny = o.r/len;\n    let dstr = '', last = null;\n    for(let j = 0; j <= N; j++){\n      const t = j/N, h = wave ? 0.05*Math.sin(2*Math.PI*(t - PH)) : 0;\n      const x = mod1(o.p[0] + t*o.r + h*nx), y = mod1(o.p[1] + t*o.d + h*ny);\n      const jump = !last || Math.abs(x - last[0]) > 0.5 || Math.abs(y - last[1]) > 0.5;\n      dstr += (jump ? 'M' : 'L') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1);\n      last = [x,y];\n    }\n    el('path',{d:dstr,fill:'none',stroke:hue,'stroke-width':2.6});\n  }\n  let shown = false;\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const a = at(e1), b = at(e2);\n    el('rect',{x:M,y:M,width:S,height:S,fill:'var(--inset)',stroke:'var(--mute)','stroke-width':1.5});\n    // identification marks: opposite sides are glued\n    for(const y of [M,M+S]) el('path',{d:'M'+(M+S/2-5)+' '+(y-5)+'l7 5l-7 5',fill:'none',stroke:'var(--mute)','stroke-width':1.6});\n    for(const x of [M,M+S]) for(const q of [0,6]) el('path',{d:'M'+(x-5)+' '+(M+S/2+5+q)+'l5 -7l5 7',fill:'none',stroke:'var(--mute)','stroke-width':1.6});\n    curve(a, false, 'var(--cyan)'); curve(b, a.i === b.i, 'var(--yellow)');\n    if(shown) crossings(a,b).forEach((q,j)=>{\n      el('circle',{cx:X(q[0]),cy:Y(q[1]),r:9,fill:'var(--pink)',stroke:'var(--panel)','stroke-width':1.5});\n      el('text',{x:X(q[0]),y:Y(q[1])+4.5,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'var(--on-accent)'}).textContent = j + 1;\n    });\n    kOut.textContent = kIn.value;\n  }\n  // The B-side count, from Riemann–Roch and stability, independent of the picture.\n  function algebra(a,b){\n    const chi = a.r*b.d - b.r*a.d;\n    if(chi === 0) return a.i === b.i\n      ? {n:2, why:'$\\\\operatorname{Hom}(E,E)=\\\\mathbb C$ and $\\\\operatorname{Ext}^1(E,E)=\\\\mathbb C$. The two copies are pushed apart by a wave enclosing no net area, so they still cross twice.'}\n      : {n:0, why:'the two points are different, so there are no maps in any degree, and the parallel lines never meet.'};\n    return {n:Math.abs(chi), why:'Riemann–Roch gives $\\\\chi=r_1d_2-r_2d_1=' + chi + '$, ' + (chi > 0 ? 'all of it maps $E_1\\\\to E_2$ (degree 0).' : 'all of it in $\\\\operatorname{Ext}^1$ (degree 1).')};\n  }\n  const prompt = () => 'How big is $\\\\operatorname{Ext}^*(E_1,E_2)$, all degrees together, for $E_1=' + name(at(e1)) + '$ and $E_2=' + name(at(e2)) + '$?';\n  function explain(n){\n    const g = algebra(at(e1), at(e2));\n    return '<strong>' + n + ' crossing' + (n === 1 ? '' : 's') + (g.n === n ? ', dimension ' + g.n : '; the algebra gives ' + g.n) + '.</strong> On the sheaf side, ' + g.why;\n  }\n  const ask = MVTeach.commit('#hms-teach', {\n    prompt: prompt(),\n    options: [0,1,2,3,4,5].map(v=>({value:v, label:String(v)})),\n    answer: () => crossings(at(e1), at(e2)).length,\n    explain,\n    onReveal: () => { shown = true; draw(); },\n    onHide: () => { shown = false; draw(); }\n  });\n  function changed(){ kIn.value = 0; ask.reset(); ask.setPrompt(prompt()); draw(); }\n  e1.addEventListener('change', changed); e2.addEventListener('change', changed);\n  // Tensoring by L^k shears both lines together, so a revealed count stays on show and does not change.\n  kIn.addEventListener('input', ()=>{ ask.setPrompt(prompt()); draw(); });\n  draw();"
+            "widgetId": "w-mi-crossing",
+            "title": "Two lines on the mirror torus",
+            "hint": "choose two directions",
+            "figure": "crossing",
+            "controls": "<div class=\"row\"><label for=\"mi-e\">yellow</label><input id=\"mi-e\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The yellow direction\"><span id=\"mi-e-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mi-f\">blue</label><input id=\"mi-f\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The blue direction\"><span id=\"mi-f-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>On a Calabi–Yau threefold the same dictionary comes from the SYZ picture, where $X$ and $Y$ fibre over one base $B$ by dual 3-tori:</p>\n<ul>\n  <li>a skyscraper sheaf $\\mathcal{O}_x$ goes to the fibre of $Y$ over the image of $x$, with a flat connection fixed by where $x$ sits in its own fibre;</li>\n  <li>the structure sheaf $\\mathcal{O}_X$ goes to the zero section of $Y \\to B$;</li>\n  <li>tensoring by a line bundle goes to a translation along the fibres of $Y$, which carries the zero section to another Lagrangian section.</li>\n</ul>\n\n<p>Numerical consequences fall out: $\\dim \\Hom^*(\\mathcal{O}_x, \\mathcal{O}_x) = 1 + 3 + 3 + 1 = 8$ (Koszul) matches $\\dim HF^*(L, L) = \\dim H^*(T^3) = 2^3 = 8$ for $L = T^3$ (the Lagrangian self-Floer cohomology of an unobstructed torus reduces to its singular cohomology), and the Euler pairing on $K^0(D^b\\mathrm{Coh}(X))$ matches the symplectic intersection form on $H_3(Y, \\mathbb{Z})$. <strong>Proven cases</strong>: elliptic curves (Polishchuk–Zaslow), abelian varieties (Fukaya, Kontsevich–Soibelman), the quartic K3 (Seidel), the quintic 3-fold (Sheridan), toric Fano varieties (Abouzaid, Fang–Liu–Treumann–Zaslow), and many more. HMS is now a central organizing principle in symplectic topology and derived algebraic geometry.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./derived-categories.html#d-coh\">Derived categories — D^b(Coh X) and Fourier–Mukai</a></li>\n    <li><a href=\"./symplectic-manifolds.html#lagrangian\">Symplectic manifolds — Lagrangian submanifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Two lines with the directions $(r,d)$ and $(r',d')$ cross in $|rd'-dr'|$ points. On the other side the theorem of Riemann and Roch gives the same number: if $\\frac dr\\lt\\frac{d'}{r'}$, then the space of maps $E\\to E'$ between stable bundles has the dimension $rd'-dr'$.</p>\n<p>Some lines have a special meaning.</p>\n<ul>\n  <li>The horizontal line $(1,0)$ belongs to the trivial line bundle $\\mathcal O_X$.</li>\n  <li>The line $(1,d)$ belongs to a line bundle of degree $d$. For $d\\ge1$ it crosses the horizontal line $d$ times. This is the dimension of the space of sections of the bundle.</li>\n  <li>The vertical line $(0,1)$ belongs to a <em>point</em> $x$ of $X$, or more exactly to its skyscraper sheaf $\\mathcal O_x$, which lives only at $x$.</li>\n</ul>\n<p>We must not confuse the first and the last one: $\\mathcal O_X$ lives on the whole curve, $\\mathcal O_x$ only at one point. There are as many vertical lines with a phase as points: the position of the line is one real number and the phase is another one, and together they are a point of $X$.</p>\n<p>Even the composition of maps can be seen. For three lines one counts triangles between them, and each triangle has the weight $e^{-\\text{area}}$ in suitable units. The areas of the triangles that wrap around the torus grow like squares, and the sums of the weights are <a href=\"./theta-functions.html#def\">theta functions</a>. These are exactly the sections of line bundles on $X$.</p>\n<p><strong>What is proved?</strong> Polishchuk and Zaslow proved the case of elliptic curves, Seidel the quartic surface in $\\mathbb P^3$, and Sheridan the quintic threefold and hypersurfaces of degree $n$ in $\\mathbb P^{n-1}$. In 2024 Ganatra, Hanlon, Hicks, Pomerleano and Sheridan proved it for many of the pairs of Batyrev. In general it is open.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -217,7 +352,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./derived-categories.html#d-coh\">Derived categories — D^b(Coh X) and Fourier–Mukai</a></li>\n    <li><a href=\"./symplectic-manifolds.html#lagrangian\">Symplectic manifolds — Lagrangian submanifolds</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mirror-symmetry.html#syz\">Mirror symmetry</a> · Dual torus fibrations (Strominger–Yau–Zaslow)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -226,35 +377,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"syz\">\n<h2>6. Strominger–Yau–Zaslow fibrations</h2>\n\n<p>HMS gives an equivalence of categories. <strong>Strominger, Yau, and Zaslow (1996)</strong> went the other direction and proposed a <em>geometric mechanism</em>. Their conjecture: a CY 3-fold $X$ admits a <strong>special-Lagrangian $T^3$-fibration</strong></p>\n\n$$\\pi \\colon X \\;\\to\\; B$$\n\n<p>over a real 3-dimensional base $B$. The smooth fibres $T^3_b = \\pi^{-1}(b)$ are 3-tori, Lagrangian (so $\\omega|_{T^3_b} = 0$), and <em>special</em> in McLean's sense (calibrated by $\\mathrm{Re}\\,\\Omega$). The mirror $Y$ is the <strong>dual fibration</strong></p>\n\n$$\\check\\pi \\colon Y \\;\\to\\; B, \\qquad Y_b \\;=\\; \\Hom(T^3_b, U(1)) \\;\\cong\\; \\check T^3_b.$$\n\n"
+          "html": "<section id=\"syz\">\n<h2>7. A space made of tori</h2>\n<p>How can we <em>construct</em> the mirror of a given $X$? Strominger, Yau and Zaslow found an answer in 1996, and it needs only one idea from the last section.</p>\n<p>A point $x$ of $X$ belongs to a Lagrangian submanifold $L$ of $Y$ with a phase for each loop. So $X$ itself is the space of all these pairs. Let the dimension be $3$. The points of $X$ form a family with $3$ complex, so $6$ real parameters. How many parameters does $L$ have?</p>\n<ul>\n  <li>The phases give one parameter for each independent loop of $L$, so $b_1(L)$ parameters.</li>\n  <li>If $L$ is <strong>special</strong>, which means that also $\\operatorname{Im}\\Omega$ is $0$ on $L$, then the positions of $L$ form a family with $b_1(L)$ parameters. This is a theorem of McLean.</li>\n</ul>\n<p>Together these are $2b_1(L)$, so $b_1(L)=3$. A torus $T^3$ has three independent loops. And it fits in another way: the maps from $\\mathcal O_x$ to itself in all degrees have the dimension $1+3+3+1=8$, and so has the cohomology of $T^3$.</p>\n<div class=\"ok\"><strong>Conjecture (Strominger, Yau, Zaslow 1996).</strong> $X$ and its mirror $Y$ are both filled by special Lagrangian tori over the same base $B$. Over a general point of $B$ the torus in $Y$ is dual to the torus in $X$: its points are the choices of phases for the loops of the other.</div>\n<p>This is section 1 again. There the base was one circle, and we replaced each circle over it by its dual, of the length $\\frac1b$.</p>\n<p><strong>Singular fibres.</strong> If the base $B$ is a sphere, some tori must be singular. In complex dimension $2$, for <a href=\"./calabi-yau-manifolds.html#examples\">K3 surfaces</a>, we can see how. Over a sphere $B$ we have tori with two loops. At a singular point of $B$ one loop shrinks to a point. If we walk once around this point, the loops come back changed: a multiple of the shrinking loop is added to the other. This is a <strong>shear</strong>. Let us describe loops by pairs of whole numbers. In the figure each step goes around one more singular point, and the shear is $A$ or $B$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "mirror-syz-fibration",
+          "slug": "dual-planes",
           "params": {
-            "widgetId": "syz-widget",
-            "title": "Dual torus fibration",
-            "hint": "Drag the slider to wander along the base; watch the fibre and its dual.",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"syz-b\">base point $b$:</label>\n    <input type=\"range\" id=\"syz-b\" min=\"0\" max=\"100\" step=\"1\" value=\"40\" />\n    <span class=\"readout\" style=\"min-width:5em;text-align:center\" id=\"syz-b-readout\">b = 0.40</span>\n  </div>\n  <svg id=\"syz-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\" aria-label=\"SYZ dual T^3-fibration over a base\"></svg>\n  <p class=\"note\">At <em>discriminant points</em> the fibre degenerates; SYZ's deepest content is how to glue across these singular fibres. Gross–Siebert reformulated the whole conjecture in terms of integral-affine bases with prescribed singularities and tropical curves filling the role of holomorphic curves.</p>",
-            "sectionComment": "── Widget 6: SYZ dual T^3 fibration over a base ───────────────────────",
-            "bodyScript": "  const svg = document.getElementById(\"syz-svg\");\n  const slider = document.getElementById(\"syz-b\");\n  const ro = document.getElementById(\"syz-b-readout\");\n  if(!svg || !slider) return;\n\n  function drawTorus(cx, cy, r, R, twist, color){\n    // Schematic torus: two ellipses + a slight phase-twist line\n    const e1 = document.createElementNS(\"http://www.w3.org/2000/svg\", \"ellipse\");\n    e1.setAttribute(\"cx\", cx); e1.setAttribute(\"cy\", cy);\n    e1.setAttribute(\"rx\", R); e1.setAttribute(\"ry\", R * 0.4);\n    e1.setAttribute(\"fill\", \"none\");\n    e1.setAttribute(\"stroke\", color);\n    e1.setAttribute(\"stroke-width\", 1.6);\n    svg.appendChild(e1);\n    const e2 = document.createElementNS(\"http://www.w3.org/2000/svg\", \"ellipse\");\n    e2.setAttribute(\"cx\", cx); e2.setAttribute(\"cy\", cy);\n    e2.setAttribute(\"rx\", R * 0.55); e2.setAttribute(\"ry\", R * 0.18);\n    e2.setAttribute(\"fill\", \"none\");\n    e2.setAttribute(\"stroke\", color);\n    e2.setAttribute(\"stroke-width\", 1.2);\n    svg.appendChild(e2);\n    // Twist marker — a small dot at angle \"twist\"\n    const tx = cx + R * Math.cos(twist);\n    const ty = cy + R * 0.4 * Math.sin(twist);\n    const dot = document.createElementNS(\"http://www.w3.org/2000/svg\", \"circle\");\n    dot.setAttribute(\"cx\", tx); dot.setAttribute(\"cy\", ty);\n    dot.setAttribute(\"r\", 4);\n    dot.setAttribute(\"fill\", color);\n    svg.appendChild(dot);\n  }\n\n  function drawBase(){\n    // base segment with a dashed line of fibres and discriminant markers\n    const y = 270;\n    const ln = document.createElementNS(\"http://www.w3.org/2000/svg\", \"line\");\n    ln.setAttribute(\"x1\", 80); ln.setAttribute(\"x2\", 640);\n    ln.setAttribute(\"y1\", y); ln.setAttribute(\"y2\", y);\n    ln.setAttribute(\"stroke\", \"var(--mute)\");\n    ln.setAttribute(\"stroke-width\", 2);\n    svg.appendChild(ln);\n    // discriminant points\n    [200, 360, 520].forEach(x => {\n      const c = document.createElementNS(\"http://www.w3.org/2000/svg\", \"circle\");\n      c.setAttribute(\"cx\", x); c.setAttribute(\"cy\", y);\n      c.setAttribute(\"r\", 4);\n      c.setAttribute(\"fill\", \"var(--pink)\");\n      svg.appendChild(c);\n    });\n    const lab = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    lab.setAttribute(\"x\", 360); lab.setAttribute(\"y\", 295);\n    lab.setAttribute(\"text-anchor\", \"middle\");\n    lab.setAttribute(\"font-size\", 12);\n    lab.setAttribute(\"fill\", \"var(--mute)\");\n    lab.textContent = \"base B (discriminant points where fibre degenerates: pink)\";\n    svg.appendChild(lab);\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = parseFloat(slider.value) / 100;\n    ro.textContent = \"b = \" + t.toFixed(2);\n    drawBase();\n    const bx = 80 + t * 560;\n    // Mark the chosen point\n    const m = document.createElementNS(\"http://www.w3.org/2000/svg\", \"circle\");\n    m.setAttribute(\"cx\", bx); m.setAttribute(\"cy\", 270);\n    m.setAttribute(\"r\", 6);\n    m.setAttribute(\"fill\", \"var(--yellow)\");\n    svg.appendChild(m);\n\n    // Two fibres above the base point\n    drawTorus(220, 110, 0, 70, t * 2 * Math.PI, \"var(--blue)\");\n    drawTorus(500, 110, 0, 70, -t * 2 * Math.PI, \"var(--violet)\");\n\n    // Connecting strokes\n    const c1 = document.createElementNS(\"http://www.w3.org/2000/svg\", \"line\");\n    c1.setAttribute(\"x1\", 220); c1.setAttribute(\"y1\", 165);\n    c1.setAttribute(\"x2\", bx); c1.setAttribute(\"y2\", 270);\n    c1.setAttribute(\"stroke\", \"var(--blue)\");\n    c1.setAttribute(\"stroke-dasharray\", \"3 3\");\n    svg.appendChild(c1);\n    const c2 = document.createElementNS(\"http://www.w3.org/2000/svg\", \"line\");\n    c2.setAttribute(\"x1\", 500); c2.setAttribute(\"y1\", 165);\n    c2.setAttribute(\"x2\", bx); c2.setAttribute(\"y2\", 270);\n    c2.setAttribute(\"stroke\", \"var(--violet)\");\n    c2.setAttribute(\"stroke-dasharray\", \"3 3\");\n    svg.appendChild(c2);\n\n    // Labels\n    const l1 = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    l1.setAttribute(\"x\", 220); l1.setAttribute(\"y\", 30);\n    l1.setAttribute(\"text-anchor\", \"middle\");\n    l1.setAttribute(\"font-size\", 14);\n    l1.setAttribute(\"font-weight\", 600);\n    l1.setAttribute(\"fill\", \"var(--blue)\");\n    l1.textContent = \"X: fibre T^3_b\";\n    svg.appendChild(l1);\n    const l2 = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    l2.setAttribute(\"x\", 500); l2.setAttribute(\"y\", 30);\n    l2.setAttribute(\"text-anchor\", \"middle\");\n    l2.setAttribute(\"font-size\", 14);\n    l2.setAttribute(\"font-weight\", 600);\n    l2.setAttribute(\"fill\", \"var(--violet)\");\n    l2.textContent = \"Y: dual fibre T̆^3_b\";\n    svg.appendChild(l2);\n\n    // T-duality arrow between\n    const a = document.createElementNS(\"http://www.w3.org/2000/svg\", \"path\");\n    a.setAttribute(\"d\", \"M300 110 L420 110 M420 110 L410 105 M420 110 L410 115 M300 110 L310 105 M300 110 L310 115\");\n    a.setAttribute(\"stroke\", \"var(--cyan)\");\n    a.setAttribute(\"fill\", \"none\");\n    a.setAttribute(\"stroke-width\", 1.5);\n    svg.appendChild(a);\n    const at = document.createElementNS(\"http://www.w3.org/2000/svg\", \"text\");\n    at.setAttribute(\"x\", 360); at.setAttribute(\"y\", 100);\n    at.setAttribute(\"text-anchor\", \"middle\");\n    at.setAttribute(\"font-size\", 12);\n    at.setAttribute(\"font-style\", \"italic\");\n    at.setAttribute(\"fill\", \"var(--cyan)\");\n    at.textContent = \"fibrewise T-duality\";\n    svg.appendChild(at);\n  }\n  slider.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-mi-shears",
+            "title": "Around the singular fibres",
+            "hint": "tap $A$ or $B$ to go around one more point",
+            "figure": "shears"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>On a smooth fibre, T-duality replaces position on $T^3_b$ with momentum, equivalently a flat connection on $\\check T^3_b$. This single gesture — fibrewise T-duality — exchanges the two sides:</p>\n\n<ul>\n  <li>A B-side coherent sheaf supported on a section $s \\colon B \\to X$ becomes the A-side Lagrangian $\\{(b, A) : A = s(b)\\} \\subset Y$.</li>\n  <li>The structure sheaf $\\mathcal{O}_X$ of a point's torus fibre becomes the zero-section of $Y$.</li>\n  <li>Holomorphic curves on $X$ project to <em>tropical curves</em> on $B$ — piecewise-linear graphs.</li>\n</ul>\n\n<p>The full SYZ conjecture remains open in dimension 3, but variants have been established for K3 surfaces and the modern <strong>Gross–Siebert programme</strong> reconstructs CY mirror pairs from integral-affine bases with singularities, building toric degenerations algebraically. The original SYZ picture is the geometric heart of how HMS could be true.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#lagrangian\">Symplectic manifolds — Lagrangian submanifolds</a></li>\n    <li><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds — definition</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>On a sphere a path around <em>all</em> singular points can be contracted on the other side. So all shears together must give the identity. The third goal shows that their number is a multiple of $12$. For a K3 surface it is $24$. This is also its Euler characteristic, because a smooth torus has the Euler characteristic $0$ and a torus with one shrunk loop has $1$.</p>\n<p>The dual tori have the transposed inverse matrices, and these are shears too. So the mirror of a K3 surface is again a K3 surface.</p>\n<p>The number $12$ also appeared in section 2, as the sum for two dual polygons. This is no accident. Poonen and Rodriguez-Villegas gave a proof of the theorem about polygons in which the steps around a polygon become a product of such matrices.</p>\n<p><strong>What is known?</strong> For K3 surfaces such fibrations exist. In dimension $3$ the conjecture is open. Li constructed special Lagrangian tori on a large part of certain Calabi–Yau manifolds that are close to a limit. Gross and Siebert went another way: they begin with the base $B$ and its singular points and build the mirror by algebra. In this picture a holomorphic curve becomes a graph with straight edges in $B$, and counting curves becomes counting <a href=\"./tropical-geometry.html#trop-applications\">tropical curves</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./tropical-geometry.html#trop-applications\">Tropical geometry</a> · Mikhalkin's correspondence and mirror symmetry</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -263,68 +412,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Mirror symmetry is the meeting point of symplectic topology, complex algebraic geometry, derived categories, and string theory. Open frontiers include higher-genus and refined invariants, the SYZ conjecture in dimension 3, mirror symmetry for Fano varieties (Landau–Ginzburg duals), and equivariant / quantum K-theoretic refinements.</p>\n\n<ul>\n  <li><a href=\"./calabi-yau-manifolds.html#mirror\">Calabi–Yau manifolds — mirror pairs</a> — the geometric input to the conjecture.</li>\n  <li><a href=\"./symplectic-manifolds.html#lagrangian\">Symplectic manifolds — Lagrangian submanifolds</a> — A-side objects.</li>\n  <li><a href=\"./derived-categories.html#d-coh\">Derived categories — $D^b\\mathrm{Coh}(X)$</a> — B-side category.</li>\n  <li><a href=\"./algebraic-de-rham-cohomology.html#hodge-filtration\">Algebraic de Rham — Hodge filtration</a> — period integrals live here.</li>\n  <li><a href=\"./moduli-spaces.html\">Moduli spaces</a> — Kähler and complex-structure moduli are what mirror symmetry exchanges.</li>\n</ul>\n</section>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "hodge-swap-widget"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#lagrangian\">Symplectic manifolds — Lagrangian submanifolds</a></li>\n    <li><a href=\"./calabi-yau-manifolds.html#definition\">Calabi–Yau manifolds — definition</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "quintic-table-widget"
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./tropical-geometry.html#trop-applications\">Tropical geometry</a> · Mikhalkin's correspondence and mirror symmetry</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "gw-stable-map-widget"
-        },
-        {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "periods-widget"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "hms-widget"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "syz-widget"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "</section>\n"
         }
       ]
     }

@@ -5,38 +5,66 @@
       "title": "Sequence alignment by dynamic programming",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Equal letters give $1$ point, different letters $-1$, and each gap costs $2$. What is the best score for the words GATC and GAC?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Put GA below GA, C below C, and a gap below T. This gives $3-2=1$."
+        },
+        {
           "type": "mcq",
-          "q": "Aligning sequences of lengths $n$ and $m$ with a constant gap cost, the Needleman–Wunsch dynamic program runs in time:",
+          "q": "What does the entry $H_{ij}$ of the table say?",
           "choices": [
-            "$\\Theta(n+m)$",
-            "$\\Theta(n m)$",
-            "$\\Theta((n+m)\\log(n+m))$",
-            "$\\Theta(n^2 m^2)$"
+            "The points for the letters $x_i$ and $y_j$",
+            "The best score for the first $i$ letters of one word and the first $j$ letters of the other",
+            "The number of alignments up to this place",
+            "The number of gaps in the best alignment"
           ],
           "answer": 1,
-          "explain": "Each of the $(n{+}1)(m{+}1)$ cells is filled by a constant-time max over three predecessors. So the total work is $\\Theta(nm)$. (Hirschberg's divide-and-conquer trims memory to $\\Theta(n+m)$ but keeps the same time.)",
-          "hint": "Count the cells in the DP table and the constant work per cell."
+          "explain": "Each entry is the answer to a smaller problem of the same kind. The entry $H_{nm}$ is the answer for the whole words."
+        },
+        {
+          "type": "mcq",
+          "q": "Two words have $1000$ and $2000$ letters. About how many entries does the table have?",
+          "choices": [
+            "Four million",
+            "Three thousand",
+            "Two million",
+            "$2^{3000}$"
+          ],
+          "answer": 2,
+          "explain": "The table has $1001$ rows and $2001$ columns."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many paths lead through the table for two words with $2$ letters each?",
+          "answer": 13,
+          "tol": 0.000001,
+          "explain": "The number at each place is the sum of the three numbers before it. The rows are $1,1,1$, then $1,3,5$, then $1,5,13$.",
+          "hint": "Write at each place how many paths lead to it. It is reached from three neighbours."
         },
         {
           "type": "numeric",
-          "q": "Align $x=\\mathtt{GATTACA}$ against $y=\\mathtt{GCATGCU}$ globally with $s(a,a)=+1$, $s(a,b)=-1$ ($a\\ne b$), and linear gap penalty $-1$. What is the optimal Needleman–Wunsch score $H_{nm}$?",
-          "answer": 0,
-          "tol": 0.5,
-          "explain": "One optimal alignment is $\\mathtt{G\\texttt{-}ATTACA}$ vs $\\mathtt{GCATGCU\\texttt{-}}$ which scores $\\,1-1+1-1+1-1+1-1=0$; equivalently, $\\mathtt{GATTACA\\texttt{-}}$ vs $\\mathtt{GCA\\texttt{-}TGCU}$ gives the same total. The maximum-score DP cell $H_{7,7}$ is $0$.",
-          "hint": "Try one diagonal step per matched pair, occasionally substituting a mismatch ($-1$) or a single gap ($-1$). Four matches and four penalties net to zero."
+          "q": "Equal letters give $1$ point and different ones $-1$. One alignment has $10$ equal pairs, $3$ different pairs and no gap. Another one has $12$ equal pairs, no different pair and $2$ gaps. For which price $g$ of a gap do they have the same score?",
+          "answer": 2.5,
+          "tol": 0.000001,
+          "explain": "The scores are $7$ and $12-2g$. They are equal for $g=2.5$.",
+          "hint": "Write down both scores as a function of $g$."
         },
         {
-          "type": "spot-the-error",
-          "q": "A student writes the local-alignment (Smith–Waterman) recurrence. Find the planted flaw.",
-          "steps": [
-            "Initialise $H_{i,0}=0$ and $H_{0,j}=0$ for all $i,j$ (no penalty for skipping a prefix).",
-            "Set $H_{ij}=\\max\\bigl(0,\\ H_{i-1,j-1}+s(x_i,y_j),\\ H_{i-1,j}-g,\\ H_{i,j-1}-g\\bigr)$.",
-            "Read the optimal local-alignment score off $H_{nm}$ — the bottom-right cell, exactly as in Needleman–Wunsch.",
-            "Traceback from the cell where this maximum is attained until you hit a zero."
+          "type": "mcq",
+          "q": "In the method for similar parts one also allows $0$ in the maximum. What does this do?",
+          "choices": [
+            "A bad beginning is thrown away, and the alignment can start at any place.",
+            "Gaps become free.",
+            "Negative scores for different letters become impossible.",
+            "The table becomes smaller."
           ],
-          "answer": 2,
-          "explain": "Step 3 is the planted error. The local-alignment score is the <em>maximum over the whole table</em>, $\\max_{i,j}H_{ij}$ — not $H_{nm}$. Reading $H_{nm}$ would only give the score of an optimal local alignment that ends at the last positions of both sequences, which is rarely the answer in real data.",
-          "hint": "Where do you start the traceback in Smith–Waterman? Wherever it starts is where the score is."
+          "answer": 0,
+          "explain": "If the best score up to a place is negative, it is better to start new there. Different letters and gaps still cost points.",
+          "hint": "When is $0$ the largest of the four numbers?"
         }
       ]
     },
@@ -45,37 +73,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For $T=\\mathtt{BANANA\\$}$ (with $\\$$ sorting before every letter), the Burrows–Wheeler transform $\\mathrm{BWT}(T)$ is:",
+          "q": "What is the first column of the sorted rotations of BANANA#?",
           "choices": [
-            "$\\mathtt{ANNB\\$AA}$",
-            "$\\mathtt{BNN\\$AAA}$",
-            "$\\mathtt{ANNB\\$AA}$ but with $\\$$ at the end",
-            "$\\mathtt{NNAB\\$AA}$"
+            "#AAABNN",
+            "BANANA#",
+            "ANNB#AA",
+            "AAABNN#"
           ],
           "answer": 0,
-          "explain": "Sort cyclic rotations of $\\mathtt{BANANA\\$}$ lexicographically and read the last column: $\\$\\mathtt{BANANA},\\ \\mathtt{A\\$BANAN},\\ \\mathtt{ANA\\$BAN},\\ \\mathtt{ANANA\\$B},\\ \\mathtt{BANANA\\$},\\ \\mathtt{NA\\$BANA},\\ \\mathtt{NANA\\$BA}$ — last column is $\\mathtt{A,N,N,B,\\$,A,A} = \\mathtt{ANNB\\$AA}$.",
-          "hint": "Sort the rotations. The BWT is just the last character of each sorted rotation, in order."
+          "explain": "Each letter is the first one of exactly one rotation. So the first column has all letters, sorted, and the end mark comes first."
         },
         {
           "type": "numeric",
-          "q": "An FM-index over a text of length $n$ exact-matches a pattern of length $m$ in time $\\Theta(?)$. Enter the exponent of $m$ in the answer (so $1$ for $\\Theta(m)$, $2$ for $\\Theta(m^2)$, etc.).",
-          "answer": 1,
-          "tol": 0.1,
-          "explain": "Backward search updates an interval $[\\ell,r]$ over the suffix array one character at a time using $\\mathrm{LF}$-mapping; with constant-time rank queries (sampled checkpoints + word-level popcount), the total work is $\\Theta(m)$, independent of $n$. That's the headline win that made Bowtie/BWA practical.",
-          "hint": "Each character of the pattern triggers exactly one LF-mapping step on the suffix interval."
+          "q": "We search for a word with $150$ letters in a text with $3$ billion letters. How many letters must be added to the word on the left, one by one, until the search ends successfully?",
+          "answer": 150,
+          "tol": 0.000001,
+          "explain": "One step for each letter of the word. The length of the text does not matter."
         },
         {
           "type": "mcq",
-          "q": "The LF-mapping identity $\\mathrm{LF}(i)=C[\\mathrm{BWT}[i]]+\\mathrm{rank}_{\\mathrm{BWT}[i]}(i)$ encodes which structural fact about the Burrows–Wheeler matrix?",
+          "q": "Why do all rows that begin with the same word lie next to each other?",
           "choices": [
-            "Equal characters in the last column appear in the same relative order as in the first column.",
-            "The first and last columns are reverses of one another.",
-            "The first column has the same character distribution as the last column (a trivial counting identity).",
-            "The matrix is a Hankel matrix (constant on anti-diagonals)."
+            "Because the last column is sorted",
+            "Because the text repeats itself",
+            "Because each row is a rotation",
+            "Because the rows are sorted like in a dictionary"
           ],
-          "answer": 0,
-          "explain": "The LF identity is the 'same-rank' invariant: the $k$-th occurrence of character $c$ in $L$ (the BWT) corresponds to the $k$-th occurrence of $c$ in $F$ (the sorted first column). That the two columns have the same character distribution is true but trivial (both columns are a permutation of $T$); LF is much stronger because it determines a <em>specific</em> bijection, and that bijection is what makes inversion and backward search work.",
-          "hint": "The whole point of LF is that ranks are preserved across the first and last columns of the BWM."
+          "answer": 3,
+          "explain": "In a dictionary all words with the same beginning are neighbours. The last column is in general not sorted."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The text BANANA# has the last column ANNB#AA. The rows that begin with NA are the rows $5$ and $6$, if we count from $0$. How many rows begin with ANA?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The rows $5$ and $6$ both have the last letter A. So both remain, and ANA occurs twice: at the second and at the fourth letter.",
+          "hint": "Which last letters do these two rows have?"
+        },
+        {
+          "type": "mcq",
+          "q": "The last column of the sorted rotations is AB#A. What was the text?",
+          "choices": [
+            "BAA#",
+            "ABA#",
+            "AAB#",
+            "This cannot be known."
+          ],
+          "answer": 1,
+          "explain": "For ABA the sorted rotations are #ABA, A#AB, ABA# and BA#A, with the last letters A, B, #, A. For BAA one gets AAB#, and for AAB one gets B#AA. The last column always determines the text.",
+          "hint": "Try the three texts."
+        },
+        {
+          "type": "mcq",
+          "q": "In the search, the two numbers $C(c)+N(c,l)$ and $C(c)+N(c,h)$ are equal. What does this mean?",
+          "choices": [
+            "The letter $c$ does not occur in the text.",
+            "The longer word occurs exactly once.",
+            "No row of the block has the last letter $c$, so the longer word does not occur.",
+            "The search must start again with another letter."
+          ],
+          "answer": 2,
+          "explain": "Then $N(c,l)=N(c,h)$, so there is no $c$ in the last column of the block. The letter can still occur elsewhere in the text.",
+          "hint": "The difference of the two numbers is the number of rows of the new block."
         }
       ]
     },
@@ -84,37 +145,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An HMM has $K$ hidden states and observation length $T$. The Viterbi algorithm runs in time:",
+          "q": "What is hidden in a hidden Markov model for DNA?",
           "choices": [
-            "$\\Theta(T)$",
-            "$\\Theta(TK)$",
-            "$\\Theta(TK^2)$",
-            "$\\Theta(TK^T)$"
+            "The probabilities of the letters in a region",
+            "The letters",
+            "The number of letters",
+            "The region to which each letter belongs"
           ],
-          "answer": 2,
-          "explain": "Filling $\\delta_t(z)$ for each of $T$ time steps and $K$ states requires a max over the $K$ predecessor states, so the cost is $\\Theta(TK^2)$. The naive enumeration of all $K^T$ paths is what you avoid.",
-          "hint": "Each cell of the $T\\times K$ trellis is a max over $K$ predecessors."
+          "answer": 3,
+          "explain": "We see the letters, but not the states behind them. The probabilities belong to the model."
         },
         {
           "type": "numeric",
-          "q": "Consider a two-state HMM with transitions $a_{HH}=a_{LL}=0.9$, $a_{HL}=a_{LH}=0.1$, emissions $e_H(\\mathtt{1})=0.8,\\,e_H(\\mathtt{0})=0.2,\\,e_L(\\mathtt{1})=0.3,\\,e_L(\\mathtt{0})=0.7$, and uniform initial $\\pi=(0.5,0.5)$. Observation is $\\mathtt{1}$. What is the most likely hidden state at $t=1$ (under Viterbi)? Enter $0$ for $H$ or $1$ for $L$.",
-          "answer": 0,
-          "tol": 0.4,
-          "explain": "$\\delta_1(H)=0.5\\cdot 0.8=0.40$ and $\\delta_1(L)=0.5\\cdot 0.3=0.15$, so $H$ wins by a factor of $8/3$. With only one observation, Viterbi reduces to maximum-likelihood emission.",
-          "hint": "With one observation the prior is uniform, so just compare $e_H(\\mathtt{1})$ against $e_L(\\mathtt{1})$."
+          "q": "At the first letter both states have the probability $\\frac12$. In an island the letter S has the probability $0.8$, outside $0.3$. We stay with the probability $0.9$. What is the probability of the letters S, S together with “island, island”?",
+          "answer": 0.288,
+          "tol": 0.0005,
+          "explain": "$0.5\\cdot0.8\\cdot0.9\\cdot0.8=0.288$."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are <em>correct</em> about the forward, backward, Viterbi, and Baum–Welch algorithms on an HMM?",
+          "type": "mcq",
+          "q": "With two states and $100$ letters, how much work is needed for the most probable list of states?",
           "choices": [
-            "The forward algorithm computes $P(X_{1:T})$ by summing over hidden paths, not maximising.",
-            "Viterbi can be written as the forward algorithm with $\\max$ replacing $\\sum$.",
-            "Baum–Welch is an instance of expectation–maximisation in which the E-step uses forward/backward to compute hidden-state posteriors.",
-            "Baum–Welch returns the global maximum-likelihood parameters."
+            "About $2^{100}$ steps",
+            "A few hundred steps",
+            "About $100^2$ steps for each letter",
+            "It cannot be computed exactly."
           ],
-          "answer": [0, 1, 2],
-          "explain": "First three are standard. Baum–Welch is EM and only guarantees convergence to a <em>local</em> optimum of the (non-convex) likelihood; restarting from many initialisations is the usual workaround.",
-          "hint": "EM monotonically increases the likelihood but can get stuck — which fact does that contradict?"
+          "answer": 1,
+          "explain": "For each letter there are $2$ states and $2$ possible states before. This gives about $400$ products."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "With the numbers of the model above ($0.8$ and $0.3$ for S, $a=0.9$, start $\\frac12$) we see S, S. How probable is it, given these letters, that both lie in an island?",
+          "answer": 0.817,
+          "tol": 0.001,
+          "explain": "The four lists have the probabilities $0.288$, $0.012$, $0.012$ and $0.0405$, with the sum $0.3525$. And $\\frac{0.288}{0.3525}\\approx0.817$.",
+          "hint": "Divide by the sum over all four lists of states."
+        },
+        {
+          "type": "numeric",
+          "q": "In each step we leave an island with the probability $0.01$. How many letters does an island have on average?",
+          "answer": 100,
+          "tol": 0.000001,
+          "explain": "The length has a geometric distribution, and its mean is $\\frac1{0.01}$.",
+          "hint": "We wait for an event with the probability $0.01$ per step."
+        },
+        {
+          "type": "mcq",
+          "q": "At each place we take the state that is most probable there. Is the result always the most probable list of states?",
+          "choices": [
+            "No. It can even contain a step that has the probability $0$.",
+            "Yes, because the product of the largest numbers is the largest product.",
+            "Yes, if there are only two states.",
+            "No, because one cannot compute the probability of a state at one place."
+          ],
+          "answer": 0,
+          "explain": "Each state is chosen without looking at its neighbours. In the example with S, W the best list is “outside, outside”, but the first letter alone lies more probably in an island.",
+          "hint": "Look again at the example with the two letters S, W."
         }
       ]
     },
@@ -122,38 +211,66 @@
       "title": "Phylogenetic inference and Felsenstein pruning",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Two words of DNA have been separate for a very long time, and all letters change by the model of Jukes and Cantor. At which share of the places do they differ in the end?",
+          "answer": 0.75,
+          "tol": 0.000001,
+          "explain": "After a long time each letter has the probability $\\frac14$, independent of the start. So they are equal at a quarter of the places."
+        },
+        {
           "type": "mcq",
-          "q": "Felsenstein's pruning algorithm computes the likelihood $P(\\mathrm{column}\\mid \\mathrm{tree})$ in time:",
+          "q": "Why is the share of the places that differ smaller than the number of changes per place?",
           "choices": [
-            "$\\Theta(n)$ in the number of taxa $n$, with constant per-node work.",
-            "$\\Theta(n\\,|\\Sigma|^2)$ in the number of taxa $n$ and alphabet size $|\\Sigma|$.",
-            "$\\Theta(n!)$, summing over every leaf permutation.",
-            "$\\Theta(n^2)$, doing one pairwise distance comparison per internal node."
+            "Some letters never change.",
+            "Some places have changed more than once.",
+            "Gaps are not counted.",
+            "The two species have different ages."
           ],
           "answer": 1,
-          "explain": "There are $n-1$ internal nodes on a binary tree with $n$ leaves; each node combines two children's partial-likelihood vectors of length $|\\Sigma|$, taking $\\Theta(|\\Sigma|^2)$ work (a matrix-vector multiply per child). Total: $\\Theta(n\\,|\\Sigma|^2)$ per alignment column.",
-          "hint": "Count internal nodes, then the work at each internal node in terms of $|\\Sigma|$."
+          "explain": "Two changes at one place are seen as one difference, or as none."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $L_v(s)$ in the theorem of Felsenstein?",
+          "choices": [
+            "The length of the branch above $v$",
+            "The probability that $v$ has the letter $s$",
+            "The number of changes below $v$",
+            "The probability of the letters at the ends below $v$, if $v$ has the letter $s$"
+          ],
+          "answer": 3,
+          "explain": "These are four numbers for each place of the tree. One computes them from the ends to the top."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Two words differ at $30\\,\\%$ of the places. What is the distance $d$ in the model of Jukes and Cantor?",
+          "answer": 0.383,
+          "tol": 0.001,
+          "explain": "$d=-\\frac34\\ln(1-0.4)\\approx0.383$.",
+          "hint": "Use $d=-\\frac34\\ln(1-\\frac43p)$."
         },
         {
           "type": "numeric",
-          "q": "Under the Jukes–Cantor model $P_{aa}(t)=\\tfrac{1}{4}+\\tfrac{3}{4}e^{-4t/3}$, what is the probability $P_{AA}(t)$ at $t=\\tfrac{3}{4}\\ln 4 \\approx 1.0397$? Round to 4 decimal places.",
-          "answer": 0.4375,
-          "tol": 0.001,
-          "explain": "$e^{-4t/3}=e^{-\\ln 4}=1/4$, so $P_{AA}(t)=\\tfrac{1}{4}+\\tfrac{3}{4}\\cdot\\tfrac{1}{4}=\\tfrac{1}{4}+\\tfrac{3}{16}=\\tfrac{7}{16}=0.4375$. At this branch length the chain has lost most memory of its starting state; the remaining $3/16$ above the stationary $1/4$ is the residual signal that phylogenetic methods extract.",
-          "hint": "Substitute and reach $e^{-4t/3} = 1/4$; the rest is arithmetic."
+          "q": "How many trees are there for six species, if we ignore where the oldest ancestor is?",
+          "answer": 105,
+          "tol": 0.000001,
+          "explain": "$1\\cdot3\\cdot5\\cdot7=105$.",
+          "hint": "The product goes up to $2n-5$."
         },
         {
-          "type": "spot-the-error",
-          "q": "A student applies UPGMA to a distance matrix on four taxa. Find the planted flaw.",
-          "steps": [
-            "UPGMA repeatedly merges the closest pair of clusters, taking the average over all cross-cluster pairwise distances.",
-            "Branch lengths in the resulting tree are half the merged-cluster distance, so each leaf is the same total distance from the root.",
-            "Therefore UPGMA returns an <em>ultrametric</em> tree, in which every leaf is equidistant from the root.",
-            "Because every gene tree under a molecular clock is ultrametric, UPGMA is unbiased — that is, statistically consistent — for every model that uses a single substitution rate."
+          "type": "mcq",
+          "q": "At one place three of four species have the letter A and one has G. All branches have the same length. What does this place say about the tree?",
+          "choices": [
+            "The three species with A form a group.",
+            "The species with G is the oldest.",
+            "The species with G is the nearest relative of the common ancestor.",
+            "Nothing: all three trees give the same probability."
           ],
           "answer": 3,
-          "explain": "Steps 1–3 describe UPGMA correctly. The flaw is step 4: UPGMA is consistent only when the distances are themselves ultrametric in expectation, which fails as soon as substitution rates vary across lineages even slightly — and it is famously inconsistent on non-ultrametric distances (it can construct the wrong topology). Neighbour-joining drops the molecular-clock assumption and is consistent under any additive distance.",
-          "hint": "When does UPGMA recover the true tree? Only under the strict molecular-clock hypothesis."
+          "explain": "In each tree one change on the branch of the single species is enough. And by symmetry the full probabilities are equal too.",
+          "hint": "In which tree is more than one change needed?"
         }
       ]
     },
@@ -162,37 +279,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Watterson's estimator: a sample of $n=20$ chromosomes shows $S=150$ segregating sites. Compute $\\hat\\theta = S/H_{n-1}$ where $H_k=\\sum_{i=1}^k 1/i$. Round to 2 decimal places.",
-          "answer": 42.32,
-          "tol": 0.1,
-          "explain": "$H_{19}=1+1/2+\\cdots+1/19\\approx 3.5477$. So $\\hat\\theta = 150/3.5477\\approx 42.28\\!-\\!42.34$ depending on rounding. The estimator hinges on $\\mathbb{E}[S\\mid \\theta] = \\theta H_{n-1}$ under the coalescent with infinite-sites mutation.",
-          "hint": "Compute $H_{19}$ by direct summation, then divide $S$ by it."
+          "q": "In four copies of a gene $S=11$ places are not all equal. What is Watterson's estimate $\\hat\\theta_W$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$1+\\frac12+\\frac13=\\frac{11}6$, and $11:\\frac{11}6=6$."
+        },
+        {
+          "type": "numeric",
+          "q": "Four copies differ at a single place: two have A there and two have G. What is $\\pi$?",
+          "answer": 0.6667,
+          "tol": 0.001,
+          "explain": "There are $6$ pairs, and $2\\cdot2=4$ of them differ. So $\\pi=\\frac46$."
         },
         {
           "type": "mcq",
-          "q": "In Kingman's coalescent with sample size $n$, the expected time to the most recent common ancestor measured in units of $2N_e$ generations is:",
+          "q": "Almost all mutations in a sample are found in one copy only. Which story fits?",
           "choices": [
-            "$\\mathbb{E}[T_{\\mathrm{MRCA}}] = 2(1 - 1/n)$",
-            "$\\mathbb{E}[T_{\\mathrm{MRCA}}] = 1/n$",
-            "$\\mathbb{E}[T_{\\mathrm{MRCA}}] = 2N_e \\log n$",
-            "$\\mathbb{E}[T_{\\mathrm{MRCA}}] = n(n-1)/2$"
+            "The population has grown quickly.",
+            "The population was mixed from two old groups.",
+            "The population was always of the same size.",
+            "There were no mutations for a long time."
           ],
           "answer": 0,
-          "explain": "While $k$ lineages remain, the waiting time is exponential with rate $\\binom{k}{2}$, so $\\mathbb{E}[T_k]=2/[k(k-1)]$. Summing $k=2,\\dots,n$ gives $\\sum 2/[k(k-1)] = 2\\sum(1/(k-1)-1/k)=2(1-1/n)$. Two units of $2N_e$ is the deep-time scale you should keep in mind for human samples.",
-          "hint": "Sum the per-stage expected waits; the sum telescopes."
+          "explain": "If a population was small and has grown quickly, most lines meet at about the same early time. So the tree has long branches at its ends, and most mutations are found in only one copy."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Take three copies from a population with $N$ copies. What is the mean total length of the tree, divided by $N$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$2\\bigl(1+\\frac12\\bigr)=3$.",
+          "hint": "While there are $k$ lines, the tree has $k$ branches, for the mean time $\\frac{2N}{k(k-1)}$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that is correct about Tajima's $D = (\\hat\\pi - \\hat\\theta_W)/\\mathrm{sd}$ under neutrality.",
+          "type": "mcq",
+          "q": "We take $1000$ copies in place of $100$. Why does this hardly make $\\pi$ more precise?",
           "choices": [
-            "Under the standard neutral coalescent with constant population size, $\\mathbb{E}[D]\\approx 0$.",
-            "Strongly negative $D$ is consistent with a recent selective sweep or a population expansion (excess of low-frequency variants).",
-            "Strongly positive $D$ is consistent with balancing selection or a population bottleneck (excess of intermediate-frequency variants).",
-            "Tajima's $D$ requires phased haplotype data; it cannot be computed from unphased SNP counts."
+            "The new copies have no mutations.",
+            "$\\pi$ does not depend on the mutations.",
+            "The new copies soon join the same old branches, so we still see one single history.",
+            "The mean of $\\pi$ becomes smaller."
           ],
-          "answer": [0, 1, 2],
-          "explain": "The first three are textbook. The last is wrong: $\\hat\\pi$ is the average pairwise difference and $\\hat\\theta_W$ is the Watterson estimator — both are computable from unphased SNP frequencies. Tajima's $D$ is one of the simplest neutrality tests precisely because it needs no haplotype information.",
-          "hint": "What inputs do the pairwise-difference and Watterson estimators actually need?"
+          "answer": 2,
+          "explain": "The old part of the tree has the largest effect on $\\pi$, and it is almost the same for both samples. Other places of the DNA give new information.",
+          "hint": "What do all pairs have in common?"
+        },
+        {
+          "type": "numeric",
+          "q": "In five copies there is one place at which one copy differs from the others, and one place at which two copies differ from the other three. What is $\\pi$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "At the first place $1\\cdot4=4$ of the $10$ pairs differ, at the second $2\\cdot3=6$. Together this is $\\frac{4+6}{10}=1$.",
+          "hint": "Count for each place how many of the ten pairs differ."
         }
       ]
     },
@@ -201,37 +341,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Nussinov's base-pair maximisation runs in time:",
+          "q": "Which two pairs of places cross?",
           "choices": [
-            "$\\Theta(n)$",
-            "$\\Theta(n^2)$",
-            "$\\Theta(n^3)$",
-            "$\\Theta(2^n)$"
+            "$(1,5)$ and $(6,11)$",
+            "$(1,9)$ and $(3,8)$",
+            "$(1,6)$ and $(3,9)$",
+            "$(2,12)$ and $(6,10)$"
           ],
           "answer": 2,
-          "explain": "Each of the $O(n^2)$ table cells $W_{ij}$ is computed by a max over $O(n)$ split points $k\\in(i,j)$. Total: $\\Theta(n^3)$. Zuker's algorithm has the same asymptotic complexity but with bigger constants because of stacked-pair energies.",
-          "hint": "Count cells, then per-cell work — the bifurcation case is where the extra factor comes in."
-        },
-        {
-          "type": "numeric",
-          "q": "Run Nussinov on $x=\\mathtt{GCACG}$ counting only Watson–Crick pairs ($\\mathtt{G\\texttt{-}C}$, $\\mathtt{A\\texttt{-}U}$, $\\mathtt{C\\texttt{-}G}$). What is the maximum number of non-crossing base pairs?",
-          "answer": 2,
-          "tol": 0.5,
-          "explain": "Pair positions $(1,2)$ as $\\mathtt{G\\texttt{-}C}$ and $(4,5)$ as $\\mathtt{C\\texttt{-}G}$: two pairs, non-crossing, no shared base. Pairing $(1,5)$ and $(2,4)$ also gives two pairs (it's a nested matching, also legal). A third pair is impossible because every base except one would need to be paired and the lengths and matching constraints don't allow it.",
-          "hint": "Find two disjoint matched pairs; a third would force you to pair an unmatched base or cross."
+          "explain": "The place $3$ lies between $1$ and $6$, and $9$ lies outside. In the other cases one pair lies inside of the other, or behind it."
         },
         {
           "type": "mcq",
-          "q": "McCaskill's partition-function algorithm replaces Nussinov's $\\max$ with $\\sum$ to compute $Z=\\sum_S e^{-E(S)/RT}$. From $Z$ and similar quantities one can derive:",
+          "q": "Why must one compute the short parts of the strand first?",
           "choices": [
-            "Base-pair probabilities $P_{ij}=P(\\text{base }i\\text{ paired with }j\\mid \\text{equilibrium})$ for all $i\\lt j$.",
-            "The minimum-free-energy structure (which is necessarily the most probable structure).",
-            "A guarantee that the most probable structure equals the structure that minimises free energy.",
-            "Nothing about base-pair probabilities — McCaskill only gives the total partition function."
+            "Short parts have more pairs.",
+            "The formula for a part uses only shorter parts.",
+            "Long parts have no pairs that cross.",
+            "Short parts have a lower energy."
+          ],
+          "answer": 1,
+          "explain": "The parts from $i+1$ to $j$, from $i+1$ to $k-1$ and from $k+1$ to $j$ are all shorter than the part from $i$ to $j$."
+        },
+        {
+          "type": "numeric",
+          "q": "A strand has the letters GAAAAC. What is the largest number of pairs?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Only G and C fit, and there are four letters between them."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Suppose that all letters fit to each other. How many structures does a strand with six letters have, together with the one without pairs?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The possible pairs are $(1,5)$, $(2,6)$ and $(1,6)$. No two of them can stand together. So there are $1+3$ structures.",
+          "hint": "Between the two letters of a pair there must be three others."
+        },
+        {
+          "type": "numeric",
+          "q": "A strand can be open with the energy $0$, or folded in exactly one way with the energy $-2$. Let $RT=0.6$, in the same unit. What is the probability of the folded form?",
+          "answer": 0.966,
+          "tol": 0.001,
+          "explain": "$e^{2/0.6}\\approx28.03$, and $\\frac{28.03}{1+28.03}\\approx0.966$.",
+          "hint": "The two forms have the weights $1$ and $e^{2/0.6}$."
+        },
+        {
+          "type": "mcq",
+          "q": "A table finds the largest number of pairs, although some structures are looked at in several ways. Why is this not allowed for the sum $Z$?",
+          "choices": [
+            "A structure that is counted twice does not change a maximum, but it changes a sum.",
+            "A sum cannot be computed from small parts to large ones.",
+            "The energies would become positive.",
+            "A maximum is always smaller than a sum."
           ],
           "answer": 0,
-          "explain": "From $Z$ together with restricted partition functions (forcing $i$ paired with $j$) one obtains $P_{ij}$ in $O(n^3)$. The minimum-free-energy structure is a separate Zuker computation and need not be the most probable one — a low-energy basin of many similar structures can outweigh a single deep but isolated minimum. McCaskill's value is exactly that it tells you about ensembles, not single structures.",
-          "hint": "The relevant quantity is the ratio of constrained $Z$ to total $Z$ — that's a probability."
+          "explain": "So the cases must exclude each other. In our formula the partner of the first letter decides, and each structure belongs to exactly one case.",
+          "hint": "What happens to a maximum if you put the same number in twice?"
         }
       ]
     },
@@ -240,37 +408,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Direct coupling analysis (DCA) for residue contact prediction fits which model to a deep multiple sequence alignment?",
+          "q": "Two columns of a list of related proteins are strongly correlated. What can one conclude?",
           "choices": [
-            "An independent-site model $P(x)=\\prod_i p_i(x_i)$.",
-            "A pairwise Markov random field (Potts model) $P(x)\\propto\\exp\\bigl(\\sum h_i(x_i)+\\sum_{i\\lt j} J_{ij}(x_i,x_j)\\bigr)$.",
-            "A hidden Markov model in which the hidden chain runs along the sequence.",
-            "A linear regression of one residue position against all others."
+            "They are neighbours in the chain.",
+            "They touch.",
+            "They may touch, or both may depend on a third place.",
+            "They have the same amino acid."
           ],
-          "answer": 1,
-          "explain": "DCA decomposes site–site covariation into <em>direct</em> couplings $J_{ij}$ (from the Potts model) versus <em>indirect</em> chains of covariation that mutual information cannot disentangle. The Frobenius norm $\\|J_{ij}\\|$ then ranks contacts. This is the input feature whose interaction with geometric attention powers AlphaFold-style contact prediction.",
-          "hint": "What pairwise statistical model decouples direct from indirect covariation?"
-        },
-        {
-          "type": "multi-select",
-          "q": "Which of the following are <em>genuine</em> reasons mutual information $I(x_i;x_j)$ alone is a weaker contact predictor than DCA's $\\|J_{ij}\\|$?",
-          "choices": [
-            "Mutual information conflates direct coupling with chains of indirect covariation $i\\!-\\!k\\!-\\!j$.",
-            "Mutual information is dominated by phylogenetic sampling bias when closely related sequences cluster in the alignment.",
-            "Mutual information requires Gaussian assumptions on the residue distribution that fail for discrete amino acids.",
-            "Mutual information is computationally intractable for $L > 50$ residues."
-          ],
-          "answer": [0, 1],
-          "explain": "Direct vs indirect coupling and phylogenetic redundancy are real well-known limitations addressed by DCA and reweighting. No Gaussian assumption is needed — mutual information is a discrete, non-parametric quantity. Nor is it intractable — pairwise MI is $\\Theta(L^2)$ to compute and trivial for any realistic $L$.",
-          "hint": "Two of the four reasons are honest practical concerns; the other two are made-up technical claims that don't apply."
+          "answer": 2,
+          "explain": "A correlation can also go through a third place, or come from common ancestors."
         },
         {
           "type": "numeric",
-          "q": "A protein of length $L=200$ residues has a contact map. If contacts are defined by $C_\\alpha$–$C_\\alpha$ distance $\\le 8$ Å and the protein has on average $4L$ contacts (a standard empirical figure), what fraction of the upper-triangle entries of the $L\\times L$ map are non-zero? Express as a percentage rounded to 1 decimal place.",
-          "answer": 4.0,
-          "tol": 0.2,
-          "explain": "There are $\\binom{L}{2}=\\binom{200}{2}=19900$ unordered residue pairs. With $4L=800$ contacts, the density is $800/19900 \\approx 0.0402 = 4.0\\%$. The contact map is sparse — that sparsity is what makes coevolution-based prediction tractable.",
-          "hint": "$\\binom{L}{2}$ pairs in the upper triangle; divide the contact count by that."
+          "q": "In the model with three places let $\\tanh a=0.8$, $\\tanh b=0.5$ and $c=0$. What is the correlation of $x_i$ and $x_j$?",
+          "answer": 0.4,
+          "tol": 0.000001,
+          "explain": "For $c=0$ it is the product $0.8\\cdot0.5$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does one look at related proteins from many species?",
+          "choices": [
+            "Their lists of letters are all equal.",
+            "They have different shapes.",
+            "A single protein has no contacts.",
+            "Changes that fit together have left traces in them."
+          ],
+          "answer": 3,
+          "explain": "If a change at one place needs a change at another place, the two columns change together. If all lists were equal, one would learn nothing."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $\\tanh a=0.5$ and $\\tanh b=0.6$. Which value of $\\tanh c$ makes the correlation of $x_i$ and $x_j$ equal to $0$?",
+          "answer": -0.3,
+          "tol": 0.000001,
+          "explain": "The numerator $\\tanh c+0.5\\cdot0.6$ must be $0$.",
+          "hint": "The direct part must cancel the part through $k$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $\\tanh a=\\tanh b=\\tanh c=0.5$. What is the correlation of $x_i$ and $x_j$?",
+          "answer": 0.6667,
+          "tol": 0.001,
+          "explain": "$\\frac{0.5+0.25}{1+0.125}=\\frac{0.75}{1.125}=\\frac23$. This is more than the direct part alone gives.",
+          "hint": "Use $\\frac{\\gamma+\\alpha\\beta}{1+\\alpha\\beta\\gamma}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Half of the proteins in our list come from very closely related species. Why do we count these less?",
+          "choices": [
+            "Their lists of letters are shorter.",
+            "Their shapes are not known.",
+            "They have no correlated columns.",
+            "Their letters agree because of a common ancestor, so they are not independent examples."
+          ],
+          "answer": 3,
+          "explain": "Otherwise columns seem to be coupled only because a whole family has inherited the same letters in both.",
+          "hint": "How much does the tenth almost equal protein add?"
         }
       ]
     }

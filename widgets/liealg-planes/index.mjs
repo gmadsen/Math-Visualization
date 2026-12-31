@@ -1,4 +1,4 @@
-// ABOUTME: Renderer for the algebraic de Rham cohomology page's figures; the figures are in js/figures/liealg-planes-scene.mjs.
+// ABOUTME: Renderer for the figures of the page lie-algebras on JSXGraph; they are drawn in js/figures/liealg-planes-scene.mjs.
 //
 // No script: the template loads js/figures/liealg-planes.mjs on the page (it
 // finds the widgets by data-figure), so renderScript is empty.
