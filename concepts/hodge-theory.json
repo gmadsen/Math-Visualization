@@ -5,24 +5,33 @@
   "concepts": [
     {
       "id": "why-hodge",
-      "title": "Why Hodge structures? — cohomology gets refinement from complex structure",
+      "title": "Two parts of a class on a torus",
       "anchor": "why-hodge",
-      "blurb": "For a smooth projective $X/\\mathbb{C}$, $H^n(X;\\mathbb{Q})$ is a $\\mathbb{Q}$-vector space, but Kähler structure refines it: harmonic forms decompose by type. The pair (rational vector space + Hodge decomposition of its complexification) is what we abstract into a Hodge structure.",
+      "blurb": "Each class in $H^1(E;\\mathbb C)$ of a torus is $\\alpha\\,dz+\\beta\\,d\\bar z$. The lattice of whole classes comes from topology, the splitting $H^{1,0}\\oplus H^{0,1}$ from the complex structure.",
       "prereqs": [
         "holomorphic-function",
-        "de-rham-complex"
+        "cd-de-rham"
       ],
       "tags": [
         "foundation"
       ]
     },
     {
+      "id": "harmonic-representatives",
+      "title": "Harmonic forms",
+      "anchor": "harmonic",
+      "prereqs": [
+        "why-hodge"
+      ],
+      "blurb": "On a compact Riemannian manifold each class of closed forms contains exactly one harmonic form, the one with the least energy (Hodge)."
+    },
+    {
       "id": "hodge-decomposition",
       "title": "The Hodge decomposition theorem",
       "anchor": "decomposition",
-      "blurb": "Hodge (1941): for $X$ compact Kähler of dimension $d$, $H^n(X;\\mathbb{C}) = \\bigoplus_{p+q=n} H^q(X,\\Omega^p_X)$ with $\\overline{H^{p,q}} = H^{q,p}$. Hodge numbers $h^{p,q}$ fill the Hodge diamond; Hodge symmetry + Poincaré duality halve the independent invariants.",
+      "blurb": "On a compact Kähler manifold $H^n(X;\\mathbb C)$ is the sum of the $H^{p,q}$ with $p+q=n$, and conjugation exchanges $H^{p,q}$ and $H^{q,p}$. So $b_1,b_3,\\dots$ are even.",
       "prereqs": [
-        "why-hodge"
+        "harmonic-representatives"
       ],
       "tags": [
         "classification"
@@ -30,12 +39,13 @@
     },
     {
       "id": "hodge-filtration-structure",
-      "title": "The Hodge filtration $F^\\bullet$ — algebraic incarnation",
+      "title": "The Hodge filtration",
       "anchor": "filtration",
-      "blurb": "$F^p H^n = \\bigoplus_{p' \\ge p} H^{p',n-p'}$. Decreasing filtration; $H^n_\\mathbb{C} = F^p \\oplus \\overline{F^{n-p+1}}$ recovers the decomposition. Algebraic via the stupid filtration on $\\Omega^\\bullet$ + the $E_1$-degeneration of Hodge-to-de-Rham.",
+      "blurb": "$F^p$ contains the types $(a,b)$ with $a\\ge p$. It is algebraic and changes in a holomorphic way, and $H^{p,q}=F^p\\cap\\overline{F^q}$ for $p+q=n$.",
       "prereqs": [
         "hodge-decomposition",
-        "hodge-filtration"
+        "hodge-filtration",
+        "de-rham-complex"
       ],
       "tags": [
         "foundation"
@@ -43,12 +53,11 @@
     },
     {
       "id": "pure-hodge-structure",
-      "title": "Pure Hodge structures as a category",
+      "title": "Pure Hodge structures",
       "anchor": "pure-hodge",
-      "blurb": "A pure $\\mathbb{Q}$-Hodge structure of weight $n$ is $V_\\mathbb{Q}$ + a decomposition $V_\\mathbb{C} = \\bigoplus_{p+q=n} V^{p,q}$ with $\\overline{V^{p,q}} = V^{q,p}$. Polarised HS form a semisimple Tannakian category; Tate twist $\\mathbb{Q}(1)$ has weight $-2$.",
+      "blurb": "A rational vector space whose complexification splits into types $(p,q)$ with $p+q=n$. There are tensor products, duals and the twists $\\mathbb Q(k)$. With a polarization each substructure has a complement.",
       "prereqs": [
-        "hodge-filtration-structure",
-        "tannakian-categories"
+        "hodge-filtration-structure"
       ],
       "tags": [
         "classification"
@@ -56,9 +65,9 @@
     },
     {
       "id": "mixed-hodge-structure",
-      "title": "Mixed Hodge structures (Deligne)",
+      "title": "Mixed Hodge structures",
       "anchor": "mixed-hodge",
-      "blurb": "Deligne (1971-74): every complex variety — open or singular — has a canonical mixed Hodge structure. Data: a weight filtration $W_\\bullet$ + a Hodge filtration $F^\\bullet$ such that each $\\mathrm{gr}^W_n$ is pure of weight $n$.",
+      "blurb": "The cohomology of each complex variety has a weight filtration whose quotients are pure (Deligne). Removed points give classes of weight $2$ in $H^1$, glued points classes of weight $0$.",
       "prereqs": [
         "pure-hodge-structure"
       ],
@@ -70,12 +79,11 @@
       "id": "hodge-conjecture",
       "title": "The Hodge conjecture",
       "anchor": "hodge-conjecture",
-      "blurb": "Every rational class of pure Hodge type $(p,p)$ on a smooth projective $X/\\mathbb{C}$ is the cycle class of an algebraic codim-$p$ cycle. Open since 1950, Clay Millennium prize. Known for $p=1$ (Lefschetz $(1,1)$) and on abelian varieties of dim $\\le 4$.",
+      "blurb": "Hodge classes are rational classes of type $(p,p)$. The conjecture says that they all come from subvarieties, with rational coefficients. It is known for $H^2$ and for dimension at most $3$.",
       "prereqs": [
-        "mixed-hodge-structure",
+        "pure-hodge-structure",
         "chow-groups",
-        "motivic-galois-group",
-        "realization-functors"
+        "complex-multiplication"
       ],
       "tags": [
         "classification"
@@ -83,12 +91,11 @@
     },
     {
       "id": "period-domains-vhs",
-      "title": "Period domains and variations of Hodge structure",
+      "title": "Periods in a family",
       "anchor": "period-domains",
-      "blurb": "A family $\\mathcal{X} \\to S$ produces a variation of Hodge structure: flat $\\mathbb{Q}$-bundle + holomorphically-varying Hodge filtration mapped to a period domain $D$. Griffiths transversality: $\\nabla F^p \\subset F^{p-1} \\otimes \\Omega^1_S$. Drives Torelli theorems.",
+      "blurb": "In a family the lattice stays and the filtration moves. For $y^2=x(x-1)(x-\\lambda)$ the period $\\tau$ becomes $\\tau+2$ after one trip around $\\lambda=0$. Polarized structures form a period domain.",
       "prereqs": [
-        "pure-hodge-structure",
-        "moduli-problem"
+        "pure-hodge-structure"
       ],
       "tags": [
         "moduli"
@@ -96,9 +103,9 @@
     },
     {
       "id": "hodge-as-realization",
-      "title": "Hodge as a motivic realization",
+      "title": "The Hodge realization",
       "anchor": "motivic-realization",
-      "blurb": "The Hodge realization $R_\\mathrm{Hdg}\\colon \\mathsf{Mot}_\\mathbb{Q} \\to \\mathsf{HS}_\\mathbb{Q}$ is one of the four classical realizations of motives. Hodge conjecture rephrases as surjectivity of $G_\\mathrm{mot}(\\mathbb{Q}) \\twoheadrightarrow \\mathrm{MT}(X)$. Mixed Tate Hodge unconditionally captures multiple zeta values.",
+      "blurb": "Topology and algebraic forms give two rational structures on cohomology. The numbers that compare them are periods, such as $2\\pi i$. The Hodge conjecture says that the Hodge realization of motives over $\\mathbb C$ loses no morphisms.",
       "prereqs": [
         "hodge-conjecture",
         "realization-functors",
