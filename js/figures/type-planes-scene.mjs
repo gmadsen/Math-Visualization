@@ -118,7 +118,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [z, n],
         targets: [
-          { goal: 'Carry the point $1$ over $a$ to the point $2$ over $b$.', setup, check: () => (z[0] === 1 && z[1] === 1) || now(), hint: 'The path $p$ alone keeps the number. Which path changes it?', why: 'You went around once and then along $p$. There are many paths from $a$ to $b$, and they carry the point $1$ to different points.' },
+          { goal: 'Carry the point $1$ over $a$ to the point $2$ over $b$.', setup, check: () => (z[0] === 1 && z[1] === 1) || now(), hint: 'The path $p$ alone keeps the number. Which path changes it?', why: 'The shortest way goes around once and then along $p$. There are many paths from $a$ to $b$, and they carry the point $1$ to different points.' },
           { goal: 'Come back to $a$ at another point, without the path $r$.', setup, impossible: true, check: () => (usedR ? 'you used the path $r$. Start again.' : now()), why: 'With $p$ and $q$ alone you can only go to $b$ or $c$ and back on the same way. Each step back undoes the step before, so you come back to the point $1$.' },
           { goal: 'Carry the point $1$ over $a$ to the point $3$ over $a$ in only three steps.', setup, check: () => (z[0] === 0 && z[1] === 2 ? n === 3 || `these were $${n}$ steps.` : now()), hint: 'You can also go around in the other direction.', why: 'Backwards around the triangle each number goes down by one, and $1$ goes to $3$. Forwards you would need two rounds.' },
         ],
