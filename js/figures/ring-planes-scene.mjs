@@ -339,7 +339,7 @@ export const FIGURES = {
       const P = fig.plane(290, 85, 1, 250, 78, true); /** @type {string[]} */ let on = []; const change = () => { goals.update(); draw(); }, C = () => components(on), NAME = ['the whole space', 'plane', 'line', 'point'], list = () => C().map((s) => (s.length ? `${NAME[s.length]} ${s.join(' = ')} = 0` : NAME[0])), dim = () => 3 - Math.min(...C().map((s) => s.length));
       function draw() {
         fig.clear(); panel(P, 250, 78); EQUATIONS.forEach((e, i) => { const x = -160 + 160 * (i % 3), y = 36 - 72 * Math.floor(i / 3), t = on.includes(e); cell(P, x, y, 140, 52, `${e} = 0`, t ? 'yellow' : null); P.tap(e, `the equation ${e} = 0`, t, corners(x - 70, y - 26, 140, 52), () => { on = t ? on.filter((v) => v !== e) : [...on, e]; change(); }); });
-        const L = list(); fig.write(290, 196, `${on.length} equation${on.length === 1 ? '' : 's'}, dimension ${dim()}`, { ...THICK, ...mid('yellow') }); L.forEach((s, i) => fig.write(290, 222 + 24 * i, s));
+        const L = list(); fig.write(290, 196, `${on.length} equation${on.length === 1 ? '' : 's'}, dimension ${dim()}`, { ...THICK, ...mid('yellow') }); [0, 1, 2].forEach((i) => fig.write(290, 222 + 24 * i, L[i] ?? '\u00a0')); // always three lines, so that a phone reserves room for them
       }
       const setup = () => { on = []; }, sizes = () => C().map((s) => s.length).sort().join(), now = () => `$${on.length}$ equation${on.length === 1 ? '' : 's'} and ${list().length === 1 ? 'one component' : `$${list().length}$ components`}, of dimension $${dim()}$ at most.`;
       const goals = fig.goals({
