@@ -208,6 +208,7 @@ const STEPS = [
   { name: 'orbit-charts-unit', script: 'test-orbit-charts.mjs', fix: false },
   { name: 'limit-charts-unit', script: 'test-limit-charts.mjs', fix: false },
   { name: 'ring-charts-unit', script: 'test-ring-charts.mjs', fix: false },
+  { name: 'sequence-charts-unit', script: 'test-sequence-charts.mjs', fix: false },
   { name: 'weigh-cells-unit', script: 'test-weigh-cells.mjs', fix: false },
   { name: 'group-cells-unit', script: 'test-group-cells.mjs', fix: false },
   { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },

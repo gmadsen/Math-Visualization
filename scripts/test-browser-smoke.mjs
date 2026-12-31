@@ -749,6 +749,21 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Topology. The figure module js/figures/sequence-charts.mjs: pages, circle bundles, loop spaces, the Adams sequence.
+    page: 'spectral-sequences.html',
+    interact: [
+      { widget: 'w-pages', keys: '#w-pages-a', press: ['ArrowRight', 'ArrowRight'], verify: goalState('open') },
+      { widget: 'w-pages', keys: '#w-pages-r', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-stairs', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-stairs', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-bundle', keys: '#w-bundle-k', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-loops', keys: '#w-loops-q', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-adams', keys: '#w-adams-t', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-pages#1 met', 'prediction w-stairs#2 correct', 'goal w-bundle#1 met', 'goal w-loops#1 met', 'goal w-adams#1 met'],
+    quiz: 'ssq-pages',
+  },
+  {
     // Algebra. The figure module js/figures/ring-charts.mjs: squares of matrices, blocks, the Weyl algebra, words.
     page: 'noncommutative-rings.html',
     interact: [
@@ -2353,6 +2368,7 @@ const PHONE_PAGES = [
   { page: 'arithmetic-dynamics.html', phone: true, check: phoneWidthCheck },
   { page: 'asymptotic-methods.html', phone: true, check: phoneWidthCheck },
   { page: 'noncommutative-rings.html', phone: true, check: phoneWidthCheck },
+  { page: 'spectral-sequences.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

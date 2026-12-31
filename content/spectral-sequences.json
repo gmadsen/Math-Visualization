@@ -1,0 +1,343 @@
+{
+  "topic": "spectral-sequences",
+  "title": "Spectral sequences",
+  "hero": "<section class=\"hero\">\n  <h1>Spectral sequences: homology, one page at a time</h1>\n  <p class=\"sub\">First guess, then correct, then correct again. This book-keeping computes the homology of bundles and loop spaces, and it is the best tool we have for the maps between spheres.</p>\n</section>",
+  "sections": [
+    {
+      "id": "pages",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"pages\">\n<h2>1. An answer that comes page by page</h2>\n<p>Some computations are too large for one step. A typical one: you want the homology of a space or a <a href=\"./homological.html#complexes\">chain complex</a>, and the complex comes in layers. You could first ignore everything that goes from one layer to another. This gives a first guess, which is usually too large. Then you correct it by the maps that go down one layer, then by those that go down two, and so on.</p>\n<p>A <strong>spectral sequence</strong> organizes these corrections. It is a book with pages. On each page there is a table of groups $E^r_{p,q}$, with arrows that go $r$ columns to the left:</p>\n$$d^r\\colon E^r_{p,q}\\longrightarrow E^r_{p-r,\\,q+r-1},\\qquad d^r\\circ d^r=0.$$\n<p>The next page is the homology of this page: in each place one takes the kernel of the arrow that leaves it and divides by the image of the arrow that arrives. The number $p+q$ is called the <strong>total degree</strong>. Each arrow lowers it by $1$.</p>\n<p>The figure shows a very small example. A complex has five basis elements over a field, $a,b$ in the degree $1$ and $u,v,w$ in the degree $0$, with $\\partial a=u$, $\\partial b=v$ and $\\partial w=0$. Each element has a level, which is written across. The dashed arrows are there, but this page does not see them yet. A pink arrow acts on this page. After it, both of its ends are gone.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sequence-charts",
+          "params": {
+            "widgetId": "w-pages",
+            "mode": "pages",
+            "title": "Which page sees which arrow?",
+            "hint": "turn the pages, and move the element $a$ to another level; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Jean Leray invented spectral sequences in the 1940s as a prisoner of war, and published them in 1946. They have the reputation of being hard. The idea is not: a long arrow is seen late. What is hard is to find the arrows. A spectral sequence tells you where they can be, but not always what they are.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#les\">Long exact sequence in homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-sequences.html#filtered\">Spectral sequences</a> · Spectral sequence of a filtered complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-pages",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-pages\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "filtered",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"filtered\">\n<h2>2. Where the pages come from</h2>\n<p>Let $C$ be a chain complex. A <strong>filtration</strong> is a rising chain of subcomplexes $\\dots\\subseteq F_{p-1}C\\subseteq F_pC\\subseteq\\dots$. In the example above $F_pC$ is spanned by the elements of the level at most $p$. Page $0$ consists of the layers $F_pC/F_{p-1}C$, and page $1$ of their homology.</p>\n<p>For page $r$ we look at the elements whose boundary lies $r$ levels lower:</p>\n$$Z^r_p=\\{x\\in F_pC:\\ \\partial x\\in F_{p-r}C\\}.$$\n<p>Such an element is <em>almost</em> a cycle, and the larger $r$ is, the better. Now $E^r_p$ is $Z^r_p$, divided by what is already known to be nothing at this stage: by the elements of $Z^{r-1}_{p-1}$, which lie lower, and by the boundaries $\\partial Z^{r-1}_{p+r-1}$. The arrow $d^r$ is simply $\\partial$, which leads from $Z^r_p$ to $Z^r_{p-r}$.</p>\n<div class=\"note\"><strong>Theorem.</strong> Suppose that in each degree the filtration is finite: it begins with $0$ and reaches all of $C$ after finitely many steps. Then in each place the groups stop changing after finitely many pages. The last ones, $E^\\infty_{p,q}$, are the layers of the homology:\n$$E^\\infty_{p,q}\\cong F_pH_{p+q}(C)/F_{p-1}H_{p+q}(C).$$</div>\n<p>Here $F_pH_n(C)$ is the set of the classes that contain a cycle from $F_pC$. One says that the sequence <strong>converges</strong> to $H(C)$ and writes $E^r_{p,q}\\Rightarrow H_{p+q}(C)$. For infinite filtrations this needs extra conditions, and mistakes are easy.</p>\n<p>If there are only two layers, a subcomplex $A\\subseteq C$ and the quotient, then only $d^1$ can be other than $0$. It is the connecting map $H_n(C/A)\\to H_{n-1}(A)$ of the <a href=\"./homological.html#les\">long exact sequence</a>. So a spectral sequence is what a long exact sequence becomes with more than two layers.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#spectral\">Spectral sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-sequences.html#reading\">Spectral sequences</a> · Reading the last page</div>\n    <div><a href=\"./spectral-sequences.html#double\">Spectral sequences</a> · The staircase in a double complex</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-filtered",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-filtered\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"double\">\n<h2>3. Double complexes and the staircase</h2>\n<p>Many filtrations come from tables. A <a href=\"./homological.html#double-complex\">double complex</a> has groups $C_{p,q}$ in the columns $p$ and the rows $q$, a map $\\partial$ to the left and a map $\\delta$ down. We take the signs so that $\\partial\\delta+\\delta\\partial=0$. Then $\\partial+\\delta$ is a boundary map on the sums along the diagonals $p+q=n$. This is the <strong>total complex</strong>. We filter it by the columns.</p>\n<ul>\n<li>Page $1$ is the homology in the columns, with $\\delta$.</li>\n<li>The arrow $d^1$ is $\\partial$ on these classes. So page $2$ is the homology of the rows of page $1$.</li>\n<li>And $d^2$? It goes two columns to the left and one row up. There is no such map in the double complex. It is made from three maps, like a staircase.</li>\n</ul>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-stairs",
+            "title": "How the second arrow is built",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "Begin with $x$",
+                "body": "Let $\\delta x=0$. Then $x$ gives a class $[x]$ on page $1$, and $d^1[x]=[\\partial x]$.",
+                "svgInner": "<circle cx=\"265\" cy=\"88\" r=\"6\" fill=\"var(--blue)\"/><text x=\"265\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">x</text><path d=\"M254,88L171,88M180,83L171,88L180,93\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.2\"/><text x=\"212.5\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">across</text><circle cx=\"160\" cy=\"88\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"160\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">∂x</text>"
+              },
+              {
+                "title": "Go up one stair",
+                "body": "If $d^1[x]=0$, then the class of $\\partial x$ in its column is $0$. So $\\partial x$ is $\\delta$ of something. We write $\\partial x=-\\delta y$.",
+                "svgInner": "<circle cx=\"265\" cy=\"88\" r=\"6\" fill=\"var(--blue)\"/><text x=\"265\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">x</text><path d=\"M254,88L171,88M180,83L171,88L180,93\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.2\"/><text x=\"212.5\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">across</text><circle cx=\"160\" cy=\"88\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"160\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">∂x = −δy</text><circle cx=\"160\" cy=\"26\" r=\"6\" fill=\"var(--blue)\"/><text x=\"176\" y=\"31\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">y</text><path d=\"M160,37L160,77M155,68L160,77L165,68\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.2\"/><text x=\"184\" y=\"62\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">down</text>",
+                "ask": {
+                  "prompt": "$x$ should give a class on page $2$. What do we know about $\\partial x$?",
+                  "options": [
+                    "It is $0$.",
+                    "It lies in the image of $\\delta$.",
+                    "It equals $x$."
+                  ],
+                  "answer": 1,
+                  "why": "Only its class must be $0$. The element itself may be a boundary of its column."
+                }
+              },
+              {
+                "title": "Look at $x+y$",
+                "body": "$(\\partial+\\delta)(x+y)=\\partial x+\\delta x+\\partial y+\\delta y=\\partial y$. Two summands cancel, and $\\delta x=0$. So $d^2[x]=[\\partial y]$.",
+                "svgInner": "<circle cx=\"265\" cy=\"88\" r=\"6\" fill=\"var(--blue)\"/><text x=\"265\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">x</text><path d=\"M254,88L171,88M180,83L171,88L180,93\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.2\"/><text x=\"212.5\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">across</text><circle cx=\"160\" cy=\"88\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"160\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">∂x = −δy</text><circle cx=\"160\" cy=\"26\" r=\"6\" fill=\"var(--blue)\"/><text x=\"176\" y=\"31\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">y</text><path d=\"M160,37L160,77M155,68L160,77L165,68\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.2\"/><text x=\"184\" y=\"62\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">down</text><circle cx=\"55\" cy=\"26\" r=\"6\" fill=\"var(--pink)\"/><text x=\"55\" y=\"50\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">∂y</text><path d=\"M149,26L66,26M75,21L66,26L75,31\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.2\"/><text x=\"107.5\" y=\"18\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">across</text>",
+                "ask": {
+                  "prompt": "What is the boundary of $x+y$ in the total complex?",
+                  "options": [
+                    "$\\partial x$",
+                    "$0$",
+                    "$\\partial y$"
+                  ],
+                  "answer": 2,
+                  "why": "$\\partial x$ and $\\delta y$ cancel, because $\\partial x=-\\delta y$."
+                }
+              },
+              {
+                "title": "Is it a cycle?",
+                "body": "$\\delta\\partial y=-\\partial\\delta y=\\partial\\partial x=0$. So $\\partial y$ gives a class of its column, two columns to the left of $x$ and one row higher.",
+                "svgInner": "<circle cx=\"265\" cy=\"88\" r=\"6\" fill=\"var(--blue)\"/><text x=\"265\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">x</text><path d=\"M254,88L171,88M180,83L171,88L180,93\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.2\"/><text x=\"212.5\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">across</text><circle cx=\"160\" cy=\"88\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"160\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">∂x = −δy</text><circle cx=\"160\" cy=\"26\" r=\"6\" fill=\"var(--blue)\"/><text x=\"176\" y=\"31\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">y</text><path d=\"M160,37L160,77M155,68L160,77L165,68\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.2\"/><text x=\"184\" y=\"62\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">down</text><circle cx=\"55\" cy=\"26\" r=\"6\" fill=\"var(--pink)\"/><text x=\"55\" y=\"50\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">∂y</text><path d=\"M149,26L66,26M75,21L66,26L75,31\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.2\"/><text x=\"107.5\" y=\"18\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">across</text><path d=\"M55,58V74\" stroke=\"var(--green)\" stroke-width=\"2.2\" fill=\"none\"/><text x=\"55\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">δ∂y = 0</text>",
+                "ask": {
+                  "prompt": "Why is $\\delta\\partial y=0$?",
+                  "options": [
+                    "Because $\\delta\\partial y=\\partial\\partial x$.",
+                    "Because $\\delta y=0$.",
+                    "Because $y$ is a boundary."
+                  ],
+                  "answer": 0,
+                  "why": "Exchange the two maps, which changes the sign, and use $\\delta y=-\\partial x$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-stairs"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The element $y$ is not unique. Another choice differs from it by a $z$ with $\\delta z=0$, and then $\\partial y$ changes by $\\partial z$, which is $d^1[z]$. On page $2$ this is $0$. So $d^2$ is well defined there, but on page $1$ it would not be. For $d^3$ the staircase gets one stair more.</p>\n<p>One can also filter by the rows. This gives a second spectral sequence. If $C_{p,q}=0$ for $p\\lt0$ and for $q\\lt0$, both converge to the same homology. A comparison of the two is a method of proof: for example, one sees in this way that $\\mathrm{Tor}(M,N)$ can be computed by a resolution of $M$ or by one of $N$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#double-complex\">Double complexes and total complexes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-sequences.html#composite\">Spectral sequences</a> · Spectral sequence of a composite functor</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-double",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-double\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"reading\">\n<h2>4. What the last page tells, and what not</h2>\n<p>Suppose that you know the last page. How do you read it?</p>\n<ul>\n<li><strong>Many zeros.</strong> If an arrow begins or ends at $0$, it is $0$. Often all arrows from some page on are $0$ for this reason. One says that the sequence <strong>collapses</strong>.</li>\n<li><strong>Dimensions.</strong> Over a field the dimension of $H_n$ is the sum of the dimensions of $E^\\infty_{p,q}$ with $p+q=n$.</li>\n<li><strong>The Euler characteristic.</strong> It is the same on each page where it makes sense, because an arrow removes one dimension in an even and one in an odd degree.</li>\n</ul>\n<p>Over $\\mathbb Z$ there is a trap. The last page shows only the layers of $H_n$. If the layers are $\\mathbb Z/2$ and $\\mathbb Z/2$, then $H_n$ can be $\\mathbb Z/4$ or $\\mathbb Z/2\\oplus\\mathbb Z/2$. This is the <strong>extension problem</strong>. It needs further information.</p>\n<p>If the groups are $0$ for $p\\lt0$ and for $q\\lt0$, then the corner of the table gives a sequence that is always exact:</p>\n$$H_2\\to E^2_{2,0}\\xrightarrow{\\ d^2\\ }E^2_{0,1}\\to H_1\\to E^2_{1,0}\\to0.$$\n<p>Here $H_n$ is the group to which the sequence converges. The place $(1,0)$ has no arrows, so it survives. The place $(0,1)$ can be hit by one arrow only, $d^2$ from $(2,0)$. This is the <strong>five-term exact sequence</strong>. It is used more often than all the rest.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-reading",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-reading\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-sequences.html#adams\">Spectral sequences</a> · The Adams spectral sequence</div>\n    <div><a href=\"./spectral-sequences.html#fibrations\">Spectral sequences</a> · The Serre spectral sequence</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fibrations",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fibrations\">\n<h2>5. Bundles and fibrations</h2>\n<p>The most famous spectral sequence is that of Jean-Pierre Serre, from his thesis of 1951. Let $F\\to X\\to B$ be a fibration, for example a bundle with the fibre $F$ over the base $B$. Suppose that $B$ is path-connected and <a href=\"./algebraic-topology.html#pi1\">simply connected</a>. Then there is a spectral sequence</p>\n$$E^2_{p,q}=H_p(B;H_q(F))\\ \\Longrightarrow\\ H_{p+q}(X).$$\n<p>If $X=B\\times F$ is a product, then all arrows are $0$. So the arrows measure how far the bundle is twisted. (If $B$ is not simply connected, then a loop in $B$ can move the homology of $F$, and one has to take this into account in the coefficients.)</p>\n<p>Take the circle as fibre and the complex projective space $\\mathbb{CP}^n$ as base. This base has $\\mathbb Z$ in the degrees $0,2,\\dots,2n$. So page $2$ has two rows. For each whole number $k$ there is a bundle with the <a href=\"./characteristic-classes.html#chern\">Chern number</a> $k$ on a projective line, and its $d^2$ is the multiplication by $k$, up to the sign. In the figure each blue point is a $\\mathbb Z$, and each yellow point is a $\\mathbb Z/k$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sequence-charts",
+          "params": {
+            "widgetId": "w-bundle",
+            "mode": "bundle",
+            "title": "Circles over projective space",
+            "hint": "choose the dimension $n$ and the number $k$ of the bundle; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $k\\ge1$ the total space is a <strong>lens space</strong>, the sphere $S^{2n+1}$ divided by the $k$-th roots of unity. For $k=0$ it is $\\mathbb{CP}^n\\times S^1$. Each two-row sequence can be written as one long exact sequence. For circle and sphere bundles it was found by Werner Gysin in 1942, before spectral sequences.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Singular homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-sequences.html#loops\">Spectral sequences</a> · Homology of loop spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-fibrations",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-fibrations\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"loops\">\n<h2>6. Working backwards: loop spaces</h2>\n<p>Now the best trick. Sometimes we know the answer, and look for a part of the question. Fix a point of the sphere $S^n$ with $n\\ge2$. The paths that begin there form a space $P$, and the end of the path is a map $P\\to S^n$. Its fibre is the space $\\Omega S^n$ of the <strong>loops</strong>. But $P$ can be contracted: pull each path back to its beginning. So $H_i(P)=0$ for $i>0$.</p>\n<p>Hence everything on page $2$ except one $\\mathbb Z$ must disappear. Page $2$ has only the columns $0$ and $n$, and both contain the unknown groups $H_q(\\Omega S^n)$. The only arrow that can help is $d^n$. So it must be an isomorphism from each place $(n,q)$ to the place $(0,q+n-1)$, and</p>\n$$H_{q+n-1}(\\Omega S^n)\\cong H_q(\\Omega S^n),\\qquad\\text{so there is a }\\mathbb Z\\text{ in the degrees }0,\\ n-1,\\ 2(n-1),\\ \\dots$$\n<p>and $0$ elsewhere.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sequence-charts",
+          "params": {
+            "widgetId": "w-loops",
+            "mode": "loops",
+            "title": "Everything must go",
+            "hint": "choose the sphere $S^n$ and turn the pages; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>This has a consequence in geometry. Marston Morse had asked how many geodesics join two points of a curved manifold. With the homology of loop spaces Serre showed in 1951: on a compact, connected Riemannian manifold of dimension at least $1$ any two different points are joined by infinitely many geodesics.</p>\n<p>In cohomology there is more: the pages have products, and each arrow satisfies a product rule, $d(xy)=d(x)\\,y\\pm x\\,d(y)$. So one arrow determines many. For the bundle $S^1\\to S^\\infty\\to\\mathbb{CP}^\\infty$ the total space can be contracted, and with this rule one gets the whole ring $H^*(\\mathbb{CP}^\\infty)=\\mathbb Z[x]$ with $x$ in the degree $2$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-loops",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-loops\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "composite",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"composite\">\n<h2>7. One idea, many names</h2>\n<p>Alexander Grothendieck found in 1957 a common reason for many of these sequences: one computes in two steps, and each step has <a href=\"./homological.html#derived\">derived functors</a>. These sequences are usually written for cohomology. Then all arrows turn around: $d_r$ goes from $E_r^{p,q}$ to $E_r^{p+r,\\,q-r+1}$.</p>\n<table class=\"plain\"><thead><tr><th>Sequence</th><th>Page</th><th>Goal</th></tr></thead><tbody>\n<tr><td><strong>Lyndon, Hochschild–Serre:</strong> a normal subgroup $N$ of $G$</td><td>$E_2=H^p(G/N;H^q(N;M))$</td><td>$H^{p+q}(G;M)$, see <a href=\"./group-cohomology.html#infres\">group cohomology</a></td></tr>\n<tr><td><strong>Leray:</strong> a continuous map $f\\colon X\\to Y$ and a sheaf $\\mathcal F$ on $X$</td><td>$E_2=H^p(Y;R^qf_*\\mathcal F)$</td><td>$H^{p+q}(X;\\mathcal F)$, see <a href=\"./sheaf-cohomology.html#derived\">sheaf cohomology</a></td></tr>\n<tr><td><strong>Hodge–de Rham:</strong> a compact complex manifold $X$</td><td>$E_1=H^q(X;\\Omega^p)$</td><td>$H^{p+q}(X;\\mathbb C)$</td></tr>\n<tr><td><strong>Atiyah–Hirzebruch:</strong> a finite cell complex $X$</td><td>$E_2=H^p(X;K^q(\\text{point}))$</td><td>$K^{p+q}(X)$, see <a href=\"./k-theory.html#vector-bundles\">K-theory</a></td></tr>\n</tbody></table>\n<p>For a compact Kähler manifold, for example a smooth projective variety, the third sequence already collapses on page $1$. This is a form of the <a href=\"./hodge-theory.html\">Hodge decomposition</a>, and a deep theorem, since no zeros force it.</p>\n<p>The first line contains a small and useful example. Suppose that $G$ is finite, that the order of $N$ and the order of $G/N$ have no common divisor, and that $M$ is a finite group. Split $M$ into its parts for the different primes. For each prime one of the two directions of page $2$ is $0$ except at $0$. So the sequence collapses, and $H^n(G;M)$ is the sum of $H^n(G/N;M^N)$ and $H^n(N;M)^{G/N}$ for $n\\ge1$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#derived\">Derived functors and Ext/Tor</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-composite",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-composite\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "adams",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"adams\">\n<h2>8. The Adams spectral sequence</h2>\n<p>How many maps are there between spheres, up to deformation? If $n$ is large, the group of the maps $S^{n+t}\\to S^n$ depends only on $t$. It is the <strong>stable group</strong> $\\pi_t^s$, see <a href=\"./homotopy-theory.html#stable\">homotopy theory</a>. To compute these groups is one of the oldest problems of topology. The main tool is a spectral sequence that Frank Adams found in 1958. Fix a prime, here $2$. Page $2$ is pure algebra:</p>\n$$E_2^{s,t}=\\mathrm{Ext}^{\\,s,\\,s+t}_{\\mathcal A}(\\mathbb F_2,\\mathbb F_2)\\ \\Longrightarrow\\ \\text{the part of }\\pi_t^s\\text{ at the prime }2.$$\n<p>Here $\\mathcal A$ is the Steenrod algebra, the algebra of all stable operations on cohomology modulo $2$. We draw $t$ across and the height $s$ up. Then each arrow goes one column to the left and $r$ rows up. Each point is a $\\mathbb Z/2$. A vertical line stands for a multiplication by $2$, so a tower of $m$ points on the last page gives a group $\\mathbb Z/2^m$. The single point beside the tower of column $15$ belongs to this column, too. The infinite tower in column $0$ is the group $\\pi_0^s=\\mathbb Z$. (The part at $2$ of a finite group consists of its elements whose order is a power of $2$.)</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "sequence-charts",
+          "params": {
+            "widgetId": "w-adams",
+            "mode": "adams",
+            "title": "Maps between spheres, up to column 15",
+            "hint": "mark a column and turn the pages; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The points in the lowest row above the ground, $s=1$, stand in the columns $2^j-1$ and are called $h_j$. A point $h_j$ with $j\\ge1$ that survives gives a map of the Hopf invariant $1$. Adams proved in 1960 that only $h_1,h_2,h_3$ do. They are the Hopf maps, which come from the complex numbers, the quaternions and the octonions. The first arrow in the figure is his $d_2h_4\\ne0$. A consequence: $\\mathbb R^n$ is a division algebra, not necessarily associative, only for $n=1,2,4,8$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homotopy-theory.html#stable\">Stable homotopy and spectra</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-sequences.html#news\">Spectral sequences</a> · The last Kervaire dimension</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-adams",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-adams\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"news\">\n<h2>9. How far one can count</h2>\n<p>Today computers calculate page $2$ very far. The arrows still need ideas. The stable groups are known up to about column $90$, with a few gaps (Daniel Isaksen, Guozhen Wang and Zhouli Xu, 2023). Some of the events of the last years:</p>\n<ul>\n<li><strong>The last Kervaire dimension.</strong> Is there a framed manifold with the Kervaire invariant $1$? This number, $0$ or $1$, tells whether surgery can turn the manifold into a sphere. William Browder showed in 1969 that it can be $1$ only in the dimensions $2^{j+1}-2$, and exactly if the point $h_j^2$ of the Adams sequence survives. Michael Hill, Michael Hopkins and Douglas Ravenel proved in 2009 that it does not survive for $j\\ge7$. The dimensions $2,6,14,30,62$ were known to occur. Only $126$ was open. In December 2024 Weinan Lin, Guozhen Wang and Zhouli Xu published a proof that $h_6^2$ survives. A computer program found and checked a large part of the arrows. As of December 2026 we know the paper as a preprint.</li>\n<li><strong>The telescope conjecture.</strong> In 1984 Ravenel conjectured that two ways to cut out the periodic part of a stable group agree. In 2023 Robert Burklund, Jeremy Hahn, Ishan Levy and Tomer Schlank gave counterexamples for all primes and all levels from $2$ on. So there are many more maps between spheres than expected.</li>\n<li><strong>The manuscripts of 2026.</strong> In October 2026 OpenAI published several proofs in this field that were found with AI. One treats the question of Kervaire’s type at the prime $3$. Another proves a conjecture of Edward Curtis about which stable maps can be seen in homology. For these proofs we know of no check in Lean and of no refereed version (as of December 2026).</li>\n</ul>\n<p>And without stability? For the groups of the maps $S^{n+t}\\to S^n$ with small $n$ there is an unstable Adams sequence. In 2026 Jake Francis Baer used a computer to find bounds for the parts of these groups at the prime $2$, up to $t=50$. Most of the groups themselves are not known.</p>\n<p>Nobody knows a formula for all stable groups. A spectral sequence is not a formula. It is a way to say exactly what one does not know yet.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ssq-news",
+          "html": "<div class=\"quiz\" data-concept=\"ssq-news\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
