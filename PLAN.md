@@ -67,7 +67,6 @@ Record opening, intermediate and final states at desktop and phone widths. Note 
 | Pilot | Reader action | What it tests |
 | --- | --- | --- |
 | [Linear algebra #847](https://github.com/gmadsen/Math-Visualization/issues/847) | Predict an image and reveal its two contributions | Respect the prediction boundary and keep the guess visible. |
-| [Differential geometry #849](https://github.com/gmadsen/Math-Visualization/issues/849) | Transport an arrow around a loop | Separate camera movement from progress and preserve a useful still view. |
 
 Compare Fourier and Probability before extracting optional playback code. Keep mathematical steps in each lesson. Then test prediction and spatial scenes.
 
