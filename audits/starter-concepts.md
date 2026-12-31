@@ -16,10 +16,10 @@ reach into upstream foundations or stay within their own cluster.
 | Higher categories & toposes | 57 | 83 | 30 | 5 | 0.526 |
 | Analysis | 335 | 567 | 83 | 129 | 0.248 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 217 | 344 | 52 | 120 | 0.240 |
+| Geometry & topology | 218 | 340 | 54 | 120 | 0.248 |
 | Number theory | 174 | 231 | 76 | 46 | 0.437 |
 | Modular forms & L-functions | 120 | 182 | 67 | 39 | 0.558 |
-| Algebraic geometry | 240 | 362 | 85 | 40 | 0.354 |
+| Algebraic geometry | 240 | 362 | 85 | 42 | 0.354 |
 | Combinatorics & graph theory | 120 | 122 | 46 | 10 | 0.383 |
 | Mathematical physics | 129 | 147 | 78 | 7 | 0.605 |
 | Control theory & optimization | 67 | 72 | 30 | 19 | 0.448 |
