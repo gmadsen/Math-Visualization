@@ -5,7 +5,8 @@
 // This is the check that catches "the deploy forgot to build X" or "pruning
 // removed something a page loads". It reads only the site directory plus the
 // source repo's .gitignore (the generated-outputs list, KaTeX's files in
-// vendor/katex/ among them), content/ and stories/ (one page per file); it
+// vendor/katex/ among them), content/ and stories/ (one page per file, and the page left at a
+// story's old address); it
 // needs no node_modules.
 //
 // No external <script> or <link> is allowed: the site makes no third-party
@@ -153,7 +154,7 @@ function checkModuleGraph(siteDir, entries, exists) {
 }
 
 /** Every problem with the site at `siteDir`, as human-readable strings. */
-export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot), storyPages = repoStoryPages(repoRoot).map((p) => p.name) } = {}) {
+export function validateSite(siteDir, { outputPatterns = buildOutputPatterns(repoRoot), topicPages = repoTopicPages(repoRoot), storyPages = repoStoryPages(repoRoot).flatMap((p) => (p.legacyFile ? [p.name, p.legacyFile] : [p.name])) } = {}) {
   const problems = [];
   for (const pattern of outputPatterns) {
     const hits = matchOutputPattern(siteDir, pattern);

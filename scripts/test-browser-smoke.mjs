@@ -4017,8 +4017,8 @@ const META_PAGES = [
     page: 'open-problems.html',
     katex: true,
     check: async (page) => {
-      const row = () => page.evaluate(() => [...document.querySelectorAll('main a[href*="capstone-millennium"]')].indexOf(document.activeElement));
-      await page.locator('main a[href*="capstone-millennium"]').nth(2).click();
+      const row = () => page.evaluate(() => [...document.querySelectorAll('main a[href*="stories/millennium"]')].indexOf(document.activeElement));
+      await page.locator('main a[href*="stories/millennium"]').nth(2).click();
       await page.locator('.mv-return-link', { hasText: 'Back to Open problems' }).click({ timeout: NAV_TIMEOUT_MS })
         .catch(() => { throw new AssertionFailure('the Millennium story offers no way back to Open problems'); });
       await page.waitForURL(/open-problems\.html/);
@@ -4231,27 +4231,7 @@ const META_PAGES = [
       assert((await page.locator('.ribbon').count()) > 0, 'progress shows no achievement ribbons');
     },
   },
-  {
-    // A story: its rail lists the essay's sections, and the bar's Contents
-    // button puts the rail away and brings it back, as on a topic page.
-    page: 'capstone-cohomology-story.html',
-    katex: true,
-    check: async (page) => {
-      const rail = page.locator('aside.sidetoc');
-      const links = await rail.locator('a[href^="#"]').count();
-      const sections = await page.locator('main > section[id]:has(> h2)').count();
-      assert(links === sections, `the story's rail lists ${links} sections, the essay has ${sections}`);
-      const toggle = page.locator('nav.toc .sidetoc-drawer-toggle');
-      await toggle.click();
-      await rail.waitFor({ state: 'hidden', timeout: 2000 })
-        .catch(() => { throw new AssertionFailure('Contents did not put the rail away on a story'); });
-      await load(page, page.url());
-      assert(await rail.isHidden(), 'the rail came back on reload after Contents put it away');
-      await toggle.click();
-      await rail.waitFor({ state: 'visible', timeout: 2000 })
-        .catch(() => { throw new AssertionFailure('Contents did not bring the rail back on a story'); });
-    },
-  },
+  ...storyPages(repoRoot).map(({ slug, name }) => ({ page: name, katex: true, check: (page) => storyCheck(page, slug) })),
   {
     page: 'tours.html',
     katex: true,
@@ -5336,9 +5316,93 @@ async function rawTexLeaks(page) {
 
 // A hand-written page is held to the topic pages' frame: the same top bar, the body text in Charis SIL,
 // nothing wider than the window, and a rail with links where it has one.
-const handWritten = (p) => !p.includes('/');
-// The old one-field pages only send the reader on, to that field on topics.html.
-const isRedirect = (p) => p.startsWith('sections/');
+// So is a story.
+const isRedirect = (p) => p.startsWith('sections/') || MOVED_STORIES.has(p);
+const handWritten = (p) => !isRedirect(p);
+// Where a story was before stories/<slug>.html → its story: only a built site has a page there.
+const MOVED_STORIES = new Map(storyPages(repoRoot).filter((s) => s.legacyFile).map((s) => [s.legacyFile, s]));
+
+// A saved link to a story's old address still opens the story, at the section it names; without scripts, at its top.
+async function movedStoryCheck(page, url, { slug, name }) {
+  const { sections } = JSON.parse(readFileSync(join(repoRoot, 'stories', `${slug}.json`), 'utf8'));
+  const arrives = (p, target) => p.waitForURL((u) => u.pathname.endsWith(`/${name}`) && u.hash === target, { timeout: 8000 })
+    .catch(() => { throw new AssertionFailure(`did not lead to ${name}${target} (at ${p.url()})`); });
+  await page.goto(`${url}#${sections[1].id}`, { waitUntil: 'commit' });
+  await arrives(page, `#${sections[1].id}`);
+  await page.waitForLoadState('load');
+  await withoutScripts(page, VIEWPORT, async (plain) => {
+    await plain.goto(url, { waitUntil: 'commit' });
+    await arrives(plain, '');
+  });
+}
+
+// Runs `use` on a new page of the same browser with JavaScript off.
+async function withoutScripts(page, viewport, use) {
+  const context = await page.context().browser().newContext({ viewport, javaScriptEnabled: false });
+  try {
+    await use(await context.newPage());
+  } finally {
+    await context.close();
+  }
+}
+
+// A story: its rail lists the essay's sections, and the bar's Contents button
+// puts the rail away and brings it back, as on a topic page. Its maths is
+// typeset before it is served (in a build; a checkout's page does it in the
+// browser), so there it reads whole without JavaScript, wide and narrow.
+async function storyCheck(page, slug) {
+  const rail = page.locator('aside.sidetoc');
+  const links = await rail.locator('a[href^="#"]').count();
+  const sections = await page.locator('main > section[id]:has(> h2)').count();
+  assert(links === sections, `the story's rail lists ${links} sections, the essay has ${sections}`);
+  const toggle = page.locator('nav.toc .sidetoc-drawer-toggle');
+  await toggle.click();
+  await rail.waitFor({ state: 'hidden', timeout: 2000 })
+    .catch(() => { throw new AssertionFailure('Contents did not put the rail away on a story'); });
+  await load(page, page.url());
+  assert(await rail.isHidden(), 'the rail came back on reload after Contents put it away');
+  await toggle.click();
+  await rail.waitFor({ state: 'visible', timeout: 2000 })
+    .catch(() => { throw new AssertionFailure('Contents did not bring the rail back on a story'); });
+  assert(await page.locator('details.changelog tr').count() > 0, 'the changelog footer shows no rows');
+
+  // What a concept link shows on hover may hold maths, which this page has no
+  // typesetter for until then.
+  const concept = page.locator('main a[data-blurb*="$"]').first();
+  if (await concept.count()) {
+    await concept.scrollIntoViewIfNeeded();
+    await concept.hover();
+    await page.locator('.mv-glossary-popover.open .katex').first().waitFor({ timeout: 5000 })
+      .catch(() => { throw new AssertionFailure('the maths in a concept link\'s description was not typeset'); });
+    await page.mouse.move(0, 0);
+    await page.locator('.mv-glossary-popover.open').waitFor({ state: 'hidden', timeout: 5000 });
+  }
+
+  const wide = () => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+    bar: document.querySelector('nav.toc').getBoundingClientRect().height });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForTimeout(200);
+  const phone = await page.evaluate(wide);
+  assert(phone.sw <= phone.cw, `page is ${phone.sw}px wide in a ${phone.cw}px window`);
+  assert(phone.bar < 64, `top bar is ${phone.bar}px tall at 375px, expected under 64`);
+  await page.setViewportSize(VIEWPORT);
+
+  if (await page.evaluate(() => typeof window.renderMathInElement === 'function' && !!document.querySelector('script[src*="auto-render"][defer]'))) return;
+  for (const width of [1280, 375]) {
+    await withoutScripts(page, { width, height: 812 }, async (plain) => {
+      await plain.goto(page.url(), { waitUntil: 'load', timeout: NAV_TIMEOUT_MS });
+      const at = `without JavaScript at ${width}px, `;
+      const leaks = await rawTexLeaks(plain);
+      assert(!leaks.length, `${at}raw TeX in ${leaks.length} place(s): ${leaks.slice(0, 3).join(' | ')}`);
+      assert(await plain.locator('main .katex .katex-mathml math').count() > 0, `${at}${slug} has no typeset maths`);
+      assert(await plain.locator('main > section[id] > h2').last().isVisible(), `${at}the last section is not there to read`);
+      assert(await plain.evaluate(() => getComputedStyle(document.querySelector('main')).opacity) === '1', `${at}the text is not shown`);
+      const w = await plain.evaluate(wide);
+      assert(w.sw <= w.cw, `${at}the page is ${w.sw}px wide`);
+    });
+  }
+}
+
 async function redirectCheck(page, url) {
   await page.goto(url);
   await page.waitForURL(/\/topics\.html#[a-z-]+$/, { timeout: 8000 })
@@ -5663,7 +5727,9 @@ async function runPage(browser, origin, spec) {
   const isTopic = !spec.meta;
   try {
     if (isRedirect(spec.page)) {
-      await redirectCheck(page, `${origin}/${spec.page}`);
+      const moved = MOVED_STORIES.get(spec.page);
+      if (moved) await movedStoryCheck(page, `${origin}/${spec.page}`, moved);
+      else await redirectCheck(page, `${origin}/${spec.page}`);
       await context.close();
       return [...errors, ...external];
     }
@@ -5716,7 +5782,8 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   // Playwright's Firefox has no phone emulation (isMobile is refused).
   let specs = [...PAGES.map((p) => ({ ...p, sampled: true })), ...META_PAGES.map((m) => ({ ...m, meta: true, sampled: true })),
-    ...(args.browser === 'firefox' ? [] : PHONE_PAGES)];
+    ...(args.browser === 'firefox' ? [] : PHONE_PAGES),
+    ...servedPages(args.root).filter((p) => MOVED_STORIES.has(p)).map((page) => ({ page, meta: true }))];
   if (args.allPages || args.only) {
     // Every other served page: topic pages get the checks every topic page
     // passes (commonChecks); other pages are load-only (errors only).

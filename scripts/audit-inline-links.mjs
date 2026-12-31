@@ -23,7 +23,7 @@
 //         audit-utils skip mask);
 //       * **at most one anchor per concept per page** (cross-section
 //         dedupe — the per-section variant pre-#226 wrapped the same
-//         concept 3× on capstone-cohomology-story);
+//         concept 3× on the cohomology story);
 //       * if the page already contains any link to the same target anchor
 //         (anywhere), the concept is skipped entirely for that page;
 //       * **per-page blocklist** in audits/inline-links-blocklist.json
@@ -414,7 +414,8 @@ function jsonSourceOf(page) {
       fields: STORY_MARKUP_FIELDS,
       load: () => JSON.parse(readFileSync(path, 'utf8')),
       save: (doc) => saveJson(path, doc),
-      render: renderStoryWithRanges,
+      // As the data writes its links, so the offsets lead back to it.
+      render: (doc) => renderStoryWithRanges(doc, { basePath: './' }),
     };
   }
   const topic = topicOfPage(page);

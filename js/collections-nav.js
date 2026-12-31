@@ -47,13 +47,14 @@
 
   function currentPage() {
     var path = (typeof location !== 'undefined' && location.pathname) || '';
-    return path.split('/').pop() || 'index.html';
+    // A story is stories/<slug>.html: a topic may have the same slug.
+    return path.match(/(?:\/stories\/)?[^/]*$/)[0].replace(/^\//, '') || 'index.html';
   }
 
   function targetFile(href) {
     if (!href || /^https?:|^mailto:|^javascript:/i.test(href)) return null;
     var clean = href.split('#')[0].split('?')[0].replace(/^\.\//, '');
-    if (!/^[a-z0-9-]+\.html$/i.test(clean)) return null;
+    if (!/^(?:stories\/)?[a-z0-9-]+\.html$/i.test(clean)) return null;
     return clean;
   }
 
@@ -290,7 +291,8 @@
 
     var link = document.createElement('a');
     link.className = 'mv-return-link';
-    link.href = handoff.returnHref;
+    // Written on a page at the site's root ('./tags.html'); a story is one directory below it.
+    link.href = (page.indexOf('/') < 0 ? '' : '.') + handoff.returnHref;
     var arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '←';

@@ -71,6 +71,15 @@ try {
   map = readMathsChecked(tmp);
   check('maturity: generated-only edit keeps Reviewed', topicMaturity('alpha', '', map).state === 'reviewed');
 
+  // Nor does a story's move to stories/, which only changes the address of a link.
+  writePage('alpha', 'Original theorem statement. <a href="./capstone-bsd-story.html#s">story</a>');
+  git('add', '.');
+  git('commit', '-q', '-m', 'Check alpha again\n\nMaths-checked: alpha');
+  writePage('alpha', 'Original theorem statement. <a href="./stories/bsd.html#s">story</a>');
+  git('add', '.');
+  git('commit', '-q', '-m', 'Move the stories');
+  check('maturity: a moved story link keeps Reviewed', topicMaturity('alpha', '', readMathsChecked(tmp)).state === 'reviewed');
+
   // Authored update on beta must invalidate Reviewed.
   writePage('beta', 'Edited theorem statement.');
   git('add', '.');

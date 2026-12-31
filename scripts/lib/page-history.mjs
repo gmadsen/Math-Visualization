@@ -283,9 +283,9 @@ export function topicFiles(slug) {
   return [`${slug}.html`, `quizzes/${slug}.json`, `content/${slug}.json`];
 }
 
-/** A story's files, given its storyPages() entry: its page (read while tracked) and its JSON. */
-export function storyFiles({ slug, name }) {
-  return [name, `stories/${slug}.json`];
+/** A story's files, given its storyPages() entry: the page it was written as before its JSON, if any (read while tracked), and its JSON. */
+export function storyFiles({ slug, legacyFile }) {
+  return [...(legacyFile ? [legacyFile] : []), `stories/${slug}.json`];
 }
 
 // --- changelog rows and the dating commit ----------------------------------

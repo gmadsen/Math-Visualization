@@ -31,9 +31,11 @@ function pageSlugs(repo) {
 
 // A page's file at a commit without what the build writes into it: the "See
 // also" / "Used in" asides, and the automatic links, which quote other pages' blurbs.
+// A link to a story counts the same at the address it had before stories/<slug>.html.
 function authored(repo, commit, file) {
   const shown = spawnSync('git', ['show', `${commit}:${file}`], { cwd: repo, encoding: 'utf8', maxBuffer: 1 << 28 });
   return (shown.status === 0 ? shown.stdout : '')
+    .replace(/\bcapstone-([a-z-]+)-story\.html/g, 'stories/$1.html')
     .replace(/<!-- (callback|backlinks)-auto-begin -->[^]*?<!-- \1-auto-end -->/g, '')
     .replace(/<a(?: [\w-]+=\\"(?:(?!\\")[^])*\\")+>([^<]*)<\/a>/g, (link, text) => (link.includes(' data-auto-inline-link=') ? text : link));
 }

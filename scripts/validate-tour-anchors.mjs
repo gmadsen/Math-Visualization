@@ -34,7 +34,7 @@ import { readTopicPage, storyPages, topicSlugs } from './lib/site-files.mjs';
 // tolerated before the fragment so a future `?tour=…#anchor` stop link is still
 // matched on its anchor rather than silently skipped (a skip would read as
 // "ok" — the worst failure mode for a rot detector).
-const LINK_RE = /href="\.\/([a-zA-Z0-9_-]+\.html)(?:\?[^"#]*)?(?:#([a-zA-Z0-9_:.-]+))?"/g;
+const LINK_RE = /href="\.\/((?:stories\/)?[a-zA-Z0-9_-]+\.html)(?:\?[^"#]*)?(?:#([a-zA-Z0-9_:.-]+))?"/g;
 
 // Collect every id="..." / id='...' on a page (both quote styles occur in the
 // corpus; matching only double quotes would miss single-quoted section ids and

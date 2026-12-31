@@ -1,5 +1,5 @@
 // ABOUTME: Minimal node:http static file server for browser tests (Playwright smoke + visual snapshot), on an ephemeral
-// ABOUTME: 127.0.0.1 port: a built site as it is, or a checkout with its rendered topic and story pages presented at the root.
+// ABOUTME: 127.0.0.1 port: a built site as it is, or a checkout with its rendered topic and story pages presented where the site has them.
 
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
@@ -31,8 +31,8 @@ const MIME = {
 // (site-files.mjs topicPagesDir), but they are written to be served at the
 // root, as the site serves them: their ./css/, ./js/ and ./vendor/ references
 // resolve against it. When `root` has that directory, its pages are served
-// and listed as root pages, and so are the rendered stories, under the name
-// the site gives each. A built site has neither.
+// and listed as root pages, and the rendered stories at stories/<slug>.html,
+// where a checkout has only their sources. A built site has neither.
 function pagesDirOf(root) {
   const dir = topicPagesDir(root);
   return existsSync(dir) ? dir : null;
@@ -42,12 +42,13 @@ const renderedStories = (root) => new Map(storyPages(root).filter((p) => existsS
 
 const htmlIn = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : []);
 
-/** The HTML pages served from `rootDir`, site-relative and sorted: root-level (topic and story pages included) and sections/. */
+/** The HTML pages served from `rootDir`, site-relative and sorted: root-level (topic pages included), sections/ and stories/. */
 export function servedPages(rootDir) {
   const root = resolve(rootDir);
   const pagesDir = pagesDirOf(root);
-  const rootPages = new Set([...htmlIn(root), ...(pagesDir ? htmlIn(pagesDir) : []), ...renderedStories(root).keys()]);
-  return [...[...rootPages].sort(), ...htmlIn(join(root, 'sections')).sort().map((f) => `sections/${f}`)];
+  const rootPages = new Set([...htmlIn(root), ...(pagesDir ? htmlIn(pagesDir) : [])]);
+  const stories = new Set([...htmlIn(join(root, 'stories')).map((f) => `stories/${f}`), ...renderedStories(root).keys()]);
+  return [...[...rootPages].sort(), ...htmlIn(join(root, 'sections')).sort().map((f) => `sections/${f}`), ...[...stories].sort()];
 }
 
 /**

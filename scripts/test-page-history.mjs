@@ -409,7 +409,7 @@ await suite(async () => {
     git(repo, 'rm', '-q', 'x-story.html');
     commitFiles(repo, '2026-04-20', 'refactor: stories from JSON', { 'stories/x.json': story('<p>The story.</p>') });
     commitFiles(repo, '2026-04-21', 'feat(x): more', { 'stories/x.json': story('<p>The story.</p><p>One paragraph more, with a good number of new words.</p>') });
-    const page = { slug: 'x', name: 'x-story.html' };
+    const page = { slug: 'x', legacyFile: 'x-story.html' };
     const history = (await readPageHistories(repo, new Map([['x-story', storyFiles(page)]]))).get('x-story') || [];
     const rows = JSON.stringify(changelogCommits(history).map((c) => c.message));
     check('story: rows span the cut-over, which is not one', rows === '["feat(x): more","feat: story x"]', messages(history) + rows);

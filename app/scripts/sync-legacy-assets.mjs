@@ -1,5 +1,5 @@
 // ABOUTME: Copies what the legacy page runtime needs into public/ before a build: the repo's css/, js/ and fonts/ as they
-// ABOUTME: are, each topic's part of the concept graph, quiz banks, changelogs and JSXGraph (existing build outputs), and KaTeX from node_modules.
+// ABOUTME: are, the concept graph and each topic's part of it, quiz banks, changelogs and JSXGraph (existing build outputs), and KaTeX from node_modules.
 //
 // Copies rather than symlinks: Vite's public dir copy and Docker's build
 // context both treat symlinks inconsistently, and a copy makes the served
@@ -7,7 +7,7 @@
 // scripts/build-site.mjs fails if a copy differs from the repo's file.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const appDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(process.env.MV_REPO_ROOT || join(appDir, '..'));
@@ -20,10 +20,13 @@ const pub = join(appDir, 'public');
 // (scripts/build-vendor.mjs puts them there from the pins in scripts/package.json,
 // the one place their versions live).
 const topics = readdirSync(join(repoRoot, 'content')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
-const changelogs = topics.map((t) => `changelogs/${t}.js`);
+const stories = readdirSync(join(repoRoot, 'stories')).filter((f) => f.endsWith('.json') && f !== 'schema.json').map((f) => f.slice(0, -5));
+const { storyChangelog } = await import(pathToFileURL(join(repoRoot, 'scripts/lib/story-shell.mjs')).href);
+const changelogs = [...topics, ...stories.map(storyChangelog)].map((t) => `changelogs/${t}.js`);
 const quizzes = topics.map((t) => `quizzes/${t}.js`);
 const concepts = topics.map((t) => `concepts/pages/${t}.js`);
-const generated = [...concepts, ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT',
+// A story links concepts of every field, so it loads the whole graph.
+const generated = [...concepts, 'concepts/bundle.js', ...quizzes, ...changelogs, 'vendor/jsxgraph/jsxgraphcore.mjs', 'vendor/jsxgraph/LICENSE.MIT',
   'vendor/d3/d3.min.js', 'vendor/d3/LICENSE', 'vendor/plot/plot.umd.min.js', 'vendor/plot/LICENSE',
   'vendor/three/three.mjs', 'vendor/three/LICENSE'];
 const missing = generated.filter((f) => !existsSync(join(repoRoot, f)));

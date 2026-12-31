@@ -1,5 +1,5 @@
-// ABOUTME: Content collections read straight from the repo's content/ and concepts/ JSON (never copied); topics are
-// ABOUTME: checked against schemas/topic-content.schema.json itself, concepts by a zod envelope.
+// ABOUTME: Content collections read straight from the repo's content/, stories/ and concepts/ JSON (never copied); topics
+// ABOUTME: and stories are checked against the repo's own schemas for them, concepts by a zod envelope.
 import { readFileSync, readdirSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { defineCollection } from 'astro:content';
@@ -27,15 +27,25 @@ export interface TopicDoc {
     blocks: Array<{ type: 'widget'; slug: string; params: Record<string, unknown> } | { type: 'raw' | 'quiz' | 'widget-script' }>;
   }>;
 }
-const validateTopic = new Ajv2020({ allErrors: true, strict: true })
-  .compile<TopicDoc>(JSON.parse(readFileSync('../schemas/topic-content.schema.json', 'utf8')));
+function checkedBy<T>(schemaFile: string) {
+  const validate = new Ajv2020({ allErrors: true, strict: true }).compile<T>(JSON.parse(readFileSync(schemaFile, 'utf8')));
+  return z.custom<T>().superRefine((doc, ctx) => {
+    if (validate(doc)) return;
+    for (const e of validate.errors ?? []) ctx.addIssue({ code: 'custom', message: `${e.instancePath || '/'} ${e.message}` });
+  });
+}
 
 const topics = defineCollection({
   loader: glob({ base: '../content', pattern: SLUGS, generateId }),
-  schema: z.custom<TopicDoc>().superRefine((doc, ctx) => {
-    if (validateTopic(doc)) return;
-    for (const e of validateTopic.errors ?? []) ctx.addIssue({ code: 'custom', message: `${e.instancePath || '/'} ${e.message}` });
-  }),
+  schema: checkedBy<TopicDoc>('../schemas/topic-content.schema.json'),
+});
+
+// A story (stories/<slug>.json), likewise: stories/schema.json describes it, and
+// its renderer (scripts/lib/story-shell.mjs) reads the rest.
+export interface StoryDoc { slug: string; accent: string }
+const stories = defineCollection({
+  loader: glob({ base: '../stories', pattern: ['*.json', '!schema.json'], generateId }),
+  schema: checkedBy<StoryDoc>('../stories/schema.json'),
 });
 
 const concepts = defineCollection({
@@ -53,4 +63,4 @@ const concepts = defineCollection({
   }),
 });
 
-export const collections = { topics, concepts };
+export const collections = { topics, stories, concepts };

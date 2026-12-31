@@ -10,7 +10,7 @@ export const repoRoot = resolve(process.env.MV_REPO_ROOT || join(process.cwd(), 
 
 // Imported at run time from their real location, not bundled by Vite: these
 // modules locate the repo through their own import.meta.url.
-async function importRepo<T>(rel: string): Promise<T> {
+export async function importRepo<T>(rel: string): Promise<T> {
   return import(/* @vite-ignore */ pathToFileURL(join(repoRoot, rel)).href) as Promise<T>;
 }
 
@@ -31,13 +31,13 @@ interface ShellModule {
  * then "connected"; the client (src/client/history.ts) flips it in place. It goes in the top bar's panel, last:
  * src/styles/app.css pins it to a corner on a wide screen and leaves it in the "more" panel on a narrow one.
  */
-export const SERVICE_MARK = '<a class="mv-service-mark" href="./record.html" data-state="static" aria-live="polite"'
+export const serviceMark = (basePath = './') => `<a class="mv-service-mark" href="${basePath}record.html" data-state="static" aria-live="polite"`
   + ' title="Static site: nothing is sent anywhere. Your record page explains more.">static</a>';
 
 /** The site's top bar as the template writes it, for a page of the app's own named `here`. */
 export async function siteBar(here: string): Promise<string> {
   const { renderSiteBar } = await importRepo<ShellModule>('scripts/lib/topic-shell.mjs');
-  return renderSiteBar({ here, extra: SERVICE_MARK });
+  return renderSiteBar({ here, extra: serviceMark() });
 }
 
 /** Where an island goes: right after the widget block with this id. */

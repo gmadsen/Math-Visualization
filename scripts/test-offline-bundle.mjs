@@ -12,7 +12,7 @@
 //   4. Verify the extracted tree has what double-click reading needs
 //      (index.html + home-index.js, topics.html, pathway.html, progress.html, serve.sh, a topic page and
 //      every local file it loads — its quizzes/<topic>.js, concepts/bundle.js,
-//      shared css/js — and ≥ 40 root-level *.html files), and that no entry
+//      shared css/js — a story with every file and page it names, and ≥ 40 root-level *.html files), and that no entry
 //      is repo tooling (a node_modules or .git path segment, or scripts/).
 //   5. If --serve, start the bundle's own `serve.sh` on port 8765 and check
 //      what a reader gets from it: index.html and concepts/bundle.js load,
@@ -67,6 +67,7 @@ const MIN_ZIP_BYTES = 1 * 1024 * 1024;      // 1 MiB
 const MAX_ZIP_BYTES = 50 * 1024 * 1024;     // 50 MiB
 const MIN_ROOT_HTML_COUNT = 40;             // ≤ this would mean missing topics
 const SERVE_PORT = 8765;
+const STORY_PAGE = 'stories/bsd.html';
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
@@ -246,6 +247,12 @@ if (extractOk) {
     ok(`${rel} present (${formatBytes(st.size)})`);
   }
 
+  // A story is one directory below the root: every file and page it names has
+  // to be found from there.
+  const { refs, missing } = storyReferences(extractDir);
+  if (missing.length) fail(`${STORY_PAGE}: ${missing.length} reference(s) lead nowhere, e.g. ${missing.slice(0, 3).join(', ')}`);
+  else ok(`${STORY_PAGE}: all ${refs.length} local references are in the bundle`);
+
   // The zip is the served site, not the working tree: build tooling must not
   // ride along (scripts/node_modules alone is thousands of files).
   const entries = execFileSync('unzip', ['-Z1', ZIP_PATH], { encoding: 'utf8', maxBuffer: 1 << 28 })
@@ -317,6 +324,14 @@ function summarizeAndExit() {
   }
   console.log('\nOK: offline bundle smoke test passed.');
   process.exit(0);
+}
+
+// What a story page loads and links to: site-relative paths, and those the bundle lacks.
+function storyReferences(root) {
+  const html = readFileSync(join(root, STORY_PAGE), 'utf8');
+  const urls = [...html.matchAll(/<(?:script|link|a)\b[^>]*?\s(?:src|href)="([^"#?]+)/g)].map((m) => m[1]).filter((u) => !/^[a-z]+:/i.test(u));
+  const refs = [...new Set(urls.map((u) => join(dirname(STORY_PAGE), u)))];
+  return { refs, missing: refs.filter((rel) => !existsSync(join(root, rel))) };
 }
 
 // Whether anything accepts a TCP connection at host:port.
@@ -403,6 +418,16 @@ async function runLoadCheck(root) {
     } catch (err) {
       warn(`GET /concepts/bundle.js failed: ${err.message || err}`);
     }
+
+    const { refs } = storyReferences(root);
+    const refused = [];
+    for (const rel of [STORY_PAGE, ...refs]) {
+      const r = await fetch(`${base}/${rel}`);
+      await r.arrayBuffer();
+      if (!r.ok) refused.push(`${rel} (${r.status})`);
+    }
+    if (refused.length) fail(`${STORY_PAGE} from serve.sh: ${refused.join(', ')}`);
+    else ok(`GET /${STORY_PAGE} and its ${refs.length} references → 200`);
 
     // The bundle's server is for the reader's own browser: nothing else on
     // the network should be able to open it.
