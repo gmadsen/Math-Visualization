@@ -5,89 +5,89 @@
   "concepts": [
     {
       "id": "oc-problem",
-      "title": "The optimal-control problem",
+      "title": "State, control and cost",
       "anchor": "problem",
       "prereqs": [
         "dyn-orbits-flows"
       ],
-      "blurb": "A controlled ODE $\\dot x = f(x,u,t)$ with control $u\\in U$ and Bolza cost $J=\\int L\\,dt + \\Phi(x(T))$. Existence rests on Filippov-style convexity; controllability is the linear-algebraic Kalman rank condition; reachability defines the set of states the system can actually visit.",
+      "blurb": "A problem of optimal control has a state, a control from a set $U$, a rule for the next state and a cost. A condition at the end, such as “the car rests”, makes fewer starts possible.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "oc-euler-lagrange",
-      "title": "Euler–Lagrange detour and Bolza form",
+      "title": "The best path without a limit on the control",
       "anchor": "euler-lagrange",
       "prereqs": [
         "oc-problem",
         "vm-euler-lagrange"
       ],
-      "blurb": "Without a control constraint the problem collapses to calculus of variations: $\\frac{d}{dt}\\partial_{\\dot x}L = \\partial_x L$. The Bolza, Mayer, and Lagrange formulations are interconvertible by augmenting the state with the running-cost integral — Bolza is the universal container.",
+      "blurb": "If the control is free, the best path satisfies $\\frac d{dt}\\frac{\\partial L}{\\partial\\dot x}=\\frac{\\partial L}{\\partial x}$, and at a free end $\\frac{\\partial L}{\\partial\\dot x}=-\\Phi'$. The proof changes the path in both directions, so it fails at the limit of a control.",
       "tags": [
         "universal-property"
       ]
     },
     {
       "id": "oc-pontryagin",
-      "title": "Pontryagin's maximum principle",
+      "title": "The principle of Pontryagin",
       "anchor": "pontryagin",
       "prereqs": [
         "oc-euler-lagrange",
         "hcm-hamilton-equations"
       ],
-      "blurb": "Necessary condition for optimality: a co-state $\\lambda(t)$ co-evolves backward via $\\dot\\lambda = -\\partial_x H$, and the optimal control maximises the Hamiltonian $H=\\lambda^\\top f - L$ pointwise over $U$. Bang-bang controls fall out when $H$ is affine in $u$; the state-costate flow is Hamilton's equations on the cotangent bundle.",
+      "blurb": "Along the best path there are prices $\\lambda$ for the parts of the state, and the best control makes $H=\\lambda\\cdot f-L$ as large as possible at each time. For a car in a hurry this gives full power and one switch.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "oc-hjb",
-      "title": "Hamilton-Jacobi-Bellman equation",
+      "title": "The equation of Hamilton, Jacobi and Bellman",
       "anchor": "hjb",
       "prereqs": [
         "oc-pontryagin",
         "pde-classification"
       ],
-      "blurb": "The value function $V(x,t)=\\inf_u J$ satisfies a first-order nonlinear PDE $-\\partial_t V = \\inf_u\\{L + \\partial_x V\\cdot f\\}$ with terminal condition $V(\\cdot,T)=\\Phi$. The optimal feedback is the pointwise minimiser; Pontryagin extremals are HJB characteristics. Viscosity solutions handle the typical non-differentiability of $V$.",
+      "blurb": "The value $V(x,t)$ is the least cost from each state. Where it is smooth, $-\\partial_tV=\\min_u(L+\\partial_xV\\cdot f)$. A smooth solution proves that a control is the best one.",
       "tags": [
         "duality"
       ]
     },
     {
       "id": "oc-lqr",
-      "title": "Linear-quadratic regulator (LQR)",
+      "title": "The linear-quadratic regulator",
       "anchor": "lqr",
       "prereqs": [
         "oc-hjb",
         "fb-pole-placement"
       ],
-      "blurb": "Linear dynamics $\\dot x = Ax + Bu$ with quadratic cost — HJB collapses via a quadratic ansatz $V=\\tfrac12 x^\\top P x$ to the Riccati ODE $-\\dot P = A^\\top P + PA - PBR^{-1}B^\\top P + Q$. Optimal control is a state-linear feedback $u^*=-R^{-1}B^\\top P x$; the infinite-horizon limit solves the algebraic Riccati equation.",
+      "blurb": "For $\\dot x=Ax+Bu$ and a cost with squares the best control is $u=-R^{-1}B^\\top Px$. The matrix $P$ solves the equation of Riccati, which runs backwards in time.",
       "tags": [
         "classification"
       ]
     },
     {
       "id": "oc-dp",
-      "title": "Discrete-time DP and the Bellman equation",
+      "title": "Dynamic programming",
       "anchor": "dp",
       "prereqs": [
         "oc-hjb"
       ],
-      "blurb": "The recurrence $V_n(x)=\\min_u\\{c(x,u)+V_{n+1}(f(x,u))\\}$ solves the discrete problem in $O(N|X||U|)$ instead of the naive $O(|U|^N)$. The Bellman operator is a $\\gamma$-contraction in sup-norm; value iteration converges geometrically by Banach, and policy iteration converges in finitely many steps on finite state spaces.",
+      "blurb": "$V_n(x)=\\min_u\\bigl(c(x,u)+V_{n+1}(f(x,u))\\bigr)$, computed from the last step to the first. The rest of a best way is a best way, so there is no need to try all ways.",
       "tags": [
         "compactness"
       ]
     },
     {
       "id": "oc-stochastic",
-      "title": "Stochastic dynamic programming",
+      "title": "Dynamic programming with chance",
       "anchor": "stochastic",
       "prereqs": [
         "oc-hjb",
         "sc-feynman-kac"
       ],
-      "blurb": "A controlled SDE $dx = b\\,dt + \\sigma\\,dW$ leads to a second-order HJB PDE $-\\partial_t V = \\inf_u\\{L + \\mathcal{L}^u V\\}$ where $\\mathcal{L}^u$ is the controlled generator. Merton's portfolio problem solves in closed form for CRRA utility: $u^* = (\\mu-r)/(\\gamma\\sigma^2)$, independent of wealth and horizon — the canonical bridge to mathematical finance.",
+      "blurb": "With chance the equation of Bellman contains a mean, and the answer is a rule and not a plan. In continuous time the noise adds the term $\\frac12\\sigma^2\\,\\partial_x^2V$. For the linear-quadratic regulator the best rule does not change.",
       "tags": [
         "duality"
       ]

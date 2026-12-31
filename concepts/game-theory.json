@@ -5,45 +5,45 @@
   "concepts": [
     {
       "id": "gt-normal-form",
-      "title": "Normal-form games & dominance",
+      "title": "Games and dominated choices",
       "anchor": "normal-form",
       "prereqs": [],
-      "blurb": "A finite game in normal form is players, strategy sets, and payoff matrices. A strategy is strictly dominated if some alternative does strictly better against every opponent profile; the Prisoner's Dilemma is the canonical example where dominance forces an inefficient outcome."
+      "blurb": "A game has players, choices and a table of points. A choice that is worse than another one in every case can be struck out. The order does not matter. In the dilemma of the prisoners this leads to a bad result for both."
     },
     {
       "id": "gt-nash",
-      "title": "Nash equilibrium",
+      "title": "The equilibrium of Nash",
       "anchor": "nash",
       "prereqs": ["gt-normal-form", "fpt-kakutani"],
-      "blurb": "A Nash equilibrium is a strategy profile in which no player can profitably deviate. Nash's theorem guarantees that every finite game has at least one equilibrium in mixed strategies — proved via the Kakutani fixed-point theorem applied to the best-response correspondence."
+      "blurb": "In a Nash equilibrium nobody can get more by changing alone. Every finite game has one, if choices by chance are allowed. The proof uses the theorem of Brouwer. There can be several."
     },
     {
       "id": "gt-minimax",
-      "title": "Zero-sum games & the minimax theorem",
+      "title": "Zero-sum games and their value",
       "anchor": "minimax",
       "prereqs": ["gt-normal-form", "lp-duality"],
-      "blurb": "In a two-player zero-sum game, von Neumann's minimax theorem says max-min equals min-max, defining the value of the game. The optimal mixed strategies are the solution of a primal/dual linear-programming pair, so the theorem is exactly LP duality in disguise."
+      "blurb": "If one player wins what the other loses, then $\\max_x\\min_y x^\\top Ay=\\min_y\\max_x x^\\top Ay$. This value can be made sure by both sides, even if the mixed choice is known."
     },
     {
       "id": "gt-mixed",
-      "title": "Mixed strategies & indifference",
+      "title": "Equal choices in a mixed equilibrium",
       "anchor": "mixed",
       "prereqs": ["gt-nash", "gt-minimax"],
-      "blurb": "A mixed strategy randomizes over pure actions. The indifference principle says that in a mixed equilibrium each player is indifferent among the pure strategies in the support of the other's mix — the lever that lets you solve a 2×2 game like matching pennies by hand."
+      "blurb": "In an equilibrium all choices that a player uses bring the same points. So the numbers of one player fix the chances of the other one."
     },
     {
       "id": "gt-cooperative",
-      "title": "Cooperative games: core & Shapley value",
+      "title": "Sharing: the core and the rule of Shapley",
       "anchor": "cooperative",
       "prereqs": ["gt-normal-form"],
-      "blurb": "A transferable-utility game assigns a worth v(S) to each coalition. The core is the set of allocations no coalition can improve upon (possibly empty); the Shapley value is the unique allocation satisfying efficiency, symmetry, the dummy axiom and additivity, equal to a player's average marginal contribution over all orderings."
+      "blurb": "The core contains all ways to share so that no group would rather leave. It can be empty. The rule of Shapley gives each player the mean of what the player adds, over all orders. It is the only rule with four simple properties."
     },
     {
       "id": "gt-mechanism",
-      "title": "Mechanism design & auctions",
+      "title": "Auctions that reward honest bids",
       "anchor": "mechanism",
       "prereqs": ["gt-nash"],
-      "blurb": "Mechanism design engineers the rules so that self-interested play yields a desired outcome. In a second-price (Vickrey) auction — a single-item VCG mechanism — bidding your true valuation is a dominant strategy, unlike the first-price auction where bidders shade their bids."
+      "blurb": "If the winner of an auction pays the second highest bid, the honest bid is at least as good as every other one. If the winner pays their own bid, all bid less than their value."
     }
   ]
 }
