@@ -41,7 +41,7 @@ export const answer = (s, t) => t + s.e * s.w * Math.cos(s.w * t);
 
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
-  laplace: [{ x: [0, 6], y: [0, 3.4], title: 'time t across, height up', every: { x: 1, y: 1 } }],
+  laplace: [{ x: [0, 6], y: [0, 4.2], title: 'time t across, height up', every: { x: 1, y: 1 } }],
   steps: [{ x: [0, 1], y: [-5, 6.5], title: 't across, x up', every: { x: 0.5, y: 2 } }],
   ripple: [{ x: [0, 2], y: [-0.4, 2.8], title: 'data g', every: { x: 1, y: 1 } }, { x: [0, 2], y: [-2.6, 4.6], title: 'answer x', every: { x: 1, y: 2 } }],
 };
@@ -148,7 +148,7 @@ export const GOALS = {
  * @param {{ measure?: import('./chart-scene.mjs').Measure }} [opts]
  */
 export function scene(mode, s, w, h, { measure } = {}) {
-  const fig = chartScene(CHARTS[mode], w, h, measure), { curve, mark } = fig, { x: X, y: Y } = CHARTS[mode][0];
+  const fig = chartScene(CHARTS[mode], w, h, measure), { curve, mark } = fig, { x: X } = CHARTS[mode][0];
   const key = (/** @type {string} */ id, /** @type {string} */ name, /** @type {string} */ hue, /** @type {number} */ x, /** @type {number} */ y, more = '') => {
     curve(`k-${id}`, 0, [[x, y], [x + 0.05 * (X[1] - X[0]), y]], `stroke:var(--${hue});stroke-width:2.5${more}`, false);
     mark(id, name, hue, 0, [[x + 0.06 * (X[1] - X[0]), y]], 'right');
@@ -157,11 +157,11 @@ export function scene(mode, s, w, h, { measure } = {}) {
   const along = (/** @type {number} */ k, /** @type {(t: number) => number} */ f) => { const c = CHARTS[mode][k]; return Array.from({ length: 401 }, (_, i) => { const t = c.x[0] + ((c.x[1] - c.x[0]) * i) / 400; return /** @type {V} */ ([t, f(t)]); }).filter((z) => z[1] >= c.y[0] && z[1] <= c.y[1]); };
   const MAIN = 'stroke:var(--blue);stroke-width:2.6', DASH = 'stroke:var(--green);stroke-width:2.6;stroke-dasharray:7 4', AXIS = 'stroke:var(--mute);stroke-width:1.2';
   if (mode === 'laplace') {
-    const f = (/** @type {number} */ t) => Math.exp((s.a - s.s) * t);
-    for (let i = 0; i <= 90; i++) { const t = i / 15; curve(`h${i}`, 0, [[t, 0], [t, Math.min(Y[1], f(t))]], 'stroke:var(--blue);stroke-width:2;stroke-opacity:0.35', false); }
-    curve('f', 0, along(0, (t) => Math.exp(s.a * t)), DASH);
-    curve('d', 0, along(0, f), MAIN);
-    key('n-f', 'f', 'green', 3.9, 3.1, ';stroke-dasharray:7 4'); key('n-d', 'damped f', 'blue', 3.9, 2.7);
+    const top = 3.5, f = (/** @type {number} */ t) => Math.exp((s.a - s.s) * t); // the names stand above the height 3.5
+    for (let i = 0; i <= 90; i++) { const t = i / 15; curve(`h${i}`, 0, [[t, 0], [t, Math.min(top, f(t))]], 'stroke:var(--blue);stroke-width:2;stroke-opacity:0.35', false); }
+    curve('f', 0, along(0, (t) => Math.exp(s.a * t)).filter((z) => z[1] <= top), DASH);
+    curve('d', 0, along(0, f).filter((z) => z[1] <= top), MAIN);
+    key('n-f', 'f', 'green', 0.4, 3.9, ';stroke-dasharray:7 4'); key('n-d', 'damped f', 'blue', 2.2, 3.9);
   } else if (mode === 'steps') {
     const x = solution(s.l);
     curve('zero', 0, [[0, 0], [1, 0]], AXIS);
