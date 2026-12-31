@@ -364,7 +364,6 @@ const BOOT_ONLY = [
   'bayes-mass-updater',
   'belief-grid-localization',
   'best-response-explorer-2d',
-  'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
   'cup-product-grid',

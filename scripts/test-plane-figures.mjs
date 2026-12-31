@@ -17,6 +17,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { FIGURES as DYNAMICS, TURNS, apart, back, blob, cycle as loopOf, energy, exponent, kind as linearKind, limit as mapLimit, linear as linearFlow, logistic, lorenz, orbit as flowOrbit, pair, radius, share, sides as sideChanges, stable as restStable, vdp, word as binaryWord } from '../js/figures/dynamics-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
@@ -30,7 +31,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'dynamics-planes': DYNAMICS, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -425,3 +426,26 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Dynamical systems: flows, cycles, maps, areas, words and shares', () => {
+  const close = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`), end = (/** @type {any} */ f, /** @type {number[]} */ z, /** @type {number} */ t, h = 0.01) => /** @type {number[]} */ (flowOrbit(f, z, t, h).at(-1));
+  // A pendulum keeps its energy; the closed formulas agree with numerical solutions.
+  close(energy(end((/** @type {number[]} */ [x, y]) => [y, -Math.sin(x)], [-1, 2.5], 8)), energy([-1, 2.5]));
+  for (const [a, c, r] of [[0.5, -1, 0.3], [-0.25, 1, 0.4], [0, -1, 1], [0.25, 0, 0.3], [-0.5, 1, 0.5]]) close(radius(a, c, r, 1), end((/** @type {number[]} */ [s]) => [a * s + c * s ** 3], [r], 1, 0.001)[0], 1e-6);
+  assert.equal(radius(0.5, 1, 1, 5), Infinity);
+  // The flow of a matrix has the right determinant and trace: areas grow by exp(Tt), and the eigenvalues solve the equation.
+  for (const [T, D] of [[1, 2], [-3, 2], [2, 1], [0, 1], [0, -1], [-1, 0], [0, 0]]) { const e = 1e-5, p = linearFlow(T, D, [1, 0], e), q = linearFlow(T, D, [0, 1], e), A = [(p[0] - 1) / e, q[0] / e, p[1] / e, (q[1] - 1) / e]; close(A[0] + A[3], T, 1e-3); close(A[0] * A[3] - A[1] * A[2], D, 1e-3); }
+  assert.deepEqual([[1, -1], [0, 1], [-1, 1], [3, 1], [-2, 1], [1, 0]].map(([T, D]) => linearKind(T, D)), ['saddle', 'centre', 'stable spiral', 'unstable node', 'stable node', 'degenerate']);
+  close(loopOf(1).period, 6.6633, 1e-3); close(loopOf(3).period, 8.8591, 1e-3); { const { loop, period } = loopOf(2), z = end(vdp(2), loop[0], period, period / 1000); close(z[0], loop[0][0], 1e-3); close(z[1], loop[0][1], 1e-3); }
+  // The logistic map.
+  for (const r of [0.5, 1.5, 2.5, 2.9]) for (const s of [0.05, 0.35, 0.9]) { let x = s; const f = logistic(r); for (let i = 0; i < 3000; i++) x = f(x); close(x, mapLimit(r, s) ?? NaN); } assert.equal(mapLimit(3.4, 0.2), null); assert.equal(mapLimit(4, 0.5), 0); assert.equal(mapLimit(2.5, 1), 0);
+  for (const r of [3.1, 3.4, 3.6]) { const { p, q, m } = pair(r), f = logistic(r); close(f(p), q); close(f(q), p); close(r * (1 - 2 * p) * r * (1 - 2 * q), m); } close(pair(1 + Math.sqrt(6)).m, -1); close(exponent(4), Math.log(2), 0.02); for (let r = 32; r <= 40; r++) assert.equal(exponent(r / 10) > 0, r > 35); for (let k = 3; k < 11; k++) assert.ok(apart(4, k, 45) > 0); assert.ok(apart(4, 3, 45) < 12); assert.equal(apart(3.5, 3, 45), 0);
+  assert.ok(restStable('fold', 1, 1) && !restStable('fold', -1, 1) && !restStable('cross', 0, 0) && restStable('fork', 0, 0) && !restStable('fork', 0, 1));
+  // Liouville: the area of the image is π/4 · exp(−ct).
+  const area = (/** @type {[number, number][]} */ Z) => Math.abs(Z.reduce((s, z, i) => { const w = Z[(i + 1) % Z.length]; return s + z[0] * w[1] - w[0] * z[1]; }, 0)) / 2; for (const [c, t] of [[0, 3], [0, 10], [0.3, 4]]) close(area(blob(c, t, 1200)), (Math.PI / 4) * Math.exp(-c * t), 1e-3);
+  close(back(0.05, 0.4), radius(0.05, -0.05, 0.4, 2 * Math.PI)); close((back(0.05, 1.0001) - back(0.05, 0.9999)) / 0.0002, Math.exp(-0.2 * Math.PI), 1e-4);
+  // Words: the shift of the word is the double of the number.
+  for (let k = 0; k < 64; k++) { const w = [...k.toString(2).padStart(6, '0')].map(Number), o = binaryWord(w); let x = k, d = 0; do { x = (2 * x) % 63; d++; } while (x !== k % 63); assert.equal(o.period, d); assert.equal(o.top, k); }
+  for (let i = 0; i < 24; i++) { assert.ok(Math.abs(share('golden', i / 24, 200) - 0.25) < 0.00999); for (const n of [50, 100, 200]) assert.ok(share('golden', i / 24, n) > 0); } assert.equal(share('third', 7 / 24, 100), 0); close(TURNS.golden ** 2 + TURNS.golden, 1);
+  { const Z = flowOrbit(lorenz(28), [5, 5, 5], 20, 0.01); assert.ok(sideChanges(Z) >= 5 && Z.every((z) => Math.abs(z[0]) < 22 && z[2] < 50)); const e = end(lorenz(10), [5, 5, 5], 10); close(e[2], 9, 0.05); }
+});
