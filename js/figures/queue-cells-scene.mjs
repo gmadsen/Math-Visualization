@@ -42,7 +42,10 @@ export const starts = (Q) => Q.map((_, i) => Q.slice(0, i).reduce((a, j) => a + 
 export const total = (Q) => starts(Q).reduce((a, b) => a + b, 0);
 /** @param {number[]} Q */
 export const cost = (Q) => starts(Q).reduce((a, b, i) => a + b * JOBS[Q[i]].cost, 0);
-const orders = (/** @type {number[]} */ a) => /** @type {number[][]} */ (a.length < 2 ? [a] : a.flatMap((v, i) => orders([...a.slice(0, i), ...a.slice(i + 1)]).map((r) => [v, ...r])));
+/** @param {number[]} a @returns {number[][]} */
+function orders(a) {
+  return a.length < 2 ? [a] : a.flatMap((v, i) => orders([...a.slice(0, i), ...a.slice(i + 1)]).map((r) => [v, ...r]));
+}
 const ALL = orders([0, 1, 2, 3]);
 export const LEAST = { total: Math.min(...ALL.map(total)), cost: Math.min(...ALL.map(cost)) };
 

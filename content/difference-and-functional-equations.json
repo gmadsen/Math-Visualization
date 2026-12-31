@@ -1,0 +1,331 @@
+{
+  "topic": "difference-and-functional-equations",
+  "title": "Difference and functional equations",
+  "hero": "<section class=\"hero\">\n  <h1>Difference and functional equations: rules that connect the values</h1>\n  <p class=\"sub\">A recursion gives each term from the terms before, and a functional equation ties the values of a function to one another. How much freedom is left, and what happens in the long run?</p>\n</section>",
+  "sections": [
+    {
+      "id": "sums",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sums\">\n<h2>1. The calculus of steps</h2>\n<p>Calculus asks how a function changes in an instant. Often there are no instants, but steps: years, generations, terms of a sequence. Then the derivative is replaced by the <strong>difference</strong></p>\n$$\\Delta f(n)=f(n+1)-f(n),$$\n<p>and the integral by the sum. The fundamental theorem becomes very easy, because everything in the middle cancels:</p>\n$$\\sum_{n=a}^{b-1}\\Delta f(n)=f(b)-f(a).$$\n<p>Powers $n^k$ do not fit well to $\\Delta$. The <strong>falling powers</strong> $n^{\\underline k}=n(n-1)\\cdots(n-k+1)$ do: $\\Delta n^{\\underline k}=k\\,n^{\\underline{k-1}}$. So sums can be calculated like integrals. For example $n^2=n^{\\underline2}+n^{\\underline1}$, and therefore</p>\n$$\\sum_{n=0}^{N-1}n^2=\\frac{N^{\\underline3}}3+\\frac{N^{\\underline2}}2=\\frac{(N-1)N(2N-1)}6.$$\n<p>There is also a Taylor formula. Isaac Newton knew it before Taylor: for each polynomial $f$</p>\n$$f(n)=\\sum_{k\\ge0}\\Delta^kf(0)\\binom nk.$$\n<p>The function $2^n$ plays the part of $e^x$, since $\\Delta2^n=2^n$.</p>\n<p>A <strong>difference equation</strong>, or recursion, gives each term of a sequence from the terms before it. A <strong>functional equation</strong> connects the values of an unknown function at several points, for example $f(x+1)=x\\,f(x)$. This page treats both. They have the same central question: how much freedom does the equation leave?</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#numeric-series\">Numeric series & convergence tests</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./difference-and-functional-equations.html#cauchy\">Difference and functional equations</a> · Cauchy’s functional equation</div>\n    <div><a href=\"./difference-and-functional-equations.html#linear\">Difference and functional equations</a> · Linear recursions with constant coefficients</div>\n    <div><a href=\"./difference-and-functional-equations.html#gamma\">Difference and functional equations</a> · The theorem of Bohr and Mollerup</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-sums",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-sums\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "linear",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"linear\">\n<h2>2. Linear recursions</h2>\n<p>Take two numbers $p$ and $q\\neq0$ and the recursion $a_{n+2}=p\\,a_{n+1}+q\\,a_n$. The first two terms can be chosen freely, and then everything is fixed. So the solutions form a vector space of dimension $2$. To find a basis, try $a_n=r^n$. This works exactly if</p>\n$$r^2=p\\,r+q.$$\n<p>If this equation has two different roots $r_1,r_2$, then each solution has the form $a_n=A\\,r_1^n+B\\,r_2^n$. If $r$ is a double root, then $r^n$ and $n\\,r^n$ are a basis. In the language of <a href=\"./linear-algebra.html#eigen\">linear algebra</a>, the roots are the eigenvalues of the matrix that sends $(a_n,a_{n+1})$ to $(a_{n+1},a_{n+2})$.</p>\n<p>For $p=q=1$ and the start $1,1$ we get the Fibonacci numbers $1,1,2,3,5,\\dots$, and the roots are $\\tfrac{1\\pm\\sqrt5}2$. In the figure each sequence begins with $1,1$. On the right you see the two roots as points of the complex plane, with the circle of radius $1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "recursion-charts",
+          "params": {
+            "widgetId": "w-roots",
+            "mode": "roots",
+            "title": "Two roots decide everything",
+            "hint": "choose $p$ and $q$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The same holds for recursions with $d$ terms before. The number $d$ is the <strong>order</strong>. The long-term behaviour depends on the root with the largest modulus. The <a href=\"./enumerative-combinatorics.html#generating-functions\">generating function</a> $\\sum a_nx^n$ is then a quotient of two polynomials, and this is another way to see the formula.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#eigen\">Eigenvalues and eigenvectors</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./difference-and-functional-equations.html#lyness\">Difference and functional equations</a> · Lyness recursion and its invariant</div>\n    <div><a href=\"./difference-and-functional-equations.html#zeros\">Difference and functional equations</a> · Zeros of linear recursions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-linear",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-linear\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "zeros",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"zeros\">\n<h2>3. When is a term zero?</h2>\n<p>Here is a question that looks harmless. Given a linear recursion with whole numbers, is some term equal to $0$? One can compute term after term. If a $0$ comes, we know it. If none comes, when may we stop?</p>\n<div class=\"note\"><strong>Theorem</strong> (Thoralf Skolem 1934, Kurt Mahler 1935, Christer Lech 1953). Let $a_n$ satisfy a linear recursion with constant coefficients over a field of characteristic $0$. Then the set of all $n$ with $a_n=0$ consists of finitely many numbers and finitely many full arithmetic progressions.</div>\n<p>All known proofs use $p$-adic numbers. The idea: on suitable progressions $a_n$ becomes a convergent $p$-adic power series in $n$. If such a series has infinitely many zeros in the $p$-adic integers, then it is $0$ everywhere. In characteristic $p$ the theorem is false.</p>\n<p>The progressions can be found by an algorithm (Jean Berstel and Maurice Mignotte, 1976). But the proof does not say how large the other zeros can be. So it gives no answer to our question. This is the <strong>Skolem problem</strong>. For recursions of whole numbers and the order at most $4$, methods from transcendence theory gave a solution in the 1980s. For higher orders it remained open for forty more years. Section 9 tells how it ended.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-zeros",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-zeros\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./difference-and-functional-equations.html#open\">Difference and functional equations</a> · The Skolem problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "gamma",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"gamma\">\n<h2>4. The gamma function and its uniqueness</h2>\n<p>Now let the coefficients depend on $n$. The simplest example is $f(n+1)=n\\,f(n)$ with $f(1)=1$. Its solution on the whole numbers is $f(n)=(n-1)!$. Can one extend it to all $x>0$, so that</p>\n$$f(x+1)=x\\,f(x)\\qquad\\text{and}\\qquad f(1)=1\\,?$$\n<p>Yes, and in far too many ways. Choose $f$ on the interval between $1$ and $2$ almost as you like. The equation then gives all other values. If $f$ is one positive solution, then the others are $f\\cdot w$ with a positive function $w$ of period $1$ and $w(1)=1$. In the figure $w(x)=e^{c\\sin2\\pi kx}$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "recursion-charts",
+          "params": {
+            "widgetId": "w-gamma",
+            "mode": "gamma",
+            "title": "All solutions of one equation?",
+            "hint": "choose the strength $c$ and the number $k$ of the waves; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Leonhard Euler’s <a href=\"./special-functions.html#gamma\">gamma function</a> $\\Gamma(x)=\\int_0^\\infty t^{x-1}e^{-t}\\,dt$ is one of them. What makes it special?</p>\n<div class=\"note\"><strong>Theorem</strong> (Harald Bohr and Johannes Mollerup, 1922). There is exactly one function $f>0$ on $x>0$ with $f(x+1)=x\\,f(x)$, $f(1)=1$ and a convex logarithm. It is $\\Gamma$.</div>\n<p>This is typical of functional equations. The equation alone leaves a huge freedom. One weak condition on the form, such as convex, continuous or bounded, removes it.</p>\n<p>Otto Hölder proved in 1887 that $\\Gamma$ satisfies no algebraic differential equation at all. So difference equations lead to functions that differential equations cannot reach.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-gamma",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-gamma\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "lyness",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"lyness\">\n<h2>5. A nonlinear recursion with a secret</h2>\n<p>Nonlinear recursions are usually wild, see <a href=\"./dynamical-systems.html#maps\">dynamical systems</a>. Some are not. In 1942 Robert Lyness, a school teacher, asked about</p>\n$$x_{n+2}=\\frac{a+x_{n+1}}{x_n}.$$\n<p>Take $a=1$ and begin with any two positive numbers $x,y$. Then the terms are $x,\\ y,\\ \\tfrac{1+y}x,\\ \\tfrac{1+x+y}{xy},\\ \\tfrac{1+x}y$, and after these five the sequence begins again. The figure draws each pair (term, next term) as a point in the plane. The first point is pink, and the dashed lines show the first steps.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "recursion-charts",
+          "params": {
+            "widgetId": "w-lyness",
+            "mode": "lyness",
+            "title": "Each orbit stays on a curve",
+            "hint": "choose $a\\ge0$ and the start: the first two terms are equal; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why do the points stay on a closed curve? Because a number does not change along the orbit. It is</p>\n$$I(x,y)=\\frac{(1+x)(1+y)(a+x+y)}{xy}.$$\n<p>Put $\\bigl(y,\\tfrac{a+y}x\\bigr)$ in the place of $(x,y)$, and you get the same value. The curve $I=$ constant is given by an equation of degree $3$, so in general it is an <a href=\"./elliptic-curves.html#group\">elliptic curve</a>. On it the recursion is the addition of a fixed point. If this point has a finite order, then the orbit is periodic. If not, the orbit fills the closed curve densely.</p>\n<p>Recursions with such a conserved number are called <strong>integrable</strong>. They are rare and very well understood. The recursion $x_{n+2}=\\tfrac{a+x_{n+1}}{x_n}$ was among the first examples.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-lyness",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-lyness\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "cauchy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"cauchy\">\n<h2>6. Cauchy’s equation</h2>\n<p>The most famous functional equation was studied by Augustin-Louis Cauchy in 1821:</p>\n$$f(x+y)=f(x)+f(y)\\qquad\\text{for all real }x,y.$$\n<p>Such a function is called <strong>additive</strong>. From the equation follows $f(2x)=2f(x)$, then $f(nx)=nf(x)$, and then $f(rx)=rf(x)$ for each rational number $r$. So $f(r)=r\\,f(1)$. If $f$ is continuous, then $f(x)=x\\,f(1)$ for all $x$: the graph is a line.</p>\n<p>And without continuity? The rational numbers do not see $\\sqrt2$. So $f(1)$ and $f(\\sqrt2)$ can be chosen independently. In the figure $f(1)=1$, and you choose $f(\\sqrt2)$. We draw the points of the graph at $x=m+n\\sqrt2$ with whole numbers $m,n$ between $-N$ and $N$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "recursion-charts",
+          "params": {
+            "widgetId": "w-additive",
+            "mode": "additive",
+            "title": "A function that is additive and wild",
+            "hint": "choose the value at $\\sqrt2$ and the size of the whole numbers; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Georg Hamel showed in 1905 how to extend this to all <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>. One needs a basis of $\\mathbb R$ as a vector space over $\\mathbb Q$, and its existence uses <a href=\"./zfc-and-ordinals.html#choice\" data-auto-inline-link=\"1\" data-concept-id=\"axiom-of-choice\" data-blurb=\"For any family of nonempty sets there is a function that chooses an element from each. The axiom gives no rule. In ZF it is equivalent to the well-ordering theorem, to Zorn’s lemma and to the statement that every vector space has a basis.\">the axiom of choice</a>.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let $f\\colon\\mathbb R\\to\\mathbb R$ be additive. If $f$ is continuous at one point, or bounded on one interval, or measurable, then $f(x)=x\\,f(1)$. If it is none of these, then its graph is dense in the plane.</div>\n<p>Three relatives can be reduced to this equation. The continuous solutions that are not $0$ everywhere are:</p>\n<table class=\"plain\"><thead><tr><th>Equation</th><th>Solutions</th></tr></thead><tbody>\n<tr><td>$f(x+y)=f(x)f(y)$ on $\\mathbb R$</td><td>$e^{cx}$</td></tr>\n<tr><td>$f(xy)=f(x)+f(y)$ on $x>0$</td><td>$c\\log x$ with $c\\ne0$</td></tr>\n<tr><td>$f(xy)=f(x)f(y)$ on $x>0$</td><td>$x^c$</td></tr>\n</tbody></table>\n<p>This is why the exponential function appears wherever two independent effects are combined, and why the logarithm measures information.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#real-continuity\">Continuity on R</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./difference-and-functional-equations.html#stability\">Difference and functional equations</a> · Stability of additive functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-cauchy",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-cauchy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "stability",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"stability\">\n<h2>7. Almost a solution</h2>\n<p>In 1940 Stanisław Ulam asked: if a function satisfies an equation <em>almost</em>, is it close to a function that satisfies it exactly? A year later Donald Hyers gave the first answer.</p>\n<div class=\"note\"><strong>Theorem</strong> (Hyers, 1941). Let $f\\colon\\mathbb R\\to\\mathbb R$ satisfy $|f(x+y)-f(x)-f(y)|\\le\\delta$ for all $x,y$. Then there is exactly one additive function $g$ with $|f(x)-g(x)|\\le\\delta$ for all $x$.</div>\n<p>The proof constructs $g$ from $f$ by zooming out.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-hyers",
+            "title": "From almost additive to additive",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 124",
+            "steps": [
+              {
+                "title": "Double $x$",
+                "body": "Put $y=x$: $|f(2x)-2f(x)|\\le\\delta$. Divide by $2$: the numbers $f(x)$ and $\\tfrac{f(2x)}2$ differ by at most $\\tfrac\\delta2$.",
+                "svgInner": "<path d=\"M24,62H294\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"24\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"24\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(x)</text><circle cx=\"159\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"159\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(2x)/2</text><path d=\"M24,53Q91.5,17 159,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"91.5\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">≤ δ/2</text>"
+              },
+              {
+                "title": "Do it again",
+                "body": "Put $2x$ in the place of $x$ and divide by $2$ once more: $\\tfrac{f(2x)}2$ and $\\tfrac{f(4x)}4$ differ by at most $\\tfrac\\delta4$. The next difference is at most $\\tfrac\\delta8$, and so on.",
+                "svgInner": "<path d=\"M24,62H294\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"24\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"24\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(x)</text><circle cx=\"159\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"159\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(2x)/2</text><path d=\"M24,53Q91.5,17 159,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"91.5\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">≤ δ/2</text><circle cx=\"226.5\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"226.5\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(4x)/4</text><circle cx=\"260.25\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><path d=\"M159,53Q192.75,35 226.5,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M226.5,53Q243.375,41 260.25,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"192.75\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">≤ δ/4</text>",
+                "ask": {
+                  "prompt": "How far apart are $\\tfrac{f(2x)}2$ and $\\tfrac{f(4x)}4$ at most?",
+                  "options": [
+                    "$\\delta$",
+                    "$\\tfrac\\delta2$",
+                    "$\\tfrac\\delta4$"
+                  ],
+                  "answer": 2,
+                  "why": "$|f(4x)-2f(2x)|\\le\\delta$. Now divide by $4$."
+                }
+              },
+              {
+                "title": "Take the limit",
+                "body": "The steps have a finite sum, so the numbers $\\tfrac{f(2^nx)}{2^n}$ converge. Call the limit $g(x)$. Then $|f(x)-g(x)|\\le\\tfrac\\delta2+\\tfrac\\delta4+\\tfrac\\delta8+\\dots=\\delta$.",
+                "svgInner": "<path d=\"M24,62H294\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"24\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"24\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(x)</text><circle cx=\"159\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"159\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(2x)/2</text><path d=\"M24,53Q91.5,17 159,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"91.5\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">≤ δ/2</text><circle cx=\"226.5\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"226.5\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(4x)/4</text><circle cx=\"260.25\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><path d=\"M159,53Q192.75,35 226.5,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M226.5,53Q243.375,41 260.25,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"192.75\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">≤ δ/4</text><circle cx=\"294\" cy=\"62\" r=\"7\" fill=\"var(--yellow)\"/><text x=\"294\" y=\"88\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">g(x)</text>",
+                "ask": {
+                  "prompt": "How far is the limit from $f(x)$ at most?",
+                  "options": [
+                    "$\\delta$",
+                    "$2\\delta$",
+                    "$\\tfrac\\delta2$"
+                  ],
+                  "answer": 0,
+                  "why": "The sum $\\tfrac12+\\tfrac14+\\tfrac18+\\dots$ is $1$."
+                }
+              },
+              {
+                "title": "It is additive",
+                "body": "Put $2^nx$ and $2^ny$ into the condition and divide by $2^n$. The right side becomes $\\tfrac\\delta{2^n}$, which tends to $0$. So $g(x+y)=g(x)+g(y)$.",
+                "svgInner": "<path d=\"M24,62H294\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><circle cx=\"24\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"24\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(x)</text><circle cx=\"159\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"159\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(2x)/2</text><path d=\"M24,53Q91.5,17 159,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"91.5\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">≤ δ/2</text><circle cx=\"226.5\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><text x=\"226.5\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">f(4x)/4</text><circle cx=\"260.25\" cy=\"62\" r=\"6\" fill=\"var(--blue)\"/><path d=\"M159,53Q192.75,35 226.5,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M226.5,53Q243.375,41 260.25,53\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><text x=\"192.75\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">≤ δ/4</text><circle cx=\"294\" cy=\"62\" r=\"7\" fill=\"var(--yellow)\"/><text x=\"294\" y=\"88\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">g(x)</text><text x=\"165\" y=\"116\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">g(x + y) = g(x) + g(y)</text>",
+                "ask": {
+                  "prompt": "Why does the error disappear in the limit?",
+                  "options": [
+                    "Because $f$ is continuous.",
+                    "Because it is divided by $2^n$.",
+                    "Because $\\delta=0$."
+                  ],
+                  "answer": 1,
+                  "why": "The bound $\\delta$ is the same for all $x$ and $y$, also for very large ones."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-hyers"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why is there only one $g$? If $g$ and $h$ are two of them, then $g-h$ is additive and at most $2\\delta$ everywhere. But $|g(nx)-h(nx)|=n\\,|g(x)-h(x)|$, and this can stay bounded only if $g=h$.</p>\n<p>The same question is asked for other equations and for groups. The answer is not always yes. Almost additive functions on groups that are not close to additive ones are called quasimorphisms, and they are used in geometry.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-stability",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-stability\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./difference-and-functional-equations.html#iteration\">Difference and functional equations</a> · Equations of Schröder and Abel</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "iteration",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"iteration\">\n<h2>8. Half a step</h2>\n<p>Let $h$ be a function, for example a step of a process. Can one do half of this step? One looks for $\\varphi$ with $\\varphi(\\varphi(x))=h(x)$. The trick is to change the coordinate so that $h$ becomes simple.</p>\n<ul>\n<li><strong>Ernst Schröder’s equation</strong> (1870): $S(h(x))=s\\,S(x)$. In the coordinate $S$ the step is a multiplication by $s$.</li>\n<li><strong>Niels Henrik Abel’s equation</strong>: $A(h(x))=A(x)+1$. In the coordinate $A$ the step is the addition of $1$. Then $\\varphi(x)=A^{-1}\\bigl(A(x)+\\tfrac12\\bigr)$ is half a step.</li>\n</ul>\n<div class=\"note\"><strong>Theorem</strong> (Gabriel Koenigs, 1884). Let $h$ be holomorphic near $0$ with $h(0)=0$ and $h'(0)=s$, where $0\\lt|s|\\lt1$. Then there is exactly one holomorphic $S$ near $0$ with $S(h(z))=s\\,S(z)$, $S(0)=0$ and $S'(0)=1$. It is the limit of $\\tfrac{h^{(n)}(z)}{s^n}$, where $h^{(n)}$ is the $n$-fold repetition of $h$.</div>\n<p>The limit has the same form as in the proof of Hyers: repeat many times, then scale back. In <a href=\"./complex-dynamics.html#fixed-points\">complex dynamics</a> this theorem is a basic tool.</p>\n<p>Is there a function whose double application is $e^x$? Hellmuth Kneser constructed one in 1950 that is real and analytic on the whole line. It grows faster than every polynomial and more slowly than every function $e^{cx}$ with $c>0$. But no simple condition is known that makes this function the only natural one, as convexity does for $\\Gamma$. Several have been proposed.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#maps\">Iterated maps and the logistic family</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-iteration",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-iteration\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>The Skolem problem of section 3 was a famous gap. In 2007 Terence Tao called it “faintly outrageous” that nobody could solve it. In December 2026 it was solved.</p>\n<div class=\"note\"><strong>Theorem</strong> (Levent Alpöge, an anonymous co-author and the AI model Claude, December 2026). There is an algorithm that decides for each linear recursion of whole numbers, of any order, whether some term is $0$. It also finds all zeros.</div>\n<p>How sure is this? The statement was published on 7 December. The proof is written in the computer language Lean, and Andrew Sutherland has checked it with several independent programs. It uses only the usual axioms. So there is little doubt that the theorem is true. As of December 2026 we do not know of a refereed paper. A second proof, by Wenjie Jian and Kun He with the help of another AI model, is a preprint of 13 December. Its authors say themselves that it still needs an independent check. A survey by experts of the field, dated 22 December, counts the problem as solved.</p>\n<p>What remains open?</p>\n<ul>\n<li><strong>Positivity.</strong> Are all terms of a linear recursion positive? For recursions whose roots are all simple, the work of December 2026 gives an algorithm, but it must check far too many terms to be used. With multiple roots the question is open from the order $6$ on.</li>\n<li><strong>Speed.</strong> How fast can one decide whether a term is $0$? For a fixed order, a preprint of December 2026 announces an algorithm whose time grows only like a power of the length of the input. If the order may grow, the problem is NP-hard, so probably no fast algorithm exists.</li>\n<li><strong>A nonlinear recursion.</strong> If $n$ is even, go to $\\tfrac n2$, and if it is odd, to $3n+1$. Does each start $n\\ge1$ lead to $1$? This is the question of Lothar Collatz. It is still open, although there are partial results, some of them from 2026.</li>\n</ul>\n<p>A recursion is one line long. What it does in the long run can be among the hardest questions of mathematics.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dfe-open",
+          "html": "<div class=\"quiz\" data-concept=\"dfe-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

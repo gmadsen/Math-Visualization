@@ -6,34 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which property is required of a collection $K \\subseteq 2^V$ for it to be an abstract simplicial complex?",
+          "q": "Which list is a simplicial complex on the points $1,2,3$, if we add the empty set?",
           "choices": [
-            "Closed under unions: $\\sigma, \\tau \\in K \\Rightarrow \\sigma \\cup \\tau \\in K$",
-            "Closed under taking subsets: $\\sigma \\in K$ and $\\tau \\subseteq \\sigma \\Rightarrow \\tau \\in K$",
-            "Every face has the same cardinality (uniformity)",
-            "$K$ contains every subset of $V$"
+            "$1,\\ 2,\\ 3,\\ 123$",
+            "$1,\\ 2,\\ 12,\\ 23$",
+            "$1,\\ 2,\\ 3,\\ 12,\\ 13$",
+            "$12,\\ 13,\\ 23$"
           ],
-          "answer": 1,
-          "explain": "Hereditary / downward-closed is exactly the simplicial axiom. Union-closure would make $K$ a join-semilattice with top element $V$, not a simplicial complex; uniformity is the much stronger 'pure' property; full $2^V$ is the simplex $\\Delta^{|V|-1}$."
+          "answer": 2,
+          "explain": "All subsets of $12$ and $13$ are there, and all three points. In the other lists some subset or some point is missing."
         },
         {
           "type": "numeric",
-          "q": "Let $K$ be the boundary of a tetrahedron $\\partial\\Delta^3$ on vertex set $\\{1,2,3,4\\}$. How many faces (including the empty face) does $K$ have?",
-          "answer": 15,
-          "tol": 0,
-          "explain": "$\\partial\\Delta^3$ has all subsets of $\\{1,2,3,4\\}$ except $\\{1,2,3,4\\}$ itself. That's $2^4 - 1 = 15$ faces. (4 vertices + 6 edges + 4 triangles + 1 empty = 15.)"
+          "q": "A complex has only one facet, $\\{1,2,3,4\\}$. How many edges does it have?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "All subsets are faces, and there are $\\binom42=6$ sets with two points."
         },
         {
           "type": "mcq",
-          "q": "If $K$ has facets $\\{1,2,3\\}$ and $\\{2,3,4\\}$, what is $\\dim K$?",
+          "q": "What is the dimension of a face with $5$ points?",
           "choices": [
-            "$1$",
-            "$2$",
-            "$3$",
-            "$4$"
+            "$4$",
+            "$5$",
+            "$6$",
+            "$10$"
+          ],
+          "answer": 0,
+          "explain": "The dimension is one less than the number of points. An edge has two points and dimension $1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A complex has the facets $123$, $234$ and $45$. Which set is not a face?",
+          "choices": [
+            "$34$",
+            "$24$",
+            "$5$",
+            "$14$"
+          ],
+          "answer": 3,
+          "explain": "No facet contains both $1$ and $4$. The others lie in $234$ or $45$.",
+          "hint": "Look for a facet that contains the set."
+        },
+        {
+          "type": "numeric",
+          "q": "A complex has the facets $123$ and $234$. How many faces does it have, with the empty face?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "Each facet has $8$ subsets. The subsets of $23$ are counted twice, and there are $4$ of them. So $8+8-4=12$.",
+          "hint": "Which faces lie in both facets?"
+        },
+        {
+          "type": "mcq",
+          "q": "$K$ and $L$ are two complexes on the same points. Which collection is always a complex?",
+          "choices": [
+            "Only the sets that lie in both",
+            "Both: the sets that lie in $K$ or $L$, and the sets that lie in $K$ and $L$",
+            "Only the sets that lie in at least one of them",
+            "Neither of the two"
           ],
           "answer": 1,
-          "explain": "$\\dim K = \\max_\\sigma(|\\sigma|-1)$. Both facets have $|\\sigma|=3$ so $\\dim K = 2$ — $K$ is a $2$-complex (a triangulated piece of surface)."
+          "explain": "If a set lies in $K$, then all its subsets lie in $K$, and the same holds for $L$. So both conditions pass to subsets.",
+          "hint": "Take a set in the collection and one of its subsets."
         }
       ]
     },
@@ -41,35 +77,71 @@
       "title": "f-vector and h-vector",
       "questions": [
         {
-          "type": "mcq",
-          "q": "What is the $f$-vector of the boundary of a tetrahedron $\\partial\\Delta^3$?",
-          "choices": [
-            "$(3, 3, 1)$",
-            "$(4, 4, 4)$",
-            "$(4, 6, 4)$",
-            "$(4, 6, 4, 1)$"
-          ],
-          "answer": 2,
-          "explain": "$\\partial\\Delta^3$ has $4$ vertices, $\\binom{4}{2}=6$ edges, and $\\binom{4}{3}=4$ triangles, so $f = (f_0,f_1,f_2) = (4,6,4)$."
-        },
-        {
           "type": "numeric",
-          "q": "The Euler characteristic of the boundary of a simplicial $3$-polytope (a $2$-sphere) is which integer?",
+          "q": "The surface of a tetrahedron has $4$ vertices, $6$ edges and $4$ triangles. What is its Euler characteristic?",
           "answer": 2,
-          "tol": 0,
-          "explain": "$\\chi = f_0 - f_1 + f_2 = V - E + F = 2$ for any triangulated $2$-sphere — the classical Euler formula. For $\\partial\\Delta^3$: $4 - 6 + 4 = 2$. For the octahedron: $6 - 12 + 8 = 2$."
+          "tol": 0.000001,
+          "explain": "$4-6+4=2$, as for each sphere."
         },
         {
           "type": "mcq",
-          "q": "Dehn–Sommerville says that for the boundary complex of a simplicial $d$-polytope, the $h$-vector $(h_0, \\ldots, h_d)$ satisfies which symmetry?",
+          "q": "What does $h_0+h_1+\\dots+h_d$ count?",
           "choices": [
-            "$h_k = -h_{d-k}$",
-            "$h_k = h_{d-k}$",
-            "$h_k = h_{k+1}$",
-            "$\\sum h_k = 0$"
+            "All faces",
+            "The faces with $d$ points",
+            "The vertices",
+            "The holes"
           ],
           "answer": 1,
-          "explain": "$h_k = h_{d-k}$ — the $h$-vector is palindromic. For $\\partial\\Delta^3$ ($d=3$), $h = (1,1,1,1)$. For the octahedron's boundary, $h = (1,3,3,1)$. Both are symmetric, consistent with being simplicial $2$-spheres."
+          "explain": "Put $t=1$ in the definition. Only $f_{d-1}$ is left."
+        },
+        {
+          "type": "mcq",
+          "q": "A complex of dimension $2$ has $h=(1,2,2,1)$. How many triangles does it have?",
+          "choices": [
+            "$8$",
+            "$5$",
+            "$4$",
+            "$6$"
+          ],
+          "answer": 3,
+          "explain": "$1+2+2+1=6$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A sphere is built from triangles and has $10$ vertices. How many triangles does it have?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "$f_2=2f_0-4=16$.",
+          "hint": "Use $2f_1=3f_2$ and $f_0-f_1+f_2=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the $h$-vector of the empty triangle, with $3$ vertices and $3$ edges? Here $d=2$.",
+          "choices": [
+            "$(1,3,3)$",
+            "$(1,2,0)$",
+            "$(1,1,0)$",
+            "$(1,1,1)$"
+          ],
+          "answer": 3,
+          "explain": "The rows of the scheme are $1$, then $1,3$, then $1,2,3$, and the last one is $1,1,1$.",
+          "hint": "Write the scheme with $3$ and $3$ on the right side."
+        },
+        {
+          "type": "mcq",
+          "q": "Can a sphere be built from exactly $7$ triangles?",
+          "choices": [
+            "No, because $2f_1=3f_2$ and so $f_2$ is even",
+            "Yes, with $6$ vertices",
+            "No, because $7$ is smaller than $8$",
+            "Yes, with $7$ vertices"
+          ],
+          "answer": 0,
+          "explain": "Each edge lies in two triangles, and each triangle has three edges. So $3f_2$ is even. Smaller even numbers are possible: the tetrahedron has $4$ triangles.",
+          "hint": "Count the pairs of an edge and a triangle that contains it."
         }
       ]
     },
@@ -78,39 +150,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The nerve $\\mathcal{N}(\\mathcal{U})$ of a cover $\\mathcal{U} = \\{U_1, \\ldots, U_n\\}$ has a face $\\sigma \\subseteq \\{1,\\ldots,n\\}$ exactly when:",
+          "q": "A new edge joins two vertices that are in the same piece already. What happens?",
           "choices": [
-            "$\\bigcup_{i\\in\\sigma} U_i = X$",
-            "$\\bigcap_{i\\in\\sigma} U_i \\neq \\emptyset$",
-            "$|\\sigma|$ is even",
-            "Every $U_i$ for $i\\in\\sigma$ is open"
-          ],
-          "answer": 1,
-          "explain": "A face captures a non-empty common intersection. This is downward-closed: if $\\sigma$ has non-empty common intersection, any subset $\\tau\\subseteq\\sigma$ has at least that same intersection, hence non-empty."
-        },
-        {
-          "type": "mcq",
-          "q": "The Borsuk–Leray nerve theorem says the nerve $\\mathcal{N}(\\mathcal{U})$ is homotopy-equivalent to $X$ when:",
-          "choices": [
-            "$\\mathcal{U}$ is finite",
-            "Every $U_i$ is open",
-            "$\\mathcal{U}$ is a good cover — every non-empty finite intersection is contractible",
-            "$X$ is compact"
+            "There is one piece less.",
+            "There is one hole less.",
+            "There is one hole more.",
+            "Nothing changes."
           ],
           "answer": 2,
-          "explain": "The 'good cover' hypothesis — contractible intersections — is what makes the nerve carry the same homotopy type as $X$. Without it, the nerve still records combinatorics of intersections, but the homotopy type can drift."
+          "explain": "The new edge closes a loop with the path that was there before."
+        },
+        {
+          "type": "numeric",
+          "q": "A complex is in one piece and has $5$ vertices, $7$ edges and no triangles. What is $b_1$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\chi=5-7=-2=b_0-b_1=1-b_1$."
         },
         {
           "type": "mcq",
-          "q": "The geometric realization $|K|$ relates to combinatorial homology how?",
+          "q": "Three sets cover a shape. Any two of them have a common point, but the three have none. What is the nerve?",
           "choices": [
-            "Simplicial homology of $K$ and singular homology of $|K|$ disagree in general",
-            "They agree: $H_n^{\\mathrm{simp}}(K) \\cong H_n^{\\mathrm{sing}}(|K|)$",
-            "Only $H_0$ matches; higher homology requires CW structure",
-            "They agree only over $\\mathbb{Q}$, never over $\\mathbb{Z}$"
+            "Three points",
+            "A full triangle",
+            "An empty triangle",
+            "A single edge"
           ],
-          "answer": 1,
-          "explain": "A foundational comparison theorem: the simplicial chain complex with face boundary map computes the same invariant as singular homology of the geometric realization. This is what makes simplicial complexes a viable computational substitute for spaces."
+          "answer": 2,
+          "explain": "All three edges are faces, but $123$ is not."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is the boundary of the chain $12+23+13$, if $1+1=0$?",
+          "choices": [
+            "$0$",
+            "$1+3$",
+            "$1+2+3$",
+            "$123$"
+          ],
+          "answer": 0,
+          "explain": "$(1+2)+(2+3)+(1+3)=0$. Each point occurs twice.",
+          "hint": "Write down the two ends of each edge."
+        },
+        {
+          "type": "numeric",
+          "q": "Glue two empty tetrahedra (only the surfaces) at one vertex. What is the Euler characteristic?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "Each surface has $\\chi=2$, and the common vertex is counted twice: $2+2-1=3$. This is $b_0+b_2=1+2$.",
+          "hint": "Which faces do the two have in common?"
+        },
+        {
+          "type": "mcq",
+          "q": "Three arcs cover a circle. Each two of them overlap in one short arc, and all three have no common point. What does the nerve tell us?",
+          "choices": [
+            "Nothing, because arcs are not convex",
+            "The circle has no hole, because the nerve is a triangle.",
+            "The circle has three holes.",
+            "The circle has one hole, like the empty triangle."
+          ],
+          "answer": 3,
+          "explain": "Arcs and their intersections can be contracted to points. So the nerve theorem for such covers can be used, and the nerve is an empty triangle.",
+          "hint": "Which form of the nerve theorem do we need here?"
         }
       ]
     },
@@ -119,39 +222,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A shellable pure $(d-1)$-complex $K$ has which homotopy type?",
+          "q": "In a complex made of triangles, how may a new triangle meet the earlier ones in a shelling?",
           "choices": [
-            "Always contractible",
-            "Always a single $(d-1)$-sphere",
-            "Wedge of $(d-1)$-spheres, with the number of spheres equal to $h_d$",
-            "Homotopy type cannot be determined from a shelling"
-          ],
-          "answer": 2,
-          "explain": "Shelling $\\Rightarrow$ homotopy-equivalent to $\\bigvee^{h_d} S^{d-1}$. For boundaries of simplicial polytopes with $h$-vector ending in $h_d=1$, this gives one sphere; for the boundary of the cyclic polytope it gives the unique top-dimensional sphere predicted by the $g$-theorem."
-        },
-        {
-          "type": "mcq",
-          "q": "Which implication is the standard one (over any field $k$)?",
-          "choices": [
-            "Cohen–Macaulay $\\Rightarrow$ shellable",
-            "Shellable $\\Rightarrow$ Cohen–Macaulay",
-            "Shellable and Cohen–Macaulay are equivalent",
-            "Neither implies the other"
+            "In one corner",
+            "In two edges",
+            "In one edge and the opposite corner",
+            "Not at all"
           ],
           "answer": 1,
-          "explain": "Shellable $\\Rightarrow$ CM is the easy direction: a shelling decomposes the chain complex compatibly enough to verify Reisner's criterion. The converse fails: there exist CM complexes that are not shellable (the first examples were constructed in the 1980s)."
+          "explain": "It must meet them in one, two or three whole edges, and in no lone corner."
         },
         {
           "type": "mcq",
-          "q": "Reisner's criterion characterises when $K$ is Cohen–Macaulay over $k$ in terms of:",
+          "q": "A complex has $h=(1,2,-1,0)$. What follows?",
           "choices": [
-            "The reduced homology of every link $\\mathrm{lk}_K(\\sigma)$ vanishing below its top dimension",
-            "The fundamental group of $|K|$ being trivial",
-            "Every vertex having the same degree",
-            "The Euler characteristic $\\chi(K)$ being $\\pm 1$"
+            "It is a sphere.",
+            "It is not shellable.",
+            "It has $4$ triangles.",
+            "It is shellable."
+          ],
+          "answer": 1,
+          "explain": "In a shelling each $h_k$ counts facets, so it cannot be negative."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the link of a vertex on the surface of an octahedron?",
+          "choices": [
+            "Four separate points",
+            "A full square",
+            "Two separate edges",
+            "A loop of four edges"
+          ],
+          "answer": 3,
+          "explain": "Four triangles meet at the vertex. The edges opposite to it form a loop."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A sphere made of triangles is glued in the order of a shelling. How many edges does the last triangle have in common with the earlier ones?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "On a sphere each edge lies in two triangles. When the last one comes, all its neighbours are there.",
+          "hint": "What is missing just before the last step?"
+        },
+        {
+          "type": "mcq",
+          "q": "A new triangle $123$ meets the earlier ones exactly in the edges $12$ and $13$. Which new faces come with it?",
+          "choices": [
+            "$123$ and $23$",
+            "$123$, $23$, $2$ and $3$",
+            "$123$ and $1$",
+            "Only $123$"
           ],
           "answer": 0,
-          "explain": "Reisner (1976): $K$ is CM/$k$ iff $\\widetilde H_i(\\mathrm{lk}_K\\sigma; k)=0$ for all $\\sigma\\in K$ and $i<\\dim\\mathrm{lk}_K(\\sigma)$. Spheres satisfy this; a complex with the wrong-dimensional hole in some link fails."
+          "explain": "The points $1,2,3$ and the edges $12,13$ were there before. So $R=\\{2,3\\}$, and the new faces are the sets between $R$ and $123$.",
+          "hint": "Which subsets of $123$ do not lie in $12$ or $13$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is an annulus, a flat ring made of triangles, not shellable?",
+          "choices": [
+            "It has no triangle in the middle.",
+            "Its $h_1$ is negative.",
+            "A shellable complex of dimension $2$ has no holes of dimension $1$.",
+            "It is not pure."
+          ],
+          "answer": 2,
+          "explain": "In a shelling each step changes nothing or closes a cavity. So $b_1=0$, but a ring has $b_1=1$.",
+          "hint": "Which holes can a shellable complex have?"
         }
       ]
     },
@@ -160,34 +299,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Stanley–Reisner ideal $I_K$ is generated by:",
+          "q": "The complex has the facets $12$ and $23$. Which product is zero in its ring?",
           "choices": [
-            "All squarefree monomials $\\prod_{i\\in\\sigma} x_i$ for $\\sigma$ a face of $K$",
-            "All squarefree monomials $\\prod_{i\\in\\sigma} x_i$ for $\\sigma$ a non-face of $K$",
-            "All linear forms $x_i$ for $i$ not a vertex",
-            "All quadratic monomials $x_i x_j$"
+            "$x_1x_2$",
+            "$x_2x_3$",
+            "$x_1x_3$",
+            "$x_2^5$"
           ],
-          "answer": 1,
-          "explain": "By definition $I_K = (\\prod_{i\\in\\sigma} x_i : \\sigma\\notin K)$ — the squarefree monomials supported on the non-faces. By the hereditary axiom on $K$, this ideal is generated by the minimal non-faces."
+          "answer": 2,
+          "explain": "$13$ is not a face. The variables of the other monomials form faces."
         },
         {
           "type": "mcq",
-          "q": "What is the Stanley–Reisner ring of $\\partial\\Delta^2$ (the boundary of a triangle, vertices $\\{1,2,3\\}$)?",
+          "q": "What is the ideal of the empty triangle on $1,2,3$?",
           "choices": [
-            "$k[x_1,x_2,x_3]/(x_1, x_2, x_3)$",
-            "$k[x_1,x_2,x_3]/(x_1x_2, x_1x_3, x_2x_3)$",
-            "$k[x_1,x_2,x_3]/(x_1x_2x_3)$",
-            "$k[x_1,x_2,x_3]$"
+            "$(x_1x_2x_3)$",
+            "$(x_1x_2,\\,x_1x_3,\\,x_2x_3)$",
+            "$(0)$",
+            "$(x_1,x_2,x_3)$"
           ],
-          "answer": 2,
-          "explain": "$\\partial\\Delta^2$ contains every proper subset of $\\{1,2,3\\}$. The only non-face is $\\{1,2,3\\}$ itself, so $I_K = (x_1x_2x_3)$ and $k[K] = k[x_1,x_2,x_3]/(x_1x_2x_3)$."
+          "answer": 0,
+          "explain": "$123$ is the only set that is not a face."
         },
         {
           "type": "numeric",
-          "q": "What is the Krull dimension of the Stanley–Reisner ring $k[K]$ of a simplicial complex $K$ with $\\dim K = d-1$?",
+          "q": "The complex consists of three separate points. How many monomials of degree $5$ are not zero?",
           "answer": 3,
-          "tol": 0,
-          "explain": "$\\dim k[K] = 1 + \\dim K$. Take $\\dim K = 2$ (so $d-1=2$, $d=3$): then $\\dim k[K] = 3$. The maximal-length chain of primes in $k[K]$ comes from a maximal-length flag of faces, giving the answer."
+          "tol": 0.000001,
+          "explain": "Only $x_1^5$, $x_2^5$ and $x_3^5$. All products of two different variables are zero."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A loop of four edges has the facets $12,23,34,14$. Which generators does its ideal need?",
+          "choices": [
+            "$x_1x_2x_3x_4$",
+            "$x_1x_2,\\ x_3x_4$",
+            "$x_1x_2x_3,\\ x_2x_3x_4$",
+            "$x_1x_3,\\ x_2x_4$"
+          ],
+          "answer": 3,
+          "explain": "The smallest sets that are not faces are the two diagonals. Each set of three points contains one of them.",
+          "hint": "Which pairs are not edges?"
+        },
+        {
+          "type": "numeric",
+          "q": "A complex has $4$ vertices, $5$ edges and $2$ triangles. How many monomials of degree $3$ are not zero in its ring?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "$4\\binom20+5\\binom21+2\\binom22=4+10+2=16$.",
+          "hint": "Count by the number of variables that occur."
+        },
+        {
+          "type": "mcq",
+          "q": "In $k[K]$ no monomial $x_1^ax_2^b$ is zero. What do we know about $K$?",
+          "choices": [
+            "$K$ has only two vertices.",
+            "$12$ is a face.",
+            "$12$ is a facet.",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "The monomial $x_1x_2$ is not zero, so $12$ is a face. It may lie in a larger face.",
+          "hint": "Take $a=b=1$."
         }
       ]
     },
@@ -196,39 +371,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Vietoris–Rips complex $\\mathrm{VR}_r(X)$ of a finite metric space $X$ contains a face $\\sigma\\subseteq X$ exactly when:",
+          "q": "Three points have the distances $3$, $4$ and $5$. From which scale on is the triangle in the Vietoris–Rips complex?",
           "choices": [
-            "$|\\sigma| \\le r$",
-            "All pairwise distances in $\\sigma$ are $\\le 2r$",
-            "$\\sigma$ contains a triangle",
-            "Some pairwise distance in $\\sigma$ is $\\le r$"
+            "$3$",
+            "$5$",
+            "$4$",
+            "$12$"
           ],
           "answer": 1,
-          "explain": "$\\mathrm{VR}_r(X) = \\{\\sigma \\subseteq X : \\mathrm{diam}(\\sigma)\\le 2r\\}$ — i.e. all pairwise distances $\\le 2r$. Equivalently, $\\sigma$ is a face iff every two vertices of $\\sigma$ are connected in the $r$-disk graph; higher faces are forced by the pairwise condition."
+          "explain": "All three distances must be at most $s$."
         },
         {
           "type": "mcq",
-          "q": "The persistence-module structure theorem decomposes $H_k$ of a Rips filtration into:",
+          "q": "What does a bar show?",
           "choices": [
-            "A direct sum of fields",
-            "A direct sum of interval modules (bars), each born at some scale and dying at another",
-            "A free $\\mathbb{Z}$-module",
-            "A wedge of circles"
+            "The distance of two points",
+            "The number of points",
+            "The size of a triangle",
+            "From which scale to which scale a piece or a hole exists"
           ],
-          "answer": 1,
-          "explain": "Over a field $k$, a finitely-generated graded module over $k[t]$ decomposes uniquely (Smith normal form) into interval modules $k[t](-b)/(t^{d-b})$. Translating back: bars $[b,d)$. The barcode is the multiset of these intervals."
+          "answer": 3,
+          "explain": "It begins where the feature appears and ends where it disappears."
         },
         {
+          "type": "numeric",
+          "q": "Ten points are given. How many pieces are there at the scale $0$, if all points are different?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "No two points are joined, so each point is a piece."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "The Cohen-Steiner–Edelsbrunner–Harer stability theorem says barcodes are stable in which sense?",
+          "q": "Four points are the corners of a square with side $1$. When does the hole appear, and when is it filled?",
           "choices": [
-            "Bottleneck distance between barcodes is bounded by Hausdorff distance between point clouds",
-            "Barcodes are independent of the input",
-            "Barcodes are continuous in $L^2$ norm",
-            "Adding a point cannot change the barcode"
+            "It appears at $1$ and is filled at $\\sqrt2$.",
+            "It appears at $1$ and is never filled.",
+            "It appears at $\\sqrt2$ and is filled at $2$.",
+            "It never appears."
           ],
           "answer": 0,
-          "explain": "Stability: a small perturbation of the input (in Hausdorff or sup norm) moves bars in the barcode by at most that perturbation, in bottleneck distance. This is what justifies persistent homology as a robust topological statistic on noisy data."
+          "explain": "At $1$ the four sides appear. At $\\sqrt2$ the diagonals and with them all triangles appear.",
+          "hint": "How long are the sides and the diagonals?"
+        },
+        {
+          "type": "mcq",
+          "q": "Three points form a triangle with equal sides. Can the Vietoris–Rips complex have a hole at some scale?",
+          "choices": [
+            "Yes, at each scale from the side length on",
+            "Yes, but only at one scale",
+            "No, the triangle appears together with the last edge.",
+            "No, since three points never form a loop"
+          ],
+          "answer": 2,
+          "explain": "A set of three points is a face as soon as its three pairs are. So an empty triangle never occurs in such a complex.",
+          "hint": "When is $123$ a face?"
+        },
+        {
+          "type": "numeric",
+          "q": "Each point of a cloud moves by at most $0.1$. A hole had a bar of length $1$. How short can the bar of its partner be at the least, by the theorem on stability?",
+          "answer": 0.6,
+          "tol": 0.000001,
+          "explain": "Each end moves by at most $0.2$. So the length changes by at most $0.4$. The bar is longer than $0.4$, so it does have a partner.",
+          "hint": "By how much can each of the two ends move?"
         }
       ]
     }

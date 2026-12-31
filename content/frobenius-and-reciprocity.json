@@ -1,39 +1,22 @@
 {
   "topic": "frobenius-and-reciprocity",
   "title": "Frobenius and the reciprocity dictionary",
-  "css": "  .chip{display:inline-block;min-width:2.2em;text-align:center;padding:2px 6px;\n    border-radius:4px;font-family:ui-monospace,monospace;font-size:.88rem;margin:1px}\n  .chip.split{background:var(--ok-bg);color:var(--green);border:1px solid var(--tint-green-line)}\n  .chip.inert{background:var(--bad-bg);color:var(--pink);border:1px solid var(--tint-pink-line)}\n  .chip.ram{background:var(--tint-yellow);color:var(--yellow);border:1px solid var(--tint-yellow-line)}\n  .chip.partial{background:var(--tint-blue);color:var(--blue);border:1px solid var(--tint-blue-line)}\n  .chip.neutral{background:var(--tint-neutral);color:var(--mute);border:1px solid var(--line)}\n  .cycshape{display:inline-block;padding:2px 7px;border-radius:4px;\n    font-family:ui-monospace,monospace;font-size:.9rem;\n    background:var(--inset);border:1px solid var(--line);color:var(--yellow)}\n  .barwrap{display:flex;align-items:center;gap:.5rem;margin:.2rem 0;font-family:ui-monospace,monospace;font-size:.88rem}\n  .barwrap .lbl{min-width:7em;color:var(--ink)}\n  .barwrap .bar{height:14px;background:var(--blue);border-radius:3px}\n  .barwrap .num{color:var(--mute)}\n  .grid-wrap{overflow-x:auto;padding:.4rem 0}",
-  "helpers": "/* ============ number-theory helpers shared by widgets ============ */\nfunction mod(a,n){ return ((a%n)+n)%n; }\nfunction isPrime(n){\n  if(n<2) return false;\n  if(n<4) return true;\n  if(n%2===0) return false;\n  for(let i=3;i*i<=n;i+=2) if(n%i===0) return false;\n  return true;\n}\nfunction primesUpTo(N){\n  const s = new Uint8Array(N+1);\n  const P = [];\n  for(let i=2;i<=N;i++){\n    if(!s[i]){ P.push(i); for(let j=i*i;j<=N;j+=i) s[j]=1; }\n  }\n  return P;\n}\n/* polynomial helpers — integer coefficients, leading coeff 1 */\n/* represent polys as coefficient arrays, low-degree first: [a0, a1, …, an] */\nfunction polyDeg(p){\n  let d = p.length-1;\n  while(d>0 && p[d]===0) d--;\n  return d;\n}\nfunction polyModP(p, m){ return p.map(c => mod(c,m)); }\nfunction polyAddP(a,b,m){\n  const n = Math.max(a.length, b.length);\n  const r = new Array(n).fill(0);\n  for(let i=0;i<n;i++) r[i] = mod((a[i]||0) + (b[i]||0), m);\n  return r;\n}\nfunction polySubP(a,b,m){\n  const n = Math.max(a.length, b.length);\n  const r = new Array(n).fill(0);\n  for(let i=0;i<n;i++) r[i] = mod((a[i]||0) - (b[i]||0), m);\n  return r;\n}\nfunction polyMulP(a,b,m){\n  const r = new Array(a.length+b.length-1).fill(0);\n  for(let i=0;i<a.length;i++) for(let j=0;j<b.length;j++)\n    r[i+j] = mod(r[i+j] + a[i]*b[j], m);\n  return r;\n}\nfunction modInvP(a,p){\n  a = mod(a,p);\n  // extended euclid\n  let [r0,r1,s0,s1] = [p,a,0,1];\n  while(r1!==0){\n    const q = Math.floor(r0/r1);\n    [r0,r1] = [r1, r0 - q*r1];\n    [s0,s1] = [s1, s0 - q*s1];\n  }\n  return mod(s0,p);\n}\n/* divide a by b mod p, returning [quotient, remainder] */\nfunction polyDivModP(a, b, p){\n  a = a.slice(); while(a.length>1 && a[a.length-1]===0) a.pop();\n  b = b.slice(); while(b.length>1 && b[b.length-1]===0) b.pop();\n  const db = polyDeg(b);\n  const lcInv = modInvP(b[db], p);\n  const q = new Array(Math.max(0, a.length - b.length + 1)).fill(0);\n  while(polyDeg(a) >= db && (a.length>1 || a[0]!==0)){\n    const da = polyDeg(a);\n    const coef = mod(a[da] * lcInv, p);\n    const shift = da - db;\n    q[shift] = mod(q[shift] + coef, p);\n    for(let i=0;i<=db;i++){\n      a[shift+i] = mod(a[shift+i] - coef * b[i], p);\n    }\n    while(a.length>1 && a[a.length-1]===0) a.pop();\n  }\n  return [q, a];\n}\nfunction polyModPoly(a,b,p){ return polyDivModP(a,b,p)[1]; }\nfunction polyGCDP(a,b,p){\n  a = a.slice(); b = b.slice();\n  // Trim leading zero coefficients first: f' can be zero mod p yet stored as\n  // [0,0,0,0] (x⁴ − 2 at p = 2), and dividing by it never terminated.\n  while(b.length>1 && b[b.length-1]===0) b.pop();\n  while(b.length>1 || b[0]!==0){\n    const r = polyModPoly(a,b,p);\n    a = b; b = r;\n  }\n  // monic\n  const da = polyDeg(a);\n  if(a[da]===0) return [0];\n  const inv = modInvP(a[da], p);\n  return a.map(c => mod(c*inv, p));\n}\n/* compute x^(p^k) mod (f,p) by repeated squaring + composition */\nfunction xPowModF(exp, f, p){\n  // compute x^exp mod f (as polynomial mod p)\n  let result = [1];          // 1\n  let base = [0,1];          // x\n  base = polyModPoly(base, f, p);\n  let e = exp;\n  while(e > 0){\n    if(e & 1){\n      result = polyModPoly(polyMulP(result, base, p), f, p);\n    }\n    e = Math.floor(e/2);\n    if(e > 0) base = polyModPoly(polyMulP(base, base, p), f, p);\n  }\n  return result;\n}\n/* derivative mod p */\nfunction polyDerivP(a,p){\n  const r = new Array(Math.max(0, a.length-1)).fill(0);\n  for(let i=1;i<a.length;i++) r[i-1] = mod(a[i]*i, p);\n  return r;\n}\n/* check whether f is squarefree mod p: gcd(f, f') == 1 (as monic) */\nfunction isSquarefreeModP(f, p){\n  const g = polyGCDP(f, polyDerivP(f,p), p);\n  return polyDeg(g) === 0;\n}\n/* distinct-degree factorisation — returns array of pairs {deg, factor} with\n   factor = product of all distinct irreducibles of degree exactly 'deg' dividing f. */\nfunction distinctDegFact(f, p){\n  // assume f squarefree mod p\n  const out = [];\n  let current = f.slice();\n  let d = 1;\n  // \"x\"\n  let h = [0,1]; // x\n  while(polyDeg(current) >= 2*d){\n    // replace h by h^p mod current\n    h = xPowModF(p, current, p);   // but after iteration we want h = x^{p^d} mod current\n    // we need to re-square each iteration; simpler: recompute x^{p^d}\n    const xpd = xPowModF(Math.pow(p,d), current, p);\n    // factor of degree d:\n    const diff = polySubP(xpd, [0,1], p);   // x^{p^d} - x\n    const g = polyGCDP(diff, current, p);\n    if(polyDeg(g) > 0){\n      out.push({deg:d, factor:g});\n      // divide out\n      current = polyDivModP(current, g, p)[0];\n    }\n    d++;\n    if(d > 40) break;\n  }\n  if(polyDeg(current) > 0){\n    out.push({deg: polyDeg(current), factor: current});\n  }\n  return out;\n}\n/* factor f mod p into degrees (multiset of degrees of irreducible factors),\n   assuming f is squarefree mod p. Returns array of degrees sorted desc. */\nfunction factorDegreesModP(f, p){\n  if(!isSquarefreeModP(f,p)) return null; // ramified / repeated factor\n  // make monic mod p\n  let g = polyModP(f, p);\n  while(g.length>1 && g[g.length-1]===0) g.pop();\n  const dg = polyDeg(g);\n  if(dg===0) return [];\n  const inv = modInvP(g[dg], p);\n  g = g.map(c => mod(c*inv, p));\n  const pieces = distinctDegFact(g, p);\n  // within degree d there can be multiple irreducibles — each of degree d,\n  // count = deg(piece)/d\n  const degs = [];\n  for(const {deg, factor} of pieces){\n    const k = polyDeg(factor) / deg;\n    for(let i=0;i<k;i++) degs.push(deg);\n  }\n  degs.sort((a,b)=>b-a);\n  return degs;\n}\n/* cycle shape: return array sorted desc — same format as factorDegreesModP */\nfunction cycleShape(arr){\n  return arr.slice().sort((a,b)=>b-a);\n}\nfunction shapeStr(arr){\n  if(!arr) return 'ramified';\n  if(arr.length===0) return '·';\n  return '(' + arr.join(',') + ')';\n}\n/* disc divisibility — rough ramification detector: does p divide disc(f)?\n   We check by asking whether f mod p has a repeated root over F_p,\n   i.e. isSquarefreeModP fails. */\nfunction isRamified(f, p){\n  return !isSquarefreeModP(f, p);\n}\n/* pretty print polynomial */\nfunction polyPretty(coeffs, varname='x'){\n  const parts = [];\n  for(let i=coeffs.length-1;i>=0;i--){\n    const c = coeffs[i];\n    if(c===0) continue;\n    let term = '';\n    const ac = Math.abs(c);\n    if(i===0) term = String(ac);\n    else if(i===1) term = (ac===1?'':ac+'') + varname;\n    else term = (ac===1?'':ac+'') + varname + '^' + i;\n    if(parts.length===0){\n      parts.push((c<0?'-':'') + term);\n    } else {\n      parts.push((c<0?' - ':' + ') + term);\n    }\n  }\n  return parts.length ? parts.join('') : '0';\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Frobenius and the reciprocity dictionary</h1>\n  <p class=\"sub\">A single element of a Galois group controls how a polynomial factors modulo each prime. Reading that element tells you a reciprocity law — and the grand claim of the Langlands program is that the reading can always be done in terms of automorphic forms.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Frobenius and reciprocity</h1>\n  <p class=\"sub\">We take a polynomial with whole coefficients and look at it modulo $2$, $3$, $5$, $7$ and so on. For some primes it falls into small factors, for others it does not factor at all. Is there a rule? For each prime there is a symmetry of the roots that knows the answer, the Frobenius element. A reciprocity law tells us this symmetry without any computation of factors.</p>\n</section>",
   "sections": [
     {
       "id": "setup",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"setup\">\n<h2>1. Setup: polynomials, splitting fields, Galois groups</h2>\n<p>Fix a monic polynomial $f(x) \\in \\mathbb{Z}[x]$ with distinct roots $\\alpha_1,\\dots,\\alpha_n \\in \\overline{\\mathbb{Q}}$. Its <strong>splitting field</strong>\n$$ K = \\mathbb{Q}(\\alpha_1,\\dots,\\alpha_n) \\subset \\overline{\\mathbb{Q}} $$\nis a finite Galois extension of $\\mathbb{Q}$. The <strong>Galois group</strong>\n$$ G \\;=\\; \\Gal(K/\\mathbb{Q}) $$\nacts by permuting the roots, so there is an embedding $G \\hookrightarrow S_n$. The image is the <em>Galois group of $f$</em>; it records the symmetries among the roots that are invisible over $\\mathbb{Q}$.</p>\n\n<p>The surprise of Galois theory (covered in <a href=\"./galois.html\">Galois</a> and <a href=\"./algebraic-number-theory.html\">algebraic number theory</a>) is that the combinatorics of $G$ already tells you a huge amount about how $f$ behaves modulo primes. The <em>way</em> it tells you is the Frobenius element, and the <em>extent</em> to which it determines everything is the content of a reciprocity law.</p>\n\n<h3>The three examples we will keep in mind</h3>\n<table class=\"plain\">\n<thead><tr><th>$f(x)$</th><th>splitting field $K$</th><th>$\\Gal(K/\\mathbb{Q})$</th><th>character</th></tr></thead>\n<tbody>\n<tr><td>$x^2-5$</td><td>$\\mathbb{Q}(\\sqrt{5})$</td><td>$\\mathbb{Z}/2$</td><td>abelian, quadratic</td></tr>\n<tr><td>$x^4+1$</td><td>$\\mathbb{Q}(\\zeta_8)$</td><td>$(\\mathbb{Z}/8)^\\times \\cong \\mathbb{Z}/2 \\times \\mathbb{Z}/2$</td><td>abelian, cyclotomic</td></tr>\n<tr><td>$x^3-x-1$</td><td>$\\mathbb{Q}(\\alpha,\\sqrt{-23})$</td><td>$S_3$</td><td>non-abelian</td></tr>\n</tbody>\n</table>\n\n<div class=\"note\">The central drama: the first two rows are <em>abelian</em>, and a reciprocity law for them is already known — that is class field theory. The third row is <em>non-abelian</em>, and the only reciprocity law available is the Langlands-style one expressing the Frobenius trace in terms of a modular form.</div>\n\n<h3>Visual: the tower</h3>\n<p>All of the action takes place inside the standard tower $\\mathbb{Q} \\subset K \\subset \\overline{\\mathbb{Q}}$, with the finite piece $K/\\mathbb{Q}$ carrying the Galois group $G$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "fr-tower",
-          "params": {
-            "widgetId": "tower",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">The Galois tower</div><div class=\"hint\">finite Galois extension inside the algebraic closure</div></div>\n  <svg id=\"tower-svg\" viewBox=\"0 0 620 260\" width=\"620\" height=\"260\"><title>The Galois tower</title></svg>\n</div>",
-            "bodyScript": "<script>\n(function(){\n  const svg = $('#tower-svg');\n  // three nodes: Q at bottom, K in the middle, Qbar at top (schematic)\n  drawNode(svg, 310, 220, 'ℚ',    {r:22, stroke:'var(--blue)'});\n  drawNode(svg, 310, 130, 'K',    {r:22, stroke:'var(--yellow)'});\n  drawNode(svg, 310, 40,  '\\u211A̅', {r:22, stroke:'var(--violet)'});\n  drawArrow(svg, [310,202], [310,150], {curve:0, markerId:'tw-1', color:'var(--yellow)', width:1.8});\n  drawArrow(svg, [310,112], [310,60],  {curve:0, markerId:'tw-2', color:'var(--violet)', dash:'4 4', width:1.6});\n  // side labels\n  const t1 = SVG('text',{x:360,y:180,'font-size':13,fill:'var(--yellow)','font-style':'italic'});\n  t1.textContent = 'finite Galois, G = Gal(K/ℚ)';\n  svg.appendChild(t1);\n  const t2 = SVG('text',{x:360,y:85,'font-size':13,fill:'var(--violet)','font-style':'italic'});\n  t2.textContent = 'absolute closure (infinite)';\n  svg.appendChild(t2);\n  // side annotation: f splits in K\n  const t3 = SVG('text',{x:120,y:135,'font-size':13,fill:'var(--mute)'});\n  t3.textContent = 'smallest field in which f(x) splits';\n  svg.appendChild(t3);\n})();\n</script>"
-          }
+          "html": "<section id=\"setup\">\n<h2>1. A polynomial and its symmetries</h2>\n<p>Let $h$ be a polynomial with whole coefficients and the leading coefficient $1$. Let $\\alpha_1,\\dots,\\alpha_n$ be its complex roots, all different. The roots generate a field $K=\\mathbb Q(\\alpha_1,\\dots,\\alpha_n)$. The automorphisms of $K$ form the <a href=\"./galois.html\">Galois group</a> $G$. Each of them permutes the roots, and it is determined by this permutation. So $G$ is a group of permutations.</p>\n<p>These examples come back on the whole page:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>polynomial</th><th>field $K$</th><th>group $G$</th><th>order</th></tr></thead>\n<tbody>\n<tr><th>$x^2-5$</th><td>$\\mathbb Q(\\sqrt5)$</td><td>$\\mathbb Z/2$</td><td>$2$</td></tr>\n<tr><th>$x^4+1$</th><td>$\\mathbb Q(\\zeta_8)$</td><td>$(\\mathbb Z/8)^\\times$</td><td>$4$</td></tr>\n<tr><th>$x^3-x-1$</th><td>$\\mathbb Q(\\alpha,\\sqrt{-23})$</td><td>$S_3$</td><td>$6$</td></tr>\n<tr><th>$x^3-2$</th><td>$\\mathbb Q(\\sqrt[3]2,\\sqrt{-3})$</td><td>$S_3$</td><td>$6$</td></tr>\n</tbody></table>\n<p>Here $\\zeta_8=e^{2\\pi i/8}$, and $\\alpha$ is a root of $x^3-x-1$. The group $S_3$ consists of all permutations of three roots. In the first two examples $G$ is commutative. This will make a large difference.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "tower"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -42,62 +25,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"factoring\">\n<h2>2. Factoring $f(x) \\bmod p$ — cycle shapes appear</h2>\n<p>Fix a prime $p$ and reduce the coefficients of $f$ mod $p$. Unless $p$ divides the discriminant of $f$ (a finite set of bad primes) the result $\\bar f \\in \\mathbb{F}_p[x]$ is squarefree and factors uniquely:\n$$ \\bar f(x) \\;=\\; \\bar f_1(x)\\,\\bar f_2(x)\\cdots \\bar f_r(x), \\qquad \\deg \\bar f_i = d_i, \\quad \\sum d_i = n. $$\nThe multiset of degrees $(d_1,d_2,\\dots,d_r)$ is the <strong>cycle shape</strong> of $f$ at $p$. It is a single combinatorial fingerprint — and it is, already, a shadow of a group-theoretic fact.</p>\n\n<div class=\"note\">Try the widget. Pick a polynomial and a prime; watch the factorisation degrees fall out. For $x^2+1$ the shape at $p$ is $(1,1)$ when $p\\equiv 1 \\pmod 4$ and $(2)$ when $p\\equiv 3 \\pmod 4$ — exactly the supplementary law for $-1$ that appears in <a href=\"./quadratic-reciprocity.html\">quadratic reciprocity</a>.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-factor",
-            "title": "Factor $f(x) \\bmod p$",
-            "hint": "cycle shape of Frobenius",
-            "readoutId": "f-out",
-            "bodyScript": "  const POLYS = [\n    {name:'x² - 5',        coeffs:[-5, 0, 1],       disc:20   },\n    {name:'x² + 1',        coeffs:[1, 0, 1],        disc:-4   },\n    {name:'x³ - x - 1',    coeffs:[-1,-1,0, 1],     disc:-23  },\n    {name:'x³ - 2',        coeffs:[-2, 0, 0, 1],    disc:-108 },\n    {name:'x⁴ + 1',        coeffs:[1, 0, 0, 0, 1],  disc:256  },\n    {name:'x⁴ - 2',        coeffs:[-2, 0, 0, 0, 1], disc:-2048},\n  ];\n  const sel = $('#f-poly');\n  POLYS.forEach((p,i)=>{\n    const o=document.createElement('option');\n    o.value=i; o.textContent=p.name;\n    sel.appendChild(o);\n  });\n  sel.value = 2; // x^3 - x - 1\n  const pin = $('#f-prime'), out = $('#f-out'), quick = $('#f-quick');\n  function run(){\n    const P = POLYS[+sel.value];\n    const p = Math.max(2, Math.min(997, +pin.value|0));\n    if(!isPrime(p)){ out.textContent = `${p} is not prime — pick a prime.`; quick.innerHTML=''; return; }\n    const degs = factorDegreesModP(P.coeffs, p);\n    const ram = P.disc !== 0 && (P.disc % p === 0);\n    let msg = `f(x) = ${P.name},  p = ${p}\\n`;\n    if(ram || !degs){\n      msg += `ramified at p (discriminant divisible by ${p}) — not a generic Frobenius.`;\n    } else {\n      msg += `factorisation degrees: ${degs.join(' + ')}\\n`;\n      msg += `cycle shape: ${shapeStr(degs)}`;\n    }\n    out.textContent = msg;\n    // quick survey\n    quick.innerHTML='';\n    let ct = 0, q = 2;\n    while(ct < 15 && q < 200){\n      if(isPrime(q)){\n        const ramq = P.disc !== 0 && (P.disc % q === 0);\n        let s;\n        if(ramq){ s = document.createElement('span'); s.className='chip ram'; s.textContent=`${q}:ram`; }\n        else {\n          const ds = factorDegreesModP(P.coeffs, q);\n          s = document.createElement('span');\n          s.className = 'chip ' + (ds.length===P.coeffs.length-1?'split':(ds.length===1?'inert':'partial'));\n          s.textContent = `${q}:${ds.join(',')}`;\n        }\n        quick.appendChild(s);\n        ct++;\n      }\n      q++;\n    }\n  }\n  sel.addEventListener('change', run);\n  pin.addEventListener('input', run);\n  pin.addEventListener('keyup', e=>{ if(e.key==='Enter') run(); });\n  run();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"f-poly\">polynomial:</label>\n    <select id=\"f-poly\"></select>\n    <label for=\"f-prime\">prime $p$:</label>\n    <input id=\"f-prime\" type=\"number\" min=\"2\" max=\"997\" value=\"7\" style=\"width:5em\">\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "f-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <span class=\"small\">first 15 primes:</span>\n    <span id=\"f-quick\"></span>\n  </div>"
-              }
-            ]
-          }
+          "html": "<section id=\"factoring\">\n<h2>2. Factors modulo p</h2>\n<p>We reduce the coefficients of $h$ modulo a prime $p$ and write $h$ as a product of irreducible polynomials with coefficients in $\\mathbb F_p=\\{0,1,\\dots,p-1\\}$. The degrees of the factors form the <strong>type</strong> of $h$ at $p$. For example $x^2-5$ has the type $1+1$ if $5$ is a square modulo $p$, and the type $2$ if not.</p>\n<p>We leave out the primes $p$ that divide the <a href=\"./algebraic-number-theory.html#discriminant\">discriminant</a> $\\prod_{i\\lt j}(\\alpha_i-\\alpha_j)^2$ of $h$. These are the primes for which $h$ modulo $p$ has a factor twice. There are only finitely many of them.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-factor"
-        },
-        {
-          "type": "raw",
-          "html": "<p>Here is a microscopic preview of how a single Frobenius cycle is born. Take $f(x) = \\Phi_5(x) = x^4 + x^3 + x^2 + x + 1$ and the prime $p = 2$. The Frobenius element acts on the roots $\\zeta_5, \\zeta_5^2, \\zeta_5^3, \\zeta_5^4$ by $\\zeta \\mapsto \\zeta^2$, which on exponents is multiplication by $2$ inside $(\\mathbb{Z}/5)^\\times$. The clock below visualises that exponent action: the orbit of $1$ under multiplication-by-$2$ mod $5$ is $1 \\to 2 \\to 4 \\to 3 \\to 1$, a single 4-cycle. Equivalently $\\mathrm{ord}_5(2) = 4$, so $\\Phi_5 \\bmod 2$ is irreducible of degree $4$ — a clean instance of the cyclotomic reciprocity recipe expanded in §7.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "modular-arithmetic-clock",
+          "slug": "frobenius-planes",
           "params": {
-            "widgetId": "w-frob-mult-clock",
-            "title": "Multiplication mod 5: Frobenius cycle shape",
-            "hint": "cycle structure of $a \\mapsto x \\cdot a$ in $(\\mathbb{Z}/5)^\\times$ matches the Frobenius cycle pattern",
-            "kind": "multiplication",
-            "params": {
-              "n": 5,
-              "a": 2
-            }
+            "widgetId": "w-fr-factor",
+            "title": "Break it into factors",
+            "hint": "choose the polynomial and the prime",
+            "figure": "factor",
+            "controls": "<div class=\"row\" id=\"fa-k\" role=\"group\" aria-label=\"The polynomial\"><button type=\"button\" data-v=\"five\">$x^2-5$</button><button type=\"button\" data-v=\"cubic\">$x^3-x-1$</button><button type=\"button\" data-v=\"eighth\">$x^4+1$</button></div><div class=\"row\"><label for=\"fa-p\">$p$</label><input id=\"fa-p\" type=\"range\" min=\"0\" max=\"17\" step=\"1\" value=\"2\" aria-label=\"The prime, one of the first 18\"><span id=\"fa-p-v\" class=\"small\"></span></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-frob-mult-clock"
         },
         {
           "type": "raw",
@@ -105,7 +48,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<p>So $x^4+1$ is irreducible over $\\mathbb Q$, but it factors modulo every prime. This is not an accident. It is a fact about the group $G$. We need two steps to see it: the prime ideals over $p$, and a special element of $G$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -114,15 +65,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"splitting\">\n<h2>3. Splitting types: completely split, inert, partially split</h2>\n<p>Before we name the group-theoretic reason, let us name the patterns. For an unramified rational prime $p$ in a Galois extension $K/\\mathbb{Q}$ of degree $n=[K:\\mathbb{Q}]$, the factorisation\n$$ p\\,\\mathcal{O}_K \\;=\\; \\mathfrak{P}_1\\,\\mathfrak{P}_2\\cdots \\mathfrak{P}_r, \\qquad f := [\\mathcal{O}_K/\\mathfrak{P}_i : \\mathbb{F}_p], \\qquad r f = n $$\nhas every prime sharing the same residue degree $f$: in a Galois extension the Galois group $G$ permutes the primes above $p$ transitively, so $r$ and $f$ are the same for all $i$. The pair $(r,f)$ with $rf=n$ is the <strong>splitting type</strong> of $p$ in $K$.</p>\n\n<p>Three qualitative cases, each with its own name and flavour:</p>\n<ul>\n  <li><strong>Completely split:</strong> $r=n,\\ f=1$. The polynomial $\\bar f(x)$ factors into $n$ distinct linear factors over $\\mathbb{F}_p$; cycle shape $(1,1,\\dots,1)$. Frobenius is the identity.</li>\n  <li><strong>Inert:</strong> $r=1,\\ f=n$. The prime $p$ stays prime in $\\mathcal{O}_K$; $\\bar f(x)$ is irreducible of degree $n$; cycle shape $(n)$. Frobenius is an $n$-cycle, of order $n$ in $G$.</li>\n  <li><strong>Partially split:</strong> $1 < r < n$, any intermediate shape compatible with $rf=n$.</li>\n  <li><strong>Ramified:</strong> one or more $e_i>1$, i.e. $p\\mid\\operatorname{disc}(f)$. The cycle-shape dictionary breaks; a finite set of exceptional primes.</li>\n</ul>\n\n<div class=\"note\">A useful mnemonic: completely split primes are the \"visible\" primes — they carry no Galois twist, so the field $K$ looks, at those primes, just like copies of $\\mathbb{F}_p$. Inert primes are the most \"twisted\" — the full Galois action at $p$ is realised by a single Frobenius generator of order $n$.</div>\n\n"
+          "html": "<section id=\"splitting\">\n<h2>3. The prime ideals over p</h2>\n<p>Let $\\mathcal O_K$ be the <a href=\"./algebraic-number-theory.html\">ring of integers</a> of $K$. A prime $p$ need not stay prime there. The ideal $(p)$ is a product of prime ideals, for example $(5)=(2+i)(2-i)$ in $\\mathbb Z[i]$. For a prime ideal $\\mathfrak P$ that contains $p$, the field $\\mathcal O_K/\\mathfrak P$ is finite. It has $p^f$ elements, and $f$ is called the <strong>residue degree</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $K$ be a Galois extension of $\\mathbb Q$ of degree $n$. Then the group $G$ can carry each prime ideal over $p$ to each other one. So all of them have the same residue degree $f$ and the same exponent $e$:\n<p style=\"text-align:center\">$\\displaystyle (p)=(\\mathfrak P_1\\cdots\\mathfrak P_r)^e,\\qquad e\\,f\\,r=n.$</p></div>\n<p><strong>Proof of the first sentence.</strong> Suppose that $\\mathfrak Q$ is none of the ideals $\\sigma(\\mathfrak P)$, $\\sigma\\in G$. By the Chinese remainder theorem there is an $x\\in\\mathfrak Q$ with $x\\equiv1$ modulo all $\\sigma(\\mathfrak P)$. The product of all $\\sigma(x)$, $\\sigma\\in G$, is a whole number in $\\mathfrak Q$, so it is divisible by $p$ and lies in $\\mathfrak P$. Then one of the factors $\\sigma(x)$ lies in $\\mathfrak P$, so $x\\in\\sigma^{-1}(\\mathfrak P)$. This is a contradiction. $\\square$</p>\n<p>The number $e$ is larger than $1$ only for finitely many primes. They are called <strong>ramified</strong>. The other primes have names too: $p$ <strong>splits completely</strong> if $r=n$, and $p$ is <strong>inert</strong> if $r=1$ and $f=n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fr-splitting-types",
+          "slug": "frobenius-planes",
           "params": {
-            "widgetId": "w-fr-splitting",
-            "title": "Splitting types: split, inert, partially split",
-            "hint": "pick (r,f) with rf=n; Frobenius is r f-cycles"
+            "widgetId": "w-fr-above",
+            "title": "Count the prime ideals",
+            "hint": "choose the field and the prime; each frame is a prime ideal",
+            "figure": "above",
+            "controls": "<div class=\"row\" id=\"ab-k\" role=\"group\" aria-label=\"The field\"><span class=\"small\">the field of</span><button type=\"button\" data-v=\"cubic\">$x^3-x-1$</button><button type=\"button\" data-v=\"radical\">$x^3-2$</button><button type=\"button\" data-v=\"eighth\">$x^4+1$</button></div><div class=\"row\"><label for=\"ab-p\">$p$</label><input id=\"ab-p\" type=\"range\" min=\"0\" max=\"17\" step=\"1\" value=\"2\" aria-label=\"The prime, one of the first 18\"><span id=\"ab-p-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -130,28 +87,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-fr-splitting"
-        },
-        {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>For $x^3-x-1$ the type and the numbers $r,f$ belong together:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>type of $x^3-x-1$</th><th>$f$</th><th>$r$</th></tr></thead>\n<tbody>\n<tr><th>$1+1+1$</th><td>$1$</td><td>$6$</td></tr>\n<tr><th>$1+2$</th><td>$2$</td><td>$3$</td></tr>\n<tr><th>$3$</th><td>$3$</td><td>$2$</td></tr>\n</tbody></table>\n<p>In general, let $p$ be a prime that does not divide the discriminant of the polynomial. Then $e=1$, and the roots modulo $p$ generate the field $\\mathcal O_K/\\mathfrak P$. A root of a factor of degree $d$ generates the field with $p^d$ elements. So the residue degree is the least common multiple of the degrees of the factors.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quadratic-reciprocity.html#reciprocity\">Quadratic reciprocity</a> · Quadratic reciprocity law</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
         },
         {
           "type": "quiz",
@@ -160,7 +101,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./frobenius-and-reciprocity.html#frobenius\">Frobenius and reciprocity</a> · Frobenius elements</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -169,94 +130,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"frobenius\">\n<h2>4. The Frobenius element</h2>\n<p>Cycle shapes look combinatorial, but they are group-theoretic. Here is the bridge. Inside the ring of integers $\\mathcal{O}_K$ of the splitting field, the rational prime $p$ factors as a product of prime ideals:\n$$ p\\,\\mathcal{O}_K \\;=\\; \\mathfrak{P}_1 \\mathfrak{P}_2 \\cdots \\mathfrak{P}_r^{e}, $$\nand at each unramified prime $\\mathfrak{P}$ the residue field $\\mathcal{O}_K/\\mathfrak{P}$ is a finite extension of $\\mathbb{F}_p$. The <strong>Frobenius</strong> at $\\mathfrak{P}$ is the unique element $\\mathrm{Frob}_\\mathfrak{P} \\in G$ satisfying\n$$ \\mathrm{Frob}_\\mathfrak{P}(x) \\equiv x^p \\pmod{\\mathfrak{P}} \\quad \\text{for all } x \\in \\mathcal{O}_K. $$\n</p>\n\n<p>Changing $\\mathfrak{P}$ to a different prime above $p$ conjugates the Frobenius element by an element of $G$. So, for each unramified rational prime $p$, we get a well-defined <strong>conjugacy class</strong>\n$$ \\mathrm{Frob}_p \\;\\subset\\; G. $$\n</p>\n\n<div class=\"ok\">The cycle shape of $\\mathrm{Frob}_p$ acting on the roots of $f$ (as an element of $S_n$ via its permutation action on the $\\alpha_i$) <strong>equals</strong> the cycle shape $(d_1,\\dots,d_r)$ of the factorisation $\\bar f \\bmod p$. Same fingerprint, two different sources.</div>\n\n<p>The finite set of <em>ramified</em> primes (those dividing $\\operatorname{disc}(f)$, together with ramification of $K/\\mathbb{Q}$) is exceptional and does not get a conjugacy class; they are the \"bad reduction\" primes for the story.</p>\n\n<h3>Visual: permutations of the roots</h3>\n"
+          "html": "<section id=\"frobenius\">\n<h2>4. The Frobenius element</h2>\n<p>In a finite field with $p^f$ elements we have $(x+y)^p=x^p+y^p$, because all other terms are divisible by $p$. So $x\\mapsto x^p$ is an automorphism, the <strong>Frobenius map</strong>. The elements except $0$ are the powers of one element $g$. What does the Frobenius map do with them? If we apply it again and again, we come back to the start after some steps. The elements that we meet form a cycle, and their number is the length of the cycle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-frob",
-          "slug": "button-stepper",
+          "slug": "frobenius-planes",
           "params": {
-            "widgetId": "w-frob",
-            "title": "Frobenius as a permutation",
-            "hint": "cycle shape $\\leftrightarrow$ factorisation",
-            "svgId": "frob-svg",
-            "viewBox": "0 0 620 240",
-            "readoutId": "frob-out",
-            "buttons": [
-              {
-                "label": "(3) — 3-cycle, cubic stays irreducible",
-                "dataAttr": {
-                  "name": "data-key",
-                  "value": "a"
-                },
-                "className": "active"
-              },
-              {
-                "label": "(2,1) — transposition, deg 2 × deg 1",
-                "dataAttr": {
-                  "name": "data-key",
-                  "value": "b"
-                }
-              },
-              {
-                "label": "(1,1,1) — identity, fully split",
-                "dataAttr": {
-                  "name": "data-key",
-                  "value": "c"
-                }
-              }
-            ],
-            "layout": [
-              {
-                "kind": "row",
-                "label": "pick:",
-                "buttons": [
-                  {
-                    "label": "(3) — 3-cycle, cubic stays irreducible",
-                    "dataAttr": {
-                      "name": "data-key",
-                      "value": "a"
-                    },
-                    "className": "active"
-                  },
-                  {
-                    "label": "(2,1) — transposition, deg 2 × deg 1",
-                    "dataAttr": {
-                      "name": "data-key",
-                      "value": "b"
-                    }
-                  },
-                  {
-                    "label": "(1,1,1) — identity, fully split",
-                    "dataAttr": {
-                      "name": "data-key",
-                      "value": "c"
-                    }
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "frob-svg",
-                "viewBox": "0 0 620 240",
-                "width": 620,
-                "height": 240
-              },
-              {
-                "kind": "readout",
-                "id": "frob-out"
-              }
-            ],
-            "bodyScript": "  const svg = $('#frob-svg'), out = $('#frob-out');\n  // three root positions\n  const R = [[160,130],[310,80],[460,130]];\n  const LABELS = ['α₁','α₂','α₃'];\n  const PERMS = {\n    a: {name:'3-cycle',    perm:[1,2,0], factorisation:'f̄(x) irreducible of degree 3'},\n    b: {name:'transposition', perm:[1,0,2], factorisation:'f̄(x) = (deg 2) · (deg 1)'},\n    c: {name:'identity',   perm:[0,1,2], factorisation:'f̄(x) = (x−r₁)(x−r₂)(x−r₃), three linear'},\n  };\n  let key = 'a';\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    for(let i=0;i<3;i++) drawNode(svg, R[i][0], R[i][1], LABELS[i], {r:22, stroke:'var(--blue)'});\n    const P = PERMS[key];\n    for(let i=0;i<3;i++){\n      const j = P.perm[i];\n      if(i===j){\n        // loop\n        const [x,y] = R[i];\n        ensureArrow(svg,'frob-fix','var(--green)');\n        const d = `M ${x-12} ${y-26} C ${x-40} ${y-70}, ${x+40} ${y-70}, ${x+12} ${y-26}`;\n        svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--green)','stroke-width':1.6,'marker-end':'url(#frob-fix)'}));\n      } else {\n        const curve = (i<j)?32:-32;\n        drawArrow(svg, R[i], R[j], {\n          color:'var(--yellow)', curve, markerId:'frob-'+key+'-'+i,\n          pad1:24, pad2:26, width:1.8\n        });\n      }\n    }\n    // caption + shape\n    const shape = cycleShapeFromPerm(P.perm);\n    const t = SVG('text',{x:310,y:210,'text-anchor':'middle','font-size':13,fill:'var(--yellow)','font-style':'italic'});\n    t.textContent = `cycle shape = ${shapeStr(shape)}`;\n    svg.appendChild(t);\n    out.textContent = `Frobenius type: ${P.name}\\n${P.factorisation}`;\n  }\n  function cycleShapeFromPerm(p){\n    const n = p.length; const seen = new Array(n).fill(false); const cycs = [];\n    for(let i=0;i<n;i++){\n      if(seen[i]) continue;\n      let j = i, L = 0;\n      while(!seen[j]){ seen[j]=true; j=p[j]; L++; }\n      cycs.push(L);\n    }\n    cycs.sort((a,b)=>b-a);\n    return cycs;\n  }\n  document.querySelectorAll('#w-frob button').forEach(b => b.addEventListener('click', () => {\n    document.querySelectorAll('#w-frob button').forEach(x => x.classList.remove('active'));\n    b.classList.add('active');\n    key = b.getAttribute('data-key');\n    render();\n  }));\n  render();"
+            "widgetId": "w-fr-orbit",
+            "title": "Raise to the power p, again and again",
+            "hint": "click an element",
+            "figure": "orbit",
+            "controls": "<div class=\"row\" id=\"or-q\" role=\"group\" aria-label=\"The field\"><span class=\"small\">number of elements</span><button type=\"button\" data-v=\"8\">8</button><button type=\"button\" data-v=\"9\">9</button><button type=\"button\" data-v=\"16\">16</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-frob"
+          "type": "raw",
+          "html": "<p>The elements of one cycle are the roots of one irreducible polynomial over $\\mathbb F_p$. Indeed, if $h(x)=0$ and $h$ has coefficients in $\\mathbb F_p$, then $h(x^p)=h(x)^p=0$. On the other hand, the product of all $(t-y)$ for $y$ in one cycle does not change under the Frobenius map, so its coefficients lie in $\\mathbb F_p$.</p>\n<p>So the Frobenius map on the roots of $h$ modulo $p$ has cycles whose lengths are the degrees of the factors. Now we lift this map to $K$.</p>\n<div class=\"ok\"><strong>Theorem and definition.</strong> Let $p$ be not ramified in $K$, and let $\\mathfrak P$ be a prime ideal over $p$. There is exactly one element $\\sigma\\in G$ with\n<p style=\"text-align:center\">$\\displaystyle \\sigma(x)\\equiv x^p\\pmod{\\mathfrak P}\\qquad\\text{for all }x\\in\\mathcal O_K.$</p>\nIt is called the <strong>Frobenius element</strong> $\\mathrm{Frob}_{\\mathfrak P}$. Its order is the residue degree $f$.</div>\n<p>We prove this in the next section. For another prime ideal $\\tau(\\mathfrak P)$ over $p$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathrm{Frob}_{\\tau(\\mathfrak P)}=\\tau\\,\\mathrm{Frob}_{\\mathfrak P}\\,\\tau^{-1}.$</p>\n<p>To check it, put $\\tau^{-1}(x)$ into the congruence and apply $\\tau$. So a prime $p$ gives a whole <strong>conjugacy class</strong> in $G$, the set of all $\\tau\\sigma\\tau^{-1}$ with $\\tau\\in G$. We write $\\mathrm{Frob}_p$ for it. If $G$ is commutative, it is a single element.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $p$ does not divide the discriminant of $h$, then the lengths of the cycles of $\\mathrm{Frob}_p$ on the roots $\\alpha_1,\\dots,\\alpha_n$ are the degrees of the factors of $h$ modulo $p$.</div>\n<p><strong>Proof.</strong> The roots stay different modulo $\\mathfrak P$. So $\\mathrm{Frob}_{\\mathfrak P}$ permutes them in the same way as $x\\mapsto x^p$ permutes the roots of $h$ modulo $p$. $\\square$</p>\n<p>This explains $x^4+1$. Each element of $(\\mathbb Z/8)^\\times$ has the order $1$ or $2$. So there are no cycles of length $4$, and $x^4+1$ is irreducible modulo no prime $p\\ne2$. For $p=2$ we have $x^4+1=(x+1)^4$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "frobenius-element",
+          "html": "<div class=\"quiz\" data-concept=\"frobenius-element\"></div>"
         },
         {
           "type": "raw",
@@ -272,20 +178,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#frobenius-and-pi1\">The étale fundamental group</a> · Frobenius generates $\\pi_1^{\\acute{e}t}(\\Spec\\,\\mathbb{F}_q)$</div>\n    <div><a href=\"./frobenius-and-reciprocity.html#chebotarev\">Frobenius and reciprocity</a> · Chebotarev density</div>\n    <div><a href=\"./frobenius-and-reciprocity.html#decomposition\">Frobenius and reciprocity</a> · Decomposition and inertia groups</div>\n    <div><a href=\"./frobenius-and-reciprocity.html#splitting\">Frobenius and reciprocity</a> · Splitting types: split, inert, ramified</div>\n    <div><a href=\"./galois-representations.html#frob\">Galois representations</a> · Frobenius traces and compatibility</div>\n    <div><a href=\"./quadratic-reciprocity.html#reciprocity\">Quadratic reciprocity</a> · Quadratic reciprocity law</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./etale-fundamental-group.html#frobenius-and-pi1\">The étale fundamental group</a> · Frobenius generates $\\pi_1^{\\acute{e}t}(\\Spec\\,\\mathbb{F}_q)$</div>\n    <div><a href=\"./frobenius-and-reciprocity.html#chebotarev\">Frobenius and reciprocity</a> · Chebotarev density</div>\n    <div><a href=\"./frobenius-and-reciprocity.html#decomposition\">Frobenius and reciprocity</a> · Decomposition and inertia groups</div>\n    <div><a href=\"./galois-representations.html#frob\">Galois representations</a> · Frobenius traces and compatibility</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "frobenius-element",
-          "html": "<div class=\"quiz\" data-concept=\"frobenius-element\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -294,15 +195,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"decomposition\">\n<h2>5. Decomposition and inertia groups</h2>\n<p>Frobenius did not fall out of the sky — it came from a subgroup. Fix a prime $\\mathfrak{P}\\subset\\mathcal{O}_K$ above $p$. Its <strong>decomposition group</strong> is the stabiliser\n$$ D(\\mathfrak{P}) \\;=\\; \\{\\, \\sigma \\in G : \\sigma(\\mathfrak{P}) = \\mathfrak{P}\\,\\} \\;\\le\\; G. $$\nBy the orbit–stabiliser theorem, $|D(\\mathfrak{P})| = |G|/r = ef$, where $r$ is the number of primes above $p$, $e$ is the ramification index, and $f$ is the residue degree. Every $\\sigma\\in D(\\mathfrak{P})$ descends to an automorphism of the residue field $\\mathcal{O}_K/\\mathfrak{P}$ over $\\mathbb{F}_p$, giving a natural map\n$$ \\pi_\\mathfrak{P}:\\ D(\\mathfrak{P}) \\;\\to\\; \\Gal\\!\\left((\\mathcal{O}_K/\\mathfrak{P})/\\mathbb{F}_p\\right) \\;\\cong\\; \\mathbb{Z}/f. $$\nThe kernel $I(\\mathfrak{P}) = \\ker \\pi_\\mathfrak{P}$ is the <strong>inertia subgroup</strong> at $\\mathfrak{P}$, of order $e$.</p>\n\n<p>Putting the two together yields a short exact sequence\n$$ 1 \\to I(\\mathfrak{P}) \\to D(\\mathfrak{P}) \\xrightarrow{\\ \\pi_\\mathfrak{P}\\ } \\Gal(\\mathbb{F}_{p^f}/\\mathbb{F}_p) \\to 1. $$\nAt an <em>unramified</em> prime $I(\\mathfrak{P})$ is trivial and $\\pi_\\mathfrak{P}$ is an isomorphism, so $D(\\mathfrak{P})$ is cyclic of order $f$. The <strong>Frobenius element</strong> $\\mathrm{Frob}_\\mathfrak{P}$ is exactly the preimage under $\\pi_\\mathfrak{P}$ of the $p$-power map $x\\mapsto x^p$ — the canonical generator of the residue-field Galois group. Conjugating by $g\\in G$ sends $\\mathfrak{P}$ to $g\\mathfrak{P}$ and carries $D(\\mathfrak{P})\\to D(g\\mathfrak{P})$, so changing the prime above $p$ conjugates both $D$ and Frobenius; only the conjugacy class $\\mathrm{Frob}_p\\subset G$ is canonical.</p>\n\n<div class=\"ok\">Summary: $D(\\mathfrak{P})$ is the local Galois group at $\\mathfrak{P}$, $I(\\mathfrak{P})$ measures ramification, and the quotient $D/I$ is the place where Frobenius lives. Cycle shapes, residue degrees, and decomposition subgroups are three views of the same data.</div>\n\n"
+          "html": "<section id=\"decomposition\">\n<h2>5. The elements that keep an ideal</h2>\n<p>The group $G$ permutes the prime ideals over $p$. Which elements keep one of them? We take $K=\\mathbb Q(\\sqrt[3]2,\\sqrt{-3})$. Its group $S_3$ permutes the three roots of $x^3-2$. The figure writes $(1\\,2)$ for the permutation that exchanges the first two roots, and $(1\\,2\\,3)$ for $1\\to2\\to3\\to1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "fr-decomposition",
+          "slug": "frobenius-planes",
           "params": {
-            "widgetId": "w-fr-decomp",
-            "title": "Decomposition and inertia groups",
-            "hint": "set e, f, r; the tower and the SES 1→I→D→ℤ/f→1"
+            "widgetId": "w-fr-move",
+            "title": "Permute the prime ideals",
+            "hint": "choose the prime and an element $\\sigma$",
+            "figure": "move",
+            "controls": "<div class=\"row\" id=\"mo-p\" role=\"group\" aria-label=\"The prime\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"5\">5</button><button type=\"button\" data-v=\"7\">7</button><button type=\"button\" data-v=\"31\">31</button><button type=\"button\" data-v=\"2\">2</button></div><div class=\"row\" id=\"mo-s\" role=\"group\" aria-label=\"The element of the group\"><span class=\"small\">$\\sigma$</span><button type=\"button\" data-v=\"e\">$1$</button><button type=\"button\" data-v=\"a\">$(1\\,2)$</button><button type=\"button\" data-v=\"b\">$(1\\,3)$</button><button type=\"button\" data-v=\"c\">$(2\\,3)$</button><button type=\"button\" data-v=\"r\">$(1\\,2\\,3)$</button><button type=\"button\" data-v=\"s\">$(1\\,3\\,2)$</button></div>"
           }
         },
         {
@@ -310,20 +217,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-fr-decomp"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>decomposition group</strong> of $\\mathfrak P$ is $D=\\{\\sigma\\in G:\\sigma(\\mathfrak P)=\\mathfrak P\\}$. The <strong>inertia group</strong> $I$ contains the $\\sigma\\in D$ that act on $\\mathcal O_K/\\mathfrak P$ as the identity.</div>\n<p>The group carries $\\mathfrak P$ to $r$ different ideals. So $D$ has $\\frac nr=ef$ elements. Each $\\sigma\\in D$ gives an automorphism of the finite field $\\mathcal O_K/\\mathfrak P$. The automorphisms of this field form a cyclic group with $f$ elements, and the Frobenius map generates it.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The homomorphism $D\\to\\operatorname{Aut}(\\mathcal O_K/\\mathfrak P)$ is surjective, and its kernel is $I$. So $D/I$ is cyclic of order $f$, and $I$ has $e$ elements.</div>\n<p><strong>Proof.</strong> We choose $a\\in\\mathcal O_K$ such that its class generates the field $\\mathcal O_K/\\mathfrak P$ over $\\mathbb F_p$, and such that $a\\in\\sigma(\\mathfrak P)$ for all $\\sigma\\notin D$. This is possible by the Chinese remainder theorem. The polynomial $h(t)=\\prod_{\\sigma\\in G}(t-\\sigma(a))$ has whole coefficients, and $a$ is a root. So modulo $\\mathfrak P$ also $a^p$ is a root of $h$, and there is a $\\sigma$ with $\\sigma(a)\\equiv a^p$ modulo $\\mathfrak P$. This is not $0$. If $\\sigma\\notin D$, then also $\\sigma^{-1}\\notin D$, so $a\\in\\sigma^{-1}(\\mathfrak P)$ and $\\sigma(a)\\in\\mathfrak P$, a contradiction. So $\\sigma\\in D$, and it acts as the Frobenius map, because $a$ generates the field. $\\square$</p>\n<p>In this proof we assumed that the class of $a$ is not $0$. For $f=1$ we take $a\\equiv1$. If $p$ is not ramified, then $I=\\{1\\}$, and $D$ is isomorphic to the cyclic group of the finite field. The element of $D$ that belongs to $x\\mapsto x^p$ is the Frobenius element. This proves the theorem of the last section.</p>\n<p>For $p=2$ in the figure there is only one ideal, and $D=G$. Here $e=3$ and $f=2$, and $I$ consists of $1$ and the two elements of order $3$. The quotient $D/I$ has two elements.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n    <li><a href=\"./galois.html#solvable\">Fundamental theorem of Galois theory</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -332,7 +231,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n    <li><a href=\"./galois.html#solvable\">Fundamental theorem of Galois theory</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -341,45 +252,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"chebotarev\">\n<h2>6. Chebotarev density</h2>\n<p>One Frobenius is a single data point. But the cycle shapes form a <em>statistical</em> pattern across primes. Let $C \\subset G$ be a conjugacy class, and let\n$$ \\pi_C(N) \\;=\\; \\#\\{\\, p \\le N : p \\text{ unramified},\\ \\mathrm{Frob}_p \\subset C \\,\\}. $$\n<strong>Chebotarev's density theorem</strong> says:\n$$ \\frac{\\pi_C(N)}{\\pi(N)} \\;\\to\\; \\frac{|C|}{|G|} \\qquad (N\\to\\infty). $$\nEvery conjugacy class, from every Galois group, gets hit by a positive, explicitly known fraction of primes.</p>\n\n<div class=\"note\">For $f = x^3 - x - 1$, $G = S_3$. Conjugacy classes and sizes: identity (1), transpositions (3), 3-cycles (2). Predicted densities: $1/6$, $3/6=1/2$, $2/6=1/3$. The widget below runs the experiment up to primes $\\le N$; watch the bars settle.</div>\n\n"
+          "html": "<section id=\"chebotarev\">\n<h2>6. How often does each type occur?</h2>\n<p>One prime tells us one conjugacy class. Now we count over many primes. The polynomial $x^4-2$ has a Galois group with $8$ elements, the symmetries of a square whose corners are the four roots.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "frobenius-planes",
           "params": {
-            "widgetId": "w-cheb",
-            "title": "Chebotarev experiment",
-            "hint": "empirical vs. predicted",
-            "svgId": "cheb-svg",
-            "viewBox": "0 0 620 260",
-            "readoutId": "cheb-out",
-            "bodyScript": "  const POLYS = [\n    {name:'x² - 5 (G = ℤ/2)',\n      coeffs:[-5,0,1], disc:20,\n      classes:[{name:'identity (split)', size:1, total:2, match: degs => degs.length===2},\n               {name:'nontrivial (inert)', size:1, total:2, match: degs => degs.length===1}]},\n    {name:'x³ - x - 1 (G = S₃)',\n      coeffs:[-1,-1,0,1], disc:-23,\n      classes:[{name:'identity (1,1,1)', size:1, total:6, match: degs => degs.length===3},\n               {name:'transposition (2,1)', size:3, total:6, match: degs => degs.length===2},\n               {name:'3-cycle (3)', size:2, total:6, match: degs => degs.length===1 && degs[0]===3}]},\n    {name:'x⁴ + 1 (G = V₄)',\n      coeffs:[1,0,0,0,1], disc:256,\n      // V₄ is abelian, so each of its 4 elements is its own conjugacy class.\n      // The three non-identity elements all give cycle shape (2,2), so we display\n      // them as a single cycle-shape bucket of 3 elements (sum of three singleton\n      // class densities, 1/4 each → 3/4 total).\n      classes:[{name:'identity (1,1,1,1)',                       size:1, total:4, match: degs => degs.length===4},\n               {name:'cycle-type (2,2) — 3 elements of V₄', size:3, total:4, match: degs => degs.length===2 && degs[0]===2 && degs[1]===2}]},\n  ];\n  const sel = $('#cheb-poly');\n  POLYS.forEach((p,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=p.name; sel.appendChild(o); });\n  sel.value = 1;\n  const N = $('#cheb-N'), Nval = $('#cheb-Nval'), svg = $('#cheb-svg'), out = $('#cheb-out');\n  function run(){\n    const P = POLYS[+sel.value];\n    const lim = +N.value;\n    Nval.textContent = `N = ${lim}`;\n    const primes = primesUpTo(lim);\n    // count primes in each class, excluding ramified\n    const counts = P.classes.map(()=>0);\n    let goodPrimes = 0;\n    for(const p of primes){\n      if(P.disc !== 0 && P.disc % p === 0) continue;\n      const degs = factorDegreesModP(P.coeffs, p);\n      if(!degs) continue;\n      goodPrimes++;\n      for(let i=0;i<P.classes.length;i++){\n        if(P.classes[i].match(degs)) counts[i]++;\n      }\n    }\n    // draw\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // Bars leave room on the right for the percentages (~170 units at 12 px).\n    const x0 = 200, barMax = 220;\n    const lineY = 20;\n    // headers\n    const hd = SVG('text',{x:10, y:22, 'font-size':12, fill:'var(--mute)'});\n    hd.textContent = 'class';\n    svg.appendChild(hd);\n    const hd2 = SVG('text',{x:x0, y:22, 'font-size':12, fill:'var(--mute)'});\n    hd2.textContent = 'empirical (blue) vs. predicted (yellow outline)';\n    svg.appendChild(hd2);\n    for(let i=0;i<P.classes.length;i++){\n      const C = P.classes[i];\n      const y = 60 + i*55;\n      const pred = C.size / C.total;\n      const emp  = goodPrimes ? counts[i]/goodPrimes : 0;\n      // name\n      const tn = SVG('text',{x:10, y:y+16, 'font-size':13, fill:'var(--ink)'});\n      tn.textContent = C.name;\n      svg.appendChild(tn);\n      // empirical bar\n      svg.appendChild(SVG('rect',{x:x0, y:y+4, width:emp*barMax, height:18, fill:'var(--blue)', rx:3}));\n      // predicted outline\n      svg.appendChild(SVG('rect',{x:x0, y:y, width:pred*barMax, height:26, fill:'none', stroke:'var(--yellow)', 'stroke-dasharray':'4 3', 'stroke-width':1.5, rx:3}));\n      // numbers\n      const tv = SVG('text',{x:x0+barMax+10, y:y+18, 'font-size':12, fill:'var(--mute)'});\n      tv.textContent = `emp ${(emp*100).toFixed(1)}%  ·  pred ${(pred*100).toFixed(1)}%`;\n      svg.appendChild(tv);\n    }\n    out.textContent = `${goodPrimes} unramified primes ≤ ${lim} surveyed for ${POLYS[+sel.value].name}`;\n  }\n  sel.addEventListener('change', run);\n  N.addEventListener('input', run);\n  run();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"cheb-poly\">polynomial:</label>\n    <select id=\"cheb-poly\"></select>\n    <label for=\"cheb-N\">limit $N$:</label>\n    <input type=\"range\" id=\"cheb-N\" min=\"200\" max=\"5000\" step=\"100\" value=\"2000\">\n    <span id=\"cheb-Nval\" class=\"small\"></span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "cheb-svg",
-                "viewBox": "0 0 620 260",
-                "width": 620,
-                "height": 260
-              },
-              {
-                "kind": "readout",
-                "id": "cheb-out"
-              }
-            ]
+            "widgetId": "w-fr-count",
+            "title": "Primes and permutations",
+            "hint": "choose the polynomial and count the primes up to $N$; the yellow lines come from the group",
+            "figure": "count",
+            "controls": "<div class=\"row\" id=\"co-k\" role=\"group\" aria-label=\"The polynomial\"><button type=\"button\" data-v=\"cubic\">$x^3-x-1$</button><button type=\"button\" data-v=\"eighth\">$x^4+1$</button><button type=\"button\" data-v=\"fourth\">$x^4-2$</button></div><div class=\"row\"><label for=\"co-n\">$N$</label><input id=\"co-n\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The bound N, one of 30, 50, 100, 200, 500, 1000, 2000, 5000\"><span id=\"co-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-cheb"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Chebotarev, 1922)<strong>.</strong> Let $C$ be a conjugacy class in $G$. The share of the primes up to $N$ with $\\mathrm{Frob}_p=C$ goes to\n<p style=\"text-align:center\">$\\displaystyle \\frac{|C|}{|G|}\\qquad(N\\to\\infty).$</p></div>\n<p>We do not prove it here. The proof uses the behaviour of <a href=\"./L-functions.html\">L-functions</a> at $s=1$. Three consequences:</p>\n<ul>\n<li>The share of the primes that split completely in $K$ is $\\frac1{|G|}$. For a group with many elements such primes are rare, but there are always infinitely many.</li>\n<li>For $K=\\mathbb Q(\\zeta_m)$ we get the theorem of Dirichlet on primes in arithmetic progressions, as we will see in the next section.</li>\n<li>Let $h$ be irreducible of degree $n\\ge2$. Then there are infinitely many primes for which $h$ has no root modulo $p$. The reason is a small fact about groups: if a finite group moves $n\\ge2$ points and can carry each one to each other one, then some element keeps none of them.</li>\n</ul>\n<p>We can also go in the other direction. If we count the types of a polynomial for many primes, we can guess its Galois group.</p>"
         },
         {
           "type": "raw",
@@ -400,7 +296,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -409,76 +309,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"weak\">\n<h2>7. Weak reciprocity: the abelian miracle</h2>\n<p>When $G$ is abelian, every conjugacy class is a singleton, so $\\mathrm{Frob}_p$ is an honest element of $G$. The abelian reciprocity law is then a stunning statement:</p>\n\n<div class=\"ok\"><strong>Weak reciprocity (abelian case).</strong> If $K/\\mathbb{Q}$ is abelian, there is an integer $N$ (the <em>conductor</em>) such that the map\n$$ p \\;\\longmapsto\\; \\mathrm{Frob}_p \\in G $$\nfactors through $(\\mathbb{Z}/N)^\\times$. That is, the cycle shape of $f$ mod $p$ depends only on a congruence condition on $p$ modulo $N$.</div>\n\n<p>Concrete cases:</p>\n<ul>\n  <li>$f(x) = x^2 - a$. The splitting field is $\\mathbb{Q}(\\sqrt{a})$; $G = \\mathbb{Z}/2$. $\\mathrm{Frob}_p$ equals the Legendre symbol $\\left(\\frac{a}{p}\\right)$. By <a href=\"./quadratic-reciprocity.html\">quadratic reciprocity</a> this depends only on $p \\bmod 4a$.</li>\n  <li>$f(x) = \\Phi_N(x)$, the $N$-th cyclotomic polynomial. The splitting field is $\\mathbb{Q}(\\zeta_N)$; $G = (\\mathbb{Z}/N)^\\times$. Frobenius at $p$ is $p \\bmod N$ itself — the congruence class <em>is</em> the element. The cycle shape at $p$ is a function of the order of $p$ modulo $N$.</li>\n</ul>\n\n<div class=\"note\">Every abelian reciprocity law in number theory is a reformulation of this statement. The extension of the principle to <em>all</em> abelian extensions of number fields is <strong>class field theory</strong>.</div>\n\n<h3>Widget: $x^2 - a$ splitting by $p \\bmod 4a$</h3>\n"
+          "html": "<section id=\"weak\">\n<h2>7. When a congruence decides</h2>\n<p>For $x^2+1$ the rule is short. It splits modulo $p$ if $p\\equiv1$ modulo $4$, and it does not if $p\\equiv3$. So the class of $p$ modulo $4$ decides. For which polynomials is there such a number $m$? In the figure a class $a$ is green if $h$ is a product of factors of degree $1$ for all primes $p\\equiv a$ modulo $m$ up to $5000$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "frobenius-planes",
           "params": {
-            "widgetId": "w-quad",
-            "title": "Splitting of $x^2 - a$",
-            "hint": "green = splits, pink = inert",
-            "readoutId": "q-out",
-            "bodyScript": "  const A_VALS = [2, 3, -1, 5, -3, 6, 7];\n  const sel = $('#q-a'), grid = $('#q-grid'), out = $('#q-out'), mod_el = $('#q-modulus');\n  A_VALS.forEach(a=>{ const o=document.createElement('option'); o.value=a; o.textContent=String(a); sel.appendChild(o);});\n  sel.value = 5;\n  function render(){\n    const a = +sel.value;\n    const modulus = 4*Math.abs(a);\n    mod_el.textContent = `modulus 4|a| = ${modulus}`;\n    grid.innerHTML='';\n    const poly = [-a, 0, 1];\n    const primes = primesUpTo(200).filter(p=>p!==2); // exclude p=2 in this display\n    // group by residue class mod \"modulus\"\n    const cells = [];\n    for(const p of primes){\n      const res = mod(p, modulus);\n      if(poly.slice(0).some(()=>false)){} // noop\n      const ram = (poly[0] === 0) || (mod(a,p) === 0);\n      let chipClass, label;\n      if(ram){ chipClass='ram'; label='ram'; }\n      else {\n        // compute splitting\n        const degs = factorDegreesModP(poly, p);\n        if(!degs){ chipClass='ram'; label='ram'; }\n        else if(degs.length===2){ chipClass='split'; label='split'; }\n        else { chipClass='inert'; label='inert'; }\n      }\n      cells.push({p, res, chipClass, label});\n    }\n    // group by residue class\n    const byRes = new Map();\n    for(const c of cells){\n      if(!byRes.has(c.res)) byRes.set(c.res, []);\n      byRes.get(c.res).push(c);\n    }\n    const sortedRes = [...byRes.keys()].sort((x,y)=>x-y);\n    const wrap = document.createElement('div');\n    const hdr = document.createElement('div'); hdr.className='small';\n    hdr.style.cssText = 'color:var(--mute);margin-bottom:.4rem';\n    hdr.textContent = `primes p ≤ 200, grouped by p mod ${modulus}. If the class is green-only or pink-only, the reciprocity prediction holds.`;\n    wrap.appendChild(hdr);\n    const table = document.createElement('table'); table.className='plain';\n    const theadRow = document.createElement('tr');\n    theadRow.innerHTML = `<th>p mod ${modulus}</th><th>primes in this class</th>`;\n    table.appendChild(theadRow);\n    for(const r of sortedRes){\n      const tr = document.createElement('tr');\n      const t1 = document.createElement('td'); t1.textContent = r; tr.appendChild(t1);\n      const t2 = document.createElement('td');\n      for(const c of byRes.get(r)){\n        const span = document.createElement('span');\n        span.className = 'chip ' + c.chipClass;\n        span.textContent = `${c.p}`;\n        span.title = `${c.p}: ${c.label}`;\n        t2.appendChild(span);\n      }\n      tr.appendChild(t2);\n      table.appendChild(tr);\n    }\n    wrap.appendChild(table);\n    grid.appendChild(wrap);\n    // produce verdict\n    const verdict = [];\n    for(const r of sortedRes){\n      const types = new Set(byRes.get(r).filter(c=>c.chipClass!=='ram').map(c=>c.chipClass));\n      if(types.size>1){ verdict.push(`${r} mixed`); }\n    }\n    out.textContent = verdict.length\n      ? `inhomogeneous residue classes: ${verdict.join(', ')}`\n      : `every residue class is pure: reciprocity holds modulo ${modulus}.`;\n  }\n  sel.addEventListener('change', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"q-a\">radicand $a$:</label>\n    <select id=\"q-a\"></select>\n    <span class=\"small\" id=\"q-modulus\"></span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"grid-wrap\" id=\"q-grid\"></div>"
-              },
-              {
-                "kind": "readout",
-                "id": "q-out"
-              }
-            ]
+            "widgetId": "w-fr-wheel",
+            "title": "Which $m$ decides?",
+            "hint": "choose the polynomial and the number $m$",
+            "figure": "wheel",
+            "controls": "<div class=\"row\" id=\"wh-k\" role=\"group\" aria-label=\"The polynomial\"><button type=\"button\" data-v=\"five\">$x^2-5$</button><button type=\"button\" data-v=\"two\">$x^2-2$</button><button type=\"button\" data-v=\"cubic\">$x^3-x-1$</button></div><div class=\"row\"><label for=\"wh-m\">$m$</label><input id=\"wh-m\" type=\"range\" min=\"3\" max=\"24\" step=\"1\" value=\"7\" aria-label=\"The number m\"><span id=\"wh-m-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-quad"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Widget: cyclotomic Galois group</h3>\n<p>The extension $\\mathbb{Q}(\\zeta_N)/\\mathbb{Q}$ has Galois group canonically isomorphic to $(\\mathbb{Z}/N)^\\times$, and Frobenius at $p$ is literally the element $p \\in (\\mathbb{Z}/N)^\\times$ (for $p \\nmid N$). Select $N$ and see the group laid out with each element coloured by a chosen prime.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-cyc",
-          "slug": "clickable-diagram",
-          "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-cyc",
-            "title": "$(\\mathbb{Z}/N)^\\times$ — the cyclotomic Galois group",
-            "hint": "element = residue class, Frob is identity map",
-            "svgId": "cy-svg",
-            "svgViewBox": "0 0 620 260",
-            "svgWidthAttr": "620",
-            "svgHeightAttr": "260",
-            "svgTitle": "$(\\mathbb{Z}/N)^\\times$ — the cyclotomic Galois group",
-            "outputId": "cy-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"cy-N\">$N$:</label>\n    <select id=\"cy-N\"></select>\n    <label for=\"cy-p\">highlight prime $p$:</label>\n    <input type=\"number\" id=\"cy-p\" value=\"11\" min=\"2\" max=\"200\" style=\"width:5em\">",
-            "scriptBodyLiteral": "(function(){\n  const Ns = [5,7,8,12,15,16];\n  const selN = $('#cy-N'), pin = $('#cy-p'), svg = $('#cy-svg'), out = $('#cy-out');\n  Ns.forEach(n=>{ const o=document.createElement('option'); o.value=n; o.textContent=String(n); selN.appendChild(o); });\n  selN.value = 12;\n  function render(){\n    const N = +selN.value;\n    const pv = +pin.value;\n    // elements of (Z/N)^*\n    const elts = [];\n    for(let k=1;k<N;k++){\n      if(gcd(k,N)===1) elts.push(k);\n    }\n    // layout on a circle\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cx=310, cy=130, R=95;\n    // title\n    const tH = SVG('text',{x:310, y:22, 'text-anchor':'middle', 'font-size':13, fill:'var(--mute)'});\n    tH.textContent = `|(ℤ/${N})×| = ${elts.length},  Frob_p = p mod ${N}`;\n    svg.appendChild(tH);\n    const n = elts.length;\n    let frobRes = null;\n    if(isPrime(pv) && gcd(pv,N)===1) frobRes = mod(pv,N);\n    for(let i=0;i<n;i++){\n      const ang = -Math.PI/2 + 2*Math.PI*i/n;\n      const x = cx + R*Math.cos(ang), y = cy + R*Math.sin(ang);\n      const isFrob = elts[i] === frobRes;\n      drawNode(svg, x, y, String(elts[i]), {r:18, stroke: isFrob?'var(--yellow)':'var(--blue)'});\n    }\n    // describe cycle structure of Frob_p acting on roots of unity — i.e. order of p in (Z/N)*\n    if(frobRes !== null){\n      let ord = 1, curr = frobRes;\n      while(curr !== 1 && ord < N*2){ curr = mod(curr*frobRes, N); ord++; }\n      const phiN = elts.length;\n      const cycles = phiN / ord;\n      out.textContent = `p = ${pv},  Frob_p = ${frobRes} mod ${N}.  order of Frob in G = ${ord}.\\nΦ_${N}(x) mod ${pv} factors as ${cycles} irreducible piece(s), each of degree ${ord}.`;\n    } else {\n      if(!isPrime(pv)) out.textContent = `${pv} is not prime`;\n      else out.textContent = `p = ${pv} divides N = ${N} (ramified).`;\n    }\n  }\n  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; }\n  selN.addEventListener('change', render);\n  pin.addEventListener('change', render);\n  pin.addEventListener('keyup', e=>{ if(e.key==='Enter') render(); });\n  render();\n})();"
-          }
+          "html": "<p>The key is the field $\\mathbb Q(\\zeta_m)$ with $\\zeta_m=e^{2\\pi i/m}$. An automorphism sends $\\zeta_m$ to a power $\\zeta_m^a$ with $a$ prime to $m$, so the Galois group is $(\\mathbb Z/m)^\\times$. Let $p$ be a prime that does not divide $m$. The Frobenius element must satisfy $\\sigma(\\zeta_m)\\equiv\\zeta_m^p$, and the $m$-th roots of $1$ stay different modulo $\\mathfrak P$. So $\\sigma(\\zeta_m)=\\zeta_m^p$:</p>\n<div class=\"ok\"><strong>Theorem.</strong> In $\\mathbb Q(\\zeta_m)$ the Frobenius element of a prime $p$ that does not divide $m$ is the class of $p$ in $(\\mathbb Z/m)^\\times$.</div>\n<p>If $K$ lies in $\\mathbb Q(\\zeta_m)$, we restrict this element to $K$. So the class of $p$ modulo $m$ determines $\\mathrm{Frob}_p$. For example, $\\sqrt5=\\zeta_5-\\zeta_5^2-\\zeta_5^3+\\zeta_5^4$ lies in $\\mathbb Q(\\zeta_5)$. The map $\\zeta_5\\mapsto\\zeta_5^p$ keeps $\\sqrt5$ for $p\\equiv1,4$ and changes its sign for $p\\equiv2,3$. This is a proof of <a href=\"./quadratic-reciprocity.html\">quadratic reciprocity</a> for the number $5$: for an odd prime $p\\ne5$,</p>\n<p style=\"text-align:center\">$\\displaystyle 5\\text{ is a square modulo }p\\iff p\\text{ is a square modulo }5.$</p>\n<div class=\"ok\"><strong>Theorem</strong> (Kronecker and Weber)<strong>.</strong> A Galois extension $K$ of $\\mathbb Q$ lies in some $\\mathbb Q(\\zeta_m)$ exactly if its Galois group is commutative.</div>\n<p>So for a commutative group there is always a number $m$ that decides. For other groups there is none. For example, for $x^3-x-1$ no congruence tells us which primes split completely. <a href=\"./class-field-theory.html\">Class field theory</a> describes in the same way the extensions with a commutative group over any number field.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cyc"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -487,64 +349,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"strong\">\n<h2>8. Strong reciprocity: the non-abelian case</h2>\n<p>For $G$ non-abelian, no congruence condition on $p$ can detect the conjugacy class of $\\mathrm{Frob}_p$ — because the number of conjugacy classes is finite but the field $K$ does <em>not</em> embed into any cyclotomic field. (A theorem of Kronecker–Weber says cyclotomic fields give <em>exactly</em> the abelian extensions.) So weak reciprocity <em>fails</em> outside the abelian world.</p>\n\n<p>The Langlands program replaces the missing congruence condition with an <strong>automorphic object</strong>. The slogan:</p>\n\n<div class=\"ok\"><strong>Strong reciprocity (Langlands flavour).</strong> For every Galois representation $\\rho: G \\to \\mathrm{GL}_n(\\mathbb{C})$ there is an automorphic object $\\pi_\\rho$ (a Dirichlet character, modular form, automorphic representation, …) such that\n$$ \\tr\\rho(\\mathrm{Frob}_p) \\;=\\; a_p(\\pi_\\rho) \\qquad \\text{for every unramified } p. $$\nThe coefficients of $\\pi_\\rho$ are the Frobenius traces.</div>\n\n<h3>Worked example: $x^3-x-1$ and a weight-1 modular form</h3>\n<p>The polynomial $f(x) = x^3 - x - 1$ has Galois group $S_3$ and discriminant $-23$. Its splitting field contains $\\mathbb{Q}(\\sqrt{-23})$, the imaginary quadratic field of class number $3$.</p>\n\n<p>There is a weight-1 cusp form $\\eta(z)\\eta(23z) = q - q^2 - q^3 + q^6 + q^8 - q^{13} - \\cdots = \\sum a_n q^n$ of level $23$ and character $\\left(\\frac{\\cdot}{23}\\right)$, such that for each unramified prime $p \\neq 23$,</p>\n\n<div class=\"note\">$$ a_p \\;=\\; \\begin{cases} 2 & \\text{if }p\\text{ is of the form }x^2+xy+6y^2,\\text{ which happens iff Frob}_p=1\\\\ -1 & \\text{if Frob}_p\\text{ is a 3-cycle}\\\\ 0 & \\text{if Frob}_p\\text{ is a transposition} \\end{cases} $$</div>\n\n<p>Equivalently: $p$ splits completely in the splitting field of $x^3-x-1$ (Frob = identity, cycle shape $(1,1,1)$) iff $p$ is represented by the principal binary quadratic form $x^2+xy+6y^2$ — a single algebraic condition that is neither congruence nor pure shape. The coefficients $a_p$ of that modular form <em>are</em> the Frobenius fingerprints.</p>\n\n"
+          "html": "<section id=\"strong\">\n<h2>8. A law for a group that is not commutative</h2>\n<p>For $x^3-x-1$ we need something else than a congruence. The discriminant is $-23$. We look at the numbers of the form $x^2+xy+6y^2$ and $2x^2+xy+3y^2$. Both <a href=\"./quadratic-forms-genus-theory.html\">quadratic forms</a> have the discriminant $1-4\\cdot6=1-4\\cdot2\\cdot3=-23$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "frobenius-planes",
           "params": {
-            "widgetId": "w-s3",
-            "title": "$S_3$ cycle shape for $x^3-x-1$",
-            "hint": "primes $\\le 100$, coloured by class",
-            "svgId": "s3-svg",
-            "viewBox": "0 0 620 260",
-            "readoutId": "s3-out",
-            "bodyScript": "  const POLY = [-1,-1,0,1]; // x^3 - x - 1\n  const DISC = -23;\n  const svg = $('#s3-svg'), out = $('#s3-out');\n  const primes = primesUpTo(100);\n  // classify each prime\n  const rows = [];\n  let c1 = 0, c2 = 0, c3 = 0, cram = 0;\n  for(const p of primes){\n    if(DISC % p === 0){ rows.push({p, cls:'ram'}); cram++; continue; }\n    const degs = factorDegreesModP(POLY, p);\n    if(!degs){ rows.push({p, cls:'ram'}); cram++; continue; }\n    if(degs.length===3){ rows.push({p, cls:'split', a:2, shape:'(1,1,1)'}); c1++; }\n    else if(degs.length===1 && degs[0]===3){ rows.push({p, cls:'three', a:-1, shape:'(3)'}); c3++; }\n    else { rows.push({p, cls:'trans', a:0, shape:'(2,1)'}); c2++; }\n  }\n  // layout: bar of primes, colour-coded\n  while(svg.firstChild) svg.removeChild(svg.firstChild);\n  const x0 = 30, y0 = 40, cellW = 22, cellH = 22;\n  const perRow = Math.floor((620 - 60) / cellW);\n  const colors = {'split':'var(--green)','trans':'var(--blue)','three':'var(--yellow)','ram':'var(--pink)'};\n  rows.forEach((r,i)=>{\n    const rr = Math.floor(i/perRow), cc = i%perRow;\n    const x = x0 + cc*cellW, y = y0 + rr*cellH;\n    svg.appendChild(SVG('rect',{x, y, width:cellW-2, height:cellH-2, fill:colors[r.cls], rx:3}));\n    const t = SVG('text',{x: x + (cellW-2)/2, y: y + cellH - 8, 'text-anchor':'middle', 'font-size':10, fill:'var(--on-accent)', 'font-weight':600});\n    t.textContent = r.p;\n    svg.appendChild(t);\n  });\n  // legend\n  const leg = [\n    {cls:'split', label:'(1,1,1) · a_p = 2', x:30},\n    {cls:'trans', label:'(2,1) · a_p = 0',   x:210},\n    {cls:'three', label:'(3) · a_p = −1',    x:370},\n    {cls:'ram',   label:'p | 23',            x:520},\n  ];\n  const ry = 220;\n  for(const L of leg){\n    svg.appendChild(SVG('rect',{x:L.x, y:ry, width:16, height:16, fill:colors[L.cls], rx:2}));\n    const t = SVG('text',{x:L.x+22, y:ry+12, 'font-size':12, fill:'var(--ink)'});\n    t.textContent = L.label;\n    svg.appendChild(t);\n  }\n  // summary\n  const total = c1+c2+c3;\n  const pct = x => ((x/total)*100).toFixed(1) + '%';\n  out.textContent =\n    `primes ≤ 100 (unramified): ${total}\\n` +\n    `split (1,1,1): ${c1}  →  ${pct(c1)}   (predicted 16.7%)\\n` +\n    `transposition (2,1): ${c2}  →  ${pct(c2)}   (predicted 50.0%)\\n` +\n    `3-cycle (3): ${c3}  →  ${pct(c3)}   (predicted 33.3%)\\n` +\n    `ramified (p | 23): ${cram}`;",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "s3-svg",
-                "viewBox": "0 0 620 260",
-                "width": 620,
-                "height": 260
-              },
-              {
-                "kind": "readout",
-                "id": "s3-out"
-              }
-            ]
+            "widgetId": "w-fr-form",
+            "title": "Two forms and a cubic",
+            "hint": "move the yellow point; green: three roots modulo $p$, pink: no root, violet: $p=23$",
+            "figure": "form",
+            "controls": "<div class=\"row\" id=\"fo-k\" role=\"group\" aria-label=\"The quadratic form\"><button type=\"button\" data-v=\"main\">$x^2+xy+6y^2$</button><button type=\"button\" data-v=\"other\">$2x^2+xy+3y^2$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-s3"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>What \"strong\" means</h3>\n<p>Weak reciprocity reduces Frobenius to a congruence condition — a purely abelian, finite, and totally combinatorial input. Strong reciprocity widens the vocabulary: the right-hand side of the dictionary is now a modular form, or more generally an automorphic representation. The <em>existence</em> of the match is the deep theorem; the <em>computation</em> of the match in any specific case is a modest miracle worthy of its own widget.</p>\n\n<h3>The full dictionary, schematically</h3>\n"
-        },
-        {
-          "type": "widget",
-          "slug": "fr-dict",
-          "params": {
-            "widgetId": "dict",
-            "title": "",
-            "hint": "",
-            "bodyMarkup": "<div class=\"widget\">\n  <div class=\"hd\"><div class=\"ttl\">Reciprocity dictionary</div></div>\n  <svg id=\"dict-svg\" viewBox=\"0 0 640 240\" width=\"640\" height=\"240\"><title>Reciprocity dictionary</title></svg>\n</div>",
-            "bodyScript": "<script>\n(function(){\n  const svg = $('#dict-svg');\n  // left column: arithmetic side; right column: automorphic side\n  const left = [\n    {y:50,  label:'Galois rep. ρ : G_ℚ → GL_1(ℂ)',     color:'var(--blue)'},\n    {y:115, label:'Galois rep. ρ : G_ℚ → GL_2(ℂ)',     color:'var(--blue)'},\n    {y:180, label:'Galois rep. ρ : G_ℚ → GL_n(ℂ_ℓ)',   color:'var(--blue)'},\n  ];\n  const right = [\n    {y:50,  label:'Dirichlet character χ mod N',           color:'var(--yellow)'},\n    {y:115, label:'weight-1 modular form (Artin case)',    color:'var(--yellow)'},\n    {y:180, label:'cuspidal automorphic rep. of GL_n',     color:'var(--yellow)'},\n  ];\n  // boxes\n  for(const L of left){\n    svg.appendChild(SVG('rect',{x:20,y:L.y-18,width:260,height:34,rx:6,fill:'var(--panel2)',stroke:L.color,'stroke-width':1.4}));\n    const t = SVG('text',{x:150,y:L.y+5,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n    t.textContent = L.label;\n    svg.appendChild(t);\n  }\n  for(const R of right){\n    svg.appendChild(SVG('rect',{x:370,y:R.y-18,width:250,height:34,rx:6,fill:'var(--panel2)',stroke:R.color,'stroke-width':1.4}));\n    const t = SVG('text',{x:495,y:R.y+5,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n    t.textContent = R.label;\n    svg.appendChild(t);\n  }\n  // arrows — two-headed, with label\n  for(let i=0;i<3;i++){\n    ensureArrow(svg, 'dict-r'+i, 'var(--green)');\n    ensureArrow(svg, 'dict-l'+i, 'var(--green)');\n    svg.appendChild(SVG('path',{d:`M 285 ${left[i].y} L 365 ${right[i].y}`, stroke:'var(--green)', 'stroke-width':1.6, fill:'none', 'marker-end':'url(#dict-r'+i+')'}));\n    svg.appendChild(SVG('path',{d:`M 365 ${right[i].y} L 285 ${left[i].y}`, stroke:'var(--green)', 'stroke-width':1.6, fill:'none', 'marker-end':'url(#dict-l'+i+')', 'stroke-dasharray':'0'}));\n  }\n  // column titles\n  const hL = SVG('text',{x:150,y:22,'text-anchor':'middle','font-size':13,fill:'var(--mute)','font-style':'italic'});\n  hL.textContent = 'arithmetic side';\n  svg.appendChild(hL);\n  const hR = SVG('text',{x:495,y:22,'text-anchor':'middle','font-size':13,fill:'var(--mute)','font-style':'italic'});\n  hR.textContent = 'automorphic side';\n  svg.appendChild(hR);\n  // caption\n  const cap = SVG('text',{x:320,y:225,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n  cap.textContent = 'tr ρ(Frob_p)  =  a_p(π)   for almost every p';\n  svg.appendChild(cap);\n})();\n</script>"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "dict"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $p\\ne23$ be a prime.\n<ul>\n<li>$x^3-x-1$ has three roots modulo $p$ exactly if $p=x^2+xy+6y^2$ for whole numbers $x,y$.</li>\n<li>It has no root exactly if $p=2x^2+xy+3y^2$.</li>\n<li>It has one root exactly if $-23$ is not a square modulo $p$.</li>\n</ul></div>\n<p>Behind this is the field $\\mathbb Q(\\sqrt{-23})$. Its <a href=\"./algebraic-number-theory.html#class\">class group</a> has three elements, and the field $K$ of the roots is an extension of degree $3$ of it, the largest one that is commutative and not ramified anywhere. In a product of all numbers $1-q^k$ and $1-q^{23k}$ we see the same law again:</p>\n<p style=\"text-align:center\">$\\displaystyle q\\prod_{k\\ge1}(1-q^k)(1-q^{23k})=q-q^2-q^3+q^6+q^8-q^{13}-\\dots=\\sum_{n\\ge1}a_nq^n.$</p>\n<div class=\"ok\"><strong>Theorem.</strong> For each prime $p\\ne23$ the number of roots of $x^3-x-1$ modulo $p$ is $1+a_p$.</div>\n<p>For example $a_2=a_3=a_{13}=-1$, and there is no root. $a_5=0$, and there is one root. $a_{59}=2$, and there are three. The proof writes the product as half of the difference of two sums:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac12\\sum_{x,y\\in\\mathbb Z}\\Bigl(q^{x^2+xy+6y^2}-q^{2x^2+xy+3y^2}\\Bigr).$</p>\n<p>With $q=e^{2\\pi iz}$ this is a <a href=\"./modular-forms.html\">modular form</a> of weight $1$. It has the symmetry only for the smaller group $\\Gamma_0(23)$, and only up to a sign. For the whole group $\\mathrm{SL}_2(\\mathbb Z)$ there is no such form except $0$. What does it say about Frobenius? The group $S_3$ acts on the plane as the symmetries of a triangle. The trace of a matrix is the number of the corners that stay, minus $1$. So $a_p$ is the trace of $\\mathrm{Frob}_p$.</p>\n<p>This is the pattern of a general law. The <strong>Langlands program</strong> expects: for each representation of a Galois group by complex matrices there is an object from analysis, for example a modular form, whose coefficients are the traces of the Frobenius elements.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>Galois side</th><th>analytic side</th></tr></thead>\n<tbody>\n<tr><th>dimension $1$, for example $x^2-5$</th><td>Dirichlet characters, congruences</td></tr>\n<tr><th>dimension $2$, complex conjugation with determinant $-1$, for example $x^3-x-1$</th><td>modular forms of weight $1$</td></tr>\n<tr><th>elliptic curves over $\\mathbb Q$</th><td>modular forms of weight $2$</td></tr>\n<tr><th>dimension $n$</th><td>automorphic representations</td></tr>\n</tbody></table>\n<p>The first row is the theorem of Kronecker and Weber. The third row is the <a href=\"./modularity-and-flt.html\">modularity theorem</a>. In the second row the law is a theorem. For $S_3$ it follows from class field theory. If complex conjugation has <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> $1$, one expects another kind of functions, the Maass forms, and this is open in general. The last row is open in general too.</p>\n<p>For an elliptic curve the entries of the matrices are $\\ell$-adic numbers, and the trace of $\\mathrm{Frob}_p$ is $p+1$ minus the number of points modulo $p$, except for finitely many $p$.</p>"
         },
         {
           "type": "raw",
@@ -561,11 +389,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./class-field-theory.html#cls\">Class field theory</a> · Idèles and class formations</div>\n    <div><a href=\"./class-field-theory.html#existence\">Class field theory</a> · Takagi existence theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./class-field-theory.html#existence\">Class field theory</a> · Takagi existence theorem</div>\n    <div><a href=\"./class-field-theory.html#cls\">Class field theory</a> · The ideal class group</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -574,7 +406,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ahead\">\n<h2>9. Where this leads</h2>\n<p>The reciprocity dictionary is the organising principle of 20th and 21st century number theory. Three directions to look:</p>\n\n<ul>\n  <li><strong>Galois representations.</strong> Promote $\\rho$ from a finite group's representation to a continuous representation of the absolute Galois group $G_\\mathbb{Q} = \\Gal(\\overline{\\mathbb{Q}}/\\mathbb{Q})$, typically into $\\mathrm{GL}_n$ of a field such as $\\mathbb{Q}_\\ell$. The étale cohomology of a variety $X/\\mathbb{Q}$ supplies a natural infinite family of such representations.</li>\n  <li><strong>L-functions.</strong> Each side of the dictionary has a zeta-type function. Artin $L$-functions on the arithmetic side; Dirichlet, modular, and automorphic $L$-functions on the other. Reciprocity becomes an equality of $L$-functions; the Riemann Hypothesis and its cousins are statements about their zeros.</li>\n  <li><strong>Modularity.</strong> The case $\\dim \\rho = 2$ over $\\mathbb{Q}_\\ell$ is exactly the modularity theorem proved (first for semistable elliptic curves) by the Wiles-Taylor and later generalisations. That is why <a href=\"./elliptic-curves.html\">elliptic curves</a> talk to <a href=\"./upper-half-plane-hyperbolic.html\">modular forms</a>.</li>\n</ul>\n\n<div class=\"note\">The landmarks to build next are <em>Galois representations</em> (continuous ℓ-adic, the correct home for the reciprocity dictionary) and <em>L-functions</em> (the analytic side that makes reciprocity an equality of analytic objects, not just a match of local data). Links to those pages will go in when they are written.</div>\n\n<h3>Reading back across the notebook</h3>\n<p>Frobenius touches everything:</p>\n<ul>\n  <li><a href=\"./galois.html\">Galois theory</a> supplies the group $G$ and its action on roots.</li>\n  <li><a href=\"./algebraic-number-theory.html\">Algebraic number theory</a> gives the prime factorisation in $\\mathcal{O}_K$ and the notion of ramification.</li>\n  <li><a href=\"./quadratic-reciprocity.html\">Quadratic reciprocity</a> is the $\\mathbb{Z}/2$ case.</li>\n  <li><a href=\"./representation-theory.html\">Representation theory</a> turns a Galois group into matrices, the only language in which \"Frobenius trace\" makes sense for higher $n$.</li>\n  <li><a href=\"./p-adic-numbers.html\">$p$-adic numbers</a> are the local completions at a prime where this entire discussion happens one prime at a time.</li>\n</ul>\n</section>\n"
+          "html": "<section id=\"ahead\">\n<h2>9. Where to go next</h2>\n<ul>\n<li><a href=\"./galois-representations.html\">Galois representations</a> let the whole Galois group of $\\mathbb Q$ act on a space. Then the traces of the Frobenius elements belong to infinitely many fields at once.</li>\n<li><a href=\"./class-field-theory.html\">Class field theory</a> is the complete law for commutative groups.</li>\n<li><a href=\"./L-functions.html\">L-functions</a> put all the traces into one function.</li>\n<li><a href=\"./modularity-and-flt.html\">Modularity</a> is the law for elliptic curves. Together with a theorem of Ribet it gives the theorem of Fermat.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -2,7 +2,6 @@
 // ABOUTME: "Your record" (design principle A5): what the service holds about the reader, in plain words, with
 // ABOUTME: delete-one, reset-all and export. In the static site it says so and shows what waits in this browser.
 import { getCollection } from 'astro:content';
-import ServiceMark from '../components/ServiceMark.astro';
 import { siteBar } from '../lib/topic';
 import '../styles/app.css';
 
@@ -34,7 +33,6 @@ const bar = await siteBar('Your record');
 </head>
 <body>
 <Fragment set:html={bar} />
-<ServiceMark />
 <main class="mv-record">
   <h1>Your record</h1>
   <p>

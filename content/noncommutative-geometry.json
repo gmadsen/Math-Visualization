@@ -1,0 +1,339 @@
+{
+  "topic": "noncommutative-geometry",
+  "title": "Noncommutative geometry",
+  "hero": "<section class=\"hero\">\n  <h1>Noncommutative geometry: spaces that have no points</h1>\n  <p class=\"sub\">A space can be replaced by the algebra of its functions. What if the algebra is not commutative? Then there are no points any more, but still bundles, integrals, distances and a dimension, and they answer questions about crystals, groups and particles.</p>\n</section>",
+  "sections": [
+    {
+      "id": "algebras",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"algebras\">\n<h2>1. A space without points</h2>\n<p>What do we need to know about a space? We could list its points. We could also list the continuous functions on it. They can be added and multiplied, so they form an algebra. Does the algebra remember the space?</p>\n<div class=\"note\"><strong>Theorem</strong> (Gelfand and Naimark, 1943). Let $X$ be a compact Hausdorff space. Then $X$ can be recovered from the algebra $C(X)$ of its continuous functions with values in $\\mathbb C$. And each <strong>commutative</strong> <a href=\"./operator-algebras.html#cstar\">C*-algebra</a> with a unit is $C(X)$ for such a space.</div>\n<p>A C*-algebra is an algebra of bounded operators on a Hilbert space that is closed under adjoints and limits. A point $x$ becomes the map $f\\mapsto f(x)$ from the algebra to $\\mathbb C$. The details are on the page about <a href=\"./operator-algebras.html#duality\">operator algebras</a>. So one can translate from geometry to algebra:</p>\n<table class=\"plain\"><thead><tr><th>Space $X$</th><th>Algebra $C(X)$</th></tr></thead><tbody>\n<tr><td>point</td><td>character: a map to $\\mathbb C$ that respects sums, products and the unit</td></tr>\n<tr><td>closed subset</td><td>quotient of the algebra</td></tr>\n<tr><td><a href=\"./k-theory.html#vector-bundles\">vector bundle</a></td><td>finitely generated projective module</td></tr>\n<tr><td>measure of the mass $1$</td><td>state: a positive linear map to $\\mathbb C$ with $1\\mapsto1$</td></tr>\n</tbody></table>\n<p>The right column still makes sense if the algebra is not commutative. Alain Connes made this the start of a subject around 1980. A <strong>noncommutative space</strong> is a C*-algebra, which we treat as if it were the functions on a space. There may be no points at all. But there can still be bundles, integrals, distances and a dimension.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./operator-algebras.html#duality\">Commutative duality and spectra</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-geometry.html#quotients\">Noncommutative geometry</a> · Bad quotients and crossed products</div>\n    <div><a href=\"./noncommutative-geometry.html#distance\">Noncommutative geometry</a> · Spectral triples</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-algebras",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-algebras\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "quotients",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"quotients\">\n<h2>2. Quotients that have too few functions</h2>\n<p>Where do such algebras come from? Often from a quotient. Rotate a circle by the angle $\\theta$, measured in full turns, again and again. The <strong>orbit</strong> of a point is the set of all places that it visits, forward and backward. We would like to study the space of all orbits.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "torus-charts",
+          "params": {
+            "widgetId": "w-orbit",
+            "mode": "orbit",
+            "title": "Does the orbit close?",
+            "hint": "choose one of six rotations and the number of steps; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For rational $\\theta$ the space of orbits is a circle again. For irrational $\\theta$ each orbit is <strong>dense</strong>: it comes near to every point. So a continuous function that is constant on the orbits is constant. The quotient has infinitely many points, but only constant functions. Topology sees nothing.</p>\n<p>The way out is not to identify the points, but to remember that they are equivalent. The smallest example has two points. If we identify them, functions on the quotient are pairs $(c,c)$. Instead, take all $2\\times2$ matrices. The entry $a_{ij}$ belongs to the pair $(i,j)$ of equivalent points. This algebra is not commutative, but it has a single irreducible representation, as it should be for a space with one point.</p>\n<p>In the same way we take the functions on the circle together with a new unitary element that carries out the rotation. This is called a <strong>crossed product</strong>, and it works for all group actions. The same idea, with one entry for each pair of equivalent points, also gives algebras for the leaves of a foliation and for the space of all Penrose tilings.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-quotients",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-quotients\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-geometry.html#torus\">Noncommutative geometry</a> · The noncommutative torus</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "torus",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"torus\">\n<h2>3. The noncommutative torus</h2>\n<p>What do we get for the rotation? Let $V$ be the function $z$ on the circle, and let $U$ be the unitary element of the rotation. Then $UVU^{-1}$ is the rotated function $e^{2\\pi i\\theta}z$. So the algebra is generated by two unitary elements with a single relation:</p>\n$$UV=e^{2\\pi i\\theta}\\,VU.$$\n<p>It is called $A_\\theta$, the <strong>noncommutative torus</strong>. For $\\theta=0$ the elements commute, and $A_0$ is the algebra of the functions on an ordinary torus, with $U=e^{2\\pi ix}$ and $V=e^{2\\pi iy}$. Each element of $A_\\theta$ can be approximated by finite sums $\\sum c_{mn}U^mV^n$, like the Fourier series of a function.</p>\n<p>For a rational $\\theta=\\tfrac pq$ one can realize $U$ and $V$ by $q\\times q$ matrices, and $A_\\theta$ consists of matrix functions on a torus. For irrational $\\theta$ the algebra has no finite-dimensional representations. It is <strong>simple</strong>: it has no closed two-sided ideals except $0$ and itself.</p>\n<p>Physics knows this algebra. For an electron in a crystal and a magnetic field, the shifts along the two directions do not commute, and $\\theta$ is the magnetic flux through a cell. The energy is the operator $H=U+U^{-1}+V+V^{-1}$. Its spectrum is the set of the possible energies. Douglas Hofstadter computed it in 1976, and he found a butterfly. In the figure each row is a rational $\\theta$ with a denominator up to $16$. The blue pieces are the spectrum, for $\\theta=\\tfrac pq$ these are $q$ intervals, called <strong>bands</strong>. Between them are <strong>gaps</strong>. The row of the point is yellow.</p>\n<p>How large is the part of the spectrum below a gap? If $r$ of the $q$ bands lie below, it is $\\tfrac rq$, and this number can be written as $m+n\\theta$ with integers $m$ and $n$. The readout shows the $n$ with the smallest absolute value.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "torus-charts",
+          "params": {
+            "widgetId": "w-butterfly",
+            "mode": "butterfly",
+            "title": "Hofstadter’s butterfly",
+            "hint": "drag the point through the picture, or move it with the arrow keys: up and down to the next row; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For irrational $\\theta$ the spectrum is a <a href=\"./real-analysis.html\">Cantor set</a>. This was known as the problem of the ten martinis, after a prize that Mark Kac offered. Artur Avila and Svetlana Jitomirskaya solved it completely in 2009.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-torus",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-torus\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-geometry.html#trace\">Noncommutative geometry</a> · Projections with irrational trace</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"trace\">\n<h2>4. Dimensions that are not integers</h2>\n<p>On the ordinary torus we can integrate. In $A_\\theta$ this becomes the map</p>\n$$\\tau\\Bigl(\\sum c_{mn}U^mV^n\\Bigr)=c_{00}.$$\n<p>It is a <strong>trace</strong>: a positive linear map with $\\tau(1)=1$ and $\\tau(xy)=\\tau(yx)$. We do not even have a choice.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-trace",
+            "title": "For irrational θ there is only one trace",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "What we must determine",
+                "body": "Let $\\tau$ be any trace on $A_\\theta$. It is continuous. So it is determined by the numbers $\\tau(U^mV^n)$, one for each point $(m,n)$ of a grid.",
+                "svgInner": "<circle cx=\"18\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"78\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"78\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"78\" cy=\"60\" r=\"5\" fill=\"var(--yellow)\" stroke=\"var(--yellow)\"/><circle cx=\"78\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"78\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><text x=\"160\" y=\"54\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">one number per (m, n)</text><text x=\"160\" y=\"78\" font-size=\"13\" text-anchor=\"start\">m across, n up</text>"
+              },
+              {
+                "title": "Conjugate with U",
+                "body": "From $UV=e^{2\\pi i\\theta}VU$ we get $U\\,(U^mV^n)\\,U^{-1}=e^{2\\pi in\\theta}\\,U^mV^n$. A trace does not notice a conjugation, because $\\tau(UxU^{-1})=\\tau(xU^{-1}U)=\\tau(x)$.",
+                "svgInner": "<circle cx=\"18\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"78\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"78\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"78\" cy=\"60\" r=\"5\" fill=\"var(--yellow)\" stroke=\"var(--yellow)\"/><circle cx=\"78\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"78\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"100\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"80\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"40\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"20\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><text x=\"160\" y=\"54\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">τ(U x U<tspan dy=\"-5\" font-size=\"10\">−1</tspan><tspan dy=\"5\">&#8203;</tspan>) = τ(x)</text><text x=\"160\" y=\"78\" font-size=\"13\" text-anchor=\"start\">for every x</text>",
+                "ask": {
+                  "prompt": "Which operation leaves every trace unchanged?",
+                  "options": [
+                    "$x\\mapsto Ux$",
+                    "$x\\mapsto x^2$",
+                    "$x\\mapsto UxU^{-1}$"
+                  ],
+                  "answer": 2,
+                  "why": "This follows from $\\tau(xy)=\\tau(yx)$, with $y=U^{-1}$ moved to the other side."
+                }
+              },
+              {
+                "title": "Only one row is left",
+                "body": "So $(1-e^{2\\pi in\\theta})\\,\\tau(U^mV^n)=0$. For $n\\ne0$ the bracket is not $0$, because $n\\theta$ is not an integer. So $\\tau(U^mV^n)=0$ for $n\\ne0$.",
+                "svgInner": "<circle cx=\"18\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"18\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"18\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"18\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"38\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"58\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"78\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"78\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"78\" cy=\"60\" r=\"5\" fill=\"var(--yellow)\" stroke=\"var(--yellow)\"/><circle cx=\"78\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"78\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"98\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"118\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"60\" r=\"5\" fill=\"var(--blue)\" stroke=\"var(--blue)\"/><circle cx=\"138\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><text x=\"160\" y=\"54\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">0 for all n ≠ 0</text><text x=\"160\" y=\"78\" font-size=\"13\" text-anchor=\"start\">one row is left</text>",
+                "ask": {
+                  "prompt": "Where do we need that $\\theta$ is irrational?",
+                  "options": [
+                    "$e^{2\\pi in\\theta}\\ne1$ for all $n\\ne0$",
+                    "$e^{2\\pi i\\theta}$ is not a real number",
+                    "$U$ and $V$ are unitary"
+                  ],
+                  "answer": 0,
+                  "why": "For $\\theta=\\tfrac pq$ the elements with $n=q$ would survive, and there are more traces."
+                }
+              },
+              {
+                "title": "Only one point is left",
+                "body": "Conjugation with $V$ gives $\\tau(U^mV^n)=0$ for $m\\ne0$ in the same way. So only $\\tau(1)=1$ is left, and $\\tau$ is the map $c_{00}$.",
+                "svgInner": "<circle cx=\"18\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"18\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"18\" cy=\"60\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"18\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"18\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"60\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"38\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"60\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"58\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"78\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"78\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"78\" cy=\"60\" r=\"5\" fill=\"var(--yellow)\" stroke=\"var(--yellow)\"/><circle cx=\"78\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"78\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"60\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"98\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"60\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"118\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"100\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"80\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"60\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"40\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><circle cx=\"138\" cy=\"20\" r=\"3\" fill=\"none\" stroke=\"var(--mute)\"/><text x=\"160\" y=\"54\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">0 except at (0, 0)</text><text x=\"160\" y=\"78\" font-size=\"13\" text-anchor=\"start\">there it is 1</text>",
+                "ask": {
+                  "prompt": "How do we get rid of the powers of $U$ in the last row?",
+                  "options": [
+                    "Conjugate with $U$ once more.",
+                    "Conjugate with $V$.",
+                    "Take adjoints."
+                  ],
+                  "answer": 1,
+                  "why": "$U$ commutes with its own powers and says nothing about them. $V$ does not commute with them."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-trace"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A bundle on a space corresponds to a projection $p$ in the algebra or in matrices over it, an element with $p=p^2=p^*$. On a connected space the trace of $p$ is the dimension of the bundle, an integer. A connected space also has no functions that are projections, except $0$ and $1$. In $A_\\theta$ this is different.</p>\n<div class=\"note\"><strong>Theorem</strong> (Pimsner, Voiculescu, Rieffel, around 1980). Let $\\theta$ be irrational. The traces of the projections in $A_\\theta$ are exactly the numbers $m+n\\theta$ in the interval $[0,1]$, with integers $m,n$. The group $K_0(A_\\theta)$ is $\\mathbb Z^2$.</div>\n<p>The number $\\tfrac rq=m+n\\theta$ of the last figure is such a trace: it belongs to the projection onto all energies below the gap. The set of these numbers also tells the algebras apart. $A_\\theta$ and $A_{\\theta'}$ are isomorphic exactly if $\\theta'=\\pm\\theta$ up to an integer.</p>\n<p><a href=\"./k-theory.html#grothendieck\">K-theory</a> with $K_0$ is therefore the first tool that works for all noncommutative spaces. It is defined by projections alone.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./k-theory.html#grothendieck\">Grothendieck group $K_0$ of an exact category</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-geometry.html#cyclic\">Noncommutative geometry</a> · Cyclic cohomology</div>\n    <div><a href=\"./noncommutative-geometry.html#assembly\">Noncommutative geometry</a> · The Baum–Connes conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-trace",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-trace\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "cyclic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"cyclic\">\n<h2>5. Differential forms without points</h2>\n<p>What replaces differential forms and de Rham cohomology? On a manifold, integrate $f_0\\,df_1\\wedge\\dots\\wedge df_n$. This is a function of $n+1$ elements of the algebra. Connes and, independently, Boris Tsygan kept the rules that such an expression has.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>cyclic cocycle</strong> of the degree $n$ on an algebra $A$ is a map $\\varphi$ of $n+1$ arguments that is linear in each of them, with\n$$\\varphi(a_1,\\dots,a_n,a_0)=(-1)^n\\varphi(a_0,\\dots,a_n)$$\nand\n$$\\sum_{i=0}^{n}(-1)^i\\varphi(\\dots,a_ia_{i+1},\\dots)+(-1)^{n+1}\\varphi(a_{n+1}a_0,a_1,\\dots,a_n)=0.$$</div>\n<p>For $n=0$ these are the maps with $\\varphi(xy)=\\varphi(yx)$, the traces. For the smooth functions on a compact manifold, the periodic form of this theory gives back de Rham homology. So <strong>cyclic cohomology</strong> is the right generalization.</p>\n<p>A cocycle of an even degree gives numbers for projections, namely $\\varphi(p,\\dots,p)$ up to a factor. They depend only on the class of $p$ in $K_0$. This generalizes the <a href=\"./k-theory.html#chern-character\">Chern character</a>.</p>\n<p><strong>Example.</strong> Take the smooth elements of $A_\\theta$, whose coefficients $c_{mn}$ decrease rapidly. On them there are two derivatives: $\\delta_1$ multiplies $U^mV^n$ by $2\\pi im$, and $\\delta_2$ multiplies it by $2\\pi in$. They give a cocycle of the degree $2$:</p>\n$$\\varphi(a,b,c)=\\tfrac1{2\\pi i}\\,\\tau\\bigl(a\\,(\\delta_1b\\,\\delta_2c-\\delta_2b\\,\\delta_1c)\\bigr).$$\n<p>For a smooth projection with the trace $m+n\\theta$ the number $\\varphi(p,p,p)$ is $\\pm n$, an integer. In the quantum Hall effect it is the electric conductance across the sample, in natural units. This explains why the measured value is an integer with high precision, even though the material is not perfect. Klaus von Klitzing discovered the effect in 1980, and Jean Bellissard gave this explanation, after a first one by Thouless and others in 1982.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./k-theory.html#chern-character\">Chern character</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-cyclic",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-cyclic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "distance",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"distance\">\n<h2>6. Measuring distances with an operator</h2>\n<p>Topology is now done with algebras. What about lengths? For this we need more than the algebra.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>spectral triple</strong> consists of an algebra $A$ of operators on a Hilbert space $H$ and a self-adjoint operator $D$ on $H$, in general unbounded, so that $[D,a]=Da-aD$ is bounded for all $a$ in $A$ and $D$ has only eigenvalues of finite multiplicity that tend to infinity in absolute value.</div>\n<p>The main example is a compact Riemannian manifold with a spin structure, with its smooth functions and the <a href=\"./atiyah-singer-index-theorem.html#dirac\">Dirac operator</a>. On a circle this is $D=-i\\tfrac d{dx}$. Then $[D,f]=-if'$, and the norm of this operator is the largest slope of $f$. Connes found that this is enough to compute distances.</p>\n<div class=\"note\"><strong>Distance formula.</strong> The distance of two points $P$ and $Q$ of the manifold is\n$$d(P,Q)=\\sup\\{\\,|f(P)-f(Q)|\\;:\\;\\|[D,f]\\|\\le1\\,\\}.$$</div>\n<p>There is no path in this formula, only functions. So it makes sense for states of an algebra that is not commutative. In the figure the circle has the length $6$, and it is cut open at $P$. The points at $0$ and $6$ are the same, both are $P$. The dashed line is the distance from $P$. A piece of the function is pink if its slope is larger than $1$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "torus-charts",
+          "params": {
+            "widgetId": "w-slope",
+            "mode": "slope",
+            "title": "A distance without a path",
+            "hint": "drag the five yellow points up and down, or use the arrow keys; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Does the triple know the whole manifold? Connes proved this in a paper that appeared in 2013: a commutative algebra with a spectral triple that satisfies five natural conditions, some of them in a strong form, is the algebra of the smooth functions on a compact manifold.</p>\n<p><strong>Example.</strong> Take two points, $A=\\mathbb C^2$ and $D=\\begin{pmatrix}0&m\\\\m&0\\end{pmatrix}$ with $m>0$. For $f=(x,y)$ the norm of $[D,f]$ is $m\\,|x-y|$. So the distance of the two points is $\\tfrac1m$. In physics $m$ is a mass, and masses become inverse lengths.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./atiyah-singer-index-theorem.html#dirac\">Dirac operators and the $\\hat A$-genus</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-geometry.html#dimension\">Noncommutative geometry</a> · Weyl’s law and the Dixmier trace</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-distance",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-distance\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "dimension",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"dimension\">\n<h2>7. Dimension and volume from a spectrum</h2>\n<p>What else can $D$ tell us? Let us look at a flat torus with the sides $a$ and $b$. The functions $e^{2\\pi i(mx/a+ny/b)}$ are waves on it, one for each pair of integers. Up to multiplicity, the absolute values of the eigenvalues of $D$ are their frequencies, up to a factor $2\\pi$ that we leave out:</p>\n$$\\sqrt{\\bigl(\\tfrac ma\\bigr)^2+\\bigl(\\tfrac nb\\bigr)^2}.$$\n<p>Let $N(\\lambda)$ be the number of the pairs with a frequency of at most $\\lambda$. In the figure it is the number of the yellow points in the disc of the radius $\\lambda$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "torus-charts",
+          "params": {
+            "widgetId": "w-hear",
+            "mode": "hear",
+            "title": "Hear the area",
+            "hint": "choose the sides of the torus and the bound for the frequency; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For large $\\lambda$ the number grows like $ab\\cdot\\pi\\lambda^2$. The exponent $2$ is the dimension, and the factor is the area. This is <strong>Weyl’s law</strong>, from 1911. On each compact manifold of the dimension $n$, $N(\\lambda)$ grows like a constant times $\\operatorname{vol}\\cdot\\lambda^n$.</p>\n<p>So we say that a spectral triple has the dimension $n$ if the eigenvalues of $|D|$ grow like $k^{1/n}$, where $k$ counts them. Then the eigenvalues of $|D|^{-n}$ behave like $\\tfrac ck$. Their sum diverges, but only like $c\\log K$. The <strong>Dixmier trace</strong> is the factor in front of the logarithm:</p>\n$$\\operatorname{Tr}_\\omega(T)=\\lim_{K\\to\\infty}\\frac1{\\log K}\\sum_{k\\le K}\\mu_k(T)$$\n<p>for a positive operator $T$ with the eigenvalues $\\mu_1\\ge\\mu_2\\ge\\dots$, if this limit exists. Connes proved in 1988 that on a compact spin manifold</p>\n$$\\int f\\,d\\mathrm{vol}=c_n\\operatorname{Tr}_\\omega\\bigl(f\\,|D|^{-n}\\bigr)$$\n<p>with a constant $c_n$ that depends only on $n$. Now we have an integral for noncommutative spaces, and for fractals, where $n$ need not be an integer.</p>\n<p>Ali Chamseddine and Connes went a step further. In 1996 they wrote the action of the standard model of particle physics, together with gravity, as a function of the spectrum of one operator $D$. The space is a product of the usual one with a finite noncommutative space, and the Higgs field appears as the part of $D$ in the finite direction, like the $m$ in section 6. A first prediction for the mass of the Higgs particle, about $170$ GeV, was refuted by experiments. The measured value is $125$ GeV. A later version of the model with one more field allows this value.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-dimension",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-dimension\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "assembly",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"assembly\">\n<h2>8. A conjecture about all groups</h2>\n<p>The <a href=\"./atiyah-singer-index-theorem.html#statement\">index theorem</a> computes the index of an elliptic operator by topology: the number of independent solutions minus the number of conditions on the right-hand side. For the leaves of a foliation, or on a covering space with a group $G$, such an index is an element of the K-theory of a C*-algebra. For a group this is the <strong>reduced group algebra</strong> $C^*_r(G)$. It is generated by the shifts of $G$ on the Hilbert space $\\ell^2(G)$.</p>\n<p>Paul Baum and Connes proposed in 1982 that this K-theory consists of indices, and that all relations between them come from topology.</p>\n<div class=\"note\"><strong>Baum–Connes conjecture.</strong> For each countable group $G$ the assembly map\n$$K_j^G(\\underline EG)\\to K_j\\bigl(C^*_r(G)\\bigr),\\qquad j=0,1,$$\nis an isomorphism. On the left is a topological object: elliptic operators on spaces on which $G$ acts properly. The map takes the index.</div>\n<p><strong>Example.</strong> For $G=\\mathbb Z$ the algebra $C_r^*(\\mathbb Z)$ is $C(S^1)$, by Fourier series, and the left side is the K-homology of the circle. Both sides are $\\mathbb Z$ for $j=0$ and for $j=1$.</p>\n<p>Why do we want this? If the map is injective, even only after a tensor product with $\\mathbb Q$, the <strong>Novikov conjecture</strong> follows for $G$, a statement on the <a href=\"./surgery-theory.html\">classification of manifolds</a>. If it is surjective and $G$ has no elements of finite order, then $C_r^*(G)$ has no projections except $0$ and $1$. This is the <strong>Kadison–Kaplansky conjecture</strong>.</p>\n<p>The conjecture was proved for large classes of groups. Nigel Higson and Gennadi Kasparov did it for all <a href=\"./locally-compact-groups.html#amenable\" data-auto-inline-link=\"1\" data-concept-id=\"ha-amenable\" data-blurb=\"Groups with an invariant mean. They have finite sets with a small border, and free groups do not.\">amenable groups</a>, Vincent Lafforgue, Igor Mineyev and Guoliang Yu for hyperbolic groups. A more general version, in which $G$ also acts on an algebra of coefficients, turned out to be false: Higson, Lafforgue and Georges Skandalis gave counterexamples in 2002, with groups that contain expanders in a certain sense. For the version without coefficients no counterexample was known for more than forty years.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./atiyah-singer-index-theorem.html#statement\">The index theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./noncommutative-geometry.html#open\">Noncommutative geometry</a> · Counterexamples to Baum–Connes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-assembly",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-assembly\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. What fell in 2026</h2>\n<p>In October 2026 OpenAI published manuscripts with counterexamples to the Baum–Connes conjecture itself. They say:</p>\n<ul>\n<li>There is a finitely generated group for which the assembly map is not surjective.</li>\n<li>There is a finitely generated group without elements of finite order for which the map is not injective, not even after a tensor product with $\\mathbb Q$.</li>\n<li>There is a group without elements of finite order whose reduced algebra has a projection besides $0$ and $1$. So the Kadison–Kaplansky conjecture is false as well.</li>\n</ul>\n<p>Wolfgang Lück and Thomas Schick discussed these examples in a survey of December 2026. They count further counterexamples to the surjectivity by Yu. And they show that the groups of the first two kinds, and those of Yu, satisfy a related conjecture on another algebra of the group, the <strong>Farrell–Jones conjecture</strong>, and with it the Novikov conjecture. So injectivity is sufficient for the Novikov conjecture, but not necessary. For the third group we know only the manuscript. As of 31 December 2026 we do not know of a version of the manuscripts that has appeared in a journal.</p>\n<p>The Novikov conjecture is still open. It says that certain numbers of a closed manifold, made from the signature and from the <a href=\"./cohomology-and-duality.html\">cohomology</a> of its <a href=\"./algebraic-topology.html#pi1\" data-auto-inline-link=\"1\" data-concept-id=\"fundamental-group\" data-blurb=\"π₁(X,x₀): loop classes under concatenation. π₁(S¹)=ℤ, basepoint-change, functoriality.\">fundamental group</a>, do not change under homotopy equivalences. Sergei Novikov proposed it around 1970. It is known for most groups that one can name.</p>\n<p>And which groups satisfy the Baum–Connes conjecture? For the group $SL_3(\\mathbb Z)$ of the integer $3\\times3$ matrices with <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> $1$ we know that the map is injective. Whether it is surjective is, as far as we know, open. The new examples are built for their purpose. They leave the question open where the line runs.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ncg-open",
+          "html": "<div class=\"quiz\" data-concept=\"ncg-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

@@ -222,12 +222,15 @@
       if(opts.onReveal) opts.onReveal(answer, hasCommit ? committed : null);
     }
     function reset(){
+      const inside = box.contains(document.activeElement);
       revealed = false; hasCommit = false; committed = null;
       box.classList.remove('is-right', 'is-wrong');
       if(ch) ch.clear();
       setHTML(out, '');
       sync();
       if(opts.onHide) opts.onHide();
+      // A widget may put a new panel in this one's place: the reader's place moves there.
+      if(inside && !box.isConnected) host.querySelector('.mv-commit button:not([hidden]):not(:disabled)')?.focus({ preventScroll: true });
     }
     function setPrompt(html){ setHTML(q, html); }
     sync();
@@ -270,7 +273,7 @@
     let index = 0, conceded = false;
 
     function render(v){
-      const t = list[index];
+      const t = list[index], from = document.activeElement;
       tabBtns.forEach((b, k) => {
         b.classList.toggle('active', k === index);
         b.setAttribute('aria-pressed', k === index ? 'true' : 'false');
@@ -289,6 +292,8 @@
       }
       impBtn.hidden = v.ok || conceded;
       nextBtn.hidden = !(v.ok || (conceded && t.impossible)) || index === list.length - 1;
+      // Hiding the focused button would drop the reader's place on the page.
+      if((from === impBtn || from === nextBtn) && from.hidden) [nextBtn, impBtn, tabBtns[index]].find(b => !b.hidden).focus({ preventScroll: true });
     }
     function update(){
       const t = list[index];
