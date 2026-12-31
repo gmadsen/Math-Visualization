@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1893-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1896-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -233,7 +233,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Singular cubics & reduction](https://gmadsen.github.io/Math-Visualization/singular-cubics-reduction.html) — nodal/cuspidal degenerations, Hasse counting
 - [Moduli spaces](https://gmadsen.github.io/Math-Visualization/moduli-spaces.html) — $j$-line, stable curves, Deligne–Mumford compactification
 - [Sheaf cohomology](https://gmadsen.github.io/Math-Visualization/sheaf-cohomology.html) — Čech cohomology, $H^i(\mathbb{P}^n,\mathcal{O}(d))$, $\mathrm{Pic}(\mathbb{P}^n)=\mathbb{Z}$
-- [Stacks (Deligne–Mumford)](https://gmadsen.github.io/Math-Visualization/stacks.html) — groupoid-valued functors, $BG$, $\mathcal{M}_{1,1}$
+- [Stacks (Deligne–Mumford)](https://gmadsen.github.io/Math-Visualization/stacks.html) — Orbits with symmetries, gluing families, $BG$, quotient stacks, $\mathcal{M}_{1,1}$ and its weighted count
 - [Étale cohomology](https://gmadsen.github.io/Math-Visualization/etale-cohomology.html) — étale morphisms, $\ell$-adic cohomology, the Weil conjectures
 - [Algebraic spaces](https://gmadsen.github.io/Math-Visualization/algebraic-spaces.html) — étale equivalence relations, the rung between schemes and DM stacks
 - [Intersection theory & Chow groups](https://gmadsen.github.io/Math-Visualization/intersection-theory-chow.html) — cycles modulo rational equivalence, Chow ring of $\mathbb{P}^n$, Chern classes, GRR

@@ -6,72 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why must a moduli functor $\\mathcal{M}:\\mathrm{Sch}^{\\mathrm{op}}\\to\\mathrm{Set}$ for elliptic curves fail to be representable?",
+          "q": "Why is there no fine moduli space for objects with symmetries like our triangles?",
           "choices": [
-            "because elliptic curves are not projective",
-            "because the functor lands in $\\mathrm{Grpd}$, not $\\mathrm{Set}$, so representability is impossible by definition",
-            "because elliptic curves have non-trivial automorphisms (at least $[-1]$), so twisting families along covers produces distinct families with the same classifying map",
-            "because the $j$-line is not a scheme"
+            "There are too many objects",
+            "The objects are not compact",
+            "There are families that are not constant, although all fibres are isomorphic",
+            "The objects have no shape"
           ],
           "answer": 2,
-          "hint": "Every elliptic curve has the automorphism $[-1]$. What can you build by gluing a constant family to itself with a twist by $[-1]$, and what map to a moduli scheme would it give?",
-          "explain": "Every elliptic curve has the automorphism $[-1]$; twisting a family by this automorphism along a cover produces a non-isomorphic family with the same classifying map to any putative fine moduli scheme. Passing to groupoid-valued functors is precisely what records this data."
-        },
-        {
-          "type": "mcq",
-          "q": "A fibered category $\\mathcal{X}\\to\\mathrm{Sch}$ is a <em>stack</em> (in the étale topology) iff for every cover $\\{U_i\\to U\\}$:",
-          "choices": [
-            "the presheaf $V\\mapsto \\mathrm{Iso}(x|_V, y|_V)$ is a sheaf, <em>and</em> descent data $(x_i,\\varphi_{ij})$ satisfying the cocycle glue to a unique (up to unique iso) object on $U$",
-            "every object of $\\mathcal{X}(U)$ is isomorphic to an object pulled back from a single $U_i$",
-            "the category $\\mathcal{X}(U)$ is discrete (has no non-identity isomorphisms)",
-            "$\\mathcal{X}(U) \\to \\prod_i \\mathcal{X}(U_i)$ is an equivalence of categories with no compatibility conditions"
-          ],
-          "answer": 0,
-          "hint": "A stack asks for gluing at two levels. What has to glue besides the isomorphisms between objects?",
-          "explain": "The stack axiom has two layers: isomorphism sheaves must glue locally, and objects given by compatible local data (a descent datum satisfying the cocycle on triple overlaps) must glue to a global object unique up to unique isomorphism."
+          "explain": "A classifying map would be constant, and then the family would be constant too."
         },
         {
           "type": "numeric",
-          "q": "Let $G$ be a groupoid with three objects, each having automorphism group $\\mathbb{Z}/2$, all connected by isomorphisms. How many isomorphism classes does $\\pi_0(G)$ have?",
-          "answer": 1,
+          "q": "The triangles over a circle are glued with a turn by $120^\\circ$. After how many trips is each corner back for the first time?",
+          "answer": 3,
           "tol": 0.000001,
-          "explain": "All three objects are connected by isomorphisms, so they form a single isomorphism class: $\\pi_0(G)$ has one element. The three $\\mathbb{Z}/2$ automorphism groups are what is lost when one collapses to $\\pi_0$."
+          "explain": "$3\\cdot120^\\circ=360^\\circ$."
+        },
+        {
+          "type": "mcq",
+          "q": "What are the arrows of the groupoid $\\mathcal M(S)$ of families over $S$?",
+          "choices": [
+            "The isomorphisms of families over $S$",
+            "The points of $S$",
+            "The maps $S\\to S$",
+            "All maps between fibres"
+          ],
+          "answer": 0,
+          "explain": "The objects are the families over $S$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "A fibered category $p:\\mathcal{X}\\to\\mathcal{C}$ satisfies descent for a cover $\\{U_i\\to U\\}$ but the isomorphism-sheaf condition fails for some pair of objects. Which axiom of a stack does this violate?",
+          "q": "The fibres are now the two ends of a rod, and the symmetry exchanges them. How many families over a circle are there, up to isomorphism?",
           "choices": [
-            "The gluing axiom for objects",
-            "The sheaf axiom for morphisms (isomorphisms must form a sheaf)",
-            "The Yoneda lemma for stacks",
-            "Representability of the diagonal"
+            "$1$",
+            "$2$",
+            "$3$",
+            "Infinitely many"
           ],
           "answer": 1,
-          "hint": "Descent is effective only if isomorphism sheaves are actually sheaves.",
-          "explain": "A stack requires two conditions: (1) $\\mathrm{Isom}(x,y)$ is a sheaf (morphism sheaf axiom) and (2) descent data for objects glue. Failure of the Isom sheaf condition violates the first axiom while leaving the second intact."
+          "explain": "We can glue with the identity or with the exchange. The first gives two circles, the second one circle that goes around twice.",
+          "hint": "How many ways are there to glue the ends?"
         },
         {
           "type": "mcq",
-          "q": "Which of these is a counterexample showing that the naive moduli set-functor $\\mathcal{M}_{1,1}^{\\mathrm{naive}}:\\mathrm{Sch}^{\\mathrm{op}}\\to\\mathrm{Set}$ (assigning iso-classes of elliptic curves) is NOT a sheaf in the étale topology?",
+          "q": "Suppose the objects have no symmetries except the identity. What can we say about a family that is constant on small patches with one fibre $F$?",
           "choices": [
-            "The $j$-invariant takes values in $\\mathbb{A}^1$, which is a scheme, so it is automatically a sheaf",
-            "An isotrivial elliptic surface over $\\mathbb{P}^1$ can have constant $j$-invariant yet be non-trivial, so local triviality does not imply global triviality",
-            "Every elliptic curve has a unique model, so descent is trivially satisfied",
-            "Étale covers do not exist for elliptic curves"
+            "It is empty",
+            "It has no fibres",
+            "It can have different fibres",
+            "It is constant"
           ],
-          "answer": 1,
-          "hint": "Automorphisms collapse objects with $j$-invariant $0$ or $1728$.",
-          "explain": "Twisting a constant family by a non-trivial $\\mu_2$-torsor (via the $[-1]$ automorphism) over an étale cover produces an isotrivial but non-trivial family. The cocycle data exist, but they glue to different isomorphism-class representatives depending on the chosen descent isomorphisms — violating sheafness."
-        },
-        {
-          "type": "numeric",
-          "q": "Let $\\mathcal{C}$ be the groupoid with objects $\\{A,B,C\\}$, morphisms forming a single isomorphism class, and $\\mathrm{Aut}(A)=\\{e\\}$. After passing to $\\pi_0$, how many objects remain?",
-          "answer": 1,
-          "tol": 0.000001,
-          "hint": "Automorphism groups give isotropy, not multiplicity.",
-          "explain": "All three objects are isomorphic, so they represent a single isomorphism class. $|\\pi_0(\\mathcal{C})|=1$. The trivial automorphism groups are irrelevant to $\\pi_0$."
+          "answer": 3,
+          "explain": "On the overlaps there is only one possible gluing, the identity.",
+          "hint": "Which gluings are possible?"
         }
       ]
     },
@@ -80,65 +70,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The classifying stack $BG$ is defined by $BG(R)=$ groupoid of $G$-torsors on $\\operatorname{Spec}\\,R$. Why can $BG$ not be a scheme?",
+          "q": "What is a map from a space $S$ to $BG$?",
           "choices": [
-            "because torsors are not quasi-coherent sheaves",
-            "because $G$-torsors form a set, not a groupoid",
-            "because the unique geometric point $\\operatorname{Spec}\\,\\overline{k}\\to BG$ (the trivial torsor) has automorphism group $G$, and schemes cannot have non-trivial automorphisms at a geometric point",
-            "because $BG$ is never finite type"
+            "A map from $S$ to $G$",
+            "A $G$-torsor over $S$",
+            "An action of $G$ on $S$",
+            "A point of $S$"
           ],
-          "answer": 2,
-          "explain": "A scheme's functor of points lands in sets, so its geometric points have trivial automorphism groups. $BG$ has automorphism group $G$ at its trivial torsor, which records pure automorphism data and prevents representability by any scheme."
+          "answer": 1,
+          "explain": "This is the definition of $BG$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which number gives the same torsor over $\\mathbb Q$ as $a=3$?",
+          "choices": [
+            "$6$",
+            "$12$",
+            "$9$",
+            "$-3$"
+          ],
+          "answer": 1,
+          "explain": "$12=3\\cdot2^2$."
         },
         {
           "type": "numeric",
-          "q": "How many isomorphism classes of $\\mathbb{Z}/3$-torsors are there on $\\operatorname{Spec}\\,\\mathbb{F}_q$ for a finite field $\\mathbb{F}_q$? (Equivalently, $|H^1(\\operatorname{Spec}\\,\\mathbb{F}_q,\\mathbb{Z}/3)|$, using that the absolute Galois group of $\\mathbb{F}_q$ is $\\widehat{\\mathbb{Z}}$ and $\\operatorname{Hom}(\\widehat{\\mathbb{Z}},\\mathbb{Z}/3)=\\mathbb{Z}/3$.)",
-          "answer": 3,
-          "tol": 0.000001,
-          "explain": "$\\operatorname{Hom}_{\\text{cont}}(\\widehat{\\mathbb{Z}},\\mathbb{Z}/3)\\cong \\mathbb{Z}/3$ has 3 elements, one for each element of $\\mathbb{Z}/3$. Hence $|\\pi_0(B(\\mathbb{Z}/3)(\\mathbb{F}_q))|=3$."
-        },
-        {
-          "type": "numeric",
-          "q": "For $G=\\mathbb{Z}/2$ over $\\mathbb{R}$: $\\operatorname{Gal}(\\mathbb{C}/\\mathbb{R})=\\mathbb{Z}/2$, so $|\\operatorname{Hom}(\\mathbb{Z}/2,\\mathbb{Z}/2)|=?$ (this counts iso classes of $\\mathbb{Z}/2$-torsors over $\\operatorname{Spec}\\,\\mathbb{R}$).",
+          "q": "How many classes of torsors for $\\{1,-1\\}$ are there over $\\mathbb R$?",
           "answer": 2,
           "tol": 0.000001,
-          "explain": "$\\operatorname{Hom}(\\mathbb{Z}/2,\\mathbb{Z}/2)=\\{0,\\mathrm{id}\\}$ has 2 elements: the trivial torsor and the non-trivial one corresponding to $\\operatorname{Spec}\\,\\mathbb{C}\\to\\operatorname{Spec}\\,\\mathbb{R}$."
+          "explain": "A real number is a square exactly if it is not negative. So $a=1$ and $a=-1$ represent the classes."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For any algebraic group $G$, the inertia stack $I(BG)=BG\\times_{BG\\times BG}BG$ is equivalent to which stack?",
+          "q": "$BG$ has only one point over $\\mathbb C$. How does it differ from an ordinary point?",
           "choices": [
-            "$BG$ itself",
-            "The adjoint quotient stack $[G/G]$ where $G$ acts by conjugation",
-            "The classifying stack $B(G\\times G)$",
-            "The quotient scheme $G/G$"
+            "It has the dimension $1$",
+            "It is empty over $\\mathbb Q$",
+            "It does not differ",
+            "The point has the symmetry group $G$, so there are twisted families"
           ],
-          "answer": 1,
-          "hint": "The inertia stack parameterizes objects with an automorphism.",
-          "explain": "The inertia stack of $BG$ parametrises pairs (torsor, automorphism), which is the same data as a $G$-torsor together with a section of the associated group scheme — i.e., an element of $G$ up to conjugation. This is exactly $[G/G]$ for the conjugation action."
+          "answer": 3,
+          "explain": "Families over a circle or over $\\mathbb Q$ show the group.",
+          "hint": "What are the families over a circle?"
         },
         {
           "type": "numeric",
-          "q": "For $G=\\mathbb{Z}/5$ over an algebraically closed field $k$ with $\\mathrm{char}(k)\\ne 5$, how many isomorphism classes of $G$-torsors are there over $\\operatorname{Spec}\\,k$?",
+          "q": "A finite commutative group with $6$ elements is given. The torsors over the field with $p$ elements have $6$ classes, each with $6$ automorphisms. What is the weighted number?",
           "answer": 1,
           "tol": 0.000001,
-          "hint": "Use $|H^1(\\operatorname{Spec}\\,k, \\mathbb{Z}/5)| = 1$.",
-          "explain": "Over an algebraically closed field, $H^1_{\\text{ét}}(\\operatorname{Spec}\\,k,G)=0$ for any finite group $G$ of order coprime to the characteristic. So there is exactly $1$ isomorphism class: the trivial torsor."
-        },
-        {
-          "type": "mcq",
-          "q": "The correct chain of implications among stack conditions is:",
-          "choices": [
-            "Scheme $\\Rightarrow$ Algebraic space $\\Rightarrow$ DM stack $\\Rightarrow$ Artin stack",
-            "Artin stack $\\Rightarrow$ DM stack $\\Rightarrow$ Algebraic space $\\Rightarrow$ Scheme",
-            "DM stack $\\Rightarrow$ Scheme $\\Rightarrow$ Algebraic space $\\Rightarrow$ Artin stack",
-            "Algebraic space $\\Rightarrow$ Scheme $\\Rightarrow$ DM stack $\\Rightarrow$ Artin stack"
-          ],
-          "answer": 0,
-          "hint": "Separated implies quasi-separated; Artin is weaker than Deligne-Mumford.",
-          "explain": "Every scheme is an algebraic space (trivial groupoid structure); every algebraic space is a DM stack (étale atlas, trivial automorphisms); every DM stack is an Artin stack (étale implies smooth). The reverse implications all fail: $B\\mathbb{G}_m$ is Artin but not DM; $[\\mathbb{A}^1/\\mu_2]$ is DM but not an algebraic space."
+          "explain": "$6\\cdot\\frac16=1$, the same as for the group with $2$ elements.",
+          "hint": "Each class has the weight $\\frac16$."
         }
       ]
     },
@@ -147,70 +129,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A $T$-point of the quotient stack $[X/G]$ is:",
+          "q": "What is an object of $[X/G]$ over $S$?",
           "choices": [
-            "a morphism $T\\to X/G$ to the quotient scheme",
-            "a pair $(P\\to T,\\ \\phi:P\\to X)$ consisting of a $G$-torsor on $T$ and a $G$-equivariant map $\\phi$ to $X$",
-            "a $G$-invariant function $T\\to X$",
-            "a free $G$-action on $T$"
+            "A $G$-torsor $P\\to S$ with a compatible map $P\\to X$",
+            "A map $S\\to X$",
+            "A point of $X$ with its orbit",
+            "A subgroup of $G$"
           ],
-          "answer": 1,
-          "explain": "By definition $[X/G](T)$ is the groupoid of pairs $(P\\to T,\\ \\phi:P\\to X)$ with $P$ a $G$-torsor and $\\phi$ equivariant. Setting $X=\\mathrm{pt}$ recovers $BG$; setting $G=\\{e\\}$ recovers $X$ itself."
-        },
-        {
-          "type": "mcq",
-          "q": "When does $[X/G]$ coincide (as stacks) with the quotient scheme $X/G$?",
-          "choices": [
-            "always, since stacks are just schemes in disguise",
-            "precisely when the action of $G$ on $X$ is free (trivial stabilisers at every geometric point)",
-            "only when $G$ is abelian",
-            "never, unless $G$ is trivial"
-          ],
-          "answer": 1,
-          "explain": "If the action is free, every stabiliser is trivial and no automorphism data needs to be remembered, so $[X/G]$ is the ordinary quotient $X/G$. Non-free actions create non-trivial stabilisers and force stacky structure."
+          "answer": 0,
+          "explain": "For each point of $S$ it gives an orbit, without a choice of a point in it."
         },
         {
           "type": "numeric",
-          "q": "For $G=\\mu_3$ acting on $\\mathbb{A}^1$ by $\\zeta\\cdot x = \\zeta x$, the stabiliser at $x=0$ is all of $\\mu_3$ and is trivial elsewhere. What is the order of the automorphism group of the origin in $[\\mathbb{A}^1/\\mu_3]$?",
-          "answer": 3,
+          "q": "The group with $4$ elements turns the plane by multiples of $90^\\circ$. How many symmetries has the point $z=0$ in the quotient stack?",
+          "answer": 4,
           "tol": 0.000001,
-          "explain": "$\\mathrm{Stab}_{\\mu_3}(0)=\\mu_3$ has order $3$. Geometrically this is the stacky enhancement at the fixed point; away from $0$ the quotient is an ordinary scheme."
+          "explain": "All turns fix $0$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the dimension of $[\\mathbb A^3/\\mathbb G_m]$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$3-1=2$"
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $G=\\mathbb{G}_m$ act on $X=\\mathbb{A}^2\\setminus\\{0\\}$ by $\\lambda\\cdot(x,y)=(\\lambda x,\\lambda y)$. The quotient stack $[X/G]$ is equivalent to which classical geometric object?",
+          "q": "The quotient space of $\\mathbb C$ by $z\\mapsto-z$ is a plane with the coordinate $w=z^2$. What does it forget?",
           "choices": [
-            "The projective line $\\mathbb{P}^1$, since the action is free",
-            "The classifying stack $B\\mathbb{G}_m$",
-            "The weighted projective line $\\mathbb{P}(1,1)$, confirming $[X/G]\\cong\\mathbb{P}^1$ as a DM stack",
-            "The affine line $\\mathbb{A}^1$"
+            "The symmetry at $z=0$, and that a path around $w=0$ exchanges $z$ and $-z$",
+            "The distance from $0$",
+            "Nothing",
+            "The point $w=0$"
           ],
           "answer": 0,
-          "hint": "The scheme-theoretic quotient is $\\mathbb{P}^1$; stacky data is trivial here.",
-          "explain": "$\\mathbb{G}_m$ acts freely on $\\mathbb{A}^2\\setminus\\{0\\}$ (no non-trivial stabilisers), so $[X/G]$ is an algebraic space and in fact coincides with the ordinary quotient scheme $\\mathbb{P}^1$."
-        },
-        {
-          "type": "mcq",
-          "q": "A $T$-point of $[\\mathrm{pt}/G]=BG$ is a $G$-torsor on $T$. What is the correct chain of equivalences proving $[\\mathrm{pt}/G]=BG$?",
-          "choices": [
-            "$[\\mathrm{pt}/G](T)=\\{(P,\\phi:P\\to\\mathrm{pt})\\mid P$ a $G$-torsor on $T\\}$, but $\\phi$ is unique, so $[\\mathrm{pt}/G](T)\\simeq\\{G\\text{-torsors on }T\\}=BG(T)$",
-            "$[\\mathrm{pt}/G](T)=\\{\\text{maps }T\\to\\mathrm{pt}\\}=\\{\\mathrm{id}\\}$, giving a single point regardless of $T$",
-            "The quotient of a point by any group is always a scheme",
-            "$[\\mathrm{pt}/G]=BG$ only holds when $G$ is finite"
-          ],
-          "answer": 0,
-          "hint": "Unwind definitions: principal bundle over $T$ is a $G$-torsor.",
-          "explain": "A $T$-point of $[X/G]$ is $(P\\to T, \\phi:P\\to X)$ with $P$ a $G$-torsor and $\\phi$ equivariant. For $X=\\mathrm{pt}$, $\\phi$ is forced to be the unique map $P\\to\\mathrm{pt}$, so the data reduces to just the $G$-torsor $P\\to T$. Hence $[\\mathrm{pt}/G](T)\\simeq BG(T)$ for all $T$."
+          "explain": "The space of orbits is an ordinary plane without a special point.",
+          "hint": "Let $w$ go around $0$ once."
         },
         {
           "type": "numeric",
-          "q": "For $G=\\mu_2$ acting on $\\mathbb{A}^1$ by $\\zeta\\cdot x=-x$, the coarse moduli space of $[\\mathbb{A}^1/\\mu_2]$ is $\\mathbb{A}^1$ (via $x\\mapsto x^2$). At the stacky point $x=0$, the automorphism group has order?",
-          "answer": 2,
+          "q": "What is the dimension of $B\\mathrm{GL}_2$?",
+          "answer": -4,
           "tol": 0.000001,
-          "hint": "Inertia at the origin is $\\mu_2$; elsewhere trivial.",
-          "explain": "The stabiliser of $0$ under the $\\mu_2$ action $x\\mapsto -x$ is all of $\\mu_2$, which has order $2$. Away from $0$ the stabiliser is trivial."
+          "explain": "$\\dim\\mathrm{GL}_2=4$, and a point has the dimension $0$.",
+          "hint": "$BG=[\\text{point}/G]$."
         }
       ]
     },
@@ -219,70 +183,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which condition distinguishes a Deligne-Mumford stack from a general Artin stack?",
+          "q": "Which stack is an Artin stack but not a Deligne–Mumford stack?",
           "choices": [
-            "the diagonal is representable",
-            "there exists an étale surjection $X\\to\\mathcal{X}$ from a scheme (equivalently, automorphism schemes are finite and unramified, i.e. $0$-dimensional)",
-            "the coarse moduli space exists",
-            "the stack is quasi-compact"
-          ],
-          "answer": 1,
-          "explain": "Artin requires a smooth atlas and a representable diagonal; DM additionally requires the atlas to be étale, equivalently the diagonal to be unramified. This forces automorphism schemes to be $0$-dimensional (finite and unramified)."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following stacks is Artin but NOT Deligne-Mumford?",
-          "choices": [
-            "$B\\mu_n$ for $n\\ge 1$",
-            "$\\mathcal{M}_{1,1}$ over $\\operatorname{Spec}\\,\\mathbb{Z}[1/6]$",
-            "$B\\mathbb{G}_m$",
-            "$[\\mathbb{A}^1/\\mu_3]$"
+            "The projective line",
+            "$B(\\mathbb Z/2)$ over $\\mathbb C$",
+            "$B\\mathbb G_m$",
+            "$\\mathbb P(1,2)$ over $\\mathbb C$"
           ],
           "answer": 2,
-          "explain": "$B\\mathbb{G}_m$ has automorphism group $\\mathbb{G}_m$, which is $1$-dimensional — so it is Artin but not DM. $B\\mu_n$ and $[\\mathbb{A}^1/\\mu_3]$ have finite automorphism groups, and $\\mathcal{M}_{1,1}$ has finite automorphisms away from char $2,3$."
+          "explain": "The symmetry group $\\mathbb G_m$ has the dimension $1$."
         },
         {
           "type": "numeric",
-          "q": "What is the dimension of the automorphism group at the generic geometric point of $B\\mathbb{G}_m$?",
-          "answer": 1,
+          "q": "How many symmetries has the point $(1:0)$ of $\\mathbb P(3,5)$ over $\\mathbb C$?",
+          "answer": 3,
           "tol": 0.000001,
-          "explain": "$B\\mathbb{G}_m$ has automorphism group $\\mathbb{G}_m$ (the multiplicative group) at every geometric point, which is $1$-dimensional. That positive dimension is exactly why $B\\mathbb{G}_m$ fails to be DM."
+          "explain": "The condition is $t^3=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a map from $S$ to $[\\mathbb A^1/\\mathbb G_m]$?",
+          "choices": [
+            "A function on $S$",
+            "A vector field on $S$",
+            "A line bundle on $S$ with a section",
+            "Two points of $S$"
+          ],
+          "answer": 2,
+          "explain": "The torsor is a line bundle, and the map to $\\mathbb A^1$ is a section."
         }
       ],
       "hard": [
         {
+          "type": "numeric",
+          "q": "How many symmetries has a point with $x\\ne0$, $y\\ne0$ of $\\mathbb P(6,9)$ over $\\mathbb C$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$t^6=1$ and $t^9=1$ together mean $t^3=1$.",
+          "hint": "Both conditions must hold."
+        },
+        {
           "type": "mcq",
-          "q": "Which is the correct order of steps in proving that an Artin stack $\\mathcal{X}$ with an étale atlas is Deligne-Mumford?",
+          "q": "The group $\\mathbb G_m$ has the dimension $1$. Why can $\\mathbb P(a,b)$ still be a Deligne–Mumford stack over $\\mathbb C$?",
           "choices": [
-            "Show the diagonal is representable → show it is unramified → conclude automorphism schemes are étale → conclude DM",
-            "Show coarse space exists → show it is a scheme → conclude DM",
-            "Show $\\mathcal{X}$ is proper → show it has a fine moduli space → conclude DM",
-            "Verify quasi-compactness → verify separatedness → verify finite type → conclude DM"
+            "Because all stabilizers are finite",
+            "Because it is compact",
+            "Because $a$ and $b$ are different",
+            "Because each quotient stack is one"
           ],
           "answer": 0,
-          "hint": "Find an atlas, then check fibers are etale.",
-          "explain": "The standard proof: (1) representability of the diagonal is required for any Artin stack; (2) if the diagonal is also unramified, automorphism groups are finite and unramified (0-dimensional); (3) this is equivalent to the existence of an étale atlas, the defining condition of DM."
-        },
-        {
-          "type": "mcq",
-          "q": "Which is a counterexample showing that $B\\mathbb{G}_m$ is not Deligne-Mumford?",
-          "choices": [
-            "$B\\mathbb{G}_m$ has no objects over any field",
-            "The automorphism group $\\mathbb{G}_m$ is positive-dimensional, so the diagonal $B\\mathbb{G}_m\\to B\\mathbb{G}_m\\times B\\mathbb{G}_m$ is not unramified",
-            "$B\\mathbb{G}_m$ does not admit any smooth atlas",
-            "Line bundles do not form a groupoid"
-          ],
-          "answer": 1,
-          "hint": "The inertia group $\\mathbb{G}_m$ is positive-dimensional, failing DM.",
-          "explain": "A stack is DM iff its diagonal is unramified (equivalently, automorphism schemes are 0-dimensional). Since $\\mathbb{G}_m$ is 1-dimensional, the inertia stack $I(B\\mathbb{G}_m)\\cong[\\mathbb{G}_m/\\mathbb{G}_m]$ has positive-dimensional fibers, so $B\\mathbb{G}_m$ is Artin but not DM."
-        },
-        {
-          "type": "numeric",
-          "q": "An Artin stack $\\mathcal{X}$ has a smooth atlas $U\\to\\mathcal{X}$ with $U$ a scheme of dimension $3$ and the fibers of the atlas map have dimension $1$. What is $\\dim(\\mathcal{X})$?",
-          "answer": 2,
-          "tol": 0.000001,
-          "hint": "Dimension of the stack is atlas dimension minus fiber dimension.",
-          "explain": "For a smooth atlas $U\\to\\mathcal{X}$ of relative dimension $d$, $\\dim(\\mathcal{X})=\\dim(U)-d=3-1=2$. Here the fiber dimension $1$ corresponds to the $1$-dimensional automorphism group typical of an Artin (non-DM) stack."
+          "explain": "The size of the group does not matter, only the stabilizers.",
+          "hint": "Which condition does the theorem give?"
         }
       ]
     },
@@ -291,70 +242,229 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which condition separates a Deligne-Mumford stack from a general Artin (algebraic) stack?",
+          "q": "What does the coarse space of a stack remember?",
           "choices": [
-            "DM stacks are required to be proper; Artin stacks need not be",
-            "DM stacks admit an <em>étale</em> surjection $X\\to\\mathcal{X}$ from a scheme (equivalently, unramified diagonal / finite automorphism groups); Artin stacks need only a <em>smooth</em> surjection",
-            "DM stacks have trivial automorphism groups everywhere",
-            "Artin stacks are not fibered categories"
+            "The symmetry groups",
+            "The atlas",
+            "All families",
+            "The classes of points"
           ],
-          "answer": 1,
-          "explain": "The defining upgrade from Artin to DM is the étale (versus merely smooth) atlas, which forces automorphism schemes to be finite and unramified. $BG$ for $G$ finite is DM; $BG$ for $G$ positive-dimensional (e.g. $B\\mathbb{G}_m$) is Artin but not DM."
+          "answer": 3,
+          "explain": "Over an algebraically closed field its points are the classes of points."
         },
         {
           "type": "mcq",
-          "q": "Keel-Mori produces a coarse moduli map $\\pi:\\mathcal{X}\\to X$ for a finite-type DM stack with finite inertia. Which statement about $\\pi$ is true?",
+          "q": "What is the coarse space of $BG$ for a finite group $G$ over a field?",
           "choices": [
-            "$\\pi$ is an isomorphism of stacks",
-            "$\\pi$ is a bijection on geometric points and is initial among maps from $\\mathcal{X}$ to a scheme, but it is generally lossy about automorphisms",
-            "$\\pi$ preserves Chow rings integrally",
-            "$\\pi$ has no universal property"
+            "The group $G$",
+            "One point",
+            "The empty set",
+            "A line"
           ],
           "answer": 1,
-          "explain": "$\\pi$ is a bijection on geometric points and any scheme-valued map from $\\mathcal{X}$ factors uniquely through $\\pi$. But the fiber of $\\pi$ over a stacky point is a classifying stack $B\\mathrm{Aut}$, so automorphism data is discarded; e.g. $\\mathrm{CH}^*(\\mathcal{M}_{1,1})_{\\mathbb{Z}}=\\mathbb{Z}\\oplus(\\mathbb{Z}/12)\\cdot\\lambda$ (equivalently $\\mathbb{Z}[t]/(12t,\\,t^2)$, since $\\mathcal{M}_{1,1}$ is $1$-dimensional) $\\ne\\mathrm{CH}^*(\\mathbb{A}^1)=\\mathbb{Z}$."
+          "explain": "There is one class of points over an algebraically closed field."
         },
         {
           "type": "numeric",
-          "q": "For $\\mathcal{M}_{1,1}$ over $\\operatorname{Spec}\\,\\mathbb{Z}[1/6]$, what is the order of the automorphism group of the elliptic curve $E:y^2=x^3+1$ (the $j=0$ point)?",
-          "answer": 6,
+          "q": "What is $j$ for the curve $y^2=x^3+x$?",
+          "answer": 1728,
           "tol": 0.000001,
-          "explain": "At $j=0$, $E$ has complex multiplication by $\\mathbb{Z}[\\zeta_3]$ and $\\mathrm{Aut}(E)=\\mu_6$, of order $6$. After quotienting by the generic $\\mu_2$ ($[-1]$), residual automorphism is $\\mu_3$, so locally $\\mathcal{M}_{1,1}$ looks like $[\\mathbb{A}^1/\\mu_3]$ near $j=0$."
+          "explain": "$b=0$, so the fraction is $\\frac{4a^3}{4a^3}=1$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The correct sequence of steps in constructing the coarse moduli space via Keel-Mori is:",
+          "q": "Is $\\mathcal M_{1,1}$ isomorphic to its coarse space?",
           "choices": [
-            "Reduce to the case of a gerbe → apply the tame case → glue via étale covers → obtain the coarse space as a scheme",
-            "Triangulate the stack → take the geometric realization → apply the nerve theorem",
-            "Blow up the inertia stack → take the coarse space of the blow-up → descend to the original",
-            "Find a fine moduli space → quotient by automorphisms → apply GIT"
+            "Yes",
+            "No, at no point, because each curve has at least $2$ automorphisms",
+            "Only over $\\mathbb C$",
+            "Yes, except at $j=0$ and $j=1728$"
           ],
-          "answer": 0,
-          "hint": "Construct the space, then check universal property.",
-          "explain": "Keel-Mori: after checking finite inertia and finite type, one locally reduces to a $\\mu_n$-gerbe over an algebraic space, handles the tame case via étale-local arguments, then glues the local coarse spaces using the étale topology to produce a global algebraic space (or scheme in good cases)."
-        },
-        {
-          "type": "mcq",
-          "q": "Which is a counterexample showing the coarse space map $\\pi:\\mathcal{M}_{1,1}\\to\\mathbb{A}^1_j$ does NOT preserve integral Chow rings?",
-          "choices": [
-            "$\\mathrm{CH}^1(\\mathcal{M}_{1,1})=\\mathbb{Z}/12\\mathbb{Z}$ generated by the Hodge class $\\lambda$, while $\\mathrm{CH}^1(\\mathbb{A}^1)=0$",
-            "$\\mathrm{CH}^0(\\mathcal{M}_{1,1})=0$ while $\\mathrm{CH}^0(\\mathbb{A}^1)=\\mathbb{Z}$",
-            "$\\pi$ is an isomorphism on rational Chow groups $\\mathrm{CH}^*\\otimes\\mathbb{Q}$, and this extends integrally",
-            "The Hodge bundle does not exist on $\\mathcal{M}_{1,1}$"
-          ],
-          "answer": 0,
-          "hint": "Coarse spaces have different integral classes at orbifold points.",
-          "explain": "The Hodge line bundle $\\lambda$ on $\\mathcal{M}_{1,1}$ satisfies $12\\lambda=0$ in $\\mathrm{Pic}(\\mathcal{M}_{1,1})$ — Mumford's computation: the discriminant section of $\\lambda^{\\otimes 12}$ vanishes nowhere on $\\mathcal{M}_{1,1}$ (it cuts out the cusp on $\\overline{\\mathcal{M}_{1,1}}$), so $12\\lambda$ is trivial and $\\mathrm{Pic}(\\mathcal{M}_{1,1})=\\mathrm{CH}^1(\\mathcal{M}_{1,1})\\cong\\mathbb{Z}/12$. Meanwhile $\\mathrm{CH}^1(\\mathbb{A}^1)=0$, so $\\pi^*$ is not an isomorphism integrally."
+          "answer": 1,
+          "explain": "A space has no symmetries at its points. On $\\mathcal M_{1,1}$ also the general point has the symmetry $-1$.",
+          "hint": "How many automorphisms has a general curve?"
         },
         {
           "type": "numeric",
-          "q": "For the DM stack $[\\mathbb{A}^1/\\mu_n]$ (with $\\mu_n$ acting by scaling), the coarse moduli map $\\pi:[\\mathbb{A}^1/\\mu_n]\\to\\mathbb{A}^1$ sends the stacky point $0$ to $0$. The local Picard group of the stack at $0$ is $\\mathbb{Z}/n\\mathbb{Z}$. For $n=4$, what is the order of this local Picard group?",
+          "q": "On $\\mathbb P(1,2)$ the section $x$ is zero only at $(0:1)$, with the order $1$. This point has $2$ symmetries. What is the degree of its line bundle? Give the decimal value.",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "A point with $2$ symmetries counts as $\\frac12$.",
+          "hint": "Divide the order by the number of symmetries."
+        }
+      ]
+    },
+    "action-groupoid": {
+      "title": "Orbits, stabilizers and groupoids",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A group with $12$ elements acts on a set. The stabilizer of $x$ has $3$ elements. How many elements has the orbit of $x$?",
           "answer": 4,
           "tol": 0.000001,
-          "hint": "The coarse map is degree one but ramifies at the origin.",
-          "explain": "The stacky point $0\\in[\\mathbb{A}^1/\\mu_n]$ has automorphism group $\\mu_n$, contributing a local $\\mathrm{Pic}\\cong\\widehat{\\mu_n}\\cong\\mathbb{Z}/n\\mathbb{Z}$. For $n=4$ this has order $4$."
+          "explain": "$4\\cdot3=12$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a groupoid?",
+          "choices": [
+            "A group without a unit",
+            "A category with only one object",
+            "A set with a group action",
+            "A category in which each arrow is an isomorphism"
+          ],
+          "answer": 3,
+          "explain": "A group is a groupoid with one object."
+        },
+        {
+          "type": "numeric",
+          "q": "A group with $5$ elements acts on a set with $20$ elements. What is the sum of $\\frac1{|G_x|}$ over all orbits?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\frac{20}5=4$, whatever the action is."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The three corners of a triangle are coloured with $2$ colours, and the group consists of the $3$ turns. How many orbits are there?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "Two colourings have equal corners and are fixed. The other $6$ form $2$ orbits. With weights we get $\\frac13+\\frac13+1+1=\\frac83$.",
+          "hint": "First find the colourings that no turn changes."
+        },
+        {
+          "type": "mcq",
+          "q": "The weighted number of orbits is equal to the number of orbits. What does this mean?",
+          "choices": [
+            "All stabilizers are trivial",
+            "The group has one element",
+            "There is only one orbit",
+            "All orbits have two elements"
+          ],
+          "answer": 0,
+          "explain": "Each weight $\\frac1{|G_x|}$ is at most $1$. The sum of the weights is the number of orbits only if all weights are $1$.",
+          "hint": "How large can one weight be?"
+        }
+      ]
+    },
+    "stack-descent": {
+      "title": "The definition of a stack",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the cocycle condition say?",
+          "choices": [
+            "All gluings are equal",
+            "Where three patches meet, two gluings one after the other give the third one",
+            "All patches are open",
+            "Each family has a symmetry"
+          ],
+          "answer": 1,
+          "explain": "$\\varphi_{ik}=\\varphi_{ij}\\varphi_{jk}$"
+        },
+        {
+          "type": "numeric",
+          "q": "The gluings are turns with $a=240^\\circ$ from $2$ to $1$ and $b=240^\\circ$ from $3$ to $2$. Which angle between $0^\\circ$ and $359^\\circ$ must $c$ have?",
+          "answer": 120,
+          "tol": 0.000001,
+          "explain": "$240+240=480$, and $480-360=120$."
+        },
+        {
+          "type": "mcq",
+          "q": "How is an ordinary space $M$ a stack?",
+          "choices": [
+            "Its points have infinite symmetry groups",
+            "It is not a stack",
+            "The objects over $S$ are the maps $S\\to M$, and all arrows are identities",
+            "Its families are circles"
+          ],
+          "answer": 2,
+          "explain": "Maps can be glued, so both conditions hold."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which part of the definition fails if we allow only constant families?",
+          "choices": [
+            "Both",
+            "Isomorphisms glue",
+            "Families glue",
+            "None"
+          ],
+          "answer": 2,
+          "explain": "Constant families over the patches can be glued to a family that is not constant, as in section 2. The isomorphisms between constant families still glue.",
+          "hint": "Think of the three families over a circle."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we need the uniqueness in \"isomorphisms glue\"?",
+          "choices": [
+            "Otherwise two different isomorphisms could be equal on each patch",
+            "It makes all symmetries trivial",
+            "It makes all families isomorphic",
+            "It is not needed"
+          ],
+          "answer": 0,
+          "explain": "An isomorphism is determined by what it does on the patches, as for functions.",
+          "hint": "Compare with functions on patches."
+        }
+      ]
+    },
+    "stack-of-elliptic-curves": {
+      "title": "The stack of elliptic curves",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many automorphisms has $y^2=x^3+1$ over $\\mathbb C$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "Here $a=0$, and the condition is $u^6=1$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the sum of $\\frac1{|\\mathrm{Aut}(E)|}$ over all classes of elliptic curves modulo $13$?",
+          "answer": 13,
+          "tol": 0.000001,
+          "explain": "The theorem says that it is $p$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which automorphism does each elliptic curve $y^2=x^3+ax+b$ have besides the identity?",
+          "choices": [
+            "$(x,y)\\mapsto(-x,y)$",
+            "$(x,y)\\mapsto(y,x)$",
+            "$(x,y)\\mapsto(2x,2y)$",
+            "$(x,y)\\mapsto(x,-y)$"
+          ],
+          "answer": 3,
+          "explain": "It belongs to $u=-1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many pairs $(a,b)$ modulo $11$ are isomorphic to a curve with exactly $2$ automorphisms over the field with $11$ elements, including the pair itself?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$\\frac{10}2=5$",
+          "hint": "The group of all $u\\ne0$ has $10$ elements."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does a curve with $b=0$ have only $2$ automorphisms over the field with $7$ elements?",
+          "choices": [
+            "It is not an elliptic curve",
+            "$u^4=1$ has only the solutions $\\pm1$ modulo $7$",
+            "$7$ is odd",
+            "Its $j$ is $0$"
+          ],
+          "answer": 1,
+          "explain": "The group of all $u\\ne0$ has $6$ elements, and $\\gcd(4,6)=2$. Over a larger field there are $4$.",
+          "hint": "Solve $u^4=1$ modulo $7$."
         }
       ]
     }

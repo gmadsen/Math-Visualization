@@ -1143,6 +1143,21 @@ const PAGES = [
     quiz: 'legendre-symbol',
   },
   {
+    // Stacks, on the teaching patterns.
+    page: 'stacks.html',
+    interact: [
+      { widget: 'w-sk-orbits', click: '[data-key="c2"]' },
+      { widget: 'w-sk-twist', range: '#sk-g' },
+      { widget: 'w-sk-cocycle', click: '[data-key="g2"]' },
+      { widget: 'w-sk-squares', range: '#sk-b' },
+      { widget: 'w-sk-turns', range: '#sk-t' },
+      { widget: 'w-sk-weights', range: '#sk-v' },
+      { widget: 'w-sk-curves', click: '[data-key="z03"]' },
+      { widget: 'w-sk-forget', click: '[data-key="x1"]' },
+    ],
+    quiz: 'quotient-stack',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
