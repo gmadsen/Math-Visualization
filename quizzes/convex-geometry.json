@@ -6,37 +6,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following is the support function $h_K$ of a convex body $K\\subset\\mathbb{R}^n$?",
+          "q": "Which of these sets is convex?",
           "choices": [
-            "$h_K(u)=\\inf_{x\\in K}\\langle u,x\\rangle$",
-            "$h_K(u)=\\sup_{x\\in K}\\langle u,x\\rangle$",
-            "$h_K(u)=\\sup_{x\\in K}|x|\\cdot\\mathbf{1}_{\\langle u,x\\rangle\\ge0}$",
-            "$h_K(u)=\\sup_{x\\in\\partial K}\\langle u,x\\rangle/|u|^2$"
+            "A circle without its interior",
+            "A ring between two circles",
+            "A half of a disk",
+            "Two disks that touch each other"
+          ],
+          "answer": 2,
+          "explain": "The half disk is the common part of a disk and a half plane, and both are convex. In the three other sets some segment between two points leaves the set."
+        },
+        {
+          "type": "mcq",
+          "q": "Through a point $p$ there is a line that does not meet the convex body $K$. Where is $p$?",
+          "choices": [
+            "Outside $K$",
+            "On the border of $K$",
+            "In the interior of $K$",
+            "This cannot be said"
+          ],
+          "answer": 0,
+          "explain": "The point $p$ lies on the line, and the line does not meet $K$. So $p$ is not in $K$."
+        },
+        {
+          "type": "mcq",
+          "q": "How many supporting lines go through a corner of a triangle?",
+          "choices": [
+            "Exactly one",
+            "Exactly two",
+            "None",
+            "Infinitely many"
+          ],
+          "answer": 3,
+          "explain": "The lines along the two sides are supporting lines, and so are all lines between them that do not enter the triangle."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$K$ and $L$ are convex. Which set is always convex too?",
+          "choices": [
+            "The union $K\\cup L$",
+            "The common part $K\\cap L$",
+            "The points of $K$ that are not in $L$",
+            "The border of $K$"
           ],
           "answer": 1,
-          "explain": "By definition $h_K(u)=\\sup_{x\\in K}\\langle u,x\\rangle$. Then $K=\\bigcap_u\\{x:\\langle u,x\\rangle\\le h_K(u)\\}$ recovers $K$ from $h_K$.",
-          "hint": "The supporting hyperplane lives on the side where $\\langle u,x\\rangle$ is largest."
+          "explain": "If two points lie in both sets, the segment between them lies in both sets.",
+          "hint": "Take two points of the set and look at the segment."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following must be true for a convex body $K\\subset\\mathbb{R}^n$ (compact convex with non-empty interior)?",
+          "type": "mcq",
+          "q": "The proof takes the point $q$ of $K$ that is nearest to $p$. Where does it use that $K$ is convex?",
           "choices": [
-            "Every boundary point has at least one supporting hyperplane.",
-            "$h_K$ is positively 1-homogeneous: $h_K(\\lambda u)=\\lambda h_K(u)$ for $\\lambda\\ge0$.",
-            "$h_K$ is subadditive: $h_K(u+v)\\le h_K(u)+h_K(v)$.",
-            "$K$ has finitely many extreme points."
+            "To know that there is a nearest point",
+            "To see that a step from $q$ toward another point of $K$ stays in $K$",
+            "To see that $p$ does not lie in $K$",
+            "To compute $\\langle u,p\\rangle$"
           ],
-          "answer": [0, 1, 2],
-          "explain": "Hahn–Banach guarantees a supporting hyperplane at every boundary point. Homogeneity and subadditivity are immediate from the sup definition. Convex bodies need not have finitely many extreme points — a Euclidean ball has uncountably many.",
-          "hint": "Three are general convex-body facts; one is a polytope-only property."
-        },
-        {
-          "type": "numeric",
-          "q": "Let $K=[-1,1]^2\\subset\\mathbb{R}^2$ and $u=(\\cos\\theta,\\sin\\theta)$. Compute $h_K(u)$ when $\\theta=\\pi/4$ (give the value to 3 decimals).",
-          "answer": 1.414,
-          "tol": 0.01,
-          "explain": "$h_K(u)=\\sup_{|x_1|,|x_2|\\le 1}(x_1\\cos\\theta+x_2\\sin\\theta)=|\\cos\\theta|+|\\sin\\theta|$. At $\\theta=\\pi/4$ this is $\\sqrt 2\\approx 1.414$.",
-          "hint": "Maximise $x_1\\cos\\theta+x_2\\sin\\theta$ over $|x_i|\\le1$ independently."
+          "answer": 1,
+          "explain": "A nearest point exists in each closed set. But only in a convex set the small step stays in the set, so that it would give a nearer point.",
+          "hint": "For which step does one need a segment in $K$?"
         }
       ]
     },
@@ -44,38 +74,53 @@
       "title": "Minkowski sum & mixed volumes",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$A$ is a box with the sides $2$ and $1$, and $B$ is a box with the sides $1$ and $3$. The sides are parallel to the axes, and the first number is the width. What is the area of $A+B$?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "The sum is a box with the sides $2+1=3$ and $1+3=4$."
+        },
+        {
           "type": "mcq",
-          "q": "Let $B\\subset\\mathbb{R}^n$ be the unit ball and $K$ a convex body. The Steiner formula expands $\\mathrm{vol}(K+\\varepsilon B)$ as a polynomial in $\\varepsilon$. What is the coefficient of $\\varepsilon$ to leading order?",
+          "q": "$A$ is a disk with radius $2$ and $B$ is a disk with radius $3$. What is $A+B$?",
           "choices": [
-            "$\\mathrm{vol}(K)$",
-            "$\\mathrm{surf}(K)$, the surface area of $K$ (equivalently $n\\,V(K,\\ldots,K,B)$)",
-            "$\\mathrm{vol}(B)$",
-            "$0$"
+            "An ellipse",
+            "A disk with radius $\\sqrt{13}$",
+            "A ring",
+            "A disk with radius $5$"
           ],
-          "answer": 1,
-          "explain": "Differentiating $\\mathrm{vol}(K+\\varepsilon B)$ at $\\varepsilon=0$ gives the surface area of $K$; the mixed-volume form $n\\,V(K,\\ldots,K,B)$ is the same number, since the Steiner polynomial expands $\\mathrm{vol}(K)+\\varepsilon\\,\\mathrm{surf}(K)+O(\\varepsilon^2)$.",
-          "hint": "The first-order term measures how fast volume grows when you grow $K$ by an $\\varepsilon$ shell."
+          "answer": 3,
+          "explain": "The support functions add: $h=2+3=5$ in each direction. This is a disk with radius $5$."
+        },
+        {
+          "type": "mcq",
+          "q": "$A$ is a convex body in the plane, and $D$ is the disk with radius $1$. What is the coefficient of $s$ in the area of $A+sD$?",
+          "choices": [
+            "The length of the border of $A$",
+            "The area of $A$",
+            "$\\pi$",
+            "The width of $A$"
+          ],
+          "answer": 0,
+          "explain": "Along the border there is a strip of width $s$. Its area is $s$ times the length of the border, up to a term with $s^2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$A$ is a box with the sides $2$ and $1$, and $B$ is a box with the sides $1$ and $3$, with the first number as the width. What is the mixed area $V(A,B)$?",
+          "answer": 3.5,
+          "tol": 0.001,
+          "explain": "$|A+B|=12$, $|A|=2$ and $|B|=3$. So $2V(A,B)=12-2-3=7$.",
+          "hint": "$|A+B|=|A|+2V(A,B)+|B|$."
         },
         {
           "type": "numeric",
-          "q": "Let $A=[0,2]\\times[0,1]$ and $B=[0,1]\\times[0,3]$ in $\\mathbb{R}^2$. Compute $\\mathrm{vol}(A+B)$.",
+          "q": "$A$ is a triangle with area $3$ and $B$ is a shifted copy of $A$. What is the area of $A+B$?",
           "answer": 12,
-          "tol": 0.01,
-          "explain": "$A+B=[0,3]\\times[0,4]$, so $\\mathrm{vol}(A+B)=3\\cdot 4=12$. Note this is larger than $\\mathrm{vol}(A)+\\mathrm{vol}(B)=2+3=5$.",
-          "hint": "For rectangles the Minkowski sum is the rectangle of summed widths."
-        },
-        {
-          "type": "mcq",
-          "q": "The mixed volume $V(K_1,\\ldots,K_n)$ of $n$ convex bodies in $\\mathbb{R}^n$ is best described as...",
-          "choices": [
-            "the volume of the intersection $K_1\\cap\\cdots\\cap K_n$",
-            "the unique symmetric multilinear function of $K_1,\\ldots,K_n$ whose diagonal $V(K,\\ldots,K)=\\mathrm{vol}(K)$",
-            "the volume of the Cartesian product $K_1\\times\\cdots\\times K_n$",
-            "the Minkowski sum volume $\\mathrm{vol}(K_1+\\cdots+K_n)$"
-          ],
-          "answer": 1,
-          "explain": "Mixed volumes are defined precisely as the symmetric polynomial coefficients in $\\mathrm{vol}(\\lambda_1 K_1+\\cdots+\\lambda_n K_n)$; symmetry, multilinearity in Minkowski sum, and the normalisation $V(K,\\ldots,K)=\\mathrm{vol}(K)$ characterise them uniquely.",
-          "hint": "Think of $V$ as the multilinear version of $\\mathrm{vol}$."
+          "tol": 0.001,
+          "explain": "$A+A=2A$ for a convex set, and this has the area $4\\cdot3$. A shift does not change it.",
+          "hint": "What is $A+A$?"
         }
       ]
     },
@@ -84,37 +129,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Brunn–Minkowski states $\\mathrm{vol}(A+B)^{1/n}\\ge\\mathrm{vol}(A)^{1/n}+\\mathrm{vol}(B)^{1/n}$. When does equality hold for convex bodies $A,B$?",
+          "q": "When are both sides of the Brunn–Minkowski inequality equal, for convex bodies $A$ and $B$?",
           "choices": [
-            "Always (the inequality is in fact an equality).",
-            "Iff $A=B$.",
-            "Iff $A$ and $B$ are homothetic — $B=\\lambda A+v$ for some $\\lambda>0$ and $v\\in\\mathbb{R}^n$.",
-            "Iff $A,B$ are both balls."
+            "If $A$ and $B$ have the same volume",
+            "Only if both are balls",
+            "If $B$ is a scaled and shifted copy of $A$",
+            "Always"
           ],
           "answer": 2,
-          "explain": "Equality holds precisely when $A$ and $B$ differ by a translation and a positive scaling. Balls are a special homothetic family but not the only one.",
-          "hint": "Translating $B$ and uniformly scaling it doesn't change the geometry of the pair."
+          "explain": "For $B=\\lambda A+v$ we have $A+B=(1+\\lambda)A+v$, and the roots of the volumes add. In all other cases the left side is larger."
         },
         {
           "type": "numeric",
-          "q": "Take $A=B$ the unit ball $B^n$ in $\\mathbb{R}^3$. Brunn–Minkowski compares $\\mathrm{vol}(A+B)^{1/3}$ to $\\mathrm{vol}(A)^{1/3}+\\mathrm{vol}(B)^{1/3}$. What is the ratio LHS/RHS?",
-          "answer": 1.0,
+          "q": "Two convex bodies in $\\mathbb R^3$ have the volumes $8$ and $27$. What is the smallest possible volume of their sum?",
+          "answer": 125,
           "tol": 0.001,
-          "explain": "$A+B=2B^3$, so $\\mathrm{vol}(A+B)=2^3\\mathrm{vol}(B^3)$ and $\\mathrm{vol}(A+B)^{1/3}=2\\,\\mathrm{vol}(B^3)^{1/3}$, exactly equal to the RHS. This is the equality case (homothetic with $\\lambda=1$).",
-          "hint": "$A+A=2A$ for any convex $A$ in the Minkowski sense."
+          "explain": "$|A+B|^{1/3}\\ge2+3=5$. Two cubes with the sides $2$ and $3$ reach this."
         },
         {
           "type": "mcq",
-          "q": "Which classical inequality follows from Brunn–Minkowski by taking $B=\\varepsilon B^n$ and expanding to first order in $\\varepsilon$?",
+          "q": "What follows if we take a small ball as $B$?",
           "choices": [
-            "The Cauchy–Schwarz inequality.",
-            "The isoperimetric inequality on $\\mathbb{R}^n$: among bodies of equal volume, the ball minimises surface area.",
-            "Jensen's inequality.",
-            "Hölder's inequality."
+            "Each body has a center",
+            "Among bodies with the same volume the ball has the smallest surface area",
+            "Each body contains a ball of the same volume",
+            "The ball has the largest surface area among all bodies with the same volume"
           ],
           "answer": 1,
-          "explain": "The first-order Steiner expansion turns Brunn–Minkowski into $\\mathrm{surf}(K)\\ge n\\,\\omega_n^{1/n}\\,\\mathrm{vol}(K)^{(n-1)/n}$, with equality iff $K$ is a ball — exactly the Euclidean isoperimetric inequality.",
-          "hint": "Think of $K+\\varepsilon B$ as an $\\varepsilon$-tubular neighbourhood."
+          "explain": "$|A+sB|$ grows at first like $|A|+s$ times the surface area. The inequality gives a lower bound for this, and the ball attains it."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$A$ is a box with the sides $4$ and $1$, $B$ a box with the sides $1$ and $4$. By how much is $\\sqrt{|A+B|}$ larger than $\\sqrt{|A|}+\\sqrt{|B|}$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$A+B$ is a square with the sides $5$, so the left side is $5$. On the right we have $2+2=4$.",
+          "hint": "What is $A+B$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A convex body in $\\mathbb R^3$ with a center is cut by parallel planes. Which section has the largest area?",
+          "choices": [
+            "This depends on the body",
+            "The one near to the top",
+            "The one through the center",
+            "All have the same area"
+          ],
+          "answer": 2,
+          "explain": "The root of the area is concave as a function of the height, and it has the same value at opposite heights. So it is largest in the middle.",
+          "hint": "Compare the sections at the heights $h$ and $-h$."
         }
       ]
     },
@@ -123,37 +188,47 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For a tetrahedron in $\\mathbb{R}^3$ the $f$-vector is $(f_0,f_1,f_2)=(4,6,4)$. Compute the alternating sum $f_0-f_1+f_2$.",
-          "answer": 2,
+          "q": "A polytope in $\\mathbb R^3$ has $10$ corners and $15$ edges. How many faces does it have?",
+          "answer": 7,
           "tol": 0.001,
-          "explain": "$4-6+4=2$. Euler's relation in $n=3$ gives $f_0-f_1+f_2=2$ (i.e. $1-(-1)^3=2$). Every 3-polytope has this sum equal to 2, matching the Euler characteristic of $S^2$.",
-          "hint": "Euler's relation: $\\sum(-1)^i f_i=1-(-1)^n$."
+          "explain": "$V-E+F=2$, so $F=2-10+15=7$."
+        },
+        {
+          "type": "numeric",
+          "q": "All faces of a polytope with $12$ corners in $\\mathbb R^3$ are triangles. How many faces does it have?",
+          "answer": 20,
+          "tol": 0.001,
+          "explain": "$3F=2E$ and $E=V+F-2=F+10$. So $3F=2F+20$. An example is the icosahedron."
         },
         {
           "type": "mcq",
-          "q": "The Minkowski–Weyl theorem says a subset $P\\subset\\mathbb{R}^n$ is a polytope iff...",
+          "q": "Which pair $(V,F)$ belongs to no polytope in $\\mathbb R^3$?",
           "choices": [
-            "$P$ is the intersection of finitely many half-spaces and unbounded.",
-            "$P$ is the convex hull of finitely many points; equivalently, $P$ is a bounded intersection of finitely many half-spaces.",
-            "$P$ has finitely many extreme points and is closed.",
-            "$P$ is the unit ball of some norm on $\\mathbb{R}^n$."
+            "$(6,9)$",
+            "$(8,6)$",
+            "$(6,8)$",
+            "$(6,6)$"
           ],
-          "answer": 1,
-          "explain": "Minkowski–Weyl is the equivalence of the V-representation (convex hull of vertices) and the H-representation (intersection of half-spaces), for bounded sets.",
-          "hint": "Two equivalent descriptions: vertices vs. half-spaces."
+          "answer": 0,
+          "explain": "We need $F\\le2V-4$. For $V=6$ this is $F\\le8$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The simplex in $\\mathbb R^4$ has $5$ corners, and any two of them are joined by an edge, any three form a triangle, and any four a face of dimension $3$. What is $f_0-f_1+f_2-f_3$?",
+          "answer": 0,
+          "tol": 0.001,
+          "explain": "$5-10+10-5=0$. This is $1-(-1)^4$.",
+          "hint": "Count pairs, triples and quadruples."
         },
         {
-          "type": "mcq",
-          "q": "A polytope $P\\subset\\mathbb{R}^n$ is called <em>simple</em> when...",
-          "choices": [
-            "every facet has the same number of vertices",
-            "every vertex lies on exactly $n$ facets",
-            "every face is a simplex",
-            "$P$ has no proper faces"
-          ],
-          "answer": 1,
-          "explain": "Simple polytopes have each vertex meeting exactly $n$ facets (equivalently, $n$ edges). The dual notion — every facet is a simplex — defines <em>simplicial</em> polytopes.",
-          "hint": "Don't confuse <em>simple</em> with <em>simplicial</em>: the two are polar-dual."
+          "type": "numeric",
+          "q": "How many corners does the cube in dimension $6$ have?",
+          "answer": 64,
+          "tol": 0.001,
+          "explain": "Each corner is a list of six signs, so there are $2^6$ of them. The cube has only $12$ sides.",
+          "hint": "The corners are the points with all coordinates $\\pm1$."
         }
       ]
     },
@@ -161,38 +236,58 @@
       "title": "John's ellipsoid & Banach–Mazur distance",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For a centrally symmetric convex body $K\\subset\\mathbb{R}^n$, John's theorem says the maximal inscribed ellipsoid $E$ satisfies which inclusion?",
-          "choices": [
-            "$E\\subseteq K\\subseteq\\sqrt n\\,E$",
-            "$E\\subseteq K\\subseteq n\\,E$",
-            "$E\\subseteq K\\subseteq 2E$",
-            "$\\sqrt n\\,E\\subseteq K\\subseteq nE$"
-          ],
-          "answer": 0,
-          "explain": "For symmetric $K$, John's inclusion is $E\\subseteq K\\subseteq\\sqrt n\\,E$. The non-symmetric version weakens the factor to $n$. The factor $\\sqrt n$ is saturated by the cross-polytope and the cube.",
-          "hint": "Symmetry buys a square-root factor."
-        },
-        {
           "type": "numeric",
-          "q": "The Banach–Mazur distance between the cube $[-1,1]^n$ and the cross-polytope $\\{x:|x_1|+\\cdots+|x_n|\\le 1\\}$ in $\\mathbb{R}^2$ is $d=\\sqrt 2$. Give this to 3 decimals.",
-          "answer": 1.414,
-          "tol": 0.01,
-          "explain": "Both bodies have their inscribed John ellipsoid matching a Euclidean disk up to a factor of $\\sqrt 2$ on either side, giving $d=\\sqrt 2\\approx 1.414$. In general, $d(\\text{cube}_n,\\text{cross-polytope}_n)=\\sqrt n$ — saturating John's bound.",
-          "hint": "These two bodies are polar duals; their distance saturates John."
+          "q": "What part of the area of a square does its largest ellipse have? Give two digits after the point.",
+          "answer": 0.785,
+          "tol": 0.006,
+          "explain": "It is the disk that touches all sides. The quotient is $\\frac{\\pi}{4}\\approx0.785$."
         },
         {
           "type": "mcq",
-          "q": "The set of $n$-dimensional normed spaces modulo isometry, equipped with the Banach–Mazur distance, is...",
+          "q": "$K=-K$ is a convex body in $\\mathbb R^9$, and $E$ is its largest ellipsoid. By which factor must we scale $E$ at most, so that it contains $K$?",
           "choices": [
-            "non-compact and infinite-dimensional",
-            "a compact metric space (the Banach–Mazur compactum) of finite radius around $\\ell^2_n$ — $\\le\\sqrt n$ for symmetric bodies, $\\le n$ in general (so multiplicative diameter $\\le n$, resp. $\\le n^2$)",
-            "discrete",
-            "homeomorphic to $\\mathbb{R}^n$"
+            "$9$",
+            "$2$",
+            "$81$",
+            "$3$"
+          ],
+          "answer": 3,
+          "explain": "$K\\subset\\sqrt n\\,E$ with $\\sqrt9=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "A linear map turns the square into a rhombus. What happens to the largest ellipse?",
+          "choices": [
+            "It stays a round disk",
+            "Its image is the largest ellipse of the rhombus",
+            "Its image is an ellipse in the rhombus, but in general not the largest one",
+            "The rhombus has several largest ellipses"
           ],
           "answer": 1,
-          "explain": "John's theorem implies every symmetric $n$-dim norm is within Banach–Mazur distance $\\le\\sqrt n$ of $\\ell^2_n$ (and $\\le n$ in the general non-symmetric case), so the compactum has finite radius around $\\ell^2_n$; the multiplicative diameter $d(K,L)\\le d(K,\\ell^2_n)\\,d(\\ell^2_n,L)$ is then $\\le n$ (resp. $\\le n^2$). Compactness comes from Auerbach + a precompactness argument.",
-          "hint": "John's inclusion bounds the radius around $\\ell^2_n$; the triangle inequality on $\\log d$ then bounds the diameter."
+          "explain": "A linear map multiplies all areas by the same factor and takes ellipses to ellipses. So the largest one stays the largest one."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The largest ellipsoid of the cube $|x_i|\\le1$ in $\\mathbb R^{16}$ is the unit ball. How far is a corner of the cube from the center?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The distance is $\\sqrt{1+\\dots+1}=\\sqrt{16}$. So the factor $\\sqrt n$ is needed.",
+          "hint": "The coordinates of a corner are $\\pm1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the Banach–Mazur distance of the square and the rhombus in the plane?",
+          "choices": [
+            "$\\sqrt2$",
+            "$1$",
+            "$2$",
+            "$\\frac{\\pi}{4}$"
+          ],
+          "answer": 1,
+          "explain": "A linear map takes the square exactly to the rhombus. So the distance is $1$.",
+          "hint": "The definition allows a linear map."
         }
       ]
     },
@@ -201,37 +296,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $K\\subset\\mathbb{R}^n$ be a closed convex body containing the origin. What is $(K^\\circ)^\\circ$?",
+          "q": "$K$ is the disk with radius $2$ around $0$. What is $K^\\circ$?",
           "choices": [
-            "$K^\\circ$ — the polar is its own polar.",
-            "$-K$ — the reflection of $K$ through the origin.",
-            "$K$ — the bipolar theorem says polarity is an involution.",
-            "$nK$"
+            "The disk with radius $2$",
+            "The disk with radius $4$",
+            "A square",
+            "The disk with radius $\\frac12$"
           ],
-          "answer": 2,
-          "explain": "The bipolar theorem: for closed convex $K$ containing $0$, $(K^\\circ)^\\circ=K$. (For general sets one takes the closed convex hull of $K\\cup\\{0\\}$.)",
-          "hint": "Polar duality is order-reversing and an involution."
-        },
-        {
-          "type": "numeric",
-          "q": "In $\\mathbb{R}^2$ the unit square $K=[-1,1]^2$ has $\\mathrm{vol}(K)=4$. Its polar $K^\\circ=\\{y:|y_1|+|y_2|\\le1\\}$ is the cross-polytope with $\\mathrm{vol}(K^\\circ)=2$. Compute $\\mathrm{vol}(K)\\cdot\\mathrm{vol}(K^\\circ)$.",
-          "answer": 8,
-          "tol": 0.01,
-          "explain": "$4\\cdot 2=8$. Mahler's conjecture predicts $\\mathrm{vol}(K)\\mathrm{vol}(K^\\circ)\\ge 4^n/n!=16/2=8$ in dimension 2 for symmetric $K$ — the cube–cross-polytope pair achieves equality. The case $n=2$ is Mahler's own theorem of 1939.",
-          "hint": "The polar of the cube is the cross-polytope, and vice versa."
+          "answer": 3,
+          "explain": "The largest value of $\\langle x,y\\rangle$ for $|x|\\le2$ is $2|y|$. It is at most $1$ exactly if $|y|\\le\\frac12$."
         },
         {
           "type": "mcq",
-          "q": "Bourgain's hyperplane (slicing) conjecture asks: does there exist a universal $c>0$ such that every centrally symmetric convex body $K\\subset\\mathbb{R}^n$ of volume 1 has some hyperplane section of volume...",
+          "q": "$K$ is the square $|x|\\le1$, $|y|\\le1$. Which point lies in $K^\\circ$?",
           "choices": [
-            "$\\ge c$",
-            "$\\le 1/c$",
-            "$=1$",
-            "$\\to 0$ as $n\\to\\infty$"
+            "$\\bigl(\\frac12,\\frac12\\bigr)$",
+            "$(1,1)$",
+            "$(1,\\frac12)$",
+            "$\\bigl(\\frac34,\\frac12\\bigr)$"
           ],
           "answer": 0,
-          "explain": "The conjecture asserts a dimension-free lower bound on the maximal hyperplane section: $\\sup_{H}\\mathrm{vol}(K\\cap H)\\ge c$. Klartag–Lehec (2022) proved the isotropic-constant bound $L_K=O((\\log n)^4)$, and Klartag (2023) improved this to $L_K=O(\\sqrt{\\log n})$, far past Bourgain's original bound of about $n^{1/4}$. In December 2024 Qingyang Guan proved $O(\\log\\log n)$, and a few days later Bo'az Klartag and Joseph Lehec used this to prove the conjecture.",
-          "hint": "The conjecture forbids 'all sections are tiny'."
+          "explain": "$K^\\circ$ consists of the points with $|y_1|+|y_2|\\le1$."
+        },
+        {
+          "type": "numeric",
+          "q": "A polytope in $\\mathbb R^3$ with $0$ in its interior has $5$ corners and $6$ faces. How many corners does its polar have?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "The corners of the polar belong to the faces of the polytope."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$K=-K$ is a body in the plane with $|K|\\,|K^\\circ|=9$. What is this product for the body $3K$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "The area of $3K$ is $9|K|$, and its polar is $\\frac13K^\\circ$ with the area $\\frac19|K^\\circ|$.",
+          "hint": "What is the polar of $3K$?"
+        },
+        {
+          "type": "numeric",
+          "q": "For the cube in $\\mathbb R^3$ the product of the volumes of the body and its polar is $\\frac{4^3}{3!}$. The cube $|x_i|\\le1$ has the volume $8$. What is the volume of its polar, the octahedron? Give two digits after the point.",
+          "answer": 1.333,
+          "tol": 0.006,
+          "explain": "$\\frac{64}{6}:8=\\frac43$.",
+          "hint": "Divide the product by the volume of the cube."
         }
       ]
     },
@@ -239,43 +349,112 @@
       "title": "Spherical sections & Dvoretzky",
       "questions": [
         {
+          "type": "numeric",
+          "q": "How many sides can a section of the cube in dimension $7$ by a plane of dimension $2$ have at most?",
+          "answer": 14,
+          "tol": 0.001,
+          "explain": "Each side of the section lies in one of the $2n=14$ sides of the cube."
+        },
+        {
           "type": "mcq",
-          "q": "Dvoretzky's theorem says every centred $n$-dim convex body has an almost-Euclidean section of dimension $k$ growing like...",
+          "q": "What does Dvoretzky's theorem say?",
           "choices": [
-            "$k\\sim n$",
-            "$k\\sim\\sqrt n$",
-            "$k\\sim\\log n$",
-            "$k$ bounded independent of $n$"
+            "Each body of high dimension is almost a ball",
+            "Only the cube has round sections",
+            "Each body $K=-K$ of high dimension has a section of dimension $k$ that is almost round",
+            "Each section of a body of high dimension is almost round"
           ],
           "answer": 2,
-          "explain": "Dvoretzky–Milman: $k=\\Omega(\\varepsilon^2\\log n)$ for $(1+\\varepsilon)$-Euclidean sections. The bound is tight up to constants (cube and cross-polytope saturate logarithmic growth).",
-          "hint": "Spherical concentration gives only a log-dimensional almost-round subspace."
+          "explain": "Some sections are round. Others, like the section of the cube along two axes, are not."
         },
         {
           "type": "mcq",
-          "q": "Milman's proof of Dvoretzky's theorem hinges on...",
+          "q": "How does the proof of Milman find the round section?",
           "choices": [
-            "the Riesz representation theorem",
-            "concentration of measure on the sphere $S^{n-1}$",
-            "the spectral theorem",
-            "the Hahn–Banach theorem"
+            "It takes a section through as many corners as possible",
+            "It takes the subspace along the longest axes",
+            "It chooses a subspace by chance",
+            "It removes the corners one by one"
           ],
-          "answer": 1,
-          "explain": "Milman established Lévy's lemma on $S^{n-1}$ for Lipschitz functionals and applied it to the norm restricted to a random subspace. Concentration of measure is the engine; Hahn–Banach (existence of supporting hyperplanes) is upstream of the convex-body setup but doesn't power the section result.",
-          "hint": "What makes random directions look uniformly the same?"
+          "answer": 2,
+          "explain": "The norm is near to its mean at most points of the sphere. So with a high probability it is almost constant on a small subspace chosen by chance."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A regular polygon has $2n$ sides. Its outer radius is $\\frac{1}{\\cos(\\pi/2n)}$ times the inner one. What is this quotient for $n=3$? Give two digits after the point.",
+          "answer": 1.155,
+          "tol": 0.006,
+          "explain": "$\\cos30^\\circ\\approx0.866$, and $1:0.866\\approx1.155$. This is the regular hexagon in the cube.",
+          "hint": "For $n=3$ the angle is $30$ degrees."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements are true consequences or close cousins of Dvoretzky's theorem?",
+          "type": "mcq",
+          "q": "Which body has almost round sections of much larger dimension than the cube?",
           "choices": [
-            "Every $n$-dim normed space has an almost-isometric $\\Omega(\\log n)$-dim subspace isomorphic to Hilbert space.",
-            "The original motivation of Dvoretzky was a question of Grothendieck on $\\ell^2$-like subspaces of Banach spaces.",
-            "Every convex body is itself an ellipsoid.",
-            "John's theorem: every centred convex body has a unique maximal inscribed ellipsoid."
+            "The polar of the cube",
+            "No body with corners",
+            "A long thin box",
+            "Each image of the cube under a linear map"
           ],
-          "answer": [0, 1, 3],
-          "explain": "The almost-Hilbert subspace and Grothendieck's question are direct restatements of Dvoretzky and its historical motivation. John's theorem is a closely related convex-geometric fact about ellipsoidal approximation. Not every convex body is an ellipsoid — most are far from it; Dvoretzky only guarantees an almost-ellipsoidal <em>section</em>.",
-          "hint": "Dvoretzky finds a round subspace, not a round body."
+          "answer": 0,
+          "explain": "For the body $|x_1|+\\dots+|x_n|\\le1$ the dimension can be a fixed part of $n$. For the cube it is only about $\\log n$. A box is the image of a cube under a linear map.",
+          "hint": "Section 7 has the name for this body."
+        }
+      ]
+    },
+    "cg-support-function": {
+      "title": "The support function",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$K$ is the disk with radius $2$ around the point $(3,0)$. What is $h_K(u)$ for $u=(1,0)$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "The point of $K$ that is farthest to the right is $(5,0)$."
+        },
+        {
+          "type": "numeric",
+          "q": "$K$ is the square $|x|\\le1$, $|y|\\le1$, and $u=\\bigl(\\frac35,\\frac45\\bigr)$. What is $h_K(u)$?",
+          "answer": 1.4,
+          "tol": 0.001,
+          "explain": "$h_K(u)=|u_1|+|u_2|=\\frac35+\\frac45=\\frac75$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two convex bodies have the same support values in the four directions right, up, left and down. What follows?",
+          "choices": [
+            "They are equal",
+            "They have the same area",
+            "They have the same corners",
+            "They fit into the same smallest box with sides along the axes"
+          ],
+          "answer": 3,
+          "explain": "The four values say only how far the bodies reach in these directions. A disk and a square around it have the same values."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$h_K(u)\\le h_L(u)$ holds for all $u$. What follows for the convex bodies $K$ and $L$?",
+          "choices": [
+            "$L\\subset K$",
+            "$K\\subset L$",
+            "$K=L$",
+            "Only $|K|\\le|L|$"
+          ],
+          "answer": 1,
+          "explain": "Each $x\\in K$ satisfies $\\langle u,x\\rangle\\le h_K(u)\\le h_L(u)$ for all $u$. So $x\\in L$.",
+          "hint": "Describe $L$ by its inequalities."
+        },
+        {
+          "type": "numeric",
+          "q": "$K$ is the triangle with the corners $(0,0)$, $(4,0)$ and $(0,2)$. What is $h_K(u)$ for $u=(-1,0)$?",
+          "answer": 0,
+          "tol": 0.001,
+          "explain": "We need the largest value of $-x$ on the triangle. It is $0$, at the points with $x=0$.",
+          "hint": "It is enough to look at the corners."
         }
       ]
     }

@@ -1,137 +1,41 @@
 {
   "topic": "convex-geometry",
   "title": "Convex geometry",
-  "hero": "<section class=\"hero\">\n  <h1>Convex geometry</h1>\n  <p class=\"sub\">Convex bodies in $\\mathbb{R}^n$ sit at the crossroads of analysis, combinatorics, and probability. The same body acquires four different personalities — its <em>support function</em>, its <em>polar dual</em>, its <em>face lattice</em>, and its <em>John ellipsoid</em> — and each one captures a different inequality. Brunn–Minkowski is the master inequality; Dvoretzky's theorem is the punchline; everything else is a step between.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Convex geometry</h1>\n  <p class=\"sub\">A body is convex if it contains the whole segment between any two of its points. This sounds like a weak condition. But it has strong consequences for volumes, for the number of corners and sides, and even for the shape of sections. In a space of high dimension, each convex body with a center has a plane section that is almost a circle.</p>\n</section>",
   "sections": [
     {
       "id": "bodies",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bodies\">\n<h2>1. Convex bodies & supporting hyperplanes</h2>\n\n<p>A <strong>convex body</strong> is a compact convex subset $K\\subset\\mathbb{R}^n$ with non-empty interior. Convexity says that for any $x,y\\in K$ and $t\\in[0,1]$ the point $(1-t)x+ty$ also lies in $K$. <a href=\"./point-set-topology.html#compact\" data-auto-inline-link=\"1\" data-concept-id=\"compactness\" data-blurb=\"Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.\">Compactness</a> plus interior buys you both extremes — the boundary $\\partial K$ is a closed hypersurface, and the volume $\\mathrm{vol}(K)$ is a positive finite number.</p>\n\n<p>Convex bodies are completely determined by their <em>support function</em>:</p>\n<p style=\"text-align:center\">$h_K(u)=\\sup_{x\\in K}\\,\\langle u,x\\rangle,\\qquad u\\in\\mathbb{R}^n.$</p>\n<p>The function $h_K$ is positively 1-homogeneous and subadditive (hence convex), and the body recovers as</p>\n<p style=\"text-align:center\">$K=\\bigcap_{u\\in S^{n-1}}\\{x:\\langle u,x\\rangle\\le h_K(u)\\}.$</p>\n\n<p>For every unit vector $u$, the hyperplane $H_u=\\{x:\\langle u,x\\rangle=h_K(u)\\}$ is a <strong>supporting hyperplane</strong>: it touches $K$ but leaves all of $K$ on one side. Hahn–Banach in finite dimension (= a one-line separation argument) guarantees that <em>every</em> boundary point of $K$ has a supporting hyperplane through it. At smooth boundary points the hyperplane is unique and is the tangent space; at corners (e.g. vertices of a polytope) there is a whole fan of supporting hyperplanes.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-support",
-            "title": "Support function on the sphere",
-            "hint": "drag the angle slider · watch the supporting hyperplane sweep around $K$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "sup-shape",
-                "label": "body",
-                "optionsHtml": "\n      <option value=\"square\">square $[-1,1]^2$</option>\n      <option value=\"disk\">unit disk</option>\n      <option value=\"hex\">regular hexagon</option>\n      <option value=\"tri\">equilateral triangle</option>\n    "
-              },
-              {
-                "type": "slider",
-                "id": "sup-theta",
-                "label": "direction $\\theta$",
-                "min": 0,
-                "max": 6.2832,
-                "value": 0.6,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "sup-theta-out",
-                "class": "pill",
-                "text": "θ=0.60"
-              }
-            ],
-            "svg": {
-              "id": "sup-svg",
-              "viewBox": "0 0 640 360",
-              "width": "100%",
-              "height": 360,
-              "ariaLabel": "Support function visualised by a rotating supporting hyperplane",
-              "title": "Supporting hyperplane and h_K(u) for a chosen body and direction"
-            },
-            "readout": {
-              "id": "sup-out"
-            },
-            "bodyScript": "<script>\n/* ====================== §1 Support function ====================== */\n(function(){\n  const svg = $('#sup-svg'), out = $('#sup-out');\n  const shapeSel = $('#sup-shape'), thIn = $('#sup-theta'), thOut = $('#sup-theta-out');\n  const W = 640, H = 360, cx = 260, cy = 180, scale = 110;\n  function bodyVerts(kind){\n    if(kind==='square') return [[-1,-1],[1,-1],[1,1],[-1,1]];\n    if(kind==='hex'){\n      const v=[]; for(let k=0;k<6;k++){ const a=Math.PI/3*k+Math.PI/6; v.push([Math.cos(a),Math.sin(a)]); } return v;\n    }\n    if(kind==='tri') return [[0,1.1],[-0.95,-0.55],[0.95,-0.55]];\n    /* disk: discrete approximation for drawing */\n    const v=[]; for(let k=0;k<96;k++){ const a=2*Math.PI*k/96; v.push([Math.cos(a),Math.sin(a)]); } return v;\n  }\n  function supportVal(kind, u){\n    if(kind==='disk') return 1;\n    const verts = bodyVerts(kind);\n    let h = -Infinity;\n    for(const v of verts){ const d = v[0]*u[0]+v[1]*u[1]; if(d>h) h=d; }\n    return h;\n  }\n  function draw(){\n    const kind = shapeSel.value;\n    const theta = parseFloat(thIn.value);\n    thOut.textContent = `θ=${theta.toFixed(2)}`;\n    const u = [Math.cos(theta), Math.sin(theta)];\n    const h = supportVal(kind, u);\n    svg.innerHTML = '';\n    /* axes */\n    svg.appendChild(SVG('line',{x1:cx,y1:30,x2:cx,y2:330,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:60,y1:cy,x2:460,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    /* body */\n    const verts = bodyVerts(kind);\n    const pts = verts.map(v=>`${cx+v[0]*scale},${cy-v[1]*scale}`).join(' ');\n    svg.appendChild(SVG('polygon',{points:pts,fill:'color-mix(in srgb, var(--violet) 22%, transparent)',\n      stroke:'var(--violet)','stroke-width':1.6}));\n    /* origin */\n    svg.appendChild(SVG('circle',{cx,cy,r:3,fill:'var(--ink)'}));\n    /* direction vector u (from origin) */\n    const ux = cx + u[0]*70, uy = cy - u[1]*70;\n    drawArrow(svg,[cx,cy],[ux,uy],{color:'var(--yellow)',markerId:'arr-u',width:2});\n    const tlab = SVG('text',{x:ux+8,y:uy-6,'font-size':12,fill:'var(--yellow)'});\n    tlab.textContent = 'u'; svg.appendChild(tlab);\n    /* supporting hyperplane: line  <u,x> = h_K(u). Perpendicular to u, at distance h from origin. */\n    const px = cx + u[0]*h*scale, py = cy - u[1]*h*scale; /* foot of perpendicular */\n    const perp = [-u[1], u[0]];\n    const lx1 = px + perp[0]*180, ly1 = py - perp[1]*180;\n    const lx2 = px - perp[0]*180, ly2 = py + perp[1]*180;\n    svg.appendChild(SVG('line',{x1:lx1,y1:ly1,x2:lx2,y2:ly2,stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'6,4'}));\n    svg.appendChild(SVG('circle',{cx:px,cy:py,r:4,fill:'var(--cyan)'}));\n    /* contact set: highlight vertices/points where <u,v>=h to within eps */\n    if(kind!=='disk'){\n      for(const v of verts){\n        const d = v[0]*u[0]+v[1]*u[1];\n        if(Math.abs(d - h) < 1e-6){\n          svg.appendChild(SVG('circle',{cx:cx+v[0]*scale,cy:cy-v[1]*scale,r:5,fill:'var(--yellow)','stroke':'var(--ink)','stroke-width':1}));\n        }\n      }\n    } else {\n      svg.appendChild(SVG('circle',{cx:cx+u[0]*scale,cy:cy-u[1]*scale,r:5,fill:'var(--yellow)','stroke':'var(--ink)','stroke-width':1}));\n    }\n    /* legend (viewport coords) */\n    const lg = SVG('g',{transform:'translate(470, 50)'});\n    lg.appendChild(SVG('rect',{x:-6,y:-12,width:160,height:84,fill:'var(--panel2)',stroke:'var(--line)',rx:4}));\n    const r1 = SVG('text',{x:4,y:4,'font-size':12,fill:'var(--ink)'}); r1.textContent = `h_K(u) = ${h.toFixed(3)}`; lg.appendChild(r1);\n    const r2 = SVG('text',{x:4,y:24,'font-size':11,fill:'var(--mute)'}); r2.textContent = `u = (${u[0].toFixed(2)}, ${u[1].toFixed(2)})`; lg.appendChild(r2);\n    const r3 = SVG('text',{x:4,y:42,'font-size':11,fill:'var(--cyan)'}); r3.textContent = 'dashed: supporting line'; lg.appendChild(r3);\n    const r4 = SVG('text',{x:4,y:58,'font-size':11,fill:'var(--yellow)'}); r4.textContent = 'yellow: contact point(s)'; lg.appendChild(r4);\n    svg.appendChild(lg);\n    out.textContent = `Direction u = (${u[0].toFixed(3)}, ${u[1].toFixed(3)});  h_K(u) = ${h.toFixed(4)}.  At a corner of a polytope, h_K is non-smooth and many directions share the same contact vertex.`;\n  }\n  shapeSel.addEventListener('change', draw);\n  thIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-support"
+          "html": "<section id=\"bodies\">\n<h2>1. Bodies and the lines that touch them</h2>\n<div class=\"ok\"><strong>Definition.</strong> A set $K\\subset\\mathbb R^n$ is <strong>convex</strong> if for all $x,y\\in K$ and $0\\le t\\le1$ the point $(1-t)x+ty$ lies in $K$. A <strong>convex body</strong> is a convex set that is closed and bounded and contains a small ball.</div>\n<p>Disks, triangles and cubes are convex bodies. A ring is not convex, and neither is a star. For any set there is a smallest convex set that contains it, the <strong>convex hull</strong>. If the set consists of finitely many points in the plane, think of a rubber band around them.</p>\n<p>How does a line through a given point lie with respect to the body? The answer depends only on where the point is.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Drag the angle slider: the dashed supporting line $\\{x:\\langle u,x\\rangle=h_K(u)\\}$ rolls around the boundary of $K$, hitting a single point in smooth directions and a whole edge or vertex in degenerate ones. The plot of $h_K$ on $S^{n-1}$ is exactly the dual description of $K$ — once you know it for every $u$, you know the body.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>Every convex body is the convex hull of its extreme points. Drag the points below: pull one outward and it becomes a vertex; push it inside the others and it drops out of the boundary entirely.</p>\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "draggable-points-2d",
+          "slug": "body-planes",
           "params": {
-            "widgetId": "w-hull-drag",
-            "svgId": "hull-svg",
-            "outputId": "hull-out",
-            "title": "The convex hull (drag the points)",
-            "hint": "drag any point",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Convex hull of draggable points updating live",
-            "points": [
-              {
-                "id": "p0",
-                "x": 180,
-                "y": 90,
-                "color": "var(--cyan)"
-              },
-              {
-                "id": "p1",
-                "x": 430,
-                "y": 80,
-                "color": "var(--cyan)"
-              },
-              {
-                "id": "p2",
-                "x": 520,
-                "y": 170,
-                "color": "var(--cyan)"
-              },
-              {
-                "id": "p3",
-                "x": 400,
-                "y": 240,
-                "color": "var(--cyan)"
-              },
-              {
-                "id": "p4",
-                "x": 180,
-                "y": 230,
-                "color": "var(--cyan)"
-              },
-              {
-                "id": "p5",
-                "x": 110,
-                "y": 160,
-                "color": "var(--cyan)"
-              },
-              {
-                "id": "p6",
-                "x": 320,
-                "y": 160,
-                "color": "var(--yellow)"
-              }
-            ],
-            "bodyScript": "\n  function hull(P){\n    const s=P.slice().sort(function(a,b){return a.x-b.x||a.y-b.y;});\n    if(s.length<3) return s;\n    const cross=function(o,a,b){return (a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);};\n    const lo=[]; for(const p of s){ while(lo.length>=2&&cross(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop(); lo.push(p);}\n    const up=[]; for(let i=s.length-1;i>=0;i--){ const p=s[i]; while(up.length>=2&&cross(up[up.length-2],up[up.length-1],p)<=0)up.pop(); up.push(p);}\n    lo.pop(); up.pop(); return lo.concat(up);\n  }\n  function draw(){\n    G.innerHTML='';\n    const H=hull(pts);\n    if(H.length>=3){ let d='M'+H[0].x.toFixed(1)+' '+H[0].y.toFixed(1); for(let i=1;i<H.length;i++)d+=' L'+H[i].x.toFixed(1)+' '+H[i].y.toFixed(1); d+=' Z';\n      G.appendChild(SVG('path',{d:d,fill:'var(--cyan)','fill-opacity':0.12,stroke:'var(--cyan)','stroke-width':2})); }\n    const interior=pts.length-H.length;\n    out.textContent='The convex hull is the smallest convex set containing the points — drag a point outward to push the boundary, or inward to drop it from the hull.\\n'\n      +'points: '+pts.length+',   hull vertices (extreme points): '+H.length+',   interior points: '+interior+'\\n'\n      +'a point is a vertex of the hull iff it is NOT in the convex hull of the others — that is exactly what it means to be an extreme point.';\n  }\n",
-            "outputInitial": "&nbsp;"
+            "widgetId": "w-cv-line",
+            "title": "A line through a point",
+            "hint": "drag the yellow point and turn the line",
+            "figure": "line",
+            "controls": "<div class=\"row\"><label for=\"cv-t\">angle</label><input id=\"cv-t\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"2\" aria-label=\"The angle of the line\"><span id=\"cv-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-hull-drag"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In higher dimensions we take a <strong>hyperplane</strong> in place of the line. This is a set $\\{x:\\langle u,x\\rangle=c\\}$ with a vector $u\\ne0$. It has the dimension $n-1$ and divides the space into two halves.</p>\n<div class=\"ok\"><strong>Theorem (Minkowski).</strong> Let $K$ be a convex body.\n<ul><li>If $p$ lies outside $K$, there is a hyperplane that separates $p$ from $K$.</li>\n<li>If $p$ lies on the border of $K$, there is a hyperplane through $p$ with $K$ on one side. It is called a <strong>supporting hyperplane</strong>.</li></ul></div>\n<p><strong>Proof of the first part.</strong> Let $q$ be the point of $K$ that is nearest to $p$, and let $u=p-q$. If a point $x\\in K$ had $\\langle u,x-q\\rangle\\gt0$, then a small step from $q$ toward $x$ would bring us nearer to $p$. The points of this step lie in $K$, because $K$ is convex. So $\\langle u,x\\rangle\\le\\langle u,q\\rangle$ for all $x\\in K$. For $p$ we have $\\langle u,p\\rangle=\\langle u,q\\rangle+|u|^2$, which is larger. Each hyperplane between these two values separates. $\\square$</p>\n<p>In spaces of infinite dimension the same idea is <a href=\"./functional-analysis.html#bigfour\">the theorem of Hahn and Banach</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -140,11 +44,72 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#john\">Convex geometry</a> · John's ellipsoid &amp; Banach–Mazur distance</div>\n    <div><a href=\"./convex-geometry.html#minkowski-sum\">Convex geometry</a> · Minkowski sum &amp; mixed volumes</div>\n    <div><a href=\"./convex-geometry.html#polar\">Convex geometry</a> · Polar duality &amp; Mahler conjecture</div>\n    <div><a href=\"./convex-geometry.html#polytopes\">Convex geometry</a> · Polytopes &amp; the f-vector</div>\n    <div><a href=\"./discrete-geometry.html#helly\">Discrete geometry</a> · Helly’s and Radon’s theorems</div>\n    <div><a href=\"./geometry-of-numbers.html#body\">Geometry of numbers</a> · Minkowski’s convex body theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#polytopes\">Convex geometry</a> · Numbers of corners and faces of a polytope</div>\n    <div><a href=\"./convex-geometry.html#support\">Convex geometry</a> · The support function</div>\n    <div><a href=\"./discrete-geometry.html#helly\">Discrete geometry</a> · Helly’s and Radon’s theorems</div>\n    <div><a href=\"./geometry-of-numbers.html#body\">Geometry of numbers</a> · Minkowski’s convex body theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"support\">\n<h2>2. How far does the body reach?</h2>\n<p>Choose a direction, that is a vector $u$ of length $1$. How far does $K$ reach in this direction? The answer is the <strong>support function</strong></p>\n<p style=\"text-align:center\">$\\displaystyle h_K(u)=\\max_{x\\in K}\\langle u,x\\rangle .$</p>\n<p>The hyperplane $\\{x:\\langle u,x\\rangle=h_K(u)\\}$ touches $K$, and $K$ lies on one side of it. For the square with $|x|\\le1$ and $|y|\\le1$ we get $h(u)=|u_1|+|u_2|$, because the maximum is attained at a corner.</p>\n<p>Suppose that we know $h_K$ for some directions only. Is $K$ then known?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "body-planes",
+          "params": {
+            "widgetId": "w-cv-support",
+            "title": "Do the values determine the body?",
+            "hint": "drag the yellow points; the yellow body is their convex hull; dashed: the touching lines, green if both bodies have the same one",
+            "figure": "support",
+            "controls": "<div class=\"row\" id=\"cv-n\" role=\"group\" aria-label=\"The directions\"><span class=\"small\">directions</span><button type=\"button\" data-v=\"4\">four</button><button type=\"button\" data-v=\"8\">eight</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Eight directions were enough for this square, because they contain the directions of its four sides. For a disk no finite number is enough. But all directions together always suffice.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A convex body is determined by its support function: <p style=\"text-align:center\">$\\displaystyle K=\\{x:\\langle u,x\\rangle\\le h_K(u)\\text{ for all }u\\text{ with }|u|=1\\}.$</p></div>\n<p><strong>Proof.</strong> Each point of $K$ satisfies all these inequalities. A point $p$ outside is separated from $K$ by a hyperplane. If $u$ is the direction of this hyperplane, then $\\langle u,p\\rangle\\gt h_K(u)$. $\\square$</p>\n<p>So we can replace bodies by functions. And we can compare bodies: $K\\subset L$ holds exactly if $h_K(u)\\le h_L(u)$ for all $u$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "cg-support-function",
+          "html": "<div class=\"quiz\" data-concept=\"cg-support-function\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#john\">Convex geometry</a> · John's ellipsoid</div>\n    <div><a href=\"./convex-geometry.html#minkowski-sum\">Convex geometry</a> · Minkowski sums and mixed volumes</div>\n    <div><a href=\"./convex-geometry.html#polar\">Convex geometry</a> · Polar bodies and the question of Mahler</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -153,67 +118,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"minkowski-sum\">\n<h2>2. Minkowski sum & mixed volumes</h2>\n\n<p>The <strong>Minkowski sum</strong> of two convex sets is</p>\n<p style=\"text-align:center\">$A+B=\\{a+b:a\\in A,\\ b\\in B\\}.$</p>\n<p>It is again convex; for scalars $\\lambda\\ge0$ one writes $\\lambda A=\\{\\lambda a:a\\in A\\}$. The two operations endow the set of convex bodies with the structure of a positive cone, and the support function turns Minkowski sum into pointwise addition: $h_{A+B}=h_A+h_B$.</p>\n\n<p>The deep observation (Minkowski 1903) is that <em>volume is a polynomial</em> under Minkowski combination. For convex bodies $K_1,\\ldots,K_m\\subset\\mathbb{R}^n$ and $\\lambda_i\\ge0$,</p>\n<p style=\"text-align:center\">$\\mathrm{vol}(\\lambda_1 K_1+\\cdots+\\lambda_m K_m)=\\sum_{i_1,\\ldots,i_n=1}^m V(K_{i_1},\\ldots,K_{i_n})\\,\\lambda_{i_1}\\cdots\\lambda_{i_n},$</p>\n<p>where $V$ is symmetric in its arguments, multilinear with respect to Minkowski sum, and normalised so that $V(K,\\ldots,K)=\\mathrm{vol}(K)$. The coefficient $V(K_1,\\ldots,K_n)$ is the <strong>mixed volume</strong> — the central numerical invariant of convex geometry.</p>\n\n<p>Mixed volumes specialise to many familiar quantities. With $B$ the unit ball, the <em>Steiner formula</em></p>\n<p style=\"text-align:center\">$\\mathrm{vol}(K+\\varepsilon B)=\\sum_{k=0}^n\\binom{n}{k}\\varepsilon^k\\,W_k(K)$</p>\n<p>has coefficients $W_k(K)=V(K,\\ldots,K,\\underbrace{B,\\ldots,B}_{k})$ — the <em>quermassintegrals</em>. The first non-trivial coefficient $W_1(K)=\\mathrm{surf}(K)/n$ recovers the surface area; the top coefficient $W_n=\\mathrm{vol}(B)$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-mink",
-            "title": "Minkowski sum of two polygons",
-            "hint": "slide $\\lambda$ — interpolate from $A$ to $A+B$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "mk-shapeA",
-                "label": "$A$",
-                "optionsHtml": "\n      <option value=\"square\" selected>square</option>\n      <option value=\"tri\">triangle</option>\n      <option value=\"hex\">hexagon</option>\n    "
-              },
-              {
-                "type": "select",
-                "id": "mk-shapeB",
-                "label": "$B$",
-                "optionsHtml": "\n      <option value=\"tri\" selected>triangle</option>\n      <option value=\"square\">square</option>\n      <option value=\"hex\">hexagon</option>\n    "
-              },
-              {
-                "type": "slider",
-                "id": "mk-lam",
-                "label": "scale $\\lambda$ on $B$",
-                "min": 0,
-                "max": 1.6,
-                "value": 0.8,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "mk-lam-out",
-                "class": "pill",
-                "text": "λ=0.80"
-              }
-            ],
-            "svg": {
-              "id": "mk-svg",
-              "viewBox": "0 0 640 340",
-              "width": "100%",
-              "height": 340,
-              "ariaLabel": "Minkowski sum of two polygons with adjustable scale",
-              "title": "A + λB drawn as the polygon sum"
-            },
-            "readout": {
-              "id": "mk-out"
-            },
-            "bodyScript": "<script>\n/* ====================== §2 Minkowski sum ====================== */\n(function(){\n  const svg = $('#mk-svg'), out = $('#mk-out');\n  const aSel = $('#mk-shapeA'), bSel = $('#mk-shapeB');\n  const lamIn = $('#mk-lam'), lamOut = $('#mk-lam-out');\n  function shape(kind){\n    if(kind==='square') return [[-0.7,-0.7],[0.7,-0.7],[0.7,0.7],[-0.7,0.7]];\n    if(kind==='tri') return [[0,0.85],[-0.75,-0.5],[0.75,-0.5]];\n    if(kind==='hex'){\n      const v=[]; for(let k=0;k<6;k++){ const a=Math.PI/3*k+Math.PI/6; v.push([0.75*Math.cos(a),0.75*Math.sin(a)]); } return v;\n    }\n    return [[-1,-1],[1,-1],[1,1],[-1,1]];\n  }\n  function shapeArea(verts){\n    let a=0;\n    for(let i=0;i<verts.length;i++){\n      const j=(i+1)%verts.length;\n      a += verts[i][0]*verts[j][1] - verts[j][0]*verts[i][1];\n    }\n    return Math.abs(a)/2;\n  }\n  function ccwSort(pts){\n    const cx = pts.reduce((s,p)=>s+p[0],0)/pts.length;\n    const cy = pts.reduce((s,p)=>s+p[1],0)/pts.length;\n    return pts.slice().sort((u,v)=>Math.atan2(u[1]-cy,u[0]-cx)-Math.atan2(v[1]-cy,v[0]-cx));\n  }\n  function convexHull(pts){\n    /* Andrew monotone chain */\n    const ps = pts.slice().sort((a,b)=>a[0]-b[0] || a[1]-b[1]);\n    const cross = (o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);\n    const lower=[]; for(const p of ps){ while(lower.length>=2 && cross(lower[lower.length-2],lower[lower.length-1],p)<=0) lower.pop(); lower.push(p); }\n    const upper=[]; for(let i=ps.length-1;i>=0;i--){ const p=ps[i]; while(upper.length>=2 && cross(upper[upper.length-2],upper[upper.length-1],p)<=0) upper.pop(); upper.push(p); }\n    upper.pop(); lower.pop();\n    return lower.concat(upper);\n  }\n  function minkSum(A, B, lambda){\n    const out = [];\n    for(const a of A) for(const b of B) out.push([a[0]+lambda*b[0], a[1]+lambda*b[1]]);\n    return convexHull(out);\n  }\n  function draw(){\n    const A = shape(aSel.value), B = shape(bSel.value);\n    const lambda = parseFloat(lamIn.value);\n    lamOut.textContent = `λ=${lambda.toFixed(2)}`;\n    const sum = minkSum(A, B, lambda);\n    svg.innerHTML = '';\n    /* three sub-panels: A on left, B in middle, A+λB on right */\n    function panel(x0, verts, color, label){\n      const cx0 = x0, cy0 = 170, s = 60;\n      svg.appendChild(SVG('text',{x:cx0,y:30,'text-anchor':'middle','font-size':12,fill:'var(--mute)'})).textContent = label;\n      const pts = verts.map(v=>`${cx0+v[0]*s},${cy0-v[1]*s}`).join(' ');\n      svg.appendChild(SVG('polygon',{points:pts,fill:`color-mix(in srgb, ${color} 22%, transparent)`,stroke:color,'stroke-width':1.6}));\n    }\n    panel(120, A, 'var(--pink)', 'A');\n    panel(320, B.map(v=>[v[0]*lambda, v[1]*lambda]), 'var(--cyan)', `λB (λ=${lambda.toFixed(2)})`);\n    /* A+λB on right, smaller scale */\n    {\n      const cx0 = 520, cy0 = 170, s = 35;\n      svg.appendChild(SVG('text',{x:cx0,y:30,'text-anchor':'middle','font-size':12,fill:'var(--mute)'})).textContent = 'A + λB';\n      const pts = sum.map(v=>`${cx0+v[0]*s},${cy0-v[1]*s}`).join(' ');\n      svg.appendChild(SVG('polygon',{points:pts,fill:'color-mix(in srgb, var(--yellow) 22%, transparent)',\n        stroke:'var(--yellow)','stroke-width':1.6}));\n      /* overlay A and λB faintly */\n      const ptsA = A.map(v=>`${cx0+v[0]*s},${cy0-v[1]*s}`).join(' ');\n      svg.appendChild(SVG('polygon',{points:ptsA,fill:'none',stroke:'var(--pink)','stroke-width':1,'stroke-dasharray':'4,3','opacity':0.55}));\n      const ptsB = B.map(v=>`${cx0+v[0]*lambda*s},${cy0-v[1]*lambda*s}`).join(' ');\n      svg.appendChild(SVG('polygon',{points:ptsB,fill:'none',stroke:'var(--cyan)','stroke-width':1,'stroke-dasharray':'4,3','opacity':0.55}));\n    }\n    const areaA = shapeArea(A), areaB = shapeArea(B), areaSum = shapeArea(sum);\n    /* mixed-volume coefficient via Steiner: vol(A+λB) = vol(A) + 2λV(A,B) + λ²vol(B) */\n    /* numerical estimate via two values of λ — here just report area + the difference */\n    const mvEst = (areaSum - areaA - lambda*lambda*areaB) / (2*lambda || 1);\n    out.textContent =\n      `vol(A) = ${areaA.toFixed(3)};  vol(λB) = ${(lambda*lambda*areaB).toFixed(3)};  vol(A+λB) = ${areaSum.toFixed(3)}.\\n` +\n      `Steiner-polynomial fit: vol(A+λB) = vol(A) + 2λ·V(A,B) + λ²·vol(B), so mixed volume V(A,B) ≈ ${mvEst.toFixed(3)}.\\n` +\n      `The 2D mixed volume V(A,B) is sometimes called the \"mixed area\" of A and B.`;\n  }\n  aSel.addEventListener('change', draw);\n  bSel.addEventListener('change', draw);\n  lamIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mink"
+          "html": "<section id=\"minkowski-sum\">\n<h2>3. Adding two bodies</h2>\n<p>We add two sets by adding their points in all possible ways. The <strong>Minkowski sum</strong> is</p>\n<p style=\"text-align:center\">$\\displaystyle A+B=\\{a+b:\\ a\\in A,\\ b\\in B\\}.$</p>\n<p>For a number $s\\ge0$ we write $sB$ for the set of all $s\\,b$ with $b\\in B$. The sum of two convex bodies is convex. In a direction $u$ the sum reaches as far as both bodies together, so $h_{A+B}=h_A+h_B$.</p>\n<p>In the figure $A$ is a square with the sides $2$. We add $sB$. How does the area grow? It has three parts: the area of $A$, the area of $sB$, and a remainder, which we call the mixed part.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Vertex addition.</strong> For polygons the Minkowski sum has at most $|V(A)|+|V(B)|$ vertices, and its edges are exactly the disjoint union of the edges of $A$ and $\\lambda B$ sorted by slope. A handy way to compute $A+B$ for polygons is to walk both polygons' edge sequences in slope order and concatenate.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "body-planes",
+          "params": {
+            "widgetId": "w-cv-sum",
+            "title": "The sum of a square and a second body",
+            "hint": "blue sides come from the square, yellow ones from the second body, green ones from both",
+            "figure": "sum",
+            "controls": "<div class=\"row\" id=\"cv-b\" role=\"group\" aria-label=\"The second body\"><span class=\"small\">body</span><button type=\"button\" data-v=\"disk\">disk</button><button type=\"button\" data-v=\"square\">square</button><button type=\"button\" data-v=\"rod\">segment</button></div><div class=\"row\"><label for=\"cv-s\">$s$</label><input id=\"cv-s\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The factor s\"><span id=\"cv-s-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For the disk with radius $1$ the area is $4+8s+\\pi s^2$. The number $8$ is the length of the border of the square: we put a strip of width $s$ along each side. At the corners four quarters of a disk are missing, and they give $\\pi s^2$. For the square plus $s$ times itself we get $(2+2s)^2=4+8s+4s^2$.</p>\n<div class=\"ok\"><strong>Theorem (Minkowski).</strong> For convex bodies $A$ and $B$ in $\\mathbb R^n$ and $s\\ge0$ the volume $|A+sB|$ is a polynomial in $s$ of degree at most $n$, and its coefficients are not negative.</div>\n<p>In the plane we write $|A+sB|=|A|+2s\\,V(A,B)+s^2|B|$. The number $V(A,B)$ is the <strong>mixed area</strong>. We have $V(A,A)=|A|$. In dimension $n$ there are <strong>mixed volumes</strong> $V(K_1,\\dots,K_n)$ of $n$ bodies. They are the coefficients of the volume of $s_1K_1+\\dots+s_nK_n$.</p>\n<p>If $B$ is a ball, $A+sB$ is the set of all points whose distance from $A$ is at most $s$. Then the coefficient of $s$ is the surface area of $A$. Mixed volumes also count solutions of polynomial equations. This is the theorem of David Bernstein, which belongs to <a href=\"./toric-varieties.html#dictionary\">toric varieties</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -222,11 +154,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#brunn-minkowski\">Convex geometry</a> · Brunn–Minkowski inequality</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -235,61 +175,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"brunn-minkowski\">\n<h2>3. Brunn–Minkowski inequality</h2>\n\n<p>The single inequality that organises the whole subject is</p>\n<p style=\"text-align:center\">$\\boxed{\\;\\mathrm{vol}(A+B)^{1/n}\\ge\\mathrm{vol}(A)^{1/n}+\\mathrm{vol}(B)^{1/n}\\;}$</p>\n<p>for convex bodies (or, in the Prékopa–Leindler form, for arbitrary measurable sets). Equality holds iff $A$ and $B$ are <em>homothetic</em>: $B=\\lambda A+v$ for some $\\lambda>0$ and $v\\in\\mathbb{R}^n$.</p>\n\n<p>The functional form (Prékopa–Leindler, 1971/1972) is even stronger:</p>\n<p style=\"text-align:center\">$\\Bigl(\\int h\\Bigr)\\ge\\Bigl(\\int f\\Bigr)^{1-t}\\Bigl(\\int g\\Bigr)^t,$</p>\n<p>whenever $h\\bigl((1-t)x+ty\\bigr)\\ge f(x)^{1-t}g(y)^t$ for all $x,y$ and $t\\in[0,1]$. Applied to indicator functions $f=\\mathbf{1}_A$, $g=\\mathbf{1}_B$, $h=\\mathbf{1}_{(1-t)A+tB}$ one recovers Brunn–Minkowski via $\\log$-concavity of $t\\mapsto\\mathrm{vol}((1-t)A+tB)^{1/n}$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-bm",
-            "title": "Brunn–Minkowski numerical check",
-            "hint": "$n=2$, $A,B$ scaled disks/squares; slide $t$ — watch $(1-t)A+tB$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "bm-shape",
-                "label": "family",
-                "optionsHtml": "\n      <option value=\"disk-disk\" selected>disk vs scaled disk</option>\n      <option value=\"square-square\">square vs scaled square</option>\n      <option value=\"disk-square\">disk vs square (non-homothetic)</option>\n      <option value=\"tri-tri\">two equilateral triangles, different sizes</option>\n    "
-              },
-              {
-                "type": "slider",
-                "id": "bm-t",
-                "label": "interpolation $t$",
-                "min": 0,
-                "max": 1,
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.005
-              },
-              {
-                "type": "span",
-                "id": "bm-t-out",
-                "class": "pill",
-                "text": "t=0.50"
-              }
-            ],
-            "svg": {
-              "id": "bm-svg",
-              "viewBox": "0 0 640 320",
-              "width": "100%",
-              "height": 320,
-              "ariaLabel": "Brunn–Minkowski LHS vs RHS as a function of t",
-              "title": "LHS = vol((1-t)A + tB)^{1/n}, RHS = (1-t)vol(A)^{1/n} + t·vol(B)^{1/n}"
-            },
-            "readout": {
-              "id": "bm-out"
-            },
-            "bodyScript": "<script>\n/* ====================== §3 Brunn–Minkowski ====================== */\n(function(){\n  const svg = $('#bm-svg'), out = $('#bm-out');\n  const sel = $('#bm-shape'), tIn = $('#bm-t'), tOut = $('#bm-t-out');\n  const W = 640, H = 320, padL = 60, padR = 30, padT = 30, padB = 50;\n  function bodyDisk(r){ const v=[]; for(let k=0;k<96;k++){ const a=2*Math.PI*k/96; v.push([r*Math.cos(a),r*Math.sin(a)]); } return v; }\n  function bodySq(r){ return [[-r,-r],[r,-r],[r,r],[-r,r]]; }\n  function bodyTri(r){ return [[0,r*1.1],[-r*0.95,-r*0.55],[r*0.95,-r*0.55]]; }\n  function pickAB(kind){\n    if(kind==='disk-disk') return [bodyDisk(0.6), bodyDisk(1.2)];\n    if(kind==='square-square') return [bodySq(0.6), bodySq(1.1)];\n    if(kind==='disk-square') return [bodyDisk(0.6), bodySq(1.1)];\n    if(kind==='tri-tri') return [bodyTri(0.55), bodyTri(1.1)];\n    return [bodyDisk(0.6), bodyDisk(1.2)];\n  }\n  function area(verts){\n    let a=0;\n    for(let i=0;i<verts.length;i++){\n      const j=(i+1)%verts.length;\n      a += verts[i][0]*verts[j][1] - verts[j][0]*verts[i][1];\n    }\n    return Math.abs(a)/2;\n  }\n  function convexHull(pts){\n    const ps = pts.slice().sort((a,b)=>a[0]-b[0] || a[1]-b[1]);\n    const cross = (o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);\n    const lower=[]; for(const p of ps){ while(lower.length>=2 && cross(lower[lower.length-2],lower[lower.length-1],p)<=0) lower.pop(); lower.push(p); }\n    const upper=[]; for(let i=ps.length-1;i>=0;i--){ const p=ps[i]; while(upper.length>=2 && cross(upper[upper.length-2],upper[upper.length-1],p)<=0) upper.pop(); upper.push(p); }\n    upper.pop(); lower.pop();\n    return lower.concat(upper);\n  }\n  function interp(A, B, t){\n    const out = [];\n    for(const a of A) for(const b of B) out.push([(1-t)*a[0]+t*b[0], (1-t)*a[1]+t*b[1]]);\n    return convexHull(out);\n  }\n  function draw(){\n    const [A,B] = pickAB(sel.value);\n    const t = parseFloat(tIn.value);\n    tOut.textContent = `t=${t.toFixed(2)}`;\n    const aA = area(A), aB = area(B);\n    /* sample t' in [0,1] for LHS curve */\n    const samples = 40;\n    const lhs = [], rhs = [];\n    for(let i=0;i<=samples;i++){\n      const tt = i/samples;\n      const C = interp(A,B,tt);\n      const aC = area(C);\n      lhs.push([tt, Math.sqrt(aC)]);\n      rhs.push([tt, (1-tt)*Math.sqrt(aA) + tt*Math.sqrt(aB)]);\n    }\n    const yMax = Math.max(...lhs.map(p=>p[1]), ...rhs.map(p=>p[1]))*1.1;\n    svg.innerHTML = '';\n    /* axes */\n    function px(tt){ return padL + tt*(W-padL-padR); }\n    function py(y){ return H - padB - (y/yMax)*(H-padT-padB); }\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)'}));\n    let xl = SVG('text',{x:W-padR,y:H-padB+22,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    xl.textContent = 'interpolation t'; svg.appendChild(xl);\n    let yl = SVG('text',{x:padL-6,y:padT+10,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    yl.textContent = 'vol(·)^{1/n}'; svg.appendChild(yl);\n    /* tick labels */\n    [0,0.25,0.5,0.75,1].forEach(tt=>{\n      svg.appendChild(SVG('line',{x1:px(tt),y1:H-padB,x2:px(tt),y2:H-padB+4,stroke:'var(--mute)'}));\n      const t1 = SVG('text',{x:px(tt),y:H-padB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t1.textContent = tt.toFixed(2); svg.appendChild(t1);\n    });\n    /* RHS straight line (chord) */\n    {\n      let d = '';\n      for(const p of rhs) d += (d?'L':'M') + px(p[0]) + ' ' + py(p[1]) + ' ';\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'5,4'}));\n    }\n    /* LHS curve */\n    {\n      let d = '';\n      for(const p of lhs) d += (d?'L':'M') + px(p[0]) + ' ' + py(p[1]) + ' ';\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2.5}));\n    }\n    /* current t marker */\n    const cur = lhs[Math.round(t*samples)];\n    const curRhs = rhs[Math.round(t*samples)];\n    svg.appendChild(SVG('circle',{cx:px(cur[0]),cy:py(cur[1]),r:5,fill:'var(--yellow)','stroke':'var(--ink)','stroke-width':1.2}));\n    svg.appendChild(SVG('circle',{cx:px(curRhs[0]),cy:py(curRhs[1]),r:4,fill:'var(--mute)'}));\n    /* legend */\n    const lg = SVG('g',{transform:'translate(80, 50)'});\n    lg.appendChild(SVG('rect',{x:-6,y:-12,width:300,height:64,fill:'var(--panel2)',stroke:'var(--line)',rx:4}));\n    svg.appendChild(lg);\n    svg.appendChild(SVG('rect',{x:80,y:54,width:16,height:3,fill:'var(--yellow)'}));\n    let t1 = SVG('text',{x:104,y:60,'font-size':12,fill:'var(--ink)'});\n    t1.textContent = 'LHS = vol((1−t)A + tB)^{1/n}'; svg.appendChild(t1);\n    svg.appendChild(SVG('rect',{x:80,y:74,width:16,height:3,fill:'var(--mute)'}));\n    let t2 = SVG('text',{x:104,y:80,'font-size':12,fill:'var(--mute)'});\n    t2.textContent = 'RHS = (1−t)·vol(A)^{1/n} + t·vol(B)^{1/n}  (chord)'; svg.appendChild(t2);\n    out.textContent =\n      `At t = ${t.toFixed(2)} :  LHS = ${cur[1].toFixed(4)},  RHS = ${curRhs[1].toFixed(4)}.\\n` +\n      `Brunn–Minkowski: LHS ≥ RHS, with equality everywhere iff A and B are homothetic.\\n` +\n      `'disk vs scaled disk' and 'square vs scaled square' are exact equality (homothetic). 'disk vs square' shows the strict gap.`;\n  }\n  sel.addEventListener('change', draw);\n  tIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bm"
+          "html": "<section id=\"brunn-minkowski\">\n<h2>4. The volume of a sum</h2>\n<p>Is there a lower bound for $|A+B|$ that uses only $|A|$ and $|B|$? If we scale a body by $2$, its volume is multiplied by $2^n$. So it is natural to compare the $n$-th roots of volumes.</p>\n<p>The figure shows the plane, so $n=2$. For $t=0$ we have the body $A$, for $t=1$ the body $B$, and between them $(1-t)A+tB$. We plot the root of its area.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Pick the homothetic options (disk–disk or square–square): the yellow $\\text{vol}^{1/n}$-curve sits exactly on the dashed chord — Brunn–Minkowski is sharp for similar bodies. Switch to disk–square: the same $\\text{vol}^{1/n}$-curve bulges above the chord — non-homothetic bodies enjoy a strict inequality, and the gap is what the isoperimetric deficit measures.</p>\n\n<div class=\"ok\"><strong>Consequence: isoperimetric inequality.</strong> Taking $B=\\varepsilon B^n$ and differentiating Brunn–Minkowski at $\\varepsilon=0$ yields $\\mathrm{surf}(K)\\ge n\\,\\omega_n^{1/n}\\,\\mathrm{vol}(K)^{(n-1)/n}$, with equality iff $K$ is a Euclidean ball. The same one-line argument also produces the Aleksandrov–Fenchel inequality, the master inequality on mixed volumes.</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "body-planes",
+          "params": {
+            "widgetId": "w-cv-mean",
+            "title": "The root of the area",
+            "hint": "move $t$; yellow: the root of the area, blue: the straight line between its two ends",
+            "figure": "mean",
+            "controls": "<div class=\"row\" id=\"cv-p\" role=\"group\" aria-label=\"The two bodies\"><span class=\"small\">bodies</span><button type=\"button\" data-v=\"sd\">square and disk</button><button type=\"button\" data-v=\"ss\">two squares</button><button type=\"button\" data-v=\"tt\">two triangles</button><button type=\"button\" data-v=\"bb\">two boxes</button></div><div class=\"row\"><label for=\"cv-m\">$t$</label><input id=\"cv-m\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"0\" aria-label=\"The number t\"><span id=\"cv-m-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Brunn–Minkowski inequality).</strong> For convex bodies $A$ and $B$ in $\\mathbb R^n$ <p style=\"text-align:center\">$\\displaystyle |A+B|^{1/n}\\ge|A|^{1/n}+|B|^{1/n}.$</p> Both sides are equal exactly if $B$ is a scaled and shifted copy of $A$.</div>\n<p>The curve in the figure is therefore concave: it lies above each of its chords. For two triangles that are upside down to each other the bodies have the same area, but the one in the middle is larger. For boxes the inequality follows from the inequality between two means. The steps from there to all bodies are on the page about <a href=\"./inequalities.html#volume\">inequalities</a>.</p>\n<p>Two consequences:</p>\n<ul>\n<li><strong>The ball has the smallest surface.</strong> Among all convex bodies with the same volume the ball has the smallest surface area. For this we take a small ball as $B$, and compare the coefficients of $s$ in the last section.</li>\n<li><strong>Parallel sections.</strong> Cut a convex body in $\\mathbb R^{n+1}$ with parallel hyperplanes. The $n$-th root of the volume of the section is a concave function of the height. For the section in the middle contains the body $\\frac12A+\\frac12B$, where $A$ and $B$ are the sections below and above it. If the body has a center, then the section through the center is the largest one.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -298,7 +211,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -307,53 +224,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"polytopes\">\n<h2>4. Polytopes & the f-vector</h2>\n\n<p>A <strong>polytope</strong> is a convex body with finitely many extreme points. Equivalently — and this equivalence is the Minkowski–Weyl theorem — it is a bounded intersection of finitely many closed half-spaces. The two descriptions are dual:</p>\n<ul>\n<li><em>V-representation</em>: $P=\\mathrm{conv}(v_1,\\ldots,v_N)$ — the convex hull of vertices.</li>\n<li><em>H-representation</em>: $P=\\{x:a_i^\\top x\\le b_i,\\ i=1,\\ldots,m\\}$ — the intersection of half-spaces.</li>\n</ul>\n<p>Converting between them is, in general, hard (the <em>convex hull problem</em> has output-sensitive complexity $O(n\\log n+f)$ in $\\mathbb{R}^2$ but blows up combinatorially in higher dimension).</p>\n\n<p>The combinatorial skeleton of a polytope $P\\subset\\mathbb{R}^n$ is its <strong>face lattice</strong>. Each face is itself a polytope obtained by setting some linear functionals equal to their support values; faces are ordered by inclusion and graded by dimension. The number of $i$-dimensional faces is $f_i(P)$; the tuple $f(P)=(f_0,f_1,\\ldots,f_{n-1})$ is the <strong>$f$-vector</strong>.</p>\n\n<p>Euler's relation generalises the formula $V-E+F=2$ for $3$-polytopes:</p>\n<p style=\"text-align:center\">$\\sum_{i=0}^{n-1}(-1)^i f_i(P)=1-(-1)^n.$</p>\n\n<p>The <em>upper-bound theorem</em> (McMullen 1970) says that, among simplicial $n$-polytopes with $f_0=N$ vertices, the <em>cyclic polytope</em> $C(N,n)$ maximises every $f_i$. A polytope is <strong>simple</strong> if every vertex meets exactly $n$ facets; <strong>simplicial</strong> if every facet is a simplex. Polar duality (next section) exchanges simple and simplicial.</p>\n\n"
+          "html": "<section id=\"polytopes\">\n<h2>5. Corners, edges and faces</h2>\n<p>A <strong>polytope</strong> is the convex hull of finitely many points. There is a second description.</p>\n<div class=\"ok\"><strong>Theorem (Minkowski, Weyl).</strong> Polytopes are exactly the bounded sets that are given by finitely many inequalities $\\langle a_i,x\\rangle\\le b_i$.</div>\n<p>The first description lists the corners, the second one the sides. In <a href=\"./combinatorial-optimization.html#polyhedral\">optimization</a> both are needed, and it can be very expensive to go from one to the other: the cube in dimension $n$ has $2n$ sides and $2^n$ corners.</p>\n<p>In dimension $3$ we count the corners $V$, the edges $E$ and the faces $F$. Leonhard Euler found $V-E+F=2$. So the two numbers $V$ and $F$ are enough. Which pairs are possible?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "body-planes",
           "params": {
-            "widgetId": "w-poly",
-            "title": "$f$-vector explorer",
-            "hint": "click a polytope · view its face lattice and verify Euler's relation",
-            "controls": [
-              {
-                "type": "select",
-                "id": "poly-choice",
-                "label": "polytope",
-                "optionsHtml": "\n      <option value=\"tet\" selected>tetrahedron (simplex, $n{=}3$)</option>\n      <option value=\"cube\">cube (simple, $n{=}3$)</option>\n      <option value=\"oct\">octahedron (simplicial, $n{=}3$)</option>\n      <option value=\"dodec\">dodecahedron (simple, $n{=}3$)</option>\n      <option value=\"icos\">icosahedron (simplicial, $n{=}3$)</option>\n      <option value=\"simplex4\">4-simplex (simplicial, $n{=}4$)</option>\n      <option value=\"cube4\">4-cube (simple, $n{=}4$)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "poly-svg",
-              "viewBox": "0 0 640 280",
-              "width": "100%",
-              "height": 280,
-              "ariaLabel": "Face lattice of the selected polytope",
-              "title": "f-vector bars + Euler verification"
-            },
-            "readout": {
-              "id": "poly-out"
-            },
-            "bodyScript": "<script>\n/* ====================== §4 f-vector ====================== */\n(function(){\n  const svg = $('#poly-svg'), out = $('#poly-out');\n  const sel = $('#poly-choice');\n  /* Curated f-vectors (3-polytopes have (f0,f1,f2); 4-polytopes have (f0,f1,f2,f3)). */\n  const data = {\n    tet:    {f:[4,6,4],     n:3, label:'tetrahedron'},\n    cube:   {f:[8,12,6],    n:3, label:'cube'},\n    oct:    {f:[6,12,8],    n:3, label:'octahedron'},\n    dodec:  {f:[20,30,12],  n:3, label:'dodecahedron'},\n    icos:   {f:[12,30,20],  n:3, label:'icosahedron'},\n    simplex4:{f:[5,10,10,5], n:4, label:'4-simplex (Δ⁴)'},\n    cube4:   {f:[16,32,24,8],n:4, label:'4-cube'},\n  };\n  function draw(){\n    const key = sel.value, info = data[key];\n    const f = info.f, n = info.n;\n    const N = f.length;\n    const totalMax = Math.max(...f);\n    svg.innerHTML = '';\n    const padL = 60, padR = 20, padT = 30, padB = 60, W = 640, H = 280;\n    /* bars for each f_i */\n    const barW = (W - padL - padR) / N * 0.6;\n    const spacing = (W - padL - padR) / N;\n    for(let i=0;i<N;i++){\n      const h = (f[i]/totalMax)*(H - padT - padB);\n      const x = padL + i*spacing + (spacing - barW)/2;\n      const y = H - padB - h;\n      const colors = ['var(--pink)','var(--cyan)','var(--violet)','var(--yellow)'];\n      svg.appendChild(SVG('rect',{x,y,width:barW,height:h,fill:colors[i % colors.length],\n        stroke:'var(--ink)','stroke-width':1}));\n      const lbl = SVG('text',{x:x+barW/2,y:y-6,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n      lbl.textContent = f[i]; svg.appendChild(lbl);\n      const dim = SVG('text',{x:x+barW/2,y:H-padB+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      dim.textContent = `f_${i} (dim ${i})`; svg.appendChild(dim);\n    }\n    /* axis line */\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)'}));\n    /* Euler check */\n    let euler = 0; for(let i=0;i<N;i++) euler += (i%2===0?1:-1)*f[i];\n    const eulerExp = 1 - Math.pow(-1, n);\n    const ok = euler === eulerExp;\n    /* legend */\n    const lg = SVG('text',{x:padL,y:padT-8,'font-size':12,fill:'var(--mute)'});\n    lg.textContent = `${info.label} : f = (${f.join(', ')}) in R^${n}`;\n    svg.appendChild(lg);\n    out.textContent =\n      `f-vector: (${f.join(', ')}).  ` +\n      `Alternating sum Σ(−1)^i f_i = ${euler}.  ` +\n      `Euler's relation predicts 1 − (−1)^n = ${eulerExp}.  ` +\n      `${ok ? '✓ matches.' : '✗ MISMATCH (recheck data).'}\\n` +\n      (n===3 ? 'In R^3 this is the classical V − E + F = 2.' : 'In R^4 the alternating sum equals 0.');\n  }\n  sel.addEventListener('change', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-cv-count",
+            "title": "Which numbers are possible?",
+            "hint": "drag the point; across: corners, up: faces; yellow: there is a polytope with these numbers",
+            "figure": "count"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-poly"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Why \"simple ↔ simplicial\".</strong> If every facet of $P$ is a simplex ($n$-polytope $\\Leftrightarrow$ ($n{-}1$)-simplex facet, etc.), then at each vertex of $P^\\circ$ the dual incidence makes exactly $n$ facets meet. So polar duality $P\\mapsto P^\\circ$ swaps the two combinatorial classes.</div>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (Steinitz 1906).</strong> A polytope in $\\mathbb R^3$ with $V$ corners and $F$ faces exists exactly if $V\\ge4$, $F\\ge4$, $F\\le2V-4$ and $V\\le2F-4$.</div>\n<p><strong>Why the conditions are necessary.</strong> Each face has at least three edges, and each edge belongs to two faces. So $3F\\le2E=2(V+F-2)$, which gives $F\\le2V-4$. In the same way at least three edges meet at each corner, and this gives $V\\le2F-4$. $\\square$</p>\n<p>The picture has a mirror: if $(V,F)$ is possible, then so is $(F,V)$. Section 7 explains why.</p>\n<p>In dimension $n$ let $f_i$ be the number of faces of dimension $i$. Then the formula of Euler becomes</p>\n<p style=\"text-align:center\">$\\displaystyle f_0-f_1+f_2-\\dots+(-1)^{n-1}f_{n-1}=1-(-1)^n .$</p>\n<p>How many faces can a polytope with $N$ corners have? Peter McMullen proved in 1970 that no polytope with $N$ corners has more faces, in any dimension, than the <strong>cyclic polytope</strong>. This is the convex hull of $N$ points on the curve $(t,t^2,\\dots,t^n)$. In dimension $4$ any two of its corners are joined by an edge. Which numbers $(f_0,f_1,f_2,f_3)$ belong to a polytope of dimension $4$ is not completely known.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./combinatorial-optimization.html#polyhedral\">Polyhedral combinatorics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#polar\">Convex geometry</a> · Polar duality &amp; Mahler conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -362,7 +259,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./combinatorial-optimization.html#polyhedral\">Polyhedral combinatorics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#polar\">Convex geometry</a> · Polar bodies and the question of Mahler</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -371,53 +288,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"john\">\n<h2>5. John's ellipsoid & Banach–Mazur distance</h2>\n\n<p>Among all ellipsoids contained in a centred convex body $K\\subset\\mathbb{R}^n$, there is a unique one of maximal volume — the <strong>John ellipsoid</strong> $E=E(K)$. Dually, the unique minimal-volume ellipsoid <em>containing</em> $K$ is the <em>Löwner ellipsoid</em>, related by polarity to $E(K^\\circ)$.</p>\n\n<p><strong>John's theorem</strong> (1948). For centrally symmetric $K\\subset\\mathbb{R}^n$,</p>\n<p style=\"text-align:center\">$E\\subseteq K\\subseteq\\sqrt n\\,E,$</p>\n<p>and the factor $\\sqrt n$ is best possible — saturated by the cube and the cross-polytope. For general (not necessarily symmetric) $K$, the factor is $n$ instead of $\\sqrt n$ (saturated by the simplex).</p>\n\n<p>The John condition for optimality is striking: when $E$ is the unit ball $B$, optimality holds iff there exist contact points $u_1,\\ldots,u_m\\in K\\cap\\partial B$ and weights $c_i>0$ with</p>\n<p style=\"text-align:center\">$\\sum_i c_i\\,u_i u_i^\\top=\\mathrm{Id},\\qquad\\sum_i c_i\\,u_i=0.$</p>\n<p>That is, the contact points form a <em>tight frame</em>. This is exactly the condition for a finite \"Parseval-style\" expansion of $\\mathbb{R}^n$, and gives John's theorem a representation-theoretic flavour. <em>Note:</em> the second equation $\\sum_i c_i u_i=0$ is the optimality condition for the <strong>general</strong> (possibly non-symmetric) version. For centrally symmetric $K$ the contact set is itself $\\pm$-symmetric, so $\\sum_i c_i u_i=0$ holds automatically and only the first (frame) equation is a constraint.</p>\n\n<p>John's inclusion translates into a bound on the <strong>Banach–Mazur distance</strong></p>\n<p style=\"text-align:center\">$d(K,L)=\\inf\\{r\\ge1:K\\subseteq TL\\subseteq rK\\text{ for some invertible affine }T\\},$</p>\n<p>which is a complete metric (after $\\log$) on the set of $n$-dim normed spaces modulo isometry. John gives $d(K,\\ell^2_n)\\le\\sqrt n$ for symmetric bodies, so the <em>Banach–Mazur compactum</em> has <em>radius</em> (around $\\ell^2_n$) at most $\\sqrt n$; the multiplicative diameter is then $\\le n$ via the triangle inequality $d(K,L)\\le d(K,\\ell^2_n)\\,d(\\ell^2_n,L)$ (and $\\le n^2$ in the general non-symmetric case). Determining the exact diameter is a long-standing open problem.</p>\n\n"
+          "html": "<section id=\"john\">\n<h2>6. The largest ellipsoid</h2>\n<p>How far is a body from being round? We compare it with ellipsoids, the images of a ball under linear maps and shifts. Which ellipse in a square has the largest area?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "body-planes",
           "params": {
-            "widgetId": "w-john",
-            "title": "John ellipsoid of a 2D body",
-            "hint": "scrub through curated polygons · watch the maximal inscribed ellipse",
-            "controls": [
-              {
-                "type": "select",
-                "id": "john-shape",
-                "label": "body",
-                "optionsHtml": "\n      <option value=\"square\" selected>square $[-1,1]^2$ (John = disk of radius 1; ratio $\\sqrt 2$)</option>\n      <option value=\"hex\">regular hexagon (John = disk; ratio $2/\\sqrt 3\\approx 1.155$)</option>\n      <option value=\"tri\">equilateral triangle (asymmetric; ratio 2)</option>\n      <option value=\"rect21\">2:1 rectangle (degenerate symmetry)</option>\n      <option value=\"cross\">cross-polytope $|x|+|y|\\le1$ (John = disk radius $1/\\sqrt 2$; ratio $\\sqrt 2$)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "john-svg",
-              "viewBox": "0 0 640 320",
-              "width": "100%",
-              "height": 320,
-              "ariaLabel": "John ellipsoid inscribed in selected body",
-              "title": "Body, John ellipsoid, and outer-scaled ellipsoid"
-            },
-            "readout": {
-              "id": "john-out"
-            },
-            "bodyScript": "<script>\n/* ====================== §5 John ellipsoid ====================== */\n(function(){\n  const svg = $('#john-svg'), out = $('#john-out');\n  const sel = $('#john-shape');\n  /* Hard-coded John data for didactic 2D bodies. */\n  const cases = {\n    square: { name:'square [-1,1]²', verts:[[-1,-1],[1,-1],[1,1],[-1,1]], john:{rx:1, ry:1}, outerScale:Math.sqrt(2) },\n    hex:    { name:'regular hexagon (circumradius 1)', verts:[], john:{rx:Math.sqrt(3)/2, ry:Math.sqrt(3)/2}, outerScale:2/Math.sqrt(3) },\n    tri:    { name:'equilateral triangle (side √3)', verts:[[0,1],[-Math.sqrt(3)/2,-0.5],[Math.sqrt(3)/2,-0.5]], john:{rx:0.5, ry:0.5}, outerScale:2 },\n    rect21: { name:'rectangle 2×1', verts:[[-1,-0.5],[1,-0.5],[1,0.5],[-1,0.5]], john:{rx:1, ry:0.5}, outerScale:Math.sqrt(2) },\n    cross:  { name:'cross-polytope |x|+|y|≤1', verts:[[1,0],[0,1],[-1,0],[0,-1]], john:{rx:1/Math.sqrt(2), ry:1/Math.sqrt(2)}, outerScale:Math.sqrt(2) },\n  };\n  /* hex verts */\n  cases.hex.verts = []; for(let k=0;k<6;k++){ const a = Math.PI/3*k + Math.PI/6; cases.hex.verts.push([Math.cos(a), Math.sin(a)]); }\n  function draw(){\n    const key = sel.value, c = cases[key];\n    const W = 640, H = 320, cx = 320, cy = 160, scale = 110;\n    svg.innerHTML = '';\n    /* axes */\n    svg.appendChild(SVG('line',{x1:cx,y1:30,x2:cx,y2:H-30,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:60,y1:cy,x2:W-60,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    /* body */\n    const pts = c.verts.map(v=>`${cx+v[0]*scale},${cy-v[1]*scale}`).join(' ');\n    svg.appendChild(SVG('polygon',{points:pts,fill:'color-mix(in srgb, var(--violet) 18%, transparent)',\n      stroke:'var(--violet)','stroke-width':1.6}));\n    /* John ellipsoid */\n    svg.appendChild(SVG('ellipse',{cx,cy,rx:c.john.rx*scale,ry:c.john.ry*scale,\n      fill:'color-mix(in srgb, var(--yellow) 20%, transparent)',stroke:'var(--yellow)','stroke-width':2}));\n    /* outer-scaled ellipsoid (John × outerScale) */\n    svg.appendChild(SVG('ellipse',{cx,cy,rx:c.john.rx*scale*c.outerScale,ry:c.john.ry*scale*c.outerScale,\n      fill:'none',stroke:'var(--cyan)','stroke-width':1.2,'stroke-dasharray':'5,4'}));\n    /* center */\n    svg.appendChild(SVG('circle',{cx,cy,r:3,fill:'var(--ink)'}));\n    /* legend */\n    const lg = SVG('text',{x:60,y:H-12,'font-size':12,fill:'var(--mute)'});\n    lg.textContent = `${c.name}  ·  John radius ${c.john.rx.toFixed(3)}  ·  outer factor ${c.outerScale.toFixed(3)}`;\n    svg.appendChild(lg);\n    const lg2 = SVG('g',{transform:'translate(440, 50)'});\n    lg2.appendChild(SVG('rect',{x:-6,y:-12,width:170,height:70,fill:'var(--panel2)',stroke:'var(--line)',rx:4}));\n    svg.appendChild(lg2);\n    svg.appendChild(SVG('rect',{x:440,y:54,width:14,height:3,fill:'var(--yellow)'}));\n    let t1 = SVG('text',{x:460,y:60,'font-size':12,fill:'var(--ink)'});\n    t1.textContent = 'John ellipsoid'; svg.appendChild(t1);\n    svg.appendChild(SVG('rect',{x:440,y:74,width:14,height:3,fill:'var(--cyan)'}));\n    let t2 = SVG('text',{x:460,y:80,'font-size':12,fill:'var(--mute)'});\n    t2.textContent = 'outer scaling'; svg.appendChild(t2);\n    out.textContent =\n      `${c.name}.  John ellipsoid axes: r_x = ${c.john.rx.toFixed(4)}, r_y = ${c.john.ry.toFixed(4)}.  ` +\n      `Outer factor (smallest scaling so outer ⊇ body): ${c.outerScale.toFixed(4)}.\\n` +\n      (key==='square' || key==='cross' || key==='rect21' ? 'This case saturates John\\'s bound: K ⊂ √n · E in n = 2 means ratio √2 ≈ 1.414.' :\n       key==='tri' ? 'Asymmetric: the John factor is n = 2, not √n. The equilateral triangle exactly saturates this.' :\n       'Inner / outer factor below the John worst case.');\n  }\n  sel.addEventListener('change', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-cv-john",
+            "title": "The largest ellipse in a body",
+            "hint": "choose the direction and the length of the first half axis; the second one is always as long as possible",
+            "figure": "john",
+            "controls": "<div class=\"row\" id=\"cv-k\" role=\"group\" aria-label=\"The body\"><span class=\"small\">body</span><button type=\"button\" data-v=\"q\">square</button><button type=\"button\" data-v=\"r\">rhombus</button></div><div class=\"row\"><label for=\"cv-a\">direction</label><input id=\"cv-a\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"2\" aria-label=\"The direction of the first axis\"><span id=\"cv-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cv-l\">length</label><input id=\"cv-l\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"3\" aria-label=\"The length of the first half axis\"><span id=\"cv-l-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-john"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (John 1948).</strong> Each convex body $K\\subset\\mathbb R^n$ contains exactly one ellipsoid $E$ of largest volume. If $E$ has its center at $0$, then $E\\subset K\\subset nE$. If in addition $K=-K$, then even $E\\subset K\\subset\\sqrt n\\,E$.</div>\n<p>A linear map takes $E$ to the ellipsoid of the new body. So we can assume that $E$ is the unit ball $B$. Then $B$ touches the border of $K$ at some points $u_1,\\dots,u_m$. For the cube $|x_i|\\le1$ these are the $2n$ centers of the sides.</p>\n<p><strong>Idea of the proof for $K=-K$.</strong> If the points $u_i$ were not spread well in all directions, we could make the ball longer in one direction and thinner in the others, and win volume. The exact condition is this: there are numbers $c_i\\gt0$ with</p>\n<p style=\"text-align:center\">$\\displaystyle |x|^2=\\sum_ic_i\\langle x,u_i\\rangle^2\\quad\\text{for all }x .$</p>\n<p>If we put in the $n$ unit vectors of the axes and add, we get $\\sum c_i=n$. At $u_i$ the body and the ball have the same supporting hyperplane. So each $x\\in K$ has $|\\langle x,u_i\\rangle|\\le1$. This gives $|x|^2\\le\\sum c_i=n$, and $K$ lies in the ball with radius $\\sqrt n$. $\\square$</p>\n<p>The cube shows that $\\sqrt n$ cannot be improved, because its corners have the distance $\\sqrt n$ from the center.</p>\n<p>A body with $K=-K$ is the same thing as a norm on $\\mathbb R^n$: let $\\|x\\|_K$ be the smallest $t\\ge0$ with $x\\in tK$. Then $K$ consists of the vectors of norm at most $1$. The theorem says that we can compare each norm with an ordinary length, up to a factor $\\sqrt n$. The <strong>Banach–Mazur distance</strong> of two such bodies $K$ and $L$ is the smallest $r$ for which some linear map $T$ satisfies $K\\subset TL\\subset rK$. By John's theorem the distance of any body from the ball is at most $\\sqrt n$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-geometry.html#first\">First/second fundamental forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#dvoretzky\">Convex geometry</a> · Spherical sections &amp; Dvoretzky</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -426,7 +324,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-geometry.html#first\">First/second fundamental forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#polar\">Convex geometry</a> · Polar bodies and the question of Mahler</div>\n    <div><a href=\"./convex-geometry.html#dvoretzky\">Convex geometry</a> · Round sections of convex bodies</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -435,61 +353,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"polar\">\n<h2>6. Polar duality & the Mahler conjecture</h2>\n\n<p>Define the <strong>polar body</strong> of $K\\subset\\mathbb{R}^n$ (closed convex, $0\\in\\mathrm{int}\\,K$) as</p>\n<p style=\"text-align:center\">$K^\\circ=\\{y\\in\\mathbb{R}^n:\\langle y,x\\rangle\\le 1\\text{ for all }x\\in K\\}.$</p>\n<p>Polarity is order-reversing ($K\\subseteq L\\Rightarrow K^\\circ\\supseteq L^\\circ$) and an involution: $(K^\\circ)^\\circ=K$ (this is the bipolar theorem). In the language of support functions, polarity exchanges $h_K$ and the gauge / Minkowski functional $\\|x\\|_K=\\inf\\{t>0:x\\in tK\\}$; in the language of polytopes, polarity exchanges the $V$- and $H$-representations (vertices of $K$ ↔ facets of $K^\\circ$).</p>\n\n<table class=\"plain\">\n  <thead><tr><th>$K$</th><th>$K^\\circ$</th></tr></thead>\n  <tbody>\n    <tr><td>Euclidean ball $B^n$</td><td>$B^n$ (self-polar)</td></tr>\n    <tr><td>cube $[-1,1]^n$ ($\\ell^\\infty$ ball)</td><td>cross-polytope $\\{|x|_1\\le 1\\}$ ($\\ell^1$ ball)</td></tr>\n    <tr><td>regular simplex (centred)</td><td>regular simplex</td></tr>\n    <tr><td>regular hexagon</td><td>regular hexagon (rotated by 30°)</td></tr>\n    <tr><td>$\\ell^p$ ball</td><td>$\\ell^q$ ball, $1/p+1/q=1$</td></tr>\n  </tbody>\n</table>\n\n<p>The best-known question on the product $\\mathrm{vol}(K)\\cdot\\mathrm{vol}(K^\\circ)$ is the <strong>Mahler conjecture</strong>: for centrally symmetric convex bodies $K\\subset\\mathbb{R}^n$,</p>\n<p style=\"text-align:center\">$\\mathrm{vol}(K)\\,\\mathrm{vol}(K^\\circ)\\ge\\frac{4^n}{n!}.$</p>\n<p>Equality should be achieved by the cube–cross-polytope (and the Hanner polytopes more generally). The conjecture is known in dimensions 2 (Mahler 1939) and 3 (Iriyeh–Shibata 2020). In October 2026 OpenAI published a proof for all dimensions that an AI model had written, with a check in the computer language Lean. We know of no refereed version as of December 2026. For the non-symmetric version (with bound $(n+1)^{n+1}/(n!)^2$), OpenAI published a proof, also with a check in Lean. More on this is in <a href=\"./inequalities.html#open\">inequalities</a>.</p>\n\n<p>Dual to Mahler is the <strong>hyperplane (slicing) conjecture</strong> of Bourgain: there exists a universal $c>0$ such that every centrally symmetric convex body $K\\subset\\mathbb{R}^n$ with $\\mathrm{vol}(K)=1$ has a hyperplane section of volume $\\ge c$. Klartag–Lehec (2022) proved the isotropic-constant bound $L_K=O((\\log n)^4)$, and Klartag (2023) improved this to $L_K=O(\\sqrt{\\log n})$, far past Bourgain's original bound of about $n^{1/4}$. In December 2024 Qingyang Guan proved $O(\\log\\log n)$, and a few days later Bo'az Klartag and Joseph Lehec used this to prove the conjecture.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-polar",
-            "title": "Polar duality of a polygon",
-            "hint": "drag the polygon's vertices · watch the polar deform inversely",
-            "controls": [
-              {
-                "type": "select",
-                "id": "pol-shape",
-                "label": "starting polygon",
-                "optionsHtml": "\n      <option value=\"square\" selected>square (polar = diamond)</option>\n      <option value=\"hex\">regular hexagon (self-polar up to rotation)</option>\n      <option value=\"tri\">centred triangle</option>\n      <option value=\"pent\">regular pentagon</option>\n    "
-              },
-              {
-                "type": "slider",
-                "id": "pol-scale",
-                "label": "scale",
-                "min": 0.4,
-                "max": 1.6,
-                "value": 1,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "span",
-                "id": "pol-scale-out",
-                "class": "pill",
-                "text": "s=1.00"
-              }
-            ],
-            "svg": {
-              "id": "pol-svg",
-              "viewBox": "0 0 640 340",
-              "width": "100%",
-              "height": 340,
-              "ariaLabel": "Polygon and its polar dual",
-              "title": "K (violet) and K^circ (cyan), with vol(K)·vol(K^circ) readout"
-            },
-            "readout": {
-              "id": "pol-out"
-            },
-            "bodyScript": "<script>\n/* ====================== §6 Polar duality ====================== */\n(function(){\n  const svg = $('#pol-svg'), out = $('#pol-out');\n  const sel = $('#pol-shape'), scaleIn = $('#pol-scale'), scaleOut = $('#pol-scale-out');\n  function baseShape(kind){\n    if(kind==='square') return [[-1,-1],[1,-1],[1,1],[-1,1]];\n    if(kind==='hex'){ const v=[]; for(let k=0;k<6;k++){ const a=Math.PI/3*k+Math.PI/6; v.push([Math.cos(a),Math.sin(a)]); } return v; }\n    if(kind==='tri') return [[0,1.1],[-Math.sqrt(3)/2*1.1,-0.55],[Math.sqrt(3)/2*1.1,-0.55]];\n    if(kind==='pent'){ const v=[]; for(let k=0;k<5;k++){ const a=2*Math.PI*k/5+Math.PI/2; v.push([Math.cos(a),Math.sin(a)]); } return v; }\n    return [];\n  }\n  /* polar of a polygon (centred, containing origin) = intersection of half-spaces\n       <v_i, y> <= 1  for each vertex v_i of K.\n     Compute as intersection of lines; vertices of K^circ are intersections of adjacent edges. */\n  function polarVerts(K){\n    /* edges of the polar are y·v_i = 1 for each vertex v_i; adjacent edges of K^circ\n       come from consecutive normals  v_i, v_{i+1}  (after sorting K's vertices by angle). */\n    /* sort CCW about origin */\n    const sorted = K.slice().sort((u,v)=>Math.atan2(u[1],u[0]) - Math.atan2(v[1],v[0]));\n    const n = sorted.length;\n    const verts = [];\n    for(let i=0;i<n;i++){\n      const v1 = sorted[i], v2 = sorted[(i+1)%n];\n      /* solve  v1·y = 1, v2·y = 1 */\n      const det = v1[0]*v2[1] - v1[1]*v2[0];\n      if(Math.abs(det) < 1e-12) continue;\n      const y = [ (v2[1] - v1[1])/det, (v1[0] - v2[0])/det ];\n      verts.push(y);\n    }\n    return verts;\n  }\n  function area(verts){\n    if(verts.length<3) return 0;\n    let a=0;\n    for(let i=0;i<verts.length;i++){\n      const j=(i+1)%verts.length;\n      a += verts[i][0]*verts[j][1] - verts[j][0]*verts[i][1];\n    }\n    return Math.abs(a)/2;\n  }\n  function draw(){\n    const kind = sel.value;\n    const s = parseFloat(scaleIn.value);\n    scaleOut.textContent = `s=${s.toFixed(2)}`;\n    const K = baseShape(kind).map(v=>[v[0]*s, v[1]*s]);\n    const Kpolar = polarVerts(K);\n    // K° grows like 1/s: shrink the drawing so the larger of K and K° stays within 140 px of the origin (the frame's half-height is 170).\n    const rMax = Math.max(...K.concat(Kpolar).map(v=>Math.hypot(v[0],v[1])));\n    const cx = 320, cy = 170, scale = Math.min(70, 140/rMax);\n    svg.innerHTML = '';\n    svg.appendChild(SVG('line',{x1:cx,y1:30,x2:cx,y2:310,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:60,y1:cy,x2:580,y2:cy,stroke:'var(--line)','stroke-width':1}));\n    /* K */\n    const ptsK = K.map(v=>`${cx+v[0]*scale},${cy-v[1]*scale}`).join(' ');\n    svg.appendChild(SVG('polygon',{points:ptsK,fill:'color-mix(in srgb, var(--violet) 22%, transparent)',\n      stroke:'var(--violet)','stroke-width':1.8}));\n    /* K^circ (sorted CCW for nice polygon) */\n    const Kpolar2 = Kpolar.slice().sort((u,v)=>Math.atan2(u[1],u[0]) - Math.atan2(v[1],v[0]));\n    const ptsP = Kpolar2.map(v=>`${cx+v[0]*scale},${cy-v[1]*scale}`).join(' ');\n    svg.appendChild(SVG('polygon',{points:ptsP,fill:'color-mix(in srgb, var(--cyan) 18%, transparent)',\n      stroke:'var(--cyan)','stroke-width':1.8,'stroke-dasharray':'5,3'}));\n    /* origin */\n    svg.appendChild(SVG('circle',{cx,cy,r:3,fill:'var(--ink)'}));\n    /* vertex markers */\n    for(const v of K) svg.appendChild(SVG('circle',{cx:cx+v[0]*scale,cy:cy-v[1]*scale,r:3.5,fill:'var(--violet)'}));\n    for(const v of Kpolar2) svg.appendChild(SVG('circle',{cx:cx+v[0]*scale,cy:cy-v[1]*scale,r:3.5,fill:'var(--cyan)'}));\n    /* legend */\n    const lg = SVG('g',{transform:'translate(20, 240)'});\n    lg.appendChild(SVG('rect',{x:-6,y:-12,width:260,height:60,fill:'var(--panel2)',stroke:'var(--line)',rx:4}));\n    svg.appendChild(lg);\n    svg.appendChild(SVG('rect',{x:20,y:244,width:14,height:3,fill:'var(--violet)'}));\n    let t1 = SVG('text',{x:40,y:250,'font-size':12,fill:'var(--ink)'}); t1.textContent='K (violet)'; svg.appendChild(t1);\n    svg.appendChild(SVG('rect',{x:20,y:264,width:14,height:3,fill:'var(--cyan)'}));\n    let t2 = SVG('text',{x:40,y:270,'font-size':12,fill:'var(--ink)'}); t2.textContent='K° (cyan dashed)'; svg.appendChild(t2);\n    /* product readout */\n    const aK = area(K), aP = area(Kpolar2);\n    const product = aK*aP;\n    const symmetric = (kind==='square' || kind==='hex');\n    const mahlerSym = 16/2; /* symmetric (Mahler-Saint-Raymond): 4^n/n! at n=2 */\n    const mahlerNonsym = 27/4; /* nonsymmetric (Mahler 1939, proven for n=2): (n+1)^(n+1)/(n!)^2 */\n    const boundLine = symmetric\n      ? `Symmetric Mahler bound (n=2):  4²/2! = ${mahlerSym}.  `\n      : `Nonsymmetric Mahler bound (n=2):  3³/(2!)² = ${mahlerNonsym}.  `;\n    let verdict;\n    if(kind==='square' && Math.abs(s-1)<1e-6) verdict = 'Square achieves symmetric Mahler equality at s=1.';\n    else if(kind==='tri') verdict = 'Centred triangle saturates the nonsymmetric Mahler bound (3³/(2!)² = 6.75).';\n    else if(symmetric) verdict = 'Product ≥ 4²/2! = 8 (Mahler–Saint-Raymond, proven for symmetric K in 2D).';\n    else verdict = 'Product ≥ 3³/(2!)² = 6.75 (Mahler 1939, proven for general convex K in 2D).';\n    out.textContent =\n      `vol(K) = ${aK.toFixed(4)};  vol(K°) = ${aP.toFixed(4)};  product = ${product.toFixed(4)}.\\n` +\n      boundLine + verdict + '\\n' +\n      `Scaling K by s scales K° by 1/s, so vol(K)vol(K°) is scale-invariant (verify by sliding 'scale').`;\n  }\n  sel.addEventListener('change', draw);\n  scaleIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-polar"
+          "html": "<section id=\"polar\">\n<h2>7. A body and its polar</h2>\n<p>Section 5 gave two descriptions of a polytope, one by corners and one by sides. Now we exchange them. Let $K$ be a convex body with $0$ in its interior. The <strong>polar body</strong> is</p>\n<p style=\"text-align:center\">$\\displaystyle K^\\circ=\\{y:\\ \\langle x,y\\rangle\\le1\\text{ for all }x\\in K\\}.$</p>\n<p>For a polytope it is enough to ask this for the corners $x$. So each corner of $K$ gives one side of $K^\\circ$. If a corner is far away from $0$, this side is near to $0$. So a large body has a small polar. What happens with the product of the two areas?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The volume product is scale-invariant by design: scaling $K\\mapsto sK$ scales $K^\\circ\\mapsto K^\\circ/s$, leaving $\\mathrm{vol}(K)\\cdot\\mathrm{vol}(K^\\circ)$ fixed. The square saturates Mahler in 2D; sliding the scale doesn't move the product off $8$. Switch shapes and the product rises — the worst case is the cube–cross-polytope pair.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "body-planes",
+          "params": {
+            "widgetId": "w-cv-polar",
+            "title": "A body and its polar",
+            "hint": "drag the three corners; the opposite corners move along; violet: the polar body",
+            "figure": "polar"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> $(K^\\circ)^\\circ=K$. If $K\\subset L$, then $L^\\circ\\subset K^\\circ$.</div>\n<p>So nothing is lost, and corners and sides change their roles. In dimension $3$ the polar of a polytope with the numbers $(V,E,F)$ has the numbers $(F,E,V)$. The polar of the cube is the octahedron. For norms the polar body belongs to the dual norm, and $h_K(u)=\\|u\\|_{K^\\circ}$.</p>\n<p>The product $|K|\\,|K^\\circ|$ does not change if we apply an invertible linear map to $K$. For $K=-K$ its largest value belongs to the ellipsoids. Wilhelm Blaschke proved this for dimensions up to $3$, and Luis Santaló in 1949 for all. In the plane the largest value is $\\pi^2\\approx9.87$.</p>\n<p>And the smallest value? For the cube the product is $\\frac{4^n}{n!}$. Kurt Mahler asked in 1939 whether no body with $K=-K$ has a smaller one. He proved it for $n=2$, and the case $n=3$ was proved by Hiroshi Iriyeh and Masataka Shibata in 2020. In October 2026 OpenAI published a proof for all $n$ that an AI model had written, together with a check by computer. The source, and how sure this is, are on the page about <a href=\"./inequalities.html#open\">inequalities</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -498,11 +388,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./inequalities.html#open\">Inequalities</a> · Sharp inequalities in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -511,75 +409,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dvoretzky\">\n<h2>7. Spherical sections & Dvoretzky's theorem</h2>\n\n<p>The crown of finite-dimensional convex geometry, where the subject reconnects with high-dimensional probability:</p>\n\n<div class=\"ok\"><strong>Dvoretzky's theorem</strong> (1961). Let $K\\subset\\mathbb{R}^n$ be a centred convex body with associated norm $\\|\\cdot\\|_K$. For every $\\varepsilon\\in(0,1)$ there is a subspace $E\\subset\\mathbb{R}^n$ of dimension $k\\ge c\\,\\varepsilon^2\\log n$ and a number $r>0$ such that\n$$r\\,|x|\\le\\|x\\|_K\\le(1+\\varepsilon)\\,r\\,|x|\\qquad\\forall x\\in E.$$\nThat is, every high-dimensional convex body hides an almost-Euclidean section of dimension $\\Omega(\\log n)$.</div>\n\n<p>The exponent on $\\log n$ is sharp: cubes only have logarithmic-dimensional Euclidean sections. <em>Milman's proof</em> (1971) uses Lévy concentration on $S^{n-1}$ — the unit sphere concentrates around any $1$-Lipschitz function, and the norm $\\|\\cdot\\|_K$ restricted to a random $k$-subspace fluctuates by less than $\\varepsilon$ when $k\\le c\\,\\varepsilon^2\\log n$. The Lipschitz constant is controlled by the John ellipsoid (§5).</p>\n\n<p>The theorem is the geometric heart of high-dimensional probability: it says that <em>every</em> normed space, no matter how exotic, eventually behaves like Hilbert space on a small subspace, and the dimension grows only logarithmically in the ambient size. For applications in machine learning (<a href=\"./high-dimensional-geometry.html#jl\" data-auto-inline-link=\"1\" data-concept-id=\"hdg-johnson-lindenstrauss\" data-blurb=\"A random linear map to $k$ dimensions keeps all distances between $N$ points up to the factor $1\\pm\\varepsilon$, if $k$ is about $\\frac{8\\ln N}{\\varepsilon^2}$. The old dimension does not matter.\">Johnson–Lindenstrauss</a>, random projections), this is the structural reason random sketches preserve geometry.</p>\n\n"
+          "html": "<section id=\"dvoretzky\">\n<h2>8. Round sections</h2>\n<p>A cube has corners and flat sides and looks very different from a ball. Now we cut the cube $|x_i|\\le1$ in dimension $n$ with a plane of dimension $2$ through its center. In dimension $3$ the section has at most six sides. In dimension $n$ it can have $2n$ sides, because the cube has $2n$ sides. Can it be round?</p>\n<p>We measure this with two circles around the center: the largest one in the section and the smallest one around it. For a round section the quotient of the two radii is near to $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "body-planes",
           "params": {
-            "widgetId": "w-dvor",
-            "title": "Dvoretzky dimension vs $n$",
-            "hint": "slide $\\varepsilon$ — watch $k(\\varepsilon,n)$ grow logarithmically",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "dv-eps",
-                "label": "distortion $\\varepsilon$",
-                "min": 0.05,
-                "max": 0.5,
-                "value": 0.2,
-                "format": "separate",
-                "step": 0.005
-              },
-              {
-                "type": "span",
-                "id": "dv-eps-out",
-                "class": "pill",
-                "text": "ε=0.20"
-              },
-              {
-                "type": "slider",
-                "id": "dv-c",
-                "label": "constant $c$",
-                "min": 0.1,
-                "max": "2.0",
-                "value": 0.5,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "dv-c-out",
-                "class": "pill",
-                "text": "c=0.50"
-              }
-            ],
-            "svg": {
-              "id": "dv-svg",
-              "viewBox": "0 0 640 320",
-              "width": "100%",
-              "height": 320,
-              "ariaLabel": "Dvoretzky guaranteed section dimension vs ambient dimension",
-              "title": "k(ε, n) = c·ε²·log(n)"
-            },
-            "readout": {
-              "id": "dv-out"
-            },
-            "bodyScript": "<script>\n/* ====================== §7 Dvoretzky dimension ====================== */\n(function(){\n  const svg = $('#dv-svg'), out = $('#dv-out');\n  const epsIn = $('#dv-eps'), epsOut = $('#dv-eps-out');\n  const cIn = $('#dv-c'), cOut = $('#dv-c-out');\n  const W = 640, H = 320, padL = 60, padR = 30, padT = 30, padB = 50;\n  function px(n){ return padL + (Math.log(n) - Math.log(2)) / (Math.log(10000) - Math.log(2)) * (W - padL - padR); }\n  function py(k, kMax){ return H - padB - (k/kMax)*(H - padT - padB); }\n  function draw(){\n    const eps = parseFloat(epsIn.value), c = parseFloat(cIn.value);\n    epsOut.textContent = `ε=${eps.toFixed(3)}`;\n    cOut.textContent = `c=${c.toFixed(2)}`;\n    svg.innerHTML = '';\n    const samples = 200;\n    const points = [];\n    let kMax = 0;\n    for(let i=0;i<=samples;i++){\n      const logn = Math.log(2) + (Math.log(10000) - Math.log(2)) * i / samples;\n      const n = Math.exp(logn);\n      const k = c * eps*eps * Math.log(n);\n      if(k > kMax) kMax = k;\n      points.push([n, k]);\n    }\n    /* axes */\n    svg.appendChild(SVG('line',{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:'var(--line)'}));\n    /* x-axis labels (log scale) */\n    [2,10,100,1000,10000].forEach(n=>{\n      svg.appendChild(SVG('line',{x1:px(n),y1:H-padB,x2:px(n),y2:H-padB+4,stroke:'var(--mute)'}));\n      const t = SVG('text',{x:px(n),y:H-padB+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = n; svg.appendChild(t);\n    });\n    let xl = SVG('text',{x:W-padR,y:H-padB+34,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    xl.textContent = 'ambient dimension n (log scale)'; svg.appendChild(xl);\n    /* y-axis labels */\n    for(let kk = 0; kk <= kMax; kk += Math.max(1, Math.round(kMax/5))){\n      svg.appendChild(SVG('line',{x1:padL-4,y1:py(kk,kMax),x2:padL,y2:py(kk,kMax),stroke:'var(--mute)'}));\n      const t = SVG('text',{x:padL-8,y:py(kk,kMax)+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent = kk.toFixed(1); svg.appendChild(t);\n    }\n    let yl = SVG('text',{x:padL-6,y:padT+10,'text-anchor':'end','font-size':12,fill:'var(--mute)'});\n    yl.textContent = 'guaranteed k(ε, n)'; svg.appendChild(yl);\n    /* curve */\n    let d = '';\n    for(const p of points) d += (d?'L':'M') + px(p[0]) + ' ' + py(p[1], kMax) + ' ';\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2.5}));\n    /* sample readout for n = 100, 1000, 10000 */\n    [10, 100, 1000, 10000].forEach(n=>{\n      const k = c * eps*eps * Math.log(n);\n      svg.appendChild(SVG('circle',{cx:px(n),cy:py(k,kMax),r:4,fill:'var(--cyan)','stroke':'var(--ink)','stroke-width':1}));\n    });\n    /* legend */\n    const lg = SVG('g',{transform:'translate(360, 50)'});\n    lg.appendChild(SVG('rect',{x:-6,y:-12,width:240,height:46,fill:'var(--panel2)',stroke:'var(--line)',rx:4}));\n    svg.appendChild(lg);\n    let t1 = SVG('text',{x:360,y:60,'font-size':12,fill:'var(--ink)'});\n    t1.textContent = `k(ε, n) = c · ε² · log n`; svg.appendChild(t1);\n    let t2 = SVG('text',{x:360,y:78,'font-size':11,fill:'var(--mute)'});\n    t2.textContent = 'cyan dots: n = 10, 100, 1000, 10000'; svg.appendChild(t2);\n    out.textContent =\n      `Dvoretzky guarantees an almost-Euclidean section of dimension at least k(ε, n) = c · ε² · log(n).\\n` +\n      `At ε = ${eps.toFixed(2)}, c = ${c.toFixed(2)}:\\n` +\n      `  n =      10  →  k ≥ ${(c*eps*eps*Math.log(10)).toFixed(3)}\\n` +\n      `  n =     100  →  k ≥ ${(c*eps*eps*Math.log(100)).toFixed(3)}\\n` +\n      `  n =   10000  →  k ≥ ${(c*eps*eps*Math.log(10000)).toFixed(3)}\\n` +\n      `The log-growth is sharp: cube and cross-polytope ⊂ ℝⁿ have ≤ O(log n)-dim Euclidean sections.`;\n  }\n  epsIn.addEventListener('input', draw);\n  cIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-cv-section",
+            "title": "A plane through a cube",
+            "hint": "green: the inner circle, dashed: the outer circle; both radii are measured in the units of the cube",
+            "figure": "section",
+            "controls": "<div class=\"row\" id=\"cv-q\" role=\"group\" aria-label=\"The plane\"><span class=\"small\">plane</span><button type=\"button\" data-v=\"c\">along two axes</button><button type=\"button\" data-v=\"b\">the best one</button><button type=\"button\" data-v=\"r\">by chance</button></div><div class=\"row\"><label for=\"cv-d\">$n$</label><input id=\"cv-d\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"0\" aria-label=\"The dimension n\"><span id=\"cv-d-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cv-w\">chance</label><input id=\"cv-w\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"0\" aria-label=\"The number of the plane by chance\"><span id=\"cv-w-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-dvor"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Sharpness.</strong> Take $K=[-1,1]^n$, the cube. Its norm is $\\|\\cdot\\|_\\infty$. A subspace $E\\subset\\mathbb{R}^n$ on which $\\|x\\|_\\infty\\le (1+\\varepsilon)\\,r\\,|x|$ for some $r$ and all $x\\in E$ must satisfy $\\dim E\\le O(\\log n)$: any larger subspace contains a vector with one coordinate of magnitude $\\gtrsim\\sqrt{\\log\\dim E}\\cdot|x|/\\sqrt n$, beating the bound. So the $\\log n$ rate is optimal.</div>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (Dvoretzky 1961).</strong> For each $k$ and each $\\varepsilon\\gt0$ there is an $N$ such that each convex body $K=-K$ in $\\mathbb R^n$ with $n\\ge N$ has a section of dimension $k$ that lies between two balls around $0$ with the radii $r$ and $(1+\\varepsilon)r$.</div>\n<p>This holds for <em>each</em> body, not only for the cube. Vitali Milman found in 1971 a proof that also shows how large $k$ can be: about $\\log n$, for a fixed $\\varepsilon$. First we apply a linear map that makes the largest ellipsoid round. Then we choose the subspace by chance. On a sphere of high dimension the norm $\\|x\\|_K$ is almost constant: it is near to its mean at most points. This is the <a href=\"./high-dimensional-geometry.html#sphere\">concentration of measure</a>. So with a high probability it is almost constant on the whole subspace too.</p>\n<p>For the cube $\\log n$ is the true order: a section that is almost round has at most about $\\log n$ dimensions. Other bodies are much better. The body $|x_1|+\\dots+|x_n|\\le1$, the polar of the cube, has almost round sections whose dimension is a fixed part of $n$. Tadeusz Figiel, Joram Lindenstrauss and Vitali Milman showed this in 1977.</p>\n<p>A plane by chance is much worse than the best one, and it improves only slowly with $n$. The page about <a href=\"./high-dimensional-geometry.html#dvoretzky\">high dimensions</a> shows how slowly.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./high-dimensional-geometry.html#dvoretzky\">Dvoretzky's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -588,7 +445,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./high-dimensional-geometry.html#dvoretzky\">Dvoretzky's theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -597,7 +466,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Connections</h2>\n\n<p>Convex geometry is a hub: it inherits its analytic muscle from functional analysis and high-dimensional probability, it borrows from the combinatorics of polytopes for its discrete face, and it loops back into algebraic geometry (toric varieties, Newton polytopes), optimisation (LP polyhedra, semidefinite programming), and the asymptotic theory of normed spaces. Central problems have moved lately: the slicing conjecture was proved in 2024, and a proof of Mahler's conjecture was published in 2026. For the KLS conjecture, several proofs were posted in October 2026; we know of no refereed version yet.</p>\n\n<ul>\n<li><a href=\"./high-dimensional-geometry.html#dvoretzky\">High-dimensional geometry — Dvoretzky's theorem</a> — the convex-geometry view of concentration of measure; this page's §7 is its companion.</li>\n<li><a href=\"./combinatorial-optimization.html#polyhedral\">Combinatorial optimization — Polyhedral combinatorics</a> — LP feasibility regions and integer hulls are the bridge to the optimisation side of polytopes.</li>\n<li><a href=\"./toric-varieties.html#dictionary\">Toric varieties — Cone–variety dictionary</a> — lattice polytopes and Newton polytopes recast convex bodies as algebro-geometric data.</li>\n<li><a href=\"./differential-geometry.html#first\">Differential geometry — First and second fundamental forms</a> — the Gauss curvature of $\\partial K$ for a smooth convex body $K$ feeds into Aleksandrov–Fenchel and the volume polynomial.</li>\n<li><a href=\"./geometric-measure-theory.html#perimeter\">Geometric measure theory — Sets of finite perimeter</a> — Brunn–Minkowski and the isoperimetric inequality generalise far beyond convex bodies, with the relevant notion of \"boundary\" supplied by GMT.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>9. Questions about all dimensions</h2>\n<p>For a fixed dimension most questions about convex bodies are easy, up to a constant factor. The difficult ones ask for a constant that works in all dimensions at the same time.</p>\n<ul>\n<li><strong>Large sections.</strong> Does each convex body of volume $1$ have a section by a hyperplane whose volume is at least $c$, with the same $c\\gt0$ for all dimensions? Jean Bourgain asked this in the 1980s. Bo'az Klartag and Joseph Lehec published <a href=\"https://arxiv.org/abs/2412.15044\">a proof</a> in December 2024. It uses a bound of Qingyang Guan.</li>\n<li><strong>Cutting a body in two.</strong> We cut a convex body of volume $1$ into two parts of equal volume, and want a small surface between them. Ravi Kannan, László Lovász and Miklós Simonovits asked in 1995 whether flat cuts are the best ones, up to a constant factor that is the same for all dimensions. In October 2026 several proofs were posted, for example <a href=\"https://arxiv.org/abs/2610.01447\">this one</a> and <a href=\"https://arxiv.org/abs/2610.05474\">this one</a>. As of December 2026 we know of no refereed version.</li>\n</ul>\n<p>Convex bodies also appear in other parts of the notebook. Together with a lattice they give <a href=\"./geometry-of-numbers.html#body\">the geometry of numbers</a>. Theorems about many convex sets at once, like the one of Helly, are in <a href=\"./discrete-geometry.html#helly\">discrete geometry</a>. Polytopes with corners in a lattice describe <a href=\"./toric-varieties.html#dictionary\">toric varieties</a>. And surfaces of sets that are not convex are studied in <a href=\"./geometric-measure-theory.html#perimeter\">geometric measure theory</a>.</p>\n</section>\n"
         }
       ]
     }

@@ -16,7 +16,7 @@ reach into upstream foundations or stay within their own cluster.
 | Higher categories & toposes | 54 | 79 | 30 | 5 | 0.556 |
 | Analysis | 333 | 571 | 83 | 129 | 0.249 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 206 | 333 | 54 | 120 | 0.262 |
+| Geometry & topology | 207 | 334 | 54 | 120 | 0.261 |
 | Number theory | 172 | 231 | 76 | 43 | 0.442 |
 | Modular forms & L-functions | 116 | 174 | 63 | 39 | 0.543 |
 | Algebraic geometry | 236 | 357 | 85 | 39 | 0.360 |
@@ -38,7 +38,7 @@ at brand-new progress alongside genuine entry points like
 | additive-number-theory | `sumset-size` | The size of a sumset |
 | advanced-complex-analysis | `aca-overview` | The graduate landscape |
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
-| convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
+| convex-geometry | `cg-convex-bodies` | Convex bodies and supporting hyperplanes |
 | discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
 | discrete-geometry | `dg-tilings` | Aperiodic tilings |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |

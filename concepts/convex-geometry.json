@@ -5,59 +5,101 @@
   "concepts": [
     {
       "id": "cg-convex-bodies",
-      "title": "Convex bodies & supporting hyperplanes",
+      "title": "Convex bodies and supporting hyperplanes",
       "anchor": "bodies",
       "prereqs": [],
-      "blurb": "A convex body $K\\subset\\mathbb{R}^n$ is compact and convex with non-empty interior. Hahn–Banach in finite dimension guarantees that every boundary point has a supporting hyperplane $\\{x:\\langle u,x\\rangle=h_K(u)\\}$, and the support function $h_K(u)=\\sup_{x\\in K}\\langle u,x\\rangle$ encodes $K$ completely via $K=\\bigcap_u\\{x:\\langle u,x\\rangle\\le h_K(u)\\}$.",
-      "tags": ["foundation"]
+      "blurb": "A convex body contains the segment between any two of its points. A point outside can be separated from it by a hyperplane, and each point of the border has a supporting hyperplane.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "cg-support-function",
+      "title": "The support function",
+      "anchor": "support",
+      "prereqs": [
+        "cg-convex-bodies"
+      ],
+      "blurb": "$h_K(u)=\\max_{x\\in K}\\langle u,x\\rangle$ tells how far $K$ reaches in the direction $u$. All these values together determine $K$. Finitely many of them do not suffice in general.",
+      "tags": [
+        "foundation"
+      ]
     },
     {
       "id": "cg-minkowski-sum",
-      "title": "Minkowski sum & mixed volumes",
+      "title": "Minkowski sums and mixed volumes",
       "anchor": "minkowski-sum",
-      "prereqs": ["cg-convex-bodies"],
-      "blurb": "The Minkowski sum $A+B=\\{a+b:a\\in A,b\\in B\\}$ acts like a generalised dilation. The volume of $\\lambda_1 K_1+\\cdots+\\lambda_m K_m$ is a homogeneous polynomial of degree $n$ in the $\\lambda_i$; its symmetric multilinear coefficients $V(K_{i_1},\\ldots,K_{i_n})$ are the mixed volumes — the essential numerical invariants of convex geometry.",
-      "tags": ["classification"]
+      "prereqs": [
+        "cg-support-function"
+      ],
+      "blurb": "$A+B$ consists of all sums $a+b$. The support functions add. The volume of $A+sB$ is a polynomial in $s$, and its coefficients are the mixed volumes.",
+      "tags": [
+        "classification"
+      ]
     },
     {
       "id": "cg-brunn-minkowski",
       "title": "Brunn–Minkowski inequality",
       "anchor": "brunn-minkowski",
-      "prereqs": ["cg-minkowski-sum"],
-      "blurb": "$\\mathrm{vol}(A+B)^{1/n}\\ge\\mathrm{vol}(A)^{1/n}+\\mathrm{vol}(B)^{1/n}$ for convex bodies, with equality iff $A$ and $B$ are homothetic. Equivalent to the Prékopa–Leindler functional inequality and instantly yields the classical isoperimetric inequality on $\\mathbb{R}^n$.",
-      "tags": ["duality"]
+      "prereqs": [
+        "cg-minkowski-sum"
+      ],
+      "blurb": "$|A+B|^{1/n}\\ge|A|^{1/n}+|B|^{1/n}$ for convex bodies, with equality exactly for scaled and shifted copies. It follows that the ball has the smallest surface area for its volume.",
+      "tags": [
+        "duality"
+      ]
     },
     {
       "id": "cg-polytopes",
-      "title": "Polytopes & the f-vector",
+      "title": "Numbers of corners and faces of a polytope",
       "anchor": "polytopes",
-      "prereqs": ["cg-convex-bodies", "polyhedral"],
-      "blurb": "Minkowski–Weyl: a bounded intersection of finitely many half-spaces equals a convex hull of finitely many points. The face lattice is ranked by dimension; the $f$-vector $(f_0,\\ldots,f_{n-1})$ satisfies Euler's relation $\\sum_i(-1)^i f_i=1-(-1)^n$, with the upper-bound theorem (McMullen) capping $f_i$ at the cyclic polytope.",
-      "tags": ["foundation"]
+      "prereqs": [
+        "cg-convex-bodies",
+        "polyhedral"
+      ],
+      "blurb": "A polytope is the convex hull of finitely many points, or a bounded set given by finitely many inequalities. In dimension $3$ we have $V-E+F=2$, and the theorem of Steinitz lists all possible numbers.",
+      "tags": [
+        "foundation"
+      ]
     },
     {
       "id": "cg-john-ellipsoid",
-      "title": "John's ellipsoid & Banach–Mazur distance",
+      "title": "John's ellipsoid",
       "anchor": "john",
-      "prereqs": ["cg-convex-bodies", "first-second-fundamental"],
-      "blurb": "Every centrally symmetric convex body $K$ contains a unique ellipsoid $E$ of maximal volume — the John ellipsoid — and $E\\subseteq K\\subseteq\\sqrt n\\,E$. The Banach–Mazur distance $d(K,L)=\\inf\\{r:K\\subseteq TL\\subseteq rK\\}$ over invertible affine $T$ then bounds the diameter of the compact metric space of $n$-dimensional normed spaces by $\\sqrt n$.",
-      "tags": ["classification"]
+      "prereqs": [
+        "cg-support-function"
+      ],
+      "blurb": "Each convex body $K$ contains exactly one ellipsoid $E$ of largest volume. If $K=-K$, then $K\\subset\\sqrt n\\,E$. So each norm on $\\mathbb R^n$ is a length up to the factor $\\sqrt n$.",
+      "tags": [
+        "classification"
+      ]
     },
     {
       "id": "cg-polar-duality",
-      "title": "Polar duality & Mahler conjecture",
+      "title": "Polar bodies and the question of Mahler",
       "anchor": "polar",
-      "prereqs": ["cg-convex-bodies", "cg-polytopes"],
-      "blurb": "The polar body $K^\\circ=\\{y:\\langle y,x\\rangle\\le 1\\text{ for all }x\\in K\\}$ is an involution: $(K^\\circ)^\\circ=K$ for closed convex bodies containing the origin. Mahler's conjecture asks whether $\\mathrm{vol}(K)\\,\\mathrm{vol}(K^\\circ)\\ge 4^n/n!$ for symmetric $K$ — long known in dimensions 2 and 3, with a proof for all dimensions published in 2026. Bourgain's hyperplane (slicing) conjecture, proved in 2024, bounds hyperplane sections from below.",
-      "tags": ["duality"]
+      "prereqs": [
+        "cg-support-function",
+        "cg-polytopes",
+        "cg-john-ellipsoid"
+      ],
+      "blurb": "$K^\\circ=\\{y:\\langle x,y\\rangle\\le1\\text{ for all }x\\in K\\}$ exchanges corners and sides, and $(K^\\circ)^\\circ=K$. Mahler asked whether $|K|\\,|K^\\circ|\\ge4^n/n!$ for $K=-K$. A proof was published in 2026.",
+      "tags": [
+        "duality"
+      ]
     },
     {
       "id": "cg-dvoretzky",
-      "title": "Spherical sections & Dvoretzky",
+      "title": "Round sections of convex bodies",
       "anchor": "dvoretzky",
-      "prereqs": ["cg-john-ellipsoid", "hdg-dvoretzky"],
-      "blurb": "Dvoretzky's theorem: every centred convex body in $\\mathbb{R}^n$ has an almost-Euclidean section of dimension $k=\\Omega(\\varepsilon^2\\log n)$ — geometrically, every high-dimensional Banach ball hides a round one inside. Milman's proof routes through measure concentration on $S^{n-1}$ and ties convex geometry to high-dimensional probability.",
-      "tags": ["classification"]
+      "prereqs": [
+        "cg-john-ellipsoid",
+        "hdg-dvoretzky"
+      ],
+      "blurb": "Each convex body $K=-K$ of high dimension $n$ has a section that is almost a ball, with a dimension of about $\\log n$. The proof of Milman chooses the section by chance.",
+      "tags": [
+        "classification"
+      ]
     }
   ]
 }
