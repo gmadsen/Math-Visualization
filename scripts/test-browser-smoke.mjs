@@ -1587,6 +1587,15 @@ const PAGES = [
     quiz: 'hasse-bound-angle',
   },
   {
+    // Resolution of singularities, on the teaching patterns.
+    page: 'resolution-of-singularities.html',
+    interact: [
+      { widget: 'w-rz-blowup', range: '#rz-t' },
+      { widget: 'w-rz-euclid', range: '#rz-a' },
+    ],
+    quiz: 'ros-singular-vs-smooth',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

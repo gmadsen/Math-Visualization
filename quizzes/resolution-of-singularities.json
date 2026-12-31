@@ -6,39 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "At which point of $V(y^2 - x^3) \\subset \\mathbb{A}^2$ does the Jacobian criterion detect a singularity?",
+          "q": "When is a point of $f(x,y)=0$ singular?",
           "choices": [
-            "$(1, 1)$",
-            "$(0, 0)$",
-            "$(-1, -1)$",
-            "$(2, 2\\sqrt{2})$"
+            "If $f$ has a high degree",
+            "If one derivative of $f$ is $0$ there",
+            "If both derivatives of $f$ are $0$ there",
+            "If it is the origin"
           ],
-          "answer": 1,
-          "explain": "$f = y^2 - x^3$ has $\\partial_x f = -3x^2$, $\\partial_y f = 2y$. Both vanish only at the origin, where $f$ also vanishes — that is the cusp."
+          "answer": 2,
+          "explain": "If one derivative is not $0$, the curve looks like a line near the point."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the multiplicity of $y^3+x^2y+x^5=0$ at the origin?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The lowest terms $y^3+x^2y$ have the degree $3$."
+        },
+        {
+          "type": "numeric",
+          "q": "How often does the line $y=2x$ meet the cusp $y^2=x^3$ at the origin?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$4x^2-x^3=x^2(4-x)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which are the tangent directions of $y^2-4x^2+x^5=0$ at the origin?",
+          "choices": [
+            "$y=\\pm2x$",
+            "Only $y=0$",
+            "$y=\\pm4x$",
+            "Only $x=0$"
+          ],
+          "answer": 0,
+          "explain": "The lowest terms are $y^2-4x^2=(y-2x)(y+2x)$.",
+          "hint": "Factor the terms of the lowest degree."
         },
         {
           "type": "mcq",
-          "q": "For the nodal curve $y^2 = x^2 + x^3$ at the origin, what is the tangent cone?",
+          "q": "Where is the curve $y^2=x^3-3x+2$ singular?",
           "choices": [
-            "A single line $y = 0$",
-            "The pair of lines $y = x$ and $y = -x$",
-            "The full plane $\\mathbb{A}^2$",
-            "Empty"
+            "At $(0,\\sqrt2)$",
+            "Nowhere",
+            "At $(-2,0)$",
+            "At $(1,0)$"
           ],
-          "answer": 1,
-          "explain": "The lowest-degree term is $y^2 - x^2 = (y-x)(y+x)$, so the tangent cone is the union of the two lines $y = \\pm x$."
-        },
-        {
-          "type": "mcq",
-          "q": "If $X \\subset \\mathbb{A}^n$ is cut out by $r$ equations and $\\dim X = d$ at $p$, smoothness at $p$ means the Jacobian rank is:",
-          "choices": [
-            "exactly $d$",
-            "exactly $n - d$",
-            "exactly $r$",
-            "at most $r$"
-          ],
-          "answer": 1,
-          "explain": "Smoothness asks the codimension to be cut out transversally, so $\\mathrm{rank}\\,J(p) = n - d$. Equivalently, $\\dim T_p X = d$."
+          "answer": 3,
+          "explain": "We need $2y=0$ and $3x^2-3=0$. Of $(\\pm1,0)$ only $(1,0)$ lies on the curve.",
+          "hint": "Set both derivatives to $0$, and check the equation."
         }
       ]
     },
@@ -47,39 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On the blow-up $\\mathrm{Bl}_0 \\mathbb{A}^2 \\subset \\mathbb{A}^2 \\times \\mathbb{P}^1$, the exceptional divisor over the origin is:",
+          "q": "What replaces the origin when we blow up the plane?",
           "choices": [
-            "a single point",
-            "a copy of $\\mathbb{P}^1$",
-            "a pair of disjoint points",
-            "all of $\\mathbb{A}^2$"
+            "Two points",
+            "A curve with one point for each direction",
+            "Nothing",
+            "A disk"
           ],
           "answer": 1,
-          "explain": "The fiber over $0$ is the projectivization of the tangent space — for $\\mathbb{A}^2$ that is $\\mathbb{P}^1$, parametrising lines through the origin."
+          "explain": "It is the exceptional curve $E$, a projective line."
         },
         {
           "type": "mcq",
-          "q": "Which property characterises the blow-up $\\mathrm{Bl}_Z X$ as a universal object?",
+          "q": "Put $y=xm$ into $y^2=x^5$. What is the strict transform?",
           "choices": [
-            "It is the unique smooth model of $X$",
-            "It is the smallest variety containing $Z$",
-            "It is universal among $X$-schemes on which the ideal sheaf $\\mathcal{I}_Z$ pulls back to a locally principal (Cartier) ideal",
-            "It is the normalisation of $X$"
+            "$m^2=x^5$",
+            "$m^2=x^3$",
+            "$m=x^3$",
+            "$m^2=x^4$"
           ],
-          "answer": 2,
-          "explain": "The blow-up is defined by exactly this universal property: any map $f : Y \\to X$ with $f^{-1}\\mathcal{I}_Z$ invertible factors uniquely through $\\mathrm{Bl}_Z X$."
+          "answer": 1,
+          "explain": "$x^2m^2-x^5=x^2(m^2-x^3)$."
         },
         {
+          "type": "numeric",
+          "q": "How many points of the exceptional curve lie on the strict transform of $y^3-x^2y=0$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "The three lines have three different directions: $m=0,1,-1$."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "Outside the centre $Z$, the blow-up morphism $\\pi : \\mathrm{Bl}_Z X \\to X$ is:",
+          "q": "The new version of the cusp is smooth. Why can one more blow-up still be useful?",
           "choices": [
-            "an isomorphism",
-            "a finite cover of degree $> 1$",
-            "a closed immersion",
-            "a constant map"
+            "The new curve is singular after all",
+            "The new curve has two branches",
+            "The new curve is empty",
+            "The new curve touches the exceptional curve"
           ],
-          "answer": 0,
-          "explain": "$\\pi$ is birational and changes nothing away from $Z$. It is an isomorphism on the open complement $X \\setminus Z$."
+          "answer": 3,
+          "explain": "$m^2=x$ is tangent to $x=0$, so there are no normal crossings yet.",
+          "hint": "Look at the new curve and at $E$ together."
+        },
+        {
+          "type": "numeric",
+          "q": "$f$ has the multiplicity $4$ at the origin. Which power of $x$ can be taken out of $f(x,xm)$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "Each term $x^iy^j$ becomes $x^{i+j}m^j$, and $i+j\\ge4$.",
+          "hint": "What becomes of $x^iy^j$?"
         }
       ]
     },
@@ -87,40 +123,63 @@
       "title": "Hironaka's theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Hironaka's theorem (1964) guarantees a proper birational $\\pi : \\tilde X \\to X$ with $\\tilde X$ smooth, under which assumption?",
-          "choices": [
-            "$X$ is projective",
-            "$X$ is defined over a field of characteristic $0$",
-            "$X$ has only nodal singularities",
-            "$X$ is a curve"
-          ],
-          "answer": 1,
-          "explain": "The classical statement is for varieties over a field of characteristic zero. Positive-characteristic resolution is open in dimension $\\ge 4$."
+          "type": "numeric",
+          "q": "How many blow-ups does $y^2=x^7$ need until it is smooth?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$x^7\\to x^5\\to x^3\\to x$."
         },
         {
           "type": "mcq",
-          "q": "Where does Hironaka's resolution agree with $X$?",
+          "q": "Over which fields did Hironaka prove his theorem?",
           "choices": [
-            "Only at one chosen point",
-            "Everywhere — it is an isomorphism globally",
-            "On the smooth locus of $X$",
-            "On the singular locus of $X$"
+            "Over all fields of characteristic $0$",
+            "Only over $\\mathbb C$",
+            "Over all finite fields",
+            "Over all fields"
           ],
-          "answer": 2,
-          "explain": "By construction $\\pi$ is an iso over the smooth open subset; only the singular locus gets modified."
+          "answer": 0,
+          "explain": "This includes $\\mathbb Q,\\mathbb R$ and $\\mathbb C$."
         },
         {
           "type": "mcq",
-          "q": "Hironaka's proof produces $\\tilde X$ as:",
+          "q": "What does a resolution do at the smooth points of $X$?",
           "choices": [
-            "a single blow-up at the singular locus",
-            "the normalisation of $X$",
-            "a finite sequence of blow-ups along smooth centres inside the singular locus",
-            "a quotient by a finite group"
+            "It removes them",
+            "It replaces them by curves",
+            "It is an isomorphism there",
+            "It doubles them"
           ],
           "answer": 2,
-          "explain": "The argument tracks an invariant (multiplicity, Hilbert–Samuel function) that strictly drops after each blow-up at a carefully chosen smooth centre, terminating in a smooth model."
+          "explain": "Only the singular points are changed."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the process for $y^a=x^b$ end?",
+          "choices": [
+            "Because $a$ and $b$ are primes",
+            "Because the curve is compact",
+            "Because the rest of the rectangle becomes smaller in each step",
+            "Because each step divides $a$ by $2$"
+          ],
+          "answer": 2,
+          "explain": "The sides are whole numbers, and their sum goes down.",
+          "hint": "What happens to $a+b$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does de Jong's theorem give in characteristic $p$?",
+          "choices": [
+            "A smooth variety that covers the given one finitely many times",
+            "A resolution of each variety",
+            "Only curves",
+            "A proof that no resolution exists"
+          ],
+          "answer": 0,
+          "explain": "This is weaker than a resolution, but enough for many applications.",
+          "hint": "It is called a substitute in the text."
         }
       ]
     },
@@ -128,40 +187,58 @@
       "title": "Resolving curves",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Blowing up the cusp $y^2 = x^3$ at the origin yields a curve whose strict transform is:",
-          "choices": [
-            "still cuspidal",
-            "smooth, parametrised by $t \\mapsto (t^2, t^3)$",
-            "two transverse smooth branches",
-            "empty"
-          ],
-          "answer": 1,
-          "explain": "Setting $y = tx$ gives $t^2 x^2 = x^3$, i.e. $x = t^2$ on the strict transform; then $y = t \\cdot t^2 = t^3$. The single smooth point $t = 0$ replaces the cusp."
+          "type": "numeric",
+          "q": "How many powers of $t$ are missing for $(t^4,t^5)$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$\\frac{3\\cdot4}2=6$: the powers $1,2,3,6,7,11$."
         },
         {
           "type": "mcq",
-          "q": "The normalisation $\\tilde C \\to C$ of an irreducible nodal curve $C$ separates the node into:",
+          "q": "Which equation shows that $t=\\frac yx$ is integral over the functions on the cusp?",
           "choices": [
-            "one smooth point",
-            "two distinct smooth points (one per branch)",
-            "a $\\mathbb{P}^1$",
-            "a non-reduced point"
-          ],
-          "answer": 1,
-          "explain": "Normalisation pulls apart the two analytic branches that the node identifies; each branch contributes one smooth preimage."
-        },
-        {
-          "type": "mcq",
-          "q": "Which constructions give the same resolution of a planar curve singularity?",
-          "choices": [
-            "Normalisation only",
-            "Blow-up of the singular point only",
-            "Newton–Puiseux parametrisation only",
-            "All three agree in dimension one"
+            "$xt-y=0$",
+            "$t^3-t=0$",
+            "$yt-x^2=0$",
+            "$t^2-x=0$"
           ],
           "answer": 3,
-          "explain": "For curves, normalisation, iterated blow-ups, and Puiseux parametrisations all produce the same smooth model — the curve case is essentially settled."
+          "explain": "Its leading coefficient is $1$, and $x$ is a function on the cusp."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the normalization do with the crossing point of the loop?",
+          "choices": [
+            "It removes the point",
+            "It separates the two branches",
+            "It replaces the point by a curve",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "The values $t=1$ and $t=-1$ become two points."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The multiplicities of a curve singularity are $4,3$, and then it is smooth. What is $\\delta$?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "$\\frac{4\\cdot3}2+\\frac{3\\cdot2}2=6+3$. The formula $\\frac{(4-1)(7-1)}2=9$ for $(t^4,t^7)$ gives the same.",
+          "hint": "Use the sum over $\\frac{m(m-1)}2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does $xt-y=0$ not show that $t$ is integral?",
+          "choices": [
+            "It has two variables",
+            "Its leading coefficient is $x$ and not $1$",
+            "It is not true on the cusp",
+            "It has the degree $1$"
+          ],
+          "answer": 1,
+          "explain": "Each quotient satisfies such an equation, so it says nothing.",
+          "hint": "What is the coefficient of the highest power of $t$?"
         }
       ]
     },
@@ -169,40 +246,53 @@
       "title": "Surface singularities (ADE)",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The dual graph of the minimal resolution of the $A_n$ surface singularity $x^2 + y^2 + z^{n+1} = 0$ is:",
-          "choices": [
-            "a single $\\mathbb{P}^1$",
-            "a chain of $n$ rational curves $\\mathbb{P}^1$",
-            "a star with three arms",
-            "a cycle of length $n$"
-          ],
-          "answer": 1,
-          "explain": "The exceptional divisor is a chain of $n$ smooth rational curves with intersection matrix $-\\mathrm{Cartan}(A_n)$ — the $A_n$ Dynkin diagram."
-        },
-        {
-          "type": "mcq",
-          "q": "Brieskorn realised the ADE surface singularities as quotients $\\mathbb{C}^2 / \\Gamma$ where $\\Gamma$ is:",
-          "choices": [
-            "any cyclic group",
-            "any finite subgroup of $\\mathrm{GL}_2(\\mathbb{C})$",
-            "a finite subgroup of $\\mathrm{SL}_2(\\mathbb{C})$",
-            "$\\mathbb{Z}/n$ acting trivially"
-          ],
+          "type": "numeric",
+          "q": "Which determinant belongs to a single sphere with the self-intersection $-2$?",
           "answer": 2,
-          "explain": "Finite subgroups of $\\mathrm{SL}_2(\\mathbb{C})$ are classified by ADE: cyclic ($A_n$), binary dihedral ($D_n$), and binary tetrahedral / octahedral / icosahedral ($E_6, E_7, E_8$)."
+          "tol": 0.001,
+          "explain": "The table is $(2)$. The type is $A_1$."
         },
         {
           "type": "mcq",
-          "q": "The McKay correspondence pairs:",
+          "q": "Which tree has the arms $(2,3,4)$?",
           "choices": [
-            "irreducible representations of $\\Gamma$ (other than the trivial one) with exceptional curves of the resolution",
-            "elements of $\\Gamma$ with components of $X$",
-            "characters of $\\Gamma$ with cohomology classes of $X$",
-            "Sylow subgroups of $\\Gamma$ with branch points"
+            "$E_6$",
+            "$D_7$",
+            "$E_8$",
+            "$E_7$"
+          ],
+          "answer": 3,
+          "explain": "It has $2+3+4-2=7$ spheres."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\Gamma$ is the group for $D_5$. How many elements does it have?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "$4(n-2)=12$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why can the tree with the arms $(3,3,3)$ not be shrunk to a point?",
+          "choices": [
+            "Its determinant is $0$, so its table is not definite",
+            "It is not connected",
+            "Its determinant is $1$",
+            "It has too few spheres"
           ],
           "answer": 0,
-          "explain": "Non-trivial irreps of $\\Gamma \\subset \\mathrm{SL}_2(\\mathbb{C})$ correspond bijectively to vertices of the Dynkin diagram, i.e. exceptional $\\mathbb{P}^1$'s in the minimal resolution."
+          "explain": "$27\\left(\\frac13+\\frac13+\\frac13-1\\right)=0$.",
+          "hint": "Compute the determinant."
+        },
+        {
+          "type": "numeric",
+          "q": "How many irreducible representations does the group of order $120$ for $E_8$ have, with the trivial one?",
+          "answer": 9,
+          "tol": 0.001,
+          "explain": "By McKay there is one for each of the $8$ spheres, and the trivial one.",
+          "hint": "Count the spheres."
         }
       ]
     },
@@ -210,40 +300,58 @@
       "title": "Applications & frontiers",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In Mori's minimal model program, the role of resolution is to:",
-          "choices": [
-            "produce the unique smooth projective model",
-            "give a smooth starting point from which to contract extremal rays toward a minimal model",
-            "compute Hodge numbers",
-            "replace a variety by its dual"
-          ],
-          "answer": 1,
-          "explain": "MMP starts from a smooth (resolved) projective variety and runs a sequence of contractions and flips to reach a minimal or canonical model."
+          "type": "numeric",
+          "q": "$f$ consists of $4$ different lines through the origin. For which $s$ does the integral stop being finite?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "At $E$ we have $N=4$ and $k+1=2$, so the limit is $\\frac24$."
         },
         {
           "type": "mcq",
-          "q": "A 'log resolution' of a pair $(X, D)$ produces a smooth $\\tilde X$ on which:",
+          "q": "What does $k$ measure?",
           "choices": [
-            "$D$ is contracted to a point",
-            "the total transform of $D$ together with the exceptional divisor is a simple normal crossing divisor",
-            "$D$ becomes ample",
-            "$\\tilde X$ is itself singular but $D$ is smooth"
-          ],
-          "answer": 1,
-          "explain": "Log resolution asks the preimage of $D$ plus exceptional divisors to have only transversal smooth components — the SNC condition powers motivic integration and weak factorisation."
-        },
-        {
-          "type": "mcq",
-          "q": "Which problem is still open as of today?",
-          "choices": [
-            "Resolution of singularities for curves",
-            "Resolution of surfaces in characteristic $0$",
-            "Resolution of singularities in characteristic $p$ in dimension $\\ge 4$",
-            "Resolution for ADE surface singularities"
+            "The multiplicity of $f$",
+            "The number of blow-ups",
+            "How the area changes under the blow-ups",
+            "The degree of $f$"
           ],
           "answer": 2,
-          "explain": "Hironaka settled char 0 in all dimensions; Abhyankar and Cossart–Piltant settled char $p$ up to dimension 3. Higher dimensions remain open; de Jong's alterations are the best general substitute."
+          "explain": "The area gets the factor $|x|^k$ along the exceptional curve."
+        },
+        {
+          "type": "mcq",
+          "q": "Which curve decides about the limit for the cusp?",
+          "choices": [
+            "The cusp itself",
+            "$E_1$ with $N=2$ and $k+1=2$",
+            "$E_3$ with $N=6$ and $k+1=5$",
+            "$E_2$ with $N=3$ and $k+1=3$"
+          ],
+          "answer": 2,
+          "explain": "$\\frac56$ is the smallest of the numbers $\\frac{k+1}N$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "An exceptional curve has $N=10$ and $k+1=7$. For which largest $s$ (as a limit) is its condition satisfied?",
+          "answer": 0.7,
+          "tol": 0.001,
+          "explain": "$10s\\lt7$.",
+          "hint": "Solve $Ns\\lt k+1$."
+        },
+        {
+          "type": "mcq",
+          "q": "$f$ is smooth at the origin, with $f=0$ a smooth curve there. What is the limit for $s$?",
+          "choices": [
+            "$1$",
+            "$\\frac12$",
+            "$0$",
+            "There is no limit"
+          ],
+          "answer": 0,
+          "explain": "We can take $f$ as a coordinate. Then $\\int_0\\frac{dx}{x^s}$ is finite exactly for $s\\lt1$.",
+          "hint": "Which $N$ and $k$ belong to the curve itself?"
         }
       ]
     }

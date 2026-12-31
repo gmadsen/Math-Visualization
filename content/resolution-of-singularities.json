@@ -1,24 +1,28 @@
 {
   "topic": "resolution-of-singularities",
   "title": "Resolution of singularities",
-  "hero": "<section class=\"hero\">\n  <h1>Resolution of singularities</h1>\n  <p class=\"sub\">Pinch a curve, crease a surface — algebraic varieties degenerate at points where the Jacobian drops rank. <em>Resolution</em> replaces a singular variety by a smooth one through a controlled sequence of blow-ups, an isomorphism away from the bad locus. Hironaka (1964) proved this is always possible in characteristic zero; in characteristic $p$ it is still open in dimension $\\ge 4$.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Resolution of singularities</h1>\n  <p class=\"sub\">A curve crosses itself, or it comes to a sharp point. Is it the shadow of a smooth curve in a larger space? For curves one can see the answer: write down not only where a point is, but also in which direction it lies. A theorem of 1964 says that something like this always works for complex equations, in each dimension.</p>\n</section>",
   "sections": [
     {
       "id": "singular",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"singular\">\n<h2>1. Singular vs smooth: the Jacobian criterion</h2>\n\n<p>A point $p$ on an affine variety $X = V(f_1, \\ldots, f_r) \\subset \\mathbb{A}^n$ is <em>smooth</em> when the Jacobian matrix\n$$J(p) = \\left( \\frac{\\partial f_i}{\\partial x_j}(p) \\right)_{i,j}$$\nhas the expected rank $n - \\dim X$. Equivalently, the Zariski tangent space $T_p X = \\ker J(p)$ has the right dimension. At a singular point the rank drops and $T_p X$ jumps.</p>\n\n<p>The <em>tangent cone</em> $C_p X$ refines the tangent space. After translating $p$ to the origin, expand $f_i = f_i^{(d_i)} + \\text{higher}$ where $f_i^{(d_i)}$ is the homogeneous lowest-degree term. Then $C_p X = V(f_1^{(d_1)}, \\ldots, f_r^{(d_r)})$. At a smooth point each $d_i = 1$ and $C_p X = T_p X$. At a node $f = y^2 - x^2 - x^3$ the lowest-degree piece is $y^2 - x^2 = (y-x)(y+x)$, so $C_p X$ is the union of two lines inside the larger tangent space. At a cusp $y^2 - x^3$ the cone is the doubled line $y^2 = 0$.</p>\n\n"
+          "html": "<section id=\"singular\">\n<h2>1. When is a point singular?</h2>\n<p>We look at a curve $f(x,y)=0$ in the plane, where $f$ is a polynomial. A point of it is <strong>smooth</strong> if at least one of the two derivatives $\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}$ is not $0$ there. Then the curve looks like a line near the point. If both derivatives are $0$, the point is <strong>singular</strong>. More generally, $r$ equations in $n$ variables define a space $X$. It is smooth at a point if the matrix of all derivatives has the rank $n-\\dim X$ there.</p>\n<p>One can also see the difference with lines. We put the line $y=mx$ into the equation and get a polynomial in $x$. The power of $x$ that we can take out says how often the line meets the curve at the origin.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "resolution-cusp-node-visualizer",
+          "slug": "blowup-planes",
           "params": {
-            "widgetId": "w-jac",
-            "title": "Cusp/node visualizer",
-            "hint": "slide $a$: $y^2 = x^3 + a x^2$ deforms cusp ($a=0$) to node ($a>0$) or acnode ($a<0$)",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$a$ <input type=\"range\" id=\"j-a\" min=\"-2\" max=\"2\" step=\"0.02\" value=\"0\"></label>\n    <span id=\"j-av\" class=\"small\">0.00</span>\n    <button id=\"j-cusp\" type=\"button\">cusp ($a{=}0$)</button>\n    <button id=\"j-node\" type=\"button\">node ($a{=}1$)</button>\n    <button id=\"j-smooth\" type=\"button\">acnode ($a{=}-0.5$)</button>\n  </div>\n  <svg id=\"j-svg\" viewBox=\"0 0 560 360\" width=\"560\" height=\"360\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Cusp / node visualizer</title></svg>\n  <div class=\"readout\" id=\"j-out\"></div>",
-            "bodyScript": "  const A = $(\"#j-a\"), Av = $(\"#j-av\"), svg = $(\"#j-svg\"), out = $(\"#j-out\");\n  const W = 560, H = 360, PAD = 24;\n  const XMIN = -2.4, XMAX = 2.4, YMIN = -2.4, YMAX = 2.4;\n  const sx = x => PAD + (x - XMIN) / (XMAX - XMIN) * (W - 2 * PAD);\n  const sy = y => H - PAD - (y - YMIN) / (YMAX - YMIN) * (H - 2 * PAD);\n  function render(){\n    const a = +A.value;\n    Av.textContent = a.toFixed(2);\n    svg.innerHTML = \"\";\n    svg.appendChild(SVG(\"line\", {x1:PAD, y1:sy(0), x2:W-PAD, y2:sy(0), stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\", {x1:sx(0), y1:PAD, x2:sx(0), y2:H-PAD, stroke:\"var(--line)\"}));\n    // f(x) = x^3 + a x^2, plot y = +/- sqrt(f) where f >= 0\n    const N = 800;\n    let segs = [[]];\n    for(let i = 0; i <= N; i++){\n      const x = XMIN + (XMAX - XMIN) * i / N;\n      const f = x*x*x + a*x*x;\n      if(f < 0){ if(segs[segs.length-1].length) segs.push([]); }\n      else segs[segs.length-1].push(x);\n    }\n    for(const seg of segs){\n      if(seg.length < 2) continue;\n      const up = seg.map(x => [sx(x), sy(Math.sqrt(x*x*x + a*x*x))]);\n      const dn = seg.map(x => [sx(x), sy(-Math.sqrt(x*x*x + a*x*x))]);\n      svg.appendChild(SVG(\"path\", {d:\"M \" + up.map(p=>p[0]+\" \"+p[1]).join(\" L \"), fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":1.7}));\n      svg.appendChild(SVG(\"path\", {d:\"M \" + dn.map(p=>p[0]+\" \"+p[1]).join(\" L \"), fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":1.7}));\n    }\n    // mark origin: cusp / node / acnode (isolated real point, node over ℂ)\n    let label, color;\n    if(Math.abs(a) < 0.03){ label = \"cusp\"; color = \"var(--pink)\"; }\n    else if(a > 0){ label = \"node\"; color = \"var(--yellow)\"; }\n    else { label = \"acnode (node over ℂ)\"; color = \"var(--green)\"; }\n    svg.appendChild(SVG(\"circle\", {cx:sx(0), cy:sy(0), r:5, fill:color}));\n    const txt = SVG(\"text\", {x:sx(0)+10, y:sy(0)-6, \"font-size\":12, fill:color});\n    txt.textContent = label;\n    svg.appendChild(txt);\n    // tangent cone visualisation: lowest-degree term is y^2 - a x^2; for a > 0 draw the two real lines y = ±√a x\n    if(a > 0.03){\n      const L = 1.6;\n      const k = Math.sqrt(a);\n      svg.appendChild(SVG(\"line\", {x1:sx(-L), y1:sy(-k*L), x2:sx(L), y2:sy(k*L), stroke:\"var(--violet)\", \"stroke-dasharray\":\"4,4\", \"stroke-width\":1.1}));\n      svg.appendChild(SVG(\"line\", {x1:sx(-L), y1:sy(k*L), x2:sx(L), y2:sy(-k*L), stroke:\"var(--violet)\", \"stroke-dasharray\":\"4,4\", \"stroke-width\":1.1}));\n    }\n    let msg = `f(x,y) = y² − x³ − a·x², a = ${a.toFixed(2)}\\n`;\n    msg += `Jacobian at origin: ∂f/∂x = −3x² − 2a x = 0, ∂f/∂y = 2y = 0 — both vanish, so origin is singular.\\n`;\n    if(Math.abs(a) < 0.03) msg += `Tangent cone: y² = 0 (doubled line) — cusp.`;\n    else if(a > 0) msg += `Tangent cone: y² = a·x² → two lines y = ±√a · x — node.`;\n    else msg += `Tangent cone: y² = a·x² with a < 0 has no real lines (only the origin); the real plot collapses to an isolated point (acnode), but over ℂ this is still a node — the two complex lines y = ±i√|a|·x.`;\n    out.textContent = msg;\n  }\n  A.addEventListener(\"input\", render);\n  $(\"#j-cusp\").addEventListener(\"click\", () => { A.value = 0; render(); });\n  $(\"#j-node\").addEventListener(\"click\", () => { A.value = 1; render(); });\n  $(\"#j-smooth\").addEventListener(\"click\", () => { A.value = -0.5; render(); });\n  render();"
+            "widgetId": "w-rz-contact",
+            "title": "How often does a line meet the curve?",
+            "hint": "choose a curve and the slope of the line; the curves are $y=x^3-x$, the loop $y^2=x^2+x^3$, the cusp $y^2=x^3$ and two parabolas $y^2=x^4$",
+            "figure": "contact",
+            "controls": "<div class=\"row\" id=\"rz-k\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"s\">smooth</button><button type=\"button\" data-v=\"n\">loop</button><button type=\"button\" data-v=\"c\">cusp</button><button type=\"button\" data-v=\"t\">two parabolas</button></div><div class=\"row\"><label for=\"rz-m\">$m$</label><input id=\"rz-m\" type=\"range\" min=\"0\" max=\"16\" step=\"1\" value=\"14\" aria-label=\"The slope of the line\"><span id=\"rz-m-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -26,20 +30,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-jac"
+          "type": "raw",
+          "html": "<p>At a smooth point almost all lines count once, and only the tangent line counts more often. At a singular point <em>every</em> line counts at least twice. The smallest number that occurs is called the <strong>multiplicity</strong> of the point. It is the degree of the lowest terms of $f$.</p>\n<p>The lowest terms also show the tangent directions. For the loop they are $y^2-x^2=(y-x)(y+x)$, so there are two tangent lines. For the cusp they are $y^2$, so there is one line, and it counts double.</p>\n<p>If a space has singular points, many tools fail: there is no good tangent space, and <a href=\"./cohomology-and-duality.html#poincare-duality\">Poincaré duality</a> can be false. So we would like to replace $X$ by a smooth space $\\tilde X$ that is the same almost everywhere.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morphisms-fiber-products.html#fibers\">Geometric fibers and smoothness intuition</a></li>\n    <li><a href=\"./morphisms-fiber-products.html#morphism\">Morphisms of schemes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./resolution-of-singularities.html#blowup\">Resolution of singularities</a> · Blowing up a subvariety</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -48,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bezout.html#mult\">Intersection multiplicity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./resolution-of-singularities.html#blowup\">Resolution of singularities</a> · Blow-up at a point</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -57,17 +73,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"blowup\">\n<h2>2. Blowing up a point</h2>\n\n<p>The blow-up of $\\mathbb{A}^n$ at the origin is the closed subvariety\n$$\\mathrm{Bl}_0 \\mathbb{A}^n \\;=\\; \\{ (x, [\\ell]) \\in \\mathbb{A}^n \\times \\mathbb{P}^{n-1} : x \\in \\ell \\},$$\ntogether with the projection $\\pi : \\mathrm{Bl}_0 \\mathbb{A}^n \\to \\mathbb{A}^n$. The fiber over the origin is the entire $\\mathbb{P}^{n-1}$ — every line through the origin — while every other fiber is a single point. So $\\pi$ replaces one point by its $\\mathbb{P}^{n-1}$ of tangent directions, and is an iso elsewhere.</p>\n\n<p>For a closed subvariety $Z \\subset X$, the blow-up $\\mathrm{Bl}_Z X$ is characterised by a <em>universal property</em>: it is universal among $X$-schemes $f : Y \\to X$ for which the pullback $f^{-1} \\mathcal{I}_Z$ is a locally principal (Cartier) ideal sheaf. Concretely, $\\mathrm{Bl}_Z X = \\mathrm{Proj}\\!\\left( \\bigoplus_{n \\ge 0} \\mathcal{I}_Z^n \\right)$.</p>\n\n<p>The point of resolution: blow up a singular curve and the strict transform $\\tilde X \\subset \\mathrm{Bl}_p X$ — the closure of $\\pi^{-1}(X \\setminus \\{p\\})$ — is often less singular than $X$. For the cusp $y^2 = x^3$, a single blow-up converts it into a smooth curve.</p>\n\n"
+          "html": "<section id=\"blowup\">\n<h2>2. Remember the direction</h2>\n<p>The loop goes through the origin twice, but in two different directions. So let us write down for each point also the slope $m=\\frac yx$ of the line from the origin. Points $(x,y)$ with $x\\ne0$ have exactly one slope. At the origin we allow all slopes. The set of all pairs (point, line through the point and the origin) is called the <strong>blow-up</strong> of the plane at the origin.</p>\n<p>With the coordinates $x$ and $m$ we have $y=xm$. The origin has become a whole line $x=0$, one point for each direction. It is the orange line in the figure. It is called the <strong>exceptional curve</strong> $E$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "resolution-cuspidal-blowup",
+          "slug": "blowup-planes",
           "params": {
-            "widgetId": "w-blow",
-            "title": "Blow-up of $y^2 = x^3$",
-            "hint": "slide $t$: trace the parametrisation $(t^2, t^3)$ before / after blow-up",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$t$ <input type=\"range\" id=\"b-t\" min=\"-1.4\" max=\"1.4\" step=\"0.02\" value=\"0.7\"></label>\n    <span id=\"b-tv\" class=\"small\">0.70</span>\n  </div>\n  <svg id=\"b-svg\" viewBox=\"0 0 600 320\" width=\"600\" height=\"320\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Blow-up of cusp</title></svg>\n  <div class=\"readout\" id=\"b-out\"></div>",
-            "bodyScript": "  const T = $(\"#b-t\"), Tv = $(\"#b-tv\"), svg = $(\"#b-svg\"), out = $(\"#b-out\");\n  const W = 600, H = 320;\n  // left panel: original cusp in (x,y); right panel: blow-up in chart with coord (x, m=y/x)\n  const PADL = 14, PADR = 14, GAP = 20;\n  const PW = (W - PADL - PADR - GAP) / 2;\n  const PH = H - 28;\n  const TOP = 14;\n  function panelBox(left){\n    return {x0: left, y0: TOP, x1: left + PW, y1: TOP + PH};\n  }\n  const Lp = panelBox(PADL);\n  const Rp = panelBox(PADL + PW + GAP);\n  const XMIN = -1.6, XMAX = 2.4, YMIN = -2.6, YMAX = 2.6;\n  const MMIN = -2.4, MMAX = 2.4;\n  function sxL(x){ return Lp.x0 + (x - XMIN) / (XMAX - XMIN) * PW; }\n  function syL(y){ return Lp.y1 - (y - YMIN) / (YMAX - YMIN) * PH; }\n  function sxR(x){ return Rp.x0 + (x - XMIN) / (XMAX - XMIN) * PW; }\n  function syR(m){ return Rp.y1 - (m - MMIN) / (MMAX - MMIN) * PH; }\n  function render(){\n    const t = +T.value;\n    Tv.textContent = t.toFixed(2);\n    svg.innerHTML = \"\";\n    // backgrounds\n    svg.appendChild(SVG(\"rect\", {x:Lp.x0, y:Lp.y0, width:PW, height:PH, fill:\"var(--bg)\", stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"rect\", {x:Rp.x0, y:Rp.y0, width:PW, height:PH, fill:\"var(--bg)\", stroke:\"var(--line)\"}));\n    // axes left\n    svg.appendChild(SVG(\"line\", {x1:Lp.x0, y1:syL(0), x2:Lp.x1, y2:syL(0), stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\", {x1:sxL(0), y1:Lp.y0, x2:sxL(0), y2:Lp.y1, stroke:\"var(--line)\"}));\n    // axes right\n    svg.appendChild(SVG(\"line\", {x1:Rp.x0, y1:syR(0), x2:Rp.x1, y2:syR(0), stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\", {x1:sxR(0), y1:Rp.y0, x2:sxR(0), y2:Rp.y1, stroke:\"var(--line)\"}));\n    // exceptional divisor in right panel: x=0, all m\n    svg.appendChild(SVG(\"line\", {x1:sxR(0), y1:Rp.y0, x2:sxR(0), y2:Rp.y1, stroke:\"var(--violet)\", \"stroke-width\":2}));\n    // titles\n    const tA = SVG(\"text\", {x:Lp.x0 + PW/2, y:Lp.y0 + 14, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--mute)\"});\n    tA.textContent = \"downstairs: y² = x³\";\n    svg.appendChild(tA);\n    const tB = SVG(\"text\", {x:Rp.x0 + PW/2, y:Rp.y0 + 14, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--mute)\"});\n    tB.textContent = \"upstairs (chart m = y/x): m² = x — smooth!\";\n    svg.appendChild(tB);\n    // exceptional label\n    const eL = SVG(\"text\", {x:sxR(0) + 6, y:Rp.y0 + 26, \"font-size\":11, fill:\"var(--violet)\"});\n    eL.textContent = \"exceptional E\";\n    svg.appendChild(eL);\n    // draw cusp: (s^2, s^3) for s in [-1.4, 1.4]\n    const N = 400;\n    let dL = \"\", dR = \"\";\n    for(let i = 0; i <= N; i++){\n      const s = -1.4 + 2.8 * i / N;\n      const x = s*s, y = s*s*s;\n      dL += (i === 0 ? \"M \" : \" L \") + sxL(x) + \" \" + syL(y);\n      const m = s; // y/x = s^3 / s^2 = s, valid for s ≠ 0\n      dR += (i === 0 ? \"M \" : \" L \") + sxR(x) + \" \" + syR(m);\n    }\n    svg.appendChild(SVG(\"path\", {d:dL, fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":1.8}));\n    svg.appendChild(SVG(\"path\", {d:dR, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":1.8}));\n    // moving dot at parameter t\n    const x = t*t, y = t*t*t, m = t;\n    svg.appendChild(SVG(\"circle\", {cx:sxL(x), cy:syL(y), r:5, fill:\"var(--yellow)\"}));\n    svg.appendChild(SVG(\"circle\", {cx:sxR(x), cy:syR(m), r:5, fill:\"var(--yellow)\"}));\n    // origin marker\n    svg.appendChild(SVG(\"circle\", {cx:sxL(0), cy:syL(0), r:4, fill:\"var(--pink)\"}));\n    const oTxt = SVG(\"text\", {x:sxL(0) + 8, y:syL(0) - 4, \"font-size\":11, fill:\"var(--pink)\"});\n    oTxt.textContent = \"cusp\";\n    svg.appendChild(oTxt);\n    out.textContent =\n      \"Cusp parametrised by (t², t³). Slope y/x = t — well-defined except at t=0.\\n\" +\n      \"Blow-up adopts m = y/x as a coordinate: y = m·x, so y² = x³ becomes m²·x² = x³, i.e. x²(x − m²) = 0.\\n\" +\n      \"The two factors split: x = 0 (with multiplicity 2) is the exceptional divisor E ≅ ℙ¹; x = m² is the smooth strict transform meeting E transversally at m = 0.\";\n  }\n  T.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-rz-blowup",
+            "title": "What if we also write down the slope?",
+            "hint": "choose a curve and move the point; left: the curve in the plane; right: its new version with the slope $m$ as height; orange: the exceptional curve; the curves are $y=x^2$, the loop $y^2=x^2+x^3$, the cusp $y^2=x^3$ and $y^2=x^4$",
+            "figure": "blowup",
+            "controls": "<div class=\"row\" id=\"rz-c\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"p\">parabola</button><button type=\"button\" data-v=\"n\">loop</button><button type=\"button\" data-v=\"c\">cusp</button><button type=\"button\" data-v=\"t\">two parabolas</button></div><div class=\"row\"><label for=\"rz-t\">point</label><input id=\"rz-t\" type=\"range\" min=\"0\" max=\"30\" step=\"1\" value=\"26\" aria-label=\"The point on the curve\"><span id=\"rz-t-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -75,20 +95,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-blow"
+          "type": "raw",
+          "html": "<p>We can compute this. For the loop we put $y=xm$ into the equation: <p style=\"text-align:center\">$\\displaystyle y^2-x^2-x^3=x^2\\,(m^2-1-x) .$</p> The factor $x^2$ is the exceptional curve, counted with the multiplicity $2$. The other factor is the new curve $m^2=1+x$, a smooth parabola. It is called the <strong>strict transform</strong>. For the cusp we get $x^2(m^2-x)$, and the new curve $m^2=x$ is smooth too.</p>\n<p>There is a difference. The new loop crosses $E$ in two points, and never touches it. The new cusp is smooth, but it touches $E$. For some purposes one wants that all curves together, also $E$, only cross like the two coordinate axes. This is called <strong>normal crossings</strong>. For the cusp one needs two more blow-ups for this.</p>\n<p>The coordinates $x,m$ do not contain the vertical direction. For this one uses a second chart with $x=yn$. Together the directions form a projective line. In space the origin is replaced by all lines through it, a projective plane. And one can also blow up along a smooth curve or surface $Z$ inside a larger space: each point of $Z$ is replaced by the directions perpendicular to $Z$. In all cases nothing changes outside of $Z$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morphisms-fiber-products.html#fiber\">Fiber products and base change</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mmp-and-birational-geometry.html#surfaces\">MMP and birational geometry</a> · Surface MMP: Castelnuovo and Enriques classification</div>\n    <div><a href=\"./resolution-of-singularities.html#curves\">Resolution of singularities</a> · Curves: nodes, cusps, normalisation</div>\n    <div><a href=\"./resolution-of-singularities.html#statement\">Resolution of singularities</a> · Hironaka's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -97,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./projective-plane.html#defn\">Projective points and lines</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mmp-and-birational-geometry.html#surfaces\">MMP and birational geometry</a> · Surface MMP: Castelnuovo and Enriques classification</div>\n    <div><a href=\"./resolution-of-singularities.html#statement\">Resolution of singularities</a> · Hironaka's theorem</div>\n    <div><a href=\"./resolution-of-singularities.html#curves\">Resolution of singularities</a> · Normalization of curves</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -106,17 +138,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"statement\">\n<h2>3. Hironaka's theorem</h2>\n\n<p>Hironaka (1964): for any variety $X$ over a field $k$ of characteristic zero, there exists a proper birational morphism\n$$\\pi : \\tilde X \\to X$$\nwith $\\tilde X$ smooth, such that $\\pi$ is an isomorphism over the smooth locus of $X$. Moreover $\\pi$ can be taken to be a finite composition of blow-ups along smooth centres, each contained in the singular locus at its stage.</p>\n\n<p>The proof tracks a numerical invariant — the Hilbert–Samuel function, or modern variants thereof — that strictly decreases under each blow-up at a sufficiently chosen centre, and by Noetherian descent must terminate. Subsequent reformulations (Bierstone–Milman, Włodarczyk, Kollár) made the resolution <em>functorial</em>: it commutes with smooth morphisms and group actions, so it can be globalised on stacks.</p>\n\n<div class=\"note\">\n<strong>Why characteristic zero?</strong> The proof uses tangential flattening lemmas built on Bertini-type genericity. In characteristic $p$, generic hyperplane sections of a singular variety can fail to be transverse, and the inductive invariant can fail to drop. Abhyankar settled char $p$ surfaces; Cossart–Piltant settled threefolds. Dimensions $\\ge 4$ remain open.\n</div>\n\n"
+          "html": "<section id=\"statement\">\n<h2>3. Why does it stop?</h2>\n<p>Some curves need several steps. Take $y^a=x^b$ with $a\\lt b$. With $y=xm$ this becomes $x^a(m^a-x^{b-a})$. So the pair $(a,b)$ becomes $(a,b-a)$. If the first number is larger than the second one, we exchange the coordinates. The multiplicity is always the smaller number of the two. This is the Euclidean algorithm, and we can draw it: from a rectangle with the sides $b$ and $a$ we cut off the largest square again and again.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "resolution-tower-of-blowups",
+          "slug": "blowup-planes",
           "params": {
-            "widgetId": "w-tower",
-            "title": "Resolution as a tower of blow-ups",
-            "hint": "click steps — invariant strictly drops",
-            "bodyMarkup": "  <svg id=\"t-svg\" viewBox=\"0 0 560 280\" width=\"560\" height=\"280\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Blow-up tower</title></svg>\n  <div class=\"row\">\n    <button id=\"t-step\" type=\"button\">advance one blow-up</button>\n    <button id=\"t-reset\" type=\"button\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"t-out\"></div>",
-            "bodyScript": "  const svg = $(\"#t-svg\"), out = $(\"#t-out\");\n  const W = 560, H = 280;\n  // a synthetic invariant sequence\n  const stages = [\n    {label:\"X\",        invariant:5, desc:\"original variety with singular locus Σ\"},\n    {label:\"X₁\",       invariant:3, desc:\"blow up along smooth centre Z₀ ⊂ Σ — invariant drops\"},\n    {label:\"X₂\",       invariant:2, desc:\"blow up along Z₁ ⊂ Σ(X₁) — invariant drops again\"},\n    {label:\"X₃ = X̃\",   invariant:0, desc:\"smooth at last; π : X̃ → X is the resolution\"},\n  ];\n  let k = 0;\n  function render(){\n    svg.innerHTML = \"\";\n    const N = stages.length;\n    const xs = stages.map((_, i) => 60 + i * (W - 120) / (N - 1));\n    const yBase = 200;\n    // invariant curve (nonincreasing)\n    let dPath = \"\";\n    stages.forEach((s, i) => {\n      const yy = yBase - s.invariant * 22;\n      dPath += (i === 0 ? \"M \" : \" L \") + xs[i] + \" \" + yy;\n    });\n    svg.appendChild(SVG(\"path\", {d:dPath, fill:\"none\", stroke:\"var(--mute)\", \"stroke-dasharray\":\"4,4\"}));\n    stages.forEach((s, i) => {\n      const yy = yBase - s.invariant * 22;\n      const reached = i <= k;\n      const fill = reached ? \"var(--yellow)\" : \"var(--panel2)\";\n      const stroke = reached ? \"var(--yellow)\" : \"var(--line)\";\n      svg.appendChild(SVG(\"circle\", {cx:xs[i], cy:yy, r:8, fill, stroke, \"stroke-width\":1.5}));\n      const lab = SVG(\"text\", {x:xs[i], y:yy - 14, \"text-anchor\":\"middle\", \"font-size\":12, fill: reached ? \"var(--yellow)\" : \"var(--mute)\"});\n      lab.textContent = s.label;\n      svg.appendChild(lab);\n      const inv = SVG(\"text\", {x:xs[i], y:yy + 22, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"});\n      inv.textContent = \"inv = \" + s.invariant;\n      svg.appendChild(inv);\n      if(i > 0 && reached){\n        const yPrev = yBase - stages[i-1].invariant * 22;\n        svg.appendChild(SVG(\"line\", {x1:xs[i-1] + 8, y1:yPrev, x2:xs[i] - 8, y2:yy, stroke:\"var(--blue)\", \"stroke-width\":1.5, \"marker-end\":\"\"}));\n      }\n    });\n    const ttl = SVG(\"text\", {x:W/2, y:30, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--ink)\"});\n    ttl.textContent = \"stage \" + k + \" / \" + (N - 1);\n    svg.appendChild(ttl);\n    out.textContent = stages[k].label + \": \" + stages[k].desc + \"\\n  invariant = \" + stages[k].invariant + (k === N - 1 ? \"  ✓ smooth\" : \"\");\n  }\n  $(\"#t-step\").addEventListener(\"click\", () => { if(k < stages.length - 1){ k++; render(); } });\n  $(\"#t-reset\").addEventListener(\"click\", () => { k = 0; render(); });\n  render();"
+            "widgetId": "w-rz-euclid",
+            "title": "How many steps until it is smooth?",
+            "hint": "choose the exponents of $y^a=x^b$; each square is one step, and its side is the multiplicity; blue squares: the curve is still singular; green squares: it is smooth",
+            "figure": "euclid",
+            "controls": "<div class=\"row\"><label for=\"rz-a\">$a$</label><input id=\"rz-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The exponent a\"><span id=\"rz-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rz-b\">$b$</label><input id=\"rz-b\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"1\" aria-label=\"The exponent b\"><span id=\"rz-b-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -124,20 +160,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-tower"
+          "type": "raw",
+          "html": "<p>So we have a whole number, the multiplicity, that never becomes larger. If it stays the same, another number becomes smaller. Therefore the process must end. This is the main idea for all dimensions: find numbers that measure how bad the singularity is, choose the right place for the blow-up, and show that the numbers go down.</p>\n<div class=\"ok\"><strong>Theorem (Hironaka 1964).</strong> Let $X$ be a variety over a field of characteristic $0$, for example over $\\mathbb C$. Then there is a smooth variety $\\tilde X$ and a map $\\pi:\\tilde X\\to X$ that is proper and is an isomorphism over all smooth points of $X$. It is a chain of blow-ups along smooth centers.</div>\n<p>Proper means that no points are missing: over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> the preimage of a compact set is compact. Such a map is called a <strong>resolution</strong>. One can also reach that the preimage of the singular points has normal crossings.</p>\n<p>In higher dimension it is hard to choose the center. If one only blows up the worst points, the process can run in a circle. Hironaka's proof had more than $200$ pages. Later proofs by Edward Bierstone and Pierre Milman, Orlando Villamayor, Jarosław Włodarczyk and others are much shorter. They choose the centers by a fixed rule, so that all symmetries of $X$ are kept.</p>\n<p><strong>What about characteristic $p$?</strong> The proofs restrict the problem to a smooth hypersurface that contains all the worst points, also after the next blow-ups. In characteristic $p$ such a hypersurface need not exist, and the numbers can go up again. Shreeram Abhyankar solved the case of surfaces in 1956, and Vincent Cossart and Olivier Piltant the case of dimension $3$ in 2009. In 1996 Johan de Jong found a substitute for all dimensions: a smooth variety that covers $X$ finitely many times.</p>\n<div class=\"note\"><strong>News of December 2026.</strong> On 6 December Bhargav Bhatt and János Kollár <a href=\"https://www.math.ias.edu/~bhatt/resolutions/\" target=\"_blank\" rel=\"noopener\">published</a> a very long computer proof in the language Lean that they had received from an anonymous sender. It is said to prove resolution in characteristic $p$ in all dimensions. The program accepted it on their computer. They write that they have only had a quick look at the texts that explain it. We know of no expert who has confirmed the mathematics. This is the state of 31 December 2026.</div>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morphisms-fiber-products.html#sepproper\">Separated and proper morphisms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mmp-and-birational-geometry.html#flips\">MMP and birational geometry</a> · Threefold MMP: small contractions and flips</div>\n    <div><a href=\"./resolution-of-singularities.html#applications\">Resolution of singularities</a> · Applications and frontiers</div>\n    <div><a href=\"./resolution-of-singularities.html#surfaces\">Resolution of singularities</a> · Surfaces and ADE</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -146,7 +174,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mmp-and-birational-geometry.html#flips\">MMP and birational geometry</a> · Threefold MMP: small contractions and flips</div>\n    <div><a href=\"./resolution-of-singularities.html#surfaces\">Resolution of singularities</a> · Du Val singularities of surfaces</div>\n    <div><a href=\"./resolution-of-singularities.html#applications\">Resolution of singularities</a> · Log canonical threshold</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -155,17 +199,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"curves\">\n<h2>4. Curves: nodes, cusps, normalisation</h2>\n\n<p>One-dimensional resolution is classical and elementary. Three constructions all give the same answer:</p>\n\n<ul>\n  <li><strong>Normalisation.</strong> If $C = \\Spec A$ is an affine curve with function field $K(C)$, the integral closure $\\tilde A$ of $A$ in $K(C)$ defines a smooth curve $\\tilde C = \\Spec \\tilde A$ with a finite birational map $\\nu : \\tilde C \\to C$.</li>\n  <li><strong>Iterated blow-up.</strong> Blow up the singular point; if the strict transform is still singular, blow up again. Curve singularities have finite multiplicity and the process terminates.</li>\n  <li><strong>Newton–Puiseux.</strong> Any curve singularity $f(x, y) = 0$ admits formal parametrisations $y = \\sum_n a_n x^{n/N}$ — one branch per Puiseux series, exhibiting smooth local pieces.</li>\n</ul>\n\n<p>For the cusp $y^2 = x^3$ all three give the smooth model $\\mathbb{A}^1$ with parametrisation $t \\mapsto (t^2, t^3)$. For the node $y^2 = x^2(1 + x)$, normalisation separates the two analytic branches into two distinct preimages of the origin.</p>\n\n"
+          "html": "<section id=\"curves\">\n<h2>4. Curves: put the missing functions back</h2>\n<p>For curves there is a second way, without any picture. The cusp $y^2=x^3$ is the path $(t^2,t^3)$. The polynomials in $x$ and $y$ become polynomials in $t$. But we don't get all of them: $t$ itself is missing, because we can only add the exponents $2$ and $3$. What is missing for $(t^a,t^b)$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "resolution-curve-normalization",
+          "slug": "blowup-planes",
           "params": {
-            "widgetId": "w-norm",
-            "title": "Curve singularities",
-            "hint": "choose a singularity — see its branches and Puiseux data",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"n-node\" type=\"button\" class=\"active\">node $y^2 = x^2(1+x)$</button>\n    <button id=\"n-cusp\" type=\"button\">cusp $y^2 = x^3$</button>\n    <button id=\"n-tac\" type=\"button\">tacnode $y^2 = x^4$</button>\n  </div>\n  <svg id=\"n-svg\" viewBox=\"0 0 560 320\" width=\"560\" height=\"320\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Branches at a singularity</title></svg>\n  <div class=\"readout\" id=\"n-out\"></div>",
-            "bodyScript": "  const svg = $(\"#n-svg\"), out = $(\"#n-out\");\n  const W = 560, H = 320, PAD = 24;\n  const XMIN = -1.4, XMAX = 1.4, YMIN = -1.4, YMAX = 1.4;\n  const sx = x => PAD + (x - XMIN) / (XMAX - XMIN) * (W - 2*PAD);\n  const sy = y => H - PAD - (y - YMIN) / (YMAX - YMIN) * (H - 2*PAD);\n  let mode = \"node\";\n  function render(){\n    svg.innerHTML = \"\";\n    svg.appendChild(SVG(\"line\", {x1:PAD, y1:sy(0), x2:W-PAD, y2:sy(0), stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\", {x1:sx(0), y1:PAD, x2:sx(0), y2:H-PAD, stroke:\"var(--line)\"}));\n    const N = 600;\n    function plot(g, color){\n      let path = \"\", first = true;\n      for(let i = 0; i <= N; i++){\n        const x = XMIN + (XMAX - XMIN) * i / N;\n        const y = g(x);\n        if(y === null || !isFinite(y)){ first = true; continue; }\n        path += (first ? \"M \" : \" L \") + sx(x) + \" \" + sy(y);\n        first = false;\n      }\n      svg.appendChild(SVG(\"path\", {d:path, fill:\"none\", stroke:color, \"stroke-width\":1.8}));\n    }\n    let msg = \"\";\n    if(mode === \"node\"){\n      // y^2 = x^2(1+x) -> y = ± x sqrt(1+x)\n      plot(x => x >= -1 ? x * Math.sqrt(1 + x) : null, \"var(--blue)\");\n      plot(x => x >= -1 ? -x * Math.sqrt(1 + x) : null, \"var(--cyan)\");\n      msg = \"Node y² = x²(1+x).  Two analytic branches at origin: y = +x·√(1+x) and y = −x·√(1+x).\\n\";\n      msg += \"Tangent cone y² = x² ⇒ lines y = ±x.\\n\";\n      msg += \"Normalisation: the two branches map down to the single nodal point — preimage is two smooth points.\";\n    } else if(mode === \"cusp\"){\n      plot(x => x >= 0 ? Math.pow(x, 1.5) : null, \"var(--blue)\");\n      plot(x => x >= 0 ? -Math.pow(x, 1.5) : null, \"var(--cyan)\");\n      msg = \"Cusp y² = x³.  Single Puiseux branch y = ±x^(3/2); parametrise t ↦ (t², t³).\\n\";\n      msg += \"Tangent cone y² = 0 (doubled line).\\n\";\n      msg += \"Single blow-up resolves: m = y/x gives the smooth strict transform m² = x.\";\n    } else {\n      // tacnode y^2 = x^4 -> y = ± x^2\n      plot(x => x*x, \"var(--blue)\");\n      plot(x => -x*x, \"var(--cyan)\");\n      msg = \"Tacnode y² = x⁴.  Two smooth branches y = ±x², tangent to each other at origin (both share tangent line y = 0).\\n\";\n      msg += \"First blow-up does not separate them; need a second blow-up.\\n\";\n      msg += \"δ-invariant 2; needs two blow-ups for full resolution.\";\n    }\n    svg.appendChild(SVG(\"circle\", {cx:sx(0), cy:sy(0), r:5, fill:\"var(--pink)\"}));\n    out.textContent = msg;\n  }\n  function setMode(m){\n    mode = m;\n    $(\"#n-node\").classList.toggle(\"active\", m === \"node\");\n    $(\"#n-cusp\").classList.toggle(\"active\", m === \"cusp\");\n    $(\"#n-tac\").classList.toggle(\"active\", m === \"tac\");\n    render();\n  }\n  $(\"#n-node\").addEventListener(\"click\", () => setMode(\"node\"));\n  $(\"#n-cusp\").addEventListener(\"click\", () => setMode(\"cusp\"));\n  $(\"#n-tac\").addEventListener(\"click\", () => setMode(\"tac\"));\n  render();"
+            "widgetId": "w-rz-gaps",
+            "title": "Which powers are missing?",
+            "hint": "choose the exponents of $(t^a,t^b)$; yellow: $a$ and $b$; blue: all sums of copies of $a$ and $b$; pink: missing exponents, shown up to $41$",
+            "figure": "gaps",
+            "controls": "<div class=\"row\"><label for=\"rz-p\">$a$</label><input id=\"rz-p\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The exponent a\"><span id=\"rz-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rz-q\">$b$</label><input id=\"rz-q\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The exponent b\"><span id=\"rz-q-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -173,16 +221,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-norm"
+          "type": "raw",
+          "html": "<p>The function $t=\\frac yx$ is a quotient of functions on the cusp. And it satisfies an equation with leading coefficient $1$ over them: $t^2-x=0$. Such an element is called <strong>integral</strong>. If we add all quotients that are integral, we get a larger ring, the integral closure. The curve that belongs to it is the <strong>normalization</strong>. For the cusp this is the line with the coordinate $t$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The normalization of a curve over a field like $\\mathbb C$ is smooth, and it is a resolution. So for curves one step is enough.</div>\n<p>For the loop we have $t=\\frac yx$ again, and $x=t^2-1$, $y=t^3-t$. Now both $t=1$ and $t=-1$ give the origin. Which polynomials in $t$ come from the loop? Exactly those with $g(1)=g(-1)$. One condition, so one dimension is missing. The normalization separates the two branches.</p>\n<p>The number of missing dimensions is called $\\delta$. If we count with the multiplicities $m_i$ of all steps of section 3, we have <p style=\"text-align:center\">$\\displaystyle \\delta=\\sum_i\\frac{m_i(m_i-1)}2 .$</p> For $(t^3,t^5)$ the multiplicities are $3,2$, and $3+1=4$. This fits to the four missing powers $1,2,4,7$. The number $\\delta$ also says by how much the <a href=\"./algebraic-curves-higher-genus.html#smooth-projective-curve\">genus</a> of a plane curve is smaller than that of a smooth curve of the same degree.</p>\n<p>For surfaces the normalization is not enough. It removes singular curves, but some singular points can stay.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html#smooth-projective-curve\">Smooth projective curves and their genus</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -191,7 +235,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -200,17 +252,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"surfaces\">\n<h2>5. Surfaces and the ADE classification</h2>\n\n<p>Surface singularities admit a classification of their simplest forms — the <em>rational double points</em>, also called Du Val or Klein singularities. They are exactly the local equations</p>\n\n<table class=\"plain\">\n<tr><th>type</th><th>equation</th><th>group $\\Gamma \\subset \\mathrm{SL}_2(\\mathbb{C})$</th></tr>\n<tr><td>$A_n$</td><td>$x^2 + y^2 + z^{n+1} = 0$</td><td>cyclic of order $n+1$</td></tr>\n<tr><td>$D_n$</td><td>$x^2 + y^2 z + z^{n-1} = 0$</td><td>binary dihedral, order $4(n-2)$</td></tr>\n<tr><td>$E_6$</td><td>$x^2 + y^3 + z^4 = 0$</td><td>binary tetrahedral, order 24</td></tr>\n<tr><td>$E_7$</td><td>$x^2 + y^3 + y z^3 = 0$</td><td>binary octahedral, order 48</td></tr>\n<tr><td>$E_8$</td><td>$x^2 + y^3 + z^5 = 0$</td><td>binary icosahedral, order 120</td></tr>\n</table>\n\n<p>Each is realised as a quotient $\\mathbb{C}^2 / \\Gamma$ for a finite subgroup $\\Gamma \\subset \\mathrm{SL}_2(\\mathbb{C})$ (Klein, Brieskorn). The minimal resolution $\\tilde X \\to X$ has exceptional divisor a tree of smooth rational curves $\\mathbb{P}^1$, each with self-intersection $-2$, whose dual graph is the Dynkin diagram of the named ADE type. The <em>McKay correspondence</em> matches non-trivial irreducible representations of $\\Gamma$ with these exceptional curves bijectively.</p>\n\n"
+          "html": "<section id=\"surfaces\">\n<h2>5. Surfaces and a famous list</h2>\n<p>The cone $x^2+y^2+z^2=0$ has one singular point. If we blow it up, the point is replaced by the curve of all lines on the cone. This is a sphere, if we use complex numbers. The new surface is smooth.</p>\n<p>For other surfaces the point is replaced by several spheres. We are interested in the case where each sphere $C$ has the self-intersection $C\\cdot C=-2$, two spheres meet in at most one point, and the picture of the spheres is a tree with at most three arms. The <strong>determinant</strong> is <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> of the table with $2$ on the diagonal and $-1$ for each pair of spheres that meet.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "resolution-ade-dynkin",
+          "slug": "blowup-planes",
           "params": {
-            "widgetId": "w-ade",
-            "title": "ADE Dynkin types",
-            "hint": "click a type — see its exceptional configuration",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"ade-A\" type=\"button\" class=\"active\">$A_4$</button>\n    <button id=\"ade-D\" type=\"button\">$D_5$</button>\n    <button id=\"ade-E6\" type=\"button\">$E_6$</button>\n    <button id=\"ade-E7\" type=\"button\">$E_7$</button>\n    <button id=\"ade-E8\" type=\"button\">$E_8$</button>\n  </div>\n  <svg id=\"ade-svg\" viewBox=\"0 0 560 220\" width=\"560\" height=\"220\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Dynkin diagram</title></svg>\n  <div class=\"readout\" id=\"ade-out\"></div>",
-            "bodyScript": "  const svg = $(\"#ade-svg\"), out = $(\"#ade-out\");\n  const W = 560, H = 220;\n  const types = {\n    A: {label: \"A₄\", n: 4, eq: \"x² + y² + z⁵ = 0\", grp: \"ℤ/5\",  irreps: 5,  desc: \"chain of 4 P¹'s; cyclic quotient\"},\n    D: {label: \"D₅\", n: 5, eq: \"x² + y²z + z⁴ = 0\", grp: \"binary dihedral, order 12\", irreps: 6, desc: \"chain of 4 with one branch — tree shape of D₅\"},\n    E6:{label: \"E₆\", n: 6, eq: \"x² + y³ + z⁴ = 0\", grp: \"binary tetrahedral, order 24\", irreps: 7, desc: \"chain of 5 with one branch off middle\"},\n    E7:{label: \"E₇\", n: 7, eq: \"x² + y³ + yz³ = 0\", grp: \"binary octahedral, order 48\", irreps: 8, desc: \"chain of 6 with branch off third\"},\n    E8:{label: \"E₈\", n: 8, eq: \"x² + y³ + z⁵ = 0\", grp: \"binary icosahedral, order 120\", irreps: 9, desc: \"chain of 7 with branch off third — densest of the ADE\"}\n  };\n  let cur = \"A\";\n  function nodes(t){\n    if(t === \"A\"){\n      return {pts: Array.from({length:4}, (_, i) => [80 + i*120, 110]), edges: [[0,1],[1,2],[2,3]]};\n    }\n    if(t === \"D\"){\n      // n=5: chain of 4 with branch at second-from-last\n      return {pts: [[80,110],[180,110],[280,110],[380,110],[380,40]], edges: [[0,1],[1,2],[2,3],[3,4]]};\n    }\n    if(t === \"E6\"){\n      return {pts: [[80,110],[160,110],[240,110],[320,110],[400,110],[240,40]], edges: [[0,1],[1,2],[2,3],[3,4],[2,5]]};\n    }\n    if(t === \"E7\"){\n      return {pts: [[60,110],[140,110],[220,110],[300,110],[380,110],[460,110],[220,40]], edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[2,6]]};\n    }\n    if(t === \"E8\"){\n      return {pts: [[40,110],[110,110],[180,110],[250,110],[320,110],[390,110],[460,110],[180,40]], edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[2,7]]};\n    }\n  }\n  function render(){\n    svg.innerHTML = \"\";\n    const t = types[cur];\n    const g = nodes(cur);\n    for(const [a, b] of g.edges){\n      svg.appendChild(SVG(\"line\", {x1:g.pts[a][0], y1:g.pts[a][1], x2:g.pts[b][0], y2:g.pts[b][1], stroke:\"var(--blue)\", \"stroke-width\":2}));\n    }\n    g.pts.forEach((p, i) => {\n      svg.appendChild(SVG(\"circle\", {cx:p[0], cy:p[1], r:11, fill:\"var(--panel2)\", stroke:\"var(--yellow)\", \"stroke-width\":1.8}));\n      const lab = SVG(\"text\", {x:p[0], y:p[1] + 4, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--ink)\"});\n      lab.textContent = \"−2\";\n      svg.appendChild(lab);\n    });\n    const ttl = SVG(\"text\", {x:W/2, y:185, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--cyan)\"});\n    ttl.textContent = t.label + \" — exceptional divisor of minimal resolution\";\n    svg.appendChild(ttl);\n    out.textContent =\n      \"Type \" + t.label + \":  equation \" + t.eq + \"\\n\" +\n      \"Realised as ℂ² / Γ with Γ = \" + t.grp + \".\\n\" +\n      \"Each node is a smooth rational curve P¹ with self-intersection −2; edges are transverse intersections.\\n\" +\n      \"McKay correspondence: \" + g.pts.length + \" nodes ↔ \" + t.irreps + \" irreducible representations of Γ (one trivial irrep is identified with the affine root, dropped from the finite Dynkin).\";\n  }\n  function pick(k){\n    cur = k;\n    [\"A\",\"D\",\"E6\",\"E7\",\"E8\"].forEach(x => $(\"#ade-\" + x).classList.toggle(\"active\", x === k));\n    render();\n  }\n  $(\"#ade-A\").addEventListener(\"click\", () => pick(\"A\"));\n  $(\"#ade-D\").addEventListener(\"click\", () => pick(\"D\"));\n  $(\"#ade-E6\").addEventListener(\"click\", () => pick(\"E6\"));\n  $(\"#ade-E7\").addEventListener(\"click\", () => pick(\"E7\"));\n  $(\"#ade-E8\").addEventListener(\"click\", () => pick(\"E8\"));\n  render();"
+            "widgetId": "w-rz-tree",
+            "title": "Which trees can occur?",
+            "hint": "choose the length of each arm; the yellow center counts in all three arms, so an arm of the length $1$ is only the center; each dot is a sphere, and lines join spheres that meet",
+            "figure": "tree",
+            "controls": "<div class=\"row\"><label for=\"rz-x\">$p$</label><input id=\"rz-x\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"0\" aria-label=\"The first arm\"><span id=\"rz-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rz-y\">$q$</label><input id=\"rz-y\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The second arm\"><span id=\"rz-y-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"rz-z\">$r$</label><input id=\"rz-z\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"2\" aria-label=\"The third arm\"><span id=\"rz-z-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -218,20 +274,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-ade"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Mumford 1961, Grauert 1962).</strong> A connected set of compact curves on a smooth complex surface can be shrunk to one point of a surface exactly if their intersection table is negative definite.</div>\n<p>In our case we need that the table with $2$ and $-1$ is positive definite. For trees with three arms this means that the determinant <p style=\"text-align:center\">$\\displaystyle pqr\\Bigl(\\frac1p+\\frac1q+\\frac1r-1\\Bigr)$</p> is positive. The solutions are the arms $(1,q,r)$, $(2,2,r)$, $(2,3,3)$, $(2,3,4)$ and $(2,3,5)$. They are called $A_n,D_n,E_6,E_7,E_8$, where $n$ is the number of spheres. The same list describes <a href=\"./lie-algebras.html#classification\">simple Lie algebras</a> whose roots all have the same length.</p>\n<table><thead><tr><th>type</th><th>equation of the surface</th><th>group</th><th>order</th></tr></thead><tbody><tr><td>$A_n$</td><td>$x^2+y^2+z^{n+1}=0$</td><td>rotations by multiples of $\\frac{360^\\circ}{n+1}$</td><td>$n+1$</td></tr><tr><td>$D_n$</td><td>$x^2+y^2z+z^{n-1}=0$</td><td>from a regular polygon with $n-2$ corners</td><td>$4(n-2)$</td></tr><tr><td>$E_6$</td><td>$x^2+y^3+z^4=0$</td><td>from the tetrahedron</td><td>$24$</td></tr><tr><td>$E_7$</td><td>$x^2+y^3+yz^3=0$</td><td>from the cube</td><td>$48$</td></tr><tr><td>$E_8$</td><td>$x^2+y^3+z^5=0$</td><td>from the icosahedron</td><td>$120$</td></tr></tbody></table>\n<p>What are the groups? Each of these surfaces is $\\mathbb C^2$ divided by a finite group $\\Gamma$ of matrices with determinant $1$. Points that $\\Gamma$ moves into each other become one point. For $A_1$ the group is $\\{1,-1\\}$. The functions $u^2,uv,v^2$ don't change under it, and they satisfy $(uv)^2=u^2\\cdot v^2$. This is a cone.</p>\n<p>In 1980 John McKay found that one can also read the tree from the group alone. Its spheres correspond to the <a href=\"./representation-theory.html\">irreducible representations</a> of $\\Gamma$, except the trivial one.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaf-cohomology.html#cech\">Čech cocycles and cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mmp-and-birational-geometry.html#singularities\">MMP and birational geometry</a> · Singularities of pairs and discrepancies</div>\n    <div><a href=\"./resolution-of-singularities.html#applications\">Resolution of singularities</a> · Applications and frontiers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -240,7 +288,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mmp-and-birational-geometry.html#singularities\">MMP and birational geometry</a> · Singularities of pairs and discrepancies</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -249,28 +313,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications and frontiers</h2>\n\n<p>Resolution of singularities is a foundational tool for working with arbitrary projective varieties: it lets a theorem proved for smooth varieties extend to singular ones by passage through $\\tilde X$.</p>\n\n<ul>\n  <li><strong>Minimal model program (Mori).</strong> Start from a smooth projective $\\tilde X$, then run a sequence of contractions of $K$-negative extremal rays (and flips) to reach a minimal or canonical model. Bridges birational classification to the geometry of the canonical bundle.</li>\n  <li><strong>Motivic integration (Kontsevich).</strong> Integrals over arc spaces of singular varieties are pulled back to log resolutions; the change-of-variables formula gives a stringy Euler characteristic that agrees on crepant resolutions — first hints of the McKay correspondence in arbitrary dimension.</li>\n  <li><strong>Weak factorisation.</strong> Any birational map between smooth projective varieties factors as a sequence of smooth blow-ups and blow-downs — proven via log resolution by Włodarczyk and Abramovich–Karu–Matsuki–Włodarczyk.</li>\n  <li><strong>Log resolution.</strong> Resolves a pair $(X, D)$ so that the total transform $\\pi^{-1}(D) \\cup \\mathrm{Exc}(\\pi)$ is a simple normal crossing divisor — the technical hypothesis under which most modern birational geometry operates.</li>\n  <li><strong>Open frontier — characteristic $p$.</strong> Abhyankar settled char $p$ for surfaces, Cossart–Piltant for threefolds. Dimension $\\ge 4$ remains open. de Jong's <em>alterations</em> give a generically finite cover by a smooth variety in any characteristic — a strictly weaker substitute that nevertheless suffices for many applications (étale cohomology, Bertini).</li>\n</ul>\n\n"
+          "html": "<section id=\"applications\">\n<h2>6. What is it good for?</h2>\n<p>A theorem that is known for smooth spaces can often be moved to all spaces: pull the problem back to $\\tilde X$, solve it there, and come down again. Here is an example from analysis. For which $s\\gt0$ is the integral <p style=\"text-align:center\">$\\displaystyle \\iint\\frac{dx\\,dy}{|f(x,y)|^s}$</p> over a small disk around the origin finite? For $f=x^Ny^M$ this is easy: we need $\\int_0\\frac{dx}{x^{Ns}}\\lt\\infty$, so $Ns\\lt1$, and in the same way $Ms\\lt1$.</p>\n<p>For other $f$ we blow up until all curves have normal crossings. Near each point $f$ is then a product of powers times a function without zeros. But the area changes too: from $y=xm$ we get $dx\\,dy=|x|\\,dx\\,dm$. After several steps the area has a factor $|x|^k$ along each exceptional curve. If $f$ has the multiplicity $N$ there, we need $\\int_0x^{k-Ns}dx\\lt\\infty$. This means $Ns\\lt k+1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "resolution-applications-map",
+          "slug": "blowup-planes",
           "params": {
-            "widgetId": "w-rosapps",
-            "title": "What resolution unlocks: a map of applications and the open frontier",
-            "hint": "click a spoke — MMP, motivic integration, weak factorisation, log resolution, char p"
+            "widgetId": "w-rz-integral",
+            "title": "When is the integral finite?",
+            "hint": "choose $f$ and $s$; there are two bars for each curve: blue: $k+1$; below it: $N\\cdot s$; $C$ is the curve $f=0$ itself, with $N=1$ and $k=0$; $E_1,E_2,\\dots$ are the exceptional curves",
+            "figure": "integral",
+            "controls": "<div class=\"row\" id=\"rz-f\" role=\"group\" aria-label=\"The function\"><span class=\"small\">$f=$</span><button type=\"button\" data-v=\"n\">$y^2-x^2$</button><button type=\"button\" data-v=\"l\">$y^3-x^2y$</button><button type=\"button\" data-v=\"c\">$y^2-x^3$</button><button type=\"button\" data-v=\"q\">$y^2-x^5$</button></div><div class=\"row\"><label for=\"rz-s\">$s$</label><input id=\"rz-s\" type=\"range\" min=\"0\" max=\"50\" step=\"1\" value=\"25\" aria-label=\"The number s\"><span id=\"rz-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rosapps"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The function $y^3-x^2y=y(y-x)(y+x)$ consists of three lines. For the first blow-up of each $f$ we have $k=1$, and $N$ is the multiplicity. For the cusp the three exceptional curves have $(N,k+1)=(2,2),(3,3),(6,5)$. So the limit is the smallest of the numbers $\\frac{k+1}N$, which is $\\frac56$. This number measures how bad the singularity is. It is called the <strong>log canonical threshold</strong>.</p>\n<p>Three other uses:</p>\n<ul><li><strong>Topology.</strong> The <a href=\"./hodge-theory.html\">Hodge theory</a> of smooth projective varieties was extended to all complex varieties by Pierre Deligne. The first step is to replace a variety by smooth ones with normal crossings.</li>\n<li><strong>Classification.</strong> The <a href=\"./mmp-and-birational-geometry.html\">minimal model program</a> starts with a smooth model and then contracts curves, to find a simplest one. Kunihiko Kodaira and others did this for surfaces, and Shigefumi Mori began it in dimension $3$.</li>\n<li><strong>Comparing resolutions.</strong> A surface has a smallest resolution. In dimension $3$ there can be several good ones, and none is the smallest. Maxim Kontsevich showed in 1995 that resolutions that don't change the volume form have the same Betti numbers. He invented motivic integration for this.</li></ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -279,16 +349,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Resolution of singularities sits at a crossroads: it is the input that lets birational geometry assume \"everything is smooth\", and its detailed structure (exceptional divisors, log discrepancies) is exactly the data that the minimal model program then manipulates. The next frontier is making positive characteristic and singular-foliation versions work — open problems whose resolution would unlock huge swaths of arithmetic and dynamical algebraic geometry.</p>\n\n<ul>\n  <li><a href=\"./singular-cubics-reduction.html\">Singular cubics &amp; reduction</a> — the simplest singular varieties, their group laws, and how they arise via reduction mod $p$.</li>\n  <li><a href=\"./algebraic-curves-higher-genus.html\">Algebraic curves: higher genus</a> — once a singular curve is normalised, its higher-genus invariants come into play.</li>\n  <li><a href=\"./moduli-spaces.html\">Moduli spaces</a> — the Deligne–Mumford compactification adds nodal curves (one of the simplest singular degenerations).</li>\n  <li><a href=\"./mirror-symmetry.html\">Mirror symmetry</a> — crepant resolutions of Calabi–Yau orbifolds underlie stringy invariants and the McKay correspondence in higher dimension.</li>\n  <li><a href=\"./etale-cohomology.html\">Étale cohomology</a> — de Jong's alterations are the char-$p$ substitute for resolution that powers many cohomological arguments.</li>\n</ul>\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     }
