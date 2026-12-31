@@ -202,7 +202,7 @@ export const FIGURES = {
       const from = (/** @type {number} */ i, /** @type {number} */ k) => Array.from({ length: 3 ** k }, (_, n) => n).find((n) => order(n, k) === i) ?? 0;
       function draw() {
         fig.clear(); tree(P, () => false); [1, 2].forEach((k) => P.path([node(x[k - 1], k), node(x[k], k + 1)], { stroke: paint(fits(k) ? 'green' : 'pink'), 'stroke-width': 3, ...(fits(k) ? {} : { 'stroke-dasharray': '5 5' }) }));
-        x.forEach((v, i) => { const k = i + 1, n = 3 ** k, z = node(v, k); P.text(z, String(v), THICK, k === 3 ? 0 : z[0] > 0 ? -20 : 20, k === 3 ? 24 : -4); P.drag('x' + k, `the residue mod ${n}`, z, { step: 1, flat: true, color: paint(C[i]), say: () => `${v} mod ${n}`, ok: (/** @type {Pt} */ w) => Math.abs(w[0]) < WIDTH / 2 && Math.floor((w[0] / WIDTH + 0.5) * n) !== order(v, k), by: (/** @type {Pt} */ d) => node(from(mod(order(v, k) + d[0] + d[1], n), k), k) }, (/** @type {Pt} */ w) => { const m = from(Math.floor((w[0] / WIDTH + 0.5) * n), k); x = x.map((o, j) => (j === i ? m : o)); change(); }); });
+        x.forEach((v, i) => { const k = i + 1, n = 3 ** k, z = node(v, k); P.text(z, String(v), { ...THICK, class: 'halo' }, k === 3 ? 0 : z[0] > 0 ? -20 : 20, k === 3 ? 24 : -4); P.drag('x' + k, `the residue mod ${n}`, z, { step: 1, flat: true, color: paint(C[i]), say: () => `${v} mod ${n}`, ok: (/** @type {Pt} */ w) => Math.abs(w[0]) < WIDTH / 2 && Math.floor((w[0] / WIDTH + 0.5) * n) !== order(v, k), by: (/** @type {Pt} */ d) => node(from(mod(order(v, k) + d[0] + d[1], n), k), k) }, (/** @type {Pt} */ w) => { const m = from(Math.floor((w[0] / WIDTH + 0.5) * n), k); x = x.map((o, j) => (j === i ? m : o)); change(); }); });
         fig.write(290, 280, `${x[0]} mod 3,  ${x[1]} mod 9,  ${x[2]} mod 27`, THICK); fig.write(290, 308, `squares: ${x.map((v, i) => mod(v * v, 3 ** (i + 1))).join(', ')}`); fig.write(290, 336, fine() ? 'compatible' : 'not compatible', { ...THICK, ...mid(fine() ? 'green' : 'pink') });
       }
       const setup = () => { x = [0, 0, 0]; }, now = () => (fine() ? 'the tower is compatible.' : `the residue mod $${fits(1) ? 27 : 9}$ does not lie above the residue mod $${fits(1) ? 9 : 3}$.`), sq = (/** @type {number} */ c) => (fine() ? (root(c) ? true : `the squares are $${x.map((v, i) => mod(v * v, 3 ** (i + 1))).join(',\\ ')}$, but $${c}$ gives $${[3, 9, 27].map((n) => c % n).join(',\\ ')}$.`) : now());
@@ -242,7 +242,7 @@ export const FIGURES = {
   },
   // Newton polygons of degree 4.
   newton: {
-    height: 290,
+    height: 290, last: 180,
     desc: 'Five points over 0 to 4, whose heights are the valuations of the coefficients of a polynomial of degree 4. The lower convex hull is drawn below them. Each side gives the valuation of as many roots as it is long.',
     draw(fig) {
       const P = fig.plane(150, 128, 52, 2.35, 2.35, true); let v = [0, 0, 0, 0, 0]; const change = () => { goals.update(); draw(); }, at = (/** @type {number} */ i, /** @type {number} */ y) => /** @type {Pt} */ ([i - 2, y - 2]), C = ['green', 'yellow', 'blue', 'pink'];
@@ -267,7 +267,7 @@ export const FIGURES = {
   },
   // Valuations in quadratic extensions of Q_3.
   values: {
-    height: 300,
+    height: 300, last: 260,
     desc: 'A grid of the numbers a + b√d with integers a and b. The colour of a point is its 3-adic valuation: grey 0, yellow 1/2, green 1, pink 3/2. One number is marked.',
     draw(fig) {
       const P = fig.plane(150, 145, 30, 4.5, 4.5, true); let d = 2; /** @type {Pt} */ let z = [1, 1]; const change = () => { goals.update(); draw(); }, b = fig.choice('va-d', () => d, (/** @type {string} */ v) => { d = +v; change(); }), norm = ([x, y] = z) => x * x - d * y * y, two = (/** @type {Pt} */ w) => val(norm(w), 3), C = ['mute', 'yellow', 'green', 'pink'];
