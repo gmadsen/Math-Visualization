@@ -749,6 +749,21 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Distances. The figure module js/figures/distance-charts.mjs: comparison triangles, cones, thin triangles, a circle of points.
+    page: 'metric-geometry.html',
+    interact: [
+      { widget: 'w-triangle', keys: '#w-triangle-k', press: Array(8).fill('ArrowRight'), verify: goalState('open') },
+      { widget: 'w-triangle', keys: '#w-triangle-s', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-cone', keys: '#w-cone-b', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-thin', keys: '#w-thin-d', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-net', keys: '#w-net-e', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-centre', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-centre', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-triangle#1 met', 'goal w-cone#1 met', 'goal w-thin#1 met', 'goal w-net#1 met', 'prediction w-centre#2 correct'],
+    quiz: 'mge-length',
+  },
+  {
     // Numbers and chance. The figure module js/figures/integer-charts.mjs: coprime pairs, prime factors, smooth numbers, digits.
     page: 'probabilistic-number-theory.html',
     interact: [
@@ -2399,6 +2414,7 @@ const PHONE_PAGES = [
   { page: 'spectral-sequences.html', phone: true, check: phoneWidthCheck },
   { page: 'difference-and-functional-equations.html', phone: true, check: phoneWidthCheck },
   { page: 'probabilistic-number-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'metric-geometry.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
