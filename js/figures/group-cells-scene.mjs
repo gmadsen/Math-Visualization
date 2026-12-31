@@ -79,8 +79,10 @@ export function neighbour(mode, k, dx, dy) {
 }
 /** @param {Mode} _mode @param {State} _s @param {number} k */
 export const settle = (_mode, _s, k) => (k < 1 ? 1 : k);
+/** @type {Record<Mode, [number, number]>} */
+const SIZES = { puzzle: [330, 170], blocks: [330, 270], fano: [330, 306], tree: [330, 250] };
 /** @param {Mode} mode @returns {[number, number]} */
-export const sizeOf = (mode) => ({ puzzle: [330, 170], blocks: [330, 270], fano: [330, 306], tree: [330, 250] })[mode];
+export const sizeOf = (mode) => SIZES[mode];
 
 /** The place of a tile in a sentence: "1 → 3". */
 const goes = (/** @type {number[]} */ m) => [1, 2, 3, 4, 5, 6, 7].map((p) => `${p}\\to${m[p]}`).join(',\\ ');

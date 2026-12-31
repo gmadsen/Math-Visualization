@@ -99,3 +99,59 @@ function dragSurface(svg){
       button:0, buttons:1, clientX:best.x, clientY:best.y }));
   });
 }
+// Playback for a figure's play button: the button starts and pauses it, and its
+// label and "active" class follow. Smooth motion passes frame(seconds), the time
+// since the last frame; discrete steps pass step() and every (ms between steps).
+// Either returns false at the end, which stops it. onStart runs before a start
+// (rewind here). Speed follows the clock, not the screen's frame rate. While the
+// figure is off screen or the tab hidden, playback holds its place (the button
+// still offers pause) and goes on from there without catching up. Taking hold of
+// the slider that shows the position, or moving it by key, pauses playback, so the
+// reader's value stays.
+function playback(button, {figure, slider, frame, step, every, onStart, labels=['play','pause']}){
+  const MAX_GAP = 250;   // ms counted at most between two frames, after a stall
+  let playing = false, raf = 0, last = null, owed = 0, inView = true;
+  const watch = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => {
+    inView = es[es.length-1].isIntersecting;
+    schedule();
+  }) : null;
+  const held = () => !inView || document.hidden;
+  function schedule(){
+    cancelAnimationFrame(raf);
+    raf = 0; last = null;
+    if(playing && !held()) raf = requestAnimationFrame(tick);
+  }
+  function tick(now){
+    raf = requestAnimationFrame(tick);
+    const gap = last === null ? 0 : Math.min(now - last, MAX_GAP);
+    last = now;
+    if(frame){ if(gap > 0 && frame(gap/1000) === false) pause(); return; }
+    owed += gap;
+    while(playing && owed >= every){
+      owed -= every;
+      if(step() === false) pause();
+    }
+  }
+  function show(){
+    button.textContent = labels[playing ? 1 : 0];
+    button.classList.toggle('active', playing);
+  }
+  function play(){
+    if(playing) return;
+    if(onStart) onStart();
+    playing = true; owed = 0; inView = true;   // the observer reports the true state at once
+    if(watch) watch.observe(figure);
+    document.addEventListener('visibilitychange', schedule);
+    show(); schedule();
+  }
+  function pause(){
+    if(!playing) return;
+    playing = false;
+    if(watch) watch.disconnect();
+    document.removeEventListener('visibilitychange', schedule);
+    show(); schedule();
+  }
+  if(slider) for(const type of ['pointerdown', 'input']) slider.addEventListener(type, pause);
+  button.addEventListener('click', () => playing ? pause() : play());
+  return {play, pause, get playing(){ return playing; }};
+}

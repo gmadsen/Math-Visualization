@@ -14,6 +14,11 @@ The renderer owns the drag engine; the author owns only the math.
   outside the handle.
 - Clamping to the viewBox (minus the handle radius), or to per-point
   `minX/maxX/minY/maxY`; `lockX`/`lockY` restrict a handle to vertical/horizontal motion; a point with both is a fixed marker (no grab cursor, not draggable).
+- Keyboard moves: every movable point is a tab stop with a focus ring. Arrow keys
+  move it 5 units (1 with Shift) under the same clamps and locks; a point locked to
+  a line also takes Home and End. Pinned points are not tab stops. A line under the
+  figure says so.
+- A name and a live value on each point for a screen reader (`role="slider"`).
 - A base group `G` for the author's drawing, and a live `pts` array.
 
 ## What the author supplies (`bodyScript`)
@@ -27,20 +32,19 @@ in scope:
   are SVG/pixel coordinates within the viewBox.
 - page globals `$`, `SVG`.
 
-The engine calls `draw()` once on init and after every drag, then syncs the
+Optionally it also defines `function pointValue(p)`, returning the point's value in
+the figure's own terms and in plain words (`'mean 1.2, standard deviation 0.8'`).
+A screen reader says it after each move; without it, the point's place in the
+picture is read (`'138 across, 144 up'`).
+
+The engine calls `draw()` once on init and after every move, then syncs the
 handle positions. Do **not** draw the handles yourself — the engine does.
 
 ## Params
 
 See [`schema.json`](./schema.json). Required: `widgetId`, `svgId`, `outputId`,
 `title`, `viewBox`, `svgWidth`, `svgHeight`, `points` (≥1), `bodyScript`.
-Each point: `{id, x, y, color?, label?, r?, lockX?, lockY?, minX?, maxX?, minY?, maxY?}`.
-
-## Live instances
-
-- `projective-plane` — four collinear points whose cross-ratio is invariant (`lockY`).
-- `complex-analysis` — drag `z`, watch the Möbius image `w=f(z)` move in the disk.
-- `convex-geometry` — drag points, watch the convex hull update.
+Each point: `{id, x, y, color?, label?, name?, r?, lockX?, lockY?, minX?, maxX?, minY?, maxY?}`.
 
 ## Portability
 

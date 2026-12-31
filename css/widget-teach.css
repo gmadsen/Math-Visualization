@@ -72,7 +72,12 @@ svg .mv-diff { fill: none; stroke: var(--pink); stroke-width: 2; stroke-dasharra
 /* Faded worked example: MVProofScrubber's asked steps reuse the choices row. */
 .ps-ask:not(:empty) { margin-top: .6rem; padding: 0 .2rem }
 .ps-ask-q { color: var(--heading); margin: .2rem 0 .4rem }
-.ps-why { color: var(--mute); margin: .4rem 0 0 }
+.ps-why { color: var(--mute); margin: .2rem 0 0 }
+.ps-verdict { color: var(--heading) }
+.ps-feedback[data-outcome="correct"] .ps-verdict { color: var(--green-soft) }
+.ps-feedback[data-outcome="wrong"] .ps-verdict { color: var(--pink-soft) }
+/* Room for the sticky top bar when focus brings a step's text into view. */
+.ps-feedback, .ps-ask, .ps-readout { scroll-margin: calc(var(--toc-h, 4rem) + .5rem) 0 1rem }
 
 /* Tappable marks a widget draws in its own SVG (objects, arrows, cells):
    give the <g> class "mv-hit" and a child with class "mv-ring", and keyboard

@@ -11,7 +11,7 @@
         "vector-field-flows",
         "real-differentiation"
       ],
-      "blurb": "A continuous dynamical system is a smooth vector field $X$ on $M$; its flow $\\Phi_t$ sends each $p$ along the unique integral curve $\\dot\\gamma = X(\\gamma)$. The forward orbit $\\{\\Phi_t(p):t\\ge 0\\}$ is what we study.",
+      "blurb": "A vector field $X$ gives a velocity at each point. Through each point there is exactly one solution of $\\gamma'=X(\\gamma)$. The flow $\\Phi_t(p)$ is the point that the solution through $p$ reaches after the time $t$, and the set of these points is the orbit of $p$.",
       "tags": [
         "foundation",
         "group-action"
@@ -25,7 +25,7 @@
         "dyn-orbits-flows",
         "lin-eigenvectors"
       ],
-      "blurb": "At an equilibrium $X(p^*)=0$ the Jacobian $DX(p^*)$ controls local behaviour: by Hartman–Grobman, when $DX(p^*)$ is hyperbolic the flow near $p^*$ is topologically conjugate to its linearization.",
+      "blurb": "At a point at rest $p$ the matrix $DX(p)$ gives a linear system. If no eigenvalue has the real part $0$, then near $p$ the orbits look like those of the linear system (Hartman and Grobman). Otherwise the linear part does not decide.",
       "tags": [
         "classification"
       ]
@@ -37,7 +37,7 @@
       "prereqs": [
         "dyn-fixed-linearization"
       ],
-      "blurb": "In the plane, $(\\tr A,\\det A)$ classifies a linear system into sink, source, saddle, center, or spiral; nullclines and fixed points then glue into a global portrait.",
+      "blurb": "For a linear system in the plane, the trace $T$ and the determinant $D$ decide: a saddle for $D\\lt 0$, a node or a spiral for $D\\gt 0$, stable for $T\\lt 0$, and a centre for $T=0$, $D\\gt 0$.",
       "tags": [
         "classification"
       ]
@@ -49,7 +49,7 @@
       "prereqs": [
         "dyn-phase-portraits"
       ],
-      "blurb": "A limit cycle is an isolated periodic orbit. Poincaré–Bendixson: a non-empty compact $\\omega$-limit set in a planar flow that contains no fixed point is a periodic orbit; Dulac rules out cycles via a divergence criterion.",
+      "blurb": "A limit cycle is a closed orbit without other closed orbits near it. If an orbit in the plane stays in a closed bounded set without points at rest, it is closed or approaches a closed orbit (Poincaré and Bendixson).",
       "tags": [
         "compactness"
       ]
@@ -61,7 +61,7 @@
       "prereqs": [
         "dyn-orbits-flows"
       ],
-      "blurb": "A discrete system is a map $f\\colon X\\to X$ with orbit $x,f(x),f^2(x),\\ldots$; the logistic family $f_r(x)=rx(1-x)$ is the canonical one-parameter showcase of fixed points, cycles, and chaos.",
+      "blurb": "A map $f$ gives the orbit $x,f(x),f^2(x),\\dots$ A fixed point is stable if $|f'(x^*)|\\lt 1$ and unstable if $|f'(x^*)|\\gt 1$. The logistic map $r\\,x(1-x)$ has the stable fixed point $1-\\frac1r$ for $1\\lt r\\lt 3$.",
       "tags": [
         "foundation"
       ]
@@ -73,7 +73,7 @@
       "prereqs": [
         "dyn-iterated-maps"
       ],
-      "blurb": "The logistic map $x_{n+1} = r\\,x_n(1-x_n)$ encodes how a single nonlinear feedback gives rise to chaos. As $r$ increases through $[3, 3.57]$ the attractor period-doubles ($1\\to 2\\to 4\\to 8\\to\\cdots$) at geometric rate $\\delta\\approx 4.6692$ — the Feigenbaum constant — and at $r\\approx 3.5699$ the orbit becomes chaotic, with periodic windows (e.g. period $3$ at $r\\approx 3.83$) interleaved.",
+      "blurb": "At $r=3$ the fixed point of the logistic map becomes unstable, and a stable two-cycle is born. It has the derivative $4+2r-r^2$ under $f^2$. Then cycles of $4$, $8$, $16$ points follow, up to $r\\approx3.5699$, and the steps shrink with the factor $\\delta\\approx4.669$.",
       "tags": [
         "classification"
       ]
@@ -86,7 +86,7 @@
         "dyn-fixed-linearization",
         "dyn-iterated-maps"
       ],
-      "blurb": "A bifurcation is a qualitative change of the phase portrait as a parameter crosses a critical value. Local codimension-one normal forms: saddle-node $\\dot x=\\mu-x^2$, transcritical $\\dot x=\\mu x-x^2$, pitchfork $\\dot x=\\mu x-x^3$, Hopf (birth of a cycle), period-doubling (for maps).",
+      "blurb": "At a bifurcation the kind of picture changes with a parameter: points at rest are born in pairs ($\\mu-x^2$), exchange their stability ($\\mu x-x^2$), or split into three ($\\mu x-x^3$). A limit cycle can be born, or a two-cycle of a map.",
       "tags": [
         "classification"
       ]
@@ -99,7 +99,7 @@
         "dyn-bifurcations",
         "dyn-iterated-maps"
       ],
-      "blurb": "Chaos = sensitive dependence on initial conditions + topological transitivity + dense periodic orbits. The Lyapunov exponent $\\lambda=\\lim \\tfrac{1}{N}\\sum \\log|f'(x_i)|$ quantifies the average rate of separation; $\\lambda>0$ is the quantitative signature.",
+      "blurb": "The Lyapunov exponent is the mean value of $\\ln|f'|$ along an orbit. If it is positive, small distances grow by $e^{\\lambda N}$ in $N$ steps. A map is chaotic if it is transitive and sensitive and its periodic points are dense.",
       "tags": [
         "classification"
       ]
@@ -113,7 +113,7 @@
         "forms-and-wedge",
         "sm-hamiltonian-flow"
       ],
-      "blurb": "Liouville: $\\tfrac{d}{dt}\\mathrm{vol}(\\Phi_t(U)) = \\int_U \\operatorname{div}X\\,d\\mathrm{vol}$. Conservative flows preserve a volume form ($\\operatorname{div}X=0$); dissipative ones contract phase-space volume ($\\operatorname{div}X<0$), forcing attractors to have zero volume.",
+      "blurb": "$\\frac{d}{dt}\\operatorname{vol}\\Phi_t(U)=\\int_{\\Phi_t(U)}\\operatorname{div}X$. If the divergence is $0$, as for Hamiltonian systems, the flow keeps all volumes. If it is negative, volumes shrink.",
       "tags": [
         "classification"
       ]
@@ -126,7 +126,7 @@
         "dyn-limit-cycles",
         "dyn-iterated-maps"
       ],
-      "blurb": "A Poincaré section $\\Sigma$ is a local transversal to a flow; the first-return map $P\\colon\\Sigma\\to\\Sigma$ turns a continuous system into a discrete one one dimension lower. Periodic orbits become fixed points of $P$.",
+      "blurb": "We look at an orbit only when it crosses a curve or surface $\\Sigma$. The return map sends one crossing to the next one. A closed orbit becomes a fixed point, and the derivative of the return map there tells whether it is stable.",
       "tags": [
         "foundation"
       ]
@@ -138,7 +138,7 @@
       "prereqs": [
         "dyn-chaos"
       ],
-      "blurb": "Partition state space into labelled cells $\\{A_0,\\ldots,A_{k-1}\\}$; the itinerary $\\sigma(x)=(a_0,a_1,\\ldots)$ conjugates the dynamics to the shift on a sequence space $\\{0,\\ldots,k-1\\}^{\\mathbb{N}}$. The doubling map is conjugate to the full 2-shift.",
+      "blurb": "We divide the space into pieces with names and write down which pieces an orbit visits. For the doubling map this is the sequence of digits in base $2$, and the map becomes the shift, which removes the first digit.",
       "tags": [
         "classification"
       ]
@@ -151,7 +151,7 @@
         "dyn-chaos",
         "lebesgue-measure"
       ],
-      "blurb": "A measure-preserving $T$ is ergodic iff every invariant set has measure $0$ or $1$. Birkhoff: for ergodic $T$, time averages $\\tfrac{1}{N}\\sum_{k\\lt N} f(T^k x)$ converge a.e. to the space average $\\int f\\,d\\mu$.",
+      "blurb": "A map that keeps a measure is ergodic if every invariant set has the measure $0$ or $1$. Then for almost all starts the mean value over the time is the mean value over the space (Birkhoff).",
       "tags": [
         "group-action"
       ]
@@ -164,7 +164,7 @@
         "dyn-chaos",
         "dyn-poincare-section"
       ],
-      "blurb": "A strange attractor is an invariant set that attracts a positive-volume basin, has sensitive dependence, and fractal (non-integer) dimension. The Lorenz attractor, with $(\\sigma,\\beta,\\rho)=(10,8/3,28)$, is the canonical example.",
+      "blurb": "An attractor is a closed bounded invariant set with a dense orbit that all nearby orbits approach. On a strange attractor nearby orbits separate. The system of Lorenz has one for $\\rho=28$. Its volume is $0$.",
       "tags": [
         "classification"
       ]

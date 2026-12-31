@@ -58,6 +58,7 @@ const WHITELIST = new Set([
   'Class field theory',
   'Conformal field theory',
   'Real algebraic geometry',
+  'Linear algebraic groups',
   'Ordinary differential equations',
   'Elementary topos theory',
   'Algebraic number theory',

@@ -124,7 +124,7 @@ export const FIGURES = {
       function draw() {
         fig.clear(); V.frame(); W.frame(); const [a, b] = z; V.path(range(-1.6, 1.6, (t) => [-3 * t * t, 2 * t ** 3]), { stroke: paint('pink'), 'stroke-width': 2.5 });
         if (!off()) V.path(range(-9, 9, (t) => [t * t * a, t ** 3 * b], 1800), { stroke: paint('green'), 'stroke-width': 2 }); for (const Z of real(1, a, b, 4.4)) W.path(Z, { stroke: paint(off() ? 'pink' : 'blue'), 'stroke-width': 2.5 });
-        V.drag('z', 'the pair (a, b)', z, { step: 0.5, r: 8, ok: (/** @type {Pt} */ w) => Math.abs(w[0]) < 4.01 && Math.abs(w[1]) < 4.01, say: (/** @type {Pt} */ w) => `a = ${num(w[0])}, b = ${num(w[1])}` }, (/** @type {Pt} */ w) => { z = w; change(); });
+        V.drag('z', 'the pair (a, b)', z, { step: 0.5, r: 8, ok: (/** @type {Pt} */ w) => Math.abs(w[0]) < 4.01 && Math.abs(w[1]) < 3.51, say: (/** @type {Pt} */ w) => `a = ${num(w[0])}, b = ${num(w[1])}` }, (/** @type {Pt} */ w) => { z = w; change(); });
         fig.write(290, 268, cubic(a, b), thick('blue')); fig.write(290, 290, off() ? 'singular: no elliptic curve' : `j = ${num(j(), 1)}, real part in ${parts() === 2 ? 'two pieces' : 'one piece'}`, thick(off() ? 'pink' : 'green'));
       }
       const setup = () => { z = [-3, 1]; }, now = () => (off() ? 'the curve is singular.' : `$j=${tex(j(), 1)}$.`);
