@@ -1,0 +1,351 @@
+{
+  "topic": "metric-geometry",
+  "title": "Metric geometry",
+  "hero": "<section class=\"hero\">\n  <h1>Metric geometry: shapes made of distances</h1>\n  <p class=\"sub\">Forget coordinates and derivatives, and keep only how far apart the points are. Triangles still tell how a space is curved, even at corners, in trees and in groups.</p>\n</section>",
+  "sections": [
+    {
+      "id": "length",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"length\">\n<h2>1. Distance as the length of the way</h2>\n<p>How far is it from Paris to Tokyo? A straight tunnel through the Earth would be shorter than any road or flight. For a traveller the distance is the length of the shortest way on the surface. Metric geometry studies spaces in which the distance is measured like this. It needs no coordinates and no derivatives, so its spaces may have corners, edges and branches.</p>\n<p>Let $X$ be a <a href=\"./point-set-topology.html#metric\">metric space</a> with the distance $d$. A <strong>path</strong> is a continuous map $c:[0,1]\\to X$. Its <strong>length</strong> is the supremum of the sums</p>\n$$d(c(t_0),c(t_1))+d(c(t_1),c(t_2))+\\dots+d(c(t_{n-1}),c(t_n))$$\n<p>over all $0=t_0\\lt t_1\\lt\\dots\\lt t_n=1$. By the triangle inequality no path from $x$ to $y$ is shorter than $d(x,y)$.</p>\n<div class=\"note\"><strong>Definition.</strong> $X$ is a <strong>length space</strong> if for all $x,y$ the distance $d(x,y)$ is the infimum of the lengths of the paths from $x$ to $y$.</div>\n<ul>\n<li>The plane is a length space. So is each connected <a href=\"./riemannian-geometry.html#metric\">Riemannian manifold</a> with its usual distance.</li>\n<li>A circle with the straight distance through its inside is not one. If one takes the length of the shorter arc instead, it becomes one.</li>\n<li>Take the real line with the new distance $\\sqrt{|x-y|}$. This is a metric. But if one divides the way from $0$ to $1$ into $n$ equal steps, the sum is $n\\cdot\\tfrac1{\\sqrt n}=\\sqrt n$. It is unbounded, so the way from $0$ to $1$ has infinite length. The famous snowflake curve of Helge von Koch behaves in the same way.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#metric\">Metric spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./metric-geometry.html#shortest\">Metric geometry</a> · Existence of shortest paths</div>\n    <div><a href=\"./metric-geometry.html#converge\">Metric geometry</a> · Gromov–Hausdorff distance</div>\n    <div><a href=\"./metric-geometry.html#maps\">Metric geometry</a> · Lipschitz extensions and embeddings</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-length",
+          "html": "<div class=\"quiz\" data-concept=\"mge-length\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "shortest",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"shortest\">\n<h2>2. When is there a shortest path?</h2>\n<p>A <strong>shortest path</strong> from $x$ to $y$ is one whose length is exactly $d(x,y)$. A length space need not have one. Remove the point $(0,0)$ from the plane. Then there are paths from $(-1,0)$ to $(1,0)$ of the length $2+\\varepsilon$ for each $\\varepsilon\\gt0$, but none of the length $2$.</p>\n<p>Here a point is missing: the space is not <a href=\"./real-analysis.html#metric-completeness-baire\">complete</a>. But completeness alone is not enough. Join two points by infinitely many threads of the lengths $1+1,\\ 1+\\tfrac12,\\ 1+\\tfrac13,\\dots$ This is a complete length space. The two points have the distance $1$, and no thread has this length. Now the trouble is that infinitely many threads meet in one point.</p>\n<div class=\"note\"><strong>Theorem</strong> (Heinz Hopf and Willi Rinow, 1931; Stefan Cohn-Vossen, 1935). Let $X$ be a complete length space in which each point has a <a href=\"./point-set-topology.html#compact\">compact</a> neighbourhood. Then each closed ball is compact, and any two points are joined by a shortest path.</div>\n<p>The idea of the second part: take paths whose lengths tend to $d(x,y)$, and run through each of them with constant speed. They stay in a compact ball. By the <a href=\"./real-analysis.html#c-space-arzela\">theorem of Arzelà and Ascoli</a> a subsequence converges to a path. A limit of paths is not longer than the limit of their lengths. So the limit is a shortest path.</p>\n<p>Spaces in which any two points are joined by a shortest path are called <strong>geodesic</strong>. In sections 3 to 6 all spaces are geodesic.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n    <li><a href=\"./real-analysis.html#c-space-arzela\">C[a,b] & the Arzelà–Ascoli theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./metric-geometry.html#compare\">Metric geometry</a> · Comparison triangles</div>\n    <div><a href=\"./metric-geometry.html#thin\">Metric geometry</a> · Thin triangles</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-shortest",
+          "html": "<div class=\"quiz\" data-concept=\"mge-shortest\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"compare\">\n<h2>3. Curvature by comparing triangles</h2>\n<p>How can a space without derivatives have a curvature? Alexander Danilovich Alexandrov answered this in the 1940s and 1950s: compare its triangles with those of a surface that we know well.</p>\n<p>For each number $k$ there is one such surface $M_k$ of constant curvature: for $k=0$ the flat plane, for $k\\gt0$ the sphere of the radius $\\tfrac1{\\sqrt k}$, and for $k\\lt0$ the <a href=\"./upper-half-plane-hyperbolic.html#metric\">hyperbolic plane</a>, rescaled. Take a triangle in $X$ whose sides are shortest paths. Draw in $M_k$ a triangle with the same three side lengths. (For $k\\gt0$ the sum of the sides must be below $\\tfrac{2\\pi}{\\sqrt k}$.) This is the <strong>comparison triangle</strong>. Each point on a side of the first triangle has a partner on the second one, at the same distance from the corners of this side.</p>\n<div class=\"note\"><strong>Definition.</strong> $X$ is a <strong>CAT($k$) space</strong> if in each such triangle any two points are at most as far apart as their partners in $M_k$. $X$ has <strong>curvature at most $k$</strong> if each point has a ball around it that is a CAT($k$) space. If instead points in small triangles are always at least as far apart as their partners, $X$ has <strong>curvature at least $k$</strong>.</div>\n<p>In the figure all three sides have the same length. The yellow triangle lives in $M_k$. One sees it from the corner $A$: directions and distances from $A$ are drawn correctly. The dashed blue one is flat. On the right you see the distance from $A$ to the points of the side $BC$: at $0$ stands $B$, at $1$ stands $C$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "distance-charts",
+          "params": {
+            "widgetId": "w-triangle",
+            "mode": "triangle",
+            "title": "Fat and thin triangles",
+            "hint": "choose the curvature $k$ and the side; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For smooth spaces nothing new comes out. A Riemannian manifold has curvature at most $k$ in this sense exactly if all its <a href=\"./riemannian-geometry.html#comparison\">sectional curvatures</a> are at most $k$, and the same holds for “at least”. The letters CAT stand for Élie Cartan, Alexandrov and Victor Toponogov, who proved comparison theorems of this kind. Mikhail Gromov introduced the name in 1987.</p>\n<p>New examples are the spaces that are not smooth. A <strong>tree</strong>, with the length of the way as distance, is a CAT($k$) space for each $k$, however negative: its triangles are stars with three arms and have no inside at all.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#metric\">The hyperbolic metric</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./metric-geometry.html#cones\">Metric geometry</a> · Cones and polyhedral surfaces</div>\n    <div><a href=\"./metric-geometry.html#fixed\">Metric geometry</a> · Fixed points in CAT(0) spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-compare",
+          "html": "<div class=\"quiz\" data-concept=\"mge-compare\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "cones",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"cones\">\n<h2>4. Cones and polyhedra</h2>\n<p>Cut a sector with the angle $\\alpha$ out of paper and glue its two straight edges. This gives a cone, and $\\alpha$ is the angle around its tip. One can also glue several sectors and get an angle $\\alpha$ above $360^\\circ$. Then the surface looks like a saddle. Away from the tip the paper is flat, and all the curvature sits in one point.</p>\n<p>In the figure $A$ and $B$ have the distance $1$ from the tip. The slider “from $A$ to $B$” turns $B$ around the tip. The left side shows the smaller of the two sectors between them, spread flat. The right side shows the distance of the two points for each angle.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "distance-charts",
+          "params": {
+            "widgetId": "w-cone",
+            "mode": "cone",
+            "title": "Around the tip of a cone",
+            "hint": "choose the angle $\\alpha$ around the tip and the place of $B$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $\\alpha\\lt360^\\circ$ no shortest path runs through the tip, except to the tip itself. Such a cone has curvature at least $0$. For $\\alpha\\gt360^\\circ$ many shortest paths meet in the tip and then run together. Such a cone is a CAT($0$) space.</p>\n<p>The surface of a cube is flat away from the $8$ corners, also across the edges, because one can unfold two neighbouring faces. At a corner three right angles meet, so $\\alpha=270^\\circ$. Exactly $90^\\circ$ are missing, and $8\\cdot90^\\circ=720^\\circ$. René Descartes knew that the missing angles of each convex polyhedron add up to $720^\\circ$. This is the <a href=\"./differential-geometry.html#gaussbonnet\">theorem of Gauss and Bonnet</a> for polyhedra.</p>\n<div class=\"note\"><strong>Theorem</strong> (Alexandrov, 1942). Glue a sphere from flat polygons so that the angle around each corner is at most $360^\\circ$. Then there is a convex polyhedron whose surface has exactly these distances, and it is unique up to motions and reflections. (A polygon that is counted twice, with front and back, is also allowed as a polyhedron.)</div>\n<p>So the distances on the surface determine the whole body. But the theorem does not tell where the edges are. To find them is a problem for a computer.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-geometry.html#gaussbonnet\">Gauss–Bonnet theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-cones",
+          "html": "<div class=\"quiz\" data-concept=\"mge-cones\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fixed",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fixed\">\n<h2>5. Nonpositive curvature and fixed points</h2>\n<p>CAT($0$) spaces behave almost like the flat plane. Let $m$ be the middle of a shortest path from $x$ to $y$. In the flat plane the <a href=\"./functional-analysis.html#hilbert\">parallelogram law</a> gives the distance from $m$ to a third point $z$ exactly. Comparison turns this into an inequality:</p>\n$$d(z,m)^2\\le\\tfrac12d(z,x)^2+\\tfrac12d(z,y)^2-\\tfrac14d(x,y)^2.\\qquad(*)$$\n<p>François Bruhat and Jacques Tits used it in 1972. One consequence is that shortest paths are <strong>unique</strong>: if $m$ and $z$ are the middles of two shortest paths from $x$ to $y$, the right side is $\\tfrac14d(x,y)^2-\\tfrac14d(x,y)^2=0$, and so $z=m$. On a sphere this is false. There are many shortest paths from the north pole to the south pole.</p>\n<p>The most useful consequence is about symmetries. An <strong>isometry</strong> is a map of $X$ onto itself that keeps all distances.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let $X$ be a complete CAT($0$) space that is not empty, and let $G$ be a finite group of isometries of $X$. Then some point of $X$ is fixed by all of $G$.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-centre",
+            "title": "Each bounded set has a centre",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 144",
+            "steps": [
+              {
+                "title": "Measure how good a centre is",
+                "body": "Let $Y$ be a bounded set in $X$, not empty. For a point $x$ let $r(x)$ be the supremum of the distances $d(x,y)$ with $y\\in Y$. Let $r$ be the infimum of all $r(x)$. A <strong>centre</strong> of $Y$ is a point $x$ with $r(x)=r$.",
+                "svgInner": "<circle cx=\"70\" cy=\"40\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"52\" cy=\"88\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"118\" cy=\"122\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"170\" cy=\"108\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"178\" cy=\"52\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"128\" cy=\"24\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"100\" cy=\"70\" r=\"4.5\" fill=\"var(--blue)\"/><path d=\"M118,74L178,52\" stroke=\"var(--yellow)\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"118\" cy=\"74\" r=\"5\" fill=\"var(--yellow)\"/><text x=\"118\" y=\"95\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">x</text><text x=\"196\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">y</text><text x=\"262\" y=\"80\" font-size=\"14\" text-anchor=\"middle\">r(x): farthest</text><text x=\"262\" y=\"98\" font-size=\"14\" text-anchor=\"middle\">point of Y</text>"
+              },
+              {
+                "title": "Improve two candidates",
+                "body": "Let $r(x)$ and $r(x')$ be at most $R$, and let $m$ be the middle between $x$ and $x'$. By $(*)$ each $y\\in Y$ satisfies $d(y,m)^2\\le R^2-\\tfrac14d(x,x')^2$. So $r(m)^2\\le R^2-\\tfrac14d(x,x')^2$.",
+                "svgInner": "<circle cx=\"70\" cy=\"40\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"52\" cy=\"88\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"118\" cy=\"122\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"170\" cy=\"108\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"178\" cy=\"52\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"128\" cy=\"24\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"100\" cy=\"70\" r=\"4.5\" fill=\"var(--blue)\"/><path d=\"M96,46L140,96\" stroke=\"var(--mute)\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M118,71L178,52\" stroke=\"var(--pink)\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"96\" cy=\"46\" r=\"5\" fill=\"var(--yellow)\"/><circle cx=\"140\" cy=\"96\" r=\"5\" fill=\"var(--yellow)\"/><circle cx=\"118\" cy=\"71\" r=\"5\" fill=\"var(--pink)\"/><text x=\"82\" y=\"60\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">x</text><text x=\"146\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">x′</text><text x=\"104\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">m</text><text x=\"196\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">y</text><text x=\"262\" y=\"80\" font-size=\"14\" text-anchor=\"middle\">m is nearer to</text><text x=\"262\" y=\"98\" font-size=\"14\" text-anchor=\"middle\">the whole set</text>",
+                "ask": {
+                  "prompt": "Two points $x,x'$ are both good candidates. Which point is a still better one?",
+                  "options": [
+                    "the point of $Y$ next to $x$",
+                    "the middle between $x$ and $x'$",
+                    "a point far outside of $Y$"
+                  ],
+                  "answer": 1,
+                  "why": "The inequality $(*)$ gains the term $\\tfrac14d(x,x')^2$."
+                }
+              },
+              {
+                "title": "Find the centre",
+                "body": "Since $r(m)\\ge r$, we get $d(x,x')^2\\le4(R^2-r^2)$. Choose points $x_1,x_2,\\dots$ with $r(x_n)\\to r$. Then their distances from each other tend to $0$, and because $X$ is complete, they converge to a centre. For $R=r$ we get $d(x,x')=0$: there is only one centre.",
+                "svgInner": "<circle cx=\"70\" cy=\"40\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"52\" cy=\"88\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"118\" cy=\"122\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"170\" cy=\"108\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"178\" cy=\"52\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"128\" cy=\"24\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"100\" cy=\"70\" r=\"4.5\" fill=\"var(--blue)\"/><circle cx=\"88\" cy=\"52\" r=\"5.5\" fill=\"var(--yellow)\"/><circle cx=\"140\" cy=\"88\" r=\"4.8\" fill=\"var(--yellow)\"/><circle cx=\"106\" cy=\"66\" r=\"4.1\" fill=\"var(--yellow)\"/><circle cx=\"126\" cy=\"80\" r=\"3.4000000000000004\" fill=\"var(--yellow)\"/><circle cx=\"114\" cy=\"71\" r=\"2.7\" fill=\"var(--yellow)\"/><circle cx=\"118\" cy=\"74\" r=\"8\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.4\"/><text x=\"262\" y=\"80\" font-size=\"14\" text-anchor=\"middle\">better centres</text><text x=\"262\" y=\"98\" font-size=\"14\" text-anchor=\"middle\">come together</text>",
+                "ask": {
+                  "prompt": "Which property of $X$ makes the points $x_1,x_2,\\dots$ converge?",
+                  "options": [
+                    "$X$ is complete",
+                    "$X$ is bounded",
+                    "$X$ is finite"
+                  ],
+                  "answer": 0,
+                  "why": "They form a Cauchy sequence."
+                }
+              },
+              {
+                "title": "Let the group act",
+                "body": "Take any point $p$ and let $Y$ be the finite set of all $g(p)$ with $g\\in G$. Each $g$ maps $Y$ onto itself, so it maps the centre of $Y$ to a centre of $Y$. There is only one. So it is fixed by all of $G$. $\\square$",
+                "svgInner": "<path d=\"M173.7,25.0Q210.5,51.8 214.7,93.8\" stroke=\"var(--mute)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M215.8,98.6L208.8,91.1L218.5,88.7Z\" fill=\"var(--mute)\"/><circle cx=\"165\" cy=\"18\" r=\"6\" fill=\"var(--blue)\"/><path d=\"M206.6,112.0Q165.0,130.5 126.5,113.1\" stroke=\"var(--mute)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M121.7,111.7L131.8,109.4L129.0,119.0Z\" fill=\"var(--mute)\"/><circle cx=\"217\" cy=\"108\" r=\"6\" fill=\"var(--blue)\"/><path d=\"M114.7,97.0Q119.5,51.8 153.8,27.2\" stroke=\"var(--mute)\" stroke-width=\"2\" fill=\"none\"/><path d=\"M157.4,23.7L154.4,33.5L147.5,26.3Z\" fill=\"var(--mute)\"/><circle cx=\"113\" cy=\"108\" r=\"6\" fill=\"var(--blue)\"/><circle cx=\"165\" cy=\"78\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"165\" y=\"99\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">centre</text>",
+                "ask": {
+                  "prompt": "Which set $Y$ is mapped onto itself by each $g\\in G$?",
+                  "options": [
+                    "one single point $p$",
+                    "a ball around some point $p$",
+                    "all points $g(p)$ with $g\\in G$"
+                  ],
+                  "answer": 2,
+                  "why": "Applying a further element of $G$ only permutes them."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-centre"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The proof needs only that $Y$ is bounded, so it also works for each compact group that acts continuously. An example: the positive definite symmetric $n\\times n$ matrices form a complete CAT($0$) space, on which the invertible matrices $g$ act by $P\\mapsto gPg^{\\mathsf T}$. So each compact group of real matrices fixes some $P$. This means that it preserves a scalar product.</p>\n<p>How does one recognize a CAT($0$) space? If $X$ is complete and <a href=\"./algebraic-topology.html#pi1\">simply connected</a> and has curvature at most $0$, then $X$ as a whole is a CAT($0$) space. This is the theorem of Cartan and Jacques Hadamard, in the form of Gromov. For spaces glued from cubes there is a test that a computer can do. Ian Agol used such cube complexes in 2012 to settle old questions of William Thurston about <a href=\"./mostow-rigidity.html\">hyperbolic three-dimensional manifolds</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./real-analysis.html#metric-completeness-baire\">Metric completeness & Baire category</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./metric-geometry.html#open\">Metric geometry</a> · Metric spaces and groups in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-fixed",
+          "html": "<div class=\"quiz\" data-concept=\"mge-fixed\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "thin",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"thin\">\n<h2>6. Thin triangles</h2>\n<p>Look at a space from very far away. Small wrinkles vanish, and only the large triangles count. Gromov found in 1987 that one simple property of large triangles has enormous consequences.</p>\n<div class=\"note\"><strong>Definition.</strong> Let $\\delta\\ge0$. A triangle is <strong>$\\delta$-thin</strong> if each point of a side has at most the distance $\\delta$ from the union of the other two sides. A geodesic space is <strong>hyperbolic</strong> if there is one $\\delta$ for which all its triangles are $\\delta$-thin.</div>\n<p>Trees are hyperbolic with $\\delta=0$. The flat plane is not hyperbolic, because one can enlarge a triangle as much as one likes. In the figure you see the hyperbolic plane in the <strong>model of Poincaré</strong>: the edge of the disc is infinitely far away, and shortest paths are straight lines through the centre, or arcs of circles that would meet the edge at right angles. The pink line leads from the middle of one side to the nearest point of the others. On the right the yellow curve shows its length for each side length, the dashed blue line shows the same for flat triangles, and the green line is your $\\delta$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "distance-charts",
+          "params": {
+            "widgetId": "w-thin",
+            "mode": "thin",
+            "title": "How thick can a triangle be?",
+            "hint": "choose the side of the triangle and $\\delta$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>In a hyperbolic space, long detours are very expensive. Let a path from $x$ to $y$ be such that the length of each of its pieces is at most $L$ times the distance of the ends of the piece, plus a constant. Then the path stays near the shortest path, and how near depends only on $\\delta$, $L$ and the constant. In the flat plane this is false. There one can go around two sides of a large square, and this way is at most $\\sqrt2$ times too long.</p>\n<p>It follows that hyperbolicity does not change under a <a href=\"./geometric-and-combinatorial-group-theory.html#quasi-iso\">quasi-isometry</a>, a map that distorts large distances by a bounded factor only and whose image comes near to every point. So one can apply it to groups. A finitely generated group is <a href=\"./geometric-and-combinatorial-group-theory.html#hyperbolic\">hyperbolic</a> if its Cayley graph is a hyperbolic space. In such a group a computer can decide quickly whether a product of generators is $1$. A hyperbolic group never contains two independent elements of infinite order that commute, that is, a copy of $\\mathbb Z^2$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./geometric-and-combinatorial-group-theory.html#quasi-iso\">Quasi-isometry and large-scale geometry</a></li>\n    <li><a href=\"./upper-half-plane-hyperbolic.html#metric\">The hyperbolic metric</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./metric-geometry.html#open\">Metric geometry</a> · Metric spaces and groups in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-thin",
+          "html": "<div class=\"quiz\" data-concept=\"mge-thin\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "converge",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"converge\">\n<h2>7. Distances between spaces</h2>\n<p>Many points on a circle look like a circle. To say this exactly, one needs a distance between spaces. For two compact sets $A,B$ in the same space, the <strong>Hausdorff distance</strong> is the smallest $\\varepsilon\\ge0$ such that each point of $A$ has at most the distance $\\varepsilon$ from some point of $B$, and the other way round.</p>\n<div class=\"note\"><strong>Definition.</strong> The <strong>Gromov–Hausdorff distance</strong> of two compact metric spaces is the infimum of the Hausdorff distances of their copies, taken over all ways to place both in a common metric space without changing the distances inside them.</div>\n<p>It was introduced by David Edwards (1975) and by Gromov (1981). It is $0$ exactly if the two spaces are isometric. The compact spaces, up to isometry, form a complete metric space themselves. A single point has the distance $\\tfrac12\\operatorname{diam}X$ from $X$, where the diameter $\\operatorname{diam}X$ is the largest distance of two points of $X$.</p>\n<p>In the figure the circle has the radius $1$, and distances are measured along straight lines. The points stand on it at equal steps. Each has a disc with the radius $\\varepsilon$ around it. The covered part of the circle is green, the rest is pink. If the discs cover the circle, then the Gromov–Hausdorff distance between the points and the circle is at most $\\varepsilon$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "distance-charts",
+          "params": {
+            "widgetId": "w-net",
+            "mode": "net",
+            "title": "A circle made of points",
+            "hint": "choose the number of points and the radius $\\varepsilon$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem</strong> (Gromov, 1981). Let a family of compact metric spaces have bounded diameters, and for each $\\varepsilon\\gt0$ let there be a number $N(\\varepsilon)$ such that each space of the family is covered by $N(\\varepsilon)$ balls of the radius $\\varepsilon$. Then each sequence in the family has a subsequence that converges to a compact metric space.</div>\n<p>This gives limits where nobody had seen them before. Gromov looked at a group from farther and farther away and used the limit to prove his theorem on <a href=\"./geometric-and-combinatorial-group-theory.html#growth\">groups of polynomial growth</a>. For example, the group $\\mathbb Z^2$ becomes the plane with the distance $|x|+|y|$.</p>\n<p>For manifolds with a fixed dimension, bounded diameter and curvature at least $k$ the condition of the theorem holds. Their limits need not be smooth, and the dimension may drop: a thin torus tends to a circle. But the limits still have curvature at least $k$ in the sense of Alexandrov. Yuri Burago, Gromov and Grigori Perelman described these spaces in 1992. Perelman proved the <strong><a href=\"./topological-data-analysis.html#stability\" data-auto-inline-link=\"1\" data-concept-id=\"stability-theorem\" data-blurb=\"Cohen-Steiner–Edelsbrunner–Harer (2007): for tame functions $f,g$ on the same complex, $W_\\infty(\\mathrm{Dgm}(f),\\mathrm{Dgm}(g))\\le \\|f-g\\|_\\infty$, where $W_\\infty$ is the bottleneck distance on diagrams (matching points across the two diagrams, with unmatched points sent to the diagonal). The persistence map is $1$-Lipschitz: small input perturbations cause small diagram perturbations, so persistence-based features are statistically robust.\">stability theorem</a></strong>: if the dimension does not drop, then the spaces of the sequence are in the end <a href=\"./point-set-topology.html#continuity\">homeomorphic</a> to the limit.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./point-set-topology.html#compact\">Compactness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-converge",
+          "html": "<div class=\"quiz\" data-concept=\"mge-converge\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"maps\">\n<h2>8. Maps that respect distances</h2>\n<p>A map $f:X\\to Y$ is <strong>Lipschitz</strong> with the constant $L$ if $d(f(x),f(x'))\\le L\\,d(x,x')$ for all $x,x'$. If $f$ is given only on a subset, can one extend it with the same constant?</p>\n<div class=\"note\"><strong>Theorem</strong> (Edward McShane, 1934). Let $A\\subset X$ be a subset that is not empty, and let $f:A\\to\\mathbb R$ be Lipschitz with the constant $L$. Then\n$$F(x)=\\inf_{a\\in A}\\bigl(f(a)+L\\,d(a,x)\\bigr)$$\nis an extension to $X$ with the same constant.</div>\n<p><strong>Proof.</strong> For $x\\in A$ the choice $a=x$ gives $F(x)\\le f(x)$, and $f(a)+L\\,d(a,x)\\ge f(x)$ holds for all $a$. So $F=f$ on $A$. The infimum is finite, because $f(a)+L\\,d(a,x)\\ge f(b)-L\\,d(b,x)$ for a fixed $b\\in A$. If $x$ moves by the distance $s$, then each term changes by at most $Ls$, and so does the infimum. $\\square$</p>\n<p>For maps from a subset of $\\mathbb R^n$ to $\\mathbb R^m$ the same is true, by a theorem of Mojżesz Kirszbraun (1934). This is much deeper. Urs Lang and Viktor Schroeder showed in 1997 what is behind it: curvature at least $k$ on the left and a CAT($k$) space on the right.</p>\n<p>Next question: does a space fit into a well-known one? Into a space of sequences it does. Let $X$ be a set of $n$ points $x_1,\\dots,x_n$. The map</p>\n$$x\\mapsto\\bigl(d(x,x_1),\\dots,d(x,x_n)\\bigr)$$\n<p>keeps all distances exactly, if one measures in $\\mathbb R^n$ by the largest difference of the coordinates. This idea is due to Maurice Fréchet. With the usual distance it can fail for four points already. Take a star: a centre with the distance $1$ from three tips, and the distance $2$ between any two tips. Then the centre would have to be the middle of each pair of tips, and this is impossible.</p>\n<p>So one must allow a distortion. A map has the <strong>distortion</strong> at most $D$ if, up to one common factor, it changes each distance by a factor between $1$ and $D$.</p>\n<ul>\n<li>Jean Bourgain proved in 1985 that each metric space with $n\\ge2$ points has a map into a Euclidean space with the distortion at most $C\\log(n+1)$. For the graphs called <a href=\"./expanders.html#definition\">expanders</a> nothing essentially better is possible.</li>\n<li>A space is <strong>doubling</strong> if there is a number $K$ such that each ball is covered by $K$ balls of half the radius. Patrice Assouad proved in 1983: if $X$ is doubling and $0\\lt s\\lt1$, then $X$ with the distance $d^s$ has a map into some $\\mathbb R^N$ with finite distortion. For $s=1$ this is false in general.</li>\n</ul>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./metric-geometry.html#open\">Metric geometry</a> · Metric spaces and groups in 2026</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-maps",
+          "html": "<div class=\"quiz\" data-concept=\"mge-maps\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>Several old questions about these spaces have received answers in 2026. In October OpenAI published manuscripts, written by its AI models, that contain these theorems:</p>\n<ul>\n<li><strong>Hyperbolic but not CAT($0$).</strong> There is a hyperbolic group that does not act geometrically on any complete CAT($0$) space in which closed balls are compact. “Geometrically” means: by isometries, such that some ball is moved over the whole space and meets only finitely many of its images. Whether thin triangles always come from nonpositive curvature had been open since the beginnings of the theory.</li>\n<li><strong>A group that finite groups do not see.</strong> There is a hyperbolic group without elements of finite order that is not <strong>residually finite</strong>: some element other than $1$ is sent to $1$ by each homomorphism to a finite group.</li>\n<li><strong>Flat maps on the sum metric.</strong> Take a planar graph, that is, one that can be drawn in the plane without crossings, and give each edge a length. The distances along the graph can be mapped, with a distortion below one fixed number for all such graphs, into some $\\mathbb R^N$ with the distance $|x_1-y_1|+\\dots+|x_N-y_N|$.</li>\n<li><strong>Doubling is not enough.</strong> There is a doubling subset of a <a href=\"./functional-analysis.html#hilbert\">Hilbert space</a> that has no map with finite distortion into any $\\mathbb R^N$. Lang and Conrad Plaut had asked this in 2001.</li>\n</ul>\n<p>How sure is this? The manuscripts come with proofs in the computer language Lean. As of December 2026 we know of no refereed version.</p>\n<p>There are also preprints by mathematicians. In September 2026 Alexander Lytchak proved that for spaces with curvature bounded above two notions of dimension agree, one from topology and one from the geometry of directions. In December 2026 Nina Lebedeva announced a stronger form of the stability theorem of section 7: the maps between the spaces and the limit can be chosen with finite distortion.</p>\n<p>What remains open?</p>\n<ul>\n<li>A group acts geometrically on a CAT($0$) space. The space is glued from cubes, and the group contains no copy of $\\mathbb Z^2$. Is the group hyperbolic? For general CAT($0$) spaces the answer is no: Bruno Martelli gave an example in a preprint of November 2025. For cubes the question is open, as far as we know.</li>\n<li>Which metric spaces can be mapped with finite distortion into some $\\mathbb R^N$? There is no known property that decides it in general.</li>\n</ul>\n<p>The questions are simple, and one can explain them with paper, scissors and threads. The answers need all of modern geometry.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "mge-open",
+          "html": "<div class=\"quiz\" data-concept=\"mge-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

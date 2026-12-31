@@ -1555,6 +1555,137 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Inequalities. The figure module js/figures/inequality-charts.mjs: means, two areas, triples, averages.
+    page: 'inequalities.html',
+    interact: [
+      { widget: 'w-means', keys: '#w-means-b', press: ['ArrowRight'], verify: goalState('open') },
+      { widget: 'w-means', keys: '#w-means-a', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-young', keys: '#w-young-board [data-mark=w]', press: Array(6).fill('ArrowUp'), verify: goalState('met') },
+      { widget: 'w-spread', keys: '#w-spread-board [data-mark=y]', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-hardy', keys: '#w-hardy-k', press: Array(3).fill('ArrowRight'), verify: goalState('open') },
+      { widget: 'w-hardy', keys: '#w-hardy-s', press: Array(8).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-elliott', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-elliott', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-means#1 met', 'goal w-young#1 met', 'goal w-spread#1 met', 'goal w-hardy#1 met', 'prediction w-elliott#2 correct'],
+    quiz: 'inq-convex',
+  },
+  {
+    // Hardy spaces. The figure module js/figures/hardy-charts.mjs: means, zeros, an inverse, points on a radius.
+    page: 'hardy-spaces.html',
+    interact: [
+      { widget: 'w-means', keys: '#w-means-p', press: ['ArrowRight', 'ArrowRight'], verify: goalState('open') },
+      { widget: 'w-means', keys: '#w-means-a', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-zeros', keys: '#w-zeros-board [data-mark=u]', press: Array(2).fill('ArrowDown'), verify: goalState('met') },
+      { widget: 'w-inverse', keys: '#w-inverse-board [data-mark=c]', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-spread', keys: '#w-spread-q', press: Array(8).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-beurling', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-beurling', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-means#1 met', 'goal w-zeros#1 met', 'goal w-inverse#1 met', 'goal w-spread#1 met', 'prediction w-beurling#2 correct'],
+    quiz: 'hsp-means',
+  },
+  {
+    // Seminorms. The figure module js/figures/seminorm-charts.mjs: a gauge, waves, unit balls, polars.
+    page: 'topological-vector-spaces.html',
+    interact: [
+      { widget: 'w-gauge', keys: '#w-gauge-board [data-mark=x]', press: Array(5).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-waves', keys: '#w-waves-m', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-balls', keys: '#w-balls-p', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-polar', keys: '#w-polar-u', press: Array(5).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-day', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-day', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-gauge#1 met', 'goal w-waves#1 met', 'goal w-balls#1 met', 'goal w-polar#1 met', 'prediction w-day#2 correct'],
+    quiz: 'tvs-spaces',
+  },
+  {
+    // Distances. The figure module js/figures/distance-charts.mjs: comparison triangles, cones, thin triangles, a circle of points.
+    page: 'metric-geometry.html',
+    interact: [
+      { widget: 'w-triangle', keys: '#w-triangle-k', press: Array(8).fill('ArrowRight'), verify: goalState('open') },
+      { widget: 'w-triangle', keys: '#w-triangle-s', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-cone', keys: '#w-cone-b', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-thin', keys: '#w-thin-d', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-net', keys: '#w-net-e', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-centre', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-centre', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-triangle#1 met', 'goal w-cone#1 met', 'goal w-thin#1 met', 'goal w-net#1 met', 'prediction w-centre#2 correct'],
+    quiz: 'mge-length',
+  },
+  {
+    // Numbers and chance. The figure module js/figures/integer-charts.mjs: coprime pairs, prime factors, smooth numbers, digits.
+    page: 'probabilistic-number-theory.html',
+    interact: [
+      { widget: 'w-sight', keys: '#w-sight-v', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-factors', keys: '#w-factors-k', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-smooth', keys: '#w-smooth-u', press: Array(13).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-digits', keys: '#w-digits-b', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-turan', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-turan', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-sight#1 met', 'goal w-factors#1 met', 'goal w-smooth#1 met', 'goal w-digits#1 met', 'prediction w-turan#2 correct'],
+    quiz: 'png-chance',
+  },
+  {
+    // Recursions. The figure module js/figures/recursion-charts.mjs: roots, the gamma function, Lyness, an additive function.
+    page: 'difference-and-functional-equations.html',
+    interact: [
+      { widget: 'w-roots', keys: '#w-roots-q', press: Array(8).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-gamma', keys: '#w-gamma-c', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-lyness', keys: '#w-lyness-a', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-additive', keys: '#w-additive-v', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-hyers', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-hyers', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-roots#1 met', 'goal w-gamma#1 met', 'goal w-lyness#1 met', 'goal w-additive#1 met', 'prediction w-hyers#2 correct'],
+    quiz: 'dfe-sums',
+  },
+  {
+    // Topology. The figure module js/figures/sequence-charts.mjs: pages, circle bundles, loop spaces, the Adams sequence.
+    page: 'spectral-sequences.html',
+    interact: [
+      { widget: 'w-pages', keys: '#w-pages-a', press: ['ArrowRight', 'ArrowRight'], verify: goalState('open') },
+      { widget: 'w-pages', keys: '#w-pages-r', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-stairs', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-stairs', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-bundle', keys: '#w-bundle-k', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-loops', keys: '#w-loops-q', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-adams', keys: '#w-adams-t', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-pages#1 met', 'prediction w-stairs#2 correct', 'goal w-bundle#1 met', 'goal w-loops#1 met', 'goal w-adams#1 met'],
+    quiz: 'ssq-pages',
+  },
+  {
+    // Algebra. The figure module js/figures/ring-charts.mjs: squares of matrices, blocks, the Weyl algebra, words.
+    page: 'noncommutative-rings.html',
+    interact: [
+      { widget: 'w-square', keys: '#w-square-i', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-blocks', keys: '#w-blocks-a', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-swap', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-swap', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-weyl', keys: '#w-weyl-m', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-words', keys: '#w-words-g', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-square#1 met', 'goal w-blocks#1 met', 'prediction w-swap#2 correct', 'goal w-weyl#1 met', 'goal w-words#1 met'],
+    quiz: 'ncr-one-side',
+  },
+  {
+    // Analysis. The figure module js/figures/limit-charts.mjs: a divergent series, two hills, a spiral, a boundary layer.
+    page: 'asymptotic-methods.html',
+    interact: [
+      { widget: 'w-series', keys: '#w-series-x', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-tail', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-tail', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-hills', keys: '#w-hills-a', press: Array(8).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-phase', keys: '#w-phase-c', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-layer', keys: '#w-layer-b', press: ['ArrowLeft'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-series#1 met', 'prediction w-tail#2 correct', 'goal w-hills#1 met', 'goal w-phase#1 met', 'goal w-layer#1 met'],
+    quiz: 'asy-compare',
+  },
+  {
     // Number theory. The figure module js/figures/orbit-charts.mjs: finite orbits, a clock, canonical heights, odd and even.
     page: 'arithmetic-dynamics.html',
     interact: [
@@ -3518,6 +3649,15 @@ const PHONE_PAGES = [
   { page: 'statistical-decision-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'survival-analysis.html', phone: true, check: phoneWidthCheck },
   { page: 'arithmetic-dynamics.html', phone: true, check: phoneWidthCheck },
+  { page: 'asymptotic-methods.html', phone: true, check: phoneWidthCheck },
+  { page: 'noncommutative-rings.html', phone: true, check: phoneWidthCheck },
+  { page: 'spectral-sequences.html', phone: true, check: phoneWidthCheck },
+  { page: 'difference-and-functional-equations.html', phone: true, check: phoneWidthCheck },
+  { page: 'probabilistic-number-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'metric-geometry.html', phone: true, check: phoneWidthCheck },
+  { page: 'topological-vector-spaces.html', phone: true, check: phoneWidthCheck },
+  { page: 'hardy-spaces.html', phone: true, check: phoneWidthCheck },
+  { page: 'inequalities.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'tags.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'updates.html', phone: true, meta: true, check: async (page) => {
