@@ -153,7 +153,7 @@ export const GOALS = {
     {
       goal: 'Find two points $A,B$ with exactly two shortest paths between them.',
       check: (s) => (2 * placed(s) === s.a && s.a < 360) || (2 * placed(s) === s.a ? 'the shortest path goes through the tip, and there is only one.' : 'one way around the tip is shorter.'),
-      why: 'Both ways around the tip are equally long. On a sharp cone this happens for each point $A$. In a space with nonpositive curvature it never happens.',
+      why: 'Both ways around the tip are equally long. On a sharp cone this happens for each point $A$. In a CAT($0$) space it never happens.',
       hint: 'Put $B$ exactly opposite to $A$.',
     },
     {
