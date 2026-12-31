@@ -115,7 +115,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [s, m],
         targets: [
-          { goal: 'Take the hot day in the middle, and make sunburn tell nothing about ice cream.', setup, check: () => (s !== 'fork' ? 'take “from the middle”.' : !says() || 'sunburn still tells something.'), hint: 'What do you need to know so that the sunburn is no news any more?', why: 'If we know that the day is hot, the sunburn adds nothing. Without this knowledge it does: sunburn makes a hot day more probable, and so also ice cream.' },
+          { goal: 'Take the hot day in the middle, and make sunburn tell nothing about ice cream.', setup, check: () => (s !== 'fork' ? 'take “from the middle”.' : !says() || 'sunburn still tells something.'), hint: 'What do you need to know so that the sunburn is no news any more?', why: 'If we know whether the day is hot, the sunburn adds nothing. Without this knowledge it does: sunburn makes a hot day more probable, and so also ice cream.' },
           { goal: 'Take the wet lawn in the middle, and make the sprinkler tell something about the rain.', setup, check: () => (s !== 'collider' ? 'take “into the middle”.' : says() || 'the sprinkler tells nothing yet.'), hint: 'Look at the lawn.', why: 'If the lawn is wet and the sprinkler was on, the wet lawn is explained, and rain becomes less probable. Here knowledge of the middle <em>creates</em> a dependence.' },
           { goal: 'Take the rain in the middle, look at it, and make the wet road tell something about the clouds.', setup, impossible: true, check: () => (s !== 'chain' ? 'take “through the middle”.' : m === 'open' ? 'the rain must be known.' : 'the wet road tells nothing.'), why: 'The clouds act on the road only through the rain. If the rain is known, nothing more can come through.' },
         ],
@@ -161,7 +161,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [x, s.get()],
         targets: [
-          { goal: 'Make the chance of blue in the marked square larger than $0.95$.', setup, check: () => c() > 0.95 || `it is $${num(c(), 3)}$.`, hint: 'Colour the neighbours, and choose a strong preference for equal pairs.', why: 'With four blue neighbours the chance is $\\frac{w^4}{w^4+1}$. All other squares do not matter.' },
+          { goal: 'Make the chance of blue in the marked square larger than $0.95$.', setup, check: () => c() > 0.95 || `it is $${num(c(), 3)}$.`, hint: 'Colour the neighbours, and choose a strong preference for equal pairs.', why: 'With $k$ blue neighbours the chance is $\\frac{w^k}{w^k+w^{4-k}}$. All other squares do not matter.' },
           { goal: 'Use both colours, and get $22$ equal pairs.', setup, check: () => (x.every((v) => v === x[0]) ? 'use both colours.' : equalPairs(x) === 22 || `there are $${equalPairs(x)}$ equal pairs.`), hint: 'Where does a single square have the fewest neighbours?', why: 'One square in a corner has only two neighbours. Any other picture with both colours has more unequal pairs.' },
           { goal: 'Change the chance of the marked square, but leave its four neighbours and $w=2$ as they are at the start.', setup, impossible: true, check: () => (s.get() !== 2 ? 'put $w$ back to $2$.' : kept() ? `the chance is still $${num(c(), 3)}$.` : 'put the four neighbours back.'), why: 'In the quotient of the two weights every pair without the marked square cancels. Only the four neighbours are left.' },
         ],
