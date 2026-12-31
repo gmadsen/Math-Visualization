@@ -1,0 +1,350 @@
+{
+  "topic": "difference-and-functional-equations",
+  "quizzes": {
+    "dfe-sums": {
+      "title": "Differences and sums",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $\\Delta f(3)$ for $f(n)=n^2$?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "$4^2-3^2=7$.",
+          "hint": "$\\Delta f(3)=f(4)-f(3)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function is its own difference?",
+          "choices": [
+            "$e^n$",
+            "$n^{\\underline2}$",
+            "$2^n$"
+          ],
+          "answer": 2,
+          "explain": "$2^{n+1}-2^n=2^n$.",
+          "hint": "Compute $f(n+1)-f(n)$ for each one."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $\\Delta n^{\\underline3}$?",
+          "choices": [
+            "$3n^2$",
+            "$3\\,n^{\\underline2}$",
+            "$n^{\\underline2}$"
+          ],
+          "answer": 1,
+          "explain": "Falling powers behave under $\\Delta$ as powers do under the derivative.",
+          "hint": "Which rule holds for falling powers?"
+        }
+      ]
+    },
+    "dfe-linear": {
+      "title": "Linear recursions with constant coefficients",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which equation belongs to $a_{n+2}=5a_{n+1}-6a_n$?",
+          "choices": [
+            "$r^2=5r-6$",
+            "$r^2=6r-5$",
+            "$r^2=5r+6$"
+          ],
+          "answer": 0,
+          "explain": "Put $a_n=r^n$ and divide by $r^n$. The roots are $2$ and $3$.",
+          "hint": "Try $a_n=r^n$."
+        },
+        {
+          "type": "numeric",
+          "q": "$a_{n+2}=4a_{n+1}-4a_n$ with $a_0=0$ and $a_1=2$. What is $a_3$?",
+          "answer": 24,
+          "tol": 1e-06,
+          "explain": "$a_2=8$ and $a_3=32-8=24$. In general $a_n=n\\,2^n$, because $2$ is a double root.",
+          "hint": "Compute $a_2$ first."
+        },
+        {
+          "type": "mcq",
+          "q": "Both roots lie inside the circle of radius $1$. What do the terms do?",
+          "choices": [
+            "They tend to $0$.",
+            "They repeat.",
+            "They grow."
+          ],
+          "answer": 0,
+          "explain": "Powers of numbers with modulus below $1$ tend to $0$.",
+          "hint": "What happens to $r^n$ if $|r|\\lt1$?"
+        }
+      ]
+    },
+    "dfe-zeros": {
+      "title": "Zeros of linear recursions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which set can be the set of zeros of a linear recursion over $\\mathbb Q$?",
+          "choices": [
+            "the prime numbers",
+            "the even numbers and $7$",
+            "the square numbers"
+          ],
+          "answer": 1,
+          "explain": "It is one progression and one single number. The two others are infinite, but contain no infinite progression.",
+          "hint": "Finitely many numbers and finitely many progressions."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the theorem of Skolem, Mahler and Lech not solve the Skolem problem?",
+          "choices": [
+            "It does not say how large a zero can be.",
+            "It holds only for the order $2$.",
+            "It speaks only of positive terms."
+          ],
+          "answer": 0,
+          "explain": "So one does not know when to stop searching.",
+          "hint": "What would an algorithm need?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which numbers are used in the known proofs of the theorem?",
+          "choices": [
+            "$p$-adic numbers",
+            "quaternions",
+            "cardinal numbers"
+          ],
+          "answer": 0,
+          "explain": "On suitable progressions the terms become a $p$-adic power series.",
+          "hint": "Read the paragraph after the theorem."
+        }
+      ]
+    },
+    "dfe-gamma": {
+      "title": "The theorem of Bohr and Mollerup",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $f(x+1)=x\\,f(x)$ and $f(1)=1$. What is $f(5)$?",
+          "answer": 24,
+          "tol": 1e-06,
+          "explain": "$f(5)=4\\cdot3\\cdot2\\cdot1=24$, for each solution.",
+          "hint": "Go from $1$ to $5$ in four steps."
+        },
+        {
+          "type": "mcq",
+          "q": "$f$ is a positive solution. Which function is also one?",
+          "choices": [
+            "$f(x)+1$",
+            "$f(x)\\,e^{\\sin2\\pi x}$",
+            "$f(x)\\,e^{x}$"
+          ],
+          "answer": 1,
+          "explain": "The factor has the period $1$ and is $1$ at $x=1$.",
+          "hint": "The factor must not change from $x$ to $x+1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which condition singles out $\\Gamma$ among the positive solutions?",
+          "choices": [
+            "$f$ is continuous.",
+            "$f$ has derivatives of all orders.",
+            "$\\log f$ is convex."
+          ],
+          "answer": 2,
+          "explain": "The solutions with waves are continuous and even analytic, but their logarithm is not convex.",
+          "hint": "Try it in the figure."
+        }
+      ]
+    },
+    "dfe-lyness": {
+      "title": "Lyness recursion and its invariant",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $a=1$ and begin with $1,2$. What is the third term?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{1+2}1=3$. The next terms are $\\tfrac{1+3}2=2$, $\\tfrac{1+2}3=1$, and then again $1,2$.",
+          "hint": "$x_3=\\tfrac{1+x_2}{x_1}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can no orbit with positive terms run to infinity?",
+          "choices": [
+            "Its terms become smaller.",
+            "It stays on a closed curve.",
+            "It has always the period $5$."
+          ],
+          "answer": 1,
+          "explain": "The number $I(x,y)$ does not change along the orbit.",
+          "hint": "What does the blue curve in the figure tell?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is the recursion on an elliptic curve $I=$ constant?",
+          "choices": [
+            "a multiplication by $2$",
+            "a reflection",
+            "the addition of a fixed point"
+          ],
+          "answer": 2,
+          "explain": "So everything depends on whether this point has a finite order.",
+          "hint": "Which operation do the points of an elliptic curve have?"
+        }
+      ]
+    },
+    "dfe-cauchy": {
+      "title": "Cauchy’s functional equation",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$f$ is additive and $f(2)=5$. What is $f(6)$?",
+          "answer": 15,
+          "tol": 1e-06,
+          "explain": "$f(6)=f(2)+f(2)+f(2)=15$.",
+          "hint": "$6=2+2+2$."
+        },
+        {
+          "type": "mcq",
+          "q": "$f$ is additive, and its graph is no line. What does the graph look like?",
+          "choices": [
+            "It consists of two lines.",
+            "It is a bounded curve.",
+            "It is dense in the plane."
+          ],
+          "answer": 2,
+          "explain": "In each disc of the plane, however small, there is a point of the graph.",
+          "hint": "Look at the figure for large $N$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which condition does <em>not</em> force an additive function to be a line?",
+          "choices": [
+            "$f$ is bounded on one interval.",
+            "$f(r)=r$ for each rational number $r$.",
+            "$f$ is measurable."
+          ],
+          "answer": 1,
+          "explain": "Each additive function with $f(1)=1$ satisfies this, also the wild ones.",
+          "hint": "Which one says nothing about $\\sqrt2$?"
+        }
+      ]
+    },
+    "dfe-stability": {
+      "title": "Stability of additive functions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "How is $g$ made from $f$?",
+          "choices": [
+            "as the limit of $f(2^nx)/2^n$",
+            "as the mean of $f$ on an interval",
+            "as the derivative of $f$ at $0$"
+          ],
+          "answer": 0,
+          "explain": "One looks at $f$ from further and further away.",
+          "hint": "Look at the third step of the proof."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f(x)=3x+\\sin x$. Then $f$ is almost additive. What is $g(2)$ for the additive function $g$ near it?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "$f(2^nx)/2^n\\to3x$, because the sine stays bounded.",
+          "hint": "What is left if one divides by a large number?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can there not be two such functions $g$ and $h$?",
+          "choices": [
+            "Then $g-h$ would be additive and bounded.",
+            "Then $f$ would not be continuous.",
+            "Then $\\delta$ would have to be $1$."
+          ],
+          "answer": 0,
+          "explain": "And an additive function that is bounded on the whole line is $0$.",
+          "hint": "Look at the difference of the two."
+        }
+      ]
+    },
+    "dfe-iteration": {
+      "title": "Equations of Schröder and Abel",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "$A(h(x))=A(x)+1$. What does $h$ do in the coordinate $A$?",
+          "choices": [
+            "It multiplies by $2$.",
+            "It exchanges two points.",
+            "It adds $1$."
+          ],
+          "answer": 2,
+          "explain": "So $n$ steps add $n$, and half a step adds $\\tfrac12$.",
+          "hint": "Read the equation as a sentence."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $h(x)=9x$ on $x>0$. Which $\\varphi$ is half a step?",
+          "choices": [
+            "$\\varphi(x)=3x$",
+            "$\\varphi(x)=\\tfrac92x$",
+            "$\\varphi(x)=81x$"
+          ],
+          "answer": 0,
+          "explain": "$3\\cdot3x=9x$.",
+          "hint": "Which function gives $9x$ if one applies it twice?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which condition on $s=h'(0)$ does the theorem of Koenigs need?",
+          "choices": [
+            "$|s|=1$",
+            "$0\\lt|s|\\lt1$",
+            "$s=0$"
+          ],
+          "answer": 1,
+          "explain": "Then the points run to $0$ like a geometric sequence.",
+          "hint": "Read the theorem."
+        }
+      ]
+    },
+    "dfe-open": {
+      "title": "The Skolem problem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the theorem of December 2026 say?",
+          "choices": [
+            "Each linear recursion has a zero.",
+            "No algorithm can exist.",
+            "One can decide whether a term is $0$."
+          ],
+          "answer": 2,
+          "explain": "It holds for whole numbers and for each order.",
+          "hint": "Read the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "How was the proof checked?",
+          "choices": [
+            "by a vote of experts",
+            "by computing all the terms",
+            "by several computer programs"
+          ],
+          "answer": 2,
+          "explain": "It is written in Lean, and independent programs have accepted it.",
+          "hint": "In which language is it written?"
+        },
+        {
+          "type": "mcq",
+          "q": "For which recursions is it still open whether one can decide that all terms are positive?",
+          "choices": [
+            "for those of order $2$",
+            "for some with multiple roots",
+            "for all with simple roots"
+          ],
+          "answer": 1,
+          "explain": "From the order $6$ on, no algorithm is known for them.",
+          "hint": "Read the first point of the list."
+        }
+      ]
+    }
+  }
+}

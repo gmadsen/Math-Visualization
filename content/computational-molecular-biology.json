@@ -1,7 +1,7 @@
 {
   "topic": "computational-molecular-biology",
   "title": "Computational molecular biology",
-  "hero": "<section class=\"hero\">\n  <h1>Computational molecular biology</h1>\n  <p class=\"sub\">Sequences as discrete strings, structure as a combinatorial object, evolution as a stochastic process. Dynamic programming, the Burrows–Wheeler transform, hidden Markov models, and free-energy minimisation are the four hammers that drive most of the field.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Computational molecular biology</h1>\n  <p class=\"sub\">DNA is a very long word with only four letters: A, C, G and T. How does one find a short word in a text of three billion letters? How can one see from such words which animals are related, or how a molecule folds? This page shows a few ideas that answer these questions. Most of them fill a table step by step, from small problems to large ones.</p>\n</section>",
   "intro": "<p>A genome is a string in the four-letter alphabet $\\Sigma_{\\mathrm{DNA}}=\\{\\mathtt{A},\\mathtt{C},\\mathtt{G},\\mathtt{T}\\}$; a protein is a string in the 20-letter alphabet $\\Sigma_{\\mathrm{aa}}$. Computational molecular biology is the discipline that asks <em>algorithmic</em> questions about these strings — How similar are two of them? Where does a short query land in a long reference? What hidden state most likely generated the observed letters? How do we infer the unobserved tree from which a set of sequences descended? — and the answers turn out to be almost entirely dynamic programming and pairwise probabilistic graphical models. The same recurrences appear in alignment, in HMM decoding, in RNA folding, and in phylogenetic likelihood; each is the Bellman equation for a different combinatorial optimum.</p>",
   "sections": [
     {
@@ -9,77 +9,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"alignment\">\n<h2>1. Sequence alignment by dynamic programming</h2>\n\n<p>Given two strings $x\\in\\Sigma^n$ and $y\\in\\Sigma^m$, an <strong>alignment</strong> is a way to place them above each other allowing gaps, scored by a substitution matrix $s(a,b)$ on aligned letters and a penalty $g$ for each gap. The optimal global alignment is the path through an $(n{+}1)\\times(m{+}1)$ grid whose corners are $(0,0)$ and $(n,m)$ — and the Bellman recurrence is</p>\n\n<p style=\"text-align:center\">$H_{ij} = \\max\\!\\bigl(H_{i-1,j-1} + s(x_i,y_j),\\; H_{i-1,j} - g,\\; H_{i,j-1} - g\\bigr),$</p>\n\n<p>with $H_{i,0}=-ig$, $H_{0,j}=-jg$ — the <strong>Needleman–Wunsch</strong> algorithm. Reading the answer at $H_{nm}$ and tracing pointers back to $(0,0)$ recovers the actual alignment in $O(n+m)$ extra time. <strong>Smith–Waterman</strong> changes one initial condition and one max — clamp every cell to $0$, and read the answer as $\\max_{i,j}H_{ij}$ — to find the highest-scoring <em>local</em> alignment. The same DP table answers both problems, with different boundary conditions.</p>\n\n<p>The biology lives in $s$. <strong>BLOSUM62</strong> is a $20\\times 20$ matrix of log-odds scores $s(a,b) = \\tfrac{1}{\\lambda}\\log \\bigl(p_{ab}/(q_a q_b)\\bigr)$ measured on conserved protein blocks at $\\sim 62\\%$ identity. Diagonal entries are positive ($s(a,a)\\in\\{4,\\dots,11\\}$); off-diagonal entries are negative; chemically similar amino acids (e.g. $\\mathtt{I}$–$\\mathtt{L}$, $\\mathtt{D}$–$\\mathtt{E}$) get the mildest negatives. Realistic alignments use <strong>affine gap penalties</strong> $g(k)=\\alpha+\\beta(k-1)$ — high cost to open a gap, low cost to extend — which need three DP layers ($M,\\,I_x,\\,I_y$) and the Gotoh recurrence.</p>\n\n<div class=\"note\">The DP recurrence has a discrete-time Hamilton–Jacobi–Bellman flavour: at each cell, pick the action (diagonal / horizontal / vertical) that maximises future reward. Continuous limits are an active topic in optimal-transport interpretations of biological string distance.</div>\n\n"
+          "html": "<section id=\"alignment\">\n<h2>1. Which letters belong together?</h2>\n<p>Two related species have similar genes. But over time letters change, get lost, or are inserted. So we want to write two words below each other in the most reasonable way, and we allow gaps. An equal pair of letters gives $1$ point, a pair of different letters $-1$, and each letter that stands above or below a gap costs $g$ points.</p>\n<p>In the figure each such <strong>alignment</strong> is a path through a table. A diagonal step puts a letter below a letter. The other steps leave a gap.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gene-planes",
           "params": {
-            "widgetId": "w-nw",
-            "title": "Needleman–Wunsch live",
-            "hint": "edit either string · watch the DP table fill · traceback in cyan",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "nw-x",
-                "label": "$x$:",
-                "inputHtml": "<input type=\"text\" id=\"nw-x\" value=\"GATTACA\" maxlength=\"10\" style=\"width:8em;font-family:ui-monospace,monospace\">",
-                "format": "separate"
-              },
-              {
-                "type": "numinput",
-                "id": "nw-y",
-                "label": "$y$:",
-                "inputHtml": "<input type=\"text\" id=\"nw-y\" value=\"GCATGCU\" maxlength=\"10\" style=\"width:8em;font-family:ui-monospace,monospace\">",
-                "format": "separate"
-              },
-              {
-                "type": "slider",
-                "id": "nw-g",
-                "label": "gap penalty $g$:",
-                "min": 0,
-                "max": 4,
-                "value": 1,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "nw-gv",
-                "class": "pill",
-                "text": "1"
-              }
-            ],
-            "svg": {
-              "id": "nw-svg",
-              "viewBox": "0 0 720 420",
-              "width": 720,
-              "height": 420,
-              "title": "Needleman–Wunsch dynamic programming table"
-            },
-            "readout": {
-              "id": "nw-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const xIn=$('#nw-x'), yIn=$('#nw-y'), gSl=$('#nw-g'), gv=$('#nw-gv'), svg=$('#nw-svg'), out=$('#nw-out');\n  function fillDP(x, y, g){\n    const n=x.length, m=y.length;\n    const H = Array.from({length:n+1}, () => new Float32Array(m+1));\n    const P = Array.from({length:n+1}, () => new Int8Array(m+1));   // 0=stop, 1=diag, 2=up, 3=left\n    for(let i=1;i<=n;i++){ H[i][0] = -i*g; P[i][0]=2; }\n    for(let j=1;j<=m;j++){ H[0][j] = -j*g; P[0][j]=3; }\n    for(let i=1;i<=n;i++) for(let j=1;j<=m;j++){\n      const s = (x[i-1]===y[j-1]) ? 1 : -1;\n      const d = H[i-1][j-1]+s, u = H[i-1][j]-g, l = H[i][j-1]-g;\n      let best=d, dir=1;\n      if(u>best){ best=u; dir=2; }\n      if(l>best){ best=l; dir=3; }\n      H[i][j]=best; P[i][j]=dir;\n    }\n    return {H, P, n, m};\n  }\n  function traceback(P, n, m){\n    const path = [[n,m]];\n    let i=n, j=m;\n    while(i>0 || j>0){\n      const d=P[i][j];\n      if(d===1){ i--; j--; }\n      else if(d===2){ i--; }\n      else { j--; }\n      path.push([i,j]);\n    }\n    return path.reverse();\n  }\n  function render(){\n    const x = xIn.value.toUpperCase(), y = yIn.value.toUpperCase();\n    const g = +gSl.value; gv.textContent = g;\n    if(x.length===0 || y.length===0){ out.textContent='enter both strings.'; svg.innerHTML=''; return; }\n    const {H, P, n, m} = fillDP(x, y, g);\n    const path = traceback(P, n, m);\n    const inPath = new Set(path.map(([i,j])=>i*100+j));\n    // layout\n    const ML=80, MT=46, CW=Math.min(48, Math.floor((680-ML)/(m+1))), CH=Math.min(38, Math.floor((360-MT)/(n+1)));\n    svg.innerHTML='';\n    // y-letters along top\n    for(let j=1;j<=m;j++){\n      const t = SVG('text',{x: ML + j*CW + CW/2, y: MT - 18,'text-anchor':'middle','font-size':14, fill:'var(--mute)','font-family':'ui-monospace,monospace'});\n      t.textContent = y[j-1]; svg.appendChild(t);\n    }\n    // x-letters down side\n    for(let i=1;i<=n;i++){\n      const t = SVG('text',{x: ML - 24, y: MT + i*CH + CH/2 + 4,'text-anchor':'middle','font-size':14, fill:'var(--mute)','font-family':'ui-monospace,monospace'});\n      t.textContent = x[i-1]; svg.appendChild(t);\n    }\n    // cells\n    for(let i=0;i<=n;i++) for(let j=0;j<=m;j++){\n      const hot = inPath.has(i*100+j);\n      const rx = ML + j*CW, ry = MT + i*CH;\n      svg.appendChild(SVG('rect',{x:rx, y:ry, width:CW, height:CH,\n        fill: hot ? 'color-mix(in srgb, var(--cyan) 18%, transparent)' : 'var(--panel2)',\n        stroke: hot ? 'var(--cyan)' : 'var(--line)', 'stroke-width':1}));\n      const t = SVG('text',{x:rx+CW/2, y:ry+CH/2+4,'text-anchor':'middle','font-size':12,\n        fill: hot ? 'var(--cyan)' : 'var(--ink)','font-family':'ui-monospace,monospace'});\n      t.textContent = String(H[i][j]); svg.appendChild(t);\n    }\n    // traceback arrows\n    for(let k=1;k<path.length;k++){\n      const [i0,j0] = path[k-1], [i1,j1] = path[k];\n      const x0 = ML + j0*CW + CW/2, y0 = MT + i0*CH + CH/2;\n      const x1c = ML + j1*CW + CW/2, y1c = MT + i1*CH + CH/2;\n      drawArrow(svg, [x0,y0], [x1c,y1c], {color:'var(--yellow)', markerId:'nw-arr', width:1.6, pad1:8, pad2:10});\n    }\n    // build alignment from traceback\n    let ax='', ay='';\n    for(let k=1;k<path.length;k++){\n      const [i0,j0] = path[k-1], [i1,j1] = path[k];\n      if(i1>i0 && j1>j0){ ax += x[i0]; ay += y[j0]; }\n      else if(i1>i0){ ax += x[i0]; ay += '-'; }\n      else { ax += '-'; ay += y[j0]; }\n    }\n    const score = H[n][m];\n    out.textContent =\n      'optimal score H[n,m] = '+score+'\\n'+\n      'one optimal alignment:\\n'+\n      '  '+ax+'\\n'+\n      '  '+ay;\n  }\n  xIn.addEventListener('input', render);\n  yIn.addEventListener('input', render);\n  gSl.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Match $+1$, mismatch $-1$, gap $-g$. The yellow path is one optimal traceback; ties are broken in favour of diagonal (substitution) steps. With $g=1$, $\\mathtt{GATTACA}$ vs $\\mathtt{GCATGCU}$ scores $0$ — four matches and four penalties."
+            "widgetId": "w-mol-align",
+            "title": "Two words side by side",
+            "hint": "choose the steps from the corner at the top left; $g$ is the price of a gap",
+            "figure": "align",
+            "controls": "<div class=\"row\" id=\"al-go\" role=\"group\" aria-label=\"Choose the next step\"><button type=\"button\" data-v=\"b\">letter under letter</button><button type=\"button\" data-v=\"x\">gap in the second word</button><button type=\"button\" data-v=\"y\">gap in the first word</button><button type=\"button\" data-v=\"back\">back</button></div><div class=\"row\"><label for=\"al-g\">$g$</label><input id=\"al-g\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"0\" aria-label=\"The price of a gap, from 0.5 to 4\"><span id=\"al-g-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-nw"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Trying all paths is hopeless. For two words with $5$ letters there are $1683$ of them, and for two words with $100$ letters more than $10^{75}$. But there is a short way. Let $s(a,b)$ be the points for the letters $a$ and $b$ below each other. For words $x_1\\dots x_n$ and $y_1\\dots y_m$ let $H_{ij}$ be the best score for the two beginnings $x_1\\dots x_i$ and $y_1\\dots y_j$.</p>\n<div class=\"ok\"><strong>Theorem (Needleman and Wunsch 1970, in this fast form by O. Gotoh 1982).</strong> We have $H_{i0}=-ig$, $H_{0j}=-jg$, and for $i,j\\ge1$ <p style=\"text-align:center\">$\\displaystyle H_{ij}=\\max\\bigl(H_{i-1,j-1}+s(x_i,y_j),\\ H_{i-1,j}-g,\\ H_{i,j-1}-g\\bigr).$</p> So the best score $H_{nm}$ is found with about $3nm$ small steps.</div>\n<p><strong>Proof.</strong> If one of the words is empty, there are only gaps. Otherwise look at the last column of an alignment of the two beginnings. It holds $x_i$ and $y_j$, or $x_i$ and a gap, or a gap and $y_j$. The columns before it are an alignment of shorter beginnings, and the scores add up. If the last column is fixed, the total is best when the part before is best. This gives the three numbers, and the largest one is the answer. $\\square$</p>\n<p>To find the alignment itself, one goes back from the lower right corner and always steps to a cell from which the maximum came. This method is called <strong>dynamic programming</strong>: solve all small problems once, keep the answers in a table, and build the larger ones from them.</p>\n<p><strong>Example.</strong> The words GAT and GT with $g=1$. The best alignment puts G under G and T under T, with a gap below A. Its score is $1-1+1=1$.</p>\n<h3>Closer to biology</h3>\n<ul>\n<li><strong>Better points.</strong> Proteins are words with $20$ letters, the amino acids. Some of them are similar and are often exchanged. Let $q_a$ be the share of the letter $a$, and $p_{ab}$ the probability to see $a$ below $b$ in related proteins. Then one takes $s(a,b)$ proportional to $\\log\\frac{p_{ab}}{q_aq_b}$. The sum of the points is then the logarithm of a quotient: how much more probable are these pairs for related words than for independent ones? The table BLOSUM62 (S. and J. Henikoff, 1992) is made in this way.</li>\n<li><strong>Long gaps.</strong> One event often removes many letters at once. So one lets the first letter of a gap cost much and each further letter little. With three tables in place of one, this takes only a few times longer.</li>\n<li><strong>Only a part.</strong> Often two long words have only a short similar part. T. Smith and M. Waterman (1981) put a fourth number into the maximum, namely $0$. It means: forget everything before, and start here. The answer is then the largest number in the whole table.</li>\n</ul>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-molecular-biology.html#rna\">Computational molecular biology</a> · RNA secondary structure by energy minimisation</div>\n    <div><a href=\"./computational-molecular-biology.html#bwt\">Computational molecular biology</a> · Suffix arrays, BWT, and the FM-index</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -88,7 +45,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-molecular-biology.html#rna\">Computational molecular biology</a> · RNA secondary structure by energy minimisation</div>\n    <div><a href=\"./computational-molecular-biology.html#bwt\">Computational molecular biology</a> · Suffix arrays, BWT, and the FM-index</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -97,57 +74,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bwt\">\n<h2>2. Suffix arrays, BWT, and the FM-index</h2>\n\n<p>Read alignment — locating a short ($\\sim 100$ bp) query inside a $3$-gigabase reference — is the highest-volume problem in genomics. Naive substring search is $O(nm)$ per query (and linear-time with KMP/BM/Z preprocessing), but you want to amortise the index over millions of queries. The clever construction at the heart of Bowtie and BWA is the <strong>Burrows–Wheeler transform</strong>.</p>\n\n<p>Append a sentinel $\\$$ to the text $T$ (sorting before every letter), list all cyclic rotations, sort them lexicographically, and read off the last column. That last column is $\\mathrm{BWT}(T)$. The first column $F$ is a sorted permutation of $T$ — trivial to encode in $|\\Sigma|$ cumulative counts. The miracle is the <strong>LF-mapping</strong>: the $k$-th occurrence of character $c$ in the last column $L$ corresponds to the $k$-th occurrence of $c$ in the first column $F$. Concretely,</p>\n\n<p style=\"text-align:center\">$\\mathrm{LF}(i) \\;=\\; C[L[i]] \\;+\\; \\mathrm{rank}_{L[i]}(i),$</p>\n\n<p>where $C[c]$ counts characters strictly less than $c$ and $\\mathrm{rank}_c(i)$ counts occurrences of $c$ in $L[0..i)$. From the BWT plus $C$ and constant-time rank queries (samples + bitcounting), one can <em>invert</em> the transform and one can perform <strong>backward search</strong>: for a pattern $p$ of length $m$, maintain an interval $[\\ell,r]$ of suffix-array positions whose prefix matches $p[k..m-1]$, and update with each character — $\\Theta(m)$ work per query, independent of the reference length.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-bwt",
-            "title": "BWT of a small string",
-            "hint": "click rotations · last column is BWT · invert via LF",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "bwt-x",
-                "label": "$T$:",
-                "inputHtml": "<input type=\"text\" id=\"bwt-x\" value=\"BANANA\" maxlength=\"8\" style=\"width:8em;font-family:ui-monospace,monospace\">",
-                "format": "separate"
-              },
-              {
-                "type": "button",
-                "id": "bwt-mode-rot",
-                "text": "show rotations",
-                "class": "active"
-              },
-              {
-                "type": "button",
-                "id": "bwt-mode-lf",
-                "text": "show LF-mapping"
-              }
-            ],
-            "svg": {
-              "id": "bwt-svg",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "BWT cyclic rotations"
-            },
-            "readout": {
-              "id": "bwt-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const xIn=$('#bwt-x'), bRot=$('#bwt-mode-rot'), bLF=$('#bwt-mode-lf'), svg=$('#bwt-svg'), out=$('#bwt-out');\n  let mode = 'rot';\n  bRot.addEventListener('click', ()=>{ mode='rot'; bRot.classList.add('active'); bLF.classList.remove('active'); render(); });\n  bLF .addEventListener('click', ()=>{ mode='lf';  bLF .classList.add('active'); bRot.classList.remove('active'); render(); });\n  function render(){\n    const raw = (xIn.value || 'BANANA').toUpperCase().replace(/[^A-Z]/g,'');\n    const T = raw + '$';\n    const n = T.length;\n    // build all rotations\n    const rots = [];\n    for(let i=0;i<n;i++) rots.push({orig:i, s: T.slice(i)+T.slice(0,i)});\n    rots.sort((a,b)=> a.s < b.s ? -1 : a.s > b.s ? 1 : 0);\n    const F = rots.map(r => r.s[0]).join('');\n    const L = rots.map(r => r.s[n-1]).join('');\n    // LF map: for each i, find j s.t. rank_{L[i]}(i in L) == rank_{L[i]}(j in F)\n    const C = {}; const sortedAlpha = [...new Set(F.split(''))].sort();\n    for(const c of sortedAlpha){ C[c] = F.indexOf(c); }\n    function rankInL(c, i){ let k=0; for(let t=0;t<i;t++) if(L[t]===c) k++; return k; }\n    const LFm = new Int32Array(n);\n    for(let i=0;i<n;i++) LFm[i] = C[L[i]] + rankInL(L[i], i);\n    // layout\n    svg.innerHTML='';\n    const ML=80, MT=30, RH=Math.min(36, Math.floor(300/n)), CW=18;\n    const rotW = n*CW;\n    for(let i=0;i<n;i++){\n      const y = MT + i*RH;\n      // index\n      const t0 = SVG('text',{x: ML-20, y: y+RH/2+5,'text-anchor':'end','font-size':12, fill:'var(--mute)','font-family':'ui-monospace,monospace'});\n      t0.textContent = String(i); svg.appendChild(t0);\n      // background row\n      svg.appendChild(SVG('rect',{x:ML, y:y, width:rotW, height:RH, fill:'var(--panel2)', stroke:'var(--line)'}));\n      for(let j=0;j<n;j++){\n        const ch = rots[i].s[j];\n        const isF = (j===0), isL = (j===n-1);\n        const t = SVG('text',{x: ML+j*CW+CW/2, y: y+RH/2+5,'text-anchor':'middle','font-size':14,\n          fill: isL ? 'var(--cyan)' : isF ? 'var(--yellow)' : 'var(--ink)','font-family':'ui-monospace,monospace',\n          'font-weight': (isF || isL) ? 700 : 400});\n        t.textContent = ch; svg.appendChild(t);\n      }\n    }\n    // header labels\n    const fLbl = SVG('text',{x: ML+CW/2, y: MT-10,'text-anchor':'middle','font-size':12, fill:'var(--yellow)','font-family':'ui-monospace,monospace','font-weight':700});\n    fLbl.textContent='F'; svg.appendChild(fLbl);\n    const lLbl = SVG('text',{x: ML+(n-1)*CW+CW/2, y: MT-10,'text-anchor':'middle','font-size':12, fill:'var(--cyan)','font-family':'ui-monospace,monospace','font-weight':700});\n    lLbl.textContent='L = BWT'; svg.appendChild(lLbl);\n    // LF arrows\n    if(mode==='lf'){\n      for(let i=0;i<n;i++){\n        const j = LFm[i];\n        const xFrom = ML + (n-1)*CW + CW + 6;\n        const yFrom = MT + i*RH + RH/2;\n        const xTo = ML + 0 + CW + 6;\n        const yTo = MT + j*RH + RH/2;\n        drawArrow(svg, [xFrom, yFrom], [ML + rotW + 60, yFrom], {color:'var(--cyan)', markerId:'bwt-arr-out', width:1, pad1:0, pad2:0});\n        const pivot = ML + rotW + 60;\n        svg.appendChild(SVG('path',{d:`M${pivot} ${yFrom} L${pivot+30} ${yFrom} L${pivot+30} ${yTo} L${ML+rotW+60} ${yTo}`,\n          fill:'none', stroke:'var(--cyan)', 'stroke-width':1, opacity:0.6}));\n        drawArrow(svg, [ML + rotW + 60, yTo], [ML + n*CW + 6, yTo], {color:'var(--cyan)', markerId:'bwt-arr-in', width:1, pad1:0, pad2:0});\n      }\n    }\n    out.textContent =\n      'T   = '+T+'\\n'+\n      'BWT = '+L+'\\n'+\n      'F   = '+F+'\\n'+\n      'C['+Object.keys(C).join(',')+'] = ['+Object.values(C).join(',')+']\\n'+\n      (mode==='lf' ? 'LF maps each L-position to its F-mate; iterating LF from $ reconstructs T.' : 'sorted rotations shown; last column is BWT (cyan), first is F (yellow).');\n  }\n  xIn.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Sort cyclic rotations of $T\\$$ lexicographically. The first column $F$ is the sorted alphabet; the last column $L$ is the BWT. LF-mapping links them: arrows pair the $k$-th occurrence of each letter on the right with its mate on the left. Iterating LF starting from $\\$$ reconstructs $T$ one letter at a time."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bwt"
+          "html": "<section id=\"bwt\">\n<h2>2. A word in three billion letters</h2>\n<p>A machine reads DNA in short pieces, for example with $150$ letters, and gives us hundreds of millions of them. For each piece we ask: where does it lie in the human genome, which has about three billion letters? A table as in section 1 would be far too large. We need an index, as at the end of a book.</p>\n<p>Here is a small text with an end mark: GATTACAGATTA#. We write down all its rotations: each one starts at another letter and goes on at the beginning after the end mark. Then we sort them as in a dictionary, where # comes before all letters.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<aside class=\"note\"><strong>Also worth knowing.</strong> Suffix arrays + LCP arrays answer the same queries with $O(n\\log n)$ construction but $4n$-byte memory; the FM-index is preferable when the reference is huge and only sampled rank tables fit.</aside>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "gene-planes",
+          "params": {
+            "widgetId": "w-mol-search",
+            "title": "Search from the back",
+            "hint": "add letters on the left of your word; the yellow rows begin with it",
+            "figure": "search",
+            "controls": "<div class=\"row\" id=\"se-go\" role=\"group\" aria-label=\"Add a letter on the left\"><span class=\"small\">add</span><button type=\"button\" data-v=\"A\">A</button><button type=\"button\" data-v=\"C\">C</button><button type=\"button\" data-v=\"G\">G</button><button type=\"button\" data-v=\"T\">T</button><button type=\"button\" data-v=\"back\">back</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>All rows that begin with a given word lie next to each other. So each word belongs to a block of rows, and the length of the block says how often it occurs. If we had to store all rows, this would be useless. The surprise is that the <strong>last column</strong> is enough. It is called the <strong>Burrows–Wheeler transform</strong> of the text (1994).</p>\n<p>We number the rows $0,1,2,\\dots$ For a letter $c$ let $C(c)$ be the number of letters in the text that come before $c$ in the alphabet. Let $N(c,r)$ be the number of times that $c$ appears in the last column in the rows before the row $r$.</p>\n<div class=\"ok\"><strong>Theorem (search from the back).</strong> Suppose that the rows that begin with the word $w$ are those from $l$ up to $h-1$. Then the rows that begin with $cw$ are those from <p style=\"text-align:center\">$\\displaystyle C(c)+N(c,l)\\quad\\text{up to}\\quad C(c)+N(c,h)-1.$</p> If the two numbers $C(c)+N(c,l)$ and $C(c)+N(c,h)$ are equal, then $cw$ does not occur.</div>\n<p><strong>Proof.</strong> Take a row with the last letter $c$, and move this letter to the front. The result is again a rotation, so it is one of the rows, and it begins with $c$. In this way the rows with the last letter $c$ correspond to the rows with the first letter $c$. The order stays the same: two rows that both begin with $c$ are sorted by what comes after the $c$, and this is the order of the old rows. So the $k$-th $c$ in the last column belongs to the $k$-th row that begins with $c$. These rows start at the number $C(c)$. Before the block of $w$ there are $N(c,l)$ rows with the last letter $c$, and up to its end $N(c,h)$. Exactly those in the block become rows that begin with $cw$. $\\square$</p>\n<p>So a word with $m$ letters needs only $m$ steps, however long the text is. For the numbers $N(c,r)$ one stores some of them, and counts from the nearest stored one. To say <em>where</em> the word lies one also stores the starting places of some of the rows. P. Ferragina and G. Manzini found this index in 2000. For the human genome it fits into the memory of a laptop, and programs such as Bowtie and BWA use it. They also allow a few wrong letters.</p>\n<p><strong>Example.</strong> The text BANANA# has the last column ANNB#AA. The rows that begin with A are the rows $1,2,3$, so $l=1$ and $h=4$. Before the letter N come $C(\\mathrm N)=5$ letters: the end mark, three A and one B. The last column has no N before row $1$, and two N before row $4$. So the rows from $5$ to $6$ begin with NA. The word NA occurs twice.</p>\n<p><strong>The text can be found again</strong> from the last column alone. Sorting its letters gives the first column. And by the proof we know for each row which row comes from it by moving the last letter to the front. If we start with the row that begins with # and follow these steps, we read the text from the back.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -156,7 +110,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -165,82 +123,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hmm\">\n<h2>3. Hidden Markov models and Viterbi</h2>\n\n<p>An HMM is a Markov chain $Z_1,\\dots,Z_T$ on a finite hidden state space $\\mathcal{Z}=\\{1,\\dots,K\\}$ together with, at each time, an observation $X_t$ whose distribution depends only on $Z_t$:</p>\n\n<p style=\"text-align:center\">$Z_{t+1}\\mid Z_t \\sim a_{Z_t,\\cdot},\\qquad X_t \\mid Z_t \\sim e_{Z_t}.$</p>\n\n<p>Three inference problems, three dynamic programs:</p>\n\n<ul>\n  <li><strong>Decoding</strong> (Viterbi): $\\arg\\max_z P(z\\mid x)$ via $\\delta_t(z) = \\max_{z'}\\, \\delta_{t-1}(z')\\,a_{z'z}\\,e_z(x_t)$, $\\Theta(TK^2)$.</li>\n  <li><strong>Filtering / smoothing</strong> (forward–backward): $P(Z_t = z\\mid x_{1:T})$ via $\\alpha_t(z)=\\sum_{z'}\\alpha_{t-1}(z')a_{z'z}e_z(x_t)$ and the analogous backward $\\beta_t(z)$, $\\Theta(TK^2)$.</li>\n  <li><strong>Parameter estimation</strong> (Baum–Welch): EM on $(a, e)$, where each iteration's E-step is one forward–backward sweep and the M-step is closed-form re-estimation of transition / emission counts.</li>\n</ul>\n\n<p>In gene finders, hidden states are <em>biological</em> regions (exon, intron, intergenic) and observations are codons or nucleotides. In <strong>profile HMMs</strong> (the PFAM and HMMER tools), hidden states represent positions in a multiple sequence alignment, and Viterbi-vs-profile is the canonical way to assign a new sequence to a protein family. The same architecture powers speech recognition: phonemes are hidden, audio frames are observed.</p>\n\n"
+          "html": "<section id=\"hmm\">\n<h2>3. Regions that nobody marked</h2>\n<p>In some parts of our DNA the letters C and G are much more frequent than elsewhere. Such an island often lies at the beginning of a gene. We write S for C or G, and W for A or T. We see only the letters. The regions are hidden. Can one find them?</p>\n<p>We need a model of how the letters came about. Inside an island a letter is S with the probability $0.8$, outside with $0.3$. From one letter to the next we stay in the same region with the probability $a$, and at the first letter both cases have the probability $\\frac12$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gene-planes",
           "params": {
-            "widgetId": "w-hmm",
-            "title": "Two-state HMM &middot; Viterbi path",
-            "hint": "CpG-island toy: H (high GC) vs L (low GC) · slide emission probabilities",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "hmm-eh",
-                "label": "$e_H(\\mathtt{C\\!/\\!G})$: <span id=\"hmm-ehv\">0.40</span>",
-                "min": "0.20",
-                "max": "0.70",
-                "value": "0.40",
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "slider",
-                "id": "hmm-el",
-                "label": "$e_L(\\mathtt{C\\!/\\!G})$: <span id=\"hmm-elv\">0.20</span>",
-                "min": 0.05,
-                "max": "0.40",
-                "value": "0.20",
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "slider",
-                "id": "hmm-a",
-                "label": "switch rate $a_{HL}=a_{LH}$: <span id=\"hmm-av\">0.10</span>",
-                "min": 0.01,
-                "max": "0.40",
-                "value": "0.10",
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "button",
-                "id": "hmm-resample",
-                "text": "resample sequence"
-              }
-            ],
-            "svg": {
-              "id": "hmm-svg",
-              "viewBox": "0 0 720 280",
-              "width": 720,
-              "height": 280,
-              "title": "HMM Viterbi most-likely-path"
-            },
-            "readout": {
-              "id": "hmm-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const ehSl=$('#hmm-eh'), elSl=$('#hmm-el'), aSl=$('#hmm-a'), ehv=$('#hmm-ehv'), elv=$('#hmm-elv'), av=$('#hmm-av'), btn=$('#hmm-resample'), svg=$('#hmm-svg'), out=$('#hmm-out');\n  const T = 60;\n  let seed = 1;\n  function srand(){ seed = (seed*1103515245 + 12345) & 0x7fffffff; return seed/0x7fffffff; }\n  function setSeed(s){ seed = s|0 || 1; }\n  function simulate(eH, eL, a){\n    setSeed(((eH*1e4)|0) ^ ((eL*1e4)|0) ^ ((a*1e4)|0) ^ ((Date.now()/1000)|0));\n    const Z = new Int8Array(T); // 0=H,1=L\n    Z[0] = srand()<0.5 ? 0 : 1;\n    for(let t=1;t<T;t++) Z[t] = (srand()<a) ? 1-Z[t-1] : Z[t-1];\n    const X = new Array(T);\n    for(let t=0;t<T;t++){\n      const pCG = Z[t]===0 ? eH : eL;\n      const r = srand();\n      if(r < pCG/2) X[t] = 'C';\n      else if(r < pCG) X[t] = 'G';\n      else if(r < pCG + (1-pCG)/2) X[t] = 'A';\n      else X[t] = 'T';\n    }\n    return {Z, X};\n  }\n  function viterbi(X, eH, eL, a){\n    const n = X.length;\n    const logEH = (x) => Math.log(((x==='C'||x==='G') ? eH : 1-eH) / 2);\n    const logEL = (x) => Math.log(((x==='C'||x==='G') ? eL : 1-eL) / 2);\n    const logT_same = Math.log(1-a);\n    const logT_swap = Math.log(a);\n    const dH = new Float64Array(n), dL = new Float64Array(n);\n    const pH = new Int8Array(n), pL = new Int8Array(n);\n    dH[0] = Math.log(0.5) + logEH(X[0]);\n    dL[0] = Math.log(0.5) + logEL(X[0]);\n    for(let t=1;t<n;t++){\n      const fromH = dH[t-1] + logT_same, fromLtoH = dL[t-1] + logT_swap;\n      if(fromH > fromLtoH){ dH[t] = fromH + logEH(X[t]); pH[t] = 0; }\n      else { dH[t] = fromLtoH + logEH(X[t]); pH[t] = 1; }\n      const fromL = dL[t-1] + logT_same, fromHtoL = dH[t-1] + logT_swap;\n      if(fromL > fromHtoL){ dL[t] = fromL + logEL(X[t]); pL[t] = 1; }\n      else { dL[t] = fromHtoL + logEL(X[t]); pL[t] = 0; }\n    }\n    const path = new Int8Array(n);\n    path[n-1] = dH[n-1] > dL[n-1] ? 0 : 1;\n    for(let t=n-1;t>0;t--) path[t-1] = path[t]===0 ? pH[t] : pL[t];\n    return path;\n  }\n  let state = null;\n  function resample(){\n    const eH=+ehSl.value, eL=+elSl.value, a=+aSl.value;\n    ehv.textContent = eH.toFixed(2); elv.textContent = eL.toFixed(2); av.textContent = a.toFixed(2);\n    state = simulate(eH, eL, a);\n    render();\n  }\n  function render(){\n    if(!state) state = simulate(+ehSl.value, +elSl.value, +aSl.value);\n    const {Z, X} = state;\n    const eH=+ehSl.value, eL=+elSl.value, a=+aSl.value;\n    ehv.textContent = eH.toFixed(2); elv.textContent = eL.toFixed(2); av.textContent = a.toFixed(2);\n    const Vpath = viterbi(X, eH, eL, a);\n    svg.innerHTML='';\n    const ML=64, MT=30, CW=10, RH=42;\n    const lbls = ['true $Z_t$','obs $X_t$','Viterbi'];\n    for(let r=0;r<3;r++){\n      const t = SVG('text',{x:ML-8, y: MT + r*RH + RH/2 + 5,'text-anchor':'end','font-size':12, fill:'var(--mute)'});\n      t.textContent = lbls[r].replace(/\\$/g,''); svg.appendChild(t);\n    }\n    for(let t=0;t<T;t++){\n      // true Z\n      svg.appendChild(SVG('rect',{x:ML+t*CW, y:MT, width:CW-1, height:RH-6,\n        fill: Z[t]===0 ? 'var(--cyan)' : 'var(--violet)', opacity:0.55}));\n      // observation\n      const isCG = (X[t]==='C' || X[t]==='G');\n      const tx = SVG('text',{x:ML+t*CW+CW/2, y:MT+RH+RH/2+3,'text-anchor':'middle','font-size':10,\n        fill: isCG ? 'var(--yellow)' : 'var(--mute)','font-family':'ui-monospace,monospace','font-weight': isCG ? 700 : 400});\n      tx.textContent = X[t]; svg.appendChild(tx);\n      // viterbi\n      svg.appendChild(SVG('rect',{x:ML+t*CW, y:MT+2*RH, width:CW-1, height:RH-6,\n        fill: Vpath[t]===0 ? 'var(--cyan)' : 'var(--violet)', opacity: Vpath[t]===Z[t] ? 0.7 : 0.4,\n        stroke: Vpath[t]===Z[t] ? 'none' : 'var(--pink)', 'stroke-width':1}));\n    }\n    // accuracy\n    let correct = 0;\n    for(let t=0;t<T;t++) if(Z[t]===Vpath[t]) correct++;\n    out.textContent =\n      'sequence length T = '+T+'\\n'+\n      'true H-fraction = '+ (Z.reduce((s,z)=>s+(z===0?1:0),0)/T).toFixed(2) +\n      '   Viterbi H-fraction = '+ (Vpath.reduce((s,z)=>s+(z===0?1:0),0)/T).toFixed(2) +'\\n'+\n      'Viterbi accuracy = '+(correct/T*100).toFixed(1)+'%   (boxes outlined in pink are mistakes)\\n'+\n      'cells with C/G are filled yellow.';\n  }\n  ehSl.addEventListener('input', render);\n  elSl.addEventListener('input', render);\n  aSl.addEventListener('input', render);\n  btn.addEventListener('click', resample);\n  resample();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Top row: the true hidden chain (cyan H, violet L). Middle row: the observed letters $\\mathtt{A,C,G,T}$, with $\\mathtt{C}$ and $\\mathtt{G}$ filled yellow. Bottom row: the Viterbi maximum-likelihood reconstruction. When emissions overlap badly ($e_H \\approx e_L$), Viterbi smooths the run-lengths but loses short islands."
+            "widgetId": "w-mol-hidden",
+            "title": "Where are the islands?",
+            "hint": "tap letters to change them, and choose the probability $a$ to stay",
+            "figure": "hidden",
+            "controls": "<div class=\"row\"><label for=\"hi-a\">$a$</label><input id=\"hi-a\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The probability to stay in the region, six steps from 0.5 to 0.95\"><span id=\"hi-a-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-hmm"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>hidden Markov model</strong> consists of hidden states $z_1,z_2,\\dots,z_n$, which form a <a href=\"./probability-theory.html#markov\">Markov chain</a>, and of letters $x_1,\\dots,x_n$ that we see. The letter $x_t$ depends only on the state $z_t$. With the starting probabilities $\\pi_z$, the probabilities $a_{yz}$ to go from the state $y$ to $z$, and the probabilities $e_z(x)$ of the letters <p style=\"text-align:center\">$\\displaystyle P(z,x)=\\pi_{z_1}e_{z_1}(x_1)\\prod_{t=2}^na_{z_{t-1}z_t}\\,e_{z_t}(x_t).$</p></div>\n<p>With two states there are $2^n$ possible lists of states. We look for the one that makes $P(z,x)$ largest. This is a path again, and the idea of section 1 works. Let $V_t(z)$ be the largest probability of a list $z_1,\\dots,z_t$ that ends with $z_t=z$, together with the letters $x_1,\\dots,x_t$.</p>\n<div class=\"ok\"><strong>Theorem (Viterbi 1967).</strong> We have $V_1(z)=\\pi_ze_z(x_1)$ and <p style=\"text-align:center\">$\\displaystyle V_t(z)=e_z(x_t)\\,\\max_y\\,V_{t-1}(y)\\,a_{yz}.$</p> The largest probability is $\\max_zV_n(z)$. For $K$ states this takes about $nK^2$ steps.</div>\n<p><strong>Proof.</strong> A list that ends with $y,z$ has the probability of the list up to $y$, times $a_{yz}e_z(x_t)$. These two factors do not depend on the earlier states. So for a fixed $y$ the product is largest if the list up to $y$ is the best one. Then we take the best $y$. $\\square$</p>\n<p>If we replace the maximum by a sum, $F_t(z)=e_z(x_t)\\sum_yF_{t-1}(y)a_{yz}$, we get the probability of the letters $x_1,\\dots,x_t$ together with $z_t=z$. In this way one computes how probable the letters are under the model, and also how probable an island is at each single place.</p>\n<p><strong>Example.</strong> Take the two letters S, W and $a=0.9$. The four lists of states have these probabilities:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>states</th><th>probability</th></tr></thead>\n<tbody>\n<tr><th>island, island</th><td>$0.5\\cdot0.8\\cdot0.9\\cdot0.2=0.0720$</td></tr>\n<tr><th>island, outside</th><td>$0.5\\cdot0.8\\cdot0.1\\cdot0.7=0.0280$</td></tr>\n<tr><th>outside, island</th><td>$0.5\\cdot0.3\\cdot0.1\\cdot0.2=0.0030$</td></tr>\n<tr><th>outside, outside</th><td>$0.5\\cdot0.3\\cdot0.9\\cdot0.7=0.0945$</td></tr>\n</tbody></table>\n<p>The best list is “outside, outside”. But look at the first letter alone. It lies in an island with $0.0720+0.0280=0.1000$, and outside with $0.0030+0.0945=0.0975$. So for the first letter alone “island” is more probable! The best list and the best state at each place are two different questions.</p>\n<p><strong>Where do the numbers come from?</strong> If someone has marked the regions in some examples, one counts. If not, one starts with a guess, computes how probable each state is at each place, counts with these probabilities, and repeats. With each round the letters become more probable, or stay equally probable. This is the method of Baum and Welch. The same models find genes and families of proteins, and they were used for a long time to understand spoken words.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-molecular-biology.html#phylogeny\">Computational molecular biology</a> · Phylogenetic inference and Felsenstein pruning</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -249,7 +159,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-molecular-biology.html#phylogeny\">Computational molecular biology</a> · Phylogenetic inference and Felsenstein pruning</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -258,59 +188,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"phylogeny\">\n<h2>4. Phylogenetic inference and Felsenstein pruning</h2>\n\n<p>A <strong>phylogeny</strong> is a rooted (or unrooted) binary tree $\\tau$ with branch lengths $\\ell_e$, decorated with a continuous-time Markov substitution model that propagates a $|\\Sigma|$-state Markov chain along each branch. For DNA, three classical models:</p>\n\n<table class=\"plain\">\n<thead><tr><th>Model</th><th>Rate matrix $Q$</th><th>Parameters</th></tr></thead>\n<tbody>\n<tr><td>Jukes–Cantor (1969)</td><td>$Q_{ij}=\\alpha$ for $i\\ne j$</td><td>$1$ rate</td></tr>\n<tr><td>Kimura two-parameter (1980)</td><td>transitions $\\alpha$, transversions $\\beta$</td><td>$2$ rates</td></tr>\n<tr><td>HKY (Hasegawa–Kishino–Yano)</td><td>transitions $\\kappa$, base frequencies $\\pi$</td><td>$4$ free</td></tr>\n</tbody>\n</table>\n\n<p>Given a column of an alignment with leaf-labels $x$, the likelihood under tree $(\\tau,\\ell)$ is computed by <strong>Felsenstein's pruning</strong>. Post-order through the tree; at each node $v$ with children $c_1, c_2$ along branches $\\ell_{vc_1}, \\ell_{vc_2}$, compute the $|\\Sigma|$-vector of partial likelihoods</p>\n\n<p style=\"text-align:center\">$L_v(s) \\;=\\; \\Bigl[\\sum_{t\\in\\Sigma} P_{st}(\\ell_{vc_1})\\,L_{c_1}(t)\\Bigr] \\cdot \\Bigl[\\sum_{t\\in\\Sigma} P_{st}(\\ell_{vc_2})\\,L_{c_2}(t)\\Bigr].$</p>\n\n<p>Leaves are initialised as indicator vectors $L_{\\mathrm{leaf}}(s) = \\mathbf{1}[s=x_{\\mathrm{leaf}}]$. The total column likelihood is $\\sum_s \\pi(s) L_{\\mathrm{root}}(s)$. This is just the sum-product (<a href=\"./probabilistic-graphical-models.html#belief-propagation\" data-auto-inline-link=\"1\" data-concept-id=\"pgm-belief-propagation\" data-blurb=\"The sum–product algorithm computes all marginals at once by passing messages along the edges of a factor graph. On a tree it is exact in two sweeps; on a graph with cycles, loopy belief propagation iterates the same updates as a fast approximation that need not converge.\">belief propagation</a>) algorithm on a tree — exact and linear in the number of leaves.</p>\n\n<p>Three classes of tree-building method:</p>\n\n<ul>\n  <li><strong>Distance-based</strong> (UPGMA, neighbor-joining): compute pairwise distances from sequences (e.g. Jukes–Cantor: $d_{xy} = -\\tfrac{3}{4}\\ln(1-\\tfrac{4}{3}p_{xy})$ for proportion of differences $p_{xy}$), then cluster. UPGMA assumes a molecular clock; neighbor-joining handles any additive distance and is statistically consistent.</li>\n  <li><strong>Maximum likelihood</strong>: optimise $(\\tau, \\ell, \\theta)$ to maximise $\\prod_{\\mathrm{cols}} P(\\mathrm{column}\\mid \\tau, \\ell, \\theta)$ via Felsenstein pruning at every step. The topology search is NP-hard; RAxML, IQ-TREE use heuristics (SPR / NNI moves).</li>\n  <li><strong>Bayesian</strong> (MrBayes, BEAST): MCMC over $(\\tau, \\ell, \\theta)$ with priors on topologies and branch lengths. Output: a posterior distribution on trees — usually summarised as a maximum-clade-credibility tree with support values.</li>\n</ul>\n\n<p>Tree-space has a geometry of its own. The <strong>Billera–Holmes–Vogtmann (BHV) space</strong> is a CAT(0) cube complex whose cells are tree topologies and whose orthants meet at the lower-dimensional boundary where edges collapse. Geodesics, sample means, and confidence regions in this space are an active topic.</p>\n\n"
+          "html": "<section id=\"phylogeny\">\n<h2>4. A tree from letters</h2>\n<p>Four species $A,B,C,D$ have at one place of the DNA the letters A, G, A, G. Their common ancestors are gone. Which tree explains the letters best? We need to know how letters change over time.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gene-planes",
           "params": {
-            "widgetId": "w-phy",
-            "title": "Felsenstein pruning &middot; Jukes–Cantor",
-            "hint": "click a node · highlight its partial-likelihood vector · slide branch length",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "phy-t",
-                "label": "scale all branch lengths by: <span id=\"phy-tv\">1.00</span>",
-                "min": 0.1,
-                "max": "3.0",
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "select",
-                "id": "phy-col",
-                "label": "column pattern at leaves:",
-                "optionsHtml": "\n      <option value=\"AAGG\">A,A,G,G (split — congruent)</option>\n      <option value=\"AGAG\">A,G,A,G (split — incongruent)</option>\n      <option value=\"AAAA\">A,A,A,A (invariant)</option>\n      <option value=\"ACGT\">A,C,G,T (four-way)</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "phy-svg",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "Felsenstein pruning on a four-leaf phylogeny"
-            },
-            "readout": {
-              "id": "phy-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const tSl=$('#phy-t'), tv=$('#phy-tv'), sel=$('#phy-col'), svg=$('#phy-svg'), out=$('#phy-out');\n  const ALPHA = ['A','C','G','T'];\n  function P_JC(t){\n    // 4x4 transition matrix under Jukes–Cantor\n    const same = 0.25 + 0.75*Math.exp(-4*t/3);\n    const diff = 0.25 - 0.25*Math.exp(-4*t/3);\n    const M = [];\n    for(let i=0;i<4;i++){ const row=[]; for(let j=0;j<4;j++) row.push(i===j?same:diff); M.push(row); }\n    return M;\n  }\n  function leafL(ch){\n    const v=[0,0,0,0]; v[ALPHA.indexOf(ch)] = 1; return v;\n  }\n  function combine(Lchild, ell){\n    // returns the contribution sum_t P_{s,t}(ell) * Lchild(t) for each s\n    const M = P_JC(ell);\n    return ALPHA.map((_, s) => M[s].reduce((acc,_p,t)=> acc + M[s][t]*Lchild[t], 0));\n  }\n  function fmtVec(v){\n    return '['+v.map(x=>x.toFixed(3)).join(', ')+']';\n  }\n  function render(){\n    const scale = +tSl.value; tv.textContent = scale.toFixed(2);\n    const pat = sel.value;\n    const leaves = pat.split('');\n    // tree: leaves at (160,300),(280,300),(440,300),(560,300); internals u=(220,200), v=(500,200); root=(360,90)\n    const pts = {\n      L1:[160,300], L2:[280,300], L3:[440,300], L4:[560,300],\n      U:[220,200], V:[500,200], R:[360,90]\n    };\n    const ell = { U_L1:0.3*scale, U_L2:0.3*scale, V_L3:0.3*scale, V_L4:0.3*scale, R_U:0.4*scale, R_V:0.4*scale };\n    // pruning\n    const L_L1 = leafL(leaves[0]), L_L2 = leafL(leaves[1]), L_L3 = leafL(leaves[2]), L_L4 = leafL(leaves[3]);\n    const L_U = combine(L_L1, ell.U_L1).map((v,i)=> v * combine(L_L2, ell.U_L2)[i]);\n    const L_V = combine(L_L3, ell.V_L3).map((v,i)=> v * combine(L_L4, ell.V_L4)[i]);\n    const L_R = combine(L_U, ell.R_U).map((v,i)=> v * combine(L_V, ell.R_V)[i]);\n    const pi = [0.25,0.25,0.25,0.25];\n    const colL = L_R.reduce((a,v,i)=> a + pi[i]*v, 0);\n    // draw\n    svg.innerHTML='';\n    const edges = [\n      ['R','U', ell.R_U], ['R','V', ell.R_V],\n      ['U','L1', ell.U_L1], ['U','L2', ell.U_L2],\n      ['V','L3', ell.V_L3], ['V','L4', ell.V_L4]\n    ];\n    for(const [a,b,len] of edges){\n      const [x1,y1]=pts[a], [x2,y2]=pts[b];\n      svg.appendChild(SVG('line',{x1,y1,x2,y2,stroke:'var(--cyan)','stroke-width':1.5}));\n      const t = SVG('text',{x:(x1+x2)/2 + 12, y:(y1+y2)/2,'text-anchor':'start','font-size':11, fill:'var(--mute)'});\n      t.textContent = 'ℓ='+len.toFixed(2); svg.appendChild(t);\n    }\n    // nodes\n    for(const k of ['R','U','V']){\n      drawNode(svg, pts[k][0], pts[k][1], k, {r:14, fill:'var(--panel2)', stroke:'var(--cyan)', textColor:'var(--cyan)'});\n    }\n    for(let i=0;i<4;i++){\n      const k = 'L'+(i+1);\n      drawNode(svg, pts[k][0], pts[k][1], leaves[i], {r:14, fill:'var(--panel2)', stroke:'var(--yellow)', textColor:'var(--yellow)'});\n      const t = SVG('text',{x: pts[k][0], y: pts[k][1]+30,'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n      t.textContent = k; svg.appendChild(t);\n    }\n    out.textContent =\n      'leaf pattern        = '+leaves.join(', ')+'\\n'+\n      'L_U  (partial @ U)  = '+fmtVec(L_U)+'   over A,C,G,T\\n'+\n      'L_V  (partial @ V)  = '+fmtVec(L_V)+'\\n'+\n      'L_R  (partial @ root)= '+fmtVec(L_R)+'\\n'+\n      'P(column | tree)    = Σ π(s) L_R(s) = '+colL.toExponential(3);\n  }\n  tSl.addEventListener('input', render);\n  sel.addEventListener('change', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Four-leaf rooted tree with topology $((L_1,L_2),(L_3,L_4))$. Branch lengths in expected substitutions per site are shown beside each edge. Under Jukes–Cantor, $P_{ii}(t)=\\tfrac{1}{4}+\\tfrac{3}{4}e^{-4t/3}$, $P_{ij}(t)=\\tfrac{1}{4}-\\tfrac{1}{4}e^{-4t/3}$. The readout shows the partial likelihood vector at each internal node — note that it is a length-$4$ vector even though each leaf is a single character."
+            "widgetId": "w-mol-tree",
+            "title": "Which tree fits?",
+            "hint": "tap the letters to change them; choose the tree and the length $t$ of the branches",
+            "figure": "tree",
+            "controls": "<div class=\"row\" id=\"tr-k\" role=\"group\" aria-label=\"Choose who is together with A\"><span class=\"small\">together with $A$:</span><button type=\"button\" data-v=\"ab\">$B$</button><button type=\"button\" data-v=\"ac\">$C$</button><button type=\"button\" data-v=\"ad\">$D$</button></div><div class=\"row\"><label for=\"tr-t\">$t$</label><input id=\"tr-t\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The length of each branch, five steps\"><span id=\"tr-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-phy"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-biology.html#coalescent\">Mathematical biology — Kingman's coalescent</a> — the prior on phylogenies used by Bayesian methods like BEAST.</li>\n    <li><a href=\"./information-theory.html#mutual-info\">Information theory — mutual information</a> — the substitution-model entropy $H(X_\\infty)$ caps what any tree can predict.</li>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability and Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The simplest model is by T. Jukes and C. Cantor (1969). At random times a letter is replaced, and the three other letters are equally probable. We measure time so that there is one change per unit of time on average.</p>\n<div class=\"ok\"><strong>Theorem.</strong> After the time $t$ a letter has become a given other letter with the probability <p style=\"text-align:center\">$\\displaystyle q(t)=\\frac14\\bigl(1-e^{-4t/3}\\bigr),$</p> and it is the same as at the start with the probability $1-3q(t)$.</div>\n<p><strong>Proof.</strong> Imagine that at the rate $\\frac43$ a new letter is drawn, and all four letters are equally probable. With the probability $\\frac14$ it is the old one. So real changes have the rate $\\frac43\\cdot\\frac34=1$, and each of the other letters is equally probable. This is our model. No letter is drawn up to the time $t$ with the probability $e^{-4t/3}$. Otherwise the last drawn letter is there, and each letter has the probability $\\frac14$. $\\square$</p>\n<p><strong>Distance.</strong> Two species differ at a share $p$ of the places. How much time lies between them? From $p=3q(d)$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle d=-\\frac34\\ln\\Bigl(1-\\frac43p\\Bigr).$</p>\n<p>For $p=0.1$ this is $d\\approx0.107$, only a little more. But for $p=0.6$ it is $d\\approx1.21$. A letter that changes twice counts only once, or not at all if it changes back. And $p$ never goes far beyond $\\frac34$: unrelated words have the same letter at a quarter of the places.</p>\n<h3>All ancestors at once</h3>\n<p>To find the probability of the letters at the ends, one must add over all possible letters of the ancestors. With $m$ ancestors these are $4^m$ cases. J. Felsenstein (1981) found the short way. For a place $v$ of the tree and a letter $s$ let $L_v(s)$ be the probability of all letters at the ends below $v$, if $v$ has the letter $s$. Let $P_{sr}(t)$ be $q(t)$ for $r\\ne s$, and $1-3q(t)$ for $r=s$.</p>\n<div class=\"ok\"><strong>Theorem (Felsenstein).</strong> If the branches from $v$ go down to $u$ and $w$ and have the lengths $t_u$ and $t_w$, then <p style=\"text-align:center\">$\\displaystyle L_v(s)=\\Bigl(\\sum_rP_{sr}(t_u)L_u(r)\\Bigr)\\Bigl(\\sum_rP_{sr}(t_w)L_w(r)\\Bigr).$</p> At an end with the letter $x$ we have $L(x)=1$ and $L(s)=0$ for the others. At the top the probability of all letters is $\\frac14\\sum_sL(s)$.</div>\n<p><strong>Proof.</strong> If the letter at $v$ is given, the two branches below develop independently. So the probabilities are multiplied. For one branch we add over the letter $r$ at its lower end. At the top each letter has the probability $\\frac14$. $\\square$</p>\n<p>This is again a table, now along a tree. The work grows only in proportion to the number of species. For many places of the DNA one multiplies the probabilities, and then one looks for the tree and the lengths of the branches with the largest product.</p>\n<p><strong>The hard part</strong> is the number of trees. If we ignore where the oldest ancestor is, there are $3$ trees for four species, $15$ for five, and for $n$ species $1\\cdot3\\cdot5\\cdots(2n-5)$. For $20$ species this is more than $10^{20}$. So programs start with a good tree, make small changes, and keep what is better. Or they walk through the trees at random, in such a way that they visit good trees more often. This gives many trees and shows how certain each part is.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-molecular-biology.html#protein\">Computational molecular biology</a> · Protein contact maps and coevolution</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -319,7 +224,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-biology.html#coalescent\">Mathematical biology — Kingman's coalescent</a> — the prior on phylogenies used by Bayesian methods like BEAST.</li>\n    <li><a href=\"./information-theory.html#mutual-info\">Information theory — mutual information</a> — the substitution-model entropy $H(X_\\infty)$ caps what any tree can predict.</li>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability and Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./computational-molecular-biology.html#protein\">Computational molecular biology</a> · Protein contact maps and coevolution</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -328,68 +253,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coalescent-inference\">\n<h2>5. The coalescent in population inference</h2>\n\n<p>Population genetics meets data: from sequenced genomes of $n$ individuals from one population, infer demographic history. The mathematical scaffold is <strong>Kingman's coalescent</strong> (covered in <a href=\"./mathematical-biology.html#coalescent\">mathematical biology §4</a>) — a stochastic process on genealogies. While $k$ ancestral lineages remain, the next coalescence event happens after time $T_k \\sim \\mathrm{Exp}\\bigl(\\binom{k}{2}/(2N_e)\\bigr)$, and the pair that coalesces is uniform among the $\\binom{k}{2}$ pairs. Summing, the expected time to the most recent common ancestor is</p>\n\n<p style=\"text-align:center\">$\\mathbb{E}[T_{\\mathrm{MRCA}}] \\;=\\; \\sum_{k=2}^{n} \\frac{2}{k(k-1)} \\;=\\; 2\\bigl(1 - 1/n\\bigr) \\text{ in units of }2N_e \\text{ generations}.$</p>\n\n<p>Mutations are added on top: each lineage accumulates substitutions at rate $\\mu$, so the total mutation count $S$ in a sample is, conditional on the genealogy with total branch length $\\ell$, Poisson with mean $\\mu\\ell$.</p>\n\n<p>Three iconic summary statistics on the resulting alignment:</p>\n\n<ul>\n  <li><strong>Watterson's $\\hat\\theta = S / H_{n-1}$</strong>, where $S$ is the number of segregating (polymorphic) sites and $H_k=\\sum_{i=1}^k 1/i$. Estimates the compound parameter $\\theta = 4N_e\\mu$.</li>\n  <li><strong>Average pairwise difference $\\hat\\pi$</strong> — also an estimator of $\\theta$, but weighted differently across the site-frequency spectrum.</li>\n  <li><strong>Tajima's $D = (\\hat\\pi - \\hat\\theta_W) / \\mathrm{sd}$</strong> — under neutral, constant-size demography, $\\mathbb{E}[D] \\approx 0$. $D \\ll 0$ flags either a recent selective sweep (excess of rare alleles) or rapid expansion; $D \\gg 0$ flags balancing selection or a bottleneck.</li>\n  <li><strong>$F_{ST}$</strong> — partition of genetic variance between subpopulations: $F_{ST} = (\\bar H_{\\mathrm{tot}} - \\bar H_S)/\\bar H_{\\mathrm{tot}}$.</li>\n</ul>\n\n"
+          "html": "<section id=\"coalescent-inference\">\n<h2>5. What do five people tell about the past?</h2>\n<p>Now we compare copies of one gene from the same population. If we follow them back in time, they meet in common ancestors, until one is left. We cannot see this family tree. We only see the mutations that happened on it: a mutation on a branch is found in all copies below that branch.</p>\n<p>We count two things. $S$ is the number of places at which the copies are not all equal. And $\\pi$ is the mean number of differences between two copies, over all pairs.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gene-planes",
           "params": {
-            "widgetId": "w-coal",
-            "title": "Site-frequency spectrum under the coalescent",
-            "hint": "resample · vary $\\theta$ · compare to expected $\\theta/i$",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "cl-n",
-                "label": "sample size $n$: <span id=\"cl-nv\">20</span>",
-                "min": 5,
-                "max": 40,
-                "value": 20,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "slider",
-                "id": "cl-th",
-                "label": "$\\theta = 4N_e\\mu$: <span id=\"cl-thv\">10</span>",
-                "min": 1,
-                "max": 40,
-                "value": 10,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "button",
-                "id": "cl-resample",
-                "text": "resample 1 sample of $n$ genes"
-              }
-            ],
-            "svg": {
-              "id": "cl-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Site-frequency spectrum from a coalescent simulation"
-            },
-            "readout": {
-              "id": "cl-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const nSl=$('#cl-n'), thSl=$('#cl-th'), nv=$('#cl-nv'), thv=$('#cl-thv'), btn=$('#cl-resample'), svg=$('#cl-svg'), out=$('#cl-out');\n  let seed = 9001;\n  function srand(){ seed = (seed*1664525 + 1013904223) & 0x7fffffff; return seed/0x7fffffff; }\n  function expr(rate){ return -Math.log(1 - srand()) / rate; }\n  function simulate(n, theta){\n    // generate coalescent tree as a forest of (parent, branch-length) pairs.\n    // lineages start as 0..n-1 with current time 0.\n    const active = []; for(let i=0;i<n;i++) active.push({id:i, length:0});\n    let t = 0;\n    while(active.length > 1){\n      const k = active.length;\n      const dt = expr(k*(k-1)/2);\n      t += dt;\n      // every active lineage extends by dt\n      for(const l of active) l.length += dt;\n      // pick a random pair to merge\n      const i = Math.floor(srand()*k);\n      let j = Math.floor(srand()*(k-1)); if(j>=i) j++;\n      // simulate mutations on each lineage's *branch* (=l.length) before merging\n      // Defer: mutations counted via Poisson(theta/2 * length) at coalescence time.\n      // To get SFS we need *frequencies* — easier to walk the tree.\n      // Simpler: drop mutations on each *branch* with rate theta/2. Track the set of leaves below each branch.\n      // We'll record branches with (leaves-below, length).\n      const childA = active[i], childB = active[j];\n      const leavesA = childA.leaves || new Set([childA.id]);\n      const leavesB = childB.leaves || new Set([childB.id]);\n      // record the two branches we're about to retire\n      const recA = {leaves: leavesA, length: childA.length};\n      const recB = {leaves: leavesB, length: childB.length};\n      const branchRecs = active.branchRecs || (active.branchRecs = []);\n      branchRecs.push(recA, recB);\n      const parent = {id:'p'+t.toFixed(6), length:0, leaves: new Set([...leavesA, ...leavesB])};\n      // remove the two children, push the parent\n      const lo = Math.min(i,j), hi = Math.max(i,j);\n      active.splice(hi,1); active.splice(lo,1);\n      const newBR = active.branchRecs;\n      active.push(parent);\n      active.branchRecs = newBR;\n    }\n    const branches = active.branchRecs || [];\n    // count SFS: for each branch with k leaves below, drop Poisson(theta/2 * length) mutations\n    const xi = new Float64Array(n);\n    for(const b of branches){\n      const k = b.leaves.size;\n      if(k===0 || k===n) continue;\n      const lam = theta/2 * b.length;\n      // Poisson sample (Knuth) — lam can be small\n      let L = Math.exp(-lam), p = 1, cnt = 0;\n      do { cnt++; p *= srand(); } while(p > L);\n      cnt--;\n      xi[k] += cnt;\n    }\n    return xi;\n  }\n  function render(){\n    const n=+nSl.value, theta=+thSl.value;\n    nv.textContent = n; thv.textContent = theta;\n    const xi = simulate(n, theta);\n    svg.innerHTML='';\n    const ML=60, MT=20, MR=30, MB=46;\n    const PW=720-ML-MR, PH=320-MT-MB;\n    const maxXi = Math.max(1, ...Array.from(xi.slice(1,n)), theta);\n    const maxY = Math.ceil(maxXi*1.2);\n    const BW = PW/(n-1);\n    // axes\n    svg.appendChild(SVG('line',{x1:ML,y1:MT+PH,x2:ML+PW,y2:MT+PH,stroke:'var(--mute)'}));\n    svg.appendChild(SVG('line',{x1:ML,y1:MT,x2:ML,y2:MT+PH,stroke:'var(--mute)'}));\n    // y-ticks\n    for(let yk=0; yk<=maxY; yk += Math.max(1, Math.ceil(maxY/5))){\n      const y = MT+PH - yk/maxY*PH;\n      svg.appendChild(SVG('line',{x1:ML-4, y1:y, x2:ML, y2:y, stroke:'var(--mute)'}));\n      const t = SVG('text',{x:ML-8, y:y+4,'text-anchor':'end','font-size':11, fill:'var(--mute)'});\n      t.textContent = String(yk); svg.appendChild(t);\n    }\n    // bars\n    for(let i=1;i<n;i++){\n      const h = xi[i]/maxY*PH;\n      svg.appendChild(SVG('rect',{x:ML+(i-1)*BW+1, y:MT+PH-h, width:BW-2, height:h,\n        fill:'var(--yellow)', opacity:0.75}));\n      if(n<=24 || i%2===1){\n        const t = SVG('text',{x:ML+(i-1)*BW+BW/2, y:MT+PH+16,'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n        t.textContent = i; svg.appendChild(t);\n      }\n    }\n    // expected curve theta/i\n    let dPath = '';\n    for(let i=1;i<n;i++){\n      const x = ML+(i-1)*BW + BW/2;\n      const y = MT+PH - Math.min(maxY, theta/i)/maxY*PH;\n      dPath += (i===1 ? 'M' : 'L') + x + ' ' + y + ' ';\n    }\n    svg.appendChild(SVG('path',{d:dPath, fill:'none', stroke:'var(--cyan)','stroke-width':2}));\n    // labels\n    svg.appendChild((function(){ const t=SVG('text',{x:ML+PW/2, y:MT+PH+36,'text-anchor':'middle','font-size':12, fill:'var(--mute)'}); t.textContent='derived-allele count i'; return t; })());\n    svg.appendChild((function(){ const t=SVG('text',{x:14, y:MT+PH/2,'text-anchor':'middle','font-size':12, fill:'var(--mute)','transform':`rotate(-90 14,${MT+PH/2})`}); t.textContent='ξᵢ (sites at frequency i/n)'; return t; })());\n    // legend\n    svg.appendChild(SVG('rect',{x:ML+PW-160, y:MT+10, width:14, height:14, fill:'var(--yellow)', opacity:0.75}));\n    svg.appendChild((function(){ const t=SVG('text',{x:ML+PW-140, y:MT+22,'font-size':12, fill:'var(--ink)'}); t.textContent='empirical ξᵢ'; return t; })());\n    svg.appendChild(SVG('line',{x1:ML+PW-160, y1:MT+34, x2:ML+PW-146, y2:MT+34, stroke:'var(--cyan)','stroke-width':2}));\n    svg.appendChild((function(){ const t=SVG('text',{x:ML+PW-140, y:MT+38,'font-size':12, fill:'var(--ink)'}); t.textContent='expected θ/i'; return t; })());\n    // stats\n    let S=0, pi=0;\n    for(let i=1;i<n;i++){ S += xi[i]; pi += i*(n-i)*xi[i]; }\n    pi /= (n*(n-1)/2);\n    let H=0; for(let i=1;i<n;i++) H += 1/i;\n    const thetaW = S/H;\n    out.textContent =\n      'segregating sites S = '+S+'   harmonic H_{n-1} = '+H.toFixed(3)+'\\n'+\n      'Watterson θ_W   = S/H_{n-1}    = '+thetaW.toFixed(2)+'  (true θ = '+theta+')\\n'+\n      'π (mean pairwise) = '+pi.toFixed(2);\n  }\n  nSl.addEventListener('input', render);\n  thSl.addEventListener('input', render);\n  btn.addEventListener('click', ()=>{ seed = (Date.now()|0); render(); });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Bars (yellow) are the empirical site-frequency spectrum from one coalescent simulation: $\\xi_i$ = number of segregating sites at which the derived allele appears in exactly $i$ of $n$ chromosomes. The cyan overlay curve is the neutral expectation $\\mathbb{E}[\\xi_i] = \\theta/i$ (drawn over the bars). A flatter empirical curve (excess of intermediate frequencies) drives Tajima's $D$ positive; a steeper one (excess of rare alleles) drives it negative."
+            "widgetId": "w-mol-sample",
+            "title": "Mutations on a family tree",
+            "hint": "tap a branch to put a mutation on it; the present is below",
+            "figure": "sample"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-coal"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The page on <a href=\"./mathematical-biology.html#coalescent\">mathematical biology</a> describes this tree. In a population with $N$ copies of the gene, any two lines of ancestors meet with the probability $\\frac1N$ per generation. So as long as there are $k$ lines, the mean time until the next two meet is about</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb E[T_k]=\\frac N{k(k-1)/2}=\\frac{2N}{k(k-1)}.$</p>\n<p>Let $\\mu$ be the mean number of new mutations per copy and generation. We suppose that each one hits a new place, and that it does not change the number of children. Put $\\theta=2N\\mu$. A person has two copies of most genes, so for a population of $M$ people $N=2M$ and $\\theta=4M\\mu$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let the size of the population be constant, and take $n$ copies. Then <p style=\"text-align:center\">$\\displaystyle \\mathbb E[S]=\\theta\\Bigl(1+\\frac12+\\dots+\\frac1{n-1}\\Bigr),\\qquad\\mathbb E[\\pi]=\\theta.$</p></div>\n<p><strong>Proof.</strong> While there are $k$ lines, the tree has $k$ branches. So its total length has the mean $\\sum_{k=2}^nk\\,\\frac{2N}{k(k-1)}=2N\\sum_{k=2}^n\\frac1{k-1}$. The mean number of mutations is $\\mu$ times this. For two copies the two lines need the mean time $N$ to meet, so the two branches together have the length $2N$, and the mean number of differences is $2N\\mu=\\theta$. This holds for each pair, and so for the mean over all pairs. $\\square$</p>\n<p>So we have two ways to estimate $\\theta$ from the data: the number $\\pi$, and the estimate by G. Watterson (1975)</p>\n<p style=\"text-align:center\">$\\displaystyle \\hat\\theta_W=\\frac S{1+\\frac12+\\dots+\\frac1{n-1}}.$</p>\n<p><strong>Example.</strong> In five copies we find $S=25$ places. Here $1+\\frac12+\\frac13+\\frac14=\\frac{25}{12}$, so $\\hat\\theta_W=12$.</p>\n<h3>If the two do not agree</h3>\n<p>Both should be close to $\\theta$ if the model is right. F. Tajima (1989) used the difference $\\pi-\\hat\\theta_W$, divided by an estimate of its standard deviation, as a test.</p>\n<ul>\n<li><strong>$\\pi$ is much smaller:</strong> there are many rare mutations. Perhaps the population has grown quickly, or a useful gene has spread a short time ago and has wiped out the older variety near it.</li>\n<li><strong>$\\pi$ is much larger:</strong> many mutations are found in about half of the copies. Perhaps the population became small for a time, or two groups were mixed, or two forms of the gene are both kept by selection.</li>\n</ul>\n<p>The test alone cannot decide between these stories. One compares with other genes: the history of the population acts on all of them, and selection only near one place.</p>\n<p><strong>More copies help less than one thinks.</strong> All pairs share the old part of the tree. Even with very many copies $\\pi$ stays uncertain, because we see only one history. It is better to look at many independent places of the DNA.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-biology.html#coalescent\">Kingman's coalescent</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -398,7 +288,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-biology.html#coalescent\">Kingman's coalescent</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -407,47 +309,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rna\">\n<h2>6. RNA secondary structure by energy minimisation</h2>\n\n<p>An RNA strand $x \\in \\{\\mathtt{A},\\mathtt{C},\\mathtt{G},\\mathtt{U}\\}^n$ folds back on itself; the canonical Watson–Crick pairs ($\\mathtt{A}$–$\\mathtt{U}$, $\\mathtt{C}$–$\\mathtt{G}$) and the wobble pair ($\\mathtt{G}$–$\\mathtt{U}$) create a <strong>secondary structure</strong> — a non-crossing matching on the positions $\\{1,\\dots,n\\}$. (A genuine matching including pseudoknots — crossings — exists, but maximum-pair pseudoknotted folding is NP-hard, so most theory is built on the non-crossing class.)</p>\n\n<p><strong>Nussinov</strong> (1978) maximises the number of pairs by the DP recurrence</p>\n\n<p style=\"text-align:center\">$W_{ij} = \\max\\!\\Bigl(W_{i+1,j},\\ W_{i,j-1},\\ W_{i+1,j-1} + \\delta(x_i,x_j),\\ \\max_{i&lt;k&lt;j} W_{ik} + W_{k+1,j}\\Bigr),$</p>\n\n<p>with $\\delta(a,b)=1$ if $(a,b)$ is a legal pair and $-\\infty$ otherwise. $O(n^3)$ time, $O(n^2)$ space.</p>\n\n<p><strong>Zuker</strong>'s algorithm replaces the pair-count with a Turner free-energy model: every basic structural motif (stacked pair, hairpin loop, internal loop, multi-loop) has an experimentally measured $\\Delta G$. The DP minimises $E(S) = \\sum_{\\mathrm{motifs}\\,m\\in S} \\Delta G_m$.</p>\n\n<p><strong>McCaskill</strong>'s partition function trades $\\max$ for $\\sum$:</p>\n\n<p style=\"text-align:center\">$Z = \\sum_{\\text{non-crossing }S} e^{-E(S)/RT},\\qquad P_{ij} = \\frac{1}{Z}\\sum_{S\\ni (i,j)} e^{-E(S)/RT}.$</p>\n\n<p>$P_{ij}$ is the equilibrium probability that residue $i$ pairs with $j$ — a richer description than any single structure, especially when the free-energy landscape is rugged. Visualised as a dot plot (a triangular heatmap of $P_{ij}$), it surfaces multiple stable conformations side by side.</p>\n\n"
+          "html": "<section id=\"rna\">\n<h2>6. A strand that folds itself</h2>\n<p>RNA is a single strand with the letters A, C, G and U. The letters A and U attract each other, also C and G, and more weakly G and U. So the strand folds back on itself. Which letters find each other?</p>\n<p>In the figure the strand is drawn as a circle. We ask for pairs whose lines do not cross. And because the strand cannot bend too sharply, there must be at least three letters between the two letters of a pair.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gene-planes",
           "params": {
-            "widgetId": "w-rna",
-            "title": "Nussinov fold + base-pair dot plot",
-            "hint": "edit the sequence · watch the maximum non-crossing matching",
-            "controls": [
-              {
-                "type": "numinput",
-                "id": "rna-x",
-                "label": "$x$:",
-                "inputHtml": "<input type=\"text\" id=\"rna-x\" value=\"GCGCAUACGCGC\" maxlength=\"20\" style=\"width:14em;font-family:ui-monospace,monospace\">",
-                "format": "separate"
-              },
-              {
-                "type": "button",
-                "id": "rna-rand",
-                "text": "randomise length 16"
-              }
-            ],
-            "svg": {
-              "id": "rna-svg",
-              "viewBox": "0 0 720 360",
-              "width": 720,
-              "height": 360,
-              "title": "Nussinov DP dot plot"
-            },
-            "readout": {
-              "id": "rna-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const xIn=$('#rna-x'), rnd=$('#rna-rand'), svg=$('#rna-svg'), out=$('#rna-out');\n  function isPair(a,b){\n    return (a==='A'&&b==='U')||(a==='U'&&b==='A')||\n           (a==='C'&&b==='G')||(a==='G'&&b==='C')||\n           (a==='G'&&b==='U')||(a==='U'&&b==='G');\n  }\n  function nussinov(x){\n    const n = x.length;\n    const W = Array.from({length:n}, () => new Int16Array(n));\n    for(let len=2; len<=n; len++){\n      for(let i=0;i+len-1<n;i++){\n        const j = i+len-1;\n        let best = Math.max(W[i+1][j], W[i][j-1]);\n        if(isPair(x[i], x[j])) best = Math.max(best, (i+1<=j-1?W[i+1][j-1]:0) + 1);\n        for(let k=i+1;k<j;k++) best = Math.max(best, W[i][k]+W[k+1][j]);\n        W[i][j] = best;\n      }\n    }\n    // traceback\n    const pairs = [];\n    function tb(i,j){\n      if(i>=j) return;\n      if(W[i][j]===W[i+1][j]) return tb(i+1,j);\n      if(W[i][j]===W[i][j-1]) return tb(i,j-1);\n      if(isPair(x[i],x[j]) && W[i][j]===(i+1<=j-1?W[i+1][j-1]:0)+1){\n        pairs.push([i,j]); return tb(i+1,j-1);\n      }\n      for(let k=i+1;k<j;k++) if(W[i][j]===W[i][k]+W[k+1][j]){ tb(i,k); tb(k+1,j); return; }\n    }\n    tb(0,n-1);\n    return {W, pairs};\n  }\n  function render(){\n    const x = (xIn.value || 'GCGCAUACGCGC').toUpperCase().replace(/[^ACGU]/g,'');\n    if(x.length<3){ out.textContent='enter at least 3 letters in A,C,G,U.'; svg.innerHTML=''; return; }\n    const {W, pairs} = nussinov(x);\n    const n = x.length;\n    svg.innerHTML='';\n    const ML=40, MT=30, sz = Math.min(20, Math.floor(280/n));\n    // dot-plot triangle (i,j) with i<=j\n    const maxW = W[0][n-1] || 1;\n    for(let i=0;i<n;i++) for(let j=i;j<n;j++){\n      const v = W[i][j], alpha = maxW>0 ? v/maxW : 0;\n      const rx = ML + j*sz, ry = MT + i*sz;\n      svg.appendChild(SVG('rect',{x:rx, y:ry, width:sz-1, height:sz-1,\n        fill:'var(--cyan)', opacity: 0.10 + 0.45*alpha,\n        stroke: 'var(--line)', 'stroke-width':0.5}));\n    }\n    // paired cells highlighted\n    for(const [i,j] of pairs){\n      const rx = ML + j*sz, ry = MT + i*sz;\n      svg.appendChild(SVG('circle',{cx:rx+sz/2-0.5, cy:ry+sz/2-0.5, r:Math.max(2,sz*0.32), fill:'var(--yellow)'}));\n    }\n    // axis labels\n    for(let i=0;i<n;i++){\n      const t = SVG('text',{x:ML+i*sz+sz/2, y:MT-6,'text-anchor':'middle','font-size': sz<14?9:11, fill:'var(--mute)','font-family':'ui-monospace,monospace'});\n      t.textContent = x[i]; svg.appendChild(t);\n      const t2 = SVG('text',{x:ML-6, y:MT+i*sz+sz/2+4,'text-anchor':'end','font-size': sz<14?9:11, fill:'var(--mute)','font-family':'ui-monospace,monospace'});\n      t2.textContent = x[i]; svg.appendChild(t2);\n    }\n    // arc diagram\n    const baseY = MT + 320;\n    const SW = 640 / n;\n    const sx0 = ML;\n    for(let i=0;i<n;i++){\n      const t = SVG('text',{x: sx0 + i*SW + SW/2, y: baseY,'text-anchor':'middle','font-size':12, fill:'var(--ink)','font-family':'ui-monospace,monospace'});\n      t.textContent = x[i]; svg.appendChild(t);\n    }\n    for(const [i,j] of pairs){\n      const xi = sx0 + i*SW + SW/2;\n      const xj = sx0 + j*SW + SW/2;\n      const r = (xj-xi)/2;\n      svg.appendChild(SVG('path',{d:`M${xi} ${baseY-6} A ${r} ${r} 0 0 1 ${xj} ${baseY-6}`,\n        fill:'none', stroke:'var(--yellow)', 'stroke-width':1.5}));\n    }\n    // dot-bracket\n    const db = new Array(n).fill('.');\n    for(const [i,j] of pairs){ db[i]='('; db[j]=')'; }\n    out.textContent =\n      'sequence:    '+x+'\\n'+\n      'structure:   '+db.join('')+'\\n'+\n      'pairs (Nussinov MAX) = '+pairs.length+\n      '   maximum possible W[0,n-1] = '+W[0][n-1];\n  }\n  function randomise(){\n    const ALPHA='ACGU'; let s=''; for(let i=0;i<16;i++) s += ALPHA[Math.floor(Math.random()*4)];\n    xIn.value = s; render();\n  }\n  xIn.addEventListener('input', render);\n  rnd.addEventListener('click', randomise);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Left: the Nussinov DP triangle $(i,j)$ with $i\\lt j$, coloured by $W_{ij}$ (deeper cyan = more pairs achievable in $x[i..j]$). Yellow dots mark base-pairs in one optimal traceback. Right: the dot-bracket secondary-structure string and the lower-triangular dot plot of $W$. Watson–Crick + wobble pairs are allowed."
+            "widgetId": "w-mol-fold",
+            "title": "Fold the strand",
+            "hint": "tap two letters that fit to connect them; tap a pair again to remove it",
+            "figure": "fold"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-rna"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Let $W_{ij}$ be the largest number of pairs for the part of the strand from the letter $i$ to the letter $j$. For parts with fewer than five letters it is $0$, also for the empty part.</p>\n<div class=\"ok\"><strong>Theorem (Nussinov and others 1978).</strong> For $j\\ge i+4$ <p style=\"text-align:center\">$\\displaystyle W_{ij}=\\max\\Bigl(W_{i+1,j},\\ \\max_k\\bigl(1+W_{i+1,k-1}+W_{k+1,j}\\bigr)\\Bigr),$</p> where $k$ runs over the letters from $i+4$ to $j$ that fit to the letter $i$.</div>\n<p><strong>Proof.</strong> Either the letter $i$ has no partner. Then all pairs lie in the part from $i+1$ to $j$. Or it has a partner $k$. No line crosses the line from $i$ to $k$. So each other pair lies completely between them, or completely after $k$. The two parts can be chosen independently, and each should be as good as possible. $\\square$</p>\n<p>One computes short parts first and then longer ones. There are about $\\frac{n^2}2$ parts, and for each one at most $n$ values of $k$. So the work grows like $n^3$. The condition that lines do not cross is what makes the parts independent. Real RNA sometimes has crossings. If all of them are allowed, the problem becomes very hard for a realistic energy.</p>\n<h3>From pairs to energy</h3>\n<p>To count pairs is too simple. What holds a strand together is mostly that pairs lie directly on top of each other, and loops cost something. For such parts the energies have been measured. M. Zuker and P. Stiegler (1981) used a similar table to find the structure with the lowest energy.</p>\n<p>But a molecule in warm water does not stay in one form. In equilibrium a structure with the energy $E$ has a probability proportional to $e^{-E/RT}$, where $T$ is the temperature and $R$ a constant. We need the sum of these numbers over all structures.</p>\n<div class=\"ok\"><strong>Theorem (after McCaskill 1990).</strong> Suppose for simplicity that each pair $(i,k)$ has its own energy $E_{ik}$, and that the energies are added. Let $Z_{ij}$ be the sum of $e^{-E/RT}$ over all structures of the part from $i$ to $j$. Then $Z_{ij}=1$ for parts with fewer than five letters, and otherwise <p style=\"text-align:center\">$\\displaystyle Z_{ij}=Z_{i+1,j}+\\sum_ke^{-E_{ik}/RT}\\,Z_{i+1,k-1}\\,Z_{k+1,j}.$</p></div>\n<p><strong>Proof.</strong> Each structure is counted exactly once: in the first term if the letter $i$ is alone, and otherwise in the term for its partner $k$. The energies of the two parts add up, so the factors are multiplied, and the sum over all choices becomes a product of two sums. $\\square$</p>\n<p><strong>Example.</strong> Suppose that all letters fit to each other. With five letters there are two structures: no pair, or the pair of the first and the last letter. If we put $E=0$, the formula counts the structures: $Z=1+1=2$.</p>\n<p>From such sums one gets the probability of each single pair. This often says more than the best structure alone: some pairs are almost certain, and others are only one of many possibilities.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -456,7 +344,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -465,59 +357,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"protein\">\n<h2>7. Protein contact maps and coevolution</h2>\n\n<p>A protein of length $L$ folds into a $3$D structure; its <strong>contact map</strong> is the $L\\times L$ symmetric Boolean matrix $C_{ij} = \\mathbf{1}[d(C_\\alpha^i, C_\\alpha^j) \\le 8\\,\\mathrm{\\AA}]$. A typical globular protein has $\\sim 4L$ contacts — the matrix is sparse, with $\\sim 4\\%$ of upper-triangle entries non-zero — and the contact pattern (with sequence) determines the fold up to bond-rotation degrees of freedom.</p>\n\n<p>Predicting contacts from sequence alone was a graveyard problem until <strong>coevolutionary analysis</strong> on deep multiple sequence alignments worked. The intuition: residues that interact physically co-vary in evolution — a substitution at one is more likely to be tolerated when paired with a complementary substitution at the other.</p>\n\n<p>The first signal-extraction method was just mutual information $I(x_i;x_j)$ between alignment columns. But MI conflates <em>direct</em> couplings with <em>indirect</em> ones — if $i$ couples to $k$ and $k$ couples to $j$, then $i$ and $j$ are correlated without touching. <strong>Direct coupling analysis</strong> (DCA) fixes this by fitting a Potts model</p>\n\n<p style=\"text-align:center\">$P(x_1,\\dots,x_L) \\;\\propto\\; \\exp\\!\\Bigl(\\sum_i h_i(x_i) + \\sum_{i&lt;j} J_{ij}(x_i, x_j)\\Bigr)$</p>\n\n<p>to the column-frequency statistics of the alignment, by pseudo-likelihood or mean-field inversion of the covariance matrix. The Frobenius norm $\\|J_{ij}\\|_F$ then ranks contacts; with an MSA of $\\gtrsim 5L$ effective sequences and the correct reweighting for phylogenetic redundancy, top-$L$ DCA predictions hit $\\sim 60{-}80\\%$ accuracy on monomeric proteins.</p>\n\n<p>The Anfinsen hypothesis (a protein's sequence determines its structure as the global free-energy minimum) frames folding as the optimisation problem $\\min_{\\mathrm{conformation}} G$. The exact landscape has a corresponding non-convex optimisation with $\\sim 3L$ degrees of freedom and an exponentially complex set of local minima — Levinthal's paradox. Practical solutions are now driven by <strong>AlphaFold</strong>'s geometric attention transformer, whose input features are the DCA-style MSA covariation and whose output is iteratively refined atom coordinates. The math underneath is invariant point attention on an $\\mathrm{SE}(3)$-equivariant representation — geometric deep learning meets statistical mechanics meets graph algorithms.</p>\n\n"
+          "html": "<section id=\"protein\">\n<h2>7. Contacts in a protein</h2>\n<p>A protein is a chain of amino acids that folds into a shape in space. Two places that are far apart in the chain can touch. If one of them changes in evolution, the other one often has to change too, or the protein stops working. So we write many related proteins below each other and look for columns that change together. Is this enough to find the contacts?</p>\n<p>In the figure there are three places $i,k,j$, each with only two possible letters, written as $1$ and $-1$. You choose how strongly they act on each other.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "gene-planes",
           "params": {
-            "widgetId": "w-prot",
-            "title": "Toy contact map + coevolution signal",
-            "hint": "toggle direct/indirect coupling · watch MI vs $|J|$ disagree",
-            "controls": [
-              {
-                "type": "select",
-                "id": "pr-mode",
-                "label": "signal:",
-                "optionsHtml": "\n      <option value=\"direct\">direct couplings only (true contacts)</option>\n      <option value=\"chain\">chain $i\\!-\\!k\\!-\\!j$ (indirect contamination)</option>\n      <option value=\"both\">both</option>\n    "
-              },
-              {
-                "type": "slider",
-                "id": "pr-J",
-                "label": "coupling strength $|J|$: <span id=\"pr-Jv\">0.80</span>",
-                "min": 0.1,
-                "max": "2.0",
-                "value": 0.8,
-                "format": "separate",
-                "step": 0.1
-              }
-            ],
-            "svg": {
-              "id": "pr-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Toy contact map with mutual information and direct coupling signals"
-            },
-            "readout": {
-              "id": "pr-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const sel=$('#pr-mode'), JSl=$('#pr-J'), Jv=$('#pr-Jv'), svg=$('#pr-svg'), out=$('#pr-out');\n  const L = 16;\n  // planted contacts (chosen so a triangle 0-1-2 exists to make the chain artefact visible)\n  const truePairs = [[0,1],[1,2],[3,5],[6,7],[8,11],[9,10],[12,14],[13,15],[2,9],[4,7]];\n  function buildCov(mode, Jmag){\n    // Build a synthetic \"covariance\" matrix in which:\n    //   - Direct pairs have covariance ~ Jmag.\n    //   - Indirect chain pairs i-k-j inherit covariance ~ Jmag^2 if (i,k) and (k,j) are both direct.\n    //   - Independent residues are ~ noise.\n    const Sigma = Array.from({length:L}, () => new Float32Array(L));\n    for(let i=0;i<L;i++) Sigma[i][i] = 1;\n    const isDirect = Array.from({length:L}, () => new Uint8Array(L));\n    for(const [i,j] of truePairs){ isDirect[i][j]=1; isDirect[j][i]=1; }\n    if(mode!=='chain'){\n      for(let i=0;i<L;i++) for(let j=0;j<L;j++) if(isDirect[i][j]) Sigma[i][j] = Jmag;\n    }\n    if(mode!=='direct'){\n      // chain contamination: if both (i,k) and (k,j) are direct, add Jmag^2 to (i,j)\n      for(let i=0;i<L;i++) for(let j=0;j<L;j++){\n        if(i===j || isDirect[i][j]) continue;\n        for(let k=0;k<L;k++){\n          if(k===i||k===j) continue;\n          if(isDirect[i][k] && isDirect[k][j]){\n            Sigma[i][j] = Math.max(Sigma[i][j], Jmag*Jmag*0.7);\n          }\n        }\n      }\n    }\n    // tiny noise so the matrix is invertible\n    for(let i=0;i<L;i++) for(let j=0;j<L;j++) if(i!==j) Sigma[i][j] += 0.01*(Math.random()-0.5);\n    // mutual information proxy: |Sigma_{ij}|\n    const MI = Array.from({length:L}, (_,i)=> Array.from({length:L}, (_,j)=> Math.abs(Sigma[i][j])));\n    // DCA recovery proxy: only nonzero where there's a *direct* pair\n    const Jrec = Array.from({length:L}, () => new Float32Array(L));\n    if(mode!=='chain'){\n      for(let i=0;i<L;i++) for(let j=0;j<L;j++) if(isDirect[i][j]) Jrec[i][j] = Jmag;\n    }\n    return {Sigma, MI, Jrec, isDirect};\n  }\n  function render(){\n    const mode = sel.value, Jmag = +JSl.value;\n    Jv.textContent = Jmag.toFixed(2);\n    const {MI, Jrec, isDirect} = buildCov(mode, Jmag);\n    svg.innerHTML='';\n    const titles = ['true contacts', 'mutual information $|\\\\Sigma_{ij}|$', 'recovered $|J_{ij}|$ (DCA)'];\n    const data = [isDirect, MI, Jrec];\n    const sz = 14, gap = 36;\n    for(let panel=0;panel<3;panel++){\n      const x0 = 30 + panel*(L*sz + gap);\n      const y0 = 50;\n      const M = data[panel];\n      let maxV = 0;\n      for(let i=0;i<L;i++) for(let j=0;j<L;j++) if(i!==j && M[i][j]>maxV) maxV = M[i][j];\n      if(maxV===0) maxV = 1;\n      for(let i=0;i<L;i++) for(let j=0;j<L;j++){\n        const v = M[i][j];\n        let fill='var(--panel2)'; let alpha=1;\n        if(i===j){ fill='var(--line)'; }\n        else if(panel===0 && isDirect[i][j]){ fill='var(--yellow)'; }\n        else if(panel>0){\n          const a = v/maxV;\n          if(a<0.01){ fill='var(--panel2)'; }\n          else if(panel===1){ fill='var(--pink)'; alpha = a; }\n          else { fill='var(--cyan)'; alpha = a; }\n        }\n        svg.appendChild(SVG('rect',{x:x0+j*sz, y:y0+i*sz, width:sz-1, height:sz-1,\n          fill, opacity:alpha, stroke:'var(--line)','stroke-width':0.3}));\n      }\n      const t = SVG('text',{x: x0 + L*sz/2, y: y0 - 12,'text-anchor':'middle','font-size':12, fill:'var(--ink)'});\n      t.textContent = titles[panel].replace(/[\\\\$]/g,''); svg.appendChild(t);\n    }\n    // count chain artefacts in MI\n    let chainArtefacts = 0;\n    if(mode!=='direct'){\n      for(let i=0;i<L;i++) for(let j=i+1;j<L;j++){\n        if(isDirect[i][j]) continue;\n        for(let k=0;k<L;k++){\n          if(k===i||k===j) continue;\n          if(isDirect[i][k] && isDirect[k][j]){ chainArtefacts++; break; }\n        }\n      }\n    }\n    out.textContent =\n      'sequence length L     = '+L+'\\n'+\n      'planted direct pairs  = '+truePairs.length+'  (yellow squares in left panel)\\n'+\n      'mode                  = '+mode+'\\n'+\n      'chain artefacts in MI = '+chainArtefacts+'  (pairs lit by MI that are NOT direct)\\n'+\n      'DCA |J| recovery      = removes chain artefacts — only direct pairs survive.';\n  }\n  sel.addEventListener('change', render);\n  JSl.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Toy protein of length $L=16$ with a planted set of direct contacts (highlighted yellow on the left). The middle panel shows what naive mutual information detects: it lights up the direct contacts plus any chain $i\\!-\\!k\\!-\\!j$ as a third (spurious) pair. The right panel shows the recovered $|J|$ matrix from inverse covariance, which removes the chain artefact. Notice how mutual information falsely flags $(0,2)$ when $(0,1)$ and $(1,2)$ are both real."
+            "widgetId": "w-mol-couple",
+            "title": "Touching or only related?",
+            "hint": "set the direct couplings between the three places",
+            "figure": "couple",
+            "controls": "<div class=\"row\"><label for=\"co-a\">$i$ and $k$</label><input id=\"co-a\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"7\" aria-label=\"The coupling of i and k, from −1 to 1\"><span id=\"co-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"co-b\">$k$ and $j$</label><input id=\"co-b\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"7\" aria-label=\"The coupling of k and j, from −1 to 1\"><span id=\"co-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"co-c\">$i$ and $j$</label><input id=\"co-c\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"5\" aria-label=\"The coupling of i and j, from −1 to 1\"><span id=\"co-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-prot"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The model of the figure is this: the letters $x_i,x_k,x_j=\\pm1$ have a probability proportional to $e^{a\\,x_ix_k+b\\,x_kx_j+c\\,x_ix_j}$. A positive coupling prefers equal letters. Each letter has the mean $0$ and the variance $1$, so the correlation of $x_i$ and $x_j$ is the mean of $x_ix_j$. We write $\\tanh u=\\frac{e^u-e^{-u}}{e^u+e^{-u}}$. This is a number between $-1$ and $1$ with the sign of $u$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> With $\\alpha=\\tanh a$, $\\beta=\\tanh b$ and $\\gamma=\\tanh c$ the correlation of $x_i$ and $x_j$ is <p style=\"text-align:center\">$\\displaystyle \\frac{\\gamma+\\alpha\\beta}{1+\\alpha\\beta\\gamma}.$</p></div>\n<p><strong>Proof.</strong> For a product $y=\\pm1$ we have $e^{ay}=\\cosh a\\,(1+\\alpha y)$, where $\\cosh a=\\frac{e^a+e^{-a}}2$. So the probability is proportional to $(1+\\alpha x_ix_k)(1+\\beta x_kx_j)(1+\\gamma x_ix_j)$. We add over $x_k=\\pm1$. The terms with a single $x_k$ cancel, and $x_k^2=1$. So $2(1+\\alpha\\beta x_ix_j)(1+\\gamma x_ix_j)$ remains, and because of $(x_ix_j)^2=1$ this is $2\\bigl((1+\\alpha\\beta\\gamma)+(\\gamma+\\alpha\\beta)x_ix_j\\bigr)$. For a probability proportional to $1+ry$ the mean of $y=x_ix_j$ is $r$. $\\square$</p>\n<p>For $c=0$ the correlation is $\\alpha\\beta$, although $i$ and $j$ do not touch. And for $\\gamma=-\\alpha\\beta$ it is $0$, although they do. So one should not look at the correlations. One should look for the <em>couplings</em> that produce them.</p>\n<p><strong>Direct coupling analysis</strong> (from 2009 on) does this for a whole protein. It takes a model in which each pair of columns has a table of couplings, one number for each pair of letters. One fits these numbers to the data. The pairs with the strongest couplings are often contacts.</p>\n<p><strong>Two difficulties.</strong> There are many numbers to find. For $100$ places and $20$ letters there are $4950$ pairs with $400$ numbers each, about two million. So one needs thousands of related proteins, and one keeps the numbers small in the fit. And the proteins are not independent examples: near relatives have the same letters because of a common ancestor, not because of a contact. So one counts groups of very similar proteins less.</p>\n<h3>From contacts to shapes</h3>\n<p>C. Anfinsen showed around 1960 that a small protein can find its shape again by itself after it was unfolded. So the shape is, at least for many proteins, contained in the list of letters. But the number of possible shapes is far too large to try them all.</p>\n<p>In 2020 the program AlphaFold 2 predicted most shapes in a blind test about as well as many experiments. It takes a list of related proteins as input. But the rule from the letters to the shape is not written by hand. It is a neural network that has learned from many thousands of known shapes. In 2024 D. Hassabis and J. Jumper received a half of the Nobel prize in chemistry for this, and D. Baker the other half for the design of new proteins.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#mutual-info\">Mutual information</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -526,7 +393,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#mutual-info\">Mutual information</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -535,7 +414,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Computational molecular biology is the empirical face of finite-alphabet probability: most of its workhorses (alignment, BWT search, HMM decoding, Felsenstein pruning, RNA DP) are Bellman equations on combinatorial state spaces, and most of its inference problems are versions of MAP or marginal likelihood on a graphical model. The frontiers are (a) <em>scale</em> — exabyte-scale read alignment, whole-population coalescent inference on hundreds of thousands of genomes, ancient-DNA reconstruction — and (b) the geometric-deep-learning move on protein and RNA structure that subsumed half of the field in 2020–2024.</p>\n\n<ul>\n  <li><a href=\"./mathematical-biology.html#coalescent\">Mathematical biology — Kingman's coalescent</a> — the genealogical scaffold on which every coalescent estimator (Watterson, Tajima's $D$, $F_{ST}$) lives.</li>\n  <li><a href=\"./probability-theory.html#markov\">Probability theory — Markov chains</a> — every HMM, every substitution model, every BWT-LF traversal is a finite-state Markov chain at heart.</li>\n  <li><a href=\"./information-theory.html#mutual-info\">Information theory — mutual information</a> — naive MI on alignment columns is the baseline contact predictor; entropy of the substitution model bounds the per-site information content of a phylogeny.</li>\n  <li><a href=\"./stochastic-processes-and-martingales.html#discrete-martingales\">Stochastic processes — discrete martingales</a> — the forward and backward algorithms of an HMM are evaluations of the same conditional-expectation martingale.</li>\n  <li><a href=\"./spectral-graph-theory.html#spectral-clustering\">Spectral graph theory — spectral clustering</a> — spectral clustering on a sequence-similarity graph is the standard taxonomic-classification heuristic for novel metagenomic data.</li>\n  <li><span style=\"color:var(--mute)\">Hidden Markov models — Baum–Welch</span> <span class=\"small\">(not in the notebook yet)</span> — the EM ascent on $(a,e)$ that fits a profile HMM to a protein family.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Where this leads</h2>\n<p><strong>One idea, many tables.</strong> Alignments, hidden regions, trees and folded strands look different. But each time a large problem is divided at one place, and the parts no longer depend on each other. Then it is enough to know the answer for each part once.</p>\n<ul>\n<li><strong>Populations.</strong> The model for the family tree of gene copies, and what mutations and selection do, is on the page on <a href=\"./mathematical-biology.html\">mathematical biology</a>.</li>\n<li><strong>Trees and networks of random variables.</strong> The hidden Markov model and the tree of section 4 are special cases of <a href=\"./probabilistic-graphical-models.html\">probabilistic graphical models</a>. There, sums over all hidden values are computed by messages.</li>\n<li><strong>Information.</strong> A measure for how much one column says about another one is the <a href=\"./information-theory.html#mutual-info\">mutual information</a>. Like the correlation, it cannot tell direct from indirect.</li>\n<li><strong>Decisions step by step.</strong> The same kind of table finds the best plan for a machine or a robot. See <a href=\"./markov-decision-processes.html\">Markov decision processes</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

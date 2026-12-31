@@ -1,53 +1,45 @@
 {
   "topic": "quadratic-reciprocity",
   "title": "Quadratic reciprocity — the first deep symmetry of the primes",
-  "css": "  /* page colours beyond the shared tokens; light values on the next line */\n  :root{--qr-residue:#3d3418;--qr-residue-line:#5a4a1e;}\n  html[data-theme=\"light\"]{--qr-residue:#f6ebc8;--qr-residue-line:#d4b866;}\n  .chip{display:inline-block;min-width:2.2em;text-align:center;padding:2px 6px;\n    border-radius:4px;font-family:ui-monospace,monospace;font-size:.88rem;margin:1px}\n  .chip.qr{background:var(--qr-residue);color:var(--yellow);border:1px solid var(--qr-residue-line)}\n  .chip.nonqr{background:var(--tint-neutral);color:var(--mute);border:1px solid var(--line)}\n  .chip.neg{background:var(--bad-bg);color:var(--pink);border:1px solid var(--tint-pink-line)}\n  .chip.pos{background:var(--ok-bg);color:var(--green);border:1px solid var(--tint-green-line)}\n  .cell{display:inline-flex;align-items:center;justify-content:center;\n    width:2.4em;height:2.4em;margin:1px;border-radius:4px;\n    font-family:ui-monospace,monospace;font-size:.85rem;border:1px solid var(--line)}\n  .grid-wrap{overflow-x:auto;padding:.4rem 0}",
-  "helpers": "/* number-theory helpers (shared by widgets) */\nfunction mod(a,n){ return ((a%n)+n)%n; }\nfunction modPow(b,e,n){\n  b = mod(b,n);\n  let r = 1n, bb = BigInt(b), ee = BigInt(e), nn = BigInt(n);\n  while(ee>0n){ if(ee&1n) r = (r*bb)%nn; bb=(bb*bb)%nn; ee>>=1n; }\n  return Number(r);\n}\nfunction isPrime(n){\n  if(n<2) return false;\n  if(n<4) return true;\n  if(n%2===0) return false;\n  for(let i=3;i*i<=n;i+=2) if(n%i===0) return false;\n  return true;\n}\n// Legendre symbol (a/p), p odd prime\nfunction legendre(a,p){\n  a = mod(a,p);\n  if(a===0) return 0;\n  const r = modPow(a,(p-1)/2,p);\n  return r===1 ? 1 : -1;\n}\n// Jacobi symbol (a/n), n odd positive\nfunction jacobi(a,n){\n  a = mod(a,n);\n  let t = 1;\n  while(a!==0){\n    while(a%2===0){\n      a/=2;\n      const r = n%8;\n      if(r===3||r===5) t = -t;\n    }\n    [a,n] = [n,a];\n    if(a%4===3 && n%4===3) t = -t;\n    a = mod(a,n);\n  }\n  return n===1 ? t : 0;\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Quadratic reciprocity — the first deep symmetry of the primes</h1>\n  <p class=\"sub\">Gauss called it the <em>theorema aureum</em>. A statement about which numbers are squares modulo a prime turns out to hide a perfect symmetry between pairs of primes — and that symmetry is the prototype of every reciprocity law that follows, from Artin to Langlands.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Quadratic reciprocity</h1>\n  <p class=\"sub\">Is $29$ a square modulo $43$? We could try all numbers. But there is a surprising shortcut: we may ask instead whether $43$ is a square modulo $29$. The law behind it connects two primes that seem to have nothing to do with each other. Gauss proved it when he was eighteen, and number theorists have generalized it ever since.</p>\n</section>",
   "sections": [
     {
       "id": "question",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"question\">\n<h2>1. The question</h2>\n<p>Fix an odd prime $p$ and an integer $a$ not divisible by $p$. Ask: does the congruence\n$$ x^2 \\equiv a \\pmod p $$\nhave a solution? If yes, call $a$ a <strong>quadratic residue</strong> (QR) mod $p$; otherwise a <strong>non-residue</strong> (NR).</p>\n\n<p>For a fixed $p$, exactly half of the nonzero residues are QRs, because the squaring map $(\\mathbb{Z}/p)^\\times \\to (\\mathbb{Z}/p)^\\times$ is two-to-one onto its image — the kernel $\\{\\pm 1\\}$ has order $2$. That half of the story is easy. The hard half is the <em>reverse</em>:</p>\n\n<div class=\"note\">Fix $a$ (say $a=5$). For which primes $p$ is $a$ a QR mod $p$? Equivalently: as $p$ runs through the primes, which ones does $5$ \"belong to\"?</div>\n\n<p>Squaring is a local operation, so there is no reason to expect the answer to be describable in terms of $p$ alone. And yet — the answer depends <em>only on</em> $p \\bmod 4a$. This is the miracle we are here to unpack.</p>\n\n<h3>Hunt for the pattern</h3>\n<p>Pick a small prime $p$ and inspect the squares. The yellow entries are the QRs; the rest are non-residues (excluding $0$).</p>\n\n"
+          "html": "<section id=\"question\">\n<h2>1. Which primes make a number a square?</h2>\n<p>Let $p$ be an odd prime and $a$ an integer that is not divisible by $p$. Does the congruence</p>\n<p style=\"text-align:center\">$\\displaystyle x^2\\equiv a\\pmod p$</p>\n<p>have a solution? If yes, we say that $a$ is a <strong>square modulo $p$</strong>. The older name is quadratic residue. For example $5$ is a square modulo $11$, because $4^2=16\\equiv5$.</p>\n<p>For a fixed prime this is a finite question: we square the numbers $1,\\dots,p-1$ and look. Now we turn it around. We fix $a$ and ask: <strong>for which primes $p$ is $a$ a square modulo $p$?</strong> There are infinitely many primes, so we cannot try all of them. In the figure we sort the primes into classes modulo a number $m$, and look for a pattern. A class that contains only one of these primes has no row.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "residue-planes",
           "params": {
-            "widgetId": "w-squares",
-            "title": "Squares modulo <em>p</em>",
-            "hint": "yellow = quadratic residue",
-            "readoutId": "sq-out",
-            "bodyScript": "  const primes = [3,5,7,11,13,17,19,23,29,31];\n  const sel = $('#sq-p');\n  for(const p of primes){\n    const o = document.createElement('option');\n    o.value = p; o.textContent = String(p);\n    sel.appendChild(o);\n  }\n  sel.value = 13;\n  const grid = $('#sq-grid'), out = $('#sq-out'), cnt = $('#sq-count');\n  function render(){\n    const p = +sel.value;\n    grid.innerHTML = '';\n    const qr = new Set();\n    for(let x=1;x<p;x++) qr.add((x*x)%p);\n    // table row: x, x^2 mod p\n    const wrap = document.createElement('div');\n    wrap.innerHTML = '<div class=\"small\" style=\"color:var(--mute);margin:.2rem 0\">x on top, x² mod p below</div>';\n    const row1 = document.createElement('div'), row2 = document.createElement('div');\n    for(let x=0;x<p;x++){\n      const c1 = document.createElement('span'); c1.className='cell'; c1.textContent=x;\n      c1.style.color='var(--mute)';\n      const v = (x*x)%p;\n      const c2 = document.createElement('span'); c2.className='cell ' + (v>0 && qr.has(v)?'qr':'nonqr');\n      c2.textContent=v;\n      row1.appendChild(c1); row2.appendChild(c2);\n    }\n    wrap.appendChild(row1); wrap.appendChild(row2);\n    // also a row showing which residues are QR vs NR\n    const hdr = document.createElement('div'); hdr.className='small';\n    hdr.style.cssText='color:var(--mute);margin-top:.6rem';\n    hdr.textContent='nonzero residues colored by QR / NR:';\n    wrap.appendChild(hdr);\n    const row3 = document.createElement('div');\n    for(let r=1;r<p;r++){\n      const c = document.createElement('span');\n      c.className = 'chip ' + (qr.has(r)?'qr':'nonqr');\n      c.textContent=r;\n      row3.appendChild(c);\n    }\n    wrap.appendChild(row3);\n    grid.appendChild(wrap);\n    cnt.textContent = `${qr.size} quadratic residues out of ${p-1} nonzero classes`;\n    out.textContent = `QRs mod ${p}: { ${[...qr].sort((a,b)=>a-b).join(', ')} }`;\n  }\n  sel.addEventListener('change', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"sq-p\">prime $p$:</label>\n    <select id=\"sq-p\"></select>\n    <span class=\"small\" id=\"sq-count\"></span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"grid-wrap\" id=\"sq-grid\"></div>"
-              },
-              {
-                "kind": "readout",
-                "id": "sq-out"
-              }
-            ]
+            "widgetId": "w-qr-rows",
+            "title": "Sort the primes",
+            "hint": "choose $a$ and $m$; each point is a prime $p\\lt130$ that does not divide $2am$; blue: $a$ is a square modulo $p$; pink: it is not",
+            "figure": "rows",
+            "controls": "<div class=\"row\" id=\"qa-a\" role=\"group\" aria-label=\"The number a\"><span class=\"small\">$a$</span><button type=\"button\" data-v=\"-1\">$-1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"-3\">$-3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\" id=\"qa-m\" role=\"group\" aria-label=\"The number m\"><span class=\"small\">$m$</span><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"8\">$8$</button><button type=\"button\" data-v=\"12\">$12$</button><button type=\"button\" data-v=\"20\">$20$</button><button type=\"button\" data-v=\"28\">$28$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-squares"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<p>For each $a$ in the figure there is an $m$ for which every class has only one colour, and $m=4|a|$ always works. This is very strange. The equation $x^2\\equiv a$ is about the arithmetic modulo $p$. Why should its answer depend only on the remainder of $p$ after division by $4a$?</p>\n<p>Euler found this pattern by examples and could not prove it. The proof is the goal of this page.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -56,25 +48,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"multiplicative-group-mod-p\">\n<h2>2. The multiplicative group $(\\mathbb{Z}/p)^\\times$</h2>\n<p>Before we package squareness as a sign, take stock of the arithmetic stage. For prime $p$, the nonzero residues mod $p$ form a group under multiplication: $(\\mathbb{Z}/p)^\\times = \\{1, 2, \\ldots, p-1\\}$. It has order $p-1$, every element is a unit (because $\\gcd(a,p)=1$ for $1\\le a&lt;p$), and — the key fact — it is <strong>cyclic</strong>. There exists a <em>primitive root</em> $g\\in(\\mathbb{Z}/p)^\\times$ whose powers $g, g^2, g^3, \\ldots, g^{p-1}\\equiv 1$ run through every nonzero residue exactly once.</p>\n\n<p>Cyclicity is what makes the Legendre symbol multiplicative, what makes Euler's criterion work, and what underlies every reciprocity law to follow. Visualise it on a circular dial. With $p=7$ and multiplier $a=3$ (a primitive root), the map $k \\mapsto 3k \\bmod 7$ is a single full-cycle permutation of the seven nonzero positions. Drag $a$ to any other unit (any $a$ with $\\gcd(a,7)=1$) to see another permutation; switch $n$ to a composite like $n=6$ and pick a non-unit such as $a=2$, and watch the orbit collapse onto a proper subset — exactly the failure mode that primality rules out.</p>\n\n"
+          "html": "<section id=\"multiplicative-group-mod-p\">\n<h2>2. The numbers modulo a prime</h2>\n<p>The integers modulo $p$ form a field $\\mathbb F_p$ with $p$ elements: each $a\\ne0$ is invertible, that is, there is a $b$ with $ab\\equiv1$. So the numbers $1,\\dots,p-1$ form a <a href=\"./algebra.html#cosets\">group</a> under multiplication, which we write as $\\mathbb F_p^\\times$. It has $p-1$ elements.</p>\n<p>The <strong>order</strong> of $g$ is the smallest $k\\ge1$ with $g^k\\equiv1$. The powers of $g$ form a subgroup with $k$ elements, so by the theorem of Lagrange $k$ divides $p-1$. In particular we get <strong>Fermat's little theorem</strong>:</p>\n<p style=\"text-align:center\">$\\displaystyle a^{p-1}\\equiv1\\pmod p\\qquad\\text{if }p\\nmid a .$</p>\n<p>In the figure we follow the powers of $g$. Can they reach all numbers?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "modular-arithmetic-clock",
+          "slug": "residue-planes",
           "params": {
-            "widgetId": "w-mod-mult-clock",
-            "title": "Multiplication on the mod-7 clock",
-            "hint": "drag a — when gcd(a,7)=1 the orbit visits every nonzero residue",
-            "kind": "multiplication",
-            "params": {
-              "n": 7,
-              "a": 3
-            }
+            "widgetId": "w-qr-wheel",
+            "title": "The path of the powers",
+            "hint": "choose $p$ and $g$; the arrows lead from $1$ to $g$, $g^2$, $g^3$ and so on",
+            "figure": "wheel",
+            "controls": "<div class=\"row\" id=\"qb-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"13\">$13$</button><button type=\"button\" data-v=\"17\">$17$</button><button type=\"button\" data-v=\"19\">$19$</button></div><div class=\"row\"><label for=\"qb-g\">$g$</label><input id=\"qb-g\" type=\"range\" min=\"2\" max=\"12\" step=\"1\" value=\"3\" aria-label=\"The number g\"><span id=\"qb-g-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mod-mult-clock"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For each prime $p$ there is a number $g$ whose powers $1,g,g^2,\\dots,g^{p-2}$ are all elements of $\\mathbb F_p^\\times$. In other words, the group is cyclic. Such a $g$ is called a <strong>primitive root</strong> modulo $p$.</div>\n<p><strong>Proof.</strong> Let $d$ be a divisor of $p-1$, and suppose that there is an element $h$ of order $d$. Its powers $1,h,\\dots,h^{d-1}$ are $d$ different solutions of $X^d=1$. A polynomial of degree $d$ over a field has at most $d$ roots, so these are all solutions. Hence each element of order $d$ is a power $h^k$, and it has the order $d$ exactly if $k$ and $d$ are coprime. So there are either $0$ or $\\varphi(d)$ elements of order $d$, where $\\varphi(d)$ is the number of $k\\in\\{1,\\dots,d\\}$ that are coprime to $d$.</p>\n<p>Every element has some order, so we get $p-1$ if we add the numbers of elements over all $d$. But also $\\sum_{d\\mid p-1}\\varphi(d)=p-1$: sort the fractions $\\frac1{p-1},\\dots,\\frac{p-1}{p-1}$ by their denominators in lowest terms. So the number is never $0$, and there are $\\varphi(p-1)\\ge1$ elements of order $p-1$. $\\square$</p>\n<p>The proof works for every finite field: its group of nonzero elements is cyclic.</p>\n<p><strong>Consequence.</strong> The squares are exactly the even powers of $g$. For $x=g^k$ we have $x^2=g^{2k}$. In the other direction an odd power is not a square, because $g^{2k}\\equiv g^i$ means that $p-1$ divides $2k-i$, and $p-1$ is even. So <strong>exactly half</strong> of the numbers $1,\\dots,p-1$ are squares.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "multiplicative-group-mod-p",
+          "html": "<div class=\"quiz\" data-concept=\"multiplicative-group-mod-p\"></div>"
         },
         {
           "type": "raw",
@@ -94,16 +100,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "multiplicative-group-mod-p",
-          "html": "<div class=\"quiz\" data-concept=\"multiplicative-group-mod-p\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -112,44 +113,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"legendre\">\n<h2>3. The Legendre symbol</h2>\n<p>Package the answer as a sign. For odd prime $p$ and $a\\in\\mathbb{Z}$ with $\\gcd(a,p)=1$, define the <strong>Legendre symbol</strong>\n$$\n\\left(\\frac{a}{p}\\right) = \\begin{cases} +1 & a\\text{ is a QR mod }p,\\\\ -1 & a\\text{ is a NR mod }p. \\end{cases}\n$$\nExtend by $\\left(\\frac{a}{p}\\right)=0$ when $p\\mid a$.</p>\n\n<h3>Multiplicativity</h3>\n<p>The map $a\\mapsto \\left(\\tfrac{a}{p}\\right)$ is a homomorphism\n$(\\mathbb{Z}/p)^\\times \\to \\{\\pm 1\\}$. Concretely\n$$ \\left(\\frac{ab}{p}\\right) = \\left(\\frac{a}{p}\\right)\\left(\\frac{b}{p}\\right). $$\nProof: $(\\mathbb{Z}/p)^\\times$ is cyclic, say with generator $g$. Squares are even powers of $g$. Write $a=g^i$, $b=g^j$; then $ab=g^{i+j}$ is a square iff $i+j$ is even, iff $i$ and $j$ have the same parity — matching the sign product.</p>\n\n<h3>Euler's criterion</h3>\n<div class=\"note\"><strong>Euler's criterion.</strong> For odd prime $p$ and $\\gcd(a,p)=1$,\n$$ a^{(p-1)/2} \\equiv \\left(\\frac{a}{p}\\right) \\pmod p. $$</div>\n\n<p>Proof. By Fermat $a^{p-1}\\equiv 1$, so $a^{(p-1)/2}\\equiv \\pm 1$. If $a=x^2$ then $a^{(p-1)/2}=x^{p-1}\\equiv 1$. For the converse, the polynomial $X^{(p-1)/2}-1$ has at most $(p-1)/2$ roots in the field $\\mathbb{F}_p$, and the $(p-1)/2$ QRs are already roots — so the NRs cannot be, and hit $-1$ instead.</p>\n\n<p>This gives a polynomial-time test: compute $a^{(p-1)/2} \\bmod p$ by repeated squaring. The widget below walks through the exponentiation.</p>\n\n"
+          "html": "<section id=\"legendre\">\n<h2>3. The Legendre symbol</h2>\n<p>We write the answer to our question as a sign.</p>\n<div class=\"ok\"><strong>Definition.</strong> For an odd prime $p$ and an integer $a$ the <strong>Legendre symbol</strong> is\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{a}{p}\\Bigr)=\\begin{cases}1&\\text{if }p\\nmid a\\text{ and }a\\text{ is a square modulo }p,\\\\-1&\\text{if }a\\text{ is not a square modulo }p,\\\\0&\\text{if }p\\mid a.\\end{cases}$</p></div>\n<p>It is not a fraction, although it looks like one. The congruence $x^2\\equiv a$ has exactly $1+\\Bigl(\\frac{a}{p}\\Bigr)$ solutions modulo $p$: with $x$ also $-x$ is a solution. In the figure you see them as points on a line. What happens if we multiply two numbers that are not squares?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "residue-planes",
           "params": {
-            "widgetId": "w-euler",
-            "title": "Euler's criterion by fast exponentiation",
-            "hint": "compute $a^{(p-1)/2} \\bmod p$",
-            "readoutId": "eu-out",
-            "bodyScript": "  const aI = $('#eu-a'), pI = $('#eu-p'), out = $('#eu-out');\n  function run(){\n    const a = parseInt(aI.value), p = parseInt(pI.value);\n    if(!Number.isFinite(a) || !Number.isFinite(p)){ out.textContent='enter integers'; return; }\n    if(p<3 || !isPrime(p)){ out.textContent=`${p} is not an odd prime`; return; }\n    if(p%2===0){ out.textContent='p must be odd'; return; }\n    if(mod(a,p)===0){ out.textContent=`a ≡ 0 (mod p), so (a/p)=0`; return; }\n    const e = (p-1)/2;\n    const lines = [];\n    lines.push(`goal: a^((p-1)/2) = ${mod(a,p)}^${e}  (mod ${p})`);\n    // binary expansion of e\n    const bits = e.toString(2);\n    lines.push(`exponent ${e} = (${bits})_2`);\n    let r = 1n, base = BigInt(mod(a,p)), P = BigInt(p);\n    // left-to-right square-and-multiply\n    for(let i=0;i<bits.length;i++){\n      r = (r*r)%P;\n      lines.push(`  square → ${r}`);\n      if(bits[i]==='1'){\n        r = (r*base)%P;\n        lines.push(`  bit 1: multiply by ${base} → ${r}`);\n      }\n    }\n    const val = Number(r);\n    const sym = val===1 ? +1 : (val===p-1 ? -1 : 0);\n    lines.push('');\n    lines.push(`result: ${val}  ≡  ${val===p-1?'-1':val}  (mod ${p})`);\n    lines.push(`(${a}/${p}) = ${sym>0?'+1':(sym<0?'-1':0)}   →  ${a} ${sym>0?'IS':'is NOT'} a QR mod ${p}`);\n    out.textContent = lines.join('\\n');\n  }\n  aI.addEventListener('input', run); pI.addEventListener('input', run);\n  run();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"eu-a\">$a =$</label><input id=\"eu-a\" type=\"number\" value=\"5\" style=\"width:5em\">\n    <label for=\"eu-p\">$p =$</label><input id=\"eu-p\" type=\"number\" value=\"41\" style=\"width:6em\">\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "eu-out"
-              }
-            ]
+            "widgetId": "w-qr-squares",
+            "title": "Squares as heights",
+            "hint": "choose $p$ and drag the yellow line $a$ and the violet line $b$; blue points: $x$ and the remainder of $x^2$; dashed: the height of $ab$",
+            "figure": "squares",
+            "controls": "<div class=\"row\" id=\"qc-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-euler"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirichlet-series-euler-products.html#dir\">Dirichlet series and Euler products</a> · Dirichlet characters and L-series</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#binary-forms-basics\">Quadratic forms &amp; genus theory</a> · Binary quadratic forms</div>\n    <div><a href=\"./quadratic-reciprocity.html#gauss-lemma\">Quadratic reciprocity</a> · Gauss's lemma</div>\n    <div><a href=\"./quadratic-reciprocity.html#supplementary\">Quadratic reciprocity</a> · Supplementary laws</div>\n    <div><a href=\"./sato-tate.html#measure\">Sato–Tate</a> · The Sato–Tate measure</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $p$ be an odd prime. For all integers $a$ and $b$\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{ab}{p}\\Bigr)=\\Bigl(\\frac{a}{p}\\Bigr)\\Bigl(\\frac{b}{p}\\Bigr)\\qquad\\text{and}\\qquad\\Bigl(\\frac{a}{p}\\Bigr)\\equiv a^{\\frac{p-1}2}\\pmod p .$</p>\nThe first formula says that the symbol is <strong>multiplicative</strong>. The second one is called <strong>Euler's criterion</strong>.</div>\n<p><strong>Proof.</strong> If $p$ divides $a$ or $b$, then everything is $0$. Otherwise let $g$ be a primitive root and $a\\equiv g^i$, $b\\equiv g^j$. By section 2 the symbol of $a$ is $(-1)^i$, that of $b$ is $(-1)^j$, and that of $ab$ is $(-1)^{i+j}$. For the second formula let $h=g^{(p-1)/2}$. Then $h^2\\equiv1$ and $h\\not\\equiv1$, so $h\\equiv-1$, because $X^2=1$ has only the solutions $\\pm1$ in a field. Hence $a^{(p-1)/2}\\equiv h^i\\equiv(-1)^i$. $\\square$</p>\n<p><strong>Example.</strong> Is $3$ a square modulo $31$? We need $3^{15}$. From $3^3=27\\equiv-4$ we get $3^6\\equiv16$ and $3^{12}\\equiv256\\equiv8$, so $3^{15}\\equiv8\\cdot(-4)=-32\\equiv-1$. So $3$ is not a square modulo $31$.</p>\n<p>By repeated squaring a computer can do this for primes with hundreds of digits. But the criterion treats one prime at a time. It does not explain the pattern of section 1.</p>\n<p>By the first formula it is enough to know the symbols of $-1$, of $2$ and of the odd primes, since every integer is a product of these.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -158,7 +149,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./dirichlet-series-euler-products.html#dir\">Dirichlet series and Euler products</a> · Dirichlet characters and L-series</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#binary-forms-basics\">Quadratic forms &amp; genus theory</a> · Binary quadratic forms</div>\n    <div><a href=\"./quadratic-reciprocity.html#gauss-lemma\">Quadratic reciprocity</a> · Gauss's lemma</div>\n    <div><a href=\"./quadratic-reciprocity.html#supplementary\">Quadratic reciprocity</a> · Supplementary laws</div>\n    <div><a href=\"./sato-tate.html#measure\">Sato–Tate</a> · The Sato–Tate measure</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -167,7 +170,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"supplementary\">\n<h2>4. The supplementary laws</h2>\n<p>Multiplicativity reduces any Legendre symbol to a product of symbols $\\left(\\tfrac{-1}{p}\\right)$, $\\left(\\tfrac{2}{p}\\right)$, and $\\left(\\tfrac{q}{p}\\right)$ for odd primes $q$. Reciprocity will handle the last kind. The first two are the <em>supplementary laws</em>:</p>\n\n<div class=\"note\">\n<strong>First supplement.</strong> $\\displaystyle \\left(\\frac{-1}{p}\\right) = (-1)^{(p-1)/2} = \\begin{cases} +1 & p\\equiv 1\\pmod 4,\\\\ -1 & p\\equiv 3\\pmod 4. \\end{cases}$\n</div>\n\n<p>Proof: by Euler, $\\left(\\tfrac{-1}{p}\\right) \\equiv (-1)^{(p-1)/2}$; both sides are $\\pm 1$, so they are equal as integers.</p>\n\n<div class=\"note\">\n<strong>Second supplement.</strong> $\\displaystyle \\left(\\frac{2}{p}\\right) = (-1)^{(p^2-1)/8} = \\begin{cases} +1 & p\\equiv \\pm 1\\pmod 8,\\\\ -1 & p\\equiv \\pm 3\\pmod 8. \\end{cases}$\n</div>\n\n<p>This one is proved by Gauss's lemma (next section) applied to $a=2$: count how many of $\\{2,4,6,\\ldots,p-1\\}$ reduce to the \"upper half\" $\\{(p+1)/2,\\ldots,p-1\\}$ mod $p$, and read off the sign. The count turns out to be $\\lfloor (p+1)/4 \\rfloor$ — equivalently $\\lfloor p/4\\rfloor$ when $p\\equiv 1\\pmod 4$ and $\\lfloor p/4\\rfloor + 1$ when $p\\equiv 3\\pmod 4$ — and its parity matches $(p^2-1)/8$, giving the displayed sign.</p>\n\n<p>Together with multiplicativity, these let us handle $-1$ and $2$ with a single glance at $p \\bmod 8$.</p>\n"
+          "html": "<section id=\"supplementary\">\n<h2>4. The numbers −1 and 2</h2>\n<p>For $a=-1$ Euler's criterion gives the answer at once: the symbol is $(-1)^{(p-1)/2}$. There is also a picture for it. We put the numbers $1,\\dots,p-1$ on a circle, in the order $1,g,g^2,\\dots$ of the powers of a primitive root. Then squaring doubles the angle. The number $-1=g^{(p-1)/2}$ lies opposite to $1$, so a square root of $-1$ must lie at a quarter of the circle.</p>\n<p>In the same picture we find a square root of $2$. If $x$ lies at an eighth of the circle, then $x^4=-1$, so $x^{-2}=-x^2$ and</p>\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(x+\\frac1x\\Bigr)^2=x^2+2+\\frac1{x^2}=2 .$</p>\n<p>In the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> this is the equation $2\\cos45^\\circ=\\sqrt2$.</p>"
         },
         {
           "type": "raw",
@@ -175,20 +178,26 @@
         },
         {
           "type": "widget",
-          "slug": "quad-recip-supplementary",
+          "slug": "residue-planes",
           "params": {
-            "widgetId": "w-qr-supp",
-            "title": "The two supplementary laws",
-            "hint": "Slide p; (−1/p) depends on p mod 4, (2/p) on p mod 8 — checked against the squares."
+            "widgetId": "w-qr-roots",
+            "title": "A quarter and an eighth of the circle",
+            "hint": "choose $p$ and $x$; the numbers stand in the order of the powers of a primitive root; yellow: $x$; blue: $x^2$; pink: $-1$",
+            "figure": "roots",
+            "controls": "<div class=\"row\" id=\"qd-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button><button type=\"button\" data-v=\"17\">$17$</button><button type=\"button\" data-v=\"23\">$23$</button></div><div class=\"row\"><label for=\"qd-x\">$x$</label><input id=\"qd-x\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"3\" aria-label=\"The number x\"><span id=\"qd-x-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-qr-supp"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (the two supplementary laws).</strong> For each odd prime $p$\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{-1}{p}\\Bigr)=(-1)^{\\frac{p-1}2}=\\begin{cases}1&p\\equiv1\\bmod4,\\\\-1&p\\equiv3\\bmod4,\\end{cases}$</p>\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{2}{p}\\Bigr)=(-1)^{\\frac{p^2-1}8}=\\begin{cases}1&p\\equiv\\pm1\\bmod8,\\\\-1&p\\equiv\\pm3\\bmod8.\\end{cases}$</p></div>\n<p><strong>Proof of the second law.</strong> An eighth of the circle exists in $\\mathbb F_p$ only if $8$ divides $p-1$. So we go to the larger field $F$ with $p^2$ elements. The number $p^2-1=(p-1)(p+1)$ is always divisible by $8$, and the group $F^\\times$ is cyclic. So there is a $\\zeta\\in F$ of order $8$, with $\\zeta^4=-1$. Let $y=\\zeta+\\zeta^{-1}$. As above $y^2=2$, so the square roots of $2$ in $F$ are $\\pm y$, and $2$ is a square modulo $p$ exactly if $y$ lies in $\\mathbb F_p$.</p>\n<p>The elements of $\\mathbb F_p$ are the solutions of $X^p=X$ in $F$: they are solutions by Fermat, and there are at most $p$ solutions. In $F$ we have $(u+v)^p=u^p+v^p$, because the other binomial coefficients are divisible by $p$. So $y^p=\\zeta^p+\\zeta^{-p}$. If $p\\equiv\\pm1\\bmod8$, this is $y$. If $p\\equiv\\pm3\\bmod8$, it is $\\zeta^3+\\zeta^{-3}=-\\zeta^{-1}-\\zeta=-y\\ne y$. $\\square$</p>\n<p><strong>Application.</strong> There are infinitely many primes $p\\equiv1\\bmod4$. For $n\\ge2$ let $p$ be a prime divisor of $(n!)^2+1$. Then $p\\gt n$, because no number up to $n$ divides it. And $-1$ is a square modulo $p$, so $p\\equiv1\\bmod4$. This number $-1$ also decides which primes are <a href=\"./additive-number-theory.html#twosq\">sums of two squares</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -205,7 +214,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -214,35 +227,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gauss-lemma\">\n<h2>5. Gauss's lemma</h2>\n<p>This is the combinatorial lever that lifts Euler's criterion to a form where reciprocity becomes visible. Fix odd prime $p$ and $a$ with $\\gcd(a,p)=1$. Consider the set\n$$ S = \\{a, 2a, 3a, \\ldots, \\tfrac{p-1}{2}a\\} \\pmod p. $$\nReduce each element to its representative in $\\{1,2,\\ldots,p-1\\}$, and let $\\mu$ be the number of them that land in the <em>upper half</em> $\\{(p+1)/2, \\ldots, p-1\\}$.</p>\n\n<div class=\"note\"><strong>Gauss's lemma.</strong> $\\displaystyle \\left(\\frac{a}{p}\\right) = (-1)^\\mu.$</div>\n\n<p>Sketch: reflect each upper-half residue $r$ to its negative $p-r$. The resulting set is exactly $\\{1,2,\\ldots,(p-1)/2\\}$ — so\n$$ \\prod_{j=1}^{(p-1)/2} ja \\equiv (-1)^\\mu \\prod_{j=1}^{(p-1)/2} j \\pmod p, $$\nwhich after cancelling factorials gives $a^{(p-1)/2} \\equiv (-1)^\\mu \\pmod p$, and Euler finishes the job.</p>\n\n<p>The widget below reveals $\\mu$ graphically. The circles are the residues $ja \\bmod p$ for $j=1,\\ldots,(p-1)/2$; red markers are in the upper half, so they contribute a $-1$.</p>\n\n"
+          "html": "<section id=\"gauss-lemma\">\n<h2>5. Gauss's lemma</h2>\n<p>For the other primes we need a new idea: we <em>count</em>. Take the multiples $a,2a,3a,\\dots,\\frac{p-1}2a$ and reduce each of them modulo $p$ to a number between $1$ and $p-1$. Some of them lie in the lower half, below $\\frac p2$, and some in the upper half. We reflect each $r$ in the upper half to $p-r$. Which numbers do we get?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-gauss",
-          "slug": "clickable-diagram",
+          "slug": "residue-planes",
           "params": {
-            "interaction": "svg-diagram",
-            "widgetId": "w-gauss",
-            "title": "Gauss's lemma visualizer",
-            "hint": "count the red lattice dots",
-            "svgId": "gl-svg",
-            "svgViewBox": "0 0 820 190",
-            "svgWidthAttr": "820",
-            "svgHeightAttr": "190",
-            "svgTitle": "Gauss&#39;s lemma visualizer",
-            "outputId": "gl-out",
-            "layout": "controls-first",
-            "controlsLiteral": "    <label for=\"gl-p\">$p =$</label>\n    <select id=\"gl-p\"></select>\n    <label for=\"gl-a\">$a =$</label>\n    <input id=\"gl-a\" type=\"number\" value=\"3\" style=\"width:5em\">",
-            "scriptBodyLiteral": "(function(){\n  const primes = [5,7,11,13,17,19,23,29,31,37,41,43,47];\n  const sel = $('#gl-p');\n  for(const p of primes){\n    const o = document.createElement('option');\n    o.value=p; o.textContent=String(p); sel.appendChild(o);\n  }\n  sel.value = 17;\n  const aI = $('#gl-a'), svg = $('#gl-svg'), out = $('#gl-out');\n  function run(){\n    const p = +sel.value, a = parseInt(aI.value);\n    svg.innerHTML = '';\n    if(!Number.isFinite(a) || mod(a,p)===0){\n      out.textContent='pick a with gcd(a,p)=1'; return;\n    }\n    const W = 820, H = 190;\n    const margin = 40;\n    const axisY = 110;\n    const x0 = margin, x1 = W-margin;\n    // draw axis\n    const ax = SVG('line',{x1:x0,y1:axisY,x2:x1,y2:axisY,\n      stroke:'var(--mute)','stroke-width':1});\n    svg.appendChild(ax);\n    // tick marks at 0..p\n    for(let k=0;k<=p;k++){\n      const x = x0 + (x1-x0)*k/p;\n      const t = SVG('line',{x1:x,y1:axisY-3,x2:x,y2:axisY+3,stroke:'var(--mute)','stroke-width':1});\n      svg.appendChild(t);\n      if(k===0 || k===p || k===(p-1)/2 || k===(p+1)/2){\n        const lab = SVG('text',{x, y:axisY+18,'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n        lab.textContent = (k===(p-1)/2)? '(p-1)/2' : (k===(p+1)/2)? '(p+1)/2' : String(k);\n        svg.appendChild(lab);\n      }\n    }\n    // shade upper half\n    const shade = SVG('rect',{\n      x: x0 + (x1-x0)*((p+1)/2)/p, y: axisY-50,\n      width: (x1-x0)*((p-1)/2)/p, height: 50,\n      fill:'color-mix(in srgb, var(--pink) 8%, transparent)'\n    });\n    svg.insertBefore(shade, svg.firstChild);\n    // plot residues\n    let mu = 0;\n    const residues = [];\n    for(let j=1;j<=(p-1)/2;j++){\n      const r = mod(j*a, p);\n      const up = r > (p-1)/2;\n      if(up) mu++;\n      residues.push({j, r, up});\n      const x = x0 + (x1-x0)*r/p;\n      const y = axisY - 30 + (j%2? -8 : 8);\n      const col = up ? 'var(--pink)' : 'var(--green)';\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:5,fill:col,stroke:'var(--bg)','stroke-width':1.5}));\n      // small label j above/below\n      const lab = SVG('text',{x, y: y-10, 'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n      lab.textContent = 'j='+j;\n      svg.appendChild(lab);\n    }\n    // header text\n    const hdr = SVG('text',{x:W/2, y:24, 'text-anchor':'middle','font-size':13, fill:'var(--ink)'});\n    hdr.textContent = `residues ja mod ${p} for a = ${mod(a,p)}`;\n    svg.appendChild(hdr);\n    const leg = SVG('text',{x:W/2, y:170, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    leg.textContent = 'shaded region = upper half  ( > (p-1)/2 )';\n    svg.appendChild(leg);\n    // compute symbol directly, compare\n    const sym = legendre(a,p);\n    const sign = (mu%2===0)? 1 : -1;\n    const match = sym === sign ? 'matches' : 'DISAGREES WITH';\n    out.textContent =\n`p = ${p},  a = ${mod(a,p)}\nupper-half residues:\n  ${residues.filter(x=>x.up).map(x=>`${x.j}·${mod(a,p)} ≡ ${x.r}`).join('\\n  ') || '(none)'}\nμ = ${mu}\n(-1)^μ = ${sign>0?'+1':'-1'}  —  ${match}  Legendre (${mod(a,p)}/${p}) = ${sym>0?'+1':'-1'}`;\n  }\n  sel.addEventListener('change', run); aI.addEventListener('input', run);\n  run();\n})();"
+            "widgetId": "w-qr-half",
+            "title": "Reflect the upper half",
+            "hint": "choose $p$ and $a$; to the right: $j$; upwards: the remainder of $ja$; dashed: the height $\\frac p2$; pink: points in the upper half",
+            "figure": "half",
+            "controls": "<div class=\"row\" id=\"qe-p\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p$</span><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button><button type=\"button\" data-v=\"17\">$17$</button></div><div class=\"row\"><label for=\"qe-a\">$a$</label><input id=\"qe-a\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"5\" aria-label=\"The number a\"><span id=\"qe-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-gauss"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Gauss's lemma.</strong> Let $p$ be an odd prime that does not divide $a$. Let $\\mu$ be the number of $j\\in\\{1,\\dots,\\frac{p-1}2\\}$ for which the remainder of $ja$ is larger than $\\frac p2$. Then\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{a}{p}\\Bigr)=(-1)^\\mu .$</p></div>\n<p><strong>Proof.</strong> Let $s_j\\in\\{1,\\dots,\\frac{p-1}2\\}$ be the number after the reflection, so $ja\\equiv\\pm s_j$, with the sign $-$ exactly for the $\\mu$ reflected numbers. If $s_i=s_j$, then $ia\\equiv\\pm ja$, so $p$ divides $i-j$ or $i+j$. Since $0\\lt i+j\\lt p$, we get $i=j$. So the numbers $s_j$ are different, and they are $1,\\dots,\\frac{p-1}2$ in some order. We multiply all congruences:</p>\n<p style=\"text-align:center\">$\\displaystyle a^{\\frac{p-1}2}\\prod_jj\\equiv(-1)^\\mu\\prod_js_j=(-1)^\\mu\\prod_jj\\pmod p .$</p>\n<p>The product is not divisible by $p$, so we may cancel it. By Euler's criterion the left side is the symbol of $a$. $\\square$</p>\n<p><strong>Example.</strong> For $a=2$ the multiples $2,4,\\dots,p-1$ need no reduction, and $2j\\gt\\frac p2$ means $\\frac p4\\lt j\\lt\\frac p2$. For $p=8k+1$ there are $2k$ such $j$, for $p=8k+3$ and $p=8k+5$ there are $2k+1$, and for $p=8k+7$ there are $2k+2$. This proves the second supplementary law again.</p>"
         },
         {
           "type": "raw",
@@ -263,7 +271,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -272,37 +284,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reciprocity\">\n<h2>6. The reciprocity law</h2>\n<p>Let $p, q$ be distinct odd primes. The symbols $\\left(\\tfrac{p}{q}\\right)$ and $\\left(\\tfrac{q}{p}\\right)$ are, individually, properties of how $p$ sits inside $\\mathbb{F}_q$ and how $q$ sits inside $\\mathbb{F}_p$ — two seemingly independent facts. Gauss's theorem says they are tied:</p>\n\n<div class=\"note\"><strong>Quadratic reciprocity (Gauss 1796).</strong>\n$$ \\left(\\frac{p}{q}\\right)\\left(\\frac{q}{p}\\right) = (-1)^{\\tfrac{p-1}{2}\\cdot\\tfrac{q-1}{2}}. $$\nEquivalently: the two symbols agree unless <em>both</em> $p$ and $q$ are $\\equiv 3 \\pmod 4$, in which case they flip signs.</div>\n\n<p>This is the \"golden theorem.\" The only way the product can be $-1$ is if $p\\equiv q\\equiv 3\\pmod 4$. Otherwise the two symbols track each other.</p>\n\n<h3>Sketch via Eisenstein's lemma</h3>\n<p>One way to see reciprocity is to refine Gauss's lemma. Count the lattice points strictly inside the triangle with vertices $(0,0), (p/2, 0), (p/2, q/2)$ and under the line $y = (q/p)x$. Call this count $T(p,q)$. Eisenstein's lemma says\n$$ \\left(\\frac{q}{p}\\right) = (-1)^{T(p,q)}. $$\nSwapping $p$ and $q$ swaps the two legs of the rectangle and replaces $T(p,q)$ by $T(q,p)$, and\n$$ T(p,q) + T(q,p) = \\frac{p-1}{2}\\cdot\\frac{q-1}{2} $$\nis the lattice-point count in the whole rectangle $[1,(p-1)/2]\\times[1,(q-1)/2]$, split by the diagonal (which misses all lattice points since $\\gcd(p,q)=1$). Multiplying the two symbols yields the parity of the sum, which is the reciprocity exponent.</p>\n\n<h3>The sign pattern</h3>\n<p>Visualise it. For each pair of small odd primes $(p,q)$, color the cell by whether $\\left(\\tfrac{p}{q}\\right)\\left(\\tfrac{q}{p}\\right)$ is $+1$ (green) or $-1$ (red). The red cells are precisely those where $p\\equiv q\\equiv 3 \\pmod 4$. The pattern is symmetric in $p,q$ and has a visible block structure.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-pattern",
-            "title": "QR sign pattern over prime pairs",
-            "hint": "red: symbols flip;&nbsp; green: agree",
-            "readoutId": "pat-out",
-            "bodyScript": "  const primes = [3,5,7,11,13,17,19,23,29,31,37,41,43];\n  const grid = $('#pat-grid');\n  const tbl = document.createElement('table');\n  tbl.className = 'plain';\n  tbl.style.fontFamily = 'ui-monospace,monospace';\n  tbl.style.fontSize = '.85rem';\n  // header\n  const thead = document.createElement('thead');\n  const tr0 = document.createElement('tr');\n  tr0.appendChild(document.createElement('th'));\n  for(const q of primes){\n    const th = document.createElement('th');\n    th.textContent = q;\n    th.style.textAlign='center'; th.style.color='var(--mute)';\n    tr0.appendChild(th);\n  }\n  thead.appendChild(tr0); tbl.appendChild(thead);\n  const tbody = document.createElement('tbody');\n  for(const p of primes){\n    const tr = document.createElement('tr');\n    const th = document.createElement('th');\n    th.textContent = p;\n    th.style.color='var(--mute)';\n    tr.appendChild(th);\n    for(const q of primes){\n      const td = document.createElement('td');\n      td.style.textAlign='center';\n      if(p===q){\n        td.textContent='—';\n        td.style.color='var(--mute)';\n      } else {\n        const prod = legendre(p,q) * legendre(q,p);\n        const span = document.createElement('span');\n        span.className = 'chip ' + (prod>0?'pos':'neg');\n        span.textContent = prod>0 ? '+' : '−';\n        td.appendChild(span);\n      }\n      tr.appendChild(td);\n    }\n    tbody.appendChild(tr);\n  }\n  tbl.appendChild(tbody);\n  grid.appendChild(tbl);",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div id=\"pat-grid\"></div>"
-              },
-              {
-                "kind": "readout",
-                "id": "pat-out",
-                "content": "green $(p/q)(q/p) = +1$  ·  red $(p/q)(q/p) = -1$"
-              }
-            ]
-          }
+          "html": "<section id=\"reciprocity\">\n<h2>6. The reciprocity law</h2>\n<p>Now let $p$ and $q$ be two different odd primes. We use Gauss's lemma for $a=q$. Eisenstein found a way to see the number $\\mu$, up to an even number, in a picture. Take the rectangle with the corners $(0,0)$ and $\\bigl(\\frac p2,\\frac q2\\bigr)$ and its diagonal, the line $y=\\frac qpx$. We count the points with integer coordinates inside the rectangle, below and above the diagonal.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-pattern"
+          "type": "widget",
+          "slug": "residue-planes",
+          "params": {
+            "widgetId": "w-qr-rect",
+            "title": "Points below and above the diagonal",
+            "hint": "choose two different primes $p$ and $q$; blue: points below the diagonal; green: points above it",
+            "figure": "rect",
+            "controls": "<div class=\"row\"><label for=\"qf-p\">$p$</label><input id=\"qf-p\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"4\" aria-label=\"The prime p\"><span id=\"qf-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"qf-q\">$q$</label><input id=\"qf-q\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"5\" aria-label=\"The prime q\"><span id=\"qf-q-v\" class=\"small\"></span></div>"
+          }
         },
         {
           "type": "raw",
@@ -310,7 +307,16 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n    <li><a href=\"./frobenius-and-reciprocity.html#frobenius\">Frobenius elements</a></li>\n    <li><a href=\"./frobenius-and-reciprocity.html#splitting\">Splitting types: split, inert, ramified</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Lemma of Eisenstein.</strong> Let $N$ be the number of integer points inside the rectangle below the diagonal. Then $\\Bigl(\\frac{q}{p}\\Bigr)=(-1)^N$.</div>\n<p><strong>Proof.</strong> In the column $x=j$ the points below the diagonal are those with $1\\le y\\lt\\frac{jq}p$, so there are $\\bigl\\lfloor\\frac{jq}p\\bigr\\rfloor$ of them. Hence $N=\\sum_j\\bigl\\lfloor\\frac{jq}p\\bigr\\rfloor$ with $j=1,\\dots,\\frac{p-1}2$. Let $r_j$ be the remainder of $jq$, so $jq=p\\bigl\\lfloor\\frac{jq}p\\bigr\\rfloor+r_j$. We add these equations and calculate modulo $2$. Since $p$ and $q$ are odd,</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_jj\\equiv N+\\sum_jr_j\\pmod2 .$</p>\n<p>Now $r_j=s_j$ or $r_j=p-s_j\\equiv1+s_j$, and the second case occurs $\\mu$ times. So $\\sum r_j\\equiv\\mu+\\sum s_j=\\mu+\\sum j$, by the proof of Gauss's lemma. We insert this and get $N\\equiv\\mu\\pmod2$. $\\square$</p>\n<div class=\"ok\"><strong>Quadratic reciprocity law (Gauss 1796).</strong> For two different odd primes $p$ and $q$\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{p}{q}\\Bigr)\\Bigl(\\frac{q}{p}\\Bigr)=(-1)^{\\frac{p-1}2\\cdot\\frac{q-1}2} .$</p>\nSo the two symbols are equal, except if $p\\equiv q\\equiv3\\bmod4$. In that case they are opposite.</div>\n<p><strong>Proof.</strong> There are $N$ points below the diagonal. If we exchange $p$ and $q$, we reflect the picture, so for the $M$ points above it we get $\\Bigl(\\frac{p}{q}\\Bigr)=(-1)^M$. No integer point lies on the diagonal, because $py=qx$ would mean that $p$ divides $x\\lt\\frac p2$. So $M+N$ is the number of all points inside the rectangle, and this is $\\frac{p-1}2\\cdot\\frac{q-1}2$. $\\square$</p>\n<p><strong>Example.</strong> Is $29$ a square modulo $43$? Since $29\\equiv1\\bmod4$, we may exchange the numbers:</p>\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{29}{43}\\Bigr)=\\Bigl(\\frac{43}{29}\\Bigr)=\\Bigl(\\frac{14}{29}\\Bigr)=\\Bigl(\\frac{2}{29}\\Bigr)\\Bigl(\\frac{7}{29}\\Bigr)=-\\Bigl(\\frac{29}{7}\\Bigr)=-\\Bigl(\\frac{1}{7}\\Bigr)=-1 .$</p>\n<p>We used $29\\equiv5\\bmod8$ for the symbol of $2$. So $29$ is not a square modulo $43$.</p>\n<p>Gauss called this law the golden theorem and found several proofs of it. Today more than two hundred are known.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "quadratic-reciprocity-law",
+          "html": "<div class=\"quiz\" data-concept=\"quadratic-reciprocity-law\"></div>"
         },
         {
           "type": "raw",
@@ -322,16 +328,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "quadratic-reciprocity-law",
-          "html": "<div class=\"quiz\" data-concept=\"quadratic-reciprocity-law\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -340,77 +341,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"engine\">\n<h2>7. The computation engine</h2>\n<p>With multiplicativity, the two supplements, and reciprocity, every Legendre symbol reduces to $\\pm 1$ by elementary operations. Two tricks make it fast:</p>\n<ul>\n  <li><strong>Reduce the top mod the bottom</strong> — $\\left(\\tfrac{a}{p}\\right) = \\left(\\tfrac{a\\bmod p}{p}\\right)$;</li>\n  <li><strong>Peel off factors of 2</strong> using the second supplement, and <strong>odd prime on top</strong> using reciprocity (with a sign flip iff $p\\equiv q\\equiv 3\\pmod 4$).</li>\n</ul>\n<p>This is exactly how the Jacobi-symbol algorithm works — and it runs in $O(\\log p)$ arithmetic operations, no factoring required. Try it.</p>\n\n"
+          "html": "<section id=\"engine\">\n<h2>7. The answer to the first question</h2>\n<p>Now we can explain the pattern of section 1. For $a=5$ the law says $\\Bigl(\\frac{5}{p}\\Bigr)=\\Bigl(\\frac{p}{5}\\Bigr)$, because $5\\equiv1\\bmod4$. And the right side depends only on $p$ modulo $5$. The same idea works for every $a$. In the figure the classes modulo $4|a|$ lie on a circle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "residue-planes",
           "params": {
-            "widgetId": "w-calc",
-            "title": "Legendre symbol calculator",
-            "hint": "step-by-step reduction",
-            "readoutId": "lc-out",
-            "bodyScript": "  const aI = $('#lc-a'), pI = $('#lc-p'), out = $('#lc-out');\n  function run(){\n    const a0 = parseInt(aI.value), p0 = parseInt(pI.value);\n    if(!Number.isFinite(a0) || !Number.isFinite(p0)){ out.textContent='enter integers'; return; }\n    if(p0<3 || !isPrime(p0) || p0%2===0){ out.textContent='p must be an odd prime'; return; }\n    if(mod(a0,p0)===0){ out.textContent='(0/p) = 0'; return; }\n    const lines = [];\n    // Walk reduction: we keep a running sign and (a over p) where p is odd prime or odd integer\n    // We'll use odd-integer version (Jacobi). End when a=1.\n    let sign = 1;\n    let a = mod(a0, p0), p = p0;\n    lines.push(`compute (${a0}/${p0})`);\n    if(a !== a0) lines.push(`  reduce top: ${a0} ≡ ${a} (mod ${p0})  ⇒  (${a}/${p0})`);\n    let guard = 0;\n    while(a !== 1 && a !== 0 && guard++ < 50){\n      // factor out -1\n      if(a === p - 1 || a < 0){\n        const aa = mod(a,p);\n        if(aa === p-1){\n          const flip = ((p-1)/2) % 2;\n          if(flip){ sign = -sign; lines.push(`  peel -1: (-1/${p}) = -1  since ${p} ≡ 3 (mod 4)`); }\n          else lines.push(`  peel -1: (-1/${p}) = +1  since ${p} ≡ 1 (mod 4)`);\n          a = 1; break;\n        }\n      }\n      // peel 2s\n      while(a % 2 === 0){\n        a /= 2;\n        const r8 = p % 8;\n        const two = (r8===1||r8===7) ? +1 : -1;\n        if(two<0) sign = -sign;\n        lines.push(`  peel 2: (2/${p}) = ${two>0?'+1':'-1'}   (${p} ≡ ${r8} mod 8)  ⇒  (${a}/${p})`);\n      }\n      if(a === 1) break;\n      // now a is odd >=3; apply reciprocity with p (both odd)\n      // (a/p) = (p/a) * (-1)^((a-1)/2 * (p-1)/2)\n      const flip = (((a-1)/2) * ((p-1)/2)) % 2;\n      const before = `(${a}/${p})`;\n      const pmod = mod(p,a);\n      if(flip){\n        sign = -sign;\n        lines.push(`  reciprocity: ${before} = -(${p}/${a})   (both ≡ 3 mod 4)`);\n      } else {\n        lines.push(`  reciprocity: ${before} = (${p}/${a})`);\n      }\n      lines.push(`    reduce: (${p}/${a}) = (${pmod}/${a})`);\n      const newA = pmod, newP = a;\n      a = newA; p = newP;\n      if(a === 0){ lines.push('  → gcd(a,p)>1, symbol is 0'); out.textContent = lines.join('\\n'); return; }\n    }\n    if(a === 1) lines.push(`  (1/${p}) = +1`);\n    lines.push('');\n    const final = sign * (a===1?1:0);\n    lines.push(`(${a0}/${p0}) = ${final>0?'+1':(final<0?'-1':0)}`);\n    // verify via Euler\n    const check = legendre(a0, p0);\n    lines.push(`check by Euler's criterion: ${check>0?'+1':'-1'}  ${check===final?'✓':'✗'}`);\n    lines.push(`${a0} ${final>0?'IS':'is NOT'} a QR mod ${p0}`);\n    out.textContent = lines.join('\\n');\n  }\n  aI.addEventListener('input', run); pI.addEventListener('input', run);\n  run();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"lc-a\">$a =$</label><input id=\"lc-a\" type=\"number\" value=\"30\" style=\"width:6em\">\n    <label for=\"lc-p\">$p =$</label><input id=\"lc-p\" type=\"number\" value=\"37\" style=\"width:6em\">\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "lc-out"
-              }
-            ]
+            "widgetId": "w-qr-circle",
+            "title": "The classes modulo $4|a|$",
+            "hint": "choose $a$ and a prime $p$; blue: classes of primes modulo which $a$ is a square; pink: the others; the dashed line leads from the class of $p$ to that of $-p$",
+            "figure": "circle",
+            "controls": "<div class=\"row\" id=\"qg-a\" role=\"group\" aria-label=\"The number a\"><span class=\"small\">$a$</span><button type=\"button\" data-v=\"-1\">$-1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"-2\">$-2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"-3\">$-3$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button></div><div class=\"row\"><label for=\"qg-p\">$p$</label><input id=\"qg-p\" type=\"range\" min=\"0\" max=\"23\" step=\"1\" value=\"2\" aria-label=\"The prime p\"><span id=\"qg-p-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-calc"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>The $(a/p)$ pattern as a function of $p$</h3>\n<p>Fix $a$. Then $\\left(\\tfrac{a}{p}\\right)$ is periodic in $p$ with period dividing $4|a|$. The reciprocity law is exactly the statement that this pattern exists and is governed by $p \\bmod 4a$ — a perfect preview of class field theory: the \"splitting behaviour\" of primes in $\\mathbb{Q}(\\sqrt a)$ depends only on a congruence condition.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-aqr",
-            "title": "When is <em>a</em> a QR mod <em>p</em>?",
-            "hint": "period in $p$ is a divisor of $4|a|$",
-            "readoutId": "aqr-out",
-            "bodyScript": "  const sel = $('#aqr-a'), strip = $('#aqr-strip'), out = $('#aqr-out'), per = $('#aqr-period');\n  function run(){\n    const a = parseInt(sel.value);\n    strip.innerHTML = '';\n    const primes = [];\n    for(let n=3;n<=200 && primes.length<36;n++) if(isPrime(n) && n !== Math.abs(a)) primes.push(n);\n    const modulus = 4*Math.abs(a);\n    // build table row: prime, symbol, residue mod 4a\n    const wrap = document.createElement('div');\n    wrap.style.fontFamily='ui-monospace,monospace'; wrap.style.fontSize='.85rem';\n    const row1 = document.createElement('div'), row2 = document.createElement('div'), row3 = document.createElement('div');\n    row1.style.cssText='color:var(--mute);margin-bottom:.2rem';\n    row2.style.cssText='margin-bottom:.2rem';\n    row3.style.cssText='color:var(--mute);margin-top:.2rem';\n    row1.textContent = 'p:';\n    row2.textContent = `(${a}/p):`;\n    row3.textContent = `p mod ${modulus}:`;\n    row1.style.whiteSpace='pre';\n    row2.style.whiteSpace='pre';\n    row3.style.whiteSpace='pre';\n    // use chip row instead\n    wrap.appendChild(document.createElement('div'));\n    wrap.innerHTML = '';\n    const makeRow = (label) => {\n      const d = document.createElement('div');\n      d.style.cssText='display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin:.15rem 0';\n      const lab = document.createElement('span');\n      lab.style.cssText='color:var(--mute);min-width:6em;font-size:.85rem';\n      lab.textContent=label;\n      d.appendChild(lab);\n      return d;\n    };\n    const r1 = makeRow('p:');\n    const r2 = makeRow(`(${a}/p):`);\n    const r3 = makeRow(`p mod ${modulus}:`);\n    // residue-class → sign dictionary\n    const classMap = {};\n    for(const p of primes){\n      const c1 = document.createElement('span'); c1.className='chip'; c1.textContent=p;\n      c1.style.minWidth='2.4em';\n      r1.appendChild(c1);\n      const s = legendre(a,p);\n      const c2 = document.createElement('span');\n      c2.className='chip ' + (s>0?'pos':'neg');\n      c2.textContent = s>0?'+':'−'; c2.style.minWidth='2.4em';\n      r2.appendChild(c2);\n      const rclass = mod(p, modulus);\n      const c3 = document.createElement('span'); c3.className='chip'; c3.textContent=rclass;\n      c3.style.minWidth='2.4em';\n      r3.appendChild(c3);\n      // track consistency\n      if(!(rclass in classMap)) classMap[rclass] = s;\n      else if(classMap[rclass] !== s) classMap[rclass] = 0;\n    }\n    wrap.appendChild(r1); wrap.appendChild(r2); wrap.appendChild(r3);\n    strip.appendChild(wrap);\n    per.textContent = `sign depends only on p mod ${modulus}`;\n    const qrClasses = Object.entries(classMap).filter(([k,v])=>v===1).map(([k])=>k).sort((x,y)=>+x-+y);\n    const nrClasses = Object.entries(classMap).filter(([k,v])=>v===-1).map(([k])=>k).sort((x,y)=>+x-+y);\n    out.textContent =\n`a = ${a},  modulus = 4|a| = ${modulus}\n${a} is a QR when p mod ${modulus} ∈ { ${qrClasses.join(', ')} }\n${a} is a NR when p mod ${modulus} ∈ { ${nrClasses.join(', ')} }`;\n  }\n  sel.addEventListener('change', run);\n  run();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"aqr-a\">$a =$</label>\n    <select id=\"aqr-a\">\n      <option value=\"-1\">-1</option>\n      <option value=\"2\">2</option>\n      <option value=\"3\">3</option>\n      <option value=\"5\" selected>5</option>\n      <option value=\"7\">7</option>\n      <option value=\"-3\">-3</option>\n    </select>\n    <span class=\"small\" id=\"aqr-period\"></span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"aqr-strip\"></div>"
-              },
-              {
-                "kind": "readout",
-                "id": "aqr-out"
-              }
-            ]
-          }
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $a\\ne0$ be an integer, and let $p$ and $q$ be odd primes that do not divide $a$. If $p\\equiv q\\bmod4|a|$, then $\\Bigl(\\frac{a}{p}\\Bigr)=\\Bigl(\\frac{a}{q}\\Bigr)$. If $a\\gt0$, the same is true for $p\\equiv-q\\bmod4a$.</div>\n<p><strong>Proof.</strong> We write $a=\\pm2^e\\ell_1\\cdots\\ell_k$ with odd primes $\\ell_i$. The symbol of $-1$ depends on $p$ modulo $4$. If $e$ is odd, then $8$ divides $4a$, and the symbol of $2$ depends on $p$ modulo $8$. If $e$ is even, then $2^e$ is a square. For an odd prime $\\ell$ among the $\\ell_i$ the reciprocity law says</p>\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{\\ell}{p}\\Bigr)=(-1)^{\\frac{\\ell-1}2\\cdot\\frac{p-1}2}\\Bigl(\\frac{p}{\\ell}\\Bigr),$</p>\n<p>and this depends only on $p$ modulo $4\\ell$. This proves the first statement. Now we replace $p$ by a prime in the class of $-p$. The symbol of $2$ stays the same. In the formula for $\\ell$ the last factor is multiplied by $\\Bigl(\\frac{-1}{\\ell}\\Bigr)=(-1)^{\\frac{\\ell-1}2}$, and the exponent $\\frac{p-1}2$ changes between even and odd, which gives the same factor again. They cancel. $\\square$</p>\n<p>Some results that are easy to remember:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>$a$</th><th>$a$ is a square modulo $p$ exactly if</th></tr></thead>\n<tbody>\n<tr><th>$-1$</th><td>$p\\equiv1\\bmod4$</td></tr>\n<tr><th>$2$</th><td>$p\\equiv\\pm1\\bmod8$</td></tr>\n<tr><th>$-2$</th><td>$p\\equiv1,3\\bmod8$</td></tr>\n<tr><th>$3$</th><td>$p\\equiv\\pm1\\bmod12$</td></tr>\n<tr><th>$-3$</th><td>$p\\equiv1\\bmod3$</td></tr>\n<tr><th>$5$</th><td>$p\\equiv\\pm1\\bmod5$</td></tr>\n</tbody></table>\n<p>For $a\\gt0$ the two statements together are the form in which Euler found the law. They contain the reciprocity law. Let $p\\gt q$ be odd primes. If $p\\equiv q\\bmod4$, we write $p=q+4a$. Then $\\Bigl(\\frac{p}{q}\\Bigr)=\\Bigl(\\frac{4a}{q}\\Bigr)=\\Bigl(\\frac{a}{q}\\Bigr)$ and $\\Bigl(\\frac{q}{p}\\Bigr)=\\Bigl(\\frac{-4a}{p}\\Bigr)=\\Bigl(\\frac{-1}{p}\\Bigr)\\Bigl(\\frac{a}{p}\\Bigr)$. The symbols of $a$ are equal, so the product is $\\Bigl(\\frac{-1}{p}\\Bigr)$, as the law says. If $p\\equiv-q\\bmod4$, we write $p+q=4a$, and in the same way both symbols are equal to that of $a$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-aqr"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Try it yourself — live code cell</h3>\n<p>The two reductions above — peeling factors and applying reciprocity — are nine lines of JavaScript. Edit the snippet, click <strong>Run</strong> (or Ctrl-Enter), and the return value shows up below. The Sieve of Eratosthenes is a handy warm-up; swap in any Legendre-symbol probe you like.</p>\n\n<div id=\"w-codecell-legendre\"></div>\n\n<script>\n(function(){\n  if(!window.MVCodeCell) return;\n  var source = [\n    '// Sieve of Eratosthenes + Legendre symbol by Euler\\'s criterion.',\n    '// Edit freely; return whatever you want to inspect.',\n    'function sieve(N){',\n    '  var is = new Uint8Array(N+1); is.fill(1); is[0]=is[1]=0;',\n    '  for(var p=2; p*p<=N; p++) if(is[p])',\n    '    for(var k=p*p; k<=N; k+=p) is[k]=0;',\n    '  var out=[]; for(var i=2;i<=N;i++) if(is[i]) out.push(i); return out;',\n    '}',\n    '',\n    'function legendre(a, p){',\n    '  // Compute a^((p-1)/2) mod p; returns +1, -1, or 0.',\n    '  a = ((a % p) + p) % p;',\n    '  if(a === 0) return 0;',\n    '  var r = 1, e = (p-1) >> 1;',\n    '  while(e > 0){ if(e & 1) r = (r*a) % p; a = (a*a) % p; e >>= 1; }',\n    '  return r === 1 ? 1 : (r === p-1 ? -1 : 0);',\n    '}',\n    '',\n    'var primes = sieve(60);',\n    'console.log(\"primes ≤ 60:\", primes.join(\" \"));',\n    'var p = 37;',\n    'var qrs = primes.filter(function(a){ return a < p && legendre(a, p) === 1; });',\n    'console.log(\"QRs among primes < 37:\", qrs.join(\" \"));',\n    '',\n    'return legendre(5, 23);    // → 1,  since 5 ≡ 11^2 (mod 23)'\n  ].join('\\n');\n  MVCodeCell.init('#w-codecell-legendre', {\n    title: 'Legendre symbol — live cell',\n    hint: 'Synchronous JS; 500 ms deadline; no async or network.',\n    initialCode: source,\n    maxLines: 16,\n    timeoutMs: 500\n  });\n})();\n</script>\n\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -419,7 +381,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"jacobi\">\n<h2>8. The Jacobi symbol</h2>\n<p>The Legendre symbol $\\left(\\tfrac{a}{p}\\right)$ needs $p$ prime. But the computation engine above was perfectly happy to push the \"bottom\" $p$ through non-prime intermediate values once reciprocity flipped the arguments. That is no accident: the natural home for reciprocity is a <em>multiplicative extension</em> of the Legendre symbol to all positive odd integers.</p>\n\n<p>For odd $n = p_1^{e_1}\\cdots p_k^{e_k} > 1$ and any integer $a$, define the <strong>Jacobi symbol</strong> by factoring the bottom:\n$$ \\left(\\frac{a}{n}\\right) = \\prod_{i=1}^{k}\\left(\\frac{a}{p_i}\\right)^{\\!e_i}. $$\nWhen $n$ is prime this is just the Legendre symbol, so no ambiguity arises. The symbol is multiplicative in <em>both</em> entries, vanishes iff $\\gcd(a,n)>1$, and otherwise equals $\\pm 1$.</p>\n\n<div class=\"note\"><strong>Caveat.</strong> $\\left(\\tfrac{a}{n}\\right)=+1$ <em>does not</em> imply $a$ is a square mod $n$. E.g. $\\left(\\tfrac{2}{15}\\right)=\\left(\\tfrac{2}{3}\\right)\\left(\\tfrac{2}{5}\\right)=(-1)(-1)=+1$, but $2$ is not a square mod $15$. Jacobi only tracks the parity of the number of prime factors where $a$ is a nonsquare. What survives is the <em>reciprocity identity</em>, not the squareness interpretation.</div>\n\n<p>The miracle is that reciprocity and both supplements extend verbatim. For odd positive coprime $m,n$:\n$$ \\left(\\frac{m}{n}\\right)\\left(\\frac{n}{m}\\right) = (-1)^{\\tfrac{m-1}{2}\\cdot\\tfrac{n-1}{2}}, \\qquad \\left(\\frac{-1}{n}\\right) = (-1)^{\\tfrac{n-1}{2}}, \\qquad \\left(\\frac{2}{n}\\right) = (-1)^{\\tfrac{n^2-1}{8}}. $$\nEach follows from the Legendre version by multiplicativity together with the identity $\\tfrac{mn-1}{2}\\equiv \\tfrac{m-1}{2}+\\tfrac{n-1}{2}\\pmod 2$ for odd $m,n$ (and its mod-8 cousin for the $(2/n)$ law). So the computation engine on section 7 <em>was</em> running the Jacobi algorithm — it never needed the intermediate bottoms to be prime. Dropping the primality test gives a Euclidean-style algorithm that runs in $O(\\log n)$ steps without ever factoring $n$.</p>\n\n<p>This matters for cryptography: Solovay–Strassen <a href=\"./computational-number-theory.html#primality\" data-auto-inline-link=\"1\" data-concept-id=\"cnt-primality\" data-blurb=\"Fermat&#39;s little theorem, the Miller–Rabin probabilistic test, and the AKS deterministic polynomial-time algorithm. Composite witnesses turn $a^{n-1}\\not\\equiv 1\\pmod n$ into a verifiable proof of compositeness; AKS removes randomness at the cost of a higher polynomial.\">primality testing</a> compares $\\left(\\tfrac{a}{n}\\right)$ with $a^{(n-1)/2}\\pmod n$, and the Jacobi symbol is the fast-to-compute side. More philosophically, the Jacobi symbol is the first glimpse of <em>characters of ray class groups</em>: the map $n\\mapsto \\left(\\tfrac{a}{n}\\right)$ is a Dirichlet character modulo $4|a|$, which is exactly the class-field-theory picture the next page develops.</p>\n\n"
+          "html": "<section id=\"jacobi\">\n<h2>8. The Jacobi symbol</h2>\n<p>To use the reciprocity law, we must factor the upper number into primes. For large numbers this is hard. Jacobi found a way around it: we allow lower numbers that are not prime.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $n=p_1p_2\\cdots p_k$ be a product of odd primes, which may repeat. The <strong>Jacobi symbol</strong> is\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{a}{n}\\Bigr)=\\Bigl(\\frac{a}{p_1}\\Bigr)\\Bigl(\\frac{a}{p_2}\\Bigr)\\cdots\\Bigl(\\frac{a}{p_k}\\Bigr),\\qquad \\Bigl(\\frac{a}{1}\\Bigr)=1 .$</p></div>\n<p>It depends only on $a$ modulo $n$, and it is $0$ exactly if $a$ and $n$ have a common factor. Does the symbol $1$ still mean that $a$ is a square modulo $n$?</p>"
         },
         {
           "type": "raw",
@@ -427,20 +389,49 @@
         },
         {
           "type": "widget",
-          "slug": "quad-recip-jacobi",
+          "slug": "residue-planes",
           "params": {
-            "widgetId": "w-qr-jacobi",
-            "title": "The Jacobi symbol — and why (a/n)=1 isn't enough",
-            "hint": "(a/n)=∏(a/pᵢ); +1 does not mean a is a square mod n."
+            "widgetId": "w-qr-grid",
+            "title": "Two signs at once",
+            "hint": "choose $n$ and drag $a$; the column is $a$ modulo the first prime, the row is $a$ modulo the second one; blue: symbol $1$; pink: symbol $-1$; green frame: squares coprime to $n$",
+            "figure": "grid",
+            "controls": "<div class=\"row\" id=\"qh-n\" role=\"group\" aria-label=\"The number n\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"15\">$15$</button><button type=\"button\" data-v=\"21\">$21$</button><button type=\"button\" data-v=\"35\">$35$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-qr-jacobi"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"note\"><strong>Attention.</strong> If the symbol is $-1$, then $a$ is not a square modulo $n$. If the symbol is $1$ and $n$ is not prime, then we know nothing. For example $\\Bigl(\\frac{2}{15}\\Bigr)=(-1)(-1)=1$, but $2$ is not a square modulo $15$.</div>\n<p>So why is the symbol useful? Because all laws remain true.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $m$ and $n$ be positive, odd and coprime. Then\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac{m}{n}\\Bigr)\\Bigl(\\frac{n}{m}\\Bigr)=(-1)^{\\frac{m-1}2\\cdot\\frac{n-1}2},\\qquad\\Bigl(\\frac{-1}{n}\\Bigr)=(-1)^{\\frac{n-1}2},\\qquad\\Bigl(\\frac{2}{n}\\Bigr)=(-1)^{\\frac{n^2-1}8} .$</p></div>\n<p><strong>Proof.</strong> For odd numbers $u$ and $v$ the product $(u-1)(v-1)$ is divisible by $4$. So $uv-1\\equiv(u-1)+(v-1)\\bmod4$, and</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{uv-1}2\\equiv\\frac{u-1}2+\\frac{v-1}2\\pmod2 .$</p>\n<p>So $(-1)^{(n-1)/2}$ is multiplicative in $n$, like the symbol of $-1$. Both sides agree for primes, so they agree for all $n$. In the same way $(u^2-1)(v^2-1)$ is divisible by $64$, and this gives the law for $2$. For the first law both sides are multiplicative in $m$ and in $n$, and for primes it is the reciprocity law. $\\square$</p>\n<p>Now we can calculate every symbol without factoring. We need three rules: reduce the top modulo the bottom, take out the factors $2$ of the top, and exchange two odd numbers.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "residue-planes",
+          "params": {
+            "widgetId": "w-qr-machine",
+            "title": "Calculate without factoring",
+            "hint": "choose a start, then press the rules; the figure keeps the sign",
+            "figure": "machine",
+            "controls": "<div class=\"row\" id=\"qi-s\" role=\"group\" aria-label=\"The start\"><span class=\"small\">start</span><button type=\"button\" data-v=\"a\">$\\bigl(\\frac{29}{53}\\bigr)$</button><button type=\"button\" data-v=\"b\">$\\bigl(\\frac{1001}{9907}\\bigr)$</button><button type=\"button\" data-v=\"c\">$\\bigl(\\frac{91}{221}\\bigr)$</button></div><div class=\"row\" id=\"qi-r\" role=\"group\" aria-label=\"The rules\"><button type=\"button\" data-v=\"mod\">reduce</button><button type=\"button\" data-v=\"two\">take out 2</button><button type=\"button\" data-v=\"flip\">exchange</button><button type=\"button\" data-v=\"back\">one step back</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>These are the steps of the Euclidean algorithm, with some factors $2$ in between. So the number of steps grows only like the number of digits. The numbers in between need not be prime, and we never notice it.</p>\n<p><strong>A test for primes.</strong> If $n$ is prime, then $a^{(n-1)/2}\\equiv\\Bigl(\\frac{a}{n}\\Bigr)\\bmod n$ for all $a$, by Euler's criterion. We can calculate both sides quickly, and if they are different, then $n$ is not prime. For $n=15$ and $a=2$ we get $2^7=128\\equiv8$, but the symbol is $1$. Solovay and Strassen proved in 1977 that for a composite odd $n$ at least half of the numbers $a$ coprime to $n$ show it in this way. More about such tests is on the page on <a href=\"./computational-number-theory.html#primality\">computational number theory</a>.</p>\n<p>The Jacobi symbol also answers a natural question. If $a$ is a square modulo every prime, is $a$ a square?</p>\n<div class=\"ok\"><strong>Theorem.</strong> If the integer $a$ is not a square, then there are infinitely many primes $p$ with $\\Bigl(\\frac{a}{p}\\Bigr)=-1$.</div>\n<p><strong>Proof.</strong> Let $\\ell_1,\\dots,\\ell_r$ be odd primes that do not divide $a$. We look for a positive odd $b$ with $b\\equiv1$ modulo each $\\ell_i$ and $\\Bigl(\\frac{a}{b}\\Bigr)=-1$. Then some prime divisor $p$ of $b$ has the symbol $\\Bigl(\\frac{a}{p}\\Bigr)=-1$, and $p$ is none of the $\\ell_i$. So no finite list contains all such primes.</p>\n<p>We write $a=m^2c$, where $c\\ne1$ has no square factor except $1$. Suppose first that an odd prime $q$ divides $c$. Let $s$ be a number that is not a square modulo $q$. By the Chinese remainder theorem there is a $b\\gt0$ with $b\\equiv s\\bmod q$, and $b\\equiv1$ modulo $8$, modulo the $\\ell_i$ and modulo all other odd primes that divide $a$. Then the symbols of $-1$, of $2$ and of the other primes in $c$ over $b$ are $1$, because $b\\equiv1\\bmod8$ and we may exchange. And $\\Bigl(\\frac{q}{b}\\Bigr)=\\Bigl(\\frac{b}{q}\\Bigr)=-1$. Since $b$ is coprime to $m$, the symbol of $a$ is $-1$.</p>\n<p>In the other cases $c$ is $-1$, $2$ or $-2$. We take $b\\equiv1$ modulo the $\\ell_i$ and the odd primes in $a$. For $c=-1$ and $c=2$ we also take $b\\equiv3\\bmod8$, and for $c=-2$ we take $b\\equiv5\\bmod8$. $\\square$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -449,7 +440,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -458,7 +453,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"why\">\n<h2>9. Why it matters</h2>\n<p>Quadratic reciprocity is the first and simplest in a tower of <em>reciprocity laws</em>, each saying that some subtle arithmetic invariant attached to a prime can be read off a congruence. The grand generalisation, <strong>Artin reciprocity</strong>, is the main theorem of class field theory; the <strong>Langlands program</strong> posits still deeper nonabelian analogues.</p>\n\n<h3>The bridge: Frobenius</h3>\n<p>Why should $(a/p)$ depend only on $p \\bmod 4a$? Because $(a/p) = +1$ iff $p$ <em>splits</em> in the quadratic number field $K = \\mathbb{Q}(\\sqrt a)$. Splitting is governed by the Frobenius element $\\mathrm{Frob}_p \\in \\Gal(K/\\mathbb{Q}) \\cong \\{\\pm 1\\}$. The ramification of $K/\\mathbb{Q}$ is supported on primes dividing $4a$, so $K$ is contained in the cyclotomic field $\\mathbb{Q}(\\zeta_{4a})$; Frobenius in a cyclotomic field is literally raising $\\zeta\\mapsto \\zeta^p$, which depends only on $p \\bmod 4a$. Quadratic reciprocity <em>is</em> the compatibility of these two pictures.</p>\n\n<div class=\"note\">The keyword is <strong>abelian extension</strong>. The Frobenius element in an abelian Galois group depends only on a congruence condition on $p$ — that is the one-line summary of class field theory, and the reason reciprocity exists.</div>\n\n<h3>Where to read next</h3>\n<ul>\n  <li><a href=\"./algebraic-number-theory.html\">Algebraic number theory</a> — rings of integers, primes splitting, Dedekind domains.</li>\n  <li><a href=\"./galois.html\">Galois theory</a> — the algebraic side of the Frobenius.</li>\n  <li><a href=\"./elliptic-curves.html\">Elliptic curves</a> — reciprocity for modular forms (the Taniyama–Shimura side of Langlands).</li>\n  <li><em>Sums of squares</em> (see <code>additive-number-theory.html</code>) — Fermat's theorem on $p = x^2+y^2$ is $\\left(\\tfrac{-1}{p}\\right) = +1$.</li>\n  <li><em>p-adic numbers</em> (see <code>p-adic-numbers.html</code>) — reciprocity generalises via Hilbert symbols and the product formula.</li>\n  <li><em>Frobenius and reciprocity</em> (forthcoming <code>frobenius-and-reciprocity.html</code>) — the long climb from Gauss to Langlands.</li>\n</ul>\n\n<p class=\"small\">Sources: Ash &amp; Gross, <em>Fearless Symmetry</em>, chs. 7–8; Edwards, <em>Higher Arithmetic</em>; Ireland &amp; Rosen, <em>A Classical Introduction to Modern Number Theory</em>, chs. 5 &amp; 11; Davenport, <em>The Higher Arithmetic</em>.</p>\n</section>\n"
+          "html": "<section id=\"why\">\n<h2>9. Gauss sums and the way to Frobenius</h2>\n<p>The count of points proves the law, but it does not tell us why there is such a law. A second proof gives a reason. Let $\\zeta=e^{2\\pi i/p}$. We add up its powers with the Legendre symbols as signs:</p>\n<p style=\"text-align:center\">$\\displaystyle g=\\sum_{k=1}^{p-1}\\Bigl(\\frac{k}{p}\\Bigr)\\,\\zeta^k .$</p>\n<p>This is a <strong>Gauss sum</strong>. In the figure we add one term after the other. Each step has the length $1$. Where does the path end?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "residue-planes",
+          "params": {
+            "widgetId": "w-qr-sum",
+            "title": "The path of a Gauss sum",
+            "hint": "choose $p$; blue steps: $+\\zeta^k$; pink steps: $-\\zeta^k$; the green circle has the radius $\\sqrt p$",
+            "figure": "sum",
+            "controls": "<div class=\"row\"><label for=\"qj-p\">$p$</label><input id=\"qj-p\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The prime p\"><span id=\"qj-p-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $p^*=(-1)^{\\frac{p-1}2}p$, so $p^*=p$ for $p\\equiv1\\bmod4$ and $p^*=-p$ for $p\\equiv3\\bmod4$. Then $g^2=p^*$.</div>\n<p><strong>Proof.</strong> In $g^2=\\sum_{j,k}\\Bigl(\\frac{jk}{p}\\Bigr)\\zeta^{j+k}$ we write $k\\equiv jm$. Then $\\Bigl(\\frac{jk}{p}\\Bigr)=\\Bigl(\\frac{j^2m}{p}\\Bigr)=\\Bigl(\\frac{m}{p}\\Bigr)$, and</p>\n<p style=\"text-align:center\">$\\displaystyle g^2=\\sum_{m=1}^{p-1}\\Bigl(\\frac{m}{p}\\Bigr)\\sum_{j=1}^{p-1}\\zeta^{j(1+m)} .$</p>\n<p>The inner sum is $p-1$ for $m=p-1$. For all other $m$ it is $-1$, because all $p$-th roots of unity together have the sum $0$. Half of the symbols are $1$ and half are $-1$, so $\\sum_m\\Bigl(\\frac{m}{p}\\Bigr)=0$. We get $g^2=p\\,\\Bigl(\\frac{-1}{p}\\Bigr)=p^*$. $\\square$</p>\n<p>So $\\sqrt{p^*}$ is a sum of roots of unity. Now let $q$ be another odd prime. We calculate $g^q$ in two ways, in the ring $\\mathbb Z[\\zeta]$ modulo $q$. First, by Euler's criterion, $g^q=g\\,(p^*)^{\\frac{q-1}2}\\equiv\\Bigl(\\frac{p^*}{q}\\Bigr)\\,g$. Second, $q$-th powers are compatible with sums modulo $q$, so</p>\n<p style=\"text-align:center\">$\\displaystyle g^q\\equiv\\sum_k\\Bigl(\\frac{k}{p}\\Bigr)\\zeta^{qk}=\\Bigl(\\frac{q}{p}\\Bigr)\\sum_k\\Bigl(\\frac{qk}{p}\\Bigr)\\zeta^{qk}=\\Bigl(\\frac{q}{p}\\Bigr)\\,g .$</p>\n<p>We multiply by $g$ and cancel $g^2=p^*$, which is invertible modulo $q$. The result is $\\Bigl(\\frac{p^*}{q}\\Bigr)=\\Bigl(\\frac{q}{p}\\Bigr)$. This is the reciprocity law in one short formula: since $\\Bigl(\\frac{-1}{q}\\Bigr)=(-1)^{(q-1)/2}$, it is the same as the formula of section 6.</p>\n<p><strong>The meaning.</strong> The left side asks how the prime $q$ behaves in the field $K=\\mathbb Q(\\sqrt{p^*})$: the <a href=\"./algebraic-number-theory.html#ramification\">ideal</a> $(q)$ is a product of two different prime ideals if the symbol is $1$, and it stays prime if the symbol is $-1$. The right side sees $K$ inside of $\\mathbb Q(\\zeta)$. There the <a href=\"./frobenius-and-reciprocity.html#frobenius\">Frobenius element</a> of $q$ is the map $\\zeta\\mapsto\\zeta^q$, and it sends $\\sqrt{p^*}=g$ to $\\Bigl(\\frac{q}{p}\\Bigr)\\,g$. So the law says: the Frobenius element depends only on $q$ modulo $p$, because it only has to know what happens to $\\zeta$.</p>\n<p>In this form the law can be generalized. By the theorem of Kronecker and Weber every finite extension of $\\mathbb Q$ with a commutative Galois group lies in a field generated by a root of unity. So in all these fields the behaviour of $q$ depends only on $q$ modulo some number. <a href=\"./class-field-theory.html\">Class field theory</a> does the same for all number fields, and the Langlands program looks for such laws when the Galois group is not commutative.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -1,0 +1,338 @@
+{
+  "topic": "inequalities",
+  "quizzes": {
+    "inq-convex": {
+      "title": "Convexity and Jensen’s inequality",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which function is convex on all of $\\mathbb R$?",
+          "choices": [
+            "$\\sin x$",
+            "$|x|$",
+            "$x^3$"
+          ],
+          "answer": 1,
+          "explain": "A line between two points of the graph of $|x|$ never lies below it. $x^3$ bends downwards for $x\\lt0$, and $\\sin x$ bends both ways.",
+          "hint": "Draw the three graphs."
+        },
+        {
+          "type": "mcq",
+          "q": "A random number $X$ has the mean $3$. What do we know about the mean of $X^2$?",
+          "choices": [
+            "It is at least $9$.",
+            "It is exactly $9$.",
+            "It is at most $9$."
+          ],
+          "answer": 0,
+          "explain": "$x^2$ is convex, so $(\\mathbb EX)^2\\le\\mathbb E(X^2)$.",
+          "hint": "Use Jensen’s inequality with $f(x)=x^2$."
+        },
+        {
+          "type": "numeric",
+          "q": "The numbers $a,b\\gt0$ have the sum $10$. How large can $ab$ be at most?",
+          "answer": 25,
+          "tol": 0.000001,
+          "explain": "$\\sqrt{ab}\\le\\frac{a+b}2=5$, with equality for $a=b=5$.",
+          "hint": "Compare the geometric with the arithmetic mean."
+        }
+      ]
+    },
+    "inq-means": {
+      "title": "Power means and their order",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "You drive to a town with the speed $30$ and back with the speed $60$. What is your average speed?",
+          "answer": 40,
+          "tol": 0.000001,
+          "explain": "The harmonic mean: $\\frac2{\\frac1{30}+\\frac1{60}}=40$.",
+          "hint": "Both ways have the same length. Which mean is this?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which order is right for two different positive numbers?",
+          "choices": [
+            "$M_{-1}\\lt M_1\\lt M_0$",
+            "$M_0\\lt M_{-1}\\lt M_1$",
+            "$M_{-1}\\lt M_0\\lt M_1$"
+          ],
+          "answer": 2,
+          "explain": "$M_p$ grows with $p$.",
+          "hint": "Order the powers."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens to $M_p(2,8)$ for $p\\to\\infty$?",
+          "choices": [
+            "It tends to $8$.",
+            "It tends to $5$.",
+            "It grows without a bound."
+          ],
+          "answer": 0,
+          "explain": "The largest number wins, and no mean is larger than it.",
+          "hint": "Which of the two powers $2^p$ and $8^p$ decides?"
+        }
+      ]
+    },
+    "inq-holder": {
+      "title": "Young’s, Hölder’s and Minkowski’s inequalities",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the conjugate exponent of $p=4$?",
+          "answer": 1.3333333333333333,
+          "tol": 0.01,
+          "explain": "$\\frac1q=1-\\frac14=\\frac34$, so $q=\\frac43$.",
+          "hint": "$\\frac1p+\\frac1q=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "When are both sides of Young’s inequality equal for $p=q=2$?",
+          "choices": [
+            "only for $u=v=0$",
+            "only for $u=v=1$",
+            "exactly for $u=v$"
+          ],
+          "answer": 2,
+          "explain": "$\\frac{u^2}2+\\frac{v^2}2-uv=\\frac{(u-v)^2}2$.",
+          "hint": "Write the difference as a square."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $\\int f^2=4$ and $\\int g^2=9$. What do we know about $\\int|fg|$?",
+          "choices": [
+            "It is exactly $6$.",
+            "It is at most $6$.",
+            "It is at most $36$, and $36$ is possible."
+          ],
+          "answer": 1,
+          "explain": "$\\|f\\|_2=2$ and $\\|g\\|_2=3$, so $\\int|fg|\\le6$. If $f$ and $g$ live in different places, it is even $0$.",
+          "hint": "Take the square roots first."
+        }
+      ]
+    },
+    "inq-majorization": {
+      "title": "Majorization and doubly stochastic matrices",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which list is majorized by $(6,3,0)$?",
+          "choices": [
+            "$(5,2,2)$",
+            "$(7,1,1)$",
+            "$(5,5,0)$"
+          ],
+          "answer": 0,
+          "explain": "$5\\le6$, $5+2\\le9$, and the sums are $9$. In $(7,1,1)$ the largest number is too large, and $(5,5,0)$ has another sum.",
+          "hint": "Compare the largest numbers, then the sums of the two largest."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $y\\prec x$. Which inequality is certain?",
+          "choices": [
+            "$\\sum y_i^2\\ge\\sum x_i^2$",
+            "$\\sum y_i\\lt\\sum x_i$",
+            "$\\sum e^{y_i}\\le\\sum e^{x_i}$"
+          ],
+          "answer": 2,
+          "explain": "$e^x$ is convex. For squares the direction is the other one, and the sums themselves are equal.",
+          "hint": "Which of the functions is convex, and in which direction does the theorem go?"
+        },
+        {
+          "type": "numeric",
+          "q": "A symmetric $2\\times2$ matrix has the eigenvalues $5$ and $1$. How large can its first diagonal entry be at most?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The diagonal is majorized by $(5,1)$, so no entry is larger than $5$.",
+          "hint": "Use Schur’s theorem."
+        }
+      ]
+    },
+    "inq-order": {
+      "title": "Rearranging sums and functions",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Pair the numbers $1,2,3$ with $4,5,6$ and add the three products. What is the smallest possible sum?",
+          "answer": 28,
+          "tol": 0.000001,
+          "explain": "Opposite order: $1\\cdot6+2\\cdot5+3\\cdot4=28$.",
+          "hint": "Which order is the worst one?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which quantity can change when $f$ is replaced by $f^*$?",
+          "choices": [
+            "the integral of $f$",
+            "the integral of $|\\nabla f|^2$",
+            "the volume of the set $\\{f\\gt1\\}$"
+          ],
+          "answer": 1,
+          "explain": "It can become smaller. The volumes of the layers stay the same, and with them the integral.",
+          "hint": "What does the construction keep by definition?"
+        },
+        {
+          "type": "mcq",
+          "q": "All these drums have the same area and the same skin. Which one has the lowest tone?",
+          "choices": [
+            "the square one",
+            "the long and thin one",
+            "the round one"
+          ],
+          "answer": 2,
+          "explain": "This is the theorem of Faber and Krahn.",
+          "hint": "Which shape does the rearrangement produce?"
+        }
+      ]
+    },
+    "inq-hardy": {
+      "title": "Hardy’s inequality for averages",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Let $\\sum a_n^2=1$ with $a_n\\ge0$. What follows for the averages?",
+          "choices": [
+            "$\\sum A_n^2\\lt4$",
+            "$\\sum A_n^2\\le1$",
+            "$\\sum A_n^2$ can be infinite."
+          ],
+          "answer": 0,
+          "explain": "This is the inequality for $p=2$. For $a_1=1$ and all others $0$ the sum is $\\sum\\frac1{n^2}\\approx1.64$, so $1$ is too small.",
+          "hint": "Which constant belongs to $p=2$?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is Hardy’s constant $\\bigl(\\frac p{p-1}\\bigr)^p$ for $p=3$?",
+          "answer": 3.375,
+          "tol": 0.01,
+          "explain": "$\\bigl(\\frac32\\bigr)^3=\\frac{27}8$.",
+          "hint": "Put in $p=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the theorem need $p\\gt1$?",
+          "choices": [
+            "Because $x^p$ is not convex for $p=1$.",
+            "Because for $p=1$ all averages would be equal.",
+            "Because for $p=1$ the sum of the averages is infinite."
+          ],
+          "answer": 2,
+          "explain": "For $a_1=1$ and all others $0$ the averages are $\\frac1n$, and $\\sum\\frac1n$ is infinite.",
+          "hint": "Take $a_1=1$ and all others $0$."
+        }
+      ]
+    },
+    "inq-volume": {
+      "title": "Volumes of sums of sets",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$A$ is a square with the side $2$ and $B$ is a square with the side $3$, both with sides along the axes. What is the area of $A+B$?",
+          "answer": 25,
+          "tol": 0.000001,
+          "explain": "$A+B$ is a square with the side $5$. Here $\\sqrt{25}=\\sqrt4+\\sqrt9$: equality.",
+          "hint": "What are the sides of $A+B$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$A$ and $B$ in space have the volume $1$ each. How small can the volume of $A+B$ be?",
+          "choices": [
+            "$2$",
+            "$8$",
+            "$4$"
+          ],
+          "answer": 1,
+          "explain": "$|A+B|^{1/3}\\ge1+1=2$, so $|A+B|\\ge8$. For $A=B$, a cube, both are equal.",
+          "hint": "Take the cube roots."
+        },
+        {
+          "type": "mcq",
+          "q": "What does one do to get the surface area from the volume?",
+          "choices": [
+            "One makes the body a little thicker and looks at the growth of the volume.",
+            "One cuts the body with many planes and adds up the areas.",
+            "One divides the volume by the diameter of the body."
+          ],
+          "answer": 0,
+          "explain": "$|A+\\varepsilon B|-|A|$ is about $\\varepsilon$ times the surface area.",
+          "hint": "What is the set $A+\\varepsilon B$?"
+        }
+      ]
+    },
+    "inq-sharp": {
+      "title": "Best constants and who reaches them",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The three shadows of a body in space have the areas $4$, $4$ and $4$. How large can its volume be at most?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$|K|^2\\le64$. A cube with the side $2$ reaches it.",
+          "hint": "Multiply the areas."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function gives equality in the inequality of Babenko and Beckner?",
+          "choices": [
+            "$\\frac1{1+x^2}$",
+            "$e^{-|x|}$",
+            "$e^{-\\pi x^2}$"
+          ],
+          "answer": 2,
+          "explain": "The bell curve is its own Fourier transform.",
+          "hint": "Which one is its own Fourier transform?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does “the best constant is $1$” mean?",
+          "choices": [
+            "Both sides are always equal.",
+            "The inequality holds with $1$, and with no smaller number.",
+            "The inequality holds only for objects of the size $1$."
+          ],
+          "answer": 1,
+          "explain": "Equality for a single object is enough to show that no smaller number works, but even that is not needed.",
+          "hint": "What does “best” mean for a bound from above?"
+        }
+      ]
+    },
+    "inq-open": {
+      "title": "Sharp inequalities in 2026",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "For which convex bodies with $K=-K$ is $|K|\\,|K^\\circ|$ largest?",
+          "choices": [
+            "for cubes",
+            "for simplices",
+            "for balls"
+          ],
+          "answer": 2,
+          "explain": "This is the theorem of Blaschke and Santaló; all images of the ball under linear maps have the same product. Mahler asked for the smallest product.",
+          "hint": "Which question did Mahler ask, and which one was already answered?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is known about Grothendieck’s constant?",
+          "choices": [
+            "It is finite, but its exact value is unknown.",
+            "It grows with the size of the matrix.",
+            "It is exactly $\\frac\\pi2$."
+          ],
+          "answer": 0,
+          "explain": "It lies between $1.67$ and $1.79$, and $\\frac\\pi2\\approx1.57$ is too small.",
+          "hint": "What did Grothendieck prove in 1953?"
+        },
+        {
+          "type": "numeric",
+          "q": "For the square $K=[-1,1]^2$ the dual $K^\\circ$ consists of all $(x,y)$ with $|x|+|y|\\le1$. What is $|K|\\,|K^\\circ|$?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$4\\cdot2=8=\\frac{4^2}{2!}$, the smallest value for $n=2$.",
+          "hint": "The dual is a square with the diagonals $2$."
+        }
+      ]
+    }
+  }
+}

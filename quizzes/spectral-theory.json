@@ -6,42 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which set is $\\lambda$ in the spectrum $\\sigma(T)$ of a bounded operator $T$?",
+          "q": "When does $\\lambda$ lie in the spectrum of a bounded operator $T$?",
           "choices": [
-            "$\\{\\lambda : T-\\lambda I \\text{ has non-trivial kernel}\\}$",
-            "$\\{\\lambda : T-\\lambda I \\text{ is not invertible in } B(H)\\}$",
-            "$\\{\\lambda : \\|\\lambda\\|<\\|T\\|\\}$",
-            "$\\{\\lambda : T\\varphi=\\lambda\\varphi \\text{ for some unit vector }\\varphi\\}$"
+            "Only if $Tx=\\lambda x$ for some $x\\ne0$",
+            "If $|\\lambda|\\le\\|T\\|$",
+            "If $T-\\lambda$ has no bounded inverse",
+            "If $T-\\lambda$ is self-adjoint"
+          ],
+          "answer": 2,
+          "explain": "Eigenvalues lie in the spectrum, but there can be other points. For multiplication by $x$ on $L^2[0,1]$ the spectrum is $[0,1]$, and there is no eigenvalue."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the spectrum of multiplication by $g(x)=x^2$ on $L^2[0,2]$?",
+          "choices": [
+            "$[0,4]$",
+            "$[0,2]$",
+            "$\\{0,4\\}$",
+            "It is empty"
+          ],
+          "answer": 0,
+          "explain": "It is the set of values of $g$ on $[0,2]$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these is always true for the spectrum of a bounded operator?",
+          "choices": [
+            "It consists of eigenvalues",
+            "It is finite",
+            "It is real",
+            "It is not empty, and it is compact"
+          ],
+          "answer": 3,
+          "explain": "It is closed, it lies in the disk $|\\lambda|\\le\\|T\\|$, and by Liouville's theorem it is not empty."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A function $g$ has the value $3$ on an interval of length $\\frac1{10}$. What do we know about $\\lambda=3$ for $M_g$?",
+          "choices": [
+            "It does not lie in the spectrum",
+            "It is an eigenvalue with an eigenspace of infinite dimension",
+            "It is the norm of $M_g$",
+            "It is an approximate eigenvalue, but no eigenvalue"
           ],
           "answer": 1,
-          "hint": "On infinite-dimensional spaces, $T-\\lambda I$ can be injective without being invertible.",
-          "explain": "The spectrum is the set of $\\lambda$ for which $T-\\lambda I$ fails to be invertible as an element of $B(H)$. The set where the kernel is non-trivial and the set with a unit eigenvector both describe the point spectrum (eigenvalues), which is generally a proper subset of $\\sigma(T)$."
+          "explain": "Each $f$ that is $0$ outside of this interval satisfies $gf=3f$, and there are infinitely many independent functions of this kind.",
+          "hint": "Take an $f$ that is $0$ outside of the interval."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $g(x)=x$ on $[0,1]$ and $\\lambda=1.5$. What is the norm of $(M_g-\\lambda)^{-1}$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The inverse divides by $x-1.5$. The largest value of $\\frac1{|x-1.5|}$ on $[0,1]$ is $\\frac1{0.5}=2$, at $x=1$.",
+          "hint": "The inverse is multiplication by $\\frac1{x-1.5}$."
         },
         {
           "type": "mcq",
-          "q": "On $\\ell^2(\\mathbb{N})$, the right shift $S(x_1,x_2,\\dots)=(0,x_1,x_2,\\dots)$ has what spectrum?",
+          "q": "$T-\\lambda$ has a bounded inverse $R$. How small can $\\|Tx-\\lambda x\\|$ be for a vector $x$ of norm $1$?",
           "choices": [
-            "Just $\\{0\\}$",
-            "The unit circle $\\{\\lambda:|\\lambda|=1\\}$",
-            "The closed unit disk $\\{\\lambda:|\\lambda|\\le 1\\}$",
-            "Empty"
+            "As small as we like",
+            "It is at least $1/\\|R\\|$",
+            "It is at least $\\|R\\|$",
+            "It can be $0$"
           ],
-          "answer": 2,
-          "hint": "$S$ is an isometry so $\\|S\\|=1$, and $\\sigma(S)$ is closed inside the disk of radius $\\|S\\|$.",
-          "explain": "The right shift has no eigenvalues (point spectrum is empty), but $\\sigma(S)$ equals the closed unit disk: every $|\\lambda|<1$ lies in the residual spectrum (range not dense), and $|\\lambda|=1$ in the continuous spectrum. By contrast the left shift has the open disk in point spectrum."
-        },
-        {
-          "type": "mcq",
-          "q": "Why is $\\sigma(T)$ always non-empty for $T\\in B(H)$?",
-          "choices": [
-            "Because $T$ has at least one eigenvalue",
-            "Because $0\\in\\sigma(T)$ for every operator",
-            "Because the resolvent $\\lambda\\mapsto(T-\\lambda I)^{-1}$ is a bounded entire function vanishing at infinity if $\\sigma(T)=\\emptyset$, contradicting Liouville",
-            "Because the spectral radius formula forces it"
-          ],
-          "answer": 2,
-          "hint": "Apply Liouville's theorem to the operator-valued resolvent.",
-          "explain": "If $\\sigma(T)=\\emptyset$ then the resolvent $R(\\lambda)=(T-\\lambda I)^{-1}$ is entire as a $B(H)$-valued function, and $R(\\lambda)\\to 0$ as $|\\lambda|\\to\\infty$. Liouville (in the Banach-space-valued form) forces $R\\equiv 0$, contradicting $R(\\lambda)(T-\\lambda I)=I$. So $\\sigma(T)$ is non-empty."
+          "answer": 1,
+          "explain": "$1=\\|x\\|=\\|R(T-\\lambda)x\\|\\le\\|R\\|\\,\\|Tx-\\lambda x\\|$. So $\\lambda$ is no approximate eigenvalue.",
+          "hint": "Write $x=R(T-\\lambda)x$."
         }
       ]
     },
@@ -50,44 +83,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "If $T=T^*$ on a Hilbert space, what does $\\sigma(T)$ look like?",
+          "q": "Where does the spectrum of a bounded self-adjoint operator lie?",
           "choices": [
-            "Always finite",
-            "Contained in $\\mathbb{R}$",
-            "Contained in the unit disk",
-            "Contained in $i\\mathbb{R}$ (imaginary axis)"
+            "On the unit circle",
+            "Anywhere in the disk $|\\lambda|\\le\\|T\\|$",
+            "On the imaginary line",
+            "On the real line"
           ],
-          "answer": 1,
-          "hint": "Use $\\langle T\\varphi,\\varphi\\rangle=\\langle\\varphi,T\\varphi\\rangle$ to constrain Im $\\lambda$.",
-          "explain": "If $T=T^*$ and $\\lambda=a+ib$ with $b\\ne 0$, then $\\|(T-\\lambda)\\varphi\\|^2=\\|(T-a)\\varphi\\|^2+b^2\\|\\varphi\\|^2\\ge b^2\\|\\varphi\\|^2$, so $T-\\lambda$ is bounded below and has closed range; the same holds for $T-\\bar\\lambda=(T-\\lambda)^*$, so the range is dense, hence $T-\\lambda$ is invertible. Therefore $\\sigma(T)\\subset\\mathbb{R}$."
+          "answer": 3,
+          "explain": "For $\\lambda=a+ib$ with $b\\ne0$ we have $\\|(T-\\lambda)x\\|\\ge|b|\\,\\|x\\|$, and so $T-\\lambda$ has a bounded inverse."
+        },
+        {
+          "type": "numeric",
+          "q": "A self-adjoint operator has the spectrum $\\{-5,1,3\\}$. What is its norm?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The norm is the largest absolute value in the spectrum."
         },
         {
           "type": "mcq",
-          "q": "For self-adjoint $T$, the spectral radius $r(T)=\\sup_{\\lambda\\in\\sigma(T)}|\\lambda|$ equals:",
+          "q": "$\\lambda\\in\\sigma(T)$ for a self-adjoint $T$. What is true for $\\lambda$?",
           "choices": [
-            "$\\|T\\|^{1/2}$",
-            "$\\|T\\|$ exactly",
-            "Strictly less than $\\|T\\|$",
-            "$\\sqrt{\\|T^*T\\|}$"
+            "It is an approximate eigenvalue",
+            "It is an eigenvalue",
+            "It is positive",
+            "It is $\\pm\\|T\\|$"
           ],
-          "answer": 1,
-          "hint": "Combine the spectral radius formula $r(T)=\\lim\\|T^n\\|^{1/n}$ with $\\|T^2\\|=\\|T\\|^2$ for self-adjoint $T$.",
-          "explain": "For self-adjoint $T$, $\\|T^2\\|=\\|T\\|^2$ (because $\\|T^2\\|=\\|T^*T\\|=\\|T\\|^2$), and inductively $\\|T^{2^k}\\|=\\|T\\|^{2^k}$. Thus $r(T)=\\lim\\|T^n\\|^{1/n}=\\|T\\|$. (For general operators only $r(T)\\le\\|T\\|$.)"
+          "answer": 0,
+          "explain": "There are vectors $x_n$ of norm $1$ with $\\|Tx_n-\\lambda x_n\\|\\to0$. A true eigenvector need not exist."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A self-adjoint operator $T$ has the spectrum $[0,3]$. What is the norm of $(T-4i)^{-1}$?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "The nearest point of the spectrum is $0$, at the distance $4$. So the norm is $\\frac14$.",
+          "hint": "Find the distance from $4i$ to the spectrum."
         },
         {
-          "type": "multi-select",
-          "q": "Which parts of the spectrum can a bounded self-adjoint operator have?",
+          "type": "mcq",
+          "q": "A bounded operator $T\\ne0$ has the spectrum $\\{0\\}$. What follows?",
           "choices": [
-            "Point spectrum",
-            "Continuous spectrum",
-            "Residual spectrum"
+            "Nothing, such an operator does not exist",
+            "$T$ is self-adjoint",
+            "$T$ is not self-adjoint",
+            "$\\|T\\|=0$"
           ],
-          "answer": [
-            0,
-            1
+          "answer": 2,
+          "explain": "For a self-adjoint operator the norm would be the largest $|\\lambda|$ in the spectrum, and so $0$. The matrix $N$ of the section is an example of such a $T$.",
+          "hint": "What would the norm be for a self-adjoint operator?"
+        },
+        {
+          "type": "mcq",
+          "q": "$\\lambda\\notin\\sigma(T)$ and $\\|(T-\\lambda)^{-1}\\|=5$, where $T$ is any bounded operator. What do we know about the spectrum?",
+          "choices": [
+            "It contains a point at the distance $\\frac15$ from $\\lambda$",
+            "It lies in the disk of radius $5$ around $\\lambda$",
+            "It has no point nearer to $\\lambda$ than $\\frac15$",
+            "It is real"
           ],
-          "hint": "Use that $\\overline{\\mathrm{Ran}(T-\\lambda)}^\\perp = \\ker(T-\\bar\\lambda)$ when $T$ is self-adjoint and $\\lambda\\in\\mathbb{R}$.",
-          "explain": "Self-adjoint operators have empty residual spectrum: if $\\lambda\\in\\mathbb{R}$ and $T-\\lambda$ has range not dense, then $\\ker(T-\\lambda)^*=\\ker(T-\\lambda)\\ne 0$, so $\\lambda$ is actually in the point spectrum, contradiction. Point and continuous spectrum are both possible."
+          "answer": 2,
+          "explain": "The open disk with the radius $\\frac15$ contains no point of the spectrum. For normal operators there is always a point at exactly this distance.",
+          "hint": "Use the theorem about the disk."
         }
       ]
     },
@@ -96,42 +155,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A compact self-adjoint operator $K\\ne 0$ on a separable Hilbert space admits:",
+          "q": "$K$ is compact and self-adjoint on an infinite-dimensional separable Hilbert space. What is true for its eigenvalues $\\lambda_n$?",
           "choices": [
-            "An orthonormal basis of eigenvectors with eigenvalues in $\\mathbb{R}\\setminus\\{0\\}$ accumulating only at 0",
-            "An orthonormal basis of eigenvectors all with eigenvalue 0",
-            "No eigenvectors in general",
-            "Eigenvalues all bounded away from 0"
+            "They tend to $0$",
+            "They tend to $\\|K\\|$",
+            "They are positive",
+            "They are all different"
           ],
           "answer": 0,
-          "hint": "Riesz–Schauder forces a discrete non-zero spectrum.",
-          "explain": "By the spectral theorem for compact self-adjoint operators, $K=\\sum_n\\lambda_n\\langle\\varphi_n,\\cdot\\rangle\\varphi_n$ with $(\\varphi_n)$ orthonormal eigenvectors, $\\lambda_n\\in\\mathbb{R}$, and $\\lambda_n\\to 0$. The eigenspace at 0 may be infinite-dimensional (the kernel)."
+          "explain": "If infinitely many had $|\\lambda_n|\\ge c\\gt0$, the vectors $K\\varphi_n$ would have distances of at least $c\\sqrt2$, and no subsequence could converge."
         },
         {
           "type": "mcq",
-          "q": "Why must each non-zero eigenvalue $\\lambda_n$ of a compact operator have finite-dimensional eigenspace?",
+          "q": "In the proof, why is the approximate eigenvalue $\\lambda=\\pm\\|K\\|$ a true eigenvalue?",
           "choices": [
-            "Because $K$ is bounded",
-            "Because the unit ball of an infinite-dimensional eigenspace is mapped to itself, contradicting compactness of $K$ (since $K$ acts as $\\lambda_n\\cdot I$ there)",
-            "Because eigenspaces are always finite-dimensional",
-            "Because of the open mapping theorem"
+            "Because $\\lambda$ is real",
+            "Because every approximate eigenvalue is an eigenvalue",
+            "Because the space has a finite dimension",
+            "Because $K$ is compact and $\\lambda\\ne0$, a subsequence of the vectors $x_n$ converges"
+          ],
+          "answer": 3,
+          "explain": "$Kx_n$ converges along a subsequence, and $x_n$ is near to $\\frac1\\lambda Kx_n$."
+        },
+        {
+          "type": "numeric",
+          "q": "$K$ has the eigenvalues $1,\\frac12,\\frac13,\\dots$, and $K_4$ is the sum of the first $4$ terms. What is $\\|K-K_4\\|$?",
+          "answer": 0.2,
+          "tol": 0.000001,
+          "explain": "The norm is the largest eigenvalue that is missing, $\\lambda_5=\\frac15$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Can the identity on $\\ell^2$ be compact?",
+          "choices": [
+            "Yes, because it is self-adjoint",
+            "No, because its eigenvalue $1$ has an eigenspace of infinite dimension",
+            "No, because it has no eigenvector",
+            "Yes, because its norm is $1$"
           ],
           "answer": 1,
-          "hint": "On the eigenspace, $K$ acts as a non-zero scalar.",
-          "explain": "On the eigenspace $E_{\\lambda_n}$, $K$ acts as multiplication by $\\lambda_n\\ne 0$. If $E_{\\lambda_n}$ were infinite-dimensional, the unit ball (closed and bounded but not compact) would map under $K$ to a bounded set whose closure contains $\\lambda_n\\cdot$(unit ball), which fails to be compact, contradicting compactness of $K$."
+          "explain": "We could list infinitely many eigenvalues $1$, and they do not tend to $0$.",
+          "hint": "What must the eigenvalues tend to?"
         },
         {
           "type": "mcq",
-          "q": "The integral operator $(Kf)(x)=\\int_0^1 k(x,y)f(y)\\,dy$ on $L^2[0,1]$ is compact and self-adjoint when $k$ is:",
+          "q": "Let $u=Kf$ be the solution of $-u''=f$ with $u(0)=u(1)=0$, for $f(x)=\\sin2\\pi x$. What is $u$?",
           "choices": [
-            "Bounded and measurable",
-            "$L^2([0,1]^2)$ and $k(x,y)=\\overline{k(y,x)}$",
-            "Continuous and skew-symmetric",
-            "Real-analytic"
+            "$4\\pi^2\\sin2\\pi x$",
+            "$\\frac1{4\\pi^2}\\sin2\\pi x$",
+            "$-\\frac1{2\\pi}\\cos2\\pi x$",
+            "An infinite series"
           ],
           "answer": 1,
-          "hint": "Hilbert–Schmidt $\\Rightarrow$ compact; symmetric kernel $\\Rightarrow$ self-adjoint.",
-          "explain": "If $k\\in L^2([0,1]^2)$, the integral operator is Hilbert–Schmidt with $\\|K\\|_{HS}^2=\\iint|k(x,y)|^2\\,dx\\,dy$, hence compact. Self-adjointness $\\langle Kf,g\\rangle=\\langle f,Kg\\rangle$ is equivalent to $k(x,y)=\\overline{k(y,x)}$."
+          "explain": "$f$ is an eigenvector of $K$ with the eigenvalue $\\frac1{4\\pi^2}$.",
+          "hint": "Is $f$ an eigenvector of $K$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $\\varphi$ be an eigenvector of the self-adjoint $K$, and let $x$ be orthogonal to $\\varphi$. What do we know about $Kx$?",
+          "choices": [
+            "It is $0$",
+            "It is a multiple of $\\varphi$",
+            "It is a multiple of $x$",
+            "It is orthogonal to $\\varphi$"
+          ],
+          "answer": 3,
+          "explain": "$\\langle Kx,\\varphi\\rangle=\\langle x,K\\varphi\\rangle=\\lambda\\langle x,\\varphi\\rangle=0$. This is why the proof can go on in the orthogonal complement.",
+          "hint": "Compute $\\langle Kx,\\varphi\\rangle$."
         }
       ]
     },
@@ -140,42 +232,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The bounded spectral theorem expresses a self-adjoint operator $T$ as:",
+          "q": "Let $T$ be multiplication by $x$ on $L^2[0,1]$. What does $E([0,\\frac12])$ do with a function $f$?",
           "choices": [
-            "A finite sum $T=\\sum\\lambda_k P_k$ of eigenprojections",
-            "$T=\\int_{\\sigma(T)}\\lambda\\,dE_\\lambda$ for a unique projection-valued measure $E$ on the Borel sets of $\\sigma(T)$",
-            "$T=U|T|$ (polar decomposition)",
-            "A power series in $T$"
+            "It keeps the values over $[0,\\frac12]$ and sets the others to $0$",
+            "It multiplies $f$ by $\\frac12$",
+            "It integrates $f$ from $0$ to $\\frac12$",
+            "It gives $0$, because $T$ has no eigenvector"
           ],
-          "answer": 1,
-          "hint": "Functional calculus produces a PVM, not a discrete sum, when the spectrum is continuous.",
-          "explain": "Every bounded self-adjoint operator admits a unique projection-valued measure $E$ supported on $\\sigma(T)\\subset\\mathbb{R}$ with $T=\\int\\lambda\\,dE_\\lambda$. The discrete sum form is the special case where the spectrum is a finite or countable set of eigenvalues (e.g. compact)."
+          "answer": 0,
+          "explain": "This is the orthogonal projection onto the functions that are $0$ outside of $[0,\\frac12]$."
         },
         {
           "type": "mcq",
-          "q": "If $T$ is the multiplication operator $(Tf)(x)=x\\cdot f(x)$ on $L^2[0,1]$, what is $\\sigma(T)$ and the PVM?",
+          "q": "How do we recognise an eigenvalue $\\lambda$ of $T$ by the projection-valued measure?",
           "choices": [
-            "$\\sigma(T)=\\{0\\}$, no PVM",
-            "$\\sigma(T)=[0,1]$ continuous, $E_\\Omega f=\\mathbf{1}_\\Omega\\cdot f$",
-            "$\\sigma(T)=\\mathbb{N}$, point spectrum",
-            "$\\sigma(T)=[0,1]$, but PVM is identity"
+            "$E(\\{\\lambda\\})=0$",
+            "$E(\\{\\lambda\\})=I$",
+            "$E(\\{\\lambda\\})\\ne0$",
+            "$\\lambda=0$"
           ],
-          "answer": 1,
-          "hint": "For multiplication operators, the PVM is multiplication by indicator functions.",
-          "explain": "$T$ is self-adjoint with purely continuous spectrum $\\sigma(T)=[0,1]$. The associated PVM is $E_\\Omega f = \\mathbf{1}_\\Omega(x) f(x)$ for Borel $\\Omega\\subset[0,1]$, and $T=\\int_0^1\\lambda\\,dE_\\lambda$. Every bounded self-adjoint operator is unitarily equivalent to such a multiplication operator on some $L^2(\\mu)$."
+          "answer": 2,
+          "explain": "Then $E(\\{\\lambda\\})$ is the projection onto the eigenspace. In the picture of the shares it is a jump."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $T$ be multiplication by $x$ on $L^2[0,1]$, and let $f=1$. What is the share of $f$ in $[0.2,0.5]$?",
+          "answer": 0.3,
+          "tol": 0.000001,
+          "explain": "$\\|E(B)f\\|^2=\\int_{0.2}^{0.5}1\\,dx=0.3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$T$ is self-adjoint with $\\sigma(T)=[-2,2]$. What is $\\|T^2-1\\|$?",
+          "choices": [
+            "$1$",
+            "$2$",
+            "$3$",
+            "$4$"
+          ],
+          "answer": 2,
+          "explain": "It is the maximum of $|\\lambda^2-1|$ on $[-2,2]$, and this is $3$ at $\\lambda=\\pm2$. At $\\lambda=0$ the value is only $1$.",
+          "hint": "Use $\\|f(T)\\|=\\max|f|$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $T_2=S+S^*$ and $x=(1,0,0,\\dots)$. What is $\\int\\lambda^4\\,d\\mu_x$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "It is $\\langle T_2^4x,x\\rangle$, the number of ways to return to the lowest step after four moves: up, down, up, down, or up, up, down, down.",
+          "hint": "Count the paths on the ladder."
         },
         {
           "type": "mcq",
-          "q": "The continuous functional calculus $f\\mapsto f(T)$ for $f\\in C(\\sigma(T))$ satisfies:",
+          "q": "$E(A)$ and $E(B)$ belong to disjoint sets $A$ and $B$. What is $E(A)E(B)$?",
           "choices": [
-            "$\\|f(T)\\|\\le\\|f\\|_{L^2}$",
-            "$\\|f(T)\\|=\\|f\\|_{C(\\sigma(T))}=\\sup_{\\lambda\\in\\sigma(T)}|f(\\lambda)|$ (isometry)",
-            "$f(T)$ is always invertible",
-            "It is only defined for polynomials"
+            "$0$",
+            "$E(A)+E(B)$",
+            "$I$",
+            "$E(A\\cup B)$"
           ],
-          "answer": 1,
-          "hint": "The Gelfand transform is an isometric *-isomorphism.",
-          "explain": "For $T$ self-adjoint (or normal), the map $f\\mapsto f(T)$ is an isometric *-homomorphism from $C(\\sigma(T))$ to $C^*(T,1)\\subset B(H)$: $\\|f(T)\\|=\\sup_{\\lambda\\in\\sigma(T)}|f(\\lambda)|$. This is the Gelfand–Naimark theorem applied to the unital commutative $C^*$-algebra generated by $T$."
+          "answer": 0,
+          "explain": "$E(A)E(B)=E(A\\cap B)=E(\\varnothing)=0$. The two ranges are orthogonal.",
+          "hint": "What is $A\\cap B$?"
         }
       ]
     },
@@ -184,42 +304,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A symmetric operator $A$ ($\\langle A\\varphi,\\psi\\rangle=\\langle\\varphi,A\\psi\\rangle$ for $\\varphi,\\psi\\in\\mathrm{Dom}(A)$) is self-adjoint when:",
+          "q": "What is the difference between a symmetric and a self-adjoint operator on a dense domain?",
           "choices": [
-            "Always — symmetric and self-adjoint coincide",
-            "$\\mathrm{Dom}(A)=\\mathrm{Dom}(A^*)$, in addition to symmetry",
-            "$A$ is bounded",
-            "$A$ is densely defined"
+            "There is none",
+            "A self-adjoint one has only eigenvalues in its spectrum",
+            "A symmetric one is bounded",
+            "For a self-adjoint one, $T$ and $T^*$ have the same domain"
           ],
-          "answer": 1,
-          "hint": "For unbounded operators, domain matters as much as the formula.",
-          "explain": "Symmetric ($A\\subset A^*$) is weaker than self-adjoint ($A=A^*$). The latter requires the additional domain equality $\\mathrm{Dom}(A)=\\mathrm{Dom}(A^*)$. Symmetric extensions of $A$ correspond to self-adjoint extensions only when defect indices match — a delicate issue famously solved by von Neumann."
+          "answer": 3,
+          "explain": "For a symmetric operator the domain of $T^*$ can be larger. This happens for $-i\\frac d{dx}$ with $u(0)=u(1)=0$."
         },
         {
           "type": "mcq",
-          "q": "The Laplacian $-\\Delta$ on $L^2[0,1]$ with Dirichlet boundary conditions ($u(0)=u(1)=0$) is self-adjoint with eigenvalues:",
+          "q": "What does Stone's theorem connect?",
           "choices": [
-            "$\\lambda_n = n$ for $n\\ge 0$",
-            "$\\lambda_n = (n\\pi)^2$ for $n\\ge 1$, eigenfunctions $\\sin(n\\pi x)$",
-            "$\\lambda_n = e^{-n}$ exponentially decaying",
-            "Continuous spectrum $[0,\\infty)$"
+            "Compact operators and matrices",
+            "Self-adjoint operators and motions by unitary operators",
+            "Eigenvalues and areas",
+            "Symmetric operators and projections"
           ],
           "answer": 1,
-          "hint": "Solve $-u''=\\lambda u$ with $u(0)=u(1)=0$.",
-          "explain": "The Dirichlet Laplacian on $[0,1]$ has compact resolvent and discrete spectrum $\\lambda_n=(n\\pi)^2$ ($n\\ge 1$) with $L^2$-orthonormal eigenfunctions $\\sqrt{2}\\sin(n\\pi x)$. Note: on $\\mathbb{R}$ (no boundary) the spectrum is $[0,\\infty)$ continuous — boundary conditions matter."
+          "explain": "Each self-adjoint $A$ gives $U(t)=e^{-itA}$, and each continuous family of this kind has exactly one such $A$."
         },
         {
           "type": "mcq",
-          "q": "Stone's theorem says: strongly continuous one-parameter unitary groups $U(t)=e^{itA}$ on $H$ are in bijection with:",
+          "q": "What is the spectrum of $-\\frac{d^2}{dx^2}$ on $L^2(\\mathbb R)$?",
           "choices": [
-            "Bounded self-adjoint operators",
-            "Self-adjoint operators (possibly unbounded), via $A=-i\\frac{d}{dt}U(t)|_{t=0}$",
-            "Unitary operators",
-            "Compact normal operators"
+            "The numbers $n^2\\pi^2$",
+            "$[0,\\infty)$",
+            "It is empty",
+            "All of $\\mathbb R$"
           ],
           "answer": 1,
-          "hint": "The generator of a unitary group must be self-adjoint and is generally unbounded.",
-          "explain": "Stone's theorem: for any strongly continuous unitary group $U(t)$ on $H$ there is a unique self-adjoint $A$ (possibly unbounded) with $U(t)=e^{itA}$, and $A\\varphi=-i\\,\\frac{d}{dt}U(t)\\varphi|_{t=0}$ on the natural domain. This is the analytic underpinning of quantum dynamics."
+          "explain": "After the Fourier transform (with $e^{-i\\xi x}$ in the integral) the operator is multiplication by $\\xi^2$, and its values are the numbers $\\ge0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Take $P_\\theta=-i\\frac d{dx}$ with $u(1)=e^{i\\theta}u(0)$. For which $\\theta$ is $0$ an eigenvalue?",
+          "choices": [
+            "For all $\\theta$",
+            "For $\\theta=\\pi$",
+            "For no $\\theta$",
+            "For $\\theta=0$"
+          ],
+          "answer": 3,
+          "explain": "$-iu'=0$ means that $u$ is constant. Then $u(1)=u(0)$, so $e^{i\\theta}=1$.",
+          "hint": "Which functions satisfy $u'=0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Can $-\\frac{d^2}{dx^2}$ be a self-adjoint operator that is defined on all of $L^2(\\mathbb R)$?",
+          "choices": [
+            "No, because such an operator would be bounded",
+            "Yes, because its spectrum is real",
+            "Yes, by Stone's theorem",
+            "No, because it is not symmetric"
+          ],
+          "answer": 0,
+          "explain": "This is the theorem of Hellinger and Toeplitz. The operator is not bounded, so it needs a smaller domain.",
+          "hint": "What do Hellinger and Toeplitz say?"
+        },
+        {
+          "type": "numeric",
+          "q": "Take $P_\\theta$ with $\\theta=\\frac{2\\pi}3$. What is the smallest time $t\\gt0$ for which $e^{-itP_\\theta}$ is the identity?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "At $t=1$ the operator is the number $e^{-i\\theta}$. The third power of this number is $1$, and the first two are not. For other times between these the functions are moved.",
+          "hint": "After the time $1$ each function is multiplied by $e^{-i\\theta}$."
         }
       ]
     },
@@ -228,42 +381,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In quantum mechanics, the energy levels of the harmonic oscillator $H=-\\tfrac{\\hbar^2}{2m}\\partial_x^2+\\tfrac{1}{2}m\\omega^2 x^2$ are:",
+          "q": "A state $\\psi$ and a self-adjoint operator $A$ are given. What is the probability that a measurement of $A$ gives a result in $B$?",
           "choices": [
-            "$E_n = n\\hbar\\omega$ for $n\\ge 0$",
-            "$E_n = (n+\\tfrac12)\\hbar\\omega$ for $n\\ge 0$",
-            "Continuous on $[0,\\infty)$",
-            "$E_n = \\hbar\\omega/n^2$"
+            "$\\langle A\\psi,\\psi\\rangle$",
+            "$\\|A\\psi\\|$",
+            "$\\langle E(B)\\psi,\\psi\\rangle$",
+            "The length of $B$"
           ],
-          "answer": 1,
-          "hint": "The ladder operators give equally spaced eigenvalues with a non-zero ground-state energy.",
-          "explain": "The harmonic oscillator Hamiltonian has discrete spectrum $E_n=(n+\\tfrac12)\\hbar\\omega$ with $n\\ge 0$, evenly spaced by $\\hbar\\omega$. The ground-state energy $\\tfrac12\\hbar\\omega$ is non-zero — a quantum effect with no classical analogue."
+          "answer": 2,
+          "explain": "This is the share of $\\psi$ in $B$. The number $\\langle A\\psi,\\psi\\rangle$ is the mean value of the results."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\psi=\\frac35\\varphi_1+\\frac45\\varphi_2$ with eigenvectors $\\varphi_1,\\varphi_2$ of norm $1$ for two different energies. What is the probability of the second energy?",
+          "answer": 0.64,
+          "tol": 0.000001,
+          "explain": "It is the square of the coefficient, $\\left(\\frac45\\right)^2=0.64$."
         },
         {
           "type": "mcq",
-          "q": "Why does diagonalizing the Laplacian solve the heat equation $\\partial_t u = \\Delta u$ on a compact domain?",
+          "q": "A state is an eigenvector of the energy operator $H$. How does it change with the time?",
           "choices": [
-            "Because the heat equation is linear",
-            "Because expanding $u_0=\\sum c_n\\varphi_n$ in the eigenbasis gives $u(t)=\\sum c_n e^{-\\lambda_n t}\\varphi_n$, reducing PDE to a decoupled ODE per mode",
-            "Because the eigenfunctions are orthogonal",
-            "Because of Fubini's theorem"
+            "It moves to the right",
+            "It becomes $0$",
+            "It is only multiplied by a number of absolute value $1$",
+            "It becomes another eigenvector with a larger energy"
           ],
-          "answer": 1,
-          "hint": "The exponential of a diagonalized operator is diagonal in the same basis.",
-          "explain": "If $\\Delta\\varphi_n=-\\lambda_n\\varphi_n$ and $u_0=\\sum c_n\\varphi_n$, then $u(t)=e^{t\\Delta}u_0=\\sum c_n e^{-\\lambda_n t}\\varphi_n$ solves the heat equation. The compact spectral theorem gives the eigenbasis; the unbounded functional calculus defines $e^{t\\Delta}$ as a contraction semigroup."
+          "answer": 2,
+          "explain": "$e^{-itH}\\varphi=e^{-itE}\\varphi$ for the eigenvalue $E$. All probabilities stay the same."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The temperature on a region is $u_0=\\varphi_1+5\\varphi_2$ with $\\lambda_1\\lt\\lambda_2$. How does it look after a long time?",
+          "choices": [
+            "It is nearly a multiple of $\\varphi_1$",
+            "It is nearly a multiple of $\\varphi_2$",
+            "It oscillates",
+            "It is constant and not $0$"
+          ],
+          "answer": 0,
+          "explain": "$u=e^{-t\\lambda_1}\\varphi_1+5e^{-t\\lambda_2}\\varphi_2$, and the second factor falls faster.",
+          "hint": "Which exponential function falls faster?"
         },
         {
           "type": "mcq",
-          "q": "On $L^2(\\mathbb{R})$, the translation operators $(T_y f)(x)=f(x-y)$ are simultaneously diagonalized by:",
+          "q": "Why do the probabilities of the energies not change with the time?",
           "choices": [
-            "The Hermite functions",
-            "The Fourier transform: $\\widehat{T_y f}(\\xi)=e^{-2\\pi i y\\xi}\\hat f(\\xi)$",
-            "The wavelet transform",
-            "The Legendre polynomials"
+            "Because $e^{-itH}$ commutes with the projections $E(B)$ of $H$",
+            "Because $H$ has only eigenvalues",
+            "Because $H$ is compact",
+            "Because the density $|\\psi|^2$ is constant"
           ],
-          "answer": 1,
-          "hint": "Translation has multiplicative character $e^{-2\\pi i y\\xi}$ in the Fourier domain.",
-          "explain": "Translations on $\\mathbb{R}$ form a unitary group whose Stone generator is $-i\\partial_x$. The Fourier transform $\\mathcal{F}\\colon L^2(\\mathbb{R})\\to L^2(\\hat{\\mathbb{R}})$ diagonalizes $-i\\partial_x$ as multiplication by $2\\pi\\xi$, so $T_y$ becomes multiplication by $e^{-2\\pi i y\\xi}$. This is the spectral theorem for the abelian group $\\mathbb{R}$."
+          "answer": 0,
+          "explain": "$\\|E(B)e^{-itH}\\psi\\|=\\|e^{-itH}E(B)\\psi\\|=\\|E(B)\\psi\\|$. The density of the place can change.",
+          "hint": "Compare $\\|E(B)\\psi(t)\\|$ with $\\|E(B)\\psi\\|$."
+        },
+        {
+          "type": "mcq",
+          "q": "A bounded operator on $L^2(\\mathbb R)$ commutes with all translations. How do we make it simple?",
+          "choices": [
+            "By its eigenvectors, which form a basis",
+            "By Weyl's law",
+            "By its trace",
+            "By the Fourier transform"
+          ],
+          "answer": 3,
+          "explain": "The Fourier transform turns it into multiplication by a function.",
+          "hint": "Which transform makes a derivative simple?"
         }
       ]
     },
@@ -271,38 +457,71 @@
       "title": "Compact operators and the Fredholm alternative",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$T$ is a Fredholm operator with $\\dim\\ker T=5$ and $\\dim\\ker T^*=2$. What is its index?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\operatorname{ind}T=5-2=3$."
+        },
+        {
           "type": "mcq",
-          "q": "The Fredholm alternative for a compact operator $K$ on a Hilbert space says: for $\\lambda\\ne 0$, the equation $Kx-\\lambda x = y$ is solvable for every $y$ iff:",
+          "q": "$K$ is compact and $\\lambda\\ne0$ is no eigenvalue of $K$. What do we know about $(K-\\lambda)x=y$?",
           "choices": [
-            "$\\lambda$ is real",
-            "$K-\\lambda I$ is injective (equivalently, $\\lambda\\notin\\sigma_p(K)$)",
-            "$y$ has finite norm",
-            "$K$ is self-adjoint"
+            "It has no solution for some $y$",
+            "It has exactly one solution for each $y$",
+            "We know nothing",
+            "It has infinitely many solutions"
           ],
           "answer": 1,
-          "hint": "For Fredholm operators of index $0$, injectivity and surjectivity are equivalent.",
-          "explain": "$K-\\lambda I$ is Fredholm of index $0$ when $\\lambda\\ne 0$ and $K$ is compact (Riesz–Schauder). So $\\dim\\ker(K-\\lambda I)=\\dim\\mathrm{coker}(K-\\lambda I)$, and the equation is universally solvable iff the kernel is trivial. Equivalently, if $\\lambda$ is not an eigenvalue, $K-\\lambda I$ is invertible; if $\\lambda$ is an eigenvalue, the inhomogeneous equation is solvable exactly when $y\\perp\\ker(K^*-\\bar\\lambda I)$."
+          "explain": "The kernel is $0$, so the kernel of $K^*-\\bar\\lambda$ is $0$ too, and there is no condition on $y$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is NOT generally true for a compact operator $K\\in B(H)$ on a separable Hilbert space?",
+          "q": "What is the index of the shift $S(a_1,a_2,\\dots)=(0,a_1,a_2,\\dots)$?",
           "choices": [
-            "$K$ is the norm-limit of finite-rank operators",
-            "Every non-zero $\\lambda\\in\\sigma(K)$ is an eigenvalue with finite-dimensional eigenspace",
-            "$\\sigma(K)$ accumulates only at $0$",
-            "$0\\notin\\sigma(K)$"
+            "$0$",
+            "$-1$",
+            "$1$",
+            "$S$ is not Fredholm"
           ],
-          "answer": 3,
-          "hint": "What is the spectrum of the zero operator? Of any non-invertible compact operator?",
-          "explain": "On infinite-dimensional $H$, $0\\in\\sigma(K)$ for every compact $K$: a compact operator on infinite-dimensional space cannot be invertible (its image of the unit ball is precompact, hence not the whole unit ball). The other three statements are core consequences of compactness — approximation by finite-rank, Riesz–Schauder discrete non-zero spectrum, and accumulation only at $0$."
-        },
+          "answer": 1,
+          "explain": "$S$ is injective, and the kernel of $S^*$ is spanned by $(1,0,0,\\dots)$. So the index is $0-1$."
+        }
+      ],
+      "hard": [
         {
           "type": "numeric",
-          "q": "Let $K$ on $\\ell^2(\\mathbb{N})$ be diagonal with eigenvalues $\\lambda_n = 1/n$ for $n\\ge 1$. What is the index $\\dim\\ker(K-\\tfrac12 I)-\\dim\\mathrm{coker}(K-\\tfrac12 I)$?",
+          "q": "What is the index of $S^3(S^*)^5$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The index of a product is the sum: $3\\cdot(-1)+5\\cdot1=2$.",
+          "hint": "Add the indices of the factors."
+        },
+        {
+          "type": "mcq",
+          "q": "$K$ is compact. What is the index of $S+K$?",
+          "choices": [
+            "It depends on $K$",
+            "$0$",
+            "$S+K$ need not be Fredholm",
+            "$-1$"
+          ],
+          "answer": 3,
+          "explain": "Adding a compact operator does not change the index, and $\\operatorname{ind}S=-1$. So no compact $K$ makes $S+K$ invertible.",
+          "hint": "Which changes leave the index the same?"
+        },
+        {
+          "type": "mcq",
+          "q": "The curve of $\\varphi$ runs twice around $\\lambda$, counterclockwise. What do we know about $(T_\\varphi-\\lambda)x=y$?",
+          "choices": [
+            "It cannot be solved for every $y$",
+            "It has exactly one solution for each $y$",
+            "It can be solved for every $y$",
+            "It has two solutions for each $y$"
+          ],
           "answer": 0,
-          "hint": "$K$ is compact and $\\tfrac12\\ne 0$, so $K-\\tfrac12 I$ is Fredholm of index $0$.",
-          "explain": "$K$ is compact (a diagonal operator with $\\lambda_n\\to 0$). For any non-zero $\\lambda$, $K-\\lambda I$ is Fredholm of index $0$. Concretely: $\\ker(K-\\tfrac12 I)$ is spanned by $e_2$ (one-dimensional), and the cokernel is also one-dimensional (the orthogonal complement of the range, also $\\mathbb{C}\\cdot e_2$ since $K$ is self-adjoint). Index $=1-1=0$.",
-          "tol": 0
+          "explain": "The index is $-2$. So $\\dim\\ker(T_\\varphi-\\lambda)^*\\ge2$, and $y$ must be orthogonal to this kernel.",
+          "hint": "What does a negative index say about $\\ker T^*$?"
         }
       ]
     },
@@ -311,37 +530,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A bounded operator $T\\in B(H)$ is Hilbert–Schmidt iff:",
+          "q": "The singular values of $T$ are $\\frac1n$ for $n\\ge1$. What is true?",
           "choices": [
-            "$T$ is compact",
-            "$\\sum_n s_n(T) < \\infty$ where $s_n$ are the singular values",
-            "$\\sum_n s_n(T)^2 < \\infty$, equivalently $\\sum_n \\|Te_n\\|^2 < \\infty$ for some (any) ONB $(e_n)$",
-            "$T$ is bounded"
+            "$T$ is of trace class",
+            "$T$ is not compact",
+            "$T$ is a Hilbert–Schmidt operator, but not of trace class",
+            "$T$ is not a Hilbert–Schmidt operator"
           ],
           "answer": 2,
-          "hint": "The Hilbert–Schmidt norm is $\\|T\\|_{HS}^2=\\sum\\|Te_n\\|^2$ — square-summable singular values.",
-          "explain": "$T\\in\\mathcal{S}_2$ iff $\\|T\\|_{HS}^2=\\sum_n\\|Te_n\\|^2<\\infty$, equivalently $\\sum_n s_n(T)^2<\\infty$. The sum is independent of the ONB. Hilbert–Schmidt $\\Rightarrow$ compact, but the converse fails (e.g. $K$ with $s_n=1/\\log(n+2)$ is compact but not HS). Trace-class $\\mathcal{S}_1$ requires the stricter $\\sum s_n<\\infty$."
-        },
-        {
-          "type": "numeric",
-          "q": "Let $K$ be the diagonal operator on $\\ell^2(\\mathbb{N})$ with eigenvalues $\\lambda_n=1/n^2$ for $n\\ge 1$. What is $\\operatorname{tr}(K)$?  (Round to 4 decimals; recall $\\sum_{n\\ge 1} 1/n^2=\\pi^2/6$.)",
-          "answer": 1.6449,
-          "hint": "Trace of a diagonal trace-class operator is the sum of eigenvalues.",
-          "explain": "$K$ is positive and trace-class because $\\sum 1/n^2 = \\pi^2/6 \\approx 1.6449$ converges. The trace is $\\operatorname{tr}(K)=\\sum_n \\langle Ke_n,e_n\\rangle = \\sum_n 1/n^2 = \\pi^2/6$. Note $K$ is also Hilbert–Schmidt with $\\|K\\|_{HS}^2=\\sum 1/n^4=\\pi^4/90$, and the inclusion $\\mathcal{S}_1\\subset\\mathcal{S}_2$ is automatic since trace-class is a stronger condition.",
-          "tol": 0.001
+          "explain": "$\\sum\\frac1n=\\infty$, but $\\sum\\frac1{n^2}=\\frac{\\pi^2}6$."
         },
         {
           "type": "mcq",
-          "q": "The dual of $B(H)$-as-a-Banach-space identifies trace-class operators with which space, and via which pairing?",
+          "q": "When is an integral operator on $L^2[0,1]$ with the kernel $k$ a Hilbert–Schmidt operator?",
           "choices": [
-            "$\\mathcal{S}_1$ is the predual of $B(H)$, with $\\langle T, S\\rangle = \\operatorname{tr}(TS)$ for $T\\in\\mathcal{S}_1$, $S\\in B(H)$",
-            "$\\mathcal{S}_1 = B(H)^*$ via the operator norm",
-            "$\\mathcal{S}_2 = B(H)^*$",
-            "$\\mathcal{S}_1$ has no relation to duality on $B(H)$"
+            "Exactly if $k$ is continuous",
+            "Exactly if $k(x,y)=k(y,x)$",
+            "Exactly if $\\iint|k|^2$ is finite",
+            "Always"
+          ],
+          "answer": 2,
+          "explain": "The integral is the sum of the squares of the singular values."
+        },
+        {
+          "type": "numeric",
+          "q": "$T$ is self-adjoint and of trace class with the eigenvalues $1,-\\frac12,\\frac14,-\\frac18,\\dots$. What is its trace? Give two decimal places.",
+          "answer": 0.67,
+          "tol": 0.006,
+          "explain": "It is the geometric series $\\frac1{1+\\frac12}=\\frac23$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The kernel on $[0,1]^2$ is $k(x,y)=xy$. What is $\\operatorname{tr}K$? Give two decimal places.",
+          "answer": 0.33,
+          "tol": 0.006,
+          "explain": "$\\int_0^1x^2\\,dx=\\frac13$. Indeed $K$ has only one eigenvalue that is not $0$, with the eigenvector $x$: $Kx=x\\int_0^1y^2\\,dy=\\frac13x$.",
+          "hint": "Integrate $k(x,x)$."
+        },
+        {
+          "type": "mcq",
+          "q": "$A$ and $B$ are Hilbert–Schmidt operators. What do we know about $AB$?",
+          "choices": [
+            "It is of trace class",
+            "It is self-adjoint",
+            "It has the trace $0$",
+            "It need not be compact"
           ],
           "answer": 0,
-          "hint": "Schatten duality reads $(\\mathcal{S}_1)^* = B(H)$ — so $\\mathcal{S}_1$ is the predual.",
-          "explain": "Schatten–von Neumann duality: $\\mathcal{S}_1$ is the predual of $B(H)$ via $\\langle T, S\\rangle=\\operatorname{tr}(TS)$, giving $(\\mathcal{S}_1)^*\\cong B(H)$ isometrically. Equivalently $(\\mathcal{K}(H))^*=\\mathcal{S}_1$, where $\\mathcal{K}(H)$ is the compact operators. The Hilbert–Schmidt class $\\mathcal{S}_2$ is self-dual under the same pairing — it is itself a Hilbert space with inner product $\\langle T,S\\rangle_{HS}=\\operatorname{tr}(S^*T)$."
+          "explain": "This is one of the statements of the section. For diagonal operators it says that $\\sum|a_nb_n|$ is finite if $\\sum|a_n|^2$ and $\\sum|b_n|^2$ are.",
+          "hint": "Think of diagonal operators and the inequality of Cauchy and Schwarz."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\rho$ is a density matrix. What is $\\operatorname{tr}\\rho^2$?",
+          "choices": [
+            "Always $1$",
+            "It can be larger than $1$",
+            "Always $0$",
+            "At most $1$"
+          ],
+          "answer": 3,
+          "explain": "The eigenvalues $p_n\\ge0$ have the sum $1$. So $p_n\\le1$ and $\\sum p_n^2\\le\\sum p_n=1$.",
+          "hint": "Compare $p_n^2$ with $p_n$ for the eigenvalues."
         }
       ]
     },
@@ -350,37 +602,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Weyl's law for the Dirichlet Laplacian on a bounded domain $\\Omega\\subset\\mathbb{R}^d$ asserts:",
+          "q": "What does the main term of Weyl's law tell us about a drum?",
           "choices": [
-            "$N(\\lambda)\\sim |\\Omega|\\,\\lambda$",
-            "$N(\\lambda)\\sim\\frac{\\omega_d|\\Omega|}{(2\\pi)^d}\\lambda^{d/2}$ as $\\lambda\\to\\infty$, where $\\omega_d$ is the volume of the unit ball in $\\mathbb{R}^d$",
-            "$\\lambda_n\\to\\infty$ exponentially in $n$",
-            "$N(\\lambda)$ is exactly $|\\Omega|\\lambda^{d/2}$"
+            "Its highest tone",
+            "Its area",
+            "Its number of holes",
+            "Its material"
           ],
           "answer": 1,
-          "hint": "The leading term packs the eigenvalues with the same density as Fourier modes in a box of volume $|\\Omega|$.",
-          "explain": "Weyl's law: the eigenvalue counting function $N(\\lambda)=\\#\\{n:\\lambda_n\\le\\lambda\\}$ satisfies $N(\\lambda)\\sim\\frac{\\omega_d|\\Omega|}{(2\\pi)^d}\\lambda^{d/2}$ as $\\lambda\\to\\infty$. Equivalently $\\lambda_n\\sim\\frac{(2\\pi)^2}{(\\omega_d|\\Omega|)^{2/d}}n^{2/d}$. The two leading-order spectral invariants — dimension $d$ and volume $|\\Omega|$ — are visible in the asymptotics; subleading terms encode boundary length, curvature, etc."
+          "explain": "$N(\\lambda)\\sim\\frac{|\\Omega|}{4\\pi}\\lambda$. The length of the boundary appears in the next term."
         },
         {
           "type": "numeric",
-          "q": "On the rectangle $\\Omega=[0,a]\\times[0,b]$, the Dirichlet Laplacian has eigenvalues $\\lambda_{m,n}=\\pi^2(m^2/a^2+n^2/b^2)$ for $m,n\\ge 1$. With $a=b=1$, what is the smallest eigenvalue $\\lambda_1$?  (Round to 4 decimals.)",
-          "answer": 19.7392,
-          "hint": "The minimum is $(m,n)=(1,1)$, giving $\\lambda=2\\pi^2$.",
-          "explain": "On the unit square, $\\lambda_{m,n}=\\pi^2(m^2+n^2)$, minimized at $(1,1)$: $\\lambda_1=2\\pi^2\\approx 19.7392$. The corresponding eigenfunction is $\\sin(\\pi x)\\sin(\\pi y)$. Weyl's law for $d=2$, $|\\Omega|=1$ predicts $N(\\lambda)\\sim\\lambda/(4\\pi)$, consistent with the lattice-point count $\\#\\{(m,n)\\in\\mathbb{Z}_{\\ge 1}^2 : m^2+n^2\\le\\lambda/\\pi^2\\}$ being a quarter-disk of radius $\\sqrt{\\lambda}/\\pi$.",
-          "tol": 0.01
+          "q": "Two drums have the areas $1$ and $3$. For large $\\lambda$, how many times as many eigenvalues up to $\\lambda$ does the second one have?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The number of eigenvalues is asymptotically proportional to the area."
         },
         {
           "type": "mcq",
-          "q": "\"Can you hear the shape of a drum?\" (Kac, 1966) asks whether the Laplace spectrum determines $\\Omega$ up to isometry. The answer is:",
+          "q": "Why is the number of points $(m,n)$ in the quarter ellipse at most its area?",
           "choices": [
-            "Yes — the spectrum determines $\\Omega$ uniquely",
-            "No — Gordon, Webb, and Wolpert (1992) constructed isospectral non-isometric planar domains",
-            "Only in dimension 1",
-            "Only for convex $\\Omega$"
+            "Because the points lie on the axes",
+            "Because each point has its own unit square, and these squares lie in the quarter ellipse",
+            "Because the number is always even",
+            "Because the area is infinite"
           ],
           "answer": 1,
-          "hint": "There exist explicit non-isometric drums with identical spectra.",
-          "explain": "Weyl's law shows the spectrum determines the dimension and volume of $\\Omega$, and finer asymptotics recover the boundary length (Pleijel) and the Euler characteristic of $\\Omega$ (Kac). But Gordon, Webb, and Wolpert (1992) gave explicit pairs of polygonal isospectral non-isometric planar domains — so the spectrum does NOT determine $\\Omega$ up to isometry. You can hear a great deal but not everything."
+          "explain": "The unit squares to the lower left of the points do not overlap. So the number of points is the sum of their areas."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the smallest eigenvalue of the square $1\\times1$, divided by $\\pi^2$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The smallest one belongs to $m=n=1$, and it is $\\pi^2(1+1)$.",
+          "hint": "Which point $(m,n)$ is the nearest to $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "In dimension $3$, how does $N(\\lambda)$ grow?",
+          "choices": [
+            "Like $\\lambda$",
+            "Like $\\sqrt\\lambda$",
+            "Like $\\lambda^3$",
+            "Like $\\lambda^{3/2}$"
+          ],
+          "answer": 3,
+          "explain": "The exponent is $\\frac d2$. For a cuboid we count the points in a part of an ellipsoid with half axes that grow like $\\sqrt\\lambda$.",
+          "hint": "What is the exponent in dimension $d$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two regions in the plane with smooth boundaries have the same eigenvalues. What follows?",
+          "choices": [
+            "They have the same area, the same length of the boundary and the same number of holes",
+            "They are disks",
+            "Nothing at all",
+            "They are congruent"
+          ],
+          "answer": 0,
+          "explain": "These numbers can be read off the sum $\\sum e^{-\\lambda_nt}$ for small $t$. By the example of Gordon, Webb and Wolpert, regions with corners and with the same eigenvalues need not be congruent.",
+          "hint": "Which numbers occur in the formula for small $t$?"
         }
       ]
     }
