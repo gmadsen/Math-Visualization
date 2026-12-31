@@ -57,12 +57,12 @@
           "type": "mcq",
           "q": "Why is the mean of the score zero?",
           "choices": [
-            "The total probability is always 1, so its derivative is 0.",
             "Each observation has the score 0.",
+            "The total probability is always 1, so its derivative is 0.",
             "The distribution is symmetric.",
             "The data were chosen so that they fit."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "$\\sum p\\,\\partial\\ln p=\\sum\\partial p=\\partial1=0$. This needs no symmetry.",
           "hint": "Write $\\partial\\ln p$ as a quotient."
         }
@@ -191,12 +191,12 @@
           "type": "mcq",
           "q": "What is the mean of the second derivative of $\\ln p_\\theta(x)$, if $x$ comes from $p_\\theta$?",
           "choices": [
-            "Minus the Fisher information",
+            "$1$",
             "The Fisher information",
             "$0$",
-            "$1$"
+            "Minus the Fisher information"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "Take the derivative of the equation that the mean of the score is $0$. The proof of the parabola uses exactly this.",
           "hint": "The logarithm of the probability has a hill near the true parameter. How is a hill curved?"
         }
@@ -216,22 +216,22 @@
           "type": "mcq",
           "q": "What is the advantage of the natural gradient?",
           "choices": [
-            "Its walk does not depend on the coordinates.",
             "It is always faster.",
+            "Its walk does not depend on the coordinates.",
             "It needs less computation.",
             "It always finds the smallest loss."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "It is defined by the loss and the Fisher length only. It can be slower than the ordinary gradient, and it needs the matrix $G$."
         },
         {
           "type": "mcq",
-          "q": "For which model are the ordinary and the natural gradient the same?",
+          "q": "When are the ordinary and the natural gradient the same everywhere?",
           "choices": [
-            "The loss is convex.",
-            "The model has only one parameter.",
-            "The Fisher matrix is the unit matrix everywhere.",
-            "The model consists of coins."
+            "If the loss is convex",
+            "If the model has only one parameter",
+            "If the Fisher matrix is the unit matrix everywhere",
+            "If the model consists of coins"
           ],
           "answer": 2,
           "explain": "Then $G^{-1}\\nabla L=\\nabla L$. An example are bell curves with $s=1$ and the mean as the parameter."
@@ -295,12 +295,12 @@
           "type": "mcq",
           "q": "Which distribution of an exponential family fits given data best?",
           "choices": [
-            "The one for which the mean of $T$ is the mean of $T$ in the data",
-            "The one with $\\theta=0$",
             "The one with the smallest $\\psi$",
+            "The one with $\\theta=0$",
+            "The one for which the mean of $T$ is the mean of $T$ in the data",
             "The one with the largest variance"
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "The slope of the logarithm of the probability is $n(\\bar T-\\eta(\\theta))$."
         }
       ],

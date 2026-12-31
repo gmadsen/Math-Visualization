@@ -15,12 +15,12 @@
           "type": "mcq",
           "q": "What does the entry $H_{ij}$ of the table say?",
           "choices": [
-            "The best score for the first $i$ letters of one word and the first $j$ letters of the other",
             "The points for the letters $x_i$ and $y_j$",
+            "The best score for the first $i$ letters of one word and the first $j$ letters of the other",
             "The number of alignments up to this place",
             "The number of gaps in the best alignment"
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "Each entry is the answer to a smaller problem of the same kind. The entry $H_{nm}$ is the answer for the whole words."
         },
         {
@@ -94,12 +94,12 @@
           "type": "mcq",
           "q": "Why do all rows that begin with the same word lie next to each other?",
           "choices": [
-            "Because the rows are sorted like in a dictionary",
+            "Because the last column is sorted",
             "Because the text repeats itself",
             "Because each row is a rotation",
-            "Because the last column is sorted"
+            "Because the rows are sorted like in a dictionary"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "In a dictionary all words with the same beginning are neighbours. The last column is in general not sorted."
         }
       ],
@@ -116,12 +116,12 @@
           "type": "mcq",
           "q": "The last column of the sorted rotations is AB#A. What was the text?",
           "choices": [
-            "ABA#",
             "BAA#",
+            "ABA#",
             "AAB#",
             "This cannot be known."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "For ABA the sorted rotations are #ABA, A#AB, ABA# and BA#A, with the last letters A, B, #, A. For BAA one gets AAB#, and for AAB one gets B#AA. The last column always determines the text.",
           "hint": "Try the three texts."
         },
@@ -129,12 +129,12 @@
           "type": "mcq",
           "q": "In the search, the two numbers $C(c)+N(c,l)$ and $C(c)+N(c,h)$ are equal. What does this mean?",
           "choices": [
-            "No row of the block has the last letter $c$, so the longer word does not occur.",
-            "The longer word occurs exactly once.",
             "The letter $c$ does not occur in the text.",
+            "The longer word occurs exactly once.",
+            "No row of the block has the last letter $c$, so the longer word does not occur.",
             "The search must start again with another letter."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "Then $N(c,l)=N(c,h)$, so there is no $c$ in the last column of the block. The letter can still occur elsewhere in the text.",
           "hint": "The difference of the two numbers is the number of rows of the new block."
         }
@@ -233,12 +233,12 @@
           "type": "mcq",
           "q": "What is $L_v(s)$ in the theorem of Felsenstein?",
           "choices": [
-            "The probability of the letters at the ends below $v$, if $v$ has the letter $s$",
+            "The length of the branch above $v$",
             "The probability that $v$ has the letter $s$",
             "The number of changes below $v$",
-            "The length of the branch above $v$"
+            "The probability of the letters at the ends below $v$, if $v$ has the letter $s$"
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "These are four numbers for each place of the tree. One computes them from the ends to the top."
         }
       ],
@@ -355,12 +355,12 @@
           "type": "mcq",
           "q": "Why must one compute the short parts of the strand first?",
           "choices": [
-            "The formula for a part uses only shorter parts.",
             "Short parts have more pairs.",
+            "The formula for a part uses only shorter parts.",
             "Long parts have no pairs that cross.",
             "Short parts have a lower energy."
           ],
-          "answer": 0,
+          "answer": 1,
           "explain": "The parts from $i+1$ to $j$, from $i+1$ to $k-1$ and from $k+1$ to $j$ are all shorter than the part from $i$ to $j$."
         },
         {
@@ -410,12 +410,12 @@
           "type": "mcq",
           "q": "Two columns of a list of related proteins are strongly correlated. What can one conclude?",
           "choices": [
-            "They may touch, or both may depend on a third place.",
-            "They touch.",
             "They are neighbours in the chain.",
+            "They touch.",
+            "They may touch, or both may depend on a third place.",
             "They have the same amino acid."
           ],
-          "answer": 0,
+          "answer": 2,
           "explain": "A correlation can also go through a third place, or come from common ancestors."
         },
         {
@@ -429,12 +429,12 @@
           "type": "mcq",
           "q": "Why does one look at related proteins from many species?",
           "choices": [
-            "Changes that fit together have left traces in them.",
+            "Their lists of letters are all equal.",
             "They have different shapes.",
             "A single protein has no contacts.",
-            "Their lists of letters are all equal."
+            "Changes that fit together have left traces in them."
           ],
-          "answer": 0,
+          "answer": 3,
           "explain": "If a change at one place needs a change at another place, the two columns change together. If all lists were equal, one would learn nothing."
         }
       ],
