@@ -149,6 +149,20 @@ const PAGES = [
     ],
   },
   {
+    // L-functions. Plane figures of js/figures/lfunction-planes.mjs: tapped factors, buttons, sliders.
+    page: 'L-functions.html',
+    interact: [
+      { widget: 'w-schema', click: '#w-schema-board [data-key="p0"]', verify: goalState('open') },
+      { widget: 'w-zeta', range: '#pr-k' },
+      { widget: 'w-ap', click: '#ct-p [data-v="7"]' },
+      { widget: 'w-hecke', range: '#ro-a' },
+      { widget: 'w-fe', click: '#me-f [data-v="f37"]' },
+      { widget: 'w-lfn-cont', click: '#se-w [data-v="corrected"]' },
+      { widget: 'w-mod', click: '#ma-n [data-v="37"]', verify: goalState('met') },
+      { widget: 'w-lfn-cnf', range: '#cl-d' },
+    ],
+  },
+  {
     // Schemes. Plane figures of js/figures/scheme-planes.mjs: a point to drag, tapped points and ideals, buttons, sliders.
     page: 'schemes.html',
     interact: [
