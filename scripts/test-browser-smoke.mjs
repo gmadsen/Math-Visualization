@@ -122,7 +122,9 @@ const PAGES = [
       // faded worked example: step 3 is withheld until its question is answered.
       { widget: 'w-proof', click: '.ps-chip >> nth=1' },
       { widget: 'w-proof', click: '.ps-chip >> nth=2', verify: proofStep(false) },
-      { widget: 'w-proof', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
+      // answered by keyboard: focus moves to the feedback, Tab reaches "next step"
+      // and Space takes it, leaving focus on step 4's title.
+      { widget: 'w-proof', keys: '.ps-ask .mv-choice >> nth=1', press: ['Enter', 'Tab', 'Space'], verify: async (w) => { await proofStep(true)(w); await focusOn('.ps-step-title')(w); const at = await w.locator('.ps-counter').textContent(); assert(at.startsWith('4 '), `the proof is at ${at}, not step 4`); } },
     ],
     outcomes: ['goal w-cat#1 met', 'prediction w-pb correct', 'prediction w-proof#3 correct'],
     quiz: 'categories-morphisms',
@@ -1734,6 +1736,17 @@ function proofStep(shown, step = 3) {
     assert(shown ? body.length > 0 : body === '', `proof step ${step} body ${shown ? 'still withheld' : 'shown before its question is answered'}`);
     const next = await w.locator(`.ps-chip >> nth=${step}`).isDisabled();
     assert(next === !shown, `proof step ${step + 1} chip is ${next ? 'disabled' : 'enabled'} ${shown ? 'after' : 'before'} the answer`);
+  };
+}
+
+// The widget's `sel` has keyboard focus.
+function focusOn(sel) {
+  return async (w) => {
+    const at = await w.evaluate((el, q) => {
+      const a = document.activeElement;
+      return el.querySelector(q) === a ? null : `${a.tagName}.${a.className}`;
+    }, sel);
+    assert(at === null, `focus is on ${at}, not ${sel}`);
   };
 }
 
