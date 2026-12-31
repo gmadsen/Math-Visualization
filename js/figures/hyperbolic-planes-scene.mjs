@@ -138,7 +138,7 @@ export const FIGURES = {
         state: () => [...P, ...Q],
         targets: [
           { goal: 'Make the line through $P$ and $Q$ a vertical half-line.', setup, check: () => near(P[0], Q[0]) || 'it is a semicircle.', hint: 'Put one point above the other.', why: 'If the real parts are equal, no semicircle with its centre on the axis contains both points. The shortest path goes straight up.' },
-          { goal: 'Find two points with the usual distance $1$ and a hyperbolic distance less than $0.2$.', setup, check: () => (!near(e(), 1) ? `the usual distance is $${num(e())}$.` : d() < 0.2 || `the hyperbolic distance is $${num(d(), 3)}$.`), hint: 'At the height $y$ a short step has the length $\\frac1y$ times its usual length.', why: 'At the height $5$ a horizontal step of length $1$ is only about $\\frac15$ long. Near the real axis the same step is very long.' },
+          { goal: 'Find two points with the usual distance $1$ and a hyperbolic distance less than $0.25$.', setup, check: () => (!near(e(), 1) ? `the usual distance is $${num(e())}$.` : d() < 0.25 || `the hyperbolic distance is $${num(d(), 3)}$.`), hint: 'At the height $y$ a short step has the length $\\frac1y$ times its usual length.', why: 'At the height $5$ a horizontal step of length $1$ is only about $\\frac15$ long. Near the real axis the same step is very long.' },
           { goal: 'Find two different points for which the shortest path is a horizontal segment.', setup, impossible: true, check: () => (near(P[1], Q[1]) ? 'the shortest path makes a bend upwards.' : 'the two points have different heights.'), why: 'Higher up all steps are cheaper. So it is always worth going up a little on the way.' },
         ],
         onSelect: () => draw(),
