@@ -735,6 +735,20 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Computational molecular biology. Plane figures of js/figures/gene-planes.mjs.
+    page: 'computational-molecular-biology.html',
+    interact: [
+      { widget: 'w-mol-align', click: '#al-go [data-v="b"]' },
+      { widget: 'w-mol-search', click: '#se-go [data-v="A"]' },
+      { widget: 'w-mol-hidden', range: '#hi-a' },
+      { widget: 'w-mol-tree', click: '#tr-k [data-v="ac"]' },
+      { widget: 'w-mol-sample', click: '#w-mol-sample-board [data-key="b5"]' },
+      { widget: 'w-mol-fold', click: '#w-mol-fold-board [data-key="r0"]' },
+      { widget: 'w-mol-couple', range: '#co-c' },
+    ],
+    quiz: 'cmb-sequence-alignment',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
