@@ -17,6 +17,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
+import { EDGES, FIGURES as WALK, HILLS, HOUSE, TELL, apart, bottleneck, eigenvalues, gap, law, lift as toTop, metropolis, only, ring as ringWalk, unmet, walk } from '../js/figures/walk-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
 import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
@@ -29,7 +30,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'walk-planes': WALK, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -417,3 +418,23 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('random walks: laws, distances, eigenvalues, bottlenecks, couplings, the rule of Metropolis', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), same = (/** @type {number[]} */ a, /** @type {number[]} */ b) => a.forEach((x, i) => near(x, b[i]));
+  const W = walk(5, HOUSE); same(law([0.2, 0.2, 0.3, 0.2, 0.1], W, 1)[1], [0.2, 0.2, 0.3, 0.2, 0.1]); near(law(only(5, 3), W, 3)[3][4], 1 / 3); assert.ok(law(only(5, 0), W, 3)[3].every((x) => x > 0));
+  // The distance is the best difference over all sets.
+  let best = 0; for (let s = 0; s < 64; s++) best = Math.max(best, TELL[0].reduce((t, x, i) => t + ((s >> i) & 1 ? x - TELL[1][i] : 0), 0)); near(best, 0.35); near(apart(TELL[0], TELL[1]), 0.35);
+  // Without rest the walk on a ring of 6 keeps the distance 1/2; of the rests in tenths only 0.2 is below 0.005 after 10 steps.
+  const d = (/** @type {number} */ n, /** @type {number} */ p, /** @type {number} */ t) => apart(law(only(n, 0), ringWalk(n, p), t)[t], Array(n).fill(1 / n)); for (const t of [3, 10, 41]) near(d(6, 0, t), 0.5); assert.ok(d(5, 0, 40) < 0.01);
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((p) => d(6, p / 10, 10) < 0.005), [2]);
+  same(eigenvalues(ringWalk(8, 0.5)), [0, 1, 1, 2, 2, 3, 3, 4].map((k) => (1 + Math.cos((Math.PI * k) / 4)) / 2));
+  // The two groups: all bridges, one bridge between stars, and Cheeger's inequality for every graph without a lonely point.
+  near(gap(8, EDGES), 0.25); near(gap(8, EDGES.filter((_, i) => [0, 1, 2, 6, 7, 8, 12].includes(i))), 0.125); assert.ok(gap(8, EDGES.slice(0, 13)) < 0.06);
+  for (let s = 1; s < 1 << 16; s += 97) { const E = EDGES.filter((_, i) => (s >> i) & 1); if (new Set(E.flat()).size < 8) continue; const g = gap(8, E), [phi] = bottleneck(8, E); assert.ok(g <= 2 * phi + 1e-9 && g >= (phi * phi) / 2 - 1e-9); }
+  // Walkers who have not met bound the distance, for each rule.
+  const R = ringWalk(8, 0.5); for (const k of [1, 2, 4]) { const x = law(only(8, 0), R, 40), y = law(only(8, k), R, 40); for (const rule of ['alone', 'turns', 'same']) unmet(8, k, rule, 40).forEach((u, t) => assert.ok(u >= apart(x[t], y[t]) - 1e-9)); near(unmet(8, k, 'turns', 2000).reduce((a, u) => a + u, 0), k * (8 - k), 1e-6); }
+  // Two decks in opposite order need five different cards.
+  const up = [1, 2, 3, 4, 5, 6], down = [6, 5, 4, 3, 2, 1], moved = (/** @type {number[]} */ deck, /** @type {number[]} */ cs) => cs.reduce(toTop, deck); assert.deepEqual(moved(up, [1, 2, 3, 4, 5]), moved(down, [1, 2, 3, 4, 5])); assert.notDeepEqual(moved(up, [1, 2, 3, 4]), moved(down, [1, 2, 3, 4]));
+  const Z = HILLS.reduce((a, b) => a + b, 0), goal = HILLS.map((x) => x / Z), far = (/** @type {number} */ r, /** @type {number} */ t) => apart(law(only(12, 2), metropolis(HILLS, r), t)[t], goal); for (let r = 1; r < 12; r++) same(law(goal, metropolis(HILLS, r), 1)[1], goal);
+  assert.ok(far(1, 100) > 0.3 && far(2, 100) < 0.3 && far(7, 20) < 0.01 && far(6, 20) > 0.01);
+});

@@ -604,6 +604,22 @@ const PAGES = [
     quiz: 'de-rham-complex',
   },
   {
+    // Random walks. Plane figures of js/figures/walk-planes.mjs.
+    page: 'random-walks-and-mixing.html',
+    interact: [
+      { widget: 'w-rw-spread', click: '#sp-go [data-v="step"]' },
+      { widget: 'w-rw-balance', click: '#w-rw-balance-board [data-key="w2"]' },
+      { widget: 'w-rw-tell', click: '#w-rw-tell-board [data-key="n0"]' },
+      { widget: 'w-rw-lazy', range: '#la-p' },
+      { widget: 'w-rw-modes', click: '#mo-go [data-v="step"]' },
+      { widget: 'w-rw-bridge', click: '#w-rw-bridge-board [data-key="e13"]' },
+      { widget: 'w-rw-meet', click: '#me-r [data-v="turns"]' },
+      { widget: 'w-rw-cards', click: '#w-rw-cards-board [data-key="l4"]' },
+      { widget: 'w-rw-accept', range: '#ac-r' },
+    ],
+    quiz: 'rw-markov-chains',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
