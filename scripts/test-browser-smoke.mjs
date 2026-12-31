@@ -1938,6 +1938,19 @@ const PAGES = [
     quiz: 'turan-theorem',
   },
   {
+    // Simplicial complexes. Plane figures of js/figures/simplex-planes.mjs: sets, edges and triangles to tap, points to move, sliders.
+    page: 'simplicial-complexes-combinatorial.html',
+    interact: [
+      { widget: 'w-sc-sets', click: '#w-sc-sets-board [data-key="s12"]' },
+      { widget: 'w-sc-numbers', range: '#nu-e' },
+      { widget: 'w-sc-glue', click: '#w-sc-glue-board [data-key="e14"]' },
+      { widget: 'w-sc-order', click: '#w-sc-order-board [data-key="t6"]' },
+      { widget: 'w-sc-ring', click: '#w-sc-ring-board [data-key="f23"]' },
+      { widget: 'w-sc-scales', range: '#sc-s' },
+    ],
+    quiz: 'abstract-simplicial-complex',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
