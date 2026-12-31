@@ -26,10 +26,8 @@ when $p$ splits in that subfield — quadratic reciprocity as CFT. The readout c
 full adelic statement (idèle class group, Hecke characters, $L(\chi,s)=L(\chi^{\mathrm{Hecke}},s)$),
 Artin's 1920s theorem, and the $n=1$ case of $L(\rho,s)=L(\pi,s)$.
 
-Distinct from `langlands-euler-product` (the GL₂ elliptic-curve L-factor match), from
-`langlands-gl2-modularity` (GL₂ $a_p$ match), and from the class-field-theory page's
-`class-field-theory-existence` (Takagi lattice) and `-conductor-discriminant` (discriminant
-formula). Frobenius is computed live; character tables are intrinsic. (Plain `Q`/`Z`/`F` since
+Distinct from `langlands-euler-product` (the GL₂ elliptic-curve L-factor match), and from
+`langlands-gl2-modularity` (GL₂ $a_p$ match). Frobenius is computed live; character tables are intrinsic. (Plain `Q`/`Z`/`F` since
 blackboard $\mathbb{F}$/$\mathbb{A}$ are astral; $\zeta,\varphi,\chi$ are BMP Greek.)
 
 ## Params

@@ -1,30 +1,40 @@
 {
   "topic": "spectral-graph-theory",
   "title": "Spectral graph theory",
-  "helpers": "/* numerical helpers shared across the spectral widgets */\nfunction sgtMatVec(M, v){\n  const n = v.length, out = new Array(n).fill(0);\n  for(let i=0;i<n;i++){ let s=0; for(let j=0;j<n;j++) s += M[i][j]*v[j]; out[i]=s; }\n  return out;\n}\nfunction sgtNorm(v){ let s=0; for(const x of v) s += x*x; return Math.sqrt(s); }\nfunction sgtNormalize(v){ const n=sgtNorm(v); if(n<1e-12) return v.slice(); return v.map(x=>x/n); }\nfunction sgtDot(a,b){ let s=0; for(let i=0;i<a.length;i++) s+=a[i]*b[i]; return s; }\nfunction sgtSub(a,b){ return a.map((x,i)=>x-b[i]); }\nfunction sgtScale(a,s){ return a.map(x=>x*s); }\n/* Symmetric eigendecomposition by Jacobi rotations — small dense matrices only. */\nfunction sgtJacobi(A0){\n  const n = A0.length;\n  const A = A0.map(r=>r.slice());\n  const V = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1:0));\n  const maxIter = 200;\n  for(let iter=0; iter<maxIter; iter++){\n    // find largest off-diagonal\n    let p=0,q=1,off=Math.abs(A[0][1]);\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      if(Math.abs(A[i][j])>off){ off=Math.abs(A[i][j]); p=i; q=j; }\n    }\n    if(off < 1e-11) break;\n    const app=A[p][p], aqq=A[q][q], apq=A[p][q];\n    const theta = (aqq - app)/(2*apq);\n    const t = (theta>=0? 1 : -1)/(Math.abs(theta) + Math.sqrt(theta*theta + 1));\n    const c = 1/Math.sqrt(1+t*t), s = t*c;\n    // update A\n    A[p][p] = app - t*apq;\n    A[q][q] = aqq + t*apq;\n    A[p][q] = 0; A[q][p] = 0;\n    for(let i=0;i<n;i++){\n      if(i!==p && i!==q){\n        const aip=A[i][p], aiq=A[i][q];\n        A[i][p] = c*aip - s*aiq; A[p][i] = A[i][p];\n        A[i][q] = s*aip + c*aiq; A[q][i] = A[i][q];\n      }\n    }\n    for(let i=0;i<n;i++){\n      const vip=V[i][p], viq=V[i][q];\n      V[i][p] = c*vip - s*viq;\n      V[i][q] = s*vip + c*viq;\n    }\n  }\n  // return eigenvalues sorted ascending with the matching eigenvectors\n  const idx = Array.from({length:n},(_,i)=>i).sort((a,b)=>A[a][a]-A[b][b]);\n  const eigs = idx.map(i=>A[i][i]);\n  const vecs = idx.map(i=>V.map(row=>row[i]));\n  return {eigs, vecs};\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Spectral graph theory</h1>\n  <p class=\"sub\">A finite graph hides a small symmetric matrix; the eigenvalues of that matrix know how connected it is, how fast a random walk mixes, and how cleanly it splits in two. From the algebraic connectivity $\\lambda_2$ to Cheeger, expanders, and spectral clustering — graphs as <em>discrete differential geometry</em>.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Spectral graph theory</h1>\n  <p class=\"sub\">A graph is only a set of points and a list of pairs. But we can write it as a matrix, and a matrix has eigenvalues. This page shows what they know about the graph: into how many pieces it falls, where it is easy to cut, how fast a random walk spreads over it, and whether two colours are enough for its vertices.</p>\n</section>",
   "sections": [
     {
       "id": "adjacency-laplacian",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"adjacency-laplacian\">\n<h2>1. Adjacency, degree, and the Laplacian</h2>\n\n<p>Fix a finite simple graph $G=(V,E)$ with $n=|V|$ vertices. Numbering them $1,\\dots,n$ once and for all, the <strong>adjacency matrix</strong> is the symmetric $n\\times n$ matrix</p>\n<p style=\"text-align:center\">$A_{ij} = \\begin{cases} 1 & \\{i,j\\} \\in E,\\\\ 0 & \\text{otherwise}.\\end{cases}$</p>\n<p>The <strong>degree matrix</strong> $D=\\operatorname{diag}(d_1,\\dots,d_n)$ where $d_i = \\sum_j A_{ij}$ is the number of neighbours of vertex $i$. The combinatorial <strong>Laplacian</strong> is</p>\n<p style=\"text-align:center\">$L \\;=\\; D - A.$</p>\n\n<p>This is the discrete analogue of $-\\Delta$ on a Riemannian manifold. To see why, look at how $L$ acts on a function $f\\colon V\\to\\mathbb{R}$ — viewed as a vector $f\\in\\mathbb{R}^n$:</p>\n<p style=\"text-align:center\">$(Lf)(i) \\;=\\; d_i\\,f(i) - \\sum_{j\\sim i} f(j) \\;=\\; \\sum_{j\\sim i}\\bigl(f(i)-f(j)\\bigr).$</p>\n<p>Each entry measures how much $f$ disagrees with the average of its neighbours — exactly what $-\\Delta$ does on a smooth manifold by averaging second derivatives. Iterating $L$ runs heat <em>backwards</em> on the graph; iterating $-L$ smooths.</p>\n\n<p>The basic spectral facts are immediate from $L=D-A$ being real symmetric:</p>\n<ul>\n  <li>$L$ is <strong>positive semidefinite</strong>: $f^\\top L f = \\sum_{\\{i,j\\}\\in E}(f(i)-f(j))^2 \\ge 0$. This <em>energy form</em> is the central object of the subject.</li>\n  <li>$L$ has $n$ real eigenvalues $0 = \\lambda_1 \\le \\lambda_2 \\le \\cdots \\le \\lambda_n$ with an orthonormal eigenbasis $u_1,\\dots,u_n$.</li>\n  <li>The constant vector $\\mathbf{1}=(1,\\dots,1)^\\top$ always satisfies $L\\mathbf{1}=0$, so $\\lambda_1=0$ with eigenvector $\\mathbf{1}$ on a connected graph.</li>\n</ul>\n\n<p>Three small graphs to keep in mind throughout:</p>\n<table class=\"plain\">\n<thead><tr><th>graph</th><th>spectrum of $L$</th><th>spectrum of $A$</th></tr></thead>\n<tbody>\n<tr><td>complete graph $K_n$</td><td>$0,\\;\\underbrace{n,\\dots,n}_{n-1}$</td><td>$n-1,\\;\\underbrace{-1,\\dots,-1}_{n-1}$</td></tr>\n<tr><td>cycle $C_n$</td><td>$2-2\\cos\\tfrac{2\\pi k}{n}$, $k=0,\\dots,n-1$</td><td>$2\\cos\\tfrac{2\\pi k}{n}$</td></tr>\n<tr><td>path $P_n$</td><td>$2-2\\cos\\tfrac{\\pi k}{n}$, $k=0,\\dots,n-1$</td><td>$2\\cos\\tfrac{\\pi k}{n+1}$, $k=1,\\dots,n$</td></tr>\n</tbody>\n</table>\n\n<p>The cycle row is the discrete Fourier transform writ small: eigenvectors are the columns of the DFT matrix, eigenvalues are real because $A$ is symmetric. This is the recurring theme — Laplacian eigenvectors are the \"Fourier modes\" of a graph.</p>\n\n"
+          "html": "<section id=\"adjacency-laplacian\">\n<h2>1. The Laplacian of a graph</h2>\n<p>A <strong>graph</strong> $G$ consists of a finite set of <strong>vertices</strong> and a set of <strong>edges</strong>. An edge $\\{i,j\\}$ joins two different vertices, and we then call $i$ and $j$ <strong>neighbours</strong>. The <strong>degree</strong> $d_i$ is the number of neighbours of $i$. We number the vertices $1,\\dots,n$.</p>\n<p>Now we put a number $f(i)$ on each vertex, for example a temperature. How much does the temperature at $i$ differ from the temperatures next to it? We add up all the differences:</p>\n<p style=\"text-align:center\">$\\displaystyle (Lf)(i)=\\sum_{j\\text{ neighbour of }i}\\bigl(f(i)-f(j)\\bigr).$</p>\n<p>If $(Lf)(i)$ is positive, then $i$ is warmer than its neighbours are on average. A single number for the whole graph is the <strong>energy</strong> of $f$: the sum of $(f(i)-f(j))^2$ over all edges.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "spectral-graph-theory-adjacency",
+          "slug": "spectral-planes",
           "params": {
-            "widgetId": "w-adj",
-            "title": "Adjacency, degree, and Laplacian",
-            "hint": "pick a graph · inspect $A$, $D$, $L$ and their spectra",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"adj-graph\">graph:</label>\n    <select id=\"adj-graph\">\n      <option value=\"path4\">path P₄</option>\n      <option value=\"cycle4\">cycle C₄</option>\n      <option value=\"cycle5\" selected>cycle C₅</option>\n      <option value=\"k4\">complete K₄</option>\n      <option value=\"star4\">star S₄</option>\n      <option value=\"bipartite-k33\">complete bipartite K₃,₃</option>\n      <option value=\"petersen\">Petersen graph</option>\n    </select>\n    <label for=\"adj-mat\" style=\"margin-left:.4rem\">show:</label>\n    <select id=\"adj-mat\">\n      <option value=\"A\">A (adjacency)</option>\n      <option value=\"D\">D (degree)</option>\n      <option value=\"L\" selected>L = D − A (Laplacian)</option>\n    </select>\n  </div>\n  <svg id=\"adj-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Adjacency, degree, and Laplacian</title></svg>\n  <div class=\"readout\" id=\"adj-out\"></div>",
-            "bodyScript": "  /* ============== SECTION 1 widget: matrix viewer + spectra ============== */\n  const svg = $('#adj-svg'), out = $('#adj-out');\n  const gSel = $('#adj-graph'), mSel = $('#adj-mat');\n  const W = 720, H = 320;\n  // graph library — vertex coordinates and edge list\n  const LIB = {\n    'path4': {\n      pos: [[60,160],[140,160],[220,160],[300,160]],\n      edges: [[0,1],[1,2],[2,3]]\n    },\n    'cycle4': {\n      pos: [[180,80],[280,160],[180,240],[80,160]],\n      edges: [[0,1],[1,2],[2,3],[3,0]]\n    },\n    'cycle5': {\n      pos: (function(){\n        const c=[180,160], r=100, P=[];\n        for(let k=0;k<5;k++){ const a=-Math.PI/2 + 2*Math.PI*k/5; P.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n        return P;\n      })(),\n      edges: [[0,1],[1,2],[2,3],[3,4],[4,0]]\n    },\n    'k4': {\n      pos: [[180,60],[280,160],[180,260],[80,160]],\n      edges: [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]\n    },\n    'star4': {\n      pos: [[180,160],[60,80],[300,80],[60,240],[300,240]],\n      edges: [[0,1],[0,2],[0,3],[0,4]]\n    },\n    'bipartite-k33': {\n      pos: [[80,80],[180,80],[280,80],[80,260],[180,260],[280,260]],\n      edges: [[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5]]\n    },\n    'petersen': {\n      pos: (function(){\n        const c=[180,160], r1=100, r2=46, P=[];\n        for(let k=0;k<5;k++){\n          const a=-Math.PI/2 + 2*Math.PI*k/5;\n          P.push([c[0]+r1*Math.cos(a), c[1]+r1*Math.sin(a)]);\n        }\n        for(let k=0;k<5;k++){\n          const a=-Math.PI/2 + 2*Math.PI*k/5;\n          P.push([c[0]+r2*Math.cos(a), c[1]+r2*Math.sin(a)]);\n        }\n        return P;\n      })(),\n      edges: [\n        [0,1],[1,2],[2,3],[3,4],[4,0],\n        [5,7],[7,9],[9,6],[6,8],[8,5],\n        [0,5],[1,6],[2,7],[3,8],[4,9]\n      ]\n    }\n  };\n  function buildA(name){\n    const g = LIB[name];\n    const n = g.pos.length;\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    for(const [a,b] of g.edges){ A[a][b]=1; A[b][a]=1; }\n    return A;\n  }\n  function buildD(A){\n    const n = A.length;\n    const D = Array.from({length:n},()=>Array(n).fill(0));\n    for(let i=0;i<n;i++){ let s=0; for(let j=0;j<n;j++) s+=A[i][j]; D[i][i]=s; }\n    return D;\n  }\n  function buildL(A){\n    const D = buildD(A); const n = A.length;\n    const L = Array.from({length:n},()=>Array(n).fill(0));\n    for(let i=0;i<n;i++) for(let j=0;j<n;j++) L[i][j] = D[i][j]-A[i][j];\n    return L;\n  }\n  function fmt(x){\n    if(Math.abs(x)<1e-9) return '0';\n    const r = Math.round(x*100)/100;\n    if(Math.abs(r - Math.round(r))<1e-6) return String(Math.round(r));\n    return r.toFixed(2);\n  }\n  function drawGraph(svgEl, name, ox, oy){\n    const g = LIB[name];\n    // edges\n    for(const [a,b] of g.edges){\n      const p=g.pos[a], q=g.pos[b];\n      svgEl.appendChild(SVG('line',{x1:p[0]+ox,y1:p[1]+oy,x2:q[0]+ox,y2:q[1]+oy,\n        stroke:'var(--blue)','stroke-width':1.6,'stroke-opacity':0.7}));\n    }\n    // nodes\n    g.pos.forEach((p,i)=>{\n      svgEl.appendChild(SVG('circle',{cx:p[0]+ox,cy:p[1]+oy,r:13,\n        fill:'var(--panel2)',stroke:'var(--violet)','stroke-width':1.5}));\n      const t = SVG('text',{x:p[0]+ox,y:p[1]+oy+4,'text-anchor':'middle','font-size':11,fill:'var(--ink)','font-weight':600});\n      t.textContent = String(i+1);\n      svgEl.appendChild(t);\n    });\n  }\n  function drawMatrix(svgEl, M, ox, oy, label){\n    const n = M.length;\n    const cell = Math.max(20, Math.min(34, 220/n));\n    const gridW = cell*n + 4;\n    // backing\n    svgEl.appendChild(SVG('rect',{x:ox-4,y:oy-22,width:gridW+8,height:cell*n+30,fill:'var(--bg)',\n      stroke:'var(--line)',rx:6}));\n    const lab = SVG('text',{x:ox + gridW/2 - 2, y:oy-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)','font-style':'italic'});\n    lab.textContent = label;\n    svgEl.appendChild(lab);\n    for(let i=0;i<n;i++){\n      for(let j=0;j<n;j++){\n        const v = M[i][j];\n        const isDiag = (i===j);\n        let bg = 'var(--bg)';\n        if(v>0) bg = isDiag ? 'color-mix(in srgb, var(--yellow) 20%, transparent)' : 'color-mix(in srgb, var(--cyan) 18%, transparent)';\n        else if(v<0) bg = 'color-mix(in srgb, var(--pink) 18%, transparent)';\n        svgEl.appendChild(SVG('rect',{x:ox+j*cell, y:oy+i*cell, width:cell-1, height:cell-1, fill:bg}));\n        const t = SVG('text',{x:ox+j*cell+cell/2, y:oy+i*cell+cell/2+4,\n          'text-anchor':'middle','font-size':Math.min(12, cell*0.42),\n          fill: v===0?'var(--mute)':'var(--ink)'});\n        t.textContent = fmt(v);\n        svgEl.appendChild(t);\n      }\n    }\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const name = gSel.value, mode = mSel.value;\n    const A = buildA(name);\n    const M = mode==='A'? A : (mode==='D'? buildD(A) : buildL(A));\n    const label = mode==='A'? 'A' : (mode==='D'? 'D' : 'L = D − A');\n    drawGraph(svg, name, 0, 0);\n    drawMatrix(svg, M, 380, 30, label);\n    // spectrum\n    const Lmat = buildL(A);\n    const {eigs} = sgtJacobi(Lmat);\n    const Aeigs = sgtJacobi(A).eigs;\n    const fmtList = (arr) => arr.map(x => Math.abs(x)<1e-9? '0' : (Math.round(x*1000)/1000)).join(', ');\n    out.textContent =\n      `vertices n = ${A.length}, edges m = ${A.flat().reduce((a,b)=>a+b,0)/2}\\n` +\n      `degree sequence:    ${A.map(r=>r.reduce((a,b)=>a+b,0)).join(', ')}\\n` +\n      `eigenvalues of L:   ${fmtList(eigs)}\\n` +\n      `eigenvalues of A:   ${fmtList(Aeigs)}`;\n  }\n  gSel.addEventListener('change', render);\n  mSel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-sgt-energy",
+            "title": "Numbers on the vertices",
+            "hint": "tap a vertex to change its value $f$ from $0$ to $3$; beside the edges stand the squares $(f(i)-f(j))^2$; a vertex is orange if $Lf$ is positive there, blue if it is negative, green if it is $0$",
+            "figure": "energy"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Try toggling between $A$, $D$, and $L$ on the same graph: the row sums of $L$ are always zero, the diagonals reproduce the degree sequence, and the off-diagonals flip sign relative to $A$. The eigenvalue list under the matrix updates live.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The map $f\\mapsto Lf$ is linear, so it has a matrix. The <strong>adjacency matrix</strong> $A$ has the entry $1$ in row $i$ and column $j$ if $i$ and $j$ are neighbours, and $0$ otherwise. Let $D$ be the diagonal matrix with the degrees $d_1,\\dots,d_n$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Laplacian</strong> of $G$ is the matrix $L=D-A$.</div>\n<p>For the triangle $a,b,c$ with the path from $c$ to $d$ and $e$ this is</p>\n<p style=\"text-align:center\">$\\displaystyle L=\\begin{pmatrix}2&-1&-1&0&0\\\\-1&2&-1&0&0\\\\-1&-1&3&-1&0\\\\0&0&-1&2&-1\\\\0&0&0&-1&1\\end{pmatrix}.$</p>\n<p>Each row has the sum $0$, and the matrix is symmetric. We write $f^{\\mathsf T}Lf$ for $\\sum_i f(i)\\,(Lf)(i)$.</p>\n<div class=\"ok\"><strong>Proposition.</strong> $f^{\\mathsf T}Lf$ is the energy of $f$: <p style=\"text-align:center\">$\\displaystyle f^{\\mathsf T}Lf=\\sum_{\\{i,j\\}\\text{ edge}}\\bigl(f(i)-f(j)\\bigr)^2.$</p></div>\n<p><strong>Proof.</strong> The edge $\\{i,j\\}$ contributes $f(i)-f(j)$ to $(Lf)(i)$ and $f(j)-f(i)$ to $(Lf)(j)$. In the sum $\\sum_i f(i)(Lf)(i)$ this gives $f(i)(f(i)-f(j))+f(j)(f(j)-f(i))=(f(i)-f(j))^2$. $\\square$</p>\n<p>By the <a href=\"./linear-algebra.html#spectral\">spectral theorem</a> a symmetric matrix has real eigenvalues and an orthonormal basis of eigenvectors. If $Lu=\\lambda u$ and $u$ has length $1$, then the energy of $u$ is $u^{\\mathsf T}Lu=\\lambda$. An energy is never negative, so no eigenvalue is negative either. We write them in order:</p>\n<p style=\"text-align:center\">$\\displaystyle 0=\\lambda_1\\le\\lambda_2\\le\\dots\\le\\lambda_n.$</p>\n<p>The first one is $0$, because a constant $f$ has $Lf=0$. The sum of all eigenvalues is the sum of the diagonal, $d_1+\\dots+d_n$. This is twice the number of edges.</p>\n<h3>Three examples</h3>\n<p>In the <strong>complete graph</strong> $K_n$ any two vertices are neighbours. The <strong>cycle</strong> $C_n$ is a closed ring, and the <strong>path</strong> $P_n$ is a ring with one edge removed.</p>\n<table class=\"plain small\" style=\"max-width:560px\">\n<thead><tr><th>graph</th><th>eigenvalues of $L$</th><th></th></tr></thead>\n<tbody>\n<tr><th>$K_n$</th><td>$0$ once, $n$ with multiplicity $n-1$</td><td></td></tr>\n<tr><th>$C_n$</th><td>$2-2\\cos(2\\pi k/n)$</td><td>$k=0,\\dots,n-1$</td></tr>\n<tr><th>$P_n$</th><td>$2-2\\cos(\\pi k/n)$</td><td>$k=0,\\dots,n-1$</td></tr>\n</tbody></table>\n<p>For $K_n$ this is easy to check. If the values of $f$ have the sum $0$, then $(Lf)(i)=n f(i)-\\sum_j f(j)=n f(i)$. For the cycle the eigenvectors are waves $\\cos(2\\pi kj/n)$ and $\\sin(2\\pi kj/n)$ in the vertex $j$. Small eigenvalues belong to slow waves, which change little from one vertex to the next.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -33,7 +43,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n    <li><a href=\"./linear-algebra.html#spectral\">The spectral theorem for symmetric maps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -41,19 +59,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-adj"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -62,80 +72,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kernel-components\">\n<h2>2. The kernel of $L$ counts components</h2>\n\n<p>The eigenvalue $\\lambda_1=0$ comes for free from $L\\mathbf{1}=0$, but that is only one eigenvector. What about the rest of the kernel?</p>\n\n<div class=\"ok\"><strong>Theorem.</strong> The multiplicity of $0$ as an eigenvalue of $L$ equals the number of connected components of $G$.</div>\n\n<p><em>Proof.</em> If $G$ has components $C_1,\\dots,C_k$, then for each $\\ell$ the indicator vector $\\mathbf{1}_{C_\\ell}$ satisfies $L\\mathbf{1}_{C_\\ell}=0$ (no edge crosses between components). These $k$ vectors are linearly independent, so $\\dim\\ker L \\ge k$. Conversely, suppose $Lf=0$. Then $f^\\top L f = \\sum_{\\{i,j\\}\\in E}(f(i)-f(j))^2 = 0$, forcing $f$ to be constant on each component, so $f$ is a linear combination of the indicators. $\\blacksquare$</p>\n\n<p>This is the first piece of the dictionary between <strong>graph topology</strong> and <strong>Laplacian spectrum</strong>. Add an edge between two components and you collapse two zero eigenvalues into one zero plus one positive — the gap that appears is $\\lambda_2$, which §3 will turn into a numerical measure of how \"barely\" the merged graph holds together.</p>\n\n<div class=\"note\"><strong>The energy form.</strong> The identity $f^\\top L f = \\sum_{\\{i,j\\}\\in E}(f(i)-f(j))^2$ is the unsung hero of the entire page. Every spectral inequality below — Courant–Fischer, Rayleigh, Cheeger — is a statement about minimising or constraining this Dirichlet energy.</p></div>\n\n"
+          "html": "<section id=\"kernel-components\">\n<h2>2. The eigenvalue 0 counts the pieces</h2>\n<p>A graph is <strong>connected</strong> if we can walk along edges from each vertex to each other one. In general it falls into connected pieces, its <strong>components</strong>. The next figure counts how often $0$ appears among the eigenvalues.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "spectral-graph-theory-components",
+          "slug": "spectral-planes",
           "params": {
-            "widgetId": "w-comp",
-            "title": "Bridges and the Laplacian kernel",
-            "hint": "click an edge to delete · watch $\\lambda_2$ collapse to $0$ when you sever a component",
-            "bodyMarkup": "  <svg id=\"comp-svg\" viewBox=\"0 0 720 300\" width=\"720\" height=\"300\"><title>Bridges and the Laplacian kernel</title></svg>\n  <div class=\"row\">\n    <button id=\"comp-reset\">reset</button>\n    <span class=\"small\">graph: two triangles joined by a bridge — sever it and watch the spectrum.</span>\n  </div>\n  <div class=\"readout\" id=\"comp-out\"></div>",
-            "bodyScript": "  /* SECTION 2: edge-deletion + Laplacian spectrum */\n  const svg = $('#comp-svg'), out = $('#comp-out'), reset = $('#comp-reset');\n  const POS = [\n    [120,150],[220,80],[220,220],   // left triangle\n    [340,150],[440,150],              // bridge endpoints (3 = left, 4 = right) — shared with above\n    [560,150],[460,80],[460,220]     // right triangle\n  ];\n  // we set up 6 vertices: 0,1,2 (left tri) — 3,4,5 (right tri), with vertex 3 = old 3, vertex 4 ... cleanup\n  // Simpler: 6-vertex graph: triangle (0,1,2), triangle (3,4,5), bridge edge (2,3) replaced as below\n  const NODES = [\n    [120,150],[220,80],[220,220],\n    [380,80],[380,220],[480,150]\n  ];\n  const ALL_EDGES = [\n    [0,1],[1,2],[0,2],   // triangle 1\n    [2,3],                // bridge\n    [3,4],[3,5],[4,5]    // triangle 2\n  ];\n  let live = ALL_EDGES.map(()=>true);\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // hover legend\n    const lg = SVG('text',{x:360,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    lg.textContent = 'click any edge to delete · click again to add it back';\n    svg.appendChild(lg);\n    // edges\n    ALL_EDGES.forEach(([a,b],idx)=>{\n      const p=NODES[a], q=NODES[b];\n      const isBridge = (a===2 && b===3);\n      const col = !live[idx] ? 'var(--line)' : (isBridge ? 'var(--pink)' : 'var(--blue)');\n      const ln = SVG('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:col,\n        'stroke-width': isBridge?2.6:1.8,\n        'stroke-dasharray': live[idx]? '' : '5 4',\n        style:'cursor:pointer','data-edge':idx});\n      svg.appendChild(ln);\n      // larger invisible click target\n      const dx=q[0]-p[0], dy=q[1]-p[1], L=Math.hypot(dx,dy);\n      const nx=-dy/L*8, ny=dx/L*8;\n      const path = `M ${p[0]+nx} ${p[1]+ny} L ${q[0]+nx} ${q[1]+ny} L ${q[0]-nx} ${q[1]-ny} L ${p[0]-nx} ${p[1]-ny} Z`;\n      svg.appendChild(SVG('path',{d:path, fill:'transparent', style:'cursor:pointer','data-edge':idx}));\n    });\n    // nodes\n    NODES.forEach((p,i)=>{\n      const cmp = component(i);\n      const pal = ['var(--violet)','var(--green)','var(--yellow)','var(--cyan)'];\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:18,fill:'var(--panel2)',stroke:pal[cmp%pal.length],'stroke-width':1.6}));\n      const t = SVG('text',{x:p[0],y:p[1]+5,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n    });\n    // build Laplacian\n    const n = NODES.length;\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    ALL_EDGES.forEach(([a,b],idx)=>{ if(live[idx]){ A[a][b]=1; A[b][a]=1; } });\n    const D = Array.from({length:n},()=>Array(n).fill(0));\n    for(let i=0;i<n;i++){ let s=0; for(let j=0;j<n;j++) s+=A[i][j]; D[i][i]=s; }\n    const L = Array.from({length:n},()=>Array(n).fill(0));\n    for(let i=0;i<n;i++) for(let j=0;j<n;j++) L[i][j]=D[i][j]-A[i][j];\n    const {eigs} = sgtJacobi(L);\n    const zeros = eigs.filter(e=>Math.abs(e)<1e-7).length;\n    const lam2 = eigs.length>=2 ? eigs[1] : NaN;\n    out.textContent =\n      `live edges: ${live.filter(x=>x).length} of ${ALL_EDGES.length}\\n` +\n      `eigenvalues of L: ${eigs.map(e=>Math.round(e*1000)/1000).join(', ')}\\n` +\n      `# zero eigenvalues = ${zeros}  ⇒  ${zeros} connected component${zeros===1?'':'s'}\\n` +\n      `λ₂ = ${Math.round(lam2*1000)/1000}  ${zeros>=2 ? '(collapsed to 0 — the graph just disconnected)' : '(positive — still connected)'}`;\n  }\n  function component(i){\n    // BFS in the live graph\n    const n = NODES.length;\n    const adj = Array.from({length:n},()=>[]);\n    ALL_EDGES.forEach(([a,b],idx)=>{ if(live[idx]){ adj[a].push(b); adj[b].push(a); } });\n    const lab = Array(n).fill(-1);\n    let c = 0;\n    for(let s=0;s<n;s++){\n      if(lab[s]>=0) continue;\n      const Q=[s]; lab[s]=c;\n      while(Q.length){ const v=Q.shift(); for(const u of adj[v]) if(lab[u]<0){ lab[u]=c; Q.push(u); } }\n      c++;\n    }\n    return lab[i];\n  }\n  svg.addEventListener('click', e=>{\n    const t = e.target && e.target.getAttribute && e.target.getAttribute('data-edge');\n    if(t!=null){ live[+t] = !live[+t]; render(); }\n  });\n  reset.addEventListener('click', ()=>{ live = ALL_EDGES.map(()=>true); render(); });\n  render();"
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-comp-build",
-            "svgId": "comp-build-svg",
-            "outputId": "comp-build-out",
-            "title": "Build a graph: dim ker L = number of components",
-            "hint": "build any graph — click empty space to add a vertex, drag between two vertices to toggle an edge, click a vertex to delete it. Vertices recolour by connected component; the kernel dimension $\\dim\\ker L$ equals the number of colours, however you rewire. (Add an edge bridging two colours and watch them merge into one.)",
-            "svgTitle": "Editable graph; vertices are coloured by connected component, illustrating dim ker L = number of components.",
-            "viewBox": "0 0 640 380",
-            "svgWidth": 640,
-            "svgHeight": 380,
-            "nodeRadius": 15,
-            "pad": 24,
-            "initialNodes": [
-              [
-                160,
-                120
-              ],
-              [
-                120,
-                250
-              ],
-              [
-                235,
-                235
-              ],
-              [
-                430,
-                150
-              ],
-              [
-                540,
-                240
-              ],
-              [
-                470,
-                335
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                1
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                2,
-                0
-              ],
-              [
-                3,
-                4
-              ]
-            ],
-            "outputInitial": "3 components to start — a triangle, an edge, and an isolated vertex",
-            "bodyScript": "function draw(g){\n  while(G.firstChild)G.removeChild(G.firstChild);\n  var byId={}; g.nodes.forEach(function(n){byId[n.id]=n;});\n  var comp={},k=0;\n  g.nodes.forEach(function(nd){\n    if(comp[nd.id]===undefined){ k++; var st=[nd.id]; comp[nd.id]=k;\n      while(st.length){ var u=st.pop(); g.adj[u].forEach(function(v){ if(comp[v]===undefined){comp[v]=k; st.push(v);} }); } }\n  });\n  var pal=['var(--cyan)','var(--yellow)','var(--pink)','var(--green)','var(--violet)','var(--orange)','var(--blue)'];\n  g.edges.forEach(function(e){ var a=byId[e.u], b=byId[e.v]; if(a&&b) G.appendChild(SVG('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'var(--line)','stroke-width':2.5})); });\n  g.nodes.forEach(function(nd){ var c=pal[(comp[nd.id]-1)%pal.length];\n    G.appendChild(SVG('circle',{cx:nd.x,cy:nd.y,r:g.R,fill:c,stroke:'var(--ink)','stroke-width':1.5})); });\n  if(g.n===0){ out.innerHTML='empty graph \\u2014 click empty space to add a vertex'; return; }\n  out.innerHTML=g.n+' vertices \\u00b7 '+g.m+' edges \\u00b7 <b>'+k+'</b> connected component'+(k===1?'':'s')+' &nbsp;\\u21d2&nbsp; dim&nbsp;ker&nbsp;L = '+k;\n}"
+            "widgetId": "w-sgt-zeros",
+            "title": "How often does 0 appear?",
+            "hint": "tap two vertices to add or remove the edge between them; the dots below are the eigenvalues of $L$",
+            "figure": "zeros"
           }
         },
         {
@@ -143,16 +93,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-comp-build"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> The multiplicity of the eigenvalue $0$ of $L$ is the number of components of $G$.</div>\n<p><strong>Proof.</strong> Suppose $Lf=0$. Then the energy $f^{\\mathsf T}Lf$ is $0$. It is a sum of squares, so each square is $0$, and $f$ has the same value at both ends of each edge. Hence $f$ is constant on each component. Conversely, if $f$ is constant on each component, then all differences in $Lf$ are $0$. So the solutions of $Lf=0$ are given by one free number for each component, and the dimension is the number of components. $\\square$</p>\n<p>So $G$ is connected exactly when $\\lambda_2\\gt0$. A picture of the graph is not needed for this. It is enough to compute with the matrix.</p>\n<p>The eigenvalues do not know everything. There are different graphs with the same eigenvalues. The question which properties can be read from them is the subject of the whole theory.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -161,23 +107,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-graph-theory.html#fiedler\">Spectral graph theory</a> · Algebraic connectivity and the Fiedler vector</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-comp"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -186,22 +128,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fiedler\">\n<h2>3. Algebraic connectivity and the Fiedler vector</h2>\n\n<p>Order the spectrum $0=\\lambda_1\\le\\lambda_2\\le\\cdots\\le\\lambda_n$. The second-smallest eigenvalue $\\lambda_2$ is the <strong>algebraic connectivity</strong>, and its eigenvector $u_2$ is the <strong>Fiedler vector</strong> (Miroslav Fiedler, 1973).</p>\n\n<p>Two facts make $\\lambda_2$ enormously useful. The first is the <em>Courant–Fischer characterisation</em>:</p>\n<p style=\"text-align:center\">$\\displaystyle \\lambda_2 \\;=\\; \\min_{\\substack{f\\perp\\mathbf{1}\\\\ \\|f\\|=1}} f^\\top L f \\;=\\; \\min_{f\\perp\\mathbf{1},\\,\\|f\\|=1}\\sum_{\\{i,j\\}\\in E}(f(i)-f(j))^2.$</p>\n<p>The minimiser is exactly $u_2$, and $u_2$ is the smoothest function on $G$ that is orthogonal to the constant. <em>Smooth</em> here means small Dirichlet energy: $u_2$ varies as little as possible across edges, subject to having mean zero.</p>\n\n<p>The second fact is that $\\lambda_2 > 0$ <strong>iff</strong> $G$ is connected — a one-line corollary of §2. So $\\lambda_2$ is a quantitative refinement of \"connected\": small but positive means \"barely held together by a thin set of edges\", while $\\lambda_2$ on the order of $n$ means \"robustly mixed\".</p>\n\n<table class=\"plain\">\n<thead><tr><th>graph</th><th>$\\lambda_2$</th></tr></thead>\n<tbody>\n<tr><td>complete $K_n$</td><td>$n$</td></tr>\n<tr><td>cycle $C_n$</td><td>$2-2\\cos(2\\pi/n) \\approx 4\\pi^2/n^2$</td></tr>\n<tr><td>path $P_n$</td><td>$2-2\\cos(\\pi/n)\\approx \\pi^2/n^2$</td></tr>\n<tr><td>star $S_n$ ($n+1$ vertices)</td><td>$1$</td></tr>\n<tr><td>$d$-regular Ramanujan graph</td><td>$\\ge d - 2\\sqrt{d-1}$</td></tr>\n</tbody>\n</table>\n\n<p>The path and cycle die off as $1/n^2$ — they are \"long thin\" graphs that almost disconnect into two halves at the middle. The complete graph is maximally connected. Stars are dominated by their hub.</p>\n\n<h3>Cutting with the Fiedler vector</h3>\n<p>Because $u_2$ is the smoothest mean-zero function, it tries to take one sign on roughly half the graph and the opposite sign on the other half — and its sign change tells you where to cut. This is the <strong>Fiedler bisection heuristic</strong>:</p>\n<ol>\n  <li>Compute the Fiedler vector $u_2$.</li>\n  <li>Sort vertices by $u_2(i)$.</li>\n  <li>Cut between the negative and positive halves (or at the median).</li>\n</ol>\n\n<p>This produces a partition $V = S \\sqcup \\bar S$ with empirically very few crossing edges. §4 makes the empirical claim into the Cheeger inequality.</p>\n\n"
+          "html": "<section id=\"fiedler\">\n<h2>3. The second eigenvalue and a good cut</h2>\n<p>If $\\lambda_2=0$, the graph is not connected. What does it mean if $\\lambda_2$ is positive but small? A constant $f$ has no energy, so we look at the other extreme and ask that the values have the sum $0$. How small can the energy be then?</p>\n<div class=\"ok\"><strong>Theorem.</strong> <p style=\"text-align:center\">$\\displaystyle \\lambda_2=\\min\\Bigl\\{\\,f^{\\mathsf T}Lf\\ :\\ \\sum_i f(i)=0,\\ \\sum_i f(i)^2=1\\Bigr\\}.$</p></div>\n<p><strong>Proof.</strong> Let $u_1,\\dots,u_n$ be an orthonormal basis of eigenvectors, where $u_1$ is constant. If the values of $f$ have the sum $0$, then $f$ is orthogonal to $u_1$, so $f=c_2u_2+\\dots+c_nu_n$ with $c_2^2+\\dots+c_n^2=1$. The energy is $\\lambda_2c_2^2+\\dots+\\lambda_nc_n^2$. This is at least $\\lambda_2$, and for $f=u_2$ it is equal to $\\lambda_2$. $\\square$</p>\n<p>So the eigenvector $u_2$ has positive and negative values, but it changes as little as possible along the edges. If the graph has two dense parts with few edges between them, the best choice is a positive value on one part and a negative one on the other. The signs then show where to cut. The number $\\lambda_2$ is called the <strong>algebraic connectivity</strong>, and $u_2$ is a <strong>Fiedler vector</strong>, after Miroslav Fiedler, who studied it in 1973.</p>\n<p>To compare cuts we need a measure. A <strong>cut</strong> divides the vertices into two nonempty parts. Its <strong>ratio</strong> is the number of edges between the parts, divided by the number of vertices in the smaller part. A small ratio means that we separate many vertices and destroy few edges. The figure compares the cut given by the signs of $u_2$ with all $127$ cuts of eight vertices.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "spectral-graph-theory-fiedler",
+          "slug": "spectral-planes",
           "params": {
-            "widgetId": "w-fiedler",
-            "title": "Fiedler vector explorer",
-            "hint": "drag the slider · vertices coloured by Fiedler-vector sign and magnitude",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"fie-graph\">graph:</label>\n    <select id=\"fie-graph\">\n      <option value=\"path\">path P₈</option>\n      <option value=\"cycle\">cycle C₈</option>\n      <option value=\"dumbbell\" selected>dumbbell (two K₄'s + bridge)</option>\n      <option value=\"grid\">grid 3×4</option>\n    </select>\n  </div>\n  <svg id=\"fie-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Fiedler vector explorer</title></svg>\n  <div class=\"readout\" id=\"fie-out\"></div>",
-            "bodyScript": "  /* SECTION 3: Fiedler vector visualization */\n  const svg = $('#fie-svg'), out = $('#fie-out'), gSel = $('#fie-graph');\n  const LIB = {\n    path: (function(){\n      const pos=[]; for(let k=0;k<8;k++) pos.push([80+72*k,160]);\n      const edges=[]; for(let k=0;k<7;k++) edges.push([k,k+1]);\n      return {pos, edges};\n    })(),\n    cycle: (function(){\n      const c=[360,160], r=120, pos=[];\n      for(let k=0;k<8;k++){ const a=-Math.PI/2+2*Math.PI*k/8; pos.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const edges=[]; for(let k=0;k<8;k++) edges.push([k,(k+1)%8]);\n      return {pos, edges};\n    })(),\n    dumbbell: (function(){\n      const pos = [\n        [120,100],[200,60],[200,160],[120,200],   // left K4: 0..3\n        [520,100],[600,60],[600,160],[520,200]    // right K4: 4..7\n      ];\n      const edges = [\n        [0,1],[0,2],[0,3],[1,2],[1,3],[2,3],\n        [4,5],[4,6],[4,7],[5,6],[5,7],[6,7],\n        [2,6]    // bridge\n      ];\n      return {pos, edges};\n    })(),\n    grid: (function(){\n      const pos=[]; for(let r=0;r<3;r++) for(let c=0;c<4;c++) pos.push([180+c*120, 90+r*70]);\n      const edges=[];\n      for(let r=0;r<3;r++) for(let c=0;c<4;c++){\n        const i = r*4+c;\n        if(c<3) edges.push([i, i+1]);\n        if(r<2) edges.push([i, i+4]);\n      }\n      return {pos, edges};\n    })()\n  };\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const G = LIB[gSel.value];\n    const n = G.pos.length;\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    for(const [a,b] of G.edges){ A[a][b]=1; A[b][a]=1; }\n    const D = A.map(r=>r.reduce((s,x)=>s+x,0));\n    const L = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i===j?D[i]:0)-A[i][j]));\n    const {eigs, vecs} = sgtJacobi(L);\n    const u2 = vecs[1];\n    const lam2 = eigs[1];\n    // edges\n    for(const [a,b] of G.edges){\n      const p=G.pos[a], q=G.pos[b];\n      svg.appendChild(SVG('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--line)','stroke-width':1.4}));\n    }\n    // colour scale on u2\n    const maxAbs = Math.max(...u2.map(Math.abs), 1e-6);\n    function nodeColor(v){\n      const t = v/maxAbs; // -1..1\n      if(t>0){\n        const intensity = Math.min(1, t);\n        return `color-mix(in srgb, var(--cyan) ${(100*(0.25 + 0.65*intensity)).toFixed(1)}%, transparent)`;\n      } else {\n        const intensity = Math.min(1, -t);\n        return `color-mix(in srgb, var(--pink) ${(100*(0.25 + 0.65*intensity)).toFixed(1)}%, transparent)`;\n      }\n    }\n    G.pos.forEach((p,i)=>{\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:18,\n        fill:nodeColor(u2[i]),stroke:'var(--ink)','stroke-width':1.4}));\n      const t = SVG('text',{x:p[0],y:p[1]+5,'text-anchor':'middle','font-size':12,fill:'var(--on-accent)','font-weight':700});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n    });\n    // legend\n    svg.appendChild(SVG('rect',{x:30,y:280,width:18,height:18,fill:'color-mix(in srgb, var(--pink) 85%, transparent)',stroke:'var(--line)'}));\n    const lneg = SVG('text',{x:54,y:294,'font-size':12,fill:'var(--mute)'}); lneg.textContent='u₂(i) < 0'; svg.appendChild(lneg);\n    svg.appendChild(SVG('rect',{x:160,y:280,width:18,height:18,fill:'color-mix(in srgb, var(--cyan) 85%, transparent)',stroke:'var(--line)'}));\n    const lpos = SVG('text',{x:184,y:294,'font-size':12,fill:'var(--mute)'}); lpos.textContent='u₂(i) > 0'; svg.appendChild(lpos);\n    // sort + cut readout\n    const idx = u2.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);\n    const sorted = idx.map(x=>String(x.i+1)).join(' < ');\n    // count edges crossing the sign cut\n    const sgn = u2.map(v=> v>=0 ? 1 : -1);\n    let cross = 0;\n    for(const [a,b] of G.edges) if(sgn[a]!==sgn[b]) cross++;\n    out.textContent =\n      `λ₂ = ${(Math.round(lam2*10000)/10000)}\\n` +\n      `Fiedler vector u₂ (sorted vertices, smallest → largest):\\n  ${sorted}\\n` +\n      `edges crossing the sign cut: ${cross} of ${G.edges.length}`;\n  }\n  gSel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-sgt-cut",
+            "title": "Where does the graph want to break?",
+            "hint": "tap two vertices to add or remove their edge; the bars show the values of $u_2$, and the two colours its signs",
+            "figure": "cut"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Try to move the edge between the groups to another place, or to remove edges inside a group. In these examples the signs find the best cut, or one that is almost as good. This is not always so. But the eigenvector is computed quickly, also for a graph with a million vertices, while the number of cuts doubles with each new vertex.</p>\n<p>The last goal gives a rule.</p>\n<div class=\"ok\"><strong>Proposition.</strong> If we add an edge to a graph, $\\lambda_2$ does not get smaller.</div>\n<table class=\"plain small\" style=\"max-width:560px\">\n<thead><tr><th>graph</th><th>$\\lambda_2$</th><th>for large $n$</th></tr></thead>\n<tbody>\n<tr><th>$K_n$</th><td>$n$</td><td>large</td></tr>\n<tr><th>a centre with $n-1$ neighbours, $n\\ge3$</th><td>$1$</td><td>stays the same</td></tr>\n<tr><th>$C_n$</th><td>$2-2\\cos(2\\pi/n)$</td><td>about $4\\pi^2/n^2$</td></tr>\n<tr><th>$P_n$</th><td>$2-2\\cos(\\pi/n)$</td><td>about $\\pi^2/n^2$</td></tr>\n</tbody></table>\n<p>A long path is easy to cut in the middle, and its $\\lambda_2$ is very small. A cycle must be cut at two places.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -210,23 +163,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-graph-theory.html#cheeger\">Spectral graph theory</a> · Cheeger's inequality</div>\n    <div><a href=\"./spectral-graph-theory.html#spectral-clustering\">Spectral graph theory</a> · Spectral clustering</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fiedler"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -235,22 +184,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cheeger\">\n<h2>4. Cheeger's inequality</h2>\n\n<p>The <strong>edge expansion</strong> (or <em>conductance</em>, or <em>Cheeger constant</em>) of $G$ is</p>\n<p style=\"text-align:center\">$\\displaystyle h(G) \\;=\\; \\min_{\\substack{S\\subset V\\\\ 1\\le|S|\\le n/2}} \\frac{|\\partial S|}{|S|},$</p>\n<p>where $\\partial S = \\{\\{i,j\\}\\in E : i\\in S,\\,j\\notin S\\}$ is the edge boundary. Small $h(G)$ means there is a vertex set $S$ that touches the rest of the graph through few edges — a sparse cut. The minimum is taken over $|S|\\le n/2$ to break the trivial symmetry $S\\leftrightarrow\\bar S$.</p>\n\n<p>Computing $h(G)$ exactly is NP-hard. The miracle:</p>\n\n<div class=\"ok\"><strong>Cheeger inequality (graphs, 1980s — Alon, Milman, Tanner).</strong> For a connected $d$-regular graph $G$,\n$$\\frac{\\lambda_2}{2} \\;\\le\\; h(G) \\;\\le\\; \\sqrt{2 d \\,\\lambda_2}.$$\nFor an arbitrary graph, replace $\\lambda_2$ with the second eigenvalue of the normalised Laplacian (§5).</div>\n\n<p>The lower bound is easy and clean; the upper bound is the celebrated <em>sweep cut</em> argument:</p>\n\n<h3>The sweep cut</h3>\n<ol>\n  <li>Compute the Fiedler vector $u_2$.</li>\n  <li>Sort vertices $i_1, i_2, \\dots, i_n$ so that $u_2(i_1) \\le u_2(i_2) \\le \\cdots \\le u_2(i_n)$.</li>\n  <li>For each $k=1,\\dots,n-1$, let $S_k = \\{i_1,\\dots,i_k\\}$ and compute $|\\partial S_k|/\\min(|S_k|,n-|S_k|)$.</li>\n  <li>Output the best such $S_k$.</li>\n</ol>\n\n<p>Chaining the two Cheeger bounds — $h(G)\\le \\sqrt{2d\\lambda_2}$ on the sweep cut output and $\\lambda_2/2 \\le h(G)$ — gives $h_{\\text{sweep}} \\le \\sqrt{2d\\lambda_2} \\le \\sqrt{8d/\\lambda_2}\\cdot h(G)$, an $O(\\sqrt{d/\\lambda_2})$-approximation (Mihail 1989; see Chung's <em>Spectral Graph Theory</em>, §2.4). Polynomial-time computable; the seed of all spectral clustering and the original motivation for Fiedler's numerical-analysis work.</p>\n\n<div class=\"note\"><strong>Continuous analogue.</strong> Cheeger's original (1970) inequality is for compact Riemannian manifolds: $\\lambda_2(-\\Delta) \\ge h(M)^2/4$, where $h(M)$ is the infimum of $\\operatorname{vol}_{n-1}(\\partial S)/\\operatorname{vol}_n(S)$ over open sets $S$ with $\\operatorname{vol}_n(S)\\le \\operatorname{vol}_n(M)/2$. The graph version was the discrete reflection — exactly the right way to think of $L=D-A$ as $-\\Delta$.</div>\n\n"
+          "html": "<section id=\"cheeger\">\n<h2>4. Cheeger’s inequality</h2>\n<p>For a set $S$ of vertices let $\\partial S$ be the set of edges with one end in $S$ and the other end outside. The smallest ratio of all cuts gets a name:</p>\n<p style=\"text-align:center\">$\\displaystyle h(G)=\\min_{0\\lt|S|\\le n/2}\\frac{|\\partial S|}{|S|}.$</p>\n<p>We call it the <strong>expansion</strong> of $G$. It is hard to compute: no fast method is known for all graphs, and there are good reasons to believe that there is none. The second eigenvalue is easy to compute, and it gives bounds from both sides. We state this for graphs in which all vertices have the same degree $d$. Such a graph is called <strong>$d$-regular</strong>.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Cheeger’s inequality for graphs). For a $d$-regular graph with at least two vertices <p style=\"text-align:center\">$\\displaystyle \\frac{\\lambda_2}{2}\\ \\le\\ h(G)\\ \\le\\ \\sqrt{2d\\,\\lambda_2}.$</p></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "spectral-graph-theory-cheeger",
+          "slug": "spectral-planes",
           "params": {
-            "widgetId": "w-cheeger",
-            "title": "Sweep-cut explorer",
-            "hint": "slide the cut along the Fiedler order: can you find the sparsest cut before looking at the bars?",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"ch-graph\">graph:</label>\n    <select id=\"ch-graph\">\n      <option value=\"dumbbell\" selected>dumbbell (two K₄'s + bridge)</option>\n      <option value=\"path\">path P₁₀</option>\n      <option value=\"cycle\">cycle C₁₀</option>\n      <option value=\"hyper\">hypercube Q₃</option>\n    </select>\n    <label style=\"margin-left:.6rem\" for=\"ch-k\">cut after vertex <span id=\"ch-kdisp\" style=\"color:var(--yellow)\">3</span></label>\n    <input type=\"range\" id=\"ch-k\" min=\"1\" max=\"7\" step=\"1\" value=\"3\">\n  </div>\n  <svg id=\"ch-svg\" viewBox=\"0 0 720 540\" width=\"720\" height=\"540\"><title>A graph cut along the order of its Fiedler vector, and the cut ratio of every cut in the sweep</title></svg>\n  <div class=\"readout\" id=\"ch-out\"></div>",
-            "bodyScript": "  /* SECTION 4: Sweep cut */\n  const svg = $('#ch-svg'), out = $('#ch-out'), gSel = $('#ch-graph');\n  const kSlider = $('#ch-k'), kDisp = $('#ch-kdisp');\n  const LIB = {\n    dumbbell: (function(){\n      const pos = [\n        [120,140],[200,90],[200,190],[120,240],\n        [520,90],[600,140],[600,240],[520,190]\n      ];\n      const edges = [\n        [0,1],[0,2],[0,3],[1,2],[1,3],[2,3],\n        [4,5],[4,7],[4,6],[5,6],[5,7],[6,7],\n        [2,7]\n      ];\n      return {pos, edges, n:8};\n    })(),\n    path: (function(){\n      const pos=[]; for(let k=0;k<10;k++) pos.push([80+62*k,170]);\n      const edges=[]; for(let k=0;k<9;k++) edges.push([k,k+1]);\n      return {pos, edges, n:10};\n    })(),\n    cycle: (function(){\n      const c=[360,180], r=140, pos=[];\n      for(let k=0;k<10;k++){ const a=-Math.PI/2+2*Math.PI*k/10; pos.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const edges=[]; for(let k=0;k<10;k++) edges.push([k,(k+1)%10]);\n      return {pos, edges, n:10};\n    })(),\n    hyper: (function(){\n      // Q3 = cube; vertices = {0,1}^3, edge if Hamming distance 1\n      const pos = [\n        [180,90],[480,90],[180,270],[480,270],\n        [120,150],[540,150],[120,330],[540,330]\n      ];\n      const edges = [];\n      for(let i=0;i<8;i++) for(let j=i+1;j<8;j++){\n        let d=0; for(let b=0;b<3;b++) if(((i>>b)&1)!==((j>>b)&1)) d++;\n        if(d===1) edges.push([i,j]);\n      }\n      return {pos, edges, n:8};\n    })()\n  };\n  function compute(G){\n    const n = G.n;\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    for(const [a,b] of G.edges){ A[a][b]=1; A[b][a]=1; }\n    const D = A.map(r=>r.reduce((s,x)=>s+x,0));\n    const L = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i===j?D[i]:0)-A[i][j]));\n    const {eigs, vecs} = sgtJacobi(L);\n    return {A, D, L, eigs, vecs};\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const G = LIB[gSel.value];\n    kSlider.max = G.n - 1;\n    let k = +kSlider.value;\n    if(k > G.n-1) { k = G.n-1; kSlider.value = k; }\n    if(k < 1) { k = 1; kSlider.value = k; }\n    kDisp.textContent = String(k);\n    const {A, eigs, vecs} = compute(G);\n    const u2 = vecs[1], lam2 = eigs[1];\n    // sort vertices by u2\n    const ord = u2.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).map(o=>o.i);\n    const S = new Set(ord.slice(0,k));   // first k vertices in the sweep\n    // edges\n    G.edges.forEach(([a,b])=>{\n      const p=G.pos[a], q=G.pos[b];\n      const cross = S.has(a) !== S.has(b);\n      svg.appendChild(SVG('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],\n        stroke: cross?'var(--yellow)':'var(--line)',\n        'stroke-width': cross?2.6:1.4}));\n    });\n    // nodes\n    G.pos.forEach((p,i)=>{\n      const inS = S.has(i);\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:16,\n        fill:inS?'var(--pink)':'var(--cyan)', stroke:'var(--ink)','stroke-width':1.4}));\n      const t = SVG('text',{x:p[0],y:p[1]+5,'text-anchor':'middle','font-size':12,fill:'var(--on-accent)','font-weight':700});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n      const f = SVG('text',{x:p[0],y:p[1]+31,'text-anchor':'middle','font-size':11,fill:'var(--mute)',class:'halo'});\n      f.textContent = (Math.abs(u2[i])<0.005 ? '0.00' : u2[i].toFixed(2)).replace('-','−');\n      svg.appendChild(f);\n    });\n    // count crossings\n    let boundary = 0;\n    for(const [a,b] of G.edges) if(S.has(a)!==S.has(b)) boundary++;\n    const denom = Math.min(S.size, G.n - S.size);\n    const ratio = boundary/denom;\n    // estimate dmax for the upper bound\n    const D = A.map(r=>r.reduce((s,x)=>s+x,0));\n    const dmax = Math.max(...D);\n    const label=(x,y,str,o)=>{ const n=SVG('text',Object.assign({x,y,'font-size':12,fill:'var(--mute)'},o)); n.textContent=str; svg.appendChild(n); };\n    label(30,20,'pink: inside S · cyan: outside · yellow: edges cut · under each vertex: its Fiedler value');\n    // ratio of every cut in the sweep, and h(G) itself by trying all subsets (at most 2^10)\n    const ratioOf = inS => { let c=0, m=0; for(let i=0;i<G.n;i++) if(inS(i)) m++; for(const [a,b] of G.edges) if(inS(a)!==inS(b)) c++; return c/Math.min(m,G.n-m); };\n    const sweep=[]; for(let j=1;j<G.n;j++){ const T=new Set(ord.slice(0,j)); sweep.push(ratioOf(i=>T.has(i))); }\n    let h=Infinity; for(let mask=1;mask<(1<<G.n)-1;mask++) h=Math.min(h, ratioOf(i=>(mask>>i)&1));\n    const top=Math.max(...sweep, h), by=v=>510-v/top*100, bw=560/(G.n-1);\n    label(30,388,'cut ratio of each cut in the sweep');\n    sweep.forEach((v,j)=>{ const on=j+1===k, x=60+j*bw;\n      svg.appendChild(SVG('rect',{x:x+4,y:by(v),width:bw-8,height:510-by(v),fill:on?'var(--yellow)':'var(--blue)','fill-opacity':on?0.9:0.35}));\n      label(x+bw/2,526,String(j+1),{'text-anchor':'middle','font-size':11}); });\n    [[h,'h(G)','var(--green)'],[lam2/2,'λ₂/2','var(--violet)']].forEach(([v,s,c],i)=>{\n      svg.appendChild(SVG('line',{x1:60,y1:by(v),x2:620,y2:by(v),stroke:c,'stroke-width':1.6,'stroke-dasharray':i?'2 4':'6 4'}));\n      label(628,by(v)+(Math.abs(by(h)-by(lam2/2))<13 ? (i?12:-3) : 4),s+' = '+v.toFixed(3),{fill:c}); });\n    const best=Math.min(...sweep);\n    setMathHTML(out,\n      '$|\\\\partial S| = '+boundary+'$, $|S| = '+S.size+'$, so this cut has ratio $'+ratio.toFixed(3)+'$; the best in the sweep has $'+best.toFixed(3)+'$.\\n'+\n      'Cheeger: $'+(lam2/2).toFixed(3)+' \\\\le h(G) = '+h.toFixed(3)+' \\\\le '+Math.sqrt(2*dmax*lam2).toFixed(3)+'$ '+(lam2/2<=h+1e-9 && h<=Math.sqrt(2*dmax*lam2)+1e-9?'✓':'✗'));\n  }\n  gSel.addEventListener('change', ()=>{\n    const G = LIB[gSel.value];\n    kSlider.max = G.n - 1;\n    if(+kSlider.value > G.n-1) kSlider.value = Math.floor(G.n/2);\n    render();\n  });\n  kSlider.addEventListener('input', render);\n  render();"
+            "widgetId": "w-sgt-cheeger",
+            "title": "A set and its ratio",
+            "hint": "tap vertices to put them into $S$ or take them out; the green band goes from $\\lambda_2/2$ to $\\sqrt{2d\\lambda_2}$ with $d=3$",
+            "figure": "cheeger",
+            "controls": "<div class=\"row\" id=\"ch-g\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph</span><button type=\"button\" data-v=\"neck\">first</button><button type=\"button\" data-v=\"cross\">second</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Proof of the lower bound.</strong> Let $S$ have $s\\le n/2$ elements. We put the value $1-s/n$ on the vertices of $S$ and $-s/n$ on the others. The sum of these values is $0$. Two values differ by $1$ or by $0$, so the energy is $|\\partial S|$. The sum of the squares is</p>\n<p style=\"text-align:center\">$\\displaystyle s\\Bigl(1-\\frac sn\\Bigr)^2+(n-s)\\frac{s^2}{n^2}=s\\Bigl(1-\\frac sn\\Bigr)\\ \\ge\\ \\frac s2.$</p>\n<p>By the theorem of section 3 the energy is at least $\\lambda_2$ times the sum of the squares. So $|\\partial S|\\ge\\lambda_2 s/2$, and the ratio of $S$ is at least $\\lambda_2/2$. $\\square$</p>\n<p>This proof did not use that the graph is regular. The upper bound is deeper, because it must produce a good set $S$. The method is called a <strong>sweep cut</strong>:</p>\n<ol>\n<li>Compute $u_2$, and sort the vertices by their values.</li>\n<li>For each $k$ from $1$ to $n-1$ separate the first $k$ vertices from the others, and compute the ratio of this cut.</li>\n<li>Take the best of these $n-1$ cuts.</li>\n</ol>\n<p>One can prove that the best of these few cuts has a ratio of at most $\\sqrt{2d\\lambda_2}$. So the inequality comes with a fast method. If $r$ is the ratio that it finds, then $r^2\\le2d\\lambda_2\\le4d\\,h(G)$. For a graph with a very small $\\lambda_2$ the two bounds are far apart, and for long cycles the truth is near the upper one: there $h(C_n)$ is about $4/n$, and $\\lambda_2$ is about $4\\pi^2/n^2$.</p>\n<p>Jeff Cheeger proved such an inequality in 1970 for curved surfaces and spaces of higher dimension. There $S$ is a region, $\\partial S$ is its boundary, and $L$ is the Laplace operator $-\\Delta$. In the 1980s Dodziuk, Alon and Milman found the versions for graphs.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -259,23 +220,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#cheeger\">Expanders</a> · Cheeger inequality (graph version)</div>\n    <div><a href=\"./spectral-graph-theory.html#spectral-clustering\">Spectral graph theory</a> · Spectral clustering</div>\n    <div><a href=\"./spectral-methods-data.html#spectral-clustering\">Spectral methods for massive data sets</a> · Spectral clustering (Ng–Jordan–Weiss)</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cheeger"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -284,30 +241,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"random-walks\">\n<h2>5. Random walks and the spectral gap</h2>\n\n<p>The <strong>simple random walk</strong> on $G$ steps from a vertex to a uniformly random neighbour. Its transition matrix is</p>\n<p style=\"text-align:center\">$P \\;=\\; D^{-1} A,\\qquad P_{ij} \\;=\\; \\mathbb{1}[j\\sim i]/d_i.$</p>\n<p>This is row-stochastic but not symmetric. To get a symmetric operator (and a spectral theorem) one passes to the <strong>normalised Laplacian</strong></p>\n<p style=\"text-align:center\">$\\mathcal{L} \\;=\\; D^{-1/2} L D^{-1/2} \\;=\\; I - D^{-1/2} A\\, D^{-1/2}.$</p>\n<p>Its spectrum $0=\\nu_1 \\le \\nu_2 \\le \\cdots \\le \\nu_n \\le 2$ controls the random walk: the walk's transition matrix $P = D^{-1}A$ is similar to $D^{-1/2}A D^{-1/2} = I - \\mathcal{L}$, so its eigenvalues are exactly $1-\\nu_k$, sandwiched in $[-1,1]$.</p>\n\n<p>The <strong>spectral gap</strong> of the walk is</p>\n<p style=\"text-align:center\">$\\gamma \\;=\\; 1 - \\max(|1-\\nu_2|,|1-\\nu_n|) \\;=\\; \\min(\\nu_2, 2-\\nu_n),$</p>\n<p>and the <strong>mixing time</strong> — the time for the walk to forget its start, in total variation — satisfies</p>\n<p style=\"text-align:center\">$\\displaystyle t_{\\mathrm{mix}}(\\varepsilon) \\;\\le\\; \\frac{1}{\\gamma}\\,\\log\\!\\frac{1}{\\pi_{\\mathrm{min}}\\varepsilon},$</p>\n<p>where $\\pi$ is the stationary distribution $\\pi_i = d_i/(2|E|)$ and $\\pi_{\\mathrm{min}}=\\min_i\\pi_i$. Big spectral gap ⇒ fast mixing. Tiny gap ⇒ a near-disconnection or near-bipartiteness that the walk can detect.</p>\n<h3>A walk on a graph is a heat equation</h3>\n<p>Iterating $P^t$ on a starting distribution is the <em>discrete heat equation</em>: on each step every distribution mass averages with neighbours, weighted by $1/d_i$. As $t\\to\\infty$ the distribution converges to $\\pi$. The eigenvalues $1-\\nu_k$ are exactly the rates at which the modes $u_k$ decay:</p>\n<p style=\"text-align:center\">$\\delta_v\\,P^t \\;-\\; \\pi \\;=\\; \\sum_{k\\ge 2} \\langle\\delta_v,u_k\\rangle (1-\\nu_k)^t u_k.$</p>\n<p>The slowest mode is whichever of $\\nu_2$ or $2-\\nu_n$ is smaller. If $\\nu_2$ is the bottleneck, the walk is slow because the graph almost disconnects (Cheeger). If $2-\\nu_n$ is the bottleneck, the walk is slow because the graph is almost bipartite — the walk oscillates between two sides for a long time before dispersing.</p>\n\n"
+          "html": "<section id=\"random-walks\">\n<h2>5. Random walks</h2>\n<p>We start at a vertex, choose one of its neighbours at random, go there, and repeat. This is the <strong>simple random walk</strong> on $G$. We suppose that $G$ is connected and has an edge. Let $p_t(i)$ be the probability that the walk is at $i$ after $t$ steps. Each vertex sends its probability in equal parts to its neighbours:</p>\n<p style=\"text-align:center\">$\\displaystyle p_{t+1}(j)=\\sum_{i\\text{ neighbour of }j}\\frac{p_t(i)}{d_i}.$</p>\n<p>One distribution does not change under this rule: $\\pi(i)=d_i/2m$, where $m$ is the number of edges. Indeed, each neighbour $i$ sends $\\frac{1}{d_i}\\cdot\\frac{d_i}{2m}=\\frac1{2m}$, and $j$ has $d_j$ neighbours. We call $\\pi$ the <strong>stationary distribution</strong>. Does $p_t$ come close to $\\pi$? As the distance of two distributions we take half the sum of all differences,</p>\n<p style=\"text-align:center\">$\\displaystyle \\|p-\\pi\\|=\\frac12\\sum_i|p(i)-\\pi(i)|.$</p>\n<p>It is $0$ if they are equal, and at most $1$. In the figure we can also let the walk pause: before each step we toss a coin, and with probability $1/2$ we stay where we are. The numbers $\\nu$ in the last line are explained below.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "spectral-graph-theory-random-walk",
+          "slug": "spectral-planes",
           "params": {
-            "widgetId": "w-walk",
-            "title": "Random walk mixing",
-            "hint": "step the walk · watch the distribution converge to $\\pi$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"rw-graph\">graph:</label>\n    <select id=\"rw-graph\">\n      <option value=\"dumbbell\" selected>dumbbell (slow mixer)</option>\n      <option value=\"cycle\">cycle C₈</option>\n      <option value=\"k6\">complete K₆ (fast mixer)</option>\n      <option value=\"bipartite\">bipartite K₃,₃ (oscillates)</option>\n    </select>\n    <button id=\"rw-step\">step</button>\n    <button id=\"rw-step10\">×10</button>\n    <button id=\"rw-reset\">reset</button>\n    <span class=\"small\" id=\"rw-tdisp\">t = 0</span>\n  </div>\n  <svg id=\"rw-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Random walk mixing</title></svg>\n  <div class=\"readout\" id=\"rw-out\"></div>",
-            "bodyScript": "  /* SECTION 5: Random walk mixing */\n  const svg = $('#rw-svg'), out = $('#rw-out'), gSel=$('#rw-graph');\n  const stepBtn=$('#rw-step'), step10Btn=$('#rw-step10'), resetBtn=$('#rw-reset');\n  const tDisp = $('#rw-tdisp');\n  const LIB = {\n    dumbbell: (function(){\n      const pos=[\n        [120,140],[200,90],[200,190],[120,240],\n        [520,90],[600,140],[600,240],[520,190]\n      ];\n      const edges=[\n        [0,1],[0,2],[0,3],[1,2],[1,3],[2,3],\n        [4,5],[4,7],[4,6],[5,6],[5,7],[6,7],\n        [2,7]\n      ];\n      return {pos, edges, n:8};\n    })(),\n    cycle: (function(){\n      const c=[360,160], r=120, pos=[];\n      for(let k=0;k<8;k++){ const a=-Math.PI/2+2*Math.PI*k/8; pos.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const edges=[]; for(let k=0;k<8;k++) edges.push([k,(k+1)%8]);\n      return {pos, edges, n:8};\n    })(),\n    k6: (function(){\n      const c=[360,160], r=110, pos=[];\n      for(let k=0;k<6;k++){ const a=-Math.PI/2+2*Math.PI*k/6; pos.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const edges=[]; for(let i=0;i<6;i++) for(let j=i+1;j<6;j++) edges.push([i,j]);\n      return {pos, edges, n:6};\n    })(),\n    bipartite: (function(){\n      const pos=[[180,80],[360,80],[540,80],[180,260],[360,260],[540,260]];\n      const edges=[[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5]];\n      return {pos, edges, n:6};\n    })()\n  };\n  let dist = null, t = 0, G = null, P = null, pi = null;\n  function setup(){\n    G = LIB[gSel.value];\n    const n = G.n;\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    for(const [a,b] of G.edges){ A[a][b]=1; A[b][a]=1; }\n    const D = A.map(r=>r.reduce((s,x)=>s+x,0));\n    P = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=> D[i]>0 ? A[i][j]/D[i] : 0));\n    const totalDeg = D.reduce((s,x)=>s+x,0);\n    pi = D.map(d=>d/totalDeg);\n    dist = Array(n).fill(0); dist[0] = 1; t=0;\n  }\n  function step(){\n    const n = G.n;\n    const out2 = Array(n).fill(0);\n    for(let j=0;j<n;j++){\n      let s=0;\n      for(let i=0;i<n;i++) s += dist[i]*P[i][j];\n      out2[j] = s;\n    }\n    dist = out2; t++;\n  }\n  function tv(){\n    let s=0; for(let i=0;i<dist.length;i++) s += Math.abs(dist[i] - pi[i]);\n    return 0.5*s;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // edges\n    for(const [a,b] of G.edges){\n      const p=G.pos[a], q=G.pos[b];\n      svg.appendChild(SVG('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--line)','stroke-width':1.4}));\n    }\n    const maxD = Math.max(...dist);\n    G.pos.forEach((p,i)=>{\n      const m = dist[i];\n      const radius = 8 + 30*Math.sqrt(m);\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:radius,\n        fill:'color-mix(in srgb, var(--yellow) 45%, transparent)', stroke:'var(--yellow)','stroke-width':1.4}));\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:14, fill:'var(--panel2)',stroke:'var(--ink)','stroke-width':1.2}));\n      const t1 = SVG('text',{x:p[0],y:p[1]+4,'text-anchor':'middle','font-size':11,fill:'var(--ink)','font-weight':600});\n      t1.textContent = String(i+1);\n      svg.appendChild(t1);\n      const t2 = SVG('text',{x:p[0],y:p[1]+radius+12,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t2.textContent = m.toFixed(3);\n      svg.appendChild(t2);\n    });\n    tDisp.textContent = `t = ${t}`;\n    out.textContent =\n      `current distribution: [${dist.map(x=>x.toFixed(3)).join(', ')}]\\n` +\n      `stationary π:         [${pi.map(x=>x.toFixed(3)).join(', ')}]\\n` +\n      `total variation distance ‖p_t − π‖_TV = ${tv().toFixed(4)}`;\n  }\n  gSel.addEventListener('change', ()=>{ setup(); render(); });\n  stepBtn.addEventListener('click', ()=>{ step(); render(); });\n  step10Btn.addEventListener('click', ()=>{ for(let k=0;k<10;k++) step(); render(); });\n  resetBtn.addEventListener('click', ()=>{ setup(); render(); });\n  setup(); render();"
+            "widgetId": "w-sgt-walk",
+            "title": "How fast does the walk forget its start?",
+            "hint": "the walk starts at the yellow vertex; the discs show the probabilities after $t$ steps",
+            "figure": "walk",
+            "controls": "<div class=\"row\" id=\"wa-g\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph</span><button type=\"button\" data-v=\"six\">cycle of six</button><button type=\"button\" data-v=\"five\">cycle of five</button><button type=\"button\" data-v=\"bells\">two triangles</button></div><div class=\"row\" id=\"wa-p\" role=\"group\" aria-label=\"The walk\"><span class=\"small\">walk</span><button type=\"button\" data-v=\"false\">without pauses</button><button type=\"button\" data-v=\"true\">with pauses</button></div><div class=\"row\"><label for=\"wa-t\">steps $t$</label><input id=\"wa-t\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"1\" aria-label=\"Number of steps\"><span id=\"wa-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a> — stationary distributions, mixing in total variation, and the general apparatus that the random walk on a graph specialises.</li>\n    <li><a href=\"./functional-analysis.html#spectral\">Spectral theorem</a> — self-adjoint operators decompose by their eigenvalues; $\\mathcal{L}$ is a finite-dimensional instance.</li>\n    <li><a href=\"./random-walks-and-mixing.html#mixing\">Mixing time</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>The matrix of the walk is $P=D^{-1}A$. It is not symmetric if the degrees differ, but it is close to a symmetric one.</p>\n<div class=\"ok\"><strong>Definition.</strong> If each vertex has at least one edge, the <strong>normalized Laplacian</strong> is <p style=\"text-align:center\">$\\displaystyle \\mathcal L=D^{-1/2}LD^{-1/2}=I-D^{-1/2}AD^{-1/2}.$</p> Its eigenvalues are written $0=\\nu_1\\le\\nu_2\\le\\dots\\le\\nu_n$.</div>\n<p>Since $P=D^{-1/2}(I-\\mathcal L)D^{1/2}$, the matrix $P$ has the eigenvalues $1-\\nu_1,\\dots,1-\\nu_n$. In a $d$-regular graph $\\mathcal L=L/d$, so $\\nu_k=\\lambda_k/d$. As for $L$, the number $0$ is an eigenvalue of $\\mathcal L$ once for each component. All $\\nu_k$ are at most $2$, as we will see in the next section.</p>\n<p>After $t$ steps the part of $p_0$ that belongs to $\\nu_k$ is multiplied by $(1-\\nu_k)^t$. The part of $\\nu_1=0$ stays, and it is $\\pi$. All others get small if $|1-\\nu_k|\\lt1$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\rho$ be the largest of the numbers $|1-\\nu_2|,\\dots,|1-\\nu_n|$. If the walk starts at the vertex $i$, then <p style=\"text-align:center\">$\\displaystyle \\|p_t-\\pi\\|\\ \\le\\ \\frac{\\rho^{\\,t}}{2\\sqrt{\\pi(i)}}.$</p></div>\n<p>Two things can make $\\rho$ large. If $\\nu_2$ is near $0$, there is a narrow place in the graph, as between the two triangles. If $\\nu_n$ is near $2$, the walk jumps back and forth between two halves, as on the cycle of six. Pauses remove the second problem: they replace $P$ by $\\frac12(I+P)$ with the eigenvalues $1-\\nu_k/2$, and none of these is negative. The time until the distance is small is called the <strong>mixing time</strong>. There is more about it in <a href=\"./random-walks-and-mixing.html#mixing\">random walks and mixing</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#construction\">Expanders</a> · Explicit constructions</div>\n    <div><a href=\"./spectral-graph-theory.html#bipartite-expanders\">Spectral graph theory</a> · Bipartite graphs, expanders, and Ramanujan</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -316,19 +277,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-walk"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a> — stationary distributions, mixing in total variation, and the general apparatus that the random walk on a graph specialises.</li>\n    <li><a href=\"./functional-analysis.html#spectral\">Spectral theorem</a> — self-adjoint operators decompose by their eigenvalues; $\\mathcal{L}$ is a finite-dimensional instance.</li>\n    <li><a href=\"./random-walks-and-mixing.html#mixing\">Mixing time</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#construction\">Expanders</a> · Explicit constructions</div>\n    <div><a href=\"./spectral-graph-theory.html#bipartite-expanders\">Spectral graph theory</a> · Bipartite graphs, expanders, and Ramanujan</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -337,88 +306,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bipartite-expanders\">\n<h2>6. Bipartite graphs and expanders</h2>\n\n<p>The normalised Laplacian's top eigenvalue $\\nu_n$ has a beautiful combinatorial characterisation:</p>\n\n<div class=\"ok\"><strong>Bipartite criterion.</strong> For a connected graph $G$, the normalised Laplacian's largest eigenvalue $\\nu_n = 2$ <strong>if and only if</strong> $G$ is bipartite. In that case, both $\\nu_1=0$ and $\\nu_n=2$ have multiplicity equal to the number of bipartite components (and the eigenvector at $\\nu_n$ is $D^{1/2}\\mathbf{1}_L - D^{1/2}\\mathbf{1}_R$ where $L,R$ is the bipartition).</div>\n\n<p>The intuition is direct: for a bipartite graph $G=L\\sqcup R$ the random walk strictly alternates sides, so its transition matrix has eigenvalue $-1$. Translating $-1 = 1 - \\nu$ gives $\\nu=2$. Non-bipartite graphs have $\\nu_n < 2$ — and the gap $2-\\nu_n$ measures how far the graph is from bipartite (equivalently, how quickly the walk's parity oscillation dies out).</p>\n\n<h3>Expanders and the Alon–Boppana bound</h3>\n<p>An <strong>expander family</strong> is a sequence $(G_n)$ of $d$-regular graphs with $|V(G_n)|\\to\\infty$ and a <em>uniform</em> spectral gap: $\\lambda_2(G_n) \\ge c$ for some $c>0$ independent of $n$. Equivalently — by Cheeger — $h(G_n)\\ge c'$ uniformly.</p>\n\n<p>Expanders are the most useful objects in theoretical computer science. They are <em>sparse</em> (only $dn/2$ edges) but <em>well-connected</em> ($\\lambda_2$ uniformly bounded away from $0$), so a random walk on an expander mixes in $O(\\log n)$ steps. They power error-correcting codes, derandomization, the PCP theorem, and Cayley graphs of finite simple groups.</p>\n\n<p>How spectrally good can a $d$-regular graph be? In terms of the second-largest eigenvalue $|\\lambda|$ of $A$ (the largest in absolute value among all eigenvalues other than the trivial $d$):</p>\n\n<div class=\"ok\"><strong>Alon–Boppana (1986).</strong> For any infinite family of $d$-regular graphs $(G_n)$ with $|V(G_n)|\\to\\infty$,\n$$\\liminf_{n\\to\\infty} \\lambda_2(A_{G_n})\\;\\ge\\; 2\\sqrt{d-1}.$$</div>\n\n<p>A $d$-regular graph achieving $|\\lambda_2(A)|\\le 2\\sqrt{d-1}$ is called a <strong>Ramanujan graph</strong>. Ramanujan graphs are essentially-optimal expanders. Lubotzky–Phillips–Sarnak (1988) constructed infinite Ramanujan families arithmetically: for distinct odd primes $p,q$ with $p\\equiv 1\\pmod 4$, take a Cayley graph on $\\mathrm{PGL}_2(\\mathbb{F}_q)$ or $\\mathrm{PSL}_2(\\mathbb{F}_q)$ — bipartite $\\mathrm{PGL}$ when <a href=\"./quadratic-reciprocity.html#legendre\" data-auto-inline-link=\"1\" data-concept-id=\"legendre-symbol\" data-blurb=\"For odd prime p, the symbol (a/p) detects whether a is a square mod p, taking values 1, -1, or 0.\">the Legendre symbol</a> $\\left(\\tfrac{p}{q}\\right) = -1$, non-bipartite $\\mathrm{PSL}$ when $\\left(\\tfrac{p}{q}\\right) = +1$ — using $p+1$ generators built from integer quaternions of norm $p$. The proof that these are Ramanujan reduces to deep facts about modular forms (eigenvalues of Hecke operators on weight-$2$ forms, via Eichler–Deligne). The story is one of the most beautiful applications of automorphic representations to combinatorics.</p>\n"
+          "html": "<section id=\"bipartite-expanders\">\n<h2>6. The largest eigenvalue, and expanders</h2>\n<p>A graph is <strong>bipartite</strong> if we can colour its vertices with two colours so that neighbours always have different colours. A cycle with an even number of vertices is bipartite, one with an odd number is not. We have seen that the first eigenvalues tell us about pieces and cuts. The last one tells us about two colours.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "spectral-graph-theory-bipartite",
+          "slug": "spectral-planes",
           "params": {
-            "widgetId": "w-bip",
-            "title": "Bipartite spectrum",
-            "hint": "toggle bipartiteness · watch $\\nu_n$ versus $2$",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"bip-graph\">graph:</label>\n    <select id=\"bip-graph\">\n      <option value=\"k33\" selected>K₃,₃ (bipartite)</option>\n      <option value=\"c6\">C₆ (bipartite)</option>\n      <option value=\"c7\">C₇ (odd cycle — not bipartite)</option>\n      <option value=\"petersen\">Petersen (not bipartite)</option>\n      <option value=\"k4\">K₄ (not bipartite)</option>\n    </select>\n  </div>\n  <svg id=\"bip-svg\" viewBox=\"0 0 720 280\" width=\"720\" height=\"280\"><title>Bipartite spectrum</title></svg>\n  <div class=\"readout\" id=\"bip-out\"></div>",
-            "bodyScript": "  /* SECTION 6: Normalized Laplacian — bipartite indicator */\n  const svg = $('#bip-svg'), out = $('#bip-out'), gSel=$('#bip-graph');\n  const LIB = {\n    k33: {\n      pos: [[140,80],[260,80],[380,80],[140,220],[260,220],[380,220]],\n      edges: [[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5]]\n    },\n    c6: (function(){\n      const c=[260,150], r=110, pos=[];\n      for(let k=0;k<6;k++){ const a=-Math.PI/2+2*Math.PI*k/6; pos.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const edges=[]; for(let k=0;k<6;k++) edges.push([k,(k+1)%6]);\n      return {pos, edges};\n    })(),\n    c7: (function(){\n      const c=[260,150], r=110, pos=[];\n      for(let k=0;k<7;k++){ const a=-Math.PI/2+2*Math.PI*k/7; pos.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const edges=[]; for(let k=0;k<7;k++) edges.push([k,(k+1)%7]);\n      return {pos, edges};\n    })(),\n    petersen: (function(){\n      const c=[260,150], r1=110, r2=50, pos=[];\n      for(let k=0;k<5;k++){\n        const a=-Math.PI/2+2*Math.PI*k/5;\n        pos.push([c[0]+r1*Math.cos(a), c[1]+r1*Math.sin(a)]);\n      }\n      for(let k=0;k<5;k++){\n        const a=-Math.PI/2+2*Math.PI*k/5;\n        pos.push([c[0]+r2*Math.cos(a), c[1]+r2*Math.sin(a)]);\n      }\n      const edges = [\n        [0,1],[1,2],[2,3],[3,4],[4,0],\n        [5,7],[7,9],[9,6],[6,8],[8,5],\n        [0,5],[1,6],[2,7],[3,8],[4,9]\n      ];\n      return {pos, edges};\n    })(),\n    k4: {\n      pos: [[260,60],[360,150],[260,240],[160,150]],\n      edges: [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]\n    }\n  };\n  function isBipartite(n, edges){\n    const adj = Array.from({length:n},()=>[]);\n    for(const [a,b] of edges){ adj[a].push(b); adj[b].push(a); }\n    const col = Array(n).fill(-1);\n    for(let s=0;s<n;s++){\n      if(col[s]!==-1) continue;\n      col[s]=0;\n      const Q=[s];\n      while(Q.length){\n        const v = Q.shift();\n        for(const u of adj[v]){\n          if(col[u]===-1){ col[u] = 1-col[v]; Q.push(u); }\n          else if(col[u]===col[v]) return {bip:false, col:null};\n        }\n      }\n    }\n    return {bip:true, col};\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const G = LIB[gSel.value];\n    const n = G.pos.length;\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    for(const [a,b] of G.edges){ A[a][b]=1; A[b][a]=1; }\n    const D = A.map(r=>r.reduce((s,x)=>s+x,0));\n    const L = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i===j?D[i]:0)-A[i][j]));\n    // build normalized Laplacian\n    const Norm = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>{\n      if(D[i]===0 || D[j]===0) return 0;\n      return L[i][j]/Math.sqrt(D[i]*D[j]);\n    }));\n    const {eigs:nuEigs} = sgtJacobi(Norm);\n    const {eigs:lEigs} = sgtJacobi(L);\n    const {bip, col} = isBipartite(n, G.edges);\n    // edges\n    for(const [a,b] of G.edges){\n      const p=G.pos[a], q=G.pos[b];\n      svg.appendChild(SVG('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--blue)','stroke-width':1.5,'stroke-opacity':0.6}));\n    }\n    // nodes\n    G.pos.forEach((p,i)=>{\n      let fill = 'color-mix(in srgb, var(--mute) 60%, transparent)';\n      if(bip){ fill = col[i]===0 ? 'color-mix(in srgb, var(--cyan) 85%, transparent)' : 'color-mix(in srgb, var(--violet) 85%, transparent)'; }\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:16,fill, stroke:'var(--ink)','stroke-width':1.4}));\n      const t = SVG('text',{x:p[0],y:p[1]+5,'text-anchor':'middle','font-size':12,fill:'var(--on-accent)','font-weight':700});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n    });\n    // eigenvalue strip on right side\n    svg.appendChild(SVG('line',{x1:560,y1:50,x2:560,y2:230,stroke:'var(--line)','stroke-width':1.5}));\n    // tickmarks for 0, 1, 2\n    [0,1,2].forEach(v=>{\n      const y = 230 - 90*v;\n      svg.appendChild(SVG('line',{x1:555,y1:y,x2:565,y2:y,stroke:'var(--line)','stroke-width':1.4}));\n      const t = SVG('text',{x:545,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent = String(v);\n      svg.appendChild(t);\n    });\n    // plot ν_k\n    nuEigs.forEach((nu,k)=>{\n      const y = 230 - 90*Math.max(0, Math.min(2, nu));\n      const isTop = k===nuEigs.length-1;\n      svg.appendChild(SVG('circle',{cx:570,cy:y,r:5,fill: isTop?'var(--pink)':'var(--cyan)'}));\n      const t = SVG('text',{x:585,y:y+4,'font-size':11,fill: isTop?'var(--pink)':'var(--mute)'});\n      t.textContent = `ν${k+1} = ${(Math.round(nu*1000)/1000)}`;\n      svg.appendChild(t);\n    });\n    // title\n    const tt = SVG('text',{x:570,y:32,'font-size':12,fill:'var(--mute)','font-style':'italic'});\n    tt.textContent = 'normalised Laplacian spectrum';\n    svg.appendChild(tt);\n    out.textContent =\n      `bipartite? ${bip ? 'YES — 2-colouring shown above' : 'no (odd cycle present)'}\\n` +\n      `combinatorial L spectrum: ${lEigs.map(x=>Math.round(x*1000)/1000).join(', ')}\\n` +\n      `normalised  ℒ spectrum: ${nuEigs.map(x=>Math.round(x*1000)/1000).join(', ')}\\n` +\n      `νₙ = ${Math.round(nuEigs[nuEigs.length-1]*10000)/10000}    ${Math.abs(nuEigs[nuEigs.length-1]-2)<1e-6 ? '== 2 (bipartite)' : '< 2 (non-bipartite — gap = ' + Math.round((2-nuEigs[nuEigs.length-1])*10000)/10000 + ')'}`;\n  }\n  gSel.addEventListener('change', render);\n  render();"
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-bip-build",
-            "svgId": "bip-build-svg",
-            "outputId": "bip-build-out",
-            "title": "Two-colour the graph: is it bipartite?",
-            "hint": "build any graph — click empty space to add a vertex, drag between two vertices to toggle an edge, click a vertex to delete it. A BFS 2-colouring runs live: the graph is bipartite iff it has no odd cycle, i.e. iff the two colour classes never clash. Add a chord to the even cycle to forge an odd one and watch the conflict edge turn pink. (Bipartite ⇔ the largest normalised-Laplacian eigenvalue $\\nu_n = 2$ — the companion spectral fact in this section.)",
-            "svgTitle": "Editable graph with a live BFS 2-colouring; a same-colour edge (odd cycle) marks it non-bipartite.",
-            "viewBox": "0 0 640 380",
-            "svgWidth": 640,
-            "svgHeight": 380,
-            "nodeRadius": 15,
-            "pad": 24,
-            "initialNodes": [
-              [
-                450,
-                190
-              ],
-              [
-                385,
-                303
-              ],
-              [
-                255,
-                303
-              ],
-              [
-                190,
-                190
-              ],
-              [
-                255,
-                77
-              ],
-              [
-                385,
-                77
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                1
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                2,
-                3
-              ],
-              [
-                3,
-                4
-              ],
-              [
-                4,
-                5
-              ],
-              [
-                5,
-                0
-              ]
-            ],
-            "outputInitial": "a 6-cycle to start — bipartite; add a chord to make an odd cycle",
-            "bodyScript": "function draw(g){\n  while(G.firstChild)G.removeChild(G.firstChild);\n  var byId={}; g.nodes.forEach(function(n){byId[n.id]=n;});\n  var col={}, bad=null;\n  g.nodes.forEach(function(s){\n    if(col[s.id]!==undefined) return; col[s.id]=0; var q=[s.id];\n    while(q.length){ var u=q.shift();\n      g.adj[u].forEach(function(v){\n        if(col[v]===undefined){ col[v]=col[u]^1; q.push(v); }\n        else if(col[v]===col[u] && !bad){ bad={u:u,v:v}; } }); } });\n  var bip=!bad, pal=['var(--cyan)','var(--yellow)'];\n  g.edges.forEach(function(e){ var a=byId[e.u],b=byId[e.v]; if(!a||!b)return;\n    var hot=bad && ((bad.u===e.u&&bad.v===e.v)||(bad.u===e.v&&bad.v===e.u));\n    G.appendChild(SVG('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:hot?'var(--pink)':'var(--line)','stroke-width':hot?3.5:2.5})); });\n  g.nodes.forEach(function(nd){ var c=pal[col[nd.id]||0];\n    G.appendChild(SVG('circle',{cx:nd.x,cy:nd.y,r:g.R,fill:c,stroke:'var(--ink)','stroke-width':1.5})); });\n  if(g.n===0){ out.innerHTML='empty graph \\u2014 click empty space to add a vertex'; return; }\n  if(bip) out.innerHTML=g.n+' vertices \\u00b7 '+g.m+' edges \\u00b7 <b style=\\\"color:var(--cyan)\\\">bipartite</b> \\u2014 a valid 2-colouring exists (no odd cycle)';\n  else out.innerHTML=g.n+' vertices \\u00b7 '+g.m+' edges \\u00b7 <b style=\\\"color:var(--pink)\\\">not bipartite</b> \\u2014 the pink edge joins two vertices of one colour, so an odd cycle exists';\n}"
+            "widgetId": "w-sgt-two",
+            "title": "When is 2 an eigenvalue?",
+            "hint": "tap two vertices to add or remove their edge; the dots below are the eigenvalues of $\\mathcal L$",
+            "figure": "two"
           }
         },
         {
@@ -426,16 +327,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-bip-build"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> All eigenvalues of $\\mathcal L$ are at most $2$. For a connected graph with at least two vertices, $\\nu_n=2$ exactly when the graph is bipartite.</div>\n<p><strong>Proof.</strong> For a vector $g$ let $f(i)=g(i)/\\sqrt{d_i}$. Then $g^{\\mathsf T}\\mathcal Lg=f^{\\mathsf T}Lf$ is the sum of $(f(i)-f(j))^2$ over the edges, and $g^{\\mathsf T}g=\\sum_i d_if(i)^2$ is the sum of $f(i)^2+f(j)^2$ over the edges. Hence</p>\n<p style=\"text-align:center\">$\\displaystyle 2\\,g^{\\mathsf T}g-g^{\\mathsf T}\\mathcal L g=\\sum_{\\{i,j\\}\\text{ edge}}\\bigl(f(i)+f(j)\\bigr)^2\\ \\ge\\ 0.$</p>\n<p>So no eigenvalue is larger than $2$. If $g\\ne0$ is an eigenvector for $2$, the sum is $0$, and $f(j)=-f(i)$ on each edge. In a connected graph $f$ is then never $0$, and its sign gives the two colours. Conversely, if there are two colours, we take $f=1$ on one of them and $f=-1$ on the other. $\\square$</p>\n<h3>Sparse graphs that are hard to cut</h3>\n<p>The complete graph is hard to cut, but it has about $n^2/2$ edges. Can a graph have few edges and still no narrow place? An <strong>expander family</strong> is a sequence of $d$-regular graphs with a fixed $d$, with more and more vertices, and with one constant $c\\gt0$ such that $\\lambda_2\\ge c$ for all of them. By Cheeger’s inequality this means the same as $h(G)\\ge c'$ with one constant $c'\\gt0$. Cycles do not form such a family, since their $\\lambda_2$ goes to $0$. But for each $d\\ge3$ such families exist. Random $d$-regular graphs are good expanders with high probability. On an expander a walk with pauses forgets its start after a number of steps that grows only like $\\log n$.</p>\n<p>How good can an expander be? For a $d$-regular graph $L=dI-A$, so the eigenvalues of $A$ are $\\mu_k=d-\\lambda_k$, with $\\mu_1=d\\ge\\mu_2\\ge\\dots$. A large $\\lambda_2$ is a small $\\mu_2$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Alon and Boppana). For $d$-regular graphs with $n\\to\\infty$ vertices, <p style=\"text-align:center\">$\\displaystyle \\liminf\\ \\mu_2\\ \\ge\\ 2\\sqrt{d-1}.$</p></div>\n<p>So $\\lambda_2$ cannot stay above $d-2\\sqrt{d-1}$ by a fixed amount. A connected $d$-regular graph is called a <strong>Ramanujan graph</strong> if all eigenvalues of $A$ except $d$ and $-d$ lie between $-2\\sqrt{d-1}$ and $2\\sqrt{d-1}$. Lubotzky, Phillips and Sarnak, and independently Margulis, built infinitely many of them in 1988 for each $d=p+1$, where $p$ is a prime number with remainder $1$ on division by $4$. The proof uses a conjecture of Ramanujan on <a href=\"./modular-forms.html\">modular forms</a>. The case that is needed here was proved by Eichler and Igusa. This explains the name. For every $d\\ge3$ there are infinitely many bipartite Ramanujan graphs, as Marcus, Spielman and Srivastava showed in 2015. The page on <a href=\"./expanders.html\">expanders</a> continues here. There $\\lambda_2$ stands for the second largest eigenvalue of $\\frac1dA$, so a small $\\lambda_2$ is good on that page.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -444,23 +341,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#ramanujan\">Expanders</a> · Ramanujan graphs and Alon–Boppana</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bip"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -469,22 +362,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectral-clustering\">\n<h2>7. Spectral clustering: eigenvectors as coordinates</h2>\n\n<p>Fiedler bisection used the <em>sign</em> of one eigenvector. <strong>Spectral clustering</strong> is the natural generalisation: use the first $k$ non-trivial eigenvectors as coordinates, then run any geometric clustering algorithm (typically $k$-means) in $\\mathbb{R}^k$.</p>\n\n<div class=\"note\"><strong>Algorithm (Shi–Malik / Ng–Jordan–Weiss).</strong>\n<ol>\n  <li>Build the normalised Laplacian $\\mathcal{L} = I - D^{-1/2} A D^{-1/2}$.</li>\n  <li>Compute eigenvectors $u_1, u_2, \\dots, u_k$ for the $k$ smallest eigenvalues.</li>\n  <li>Form the $n\\times k$ matrix $U=[u_1\\,u_2\\,\\cdots\\,u_k]$. Each row $U_i\\in\\mathbb{R}^k$ is the embedding of vertex $i$.</li>\n  <li>Optionally normalise each row to lie on $S^{k-1}$.</li>\n  <li>Run $k$-means on the rows of $U$.</li>\n</ol>\n</div>\n\n<p>Why does this work? When the graph has a clear $k$-cluster structure — $k$ tightly-knit communities joined by few edges — the bottom $k$ eigenvalues of $\\mathcal{L}$ are nearly $0$ and their eigenvectors are <em>nearly</em> the indicator vectors of the clusters (a perturbation of the \"$k$ disconnected components\" case from §2). Embedding by these eigenvectors maps each cluster to a small ball in $\\mathbb{R}^k$, separated from the others, so $k$-means recovers them.</p>\n\n<p>This is why spectral methods dominate community detection on graphs and image segmentation: they convert a combinatorial cut problem into geometry, where Euclidean clustering is well-understood.</p>\n\n"
+          "html": "<section id=\"spectral-clustering\">\n<h2>7. Eigenvectors as coordinates</h2>\n<p>With one eigenvector we divided a graph into two parts. How do we find three groups, or ten? If a graph has exactly $k$ components, the first $k$ eigenvalues of $\\mathcal L$ are $0$. If we now add a few edges between the components, the eigenvalues change only a little. So we expect $k$ small eigenvalues, and then a gap.</p>\n<p>The eigenvectors tell us which vertices belong together. Vertex $i$ gets the point $(u_2(i),u_3(i))$ in the plane, or with more eigenvectors a point in a space of higher dimension. Vertices of the same group get nearby points. The figure draws these points for nine vertices. Then it divides the points into three groups such that the sum of the squared distances from the points to the centre of their group is as small as possible. If the largest gap between neighbouring eigenvalues comes after $\\nu_2$, it makes only two groups and uses only $u_2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "spectral-graph-theory-clustering",
+          "slug": "spectral-planes",
           "params": {
-            "widgetId": "w-cluster",
-            "title": "Spectral embedding",
-            "hint": "embed vertices via $(u_2,u_3)$ · clusters separate visually",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"cl-graph\">graph:</label>\n    <select id=\"cl-graph\">\n      <option value=\"threecluster\" selected>3-cluster (3×K₄ + 3 bridges)</option>\n      <option value=\"twocluster\">2-cluster (dumbbell)</option>\n      <option value=\"cycle\">cycle C₁₀ (no clusters)</option>\n      <option value=\"grid\">grid 3×4 (no clusters)</option>\n    </select>\n  </div>\n  <svg id=\"cl-svg\" viewBox=\"0 0 720 360\" width=\"720\" height=\"360\"><title>Spectral embedding</title></svg>\n  <div class=\"readout\" id=\"cl-out\"></div>",
-            "bodyScript": "  /* SECTION 7: Spectral embedding (u2,u3) */\n  const svg = $('#cl-svg'), out = $('#cl-out'), gSel = $('#cl-graph');\n  const LIB = {\n    threecluster: (function(){\n      // three cliques K4 at the vertices of a triangle, connected by 3 bridge edges\n      const centers = [[150,90],[600,90],[360,300]];\n      const offsets = [[-30,-25],[30,-25],[-30,25],[30,25]];\n      const pos = [];\n      centers.forEach(c => offsets.forEach(o => pos.push([c[0]+o[0], c[1]+o[1]])));\n      const edges = [];\n      // each cluster is a K4 over its 4 vertices\n      for(let cl=0; cl<3; cl++){\n        for(let i=0;i<4;i++) for(let j=i+1;j<4;j++) edges.push([cl*4+i, cl*4+j]);\n      }\n      // bridges\n      edges.push([1,5]);\n      edges.push([7,8]);\n      edges.push([10,3]);\n      return {pos, edges};\n    })(),\n    twocluster: (function(){\n      const pos = [\n        [120,140],[200,90],[200,190],[120,240],\n        [520,90],[600,140],[600,240],[520,190]\n      ];\n      const edges = [\n        [0,1],[0,2],[0,3],[1,2],[1,3],[2,3],\n        [4,5],[4,7],[4,6],[5,6],[5,7],[6,7],\n        [2,7]\n      ];\n      return {pos, edges};\n    })(),\n    cycle: (function(){\n      const c=[200,180], r=130, pos=[];\n      for(let k=0;k<10;k++){ const a=-Math.PI/2+2*Math.PI*k/10; pos.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const edges=[]; for(let k=0;k<10;k++) edges.push([k,(k+1)%10]);\n      return {pos, edges};\n    })(),\n    grid: (function(){\n      const pos=[]; for(let r=0;r<3;r++) for(let c=0;c<4;c++) pos.push([80+c*90, 80+r*90]);\n      const edges=[];\n      for(let r=0;r<3;r++) for(let c=0;c<4;c++){\n        const i = r*4+c;\n        if(c<3) edges.push([i, i+1]);\n        if(r<2) edges.push([i, i+4]);\n      }\n      return {pos, edges};\n    })()\n  };\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const G = LIB[gSel.value];\n    const n = G.pos.length;\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    for(const [a,b] of G.edges){ A[a][b]=1; A[b][a]=1; }\n    const D = A.map(r=>r.reduce((s,x)=>s+x,0));\n    // normalized Laplacian\n    const Norm = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>{\n      if(i===j) return D[i]===0 ? 0 : 1;\n      if(A[i][j]===0) return 0;\n      return -1/Math.sqrt(D[i]*D[j]);\n    }));\n    const {eigs, vecs} = sgtJacobi(Norm);\n    // embed via u2, u3\n    const u2 = vecs[1], u3 = vecs.length>=3 ? vecs[2] : vecs[1];\n    // left pane: graph\n    const leftBox = {x:20, y:20, w:340, h:300};\n    svg.appendChild(SVG('rect',{x:leftBox.x,y:leftBox.y,width:leftBox.w,height:leftBox.h,fill:'var(--bg)',stroke:'var(--line)',rx:6}));\n    const lt = SVG('text',{x:leftBox.x+leftBox.w/2,y:leftBox.y+18,'text-anchor':'middle','font-size':12,fill:'var(--mute)','font-style':'italic'}); lt.textContent='graph G'; svg.appendChild(lt);\n    // rescale graph positions into leftBox\n    const xs = G.pos.map(p=>p[0]), ys = G.pos.map(p=>p[1]);\n    const xmin=Math.min(...xs), xmax=Math.max(...xs);\n    const ymin=Math.min(...ys), ymax=Math.max(...ys);\n    function scaleG(p){\n      const px = leftBox.x + 30 + (leftBox.w-60)*((p[0]-xmin)/(xmax-xmin||1));\n      const py = leftBox.y + 30 + (leftBox.h-60)*((p[1]-ymin)/(ymax-ymin||1));\n      return [px, py];\n    }\n    // colour vertices by k-means style cluster from u2,u3 sign quadrant\n    function clusterOf(i){\n      const a = u2[i], b = u3[i];\n      const sa = a>=0?1:0, sb = b>=0?1:0;\n      return 2*sa + sb;\n    }\n    const palette = ['var(--pink)','var(--cyan)','var(--yellow)','var(--violet)'];\n    // edges\n    for(const [a,b] of G.edges){\n      const p=scaleG(G.pos[a]), q=scaleG(G.pos[b]);\n      svg.appendChild(SVG('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--line)','stroke-width':1.4}));\n    }\n    G.pos.forEach((pp,i)=>{\n      const p = scaleG(pp);\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:11,\n        fill:palette[clusterOf(i)],stroke:'var(--ink)','stroke-width':1.2}));\n      const t = SVG('text',{x:p[0],y:p[1]+4,'text-anchor':'middle','font-size':10,fill:'var(--on-accent)','font-weight':700});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n    });\n    // right pane: spectral embedding\n    const rightBox = {x:380, y:20, w:320, h:300};\n    svg.appendChild(SVG('rect',{x:rightBox.x,y:rightBox.y,width:rightBox.w,height:rightBox.h,fill:'var(--bg)',stroke:'var(--line)',rx:6}));\n    const rt = SVG('text',{x:rightBox.x+rightBox.w/2,y:rightBox.y+18,'text-anchor':'middle','font-size':12,fill:'var(--mute)','font-style':'italic'}); rt.textContent='embedding (u₂(i), u₃(i))'; svg.appendChild(rt);\n    // axes\n    const cx0 = rightBox.x + rightBox.w/2, cy0 = rightBox.y + rightBox.h/2;\n    svg.appendChild(SVG('line',{x1:rightBox.x+10,y1:cy0,x2:rightBox.x+rightBox.w-10,y2:cy0,stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('line',{x1:cx0,y1:rightBox.y+30,x2:cx0,y2:rightBox.y+rightBox.h-10,stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    const xl = SVG('text',{x:rightBox.x+rightBox.w-12,y:cy0-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); xl.textContent='u₂'; svg.appendChild(xl);\n    const yl = SVG('text',{x:cx0+8,y:rightBox.y+38,'font-size':11,fill:'var(--mute)'}); yl.textContent='u₃'; svg.appendChild(yl);\n    // scale embedding\n    const m2 = Math.max(...u2.map(Math.abs), 1e-6);\n    const m3 = Math.max(...u3.map(Math.abs), 1e-6);\n    function scaleE(i){\n      const px = cx0 + (rightBox.w/2 - 30)*(u2[i]/m2);\n      const py = cy0 - (rightBox.h/2 - 30)*(u3[i]/m3);\n      return [px, py];\n    }\n    // edges in embedding (faint)\n    for(const [a,b] of G.edges){\n      const p=scaleE(a), q=scaleE(b);\n      svg.appendChild(SVG('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--line)','stroke-width':1,'stroke-opacity':0.5}));\n    }\n    G.pos.forEach((_,i)=>{\n      const p = scaleE(i);\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1],r:10,\n        fill:palette[clusterOf(i)],stroke:'var(--ink)','stroke-width':1.2}));\n      const t = SVG('text',{x:p[0],y:p[1]+4,'text-anchor':'middle','font-size':10,fill:'var(--on-accent)','font-weight':700});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n    });\n    out.textContent =\n      `normalised Laplacian eigenvalues (smallest 5): ${eigs.slice(0,5).map(x=>Math.round(x*1000)/1000).join(', ')}\\n` +\n      `eigengap ν₃ − ν₂ = ${(Math.round((eigs[2]-eigs[1])*10000)/10000)}\\n` +\n      `colouring by sign quadrant of (u₂, u₃) — clusters ⇒ tight blobs in embedding`;\n  }\n  gSel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-sgt-embed",
+            "title": "From a graph to points in the plane",
+            "hint": "tap two vertices to add or remove their edge; below, vertex $i$ is drawn at the point $(u_2(i),u_3(i))$",
+            "figure": "embed"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The left pane is the graph; the right pane is its 2-dimensional spectral embedding $i\\mapsto (u_2(i), u_3(i))$. Clusters are tight blobs; weakly-clustered graphs spread along a curve. The eigengap $\\nu_{k+1}-\\nu_k$ tells you how many clusters the spectrum is \"willing\" to commit to — a heuristic but a remarkably reliable one.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>This method is called <strong>spectral clustering</strong>:</p>\n<ol>\n<li>Compute the eigenvectors $u_1,\\dots,u_k$ of $\\mathcal L$ for the $k$ smallest eigenvalues.</li>\n<li>Give vertex $i$ the point $(u_1(i),\\dots,u_k(i))$ in $\\mathbb R^k$. For the eigenvalue $0$ the entries on a component are $\\sqrt{d_i}$ times a constant. So vertices of one group lie near a common ray from the origin, and in one version each point is divided by its length.</li>\n<li>Divide the points into $k$ groups, usually with the method of $k$-means. It moves $k$ centres until each one is the mean of the points that are nearest to it.</li>\n</ol>\n<p>Why is it better to work with the points than with the graph? For points in space we have distances and means. Near points are vertices that are well connected, also if they are not neighbours. For the number $k$ of groups we often take the place of the largest gap between the eigenvalues. This is only a rule of thumb: real data often have no clear gap.</p>\n<p>The method also works for data that are not a graph. We join points of the data that are similar, and then divide this graph. The page on <a href=\"./spectral-methods-data.html#spectral-clustering\">spectral methods for data</a> shows it at work.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -493,19 +397,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cluster"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -514,7 +410,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coda\">\n<h2>Coda: a graph is a discrete manifold</h2>\n\n<p>The single conceptual move worth taking away is the analogy</p>\n<table class=\"plain\">\n<thead><tr><th>continuous</th><th>discrete</th></tr></thead>\n<tbody>\n<tr><td>Riemannian manifold $(M,g)$</td><td>graph $G=(V,E)$</td></tr>\n<tr><td>functions $C^\\infty(M)$</td><td>vectors $\\mathbb{R}^V$</td></tr>\n<tr><td>Laplace–Beltrami $-\\Delta$</td><td>combinatorial $L=D-A$</td></tr>\n<tr><td>Dirichlet energy $\\int |\\nabla f|^2$</td><td>$\\sum_{\\{i,j\\}\\in E}(f(i)-f(j))^2$</td></tr>\n<tr><td>heat equation $\\partial_t u = \\Delta u$</td><td>random walk / $\\partial_t u = -Lu$</td></tr>\n<tr><td>$\\dim\\ker\\Delta$ = number of components</td><td>same — kernel multiplicity counts components</td></tr>\n<tr><td>Cheeger inequality on $M$</td><td>Cheeger inequality on $G$</td></tr>\n<tr><td>spectral gap $\\lambda_2$</td><td>algebraic connectivity $\\lambda_2$</td></tr>\n<tr><td>eigenfunctions of $-\\Delta$ as Fourier modes</td><td>columns of $L$'s eigenbasis as graph Fourier</td></tr>\n</tbody>\n</table>\n\n<p>Every theorem on the right side is a discretisation of a theorem on the left, and conversely every algorithmic technique pioneered for graphs (Cheeger sweep cut, spectral clustering, expander graphs) has a continuous analogue (heat-kernel cuts, manifold learning, Selberg-style trace formulas). The dictionary is two-way and unfinished: things like discrete Ricci curvature (Bakry–Émery on graphs, Ollivier–Ricci) are still active research extending it.</p>\n\n<p>What spectral graph theory really teaches is that <em>finite</em> objects can be analysed by tools designed for the continuum, and the answers — eigenvalues, eigenvectors, mixing times, expansion constants — encode <em>combinatorial</em> facts in <em>analytical</em> language. The price of admission is one matrix; the return is the whole machinery of self-adjoint operators, applied to a graph.</p>\n\n</section>\n\n"
+          "html": "<section id=\"coda\">\n<h2>8. A graph is like a space</h2>\n<p>Many ideas on this page come from geometry. The matrix $L$ plays the role of the Laplace operator $-\\Delta$, and each statement about graphs has a partner for curved spaces.</p>\n<table class=\"plain small\" style=\"max-width:640px\">\n<thead><tr><th></th><th>space</th><th>graph</th></tr></thead>\n<tbody>\n<tr><th>function</th><td>a temperature at each point</td><td>a number $f(i)$ at each vertex</td></tr>\n<tr><th>operator</th><td>$-\\Delta$</td><td>$L=D-A$</td></tr>\n<tr><th>energy</th><td>$\\int|\\nabla f|^2$</td><td>$\\sum(f(i)-f(j))^2$</td></tr>\n<tr><th>eigenvalue $0$</th><td>number of components</td><td>number of components</td></tr>\n<tr><th>spreading</th><td>heat</td><td>random walk</td></tr>\n<tr><th>narrow place</th><td>Cheeger’s inequality of 1970</td><td>Cheeger’s inequality for graphs</td></tr>\n</tbody></table>\n<ul>\n<li><a href=\"./expanders.html\">Expanders</a>: how to build sparse graphs that are hard to cut, and what they are good for.</li>\n<li><a href=\"./random-walks-and-mixing.html\">Random walks and mixing</a>: other ways to measure how fast a walk forgets its start.</li>\n<li><a href=\"./graph-theory-fundamentals.html\">Graph theory</a>: trees, colourings and matchings, without eigenvalues.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

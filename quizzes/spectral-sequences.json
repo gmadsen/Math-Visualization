@@ -1,0 +1,350 @@
+{
+  "topic": "spectral-sequences",
+  "quizzes": {
+    "ssq-pages": {
+      "title": "Pages and their arrows",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "How does one get page $3$ from page $2$?",
+          "choices": [
+            "One adds the groups of page $2$.",
+            "One leaves out the second column.",
+            "One takes the homology with $d^2$."
+          ],
+          "answer": 2,
+          "explain": "In each place one takes the kernel of $d^2$ and divides by the image of $d^2$.",
+          "hint": "What does an arrow do to its two ends?"
+        },
+        {
+          "type": "numeric",
+          "q": "An arrow $d^4$ begins in $E^4_{5,1}$. In which row $q$ does it end?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "It goes to $(5-4,\\ 1+4-1)=(1,4)$.",
+          "hint": "The row rises by $r-1$."
+        },
+        {
+          "type": "mcq",
+          "q": "An element $a$ has the level $6$, and $\\partial a=u$ has the level $4$. On which page does this arrow act?",
+          "choices": [
+            "on page $2$",
+            "on page $4$",
+            "on page $6$"
+          ],
+          "answer": 0,
+          "explain": "It goes down $6-4=2$ levels.",
+          "hint": "How many levels does it go down?"
+        }
+      ]
+    },
+    "ssq-filtered": {
+      "title": "Spectral sequence of a filtered complex",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which elements belong to $Z^r_p$?",
+          "choices": [
+            "those of $F_p$ with boundary in $F_{p-r}$",
+            "those of $F_p$ with boundary $0$",
+            "those of $F_r$ with boundary in $F_p$"
+          ],
+          "answer": 0,
+          "explain": "They are “almost cycles”.",
+          "hint": "How far down must the boundary lie?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does $E^\\infty_{p,q}$ show?",
+          "choices": [
+            "the whole group $H_p(C)$",
+            "one layer of $H_{p+q}(C)$",
+            "the cycles in $F_pC$"
+          ],
+          "answer": 1,
+          "explain": "It is $F_pH_{p+q}/F_{p-1}H_{p+q}$.",
+          "hint": "The homology is cut into pieces."
+        },
+        {
+          "type": "mcq",
+          "q": "A filtration has only two layers. What is $d^1$?",
+          "choices": [
+            "the identity",
+            "the connecting map",
+            "always $0$"
+          ],
+          "answer": 1,
+          "explain": "It is the map $H_n(C/A)\\to H_{n-1}(A)$ of the long exact sequence.",
+          "hint": "Which map in a long exact sequence lowers the degree?"
+        }
+      ]
+    },
+    "ssq-double": {
+      "title": "The staircase in a double complex",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In which direction does $d^2$ go in a double complex with $\\partial$ to the left and $\\delta$ down?",
+          "choices": [
+            "one left and two up",
+            "two left and one down",
+            "two left and one up"
+          ],
+          "answer": 2,
+          "explain": "$d^r$ goes $r$ to the left and $r-1$ up.",
+          "hint": "The total degree falls by $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $\\delta x=0$ and $\\partial x=-\\delta y$. What is $d^2[x]$?",
+          "choices": [
+            "$[\\delta y]$",
+            "$[\\partial y]$",
+            "$[y]$"
+          ],
+          "answer": 1,
+          "explain": "$\\partial y$ is what is left of the boundary of $x+y$.",
+          "hint": "Compute $(\\partial+\\delta)(x+y)$."
+        },
+        {
+          "type": "mcq",
+          "q": "A double complex has two spectral sequences, by columns and by rows. When do both converge to the same homology?",
+          "choices": [
+            "if at least one arrow is not $0$",
+            "only if both collapse on page $1$",
+            "if it lies in the quarter $p,q\\ge0$"
+          ],
+          "answer": 2,
+          "explain": "Then each diagonal has finitely many groups, and both filtrations are finite in each degree.",
+          "hint": "When are both filtrations finite?"
+        }
+      ]
+    },
+    "ssq-reading": {
+      "title": "Reading the last page",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Over a field the last page has the dimensions $1,2,1$ in the places $(0,2),(1,1),(2,0)$. What is the dimension of $H_2$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$1+2+1=4$. All three places have the total degree $2$.",
+          "hint": "Add along the diagonal."
+        },
+        {
+          "type": "mcq",
+          "q": "The layers of $H_3$ are $\\mathbb Z/3$ and $\\mathbb Z/3$. What is $H_3$?",
+          "choices": [
+            "one of these two groups",
+            "surely $\\mathbb Z/9$",
+            "surely $(\\mathbb Z/3)^2$"
+          ],
+          "answer": 0,
+          "explain": "The last page alone does not decide it. This is the extension problem.",
+          "hint": "Which groups have nine elements?"
+        },
+        {
+          "type": "mcq",
+          "q": "All groups with $p<0$ or $q<0$ are $0$. Why does $E^2_{1,0}$ survive to the last page?",
+          "choices": [
+            "It is $0$ on every page, so nothing can happen.",
+            "It is the largest group on the page.",
+            "All arrows at this place come from or go to $0$."
+          ],
+          "answer": 2,
+          "explain": "An arrow from $(1,0)$ ends in a negative column, and one that arrives would begin in a negative row.",
+          "hint": "Where would the arrows begin and end?"
+        }
+      ]
+    },
+    "ssq-fibrations": {
+      "title": "The Serre spectral sequence",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What do the arrows do for a product $B\\times F$?",
+          "choices": [
+            "They are all isomorphisms.",
+            "They are all $0$.",
+            "Only $d^2$ is $0$."
+          ],
+          "answer": 1,
+          "explain": "The homology of a product already has the size of page $2$.",
+          "hint": "Is a product twisted?"
+        },
+        {
+          "type": "numeric",
+          "q": "The bundle with $n=1$ and $k=7$: how many elements has $H_1$ of its total space?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "$d^2\\colon\\mathbb Z\\to\\mathbb Z$ is the multiplication by $7$, so $H_1=\\mathbb Z/7$.",
+          "hint": "Set the sliders, or take the cokernel."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is a simply connected base convenient?",
+          "choices": [
+            "Then no loop can move the homology of the fibre.",
+            "Then the base has no homology above $0$.",
+            "Then the fibre must be a sphere, too."
+          ],
+          "answer": 0,
+          "explain": "So the coefficients $H_q(F)$ are the same everywhere in the base.",
+          "hint": "What can happen to $H_q(F)$ along a loop?"
+        }
+      ]
+    },
+    "ssq-loops": {
+      "title": "Homology of loop spaces",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Which is the lowest degree $i\\ge1$ with $H_i(\\Omega S^5)\\ne0$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "The degrees are the multiples of $n-1=4$.",
+          "hint": "What is $n-1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why must almost everything on page $2$ disappear?",
+          "choices": [
+            "The loop space can be contracted.",
+            "The space of paths can be contracted.",
+            "The sphere has no homology."
+          ],
+          "answer": 1,
+          "explain": "So the goal of the sequence is $\\mathbb Z$ in degree $0$, and nothing else.",
+          "hint": "Which space is the total space?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which groups $H_i(\\Omega S^2)$ are $\\mathbb Z$?",
+          "choices": [
+            "only $H_0$",
+            "those with even $i$",
+            "all of them"
+          ],
+          "answer": 2,
+          "explain": "For $n=2$ the step is $n-1=1$.",
+          "hint": "Which numbers are multiples of $1$?"
+        }
+      ]
+    },
+    "ssq-composite": {
+      "title": "Spectral sequence of a composite functor",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In a sequence for cohomology, where does $d_2$ from $E_2^{0,1}$ end?",
+          "choices": [
+            "in $E_2^{2,0}$",
+            "in $E_2^{1,1}$",
+            "in $E_2^{0,2}$"
+          ],
+          "answer": 0,
+          "explain": "It goes $2$ to the right and $1$ down.",
+          "hint": "$d_r$ goes to $(p+r,\\,q-r+1)$."
+        },
+        {
+          "type": "mcq",
+          "q": "On which page does the Hodge–de Rham sequence of a smooth projective variety over $\\mathbb C$ collapse?",
+          "choices": [
+            "on page $1$",
+            "on page $2$, but not before",
+            "it does not collapse"
+          ],
+          "answer": 0,
+          "explain": "This is part of Hodge theory.",
+          "hint": "Read the paragraph after the table."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the Leray sequence compute?",
+          "choices": [
+            "the cohomology of $Y$ from that of $X$",
+            "the cohomology of $X$ in two steps",
+            "the number of points in a fibre"
+          ],
+          "answer": 1,
+          "explain": "First along the fibres of $f$, then on $Y$.",
+          "hint": "What stands in the last column of the table?"
+        }
+      ]
+    },
+    "ssq-adams": {
+      "title": "The Adams spectral sequence",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "On the last page a column has one tower of three points. How many elements has the part of the group at the prime $2$?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "$2^3=8$, and the tower says that the group is $\\mathbb Z/8$. This is column $3$.",
+          "hint": "Each point doubles the number."
+        },
+        {
+          "type": "mcq",
+          "q": "Which points $h_j$ with $j\\ge1$ survive?",
+          "choices": [
+            "all of them",
+            "only $h_1$",
+            "$h_1,h_2,h_3$"
+          ],
+          "answer": 2,
+          "explain": "They are the three Hopf maps.",
+          "hint": "Which number systems give Hopf maps?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does one need for page $2$ of the Adams sequence?",
+          "choices": [
+            "a list of all maps",
+            "only algebra",
+            "the geometry of spheres"
+          ],
+          "answer": 1,
+          "explain": "It is an Ext over the Steenrod algebra, and a computer can calculate it.",
+          "hint": "What kind of formula is it?"
+        }
+      ]
+    },
+    "ssq-news": {
+      "title": "The last Kervaire dimension",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The point $h_j^2$ belongs to the dimension $2^{j+1}-2$. Which dimension belongs to $h_6^2$?",
+          "answer": 126,
+          "tol": 1e-06,
+          "explain": "$2^7-2=126$.",
+          "hint": "Put $j=6$."
+        },
+        {
+          "type": "mcq",
+          "q": "What did Hill, Hopkins and Ravenel prove?",
+          "choices": [
+            "$h_6^2$ survives.",
+            "All stable groups are finite.",
+            "$h_j^2$ does not survive for $j\\ge7$."
+          ],
+          "answer": 2,
+          "explain": "So the Kervaire invariant is $0$ in all dimensions above $126$.",
+          "hint": "Which dimension was open after their work?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is still difficult when a computer has calculated page $2$?",
+          "choices": [
+            "to find the arrows",
+            "to draw the points",
+            "to count the columns"
+          ],
+          "answer": 0,
+          "explain": "Page $2$ is algebra. The arrows depend on topology.",
+          "hint": "What does the page itself not tell?"
+        }
+      ]
+    }
+  }
+}

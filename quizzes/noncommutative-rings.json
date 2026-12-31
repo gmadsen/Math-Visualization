@@ -1,0 +1,358 @@
+{
+  "topic": "noncommutative-rings",
+  "quizzes": {
+    "ncr-one-side": {
+      "title": "Rings without commutativity",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is $(a+b)^2$ in a ring, if nothing is assumed?",
+          "choices": [
+            "$a^2+2ab+b^2$",
+            "$a^2+ab+ba+b^2$",
+            "$a^2+b^2$"
+          ],
+          "answer": 1,
+          "explain": "$ab$ and $ba$ may be different, so one cannot join them.",
+          "hint": "Multiply out and keep the order."
+        },
+        {
+          "type": "mcq",
+          "q": "$S$ pushes sequences to the right and $T$ to the left. What is $ST(5,7,9,\\dots)$?",
+          "choices": [
+            "$(0,7,9,\\dots)$",
+            "$(5,7,9,\\dots)$",
+            "$(7,9,\\dots)$"
+          ],
+          "answer": 0,
+          "explain": "First $T$ gives $(7,9,\\dots)$, then $S$ puts a $0$ in front.",
+          "hint": "$T$ acts first."
+        },
+        {
+          "type": "mcq",
+          "q": "Which matrix is idempotent?",
+          "choices": [
+            "$\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$",
+            "$\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$",
+            "$\\begin{pmatrix}2&0\\\\0&0\\end{pmatrix}$"
+          ],
+          "answer": 0,
+          "explain": "Its square is the matrix itself. The second one has the square $0$, and the third one has a $4$ in its square.",
+          "hint": "Compute the squares."
+        }
+      ]
+    },
+    "ncr-ideals": {
+      "title": "One-sided ideals and modules",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "The matrices $A$ with $Av=0$ for a fixed $v\\ne0$ form …",
+          "choices": [
+            "a right ideal, but no left ideal",
+            "a two-sided ideal",
+            "a left ideal"
+          ],
+          "answer": 2,
+          "explain": "$Av=0$ gives $BAv=0$. But $ABv$ need not be $0$.",
+          "hint": "Multiply by $B$ on each side."
+        },
+        {
+          "type": "mcq",
+          "q": "Which two-sided ideals has $M_3(\\mathbb C)$?",
+          "choices": [
+            "one for each subspace of $\\mathbb C^3$",
+            "none at all",
+            "only $0$ and the whole ring"
+          ],
+          "answer": 2,
+          "explain": "It is a simple ring.",
+          "hint": "What does “simple” mean for a ring?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does Schur’s lemma say about a linear map $f\\ne0$ of a simple module to itself?",
+          "choices": [
+            "$f$ is nilpotent.",
+            "$f$ has an inverse.",
+            "$f$ is the identity."
+          ],
+          "answer": 1,
+          "explain": "The kernel is $0$ and the image is everything.",
+          "hint": "Which submodules can the kernel and the image be?"
+        }
+      ]
+    },
+    "ncr-semisimple": {
+      "title": "The Wedderburn–Artin theorem",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$\\mathbb C[G]$ is $\\mathbb C\\times\\mathbb C\\times\\mathbb C\\times M_3(\\mathbb C)$. How many elements has $G$?",
+          "answer": 12,
+          "tol": 1e-06,
+          "explain": "$1+1+1+9=12$. It is the group of the even permutations of four things.",
+          "hint": "Add the squares of the sizes."
+        },
+        {
+          "type": "mcq",
+          "q": "Which ring is <em>not</em> semisimple?",
+          "choices": [
+            "the triangular $2\\times2$ matrices over $\\mathbb C$",
+            "the pairs $\\mathbb C\\times\\mathbb C$ of complex numbers",
+            "the $2\\times2$ matrices over $\\mathbb H$"
+          ],
+          "answer": 0,
+          "explain": "The matrices with zeros on the diagonal form a nilpotent ideal other than $0$. The two others have the form in the theorem.",
+          "hint": "Which one is not a product of matrix rings?"
+        },
+        {
+          "type": "mcq",
+          "q": "$G$ is a commutative finite group. Which sizes $n_i$ occur in $\\mathbb C[G]$?",
+          "choices": [
+            "only $|G|$",
+            "only $1$",
+            "$1$ and $2$"
+          ],
+          "answer": 1,
+          "explain": "The ring is commutative, and $M_n(\\mathbb C)$ is commutative only for $n=1$.",
+          "hint": "When is a matrix ring commutative?"
+        }
+      ]
+    },
+    "ncr-radical": {
+      "title": "Jacobson radical of a ring",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The upper triangular $4\\times4$ matrices over a field: what is the dimension of the radical?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "It consists of the matrices with zeros on the diagonal, and above the diagonal there are $6$ entries.",
+          "hint": "Count the entries above the diagonal."
+        },
+        {
+          "type": "mcq",
+          "q": "Which $x$ lie in $J(R)$?",
+          "choices": [
+            "those with $x^2=x$",
+            "those with $1-ax$ invertible for every $a$",
+            "those that commute with everything"
+          ],
+          "answer": 1,
+          "explain": "This is one of the descriptions in the theorem.",
+          "hint": "Read the list in the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "$1-ab$ has the inverse $c$. What is the inverse of $1-ba$?",
+          "choices": [
+            "$1+bca$",
+            "$c$",
+            "$1+acb$"
+          ],
+          "answer": 0,
+          "explain": "This was shown in four steps.",
+          "hint": "Which letter stands first in $ba+baba+\\dots$?"
+        }
+      ]
+    },
+    "ncr-chains": {
+      "title": "Chain conditions for one-sided ideals",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which statement is true for rings?",
+          "choices": [
+            "Left artinian implies left noetherian.",
+            "Left noetherian implies left artinian.",
+            "Left noetherian implies right noetherian."
+          ],
+          "answer": 0,
+          "explain": "This is the theorem of Hopkins and Levitzki. $\\mathbb Z$ is noetherian, but $2\\mathbb Z\\supset4\\mathbb Z\\supset8\\mathbb Z\\supset\\dots$ falls for ever.",
+          "hint": "Test each one with $\\mathbb Z$ or with the triangular example."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the difference between nil and nilpotent?",
+          "choices": [
+            "There is none.",
+            "A nil set contains only $0$.",
+            "In a nil set the exponents may be unbounded."
+          ],
+          "answer": 2,
+          "explain": "A nilpotent ideal has one $n$ for all products of $n$ elements.",
+          "hint": "Is there one exponent for all elements?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does Levitzki’s theorem say about a nil left ideal in a left noetherian ring?",
+          "choices": [
+            "It is $0$.",
+            "It is the whole ring.",
+            "It is nilpotent."
+          ],
+          "answer": 2,
+          "explain": "So in such rings the difference disappears.",
+          "hint": "Read the theorem."
+        }
+      ]
+    },
+    "ncr-weyl": {
+      "title": "The Weyl algebra",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$\\partial^2x^2=x^2\\partial^2+c\\,x\\partial+2$. What is $c$?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$1!\\binom21\\binom21=4$.",
+          "hint": "Use the formula with $j=1$, or the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are there no $n\\times n$ matrices with $DX-XD=1$ in characteristic $0$?",
+          "choices": [
+            "$X$ would have no inverse.",
+            "The determinants do not fit.",
+            "The trace of $DX-XD$ is $0$."
+          ],
+          "answer": 2,
+          "explain": "And the trace of the unit matrix is $n\\ne0$.",
+          "hint": "Which number is the same for $DX$ and $XD$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$A_1$ is simple. Is it a matrix ring over a division ring?",
+          "choices": [
+            "No, it is not artinian.",
+            "Yes, by the theorem in section 3.",
+            "Yes, over the field $K(x)$."
+          ],
+          "answer": 0,
+          "explain": "For example $A_1x\\supset A_1x^2\\supset\\dots$ falls for ever.",
+          "hint": "Which chain condition do matrix rings satisfy?"
+        }
+      ]
+    },
+    "ncr-fractions": {
+      "title": "Ore’s condition for fractions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is needed to write $a\\,t^{-1}$ as $u^{-1}c$?",
+          "choices": [
+            "$ac=ut$",
+            "$ua=ct$",
+            "$ta=cu$"
+          ],
+          "answer": 1,
+          "explain": "Multiply $a\\,t^{-1}=u^{-1}c$ by $u$ on the left and by $t$ on the right.",
+          "hint": "Multiply both sides, but keep the order."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the free algebra not satisfy Ore’s condition?",
+          "choices": [
+            "The product of two words can be $0$.",
+            "It has no elements other than words.",
+            "No word ends both with $x$ and with $y$."
+          ],
+          "answer": 2,
+          "explain": "So $Rx\\cap Ry=0$.",
+          "hint": "Look at the last letters."
+        },
+        {
+          "type": "mcq",
+          "q": "Which rings without zero divisors always satisfy Ore’s condition on the left?",
+          "choices": [
+            "all of them",
+            "the left noetherian ones",
+            "only the commutative ones"
+          ],
+          "answer": 1,
+          "explain": "Otherwise one could build a chain that rises for ever.",
+          "hint": "Read the paragraph after the theorem."
+        }
+      ]
+    },
+    "ncr-growth": {
+      "title": "Growth of algebras",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many words of the length $5$ in $x$ and $y$ are there?",
+          "answer": 32,
+          "tol": 1e-06,
+          "explain": "$2^5=32$.",
+          "hint": "There are two choices at each place."
+        },
+        {
+          "type": "mcq",
+          "q": "Which number is <em>not</em> a Gelfand–Kirillov dimension?",
+          "choices": [
+            "$1.5$",
+            "$2.5$",
+            "$1$"
+          ],
+          "answer": 0,
+          "explain": "Between $1$ and $2$ there is a gap.",
+          "hint": "Where is the gap?"
+        },
+        {
+          "type": "mcq",
+          "q": "The words $yx$ are forbidden. How many words of the length $n$ are left?",
+          "choices": [
+            "$2^n$",
+            "$n+1$",
+            "$2$"
+          ],
+          "answer": 1,
+          "explain": "All $x$ stand before all $y$, so only the number of $x$ counts.",
+          "hint": "Write down the words for $n=2$."
+        }
+      ]
+    },
+    "ncr-open": {
+      "title": "Questions of Köthe, Jacobson and Kaplansky",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "For which fields does Köthe’s question still have the answer yes?",
+          "choices": [
+            "for uncountable fields",
+            "for finite fields",
+            "for no field"
+          ],
+          "answer": 0,
+          "explain": "This was shown by Amitsur. The counterexamples of 2026 need countable fields.",
+          "hint": "Read the point on Köthe."
+        },
+        {
+          "type": "mcq",
+          "q": "What is known in 2026 about zero divisors in $K[G]$, if $G$ has no element of finite order except $1$?",
+          "choices": [
+            "There are none for any field.",
+            "They exist over $\\mathbb C$.",
+            "They exist over the field with two elements."
+          ],
+          "answer": 2,
+          "explain": "In characteristic $0$ the question is open.",
+          "hint": "In which characteristic is the example?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can everybody check the counterexample to the Jacobian conjecture?",
+          "choices": [
+            "It is a famous theorem from 1939.",
+            "It is a formula, and one only has to compute.",
+            "It uses only linear maps."
+          ],
+          "answer": 1,
+          "explain": "One computes the determinant and the images of three points.",
+          "hint": "What does one have to do?"
+        }
+      ]
+    }
+  }
+}

@@ -1,25 +1,27 @@
 {
   "topic": "simplicial-complexes-combinatorial",
   "title": "Simplicial complexes (combinatorial) — faces, f-vectors, shellings, persistence",
-  "hero": "<section class=\"hero\">\n  <h1>Simplicial complexes — combinatorial side</h1>\n  <p class=\"sub\">A simplicial complex is, at heart, a hereditary family of finite sets: pick a vertex set, declare which subsets are \"filled in\", and require that any subset of a filled subset is itself filled. From this almost-trivial axiom flow $f$- and $h$-vectors that count faces, Dehn–Sommerville symmetries on simplicial spheres, shellings that propagate Cohen–Macaulayness, the Stanley–Reisner monomial-ideal bridge to commutative algebra, nerves that recover the topology of an open cover, and persistent homology — the noise-tolerant homology that reads barcodes off a point cloud. This page walks the combinatorial toys; the geometric/topological cousins live on <a href=\"./algebraic-topology.html\">algebraic topology</a>.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Simplicial complexes: shapes from lists</h1>\n  <p class=\"sub\">A triangle is a surface. But we can also write it as a list: three corners, three edges, and the triangle itself. In this chapter we describe shapes by such lists. Then we can count their faces, find their holes, take them apart in a good order, and turn them into algebra. At the end we look for the shape of a cloud of points.</p>\n</section>",
   "sections": [
     {
       "id": "complex",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"complex\">\n<h2>1. Abstract simplicial complexes</h2>\n<p>An <strong>abstract simplicial complex</strong> on a finite vertex set $V$ is a collection $K \\subseteq 2^V$ such that</p>\n<ul>\n  <li>$\\sigma \\in K$ and $\\tau \\subseteq \\sigma$ imply $\\tau \\in K$ (closed under taking subsets), and</li>\n  <li>$\\{v\\} \\in K$ for every $v \\in V$ (every vertex is a $0$-face).</li>\n</ul>\n<p>An element $\\sigma \\in K$ of cardinality $k+1$ is a $k$-<strong>face</strong> (or $k$-<em>simplex</em>): vertices are $0$-faces, edges are $1$-faces, triangles are $2$-faces. The <strong>dimension</strong> $\\dim K = \\max_{\\sigma \\in K}(|\\sigma|-1)$. The <strong>maximal faces</strong> (faces not contained in any larger face) are the <em>facets</em>; $K$ is determined by listing them, since every other face is a subset.</p>\n\n<p>The hereditary axiom — sometimes called the <em>downward-closed</em> or <em>simplicial</em> axiom — is the only thing distinguishing $K$ from an arbitrary set system. It is exactly what lets a $k$-simplex carry a well-defined <em>boundary</em>: the union of its $(k-1)$-faces also lies in $K$.</p>\n\n<div class=\"note\"><strong>Two flavors of \"simplicial complex\".</strong> The combinatorial object above is a finite set system with a downward-closure axiom. Its <em>geometric realization</em> $|K| \\subset \\mathbb{R}^N$ — glue an abstract $k$-simplex for each $k$-face — is a topological space that the algebraic topologists work with. The two are equivalent for the purposes of singular and simplicial homology, but combinatorialists prefer the discrete data; topologists, the space.</div>\n\n<h3>Boolean intuition: $K$ vs. its face lattice</h3>\n<p>Order $K$ by inclusion. The result is a graded poset $(K, \\subseteq)$ — the <strong>face lattice</strong> — sitting inside the Boolean lattice $2^V$. It is closed downward and graded by dimension. Any down-closed subset of a Boolean lattice is the face lattice of a unique simplicial complex on $V$.</p>\n\n"
+          "html": "<section id=\"complex\">\n<h2>1. A shape as a list</h2>\n<p>We start with a finite set $V$ of points. A <strong>simplicial complex</strong> on $V$ is a collection $K$ of subsets of $V$ with two properties:</p>\n<ul>\n<li>for each point $v$ the set $\\{v\\}$ is in $K$;</li>\n<li>if a set is in $K$, then all its subsets are in $K$ too.</li>\n</ul>\n<p>The sets in $K$ are called <strong>faces</strong>. A face with one point is a vertex, a face with two points is an edge, and a face with three points is a triangle. The next one, with four points, is a solid tetrahedron. A face with $k+1$ points has the <strong>dimension</strong> $k$. So an edge has dimension $1$, as it should. The empty set is also a face, of dimension $-1$. The dimension of $K$ is the largest dimension of a face.</p>\n<p>A face that does not lie in a larger face is called a <strong>facet</strong>. We often write $123$ for the set $\\{1,2,3\\}$.</p>\n<p>In the figure you choose the sets. The four points are always there.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-complexes-combinatorial-faces",
+          "slug": "simplex-planes",
           "params": {
-            "widgetId": "w-faces",
-            "title": "Face explorer",
-            "hint": "click a facet to toggle it; the complex closes downward automatically",
-            "bodyMarkup": "  <div class=\"row\">\n    <button data-facet=\"012\" id=\"fac-012\" class=\"active\">{0,1,2}</button>\n    <button data-facet=\"023\" id=\"fac-023\">{0,2,3}</button>\n    <button data-facet=\"13\" id=\"fac-13\">{1,3}</button>\n    <button data-facet=\"34\" id=\"fac-34\">{3,4}</button>\n    <button data-facet=\"04\" id=\"fac-04\">{0,4}</button>\n  </div>\n  <svg id=\"faces-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Face explorer</title></svg>\n  <div class=\"readout\" id=\"faces-out\"></div>\n  <div class=\"small\">Yellow vertices, blue edges, green-filled triangles. The readout lists the faces grouped by dimension and shows the corresponding $f$-vector (tally of $k$-faces by dimension).</div>",
-            "sectionComment": "============================ widget 1: face explorer ============================",
-            "bodyScript": "  const svg = $('#faces-svg'), out = $('#faces-out');\n  // vertex coordinates in viewBox\n  const pos = [\n    [ 90,140],[230, 50],[230,230],[420,230],[420, 50]\n  ];\n  const initialFacets = new Set(['012','023','13','34']);\n  const facetButtons = $$('#w-faces button[data-facet]');\n  facetButtons.forEach(b=>{\n    if(initialFacets.has(b.dataset.facet)) b.classList.add('active'); else b.classList.remove('active');\n    b.addEventListener('click', ()=>{ b.classList.toggle('active'); render(); });\n  });\n\n  function chosenFacets(){\n    return facetButtons.filter(b=>b.classList.contains('active')).map(b=>b.dataset.facet);\n  }\n  // close downward: collect all subsets of every facet\n  function downwardClose(facets){\n    const set = new Set();\n    function powerset(s){\n      const arr = s.split('');\n      const n = arr.length;\n      for(let mask=1; mask<(1<<n); mask++){\n        const sub = [];\n        for(let i=0;i<n;i++) if(mask&(1<<i)) sub.push(arr[i]);\n        set.add(sub.sort().join(''));\n      }\n    }\n    for(const f of facets) powerset(f);\n    return [...set];\n  }\n  function render(){\n    const facets = chosenFacets();\n    const faces = downwardClose(facets);\n    // f-vector\n    const dims = {};\n    for(const f of faces){\n      const d = f.length - 1;\n      dims[d] = (dims[d]||0)+1;\n    }\n    const dmax = Math.max(-1, ...Object.keys(dims).map(Number));\n    const fvec = [];\n    for(let d=-1; d<=dmax; d++){\n      if(d===-1){ fvec.push(1); continue; } // empty face\n      fvec.push(dims[d]||0);\n    }\n\n    svg.innerHTML='';\n    // draw filled triangles first\n    for(const f of faces){\n      if(f.length!==3) continue;\n      const ids = f.split('').map(Number);\n      const pts = ids.map(i=>pos[i]).map(p=>p.join(',')).join(' ');\n      svg.appendChild(SVG('polygon',{points:pts, fill:'var(--green)', 'fill-opacity':0.32, stroke:'none'}));\n    }\n    // edges\n    for(const f of faces){\n      if(f.length!==2) continue;\n      const [a,b] = f.split('').map(Number);\n      svg.appendChild(SVG('line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1], stroke:'var(--blue)', 'stroke-width':2}));\n    }\n    // vertices\n    for(let v=0; v<5; v++){\n      const inComplex = faces.includes(String(v));\n      svg.appendChild(SVG('circle',{cx:pos[v][0],cy:pos[v][1], r:10,\n        fill: inComplex ? 'var(--yellow)' : 'var(--panel2)',\n        stroke:'var(--ink)', 'stroke-width':1.5}));\n      const t = SVG('text',{x:pos[v][0], y:pos[v][1]-16, 'text-anchor':'middle','font-size':12, fill:'var(--ink)'});\n      t.textContent = `v${v}`;\n      svg.appendChild(t);\n    }\n\n    // readout\n    const groups = {};\n    for(const f of faces){\n      const d = f.length - 1;\n      groups[d] = groups[d]||[];\n      groups[d].push('{' + f.split('').join(',') + '}');\n    }\n    const lines = [];\n    lines.push(`facets:  ${facets.map(f=>'{'+f.split('').join(',')+'}').join(', ') || '(empty)'}`);\n    lines.push(`dim K  = ${dmax}`);\n    for(let d=0; d<=dmax; d++){\n      const list = (groups[d]||[]);\n      lines.push(`f_${d} = ${list.length}   ${list.join(' ')}`);\n    }\n    lines.push(`f-vector  = (${fvec.slice(1).join(', ')})    [counting f_0, f_1, ...]`);\n    lines.push(`Euler χ = ${fvec.slice(1).reduce((s,x,i)=>s + ((-1)**i)*x, 0)}`);\n    out.textContent = lines.join('\\n');\n  }\n  render();"
+            "widgetId": "w-sc-sets",
+            "title": "Is this list a complex?",
+            "hint": "tap a set to choose it or to take it away; dashed sets are missing",
+            "figure": "sets"
           }
         },
         {
@@ -28,27 +30,11 @@
         },
         {
           "type": "raw",
-          "html": "\n<p>The face explorer above toggles whole facets from a button row; now glue a complex <em>simplex by simplex on the canvas itself</em>, and let the axiom push back. Below, seven vertices wait on a hexagon with a hub: <strong>click a dashed edge</strong> to glue a 1-simplex, <strong>click inside an open sector</strong> to fill the 2-simplex &mdash; and watch the widget <em>refuse</em> when the boundary is not there yet, because a complex must be downward closed. Deleting a vertex shows the same axiom running the other way: every face above it is swept out automatically. The readout keeps three ledgers in sync at every click &mdash; the $f$-vector, the Euler characteristic $\\chi = f_0 - f_1 + f_2$, and the $\\mathrm{GF}(2)$ Betti numbers $\\beta_0, \\beta_1$ computed from boundary-matrix ranks &mdash; with the Euler&ndash;Poincar&eacute; identity $\\chi = \\beta_0 - \\beta_1$ playing out live at every step &mdash; an identity, not a coincidence: rank&ndash;nullity forces it ($\\beta_2 = 0$ here, since each sector owns its outer hexagon edge, shared with no other triangle, so $\\partial_2$ always has full rank). Run the presets: the hexagon <em>cycle</em> has $\\chi = 0$ because $\\beta_1 = 1$; filling it into the <em>disk</em> kills the loop and lifts $\\chi$ to $1$; the <em>wedge</em> threads two independent cycles through the hub, $\\beta_1 = 2$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "simplicial-glue",
-          "params": {
-            "widgetId": "w-simplicial-glue",
-            "svgId": "simplicial-glue-svg",
-            "outputId": "simplicial-glue-out",
-            "title": "Glue a complex — the closure axiom under your cursor",
-            "hint": "click: vertices toggle, dashed edges glue, sector interiors fill (only when their boundary exists). Presets jump to a cycle, disk, wedge of circles, or bare vertices. Watch $\\chi = \\beta_0 - \\beta_1$ hold at every step",
-            "svgTitle": "A clickable hexagon-and-hub vertex set for building simplicial complexes, with live f-vector, Euler characteristic, and Betti numbers, enforcing downward closure"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-simplicial-glue"
+          "html": "<p>If we know the facets, we know the complex: its faces are the subsets of the facets. So the full triangle has only one facet, $123$. The empty triangle has the facets $12$, $13$ and $23$.</p>\n<p>From the list we can build a real shape. We place the points in space such that no two faces cross, and we fill in each face. The result is written $|K|$ and called the <strong>geometric realization</strong> of $K$. Enough dimensions are always available: we can put the points at the ends of the unit vectors of $\\mathbb R^n$.</p>\n<p>So a list of sets describes a space. The question of this chapter is: what can we read off from the list?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -57,7 +43,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -65,19 +59,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-faces"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -86,19 +72,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fvec\">\n<h2>2. The $f$-vector and the $h$-vector</h2>\n<p>For a $(d-1)$-dimensional simplicial complex $K$, the <strong>$f$-vector</strong>\n$$f(K) = (f_{-1}, f_0, f_1, \\ldots, f_{d-1}), \\qquad f_k = \\#\\{k\\text{-faces of }K\\}.$$\nWe always set $f_{-1} = 1$, counting the empty face. The <strong>Euler characteristic</strong> is the alternating sum\n$$\\chi(K) = \\sum_{k=0}^{d-1} (-1)^k f_k = f_0 - f_1 + f_2 - \\cdots,$$\nand equals the topological Euler characteristic of the geometric realization $|K|$.</p>\n\n<h3>The $h$-vector</h3>\n<p>Define $h(K) = (h_0, h_1, \\ldots, h_d)$ by the polynomial identity\n$$\\sum_{k=0}^{d} h_k\\, t^{d-k} \\;=\\; \\sum_{k=0}^{d} f_{k-1}\\, (t-1)^{d-k}.$$\nEquivalently, expand and read off coefficients:\n$$h_k \\;=\\; \\sum_{i=0}^{k} (-1)^{k-i}\\binom{d-i}{k-i}\\, f_{i-1}.$$\nThe $h$-vector and $f$-vector encode the same data, but the $h$-side often has signs and integers that the $f$-side does not. The total $\\sum h_k = f_{d-1}$ (the number of facets when $K$ is pure).</p>\n\n<div class=\"note\"><strong>Dehn–Sommerville (simplicial polytopes / spheres).</strong> If $K$ is the boundary complex of a simplicial $d$-polytope (or, more generally, a simplicial $(d-1)$-sphere), then\n$$h_k = h_{d-k}, \\qquad k = 0, 1, \\ldots, d.$$\nThis is a strong constraint on $f$-vectors: out of the $d$ free numbers $f_0, \\ldots, f_{d-1}$, only roughly $d/2$ are independent. Stanley's $g$-theorem (1980) — proving McMullen's 1971 $g$-conjecture for simplicial polytopes — gives a complete characterization of the $h$-vectors (equivalently $f$-vectors) of simplicial polytopes. (The Upper Bound Theorem of McMullen 1970 / Stanley 1975 is a separate, weaker bound. Adiprasito 2018 extended the $g$-conjecture to all simplicial spheres.)</p></div>\n\n"
+          "html": "<section id=\"fvec\">\n<h2>2. Counting faces</h2>\n<p>Let $f_k$ be the number of faces of dimension $k$. So $f_0$ is the number of vertices, $f_1$ the number of edges, and $f_2$ the number of triangles. We also put $f_{-1}=1$ for the empty face. The list of all these numbers is the <strong>$f$-vector</strong>. The <strong>Euler characteristic</strong> is</p>\n<p style=\"text-align:center\">$\\displaystyle \\chi(K)=f_0-f_1+f_2-f_3+\\cdots$</p>\n<p>For the surface of an octahedron we have $6-12+8=2$. For every way to build a sphere from triangles the result is $2$.</p>\n<p>There is a second list, which looks strange at first, but is often easier to understand. Let $d$ be the largest number of points in a face. The <strong>$h$-vector</strong> $(h_0,\\dots,h_d)$ is given by</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{k=0}^dh_kt^k=\\sum_{k=0}^df_{k-1}\\,t^k(1-t)^{d-k}.$</p>\n<p>Nobody calculates like this by hand. Stanley found a simple scheme with differences. Write ones on the left side of a triangle and the numbers $f_0,f_1,\\dots$ on the right side. Each number inside is the one to its upper right minus the one to its upper left. The last row is $h$. The figure shows it for $d=3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-complexes-combinatorial-fh",
+          "slug": "simplex-planes",
           "params": {
-            "widgetId": "w-fh",
-            "title": "$f \\to h$ converter",
-            "hint": "pick a complex and read the $h$-vector — Dehn–Sommerville is the symmetry test",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"fh-pick\">complex</label>\n    <select id=\"fh-pick\">\n      <option value=\"bd-tetra\">Boundary $\\partial\\Delta^3$ (tetrahedron, 2-sphere)</option>\n      <option value=\"bd-octa\" selected>Boundary $\\partial(\\text{octahedron})$ (2-sphere)</option>\n      <option value=\"bd-icos\">Boundary $\\partial(\\text{icosahedron})$ (2-sphere)</option>\n      <option value=\"bd-4simplex\">Boundary $\\partial\\Delta^4$ (3-sphere)</option>\n      <option value=\"cross-3\">Cross-polytope $\\beta_3$ boundary (2-sphere)</option>\n      <option value=\"bow-tie\">Bow-tie (2 triangles glued at a vertex)</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"fh-out\"></div>\n  <div class=\"small\">The bow-tie is not a sphere — its $h$-vector visibly fails $h_k = h_{d-k}$, illustrating that Dehn–Sommerville is a <em>diagnostic</em> for \"is this a simplicial sphere?\".</div>",
-            "sectionComment": "============================ widget 2: f to h converter ============================",
-            "bodyScript": "  const sel = $('#fh-pick'), out = $('#fh-out');\n  // each entry: { d: dim+1 (number of h entries), f: f-vector [f_0, f_1, ...] }\n  const data = {\n    'bd-tetra': { name:'∂Δ³ (4 vertices, 4 facets)', d:3, f:[4,6,4] },\n    'bd-octa':  { name:'∂(octahedron) (6 vertices, 8 facets)', d:3, f:[6,12,8] },\n    'bd-icos':  { name:'∂(icosahedron) (12 vertices, 30 edges, 20 facets)', d:3, f:[12,30,20] },\n    'bd-4simplex': { name:'∂Δ⁴ (5 vertices, 10 edges, 10 triangles, 5 tets)', d:4, f:[5,10,10,5] },\n    'cross-3':  { name:'cross-polytope β₃ boundary (6 vertices, 12 edges, 8 facets)', d:3, f:[6,12,8] },\n    'bow-tie':  { name:'bow-tie: two triangles sharing a vertex', d:3, f:[5,6,2] }\n  };\n  function fToH(d, fvec){\n    // f_{-1} = 1 prepended; want h such that sum h_k t^{d-k} = sum f_{i-1} (t-1)^{d-i+1?}\n    // Use formula h_k = sum_{i=0..k} (-1)^{k-i} C(d-i, k-i) f_{i-1}, i=0..k where f_{-1}=1.\n    const fAug = [1, ...fvec]; // index by i: fAug[i] = f_{i-1}\n    const h = [];\n    for(let k=0; k<=d; k++){\n      let s = 0;\n      for(let i=0; i<=k; i++){\n        const sign = ((k-i)%2===0)?1:-1;\n        const binom = binomial(d - i, k - i);\n        s += sign * binom * fAug[i];\n      }\n      h.push(s);\n    }\n    return h;\n  }\n  function binomial(n,k){\n    if(k<0||k>n) return 0;\n    if(k===0||k===n) return 1;\n    let r = 1;\n    for(let i=1;i<=k;i++){ r = r*(n-i+1)/i; }\n    return Math.round(r);\n  }\n  function chi(fvec){\n    return fvec.reduce((s,x,i)=> s + ((-1)**i)*x, 0);\n  }\n  function render(){\n    const key = sel.value;\n    const o = data[key];\n    const h = fToH(o.d, o.f);\n    const sym = h.every((v,k)=>v===h[o.d-k]);\n    const lines = [];\n    lines.push(o.name);\n    lines.push(`dim K   = ${o.d - 1}`);\n    lines.push(`f-vector = (${o.f.join(', ')})       (Euler χ = ${chi(o.f)})`);\n    lines.push(`h-vector = (${h.join(', ')})        sum h = ${h.reduce((s,x)=>s+x,0)}`);\n    lines.push(`Dehn–Sommerville test  h_k = h_{d-k} : ${sym ? '✓ symmetric (consistent with simplicial sphere)' : '✗ not symmetric — NOT a simplicial sphere'}`);\n    out.textContent = lines.join('\\n');\n  }\n  sel.addEventListener('change', render);\n  render();"
+            "widgetId": "w-sc-numbers",
+            "title": "From f to h",
+            "hint": "the yellow numbers are yours; not every choice belongs to a complex",
+            "figure": "numbers",
+            "controls": "<div class=\"row\"><label for=\"nu-v\">vertices</label><input id=\"nu-v\" type=\"range\" min=\"3\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The number of vertices\"><span id=\"nu-v-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nu-e\">edges</label><input id=\"nu-e\" type=\"range\" min=\"3\" max=\"18\" step=\"1\" value=\"5\" aria-label=\"The number of edges\"><span id=\"nu-e-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nu-t\">triangles</label><input id=\"nu-t\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The number of triangles\"><span id=\"nu-t-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>From $h$ we can get $f$ back, so no information is lost. If we put $t=1$ in the formula, only the last term is left, and we see that $h_0+\\dots+h_d=f_{d-1}$. This is the number of faces with $d$ points.</p>\n<p>The octahedron has $h=(1,3,3,1)$, the same from both ends. This is no accident.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Dehn and Sommerville). If $|K|$ is a sphere of dimension $d-1$, then $h_k=h_{d-k}$ for all $k$.</div>\n<p>For $d=3$ we can see why. Each triangle has three edges, and on a sphere each edge lies in two triangles. So $2f_1=3f_2$. Together with $f_0-f_1+f_2=2$ this gives $f_1=3f_0-6$ and $f_2=2f_0-4$. So the number of vertices alone determines everything. If we put this in, we get $h=(1,f_0-3,f_0-3,1)$.</p>\n<p>In higher dimensions the first half of $h$ determines the rest. Which $h$-vectors really occur for the surface of a convex polytope whose faces are all simplices? McMullen guessed the answer in 1971. Billera and Lee, and Stanley, proved it in 1980. It is called the $g$-theorem. In 2018 Adiprasito gave a proof for all spheres.</p>"
         },
         {
           "type": "raw",
@@ -111,23 +108,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./simplicial-complexes-combinatorial.html#shell\">Simplicial complexes (combinatorial)</a> · Shellable and Cohen–Macaulay complexes</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fh"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -136,19 +129,60 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"realize\">\n<h2>3. Geometric realization and the nerve</h2>\n<p>The <strong>geometric realization</strong> of an abstract complex $K$ is the topological space $|K|$ obtained by gluing one standard $k$-simplex $\\Delta^k \\subset \\mathbb{R}^{k+1}$ for each $k$-face along the obvious face inclusions. Combinatorial homology of $K$ — chains generated by faces, boundary $\\partial\\sigma = \\sum (-1)^i \\sigma \\setminus \\{v_i\\}$ — agrees with the singular homology of $|K|$. So the combinatorial side computes $H_n(|K|;\\mathbb{Z})$.</p>\n\n<p>The other key way simplicial complexes appear in topology is via the <strong>nerve construction</strong>. Given a finite cover $\\mathcal{U} = \\{U_1, \\ldots, U_n\\}$ of a space $X$, the <em>nerve</em> $\\mathcal{N}(\\mathcal{U})$ is the abstract complex with vertex set $\\{1,\\ldots,n\\}$ and a face $\\sigma \\subseteq \\{1,\\ldots,n\\}$ exactly when $\\bigcap_{i\\in\\sigma} U_i \\neq \\emptyset$. This is downward-closed by construction (any subintersection of a non-empty intersection is non-empty).</p>\n\n<div class=\"note\"><strong>Nerve theorem (Borsuk / Leray).</strong> If $\\mathcal{U}$ is an open cover by sets each of whose finite intersections is empty or contractible — a so-called <em>good cover</em> — then the nerve $\\mathcal{N}(\\mathcal{U})$ has the homotopy type of $X$. So combinatorics on the cover recovers topology of the space, and that is what makes simplicial complexes a viable computational substitute for topological spaces.</div>\n\n<h3>Toy: nerve of a ball cover of points in the plane</h3>\n<p>Place a few points $x_1, \\ldots, x_n \\in \\mathbb{R}^2$ and let $U_i$ be the disk $B(x_i, r)$ of radius $r$. The nerve $\\mathcal{N}(r)$ has $\\sigma$ as a face iff the disks indexed by $\\sigma$ have a common point. As $r$ grows, more faces appear; at $r=0$ the nerve is just the vertices, and for $r \\gg \\max d(x_i, x_j)$ it is the full simplex $\\Delta^{n-1}$.</p>\n\n"
+          "html": "<section id=\"realize\">\n<h2>3. Pieces and holes</h2>\n<p>The Euler characteristic is a mixture. We now separate it into parts that have a meaning. We build a complex step by step and look at two numbers: the number of pieces, and the number of holes.</p>\n<p>Before each step, try to say what will change.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-complexes-combinatorial-nerve",
+          "slug": "simplex-planes",
           "params": {
-            "widgetId": "w-nerve",
-            "title": "Disk-cover nerve",
-            "hint": "slide $r$ to grow disks; the nerve at the bottom updates",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"nerve-r\">radius $r$</label>\n    <input type=\"range\" id=\"nerve-r\" min=\"0\" max=\"200\" step=\"1\" value=\"55\">\n    <span id=\"nerve-rv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">r = 0.55</span>\n  </div>\n  <svg id=\"nerve-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Disk-cover nerve</title></svg>\n  <div class=\"readout\" id=\"nerve-out\"></div>\n  <div class=\"small\">Top: points (yellow) and their $r$-disks (blue, semi-transparent). Bottom: the nerve, drawn as edges/triangles between point indices. Note: for disks in $\\mathbb{R}^2$, two disks intersect iff $\\|x_i-x_j\\| \\le 2r$ — but a triple intersects iff the three pairwise intersections share a point (non-trivial), so the displayed test is $\\bigcap B(x_i, r) \\neq \\emptyset$ checked geometrically.</div>",
-            "sectionComment": "============================ widget 3: disk-cover nerve ============================",
-            "bodyScript": "  const rIn = $('#nerve-r'), rv = $('#nerve-rv');\n  const svg = $('#nerve-svg'), out = $('#nerve-out');\n  // 5 points in viewBox top-half (cover area) -- coordinates chosen for interesting topology\n  const pts = [\n    [120, 80], [240, 50], [340,120], [200,150], [100,170]\n  ];\n  const N = pts.length;\n\n  function diskIntersect(idxs, r){\n    // are the disks at pts[idxs[*]] with radius r jointly non-empty?\n    // For 2 disks: distance <= 2r.\n    // For 3 disks in R^2: pairwise <= 2r AND the smallest enclosing circle of the centers <= r.\n    // For higher: we use a simple-and-correct method — sample a tiny grid in the bounding box.\n    if(idxs.length===1) return true;\n    if(idxs.length===2){\n      const [i,j]=idxs;\n      const d = Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1]);\n      return d <= 2*r + 1e-6;\n    }\n    // grid sample\n    let xMin=Infinity, xMax=-Infinity, yMin=Infinity, yMax=-Infinity;\n    for(const i of idxs){\n      xMin = Math.min(xMin, pts[i][0] - r); xMax = Math.max(xMax, pts[i][0] + r);\n      yMin = Math.min(yMin, pts[i][1] - r); yMax = Math.max(yMax, pts[i][1] + r);\n    }\n    const steps = 40;\n    for(let a=0; a<=steps; a++) for(let b=0; b<=steps; b++){\n      const x = xMin + (xMax-xMin)*a/steps;\n      const y = yMin + (yMax-yMin)*b/steps;\n      let ok = true;\n      for(const i of idxs){\n        if(Math.hypot(pts[i][0]-x, pts[i][1]-y) > r){ ok=false; break; }\n      }\n      if(ok) return true;\n    }\n    return false;\n  }\n\n  function render(){\n    const r = parseInt(rIn.value,10);\n    rv.textContent = `r = ${(r/100).toFixed(2)} · 100 px`;\n\n    svg.innerHTML='';\n    // disks\n    for(let i=0;i<N;i++){\n      svg.appendChild(SVG('circle',{cx:pts[i][0], cy:pts[i][1], r,\n        fill:'var(--blue)', 'fill-opacity':0.13, stroke:'var(--blue)', 'stroke-opacity':0.45}));\n    }\n    // points\n    for(let i=0;i<N;i++){\n      svg.appendChild(SVG('circle',{cx:pts[i][0], cy:pts[i][1], r:5, fill:'var(--yellow)', stroke:'var(--ink)', 'stroke-width':1}));\n      const t = SVG('text',{x:pts[i][0]+10, y:pts[i][1]-8,'font-size':12, fill:'var(--mute)'});\n      t.textContent = String(i);\n      svg.appendChild(t);\n    }\n\n    // compute faces\n    const faces = [];\n    function pset(arr, cb){\n      const n = arr.length;\n      for(let mask=1; mask<(1<<n); mask++){\n        const sub = [];\n        for(let k=0;k<n;k++) if(mask&(1<<k)) sub.push(arr[k]);\n        cb(sub);\n      }\n    }\n    pset([0,1,2,3,4], sub=>{\n      if(diskIntersect(sub, r)) faces.push(sub);\n    });\n    const fv = [0,0,0,0,0];\n    for(const f of faces) fv[f.length-1]++;\n\n    // bottom: nerve, drawn as 5 vertices on a horizontal line\n    const yN = 250;\n    const xC = 60, dx = (620-2*xC)/(N-1);\n    const npos = pts.map((_,i)=>[xC+i*dx, yN]);\n    // triangles\n    for(const f of faces){\n      if(f.length!==3) continue;\n      const ids = f;\n      const path = ids.map(i=>npos[i]).map(p=>p.join(',')).join(' ');\n      svg.appendChild(SVG('polygon',{points:path, fill:'var(--green)','fill-opacity':0.28, stroke:'none'}));\n    }\n    // 4-faces & 5-face: shade subtler\n    for(const f of faces){\n      if(f.length<4) continue;\n      const ids = f;\n      const path = ids.map(i=>npos[i]).map(p=>p.join(',')).join(' ');\n      svg.appendChild(SVG('polygon',{points:path, fill:'var(--violet)','fill-opacity':0.18, stroke:'none'}));\n    }\n    // edges\n    for(const f of faces){\n      if(f.length!==2) continue;\n      const [a,b]=f;\n      svg.appendChild(SVG('line',{x1:npos[a][0],y1:npos[a][1],x2:npos[b][0],y2:npos[b][1], stroke:'var(--blue)','stroke-width':2}));\n    }\n    // vertex labels at bottom\n    for(let i=0;i<N;i++){\n      svg.appendChild(SVG('circle',{cx:npos[i][0],cy:npos[i][1], r:9, fill:'var(--yellow)', stroke:'var(--ink)','stroke-width':1.5}));\n      const t = SVG('text',{x:npos[i][0],y:npos[i][1]+25,'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n      t.textContent = String(i);\n      svg.appendChild(t);\n    }\n    const lblTop = SVG('text',{x:310, y:24,'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    lblTop.textContent = 'point cloud + r-disks';\n    svg.appendChild(lblTop);\n    const lblBot = SVG('text',{x:310, y:298,'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    lblBot.textContent = `nerve  𝒩(𝒰_r) — f-vector (${fv.filter(x=>x>0).join(', ')})`;\n    svg.appendChild(lblBot);\n\n    out.textContent =\n      `radius r = ${(r/100).toFixed(2)} · 100 px\\n` +\n      `f-vector  = (${fv.filter(x=>x>0).join(', ')})\\n` +\n      `Euler χ  = ${fv.reduce((s,x,i)=> s + ((-1)**i)*x, 0)}\\n` +\n      `# faces  = ${faces.length}`;\n  }\n  rIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-sc-glue",
+            "title": "What does the next step change?",
+            "hint": "tap a dashed line to add an edge, tap inside a dashed triangle to fill it; a second tap takes it away",
+            "figure": "glue"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a new edge either joins two pieces or makes a hole, and a new triangle here always fills a hole. In each case $\\chi$ and “pieces minus holes” change in the same way. In our figure they are always equal.</p>\n<p>To say exactly what a hole is, we use linear algebra with the two numbers $0$ and $1$, where $1+1=0$. A <strong>$k$-chain</strong> is a set of faces of dimension $k$. We add two chains by keeping the faces that lie in exactly one of them. The <strong>boundary</strong> $\\partial$ of a face is the set of its faces with one point less, and the boundary of a chain is the sum. So the boundary of $12+23$ is $1+2+2+3=1+3$, the two ends of the path. A chain with boundary $0$ is a <strong>cycle</strong>. Each boundary is a cycle, but a cycle need not be a boundary. That is what we call a hole. The <strong>Betti number</strong></p>\n<p style=\"text-align:center\">$\\displaystyle b_k=(\\text{dimension of the space of }k\\text{-cycles})-(\\text{dimension of the space of boundaries of }(k+1)\\text{-chains})$</p>\n<p>counts the independent holes of dimension $k$. Here $b_0$ is the number of pieces, since each vertex is a cycle, and two vertices in the same piece differ by a boundary. And $b_1$ is the number of holes in our figure. For a sphere $b_2=1$: it encloses a cavity.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Euler and Poincaré). $\\chi(K)=b_0-b_1+b_2-\\cdots$.</div>\n<p><strong>Proof.</strong> Let $r_k$ be the rank of $\\partial$ on the $k$-chains. The $k$-cycles then have dimension $f_k-r_k$, and so $b_k=f_k-r_k-r_{k+1}$. In the alternating sum each $r_k$ occurs twice, with opposite signs. $\\square$</p>\n<p>We could use other numbers than $0$ and $1$. Then signs are needed, and sometimes the Betti numbers change. The alternating sum does not. How this works for all spaces is explained in <a href=\"./algebraic-topology.html#homology\">algebraic topology</a>. There one also sees that the holes depend only on the space $|K|$, not on the way it is divided into faces.</p>\n<h3>Which sets have a common point?</h3>\n<p>Here is another way to get a complex. Suppose that a shape is covered by some sets $U_1,\\dots,U_n$. We take one vertex for each set. Some vertices form a face if their sets have a common point. If four sets have a common point, then so do any three of them. So this is a complex. It is called the <strong>nerve</strong> of the cover.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "simplex-planes",
+          "params": {
+            "widgetId": "w-sc-discs",
+            "title": "The nerve of four discs",
+            "hint": "move the discs; yellow lines and triangles are the faces of the nerve",
+            "figure": "discs"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The nerve is a small list. The union of the discs is a set with infinitely many points. But they have the same pieces and holes:</p>\n<div class=\"ok\"><strong>Nerve theorem.</strong> Let finitely many closed convex sets in $\\mathbb R^n$ be given. Then their union and their nerve have the same Betti numbers.</div>\n<p>Even more is true. Each of the two can be deformed into the other one: they are homotopy equivalent. The same holds for open sets if each non-empty intersection of some of them can be contracted to a point. The idea goes back to Borsuk and Leray.</p>\n<p>The impossible goal was a case of this theorem of Helly: if finitely many convex sets in the plane are given, at least three, and any three of them have a common point, then all have one. <strong>Proof for four sets.</strong> For each set choose a point $p_i$ that lies in the three <em>others</em>. If one of the four points lies in the triangle of the other three, say $p_4$, then it lies in set $4$ as well, because $p_1,p_2,p_3$ lie there and the set is convex. So $p_4$ lies in all four sets. Otherwise the four points form a quadrilateral, and its two diagonals meet, say $p_1p_2$ and $p_3p_4$. The first diagonal lies in the sets $3$ and $4$, the second one in the sets $1$ and $2$. So the point where they meet lies in all four. $\\square$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "geometric-realization-nerve",
+          "html": "<div class=\"quiz\" data-concept=\"geometric-realization-nerve\"></div>"
         },
         {
           "type": "raw",
@@ -160,28 +194,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./simplicial-complexes-combinatorial.html#persistence\">Simplicial complexes (combinatorial)</a> · Persistent homology and Vietoris–Rips</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "geometric-realization-nerve",
-          "html": "<div class=\"quiz\" data-concept=\"geometric-realization-nerve\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-nerve"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -190,19 +215,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"shell\">\n<h2>4. Shellings and Cohen–Macaulay complexes</h2>\n<p>Call a pure $(d-1)$-complex $K$ <strong>shellable</strong> if its facets can be ordered $F_1, F_2, \\ldots, F_m$ so that for every $i \\ge 2$, the intersection\n$$F_i \\cap \\bigl(F_1 \\cup F_2 \\cup \\cdots \\cup F_{i-1}\\bigr) \\;=\\; \\text{a pure } (d-2)\\text{-subcomplex of } \\partial F_i.$$\nGeometrically: each new facet glues onto the previous union along a contractible-piece-of-its-boundary that is itself a union of codimension-$1$ faces. Boundaries of simplicial polytopes are shellable (Bruggesser–Mani 1971); shellings power inductive proofs about $h$-vectors.</p>\n\n<h3>Why shellability matters</h3>\n<p>A shelling decomposes the simplicial chain complex into manageable summands and leads directly to:</p>\n<ul>\n  <li><strong>Counting:</strong> if $K$ is shellable then $h_k$ counts facets $F_i$ whose <em>restriction</em> $\\mathcal{R}(F_i)$ has cardinality $k$ — so $h_k \\ge 0$.</li>\n  <li><strong>Homotopy type:</strong> a shellable pure $(d-1)$-complex is homotopy-equivalent to a wedge of $(d-1)$-spheres, with the number of spheres equal to $h_d$.</li>\n  <li><strong>Algebra:</strong> shellable $\\Rightarrow$ Cohen–Macaulay (over any field).</li>\n</ul>\n\n<p>A complex $K$ is <strong>Cohen–Macaulay (CM) over $k$</strong> if its Stanley–Reisner ring (next section) is Cohen–Macaulay as a graded $k$-algebra. Reisner's criterion (1976) gives a purely topological characterisation:</p>\n\n<div class=\"note\"><strong>Reisner's criterion.</strong> $K$ is Cohen–Macaulay over $k$ iff for every face $\\sigma \\in K$ (including $\\sigma = \\emptyset$), the reduced homology of the link\n$$\\operatorname{lk}_K(\\sigma) \\;=\\; \\{\\tau \\in K : \\sigma \\cap \\tau = \\emptyset,\\ \\sigma \\cup \\tau \\in K\\}$$\nsatisfies $\\widetilde{H}_i(\\operatorname{lk}_K(\\sigma); k) = 0$ for $i < \\dim\\operatorname{lk}_K(\\sigma)$. Spheres and balls are CM; complexes with \"wrong-dimensional holes in some link\" are not.</div>\n\n"
+          "html": "<section id=\"shell\">\n<h2>4. Gluing in a good order</h2>\n<p>We now build a complex from its facets, one after another. All facets shall have the same dimension $d-1$. Such a complex is called <strong>pure</strong>. We want that each new facet meets the earlier ones in a good way: in a union of some of its own faces of dimension $d-2$, and at least one. For triangles this means: in one, two or three whole edges, and in no lone corner besides.</p>\n<p>An order of the facets with this property is a <strong>shelling</strong>, and a complex that has one is called <strong>shellable</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-complexes-combinatorial-shell",
+          "slug": "simplex-planes",
           "params": {
-            "widgetId": "w-shell",
-            "title": "Shelling order",
-            "hint": "click facets in order; valid choices are highlighted",
-            "bodyMarkup": "  <svg id=\"shell-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Shelling order</title></svg>\n  <div class=\"row\">\n    <button id=\"shell-reset\">reset</button>\n    <button id=\"shell-test\">try a bad order</button>\n  </div>\n  <div class=\"readout\" id=\"shell-out\">click a facet (triangle) to begin a shelling</div>\n  <div class=\"small\">A small triangulated hexagonal disk with 6 triangular facets sharing a central vertex. Any order that always glues a new triangle along $\\ge 1$ of its edges to the current union is a valid shelling — Bruggesser–Mani says these always exist for boundaries of simplicial polytopes; the disk here is even <em>extendably</em> shellable.</div>",
-            "sectionComment": "============================ widget 4: shelling order ============================",
-            "bodyScript": "  const svg = $('#shell-svg'), out = $('#shell-out');\n  const btnReset = $('#shell-reset'), btnBad = $('#shell-test');\n  // hexagonal triangulation: vertex 0 = center, vertices 1..6 around\n  const cx0=310, cy0=160, R=110;\n  const verts = [[cx0,cy0]];\n  for(let k=0;k<6;k++){\n    const t = -Math.PI/2 + 2*Math.PI*k/6;\n    verts.push([cx0 + R*Math.cos(t), cy0 + R*Math.sin(t)]);\n  }\n  // 6 triangle facets\n  const facets = [\n    [0,1,2],[0,2,3],[0,3,4],[0,4,5],[0,5,6],[0,6,1]\n  ];\n  let order = []; // chosen indices\n  let badMode = false;\n\n  function edgesOf(facet){\n    const [a,b,c] = facet;\n    return [[a,b],[a,c],[b,c]].map(e=>e.sort((x,y)=>x-y).join('-'));\n  }\n  function unionOfFirst(k){\n    const eset = new Set();\n    for(let i=0;i<k;i++){\n      for(const e of edgesOf(facets[order[i]])) eset.add(e);\n    }\n    return eset;\n  }\n  function isShellingExtension(idx){\n    if(order.length===0) return true;\n    const prev = unionOfFirst(order.length);\n    const newFacet = facets[idx];\n    // intersection of newFacet's edges with prev edges\n    let shared = 0;\n    for(const e of edgesOf(newFacet)) if(prev.has(e)) shared++;\n    return shared >= 1; // disk-shelling rule: each new triangle glues along ≥1 edge\n  }\n  function render(){\n    svg.innerHTML='';\n    // facets\n    facets.forEach((f, idx)=>{\n      const used = order.includes(idx);\n      const orderPos = order.indexOf(idx);\n      const valid = !used && isShellingExtension(idx);\n      const color = used ? 'var(--green)' : (valid ? 'var(--yellow)' : (badMode ? 'var(--pink)' : 'var(--panel2)'));\n      const op = used ? 0.55 : (valid ? 0.30 : 0.45);\n      const pts = f.map(i=>verts[i]).map(p=>p.join(',')).join(' ');\n      const poly = SVG('polygon',{points:pts, fill:color, 'fill-opacity':op, stroke:'var(--ink)','stroke-width':1.3, style:'cursor:pointer'});\n      poly.addEventListener('click', ()=>{\n        if(used) return;\n        if(badMode || isShellingExtension(idx)){\n          order.push(idx); render();\n        }\n      });\n      svg.appendChild(poly);\n      // facet label at centroid\n      const cx = f.reduce((s,i)=>s+verts[i][0],0)/3;\n      const cy = f.reduce((s,i)=>s+verts[i][1],0)/3;\n      const t = SVG('text',{x:cx,y:cy+4,'text-anchor':'middle','font-size':14, fill:'var(--ink)','font-weight':600});\n      t.textContent = used ? `F_${orderPos+1}` : `${idx+1}`;\n      svg.appendChild(t);\n    });\n    // vertices\n    verts.forEach((p,i)=>{\n      svg.appendChild(SVG('circle',{cx:p[0],cy:p[1], r:6, fill:'var(--yellow)', stroke:'var(--ink)','stroke-width':1.4}));\n      const t = SVG('text',{x:p[0]+(i===0?12:(p[0]>cx0?14:-14)), y:p[1] + (i===0?-12:(p[1]>cy0?16:-10)), 'text-anchor':i===0?'start':(p[0]>cx0?'start':'end'),'font-size':11, fill:'var(--ink)'});\n      t.textContent = `v${i}`;\n      svg.appendChild(t);\n    });\n    if(order.length === facets.length){\n      out.textContent = `complete shelling: ${order.map(i=>i+1).join(' → ')}\\n` +\n        `each new triangle glued along ≥1 prior edge — valid shelling order`;\n    } else if(order.length === 0){\n      out.textContent = 'click a facet (yellow = valid first / next choice) to start a shelling';\n    } else {\n      const prev = unionOfFirst(order.length);\n      out.textContent =\n        `chosen: ${order.map(i=>i+1).join(' → ')}\\n` +\n        `# edges in current union = ${prev.size}\\n` +\n        `next valid facets (yellow): ${facets.map((_,i)=>i).filter(i=>!order.includes(i) && isShellingExtension(i)).map(i=>i+1).join(', ') || '(none — pick another)'}`;\n    }\n    if(badMode) out.textContent = 'bad-order mode: any facet may be added; pink ones break the shelling rule (try 1, 3: facet 3 meets facet 1 only at the centre vertex)\\n' + out.textContent;\n  }\n  btnReset.addEventListener('click', ()=>{ order=[]; badMode=false; btnBad.classList.remove('active'); render(); });\n  btnBad.addEventListener('click', ()=>{\n    badMode = !badMode;\n    btnBad.classList.toggle('active', badMode);\n    render();\n  });\n  render();"
+            "widgetId": "w-sc-order",
+            "title": "Which triangle may come next?",
+            "hint": "tap a triangle to glue it; tap a glued one to take it and all later ones away",
+            "figure": "order"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The numbers $1,3,3,0$ in the last line are the $h$-vector. The complex has $6$ vertices, $12$ edges and $7$ triangles, and the scheme of section 2 gives the same.</p>\n<div class=\"ok\"><strong>Theorem.</strong> In each shelling, $h_k$ is the number of facets that meet the earlier ones in exactly $k$ faces of dimension $d-2$. So all $h_k\\ge0$.</div>\n<p><strong>Proof.</strong> Let a new facet $F$ with $d$ points meet the earlier ones in $k$ such faces. Each of them is $F$ without one point. Let $R$ be the set of these $k$ points. A subset of $F$ is old if it misses some point of $R$. So the new faces are exactly the sets between $R$ and $F$. There are $\\binom{d-k}{j}$ of them with $k+j$ points. In the formula for $h$ they contribute</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{j=0}^{d-k}\\binom{d-k}jt^{k+j}(1-t)^{d-k-j}=t^k\\bigl(t+(1-t)\\bigr)^{d-k}=t^k.$</p>\n<p>So each facet adds $1$ to one number $h_k$. $\\square$</p>\n<p>What about holes? If a facet meets the earlier ones in fewer than $d$ faces, then it can be pushed in from the free side, and nothing changes. If it meets them in all $d$ faces, then it closes a cavity. So a shellable complex has $h_d$ holes of dimension $d-1$ and is otherwise like a point. The surface of each convex polytope with simplices as faces is shellable (Bruggesser and Mani 1971), and there $h_d=1$.</p>\n<h3>When is there no shelling?</h3>\n<p>Take two triangles that have only a corner in common, a bow tie. Then the second one is never allowed. The $h$-vector knows this: from $5$ vertices, $6$ edges and $2$ triangles we get $h=(1,2,-1,0)$, with a negative number.</p>\n<p>The bow tie has no hole. What is wrong is at the corner. To look closely at a face $F$ we take its <strong>link</strong>: all faces $G$ that have no point in common with $F$ such that $F\\cup G$ is again a face. The link of the middle corner of the bow tie consists of two separate edges. So it is in two pieces.</p>\n<p>A complex is called <strong>Cohen–Macaulay</strong> if each link is free of holes below its own dimension. This includes the link of the empty face, which is $K$ itself. For dimension $0$ this means here: a link of dimension at least $1$ must be in one piece. Each shellable complex is Cohen–Macaulay, and so is each complex whose space is a sphere or a ball. The bow tie is not.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "shellable-cohen-macaulay",
+          "html": "<div class=\"quiz\" data-concept=\"shellable-cohen-macaulay\"></div>"
         },
         {
           "type": "raw",
@@ -213,25 +257,12 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./commutative-algebra.html#noetherian\">Noetherian rings and Hilbert basis</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "shellable-cohen-macaulay",
-          "html": "<div class=\"quiz\" data-concept=\"shellable-cohen-macaulay\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-shell"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -240,19 +271,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"stanley-reisner\">\n<h2>5. The Stanley–Reisner ring</h2>\n<p>To a simplicial complex $K$ on vertex set $V = \\{1,\\ldots,n\\}$ associate the polynomial ring $S = k[x_1, \\ldots, x_n]$ and the <strong>Stanley–Reisner ideal</strong>\n$$I_K \\;=\\; \\bigl(\\,x_{i_1} x_{i_2} \\cdots x_{i_r} \\;:\\; \\{i_1,\\ldots,i_r\\} \\notin K\\,\\bigr) \\;\\subset\\; S.$$\nThat is, $I_K$ is generated by the squarefree monomials whose support is a <em>non-face</em> of $K$. The <strong>Stanley–Reisner ring</strong> is the quotient\n$$k[K] \\;=\\; S / I_K.$$\nA monomial $x^{a}$ survives in $k[K]$ iff its support $\\{i : a_i > 0\\}$ is a face of $K$. So the squarefree monomials in $k[K]$ are in bijection with the faces of $K$, and graded vector-space-dimensions of $k[K]$ refine the $f$-vector.</p>\n\n<div class=\"note\"><strong>The bridge.</strong> Every squarefree monomial ideal is the Stanley–Reisner ideal of a unique simplicial complex, and vice versa. So <em>combinatorics of finite set systems</em> $\\leftrightarrow$ <em>commutative algebra of squarefree monomial ideals</em>: every theorem proved on one side translates. Cohen–Macaulay, Gorenstein, and Buchsbaum properties of $k[K]$ become topological conditions on $K$ (Reisner, Stanley).</div>\n\n<h3>Reading the ring off small complexes</h3>\n<table class=\"plain\">\n<thead><tr><th>$K$ on $\\{1,2,3\\}$</th><th>non-faces</th><th>$I_K$</th><th>$k[K]$</th></tr></thead>\n<tbody>\n<tr><td>$\\{\\emptyset, 1, 2, 3\\}$ (3 isolated points)</td><td>$\\{12, 13, 23, 123\\}$</td><td>$(x_1x_2, x_1x_3, x_2x_3)$</td><td>$k[x_1,x_2,x_3]/(\\text{products})$</td></tr>\n<tr><td>$\\partial\\Delta^2$ (boundary of triangle)</td><td>$\\{123\\}$</td><td>$(x_1x_2x_3)$</td><td>$k[x_1,x_2,x_3]/(x_1x_2x_3)$</td></tr>\n<tr><td>$\\Delta^2$ (full triangle)</td><td>$\\emptyset$</td><td>$(0)$</td><td>$k[x_1,x_2,x_3]$</td></tr>\n<tr><td>two edges $\\{12, 23\\}$</td><td>$\\{13, 123\\}$</td><td>$(x_1x_3)$ &nbsp;<span class=\"small\">($x_1x_2x_3$ already in this ideal, so redundant)</span></td><td>$k[x_1,x_2,x_3]/(x_1x_3)$</td></tr>\n</tbody>\n</table>\n\n"
+          "html": "<section id=\"stanley-reisner\">\n<h2>5. A ring made from a complex</h2>\n<p>Now we turn a complex into algebra. For each vertex $i$ we take a variable $x_i$, with coefficients in a field. We calculate with polynomials as usual, but with one new rule:</p>\n<p style=\"text-align:center\">a product of variables is $0$ if its vertices do not form a face.</p>\n<p>In the words of <a href=\"./commutative-algebra.html#ideals\">commutative algebra</a>: let $I_K$ be the ideal that is generated by the products $x_{i_1}\\cdots x_{i_r}$ for which $\\{i_1,\\dots,i_r\\}$ is not a face. The <strong>Stanley–Reisner ring</strong> is the quotient</p>\n<p style=\"text-align:center\">$\\displaystyle k[K]=k[x_1,\\dots,x_n]/I_K.$</p>\n<p>As generators we only need the smallest sets that are not faces. In the figure we see all monomials of one degree in three variables. The figure is at the same time a picture of the complex: powers of $x_1$ stand at corner $1$, products of $x_1$ and $x_2$ on the side $12$, and products of all three inside.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-complexes-combinatorial-sr",
+          "slug": "simplex-planes",
           "params": {
-            "widgetId": "w-sr",
-            "title": "Stanley–Reisner ring of $K$",
-            "hint": "pick facets to see $I_K$ and the surviving squarefree monomials",
-            "bodyMarkup": "  <div class=\"row\">\n    <button class=\"active\" data-fac=\"1\">{1}</button>\n    <button class=\"active\" data-fac=\"2\">{2}</button>\n    <button class=\"active\" data-fac=\"3\">{3}</button>\n    <button class=\"active\" data-fac=\"4\">{4}</button>\n    <button data-fac=\"12\">{1,2}</button>\n    <button class=\"active\" data-fac=\"13\">{1,3}</button>\n    <button data-fac=\"14\">{1,4}</button>\n    <button class=\"active\" data-fac=\"23\">{2,3}</button>\n    <button data-fac=\"24\">{2,4}</button>\n    <button data-fac=\"34\">{3,4}</button>\n    <button data-fac=\"123\">{1,2,3}</button>\n    <button data-fac=\"124\">{1,2,4}</button>\n    <button data-fac=\"134\">{1,3,4}</button>\n    <button data-fac=\"234\">{2,3,4}</button>\n    <button data-fac=\"1234\">{1,2,3,4}</button>\n  </div>\n  <div class=\"readout\" id=\"sr-out\"></div>\n  <div class=\"small\">Click any subset of $\\{1,2,3,4\\}$ to toggle it as a facet. Vertices are required (the four singleton buttons are forced active). Generators of $I_K$ are the <em>minimal</em> non-faces — every non-face is a multiple of one of these.</div>",
-            "sectionComment": "============================ widget 5: Stanley-Reisner ring ============================",
-            "bodyScript": "  const out = $('#sr-out');\n  const buttons = $$('#w-sr button[data-fac]');\n  // singletons {1..4} always active\n  const required = new Set(['1','2','3','4']);\n  buttons.forEach(b=>{\n    if(required.has(b.dataset.fac)){\n      b.classList.add('active');\n      b.disabled = true;\n    }\n    b.addEventListener('click', ()=>{\n      if(required.has(b.dataset.fac)) return;\n      b.classList.toggle('active');\n      render();\n    });\n  });\n\n  function activeFacets(){\n    return buttons.filter(b=>b.classList.contains('active')).map(b=>b.dataset.fac);\n  }\n  function downwardClose(facets){\n    const set = new Set();\n    for(const f of facets){\n      const arr = f.split('');\n      const n = arr.length;\n      for(let mask=1; mask<(1<<n); mask++){\n        const sub = [];\n        for(let i=0;i<n;i++) if(mask&(1<<i)) sub.push(arr[i]);\n        set.add(sub.sort().join(''));\n      }\n    }\n    return set;\n  }\n  function allNonempty(){\n    const arr = ['1','2','3','4'];\n    const out = [];\n    for(let mask=1; mask<(1<<4); mask++){\n      const sub = [];\n      for(let i=0;i<4;i++) if(mask&(1<<i)) sub.push(arr[i]);\n      out.push(sub.join(''));\n    }\n    return out;\n  }\n  function minimalNonFaces(faces){\n    const all = allNonempty();\n    const nonFaces = all.filter(s=>!faces.has(s));\n    // minimal: no proper subset is also a non-face\n    const minimal = [];\n    for(const nf of nonFaces){\n      let isMin = true;\n      const arr = nf.split('');\n      const n = arr.length;\n      for(let mask=1; mask<(1<<n)-1; mask++){\n        const sub = [];\n        for(let i=0;i<n;i++) if(mask&(1<<i)) sub.push(arr[i]);\n        if(sub.length===0) continue;\n        if(nonFaces.includes(sub.sort().join(''))){ isMin=false; break; }\n      }\n      if(isMin) minimal.push(nf);\n    }\n    return minimal;\n  }\n  function monString(s){\n    if(s.length===0) return '1';\n    return s.split('').map(c=>'x_'+c).join('');\n  }\n  function render(){\n    const facets = activeFacets();\n    const faces = downwardClose(facets);\n    const minNF = minimalNonFaces(faces);\n    const lines = [];\n    lines.push(`facets: ${facets.map(f=>'{'+f.split('').join(',')+'}').join(', ')}`);\n    lines.push(`# faces (incl. ∅) = ${faces.size + 1}`);\n    if(minNF.length === 0){\n      lines.push(`I_K = (0)        (K = full simplex Δ³, so k[K] = k[x_1,...,x_4])`);\n    } else {\n      lines.push(`minimal non-faces: ${minNF.map(s=>'{'+s.split('').join(',')+'}').join(', ')}`);\n      lines.push(`I_K = (${minNF.map(monString).join(', ')})`);\n    }\n    lines.push(`k[K] = k[x_1,x_2,x_3,x_4] / I_K`);\n    // dim = 1 + dim K\n    let dimK = -1;\n    for(const f of faces){ if(f.length-1>dimK) dimK = f.length-1; }\n    lines.push(`Krull dim k[K] = 1 + dim K = ${dimK + 1}`);\n    out.textContent = lines.join('\\n');\n  }\n  render();"
+            "widgetId": "w-sc-ring",
+            "title": "Which monomials are zero?",
+            "hint": "tap a face below the triangle to change the complex; green points are not zero, crosses are zero",
+            "figure": "ring",
+            "controls": "<div class=\"row\"><label for=\"mo-d\">degree</label><input id=\"mo-d\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The degree\"><span id=\"mo-d-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So a monomial is not zero exactly if the variables that occur in it form a face. These monomials are a basis of the ring. For each face with $k$ points there are $\\binom{m-1}{k-1}$ monomials of degree $m$ in which exactly its variables occur. In degree $m\\ge1$ we have in total</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{k\\ge1}f_{k-1}\\binom{m-1}{k-1}$</p>\n<p>basis elements. The size of the ring is known if we know the $f$-vector. For the empty triangle this is $3+3(m-1)=3m$.</p>\n<p>And the $h$-vector? We put all degrees into one power series. The powers of one variable that really contain it give $t+t^2+\\dots=\\frac t{1-t}$. So a face with $k$ points gives $\\bigl(\\frac t{1-t}\\bigr)^k$, and the sum over all faces is</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{k=0}^df_{k-1}\\Bigl(\\frac t{1-t}\\Bigr)^k=\\frac{h_0+h_1t+\\dots+h_dt^d}{(1-t)^d}.$</p>\n<p>This explains the strange definition: $h$ is what remains in the numerator.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Reisner 1976). The ring $k[K]$ is Cohen–Macaulay in the sense of algebra exactly if $K$ is Cohen–Macaulay in the sense of section 4, with holes counted over the field $k$.</div>\n<p>In algebra this property says, roughly, that the ring is like a polynomial ring in $d$ variables with a finite part on top. This finite part has the sizes $h_0,h_1,\\dots,h_d$. In 1975 Stanley used this to show that among all spheres with the same dimension and number of vertices certain polytopes have the largest numbers of faces. So a question about counting was answered with rings.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "stanley-reisner-ring",
+          "html": "<div class=\"quiz\" data-concept=\"stanley-reisner-ring\"></div>"
         },
         {
           "type": "raw",
@@ -263,25 +314,12 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./commutative-algebra.html#ideals\">Ideals and quotient rings</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "stanley-reisner-ring",
-          "html": "<div class=\"quiz\" data-concept=\"stanley-reisner-ring\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sr"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -290,19 +328,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"persistence\">\n<h2>6. Persistent homology</h2>\n<p>Suppose $X = \\{x_1, \\ldots, x_n\\} \\subset \\mathbb{R}^d$ is a finite point cloud — a noisy sample from some shape. We want a topological invariant that is robust to noise. The trick: don't pick a single complex, pick a family.</p>\n\n<p>The <strong>Vietoris–Rips complex</strong> at scale $r \\ge 0$ is\n$$\\mathrm{VR}_r(X) \\;=\\; \\bigl\\{\\sigma \\subseteq X : \\mathrm{diam}(\\sigma) \\le 2r\\bigr\\},$$\ni.e. a face is included whenever its vertices are pairwise within $2r$. As $r$ grows, faces are only added: $r \\le r' \\Rightarrow \\mathrm{VR}_r(X) \\subseteq \\mathrm{VR}_{r'}(X)$. This nested sequence is a <strong>filtration</strong>.</p>\n\n<p>Apply $H_k(-;k)$ to the filtration. You get a sequence of vector spaces with linear maps,\n$$H_k(\\mathrm{VR}_{r_0}) \\to H_k(\\mathrm{VR}_{r_1}) \\to \\cdots \\to H_k(\\mathrm{VR}_{r_m}),$$\ncalled a <em>persistence module</em>. By a structure theorem for finitely-generated graded modules over $k[t]$ (analog of Smith normal form), it decomposes uniquely up to isomorphism as\n$$\\bigoplus_i k[t](-b_i)\\Big/\\bigl(t^{d_i - b_i}\\bigr),$$\neach summand a \"bar\" born at scale $b_i$ and dying at $d_i$. The <strong>barcode</strong> is the multiset of bars; long bars are stable features, short bars are noise.</p>\n\n<div class=\"note\"><strong>Stability.</strong> The barcode is Lipschitz in the input under bottleneck distance: a small perturbation of $X$ moves bars by at most that perturbation (Cohen-Steiner–Edelsbrunner–Harer). This is what justifies persistence as a <em>statistic</em>: it is robust to sampling noise in a precise quantitative sense.</div>\n\n<h3>Toy: persistence of points sampled near a circle</h3>\n<p>Below, eight points lie roughly on a circle of radius $\\approx 80$ px. Slide the radius $r$ to grow the Rips complex. The two interesting events are: (a) somewhere around $r \\approx 30$, all the small edges fire and an $H_1$-bar (the loop) is born; (b) around $r \\approx 70$, triangles fill the loop in and $H_1$ dies.</p>\n\n"
+          "html": "<section id=\"persistence\">\n<h2>6. The shape of a cloud of points</h2>\n<p>Suppose that we have measured some points, and we believe that they lie near a circle. The points themselves have no hole. We have to connect them first, but how far should we reach?</p>\n<p>Choose a number $s\\ge0$. The <strong>Vietoris–Rips complex</strong> at the scale $s$ has as faces all sets of points in which any two have a distance of at most $s$. (Some books use $2s$ here.) So we must only look at pairs. If $s$ is small, all points are alone. If $s$ is large, there is only one big simplex. Neither says much.</p>\n<p>The idea is not to choose. We let $s$ grow and watch each hole: when does it appear, and when is it filled? We draw a <strong>bar</strong> from the first scale to the second one. For the pieces we do the same. The collection of bars is called the <strong>barcode</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "simplicial-complexes-combinatorial-persistence",
+          "slug": "simplex-planes",
           "params": {
-            "widgetId": "w-pers",
-            "title": "Vietoris–Rips persistence",
-            "hint": "slide $r$ to fire faces; the $H_1$ bar tracks the loop",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"pers-r\">scale $r$</label>\n    <input type=\"range\" id=\"pers-r\" min=\"0\" max=\"120\" step=\"1\" value=\"32\">\n    <span id=\"pers-rv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">r = 32</span>\n  </div>\n  <svg id=\"pers-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Vietoris–Rips persistence</title></svg>\n  <div class=\"readout\" id=\"pers-out\"></div>\n  <div class=\"small\">$H_0$ (components) and $H_1$ (loops) computed from the simplicial chain complex of $\\mathrm{VR}_r(X)$ over $\\mathbb{Z}/2$. The bar marker shows the persistent loop; you should see one long $H_1$-bar from roughly the moment edges close the loop until triangles fill it in.</div>",
-            "sectionComment": "============================ widget 6: VR persistence on circle ============================",
-            "bodyScript": "  const rIn = $('#pers-r'), rv = $('#pers-rv');\n  const svg = $('#pers-svg'), out = $('#pers-out');\n  const N = 8;\n  const cx0 = 200, cy0 = 160, R0 = 80;\n  // points roughly on a circle, with small noise\n  const pts = [];\n  const noise = [[ 4,-3],[-2, 5],[ 6, 1],[ 1, 6],[-5, 2],[-3,-4],[ 2,-5],[-1, 3]];\n  for(let i=0;i<N;i++){\n    const t = 2*Math.PI*i/N;\n    pts.push([cx0 + R0*Math.cos(t) + noise[i][0], cy0 + R0*Math.sin(t) + noise[i][1]]);\n  }\n  // pairwise distances\n  const D = Array.from({length:N},()=>Array(N).fill(0));\n  for(let i=0;i<N;i++) for(let j=0;j<N;j++) D[i][j] = Math.hypot(pts[i][0]-pts[j][0], pts[i][1]-pts[j][1]);\n\n  function rips(r){\n    const edges = [];\n    const tris = [];\n    for(let i=0;i<N;i++) for(let j=i+1;j<N;j++) if(D[i][j] <= 2*r) edges.push([i,j]);\n    for(let i=0;i<N;i++) for(let j=i+1;j<N;j++) for(let k=j+1;k<N;k++){\n      if(D[i][j] <= 2*r && D[i][k] <= 2*r && D[j][k] <= 2*r) tris.push([i,j,k]);\n    }\n    return {edges, tris};\n  }\n\n  // Compute H_0 and H_1 over F_2 by reduction\n  // H_0 = components count;  H_1 = (#edges) - (rank of boundary from 1-chains to 0-chains, restricted to cycles) - (rank of boundary from 2-chains)\n  // Simpler: dim H_0 = N - rank(d_1);  dim H_1 = (#edges) - rank(d_1) - rank(d_2)\n  function ranksF2(rows, cols){\n    // rows: matrix as array of bit-sets (Uint8Array per col? we'll use array of array of {col->1})\n    // We'll do col-reduction over F_2: each column is a Set of row-indices.\n    let r = 0;\n    const used = new Set();\n    const cols2 = cols.map(c=>new Set(c));\n    for(let c=0; c<cols2.length; c++){\n      let col = cols2[c];\n      // find pivot row not used\n      while(true){\n        let pivot = -1;\n        for(const i of col){ if(!used.has(i)) { pivot = pivot<0||i<pivot? i: pivot; } }\n        // actually we want any row not used; pick smallest for determinism\n        if(pivot<0) break;\n        used.add(pivot); r++;\n        // eliminate this pivot from other columns\n        for(let c2=c+1; c2<cols2.length; c2++){\n          if(cols2[c2].has(pivot)){\n            for(const i of col){\n              if(cols2[c2].has(i)) cols2[c2].delete(i); else cols2[c2].add(i);\n            }\n          }\n        }\n        break;\n      }\n    }\n    return r;\n  }\n  function homology(r){\n    const {edges, tris} = rips(r);\n    // d_1: each edge -> 2 vertex rows (over F_2 sum = symmetric diff)\n    const d1cols = edges.map(([i,j])=>[i,j]);\n    const d2cols = tris.map(([i,j,k])=>{\n      // boundary = (i,j)+(i,k)+(j,k) — represent as edges; need edge index\n    });\n    // build edge index\n    const eidx = new Map();\n    edges.forEach(([i,j],idx)=> eidx.set(i+','+j, idx));\n    const d2colsReal = tris.map(([i,j,k])=>{\n      return [eidx.get(i+','+j), eidx.get(i+','+k), eidx.get(j+','+k)];\n    });\n    const r1 = ranksF2(N, d1cols);\n    const r2 = ranksF2(edges.length, d2colsReal);\n    const H0 = N - r1;\n    const H1 = edges.length - r1 - r2;\n    return {H0, H1, edges, tris};\n  }\n\n  function render(){\n    const r = parseInt(rIn.value,10);\n    rv.textContent = `r = ${r}`;\n    const {H0, H1, edges, tris} = homology(r);\n\n    svg.innerHTML='';\n    // grayed disks\n    for(let i=0;i<N;i++){\n      svg.appendChild(SVG('circle',{cx:pts[i][0], cy:pts[i][1], r,\n        fill:'var(--blue)', 'fill-opacity':0.06, stroke:'var(--blue)','stroke-opacity':0.18}));\n    }\n    // triangles\n    for(const [i,j,k] of tris){\n      const path = [pts[i],pts[j],pts[k]].map(p=>p.join(',')).join(' ');\n      svg.appendChild(SVG('polygon',{points:path, fill:'var(--green)','fill-opacity':0.30, stroke:'none'}));\n    }\n    // edges\n    for(const [i,j] of edges){\n      svg.appendChild(SVG('line',{x1:pts[i][0],y1:pts[i][1],x2:pts[j][0],y2:pts[j][1], stroke:'var(--blue)','stroke-width':1.6}));\n    }\n    // points\n    for(let i=0;i<N;i++){\n      svg.appendChild(SVG('circle',{cx:pts[i][0], cy:pts[i][1], r:5, fill:'var(--yellow)', stroke:'var(--ink)','stroke-width':1}));\n    }\n\n    // sketch barcode panel on the right\n    const px = 380, py = 60, pw = 220, ph = 220;\n    svg.appendChild(SVG('rect',{x:px, y:py, width:pw, height:ph, fill:'var(--bg)', stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('text',{x:px+pw/2, y:py-8, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'})).textContent='barcode (this scale)';\n    // x-axis = scale\n    const xMap = (rr)=> px + 12 + (pw-24)*rr/120;\n    const xline = SVG('line',{x1:px+12, y1:py+ph-20, x2:px+pw-12, y2:py+ph-20, stroke:'var(--line)'});\n    svg.appendChild(xline);\n    const xt = SVG('text',{x:px+pw-12, y:py+ph-6, 'text-anchor':'end','font-size':10, fill:'var(--mute)'}); xt.textContent='r → 120'; svg.appendChild(xt);\n    // current scale marker\n    svg.appendChild(SVG('line',{x1:xMap(r), y1:py+10, x2:xMap(r), y2:py+ph-20, stroke:'var(--yellow)','stroke-width':1.2,'stroke-dasharray':'4 3'}));\n    // H_0 bar: from 0 to ~25 (approx point cloud diameter) one strong bar; show H_0 active count as a dim signal\n    // We just sketch the persistence diagram heuristically — readouts are exact.\n    // actual H1 birth-death heuristic: born around r=24 (first cycle when neighbors connect), dies when triangles fill in\n    const birthH1 = 26, deathH1 = 70;\n    if(true){\n      svg.appendChild(SVG('line',{x1:xMap(birthH1), y1:py+50, x2:xMap(deathH1), y2:py+50, stroke:'var(--pink)','stroke-width':4}));\n      const bt = SVG('text',{x:xMap(birthH1)-2, y:py+46,'text-anchor':'end','font-size':10, fill:'var(--pink)'});\n      bt.textContent='H₁ bar';\n      svg.appendChild(bt);\n    }\n    // H_0 bars: N births at r=0, deaths spread across early r\n    for(let i=0;i<N;i++){\n      const death = 22 + i*0.6;\n      svg.appendChild(SVG('line',{x1:xMap(0), y1:py+90+i*9, x2:xMap(death), y2:py+90+i*9, stroke:'var(--blue)','stroke-width':2}));\n    }\n    const h0t = SVG('text',{x:xMap(0)-2, y:py+90+4,'text-anchor':'end','font-size':10, fill:'var(--blue)'});\n    h0t.textContent='H₀';\n    svg.appendChild(h0t);\n\n    out.textContent =\n      `r = ${r}    # edges = ${edges.length}    # triangles = ${tris.length}\\n` +\n      `H_0(VR_r) = ${H0}    components remaining\\n` +\n      `H_1(VR_r) = ${H1}    independent loops at this scale\\n` +\n      `barcode summary (over the slider range): one long H_1 bar from ≈ ${birthH1} to ≈ ${deathH1} — that's the circle.`;\n  }\n  rIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-sc-scales",
+            "title": "At which scale is there a hole?",
+            "hint": "move the yellow point and the scale $s$; blue bars are pieces, pink bars are holes",
+            "figure": "scales",
+            "controls": "<div class=\"row\"><label for=\"sc-s\">$s$</label><input id=\"sc-s\" type=\"range\" min=\"0\" max=\"25\" step=\"1\" value=\"5\" aria-label=\"The scale s, in tenths\"><span id=\"sc-s-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A long bar shows a feature that is seen at many scales. Short bars often come from small errors in the data.</p>\n<p>Why is it clear which hole at a later scale is “the same” as an earlier one? For $s\\le s'$ the smaller complex lies in the larger one. So each cycle at the scale $s$ is also a cycle at the scale $s'$. This gives a linear map between the spaces of holes. For finitely many points there are only finitely many different complexes, and so we have a finite chain of linear maps</p>\n<p style=\"text-align:center\">$\\displaystyle H_0\\to H_1\\to\\dots\\to H_m.$</p>\n<p>(Here $H_i$ is the space of cycles modulo boundaries at the $i$-th scale, in one fixed dimension.) It is a theorem of linear algebra that we can choose bases of all these spaces such that each basis vector is sent to a basis vector or to $0$, and no two are sent to the same one. Then we follow each basis vector from its first scale to the scale at which it becomes $0$. These are the bars, and their number and their ends do not depend on the choice of the bases.</p>\n<p>The barcode does not react too strongly to errors:</p>\n<div class=\"ok\"><strong>Stability.</strong> If each point moves by at most $\\delta$, then we can match the bars of the old and of the new barcode such that both ends move by at most $2\\delta$. Only bars of length at most $4\\delta$ may stay without a partner.</div>\n<p>The number $2\\delta$ is there because a distance between two points can change by $2\\delta$. The first theorem of this kind is due to Cohen-Steiner, Edelsbrunner and Harer (2007). More about barcodes and data is in <a href=\"./topological-data-analysis.html#persistence\">topological data analysis</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "persistent-homology-combinatorial",
+          "html": "<div class=\"quiz\" data-concept=\"persistent-homology-combinatorial\"></div>"
         },
         {
           "type": "raw",
@@ -313,25 +371,12 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#complexes\">Chain complexes and homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "persistent-homology-combinatorial",
-          "html": "<div class=\"quiz\" data-concept=\"persistent-homology-combinatorial\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pers"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -340,7 +385,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Combinatorial simplicial complexes are the discrete shadow of algebraic-topology objects. Below: the standard places they surface.</p>\n\n<h3>Algebraic topology</h3>\n\n<p><a href=\"./algebraic-topology.html\">Algebraic topology</a> develops the topological side: simplicial homology agrees with singular homology for combinatorial complexes, and the Mayer–Vietoris and excision tools are the standard computational devices.</p>\n\n<h3>Simplicial sets and higher categories</h3>\n\n<p>A simplicial complex embeds into the category of <a href=\"./simplicial-sets-and-nerve.html\">simplicial sets</a>; the shift from \"complex\" to \"set\" replaces \"subset of vertices\" by \"labelled simplex\" — exactly what is needed to model nerves of categories and <a href=\"./infinity-categories.html#quasi-category\" data-auto-inline-link=\"1\" data-concept-id=\"quasi-category\" data-blurb=\"A quasi-category is a simplicial set in which every inner horn has at least one filler. The 1-simplices are &quot;morphisms,&quot; 2-simplices are &quot;homotopies between composites,&quot; and so on; composition is well-defined only up to higher homotopy.\">quasi-categories</a>.</p>\n\n<h3>Matroids and shellability</h3>\n\n<p><a href=\"./matroid-theory.html\">Matroid theory</a> contributes shellable complexes (the order complex of a geometric lattice is shellable); these provide the clean Cohen–Macaulay structure on Stanley–Reisner rings.</p>\n\n<h3>Spectral and graph-theoretic invariants</h3>\n\n<p><a href=\"./spectral-graph-theory.html\">Spectral graph theory</a> in higher dimensions becomes \"high-dimensional expansion\": the spectrum of the up-down random walk on a simplicial complex measures rapid mixing of high-dimensional structures (Kaufman–Mass, Alev–Lau).</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: high-dimensional expanders (HDX) and their connections to local-to-global theorems; tropical and matroidal complexes as carriers of Hodge-theoretic invariants (Adiprasito–Huh–Katz); discrete Morse theory and persistent homology in topological data analysis.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<p>From a simple list of sets we got numbers, holes, a ring and a barcode. Some ways to continue:</p>\n<ul>\n<li><a href=\"./algebraic-topology.html#homology\">Algebraic topology</a> finds the holes of spaces that are not given by a list.</li>\n<li><a href=\"./simplicial-sets-and-nerve.html\">Simplicial sets</a> are a more flexible kind of list, in which faces may also be folded together.</li>\n<li><a href=\"./matroid-theory.html#axioms\">Matroid theory</a> studies independent sets. They form a complex that is always shellable.</li>\n<li><a href=\"./topological-data-analysis.html\">Topological data analysis</a> uses barcodes for real data.</li>\n<li><a href=\"./homological.html#complexes\">Homological algebra</a> takes the maps $\\partial$ as its beginning and forgets the shapes.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -104,7 +104,7 @@ export const moved = (_mode, s, _id, _z) => s;
 export const nudged = (_mode, s, _id, _by, _up) => s;
 /** @param {Mode} _mode @param {ReturnType<typeof scene>} _sc @param {V} at @returns {V} */
 export const pointAt = (_mode, _sc, at) => at;
-export const describe = () => '';
+/** @param {Mode} _mode @param {State} _s */ export const describe = (_mode, _s) => '';
 
 const num = (/** @type {number} */ v, d = 2) => { const t = v.toFixed(d); return +t === 0 ? (0).toFixed(d) : t; };
 const same = (/** @type {number} */ u, /** @type {number} */ v) => Math.abs(u - v) < 1e-9;
