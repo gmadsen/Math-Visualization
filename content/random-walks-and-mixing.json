@@ -1,30 +1,41 @@
 {
   "topic": "random-walks-and-mixing",
   "title": "Random walks and mixing",
-  "hero": "<section class=\"hero\">\n  <h1>Random walks and mixing</h1>\n  <p class=\"sub\">Markov chains, stationary distributions, total-variation mixing, the spectral-gap bound on mixing time, the coupling method, and Markov-chain Monte Carlo. Every concept is paired with a small chain you can drive: step it, watch the empirical frequencies converge to $\\pi$, and read off the cost of forgetting where you started.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Random walks and mixing</h1>\n  <p class=\"sub\">How often must we shuffle a deck of cards? A shuffle is a random step from one order of the cards to another. After many steps the order at the beginning no longer matters. This page explains why, and it gives four ways to find out how many steps are enough.</p>\n</section>",
   "sections": [
     {
       "id": "markov",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"markov\">\n<h2>1. Markov chains and transition matrices</h2>\n\n<p>A <strong>(discrete-time, time-homogeneous) Markov chain</strong> on a state space $S$ is a stochastic process $(X_n)_{n\\ge 0}$ with the <em>memoryless</em> property\n$$\\mathbb{P}(X_{n+1}=y\\mid X_0,\\ldots,X_n)\\;=\\;\\mathbb{P}(X_{n+1}=y\\mid X_n)\\;=\\;P_{X_n,y}.$$\nConditional on the present, the past tells you nothing extra about the future. The numbers $P_{xy}$ assemble into a <strong>transition matrix</strong> $P\\in[0,1]^{S\\times S}$ which is <em>row-stochastic</em>: each row $P(x,\\cdot)$ is a probability distribution over next states, so $\\sum_y P_{xy}=1$.</p>\n\n<p>The $n$-step law is the matrix power: $\\mathbb{P}(X_n=y\\mid X_0=x)=(P^n)_{xy}$. The space of row-stochastic matrices is closed under multiplication (Chapman–Kolmogorov $P^{m+n}=P^m P^n$), so iterating the chain is just iterating $P$.</p>\n\n<div class=\"note\"><strong>Discrete vs.\\ continuous time.</strong> Replace $P^n$ by a one-parameter semigroup $P_t=e^{tQ}$ with infinitesimal generator $Q$ (rates instead of probabilities) and you get a continuous-time chain. The phenomenology — stationary distributions, mixing, ergodicity — is parallel; we'll work in discrete time.</div>\n\n<p><strong>Worked example: a 4-state graph walk.</strong> On a graph $G=(V,E)$ the simple random walk steps from $x$ to a uniformly random neighbour: $P_{xy}=\\mathbb{1}[xy\\in E]/d_x$. The widget below lets you step a chip on a small graph and watches the running visit-frequency.</p>\n\n"
+          "html": "<section id=\"markov\">\n<h2>1. A walker who forgets</h2>\n<p>A walker stands at one of five places. At each step the walker takes one of the paths there, all with the same probability. We know the start, but we do not see the steps. Where is the walker after $n$ steps?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "random-walks-graph-step",
+          "slug": "walk-planes",
           "params": {
-            "widgetId": "w-walk-step",
-            "title": "Random walk on a small graph",
-            "hint": "step the chip · running counts converge to $\\pi_i\\propto d_i$",
-            "bodyMarkup": "  <svg id=\"walk-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Random walk stepper on a 4-node graph</title></svg>\n  <div class=\"row\">\n    <button id=\"walk-step\">step</button>\n    <button id=\"walk-step10\">×10</button>\n    <button id=\"walk-step100\">×100</button>\n    <button id=\"walk-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"walk-out\"></div>",
-            "sectionComment": "§1 — random walk stepper on a 4-node graph",
-            "bodyScript": "  const svg=$('#walk-svg'), out=$('#walk-out');\n  const pos=[[160,160],[360,80],[560,160],[360,260]];\n  const edges=[[0,1],[1,2],[2,3],[3,0],[1,3]];\n  const labels=['A','B','C','D'];\n  const N=4;\n  const adj=Array.from({length:N},()=>[]);\n  for(const [a,b] of edges){ adj[a].push(b); adj[b].push(a); }\n  const deg=adj.map(l=>l.length);\n  const totDeg=deg.reduce((a,b)=>a+b,0);\n  const pi=deg.map(d=>d/totDeg);\n  let state=0, counts=[1,0,0,0];\n  function step(){\n    const ns=adj[state];\n    state = ns[Math.floor(Math.random()*ns.length)];\n    counts[state]++;\n  }\n  function draw(){\n    svg.innerHTML='';\n    // edges\n    for(const [a,b] of edges){\n      svg.appendChild(SVG('line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1],\n        stroke:'var(--line)','stroke-width':1.6}));\n    }\n    // bars below each node\n    const total=counts.reduce((a,b)=>a+b,0);\n    const emp=counts.map(c=>c/total);\n    for(let i=0;i<N;i++){\n      const cur=(state===i);\n      svg.appendChild(SVG('circle',{cx:pos[i][0],cy:pos[i][1],r:cur?28:22,\n        fill:cur?'var(--yellow)':'var(--panel2)',stroke:cur?'var(--yellow)':'var(--blue)','stroke-width':2}));\n      const t=SVG('text',{x:pos[i][0],y:pos[i][1]+5,'text-anchor':'middle',\n        'font-size':16,fill:cur?'var(--on-accent)':'var(--ink)','font-weight':600});\n      t.textContent=labels[i]; svg.appendChild(t);\n      // empirical freq label\n      const lf=SVG('text',{x:pos[i][0],y:pos[i][1]+50,'text-anchor':'middle',\n        'font-size':11,fill:'var(--mute)'});\n      lf.textContent=`emp ${(emp[i]*100).toFixed(1)}% / π ${(pi[i]*100).toFixed(1)}%`;\n      svg.appendChild(lf);\n    }\n    // legend\n    const cap=SVG('text',{x:360,y:30,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    cap.textContent='simple random walk · stationary π_i ∝ d_i · A,C have degree 2; B,D have degree 3';\n    svg.appendChild(cap);\n    out.textContent =\n      `steps: ${total-1}, current state: ${labels[state]}\\n`+\n      `degrees: [${deg.join(', ')}], stationary π = [${pi.map(v=>v.toFixed(3)).join(', ')}]\\n`+\n      `empirical: [${emp.map(v=>v.toFixed(3)).join(', ')}]`;\n  }\n  $('#walk-step').addEventListener('click',()=>{step();draw();});\n  $('#walk-step10').addEventListener('click',()=>{for(let k=0;k<10;k++)step();draw();});\n  $('#walk-step100').addEventListener('click',()=>{for(let k=0;k<100;k++)step();draw();});\n  $('#walk-reset').addEventListener('click',()=>{state=0;counts=[1,0,0,0];draw();});\n  draw();"
+            "widgetId": "w-rw-spread",
+            "title": "Where can the walker be?",
+            "hint": "tap a place to start there, then take steps; the numbers are probabilities",
+            "figure": "spread",
+            "controls": "<div class=\"row\" id=\"sp-go\" role=\"group\" aria-label=\"Move the walker\"><button type=\"button\" data-v=\"step\">one step</button><button type=\"button\" data-v=\"back\">back to the start</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>To find the next probabilities we only need the present ones. How the walker came to a place does not matter.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $S$ be a finite set. A <strong>Markov chain</strong> on $S$ is a sequence of random elements $X_0,X_1,X_2,\\dots$ of $S$ for which there are numbers $P_{xy}$ with <p style=\"text-align:center\">$\\displaystyle \\mathbb P(X_{n+1}=y\\mid X_0=x_0,\\dots,X_{n-1}=x_{n-1},X_n=x)=P_{xy},$</p> whenever the condition has a positive probability. The elements of $S$ are the <strong>states</strong>, and $P$ is the <strong>transition matrix</strong>.</div>\n<p>The row of $P$ for the state $x$ contains the probabilities of the next state. So all entries are $\\ge0$, and each row has the sum $1$.</p>\n<p><strong>Example.</strong> For the walker in the figure the matrix is</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>\n<tbody>\n<tr><th>A</th><td>$0$</td><td>$\\frac12$</td><td>$\\frac12$</td><td>$0$</td><td>$0$</td></tr>\n<tr><th>B</th><td>$\\frac12$</td><td>$0$</td><td>$\\frac12$</td><td>$0$</td><td>$0$</td></tr>\n<tr><th>C</th><td>$\\frac13$</td><td>$\\frac13$</td><td>$0$</td><td>$\\frac13$</td><td>$0$</td></tr>\n<tr><th>D</th><td>$0$</td><td>$0$</td><td>$\\frac12$</td><td>$0$</td><td>$\\frac12$</td></tr>\n<tr><th>E</th><td>$0$</td><td>$0$</td><td>$0$</td><td>$1$</td><td>$0$</td></tr>\n</tbody></table>\n<p>In general, take a graph in which each point has at least one edge. The <strong>simple random walk</strong> on it goes from $x$ to each neighbour of $x$ with the probability $\\frac1{d_x}$. Here $d_x$, the <strong>degree</strong> of $x$, is the number of neighbours.</p>\n<p>We write a distribution on $S$ as a row vector $\\mu$ with the entries $\\mu(x)$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $X_0$ has the distribution $\\mu$, then $X_n$ has the distribution $\\mu P^n$. In particular, $(P^n)_{xy}$ is the probability to be at $y$ after $n$ steps from $x$.</div>\n<p><strong>Proof.</strong> Let $X_n$ have the distribution $\\mu_n$. To be at $y$, the chain must come from some state $x$, so $\\mathbb P(X_{n+1}=y)=\\sum_x\\mu_n(x)P_{xy}$. This is the entry of $\\mu_nP$ at $y$. So each step multiplies by $P$ from the right. $\\square$</p>\n<p><strong>Example.</strong> After a dry day the next day is dry with the probability $0.8$, and after a wet day it is wet with the probability $0.6$. So $P=\\begin{pmatrix}0.8&0.2\\\\0.4&0.6\\end{pmatrix}$. Today it is dry. The probability that the day after tomorrow is dry is $0.8\\cdot0.8+0.2\\cdot0.4=0.72$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -33,7 +44,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -41,23 +52,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./random-walks-and-mixing.html#stationary\">Random walks and mixing</a> · Stationary distributions</div>\n    <div><a href=\"./spectral-methods-data.html#pagerank\">Spectral methods for massive data sets</a> · PageRank</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-walk-step"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -66,23 +73,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"stationary\">\n<h2>2. Stationary distributions</h2>\n\n<p>A probability vector $\\pi$ on $S$ is <strong>stationary</strong> for $P$ if $\\pi P=\\pi$, i.e.\\ $\\pi$ is fixed by one step of the chain. Equivalently, $\\pi^\\top$ is a right eigenvector of $P^\\top$ with eigenvalue $1$. Every finite-state chain has at least one stationary $\\pi$ (Brouwer / Perron–Frobenius applied to the row-stochastic matrix $P$).</p>\n\n<div class=\"ok\"><strong>Fundamental ergodic theorem (finite state).</strong> If a finite-state chain is <em>irreducible</em> (every state reaches every other) and <em>aperiodic</em> ($\\gcd$ of return times to each state is $1$), then $\\pi$ is unique and $P^n\\to\\Pi$ where every row of $\\Pi$ equals $\\pi$. The chain forgets its starting state.</div>\n\n<p>For reversible chains, <strong>detailed balance</strong> gives $\\pi$ on a plate: $\\pi$ satisfies $\\pi_i P_{ij}=\\pi_j P_{ji}$ for all $i,j$. Summing over $i$ recovers stationarity, but reversibility is strictly stronger — asymmetric drift breaks it.</p>\n\n<p><strong>Reducible counterexample.</strong> Two disjoint closed classes give a one-parameter family of stationary distributions: any convex combination of the per-class stationaries. The widget animates the matrix powers $P^n$ side-by-side so you can watch the row-collapse.</p>\n\n"
+          "html": "<section id=\"stationary\">\n<h2>2. A distribution that does not change</h2>\n<p>Now let many walkers move at the same time. Can we place them so that the number at each place stays the same, although everybody moves?</p>\n<p>In the figure each place has a weight. In one step a place sends its weight away, in equal parts along its paths.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "random-walks-matrix-power",
+          "slug": "walk-planes",
           "params": {
-            "widgetId": "w-power",
-            "title": "Matrix power animator",
-            "hint": "$P^1, P^2, \\ldots$ · rows collapse to $\\pi$",
-            "bodyMarkup": "  <svg id=\"power-svg\" viewBox=\"0 0 720 350\" width=\"720\" height=\"350\"><title>Matrix powers of a 3-state transition matrix</title></svg>\n  <div class=\"row\">\n    <label for=\"pow-n\">$n$</label>\n    <input id=\"pow-n\" type=\"range\" min=\"1\" max=\"40\" value=\"1\" step=\"1\">\n    <span class=\"small\" id=\"pow-nval\">n = 1</span>\n  </div>\n  <div class=\"readout\" id=\"power-out\"></div>",
-            "sectionComment": "§2 — matrix-power animator on a 3-state chain",
-            "bodyScript": "  const svg=$('#power-svg'), out=$('#power-out'), nIn=$('#pow-n'), nVal=$('#pow-nval');\n  // fixed test chain: irreducible aperiodic 3-state\n  const P=[[0.6,0.3,0.1],[0.2,0.5,0.3],[0.3,0.2,0.5]];\n  function matmul(A,B){\n    const n=A.length, m=B[0].length, k=B.length;\n    const C=Array.from({length:n},()=>Array(m).fill(0));\n    for(let i=0;i<n;i++) for(let j=0;j<m;j++){\n      let s=0; for(let q=0;q<k;q++) s+=A[i][q]*B[q][j];\n      C[i][j]=s;\n    }\n    return C;\n  }\n  function pow(M,k){\n    let R=[[1,0,0],[0,1,0],[0,0,1]], B=M;\n    while(k>0){ if(k&1) R=matmul(R,B); B=matmul(B,B); k>>=1; }\n    return R;\n  }\n  function stationary(){\n    let p=[1/3,1/3,1/3];\n    for(let k=0;k<2000;k++){\n      const np=[0,0,0];\n      for(let j=0;j<3;j++) for(let i=0;i<3;i++) np[j]+=p[i]*P[i][j];\n      p=np;\n    }\n    const s=p.reduce((a,b)=>a+b,0);\n    return p.map(v=>v/s);\n  }\n  const pi=stationary();\n  function draw(){\n    svg.innerHTML='';\n    const n=+nIn.value;\n    const Pn=pow(P,n);\n    // draw 3x3 grid representation of Pn\n    const cell=68, x0=200, y0=70;\n    for(let i=0;i<3;i++) for(let j=0;j<3;j++){\n      const v=Pn[i][j];\n      const c=Math.round(255*v);\n      const fill=`color-mix(in srgb, var(--yellow) ${(100*(0.10+0.85*v)).toFixed(1)}%, transparent)`;\n      svg.appendChild(SVG('rect',{x:x0+j*cell,y:y0+i*cell,width:cell-3,height:cell-3,\n        fill, stroke:'var(--line)','stroke-width':1}));\n      const t=SVG('text',{x:x0+j*cell+(cell-3)/2,y:y0+i*cell+(cell-3)/2+5,\n        'text-anchor':'middle','font-size':13,fill:(0.10+0.85*v>0.5?'var(--on-accent)':'var(--ink)'),'font-weight':600});\n      t.textContent=v.toFixed(3);\n      svg.appendChild(t);\n    }\n    // π reference row beneath\n    const yPi=y0+3*cell+30;\n    const tlbl=SVG('text',{x:x0-10,y:yPi+18,'text-anchor':'end','font-size':12,fill:'var(--cyan)','font-weight':600});\n    tlbl.textContent='π ='; svg.appendChild(tlbl);\n    for(let j=0;j<3;j++){\n      svg.appendChild(SVG('rect',{x:x0+j*cell,y:yPi,width:cell-3,height:32,\n        fill:`color-mix(in srgb, var(--cyan) ${(100*(0.18+0.7*pi[j])).toFixed(1)}%, transparent)`, stroke:'var(--cyan)','stroke-width':1.2}));\n      const t=SVG('text',{x:x0+j*cell+(cell-3)/2,y:yPi+22,\n        'text-anchor':'middle','font-size':13,fill:(0.18+0.7*pi[j]>0.5?'var(--on-accent)':'var(--ink)'),'font-weight':700});\n      t.textContent=pi[j].toFixed(3);\n      svg.appendChild(t);\n    }\n    // header\n    const cap=SVG('text',{x:360,y:40,'text-anchor':'middle','font-size':14,fill:'var(--mute)'});\n    cap.textContent=`P^${n}: each row → π as n grows (irreducible, aperiodic)`;\n    svg.appendChild(cap);\n    // distance\n    let d=0;\n    for(let i=0;i<3;i++) for(let j=0;j<3;j++) d=Math.max(d,Math.abs(Pn[i][j]-pi[j]));\n    out.textContent =\n      `n = ${n}\\n`+\n      `stationary π = [${pi.map(v=>v.toFixed(4)).join(', ')}]\\n`+\n      `max | (Pⁿ)_ij − π_j | = ${d.toFixed(5)}`;\n    nVal.textContent=`n = ${n}`;\n  }\n  nIn.addEventListener('input',draw);\n  draw();"
+            "widgetId": "w-rw-balance",
+            "title": "Find weights that stay",
+            "hint": "tap a place to change its weight; green: the weight stays, pink: it changes",
+            "figure": "balance"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A distribution $\\pi$ on $S$ is <strong>stationary</strong> for $P$ if $\\pi P=\\pi$, that is, $\\sum_x\\pi(x)P_{xy}=\\pi(y)$ for all $y$.</div>\n<p>If $X_0$ has the distribution $\\pi$, then each $X_n$ has it. In the figure we found it with an idea that helps often: along each path the same amount goes in both directions.</p>\n<div class=\"ok\"><strong>Theorem (detailed balance).</strong> Let $\\pi$ be a distribution with $\\pi(x)P_{xy}=\\pi(y)P_{yx}$ for all $x,y$. Then $\\pi$ is stationary. We call the chain <strong>reversible</strong>.</div>\n<p><strong>Proof.</strong> $\\sum_x\\pi(x)P_{xy}=\\sum_x\\pi(y)P_{yx}=\\pi(y)$, because the row of $y$ has the sum $1$. $\\square$</p>\n<p><strong>Example.</strong> For the simple random walk on a graph with $m$ edges let $\\pi(x)=\\frac{d_x}{2m}$. The sum of all degrees is $2m$, so this is a distribution. If $x$ and $y$ are neighbours, $\\pi(x)P_{xy}=\\frac{d_x}{2m}\\cdot\\frac1{d_x}=\\frac1{2m}$, and the same holds for $y$ and $x$. So $\\pi$ is stationary.</p>\n<p><strong>Example.</strong> Not every chain is reversible. A walker on a ring of $n\\ge3$ places goes one place to the right with the probability $\\frac23$ and one place to the left with $\\frac13$. The uniform distribution is stationary, but more probability flows to the right than to the left.</p>\n<h3>Is there always one, and only one?</h3>\n<p>If the walker can never go from one part of $S$ to another, each part can have its own stationary distribution. A chain is <strong>irreducible</strong> if from each state each other state can be reached in some number of steps with a positive probability. For a graph this means that it is connected.</p>\n<div class=\"ok\"><strong>Theorem.</strong> An irreducible chain on a finite set has exactly one stationary distribution $\\pi$, and $\\pi(x)\\gt0$ for all $x$.</div>\n<p><strong>Proof.</strong> <em>There is one.</em> Take any distribution $\\mu$ and the means $\\nu_n=\\frac1n(\\mu+\\mu P+\\dots+\\mu P^{n-1})$. In $\\nu_nP-\\nu_n=\\frac1n(\\mu P^n-\\mu)$ each entry is at most $\\frac1n$ in size. The distributions form a closed and bounded set, so some subsequence of the $\\nu_n$ converges to a distribution $\\pi$, and $\\pi P=\\pi$.</p>\n<p><em>It is positive.</em> Some $\\pi(x)$ is positive. If $y$ can be reached from $x$ in $k$ steps, then $\\pi(y)=(\\pi P^k)(y)\\ge\\pi(x)(P^k)_{xy}\\gt0$.</p>\n<p><em>It is the only one.</em> Let $f$ be a function on $S$ with $\\sum_yP_{xy}f(y)=f(x)$ for all $x$. Look at a state $x$ where $f$ is largest. There $f(x)$ is a mean of values that are not larger, so $f$ has the same value at all states that can be reached in one step, and then at all states. So the equation $Pf=f$ has only the constant solutions, and the matrix $P-I$ has the rank $|S|-1$. Then $\\pi(P-I)=0$ also has only one solution up to a factor. $\\square$</p>\n<p>The number $\\pi(x)$ also says how often the walker comes to $x$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let the chain be irreducible and start at $x$. Let $T$ be the time of the first return to $x$. Then $\\mathbb E[T]=\\frac1{\\pi(x)}$.</div>\n<p><strong>Proof.</strong> Start the chain with the distribution $\\pi$ instead, and let $a_k$ be the probability that $X_0,\\dots,X_{k-1}$ are all different from $x$. Here $a_0=1$. Since $\\pi$ is stationary, $a_k$ is also the probability that $X_1,\\dots,X_k$ are all different from $x$. So the probability of $X_0=x$ and $X_1,\\dots,X_k\\ne x$ is $a_k-a_{k+1}$. But it is also $\\pi(x)\\,\\mathbb P(T\\gt k)$. We add this over all $k\\ge0$. On one side we get $\\pi(x)\\,\\mathbb E[T]$, and on the other $a_0-\\lim a_k=1$, because an irreducible chain on a finite set comes to $x$ at some time with the probability $1$. $\\square$</p>\n<p><strong>Example.</strong> In the figure $\\pi(E)=\\frac1{10}$. A walker who starts at E is back after $10$ steps on average.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -91,7 +108,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -99,23 +116,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./queueing-theory.html#networks\">Queueing Theory</a> · Jackson networks</div>\n    <div><a href=\"./random-walks-and-mixing.html#mixing\">Random walks and mixing</a> · Mixing time</div>\n    <div><a href=\"./spectral-methods-data.html#pagerank\">Spectral methods for massive data sets</a> · PageRank</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-power"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -124,23 +137,56 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mixing\">\n<h2>3. Mixing time</h2>\n\n<p>How fast does $P^n(x,\\cdot)$ approach the stationary $\\pi$? Quantify the gap with <strong>total variation distance</strong>:\n$$\\|\\mu-\\nu\\|_{\\mathrm{TV}}\\;=\\;\\tfrac{1}{2}\\sum_{x\\in S}|\\mu(x)-\\nu(x)|\\;=\\;\\sup_{A\\subseteq S}|\\mu(A)-\\nu(A)|.$$\nThe factor of $\\tfrac{1}{2}$ converts the $L^1$ norm into the supremum-of-events characterisation. TV distance is a metric on probability measures, takes values in $[0,1]$, and is monotone non-increasing along the chain (the data-processing inequality).</p>\n\n<p>Define the worst-case TV from start state $x$ at time $t$:\n$$d(t)\\;=\\;\\max_{x\\in S}\\;\\|P^t(x,\\cdot)-\\pi\\|_{\\mathrm{TV}}.$$\nThen the <strong>mixing time</strong> is\n$$t_{\\mathrm{mix}}(\\varepsilon)\\;=\\;\\min\\{t\\ge 0 : d(t)\\le\\varepsilon\\}.$$\nThe convention $t_{\\mathrm{mix}}=t_{\\mathrm{mix}}(1/4)$ is standard (any constant works, by submultiplicativity $d(s+t)\\le 2d(s)d(t)$).</p>\n\n<div class=\"note\"><strong>Why $1/4$?</strong> Submultiplicativity of $d(t)$ implies $d(kt_{\\mathrm{mix}})\\le 2^{-k}$. So $t_{\\mathrm{mix}}(\\varepsilon)\\le \\lceil\\log_2(1/\\varepsilon)\\rceil\\,t_{\\mathrm{mix}}$. The threshold constant only affects $\\log(1/\\varepsilon)$ factors, not the order of $t_{\\mathrm{mix}}$.</div>\n\n"
+          "html": "<section id=\"mixing\">\n<h2>3. How far from the end?</h2>\n<p>We want to say how close the distribution after $n$ steps is to $\\pi$. For this we need a distance between two distributions. Here is a game that gives one.</p>\n<p>I draw one number from the distribution $\\mu$ or from $\\nu$, and you see only the number. Before that, you choose a set $A$. We write $\\mu(A)$ and $\\nu(A)$ for the probabilities that a number drawn from $\\mu$ or from $\\nu$ lies in $A$. If the number lies in $A$, you say \"$\\mu$\", and otherwise \"$\\nu$\". Which set is the best?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "random-walks-tv-distance",
+          "slug": "walk-planes",
           "params": {
-            "widgetId": "w-tv",
-            "title": "Total-variation distance vs.\\ time",
-            "hint": "tweak $\\varepsilon$, watch $d(t)$ cross the line",
-            "bodyMarkup": "  <svg id=\"tv-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>TV distance d(t) and the mixing-time threshold</title></svg>\n  <div class=\"row\">\n    <label for=\"tv-eps\">$\\varepsilon$</label>\n    <input id=\"tv-eps\" type=\"range\" min=\"0.01\" max=\"0.5\" step=\"0.01\" value=\"0.25\">\n    <span class=\"small\" id=\"tv-epsval\">ε = 0.25</span>\n    <label for=\"tv-graph\">graph:</label>\n    <select id=\"tv-graph\">\n      <option value=\"cycle\" selected>cycle C₈ (slow)</option>\n      <option value=\"k6\">complete K₆ (fast)</option>\n      <option value=\"dumbbell\">dumbbell (very slow)</option>\n    </select>\n  </div>\n  <div class=\"readout\" id=\"tv-out\"></div>",
-            "sectionComment": "§3 — d(t) plot vs t for a random walk on a small graph",
-            "bodyScript": "  const svg=$('#tv-svg'), out=$('#tv-out'), epsIn=$('#tv-eps'), epsVal=$('#tv-epsval'), gSel=$('#tv-graph');\n  const LIB={\n    cycle:(()=>{\n      const n=8, pos=[]; for(let k=0;k<n;k++){const a=-Math.PI/2+2*Math.PI*k/n; pos.push([Math.cos(a),Math.sin(a)]);}\n      const edges=[]; for(let k=0;k<n;k++) edges.push([k,(k+1)%n]); return {n,pos,edges};\n    })(),\n    k6:(()=>{\n      const n=6, pos=[]; for(let k=0;k<n;k++){const a=-Math.PI/2+2*Math.PI*k/n; pos.push([Math.cos(a),Math.sin(a)]);}\n      const edges=[]; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) edges.push([i,j]); return {n,pos,edges};\n    })(),\n    dumbbell:(()=>{\n      const n=8, pos=[[0,0],[1,0],[1,1],[0,1],[3,0],[4,0],[4,1],[3,1]];\n      const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7],[1,4]];\n      return {n,pos,edges};\n    })()\n  };\n  function buildP(G){\n    const n=G.n;\n    const A=Array.from({length:n},()=>Array(n).fill(0));\n    for(const [a,b] of G.edges){ A[a][b]=1; A[b][a]=1; }\n    const D=A.map(r=>r.reduce((s,x)=>s+x,0));\n    // lazy walk: P = (I + D⁻¹ A) / 2 to ensure aperiodicity\n    const P=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>{\n      const w = D[i]>0?A[i][j]/D[i]:0;\n      return (i===j? 0.5 : 0) + 0.5*w;\n    }));\n    const totDeg=D.reduce((s,x)=>s+x,0);\n    const pi=D.map(d=>d/totDeg);\n    return {P,pi};\n  }\n  function tvDist(p,q){\n    let s=0; for(let i=0;i<p.length;i++) s+=Math.abs(p[i]-q[i]); return 0.5*s;\n  }\n  function compute(G,Tmax){\n    const {P,pi}=buildP(G);\n    const n=G.n;\n    let worst=Array(Tmax+1).fill(0);\n    // start from each state, track TV at each time\n    for(let start=0;start<n;start++){\n      let p=Array(n).fill(0); p[start]=1;\n      worst[0]=Math.max(worst[0], tvDist(p,pi));\n      for(let t=1;t<=Tmax;t++){\n        const np=Array(n).fill(0);\n        for(let j=0;j<n;j++){\n          let s=0; for(let i=0;i<n;i++) s+=p[i]*P[i][j];\n          np[j]=s;\n        }\n        p=np;\n        worst[t]=Math.max(worst[t], tvDist(p,pi));\n      }\n    }\n    return {worst,pi};\n  }\n  function draw(){\n    svg.innerHTML='';\n    const G=LIB[gSel.value];\n    const Tmax=80;\n    const {worst,pi}=compute(G,Tmax);\n    const eps=+epsIn.value;\n    epsVal.textContent=`ε = ${eps.toFixed(2)}`;\n    // axes\n    const W=720, H=320, L=70, R=40, T=30, B=50;\n    const px=(t)=>L+(W-L-R)*(t/Tmax);\n    const py=(v)=>T+(H-T-B)*(1-v);\n    svg.appendChild(SVG('line',{x1:L,y1:py(0),x2:W-R,y2:py(0),stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:L,y1:py(0),x2:L,y2:py(1),stroke:'var(--line)','stroke-width':1}));\n    // y ticks\n    for(const v of [0,0.25,0.5,0.75,1]){\n      svg.appendChild(SVG('line',{x1:L-3,y1:py(v),x2:L,y2:py(v),stroke:'var(--mute)','stroke-width':1}));\n      const t=SVG('text',{x:L-8,y:py(v)+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=v.toFixed(2); svg.appendChild(t);\n    }\n    // x ticks\n    for(const tx of [0,20,40,60,80]){\n      svg.appendChild(SVG('line',{x1:px(tx),y1:py(0),x2:px(tx),y2:py(0)+3,stroke:'var(--mute)','stroke-width':1}));\n      const t=SVG('text',{x:px(tx),y:py(0)+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      t.textContent=tx; svg.appendChild(t);\n    }\n    // ε threshold\n    svg.appendChild(SVG('line',{x1:L,y1:py(eps),x2:W-R,y2:py(eps),\n      stroke:'var(--pink)','stroke-width':1.3,'stroke-dasharray':'4 4'}));\n    const epsLab=SVG('text',{x:W-R-4,y:py(eps)-5,'text-anchor':'end','font-size':12,fill:'var(--pink)'});\n    epsLab.textContent=`ε = ${eps.toFixed(2)}`; svg.appendChild(epsLab);\n    // d(t) curve\n    let d='';\n    for(let t=0;t<=Tmax;t++) d += (t===0?`M${px(t)} ${py(worst[t])}`:` L${px(t)} ${py(worst[t])}`);\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // mixing time\n    let tmix=null;\n    for(let t=0;t<=Tmax;t++) if(worst[t]<=eps){ tmix=t; break; }\n    if(tmix!==null){\n      svg.appendChild(SVG('line',{x1:px(tmix),y1:py(0),x2:px(tmix),y2:py(eps),\n        stroke:'var(--cyan)','stroke-width':1.4,'stroke-dasharray':'3 3'}));\n      svg.appendChild(SVG('circle',{cx:px(tmix),cy:py(eps),r:5,fill:'var(--cyan)'}));\n      const lbl=SVG('text',{x:px(tmix)+8,y:py(eps)-8,'text-anchor':'start','font-size':12,fill:'var(--cyan)'});\n      lbl.textContent=`t_mix(ε) = ${tmix}`; svg.appendChild(lbl);\n    }\n    // axis labels\n    const yL=SVG('text',{x:18,y:T+(H-T-B)/2,'text-anchor':'middle','font-size':12,fill:'var(--mute)',\n      transform:`rotate(-90,18,${T+(H-T-B)/2})`});\n    yL.textContent='d(t) = max_x ‖P^t(x,·) − π‖_TV'; svg.appendChild(yL);\n    const xL=SVG('text',{x:(L+W-R)/2,y:H-12,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    xL.textContent='time t (lazy walk steps)'; svg.appendChild(xL);\n    out.textContent =\n      `graph: ${gSel.options[gSel.selectedIndex].textContent}\\n`+\n      `stationary π = [${pi.map(v=>v.toFixed(3)).join(', ')}]\\n`+\n      `t_mix(${eps.toFixed(2)}) = ${tmix===null?'>'+Tmax:tmix}    d(80) = ${worst[Tmax].toFixed(4)}`;\n  }\n  epsIn.addEventListener('input',draw);\n  gSel.addEventListener('change',draw);\n  draw();"
+            "widgetId": "w-rw-tell",
+            "title": "Which numbers give it away?",
+            "hint": "tap the numbers of your set $A$; yellow is $\\mu$, blue is $\\nu$",
+            "figure": "tell"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>total variation distance</strong> of two distributions on $S$ is <p style=\"text-align:center\">$\\displaystyle \\|\\mu-\\nu\\|=\\max_{A\\subseteq S}\\bigl(\\mu(A)-\\nu(A)\\bigr).$</p></div>\n<div class=\"ok\"><strong>Theorem.</strong> $\\|\\mu-\\nu\\|=\\frac12\\sum_{x\\in S}|\\mu(x)-\\nu(x)|$.</div>\n<p><strong>Proof.</strong> The best set $A$ consists of the $x$ with $\\mu(x)\\gt\\nu(x)$. Then $\\mu(A)-\\nu(A)$ is the sum of all positive differences. Since $\\mu$ and $\\nu$ both have the sum $1$, the negative differences have the same sum with the other sign. So the sum of all $|\\mu(x)-\\nu(x)|$ is twice $\\mu(A)-\\nu(A)$. $\\square$</p>\n<p>The distance lies between $0$ and $1$. It is $0$ only for $\\mu=\\nu$, and it is $1$ if no state is possible for both. A step of a chain never makes it larger: $\\|\\mu P-\\nu P\\|\\le\\|\\mu-\\nu\\|$, because $\\sum_y\\bigl|\\sum_x(\\mu(x)-\\nu(x))P_{xy}\\bigr|\\le\\sum_x|\\mu(x)-\\nu(x)|\\sum_yP_{xy}$.</p>\n<h3>Even and odd times</h3>\n<p>Let a walker go round a ring. By the last section the uniform distribution is the only stationary one. Does the walker come close to it? We also allow a rest: with the probability $p$ the walker stays, and with the probability $1-p$ the walker goes to one of the two neighbours.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "walk-planes",
+          "params": {
+            "widgetId": "w-rw-lazy",
+            "title": "Does a rest help?",
+            "hint": "choose the ring and the probability $p$ to rest; yellow points are even times, blue points odd times",
+            "figure": "lazy",
+            "controls": "<div class=\"row\" id=\"la-n\" role=\"group\" aria-label=\"Choose the number of places\"><span class=\"small\">places</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"6\">$6$</button><button type=\"button\" data-v=\"8\">$8$</button></div><div class=\"row\"><label for=\"la-p\">$p$</label><input id=\"la-p\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"0\" aria-label=\"The probability p to rest, in tenths\"><span id=\"la-p-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The <strong>period</strong> of a state $x$ is the greatest common divisor of all $n\\ge1$ with $(P^n)_{xx}\\gt0$. In an irreducible chain all states have the same period. If it is $1$, the chain is called <strong>aperiodic</strong>. On a ring with $6$ places and without rest the walker comes back only at even times, so the period is $2$. With $5$ places the walker can come back after $2$ and after $5$ steps, so the period is $1$. A chain with a rest, $P_{xx}\\gt0$, always has the period $1$ if it is irreducible.</p>\n<div class=\"ok\"><strong>Theorem (convergence).</strong> Let the chain be irreducible and aperiodic on a finite set. Then there are numbers $C$ and $0\\le q\\lt1$ with $\\|\\mu P^n-\\pi\\|\\le C\\,q^n$ for all $n$ and each start $\\mu$.</div>\n<p><strong>Proof.</strong> From the period $1$ it follows that $(P^n)_{xx}\\gt0$ for all large $n$. (A set of positive integers that is closed under addition and has the greatest common divisor $1$ contains all large numbers.) Since the chain is irreducible, there is an $r$ such that all entries of $P^r$ are positive. So there is a number $c$ with $0\\lt c\\lt1$ and $(P^r)_{xy}\\ge c\\,\\pi(y)$ for all $x,y$.</p>\n<p>This means that $r$ steps can be done in this way: with the probability $c$ we throw the state away and draw a new one from $\\pi$, and with the probability $1-c$ we use some other transition matrix $Q$. As a formula, $P^r=c\\,\\Pi+(1-c)\\,Q$, where each row of $\\Pi$ is $\\pi$. The vector $\\mu-\\pi$ has the sum $0$, so $(\\mu-\\pi)\\Pi=0$. We get $\\mu P^r-\\pi=(\\mu-\\pi)P^r=(1-c)(\\mu-\\pi)Q$, and the distance after $r$ steps is at most $(1-c)$ times the distance before. The same holds for the next $r$ steps, and so on. $\\square$</p>\n<h3>The mixing time</h3>\n<div class=\"ok\"><strong>Definition.</strong> Let $d(n)=\\max_x\\|P^n(x,\\cdot)-\\pi\\|$, where $P^n(x,\\cdot)$ is the distribution after $n$ steps from $x$. The <strong>mixing time</strong> is the first time at which $d$ is small: <p style=\"text-align:center\">$\\displaystyle t_{\\rm mix}(\\varepsilon)=\\min\\{n:d(n)\\le\\varepsilon\\},\\qquad t_{\\rm mix}=t_{\\rm mix}(\\tfrac14).$</p></div>\n<p>Why $\\frac14$? One can show that $d(k\\,t_{\\rm mix})\\le2^{-k}$ for $k=1,2,\\dots$ (we do this in section 5). So after the mixing time each further round of $t_{\\rm mix}$ steps halves the bound. Any number below $\\frac12$ would give a similar time.</p>\n<p><strong>Example.</strong> In the chain with dry and wet days $\\pi=(\\frac23,\\frac13)$. If $\\mu$ has the first entry $\\frac23+e$, then $\\mu P$ has the first entry $\\frac23+0.4\\,e$. The largest distance at the start is $\\frac23$, so $d(n)=\\frac23\\cdot0.4^n$. We have $d(1)=0.27$ and $d(2)=0.11$, so $t_{\\rm mix}=2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -149,23 +195,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#applications\">Expanders</a> · Applications</div>\n    <div><a href=\"./random-walks-and-mixing.html#coupling\">Random walks and mixing</a> · Coupling for upper bounds on mixing</div>\n    <div><a href=\"./random-walks-and-mixing.html#spectral\">Random walks and mixing</a> · Spectral gap and rapid mixing</div>\n    <div><a href=\"./spectral-graph-theory.html#random-walks\">Spectral graph theory</a> · Random walks and the spectral gap</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tv"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -174,23 +216,56 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectral\">\n<h2>4. Spectral gap and rapid mixing</h2>\n\n<p>For a <em>reversible</em> chain (i.e.\\ $\\pi_i P_{ij}=\\pi_j P_{ji}$), the transition matrix $P$ is self-adjoint with respect to the weighted inner product $\\langle f,g\\rangle_\\pi=\\sum_i \\pi_i f_i g_i$. So $P$ has real eigenvalues\n$$1=\\lambda_1\\;>\\;\\lambda_2\\;\\ge\\;\\cdots\\;\\ge\\;\\lambda_n\\;\\ge\\;-1.$$\nThe <strong>spectral gap</strong> is $\\gamma=1-\\lambda_2$ (the <em>relaxation</em> gap), and the <strong>absolute spectral gap</strong> is $\\gamma_*=1-\\max(|\\lambda_2|,|\\lambda_n|)$.</p>\n\n<div class=\"ok\"><strong>Spectral mixing-time bound (reversible).</strong>\n$$\\Big(\\frac{1}{\\gamma_*}-1\\Big)\\,\\log\\!\\frac{1}{2\\varepsilon}\\;\\le\\;t_{\\mathrm{mix}}(\\varepsilon)\\;\\le\\;\\frac{1}{\\gamma_*}\\,\\log\\!\\frac{1}{\\pi_{\\mathrm{min}}\\varepsilon},$$\nwhere $\\pi_{\\mathrm{min}}=\\min_i\\pi_i$. Big gap ⇒ fast mixing; tiny gap ⇒ either a near-disconnection ($\\lambda_2\\to 1$, Cheeger) or a near-bipartite oscillation ($\\lambda_n\\to -1$).</div>\n\n<p><strong>Why does $\\lambda_2$ control the rate?</strong> Decompose any starting distribution in the basis of $P$-eigenvectors $u_1,\\ldots,u_n$. The component along $u_1\\propto\\pi$ is preserved; every other component $\\langle p,u_k\\rangle$ decays by a factor of $\\lambda_k$ per step. After $t$ steps the surviving contribution is at most $|\\lambda_{\\max\\;{\\rm nontrivial}}|^t$ in $\\ell^2(\\pi)$ — Cauchy–Schwarz then converts this to TV.</p>\n\n<p><strong>The two slow modes.</strong> $\\lambda_2$ near $1$ marks a slow geometric mode that pools mass on one side of a sparse cut (<a href=\"./spectral-graph-theory.html#cheeger\" data-auto-inline-link=\"1\" data-concept-id=\"cheeger-inequality\" data-blurb=\"$\\lambda_2/2 \\le h(G) \\le \\sqrt{2 d \\lambda_2}$ relates the algebraic connectivity to the edge-expansion constant $h(G)$. The proof&#39;s upper bound is the spectral sweep cut — a constant-factor approximation algorithm for sparsest cut.\">Cheeger's inequality</a> is the rigorous version). $\\lambda_n$ near $-1$ marks a parity oscillation: the walk alternates between halves of a near-bipartite graph, and the parity needs many steps to relax.</p>\n\n"
+          "html": "<section id=\"spectral\">\n<h2>4. The slowest wave</h2>\n<p>We look at a chain from the other side. Let $f$ be a function on the states, and let $(Pf)(x)=\\sum_yP_{xy}f(y)$. This is the mean value of $f$ one step after $x$. For the simple random walk, $(Pf)(x)$ is the mean of $f$ over the neighbours of $x$. For most functions the form changes in each step. Which functions keep their form?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "random-walks-eigenvalue-inspector",
+          "slug": "walk-planes",
           "params": {
-            "widgetId": "w-eig",
-            "title": "Eigenvalue inspector",
-            "hint": "pick a graph · read off $\\lambda_2$ and the gap",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"eig-graph\">graph:</label>\n    <select id=\"eig-graph\">\n      <option value=\"cycle\" selected>cycle C₈</option>\n      <option value=\"k6\">complete K₆</option>\n      <option value=\"path\">path P₆</option>\n      <option value=\"dumbbell\">dumbbell</option>\n      <option value=\"bip33\">K₃,₃ (bipartite)</option>\n    </select>\n  </div>\n  <svg id=\"eig-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Spectrum of the lazy random walk</title></svg>\n  <div class=\"readout\" id=\"eig-out\"></div>",
-            "sectionComment": "§4 — eigenvalue inspector for a few small graphs",
-            "bodyScript": "  const svg=$('#eig-svg'), out=$('#eig-out'), gSel=$('#eig-graph');\n  const LIB={\n    cycle:{n:8,edges:(()=>{const e=[]; for(let k=0;k<8;k++) e.push([k,(k+1)%8]); return e;})()},\n    k6:{n:6,edges:(()=>{const e=[]; for(let i=0;i<6;i++) for(let j=i+1;j<6;j++) e.push([i,j]); return e;})()},\n    path:{n:6,edges:[[0,1],[1,2],[2,3],[3,4],[4,5]]},\n    dumbbell:{n:8,edges:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7],[1,4]]},\n    bip33:{n:6,edges:[[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5]]}\n  };\n  // eigenvalues of a symmetric matrix via Jacobi rotation\n  function jacobi(M0){\n    const n=M0.length;\n    const A=M0.map(r=>r.slice());\n    const V=Array.from({length:n},(_,i)=>{const r=Array(n).fill(0); r[i]=1; return r;});\n    for(let sweep=0;sweep<200;sweep++){\n      let off=0;\n      for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) off += A[i][j]*A[i][j];\n      if(off<1e-14) break;\n      for(let p=0;p<n-1;p++) for(let q=p+1;q<n;q++){\n        const apq=A[p][q]; if(Math.abs(apq)<1e-12) continue;\n        const app=A[p][p], aqq=A[q][q];\n        const theta=(aqq-app)/(2*apq);\n        const t = theta>=0 ? 1/(theta+Math.sqrt(1+theta*theta)) : 1/(theta-Math.sqrt(1+theta*theta));\n        const c=1/Math.sqrt(1+t*t), s=t*c;\n        for(let i=0;i<n;i++){\n          const aip=A[i][p], aiq=A[i][q];\n          A[i][p]=c*aip-s*aiq; A[i][q]=s*aip+c*aiq;\n        }\n        for(let j=0;j<n;j++){\n          const apj=A[p][j], aqj=A[q][j];\n          A[p][j]=c*apj-s*aqj; A[q][j]=s*apj+c*aqj;\n        }\n      }\n    }\n    const evals=[]; for(let i=0;i<n;i++) evals.push(A[i][i]);\n    return evals.sort((a,b)=>b-a);\n  }\n  function buildEvs(G){\n    const n=G.n;\n    const A=Array.from({length:n},()=>Array(n).fill(0));\n    for(const [a,b] of G.edges){A[a][b]=1; A[b][a]=1;}\n    const d=A.map(r=>r.reduce((s,x)=>s+x,0));\n    // P = (I + D^{-1}A)/2 (lazy)\n    // similarity to symmetric: D^{1/2} P D^{-1/2} = (I + D^{-1/2} A D^{-1/2})/2\n    const Sym=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>{\n      let v = (i===j?0.5:0);\n      v += 0.5 * (A[i][j] / Math.sqrt(d[i]*d[j]));\n      return v;\n    }));\n    return jacobi(Sym);\n  }\n  function draw(){\n    svg.innerHTML='';\n    const G=LIB[gSel.value];\n    const ev=buildEvs(G);\n    const W=720, H=320, L=60, R=40, T=40, B=60;\n    const ymin=-1, ymax=1.05;\n    const py=v=>T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));\n    // axes\n    svg.appendChild(SVG('line',{x1:L,y1:py(ymin),x2:W-R,y2:py(ymin),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:L,y1:py(ymax),x2:W-R,y2:py(ymax),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:L,y1:py(0),x2:W-R,y2:py(0),stroke:'var(--mute)','stroke-dasharray':'3 3','stroke-width':0.8}));\n    // y ticks\n    for(const v of [-1,-0.5,0,0.5,1]){\n      svg.appendChild(SVG('line',{x1:L-3,y1:py(v),x2:L,y2:py(v),stroke:'var(--mute)'}));\n      const t=SVG('text',{x:L-8,y:py(v)+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n      t.textContent=v.toFixed(2); svg.appendChild(t);\n    }\n    // eigenvalues as ticks along x\n    const xx0=L+30, xxw=W-R-L-50;\n    for(let i=0;i<ev.length;i++){\n      const x = xx0 + xxw*(i/(ev.length-1));\n      const v = ev[i];\n      const isLam1 = (i===0 && Math.abs(v-1)<1e-6);\n      const isLam2 = (i===1);\n      const isLamN = (i===ev.length-1);\n      const colour = isLam1?'var(--cyan)':(isLam2?'var(--yellow)':(isLamN?'var(--pink)':'var(--mute)'));\n      svg.appendChild(SVG('line',{x1:x,y1:py(0),x2:x,y2:py(v),stroke:colour,'stroke-width':2.2}));\n      svg.appendChild(SVG('circle',{cx:x,cy:py(v),r:5,fill:colour}));\n      const lbl=SVG('text',{x,y:py(v)-10,'text-anchor':'middle','font-size':11,\n        fill:colour,'font-weight':isLam1||isLam2||isLamN?700:500});\n      lbl.textContent=v.toFixed(3); svg.appendChild(lbl);\n    }\n    // band labels\n    const lab1=SVG('text',{x:W-R-6,y:py(1)-4,'text-anchor':'end','font-size':11,fill:'var(--cyan)'});\n    lab1.textContent='λ₁ = 1'; svg.appendChild(lab1);\n    const lab2=SVG('text',{x:W-R-6,y:py(ev[1])-4,'text-anchor':'end','font-size':11,fill:'var(--yellow)'});\n    lab2.textContent=`λ₂ = ${ev[1].toFixed(3)}`; svg.appendChild(lab2);\n    const labN=SVG('text',{x:W-R-6,y:py(ev[ev.length-1])+16,'text-anchor':'end','font-size':11,fill:'var(--pink)'});\n    labN.textContent=`λₙ = ${ev[ev.length-1].toFixed(3)}`; svg.appendChild(labN);\n    // header\n    const cap=SVG('text',{x:360,y:25,'text-anchor':'middle','font-size':13,fill:'var(--mute)'});\n    cap.textContent='spectrum of lazy walk P = (I + D⁻¹A)/2 (real, in [−1,1])';\n    svg.appendChild(cap);\n    const gap = 1 - Math.max(Math.abs(ev[1]), Math.abs(ev[ev.length-1]));\n    const relax = 1 - ev[1];\n    out.textContent =\n      `graph: ${gSel.options[gSel.selectedIndex].textContent}\\n`+\n      `eigenvalues: [${ev.map(v=>v.toFixed(4)).join(', ')}]\\n`+\n      `relaxation gap γ = 1 − λ₂ = ${relax.toFixed(4)}\\n`+\n      `absolute gap γ* = 1 − max(|λ₂|,|λₙ|) = ${gap.toFixed(4)}\\n`+\n      `mixing-rate floor: t_mix ~ 1/γ* ≈ ${(1/gap).toFixed(2)} steps per ε-decade`;\n  }\n  gSel.addEventListener('change',draw);\n  draw();"
+            "widgetId": "w-rw-modes",
+            "title": "Waves on a ring",
+            "hint": "a ring of $12$ places, cut open; choose a wave and take steps",
+            "figure": "modes",
+            "controls": "<div class=\"row\" id=\"mo-k\" role=\"group\" aria-label=\"Choose the number of periods\"><span class=\"small\">$k$</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"6\">$6$</button></div><div class=\"row\" id=\"mo-r\" role=\"group\" aria-label=\"Choose how often the walker rests\"><button type=\"button\" data-v=\"0\">no rest</button><button type=\"button\" data-v=\"0.5\">rest half of the time</button></div><div class=\"row\" id=\"mo-go\" role=\"group\" aria-label=\"Take steps\"><button type=\"button\" data-v=\"step\">one step</button><button type=\"button\" data-v=\"back\">back to the start</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Such a function is an eigenvector: $Pf=\\lambda f$. On a ring with $N$ places the wave $f(j)=\\cos\\frac{2\\pi kj}N$ has the eigenvalue $\\cos\\frac{2\\pi k}N$, because $\\frac12\\bigl(\\cos(a+b)+\\cos(a-b)\\bigr)=\\cos a\\cos b$. If the walker rests with the probability $p$, it is $p+(1-p)\\cos\\frac{2\\pi k}N$.</p>\n<p>Now let $P$ be irreducible and reversible with the stationary distribution $\\pi$. We use the inner product $\\langle f,g\\rangle=\\sum_x\\pi(x)f(x)g(x)$. Detailed balance gives</p>\n<p style=\"text-align:center\">$\\displaystyle \\langle Pf,g\\rangle=\\sum_{x,y}\\pi(x)P_{xy}f(y)g(x)=\\sum_{x,y}\\pi(y)P_{yx}f(y)g(x)=\\langle f,Pg\\rangle.$</p>\n<p>So $P$ is symmetric for this inner product. By the <a href=\"./linear-algebra.html#spectral\">spectral theorem</a> there is an orthonormal basis $f_1,\\dots,f_n$ of functions with $Pf_j=\\lambda_jf_j$ and real $\\lambda_j$. A mean is never larger than the largest value, so $|\\lambda_j|\\le1$. We order them: $1=\\lambda_1\\gt\\lambda_2\\ge\\dots\\ge\\lambda_n\\ge-1$, where $f_1=1$ is constant. The value $-1$ appears only if the period is $2$.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $\\lambda_*$ be the largest $|\\lambda_j|$ with $j\\ge2$. The number $\\gamma_*=1-\\lambda_*$ is the <strong>absolute spectral gap</strong>, and $\\gamma=1-\\lambda_2$ is the <strong>spectral gap</strong>.</div>\n<p>If the walker rests at least half of the time, no eigenvalue is negative, and both gaps are equal.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For an irreducible reversible chain let $\\pi_{\\mathrm{min}}$ be the smallest $\\pi(x)$. Then for all $n\\ge0$ <p style=\"text-align:center\">$\\displaystyle \\tfrac12\\,\\lambda_*^{\\,n}\\;\\le\\;d(n)\\;\\le\\;\\frac{\\lambda_*^{\\,n}}{2\\sqrt{\\pi_{\\mathrm{min}}}}.$</p></div>\n<p><strong>Proof.</strong> <em>The lower bound.</em> Let $Pf=\\lambda f$ with $|\\lambda|=\\lambda_*$, where $f$ is orthogonal to the constant $1$, and choose $x$ with the largest $|f(x)|$. Then $\\sum_y\\pi(y)f(y)=0$ and</p>\n<p style=\"text-align:center\">$\\displaystyle \\lambda_*^{\\,n}|f(x)|=|(P^nf)(x)|=\\Bigl|\\sum_y\\bigl((P^n)_{xy}-\\pi(y)\\bigr)f(y)\\Bigr|\\le2\\,d(n)\\,|f(x)|.$</p>\n<p><em>The upper bound.</em> Fix $x$, and let $h(y)=\\frac{(P^n)_{xy}}{\\pi(y)}$. Then $\\langle h,f_j\\rangle=(P^nf_j)(x)=\\lambda_j^nf_j(x)$, so $h=\\sum_j\\lambda_j^nf_j(x)f_j$. The part with $j=1$ is the constant $1$. Hence</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_y\\pi(y)\\bigl(h(y)-1\\bigr)^2=\\sum_{j\\ge2}\\lambda_j^{2n}f_j(x)^2\\le\\lambda_*^{2n}\\sum_jf_j(x)^2=\\frac{\\lambda_*^{2n}}{\\pi(x)}.$</p>\n<p>The last sum is the value for $n=0$, where $h$ is $\\frac1{\\pi(x)}$ at $x$ and $0$ elsewhere. Finally the distance is $\\frac12\\sum_y\\pi(y)|h(y)-1|$, and by the inequality of Cauchy and Schwarz this is at most $\\frac12\\bigl(\\sum_y\\pi(y)(h(y)-1)^2\\bigr)^{1/2}$. $\\square$</p>\n<p>So up to a logarithm the mixing time is $\\frac1{\\gamma_*}$. If the chain is also aperiodic, then for $\\varepsilon\\lt\\frac12$</p>\n<p style=\"text-align:center\">$\\displaystyle \\Bigl(\\frac1{\\gamma_*}-1\\Bigr)\\ln\\frac1{2\\varepsilon}\\;\\le\\;t_{\\rm mix}(\\varepsilon)\\;\\le\\;\\Bigl\\lceil\\frac1{\\gamma_*}\\ln\\frac1{2\\varepsilon\\sqrt{\\pi_{\\mathrm{min}}}}\\Bigr\\rceil.$</p>\n<p>This follows from the theorem and $\\gamma_*\\le\\ln\\frac1{\\lambda_*}\\le\\frac{\\gamma_*}{1-\\gamma_*}$ (for $\\lambda_*\\gt0$).</p>\n<p><strong>Example.</strong> On a ring with $N$ places, with a rest half of the time, the slowest wave has $k=1$ and $\\gamma=\\frac12\\bigl(1-\\cos\\frac{2\\pi}N\\bigr)\\approx\\frac{\\pi^2}{N^2}$. A ring that is twice as long needs about four times as many steps.</p>\n<h3>Where does a walk get stuck?</h3>\n<p>In the next figure there are two groups of points. The walker rests half of the time and otherwise takes one of the lines. The chance to change sides depends on the bridges between the groups. For a set $A$ of points we write $Q(A)=\\sum_{x\\in A,\\,y\\notin A}\\pi(x)P_{xy}$. This is the probability that flows out of $A$ in one step if the walk has the distribution $\\pi$. The <strong>bottleneck</strong> is the smallest part of a set that flows out:</p>\n<p style=\"text-align:center\">$\\displaystyle \\Phi=\\min\\Bigl\\{\\frac{Q(A)}{\\pi(A)}:\\;0\\lt\\pi(A)\\le\\tfrac12\\Bigr\\}.$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "walk-planes",
+          "params": {
+            "widgetId": "w-rw-bridge",
+            "title": "Two groups and a bridge",
+            "hint": "tap a line to remove or add it; the two colours of the points show the sets of the bottleneck, and pink lines join them",
+            "figure": "bridge"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Cheeger's inequality).</strong> For an irreducible reversible chain $\\frac{\\Phi^2}2\\le\\gamma\\le2\\Phi$.</div>\n<p><strong>Proof of the second part.</strong> For each function $f$ with the mean $\\sum_x\\pi(x)f(x)=0$ we have $f=\\sum_{j\\ge2}c_jf_j$, so $\\langle f-Pf,f\\rangle=\\sum_{j\\ge2}(1-\\lambda_j)c_j^2\\ge\\gamma\\,\\langle f,f\\rangle$. A computation with detailed balance gives $\\langle f-Pf,f\\rangle=\\frac12\\sum_{x,y}\\pi(x)P_{xy}(f(x)-f(y))^2$. Take a set $A$ with $\\pi(A)\\le\\frac12$ and $f=\\mathbf 1_A-\\pi(A)$, where $\\mathbf 1_A$ is $1$ on $A$ and $0$ elsewhere. The left side is $Q(A)$, and $\\langle f,f\\rangle=\\pi(A)(1-\\pi(A))\\ge\\frac12\\pi(A)$. So $\\gamma\\le\\frac{2Q(A)}{\\pi(A)}$. $\\square$</p>\n<p>The first part is more difficult. A proof is in section 13.2 of the book of Levin, Peres and Wilmer (see the end of this page). The page on <a href=\"./spectral-graph-theory.html#cheeger\">spectral graph theory</a> states the inequality for graphs and shows how to find a bottleneck with an eigenvector. Graphs with few lines but without a bottleneck are called <a href=\"./expanders.html\">expanders</a>. On $n$ points of such a graph a walk that rests half of the time forgets its start after a number of steps of the order $\\ln n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -199,92 +274,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n  <p>The inspector above reads the spectrum of a menu of fixed graphs. Now build the graph and watch the spectrum chase the geometry. On every edit the widget diagonalizes $N = D^{-1/2} A D^{-1/2}$ (Jacobi rotations), reports the normalized gap $1-\\mu_2$ and the lazy walk’s gap $\\gamma = (1-\\mu_2)/2$ (the $\\gamma$ of the theorem box above), finds the worst <strong>conductance</strong> bottleneck $\\Phi$ by exhaustive search (the pink side), and displays both halves of <strong>Cheeger’s inequality</strong> $\\Phi^2/2 \\le 1-\\mu_2 \\le 2\\Phi$ as live numbers. Node area tracks the stationary mass $\\pi_i = d_i/2m$ — which is exactly why $\\Phi$ weights cuts by <em>volume</em>; the expanders page plays this same gesture with the vertex-count normalization $h(G)$, a different theorem’s bookkeeping. The boot graph already <em>is</em> the dumbbell — two dense blobs, one thin bridge, relaxation time $1/\\gamma \\approx 10$ steps. Wire the blobs together and mixing turns rapid; squeeze it back to a bridge and watch $1/\\gamma$ explode again.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-mixing-build",
-            "svgId": "mixing-build-svg",
-            "outputId": "mixing-build-out",
-            "title": "Build the graph — the spectral gap chases the geometry",
-            "hint": "click empty space to add a vertex, drag vertex&rarr;vertex to toggle an edge, click a vertex to delete it; node area = stationary mass $\\pi_i = d_i/2m$, pink = the worst-conductance bottleneck. Squeeze the bridge of a dumbbell and watch $1/\\gamma$ explode",
-            "svgTitle": "An editable graph whose lazy-random-walk spectral gap, conductance bottleneck, Cheeger sandwich, and stationary distribution recompute on every edit",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "initialNodes": [
-              [
-                140,
-                120
-              ],
-              [
-                140,
-                250
-              ],
-              [
-                255,
-                185
-              ],
-              [
-                430,
-                120
-              ],
-              [
-                430,
-                250
-              ],
-              [
-                540,
-                185
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                1
-              ],
-              [
-                0,
-                2
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                3,
-                4
-              ],
-              [
-                3,
-                5
-              ],
-              [
-                4,
-                5
-              ],
-              [
-                2,
-                3
-              ]
-            ],
-            "outputInitial": "&nbsp;",
-            "bodyScript": "\n  // Spectrum of N = D^{-1/2} A D^{-1/2} by Jacobi rotations; spectral gap\n  // \\u03bb = 1 - \\u03bc\\u2082; conductance \\u03a6 by exhaustive subset search;\n  // Cheeger sandwich \\u03a6\\u00b2/2 \\u2264 \\u03bb \\u2264 2\\u03a6. Node radius\n  // \\u221d \\u221a(stationary mass): \\u03c0_i = d_i / 2m for the lazy walk.\n  const MAXN=10;\n  function draw(g){\n    while(G.firstChild) G.removeChild(G.firstChild);\n    const byId={}; g.nodes.forEach(function(n){ byId[n.id]=n; });\n    function paintEdges(hotSet){\n      g.edges.forEach(function(e){\n        const a=byId[e.u], b=byId[e.v];\n        const cross=hotSet&&(hotSet[e.u]?1:0)!==(hotSet[e.v]?1:0);\n        const at={x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:cross?'var(--pink)':'var(--line)','stroke-width':cross?3:2,'pointer-events':'none'};\n        if(cross) at['stroke-dasharray']='5 4';\n        G.appendChild(SVG('line',at));\n      });\n    }\n    function paintNodes(rOf,inB){\n      g.nodes.forEach(function(n){\n        G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:rOf?rOf(n.id):g.R,fill:(inB&&inB[n.id])?'var(--pink)':'var(--cyan)','fill-opacity':0.8,stroke:'var(--bg)','stroke-width':2}));\n        const t=SVG('text',{x:n.x,y:n.y+4,'font-size':11,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});\n        t.textContent=String(n.id); G.appendChild(t);\n      });\n    }\n    if(g.n===0){ out.innerHTML='click empty space to add a vertex'; return; }\n    if(g.n>MAXN){ paintEdges(null); paintNodes(null,null); out.innerHTML='more than '+MAXN+' nodes \\u2014 remove some'; return; }\n    const ids=g.nodes.map(function(n){return n.id;});\n    const idx={}; ids.forEach(function(v,i){ idx[v]=i; });\n    const n=ids.length;\n    const A=[]; for(var i0=0;i0<n;i0++){ A.push(new Array(n).fill(0)); }\n    const deg=new Array(n).fill(0);\n    g.edges.forEach(function(e){ const a=idx[e.u], b=idx[e.v]; A[a][b]=1; A[b][a]=1; deg[a]++; deg[b]++; });\n    if(deg.some(function(d2){return d2===0;})){\n      paintEdges(null); paintNodes(null,null);\n      out.innerHTML='<span class=\"bad\">an isolated vertex never moves \\u2014 wire every vertex in (or delete the loner)</span>'; return;\n    }\n    const seen={}; seen[0]=1; const st=[0]; var cnt=1;\n    while(st.length){ const v=st.pop(); for(var w=0;w<n;w++){ if(A[v][w]&&!seen[w]){ seen[w]=1; cnt++; st.push(w); } } }\n    if(cnt<n){\n      paintEdges(null); paintNodes(null,null);\n      out.innerHTML='<span class=\"bad\">disconnected \\u2014 the walk never mixes across components (no single stationary limit)</span>'; return;\n    }\n    // Jacobi on N = D^-1/2 A D^-1/2\n    const M=A.map(function(row,i){ return row.map(function(x,j){ return x/Math.sqrt(deg[i]*deg[j]); }); });\n    for(var sweep=0;sweep<60;sweep++){\n      var off=0;\n      for(var p=0;p<n;p++) for(var q=p+1;q<n;q++) off+=M[p][q]*M[p][q];\n      if(off<1e-18) break;\n      for(var p2=0;p2<n;p2++) for(var q2=p2+1;q2<n;q2++){\n        if(Math.abs(M[p2][q2])<1e-12) continue;\n        const th=0.5*Math.atan2(2*M[p2][q2], M[q2][q2]-M[p2][p2]);\n        const c=Math.cos(th), s2=Math.sin(th);\n        for(var k=0;k<n;k++){ const mp=M[p2][k], mq=M[q2][k]; M[p2][k]=c*mp-s2*mq; M[q2][k]=s2*mp+c*mq; }\n        for(var k2=0;k2<n;k2++){ const mp2=M[k2][p2], mq2=M[k2][q2]; M[k2][p2]=c*mp2-s2*mq2; M[k2][q2]=s2*mp2+c*mq2; }\n      }\n    }\n    const eig=[]; for(var i1=0;i1<n;i1++) eig.push(M[i1][i1]);\n    eig.sort(function(a,b){return b-a;});\n    const mu2=(n>1)?eig[1]:1, lam=1-mu2;\n    // conductance (exhaustive; vertex of index 0 pinned in S)\n    const vol=deg.reduce(function(a,b){return a+b;},0);\n    var phi=Infinity, argMask=0;\n    if(n>=2){\n      for(var mask=1; mask<(1<<n)-1; mask++){\n        if(!(mask&1)) continue;\n        var volS=0;\n        for(var i2=0;i2<n;i2++){ if(mask&(1<<i2)) volS+=deg[i2]; }\n        var cut=0;\n        g.edges.forEach(function(e){ const a=idx[e.u], b=idx[e.v];\n          if(((mask>>a)&1)!==((mask>>b)&1)) cut++; });\n        const c3=cut/Math.min(volS, vol-volS);\n        if(c3<phi){ phi=c3; argMask=mask; }\n      }\n    }\n    const hot={}; ids.forEach(function(v,i){ if(argMask&(1<<i)) hot[v]=1; });\n    // keep the SMALLER-volume side shaded\n    var volHot=0; ids.forEach(function(v,i){ if(hot[v]) volHot+=deg[i]; });\n    if(volHot*2>vol){ ids.forEach(function(v){ hot[v]=hot[v]?0:1; }); }\n    paintEdges(hot);\n    const rOf=function(id){ const pi=deg[idx[id]]/vol; return Math.max(8, Math.min(20, 34*Math.sqrt(pi))); }; // cap at the engine's hit radius\n    paintNodes(rOf, hot);\n    const gam=lam/2, trel=2/lam; // lazy-walk gap and relaxation time 1/gamma\n    var verdict = lam<0.25 ? ' \\u00b7 <span class=\"bad\">a bottleneck \\u2014 the walk mixes slowly</span>'\n                : lam>0.7 ? ' \\u00b7 <span class=\"ok\">expander-like \\u2014 rapid mixing</span>' : '';\n    out.innerHTML='normalized gap 1 \\u2212 \\u03bc\\u2082 = <b>'+lam.toFixed(3)+'</b> \\u00b7 lazy-walk gap \\u03b3 = <b>'+gam.toFixed(3)+'</b> \\u00b7 conductance \\u03a6 = <b>'+phi.toFixed(3)+'</b> (pink side vs rest)'+\n      ' \\u00b7 Cheeger: \\u03a6\\u00b2/2 = '+(phi*phi/2).toFixed(3)+' \\u2264 1 \\u2212 \\u03bc\\u2082 \\u2264 2\\u03a6 = '+(2*phi).toFixed(3)+\n      ' \\u00b7 relaxation time 1/\\u03b3 \\u2248 <b>'+(trel===Infinity?'\\u221e':trel.toFixed(1))+'</b> steps'+verdict;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mixing-build"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -292,23 +282,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#spectral-gap\">Expanders</a> · Spectral expansion</div>\n    <div><a href=\"./random-walks-and-mixing.html#mcmc\">Random walks and mixing</a> · Markov-chain Monte Carlo</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-eig"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -317,23 +303,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coupling\">\n<h2>5. Coupling for upper bounds on mixing</h2>\n\n<p>A <strong>coupling</strong> of two probability measures $\\mu,\\nu$ on $S$ is a joint distribution on $S\\times S$ with marginals $\\mu$ and $\\nu$. The space of couplings is non-empty (the product $\\mu\\otimes\\nu$ is one), and total variation distance is the optimal coupling cost:\n$$\\|\\mu-\\nu\\|_{\\mathrm{TV}}\\;=\\;\\inf_{(X,Y)\\sim\\text{coupling}}\\;\\mathbb{P}(X\\ne Y).$$</p>\n\n<p>For Markov chains, a <strong>Markovian coupling</strong> is a process $(X_t,Y_t)_{t\\ge 0}$ on $S\\times S$ where each marginal evolves as the chain $P$, and the chains agree forever after the first <em>meeting time</em>\n$\\tau=\\inf\\{t:X_t=Y_t\\}$. The <em>coupling inequality</em>\n$$\\|\\mathcal{L}(X_t)-\\mathcal{L}(Y_t)\\|_{\\mathrm{TV}}\\;\\le\\;\\mathbb{P}(\\tau>t)$$\nis the workhorse of mixing-time upper bounds: design a coupling under which meeting is fast, and rapid mixing falls out.</p>\n\n<div class=\"note\"><strong>Lazy walk on the hypercube.</strong> On $\\{0,1\\}^n$ the lazy walk picks a coordinate uniformly and randomises it. Couple $X,Y$ to share both choices: same coordinate, same new bit. After every coordinate has been visited at least once, $X_t=Y_t$. Coupon collector gives meeting time $\\sim n\\log n$, hence $t_{\\mathrm{mix}}=O(n\\log n)$. The actual mixing time is $\\frac{1}{2}n\\log n+O(n)$ (Aldous).</div>\n\n<p><strong>Card shuffling.</strong> For top-in-at-random shuffles, couple two decks by shuffling the same card to the same target. Once every card has been touched, the decks agree — coupon collector again. Riffle shuffles need a more delicate coupling and give $\\sim\\frac{3}{2}\\log_2 n$ shuffles for $n$ cards (Bayer–Diaconis).</p>\n\n"
+          "html": "<section id=\"coupling\">\n<h2>5. Two walkers who meet</h2>\n<p>Often we do not know the eigenvalues. There is a method that needs no computation with matrices, only a good idea. We let two walkers start at different places. Each of them for itself follows the rules of the chain. But they may agree on how they use the coins. If they meet, they stay together from then on.</p>\n<p>In the figure the ring has $8$ places, and each walker rests half of the time. \"Each alone\" means that both throw their own coins. \"In turns\" means that one coin decides which of the two moves, and a second coin decides where. \"Same steps\" means that both do the same.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "random-walks-cycle-coupling",
+          "slug": "walk-planes",
           "params": {
-            "widgetId": "w-couple",
-            "title": "Coupling on the cycle",
-            "hint": "two walkers on $C_n$ · they merge when they meet",
-            "bodyMarkup": "  <svg id=\"cp-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Coupling of two random walkers on a cycle</title></svg>\n  <div class=\"row\">\n    <button id=\"cp-step\">step</button>\n    <button id=\"cp-step10\">×10</button>\n    <button id=\"cp-reset\">reset</button>\n    <label for=\"cp-n\">n</label>\n    <input id=\"cp-n\" type=\"number\" min=\"6\" max=\"20\" step=\"2\" value=\"10\" style=\"width:5em\">\n  </div>\n  <div class=\"readout\" id=\"cp-out\"></div>",
-            "sectionComment": "§5 — coupling on a cycle",
-            "bodyScript": "  const svg=$('#cp-svg'), out=$('#cp-out');\n  let n=10, x=0, y=5, t=0, met=null;\n  function reset(){\n    n = +$('#cp-n').value;\n    if(n<6) n=6; if(n>20) n=20; if(n%2) n--;\n    x=0; y=Math.floor(n/2); t=0; met=null;\n    draw();\n  }\n  function step(){\n    if(met!==null) return;\n    // Mirror coupling: with prob 1/2 both stay (lazy step); otherwise pick a\n    // direction uniformly and let X move +dir while Y moves -dir. Each\n    // walker's marginal is the lazy walk (stay 1/2, ±1 with prob 1/4 each),\n    // and the circular gap performs a lazy walk on Z/n that hits 0.\n    const move = Math.random();\n    if(move < 0.5){\n      // both stay\n    } else {\n      const dir = Math.random()<0.5 ? -1 : 1;\n      x = (x+dir+n)%n;\n      y = (y-dir+n)%n;\n    }\n    t++;\n    if(x===y) met = t;\n  }\n  function draw(){\n    svg.innerHTML='';\n    const cx=360, cy=160, R=110;\n    const pos=[]; for(let k=0;k<n;k++){\n      const a=-Math.PI/2 + 2*Math.PI*k/n;\n      pos.push([cx+R*Math.cos(a), cy+R*Math.sin(a)]);\n    }\n    for(let k=0;k<n;k++){\n      const [a,b]=[pos[k],pos[(k+1)%n]];\n      svg.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'var(--line)','stroke-width':1.4}));\n    }\n    for(let k=0;k<n;k++){\n      const isX=(k===x), isY=(k===y), isMeet=(isX&&isY);\n      const fill = isMeet?'var(--green)':(isX?'var(--yellow)':(isY?'var(--cyan)':'var(--panel2)'));\n      const stroke = isMeet?'var(--green)':(isX?'var(--yellow)':(isY?'var(--cyan)':'var(--blue)'));\n      svg.appendChild(SVG('circle',{cx:pos[k][0],cy:pos[k][1],r:isMeet?16:(isX||isY?14:10),\n        fill,stroke,'stroke-width':1.5}));\n      const lbl=SVG('text',{x:pos[k][0],y:pos[k][1]+4,'text-anchor':'middle',\n        'font-size':11,fill:isMeet||isX||isY?'var(--on-accent)':'var(--mute)','font-weight':600});\n      lbl.textContent=k; svg.appendChild(lbl);\n    }\n    // legend\n    const lx=80, ly=60;\n    svg.appendChild(SVG('circle',{cx:lx,cy:ly,r:8,fill:'var(--yellow)',stroke:'var(--yellow)'}));\n    const tX=SVG('text',{x:lx+14,y:ly+4,'font-size':12,fill:'var(--ink)'}); tX.textContent='X (start 0)';\n    svg.appendChild(tX);\n    svg.appendChild(SVG('circle',{cx:lx,cy:ly+22,r:8,fill:'var(--cyan)',stroke:'var(--cyan)'}));\n    const tY=SVG('text',{x:lx+14,y:ly+26,'font-size':12,fill:'var(--ink)'}); tY.textContent='Y (start n/2)';\n    svg.appendChild(tY);\n    svg.appendChild(SVG('circle',{cx:lx,cy:ly+44,r:8,fill:'var(--green)',stroke:'var(--green)'}));\n    const tM=SVG('text',{x:lx+14,y:ly+48,'font-size':12,fill:'var(--ink)'}); tM.textContent='X = Y (met)';\n    svg.appendChild(tM);\n    out.textContent =\n      `n = ${n} · steps t = ${t}\\n`+\n      `X = ${x}, Y = ${y}, gap = ${Math.min((y-x+n)%n,(x-y+n)%n)}\\n`+\n      (met===null\n        ? \"not met yet · mirror coupling: gap performs a lazy walk on Z/n, expected meeting time Θ(n²)\"\n        : `met at t = ${met} · mirror coupling drives the gap to 0; coupling inequality: ‖L(X_t)−L(Y_t)‖_TV ≤ P(τ>t).`);\n  }\n  $('#cp-step').addEventListener('click',()=>{step();draw();});\n  $('#cp-step10').addEventListener('click',()=>{for(let k=0;k<10;k++)step();draw();});\n  $('#cp-reset').addEventListener('click',reset);\n  $('#cp-n').addEventListener('change',reset);\n  reset();"
+            "widgetId": "w-rw-meet",
+            "title": "Let them meet",
+            "hint": "choose a rule and the distance at the start; pink: they have not met, blue: distance of the distributions",
+            "figure": "meet",
+            "controls": "<div class=\"row\" id=\"me-r\" role=\"group\" aria-label=\"Choose the rule\"><button type=\"button\" data-v=\"alone\">each alone</button><button type=\"button\" data-v=\"turns\">in turns</button><button type=\"button\" data-v=\"same\">same steps</button></div><div class=\"row\" id=\"me-k\" role=\"group\" aria-label=\"Choose the distance at the start\"><span class=\"small\">places apart</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"4\">$4$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>coupling</strong> of two distributions $\\mu$ and $\\nu$ is a pair $(X,Y)$ of random variables on one probability space such that $X$ has the distribution $\\mu$ and $Y$ has the distribution $\\nu$.</div>\n<div class=\"ok\"><strong>Theorem.</strong> For each coupling $\\|\\mu-\\nu\\|\\le\\mathbb P(X\\ne Y)$. There is a coupling for which both sides are equal.</div>\n<p><strong>Proof.</strong> For each set $A$ we have $\\mu(A)-\\nu(A)=\\mathbb P(X\\in A)-\\mathbb P(Y\\in A)\\le\\mathbb P(X\\in A,\\,Y\\notin A)\\le\\mathbb P(X\\ne Y)$. For the second part, both distributions have the part $m(x)=\\min(\\mu(x),\\nu(x))$ in common, and its sum is $1-\\|\\mu-\\nu\\|$. With this probability draw $X=Y$ in proportion to $m$. Otherwise draw $X$ in proportion to $\\mu-m$ and $Y$ in proportion to $\\nu-m$. $\\square$</p>\n<p>For chains we use it as follows. Let $X_0=x$, $Y_0=y$, and let $\\tau$ be the first time at which the walkers are at the same place. Then $\\|P^n(x,\\cdot)-P^n(y,\\cdot)\\|\\le\\mathbb P(\\tau\\gt n)$. If this holds for all $x$ and $y$ with a bound that depends only on $n$, then $d(n)$ has the same bound, because $\\pi$ is the mean of the $P^n(y,\\cdot)$ with the weights $\\pi(y)$.</p>\n<p><strong>Example: the ring.</strong> Let the ring have $N$ places, and let the walkers move in turns. Then their distance goes up or down by $1$ in each step, with equal probability, until it is $0$ or $N$. From the distance $k$ this takes $k(N-k)$ steps on average (<a href=\"./stochastic-processes-and-martingales.html#optional-stopping\">a fair game that ends at two limits</a>). This is at most $\\frac{N^2}4$. By Markov's inequality $\\mathbb P(\\tau\\gt n)\\le\\frac{N^2}{4n}$. So $t_{\\rm mix}\\le N^2$. We saw that the order $N^2$ is right.</p>\n<h3>Cards</h3>\n<p>Take a deck of $n$ cards. In each step we choose one of the $n$ cards at random and put it on the top. How many steps are enough? We take two decks. In the second deck we choose the card with the same name.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "walk-planes",
+          "params": {
+            "widgetId": "w-rw-cards",
+            "title": "The same card in both decks",
+            "hint": "tap a card to move it to the top of both decks; a green bar marks equal places",
+            "figure": "cards",
+            "controls": "<div class=\"row\" id=\"ca-go\" role=\"group\" aria-label=\"Start again\"><button type=\"button\" data-v=\"back\">start again</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For this shuffle $d(t)\\le n\\,e^{-t/n}$. So $t_{\\rm mix}\\le\\lceil n\\ln(4n)\\rceil$.</div>\n<p><strong>Proof.</strong> When all cards have been chosen, both decks are equal. A given card is not chosen in $t$ steps with the probability $\\bigl(1-\\frac1n\\bigr)^t\\le e^{-t/n}$. There are $n$ cards, so $\\mathbb P(\\tau\\gt t)\\le n\\,e^{-t/n}$. $\\square$</p>\n<p>For $52$ cards this gives $278$ steps. The usual shuffle, in which we cut the deck and let the two halves fall into each other, is much faster. D. Bayer and P. Diaconis computed its distances exactly in 1992. After $5$ such shuffles of $52$ cards the distance is $0.92$, after $7$ it is $0.33$, and after that it is about halved by each further shuffle.</p>\n<p>In this and many other chains $d(n)$ stays near $1$ for a long time and then falls quickly to $0$. This is called <strong>cutoff</strong>.</p>\n<h3>Why the distance keeps falling</h3>\n<p>Let $\\bar d(n)=\\max_{x,y}\\|P^n(x,\\cdot)-P^n(y,\\cdot)\\|$. Then $d(n)\\le\\bar d(n)\\le2d(n)$. Moreover $\\bar d(m+n)\\le\\bar d(m)\\,\\bar d(n)$: take the best coupling for the first $m$ steps, and if the walkers are at different places then, the best coupling for the next $n$ steps. So $\\bar d(t_{\\rm mix})\\le\\frac12$ and $d(k\\,t_{\\rm mix})\\le\\bar d(t_{\\rm mix})^k\\le2^{-k}$. This is what we used in section 3.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -342,19 +362,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-couple"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -363,23 +375,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mcmc\">\n<h2>6. Markov-chain Monte Carlo</h2>\n\n<p>Suppose we want to sample from a target distribution $\\pi$ on $S$ — perhaps a posterior, a Boltzmann distribution, or a uniform distribution over a complicated combinatorial set. Direct sampling may be impossible, but <strong>MCMC</strong> sidesteps this: build a Markov chain whose stationary distribution is $\\pi$, run it long enough to mix, and read off samples.</p>\n\n<p>The <strong>Metropolis–Hastings</strong> recipe constructs such a chain from any irreducible <em>proposal kernel</em> $q(y\\mid x)$. From the current state $x$, propose $y\\sim q(\\cdot\\mid x)$, then accept with probability\n$$\\alpha(x,y)\\;=\\;\\min\\!\\Big(1,\\;\\frac{\\pi(y)\\,q(x\\mid y)}{\\pi(x)\\,q(y\\mid x)}\\Big),$$\notherwise stay at $x$. Detailed balance holds by construction, so $\\pi$ is stationary. For symmetric proposals ($q(y\\mid x)=q(x\\mid y)$, e.g.\\ Metropolis, Gaussian random-walk), $\\alpha=\\min(1,\\pi(y)/\\pi(x))$.</p>\n\n<div class=\"ok\"><strong>Why mixing time is the cost.</strong> Independent samples from $\\pi$ would be ideal, but consecutive MCMC samples are highly correlated. Roughly, only after $t_{\\mathrm{mix}}$ steps is the chain \"almost independent\" of its starting point. So the cost of one effectively independent draw is $\\Theta(t_{\\mathrm{mix}})$, and the spectral-gap bound becomes a <em>statistical</em> bound on sampling cost.</div>\n\n<p><strong>The acceptance/exploration trade-off.</strong> A bold proposal (large jumps) explores the state space quickly but is often rejected when $\\pi$ has narrow support; a timid proposal accepts often but barely moves. The widget below shows this on a small bimodal target.</p>\n\n"
+          "html": "<section id=\"mcmc\">\n<h2>6. Walk to draw a sample</h2>\n<p>So far the chain was given and we looked for $\\pi$. Now $\\pi$ is given and we look for a chain. Why would we do this? In physics and in statistics one often has a set $S$ with weights $w(x)\\gt0$ and wants to draw $x$ with a probability proportional to $w(x)$. If $S$ has $2^{10000}$ elements, nobody can add up all the weights. But one can compare $w(x)$ and $w(y)$ for two elements.</p>\n<p><strong>The rule of Metropolis.</strong> We need a way to propose a new state $y$ from $x$, with probabilities $q(x,y)=q(y,x)$. We take the proposal with the probability $\\min\\bigl(1,\\frac{w(y)}{w(x)}\\bigr)$. Otherwise we stay at $x$, and this counts as a step.</p>\n<p>In the figure the weights form two hills. From a place the walker proposes one of the $r$ places on the left or the $r$ places on the right, each with the probability $\\frac1{2r}$. A proposal outside the twelve places is rejected.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "random-walks-metropolis-hastings",
+          "slug": "walk-planes",
           "params": {
-            "widgetId": "w-mh",
-            "title": "Metropolis–Hastings on a bimodal target",
-            "hint": "slide $\\sigma$ · watch acceptance and trace",
-            "bodyMarkup": "  <svg id=\"mh-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Metropolis acceptance and chain trace on a bimodal target</title></svg>\n  <div class=\"row\">\n    <label for=\"mh-sigma\">$\\sigma$ (proposal width)</label>\n    <input id=\"mh-sigma\" type=\"range\" min=\"0.1\" max=\"4\" step=\"0.05\" value=\"1\">\n    <span class=\"small\" id=\"mh-sval\">σ = 1.00</span>\n    <button id=\"mh-step100\">+100 steps</button>\n    <button id=\"mh-reset\">reset</button>\n  </div>\n  <div class=\"readout\" id=\"mh-out\"></div>",
-            "sectionComment": "§6 — Metropolis-Hastings on a bimodal target",
-            "bodyScript": "  const svg=$('#mh-svg'), out=$('#mh-out'), sigIn=$('#mh-sigma'), sigVal=$('#mh-sval');\n  function gauss(){\n    let u=0,v=0; while(u===0)u=Math.random(); while(v===0)v=Math.random();\n    return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);\n  }\n  function pi(x){\n    // 0.5 N(-2, 0.6^2) + 0.5 N(2, 0.6^2)\n    const a = Math.exp(-((x+2)*(x+2))/(2*0.36));\n    const b = Math.exp(-((x-2)*(x-2))/(2*0.36));\n    return 0.5*a + 0.5*b;\n  }\n  let chain = [0], accept = 0, total = 0;\n  function step(){\n    const sigma = +sigIn.value;\n    const x = chain[chain.length-1];\n    const y = x + sigma*gauss();\n    const a = Math.min(1, pi(y)/pi(x));\n    if(Math.random() < a){ chain.push(y); accept++; }\n    else { chain.push(x); }\n    total++;\n  }\n  function draw(){\n    svg.innerHTML='';\n    const W=720, H=320;\n    // top: target density and chain histogram\n    const Lx=-5, Rx=5, T1=20, B1=160, L=60, R=40;\n    const px=v=>L+(W-L-R)*((v-Lx)/(Rx-Lx));\n    const py1=v=>T1+(B1-T1)*(1-v);\n    // axis\n    svg.appendChild(SVG('line',{x1:L,y1:B1,x2:W-R,y2:B1,stroke:'var(--line)'}));\n    // density curve (normalised so peak ≈ 1)\n    let maxPi = pi(2);\n    let d='';\n    const NX=200;\n    for(let k=0;k<=NX;k++){\n      const xv = Lx + (Rx-Lx)*k/NX;\n      const v = pi(xv)/maxPi;\n      d += (k===0?'M':' L') + px(xv) + ' ' + py1(v);\n    }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // histogram\n    const nbins=40;\n    const bins=Array(nbins).fill(0);\n    for(const v of chain){\n      const idx=Math.floor((v-Lx)/(Rx-Lx)*nbins);\n      if(idx>=0 && idx<nbins) bins[idx]++;\n    }\n    const maxB = Math.max(1,...bins);\n    const bw = (W-L-R)/nbins;\n    for(let k=0;k<nbins;k++){\n      const h = (B1-T1) * (bins[k]/maxB) * 0.85;\n      svg.appendChild(SVG('rect',{x:L+k*bw,y:B1-h,width:bw-1,height:h,\n        fill:'color-mix(in srgb, var(--yellow) 50%, transparent)', stroke:'var(--yellow)','stroke-width':0.6}));\n    }\n    // header\n    const cap=SVG('text',{x:(L+W-R)/2,y:14,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap.textContent='target π(x) (cyan curve) vs.\\\\ empirical histogram (yellow)';\n    svg.appendChild(cap);\n    // bottom: trace\n    const T2=200, B2=300;\n    const py2=v=>T2+(B2-T2)*(1-(v-Lx)/(Rx-Lx));\n    svg.appendChild(SVG('line',{x1:L,y1:B2,x2:W-R,y2:B2,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:L,y1:py2(0),x2:W-R,y2:py2(0),stroke:'var(--mute)','stroke-dasharray':'3 3'}));\n    const trace = chain.slice(-400);\n    let dt='';\n    for(let k=0;k<trace.length;k++){\n      const tx = L + (W-L-R)*(k/Math.max(1,trace.length-1));\n      const ty = py2(trace[k]);\n      dt += (k===0?'M':' L') + tx + ' ' + ty;\n    }\n    svg.appendChild(SVG('path',{d:dt,fill:'none',stroke:'var(--violet)','stroke-width':1.2}));\n    const cap2=SVG('text',{x:(L+W-R)/2,y:195,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap2.textContent='chain trace (last 400 steps)';\n    svg.appendChild(cap2);\n    // y-axis ticks for trace\n    for(const v of [-4,-2,0,2,4]){\n      svg.appendChild(SVG('line',{x1:L-3,y1:py2(v),x2:L,y2:py2(v),stroke:'var(--mute)'}));\n      const t=SVG('text',{x:L-6,y:py2(v)+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent=v.toString(); svg.appendChild(t);\n    }\n    sigVal.textContent = `σ = ${(+sigIn.value).toFixed(2)}`;\n    const accRate = total>0 ? accept/total : 0;\n    out.textContent =\n      `proposal width σ = ${(+sigIn.value).toFixed(2)}, total steps = ${total}, acceptance rate = ${(accRate*100).toFixed(1)}%\\n`+\n      `target: 0.5 · N(−2, 0.6²) + 0.5 · N(+2, 0.6²)\\n`+\n      `tip: σ ≪ 0.5 → high acceptance but stuck in one mode (slow mixing); σ ≫ 3 → bold but rejected; the sweet spot is σ ~ width-of-mode.`;\n  }\n  sigIn.addEventListener('input',draw);\n  $('#mh-step100').addEventListener('click',()=>{ for(let k=0;k<100;k++) step(); draw(); });\n  $('#mh-reset').addEventListener('click',()=>{ chain=[0]; accept=0; total=0; draw(); });\n  // run a few steps so the page has something to look at on load\n  for(let k=0;k<200;k++) step();\n  draw();"
+            "widgetId": "w-rw-accept",
+            "title": "Two hills",
+            "hint": "choose the longest jump $r$, the time and the start; blue is the target, yellow the walk",
+            "figure": "accept",
+            "controls": "<div class=\"row\"><label for=\"ac-r\">$r$</label><input id=\"ac-r\" type=\"range\" min=\"1\" max=\"11\" step=\"1\" value=\"3\" aria-label=\"The longest jump r\"><span id=\"ac-r-v\" class=\"small\"></span></div><div class=\"row\" id=\"ac-t\" role=\"group\" aria-label=\"Choose the number of steps\"><span class=\"small\">steps</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"20\">$20$</button><button type=\"button\" data-v=\"100\">$100$</button><button type=\"button\" data-v=\"500\">$500$</button></div><div class=\"row\" id=\"ac-s\" role=\"group\" aria-label=\"Choose the start\"><span class=\"small\">start</span><button type=\"button\" data-v=\"left\">at the place 3</button><button type=\"button\" data-v=\"target\">with the target</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $\\pi(x)=\\frac{w(x)}Z$ with $Z=\\sum_xw(x)$. The chain of Metropolis is reversible with the stationary distribution $\\pi$.</div>\n<p><strong>Proof.</strong> For $x\\ne y$ we have $\\pi(x)P_{xy}=\\frac{w(x)}Z\\,q(x,y)\\min\\bigl(1,\\frac{w(y)}{w(x)}\\bigr)=\\frac{q(x,y)}Z\\min\\bigl(w(x),w(y)\\bigr)$. This does not change if we exchange $x$ and $y$. So we have detailed balance. $\\square$</p>\n<p>We never need the sum $Z$. If the proposals can lead from each state to each other state, the chain is irreducible, and $\\pi$ is its only stationary distribution. If it is also aperiodic, for example because some proposal is rejected, then by the theorem of section 3 the walk forgets its start.</p>\n<p>If $q(x,y)\\ne q(y,x)$, the probability $\\min\\bigl(1,\\frac{w(y)\\,q(y,x)}{w(x)\\,q(x,y)}\\bigr)$ works in the same way. This is the rule of <strong>Metropolis and Hastings</strong>. Methods of this kind are called <strong>Markov chain Monte Carlo</strong>.</p>\n<h3>How good is the mean?</h3>\n<p>Usually we want the mean $\\mathbb E_\\pi[f]=\\sum_x\\pi(x)f(x)$ of some function, and we estimate it by the mean along the walk. The steps are not independent. What does this cost?</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let the chain be irreducible and reversible with the gap $\\gamma=1-\\lambda_2$, and let $X_0$ have the distribution $\\pi$. Then <p style=\"text-align:center\">$\\displaystyle \\operatorname{Var}\\Bigl(\\frac1t\\sum_{s=0}^{t-1}f(X_s)\\Bigr)\\le\\frac2{\\gamma\\,t}\\operatorname{Var}_\\pi(f).$</p></div>\n<p><strong>Proof.</strong> We may assume that $f$ has the mean $0$, so $f=\\sum_{j\\ge2}c_jf_j$ and $\\operatorname{Var}_\\pi(f)=\\sum c_j^2$. For $s\\le u$ we have $\\mathbb E[f(X_s)f(X_u)]=\\langle f,P^{u-s}f\\rangle=\\sum_{j\\ge2}c_j^2\\lambda_j^{u-s}$. So the variance is $\\frac1{t^2}\\sum_jc_j^2\\sum_{s,u}\\lambda_j^{|u-s|}$. For $\\lambda_j\\ge0$ the sum over $u$ is at most $1+2(\\lambda_j+\\lambda_j^2+\\dots)=\\frac{1+\\lambda_j}{1-\\lambda_j}\\le\\frac2{1-\\lambda_j}$, and this is at most $\\frac2\\gamma$. For $\\lambda_j\\lt0$ it is at most $1$, and $1\\le\\frac2\\gamma$ because $\\gamma\\le2$. We add over the $t$ values of $s$. $\\square$</p>\n<p>For independent samples the variance is $\\frac1t\\operatorname{Var}_\\pi(f)$. So one independent sample is worth at most about $\\frac2\\gamma$ steps. In practice one does not start with $\\pi$, so one leaves out the first steps, until the walk has forgotten its start.</p>\n<p>This is also the weak point. In the figure with $r=1$ the walk looks calm after $20$ steps, although it has seen only one of the hills. A walk cannot tell us what it has not found. We need a bound for the mixing time, or at least several walks with different starts.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -388,7 +411,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -396,15 +419,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mh"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -413,7 +432,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Random walks sit at the intersection of probability, spectral theory, and combinatorics — the mixing-time question alone has driven major breakthroughs in each.</p>\n\n<h3>Markov chains and stochastic processes</h3>\n\n<p><a href=\"./stochastic-processes-and-martingales.html\">Discrete-time martingales</a> and the optional-stopping theorem give the cleanest proofs of hitting-time identities; <a href=\"./probability-theory.html\">probability theory</a> supplies the convergence machinery.</p>\n\n<h3>Spectral graph theory</h3>\n\n<p><a href=\"./spectral-graph-theory.html\">Spectral graph theory</a> is the linear-algebra side: $\\lambda_2(L)$ controls mixing, isoperimetric inequalities (Cheeger), expander graphs, and <a href=\"./expanders.html#construction\" data-auto-inline-link=\"1\" data-concept-id=\"e-explicit-constructions\" data-blurb=\"Margulis–Gabber–Galil produced the first explicit expander family using $SL_2(\\mathbb{Z})$ generators on $(\\mathbb{Z}/n)^2$; Lubotzky–Phillips–Sarnak upgraded this to Ramanujan graphs of degree $p+1$ via Hecke eigenvalues; Reingold–Vadhan–Wigderson&#39;s zigzag product gives a combinatorial recursion that needs no number theory.\">explicit constructions</a> (Ramanujan graphs). The walk on a graph is the discrete <a href=\"./probability-theory.html#brownian\" data-auto-inline-link=\"1\" data-concept-id=\"brownian-motion\" data-blurb=\"The continuous-time Gaussian process $(W_t)_{t\\ge 0}$ with independent stationary increments $W_t-W_s\\sim\\mathcal{N}(0,t-s)$ — the scaling limit of random walks and the fundamental stochastic process.\">Brownian motion</a>.</p>\n\n<h3>Algorithms and MCMC</h3>\n\n<p>Markov-chain Monte Carlo (Metropolis, Glauber, Gibbs) reduces sampling from intractable distributions to mixing of an explicit chain. Path-coupling and conductance arguments are how rigorous mixing bounds are proved.</p>\n\n<h3>Probabilistic and extremal combinatorics</h3>\n\n<p><a href=\"./probabilistic-method.html\">Probabilistic method</a> proofs that go through random-walk concentration; <a href=\"./extremal-combinatorics.html\">extremal combinatorics</a> applications via spectral / Cheeger arguments.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: rapid mixing of Glauber dynamics for Ising and hard-core models (recent breakthroughs via spectral independence); high-dimensional expansion (HDX) and local-to-global theorems; quantum walks and exotic mixing rates.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where this leads</h2>\n<ul>\n<li><strong>Infinite sets.</strong> On the grid of all points with integer coordinates in the plane, the simple random walk comes back to its start with the probability $1$. In space it is not certain that the walk comes back. This is a theorem of G. Pólya from 1921. The probability there is about $0.34$. If the steps become small and frequent, the walk becomes <a href=\"./probability-theory.html#brownian\">Brownian motion</a>.</li>\n<li><strong>Fair games.</strong> <a href=\"./stochastic-processes-and-martingales.html\">Martingales</a> give the mean time until a walk reaches a given place.</li>\n<li><strong>Graphs.</strong> <a href=\"./spectral-graph-theory.html\">Spectral graph theory</a> reads the form of a graph from its eigenvalues. The page on <a href=\"./expanders.html#construction\">expanders</a> constructs graphs on which walks forget quickly.</li>\n<li><strong>Decisions.</strong> If somebody can choose between several transition matrices at each state and gets a reward, we have a <a href=\"./markov-decision-processes.html\">Markov decision process</a>.</li>\n<li><strong>Magnets.</strong> In the <a href=\"./statistical-mechanics.html\">Ising model</a> each point of a grid is up or down. One step chooses a point and draws its new value from its distribution, given its neighbours. At high temperature this chain forgets its start in a number of steps of the order $n\\ln n$ for $n$ points. In the plane at low temperature it needs a time that grows exponentially with the side of the grid.</li>\n<li><strong>Counting.</strong> A chain that mixes quickly can draw a random solution of a combinatorial problem, and from such samples one can estimate the number of solutions. <a href=\"./probabilistic-method.html\">The probabilistic method</a> and <a href=\"./extremal-combinatorics.html\">extremal combinatorics</a> use random objects to prove that some object exists.</li>\n</ul>\n<p><strong>Books.</strong> D. Levin and Y. Peres with E. Wilmer, <em>Markov Chains and Mixing Times</em>, follows the way of this page and goes much further. J. Norris, <em>Markov Chains</em>, treats infinite sets and continuous time.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

@@ -148,7 +148,8 @@
 
   // ---------------------------------------------------------------------
   // commit: ask, let the reader commit, then reveal against the commitment.
-  // opts: prompt, options? [{value,label}], commitHint?, answer() (computed
+  // opts: prompt, options? [{value,label}], commitHint?, hintLast? (the hint
+  // under the verdict, so the verdict sits near a figure above the panel), answer() (computed
   // from the figure when revealed), same?(a,b), explain(answer, committed)
   // -> one sentence, onReveal(answer, committed), onHide(), describe?(value)
   // -> html for a figure-made commitment.
@@ -167,9 +168,9 @@
         options: opts.options.map(o => o.label),
         onPick: (i) => setCommit(opts.options[i].value),
       });
-    } else if(opts.commitHint){
-      box.appendChild(el('div', 'mv-commit-hint', opts.commitHint));
     }
+    const hint = !ch && opts.commitHint ? el('div', 'mv-commit-hint', opts.commitHint) : null;
+    if(hint && !opts.hintLast) box.appendChild(hint);
     const acts = el('div', 'mv-commit-acts');
     const revealBtn = button('mv-commit-reveal', opts.revealLabel || 'check my prediction', () => reveal());
     const skipBtn = button('mv-linkbtn', opts.skipLabel || 'just show me', () => reveal());
@@ -179,14 +180,18 @@
     const out = el('div', 'mv-commit-out');
     out.setAttribute('aria-live', 'polite');
     box.appendChild(out);
+    if(hint && opts.hintLast) box.appendChild(hint);
     host.appendChild(box);
 
     function sync(){
+      const from = document.activeElement;
       box.dataset.state = revealed ? 'revealed' : (hasCommit ? 'committed' : 'asking');
       revealBtn.disabled = !hasCommit || revealed;
       revealBtn.hidden = revealed;
       skipBtn.hidden = revealed || hasCommit;
       againBtn.hidden = !revealed;
+      // Hiding the focused button would drop the reader's place on the page.
+      if((from === revealBtn || from === skipBtn || from === againBtn) && from.hidden) (revealed ? againBtn : hasCommit ? revealBtn : skipBtn).focus({ preventScroll: true });
     }
     function setCommit(v){
       if(revealed) return;
@@ -217,12 +222,15 @@
       if(opts.onReveal) opts.onReveal(answer, hasCommit ? committed : null);
     }
     function reset(){
+      const inside = box.contains(document.activeElement);
       revealed = false; hasCommit = false; committed = null;
       box.classList.remove('is-right', 'is-wrong');
       if(ch) ch.clear();
       setHTML(out, '');
       sync();
       if(opts.onHide) opts.onHide();
+      // A widget may put a new panel in this one's place: the reader's place moves there.
+      if(inside && !box.isConnected) host.querySelector('.mv-commit button:not([hidden]):not(:disabled)')?.focus({ preventScroll: true });
     }
     function setPrompt(html){ setHTML(q, html); }
     sync();
@@ -265,7 +273,7 @@
     let index = 0, conceded = false;
 
     function render(v){
-      const t = list[index];
+      const t = list[index], from = document.activeElement;
       tabBtns.forEach((b, k) => {
         b.classList.toggle('active', k === index);
         b.setAttribute('aria-pressed', k === index ? 'true' : 'false');
@@ -284,6 +292,8 @@
       }
       impBtn.hidden = v.ok || conceded;
       nextBtn.hidden = !(v.ok || (conceded && t.impossible)) || index === list.length - 1;
+      // Hiding the focused button would drop the reader's place on the page.
+      if((from === impBtn || from === nextBtn) && from.hidden) [nextBtn, impBtn, tabBtns[index]].find(b => !b.hidden).focus({ preventScroll: true });
     }
     function update(){
       const t = list[index];

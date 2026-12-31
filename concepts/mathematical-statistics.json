@@ -11,7 +11,7 @@
         "random-variables",
         "expectation-moments"
       ],
-      "blurb": "An estimator $\\hat\\theta_n=T(X_1,\\ldots,X_n)$ is a measurable function of the sample; bias is $\\mathbb{E}_\\theta[\\hat\\theta_n]-\\theta$, variance is $\\mathrm{Var}_\\theta(\\hat\\theta_n)$, and mean-square error decomposes as $\\mathrm{MSE}=\\mathrm{bias}^2+\\mathrm{variance}$. Consistency means $\\hat\\theta_n\\to\\theta$ in probability; a sufficient statistic carries all sample information about $\\theta$ via the Fisher–Neyman factorisation $f(x;\\theta)=g(T(x);\\theta)\\,h(x)$.",
+      "blurb": "An estimator is a function of the data that guesses a parameter. Its mean squared error is the square of the bias plus the variance. A function of the data is sufficient if, given its value, the data say nothing more about the parameter.",
       "tags": [
         "foundation"
       ]
@@ -24,7 +24,7 @@
         "ms-estimators",
         "it-kl-divergence"
       ],
-      "blurb": "The MLE maximises $\\ell(\\theta)=\\sum_i\\log f(X_i;\\theta)$, equivalently solves the score equation $\\partial_\\theta\\ell=0$. Under regularity, $\\hat\\theta_{\\mathrm{MLE}}$ is consistent and asymptotically normal: $\\sqrt n(\\hat\\theta_n-\\theta)\\xrightarrow{d}\\mathcal{N}(0,\\,1/I(\\theta))$ where $I(\\theta)=\\mathbb{E}_\\theta[(\\partial_\\theta\\log f)^2]$ is Fisher information. MLE minimises empirical KL to the true law, so it is the statistical mirror of $D(p\\,\\|\\,q)$.",
+      "blurb": "The maximum likelihood estimate is the value of the parameter that makes the observed data most probable. For many data it is almost normal around the true value with the variance $\\frac1{nI(\\theta)}$, if the density is smooth enough. Here $I(\\theta)$ is the Fisher information.",
       "tags": [
         "duality"
       ]
@@ -37,7 +37,7 @@
         "ms-estimators",
         "ms-mle"
       ],
-      "blurb": "Cramér–Rao: any unbiased $\\hat\\theta_n$ satisfies $\\mathrm{Var}_\\theta(\\hat\\theta_n)\\ge 1/(nI(\\theta))$ — Fisher information is the floor on estimator variance. An estimator hitting the floor is UMVU (uniformly minimum-variance unbiased). Rao–Blackwell: conditioning any unbiased estimator on a sufficient statistic strictly reduces variance, so UMVU lives among functions of complete sufficient statistics (Lehmann–Scheffé).",
+      "blurb": "An estimator without bias has at least the variance $\\frac1{nI(\\theta)}$, if the density depends on $\\theta$ smoothly. The step of Rao and Blackwell improves an estimator: take its mean over all data with the same value of a sufficient function.",
       "tags": [
         "duality"
       ]
@@ -49,7 +49,7 @@
       "prereqs": [
         "ms-mle"
       ],
-      "blurb": "A test of $H_0:\\theta\\in\\Theta_0$ vs $H_1:\\theta\\in\\Theta_1$ partitions the sample space into rejection / acceptance; size $\\alpha=\\sup_{\\Theta_0}\\mathbb{P}_\\theta(\\text{reject})$ is type-I error, power $1-\\beta=\\mathbb{P}_{\\theta_1}(\\text{reject})$. Neyman–Pearson lemma: for simple-vs-simple, the likelihood ratio test $\\Lambda(x)=L(\\theta_1;x)/L(\\theta_0;x)\\gtrless k$ is uniformly most powerful at every level. The $p$-value is the smallest $\\alpha$ at which the observed data would have rejected.",
+      "blurb": "A test rejects a hypothesis for certain data. Among all tests with the same probability of a false alarm, the one that uses the likelihood ratio finds a true alternative most often. A confidence interval contains the true value in, for example, $95\\,\\%$ of all experiments.",
       "tags": [
         "duality"
       ]
@@ -61,7 +61,7 @@
       "prereqs": [
         "ms-mle"
       ],
-      "blurb": "Bayes' rule on parameters: $\\pi(\\theta\\mid x)\\propto\\pi(\\theta)\\,L(\\theta;x)$ — the posterior is prior times likelihood, normalised. Conjugate priors close the family under updating (Beta–Binomial, Gamma–Poisson, Normal–Normal). MAP $\\hat\\theta=\\arg\\max\\pi(\\theta\\mid x)$ is the posterior mode; the posterior mean minimises squared-error loss. A $1-\\alpha$ credible interval is any region of posterior mass $1-\\alpha$ — typically the highest-posterior-density interval.",
+      "blurb": "We describe what we know about a parameter by a distribution. The data change it: the posterior is proportional to the prior times the likelihood. For many data the prior matters little.",
       "tags": [
         "duality"
       ]
@@ -75,7 +75,7 @@
         "convergence-rv",
         "ms-mle"
       ],
-      "blurb": "The delta method propagates CLT through smooth $g$: if $\\sqrt n(\\hat\\theta_n-\\theta)\\xrightarrow{d}\\mathcal{N}(0,\\sigma^2)$ then $\\sqrt n(g(\\hat\\theta_n)-g(\\theta))\\xrightarrow{d}\\mathcal{N}(0,g'(\\theta)^2\\sigma^2)$. Slutsky lets you replace nuisance estimates by their probability limits inside a converging sequence. Wilks' theorem: under $H_0$, $-2\\log\\Lambda_n\\xrightarrow{d}\\chi^2_{r}$ where $r=\\dim\\Theta-\\dim\\Theta_0$ — the LRT calibrates itself asymptotically without simulation.",
+      "blurb": "If $\\hat\\theta$ is almost normal, then $g(\\hat\\theta)$ is too, and its standard deviation is multiplied by the slope $|g'(\\theta)|$. For many data twice the logarithm of a likelihood ratio has a chi-square distribution, if the null hypothesis is true.",
       "tags": [
         "completion"
       ]
