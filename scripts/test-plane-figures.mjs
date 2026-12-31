@@ -8,7 +8,6 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
-import { FIGURES as QUANTUM, all as allPaths, chain as pathChain, density as boxDensity, distance as atomDistance, hermite as oscillatorState, left as boxLeft, packet as freePacket, radial as atomRadial, scatter as wallScatter, shoot as shootRight, width as packetWidth, zeros as shootZeros } from '../js/figures/quantum-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -20,6 +19,7 @@ import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } fro
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
+import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
 import { FIGURES as LIE, after, closure, conjugated, equal, kinds, parked, rotation, traceExp } from '../js/figures/lie-planes-scene.mjs';
 import { EQUATIONS, FIGURES as RINGS, NONZERO, PLANE_CURVES, above, away, bezout, colength, components, depth5, factors, fibreDim, minimal, primes as primeFactors, quotient, times, val } from '../js/figures/ring-planes-scene.mjs';
@@ -31,7 +31,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'quantum-planes': QUANTUM, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -59,20 +59,6 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [-0.5, 0]);
   drawn.handles.get('z').by([1, 0]);
   assert.deepEqual(z, [0, 0]);
-});
-
-test('Schrödinger equation: the numbers behind each figure', () => {
-const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), sum = (f, a, b, n = 4000) => { const h = (b - a) / n; let s = 0; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h) * h; return s; };
-  // The packet solves iψ_t = −ψ'' and has the area 1, the middle 2kt and the width of the formula.
-  { const [s, k, t] = [0.75, 1.5, 0.5], h = 1e-3; for (const x of [0, 1.2, 2.5]) { const D = (i) => (freePacket(s, k, t + h, x)[i] - freePacket(s, k, t - h, x)[i]) / (2 * h), Q = (i) => (freePacket(s, k, t, x + h)[i] - 2 * freePacket(s, k, t, x)[i] + freePacket(s, k, t, x - h)[i]) / (h * h); near(D(0), -Q(1), 1e-3); near(D(1), Q(0), 1e-3); } const d = (x) => { const [a, b] = freePacket(s, k, t, x); return a * a + b * b; }; near(sum(d, -20, 25), 1); near(sum((x) => x * d(x), -20, 25), 2 * k * t); near(Math.sqrt(sum((x) => (x - 2 * k * t) ** 2 * d(x), -20, 25)), packetWidth(s, t)); }
-  near(boxLeft([1, 2], 0), 0.5 + 4 / (3 * Math.PI)); near(boxLeft([1, 2], Math.PI / 3), 0.5 - 4 / (3 * Math.PI)); near(boxLeft([1, 3], 0.7), 0.5); near(boxDensity([1, 3], Math.PI / 4, 1), boxDensity([1, 3], 0, 1));
-  for (const [E, z] of [[1, 0], [3, 1], [5, 2], [7, 3]]) { const zs = shootRight(E); assert.ok(Math.abs(zs[1000][1]) < 0.01); assert.equal(shootZeros(zs), z); } assert.ok(shootRight(0.75)[1000][1] > 10); assert.ok(shootRight(1.25)[1000][1] < -10); assert.ok(shootRight(4)[1000][1] < -10);
-  for (let n = 0; n < 6; n++) { near(sum((x) => oscillatorState(n, x) ** 2, -9, 9), 1); near(sum((x) => oscillatorState(n, x) * oscillatorState(n + 1, x) * x, -9, 9), Math.sqrt((n + 1) / 2)); }
-  for (const [n, l] of [[1, 0], [2, 0], [3, 1], [4, 1], [4, 3]]) { const f = (r) => atomRadial(n, l, r), h = 1e-3; near(sum((r) => f(r) ** 2, 0, 120), 1, 1e-4); near(sum((r) => r * f(r) ** 2, 0, 120), atomDistance(n, l), 1e-2); for (const r of [1, 4.5]) near(-(f(r + h) - 2 * f(r) + f(r - h)) / (h * h) + ((l * (l + 1)) / (r * r) - 2 / r) * f(r), -f(r) / (n * n), 1e-4); }
-  // At both ends of the wall the values and the slopes fit, also with different speeds; R + T = 1; the closed formula.
-  for (const [E, a, U] of [[2, 1, 0], [3, 0.2, 2], [4, 1, 0], [8, 1.6, 0], [1, 0.5, 2]]) { const f = wallScatter(E, a, U), h = 1e-5; near(f.R + f.T, 1); for (const x of [0, a]) for (const i of [0, 1]) { const g = (y) => f.wave(y)[i]; near(g(x + 1e-9), g(x - 1e-9)); near((g(x + 2 * h) - g(x + h)) / h, (g(x - h) - g(x - 2 * h)) / h, 1e-2); } }
-  near(wallScatter(2, 1, 0).T, 1 / (1 + (16 * Math.sinh(Math.SQRT2) ** 2) / 16)); near(wallScatter(4 + Math.PI ** 2, 1, 0).T, 1); { const k = Math.sqrt(3); near(wallScatter(3, 0, 2).tt, (2 * k / (k + 1)) ** 2); }
-  { const z = pathChain(1, 30, 0.002).at(-1); near(Math.hypot(...z), allPaths(1), 0.04); let m = 0; for (let a = 0.02; a < 5; a += 0.02) m = Math.max(m, Math.hypot(...pathChain(1, a).at(-1))); near(m / allPaths(1), 1.342, 0.001); }
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
@@ -203,6 +189,23 @@ test('p-adic numbers: distances, nested balls, square roots, Newton polygons, th
   assert.deepEqual(falls([1, 4, 1, 1, 0]), [[4, 1 / 4]]); assert.deepEqual(falls([4, 2, 0, 0, 0]), [[2, 2], [2, 0]]); assert.deepEqual(falls([0, 3, 1, 2, 4]), [[2, -0.5], [1, -1], [1, -2]]);
   // The number of fields without a solution is even, and there is a small rational solution exactly if it is 0.
   for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) { if (!a || !b) continue; const bad = [0, 2, 3, 5].filter((p) => !solvable(a, b, p)).length, w = witness(a, b); assert.equal(bad % 2, 0); assert.equal(!!w, bad === 0); if (w) assert.equal(a * w[0] ** 2 + b * w[1] ** 2, w[2] ** 2); }
+});
+
+test('stochastic calculus: stakes, steps, sums, a change of measure, mean rewards, prices', () => {
+  const near = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`), h = 1e-3, sum = (/** @type {number[]} */ a) => a.reduce((s, x) => s + x, 0);
+  // Every choice of stakes has the mean gain 0; doubling wins on seven paths, and staking the position gives (S² − 3) / 2.
+  for (let i = 0; i < 7; i++) near(sum(gains(Array.from({ length: 7 }, (_, j) => (i === j ? 1 : 0)))), 0);
+  assert.deepEqual(gains([1, 0, 2, 0, 0, 0, 4]), [1, 1, 1, 1, 1, 1, 1, -7]); assert.deepEqual(gains([0, 1, -1, 2, 0, 0, -2]), [3, -1, -1, -1, -1, -1, -1, 3]);
+  near(normal(1.96), 0.9750021049, 1e-9); near(normal(-4), 3.167e-5, 1e-8); near(normal(0.5) + normal(-0.5), 1);
+  near(stepSums(wavy(1024))[0], 4, 1e-6); assert.ok(stepSums(wavy(256))[1] < 0.1 && stepSums(wavy(64))[1] > 0.1);
+  // On the drawn paths the squares add up to about 1, and the three sums differ by them.
+  for (const s of SEEDS) { const B = brownian(s, 1024); assert.ok(Math.abs(stepSums(B)[1] - 1) < 0.1); for (const n of [4, 16, 1024]) { const b = thin(B, n), [l, m, r] = [0, 0.5, 1].map((w) => running(b, w)[n]); near(m, B[1024] ** 2 / 2); near(r - l, stepSums(b)[1]); near((l + r) / 2, m); } }
+  let many = 0, squares = 0; for (let s = 1; s <= 400; s++) { const x = brownian(s, 64)[64]; many += x / 400; squares += (x * x) / 400; } assert.ok(Math.abs(many) < 0.15 && Math.abs(squares - 1) < 0.2);
+  for (const k in BENT) { const { f, slope, bend } = BENT[k]; for (const x of [-1.25, 0, 0.75]) { near((f(x + h) - f(x - h)) / (2 * h), slope(x), 1e-5); near((2 * lift(f, x, h)) / h ** 2, bend(x), 1e-5); } } near(lift(BENT.sq.f, 0.7, 0.5), 0.125);
+  // The variance solves v' = −2av + s², and the mean rewards solve u_s = u_xx / 2 and start as the reward.
+  for (const a of [0, 0.5, 2]) near((spread(a, 1.5, 1 + h) ** 2 - spread(a, 1.5, 1 - h) ** 2) / (2 * h), 2.25 - 2 * a * spread(a, 1.5, 1) ** 2, 1e-5);
+  for (const k in REWARDS) { const { g, u } = REWARDS[k]; for (const x of [-1.25, -0.5, 0.25, 1.5]) { near(u(x, 0), g(x)); near(u(x, 1e-6), g(x), 1e-3); near((u(x, 1 + h) - u(x, 1 - h)) / (2 * h), (u(x + h, 1) - 2 * u(x, 1) + u(x - h, 1)) / (2 * h * h), 1e-5); let m = 0; for (let z = -8; z < 8; z += 0.001) m += 0.001 * bell(z) * g(x + z); near(u(x, 1), m, 2e-3); } }
+  for (const S of [60, 100, 135]) for (const v of [0.1, 0.4, 1]) { let m = 0; for (let z = -8; z < 8; z += 0.001) m += 0.001 * bell(z) * Math.max(0, S * Math.exp(v * z - (v * v) / 2) - 100); near(call(S, v).price, m, 1e-2); near((call(S + h, v).price - call(S - h, v).price) / (2 * h), call(S, v).shares, 1e-5); assert.ok(call(S, v).price > S - 100); }
 });
 
 test('Riemann surfaces: charts, continuation, covers, gluings, hyperbolic polygons, divisors', () => {
