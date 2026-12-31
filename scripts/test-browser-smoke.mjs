@@ -1679,6 +1679,15 @@ const PAGES = [
     quiz: 'aca-overview',
   },
   {
+    // The Langlands program, on the teaching patterns.
+    page: 'langlands-program.html',
+    interact: [
+      { widget: 'w-lp-zeros', range: '#lp-p' },
+      { widget: 'w-lp-curve', range: '#lp-c' },
+    ],
+    quiz: 'langlands-philosophy',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
