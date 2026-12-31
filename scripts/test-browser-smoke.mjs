@@ -2320,6 +2320,11 @@ const PHONE_PAGES = [
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'search.html', phone: true, meta: true, check: searchPhoneCheck },
   { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },
+  { page: 'category-theory.html', phone: true, check: phoneOpeningCheck },
+  { page: 'ordinary-differential-equations.html', phone: true, check: phoneOpeningCheck },
+  { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
+  { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
+  { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
@@ -2467,6 +2472,77 @@ async function phoneDragCheck(page, attr, points, swiped) {
   await page.waitForTimeout(300);
   assert(await page.evaluate(() => scrollY) === top, 'w-orbit: a finger on the sphere scrolled the page');
   assert(before && await nameTop() !== before, 'w-orbit: a finger did not turn the sphere');
+}
+
+// Every slider on the page has a track a finger can use, and a finger drags
+// those of `widget` through their middle to both ends, the widget redrawing.
+async function phoneSliderCheck(page, widget) {
+  const phone = page.viewportSize();
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(200);
+    const short = await page.evaluate(() => [...document.querySelectorAll('input[type=range]')]
+      .map((e) => ({ id: e.id, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height }))
+      .filter((r) => r.w && (r.w < 140 || r.h < 24)).map((r) => `${r.id} ${Math.round(r.w)}×${Math.round(r.h)}`));
+    assert(!short.length, `at ${width}px these sliders are too small for a finger: ${short.join(', ')}`);
+    const sliders = page.locator(`${widget} input[type=range]`);
+    assert(await sliders.count(), `no slider in ${widget}`);
+    for (const slider of await sliders.all()) {
+      await slider.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.waitForTimeout(150);
+      const box = await slider.boundingBox(), y = box.y + box.height / 2;
+      const at = () => slider.evaluate((el) => (el.value - el.min) / (el.max - el.min));
+      const look = () => page.locator(widget).innerHTML();
+      const seen = [], drawn = new Set();
+      await touch('touchStart', { x: box.x + box.width / 2, y });
+      for (const f of [0.5, 0.3, -0.05, 0.4, 0.7, 1.05]) {
+        await touch('touchMove', { x: box.x + box.width * f, y });
+        await page.waitForTimeout(60);
+        seen.push(await at());
+        drawn.add(await look());
+      }
+      await touch('touchEnd');
+      const id = await slider.getAttribute('id');
+      assert(seen[2] === 0 && seen[5] === 1 && seen[4] > 0 && seen[4] < 1, `at ${width}px a finger took #${id} through ${seen.map((v) => v.toFixed(2)).join(', ')}, not to both ends`);
+      assert(drawn.size >= 3, `at ${width}px ${widget} did not redraw as #${id} was dragged`);
+    }
+  }
+  await page.setViewportSize(phone);
+}
+
+// A topic's opening on a phone: the title at the phone size, each line of
+// links the width of the page, and the service mark (on a built site) out of
+// the text's way, in the "more" panel.
+async function phoneOpeningCheck(page) {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => ({
+      title: parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize) / parseFloat(getComputedStyle(document.documentElement).fontSize),
+      main: document.querySelector('.page-context').getBoundingClientRect().width,
+      rows: [...document.querySelectorAll('.page-context .ctx-value')].map((v) => v.getBoundingClientRect().width),
+      mark: document.querySelector('.mv-service-mark')?.getClientRects().length,
+    }));
+    assert(r.title < 2.2, `at ${width}px the title is ${r.title}rem, the desktop size`);
+    assert(r.rows.length && r.rows.every((w) => w > r.main - 2), `at ${width}px the opening's links have ${r.rows.map(Math.round)} of ${Math.round(r.main)}px`);
+    assert(!r.mark, `at ${width}px the service mark lies over the page`);
+    await phoneWidthCheck(page);
+  }
+  // Text at twice the size: "more" stays on the screen and the title is not cut off.
+  const big = await page.addStyleTag({ content: 'html{font-size:200% !important}' });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.waitForTimeout(200);
+  const at200 = await page.evaluate(() => ({ more: document.querySelector('.toc-more-btn').getBoundingClientRect().right,
+    cut: [...document.querySelectorAll('.hero h1, .ctx-value')].some((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth) }));
+  assert(at200.more <= 320 && !at200.cut, `with text at 200% "more" ends at ${Math.round(at200.more)}px and the opening is ${at200.cut ? '' : 'not '}cut off`);
+  await big.evaluate((el) => el.remove());
+  const mark = page.locator('.mv-service-mark');
+  if (!(await mark.count())) return;
+  await page.locator('nav.toc .toc-more-btn').tap();
+  assert(await mark.isVisible(), 'the "more" panel does not show the service mark');
+  await page.keyboard.press('Escape');
 }
 
 async function phoneWidthCheck(page) {
