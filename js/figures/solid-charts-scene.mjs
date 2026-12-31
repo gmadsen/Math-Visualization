@@ -118,7 +118,7 @@ export function readoutTeX(mode, s) {
     return s.f === 0 ? `The load is $${num(s.p, 1)}$ of the critical one. The column stands straight, but the smallest push makes it bend.` : `The load is $${num(s.p, 1)}$ of the critical one. The ends turn by $${num((tilt(s.p) * 180) / Math.PI, 0)}^\\circ$, and the height is $${num(height(s))}$ of the length.`;
   }
   if (mode === 'hole') return `At the side the stress is $${num(most(s))}$ times the pull, at the top $${num(rim(s, Math.PI / 2))}$ times.`;
-  return `At the stretch $${num(s.l, 1)}$ the pressure is $${num(pressure(s.l, s.c))}$. ${rises(s.c) ? 'It rises on the whole way.' : 'It rises, falls, and may rise again.'}`;
+  return `At the stretch $${num(s.l, 1)}$ the pressure is $${num(pressure(s.l, s.c))}$. ${rises(s.c) ? 'It rises on the whole way.' : s.c === 0 ? 'It rises and then falls.' : 'It rises, falls, and rises again.'}`;
 }
 
 /** @typedef {{ goal: string, check: (s: State) => true | string, why: string, impossible?: boolean, hint?: string }} Goal */
