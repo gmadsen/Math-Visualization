@@ -1786,6 +1786,7 @@ const META_PAGES = [
       await page.locator('#results .hit .label.question').first()
         .waitFor({ timeout: 5000 })
         .catch(() => { throw new Error('search for "Yoneda" returned no quiz question'); });
+      await searchEnterCheck(page);
     },
   },
   {
@@ -2152,6 +2153,56 @@ async function phoneBarCheck(page) {
   await page.touchscreen.tap(8, open.y + open.height + 40);
   await page.waitForTimeout(100);
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
+}
+
+// search.html: Enter opens a result of the query in the field, never of the
+// one before it, however soon it follows. Pasting and the keys after it are
+// sent in one task, so they always beat the delay before a typed search.
+// Links are recorded instead of followed. Ends with a search on screen.
+async function searchEnterCheck(page) {
+  await page.evaluate(() => {
+    window.__opened = [];
+    document.getElementById('results').addEventListener('click', (e) => {
+      const a = e.target.closest('a.hit');
+      if (a) { e.preventDefault(); window.__opened.push(a.querySelector('.htitle').textContent); }
+    });
+    localStorage.removeItem('mvnb.search.recent.v1');
+  });
+  const pasteThen = (text, ...keys) => page.evaluate(([t, ks]) => {
+    const q = document.getElementById('q');
+    window.__opened.length = 0;
+    q.value = t;
+    q.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
+    for (const key of ks) q.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    return { opened: [...window.__opened], recent: JSON.parse(localStorage.getItem('mvnb.search.recent.v1') || '[]'),
+      titles: [...document.querySelectorAll('#results .hit .htitle')].map((x) => x.textContent) };
+  }, [text, keys]);
+
+  let got = await pasteThen('Galois', 'Enter');
+  assert(got.opened.length === 1 && /galois/i.test(got.opened[0]), `"Galois" pasted over "Yoneda", then Enter, opened [${got.opened}]`);
+  assert(got.recent[0] === 'Galois' && !got.recent.includes('Yoneda'), `it left the recent searches [${got.recent}]`);
+  got = await pasteThen('zzqxj', 'Enter');
+  assert(got.opened.length === 0, `a query with no results opened "${got.opened}"`);
+  got = await pasteThen('Yoneda', 'ArrowDown', 'ArrowDown', 'Enter');
+  assert(got.titles.length > 1 && got.opened[0] === got.titles[1], `pasting, two ArrowDowns and Enter opened "${got.opened}", not the second result "${got.titles[1]}"`);
+  assert(!got.recent.includes('zzqxj'), 'a query with no results is in the recent searches');
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen(',', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `a query of only a comma opened "${got.opened}"`);
+  await pasteThen('Yoneda', 'ArrowDown');
+  got = await pasteThen('', 'Enter');
+  assert(got.opened.length === 0 && got.titles.length === 0, `Enter in the cleared field opened "${got.opened}"`);
+
+  // At a reader's pace: the arrow keys choose, and the choice outlasts a pause.
+  await page.locator('#q').fill('Yoneda');
+  await page.locator('#results .hit').first().waitFor({ timeout: 5000 });
+  await page.waitForTimeout(200);
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowUp');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('Enter');
+  const [opened, second] = await page.evaluate(() => [window.__opened.join(), document.querySelectorAll('#results .hit .htitle')[1].textContent]);
+  assert(opened === second, `three ArrowDowns, an ArrowUp and Enter opened "${opened}", not the second result "${second}"`);
 }
 
 // pathway.html (see its PAGES entry).
