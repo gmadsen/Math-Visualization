@@ -50,7 +50,7 @@ export const LOW = (() => { let x = -1.2; for (let i = 0; i < 50; i++) x -= (4 *
 export const rest = (s) => best(s.t) - s.m;
 /** Negative inside of the ovals. @param {number} x @param {number} y @param {State} s */
 export const level = (x, y, { e, d }) => (x * x + 4 * y * y - 4) * (4 * x * x + y * y - 4) - e - d * x;
-const SIDE = 2.6, N = 130;
+const SIDE = 2.6, N = 260; // steps of 0.02: the smallest ovals, at e = -9 and d = 1, are 0.04 wide
 /** The signs of level on a grid. The grid misses the crossings of the ellipses. @param {State} s */
 function grid(s) {
   const at = (/** @type {number} */ i) => -SIDE + (2 * SIDE * i) / N;
@@ -74,8 +74,11 @@ export function ovals(s) {
   const out = { ovals: parts[0] + parts[1] - 1, nested: holes > 0, crossed: s.e === 0 && s.d === 0 };
   known.set(key, out); return out;
 }
+/** @type {Map<string, [V, V][]>} */
+const drawn = new Map();
 /** The curve level = 0 as short pieces. @param {State} s @returns {[V, V][]} */
 export function pieces(s) {
+  const key = `${s.e},${s.d}`, old = drawn.get(key); if (old) return old;
   const { at, v } = grid(s), out = /** @type {[V, V][]} */ ([]);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], cut = /** @type {V[]} */ ([]);
@@ -85,7 +88,7 @@ export function pieces(s) {
     }
     for (let k = 0; k + 1 < cut.length; k += 2) out.push([cut[k], cut[k + 1]]);
   }
-  return out;
+  drawn.set(key, out); return out;
 }
 
 // ---------------------------------------------------------------------------
