@@ -1,76 +1,41 @@
 {
   "topic": "spectral-theory",
   "title": "Spectral theory",
-  "hero": "<section class=\"hero\">\n  <h1>Spectral theory</h1>\n  <p class=\"sub\">From eigenvalues of matrices to projection-valued measures: the analytic dictionary that turns operators into multiplications.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Spectral theory</h1>\n  <p class=\"sub\">A symmetric matrix becomes simple if we look along its eigenvectors. Operators on infinite-dimensional spaces may have no eigenvectors at all, and still something of this picture is true. The spectrum takes the place of the eigenvalues. It gives the tones of a drum and the energies of an atom.</p>\n</section>",
   "sections": [
     {
       "id": "spectrum",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectrum\">\n<h2>1. Spectrum of a bounded operator</h2>\n<p>For a bounded operator $T$ on a Hilbert space $H$, the <em>spectrum</em> is\n$$\\sigma(T) = \\{\\lambda \\in \\mathbb{C} : T-\\lambda I \\text{ is not invertible in } B(H)\\}.$$\nOn finite-dimensional $H$ this is just the set of eigenvalues. In infinite dimensions $T-\\lambda I$ can fail to be invertible in three different ways, and the spectrum decomposes accordingly:</p>\n<ul>\n  <li><strong>Point spectrum</strong> $\\sigma_p(T)$: $T-\\lambda I$ has non-trivial kernel — $\\lambda$ is a genuine eigenvalue.</li>\n  <li><strong>Continuous spectrum</strong> $\\sigma_c(T)$: $T-\\lambda I$ is injective and its range is dense but not closed.</li>\n  <li><strong>Residual spectrum</strong> $\\sigma_r(T)$: $T-\\lambda I$ is injective but its range is not dense.</li>\n</ul>\n<p>Three theorems anchor the picture: $\\sigma(T)$ is a non-empty <em>compact</em> subset of $\\overline{B(0,\\|T\\|)}\\subset\\mathbb{C}$ (Liouville for the resolvent), and the spectral radius formula $r(T)=\\lim_n \\|T^n\\|^{1/n}$ recovers it from the norm.</p>\n\n"
+          "html": "<section id=\"spectrum\">\n<h2>1. The spectrum</h2>\n<p>Let $H$ be a complex Hilbert space, not $0$, and $T$ a bounded operator on $H$. For a matrix we ask for the $\\lambda$ with $Tx=\\lambda x$ for some $x\\ne0$. For operators this question is too narrow. We ask instead when $T-\\lambda$ has an inverse.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>spectrum</strong> $\\sigma(T)$ is the set of all $\\lambda\\in\\mathbb C$ for which $T-\\lambda I$ has no bounded inverse. We write $T-\\lambda$ for $T-\\lambda I$.</div>\n<p>In a finite-dimensional space these are the eigenvalues. In general there are <a href=\"./functional-analysis.html#spec-class\">more ways to have no inverse</a>. A good example is multiplication by a function. Let $g$ be a continuous real function on $[0,1]$ and</p>\n<p style=\"text-align:center\">$\\displaystyle (M_gf)(x)=g(x)f(x)\\qquad\\text{on } L^2[0,1].$</p>\n<p>If $\\lambda$ is not a value of $g$, then we can divide by $g-\\lambda$, and this is a bounded inverse of $M_g-\\lambda$. What happens if $\\lambda$ is a value of $g$? In the figure $f$ is constant on the yellow strip and $0$ outside, and its norm is $1$. If $f$ were an eigenvector for $\\lambda$, then $gf-\\lambda f$ would be $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "op",
-            "title": "Three operators on $\\ell^2(\\mathbb{Z})$",
-            "layout": [
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "op-shift",
-                    "className": "active",
-                    "label": "Bilateral shift $S$"
-                  },
-                  {
-                    "id": "op-mult",
-                    "label": "Multiplication $M_g$"
-                  },
-                  {
-                    "id": "op-volterra",
-                    "label": "Volterra $V$"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "spec-svg",
-                "viewBox": "0 0 640 360",
-                "width": 640,
-                "height": 360,
-                "titleText": "Three operators on $\\ell^2(\\mathbb{Z})$"
-              },
-              {
-                "kind": "readout",
-                "id": "spec-readout"
-              }
-            ],
-            "hint": "Pick an operator; the spectrum lights up in the complex plane.",
-            "bodyScript": "  const svg = document.getElementById('spec-svg');\n  const out = document.getElementById('spec-readout');\n  const cx = 320, cy = 180, scale = 110;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function axes(){\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:40,y1:cy,x2:600,y2:cy,stroke:\"var(--line)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:cx,y1:30,x2:cx,y2:330,stroke:\"var(--line)\",\"stroke-width\":1}));\n    const lx = SVG(\"text\",{x:595,y:cy-6,\"font-size\":12,fill:\"var(--mute)\"}); lx.textContent=\"Re\"; svg.appendChild(lx);\n    const ly = SVG(\"text\",{x:cx+8,y:38,\"font-size\":12,fill:\"var(--mute)\"}); ly.textContent=\"Im\"; svg.appendChild(ly);\n    // unit circle reference\n    svg.appendChild(SVG(\"circle\",{cx,cy,r:scale,fill:\"none\",stroke:\"var(--line)\",\"stroke-dasharray\":\"3 4\"}));\n    const t = SVG(\"text\",{x:cx+scale+4,y:cy-4,\"font-size\":11,fill:\"var(--mute)\"}); t.textContent=\"|λ|=1\"; svg.appendChild(t);\n    // origin label\n    const o = SVG(\"text\",{x:cx-10,y:cy+14,\"font-size\":11,fill:\"var(--mute)\"}); o.textContent=\"0\"; svg.appendChild(o);\n  }\n  function drawShift(){\n    // unit circle (continuous spectrum)\n    svg.appendChild(SVG(\"circle\",{cx,cy,r:scale,fill:\"none\",stroke:\"var(--cyan)\",\"stroke-width\":3}));\n    const t = SVG(\"text\",{x:cx+scale+22,y:cy+30,\"font-size\":12,fill:\"var(--cyan)\"}); t.textContent=\"σ(S) = unit circle\"; svg.appendChild(t);\n    out.textContent = \"Bilateral shift S on ℓ²(ℤ): unitary operator. σ(S) = {λ : |λ|=1}, all continuous. No eigenvalues — geometric sequences λⁿ are not in ℓ².\";\n  }\n  function drawMult(){\n    // [-1, 1] interval\n    svg.appendChild(SVG(\"line\",{x1:cx-scale,y1:cy,x2:cx+scale,y2:cy,stroke:\"var(--yellow)\",\"stroke-width\":4}));\n    svg.appendChild(SVG(\"circle\",{cx:cx-scale,cy,r:4,fill:\"var(--yellow)\"}));\n    svg.appendChild(SVG(\"circle\",{cx:cx+scale,cy,r:4,fill:\"var(--yellow)\"}));\n    const t = SVG(\"text\",{x:cx+scale+18,y:cy+30,\"font-size\":12,fill:\"var(--yellow)\"}); t.textContent=\"σ(M_g) = essential range g(x)\"; svg.appendChild(t);\n    out.textContent = \"Multiplication by g(x)=x on L²[-1,1]: self-adjoint. σ(M_g) = [-1, 1] continuous. The point spectrum is empty: the only candidates would be δ-functions which are not in L².\";\n  }\n  function drawVolterra(){\n    // Volterra operator (Vf)(x) = ∫₀ˣ f — quasi-nilpotent, σ = {0}\n    svg.appendChild(SVG(\"circle\",{cx,cy,r:6,fill:\"var(--pink)\"}));\n    const t = SVG(\"text\",{x:cx+18,y:cy+5,\"font-size\":12,fill:\"var(--pink)\"}); t.textContent=\"σ(V) = {0}\"; svg.appendChild(t);\n    out.textContent = \"Volterra operator (Vf)(x)=∫₀ˣ f on L²[0,1]: quasi-nilpotent. σ(V) = {0}, and 0 is in the continuous spectrum — V is injective with dense range (range = {g∈H¹:g(0)=0}, dense in L²) but the inverse d/dx is unbounded. Spectral radius = 0 yet ‖V‖ = 2/π.\";\n  }\n  function setOp(which){\n    clear();\n    axes();\n    document.getElementById(\"op-shift\").classList.toggle(\"active\", which===\"shift\");\n    document.getElementById(\"op-mult\").classList.toggle(\"active\", which===\"mult\");\n    document.getElementById(\"op-volterra\").classList.toggle(\"active\", which===\"volterra\");\n    if(which===\"shift\") drawShift();\n    else if(which===\"mult\") drawMult();\n    else drawVolterra();\n  }\n  document.getElementById(\"op-shift\").addEventListener(\"click\",()=>setOp(\"shift\"));\n  document.getElementById(\"op-mult\").addEventListener(\"click\",()=>setOp(\"mult\"));\n  document.getElementById(\"op-volterra\").addEventListener(\"click\",()=>setOp(\"volterra\"));\n  setOp(\"shift\");"
+            "widgetId": "w-sp-almost",
+            "title": "Almost an eigenvector",
+            "hint": "choose $g$, $\\lambda$ and the width $w$ of the strip, and drag the strip; the dashed line has the height $\\lambda$",
+            "figure": "almost",
+            "controls": "<div class=\"row\" id=\"sa-g\" role=\"group\" aria-label=\"The function g\"><span class=\"small\">$g$</span><button type=\"button\" data-v=\"x\">$g(x)=x$</button><button type=\"button\" data-v=\"flat\">with a flat part</button></div><div class=\"row\"><label for=\"sa-w\">$w$</label><input id=\"sa-w\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"5\" aria-label=\"The width of the strip\"><span id=\"sa-w-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"sa-l\">$\\lambda$</label><input id=\"sa-l\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The number lambda\"><span id=\"sa-l-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "op"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>We call $\\lambda$ an <strong>approximate eigenvalue</strong> of $T$ if there are vectors $x_n$ with $\\|x_n\\|=1$ and $\\|Tx_n-\\lambda x_n\\|\\to0$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Every approximate eigenvalue lies in the spectrum. For a continuous $g$ the spectrum of $M_g$ is the set of values of $g$.</div>\n<p><strong>Proof.</strong> If $T-\\lambda$ has a bounded inverse $R$, then $1=\\|x\\|=\\|R(T-\\lambda)x\\|\\le\\|R\\|\\,\\|Tx-\\lambda x\\|$ for every $x$ of norm $1$. So $\\|Tx-\\lambda x\\|\\ge1/\\|R\\|$ cannot become small. This is the first statement. Now let $\\lambda=g(c)$. The normalised box functions on shorter and shorter intervals around $c$ satisfy $\\|gf-\\lambda f\\|\\to0$, because $g$ is continuous. So $\\lambda\\in\\sigma(M_g)$. We saw above that all other $\\lambda$ do not belong to the spectrum. $\\square$</p>\n<p>For $g(x)=x$ the spectrum is $[0,1]$, and there is no eigenvalue: $(x-\\lambda)f(x)=0$ forces $f=0$ outside of one point. Such a point has the measure $0$, so $f=0$ in $L^2$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The spectrum of a bounded operator $T$ is compact and not empty. It lies in the disk $|\\lambda|\\le\\|T\\|$. The largest $|\\lambda|$ in it is the <strong>spectral radius</strong> $r(T)=\\lim_{n\\to\\infty}\\|T^n\\|^{1/n}$.</div>\n<p><strong>Parts of the proof.</strong> For $|\\lambda|\\gt\\|T\\|$ the series $-\\sum_{n\\ge0}\\lambda^{-n-1}T^n$ converges, and it is the inverse of $T-\\lambda$. That the spectrum is closed follows from the first theorem of the next section. If it were empty, then $\\lambda\\mapsto\\langle(T-\\lambda)^{-1}x,y\\rangle$ would be a holomorphic function on $\\mathbb C$ that tends to $0$ at infinity. By <a href=\"./complex-analysis.html#liouville\">Liouville's theorem</a> it would be $0$ for all $x,y$, and this is impossible for an inverse. We do not prove the formula for $r(T)$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#bounded\">Bounded operators and adjoints</a></li>\n    <li><a href=\"./functional-analysis.html#spec-class\">Spectrum classification: point, continuous, residual</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-theory.html#self-adjoint\">Spectral theory</a> · Spectrum of self-adjoint operators</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -79,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#bounded\">Bounded operators and adjoints</a></li>\n    <li><a href=\"./functional-analysis.html#spec-class\">Spectrum classification: point, continuous, residual</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-theory.html#self-adjoint\">Spectral theory</a> · Spectrum of self-adjoint operators</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -88,65 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"self-adjoint\">\n<h2>2. Self-adjoint spectrum lives on $\\mathbb{R}$</h2>\n<p>If $T = T^*$ on a Hilbert space, two strong constraints follow:</p>\n<ul>\n  <li>$\\sigma(T) \\subset \\mathbb{R}$. The proof: for $\\lambda = a + ib$ with $b \\ne 0$, $\\|(T-\\lambda)\\varphi\\|^2 = \\|(T-a)\\varphi\\|^2 + b^2\\|\\varphi\\|^2 \\ge b^2\\|\\varphi\\|^2$, so $T-\\lambda$ is bounded below — and the same inequality for $T-\\bar\\lambda = (T-\\lambda)^*$ shows the range is dense, giving invertibility.</li>\n  <li>$r(T) = \\|T\\|$. Because $\\|T^2\\| = \\|T^*T\\| = \\|T\\|^2$ for self-adjoint $T$, induction gives $\\|T^{2^k}\\| = \\|T\\|^{2^k}$, and the spectral-radius limit equals $\\|T\\|$.</li>\n</ul>\n<p>The residual spectrum is also empty: if $T-\\lambda$ has range not dense for $\\lambda \\in \\mathbb{R}$, then $\\overline{\\mathrm{Ran}(T-\\lambda)}^{\\perp}=\\ker(T-\\lambda)^*=\\ker(T-\\lambda)\\ne 0$, so $\\lambda$ is actually an eigenvalue — contradiction. Self-adjoint spectra split into point + continuous parts only.</p>\n\n"
+          "html": "<section id=\"self-adjoint\">\n<h2>2. Self-adjoint operators</h2>\n<p>How large is the inverse of $T-\\lambda$? It gives us a region without spectrum.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\lambda\\notin\\sigma(T)$. Then the open disk around $\\lambda$ with the radius $1/\\|(T-\\lambda)^{-1}\\|$ contains no point of the spectrum.</div>\n<p><strong>Proof.</strong> Let $R=(T-\\lambda)^{-1}$ and $|\\mu-\\lambda|\\lt1/\\|R\\|$. Then $T-\\mu=(T-\\lambda)\\bigl(I-(\\mu-\\lambda)R\\bigr)$. The second factor has an inverse, the series $\\sum_{n\\ge0}(\\mu-\\lambda)^nR^n$. So $T-\\mu$ has one too. $\\square$</p>\n<p>An operator is <strong>self-adjoint</strong> if $\\langle Tx,y\\rangle=\\langle x,Ty\\rangle$ for all $x,y\\in H$, that is, $T=T^*$.</p>\n<p>The figure shows this disk for two matrices:</p>\n<p style=\"text-align:center\">$\\displaystyle S=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad N=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}.$</p>\n<p>$S$ is self-adjoint and $N$ is not. For which of them does the disk reach the spectrum?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "herm",
-            "title": "Random Hermitian matrix: spectrum on the real line",
-            "layout": [
-              {
-                "kind": "row",
-                "children": [
-                  {
-                    "kind": "button",
-                    "id": "btn-resample",
-                    "label": "Resample"
-                  },
-                  {
-                    "kind": "span",
-                    "attrs": " id=\"herm-stat\" class=\"small\""
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "herm-svg",
-                "viewBox": "0 0 640 220",
-                "width": 640,
-                "height": 220,
-                "titleText": "Random Hermitian matrix: spectrum on the real line"
-              },
-              {
-                "kind": "readout",
-                "id": "herm-readout"
-              }
-            ],
-            "hint": "Resample $4\\times 4$ Hermitian $A$; eigenvalues are real.",
-            "bodyScript": "  const svg = document.getElementById(\"herm-svg\");\n  const out = document.getElementById(\"herm-readout\");\n  const stat = document.getElementById(\"herm-stat\");\n  const cx = 320, cy = 110, sx = 80;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function randHerm(n){\n    // build A = (B + B*)/2 with B real-complex Gaussian\n    const A = [];\n    for(let i=0;i<n;i++){ A.push(new Array(n)); }\n    for(let i=0;i<n;i++){\n      for(let j=i;j<n;j++){\n        const re = (Math.random()*2 - 1) * 1.2;\n        const im = i===j ? 0 : (Math.random()*2 - 1) * 1.2;\n        A[i][j] = [re, im];\n        A[j][i] = [re, -im];\n      }\n    }\n    return A;\n  }\n  // Power iteration with deflation for n=4 small Hermitian — cheap eigenvalue extraction.\n  // For demo purposes: convert to real symmetric 2n x 2n form and use Jacobi.\n  function eigsHerm(A){\n    const n = A.length;\n    // expand to real 2n × 2n: [[Re, -Im], [Im, Re]]\n    const N = 2*n;\n    const M = [];\n    for(let i=0;i<N;i++){ M.push(new Array(N).fill(0)); }\n    for(let i=0;i<n;i++){\n      for(let j=0;j<n;j++){\n        const [re, im] = A[i][j];\n        M[i][j] = re;\n        M[i+n][j+n] = re;\n        M[i][j+n] = -im;\n        M[i+n][j] = im;\n      }\n    }\n    // Jacobi eigenvalue (symmetric)\n    const eps = 1e-10;\n    let maxIter = 200;\n    while(maxIter--){\n      let p=0, q=1, big=0;\n      for(let i=0;i<N;i++){\n        for(let j=i+1;j<N;j++){\n          if(Math.abs(M[i][j]) > big){ big = Math.abs(M[i][j]); p=i; q=j; }\n        }\n      }\n      if(big < eps) break;\n      const theta = (M[q][q]-M[p][p])/(2*M[p][q]);\n      const t = Math.sign(theta)/(Math.abs(theta)+Math.sqrt(1+theta*theta));\n      const c = 1/Math.sqrt(1+t*t), s = t*c;\n      const Mpp = M[p][p], Mqq = M[q][q], Mpq = M[p][q];\n      M[p][p] = c*c*Mpp - 2*s*c*Mpq + s*s*Mqq;\n      M[q][q] = s*s*Mpp + 2*s*c*Mpq + c*c*Mqq;\n      M[p][q] = M[q][p] = 0;\n      for(let i=0;i<N;i++){\n        if(i!==p && i!==q){\n          const Mip = M[i][p], Miq = M[i][q];\n          M[i][p] = M[p][i] = c*Mip - s*Miq;\n          M[i][q] = M[q][i] = s*Mip + c*Miq;\n        }\n      }\n    }\n    // each Hermitian eigenvalue appears twice in M; collect distinct\n    const evs = [];\n    for(let i=0;i<N;i++) evs.push(M[i][i]);\n    evs.sort((a,b)=>a-b);\n    const uniq = [];\n    for(let i=0;i<evs.length;i+=2) uniq.push((evs[i]+evs[i+1])/2);\n    return uniq;\n  }\n  function draw(){\n    clear();\n    // real axis\n    svg.appendChild(SVG(\"line\",{x1:40,y1:cy,x2:600,y2:cy,stroke:\"var(--line)\",\"stroke-width\":1}));\n    // tick marks at integers -3..3\n    for(let k=-3;k<=3;k++){\n      svg.appendChild(SVG(\"line\",{x1:cx+k*sx,y1:cy-4,x2:cx+k*sx,y2:cy+4,stroke:\"var(--mute)\",\"stroke-width\":1}));\n      const t = SVG(\"text\",{x:cx+k*sx,y:cy+18,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"middle\"}); t.textContent=String(k); svg.appendChild(t);\n    }\n    const A = randHerm(4);\n    const evs = eigsHerm(A);\n    let txt = \"λ ≈ \";\n    evs.forEach((l,i)=>{\n      const x = cx + l*sx;\n      svg.appendChild(SVG(\"circle\",{cx:x,cy,r:7,fill:\"var(--yellow)\",stroke:\"#222\",\"stroke-width\":1}));\n      const lab = SVG(\"text\",{x,y:cy-14,\"font-size\":11,fill:\"var(--ink)\",\"text-anchor\":\"middle\"});\n      lab.textContent = l.toFixed(2);\n      svg.appendChild(lab);\n      txt += (i?\", \":\"\") + l.toFixed(3);\n    });\n    // claim badge\n    const t = SVG(\"text\",{x:50,y:cy-30,\"font-size\":12,fill:\"var(--green)\"}); t.textContent=\"Im(λ) = 0 for every eigenvalue (Hermitian)\"; svg.appendChild(t);\n    stat.textContent = \"spread \" + (evs[evs.length-1]-evs[0]).toFixed(2);\n    out.textContent = txt;\n  }\n  document.getElementById(\"btn-resample\").addEventListener(\"click\", draw);\n  draw();"
+            "widgetId": "w-sp-disk",
+            "title": "A disk without spectrum",
+            "hint": "choose the matrix $T$ and drag $\\lambda$; pink: the eigenvalues; green: the disk of the theorem",
+            "figure": "disk",
+            "controls": "<div class=\"row\" id=\"sb-t\" role=\"group\" aria-label=\"The matrix T\"><span class=\"small\">$T$</span><button type=\"button\" data-v=\"s\">$S$</button><button type=\"button\" data-v=\"n\">$N$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "herm"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $T$ be bounded and self-adjoint. Then:\n<ol><li>The spectrum is real.</li>\n<li>$\\lambda\\in\\sigma(T)$ exactly if $\\lambda$ is an approximate eigenvalue.</li>\n<li>$\\|T\\|$ is the largest $|\\lambda|$ in $\\sigma(T)$.</li>\n<li>For $\\lambda\\notin\\sigma(T)$ the norm of $(T-\\lambda)^{-1}$ is $1$ divided by the distance from $\\lambda$ to $\\sigma(T)$.</li></ol></div>\n<p><strong>Proof.</strong> 1. Let $\\lambda=a+ib$ with $b\\ne0$. The mixed terms cancel, because $T-a$ is self-adjoint and $ib$ is imaginary:</p>\n<p style=\"text-align:center\">$\\displaystyle \\|(T-\\lambda)x\\|^2=\\|(T-a)x\\|^2+b^2\\|x\\|^2\\ \\ge\\ b^2\\|x\\|^2 .$</p>\n<p>So $T-\\lambda$ is injective, and its range is closed. A vector $y$ that is orthogonal to the range satisfies $(T-\\bar\\lambda)y=0$. The same inequality for $\\bar\\lambda$ gives $y=0$. So the range is all of $H$, and the inverse is bounded by $1/|b|$.</p>\n<p>2. Suppose that $\\lambda$ is real and no approximate eigenvalue. Then there is a $c\\gt0$ with $\\|(T-\\lambda)x\\|\\ge c\\|x\\|$ for all $x$. We conclude as in 1 that $T-\\lambda$ has a bounded inverse. The other direction was shown in section 1.</p>\n<p>3. We have $\\|Tx\\|^2=\\langle T^2x,x\\rangle\\le\\|T^2\\|$ for $\\|x\\|=1$. So $\\|T^2\\|=\\|T\\|^2$, and then $\\|T^{2^k}\\|=\\|T\\|^{2^k}$. The formula for the spectral radius gives $r(T)=\\|T\\|$.</p>\n<p>4. The operator $R=(T-\\lambda)^{-1}$ is <strong>normal</strong>: $RR^*=R^*R$. For normal operators we still have $\\|R\\|=r(R)$, by a similar argument. The spectrum of $R$ consists of the numbers $1/(\\mu-\\lambda)$ with $\\mu\\in\\sigma(T)$. The largest absolute value belongs to the nearest $\\mu$. $\\square$</p>\n<p>For $N$ the statements 3 and 4 are false: $\\sigma(N)=\\{0\\}$, but $\\|N\\|=1$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#adjoint\">Adjoint operator on Hilbert space</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./schrodinger-equation.html#scattering\">Schrödinger equation</a> · Scattering and tunnelling</div>\n    <div><a href=\"./spectral-theory.html#spectral-compact\">Spectral theory</a> · Spectral theorem (compact self-adjoint)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -155,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#adjoint\">Adjoint operator on Hilbert space</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./schrodinger-equation.html#scattering\">Schrödinger equation</a> · Scattering states and barrier transmission</div>\n    <div><a href=\"./spectral-theory.html#spectral-compact\">Spectral theory</a> · Spectral theorem (compact self-adjoint)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -164,59 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectral-compact\">\n<h2>3. Spectral theorem (compact self-adjoint)</h2>\n<p>The cleanest spectral statement: a compact self-adjoint operator $K$ on a separable Hilbert space admits an orthonormal basis $(\\varphi_n)$ of eigenvectors with real eigenvalues $\\lambda_n \\to 0$. Concretely:\n$$K = \\sum_{n=1}^{\\infty} \\lambda_n \\langle \\varphi_n, \\cdot\\rangle\\, \\varphi_n.$$\nEach non-zero eigenvalue has a finite-dimensional eigenspace (<a href=\"./point-set-topology.html#compact\" data-auto-inline-link=\"1\" data-concept-id=\"compactness\" data-blurb=\"Every open cover has a finite subcover; preserved under continuous images; Heine–Borel, sequential compactness, and why compact Hausdorff is the right target category.\">compactness</a> rules out infinite-dimensional ones). The kernel of $K$ may still be infinite-dimensional.</p>\n<p>The canonical example: the Hilbert–Schmidt integral operator $(Kf)(x)=\\int_0^1 k(x,y)f(y)\\,dy$ with $k\\in L^2([0,1]^2)$ symmetric ($k(x,y)=k(y,x)$). It produces a compact self-adjoint $K$, and the eigenfunction expansion is the Mercer-type series for $k$.</p>\n\n"
+          "html": "<section id=\"spectral-compact\">\n<h2>3. Compact self-adjoint operators</h2>\n<p>The best case is an operator that is self-adjoint and compact. An operator $K$ is <strong>compact</strong> if for each bounded sequence $(x_n)$ the sequence $(Kx_n)$ has a convergent subsequence.</p>\n<div class=\"ok\"><strong>Spectral theorem, compact case.</strong> Let $K$ be compact and self-adjoint on a separable Hilbert space $H$. Then $H$ has an orthonormal basis of eigenvectors $\\varphi_n$ of $K$. The eigenvalues $\\lambda_n$ are real, and if $H$ is infinite-dimensional, they tend to $0$. For all $x\\in H$\n<p style=\"text-align:center\">$\\displaystyle Kx=\\sum_n\\lambda_n\\langle x,\\varphi_n\\rangle\\varphi_n .$</p></div>\n<p><strong>Proof.</strong> Suppose $K\\ne0$. By the last section one of the numbers $\\pm\\|K\\|$ lies in the spectrum. Call it $\\lambda$. It is an approximate eigenvalue, so there are $x_n$ of norm $1$ with $Kx_n-\\lambda x_n\\to0$. Since $K$ is compact, a subsequence of $(Kx_n)$ converges. Then $x_n$ converges along this subsequence too, because $\\lambda\\ne0$. The limit $\\varphi$ has the norm $1$, and $K\\varphi=\\lambda\\varphi$. So there is an eigenvector.</p>\n<p>If $x$ is orthogonal to $\\varphi$, then $\\langle Kx,\\varphi\\rangle=\\langle x,K\\varphi\\rangle=\\lambda\\langle x,\\varphi\\rangle=0$. So $K$ maps the orthogonal complement of $\\varphi$ to itself, and we repeat the argument there. We get orthonormal eigenvectors $\\varphi_1,\\varphi_2,\\dots$ with $|\\lambda_1|\\ge|\\lambda_2|\\ge\\cdots$. If infinitely many $|\\lambda_n|$ were at least $c\\gt0$, then the vectors $K\\varphi_n=\\lambda_n\\varphi_n$ would have distances of at least $c\\sqrt2$, and no subsequence could converge. So $\\lambda_n\\to0$. On the vectors that are orthogonal to all $\\varphi_n$ the norm of $K$ is at most $|\\lambda_n|$ for every $n$. So $K$ is $0$ there, and we add an orthonormal basis of this space. $\\square$</p>\n<h3>An example: a loaded string</h3>\n<p>Let $f$ be a function on $[0,1]$. We look for $u$ with $-u''=f$ and $u(0)=u(1)=0$. The solution is an integral:</p>\n<p style=\"text-align:center\">$\\displaystyle u(x)=(Kf)(x)=\\int_0^1k(x,y)f(y)\\,dy,\\qquad k(x,y)=\\min(x,y)-xy .$</p>\n<p>$K$ is self-adjoint, because $k(x,y)=k(y,x)$ is real. It is compact, as each integral operator with a kernel in $L^2([0,1]^2)$. An eigenvector satisfies $-u''=\\frac1\\lambda u$ with $u(0)=u(1)=0$. So the eigenvectors are $\\varphi_n(x)=\\sqrt2\\sin n\\pi x$, and $\\lambda_n=\\frac1{n^2\\pi^2}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "N",
-            "title": "Eigenvalue expansion of the Green's-function kernel $k(x,y)=\\min(x,y)-xy$",
-            "hint": "Take $N$ terms of the spectral series; converges uniformly to $k$.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "N-slider",
-                "label": "terms $N$",
-                "min": 1,
-                "max": 40,
-                "value": 6
-              },
-              {
-                "type": "span",
-                "id": "N-val",
-                "text": "6"
-              }
-            ],
-            "svg": {
-              "id": "kernel-svg",
-              "viewBox": "0 0 640 320",
-              "width": 640,
-              "height": 320
-            },
-            "readout": true,
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById(\"kernel-svg\");\n  const out = document.getElementById(\"kernel-readout\");\n  const slider = document.getElementById(\"N-slider\");\n  const sval = document.getElementById(\"N-val\");\n  // Eigenfunctions of (Kf)(x)=∫₀¹ min(x,y)−xy · f(y) dy are √2 sin(nπx) with eigenvalue 1/(nπ)²\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function draw(){\n    clear();\n    const N = +slider.value;\n    sval.textContent = N;\n    const nGrid = 100;\n    // sample x, y on diagonal y = 0.4 (a fixed slice through the kernel)\n    const yFix = 0.4;\n    const left = 60, right = 580, top = 20, bot = 280;\n    const W = right-left, H = bot-top;\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:left,y1:bot,x2:right,y2:bot,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:left,y1:top,x2:left,y2:bot,stroke:\"var(--line)\"}));\n    const xl = SVG(\"text\",{x:right-12,y:bot+18,\"font-size\":11,fill:\"var(--mute)\"}); xl.textContent = \"x\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:left-22,y:top+10,\"font-size\":11,fill:\"var(--mute)\"}); yl.textContent = \"k\"; svg.appendChild(yl);\n    const tt = SVG(\"text\",{x:(left+right)/2,y:top-6,\"font-size\":12,fill:\"var(--mute)\",\"text-anchor\":\"middle\"});\n    tt.textContent = `slice y = ${yFix.toFixed(2)}`; svg.appendChild(tt);\n    // exact kernel\n    const exact = [];\n    for(let i=0;i<=nGrid;i++){\n      const x = i/nGrid;\n      const k = Math.min(x,yFix) - x*yFix;\n      exact.push([x,k]);\n    }\n    // partial spectral sum\n    const approx = [];\n    for(let i=0;i<=nGrid;i++){\n      const x = i/nGrid;\n      let s = 0;\n      for(let n=1;n<=N;n++){\n        const lam = 1/(n*Math.PI*n*Math.PI);\n        s += lam * 2 * Math.sin(n*Math.PI*x) * Math.sin(n*Math.PI*yFix);\n      }\n      approx.push([x,s]);\n    }\n    const yMax = 0.27, yMin = 0;\n    const xx = (x)=>left + W*x;\n    const yy = (k)=>bot - H*(k - yMin)/(yMax - yMin);\n    const path = (pts, color, w)=>{\n      let d = pts.map((p,i)=>(i?\"L\":\"M\")+xx(p[0])+\",\"+yy(p[1])).join(\" \");\n      svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:color, \"stroke-width\":w}));\n    };\n    path(exact, \"var(--mute)\", 2.4);\n    path(approx, \"var(--cyan)\", 2);\n    // legend\n    const leg1 = SVG(\"text\",{x:right-160,y:top+14,\"font-size\":12,fill:\"var(--mute)\"}); leg1.textContent=\"exact k(x,0.4)\"; svg.appendChild(leg1);\n    const leg2 = SVG(\"text\",{x:right-160,y:top+30,\"font-size\":12,fill:\"var(--cyan)\"}); leg2.textContent=`Σ₁..${N} λₙ·2 sin(nπx)sin(nπy)`; svg.appendChild(leg2);\n    // spectrum panel\n    const px = right - 200, py = 290;\n    const t = SVG(\"text\",{x:left,y:bot+30,\"font-size\":12,fill:\"var(--mute)\"}); t.textContent = `eigenvalues λₙ = 1/(nπ)²`; svg.appendChild(t);\n    out.textContent = `K f(x) = ∫₀¹ [min(x,y) − xy] f(y) dy.  Eigenvalues λₙ = 1/(nπ)² → 0.  Eigenfunctions √2 sin(nπx).  N = ${N} terms.`;\n  }\n  slider.addEventListener(\"input\", draw);\n  draw();\n})();\n</script>"
+            "widgetId": "w-sp-terms",
+            "title": "A solution as a sum",
+            "hint": "choose $f$ and the number $N$ of terms",
+            "figure": "terms",
+            "controls": "<div class=\"row\" id=\"sc-f\" role=\"group\" aria-label=\"The function f\"><span class=\"small\">$f$</span><button type=\"button\" data-v=\"one\">$1$</button><button type=\"button\" data-v=\"jump\">$1$, then $-1$</button><button type=\"button\" data-v=\"wave\">$\\sin3\\pi x$</button></div><div class=\"row\"><label for=\"sc-n\">$N$</label><input id=\"sc-n\" type=\"range\" min=\"1\" max=\"10\" step=\"1\" value=\"1\" aria-label=\"The number of terms\"><span id=\"sc-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "N"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>In this basis the kernel itself is a series: $k(x,y)=\\sum_n\\lambda_n\\varphi_n(x)\\varphi_n(y)$. For a continuous kernel with $k(y,x)=\\overline{k(x,y)}$ whose eigenvalues are all $\\ge0$ the series converges uniformly. This is <a href=\"./kernel-methods-and-rkhs.html#mercer\">Mercer's theorem</a>.</p>\n<p>The figure also shows how good a sum of $N$ terms is. Let $|\\lambda_1|\\ge|\\lambda_2|\\ge\\cdots$, and let $K_N$ be the sum of the first $N$ terms. Then $\\|K-K_N\\|=|\\lambda_{N+1}|$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./linear-algebra.html#spectral\">The spectral theorem for symmetric maps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ordinary-differential-equations.html#sturm\">Ordinary differential equations</a> · Sturm–Liouville problems</div>\n    <div><a href=\"./spectral-theory.html#compact-fredholm\">Spectral theory</a> · Compact operators and the Fredholm alternative</div>\n    <div><a href=\"./spectral-theory.html#spectral-bounded\">Spectral theory</a> · Spectral theorem (bounded self-adjoint)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -225,7 +174,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./linear-algebra.html#spectral\">The spectral theorem for symmetric maps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./ordinary-differential-equations.html#sturm\">Ordinary differential equations</a> · Sturm–Liouville problems</div>\n    <div><a href=\"./spectral-theory.html#compact-fredholm\">Spectral theory</a> · Compact operators and the Fredholm alternative</div>\n    <div><a href=\"./spectral-theory.html#spectral-bounded\">Spectral theory</a> · Spectral theorem (bounded self-adjoint)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -234,66 +203,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectral-bounded\">\n<h2>4. Spectral theorem (bounded self-adjoint)</h2>\n<p>When the spectrum is no longer discrete, summation $\\sum \\lambda_n P_n$ must be replaced by integration. The bounded spectral theorem produces a unique <em>projection-valued measure</em> (PVM) $E$ on the Borel sets of $\\sigma(T)\\subset\\mathbb{R}$ such that\n$$T = \\int_{\\sigma(T)} \\lambda\\, dE_\\lambda, \\qquad f(T) = \\int_{\\sigma(T)} f(\\lambda)\\, dE_\\lambda \\text{ for } f\\in C(\\sigma(T)).$$\n$E_\\Omega$ is an orthogonal projection for every Borel $\\Omega$, and $E_\\Omega E_{\\Omega'} = E_{\\Omega\\cap\\Omega'}$. The map $f\\mapsto f(T)$ is an isometric *-homomorphism $C(\\sigma(T)) \\to C^*(T,1)$ — Gelfand–Naimark applied to a single self-adjoint generator.</p>\n<p>Equivalent formulations: every bounded self-adjoint operator is unitarily equivalent to a multiplication operator $M_g\\colon L^2(X,\\mu)\\to L^2(X,\\mu)$ for some bounded measurable $g$ on a measure space $(X,\\mu)$.</p>\n\n"
+          "html": "<section id=\"spectral-bounded\">\n<h2>4. The spectral theorem</h2>\n<p>Multiplication by $x$ on $L^2[0,1]$ is self-adjoint and has no eigenvector. So a sum over eigenvectors cannot describe it. What can we do instead?</p>\n<p>For a self-adjoint matrix we can collect the eigenvectors in a different way. For a set $B\\subseteq\\mathbb R$ let $E(B)$ be the orthogonal projection onto the span of all eigenvectors with eigenvalues in $B$. For multiplication by $x$ let $E(B)f=\\mathbf 1_Bf$: we keep the values over $B$ and set all others to $0$. This makes sense without eigenvectors.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>projection-valued measure</strong> $E$ gives an orthogonal projection $E(B)$ for each Borel set $B\\subseteq\\mathbb R$, such that $E(\\varnothing)=0$, $E(\\mathbb R)=I$, $E(A\\cap B)=E(A)E(B)$, and $E(\\bigcup B_n)x=\\sum E(B_n)x$ for disjoint $B_n$ and each $x\\in H$.</div>\n<p>For each $x$ of norm $1$ the numbers $\\mu_x(B)=\\langle E(B)x,x\\rangle=\\|E(B)x\\|^2$ form a probability measure. We call $\\mu_x(B)$ the <strong>share</strong> of $x$ in $B$.</p>\n<div class=\"ok\"><strong>Spectral theorem, bounded case.</strong> For each bounded self-adjoint operator $T$ there is exactly one projection-valued measure $E$ on $\\sigma(T)$ with\n<p style=\"text-align:center\">$\\displaystyle T=\\int_{\\sigma(T)}\\lambda\\,dE(\\lambda),\\qquad\\text{that is,}\\quad\\langle Tx,x\\rangle=\\int\\lambda\\,d\\mu_x(\\lambda)\\ \\text{ for all }x .$</p>\nA number $\\lambda$ is an eigenvalue exactly if $E(\\{\\lambda\\})\\ne0$, and it lies in the spectrum exactly if $E((\\lambda-\\varepsilon,\\lambda+\\varepsilon))\\ne0$ for all $\\varepsilon\\gt0$.</div>\n<p>We do not prove this. The figure shows the share of a vector $x$ in $(-\\infty,t]$ for three operators.</p>\n<ul><li>$T_1$ is the diagonal matrix with the entries $-1,0,\\frac32$, and $x=(\\frac12,\\frac1{\\sqrt2},\\frac12)$.</li>\n<li>$T_2=S+S^*$ on $\\ell^2$, where $S(a_1,a_2,\\dots)=(0,a_1,a_2,\\dots)$ is the shift, and $x=(1,0,0,\\dots)$.</li>\n<li>$T_3$ acts on pairs $(f,c)$ with $f\\in L^2[-2,0]$ and $c\\in\\mathbb C$ by $T_3(f,c)=(tf(t),c)$. Here $x=(\\frac12,\\frac1{\\sqrt2})$ with the constant function $\\frac12$.</li></ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "pvm",
-            "title": "Projection-valued measure for $T = M_x$ on $L^2[0,1]$",
-            "hint": "Drag the interval $\\Omega = [a,b]$; $E_\\Omega$ is multiplication by $\\mathbf{1}_\\Omega$.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "pvm-a",
-                "label": "$a$",
-                "min": 0,
-                "max": 100,
-                "value": 20
-              },
-              {
-                "type": "slider",
-                "id": "pvm-b",
-                "label": "$b$",
-                "min": 0,
-                "max": 100,
-                "value": 60
-              },
-              {
-                "type": "span",
-                "id": "pvm-stat"
-              }
-            ],
-            "svg": {
-              "id": "pvm-svg",
-              "viewBox": "0 0 640 240",
-              "width": 640,
-              "height": 240
-            },
-            "readout": true,
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById(\"pvm-svg\");\n  const out = document.getElementById(\"pvm-readout\");\n  const stat = document.getElementById(\"pvm-stat\");\n  const sa = document.getElementById(\"pvm-a\");\n  const sb = document.getElementById(\"pvm-b\");\n  const left=60, right=600, top=30, bot=200;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function draw(){\n    clear();\n    let a = +sa.value/100, b = +sb.value/100;\n    if(a > b) [a,b] = [b,a];\n    // axis: spectrum [0, 1]\n    svg.appendChild(SVG(\"line\",{x1:left,y1:bot,x2:right,y2:bot,stroke:\"var(--line)\",\"stroke-width\":2}));\n    const xx = (t)=>left + (right-left)*t;\n    // tick marks\n    for(let i=0;i<=10;i++){\n      const t = i/10;\n      svg.appendChild(SVG(\"line\",{x1:xx(t),y1:bot-4,x2:xx(t),y2:bot+4,stroke:\"var(--mute)\"}));\n      if(i%2===0){\n        const lab = SVG(\"text\",{x:xx(t),y:bot+18,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"middle\"});\n        lab.textContent = t.toFixed(1);\n        svg.appendChild(lab);\n      }\n    }\n    // shaded region [a, b]\n    svg.appendChild(SVG(\"rect\",{x:xx(a), y:top+30, width:xx(b)-xx(a), height:bot-top-30, fill:\"var(--cyan)\", \"fill-opacity\":0.18, stroke:\"var(--cyan)\", \"stroke-width\":1.5}));\n    // indicator function on the spectrum (height 1 inside, 0 outside)\n    svg.appendChild(SVG(\"line\",{x1:xx(0), y1:bot, x2:xx(a), y2:bot, stroke:\"var(--yellow)\", \"stroke-width\":3}));\n    svg.appendChild(SVG(\"line\",{x1:xx(a), y1:bot, x2:xx(a), y2:top+30, stroke:\"var(--yellow)\", \"stroke-width\":3}));\n    svg.appendChild(SVG(\"line\",{x1:xx(a), y1:top+30, x2:xx(b), y2:top+30, stroke:\"var(--yellow)\", \"stroke-width\":3}));\n    svg.appendChild(SVG(\"line\",{x1:xx(b), y1:top+30, x2:xx(b), y2:bot, stroke:\"var(--yellow)\", \"stroke-width\":3}));\n    svg.appendChild(SVG(\"line\",{x1:xx(b), y1:bot, x2:xx(1), y2:bot, stroke:\"var(--yellow)\", \"stroke-width\":3}));\n    // labels\n    const ttl = SVG(\"text\",{x:(left+right)/2, y:top+14, \"font-size\":13, fill:\"var(--ink)\", \"text-anchor\":\"middle\"});\n    ttl.textContent = `indicator of Ω = [${a.toFixed(2)}, ${b.toFixed(2)}]`;\n    svg.appendChild(ttl);\n    const xl = SVG(\"text\",{x:right,y:bot+34,\"font-size\":12,fill:\"var(--mute)\",\"text-anchor\":\"end\"}); xl.textContent=\"λ ∈ σ(T) = [0,1]\"; // right-aligned to the axis end svg.appendChild(xl);\n    // a, b markers\n    const la = SVG(\"text\",{x:xx(a),y:bot+34,\"font-size\":11,fill:\"var(--cyan)\",\"text-anchor\":\"middle\"}); la.textContent=\"a\"; svg.appendChild(la);\n    const lb = SVG(\"text\",{x:xx(b),y:bot+34,\"font-size\":11,fill:\"var(--cyan)\",\"text-anchor\":\"middle\"}); lb.textContent=\"b\"; svg.appendChild(lb);\n    // formulas\n    stat.textContent = `μ(Ω) = b - a = ${(b-a).toFixed(3)}`;\n    out.textContent = `E_Ω f(x) = 1_Ω(x) f(x).  ⟨E_Ω f, f⟩ = ∫_Ω |f(x)|² dx.  ‖E_Ω f‖² = ∫_Ω |f|².  E_Ω E_Ω' = E_(Ω∩Ω').  T = ∫₀¹ λ dE_λ.`;\n  }\n  sa.addEventListener(\"input\", draw);\n  sb.addEventListener(\"input\", draw);\n  draw();\n})();\n</script>"
+            "widgetId": "w-sp-share",
+            "title": "Which part of the spectrum?",
+            "hint": "choose the operator and drag the ends $a$ and $b$ of the interval; pink: eigenvalues",
+            "figure": "share",
+            "controls": "<div class=\"row\" id=\"sd-t\" role=\"group\" aria-label=\"The operator\"><button type=\"button\" data-v=\"m\">$T_1$</button><button type=\"button\" data-v=\"h\">$T_2$</button><button type=\"button\" data-v=\"b\">$T_3$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "pvm"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p><strong>Where the measure of $T_2$ comes from.</strong> By the theorem $\\langle T_2^nx,x\\rangle=\\int\\lambda^n\\,d\\mu_x$ for all $n$. The left side counts paths. Think of the basis vectors as steps of a ladder. $T_2$ goes one step up or down, and $\\langle T_2^nx,x\\rangle$ is the number of ways to return to the lowest step after $n$ moves. For $n=0,2,4,6$ these numbers are $1,1,2,5$, the Catalan numbers, and for odd $n$ they are $0$. The measure on $[-2,2]$ with the density $\\frac1{2\\pi}\\sqrt{4-t^2}$ has the same integrals. On a bounded interval there is only one measure with given integrals of all powers.</p>\n<h3>Functions of an operator</h3>\n<p>For a bounded Borel function $f$ on $\\sigma(T)$ let $f(T)=\\int f\\,dE$. This is compatible with sums and products, $\\bar f(T)=f(T)^*$, and $\\|f(T)\\|\\le\\sup|f|$. For continuous $f$ we have $\\|f(T)\\|=\\max_{\\sigma(T)}|f|$. So the operators $f(T)$ with continuous $f$ form a copy of the algebra of continuous functions on $\\sigma(T)$. This is a case of <a href=\"./operator-algebras.html#duality\">Gelfand's theorem</a>.</p>\n<div class=\"ok\"><strong>Spectral theorem, multiplication form.</strong> For each bounded self-adjoint operator $T$ there are a measure space $(X,\\mu)$, a bounded real function $g$ on $X$ and a unitary operator $U\\colon H\\to L^2(X,\\mu)$ with $UTU^{-1}=M_g$.</div>\n<p>So the examples of section 1 were not special. Every bounded self-adjoint operator looks like multiplication by a function.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n    <li><a href=\"./operator-algebras.html#cstar\">C*-algebras and examples</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#elliptic\">The Atiyah–Singer index theorem</a> · Elliptic operators and Fredholm property</div>\n    <div><a href=\"./schrodinger-equation.html#stationary\">Schrödinger equation</a> · Stationary states</div>\n    <div><a href=\"./spectral-theory.html#unbounded\">Spectral theory</a> · Unbounded self-adjoint operators</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -302,7 +239,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n    <li><a href=\"./operator-algebras.html#cstar\">C*-algebras and examples</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#elliptic\">The Atiyah–Singer index theorem</a> · Elliptic operators and Fredholm property</div>\n    <div><a href=\"./schrodinger-equation.html#stationary\">Schrödinger equation</a> · Stationary states and the eigenvalue problem</div>\n    <div><a href=\"./spectral-theory.html#unbounded\">Spectral theory</a> · Unbounded self-adjoint operators</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -311,55 +268,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"unbounded\">\n<h2>5. Unbounded operators and Stone's theorem</h2>\n<p>The most important operators in physics are unbounded: position $X$, momentum $P=-i\\partial_x$, the Laplacian $-\\Delta$, the harmonic-oscillator Hamiltonian. They cannot be elements of $B(H)$, so the bounded spectral theorem does not directly apply. The fix: work with <em>densely defined closed</em> operators on a domain $\\mathrm{Dom}(T)\\subset H$.</p>\n<p>An operator is <strong>symmetric</strong> if $\\langle T\\varphi,\\psi\\rangle = \\langle\\varphi, T\\psi\\rangle$ for $\\varphi,\\psi\\in\\mathrm{Dom}(T)$, and <strong>self-adjoint</strong> if additionally $\\mathrm{Dom}(T) = \\mathrm{Dom}(T^*)$. The two conditions diverge once you leave bounded operators: symmetric is too weak. Self-adjoint operators admit a spectral resolution $T = \\int_\\mathbb{R} \\lambda\\, dE_\\lambda$ on their natural domain.</p>\n<p><strong>Stone's theorem</strong> upgrades this to dynamics: strongly continuous one-parameter unitary groups $\\{U(t)\\}_{t\\in\\mathbb{R}}$ are in bijection with self-adjoint operators $A$ via $U(t)=e^{itA}$, with $A\\varphi = -i\\,\\frac{d}{dt}U(t)\\varphi|_{t=0}$ on the natural domain. Quantum dynamics, heat flow, and wave propagation are all instances.</p>\n\n"
+          "html": "<section id=\"unbounded\">\n<h2>5. Unbounded operators</h2>\n<p>The operators of physics, such as $-i\\frac d{dx}$ or $-\\Delta$, are not bounded, and they are not defined on all of $L^2$. A self-adjoint operator that is defined on all of $H$ is always bounded (Hellinger and Toeplitz). So the domain is a part of the operator.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $T$ be a linear operator on a dense subspace $D(T)\\subseteq H$. The domain of the <strong>adjoint</strong> $T^*$ consists of all $y$ for which there is a $z$ with $\\langle Tx,y\\rangle=\\langle x,z\\rangle$ for all $x\\in D(T)$, and then $T^*y=z$. $T$ is <strong>symmetric</strong> if $\\langle Tx,y\\rangle=\\langle x,Ty\\rangle$ for all $x,y\\in D(T)$. It is <strong>self-adjoint</strong> if $T=T^*$, and this includes $D(T)=D(T^*)$.</div>\n<p><strong>Example.</strong> Let $P=-i\\frac d{dx}$ on $L^2[0,1]$. All functions here are absolutely continuous with a derivative in $L^2$. We integrate by parts:</p>\n<p style=\"text-align:center\">$\\displaystyle \\langle Pu,v\\rangle-\\langle u,Pv\\rangle=-i\\bigl(u(1)\\overline{v(1)}-u(0)\\overline{v(0)}\\bigr).$</p>\n<ul><li>If we demand $u(0)=u(1)=0$, then $P$ is symmetric. But the right side is $0$ for every $v$, so there is no condition for the functions in $D(P^*)$. The domain of $P^*$ is larger, and $P$ is not self-adjoint.</li>\n<li>If we demand $u(1)=e^{i\\theta}u(0)$ for a fixed angle $\\theta$, then the right side is $0$ for all such $u$ exactly if $v(1)=e^{i\\theta}v(0)$. So $P_\\theta$ is self-adjoint.</li></ul>\n<p>Each angle gives a different operator. What does it do?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "lap",
-            "title": "Dirichlet Laplacian eigenfunctions on $[0,1]$",
-            "hint": "Compare $-u'' = \\lambda u$, $u(0)=u(1)=0$ for several modes.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lap-n",
-                "label": "mode $n$",
-                "min": 1,
-                "max": 6,
-                "value": 1
-              },
-              {
-                "type": "button",
-                "id": "lap-overlay",
-                "text": "Toggle overlay"
-              },
-              {
-                "type": "span",
-                "id": "lap-stat"
-              }
-            ],
-            "svg": {
-              "id": "lap-svg",
-              "viewBox": "0 0 640 280",
-              "width": 640,
-              "height": 280
-            },
-            "readout": true,
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById(\"lap-svg\");\n  const out = document.getElementById(\"lap-readout\");\n  const stat = document.getElementById(\"lap-stat\");\n  const slider = document.getElementById(\"lap-n\");\n  const ovBtn = document.getElementById(\"lap-overlay\");\n  let overlay = false;\n  const left=60, right=600, top=30, bot=240, mid=135;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function draw(){\n    clear();\n    const n = +slider.value;\n    const xx = (x)=>left + (right-left)*x;\n    const yy = (v)=>mid - 90*v;\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:left,y1:mid,x2:right,y2:mid,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:left,y1:top,x2:left,y2:bot,stroke:\"var(--line)\"}));\n    // boundary markers\n    svg.appendChild(SVG(\"circle\",{cx:xx(0), cy:mid, r:4, fill:\"var(--pink)\"}));\n    svg.appendChild(SVG(\"circle\",{cx:xx(1), cy:mid, r:4, fill:\"var(--pink)\"}));\n    const bl = SVG(\"text\",{x:xx(0),y:bot,\"font-size\":11,fill:\"var(--pink)\",\"text-anchor\":\"middle\"}); bl.textContent=\"u(0)=0\"; svg.appendChild(bl);\n    const br = SVG(\"text\",{x:xx(1),y:bot,\"font-size\":11,fill:\"var(--pink)\",\"text-anchor\":\"middle\"}); br.textContent=\"u(1)=0\"; svg.appendChild(br);\n    // current mode\n    const colors = [\"var(--cyan)\",\"var(--yellow)\",\"var(--green)\",\"var(--violet)\",\"var(--pink)\",\"var(--blue)\"];\n    const drawMode = (k, color, w)=>{\n      const pts = [];\n      for(let i=0;i<=200;i++){\n        const x = i/200;\n        pts.push([xx(x), yy(Math.sqrt(2)*Math.sin(k*Math.PI*x))]);\n      }\n      const d = pts.map((p,i)=>(i?\"L\":\"M\")+p[0]+\",\"+p[1]).join(\" \");\n      svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:color, \"stroke-width\":w}));\n    };\n    if(overlay){\n      for(let k=1;k<=6;k++){\n        drawMode(k, colors[k-1], k===n ? 3 : 1);\n      }\n    } else {\n      drawMode(n, colors[n-1], 3);\n    }\n    // labels\n    const lam = (n*Math.PI)*(n*Math.PI);\n    const t = SVG(\"text\",{x:right-10,y:top+14,\"font-size\":12,fill:colors[n-1],\"text-anchor\":\"end\"});\n    t.textContent = `φ_${n}(x) = √2 sin(${n}πx),   λ_${n} = (${n}π)² ≈ ${lam.toFixed(2)}`;\n    svg.appendChild(t);\n    const ax = SVG(\"text\",{x:right-12,y:mid+16,\"font-size\":11,fill:\"var(--mute)\"}); ax.textContent=\"x\"; svg.appendChild(ax);\n    stat.textContent = overlay ? \"showing modes 1..6\" : `mode n=${n}`;\n    out.textContent = `Dirichlet Laplacian -d²/dx² on [0,1] is unbounded but self-adjoint with compact resolvent. Spectrum: λ_n = (nπ)², n ≥ 1. Eigenfunctions √2 sin(nπx) are an orthonormal basis of L²[0,1]. Heat semigroup u(t,x) = Σ c_n e^{-λ_n t} φ_n(x).`;\n  }\n  slider.addEventListener(\"input\", draw);\n  ovBtn.addEventListener(\"click\", ()=>{ overlay = !overlay; ovBtn.classList.toggle(\"active\", overlay); draw(); });\n  draw();\n})();\n</script>"
+            "widgetId": "w-sp-phase",
+            "title": "One formula, many operators",
+            "hint": "choose the angle $\\theta$ and the time $t$; above: the real part of the moved function; below: the eigenvalues divided by $2\\pi$",
+            "figure": "phase",
+            "controls": "<div class=\"row\"><label for=\"se-a\">$\\theta$</label><input id=\"se-a\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"2\" aria-label=\"The angle theta\"><span id=\"se-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"se-t\">$t$</label><input id=\"se-t\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The time t\"><span id=\"se-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "lap"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>In the figure a function moves to the right with the speed $1$. At the end it must go somewhere. The angle $\\theta$ tells how it comes in again at the left: it is multiplied by $e^{-i\\theta}$.</p>\n<div class=\"ok\"><strong>Spectral theorem, general case.</strong> For each self-adjoint operator $A$, bounded or not, there is exactly one projection-valued measure $E$ on $\\mathbb R$ with $A=\\int\\lambda\\,dE(\\lambda)$. The domain of $A$ consists of all $x$ with $\\int\\lambda^2\\,d\\mu_x\\lt\\infty$.</div>\n<div class=\"ok\"><strong>Stone's theorem.</strong> If $A$ is self-adjoint, then the operators $U(t)=e^{-itA}$ are unitary, $U(s+t)=U(s)U(t)$, and $U(t)x$ depends continuously on $t$ for each $x$. Every family $U(t)$, $t\\in\\mathbb R$, of unitary operators with these properties comes from exactly one self-adjoint $A$.</div>\n<p>For $x\\in D(A)$ the function $x(t)=U(t)x$ solves the equation $i\\frac{dx}{dt}=Ax$. So self-adjoint operators are exactly those that generate a motion which preserves the length. For $P_\\theta$ the motion is the one in the figure. With the condition $u(0)=u(1)=0$ the function could not leave the interval, and there is no such motion.</p>\n<p><strong>The Laplacian.</strong> On $L^2(\\mathbb R)$ the <a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform</a> (with $e^{-i\\xi x}$ in the integral) turns $-\\frac{d^2}{dx^2}$ into multiplication by $\\xi^2$. So the operator is self-adjoint on the functions with $\\xi^2\\hat f\\in L^2$, its spectrum is $[0,\\infty)$, and there is no eigenvalue. On $[0,1]$ with $u(0)=u(1)=0$ it is the inverse of the compact operator $K$ of section 3, and its spectrum consists of the eigenvalues $n^2\\pi^2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -368,11 +304,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-theory.html#applications\">Spectral theory</a> · Applications: quantum mechanics, PDE, harmonic analysis</div>\n    <div><a href=\"./spectral-theory.html#weyl-law\">Spectral theory</a> · Weyl's law for the Laplacian</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -381,66 +325,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"compact-fredholm\">\n<h2>6. Compact operators and the Fredholm alternative</h2>\n<p>Compactness is the analytic upgrade of \"finite-dimensional behaviour.\" An operator $K\\in B(H)$ is <em>compact</em> if it sends bounded sets to precompact sets — equivalently, if $K$ is the norm-limit of finite-rank operators. The compacts $\\mathcal{K}(H)$ form a closed two-sided $*$-ideal of $B(H)$.</p>\n<p>The miracle, due to Riesz, Schauder, and Fredholm, is that for $\\lambda\\ne 0$ the operator $T-\\lambda I$ with $T=K$ behaves like a square matrix:</p>\n<div class=\"ok\"><strong>Fredholm alternative.</strong> Let $K\\in\\mathcal{K}(H)$ and $\\lambda\\in\\mathbb{C}\\setminus\\{0\\}$. Then $K-\\lambda I$ is <strong>Fredholm of index $0$</strong>:\n<ul>\n  <li>$\\dim\\ker(K-\\lambda I) = \\dim\\mathrm{coker}(K-\\lambda I) < \\infty$.</li>\n  <li>$\\mathrm{Ran}(K-\\lambda I)$ is closed.</li>\n  <li>The equation $Kx-\\lambda x = y$ is solvable iff $y\\perp\\ker(K^*-\\bar\\lambda I)$.</li>\n  <li>Either $K-\\lambda I$ is invertible, <em>or</em> $\\lambda\\in\\sigma_p(K)$ with finite-dimensional eigenspace — never anything in between.</li>\n</ul>\n</div>\n<p>The non-zero spectrum is therefore discrete, with finite multiplicities and accumulating only at $0$ — exactly the picture from the compact spectral theorem, now without self-adjointness. The general <em>index</em> of a Fredholm operator $T$ is $\\ind(T)=\\dim\\ker T - \\dim\\mathrm{coker} T\\in\\mathbb{Z}$, a homotopy invariant under norm-continuous deformations through Fredholm operators. For $K-\\lambda I$ above, $\\ind=0$ because $K\\mapsto 0$ is a path of compact perturbations and $-\\lambda I$ is invertible.</p>\n<p>The classical model: integral equations $\\varphi(x) - \\lambda\\int_0^1 k(x,y)\\varphi(y)\\,dy = f(x)$ with $L^2$ kernel. The compact operator $K\\varphi(x)=\\int k(x,y)\\varphi(y)\\,dy$ controls the equation; for $\\lambda^{-1}\\notin\\sigma(K)$ there is a unique solution, otherwise the equation is solvable iff $f$ is orthogonal to all solutions of the homogeneous adjoint equation. Fredholm's 1903 paper invented this game — and it underlies modern elliptic-PDE theory and index theory.</p>\n\n"
+          "html": "<section id=\"compact-fredholm\">\n<h2>6. Fredholm operators and the index</h2>\n<p>We leave the self-adjoint operators for a moment. For a square matrix $A$ the equation $Ax=y$ can be solved for every $y$ exactly if $Ax=0$ has only the solution $x=0$. For operators this is false: the shift $S$ is injective, but not onto. For compact perturbations of the identity it is still true.</p>\n<div class=\"ok\"><strong>Fredholm alternative.</strong> Let $K$ be compact and $\\lambda\\ne0$. Then the kernel of $K-\\lambda$ has a finite dimension, the range is closed, and $(K-\\lambda)x=y$ has a solution exactly if $y$ is orthogonal to the kernel of $K^*-\\bar\\lambda$. Both kernels have the same dimension.</div>\n<p>So either there is exactly one solution for each $y$, or $\\lambda$ is an eigenvalue. The page on <a href=\"./functional-analysis.html#compact\">functional analysis</a> has a figure for this. Fredholm found it in 1903 for integral equations $\\lambda u(x)=\\int k(x,y)u(y)\\,dy-f(x)$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A bounded operator $T$ is a <strong>Fredholm operator</strong> if its range is closed and $\\ker T$ and $\\ker T^*$ have finite dimensions. Its <strong>index</strong> is $\\operatorname{ind}T=\\dim\\ker T-\\dim\\ker T^*$.</div>\n<p>The second number counts the conditions on $y$ for $Tx=y$ to have a solution. We use these facts without proof:</p>\n<ul><li>$T$ is Fredholm exactly if there is an operator $R$ such that $RT-I$ and $TR-I$ are compact (Atkinson).</li>\n<li>$\\operatorname{ind}(T_1T_2)=\\operatorname{ind}T_1+\\operatorname{ind}T_2$.</li>\n<li>The index does not change if we add a compact operator, or if we move $T$ continuously through Fredholm operators.</li></ul>\n<p>So $\\operatorname{ind}(K-\\lambda)=\\operatorname{ind}(-\\lambda)=0$. The shift has the index $-1$, and $S^*$ has the index $1$.</p>\n<h3>An index that we can see</h3>\n<p>Let $\\varphi(z)=\\sum c_nz^n$ be a finite sum in which $n$ may be negative. The <strong>Toeplitz operator</strong> $T_\\varphi$ on $\\ell^2$ is the same sum with $S^n$ for $z^n$ and $(S^*)^n$ for $z^{-n}$. When $z$ runs once around the unit circle, $\\varphi(z)$ draws a closed curve.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "frd",
-            "title": "Truncating compact $K$ to rank $r$",
-            "hint": "Compact $\\Leftrightarrow$ approximated in norm by finite-rank.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "frd-r",
-                "label": "truncation rank $r$",
-                "min": 1,
-                "max": 20,
-                "value": 5
-              },
-              {
-                "type": "slider",
-                "id": "frd-alpha",
-                "label": "decay $\\sigma_n = n^{-\\alpha}$",
-                "min": 5,
-                "max": 25,
-                "value": 10
-              },
-              {
-                "type": "span",
-                "id": "frd-stat"
-              }
-            ],
-            "svg": {
-              "id": "frd-svg",
-              "viewBox": "0 0 640 280",
-              "width": 640,
-              "height": 280
-            },
-            "readout": true,
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById(\"frd-svg\");\n  const out = document.getElementById(\"frd-readout\");\n  const stat = document.getElementById(\"frd-stat\");\n  const sr = document.getElementById(\"frd-r\");\n  const sa = document.getElementById(\"frd-alpha\");\n  const left=60, right=620, top=20, bot=240;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function draw(){\n    clear();\n    const r = +sr.value;\n    const alpha = +sa.value/10;     // 0.5 .. 2.5\n    const N = 30;\n    const sing = [];\n    for(let n=1;n<=N;n++) sing.push(Math.pow(n, -alpha));\n    // axis\n    svg.appendChild(SVG(\"line\",{x1:left,y1:bot,x2:right,y2:bot,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:left,y1:top,x2:left,y2:bot,stroke:\"var(--line)\"}));\n    // bars\n    const barW = (right-left)/N - 4;\n    const yMax = sing[0];\n    for(let n=0;n<N;n++){\n      const x = left + 4 + n*((right-left)/N);\n      const h = (sing[n]/yMax) * (bot-top-20);\n      const inside = (n+1) <= r;\n      const fill = inside ? \"var(--cyan)\" : \"var(--mute)\";\n      svg.appendChild(SVG(\"rect\",{x, y:bot-h, width:barW, height:h, fill, opacity:inside?0.95:0.35}));\n    }\n    // truncation cut line\n    const cutX = left + 4 + (r-1)*((right-left)/N) + barW + 2;\n    svg.appendChild(SVG(\"line\",{x1:cutX,y1:top,x2:cutX,y2:bot,stroke:\"var(--yellow)\",\"stroke-width\":2,\"stroke-dasharray\":\"5 4\"}));\n    const tcut = SVG(\"text\",{x:cutX+6,y:top+14,\"font-size\":11,fill:\"var(--yellow)\"}); tcut.textContent=`rank-${r} cutoff`; svg.appendChild(tcut);\n    // labels\n    const ylab = SVG(\"text\",{x:left-8,y:top+12,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"}); ylab.textContent=\"σₙ\"; svg.appendChild(ylab);\n    const xlab = SVG(\"text\",{x:right-6,y:bot+16,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"}); xlab.textContent=\"n\"; svg.appendChild(xlab);\n    // approximation error in operator norm: |K - K_r| = σ_{r+1}\n    const err = sing[r];      // σ_{r+1}, since 0-indexed\n    stat.textContent = `α = ${alpha.toFixed(2)},  rank r = ${r}`;\n    out.textContent = `Singular values σₙ = n^(-${alpha.toFixed(2)}) (compact iff σₙ → 0).  Best rank-${r} approximation Kᵣ = Σ_{n≤${r}} σₙ ⟨φₙ,·⟩ψₙ.\\nOperator-norm error ‖K - Kᵣ‖ = σ_{${r+1}} ≈ ${err.toFixed(4)}.\\nAs r → ∞ the error → 0, so K = lim Kᵣ in operator norm — the defining property of compact operators on a separable H.`;\n  }\n  sr.addEventListener(\"input\", draw);\n  sa.addEventListener(\"input\", draw);\n  draw();\n})();\n</script>"
+            "widgetId": "w-sp-index",
+            "title": "Count the turns",
+            "hint": "choose $\\varphi$ and drag $\\lambda$; $T$ stands for $T_\\varphi$, and the arrows show the direction of the curve",
+            "figure": "index",
+            "controls": "<div class=\"row\" id=\"sf-p\" role=\"group\" aria-label=\"The symbol\"><span class=\"small\">$\\varphi$</span><button type=\"button\" data-v=\"z\">$z$</button><button type=\"button\" data-v=\"w\">$\\frac32z^{-1}$</button><button type=\"button\" data-v=\"l\">$z+z^2$</button><button type=\"button\" data-v=\"h\">$z+z^{-1}$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "frd"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> $T_\\varphi-\\lambda$ is a Fredholm operator exactly if $\\lambda$ does not lie on the curve. Then $\\operatorname{ind}(T_\\varphi-\\lambda)$ is minus the number of times that the curve runs around $\\lambda$, counted counterclockwise.</div>\n<p><strong>Proof for polynomials $\\varphi$.</strong> We write $\\varphi(z)-\\lambda=c\\prod(z-a_j)$. Then $T_\\varphi-\\lambda=c\\prod(S-a_j)$. So we need to understand $S-a$.</p>\n<ul><li>If $|a|\\gt1$, then $S-a$ has an inverse, because $\\|S\\|=1$. The index is $0$.</li>\n<li>If $|a|\\lt1$, then $S-a$ is injective with closed range, because $\\|(S-a)x\\|\\ge(1-|a|)\\|x\\|$. The kernel of $S^*-\\bar a$ consists of the multiples of $(1,\\bar a,\\bar a^2,\\dots)$. The index is $-1$.</li>\n<li>If $|a|=1$, then $S-a$ is injective, and its range is dense but not closed. The product is then not Fredholm. Here we use that the factors commute.</li></ul>\n<p>So the index is minus the number of zeros of $\\varphi-\\lambda$ in the unit disk. By the <a href=\"./complex-analysis.html#argument-principle\">argument principle</a> this is the number of times that the curve of $\\varphi$ runs around $\\lambda$. And $\\lambda$ lies on the curve exactly if a zero has $|a_j|=1$. $\\square$</p>\n<p>The numbers $\\lambda$ for which $T-\\lambda$ is not Fredholm form the <strong>essential spectrum</strong> of $T$. It does not change if we add a compact operator. For $T_\\varphi$ it is the curve. The full spectrum contains also the $\\lambda$ with an index that is not $0$.</p>\n<p>For differential operators on a closed manifold the index is again a topological number. This is the <a href=\"./atiyah-singer-index-theorem.html\">theorem of Atiyah and Singer</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#compact\">Compact operators</a> — Riesz–Schauder, finite-rank approximation, Fredholm alternative on Hilbert space.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integral-transforms.html#fredholm\">Integral transforms and integral equations</a> · Fredholm equations and their alternative</div>\n    <div><a href=\"./spectral-theory.html#trace-class\">Spectral theory</a> · Trace-class and Hilbert–Schmidt operators</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -449,7 +361,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#compact\">Compact operators</a> — Riesz–Schauder, finite-rank approximation, Fredholm alternative on Hilbert space.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integral-transforms.html#fredholm\">Integral transforms and integral equations</a> · Fredholm equations and their alternative</div>\n    <div><a href=\"./spectral-theory.html#trace-class\">Spectral theory</a> · Trace-class and Hilbert–Schmidt operators</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -458,58 +390,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trace-class\">\n<h2>7. Trace-class and Hilbert–Schmidt: the Schatten ideals</h2>\n<p>Compact operators come with a finer filtration. Every compact $T\\in\\mathcal{K}(H)$ has <em>singular values</em> $s_n(T)$, the eigenvalues of $|T|=\\sqrt{T^*T}$ in non-increasing order. The Schatten $p$-ideal is</p>\n$$\\mathcal{S}_p(H) \\;=\\; \\Big\\{T\\in\\mathcal{K}(H) : \\|T\\|_p^p := \\sum_{n}s_n(T)^p < \\infty\\Big\\},\\qquad p\\in[1,\\infty).$$\n<p>The two cases that name themselves:</p>\n<ul>\n  <li>$\\mathcal{S}_2$, the <strong>Hilbert–Schmidt</strong> operators. The norm $\\|T\\|_{HS}^2 = \\sum\\|Te_n\\|^2 = \\sum s_n(T)^2$ is independent of the orthonormal basis $(e_n)$, and $\\mathcal{S}_2$ itself is a Hilbert space with inner product $\\langle T,S\\rangle_{HS}=\\tr(S^*T)$. On $L^2(X,\\mu)$, an integral operator $K_kf(x)=\\int k(x,y)f(y)\\,d\\mu(y)$ is HS iff $k\\in L^2(X\\times X,\\mu\\otimes\\mu)$, with $\\|K_k\\|_{HS}=\\|k\\|_2$.</li>\n  <li>$\\mathcal{S}_1$, the <strong>trace-class</strong> operators. The functional $\\tr(T)=\\sum_n\\langle Te_n,e_n\\rangle$ converges absolutely on $\\mathcal{S}_1$ and is independent of the ONB; it is positive on positive operators and satisfies $\\tr(AB)=\\tr(BA)$ when at least one factor is trace-class. For positive $T$, $\\tr(T)=\\sum s_n(T)$ — finiteness defines the ideal.</li>\n</ul>\n<p>The chain of inclusions matches summability:</p>\n$$\\text{finite-rank}\\;\\subset\\;\\mathcal{S}_1\\;\\subset\\;\\mathcal{S}_2\\;\\subset\\;\\mathcal{S}_p\\;\\subset\\;\\mathcal{K}(H)\\;\\subset\\;B(H),\\qquad 1\\le p\\le\\infty.$$\n<p>Hölder for Schatten norms: if $1/p+1/q=1/r$ then $\\|TS\\|_r\\le\\|T\\|_p\\|S\\|_q$. The case $p=q=2$, $r=1$ is most useful: the product of two HS operators is trace-class.</p>\n<p><strong>Schatten duality.</strong> Pairing by $\\langle T,S\\rangle = \\tr(TS)$ identifies</p>\n$$\\mathcal{K}(H)^*\\cong\\mathcal{S}_1, \\qquad \\mathcal{S}_1^*\\cong B(H), \\qquad \\mathcal{S}_p^*\\cong\\mathcal{S}_q\\;(1&lt;p<\\infty,\\,1/p+1/q=1).$$\n<p>So $\\mathcal{S}_1$ is the unique <em>predual</em> of $B(H)$: a normal state on $B(H)$ is the same as a positive trace-class operator $\\rho$ with $\\tr\\rho=1$ — the <em>density matrix</em> of quantum statistical mechanics.</p>\n\n"
+          "html": "<section id=\"trace-class\">\n<h2>7. Trace and Hilbert–Schmidt operators</h2>\n<p>The trace of a matrix is the sum of its diagonal entries, and also the sum of its eigenvalues. When does an operator have a trace? We measure how fast it becomes small.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $T$ be compact. The <strong>singular values</strong> $s_1\\ge s_2\\ge\\cdots$ of $T$ are the square roots of the eigenvalues of $T^*T$. $T$ is <strong>of trace class</strong> if $\\sum s_n\\lt\\infty$, and a <strong>Hilbert–Schmidt operator</strong> if $\\sum s_n^2\\lt\\infty$.</div>\n<p>For a self-adjoint operator $s_n=|\\lambda_n|$, if we order the eigenvalues by their size. The figure shows the diagonal operator on $\\ell^2$ with the entries $n^{-a}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "sch",
-            "title": "Where does $\\sum n^{-\\alpha p}$ converge?",
-            "hint": "Cross the Schatten thresholds by sliding $\\alpha,p$.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "sch-a",
-                "label": "decay $\\alpha$",
-                "min": 3,
-                "max": 30,
-                "value": 15
-              },
-              {
-                "type": "slider",
-                "id": "sch-p",
-                "label": "Schatten index $p$",
-                "min": 5,
-                "max": 40,
-                "value": 10
-              },
-              {
-                "type": "span",
-                "id": "sch-stat"
-              }
-            ],
-            "svg": {
-              "id": "sch-svg",
-              "viewBox": "0 0 640 320",
-              "width": 640,
-              "height": 320
-            },
-            "readout": true,
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById(\"sch-svg\");\n  const out = document.getElementById(\"sch-readout\");\n  const stat = document.getElementById(\"sch-stat\");\n  const sa = document.getElementById(\"sch-a\");\n  const sp = document.getElementById(\"sch-p\");\n  const left=70, right=620, top=20, bot=280;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function draw(){\n    clear();\n    const alpha = +sa.value/10;   // 0.3 .. 3.0\n    const p = +sp.value/10;       // 0.5 .. 4.0\n    const ap = alpha*p;\n    // partial sums S_N = Σ_{n=1}^N n^{-αp}\n    const N = 200;\n    const pts = [];\n    let S = 0;\n    for(let n=1;n<=N;n++){\n      S += Math.pow(n, -ap);\n      pts.push([n, S]);\n    }\n    // for plotting, divide by max value to fit\n    const Smax = pts[N-1][1];\n    const yMap = (s)=>bot - (bot-top-30) * (s/Math.max(Smax, 1));\n    const xMap = (n)=>left + (right-left) * (n/N);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:left,y1:bot,x2:right,y2:bot,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:left,y1:top,x2:left,y2:bot,stroke:\"var(--line)\"}));\n    // labels\n    const xl = SVG(\"text\",{x:right-6,y:bot+18,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"}); xl.textContent=\"N\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:left-12,y:top+12,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"}); yl.textContent=\"S_N\"; svg.appendChild(yl);\n    // partial-sum curve\n    const d = pts.map((q,i)=>(i?\"L\":\"M\") + xMap(q[0]) + \",\" + yMap(q[1])).join(\" \");\n    const converges = (ap > 1.0001);\n    const color = converges ? \"var(--green)\" : \"var(--pink)\";\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:color, \"stroke-width\":2.2}));\n    // threshold band: αp = 1\n    // Schatten ideals: T ∈ S_p iff Σ s_n^p < ∞ iff Σ n^{-αp} < ∞ iff αp > 1\n    const verdict = converges\n      ? `αp = ${ap.toFixed(2)} > 1 ✓  T ∈ S_${p.toFixed(1)}  (sum ≈ ${Smax.toFixed(3)})`\n      : `αp = ${ap.toFixed(2)} ≤ 1 ✗  T ∉ S_${p.toFixed(1)}  (sum diverges, partial S_${N} ≈ ${Smax.toFixed(2)})`;\n    const tv = SVG(\"text\",{x:right-6,y:top+18,\"font-size\":13,fill:color,\"text-anchor\":\"end\"}); tv.textContent=verdict; svg.appendChild(tv);\n    // mark the special p\n    const cls = ap > 1 ? (p<=1 ? \"trace-class S_1\" : (Math.abs(p-2)<.05 ? \"Hilbert–Schmidt S_2\" : `S_${p.toFixed(1)}`)) : \"NOT in S_p\";\n    stat.textContent = `α=${alpha.toFixed(2)},  p=${p.toFixed(1)},  membership: ${cls}`;\n    // notable thresholds annotated\n    const note = (alpha > 1 ? \"S_1 (trace-class) needs α > 1\" : alpha > 0.5 ? \"S_2 (HS) needs α > 1/2\" : \"compact only when α > 0\");\n    out.textContent = `Singular values sₙ = n^(-α). Membership in S_p ⇔ Σ sₙ^p = Σ n^(-αp) < ∞ ⇔ αp > 1.\\n• α > 1 ⇒ trace-class (S_1), all S_p with p ≥ 1, Hilbert–Schmidt.\\n• 1/2 < α ≤ 1 ⇒ Hilbert–Schmidt (S_2) but not trace-class.\\n• 0 < α ≤ 1/2 ⇒ compact, but in no S_p with p ≤ 2.\\nCurrent regime: ${note}.`;\n  }\n  sa.addEventListener(\"input\", draw);\n  sp.addEventListener(\"input\", draw);\n  draw();\n})();\n</script>"
+            "widgetId": "w-sp-sums",
+            "title": "Two sums",
+            "hint": "choose the exponent $a$; blue: the sum of the first singular values; green: the sum of their squares; to the right: how many",
+            "figure": "sums",
+            "controls": "<div class=\"row\"><label for=\"sg-a\">$a$</label><input id=\"sg-a\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"0\" aria-label=\"The exponent a\"><span id=\"sg-a-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "sch"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For a bounded operator $T$ the number $\\sum_n\\|Te_n\\|^2$ is the same for every orthonormal basis $(e_n)$. If it is finite, then $T$ is compact, and the number is $\\sum s_n^2$. An integral operator on $L^2[0,1]$ with the kernel $k$ is a Hilbert–Schmidt operator exactly if $k\\in L^2([0,1]^2)$, and then $\\sum s_n^2=\\iint|k(x,y)|^2\\,dx\\,dy$.</div>\n<p><strong>Proof of the first part.</strong> Let $(e_n)$ and $(f_m)$ be two orthonormal bases. By Pythagoras</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_n\\|Te_n\\|^2=\\sum_{n,m}|\\langle Te_n,f_m\\rangle|^2=\\sum_{m,n}|\\langle e_n,T^*f_m\\rangle|^2=\\sum_m\\|T^*f_m\\|^2 .$</p>\n<p>The right side does not depend on $(e_n)$. $\\square$</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $T$ is of trace class, then the <strong>trace</strong> $\\operatorname{tr}T=\\sum_n\\langle Te_n,e_n\\rangle$ converges absolutely, and it is the same for every orthonormal basis. For bounded $A$ we have $\\operatorname{tr}(AT)=\\operatorname{tr}(TA)$. The product of two Hilbert–Schmidt operators is of trace class. The trace is the sum of the eigenvalues, each counted with its multiplicity (Lidskii).</div>\n<p><strong>A famous sum.</strong> For a continuous kernel with $k(y,x)=\\overline{k(x,y)}$ whose eigenvalues are all $\\ge0$ we have $\\operatorname{tr}K=\\int_0^1k(x,x)\\,dx$, by Mercer's theorem. Take the operator of section 3 with $\\lambda_n=\\frac1{n^2\\pi^2}$ and $k(x,x)=x-x^2$. We get</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{n\\ge1}\\frac1{n^2\\pi^2}=\\int_0^1(x-x^2)\\,dx=\\frac16,\\qquad\\text{so}\\quad\\sum_{n\\ge1}\\frac1{n^2}=\\frac{\\pi^2}6 .$</p>\n<p>In the same way $\\iint k^2=\\frac1{90}$ gives $\\sum\\frac1{n^4}=\\frac{\\pi^4}{90}$.</p>\n<p><strong>Between and beyond.</strong> For $1\\le p\\lt\\infty$ the <strong>Schatten class</strong> $\\mathcal S_p$ consists of the compact operators with $\\sum s_n^p\\lt\\infty$. These classes behave like the spaces $\\ell^p$. $\\mathcal S_1$ takes the place of $\\ell^1$: its dual space is the space of all bounded operators, with the pairing $(T,A)\\mapsto\\operatorname{tr}(TA)$. In quantum mechanics a positive operator $\\rho$ with $\\operatorname{tr}\\rho=1$ is called a <strong>density matrix</strong>. It describes a mixture of states, and $\\operatorname{tr}(\\rho A)$ is the mean value of the quantity $A$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -518,7 +426,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -527,70 +439,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"weyl-law\">\n<h2>8. Weyl's law: hearing the volume of a drum</h2>\n<p>For the Dirichlet Laplacian $-\\Delta$ on a bounded domain $\\Omega\\subset\\mathbb{R}^d$, the spectrum is a discrete sequence $0 < \\lambda_1 \\le \\lambda_2 \\le \\cdots \\to \\infty$ of eigenvalues with finite multiplicity (compact resolvent). The <em>eigenvalue counting function</em> is</p>\n$$N(\\lambda) \\;=\\; \\#\\{n : \\lambda_n \\le \\lambda\\}.$$\n<p>Hermann Weyl proved in 1911 that, as $\\lambda\\to\\infty$,</p>\n$$\\boxed{\\;N(\\lambda) \\;\\sim\\; \\frac{\\omega_d\\,|\\Omega|}{(2\\pi)^d}\\,\\lambda^{d/2}\\;}\\qquad(\\omega_d = \\text{volume of unit ball in }\\mathbb{R}^d).$$\n<p>Equivalently $\\lambda_n\\sim C_d\\,(n/|\\Omega|)^{2/d}$. The leading-order asymptotics of the spectrum recover two geometric invariants:</p>\n<ul>\n  <li><strong>The dimension</strong> $d$ — through the exponent $d/2$.</li>\n  <li><strong>The volume</strong> $|\\Omega|$ — through the prefactor.</li>\n</ul>\n<p>The proof, in modern dress: a <em>semiclassical</em> argument. The trace of the heat kernel $e^{t\\Delta}$ on $\\Omega$ has the small-$t$ expansion</p>\n$$\\tr\\bigl(e^{t\\Delta}\\bigr) = \\sum_n e^{-\\lambda_n t} \\sim \\frac{|\\Omega|}{(4\\pi t)^{d/2}} - \\frac{|\\partial\\Omega|}{4\\,(4\\pi t)^{(d-1)/2}} + O(t^{-(d-2)/2})\\quad(t\\to 0^+),$$\n<p>and a Tauberian theorem (Karamata) inverts this to Weyl's law. The <em>second</em> coefficient gives the boundary length — Pleijel showed that you also hear the perimeter; the <em>third</em> gives the Euler characteristic. So you hear: $d$, $|\\Omega|$, $|\\partial\\Omega|$, $\\chi(\\Omega)$.</p>\n<div class=\"note\"><strong>Can you hear the shape of a drum?</strong> Mark Kac asked in 1966 whether $\\sigma(-\\Delta)$ determines $\\Omega$ up to isometry. The answer is <em>no</em>: Gordon, Webb &amp; Wolpert (1992) constructed isospectral non-isometric polygonal domains. But you can hear $d$, $|\\Omega|$, $|\\partial\\Omega|$, and the topology — Weyl, Pleijel, Kac.</div>\n<p>The same machinery extends to compact Riemannian manifolds (Minakshisundaram–Pleijel) and to elliptic pseudodifferential operators (Hörmander) — a corner of analysis where spectrum, geometry, and heat propagation are one story.</p>\n\n"
+          "html": "<section id=\"weyl-law\">\n<h2>8. Weyl's law</h2>\n<p>A drum is a bounded region $\\Omega$ in the plane whose edge is held fixed. Its tones come from the numbers $\\lambda$ for which $-\\Delta u=\\lambda u$ has a solution $u\\ne0$ with $u=0$ on the edge. The inverse of $-\\Delta$ with this condition is compact, by Rellich's theorem. So there is a sequence $0\\lt\\lambda_1\\le\\lambda_2\\le\\cdots\\to\\infty$. Let $N(\\lambda)$ be the number of $\\lambda_n\\le\\lambda$, each counted with its multiplicity. How fast does it grow?</p>\n<p>For a rectangle with the sides $a$ and $b$ we know everything. The eigenfunctions are $\\sin\\frac{m\\pi x}a\\sin\\frac{n\\pi y}b$ with $m,n\\ge1$, and the eigenvalues are $\\pi^2\\bigl(\\frac{m^2}{a^2}+\\frac{n^2}{b^2}\\bigr)$. So for $\\lambda=\\pi^2r^2$ we count the points $(m,n)$ in a quarter of an ellipse with the half axes $ar$ and $br$. The figure compares this number $N$ with two estimates. <strong>Weyl’s number</strong> $W$ is the area of the quarter ellipse. The second number, “with the boundary”, is $W-\\frac{(a+b)r}2$. It allows for the points on the two axes, which do not count.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "wl",
-            "title": "$N(\\lambda)$ for the rectangle $[0,a]\\times[0,b]$",
-            "hint": "Lattice count vs. Weyl prediction $|\\Omega|\\,\\lambda/(4\\pi)$.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "wl-a",
-                "label": "side $a$",
-                "min": 5,
-                "max": 20,
-                "value": 10
-              },
-              {
-                "type": "slider",
-                "id": "wl-b",
-                "label": "side $b$",
-                "min": 5,
-                "max": 20,
-                "value": 14
-              },
-              {
-                "type": "slider",
-                "id": "wl-l",
-                "label": "$\\lambda$",
-                "min": 100,
-                "max": 4000,
-                "value": 800
-              },
-              {
-                "type": "span",
-                "id": "wl-stat"
-              }
-            ],
-            "svg": {
-              "id": "wl-svg",
-              "viewBox": "0 0 640 280",
-              "width": 640,
-              "height": 280
-            },
-            "readout": true,
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById(\"wl-svg\");\n  const out = document.getElementById(\"wl-readout\");\n  const stat = document.getElementById(\"wl-stat\");\n  const sa = document.getElementById(\"wl-a\"), sb = document.getElementById(\"wl-b\"), sl = document.getElementById(\"wl-l\");\n  const left=60, right=620, top=20, bot=240;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function exactCount(a, b, lam){\n    // # (m,n) ∈ Z_{≥1}² with π² (m²/a² + n²/b²) ≤ λ\n    // ⇔ m²/a² + n²/b² ≤ λ/π²\n    const R = lam/(Math.PI*Math.PI);\n    const Mmax = Math.floor(a*Math.sqrt(R));\n    let count = 0;\n    for(let m=1; m<=Mmax; m++){\n      const rem = R - m*m/(a*a);\n      if(rem <= 0) continue;\n      const Nmax = Math.floor(b*Math.sqrt(rem));\n      count += Nmax;\n    }\n    return count;\n  }\n  function draw(){\n    clear();\n    const a = +sa.value/10;     // 0.5 .. 2.0\n    const b = +sb.value/10;\n    const lamMax = +sl.value;\n    // sample N(λ) on a grid 0..lamMax (step ~ lamMax/200), exact and Weyl\n    const M = 200;\n    const exact = [], weyl = [];\n    for(let i=0;i<=M;i++){\n      const lam = (i/M) * lamMax;\n      exact.push(exactCount(a,b,lam));\n      weyl.push(a*b*lam/(4*Math.PI));\n    }\n    const Nmax = Math.max(exact[exact.length-1], weyl[weyl.length-1], 1);\n    const xMap = (lam)=>left + (right-left)*(lam/lamMax);\n    const yMap = (n)=>bot - (bot-top-20)*(n/Nmax);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:left,y1:bot,x2:right,y2:bot,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:left,y1:top,x2:left,y2:bot,stroke:\"var(--line)\"}));\n    const xl = SVG(\"text\",{x:right-6,y:bot+18,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"}); xl.textContent=\"λ\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:left-10,y:top+12,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"end\"}); yl.textContent=\"N(λ)\"; svg.appendChild(yl);\n    // exact step plot\n    let dE = `M ${xMap(0)} ${yMap(0)}`;\n    for(let i=1;i<=M;i++){\n      const lam = (i/M)*lamMax;\n      dE += ` L ${xMap(lam)} ${yMap(exact[i-1])} L ${xMap(lam)} ${yMap(exact[i])}`;\n    }\n    svg.appendChild(SVG(\"path\",{d:dE, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":1.4}));\n    // Weyl line\n    const dW = `M ${xMap(0)} ${yMap(weyl[0])} L ${xMap(lamMax)} ${yMap(weyl[M])}`;\n    svg.appendChild(SVG(\"path\",{d:dW, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2.2, \"stroke-dasharray\":\"6 4\"}));\n    // legend\n    svg.appendChild(SVG(\"line\",{x1:right-220,y1:top+10,x2:right-200,y2:top+10,stroke:\"var(--cyan)\",\"stroke-width\":1.4}));\n    const l1 = SVG(\"text\",{x:right-194,y:top+14,\"font-size\":12,fill:\"var(--cyan)\"}); l1.textContent=\"exact lattice count\"; svg.appendChild(l1);\n    svg.appendChild(SVG(\"line\",{x1:right-220,y1:top+30,x2:right-200,y2:top+30,stroke:\"var(--yellow)\",\"stroke-width\":2.2,\"stroke-dasharray\":\"6 4\"}));\n    const l2 = SVG(\"text\",{x:right-194,y:top+34,\"font-size\":12,fill:\"var(--yellow)\"}); l2.textContent=\"Weyl: |Ω|λ/(4π)\"; svg.appendChild(l2);\n    // stat\n    const Ne = exactCount(a,b,lamMax);\n    const Nw = a*b*lamMax/(4*Math.PI);\n    const ratio = Ne/Math.max(Nw,1);\n    stat.textContent = `a=${a.toFixed(1)}, b=${b.toFixed(1)}, λ=${lamMax}: N=${Ne}, Weyl≈${Nw.toFixed(1)}, ratio=${ratio.toFixed(3)}`;\n    out.textContent = `Dirichlet eigenvalues on [0,${a.toFixed(1)}]×[0,${b.toFixed(1)}]: λ_{m,n} = π²(m²/a² + n²/b²), m,n ≥ 1.\\nN(λ) counts lattice points (m,n) ∈ Z_{≥1}² in the quarter-ellipse m²/a² + n²/b² ≤ λ/π².\\nWeyl's law: N(λ) ~ |Ω|λ/(4π) = ab λ/(4π) as λ → ∞.\\nThe boundary correction is -|∂Ω|√λ/(4π) = -(2a+2b)√λ/(4π) ≈ ${(-(2*a+2*b)*Math.sqrt(lamMax)/(4*Math.PI)).toFixed(1)}, accounting for most of the gap to the leading term.`;\n  }\n  [sa, sb, sl].forEach(s=>s.addEventListener(\"input\", draw));\n  draw();\n})();\n</script>"
+            "widgetId": "w-sp-drum",
+            "title": "Count the tones",
+            "hint": "choose the rectangle and $r$; yellow points: the eigenvalues up to $\\pi^2r^2$; blue: the quarter ellipse",
+            "figure": "drum",
+            "controls": "<div class=\"row\" id=\"sh-k\" role=\"group\" aria-label=\"The rectangle\"><button type=\"button\" data-v=\"1\">$1\\times1$</button><button type=\"button\" data-v=\"2\">$2\\times1$</button><button type=\"button\" data-v=\"3\">$1.5\\times1.5$</button></div><div class=\"row\"><label for=\"sh-r\">$r$</label><input id=\"sh-r\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"3\" aria-label=\"The number r\"><span id=\"sh-r-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "wl"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Weyl's law (1911).</strong> For a bounded region $\\Omega\\subset\\mathbb R^2$ with a piecewise smooth boundary $\\ N(\\lambda)\\sim\\dfrac{|\\Omega|}{4\\pi}\\lambda\\ $ for $\\lambda\\to\\infty$, where $|\\Omega|$ is the area. In dimension $d$ the right side is $\\dfrac{\\omega_d|\\Omega|}{(2\\pi)^d}\\lambda^{d/2}$, where $\\omega_d$ is the volume of the unit ball. The sign $\\sim$ means that the quotient tends to $1$.</div>\n<p><strong>Proof for the rectangle.</strong> The quarter ellipse has the area $W=\\frac\\pi4abr^2=\\frac{ab}{4\\pi}\\lambda$. For each point $(m,n)$ take the unit square to the lower left of it. These squares do not overlap and lie in the quarter ellipse. So $N\\le W$. Now take the unit square to the upper right of each point. Every point $(x,y)$ of the quarter ellipse with $x,y\\ge1$ lies in such a square, because we can round $x$ and $y$ down. The rest of the quarter ellipse lies in two strips of width $1$ along the axes. So $N\\ge W-(a+b)r$. Since $W$ grows like $r^2$, the quotient $N/W$ tends to $1$. $\\square$</p>\n<p><strong>The next term.</strong> The figure also shows $W-\\frac{(a+b)r}2$. This is $\\frac{|\\Omega|}{4\\pi}\\lambda-\\frac{|\\partial\\Omega|}{4\\pi}\\sqrt\\lambda$, where $|\\partial\\Omega|$ is the length of the boundary. Weyl conjectured such a formula for general regions. Ivrii proved it in 1980 for smooth regions under a condition on the paths of a billiard ball in $\\Omega$.</p>\n<p><strong>Pólya's conjecture.</strong> For the rectangle $N(\\lambda)\\le\\frac{|\\Omega|}{4\\pi}\\lambda$ holds for every $\\lambda$. Pólya proved this for all shapes that tile the plane and conjectured it for every region. For disks it was proved in 2023 by Filonov, Levitin, Polterovich and Sher. In general it is open.</p>\n<h3>Can you hear the shape of a drum?</h3>\n<p>The heat equation gives more. For a region with a smooth boundary and $h$ holes</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_ne^{-\\lambda_nt}=\\frac{|\\Omega|}{4\\pi t}-\\frac{|\\partial\\Omega|}{8\\sqrt{\\pi t}}+\\frac{1-h}6+\\cdots\\qquad(t\\to0).$</p>\n<p>So the tones determine the area, the length of the boundary and the number of holes. Kac asked in 1966 if they determine the shape. Gordon, Webb and Wolpert answered in 1992: no. They found two different polygons with the same eigenvalues.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#laplace\">Laplace equation $\\Delta u=0$</a> — boundary-value problems and elliptic regularity that pin down the Dirichlet Laplacian's compact resolvent.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -599,7 +475,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#laplace\">Laplace equation $\\Delta u=0$</a> — boundary-value problems and elliptic regularity that pin down the Dirichlet Laplacian's compact resolvent.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -608,58 +496,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>9. Applications: quantum mechanics, PDE, harmonic analysis</h2>\n<p>Spectral theory's reach is wide:</p>\n<ul>\n  <li><strong>Quantum mechanics.</strong> Observables are self-adjoint operators on a Hilbert space; their spectra are the possible measured values, and the spectral measure is the Born rule. Hamiltonians generate unitary time evolution $U(t)=e^{-itH/\\hbar}$.</li>\n  <li><strong>PDE.</strong> Elliptic operators (Laplacian, Schrödinger) on bounded domains have compact resolvent; eigenfunctions diagonalize the heat and wave semigroups. On unbounded domains, the continuous spectrum carries scattering states.</li>\n  <li><strong>Harmonic analysis.</strong> Translation-invariant operators on $L^2(\\mathbb{R}^n)$ are diagonalized by the Fourier transform: $\\widehat{Tf}(\\xi) = m(\\xi)\\hat f(\\xi)$, the symbol $m$ being the spectral multiplier. Pontryagin duality generalizes this to all locally compact abelian groups.</li>\n</ul>\n\n"
+          "html": "<section id=\"applications\">\n<h2>9. Quantum mechanics and other applications</h2>\n<p>In quantum mechanics a state is a vector $\\psi$ of norm $1$ in a Hilbert space, and each quantity that we can measure is a self-adjoint operator $A$. The spectral theorem tells what a measurement gives.</p>\n<ul><li>The possible results are the numbers in $\\sigma(A)$.</li>\n<li>The probability of a result in the set $B$ is the share $\\langle E(B)\\psi,\\psi\\rangle$. This is Born's rule.</li>\n<li>The state moves by $\\psi(t)=e^{-itH}\\psi$, where $H$ is the operator of the energy. We choose units in which $\\hbar=1$.</li></ul>\n<p><strong>A particle in a box.</strong> Let $H=-\\frac{d^2}{dx^2}$ on $L^2[0,1]$ with $u(0)=u(1)=0$. Its eigenvectors are $\\varphi_n=\\sqrt2\\sin n\\pi x$, with the energies $n^2\\pi^2$. Take a mixture of the first two:</p>\n<p style=\"text-align:center\">$\\displaystyle \\psi(t)=e^{-i\\pi^2t}\\bigl(\\cos\\alpha\\,\\varphi_1+e^{-i\\tau}\\sin\\alpha\\,\\varphi_2\\bigr),\\qquad\\tau=3\\pi^2t .$</p>\n<p>The figure shows the density $|\\psi(t)|^2$ of the place.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "spectrum-planes",
           "params": {
-            "widgetId": "osc",
-            "title": "Harmonic oscillator: $E_n = (n+\\tfrac12)\\hbar\\omega$",
-            "hint": "Equally spaced energy ladder above the parabolic well.",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "osc-w",
-                "label": "frequency $\\omega$",
-                "min": 6,
-                "max": 20,
-                "value": 10
-              },
-              {
-                "type": "slider",
-                "id": "osc-N",
-                "label": "levels",
-                "min": 3,
-                "max": 9,
-                "value": 6
-              },
-              {
-                "type": "span",
-                "id": "osc-stat"
-              }
-            ],
-            "svg": {
-              "id": "osc-svg",
-              "viewBox": "0 0 640 320",
-              "width": 640,
-              "height": 320
-            },
-            "readout": true,
-            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById(\"osc-svg\");\n  const out = document.getElementById(\"osc-readout\");\n  const stat = document.getElementById(\"osc-stat\");\n  const sw = document.getElementById(\"osc-w\");\n  const sN = document.getElementById(\"osc-N\");\n  const left=60, right=600, top=20, bot=290;\n  const cx = (left+right)/2;\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function draw(){\n    clear();\n    const wRaw = +sw.value/10;        // ω in display units\n    const N = +sN.value;\n    // energy axis: y-up\n    const Emax = (N - 0.5) * wRaw + 0.4;\n    const yE = (E)=>bot - (bot-top-10) * (E/Emax);\n    const xq = (q)=>cx + 32 * q;       // position\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:left,y1:bot,x2:right,y2:bot,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:cx,y1:top,x2:cx,y2:bot,stroke:\"var(--line)\"}));\n    const xl = SVG(\"text\",{x:right-10,y:bot+18,\"font-size\":11,fill:\"var(--mute)\"}); xl.textContent=\"x\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:cx+8,y:top+12,\"font-size\":11,fill:\"var(--mute)\"}); yl.textContent=\"E\"; svg.appendChild(yl);\n    // potential V(x) = 0.5 ω² x²  (display scaled)\n    const pts = [];\n    for(let i=-100;i<=100;i++){\n      const q = i/14;\n      const E = 0.5 * wRaw*wRaw * q*q;\n      if(E > Emax) continue;\n      pts.push([xq(q), yE(E)]);\n    }\n    if(pts.length){\n      const d = pts.map((p,i)=>(i?\"L\":\"M\")+p[0]+\",\"+p[1]).join(\" \");\n      svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--violet)\",\"stroke-width\":2}));\n    }\n    // energy levels\n    for(let n=0;n<N;n++){\n      const E = (n + 0.5) * wRaw;\n      // classical turning points: 0.5 ω² q² = E ⇒ q = √(2E)/ω\n      const q = Math.sqrt(2*E)/wRaw;\n      const x1 = xq(-q), x2 = xq(q), yy = yE(E);\n      svg.appendChild(SVG(\"line\",{x1, y1:yy, x2, y2:yy, stroke:\"var(--cyan)\",\"stroke-width\":2}));\n      const lab = SVG(\"text\",{x:right-6,y:yy+4,\"font-size\":11,fill:\"var(--cyan)\",\"text-anchor\":\"end\"});\n      lab.textContent = `E_${n} = ${(n+0.5).toFixed(1)} ℏω`;\n      svg.appendChild(lab);\n    }\n    // ground-state badge\n    const tg = SVG(\"text\",{x:left+6,y:yE(0.5*wRaw)-6,\"font-size\":11,fill:\"var(--yellow)\"});\n    tg.textContent = \"ground state E_0 = ½ℏω\";\n    svg.appendChild(tg);\n    // potential label\n    const tp = SVG(\"text\",{x:left+6,y:bot-10,\"font-size\":11,fill:\"var(--violet)\"});\n    tp.textContent = `V(x) = ½mω²x²`;\n    svg.appendChild(tp);\n    stat.textContent = `ω = ${wRaw.toFixed(1)},  N levels = ${N},  spacing ℏω = ${wRaw.toFixed(2)}`;\n    out.textContent = `H = -ℏ²/(2m) ∂²/∂x² + ½ m ω² x².  Discrete spectrum E_n = (n + ½)ℏω, n = 0, 1, 2, ...  Ladder operators a, a* shift between levels: H = ℏω(a*a + ½).  Eigenfunctions = Hermite polynomials × Gaussian.`;\n  }\n  sw.addEventListener(\"input\", draw);\n  sN.addEventListener(\"input\", draw);\n  draw();\n})();\n</script>"
+            "widgetId": "w-sp-box",
+            "title": "Energy and place",
+            "hint": "choose the angle $\\alpha$ of the mixture and the angle $\\tau$, which grows with the time",
+            "figure": "box",
+            "controls": "<div class=\"row\"><label for=\"si-a\">$\\alpha$</label><input id=\"si-a\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The angle alpha\"><span id=\"si-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"si-t\">$\\tau$</label><input id=\"si-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"3\" aria-label=\"The angle tau\"><span id=\"si-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "osc"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The probabilities of the energies do not change, because $e^{-itH}$ commutes with the projections $E(B)$ of $H$. The probabilities of the place do change.</p>\n<p><strong>Other equations.</strong> Many equations are solved by a function of a self-adjoint operator. Let $A=-\\Delta$ on a region, with the value $0$ on the boundary.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>equation</th><th>solution</th><th>factor for $\\varphi_n$</th></tr></thead>\n<tbody>\n<tr><th>heat: $\\partial_tu=-Au$</th><td>$e^{-tA}u_0$</td><td>$e^{-t\\lambda_n}$</td></tr>\n<tr><th>wave: $\\partial_t^2u=-Au$, at rest for $t=0$</th><td>$\\cos(t\\sqrt A)\\,u_0$</td><td>$\\cos(t\\sqrt{\\lambda_n})$</td></tr>\n<tr><th>Schrödinger: $i\\partial_tu=Au$</th><td>$e^{-itA}u_0$</td><td>$e^{-it\\lambda_n}$</td></tr>\n</tbody></table>\n<p>For heat, the part with the smallest $\\lambda_n$ survives longest. For waves, each part oscillates with its own frequency $\\sqrt{\\lambda_n}$.</p>\n<p><strong>Eigenvalues and continuous spectrum together.</strong> The <a href=\"./schrodinger-equation.html#hydrogen\" data-auto-inline-link=\"1\" data-concept-id=\"se-hydrogen\" data-blurb=\"With Coulomb potential $V = -e^2/r$, the equation separates in spherical coordinates: $\\varphi_{n\\ell m}(r,\\theta,\\phi) = R_{n\\ell}(r)\\,Y_\\ell^m(\\theta,\\phi)$. The radial problem yields bound-state energies $E_n = -E_0/n^2$ with $E_0 = me^4/2\\hbar^2 \\approx 13.6\\,\\mathrm{eV}$, each $n^2$-fold degenerate — the spectrum that Bohr guessed.\">hydrogen atom</a> has the eigenvalues $-\\frac1{4n^2}$ in suitable units, and the continuous spectrum $[0,\\infty)$. The eigenvectors are the states in which the electron stays near the nucleus. The states of the continuous part leave. The page on the <a href=\"./schrodinger-equation.html#scattering\">Schrödinger equation</a> shows such scattering states.</p>\n<p><strong>Symmetry.</strong> A bounded operator on $L^2(\\mathbb R)$ that commutes with all translations becomes a multiplication after the Fourier transform. On a compact group there is an analogue: the <a href=\"./representation-theory.html#peter-weyl\">irreducible representations</a> are found as eigenspaces of compact operators. This is the proof of the theorem of Peter and Weyl.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -668,7 +532,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

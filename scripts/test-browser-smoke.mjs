@@ -1043,6 +1043,22 @@ const PAGES = [
     quiz: 'idele-class-groups',
   },
   {
+    // Spectral theory, on the teaching patterns.
+    page: 'spectral-theory.html',
+    interact: [
+      { widget: 'w-sp-almost', drag: '#w-sp-almost-board [data-key="c"]', by: [40, 0] },
+      { widget: 'w-sp-disk', drag: '#w-sp-disk-board [data-key="z"]', by: [40, 0] },
+      { widget: 'w-sp-terms', range: '#sc-n' },
+      { widget: 'w-sp-share', drag: '#w-sp-share-board [data-key="e1"]', by: [22, 0] },
+      { widget: 'w-sp-phase', range: '#se-t' },
+      { widget: 'w-sp-index', drag: '#w-sp-index-board [data-key="z"]', by: [-50, 0] },
+      { widget: 'w-sp-sums', range: '#sg-a' },
+      { widget: 'w-sp-drum', click: '#sh-k [data-v="2"]' },
+      { widget: 'w-sp-box', range: '#si-t' },
+    ],
+    quiz: 'st-self-adjoint-spectrum',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
