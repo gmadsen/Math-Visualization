@@ -1,0 +1,346 @@
+{
+  "topic": "hardy-spaces",
+  "quizzes": {
+    "hsp-means": {
+      "title": "Means on circles and the spaces Hᵖ",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $\\|f\\|_2$ for $f(z)=3+4z^5$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$\\|f\\|_2^2=3^2+4^2=25$.",
+          "hint": "Use the coefficients."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $p$ does $\\frac1{(1-z)^2}$ lie in $H^p$?",
+          "choices": [
+            "for all $p\\lt2$",
+            "for no $p\\gt0$",
+            "for all $p\\lt\\tfrac12$"
+          ],
+          "answer": 2,
+          "explain": "Here $a=2$, and $ap\\lt1$ means $p\\lt\\tfrac12$.",
+          "hint": "Which condition on $ap$ holds for this family?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $f\\in H^3$. In which space does $f$ certainly lie, too?",
+          "choices": [
+            "in $H^2$",
+            "in $H^4$",
+            "in $H^\\infty$"
+          ],
+          "answer": 0,
+          "explain": "$H^q\\subset H^p$ for $p\\lt q$. Larger powers can fail.",
+          "hint": "Which powers ask for more?"
+        }
+      ]
+    },
+    "hsp-boundary": {
+      "title": "Boundary values of Hardy functions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which function on the circle is the boundary function of a function in $H^2$?",
+          "choices": [
+            "$\\cos t$",
+            "$e^{2it}+5$",
+            "$e^{-it}$"
+          ],
+          "answer": 1,
+          "explain": "It is $z^2+5$. In $\\cos t=\\tfrac12(e^{it}+e^{-it})$ there is a negative frequency.",
+          "hint": "Look for negative frequencies."
+        },
+        {
+          "type": "mcq",
+          "q": "$f\\in H^1$ has $f^*=0$ on an arc of the circle. What follows?",
+          "choices": [
+            "$f$ is $0$ everywhere.",
+            "$f$ has infinitely many zeros but need not be $0$.",
+            "$f$ is an inner function."
+          ],
+          "answer": 0,
+          "explain": "Otherwise $\\log|f^*|$ would be integrable, but it is $-\\infty$ on the arc.",
+          "hint": "What is $\\log|f^*|$ on the arc?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f(z)=\\frac{z+1}2$. What is $\\|f\\|_\\infty$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$|z+1|\\le2$, and at $z\\to1$ the value tends to $1$.",
+          "hint": "Where on the circle is $|z+1|$ largest?"
+        }
+      ]
+    },
+    "hsp-zeros": {
+      "title": "Blaschke products",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$|f|\\le1$ in $\\mathbb D$, and $f$ has zeros at $\\tfrac12$ and at $-\\tfrac14$. How large can $|f(0)|$ be at most?",
+          "answer": 0.125,
+          "tol": 0.000001,
+          "explain": "$|f(0)|\\le\\tfrac12\\cdot\\tfrac14=\\tfrac18$, and the Blaschke product reaches it.",
+          "hint": "Multiply the sizes of the zeros."
+        },
+        {
+          "type": "mcq",
+          "q": "Which points can be all zeros of a bounded holomorphic function $f\\ne0$ in $\\mathbb D$?",
+          "choices": [
+            "$1-\\tfrac1n$ for $n\\ge2$",
+            "$1-\\tfrac1{\\sqrt n}$ for $n\\ge2$",
+            "$1-2^{-n}$ for $n\\ge1$"
+          ],
+          "answer": 2,
+          "explain": "$\\sum2^{-n}$ is finite. The sums of $\\tfrac1n$ and $\\tfrac1{\\sqrt n}$ are infinite.",
+          "hint": "Add the distances from the circle."
+        },
+        {
+          "type": "mcq",
+          "q": "A Blaschke product has $5$ zeros. How often does it go around when $z$ goes around the circle once?",
+          "choices": [
+            "once",
+            "five times",
+            "it depends on the zeros"
+          ],
+          "answer": 1,
+          "explain": "Each factor goes around once, in the same direction.",
+          "hint": "How often does one factor go around?"
+        }
+      ]
+    },
+    "hsp-factors": {
+      "title": "Inner and outer functions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which function is inner?",
+          "choices": [
+            "$\\frac{z-\\frac12}{1-\\frac12z}$",
+            "$\\frac{z+1}2$",
+            "$e^{z}$"
+          ],
+          "answer": 0,
+          "explain": "It has the size $1$ on the whole circle. The other two have a varying size there.",
+          "hint": "What is the size on the circle?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is special about $S(z)=\\exp\\bigl(\\frac{z+1}{z-1}\\bigr)$?",
+          "choices": [
+            "It is an outer function of constant size.",
+            "It has infinitely many zeros in the disc.",
+            "It is inner but has no zeros in the disc."
+          ],
+          "answer": 2,
+          "explain": "An exponential is never $0$. Its boundary values have the size $1$, except at the point $1$.",
+          "hint": "Can an exponential function be $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$F$ is outer and $|F^*|=1$ almost everywhere. What is $F$?",
+          "choices": [
+            "any Blaschke product",
+            "a constant of the size $1$",
+            "the function $S$ of this section"
+          ],
+          "answer": 1,
+          "explain": "$\\log|F^*|=0$, so the integral in the formula is $0$.",
+          "hint": "Put $|F^*|=1$ into the formula for $F$."
+        }
+      ]
+    },
+    "hsp-shift": {
+      "title": "Beurling’s theorem on the shift",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which $\\theta$ belongs to the subspace of all $f\\in H^2$ with $f(0)=f'(0)=0$?",
+          "choices": [
+            "$z$",
+            "$z^2$",
+            "$1+z^2$"
+          ],
+          "answer": 1,
+          "explain": "These are the functions $z^2h$ with $h\\in H^2$.",
+          "hint": "Which factor can one take out?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which subspace is larger: $z^3H^2$ or $z^5H^2$?",
+          "choices": [
+            "$z^3H^2$, because $z^3$ divides $z^5$",
+            "$z^5H^2$, because its functions have more zeros",
+            "neither one contains the other"
+          ],
+          "answer": 0,
+          "explain": "$z^5h=z^3(z^2h)$. So $z^5H^2\\subset z^3H^2$.",
+          "hint": "Compare with the multiples of $3$ and of $15$."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $f$ are the products with polynomials dense in $H^2$?",
+          "choices": [
+            "$f(z)=z$",
+            "$f(z)=z-\\tfrac12$",
+            "$f(z)=z-2$"
+          ],
+          "answer": 2,
+          "explain": "It has no zero in the closed disc and is outer. The other two vanish at a point of the disc, and so do all their multiples.",
+          "hint": "Which of them has a zero in the disc?"
+        }
+      ]
+    },
+    "hsp-algebras": {
+      "title": "Characters and Wiener’s lemma",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Where does $f(z)=z-\\tfrac12$ have an inverse?",
+          "choices": [
+            "in $W$ but not in $A(\\mathbb D)$",
+            "in $A(\\mathbb D)$ but not in $W$",
+            "in both of these algebras"
+          ],
+          "answer": 0,
+          "explain": "$f$ has no zero on the circle, but one in the disc.",
+          "hint": "Which points are the characters?"
+        },
+        {
+          "type": "numeric",
+          "q": "$\\frac1{z-3}$ is a power series on the circle. What is the sum of the sizes of its coefficients?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The sizes are $\\tfrac13,\\tfrac19,\\tfrac1{27},\\dots$ with the sum $\\tfrac12$.",
+          "hint": "Write $\\frac1{z-3}=-\\tfrac13\\cdot\\frac1{1-z/3}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does Gelfand’s theorem need to show that $f$ has an inverse?",
+          "choices": [
+            "that $\\|f\\|$ is not $0$",
+            "that some character does not vanish at $f$",
+            "that no character vanishes at $f$"
+          ],
+          "answer": 2,
+          "explain": "One character with $\\chi(f)=0$ is enough to exclude an inverse.",
+          "hint": "Think of the zeros of a function."
+        }
+      ]
+    },
+    "hsp-corona": {
+      "title": "The corona theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the theorem say about $f_1=z$ and $f_2=z-\\tfrac12$?",
+          "choices": [
+            "Nothing, because both have a zero in the disc.",
+            "There are bounded $g_1,g_2$ with $f_1g_1+f_2g_2=1$.",
+            "Their product has an inverse in $H^\\infty$."
+          ],
+          "answer": 1,
+          "explain": "They have no common zero, and $|f_1|+|f_2|\\ge\\tfrac12$. For example $g_1=2$ and $g_2=-2$.",
+          "hint": "Is $|f_1|+|f_2|$ bounded from below?"
+        },
+        {
+          "type": "numeric",
+          "q": "What is $\\rho(0,\\,0.6)$?",
+          "answer": 0.6,
+          "tol": 0.000001,
+          "explain": "$\\bigl|\\frac{0-0.6}{1-0}\\bigr|=0.6$.",
+          "hint": "Put $z=0$ and $w=0.6$ into the formula."
+        },
+        {
+          "type": "mcq",
+          "q": "A sequence is interpolating. What can one do?",
+          "choices": [
+            "choose bounded values at its points freely",
+            "find a polynomial that vanishes at all its points",
+            "extend each $f\\in H^\\infty$ to the closed disc"
+          ],
+          "answer": 0,
+          "explain": "This is the definition: for bounded $w_n$ there is an $f\\in H^\\infty$ with $f(z_n)=w_n$.",
+          "hint": "Read the definition again."
+        }
+      ]
+    },
+    "hsp-duality": {
+      "title": "BMO and Hankel matrices",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which function lies in BMO but is not bounded?",
+          "choices": [
+            "$\\frac1{\\sqrt{|t|}}$ near $t=0$",
+            "$\\sin 5t$",
+            "$\\log|t|$ near $t=0$"
+          ],
+          "answer": 2,
+          "explain": "On short arcs near $0$ the function $\\frac1{\\sqrt{|t|}}$ differs from its mean more and more. $\\sin5t$ is bounded.",
+          "hint": "Which example does the text give?"
+        },
+        {
+          "type": "numeric",
+          "q": "A Hankel matrix has $c_0=1$ and all other $c_n=0$. What is its norm as an operator on $\\ell^2$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Only the first entry is not $0$. The function $\\varphi=1$ shows the same by Nehari.",
+          "hint": "Which entries are not $0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the dual of $H^1$ not simply $H^\\infty$?",
+          "choices": [
+            "Because $H^1$ is not complete, so that its dual is $0$.",
+            "Because cutting off negative frequencies does not keep functions bounded.",
+            "Because the functions of $H^\\infty$ give no functionals on $H^1$ at all."
+          ],
+          "answer": 1,
+          "explain": "A functional comes from a bounded function on the circle. Its part without negative frequencies lies only in BMO.",
+          "hint": "What happens to a bounded function if one cuts it?"
+        }
+      ]
+    },
+    "hsp-open": {
+      "title": "Bounded holomorphic functions in 2026",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is $|a_1|$ for $S(z)=\\exp\\bigl(\\frac{z+1}{z-1}\\bigr)$, to two decimals?",
+          "answer": 0.7357588823428847,
+          "tol": 0.006,
+          "explain": "$\\frac{z+1}{z-1}=-1-2z-\\dots$, so $S(z)=\\tfrac1e(1-2z+\\dots)$ and $|a_1|=\\tfrac2e\\approx0.74$.",
+          "hint": "Expand $\\frac{z+1}{z-1}$ up to the first power of $z$."
+        },
+        {
+          "type": "mcq",
+          "q": "What did the four experts do with the proof of Brennan’s conjecture?",
+          "choices": [
+            "They confirmed and shortened it.",
+            "They found a gap in it.",
+            "They replaced the conjecture by a weaker one."
+          ],
+          "answer": 0,
+          "explain": "They wrote so in a preprint of October 2026.",
+          "hint": "Read the first point of the list."
+        },
+        {
+          "type": "mcq",
+          "q": "Which question do we count as open?",
+          "choices": [
+            "whether the corona theorem holds in the disc",
+            "whether it holds for all Riemann surfaces",
+            "whether it holds for each region in the plane"
+          ],
+          "answer": 2,
+          "explain": "Carleson proved the case of the disc in 1962, and Cole found a surface for which it is false.",
+          "hint": "Read the last paragraph."
+        }
+      ]
+    }
+  }
+}
