@@ -292,13 +292,13 @@ const widgets = topicSlugs(ROOT).flatMap((slug) => JSON.parse(readFileSync(new U
 for (const { slug, params } of widgets) {
   test(`${params.widgetId}: every line of text fits a narrow board, whatever the reader does`, () => {
     const { acts, control } = controlsOf(params.controls), r = seeded(7); let targets = [], show = () => {};
-    const drawn = record(PAGES[slug][params.figure].draw, { changed() {}, control, goals: (o) => { targets = o.targets; show = () => o.onSelect?.(); return { update() {} }; } });
-    const wide = new Set();
+    const { draw, last } = PAGES[slug][params.figure], drawn = record(draw, { changed() {}, control, goals: (o) => { targets = o.targets; show = () => o.onSelect?.(); return { update() {} }; } });
+    const wide = new Set(), high = narrowHeight(drawn, last), low = new Set();
     for (let n = 0; n < 250; n++) {
       const moves = [...acts, ...targets.filter((t) => t.setup).map((t) => () => { t.setup(); show(); }), ...drawn.taps.map((t) => () => t.onTap()), ...[...drawn.handles.values()].flatMap((h) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map((d) => () => h.by(d)))];
       if (moves.length) moves[Math.floor(r() * moves.length)](r);
-      for (const t of layout(drawn, 330).scene.captions) { const w = 0.52 * t.size * t.text.replace(/[_^{}]/g, '').length, x = t.left ?? t.cx - w / 2; if (x < -4 || x + w > 336) wide.add(t.text); }
+      for (const w of [330, 300, 270]) for (const t of layout(drawn, w).scene.captions) { const long = 0.52 * t.size * t.text.replace(/[_^{}]/g, '').length, x = t.left ?? t.cx - long / 2; if (x < -4 || x + long > w + 6) wide.add(t.text); if (w === 330 && t.cy + 6 > high) low.add(t.text); }
     }
-    assert.deepEqual([...wide], []);
+    assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
