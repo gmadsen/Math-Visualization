@@ -51,7 +51,7 @@ const ring = (P, z, r, style) => P.path(Array.from({ length: r > 20 ? 72 : 28 },
 const knob = (P, z, t, on, color) => { ring(P, z, 12, { fill: on ? paint(color) : 'var(--inset)', stroke: paint(on ? color : 'mute'), 'stroke-width': 2, 'pointer-events': 'none' }); if (t) P.text(z, t, { ...NUM, fill: on ? 'var(--on-accent)' : 'var(--ink)', 'pointer-events': 'none' }, 0, 5); };
 const SMALL = { ...NUM, 'font-size': 12, 'font-weight': 400, ...mid('mute') };
 /** A slider with its number. @param {any} fig @param {string} id @param {number} start @param {() => void} change */
-function slider(fig, id, start, change) { const s = fig.control(id, start), o = fig.control(id + '-v'); s.addEventListener('input', change); return { get v() { return +s.value; }, set v(x) { s.value = x; }, show(/** @type {string} */ t) { o.textContent = t; } }; }
+function slider(fig, id, start, change) { const s = fig.control(id, start), o = fig.control(id + '-v'); s.addEventListener('input', change); return { get v() { return +s.value; }, set v(x) { s.value = x; }, set max(/** @type {number} */ x) { s.max = String(x); }, show(/** @type {string} */ t) { o.textContent = t; } }; }
 
 const dec = (/** @type {number} */ x, /** @type {number} */ k = 3) => neg(+x.toFixed(k)), pts = (/** @type {number} */ n, /** @type {string} */ w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 /** A smaller knob, for long rows. @param {any} P @param {Pt} z @param {string} t @param {boolean} on @param {string} color */
@@ -177,7 +177,7 @@ export const FIGURES = {
         state: () => [c(), o.charCodeAt(0)],
         targets: [
           { goal: 'Find a level with two circles.', setup: start, check: () => (circles(o, after()) === 2 || 'this level is one circle.'), why: 'Join the ends at the sides and take a level above $0$, or join them above and below and take a level below $0$.' },
-          { goal: 'Find a way to join the ends so that one circle becomes one circle again.', setup: start, check: () => ((circles(o, false) === 1 && circles(o, true) === 1) || 'the number of circles changes.'), why: 'The surface that is traced out contains a Möbius strip. So this can\\u2019t happen if the surface is oriented.' },
+          { goal: 'Find a way to join the ends so that one circle becomes one circle again.', setup: start, check: () => ((circles(o, false) === 1 && circles(o, true) === 1) || 'the number of circles changes.'), why: 'The surface that is traced out contains a Möbius strip. So this can’t happen if the surface is oriented.' },
           { goal: 'Find a way to join the ends so that there are two circles before and after.', setup: start, impossible: true, check: () => `there ${circles(o, false) === 1 ? 'is one circle' : 'are two circles'} before and ${circles(o, true) === 1 ? 'one circle' : 'two circles'} after.`, why: 'Two circles before means that each yellow arc is closed by its own blue arc. After the surgery the new arcs connect the two circles.' },
         ],
         onSelect: () => draw(),
