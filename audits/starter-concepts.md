@@ -16,16 +16,16 @@ reach into upstream foundations or stay within their own cluster.
 | Higher categories & toposes | 54 | 79 | 30 | 4 | 0.556 |
 | Analysis | 279 | 471 | 71 | 108 | 0.254 |
 | Probability & statistics | 121 | 188 | 31 | 55 | 0.256 |
-| Geometry & topology | 188 | 309 | 44 | 111 | 0.234 |
-| Number theory | 146 | 199 | 62 | 43 | 0.425 |
+| Geometry & topology | 188 | 309 | 44 | 112 | 0.234 |
+| Number theory | 146 | 199 | 62 | 44 | 0.425 |
 | Modular forms & L-functions | 116 | 172 | 64 | 37 | 0.552 |
 | Algebraic geometry | 231 | 354 | 84 | 38 | 0.364 |
-| Combinatorics & graph theory | 102 | 104 | 40 | 10 | 0.392 |
+| Combinatorics & graph theory | 111 | 114 | 42 | 10 | 0.378 |
 | Mathematical physics | 120 | 138 | 70 | 6 | 0.583 |
 | Control theory & optimization | 67 | 72 | 30 | 15 | 0.448 |
 | Learning theory & data science | 74 | 78 | 41 | 3 | 0.554 |
 
-## EMPTY — concepts with no prereqs (6)
+## EMPTY — concepts with no prereqs (8)
 
 Concepts whose `prereqs` field is `[]` and whose owning topic is *not*
 a foundation/prereq topic. Almost always indicates a missing cross-
@@ -38,6 +38,8 @@ at brand-new progress alongside genuine entry points like
 | advanced-complex-analysis | `aca-overview` | The graduate landscape |
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
 | convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
+| discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
+| discrete-geometry | `dg-tilings` | Aperiodic tilings |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
 | game-theory | `gt-normal-form` | Normal-form games & dominance |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
