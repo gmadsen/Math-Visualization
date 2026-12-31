@@ -804,6 +804,25 @@ const PAGES = [
     quiz: 'ol-regret',
   },
   {
+    // Algebra. The figure module js/figures/group-cells.mjs: a tile puzzle, blocks of a hexagon, the Fano plane, a tree of swaps.
+    page: 'permutation-groups.html',
+    interact: [
+      { widget: 'w-puzzle', click: '[data-cell="3"]' },
+      { widget: 'w-puzzle', click: '[data-cell="1"]', verify: goalState('met') },
+      { widget: 'w-blocks', keys: '#w-blocks-board [data-cell="1"]', press: ['ArrowRight', 'Enter', 'ArrowRight', 'ArrowRight', 'Enter'], verify: goalState('met') },
+      { widget: 'w-fano', click: '[data-cell="1"]' },
+      { widget: 'w-fano', click: '[data-cell="2"]' },
+      { widget: 'w-fano', click: '[data-cell="7"]', verify: goalState('met') },
+      { widget: 'w-jordan', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-jordan', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-tree', click: '[data-cell="1"]' },
+      { widget: 'w-tree', click: '[data-cell="3"]' },
+      { widget: 'w-tree', click: '[data-cell="7"]', verify: goalState('met') },
+    ],
+    outcomes: ['goal w-puzzle#1 met', 'goal w-blocks#1 met', 'goal w-fano#1 met', 'prediction w-jordan#2 correct', 'goal w-tree#1 met'],
+    quiz: 'pg-actions',
+  },
+  {
     // Analysis. The figure module js/figures/julia-charts.mjs: an orbit near a fixed point, the Mandelbrot set beside a filled Julia set, Newton's method.
     page: 'complex-dynamics.html',
     interact: [
@@ -2130,6 +2149,7 @@ const PHONE_PAGES = [
   { page: 'integral-transforms.html', phone: true, check: phoneWidthCheck },
   { page: 'electromagnetism.html', phone: true, check: phoneWidthCheck },
   { page: 'linear-models.html', phone: true, check: phoneWidthCheck },
+  { page: 'permutation-groups.html', phone: true, check: phoneWidthCheck },
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
