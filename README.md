@@ -215,7 +215,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Moonshine](https://gmadsen.github.io/Math-Visualization/moonshine.html) — $j$-function coefficients and the monster, McKay–Thompson series
 - [Sato–Tate](https://gmadsen.github.io/Math-Visualization/sato-tate.html) — Frobenius angles, the semicircular measure, symmetric-power $L$-functions
 - [Birch & Swinnerton-Dyer](https://gmadsen.github.io/Math-Visualization/bsd.html) — Mordell–Weil, $L$-function order of vanishing, rank equality
-- [Modularity & FLT](https://gmadsen.github.io/Math-Visualization/modularity-and-flt.html) — Frey curve, Ribet's level lowering, Taylor–Wiles
+- [Modularity & FLT](https://gmadsen.github.io/Math-Visualization/modularity-and-flt.html) — From a solution of Fermat's equation to an elliptic curve, the modularity theorem, what the p-torsion sees, Ribet's theorem, the map of the proof, deformation rings and R = T
 - [Modular curves](https://gmadsen.github.io/Math-Visualization/modular-curves.html) — $X(N)$, $X_0(N)$, $Y_1(N)$, moduli of elliptic curves with level structure
 - [Automorphic forms (adelic)](https://gmadsen.github.io/Math-Visualization/automorphic-forms-adelic.html) — $\mathrm{GL}_2$ over adèles, automorphic representations, Tate's thesis full sketch
 - [Vertex operator algebras](https://gmadsen.github.io/Math-Visualization/vertex-operator-algebras.html) — chiral algebras, the Monster VOA, Borcherds proof of moonshine
