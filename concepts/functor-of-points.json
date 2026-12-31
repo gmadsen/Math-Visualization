@@ -5,41 +5,53 @@
   "concepts": [
     {
       "id": "yoneda-functor-points",
-      "title": "Functor-of-points viewpoint",
+      "title": "Functor of points",
       "anchor": "reframe",
       "prereqs": [
         "yoneda-limits-adjunctions",
         "scheme-morphisms",
         "yoneda-lemma"
       ],
-      "blurb": "A space is studied through all maps into it, turning geometry into a representable functor problem.",
+      "blurb": "A scheme $X$ has a set $X(R)$ of points for each ring $R$: the solutions of its equations in $R$. A homomorphism of rings gives a map of these sets. So $X$ is a functor from rings to sets.",
       "tags": [
         "universal-property",
         "functoriality"
       ]
     },
     {
+      "id": "nilpotent-probes",
+      "title": "Points with values in dual numbers",
+      "anchor": "doubled-point",
+      "prereqs": [
+        "yoneda-functor-points"
+      ],
+      "blurb": "Points with values in fields do not tell $x=0$ from $x^2=0$. The dual numbers $k[\\varepsilon]$ with $\\varepsilon^2=0$ do: there $x^2=0$ has one solution $b\\varepsilon$ for each $b$.",
+      "tags": [
+        "functoriality"
+      ]
+    },
+    {
+      "id": "dual-number-points",
+      "title": "Tangent vectors as points",
+      "anchor": "tangent-points",
+      "prereqs": [
+        "nilpotent-probes"
+      ],
+      "blurb": "A point with values in $k[\\varepsilon]$ is a point $P$ together with a tangent vector at $P$. For a curve $f=0$ this is the linear part of $f(P+\\varepsilon v)=0$.",
+      "tags": [
+        "functoriality"
+      ]
+    },
+    {
       "id": "representability-criteria",
-      "title": "Representability and moduli functors",
+      "title": "Representable functors",
       "anchor": "repr",
       "prereqs": [
         "yoneda-functor-points"
       ],
-      "blurb": "Representable functors correspond to genuine geometric objects.",
+      "blurb": "A functor is representable if it is the functor of points of a scheme. An example is $GL_n$. The functor must be a sheaf and must be covered by representable open parts.",
       "tags": [
         "universal-property",
-        "moduli"
-      ]
-    },
-    {
-      "id": "stacky-obstructions",
-      "title": "When functors require stacks",
-      "anchor": "stacks",
-      "prereqs": [
-        "representability-criteria"
-      ],
-      "blurb": "Automorphisms obstruct representability by schemes and motivate stack language.",
-      "tags": [
         "moduli"
       ]
     },
@@ -52,23 +64,61 @@
         "universal-properties",
         "yoneda-lemma"
       ],
-      "blurb": "The assignment $X \\mapsto h_X$ is a fully faithful embedding of schemes into presheaves on rings, so a scheme is determined by — and can be constructed from — its functor of points.",
+      "blurb": "The maps $X\\to Y$ are exactly the natural transformations $h_X\\to h_Y$. So the functor of points determines the scheme.",
       "tags": [
         "universal-property",
         "functoriality"
       ]
     },
     {
+      "id": "projective-functor",
+      "title": "Points of projective space in a ring",
+      "anchor": "projective-points",
+      "prereqs": [
+        "representability-criteria"
+      ],
+      "blurb": "The points of $\\mathbb P^n$ with values in $R$ are the direct summands of $R^{n+1}$ of rank $1$. Coordinates $(x_0:\\dots:x_n)$ must generate $1$, but none of them needs to be a unit.",
+      "tags": [
+        "moduli",
+        "functoriality"
+      ]
+    },
+    {
       "id": "base-change-interpretation",
-      "title": "Base change as pullback of functors",
+      "title": "Base change as pairs of points",
       "anchor": "base-change",
       "prereqs": [
         "yoneda-functor-points",
         "fiber-products"
       ],
-      "blurb": "Reading $X_S(T) = X(T) \\times_{\\Spec\\,\\mathbb{Z}(T)} S(T)$ turns base change into a pointwise fiber product of sets and makes Weil restriction transparent.",
+      "blurb": "The points of $X\\times_SS'$ are the pairs of points with the same image in $S$. Fibres and a change of the numbers are special cases.",
       "tags": [
         "functoriality"
+      ]
+    },
+    {
+      "id": "twists-moduli",
+      "title": "Twists of elliptic curves",
+      "anchor": "twists",
+      "prereqs": [
+        "representability-criteria",
+        "base-change-interpretation"
+      ],
+      "blurb": "An elliptic curve over $\\mathbb F_p$ and its twist become isomorphic over a larger field. So the functor of elliptic curves up to isomorphism is not representable.",
+      "tags": [
+        "moduli"
+      ]
+    },
+    {
+      "id": "stacky-obstructions",
+      "title": "From functors to stacks",
+      "anchor": "stacks",
+      "prereqs": [
+        "twists-moduli"
+      ],
+      "blurb": "Objects with automorphisms can be glued to families that are not trivial. A stack keeps the isomorphisms: it sends each $T$ to a groupoid of families, and the families can be glued.",
+      "tags": [
+        "moduli"
       ]
     }
   ]

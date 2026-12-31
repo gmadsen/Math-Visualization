@@ -1450,6 +1450,22 @@ const PAGES = [
     quiz: 'cstar-basics',
   },
   {
+    // The functor of points, on the teaching patterns.
+    page: 'functor-of-points.html',
+    interact: [
+      { widget: 'w-xp-rings', range: '#xp-n' },
+      { widget: 'w-xp-double', click: '#xp-m [data-v="2"]' },
+      { widget: 'w-xp-tangent', drag: '[data-key="v"]', by: [-30, 30] },
+      { widget: 'w-xp-matrix', click: '[data-key="m0"]' },
+      { widget: 'w-xp-natural', click: '#xp-k [data-v="z"]' },
+      { widget: 'w-xp-proj', click: '#xp-j [data-v="j"]' },
+      { widget: 'w-xp-fibre', click: '#xp-b [data-v="q"]' },
+      { widget: 'w-xp-twist', range: '#xp-f' },
+      { widget: 'w-xp-circle', range: '#xp-w' },
+    ],
+    quiz: 'yoneda-functor-points',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
