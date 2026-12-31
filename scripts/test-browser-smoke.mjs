@@ -1586,6 +1586,15 @@ const PAGES = [
     quiz: 'hasse-bound-angle',
   },
   {
+    // Abelian varieties, on the teaching patterns.
+    page: 'abelian-varieties.html',
+    interact: [
+      { widget: 'w-av-theta', range: '#av-b' },
+      { widget: 'w-av-kernel', range: '#av-n' },
+    ],
+    quiz: 'av-definition',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

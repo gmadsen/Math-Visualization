@@ -1,134 +1,41 @@
 {
   "topic": "abelian-varieties",
   "title": "Abelian varieties",
-  "hero": "<section class=\"hero\">\n  <h1>Abelian varieties</h1>\n  <p class=\"sub\">A connected projective group variety. In dimension $1$ this is an elliptic curve; in dimension $g$ it is a $2g$-real-dimensional torus that happens to be cut out by polynomial equations. From complex tori and Riemann forms to Jacobians, Néron models, Mordell–Weil, and Faltings' finiteness theorem.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Abelian varieties</h1>\n  <p class=\"sub\">On an elliptic curve we can add points. Is there something similar in higher dimensions? Yes, but such objects are rarer than one expects. An abelian variety is a projective variety with a group law. Over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> it is a torus that lies in a projective space. Curves of each genus have one, and it helps to find their rational points.</p>\n</section>",
   "sections": [
     {
       "id": "definition",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"definition\">\n<h2>1. Definition and complex tori</h2>\n\n<p>An <strong>abelian variety</strong> over a field $k$ is a connected projective group variety $A/k$ — that is, a smooth projective variety equipped with $k$-morphisms $m\\colon A\\times A\\to A$ and $\\iota\\colon A\\to A$ and an identity section $e\\colon\\Spec k\\to A$ that satisfy the group axioms. The dimension of $A$ as a variety is its <em>dimension as an abelian variety</em>; an elliptic curve is precisely an abelian variety of dimension $1$.</p>\n\n<div class=\"ok\"><strong>Rigidity lemma + theorem of the cube.</strong> Every morphism of abelian varieties is the composition of a translation and a homomorphism; consequently the group law on $A(\\bar k)$ is automatically <em>commutative</em>. Theorem of the cube further forces the existence of an isomorphism $\\mathcal{L}_{x+y+z}\\otimes\\mathcal{L}_{x+y}^{-1}\\otimes\\mathcal{L}_{y+z}^{-1}\\otimes\\mathcal{L}_{x+z}^{-1}\\otimes\\mathcal{L}_x\\otimes\\mathcal{L}_y\\otimes\\mathcal{L}_z\\cong\\mathcal{O}_A$ for every line bundle $\\mathcal{L}$ on $A$ — the \"cube\" relation that controls the entire theory of line bundles, polarizations, and Néron models.</div>\n\n<p>Over $\\mathbb{C}$ there is a transparent description. Let $V=T_0A(\\mathbb{C})\\cong\\mathbb{C}^g$ be the holomorphic tangent space at the identity and $\\Lambda=\\ker(\\exp\\colon V\\to A(\\mathbb{C}))$. Then</p>\n$$A(\\mathbb{C})\\;\\cong\\;V/\\Lambda$$\n<p>as complex Lie groups, with $\\Lambda$ a rank-$2g$ lattice in $V$. So as a manifold, $A(\\mathbb{C})$ is a $2g$-real-dimensional torus.</p>\n\n<div class=\"bad\"><strong>Caution.</strong> Not every complex torus $V/\\Lambda$ is algebraic. For $g=1$ every torus is an elliptic curve (Weierstrass $\\wp$-theory); for $g\\ge 2$, a generic lattice produces a complex torus with no nonconstant meromorphic functions, hence not embeddable in projective space. The condition that picks out the algebraic ones — a positive Riemann form — is the subject of §2.</div>\n\n<p>The widget below visualises a $2$-dimensional complex torus by its lattice $\\Lambda\\subset\\mathbb{C}^2$. Pick the period matrix; the readout reports whether the polarisation condition (Riemann's bilinear relations, §2) is satisfied — that is, whether the torus is an abelian surface.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-torus",
-            "title": "Complex torus $\\mathbb{C}^2/\\Lambda$ — algebraic or not?",
-            "hint": "Riemann bilinear relations control projectivity",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "tor-tau11",
-                "label": "$\\tau_{11}$ (real)",
-                "min": -1,
-                "max": 1,
-                "value": 0,
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "tor-tau11-val",
-                "class": "readout",
-                "text": "0.0"
-              },
-              {
-                "type": "slider",
-                "id": "tor-tau12",
-                "label": "$\\tau_{12}=\\tau_{21}$ (real, symmetric)",
-                "min": -1,
-                "max": 1,
-                "value": 0,
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "tor-tau12-val",
-                "class": "readout",
-                "text": "0.0"
-              },
-              {
-                "type": "slider",
-                "id": "tor-tau22",
-                "label": "$\\tau_{22}$ (real)",
-                "min": -1,
-                "max": 1,
-                "value": 0,
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "tor-tau22-val",
-                "class": "readout",
-                "text": "0.0"
-              },
-              {
-                "type": "slider",
-                "id": "tor-y11",
-                "label": "$\\operatorname{Im}\\tau_{11}>0$",
-                "min": 0.2,
-                "max": 3,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "tor-y11-val",
-                "class": "readout",
-                "text": "1.0"
-              },
-              {
-                "type": "slider",
-                "id": "tor-y12",
-                "label": "$\\operatorname{Im}\\tau_{12}=\\operatorname{Im}\\tau_{21}$",
-                "min": -1.5,
-                "max": 1.5,
-                "value": "0.0",
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "tor-y12-val",
-                "class": "readout",
-                "text": "0.0"
-              },
-              {
-                "type": "slider",
-                "id": "tor-y22",
-                "label": "$\\operatorname{Im}\\tau_{22}>0$",
-                "min": 0.2,
-                "max": 3,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "tor-y22-val",
-                "class": "readout",
-                "text": "1.0"
-              }
-            ],
-            "readout": {
-              "id": "tor-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const ids = ['tau11','tau12','tau22','y11','y12','y22'];\n  const inputs = {};\n  const labels = {};\n  for(const id of ids){\n    inputs[id] = document.getElementById('tor-'+id);\n    labels[id] = document.getElementById('tor-'+id+'-val');\n  }\n  const out = document.getElementById('tor-out');\n  if(!out || !inputs.tau11) return;\n  function update(){\n    const v = {};\n    for(const id of ids){\n      v[id] = parseFloat(inputs[id].value);\n      labels[id].textContent = v[id].toFixed(1);\n    }\n    // Y = Im tau, symmetric by construction (one slider for tau12 = tau21).\n    const Y = [[v.y11, v.y12],[v.y12, v.y22]];\n    const det = Y[0][0]*Y[1][1] - Y[0][1]*Y[1][0];\n    const tr = Y[0][0]+Y[1][1];\n    const positive = (Y[0][0] > 0) && (det > 0);\n    let msg;\n    if(positive){\n      msg = 'algebraic ✓ — period matrix lies in $\\\\mathfrak{H}_2$. Trace(Y)='+tr.toFixed(2)+', det(Y)='+det.toFixed(2)+'. This is the period matrix of a principally polarized abelian surface.';\n    } else {\n      msg = 'NOT algebraic ✗ — Im(τ) is not positive definite (det='+det.toFixed(2)+', need > 0 with Y₁₁ > 0). The complex torus exists, but it is not projective and admits no nonconstant meromorphic functions.';\n    }\n    out.innerHTML = msg;\n    if(window.renderMathInElement) window.renderMathInElement(out,{throwOnError:false,\n      strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',delimiters:[{left:'$',right:'$',display:false}]});\n  }\n  for(const id of ids) inputs[id].addEventListener('input', update);\n  update();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-torus"
+          "html": "<section id=\"definition\">\n<h2>1. Projective and a group</h2>\n<p>An <strong>abelian variety</strong> over a field $k$ is a connected smooth projective variety $A$ with a group law. The addition $A\\times A\\to A$, the map $x\\mapsto-x$ and the point $0$ are given by polynomials with coefficients in $k$. In dimension $1$ these are exactly the <a href=\"./elliptic-curves.html#group\">elliptic curves</a>.</p>\n<p>We never asked that the addition is commutative. This follows from the word \"projective\".</p>\n<div class=\"ok\"><strong>Rigidity.</strong> Let $X$ be a projective variety and $f\\colon X\\times Y\\to Z$ a map of varieties that is constant on $X\\times\\{y_0\\}$ for one point $y_0$. Then $f(x,y)$ depends only on $y$.</div>\n<p>We take $f(x,y)=xyx^{-1}y^{-1}$ on $A\\times A$, and write the group law as a product for a moment. If $y$ is the neutral element, then $f$ is constant. So $f$ depends only on $y$. But for the neutral element $x$ we get $f(x,y)=0$. So $f$ is always the neutral element, and the group is commutative.</p>\n<p>In the same way, let $f\\colon A\\to B$ be any map of varieties with $f(0)=0$. Then $f(x+y)-f(x)-f(y)$ is $0$ for $y=0$ and for $x=0$, and so it is always $0$. Each such map is a homomorphism.</p>\n<p>Over $\\mathbb C$ we can say more. The group $A$ is compact and commutative, so it is a <strong>complex torus</strong> $A=V/\\Lambda$. Here $V\\cong\\mathbb C^g$ is the tangent space at $0$, and the <a href=\"./elliptic-curves.html#complex\">lattice</a> $\\Lambda$ is generated by $2g$ vectors that are a basis of $V$ over $\\mathbb R$. A homomorphism $V/\\Lambda\\to V'/\\Lambda'$ is a linear map $V\\to V'$ that sends $\\Lambda$ into $\\Lambda'$. For $g=1$ and $\\Lambda=\\mathbb Z+\\mathbb Z\\tau$ this is the multiplication by a number $a$ with $a\\Lambda\\subset\\Lambda$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Riemann's bilinear relations require the period matrix $\\tau=X+iY$ to satisfy: $\\tau$ is symmetric and $Y=\\operatorname{Im}\\tau$ is positive definite. Both conditions involve only the imaginary part. The widget computes $\\tau-\\tau^T$ (symmetry obstruction) and the eigenvalues of $Y$ (positivity); when both pass the torus is the period matrix of a principally polarized abelian surface in <em>Siegel upper half-space</em> $\\mathfrak{H}_2$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "abelian-planes",
+          "params": {
+            "widgetId": "w-av-maps",
+            "title": "Which numbers give a map?",
+            "hint": "choose $\\tau$ and move the yellow number $a$ in steps of $\\frac12$ and $\\frac\\tau2$; orange: $a\\tau$; the area is green if both numbers lie in $\\Lambda=\\mathbb Z+\\mathbb Z\\tau$",
+            "figure": "maps",
+            "controls": "<div class=\"row\" id=\"av-t\" role=\"group\" aria-label=\"The lattice\"><span class=\"small\">$\\tau=$</span><button type=\"button\" data-v=\"i\">$i$</button><button type=\"button\" data-v=\"r\">$i\\sqrt2$</button><button type=\"button\" data-v=\"c\">$i\\sqrt[3]2$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So most tori have only the multiplications by whole numbers. A few have more, and these are the elliptic curves with <a href=\"./complex-multiplication.html\">complex multiplication</a>.</p>\n<p>The other direction is the surprise. Each torus $\\mathbb C/\\Lambda$ is an elliptic curve. But for $g\\ge2$ most tori $\\mathbb C^g/\\Lambda$ are not abelian varieties. They do not fit into any projective space.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -137,15 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html#smooth-projective-curve\">Smooth projective curves and their genus</a></li>\n    <li><a href=\"./elliptic-curves.html#intro\">Elliptic curves and Weierstrass models</a></li>\n    <li><a href=\"./schemes.html#projective-scheme\">Projective schemes and Proj</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#tate\">Abelian varieties</a> · Isogenies, Tate modules, and Galois action</div>\n    <div><a href=\"./abelian-varieties.html#neron\">Abelian varieties</a> · Néron models and reduction types</div>\n    <div><a href=\"./abelian-varieties.html#polarization\">Abelian varieties</a> · Polarizations and the dual abelian variety</div>\n    <div><a href=\"./shimura-varieties.html#hilbert\">Shimura varieties</a> · Hilbert and quaternionic Shimura varieties</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html#smooth-projective-curve\">Smooth projective curves and their genus</a></li>\n    <li><a href=\"./elliptic-curves.html#complex\">Complex uniformization and CM</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#tate\">Abelian varieties</a> · Isogenies and Tate modules</div>\n    <div><a href=\"./abelian-varieties.html#polarization\">Abelian varieties</a> · Polarizations and theta series</div>\n    <div><a href=\"./shimura-varieties.html#hilbert\">Shimura varieties</a> · Hilbert and quaternionic Shimura varieties</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -154,20 +73,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"polarization\">\n<h2>2. Polarizations and the dual abelian variety</h2>\n\n<p>The line bundles on an abelian variety split into two pieces. The connected component $\\mathrm{Pic}^0(A)$ — line bundles with trivial first Chern class — is itself an abelian variety, the <strong>dual</strong>:</p>\n$$A^\\vee \\;=\\; \\mathrm{Pic}^0(A).$$\n\n<p>It has the same dimension as $A$. The remaining component $\\mathrm{Pic}(A)/\\mathrm{Pic}^0(A) = \\mathrm{NS}(A)$, the Néron–Severi group, is finitely generated and counts polarisation classes.</p>\n\n<div class=\"ok\"><strong>Polarization.</strong> A polarization on $A$ is an isogeny $\\lambda\\colon A\\to A^\\vee$ of the form $\\lambda=\\phi_{\\mathcal{L}}$ where $\\phi_{\\mathcal{L}}(x)=t_x^*\\mathcal{L}\\otimes\\mathcal{L}^{-1}\\in\\mathrm{Pic}^0(A)$ for an ample line bundle $\\mathcal{L}$ on $A$. The polarization is <em>principal</em> iff $\\lambda$ is an isomorphism — equivalently $\\mathcal{L}$ has a single global section up to scaling, $h^0(A,\\mathcal{L})=1$.</div>\n\n<p>Over $\\mathbb{C}$ this rephrases as classical data on the lattice. A line bundle $\\mathcal{L}$ on $V/\\Lambda$ corresponds (Appell–Humbert) to a Hermitian form $H$ on $V$ with $\\operatorname{Im}H(\\Lambda,\\Lambda)\\subset\\mathbb{Z}$, plus a semicharacter on $\\Lambda$. $\\mathcal{L}$ is ample iff $H$ is <strong>positive definite</strong>. The pair $(\\Lambda,H)$ is then a <strong>polarized lattice</strong>; the elementary divisors $(d_1\\mid d_2\\mid\\cdots\\mid d_g)$ of $\\operatorname{Im}H|_\\Lambda$ are the polarization type, and $\\deg\\lambda=(d_1\\cdots d_g)^2$.</p>\n\n<div class=\"note\"><strong>Why $g\\ge 2$ generically fails.</strong> A random Hermitian form on $\\mathbb{C}^g$ generically has irrational entries on a random lattice; the rationality condition $\\operatorname{Im}H(\\Lambda,\\Lambda)\\subset\\mathbb{Z}$ cuts out a positive-codimension locus inside $\\mathrm{Mat}_g(\\mathbb{C})$. So the moduli space $\\mathcal{A}_g$ of polarized abelian varieties has dimension $g(g+1)/2$ — much smaller than the $g^2$ dimensions of generic complex tori.</div>\n\n<p>The widget tabulates the moduli dimensions and contrasts with elliptic curves $g=1$ (where every torus is automatically polarized).</p>\n\n"
+          "html": "<section id=\"polarization\">\n<h2>2. Which tori are projective?</h2>\n<p>To put a torus into a projective space we need functions on $\\mathbb C^g$ that change in a simple way when we add a vector of $\\Lambda$. Let $\\Lambda=\\mathbb Z^g+\\tau\\mathbb Z^g$ with a complex $g\\times g$ matrix $\\tau$. We try the <strong>theta series</strong> <p style=\"text-align:center\">$\\displaystyle \\theta(z)=\\sum_{m\\in\\mathbb Z^g}e^{\\pi i\\,m^{\\mathsf T}\\tau m+2\\pi i\\,m^{\\mathsf T}z} .$</p> At $z=0$ the term of $m$ has the size $e^{-\\pi\\,m^{\\mathsf T}(\\operatorname{Im}\\tau)\\,m}$. For $g=2$ we can look at it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "abelian-planes",
           "params": {
-            "interaction": "table-diagram",
-            "widgetId": "w-mod",
-            "title": "$\\dim\\mathcal{A}_g$ vs. $\\dim\\{\\text{complex }g\\text{-tori}\\}$",
-            "tableLiteral": "  <table class=\"plain\" id=\"mod-tbl\">\n    <thead><tr><th>$g$</th><th>complex tori (real dim)</th><th>p.p. abelian vars: $\\dim\\mathcal{A}_g=g(g+1)/2$</th><th>codim of $\\mathcal{A}_g$ in tori</th></tr></thead>\n    <tbody>\n      <tr><td>1</td><td>2 (real); 1 complex</td><td>1</td><td>0 — every torus is algebraic</td></tr>\n      <tr><td>2</td><td>4 complex</td><td>3</td><td>1 — most $g{=}2$ tori are not abelian</td></tr>\n      <tr><td>3</td><td>9 complex</td><td>6</td><td>3</td></tr>\n      <tr><td>4</td><td>16 complex</td><td>10</td><td>6</td></tr>\n      <tr><td>5</td><td>25 complex</td><td>15</td><td>10</td></tr>\n      <tr><td>$g$</td><td>$g^2$ complex</td><td>$g(g+1)/2$</td><td>$g(g-1)/2$</td></tr>\n    </tbody>\n  </table>",
-            "hint": "how rare are abelian varieties?",
-            "outputId": "mod-out",
-            "readoutContent": "For $g=1$ every torus is an elliptic curve. For $g \\ge 2$ the codimension grows quadratically — abelian varieties are special complex tori.",
-            "scriptBodyLiteral": "(function(){\n  const tbl = document.getElementById('mod-tbl');\n  const out = document.getElementById('mod-out');\n  if(!tbl || !out) return;\n  const rows = tbl.querySelectorAll('tbody tr');\n  // descriptions keyed by row index 0..5\n  const desc = [\n    'g = 1 — every complex torus is automatically polarized (Weierstrass ℘ supplies the embedding into $\\\\mathbb{P}^2$). Torus dim = $\\\\mathcal{A}_1$ dim = $1$, codim $= 0$.',\n    'g = 2 — torus moduli are $4$-complex-dim, but $\\\\mathcal{A}_2$ is only $3$-complex-dim. Codim $1$: a generic complex 2-torus is NOT abelian, and the locus of polarized tori is cut out inside the period domain by Riemann\\'s rationality condition $\\\\operatorname{Im}H(\\\\Lambda,\\\\Lambda)\\\\subset\\\\mathbb{Z}$.',\n    'g = 3 — torus dim $9$, $\\\\mathcal{A}_3$ dim $6$, codim $3$. Algebraic 3-tori are a 3-codimensional locus.',\n    'g = 4 — torus dim $16$, $\\\\mathcal{A}_4$ dim $10$, codim $6$. The Schottky locus $\\\\mathcal{J}_4 \\\\subset \\\\mathcal{A}_4$ is itself a single Schottky relation away.',\n    'g = 5 — torus dim $25$, $\\\\mathcal{A}_5$ dim $15$, codim $10$. Codimension grows like $g(g-1)/2$.',\n    'general $g$ — torus dim $g^2$ (real $2g \\\\cdot g = 2g^2$), $\\\\mathcal{A}_g$ dim $g(g+1)/2$, codim $g(g-1)/2$. So abelian varieties are a vanishingly small slice of complex tori as $g \\\\to \\\\infty$.'\n  ];\n  function select(i){\n    rows.forEach((r,k)=>{\n      r.style.background = (k===i) ? 'color-mix(in srgb, var(--yellow) 14%, transparent)' : '';\n      r.style.cursor = 'pointer';\n    });\n    out.innerHTML = desc[i] || desc[desc.length-1];\n    if(window.renderMathInElement) window.renderMathInElement(out,{throwOnError:false,\n      strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',delimiters:[{left:'$',right:'$',display:false}]});\n  }\n  rows.forEach((r,i)=>{\n    r.addEventListener('click', ()=>select(i));\n  });\n  // initial: highlight g=2 row (the most pedagogically interesting case).\n  select(1);\n})();"
+            "widgetId": "w-av-theta",
+            "title": "When does the series converge?",
+            "hint": "choose the matrix $\\operatorname{Im}\\tau=\\begin{pmatrix}a&b\\\\b&d\\end{pmatrix}$; each disk is a pair $m=(m_1,m_2)$, and its size shows the size of the term; yellow: $m=0$; pink: terms of size $1$ or more",
+            "figure": "theta",
+            "controls": "<div class=\"row\"><label for=\"av-a\">$a$</label><input id=\"av-a\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"5\" aria-label=\"The entry a\"><span id=\"av-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"av-b\">$b$</label><input id=\"av-b\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The entry b\"><span id=\"av-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"av-d\">$d$</label><input id=\"av-d\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"5\" aria-label=\"The entry d\"><span id=\"av-d-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -175,12 +95,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-mod"
+          "type": "raw",
+          "html": "<p>So $\\operatorname{Im}\\tau$ must be positive definite. If $\\tau$ is also symmetric, then <p style=\"text-align:center\">$\\displaystyle \\theta(z+m)=\\theta(z),\\qquad\\theta(z+\\tau m)=e^{-\\pi i\\,m^{\\mathsf T}\\tau m-2\\pi i\\,m^{\\mathsf T}z}\\,\\theta(z)\\qquad(m\\in\\mathbb Z^g) .$</p> The factor is never $0$, so the zeros of $\\theta$ form a subset $\\Theta$ of the torus, the <strong>theta divisor</strong>. In a similar way one gets many more functions with a common factor, and their quotients give the map into a projective space.</p>\n<p>Here is the general statement. It does not need coordinates.</p>\n<div class=\"ok\"><strong>Theorem (Riemann, Lefschetz).</strong> A torus $V/\\Lambda$ is an abelian variety if and only if there is a positive definite Hermitian form $H$ on $V$ for which $\\operatorname{Im}H$ has whole values on $\\Lambda$.</div>\n<p>Such a form is called a <strong>polarization</strong>. For $g=1$ there is always one: $H(z,w)=\\frac{z\\bar w}{\\operatorname{Im}\\tau}$. In a suitable basis of $\\Lambda$ the form $\\operatorname{Im}H$ has the matrix $\\begin{pmatrix}0&D\\\\-D&0\\end{pmatrix}$, where $D$ is diagonal with positive whole numbers $d_1,\\dots,d_g$, and each $d_i$ divides the next one. If all of them are $1$, the polarization is <strong>principal</strong>. This is the case of the matrix $\\tau$ above.</p>\n<p>In algebra a polarization comes from a <a href=\"./kahler-geometry.html#lefschetz\">line bundle</a> $L$ on $A$ that is ample, which means that a power of $L$ gives a map into a projective space. Let $t_x$ be the translation by $x$. The line bundles $t_x^*L\\otimes L^{-1}$ belong to a second abelian variety $A^\\vee$ of the same dimension, the <strong>dual</strong> of $A$. The map $x\\mapsto t_x^*L\\otimes L^{-1}$ is a homomorphism $A\\to A^\\vee$ with a finite kernel. It depends only on the polarization, and for a principal one it is an isomorphism. The space of sections of $L$ has the dimension $d_1d_2\\cdots d_g$.</p>\n<p>The symmetric matrices $\\tau$ with positive definite imaginary part form the <strong>Siegel upper half-space</strong> $\\mathfrak H_g$. For $g=1$ it is the usual upper half-plane. Two matrices give the same principally polarized variety if and only if the group $\\operatorname{Sp}_{2g}(\\mathbb Z)$ moves one to the other. See the page on <a href=\"./shimura-varieties.html#siegel\">Shimura varieties</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The Riemann–Roch theorem on $A$ gives the sharp dimension count: for a polarization $\\mathcal{L}$ of type $(d_1,\\dots,d_g)$,</p>\n$$h^0(A,\\mathcal{L}) \\;=\\; d_1 d_2 \\cdots d_g.$$\n<p>So principal polarizations are exactly those with a one-dimensional space of global sections — and a single (up to scaling) section vanishes on a divisor $\\Theta$, the <em>theta divisor</em>. The pair $(A,\\Theta)$ recovers the polarized abelian variety up to isomorphism.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -189,15 +109,23 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#complex\">Elliptic curves — complex uniformization</a></li>\n    <li><a href=\"./theta-functions.html\">Theta functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#jacobian\">Abelian varieties</a> · Jacobians of curves and Torelli</div>\n    <div><a href=\"./shimura-varieties.html#siegel\">Shimura varieties</a> · Siegel modular varieties $\\mathcal{A}_g$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#jacobian\">Abelian varieties</a> · Jacobians and Torelli's theorem</div>\n    <div><a href=\"./shimura-varieties.html#siegel\">Shimura varieties</a> · Siegel modular varieties $\\mathcal{A}_g$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -206,91 +134,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tate\">\n<h2>3. Isogenies, Tate modules, and Galois action</h2>\n\n<p>An <strong>isogeny</strong> is a surjective morphism $\\phi\\colon A\\to B$ of abelian varieties of the same dimension, with finite kernel. The most important examples are the multiplication-by-$n$ maps:</p>\n$$[n]\\colon A\\longrightarrow A,\\qquad \\deg[n] \\;=\\; n^{2g}.$$\n\n<p>When $n$ is invertible in $k$ (e.g. for any $n$ when $k$ has characteristic $0$), $[n]$ is étale and</p>\n$$A[n](\\bar k) \\;=\\; \\ker[n] \\;\\cong\\; (\\mathbb{Z}/n\\mathbb{Z})^{2g}.$$\n\n<p>So $A$ has, geometrically, $n^{2g}$ points of order dividing $n$. In characteristic $p$ dividing $n$, $[p]$ is purely inseparable on a piece, and $A[p^\\infty]$ acquires a Newton-polygon classification (ordinary, supersingular, etc.) — a story we leave to deformation theory.</p>\n\n<div class=\"ok\"><strong>Tate module.</strong> Fix a prime $\\ell\\ne\\mathrm{char}\\,k$. Pass to the inverse limit:\n$$T_\\ell A \\;=\\; \\varprojlim_n A[\\ell^n](\\bar k) \\;\\cong\\; \\mathbb{Z}_\\ell^{2g}.$$\n$T_\\ell A$ is a free $\\mathbb{Z}_\\ell$-module of rank $2g$, and the absolute Galois group $G_k=\\Gal(\\bar k/k)$ acts continuously and $\\mathbb{Z}_\\ell$-linearly. We get a continuous representation\n$$\\rho_{A,\\ell}\\colon G_k\\longrightarrow\\mathrm{GL}_{2g}(\\mathbb{Z}_\\ell).$$</div>\n\n<p>For an elliptic curve ($g=1$) this is the familiar $2$-dimensional $\\ell$-adic Galois representation; for higher $g$ it is its $2g$-dimensional analogue. The Weil pairing makes $\\rho_{A,\\ell}$ symplectic (after a polarization): it factors through $\\mathrm{GSp}_{2g}(\\mathbb{Z}_\\ell)$.</p>\n\n<div class=\"ok\"><strong>Frobenius eigenvalues — the Weil conjectures (proved by Weil, 1948).</strong> Let $A/\\mathbb{F}_q$ be an abelian variety of dimension $g$ and $\\mathrm{Frob}_q\\in G_{\\mathbb{F}_q}$ the geometric Frobenius. The characteristic polynomial\n$$P_A(T) \\;=\\; \\det\\!\\big(T - \\mathrm{Frob}_q\\bigm| T_\\ell A\\otimes\\mathbb{Q}_\\ell\\big)\\;\\in\\;\\mathbb{Z}[T]$$\nhas degree $2g$, integer coefficients independent of $\\ell$, and roots $\\alpha_1,\\dots,\\alpha_{2g}$ that are <strong>Weil $q$-numbers</strong>:\n$$|\\alpha_i| \\;=\\; \\sqrt{q}\\quad\\text{in every embedding }\\bar{\\mathbb{Q}}\\hookrightarrow\\mathbb{C}.$$\nThe number of points satisfies $|A(\\mathbb{F}_{q^n})|=\\prod_i(1-\\alpha_i^n)$, so $|A(\\mathbb{F}_q)|=P_A(1)$.</div>\n\n<p>The widget reads off the point count given a Weil polynomial. Pick the eigenvalues (constrained to lie on the Weil circle $|z|=\\sqrt q$) and watch the prediction match.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-weil",
-            "title": "Weil polynomial → point count",
-            "hint": "$|A(\\mathbb{F}_{q^n})|=\\prod_i(1-\\alpha_i^n)$",
-            "controls": [
-              {
-                "type": "select",
-                "id": "wl-q",
-                "label": "$q$ (prime power)",
-                "optionsHtml": "<option value=\"2\">2</option><option value=\"3\">3</option><option value=\"5\" selected>5</option><option value=\"7\">7</option><option value=\"11\">11</option>"
-              },
-              {
-                "type": "select",
-                "id": "wl-g",
-                "label": "dim $g$",
-                "optionsHtml": "<option value=\"1\">1 (elliptic)</option><option value=\"2\" selected>2 (surface)</option>"
-              },
-              {
-                "type": "slider",
-                "id": "wl-th1",
-                "label": "$\\arg\\alpha_1\\in[0,\\pi]$",
-                "min": 0,
-                "max": 3.14,
-                "value": "1.0",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "wl-th1-val",
-                "class": "readout",
-                "text": "1.00"
-              },
-              {
-                "type": "slider",
-                "id": "wl-th2",
-                "label": "$\\arg\\alpha_2\\in[0,\\pi]$ ($g\\ge 2$)",
-                "min": 0,
-                "max": 3.14,
-                "value": "2.0",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "wl-th2-val",
-                "class": "readout",
-                "text": "2.00"
-              },
-              {
-                "type": "slider",
-                "id": "wl-n",
-                "label": "extension $\\mathbb{F}_{q^n}$",
-                "min": 1,
-                "max": 10,
-                "value": 1,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "wl-n-val",
-                "class": "readout",
-                "text": "1"
-              }
-            ],
-            "readout": {
-              "id": "wl-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const q = document.getElementById('wl-q');\n  const g = document.getElementById('wl-g');\n  const th1 = document.getElementById('wl-th1');\n  const th2 = document.getElementById('wl-th2');\n  const n = document.getElementById('wl-n');\n  const th1v = document.getElementById('wl-th1-val');\n  const th2v = document.getElementById('wl-th2-val');\n  const nv = document.getElementById('wl-n-val');\n  const out = document.getElementById('wl-out');\n  if(!out || !q) return;\n  function update(){\n    const Q = parseInt(q.value,10), G = parseInt(g.value,10);\n    const T1 = parseFloat(th1.value), T2 = parseFloat(th2.value);\n    const N = parseInt(n.value,10);\n    th1v.textContent = T1.toFixed(2);\n    th2v.textContent = T2.toFixed(2);\n    nv.textContent = N;\n    const sqrtq = Math.sqrt(Q);\n    // Frobenius eigenvalues lie on |z| = sqrt(q) in conjugate pairs.\n    // g=1: alpha, conj(alpha) at angle T1.\n    // g=2: alpha_1, conj(alpha_1), alpha_2, conj(alpha_2) at angles T1, T2.\n    const angles = G === 1 ? [T1, -T1] : [T1, -T1, T2, -T2];\n    // |A(F_{q^n})| = prod_i (1 - alpha_i^n).\n    // alpha_i = sqrt(q) * exp(i * angle); alpha_i^n = q^{n/2} * exp(i * n * angle).\n    let real = 1, imag = 0;\n    for(const a of angles){\n      const re = 1 - Math.pow(sqrtq, N) * Math.cos(N*a);\n      const im = -Math.pow(sqrtq, N) * Math.sin(N*a);\n      const nr = real*re - imag*im;\n      const ni = real*im + imag*re;\n      real = nr; imag = ni;\n    }\n    const pts = Math.round(real);\n    const bound = G === 1\n      ? 'Hasse: $|N - (q^n+1)| \\\\le 2\\\\sqrt{q^n}$'\n      : 'Weil: $(\\\\sqrt{q^n}-1)^{2g} \\\\le N \\\\le (\\\\sqrt{q^n}+1)^{2g}$ (from $|1-\\\\alpha_i^n|\\\\le 1+\\\\sqrt{q^n}$)';\n    out.innerHTML =\n      'For $A/\\\\mathbb{F}_'+Q+'$ of dim $g='+G+'$ with chosen Frobenius angles, '+\n      '$|A(\\\\mathbb{F}_{'+Q+'^{'+N+'}})| = '+pts+'$. '+\n      'Imag residue $\\\\approx '+imag.toFixed(3)+'$ (numerically $0$ — eigenvalues come in conjugate pairs). '+\n      bound+'.';\n    if(window.renderMathInElement) window.renderMathInElement(out,{throwOnError:false,\n      strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',delimiters:[{left:'$',right:'$',display:false},{left:'$$',right:'$$',display:true}]});\n  }\n  for(const el of [q, g, th1, th2, n]) el.addEventListener('input', update);\n  update();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-weil"
+          "html": "<section id=\"tate\">\n<h2>3. Points of finite order</h2>\n<p>A homomorphism $A\\to B$ is an <strong>isogeny</strong> if it is surjective and has a finite kernel. Then $A$ and $B$ have the same dimension. The most important example is the multiplication by $n$. Over $\\mathbb C$ its kernel is $\\frac1n\\Lambda/\\Lambda\\cong(\\mathbb Z/n)^{2g}$. The degree of this map is $n^{2g}$ over each field. But in characteristic $p$ there can be fewer points in the kernel. We count points over an algebraically closed field.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Three deep theorems pin the structure down further. <strong>Tate's isogeny conjecture</strong> (proved by Tate over finite fields in 1966 and by Faltings over number fields in 1983): the natural map</p>\n$$\\Hom(A,B)\\otimes\\mathbb{Z}_\\ell \\;\\longrightarrow\\; \\Hom_{G_k}(T_\\ell A, T_\\ell B)$$\n<p>is an isomorphism. So the Galois module $T_\\ell A$ recovers the abelian variety up to isogeny. <strong>Semisimplicity</strong>: the action on $V_\\ell A=T_\\ell A\\otimes\\mathbb{Q}_\\ell$ is semisimple. <strong>Independence of $\\ell$</strong>: the trace of $\\mathrm{Frob}_v$ at any unramified place of a number field is the same integer for all good $\\ell\\ne\\ell(v)$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "abelian-planes",
+          "params": {
+            "widgetId": "w-av-kernel",
+            "title": "How many points does n kill?",
+            "hint": "choose $n$ and an elliptic curve; the table has $n^2$ cells; coloured: the points $P$ with $nP=0$ that really exist; yellow: $0$",
+            "figure": "kernel",
+            "controls": "<div class=\"row\"><label for=\"av-n\">$n$</label><input id=\"av-n\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The number n\"><span id=\"av-n-v\" class=\"small\"></span></div><div class=\"row\" id=\"av-k\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"0\">characteristic 0</button><button type=\"button\" data-v=\"o\">char. 3, ordinary</button><button type=\"button\" data-v=\"s\">char. 3, supersingular</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In general, let $k$ be algebraically closed. If the characteristic does not divide $n$, then $A[n]=\\{P: nP=0\\}$ is isomorphic to $(\\mathbb Z/n)^{2g}$. In characteristic $p$ we have $A[p]\\cong(\\mathbb Z/p)^r$ with $0\\le r\\le g$. The missing points are hidden in a <a href=\"./group-schemes.html\">group scheme</a> that is not reduced.</p>\n<p>Now fix a prime $\\ell$ that is not the characteristic of $k$, and put the groups $A[\\ell],A[\\ell^2],A[\\ell^3],\\dots$ together. The sequences $P_1,P_2,\\dots$ with $P_n\\in A[\\ell^n]$ and $\\ell P_{n+1}=P_n$ form the <strong>Tate module</strong> <p style=\"text-align:center\">$\\displaystyle T_\\ell A\\cong\\mathbb Z_\\ell^{2g} .$</p> Over $\\mathbb C$ it is $\\Lambda\\otimes\\mathbb Z_\\ell$. So it replaces the lattice for all other fields. If $A$ is defined over a field $k$, then the Galois group of $k$ permutes the points of $A[\\ell^n]$. This gives a <a href=\"./galois-representations.html#rep\">Galois representation</a> on $T_\\ell A$.</p>\n<p>For a finite field $\\mathbb F_q$ the group is generated by the Frobenius map $x\\mapsto x^q$. Let $P(T)$ be its characteristic polynomial on $T_\\ell A$.</p>\n<div class=\"ok\"><strong>Theorem (Weil 1948).</strong> $P(T)$ has degree $2g$ and whole coefficients, and does not depend on $\\ell$. All its complex roots have the absolute value $\\sqrt q$. The number of points of $A$ over $\\mathbb F_q$ is $P(1)$.</div>\n<p>The last statement is easy to believe: the points over $\\mathbb F_q$ are the points that the Frobenius map fixes. For a surface we have $P(T)=T^4+aT^3+bT^2+qaT+q^2$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "abelian-planes",
+          "params": {
+            "widgetId": "w-av-frob",
+            "title": "Where are the roots?",
+            "hint": "choose $q$, $a$ and $b$; the disks are the roots of $T^4+aT^3+bT^2+qaT+q^2$; blue: the circle with radius $\\sqrt q$; the small point on the right is $1$",
+            "figure": "frob",
+            "controls": "<div class=\"row\" id=\"av-q\" role=\"group\" aria-label=\"The field\"><span class=\"small\">$q=$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\"><label for=\"av-x\">$a$</label><input id=\"av-x\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"6\" aria-label=\"The coefficient a\"><span id=\"av-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"av-y\">$b$</label><input id=\"av-y\" type=\"range\" min=\"0\" max=\"18\" step=\"1\" value=\"6\" aria-label=\"The coefficient b\"><span id=\"av-y-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>From the roots we get $(\\sqrt q-1)^{2g}\\le|A(\\mathbb F_q)|\\le(\\sqrt q+1)^{2g}$. For $g=1$ this is the <a href=\"./elliptic-curves.html#mordell\">bound of Hasse</a>.</p>\n<p>John Tate proved in 1966 that over a finite field two abelian varieties are isogenous if and only if they have the same polynomial $P$. More precisely, <p style=\"text-align:center\">$\\displaystyle \\operatorname{Hom}(A,B)\\otimes\\mathbb Z_\\ell\\cong\\operatorname{Hom}_{\\text{Galois}}(T_\\ell A,T_\\ell B) .$</p> Gerd Faltings proved in 1983 that this formula also holds over number fields.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -299,15 +193,27 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#frob\">Galois representations — Frobenius traces</a></li>\n    <li><a href=\"./elliptic-curves.html#mordell\">Elliptic curves — Mordell–Weil</a></li>\n    <li><a href=\"./sato-tate.html\">Sato–Tate</a> — the angles $\\theta_v=\\arg\\alpha_v$ equidistribute</li>\n    <li><a href=\"./galois-representations.html#rep\">Galois representations and examples</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#mordell-weil\">Abelian varieties</a> · Mordell–Weil and Faltings finiteness</div>\n    <div><a href=\"./shimura-varieties.html#langlands-kottwitz\">Shimura varieties</a> · The Langlands–Kottwitz program</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./galois-representations.html#rep\">Galois representations and examples</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./abelian-varieties.html#mordell-weil\">Abelian varieties</a> · Mordell–Weil and Faltings finiteness</div>\n    <div><a href=\"./abelian-varieties.html#neron\">Abelian varieties</a> · Néron models and reduction types</div>\n    <div><a href=\"./shimura-varieties.html#langlands-kottwitz\">Shimura varieties</a> · The Langlands–Kottwitz program</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -316,20 +222,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"jacobian\">\n<h2>4. Jacobians of curves</h2>\n\n<p>Where do principally polarized abelian varieties come from in the wild? The first, and historically the only, examples are <strong>Jacobians</strong>.</p>\n\n<div class=\"ok\"><strong>Jacobian of a curve.</strong> Let $C$ be a smooth projective curve of genus $g$ over a field $k$. The Picard variety\n$$\\mathrm{Jac}(C) \\;=\\; \\mathrm{Pic}^0(C)$$\nis a $g$-dimensional abelian variety over $k$. Over $\\mathbb{C}$,\n$$\\mathrm{Jac}(C) \\;\\cong\\; H^0(C,\\Omega^1_{C})^\\ast / H_1(C,\\mathbb{Z}),$$\ni.e. holomorphic $1$-forms modulo periods.</div>\n\n<p>The integration map gives the lattice: a basis $\\omega_1,\\dots,\\omega_g$ of $H^0(C,\\Omega^1)$ and a symplectic basis $a_1,\\dots,a_g,b_1,\\dots,b_g$ of $H_1(C,\\mathbb{Z})$ produce a $g\\times 2g$ <em>period matrix</em></p>\n$$\\Omega \\;=\\; \\big(\\textstyle\\int_{a_j}\\omega_i \\;\\big|\\; \\int_{b_j}\\omega_i\\big).$$\n<p>Choosing the $a$-periods to be the identity (always possible) gives $\\Omega=(I_g\\mid\\tau)$ with $\\tau\\in\\mathfrak{H}_g$ the Siegel upper half-space — exactly the polarised period matrices of §1.</p>\n\n<div class=\"ok\"><strong>Abel–Jacobi map.</strong> Fix a basepoint $p_0\\in C$. The map\n$$\\mathrm{AJ}\\colon C\\hookrightarrow\\mathrm{Jac}(C),\\qquad p\\mapsto[p-p_0]$$\nis a closed immersion (for $g\\ge 1$) and embeds the curve in its Jacobian. Symmetric powers extend this to $\\mathrm{Sym}^d(C)\\to\\mathrm{Pic}^d(C)$. The image of $\\mathrm{Sym}^{g-1}(C)\\to\\mathrm{Pic}^{g-1}(C)\\cong\\mathrm{Jac}(C)$ (after a translation) is the <strong>theta divisor</strong> $\\Theta\\subset\\mathrm{Jac}(C)$, providing the canonical principal polarization.</div>\n\n<p>The theta divisor distinguishes Jacobians among all p.p.a.v.'s.</p>\n\n<div class=\"ok\"><strong>Torelli theorem (Torelli 1913, Andreotti 1958, Matsusaka 1958).</strong> The map\n$$\\{\\text{smooth projective curves of genus }g\\}\\,\\big/\\,\\mathrm{iso}\\;\\longrightarrow\\;\\mathcal{A}_g(\\mathbb{C}),\\quad C\\mapsto(\\mathrm{Jac}(C),\\Theta)$$\nis injective. So the polarized Jacobian determines the curve up to isomorphism.</div>\n\n<p>Counting dimensions reveals the <strong>Schottky problem</strong>. The image — the <em>Jacobian locus</em> $\\mathcal{J}_g\\subset\\mathcal{A}_g$ — has dimension</p>\n<ul>\n  <li>$\\dim\\mathcal{M}_g = 3g-3$ for $g\\ge 2$ (moduli of curves),</li>\n  <li>$\\dim\\mathcal{A}_g = g(g+1)/2$ (moduli of p.p.a.v.'s).</li>\n</ul>\n<p>For $g=2,3$ the two coincide: every p.p.a.v. is a Jacobian. For $g=4$, $3g-3=9$ vs. $g(g+1)/2=10$ — codimension $1$ — and the Schottky equation cuts out the closure of $\\mathcal{J}_4$. For $g\\ge 5$ the codimension grows quadratically, and characterising $\\mathcal{J}_g$ remains an active problem (Riemann's theta-null relations, Fay's identities, the Buser–Sarnak–Krichever programs).</p>\n\n"
+          "html": "<section id=\"jacobian\">\n<h2>4. From a curve to its Jacobian</h2>\n<p>Let $C$ be a smooth projective curve of genus $g\\ge1$ over $\\mathbb C$. On $C$ there are $g$ linearly independent holomorphic differentials $\\omega_1,\\dots,\\omega_g$. We fix a point $P_0$ and would like to send $P$ to the vector <p style=\"text-align:center\">$\\displaystyle \\Bigl(\\int_{P_0}^P\\omega_1,\\dots,\\int_{P_0}^P\\omega_g\\Bigr)\\in\\mathbb C^g .$</p> But the integrals depend on the path. If we go once around a closed path, the vector changes by a <strong>period</strong>. The periods form a lattice $\\Lambda\\subset\\mathbb C^g$, and the torus $\\operatorname{Jac}(C)=\\mathbb C^g/\\Lambda$ is the <strong>Jacobian</strong> of $C$. For $g=1$ it is $C$ itself.</p>\n<p>Riemann found that the periods satisfy two relations. With a suitable basis, $\\Lambda=\\mathbb Z^g+\\tau\\mathbb Z^g$ with a symmetric matrix $\\tau$ and a positive definite $\\operatorname{Im}\\tau$. So the Jacobian is an abelian variety with a principal polarization.</p>\n<div class=\"ok\"><strong>Theorem (Abel, Jacobi).</strong> Let $D=\\sum n_iP_i$ be a <a href=\"./algebraic-curves-higher-genus.html#divisors\">divisor</a> of degree $0$. Its image $\\sum n_i\\int_{P_0}^{P_i}$ in $\\operatorname{Jac}(C)$ is $0$ if and only if $D$ is the divisor of a rational function. Each point of $\\operatorname{Jac}(C)$ is the image of such a divisor.</div>\n<p>So the Jacobian is the group of divisor classes of degree $0$. In this form the definition works over each field, as André Weil showed in the 1940s. For $g\\ge1$ the curve lies in its Jacobian, and all sums of $g-1$ points of $C$ form a translate of the theta divisor $\\Theta$.</p>\n<p>How many abelian varieties do we get in this way? We count parameters. A complex torus has $g^2$ of them, a symmetric matrix $\\tau$ has $\\frac{g(g+1)}2$, and a <a href=\"./algebraic-curves-higher-genus.html#moduli-of-curves-genus-g\">curve of genus</a> $g\\ge2$ has $3g-3$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "abelian-planes",
           "params": {
-            "interaction": "table-diagram",
-            "widgetId": "w-jac",
-            "title": "Jacobians inside $\\mathcal{A}_g$ — the Schottky gap",
-            "tableLiteral": "  <table class=\"plain\" id=\"jac-tbl\">\n    <thead><tr><th>$g$</th><th>$\\dim\\mathcal{M}_g=3g-3$</th><th>$\\dim\\mathcal{A}_g=g(g+1)/2$</th><th>codim of $\\mathcal{J}_g$ in $\\mathcal{A}_g$</th><th>status</th></tr></thead>\n    <tbody>\n      <tr><td>1</td><td>1 (just $j$)</td><td>1</td><td>0</td><td>every p.p.a.v. is an elliptic curve</td></tr>\n      <tr><td>2</td><td>3</td><td>3</td><td>0</td><td>every irreducible p.p.a.v. is a Jacobian (or a product of two ECs)</td></tr>\n      <tr><td>3</td><td>6</td><td>6</td><td>0</td><td>every irreducible p.p.a.v. is a Jacobian (or a product)</td></tr>\n      <tr><td>4</td><td>9</td><td>10</td><td>1</td><td>Schottky equation cuts out $\\overline{\\mathcal{J}_4}$</td></tr>\n      <tr><td>5</td><td>12</td><td>15</td><td>3</td><td>cut out by Andreotti–Mayer + further conditions</td></tr>\n      <tr><td>$g$</td><td>$3g-3$</td><td>$g(g+1)/2$</td><td>$\\binom{g-2}{2}$</td><td>Schottky problem — active</td></tr>\n    </tbody>\n  </table>",
-            "hint": "when does a p.p.a.v. come from a curve?",
-            "outputId": "jac-out",
-            "readoutContent": "For $g\\le 3$, \"abelian variety\" and \"Jacobian (or product)\" coincide; for $g\\ge 4$, most abelian varieties are not Jacobians.",
-            "scriptBodyLiteral": "(function(){\n  const tbl = document.getElementById('jac-tbl');\n  const out = document.getElementById('jac-out');\n  if(!tbl || !out) return;\n  const rows = tbl.querySelectorAll('tbody tr');\n  const desc = [\n    'g = 1 — $\\\\mathcal{M}_1 = \\\\mathcal{A}_1$, both $1$-dim. Every elliptic curve is its own Jacobian; codim $0$.',\n    'g = 2 — $\\\\dim\\\\mathcal{M}_2 = 3 = \\\\dim\\\\mathcal{A}_2$. Every p.p.a.v. of dim $2$ is the Jacobian of a smooth genus-$2$ curve (or, in degenerate cases, a product of elliptic curves with the product polarization).',\n    'g = 3 — $\\\\dim\\\\mathcal{M}_3 = 6 = \\\\dim\\\\mathcal{A}_3$. Every irreducible p.p.a.v. of dim $3$ is the Jacobian of a smooth genus-$3$ curve; reducible p.p.a.v.\\'s are products of Jacobians.',\n    'g = 4 — first nontrivial Schottky gap. $\\\\dim\\\\mathcal{M}_4 = 9$, $\\\\dim\\\\mathcal{A}_4 = 10$, codim $1$. The Schottky equation (a single modular form on $\\\\mathfrak{H}_4$) cuts out the closure $\\\\overline{\\\\mathcal{J}_4}$.',\n    'g = 5 — codim $3$. Andreotti–Mayer cuts out a divisor containing $\\\\overline{\\\\mathcal{J}_5}$ but not equal to it; further conditions (vanishing of theta nulls, Krichever\\'s trisecant) refine the cut.',\n    'general $g$ — codim $\\\\binom{g-2}{2}$. The Schottky problem — characterise $\\\\mathcal{J}_g$ inside $\\\\mathcal{A}_g$ — is open. Programs: theta-null relations (Riemann), Fay\\'s identities, KP/integrable hierarchies (Novikov conjecture, proved by Shiota), Buser–Sarnak length-spectrum bounds.'\n  ];\n  function select(i){\n    rows.forEach((r,k)=>{\n      r.style.background = (k===i) ? 'color-mix(in srgb, var(--cyan) 14%, transparent)' : '';\n      r.style.cursor = 'pointer';\n    });\n    out.innerHTML = desc[i] || desc[desc.length-1];\n    if(window.renderMathInElement) window.renderMathInElement(out,{throwOnError:false,\n      strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',delimiters:[{left:'$',right:'$',display:false}]});\n  }\n  rows.forEach((r,i)=>{\n    r.addEventListener('click', ()=>select(i));\n  });\n  // initial: highlight g=4 row (first Schottky gap).\n  select(3);\n})();"
+            "widgetId": "w-av-dims",
+            "title": "How large are the three families?",
+            "hint": "choose $g$; the bars show the number of parameters of all tori of dimension $g$ (grey), of those with a principal polarization (blue) and of the curves of genus $g$ (green)",
+            "figure": "dims",
+            "controls": "<div class=\"row\"><label for=\"av-g\">$g$</label><input id=\"av-g\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The dimension\"><span id=\"av-g-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -337,16 +244,16 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-jac"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Torelli 1913).</strong> If the Jacobians of two curves are isomorphic together with their principal polarizations, then the curves are isomorphic.</div>\n<p>For $g=2$ and $g=3$ each principally polarized abelian variety over $\\mathbb C$ is a Jacobian or a product of Jacobians. From $g=4$ on, most are not. Which ones are? This is the <strong>Schottky problem</strong>. For $g=4$ Friedrich Schottky found an equation in 1888. For all $g$ Takahiro Shiota gave an answer in 1986: a variety that is not a product is a Jacobian if and only if its theta function gives solutions of a certain differential equation from the theory of water waves, the equation of Kadomtsev and Petviashvili.</p>\n<p>Jacobians are still enough for many proofs, because each abelian variety is a quotient of a Jacobian.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html#divisors\">Higher-genus curves — divisors and Jacobian</a></li>\n    <li><a href=\"./algebraic-curves-higher-genus.html#moduli-of-curves-genus-g\">Moduli of curves $\\mathcal{M}_g$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html#divisors\">Divisors on curves</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -355,7 +262,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -364,20 +279,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"neron\">\n<h2>5. Néron models and reduction</h2>\n\n<p>Now the arithmetic side. Let $K$ be a discretely-valued field with valuation ring $\\mathcal{O}_K$ and residue field $k$. Given an abelian variety $A/K$, can we extend it to a smooth $\\mathcal{O}_K$-scheme? The naive idea — clear denominators in defining equations — usually loses smoothness at the closed point.</p>\n\n<div class=\"ok\"><strong>Néron's theorem (1964).</strong> There is a unique smooth separated $\\mathcal{O}_K$-group scheme $\\mathcal{A}/\\mathcal{O}_K$ of finite type — the <strong>Néron model</strong> of $A$ — with generic fibre $\\mathcal{A}_K=A$ and the following <em>Néron mapping property</em>: for every smooth $\\mathcal{O}_K$-scheme $T$, every $K$-morphism $T_K\\to A$ extends uniquely to a morphism $T\\to\\mathcal{A}$. Consequently $\\mathcal{A}(\\mathcal{O}_K)=A(K)$.</div>\n\n<p>The Néron model is rarely projective; it gives up properness in exchange for keeping smoothness. The interesting object is its special fibre.</p>\n\n<p>Decompose $\\mathcal{A}_k=\\mathcal{A}_k^0\\sqcup(\\mathcal{A}_k\\setminus\\mathcal{A}_k^0)$ into the connected component of identity and its complement. By a structure theorem of Chevalley (as refined by Grothendieck and Raynaud):</p>\n$$0\\;\\longrightarrow\\;U\\;\\longrightarrow\\;\\mathcal{A}_k^0\\;\\longrightarrow\\;G\\;\\longrightarrow\\;0$$\n<p>with $U$ unipotent (a power of $\\mathbb{G}_a$) and $G$ a semiabelian variety — that is, $G$ fits into</p>\n$$0\\;\\longrightarrow\\;T\\;\\longrightarrow\\;G\\;\\longrightarrow\\;B\\;\\longrightarrow\\;0$$\n<p>with $T$ a torus and $B$ an abelian variety over $k$. The component group</p>\n$$\\Phi \\;=\\; \\mathcal{A}_k/\\mathcal{A}_k^0$$\n<p>is a finite étale group scheme over $k$.</p>\n\n"
+          "html": "<section id=\"neron\">\n<h2>5. Reduction modulo p</h2>\n<p>Let $A$ be an abelian variety over $\\mathbb Q$. We want to look at it modulo a prime $p$. If the equations stay smooth, we get an abelian variety over $\\mathbb F_p$. In this case $A$ has <strong>good reduction</strong> at $p$. This is true for all but finitely many $p$. What can we do for the others?</p>\n<div class=\"ok\"><strong>Theorem (Néron 1964).</strong> There is a best model $\\mathcal A$ of $A$ over $\\mathbb Z_p$. It is a smooth group scheme, and each map from the generic fiber of a smooth scheme over $\\mathbb Z_p$ to $A$ extends in exactly one way to a map to $\\mathcal A$. In particular $A(\\mathbb Q_p)=\\mathcal A(\\mathbb Z_p)$.</div>\n<p>This is the <strong>Néron model</strong>. It does not have to be projective. Modulo $p$ it is a group with finitely many components. Over the algebraic closure of $\\mathbb F_p$ the component of $0$ is built from three pieces: an abelian variety of dimension $a$, a torus $(\\mathbb G_{\\mathrm m})^t$, and a group of dimension $u$ that is built from copies of $\\mathbb G_{\\mathrm a}$. We have $a+t+u=g$. For <a href=\"./singular-cubics-reduction.html#reduction\">elliptic curves</a> exactly one of the three numbers is $1$, and this gives the three cases: smooth curve, node and cusp.</p>\n<p>The Galois group sees the same numbers. The <strong>inertia group</strong> at $p$ consists of the elements of the Galois group of $\\mathbb Q_p$ that act trivially on the residue field. For $\\ell\\ne p$ the part of $T_\\ell A$ that inertia fixes has the rank $2a+t$. Our example is a product of three elliptic curves, so $T_\\ell A$ has the rank $6$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "clickable-diagram",
+          "slug": "abelian-planes",
           "params": {
-            "interaction": "table-diagram",
-            "widgetId": "w-red",
-            "title": "Reduction types — the dictionary",
-            "tableLiteral": "  <table class=\"plain\" id=\"red-tbl\">\n    <thead><tr><th>type</th><th>$\\dim B$</th><th>$\\dim T$ (toric rank)</th><th>$\\dim U$ (unipotent rank)</th><th>example for $E/K$ ($g=1$)</th></tr></thead>\n    <tbody>\n      <tr><td><strong>good</strong></td><td>$g$</td><td>$0$</td><td>$0$</td><td>$\\mathcal{E}_k$ is again an elliptic curve</td></tr>\n      <tr><td><strong>multiplicative</strong> (semistable, $T\\ne 0$)</td><td>$\\lt g$</td><td>$>0$</td><td>$0$</td><td>Tate curve / Néron $n$-gon, type $I_n$</td></tr>\n      <tr><td><strong>additive</strong> (unstable)</td><td>$\\lt g$</td><td>any</td><td>$>0$</td><td>cuspidal cubic, types $II,III,IV,I_n^*,II^*,III^*,IV^*$</td></tr>\n    </tbody>\n  </table>",
-            "hint": "read off $U,T,B$ from the special fibre",
-            "outputId": "red-out",
-            "readoutContent": "Good ↔ pure abelian; semistable ↔ no unipotent part (Grothendieck's terminology); additive ↔ everything else.",
-            "scriptBodyLiteral": "(function(){\n  const tbl = document.getElementById('red-tbl');\n  const out = document.getElementById('red-out');\n  if(!tbl || !out) return;\n  const rows = tbl.querySelectorAll('tbody tr');\n  const desc = [\n    'good reduction — $\\\\mathcal{A}_k^0 = B$ is itself an abelian variety of full dim $g$. Néron–Ogg–Shafarevich criterion: $A/K$ has good reduction at $v$ iff the inertia $I_v \\\\subset G_K$ acts trivially on $T_\\\\ell A$ (for any $\\\\ell \\\\ne \\\\mathrm{char}\\\\,k_v$). For $E/K$: ord_v($\\\\Delta$) $= 0$ in a minimal model.',\n    'multiplicative / semistable reduction — $T \\\\ne 0$ but $U = 0$. The toric part $T$ is a $\\\\mathbb{G}_m^{\\\\dim T}$, so over $\\\\bar k$ the special fibre is an extension of an abelian variety by a torus — algebraically a \"Néron $n$-gon\" for $E$ (type $I_n$, $n = \\\\mathrm{ord}_v(\\\\Delta)$). The Tate uniformization $E(\\\\bar K) \\\\cong \\\\bar K^\\\\times / q^{\\\\mathbb{Z}}$ realises this analytically.',\n    'additive / unstable reduction — $U \\\\ne 0$, the unipotent radical is a power of $\\\\mathbb{G}_a$. After a finite base change, additive reduction becomes semistable (Grothendieck\\'s semistable reduction theorem). Kodaira classification for $E$: types $II, III, IV, I_0^*, I_n^*, IV^*, III^*, II^*$ — determined via Tate\\'s algorithm on a minimal Weierstrass model.'\n  ];\n  function select(i){\n    rows.forEach((r,k)=>{\n      r.style.background = (k===i) ? 'color-mix(in srgb, var(--green) 14%, transparent)' : '';\n      r.style.cursor = 'pointer';\n    });\n    out.innerHTML = desc[i] || desc[desc.length-1];\n    if(window.renderMathInElement) window.renderMathInElement(out,{throwOnError:false,\n      strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',delimiters:[{left:'$',right:'$',display:false}]});\n  }\n  rows.forEach((r,i)=>{\n    r.addEventListener('click', ()=>select(i));\n  });\n  // initial: highlight semistable (the most theoretically central case).\n  select(1);\n})();"
+            "widgetId": "w-av-reduct",
+            "title": "What happens modulo p?",
+            "hint": "tap a curve to change its reduction; each curve has two cells for the rank of its Tate module; green: fixed by inertia; pink: not fixed; we suppose $p\\ge5$",
+            "figure": "reduct"
           }
         },
         {
@@ -385,12 +300,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-red"
+          "type": "raw",
+          "html": "<p>If inertia acts trivially on $T_\\ell A$, then $2a+t=2g=2a+2t+2u$. So $t=u=0$.</p>\n<div class=\"ok\"><strong>Criterion of Néron, Ogg and Shafarevich.</strong> Let $\\ell\\ne p$. Then $A$ has good reduction at $p$ if and only if the inertia group at $p$ acts trivially on $T_\\ell A$.</div>\n<p>Jean-Pierre Serre and John Tate proved it in this form in 1968. The reduction is <strong>semistable</strong> if $u=0$. Alexander Grothendieck showed that each abelian variety becomes semistable if we replace the field by a suitable finite extension. After this step, a cusp turns into a smooth curve or a node.</p>\n<p>The <strong>conductor</strong> of $A$ is a product of powers of primes. The exponent of $p$ is $t+2u+\\delta$. Here $\\delta\\ge0$ measures how a part of inertia acts that is a pro-$p$ group. For a product of elliptic curves and $p\\ge5$ it is $0$. Can the conductor be $1$? Jean-Marc Fontaine proved in 1985 that it cannot: no abelian variety of dimension $\\ge1$ over $\\mathbb Q$ has good reduction at all primes.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"ok\"><strong>Grothendieck's semistable reduction theorem (SGA 7, 1972).</strong> For any $A/K$, there is a finite separable extension $K'/K$ such that $A_{K'}$ has semistable reduction. Equivalently: after extending the base, the unipotent rank vanishes.</div>\n\n<p>The <strong>Néron–Ogg–Shafarevich criterion</strong> connects reduction to Galois representations: $A/K$ has good reduction at $v$ iff the inertia group $I_v$ acts trivially on $T_\\ell A$ for some (equivalently every) $\\ell\\ne\\mathrm{char}\\,k(v)$. So the local Galois representation knows the reduction type — and the conductor exponent $f_v$ measures the inertia invariants:</p>\n$$f_v \\;=\\; \\dim T_\\ell A \\;-\\; \\dim(T_\\ell A)^{I_v} \\;+\\; (\\text{wild part}).$$\n\n<p>For elliptic curves the resulting <em>Kodaira–Néron classification</em> (Kodaira 1963, Néron 1964, Tate's algorithm 1975) lists exactly $10$ reduction types: $I_0$ (good), $I_n$ ($n\\ge 1$, multiplicative), and eight additive types $II,III,IV,I_0^*,I_n^*,IV^*,III^*,II^*$. For $g\\ge 2$ the analogous classification is more elaborate but follows the same pattern via the toric / unipotent / abelian rank triple.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -399,7 +314,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./singular-cubics-reduction.html\">Singular cubics &amp; reduction</a></li>\n    <li><a href=\"./morphisms-fiber-products.html#fibers\">Geometric fibers</a></li>\n    <li><a href=\"./galois-representations.html#ram\">Galois representations — inertia and the conductor</a></li>\n    <li><a href=\"./morphisms-fiber-products.html#fiber\">Fiber products and base change</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./singular-cubics-reduction.html#reduction\">Reduction modulo p</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -407,7 +330,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -416,47 +343,37 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mordell-weil\">\n<h2>6. Mordell–Weil and Faltings finiteness</h2>\n\n<p>The two foundational finiteness theorems of arithmetic on abelian varieties.</p>\n\n<div class=\"ok\"><strong>Mordell–Weil theorem (Mordell 1922 for elliptic curves over $\\mathbb{Q}$; Weil 1929 in general).</strong> Let $A$ be an abelian variety over a number field $K$. Then $A(K)$ is a finitely generated abelian group:\n$$A(K) \\;\\cong\\; \\mathbb{Z}^r \\;\\oplus\\; A(K)_{\\mathrm{tors}}$$\nwith $r=\\mathrm{rank}\\,A(K)$ finite and $A(K)_{\\mathrm{tors}}$ finite.</div>\n\n<p>The proof has two halves, both visible already in the elliptic case.</p>\n<ul>\n  <li><strong>Weak Mordell–Weil:</strong> $A(K)/nA(K)$ is finite. The Kummer sequence $0\\to A[n]\\to A\\xrightarrow{[n]}A\\to 0$ gives an injection $A(K)/nA(K)\\hookrightarrow H^1(G_K,A[n])$; selmer-style finite-ramification arguments bound the right-hand side using the unit group and class group of $K(A[n])$.</li>\n  <li><strong>Descent via heights:</strong> the Néron–Tate canonical height $\\hat h\\colon A(\\bar K)\\to\\mathbb{R}$ is a positive-semidefinite quadratic form vanishing exactly on torsion. Coset representatives $Q_1,\\dots,Q_m$ for $A(K)/nA(K)$ together with the inequality $\\hat h(P')\\le\\tfrac{1}{n^2}\\hat h(P)+C$ (where $P=nP'+Q_i$) iterate every point into a Northcott-finite ball.</li>\n</ul>\n\n<div class=\"ok\"><strong>Faltings' theorem (1983, <em>Endlichkeitssätze für abelsche Varietäten</em>).</strong> Fix a number field $K$, an integer $g\\ge 1$, and a finite set $S$ of places of $K$. Then there are only finitely many isomorphism classes of $g$-dimensional principally polarized abelian varieties over $K$ with good reduction outside $S$.</div>\n\n<p>Faltings' proof simultaneously establishes three deep statements that had been open for decades:</p>\n<ul>\n  <li><strong>Tate's isogeny conjecture</strong> over number fields: $\\Hom(A,B)\\otimes\\mathbb{Z}_\\ell\\cong\\Hom_{G_K}(T_\\ell A, T_\\ell B)$.</li>\n  <li><strong>Semisimplicity</strong> of $V_\\ell A=T_\\ell A\\otimes\\mathbb{Q}_\\ell$ as a $G_K$-representation.</li>\n  <li><strong>Shafarevich's conjecture</strong> in the form stated above (only finitely many AVs with controlled reduction).</li>\n</ul>\n\n<div class=\"ok\"><strong>Mordell's conjecture (Faltings 1983).</strong> Let $C$ be a smooth projective curve of genus $g\\ge 2$ over a number field $K$. Then $C(K)$ is finite.</div>\n\n<p>The bridge from Faltings' Shafarevich-style theorem to Mordell is the <em>Kodaira–Parshin construction</em>: a $K$-rational point $P\\in C(K)$ produces an abelian variety $A_P$ (Jacobian of an étale cover of $C$ branched at $P$) of fixed dimension and bounded reduction. Faltings' finiteness for abelian varieties bounds the $A_P$, hence bounds the points $P$.</p>\n\n<p>The widget below tracks what's known unconditionally vs. what's still open. Pick a curve type and a base field; the readout tells you which finiteness theorems apply.</p>\n\n"
+          "html": "<section id=\"mordell-weil\">\n<h2>6. Rational points and finiteness</h2>\n<p>Let $A$ be an abelian variety over a number field $K$, for example over $\\mathbb Q$. The points with coordinates in $K$ form a group $A(K)$.</p>\n<div class=\"ok\"><strong>Theorem (Mordell 1922, Weil 1928).</strong> The group $A(K)$ is finitely generated. So $A(K)\\cong\\mathbb Z^r\\oplus(\\text{finite group})$.</div>\n<p>Louis Mordell proved it for elliptic curves over $\\mathbb Q$, and André Weil for Jacobians over number fields. The proof has two parts. The first one says that $A(K)/2A(K)$ is finite. It uses <a href=\"./group-cohomology.html\">Galois cohomology</a>: this quotient lies in a group $H^1$, and the good reduction at almost all primes makes the relevant part of $H^1$ finite.</p>\n<p>The second part is a descent. There is a <a href=\"./heights-arithmetic-geometry.html#canonical\">height</a> $h(P)\\ge0$ with $h(2P)=4h(P)$, and for each bound only finitely many points of $A(K)$ have a smaller height. Let $R_1,\\dots,R_s$ represent the classes of $A(K)/2A(K)$. For each point $P$ there are $R_i$ and $P'$ with <p style=\"text-align:center\">$\\displaystyle P=2P'+R_i .$</p> If $P$ has a large height, then the height of $P'$ is much smaller. Now we continue with $P'$. Let us see this for a group $A(K)=\\mathbb Z^2$ with the height $x^2+xy+2y^2$. The representatives are $(0,0),(1,0),(0,1),(1,1)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "abelian-planes",
           "params": {
-            "widgetId": "w-fin",
-            "title": "What's finite, where?",
-            "hint": "Mordell–Weil, Mordell, Lang, …",
-            "controls": [
-              {
-                "type": "select",
-                "id": "fin-obj",
-                "label": "object",
-                "optionsHtml": "\n      <option value=\"ec-points\">$E(K)$, $E$ elliptic / $K$ number field</option>\n      <option value=\"av-points\" selected>$A(K)$, $A$ abelian / $K$ number field</option>\n      <option value=\"curve-points\">$C(K)$, $C$ smooth projective genus $g$</option>\n      <option value=\"av-rep\">isomorphism classes of $g$-dim p.p.a.v.'s / $K$ with good reduction outside $S$</option>\n    "
-              },
-              {
-                "type": "select",
-                "id": "fin-cond",
-                "label": "condition",
-                "optionsHtml": "\n      <option value=\"g0\">genus $0$</option>\n      <option value=\"g1\">genus $1$ / dim $1$</option>\n      <option value=\"g2plus\" selected>dim or genus $\\ge 2$</option>\n    "
-              }
-            ],
-            "readout": {
-              "id": "fin-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const obj = document.getElementById('fin-obj');\n  const cond = document.getElementById('fin-cond');\n  const out = document.getElementById('fin-out');\n  if(!out || !obj || !cond) return;\n  const table = {\n    'ec-points': {\n      'g0': '$E$ doesn\\'t exist for genus $0$ (an elliptic curve has genus $1$). For $\\\\mathbb{P}^1(K)$, the points are infinite — there\\'s no finiteness here.',\n      'g1': '<strong>Mordell–Weil (1922).</strong> $E(K) \\\\cong \\\\mathbb{Z}^r \\\\oplus E(K)_{\\\\mathrm{tors}}$, finitely generated. By Mazur (1977), $E(\\\\mathbb{Q})_{\\\\mathrm{tors}}$ is one of $15$ explicit groups; Merel (1996) bounds $|E(K)_{\\\\mathrm{tors}}|$ uniformly in $[K:\\\\mathbb{Q}]$.',\n      'g2plus': 'Genus $\\\\ge 2$ doesn\\'t apply to elliptic curves (they have genus $1$).'\n    },\n    'av-points': {\n      'g0': '$A$ doesn\\'t exist in dim $0$ (it would be a point).',\n      'g1': '<strong>Mordell–Weil for $g=1$:</strong> classical, $E(K)$ finitely generated. See the elliptic case.',\n      'g2plus': '<strong>Mordell–Weil (Weil 1929).</strong> $A(K)$ is finitely generated for any $g$. The proof is the same descent + heights argument.'\n    },\n    'curve-points': {\n      'g0': 'A genus-$0$ curve $C/K$ with $C(K)\\\\ne\\\\emptyset$ is $\\\\mathbb{P}^1$ — points form an infinite set $\\\\mathbb{P}^1(K)$.',\n      'g1': '<strong>Mordell–Weil:</strong> $C(K) = E(K)$ if $C$ has a rational point (it\\'s an elliptic curve); finitely generated. Otherwise $C(K)$ is a torsor under $E(K)$ — same finiteness theory.',\n      'g2plus': '<strong>Faltings\\' theorem (Mordell\\'s conjecture, 1983).</strong> $C(K)$ is <em>finite</em>. The bound is ineffective — no algorithm to enumerate $C(K)$ in general. Vojta\\'s height inequality gives a different (still ineffective) proof.'\n    },\n    'av-rep': {\n      'g0': 'Doesn\\'t apply (no $0$-dim AVs).',\n      'g1': '<strong>Shafarevich\\'s theorem (Faltings 1983).</strong> Finite for elliptic curves with good reduction outside $S$. Originally Shafarevich\\'s conjecture; proved as a special case of the higher-dim theorem.',\n      'g2plus': '<strong>Faltings (1983).</strong> Finite. This is the main theorem of <em>Endlichkeitssätze für abelsche Varietäten</em> — and it implies Mordell.'\n    }\n  };\n  function update(){\n    const o = obj.value, c = cond.value;\n    out.innerHTML = (table[o] && table[o][c]) || 'No data for this combination.';\n    if(window.renderMathInElement) window.renderMathInElement(out,{throwOnError:false,\n      strict:(c)=>c==='unicodeTextInMathMode'?'ignore':'warn',delimiters:[{left:'$',right:'$',display:false},{left:'$$',right:'$$',display:true}]});\n  }\n  obj.addEventListener('change', update);\n  cond.addEventListener('change', update);\n  update();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-av-descent",
+            "title": "How far down does it go?",
+            "hint": "move the yellow point $P$; orange and green: the points $P',P'',\\dots$ until they repeat; blue: the ellipses of height $4$, $16$ and $64$",
+            "figure": "descent"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-fin"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Beyond Faltings, several sharper finiteness statements remain conjectural. <strong>Effective Mordell</strong> (the bound on $|C(K)|$ Faltings produces is ineffective; Vojta–Bombieri sharpened the constants but no algorithm enumerates $C(K)$ in general). <strong>Uniform Mordell</strong> (Mazur conjectured $|C(K)|\\le N(g,K)$; Dimitrov–Gao–Habegger 2021 proved $|C(K)|\\le c(g)\\cdot 7^{r_K+\\mathrm{rank}\\,\\mathrm{Jac}(C)(K)}$). <strong>Lang's conjecture</strong>: rational points on a variety of general type are not Zariski dense — implies uniform Mordell and is wide open.</p>\n\n"
+          "html": "<p>Each chain ends in a finite set of points of small height. So $A(K)$ is generated by this set and $R_1,\\dots,R_s$.</p>\n<p>The torsion part of $A(K)$ can be computed. The <strong>rank</strong> $r$ is much harder. The <a href=\"./bsd.html#bsd-rank-equality\">conjecture of Birch and Swinnerton-Dyer</a> connects it with an $L$-function that is built from the polynomials $P(T)$ of section 3.</p>\n<p>In 1983 Gerd Faltings proved a different kind of finiteness.</p>\n<div class=\"ok\"><strong>Theorem (Faltings 1983).</strong> Fix a number field $K$, a finite set $S$ of its primes and a dimension $g$. Up to isomorphism there are only finitely many abelian varieties of dimension $g$ over $K$ that have good reduction outside of $S$.</div>\n<p>Igor Shafarevich had conjectured this. Aleksei Parshin had already shown what follows from it: a curve $C$ of genus $g\\ge2$ has only finitely many points over $K$. This was the conjecture of Mordell. The idea is to build from each point $P\\in C(K)$ a covering of $C$ that is ramified only over $P$. The Jacobians of these coverings have a bounded dimension and good reduction outside of a fixed set $S$. So there are only finitely many of them. By Torelli's theorem there are only finitely many coverings, and so there are finitely many points.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#mordell\">Elliptic curves — Mordell–Weil ($g=1$ case)</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#descent\">Mordell–Weil descent via heights</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#mordell-faltings\">Heights and Mordell–Faltings</a></li>\n    <li><a href=\"./heights-arithmetic-geometry.html#northcott\">Logarithmic height and Northcott finiteness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./heights-arithmetic-geometry.html#northcott\">Logarithmic height and Northcott finiteness</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -465,16 +382,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Abelian varieties sit at the intersection of nearly every advanced topic in arithmetic geometry. The open frontiers a beginner most often meets are the <strong>Schottky problem</strong> (which p.p.a.v.'s are Jacobians, sharp for $g\\ge 4$), the <strong>BSD conjecture</strong> (the analytic rank of $L(A,s)$ controls the Mordell–Weil rank — proved in restricted cases via Iwasawa-theoretic Euler systems, with a general proof claimed in December 2026 and still being examined), <strong>uniform/effective Mordell</strong> (the bound on $|C(K)|$ remains qualitatively Faltings-style), and <strong>$p$-adic uniformization</strong> in characteristic $p$ (Drinfeld and Mumford curves, $p$-divisible groups, the Newton stratification of $\\mathcal{A}_g$ in characteristic $p$).</p>\n\n<ul>\n<li><a href=\"./elliptic-curves.html\">Elliptic curves</a> — the dimension-$1$ case; everything here specialises and many statements ($g=1$) become classical.</li>\n<li><a href=\"./algebraic-curves-higher-genus.html#divisors\">Higher-genus curves</a> — Jacobians live here; the Abel–Jacobi map and Torelli are the bridge to §4.</li>\n<li><a href=\"./galois-representations.html#frob\">Galois representations</a> — the $\\ell$-adic Galois representation on $T_\\ell A$ is the Tate module of §3, with Frobenius eigenvalues controlled by Weil.</li>\n<li><a href=\"./heights-arithmetic-geometry.html#canonical\">Heights — Néron–Tate canonical height</a> — runs the descent step in Mordell–Weil and produces the regulator that appears in BSD.</li>\n<li><a href=\"./bsd.html\">Birch–Swinnerton-Dyer</a> — the conjectural rank formula generalises from elliptic curves to abelian varieties; Iwasawa theory provides the strongest unconditional partial results.</li>\n<li><a href=\"./moduli-spaces.html\">Moduli spaces</a> — $\\mathcal{A}_g$ is the moduli space of principally polarized abelian varieties, embedding the Jacobian locus $\\mathcal{J}_g$ via Torelli.</li>\n<li><a href=\"./theta-functions.html\">Theta functions</a> — the global sections of the line bundle giving the polarization; theta-null relations encode the polarization data.</li>\n</ul>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

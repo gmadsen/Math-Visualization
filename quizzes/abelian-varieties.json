@@ -5,235 +5,355 @@
       "questions": [
         {
           "type": "mcq",
-          "answer": 0,
-          "explain": "An abelian variety is a connected projective group variety; commutativity is a *consequence* via the rigidity lemma, not part of the definition. Affine algebraic groups (e.g. $\\mathbb{G}_m$) and non-projective complex tori are excluded.",
-          "q": "Which of the following is the cleanest correct definition of an abelian variety over a field $k$?",
+          "q": "Why is the group law of an abelian variety commutative?",
           "choices": [
-            "A connected projective group variety over $k$.",
-            "Any commutative group scheme of finite type over $k$.",
-            "A complex torus $V/\\Lambda$ with $\\dim V \\ge 1$.",
-            "A smooth proper variety with trivial canonical bundle."
-          ]
+            "It is part of the definition",
+            "Because the dimension is $1$",
+            "It follows from rigidity, because the variety is projective",
+            "Because each group of points is finite"
+          ],
+          "answer": 2,
+          "explain": "The map $xyx^{-1}y^{-1}$ is constant if one of the two entries is the neutral element."
         },
         {
           "type": "numeric",
+          "q": "An abelian variety over $\\mathbb C$ has dimension $3$. How many generators does its lattice need?",
           "answer": 6,
-          "explain": "Over $\\mathbb{C}$, $A(\\mathbb{C}) \\cong V/\\Lambda$ with $V \\cong \\mathbb{C}^g$ and $\\Lambda \\cong \\mathbb{Z}^{2g}$, so the underlying real torus has dimension $2g = 6$ for $g=3$.",
-          "q": "Let $A$ be an abelian variety of dimension $g$ over $\\mathbb{C}$. As a real Lie group, $A(\\mathbb{C})$ is homeomorphic to a torus $(\\mathbb{R}/\\mathbb{Z})^d$. What is $d$ when $g = 3$?",
-          "tol": 0
+          "tol": 0.001,
+          "explain": "The lattice has the rank $2g$."
         },
         {
-          "type": "multi-select",
-          "answer": [
-            0,
-            2,
-            3
-          ],
-          "explain": "Rigidity forces commutativity and the morphism-as-translation-plus-homomorphism statement. $H^1(A,\\mathcal{O}_A)$ is the tangent space of the dual abelian variety $A^\\vee$, hence has dimension $\\dim A$. Abelian varieties are *not* rational — every nontrivial $1$-form $\\omega \\in H^0(A,\\Omega^1)$ is nowhere vanishing and translation-invariant, obstructing rationality.",
-          "q": "Which statements are true for any abelian variety $A$ over an algebraically closed field $k$? Select all that apply.",
+          "type": "mcq",
+          "q": "$f\\colon A\\to B$ is a map of varieties between abelian varieties, and $f(0)=b$. What do we know?",
           "choices": [
-            "The group law on $A(k)$ is automatically commutative.",
-            "$A$ is rational (i.e. birational to projective space) for $\\dim A \\ge 1$.",
-            "Every regular map $A \\to B$ between abelian varieties is the composition of a translation and a homomorphism.",
-            "The structure sheaf cohomology $H^0(A, \\mathcal{O}_A) = k$ and $H^1(A, \\mathcal{O}_A)$ has dimension $\\dim A$."
-          ]
+            "$f(x)-b$ is a homomorphism",
+            "$f$ is constant",
+            "$f$ is a homomorphism",
+            "$f$ is an isomorphism"
+          ],
+          "answer": 0,
+          "explain": "$f(x)-b$ sends $0$ to $0$. By rigidity it is a homomorphism."
         }
       ],
-      "title": "Definition"
+      "title": "Definition",
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The group $\\operatorname{GL}_2$ is a connected variety, and it is not commutative. Why does this not contradict rigidity?",
+          "choices": [
+            "$\\operatorname{GL}_2$ is not projective",
+            "$\\operatorname{GL}_2$ is not smooth",
+            "$\\operatorname{GL}_2$ has dimension $4$",
+            "$\\operatorname{GL}_2$ has no neutral element"
+          ],
+          "answer": 0,
+          "explain": "$\\operatorname{GL}_2$ is affine. Rigidity needs a projective first factor.",
+          "hint": "Which condition of the rigidity statement fails?"
+        },
+        {
+          "type": "numeric",
+          "q": "$\\Lambda=\\mathbb Z+\\mathbb Zi$. How many points has the kernel of the multiplication by $2+i$ on $\\mathbb C/\\Lambda$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$|2+i|^2=4+1$.",
+          "hint": "The number is the area of the image of the basic square."
+        }
+      ]
     },
     "av-polarization": {
       "questions": [
         {
           "type": "mcq",
-          "answer": 0,
-          "explain": "$A^\\vee = \\mathrm{Pic}^0(A)$, the connected component of the Picard scheme: it classifies line bundles whose first Chern class is zero, i.e. those that are translation-invariant up to isomorphism.",
-          "q": "What does the dual abelian variety $A^\\vee$ parameterize?",
+          "q": "$g=2$ and $\\operatorname{Im}\\tau=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}$. Does the theta series converge?",
           "choices": [
-            "Degree-zero line bundles on $A$, modulo isomorphism.",
-            "All line bundles on $A$, modulo translation.",
-            "Subvarieties of $A$ of codimension one.",
-            "Effective divisors on $A$."
-          ]
+            "Yes, all entries are positive",
+            "Yes, the matrix is symmetric",
+            "No, a diagonal entry is negative",
+            "No, the determinant is negative"
+          ],
+          "answer": 3,
+          "explain": "$1\\cdot3-2\\cdot2=-1$. So the matrix is not positive definite."
         },
         {
           "type": "mcq",
-          "answer": 2,
-          "explain": "A complex torus is projective (hence algebraic) iff it admits a Riemann form — a positive-definite Hermitian $H$ on $V$ with $\\operatorname{Im} H(\\Lambda,\\Lambda) \\subset \\mathbb{Z}$. For $g=1$ this is automatic; for $g \\ge 2$ a generic torus has none, so most complex tori are not algebraic.",
-          "q": "Over $\\mathbb{C}$, when does a complex torus $V/\\Lambda$ admit the structure of an abelian variety?",
+          "q": "Which statement is true?",
           "choices": [
-            "Always — every complex torus is algebraic.",
-            "Iff $\\dim V \\le 2$.",
-            "Iff there exists a positive-definite Hermitian form $H$ on $V$ whose imaginary part is integer-valued on $\\Lambda$ (a polarization).",
-            "Iff the lattice $\\Lambda$ is generated by orthogonal vectors."
-          ]
+            "Each complex torus is an abelian variety",
+            "Each torus of dimension $1$ is an abelian variety",
+            "No torus is an abelian variety",
+            "Each torus of dimension $2$ is an abelian variety"
+          ],
+          "answer": 1,
+          "explain": "For $g=1$ there is always the form $\\frac{z\\bar w}{\\operatorname{Im}\\tau}$. For $g\\ge2$ most tori have no polarization."
         },
         {
           "type": "numeric",
-          "answer": 1,
-          "explain": "Principal means the polarization is an isomorphism, equivalently all $d_i = 1$. Then $\\deg \\lambda = 1^2 = 1$.",
-          "q": "A polarization $\\lambda\\colon A \\to A^\\vee$ has type $(d_1, d_2, \\dots, d_g)$ with $d_1 \\mid d_2 \\mid \\cdots \\mid d_g$, and $\\deg \\lambda = (d_1 d_2 \\cdots d_g)^2$. For a principal polarization on a $4$-dimensional abelian variety, what is $\\deg \\lambda$?",
-          "tol": 0
+          "q": "A polarization has the numbers $d_1=1$, $d_2=2$, $d_3=6$. What is the dimension of the space of sections of its line bundle?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "$d_1d_2d_3=12$."
         }
       ],
-      "title": "Polarization"
+      "title": "Polarization",
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many parameters has a symmetric complex $4\\times4$ matrix $\\tau$?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "$\\frac{4\\cdot5}2$.",
+          "hint": "The entries above the diagonal are determined by those below."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a principal polarization give?",
+          "choices": [
+            "An isomorphism from $A$ to its dual",
+            "An isomorphism from $A$ to $\\mathbb C^g$",
+            "A point of finite order",
+            "A second group law"
+          ],
+          "answer": 0,
+          "explain": "The map $x\\mapsto t_x^*L\\otimes L^{-1}$ is then bijective.",
+          "hint": "Think of the map $x\\mapsto t_x^*L\\otimes L^{-1}$."
+        }
+      ]
     },
     "av-tate-module": {
       "questions": [
         {
           "type": "numeric",
-          "answer": 625,
-          "explain": "$[n]\\colon A\\to A$ has degree $n^{2g}$, and is étale when $n$ is invertible in $k$. So $A[n](\\bar k) \\cong (\\mathbb{Z}/n)^{2g}$ as an abelian group. For $g=2,n=5$: $5^{2\\cdot 2}=625$.",
-          "q": "Let $A$ be an abelian variety of dimension $g = 2$ over $\\bar k$ with $\\mathrm{char}\\,k \\ne 5$. What is $\\#A[5](\\bar k)$?",
-          "tol": 0
+          "q": "$A$ is an abelian surface over $\\mathbb C$. How many points $P$ satisfy $3P=0$?",
+          "answer": 81,
+          "tol": 0.001,
+          "explain": "$3^{2g}=3^4$."
         },
         {
           "type": "mcq",
-          "answer": 1,
-          "explain": "The Weil conjectures (proved for abelian varieties by Weil himself) say each Frobenius eigenvalue is an algebraic integer with $|\\alpha_i| = q^{1/2}$ in every complex embedding. The characteristic polynomial $P(T) = \\prod(T-\\alpha_i)$ has integer coefficients and degree $2g$.",
-          "q": "For an abelian variety $A/\\mathbb{F}_q$ of dimension $g$, the Frobenius endomorphism acts on $T_\\ell A \\otimes \\mathbb{Q}_\\ell$ with eigenvalues $\\alpha_1,\\dots,\\alpha_{2g}$. What is $|\\alpha_i|$ as a complex number under any embedding $\\bar{\\mathbb{Q}}\\hookrightarrow\\mathbb{C}$?",
+          "q": "$E$ is an elliptic curve over an algebraically closed field of characteristic $p$. How many points $P$ can satisfy $pP=0$?",
           "choices": [
-            "$1$",
-            "$\\sqrt q$",
-            "$q$",
-            "It depends on $A$ and is not fixed."
-          ]
+            "Always $p^2$",
+            "$1$ or $p$",
+            "$p$ or $p^2$",
+            "Always $1$"
+          ],
+          "answer": 1,
+          "explain": "$E[p]\\cong(\\mathbb Z/p)^r$ with $r=0$ or $r=1$."
         },
         {
-          "type": "multi-select",
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "explain": "All four are correct: the rank is $2g$, the Galois action is continuous, the principal polarization yields a Weil pairing landing in the cyclotomic Tate twist, and Tate's theorem (1966) for finite fields — generalised by Faltings (1983) for number fields — recovers $\\mathrm{Hom}(A,B)\\otimes\\mathbb{Z}_\\ell$ from the Galois module $\\mathrm{Hom}(T_\\ell A, T_\\ell B)$.",
-          "q": "Which of the following are true about the Tate module $T_\\ell A$ of an abelian variety $A$ of dimension $g$ over a field $k$ with $\\ell$ invertible in $k$? Select all that apply.",
+          "type": "mcq",
+          "q": "An abelian variety over $\\mathbb F_q$ has the polynomial $P(T)$. How many points has it over $\\mathbb F_q$?",
           "choices": [
-            "$T_\\ell A$ is a free $\\mathbb{Z}_\\ell$-module of rank $2g$.",
-            "$\\mathrm{Gal}(\\bar k/k)$ acts $\\mathbb{Z}_\\ell$-linearly and continuously on $T_\\ell A$.",
-            "The Weil pairing gives a Galois-equivariant alternating pairing $T_\\ell A \\times T_\\ell A \\to \\mathbb{Z}_\\ell(1)$.",
-            "The functor $A \\mapsto T_\\ell A$ is fully faithful on isogeny classes (Tate's isogeny conjecture for finite-base-field $k$)."
-          ]
+            "$P(0)$",
+            "$P(q)$",
+            "$\\deg P$",
+            "$P(1)$"
+          ],
+          "answer": 3,
+          "explain": "For example, an elliptic curve has $P(T)=T^2-aT+q$ and $1-a+q$ points."
         }
       ],
-      "title": "Tate Module"
+      "title": "Tate Module",
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$E$ over $\\mathbb F_5$ has $P(T)=T^2-2T+5$. How many points has the surface $E\\times E$ over $\\mathbb F_5$?",
+          "answer": 16,
+          "tol": 0.001,
+          "explain": "$E$ has $P(1)=4$ points, and $E\\times E$ has $4^2$.",
+          "hint": "First count the points of $E$."
+        },
+        {
+          "type": "mcq",
+          "q": "$E$ and $E'$ are elliptic curves over $\\mathbb F_q$ with the same number of points. What follows?",
+          "choices": [
+            "They are isogenous",
+            "They are isomorphic",
+            "They are equal",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "The number of points determines $P(T)=T^2-aT+q$. By Tate's theorem the curves are isogenous. They don't have to be isomorphic.",
+          "hint": "What does the number of points say about $P$?"
+        }
+      ]
     },
     "av-jacobian": {
       "questions": [
         {
           "type": "numeric",
+          "q": "What is the dimension of the Jacobian of a curve of genus $5$?",
           "answer": 5,
-          "explain": "$\\mathrm{Jac}(C) = \\mathrm{Pic}^0(C)$ has dimension $g$ — equal to $\\dim H^0(C, \\Omega^1_C)$, the genus.",
-          "q": "Let $C$ be a smooth projective curve of genus $g = 5$ over $\\mathbb{C}$. What is the dimension of its Jacobian $\\mathrm{Jac}(C)$ as an abelian variety?",
-          "tol": 0
+          "tol": 0.001,
+          "explain": "The dimension is the genus."
         },
         {
           "type": "mcq",
-          "answer": 1,
-          "explain": "Torelli says the polarized Jacobian determines the curve. The unpolarized Jacobian does *not* — distinct curves can have isomorphic underlying abelian varieties. The Schottky problem asks which p.p.a.v.'s actually arise from curves; for $g \\ge 4$ the Jacobian locus is a proper closed subvariety of $\\mathcal{A}_g$.",
-          "q": "Which statement most accurately captures the Torelli theorem?",
+          "q": "Which points does the Jacobian of $C$ have?",
           "choices": [
-            "Two curves of the same genus always have isomorphic Jacobians.",
-            "The Jacobian of a curve $C$ of genus $g \\ge 1$, equipped with its principal polarization, determines $C$ up to isomorphism.",
-            "Every principally polarized abelian variety arises as a Jacobian.",
-            "Jacobians of curves are the only simple abelian varieties."
-          ]
+            "The points of $C$",
+            "The rational functions on $C$",
+            "The classes of divisors of degree $0$",
+            "The differentials on $C$"
+          ],
+          "answer": 2,
+          "explain": "This is the theorem of Abel and Jacobi."
         },
         {
           "type": "mcq",
-          "answer": 1,
-          "explain": "The theta divisor is the image of $\\mathrm{Sym}^{g-1}(C)$ — a divisor (codim 1) inside the $g$-dimensional Jacobian, classifying degree-$(g-1)$ effective divisors. The map from $\\mathrm{Sym}^g(C)$ is surjective (Abel–Jacobi) so it lands on a divisor only when $g=1$. The class of $\\Theta$ provides the canonical principal polarization.",
-          "q": "On $\\mathrm{Jac}(C)$ for $C$ of genus $g$, the theta divisor $\\Theta$ is built as the image of which Abel–Jacobi map?",
+          "q": "What does Torelli's theorem say?",
           "choices": [
-            "$C \\to \\mathrm{Jac}(C)$, $p \\mapsto [p - p_0]$.",
-            "$\\mathrm{Sym}^{g-1}(C) \\to \\mathrm{Jac}(C)$, $(p_1,\\dots,p_{g-1}) \\mapsto [p_1 + \\cdots + p_{g-1} - (g-1)p_0]$.",
-            "$\\mathrm{Sym}^{g}(C) \\to \\mathrm{Jac}(C)$, $(p_1,\\dots,p_g) \\mapsto [p_1 + \\cdots + p_g - g p_0]$.",
-            "$C \\times C \\to \\mathrm{Jac}(C)$, $(p,q) \\mapsto [p - q]$."
-          ]
+            "Each abelian variety is a Jacobian",
+            "A curve lies in its Jacobian",
+            "The Jacobian with its principal polarization determines the curve",
+            "The Jacobian has a group law"
+          ],
+          "answer": 2,
+          "explain": "So no information about the curve is lost."
         }
       ],
-      "title": "Jacobian"
+      "title": "Jacobian",
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$g=5$. How many parameters more do principally polarized abelian varieties have than curves?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\frac{5\\cdot6}2-(3\\cdot5-3)=15-12$.",
+          "hint": "Compute $\\frac{g(g+1)}2$ and $3g-3$."
+        },
+        {
+          "type": "mcq",
+          "q": "$C$ has genus $1$, and $P\\ne Q$ are points on it. Can $P-Q$ be the divisor of a rational function?",
+          "choices": [
+            "No, because $\\operatorname{Jac}(C)=C$",
+            "Yes, if $P$ is a point of finite order",
+            "Yes, always",
+            "No, because the degree is not $0$"
+          ],
+          "answer": 0,
+          "explain": "The class of $P-Q$ corresponds to the difference of two different points of $C$, and it is not $0$.",
+          "hint": "Where does $P-Q$ go in the Jacobian?"
+        }
+      ]
     },
     "av-neron-model": {
       "questions": [
         {
           "type": "mcq",
-          "answer": 1,
-          "explain": "The Néron mapping property is the universal extension of $K$-points from smooth tests. It singles out the Néron model uniquely; in particular it forces $\\mathcal{A}(\\mathcal{O}_K) = A(K)$. Néron models are usually *not* projective — properness fails outside the good-reduction case.",
-          "q": "What is the defining (Néron mapping) property of the Néron model $\\mathcal{A}$ of an abelian variety $A/K$ over the DVR $\\mathcal{O}_K$?",
+          "q": "$A$ has dimension $2$, and its reduction has $a=1$ and $t=1$. Which reduction is this?",
           "choices": [
-            "$\\mathcal{A}$ is the unique projective smooth model of $A$ over $\\mathcal{O}_K$.",
-            "$\\mathcal{A}$ is the smooth separated $\\mathcal{O}_K$-scheme of finite type with $\\mathcal{A}_K = A$ such that for every smooth $\\mathcal{O}_K$-scheme $T$, every $K$-map $T_K \\to A$ extends uniquely to $T \\to \\mathcal{A}$.",
-            "$\\mathcal{A}$ is the regular minimal model.",
-            "$\\mathcal{A}$ is any smooth $\\mathcal{O}_K$-group scheme whose generic fibre is $A$."
-          ]
-        },
-        {
-          "type": "mcq",
-          "answer": 0,
-          "explain": "Good reduction means $\\mathcal{A}_k$ is *proper* (equivalently, an abelian variety). Semistable reduction relaxes this to: $\\mathcal{A}_k^0$ is an extension of an abelian variety by a torus (no unipotent part). Additive reduction is the rest. The conductor equals $1$ at unramified places of good reduction.",
-          "q": "An abelian variety $A/K$ has *good reduction* at the closed point of $\\mathrm{Spec}\\,\\mathcal{O}_K$ iff:",
-          "choices": [
-            "the special fibre $\\mathcal{A}_k$ of the Néron model is again an abelian variety;",
-            "$A(K)$ is finite;",
-            "all Tate-module elements have finite order;",
-            "the conductor of $A$ equals $1$."
-          ]
+            "Good",
+            "This is impossible",
+            "Not semistable",
+            "Semistable, but not good"
+          ],
+          "answer": 3,
+          "explain": "$u=2-1-1=0$, and $t\\gt0$."
         },
         {
           "type": "numeric",
+          "q": "An abelian variety of dimension $3$ has $a=1$, $t=2$, $u=0$. What is the rank of the part of $T_\\ell A$ that inertia fixes?",
           "answer": 4,
-          "explain": "For type $I_n$ ($n \\ge 1$, multiplicative reduction) the component group is cyclic of order $n$ — the special fibre is a Néron $n$-gon, so $\\Phi \\cong \\mathbb{Z}/n$. For $n=4$, $|\\Phi|=4$. (For additive types $II, III, IV, II^*, III^*, IV^*$ one reads $|\\Phi|$ off Kodaira's table; types $I_n^*$ give $|\\Phi| \\in \\{2,4\\}$.)",
-          "q": "An elliptic curve $E/K$ over a local field has Kodaira reduction type $I_4$ (multiplicative, $v(\\Delta) = 4$). What is the order of the component group $\\Phi = \\mathcal{E}_k/\\mathcal{E}_k^0$?",
-          "tol": 0
+          "tol": 0.001,
+          "explain": "$2a+t=2+2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Inertia at $p$ acts trivially on $T_\\ell A$ for a prime $\\ell\\ne p$. What follows?",
+          "choices": [
+            "$A(\\mathbb Q)$ is finite",
+            "$A$ has good reduction at $p$",
+            "The Néron model does not exist",
+            "$A$ has dimension $1$"
+          ],
+          "answer": 1,
+          "explain": "This is the criterion of Néron, Ogg and Shafarevich."
         }
       ],
-      "title": "Neron Model"
+      "title": "Neron Model",
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$A$ and $B$ are isogenous over $\\mathbb Q$, and $A$ has good reduction at $p$. What about $B$?",
+          "choices": [
+            "It has a node at $p$",
+            "It has good reduction at $p$",
+            "We can't say anything",
+            "It has bad reduction at $p$"
+          ],
+          "answer": 1,
+          "explain": "Choose $\\ell\\ne p$. The isogeny gives an isomorphism of $T_\\ell A\\otimes\\mathbb Q$ and $T_\\ell B\\otimes\\mathbb Q$ that respects the Galois group. So inertia acts trivially on both.",
+          "hint": "Compare the Tate modules."
+        },
+        {
+          "type": "numeric",
+          "q": "$p\\ge5$. A product of four elliptic curves has two nodes and one cusp modulo $p$, and the last curve is good. What is the exponent of $p$ in the conductor?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$t+2u=2+2$.",
+          "hint": "A cusp counts twice."
+        }
+      ]
     },
     "av-mordell-weil-faltings": {
       "questions": [
         {
           "type": "mcq",
-          "answer": 2,
-          "explain": "Mordell–Weil: for any number field $K$ and abelian variety $A/K$, $A(K) \\cong \\mathbb{Z}^r \\oplus A(K)_{\\mathrm{tors}}$ with $r$ finite (the rank) and torsion finite. The proof goes through weak Mordell–Weil ($A(K)/nA(K)$ finite via Galois cohomology) plus an infinite descent argument using heights.",
-          "q": "Which finiteness statement is the Mordell–Weil theorem for abelian varieties?",
+          "q": "What does the theorem of Mordell and Weil say?",
           "choices": [
-            "$A(\\bar K)$ is finite.",
-            "$A(K)$ is finite.",
-            "$A(K)$ is finitely generated as an abelian group.",
-            "The torsion subgroup $A(K)_{\\mathrm{tors}}$ is bounded uniformly in $A$."
-          ]
+            "$A(K)$ is finite",
+            "$A(K)$ is empty",
+            "$A(K)$ has rank $1$",
+            "$A(K)$ is finitely generated"
+          ],
+          "answer": 3,
+          "explain": "It can still be infinite, if the rank is positive."
+        },
+        {
+          "type": "numeric",
+          "q": "$h(P)=5$ for the height with $h(2P)=4h(P)$. What is $h(4P)$?",
+          "answer": 80,
+          "tol": 0.001,
+          "explain": "$h(4P)=4h(2P)=16h(P)$."
         },
         {
           "type": "mcq",
-          "answer": 1,
-          "explain": "The Shafarevich-style statement Faltings proved: principally polarized abelian varieties over $K$ of fixed dimension $g$ with good reduction outside a fixed finite set $S$ form finitely many isomorphism classes. Combined with Kodaira's parameter argument applied to Jacobians, this implies Mordell's conjecture: $C(K)$ is finite for any curve $C/K$ of genus $\\ge 2$.",
-          "q": "Faltings' theorem (1983, *Endlichkeitssätze für abelsche Varietäten*) gives finiteness for which set, in any number field $K$ with $g\\ge 1$ and finite $S$ fixed?",
+          "q": "A curve over $\\mathbb Q$ has genus $3$. What do we know about its rational points?",
           "choices": [
-            "All abelian varieties of dimension $g$ over $K$ — without restriction.",
-            "Isomorphism classes of $g$-dimensional principally polarized abelian varieties over $K$ with good reduction outside $S$.",
-            "Isogeny classes of $g$-dimensional abelian varieties with semistable reduction at every place.",
-            "Smooth projective varieties of dimension $g$ over $K$."
-          ]
-        },
-        {
-          "type": "multi-select",
-          "answer": [
-            0,
-            1,
-            2
+            "There are finitely many",
+            "There are infinitely many",
+            "There are none",
+            "They form a group"
           ],
-          "explain": "Faltings simultaneously proved Mordell, Tate's isogeny conjecture, and semisimplicity — all three are theorems of *Endlichkeitssätze*. BSD is a different beast: it involves $L$-values and is not implied by Faltings.",
-          "q": "Which results are corollaries (or near-corollaries) of Faltings' 1983 paper? Select all that apply.",
-          "choices": [
-            "Mordell's conjecture: $C(K)$ is finite for any smooth projective curve of genus $\\ge 2$ over a number field.",
-            "Tate's isogeny conjecture for abelian varieties over number fields: $\\mathrm{Hom}(A,B)\\otimes\\mathbb{Z}_\\ell \\to \\mathrm{Hom}_{G_K}(T_\\ell A, T_\\ell B)$ is an isomorphism.",
-            "Semisimplicity of the Galois action on $T_\\ell A \\otimes \\mathbb{Q}_\\ell$ for $A/K$.",
-            "The full Birch and Swinnerton-Dyer conjecture."
-          ]
+          "answer": 0,
+          "explain": "This is the conjecture of Mordell. Faltings proved it in 1983."
         }
       ],
-      "title": "Mordell Weil Faltings"
+      "title": "Mordell Weil Faltings",
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$A(\\mathbb Q)\\cong\\mathbb Z^2\\oplus\\mathbb Z/3$. How many elements has $A(\\mathbb Q)/2A(\\mathbb Q)$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$\\mathbb Z^2$ gives $2^2$. In $\\mathbb Z/3$ each element is twice another one, so this part gives nothing.",
+          "hint": "Look at the two parts separately."
+        },
+        {
+          "type": "mcq",
+          "q": "Is it enough for the proof of Mordell and Weil that $A(K)/2A(K)$ is finite?",
+          "choices": [
+            "Yes, each such group is finitely generated",
+            "Yes, because $A(K)$ is commutative",
+            "No, for $\\mathbb Q$ the quotient $\\mathbb Q/2\\mathbb Q$ is $0$, but $\\mathbb Q$ is not finitely generated",
+            "No, for $\\mathbb Z$ the quotient is infinite"
+          ],
+          "answer": 2,
+          "explain": "So the heights are really needed.",
+          "hint": "Try the group $\\mathbb Q$ with addition."
+        }
+      ]
     }
   }
 }
