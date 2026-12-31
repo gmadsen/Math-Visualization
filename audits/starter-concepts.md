@@ -12,11 +12,11 @@ reach into upstream foundations or stay within their own cluster.
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
 | Logic & Foundations | 67 | 95 | 9 | 31 | 0.134 |
-| Algebra & homological | 202 | 310 | 29 | 155 | 0.144 |
+| Algebra & homological | 202 | 310 | 29 | 156 | 0.144 |
 | Higher categories & toposes | 54 | 79 | 30 | 4 | 0.556 |
-| Analysis | 324 | 555 | 81 | 117 | 0.250 |
+| Analysis | 333 | 571 | 83 | 117 | 0.249 |
 | Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
-| Geometry & topology | 206 | 333 | 54 | 116 | 0.262 |
+| Geometry & topology | 206 | 333 | 54 | 117 | 0.262 |
 | Number theory | 164 | 223 | 70 | 44 | 0.427 |
 | Modular forms & L-functions | 116 | 172 | 64 | 40 | 0.552 |
 | Algebraic geometry | 231 | 354 | 84 | 39 | 0.364 |
@@ -68,4 +68,4 @@ uses these to populate "See also" asides).
 | simplicial-sets-and-nerve | `horn-filling` | Inner-horn filling and quasi-categorical nerves | `kan-complex`, `nerve-of-category` |
 | simplicial-sets-and-nerve | `kan-complex` | Kan complexes | `simplicial-set` |
 
-Foundations excluded from the EMPTY check: `algebra`, `algebraic-topology`, `complex-analysis`, `graph-theory-fundamentals`, `linear-algebra`, `naive-set-theory`, `point-set-topology`, `projective-plane`, `real-analysis`.
+Foundations excluded from the EMPTY check: `algebra`, `algebraic-topology`, `complex-analysis`, `graph-theory-fundamentals`, `inequalities`, `linear-algebra`, `naive-set-theory`, `point-set-topology`, `projective-plane`, `real-analysis`.
