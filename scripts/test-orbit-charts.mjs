@@ -35,7 +35,7 @@ test('the clock: the orbit is one of x² + c modulo m, and fits into the chart',
 test('canonical heights: 0 for eight numbers, doubled by a step, and near the limit', () => {
   const zero = new Set(); let gap = 0;
   for (const { p, q } of states('height')) {
-    if (small(p, q)) zero.add(p / q); const long = heights(p, q, 12)[12]; assert.ok(Math.abs(long - canonical(p, q)) < 0.02);
+    if (small(p, q)) zero.add(p / q); const long = heights(p, q, 12)[12]; assert.ok(Math.abs(long - canonical(p, q)) < 0.001);
     const [a, b] = [16 * p * p - 29 * q * q, 16 * q * q]; assert.ok(Math.abs(heights(a, b, 11)[11] - 2 * long) < 1e-9);
     const h = heights(p, q); gap = Math.max(gap, Math.abs(h[1] * 2 - 2 * h[0])); assert.ok(small(p, q) || canonical(p, q) > 0.2);
   }

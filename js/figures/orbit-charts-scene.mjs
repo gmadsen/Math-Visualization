@@ -51,8 +51,14 @@ export const STEPS = 8;
 export function heights(p, q, last = STEPS) { let a = BigInt(p), b = BigInt(q); const out = []; for (let n = 0; n <= last; n++) { const g = bigGcd(a, b); a /= g; b /= g; const t = a < 0n ? -a : a; out.push(logBig(t > b ? t : b) / 2 ** n); [a, b] = [16n * a * a - 29n * b * b, 16n * b * b]; } return out; }
 /** Whether p/q has a finite orbit under it. @param {number} p @param {number} q */
 export const small = (p, q) => { const x = (4 * p) / q; return finite(-29, 4).to.has(x); };
-/** The canonical height, to about three decimals. @param {number} p @param {number} q */
-export const canonical = (p, q) => (small(p, q) ? 0 : heights(p, q)[STEPS]);
+/** The canonical height as a sum of three parts: how fast x runs away in the usual distance, the odd primes of the denominator, and the prime 2 (the only one that divides a denominator of the map). @param {number} p @param {number} q */
+export function canonical(p, q) {
+  if (small(p, q)) return 0;
+  const g = gcd(p, q); let x = p / q, far = 0, odd = q / g, twos = 0;
+  for (let n = 0; n < 60; n++) { if (Math.abs(x) > 1e8) { far = Math.log(Math.abs(x)) / 2 ** n; break; } x = x * x - 29 / 16; }
+  while (odd % 2 === 0) { odd /= 2; twos++; }
+  return far + Math.log(odd) + (twos === 2 ? 0 : Math.max(twos, 2) * Math.LN2); // an odd number over 4 keeps its denominator; without a 4, one step gives 16 = 2⁴
+}
 
 export const LENGTH = 8;
 /** The parities of x, φ(x), φ²(x), … for φ(x) = (x² − x)/2. @param {number} x @param {number} [n] */
