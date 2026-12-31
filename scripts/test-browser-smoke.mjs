@@ -1103,6 +1103,19 @@ const PAGES = [
     interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
+    // The projective plane, on the teaching patterns.
+    page: 'projective-plane.html',
+    interact: [
+      { widget: 'w-pp-charts', click: '#cx-c [data-v="X"]' },
+      { widget: 'w-pp-seven', click: '#w-pp-seven-board [data-key="p3"]' },
+      { widget: 'w-pp-infinity', click: '#in-c [data-v="parabola"]' },
+      { widget: 'w-pp-conic', range: '#cn-c' },
+      { widget: 'w-pp-polar', drag: '#w-pp-polar-board [data-key="P"]', by: [-47, 47] },
+      { widget: 'w-pp-ratio', range: '#cr-s' },
+    ],
+    quiz: 'projective-points-lines',
+  },
+  {
     // Information theory, on the teaching patterns.
     page: 'information-theory.html',
     interact: [
