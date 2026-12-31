@@ -39,7 +39,7 @@ export const product = (n, L) => L.reduce((p, a) => p.map((_, i) => p[(i - a + n
 export const KERNELS = { a: { n: 7, K: [0, 0, 1, 2, 2, 1, 0, 0], fix: 0 }, b: { n: 8, K: [0, 0, 1, 1, 2, 1, 1, 0, 0], fix: 0 }, e: { n: 8, K: [0, 0, 0, 0, 8, 0, 0, 0, 0], fix: 8 } };
 /** One surgery on a sphere of dimension k. Gives the new ranks, or a sentence that says why not. @param {string} c @param {number[]} K @param {number} k @returns {number[] | string} */
 export const kill = (c, K, k) => {
-  const { n, fix } = KERNELS[c], low = K.findIndex((v) => v > 0), M = [...K]; if (low >= 0 && low < k && low * 2 <= n) return `first degree ${low}`;
+  const { n, fix } = KERNELS[c], low = K.findIndex((v) => v > 0), M = [...K]; if (low >= 0 && low < k && low * 2 <= n) return `do degree ${low} first`;
   if (2 * k > n) return 'degree 4 is above the middle'; if (2 * k === n && K[k] > 0) { if (K[k] <= fix) return 'no class with x · x = 0'; M[k] -= 2; return M; }
   if (K[k] > 0) { M[k] -= 1; M[n - k] -= 1; return M; } M[k + 1] += 1; M[n - k - 1] += 1; return Math.max(...M) > 10 ? 'there are enough classes' : M;
 };
@@ -62,7 +62,7 @@ const ring = (P, z, r, style) => P.path(Array.from({ length: r > 20 ? 72 : 28 },
 const knob = (P, z, t, on, color) => { ring(P, z, 12, { fill: on ? paint(color) : 'var(--inset)', stroke: paint(on ? color : 'mute'), 'stroke-width': 2, 'pointer-events': 'none' }); if (t) P.text(z, t, { ...NUM, fill: on ? 'var(--on-accent)' : 'var(--ink)', 'pointer-events': 'none' }, 0, 5); };
 const SMALL = { ...NUM, 'font-size': 12, 'font-weight': 400, ...mid('mute') };
 /** A slider with its number. @param {any} fig @param {string} id @param {number} start @param {() => void} change */
-function slider(fig, id, start, change) { const s = fig.control(id, start), o = fig.control(id + '-v'); s.addEventListener('input', change); return { get v() { return +s.value; }, set v(x) { s.value = x; }, show(/** @type {string} */ t) { o.textContent = t; } }; }
+function slider(fig, id, start, change) { const s = fig.control(id, start), o = fig.control(id + '-v'); s.addEventListener('input', change); return { get v() { return +s.value; }, set v(x) { s.value = x; }, set max(/** @type {number} */ x) { s.max = String(x); }, show(/** @type {string} */ t) { o.textContent = t; } }; }
 
 const dec = (/** @type {number} */ x, /** @type {number} */ k = 3) => neg(+x.toFixed(k)), pts = (/** @type {number} */ n, /** @type {string} */ w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 /** A smaller knob, for long rows. @param {any} P @param {Pt} z @param {string} t @param {boolean} on @param {string} color */
@@ -111,7 +111,7 @@ export const FIGURES = {
         state: () => [A(), k.charCodeAt(0)],
         targets: [
           { goal: 'The ends lie on different sides. Make at least $5$ crossings.', setup: start, check: () => (k !== 'd' ? 'choose different sides.' : C().length >= 5 || `there ${C().length === 1 ? 'is one crossing' : `are $${C().length}$ crossings`}.`), why: 'A larger wave brings new crossings, always a plus and a minus together. The sum of the signs stays $1$.' },
-          { goal: 'Both ends lie below the line. Remove all crossings.', setup: start, check: () => (k !== 's' ? 'choose the same side.' : C().length === 0 || `there are $${C().length}$ crossings.`), why: 'The sum of the signs is $0$. So each plus has a minus as a partner, and both can vanish together.' },
+          { goal: 'Both ends lie below the line. Remove all crossings.', setup: () => { S.v = 12; k = 's'; }, check: () => (k !== 's' ? 'choose the same side.' : C().length === 0 || `there are $${C().length}$ crossings.`), why: 'The sum of the signs is $0$. So each plus has a minus as a partner, and both can vanish together.' },
           { goal: 'The ends lie on different sides. Remove all crossings.', setup: start, impossible: true, check: () => (k !== 'd' ? 'choose different sides.' : `there ${C().length === 1 ? 'is one crossing' : `are $${C().length}$ crossings`}.`), why: 'The sum of the signs is $1$ for every wave. So at least one crossing is left.' },
         ],
         onSelect: () => draw(),
