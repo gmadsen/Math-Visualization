@@ -208,7 +208,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => z,
         targets: [
-          { goal: 'Take $p=5$. Find a fiber that is one point with a field of $25$ elements.', setup, check: () => (p() === 5 && k() === 'one') || now(), hint: 'The squares modulo $5$ are $0,1,4$.', why: 'The polynomial $x^2-2$ has no root modulo $5$. So $\\mathbb F_5[x]/(x^2-2)$ is a field with $25$ elements.' },
+          { goal: 'Take $p=5$. Find a fiber that is one point with a field of $25$ elements.', setup, check: () => (p() === 5 && k() === 'one') || now(), hint: 'The squares modulo $5$ are $0,1,4$.', why: 'The polynomials $x^2-2$ and $x^2-3$ have no root modulo $5$. So $\\mathbb F_5[x]/(x^2-a)$ is a field with $25$ elements for $a=2$ and $a=3$.' },
           { goal: 'Find a point that counts twice, with $p\\ne2$ and $a\\ne0$.', setup, check: () => (k() === 'double' && p() !== 2 && a() !== 0) || (k() === 'double' ? (p() === 2 ? '$p$ is $2$.' : '$a$ is $0$.') : now()), hint: 'Modulo $p$ the number $a$ must be $0$.', why: 'If $p$ divides $a$, the equation becomes $x^2=0$ modulo $p$.' },
           { goal: 'Take $p=2$. Find a fiber with two points.', setup, impossible: true, check: () => (p() !== 2 ? 'this is another prime.' : now()), why: 'Modulo $2$ we have $a^2=a$, so $x^2-a=(x-a)^2$. The two roots are always equal.' },
         ],
