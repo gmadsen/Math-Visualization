@@ -1,70 +1,40 @@
 {
   "topic": "spectral-methods-data",
   "title": "Spectral methods for massive data sets — SVD, PCA, PageRank, spectral clustering",
-  "helpers": "/* shared numerical helpers used by spectral-methods widgets */\nfunction smdMatVec(M, v){\n  const n = M.length, k = v.length;\n  const out = new Array(n).fill(0);\n  for(let i=0;i<n;i++){ let s=0; for(let j=0;j<k;j++) s += M[i][j]*v[j]; out[i]=s; }\n  return out;\n}\nfunction smdNorm(v){ let s=0; for(const x of v) s += x*x; return Math.sqrt(s); }\nfunction smdNormalize(v){ const n=smdNorm(v); if(n<1e-12) return v.slice(); return v.map(x=>x/n); }\nfunction smdDot(a,b){ let s=0; for(let i=0;i<a.length;i++) s+=a[i]*b[i]; return s; }\nfunction smdSub(a,b){ return a.map((x,i)=>x-b[i]); }\nfunction smdScale(a,s){ return a.map(x=>x*s); }\n/* Symmetric Jacobi eigendecomposition for small dense matrices. */\nfunction smdJacobi(A0, maxIter = 300){\n  const n = A0.length;\n  const A = A0.map(r=>r.slice());\n  const V = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1:0));\n  for(let iter=0; iter<maxIter; iter++){\n    let p=0,q=1,off=Math.abs(A[0][1]);\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      if(Math.abs(A[i][j])>off){ off=Math.abs(A[i][j]); p=i; q=j; }\n    }\n    if(off < 1e-11) break;\n    const app=A[p][p], aqq=A[q][q], apq=A[p][q];\n    const theta = (aqq - app)/(2*apq);\n    const t = (theta>=0? 1 : -1)/(Math.abs(theta) + Math.sqrt(theta*theta + 1));\n    const c = 1/Math.sqrt(1+t*t), s = t*c;\n    A[p][p] = app - t*apq;\n    A[q][q] = aqq + t*apq;\n    A[p][q] = 0; A[q][p] = 0;\n    for(let i=0;i<n;i++){\n      if(i!==p && i!==q){\n        const aip=A[i][p], aiq=A[i][q];\n        A[i][p] = c*aip - s*aiq; A[p][i] = A[i][p];\n        A[i][q] = s*aip + c*aiq; A[q][i] = A[i][q];\n      }\n    }\n    for(let i=0;i<n;i++){\n      const vip=V[i][p], viq=V[i][q];\n      V[i][p] = c*vip - s*viq;\n      V[i][q] = s*vip + c*viq;\n    }\n  }\n  const idx = Array.from({length:n},(_,i)=>i).sort((a,b)=>A[b][b]-A[a][a]); // descending\n  const eigs = idx.map(i=>A[i][i]);\n  const vecs = idx.map(i=>V.map(row=>row[i]));\n  return {eigs, vecs};\n}\n/* SVD of a small m×n matrix via eigendecomposition of A^T A. */\nfunction smdSvd(A){\n  const m=A.length, n=A[0].length;\n  // Build A^T A (n×n)\n  const AtA = Array.from({length:n},()=>new Array(n).fill(0));\n  for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n    let s=0; for(let k=0;k<m;k++) s += A[k][i]*A[k][j];\n    AtA[i][j]=s;\n  }\n  const {eigs, vecs} = smdJacobi(AtA);\n  const r = Math.min(m,n);\n  const S = new Array(r).fill(0);\n  for(let i=0;i<r;i++) S[i] = Math.sqrt(Math.max(eigs[i],0));\n  // V columns = vecs[i]\n  const V = vecs.slice(0,r);\n  // U columns = A V_i / σ_i\n  const U = [];\n  for(let i=0;i<r;i++){\n    const Av = smdMatVec(A, V[i]);\n    if(S[i] > 1e-10) U.push(Av.map(x=>x/S[i]));\n    else { const z = new Array(m).fill(0); z[i % m] = 1; U.push(z); }\n  }\n  return {U, S, V}; // U,V stored as arrays of column vectors\n}\nfunction smdSeed(seedRef){\n  // mulberry32 — small-state PRNG so the page is reproducible across reloads\n  return function(){\n    let t = (seedRef.s += 0x6D2B79F5)|0;\n    t = Math.imul(t ^ t>>>15, t | 1);\n    t ^= t + Math.imul(t ^ t>>>7, t | 61);\n    return ((t ^ t>>>14) >>> 0) / 4294967296;\n  };\n}\nfunction smdGauss(rng){\n  let u=0, v=0;\n  while(u<1e-12) u = rng();\n  v = rng();\n  return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Spectral methods for massive data sets</h1>\n  <p class=\"sub\">When a data matrix is too big to look at, its top few singular vectors usually are. SVD compresses, PCA denoises, the graph Laplacian clusters, PageRank ranks, and randomized projections shrink — five spectral moves that turn $n \\times n$ problems into $k \\times k$ ones with $k \\ll n$.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Spectral methods for data</h1>\n  <p class=\"sub\">A photo, a list of customers, the links of the whole internet: all of these are tables of numbers, often far too large to look at. This page shows how to split a table into layers, from the most important one to the least. With this one idea we compress pictures, find the main direction of a cloud of points, divide a network into groups, and rank web pages.</p>\n</section>",
   "sections": [
     {
       "id": "svd",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"svd\">\n<h2>1. The singular value decomposition</h2>\n\n<p>Every real $m\\times n$ matrix factors as</p>\n\n<p style=\"text-align:center\">$A \\;=\\; U \\Sigma V^{T} \\;=\\; \\sum_{i=1}^{r} \\sigma_i\\, u_i v_i^{T},$</p>\n\n<p>where $U\\in\\mathbb{R}^{m\\times m}$ and $V\\in\\mathbb{R}^{n\\times n}$ are orthogonal, $\\Sigma\\in\\mathbb{R}^{m\\times n}$ is \"diagonal\" with non-negative entries $\\sigma_1 \\ge \\sigma_2 \\ge \\cdots \\ge \\sigma_r > 0$ down its leading block, and $r = \\operatorname{rank} A$. The $\\sigma_i$ are the <strong>singular values</strong>; the columns of $U$ and $V$ are the <strong>left</strong> and <strong>right singular vectors</strong>. Geometrically, $A$ acts as <em>rotate by $V^T$, scale axis $i$ by $\\sigma_i$, rotate by $U$</em>: any linear map is three rigid moves and a stretch.</p>\n\n<p>The decomposition exists because $A^T A$ is symmetric positive semidefinite, so it diagonalises orthogonally: $A^T A = V\\,\\Sigma^T\\Sigma\\, V^T$ gives the right singular vectors and the squared singular values. Setting $u_i = A v_i / \\sigma_i$ for $\\sigma_i > 0$ extends to a full orthonormal basis of $\\mathbb{R}^m$. The image $\\operatorname{range}(A) = \\operatorname{span}(u_1,\\dots,u_r)$ and the kernel $\\operatorname{ker}(A) = \\operatorname{span}(v_{r+1},\\dots,v_n)$ are read off the columns.</p>\n\n<h3>Eckart–Young: optimal rank-$k$ approximation</h3>\n\n<p>The decomposition encodes how compressible $A$ is. Let $A_k = \\sum_{i=1}^{k}\\sigma_i u_i v_i^{T}$ be the truncation at rank $k$. Then</p>\n\n<p style=\"text-align:center\">$\\min_{\\operatorname{rank}(B)\\le k} \\|A - B\\|_{F}^{2} \\;=\\; \\|A - A_k\\|_{F}^{2} \\;=\\; \\sum_{i=k+1}^{r}\\sigma_i^{2},$</p>\n\n<p>and the same minimum (with norm replaced by $\\sigma_{k+1}$) holds in the operator $2$-norm. This is the <strong>Eckart–Young theorem</strong> (Frobenius and operator-2-norm cases); <strong>Mirsky's theorem</strong> (1960) extends optimality to <em>any</em> unitarily invariant norm, so the combined statement is often called Eckart–Young–Mirsky. The SVD is not just <em>a</em> low-rank approximation — among all rank-$\\le k$ matrices, it is <em>the</em> best one in every such norm. Tail singular values are the irreducible error you accept by truncating.</p>\n\n"
+          "html": "<section id=\"svd\">\n<h2>1. A picture in layers</h2>\n<p>Here is a small picture. It is the sum of four layers, and each layer is very simple: a column of numbers times a row of numbers. The most important layer is switched off. Which ones do you need to recognize the picture?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "data-planes",
           "params": {
-            "widgetId": "w-svd-rank",
-            "title": "SVD low-rank reconstruction",
-            "hint": "slide $k$ to drop singular values; watch the image fade",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "svd-k",
-                "label": "rank $k$: <span id=\"svd-kv\">8</span>",
-                "min": 1,
-                "max": 20,
-                "value": 8,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "button",
-                "id": "svd-pattern",
-                "text": "flip pattern"
-              }
-            ],
-            "svg": {
-              "id": "svd-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "SVD low-rank approximation of a small image"
-            },
-            "readout": {
-              "id": "svd-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const ksl=$('#svd-k'), kv=$('#svd-kv'), svg=$('#svd-svg'), out=$('#svd-out');\n  const flip=$('#svd-pattern');\n  const N=20;\n  let pattern = 0;\n  function buildImage(p){\n    const A = Array.from({length:N},()=>new Array(N).fill(0));\n    if(p===0){\n      // checkered cross — rank ~ 4 baseline\n      for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n        const cross = (Math.abs(i-N/2)<2 || Math.abs(j-N/2)<2) ? 1 : 0;\n        const check = ((((i>>2)+(j>>2))&1) ? 0.3 : 0.05);\n        A[i][j] = cross? 0.95 : check;\n      }\n    } else {\n      // gradient + noise — fuller spectrum\n      const seed = {s: 12345};\n      const rng = smdSeed(seed);\n      for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n        const g = (i+j)/(2*N);\n        A[i][j] = Math.max(0, Math.min(1, g + 0.15*(rng()-0.5)));\n      }\n    }\n    return A;\n  }\n  let A = buildImage(0);\n  let svd = smdSvd(A);\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = +ksl.value;\n    kv.textContent = k;\n    // reconstruct A_k\n    const Ak = Array.from({length:N},()=>new Array(N).fill(0));\n    for(let r=0;r<k;r++){\n      const sigma = svd.S[r];\n      const u = svd.U[r], v = svd.V[r];\n      for(let i=0;i<N;i++) for(let j=0;j<N;j++) Ak[i][j] += sigma*u[i]*v[j];\n    }\n    // draw two heatmaps\n    const cell = 12, ML = 40;\n    function heatmap(M, xoff, label){\n      const g = SVG('g',{});\n      svg.appendChild(g);\n      for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n        const v = Math.max(0, Math.min(1, M[i][j]));\n        const c = Math.round(255*v);\n        const rgb = `rgb(${c},${c},${c})`;\n        g.appendChild(SVG('rect',{x:xoff+j*cell,y:20+i*cell,width:cell,height:cell,fill:rgb}));\n      }\n      const t = SVG('text',{x:xoff + N*cell/2, y:15, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n      t.textContent = label;\n      svg.appendChild(t);\n    }\n    heatmap(A, ML, 'original');\n    heatmap(Ak, ML + N*cell + 60, `rank ${k}`);\n    // spectrum strip\n    const ystrip = 280;\n    const maxSigma = svd.S[0] || 1;\n    const barW = 28, barH = 30;\n    const xstart = ML + 20;\n    svg.appendChild(SVG('text',{x:xstart-6, y:ystrip-6, 'text-anchor':'end','font-size':11, fill:'var(--mute)'})).textContent = 'σᵢ:';\n    for(let i=0;i<svd.S.length;i++){\n      const h = barH * svd.S[i]/maxSigma;\n      const x = xstart + i*barW*0.9;\n      const colour = (i<k) ? 'var(--cyan)' : 'var(--line)';\n      svg.appendChild(SVG('rect',{x, y:ystrip - h, width:barW*0.7, height:h, fill:colour, opacity:0.85}));\n      if(i % 4 === 0){\n        const tt = SVG('text',{x:x+barW*0.35, y:ystrip+12, 'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n        tt.textContent = String(i+1);\n        svg.appendChild(tt);\n      }\n    }\n    // readout\n    let err = 0; for(let i=k;i<svd.S.length;i++) err += svd.S[i]*svd.S[i];\n    let total = 0; for(let i=0;i<svd.S.length;i++) total += svd.S[i]*svd.S[i];\n    const ratio = (total>0) ? err/total : 0;\n    out.textContent =\n      `k = ${k} of ${svd.S.length}\\n` +\n      `‖A − A_k‖²_F = Σᵢ>k σᵢ² = ${err.toFixed(3)}\\n` +\n      `relative tail energy = ${(100*ratio).toFixed(1)}%   (variance captured = ${(100*(1-ratio)).toFixed(1)}%)\\n` +\n      `σ₁ ${svd.S[0].toFixed(3)}    σ${k} ${svd.S[k-1].toFixed(3)}    σ${k+1} ${(svd.S[k]||0).toFixed(3)}`;\n  }\n  ksl.addEventListener('input', render);\n  flip.addEventListener('click', ()=>{\n    pattern = 1 - pattern;\n    A = buildImage(pattern);\n    svd = smdSvd(A);\n    render();\n  });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "We build a $20\\times 20$ greyscale \"image\" $A$ — either a checkered cross or a noisy gradient — and compute its SVD $A=U\\Sigma V^{T}$. The left panel is the original; the right is $A_k=\\sum_{i=1}^{k}\\sigma_i u_i v_i^{T}$. The bottom strip shows the singular-value spectrum; truncated values are dimmed. Frobenius error $\\|A-A_k\\|_F^2=\\sum_{i>k}\\sigma_i^2$."
+            "widgetId": "w-spec-layers",
+            "title": "Which layers matter?",
+            "hint": "tap the small pictures to switch layers on and off",
+            "figure": "layers"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-svd-rank"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Sense of scale.</strong> The full SVD costs $O(\\min(mn^2, m^2n))$ — punishing when $m=n=10^6$. But the <em>top $k$</em> singular vectors can be extracted by Krylov methods (Lanczos, ARPACK) in $O(k \\cdot \\mathrm{nnz}(A))$ time, and by randomized SVD (§6) in essentially $O(k\\cdot mn)$ for dense $A$. The economics of spectral methods rest on <em>never materialising the full decomposition</em>.</p></div>\n\n"
+          "html": "<p>A table with $m$ rows and $n$ columns is a matrix $A$. For a column $u$ and a column $v$ the product $uv^T$ is the matrix with the entries $u_iv_j$. All its rows are multiples of one row. We say that it has the <strong>rank</strong> $1$. The rank of a matrix is the smallest number of such layers that add up to it.</p>\n<div class=\"ok\"><strong>Theorem (singular value decomposition, SVD).</strong> Each real matrix $A\\ne0$ of rank $r$ can be written as <p style=\"text-align:center\">$\\displaystyle A=\\sum_{i=1}^r\\sigma_i\\,u_iv_i^T,\\qquad\\sigma_1\\ge\\sigma_2\\ge\\dots\\ge\\sigma_r\\gt0,$</p> where $u_1,\\dots,u_r$ have length $1$ and are orthogonal to each other, and so are $v_1,\\dots,v_r$. The numbers $\\sigma_i$ are called the <strong>singular values</strong>. They are determined by $A$.</div>\n<p><strong>Proof.</strong> The matrix $A^TA$ is symmetric. So there are orthogonal vectors $v_1,\\dots,v_n$ of length $1$ with $A^TAv_i=\\lambda_iv_i$. And $\\lambda_i=v_i^TA^TAv_i=\\|Av_i\\|^2\\ge0$. We sort them, and for $\\lambda_i\\gt0$ we put $\\sigma_i=\\sqrt{\\lambda_i}$ and $u_i=\\frac1{\\sigma_i}Av_i$. Then $u_i^Tu_j=\\frac{v_i^TA^TAv_j}{\\sigma_i\\sigma_j}=\\frac{\\lambda_jv_i^Tv_j}{\\sigma_i\\sigma_j}$. This is $1$ for $i=j$ and $0$ otherwise. Both sides of the formula send $v_j$ to $\\sigma_ju_j$, or to $0$ if $\\lambda_j=0$. So they are equal, and the number of the positive $\\lambda_j$ is the rank. $\\square$</p>\n<p><strong>Example.</strong> For $A=\\begin{pmatrix}3&0\\\\4&5\\end{pmatrix}$ we get $A^TA=\\begin{pmatrix}25&20\\\\20&25\\end{pmatrix}$ with the eigenvalues $45$ and $5$. So the singular values are $\\sqrt{45}\\approx6.71$ and $\\sqrt5\\approx2.24$. Their product is $15$, the determinant of $A$.</p>\n<h3>The best simple picture</h3>\n<p>For a matrix $B$ let $\\|B\\|_F^2$ be the sum of the squares of all its entries. For orthogonal layers these sums add up. So if we keep only the first $k$ layers, $A_k=\\sum_{i\\le k}\\sigma_iu_iv_i^T$, the error is</p>\n<p style=\"text-align:center\">$\\displaystyle \\|A-A_k\\|_F^2=\\sigma_{k+1}^2+\\dots+\\sigma_r^2.$</p>\n<div class=\"ok\"><strong>Theorem (Eckart and Young).</strong> No matrix of rank at most $k$ is nearer to $A$ than $A_k$: <p style=\"text-align:center\">$\\displaystyle \\|A-B\\|_F\\ge\\|A-A_k\\|_F\\quad\\text{if the rank of }B\\text{ is at most }k.$</p></div>\n<p><strong>Proof.</strong> <em>Step 1.</em> Let $B$ have rank at most $k$, and $k\\lt r$. The vectors $v_1,\\dots,v_{k+1}$ span a space of dimension $k+1$. So it contains a vector $x$ of length $1$ with $Bx=0$. Then $\\|(A-B)x\\|^2=\\|Ax\\|^2=\\sum_{i\\le k+1}\\sigma_i^2(v_i^Tx)^2\\ge\\sigma_{k+1}^2$. So the largest singular value of $A-B$ is at least $\\sigma_{k+1}$, because $\\sigma_1(M)$ is the largest value of $\\|Mx\\|$ for $\\|x\\|=1$.</p>\n<p><em>Step 2.</em> Let $C$ be the sum of the first $j-1$ layers of $A-B$. The largest singular value of $A-B-C$ is $\\sigma_j(A-B)$. But $B+C$ has rank at most $k+j-1$. By step 1, $\\sigma_j(A-B)\\ge\\sigma_{k+j}(A)$. We square and add over all $j$: $\\|A-B\\|_F^2\\ge\\sigma_{k+1}^2+\\sigma_{k+2}^2+\\dots$ $\\square$</p>\n<p><strong>What does one save?</strong> A photo with $1000\\times1000$ points has a million numbers. One layer needs $1000+1000+1=2001$. With $50$ layers one stores about $100\\,000$ numbers, a tenth. Often this is hard to tell from the original.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n    <li><a href=\"./linear-algebra.html#singular\">Singular values and directions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./compressed-sensing.html#beyond\">Compressed Sensing</a> · Low-rank matrices</div>\n    <div><a href=\"./spectral-methods-data.html#pca\">Spectral methods for massive data sets</a> · Principal component analysis</div>\n    <div><a href=\"./spectral-methods-data.html#randomized-svd\">Spectral methods for massive data sets</a> · Randomized SVD and Johnson–Lindenstrauss</div>\n    <div><a href=\"./spectral-methods-data.html#graph-laplacian\">Spectral methods for massive data sets</a> · The graph Laplacian</div>\n    <div><a href=\"./spectral-methods-data.html#nystrom\">Spectral methods for massive data sets</a> · The Nyström method</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -73,7 +43,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n    <li><a href=\"./linear-algebra.html#singular\">Singular values and directions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./compressed-sensing.html#beyond\">Compressed Sensing</a> · Low-rank matrices</div>\n    <div><a href=\"./spectral-methods-data.html#pca\">Spectral methods for massive data sets</a> · Principal component analysis</div>\n    <div><a href=\"./spectral-methods-data.html#randomized-svd\">Spectral methods for massive data sets</a> · Randomized SVD and Johnson–Lindenstrauss</div>\n    <div><a href=\"./spectral-methods-data.html#graph-laplacian\">Spectral methods for massive data sets</a> · The graph Laplacian</div>\n    <div><a href=\"./spectral-methods-data.html#nystrom\">Spectral methods for massive data sets</a> · The Nyström method</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -82,226 +72,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pca\">\n<h2>2. Principal component analysis</h2>\n\n<p>Given $n$ data points $x_1,\\dots,x_n \\in \\mathbb{R}^d$, stack them row-wise into $X\\in\\mathbb{R}^{n\\times d}$. <strong>Principal component analysis</strong> is a three-step recipe:</p>\n\n<ol>\n  <li><em>Center.</em> Subtract the column mean: $\\tilde X = X - \\mathbf{1}\\bar x^{T}$ where $\\bar x = \\tfrac1n \\sum_i x_i$.</li>\n  <li><em>Decompose.</em> Compute the SVD $\\tilde X = U\\Sigma V^{T}$ (or equivalently the eigendecomposition of the sample covariance $S = \\tfrac1n \\tilde X^{T}\\tilde X = V \\tfrac{1}{n}\\Sigma^{2} V^{T}$).</li>\n  <li><em>Project.</em> The first $k$ right singular vectors $v_1,\\dots,v_k$ are the <strong>principal directions</strong>; the $i$th row of $\\tilde X V_{:,1:k} = U_{:,1:k} \\Sigma_{1:k}$ is the embedding of $x_i$ in $\\mathbb{R}^k$.</li>\n</ol>\n\n<p>The $j$th principal component captures variance $\\sigma_j^{2}/n$, and by Eckart–Young the rank-$k$ projection is the variance-maximising orthogonal projection. The fraction $\\sum_{j\\le k}\\sigma_j^{2}\\;/\\;\\sum_{j\\le r}\\sigma_j^{2}$ is the <strong>variance explained</strong>; plotting it (or the singular values themselves) versus $k$ produces the <strong>scree plot</strong> — and the heuristic \"elbow\" $k^{*}$ at which the curve plateaus is the standard cutoff for how many components to keep.</p>\n\n"
+          "html": "<section id=\"pca\">\n<h2>2. The main direction of a cloud</h2>\n<p>Each customer of a shop is a point: one coordinate for each kind of product. With $100$ products we cannot draw this. We look for the direction in which the points differ most. In the plane one can do this by eye.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "data-planes",
           "params": {
-            "widgetId": "w-pca",
-            "title": "PCA on Gaussian blobs",
-            "hint": "tilt the cloud; watch principal axes track variance",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "pca-theta",
-                "label": "tilt $\\theta$: <span id=\"pca-thetav\">30°</span>",
-                "min": 0,
-                "max": 90,
-                "value": 30,
-                "format": "separate",
-                "step": 5
-              },
-              {
-                "type": "slider",
-                "id": "pca-stretch",
-                "label": "stretch $\\sigma_1/\\sigma_2$: <span id=\"pca-stretchv\">3.0</span>",
-                "min": "1.0",
-                "max": "6.0",
-                "value": "3.0",
-                "format": "separate",
-                "step": 0.2
-              },
-              {
-                "type": "button",
-                "id": "pca-resample",
-                "text": "resample"
-              }
-            ],
-            "svg": {
-              "id": "pca-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "PCA recovers the principal axes of a tilted Gaussian cloud"
-            },
-            "readout": {
-              "id": "pca-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const tsl=$('#pca-theta'), tv=$('#pca-thetav');\n  const ssl=$('#pca-stretch'), sv=$('#pca-stretchv');\n  const svg=$('#pca-svg'), out=$('#pca-out');\n  const resample=$('#pca-resample');\n  const N=200;\n  let seed = {s: 42};\n  function generate(theta, stretch){\n    const rng = smdSeed(seed);\n    const c = Math.cos(theta), s = Math.sin(theta);\n    const pts=[];\n    for(let i=0;i<N;i++){\n      const a = stretch*smdGauss(rng);\n      const b = (1.0)*smdGauss(rng);\n      // rotate (a,b) by theta\n      pts.push([c*a - s*b, s*a + c*b]);\n    }\n    return pts;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const theta = (+tsl.value) * Math.PI/180;\n    const stretch = +ssl.value;\n    tv.textContent = `${(+tsl.value).toFixed(0)}°`;\n    sv.textContent = stretch.toFixed(1);\n    const pts = generate(theta, stretch);\n    // center\n    let mx=0, my=0; for(const p of pts){ mx+=p[0]; my+=p[1]; }\n    mx/=N; my/=N;\n    const Xc = pts.map(p=>[p[0]-mx, p[1]-my]);\n    // 2×2 covariance\n    let s11=0,s12=0,s22=0;\n    for(const p of Xc){ s11+=p[0]*p[0]; s12+=p[0]*p[1]; s22+=p[1]*p[1]; }\n    s11/=N; s12/=N; s22/=N;\n    // eigendecomp of 2×2 symmetric\n    const {eigs, vecs} = smdJacobi([[s11,s12],[s12,s22]]);\n    // draw left panel — cloud + principal axes\n    const ML=40, MR=380, CY=160, scaleA = 32;\n    svg.appendChild(SVG('line',{x1:ML,y1:CY,x2:ML+280,y2:CY,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:ML+140,y1:CY-130,x2:ML+140,y2:CY+130,stroke:'var(--line)','stroke-width':0.8}));\n    const CX = ML+140;\n    for(const p of Xc){\n      svg.appendChild(SVG('circle',{cx:CX+scaleA*p[0],cy:CY-scaleA*p[1],r:2.2,fill:'var(--cyan)',opacity:0.55}));\n    }\n    // axes\n    const colors = ['var(--yellow)','var(--cyan)'];\n    for(let i=0;i<2;i++){\n      const v = vecs[i];\n      const L = 2.2*Math.sqrt(eigs[i]);\n      svg.appendChild(SVG('line',{\n        x1:CX-scaleA*L*v[0], y1:CY+scaleA*L*v[1],\n        x2:CX+scaleA*L*v[0], y2:CY-scaleA*L*v[1],\n        stroke:colors[i], 'stroke-width':2.5, opacity:0.85\n      }));\n    }\n    const lbl1 = SVG('text',{x:ML+10, y:30, 'font-size':12, fill:'var(--yellow)'});\n    lbl1.textContent = `PC1 (σ₁²=${eigs[0].toFixed(2)})`; svg.appendChild(lbl1);\n    const lbl2 = SVG('text',{x:ML+10, y:48, 'font-size':12, fill:'var(--cyan)'});\n    lbl2.textContent = `PC2 (σ₂²=${eigs[1].toFixed(2)})`; svg.appendChild(lbl2);\n    // right panel — rank-1 projection\n    const RX = 420;\n    svg.appendChild(SVG('line',{x1:RX,y1:CY,x2:RX+260,y2:CY,stroke:'var(--line)','stroke-width':0.8}));\n    const lbl3 = SVG('text',{x:RX+130, y:30, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    lbl3.textContent = 'projection onto PC1 (rank-1 embedding)';\n    svg.appendChild(lbl3);\n    for(const p of Xc){\n      const t = smdDot(p, vecs[0]);\n      svg.appendChild(SVG('circle',{cx:RX+130 + scaleA*t, cy:CY, r:2.2, fill:'var(--yellow)', opacity:0.7}));\n    }\n    // variance bar\n    const total = eigs[0]+eigs[1];\n    const frac = eigs[0]/total;\n    svg.appendChild(SVG('rect',{x:RX,y:CY+60,width:260,height:14,fill:'none',stroke:'var(--line)'}));\n    svg.appendChild(SVG('rect',{x:RX,y:CY+60,width:260*frac,height:14,fill:'var(--yellow)',opacity:0.7}));\n    const lblb = SVG('text',{x:RX+130, y:CY+92, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n    lblb.textContent = `variance captured by PC1: ${(100*frac).toFixed(1)}%`;\n    svg.appendChild(lblb);\n    out.textContent =\n      `θ = ${(+tsl.value).toFixed(0)}°,   σ₁/σ₂ = ${stretch.toFixed(1)}\\n` +\n      `recovered PC1 direction: (${vecs[0][0].toFixed(2)}, ${vecs[0][1].toFixed(2)})\\n` +\n      `expected:                 (${Math.cos(theta).toFixed(2)}, ${Math.sin(theta).toFixed(2)})\\n` +\n      `eigenvalues of S: λ₁=${eigs[0].toFixed(3)}, λ₂=${eigs[1].toFixed(3)} — explained variance ${(100*frac).toFixed(1)}% / ${(100*(1-frac)).toFixed(1)}%`;\n  }\n  tsl.addEventListener('input', render);\n  ssl.addEventListener('input', render);\n  resample.addEventListener('click', ()=>{ seed.s = (seed.s+101)|0; render(); });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "200 points $x_i\\in\\mathbb{R}^2$ drawn from a Gaussian with axes ratio $\\sigma_1/\\sigma_2$ tilted by $\\theta$. We center, compute the SVD, and overlay the two principal directions (yellow = largest variance, cyan = orthogonal). The right panel projects each $x_i$ onto the first principal axis only — exactly the rank-1 PCA embedding."
+            "widgetId": "w-spec-axis",
+            "title": "Turn the line",
+            "hint": "choose the angle of the line, and drag the green point",
+            "figure": "axis",
+            "controls": "<div class=\"row\"><label for=\"ax-a\">angle</label><input id=\"ax-a\" type=\"range\" min=\"0\" max=\"35\" step=\"1\" value=\"24\" aria-label=\"The angle of the line, from 0° to 175°\"><span id=\"ax-a-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-pca"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n  <p>The widget above steers the cloud through two sliders and a resample button — you move <em>parameters</em>, never a point. Now grab the points themselves. Twelve of them, and the sample covariance $S$, its eigenvectors $v_1, v_2$, and the variance split $\\lambda_1/(\\lambda_1+\\lambda_2)$ recompute on every move (here $\\lambda_1 \\ge \\lambda_2$ are the eigenvalues of $S$ — in the notation above, $\\lambda_j = \\sigma_j^2/n$). The dashed segments are the rank-1 reconstruction errors — their squared sum is exactly $n\\lambda_2$, the Eckart–Young residual. Stretch the cloud and watch $v_1$ lock on; squash it round and watch $v_1$ lose its grip — the $\\lambda_1 \\approx \\lambda_2$ instability behind both warnings below.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "draggable-points-2d",
-          "params": {
-            "widgetId": "w-pca-drag-data",
-            "svgId": "pca-drag-data-svg",
-            "outputId": "pca-drag-data-out",
-            "title": "Drag the data — the principal axes follow",
-            "hint": "drag the cyan points: the yellow axis is $v_1$ (half-length $2\\sqrt{\\lambda_1}$), the dashes are each point’s rank-1 residual; make the cloud round and $v_1$ becomes unstable — make it a line and it captures everything",
-            "svgTitle": "Twelve draggable data points whose sample-covariance eigenvectors, variance-explained split, and rank-1 residuals recompute live",
-            "viewBox": "0 0 640 370",
-            "svgWidth": 640,
-            "svgHeight": 370,
-            "points": [
-              {
-                "id": "d0",
-                "x": 90,
-                "y": 266,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 1"
-              },
-              {
-                "id": "d1",
-                "x": 138,
-                "y": 272,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 2"
-              },
-              {
-                "id": "d2",
-                "x": 159,
-                "y": 222,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 3"
-              },
-              {
-                "id": "d3",
-                "x": 210,
-                "y": 242,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 4"
-              },
-              {
-                "id": "d4",
-                "x": 232,
-                "y": 188,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 5"
-              },
-              {
-                "id": "d5",
-                "x": 281,
-                "y": 204,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 6"
-              },
-              {
-                "id": "d6",
-                "x": 300,
-                "y": 150,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 7"
-              },
-              {
-                "id": "d7",
-                "x": 358,
-                "y": 162,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 8"
-              },
-              {
-                "id": "d8",
-                "x": 379,
-                "y": 108,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 9"
-              },
-              {
-                "id": "d9",
-                "x": 430,
-                "y": 122,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 10"
-              },
-              {
-                "id": "d10",
-                "x": 447,
-                "y": 74,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 11"
-              },
-              {
-                "id": "d11",
-                "x": 501,
-                "y": 84,
-                "color": "var(--cyan)",
-                "minX": 30,
-                "maxX": 610,
-                "minY": 40,
-                "maxY": 330,
-                "name": "Data point 12"
-              }
-            ],
-            "bodyScript": "\n  function draw(){\n    G.innerHTML='';\n    G.appendChild(SVG('rect',{x:20,y:28,width:600,height:316,fill:'none',stroke:'var(--line)','stroke-width':1,opacity:0.5,'pointer-events':'none'}));\n    var n=pts.length, mx=0, my=0;\n    for(var i=0;i<n;i++){ mx+=pts[i].x; my+=pts[i].y; } mx/=n; my/=n;\n    var sxx=0, sxy=0, syy=0;\n    for(var j=0;j<n;j++){ var dx=pts[j].x-mx, dy=pts[j].y-my; sxx+=dx*dx; sxy+=dx*dy; syy+=dy*dy; }\n    sxx/=n; sxy/=n; syy/=n;\n    var tr=sxx+syy, disc=Math.sqrt((sxx-syy)*(sxx-syy)/4 + sxy*sxy);\n    var l1=tr/2+disc, l2=tr/2-disc;\n    if(l1<1e-9){ out.innerHTML='the cloud has collapsed to a point \\u2014 spread it out'; return; }\n    // first principal direction (pixel coords)\n    var th=0.5*Math.atan2(2*sxy, sxx-syy);\n    var v1=[Math.cos(th), Math.sin(th)], v2=[-v1[1], v1[0]];\n    // residual droplines: each point onto the v1 line through the mean\n    for(var k=0;k<n;k++){ var ddx=pts[k].x-mx, ddy=pts[k].y-my;\n      var t2=ddx*v1[0]+ddy*v1[1];\n      G.appendChild(SVG('line',{x1:pts[k].x,y1:pts[k].y,x2:mx+t2*v1[0],y2:my+t2*v1[1],stroke:'var(--mute)','stroke-width':1,'stroke-dasharray':'2 3',opacity:0.6,'pointer-events':'none'}));\n    }\n    function axis(v,lam,color,w2){ var L=2*Math.sqrt(lam);\n      G.appendChild(SVG('line',{x1:mx-L*v[0],y1:my-L*v[1],x2:mx+L*v[0],y2:my+L*v[1],stroke:color,'stroke-width':w2,'pointer-events':'none'})); }\n    axis(v2,l2,'var(--violet)',2);\n    axis(v1,l1,'var(--yellow)',3);\n    G.appendChild(SVG('circle',{cx:mx,cy:my,r:4,fill:'var(--ink)','pointer-events':'none'}));\n    var lg=SVG('text',{x:28,y:46,'font-size':11,fill:'var(--mute)','pointer-events':'none'});\n    lg.textContent='yellow: v\\u2081 (half-length 2\\u221a\\u03bb\\u2081) \\u00b7 violet: v\\u2082 \\u00b7 dashes: rank-1 residuals'; G.appendChild(lg);\n    var frac=l1/(l1+l2);\n    var deg=(-th*180/Math.PI); deg=((deg%180)+180)%180; if(deg>=179.5) deg=0; // math convention: y up\n    var verdict = frac>0.85 ? ' \\u00b7 <span class=\"ok\">one direction carries the story \\u2014 the rank-1 picture is faithful (Eckart\\u2013Young)</span>'\n                : frac<0.6 ? ' \\u00b7 <span class=\"bad\">nearly isotropic \\u2014 v\\u2081 is barely pinned down: nudge one point and watch it swing</span>'\n                : '';\n    out.innerHTML='v\\u2081 at '+deg.toFixed(0)+'\\u00b0 from horizontal \\u00b7 \\u03bb\\u2081/(\\u03bb\\u2081+\\u03bb\\u2082) = <b>'+(100*frac).toFixed(0)+'%</b> variance explained \\u00b7 rank-1 residual \\u2211\\u2016x\\u0303\\u1d62 \\u2212 proj\\u2016\\u00b2 = n\\u03bb\\u2082 = '+(n*l2).toFixed(0)+verdict;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pca-drag-data"
+          "html": "<p>Let $x_1,\\dots,x_n$ be the points. First we move the mean to $0$: $y_i=x_i-\\bar x$. For a direction $v$ of length $1$ the number $v^Ty_i$ says how far the point goes along $v$. The <strong>variance along</strong> $v$ is</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac1n\\sum_{i=1}^n(v^Ty_i)^2=v^TSv,\\qquad S=\\frac1n\\sum_{i=1}^ny_iy_i^T.$</p>\n<p>The matrix $S$ is called the <strong>covariance matrix</strong> of the points.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\lambda_1\\ge\\lambda_2\\ge\\dots$ be the eigenvalues of $S$ with orthogonal eigenvectors $v_1,v_2,\\dots$ of length $1$. The variance along $v$ is largest for $v=v_1$, and there it is $\\lambda_1$. Among the directions orthogonal to $v_1$ it is largest for $v_2$, and so on. The line through the mean with the direction $v_1$ also has the smallest sum of squared distances to the points.</div>\n<p><strong>Proof.</strong> Write $v=\\sum c_jv_j$ with $\\sum c_j^2=1$. Then $v^TSv=\\sum\\lambda_jc_j^2\\le\\lambda_1$, with equality for $v=v_1$. If $v$ is orthogonal to $v_1$, then $c_1=0$, and the same argument gives $\\lambda_2$. For the last claim: by the theorem of Pythagoras $\\|y_i\\|^2=(v^Ty_i)^2+(\\text{distance to the line})^2$. The sum of the left sides does not depend on $v$. So the largest variance along the line belongs to the smallest distances. $\\square$</p>\n<p>The directions $v_1,v_2,\\dots$ are called <strong>principal components</strong>, and the method is called principal component analysis (PCA). It is the SVD again: put the $y_i$ into the rows of a matrix $Y$. Then $S=\\frac1nY^TY$. So the principal components are the vectors $v_i$ of $Y$, and $\\lambda_i=\\frac{\\sigma_i^2}n$.</p>\n<p><strong>Example.</strong> Suppose that the eigenvalues are $6,\\,3,\\,0.7,\\,0.2,\\,0.1$, with the sum $10$. The first two directions carry $\\frac9{10}$ of the variance. So a flat drawing with these two shows $90\\,\\%$ of it.</p>\n<h3>Three warnings</h3>\n<ul>\n<li><strong>Units.</strong> If one measures a length in millimetres instead of metres, its variance becomes a million times larger, and it wins. So one often divides each coordinate by its standard deviation first.</li>\n<li><strong>Points far away.</strong> One wrong number can turn the main direction, as in the figure.</li>\n<li><strong>Noise.</strong> Pure noise also has a largest eigenvalue. With $n$ points in $d$ dimensions, all with independent coordinates of the variance $1$, one finds eigenvalues up to about $(1+\\sqrt{d/n})^2$. For $d=n$ this is $4$. Only what lies clearly above says something. See the page on <a href=\"./random-matrix-theory.html#mp\">random matrices</a>.</li>\n</ul>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>Two warnings that real practitioners learn the hard way:</p>\n\n<ul>\n  <li><strong>PCA is scale-sensitive.</strong> If the columns of $X$ have wildly different units (heights in metres, masses in grams), the biggest singular value comes from the noisiest variable. Always rescale features to comparable variance (the \"correlation matrix\" PCA) unless the units genuinely match.</li>\n  <li><strong>Variance captured is not signal captured.</strong> If the noise has higher variance than the signal — say, sensor jitter dominating a faint structural mode — PCA happily denoises in the wrong direction. The <a href=\"./random-matrix-theory.html#mp\">Marchenko–Pastur distribution</a> diagnoses this: any singular value inside the random-matrix bulk is consistent with noise and should be discarded.</li>\n</ul>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -310,7 +108,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -319,67 +121,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"graph-laplacian\">\n<h2>3. The graph Laplacian</h2>\n\n<p>Given a weighted undirected graph $G=(V,E,w)$ on $n$ vertices, define the <strong>degree matrix</strong> $D = \\operatorname{diag}(d_1,\\dots,d_n)$ with $d_i = \\sum_{j} w_{ij}$ and the <strong>adjacency matrix</strong> $A$ with $A_{ij}=w_{ij}$. The (combinatorial) <strong>Laplacian</strong> is</p>\n\n<p style=\"text-align:center\">$L \\;=\\; D - A.$</p>\n\n<p>$L$ is symmetric and positive semidefinite. The quadratic form $f^{T}Lf = \\sum_{ij\\in E} w_{ij}(f_i-f_j)^{2}$ is the <strong>Dirichlet energy</strong> — the discrete analogue of $\\int \\|\\nabla f\\|^{2}$. The spectrum $0 = \\lambda_1 \\le \\lambda_2 \\le \\cdots \\le \\lambda_n$ tells you:</p>\n\n<ul>\n  <li><strong>Components.</strong> $\\dim \\ker L$ = number of connected components of $G$. The kernel is spanned by indicator vectors of components.</li>\n  <li><strong>Algebraic connectivity.</strong> $\\lambda_2$, the second-smallest eigenvalue, is zero iff $G$ disconnects. Its eigenvector — the <strong>Fiedler vector</strong> — bisects $G$ by sign.</li>\n  <li><strong>Cluster count.</strong> If $\\lambda_2,\\dots,\\lambda_k$ are all small and $\\lambda_{k+1}$ is much larger, the graph behaves like $k$ weakly-connected pieces. This is the foundation of spectral clustering.</li>\n</ul>\n\n<p>Two normalised variants live in the literature. The <strong>symmetric normalised Laplacian</strong> $L_{\\mathrm{sym}} = D^{-1/2} L D^{-1/2} = I - D^{-1/2} A D^{-1/2}$ has eigenvalues in $[0,2]$, with $2$ achieved iff $G$ has a bipartite component. The <strong>random-walk Laplacian</strong> $L_{\\mathrm{rw}} = D^{-1}L = I - D^{-1}A$ is similar (not symmetric) but shares the same spectrum as $L_{\\mathrm{sym}}$ and connects directly to the simple random walk on $G$ — see §5.</p>\n\n"
+          "html": "<section id=\"graph-laplacian\">\n<h2>3. Calm functions on a network</h2>\n<p>Now the data are a network: people and their friendships, or places and roads. We give a number to each dot. We want connected dots to have similar numbers. All numbers equal would be too easy, so we ask for the sum $0$. How calm can the numbers be?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "data-planes",
           "params": {
-            "widgetId": "w-laplacian",
-            "title": "Laplacian eigenvalues vs. cluster structure",
-            "hint": "tune the inter-cluster bridge; watch $\\lambda_2,\\lambda_3$ split off",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lap-w",
-                "label": "bridge weight $\\varepsilon$: <span id=\"lap-wv\">0.10</span>",
-                "min": "0.00",
-                "max": "1.00",
-                "value": "0.10",
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "slider",
-                "id": "lap-K",
-                "label": "clusters $k$: <span id=\"lap-Kv\">3</span>",
-                "min": 2,
-                "max": 4,
-                "value": 3,
-                "format": "separate",
-                "step": 1
-              }
-            ],
-            "svg": {
-              "id": "lap-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Graph Laplacian spectrum reveals cluster count"
-            },
-            "readout": {
-              "id": "lap-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const wsl=$('#lap-w'), wv=$('#lap-wv'), Ksl=$('#lap-K'), Kv=$('#lap-Kv');\n  const svg=$('#lap-svg'), out=$('#lap-out');\n  function buildLaplacian(K, eps){\n    const sz = 4;\n    const n = K*sz;\n    const L = Array.from({length:n},()=>new Array(n).fill(0));\n    // intra-cluster cliques\n    for(let c=0;c<K;c++){\n      for(let i=0;i<sz;i++){\n        for(let j=i+1;j<sz;j++){\n          const a = c*sz+i, b = c*sz+j;\n          L[a][b] -= 1; L[b][a] -= 1;\n          L[a][a] += 1; L[b][b] += 1;\n        }\n      }\n    }\n    // inter-cluster bridges between vertex 0 of each pair of adjacent clusters\n    for(let c=0;c<K-1;c++){\n      const a = c*sz + 0, b = (c+1)*sz + 0;\n      L[a][b] -= eps; L[b][a] -= eps;\n      L[a][a] += eps; L[b][b] += eps;\n    }\n    return L;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const eps = +wsl.value, K = +Ksl.value;\n    wv.textContent = eps.toFixed(2); Kv.textContent = K;\n    const L = buildLaplacian(K, eps);\n    const n = L.length;\n    const {eigs, vecs} = smdJacobi(L);\n    // Jacobi returns descending — for Laplacian we want ascending\n    const order = eigs.map((_,i)=>i).sort((a,b)=>eigs[a]-eigs[b]);\n    const sortedEigs = order.map(i=>eigs[i]);\n    const sortedVecs = order.map(i=>vecs[i]);\n    const fiedler = sortedVecs[1]; // u_2\n    // ----- left panel: graph diagram -----\n    const ML=40, CX = 170, CY = 170, R = 95;\n    const clusterCenters = [];\n    for(let c=0;c<K;c++){\n      const a = 2*Math.PI*c/K - Math.PI/2;\n      clusterCenters.push([CX + R*Math.cos(a), CY + R*Math.sin(a)]);\n    }\n    const sz = 4;\n    const positions = [];\n    for(let c=0;c<K;c++){\n      const [cx,cy] = clusterCenters[c];\n      for(let i=0;i<sz;i++){\n        const a = 2*Math.PI*i/sz;\n        positions.push([cx + 22*Math.cos(a), cy + 22*Math.sin(a)]);\n      }\n    }\n    // intra-cluster edges\n    for(let c=0;c<K;c++){\n      for(let i=0;i<sz;i++) for(let j=i+1;j<sz;j++){\n        const a = c*sz+i, b = c*sz+j;\n        svg.appendChild(SVG('line',{x1:positions[a][0],y1:positions[a][1],x2:positions[b][0],y2:positions[b][1],stroke:'var(--line)','stroke-width':0.7,opacity:0.6}));\n      }\n    }\n    // inter-cluster\n    for(let c=0;c<K-1;c++){\n      const a = c*sz, b = (c+1)*sz;\n      svg.appendChild(SVG('line',{x1:positions[a][0],y1:positions[a][1],x2:positions[b][0],y2:positions[b][1],stroke:'var(--pink)','stroke-width':0.5+1.5*eps,opacity:0.8}));\n    }\n    // nodes coloured by sign of Fiedler vector\n    for(let i=0;i<n;i++){\n      const fill = fiedler[i] >= 0 ? 'var(--yellow)' : 'var(--cyan)';\n      svg.appendChild(SVG('circle',{cx:positions[i][0],cy:positions[i][1],r:5.5,fill,stroke:'var(--bg)','stroke-width':1.2}));\n    }\n    const lbl = SVG('text',{x:ML+10, y:30, 'font-size':12, fill:'var(--mute)'});\n    lbl.textContent = 'vertex colour = sign of Fiedler vector u₂';\n    svg.appendChild(lbl);\n    // ----- right panel: spectrum -----\n    const RX = 380, RY = 60, RW = 300, RH = 200;\n    svg.appendChild(SVG('line',{x1:RX,y1:RY+RH,x2:RX+RW,y2:RY+RH,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:RX,y1:RY,x2:RX,y2:RY+RH,stroke:'var(--line)','stroke-width':0.8}));\n    const NSHOW = Math.min(8, sortedEigs.length);\n    const maxE = sortedEigs[NSHOW-1] + 0.5;\n    for(let i=0;i<NSHOW;i++){\n      const x = RX + 18 + i*((RW-30)/NSHOW);\n      const y = RY + RH - (RH-10)*sortedEigs[i]/maxE;\n      const w = (RW-30)/NSHOW * 0.55;\n      const colour = (i < K) ? 'var(--cyan)' : 'var(--yellow)';\n      svg.appendChild(SVG('rect',{x, y: Math.min(y, RY+RH), width:w, height:Math.abs(RY+RH-y), fill:colour, opacity:0.78}));\n      const lbl1 = SVG('text',{x:x+w/2, y:RY+RH+14, 'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n      lbl1.textContent = `λ_${i+1}`;\n      svg.appendChild(lbl1);\n    }\n    const tlbl = SVG('text',{x:RX+RW/2, y:RY-6, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    tlbl.textContent = 'bottom 8 eigenvalues of L';\n    svg.appendChild(tlbl);\n    // readout\n    const gap = sortedEigs[K] - sortedEigs[K-1];\n    out.textContent =\n      `K = ${K} clusters, ε = ${eps.toFixed(2)} bridge weight\\n` +\n      `bottom eigenvalues: ${sortedEigs.slice(0,Math.min(5,n)).map(e=>e.toFixed(3)).join(', ')}\\n` +\n      `cluster-revealing gap λ_${K+1} − λ_${K} = ${gap.toFixed(3)} (large gap ⇒ exactly K clusters)\\n` +\n      `Fiedler vector u₂: ranges [${Math.min(...fiedler).toFixed(2)}, ${Math.max(...fiedler).toFixed(2)}] across ${n} vertices.`;\n  }\n  wsl.addEventListener('input', render);\n  Ksl.addEventListener('input', render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "$k$ cliques of $4$ vertices each, joined by single edges of weight $\\varepsilon$. Inside-cluster edges have weight $1$. Left: the graph, vertices coloured by the sign of $u_2$ (the Fiedler vector). Right: the bottom $8$ eigenvalues of $L$. As $\\varepsilon\\to 0$, the bottom $k$ eigenvalues collapse to $0$."
+            "widgetId": "w-spec-calm",
+            "title": "Six numbers",
+            "hint": "drag the dots up and down",
+            "figure": "calm"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-laplacian"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Let the network have the dots $1,\\dots,n$. A line between $i$ and $j$ has a weight $w_{ij}=w_{ji}\\gt0$, and $w_{ij}=0$ means that there is no line. The <strong>degree</strong> of $i$ is $d_i=\\sum_jw_{ij}$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>Laplacian</strong> of the network is the matrix $L=D-W$, where $W=(w_{ij})$ and $D$ has the degrees on the diagonal and $0$ elsewhere. So $(Lf)_i=\\sum_jw_{ij}(f_i-f_j)$.</div>\n<p>It compares each dot with its neighbours. The energy of the figure is <p style=\"text-align:center\">$\\displaystyle f^TLf=\\sum_{\\text{lines }ij}w_{ij}(f_i-f_j)^2.$</p> To check this, note that $f_i\\cdot w_{ij}(f_i-f_j)+f_j\\cdot w_{ij}(f_j-f_i)=w_{ij}(f_i-f_j)^2$ for each line.</p>\n<p>So $L$ has no negative eigenvalue. We number them from below: $0=\\lambda_1\\le\\lambda_2\\le\\dots\\le\\lambda_n$. The vector with all entries $1$ has the energy $0$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> (1) The eigenvalue $0$ appears as often as the network has connected parts. (2) The number $\\lambda_2$ is the smallest value of the quotient <p style=\"text-align:center\">$\\displaystyle \\frac{f^TLf}{f^Tf}\\qquad\\text{for }f\\ne0\\text{ with }\\sum f_i=0.$</p></div>\n<p><strong>Proof.</strong> (1) $Lf=0$ means that the energy is $0$, so $f$ has the same value at the two ends of each line. Then $f$ is constant on each connected part, and one can choose the value for each part freely. (2) Write $f$ with orthogonal eigenvectors of length $1$. The first one is constant, so $\\sum f_i=0$ says that its factor is $0$. Then $f^TLf=\\sum_{j\\ge2}\\lambda_jc_j^2\\ge\\lambda_2\\sum_{j\\ge2}c_j^2=\\lambda_2f^Tf$, with equality for the second eigenvector. $\\square$</p>\n<p><strong>Example.</strong> For the two triangles with a bridge we try $f=(1,1,a,-a,-1,-1)$. At the first dot $(Lf)_1=2-1-a=1-a$. So the eigenvalue must be $\\lambda=1-a$. At the third dot $(Lf)_3=3a-1-1+a=4a-2$, and this must be $(1-a)a$. So $a^2+3a-2=0$, $a=\\frac{-3+\\sqrt{17}}2\\approx0.56$ and $\\lambda_2=\\frac{5-\\sqrt{17}}2\\approx0.438$.</p>\n<p>If $\\lambda_2$ is small, one can almost cut the network into two parts. The signs of the second eigenvector say where. If three eigenvalues are close to $0$ and the fourth is much larger, the network has three loosely connected parts. More on this is on the page on <a href=\"./spectral-graph-theory.html\">spectral graph theory</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Adjacency, degree, and the Laplacian</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-methods-data.html#pagerank\">Spectral methods for massive data sets</a> · PageRank</div>\n    <div><a href=\"./spectral-methods-data.html#spectral-clustering\">Spectral methods for massive data sets</a> · Spectral clustering (Ng–Jordan–Weiss)</div>\n    <div><a href=\"./spectral-methods-data.html#nystrom\">Spectral methods for massive data sets</a> · The Nyström method</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -388,7 +156,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Adjacency, degree, and the Laplacian</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./spectral-methods-data.html#pagerank\">Spectral methods for massive data sets</a> · PageRank</div>\n    <div><a href=\"./spectral-methods-data.html#spectral-clustering\">Spectral methods for massive data sets</a> · Spectral clustering (Ng–Jordan–Weiss)</div>\n    <div><a href=\"./spectral-methods-data.html#nystrom\">Spectral methods for massive data sets</a> · The Nyström method</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -397,68 +185,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectral-clustering\">\n<h2>4. Spectral clustering</h2>\n\n<p>If a graph has $k$ near-components, the bottom $k$ eigenvectors of $L$ are \"nearly piecewise constant\" on those components. The <strong>Ng–Jordan–Weiss algorithm</strong> turns that observation into a clustering recipe:</p>\n\n<ol>\n  <li>Compute $L_{\\mathrm{sym}} = I - D^{-1/2} A D^{-1/2}$.</li>\n  <li>Take the bottom $k$ eigenvectors $u_1,\\dots,u_k$ and stack as columns of $U\\in\\mathbb{R}^{n\\times k}$.</li>\n  <li>Row-normalise to unit length: $\\tilde U_{i\\cdot} = U_{i\\cdot}/\\|U_{i\\cdot}\\|$.</li>\n  <li>Run $k$-means on the rows of $\\tilde U$.</li>\n</ol>\n\n<p>Each vertex becomes a point on $S^{k-1}$ inside $\\mathbb{R}^k$, and vertices in the same near-component land near each other. The reason it works is a <em>relaxation</em> story: the discrete <strong>normalised cut</strong> problem</p>\n\n<p style=\"text-align:center\">$\\min_{S\\subset V} \\;\\mathrm{Ncut}(S, \\bar S) \\;=\\; \\frac{w(S, \\bar S)}{\\operatorname{vol}(S)} + \\frac{w(S, \\bar S)}{\\operatorname{vol}(\\bar S)}$</p>\n\n<p>is NP-hard, but its <em>continuous relaxation</em> — drop the discreteness of the volume-weighted indicator $f_i \\in \\{\\sqrt{\\operatorname{vol}(\\bar S)/\\operatorname{vol}(S)}, -\\sqrt{\\operatorname{vol}(S)/\\operatorname{vol}(\\bar S)}\\}$ and allow $f$ to range over $\\mathbb{R}^n$ — is exactly the eigenvalue problem $L_{\\mathrm{sym}} u = \\lambda u$. (The simpler $\\pm 1$ relaxation belongs instead to RatioCut + unnormalised $L$.) The bottom $k$ eigenvectors are the relaxed optima; $k$-means in the embedded space is one way to project back to a real partition.</p>\n\n<p>The quantitative half is <strong>Cheeger's inequality</strong>: for the second eigenvalue $\\lambda_2$ of $L_{\\mathrm{sym}}$,</p>\n\n<p style=\"text-align:center\">$\\frac{\\lambda_2}{2} \\;\\le\\; h(G) \\;\\le\\; \\sqrt{2\\lambda_2}.$</p>\n\n<p>The <strong>conductance</strong> $h(G) = \\min_S w(S,\\bar S)/\\min(\\operatorname{vol}(S),\\operatorname{vol}(\\bar S))$ measures how \"bottlenecked\" the graph is. The bound says: small $\\lambda_2$ guarantees a small cut exists, and the proof's upper-bound construction — the <strong>spectral sweep cut</strong> — is a <em>quadratic</em> ($O(\\sqrt{h_{\\mathrm{OPT}}})$) approximation algorithm for sparsest cut: the bounds $\\lambda_2/2 \\le h \\le \\sqrt{2\\lambda_2}$ themselves rule out a constant-factor guarantee. Constant-factor / $O(\\log n)$ approximations require LP/SDP rounding (Leighton–Rao, Arora–Rao–Vazirani). The same machinery generalises to higher $\\lambda_k$ via <strong>higher-order Cheeger inequalities</strong> (Lee–Oveis-Gharan–Trevisan 2014).</p>\n\n"
+          "html": "<section id=\"spectral-clustering\">\n<h2>4. Finding groups</h2>\n<p>We have points and want to divide them into groups. A simple method is this: choose two centres, and give each point to the nearer one. Then move each centre to the mean of its group, and repeat. This is called <strong>$k$-means</strong>, here with $k=2$. It fails for some data, wherever the centres are.</p>\n<p>The second method builds a network first. Two points with the distance $d$ get the weight $e^{-d^2/(2w^2)}$. So near points are strongly connected, and $w$ says what “near” means. Then it uses a calm function on this network.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "data-planes",
           "params": {
-            "widgetId": "w-cluster",
-            "title": "Spectral embedding of a 3-blob graph",
-            "hint": "raise the cross density: at what point does $k$-means stop finding the blocks, and what has happened to the eigenvalue gap?",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "cl-pin",
-                "label": "inner edge density: <span id=\"cl-pinv\">0.65</span>",
-                "min": "0.20",
-                "max": 0.95,
-                "value": 0.65,
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "slider",
-                "id": "cl-pout",
-                "label": "cross edge density: <span id=\"cl-poutv\">0.05</span>",
-                "min": "0.00",
-                "max": "0.50",
-                "value": 0.05,
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "button",
-                "id": "cl-resample",
-                "text": "resample"
-              }
-            ],
-            "svg": {
-              "id": "cl-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Spectral clustering of a stochastic block model"
-            },
-            "readout": {
-              "id": "cl-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const pinSl=$('#cl-pin'), pinV=$('#cl-pinv');\n  const poutSl=$('#cl-pout'), poutV=$('#cl-poutv');\n  const svg=$('#cl-svg'), out=$('#cl-out');\n  const resample = $('#cl-resample');\n  const K = 3, sz = 8;\n  const n = K*sz;\n  let seed = {s: 7};\n  function sampleGraph(pin, pout){\n    const rng = smdSeed(seed);\n    const A = Array.from({length:n},()=>new Array(n).fill(0));\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      const sameBlock = Math.floor(i/sz)===Math.floor(j/sz);\n      const p = sameBlock? pin : pout;\n      if(rng() < p){ A[i][j]=1; A[j][i]=1; }\n    }\n    return A;\n  }\n  function buildLaplacian(A){\n    const L = Array.from({length:n},()=>new Array(n).fill(0));\n    const d = new Array(n).fill(0);\n    for(let i=0;i<n;i++) for(let j=0;j<n;j++) d[i]+=A[i][j];\n    for(let i=0;i<n;i++){\n      for(let j=0;j<n;j++) L[i][j] = (i===j ? 1 : 0) - ( (d[i]>0 && d[j]>0) ? A[i][j]/Math.sqrt(d[i]*d[j]) : 0 );\n    }\n    return L;\n  }\n  // Fixed positions by planted block (each block on its own small circle); the edges play no part.\n  function blockLayout(){\n    const pos = [];\n    for(let c=0;c<K;c++){\n      const a = 2*Math.PI*c/K - Math.PI/2;\n      const cx = 170 + 70*Math.cos(a), cy = 160 + 70*Math.sin(a);\n      for(let i=0;i<sz;i++){\n        const aa = 2*Math.PI*i/sz;\n        pos.push([cx + 30*Math.cos(aa), cy + 30*Math.sin(aa)]);\n      }\n    }\n    return pos;\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const pin = +pinSl.value, pout = +poutSl.value;\n    pinV.textContent = pin.toFixed(2); poutV.textContent = pout.toFixed(2);\n    const A = sampleGraph(pin, pout);\n    const Lsym = buildLaplacian(A);\n    // 24×24 needs up to about a thousand rotations; the default 300 stops short.\n    const {eigs, vecs} = smdJacobi(Lsym, 20000);\n    const order = eigs.map((_,i)=>i).sort((a,b)=>eigs[a]-eigs[b]);\n    let u1 = vecs[order[0]]; const u2 = vecs[order[1]], u3 = vecs[order[2]];\n    if(u1.reduce((a,x)=>a+x,0) < 0) u1 = u1.map(x=>-x);\n    // row-normalise [u₁ u₂ u₃]: each vertex becomes a point of the unit sphere (an isolated vertex, whose row is zero, stays at the origin)\n    const emb = [];\n    for(let i=0;i<n;i++){\n      const r = Math.hypot(u1[i], u2[i], u3[i]);\n      emb.push(r > 1e-9 ? [u1[i]/r, u2[i]/r, u3[i]/r] : [0,0,0]);\n    }\n    // ----- left panel -----\n    const pos = blockLayout();\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(A[i][j]){\n      const sameBlock = Math.floor(i/sz)===Math.floor(j/sz);\n      svg.appendChild(SVG('line',{x1:pos[i][0],y1:pos[i][1],x2:pos[j][0],y2:pos[j][1],stroke:sameBlock?'var(--line)':'var(--pink)','stroke-width':sameBlock?0.6:0.9,opacity:0.7}));\n    }\n    const palette = ['var(--yellow)','var(--cyan)','var(--green)'];\n    for(let i=0;i<n;i++){\n      svg.appendChild(SVG('circle',{cx:pos[i][0],cy:pos[i][1],r:5.5,fill:palette[Math.floor(i/sz)],stroke:'var(--bg)','stroke-width':1.2}));\n    }\n    const lbl = SVG('text',{x:50, y:30, 'font-size':12, fill:'var(--mute)'}); lbl.textContent='SBM graph, placed and coloured by planted block'; svg.appendChild(lbl);\n    // ----- right panel: 2D embedding -----\n    const RX = 420, CY = 160, scl = 110;\n    svg.appendChild(SVG('line',{x1:RX,y1:CY,x2:RX+260,y2:CY,stroke:'var(--line)','stroke-width':0.6}));\n    svg.appendChild(SVG('line',{x1:RX+130,y1:CY-130,x2:RX+130,y2:CY+130,stroke:'var(--line)','stroke-width':0.6}));\n    svg.appendChild(SVG('circle',{cx:RX+130,cy:CY,r:scl,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 3','stroke-width':0.6}));\n    for(let i=0;i<n;i++){\n      svg.appendChild(SVG('circle',{cx:RX+130 + scl*emb[i][1], cy:CY - scl*emb[i][2], r:4, fill:palette[Math.floor(i/sz)], opacity:0.9}));\n    }\n    const lbl2 = SVG('text',{x:RX+130, y:30, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    lbl2.textContent='rows on the unit sphere, seen along the ũ₁ axis'; svg.appendChild(lbl2);\n    // k-means (k = 3) on the embedded points: farthest-point seeding from every vertex in turn,\n    // Lloyd iterations, keep the labelling with the lowest within-cluster sum of squares.\n    function kmeans(P){\n      const d2 = (a,b) => a.reduce((t,x,j)=>t+(x-b[j])**2, 0);\n      let best = null, bestCost = Infinity;\n      for(let s0=0;s0<n;s0++){\n        const C = [P[s0].slice()];\n        while(C.length < K){\n          let far = 0, fd = -1;\n          for(let i=0;i<n;i++){ const dd = Math.min(...C.map(c=>d2(P[i],c))); if(dd > fd){ fd = dd; far = i; } }\n          C.push(P[far].slice());\n        }\n        let lab = [];\n        for(let it=0;it<50;it++){\n          lab = P.map(p=>{ let b=0, bd=Infinity; C.forEach((c,k)=>{ const dd=d2(p,c); if(dd<bd){ bd=dd; b=k; } }); return b; });\n          for(let k=0;k<K;k++){\n            const m = P.filter((_,i)=>lab[i]===k);\n            if(m.length) C[k] = [0,1,2].map(j=>m.reduce((a,p)=>a+p[j],0)/m.length);\n          }\n        }\n        const cost = P.reduce((a,p,i)=>a + d2(p, C[lab[i]]), 0);\n        if(cost < bestCost - 1e-12){ bestCost = cost; best = lab; }\n      }\n      return best;\n    }\n    const lab = kmeans(emb);\n    // vertices whose k-means cluster is their planted block, under the best of the 3! matchings\n    const perms = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];\n    const agree = Math.max(...perms.map(pm => lab.filter((c,i)=>pm[c]===Math.floor(i/sz)).length));\n    setMathHTML(out,\n      `$k$-means puts ${agree} of ${n} vertices with their planted block.\\n` +\n      `Gap after the third eigenvalue: $\\\\lambda_4 - \\\\lambda_3 = ${eigs[order[3]].toFixed(3)} - ${eigs[order[2]].toFixed(3)} = ${(eigs[order[3]]-eigs[order[2]]).toFixed(3)}$`);\n  }\n  pinSl.addEventListener('input', render);\n  poutSl.addEventListener('input', render);\n  resample.addEventListener('click', ()=>{ seed.s = (seed.s + 13)|0; render(); });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "A stochastic block model: $3\\times 8 = 24$ vertices, edges within a block sampled with probability $p_{\\mathrm{in}}$ and across blocks with probability $p_{\\mathrm{out}}$. Left: the graph, each vertex placed and coloured by its planted block, not by the edges, so the picture looks clustered at every density; the pink cross-block edges show how mixed the graph really is. Right: the recipe above with $k=3$. Each vertex is its row of $[u_1\\,u_2\\,u_3]$ scaled to unit length, a point on a sphere, drawn looking down the $\\tilde u_1$ axis so that the figure shows $(\\tilde u_2, \\tilde u_3)$; the dashed circle is the sphere's outline. When $p_{\\mathrm{in}}$ is well above $p_{\\mathrm{out}}$ the blocks land in three separate clumps. A vertex with no edges has a zero row and is drawn at the centre."
+            "widgetId": "w-spec-groups",
+            "title": "A middle and a ring",
+            "hint": "choose the method; drag the centres, or choose the width $w$",
+            "figure": "groups",
+            "controls": "<div class=\"row\" id=\"gp-m\" role=\"group\" aria-label=\"Choose the method\"><button type=\"button\" data-v=\"two\">two centres</button><button type=\"button\" data-v=\"net\">network</button></div><div class=\"row\"><label for=\"gp-w\">$w$</label><input id=\"gp-w\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"4\" aria-label=\"The width for the network, six steps from 0.3 to 1.5\"><span id=\"gp-w-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-cluster"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<h3>Which cut is good?</h3>\n<p>We want to divide the dots into two groups $S$ and $T$ such that little weight goes from one to the other. Let $\\mathrm{cut}(S,T)$ be the sum of the weights between them. If we make only this small, we often get a group with a single dot. So we also want both groups to be large. The size of a group is the sum of its degrees, $\\mathrm{vol}(S)=\\sum_{i\\in S}d_i$. We look for the smallest</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathrm{Ncut}(S,T)=\\mathrm{cut}(S,T)\\left(\\frac1{\\mathrm{vol}(S)}+\\frac1{\\mathrm{vol}(T)}\\right).$</p>\n<p>To find the best division exactly is NP-hard. But there is a good way round.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f_i=\\frac1{\\mathrm{vol}(S)}$ on $S$ and $f_i=-\\frac1{\\mathrm{vol}(T)}$ on $T$. Then $\\sum_id_if_i=0$ and <p style=\"text-align:center\">$\\displaystyle \\frac{f^TLf}{\\sum_id_if_i^2}=\\mathrm{Ncut}(S,T).$</p></div>\n<p><strong>Proof.</strong> The sum $\\sum d_if_i$ is $\\frac{\\mathrm{vol}(S)}{\\mathrm{vol}(S)}-\\frac{\\mathrm{vol}(T)}{\\mathrm{vol}(T)}=0$. Put $c=\\frac1{\\mathrm{vol}(S)}+\\frac1{\\mathrm{vol}(T)}$. Only the lines between the groups have an energy, each $w_{ij}c^2$. So the numerator is $\\mathrm{cut}(S,T)\\,c^2$. The denominator is $\\frac{\\mathrm{vol}(S)}{\\mathrm{vol}(S)^2}+\\frac{\\mathrm{vol}(T)}{\\mathrm{vol}(T)^2}=c$. $\\square$</p>\n<p>So the best cut is the calmest function with <em>only two values</em>. Now we allow <em>all</em> functions with $\\sum d_if_i=0$. Then the problem becomes easy: the best $f$ is the second eigenvector of $Lf=\\lambda Df$. We compute it, and divide the dots by its sign. This is what the network method in the figure does. Its $\\lambda_2$ is at most the smallest $\\mathrm{Ncut}$.</p>\n<p><strong>For $k$ groups</strong> one takes $k$ eigenvectors with the smallest eigenvalues. Each dot becomes a point with $k$ coordinates, and there $k$-means works well. This is called <strong>spectral clustering</strong>. A. Ng, M. Jordan and Y. Weiss described a version in 2001 that also scales each of these points to the length $1$.</p>\n<p><strong>How good is the cut?</strong> The easier problem can miss the best cut. Take $w=0.9$ in the figure. The cut between ring and middle has $\\mathrm{Ncut}\\approx0.41$, but the signs of $f$ give another cut with $\\mathrm{Ncut}\\approx0.66$. Still, there is a guarantee.</p>\n<p>Let $h$ be the smallest value of $\\frac{\\mathrm{cut}(S,T)}{\\mathrm{min}(\\mathrm{vol}(S),\\mathrm{vol}(T))}$. The <a href=\"./spectral-graph-theory.html#cheeger\">inequality of Cheeger</a> says $\\frac{\\lambda_2}2\\le h\\le\\sqrt{2\\lambda_2}$. If one sorts the dots by $f$ and tries all $n-1$ places to cut, the best of these cuts has the value at most $\\sqrt{2\\lambda_2}$.</p>\n<p><strong>What can go wrong.</strong> The width $w$ matters a lot, as you have seen. Too large, and everything is connected. Too small, and the network falls into many pieces. There is no rule that always works.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#cheeger\">Cheeger's inequality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -467,7 +221,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#cheeger\">Cheeger's inequality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -476,68 +242,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pagerank\">\n<h2>5. PageRank</h2>\n\n<p>Brin and Page's 1998 ranking algorithm imagined a \"random surfer\" who at each step follows an outgoing link uniformly at random — or, with probability $1-\\alpha$, teleports to a random page chosen uniformly from the web. The stationary distribution of this Markov chain is what we call <strong>PageRank</strong>. Concretely, given a directed graph with adjacency $A$, let $P$ be the column-stochastic transition matrix ($P_{ij} = A_{ji}/d^{\\mathrm{out}}_j$, with sinks restarted to the uniform distribution). The <strong>PageRank vector</strong> $r$ solves</p>\n\n<p style=\"text-align:center\">$r \\;=\\; \\alpha\\, P r \\;+\\; (1-\\alpha)\\, \\tfrac{1}{n}\\mathbf{1},$</p>\n\n<p>where $\\alpha\\approx 0.85$ is the <strong>damping factor</strong>. Equivalently, $r$ is the dominant eigenvector of the perturbed matrix $G_\\alpha = \\alpha P + (1-\\alpha)\\tfrac{1}{n}\\mathbf{1}\\mathbf{1}^{T}$. The teleportation $(1-\\alpha)/n$ rank-one term guarantees $G_\\alpha$ is <em>irreducible</em> and <em>aperiodic</em>, so Perron–Frobenius applies and the stationary distribution is unique, positive on every vertex, and reached from any starting distribution by <strong>power iteration</strong>:</p>\n\n<p style=\"text-align:center\">$r^{(t+1)} \\;=\\; \\alpha\\, P\\, r^{(t)} \\;+\\; (1-\\alpha)\\,\\tfrac{1}{n}\\mathbf{1}.$</p>\n\n<p>The convergence rate is geometric in the second eigenvalue of $G_\\alpha$, which is at most $\\alpha$ — so $\\alpha=0.85$ delivers $\\sim 50$ iterations for $10^{-6}$ accuracy regardless of graph size. That is the engineering miracle that made PageRank ship: the spectral gap of the teleportation perturbation does not degrade with $n$.</p>\n\n"
+          "html": "<section id=\"pagerank\">\n<h2>5. Which page is important?</h2>\n<p>A search finds a million pages with the word you want. Which one should come first? Counting the links to a page is easy to cheat. The idea of S. Brin and L. Page (1998) was: a page is important if important pages link to it. This sounds circular. But think of a visitor who clicks on random links for a very long time. The rank of a page is the share of time that the visitor spends there.</p>\n<p>One rule is added. With the probability $\\alpha$ the visitor follows a random link of the page, all with the same chance. Otherwise the visitor jumps to any page of the whole network by chance. From a page without links the visitor always jumps.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "data-planes",
           "params": {
-            "widgetId": "w-pagerank",
-            "title": "Power iteration converges to PageRank",
-            "hint": "step the iteration; watch the bars settle to the stationary distribution",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "pr-alpha",
-                "label": "damping $\\alpha$: <span id=\"pr-alphav\">0.85</span>",
-                "min": "0.40",
-                "max": 0.99,
-                "value": 0.85,
-                "format": "separate",
-                "step": 0.01
-              },
-              {
-                "type": "button",
-                "id": "pr-step",
-                "text": "step"
-              },
-              {
-                "type": "button",
-                "id": "pr-run",
-                "text": "run 50"
-              },
-              {
-                "type": "button",
-                "id": "pr-reset",
-                "text": "reset"
-              }
-            ],
-            "svg": {
-              "id": "pr-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "PageRank power iteration on a 7-node directed graph"
-            },
-            "readout": {
-              "id": "pr-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const asl=$('#pr-alpha'), av=$('#pr-alphav');\n  const stepBtn=$('#pr-step'), runBtn=$('#pr-run'), resetBtn=$('#pr-reset');\n  const svg=$('#pr-svg'), out=$('#pr-out');\n  // 7-node directed graph\n  const N=7;\n  const edges = [\n    [0,1],[0,2],[0,3],\n    [1,2],[1,4],\n    [2,0],[2,3],\n    [3,4],[3,5],[3,6],\n    [4,5],\n    [5,3],\n    [6,3],[6,0]\n  ];\n  const positions = [\n    [140,80],[230,40],[300,140],[170,180],[260,230],[110,250],[60,160]\n  ];\n  // column-stochastic P: P[i][j] = prob of jumping from j to i\n  function buildP(){\n    const P = Array.from({length:N},()=>new Array(N).fill(0));\n    const out = new Array(N).fill(0);\n    for(const [u,v] of edges) out[u]++;\n    for(const [u,v] of edges){\n      P[v][u] = 1/out[u];\n    }\n    // dangling — node with no outgoing: replace col by uniform\n    for(let j=0;j<N;j++) if(out[j]===0) for(let i=0;i<N;i++) P[i][j] = 1/N;\n    return P;\n  }\n  const P = buildP();\n  let r = new Array(N).fill(1/N);\n  let iter = 0;\n  function iterate(){\n    const alpha = +asl.value;\n    const Pr = smdMatVec(P, r);\n    const next = new Array(N);\n    for(let i=0;i<N;i++) next[i] = alpha*Pr[i] + (1-alpha)/N;\n    // normalise (mostly unnecessary, but guards against drift)\n    let s=0; for(const x of next) s+=x;\n    for(let i=0;i<N;i++) next[i] /= s;\n    const delta = Math.max(...next.map((x,i)=>Math.abs(x-r[i])));\n    r = next;\n    iter++;\n    return delta;\n  }\n  function render(delta){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    av.textContent = (+asl.value).toFixed(2);\n    // left panel\n    ensureArrow(svg, 'pr-arrow', 'var(--line)');\n    for(const [u,v] of edges){\n      const x1=positions[u][0], y1=positions[u][1];\n      const x2=positions[v][0], y2=positions[v][1];\n      const dx=x2-x1, dy=y2-y1, L=Math.hypot(dx,dy)||1;\n      const ux=dx/L, uy=dy/L;\n      const sx=x1 + 12*ux, sy=y1 + 12*uy;\n      const ex=x2 - 12*ux, ey=y2 - 12*uy;\n      svg.appendChild(SVG('path',{d:`M${sx} ${sy} L ${ex} ${ey}`,fill:'none',stroke:'var(--line)','stroke-width':1,'marker-end':'url(#pr-arrow)'}));\n    }\n    const maxR = Math.max(...r);\n    for(let i=0;i<N;i++){\n      const rad = 8 + 22*r[i]/maxR;\n      svg.appendChild(SVG('circle',{cx:positions[i][0],cy:positions[i][1],r:rad,fill:'var(--cyan)','fill-opacity':0.25,stroke:'var(--cyan)','stroke-width':1.5}));\n      const t = SVG('text',{x:positions[i][0],y:positions[i][1]+4,'text-anchor':'middle','font-size':12,fill:'var(--ink)','font-weight':600});\n      t.textContent = String(i);\n      svg.appendChild(t);\n    }\n    // right panel — bars\n    const RX = 380, RY = 40, RW = 300, RH = 200;\n    svg.appendChild(SVG('line',{x1:RX,y1:RY+RH,x2:RX+RW,y2:RY+RH,stroke:'var(--line)','stroke-width':0.8}));\n    const barW = (RW-20)/N;\n    for(let i=0;i<N;i++){\n      const h = (RH-8) * r[i]/Math.max(maxR, 0.5);\n      const x = RX + 10 + i*barW;\n      svg.appendChild(SVG('rect',{x,y:RY+RH-h,width:barW*0.7,height:h,fill:'var(--yellow)',opacity:0.85}));\n      const t = SVG('text',{x:x+barW*0.35,y:RY+RH+14,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = String(i);\n      svg.appendChild(t);\n    }\n    const tlbl = SVG('text',{x:RX+RW/2,y:RY-6,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    tlbl.textContent = `rank distribution after t=${iter} iterations`;\n    svg.appendChild(tlbl);\n    out.textContent =\n      `α = ${(+asl.value).toFixed(2)}    iteration t = ${iter}\\n` +\n      `r = [${r.map(x=>x.toFixed(3)).join(', ')}]\\n` +\n      `‖r^(t+1) − r^(t)‖∞ = ${(delta===undefined?'(initial)':delta.toExponential(2))}\\n` +\n      'top ranks: ' + Array.from(r.keys()).sort((a,b)=>r[b]-r[a]).slice(0,3).map(i=>`#${i}(${r[i].toFixed(3)})`).join('  ');\n  }\n  stepBtn.addEventListener('click', ()=>{ const d = iterate(); render(d); });\n  runBtn.addEventListener('click', ()=>{\n    let d=0; for(let i=0;i<50;i++) d=iterate(); render(d);\n  });\n  resetBtn.addEventListener('click', ()=>{ r = new Array(N).fill(1/N); iter=0; render(); });\n  asl.addEventListener('input', ()=>render());\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "Seven nodes, hand-picked directed edges. Nodes 0 and 3 are link hubs. Left: graph (edge width and node size = current rank). Right: rank distribution as a bar chart, updated at every iteration. Compare $\\alpha=0.85$ (default) with $\\alpha\\to 1$ (slow) and $\\alpha=0.5$ (heavy teleport, ranks flatten)."
+            "widgetId": "w-spec-surf",
+            "title": "Your own page",
+            "hint": "choose the links of your page $E$, and the probability $\\alpha$",
+            "figure": "surf",
+            "controls": "<div class=\"row\"><label for=\"su-a\">$\\alpha$</label><input id=\"su-a\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The probability to follow a link: 0, 0.5, 0.85 or 1\"><span id=\"su-a-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-pagerank"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>PageRank's deep relative is the <strong>personalised PageRank</strong>, where the uniform teleport $\\tfrac{1}{n}\\mathbf{1}$ is replaced by a \"preference\" distribution $v$ supported near a user's interests. The same eigenvalue equation $r = \\alpha P r + (1-\\alpha) v$ then ranks pages by personalised reachability — and approximate personalised PageRank powers a surprising amount of modern recommendation infrastructure and local graph clustering (Andersen–Chung–Lang 2006). The <strong>PageRank vector</strong> is the discrete analogue of the heat kernel: it spreads mass from the seed at rate $\\alpha$ with restart rate $1-\\alpha$.</p>\n\n"
+          "html": "<p>Let $P_{ij}$ be the probability to go from the page $j$ to the page $i$ by a link. For a page $j$ without links we put $P_{ij}=\\frac1n$. Then each column of $P$ has the sum $1$. The ranks $r_1,\\dots,r_n$ must satisfy</p>\n<p style=\"text-align:center\">$\\displaystyle r=\\alpha Pr+\\frac{1-\\alpha}n\\begin{pmatrix}1\\\\\\vdots\\\\1\\end{pmatrix},\\qquad r_1+\\dots+r_n=1.$</p>\n<div class=\"ok\"><strong>Theorem.</strong> For $0\\le\\alpha\\lt1$ there is exactly one solution, and all its entries are at least $\\frac{1-\\alpha}n$. If we start with any probabilities $r^{(0)}$ and use the right side again and again, then <p style=\"text-align:center\">$\\displaystyle \\sum_i\\bigl|r^{(t)}_i-r_i\\bigr|\\le2\\alpha^t.$</p></div>\n<p><strong>Proof.</strong> Let $F(r)$ be the right side, and $|x|$ the sum of the absolute values. The columns of $P$ have the sum $1$ and no negative entry. So $|Px|\\le\\sum_{i,j}P_{ij}|x_j|=|x|$, and $|F(r)-F(s)|=\\alpha|P(r-s)|\\le\\alpha|r-s|$. The map $F$ makes distances smaller by the factor $\\alpha$. So it has exactly one fixed point, and the distance to it after $t$ steps is at most $\\alpha^t$ times the first one, which is at most $2$. And all entries of $F(r)$ are at least $\\frac{1-\\alpha}n$. $\\square$</p>\n<p>The number of pages does not appear in the error. With $\\alpha=0.85$, after $100$ steps the error is below $2\\cdot0.85^{100}\\approx2\\cdot10^{-7}$, for five pages and for five billion. And each step only runs once through all links. This made the method practical.</p>\n<p><strong>Example.</strong> Two pages, $A$ links to $B$, and $B$ only to itself. With $\\alpha=0.85$ we get $r_A=0.075$, because nobody links to $A$, and so $r_B=0.925$. With $\\alpha=1$ all visitors end in $B$ and stay there, and $A$ has the rank $0$. The jumps avoid such traps.</p>\n<p><strong>In words of section 1.</strong> The vector $r$ is an eigenvector for the eigenvalue $1$ of the matrix $\\alpha P+\\frac{1-\\alpha}nJ$, where $J$ has only ones. To apply a matrix again and again until only the largest eigenvalue is left is called <strong>power iteration</strong>. If the visitor does not jump to any page but only to your favourite ones, one gets a personal ranking.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./random-walks-and-mixing.html#markov\">Markov chains and transition matrices</a></li>\n    <li><a href=\"./random-walks-and-mixing.html#stationary\">Stationary distributions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -546,7 +278,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./random-walks-and-mixing.html#markov\">Markov chains and transition matrices</a></li>\n    <li><a href=\"./random-walks-and-mixing.html#stationary\">Stationary distributions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -555,58 +299,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"randomized-svd\">\n<h2>6. Randomized SVD and Johnson–Lindenstrauss</h2>\n\n<p>Computing the top $k$ singular vectors of an $n\\times n$ dense matrix by Lanczos takes $O(kn^{2})$ flops — already painful at $n=10^{5}$. The <strong>randomized SVD</strong> (Halko–Martinsson–Tropp 2011) does it in a single dense matrix-matrix product plus a tiny SVD, with provable error bounds:</p>\n\n<ol>\n  <li>Draw $\\Omega\\in\\mathbb{R}^{n\\times (k+p)}$ with i.i.d. $\\mathcal{N}(0,1)$ entries, where $p\\ge 5$ is a small \"oversampling\" parameter.</li>\n  <li>Compute $Y = A\\,\\Omega$. The columns of $Y$ span an approximate basis for the dominant subspace of $A$.</li>\n  <li>QR-decompose $Y = QR$. Then $Q\\in\\mathbb{R}^{m\\times (k+p)}$ has orthonormal columns and $A \\approx QQ^{T} A$.</li>\n  <li>Compute the small SVD $Q^{T}A = \\hat U\\hat\\Sigma V^{T}$ and set $U = Q\\hat U$.</li>\n</ol>\n\n<p>The error obeys $\\mathbb{E}\\,\\|A - QQ^{T}A\\|_{F}^{2} \\;\\le\\; \\Bigl(1 + \\tfrac{k}{p-1}\\Bigr) \\sum_{i>k}\\sigma_i^{2}$ — only a small constant worse than Eckart–Young, and the total flop count is dominated by the single $A\\,\\Omega$ multiplication. The reason it works is that a random $k$-dim subspace of $\\mathbb{R}^n$ has, with high probability, large overlap with any fixed $k$-dim subspace — so $\\Omega$'s columns almost surely sit transverse to $\\operatorname{ker}(A) + (\\text{tail singular directions})$.</p>\n\n<h3>The Johnson–Lindenstrauss lemma</h3>\n\n<p>The same kind of random-projection magic is the engine of all distance-preserving sketches. The <strong>Johnson–Lindenstrauss lemma</strong>: for any $n$ points $x_1,\\dots,x_n\\in\\mathbb{R}^d$ and any $\\varepsilon\\in(0,1)$, if $k \\;\\ge\\; \\tfrac{8\\log n}{\\varepsilon^{2}}$ and $\\Pi\\in\\mathbb{R}^{k\\times d}$ has i.i.d. $\\mathcal{N}(0,1/k)$ entries, then with probability $\\ge 1-1/n$,</p>\n\n<p style=\"text-align:center\">$(1-\\varepsilon)\\,\\|x_i - x_j\\|^{2} \\;\\le\\; \\|\\Pi x_i - \\Pi x_j\\|^{2} \\;\\le\\; (1+\\varepsilon)\\,\\|x_i - x_j\\|^{2} \\quad \\text{for all } i,j.$</p>\n\n<p>The target dimension $k$ is independent of the original $d$ — only the number of points $n$ matters. This is the high-dimensional concentration story (cf. <a href=\"./high-dimensional-geometry.html#jl\">high-dimensional geometry</a>): pairwise distances are stable under random rotations into $\\sim\\log n$ dimensions. Any algorithm that depends only on pairwise distances — nearest-neighbour search, $k$-means, MDS — can be applied to the sketch $\\Pi x_i$ instead of $x_i$ with logarithmic dimension blowup.</p>\n\n"
+          "html": "<section id=\"randomized-svd\">\n<h2>6. Faster with random numbers</h2>\n<p>To compute all layers of a matrix with $n$ rows and $n$ columns takes about $n^3$ steps. For $n$ equal to a million this is $10^{18}$. But we want only the first few layers. Here chance helps.</p>\n<p>Take a vector $g$ with random normal entries. Then $Ag=\\sum_i\\sigma_i(v_i^Tg)\\,u_i$ is a random mixture of the vectors $u_i$. The ones with a large $\\sigma_i$ get a large weight. So a few such mixtures should lie close to the space of the most important $u_i$. In the figure we take $l$ mixtures and see how much of the matrix they cannot describe. There are two lists of singular values: the fast one is $1,\\frac12,\\frac14,\\dots$, the slow one is $1,\\frac1{\\sqrt2},\\frac1{\\sqrt3},\\dots$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "data-planes",
           "params": {
-            "widgetId": "w-jl",
-            "title": "Johnson–Lindenstrauss distance preservation",
-            "hint": "slide target dimension $k$; watch distortion shrink",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "jl-k",
-                "label": "target dim $k$: <span id=\"jl-kv\">12</span>",
-                "min": 2,
-                "max": 80,
-                "value": 12,
-                "format": "separate",
-                "step": 2
-              },
-              {
-                "type": "button",
-                "id": "jl-resample",
-                "text": "resample $\\Pi$"
-              }
-            ],
-            "svg": {
-              "id": "jl-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Johnson–Lindenstrauss distance preservation under random projection"
-            },
-            "readout": {
-              "id": "jl-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const ksl=$('#jl-k'), kv=$('#jl-kv'), resample=$('#jl-resample');\n  const svg=$('#jl-svg'), out=$('#jl-out');\n  const n = 40, d = 200;\n  let seedPts = {s: 1001};\n  let seedPi = {s: 2002};\n  let pts;\n  function genPoints(){\n    const rng = smdSeed(seedPts);\n    pts = [];\n    for(let i=0;i<n;i++){\n      const v = new Array(d);\n      for(let j=0;j<d;j++) v[j] = smdGauss(rng);\n      pts.push(v);\n    }\n  }\n  genPoints();\n  function project(k){\n    const rng = smdSeed(seedPi);\n    const Pi = Array.from({length:k},()=>{\n      const row = new Array(d);\n      for(let j=0;j<d;j++) row[j] = smdGauss(rng)/Math.sqrt(k);\n      return row;\n    });\n    return pts.map(x => smdMatVec(Pi, x));\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const k = +ksl.value;\n    kv.textContent = k;\n    const proj = project(k);\n    // collect (d_orig, d_proj) pairs\n    const pairs = [];\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      const a = smdNorm(smdSub(pts[i], pts[j]));\n      const b = smdNorm(smdSub(proj[i], proj[j]));\n      pairs.push([a,b]);\n    }\n    // bounds\n    let dmax = 0; for(const p of pairs){ if(p[0]>dmax) dmax=p[0]; if(p[1]>dmax) dmax=p[1]; }\n    dmax *= 1.05;\n    const ML=80, MR=480, MT=30, MB=50, W=400, H=240;\n    // axes\n    svg.appendChild(SVG('line',{x1:ML,y1:MT+H,x2:ML+W,y2:MT+H,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:ML,y1:MT,x2:ML,y2:MT+H,stroke:'var(--line)','stroke-width':0.8}));\n    // 45° line\n    svg.appendChild(SVG('line',{x1:ML,y1:MT+H,x2:ML+W,y2:MT,stroke:'var(--yellow)','stroke-width':1,'stroke-dasharray':'4 3'}));\n    // ε envelope\n    const eps = Math.sqrt(8*Math.log(n)/k);\n    const epsR = Math.sqrt(Math.max(0, 1+eps)), epsL = Math.sqrt(Math.max(0, 1-eps));\n    for(const sign of [+1,-1]){\n      const fac = sign>0? epsR : epsL;\n      svg.appendChild(SVG('line',{x1:ML,y1:MT+H,x2:ML+W,y2:MT+H - W*fac, stroke:'var(--line)','stroke-width':0.8,'stroke-dasharray':'2 3'}));\n    }\n    // data\n    for(const [a,b] of pairs){\n      const x = ML + W*a/dmax, y = MT+H - H*b/dmax;\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:2.4,fill:'var(--cyan)',opacity:0.55}));\n    }\n    // axis labels\n    svg.appendChild(SVG('text',{x:ML+W/2,y:MT+H+30,'text-anchor':'middle','font-size':12,fill:'var(--mute)'})).textContent='original ‖xᵢ − xⱼ‖';\n    const yl = SVG('text',{x:ML-50,y:MT+H/2,'font-size':12,fill:'var(--mute)','transform':`rotate(-90 ${ML-50} ${MT+H/2})`}); yl.textContent='projected ‖Π xᵢ − Π xⱼ‖'; svg.appendChild(yl);\n    // distortion stats\n    const ratios = pairs.map(p=>p[1]/p[0]);\n    const distortion = Math.max(...ratios.map(r=>Math.abs(r-1)));\n    out.textContent =\n      `n = ${n}, d = ${d}, k = ${k}\\n` +\n      `JL guarantee: ε = √(8 log n / k) = ${eps.toFixed(3)}\\n` +\n      `worst observed distortion |‖Πx_i−Πx_j‖/‖x_i−x_j‖ − 1| = ${distortion.toFixed(3)}\\n` +\n      `mean ratio = ${(ratios.reduce((a,b)=>a+b,0)/ratios.length).toFixed(3)} (1 is perfect)`;\n  }\n  ksl.addEventListener('input', render);\n  resample.addEventListener('click', ()=>{ seedPi.s = (seedPi.s + 19)|0; render(); });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "$n=40$ random points in $\\mathbb{R}^{200}$. We project to $\\mathbb{R}^{k}$ via $\\Pi\\in\\mathbb{R}^{k\\times 200}$ Gaussian and plot, for each of the $\\binom{40}{2}$ pairs, the original distance $\\|x_i-x_j\\|$ versus the projected distance $\\|\\Pi x_i - \\Pi x_j\\|$. The 45° line is perfect preservation; the dashed envelope is the $\\pm\\varepsilon$ band for $\\varepsilon=\\sqrt{8\\log n / k}$."
+            "widgetId": "w-spec-sketch",
+            "title": "Random mixtures",
+            "hint": "choose the list and the number $l$ of mixtures, and take new random numbers",
+            "figure": "sketch",
+            "controls": "<div class=\"row\" id=\"sk-f\" role=\"group\" aria-label=\"How do the singular values fall?\"><button type=\"button\" data-v=\"fast\">fast</button><button type=\"button\" data-v=\"slow\">slowly</button></div><div class=\"row\"><label for=\"sk-l\">$l$</label><input id=\"sk-l\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The number of mixtures, from 1 to 8\"><span id=\"sk-l-v\" class=\"small\"></span></div><div class=\"row\" id=\"sk-go\" role=\"group\" aria-label=\"Take new random numbers\"><button type=\"button\" data-v=\"new\">new random numbers</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-jl"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Randomized SVD ≈ JL applied to columns.</strong> The randomized SVD's first step — $Y = A\\,\\Omega$ — is exactly a JL sketch of the column space of $A$. The reason both schemes work is the same concentration phenomenon: in high dimensions a random Gaussian almost surely sits well-aligned with any fixed low-dimensional subspace.</p></div>\n\n"
+          "html": "<div class=\"ok\"><strong>Method (randomized SVD).</strong> (1) Choose a matrix $G$ with $n$ rows and $l$ columns of independent normal numbers. (2) Compute $AG$. (3) Find orthogonal vectors of length $1$ that span the same space, and put them into the columns of $Q$. (4) Compute the SVD of the small matrix $Q^TA$, which has only $l$ rows. If $Q^TA=\\sum\\sigma_i\\hat u_iv_i^T$, then $\\sum\\sigma_i(Q\\hat u_i)v_i^T=QQ^TA$ is an approximation of $A$.</div>\n<p>One takes a few columns more than one needs: $l=k+p$. N. Halko, P.-G. Martinsson and J. Tropp proved in 2011 that for $p\\ge2$ the mean error satisfies</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb E\\,\\|A-QQ^TA\\|_F^2\\le\\Bigl(1+\\frac k{p-1}\\Bigr)\\sum_{i\\gt k}\\sigma_i^2.$</p>\n<p>The sum is the error of the best matrix of rank $k$. <strong>Example:</strong> for $k=10$ layers and $p=11$ extra columns the factor is $2$. So with $21$ random mixtures one is on average at most twice as far off, in the squares, as the best $10$ layers.</p>\n<p>The large matrix $A$ is used only twice, in steps (2) and (4). This matters if it does not fit into the memory of the computer.</p>\n<h3>Distances survive</h3>\n<p>There is a related fact. Take $N$ points with a huge number of coordinates and multiply them by a random matrix with $l$ rows and independent normal entries of the variance $\\frac1l$. By the <a href=\"./high-dimensional-geometry.html#jl\">lemma of Johnson and Lindenstrauss</a>, all distances between the points change by at most a factor between $1-\\varepsilon$ and $1+\\varepsilon$, with a large probability, if $l$ is a constant times $\\frac{\\log N}{\\varepsilon^2}$. The old number of coordinates does not appear. So for all methods that use only distances, such as $k$-means, one can work with the small points.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./high-dimensional-geometry.html#jl\">Johnson–Lindenstrauss</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -615,7 +335,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./high-dimensional-geometry.html#jl\">Johnson–Lindenstrauss</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -624,64 +356,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"nystrom\">\n<h2>7. The Nyström method</h2>\n\n<p>The last spectral move is for kernel methods. Given a positive semidefinite kernel $K\\in\\mathbb{R}^{n\\times n}$ (Gaussian kernel, polynomial kernel, graph diffusion kernel, ...) that you want to use for SVM, kernel PCA, or Gaussian-process regression, the explicit matrix is unaffordable at $n=10^{6}$. The <strong>Nyström approximation</strong>: pick $m \\ll n$ \"landmarks\" $i_1,\\dots,i_m$, build the small blocks</p>\n\n<p style=\"text-align:center\">$K_{mm} = K_{[i_1\\cdots i_m],[i_1\\cdots i_m]} \\;\\in\\;\\mathbb{R}^{m\\times m}, \\qquad K_{nm} = K_{[1\\cdots n],[i_1\\cdots i_m]} \\;\\in\\;\\mathbb{R}^{n\\times m},$</p>\n\n<p>and approximate the full kernel by</p>\n\n<p style=\"text-align:center\">$K \\;\\approx\\; \\tilde K \\;=\\; K_{nm}\\, K_{mm}^{+}\\, K_{nm}^{T},$</p>\n\n<p>where $K_{mm}^{+}$ is the Moore–Penrose pseudoinverse. Storage drops from $O(n^{2})$ to $O(nm)$ and computing $\\tilde K v$ costs $O(nm + m^{2})$ instead of $O(n^{2})$. Equivalently: read off the eigendecomposition $K_{mm} = U_m\\Lambda_m U_m^{T}$ and extend each landmark eigenvector $u^{(m)}_\\ell$ to a full-length eigenvector $\\tilde u_\\ell = \\tfrac{1}{\\lambda_\\ell} K_{nm} u^{(m)}_\\ell$ — these solve $\\tilde K \\tilde u_\\ell = \\lambda_\\ell^{(\\tilde K)} \\tilde u_\\ell$ with $\\lambda_\\ell^{(\\tilde K)} = (n/m)\\lambda_\\ell$ (an implicit $n/m$ rescaling, equivalent to working with the symmetric form $K_{mm}^{-1/2} K_{nm}^T K_{nm} K_{mm}^{-1/2}$). The (rescaled) eigenvalues of $\\tilde K$ approximate those of $K$; the eigenvectors are the natural <em>out-of-sample extension</em> from the landmark set to the full data.</p>\n\n<p>How well does it work? When the kernel is smooth (decays fast in feature space) and the landmarks are picked by <strong>leverage-score sampling</strong> rather than uniformly, $m = O(k\\log k / \\varepsilon^{2})$ landmarks suffice to approximate the top-$k$ eigendecomposition to relative error $\\varepsilon$ (Drineas–Mahoney 2005; Alaoui–Mahoney 2015). The landmark-selection step is itself a spectral task — leverage scores are diagonal entries of a projection onto the dominant subspace.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-nystrom",
-            "title": "Nyström approximation of a Gaussian kernel",
-            "hint": "slide $m$ landmarks; watch eigenvalues lock in",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "ny-m",
-                "label": "landmarks $m$: <span id=\"ny-mv\">10</span>",
-                "min": 2,
-                "max": 40,
-                "value": 10,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "slider",
-                "id": "ny-bw",
-                "label": "bandwidth $\\gamma$: <span id=\"ny-bwv\">0.50</span>",
-                "min": "0.10",
-                "max": "2.00",
-                "value": "0.50",
-                "format": "separate",
-                "step": 0.05
-              },
-              {
-                "type": "button",
-                "id": "ny-resample",
-                "text": "resample"
-              }
-            ],
-            "svg": {
-              "id": "ny-svg",
-              "viewBox": "0 0 720 320",
-              "width": 720,
-              "height": 320,
-              "title": "Nyström approximation of a Gaussian kernel matrix"
-            },
-            "readout": {
-              "id": "ny-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const msl=$('#ny-m'), mv=$('#ny-mv');\n  const bsl=$('#ny-bw'), bv=$('#ny-bwv');\n  const svg=$('#ny-svg'), out=$('#ny-out');\n  const resample=$('#ny-resample');\n  const N=60;\n  let seedPts = {s: 333};\n  let pts;\n  function gen(){\n    const rng = smdSeed(seedPts);\n    pts = [];\n    for(let i=0;i<N;i++) pts.push(-2 + 4*rng());\n    pts.sort((a,b)=>a-b);\n  }\n  gen();\n  function buildK(gam){\n    const K = Array.from({length:N},()=>new Array(N).fill(0));\n    for(let i=0;i<N;i++) for(let j=0;j<N;j++){\n      const d = pts[i]-pts[j];\n      K[i][j] = Math.exp(-gam*d*d);\n    }\n    return K;\n  }\n  function nystrom(K, m){\n    // uniform landmark selection\n    const idx = [];\n    for(let i=0;i<m;i++) idx.push(Math.floor((i+0.5)*N/m));\n    const Kmm = Array.from({length:m},(_,a)=>Array.from({length:m},(_,b)=>K[idx[a]][idx[b]]));\n    const Knm = Array.from({length:N},(_,a)=>Array.from({length:m},(_,b)=>K[a][idx[b]]));\n    // pseudoinverse of Kmm via Jacobi\n    const {eigs:em, vecs:vm} = smdJacobi(Kmm);\n    const Kmm_pinv = Array.from({length:m},()=>new Array(m).fill(0));\n    for(let r=0;r<m;r++){\n      if(Math.abs(em[r])<1e-9) continue;\n      for(let i=0;i<m;i++) for(let j=0;j<m;j++){\n        Kmm_pinv[i][j] += vm[r][i]*vm[r][j]/em[r];\n      }\n    }\n    // tilde K = Knm * Kmm_pinv * Knm^T — but we only need its top eigenvalues\n    // Build M = Knm^T Knm  (m×m), then form S = Kmm_pinv^{1/2} M Kmm_pinv^{1/2}-style\n    // shortcut: tildeK's nonzero eigenvalues = eigenvalues of (Kmm_pinv * Knm^T Knm),\n    // computed cheaply.\n    const KnmT_Knm = Array.from({length:m},()=>new Array(m).fill(0));\n    for(let a=0;a<m;a++) for(let b=0;b<m;b++){\n      let s=0;\n      for(let i=0;i<N;i++) s += Knm[i][a]*Knm[i][b];\n      KnmT_Knm[a][b]=s;\n    }\n    // PinvKnTKn = Kmm_pinv * KnmT_Knm (not symmetric in general; symmetrise)\n    const M = Array.from({length:m},()=>new Array(m).fill(0));\n    for(let i=0;i<m;i++) for(let j=0;j<m;j++){\n      let s=0;\n      for(let k=0;k<m;k++) s += Kmm_pinv[i][k]*KnmT_Knm[k][j];\n      M[i][j]=s;\n    }\n    // symmetrise: (M + M^T)/2\n    const Ms = Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>0.5*(M[i][j]+M[j][i])));\n    const {eigs: e2} = smdJacobi(Ms);\n    return e2.slice(0,Math.min(m,8));\n  }\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const m = +msl.value, gam = +bsl.value;\n    mv.textContent = m; bv.textContent = gam.toFixed(2);\n    const K = buildK(gam);\n    const {eigs: eExact} = smdJacobi(K);\n    const eNy = nystrom(K, m);\n    // bar chart of top-8 eigenvalues, exact vs nyström\n    const NSHOW = 8;\n    const RX = 80, RY = 40, RW = 580, RH = 200;\n    svg.appendChild(SVG('line',{x1:RX,y1:RY+RH,x2:RX+RW,y2:RY+RH,stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:RX,y1:RY,x2:RX,y2:RY+RH,stroke:'var(--line)','stroke-width':0.8}));\n    const maxE = eExact[0] || 1;\n    for(let i=0;i<NSHOW;i++){\n      const x0 = RX + 20 + i*((RW-30)/NSHOW);\n      const hE = Math.max(0, (RH-10) * (eExact[i]||0) / maxE);\n      const hN = Math.max(0, (RH-10) * (eNy[i]||0) / maxE);\n      svg.appendChild(SVG('rect',{x:x0, y:RY+RH-hE, width:18, height:hE, fill:'var(--cyan)', opacity:0.85}));\n      svg.appendChild(SVG('rect',{x:x0+22, y:RY+RH-hN, width:18, height:hN, fill:'var(--yellow)', opacity:0.85}));\n      const lbl = SVG('text',{x:x0+20, y:RY+RH+14, 'text-anchor':'middle','font-size':10, fill:'var(--mute)'});\n      lbl.textContent = `λ_${i+1}`;\n      svg.appendChild(lbl);\n    }\n    const c1 = SVG('text',{x:RX+30,y:RY-10,'font-size':12,fill:'var(--cyan)',class:'halo'}); c1.textContent='■ exact'; svg.appendChild(c1);\n    const c2 = SVG('text',{x:RX+120,y:RY-10,'font-size':12,fill:'var(--yellow)',class:'halo'}); c2.textContent='■ Nyström (m landmarks)'; svg.appendChild(c2);\n    // relative spectrum error\n    let num=0, den=0;\n    for(let i=0;i<NSHOW;i++){\n      const a = eExact[i]||0, b = eNy[i]||0;\n      num += (a-b)*(a-b);\n      den += a*a;\n    }\n    const relErr = den>0 ? Math.sqrt(num/den) : 0;\n    out.textContent =\n      `n = ${N}, m = ${m} landmarks (uniform spacing), γ = ${gam.toFixed(2)}\\n` +\n      `exact top-8 eigenvalues: ${eExact.slice(0,8).map(e=>e.toFixed(2)).join(', ')}\\n` +\n      `Nyström top-8 estimate: ${eNy.slice(0,8).map(e=>e.toFixed(2)).join(', ')}\\n` +\n      `relative spectrum error ‖λ_exact − λ_Ny‖ / ‖λ_exact‖ = ${(100*relErr).toFixed(2)}%`;\n  }\n  msl.addEventListener('input', render);\n  bsl.addEventListener('input', render);\n  resample.addEventListener('click', ()=>{ seedPts.s = (seedPts.s + 23)|0; gen(); render(); });\n  render();\n})();\n</script>",
-            "wrapperHasId": true,
-            "trailingProse": "$n=60$ points sampled in $[-2,2]$. Full kernel $K_{ij} = \\exp(-\\gamma(x_i-x_j)^{2})$. We compare the top-$8$ eigenvalues of the exact $K$ against the Nyström estimate $\\tilde K = K_{nm} K_{mm}^{+} K_{nm}^{T}$ built from $m$ uniformly-selected landmarks. Relative spectrum error drops fast as $m$ grows past the effective rank."
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-nystrom"
+          "html": "<section id=\"nystrom\">\n<h2>7. A few that stand for all</h2>\n<p>In section 4 we compared each point with each other one. For a million points this gives $10^{12}$ numbers, too many to store. But similar points have similar rows in this table. Perhaps a few rows are enough.</p>\n<p>In the figure there are eight places on a line. The similarity of $x$ and $y$ is $k(x,y)=e^{-(x-y)^2/2}$. Choose some places and see how well they describe the others.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "data-planes",
+          "params": {
+            "widgetId": "w-spec-places",
+            "title": "Choose who speaks",
+            "hint": "tap the places that you want to keep",
+            "figure": "places"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A similarity like this one is an inner product of <em>features</em>: $k(x,y)=\\langle\\varphi(x),\\varphi(y)\\rangle$. This is explained on the page on <a href=\"./kernel-methods-and-rkhs.html\">kernel methods</a>. Here we need only that such vectors $\\varphi(x)$ exist. We choose $m$ points and call them $Z$. We replace each $\\varphi(x)$ by the nearest vector $\\hat\\varphi(x)$ in the space that is spanned by the features of the points in $Z$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $K$ be the table of all $k(x_i,x_j)$, $K_{nZ}$ its columns that belong to $Z$, and $K_{ZZ}$ the small table of the chosen points. If $K_{ZZ}$ can be inverted, then the table of the inner products of the $\\hat\\varphi(x_i)$ is <p style=\"text-align:center\">$\\displaystyle \\tilde K=K_{nZ}\\,K_{ZZ}^{-1}\\,K_{nZ}^T.$</p> The columns of $\\tilde K$ that belong to $Z$ are the same as in $K$. And $K-\\tilde K$ has no negative eigenvalue.</div>\n<p><strong>Proof.</strong> Write $\\hat\\varphi(x)=\\sum_{z\\in Z}a_z\\varphi(z)$. The difference $\\varphi(x)-\\hat\\varphi(x)$ is orthogonal to all $\\varphi(z)$, so $K_{ZZ}\\,a=k_x$, where $k_x$ has the entries $k(z,x)$. So $a=K_{ZZ}^{-1}k_x$, and $\\langle\\hat\\varphi(x),\\hat\\varphi(y)\\rangle=a(x)^TK_{ZZ}\\,a(y)=k_x^TK_{ZZ}^{-1}k_y$. For $z$ in $Z$ we have $\\hat\\varphi(z)=\\varphi(z)$, and $\\langle\\hat\\varphi(x),\\varphi(z)\\rangle=\\langle\\varphi(x),\\varphi(z)\\rangle$. Finally, $K-\\tilde K$ is the table of the inner products of the differences $\\varphi(x)-\\hat\\varphi(x)$. So for all numbers $c_i$ the sum $\\sum c_ic_j(K-\\tilde K)_{ij}$ is a squared length. $\\square$</p>\n<p>This is called the <strong>Nyström method</strong>. The curve in the figure is the squared length of the difference, $k(x,x)-k_x^TK_{ZZ}^{-1}k_x$.</p>\n<p><strong>What does one save?</strong> With $n=10^6$ points and $m=1000$ chosen ones one stores $10^9$ numbers instead of $10^{12}$. And a calculation with the whole table, which would take about $n^3=10^{18}$ steps, now takes about $nm^2=10^{12}$.</p>\n<p><strong>Example.</strong> One chosen place $z$ and the similarity $k(x,z)=0.8$, with $k(x,x)=k(z,z)=1$. Then the error at $x$ is $1-0.8^2=0.36$. Two points $x,y$ with $k(x,z)=0.8$ and $k(y,z)=0.5$ get the similarity $\\tilde K_{xy}=0.8\\cdot0.5=0.4$.</p>\n<p><strong>How to choose?</strong> By chance is simple and often good. Better is to choose the next place where the error is largest, or with a probability that grows with the error. If there are small groups far away, a choice by chance can miss them.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -690,7 +391,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -699,7 +404,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Connections</h2>\n\n<p>Spectral methods are the place where pure linear algebra meets the realities of $n=10^{9}$. The spectacular successes (SVD compression, PageRank, Laplacian eigenmaps) all share a structure — extract a rank-$k$ approximation, then do everything else in $\\mathbb{R}^{k}$. The open frontier is <em>when that compression is faithful</em>: random matrix theory gives the asymptotic story, but quantitative deviation inequalities for spiked models, kernel matrices, and structured noise are an active area. On the algorithmic side, sketching, streaming, and \"communication-avoiding\" linear algebra push spectral methods into the regime where the matrix can't even fit on one machine.</p>\n\n<ul>\n  <li><a href=\"./spectral-graph-theory.html#spectral-clustering\">Spectral graph theory — spectral clustering</a> — the combinatorics view: Cheeger's inequality, expanders, Ramanujan graphs.</li>\n  <li><a href=\"./random-matrix-theory.html#mp\">Random matrix theory — Marchenko–Pastur</a> — when a singular value lies inside the noise bulk, throw it out.</li>\n  <li><a href=\"./high-dimensional-geometry.html#jl\">High-dimensional geometry — Johnson–Lindenstrauss</a> — the concentration of measure behind every random projection bound.</li>\n  <li><a href=\"./random-walks-and-mixing.html#spectral\">Random walks and mixing — spectral gap</a> — PageRank's convergence rate is the spectral gap of the teleportation chain.</li>\n  <li><a href=\"./information-theory.html\">Information theory</a> — the rate-distortion view: SVD truncation is the Gaussian information bottleneck.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where this leads</h2>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>question</th><th>matrix</th><th>what one takes</th></tr></thead>\n<tbody>\n<tr><th>simple picture</th><td>the table itself</td><td>largest singular values</td></tr>\n<tr><th>main direction</th><td>covariance matrix</td><td>largest eigenvalues</td></tr>\n<tr><th>groups</th><td>Laplacian</td><td>smallest eigenvalues</td></tr>\n<tr><th>importance</th><td>random visitor</td><td>eigenvalue 1</td></tr>\n</tbody></table>\n<ul>\n<li><strong>What is signal and what is noise?</strong> The page on <a href=\"./random-matrix-theory.html#mp\">random matrices</a> describes the eigenvalues of pure noise.</li>\n<li><strong>How fast does a random visitor forget the start?</strong> See <a href=\"./random-walks-and-mixing.html#spectral\">random walks and mixing</a>.</li>\n<li><strong>Shape of data.</strong> Another way to see a ring in a cloud of points is on the page on <a href=\"./topological-data-analysis.html\">topological data analysis</a>.</li>\n<li><strong>Missing entries.</strong> A shop knows only a few ratings of each customer. If the full table has a small rank, one can often fill in the gaps.</li>\n</ul>\n<p><strong>Books.</strong> A. Blum, J. Hopcroft and R. Kannan, <em>Foundations of Data Science</em>, covers sections 1, 2, 4 and 5 and is free online. L. Trefethen and D. Bau, <em>Numerical Linear Algebra</em>, explains how singular values are computed. U. von Luxburg's <em>A Tutorial on Spectral Clustering</em> (2007) is a clear introduction to sections 3 and 4.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

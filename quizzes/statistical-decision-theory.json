@@ -1,0 +1,342 @@
+{
+  "topic": "statistical-decision-theory",
+  "quizzes": {
+    "dec-risk": {
+      "title": "Loss and risk",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does the risk of a fixed rule depend on?",
+          "choices": [
+            "on the state",
+            "on the data",
+            "on nothing: it is one number"
+          ],
+          "answer": 0,
+          "explain": "The risk is a mean over the data. The unknown state remains.",
+          "hint": "Which letters stand in $R(\\theta,\\delta)$?"
+        },
+        {
+          "type": "numeric",
+          "q": "A coin has $p=\\tfrac12$. What is the mean squared error of $\\tfrac Xn$ for $n=25$ tosses?",
+          "answer": 0.01,
+          "tol": 0.0001,
+          "explain": "It is $\\tfrac{p(1-p)}n=\\tfrac{0.25}{25}=0.01$.",
+          "hint": "The variance of $X$ is $np(1-p)$."
+        },
+        {
+          "type": "mcq",
+          "q": "We toss $10$ times and see $7$ heads. What does the rule $\\tfrac{X+a}{n+2a}$ say for $a=1$?",
+          "choices": [
+            "$\\tfrac7{10}$",
+            "$\\tfrac8{12}$",
+            "$\\tfrac8{11}$"
+          ],
+          "answer": 1,
+          "explain": "$\\tfrac{7+1}{10+2}=\\tfrac8{12}$.",
+          "hint": "Add one head and one tail."
+        }
+      ]
+    },
+    "dec-bayes": {
+      "title": "Bayes rules",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "After the data, the state is $0$, $1$ or $5$, each with the probability $\\tfrac13$. What does the Bayes rule for the loss $(\\theta-a)^2$ say?",
+          "choices": [
+            "$1$",
+            "$2$",
+            "$5$"
+          ],
+          "answer": 1,
+          "explain": "It is the mean $\\tfrac{0+1+5}3=2$.",
+          "hint": "Look at the first line of the table."
+        },
+        {
+          "type": "numeric",
+          "q": "The same three states, but the loss is $|\\theta-a|$. What does the Bayes rule say?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "The median of $0$, $1$, $5$ is $1$.",
+          "hint": "Which value is in the middle?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two states are possible. State 1 has the prior probability $0.8$, and a signal is right with the probability $0.7$. What is best?",
+          "choices": [
+            "Always say “state 1”.",
+            "Follow the signal.",
+            "Always say “state 2”."
+          ],
+          "answer": 0,
+          "explain": "Then the mean risk is $0.2$. With the signal it is $0.3$.",
+          "hint": "Compute the mean risk of each rule."
+        }
+      ]
+    },
+    "dec-admissible": {
+      "title": "Admissible rules",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Rule 1 has the risks $(2,3)$ in two states, and rule 2 has $(2,4)$. What follows?",
+          "choices": [
+            "Rule 1 is admissible.",
+            "Rule 2 is inadmissible.",
+            "Both rules are admissible."
+          ],
+          "answer": 1,
+          "explain": "Rule 1 is better than rule 2. There may be a third rule that is better than rule 1.",
+          "hint": "Compare the risks state by state."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the rule “always estimate $p=\\tfrac12$” admissible?",
+          "choices": [
+            "It has the smallest mean risk for every prior.",
+            "It uses all of the data.",
+            "No other rule has the risk $0$ at $p=\\tfrac12$."
+          ],
+          "answer": 2,
+          "explain": "A better rule would need the risk $0$ there, so it must always say $\\tfrac12$.",
+          "hint": "Look at the risk in one special state."
+        },
+        {
+          "type": "mcq",
+          "q": "There are finitely many states. Which rules are always Bayes rules for some prior?",
+          "choices": [
+            "all admissible rules",
+            "all rules",
+            "all rules with constant risk"
+          ],
+          "answer": 0,
+          "explain": "This is the second part of the theorem. Its proof separates two convex sets.",
+          "hint": "Read the theorem again."
+        }
+      ]
+    },
+    "dec-minimax": {
+      "title": "Minimax rules",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Three rules have the risks $(1,9)$, $(4,5)$ and $(6,6)$ in two states. Which of the three has the best worst case?",
+          "choices": [
+            "the second",
+            "the first",
+            "the third"
+          ],
+          "answer": 0,
+          "explain": "The worst cases are $9$, $5$ and $6$.",
+          "hint": "Write down the larger number of each pair."
+        },
+        {
+          "type": "numeric",
+          "q": "For $n=16$ tosses of a coin, which $a$ makes $\\tfrac{X+a}{n+2a}$ a minimax rule?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$a=\\tfrac12\\sqrt{16}=2$.",
+          "hint": "The risk must be constant."
+        },
+        {
+          "type": "mcq",
+          "q": "A prior has the Bayes risk $0.3$. What does this say about the minimax risk?",
+          "choices": [
+            "It is at most $0.3$.",
+            "It is exactly $0.3$.",
+            "It is at least $0.3$."
+          ],
+          "answer": 2,
+          "explain": "The worst case of each rule is at least its mean, and the mean is at least $0.3$.",
+          "hint": "Compare the worst case with the mean."
+        }
+      ]
+    },
+    "dec-stein": {
+      "title": "Stein’s paradox",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In which dimensions $d$ is the estimate $X$ for the mean of normal data inadmissible?",
+          "choices": [
+            "for $d\\ge2$",
+            "for all $d$",
+            "for $d\\ge3$"
+          ],
+          "answer": 2,
+          "explain": "For $d=1$ and $d=2$ it is admissible.",
+          "hint": "When is $d-2$ positive?"
+        },
+        {
+          "type": "numeric",
+          "q": "For $d=10$, which $c$ gives the smallest risk?",
+          "answer": 8,
+          "tol": 1e-06,
+          "explain": "The number $c^2-2c(d-2)$ is smallest at $c=d-2=8$.",
+          "hint": "Find the lowest point of a parabola."
+        },
+        {
+          "type": "mcq",
+          "q": "What becomes smaller for every $\\theta$ with the rule of James and Stein?",
+          "choices": [
+            "the expected sum of the squared errors",
+            "the squared error for every possible value of $X$",
+            "the expected squared error of each coordinate"
+          ],
+          "answer": 0,
+          "explain": "A single coordinate can get worse, and also a single result.",
+          "hint": "What does the loss $|\\theta-a|^2$ add up?"
+        }
+      ]
+    },
+    "dec-tests": {
+      "title": "Tests as decisions",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Both states have the prior probability $\\tfrac12$. A wrong “1” costs $3$, a wrong “0” costs $1$. With which bound does one compare $\\tfrac{f_1}{f_0}$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "The bound is $\\tfrac{\\pi_0c_0}{\\pi_1c_1}=\\tfrac{0.5\\cdot3}{0.5\\cdot1}=3$.",
+          "hint": "Put the numbers into the formula."
+        },
+        {
+          "type": "mcq",
+          "q": "To miss an illness becomes more expensive. What happens to the bound for the likelihood ratio?",
+          "choices": [
+            "It becomes larger.",
+            "It becomes smaller.",
+            "It stays the same."
+          ],
+          "answer": 1,
+          "explain": "$c_1$ stands in the denominator. So one says “ill” more easily.",
+          "hint": "Where does $c_1$ stand in the formula?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where do the data enter in the Bayes rule for two states?",
+          "choices": [
+            "only in the likelihood ratio",
+            "only in the bound for the ratio",
+            "in the ratio and in the bound"
+          ],
+          "answer": 0,
+          "explain": "The bound contains prior and costs.",
+          "hint": "Which side of the inequality contains $x$?"
+        }
+      ]
+    },
+    "dec-symmetry": {
+      "title": "Equivariant rules",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which rule for $x_1,x_2$ is <em>not</em> equivariant under shifts?",
+          "choices": [
+            "$\\tfrac12(x_1+x_2)$",
+            "$\\max(x_1,x_2)$",
+            "$x_1+x_2$"
+          ],
+          "answer": 2,
+          "explain": "If both data move by $c$, the sum moves by $2c$.",
+          "hint": "Add $c$ to both numbers."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can one compare equivariant rules by one number?",
+          "choices": [
+            "Their risk does not depend on $\\theta$.",
+            "Their risk is always $0$.",
+            "They do not depend on the data."
+          ],
+          "answer": 0,
+          "explain": "A shift takes each state to each other one, and the risk does not change.",
+          "hint": "What does a shift do to the risk?"
+        },
+        {
+          "type": "numeric",
+          "q": "Five measurements have uniform errors on $[-\\tfrac12,\\tfrac12]$. The values are $3.1$, $3.3$, $3.4$, $3.8$, $3.9$. What does the best equivariant rule for the squared error say?",
+          "answer": 3.5,
+          "tol": 0.001,
+          "explain": "$\\tfrac12(3.1+3.9)=3.5$.",
+          "hint": "Only the smallest and the largest value count."
+        }
+      ]
+    },
+    "dec-sequential": {
+      "title": "Sequential tests",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is best about the sequential probability ratio test?",
+          "choices": [
+            "It never makes an error.",
+            "It has the smallest mean number of observations for its errors.",
+            "It always stops after the same number of observations."
+          ],
+          "answer": 1,
+          "explain": "This is the theorem of Wald and Wolfowitz.",
+          "hint": "Read the theorem below the figure."
+        },
+        {
+          "type": "numeric",
+          "q": "In the figure take $a=b=1$, and let $p=0.6$. With which probability does the test say “heads are frequent”?",
+          "answer": 0.6,
+          "tol": 0.001,
+          "explain": "It stops after the first toss, and this is heads with the probability $0.6$.",
+          "hint": "How long does this test run?"
+        },
+        {
+          "type": "mcq",
+          "q": "A test martingale starts at $1$. There is no effect. With which probability does it ever reach $20$?",
+          "choices": [
+            "at most $\\tfrac1{20}$",
+            "exactly $\\tfrac12$",
+            "always $1$"
+          ],
+          "answer": 0,
+          "explain": "This is Ville’s inequality with $\\alpha=\\tfrac1{20}$.",
+          "hint": "Put $\\tfrac1\\alpha=20$."
+        }
+      ]
+    },
+    "dec-many": {
+      "title": "Minimax rates",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A function has two bounded derivatives, so $\\beta=2$. The best mean squared error is of the order $n^{-r}$. What is $r$?",
+          "answer": 0.8,
+          "tol": 0.001,
+          "explain": "$r=\\tfrac{2\\beta}{2\\beta+1}=\\tfrac45$.",
+          "hint": "Put $\\beta=2$ into the exponent."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the rule of Donoho and Johnstone for sparse vectors do?",
+          "choices": [
+            "It multiplies all coordinates by the same factor.",
+            "It replaces large coordinates by $0$.",
+            "It replaces small coordinates by $0$."
+          ],
+          "answer": 2,
+          "explain": "Most of the small coordinates contain only noise.",
+          "hint": "Most coordinates of $\\theta$ are $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "What did Andrews and Mikusheva show in 2026 about two-stage least squares, in their model with three or more instruments?",
+          "choices": [
+            "It is minimax.",
+            "It is inadmissible.",
+            "It is a Bayes rule."
+          ],
+          "answer": 1,
+          "explain": "They give rules with a smaller risk. As in Stein’s paradox, a pull helps.",
+          "hint": "Read the first point of the list."
+        }
+      ]
+    }
+  }
+}

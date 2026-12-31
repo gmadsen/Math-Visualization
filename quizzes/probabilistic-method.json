@@ -6,37 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Suppose $X$ is an integer-valued random variable on a finite sample space with $\\mathbb{E}[X] = 7.3$. Which conclusion is forced by the existence principle?",
+          "q": "$X$ has finitely many values and $\\mathbb E[X]=7.5$. $X$ counts something, so its values are integers. What follows?",
           "choices": [
-            "$X \\ge 8$ almost surely",
-            "There exists a sample point at which $X \\ge 8$",
-            "The variance $\\operatorname{Var}(X) \\le 7.3$",
-            "$X = 7$ with probability at least $1/2$"
+            "$X=7.5$ in some case",
+            "$X\\ge8$ in at least half of the cases",
+            "$X\\ge8$ in some case",
+            "$X\\ge7$ in all cases"
           ],
-          "answer": 1,
-          "explain": "If every sample point had $X \\le 7$ then $\\mathbb{E}[X] \\le 7 < 7.3$. So at least one sample point gives $X \\ge 8$. Nothing is implied about variance or about the distribution of $X$ on other points."
+          "answer": 2,
+          "explain": "Some value is at least $7.5$, and it is an integer."
         },
         {
           "type": "numeric",
-          "q": "Random tournament on $n=6$ vertices: orient each of the $\\binom{6}{2}=15$ edges by an independent fair coin. What is the expected number of Hamilton paths?",
-          "answer": 22.5,
-          "tol": 0.01,
-          "explain": "There are $6! = 720$ permutations. For each, the probability all $5$ consecutive edges agree with the permutation's direction is $2^{-5} = 1/32$. Linearity gives $\\mathbb{E}[X] = 720/32 = 22.5$. The existence principle then forces some tournament on $6$ vertices to have $\\ge 23$ Hamilton paths."
+          "q": "What is the expected number of good orders in a random tournament with $5$ players?",
+          "answer": 7.5,
+          "tol": 0.000001,
+          "explain": "$5!\\cdot2^{-4}=120/16=7.5$."
         },
         {
-          "type": "multi-select",
-          "q": "Select the statements that follow purely from the existence principle (random object with positive probability of property $P$ implies a deterministic object with $P$).",
+          "type": "mcq",
+          "q": "An event has the probability $0.001$ for a random graph with $50$ vertices. What do we know?",
           "choices": [
-            "There is a tournament on $n$ vertices with at least $\\lceil n!/2^{n-1}\\rceil$ Hamilton paths",
-            "Every tournament on $n$ vertices has at least $n!/2^{n-1}$ Hamilton paths",
-            "There exists a $2$-colouring of $K_n$ with no monochromatic $K_k$ whenever $\\binom{n}{k} 2^{1-\\binom{k}{2}} < 1$",
-            "There is a polynomial-time algorithm to construct such a colouring with no monochromatic $K_k$"
+            "There is a graph with $50$ vertices for which it happens.",
+            "It never happens.",
+            "We can find such a graph quickly.",
+            "It happens for exactly one graph."
           ],
-          "answer": [
-            0,
-            2
+          "answer": 0,
+          "explain": "A positive probability is enough for existence. It does not help much to find an example."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Every tournament with $5$ players has an odd number of good orders, and the mean is $7.5$. What can we conclude?",
+          "choices": [
+            "Some tournament has exactly $7$ good orders.",
+            "Some tournament has exactly $8$ good orders.",
+            "All tournaments have at least $7$ good orders.",
+            "Some tournament has at least $9$ good orders."
           ],
-          "explain": "That some tournament has many Hamilton paths and that a good colouring exists are direct existence-by-expectation/union-bound statements. The claim about every tournament is wrong — the existence principle never says <em>every</em> object has the property, only that one does. The claim of an algorithm misreads existence as constructiveness; the probabilistic method gives no algorithm by itself."
+          "answer": 3,
+          "explain": "Some value is at least $7.5$, so at least $8$, and since it is odd, at least $9$.",
+          "hint": "Which odd numbers are at least $7.5$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$X\\ge0$ is an integer in every case, and $\\mathbb E[X]=0.9$. What follows?",
+          "choices": [
+            "$X=0$ in every case",
+            "$X=0$ in some case",
+            "$X=1$ in most cases",
+            "$X\\le1$ in every case"
+          ],
+          "answer": 1,
+          "explain": "Some value is at most $0.9$, so it is $0$. The other cases can have large values.",
+          "hint": "Is there a value that is at most $0.9$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the mean over all tournaments the same as the expected value for coins?",
+          "choices": [
+            "Because every tournament has the same number of good orders",
+            "Because with fair coins every tournament has the same probability",
+            "Because the games are not independent",
+            "This holds only for four players."
+          ],
+          "answer": 1,
+          "explain": "With $N=\\binom n2$ games each tournament has the probability $2^{-N}$. So the expected value is the sum over all tournaments divided by their number.",
+          "hint": "What is the probability of one given tournament?"
         }
       ]
     },
@@ -44,35 +82,76 @@
       "title": "Ramsey lower bound",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In Erdős's $R(k,k)$ argument, what is the probability that a fixed $k$-subset $S\\subseteq[n]$ is monochromatic under a uniformly random $2$-colouring of $K_n$?",
-          "choices": [
-            "$2^{-k}$",
-            "$2 \\cdot 2^{-\\binom{k}{2}}$",
-            "$\\binom{n}{k} 2^{-k}$",
-            "$1/k!$"
-          ],
-          "answer": 1,
-          "explain": "$S$ has $\\binom{k}{2}$ edges; the probability they all match a chosen colour is $2^{-\\binom{k}{2}}$, and there are $2$ colour choices. So $\\mathbb{P}(S\\text{ monochromatic}) = 2 \\cdot 2^{-\\binom{k}{2}} = 2^{1-\\binom{k}{2}}$."
-        },
-        {
-          "type": "mcq",
-          "q": "Why does $\\binom{n}{k}\\,2^{1-\\binom{k}{2}} < 1$ imply $R(k,k) > n$?",
-          "choices": [
-            "It says a random colouring is monochromatic with probability $< 1$, hence sometimes not monochromatic",
-            "It bounds the expected number of monochromatic $K_k$'s by $< 1$, so by the union bound (or Markov) some colouring has zero such cliques — hence a $2$-colouring of $K_n$ avoids monochromatic $K_k$",
-            "It bounds the variance, forcing concentration",
-            "It's the same as $n < 2^{k/2}$ by the central limit theorem"
-          ],
-          "answer": 1,
-          "explain": "$\\mathbb{E}[\\#\\text{mono }K_k] = \\binom{n}{k}\\,2^{1-\\binom{k}{2}}$ by linearity. If this is $<1$ the count is integer-valued with mean $<1$, so it equals $0$ on a positive-probability event. Such a colouring witnesses $R(k,k) > n$."
-        },
-        {
           "type": "numeric",
-          "q": "Plug $k=4$, $n=8$ into Erdős's union bound: compute $\\binom{8}{4}\\,2^{1-\\binom{4}{2}}$.",
-          "answer": 2.1875,
-          "tol": 0.001,
-          "explain": "$\\binom{8}{4}=70$ and $2^{1-6}=2^{-5}=1/32$, so the bound is $70/32 = 2.1875$. Since this exceeds $1$, Erdős's argument is inconclusive at $(n,k)=(8,4)$ — and indeed $R(4,4)=18$, far above $8$. Trying larger $n$ inflates $\\binom{n}{4}$ further, so the union bound $R(k,k) > 2^{k/2}$ only kicks in for moderately large $k$."
+          "q": "A set of $4$ points is one-coloured with the probability $2^{-m}$. What is $m$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "There are $6$ edges and two colours: $2\\cdot2^{-6}=2^{-5}$."
+        },
+        {
+          "type": "mcq",
+          "q": "The expected number of one-coloured sets of $k$ points in $K_n$ is $0.8$. What follows?",
+          "choices": [
+            "$R(k,k)=n$",
+            "$R(k,k)\\le n$",
+            "Every colouring has at most one such set.",
+            "$R(k,k)\\gt n$"
+          ],
+          "answer": 3,
+          "explain": "Some colouring of $K_n$ has no such set."
+        },
+        {
+          "type": "mcq",
+          "q": "The expected number of one-coloured sets of $k$ points in $K_n$ is $3$. What follows for $R(k,k)$?",
+          "choices": [
+            "Nothing",
+            "$R(k,k)\\le n$",
+            "$R(k,k)\\gt n$",
+            "$R(k,k)=n+1$"
+          ],
+          "answer": 0,
+          "explain": "Some colouring has at least $3$ such sets, but perhaps another one has none. The case $k=3$, $n=5$ is an example (there the expected number is $2.5$)."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "We use three colours instead of two. What is the probability that all edges of a set of $k$ points have the same colour?",
+          "choices": [
+            "$3^{-\\binom k2}$",
+            "$3\\cdot2^{-\\binom k2}$",
+            "$3^{1-\\binom k2}$",
+            "$3^{-k}$"
+          ],
+          "answer": 2,
+          "explain": "For each of the three colours the probability is $3^{-\\binom k2}$.",
+          "hint": "How many colours are possible for the whole set?"
+        },
+        {
+          "type": "mcq",
+          "q": "Someone chooses a colouring of $K_{1000}$ with coins, and the expected number of one-coloured sets of $20$ points is much smaller than $1$. How likely is it to have such a set?",
+          "choices": [
+            "Exactly $\\frac12$",
+            "Surely",
+            "At most as likely as the expected number says",
+            "Never"
+          ],
+          "answer": 2,
+          "explain": "The probability of at least one such set is at most the expected number. So here a random colouring is nearly always good. Yet for a given colouring it is hard to check it.",
+          "hint": "Compare the probability of “at least one” with the expected number."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it no contradiction that $R(3,3)=6$ and that the method works for $k=3$ only up to $n=3$?",
+          "choices": [
+            "The method only gives a lower bound for $R(3,3)$.",
+            "The method is wrong for small $k$.",
+            "$R(3,3)$ is defined in another way.",
+            "The expected number is not exact."
+          ],
+          "answer": 0,
+          "explain": "From $n=3$ we get $R(3,3)\\gt3$. This is true, but it is not the best bound.",
+          "hint": "What does the theorem say about $R(3,3)$?"
         }
       ]
     },
@@ -81,38 +160,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Linearity of expectation $\\mathbb{E}[X_1+\\cdots+X_m]=\\sum \\mathbb{E}[X_i]$ requires which hypothesis on the $X_i$?",
+          "q": "For which random variables is $\\mathbb E[X+Y]=\\mathbb E[X]+\\mathbb E[Y]$, if both expected values exist?",
           "choices": [
-            "Mutual independence",
-            "Pairwise independence",
-            "Identically distributed",
-            "Only that each $X_i$ is integrable"
+            "Only for independent ones",
+            "Only if $X$ and $Y$ have the same distribution",
+            "Only for nonnegative ones",
+            "For all"
           ],
           "answer": 3,
-          "explain": "Linearity of $\\mathbb{E}$ holds for any integrable random variables — independence is irrelevant. Independence is needed for $\\mathbb{E}[XY]=\\mathbb{E}[X]\\mathbb{E}[Y]$ and for variance to add."
+          "explain": "This is why we can add over orders, sets or edges that have much to do with each other."
         },
         {
           "type": "numeric",
-          "q": "In $G(n,1/2)$ with $n=10$, what is the expected number of independent sets of size exactly $k=4$?",
-          "answer": 3.28125,
-          "tol": 0.001,
-          "hint": "Count the sets of $4$ vertices, and multiply by the probability that all $\\binom{4}{2}$ possible edges inside one such set are missing.",
-          "explain": "$\\mathbb{E}[\\#\\{4\\text{-indep sets}\\}] = \\binom{10}{4}\\cdot 2^{-\\binom{4}{2}} = 210 \\cdot 2^{-6} = 210/64 = 3.28125$ — the count is non-zero in expectation, so the first-moment method is inconclusive at this $k$. Pushing $k$ up to $\\lceil 2\\log_2 10\\rceil = 7$ drives the expectation below $1$."
+          "q": "A graph has $30$ edges. Each vertex takes one of two sides with a coin. How many cut edges do we expect?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "Each edge is cut with the probability $\\frac12$."
         },
         {
-          "type": "multi-select",
-          "q": "Which of these statements about linearity of expectation in $G(n,p)$ are correct?",
+          "type": "numeric",
+          "q": "We throw a die $12$ times. How often do we expect a six?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$12\\cdot\\frac16=2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The expected number of cut edges is now $10$. If the next vertex is blue, it is $9$. What is it if the vertex is orange?",
           "choices": [
-            "$\\mathbb{E}[\\#\\text{triangles}] = \\binom{n}{3} p^3$ for any $p$",
-            "$\\mathbb{E}[\\#\\text{triangles}] = \\binom{n}{3} p^3$ only when triangles are independent (which they are not)",
-            "If a sum of indicators has expectation $< 1$, then with positive probability it equals $0$",
-            "If a sum of indicators has expectation $= 5$, then it equals $5$ on every sample point"
+            "$10$",
+            "$11$",
+            "$9$",
+            "This cannot be known."
           ],
-          "answer": [
-            0,
-            2
+          "answer": 1,
+          "explain": "The mean of the two numbers is $10$.",
+          "hint": "The number before is the mean of the two."
+        },
+        {
+          "type": "numeric",
+          "q": "Each of $8$ people puts their hat into a box, and then everyone takes one hat at random. How many people do we expect to get their own hat?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Each person gets their own hat with the probability $\\frac18$, and $8\\cdot\\frac18=1$. The events are not independent, but this does not matter.",
+          "hint": "Look at one person at a time."
+        },
+        {
+          "type": "mcq",
+          "q": "Each vertex of a graph with $m$ edges gets one of <em>three</em> colours at random. What follows?",
+          "choices": [
+            "Some colouring has different colours at the ends of at least $\\frac m3$ edges, but perhaps not more.",
+            "Some colouring has different colours at the ends of at least $\\frac{2m}3$ edges.",
+            "Some colouring has different colours at the ends of all edges.",
+            "Every colouring has different colours at the ends of at least $\\frac{2m}3$ edges."
           ],
-          "explain": "Linearity holds with no independence, so the triangle count formula is right for any $p$; asking for independent triangles is the trap. That a sum with expectation $<1$ is $0$ with positive probability is the first-moment principle. Saying it equals $5$ on every sample point confuses mean with deterministic value; the variable can fluctuate around $5$."
+          "answer": 1,
+          "explain": "The ends of an edge have the same colour with the probability $\\frac13$.",
+          "hint": "What is the probability for one edge?"
         }
       ]
     },
@@ -121,42 +227,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is the structural idea of the alteration (deletion) method?",
+          "q": "$S$ has $12$ vertices, and $4$ edges have both ends in $S$. What do we get by removing one end of each of these edges?",
           "choices": [
-            "Resample bad events until none occur",
-            "Sample a random object that is almost good, then locally delete elements involved in each defect",
-            "Compute the variance and apply Chebyshev",
-            "Use the Lovász Local Lemma to skip defects"
+            "An independent set with at most $4$ vertices",
+            "An independent set with exactly $4$ vertices",
+            "A set with $12$ vertices",
+            "An independent set with at least $8$ vertices"
           ],
-          "answer": 1,
-          "explain": "The alteration method weakens the requirement that the random object outright satisfy property $P$ — instead it tolerates $\\beta$ expected defects, then surgically removes one element per defect. The cost is $\\beta$ in size; the gain is being able to use much denser random objects."
+          "answer": 3,
+          "explain": "We remove at most $4$ vertices. It can be fewer, if some edges have a common end."
+        },
+        {
+          "type": "numeric",
+          "q": "A graph has $20$ vertices and $50$ edges. How many vertices does the theorem give for an independent set, that is, what is $\\frac{n^2}{4m}$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$400/200=2$."
         },
         {
           "type": "mcq",
-          "q": "In Erdős's high-girth high-chromatic-number proof, what is altered?",
+          "q": "What does the theorem of Erdős from 1959 say?",
           "choices": [
-            "Each cycle of length $\\le g-1$ has one of its vertices deleted",
-            "Each clique has one of its edges deleted",
-            "The graph is replaced by its complement",
-            "The vertex set is enlarged to absorb defects"
+            "A graph can need many colours although it has no short cycles.",
+            "Every graph has a short cycle.",
+            "A graph without triangles needs at most three colours.",
+            "Graphs without short cycles need at most two colours."
           ],
           "answer": 0,
-          "explain": "Sample $G\\sim G(n,p)$ with $p = n^{\\theta-1}$, count short cycles in expectation, then delete one vertex per short cycle. The remaining graph has girth $\\ge g$ and the independence number is unchanged or smaller (deletion is monotone), preserving the chromatic-number lower bound."
+          "explain": "Without short cycles the graph looks like a tree near each vertex. But this does not limit the number of colours."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In the proof we remove one vertex from each short cycle. Why does the graph still need many colours?",
+          "choices": [
+            "Because removing vertices makes the chromatic number larger",
+            "Because short cycles need only two colours",
+            "Because at least half of the vertices remain, and there are still no large independent sets",
+            "Because no vertex is removed"
+          ],
+          "answer": 2,
+          "explain": "An independent set in the smaller graph was independent before. So each colour covers only few of the remaining vertices.",
+          "hint": "What happens to independent sets if we remove vertices?"
         },
         {
-          "type": "multi-select",
-          "q": "Which of these statements about the alteration method are correct?",
+          "type": "numeric",
+          "q": "Each vertex of a graph with $n=100$ vertices and $m=200$ edges is taken with the probability $p$. For which $p$ is the expected value of $|S|-e(S)$ largest?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "$np-mp^2=100p-200p^2$ is largest for $p=\\frac{100}{400}$.",
+          "hint": "Find the top of the parabola $np-mp^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "A graph consists of $25$ separate edges, so $n=50$ and $m=25$. What does the theorem give, and what is true?",
           "choices": [
-            "It is constructive in the sense that it produces an explicit algorithm to build the object",
-            "It is non-constructive: existence is proven, but no efficient construction is implied",
-            "It can give better bounds than the basic probabilistic method by tolerating a few defects",
-            "It is equivalent to the Lovász Local Lemma"
+            "It gives $25$, and the largest independent sets have $50$ vertices.",
+            "It gives $50$, and this is true.",
+            "It gives $25$, and this is exactly the largest size.",
+            "It gives $12.5$, and the truth is $25$."
           ],
-          "answer": [
-            1,
-            2
-          ],
-          "explain": "The deletion method is non-constructive: you know an object exists, but the proof gives no efficient construction. It often beats the basic method because it works with denser/looser random objects. It is not equivalent to the LLL — LLL handles many overlapping bad events without alteration; alteration handles few isolated ones."
+          "answer": 2,
+          "explain": "$\\frac{2500}{100}=25$. From each edge we can take one end. Here $p=1$: we take all vertices and remove one end of each edge.",
+          "hint": "Compute $\\frac{n^2}{4m}$, and think about how many ends of each edge can be taken."
         }
       ]
     },
@@ -165,34 +299,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The symmetric LLL states: if each bad event $A_i$ has probability $\\le p$ and depends on at most $d$ others, then $\\mathbb{P}(\\bigcap \\bar A_i) > 0$ provided…",
+          "q": "Which number does not appear in the condition of the local lemma?",
           "choices": [
-            "$p\\,d \\le 1$",
-            "$p + d \\le 1$",
-            "$e\\,p\\,(d+1) \\le 1$",
-            "$p \\le 1/2$"
+            "The number $m$ of bad events",
+            "The probability $p$ of a bad event",
+            "The number $d$ of events that one event depends on",
+            "The constant $e$"
           ],
-          "answer": 2,
-          "explain": "The symmetric LLL hypothesis is $e\\,p\\,(d+1)\\le 1$, where $e$ is Euler's constant. The factor of $e$ comes from the inductive proof's geometric sum bound."
+          "answer": 0,
+          "explain": "This is its strength: there can be as many events as we like."
         },
         {
           "type": "mcq",
-          "q": "What does the LLL gain over the union bound in $k$-SAT?",
+          "q": "$m$ independent events have the probability $\\frac12$ each. What is the probability that none of them happens?",
           "choices": [
-            "Both give the same bound but the LLL is faster",
-            "The union bound shows satisfiability when $m \\le 2^k$ clauses; the LLL shows it when each variable appears in $\\le 2^k/(ek)$ clauses regardless of total $m$",
-            "The LLL only works for $k = 2$",
-            "The LLL requires the $A_i$ to be mutually independent"
+            "$\\frac1m$",
+            "$0$ for $m\\ge2$",
+            "$1-\\frac m2$",
+            "$2^{-m}$"
           ],
-          "answer": 1,
-          "explain": "The union bound demands $\\sum \\mathbb{P}(A_i) = m\\,2^{-k} < 1$, useless for large $m$. The LLL trades the global sum for a local degree: dependence (sharing a variable) of bounded degree suffices. This is what makes LLL the right tool when bad events are sparse but not few."
+          "answer": 3,
+          "explain": "It is positive for every $m$, although the sum of the probabilities is $\\frac m2$."
         },
         {
-          "type": "numeric",
-          "q": "In $4$-SAT, the LLL guarantees satisfiability whenever each variable appears in at most $2^k/(ek)$ clauses with $k=4$. To the nearest integer, what is this threshold?",
+          "type": "mcq",
+          "q": "Each bad event has the probability $\\frac1{100}$. For which $d$ is $e\\,p\\,(d+1)\\le1$?",
+          "choices": [
+            "Only for $d=0$",
+            "For $d\\le35$",
+            "For $d\\le99$",
+            "For all $d$"
+          ],
           "answer": 1,
-          "tol": 0,
-          "explain": "$2^4/(e\\cdot 4) = 16/(4e) = 4/e \\approx 1.47$. Rounded down (the integer floor of the threshold), the LLL covers each variable appearing in at most $1$ clause — a weak bound at $k=4$, but the threshold $2^k/(ek)$ grows exponentially in $k$, dominating the union bound for moderate $k$."
+          "explain": "$d+1\\le\\frac{100}{2.718}\\approx36.8$, so $d+1\\le36$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Two sets of points are bad if they are one-coloured. When are these two events independent for random colours?",
+          "choices": [
+            "Never",
+            "If the sets have no point in common",
+            "Only if the sets have the same size",
+            "Always"
+          ],
+          "answer": 1,
+          "explain": "Then the events depend on different coins. If the sets share exactly one point, the events are also independent, but two or more common points make them dependent.",
+          "hint": "Which coins decide each event?"
+        },
+        {
+          "type": "mcq",
+          "q": "Each clause has $10$ literals with different variables. With at most how many other clauses may each one have common variables, so that the local lemma applies? ($2^{10}/e\\approx376.7$)",
+          "choices": [
+            "$9$",
+            "$1023$",
+            "$377$",
+            "$375$"
+          ],
+          "answer": 3,
+          "explain": "$p=2^{-10}$, so we need $d+1\\le376.7$, that is $d\\le375$.",
+          "hint": "Solve $e\\,2^{-10}(d+1)\\le1$."
+        },
+        {
+          "type": "mcq",
+          "q": "The local lemma gives a good colouring for a circle with a million sets. Why should we not simply try random colourings until one is good?",
+          "choices": [
+            "Because the chance for a good one can be extremely small",
+            "Because there is no good colouring",
+            "Because each trial changes the sets",
+            "Because random colours are not allowed"
+          ],
+          "answer": 0,
+          "explain": "With a million nearly independent events of probability $\\frac1{16}$ the chance is about $(1-\\frac1{16})^{1000000}$ or so. The method of Moser and Tardos repairs one bad set at a time.",
+          "hint": "How large is $(1-p)^m$ for large $m$?"
         }
       ]
     },
@@ -200,44 +380,76 @@
       "title": "Thresholds in $G(n,p)$",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Let $X_T$ count triangles in $G(n,p)$. The triangle threshold is at:",
-          "choices": [
-            "$p = 1/n^2$",
-            "$p = 1/n$",
-            "$p = (\\log n)/n$",
-            "$p = 1/\\sqrt n$"
-          ],
-          "answer": 1,
-          "explain": "$\\mathbb{E}[X_T] = \\binom{n}{3} p^3 \\sim n^3 p^3 / 6$. This stays bounded iff $p = \\Theta(1/n)$. For $p \\ll 1/n$ the first moment vanishes and there are no triangles a.a.s.; for $p \\gg 1/n$ the second moment shows triangles exist a.a.s."
+          "type": "numeric",
+          "q": "How many triangles do we expect in $G(10,\\frac12)$?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "$\\binom{10}3\\cdot\\frac18=\\frac{120}8=15$."
         },
         {
           "type": "mcq",
-          "q": "The second moment method shows $\\mathbb{P}(X = 0)$ is small whenever:",
+          "q": "$\\mathbb E[X]\\to0$ for a random variable $X$ with the values $0,1,2,\\dots$ What does Markov give?",
           "choices": [
-            "$\\mathbb{E}[X]\\to\\infty$ alone",
-            "$\\operatorname{Var}(X) = o(\\mathbb{E}[X]^2)$ and $\\mathbb{E}[X]\\to\\infty$",
-            "$\\mathbb{E}[X^2] \\le \\mathbb{E}[X]$",
-            "$X$ is independent of itself"
+            "$\\mathbb P(X=0)\\to0$",
+            "$\\operatorname{Var}(X)\\to0$",
+            "$\\mathbb P(X\\ge1)\\to0$",
+            "$X=0$ in every case"
           ],
-          "answer": 1,
-          "explain": "Chebyshev's inequality gives $\\mathbb{P}(X = 0)\\le \\mathbb{P}(|X-\\mathbb{E}[X]|\\ge\\mathbb{E}[X]) \\le \\operatorname{Var}(X)/\\mathbb{E}[X]^2$. So the variance must be $o(\\mathbb{E}[X]^2)$ on top of $\\mathbb{E}[X]\\to\\infty$ for this to vanish."
+          "answer": 2,
+          "explain": "$\\mathbb P(X\\ge1)\\le\\mathbb E[X]$."
         },
         {
-          "type": "multi-select",
-          "q": "Select the statements about $G(n,p)$ thresholds that are correct.",
+          "type": "mcq",
+          "q": "What is the threshold for a triangle in $G(n,p)$?",
           "choices": [
-            "At $p = c/n$ the number of triangles converges in distribution to $\\mathrm{Pois}(c^3/6)$",
-            "Connectivity has threshold $p = (\\log n)/n$",
-            "The giant component appears at $p = 1/n$",
-            "Every monotone graph property has its threshold at $p = 1/n$"
+            "$p=\\frac12$",
+            "$p=\\frac{\\ln n}n$",
+            "$p=\\frac1n$",
+            "$p=\\frac1{n^3}$"
           ],
-          "answer": [
-            0,
-            1,
-            2
+          "answer": 2,
+          "explain": "The expected number is about $\\frac{(np)^3}6$. The value $\\frac{\\ln n}n$ belongs to connected graphs."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$X=n^2$ with the probability $\\frac1n$, and $X=0$ otherwise. What is true for $n\\to\\infty$?",
+          "choices": [
+            "$\\mathbb E[X]\\to\\infty$ and $\\mathbb P(X\\gt0)\\to0$",
+            "$\\mathbb E[X]\\to0$ and $\\mathbb P(X\\gt0)\\to0$",
+            "$\\mathbb E[X]\\to0$ and $\\mathbb P(X\\gt0)\\to1$",
+            "$\\mathbb E[X]\\to\\infty$ and $\\mathbb P(X\\gt0)\\to1$"
           ],
-          "explain": "The Poisson triangle count, the connectivity threshold and the giant component are foundational facts of Erdős–Rényi. Monotone properties do not share one threshold — connectivity ($\\log n/n$), triangle-containment ($1/n$), and Hamiltonicity ($\\log n/n$) all have different thresholds; the threshold depends on the property."
+          "answer": 0,
+          "explain": "$\\mathbb E[X]=n$, but $X\\gt0$ has only the probability $\\frac1n$. This is why a large mean is not enough, and we also need the variance.",
+          "hint": "Compute both numbers."
+        },
+        {
+          "type": "mcq",
+          "q": "$K_4$ has $4$ vertices and $6$ edges. For which $p$ is the expected number of copies of $K_4$ in $G(n,p)$ neither very small nor very large?",
+          "choices": [
+            "$p\\approx n^{-4}$",
+            "$p\\approx n^{-1}$",
+            "$p\\approx n^{-3/2}$",
+            "$p\\approx n^{-2/3}$"
+          ],
+          "answer": 3,
+          "explain": "The expected number is $\\binom n4p^6\\approx\\frac{n^4p^6}{24}$. It is of size $1$ if $p^6\\approx n^{-4}$.",
+          "hint": "Compute the expected number as for triangles."
+        },
+        {
+          "type": "mcq",
+          "q": "$\\mathbb E[X]=50$ and $\\operatorname{Var}(X)=100$. What does Chebyshev give for $\\mathbb P(X=0)$?",
+          "choices": [
+            "It is at most $0.5$.",
+            "It is at most $0.04$.",
+            "It is exactly $0.04$.",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "$\\frac{100}{50^2}=0.04$.",
+          "hint": "If $X=0$, how far is $X$ from its mean?"
         }
       ]
     },
@@ -246,39 +458,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Markov's inequality $\\mathbb{P}(X \\ge a) \\le \\mathbb{E}[X]/a$ requires:",
+          "q": "$X\\ge0$ and $\\mathbb E[X]=2$. What does Markov say about $\\mathbb P(X\\ge10)$?",
           "choices": [
-            "$X$ has finite variance",
-            "$X \\ge 0$",
-            "$X$ is independent of $a$",
-            "$X$ is integer-valued"
+            "It is exactly $\\frac15$.",
+            "It is at most $\\frac15$.",
+            "It is at most $\\frac1{100}$.",
+            "It is $0$."
           ],
           "answer": 1,
-          "explain": "Markov's inequality is for non-negative $X$ — it is the most elementary tail bound and the foundation for Chebyshev (apply Markov to $(X-\\mu)^2$) and Chernoff (apply Markov to $e^{tX}$)."
+          "explain": "$\\frac2{10}=\\frac15$."
+        },
+        {
+          "type": "numeric",
+          "q": "We throw $400$ fair coins. What is the bound of Chebyshev for a distance of at least $20$ from $200$?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "The variance is $100$, and $\\frac{100}{400}=0.25$."
         },
         {
           "type": "mcq",
-          "q": "Hoeffding's inequality for $S_n = X_1 + \\cdots + X_n$ with $X_i \\in [0,1]$ independent gives:",
+          "q": "Which bound falls faster for a large distance $t$, if $n$ is fixed?",
           "choices": [
-            "$\\mathbb{P}(|S_n - \\mathbb{E}S_n| \\ge t) \\le \\sigma^2/t^2$",
-            "$\\mathbb{P}(|S_n - \\mathbb{E}S_n| \\ge t) \\le 2\\exp(-2t^2/n)$",
-            "$\\mathbb{P}(S_n \\ge t) \\le \\mathbb{E}S_n/t$",
-            "$\\mathbb{P}(S_n = \\mathbb{E}S_n) = 1$"
+            "Chebyshev",
+            "This depends on $n$.",
+            "Both fall in the same way.",
+            "Hoeffding"
           ],
-          "answer": 1,
-          "explain": "Hoeffding: independent bounded variables have a sub-Gaussian tail. The bound $\\sigma^2/t^2$ is Chebyshev (polynomial decay), $\\mathbb{E}S_n/t$ is Markov, and $\\mathbb{P}(S_n = \\mathbb{E}S_n) = 1$ is the law of large numbers as a single point — all weaker than Hoeffding's exponential bound."
+          "answer": 3,
+          "explain": "$e^{-2t^2/n}$ falls faster than $\\frac1{t^2}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For Hoeffding’s theorem the $X_i$ must be independent. What can go wrong otherwise?",
+          "choices": [
+            "If all $X_i$ are equal, the sum can be far from its mean with a large probability.",
+            "The mean of the sum can be wrong.",
+            "The bound becomes negative.",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "If one coin decides all $X_i$, the sum is $0$ or $n$. Then the distance from $\\frac n2$ is always $\\frac n2$. The mean of the sum is right also without independence.",
+          "hint": "Take the same coin $n$ times."
         },
         {
           "type": "mcq",
-          "q": "In Shamir–Spencer's concentration for $\\chi(G(n,p))$, why does the vertex-exposure martingale have differences bounded by $1$?",
+          "q": "We throw $n$ balls into $n$ boxes at random. Let $X$ be the number of empty boxes. By how much can $X$ change if one ball goes into another box?",
           "choices": [
-            "Because $\\chi$ is monotone in $p$",
-            "Because revealing one new vertex's edges can change the chromatic number by at most $1$ — at worst the new vertex needs a fresh colour",
-            "Because $G(n,p)$ is connected with high probability",
-            "Because Hoeffding's constants are always $1$"
+            "By up to $n$",
+            "By at most $2$",
+            "By at most $1$",
+            "Not at all"
           ],
-          "answer": 1,
-          "explain": "Adding a single vertex to an existing optimal colouring needs at most one extra colour, so $\\chi$ changes by $\\le 1$. The Doob/exposure martingale of $\\chi$ conditional on revealed edges thus has $|c_i| \\le 1$, and Azuma gives $\\mathbb{P}(|\\chi - \\mathbb{E}\\chi| \\ge t) \\le 2e^{-t^2/(2n)}$."
+          "answer": 2,
+          "explain": "The old box may become empty, and the new one may become nonempty. So $X$ changes by $-1$, $0$ or $1$. The theorem on bounded differences applies with $c=1$.",
+          "hint": "Which two boxes are concerned?"
+        },
+        {
+          "type": "mcq",
+          "q": "The chromatic number of $G(n,p)$ usually lies within a few times $\\sqrt n$ of its mean. What does the proof not tell us?",
+          "choices": [
+            "That the chromatic number is nearly constant compared to $n$",
+            "That one vertex changes it by at most $1$",
+            "Where the mean lies",
+            "That large distances are unlikely"
+          ],
+          "answer": 2,
+          "explain": "The inequality speaks only about the distance from the mean. To find the mean one needs other arguments.",
+          "hint": "Does the bound contain the mean itself?"
         }
       ]
     }

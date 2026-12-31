@@ -6,34 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A Bayesian network has edges $A\\to C$, $B\\to C$, and $C\\to D$. Which factorization of the joint $p(A,B,C,D)$ does the graph assert?",
+          "q": "Rain and a sprinkler both make the lawn wet, and they are independent. The lawn is wet, and you learn that the sprinkler was on. What happens to the chance of rain?",
           "choices": [
-            "$p(A)\\,p(B)\\,p(C\\mid A,B)\\,p(D\\mid C)$",
-            "$p(A)\\,p(B)\\,p(C)\\,p(D)$",
-            "$p(A\\mid C)\\,p(B\\mid C)\\,p(C\\mid D)\\,p(D)$",
-            "$p(A,B,C,D)$ with no factorization (the graph adds nothing)"
+            "It stays the same.",
+            "It rises.",
+            "It falls.",
+            "It becomes $0$."
           ],
-          "answer": 0,
-          "explain": "The chain rule for a DAG is $p(x)=\\prod_i p(x_i\\mid \\mathrm{pa}(i))$. Here $A$ and $B$ have no parents, $C$ has parents $\\{A,B\\}$, and $D$ has parent $\\{C\\}$, giving $p(A)\\,p(B)\\,p(C\\mid A,B)\\,p(D\\mid C)$. Each factor is a small conditional table indexed only by a node and its parents."
-        },
-        {
-          "type": "mcq",
-          "q": "In the v-structure $A\\to C\\leftarrow B$ (a collider at $C$), with no other edges, when are $A$ and $B$ dependent?",
-          "choices": [
-            "Always, regardless of what is observed",
-            "Only when $C$ (or a descendant of $C$) is observed; if nothing is observed, $A\\perp B$",
-            "Only when $C$ is unobserved",
-            "Never; $A$ and $B$ are independent in every conditioning"
-          ],
-          "answer": 1,
-          "explain": "This is the collider rule of d-separation, the classic trap. With the collider $C$ unobserved the path $A\\to C\\leftarrow B$ is blocked, so $A\\perp B$ marginally. Observing $C$ (or any descendant of $C$) opens the path and makes $A$ and $B$ dependent — the 'explaining away' effect. This is the opposite of a chain or fork, where observing the middle node blocks the path."
+          "answer": 2,
+          "explain": "The sprinkler already explains the wet lawn. With the numbers of the figure the chance falls from $0.428$ (only the wet lawn is known) to $0.236$. It is not $0$, because both can happen."
         },
         {
           "type": "numeric",
-          "q": "Four binary variables. The full joint table over $(A,B,C,D)$ needs $2^4-1=15$ free parameters. For the network $A\\to C$, $B\\to C$, $C\\to D$, how many free parameters does the factorization $p(A)p(B)p(C\\mid A,B)p(D\\mid C)$ need in total?",
-          "answer": 7,
-          "tol": 0.5,
-          "explain": "Count free parameters per conditional table (one row sums to 1, so a binary node needs 1 parameter per parent configuration): $p(A)$ needs 1, $p(B)$ needs 1, $p(C\\mid A,B)$ needs $2^2=4$ (one per $(A,B)$ setting), and $p(D\\mid C)$ needs $2$. Total $1+1+4+2=7$, versus 15 for the full joint — the structural savings of conditional independence."
+          "q": "A network of yes-or-no variables has the arrows $A\\to C$ and $B\\to C$. How many numbers does one need for all probabilities?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "One for $A$, one for $B$, and four for $C$, one for each case of $A$ and $B$."
+        },
+        {
+          "type": "mcq",
+          "q": "$A\\to C\\to B$. When are $A$ and $B$ surely independent?",
+          "choices": [
+            "If $C$ is known.",
+            "If nothing is known.",
+            "Always.",
+            "Never."
+          ],
+          "answer": 0,
+          "explain": "Everything that $A$ tells about $B$ comes through $C$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A network has $p(m)=0.5$ for $M$ true. If $M$ is true, $A$ and $B$ are true with the chance $0.8$ each, independently given $M$. If $M$ is false, with the chance $0.2$ each. What is the chance that $B$ is true if $A$ is true?",
+          "answer": 0.68,
+          "tol": 0.0005,
+          "explain": "$p(A,B)=0.5\\cdot0.64+0.5\\cdot0.04=0.34$ and $p(A)=0.5$. So the answer is $\\frac{0.34}{0.5}$.",
+          "hint": "First compute the chance that both are true."
+        },
+        {
+          "type": "mcq",
+          "q": "The network is $A\\to E\\leftarrow B$, $E\\to F$. Which knowledge can make $A$ and $B$ dependent?",
+          "choices": [
+            "No knowledge at all",
+            "Only that of $E$",
+            "Only that of both $E$ and $F$",
+            "That of $E$ or of $F$"
+          ],
+          "answer": 3,
+          "explain": "$E$ is a collider. Its path is open if $E$ or something that follows from $E$ is known.",
+          "hint": "What does the definition of a closed path say about a collider?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which drawing describes <em>other</em> distributions than the three others?",
+          "choices": [
+            "$A\\to M\\to B$",
+            "$A\\to M\\leftarrow B$",
+            "$A\\leftarrow M\\leftarrow B$",
+            "$A\\leftarrow M\\to B$"
+          ],
+          "answer": 1,
+          "explain": "The other three all say: $A$ and $B$ are independent given $M$. In $A\\to M\\leftarrow B$ they are independent if $M$ is unknown.",
+          "hint": "Which independence does each drawing promise?"
         }
       ]
     },
@@ -41,40 +77,66 @@
       "title": "Markov random fields",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A Markov random field factorizes its joint distribution as:",
-          "choices": [
-            "$p(x)=\\prod_i p(x_i\\mid \\mathrm{pa}(i))$ over directed parents",
-            "$p(x)=\\frac1Z\\prod_c \\psi_c(x_c)$, a product of nonnegative potentials over the cliques $c$ of the graph",
-            "$p(x)=\\frac1Z\\sum_c \\psi_c(x_c)$",
-            "$p(x)=\\prod_i p(x_i)$, fully independent"
-          ],
-          "answer": 1,
-          "explain": "An MRF is undirected: it has no parents, so it factorizes over cliques as $p(x)=\\frac1Z\\prod_c\\psi_c(x_c)$ with potentials $\\psi_c\\ge0$ and partition function $Z=\\sum_x\\prod_c\\psi_c(x_c)$. Writing $\\psi_c=\\exp(-E_c)$ gives the equivalent Gibbs/Boltzmann form $p(x)\\propto\\exp(-\\sum_c E_c(x))$."
+          "type": "numeric",
+          "q": "Coloured squares with $w=3$. A square in the middle has $2$ blue and $2$ pink neighbours. What is its chance to be blue?",
+          "answer": 0.5,
+          "tol": 0.0005,
+          "explain": "Both colours have the weight $3^2$."
         },
         {
           "type": "mcq",
-          "q": "The Hammersley–Clifford theorem states that, for a strictly positive distribution $p(x) > 0$:",
+          "q": "Why does one not need $Z$ for the chance of one square if all the others are known?",
           "choices": [
-            "$p$ is Markov with respect to a graph $G$ iff $p$ is a Gibbs distribution factoring over the cliques of $G$",
-            "Every distribution is Gibbs over the complete graph",
-            "$p$ has no Markov structure unless the graph is a tree",
-            "The partition function $Z$ equals 1"
+            "$Z$ is always $1$.",
+            "$Z$ appears in both weights and cancels.",
+            "$Z$ is very small.",
+            "$Z$ depends only on the four neighbours."
+          ],
+          "answer": 1,
+          "explain": "The chance is a quotient of probabilities, and each has the same factor $\\frac1Z$."
+        },
+        {
+          "type": "mcq",
+          "q": "In a drawing without arrows, when does a set $S$ separate $A$ and $B$?",
+          "choices": [
+            "If $S$ contains at least half of the dots",
+            "If $S$ contains all colliders",
+            "If $S$ is a clique",
+            "If each path from $A$ to $B$ goes through $S$"
+          ],
+          "answer": 3,
+          "explain": "There are no colliders here. To know more can never open a path."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Two yes-or-no variables are connected by a line. Equal values have the weight $4$, different values $1$. What is $Z$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "There are four states with the weights $4,1,1,4$.",
+          "hint": "Add the weights of all states."
+        },
+        {
+          "type": "mcq",
+          "q": "The network $A\\to C\\leftarrow B$ is made into a Markov random field. Which lines are needed?",
+          "choices": [
+            "$A-C$, $B-C$ and $A-B$",
+            "$A-C$ and $B-C$",
+            "Only $A-C$",
+            "Only $A-B$"
           ],
           "answer": 0,
-          "explain": "Hammersley–Clifford is the undirected analogue of the BN factorization theorem: for strictly positive $p$, the global Markov property with respect to $G$ (separation in the graph implies conditional independence) is equivalent to a Gibbs factorization over the cliques of $G$. Strict positivity is essential — deterministic constraints can break the equivalence."
+          "explain": "The factor $p(c\\mid a,b)$ contains all three variables. So they must form a clique.",
+          "hint": "Which variables stand together in one factor?"
         },
         {
-          "type": "mcq",
-          "q": "In an MRF, the full conditional $p(x_i\\mid x_{-i})$ of a node depends only on:",
-          "choices": [
-            "the values of all other nodes",
-            "the values of $x_i$'s neighbors in the graph — its Markov blanket",
-            "only $x_i$ itself",
-            "the partition function $Z$"
-          ],
-          "answer": 1,
-          "explain": "In an MRF the Markov blanket of a node is exactly its set of graph neighbors: conditioned on its neighbors, a node is independent of everything else. So $p(x_i\\mid x_{-i})=p(x_i\\mid x_{\\mathcal{N}(i)})$, and the global partition function $Z$ cancels in the conditional. (In a Bayesian network the blanket is larger: parents, children, and the children's other co-parents.)"
+          "type": "numeric",
+          "q": "Three yes-or-no variables in a chain $a-b-c$, with the weight $2$ for equal neighbours and $1$ for others. What is the probability that all three are equal?",
+          "answer": 0.4444444444444444,
+          "tol": 0.005,
+          "explain": "For each value of $b$ the sum over $a$ is $3$, and the same for $c$. So $Z=2\\cdot3\\cdot3=18$. The two states with equal values have the weight $4$ each: $\\frac8{18}$.",
+          "hint": "To find $Z$, sum over $a$ and $c$ first."
         }
       ]
     },
@@ -82,35 +144,61 @@
       "title": "Exact inference",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Variable elimination computes a marginal by:",
-          "choices": [
-            "summing the full joint table over all unwanted variables at once",
-            "pushing each summation as far inside the factor product as possible, so it acts only on the factors containing that variable, then multiplying and summing one variable at a time",
-            "inverting the joint covariance matrix",
-            "drawing samples and averaging"
-          ],
-          "answer": 1,
-          "explain": "Variable elimination exploits distributivity: $\\sum_{x_k}\\prod_c\\psi_c=\\big(\\prod_{c:\\,x_k\\notin c}\\psi_c\\big)\\sum_{x_k}\\prod_{c:\\,x_k\\in c}\\psi_c$. Only the factors mentioning $x_k$ participate in its sum; the result is a new factor multiplied back in. Eliminating one variable at a time avoids ever materializing the full joint."
-        },
-        {
-          "type": "mcq",
-          "q": "The computational cost of variable elimination is governed by:",
-          "choices": [
-            "the number of nodes only",
-            "the size of the largest intermediate factor, i.e. exponential in the treewidth induced by the elimination order",
-            "the number of edges only",
-            "always exponential in the total number of variables, regardless of structure"
-          ],
-          "answer": 1,
-          "explain": "Each step builds a factor over the eliminated variable plus all its current neighbors; the largest such scope, minus one, over the best ordering is the treewidth. Cost is exponential in this width, not in the number of variables — a chain or tree has treewidth 1 and is linear-time, while a dense grid has large treewidth and is hard. Choosing a good elimination order is itself NP-hard."
+          "type": "numeric",
+          "q": "A star has one dot in the middle and $9$ leaves, all with yes-or-no variables. One sums over the middle first. How many numbers does the first table have?",
+          "answer": 1024,
+          "tol": 0.000001,
+          "explain": "The middle and its nine neighbours: $2^{10}$."
         },
         {
           "type": "numeric",
-          "q": "Consider the chain MRF $X_1 - X_2 - X_3$ with binary variables and pairwise potentials $\\psi_{12}(x_1,x_2)$ and $\\psi_{23}(x_2,x_3)$. Eliminating $X_1$ first produces a new factor $\\tau(x_2)=\\sum_{x_1}\\psi_{12}(x_1,x_2)$. Over how many values of $x_2$ is this intermediate factor $\\tau$ defined?",
+          "q": "What is the treewidth of a chain with $50$ dots?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "If one starts at an end, each table has two variables, and $2-1=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens in the drawing if one sums over a variable?",
+          "choices": [
+            "All lines disappear.",
+            "Its neighbours disappear too.",
+            "Its neighbours are connected with each other.",
+            "Nothing else changes."
+          ],
           "answer": 2,
-          "tol": 0.5,
-          "explain": "Summing out $x_1$ from $\\psi_{12}(x_1,x_2)$ leaves a function of $x_2$ alone, and $x_2$ is binary, so $\\tau$ has 2 entries. The largest scope in this elimination is a single variable, so the chain has treewidth 1 and inference is linear in the chain length — the reason chains and trees are easy."
+          "explain": "The new weight contains all neighbours, so they form a clique."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Each of $4$ yes-or-no variables is connected with all the others. How many variables does the largest table have, for the best order?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "Each variable has three neighbours, whichever one takes first. So the first table has four variables.",
+          "hint": "Does the order matter here?"
+        },
+        {
+          "type": "numeric",
+          "q": "A chain $a-b$ of yes-or-no variables has the weight $4$ for equal values and $1$ for others. In addition $a$ has the weight $2$ for yes and $1$ for no. What is the chance that $b$ is yes?",
+          "answer": 0.6,
+          "tol": 0.0005,
+          "explain": "Yes: $2\\cdot4+1\\cdot1=9$. No: $2\\cdot1+1\\cdot4=6$. So $\\frac9{15}$.",
+          "hint": "Sum over $a$, once for each value of $b$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can one use the same method for the most probable state, with a maximum instead of a sum?",
+          "choices": [
+            "The maximum is always larger than the sum.",
+            "The maximum needs no tables.",
+            "A factor $a\\ge0$ can be taken out of a maximum, just as out of a sum.",
+            "All weights are at most $1$."
+          ],
+          "answer": 2,
+          "explain": "The method only uses that factors can be moved out: $\\mathrm{max}(ab,ac)=a\\,\\mathrm{max}(b,c)$.",
+          "hint": "Which rule allows us to move sums inside the product?"
         }
       ]
     },
@@ -119,40 +207,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The sum–product (belief propagation) algorithm computes marginals by:",
+          "q": "What does a variable tell its neighbour $j$?",
           "choices": [
-            "passing messages between nodes and factors along the edges of a factor graph, then combining incoming messages at each node",
-            "matrix-inverting the joint distribution",
-            "enumerating every joint configuration",
-            "gradient descent on the log-likelihood"
+            "What it knows itself and has heard from its other neighbours",
+            "Only what it has heard from $j$",
+            "The whole table of all variables",
+            "The value of $Z$"
           ],
           "answer": 0,
-          "explain": "Belief propagation passes two kinds of messages on a factor graph — variable-to-factor $\\mu_{x\\to f}$ and factor-to-variable $\\mu_{f\\to x}$ — each a product/sum over the rest of the graph behind that edge. A node's marginal is the (normalized) product of all incoming factor messages. It reuses shared subcomputations, computing every marginal in roughly the cost of one."
+          "explain": "What it has heard from $j$ is left out. Otherwise $j$ would count its own news twice."
+        },
+        {
+          "type": "numeric",
+          "q": "A chain with $6$ variables. How many rounds are needed until all beliefs are surely exact?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The news from one end to the other goes over five lines."
         },
         {
           "type": "mcq",
-          "q": "On what graphs is belief propagation exact, and what happens otherwise?",
+          "q": "On which drawings are the beliefs always exact?",
           "choices": [
-            "Exact on any graph",
-            "Exact on trees (graphs with no cycles), where two message sweeps suffice; on graphs with cycles, loopy BP is an iterative approximation that may not converge",
-            "Exact only on complete graphs",
-            "Never exact; always an approximation"
+            "On all drawings",
+            "On rings",
+            "On grids",
+            "On trees"
+          ],
+          "answer": 3,
+          "explain": "In a tree no news can come back to its sender. A chain is a tree too."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Equal neighbours have the weight $4$, others $1$. The variable $a$ has only the neighbour $b$ and the weights $2:1$ for yes and no. What is the quotient of the two values (yes to no) in the message to $b$?",
+          "answer": 1.5,
+          "tol": 0.0005,
+          "explain": "$2\\cdot4+1\\cdot1=9$ and $2\\cdot1+1\\cdot4=6$.",
+          "hint": "Put the numbers into the formula for the message."
+        },
+        {
+          "type": "numeric",
+          "q": "A variable with yes-or-no values and no hint gets two messages: $3:1$ and $2:1$ for yes. What chance of yes does it believe in?",
+          "answer": 0.8571428571428571,
+          "tol": 0.005,
+          "explain": "The product is $6:1$.",
+          "hint": "Multiply the messages, then divide by the sum."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are the beliefs in a ring with one hint too sure?",
+          "choices": [
+            "There are too few rounds.",
+            "The hint comes back round the ring and is counted several times.",
+            "The weights are not positive.",
+            "Rings have no exact distribution."
           ],
           "answer": 1,
-          "explain": "On a tree there is a unique path between any two nodes, so messages factor cleanly and a leaves-to-root then root-to-leaves sweep gives exact marginals. On a graph with cycles the same updates can be iterated (loopy BP) as a popular approximation, but messages may double-count evidence circulating around loops, and convergence is not guaranteed."
-        },
-        {
-          "type": "mcq",
-          "q": "You add one edge to a tree-shaped pairwise model, which creates a cycle, and run loopy belief propagation. On this instance the marginals come out right. Which guarantee has still been lost?",
-          "choices": [
-            "that the joint distribution can be normalized",
-            "that each message uses only information from neighbours",
-            "that two sweeps give the exact marginals for every choice of potentials",
-            "None: the correct marginals show that the method is exact on this graph."
-          ],
-          "answer": 2,
-          "explain": "Exactness is proved for trees, where the parts of the graph behind different edges are separate. With a cycle, evidence can return to where it started and be counted again. One good instance proves nothing about the others: three binary variables in a triangle with equal couplings and no preference for either value have marginals $\\tfrac12,\\tfrac12$, and uniform messages give exactly that. Add a preference at one of them and the answer is in general only approximate.",
-          "hint": "Separate what is true of this one instance from what holds for every model on the graph."
+          "explain": "The messages cannot know that the news from both sides has the same source. The exact distribution exists, but the messages do not find it.",
+          "hint": "Follow the hint from one dot to the next."
         }
       ]
     },
@@ -161,39 +274,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Using $\\log p(x)=\\mathrm{ELBO}(q)+\\mathrm{KL}\\big(q(z)\\,\\|\\,p(z\\mid x)\\big)$, why is the ELBO a lower bound on the evidence $\\log p(x)$, and what does maximizing it accomplish?",
+          "q": "Why do we maximize the lower bound instead of making the divergence small directly?",
           "choices": [
-            "Because $\\mathrm{KL}\\ge0$, so $\\mathrm{ELBO}=\\log p(x)-\\mathrm{KL}\\le\\log p(x)$; since $\\log p(x)$ is fixed in $q$, maximizing the ELBO minimizes $\\mathrm{KL}(q\\,\\|\\,p(\\cdot\\mid x))$",
-            "Because the ELBO equals $\\log p(x)$ exactly for every $q$",
-            "Because $\\mathrm{KL}\\le 0$ always",
-            "Because the ELBO is the entropy of $q$"
+            "The divergence can be negative.",
+            "The bound contains only $p(x,z)$ and $q$, which we can compute.",
+            "The bound does not depend on $q$.",
+            "The divergence is always infinite."
           ],
-          "answer": 0,
-          "explain": "KL divergence is nonnegative and zero only when $q=p(\\cdot\\mid x)$. So $\\mathrm{ELBO}=\\log p(x)-\\mathrm{KL}\\le\\log p(x)$, with equality at the true posterior. Because $\\log p(x)$ does not depend on $q$, pushing the ELBO up is exactly pulling $\\mathrm{KL}(q\\,\\|\\,p(\\cdot\\mid x))$ down — turning intractable inference into tractable optimization over $q$."
+          "answer": 1,
+          "explain": "The divergence contains $p(z\\mid x)$, and for this one needs $p(x)$. Both ways lead to the same best $q$."
+        },
+        {
+          "type": "numeric",
+          "q": "$\\log p(x)=-2$ and the lower bound is $-2.75$. What is $\\mathrm{KL}(q\\,\\|\\,p(z\\mid x))$?",
+          "answer": 0.75,
+          "tol": 0.0005,
+          "explain": "The two add up to $\\log p(x)$, so it is $-2-(-2.75)$."
+        },
+        {
+          "type": "numeric",
+          "q": "$p(x,1)=0.2$ and $p(x,0)=0.05$. For which $q=q(1)$ is there no gap?",
+          "answer": 0.8,
+          "tol": 0.0005,
+          "explain": "$\\frac{0.2}{0.2+0.05}$, the true chance of $z=1$ after $x$ is seen."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Two normal variables have the variance $1$ and the correlation $0.6$. Which variance does the best product have in each variable?",
+          "answer": 0.64,
+          "tol": 0.0005,
+          "explain": "$1-\\rho^2=1-0.36$.",
+          "hint": "The best spread satisfies $s^2=1-\\rho^2$."
         },
         {
           "type": "mcq",
-          "q": "The mean-field family makes which assumption, and how is it optimized?",
+          "q": "Mean field changes one factor at a time. What can happen?",
           "choices": [
-            "$q(z)=\\prod_j q_j(z_j)$ factorizes over the latent variables, optimized by coordinate ascent (CAVI) with update $\\log q_j(z_j)\\propto \\mathbb{E}_{-j}[\\log p(x,z)]$",
-            "$q(z)=p(z\\mid x)$ exactly",
-            "$q$ is a single Gaussian centered at the MAP estimate",
-            "$q$ has full covariance and is solved in closed form"
+            "The bound can fall in some steps.",
+            "It always finds the exact answer.",
+            "The factors stop being distributions.",
+            "It stops at a local maximum that is not the best one."
           ],
-          "answer": 0,
-          "explain": "Mean-field assumes the variational posterior factorizes, $q(z)=\\prod_j q_j(z_j)$. Holding all other factors fixed, the optimal $j$-th factor is $\\log q_j(z_j)=\\mathbb{E}_{q_{-j}}[\\log p(x,z)]+\\mathrm{const}$. Cycling these coordinate-ascent updates (CAVI) monotonically increases the ELBO to a local optimum. The factorization sacrifices the ability to capture posterior correlations."
+          "answer": 3,
+          "explain": "Each step makes the bound larger or leaves it. But this does not exclude several maxima.",
+          "hint": "Is a step that is best for one factor also best for all together?"
         },
         {
           "type": "mcq",
-          "q": "Variational inference and MCMC are both used when exact inference is intractable. A key qualitative difference is:",
+          "q": "$z$ is $0$ or $1$ and $p(z=1\\mid x)=0.3$. The guess says $z=1$ surely, so $q(1)=1$. How large is the gap?",
           "choices": [
-            "VI turns inference into a deterministic optimization that converges fast but is only approximate (biased by the variational family); MCMC is asymptotically exact but can be slow to mix",
-            "VI is asymptotically exact while MCMC is always biased",
-            "they always give identical answers",
-            "MCMC requires the posterior to be Gaussian"
+            "$\\log\\frac1{0.3}$",
+            "$0$",
+            "$\\log\\frac1{0.7}$",
+            "It is infinite."
           ],
           "answer": 0,
-          "explain": "VI fits a $q$ from a restricted family by maximizing the ELBO: fast and deterministic, but the answer is biased by the family (e.g. mean-field underestimates posterior variance). MCMC such as Gibbs sampling draws correlated samples whose distribution converges to the exact target, so it is asymptotically unbiased, but may need many iterations to mix. The trade-off is speed-with-bias versus exactness-with-cost."
+          "explain": "$\\mathrm{KL}=1\\cdot\\log\\frac1{0.3}$. The case $z=0$ has the weight $q(0)=0$ and adds nothing. The gap would be infinite only if $q$ believed in something impossible.",
+          "hint": "Put $q(1)=1$ and $q(0)=0$ into the formula for the divergence."
         }
       ]
     },
@@ -202,40 +341,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In Gibbs sampling, each variable $x_i$ is updated by drawing a fresh value from:",
+          "q": "What does one step of Gibbs sampling do?",
           "choices": [
-            "its full conditional $p(x_i\\mid x_{-i})$, which depends only on its Markov blanket",
-            "its marginal $p(x_i)$",
-            "the uniform distribution",
-            "the joint $p(x)$ directly"
+            "It chooses a new state with all variables at once.",
+            "It moves to the most probable state.",
+            "It draws one variable anew, given the current values of the others.",
+            "It computes $Z$."
           ],
-          "answer": 0,
-          "explain": "Gibbs sampling sweeps the variables, resampling each from its full conditional given the current values of all others, $p(x_i\\mid x_{-i})$. Because of the Markov-blanket property, this conditional only involves $x_i$'s blanket (neighbors in an MRF), so each update is cheap. The intractable normalizer $Z$ cancels within the conditional."
+          "answer": 2,
+          "explain": "For this one needs only the neighbours of the variable."
+        },
+        {
+          "type": "numeric",
+          "q": "Coloured squares with $w=3$. A square has $4$ neighbours, $3$ of them blue. With which chance does the next step make it blue?",
+          "answer": 0.9,
+          "tol": 0.0005,
+          "explain": "$\\frac{3^3}{3^3+3}=\\frac{27}{30}$."
         },
         {
           "type": "mcq",
-          "q": "Why does running Gibbs sampling (or any valid MCMC) eventually produce samples from the target distribution $p$?",
+          "q": "Two bits are always equal, both $0$ or both $1$, with the probability $\\frac12$ each. What does Gibbs sampling do?",
           "choices": [
-            "The samples are drawn i.i.d. from $p$ directly",
-            "The updates define a Markov chain whose stationary (invariant) distribution is $p$, so the chain's distribution converges to $p$ and long-run averages estimate $\\mathbb{E}_p[\\,\\cdot\\,]$",
-            "Because every chain converges to the uniform distribution",
-            "Because the ELBO is maximized"
+            "It visits all four states.",
+            "It jumps between $00$ and $11$.",
+            "It never leaves the start.",
+            "It ends in $01$."
           ],
-          "answer": 1,
-          "explain": "Gibbs sampling builds a Markov chain whose transition kernel leaves $p$ invariant (each full-conditional update preserves $p$ as its stationary distribution). For an ergodic chain the marginal converges to that stationary $p$ regardless of the start, and time-averages along the trajectory converge to expectations under $p$. The samples are correlated, not independent — this is the price of MCMC."
+          "answer": 2,
+          "explain": "Each bit is drawn given the other one, so it copies it."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Two bits differ with the probability $d=0.1$. In one round first $x$ and then $y$ is drawn anew. What is the probability that $x$ is different after the next round?",
+          "answer": 0.18,
+          "tol": 0.0005,
+          "explain": "Exactly one of two steps must take the opposite: $2\\cdot0.1\\cdot0.9$.",
+          "hint": "$x$ copies $y$ or not, and $y$ has copied the old $x$ or not."
         },
         {
           "type": "mcq",
-          "q": "Two binary variables have $p(0,0)=p(1,1)=\\tfrac12$ and $p(0,1)=p(1,0)=0$. You run Gibbs sampling from $(0,0)$, updating one variable at a time. What happens?",
+          "q": "Why does a step not change the distribution $p$?",
           "choices": [
-            "The chain stays at $(0,0)$ forever, although every update leaves $p$ invariant.",
-            "The chain converges to $p$, but slowly.",
-            "The updates do not leave $p$ invariant, so the chain converges to a different distribution.",
-            "The full conditionals cannot be computed without $Z$."
+            "Because the others keep the distribution $p(x_{-i})$, and $x_i$ is drawn from $p(x_i\\mid x_{-i})$",
+            "Because $p$ is the same for all states",
+            "Because the step is very small",
+            "Because the chain has already run for a long time"
           ],
           "answer": 0,
-          "explain": "Given that the other variable is $0$, each variable is $0$ with probability $1$, so no single update can move the chain. $p$ is invariant, but the chain is not irreducible: $(1,1)$ cannot be reached from $(0,0)$. Invariance alone does not give convergence; ergodicity is needed as well. With $p(0,1)$ and $p(1,0)$ small but positive the chain would converge, slowly.",
-          "hint": "Compute the full conditional of the first variable when the second is $0$."
+          "explain": "The product of the two is $p(x)$ again.",
+          "hint": "Write $p(x)$ as a product of two factors."
+        },
+        {
+          "type": "mcq",
+          "q": "Four runs from the same start all give almost the same result. What do we know?",
+          "choices": [
+            "The result is correct.",
+            "The runs are independent of the start.",
+            "The model is a tree.",
+            "Not much: they may all be stuck in the same region."
+          ],
+          "answer": 3,
+          "explain": "Runs from <em>different</em> starts are a better test. But also this is no proof.",
+          "hint": "Think of the two bits with $d=0.02$ and the start $11$."
         }
       ]
     }

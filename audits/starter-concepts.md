@@ -11,21 +11,21 @@ reach into upstream foundations or stay within their own cluster.
 
 | section | concepts | intra edges | cross out | cross in | density |
 |---|---:|---:|---:|---:|---:|
-| Logic & Foundations | 67 | 95 | 9 | 27 | 0.134 |
-| Algebra & homological | 166 | 251 | 25 | 138 | 0.151 |
-| Higher categories & toposes | 45 | 68 | 23 | 4 | 0.511 |
-| Analysis | 279 | 471 | 71 | 104 | 0.254 |
-| Probability & statistics | 121 | 188 | 31 | 55 | 0.256 |
-| Geometry & topology | 170 | 285 | 40 | 108 | 0.235 |
-| Number theory | 137 | 189 | 59 | 43 | 0.431 |
-| Modular forms & L-functions | 116 | 172 | 64 | 37 | 0.552 |
-| Algebraic geometry | 231 | 354 | 84 | 37 | 0.364 |
-| Combinatorics & graph theory | 102 | 104 | 40 | 10 | 0.392 |
-| Mathematical physics | 120 | 138 | 70 | 6 | 0.583 |
-| Control theory & optimization | 67 | 72 | 30 | 15 | 0.448 |
-| Learning theory & data science | 74 | 78 | 41 | 3 | 0.554 |
+| Logic & Foundations | 67 | 95 | 9 | 31 | 0.134 |
+| Algebra & homological | 202 | 310 | 29 | 156 | 0.144 |
+| Higher categories & toposes | 54 | 79 | 30 | 4 | 0.556 |
+| Analysis | 333 | 571 | 83 | 117 | 0.249 |
+| Probability & statistics | 139 | 219 | 35 | 59 | 0.252 |
+| Geometry & topology | 206 | 333 | 54 | 117 | 0.262 |
+| Number theory | 164 | 220 | 70 | 44 | 0.427 |
+| Modular forms & L-functions | 116 | 172 | 64 | 40 | 0.552 |
+| Algebraic geometry | 231 | 354 | 84 | 39 | 0.364 |
+| Combinatorics & graph theory | 120 | 122 | 46 | 10 | 0.383 |
+| Mathematical physics | 120 | 138 | 70 | 7 | 0.583 |
+| Control theory & optimization | 67 | 72 | 30 | 17 | 0.448 |
+| Learning theory & data science | 74 | 78 | 41 | 4 | 0.554 |
 
-## EMPTY — concepts with no prereqs (6)
+## EMPTY — concepts with no prereqs (8)
 
 Concepts whose `prereqs` field is `[]` and whose owning topic is *not*
 a foundation/prereq topic. Almost always indicates a missing cross-
@@ -38,8 +38,10 @@ at brand-new progress alongside genuine entry points like
 | advanced-complex-analysis | `aca-overview` | The graduate landscape |
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
 | convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
+| discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
+| discrete-geometry | `dg-tilings` | Aperiodic tilings |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
-| game-theory | `gt-normal-form` | Normal-form games & dominance |
+| game-theory | `gt-normal-form` | Games and dominated choices |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
 ## THIN-NEW — new-arc concepts with intra-topic-only prereqs (13)
@@ -66,4 +68,4 @@ uses these to populate "See also" asides).
 | simplicial-sets-and-nerve | `horn-filling` | Inner-horn filling and quasi-categorical nerves | `kan-complex`, `nerve-of-category` |
 | simplicial-sets-and-nerve | `kan-complex` | Kan complexes | `simplicial-set` |
 
-Foundations excluded from the EMPTY check: `algebra`, `algebraic-topology`, `complex-analysis`, `graph-theory-fundamentals`, `linear-algebra`, `naive-set-theory`, `point-set-topology`, `projective-plane`, `real-analysis`.
+Foundations excluded from the EMPTY check: `algebra`, `algebraic-topology`, `complex-analysis`, `graph-theory-fundamentals`, `inequalities`, `linear-algebra`, `naive-set-theory`, `point-set-topology`, `projective-plane`, `real-analysis`.

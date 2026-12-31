@@ -11,7 +11,7 @@
         "algebraic-structures",
         "lin-singular-directions"
       ],
-      "blurb": "Every real $A\\in\\mathbb{R}^{m\\times n}$ factors as $A=U\\Sigma V^{T}$ with orthogonal $U,V$ and non-negative diagonal $\\Sigma$. The truncation $A_k=\\sum_{i\\le k}\\sigma_i u_i v_i^{T}$ is the best rank-$k$ approximation in any unitarily invariant norm (Eckart–Young), with Frobenius error $\\sum_{i>k}\\sigma_i^{2}$.",
+      "blurb": "Each matrix is a sum of layers of rank 1, sorted by their singular values. The first $k$ layers give the best approximation of rank $k$, and the squared error is the sum of the squares of the other singular values.",
       "tags": [
         "foundation"
       ]
@@ -23,7 +23,7 @@
       "prereqs": [
         "svd-eckart-young"
       ],
-      "blurb": "Center the data matrix, take its SVD, keep the top-$k$ right singular vectors as principal directions. The $j$th component captures variance $\\sigma_j^{2}/n$; the scree plot's elbow is the standard cutoff. Beware: variance captured is not the same as signal captured.",
+      "blurb": "The main direction of a cloud of points is the eigenvector of the covariance matrix with the largest eigenvalue. Along it the variance is largest, and the points are nearest to this line.",
       "tags": [
         "foundation"
       ]
@@ -36,7 +36,7 @@
         "svd-eckart-young",
         "adjacency-and-laplacian"
       ],
-      "blurb": "On a weighted graph $G$, the Laplacian $L=D-A$ is symmetric PSD with $f^{T}Lf=\\sum_{ij\\in E}w_{ij}(f_i-f_j)^{2}$. The multiplicity of $0$ counts components; small $\\lambda_2$ (the Fiedler value) signals a near-bottleneck. The symmetric normalisation $L_{\\mathrm{sym}}=I-D^{-1/2}AD^{-1/2}$ has spectrum in $[0,2]$.",
+      "blurb": "The Laplacian $L=D-W$ of a network compares each dot with its neighbours. It has the eigenvalue $0$ once for each connected part, and a small second eigenvalue means that the network is almost cut.",
       "tags": [
         "foundation"
       ]
@@ -49,7 +49,7 @@
         "graph-laplacian",
         "cheeger-inequality"
       ],
-      "blurb": "Embed each vertex via the bottom $k$ eigenvectors of $L_{\\mathrm{sym}}$, row-normalise to land on $S^{k-1}$, then $k$-means. The bottom-$k$ eigenvector problem is the continuous relaxation of normalised cut; Cheeger's inequality $\\lambda_2/2\\le h(G)\\le\\sqrt{2\\lambda_2}$ certifies the spectral sweep cut.",
+      "blurb": "To divide points into groups, connect near points to a network and use its calmest functions. This solves an easier form of the problem of the best cut, and finds groups that two centres cannot find.",
       "tags": [
         "foundation"
       ]
@@ -63,7 +63,7 @@
         "rw-markov-chains",
         "rw-stationary-distribution"
       ],
-      "blurb": "Stationary distribution of $G_\\alpha=\\alpha P + (1-\\alpha)\\tfrac{1}{n}\\mathbf{1}\\mathbf{1}^{T}$ with $P$ the column-stochastic web-link transition and $\\alpha\\approx 0.85$. Power iteration converges geometrically with rate $\\alpha$, independent of $n$ — the teleportation is what makes it ship at web scale.",
+      "blurb": "The rank of a page is the share of time that a random visitor spends there, who follows links and sometimes jumps. Repeating one simple step finds the ranks, with an error of at most $2\\alpha^t$.",
       "tags": [
         "foundation"
       ]
@@ -76,7 +76,7 @@
         "svd-eckart-young",
         "hdg-johnson-lindenstrauss"
       ],
-      "blurb": "Sketch $Y=A\\Omega$ with $\\Omega\\in\\mathbb{R}^{n\\times(k+p)}$ Gaussian, QR to get $Q$, then the small SVD of $Q^{T}A$ recovers the top-$k$ singular vectors with expected error $(1+k/(p-1))\\sum_{i>k}\\sigma_i^{2}$. The same JL projection preserves pairwise distances to factor $1\\pm\\varepsilon$ in $k=O(\\log n/\\varepsilon^{2})$ dimensions.",
+      "blurb": "A few random mixtures of the columns of a matrix lie close to its most important layers. So one can compute these layers from a small matrix, with an error close to the best one.",
       "tags": [
         "duality"
       ]
@@ -89,7 +89,7 @@
         "svd-eckart-young",
         "graph-laplacian"
       ],
-      "blurb": "Pick $m\\ll n$ landmarks; approximate the full kernel matrix $K\\approx K_{nm}K_{mm}^{+}K_{nm}^{T}$. Storage $O(nm)$ instead of $O(n^{2})$; eigenvectors extend out-of-sample. With leverage-score sampling, $m=O(k\\log k/\\varepsilon^{2})$ landmarks suffice for relative-$\\varepsilon$ top-$k$ recovery.",
+      "blurb": "A large table of similarities can be described by a few of its columns: $\\tilde K=K_{nZ}K_{ZZ}^{-1}K_{nZ}^T$. The chosen points are exact, and the others are as good as the chosen ones describe them.",
       "tags": [
         "foundation"
       ]

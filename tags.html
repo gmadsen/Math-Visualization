@@ -9,6 +9,7 @@
 <script defer src="./vendor/katex/contrib/auto-render.min.js"></script>
 <script src="./js/theme-toggle.js"></script>
 <script src="./js/breadcrumb.js"></script>
+<script defer src="./js/collections-nav.js"></script>
 <script src="./js/display-prefs.js"></script>
 <script defer src="./js/progress.js"></script>
 <script defer src="./concepts/bundle.js"></script>
@@ -470,8 +471,8 @@ window.MVRenderMath = function(el){
 
     tdClose.addEventListener('click', closeTag);
     document.addEventListener('keydown', (e) => {
-      // Escape closes an open menu of the bar first; heard on the way down, before the menu closes itself.
-      if (e.key === 'Escape' && !document.querySelector('nav.toc .toc-more [aria-expanded="true"], .toc-more-btn[aria-expanded="true"]')) closeTag();
+      // Escape closes an open menu of the bar or Collections first; heard on the way down, before the menu closes itself.
+      if (e.key === 'Escape' && !document.querySelector('nav.toc .toc-more [aria-expanded="true"], .toc-more-btn[aria-expanded="true"], .mv-col-trigger[aria-expanded="true"]')) closeTag();
     }, true);
 
     // Untagged list — alphabetical by topic, then concept title.
