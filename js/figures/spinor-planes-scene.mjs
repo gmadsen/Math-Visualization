@@ -72,7 +72,7 @@ export const FIGURES = {
         state: () => [...S].sort(),
         targets: [
           { goal: 'Choose four matrices so that all pairs anticommute.', setup: start, check: () => (S.length === 4 && good()) || now(), hint: 'With all three of $X1$, $Y1$, $Z1$ you cannot go on. Take one of them away, and use its letter with a second one.', why: 'Three are used for the three directions of the momentum and one for the mass. The usual choice is $XX$, $XY$, $XZ$ and $Z1$.' },
-          { goal: 'Choose five matrices so that all pairs anticommute.', setup: start, check: () => (S.length === 5 && good()) || now(), hint: 'Start with four. The product of all four, up to a factor, is a fifth one.', why: 'For $XX,XY,XZ,Z1$ the fifth is $Y1$. It is called $\\gamma^5$ up to a factor, and it tells left-handed from right-handed electrons.' },
+          { goal: 'Choose five matrices so that all pairs anticommute.', setup: start, check: () => (S.length === 5 && good()) || now(), hint: 'Start with four. The product of all four, up to a factor, is a fifth one.', why: 'For $XX,XY,XZ,Z1$ the fifth is $Y1$. Up to factors, the matrices $\\gamma^0,\\gamma^1,\\gamma^2,\\gamma^3$ from the text below are $Z1,YX,YY,YZ$. For them the fifth is $X1$, and it is called $\\gamma^5$.' },
           { goal: 'Choose six matrices so that all pairs anticommute.', setup: start, impossible: true, check: () => (S.length >= 6 && good()) || now(), why: 'Take five that pairwise anticommute. Their product commutes with each of them, and it turns out to be a multiple of $1$. A sixth would have to anticommute with this product of five, but nothing except $0$ anticommutes with a multiple of $1$.' },
         ],
         onSelect: () => draw(),
