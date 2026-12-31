@@ -153,6 +153,7 @@ const PAGES = [
     page: 'galois.html',
     interact: [
       { widget: 'w-permute', click: '#w-permute-board [data-key="i0"]' },
+      { widget: 'w-permute', click: '#pe-r button' },
       { widget: 'w-gal', click: '#ro-f [data-v="true"]', verify: goalState('met') },
       { widget: 'w-galois-normsep', click: '#ad-f [data-v="cube"]', verify: goalState('met') },
       { widget: 'w-galois-primitive', range: '#co-c' },
