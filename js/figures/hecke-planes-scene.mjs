@@ -310,7 +310,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => I.v,
         targets: [
-          { goal: 'Find a prime for which $\\alpha$ and $\\beta$ are close together: the angle between them must be less than $70^\\circ$.', setup, check: () => (2 * th() * 180) / PI < 70 || `the angle is $${num((2 * Math.min(th(), PI - th()) * 180) / PI, 0)}^\\circ$.`, hint: 'Go to larger primes.', why: 'For $p=47$ the coefficient $\\tau(47)$ is about $86$ percent of the largest value that is possible.' },
+          { goal: 'Find a prime for which $\\alpha$ and $\\beta$ are close together: the angle between them must be less than $70^\\circ$.', setup, check: () => (2 * th() * 180) / PI < 70 || `the angle is $${num((2 * Math.min(th(), PI - th()) * 180) / PI, 0)}^\\circ$.`, hint: 'Go to larger primes.', why: 'For $p=47$ the coefficient $\\tau(47)$ is about $85$ percent of the largest value that is possible.' },
           { goal: 'Find a prime for which $\\tau(p^2)$ is nearly $0$, compared with $p^{11}$: less than $0.05$.', setup, check: () => Math.abs(share(i(), 2)) < 0.05 || `the bar for $r=2$ has the height $${num(share(i(), 2), 2)}$.`, hint: '$\\tau(p^2)=\\tau(p)^2-p^{11}$. So $\\cos\\theta$ must be close to $\\pm\\frac12$.', why: 'For $p=11$ and $p=19$ the angle $\\theta$ is close to $60^\\circ$. Then $\\alpha^2+\\alpha\\beta+\\beta^2$ is close to $0$.' },
           { goal: 'Find a prime for which $\\alpha$ and $\\beta$ are two different real numbers.', setup, impossible: true, check: () => 'they are not real.', why: 'This would mean $|\\tau(p)|\\gt2p^{11/2}$. Deligne proved in 1974 that this never happens. It had been a conjecture of Ramanujan since 1916.' },
         ],
