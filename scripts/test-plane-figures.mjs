@@ -444,3 +444,11 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('étale cohomology: branches, roots over finite fields, fixed points, numbers of points and torsion', () => {
+  assert.deepEqual([parts(3, [1.5, 0], 1.1), parts(3, [1, 0], 1.1)], [3, 1]);
+  assert.deepEqual([rootsModulo(5, 4, 2), rootsModulo(3, 6, 2).count, rootsModulo(7, 4, 2).next.filter((j, i) => i === j).length], [{ count: 4, next: [1, 2, 3, 0] }, 2, 2]);
+  assert.deepEqual([cycles([2, 3, 0, 1]), fixedPoints(-2, 3).length, fixedPoints(1, 3), fixedPoints(1, 0), fixedPoints(3, 5).length], [[[0, 2], [1, 3]], 3, [], null, 2]);
+  assert.deepEqual([curveNumbers(5, -3, 1), curveNumbers(5, 0, 2), curveNumbers(3, 0, 2), surfaceNumbers(2, 1, 1, 1), surfaceNumbers(2, 1, 1, 2)], [9, 36, 16, 5, 25]);
+  const left = (/** @type {number} */ n, /** @type {number} */ p, /** @type {boolean} */ o) => torsion(n, p, o).filter((t) => t[2]).length; assert.deepEqual([left(4, 0, true), left(6, 2, true), left(6, 2, false), left(4, 2, true)], [16, 18, 9, 4]);
+});
