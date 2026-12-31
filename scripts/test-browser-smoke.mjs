@@ -1336,6 +1336,27 @@ const PAGES = [
     quiz: 'pomdp-model',
   },
   {
+    // Additive number theory, on the teaching patterns.
+    page: 'additive-number-theory.html',
+    interact: [
+      { widget: 'w-an-sums', click: '[data-key="a4"]' },
+      { widget: 'w-an-lattice', drag: '#w-an-lattice-board [data-key="z"]', by: [40, 0] },
+      { widget: 'w-an-circle', range: '#an-n' },
+      { widget: 'w-an-table', range: '#an-t' },
+      { widget: 'w-an-meet', range: '#an-a' },
+      { widget: 'w-an-coins', range: '#an-e' },
+      { widget: 'w-an-remainders', range: '#an-s' },
+      { widget: 'w-an-shadows', click: '#an-m [data-v="3"]' },
+      { widget: 'w-an-walk', range: '#an-al' },
+      { widget: 'w-an-peaks', range: '#an-f' },
+      { widget: 'w-an-stairs', range: '#an-h' },
+      { widget: 'w-an-series', range: '#an-d' },
+      { widget: 'w-an-poles', range: '#an-l' },
+      { widget: 'w-an-errors', range: '#an-v' },
+    ],
+    quiz: 'two-squares-theorem',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
