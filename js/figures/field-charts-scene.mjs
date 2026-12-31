@@ -93,6 +93,7 @@ export function readoutTeX(mode, s) {
   if (mode === 'loop') return `The flux out of the loop is $${inside(s)}$.`;
   if (mode === 'polar') { const [p, q] = strengths(s); return `$E=(${num(s.a)}\\cos t,\\ \\cos(t-${s.d}^\\circ))$. Its strength lies between $${num(q)}$ and $${num(p)}$.`; }
   if (mode === 'observer') { const [e, b] = seen(s.b, s.v); return `At $v=${num(s.v)}$ one measures $E=${num(e)}$ and $B=${num(b)}$. $E^2-B^2=${num(1 - s.b * s.b)}$ for everyone.`; }
+  if (s.v === 0) return 'There was no push, so there is no news.';
   return `The news has reached the distance $${num(s.t, 1)}$. The line that went straight up jumps by $${num(jump(s.v), 0)}^\\circ$ along the ring.`;
 }
 

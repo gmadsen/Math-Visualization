@@ -149,6 +149,26 @@ const PAGES = [
     ],
   },
   {
+    // Commutative algebra. Plane figures of js/figures/ring-planes.mjs: tapped tiles, buttons, sliders, points to drag.
+    page: 'commutative-algebra.html',
+    interact: [
+      { widget: 'w-lat', click: '#w-lat-board [data-key="d3"]' },
+      { widget: 'w-pm', range: '#po-u' },
+      { widget: 'w-zar', range: '#zc-f' },
+      { widget: 'w-rad', click: '#w-rad-board [data-key="a6"]' },
+      { widget: 'w-tens', range: '#te-m' },
+      { widget: 'w-noeth', click: '#w-noeth-board [data-key="m11"]' },
+      { widget: 'w-noeth', click: '#mo-r button' },
+      { widget: 'w-loc', range: '#lo-s' },
+      { widget: 'w-commutative-algebra-completion', click: '#w-commutative-algebra-completion-board [data-key="d02"]', verify: goalState('open') },
+      { widget: 'w-flat', click: '#fa-f [data-v="extra"]' },
+      { widget: 'w-tan', click: '#ta-c [data-v="cusp"]' },
+      { widget: 'w-int', range: '#no-u' },
+      { widget: 'w-dim', click: '#w-dim-board [data-key="xy"]' },
+      { widget: 'w-commutative-algebra-dedekind', click: '#va-p [data-v="3"]' },
+    ],
+  },
+  {
     // L-functions. Plane figures of js/figures/lfunction-planes.mjs: tapped factors, buttons, sliders.
     page: 'L-functions.html',
     interact: [

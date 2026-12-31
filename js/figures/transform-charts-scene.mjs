@@ -42,7 +42,7 @@ export const answer = (s, t) => t + s.e * s.w * Math.cos(s.w * t);
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
   laplace: [{ x: [0, 6], y: [0, 4.2], title: 'time t across, height up', every: { x: 1, y: 1 } }],
-  steps: [{ x: [0, 1], y: [-5, 6.5], title: 't across, x up', every: { x: 0.5, y: 2 } }],
+  steps: [{ x: [0, 1], y: [-5, 8.4], title: 't across, x up', every: { x: 0.5, y: 2 } }],
   ripple: [{ x: [0, 2], y: [-0.4, 2.8], title: 'data g', every: { x: 1, y: 1 } }, { x: [0, 2], y: [-2.6, 4.6], title: 'answer x', every: { x: 1, y: 2 } }],
 };
 /** The size the build draws each mode at. @returns {[number, number]} */
@@ -69,7 +69,7 @@ const num = (/** @type {number} */ v, d = 2) => { const t = v.toFixed(d); return
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {
   if (mode === 'laplace') { const F = transform(s.a, s.s); return `$f(t)=e^{${num(s.a)}t}$, damping $e^{-${num(s.s)}t}$. ${F === Infinity ? 'The area over all $t\\ge0$ is infinite.' : `The area over all $t\\ge0$ is $F(${num(s.s)})=${num(F, 3)}$.`}`; }
-  if (mode === 'steps') { const x = solution(s.l); return `$\\lambda=${num(s.l, 1)}$: the step $x_{${s.n}}$ is $${num(slope(s.l, s.n), 3)}\\,t$. ${x === null ? 'The equation has no solution.' : `The solution is $${num(x, 3)}\\,t$.`}`; }
+  if (mode === 'steps') { const x = solution(s.l); return `$\\lambda=${num(s.l, 1)}$: the step $x_{${s.n}}$ is $${num(slope(s.l, s.n), 3)}\\,t.$ ${x === null ? 'The equation has no solution.' : `The solution is $${num(x, 3)}\\,t.$`}`; }
   return `The data are wrong by at most $${num(s.e)}$. The answer is wrong by up to $${num(s.e * s.w)}$.`;
 }
 
@@ -155,6 +155,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
   };
   // Every graph here is inside its chart on one interval.
   const along = (/** @type {number} */ k, /** @type {(t: number) => number} */ f) => { const c = CHARTS[mode][k]; return Array.from({ length: 401 }, (_, i) => { const t = c.x[0] + ((c.x[1] - c.x[0]) * i) / 400; return /** @type {V} */ ([t, f(t)]); }).filter((z) => z[1] >= c.y[0] && z[1] <= c.y[1]); };
+  const below = (/** @type {V[]} */ zs, /** @type {number} */ top) => zs.filter((z) => z[1] <= top);
   const MAIN = 'stroke:var(--blue);stroke-width:2.6', DASH = 'stroke:var(--green);stroke-width:2.6;stroke-dasharray:7 4', AXIS = 'stroke:var(--mute);stroke-width:1.2';
   if (mode === 'laplace') {
     const top = 3.5, f = (/** @type {number} */ t) => Math.exp((s.a - s.s) * t); // the names stand above the height 3.5
@@ -163,12 +164,12 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('d', 0, along(0, f).filter((z) => z[1] <= top), MAIN);
     key('n-f', 'f', 'green', 0.4, 3.9, ';stroke-dasharray:7 4'); key('n-d', 'damped f', 'blue', 2.2, 3.9);
   } else if (mode === 'steps') {
-    const x = solution(s.l);
+    const x = solution(s.l), top = 6.4; // the names stand above this height
     curve('zero', 0, [[0, 0], [1, 0]], AXIS);
-    for (let k = 0; k < 8; k++) curve(`p${k}`, 0, k < s.n ? along(0, (t) => slope(s.l, k) * t) : [], 'stroke:var(--green);stroke-width:1.2;stroke-opacity:0.55', false);
-    curve('x', 0, x === null ? [] : along(0, (t) => x * t), MAIN);
-    curve('n', 0, along(0, (t) => slope(s.l, s.n) * t), DASH);
-    key('n-x', 'solution', 'blue', 0.06, 5.7); key('n-n', 'step n', 'green', 0.06, 4.4, ';stroke-dasharray:7 4');
+    for (let k = 0; k < 8; k++) curve(`p${k}`, 0, k < s.n ? below(along(0, (t) => slope(s.l, k) * t), top) : [], 'stroke:var(--green);stroke-width:1.2;stroke-opacity:0.55', false);
+    curve('x', 0, x === null ? [] : below(along(0, (t) => x * t), top), MAIN);
+    curve('n', 0, below(along(0, (t) => slope(s.l, s.n) * t), top), DASH);
+    key('n-x', 'solution', 'blue', 0.06, 7.5); key('n-n', 'step n', 'green', 0.55, 7.5, ';stroke-dasharray:7 4');
   } else {
     curve('g0', 0, along(0, (t) => (t * t) / 2), AXIS, false);
     curve('g', 0, along(0, (t) => data(s, t)), MAIN);
