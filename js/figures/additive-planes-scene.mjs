@@ -164,7 +164,7 @@ export const FIGURES = {
         state: () => [N.v],
         targets: [
           { goal: 'Find a number that needs four squares, but does not have the remainder $7$ modulo $8$.', setup: start, check: () => (f[N.v] < 4 ? 'this number needs fewer squares.' : N.v % 8 !== 7 || 'the remainder is $7$.'), hint: 'Take a pink number and multiply it by $4$.', why: '$28=4\\cdot7$ and $60=4\\cdot15$. If $4n$ is a sum of three squares, then all three numbers are even, and we can divide them by $2$. So $n$ is a sum of three squares too.' },
-          { goal: 'Find an odd number that needs exactly three squares.', setup: start, check: () => (N.v % 2 === 0 ? 'this number is even.' : f[N.v] === 3 || (f[N.v] < 3 ? 'this number needs fewer squares.' : 'this number needs four squares.')), hint: 'Look at the column of $3$.', why: 'A number with the remainder $3$ modulo $4$ is never a sum of two squares. If it does not have the remainder $7$ modulo $8$, three squares are enough.' },
+          { goal: 'Find an odd number that needs exactly three squares.', setup: start, check: () => (N.v % 2 === 0 ? 'this number is even.' : f[N.v] === 3 || (f[N.v] < 3 ? 'this number needs fewer squares.' : 'this number needs four squares.')), hint: 'Look at the column of $3$.', why: 'A number with the remainder $3$ modulo $4$ is never a sum of two squares. If it does not have the remainder $7$ modulo $8$, three squares are enough. Numbers such as $21=3\\cdot7$ need three squares because of section 2.' },
           { goal: 'Find a number that needs five squares.', setup: start, impossible: true, check: () => (f[N.v] === 4 ? 'four squares are enough.' : 'fewer than five squares are enough.'), why: 'Lagrange proved that four squares are always enough, for all numbers and not only for this table. The next section shows how.' },
         ],
         onSelect: () => draw(),
@@ -373,7 +373,7 @@ export const FIGURES = {
         state: () => [N.v, Z.v],
         targets: [
           { goal: 'Take $z=0.5$. Make the difference smaller than $0.2$.', setup: start, check: () => (!half() ? 'take $z=0.5$.' : d() < 0.2 || `the difference is $${dec(d(), 3)}$.`), hint: 'Add more poles.', why: 'Here the difference is $\\frac2{2N+1}$. So it goes to $0$, but slowly.' },
-          { goal: 'Take only the pole at $0$. Find a $z$ where the difference is larger than $5$.', setup: start, check: () => (N.v ? 'take no other pole.' : d() > 5 || `the difference is $${dec(d(), 3)}$.`), hint: 'Go near a pole that is missing.', why: 'Near $z=1$ the function behaves like $\\frac1{z-1}$. Without this term the sum cannot follow it.' },
+          { goal: 'Take only the pole at $0$. Find a $z$ where the difference is larger than $5$.', setup: start, check: () => (N.v ? 'take no other pole.' : d() > 5 || `the difference is $${dec(d(), 3)}$.`), hint: 'Go near a pole that is missing.', why: 'Near $z=1$ the function behaves like $\\frac1{z-1}$. Without this term the sum cannot follow it. Near $z=2$ the same happens with $\\frac1{z-2}$.' },
           { goal: 'Take $z=0.5$. Find a number of poles for which the difference is exactly $0$.', setup: start, impossible: true, check: () => (!half() ? 'take $z=0.5$.' : `the difference is $${dec(d(), 3)}$.`), why: 'The difference is $\\frac2{2N+1}$, and this is never $0$. Only the infinite sum is equal to the function.' },
         ],
         onSelect: () => draw(),
