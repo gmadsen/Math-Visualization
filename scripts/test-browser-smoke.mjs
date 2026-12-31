@@ -631,6 +631,20 @@ const PAGES = [
     quiz: 'cycles-and-equivalence',
   },
   {
+    // Kalman filtering. Plane figures of js/figures/estimate-planes.mjs: sliders, buttons and a point to drag.
+    page: 'kalman-filtering-and-state-estimation.html',
+    interact: [
+      { widget: 'w-kf-trust', range: '#tr-k' },
+      { widget: 'w-kf-fuse', range: '#fu-m' },
+      { widget: 'w-kf-breath', range: '#br-q' },
+      { widget: 'w-kf-shape', click: '#el-o [data-v="m"]' },
+      { widget: 'w-kf-gain', drag: '#w-kf-gain-board [data-key="L"]' },
+      { widget: 'w-kf-past', range: '#pa-y' },
+      { widget: 'w-kf-honest', range: '#ho-b' },
+    ],
+    quiz: 'kf-problem',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
