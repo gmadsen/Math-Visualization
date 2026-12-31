@@ -17,7 +17,7 @@ reach into upstream foundations or stay within their own cluster.
 | Analysis | 279 | 471 | 71 | 108 | 0.254 |
 | Probability & statistics | 121 | 188 | 31 | 55 | 0.256 |
 | Geometry & topology | 188 | 309 | 44 | 113 | 0.234 |
-| Number theory | 146 | 199 | 62 | 44 | 0.425 |
+| Number theory | 146 | 196 | 62 | 44 | 0.425 |
 | Modular forms & L-functions | 116 | 172 | 64 | 37 | 0.552 |
 | Algebraic geometry | 231 | 354 | 84 | 38 | 0.364 |
 | Combinatorics & graph theory | 111 | 114 | 42 | 10 | 0.378 |

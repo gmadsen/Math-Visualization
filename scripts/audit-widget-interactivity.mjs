@@ -344,7 +344,7 @@ function scriptReferencesSelector(scriptText, selector, kind) {
   // string `widgetId: '<id>'` always does. If the script body assigns
   // widgetId to our audited id AND has event verbs, the widget is bound by
   // dynamic-id construction in the rest of the script. Without this branch,
-  // diagram-editor / julia-playground / similar registry widgets all
+  // diagram-editor / similar registry widgets all
   // false-positive as static.
   //
   // Contract: the `widgetId: '<id>'` convention is defined by
