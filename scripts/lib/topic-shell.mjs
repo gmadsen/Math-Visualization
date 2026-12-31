@@ -30,6 +30,7 @@
 // attribute) means editing this file and running `node scripts/rebuild.mjs`;
 // no content/*.json changes.
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseTours } from '../build-tours-data.mjs';
@@ -67,9 +68,33 @@ export function loadShellContext(repoRoot) {
     ...readSections(repoRoot),
     toursOf: readTourStops(repoRoot),
     widgetRuntimes: readWidgetRuntimes(repoRoot),
+    checkedOf: readMathsChecked(repoRoot),
   };
   contexts.set(repoRoot, ctx);
   return ctx;
+}
+
+// topic -> newest ISO date from `Maths-checked: <slug>` git trailers on HEAD.
+// Purely local (never fetches), returning an empty map outside a git checkout.
+function readMathsChecked(repoRoot) {
+  const checked = new Map();
+  try {
+    const out = execFileSync(
+      'git',
+      ['log', 'HEAD', '--format=%cs%x09%(trailers:key=Maths-checked,valueonly,separator=%x2C)'],
+      { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 24 },
+    );
+    for (const line of out.split('\n')) {
+      if (!line) continue;
+      const [date, named] = line.split('\t');
+      for (const s of (named || '').split(',').map((x) => x.trim()).filter(Boolean)) {
+        if (!checked.has(s)) checked.set(s, date);
+      }
+    }
+  } catch {
+    /* non-git export: treat as unchecked */
+  }
+  return checked;
 }
 
 // "Algebra & homological" -> "algebra-and-homological". css/notebook.css keys
@@ -379,9 +404,36 @@ function renderBodyOpen(doc, ctx, bodyText) {
 }
 
 // Under the lede: what the page builds on and leads to (js/topic-lineage.js
-// fills the mount from the concept graph) and the guided tours it is part of.
-function renderPageContext(tours) {
-  return `<div class="page-context">\n<div id="mv-lineage-mount" class="page-lineage" hidden></div>\n${tours ? renderToursAside(tours) + '\n' : ''}</div>`;
+// fills the mount from the concept graph), the guided tours it is part of, and
+// its declared maturity status (design principles S4, S6).
+export function topicMaturity(slug, bodyText, checkedOf) {
+  const checkedDate = checkedOf?.get(slug) || null;
+  if (checkedDate) {
+    return {
+      state: 'reviewed',
+      label: 'Reviewed',
+      detail: `checked against standard texts (${checkedDate})`,
+    };
+  }
+  if (/\bMVTeach\b|\bdata-figure="/.test(bodyText)) {
+    return {
+      state: 'reworked',
+      label: 'Draft (reworked)',
+      detail: 'interactive teaching revision, textbook check pending',
+    };
+  }
+  return {
+    state: 'draft',
+    label: 'Draft',
+    detail: 'textbook check and interactive rework pending',
+  };
+}
+
+function renderPageContext(tours, maturity) {
+  const statusRow = maturity
+    ? `<div class="ctx-row page-maturity" data-maturity="${maturity.state}"><span class="ctx-label">Status</span><span class="ctx-value"><span class="maturity-pill">${escapeText(maturity.label)}</span> <span class="maturity-detail">${escapeText(maturity.detail)}</span></span></div>\n`
+    : '';
+  return `<div class="page-context">\n<div id="mv-lineage-mount" class="page-lineage" hidden></div>\n${tours ? renderToursAside(tours) + '\n' : ''}${statusRow}</div>`;
 }
 
 function renderToursAside(tours) {
@@ -433,10 +485,11 @@ export function shellPage(doc, sectionsHtml, ctx) {
   // Everything in <body> a script could live in: which runtimes and helper
   // files the page loads is decided by scanning it.
   const bodyText = [doc.helpers, sectionsHtml, ...MARKUP_FIELDS.map((f) => doc[f])].join('\n');
+  const maturity = topicMaturity(doc.topic, bodyText, ctx.checkedOf);
   const body = [
     { kind: 'shell', content: renderBodyOpen(doc, ctx, bodyText) },
     { kind: 'field', field: 'hero', content: doc.hero },
-    { kind: 'shell', content: '\n\n' + renderPageContext(tours) + '\n\n' },
+    { kind: 'shell', content: '\n\n' + renderPageContext(tours, maturity) + '\n\n' },
   ];
   if (doc.intro) {
     body.push({ kind: 'field', field: 'intro', content: doc.intro }, { kind: 'shell', content: '\n\n' });

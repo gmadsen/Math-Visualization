@@ -35,6 +35,7 @@ for (const slug of slugs) {
   check(`${slug}: KaTeX is loaded from ./vendor/katex/`,
     ['katex.min.css', 'katex.min.js', 'contrib/auto-render.min.js'].every((f) => page.head.includes(`"./vendor/katex/${f}"`))
       && !/(?:src|href)="(?:https?:)?\/\//.test(page.head));
+  check(`${slug}: declares S6 maturity status`, /class="ctx-row page-maturity" data-maturity="(?:reviewed|reworked|draft)"/.test(html));
   checked++;
 }
 

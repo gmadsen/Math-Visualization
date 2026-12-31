@@ -376,6 +376,14 @@ main .hero h1{font-size:2.75rem;line-height:1.12;color:var(--heading);margin:0 0
 .ctx-more{background:none;border:0;padding:0;font:inherit;color:var(--mute);text-decoration:underline;
   text-decoration-style:dotted;text-underline-offset:.18em;cursor:pointer}
 .ctx-more:hover{color:var(--ink);background:none}
+/* S6 declared maturity status row inside .page-context. */
+.maturity-pill{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);vertical-align:baseline;margin-right:.35rem}
+.page-maturity[data-maturity="reviewed"] .maturity-pill{border-color:color-mix(in srgb,var(--green) 55%,var(--line));
+  background:color-mix(in srgb,var(--green) 14%,var(--panel));color:color-mix(in srgb,var(--green) var(--accent-text-mix),var(--ink))}
+.page-maturity[data-maturity="reworked"] .maturity-pill{border-color:color-mix(in srgb,var(--yellow) 55%,var(--line));
+  background:color-mix(in srgb,var(--yellow) 14%,var(--panel));color:color-mix(in srgb,var(--yellow) var(--accent-text-mix),var(--ink))}
+.maturity-detail{color:var(--mute)}
 /* On a phone: a smaller title, and each line's label above its links. */
 @media (max-width:700px){
   main .hero h1{font-size:2.1rem;overflow-wrap:break-word}
