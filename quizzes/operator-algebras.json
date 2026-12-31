@@ -5,68 +5,58 @@
       "title": "C*-algebras and examples",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The defining $C^*$-identity on a Banach $*$-algebra is:",
-          "choices": [
-            "$\\|a\\|=\\|a^*\\|$",
-            "$\\|a^*a\\|=\\|a\\|\\,\\|a^*\\|$",
-            "$\\|a^*a\\|=\\|a\\|^2$",
-            "$\\|a^2\\|=\\|a\\|^2$"
-          ],
-          "answer": 2,
-          "explain": "The $C^*$-identity $\\|a^*a\\|=\\|a\\|^2$ is what makes $C^*$-algebras rigid: it forces the norm to be determined by the algebraic structure."
-        },
-        {
-          "type": "mcq",
-          "q": "Which element of a unital $C^*$-algebra is necessarily normal?",
-          "choices": [
-            "only self-adjoints",
-            "only unitaries",
-            "every self-adjoint and every unitary",
-            "no elements in general"
-          ],
-          "answer": 2,
-          "explain": "Self-adjoints satisfy $a^*a = a^2 = aa^*$ and unitaries satisfy $a^*a=1=aa^*$. Both are normal; normality includes strictly more than just these two classes."
-        },
-        {
           "type": "numeric",
-          "q": "In the $C^*$-algebra $M_2(\\mathbb{C})$, the operator norm of the self-adjoint matrix $\\begin{pmatrix}3&0\\\\0&-4\\end{pmatrix}$ equals:",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "For a self-adjoint operator the norm equals the spectral radius: $\\|a\\|=\\max|\\lambda_i|=\\max(|3|,|-4|)=4$."
+          "q": "An element $a$ of a C*-algebra has $\\|a^*a\\|=9$. What is $\\|a\\|$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\|a\\|^2=\\|a^*a\\|=9$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the star in the algebra $C(X)$?",
+          "choices": [
+            "$f^*=\\frac1f$",
+            "$f^*=-f$",
+            "$f^*=\\bar f$",
+            "$f^*=f^2$"
+          ],
+          "answer": 2,
+          "explain": "The adjoint of the multiplication with $f$ is the multiplication with $\\bar f$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement holds for all operators $a$ on a Hilbert space?",
+          "choices": [
+            "$\\|a^*\\|=\\|a\\|$",
+            "$\\|a^2\\|=\\|a\\|^2$",
+            "$a^*a=aa^*$",
+            "$a^*=a$"
+          ],
+          "answer": 0,
+          "explain": "It follows from the C*-identity. The matrix with one entry $1$ outside the diagonal violates the other three."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Which statement is a correct counterexample showing the $C^*$-identity FAILS for a general Banach $*$-algebra?",
-          "choices": [
-            "The disk algebra $A(\\mathbb{D})$ with $f^*(z)=\\overline{f(\\bar z)}$ satisfies $\\|f^*f\\|=\\|f\\|^2$",
-            "On $\\ell^1(\\mathbb{Z})$ with convolution and involution $f^*(n)=\\overline{f(-n)}$, the element $f=\\delta_1$ gives $\\|f^*f\\|=\\|\\delta_0\\|=1$ while $\\|f\\|^2=1$, so it DOES hold here",
-            "The algebra $M_2(\\mathbb{C})$ with the Frobenius norm $\\|A\\|_F=\\sqrt{\\operatorname{tr}(A^*A)}$ fails the $C^*$-identity: for $A=\\mathrm{diag}(1,2)$, $\\|A^*A\\|_F=\\sqrt{17}\\ne\\|A\\|_F^2=5$",
-            "No Banach $*$-algebra can fail the $C^*$-identity"
-          ],
-          "answer": 2,
-          "explain": "$M_2(\\mathbb{C})$ with the Frobenius norm is a Banach $*$-algebra but not a $C^*$-algebra. For $A=\\mathrm{diag}(1,2)$: $A^*A=\\mathrm{diag}(1,4)$, so $\\|A^*A\\|_F=\\sqrt{1+16}=\\sqrt{17}$, but $\\|A\\|_F^2=1+4=5$, and $\\sqrt{17}\\ne 5$ — the $C^*$-identity FAILS. Checking the operator norm on the same matrix: $\\|A\\|_{op}=2$, $\\|A^*A\\|_{op}=4=2^2$, so the operator norm DOES satisfy the $C^*$-identity — this is why only the operator norm makes $M_2(\\mathbb{C})$ a $C^*$-algebra."
-        },
-        {
           "type": "numeric",
-          "q": "In $M_3(\\mathbb{C})$, let $A$ be the diagonal matrix $\\mathrm{diag}(2,-3,5)$. Using the $C^*$-identity, compute $\\|A^*A\\|$.",
-          "answer": 25,
-          "tol": 0.000001,
-          "explain": "$A$ is self-adjoint, so $A^*A=A^2=\\mathrm{diag}(4,9,25)$. Its operator norm equals the largest eigenvalue $25$. Alternatively, $\\|A^*A\\|=\\|A\\|^2=(\\max|\\lambda_i|)^2=5^2=25$."
+          "q": "Let $a$ be the matrix with the rows $(0,3)$ and $(0,0)$. What is $\\|a\\|+\\|a^2\\|$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\|a\\|=3$ and $a^2=0$.",
+          "hint": "Compute $a^2$ first."
         },
         {
           "type": "mcq",
-          "q": "Which of the following correctly orders the steps in proving that a $C^*$-algebra has a unique $C^*$-norm (once the underlying Banach $*$-algebra structure is fixed)?",
+          "q": "Let $a$ be an element of a C*-algebra with $a^*a=0$. What follows?",
           "choices": [
-            "Uniqueness follows from: (1) compute the spectral radius; (2) use $\\|a\\|^2=r(a^*a)$; (3) spectral radius is algebraically defined, so the norm is determined.",
-            "First show the norm is multiplicative, then invoke the Gelfand–Mazur theorem, then conclude uniqueness.",
-            "Construct the enveloping $C^*$-algebra and show all $C^*$-norms are submultiplicative.",
-            "Apply the Riesz representation theorem to each state, then use the GNS construction to extract the norm."
+            "$a$ is a projection",
+            "Nothing",
+            "Only $a^2=0$",
+            "$a=0$"
           ],
-          "answer": 0,
-          "explain": "For any $C^*$-norm: $\\|a\\|^2=\\|a^*a\\|=r(a^*a)$ by the spectral radius formula for normal elements (and $a^*a$ is always self-adjoint, hence normal). Since $r(a^*a)$ depends only on the algebra structure (spectrum is algebraic), the norm is uniquely determined."
+          "answer": 3,
+          "explain": "$\\|a\\|^2=\\|a^*a\\|=0$.",
+          "hint": "Use the C*-identity."
         }
       ]
     },
@@ -75,71 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For $a$ in a unital Banach algebra $A$, the spectrum $\\sigma(a)$ is:",
+          "q": "What is the spectrum of the function $f(t)=t^2$ in $C([-1,2])$?",
           "choices": [
-            "possibly empty for some $a$",
-            "a non-empty compact subset of $\\mathbb{C}$ contained in $\\{|\\lambda|\\le\\|a\\|\\}$",
-            "always a finite set of eigenvalues",
-            "always a subset of the real line"
+            "$[-1,2]$",
+            "$[0,4]$",
+            "$\\{0\\}$",
+            "$[1,4]$"
           ],
           "answer": 1,
-          "explain": "Compactness: $\\sigma(a)$ is closed (complement is open) and bounded by $\\|a\\|$. Non-emptiness: if $\\sigma(a)=\\emptyset$, the resolvent $(\\lambda-a)^{-1}$ would be a bounded entire $A$-valued function, which by Liouville forces $a$ to be a scalar — but then $\\sigma(a)=\\{a\\}\\ne\\emptyset$. Reality only holds for self-adjoint in a $C^*$-algebra."
+          "explain": "The spectrum is the set of the values."
         },
         {
           "type": "numeric",
-          "q": "The spectral radius formula gives $r(a)=\\lim_n\\|a^n\\|^{1/n}$. For the nilpotent $N=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}\\in M_2(\\mathbb{C})$ (operator norm), compute $r(N)$.",
-          "answer": 0,
-          "tol": 0.000001,
-          "explain": "$N^2=0$, so $\\|N^n\\|=0$ for $n\\ge 2$, giving $r(N)=0$. Note $\\|N\\|=1\\ne 0=r(N)$: the spectral radius strictly undercuts the norm. This is consistent with $\\sigma(N)=\\{0\\}$."
+          "q": "Let $a$ be the matrix with the rows $(2,100)$ and $(0,1)$. What is the limit of $\\|a^n\\|^{1/n}$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "It is the spectral radius. The eigenvalues are $2$ and $1$."
         },
         {
           "type": "mcq",
-          "q": "The resolvent map $\\lambda\\mapsto(a-\\lambda)^{-1}$ on $\\rho(a)=\\mathbb{C}\\setminus\\sigma(a)$ is:",
+          "q": "Which theorem shows that the spectrum is not empty?",
           "choices": [
-            "continuous but not holomorphic",
-            "holomorphic (as an $A$-valued function) on $\\rho(a)$",
-            "only defined at isolated points",
-            "always constant"
+            "The theorem of Pythagoras",
+            "Liouville's theorem on bounded holomorphic functions",
+            "The theorem of Stone and Weierstrass",
+            "The theorem of Riesz on measures"
           ],
           "answer": 1,
-          "hint": "Use the resolvent identity to write the difference quotient of $(a-\\lambda)^{-1}$. Does it have a limit as $\\lambda\\to\\mu$?",
-          "explain": "The resolvent identity $(a-\\lambda)^{-1}-(a-\\mu)^{-1}=(\\lambda-\\mu)(a-\\lambda)^{-1}(a-\\mu)^{-1}$ shows the quotient $((a-\\lambda)^{-1}-(a-\\mu)^{-1})/(\\lambda-\\mu)\\to(a-\\mu)^{-2}$ as $\\lambda\\to\\mu$, so the resolvent is complex-differentiable with values in $A$."
+          "explain": "If the spectrum were empty, then the inverse of $a-\\lambda1$ would be holomorphic on the whole plane and tend to $0$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In the disk algebra $A(\\mathbb{D})$ (continuous on $\\overline{\\mathbb{D}}$, holomorphic on $\\mathbb{D}$) with the sup norm, take $a(z)=z$. Which statement is correct?",
+          "q": "The element $a$ satisfies $a^2=0$ and is normal. What follows?",
           "choices": [
-            "$\\sigma(a)=\\overline{\\mathbb{D}}$ and $r(a)=\\|a\\|=1$",
-            "$\\sigma(a)=\\mathbb{T}$ (unit circle) and $r(a)<\\|a\\|$",
-            "$\\sigma(a)=\\{0\\}$ because $a$ vanishes at the origin",
-            "$\\sigma(a)=\\emptyset$ because $A(\\mathbb{D})$ is not a $C^*$-algebra"
+            "$\\|a\\|=1$",
+            "$a$ is invertible",
+            "Nothing",
+            "$a=0$"
           ],
-          "answer": 0,
-          "hint": "Characters on the disk algebra are evaluations at points of the closed disk.",
-          "explain": "Every character of $A(\\mathbb{D})$ is $\\mathrm{ev}_w$ for some $w\\in\\overline{\\mathbb{D}}$, and $\\sigma(a)=\\{\\chi(a):\\chi\\in\\hat A\\}=\\{w:w\\in\\overline{\\mathbb{D}}\\}=\\overline{\\mathbb{D}}$. Hence $r(a)=\\sup|\\sigma(a)|=1=\\|a\\|_\\infty$; this is a Banach algebra where $r=\\|\\cdot\\|$ even without the $C^*$-identity."
+          "answer": 3,
+          "explain": "$r(a)=0$, and for normal elements $\\|a\\|=r(a)$.",
+          "hint": "What is the spectral radius?"
         },
         {
           "type": "numeric",
-          "q": "In $\\ell^1(\\mathbb{Z})$ under convolution, $\\delta_1$ satisfies $\\|\\delta_1\\|_1=1$ and $\\|\\delta_1^n\\|_1=1$ for every $n\\ge 1$. Compute $r(\\delta_1)$.",
-          "answer": 1,
-          "tol": 0.000001,
-          "hint": "The Gelfand transform identifies $\\ell^1(\\mathbb{Z})$ with a subalgebra of $C(\\mathbb{T})$; $\\delta_1$ becomes $z\\mapsto z$.",
-          "explain": "$r(\\delta_1)=\\lim_n\\|\\delta_1^n\\|_1^{1/n}=\\lim_n 1^{1/n}=1$. Under Gelfand $\\delta_1\\mapsto(z\\mapsto z)$ on $\\hat{\\ell^1(\\mathbb{Z})}=\\mathbb{T}$, and $\\sup|z|=1$ matches."
-        },
-        {
-          "type": "mcq",
-          "q": "Which statement captures the content of Gelfand's spectral radius formula beyond what submultiplicativity $\\|a^n\\|\\le\\|a\\|^n$ gives?",
-          "choices": [
-            "Submultiplicativity already implies $r(a)=\\|a\\|$ always.",
-            "$r(a)\\le\\|a\\|$ is trivial, but equality $r(a)=\\lim_n\\|a^n\\|^{1/n}$ is a non-trivial complex-analytic identity using that $\\sum \\|a^n\\|\\lambda^{-n}$ converges outside $\\sigma(a)$.",
-            "The formula only holds for normal elements.",
-            "The formula says $r(a)=\\|a\\|$ in every Banach algebra."
-          ],
-          "answer": 1,
-          "hint": "Think about when a power series $\\sum a^n/\\lambda^{n+1}$ for the resolvent converges.",
-          "explain": "Submultiplicativity gives $\\|a^n\\|^{1/n}\\le\\|a\\|$, so $\\limsup\\|a^n\\|^{1/n}\\le\\|a\\|$. The real content is: the resolvent power series $\\sum a^n/\\lambda^{n+1}$ converges in the disk $|\\lambda|>r(a)$ (by holomorphy of the resolvent outside $\\sigma(a)$) and diverges inside, giving $\\limsup\\|a^n\\|^{1/n}=r(a)$. The limit exists by Fekete-type submultiplicativity."
+          "q": "The spectrum of $a^*a$ is $\\{0,4,25\\}$. What is $\\|a\\|$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$\\|a\\|=\\sqrt{r(a^*a)}=\\sqrt{25}$.",
+          "hint": "$\\|a\\|^2=\\|a^*a\\|$, and $a^*a$ is self-adjoint."
         }
       ]
     },
@@ -147,68 +123,58 @@
       "title": "Continuous functional calculus",
       "questions": [
         {
-          "type": "mcq",
-          "q": "For an element $a$ in a unital $C^*$-algebra, the spectrum $\\sigma(a)$ is:",
-          "choices": [
-            "always a finite set",
-            "a non-empty compact subset of $\\mathbb{C}$",
-            "always a subset of $\\mathbb{R}$",
-            "an open subset of $\\mathbb{C}$"
-          ],
-          "answer": 1,
-          "explain": "Compactness follows from $\\sigma(a)\\subseteq\\overline{B(0,\\|a\\|)}$ closed; non-emptiness uses holomorphy of the resolvent $(\\lambda-a)^{-1}$ combined with Liouville. Reality $\\sigma(a)\\subseteq\\mathbb{R}$ only holds for self-adjoint $a$."
-        },
-        {
           "type": "numeric",
-          "q": "The spectral radius formula says $r(a)=\\lim_n \\|a^n\\|^{1/n}$. For a self-adjoint $a$ with $\\|a\\|=5$, compute $r(a)$.",
-          "answer": 5,
-          "tol": 0.000001,
-          "explain": "For self-adjoint (hence normal) $a$ the $C^*$-identity gives $\\|a^n\\|=\\|a\\|^n$, so $r(a)=\\|a\\|=5$. Equivalently, the continuous functional calculus sends $a\\mapsto\\mathrm{id}$ on $\\sigma(a)$, and $\\|a\\|=\\sup_{\\sigma(a)}|\\lambda|=r(a)$."
+          "q": "The spectrum of a self-adjoint $a$ is $\\{-3,1,2\\}$. What is $\\|a^2-a\\|$?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "The values of $t^2-t$ are $12,0,2$. The norm is the largest absolute value."
         },
         {
           "type": "mcq",
-          "q": "The continuous functional calculus for a normal element $a$ gives a $*$-isomorphism:",
+          "q": "Let $a^*=a$ with $\\sigma(a)=\\{0,1\\}$. What is $a$?",
           "choices": [
-            "$C(\\sigma(a))\\cong C^*(a,1)$, sending $z\\mapsto a$",
-            "$C(\\sigma(a))\\cong$ the full ambient $C^*$-algebra",
-            "$C(\\mathbb{C})\\cong C^*(a,1)$",
-            "$L^2(\\sigma(a))\\cong C^*(a,1)$"
+            "A projection",
+            "$1$",
+            "$0$",
+            "An invertible element"
           ],
           "answer": 0,
-          "explain": "Gelfand–Naimark applied to the commutative $C^*$-algebra $C^*(a,1)$ generated by $a$ and the unit: its spectrum is $\\sigma(a)$ and $f(a)$ is well-defined for any continuous $f$ on $\\sigma(a)$. This is how one defines square roots, logarithms, spectral projections, etc."
+          "explain": "On the spectrum $t^2=t$, so $a^2=a$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two continuous functions $f$ and $g$ agree on $\\sigma(a)$, but not elsewhere. What follows?",
+          "choices": [
+            "$f(a)$ is not defined",
+            "$f(a)=-g(a)$",
+            "$f(a)=g(a)$",
+            "$f(a)g(a)=0$"
+          ],
+          "answer": 2,
+          "explain": "The calculus uses only functions on the spectrum."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The spectrum of an element can depend on the ambient $C^*$-algebra. Which statement is correct?",
-          "choices": [
-            "If $B\\subseteq A$ are $C^*$-algebras and $b\\in B$, then $\\sigma_B(b)=\\sigma_A(b)$ always",
-            "The spectrum can strictly shrink: $\\sigma_B(b)\\supseteq\\sigma_A(b)$ with possible equality failing",
-            "The spectrum can strictly grow when passing to a larger algebra",
-            "Spectra are identical only when $A$ is commutative"
-          ],
-          "answer": 0,
-          "explain": "A deep theorem of $C^*$-algebra theory: if $B$ is a $C^*$-subalgebra of $A$ (sharing the same unit or using approximate units appropriately), then $\\sigma_B(b)=\\sigma_A(b)$. This is spectral permanence, and it fails for general Banach algebras. It relies on the fact that invertibility of $b^*b$ or $1-b^*b$ passes between $B$ and $A$."
-        },
-        {
           "type": "numeric",
-          "q": "Let $u$ be a unitary in a $C^*$-algebra ($u^*u=uu^*=1$). The spectral radius $r(u)$ equals:",
-          "answer": 1,
+          "q": "The self-adjoint element $a$ has the spectrum $\\{-2,-1,1,2,3\\}$. How many points does the spectrum of $a^2$ have?",
+          "answer": 3,
           "tol": 0.000001,
-          "explain": "$\\|u\\|^2=\\|u^*u\\|=\\|1\\|=1$, so $\\|u\\|=1$. Since $u$ is normal, $r(u)=\\|u\\|=1$."
+          "explain": "The values are $1$, $4$ and $9$.",
+          "hint": "Different numbers can have the same square."
         },
         {
           "type": "mcq",
-          "q": "Via the continuous functional calculus, if $a$ is self-adjoint with $\\sigma(a)\\subseteq[-1,1]$, one can form $b=\\sqrt{1-a^2}$. Which properties does $b$ satisfy?",
+          "q": "The self-adjoint element $a$ has a connected spectrum with more than one point. Which projections lie in the C*-algebra generated by $a$ and $1$?",
           "choices": [
-            "$b$ is self-adjoint, positive, and $a^2+b^2=1$",
-            "$b$ is unitary and $ab=ba$",
-            "$b$ is a projection ($b^2=b$) and $b\\ge 0$",
-            "$b$ is invertible and $\\sigma(b)=\\{0,1\\}$"
+            "One for each point of the spectrum",
+            "None",
+            "Exactly $0$ and $1$",
+            "Exactly $1$"
           ],
-          "answer": 0,
-          "explain": "The function $t\\mapsto\\sqrt{1-t^2}$ is real-valued and non-negative on $[-1,1]$, so $b=\\sqrt{1-a^2}$ is self-adjoint ($b^*=b$) and positive ($\\sigma(b)\\subseteq[0,1]$). The functional calculus is a $*$-homomorphism, so $b^2=1-a^2$, i.e., $a^2+b^2=1$. Also $ab=ba$ since both are functions of $a$."
+          "answer": 2,
+          "explain": "This algebra is $C(\\sigma(a))$. A continuous function with values in $\\{0,1\\}$ on a connected set is constant.",
+          "hint": "Which continuous functions satisfy $f^2=f$?"
         }
       ]
     },
@@ -217,69 +183,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An element $a$ of a unital $C^*$-algebra is <em>positive</em> iff:",
+          "q": "Which matrix is positive?",
           "choices": [
-            "$a$ is self-adjoint and $\\sigma(a)\\subseteq[0,\\infty)$",
-            "$a=a^*$ and $\\|a\\|\\le 1$",
-            "$a=a^*$ and every entry is real",
-            "$a$ has a square root"
+            "$\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$",
+            "$\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$",
+            "$\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$",
+            "$\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$"
           ],
           "answer": 0,
-          "explain": "Equivalent characterizations: $a=b^*b$ for some $b$, or $a=a^*$ with non-negative spectrum. The set of positive elements $A_+$ is a closed convex cone generating the self-adjoint part."
-        },
-        {
-          "type": "mcq",
-          "q": "The partial order induced by positivity, $a\\le b\\iff b-a\\ge 0$, restricted to $C(X)$ is:",
-          "choices": [
-            "the pointwise order $f\\le g\\iff f(x)\\le g(x)$ for all $x$",
-            "the order by sup norm",
-            "undefined on $C(X)$",
-            "the lexicographic order on eigenvalues"
-          ],
-          "answer": 0,
-          "explain": "For $f\\in C(X)$: $\\sigma(f)=f(X)$, so $f\\ge 0$ iff $f(x)\\ge 0$ for all $x$. This is the classical pointwise cone; positivity in $C^*$-algebras is its noncommutative generalization (Löwner order in $B(H)$)."
+          "explain": "Its eigenvalues are $1$ and $3$. Each of the others has a negative eigenvalue."
         },
         {
           "type": "numeric",
-          "q": "In $M_2(\\mathbb{C})$ consider $A=\\begin{pmatrix}2&0\\\\0&-1\\end{pmatrix}$. How many of its eigenvalues lie in $[0,\\infty)$? (needed to check whether $A$ is positive)",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "Eigenvalues are $2$ and $-1$; only $2\\ge 0$, so one eigenvalue lies in $[0,\\infty)$. Since not all eigenvalues are non-negative, $A$ is self-adjoint but NOT positive."
+          "q": "The positive element $a$ has the spectrum $\\{0,16\\}$. What is $\\|\\sqrt a\\|$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The spectrum of $\\sqrt a$ is $\\{0,4\\}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which elements have the form $c^*c$?",
+          "choices": [
+            "All self-adjoint elements",
+            "All projections and nothing else",
+            "Only multiples of $1$",
+            "Exactly the positive elements"
+          ],
+          "answer": 3,
+          "explain": "If $a\\ge0$, take $c=\\sqrt a$. The other direction is the harder part of the theorem."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Which is a valid counterexample showing a self-adjoint element need NOT be positive?",
+          "q": "Let $0\\le a\\le b$. What is always true?",
           "choices": [
-            "$a=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix}\\in M_2(\\mathbb{C})$: $\\sigma(a)=\\{1,2\\}\\subset[0,\\infty)$, so $a$ IS positive",
-            "$a=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}\\in M_2(\\mathbb{C})$: $a=a^*$ but $\\sigma(a)=\\{1,-1\\}\\not\\subseteq[0,\\infty)$, so $a$ is self-adjoint but NOT positive",
-            "Every self-adjoint element is automatically positive by the $C^*$-identity",
-            "In commutative $C^*$-algebras, self-adjoint elements are always positive"
+            "$a^2\\le b^2$",
+            "$\\|a\\|\\le\\|b\\|$",
+            "$ab=ba$",
+            "$\\sigma(a)\\subseteq\\sigma(b)$"
           ],
           "answer": 1,
-          "hint": "Find a self-adjoint element whose spectrum contains a negative number.",
-          "explain": "$\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$ is self-adjoint (diagonal, real entries) but has eigenvalue $-1$, so $\\sigma(a)\\not\\subseteq[0,\\infty)$ and $a$ is not positive. Positivity requires $a=a^*$ AND $\\sigma(a)\\subseteq[0,\\infty)$ — both conditions are necessary."
+          "explain": "We have $b\\le\\|b\\|1$, so $a\\le\\|b\\|1$. The matrices in section 5 show that $a^2\\le b^2$ can fail.",
+          "hint": "Compare both with a multiple of $1$."
         },
         {
           "type": "numeric",
-          "q": "Any self-adjoint $a$ can be decomposed as $a=a_+-a_-$ with $a_\\pm\\ge 0$ and $a_+a_-=0$ via the functional calculus. For $a=\\mathrm{diag}(3,-4)$ in $M_2$, compute $\\|a_-\\|$.",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "Apply $t\\mapsto t_-=\\max(-t,0)$: $a_-=\\mathrm{diag}(0,4)$, so $\\|a_-\\|=4$. Similarly $a_+=\\mathrm{diag}(3,0)$, and $a_+a_-=0$ with $a=a_+-a_-$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following is NOT equivalent to $a\\ge 0$ in a unital $C^*$-algebra?",
-          "choices": [
-            "$a=a^*$ and $\\sigma(a)\\subseteq[0,\\infty)$",
-            "$a=b^*b$ for some $b\\in A$",
-            "$\\|t\\cdot 1-a\\|\\le t$ for all $t\\ge\\|a\\|$",
-            "$a=a^*$ and $\\|a\\|\\le 1$"
-          ],
-          "answer": 3,
-          "hint": "The last option would make $-\\tfrac12\\cdot 1$ positive.",
-          "explain": "The first three are equivalent characterizations of positivity. The fourth fails: $a=-\\tfrac12\\cdot 1$ is self-adjoint with $\\|a\\|=\\tfrac12\\le 1$, but $\\sigma(a)=\\{-\\tfrac12\\}$ is negative, so $a$ is not positive."
+          "q": "For which smallest $t$ is the matrix with the rows $(t+3,4)$ and $(4,t-3)$ positive?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$t\\ge\\sqrt{3^2+4^2}=5$.",
+          "hint": "Use the picture of the cone."
         }
       ]
     },
@@ -288,67 +242,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Gelfand duality identifies the category of commutative unital $C^*$-algebras with:",
+          "q": "What are the characters of $C(X)$, for a compact Hausdorff space $X$?",
           "choices": [
-            "locally compact Hausdorff spaces",
-            "compact Hausdorff spaces (arrows reversed)",
-            "arbitrary topological spaces",
-            "affine schemes over $\\mathbb{C}$"
+            "The open sets of $X$",
+            "The points of $X$",
+            "The probability measures on $X$",
+            "The constant functions"
           ],
           "answer": 1,
-          "explain": "Unital commutative $C^*$-algebras $A$ correspond contravariantly to compact Hausdorff spaces via $A\\mapsto \\widehat{A}$ (characters) with inverse $X\\mapsto C(X)$."
-        },
-        {
-          "type": "mcq",
-          "q": "For a character $\\chi\\colon A\\to\\mathbb{C}$ on a unital commutative $C^*$-algebra and $a\\in A$, $\\chi(a)$ always lies in:",
-          "choices": [
-            "$\\{0,1\\}$",
-            "the spectrum $\\sigma(a)$",
-            "the unit circle",
-            "the real line"
-          ],
-          "answer": 1,
-          "explain": "If $\\chi(a)=\\lambda$ then $\\chi(a-\\lambda)=0$, so $a-\\lambda$ is not invertible (it lies in $\\ker\\chi$, a maximal ideal). Hence $\\lambda\\in\\sigma(a)$."
+          "explain": "Each point gives $f\\mapsto f(x)$, and there are no others."
         },
         {
           "type": "numeric",
-          "q": "Let $A=C(\\{p_1,p_2,p_3\\})\\cong\\mathbb{C}^3$. How many characters $\\chi\\colon A\\to\\mathbb{C}$ are there?",
-          "answer": 3,
+          "q": "A commutative C*-algebra has the dimension $5$. How many points has its space of characters?",
+          "answer": 5,
           "tol": 0.000001,
-          "explain": "Each point $p_i$ gives an evaluation character $\\mathrm{ev}_{p_i}$, and Gelfand duality says these exhaust the character space. So $|\\widehat{A}|=|X|=3$."
+          "explain": "The algebra is $C(\\widehat A)$, and functions on $n$ points form a space of dimension $n$."
+        },
+        {
+          "type": "mcq",
+          "q": "The map $h^*:C(Y)\\to C(X)$ is injective. What does this say about $h:X\\to Y$?",
+          "choices": [
+            "$h$ is constant",
+            "$X=Y$",
+            "$h$ is injective",
+            "$h$ is onto"
+          ],
+          "answer": 3,
+          "explain": "A function on $Y$ is known from its values on the image of $h$ only if this image is everything."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Gelfand transform $\\Gamma:A\\to C(\\widehat{A})$ sends $a\\mapsto\\hat{a}$ where $\\hat{a}(\\chi)=\\chi(a)$. For $A=C([0,1])$, which statement about $\\Gamma$ is correct?",
+          "q": "Why is $C([0,1])$ not isomorphic to $C([0,1]\\cup[2,3])$?",
           "choices": [
-            "$\\Gamma$ is a strict isomorphism with $\\widehat{A}\\cong[0,1]$ and $\\Gamma$ is the identity",
-            "$\\Gamma$ is injective but never surjective for infinite $X$",
-            "$\\Gamma$ maps $A$ isometrically onto a proper subalgebra of $C(\\widehat{A})$",
-            "$\\Gamma$ fails to be a $*$-homomorphism"
+            "Only the second has a projection other than $0$ and $1$",
+            "Only the first is commutative",
+            "The first has a smaller dimension",
+            "They are isomorphic"
           ],
           "answer": 0,
-          "explain": "For $A=C(X)$ with $X$ compact Hausdorff, the evaluation maps $\\mathrm{ev}_x(f)=f(x)$ identify $\\widehat{A}$ homeomorphically with $X$ (by Urysohn's lemma applied to separate points). Under this identification $\\hat{f}=f$, so $\\Gamma$ is the identity — a $*$-isometric isomorphism. Gelfand duality is an equivalence of categories, not just an injection."
+          "explain": "The function that is $1$ on $[0,1]$ and $0$ on $[2,3]$ is a projection. The interval is connected.",
+          "hint": "Look for functions with $f^2=f$."
         },
         {
           "type": "mcq",
-          "q": "A commutative unital $C^*$-algebra $A$ is isomorphic to $C(X)$ for a unique (up to homeomorphism) compact Hausdorff space $X$. What goes wrong if we drop the requirement that $A$ is unital?",
+          "q": "In $C([0,1])$ take the ideal of all $f$ with $f=0$ on $[0,\\frac12]$. What is the quotient algebra?",
           "choices": [
-            "Nothing; the theorem still gives $C(X)$ for some compact $X$",
-            "We get $C_0(X)$ (continuous functions vanishing at infinity) for a locally compact Hausdorff $X$ that need not be compact",
-            "The algebra is no longer a $C^*$-algebra",
-            "There are no commutative non-unital $C^*$-algebras"
+            "$C([0,\\frac12])$",
+            "$C([\\frac12,1])$",
+            "$C([0,1])$",
+            "$\\mathbb C$"
           ],
-          "answer": 1,
-          "explain": "Without a unit, the Gelfand spectrum is locally compact but not necessarily compact. The non-unital version of Gelfand duality gives $A\\cong C_0(X)$ for a locally compact Hausdorff space $X$. Compactness of $X$ is equivalent to $A$ being unital."
-        },
-        {
-          "type": "numeric",
-          "q": "Let $A=C([0,1])$ and $a(t)=t$. The Gelfand transform gives $\\hat{a}=\\mathrm{id}$ on $[0,1]\\cong\\widehat{A}$. Compute $\\|\\hat{a}\\|_{\\mathrm{sup}}$.",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "$\\|\\hat{a}\\|_{\\mathrm{sup}}=\\sup_{t\\in[0,1]}|t|=1$. The Gelfand transform is isometric, so this equals $\\|a\\|=\\sup_{t}|t|=1$, consistent with spectral radius $r(a)=\\|a\\|=1$ for a normal element."
+          "answer": 0,
+          "explain": "Two functions are equal in the quotient if they agree on $[0,\\frac12]$.",
+          "hint": "When is $f-g$ in the ideal?"
         }
       ]
     },
@@ -357,72 +306,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the noncommutative dictionary, a point of a classical space $X$ corresponds to:",
+          "q": "What corresponds to a probability measure in a noncommutative C*-algebra?",
           "choices": [
-            "a character $\\chi:A\\to\\mathbb{C}$ (commutative case); more generally a pure state",
-            "a two-sided ideal",
-            "an irreducible matrix algebra",
-            "a unitary element"
+            "A projection",
+            "An ideal",
+            "A state",
+            "A character"
           ],
-          "answer": 0,
-          "explain": "For $A=C(X)$, every character is $\\mathrm{ev}_x$ and pure states are evaluations at points. For noncommutative $A$, pure states — the extreme points of $S(A)$ — generalize points even when $\\hat A=\\emptyset$."
+          "answer": 2,
+          "explain": "For $C(X)$ the states are exactly the probability measures."
         },
         {
           "type": "mcq",
-          "q": "For an irrational $\\theta\\notin\\mathbb{Q}$, the noncommutative torus $A_\\theta$ (generated by unitaries $u,v$ with $vu=e^{2\\pi i\\theta}uv$) has how many characters $A_\\theta\\to\\mathbb{C}$?",
+          "q": "When is the product $pq$ of two projections a projection?",
           "choices": [
-            "exactly one",
-            "a 2-torus worth (a copy of $\\mathbb{T}^2$)",
-            "none",
-            "countably infinitely many"
+            "Always",
+            "Exactly if $p=q$",
+            "Exactly if $pq=qp$",
+            "Never"
           ],
           "answer": 2,
-          "explain": "A character kills all commutators, but $[u,v]=(e^{2\\pi i\\theta}-1)uv\\neq 0$ for irrational $\\theta$. So $A_\\theta$ has no characters — its classical spectrum is empty, though $A_\\theta$ is a perfectly good 'noncommutative space'."
+          "explain": "$(pq)^*=qp$. If $pq=qp$, then also $(pq)^2=p^2q^2=pq$."
         },
         {
-          "type": "complex",
-          "q": "In $A_\\theta$ the relation $vu=e^{2\\pi i\\theta}uv$ uses the phase $e^{2\\pi i\\theta}$. Evaluate this phase at $\\theta=1/4$ as $a+bi$.",
-          "answer": [
-            0,
-            1
-          ],
-          "tol": 0.000001,
-          "explain": "$e^{2\\pi i\\cdot 1/4}=e^{i\\pi/2}=\\cos(\\pi/2)+i\\sin(\\pi/2)=0+1\\cdot i = i$."
+          "type": "numeric",
+          "q": "Two lines in the plane form an angle of $60^\\circ$. What is $\\|pq\\|$ for the two projections?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "A vector on the second line is shortened by the factor $\\cos60^\\circ$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The noncommutative torus $A_\\theta$ (irrational $\\theta$) is a simple $C^*$-algebra. Which argument is the core of the proof?",
+          "q": "For which $\\theta$ is $A_\\theta$ the algebra of functions on the usual torus?",
           "choices": [
-            "Simplicity follows because $A_\\theta$ is commutative for all $\\theta$",
-            "Any nonzero two-sided ideal $I\\unlhd A_\\theta$ must contain a nonzero projection, and by minimality of the unique trace $\\tau$, $I$ contains the identity",
-            "Pimsner–Voiculescu showed $K_0(A_\\theta)\\cong\\mathbb{Z}^2$, which implies simplicity",
-            "Any ideal contains $u$ or $v$, but $u$ and $v$ generate all of $A_\\theta$"
+            "For $\\theta=0$",
+            "For $\\theta=\\frac12$",
+            "For $\\theta=\\sqrt2$",
+            "For no $\\theta$"
           ],
-          "answer": 1,
-          "hint": "Use the unique tracial state and positivity of $\\tau$ on nonzero positive elements of $I$.",
-          "explain": "The standard proof: $A_\\theta$ has a unique tracial state $\\tau$. If $I$ is a nonzero closed ideal, one shows $\\tau(p)>0$ for any nonzero positive $a\\in I$ (using the Fourier expansion in $u,v$ and uniqueness of $\\tau$). From this $1\\in I$ by a projection argument, so $I=A_\\theta$."
-        },
-        {
-          "type": "numeric",
-          "q": "For the noncommutative torus $A_{1/3}$, the relation is $vu=e^{2\\pi i/3}uv$. Compute the real part of the phase $e^{2\\pi i/3}$.",
-          "answer": -0.5,
-          "tol": 0.000001,
-          "explain": "$e^{2\\pi i/3}=\\cos(2\\pi/3)+i\\sin(2\\pi/3)=-\\tfrac12+\\tfrac{\\sqrt{3}}{2}i$. The real part is $-\\tfrac12=-0.5$."
+          "answer": 0,
+          "explain": "Then $vu=uv$, and we have two commuting functions with the absolute value $1$.",
+          "hint": "When do $u$ and $v$ commute?"
         },
         {
           "type": "mcq",
-          "q": "Which of the following is NOT part of the noncommutative geometry dictionary (Connes)?",
+          "q": "Two different lines through $0$ in the plane are given. What is the limit of $(pq)^nv$?",
           "choices": [
-            "vector bundle on $X$  $\\leftrightarrow$  finitely generated projective $A$-module",
-            "Borel measure on $X$  $\\leftrightarrow$  state on $A$",
-            "point of $X$  $\\leftrightarrow$  two-sided ideal of $A$",
-            "continuous map $X\\to Y$  $\\leftrightarrow$  $*$-homomorphism $C(Y)\\to C(X)$"
+            "$v$",
+            "$pv$",
+            "There is no limit",
+            "$0$"
           ],
-          "answer": 2,
-          "hint": "Points correspond to characters / pure states, not ideals.",
-          "explain": "Points correspond to characters (commutative case) or pure states (noncommutative case), not two-sided ideals. The dictionary is: bundles $\\leftrightarrow$ projective modules (Serre–Swan); measures $\\leftrightarrow$ states (Riesz–Markov generalized); maps $\\leftrightarrow$ $*$-homs (Gelfand duality)."
+          "answer": 3,
+          "explain": "The lines have only $0$ in common, and the limit is the projection onto the common part.",
+          "hint": "What is $P\\cap Q$?"
         }
       ]
     },
@@ -430,80 +369,58 @@
       "title": "Von Neumann algebras and the double commutant",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Let $d=\\operatorname{diag}(1,1,1,2)$. What is the dimension of the commutant of $\\{d\\}$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "Two blocks of size $3$ and $1$: $9+1=10$."
+        },
+        {
           "type": "mcq",
-          "q": "A von Neumann algebra $M\\subseteq B(H)$ is characterized (von Neumann's double commutant theorem) as:",
+          "q": "What does the double commutant theorem say about an algebra $M$ with $1$ and with the star?",
           "choices": [
-            "a norm-closed $*$-subalgebra of $B(H)$",
-            "a unital $*$-subalgebra equal to its own double commutant $M''$",
-            "a maximal abelian subalgebra",
-            "any subalgebra closed in the weak-$*$ topology on $B(H)^*$"
+            "$M''$ is always $B(H)$",
+            "$M''$ is the strong closure of $M$",
+            "$M''$ is always commutative",
+            "$M''=M'$"
           ],
           "answer": 1,
-          "explain": "Von Neumann's double commutant theorem: a unital $*$-subalgebra $M\\subseteq B(H)$ is closed in the strong (equivalently weak) operator topology iff $M=M''$. Norm closure alone gives a $C^*$-algebra, which is strictly weaker."
+          "explain": "So a condition with limits is the same as an algebraic one."
         },
         {
           "type": "mcq",
-          "q": "For $S\\subseteq B(H)$, the commutant $S'$ is defined as:",
+          "q": "What is the commutant of all matrices of size $n$?",
           "choices": [
-            "$\\{x\\in B(H) : xs=sx\\text{ for all }s\\in S\\}$",
-            "the norm closure of $S$",
-            "the weak-$*$ dual of $S$",
-            "the set of all unitaries conjugating $S$"
+            "The diagonal matrices",
+            "The multiples of $1$",
+            "Only $0$",
+            "All matrices"
           ],
-          "answer": 0,
-          "explain": "$S' = \\{x\\in B(H):[x,s]=0\\ \\forall s\\in S\\}$ is the set of operators commuting with everything in $S$. It is automatically a unital $*$-subalgebra closed in the weak operator topology — hence a von Neumann algebra."
-        },
-        {
-          "type": "numeric",
-          "q": "In $B(\\mathbb{C}^2)=M_2(\\mathbb{C})$, let $S=\\{A\\}$ with $A=\\mathrm{diag}(1,2)$. The commutant $S'$ consists of all matrices commuting with $A$ — the diagonal matrices. What is $\\dim_\\mathbb{C} S'$?",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "A $2\\times 2$ matrix $X=\\begin{pmatrix}x&y\\\\ z&w\\end{pmatrix}$ commutes with $\\mathrm{diag}(1,2)$ iff $y=z=0$, i.e., $X$ is diagonal. The diagonal matrices in $M_2$ form a $2$-dimensional subspace."
+          "answer": 1,
+          "explain": "A matrix that commutes with all others is a multiple of the unit matrix."
         }
       ],
       "hard": [
         {
-          "type": "multi-select",
-          "q": "On $B(H)$ for $H$ infinite-dimensional, which topologies have the SAME closure of a convex (say bounded) $*$-subalgebra as the strong-operator topology?",
+          "type": "mcq",
+          "q": "On $L^2([0,1])$ take the multiplications with continuous functions. What is their double commutant?",
           "choices": [
-            "weak operator topology",
-            "ultraweak (= $\\sigma$-weak) topology",
-            "norm topology",
-            "strong-$*$ operator topology"
+            "The multiples of $1$",
+            "The multiplications with polynomials",
+            "All bounded operators",
+            "The multiplications with bounded measurable functions"
           ],
-          "answer": [
-            0,
-            1,
-            3
-          ],
-          "hint": "Bipolar-type arguments; norm closure is strictly smaller.",
-          "explain": "For a convex subset of $B(H)$, weak and strong operator closures coincide (Kaplansky / Hahn–Banach). Ultraweak closure also agrees on norm-bounded convex sets. Norm closure is STRICTLY smaller than strong-operator closure in general — e.g., $\\mathcal{K}(H)$ is norm closed but its SOT closure in $B(H)$ is all of $B(H)$."
+          "answer": 3,
+          "explain": "Strong limits of continuous functions can be step functions.",
+          "hint": "Which functions are limits of continuous ones, if only $a_nv\\to av$ is asked?"
         },
         {
-          "type": "mcq",
-          "q": "In $M_3(\\mathbb{C})$, let $M$ be the $*$-subalgebra of matrices of the form $\\begin{pmatrix}a&0&0\\\\0&a&0\\\\0&0&b\\end{pmatrix}$. Compute $M''$.",
-          "choices": [
-            "$M$ itself (since $M$ is already a von Neumann algebra)",
-            "all diagonal matrices",
-            "all of $M_3(\\mathbb{C})$",
-            "the scalar multiples of the identity"
-          ],
-          "answer": 0,
-          "hint": "First compute $M'$; if $M$ is unital and weak-operator closed, $M''=M$.",
-          "explain": "$M'$ consists of matrices commuting with both $\\mathrm{diag}(1,1,0)$ and $\\mathrm{diag}(0,0,1)$, which is $M_2(\\mathbb{C})\\oplus\\mathbb{C}$ on the block structure $\\{e_1,e_2\\}\\oplus\\{e_3\\}$. Then $M''$ consists of matrices commuting with that; they must be scalar on the first block and scalar on the second — recovering exactly $M$. So $M=M''$, confirming $M$ is a von Neumann algebra (finite-dimensional, hence automatic)."
-        },
-        {
-          "type": "mcq",
-          "q": "Which statement distinguishes the $C^*$-algebra structure from the von Neumann algebra structure on a $*$-subalgebra $A\\subseteq B(H)$?",
-          "choices": [
-            "$C^*$-algebras are norm closed; von Neumann algebras are WOT/SOT closed and contain spectral projections of all their normal elements.",
-            "$C^*$-algebras always contain the identity; von Neumann algebras never do.",
-            "Von Neumann algebras are always abelian; $C^*$-algebras never are.",
-            "$C^*$-algebras have a unique trace; von Neumann algebras never do."
-          ],
-          "answer": 0,
-          "hint": "Think about whether characteristic functions $\\chi_E(a)$ live in $A$.",
-          "explain": "Norm closure vs. WOT closure is the main structural difference: a $C^*$-algebra is only required to be norm-closed, so $\\chi_{[\\alpha,\\beta]}(a)$ for $a$ self-adjoint may fall outside it (characteristic functions are not norm-limits of continuous ones). A von Neumann algebra, being WOT-closed, contains all Borel-functional-calculus elements — in particular spectral projections."
+          "type": "numeric",
+          "q": "Let $S$ consist of the single matrix $d=\\operatorname{diag}(1,2,2,3,3,3)$. What is the dimension of $S''$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$S''$ consists of the polynomials in $d$: one number for each different entry.",
+          "hint": "Count the different entries."
         }
       ]
     },
@@ -512,92 +429,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A von Neumann algebra $M\\subseteq B(H)$ is called a <strong>factor</strong> if:",
+          "q": "Which values does the trace take on the projections of a factor of type II$_1$?",
           "choices": [
-            "$M$ is commutative",
-            "the center $Z(M)=M\\cap M'=\\mathbb{C}\\cdot 1$",
-            "$M$ has a minimal projection",
-            "$M=B(H)$"
+            "All numbers from $0$ to $1$",
+            "Only fractions $\\frac k{2^n}$",
+            "Only $0$ and $1$",
+            "All numbers $\\ge0$"
           ],
-          "answer": 1,
-          "explain": "A factor has trivial center: $Z(M)=\\mathbb{C}\\cdot 1$. Every von Neumann algebra decomposes as a direct integral of factors; factors are the 'irreducible' building blocks. $B(H)$ is the prototypical type I factor."
-        },
-        {
-          "type": "matching",
-          "q": "Match each factor with its Murray–von Neumann type:",
-          "left": [
-            "Type I$_n$",
-            "Type I$_\\infty$",
-            "Type II$_1$",
-            "Type III"
-          ],
-          "right": [
-            "$B(H)$ with $\\dim H=\\infty$",
-            "$M_n(\\mathbb{C})$",
-            "Powers factor $R_\\lambda$ (no trace)",
-            "Hyperfinite II$_1$ factor $R$ ($L^\\infty$ trace)"
-          ],
-          "answer": [
-            1,
-            0,
-            3,
-            2
-          ],
-          "hint": "Ask two things of each factor: does it have minimal projections, and does it carry a finite trace, only an infinite one, or none?",
-          "explain": "Type I$_n$ = $M_n(\\mathbb{C})$ (finite-dim matrices); Type I$_\\infty$ = $B(H)$; Type II$_1$ admits a finite faithful normal trace, e.g., the hyperfinite $R$; Type III admits no semifinite trace, e.g., Powers factors $R_\\lambda$ from III$_\\lambda$."
+          "answer": 0,
+          "explain": "This is the theorem of Murray and von Neumann."
         },
         {
           "type": "mcq",
-          "q": "Which key data distinguishes the types?",
+          "q": "Which algebra is a factor?",
           "choices": [
-            "Whether $M$ contains a minimal (non-zero) projection and whether $M$ admits a semifinite normal trace",
-            "Only the cardinality of $M$",
-            "Whether $M$ is separable",
-            "Only the center of $M$"
+            "The bounded measurable functions on $[0,1]$",
+            "The diagonal matrices of size $5$",
+            "The matrices of size $5$",
+            "$M_2(\\mathbb C)\\oplus M_3(\\mathbb C)$"
           ],
-          "answer": 0,
-          "explain": "Type I $\\iff$ minimal projections exist. Among types without minimal projections: semifinite normal trace exists $\\iff$ type II; no semifinite trace $\\iff$ type III. Traces are the key to separating II from III."
+          "answer": 2,
+          "explain": "Only the multiples of $1$ commute with all matrices. In the other three there are more such elements."
+        },
+        {
+          "type": "mcq",
+          "q": "What is special about type III?",
+          "choices": [
+            "There is no projection",
+            "There is a trace with $\\tau(1)=1$",
+            "All projections $\\ne0$ are infinite",
+            "The algebra is commutative"
+          ],
+          "answer": 2,
+          "explain": "So no projection $\\ne0$ has a finite size."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Connes' classification of type III factors introduces parameters III$_\\lambda$ for $\\lambda\\in[0,1]$. Which flow/invariant indexes this refinement?",
-          "choices": [
-            "The Connes spectrum $S(M)$, a closed multiplicative subgroup of $\\mathbb{R}_+^\\times$",
-            "The center of $M$",
-            "The K-theory group $K_0(M)$",
-            "The type of a minimal projection"
-          ],
-          "answer": 0,
-          "hint": "Modular theory gives a one-parameter group whose spectrum is invariant.",
-          "explain": "Connes' spectrum $S(M)\\subseteq\\mathbb{R}_+^\\times$ is a closed multiplicative subgroup: III$_0$ has $S(M)=\\{1\\}$, III$_\\lambda$ ($0<\\lambda<1$) has $S(M)=\\{0\\}\\cup\\lambda^\\mathbb{Z}$, III$_1$ has $S(M)=[0,\\infty)$. This comes from Tomita–Takesaki modular theory and the modular flow $\\sigma_t$."
+          "type": "numeric",
+          "q": "A projection in $M_8(\\mathbb C)$ has the rank $6$. We put it into $M_{16}(\\mathbb C)$ by writing it twice on the diagonal. What is $\\tau$ of it there?",
+          "answer": 0.75,
+          "tol": 0.001,
+          "explain": "The rank is $12$, and $\\frac{12}{16}=\\frac68$.",
+          "hint": "The rank doubles, and so does the size."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is a valid example of a type II$_1$ factor?",
+          "q": "When is $L(G)$ a factor, for a discrete group $G\\ne1$?",
           "choices": [
-            "$M_2(\\mathbb{C})$ (2×2 complex matrices)",
-            "The group von Neumann algebra $L(\\Gamma)$ of a countable ICC group $\\Gamma$ (e.g., $\\Gamma=F_2$ or $S_\\infty$)",
-            "$B(\\ell^2(\\mathbb{N}))$",
-            "$L^\\infty([0,1])$ with Lebesgue measure"
-          ],
-          "answer": 1,
-          "hint": "ICC = infinite conjugacy classes (except the identity).",
-          "explain": "For an ICC group $\\Gamma$ (every non-trivial conjugacy class is infinite), the group von Neumann algebra $L(\\Gamma)$ is a II$_1$ factor. Examples: $F_2$, $S_\\infty=\\bigcup S_n$. $M_2(\\mathbb{C})$ is type I$_2$; $B(\\ell^2)$ is type I$_\\infty$; $L^\\infty([0,1])$ has non-trivial center (itself), so not a factor."
-        },
-        {
-          "type": "mcq",
-          "q": "Murray and von Neumann proved that every factor has exactly one type from the list {I$_n$, I$_\\infty$, II$_1$, II$_\\infty$, III}. Which theorem does this classification rely on?",
-          "choices": [
-            "Existence of a semifinite normal tracial weight and the comparison theorem for projections",
-            "Riesz representation",
-            "Hahn–Banach",
-            "The spectral theorem"
+            "If each element except $1$ has infinitely many conjugates",
+            "If $G$ is commutative",
+            "For every infinite $G$",
+            "If $G$ is finite"
           ],
           "answer": 0,
-          "hint": "You need to compare projections and find a trace.",
-          "explain": "The classification builds on: (1) comparison of projections $p\\precsim q$ or $q\\precsim p$ (always possible in a factor); (2) existence/uniqueness of a semifinite normal tracial weight when minimal projections fail; (3) types II vs III split by finite/non-existent trace. The spectral theorem and Riesz representation are used inside these constructions but not as the main classification engine."
+          "explain": "Elements with finitely many conjugates give elements that commute with everything: the sum over all conjugates.",
+          "hint": "Which sums of $\\lambda_g$ commute with all $\\lambda_h$?"
         }
       ]
     },
@@ -606,80 +493,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Projections $p,q\\in M$ (von Neumann algebra) are <strong>Murray–von Neumann equivalent</strong>, $p\\sim q$, iff:",
+          "q": "What must $v$ satisfy if it shows $p\\sim q$ in $M$?",
           "choices": [
-            "$p=q$",
-            "there exists a partial isometry $v\\in M$ with $v^*v=p$, $vv^*=q$",
-            "$p$ and $q$ have the same operator norm",
-            "$p\\le q$ or $q\\le p$"
+            "$v=pq$",
+            "$pv=qv$ and $v\\in M$",
+            "$v^2=p+q$",
+            "$v^*v=p$, $vv^*=q$ and $v\\in M$"
           ],
-          "answer": 1,
-          "explain": "$p\\sim q$ iff there is a partial isometry $v\\in M$ (crucially within $M$) with $v^*v=p$, $vv^*=q$. Then $v$ implements an isomorphism between the ranges of $p$ and $q$ preserving the $M$-module structure."
-        },
-        {
-          "type": "numeric",
-          "q": "In $M_4(\\mathbb{C})$ (a type I$_4$ factor), let $p=\\mathrm{diag}(1,1,0,0)$ and $q=\\mathrm{diag}(1,0,1,0)$. How many 1's do $p$ and $q$ have in common in their rank? (this is $\\min(\\mathrm{rank}(p),\\mathrm{rank}(q))$; they are MvN-equivalent iff equal)",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$\\mathrm{rank}(p)=2=\\mathrm{rank}(q)$, so $p\\sim q$ in $M_4(\\mathbb{C})$. In type I$_n$, MvN-equivalence is detected by rank: $p\\sim q\\iff\\operatorname{tr}(p)=\\operatorname{tr}(q)$, i.e., same rank."
+          "answer": 3,
+          "explain": "The operator $v$ maps the range of $p$ onto the range of $q$ and keeps lengths."
         },
         {
           "type": "mcq",
-          "q": "On a type II$_1$ factor $M$ with unique normalized trace $\\tau$, the dimension function on projections satisfies:",
+          "q": "When are two projections in $M_n(\\mathbb C)$ equivalent?",
           "choices": [
-            "$d(p)=\\tau(p)\\in[0,1]$ and $p\\sim q\\iff d(p)=d(q)$",
-            "$d(p)$ is always an integer",
-            "$d(p)=\\|p\\|$",
-            "$d(p)=\\mathrm{rank}(p)$"
+            "If they commute",
+            "If they have the same rank",
+            "If they are equal",
+            "Always"
           ],
-          "answer": 0,
-          "explain": "For a II$_1$ factor, the trace $\\tau$ restricts to a dimension function $d=\\tau|_{\\mathrm{Proj}(M)}:\\mathrm{Proj}(M)\\to[0,1]$. It is continuous, surjective, and $p\\sim q\\iff\\tau(p)=\\tau(q)$. This is one reason II$_1$ factors are sometimes called 'algebras of continuous dimension'."
+          "answer": 1,
+          "explain": "An isometry between the ranges exists exactly if they have the same dimension."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $v$ send $e_n$ to $e_{n+5}$, for $n=0,1,2,\\dots$ What is the rank of $1-vv^*$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The vectors $e_0,\\dots,e_4$ are missing in the range."
         }
       ],
       "hard": [
         {
-          "type": "ordering",
-          "q": "Arrange the steps in constructing the dimension function $d:\\mathrm{Proj}(M)\\to[0,1]$ on a II$_1$ factor $M$ with trace $\\tau$:",
-          "items": [
-            "Show the trace is unique up to scalar (uses simplicity of the factor and a comparison argument).",
-            "Verify $p\\sim q\\Rightarrow \\tau(p)=\\tau(q)$ via $v^*v=p$, $vv^*=q$ and the trace property.",
-            "Show every value in $[0,1]$ is attained by some projection (halving argument / orthogonal decomposition).",
-            "Conclude $d(p)=\\tau(p)$ is a complete invariant of $p$ up to equivalence."
+          "type": "mcq",
+          "q": "Can $1$ be infinite in $M_n(\\mathbb C)$?",
+          "choices": [
+            "Yes, for large $n$",
+            "No, because a proper part has a smaller rank",
+            "Yes, if $n$ is even",
+            "Yes, always"
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "hint": "Start with uniqueness of the trace, then show the trace respects $\\sim$, then achieve all values, then conclude.",
-          "explain": "(1) Uniqueness of $\\tau$ is the first theorem; (2) the trace property $\\tau(ab)=\\tau(ba)$ gives $\\tau(v^*v)=\\tau(vv^*)$; (3) the halving lemma produces projections of any dyadic, hence real, trace in $[0,1]$; (4) combining gives $d$ as a complete invariant."
+          "answer": 1,
+          "explain": "Equivalent projections have the same rank. So $1\\sim q\\le1$ gives $q=1$.",
+          "hint": "Compare ranks."
         },
         {
           "type": "mcq",
-          "q": "In the hyperfinite II$_1$ factor $R=\\overline{\\bigcup_n M_{2^n}(\\mathbb{C})}^{\\mathrm{SOT}}$, what is the range of the dimension function?",
+          "q": "In a factor $p$ is equivalent to a part of $q$, and $q$ is equivalent to a part of $p$. What follows?",
           "choices": [
-            "$\\{0, \\tfrac1{2^n} : n\\ge 0\\}$ — only dyadic values",
-            "$[0,1]$ — every real value in $[0,1]$ is attained",
-            "$\\{0,1\\}$ — $R$ has only trivial projections",
-            "$\\mathbb{Q}\\cap[0,1]$ — only rationals"
+            "$p=q$",
+            "$p$ and $q$ are infinite",
+            "$pq=0$",
+            "$p\\sim q$"
           ],
-          "answer": 1,
-          "hint": "SOT closure adds projections by limits; every real in $[0,1]$ arises as a limit of dyadics.",
-          "explain": "In finite $M_{2^n}$ only $k/2^n$ is achievable, but after SOT closure the dimension function is continuous and surjective onto $[0,1]$. Every real $r\\in[0,1]$ is the trace of some projection in $R$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following fails in a general factor but holds in a II$_1$ factor?",
-          "choices": [
-            "Every projection is MvN-equivalent to a subprojection of the identity",
-            "The dimension function is continuous with range $[0,1]$",
-            "Projections admit comparison $p\\precsim q$ or $q\\precsim p$",
-            "Projections are partially ordered by $\\le$"
-          ],
-          "answer": 1,
-          "hint": "Only II$_1$ has a normalized trace giving a continuous $[0,1]$-valued dimension.",
-          "explain": "Continuity + range $[0,1]$ is special to type II$_1$. In type I$_n$ the range is $\\{0,1/n,\\ldots,1\\}$ (discrete); in type II$_\\infty$ the range is $[0,\\infty]$; in type III every nonzero projection is equivalent to the identity (no dimension function). Comparison and MvN-subequivalence hold in every factor."
+          "answer": 3,
+          "explain": "This is the analogue of the theorem of Cantor and Bernstein.",
+          "hint": "Think of the statement on sets."
         }
       ]
     },
@@ -688,69 +557,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A <strong>state</strong> on a unital $C^*$-algebra $A$ is a linear functional $\\phi\\colon A\\to\\mathbb{C}$ satisfying:",
+          "q": "What are the states of $C(X)$?",
           "choices": [
-            "$\\phi(1)=1$ and $\\phi(a^*a)\\ge 0$ for all $a$",
-            "$\\phi$ is a $*$-homomorphism",
-            "$\\|\\phi\\|\\le 1$ and $\\phi(1)=0$",
-            "$\\phi$ is multiplicative"
+            "The probability measures on $X$",
+            "The points of $X$ only",
+            "The open sets of $X$",
+            "The positive functions on $X$"
           ],
           "answer": 0,
-          "explain": "Positivity $\\phi(a^*a)\\ge 0$ plus normalization $\\phi(1)=1$ forces $\\|\\phi\\|=1$. States generalize probability measures: on commutative $A=C(X)$ they are exactly Borel probability measures by Riesz representation."
+          "explain": "This is the theorem of Riesz. The points are the pure states."
         },
         {
           "type": "mcq",
-          "q": "The state space $S(A)$ is a convex subset of $A^*$. Its extreme points are called:",
+          "q": "Which state of $M_2(\\mathbb C)$ is not pure?",
           "choices": [
-            "characters",
-            "pure states",
-            "traces",
-            "normal states"
+            "$\\varphi(a)=\\langle ae_1,e_1\\rangle$",
+            "$\\varphi(a)=\\langle ae_2,e_2\\rangle$",
+            "$\\varphi(a)=\\frac12\\operatorname{tr}(a)$",
+            "$\\varphi(a)=\\langle av,v\\rangle$ with $v=\\frac{e_1+e_2}{\\sqrt2}$"
           ],
-          "answer": 1,
-          "explain": "Pure states are the extreme points of $S(A)$: states $\\phi$ that cannot be written as $\\tfrac12(\\phi_1+\\phi_2)$ for distinct states $\\phi_1,\\phi_2$. On commutative $A$ pure states are characters; on $B(H)$ pure states are vector states $a\\mapsto\\langle a\\xi,\\xi\\rangle$ for unit $\\xi$."
+          "answer": 2,
+          "explain": "It is the mixture of the first two with $s=\\frac12$."
         },
         {
           "type": "numeric",
-          "q": "In $M_2(\\mathbb{C})$ the trace state $\\tau(a)=\\tfrac12\\operatorname{tr}(a)$ is a state. Compute $\\tau\\!\\left(\\begin{pmatrix}3&i\\\\-i&5\\end{pmatrix}\\right)$.",
+          "q": "How many pure states does the algebra $\\mathbb C^4$ have?",
           "answer": 4,
           "tol": 0.000001,
-          "explain": "$\\tfrac12\\operatorname{tr}\\begin{pmatrix}3&i\\\\-i&5\\end{pmatrix}=\\tfrac12(3+5)=4$. This matrix is self-adjoint with eigenvalues $4\\pm\\sqrt{2}>0$, so it's positive; a state sends positive elements to $\\ge 0$ and sends $1$ to $1$, both verified here."
+          "explain": "$\\mathbb C^4$ is $C(X)$ for a set $X$ with four points."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "A state $\\phi$ on $A$ is pure iff:",
-          "choices": [
-            "$\\phi$ is multiplicative",
-            "the GNS representation $\\pi_\\phi$ is irreducible",
-            "$\\phi$ is a trace",
-            "the GNS Hilbert space $H_\\phi$ is finite-dimensional"
-          ],
-          "answer": 1,
-          "hint": "Extreme points of $S(A)$ correspond to irreducible GNS reps via a convexity argument.",
-          "explain": "$\\phi$ pure $\\iff$ $\\pi_\\phi$ irreducible: if $\\pi_\\phi$ has a non-trivial invariant subspace, one decomposes $\\phi$ as a convex combination of two distinct states (from projections in the commutant of $\\pi_\\phi$). Conversely, irreducibility forbids such decomposition."
-        },
-        {
           "type": "numeric",
-          "q": "On $M_2(\\mathbb{C})$, every state is $\\phi_\\rho(a)=\\operatorname{tr}(\\rho a)$ for a density matrix $\\rho$ (positive, trace 1). Pure states correspond to rank-1 $\\rho$. For the pure state $\\phi_\\rho$ with $\\rho=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$, compute $\\phi_\\rho\\!\\left(\\begin{pmatrix}7&2\\\\3&4\\end{pmatrix}\\right)$.",
-          "answer": 7,
-          "tol": 0.000001,
-          "explain": "$\\rho a=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}\\begin{pmatrix}7&2\\\\3&4\\end{pmatrix}=\\begin{pmatrix}7&2\\\\0&0\\end{pmatrix}$, so $\\operatorname{tr}(\\rho a)=7$. Pure states on $M_n(\\mathbb{C})$ are evaluations at unit vectors: $\\phi_\\rho(a)=\\langle a e_1,e_1\\rangle=a_{11}=7$."
+          "q": "A state has $\\varphi(a)=0.6$, where $a^2=1$. What is the spread $\\varphi(a^2)-\\varphi(a)^2$?",
+          "answer": 0.64,
+          "tol": 0.001,
+          "explain": "$1-0.36=0.64$.",
+          "hint": "$\\varphi(1)=1$."
         },
         {
           "type": "mcq",
-          "q": "For $A=C(X)$ with $X$ compact Hausdorff, which statement about states is correct?",
+          "q": "Why does $M_2(\\mathbb C)$ have no character?",
           "choices": [
-            "$S(A)$ corresponds to Borel probability measures on $X$ via Riesz–Markov; pure states correspond to point masses $\\delta_x$.",
-            "$S(A)$ is finite-dimensional whenever $X$ is.",
-            "All states are pure in the commutative case.",
-            "Pure states on $C(X)$ are exactly the tracial states."
+            "It has no states",
+            "Its dimension is even",
+            "A character would send the matrices with square $0$ to $0$, and they generate the unit",
+            "It has no projections"
           ],
-          "answer": 0,
-          "hint": "Riesz–Markov on $C(X)$ gives a bijection with Radon measures; normalize.",
-          "explain": "Riesz–Markov: positive linear functionals on $C(X)$ bijection with Radon measures on $X$; requiring $\\phi(1)=1$ picks out probability measures. The extreme probability measures are point masses $\\delta_x$, matching pure states $=$ characters $=$ evaluations in the commutative case."
+          "answer": 2,
+          "explain": "If $e^2=0$, then $\\chi(e)^2=0$. The two matrices with one entry $1$ outside the diagonal have products whose sum is $1$.",
+          "hint": "What does a character do to an element with $e^2=0$?"
         }
       ]
     },
@@ -758,88 +615,58 @@
       "title": "GNS construction",
       "questions": [
         {
-          "type": "ordering",
-          "q": "Arrange the five canonical steps of the GNS construction from a state $\\omega$ on a unital $C^*$-algebra $A$:",
-          "items": [
-            "Form the sesquilinear form $\\langle a,b\\rangle=\\omega(b^*a)$ on $A$.",
-            "Let $N_\\omega=\\{a\\in A:\\omega(a^*a)=0\\}$, a closed left ideal.",
-            "Pass to the quotient $A/N_\\omega$ which carries a genuine inner product; complete to $H_\\omega$.",
-            "Define $\\pi_\\omega(a)[b+N_\\omega]=[ab+N_\\omega]$, extend to a bounded $*$-representation.",
-            "Set $\\Omega_\\omega=[1+N_\\omega]$; then $\\omega(a)=\\langle \\pi_\\omega(a)\\Omega_\\omega,\\Omega_\\omega\\rangle$."
+          "type": "mcq",
+          "q": "What is the inner product of $a$ and $b$ in the space of the state $\\varphi$?",
+          "choices": [
+            "$\\varphi(a)\\varphi(b)$",
+            "$\\varphi(a+b)$",
+            "$\\varphi(b^*a)$",
+            "$\\varphi(ab)$"
           ],
-          "answer": [
-            0,
-            1,
-            2,
-            3,
-            4
-          ],
-          "hint": "The state gives a sesquilinear form $\\langle a,b\\rangle=\\omega(b^*a)$. What must be divided out before it is an inner product, and what must exist before $A$ can act on it?",
-          "explain": "Starting from the sesquilinear form $\\langle a,b\\rangle=\\omega(b^*a)$, the null ideal $N_\\omega$ is identified, the quotient completed to $H_\\omega$, the action $\\pi_\\omega$ defined by left multiplication, and finally the cyclic vector $\\Omega_\\omega$ reproduces $\\omega$ via the inner product."
+          "answer": 2,
+          "explain": "Then $\\langle a,a\\rangle=\\varphi(a^*a)\\ge0$."
         },
         {
           "type": "numeric",
-          "q": "On $A=M_n(\\mathbb{C})$ with the normalized trace $\\tau(a)=\\tfrac1n\\operatorname{tr}(a)$, the GNS Hilbert space $H_\\tau$ has dimension equal to:",
-          "answer": 9,
+          "q": "Let $A$ be the functions on six points and let $\\varphi$ be the average over two of them. What is the dimension of $H_\\varphi$?",
+          "answer": 2,
           "tol": 0.000001,
-          "explain": "For $A=M_3(\\mathbb{C})$ (choose $n=3$ to get answer 9): the trace is faithful, so $N_\\tau=0$, and $H_\\tau=A$ completed in the inner product — but $A$ is already finite-dimensional, so $\\dim H_\\tau=\\dim_\\mathbb{C} M_3=9$. This is the Hilbert–Schmidt inner product picture. (For general $n$: $\\dim H_\\tau=n^2$.)"
+          "explain": "A function counts as $0$ if it is $0$ at the two points."
         },
         {
           "type": "mcq",
-          "q": "The cyclic vector $\\Omega_\\omega$ satisfies which characterizing property?",
+          "q": "When is the representation of a state irreducible?",
           "choices": [
-            "$\\pi_\\omega(A)\\Omega_\\omega$ is dense in $H_\\omega$",
-            "$\\Omega_\\omega$ is an eigenvector of every $\\pi_\\omega(a)$",
-            "$\\Omega_\\omega$ is orthogonal to $H_\\omega$",
-            "$\\|\\Omega_\\omega\\|=0$"
+            "If the state is pure",
+            "If the state is a trace",
+            "If the algebra is commutative",
+            "Always"
           ],
           "answer": 0,
-          "explain": "$\\Omega_\\omega=[1+N_\\omega]$ is cyclic: $\\pi_\\omega(A)\\Omega_\\omega=\\{[a+N_\\omega]:a\\in A\\}$ is dense in $H_\\omega$ by construction. Cyclicity is what makes GNS reps the building blocks of all $*$-reps (via direct sum)."
+          "explain": "This is part of the theorem in section 7."
         }
       ],
       "hard": [
         {
-          "type": "multi-select",
-          "q": "Which properties does the GNS representation $\\pi_\\omega$ have?",
-          "choices": [
-            "$\\pi_\\omega$ is a $*$-homomorphism (hence contractive)",
-            "$\\pi_\\omega$ is always faithful",
-            "$\\pi_\\omega$ is irreducible iff $\\omega$ is a pure state",
-            "$\\pi_\\omega$ is cyclic with cyclic vector $\\Omega_\\omega$"
-          ],
-          "answer": [
-            0,
-            2,
-            3
-          ],
-          "hint": "Faithfulness fails when $\\omega$ has a non-trivial left kernel.",
-          "explain": "$\\pi_\\omega$ is a cyclic $*$-rep, with cyclic vector $\\Omega_\\omega$. Irreducibility $\\iff$ purity. But $\\pi_\\omega$ need not be faithful: e.g., a character $\\phi$ on $C(X)$ gives $\\dim H_\\phi=1$ and $\\pi_\\phi$ kills everything outside $\\mathbb{C}\\cdot 1$. Direct-summing over all states (universal rep) gives a faithful $*$-rep — the content of the noncommutative Gelfand–Naimark theorem $A\\hookrightarrow B(H)$."
+          "type": "numeric",
+          "q": "Take $\\varphi=\\frac13\\operatorname{tr}$ on $M_3(\\mathbb C)$. What is the dimension of $H_\\varphi$?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "$\\operatorname{tr}(a^*a)$ is the sum of all $|a_{ij}|^2$. So only $a=0$ has the length $0$, and $M_3(\\mathbb C)$ has the dimension $9$.",
+          "hint": "Which $a$ satisfy $\\operatorname{tr}(a^*a)=0$?"
         },
         {
           "type": "mcq",
-          "q": "For a character $\\chi$ on a commutative $C^*$-algebra $C(X)$ (equivalently $\\chi=\\mathrm{ev}_x$), what is $\\dim H_\\chi$?",
+          "q": "Why is $\\|\\pi(a)\\|\\le\\|a\\|$?",
           "choices": [
-            "$\\dim H_\\chi=\\infty$",
-            "$\\dim H_\\chi=1$",
-            "$\\dim H_\\chi=|X|$",
-            "$\\dim H_\\chi=0$"
+            "Because $\\varphi(a)\\le1$",
+            "Because $a$ is normal",
+            "Because $H_\\varphi$ is finite-dimensional",
+            "Because $b^*a^*ab\\le\\|a\\|^2b^*b$"
           ],
-          "answer": 1,
-          "hint": "For $\\chi=\\mathrm{ev}_x$, $N_\\chi=\\{f:f(x)=0\\}$, so the quotient is one-dimensional.",
-          "explain": "$N_\\chi=\\{f\\in C(X):|f(x)|^2=0\\}=\\{f:f(x)=0\\}$ is a maximal ideal of codimension 1, so $A/N_\\chi\\cong\\mathbb{C}$ and $H_\\chi=\\mathbb{C}$. The corresponding rep is 1-dimensional, sending $f\\mapsto f(x)$."
-        },
-        {
-          "type": "mcq",
-          "q": "The direct sum of GNS representations over all states — the <strong>universal representation</strong> $\\pi_u=\\bigoplus_\\omega\\pi_\\omega$ — has which property?",
-          "choices": [
-            "$\\pi_u$ is faithful and isometric, embedding $A\\hookrightarrow B(H_u)$",
-            "$\\pi_u$ is always finite-dimensional",
-            "$\\pi_u$ kills the center of $A$",
-            "$\\pi_u$ is trivial for $C^*$-algebras with no characters"
-          ],
-          "answer": 0,
-          "hint": "Enough states separate points of $A$ — use positivity and the Hahn–Banach theorem.",
-          "explain": "Hahn–Banach + positivity gives: for each nonzero $a\\in A$, some state $\\omega$ has $\\omega(a^*a)>0$, so $\\pi_\\omega(a)\\ne 0$. Hence $\\pi_u=\\bigoplus\\pi_\\omega$ is faithful; it is automatically isometric (injective $*$-homs between $C^*$-algebras are isometric). This is the noncommutative Gelfand–Naimark theorem."
+          "answer": 3,
+          "explain": "We apply $\\varphi$ to this inequality and get $|ab|^2\\le\\|a\\|^2|b|^2$.",
+          "hint": "Compare $a^*a$ with a multiple of $1$."
         }
       ]
     },
@@ -848,70 +675,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An <strong>approximate unit</strong> in a (possibly non-unital) $C^*$-algebra $A$ is a net $(e_\\lambda)_{\\lambda\\in\\Lambda}$ with:",
+          "q": "Why does $C_0(\\mathbb R)$ have no unit?",
           "choices": [
-            "$e_\\lambda\\ge 0$, $\\|e_\\lambda\\|\\le 1$, and $e_\\lambda a\\to a$, $a e_\\lambda\\to a$ for every $a\\in A$",
-            "$e_\\lambda=1$ for some $\\lambda$",
-            "$e_\\lambda$ are projections with $e_\\lambda\\to 1$ in norm",
-            "$e_\\lambda$ are unitary"
+            "It is not commutative",
+            "The function $1$ does not tend to $0$ at the ends",
+            "It has no positive elements",
+            "It is not complete"
           ],
-          "answer": 0,
-          "explain": "The standard definition: positive contractions forming an increasing net with $e_\\lambda a\\to a$. Every $C^*$-algebra (unital or not) admits one — construct via $e_\\lambda=\\lambda a^*a(1+\\lambda a^*a)^{-1}$-type spectral calculus."
-        },
-        {
-          "type": "numeric",
-          "q": "In $c_0$ (sequences vanishing at infinity, non-unital), let $e_n$ be the characteristic sequence of $\\{1,\\ldots,n\\}$ (so $e_n(k)=1$ for $k\\le n$, $=0$ else). Compute $\\|e_n\\|$.",
           "answer": 1,
-          "tol": 0.000001,
-          "explain": "$\\|e_n\\|_\\infty=\\sup_k|e_n(k)|=1$, since at least one entry equals 1. The $e_n$ are projections in $c_0$ forming an approximate unit: for $f\\in c_0$, $\\|e_n f-f\\|_\\infty=\\sup_{k>n}|f(k)|\\to 0$ by vanishing at infinity."
+          "explain": "A unit would have to be $1$ at every point."
         },
         {
           "type": "mcq",
-          "q": "Why is an approximate unit important in non-unital $C^*$-algebra theory?",
+          "q": "Which group is not amenable?",
           "choices": [
-            "It replaces the missing unit for purposes of functional calculus, GNS, tensor products, and ideals",
-            "It makes the algebra commutative",
-            "It provides a trace",
-            "It diagonalizes every element"
+            "$\\mathbb Z^3$",
+            "The free group with two generators",
+            "A finite group",
+            "$\\mathbb Z$"
           ],
-          "answer": 0,
-          "explain": "Approximate units let non-unital $C^*$-algebra theory mirror unital theory: they are used to prove ideals are hereditary, to build tensor products, to extend states via $\\phi(a)=\\lim\\phi(e_\\lambda a e_\\lambda)$, and to make the non-unital Gelfand transform work."
+          "answer": 1,
+          "explain": "All finite and all commutative groups are amenable."
+        },
+        {
+          "type": "numeric",
+          "q": "Take $\\mathbb Z$ with the generator $1$ and $n=12$. What is the size of the next layer divided by the size of $B_{12}$?",
+          "answer": 0.08,
+          "tol": 0.001,
+          "explain": "$\\frac2{25}=0.08$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Which $C^*$-algebra is NOT nuclear?",
-          "choices": [
-            "$C(X)$ for $X$ compact Hausdorff",
-            "$\\mathcal{K}(H)$ (compact operators)",
-            "The reduced group $C^*$-algebra $C^*_r(F_2)$ of the free group on two generators",
-            "$M_n(\\mathbb{C})$"
-          ],
-          "answer": 2,
-          "hint": "Non-amenable groups give non-nuclear reduced group $C^*$-algebras.",
-          "explain": "$C^*_r(F_2)$ is NOT nuclear: $F_2$ is non-amenable, and the reduced $C^*$-algebra of a discrete group is nuclear iff the group is amenable (Lance). All commutative $C^*$-algebras are nuclear; $\\mathcal{K}(H)$ and $M_n(\\mathbb{C})$ are nuclear (AF algebras are)."
-        },
-        {
-          "type": "mcq",
-          "q": "A $C^*$-algebra $A$ is called <strong>amenable</strong> (in the Johnson sense) if every bounded derivation from $A$ into every dual Banach $A$-bimodule is inner. For $C^*$-algebras, amenability is equivalent to:",
-          "choices": [
-            "$A$ being commutative",
-            "$A$ being nuclear",
-            "$A$ being simple",
-            "$A$ having a unit"
-          ],
-          "answer": 1,
-          "hint": "Connes–Haagerup: amenability = nuclearity for $C^*$-algebras.",
-          "explain": "A deep theorem (Connes for the injective factor case; Haagerup in general): for $C^*$-algebras, amenability in Johnson's Banach-algebra sense coincides with nuclearity (existence of completely positive approximations by factorizations through matrix algebras)."
-        },
-        {
           "type": "numeric",
-          "q": "Let $A=c_0$ and take the approximate unit $e_n=\\chi_{\\{1,\\ldots,n\\}}$. For $f\\in c_0$ with $f(k)=1/k$, compute $\\lim_{n\\to\\infty}\\|e_n f-f\\|_\\infty$.",
-          "answer": 0,
+          "q": "How many elements of the free group $F_2$ need exactly $3$ steps?",
+          "answer": 36,
           "tol": 0.000001,
-          "hint": "The limit is zero by the definition of approximate unit.",
-          "explain": "$(e_n f-f)(k)=0$ for $k\\le n$ and $=-1/k$ for $k>n$, so $\\|e_n f-f\\|_\\infty=\\sup_{k>n}1/k=1/(n+1)\\to 0$ as $n\\to\\infty$."
+          "explain": "$4\\cdot3\\cdot3=36$. After the first step one must not go back.",
+          "hint": "There are $4$ first steps."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the theorem of Lance say about $C^*_r(F_2)$?",
+          "choices": [
+            "It is a matrix algebra",
+            "It is commutative",
+            "It has no approximate unit",
+            "It is not nuclear"
+          ],
+          "answer": 3,
+          "explain": "$F_2$ is not amenable.",
+          "hint": "Is $F_2$ amenable?"
         }
       ]
     }

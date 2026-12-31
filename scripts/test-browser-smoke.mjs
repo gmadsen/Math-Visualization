@@ -1402,6 +1402,54 @@ const PAGES = [
     quiz: 'pure-hodge-structure',
   },
   {
+    // Modularity and Fermat's last theorem, on the teaching patterns.
+    page: 'modularity-and-flt.html',
+    interact: [
+      { widget: 'w-mf-abc', range: '#mf-a' },
+      { widget: 'w-mf-count', range: '#mf-p' },
+      { widget: 'w-mf-roots', range: '#mf-v' },
+      { widget: 'w-mf-level', click: '[data-key="p3"]' },
+      { widget: 'w-mf-chain', click: '[data-key="W"]' },
+      { widget: 'w-mf-lifts', range: '#mf-q' },
+      { widget: 'w-mf-bars', range: '#mf-g' },
+    ],
+    quiz: 'frey-curve',
+  },
+  {
+    // Continued fractions, on the teaching patterns.
+    page: 'continued-fractions.html',
+    interact: [
+      { widget: 'w-kf-squares', range: '#kf-a' },
+      { widget: 'w-kf-slope', drag: '[data-key="s"]', by: [0, 30] },
+      { widget: 'w-kf-quality', range: '#kf-c' },
+      { widget: 'w-kf-period', range: '#kf-r' },
+      { widget: 'w-kf-gap', range: '#kf-m' },
+      { widget: 'w-kf-bounds', click: '#kf-t [data-v="R"]' },
+      { widget: 'w-kf-tree', click: '[data-key="x"]' },
+      { widget: 'w-kf-powers', range: '#kf-i' },
+    ],
+    quiz: 'cf-convergents',
+  },
+  {
+    // Operator algebras, on the teaching patterns.
+    page: 'operator-algebras.html',
+    interact: [
+      { widget: 'w-oa-ellipse', drag: '[data-key="c0"]', by: [-30, 30] },
+      { widget: 'w-oa-radius', range: '#oa-c' },
+      { widget: 'w-oa-calculus', click: '#oa-f [data-v="q"]' },
+      { widget: 'w-oa-maps', click: '[data-key="x1"]' },
+      { widget: 'w-oa-cone', drag: '[data-key="z"]', by: [30, 30] },
+      { widget: 'w-oa-states', drag: '[data-key="z"]', by: [-40, 30] },
+      { widget: 'w-oa-gns', click: '[data-key="w3"]' },
+      { widget: 'w-oa-lines', range: '#oa-w' },
+      { widget: 'w-oa-commute', click: '[data-key="d0"]' },
+      { widget: 'w-oa-hotel', range: '#oa-d' },
+      { widget: 'w-oa-halving', range: '#oa-n' },
+      { widget: 'w-oa-folner', click: '#oa-g [data-v="F"]' },
+    ],
+    quiz: 'cstar-basics',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
