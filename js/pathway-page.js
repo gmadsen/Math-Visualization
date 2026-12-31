@@ -377,8 +377,7 @@
   // ---------- marking ----------
   var lastMark = null;
   function mark(id, on) {
-    lastMark = { id: id, was: window.MVProgress.isMastered(id, 'v1') };
-    window.MVProgress.setMastered(id, 'v1', on);
+    lastMark = { id: id, undo: window.MVProgress.setMastered(id, 'v1', on) };
     var keepFocus = document.activeElement && document.activeElement.closest && document.activeElement.closest('#pw-next') ? 'next' : null;
     render();
     say((on ? 'Marked ' : 'Unmarked ') + info.get(id).title + (on ? ' as mastered.' : ': no longer mastered.'), true);
@@ -421,11 +420,12 @@
     } else if (act === 'unknow') {
       mark(id, false);
     } else if (act === 'undo' && lastMark) {
-      window.MVProgress.setMastered(lastMark.id, 'v1', lastMark.was);
+      var undone = lastMark.undo();
       var title = info.get(lastMark.id).title;
       lastMark = null;
       render();
-      say('Undone: ' + title + ' is as it was.', false);
+      say(undone ? 'Undone: ' + title + ' is as it was.'
+        : 'Not undone: your progress on ' + title + ' has changed since.', false);
     }
   });
 
