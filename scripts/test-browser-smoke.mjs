@@ -748,6 +748,20 @@ const PAGES = [
     quiz: 'test-functions-distributions',
   },
   {
+    // Frobenius and reciprocity, on the teaching patterns.
+    page: 'frobenius-and-reciprocity.html',
+    interact: [
+      { widget: 'w-fr-factor', click: '#fa-k [data-v="five"]' },
+      { widget: 'w-fr-above', range: '#ab-p' },
+      { widget: 'w-fr-orbit', click: '#w-fr-orbit-board [data-key="g5"]' },
+      { widget: 'w-fr-move', click: '#mo-s [data-v="r"]' },
+      { widget: 'w-fr-count', range: '#co-n' },
+      { widget: 'w-fr-wheel', range: '#wh-m' },
+      { widget: 'w-fr-form', drag: '#w-fr-form-board [data-key="z"]', by: [24, -24] },
+    ],
+    quiz: 'frobenius-element',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
