@@ -217,7 +217,7 @@
           "q": "In $\\mathbb{R}^2$ the unit square $K=[-1,1]^2$ has $\\mathrm{vol}(K)=4$. Its polar $K^\\circ=\\{y:|y_1|+|y_2|\\le1\\}$ is the cross-polytope with $\\mathrm{vol}(K^\\circ)=2$. Compute $\\mathrm{vol}(K)\\cdot\\mathrm{vol}(K^\\circ)$.",
           "answer": 8,
           "tol": 0.01,
-          "explain": "$4\\cdot 2=8$. Mahler's conjecture predicts $\\mathrm{vol}(K)\\mathrm{vol}(K^\\circ)\\ge 4^n/n!=16/2=8$ in dimension 2 for symmetric $K$ — the cube–cross-polytope pair achieves equality. Mahler's conjecture is proven for $n\\le 3$.",
+          "explain": "$4\\cdot 2=8$. Mahler's conjecture predicts $\\mathrm{vol}(K)\\mathrm{vol}(K^\\circ)\\ge 4^n/n!=16/2=8$ in dimension 2 for symmetric $K$ — the cube–cross-polytope pair achieves equality. The case $n=2$ is Mahler's own theorem of 1939.",
           "hint": "The polar of the cube is the cross-polytope, and vice versa."
         },
         {
@@ -230,7 +230,7 @@
             "$\\to 0$ as $n\\to\\infty$"
           ],
           "answer": 0,
-          "explain": "The conjecture asserts a dimension-free lower bound on the maximal hyperplane section: $\\sup_{H}\\mathrm{vol}(K\\cap H)\\ge c$. Klartag–Lehec (2022) proved the isotropic-constant bound $L_K=O(\\sqrt{\\log n})$, giving $c=\\Omega(1/\\sqrt{\\log n})$, and Klartag (2023) improved this to $L_K=O((\\log n)^{1/4})$ — the slicing problem is now resolved up to polylog factors, well past Bourgain's $\\Omega(n^{-1/4})$.",
+          "explain": "The conjecture asserts a dimension-free lower bound on the maximal hyperplane section: $\\sup_{H}\\mathrm{vol}(K\\cap H)\\ge c$. Klartag–Lehec (2022) proved the isotropic-constant bound $L_K=O((\\log n)^4)$, and Klartag (2023) improved this to $L_K=O(\\sqrt{\\log n})$, far past Bourgain's original bound of about $n^{1/4}$. In December 2024 Qingyang Guan proved $O(\\log\\log n)$, and a few days later Bo'az Klartag and Joseph Lehec used this to prove the conjecture.",
           "hint": "The conjecture forbids 'all sections are tiny'."
         }
       ]

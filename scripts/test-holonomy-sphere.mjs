@@ -129,6 +129,22 @@ test('solid() coordinates are finite, comparison label IDs match MARKS, and labe
   }
 });
 
+test('the shaded area lies on the sphere and has the area of the loop', () => {
+  for (const s of STATES) {
+    let area = 0;
+    for (const { corners: c } of H.solid(s).faces) {
+      for (const p of c) near(norm3(p), 1, 1e-12);
+      // Halfway along every edge a flat tile must still be close under the surface.
+      c.forEach((p, i) => { const q = c[(i + 1) % c.length]; assert.ok(norm3(p.map((x, k) => (x + q[k]) / 2)) > 0.99); });
+      for (let i = 1; i + 1 < c.length; i++) {
+        const u = c[i].map((x, k) => x - c[0][k]), v = c[i + 1].map((x, k) => x - c[0][k]);
+        area += norm3([u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]) / 2;
+      }
+    }
+    near(area / H.areaOfLoop(s), 1, 0.02);
+  }
+});
+
 test('the readout keeps the angle for the end of the loop, and reads the equator as a full turn', () => {
   for (const loop of ['triangle', 'small', 'latitude']) {
     for (const thetaDeg of [15, 45, 60, 90]) {

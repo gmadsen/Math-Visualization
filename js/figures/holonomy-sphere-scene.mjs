@@ -21,6 +21,8 @@ export const VIEW = /** @type {[number, number]} */ ([38, 30]);
 export const POLE_VIEW = /** @type {[number, number]} */ ([45, 84]);
 
 const TAU = 2 * Math.PI;
+/** The widest a tile of the shaded area is, in radians. */
+const TILE = Math.PI / 12;
 const rad = (/** @type {number} */ d) => (d * Math.PI) / 180;
 const deg = (/** @type {number} */ r) => (r * 180) / Math.PI;
 const clamp = (/** @type {number} */ x, /** @type {number} */ lo, /** @type {number} */ hi) => Math.min(hi, Math.max(lo, x));
@@ -230,33 +232,21 @@ export function solid(s) {
   const vt = transportedVector(s, s.t);
   const done = s.t >= 0.999;
 
-  // Enclosed patch triangles (subtle translucent wash showing the Gauss-Bonnet area).
+  // The enclosed area, in tiles whose corners lie on the sphere: a wash of the surface itself.
   /** @type {import('./stage.mjs').Solid['faces']} */
   const faces = [];
-  if (s.loop === 'latitude') {
-    const north = /** @type {V3} */ ([0, 0, 1]);
-    const steps = 24;
-    for (let i = 0; i < steps; i++) {
-      faces.push({
-        id: `cap-${i}`,
-        corners: [north, pointOnLoop(s, i / steps), pointOnLoop(s, (i + 1) / steps)],
-        color: 'cyan',
-        opacity: 0.14,
-      });
-    }
-  } else {
-    const north = /** @type {V3} */ ([0, 0, 1]);
-    const dPhi = s.loop === 'triangle' ? Math.PI / 2 : Math.PI / 6;
-    const steps = 12;
-    for (let i = 0; i < steps; i++) {
-      const a0 = (dPhi * i) / steps;
-      const a1 = (dPhi * (i + 1)) / steps;
-      faces.push({
-        id: `wedge-${i}`,
-        corners: [north, [Math.cos(a0), Math.sin(a0), 0], [Math.cos(a1), Math.sin(a1), 0]],
-        color: 'cyan',
-        opacity: 0.18,
-      });
+  const [far, wide, opacity] = s.loop === 'latitude'
+    ? [rad(s.thetaDeg), TAU, 0.14]
+    : [Math.PI / 2, areaOfLoop(s), 0.18]; // the triangle from the pole has the area of its angle there
+  const rows = Math.ceil(far / TILE), columns = Math.ceil(wide / TILE - 1e-9);
+  const on = (/** @type {number} */ i, /** @type {number} */ k) => {
+    const th = (far * i) / rows, phi = (wide * k) / columns;
+    return /** @type {V3} */ ([Math.sin(th) * Math.cos(phi), Math.sin(th) * Math.sin(phi), Math.cos(th)]);
+  };
+  for (let i = 0; i < rows; i++) {
+    for (let k = 0; k < columns; k++) {
+      const corners = [on(i, k), on(i + 1, k), on(i + 1, k + 1), ...(i ? [on(i, k + 1)] : [])];
+      faces.push({ id: `area-${i}-${k}`, corners, color: 'cyan', opacity });
     }
   }
 

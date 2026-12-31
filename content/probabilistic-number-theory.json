@@ -1,0 +1,335 @@
+{
+  "topic": "probabilistic-number-theory",
+  "title": "Probabilistic number theory",
+  "hero": "<section class=\"hero\">\n  <h1>Probabilistic number theory: when numbers behave like chance</h1>\n  <p class=\"sub\">Draw a whole number at random. How many prime factors does it have, how large are they, and which digit comes first? The primes answer almost as if they were independent coins.</p>\n</section>",
+  "sections": [
+    {
+      "id": "chance",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"chance\">\n<h2>1. A number drawn at random</h2>\n<p>Whether a number is divisible by $7$ is not a question of chance. Yet the whole numbers often behave as if somebody had thrown coins. Probabilistic number theory explains why, and it uses this to prove theorems.</p>\n<p>Take a large $N$ and draw one of the numbers $1,\\dots,N$, each with the probability $\\tfrac1N$. The probability that a prime $p$ divides it is $\\tfrac1N\\lfloor\\tfrac Np\\rfloor$, and this is nearly $\\tfrac1p$. For two different primes $p,q$, both divide $n$ exactly if $pq$ divides $n$. So</p>\n$$P(p\\mid n\\text{ and }q\\mid n)\\approx\\frac1{pq}\\approx P(p\\mid n)\\cdot P(q\\mid n).$$\n<p>For large $N$ the two events are almost <a href=\"./probability-theory.html#bayes\">independent</a>. “Primes play a game of chance”, wrote Mark Kac.</p>\n<div class=\"note\"><strong>Definition.</strong> A set $A$ of positive whole numbers has the <strong>density</strong> $d$ if the share of the numbers up to $N$ that lie in $A$ tends to $d$ for $N\\to\\infty$.</div>\n<p>The multiples of $7$ have the density $\\tfrac17$, and the primes have the density $0$. Not each set has a density. And one must be careful: each single number has the density $0$, but all numbers together have the density $1$. So the density is not a probability <a href=\"./measure-theory.html#sigma\">measure</a>. We say that something holds for <strong>almost all</strong> numbers if it holds on a set of the density $1$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability and Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./probabilistic-number-theory.html#sight\">Probabilistic number theory</a> · Pairs of coprime numbers</div>\n    <div><a href=\"./probabilistic-number-theory.html#typical\">Probabilistic number theory</a> · The theorem of Hardy and Ramanujan</div>\n    <div><a href=\"./probabilistic-number-theory.html#digits\">Probabilistic number theory</a> · Uniform distribution modulo one</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-chance",
+          "html": "<div class=\"quiz\" data-concept=\"png-chance\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sight",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sight\">\n<h2>2. Pairs without a common factor</h2>\n<p>Draw two numbers $m,n$ from $1,\\dots,N$. How likely is it that they have no common prime factor? For one prime $p$, both are divisible by $p$ with the probability about $\\tfrac1{p^2}$. If the primes were independent, the answer would be</p>\n$$\\prod_p\\Bigl(1-\\frac1{p^2}\\Bigr)=\\frac1{\\zeta(2)}=\\frac6{\\pi^2}\\approx0.608.$$\n<p>The value of the product comes from <a href=\"./dirichlet-series-euler-products.html#euler\">Euler’s product</a> and from his <a href=\"./zeta-values.html#basel-problem\">sum of the reciprocal squares</a>. In the figure the pair $(m,n)$ is a point. A point is yellow if none of the tested primes divides both numbers. If all primes are tested, then the yellow points are those that one can see from the corner $(0,0)$: no other point stands in front of them.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "integer-charts",
+          "params": {
+            "widgetId": "w-sight",
+            "mode": "sight",
+            "title": "Which points can one see?",
+            "hint": "choose the side $N$ of the square and the primes to test; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem</strong> (Franz Mertens, 1874; Ernesto Cesàro, 1881). For $N\\to\\infty$ the share of the pairs without a common factor tends to $\\tfrac6{\\pi^2}$.</div>\n<p><strong>Proof.</strong> Test only the primes up to $z$, and let $Q$ be their product. If $Q$ divides $N$, all remainders modulo $Q$ are equally frequent. Then the tests are exactly independent by the Chinese remainder theorem. For other large $N$ the error is small. The primes above $z$ change the share by at most $\\sum_{p\\gt z}\\tfrac1{p^2}\\lt\\tfrac1{z-1}$. Now let first $N$ and then $z$ grow. $\\square$</p>\n<p>The same argument shows that the numbers which no square of a prime divides have the density $\\tfrac6{\\pi^2}$, too. The step at the end, where one must control infinitely many primes, is the heart of the matter. Often it is hard.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dirichlet-series-euler-products.html#euler\">Euler products and multiplicativity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-sight",
+          "html": "<div class=\"quiz\" data-concept=\"png-sight\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "typical",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"typical\">\n<h2>3. How many prime factors does a number have?</h2>\n<p>Let $\\omega(n)$ be the number of different primes that divide $n$. So $\\omega(12)=2$. By section 1 the mean of $\\omega$ over the numbers up to $x$ is about $S=\\sum_{p\\le x}\\tfrac1p$. Franz Mertens proved in 1874 that this sum is $\\log\\log x$, up to a bounded error. The function $\\log\\log x$ grows extremely slowly: for $x=10^{100}$ it is about $5.4$.</p>\n<div class=\"note\"><strong>Theorem</strong> (Godfrey Harold Hardy and Srinivasa Ramanujan, 1917). Let $T(x)$ tend to infinity, as slowly as you like. Then almost all $n\\le x$ satisfy $|\\omega(n)-\\log\\log x|\\le T(x)\\sqrt{\\log\\log x}$. This means: the share of the others tends to $0$.</div>\n<p>The first proof was long. In 1934 Paul Turán, then a student, found one of a few lines. It is the inequality of <a href=\"./probability-theory.html#lln\">Chebyshev</a>, applied to numbers.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-turan",
+            "title": "Turán’s proof",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 144",
+            "steps": [
+              {
+                "title": "Count one prime at a time",
+                "body": "The mean of $\\omega$ over $n\\le x$ is $\\tfrac1x\\sum_{p\\le x}\\lfloor\\tfrac xp\\rfloor$. It is at most $S$. Each rounding loses less than $1$, so the mean is at least $S-1$.",
+                "svgInner": "<rect x=\"17\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"40\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">2</text><text x=\"40\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/2</text><rect x=\"79\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"102\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">3</text><text x=\"102\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/3</text><rect x=\"141\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"164\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">5</text><text x=\"164\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/5</text><rect x=\"203\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"226\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">7</text><text x=\"226\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/7</text><rect x=\"265\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"288\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">11</text><text x=\"288\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/11</text><text x=\"165\" y=\"104\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">S = 1/2 + 1/3 + 1/5 + 1/7 + …</text>"
+              },
+              {
+                "title": "Count two primes at a time",
+                "body": "$\\omega(n)^2$ counts the pairs $(p,q)$ of primes that divide $n$. The pairs with $p=q$ give at most $S$ in the mean. The others give at most $\\sum\\tfrac1{pq}\\le S^2$. So the mean of $\\omega^2$ is at most $S^2+S$.",
+                "svgInner": "<rect x=\"17\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"40\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">2</text><text x=\"40\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/2</text><rect x=\"79\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.6\"/><text x=\"102\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">3</text><text x=\"102\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/3</text><rect x=\"141\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2.6\"/><text x=\"164\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">5</text><text x=\"164\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/5</text><rect x=\"203\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"226\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">7</text><text x=\"226\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/7</text><rect x=\"265\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"288\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">11</text><text x=\"288\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/11</text><path d=\"M102,22Q133,2 164,22\" stroke=\"var(--pink)\" stroke-width=\"2.2\" fill=\"none\"/><text x=\"165\" y=\"104\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">3 and 5 together: 1/15</text>",
+                "ask": {
+                  "prompt": "Which share of the numbers up to $x$ is divisible by two given different primes $p$ and $q$?",
+                  "options": [
+                    "at most $\\tfrac1{pq}$",
+                    "at most $\\tfrac1p+\\tfrac1q$",
+                    "at most $\\tfrac1{p+q}$"
+                  ],
+                  "answer": 0,
+                  "why": "Both divide $n$ exactly if $pq$ divides $n$."
+                }
+              },
+              {
+                "title": "Measure the distance from $S$",
+                "body": "The mean of $(\\omega-S)^2=\\omega^2-2S\\omega+S^2$ is at most $(S^2+S)-2S(S-1)+S^2=3S$.",
+                "svgInner": "<rect x=\"17\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"40\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">2</text><text x=\"40\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/2</text><rect x=\"79\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"102\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">3</text><text x=\"102\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/3</text><rect x=\"141\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"164\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">5</text><text x=\"164\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/5</text><rect x=\"203\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"226\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">7</text><text x=\"226\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/7</text><rect x=\"265\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"288\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">11</text><text x=\"288\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/11</text><path d=\"M20,112H310\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M110,100H220M110,95V105M220,95V105\" stroke=\"var(--yellow)\" stroke-width=\"2\" fill=\"none\"/><text x=\"165\" y=\"93\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">about √(3S)</text><circle cx=\"165\" cy=\"112\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"165\" y=\"136\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">S</text>",
+                "ask": {
+                  "prompt": "The two large terms $S^2$ cancel. What is left at most?",
+                  "options": [
+                    "$S^2$",
+                    "$3$",
+                    "$3S$"
+                  ],
+                  "answer": 2,
+                  "why": "$S^2+S-2S^2+2S+S^2=3S$."
+                }
+              },
+              {
+                "title": "Few numbers are far away",
+                "body": "If the share $r$ of the numbers had $|\\omega-S|\\gt T\\sqrt S$, they alone would give a mean above $r\\,T^2S$. So $r\\le\\tfrac3{T^2}$, and this tends to $0$ if $T$ grows. By Mertens one may replace $S$ by $\\log\\log x$.",
+                "svgInner": "<rect x=\"17\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"40\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">2</text><text x=\"40\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/2</text><rect x=\"79\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"102\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">3</text><text x=\"102\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/3</text><rect x=\"141\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"164\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">5</text><text x=\"164\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/5</text><rect x=\"203\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"226\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">7</text><text x=\"226\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/7</text><rect x=\"265\" y=\"26\" width=\"46\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.8\"/><text x=\"288\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--blue) var(--accent-text-mix), var(--ink))\">11</text><text x=\"288\" y=\"70\" font-size=\"14\" text-anchor=\"middle\">1/11</text><path d=\"M20,112H310\" stroke=\"var(--mute)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M75,112H255\" stroke=\"var(--green)\" stroke-width=\"9\" stroke-linecap=\"round\" fill=\"none\"/><text x=\"165\" y=\"98\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">almost all numbers</text><circle cx=\"165\" cy=\"112\" r=\"6\" fill=\"var(--yellow)\"/><text x=\"165\" y=\"136\" font-size=\"15\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">S</text>",
+                "ask": {
+                  "prompt": "Which share can be farther than $10\\sqrt S$ from $S$?",
+                  "options": [
+                    "at most $30\\%$",
+                    "at most $3\\%$",
+                    "at most $10\\%$"
+                  ],
+                  "answer": 1,
+                  "why": "$\\tfrac3{T^2}=\\tfrac3{100}$ for $T=10$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-turan"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Here is a surprising consequence. Write the multiplication table of the numbers $1,\\dots,N$. It has $N^2$ places. How many <em>different</em> numbers stand in it? Paul Erdős showed in 1955 that their share of $N^2$ tends to $0$. The reason: typical factors $a,b\\le N$ have about $\\log\\log N$ prime factors each. So $ab$ has about $2\\log\\log N$ of them, counted with multiplicity. But a typical number of the size $N^2$ has only about $\\log\\log N$. So almost all products are untypical numbers, and these are few. Kevin Ford found the exact order of the number of products in 2008.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./analytic-number-theory.html#pnt\">$\\pi(x)$ and the prime number theorem</a></li>\n    <li><a href=\"./probability-theory.html#lln\">Law of large numbers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./probabilistic-number-theory.html#models\">Probabilistic number theory</a> · Random models for the primes</div>\n    <div><a href=\"./probabilistic-number-theory.html#smooth\">Probabilistic number theory</a> · Smooth numbers and Dickman’s function</div>\n    <div><a href=\"./probabilistic-number-theory.html#bell\">Probabilistic number theory</a> · The theorem of Erdős and Kac</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-typical",
+          "html": "<div class=\"quiz\" data-concept=\"png-typical\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bell\">\n<h2>4. The bell curve of the primes</h2>\n<p>If the events “$p$ divides $n$” were independent, then $\\omega$ would be a sum of many independent variables. Such a sum follows a bell curve, by the <a href=\"./probability-theory.html#clt\">central limit theorem</a>. Kac expected this for $\\omega$, but he could not control the large primes. In 1939 he spoke about it in Princeton. Erdős sat in the audience and supplied the missing step with a sieve.</p>\n<div class=\"note\"><strong>Theorem</strong> (Erdős and Kac, 1940). For all $a\\lt b$ the share of the $n\\le x$ with\n$$a\\le\\frac{\\omega(n)-\\log\\log x}{\\sqrt{\\log\\log x}}\\le b$$\ntends to $\\dfrac1{\\sqrt{2\\pi}}\\displaystyle\\int_a^be^{-t^2/2}\\,dt$.</div>\n<p>The figure counts all numbers up to $x$. Each bar is the share of the numbers with $0,1,2,\\dots$ different prime factors. The green curve is the bell with the centre $\\log\\log x$ and the width $\\sqrt{\\log\\log x}$. The bars with $|\\omega-\\log\\log x|\\le T\\sqrt{\\log\\log x}$ are yellow, the others blue.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "integer-charts",
+          "params": {
+            "widgetId": "w-factors",
+            "mode": "factors",
+            "title": "Prime factors, counted",
+            "hint": "choose $x$ and the half width $T$ of the window; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The bars do not fit well to the curve. This is no mistake. The theorem is about $x\\to\\infty$, and the width $\\sqrt{\\log\\log x}$ is only $1.6$ for a million. To see a good bell one would need numbers that no computer can factor.</p>\n<p>The theorem holds for many other functions with $f(mn)=f(m)+f(n)$ for $m,n$ without a common factor. They are called <strong>additive</strong>. There is also a lesson about means. The number $d(n)$ of divisors has the mean $\\log x$, up to a bounded error. But for almost all $n$ it is only about $(\\log x)^{\\log2}$, and $\\log2\\approx0.69$. A few numbers with very many divisors raise the mean.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#clt\">Central limit theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-bell",
+          "html": "<div class=\"quiz\" data-concept=\"png-bell\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "smooth",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"smooth\">\n<h2>5. Numbers with only small prime factors</h2>\n<p>How large is the largest prime factor of a typical number? For a number $u\\ge1$ count the $n\\le x$ all of whose prime factors are at most $x^{1/u}$. They are called <strong>smooth</strong>. For $1\\le u\\le2$ the count is easy: a number $n\\le x$ has at most one prime factor above $\\sqrt x$. So the share of the others is about</p>\n$$1-\\sum_{x^{1/u}\\lt p\\le x}\\frac1p\\approx1-(\\log\\log x-\\log\\log x^{1/u})=1-\\log u.$$\n<div class=\"note\"><strong>Theorem</strong> (Karl Dickman, 1930). For each fixed $u\\ge1$ the share tends to $\\rho(u)$ for $x\\to\\infty$. Here $\\rho$ is the continuous function with $\\rho(u)=1$ for $0\\le u\\le1$ and\n$$u\\,\\rho'(u)=-\\rho(u-1)\\quad\\text{for }u\\gt1.$$</div>\n<p>In the figure the yellow line is the true share for the chosen $x$, and the dashed blue curve is $\\rho$. The pink point belongs to your $u$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "integer-charts",
+          "params": {
+            "widgetId": "w-smooth",
+            "mode": "smooth",
+            "title": "How rare are smooth numbers?",
+            "hint": "choose $x$ and $u$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The true share lies above $\\rho$ here, and it comes down slowly when $x$ grows.</p>\n<p>Smooth numbers decide how fast computers can factor large numbers. The usual methods search for squares that differ by a multiple of the given number, and they build them from smooth numbers. The function $\\rho$ tells how long the search takes.</p>\n<p>The same function appears for <a href=\"./permutation-groups.html\">permutations</a>. If one shuffles $n$ cards at random, the probability that no cycle is longer than $\\tfrac nu$ tends to $\\rho(u)$, too. So the prime factors of a random number and the cycles of a random permutation follow the same law. If one takes the logarithms of all prime factors, divided by $\\log n$ and ordered by size, one gets the <strong>Poisson–Dirichlet distribution</strong> (Patrick Billingsley, 1972).</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-smooth",
+          "html": "<div class=\"quiz\" data-concept=\"png-smooth\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./probabilistic-number-theory.html#open\">Probabilistic number theory</a> · Independence of neighbouring numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "digits",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"digits\">\n<h2>6. Spread evenly</h2>\n<p>Look at the powers $1,2,4,8,16,32,64,128,\\dots$ How often is the first digit $1$? The number $2^n$ begins with $1$ exactly if the part of $n\\log_{10}2$ after the point is below $\\log_{10}2$. So the question is how these parts are spread over the interval from $0$ to $1$.</p>\n<div class=\"note\"><strong>Definition.</strong> A sequence $x_1,x_2,\\dots$ is <strong>uniformly distributed modulo $1$</strong> if for each interval $[a,b)$ in $[0,1)$ the share of the $n\\le N$ whose part $\\{x_n\\}$ after the point lies in it tends to $b-a$.</div>\n<div class=\"note\"><strong>Theorem</strong> (Hermann Weyl, 1916). The sequence is uniformly distributed modulo $1$ exactly if for each whole number $h\\ne0$\n$$\\frac1N\\sum_{n=1}^Ne^{2\\pi ihx_n}\\to0.$$</div>\n<p>For $x_n=n\\alpha$ with an irrational $\\alpha$ this is a geometric sum. It stays bounded, and after division by $N$ it tends to $0$. So the multiples of $\\alpha$ are uniformly distributed. If $\\log_{10}b$ is irrational, then the powers of $b$ begin with the digit $d$ with the share</p>\n$$\\log_{10}(d+1)-\\log_{10}d=\\log_{10}\\Bigl(1+\\frac1d\\Bigr).$$\n<p>In the figure the bars show the first digits of $1,b,b^2,\\dots$, and the pink points show this law.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "integer-charts",
+          "params": {
+            "widgetId": "w-digits",
+            "mode": "digits",
+            "title": "The first digits of powers",
+            "hint": "choose the base $b$ and the number of powers; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Simon Newcomb noticed the law in 1881, because the first pages of his tables of logarithms were the most worn ones. Today it is named after Frank Benford (1938). Many collections of real data follow it roughly, and auditors use it to find invented numbers.</p>\n<p>Weyl’s criterion turns a question about chance into an estimate of a sum. See <a href=\"./analytic-number-theory.html#expsums\">exponential sums</a> for more, and <a href=\"./ergodic-theory.html#equidistribution\">ergodic theory</a> for another way.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-digits",
+          "html": "<div class=\"quiz\" data-concept=\"png-digits\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./probabilistic-number-theory.html#normal\">Probabilistic number theory</a> · Normal numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "normal",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"normal\">\n<h2>7. Normal numbers</h2>\n<p>Write a number between $0$ and $1$ in the decimal system. If its digits were thrown with a fair die of ten sides, then each digit would have the share $\\tfrac1{10}$, each block of two digits the share $\\tfrac1{100}$, and so on.</p>\n<div class=\"note\"><strong>Definition.</strong> A real number is <strong>normal in base $10$</strong> if each block of $k$ digits appears in it with the share $10^{-k}$ in the long run, for each $k$. It is <strong>normal</strong> if the same holds in each base.</div>\n<div class=\"note\"><strong>Theorem</strong> (Émile Borel, 1909). All real numbers are normal, except those of a set of the measure $0$.</div>\n<p>For the proof draw a number from the interval at random. Its digits are independent, so the strong <a href=\"./probability-theory.html#lln\">law of large numbers</a> gives the right shares with probability $1$, for each block and each base. There are only countably many blocks and bases, and countably many sets of measure $0$ have together the measure $0$. $\\square$</p>\n<p>So almost each number is normal. But can you name one? David Champernowne proved in 1933 that</p>\n$$0.123456789101112131415\\dots$$\n<p>is normal in base $10$. A number is normal in base $10$ exactly if the sequence $10^n\\alpha$ is uniformly distributed modulo $1$. For $\\sqrt2$, $e$ and $\\pi$ nobody can prove this, in no base at all. We do not even know whether each digit appears infinitely often in $\\pi$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#lln\">Law of large numbers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-normal",
+          "html": "<div class=\"quiz\" data-concept=\"png-normal\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"models\">\n<h2>8. Models for the primes</h2>\n<p>By the <a href=\"./analytic-number-theory.html#pnt\">prime number theorem</a> the share of the primes near $x$ is about $\\tfrac1{\\log x}$. In 1936 Harald Cramér proposed a model: let chance decide for each $n\\ge3$ whether it is “prime”, with the probability $\\tfrac1{\\log n}$ and independently of the others. In this model one can calculate, and then one conjectures the same for the real primes.</p>\n<ul>\n<li><strong>Gaps.</strong> In the model the largest gap between “primes” up to $x$ is about $(\\log x)^2$. What can be proved for the real primes is very far from this.</li>\n<li><strong>Twins.</strong> The model predicts about $\\tfrac x{(\\log x)^2}$ pairs $n,n+2$. But it predicts just as many pairs $n,n+1$, and this is absurd, since one of the two is even. One has to correct the chances for each small prime. For twins this gives the factor $2\\prod_{p\\gt2}\\bigl(1-\\tfrac1{(p-1)^2}\\bigr)\\approx1.32$. The result is the conjecture of Hardy and John Littlewood from 1923, and it fits the counts very well.</li>\n<li><strong>A warning.</strong> Helmut Maier proved in 1985 that in some short intervals the number of primes differs from what the model predicts, by a fixed factor. So the plain model is wrong there.</li>\n</ul>\n<p>Another model is about signs. Let $\\Omega(n)$ count the prime factors with multiplicity, and let $\\lambda(n)=(-1)^{\\Omega(n)}$. The values $1,-1,-1,1,-1,1,-1,-1,1,1,\\dots$ look like throws of a coin. For a fair coin the sum of $x$ throws has the size $\\sqrt x$. For $\\lambda$ the <a href=\"./analytic-number-theory.html#explicit\">Riemann hypothesis</a> is equivalent to</p>\n$$\\Bigl|\\sum_{n\\le x}\\lambda(n)\\Bigr|\\le C_\\varepsilon\\,x^{1/2+\\varepsilon}\\qquad\\text{for each }\\varepsilon\\gt0.$$\n<p>In a better model one throws a coin only for each prime and multiplies: $f(12)=f(2)f(2)f(3)$. Then the values are not independent. Adam Harper proved in 2020 for two close relatives of this model that the sums are typically a little smaller than $\\sqrt x$. For the model with coins itself, a preprint of November 2026 shows the same.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-models",
+          "html": "<div class=\"quiz\" data-concept=\"png-models\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./probabilistic-number-theory.html#open\">Probabilistic number theory</a> · Independence of neighbouring numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>Are neighbours independent? The prime factors of $n$ say nothing obvious about those of $n+1$, except that the two have no common factor. To prove independence was out of reach for a long time. In October 2026 OpenAI published manuscripts, written by its AI models, that contain these theorems:</p>\n<ul>\n<li><strong>Signs of neighbours.</strong> The mean of $\\lambda(n)\\lambda(n+1)$ over $n\\le x$ tends to $0$. Sarvadaman Chowla had conjectured this in 1965. In 2016 Terence Tao had proved a version in which the number $n$ has the weight $\\tfrac1n$.</li>\n<li><strong>Largest prime factors of neighbours.</strong> Let $P(n)$ be the largest prime factor of $n$. In the limit, $\\tfrac{\\log P(n)}{\\log n}$ and $\\tfrac{\\log P(n+1)}{\\log(n+1)}$ are independent, and each follows the law of Dickman. So $P(n)\\lt P(n+1)$ holds on a set of the density $\\tfrac12$. The question comes from Erdős and Turán, and Erdős and Carl Pomerance proved a first weaker result in 1978.</li>\n<li><strong>Primes minus one.</strong> If $p$ is a random prime, then the prime factors of $p-1$ follow the Poisson–Dirichlet distribution, like those of a random number.</li>\n</ul>\n<p>How sure is this? For the first two theorems there are proofs in the computer language Lean, and for the third one we know of none. As of December 2026 we know of no refereed version of any of them.</p>\n<p>What remains open?</p>\n<ul>\n<li>Is the mean of $\\lambda(n)\\lambda(n+1)\\lambda(n+2)$ also $0$ in the limit? This is the conjecture of Chowla for three neighbours. For three and all other odd numbers of neighbours, Tao and Joni Teräväinen have proved the version with the weights $\\tfrac1n$.</li>\n<li>Is $\\sqrt2$ normal, in any base?</li>\n<li>How large are the largest gaps between primes?</li>\n</ul>\n<p>In each case we know what chance would do. We only cannot prove that the numbers do it, too.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "png-open",
+          "html": "<div class=\"quiz\" data-concept=\"png-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
