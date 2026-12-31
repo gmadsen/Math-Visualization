@@ -194,6 +194,31 @@ const DRIVERS = {
       if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
     }
     assert.ok(moved, 'at least one handle should follow a 30px drag');
+
+    // Every movable point answers the arrow keys, within its locks and bounds, and says where it is.
+    const press = (h, key, more) => h.dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...more }));
+    draggable.forEach((p, i) => {
+      const h = handles[i];
+      const at = () => [Number(h.getAttribute('cx')), Number(h.getAttribute('cy'))];
+      assert.equal(h.getAttribute('tabindex'), '0', `${p.id} is a tab stop`);
+      assert.ok(h.getAttribute('aria-label'), `${p.id} has a name`);
+      const [x0, y0] = at();
+      const said = h.getAttribute('aria-valuetext');
+      for (let k = 0; k < 4; k++) press(h, 'ArrowLeft');
+      const [x1, y1] = at();
+      if (p.lockX) assert.ok(x1 === x0 && y1 > y0, `${p.id}: locked in x, Left lowers it`);
+      else assert.ok(x1 < x0 && y1 === y0, `${p.id}: Left moves it left only`);
+      assert.notEqual(h.getAttribute('aria-valuetext'), said, `${p.id}: its spoken value follows the move`);
+      press(h, 'ArrowRight', { shiftKey: true });
+      assert.ok(Math.abs(at()[0] - x1 + (at()[1] - y1) * -1 - 1) < 1e-6, `${p.id}: Shift moves it by 1`);
+      for (let k = 0; k < 400; k++) press(h, 'ArrowUp');
+      const r = p.r || 7;
+      if (p.lockY) assert.deepEqual(at(), [p.maxX ?? vb.x + vb.w - r, y0], `${p.id}: Up stops at its right end, still on its line`);
+      else assert.equal(at()[1], p.minY ?? vb.y + r, `${p.id}: Up stops at its top bound`);
+      assert.ok(press(h, 'Tab'), `${p.id}: Tab is left to the browser`);
+      assert.ok(press(h, 'ArrowLeft', { altKey: true }), `${p.id}: browser shortcuts are left alone`);
+    });
+    assert.equal(svg.querySelectorAll('[tabindex]').length, draggable.length, 'pinned points are not tab stops');
   },
 
   // Build the graph: click empty space (adds a vertex), then drag between two
