@@ -145,6 +145,21 @@ const PAGES = [
     quiz: 'mt-morse-inequalities',
   },
   {
+    // Calabi–Yau manifolds, on the teaching patterns.
+    page: 'calabi-yau-manifolds.html',
+    interact: [
+      { widget: 'w-cy-poles', range: '#cy-a' },
+      { widget: 'w-cy-degree', range: '#cy-d' },
+      { widget: 'w-cy-diamond', range: '#cy-hb' },
+      { widget: 'w-cy-chern', range: '#cy-cd' },
+      { widget: 'w-cy-kummer', click: '#cy-all [data-v="all"]' },
+      { widget: 'w-cy-period', range: '#cy-w' },
+      { widget: 'w-cy-mirror', click: '#cy-m [data-v="1"]' },
+      { widget: 'w-cy-torus', range: '#cy-tb' },
+    ],
+    quiz: 'cy-hodge-numbers',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just
