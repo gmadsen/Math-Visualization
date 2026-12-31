@@ -39,6 +39,40 @@ Judged sample (2026-12-13; 48 widgets, one per page across all thirteen fields, 
 2. **Rework section by section, by concept.** For each concept decide the representation (P3): keep, repair, redesign on a pattern, or replace with a static figure or worked example. Fewer, better widgets is an acceptable outcome. Presentation repairs (W4, W5, W6, W12, W1) are done on what survives, to the pattern `galois-representations` set. `category-theory` is the worked example: every section reworked on the teaching patterns (design principles T1–T5, shared parts in `widgets/README.md` § "Teaching patterns"). **The reference library is ready (owner, 2026-12-15)**, and pages are being checked against standard texts with the `maths-check` skill (`node scripts/maths-check.mjs` lists which are done; the pages of each batch are named to the owner first). Each page's rework checks its mathematics against standard texts in the same pass. `algebra`, `stochastic-calculus`, `homological`, `naive-set-theory`, `point-set-topology`, `algebraic-topology`, `probability-theory`, `measure-theory`, `complex-analysis`, `functional-analysis`, `partial-differential-equations`, `smooth-manifolds`, `real-analysis`, `differential-forms`, `algebraic-number-theory`, `modular-forms`, `elliptic-curves`, `representation-theory`, `sheaf-cohomology`, `schemes`, `L-functions`, `commutative-algebra`, `galois`, `lie-groups`, `riemann-surfaces`, `p-adic-numbers`, `algebraic-de-rham-cohomology`, `dirichlet-series-euler-products`, `sheaves`, `moduli-spaces` and `intersection-theory-chow` are reworked too, each checked against standard texts. The owner's go covers further pages (2026-12-30): one pull request a page, the pages that most other topics depend on first.
 3. **Retire the widget-per-concept metric.** Coverage should ask whether each concept has a representation of a declared kind (P3), not whether a widget exists.
 
+## Proposed shared visualization and animation system
+
+**Status — proposed for review.** This sequence leaves the current Next priorities in place. Each pilot is one existing figure. Decide whether to expand after seeing the four together.
+
+A reader should be able to predict a change, move a control, see the same change in a picture and its equation, then retrace the steps at their own pace. A reader who skips motion should still be able to make the comparison.
+
+### 1. Establish the baseline
+
+Record the four figures below at desktop and phone widths. Capture the first view, a meaningful intermediate state and the result. Note where a reader loses the controls, the object being tracked or the original prediction. Coordinate with [phone control sizing](https://github.com/gmadsen/Math-Visualization/issues/843), [keyboard access](https://github.com/gmadsen/Math-Visualization/issues/829) and [playback timing](https://github.com/gmadsen/Math-Visualization/issues/837). These repairs can proceed independently.
+
+### 2. Pilot the interaction, then extract shared behaviour
+
+Start with Fourier and Probability to test continuous motion and discrete steps. Compare their implementations before extracting a small, optional playback helper alongside the [figure modules](./js/figures/). Then test a prediction reveal and a spatial scene. Keep the mathematical model and the choice of meaningful steps in each lesson.
+
+| Pilot | Reader action | What it tests |
+| --- | --- | --- |
+| [Fourier analysis #846](https://github.com/gmadsen/Math-Visualization/issues/846) | Mute one harmonic and scrub the phase | Keep the rotating vector, expression and sum in sync. |
+| [Probability #848](https://github.com/gmadsen/Math-Visualization/issues/848) | Pin a flip count and step to another | Compare discrete states on the same scale and revisit an exact frame. |
+| [Linear algebra #847](https://github.com/gmadsen/Math-Visualization/issues/847) | Predict an image and reveal its two contributions | Respect the prediction boundary and keep the guess visible. |
+| [Differential geometry #849](https://github.com/gmadsen/Math-Visualization/issues/849) | Transport an arrow around a loop | Separate camera movement from progress and preserve a useful still view. |
+
+### 3. Agree on what the figures share
+
+- **State and rendering.** Drive the drawing, highlighted expression, readout and text equivalent from one lesson state. Use the existing teaching layer and [mount fallback](./js/figures/mount.mjs). Retain stable widget IDs and the original destination when arriving from [Collections #841](https://github.com/gmadsen/Math-Visualization/issues/841).
+- **Time and control.** Start paused. Offer play, pause, step, seek and reset where meaningful. A manual change pauses playback. A prediction waits for the reader. Use elapsed time from `requestAnimationFrame` and explicit intervals for discrete steps. Suspend work outside the viewport or in a hidden tab, discard elapsed time away and clean up listeners and frames when the figure is removed.
+- **Drawing.** Use [JSXGraph boards](./js/figures/board.mjs) for interactive plots, Observable Plot or D3 for data displays and the [Three.js stage](./js/figures/stage.mjs) where depth helps. Load only what a page uses. Keep dependencies local and preserve the static figure on failure. Evaluate an additional animation library only if a pilot demonstrates a specific unmet need.
+- **Access.** Pair dragging with labelled keyboard controls and visible focus. Give selected objects a cue beyond colour. With reduced motion, offer immediate state changes and a still comparison. Keep the active control and the comparison visible together on phones.
+
+### 4. Review before wider adoption
+
+Check the [design principles](./docs/design-principles.md), especially W6 and W11. Compare the baseline with each pilot in Firefox and Chromium, in all three themes, at 375 px and desktop width. Exercise keyboard, touch, reduced motion, offline use and a failed renderer. Test pause, seek, replay and reset, including a hidden tab and simulated 60 Hz and 120 Hz clocks. Record load cost and verify that a page without a pilot loads no pilot code.
+
+For each pilot, ask a reader to predict, inspect and explain the change without coaching. Record where they get stuck. Keep only the shared behaviours that worked across examples. If the results justify expansion, document the helper and one working example in the [widget guide](./widgets/README.md), add regression checks and migrate further figures as their lessons are reworked.
+
 ## Web app (topic pages built by Astro and deployed; no page migrated)
 
 The static site with a server switched on (terms and rules: design principles A1–A7): the static site stays the baseline and every live feature falls back to it. Intended order, each step useful without the next:
