@@ -114,6 +114,6 @@ export function readoutTeX(key, s) {
     diverges: 'diverges: the partial sums never settle',
   }[verdict(key, s.sigma)];
   const { c, abs } = SERIES[key];
-  const near = Math.abs(s.sigma - c) < 0.21 || Math.abs(s.sigma - abs) < 0.11 ? ' This close to an edge it happens slowly, and $10^5$ terms may not show it.' : '';
+  const near = Math.abs(s.sigma - c) < 0.21 || Math.abs(s.sigma - abs) < 0.21 ? ' This close to an edge it happens slowly, and $10^5$ terms may not show it.' : '';
   return `With $${SERIES[key].tex}$, the series at $s=${sTeX(s)}$ ${says}.${near}`;
 }
