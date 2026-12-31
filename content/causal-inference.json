@@ -1,77 +1,41 @@
 {
   "topic": "causal-inference",
   "title": "Causal inference",
-  "hero": "<section class=\"hero\">\n  <h1>Causal inference</h1>\n  <p class=\"sub\">The mathematics of cause and effect — structural equations, the surgery of intervention, and counterfactual reasoning — that lets you climb Pearl's ladder from <em>seeing</em> to <em>doing</em> to <em>imagining what would have been</em>.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Causal inference</h1>\n  <p class=\"sub\">People with umbrellas often get wet shoes. If we take away the umbrellas, will the shoes stay dry? Of course not: the rain is the cause of both. Data show what goes together. But what happens if we <em>change</em> something? This is another question, and the data alone do not answer it. This page shows what one must know in addition, and how one can then compute the effect of an action without doing it.</p>\n</section>",
   "sections": [
     {
       "id": "scm",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"scm\">\n<h2>1. Structural causal models</h2>\n<p>A probability distribution tells you how variables <em>co-occur</em>; it is silent about what happens if you reach in and <em>change</em> one. To talk about cause and effect we need more structure than a joint. A <strong>structural causal model</strong> (SCM) supplies it: a <strong>directed acyclic graph</strong> $G$ over the variables together with a <strong>structural equation</strong> for each node,</p>\n<p style=\"text-align:center\">$X_i \\;:=\\; f_i\\big(\\mathrm{pa}_i,\\; U_i\\big),\\qquad U_1,\\dots,U_n \\text{ mutually independent},$</p>\n<p>where $\\mathrm{pa}_i$ are the graph parents of $X_i$ and $U_i$ is an <strong>exogenous noise</strong> term carrying everything outside the model. The assignment $:=$ is deliberately not an equation: it is a <em>mechanism</em>, read left-to-right, that says how $X_i$ is produced from its causes. The independent noises (a <strong>Markovian</strong> model) make every dependence in the data flow through the arrows.</p>\n\n<h3>The entailed distribution</h3>\n<p>Pushing the noise through the equations induces an <strong>observational distribution</strong> that factorizes exactly like a <a href=\"./probabilistic-graphical-models.html#bayes-nets\">Bayes net</a>:</p>\n<p style=\"text-align:center\">$p(x_1,\\dots,x_n) \\;=\\; \\prod_{i=1}^{n} p\\big(x_i \\mid \\mathrm{pa}_i\\big)$ &nbsp;&nbsp;(the causal Markov factorization).</p>\n<p>So an SCM <em>is</em> a Bayes net plus a reading of the arrows as mechanisms. The catch — the whole reason the subject exists — is that the joint does not determine the SCM. Two models with reversed arrows, $X\\to Y$ and $X\\leftarrow Y$, are <strong>Markov-equivalent</strong> and can entail the very same $p(x,y)$, yet they answer questions about interventions in opposite ways. Causal claims live in the equations, not in the distribution they happen to produce.</p>\n\n<div class=\"note\"><strong>Worked mini-example — a confounded chain.</strong> Take $Z := U_Z$, $X := f_X(Z, U_X)$, $Y := f_Y(X, Z, U_Y)$ on the graph $Z\\to X$, $Z\\to Y$, $X\\to Y$. The entailed joint factorizes as $p(z)\\,p(x \\mid z)\\,p(y \\mid x,z)$. Read causally: $Z$ is a common cause (a confounder) of both $X$ and $Y$, and $X$ also affects $Y$ directly. The same factorization is a perfectly ordinary Bayes net — only the SCM's promise that these conditionals are <em>autonomous mechanisms</em> licenses us to mutilate one of them in the next section.</div>\n\n<p>Set the structural coefficients and noise of a small linear SCM below, propagate the equations, and read off the entailed joint and the implied correlations.</p>\n\n"
+          "html": "<section id=\"scm\">\n<h2>1. Three machines, one picture</h2>\n<p>Each of three machines gives out pairs of numbers $x$ and $y$. You can watch a machine, or you can reach into it and hold $x$ or $y$ fixed. What is inside?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "cause-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-scm",
-            "svgId": "scm-svg",
-            "outputId": "scm-out",
-            "title": "A linear SCM: equations entail the joint",
-            "hint": "set the structural coefficients; the arrows are mechanisms, the joint is what they produce",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "A three-node structural causal model with confounder Z, treatment X and outcome Y; sliders set the structural coefficients and the entailed joint statistics are read off",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "scm-a",
-                "outId": "scm-a-lbl",
-                "label": "$Z\\to X$ coefficient $a$:",
-                "min": -2,
-                "max": 2,
-                "step": 0.1,
-                "init": 1.2
-              },
-              {
-                "id": "scm-b",
-                "outId": "scm-b-lbl",
-                "label": "$X\\to Y$ coefficient $b$ (the causal effect):",
-                "min": -2,
-                "max": 2,
-                "step": 0.1,
-                "init": 0.8
-              },
-              {
-                "id": "scm-c",
-                "outId": "scm-c-lbl",
-                "label": "$Z\\to Y$ coefficient $c$:",
-                "min": -2,
-                "max": 2,
-                "step": 0.1,
-                "init": 1
-              }
-            ],
-            "bodyScript": "  const svg=$('#scm-svg'), out=$('#scm-out');\n  const a=$('#scm-a'), aL=$('#scm-a-lbl'), b=$('#scm-b'), bL=$('#scm-b-lbl'), c=$('#scm-c'), cL=$('#scm-c-lbl');\n  const W=640,H=300;\n  // Linear-Gaussian SCM, all exogenous noises standard normal & independent:\n  //   Z := Uz                       Var(Z)=1\n  //   X := a Z + Ux                  Var(X)=a^2+1\n  //   Y := b X + c Z + Uy            Var(Y)=b^2 Var(X)+c^2+2 b c a + 1\n  // Closed-form covariances (mean zero throughout).\n  function stats(){\n    const A=+a.value, B=+b.value, C=+c.value;\n    const vZ=1, vX=A*A+1;\n    const covXZ=A;                       // Cov(X,Z)=a\n    const vY=B*B*vX + C*C + 2*B*C*A + 1; // expand Var(bX+cZ+Uy)\n    const covXY=B*vX + C*covXZ;          // Cov(X,Y)=b Var(X)+c Cov(X,Z)\n    const covYZ=B*covXZ + C*vZ;          // Cov(Y,Z)=b Cov(X,Z)+c\n    const corrXY=covXY/Math.sqrt(vX*vY);\n    return {A,B,C,vZ,vX,vY,covXZ,covXY,covYZ,corrXY};\n  }\n  function render(){\n    svg.innerHTML='';\n    const s=stats();\n    aL.textContent='a = '+s.A.toFixed(1); bL.textContent='b = '+s.B.toFixed(1); cL.textContent='c = '+s.C.toFixed(1);\n    const Z=[320,70], X=[170,210], Y=[470,210];\n    drawArrow(svg, Z, X, {color:'var(--violet)', markerId:'arr-scm', width:2, label:'a', labelSide:0});\n    drawArrow(svg, X, Y, {color:'var(--yellow)', markerId:'arr-scm', width:2.4, label:'b'});\n    drawArrow(svg, Z, Y, {color:'var(--violet)', markerId:'arr-scm', width:2, label:'c'});\n    drawNode(svg, Z[0],Z[1],'Z',{r:26,fill:'var(--panel2)',stroke:'var(--violet)'});\n    drawNode(svg, X[0],X[1],'X',{r:26,fill:'var(--panel2)',stroke:'var(--cyan)'});\n    drawNode(svg, Y[0],Y[1],'Y',{r:26,fill:'var(--panel2)',stroke:'var(--yellow)'});\n    function cap(x,y,t){ const e=SVG('text',{x,y,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); e.textContent=t; svg.appendChild(e); }\n    cap(Z[0],Z[1]-34,'confounder'); cap(X[0],X[1]+44,'treatment'); cap(Y[0],Y[1]+44,'outcome');\n    out.textContent =\n      'structural equations:   Z := Uz,   X := a·Z + Ux,   Y := b·X + c·Z + Uy   (Uz,Ux,Uy iid standard normal)\\n'+\n      'entailed joint factorizes as  p(z,x,y) = p(z)·p(x | z)·p(y | x,z)\\n'+\n      'Var(Z) = '+s.vZ.toFixed(2)+',   Var(X) = '+s.vX.toFixed(2)+',   Var(Y) = '+s.vY.toFixed(2)+'\\n'+\n      'Cov(X,Z) = '+s.covXZ.toFixed(2)+',   Cov(X,Y) = '+s.covXY.toFixed(2)+',   Cov(Y,Z) = '+s.covYZ.toFixed(2)+'\\n'+\n      'observed corr(X,Y) = '+s.corrXY.toFixed(3)+'   — this mixes the direct effect b with the confounding path through Z (slope b + c·a/Var(X)).';\n  }\n  a.addEventListener('input',render);\n  b.addEventListener('input',render);\n  c.addEventListener('input',render);\n  render();"
+            "widgetId": "w-cause-machines",
+            "title": "What is in the box?",
+            "hint": "choose a machine and an experiment; drag the value that you set",
+            "figure": "machines",
+            "controls": "<div class=\"row\" id=\"ma-m\" role=\"group\" aria-label=\"Choose a machine\"><span class=\"small\">machine</span><button type=\"button\" data-v=\"1\">1</button><button type=\"button\" data-v=\"2\">2</button><button type=\"button\" data-v=\"3\">3</button></div><div class=\"row\" id=\"ma-e\" role=\"group\" aria-label=\"Choose what you do\"><span class=\"small\">you</span><button type=\"button\" data-v=\"look\">only look</button><button type=\"button\" data-v=\"x\">set $x$</button><button type=\"button\" data-v=\"y\">set $y$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-scm"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Here is what the machines do. The numbers $U$ are random, independent of each other, and normally distributed with the mean $0$. Their variances are such that $x$ and $y$ have the variance $1$.</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>machine</th><th>first</th><th>then</th></tr></thead>\n<tbody>\n<tr><th>1</th><td>$y:=U_y$</td><td>$x:=0.6\\,y+U_x$</td></tr>\n<tr><th>2</th><td>$z:=U_z$, hidden</td><td>$x:=\\sqrt{0.6}\\,z+U_x$, $\\;y:=\\sqrt{0.6}\\,z+U_y$</td></tr>\n<tr><th>3</th><td>$x:=U_x$</td><td>$y:=0.6\\,x+U_y$</td></tr>\n</tbody></table>\n<p>In each case $(x,y)$ is normally distributed in the plane, with the means $0$, the variances $1$ and the correlation $0.6$. These numbers fix the whole distribution. So nobody can tell the machines apart by looking. The sign $:=$ is important. It does not only say that both sides are equal. It says how the left side is <em>made</em>.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>causal model</strong> consists of variables $X_1,\\dots,X_n$, a drawing with arrows between them that has no round trips, and a rule <p style=\"text-align:center\">$\\displaystyle X_i:=f_i(\\text{parents of }X_i,\\;U_i)$</p> for each variable. The <strong>parents</strong> of $X_i$ are the variables with an arrow to $X_i$. The $U_i$ are independent random numbers.</div>\n<div class=\"ok\"><strong>Theorem.</strong> In a causal model the probabilities are <p style=\"text-align:center\">$\\displaystyle p(x_1,\\dots,x_n)=\\prod_{i=1}^np(x_i\\mid\\text{values of the parents of }X_i).$</p></div>\n<p><strong>Proof.</strong> Number the variables so that all arrows go from smaller to larger numbers. Then $X_1,\\dots,X_{i-1}$ are made from $U_1,\\dots,U_{i-1}$, and $U_i$ is independent of them. So the chances for $X_i=f_i(\\text{parents},U_i)$ depend only on the parents. Now multiply the conditional probabilities one after another. $\\square$</p>\n<p>So a causal model gives a <a href=\"./probabilistic-graphical-models.html#bayes-nets\">Bayesian network</a>. But it says more: each rule is a separate part of the machine. One can replace one part, and the others go on as before. A single distribution can belong to different causal models, as the three machines show.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probabilistic-graphical-models.html#bayes-nets\">Bayesian networks</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#counterfactuals\">Causal inference</a> · Counterfactuals</div>\n    <div><a href=\"./causal-inference.html#interventions\">Causal inference</a> · Interventions &amp; the do-operator</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -80,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probabilistic-graphical-models.html#bayes-nets\">Bayesian networks</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#counterfactuals\">Causal inference</a> · Counterfactuals</div>\n    <div><a href=\"./causal-inference.html#interventions\">Causal inference</a> · Interventions &amp; the do-operator</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -89,54 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"interventions\">\n<h2>2. Interventions &amp; the do-operator</h2>\n<p>The second rung of the ladder is <em>doing</em>. To express \"set $X$ to the value $x$, by external force, regardless of its usual causes\" we use the <strong>do-operator</strong>. An intervention $\\operatorname{do}(X=x)$ is <strong>graph surgery</strong>: delete every arrow <em>into</em> $X$, replace its structural equation by the constant $X:=x$, and leave every other mechanism alone. The arrows <em>out</em> of $X$ stay — that is precisely how the intervention propagates to the outcome.</p>\n\n<p>On the mutilated graph the entailed distribution is the <strong>truncated factorization</strong> (also the g-formula): drop the factor for the intervened node and clamp its value,</p>\n<p style=\"text-align:center\">$p\\big(v \\mid \\operatorname{do}(X=x)\\big) \\;=\\; \\prod_{i:\\, V_i \\neq X} p\\big(v_i \\mid \\mathrm{pa}_i\\big)\\bigg|_{X=x}.$</p>\n\n<div class=\"bad\"><strong>Conditioning is not intervening.</strong> In general $p\\big(y \\mid \\operatorname{do}(X=x)\\big) \\neq p\\big(y \\mid X=x\\big)$. Observing $X=x$ is filtering the world to cases where $X$ happened to equal $x$ — which also tells you about $X$'s causes, and through them about $Y$. Intervening manufactures $X=x$, severing it from its causes. The two coincide only when there is no <em>backdoor</em> from $X$ to $Y$ — that is, no confounding (next section).</div>\n\n<div class=\"note\"><strong>Worked mini-example — surgery on the confounded chain.</strong> On $Z\\to X$, $Z\\to Y$, $X\\to Y$ the observational law is $p(z)\\,p(x \\mid z)\\,p(y \\mid x,z)$. Intervening cuts $Z\\to X$, dropping the factor $p(x \\mid z)$: $p\\big(z,y \\mid \\operatorname{do}(x)\\big) = p(z)\\,p(y \\mid x,z)$, so $p\\big(y \\mid \\operatorname{do}(x)\\big)=\\sum_z p(y \\mid x,z)\\,p(z)$. Compare conditioning, $p(y \\mid x)=\\sum_z p(y \\mid x,z)\\,p(z \\mid x)$, which weights $Z$ by the <em>post-selection</em> $p(z \\mid x)$. The two differ exactly because $p(z) \\neq p(z \\mid x)$ when $Z\\to X$.</div>\n\n<p>Toggle between <em>observing</em> $X=1$ (conditioning) and <em>doing</em> $\\operatorname{do}(X=1)$ (surgery) on a confounded graph below, and watch the two outcome distributions for $Y$ separate.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-do",
-            "svgId": "do-svg",
-            "outputId": "do-out",
-            "title": "Observe X vs do(X): two different worlds",
-            "hint": "the strength of confounding sets how far conditioning drifts from intervening",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "A confounded graph with Z causing X and Y; a toggle switches between conditioning on X equals 1 and intervening with do of X equals 1, comparing the two outcome distributions",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "do-conf",
-                "outId": "do-conf-lbl",
-                "label": "confounding strength (how much $Z$ drives $X$):",
-                "min": 0,
-                "max": 1,
-                "step": 0.05,
-                "init": 0.7
-              }
-            ],
-            "buttons": [
-              {
-                "id": "do-obs",
-                "label": "observe X = 1"
-              },
-              {
-                "id": "do-int",
-                "label": "do(X = 1)"
-              }
-            ],
-            "bodyScript": "  const svg=$('#do-svg'), out=$('#do-out'), conf=$('#do-conf'), confL=$('#do-conf-lbl'), bObs=$('#do-obs'), bInt=$('#do-int');\n  const W=640,H=320;\n  // Binary confounded model Z -> X, Z -> Y, X -> Y. All binary.\n  // P(Z=1)=0.5. P(X=1 | Z) depends on confounding strength s: a high-Z patient is more likely treated.\n  // P(Y=1 | X,Z): both the treatment X and the confounder Z raise recovery.\n  let mode='obs'; // 'obs' = condition on X=1, 'int' = do(X=1)\n  const pZ=0.5;\n  function pXgivenZ(z){ const s=+conf.value; return z? 0.5+0.45*s : 0.5-0.45*s; } // s=0 -> X⟂Z\n  function pYgivenXZ(x,z){ let p=0.30; if(x) p+=0.30; if(z) p+=0.25; return p; }   // X is the true cause (+0.30)\n  // P(Y=1 | X=1)   = Σ_z P(Y=1|1,z) P(z|X=1)        (conditioning: reweight Z by posterior)\n  // P(Y=1 | do(X=1)) = Σ_z P(Y=1|1,z) P(z)          (intervention: Z keeps its marginal)\n  function results(){\n    // posterior P(z | X=1)\n    const num1=pXgivenZ(1)*pZ, num0=pXgivenZ(0)*(1-pZ); const den=num1+num0;\n    const postZ1=num1/den, postZ0=num0/den;\n    const obs = pYgivenXZ(1,1)*postZ1 + pYgivenXZ(1,0)*postZ0;\n    const intv= pYgivenXZ(1,1)*pZ    + pYgivenXZ(1,0)*(1-pZ);\n    // also the true causal contrast P(Y=1|do(X=1)) - P(Y=1|do(X=0))\n    const intv0= pYgivenXZ(0,1)*pZ + pYgivenXZ(0,0)*(1-pZ);\n    return {obs,intv,ate:intv-intv0,postZ1};\n  }\n  function render(){\n    svg.innerHTML='';\n    confL.textContent='confounding = '+(+conf.value).toFixed(2);\n    bObs.classList.toggle('active', mode==='obs');\n    bInt.classList.toggle('active', mode==='int');\n    const r=results();\n    const cut = (mode==='int'); // do(X=1) cuts the Z->X arrow\n    const Z=[320,60], X=[170,180], Y=[470,180];\n    if(!cut) drawArrow(svg, Z, X, {color:'var(--violet)', markerId:'arr-do', width:2});\n    else { // draw the severed arrow as a faint dashed stub with a scissors cue\n      drawArrow(svg, Z, X, {color:'var(--line)', markerId:'arr-do-cut', width:1.5, dash:'5 5'});\n      const sc=SVG('text',{x:245,y:118,'font-size':18,fill:'var(--pink)'}); sc.textContent='✂'; svg.appendChild(sc);\n    }\n    drawArrow(svg, Z, Y, {color:'var(--violet)', markerId:'arr-do', width:2});\n    drawArrow(svg, X, Y, {color:'var(--yellow)', markerId:'arr-do', width:2.4});\n    drawNode(svg, Z[0],Z[1],'Z',{r:24,fill:'var(--panel2)',stroke:'var(--violet)'});\n    drawNode(svg, X[0],X[1],'X=1',{r:26,fill: cut?'var(--green)':'var(--panel2)',stroke:'var(--cyan)'});\n    drawNode(svg, Y[0],Y[1],'Y',{r:24,fill:'var(--panel2)',stroke:'var(--yellow)'});\n    function cap(x,y,t,c){ const e=SVG('text',{x,y,'text-anchor':'middle','font-size':12,fill:c||'var(--mute)'}); e.textContent=t; svg.appendChild(e); }\n    cap(Z[0],Z[1]-32,'confounder Z'); cap(X[0],X[1]+44, cut?'set by intervention':'treatment'); cap(Y[0],Y[1]+40,'recovery Y');\n    // two bars comparing P(Y=1) under the current mode and the other one\n    function bar(x,label,val,col){ const bx=x, by=270, bw=120, full=120; svg.appendChild(SVG('rect',{x:bx,y:by-full,width:bw,height:full,rx:4,fill:'var(--panel2)'})); svg.appendChild(SVG('rect',{x:bx,y:by-full*val,width:bw,height:full*val,rx:4,fill:col,opacity:0.9})); const t=SVG('text',{x:bx+bw/2,y:by+18,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); t.textContent=label; svg.appendChild(t); const v=SVG('text',{x:bx+bw/2,y:by-full*val-6,'text-anchor':'middle','font-size':12,fill:col}); v.textContent=val.toFixed(3); svg.appendChild(v); }\n    bar(360,'P(Y=1 | X=1)', r.obs, mode==='obs'?'var(--cyan)':'var(--mute)');\n    bar(500,'P(Y=1 | do X=1)', r.intv, mode==='int'?'var(--green)':'var(--mute)');\n    const head = mode==='obs'\n      ? 'CONDITIONING on X=1: keep only treated units, reweight Z by the posterior P(Z | X=1)'\n      : 'INTERVENING do(X=1): cut Z→X, so Z keeps its marginal P(Z); the truncated factorization';\n    out.textContent =\n      head+'\\n'+\n      'P(Y=1 | X=1)      = Σ_z P(Y=1 | 1,z)·P(z | X=1)   = '+r.obs.toFixed(3)+'   (posterior P(Z=1 | X=1) = '+r.postZ1.toFixed(3)+')\\n'+\n      'P(Y=1 | do(X=1))  = Σ_z P(Y=1 | 1,z)·P(z)         = '+r.intv.toFixed(3)+'\\n'+\n      'gap (confounding bias) = '+(r.obs-r.intv).toFixed(3)+'   — vanishes only when Z does not drive X (confounding = 0)\\n'+\n      'true causal effect  P(Y=1|do(X=1)) − P(Y=1|do(X=0)) = '+r.ate.toFixed(3)+'   (the genuine lift from treating)';\n  }\n  conf.addEventListener('input',render);\n  bObs.addEventListener('click',()=>{ mode='obs'; render(); });\n  bInt.addEventListener('click',()=>{ mode='int'; render(); });\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-do"
+          "html": "<section id=\"interventions\">\n<h2>2. To see is not to do</h2>\n<p>A hidden cause $z$ acts on $x$ and on $y$. In addition $x$ acts on $y$: if somebody increases $x$ by $1$, $y$ grows by $0.5$. Can the data show the opposite?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cause-planes",
+          "params": {
+            "widgetId": "w-cause-surgery",
+            "title": "Can data mislead?",
+            "hint": "choose how strongly $z$ acts on $x$ and on $y$",
+            "figure": "surgery",
+            "controls": "<div class=\"row\"><label for=\"su-a\">$z\\to x$</label><input id=\"su-a\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"3\" aria-label=\"The strength with which z acts on x, from -0.8 to 0.8\"><span id=\"su-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"su-c\">$z\\to y$</label><input id=\"su-c\" type=\"range\" min=\"-7\" max=\"7\" step=\"1\" value=\"3\" aria-label=\"The strength with which z acts on y, from -1.4 to 1.4\"><span id=\"su-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> To <strong>set</strong> $X=x$ in a causal model means: replace the rule for $X$ by $X:=x$, and leave all other rules as they are. The new distribution is written $p(\\,\\cdot\\mid\\mathrm{do}(X=x))$.</div>\n<p>In the drawing this removes all arrows <em>into</em> $X$. The arrows out of $X$ stay. This is an operation on the model, and one can compute its result.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $v$ be a list of values for all variables, with $X=x$, and let $a$ be the values of the parents of $X$ in it. If $p(x\\mid a)\\gt0$, then <p style=\"text-align:center\">$\\displaystyle p(v\\mid\\mathrm{do}(X=x))=\\frac{p(v)}{p(x\\mid a)}.$</p> For lists with another value of $X$ it is $0$.</div>\n<p><strong>Proof.</strong> The new model has the same factors as the old one, except the one for $X$. This factor was $p(x\\mid a)$, and now it is $1$. $\\square$</p>\n<p>Compare this with looking. For $p(v\\mid X=x)$ one divides $p(v)$ by $p(x)$, for each list by the same number. If we see $X=x$, we also learn something about the causes of $X$. If we set $X=x$, we learn nothing about them.</p>\n<p><strong>Example.</strong> In the figure $x=a\\,z+U_x$ and $y=0.5\\,x+c\\,z+U_y$, where $z$ and $x$ have the variance $1$. The slope in the data is the covariance of $x$ and $y$, and this is $0.5+c\\cdot\\mathrm{Cov}(z,x)=0.5+ac$. If we set $x$, then $z$ has nothing to do with $x$ any more, and the slope is $0.5$. So the data mislead by $ac$.</p>\n<p><strong>The coin.</strong> In a good experiment a coin decides who gets the drug. Then $X$ has no cause that could also act on $Y$. So there is no difference between seeing and setting: $p(y\\mid\\mathrm{do}(X=x))=p(y\\mid X=x)$. R. Fisher made this method popular in the 1920s and 1930s.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -145,11 +109,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#confounding\">Causal inference</a> · Confounding &amp; the backdoor criterion</div>\n    <div><a href=\"./causal-inference.html#counterfactuals\">Causal inference</a> · Counterfactuals</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -158,119 +130,55 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"confounding\">\n<h2>3. Confounding &amp; the backdoor criterion</h2>\n<p>The gap between $p(y \\mid \\operatorname{do}(x))$ and $p(y \\mid x)$ has a name: <strong>confounding</strong>. It is created by a <strong>backdoor path</strong> — any path from $X$ to $Y$ that begins with an arrow <em>into</em> $X$, e.g. $X\\leftarrow Z\\rightarrow Y$. Such a path is a non-causal conduit of association: it makes $X$ and $Y$ move together for reasons that have nothing to do with $X$ causing $Y$.</p>\n\n<p>The fix is to <strong>adjust</strong> — to compare treated and untreated units <em>within</em> levels of a well-chosen set $Z$. The <strong>backdoor criterion</strong> says exactly which sets work. A set $Z$ is <em>admissible</em> relative to $(X,Y)$ if</p>\n<ul>\n<li>$Z$ blocks every backdoor path from $X$ to $Y$ (in the <a href=\"./probabilistic-graphical-models.html#bayes-nets\">d-separation</a> sense), and</li>\n<li>no node in $Z$ is a descendant of $X$.</li>\n</ul>\n<p>The second clause matters: adjusting for a descendant of $X$ (especially a <em>collider</em> or a mediator) can open new spurious paths or eat part of the very effect you want. When $Z$ is admissible, the interventional law is recovered by the <strong>adjustment formula</strong>:</p>\n<p style=\"text-align:center\">$p\\big(y \\mid \\operatorname{do}(x)\\big) \\;=\\; \\sum_z p\\big(y \\mid x, z\\big)\\,p(z).$</p>\n<p>Note the weight is the <em>marginal</em> $p(z)$, not $p(z \\mid x)$ — the signature of surgery. (One subtlety from <a href=\"./probabilistic-graphical-models.html#bayes-nets\">d-separation</a>: a backdoor path that runs through a <em>collider</em> is already blocked when the collider is unobserved, so you must not adjust for it to \"close\" the path — doing so would open it.)</p>\n\n<div class=\"bad\"><strong>Simpson's paradox.</strong> A drug is given more often to sicker patients. Within each risk group it <em>helps</em>; pooled across groups it appears to <em>hurt</em>. Aggregating without adjusting for the risk confounder $Z$ lets the population mix masquerade as a treatment effect — and the aggregate trend can literally reverse the within-stratum trend.</div>\n\n<div class=\"note\"><strong>Worked mini-example — the numbers.</strong> Recovery rates, treated vs untreated:\n<table class=\"plain\"><thead><tr><th>stratum</th><th>treated</th><th>untreated</th><th>within-stratum effect</th></tr></thead>\n<tbody>\n<tr><td>low risk</td><td>93/100 = 0.93</td><td>87/100 = 0.87</td><td>+0.06</td></tr>\n<tr><td>high risk</td><td>73/100 = 0.73</td><td>69/100 = 0.69</td><td>+0.04</td></tr>\n<tr><td><strong>pooled</strong></td><td>(73+93)/200 ... see below</td><td>...</td><td>can go negative</td></tr>\n</tbody></table>\nThe drug helps in <em>both</em> strata (+0.06 and +0.04). But if the treated group is dominated by high-risk patients and the untreated group by low-risk ones, the pooled treated rate is pulled down toward 0.73 while the pooled untreated rate is pulled up toward 0.87 — and the naive aggregate contrast turns <em>negative</em>. The adjustment formula $\\sum_z p(y \\mid x,z)\\,p(z)$ averages the within-stratum effects against the <em>population</em> risk mix and restores the correct positive sign.</div>\n\n<p>Slide the allocation imbalance below to drive Simpson's paradox, then adjust for the confounder and watch the reversal vanish.</p>\n\n"
+          "html": "<section id=\"confounding\">\n<h2>3. Compare what is comparable</h2>\n<p>A drug helps mild cases: $90\\,\\%$ recover instead of $80\\,\\%$. It also helps severe cases: $60\\,\\%$ instead of $40\\,\\%$. Can a hospital still find that fewer patients recover with the drug than without it?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "cause-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-simpson",
-            "svgId": "simpson-svg",
-            "outputId": "simpson-out",
-            "title": "Simpson's paradox: pooled vs adjusted",
-            "hint": "the same per-stratum numbers; only the allocation changes — adjusting recovers the truth",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "Bars comparing the within-stratum treatment effect, the pooled naive effect, and the confounder-adjusted effect as the treatment allocation across risk strata is varied",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "simp-alloc",
-                "outId": "simp-alloc-lbl",
-                "label": "allocation skew (fraction of treated who are high-risk):",
-                "min": 0.1,
-                "max": 0.9,
-                "step": 0.05,
-                "init": 0.75
-              }
-            ],
-            "buttons": [
-              {
-                "id": "simp-adjust",
-                "label": "show adjusted effect"
-              },
-              {
-                "id": "simp-reset",
-                "label": "hide adjusted"
-              }
-            ],
-            "bodyScript": "  const svg=$('#simpson-svg'), out=$('#simpson-out'), alloc=$('#simp-alloc'), allocL=$('#simp-alloc-lbl'), bAdj=$('#simp-adjust'), bReset=$('#simp-reset');\n  const W=640,H=320;\n  // Fixed within-stratum recovery rates (the drug helps in BOTH strata).\n  const rLowT=0.93, rLowU=0.87, rHighT=0.73, rHighU=0.69;\n  const pHigh=0.5; // population is half high-risk, half low-risk (the marginal P(Z) used for adjustment)\n  let showAdj=false;\n  function compute(){\n    const fHighT=+alloc.value;     // of the treated, this fraction are high-risk\n    const fHighU=1-fHighT;         // mirror: untreated skew the opposite way (the confounding)\n    // pooled (naive) rates, weighting each arm by its OWN stratum mix\n    const pooledT = fHighT*rHighT + (1-fHighT)*rLowT;\n    const pooledU = fHighU*rHighU + (1-fHighU)*rLowU;\n    const naive = pooledT - pooledU;\n    // adjusted: average within-stratum effects against the POPULATION mix pHigh\n    const adjT = pHigh*rHighT + (1-pHigh)*rLowT;\n    const adjU = pHigh*rHighU + (1-pHigh)*rLowU;\n    const adjusted = adjT - adjU;\n    const wLow=rLowT-rLowU, wHigh=rHighT-rHighU;\n    return {naive,adjusted,wLow,wHigh,pooledT,pooledU};\n  }\n  function render(){\n    svg.innerHTML='';\n    allocL.textContent='skew = '+(+alloc.value).toFixed(2);\n    bAdj.classList.toggle('active', showAdj);\n    const r=compute();\n    // zero baseline, bars centered\n    const baseY=180, scale=520; // px per unit effect\n    svg.appendChild(SVG('line',{x1:60,y1:baseY,x2:W-30,y2:baseY,stroke:'var(--mute)','stroke-dasharray':'4 4'}));\n    const z0=SVG('text',{x:50,y:baseY+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); z0.textContent='0'; svg.appendChild(z0);\n    function bar(x,label,val,col){ const bw=90; const h=val*scale; const top=val>=0?baseY-h:baseY; svg.appendChild(SVG('rect',{x,y:top,width:bw,height:Math.abs(h),rx:4,fill:col,opacity:0.9})); const t=SVG('text',{x:x+bw/2,y:baseY+(val>=0?24:-8),'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=label; svg.appendChild(t); const v=SVG('text',{x:x+bw/2,y:(val>=0?baseY-h-6:baseY+h+16),'text-anchor':'middle','font-size':12,fill:col}); v.textContent=(val>=0?'+':'')+val.toFixed(3); svg.appendChild(v); }\n    bar(90,'low-risk effect', r.wLow, 'var(--green)');\n    bar(200,'high-risk effect', r.wHigh, 'var(--green)');\n    bar(340,'pooled (naive)', r.naive, r.naive<0?'var(--pink)':'var(--cyan)');\n    if(showAdj) bar(470,'adjusted', r.adjusted, 'var(--yellow)');\n    const cap=SVG('text',{x:W/2,y:30,'text-anchor':'middle','font-size':13,fill:'var(--mute)'}); cap.textContent='treatment effect on recovery (higher = drug helps)'; svg.appendChild(cap);\n    out.textContent =\n      'within-stratum effects (fixed):  low-risk = +'+r.wLow.toFixed(3)+',   high-risk = +'+r.wHigh.toFixed(3)+'   — the drug helps in BOTH strata\\n'+\n      'pooled (naive)  P(Y=1|X=1) − P(Y=1|X=0) = '+r.pooledT.toFixed(3)+' − '+r.pooledU.toFixed(3)+' = '+(r.naive>=0?'+':'')+r.naive.toFixed(3)+(r.naive<0?'   ← REVERSED! Simpson\\'s paradox':'')+'\\n'+\n      (showAdj\n        ? 'adjusted (backdoor)  Σ_z [P(Y=1|X=1,z) − P(Y=1|X=0,z)]·P(z) = +'+r.adjusted.toFixed(3)+'   — averages the true within-stratum effects against the population risk mix; sign restored'\n        : 'press \"show adjusted effect\" to apply Σ_z P(Y|x,z)·P(z) and recover the truth');\n  }\n  alloc.addEventListener('input',render);\n  bAdj.addEventListener('click',()=>{ showAdj=true; render(); });\n  bReset.addEventListener('click',()=>{ showAdj=false; render(); });\n  render();"
+            "widgetId": "w-cause-simpson",
+            "title": "A good drug looks bad",
+            "hint": "drag the two points along their lines",
+            "figure": "simpson"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-simpson"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>It can, and this is not a mistake in the counting. Doctors like to give a strong drug to the severe cases. The severity acts on the choice of the drug and on the result. Such a common cause is called a <strong>confounder</strong>.</p>\n<p>The way out: compare only patients who are equally ill, and then take the mean over the groups in the right shares.</p>\n<div class=\"ok\"><strong>Theorem (adjustment).</strong> Let $A$ be the parents of $X$ in a causal model, and let $Y$ be another variable that is not one of them. If $p(x\\mid a)\\gt0$ for all $a$ that occur, then <p style=\"text-align:center\">$\\displaystyle p(y\\mid\\mathrm{do}(X=x))=\\sum_ap(y\\mid x,a)\\,p(a).$</p></div>\n<p><strong>Proof.</strong> By the theorem of section 2 $p(y,a\\mid\\mathrm{do}(x))=\\frac{p(y,x,a)}{p(x\\mid a)}$. And $p(y,x,a)=p(y\\mid x,a)\\,p(x\\mid a)\\,p(a)$. Divide, and add over all $a$. $\\square$</p>\n<p>If we only look, the weights are $p(a\\mid x)$ in place of $p(a)$. This is the whole difference.</p>\n<p><strong>Example.</strong> Half of the patients are severe cases. Of the severe cases $80\\,\\%$ get the drug, of the mild ones $20\\,\\%$. So $80\\,\\%$ of the patients with the drug are severe cases, and $20\\,\\%$ of those without it. With the drug $0.8\\cdot60\\,\\%+0.2\\cdot90\\,\\%=66\\,\\%$ recover, without it $0.2\\cdot40\\,\\%+0.8\\cdot80\\,\\%=72\\,\\%$. The drug seems to do harm. With the right weights we get $\\frac{60+90}2=75\\,\\%$ with the drug and $\\frac{40+80}2=60\\,\\%$ without it. The effect is $+15$ points.</p>\n<h3>Which variables must one know?</h3>\n<p>Often one cannot measure all parents of $X$. Other variables can do the same job. But one must not take just everything.</p>"
         },
         {
           "type": "raw",
-          "html": "\n  <p>The Simpson’s-paradox numbers above live in one fixed diagram. Now build the diagram yourself. $X$ (cyan) and $Y$ (yellow) are pinned as treatment and outcome; every arrow points left→right, so horizontal placement <em>is</em> the causal order and the graph stays a DAG no matter what you build. On every edit the widget enumerates the backdoor paths (open ones glow pink), computes a minimal admissible adjustment set by exhaustive search over the backdoor criterion, and — when all paths are already blocked by colliders — warns which adjustment would <em>open</em> one (the so-called <em>M-bias</em>).</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "graph-edit-2d",
+          "slug": "cause-planes",
           "params": {
-            "widgetId": "w-backdoor-dag",
-            "svgId": "backdoor-dag-svg",
-            "outputId": "backdoor-dag-out",
-            "title": "Build the DAG — backdoor paths and the adjustment set",
-            "hint": "click empty space to add a node, drag node&rarr;node to toggle an edge, click a node to delete it (delete and re-add to move one); arrows always point left&rarr;right — position is causal order. Build $X\\leftarrow A\\rightarrow C\\leftarrow B\\rightarrow Y$ with $C$ rightmost (new nodes are numbered — $A,B,C$ just name the roles) and watch the collider warning",
-            "svgTitle": "An editable causal DAG with treatment X and outcome Y; backdoor paths, the minimal admissible adjustment set, and collider warnings recompute on every edit",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "initialNodes": [
-              [
-                160,
-                220
-              ],
-              [
-                500,
-                220
-              ],
-              [
-                80,
-                90
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                2
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                0,
-                1
-              ]
-            ],
-            "outputInitial": "&nbsp;",
-            "bodyScript": "\n  // X = node id 0 (treatment), Y = node id 1 (outcome). Every edge points\n  // left-to-right (ties broken by id), so horizontal position IS the causal\n  // order and the graph is a DAG by construction.\n  const MAXN=9, MAXPATHS=14000; // > the 13 700 simple X..Y paths of K\\u2089, so analysis is never truncated within MAXN\n  function draw(g){\n    while(G.firstChild) G.removeChild(G.firstChild);\n    const byId={}; g.nodes.forEach(function(n){ byId[n.id]=n; });\n    function arrow(a,b,color,w2){\n      const dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L;\n      const x1=a.x+ux*g.R, y1=a.y+uy*g.R, x2=b.x-ux*(g.R+3), y2=b.y-uy*(g.R+3);\n      G.appendChild(SVG('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:color,'stroke-width':w2,'pointer-events':'none'}));\n      G.appendChild(SVG('path',{d:'M'+x2+' '+y2+' L'+(x2-9*ux-4*uy)+' '+(y2-9*uy+4*ux)+' L'+(x2-9*ux+4*uy)+' '+(y2-9*uy-4*ux)+' Z',fill:color,'pointer-events':'none'}));\n    }\n    function node(n){\n      const isX=n.id===0, isY=n.id===1;\n      G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,fill:isX?'var(--cyan)':(isY?'var(--yellow)':'var(--violet)'),'fill-opacity':0.85,stroke:'var(--bg)','stroke-width':2}));\n      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});\n      t.textContent=isX?'X':(isY?'Y':String(n.id)); G.appendChild(t);\n    }\n    if(!(0 in byId)||!(1 in byId)){\n      g.edges.forEach(function(e){ arrow(byId[e.u]||byId[e.v],byId[e.v]||byId[e.u],'var(--line)',2); });\n      g.nodes.forEach(node);\n      var missing=[]; if(!(0 in byId)) missing.push('X (treatment)'); if(!(1 in byId)) missing.push('Y (outcome)');\n      out.innerHTML='<span class=\"bad\">'+missing.join(' and ')+' was deleted \\u2014 hit Reset</span>';\n      return;\n    }\n    // directed edges by x-order\n    const dir=g.edges.map(function(e){\n      const a=byId[e.u], b=byId[e.v];\n      return (a.x<b.x||(a.x===b.x&&e.u<e.v))?[e.u,e.v]:[e.v,e.u];\n    });\n    const children={}, adj={};\n    g.nodes.forEach(function(n){ children[n.id]=[]; adj[n.id]=[]; });\n    dir.forEach(function(d){ children[d[0]].push(d[1]); adj[d[0]].push({to:d[1],outF:true}); adj[d[1]].push({to:d[0],outF:false}); });\n    function descSet(v){ const s={}; (function go(w){ children[w].forEach(function(c){ if(!s[c]){ s[c]=1; go(c); } }); })(v); return s; }\n    const descX=descSet(0), descOf={}; g.nodes.forEach(function(n){ descOf[n.id]=descSet(n.id); });\n    if(g.n>MAXN){\n      dir.forEach(function(d){ arrow(byId[d[0]],byId[d[1]],'var(--line)',2); });\n      g.nodes.forEach(node);\n      out.innerHTML='more than '+MAXN+' nodes \\u2014 too many to analyse exactly; remove some';\n      return;\n    }\n    // all simple paths X..Y (undirected walk, directions tracked)\n    const paths=[]; let overflow=false;\n    (function dfs(v, vis, path){\n      if(paths.length>MAXPATHS){ overflow=true; return; }\n      if(v===1){ paths.push(path.slice()); return; }\n      adj[v].forEach(function(e){\n        if(vis[e.to]||overflow) return;\n        vis[e.to]=1; path.push({mid:v,to:e.to,outF:e.outF});\n        dfs(e.to,vis,path);\n        path.pop(); vis[e.to]=0;\n      });\n    })(0,{0:1},[]);\n    const backdoor=paths.filter(function(p){ return !p[0].outF; });\n    function blocked(path,Z){\n      for(var i=1;i<path.length;i++){\n        const nodeId=path[i-1].to;\n        const collider=path[i-1].outF && !path[i].outF;\n        if(collider){\n          var zHasDesc=Z.some(function(z){ return z===nodeId||descOf[nodeId][z]; });\n          if(!zHasDesc) return true;\n        } else if(Z.indexOf(nodeId)>=0) return true;\n      }\n      return false;\n    }\n    function validSet(Z){\n      if(Z.some(function(z){ return descX[z]; })) return false;\n      return backdoor.every(function(p){ return blocked(p,Z); });\n    }\n    const openPaths=backdoor.filter(function(p){ return !blocked(p,[]); });\n    const openEdges={};\n    openPaths.forEach(function(p){ p.forEach(function(st){ const a=Math.min(st.mid,st.to), b2=Math.max(st.mid,st.to); openEdges[a+'-'+b2]=1; }); });\n    dir.forEach(function(d,i){\n      const e=g.edges[i], key=Math.min(e.u,e.v)+'-'+Math.max(e.u,e.v);\n      arrow(byId[d[0]],byId[d[1]], openEdges[key]?'var(--pink)':'var(--line)', openEdges[key]?3:2);\n    });\n    g.nodes.forEach(node);\n    // minimal admissible set (exhaustive over non-X/Y non-descendants)\n    const cand=g.nodes.map(function(n){return n.id;}).filter(function(id){ return id!==0&&id!==1&&!descX[id]; });\n    var best=null;\n    for(var mask=0;mask<(1<<cand.length);mask++){\n      const Z=cand.filter(function(_,i2){ return mask&(1<<i2); });\n      if(validSet(Z)){ if(best===null||Z.length<best.length) best=Z; }\n    }\n    const hazards=(validSet([]))?cand.filter(function(c){ return !validSet([c]); }):[];\n    if(overflow){\n      out.innerHTML='too many paths to certify an adjustment set \\u2014 remove some edges';\n      return;\n    }\n    var msg='backdoor paths: <b>'+backdoor.length+'</b> ('+openPaths.length+' open)';\n    if(backdoor.length===0){\n      msg+=' \\u00b7 <span class=\"ok\">no backdoor path \\u2014 p(y | do(x)) = p(y | x), nothing to adjust</span>';\n    } else if(openPaths.length>0){\n      msg+=' \\u00b7 <span class=\"bad\">confounded</span> \\u00b7 minimal admissible set: '+(best&&best.length?('adjust for <b>{'+best.join(', ')+'}</b> (node #)'):(best?'<b>\\u2205</b>':'<b>none exists</b>'));\n    } else {\n      msg+=' \\u00b7 <span class=\"ok\">every backdoor path is blocked by an unobserved collider \\u2014 the admissible set is \\u2205</span>';\n      if(hazards.length) msg+=' \\u00b7 <span class=\"bad\">careful: adjusting for node '+hazards.join(' or ')+' would OPEN a path (M-bias)</span>';\n    }\n    out.innerHTML=msg;\n  }\n"
+            "widgetId": "w-cause-paths",
+            "title": "Close the back doors",
+            "hint": "tap the dots whose values are known",
+            "figure": "paths"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-backdoor-dag"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>A <strong>back door</strong> is a path between $X$ and $Y$ that begins with an arrow <em>into</em> $X$. For a path we ignore the directions of its other arrows. A dot in its middle where two arrows of the path meet, $\\to C\\leftarrow$, is called a <strong>collider</strong>. A path is <strong>closed</strong> by a set $S$ of known variables in two cases:</p>\n<ul>\n<li>a dot of $S$ lies in its middle and is not a collider of the path, or</li>\n<li>it has a collider that is not in $S$, and nothing in $S$ can be reached from it along the arrows.</li>\n</ul>\n<p>Otherwise it is <strong>open</strong>. Why are colliders different? Throw two dice. They know nothing of each other. But if somebody tells you that the sum is $8$, then the first number tells you the second one. To know a common result connects its causes.</p>\n<div class=\"ok\"><strong>Theorem (J. Pearl 1993).</strong> Suppose that no variable of $S$ can be reached from $X$ along the arrows, and that $S$ closes all back doors from $X$ to $Y$. Then <p style=\"text-align:center\">$\\displaystyle p(y\\mid\\mathrm{do}(X=x))=\\sum_sp(y\\mid x,s)\\,p(s),$</p> if $p(x\\mid s)\\gt0$ for all $s$ that occur.</div>\n<p><strong>Idea of the proof.</strong> Setting $X$ does not change anything that is not behind $X$, so $S$ keeps its distribution $p(s)$. And if $s$ is known, all connections between $X$ and $Y$ go along the arrows out of $X$. So for given $s$ it makes no difference whether we see $X=x$ or set it. $\\square$</p>\n<p>The set of all parents of $X$ always satisfies the condition, if $Y$ is not among them. In the figure one can take $\\{A,C\\}$ or $\\{B,C\\}$. Nobody should add $M$: it lies on the way from $X$ to $Y$, and to hold it fixed removes a part of the effect.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability &amp; Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#estimation\">Causal inference</a> · Estimating causal effects</div>\n    <div><a href=\"./causal-inference.html#do-calculus\">Causal inference</a> · Identification &amp; do-calculus</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -279,7 +187,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability &amp; Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./causal-inference.html#estimation\">Causal inference</a> · Estimating causal effects</div>\n    <div><a href=\"./causal-inference.html#do-calculus\">Causal inference</a> · Identification &amp; do-calculus</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -288,44 +216,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"do-calculus\">\n<h2>4. Identification &amp; do-calculus</h2>\n<p>The backdoor formula needs an admissible set you can actually measure. When the confounder is <strong>unobserved</strong>, no backdoor adjustment exists — yet the effect may <em>still</em> be computable from data. The general question is <strong>identification</strong>: can $p\\big(y \\mid \\operatorname{do}(x)\\big)$ be rewritten using only the observational distribution $p$? If yes, passive data suffices; if no, you genuinely need an experiment or extra assumptions.</p>\n\n<h3>The three rules</h3>\n<p>Pearl's <strong>do-calculus</strong> is a complete proof system for this. Writing $G_{\\overline{X}}$ for the graph with arrows <em>into</em> $X$ removed and $G_{\\underline{X}}$ for arrows <em>out of</em> $X$ removed, the three rules let you manipulate expressions with $\\operatorname{do}$ terms:</p>\n<ul>\n<li><strong>Rule 1 (insert/delete observations):</strong> $p(y \\mid \\operatorname{do}(x), z, w) = p(y \\mid \\operatorname{do}(x), w)$ when $Y$ and $Z$ are d-separated by $X,W$ in $G_{\\overline{X}}$.</li>\n<li><strong>Rule 2 (action/observation exchange):</strong> a $\\operatorname{do}(z)$ may be downgraded to a mere observation $z$ when $Y$ and $Z$ are d-separated by $X,W$ in $G_{\\overline{X}\\underline{Z}}$.</li>\n<li><strong>Rule 3 (insert/delete actions):</strong> a $\\operatorname{do}(z)$ may be dropped when $Y$ and $Z$ are d-separated by $X,W$ in the suitably mutilated graph (no remaining causal path from $Z$ to $Y$).</li>\n</ul>\n<p>The deep result (<strong>Shpitser–Pearl completeness</strong>): if an effect is identifiable, repeated application of these rules will reduce it to a $\\operatorname{do}$-free expression; if no such reduction exists, the effect is <em>provably non-identifiable</em> (the \"bow arc\" — an unobserved confounder sitting directly across $X\\to Y$ with no mediator — is the canonical unidentifiable case).</p>\n\n<h3>The front-door criterion</h3>\n<p>The signature payoff is the <strong>front-door criterion</strong>. Suppose $X\\to M\\to Y$ with an <em>unobserved</em> confounder $U$ feeding both $X$ and $Y$. The backdoor $X\\leftarrow U\\rightarrow Y$ cannot be blocked — $U$ is unmeasured. But if the mediator $M$ intercepts all of $X$'s effect on $Y$ and has no unblocked backdoor of its own, do-calculus identifies the effect through $M$:</p>\n<p style=\"text-align:center\">$p\\big(y \\mid \\operatorname{do}(x)\\big) \\;=\\; \\sum_m p\\big(m \\mid x\\big)\\,\\sum_{x'} p\\big(y \\mid m, x'\\big)\\,p\\big(x'\\big).$</p>\n<p>Read it as two identifiable hops chained together: $X\\to M$ has no backdoor (so $p(m \\mid x)$ is already causal), and the effect of $M$ on $Y$ is identified by adjusting for $X$ (the inner sum over $x'$).</p>\n\n<div class=\"note\"><strong>Worked mini-example — smoking → tar → cancer.</strong> Let $X$ = smoking, $M$ = tar deposits in the lungs, $Y$ = cancer, with an unobserved genetic confounder $U$ that affects both the urge to smoke and cancer risk. We cannot adjust for $U$. But tar is (assume) caused only by smoking and causes cancer only through itself: $X\\to M\\to Y$. The front-door formula $\\sum_m p(m \\mid x)\\sum_{x'} p(y \\mid m,x')\\,p(x')$ recovers the causal effect of smoking on cancer purely from observed smoking, tar, and cancer frequencies — no measurement of the genetic confounder required.</div>\n\n<p>Tune the front-door example below: vary how strongly the unobserved confounder corrupts the naive association, and watch the front-door estimate stay locked on the true causal effect while the naive correlation drifts.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-frontdoor",
-            "svgId": "fd-svg",
-            "outputId": "fd-out",
-            "title": "Front-door: identify through the mediator",
-            "hint": "the unobserved U corrupts the naive estimate; the front-door formula is immune",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "The smoking-tar-cancer front-door graph with an unobserved confounder U; a slider varies the confounding and compares the naive association, the front-door estimate, and the true causal effect",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "fd-u",
-                "outId": "fd-u-lbl",
-                "label": "unobserved confounding $U$ (corrupts the naive estimate):",
-                "min": 0,
-                "max": 0.45,
-                "step": 0.05,
-                "init": 0.3
-              }
-            ],
-            "bodyScript": "  const svg=$('#fd-svg'), out=$('#fd-out'), u=$('#fd-u'), uL=$('#fd-u-lbl');\n  const W=640,H=320;\n  // Front-door model X -> M -> Y, with unobserved U -> X and U -> Y.  All binary, U binary 50/50.\n  // Mechanisms (the causal truth, fixed):\n  //   P(M=1 | X) = 0.15 + 0.70*X     (smoking strongly produces tar; NOT affected by U)\n  //   P(Y=1 | M,U) = 0.10 + 0.55*M + g*U   (tar causes cancer; U also raises cancer)\n  //   P(X=1 | U) = 0.5 - k + 2k*U    where k = confounding slider (U raises urge to smoke)\n  function pMgivenX(x){ return 0.15 + 0.70*x; }\n  function pYgivenMU(m,uu,g){ return 0.10 + 0.55*m + g*uu; }\n  function pXgivenU(uu,k){ return 0.5 - k + 2*k*uu; }\n  function compute(){\n    const k=+u.value; const g=k; // tie U's outcome effect to its strength for a clean single knob\n    // ---- build the full observational table over (U,X,M,Y), U uniform ----\n    // we need observational P(x'), P(m|x), P(y|m,x') for the front-door formula, which use NO U.\n    // marginal P(X=x') = Σ_u P(x'|u)·0.5\n    // do it explicitly: P(X=1)=0.5*P(X1|U1)+0.5*P(X1|U0)\n    const pX1 = 0.5*pXgivenU(1,k) + 0.5*pXgivenU(0,k); const pX0=1-pX1;\n    // P(M=1 | X=x') = pMgivenX(x') (M independent of U given X)\n    // P(Y=1 | M=m, X=x') = Σ_u P(Y1|m,u)·P(u | M=m,X=x'); since M⟂U|X and U⟂M, P(u|M,X)=P(u|X)\n    function pUgivenX(uu,xp){ const num=(uu? pXgivenU(1,k):pXgivenU(0,k))*0.5; const den=(xp? pX1:pX0); // careful: this is P(u|X=1)\n      // recompute properly for X=xp\n      const pXgU1 = pXgivenU(1,k), pXgU0=pXgivenU(0,k);\n      const joint1 = (xp? pXgU1 : 1-pXgU1)*0.5; // U=1\n      const joint0 = (xp? pXgU0 : 1-pXgU0)*0.5; // U=0\n      const Z=joint1+joint0; return uu? joint1/Z : joint0/Z;\n    }\n    function pY1givenMX(m,xp){ return pYgivenMU(m,1,g)*pUgivenX(1,xp) + pYgivenMU(m,0,g)*pUgivenX(0,xp); }\n    // ---- front-door estimate of P(Y=1 | do(X=1)) and do(X=0) ----\n    function frontdoor(xset){ let s=0; for(let m=0;m<2;m++){ const pm=(m? pMgivenX(xset):1-pMgivenX(xset)); let inner=0; for(let xp=0;xp<2;xp++){ inner += pY1givenMX(m,xp)*(xp? pX1:pX0); } s += pm*inner; } return s; }\n    const fdEffect = frontdoor(1) - frontdoor(0);\n    // ---- the TRUE causal effect from the mechanisms: P(Y=1|do X) = Σ_m P(m|x) Σ_u P(Y1|m,u)·0.5 ----\n    function truth(xset){ let s=0; for(let m=0;m<2;m++){ const pm=(m? pMgivenX(xset):1-pMgivenX(xset)); let yy=0; for(let uu=0;uu<2;uu++) yy += pYgivenMU(m,uu,g)*0.5; s += pm*yy; } return s; }\n    const trueEffect = truth(1)-truth(0);\n    // ---- naive observational association P(Y=1|X=1)-P(Y=1|X=0) ----\n    function pY1givenX(xset){ let s=0; for(let uu=0;uu<2;uu++){ const pu_x = pUgivenX(uu,xset); let ym=0; for(let m=0;m<2;m++){ const pm=(m? pMgivenX(xset):1-pMgivenX(xset)); ym += pm*pYgivenMU(m,uu,g); } s += pu_x*ym; } return s; }\n    const naive = pY1givenX(1)-pY1givenX(0);\n    return {fdEffect,trueEffect,naive,k};\n  }\n  function render(){\n    svg.innerHTML='';\n    uL.textContent='U = '+(+u.value).toFixed(2);\n    const r=compute();\n    const Xn=[120,150], Mn=[320,150], Yn=[520,150], Un=[320,50];\n    drawArrow(svg, Xn, Mn, {color:'var(--yellow)', markerId:'arr-fd', width:2.4});\n    drawArrow(svg, Mn, Yn, {color:'var(--yellow)', markerId:'arr-fd', width:2.4});\n    drawArrow(svg, Un, Xn, {color:'var(--pink)', markerId:'arr-fd-u', width:2, dash:'5 4'});\n    drawArrow(svg, Un, Yn, {color:'var(--pink)', markerId:'arr-fd-u', width:2, dash:'5 4'});\n    drawNode(svg, Xn[0],Xn[1],'X',{r:24,fill:'var(--panel2)',stroke:'var(--cyan)'});\n    drawNode(svg, Mn[0],Mn[1],'M',{r:24,fill:'var(--panel2)',stroke:'var(--green)'});\n    drawNode(svg, Yn[0],Yn[1],'Y',{r:24,fill:'var(--panel2)',stroke:'var(--yellow)'});\n    drawNode(svg, Un[0],Un[1],'U',{r:22,fill:'var(--panel)',stroke:'var(--pink)'});\n    function cap(x,y,t,c){ const e=SVG('text',{x,y,'text-anchor':'middle','font-size':12,fill:c||'var(--mute)'}); e.textContent=t; svg.appendChild(e); }\n    cap(Xn[0],Xn[1]+42,'smoking'); cap(Mn[0],Mn[1]+42,'tar'); cap(Yn[0],Yn[1]+42,'cancer'); cap(Un[0]+90,Un[1],'U: unobserved (genes)','var(--pink)');\n    // bars\n    function bar(x,label,val,col){ const bw=120, baseY=290, full=110; svg.appendChild(SVG('rect',{x,y:baseY-full,width:bw,height:full,rx:4,fill:'var(--panel2)'})); svg.appendChild(SVG('rect',{x,y:baseY-full*Math.max(0,val)/0.45,width:bw,height:full*Math.max(0,val)/0.45,rx:4,fill:col,opacity:0.9})); const t=SVG('text',{x:x+bw/2,y:baseY+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=label; svg.appendChild(t); const v=SVG('text',{x:x+bw/2,y:baseY-full*Math.max(0,val)/0.45-6,'text-anchor':'middle','font-size':12,fill:col}); v.textContent=val.toFixed(3); svg.appendChild(v); }\n    bar(120,'naive assoc.', r.naive, r.naive>r.trueEffect+0.005?'var(--pink)':'var(--cyan)');\n    bar(270,'front-door', r.fdEffect, 'var(--green)');\n    bar(420,'true effect', r.trueEffect, 'var(--yellow)');\n    out.textContent =\n      'front-door:  P(Y=1 | do(X=1)) − P(Y=1 | do(X=0)),  identified WITHOUT measuring U:\\n'+\n      '   Σ_m P(m | x) · Σ_{x\\u2032} P(y | m, x\\u2032) · P(x\\u2032)\\n'+\n      'naive association  P(Y=1|X=1) − P(Y=1|X=0) = '+r.naive.toFixed(3)+'   ← inflated by the unobserved U\\n'+\n      'front-door estimate                          = '+r.fdEffect.toFixed(3)+'\\n'+\n      'true causal effect (from the mechanisms)     = '+r.trueEffect.toFixed(3)+'\\n'+\n      (Math.abs(r.fdEffect-r.trueEffect)<1e-3\n        ? 'front-door matches the truth exactly — and stays put as U grows, while the naive association drifts up with the confounding.'\n        : 'front-door tracks the truth; the gap to the naive association is the confounding bias U injects.');\n  }\n  u.addEventListener('input',render);\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-frontdoor"
+          "html": "<section id=\"do-calculus\">\n<h2>4. When the cause is hidden</h2>\n<p>Now nobody can measure the common cause $U$. The back door stays open. But suppose that $X$ acts on $Y$ only through a variable $M$ that we can measure. Is this enough?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cause-planes",
+          "params": {
+            "widgetId": "w-cause-door",
+            "title": "Through the front door",
+            "hint": "choose the strength of the hidden cause, and add a direct arrow",
+            "figure": "door",
+            "controls": "<div class=\"row\"><label for=\"do-c\">$U\\to Y$</label><input id=\"do-c\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"8\" aria-label=\"The strength with which U acts on Y, from -1 to 1\"><span id=\"do-c-v\" class=\"small\"></span></div><div class=\"row\" id=\"do-d\" role=\"group\" aria-label=\"Is there a direct arrow from X to Y?\"><span class=\"small\">direct arrow</span><button type=\"button\" data-v=\"0\">none</button><button type=\"button\" data-v=\"0.4\">$X\\to Y$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (front door, J. Pearl 1995).</strong> Let the arrows be $U\\to X$, $U\\to Y$, $X\\to M$ and $M\\to Y$, and nothing else. If all combinations of $x$ and $m$ occur, then <p style=\"text-align:center\">$\\displaystyle p(y\\mid\\mathrm{do}(X=x))=\\sum_mp(m\\mid x)\\sum_{x'}p(y\\mid x',m)\\,p(x').$</p> The hidden $U$ does not appear.</div>\n<p><strong>Proof.</strong> By section 2 $p(y\\mid\\mathrm{do}(x))=\\sum_{u,m}p(u)\\,p(m\\mid x)\\,p(y\\mid m,u)$. So we need $\\sum_up(u)\\,p(y\\mid m,u)$ for each $m$. Now <p style=\"text-align:center\">$\\displaystyle p(y\\mid x',m)=\\sum_up(u\\mid x',m)\\,p(y\\mid m,u)=\\sum_up(u\\mid x')\\,p(y\\mid m,u).$</p> In the first step we used that $Y$ is made from $M$ and $U$ only. In the second one we used that $M$ is made from $X$ and a random number of its own, so for given $x'$ it says nothing about $U$. We multiply by $p(x')$ and add over $x'$. Since $\\sum_{x'}p(u\\mid x')\\,p(x')=p(u)$, we get $\\sum_up(u)\\,p(y\\mid m,u)$. $\\square$</p>\n<p>In words: the step from $X$ to $M$ has no back door. The step from $M$ to $Y$ has one, but we can close it with $X$. Then we join the two steps.</p>\n<p><strong>Example.</strong> In the figure $M$ grows by $0.8$ if $X$ grows by $1$, and $Y$ grows by $0.5$ if $M$ grows by $1$. So the effect is $0.8\\cdot0.5=0.4$.</p>\n<h3>Can one always compute the effect?</h3>\n<p>No. If a hidden $U$ acts on $X$ and $Y$, $X$ acts directly on $Y$, and nothing else is measured, then there are models with the same data and different effects. Section 1 has already shown such a case: machines $2$ and $3$.</p>\n<div class=\"ok\"><strong>Definition.</strong> The effect of $X$ on $Y$ is <strong>identifiable</strong> for a drawing if all causal models with this drawing and the same probabilities of the measured variables have the same $p(y\\mid\\mathrm{do}(X=x))$. Here we consider only models in which all combinations of the measured values have a positive probability.</div>\n<p>Pearl found three rules that change a formula with $\\mathrm{do}$ into another one. In their simplest form they say:</p>\n<ol>\n<li>If $Z$ and $Y$ are separated in the drawing without the arrows into $X$, for given $X$, then $p(y\\mid\\mathrm{do}(x),z)=p(y\\mid\\mathrm{do}(x))$. One may forget $z$.</li>\n<li>If all back doors from $X$ to $Y$ are closed, then $p(y\\mid\\mathrm{do}(x))=p(y\\mid x)$. Seeing is as good as doing.</li>\n<li>If no way along the arrows leads from $X$ to $Y$, then $p(y\\mid\\mathrm{do}(x))=p(y)$. The action has no effect.</li>\n</ol>\n<p>“Separated” means that all paths are closed. In the full rules further variables can be known or set. In 2006 I. Shpitser and J. Pearl, and independently Y. Huang and M. Valtorta, proved that these rules are enough. If an effect is identifiable, one can find the formula with them, and a computer can do this for each drawing.</p>\n<p>But the drawing itself must come from knowledge about the world. In the figure the direct arrow makes the formula wrong, and the data do not warn us.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -334,7 +252,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -343,32 +265,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"counterfactuals\">\n<h2>5. Counterfactuals</h2>\n<p>The top rung is <em>imagining</em>: \"this patient took the drug and recovered — would they have recovered <em>anyway</em>, without it?\" This is a <strong>counterfactual</strong>, written $Y_{x'}$, a statement about a world that did not happen, conditioned on the world that did. Interventions cannot answer it: $\\operatorname{do}(X=x')$ gives a <em>population</em> distribution, averaged over a fresh draw of the noise, whereas a counterfactual is about <em>this</em> unit, whose hidden circumstances we partly learn from the facts.</p>\n\n<h3>Abduction – action – prediction</h3>\n<p>An SCM computes counterfactuals in three steps:</p>\n<ol>\n<li><strong>Abduction.</strong> Use the observed evidence $E$ to update the distribution of the exogenous noise: $p(U) \\rightarrow p(U \\mid E)$. This is where the individual enters — the noise encodes everything idiosyncratic about this unit.</li>\n<li><strong>Action.</strong> Apply $\\operatorname{do}(X=x')$ to the model: replace $X$'s equation with the constant $x'$, keeping the updated noise.</li>\n<li><strong>Prediction.</strong> Compute $Y$ in the modified model under $p(U \\mid E)$. The result is $Y_{x'} \\mid E$.</li>\n</ol>\n\n<h3>Potential outcomes</h3>\n<p>The <strong>Neyman–Rubin</strong> framework writes the same content as a pair of <strong>potential outcomes</strong> $\\{Y_0, Y_1\\}$ for each unit — what would happen under control and under treatment. Only one is ever observed (the \"fundamental problem of causal inference\"), linked to data by <strong>consistency</strong>:</p>\n<p style=\"text-align:center\">$Y \\;=\\; Y_X \\qquad\\text{(the observed outcome is the potential outcome under the treatment actually received).}$</p>\n<p>The two languages are equivalent: $Y_x$ is exactly the prediction output of abduction–action–prediction with $\\operatorname{do}(X=x)$, and consistency is the prediction step run at the <em>factual</em> treatment.</p>\n\n<div class=\"note\"><strong>Worked mini-example — a linear SCM, 3 steps.</strong> Take $Y := 2X + U_Y$ with the noise $U_Y$ unknown a priori. We observe a unit with $X=1$ and $Y=5$.\n<br><strong>Abduction:</strong> from $5 = 2\\cdot 1 + U_Y$ we infer $U_Y = 3$ for this unit (the evidence pins the noise exactly in this deterministic case).\n<br><strong>Action:</strong> ask the counterfactual $X' = 0$, i.e. $\\operatorname{do}(X=0)$, holding $U_Y = 3$.\n<br><strong>Prediction:</strong> $Y_{0} = 2\\cdot 0 + 3 = 3$. So <em>this</em> unit would have had $Y=3$ had it not been treated — the individual treatment effect is $5 - 3 = 2 = b$. Note we did <em>not</em> redraw the noise; that is what makes it a statement about this unit, not the population.</div>\n\n<p>When the noise is not pinned down, the answer is a probability. Below, each of 20 people carries both potential outcomes, and that pair is their $U$. Abduction keeps only the people who fit the evidence. The hidden mix can change while the results of the randomised trial stay the same.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-cf",
-            "title": "Would they have recovered anyway?",
-            "hint": "change the hidden mix: the trial never notices, but does the counterfactual?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"cf-ev\">evidence: this person was</label>\n    <select id=\"cf-ev\"><option value=\"11\">treated, and recovered</option><option value=\"10\">treated, and did not recover</option><option value=\"01\">untreated, and recovered</option><option value=\"00\">untreated, and did not recover</option></select>\n  </div>\n  <div class=\"row\"><label for=\"cf-a\">people who recover either way: <output id=\"cf-av\">3</output></label><input id=\"cf-a\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"3\"></div>\n  <svg id=\"cf-svg\" viewBox=\"0 0 700 190\" width=\"700\" height=\"190\"><title>Twenty people as columns, each with an outcome without the drug and an outcome with it; people who do not fit the evidence are faded</title></svg>\n  <div class=\"readout\" id=\"cf-out\"></div>\n  <div id=\"cf-teach\"></div>"
-              }
-            ],
-            "sectionComment": "§5 Counterfactuals: abduction as striking out the people who do not fit",
-            "bodyScript": "  const svg = $('#cf-svg'), out = $('#cf-out'), ev = $('#cf-ev'), aS = $('#cf-a');\n  if(!svg) return;\n  // Each person is a pair [Y₀, Y₁]. 12 of 20 recover with the drug and 8 of 20 without it, for every a.\n  const people = a => [[1,1,a],[0,1,12 - a],[1,0,8 - a],[0,0,a]].flatMap(([u,t,n])=>Array.from({length:n},()=>[u,t]));\n  const st = () => { const a = +aS.value, x = +ev.value[0], y = +ev.value[1], all = people(a), fit = all.filter(p=>p[x] === y);\n    return {a,x,y,all,fit:fit.length,yes:fit.filter(p=>p[1 - x] === 1).length}; };\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'font-size':14,...o}); t.textContent = s; svg.appendChild(t); }\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const s = st(); $('#cf-av').textContent = s.a;\n    ['without the drug','with the drug'].forEach((lab,w)=>{\n      const y = 52 + w*56;\n      if(w === s.x) svg.appendChild(SVG('rect',{x:4,y:y - 24,width:692,height:48,rx:8,fill:'var(--tint-neutral)',stroke:'var(--line)'}));\n      text(14,y - 2,lab,{'font-weight':700}); text(14,y + 15,w === s.x ? 'what happened' : 'the other world',{'font-size':12,fill:'var(--mute)'});\n      s.all.forEach((p,i)=>{ const on = p[s.x] === s.y;\n        svg.appendChild(SVG('circle',{cx:150 + i*28,cy:y,r:9,fill:p[w] ? 'var(--green)' : 'none',stroke:p[w] ? 'var(--green)' : 'var(--pink)','stroke-width':2.5,opacity:on ? 1 : 0.15})); });\n    });\n    svg.appendChild(SVG('circle',{cx:158,cy:166,r:7,fill:'var(--green)'})); text(172,171,'recovers',{fill:'var(--mute)'});\n    svg.appendChild(SVG('circle',{cx:258,cy:166,r:7,fill:'none',stroke:'var(--pink)','stroke-width':2.5})); text(272,171,'does not',{fill:'var(--mute)'});\n    text(360,171,'faded: ruled out by the evidence',{fill:'var(--mute)'});\n    setMathHTML(out,'Trial: $P(Y_1=1)=\\\\tfrac{12}{20}$, $P(Y_0=1)=\\\\tfrac{8}{20}$. This person: $P(Y_{' + (1 - s.x) + '}=1\\\\mid X=' + s.x + ',Y=' + s.y + ')=\\\\tfrac{' + s.yes + '}{' + s.fit + '}$.');\n  }\n  const is11 = s => s.x === 1 && s.y === 1 ? '' : 'the evidence should be “treated, and recovered”.';\n  const goals = MVTeach.targets('#cf-teach',{ state:st, targets:[\n    { goal:'A treated person recovered. Make it a coin flip whether they would have recovered anyway.', check:s=>is11(s) || (2*s.yes === s.fit ? true : 'of the ' + s.fit + ' who fit, ' + s.yes + ' recover without the drug.'), hint:'Count the unfaded columns, then the green dots in their top row.', why:'Twelve people fit, and six of them recover either way.' },\n    { goal:'Arrange that the drug harms nobody.', check:s=>s.a === 8 ? true : (8 - s.a) + ' would recover only without the drug.', hint:'Look for columns that are green above and hollow below.', why:'The trial results are the same as with $8$ people harmed. A trial alone does not settle this.' },\n    { goal:'A treated person recovered. Make it certain that they would have recovered anyway.', impossible:true, check:s=>is11(s) || (s.yes === s.fit ? true : s.yes + ' of ' + s.fit + ' is not certain.'), why:'At most $8$ people recover without the drug, and $12$ fit the evidence. So the trial bounds the answer by $\\\\tfrac{8}{12}$, though it does not fix it.' }\n  ]});\n  const change = () => { goals.update(); draw(); };\n  ev.addEventListener('change',change); aS.addEventListener('input',change); draw();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cf"
+          "html": "<section id=\"counterfactuals\">\n<h2>5. What would have been?</h2>\n<p>In a trial $70$ of $100$ people recover with a drug, and in another equal group $50$ of $100$ without it. Mr. Berg took the drug and recovered. Would he have recovered without it, too? How probable is it that he owes it to the drug?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "cause-planes",
+          "params": {
+            "widgetId": "w-cause-types",
+            "title": "Four types behind one trial",
+            "hint": "choose how many people are harmed by the drug, and the person",
+            "figure": "types",
+            "controls": "<div class=\"row\"><label for=\"ty-r\">harmed</label><input id=\"ty-r\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The number of people whom the drug harms, from 0 to 30\"><span id=\"ty-r-v\" class=\"small\"></span></div><div class=\"row\" id=\"ty-q\" role=\"group\" aria-label=\"Which person do we ask about?\"><span class=\"small\">the person</span><button type=\"button\" data-v=\"yes\">drug, recovered</button><button type=\"button\" data-v=\"no\">no drug, not recovered</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We cannot see it. For each person one of the two results stays unknown forever.</p>\n<div class=\"ok\"><strong>Definition.</strong> $Y_1$ is the result that a person would have with the treatment, and $Y_0$ the result without it. They are called <strong>potential results</strong>. The result that we see is $Y=Y_1$ for a treated person and $Y=Y_0$ for an untreated one.</div>\n<p>In a causal model with fixed random numbers $U$ everything is determined, and $Y_x$ is the result after setting $X=x$ with <em>the same</em> $U$. So one computes in three steps:</p>\n<ol>\n<li><strong>Look back.</strong> What does the observation tell us about the $U$ of this person?</li>\n<li><strong>Act.</strong> Replace the rule for $X$.</li>\n<li><strong>Compute</strong> the new result with the same $U$.</li>\n</ol>\n<p><strong>Example.</strong> Let $Y:=2X+U$. We see $X=1$ and $Y=5$. So $U=3$ for this person. With $X=0$ the result would have been $Y=3$.</p>\n<p>In the example of the trial the model is not known so exactly. Then only limits remain.</p>\n<div class=\"ok\"><strong>Theorem.</strong> In a large trial with a coin let the share $p_1\\gt0$ recover with the drug and the share $p_0$ without it. Consider a person with the drug who recovered, and the chance that this person would not have recovered without it. This chance lies between <p style=\"text-align:center\">$\\displaystyle \\frac{\\max(0,\\,p_1-p_0)}{p_1}\\qquad\\text{and}\\qquad\\frac{\\min(p_1,\\,1-p_0)}{p_1},$</p> and each value between them fits the trial.</div>\n<p><strong>Proof.</strong> Let $h$ be the share of the helped people ($Y_1$ good, $Y_0$ bad) and $r$ the share of the harmed ones. Always good are $p_1-h$. The trial says that $p_0=(p_1-h)+r$. So $h=p_1-p_0+r$. All four shares must be at least $0$. From $r\\ge0$ we get $h\\ge p_1-p_0$, and from “never” $=1-p_1-r=1-p_0-h\\ge0$ we get $h\\le1-p_0$. Also $0\\le h\\le p_1$. Each $h$ within these limits is possible. Among the people who recover with the drug the share $\\frac h{p_1}$ is of this type, and since a coin decided, this is the chance for our person. $\\square$</p>\n<p>For Mr. Berg the chance lies between $\\frac{20}{70}\\approx29\\,\\%$ and $\\frac{50}{70}\\approx71\\,\\%$. If we know that the drug never harms anybody, it is exactly $\\frac{20}{70}$. So even a perfect trial does not answer all questions. In a court this can be important.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -377,7 +301,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -386,63 +314,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"estimation\">\n<h2>6. Estimating causal effects</h2>\n<p>So far the laws have been exact. In practice we have a finite sample and must <em>estimate</em>. The headline target is the <strong>average treatment effect</strong> (ATE), the population contrast of potential outcomes:</p>\n<p style=\"text-align:center\">$\\tau \\;=\\; \\mathbb{E}\\big[Y_1\\big] - \\mathbb{E}\\big[Y_0\\big].$</p>\n<p>The naive plug-in $\\widehat{\\mathbb{E}}[Y \\mid X{=}1] - \\widehat{\\mathbb{E}}[Y \\mid X{=}0]$ estimates $\\tau$ only when treatment is unconfounded. What licenses estimation in general are two <a href=\"./mathematical-statistics.html#estimators\">assumptions</a>:</p>\n<ul>\n<li><strong>Ignorability</strong> (no unobserved confounding): $\\{Y_0, Y_1\\} \\perp X \\mid Z$. Within a stratum of the covariates $Z$, treatment is as-good-as-random with respect to the potential outcomes.</li>\n<li><strong>Positivity / overlap:</strong> $0 \\,<\\, e(z) \\,<\\, 1$ for the <strong>propensity score</strong> $e(z) = P(X{=}1 \\mid Z{=}z)$. Every covariate profile has some chance of either arm, so no comparison is pure extrapolation.</li>\n</ul>\n<p>Under both, $\\tau$ is identified, and the two workhorses are:</p>\n<p style=\"text-align:center\">adjustment: $\\;\\widehat{\\tau} = \\dfrac1n\\sum_z \\big[\\widehat{\\mathbb{E}}[Y \\mid 1,z] - \\widehat{\\mathbb{E}}[Y \\mid 0,z]\\big]\\widehat{p}(z), \\qquad$ IPW: $\\;\\widehat{\\mathbb{E}}[Y_1] = \\dfrac1n\\sum_{i} \\dfrac{X_i\\,Y_i}{e(Z_i)}.$</p>\n<p>The <strong>inverse-propensity</strong> estimator upweights treated units that were <em>unlikely</em> to be treated, manufacturing a pseudo-population in which $X \\perp Z$. <strong>Doubly-robust</strong> estimators combine an outcome model with IPW and stay consistent if <em>either</em> model is right. A <strong>randomized experiment</strong> sidesteps all of this: randomization forces ignorability by design with $Z$ empty and $e(z) \\equiv \\tfrac12$, which is why the RCT is the gold standard.</p>\n\n<div class=\"note\"><strong>Worked mini-example — the bias adjustment removes.</strong> Suppose high-$Z$ units recover more <em>and</em> are treated more. The naive contrast credits the treatment with the recovery that $Z$ would have delivered anyway — a positive bias. Stratifying on $Z$ (adjustment) or reweighting by $1/e(Z)$ (IPW) strips that bias out: each treated high-$Z$ unit, being over-represented, is shrunk back toward the population mix, and the estimate converges to the true $\\tau$.</div>\n\n<p>Draw samples from a confounded population below and compare the naive difference-in-means against the adjustment / IPW estimators — watch the bias the naive estimate carries and the adjusted estimates remove.</p>\n\n"
+          "html": "<section id=\"estimation\">\n<h2>6. From formulas to data</h2>\n<p>Forty hospitals study the drug of section 3. Its true effect is $+0.15$. Some hospitals have many patients, some only a few. Does a large number of patients protect them from a wrong answer?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "cause-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-ate",
-            "svgId": "ate-svg",
-            "outputId": "ate-out",
-            "title": "Estimating the ATE: naive vs adjustment vs IPW",
-            "hint": "stronger confounding ⇒ bigger naive bias; adjustment and IPW stay near the truth",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Bars comparing the true ATE, the naive difference in means, the covariate-adjusted estimate, and the inverse-propensity-weighted estimate as confounding strength and sample size vary",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "ate-conf",
-                "outId": "ate-conf-lbl",
-                "label": "confounding strength (how much $Z$ drives treatment):",
-                "min": 0,
-                "max": 0.45,
-                "step": 0.05,
-                "init": 0.35
-              },
-              {
-                "id": "ate-n",
-                "outId": "ate-n-lbl",
-                "label": "sample size $n$:",
-                "min": 200,
-                "max": 4000,
-                "step": 200,
-                "init": 2000
-              }
-            ],
-            "buttons": [
-              {
-                "id": "ate-draw",
-                "label": "draw a new sample"
-              }
-            ],
-            "bodyScript": "  const svg=$('#ate-svg'), out=$('#ate-out'), conf=$('#ate-conf'), confL=$('#ate-conf-lbl'), nsl=$('#ate-n'), nL=$('#ate-n-lbl'), bDraw=$('#ate-draw');\n  const W=640,H=300;\n  // Confounded binary model. Z ~ Bernoulli(0.5). e(z)=P(X=1|z)=0.5 + s·(2z-1) (high-Z treated more).\n  // P(Y=1 | X,Z) = 0.30 + TAU*X + 0.30*Z, with the TRUE per-unit effect TAU = 0.20 (constant).\n  const TAU=0.20;\n  let seed=24681; function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }\n  function eZ(z){ const s=+conf.value; return 0.5 + s*(2*z-1); }\n  function pY1(x,z){ return 0.30 + TAU*x + 0.30*z; }\n  function draw(){\n    const n=Math.round(+nsl.value); const s=+conf.value;\n    // accumulators for the three estimators\n    let sumYt=0,nt=0, sumYc=0,nc=0;                 // naive diff-in-means\n    const strat={0:{yt:0,nt:0,yc:0,nc:0,n:0}, 1:{yt:0,nt:0,yc:0,nc:0,n:0}}; // adjustment\n    let ipw1=0, ipw0=0;                              // IPW sums (Σ X Y/e + Σ (1-X)Y/(1-e))\n    for(let i=0;i<n;i++){\n      const z = rnd()<0.5?1:0;\n      const x = rnd()<eZ(z)?1:0;\n      const y = rnd()<pY1(x,z)?1:0;\n      if(x){ sumYt+=y; nt++; } else { sumYc+=y; nc++; }\n      const st=strat[z]; st.n++; if(x){ st.yt+=y; st.nt++; } else { st.yc+=y; st.nc++; }\n      const e=eZ(z);\n      if(x) ipw1 += y/e; else ipw0 += y/(1-e);\n    }\n    const naive = (nt? sumYt/nt:0) - (nc? sumYc/nc:0);\n    // adjustment: Σ_z [ Ȳ(1,z) − Ȳ(0,z) ] · p̂(z)\n    let adj=0; for(const z of [0,1]){ const st=strat[z]; const e1=st.nt? st.yt/st.nt:0, e0=st.nc? st.yc/st.nc:0; adj += (e1-e0)*(st.n/n); }\n    const ipw = ipw1/n - ipw0/n;\n    return {n,naive,adj,ipw,truth:TAU};\n  }\n  let res=null;\n  function render(){\n    svg.innerHTML='';\n    confL.textContent='confounding = '+(+conf.value).toFixed(2);\n    nL.textContent='n = '+Math.round(+nsl.value);\n    if(!res) res=draw();\n    const baseY=210, full=160, scale=full/0.5; // 0..0.5 effect range\n    svg.appendChild(SVG('line',{x1:90,y1:baseY,x2:W-30,y2:baseY,stroke:'var(--mute)'}));\n    // true effect reference line\n    const ty=baseY-res.truth*scale; svg.appendChild(SVG('line',{x1:90,y1:ty,x2:W-30,y2:ty,stroke:'var(--yellow)','stroke-dasharray':'5 4'}));\n    const tl=SVG('text',{x:W-32,y:ty-6,'text-anchor':'end','font-size':11,fill:'var(--yellow)'}); tl.textContent='true ATE = '+res.truth.toFixed(2); svg.appendChild(tl);\n    function bar(x,label,val,col){ const bw=110; const h=val*scale; svg.appendChild(SVG('rect',{x,y:baseY-h,width:bw,height:Math.abs(h),rx:4,fill:col,opacity:0.9})); const t=SVG('text',{x:x+bw/2,y:baseY+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=label; svg.appendChild(t); const v=SVG('text',{x:x+bw/2,y:baseY-h-6,'text-anchor':'middle','font-size':12,fill:col}); v.textContent=val.toFixed(3); svg.appendChild(v); }\n    bar(120,'naive', res.naive, 'var(--pink)');\n    bar(280,'adjustment', res.adj, 'var(--cyan)');\n    bar(440,'IPW', res.ipw, 'var(--green)');\n    const cap=SVG('text',{x:W/2,y:40,'text-anchor':'middle','font-size':13,fill:'var(--mute)'}); cap.textContent='estimated average treatment effect'; svg.appendChild(cap);\n    out.textContent =\n      'true ATE  τ = E[Y₁] − E[Y₀] = '+res.truth.toFixed(3)+'   (constant per-unit effect built into the model)\\n'+\n      'naive diff-in-means       = '+res.naive.toFixed(3)+'   bias = '+(res.naive-res.truth>=0?'+':'')+(res.naive-res.truth).toFixed(3)+'   ← confounding inflates it\\n'+\n      'covariate adjustment      = '+res.adj.toFixed(3)+'   Σ_z [Ȳ(1,z) − Ȳ(0,z)]·p̂(z)\\n'+\n      'inverse-propensity (IPW)  = '+res.ipw.toFixed(3)+'   (1/n) Σ [ X·Y/e(Z) − (1−X)·Y/(1−e(Z)) ]\\n'+\n      'sample size n = '+res.n+'.  Adjustment and IPW both target the true τ; the naive estimate carries the confounding bias. Draw again to see sampling noise.';\n  }\n  conf.addEventListener('input',()=>{ res=draw(); render(); });\n  nsl.addEventListener('input',()=>{ res=draw(); render(); });\n  bDraw.addEventListener('click',()=>{ res=draw(); render(); });\n  render();"
+            "widgetId": "w-cause-studies",
+            "title": "More data, or better data?",
+            "hint": "choose the number of patients, and who decides about the drug",
+            "figure": "studies",
+            "controls": "<div class=\"row\"><label for=\"st-n\">size</label><input id=\"st-n\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number of patients in each study, from 50 to 3200\"><span id=\"st-n-v\" class=\"small\"></span></div><div class=\"row\" id=\"st-w\" role=\"group\" aria-label=\"Who decides about the drug?\"><span class=\"small\">who decides</span><button type=\"button\" data-v=\"doctor\">doctors</button><button type=\"button\" data-v=\"coin\">a coin</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-ate"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>We look for the <strong>average effect</strong> $\\tau=\\mathbb E[Y_1]-\\mathbb E[Y_0]$. Let $X$ be $1$ for treated people and $0$ for the others, and let $Z$ be what we know about a person before the treatment.</p>\n<div class=\"ok\"><strong>Definition.</strong> We say that <strong>nothing is hidden</strong> if, for given $Z$, the pair $(Y_0,Y_1)$ is independent of $X$. The number $e(z)=P(X=1\\mid Z=z)$ is called the <strong>propensity</strong>.</div>\n<p>So among people with the same $Z$ the treatment is decided as if by a coin. The coin can be unfair, and its chance $e(z)$ can depend on $z$. This holds if $Z$ is a set $S$ as in Pearl's theorem of section 3.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Suppose that nothing is hidden and that $0\\lt e(z)\\lt1$ for all $z$ that occur. Then <p style=\"text-align:center\">$\\displaystyle \\mathbb E[Y_1]=\\sum_z\\mathbb E[Y\\mid X=1,Z=z]\\,P(Z=z)=\\mathbb E\\Bigl[\\frac{X\\,Y}{e(Z)}\\Bigr],$</p> and in the same way $\\mathbb E[Y_0]=\\sum_z\\mathbb E[Y\\mid X=0,Z=z]\\,P(Z=z)=\\mathbb E\\bigl[\\frac{(1-X)\\,Y}{1-e(Z)}\\bigr]$.</div>\n<p><strong>Proof.</strong> For given $Z=z$ the number $Y_1$ is independent of $X$, so $\\mathbb E[Y_1\\mid Z=z]=\\mathbb E[Y_1\\mid X=1,Z=z]=\\mathbb E[Y\\mid X=1,Z=z]$. The mean over $z$ is the first formula. For the second one $XY=XY_1$, and for given $z$ the mean of $XY_1$ is $e(z)\\,\\mathbb E[Y_1\\mid Z=z]$. Divide by $e(z)$ and take the mean over $z$. $\\square$</p>\n<p>The first formula compares within groups. The second one gives weights to people. A treated person of a kind that is rarely treated must stand for many others and gets a large weight. If $e(z)$ is almost $0$, one weight can decide everything, and the result becomes unsafe.</p>\n<p><strong>Example.</strong> Among the mild cases only $20\\,\\%$ get the drug. So each of them has the weight $\\frac1{0.2}=5$. Of the severe cases $80\\,\\%$ get it, and the weight is $1.25$.</p>\n<p><strong>Two kinds of errors.</strong> The random error becomes smaller with more patients, like $\\frac1{\\sqrt n}$. The systematic error does not. The simple difference in the figure goes to $0.66-0.72=-0.06$, and with many patients one only becomes more certain of the wrong number. The adjusted difference goes to $0.15$.</p>\n<p><strong>What if something is hidden?</strong> Then the adjusted result is wrong, too, and the data do not show it. One can only ask how strong a hidden cause would have to be to explain the whole effect. For smoking and lung cancer J. Cornfield and others did this in 1959. The hidden cause would have to be about nine times as frequent among smokers. Nobody could name such a cause.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#estimators\">Estimators, bias and variance</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -451,7 +350,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro — pedagogy reviewer's templated closure pattern.\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#estimators\">Estimators, bias and variance</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -460,7 +371,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Causal inference grafts a layer of <em>mechanism</em> onto the probabilistic machinery: the same DAG that a graphical model uses to compress a joint becomes, under the structural reading, a calculus of interventions and counterfactuals. The open frontiers are mostly about doing this without a hand-drawn graph — <em>causal discovery</em> (learning the DAG from data, where Markov equivalence leaves the arrows only partly oriented), identification with latent confounders beyond the front/backdoor templates, and policy learning that treats interventions as decisions. A beginner is often surprised that more data never fixes confounding: bias from an unmeasured common cause does not shrink with $n$, which is exactly why the structural questions cannot be reduced to better statistics.</p>\n\n<ul>\n<li><a href=\"./probabilistic-graphical-models.html#bayes-nets\">Probabilistic graphical models — Bayesian networks &amp; d-separation</a> — a causal graph <em>is</em> a Bayes net; the entailed factorization and the d-separation rules (especially the collider) are reused wholesale to read off backdoor paths.</li>\n<li><a href=\"./probability-theory.html#bayes\">Probability theory — conditional probability &amp; Bayes' rule</a> — the adjustment formula and the abduction step are Bayesian conditioning applied to the right (post-surgery) distribution.</li>\n<li><a href=\"./mathematical-statistics.html#estimators\">Mathematical statistics — estimators, bias &amp; variance</a> — the ATE is a parameter, and IPW / doubly-robust estimators are studied with the same bias–variance and consistency tools.</li>\n<li><a href=\"./statistical-learning-theory.html#erm\">Statistical learning theory — empirical risk minimization</a> — outcome models and propensity models are fitted by ERM, so the capacity-control story carries straight over to the nuisance functions of doubly-robust estimation.</li>\n<li><a href=\"./reinforcement-learning.html#setup\">Reinforcement learning — Markov decision processes</a> — an RL action is an intervention $\\operatorname{do}(a)$, and off-policy evaluation is exactly the counterfactual question \"what reward <em>would</em> a different policy have earned?\", estimated with importance weights that are propensity ratios in disguise.</li>\n</ul>\n\n<p class=\"small\">Forward to come: causal discovery and structure learning, instrumental-variable and regression-discontinuity designs, mediation analysis, and causal representation learning, where the latent variables of a deep generative model are themselves endowed with a causal graph.</p>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>Where this leads</h2>\n<ul>\n<li><strong>Networks of probabilities.</strong> Open and closed paths, and how one computes with large drawings, are explained on the page on <a href=\"./probabilistic-graphical-models.html#bayes-nets\">graphical models</a>.</li>\n<li><strong>How exact is an estimate?</strong> See <a href=\"./mathematical-statistics.html#estimators\">mathematical statistics</a>.</li>\n<li><strong>Learning by acting.</strong> A program that plays a game sets its actions itself. If it wants to learn from the games of others, it meets the problems of this page. See <a href=\"./reinforcement-learning.html\">reinforcement learning</a>.</li>\n<li><strong>Finding the drawing.</strong> Can one find the arrows from data? In part: some drawings have different independences. But machines $1$ and $3$ of section 1 have the same ones. So one needs experiments or further assumptions. How far one can get is a question of present research.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

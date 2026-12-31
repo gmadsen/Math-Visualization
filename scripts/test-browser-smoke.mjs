@@ -912,6 +912,20 @@ const PAGES = [
     quiz: 'sp-filtrations',
   },
   {
+    // Causal inference. Plane figures of js/figures/cause-planes.mjs.
+    page: 'causal-inference.html',
+    interact: [
+      { widget: 'w-cause-machines', click: '#ma-e [data-v="x"]' },
+      { widget: 'w-cause-surgery', range: '#su-c' },
+      { widget: 'w-cause-simpson', drag: '#w-cause-simpson-board [data-key="s"]', by: [80, 0] },
+      { widget: 'w-cause-paths', click: '#w-cause-paths-board [data-key="C"]' },
+      { widget: 'w-cause-door', click: '#do-d [data-v="0.4"]' },
+      { widget: 'w-cause-types', range: '#ty-r' },
+      { widget: 'w-cause-studies', click: '#st-w [data-v="coin"]' },
+    ],
+    quiz: 'ci-scm',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
@@ -1561,11 +1575,6 @@ const PAGES = [
       { widget: 'w-co-noise', range: '#no-r' },
     ],
     quiz: 'co-convex-sets-functions',
-  },
-  {
-    // Learning theory & data science. parametric-plot engine.
-    page: 'causal-inference.html',
-    interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
     // Riemannian geometry, on the teaching patterns.
