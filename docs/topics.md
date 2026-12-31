@@ -235,7 +235,7 @@
 - [Geometric invariant theory](https://gmadsen.github.io/Math-Visualization/geometric-invariant-theory.html) — invariants of group actions, reductive groups + the Reynolds operator, GIT quotients $X/\!/G$, Hilbert–Mumford numerical criterion, Kempf–Ness as symplectic reduction, VGIT wall-crossing, moduli applications ($M_g$, quiver moduli, $\mathrm{Bun}_G$)
 - [Brill–Noether theory](https://gmadsen.github.io/Math-Visualization/brill-noether.html) — special divisors and linear series, Riemann–Roch as the dimension-counting tool, the Brill–Noether number $\rho(g,r,d)$, the determinantal locus $W^r_d(C)$, existence (Kempf / Kleiman–Laksov), Petri's smoothness theorem, Brill–Noether divisors in $\overline{\mathcal{M}}_g$ and limit linear series
 - [Donaldson–Thomas & Gromov–Witten invariants](https://gmadsen.github.io/Math-Visualization/donaldson-thomas-and-gw-invariants.html) — Moduli of ideal sheaves on a Calabi–Yau threefold, The virtual fundamental class, Donaldson–Thomas invariants
-- [Positive-characteristic algebraic geometry](https://gmadsen.github.io/Math-Visualization/positive-characteristic-ag.html) — Absolute Frobenius and its pushforward, Frobenius splittings and Mehta–Ramanathan vanishing, The Cartier operator and Cartier isomorphism
+- [Positive-characteristic algebraic geometry](https://gmadsen.github.io/Math-Visualization/positive-characteristic-ag.html) — the Frobenius map, Frobenius splittings and vanishing, the Cartier operator, a test for singular points, covers without branch points, Witt vectors, theorems that fail
 
 ### Combinatorics & graph theory
 

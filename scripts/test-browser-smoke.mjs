@@ -1643,6 +1643,15 @@ const PAGES = [
     quiz: 'as-index',
   },
   {
+    // Positive-characteristic algebraic geometry, on the teaching patterns.
+    page: 'positive-characteristic-ag.html',
+    interact: [
+      { widget: 'w-pq-powers', range: '#pq-i' },
+      { widget: 'w-pq-witt', range: '#pq-s' },
+    ],
+    quiz: 'pchar-absolute-frobenius',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

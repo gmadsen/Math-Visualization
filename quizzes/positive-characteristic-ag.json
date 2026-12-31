@@ -6,40 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why is the map $\\varphi\\colon A\\to A$, $a\\mapsto a^p$, a ring homomorphism when $A$ is an $\\mathbb{F}_p$-algebra?",
+          "q": "Why is $(f+g)^p=f^p+g^p$ in characteristic $p$?",
           "choices": [
-            "Because $A$ is commutative.",
-            "Because the binomial coefficients $\\binom{p}{i}$ vanish in $\\mathbb{F}_p$ for $0\\lt i\\lt p$, so $(a+b)^p=a^p+b^p$.",
-            "Because every element of $A$ is a unit.",
-            "Because the characteristic equals zero."
-          ],
-          "answer": 1,
-          "explain": "The expansion $(a+b)^p=\\sum\\binom{p}{i}a^ib^{p-i}$ has all intermediate coefficients divisible by $p$, so they vanish mod $p$. This identity (the 'freshman's dream') is what makes Frobenius a ring map in characteristic $p$ — and only there."
-        },
-        {
-          "type": "mcq",
-          "q": "Let $X$ be a smooth $k$-scheme of dimension $n$, $k$ perfect of characteristic $p$. What is the rank of $F_*\\mathcal{O}_X$ as an $\\mathcal{O}_X$-module?",
-          "choices": [
-            "$p$",
-            "$n$",
-            "$p^n$",
-            "$n^p$"
+            "Because $f$ and $g$ are constant",
+            "Because $f^p=f$ for all $f$",
+            "Because $\\binom pi$ is divisible by $p$ for $0\\lt i\\lt p$",
+            "Because $p$ is odd"
           ],
           "answer": 2,
-          "explain": "Locally with étale coordinates $x_1,\\ldots,x_n$, the basis of $F_*A$ over $A$ (where $A$ acts via $a\\mapsto a^p$) is $\\{x_1^{i_1}\\cdots x_n^{i_n}:0\\le i_j\\lt p\\}$, which has cardinality $p^n$. The rank of $F_*\\mathcal{O}_X$ is $p^n$."
+          "explain": "All mixed terms of the binomial formula vanish."
+        },
+        {
+          "type": "numeric",
+          "q": "How many basis elements has $k[x,y,z]$ over the ring of its $p$-th powers for $p=2$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$p^n=2^3$."
         },
         {
           "type": "mcq",
-          "q": "What is $X^{(p)}$, the 'Frobenius twist' of an $\\mathbb{F}_p$-scheme $X$ over a perfect field $k$?",
+          "q": "Which polynomials in $k[x]$ have the derivative $0$?",
           "choices": [
-            "The disjoint union of $p$ copies of $X$.",
-            "The pullback $X\\times_{k,\\sigma}k$ along the Frobenius $\\sigma\\colon k\\to k$, $\\lambda\\mapsto\\lambda^p$.",
-            "The blowup of $X$ at the unique closed point.",
-            "The product $X\\times X$."
+            "Exactly the polynomials in $x^p$",
+            "Only the constants",
+            "All polynomials of degree $p$",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "The derivative of $x^n$ is $nx^{n-1}$, and this is $0$ exactly if $p$ divides $n$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $p=3$. Which factor stands in front of the $p$-th power in $x^7y^5$?",
+          "choices": [
+            "$x^2y^2$",
+            "$x^2y$",
+            "$xy$",
+            "$xy^2$"
+          ],
+          "answer": 3,
+          "explain": "$x^7y^5=xy^2\\cdot(x^2y)^3$.",
+          "hint": "Divide the exponents by $3$ and look at the remainders."
+        },
+        {
+          "type": "mcq",
+          "q": "$X$ is a surface over a perfect field, and $F_*\\mathcal O_X$ is free near each point. What follows from the theorem of Kunz?",
+          "choices": [
+            "$X$ is projective",
+            "$X$ is smooth",
+            "$X$ is not split",
+            "$X$ is a plane"
           ],
           "answer": 1,
-          "explain": "$X^{(p)} := X\\times_{k,\\sigma}k$ has the same underlying topological space as $X$, but the structure sheaf is base-changed along $\\sigma$. The relative Frobenius $F_{X/k}\\colon X\\to X^{(p)}$ is the unique $k$-morphism factoring the absolute $F_X$ as $F_X = \\mathrm{pr}\\circ F_{X/k}$.",
-          "hint": "It is a fibre product with $k$ along Frobenius."
+          "explain": "Freeness of $F_*\\mathcal O_X$ and smoothness are the same over a perfect field.",
+          "hint": "What does the theorem compare?"
         }
       ]
     },
@@ -48,41 +70,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A scheme $X$ is called Frobenius split if:",
+          "q": "Which condition does a splitting $\\varphi$ satisfy?",
           "choices": [
-            "$X$ decomposes as a disjoint union of $p$ smooth pieces.",
-            "The natural map $\\mathcal{O}_X\\to F_*\\mathcal{O}_X$ admits an $\\mathcal{O}_X$-linear retraction $\\varphi$ with $\\varphi(1)=1$.",
-            "Frobenius is the identity on cohomology.",
-            "$X$ admits a smooth lift to $W_2(k)$."
+            "$\\varphi(f)=f$ for all $f$",
+            "$\\varphi(g^pf)=g\\,\\varphi(f)$ and $\\varphi(1)=1$",
+            "$\\varphi(f)=f^p$",
+            "$\\varphi(1)=0$"
           ],
           "answer": 1,
-          "explain": "A Frobenius splitting is an $\\mathcal{O}_X$-linear retraction $\\varphi\\colon F_*\\mathcal{O}_X\\to\\mathcal{O}_X$ of the unit map $\\mathcal{O}_X\\to F_*\\mathcal{O}_X$. The condition $\\varphi(1)=1$ is what makes the unit map split; locally $\\varphi$ extracts the 'monomial $x_1^{p-1}\\cdots x_n^{p-1}$' coefficient."
+          "explain": "So $\\varphi(g^p)=g$: it is a way back from the $p$-th powers."
         },
         {
           "type": "mcq",
-          "q": "In the Mehta–Ramanathan argument, after iterating the splitting $r$ times, $H^i(X,L^{-1})$ is exhibited as a direct summand of:",
+          "q": "A smooth cubic curve over $\\mathbb F_7$ has $N=8$ points. Is it split?",
           "choices": [
-            "$H^i(X,L)$",
-            "$H^i(X,L^{-p^r})$",
-            "$H^i(X,\\mathcal{O}_X)$",
-            "$H^i(X,L^{p^r})$"
+            "We cannot decide this",
+            "Yes, because $8$ is even",
+            "Yes, because $N\\gt p$",
+            "No, because $p+1-N=0$"
           ],
-          "answer": 1,
-          "explain": "Each application of the splitting exhibits $H^i(X,L^{-1})$ as a summand of $H^i(X, L^{-p})$ via the projection formula and $F^*L = L^p$. Iterating gives $H^i(X,L^{-1})\\subset H^i(X,L^{-p^r})$. Then Serre vanishing on the ample $L$ kills the right side for $r\\gg 0$ once $i<\\dim X$."
+          "answer": 3,
+          "explain": "The curve is split exactly if $p+1-N$ is not divisible by $p$."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following smooth projective varieties are canonically Frobenius split in characteristic $p$?",
+          "type": "mcq",
+          "q": "What does a splitting give us in the proof of the vanishing theorem?",
           "choices": [
-            "Smooth toric varieties",
-            "Flag varieties $G/B$ for a reductive group $G$",
-            "Raynaud's counterexample to Kodaira vanishing",
-            "Schubert varieties $X_w\\subset G/B$",
-            "Ordinary abelian varieties"
+            "$H^i(X,L^{-1})$ is a subspace of $H^i(X,L^{-p})$",
+            "$L$ is trivial",
+            "$X$ is affine",
+            "$H^0(X,L)=0$"
           ],
-          "answer": [0, 1, 3, 4],
-          "explain": "Smooth toric varieties (via the standard splitting on a torus), flag varieties (Mehta–Ramanathan), Schubert varieties (Ramanan–Ramanathan), and ordinary abelian varieties are all canonically split. Raynaud's counterexample was explicitly built to be NOT split — that's what allows Kodaira vanishing to fail on it.",
-          "hint": "Three of these are part of the 'classical' splittings table; one was built specifically to fail."
+          "answer": 0,
+          "explain": "The way back makes the map by $p$-th powers injective."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the coefficient of $x^4$ in $(x^3+x+1)^2$? This is the test for $p=5$, $a=b=1$.",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$x^3\\cdot x$ appears twice. So the curve $y^2=x^3+x+1$ is split for $p=5$.",
+          "hint": "Which products of two terms give $x^4$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Kodaira's vanishing theorem fails for a smooth projective surface $X$. What do we know?",
+          "choices": [
+            "$X$ is a projective plane",
+            "$X$ is split",
+            "$X$ is not split",
+            "$X$ has no ample line bundle"
+          ],
+          "answer": 2,
+          "explain": "For a split $X$ the theorem of Mehta and Ramanathan holds.",
+          "hint": "Compare with the theorem of Mehta and Ramanathan."
         }
       ]
     },
@@ -91,39 +134,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $X$ be smooth over a perfect field $k$ of characteristic $p$, with relative Frobenius $F\\colon X\\to X^{(p)}$. The inverse Cartier operator $C^{-1}$ is an isomorphism of which sheaves?",
+          "q": "Let $p=5$. Which form is not a derivative?",
           "choices": [
-            "$\\Omega^i_{X/k}\\xrightarrow{\\sim}\\mathcal{H}^i(F_*\\Omega^\\bullet_{X/k})$",
-            "$\\Omega^i_{X^{(p)}/k}\\xrightarrow{\\sim}\\mathcal{H}^i(F_*\\Omega^\\bullet_{X/k})$",
-            "$F_*\\Omega^i_{X/k}\\xrightarrow{\\sim}\\Omega^i_{X/k}$",
-            "$\\mathcal{O}_X\\xrightarrow{\\sim}F_*\\mathcal{O}_X$"
+            "$x^5\\,dx$",
+            "$x^3\\,dx$",
+            "$x^4\\,dx$",
+            "$dx$"
           ],
-          "answer": 1,
-          "explain": "The Cartier isomorphism is $C^{-1}\\colon\\Omega^i_{X^{(p)}/k}\\xrightarrow{\\sim}\\mathcal{H}^i(F_*\\Omega^\\bullet_X)$. The Frobenius twist on the source is essential: cohomology of the Frobenius pushforward is naturally an $\\mathcal{O}_{X^{(p)}}$-module, not an $\\mathcal{O}_X$-module."
+          "answer": 2,
+          "explain": "$n+1=5$ is divisible by $5$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $p=3$ and $C(x^{11}\\,dx)=x^m\\,dx$. What is $m$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$\\frac{12}3-1$."
         },
         {
           "type": "mcq",
-          "q": "In the local computation, what role does the form $x^{p-1}\\,dx$ play?",
+          "q": "Which forms does $C$ send to $0$?",
           "choices": [
-            "It is exact: $x^{p-1}\\,dx = d(x^p/p)$ since $p$ is invertible.",
-            "It is closed but not exact, and $C$ sends $[x^{p-1}\\,dx]$ to $d\\bar x\\in\\Omega^1_{X^{(p)}/k}$.",
-            "It is identically zero in characteristic $p$.",
-            "It generates the kernel of $F$."
+            "Exactly the derivatives",
+            "All forms",
+            "Only $0$",
+            "The forms $x^{p-1}dx$"
           ],
-          "answer": 1,
-          "explain": "In characteristic $p$, $d(x^p)=p x^{p-1}dx=0$, so $x^{p-1}dx$ is closed. It is not the differential of $x^p/p$ because $p$ is zero. Its class in $\\mathcal{H}^1(F_*\\Omega^\\bullet)$ generates the Cartier image and maps to $d\\bar x$ on $X^{(p)}$."
+          "answer": 0,
+          "explain": "So $C$ describes the closed forms modulo derivatives."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is $C\\left((x^p+x^{2p})\\,x^{p-1}dx\\right)$?",
+          "choices": [
+            "$0$",
+            "$(x^p+x^{2p})\\,dx$",
+            "$x^{p-1}\\,dx$",
+            "$(x+x^2)\\,dx$"
+          ],
+          "answer": 3,
+          "explain": "$C(g^p\\omega)=g\\,C(\\omega)$ with $g=x+x^2$ and $C(x^{p-1}dx)=dx$.",
+          "hint": "Write $x^p+x^{2p}$ as a $p$-th power."
         },
         {
           "type": "mcq",
-          "q": "The Deligne–Illusie theorem (1987) sharpens the Cartier isomorphism: when $X$ admits a smooth lift to $W_2(k)$, it provides a quasi-isomorphism:",
+          "q": "Which condition do Deligne and Illusie need?",
           "choices": [
-            "$F_*\\Omega^\\bullet_{X/k}\\simeq\\Omega^\\bullet_{X^{(p)}/k}$ as complexes, not just on cohomology sheaves.",
-            "$\\bigoplus_i \\Omega^i_{X^{(p)}/k}[-i]\\xrightarrow{\\sim}F_*\\Omega^\\bullet_{X/k}$ in the derived category.",
-            "$H^*_{\\mathrm{dR}}(X/k)\\simeq H^*_{\\mathrm{sing}}(X(\\mathbb{C}),\\mathbb{Q})$.",
-            "$F_*\\mathcal{O}_X\\simeq\\mathcal{O}_X^{\\oplus p^n}$ as $\\mathcal{O}_X$-modules."
+            "$X$ can be lifted to numbers modulo $p^2$, and $\\dim X\\le p$",
+            "$X$ has a point over $\\mathbb F_p$",
+            "$X$ is a curve",
+            "$X$ is split"
           ],
-          "answer": 1,
-          "explain": "Deligne–Illusie: a $W_2$-lift gives a quasi-iso $\\bigoplus_i\\Omega^i_{X^{(p)}/k}[-i]\\xrightarrow{\\sim}F_*\\Omega^\\bullet_{X/k}$ in $D^b(X^{(p)})$. The Cartier isomorphism is the underlying statement on $\\mathcal{H}^*$; Deligne–Illusie lifts it to the level of complexes. This yields a purely algebraic proof of Hodge-to-de-Rham degeneration."
+          "answer": 0,
+          "explain": "For varieties over $\\mathbb C$ this holds after reduction modulo almost all primes.",
+          "hint": "Look at the last paragraph of the section."
         }
       ]
     },
@@ -131,41 +197,63 @@
       "title": "$F$-singularities",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Which characteristic-$0$ singularity class is the analog of $F$-regular under reduction mod $p$?",
-          "choices": [
-            "Log-canonical singularities",
-            "Rational singularities",
-            "Klt (Kawamata log terminal) singularities",
-            "Terminal singularities"
-          ],
-          "answer": 2,
-          "explain": "Hara–Watanabe (1996, 2002) showed a complex normal $\\mathbb{Q}$-Gorenstein singularity is klt iff its reduction mod $p$ is $F$-regular for all $p\\gg 0$; Smith and Hara independently gave the rational $\\Leftrightarrow$ $F$-rational bridge, and $F$-pure $\\Leftrightarrow$ log canonical holds in the same asymptotic-$p$ sense."
+          "type": "numeric",
+          "q": "Let $f=x^2+y^2+z^2$ and $p=3$. How many terms $x^{2i}y^{2j}z^{2l}$ of $f^2$ have all exponents below $3$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$i+j+l=2$ with $i,j,l\\le1$: three possibilities. So the surface is split."
         },
         {
           "type": "mcq",
-          "q": "Hochster–Huneke's tight closure of an ideal $I\\subset A$ (where $A$ is a Noetherian domain of characteristic $p$) consists of all $x\\in A$ such that:",
+          "q": "When is a surface $f=0$ split near the origin?",
           "choices": [
-            "$x\\in I$.",
-            "There exists $c\\in A$ not in any minimal prime with $cx^{p^e}\\in I^{[p^e]}$ for all $e\\gg 0$.",
-            "$x^n\\in I$ for some $n$.",
-            "$x$ is a unit modulo $I$."
+            "If $f$ has degree $p$",
+            "If $f^{p-1}$ contains a term with all exponents below $p$",
+            "If all terms of $f^{p-1}$ have an exponent $\\ge p$",
+            "If $f$ has no singular point at all"
           ],
           "answer": 1,
-          "explain": "Tight closure $I^*$: $x\\in I^*$ iff there exists $c\\notin\\bigcup\\{\\text{minimal primes}\\}$ such that $cx^{p^e}\\in I^{[p^e]}$ for all $e\\gg 0$, where $I^{[p^e]}$ denotes the ideal generated by $p^e$-th powers of generators of $I$. $F$-regular = every ideal equals its tight closure (in every localization)."
+          "explain": "This is the test of Fedder."
         },
         {
           "type": "mcq",
-          "q": "Why is the $F$-singularity hierarchy 'intrinsic' in a way the MMP hierarchy is not?",
+          "q": "For which primes is $x^2+y^3+z^7=0$ split at the origin?",
           "choices": [
-            "It uses fewer letters.",
-            "It is defined by the action of Frobenius on $A$ directly, with no choice of resolution required.",
-            "It works only for smooth schemes.",
-            "It is invariant under finite flat covers, unlike the MMP hierarchy."
+            "For all large primes",
+            "For no prime",
+            "For $p=7$ only",
+            "For primes with $p-1$ divisible by $42$"
           ],
           "answer": 1,
-          "explain": "The MMP hierarchy (klt, log canonical, etc.) requires choosing a log resolution $\\pi\\colon Y\\to X$ and reading off discrepancies of exceptional divisors; in characteristic $p$ the existence of such resolutions is itself an open problem in dim $\\ge 4$. $F$-singularities are intrinsic to the ring's Frobenius action — no resolution needed.",
-          "hint": "What does each side require from outside the ring itself?"
+          "explain": "$\\frac12+\\frac13+\\frac17=\\frac{41}{42}\\lt1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For which of these primes is $x^3+y^3+z^3=0$ split at the origin?",
+          "choices": [
+            "$p=11$",
+            "$p=17$",
+            "$p=5$",
+            "$p=19$"
+          ],
+          "answer": 3,
+          "explain": "Here $\\frac13+\\frac13+\\frac13=1$, so $p-1$ must be divisible by $3$.",
+          "hint": "Each of $i,j,l$ is at most $\\frac{p-1}3$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is true for a klt point after reduction modulo a large prime?",
+          "choices": [
+            "It is $F$-regular",
+            "It is smooth",
+            "It is not split",
+            "It disappears"
+          ],
+          "answer": 0,
+          "explain": "This is the theorem of around 1998. The converse holds too.",
+          "hint": "Which class is defined by the Frobenius map?"
         }
       ]
     },
@@ -174,37 +262,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "Consider the Artin–Schreier cover $y^p-y=x^4$ over $\\mathbb{F}_5$. Compute the genus of its smooth projective completion. (Use $g=(p-1)(m-1)/2$ for pole order $m$ coprime to $p$.)",
-          "answer": 6,
-          "tol": 0,
-          "explain": "Pole order $m=4$ at $\\infty$, coprime to $p=5$. Genus formula: $g=(p-1)(m-1)/2 = 4\\cdot 3/2 = 6$.",
-          "hint": "Use $g=(p-1)(m-1)/2$ with $m$ = pole order coprime to $p$."
+          "q": "What is the genus of $y^5-y=x^3$ in characteristic $5$?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$\\frac{(5-1)(3-1)}2$."
         },
         {
           "type": "mcq",
-          "q": "Consider the Artin–Schreier cover $y^p-y=x^3$ over $\\mathbb{F}_3$. Why is its genus zero?",
+          "q": "Why has the map $(x,y)\\mapsto x$ no branch point on the curve $y^p-y=f(x)$?",
           "choices": [
-            "Because $p=3$ is too small.",
-            "Because $p=3$ divides the pole order $m=3$, so the substitution $y\\to y-x$ rewrites the equation as $y^p - y = 0$, a trivial $\\mathbb{Z}/p$-cover with no wild branching.",
-            "Because every Artin–Schreier cover has genus zero in characteristic $3$.",
-            "Because the polynomial $x^3$ is reducible mod $3$."
+            "Because $f$ has no zeros",
+            "Because the curve is a line",
+            "Because the derivative of $y^p-y$ by $y$ is $-1$",
+            "Because $p$ is large"
           ],
-          "answer": 1,
-          "explain": "When $p\\mid m$ in $y^p-y=f(x)$ with $f$ of pole order $m$, the substitution $y\\to y - x^{m/p}$ absorbs the leading term: $(y-x^{m/p})^p - (y-x^{m/p}) = y^p - x^m - y + x^{m/p}$, and the $x^m$ cancels the right-hand side's pole. The cover trivialises and the genus drops to $0$. The genus formula $g=(p-1)(m-1)/2$ requires $\\gcd(m,p)=1$.",
-          "hint": "What does the substitution $y\\to y-x$ do to $y^3-y$ in characteristic $3$?"
+          "answer": 2,
+          "explain": "It is never $0$. So near each point $x$ is a good coordinate."
         },
         {
           "type": "mcq",
-          "q": "Wild ramification of the Artin–Schreier cover at a pole of $f$ is detected by which invariant?",
+          "q": "Let $(x,y)$ be a point on $y^p-y=f(x)$. Which point lies on the curve too?",
           "choices": [
-            "The degree of the cover.",
-            "The Swan conductor (an integer-valued invariant of the inertia filtration).",
-            "The number of singular points of the affine model.",
-            "The discriminant of the cover."
+            "$(x,2y)$",
+            "$(x+1,y)$",
+            "$(x,y+1)$",
+            "$(x,y^2)$"
           ],
+          "answer": 2,
+          "explain": "$(y+1)^p-(y+1)=y^p+1-y-1=y^p-y$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the genus of $y^3-y=x^6$ in characteristic $3$?",
           "answer": 1,
-          "explain": "Higher-ramification filtration of inertia (in upper numbering) gives the Swan conductor as an integer-valued invariant of the wild part of the ramification. It enters the Grothendieck–Ogg–Shafarevich Euler-characteristic formula: $\\chi(C)=2-2g = \\chi(\\mathbb{P}^1)\\cdot\\deg - \\sum\\mathrm{Sw}_x + \\text{tame terms}$. Swan conductor is the 'right' wildness invariant.",
-          "hint": "It's an integer-valued invariant of the inertia filtration."
+          "tol": 0.001,
+          "explain": "We put $y=z+x^2$ and get $z^3-z=x^2$. The genus is $\\frac{2\\cdot1}2$.",
+          "hint": "First replace $x^6$ by a smaller power."
+        },
+        {
+          "type": "mcq",
+          "q": "A connected cover of the affine line has $p$ sheets in characteristic $p$ and no branch point there. What can we say about infinity?",
+          "choices": [
+            "The cover is wildly ramified there",
+            "The cover has no points there",
+            "The cover is tame there",
+            "The cover is not branched there"
+          ],
+          "answer": 0,
+          "explain": "A cover of the projective line without any branch point cannot be connected. For a cover given by $y^p-y=f$ all $p$ sheets come together.",
+          "hint": "Can the cover be without branch points everywhere?"
         }
       ]
     },
@@ -213,35 +321,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "In $W_2(\\mathbb{F}_5)$, compute the second component of $(1,0)+(1,0)$. (Use the Witt addition $(a_0,a_1)+(b_0,b_1)=(a_0+b_0,\\,a_1+b_1+C(a_0,b_0))$ where $C(a_0,b_0)=\\frac{(a_0+b_0)^p-a_0^p-b_0^p}{p}\\pmod{p}$.)",
-          "answer": 1,
-          "tol": 0,
-          "explain": "$C(1,1)=\\frac{2^5-1-1}{5}=\\frac{30}{5}=6$. Reducing mod $5$ gives $6\\equiv 1$. The second component is $0+0+1=1$. (So $(1,0)+(1,0)=(2,1)$ in $W_2(\\mathbb{F}_5)$ — a strict departure from the componentwise $\\mathbb{F}_5^2$, which would give $(2,0)$.)",
-          "hint": "Compute $C(1,1) = ((1+1)^p - 1 - 1)/p$ and reduce mod $p$."
+          "q": "Let $p=3$. What is the special number $[2]$ modulo $9$?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$2^3=8$, and this is $-1$."
         },
         {
           "type": "mcq",
-          "q": "The Frobenius $F$ and Verschiebung $V$ on the de Rham–Witt complex satisfy:",
+          "q": "What is $W(\\mathbb F_p)$?",
           "choices": [
-            "$F=V$",
-            "$FV = VF = p$ (multiplication by $p$)",
-            "$FV = 0$, $VF = \\mathrm{id}$",
-            "$F$ and $V$ are inverse isomorphisms"
+            "$\\mathbb F_{p^2}$",
+            "$\\mathbb Q$",
+            "The polynomials over $\\mathbb F_p$",
+            "The ring $\\mathbb Z_p$ of $p$-adic whole numbers"
           ],
-          "answer": 1,
-          "explain": "$F\\colon W_{n+1}\\Omega^j\\to W_n\\Omega^j$ and $V\\colon W_n\\Omega^j\\to W_{n+1}\\Omega^j$ are the Frobenius and Verschiebung. They satisfy $FV = p$ and $VF = p$ on each Witt level — this is what makes the slope filtration coincide with the $p$-adic filtration on crystalline cohomology."
+          "answer": 3,
+          "explain": "In this ring $p$ is not $0$, and modulo $p$ we get $\\mathbb F_p$ back."
         },
         {
           "type": "mcq",
-          "q": "For smooth proper $X/k$, what does $\\varprojlim_n H^*(X, W_n\\Omega^\\bullet_X)$ compute?",
+          "q": "Which rule holds for the special numbers?",
           "choices": [
-            "Singular cohomology $H^*(X(\\mathbb{C}),\\mathbb{Z})$.",
-            "Étale cohomology $H^*_{\\mathrm{\\acute{e}t}}(X,\\mathbb{Z}_\\ell)$.",
-            "Crystalline cohomology $H^*_{\\mathrm{cris}}(X/W)$.",
-            "Algebraic de Rham cohomology of any smooth lift."
+            "$[a]+[b]=[a+b]$",
+            "$[a]=a$ for all $a$",
+            "$[a]\\cdot[b]=[ab]$",
+            "$p\\cdot[a]=[a]$"
           ],
           "answer": 2,
-          "explain": "Bloch–Illusie–Deligne: $H^*_{\\mathrm{cris}}(X/W) = \\varprojlim_n H^*(X_{\\mathrm{Zar}}, W_n\\Omega^\\bullet_X)$ for $X/k$ smooth proper. The de Rham–Witt complex is the computational engine of crystalline cohomology, and the slope decomposition on the limit recovers the Newton polygon of Frobenius."
+          "explain": "Because $a^pb^p=(ab)^p$. For sums there is a second number."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $p=3$ and $a=b=1$. What is the second number of $[1]+[1]$, from $0$ to $2$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$\\frac{1+1-8}3=-2$, and this is $1$ modulo $3$. Check: $[2]+3\\cdot1=8+3=11=2$ modulo $9$.",
+          "hint": "Use the formula $\\frac{a^p+b^p-(a+b)^p}p$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the de Rham–Witt complex compute?",
+          "choices": [
+            "The number of singular points",
+            "Crystalline cohomology",
+            "The Betti numbers modulo $2$",
+            "The fundamental group"
+          ],
+          "answer": 1,
+          "explain": "Its values are modules over $W(k)$, so $p$ is not $0$ there.",
+          "hint": "Which cohomology has values in $W(k)$?"
         }
       ]
     },
@@ -250,40 +380,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Raynaud's 1978 counterexample shows that, without auxiliary hypotheses:",
+          "q": "What is special about the family $y^2=x^3+t$ in characteristic $3$?",
           "choices": [
-            "Every smooth projective variety in characteristic $p$ is Frobenius split.",
-            "Kodaira vanishing $H^i(X,L^{-1})=0$ for $i<\\dim X$ can fail for smooth projective $X$ and ample $L$ in characteristic $p$.",
-            "There are no smooth projective varieties in positive characteristic.",
-            "Hodge symmetry always holds."
+            "Every curve is smooth",
+            "Every curve is singular, though the whole surface is smooth",
+            "The whole surface is singular",
+            "The curves have no points"
           ],
           "answer": 1,
-          "explain": "Raynaud (1978) constructed a smooth projective surface $X$ in characteristic $p$ with an ample line bundle $L$ such that $H^1(X, L^{-1})\\ne 0$. Mehta–Ramanathan vanishing (via Frobenius splitting) and Deligne–Illusie ($W_2$-liftability) are the standard hypotheses that restore Kodaira vanishing."
+          "explain": "Over $\\mathbb C$ almost all curves of such a family are smooth."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is an open problem in positive-characteristic algebraic geometry?",
+          "q": "Which theorem did Raynaud refute in characteristic $p$?",
           "choices": [
-            "Whether $\\mathbb{F}_p$ is a field.",
-            "Resolution of singularities for varieties of dimension $\\ge 4$ over $\\overline{\\mathbb{F}_p}$.",
-            "Whether $\\mathbb{P}^1_{\\mathbb{F}_p}$ is smooth.",
-            "The existence of a Frobenius on $\\mathbb{F}_p$-schemes."
+            "The theorem of Riemann and Roch",
+            "Hodge symmetry",
+            "The theorem of Hasse",
+            "Kodaira's vanishing theorem"
           ],
-          "answer": 1,
-          "explain": "Hironaka (1964) proved resolution of singularities in characteristic $0$ in all dimensions. In characteristic $p$, it is known for surfaces (Abhyankar–Lipman) and threefolds (Cossart–Piltant); for $\\dim\\ge 4$ it remains the central open problem of birational geometry in positive characteristic."
+          "answer": 3,
+          "explain": "He found a surface with an ample line bundle for which it fails."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following characteristic-$0$ theorems are known to fail (or be open) in characteristic $p$?",
+          "type": "numeric",
+          "q": "Let $p=3$. Which $x$ from $0$ to $2$ belongs to the singular point of $y^2=x^3+1$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "$x^3+1=(x+1)^3$, so $x=-1=2$ and $y=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$X$ is a surface for which Kodaira's vanishing theorem fails. What do Deligne and Illusie tell us?",
           "choices": [
-            "Bertini's smoothness for inseparable maps",
-            "Existence of smooth $W$-lifts of smooth proper varieties",
-            "$\\mathbb{F}_p$ has a Frobenius endomorphism",
-            "Termination of the MMP in $\\dim\\ge 3$",
-            "Hodge symmetry $h^{p,q}=h^{q,p}$"
+            "$X$ cannot be lifted to numbers modulo $p^2$",
+            "$X$ is split",
+            "$X$ is a plane",
+            "$X$ has no points"
           ],
-          "answer": [0, 1, 3, 4],
-          "explain": "Bertini fails for inseparable maps; smooth $W$-lifts can fail to exist (Hirokado, Schröer); MMP termination is open in characteristic $p$ for $\\dim\\ge 3$ (Kodaira vanishing failure obstructs standard methods); Hodge symmetry fails (Mumford's surface in char $2$). The Frobenius endomorphism of $\\mathbb{F}_p$ definitely exists — it is the identity!"
+          "answer": 0,
+          "explain": "If it could be lifted, the vanishing theorem would hold, because $2\\le p$.",
+          "hint": "Turn the theorem around."
+        },
+        {
+          "type": "mcq",
+          "q": "For which $p$ has the curve $y^2=x^3+1$ a singular point?",
+          "choices": [
+            "For no $p$",
+            "For all $p$",
+            "For $p=2$ and $p=3$",
+            "For $p=5$ only"
+          ],
+          "answer": 2,
+          "explain": "The derivatives $2y$ and $3x^2$ vanish at $x=y=0$ if $p\\ge5$, and this point is not on the curve.",
+          "hint": "When can both $2y$ and $3x^2$ be $0$ on the curve?"
         }
       ]
     }
