@@ -178,7 +178,7 @@ test('algebraic de Rham cohomology: differentials at a point, primitives, the pa
 });
 
 test('spectral graph theory: eigenvalues, cuts, walks, groups', () => {
-  const { CUBIC, TRIPLE, WALKS, apart, applied, best, embedding, energy, groups, pace, ratio, steady, walk } = SPECTRAL, { complete, cycle, degrees, eigen, laplacian, pieces, sides } = GRAPHS;
+  const { fiedler, CUBIC, TRIPLE, WALKS, apart, applied, best, embedding, energy, groups, pace, ratio, steady, walk } = SPECTRAL, { complete, cycle, degrees, eigen, laplacian, pieces, sides } = GRAPHS;
   const near = (a, b, e = 1e-8) => assert.ok(Math.abs(a - b) < e, a + ' ' + b);
   // Known spectra, and eigenvectors that are orthonormal.
   for (const n of [3, 5, 6, 8]) { eigen(laplacian(n, cycle([...Array(n).keys()]))).values.forEach((v, i) => near(v, Array.from({ length: n }, (_, k) => 2 - 2 * Math.cos((2 * Math.PI * k) / n)).sort((a, b) => a - b)[i])); eigen(laplacian(n, complete([...Array(n).keys()]))).values.forEach((v, i) => near(v, i ? n : 0)); }
@@ -196,6 +196,8 @@ test('spectral graph theory: eigenvalues, cuts, walks, groups', () => {
   near(best(8, CUBIC.neck), 0.5); near(best(8, CUBIC.cross), 1); near(ratio(8, CUBIC.neck, (i) => i < 4), 0.5);
   // Walks: the steady distribution stays, the bound of the theorem holds, and the cycle of six never gets below 1/2.
   for (const { n, E } of Object.values(WALKS)) for (const p of [false, true]) for (let t = 0; t <= 20; t++) { const pi = steady(n, E), d = apart(walk(n, E, t, p), pi); near(walk(n, E, t, p).reduce((s, x) => s + x, 0), 1); assert.ok(d <= pace(n, E, p) ** t / (2 * Math.sqrt(pi[0])) + 1e-9); if (n === 6 && E.length === 6 && !p) assert.ok(d >= 0.5 - 1e-9); }
+  // Two components: the Fiedler vector has the sum 0 and one sign on each of them.
+  { const { values, vectors } = fiedler(6, [...complete([0, 1, 2]), ...complete([3, 4, 5])]); near(values[1], 0); near(vectors[1].reduce((t, x) => t + x, 0), 0); assert.ok(vectors[1][0] * vectors[1][5] < -1e-3); }
   // Three triangles are found, and without the edges between them each one is a point.
   const g = groups(embedding(9, TRIPLE).at); assert.deepEqual(g.map((x, i) => x === g[3 * Math.floor(i / 3)]), Array(9).fill(true)); assert.equal(new Set(g).size, 3);
   const z = embedding(9, TRIPLE.slice(0, 9)); assert.ok(z.values[2] < 1e-9 && z.values[3] > 1); for (const i of [1, 2, 4, 5, 7, 8]) near(Math.hypot(z.at[i][0] - z.at[3 * Math.floor(i / 3)][0], z.at[i][1] - z.at[3 * Math.floor(i / 3)][1]), 0, 1e-7);

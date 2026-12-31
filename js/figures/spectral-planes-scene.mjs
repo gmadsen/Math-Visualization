@@ -36,13 +36,18 @@ export function embedding(n, E) {
   const u = degrees(n, E).map((d) => Math.sqrt(d / (2 * E.length))), { values, vectors } = eigen(laplacian(n, E, true).map((r, i) => r.map((x, j) => x - 2 * u[i] * u[j])));
   return { values: [0, ...values.slice(1)], at: vectors[1].map((x, i) => /** @type {Pt} */ ([x, vectors[2][i]])) };
 }
-/** Points in three groups with the smallest sum of squared distances to the centres of the groups, by trying all. @param {Pt[]} at */
-export function groups(at) {
+/** The eigenvalues of L in order, and eigenvectors of which all but the first have the sum 0, also if 0 is an eigenvalue twice. @param {number} n @param {Edge[]} E */
+export function fiedler(n, E) {
+  const { values, vectors } = eigen(laplacian(n, E).map((r) => r.map((x) => x - 1)));
+  return { values: [0, ...values.slice(1)], vectors };
+}
+/** Points in k groups (three or two) with the smallest sum of squared distances to the centres of the groups, by trying all. @param {Pt[]} at */
+export function groups(at, k = 3) {
   const n = at.length; let least = Infinity, found = /** @type {number[]} */ ([]);
-  for (let m = 0; m < 3 ** (n - 1); m++) {
-    const g = [0]; for (let q = m, i = 1; i < n; i++) { g.push(q % 3); q = Math.floor(q / 3); }
-    const c = [0, 1, 2].map(() => [0, 0, 0]); g.forEach((k, i) => { c[k][0] += at[i][0]; c[k][1] += at[i][1]; c[k][2]++; });
-    const s = g.reduce((t, k, i) => t + (at[i][0] - c[k][0] / c[k][2]) ** 2 + (at[i][1] - c[k][1] / c[k][2]) ** 2, 0); if (s < least - 1e-9) { least = s; found = g; }
+  for (let m = 0; m < k ** (n - 1); m++) {
+    const g = [0]; for (let q = m, i = 1; i < n; i++) { g.push(q % k); q = Math.floor(q / k); }
+    const c = [0, 1, 2].map(() => [0, 0, 0]); g.forEach((j, i) => { c[j][0] += at[i][0]; c[j][1] += at[i][1]; c[j][2]++; });
+    const s = g.reduce((t, j, i) => t + (at[i][0] - c[j][0] / c[j][2]) ** 2 + (at[i][1] - c[j][1] / c[j][2]) ** 2, 0); if (s < least - 1e-9) { least = s; found = g; }
   }
   return found;
 }
@@ -118,8 +123,8 @@ export const FIGURES = {
     height: 470,
     desc: 'Two groups of four vertices, completely joined inside, with one edge between the groups. Edges can be added and removed. Below, a bar for each vertex shows its value in the Fiedler vector. The colour of a vertex shows the sign of this value.',
     draw(fig) {
-      const P = fig.plane(290, 128, 62, 3, 1.95, true), B = fig.plane(290, 316, 62, 3, 0.98, true), at = /** @type {Pt[]} */ ([[-2.4, 1.5], [-2.4, -1.5], [-0.95, -0.75], [-0.95, 0.75], [0.95, 0.75], [0.95, -0.75], [2.4, -1.5], [2.4, 1.5]]), first = eigen(laplacian(8, PAIR)).values[1]; let E = PAIR;
-      const change = () => { goals.update(); draw(); }, taps = edgeTaps(() => E, (F) => { E = F; }, () => change()), spec = () => eigen(laplacian(8, E));
+      const P = fig.plane(290, 128, 62, 3, 1.95, true), B = fig.plane(290, 316, 62, 3, 0.98, true), at = /** @type {Pt[]} */ ([[-2.4, 1.5], [-2.4, -1.5], [-0.95, -0.9], [-0.95, 0.9], [0.95, 0.9], [0.95, -0.9], [2.4, -1.5], [2.4, 1.5]]), first = eigen(laplacian(8, PAIR)).values[1]; let E = PAIR;
+      const change = () => { goals.update(); draw(); }, taps = edgeTaps(() => E, (F) => { E = F; }, () => change()), spec = () => fiedler(8, E);
       function draw() {
         fig.clear(); const { values, vectors } = spec(), l = values[1], u = vectors[1], unique = values[2] - l > 1e-6, sign = (/** @type {number} */ i) => (!unique || Math.abs(u[i]) < 1e-6 ? 'mute' : u[i] > 0 ? 'blue' : 'orange'), across = (/** @type {number} */ i) => u[i] > 1e-6;
         drawGraph(P, at, E, { pick: taps.pick, color: sign, line: ([i, j]) => (unique && across(i) !== across(j) ? { color: 'pink', width: 4 } : null), tap: taps.tap });
@@ -181,7 +186,7 @@ export const FIGURES = {
       function draw() {
         b(); c(); slider.value = String(t); fig.control('wa-t-v').textContent = String(t); fig.clear(); const { n, E, at } = WALKS[g], p = walk(n, E, t, pause);
         drawGraph(P, at, E, { s: () => '', r: (i) => 3 + 20 * Math.sqrt(p[i]), color: (i) => (i ? 'blue' : 'yellow') });
-        at.forEach((z, i) => { const l = Math.hypot(z[0], z[1]) || 1, bells = g === 'bells', o = bells ? [0, z[1] ? Math.sign(z[1]) : -1] : [z[0] / l, z[1] / l]; P.text(z, `${num(100 * p[i], 0)}%`, { 'font-size': 14 }, 40 * o[0], -30 * o[1] + 5); });
+        at.forEach((z, i) => { const l = Math.hypot(z[0], z[1]) || 1, bells = g === 'bells', o = bells ? [0, z[1] ? Math.sign(z[1]) : -1] : [z[0] / l, z[1] / l]; const s = Math.max(14, 3 + 20 * Math.sqrt(p[i])); P.text(z, `${num(100 * p[i], 0)}%`, { 'font-size': 14 }, (20 + s) * o[0], -(12 + s) * o[1] + 5); });
         const d = D(); fig.write(290, 336, `after ${t} step${t === 1 ? '' : 's'} the distance is ${num(d, 3)}`, { ...THICK, ...mid(d < 0.1 ? 'green' : 'ink') }); fig.write(290, 364, `the largest value of |1 − ν| is ${num(pace(n, E, pause), 3)}`, mid('mute'));
       }
       const setup = (/** @type {string} */ k, /** @type {boolean} */ q, /** @type {number} */ s) => () => { g = k; pause = q; t = s; }, now = () => `the distance is $${num(D(), 3)}$.`;
@@ -227,15 +232,15 @@ export const FIGURES = {
   // Eigenvectors as coordinates.
   embed: {
     height: 500,
-    desc: 'Nine vertices on a circle in three triangles, with one edge between any two triangles. Edges can be added and removed. Below, each vertex is a point whose coordinates are its values in the second and the third eigenvector. The colours show the three groups that are found from these points.',
+    desc: 'Nine vertices on a circle in three triangles, with one edge between any two triangles. Edges can be added and removed. Below, each vertex is a point whose coordinates are its values in the second and the third eigenvector. The colours show the groups that are found from these points: two if the largest gap is after the second eigenvalue, and otherwise three.',
     draw(fig) {
       const P = fig.plane(290, 124, 62, 2.9, 1.92, true), Q = fig.plane(290, 332, 230, 0.78, 0.36), at = round(9, 1.6, [0, 0], -1 / 9); let E = TRIPLE;
       const change = () => { goals.update(); draw(); }, taps = edgeTaps(() => E, (F) => { E = F; }, () => change()), M = () => embedding(9, E);
-      const group = (/** @type {Pt[]} */ z) => { const g = groups(z), names = [g[0]]; for (const k of g) if (!names.includes(k)) names.push(k); return g.map((k) => names.indexOf(k)); }, isolated = () => degrees(9, E).some((d) => !d);
+      const group = () => { const { values, at: z } = M(), g = gap(values) === 2 ? groups(z.map(([x]) => /** @type {Pt} */ ([x, 0])), 2) : groups(z), names = [g[0]]; for (const k of g) if (!names.includes(k)) names.push(k); return g.map((k) => names.indexOf(k)); }, isolated = () => degrees(9, E).some((d) => !d);
       const gap = (/** @type {number[]} */ v) => { let k = 1; for (let i = 1; i < 5; i++) if (v[i] - v[i - 1] > v[k] - v[k - 1] + 1e-6) k = i; return k; };
       function draw() {
         fig.clear(); if (isolated()) { drawGraph(P, at, E, { pick: taps.pick, color: () => 'mute', tap: taps.tap }); fig.write(290, 438, taps.note, mid(taps.pick < 0 ? 'mute' : 'yellow')); fig.write(290, 464, 'a vertex has no edge', { ...THICK, ...mid('pink') }); fig.write(290, 490, 'add an edge there', mid('mute')); return; }
-        const { values, at: z } = M(), g = group(z), color = (/** @type {number} */ i) => HUES[g[i]];
+        const { values, at: z } = M(), g = group(), color = (/** @type {number} */ i) => HUES[g[i]];
         drawGraph(P, at, E, { pick: taps.pick, color, line: ([i, j]) => (g[i] === g[j] ? { color: color(i), width: 2.5 } : null), tap: taps.tap });
         z.forEach((w, i) => Q.dot([w[0], w[1] * 0.42], 6, paint(color(i)), { stroke: 'var(--panel)', 'stroke-width': 1 }));
         const k = gap(values); fig.write(290, 438, taps.note, mid(taps.pick < 0 ? 'mute' : 'yellow')); fig.write(290, 464, `eigenvalues: ${list(values.slice(0, 5))}, …`, THICK); fig.write(290, 490, `the largest gap is after the ${['first', 'second', 'third', 'fourth'][k - 1]} one`, mid('violet'));
@@ -244,9 +249,9 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => E,
         targets: [
-          { goal: 'Change edges until vertex $3$ is in the group of $4,5,6$.', setup, check: () => { if (isolated()) return 'a vertex has no edge.'; const g = group(M().at); return (g[2] === g[3] && g[3] === g[4] && g[4] === g[5] && g[2] !== g[0]) || (g[2] === g[0] ? 'vertex $3$ is still with vertex $1$.' : 'the groups are different ones.'); }, hint: 'Count the edges from vertex $3$ to each group.', why: 'A vertex lies near the vertices that it is joined to. The groups follow the edges, not the drawing.' },
+          { goal: 'Change edges until vertex $3$ is in the group of $4,5,6$.', setup, check: () => { if (isolated()) return 'a vertex has no edge.'; const g = group(); return (g[2] === g[3] && g[3] === g[4] && g[4] === g[5] && g[2] !== g[0]) || (g[2] === g[0] ? 'vertex $3$ is still with vertex $1$.' : 'the groups are different ones.'); }, hint: 'Count the edges from vertex $3$ to each group.', why: 'A vertex lies near the vertices that it is joined to. The groups follow the edges, not the drawing.' },
           { goal: 'Let each triangle become a single point.', setup, check: () => { if (isolated()) return 'a vertex has no edge.'; const z = M().at; return [0, 3, 6].every((i) => [1, 2].every((k) => Math.hypot(z[i][0] - z[i + k][0], z[i][1] - z[i + k][1]) < 1e-6)) || 'the points of a triangle are still apart.'; }, hint: 'What holds the triangles together?', why: 'The simplest way is to remove all edges between the triangles. Then there are three components, $0$ appears three times, and its eigenvectors are constant on each triangle. A few edges between the triangles move the points only a little.' },
-          { goal: 'Let the graph be connected, with two clear groups: the largest gap must be after the second eigenvalue.', setup, check: () => (isolated() ? 'a vertex has no edge.' : pieces(9, E) > 1 ? 'the graph is not connected.' : gap(M().values) === 2 || 'the largest gap is somewhere else.'), hint: 'Join two triangles by many edges, and the third one by few.', why: 'The graph now has two parts with few edges between them. Only one eigenvalue besides $\\nu_1=0$ is still small, so the graph has two groups.' },
+          { goal: 'Let the graph be connected, with two clear groups: the largest gap must be after the second eigenvalue.', setup, check: () => (isolated() ? 'a vertex has no edge.' : pieces(9, E) > 1 ? 'the graph is not connected.' : gap(M().values) === 2 || 'the largest gap is somewhere else.'), hint: 'Join two triangles by many edges, and the third one by few.', why: 'The graph now has two parts with few edges between them, and the picture shows two colours. Only one eigenvalue besides $\\nu_1=0$ is still small, so the graph has two groups.' },
         ],
         onSelect: () => { taps.pick = -1; draw(); },
       });
