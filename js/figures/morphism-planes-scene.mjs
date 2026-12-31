@@ -156,8 +156,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [c(), s()],
         targets: [
-          { goal: 'Both lines $X$ and $Y$ are smooth. Make a fiber product that is not smooth.', setup, check: () => c() === 0 || now(), hint: 'The two maps must have their branch points over the same $s$.', why: 'The curve $x^2=y^2$ consists of two lines through $(0,0)$. There both maps have the derivative $0$.' },
-          { goal: 'Take a smooth fiber product. Find $s$ with exactly two real points over it.', setup, check: () => (!c() ? '$c$ is $0$.' : Z().length === 2 || `there are $${Z().length}$ real points.`), hint: 'Over the larger one of the two branch points one of the two maps has only one point.', why: 'One map has two points over $s$ and the other one has one point. The numbers are multiplied: $2\\cdot1=2$.' },
+          { goal: 'Both lines $X$ and $Y$ are smooth. Make a fiber product that is not smooth.', setup, check: () => c() === 0 || now(), hint: 'Each of the two maps has one value of $s$ with only one point over it. Make these two values equal.', why: 'The curve $x^2=y^2$ consists of two lines through $(0,0)$. There both maps have the derivative $0$.' },
+          { goal: 'Take a smooth fiber product. Find $s$ with exactly two real points over it.', setup, check: () => (!c() ? '$c$ is $0$.' : Z().length === 2 || `there are $${Z().length}$ real points.`), hint: 'For $X$ there is only one point over $s=0$, and for $Y$ only one over $s=c$. Try the larger one of these two values.', why: 'One map has two points over $s$ and the other one has one point. The numbers are multiplied: $2\\cdot1=2$.' },
           { goal: 'Find $c\\ne0$ for which the fiber product is singular.', setup, impossible: true, check: () => now(), why: 'At a singular point both derivatives $2x$ and $-2y$ of $x^2-y^2-c$ are $0$. So the point is $(0,0)$, and there $c=x^2-y^2=0$.' },
         ],
         onSelect: () => draw(),
