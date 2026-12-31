@@ -5,38 +5,61 @@
       "title": "SVD and Eckart–Young",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A matrix has the singular values $5,3,2,1$. One keeps the first two layers. What is the squared error $\\|A-A_2\\|_F^2$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$2^2+1^2$."
+        },
+        {
           "type": "mcq",
-          "q": "Let $A\\in\\mathbb{R}^{m\\times n}$ have SVD $A=U\\Sigma V^{T}$ with singular values $\\sigma_1\\ge\\cdots\\ge\\sigma_r>0$. The rank-$k$ truncation $A_k=\\sum_{i=1}^{k}\\sigma_i u_i v_i^{T}$ minimises $\\|A-B\\|_F$ over rank-$\\le k$ matrices $B$. What is the optimal value of $\\|A-B\\|_F^{2}$?",
+          "q": "What does one layer $\\sigma uv^T$ look like?",
           "choices": [
-            "$\\sum_{i=1}^{k}\\sigma_i^{2}$",
-            "$\\sum_{i=k+1}^{r}\\sigma_i^{2}$",
-            "$\\sigma_{k+1}$",
-            "$\\sigma_{k+1}^{2}\\,(r-k)$"
+            "All its entries are equal.",
+            "Only its diagonal is not $0$.",
+            "All its rows are multiples of one row.",
+            "It is symmetric."
           ],
-          "answer": 1,
-          "explain": "Eckart–Young: the optimal Frobenius error is the sum of squared tail singular values, $\\sum_{i>k}\\sigma_i^{2}$. The operator-2-norm version gives $\\sigma_{k+1}$ as the optimum.",
-          "hint": "The total Frobenius energy of $A$ is $\\sum_i \\sigma_i^{2}$; the truncation keeps the first $k$ and loses the rest."
+          "answer": 2,
+          "explain": "The entry in the row $i$ and the column $j$ is $\\sigma u_iv_j$."
         },
         {
           "type": "numeric",
-          "q": "A $5\\times 5$ matrix has singular values $\\sigma=(4, 3, 1, 0.5, 0)$. What is the relative Frobenius error $\\|A-A_2\\|_F^{2}/\\|A\\|_F^{2}$ when truncating to rank $k=2$?",
-          "answer": 0.05,
-          "tol": 1e-3,
-          "explain": "Total $\\|A\\|_F^{2}=16+9+1+0.25+0=26.25$. Tail $\\|A-A_2\\|_F^{2}=1+0.25+0=1.25$. Ratio $=1.25/26.25 \\approx 0.0476$.",
-          "hint": "Square each tail singular value, sum, divide by the sum of all squared singular values."
+          "q": "How many numbers does one store for $10$ layers of a picture with $500\\times300$ points?",
+          "answer": 8010,
+          "tol": 0.000001,
+          "explain": "$10\\cdot(500+300+1)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$A=\\begin{pmatrix}0&2\\\\3&0\\end{pmatrix}$. What is the largest singular value?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$A^TA=\\begin{pmatrix}9&0\\\\0&4\\end{pmatrix}$ has the eigenvalues $9$ and $4$.",
+          "hint": "Compute $A^TA$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that is true of the SVD $A=U\\Sigma V^{T}$ of a real $m\\times n$ matrix $A$.",
+          "type": "numeric",
+          "q": "The sum of the squares of all entries of $A$ is $100$. The best matrix of rank $1$ has the squared error $36$. What is $\\sigma_1$?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$\\sigma_1^2=100-36=64$.",
+          "hint": "The squares of all singular values add up to $\\|A\\|_F^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof of Eckart and Young, why is there a vector $x\\ne0$ in the span of $v_1,\\dots,v_{k+1}$ with $Bx=0$?",
           "choices": [
-            "The right singular vectors $v_i$ are eigenvectors of $A^{T}A$ with eigenvalue $\\sigma_i^{2}$.",
-            "The left singular vectors $u_i$ are eigenvectors of $AA^{T}$ with eigenvalue $\\sigma_i^{2}$.",
-            "The singular values are uniquely determined by $A$ even if $U$ and $V$ are not.",
-            "If $A$ is square and invertible, $\\sigma_i(A^{-1}) = 1/\\sigma_i(A)$ for the same ordering."
+            "Because $B$ has rank at most $k$, and the space has dimension $k+1$",
+            "Because $A$ and $B$ are close",
+            "Because $B$ is symmetric",
+            "Because $\\sigma_{k+1}=0$"
           ],
-          "answer": [0, 1, 2],
-          "explain": "$A^{T}A=V\\Sigma^{T}\\Sigma V^{T}$ and $AA^{T}=U\\Sigma\\Sigma^{T}U^{T}$ make the first two clear. Singular values are unique (the eigenvalues of $A^{T}A$, square-rooted). The last is wrong because $\\sigma_i(A^{-1})$ uses the <em>reverse</em> ordering: the largest singular value of $A^{-1}$ is $1/\\sigma_n(A)$, the smallest of $A$.",
-          "hint": "Square the SVD: $A^{T}A$ and $AA^{T}$ are both PSD and share the spectrum $\\sigma_i^{2}$. For the inverse, think which singular value of $A$ corresponds to the largest singular value of $A^{-1}$."
+          "answer": 0,
+          "explain": "A matrix of rank at most $k$ cannot be injective on a space of dimension $k+1$.",
+          "hint": "Compare the dimension of the space with the rank of $B$."
         }
       ]
     },
@@ -44,38 +67,66 @@
       "title": "Principal component analysis",
       "questions": [
         {
+          "type": "numeric",
+          "q": "The covariance matrix has the eigenvalues $8,\\,1.5,\\,0.5$. How many percent of the variance does the first direction carry?",
+          "answer": 80,
+          "tol": 0.000001,
+          "explain": "$\\frac8{10}$."
+        },
+        {
           "type": "mcq",
-          "q": "PCA is run on a centered $n\\times d$ data matrix $\\tilde X$ with sample covariance $S=\\tfrac{1}{n}\\tilde X^{T}\\tilde X$. Which is the correct relationship between the singular values $\\sigma_j$ of $\\tilde X$ and the eigenvalues $\\lambda_j$ of $S$?",
+          "q": "What does one do first?",
           "choices": [
-            "$\\lambda_j = \\sigma_j$",
-            "$\\lambda_j = \\sigma_j^{2}$",
-            "$\\lambda_j = \\sigma_j^{2}/n$",
-            "$\\lambda_j = \\sigma_j/\\sqrt n$"
+            "Remove the smallest coordinate.",
+            "Move the mean of the points to $0$.",
+            "Sort the points.",
+            "Choose the number of groups."
           ],
-          "answer": 2,
-          "explain": "$S = \\tfrac{1}{n}\\tilde X^{T}\\tilde X = \\tfrac{1}{n}V\\Sigma^{2}V^{T}$, so the eigenvalues of $S$ are $\\sigma_j^{2}/n$. PC$_j$ captures variance $\\lambda_j$.",
-          "hint": "Write $\\tilde X = U\\Sigma V^{T}$ and substitute into the definition of $S$."
+          "answer": 1,
+          "explain": "The variance measures the distance from the mean."
+        },
+        {
+          "type": "mcq",
+          "q": "Someone changes one coordinate from metres to millimetres. What happens?",
+          "choices": [
+            "Nothing changes.",
+            "All eigenvalues are divided by $1000$.",
+            "The method cannot be used any more.",
+            "This coordinate can now dominate the first direction."
+          ],
+          "answer": 3,
+          "explain": "Its variance becomes $10^6$ times larger, though nothing real has changed."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Three points $(-1,-1),(0,0),(1,1)$. What is the largest eigenvalue of the covariance matrix, with the factor $\\frac1n$?",
+          "answer": 1.3333333333333333,
+          "tol": 0.005,
+          "explain": "Along the diagonal the points have the places $-\\sqrt2,0,\\sqrt2$. The variance is $\\frac{2+0+2}3$.",
+          "hint": "In which direction do the points lie? Compute the variance along it."
+        },
+        {
+          "type": "mcq",
+          "q": "Points in the plane have the variance $5$ along a line through the mean and $2$ across it. For another line the variance along it is $6$. What is the variance across the other line?",
+          "choices": [
+            "One cannot know.",
+            "$2$",
+            "$3$",
+            "$1$"
+          ],
+          "answer": 3,
+          "explain": "The sum is always $7$.",
+          "hint": "Which number does not depend on the line?"
         },
         {
           "type": "numeric",
-          "q": "Three PCs of a centered data matrix capture variances $\\lambda_1=12, \\lambda_2=3, \\lambda_3=1$ (out of total variance $\\sum_j \\lambda_j = 18$ across all $d$ features, with the remaining $2$ units in PCs $\\ge 4$). What fraction of variance is explained by the first two PCs?",
-          "answer": 0.8333,
-          "tol": 0.01,
-          "explain": "$(\\lambda_1+\\lambda_2)/\\sum_j\\lambda_j = 15/18 \\approx 0.833$.",
-          "hint": "Divide the partial sum by the total variance."
-        },
-        {
-          "type": "mcq",
-          "q": "A student claims: 'The first principal component is the direction along which the projected data has the smallest variance, because PCA minimises reconstruction error.' What is wrong?",
-          "choices": [
-            "PCA actually maximises variance along PC1; the equivalent dual statement is that it minimises reconstruction error along the orthogonal complement.",
-            "Nothing is wrong — PCA minimises variance.",
-            "PCA only minimises reconstruction error if the data has zero mean.",
-            "The first PC is the eigenvector with the smallest eigenvalue, not the largest."
-          ],
-          "answer": 0,
-          "explain": "PC1 maximises variance of the projection $\\tilde X v$ over unit $v$ — equivalently, it is the unit direction that minimises the residual $\\|\\tilde X - \\tilde X vv^{T}\\|_F^{2}$ (the orthogonal-complement reconstruction error). The student inverted the variance statement.",
-          "hint": "Eckart–Young plus the Pythagorean identity: total variance = projected variance + residual variance."
+          "q": "The matrix $Y$ of $50$ points with the mean $0$ has the largest singular value $10$. What is the variance along the first direction?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\lambda_1=\\frac{\\sigma_1^2}n=\\frac{100}{50}$.",
+          "hint": "How are $\\lambda_i$ and $\\sigma_i$ connected?"
         }
       ]
     },
@@ -84,37 +135,60 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For an unweighted undirected graph with $c$ connected components, the dimension of $\\ker L$ equals $c$. A graph has Laplacian spectrum (sorted ascending) $\\{0, 0, 0, 0.7, 1.2, 2.4, 3.1\\}$. How many connected components does it have?",
+          "q": "A chain $a-b-c$ with the weights $1$ and the numbers $f=(2,0,1)$. What is the energy?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$(2-0)^2+(0-1)^2$."
+        },
+        {
+          "type": "numeric",
+          "q": "The Laplacian of a network has the eigenvalues $0,0,0,2,5$. How many connected parts does the network have?",
           "answer": 3,
-          "tol": 0,
-          "explain": "Multiplicity of the eigenvalue $0$ in $L$ equals the number of connected components. Three zeros ⇒ three components.",
-          "hint": "Count the zero eigenvalues."
+          "tol": 0.000001,
+          "explain": "The eigenvalue $0$ appears once for each part."
         },
         {
           "type": "mcq",
-          "q": "Which expression equals $f^{T}Lf$ where $L=D-A$ is the combinatorial Laplacian of an unweighted graph $G$?",
+          "q": "Which numbers have the energy $0$ on a connected network?",
           "choices": [
-            "$\\sum_{i\\in V} f_i^{2}$",
-            "$\\sum_{ij\\in E} (f_i - f_j)^{2}$",
-            "$\\sum_{ij\\in E} f_i f_j$",
-            "$\\sum_{i\\in V} d_i f_i^{2}$"
+            "Those with the sum $0$",
+            "Only all $0$",
+            "All equal numbers",
+            "Those of the second eigenvector"
           ],
-          "answer": 1,
-          "explain": "The Dirichlet energy: $f^{T}Lf = \\sum_i d_i f_i^{2} - \\sum_{ij}A_{ij}f_i f_j = \\sum_{ij\\in E}(f_i-f_j)^{2}$. It is the discrete analogue of $\\int\\|\\nabla f\\|^{2}$.",
-          "hint": "Expand $L=D-A$ and group terms by edges."
+          "answer": 2,
+          "explain": "Along each line the two ends must be equal."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Two dots are connected by a line with the weight $1$. What is $\\lambda_2$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$L=\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$, and $L\\binom1{-1}=\\binom2{-2}$.",
+          "hint": "Try $f=(1,-1)$."
         },
         {
-          "type": "multi-select",
-          "q": "Select every statement that is true of the symmetric normalised Laplacian $L_{\\mathrm{sym}} = I - D^{-1/2}AD^{-1/2}$ for a finite weighted graph $G$ with positive vertex degrees.",
+          "type": "numeric",
+          "q": "All $4$ dots are connected with each other, with the weight $1$. What is the quotient of energy and sum of squares for $f=(1,-1,0,0)$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The line between the first two gives $4$, the four lines to the others give $1$ each. So $\\frac82$.",
+          "hint": "List the six lines and their squared differences."
+        },
+        {
+          "type": "mcq",
+          "q": "Why must one ask for $\\sum f_i=0$ in the quotient for $\\lambda_2$?",
           "choices": [
-            "Its spectrum lies in $[0, 2]$.",
-            "Its smallest eigenvalue is $0$ with eigenvector $D^{1/2}\\mathbf{1}$.",
-            "It has eigenvalue $2$ if and only if $G$ has a bipartite connected component.",
-            "It is similar to the random-walk Laplacian $L_{\\mathrm{rw}} = I - D^{-1}A$ via $D^{1/2}$."
+            "Otherwise the energy could be negative.",
+            "Otherwise all equal numbers would give $0$.",
+            "Otherwise the matrix is not symmetric.",
+            "Otherwise there are infinitely many dots."
           ],
-          "answer": [0, 1, 2, 3],
-          "explain": "All four are classical: spectrum $\\subseteq [0,2]$ by Gershgorin; $L_{\\mathrm{sym}}\\,D^{1/2}\\mathbf{1}=0$; $\\lambda=2$ iff a bipartite component exists; and $L_{\\mathrm{sym}} = D^{1/2}L_{\\mathrm{rw}}D^{-1/2}$ makes them similar (same spectrum).",
-          "hint": "Each statement is in the first paragraph of any spectral-graph-theory text — verify them by elementary linear algebra."
+          "answer": 1,
+          "explain": "Equal numbers belong to $\\lambda_1=0$. The condition excludes them.",
+          "hint": "Which $f$ is calmest without the condition?"
         }
       ]
     },
@@ -122,43 +196,71 @@
       "title": "Spectral clustering",
       "questions": [
         {
-          "type": "ordering",
-          "q": "Order the steps of the Ng–Jordan–Weiss spectral clustering algorithm.",
-          "items": [
-            "Form $L_{\\mathrm{sym}} = I - D^{-1/2}AD^{-1/2}$ from the affinity matrix $A$.",
-            "Run $k$-means on the rows of $\\tilde U$ to assign each vertex to a cluster.",
-            "Compute the $k$ eigenvectors $u_1,\\dots,u_k$ corresponding to the smallest eigenvalues of $L_{\\mathrm{sym}}$.",
-            "Row-normalise the matrix $U=[u_1,\\dots,u_k]$ to obtain $\\tilde U$ with unit-length rows."
+          "type": "mcq",
+          "q": "Why can two centres not separate a ring from the points inside it?",
+          "choices": [
+            "The ring has more points.",
+            "The border between two centres is a straight line.",
+            "The points have different sizes.",
+            "The centres cannot be moved."
           ],
-          "answer": [0, 2, 3, 1],
-          "explain": "Build the normalised Laplacian, extract its bottom $k$ eigenvectors, row-normalise them so each vertex lives on $S^{k-1}$, then $k$-means. The row-normalisation step is what distinguishes Ng–Jordan–Weiss from the earlier Shi–Malik variant.",
-          "hint": "Build operator → eigenvectors → project to sphere → run $k$-means."
+          "answer": 1,
+          "explain": "All points nearer to one centre lie on one side of a line."
+        },
+        {
+          "type": "numeric",
+          "q": "Two groups have $\\mathrm{vol}(S)=10$ and $\\mathrm{vol}(T)=40$. The weight between them is $2$. What is $\\mathrm{Ncut}$?",
+          "answer": 0.25,
+          "tol": 0.0005,
+          "explain": "$2\\cdot(\\frac1{10}+\\frac1{40})=\\frac2{10}+\\frac2{40}$."
         },
         {
           "type": "mcq",
-          "q": "Cheeger's inequality for the normalised Laplacian states $\\lambda_2/2 \\le h(G) \\le \\sqrt{2\\lambda_2}$, where $h(G)$ is the graph conductance. Which conclusion is correct?",
+          "q": "Why does one not simply look for the smallest weight between the groups?",
           "choices": [
-            "A small $\\lambda_2$ certifies that no small-conductance cut exists.",
-            "A small $\\lambda_2$ certifies that a small-conductance cut exists, and the spectral sweep cut achieves it up to a square-root factor.",
-            "Cheeger's inequality is tight: $\\lambda_2 = h(G)^{2}$ for every graph.",
-            "$h(G)$ is exactly $\\lambda_2/2$ for connected graphs."
+            "This is always $0$.",
+            "The weight can be negative.",
+            "All cuts have the same weight.",
+            "One would often cut off a single dot."
+          ],
+          "answer": 3,
+          "explain": "A single dot at the border of a network has only little weight. The division by the volumes prevents this."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "How is the second eigenvector related to the best cut?",
+          "choices": [
+            "It is the best cut.",
+            "It solves an easier problem, in which the dots may have any numbers, not only two values.",
+            "It minimizes the number of lines.",
+            "It works only for networks without weights."
           ],
           "answer": 1,
-          "explain": "Small $\\lambda_2$ ⇒ small $h(G)$ (via the upper bound), and the proof's construction — the spectral sweep cut — explicitly realises a cut with conductance $\\le\\sqrt{2\\lambda_2}$. That's the algorithmic content: an eigenvector gives you an approximate sparsest cut.",
-          "hint": "The bound $h(G)\\le\\sqrt{2\\lambda_2}$ is constructive: the Fiedler vector's sweep cut achieves it."
+          "explain": "The result must still be turned into two groups, for example by the sign.",
+          "hint": "What is allowed in the easier problem?"
+        },
+        {
+          "type": "numeric",
+          "q": "For a network $\\lambda_2=0.02$. By the inequality of Cheeger, what is the largest possible value of $h$?",
+          "answer": 0.2,
+          "tol": 0.0005,
+          "explain": "$\\sqrt{2\\cdot0.02}=\\sqrt{0.04}$.",
+          "hint": "$h\\le\\sqrt{2\\lambda_2}$."
         },
         {
           "type": "mcq",
-          "q": "Which of these is a <em>NP-hard combinatorial problem</em> whose continuous relaxation is precisely the bottom eigenvector problem for $L_{\\mathrm{sym}}$?",
+          "q": "In the figure a large width $w$ gives a wrong result. Why?",
           "choices": [
-            "Maximum independent set",
-            "Normalised cut (Ncut)",
-            "Maximum cut",
-            "Graph isomorphism"
+            "The points move together.",
+            "The eigenvalues become negative.",
+            "Also points far from each other get a large weight, so the ring and the middle are strongly connected.",
+            "The network has no lines any more."
           ],
-          "answer": 1,
-          "explain": "Shi–Malik (2000) showed: minimise $\\mathrm{Ncut}(S,\\bar S)$ over partitions $S\\subset V$ is NP-hard; relax the discrete volume-weighted indicator $f_i \\in \\{\\sqrt{\\operatorname{vol}(\\bar S)/\\operatorname{vol}(S)}, -\\sqrt{\\operatorname{vol}(S)/\\operatorname{vol}(\\bar S)}\\}$ to any real vector orthogonal to $D^{1/2}\\mathbf{1}$, and the optimum is exactly $\\lambda_2(L_{\\mathrm{sym}})$ achieved by the Fiedler vector. (The simpler $\\pm 1$ relaxation is the RatioCut + unnormalised $L$ story.)",
-          "hint": "The combinatorial-to-continuous bridge in spectral clustering."
+          "answer": 2,
+          "explain": "Then a cut through the middle costs hardly more than one between ring and middle, and it gives more equal volumes.",
+          "hint": "Which lines have a weight above $0.1$ if $w$ is large?"
         }
       ]
     },
@@ -166,38 +268,66 @@
       "title": "PageRank",
       "questions": [
         {
+          "type": "numeric",
+          "q": "There are $20$ pages, and $\\alpha=0.8$. What is the smallest possible rank of a page?",
+          "answer": 0.01,
+          "tol": 0.00005,
+          "explain": "$\\frac{1-\\alpha}n=\\frac{0.2}{20}$."
+        },
+        {
           "type": "mcq",
-          "q": "What role does the damping factor $\\alpha\\in(0,1)$ play in the PageRank construction $G_\\alpha = \\alpha P + (1-\\alpha)\\tfrac{1}{n}\\mathbf{1}\\mathbf{1}^{T}$?",
+          "q": "What is the rank of a page?",
           "choices": [
-            "It is the eigenvalue of $G_\\alpha$ corresponding to the PageRank vector.",
-            "It is the rate at which the random surfer follows a link rather than teleporting; the teleportation $(1-\\alpha)\\tfrac{1}{n}\\mathbf{1}\\mathbf{1}^{T}$ guarantees irreducibility.",
-            "It is the smallest eigenvalue of $G_\\alpha$, and controls the spectral gap.",
-            "It is the convergence tolerance of power iteration."
+            "The share of time that a random visitor spends there",
+            "The number of its own links",
+            "The number of links to it",
+            "The number of words on it"
           ],
-          "answer": 1,
-          "explain": "With probability $\\alpha$ the surfer follows the link transition $P$; with probability $1-\\alpha$ it jumps to a uniformly random page. The rank-one teleportation term guarantees the perturbed chain is irreducible and aperiodic, so Perron–Frobenius gives a unique positive stationary vector. The dominant eigenvalue of $G_\\alpha$ is $1$, not $\\alpha$.",
-          "hint": "$\\alpha$ controls a probabilistic mixture of two transitions; teleportation is what guarantees the Markov chain is well-behaved."
+          "answer": 0,
+          "explain": "So links from important pages count more."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the visitor sometimes jump to any page?",
+          "choices": [
+            "Because links are often broken",
+            "To make the calculation longer",
+            "Otherwise the visitor could be caught in a small group of pages.",
+            "So that all pages get the same rank"
+          ],
+          "answer": 2,
+          "explain": "Without jumps pages outside of such a trap get the rank $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Page $B$ has the rank $0.4$ and links to $4$ pages, among them $A$. Nobody else links to $A$. There are $5$ pages, all with links, and $\\alpha=0.85$. What is the rank of $A$?",
+          "answer": 0.115,
+          "tol": 0.0005,
+          "explain": "$0.85\\cdot\\frac{0.4}4+\\frac{0.15}5=0.085+0.03$.",
+          "hint": "$A$ gets a quarter of the rank of $B$ times $\\alpha$, and its share of the jumps."
+        },
+        {
+          "type": "mcq",
+          "q": "How does the number of steps for a given accuracy depend on the number of pages, by the bound $2\\alpha^t$?",
+          "choices": [
+            "It grows like $n$.",
+            "It grows like $\\sqrt n$.",
+            "It does not depend on it.",
+            "It falls."
+          ],
+          "answer": 2,
+          "explain": "Only $\\alpha$ appears. But each step takes longer if there are more links.",
+          "hint": "Which letters appear in the bound?"
         },
         {
           "type": "numeric",
-          "q": "Power iteration on $G_\\alpha$ converges geometrically with rate (at most) $\\alpha$. For $\\alpha=0.85$, roughly how many iterations are needed to drive the residual below $10^{-6}$ (use $\\log_{10}(0.85)\\approx -0.0706$)?",
-          "answer": 85,
-          "tol": 5,
-          "explain": "$\\alpha^{t}\\le 10^{-6}$ gives $t\\ge 6/0.0706\\approx 85$. Independent of $n$ — that's the engineering miracle.",
-          "hint": "Solve $\\alpha^{t}=10^{-6}$ for $t$ in log base 10."
-        },
-        {
-          "type": "mcq",
-          "q": "A student claims: 'PageRank works on any directed graph because $P$ alone is column-stochastic — the damping is just a convenience.' What is wrong?",
-          "choices": [
-            "Nothing is wrong.",
-            "Without damping, $P$ may have multiple stationary distributions if the chain is reducible (e.g. dangling pages or rank sinks), so the PageRank vector is not well-defined.",
-            "$P$ is row-stochastic, not column-stochastic.",
-            "$P$ has eigenvalues $> 1$ if the graph has cycles."
-          ],
-          "answer": 1,
-          "explain": "Real web graphs have dangling nodes (pages with no outlinks) and rank sinks (groups that link only inwards). Without the teleportation, $P$ is reducible and Perron–Frobenius doesn't give uniqueness. Damping $(1-\\alpha)\\tfrac{1}{n}\\mathbf{1}\\mathbf{1}^{T}$ is what makes the stationary distribution exist, be unique, and be approximable by power iteration.",
-          "hint": "What goes wrong on a graph with a dangling node?"
+          "q": "Two pages. $A$ links only to $B$, and $B$ only to $A$. What is the rank of $A$ for $\\alpha=0.85$?",
+          "answer": 0.5,
+          "tol": 0.0005,
+          "explain": "Both pages are in the same position, so both have $\\frac12$.",
+          "hint": "What happens if one exchanges the names of the pages?"
         }
       ]
     },
@@ -206,37 +336,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Johnson–Lindenstrauss lemma says that any $n$ points in $\\mathbb{R}^{d}$ can be embedded in $\\mathbb{R}^{k}$ via a random Gaussian projection with all pairwise distances preserved to factor $1\\pm\\varepsilon$, provided $k$ satisfies which bound?",
+          "q": "Why does $Ag$ for a random vector $g$ tell something about the first layers?",
           "choices": [
-            "$k = O(d/\\varepsilon^{2})$",
-            "$k = O(n/\\varepsilon^{2})$",
-            "$k = O(\\log n / \\varepsilon^{2})$",
-            "$k = O(\\log d / \\varepsilon^{2})$"
+            "$g$ is close to $v_1$.",
+            "$Ag$ is always a multiple of $u_1$.",
+            "Random vectors have the length $1$.",
+            "The parts with a large $\\sigma_i$ get a large weight in the mixture."
           ],
-          "answer": 2,
-          "explain": "JL: $k\\ge 8\\log n/\\varepsilon^{2}$ suffices (with probability $\\ge 1-1/n$). The target dimension is independent of the source dimension $d$ — only the number of points and the desired distortion matter.",
-          "hint": "Union-bound over $\\binom{n}{2}$ pairs."
+          "answer": 3,
+          "explain": "$Ag=\\sum_i\\sigma_i(v_i^Tg)u_i$. The numbers $v_i^Tg$ all have the same distribution."
         },
         {
           "type": "numeric",
-          "q": "How many target dimensions $k$ does JL recommend for $n=10^{4}$ points to be preserved at $\\varepsilon=0.1$ distortion (use $\\log n \\approx 9.21$ for natural log)?",
-          "answer": 7368,
-          "tol": 100,
-          "explain": "$k\\ge 8\\ln n/\\varepsilon^{2} \\approx 8\\cdot 9.21 / 0.01 \\approx 7368$. The constant in front is sometimes given as $4$ or $24$ depending on the proof; the scaling $\\log n/\\varepsilon^{2}$ is what matters.",
-          "hint": "Plug into $k = 8\\log n/\\varepsilon^{2}$ with $\\log=\\ln$."
+          "q": "$k=5$ and $p=6$. What is the factor $1+\\frac k{p-1}$ in the bound for the error?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$1+\\frac55$."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps of randomized SVD (Halko–Martinsson–Tropp) for finding the top-$k$ singular vectors of $A\\in\\mathbb{R}^{m\\times n}$.",
-          "items": [
-            "Compute the small SVD $\\hat U\\hat\\Sigma V^{T} = Q^{T}A$ and set $U = Q\\hat U$.",
-            "Compute the dense product $Y = A\\,\\Omega \\in\\mathbb{R}^{m\\times (k+p)}$.",
-            "Orthonormalise the columns of $Y$ via QR: $Y = QR$.",
-            "Draw a random Gaussian sketch matrix $\\Omega\\in\\mathbb{R}^{n\\times (k+p)}$."
+          "type": "mcq",
+          "q": "When do random mixtures work well with few columns?",
+          "choices": [
+            "If the singular values fall quickly",
+            "If all singular values are equal",
+            "If the matrix is square",
+            "If the entries are positive"
           ],
-          "answer": [3, 1, 2, 0],
-          "explain": "Sketch → multiply → orthonormalise → restrict-and-decompose. The expensive step is the $A\\Omega$ product; everything after that is $O((m+n)(k+p)^{2})$ at most, dwarfed by the sketch.",
-          "hint": "The flow is: pick a random subspace, project $A$ onto it, decompose the projection."
+          "answer": 0,
+          "explain": "Then a few layers contain almost everything."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Can $QQ^TA$ with $l$ columns be nearer to $A$ than the best matrix of rank $l$?",
+          "choices": [
+            "Yes, with luck",
+            "Yes, if $l$ is large",
+            "Only if $A$ is symmetric",
+            "No, never"
+          ],
+          "answer": 3,
+          "explain": "$QQ^TA$ has rank at most $l$, so Eckart and Young applies.",
+          "hint": "What is the rank of $QQ^TA$?"
+        },
+        {
+          "type": "numeric",
+          "q": "One wants $k=20$ layers and a factor of at most $1.5$ in the bound. How large must $p$ be at least?",
+          "answer": 41,
+          "tol": 0.000001,
+          "explain": "$\\frac{20}{p-1}\\le0.5$ means $p-1\\ge40$.",
+          "hint": "Solve $1+\\frac k{p-1}\\le1.5$."
+        },
+        {
+          "type": "mcq",
+          "q": "Points with $10^6$ coordinates are projected at random. What does the number of coordinates that one needs for the same $\\varepsilon$ depend on?",
+          "choices": [
+            "On the old number of coordinates",
+            "On the logarithm of the number of points",
+            "On the largest distance",
+            "On the mean of the points"
+          ],
+          "answer": 1,
+          "explain": "$l$ is a constant times $\\frac{\\log N}{\\varepsilon^2}$, where $N$ is the number of points.",
+          "hint": "Look at the lemma of Johnson and Lindenstrauss."
         }
       ]
     },
@@ -244,43 +407,66 @@
       "title": "The Nyström method",
       "questions": [
         {
+          "type": "numeric",
+          "q": "One place $z$ is chosen, and $k(x,z)=0.6$, $k(x,x)=k(z,z)=1$. What is the error at $x$?",
+          "answer": 0.64,
+          "tol": 0.0005,
+          "explain": "$1-0.6^2$."
+        },
+        {
+          "type": "numeric",
+          "q": "There are $10\\,000$ points, and one chooses $100$. How many numbers are in the table $K_{nZ}$?",
+          "answer": 1000000,
+          "tol": 0.000001,
+          "explain": "$10^4\\cdot10^2$, instead of $10^8$ for the full table."
+        },
+        {
           "type": "mcq",
-          "q": "The Nyström approximation $\\tilde K = K_{nm}K_{mm}^{+}K_{nm}^{T}$ replaces an $n\\times n$ kernel matrix $K$ with a rank-$m$ approximation based on $m$ landmarks. What is the dominant storage cost?",
+          "q": "Where is the error always $0$?",
           "choices": [
-            "$O(n^{2})$",
-            "$O(nm)$",
-            "$O(m^{2})$",
-            "$O(n\\log m)$"
+            "Nowhere",
+            "At the chosen points",
+            "At the mean of all points",
+            "At the point that is farthest away"
           ],
           "answer": 1,
-          "explain": "$K_{nm}\\in\\mathbb{R}^{n\\times m}$ dominates: $O(nm)$. $K_{mm}^{+}\\in\\mathbb{R}^{m\\times m}$ is $O(m^{2})$, negligible when $m\\ll n$. The point of Nyström is exactly that you avoid materialising the full $n^{2}$ matrix.",
-          "hint": "Which of the two blocks is bigger when $m\\ll n$?"
-        },
+          "explain": "The feature of a chosen point lies in the space of the chosen features."
+        }
+      ],
+      "hard": [
         {
-          "type": "multi-select",
-          "q": "Select every property that the Nyström approximation $\\tilde K = K_{nm}K_{mm}^{+}K_{nm}^{T}$ shares with the original positive semidefinite kernel matrix $K$.",
-          "choices": [
-            "Positive semidefiniteness.",
-            "Symmetry.",
-            "Rank: $\\tilde K$ has the same rank as $K$.",
-            "Eigenvectors: the top-$m$ Nyström eigenvectors are the Nyström extensions of the eigenvectors of $K_{mm}$ to the full point set."
-          ],
-          "answer": [0, 1, 3],
-          "explain": "$\\tilde K$ is symmetric PSD by construction (a Gram product) and its top-$m$ eigenpairs are the Nyström extensions described. Rank is generally <em>not</em> preserved — $\\tilde K$ has rank $\\le m$, while $K$ may be full rank.",
-          "hint": "$\\tilde K$ factors as $X^{T}X$ for an explicit $X$; the rank claim conflates 'approximate' with 'exact'."
+          "type": "numeric",
+          "q": "One place $z$ is chosen with $k(z,z)=1$, $k(x,z)=0.9$ and $k(y,z)=-0.5$. What similarity does the method give for $x$ and $y$?",
+          "answer": -0.45,
+          "tol": 0.0005,
+          "explain": "$\\tilde K_{xy}=0.9\\cdot1^{-1}\\cdot(-0.5)$.",
+          "hint": "Put $Z=\\{z\\}$ into the formula for $\\tilde K$."
         },
         {
           "type": "mcq",
-          "q": "Which landmark-selection scheme provides the strongest theoretical guarantee — needing only $m = O(k\\log k/\\varepsilon^{2})$ landmarks for relative-$\\varepsilon$ recovery of the top-$k$ eigenpairs of a kernel matrix?",
+          "q": "What happens to the error at a point if one chooses more places?",
           "choices": [
-            "Uniform random sampling.",
-            "$k$-means clustering of the points, then take cluster centers as landmarks.",
-            "Leverage-score sampling — sample each point with probability proportional to its diagonal in the projection onto the top-$k$ subspace.",
-            "Greedy max-min coverage of the data."
+            "It can rise.",
+            "It always falls to $0$.",
+            "It is always the same.",
+            "It never rises."
+          ],
+          "answer": 3,
+          "explain": "The space of the chosen features becomes larger, so the nearest vector in it cannot be farther away.",
+          "hint": "What happens to the distance from a vector to a space if the space grows?"
+        },
+        {
+          "type": "mcq",
+          "q": "The data consist of a large group and a very small one far away. What is the danger of a choice by chance?",
+          "choices": [
+            "The method becomes slow.",
+            "$K$ is no longer symmetric.",
+            "No point of the small group may be chosen, and then it is described badly.",
+            "The large group is described badly."
           ],
           "answer": 2,
-          "explain": "Drineas–Mahoney (2005) and Alaoui–Mahoney (2015): leverage scores are the diagonal entries of $UU^{T}$ where $U$ holds the top-$k$ eigenvectors of $K$. Sampling proportionally to leverage scores beats uniform sampling by a factor of $k$ in the required landmark count, with relative-error guarantees.",
-          "hint": "The 'importance' of a point for the top-$k$ subspace is encoded in its leverage score."
+          "explain": "Then the error is almost $1$ at all points of the small group.",
+          "hint": "Think of the two groups in the figure and two choices in the same group."
         }
       ]
     }

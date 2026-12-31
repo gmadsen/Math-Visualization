@@ -662,6 +662,20 @@ const PAGES = [
     quiz: 'sc-ito-integral',
   },
   {
+    // Spectral methods for data. Plane figures of js/figures/data-planes.mjs.
+    page: 'spectral-methods-data.html',
+    interact: [
+      { widget: 'w-spec-layers', click: '#w-spec-layers-board [data-key="l0"]' },
+      { widget: 'w-spec-axis', range: '#ax-a' },
+      { widget: 'w-spec-calm', drag: '#w-spec-calm-board [data-key="f1"]', by: [0, -60] },
+      { widget: 'w-spec-groups', click: '#gp-m [data-v="net"]' },
+      { widget: 'w-spec-surf', click: '#w-spec-surf-board [data-key="p3"]' },
+      { widget: 'w-spec-sketch', range: '#sk-l' },
+      { widget: 'w-spec-places', click: '#w-spec-places-board [data-key="s5"]' },
+    ],
+    quiz: 'svd-eckart-young',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
