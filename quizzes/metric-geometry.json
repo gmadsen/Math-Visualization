@@ -1,0 +1,350 @@
+{
+  "topic": "metric-geometry",
+  "quizzes": {
+    "mge-length": {
+      "title": "Length spaces",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Take the circle of the radius $1$ with the length of the shorter arc as distance. How far apart are two opposite points, to two decimals?",
+          "answer": 3.141592653589793,
+          "tol": 0.006,
+          "explain": "Half of the circle has the length $\\pi\\approx3.14$.",
+          "hint": "How long is half of the circle?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the line with the distance $\\sqrt{|x-y|}$ not a length space?",
+          "choices": [
+            "Its distance violates the triangle inequality.",
+            "The way from $0$ to $1$ has infinite length.",
+            "There is no path from $0$ to $1$."
+          ],
+          "answer": 1,
+          "explain": "With $n$ equal steps the sum is $\\sqrt n$. So the infimum of the lengths is not $1$.",
+          "hint": "Divide the way into $n$ steps."
+        },
+        {
+          "type": "mcq",
+          "q": "A path leads from $x$ to $y$. What is always true?",
+          "choices": [
+            "Its length is at least $d(x,y)$.",
+            "Its length is equal to $d(x,y)$.",
+            "Its length is finite."
+          ],
+          "answer": 0,
+          "explain": "The triangle inequality gives this for each sum.",
+          "hint": "Use the triangle inequality."
+        }
+      ]
+    },
+    "mge-shortest": {
+      "title": "Existence of shortest paths",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why is there no shortest path from $(-1,0)$ to $(1,0)$ in the plane without $(0,0)$?",
+          "choices": [
+            "The two points have an infinite distance.",
+            "All paths between them have the same length.",
+            "The only candidate runs through the missing point."
+          ],
+          "answer": 2,
+          "explain": "The infimum of the lengths is $2$, but only the straight segment has this length.",
+          "hint": "Which path would have the length $2$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The two points with infinitely many threads form a complete space. Which condition of the theorem fails?",
+          "choices": [
+            "compact neighbourhoods",
+            "it is a length space",
+            "the distance is finite"
+          ],
+          "answer": 0,
+          "explain": "Each ball around an end point contains pieces of infinitely many threads.",
+          "hint": "Look at a small ball around an end point."
+        },
+        {
+          "type": "mcq",
+          "q": "Which space satisfies all conditions of the theorem?",
+          "choices": [
+            "the open unit disc",
+            "the closed unit disc",
+            "the plane without a point"
+          ],
+          "answer": 1,
+          "explain": "It is compact and hence complete. The other two are not complete.",
+          "hint": "Where can a Cauchy sequence escape?"
+        }
+      ]
+    },
+    "mge-compare": {
+      "title": "Comparison triangles",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "How do the triangles of a CAT($0$) space compare with flat ones of the same sides?",
+          "choices": [
+            "They are at least as fat.",
+            "They are at most as fat.",
+            "They are always equal."
+          ],
+          "answer": 1,
+          "explain": "Any two points on the sides are at most as far apart as their partners.",
+          "hint": "Read the definition for $k=0$."
+        },
+        {
+          "type": "numeric",
+          "q": "On the sphere of the radius $1$ a triangle has three sides of the length $\\tfrac\\pi2$. How large is each angle, in degrees?",
+          "answer": 90,
+          "tol": 0.000001,
+          "explain": "It covers an eighth of the sphere, and its corners are right angles.",
+          "hint": "Think of the north pole and two points of the equator."
+        },
+        {
+          "type": "mcq",
+          "q": "Which space is a CAT($k$) space for each number $k$?",
+          "choices": [
+            "the flat plane",
+            "the unit sphere",
+            "a tree"
+          ],
+          "answer": 2,
+          "explain": "Its triangles are stars without an inside. The flat plane is not a CAT($-1$) space.",
+          "hint": "Which triangles have no inside?"
+        }
+      ]
+    },
+    "mge-cones": {
+      "title": "Cones and polyhedral surfaces",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How large is the angle $\\alpha$ around a corner of a regular tetrahedron, in degrees?",
+          "answer": 180,
+          "tol": 0.000001,
+          "explain": "Three triangles with the angle $60^\\circ$ meet there.",
+          "hint": "How many faces meet in a corner?"
+        },
+        {
+          "type": "mcq",
+          "q": "Around which tip can a shortest path run straight through?",
+          "choices": [
+            "$\\alpha=400^\\circ$",
+            "$\\alpha=300^\\circ$",
+            "$\\alpha=350^\\circ$"
+          ],
+          "answer": 0,
+          "explain": "One needs at least $180^\\circ$ on both sides.",
+          "hint": "How many degrees are needed on each side?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does Alexandrov’s theorem say?",
+          "choices": [
+            "Each surface can be glued from triangles.",
+            "Each polyhedron can be unfolded without overlaps.",
+            "The distances on its surface determine a convex polyhedron."
+          ],
+          "answer": 2,
+          "explain": "They do so up to motions and reflections. The question about unfolding is a different one.",
+          "hint": "What is given, and what is unique?"
+        }
+      ]
+    },
+    "mge-fixed": {
+      "title": "Fixed points in CAT(0) spaces",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "In the flat plane let $d(z,x)=d(z,y)=5$ and $d(x,y)=6$. What is the distance from $z$ to the middle of $x$ and $y$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\tfrac{25}2+\\tfrac{25}2-\\tfrac{36}4=16$. In the flat plane $(*)$ is an equality.",
+          "hint": "Put the numbers into $(*)$."
+        },
+        {
+          "type": "mcq",
+          "q": "A rotation of the circle, with the length of the arc as distance, has no fixed point. Why does the theorem not apply?",
+          "choices": [
+            "The circle is not complete.",
+            "The circle is not a CAT($0$) space.",
+            "The rotation is not an isometry."
+          ],
+          "answer": 1,
+          "explain": "Opposite points are joined by two shortest paths.",
+          "hint": "Are shortest paths unique there?"
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the proof use that the centre is unique?",
+          "choices": [
+            "when the group acts",
+            "when $r$ is defined",
+            "when the middle is formed"
+          ],
+          "answer": 0,
+          "explain": "Each $g$ maps the centre to a centre. Only uniqueness makes it a fixed point.",
+          "hint": "Look at the last step."
+        }
+      ]
+    },
+    "mge-thin": {
+      "title": "Thin triangles",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which space is not hyperbolic?",
+          "choices": [
+            "a tree",
+            "the hyperbolic plane",
+            "the flat plane"
+          ],
+          "answer": 2,
+          "explain": "Large flat triangles are as thick as one likes.",
+          "hint": "Where do triangles get thicker when they grow?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which group is not hyperbolic?",
+          "choices": [
+            "$\\mathbb Z$",
+            "$\\mathbb Z^2$",
+            "the group with two elements"
+          ],
+          "answer": 1,
+          "explain": "Its Cayley graph is a square grid, and from far away it looks like a plane.",
+          "hint": "Which Cayley graph contains large thick triangles?"
+        },
+        {
+          "type": "mcq",
+          "q": "Is each bounded geodesic space hyperbolic?",
+          "choices": [
+            "Yes, take its diameter as $\\delta$.",
+            "No, a sphere has fat triangles.",
+            "Only if it is a tree."
+          ],
+          "answer": 0,
+          "explain": "No two points are farther apart than the diameter. Hyperbolicity says something about large spaces only.",
+          "hint": "How far can a point be from the other sides?"
+        }
+      ]
+    },
+    "mge-converge": {
+      "title": "Gromov–Hausdorff distance",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A space has the diameter $6$. What is its Gromov–Hausdorff distance from a single point?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "It is half of the diameter.",
+          "hint": "The text gives a formula."
+        },
+        {
+          "type": "mcq",
+          "q": "What does it mean if this distance of two compact spaces is $0$?",
+          "choices": [
+            "They have the same diameter only.",
+            "They have equally many points only.",
+            "They are isometric."
+          ],
+          "answer": 2,
+          "explain": "Then the two spaces are the same, up to a map that keeps all distances.",
+          "hint": "Compare with the first axiom of a metric."
+        },
+        {
+          "type": "mcq",
+          "q": "Which sequence of spaces does not satisfy the condition of Gromov’s theorem?",
+          "choices": [
+            "circles whose lengths tend to $0$",
+            "$n$ points, any two at the distance $1$, for $n=1,2,3,\\dots$",
+            "$n$ points at equal steps on a fixed circle, for $n=1,2,3,\\dots$"
+          ],
+          "answer": 1,
+          "explain": "For $\\varepsilon=\\tfrac12$ one needs $n$ balls, and $n$ grows without a bound.",
+          "hint": "How many balls of the radius $\\tfrac12$ are needed?"
+        }
+      ]
+    },
+    "mge-maps": {
+      "title": "Lipschitz extensions and embeddings",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $A=\\{0,4\\}\\subset\\mathbb R$, $f(0)=0$, $f(4)=2$ and $L=1$. What is McShane’s $F(3)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\min(0+3,\\ 2+1)=3$.",
+          "hint": "Compute both terms and take the smaller one."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the star with three tips not fit into a Euclidean space?",
+          "choices": [
+            "Its centre would be the middle of three different pairs.",
+            "It has more points than the space has dimensions.",
+            "Its distances violate the triangle inequality."
+          ],
+          "answer": 0,
+          "explain": "If the centre is the middle of the first and the second tip and also of the first and the third, then the second and the third tip are the same point.",
+          "hint": "Where must the centre lie between two tips?"
+        },
+        {
+          "type": "mcq",
+          "q": "How does the best distortion grow, at worst, for $n$ points in a Euclidean space?",
+          "choices": [
+            "like $n$",
+            "it stays bounded",
+            "like $\\log n$"
+          ],
+          "answer": 2,
+          "explain": "This is the theorem of Bourgain, and expanders show that it cannot be improved essentially.",
+          "hint": "Read the theorem of Bourgain."
+        }
+      ]
+    },
+    "mge-open": {
+      "title": "Metric spaces and groups in 2026",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What do the manuscripts say about hyperbolic groups?",
+          "choices": [
+            "Each of them acts geometrically on a CAT($0$) space.",
+            "Some of them act geometrically on no CAT($0$) space.",
+            "None of them acts geometrically on a CAT($0$) space."
+          ],
+          "answer": 1,
+          "explain": "Many hyperbolic groups do have such an action, for example that of $\\mathbb Z$ on the line.",
+          "hint": "They contain one counterexample."
+        },
+        {
+          "type": "mcq",
+          "q": "What is known in December 2026 about the four theorems of the first list?",
+          "choices": [
+            "They have proofs in Lean, but we know of no refereed version.",
+            "They have been published in journals and are in textbooks.",
+            "They have been withdrawn by the authors."
+          ],
+          "answer": 0,
+          "explain": "A computer has checked the proofs in Lean. Whether each statement in Lean says what is meant must be read by people.",
+          "hint": "Read the paragraph after the list."
+        },
+        {
+          "type": "mcq",
+          "q": "Which question is still open?",
+          "choices": [
+            "whether each doubling subset of a Hilbert space fits into some $\\mathbb R^N$",
+            "whether each hyperbolic group is residually finite",
+            "whether a group without $\\mathbb Z^2$ that acts geometrically on a CAT($0$) space glued from cubes is hyperbolic"
+          ],
+          "answer": 2,
+          "explain": "The manuscripts answer the questions about doubling subsets and residual finiteness, both with no.",
+          "hint": "Look at the last list."
+        }
+      ]
+    }
+  }
+}
