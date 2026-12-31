@@ -29,6 +29,10 @@
 // move past it. Ask only on later steps so the support fades as the proof
 // goes on. The option buttons come from MVTeach.choices (js/widget-teach.js),
 // which the page loads because the renderer names MVTeach when any step asks.
+// Play stops on arriving at an unanswered question or the last step, and only
+// the reader starts it again, so an answer's reasons stay up as long as they
+// want them. Answering moves focus to the feedback (the buttons that had it are
+// rebuilt), and "next step" follows it in the tab order.
 // The answer is published as a `prediction` outcome event for the step
 // (MVTeach.publish; widgets/README.md § "Outcome events").
 //
@@ -43,6 +47,7 @@
 // tokens (var(--yellow), var(--mute), etc.) as the rest of the notebook.
 
 (function(global){
+  let askCount = 0; // numbers the asked steps' feedback ids on the page
   const SVGNS = 'http://www.w3.org/2000/svg';
   function svgEl(tag, attrs){
     const e = document.createElementNS(SVGNS, tag);
@@ -217,6 +222,7 @@
     // Readout (title + body).
     const readTtl = el('div', {
       class: 'ps-step-title',
+      tabIndex: -1,
       style: [
         'color:var(--yellow)',
         'font-weight:600',
@@ -248,6 +254,54 @@
     // Only a scrubber with asked steps gets the box, so plain ones are unchanged.
     const askBox = el('div', { class: 'ps-ask' });
     if(steps.some(s => s.ask)) root.appendChild(askBox);
+
+    // Focus for a control that is about to go: `node` takes it, and `show`
+    // is scrolled into view only as far as needed.
+    function moveFocus(node, show){
+      node.focus({ preventScroll: true });
+      if(show.scrollIntoView) show.scrollIntoView({ block: 'nearest' });
+    }
+    function settleAnswer(i, outcome){
+      answered[i] = true;
+      global.MVTeach.publish(askBox, 'prediction', outcome, i + 1);
+      update();
+      const fb = askBox.querySelector('.ps-feedback');
+      moveFocus(fb, fb);
+    }
+    // The verdict, the reasons and the way on. As a focus target it is named
+    // by the verdict and described by the right option and the reasons.
+    function addFeedback(i, choicesEl){
+      const ask = steps[i].ask;
+      const id = 'ps-fb-' + (++askCount);
+      const right = picks[i] === ask.answer;
+      const fb = el('div', { class: 'ps-feedback', role: 'group', tabIndex: -1 });
+      fb.appendChild(el('strong', { class: 'ps-verdict', id: id + '-v' },
+        [right ? 'Right.' : picks[i] >= 0 ? 'Not that one.' : 'Here is the answer.']));
+      fb.setAttribute('aria-labelledby', id + '-v');
+      fb.dataset.outcome = right ? 'correct' : picks[i] >= 0 ? 'wrong' : 'shown';
+      const described = [];
+      const opts = choicesEl.querySelectorAll('.mv-choice');
+      // Settled options do nothing, so the tab order skips them.
+      opts.forEach(b => { b.tabIndex = -1; });
+      if(!right){ opts[ask.answer].id = id + '-a'; described.push(id + '-a'); }
+      if(ask.why){
+        const why = el('p', { class: 'ps-why', id: id + '-w' });
+        why.innerHTML = ask.why;
+        fb.appendChild(why);
+        described.push(id + '-w');
+      }
+      if(described.length) fb.setAttribute('aria-describedby', described.join(' '));
+      askBox.appendChild(fb);
+      if(i < N-1){
+        const next = el('button', { type: 'button', class: 'mv-linkbtn ps-next' }, ['next step →']);
+        next.addEventListener('click', () => {
+          stopPlay();
+          setStep(i + 1);
+          moveFocus(readTtl, readout);
+        });
+        askBox.appendChild(next);
+      }
+    }
 
     function update(){
       const i = state.step;
@@ -281,33 +335,24 @@
       readBody.innerHTML = withheld ? '' : (s.body || '');
       askBox.innerHTML = '';
       if(s.ask && global.MVTeach){
-        const q = el('div', { class: 'ps-ask-q' });
+        const q = el('div', { class: 'ps-ask-q', tabIndex: -1 });
         q.innerHTML = s.ask.prompt;
         askBox.appendChild(q);
         const ch = global.MVTeach.choices(askBox, {
           label: 'next step',
           options: s.ask.options,
           onPick: (k) => {
-            picks[i] = k; answered[i] = true;
-            global.MVTeach.publish(askBox, 'prediction', k === s.ask.answer ? 'correct' : 'wrong', i + 1);
-            update();
+            picks[i] = k;
+            settleAnswer(i, k === s.ask.answer ? 'correct' : 'wrong');
           }
         });
         if(answered[i]){
           if(picks[i] >= 0) ch.pick(picks[i], true);
           ch.mark(s.ask.answer);
-          if(s.ask.why){
-            const why = el('p', { class: 'ps-why' });
-            why.innerHTML = s.ask.why;
-            askBox.appendChild(why);
-          }
+          addFeedback(i, ch.el);
         } else {
           const show = el('button', { type: 'button', class: 'mv-linkbtn' }, ['just show me']);
-          show.addEventListener('click', () => {
-            answered[i] = true;
-            global.MVTeach.publish(askBox, 'prediction', 'shown', i + 1);
-            update();
-          });
+          show.addEventListener('click', () => settleAnswer(i, 'shown'));
           askBox.appendChild(show);
         }
       }
@@ -346,7 +391,14 @@
     function setStep(i){
       i = Math.max(0, Math.min(reach(), i|0));
       state.step = i;
+      // Stop on arrival, not at the next tick: by then a quick answer would
+      // have opened the way on, and play would run past its reasons.
+      const arrived = state.playing && i >= reach();
+      const onPlay = document.activeElement === playBtn;
+      if(arrived) stopPlay();
       update();
+      // Play is now disabled if this is a question; hand its focus on.
+      if(arrived && onPlay && playBtn.disabled) moveFocus(askBox.querySelector('.ps-ask-q') || readTtl, askBox);
     }
 
     // Stopped at the furthest step the reader may visit (an unanswered
@@ -365,12 +417,13 @@
     }
     function tick(){
       if(!state.playing) return;
-      if(state.step >= reach()){ stopPlay(); return; }
       setStep(state.step + 1);
-      state.timer = setTimeout(tick, autoplayMs);
+      if(state.playing) state.timer = setTimeout(tick, autoplayMs);
     }
     function startPlay(){
+      stopPlay();
       if(state.step >= N-1) setStep(0);
+      if(state.step >= reach()) return; // an unanswered question, or a one-step proof
       state.playing = true;
       playBtn.textContent = '❚❚ pause';
       playBtn.setAttribute('aria-label', 'Pause');

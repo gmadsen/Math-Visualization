@@ -10,7 +10,7 @@
       "prereqs": [
         "markov-chains"
       ],
-      "blurb": "A discrete-time Markov chain on a finite or countable state space is encoded by a row-stochastic transition matrix $P$; the $n$-step law is $P^n$, and stationary distributions satisfy $\\pi P=\\pi$.",
+      "blurb": "In a Markov chain the next state depends only on the present one. The probabilities form a matrix $P$, and after $n$ steps the distribution $\\mu$ has become $\\mu P^n$.",
       "tags": [
         "classification"
       ]
@@ -23,7 +23,7 @@
         "rw-markov-chains",
         "algebraic-structures"
       ],
-      "blurb": "Every finite irreducible aperiodic chain has a unique stationary $\\pi$ that is the left Perron eigenvector of $P$; detailed balance $\\pi_iP_{ij}=\\pi_jP_{ji}$ identifies it for reversible chains.",
+      "blurb": "A distribution is stationary if one step does not change it: $\\pi P=\\pi$. An irreducible finite chain has exactly one, and $\\frac1{\\pi(x)}$ is the mean time until the walker is back at $x$. For the walk on a graph $\\pi(x)$ is proportional to the number of neighbours.",
       "tags": [
         "classification"
       ]
@@ -35,7 +35,7 @@
       "prereqs": [
         "rw-stationary-distribution"
       ],
-      "blurb": "$d(t)=\\max_x \\|P^t(x,\\cdot)-\\pi\\|_{\\mathrm{TV}}$ measures distance to stationarity; the mixing time $t_{\\mathrm{mix}}(\\varepsilon)=\\min\\{t:d(t)\\le\\varepsilon\\}$ is the standard quantitative cost of forgetting the start.",
+      "blurb": "The total variation distance says how well one draw can tell two distributions apart. The mixing time is the number of steps until this distance to $\\pi$ is at most $\\frac14$, for each start. It is finite if the chain is irreducible and aperiodic.",
       "tags": [
         "foundation",
         "equidistribution"
@@ -50,7 +50,7 @@
         "adjacency-and-laplacian",
         "lin-spectral-theorem"
       ],
-      "blurb": "For reversible chains the second eigenvalue $\\lambda_2$ of $P$ controls mixing: $t_{\\mathrm{mix}}(\\varepsilon)\\le \\frac{1}{1-\\lambda_2}\\log\\frac{1}{\\pi_{\\mathrm{min}}\\varepsilon}$ (and a matching lower bound up to constants).",
+      "blurb": "For a reversible chain the second largest size $\\lambda_*$ of an eigenvalue says how fast the start is forgotten: the distance after $n$ steps lies between $\\frac12\\lambda_*^n$ and $\\lambda_*^n/(2\\sqrt{\\pi_{\\mathrm{min}}})$. A narrow bridge between two parts makes the gap $1-\\lambda_2$ small.",
       "tags": [
         "compactness"
       ]
@@ -62,7 +62,7 @@
       "prereqs": [
         "rw-mixing-time"
       ],
-      "blurb": "The coupling lemma bounds total-variation distance by the meeting probability of two chains driven on a common probability space; lazy walks on the hypercube and card-shuffles fall out cleanly.",
+      "blurb": "Let two walkers of the same chain start at different places and move with common coins. The distance of their distributions is at most the probability that they have not met. This gives upper bounds for the mixing time, for example for shuffles of cards.",
       "tags": [
         "foundation"
       ]
@@ -75,7 +75,7 @@
         "rw-spectral-gap",
         "expectation-moments"
       ],
-      "blurb": "Metropolis–Hastings designs a chain with a prescribed stationary distribution $\\pi$ via an acceptance ratio; mixing time is the cost of one effectively-independent sample, so spectral-gap bounds become statistical bounds.",
+      "blurb": "The rule of Metropolis makes a chain with a given stationary distribution, and it needs only ratios of weights. The mean along the walk has a variance of at most $\\frac2{\\gamma t}\\operatorname{Var}_\\pi(f)$, so a small spectral gap makes samples expensive.",
       "tags": [
         "foundation",
         "equidistribution"
