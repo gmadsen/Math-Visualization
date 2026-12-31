@@ -21,7 +21,7 @@
       const names = who.map(p => p.name.replace(/ \(.*\)$/, '')).join(' and ');
       const topicTitle = ev.topicAnchor ? titleOf(ev.topicAnchor) : '';
       return { ...ev, i, names, topicTitle, color: eras.get(ev.era).color,
-        hay: [ev.title, ev.summary, ev.city, ev.region, names, topicTitle].join(' ').toLowerCase() };
+        hay: [ev.title, ev.summary, ev.city, ev.region, names, topicTitle].map(window.MVMindmapCore.fold).join(' | ') };
     });
     for (const ev of data.events) if (ev.topicAnchor) for (const id of ev.who || []){
       const list = data.personTopics[id] || (data.personTopics[id] = []);

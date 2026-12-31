@@ -209,8 +209,8 @@
     // ----- Search. -----
     function find(q){
       query = q.trim();
-      const low = query.toLowerCase();
-      hits = low ? new Set(events.filter(ev => ev.hay.includes(low)).map(ev => ev.i)) : null;
+      const low = window.MVMindmapCore.fold(query);   // as who's who: case and accents do not count
+      hits = query ? new Set(events.filter(ev => low && ev.hay.includes(low)).map(ev => ev.i)) : null;
       drawDots(); drawNote();
       if (hits && hits.size && !hits.has(at)) go([...hits][0]);
     }

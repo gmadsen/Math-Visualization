@@ -13,6 +13,7 @@
 <script defer src="./js/progress.js"></script>
 <script defer src="./concepts/bundle.js"></script>
 <script defer src="./history-data.js"></script>
+<script defer src="./js/mindmap-core.js"></script>
 <link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/topic.css">
 <link rel="stylesheet" href="./css/page.css">
@@ -142,6 +143,8 @@
       return `<span class="wc-mastery">${Math.round(100 * k / t.concepts.length)}%</span>`;
     }
 
+    // Case, accents and punctuation do not count: "Godel" and "GÖDEL" find Gödel.
+    const fold = window.MVMindmapCore.fold;
     const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const fmtYear = y => y < 0 ? `${-y} BCE` : `${y}`;
     const initialsOf = name => {
@@ -215,18 +218,18 @@
             topicsHtml + evsHtml +
           `</div>`;
         grid.appendChild(card);
-        const haystack = [p.name, p.place || '', p.blurb || '', ...topics.map(t => t.title)].join(' ').toLowerCase();
+        const haystack = [p.name, p.place || '', p.blurb || '', ...topics.map(t => t.title)].map(fold).join(' | ');
         cards.push({ el: card, era: era.id, haystack, head, grid });
       }
     }
 
     const countRow = document.getElementById('count-row');
     function applyFilter(){
-      const q = state.q.trim().toLowerCase();
+      const typed = state.q.trim(), q = fold(typed);
       let shown = 0;
       for(const c of cards){
         const eraOk = !state.era || c.era === state.era;
-        const qOk = !q || c.haystack.includes(q);
+        const qOk = !typed || (!!q && c.haystack.includes(q));
         const visible = eraOk && qOk;
         c.el.classList.toggle('hidden', !visible);
         if(visible) shown++;
