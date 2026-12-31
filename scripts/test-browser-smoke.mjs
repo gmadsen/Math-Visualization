@@ -896,6 +896,7 @@ const PAGES = [
       { widget: 'w-ha-series', click: '#w-ha-series-mute' },
       { widget: 'w-ha-series', range: '#w-ha-series-phase' },
       { widget: 'w-ha-series', range: '#w-ha-series-n' },
+      { widget: 'w-ha-peak', range: '#se-m' },
       { widget: 'w-ha-transform', drag: '#w-ha-transform-board [data-key="s"]', by: [42, 0] },
       { widget: 'w-ha-convolution', drag: '#w-ha-convolution-board [data-key="x"]', by: [32, 0] },
       { widget: 'w-ha-decay', range: '#de-k' },

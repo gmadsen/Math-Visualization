@@ -1,10 +1,12 @@
 # `fourier-harmonics`
 
-Interactive Fourier partial-sum showcase (`harmonic-analysis-fourier.json#w-ha-series`, issue #846).
+A Fourier sum, built from its terms (`harmonic-analysis-fourier.json#w-ha-series`, issue #846).
 
-- **Pure scene & math:** `js/figures/fourier-harmonics-scene.mjs` (exact odd-harmonic partial sums for the period-$1$ jump and tent waves, Parseval $L^2$ error, tip-to-tail rotating phasor chain whose vertical height matches $S(x)$ identically, coefficient bar strip with non-colour markers `▲`/`×`, and state cutoff normalization).
-- **Live module:** `js/figures/fourier-harmonics.mjs` (`MVTeach.commit` prediction before muting $k=1$, selectable expression chips with `▸` / strikethrough / `(muted)` cues, Mute/Restore without losing phase or target, phase scrubbing pausing playback immediately, elapsed-time rAF playback pausing offscreen/hidden, and reduced-motion step stills).
+- **Scene and maths:** `js/figures/fourier-harmonics-scene.mjs`: the sums of the first $m$ terms for the jump and the tent of period $1$, the mean square error from Parseval's formula, the arrows of the terms end to end (their end is as high as the sum), and a bar for each $c_k$, with the marks `▲` (selected) and `×` (muted). It draws the same state twice, `wide` and `narrow`; `css/figure.css` shows the narrow drawing up to 560 px, with bars, arrows and wave one above the other.
+- **Live module:** `js/figures/fourier-harmonics.mjs`: a prediction before the term $k=1$ is muted, the terms as buttons, mute and restore, the slider for $x$ directly below the picture, playback that stops when the reader moves something or the figure leaves the screen, and single steps with reduced motion.
 - **Unit tests:** `scripts/test-fourier-harmonics.mjs`.
+
+The words *term*, *arrow* and *mute*, and the letters $c_k$, $k$ and $m$, are explained in the text above the figure.
 
 ## Params
 

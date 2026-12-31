@@ -64,11 +64,7 @@ Keep mathematical biology in Probability & statistics (owner decision). Sieve me
 
 Record opening, intermediate and final states at desktop and phone widths. Note when controls, the tracked object or the prediction disappear. Coordinate independently with [playback timing](https://github.com/gmadsen/Math-Visualization/issues/837).
 
-| Pilot | Reader action | What it tests |
-| --- | --- | --- |
-| [Linear algebra #847](https://github.com/gmadsen/Math-Visualization/issues/847) | Predict an image and reveal its two contributions | Respect the prediction boundary and keep the guess visible. |
-
-Compare Fourier and Probability before extracting optional playback code. Keep mathematical steps in each lesson. Then test prediction and spatial scenes.
+Compare the four shipped pilots (Fourier, Probability, Linear algebra and Differential geometry) before extracting optional shared playback code. Keep mathematical steps in each lesson.
 
 - **State and rendering.** Drive the drawing, highlighted expression, readout and text equivalent from one lesson state. Use the existing teaching layer and [mount fallback](./js/figures/mount.mjs). Retain stable widget IDs and the original destination when arriving from [Collections #841](https://github.com/gmadsen/Math-Visualization/issues/841).
 - **Time and control.** Start paused. Offer play, pause, step, seek and reset where meaningful. A manual change pauses playback. A prediction waits for the reader. Use elapsed time from `requestAnimationFrame` and explicit intervals for discrete steps. Suspend work outside the viewport or in a hidden tab, discard elapsed time away and clean up listeners and frames when the figure is removed.
@@ -103,7 +99,7 @@ The owner declined history-based review scheduling. Do not suggest hard or exper
 [Snapshot updater](scripts/inject-plan-snapshot.mjs) maintains these counts during rebuilds.
 
 - 263 topics, 1952 concepts, 34 capstones
-- 1994 widgets, 100% registry-driven.
+- 1995 widgets, 100% registry-driven.
 - Quiz tiers: v1 = 5857, hard = 2863, expert = 13
 - Control theory & optimization (section 12) has 10 topics.
 - Roughly 39 per-widget verbatim slugs remain.
