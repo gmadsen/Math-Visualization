@@ -2,7 +2,7 @@
 // ABOUTME: lucky button: field, topic and concept titles with page and anchor, plus the lucky widgets.
 //
 // The home page must not load the full-text search index (search-index.json,
-// several MB) or the concept graph (concepts/bundle.js, ~1 MB) to answer a
+// several MB) or the concept graph (concepts/bundle.js, ~0.4 MB) to answer a
 // typeahead, so this keeps only what a result row shows and where it goes.
 // Rows are arrays, not objects, because the keys would otherwise be most of
 // the bytes. Titles keep their TeX: the page renders them as plain text with
