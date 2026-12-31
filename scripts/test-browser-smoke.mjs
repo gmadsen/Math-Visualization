@@ -604,6 +604,21 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
+    // Statistical mechanics. Plane figures of js/figures/ensemble-planes.mjs: a draggable distribution, sliders and buttons.
+    page: 'statistical-mechanics.html',
+    interact: [
+      { widget: 'w-sm-share', click: '#sh-s [data-v="100"]' },
+      { widget: 'w-sm-levels', range: '#lv-t' },
+      { widget: 'w-sm-mix', drag: '#w-sm-mix-board [data-key="p"]', by: [0, -57] },
+      { widget: 'w-sm-fill', click: '#fi-k [data-v="bose"]' },
+      { widget: 'w-sm-magnet', range: '#mg-t' },
+      { widget: 'w-sm-mean', range: '#mf-t' },
+      { widget: 'w-sm-flow', click: '#fl-d [data-v="1"]' },
+      { widget: 'w-sm-wells', click: '#we-n [data-v="500"]' },
+    ],
+    quiz: 'microstates-ensembles',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
