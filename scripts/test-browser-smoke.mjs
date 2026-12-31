@@ -99,6 +99,19 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Grothendieck topologies and sites, on the teaching patterns.
+    page: 'grothendieck-topologies-sites.html',
+    interact: [
+      { widget: 'w-gt-sieve', click: '#w-gt-sieve-board [data-key="o3"]' },
+      { widget: 'w-gt-pull', click: '#gp-v [data-v="5"]' },
+      { widget: 'w-gt-roots', range: '#gr-d' },
+      { widget: 'w-gt-glue', click: '#w-gt-glue-board [data-key="U2"]' },
+      { widget: 'w-gt-closed', click: '#w-gt-closed-board [data-key="o4"]' },
+      { widget: 'w-gt-image', click: '#w-gt-image-board [data-key="x0"]' },
+    ],
+    quiz: 'sieves',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just

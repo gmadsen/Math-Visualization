@@ -17,6 +17,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { FIGURES as SITES, closure as coveredOpens, glue as glueSections, inside as openInside, pull as pullSieve, push as pushForward, roots as unityRoots, seen as rationalRoots, sieve as sieveOf, union as unionOf } from '../js/figures/site-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -32,7 +33,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'site-planes': SITES, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -459,3 +460,17 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Grothendieck topologies: sieves, roots of unity, gluing, images', () => {
+  const all = new Map(Array.from({ length: 256 }, (_, k) => sieveOf([0, 1, 2, 3, 4, 5, 6, 7].filter((i) => (k >> i) & 1))).map((s) => [s.join(), s])), S = [...all.values()];
+  assert.equal(S.length, 20); // the down-closed families of subsets of a set with three elements
+  for (const s of S) {
+    for (const w of s) for (let v = 0; v < 8; v++) if (openInside(v, w)) assert.ok(s.includes(v));
+    if (unionOf(s) === 7) for (let v = 0; v < 8; v++) assert.equal(unionOf(pullSieve(s, v)), v);
+    const c = coveredOpens(s); assert.deepEqual(coveredOpens(c), c); assert.equal(c.length, 2 ** [1, 2, 4].filter((b) => unionOf(s) & b).length);
+  }
+  // Count the solutions in the prime field directly, and compare with gcd(n, q − 1) in the larger ones.
+  for (const p of [2, 3, 5, 7]) for (let n = 2; n < 9; n++) { let k = 0; for (let x = 1; x < p; x++) if (Array.from({ length: n }).reduce((/** @type {number} */ a) => (a * x) % p, 1) === 1) k++; assert.equal(rationalRoots(p, n, 1).length, k); const { m, k: r } = unityRoots(p, n); assert.equal(m * r, n); for (let d = 1; d < 7; d++) { let a = n, b = p ** d - 1; while (b) [a, b] = [b, a % b]; assert.equal(rationalRoots(p, n, d).length, a); } }
+  assert.deepEqual(glueSections({ 1: 0, 2: 1 }, { 2: 1, 3: 0 }, 'all').whole, { 1: 0, 2: 1, 3: 0 }); assert.deepEqual(glueSections({ 1: 0 }, { 2: 1 }, 'const'), { match: true, whole: null }); assert.equal(glueSections({ 1: 0, 2: 1 }, { 2: 0 }, 'all').match, false);
+  for (let k = 0; k < 81; k++) { const t = pushForward([0, 1, 2, 3].map((i) => Math.floor(k / 3 ** i) % 3)); assert.equal(t.left, t.right); assert.equal(t.direct.reduce((a, b) => a * b, 1), 12); }
+});
