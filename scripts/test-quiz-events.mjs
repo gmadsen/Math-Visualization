@@ -59,6 +59,57 @@ test('a check with nothing picked is not an answer', async () => {
   assert.deepEqual(got, []);
 });
 
+// A page whose one quiz holds just `q`; `type(...values)` fills its boxes and checks.
+async function bootOne(q) {
+  const { w, got } = await boot();
+  w.document.body.innerHTML = '<div class="quiz" data-concept="c3"></div>';
+  w.MVQuizBank.t3 = { quizzes: { c3: { title: 'c', questions: [q] } } };
+  await w.MVQuiz.init('t3');
+  const quiz = w.document.querySelector('.quiz');
+  const type = (...values) => {
+    const boxes = quiz.querySelectorAll('input[type="text"]');
+    assert.equal(boxes.length, values.length);
+    values.forEach((v, i) => { boxes[i].value = v; });
+    quiz.querySelector('[data-role="check"]').click();
+    return quiz.querySelector('[data-role="fb"]').textContent;
+  };
+  return { w, got, type, mastered: () => w.MVProgress.isMastered('c3', 'v1') };
+}
+const NOT_NUMBERS = ['12xyz', '12 3', '1e', '12e+', '1e999', '12/', '/2', '24/2/1', '12/0', 'Infinity', 'NaN', '0x0c', '12%', '1,2', '--12', '.'];
+
+test('a typed answer is graded only when all of it is a number; anything else is no answer and no mastery', async () => {
+  const boxes = [
+    [{ type: 'numeric', q: 'twelve', answer: 12 }, (v) => [v]],
+    [{ type: 'complex', q: '12 + 12i', answer: [12, 12] }, (v) => [v, '12']],
+    [{ type: 'complex', q: '12 + 12i', answer: [12, 12] }, (v) => ['12', v]],
+    [{ type: 'guess-my-rule', q: 'times 12', examples: [[2, 24]], testCases: [[1, 12], [1, 12]] }, (v) => ['12', v]],
+  ];
+  for (const [q, fill] of boxes) {
+    const { got, type, mastered } = await bootOne(q);
+    for (const bad of NOT_NUMBERS) {
+      const said = type(...fill(bad));
+      assert.ok(said.includes(`“${bad}”`) && said.includes('1/2'), `${q.type}: "${bad}" says "${said}"`);
+    }
+    assert.match(type(...fill('  ')), q.type === 'numeric' ? /enter a number/ : /fill in every box/);
+    assert.deepEqual(got, []);
+    assert.equal(mastered(), false, `${q.type}: an entry that is not a number gave mastery`);
+    assert.match(type(...fill('12/2')), /^✗/, `${q.type}: 12/2 is 6, not 12`);
+    assert.equal(mastered(), false);
+    assert.match(type(...fill(' 24/2 ')), /correct/);
+    assert.equal(mastered(), true);
+  }
+});
+
+test('signs, decimals, scientific notation, fractions and the tolerance are kept', async () => {
+  const { w } = await boot();
+  const ok = (answer, raw, tol) => w.MVQuiz.grade({ type: 'numeric', answer, tol }, raw);
+  for (const [answer, raw] of [[-3, '-3'], [-3, '\u22123'], [3, '+3'], [0.5, '.5'], [5, '5.'], [0.0012, '1.2e-3'], [1200, '1.2E3'],
+    [-0.5, '-1/2'], [-0.5, '1 / -2'], [1 / 3, '1/3'], [2, 2]]) assert.equal(ok(answer, raw), true, `${raw} is ${answer}`);
+  assert.equal(ok(0.333, '1/3', 0.001), true);
+  assert.equal(ok(0.333, '1/3', 0.0001), false);
+  assert.equal(ok(5, '5', 0), true);
+});
+
 test('a wrong answer is published as wrong, from the question, and is not mastery', async () => {
   const { w, got } = await boot();
   answer(w, 'v1', 1, 7);
@@ -90,6 +141,53 @@ test('the hard tier publishes its own answers and mastery', async () => {
   answer(w, 'hard', 0, 0);
   assert.deepEqual(got, [answerEvent('hard:1', 'wrong', 'hard'), answerEvent('hard:1', 'correct', 'hard'), masteryEvent('hard')]);
 });
+
+// Makes the page's storage refuse writes until the returned function is called.
+function fillStorage(w) {
+  const proto = w.Storage.prototype, setItem = proto.setItem;
+  proto.setItem = () => { throw new w.DOMException('full', 'QuotaExceededError'); };
+  return () => { proto.setItem = setItem; };
+}
+
+for (const [how, retry] of [
+  ['"Save again"', (w, tier) => w.document.querySelector(`[data-role="${tier}-tier"] [data-role="save-again"]`).click()],
+  ['checking an answer again', (w, tier) => check(w, tier, 0)],
+]) {
+  test(`a tier whose save failed says so and is saved once by ${how}`, async () => {
+    const virtualConsole = new VirtualConsole();
+    const { w, got } = await boot({}, { virtualConsole });
+    const masteries = () => got.filter((d) => d.kind === 'mastery');
+    const badge = () => w.document.querySelector('[data-role="badge"]').textContent;
+    const tier = (t) => w.document.querySelector(`[data-role="${t}-tier"]`).textContent;
+
+    let restore = fillStorage(w);
+    answerAllV1(w);
+    assert.match(tier('v1'), /could not save your progress/);
+    assert.equal(w.document.querySelector('[data-role="v1-tier"] [data-role="numin"]').value, '2', 'the answers stay');
+    retry(w, 'v1');
+    assert.match(tier('v1'), /could not save your progress/, 'a retry that fails still says so');
+    assert.deepEqual([masteries(), badge(), w.MVProgress.isMastered('c1', 'v1')], [[], '', false]);
+    assert.equal(w.document.querySelector('[data-role="unlock-hard"]'), null);
+
+    restore();
+    retry(w, 'v1');
+    assert.deepEqual(masteries(), [masteryEvent('v1')]);
+    assert.match(badge(), /mastered/);
+    assert.equal(w.MVProgress.isMastered('c1', 'v1'), true);
+    assert.doesNotMatch(tier('v1'), /could not save/);
+    assert.match(tier('v1'), /progress is saved/);
+
+    w.document.querySelector('[data-role="unlock-hard"]').click();
+    restore = fillStorage(w);
+    answer(w, 'hard', 0, 0);
+    assert.match(tier('hard'), /could not save your progress/);
+    restore();
+    retry(w, 'hard');
+    check(w, 'hard', 0);
+    assert.deepEqual(masteries(), [masteryEvent('v1'), masteryEvent('hard')]);
+    assert.match(badge(), /hard-tier mastered/);
+  });
+}
 
 test('MVProgress itself publishes nothing: mastery restored from elsewhere is not an outcome', async () => {
   const { w, got } = await boot();

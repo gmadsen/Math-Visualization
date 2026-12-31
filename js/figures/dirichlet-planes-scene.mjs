@@ -112,7 +112,7 @@ export const FIGURES = {
   },
   // A character is known from its value at a generator.
   character: {
-    height: 290,
+    height: 290, last: 246,
     desc: 'The unit circle. The yellow point z is the value of χ at a generator g of the group of units modulo N. The powers of z are the values at the powers of g. This gives a character if the power that belongs to the class 1 is the number 1.',
     draw(fig) {
       const P = fig.plane(145, 142, 100, 1.38), G = /** @type {Record<number, number>} */ ({ 5: 2, 7: 3 }); let N = 5, k = 2; const change = () => { goals.update(); draw(); }, b = fig.choice('ch-n', () => N, (/** @type {string} */ v) => { N = +v; k = 2; change(); }), classes = () => powers(G[N], N), turn = (/** @type {number} */ j) => (((k * j) % 24) + 24) % 24, spot = (/** @type {number} */ i) => /** @type {Pt} */ (pol(1, (i * Math.PI) / 12)), closes = () => turn(N - 1) === 0;
@@ -123,7 +123,7 @@ export const FIGURES = {
         P.path([spot(0), ...cs.map((_, j) => spot(turn(j + 1)))], { stroke: paint(ok ? 'green' : 'mute'), 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
         const groups = new Map(); cs.forEach((c, j) => groups.set(turn(j + 1), [...(groups.get(turn(j + 1)) ?? []), c]));
         const dots = [...groups.keys()]; for (const i of dots) P.dot(spot(i), 6, paint(i === turn(N - 1) ? (ok ? 'green' : 'pink') : 'blue')); if (!groups.has(0)) P.ring(spot(0), 0.07, { stroke: paint('green'), 'stroke-width': 2.5 });
-        nameDots(P, 1.38, 1.38, [...dots.map((i) => /** @type {[Pt, number]} */ ([spot(i), i === turn(1) ? 11 : 8])), [spot(0), 9]], dots.map((i) => [spot(i), groups.get(i).sort((/** @type {number} */ x, /** @type {number} */ y) => x - y).join(', '), THICK]));
+        nameDots(P, 1.38, 1.38, [...dots.map((i) => /** @type {[Pt, number]} */ ([spot(i), i === turn(1) ? 11 : 8])), [spot(0), 9]], dots.map((i) => [spot(i), dots.length === 1 ? 'all' : groups.get(i).sort((/** @type {number} */ x, /** @type {number} */ y) => x - y).join(', '), THICK]), [circle([0, 0], 1), [spot(0), ...cs.map((_, j) => spot(turn(j + 1)))], [[-1.38, 0], [1.38, 0]], [[0, -1.38], [0, 1.38]]]);
         P.drag('z', `the value at ${G[N]}`, spot(k), { step: 0.02, r: 9, ok: (/** @type {Pt} */ w) => near(w) !== k, say: () => `${num(k * 15)} degrees`, by: (/** @type {Pt} */ s) => [0, 0, (k + s[0] + s[1] + 24) % 24] }, (/** @type {number[]} */ w) => { k = w[2] ?? near(/** @type {any} */ (w)); change(); });
         const l = lines(fig, 312); l(40, `modulo ${N}, generator ${G[N]}`, BOLD); l(68, `χ(${G[N]}) = z, at ${num(k * 15)}°`, bold('yellow')); l(96, 'the powers of z give', START); l(118, cs.slice(1, -1).map((c) => `χ(${c})`).join(', ') + ', χ(1)', START); l(156, `z^{${N - 1}} must be χ(1) = 1:`, START); l(180, ok ? 'yes, χ is a character' : `no, it is at ${num(turn(N - 1) * 15)}°`, bold(ok ? 'green' : 'pink')); if (ok) { l(220, 'sum of the values over', START); l(242, `the ${N - 1} classes: ${sum()}`, BOLD); }
       }
@@ -146,7 +146,7 @@ export const FIGURES = {
     height: 352,
     desc: 'The graph of the function x to the s − 1 times the sum of a_n times e to the −nx, for x from 0 to 8. The area between the graph and the axis, counted negative below the axis, is Γ(s) times the sum of a_n over n to the s.',
     draw(fig) {
-      const C = chart(fig, 150, 132, 280, 250, [0, 8], [-0.8, 0.8]), P = fig.plane(150, 308, 1, 124, 40, true); let a = [1, 0, 0, 0], s = 2; const change = () => { goals.update(); draw(); }, b = fig.choice('me-s', () => s, (/** @type {string} */ v) => { s = +v; change(); }), f = (/** @type {number} */ x) => x ** (s - 1) * a.reduce((t, v, i) => t + v * Math.exp(-(i + 1) * x), 0), G = () => (s === 3 ? 2 : 1), total = () => series(a, s);
+      const C = chart(fig, 150, 132, 280, 250, [-0.8, 8], [-0.8, 0.8]), P = fig.plane(150, 308, 1, 124, 40, true); let a = [1, 0, 0, 0], s = 2; const change = () => { goals.update(); draw(); }, b = fig.choice('me-s', () => s, (/** @type {string} */ v) => { s = +v; change(); }), f = (/** @type {number} */ x) => x ** (s - 1) * a.reduce((t, v, i) => t + v * Math.exp(-(i + 1) * x), 0), G = () => (s === 3 ? 2 : 1), total = () => series(a, s);
       function draw() {
         b(); fig.clear(); C.frame([2, 4, 6], [-0.5, 0, 0.5]); const g = Array.from({ length: 161 }, (_, i) => /** @type {Pt} */ ([i / 20, f(i / 20)]));
         C.line([[0, 0], ...g, [8, 0]], { close: 1, stroke: 'none', fill: wash('blue', 28) }); C.line(g, { stroke: paint('blue'), 'stroke-width': 3 });
