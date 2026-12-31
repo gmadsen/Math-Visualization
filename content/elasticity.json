@@ -1,7 +1,7 @@
 {
   "topic": "elasticity",
   "title": "Elasticity",
-  "hero": "<section class=\"hero\">\n  <h1>Bodies that spring back</h1>\n  <p class=\"sub\">What separates a change of shape from a mere turn? From this question grow the equations of solid bodies: earthquake waves, columns that buckle, cracks that run, and a balloon that is hardest to blow up at the start.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Bodies that bend and spring back</h1>\n  <p class=\"sub\">What separates a change of shape from a mere turn? From this question grow the equations of solid bodies: earthquake waves, columns that buckle, cracks that run, and a balloon that is hardest to blow up at the start.</p>\n</section>",
   "sections": [
     {
       "id": "strain",
@@ -25,6 +25,14 @@
           "html": "<p>The strain is a symmetric matrix. So by the <a href=\"./linear-algebra.html#spectral\">spectral theorem</a> there are three directions at right angles in which the material is only stretched or shortened. The eigenvalues of $e$ say by how much. Their sum $e_{11}+e_{22}+e_{33}=\\operatorname{div}u$ is the relative change of the volume.</p>\n<p>Which displacements have no strain at all? Exactly $u(x)=a+\\omega\\times x$, a shift and a small turn. Here the domain must be connected. One often forgets this simple fact: a body that is not held can always move in this way, and no force of elasticity prevents it.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#spectral\">The spectral theorem for symmetric maps</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./elasticity.html#large\">Elasticity</a> · Nonlinear elasticity and polyconvexity</div>\n    <div><a href=\"./elasticity.html#stress\">Elasticity</a> · The stress tensor</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "els-strain",
           "html": "<div class=\"quiz\" data-concept=\"els-strain\"></div>"
@@ -40,7 +48,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"stress\">\n<h2>2. Forces inside</h2>\n<p>Cut a loaded body in thought along a plane. The part on one side pulls or pushes on the other part through the cut. The force per area is the <strong>traction</strong> $t$. It depends on the point and on the direction $n$ of the normal of the cut. How does it depend on $n$?</p>\n<div class=\"note\"><strong>Theorem</strong> (Cauchy, published 1823 to 1827). The traction is linear in the normal: there is a matrix $\\sigma(x)$ with $t=\\sigma\\,n$. It is symmetric. It is called the <strong>stress</strong>.</div>\n<p>The reason is a matter of size. Take a tiny tetrahedron of size $r$, with three faces along the coordinate planes and one with the normal $n$. The forces on its faces are like $r^2$, but its weight and its mass are only like $r^3$. So for $r\\to0$ the forces on the faces must cancel by themselves. This expresses $t(n)$ through the tractions on the three other faces, with the entries of $n$ as factors. In the same way one compares the torques on a tiny cube. They cancel only if $\\sigma_{12}=\\sigma_{21}$, and so on.</p>\n<p>Since $\\sigma$ is symmetric, there are again three directions at right angles, the <strong>principal directions</strong>. A cut across one of them is only pulled or pressed. On all other cuts there is also a force <em>along</em> the cut, the <strong>shear</strong>.</p>\n<p>In the figure the principal stresses are $\\sigma_1=2$, horizontal, and $\\sigma_2$, vertical. The blue arrow is the pull across the cut (or a pressure, if it points toward the cut), and the pink one is the shear.</p>\n"
+          "html": "<section id=\"stress\">\n<h2>2. Forces inside</h2>\n<p>Cut a loaded body in thought along a plane. The part on one side pulls or pushes on the other part through the cut. The force per area is the <strong>traction</strong> $t$. It depends on the point and on the direction $n$ of the normal of the cut. How does it depend on $n$?</p>\n<div class=\"note\"><strong>Theorem</strong> (Cauchy, published 1823 to 1827). The traction is linear in the normal: there is a matrix $\\sigma(x)$ with $t=\\sigma\\,n$. It is symmetric. It is called the <strong>stress</strong>.</div>\n<p>The reason is a matter of size. Take a tiny tetrahedron of size $r$, with three faces along the coordinate planes and one with the normal $n$. The forces on its faces are like $r^2$, but its weight and its mass are only like $r^3$. So for $r\\to0$ the forces on the faces must cancel by themselves. This expresses $t(n)$ through the tractions on the three other faces, with the entries of $n$ as factors. In the same way one compares the torques on a tiny cube. They cancel only if $\\sigma_{12}=\\sigma_{21}$, and so on.</p>\n<p>Since $\\sigma$ is symmetric, there are again three directions at right angles, the <strong>principal directions</strong>. A cut across one of them is only pulled or pressed. On all other cuts there is also a force <em>along</em> the cut, the <strong>shear</strong>.</p>\n<p>In the figure the principal stresses are $\\sigma_1=2$, horizontal, and $\\sigma_2$, vertical. The blue arrow is the pull across the cut (or a pressure, if it points toward the cut), and the pink one is the shear. On the right these two numbers are the coordinates of the yellow point. For all cuts together the points form the green circle.</p>\n"
         },
         {
           "type": "widget",
@@ -63,6 +71,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./elasticity.html#hooke\">Elasticity</a> · Hooke’s law and the elastic constants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -78,6 +90,10 @@
           "type": "quiz",
           "concept": "els-hooke",
           "html": "<div class=\"quiz\" data-concept=\"els-hooke\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./elasticity.html#buckling\">Elasticity</a> · Bending and Euler buckling</div>\n    <div><a href=\"./elasticity.html#waves\">Elasticity</a> · Elastic waves</div>\n    <div><a href=\"./elasticity.html#holes\">Elasticity</a> · Stress at holes and cracks</div>\n    <div><a href=\"./elasticity.html#balance\">Elasticity</a> · The Navier equations and Korn’s inequality</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -163,6 +179,14 @@
           "html": "<p>If only a part $\\Gamma$ of the boundary with positive area is held, the inequality still holds, but with a constant that depends on the body, and the proof is harder. For a long thin rod or a thin plate the constant is large. This is not a weakness of the proof: thin bodies really turn a lot under little strain. Think of a ruler that you bend.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let $\\Omega$ be bounded with a Lipschitz boundary, held on a part of the boundary with positive area, and let $\\mu>0$, $K>0$. Then for all forces with finite $L^2$ norm there is exactly one displacement of finite energy that satisfies the equations in the weak sense.</div>\n<p>Computers find it with <a href=\"./numerical-analysis.html#fem\">finite elements</a>. In fact the method was developed in the 1950s for just this problem, to compute wings of aeroplanes.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#weak-solutions\">Weak solutions and Galerkin approximation</a></li>\n    <li><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces $W^{k,p}$ and $H^s$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./elasticity.html#open\">Elasticity</a> · Open questions of nonlinear elasticity</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "els-balance",
           "html": "<div class=\"quiz\" data-concept=\"els-balance\"></div>"
@@ -179,6 +203,10 @@
         {
           "type": "raw",
           "html": "<section id=\"waves\">\n<h2>5. Two kinds of waves</h2>\n<p>If the body is not at rest, the forces accelerate it. With the density $\\rho$ the equation is</p>\n$$\\rho\\,\\partial_t^2u=\\mu\\,\\Delta u+(\\lambda+\\mu)\\,\\nabla\\operatorname{div}u.$$\n<p>Take a plane wave $u=a\\,g(x\\cdot n-ct)$ that runs in the direction $n$ with $|n|=1$. The equation becomes $\\rho c^2a=\\mu\\,a+(\\lambda+\\mu)(a\\cdot n)\\,n$. So $a$ is an eigenvector of a simple matrix, and there are two possibilities:</p>\n<ul>\n<li>$a$ is parallel to $n$: the points swing <em>along</em> the way of the wave. The speed is $c_P=\\sqrt{\\dfrac{\\lambda+2\\mu}\\rho}$.</li>\n<li>$a$ is perpendicular to $n$: the points swing <em>across</em> the way. The speed is $c_S=\\sqrt{\\dfrac\\mu\\rho}$.</li>\n</ul>\n<p>More generally, every displacement is a sum of a part without rotation and a part without divergence. For constant $\\lambda$ and $\\mu$ each part satisfies its own <a href=\"./partial-differential-equations.html#wave\">wave equation</a>.</p>\n<p>Since $\\lambda+2\\mu=K+\\tfrac43\\mu$ and $K>0$, we always have $c_P>\\sqrt{\\tfrac43}\\,c_S$. So the first kind arrives first. Seismologists call them <strong>P waves</strong>, for “primary”, and <strong>S waves</strong>, for “secondary”.</p>\n<p><strong>Example.</strong> In the upper crust of the Earth $c_P\\approx6$ km/s and $c_S\\approx3.5$ km/s. A station feels the S wave $10$ seconds after the P wave. How far away is the earthquake? If the distance is $d$, then $\\tfrac d{3.5}-\\tfrac d6=10$, so $d=84$ km. Three stations determine the place.</p>\n<p>In a liquid $\\mu=0$, and there are no S waves. Behind the core of the Earth, seen from an earthquake, no direct S waves arrive. From this Harold Jeffreys concluded in 1926 that the core, or at least its outer part, is liquid.</p>\n<p>At a free surface a third kind appears. Lord Rayleigh found in 1885 waves that stay near the surface and fade with the depth. They are a little slower than S waves: for $\\nu=\\tfrac14$ the speed is about $0.92\\,c_S$. They spread in two dimensions only and not in three, so far from an earthquake they are often the strongest.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#wave\">Wave equation and d'Alembert</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -211,6 +239,10 @@
         {
           "type": "raw",
           "html": "<p><strong>Example.</strong> A steel ruler with $L=30$ cm, $b=25$ mm and $h=1$ mm has $E\\approx2\\cdot10^{11}$ N/m² and $I\\approx2.1\\cdot10^{-12}$ m⁴. This gives $P_c\\approx46$ N, the weight of about $4.7$ kg. To crush the steel itself would take more than a hundred times as much. Thin columns do not fail because the material is weak. They fail because another shape is cheaper.</p>\n<p>What happens at $P_c$ is a <a href=\"./dynamical-systems.html#bifurcation\">bifurcation</a>. Mathematically it is a warning too. The linear theory of sections 3 and 4 has exactly one solution. So it cannot see buckling at all: here it is essential that the angles, though not the strains, may become large.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#bifurcation\">Bifurcations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -275,6 +307,14 @@
         {
           "type": "raw",
           "html": "<p>Connect two equal balloons, both far beyond the top of the curve with $c=0$, and let one be a little smaller. In the smaller one the pressure is higher. So the air flows from the small one into the large one.</p>\n<p>In which sense is there a solution now? We look for the deformation with the least energy $\\int W(\\nabla y)$. The <a href=\"./variational-methods.html#direct-method\">direct method</a> would be simple if $W$ were convex. But it <em>cannot</em> be convex: a mixture of two rotations is not a rotation, so in the middle between two free states the energy would have to be the lowest one too, although there the body is pressed together. In the plane the middle between a turn by $90^\\circ$ and one by $-90^\\circ$ is even the matrix $0$, and there the energy is infinite. John Ball found the way out in 1977.</p>\n<div class=\"note\"><strong>Definition.</strong> $W$ is <strong>polyconvex</strong> if it is a convex function of $F$, its $2\\times2$ minors and $\\det F$ together.</div>\n<p>Why the minors? If a sequence of deformations converges only weakly, squares and most other functions of $\\nabla y$ do not pass to the limit. The minors do, because they are divergences: for example $\\partial_1y_1\\,\\partial_2y_2-\\partial_2y_1\\,\\partial_1y_2=\\partial_1(y_1\\,\\partial_2y_2)-\\partial_2(y_1\\,\\partial_1y_2)$. So for a polyconvex $W$ that grows fast enough a state of least energy exists. The models of rubber above belong to this class.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#singular\">Singular values and directions</a></li>\n    <li><a href=\"./variational-methods.html#direct-method\">Direct method (Tonelli)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./elasticity.html#open\">Elasticity</a> · Open questions of nonlinear elasticity</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
