@@ -11,7 +11,7 @@
         "categories-morphisms",
         "sets-functions"
       ],
-      "blurb": "The simplex category $\\Delta$ has objects $[n] = \\{0,1,\\ldots,n\\}$ and order-preserving maps. It encodes combinatorial simplices: face maps drop a vertex, degeneracy maps double one.",
+      "blurb": "The category $\\Delta$ has the ordered sets $[n]=\\{0\\lt\\cdots\\lt n\\}$ as objects and the maps that keep the order as morphisms. They are all built from the maps $d^i$, which leave out a value, and $s^j$, which take a value twice.",
       "tags": [
         "foundation",
         "classification"
@@ -25,7 +25,7 @@
         "simplex-category",
         "presheaf-topos"
       ],
-      "blurb": "A simplicial set is a presheaf on $\\Delta$ — a family $X_n$ of \"$n$-simplices\" with face and degeneracy operators satisfying the simplicial identities. Examples: the standard $n$-simplex $\\Delta^n$, the boundary $\\partial \\Delta^n$, the horn $\\Lambda^n_k$.",
+      "blurb": "A simplicial set is a functor $X\\colon\\Delta^{\\mathrm{op}}\\to\\mathbf{Set}$: a set $X_n$ of $n$-simplices for each $n$, with faces $d_i$ and degeneracies $s_i$. By the Yoneda lemma an $n$-simplex of $X$ is a map $\\Delta^n\\to X$.",
       "tags": [
         "foundation",
         "functoriality"
@@ -39,7 +39,7 @@
         "simplicial-set",
         "open-sets"
       ],
-      "blurb": "Geometric realization is the left adjoint to the singular-set functor $S\\colon \\mathbf{Top} \\to \\mathbf{sSet}$. It glues topological simplices according to the combinatorial data of $X_\\bullet$ — the standard model for \"the space presented by $X$.\"",
+      "blurb": "The realization $|X|$ is glued from one real simplex for each simplex of $X$ that is not degenerate. The functor $|\\cdot|$ is left adjoint to $\\operatorname{Sing}$, which sends a space $Y$ to all continuous maps $|\\Delta^n|\\to Y$.",
       "tags": [
         "universal-property",
         "functoriality"
@@ -53,7 +53,7 @@
         "simplicial-set",
         "categories-morphisms"
       ],
-      "blurb": "The nerve $N(C)_n$ is the set of length-$n$ composable strings of arrows in $C$. The face maps compose adjacent arrows; the degeneracies insert identities. The nerve is the bridge between category theory and homotopy theory.",
+      "blurb": "The $n$-simplices of the nerve $N(C)$ are the chains of $n$ arrows of $C$. A triangle is a pair of arrows with their composite. Maps $N(C)\\to N(D)$ are the same as functors $C\\to D$.",
       "tags": [
         "functoriality"
       ]
@@ -65,7 +65,7 @@
       "prereqs": [
         "simplicial-set"
       ],
-      "blurb": "A simplicial set is a Kan complex if every horn $\\Lambda^n_k$ extends to a $\\Delta^n$. Kan complexes are the simplicial-set models of $\\infty$-groupoids; their geometric realizations are exactly the spaces (up to weak equivalence).",
+      "blurb": "A simplicial set is a Kan complex if each horn $\\Lambda^n_k$ in it can be filled. $\\operatorname{Sing}(Y)$ always is one, and the nerve $N(C)$ is one exactly if each arrow of $C$ is an isomorphism.",
       "tags": [
         "fibration",
         "lifting"
@@ -79,7 +79,7 @@
         "kan-complex",
         "nerve-of-category"
       ],
-      "blurb": "Demanding fillers only for *inner* horns $\\Lambda^n_k$ ($0 < k < n$) gives the Joyal model of $\\infty$-categories. The nerve of an ordinary category is exactly the simplicial set in which every inner horn has a *unique* filler.",
+      "blurb": "In the nerve of a category each inner horn has exactly one filling, and this describes all nerves. If each inner horn has at least one filling, we get a quasi-category, where composites are determined only up to homotopy.",
       "tags": [
         "lifting",
         "fibration"

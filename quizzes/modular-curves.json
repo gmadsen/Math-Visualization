@@ -5,38 +5,58 @@
       "title": "Y0(N), X0(N), cusps",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the index of $\\Gamma_0(6)$ in $\\mathrm{SL}_2(\\mathbb Z)$?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "$6\\cdot\\bigl(1+\\frac12\\bigr)\\bigl(1+\\frac13\\bigr)=6\\cdot\\frac32\\cdot\\frac43=12$."
+        },
+        {
           "type": "mcq",
-          "q": "Which condition defines the congruence subgroup $\\Gamma_0(N) \\subset \\mathrm{SL}_2(\\mathbb{Z})$?",
+          "q": "What is the difference between a cusp and an elliptic point?",
           "choices": [
-            "$a \\equiv d \\equiv 1 \\pmod N$ and $b \\equiv c \\equiv 0 \\pmod N$",
-            "$c \\equiv 0 \\pmod N$",
-            "$b \\equiv 0 \\pmod N$",
-            "$\\det \\equiv 1 \\pmod N$"
+            "Both are missing in $Y_0(N)$",
+            "An elliptic point is missing in $Y_0(N)$, and a cusp belongs to it",
+            "A cusp is missing in $Y_0(N)$, and an elliptic point belongs to it",
+            "There is no difference"
           ],
-          "answer": 1,
-          "hint": "$\\Gamma_0(N)$ is the upper-triangular-mod-$N$ condition: only the lower-left entry must vanish modulo $N$.",
-          "explain": "$\\Gamma_0(N) = \\{\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in\\mathrm{SL}_2(\\mathbb{Z}) : c\\equiv 0\\pmod N\\}$. The stronger condition $a\\equiv d\\equiv 1$, $b\\equiv c\\equiv 0$ defines the principal congruence subgroup $\\Gamma(N)$, and $b\\equiv 0$ alone gives a different (lower-triangular) congruence group, while $\\det\\equiv 1\\pmod N$ is automatic since the determinant is already $1$ in $\\mathbb{Z}$."
+          "answer": 2,
+          "explain": "We add the cusps to get a compact surface. An elliptic point is a point of $\\mathcal H$ with a larger symmetry."
+        },
+        {
+          "type": "mcq",
+          "q": "Which matrix lies in $\\Gamma_0(4)$?",
+          "choices": [
+            "$\\begin{pmatrix}1&1\\\\8&9\\end{pmatrix}$",
+            "$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$",
+            "$\\begin{pmatrix}1&4\\\\1&5\\end{pmatrix}$",
+            "$\\begin{pmatrix}1&0\\\\2&1\\end{pmatrix}$"
+          ],
+          "answer": 0,
+          "explain": "The lower left entry must be divisible by $4$. The determinant is $9-8=1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For $N=7$ the sides have the numbers $-3,\\dots,3$. To which side is the side $2$ glued?",
+          "choices": [
+            "To the side $-2$",
+            "To the side $1$",
+            "To itself",
+            "To the side $3$"
+          ],
+          "answer": 3,
+          "explain": "$2\\cdot3+1=7$.",
+          "hint": "For which $k$ is $2k+1$ divisible by $7$?"
         },
         {
           "type": "numeric",
-          "q": "The index $[\\mathrm{SL}_2(\\mathbb{Z}):\\Gamma_0(N)]$ equals $N\\prod_{p\\mid N}(1+1/p)$. Compute this index for $N=11$.",
-          "answer": 12,
-          "tol": 0.001,
-          "hint": "$N=11$ is prime, so the product collapses to $11(1 + 1/11) = 11 + 1 = 12$.",
-          "explain": "For prime $N=p$, the formula simplifies to $p(1+1/p) = p+1$. So $[\\mathrm{SL}_2(\\mathbb{Z}):\\Gamma_0(11)] = 12$. This index will reappear as the degree of the natural map $X_0(11) \\to X(1)$."
-        },
-        {
-          "type": "mcq",
-          "q": "Why must we add cusps to $Y_0(N) = \\mathcal{H}/\\Gamma_0(N)$ to obtain $X_0(N)$?",
-          "choices": [
-            "$Y_0(N)$ is not Hausdorff",
-            "$Y_0(N)$ is non-compact; cusps compactify it to a Riemann surface",
-            "$Y_0(N)$ has the wrong dimension",
-            "Cusps repair singular points of $Y_0(N)$"
-          ],
-          "answer": 1,
-          "hint": "Sequences in $\\mathcal{H}$ tending to a rational on the boundary or to $i\\infty$ have no limit in $\\mathcal{H}/\\Gamma_0(N)$ — those missing limits are exactly the cusps.",
-          "explain": "$Y_0(N)$ is already a smooth Hausdorff Riemann surface — it just is not compact. The boundary $\\mathbb{Q} \\cup \\{i\\infty\\}$ of $\\mathcal{H}$ projects to finitely many missing points modulo $\\Gamma_0(N)$, called cusps. Adjoining them and giving each cusp a local chart $q = e^{2\\pi i \\tau/h}$ produces the smooth compact $X_0(N)$."
+          "q": "For how many of the sides $j=-6,\\dots,6$, $j\\ne0$, is $N=13$ a divisor of $j^2+1$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$5^2+1=26$, so $j=5$ and $j=-5$. These two sides are glued to themselves.",
+          "hint": "Try $j=1,\\dots,6$."
         }
       ]
     },
@@ -45,37 +65,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A non-cuspidal point of $Y_0(N)$ corresponds to which kind of object?",
+          "q": "What is a point of $Y_0(N)$?",
           "choices": [
-            "An elliptic curve $E$ alone",
-            "A pair $(E, P)$ where $P \\in E$ has order $N$",
-            "A pair $(E, C)$ where $C \\subset E$ is a cyclic subgroup of order $N$",
-            "An $N$-isogeny $E \\to E'$ together with a basepoint"
+            "An elliptic curve with $N$ points",
+            "An elliptic curve with a cyclic group of $N$ elements",
+            "A lattice with the volume $N$",
+            "An elliptic curve with a point of the order $N$"
           ],
-          "answer": 2,
-          "hint": "The level structure for $\\Gamma_0(N)$ remembers a cyclic order-$N$ subgroup, not a chosen point on it.",
-          "explain": "$Y_0(N)$ parametrizes pairs $(E,C)$ with $C\\subset E$ cyclic of order $N$, up to isomorphism. The variant $Y_1(N)$ rigidifies further to $(E,P)$ with $P$ of order $N$, and $Y(N)$ uses a full level-$N$ basis. The choice $(E,C)$ is equivalent to a cyclic $N$-isogeny $E \\to E/C$, but the moduli problem is phrased without picking a basepoint on the kernel."
-        },
-        {
-          "type": "mcq",
-          "q": "For $\\tau \\in \\mathcal{H}$, write $E_\\tau = \\mathbb{C}/(\\mathbb{Z} + \\mathbb{Z}\\tau)$. Which subgroup of $E_\\tau$ provides the canonical cyclic order-$N$ subgroup attached to $\\tau \\bmod \\Gamma_0(N)$?",
-          "choices": [
-            "$\\langle 1/N \\rangle = \\frac{1}{N}\\mathbb{Z}/\\mathbb{Z}$",
-            "$\\langle \\tau/N \\rangle$",
-            "The full $N$-torsion $E_\\tau[N]$",
-            "$\\langle (1+\\tau)/N \\rangle$"
-          ],
-          "answer": 0,
-          "hint": "Modulo the lattice, the points $0, 1/N, 2/N, \\ldots, (N-1)/N$ form a cyclic subgroup of order $N$.",
-          "explain": "The image of $\\frac{1}{N}\\mathbb{Z}$ in $\\mathbb{C}/\\Lambda_\\tau$ is the cyclic subgroup of order $N$ singled out by $\\Gamma_0(N)$. Two values $\\tau, \\tau'$ produce isomorphic pairs $(E_\\tau, \\langle 1/N\\rangle) \\cong (E_{\\tau'}, \\langle 1/N\\rangle)$ iff $\\tau' = \\gamma\\tau$ for some $\\gamma \\in \\Gamma_0(N)$ — that is exactly the moduli claim."
+          "answer": 1,
+          "explain": "A pair with a <em>point</em> of the order $N$ is a point of $Y_1(N)$."
         },
         {
           "type": "numeric",
-          "q": "Take $N=2$. The subgroups of $E_\\tau$ of order $2$ are exactly the three nonzero $2$-torsion points. How many such subgroups are there?",
-          "answer": 3,
-          "tol": 0.001,
-          "hint": "$E[2] \\cong (\\mathbb{Z}/2)^2$ has $4$ elements, so $3$ nonzero ones, each generating a distinct order-$2$ subgroup.",
-          "explain": "$E[2]$ has $4$ elements (one of them the origin), and any nonzero $2$-torsion point generates a cyclic subgroup of order $2$. These $3$ subgroups are exactly the level-$2$ structures, so the natural map $X_0(2)\\to X(1)$ has degree $3 = [\\mathrm{SL}_2(\\mathbb{Z}):\\Gamma_0(2)]$."
+          "q": "How many points $P$ with $3P=0$ does an elliptic curve over $\\mathbb C$ have?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "These are the points $\\frac{a+b\\tau}3$ with $a,b\\in\\{0,1,2\\}$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many cyclic groups with $7$ elements does an elliptic curve over $\\mathbb C$ have?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$7^2-1=48$ points have the order $7$, and each group has $6$ of them. So there are $\\frac{48}6=8=7+1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the multiplication by $c\\tau+d$ preserve the group generated by $\\frac1N$ only if $N$ divides $c$?",
+          "choices": [
+            "Because $c\\tau+d$ must be a whole number",
+            "Because $\\frac{c\\tau+d}N$ must be a multiple of $\\frac1N$, up to the lattice",
+            "Because $d$ must be $1$",
+            "Because the lattice changes"
+          ],
+          "answer": 1,
+          "explain": "The part $\\frac cN\\tau$ must lie in the lattice, so $\\frac cN$ is a whole number.",
+          "hint": "Where does $\\frac1N$ go?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many points of the order $4$ does an elliptic curve over $\\mathbb C$ have?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "There are $16$ points with $4P=0$, and $4$ of them already have $2P=0$. So there are $\\frac{12}2=6$ cyclic groups of order $4$.",
+          "hint": "Which points with $4P=0$ have a smaller order?"
         }
       ]
     },
@@ -84,37 +119,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For a prime $p \\nmid N$, the Hecke correspondence $T_p$ sends $(E,C)$ to the sum over the order-$p$ subgroups $D\\subset E$ disjoint from $C$ of the pairs $(E/D, (C+D)/D)$. How many summands appear?",
-          "answer": 4,
-          "tol": 0.001,
-          "hint": "There are $p+1$ subgroups of $E[p]$ of order $p$, and (since $p\\nmid N$) all of them meet $C$ trivially. Take $p=3$.",
-          "explain": "$E[p]\\cong(\\mathbb{Z}/p)^2$ has $p^2-1$ nonzero points partitioned into $p+1$ cyclic subgroups of order $p$. When $p\\nmid N$, each is automatically disjoint from $C$, so $T_p$ has $p+1$ summands. For $p=3$ that is $4$."
+          "q": "Into how many points does $T_5$ send a point of $Y_0(11)$, counted with multiplicity?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "There are $5+1$ groups $D$ with $5$ elements."
         },
         {
           "type": "mcq",
-          "q": "On $q$-expansions, the same operator $T_p$ for $p\\nmid N$ acts on a weight-$k$ form $f = \\sum a_n q^n$ by:",
+          "q": "Why does $C$ keep its $N$ elements in $E/D$, if $p$ does not divide $N$?",
           "choices": [
-            "$T_p f = \\sum a_{pn} q^n$",
-            "$T_p f = \\sum a_{n/p} q^n$ (with $a_{n/p}=0$ if $p\\nmid n$)",
-            "$T_p f = \\sum (a_{pn} + p^{k-1} a_{n/p})\\, q^n$",
-            "$T_p f = p\\,f$"
+            "Because $C$ is contained in $D$",
+            "Because $p$ is larger than $N$",
+            "Because $E/D$ is isomorphic to $E$",
+            "Because $C\\cap D=0$"
+          ],
+          "answer": 3,
+          "explain": "The order of $C\\cap D$ divides both $N$ and $p$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which curve describes the correspondence $T_p$ on $X_0(N)$?",
+          "choices": [
+            "$X_0(pN)$",
+            "$X_0(N+p)$",
+            "$X_0(p)$",
+            "$X_1(N)$"
+          ],
+          "answer": 0,
+          "explain": "Its points are the triples $(E,C,D)$. A cyclic group with $pN$ elements is the same as $C$ and $D$ together."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which $D$ belongs to the point $p\\tau$ in the list $p\\tau,\\frac{\\tau}p,\\dots,\\frac{\\tau+p-1}p$?",
+          "choices": [
+            "The group generated by $\\frac\\tau p$",
+            "The group generated by $\\frac{1+\\tau}p$",
+            "The group generated by $\\frac1p$",
+            "The group $C$"
           ],
           "answer": 2,
-          "hint": "The two terms come from the two kinds of summands: the unique $D = E[p] \\cap (\\text{kernel of multiplication})$-like piece and the subgroups disjoint from a chosen reference.",
-          "explain": "The geometric correspondence translates on $q$-expansions to $T_p f = \\sum_n (a_{pn} + p^{k-1}a_{n/p})\\, q^n$, with $a_{n/p}$ understood to vanish unless $p\\mid n$. Eigenforms with $T_p f = a_p f$ then satisfy the recursion $a_{pn} = a_p a_n - p^{k-1} a_{n/p}$, the engine behind Euler products."
+          "explain": "The new lattice is $\\frac1p\\mathbb Z+\\mathbb Z\\tau$. We multiply by $p$ and get $\\mathbb Z+\\mathbb Zp\\tau$.",
+          "hint": "Which lattice must be multiplied by $p$ to get $\\mathbb Z+\\mathbb Zp\\tau$?"
         },
         {
-          "type": "mcq",
-          "q": "Why is $T_p$ called a 'correspondence' rather than a 'morphism' from $X_0(N)$ to itself?",
-          "choices": [
-            "Because it depends on a choice of base point",
-            "Because it is a curve inside $X_0(N) \\times X_0(N)$, not the graph of a function",
-            "Because it is only defined modulo the cusps",
-            "Because it does not preserve Hecke eigenforms"
-          ],
+          "type": "numeric",
+          "q": "Take the square lattice and $p=2$. For how many of the three groups $D$ is $E/D$ isomorphic to $E$?",
           "answer": 1,
-          "hint": "A correspondence is multi-valued: a single $(E,C)$ has $p+1$ images, recorded as a divisor in the product.",
-          "explain": "$T_p$ is the projection of the modular curve $X_0(Np)$ along its two natural maps to $X_0(N)$ — equivalently the divisor $\\{((E,C), (E/D, (C+D)/D)) : D\\subset E, |D|=p, D\\cap C=0\\}$ inside $X_0(N)\\times X_0(N)$. As a multi-valued map it cannot be a morphism, but it pushes forward divisors and so acts on $\\mathrm{Pic}^0$."
+          "tol": 0.000001,
+          "explain": "Only for the group generated by $\\frac{1+i}2$. The new lattice is the old one, multiplied by $\\frac{1+i}2$. The other two lattices are rectangular with the sides $1$ and $\\frac12$.",
+          "hint": "Look at the figure of this section."
         }
       ]
     },
@@ -123,37 +178,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a smooth projective curve $X$ over $\\mathbb{C}$ of genus $g$, the Jacobian $J(X) = \\mathrm{Pic}^0(X)$ is an abelian variety of dimension:",
+          "q": "Why is $f(\\tau)\\,d\\tau$ a differential on $Y_0(N)$ if $f$ has the weight $2$?",
           "choices": [
-            "$1$",
-            "$g$",
-            "$2g$",
-            "$g(g-1)/2$"
+            "$f$ does not change under the group",
+            "$f$ has no constant term",
+            "The factors of $f(\\tau)$ and of $d\\tau$ cancel",
+            "$d\\tau$ does not change under the group"
           ],
-          "answer": 1,
-          "hint": "$\\mathrm{Pic}^0(X) \\cong H^0(X, \\Omega^1)^* / H_1(X,\\mathbb{Z})$, and the holomorphic-1-form space has dimension $g$.",
-          "explain": "$J(X)$ is the quotient of the $g$-dimensional vector space $H^0(X,\\Omega^1)^*$ by the rank-$2g$ lattice $H_1(X,\\mathbb{Z})$ embedded via integration. Hence $\\dim J(X) = g$. Applied to $X_0(N)$ this matches Eichler–Shimura: the tangent space $H^0(X_0(N),\\Omega^1)$ is canonically $S_2(\\Gamma_0(N))$, so $\\dim J_0(N) = \\dim S_2(\\Gamma_0(N)) = g(X_0(N))$."
-        },
-        {
-          "type": "mcq",
-          "q": "The Eichler–Shimura isomorphism identifies $H^0(X_0(N), \\Omega^1)$ with which space of modular forms?",
-          "choices": [
-            "All forms $M_2(\\Gamma_0(N))$",
-            "Cusp forms $S_2(\\Gamma_0(N))$",
-            "Cusp forms $S_k(\\Gamma_0(N))$ for all $k$ at once",
-            "Eisenstein series $E_2$ only"
-          ],
-          "answer": 1,
-          "hint": "$f(\\tau)\\,d\\tau$ is a holomorphic differential on $X_0(N)$ exactly when $f$ vanishes at every cusp.",
-          "explain": "The map $f \\mapsto f(\\tau)\\,d\\tau$ sends $S_2(\\Gamma_0(N))$ isomorphically to $H^0(X_0(N),\\Omega^1)$. The cusp condition is essential: an Eisenstein series in $M_2 \\setminus S_2$ would give a meromorphic, not holomorphic, differential at the cusps. Higher weights $k \\ge 4$ correspond instead to sections of $\\Omega^1(\\text{cusps})^{\\otimes(k-1)}$, but only $k=2$ is the literal cotangent space."
+          "answer": 2,
+          "explain": "$f(\\tau)$ gets $(c\\tau+d)^2$, and $d\\tau$ gets $(c\\tau+d)^{-2}$."
         },
         {
           "type": "numeric",
-          "q": "The genus of $X_0(11)$ is $1$. What is $\\dim_{\\mathbb{C}} S_2(\\Gamma_0(11))$?",
-          "answer": 1,
-          "tol": 0.001,
-          "hint": "Eichler–Shimura: $\\dim S_2(\\Gamma_0(N)) = g(X_0(N))$.",
-          "explain": "By Eichler–Shimura, $\\dim S_2(\\Gamma_0(N))$ equals the genus of $X_0(N)$. For $N=11$ this is $1$, and the unique normalized cusp form is $\\eta(\\tau)^2 \\eta(11\\tau)^2 = q\\prod_{n\\ge 1}(1-q^n)^2(1-q^{11n})^2$, which is the modular form attached to the elliptic curve $11a$."
+          "q": "$X_0(23)$ has the genus $2$. What is the dimension of $S_2(23)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The cusp forms of the weight $2$ are the holomorphic differentials, and there are $g$ independent ones."
+        },
+        {
+          "type": "numeric",
+          "q": "For $N=11$ we have $a_7=-2$. How many points does the curve $E_f$ have modulo $7$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$7+1-(-2)=10$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A form of the weight $2$ has the constant term $1$ in its $q$-expansion. What is true for $f\\,d\\tau$?",
+          "choices": [
+            "It has a pole at the cusp $\\infty$",
+            "It is $0$ at the cusp $\\infty$",
+            "It is holomorphic at the cusp $\\infty$",
+            "It is not defined on $Y_0(N)$"
+          ],
+          "answer": 0,
+          "explain": "$f\\,d\\tau=\\frac1{2\\pi i}(1+\\cdots)\\frac{dq}q$ has a simple pole at $q=0$.",
+          "hint": "Write $d\\tau$ in terms of $q$."
+        },
+        {
+          "type": "mcq",
+          "q": "The curve $X_0(11)$ has a point of the order $5$, the cusp $0$. What does this say about the number of its points modulo a prime $p\\ne11$?",
+          "choices": [
+            "It is not divisible by $5$",
+            "It is $5$",
+            "It is $p+1$",
+            "It is divisible by $5$"
+          ],
+          "answer": 3,
+          "explain": "The point still has the order $5$ modulo $p$, and the order of an element divides the order of the group. For $p=2$ there are $5$ points and for $p=7$ there are $10$.",
+          "hint": "What does the theorem of Lagrange say about groups?"
         }
       ]
     },
@@ -162,37 +237,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "The genus formula gives $g(X_0(N)) = 1 + \\frac{[\\mathrm{SL}_2(\\mathbb{Z}):\\Gamma_0(N)]}{12} - \\frac{\\nu_2}{4} - \\frac{\\nu_3}{3} - \\frac{\\nu_\\infty}{2}$. For $N=11$ the data are $[\\mathrm{SL}_2:\\Gamma_0(11)]=12$, $\\nu_2=0$, $\\nu_3=0$, $\\nu_\\infty=2$. Compute $g(X_0(11))$.",
+          "q": "For $N=17$ we have $\\mu=18$, $\\nu_2=2$, $\\nu_3=0$, $\\nu_\\infty=2$. What is the genus?",
           "answer": 1,
-          "tol": 0.001,
-          "hint": "$g = 1 + 12/12 - 0 - 0 - 2/2 = 1 + 1 - 1 = 1$.",
-          "explain": "Plug in: $g(X_0(11)) = 1 + 1 - 0 - 0 - 1 = 1$. So $X_0(11)$ is an elliptic curve over $\\mathbb{Q}$ — explicitly the curve $y^2 + y = x^3 - x^2 - 10x - 20$ of conductor $11$, the lowest-conductor non-CM elliptic curve."
+          "tol": 0.000001,
+          "explain": "$1+\\frac{18}{12}-\\frac24-\\frac22=1$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is the smallest prime $N$ for which $X_0(N)$ has genus at least $1$?",
+          "q": "Which is the smallest level for which $X_0(N)$ has a hole?",
           "choices": [
-            "$N=5$",
-            "$N=7$",
-            "$N=11$",
-            "$N=13$"
+            "$2$",
+            "$11$",
+            "$13$",
+            "$7$"
           ],
+          "answer": 1,
+          "explain": "$X_0(N)$ has the genus $0$ for all $N\\le10$, and $X_0(11)$ has the genus $1$."
+        },
+        {
+          "type": "numeric",
+          "q": "How many solutions modulo $5$ does $x^2+1\\equiv0$ have?",
           "answer": 2,
-          "hint": "$X_0(N)$ has genus $0$ for $N\\in\\{1,2,3,5,7,13\\}$ among the primes; $11$ is the first exception.",
-          "explain": "Among primes, $X_0(N)$ has genus $0$ for $N\\in\\{2,3,5,7,13\\}$ and genus $\\ge 1$ for $N=11$ and all $N\\ge 17$. The list of genus-$0$ levels of any kind is finite (the $15$ values $1\\text{–}10, 12, 13, 16, 18, 25$); after that the curves carry interesting cusp forms."
+          "tol": 0.000001,
+          "explain": "$x=2$ and $x=3$. So $X_0(5)$ has two elliptic points of order $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the genus of $X_0(37)$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\mu=38$. $x^2+1\\equiv0$ has the solutions $\\pm6$, and $x^2+x+1\\equiv0$ has the solutions $10$ and $26$. So $g=1+\\frac{38}{12}-\\frac24-\\frac23-1=2$.",
+          "hint": "$6^2=36$ and $10^2+10+1=111=3\\cdot37$."
         },
         {
           "type": "mcq",
-          "q": "Why does the genus formula for $X_0(N)$ have terms with denominators $4$ and $3$?",
+          "q": "Why does an elliptic point of order $2$ make the genus smaller?",
           "choices": [
-            "From the order-$2$ and order-$3$ stabilizers $S$ and $ST$ in $\\mathrm{PSL}_2(\\mathbb{Z})$",
-            "Because $X(1)$ has Euler characteristic $1/12$",
-            "Because $X_0(N)$ has $4$ cusps for $N$ even and $3$ for $N$ odd",
-            "From the action of $\\operatorname{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$ on cusps"
+            "It is a missing point",
+            "There two sheets do not come together, so there is less branching",
+            "It lies on the boundary of the domain",
+            "It is a cusp of the width $2$"
           ],
-          "answer": 0,
-          "hint": "The map $X_0(N) \\to X(1)$ ramifies above the elliptic points of $X(1)$, which are stabilized by elements of orders $2$ and $3$.",
-          "explain": "The orbifold $X(1)$ has cone points of orders $2$ and $3$ (the orbits of $i$ and $\\rho = e^{2\\pi i/3}$ in $\\mathcal{H}$). Riemann–Hurwitz applied to $X_0(N) \\to X(1)$ produces fractional contributions of size $1/4$ and $1/3$ from the elliptic points, plus a $1/2$ contribution from each cusp."
+          "answer": 1,
+          "explain": "Less branching means a larger Euler characteristic $2-2g$, so a smaller $g$.",
+          "hint": "What do the other sheets over $\\tau=i$ do?"
         }
       ]
     },
@@ -201,37 +291,52 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "$X_0(N)$ for prime $N$ has exactly $2$ cusps. How many cusps does $X_0(6)$ have? (Use the formula $\\nu_\\infty(X_0(N)) = \\sum_{d\\mid N} \\varphi(\\gcd(d, N/d))$.)",
+          "q": "How many cusps does $X_0(6)$ have?",
           "answer": 4,
-          "tol": 0.001,
-          "hint": "Divisors of $6$ are $1,2,3,6$. Compute $\\gcd(d,N/d)$ and $\\varphi$ for each: $\\varphi(1)+\\varphi(1)+\\varphi(1)+\\varphi(1) = 4$.",
-          "explain": "For $d\\in\\{1,2,3,6\\}$, the values $\\gcd(d, 6/d)$ are $1,1,1,1$. Each contributes $\\varphi(1)=1$, totaling $4$ cusps. They are usually labelled $0, 1/2, 1/3, \\infty$, all rational over $\\mathbb{Q}$."
+          "tol": 0.000001,
+          "explain": "There is one for each of the divisors $1,2,3,6$, because no square of a prime divides $6$."
         },
         {
           "type": "mcq",
-          "q": "On $X_0(N)$ over $\\mathbb{Q}$, which two cusps are always individually $\\mathbb{Q}$-rational?",
+          "q": "To which cusp of $X_0(5)$ does $\\frac3{10}$ belong?",
           "choices": [
-            "All cusps are $\\mathbb{Q}$-rational",
-            "Only $0$ and $\\infty$ are always $\\mathbb{Q}$-rational",
-            "Only $\\infty$ is always $\\mathbb{Q}$-rational",
-            "No cusp is $\\mathbb{Q}$-rational unless $N=1$"
+            "To $0$",
+            "To both of them",
+            "To neither of them",
+            "To $\\infty$"
           ],
-          "answer": 1,
-          "hint": "The cusps $0$ and $\\infty$ correspond to degenerations of the level structure that are defined over $\\mathbb{Q}$; intermediate cusps for non-prime $N$ may only be defined over a cyclotomic extension.",
-          "explain": "In the moduli interpretation $\\infty$ is the cusp where the elliptic curve degenerates with the cyclic subgroup specializing to the connected component of the Néron model, and $0$ is the Atkin–Lehner image. Both are $\\mathbb{Q}$-rational. For prime $N$ those are the only two cusps and there is nothing more to say, but for composite $N$ the remaining cusps generally form Galois orbits over $\\mathbb{Q}(\\zeta_N)$."
+          "answer": 3,
+          "explain": "The denominator is divisible by $5$."
         },
         {
           "type": "mcq",
-          "q": "The Atkin–Lehner involution $w_N$ on $X_0(N)$ acts on the moduli interpretation as:",
+          "q": "Which cusps of $X_0(N)$ are always rational?",
           "choices": [
-            "$(E, C) \\mapsto (E, C)$",
-            "$(E, C) \\mapsto (E/C, E[N]/C)$",
-            "$(E, C) \\mapsto (E, E[N])$",
-            "$(E, C) \\mapsto (E, -C)$"
+            "$\\infty$ and $0$",
+            "Only $\\infty$",
+            "All cusps",
+            "None of them"
           ],
+          "answer": 0,
+          "explain": "For $d=N$ and for $d=1$ we have $m=1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many cusps does $X_0(25)$ have?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "For $d=1,5,25$ we get $\\phi(1)+\\phi(5)+\\phi(1)=1+4+1$.",
+          "hint": "$\\nu_\\infty(N)=\\sum_{d\\mid N}\\phi(\\gcd(d,\\frac Nd))$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the width of the cusp $\\frac12$ of $X_0(4)$?",
           "answer": 1,
-          "hint": "$w_N$ swaps $E$ with the isogenous curve $E/C$ and replaces $C$ with the kernel of the dual isogeny.",
-          "explain": "$w_N$ is the involution induced by $\\tau\\mapsto -1/(N\\tau)$ on $\\mathcal{H}$. In moduli terms it sends $(E,C)$ to $(E/C, E[N]/C)$: the dual cyclic order-$N$ subgroup of the isogenous curve. It exchanges the two rational cusps $0\\leftrightarrow \\infty$ and is the simplest of the modular involutions whose quotients $X_0(N)/w_N$ are themselves arithmetically rich curves."
+          "tol": 0.000001,
+          "explain": "$d=2$, so the width is $\\frac4{\\gcd(4,4)}=1$. The three cusps $\\infty,0,\\frac12$ have the widths $1,4,1$, and the sum is $\\mu(4)=6$.",
+          "hint": "The width is $\\frac N{\\gcd(d^2,N)}$."
         }
       ]
     },
@@ -240,37 +345,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For which divisors $d$ of $N$ does the Atkin–Lehner matrix $w_d$ define an involution on $X_0(N)$?",
+          "q": "Where does $w_N$ send the cusp $\\infty$?",
           "choices": [
-            "Every divisor $d \\mid N$",
-            "Only $d = 1$ and $d = N$",
-            "Exact divisors $d \\Vert N$, i.e. $\\gcd(d, N/d) = 1$",
-            "Only prime divisors $d \\mid N$"
+            "To itself",
+            "To $\\frac1N$",
+            "To $0$",
+            "To $1$"
           ],
           "answer": 2,
-          "hint": "The construction of $w_d$ requires $d$ and $N/d$ to be coprime so that the matrix can be normalized to determinant $d$ inside $\\Gamma_0(N) \\cdot w_d$.",
-          "explain": "The Atkin–Lehner involutions are indexed by exact divisors $d \\Vert N$ — those with $\\gcd(d, N/d) = 1$. For $N$ squarefree every divisor is exact, so the group of involutions has order $2^{\\omega(N)}$; for $N$ with repeated prime factors only the squarefree-coprime decompositions contribute. The involution $w_N$ (the full level) and $w_1 = \\mathrm{id}$ are always present."
+          "explain": "$-\\frac1{N\\tau}\\to0$ for $\\tau\\to i\\infty$."
         },
         {
           "type": "numeric",
-          "q": "How many Atkin–Lehner involutions does $X_0(30)$ carry (including the identity $w_1$)? Recall $30 = 2\\cdot 3 \\cdot 5$ is squarefree.",
-          "answer": 8,
-          "tol": 0.001,
-          "hint": "$|\\{w_d : d \\Vert N\\}| = 2^{\\omega(N)}$ where $\\omega(N)$ is the number of distinct prime factors. For $N=30$, $\\omega(30) = 3$.",
-          "explain": "$30$ has three distinct prime factors, so $\\omega(30) = 3$ and the Atkin–Lehner group is $(\\mathbb{Z}/2)^3$ of order $8$. Its non-identity elements are $w_2, w_3, w_5, w_6, w_{10}, w_{15}, w_{30}$. They commute with each Hecke operator $T_p$ for $p \\nmid 30$, so each Hecke eigenspace decomposes further into Atkin–Lehner sign eigenspaces."
+          "q": "$S_2(11)$ has the dimension $1$. How many independent forms of level $33$ come from it?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$f(\\tau)$ and $f(3\\tau)$, one for each divisor of $\\frac{33}{11}=3$."
         },
         {
           "type": "mcq",
-          "q": "What is an 'oldform' in $S_2(\\Gamma_0(N))$?",
+          "q": "What is a newform?",
           "choices": [
-            "A form arising from Eisenstein series",
-            "A form fixed by $w_N$",
-            "A form pulled back from $S_2(\\Gamma_0(M))$ for some proper divisor $M \\mid N$, possibly via $f(\\tau) \\mapsto f(d\\tau)$",
-            "A form whose $q$-expansion has no leading coefficient"
+            "A form with the constant term $1$",
+            "Each form that is not zero",
+            "An eigenform with $a_1=1$ in the space of new forms",
+            "A form whose coefficients are whole numbers"
           ],
           "answer": 2,
-          "hint": "Oldforms come from lower level: if $f \\in S_2(\\Gamma_0(M))$ and $M d \\mid N$, then both $f(\\tau)$ and $f(d\\tau)$ lie in $S_2(\\Gamma_0(N))$.",
-          "explain": "$S_2^{\\mathrm{old}}(\\Gamma_0(N))$ is the subspace spanned by $\\{f(d\\tau) : f \\in S_2(\\Gamma_0(M)),\\ M \\mid N,\\ M < N,\\ Md \\mid N\\}$ — forms recycled from strictly lower level. Atkin–Lehner showed the Petersson-orthogonal complement, $S_2^{\\mathrm{new}}(\\Gamma_0(N))$, has a unique basis of normalized eigenforms with multiplicity-one $q$-expansions: the newforms of level $N$, the genuine arithmetic content."
+          "explain": "The newforms are a basis of the space of new forms."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$X_0(33)$ has the genus $3$, and the only level below $33$ that divides $33$ and has forms is $11$. How many newforms of level $33$ are there?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "The old part has the dimension $2$. So $3-2=1$ is left.",
+          "hint": "How large is the part that comes from level $11$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The newform $f$ of level $11$ satisfies $w_{11}(f)=-f$. What is the genus of the quotient of $X_0(11)$ by $w_{11}$?",
+          "choices": [
+            "$0$",
+            "$1$",
+            "$2$",
+            "$11$"
+          ],
+          "answer": 0,
+          "explain": "A holomorphic differential on the quotient is a differential on $X_0(11)$ that $w_{11}$ does not change. There is none except $0$.",
+          "hint": "Which differentials on $X_0(11)$ come from the quotient?"
         }
       ]
     },
@@ -279,37 +404,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A Heegner point of discriminant $D < 0$ on $X_0(N)$ is the moduli point of a pair $(E, C)$ where:",
+          "q": "When is a pair $(E,C)$ a Heegner point?",
           "choices": [
-            "$E$ has $j$-invariant $0$ or $1728$",
-            "$E$ has CM by an order in $\\mathbb{Q}(\\sqrt{D})$ and $C$ is compatible with that order",
-            "$E$ is defined over $\\mathbb{Q}$ with conductor dividing $D$",
-            "$E[N]$ is rational over $\\mathbb{Q}(\\sqrt{D})$"
+            "If $E$ has a rational point",
+            "If $E$ is the curve of a newform",
+            "If $C$ has a prime number of elements",
+            "If $E$ and $E/C$ have the ring $\\mathcal O_K$ of complex multiplications"
           ],
-          "answer": 1,
-          "hint": "The defining feature is complex multiplication: $\\mathrm{End}(E) \\otimes \\mathbb{Q} = \\mathbb{Q}(\\sqrt{D})$, and the level structure $C$ lies in the kernel of an endomorphism.",
-          "explain": "A Heegner point of discriminant $D$ on $X_0(N)$ is the class of a pair $(E, C)$ where $\\mathrm{End}(E) \\cong \\mathcal{O}_D$, the order of discriminant $D$ in $\\mathbb{Q}(\\sqrt{D})$, and $C \\subset E$ is a cyclic order-$N$ subgroup invariant under $\\mathcal{O}_D$ — equivalently $C$ is the kernel of an $\\mathcal{O}_D$-equivariant cyclic $N$-isogeny. By the theory of CM, such points are defined over the Hilbert class field $H_D$."
+          "answer": 3,
+          "explain": "Both curves must have the same large ring."
         },
         {
           "type": "numeric",
-          "q": "The Heegner hypothesis for $(N, D)$ requires every prime $p \\mid N$ to split in $\\mathbb{Q}(\\sqrt{D})$. For $N = 11$ and $D = -7$, the prime $11$ in $\\mathbb{Q}(\\sqrt{-7})$ has $\\bigl(\\frac{-7}{11}\\bigr) = ?$ Compute this Legendre symbol (give $+1$ or $-1$).",
-          "answer": 1,
-          "tol": 0.001,
-          "hint": "$-7 \\equiv 4 \\pmod{11}$, and $4 = 2^2$ is a square modulo $11$.",
-          "explain": "$-7 \\equiv 4 \\pmod{11}$, so $\\bigl(\\frac{-7}{11}\\bigr) = \\bigl(\\frac{4}{11}\\bigr) = +1$. Hence $11$ splits in $\\mathbb{Q}(\\sqrt{-7})$ and the Heegner hypothesis is satisfied — there are Heegner points of discriminant $-7$ on $X_0(11)$ defined over the Hilbert class field of $\\mathbb{Q}(\\sqrt{-7})$, which equals $\\mathbb{Q}(\\sqrt{-7})$ itself since the class number is $1$."
+          "q": "The class number of $\\mathbb Q(\\sqrt{-7})$ is $1$. There are two $\\beta$ for $N=11$ and $D=-7$. How many Heegner points are there?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "There are $h=1$ points for each $\\beta$."
         },
         {
           "type": "mcq",
-          "q": "Heegner points are central to the rank-$1$ case of BSD because the Gross–Zagier formula:",
+          "q": "What does the theorem of Gross and Zagier compute?",
           "choices": [
-            "Computes $L(E, 1)$ as a finite Euler product",
-            "Equates the Néron–Tate height of the trace of a Heegner point under $X_0(N) \\to E$ with $L'(E, 1)$ times an explicit period",
-            "Shows every elliptic curve over $\\mathbb{Q}$ has rank $1$",
-            "Identifies Heegner points with the cusp $0 \\in X_0(N)$"
+            "The number of Heegner points",
+            "The height of the point $P_K$",
+            "The class number of $K$",
+            "The genus of $X_0(N)$"
           ],
           "answer": 1,
-          "hint": "Gross–Zagier relates a height of an algebraic point to a derivative of an L-function — that is the rank-$1$ analogue of BSD's leading-coefficient prediction.",
-          "explain": "Gross–Zagier (1986): for an elliptic curve $E$ with modular parametrization $\\phi : X_0(N) \\to E$ and a Heegner point $y_K \\in E(K)$ obtained as $\\mathrm{Tr}_{H_D/K}\\phi(P_D)$, the Néron–Tate height $\\hat{h}(y_K)$ equals (up to explicit periods) $L'(E/K, 1)$. Combined with Kolyvagin's Euler-system argument, this proves rank $E(\\mathbb{Q}) = 1$ whenever $L(E, 1) = 0$ and $L'(E, 1) \\ne 0$ — the rank-$1$ case of BSD."
+          "explain": "It is a positive constant times $L'(E/K,1)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "For which $D$ is there no Heegner point on $X_0(5)$?",
+          "choices": [
+            "$-4$",
+            "$-7$",
+            "$-11$",
+            "$-19$"
+          ],
+          "answer": 1,
+          "explain": "$-7\\equiv3$ modulo $5$ is not a square. The others give $1$, $4$ and $1$.",
+          "hint": "The squares modulo $5$ are $0,1,4$."
+        },
+        {
+          "type": "mcq",
+          "q": "$P_K$ has finite order. What follows for $L'(E/K,1)$, if all primes that divide $N$ split in $K$?",
+          "choices": [
+            "Nothing follows",
+            "It is positive",
+            "It is $1$",
+            "It is $0$"
+          ],
+          "answer": 3,
+          "explain": "Points of finite order have the height $0$, and the constant is not $0$.",
+          "hint": "What is the height of a point of finite order?"
         }
       ]
     },
@@ -318,37 +468,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does the modular curve $X_1(N)$ classify?",
+          "q": "Which group cannot be the group of rational points of finite order of an elliptic curve over $\\mathbb Q$?",
           "choices": [
-            "Elliptic curves $E$ with a chosen cyclic subgroup of order $N$",
-            "Elliptic curves $E$ with a chosen point $P \\in E$ of exact order $N$",
-            "Elliptic curves with full level-$N$ structure $(E, E[N] \\cong (\\mathbb{Z}/N)^2)$",
-            "Elliptic curves with conductor exactly $N$"
+            "$\\mathbb Z/11$",
+            "$\\mathbb Z/12$",
+            "$\\mathbb Z/2\\times\\mathbb Z/8$",
+            "$\\mathbb Z/9$"
           ],
-          "answer": 1,
-          "hint": "The subscript $1$ in $\\Gamma_1(N)$ comes from the condition $a \\equiv d \\equiv 1 \\pmod N$, which rigidifies a chosen point of order $N$, not just its subgroup.",
-          "explain": "$Y_1(N) = \\mathcal{H}/\\Gamma_1(N)$ classifies pairs $(E, P)$ with $P \\in E(\\mathbb{C})$ of exact order $N$, up to isomorphism. The forgetful map $Y_1(N) \\to Y_0(N)$ remembers only the cyclic subgroup $\\langle P \\rangle$ — a $\\varphi(N)/2$-to-$1$ cover. A non-cuspidal $\\mathbb{Q}$-rational point of $X_1(N)$ corresponds to an elliptic curve $E/\\mathbb{Q}$ with a $\\mathbb{Q}$-rational point of order $N$."
+          "answer": 0,
+          "explain": "The list contains $\\mathbb Z/n$ for $n\\le10$ and $n=12$, but not for $n=11$."
         },
         {
           "type": "numeric",
-          "q": "Mazur's theorem says $E(\\mathbb{Q})_{\\mathrm{tors}}$ is one of exactly $15$ finite groups: $\\mathbb{Z}/n$ for $n \\in \\{1,\\ldots,10,12\\}$ and $\\mathbb{Z}/2 \\oplus \\mathbb{Z}/2n$ for $n \\in \\{1,2,3,4\\}$. What is the largest cyclic order $n$ that can appear as a torsion subgroup $\\mathbb{Z}/n$ of an elliptic curve over $\\mathbb{Q}$?",
-          "answer": 12,
-          "tol": 0.001,
-          "hint": "The cyclic torsion list is $\\{1,2,3,4,5,6,7,8,9,10,12\\}$ — note $11$ is excluded.",
-          "explain": "The 11 cyclic groups in Mazur's list have orders $\\{1,2,\\ldots,10,12\\}$; order $11$ is conspicuously missing, and orders $\\ge 13$ never occur. The exclusion of $11$ matches the genus-$1$ curve $X_1(11)$ having only finitely many $\\mathbb{Q}$-points — Mazur showed they are all cusps."
+          "q": "How many groups are on Mazur’s list?",
+          "answer": 15,
+          "tol": 0.000001,
+          "explain": "$11$ cyclic groups and $4$ groups $\\mathbb Z/2\\times\\mathbb Z/2n$."
         },
         {
           "type": "mcq",
-          "q": "Mazur's strategy for proving $X_1(N)(\\mathbb{Q})$ has only cusps for the forbidden $N$ involves:",
+          "q": "On which line of the $(b,c)$-plane does $P$ have the order $5$?",
           "choices": [
-            "Direct enumeration of rational points by descent on each $X_1(N)$",
-            "Studying the Eisenstein quotient of $J_1(N)$ and showing its Mordell–Weil group is finite, then using a formal-immersion argument",
-            "Computing the genus of $X_1(N)$ and applying Faltings' theorem",
-            "The modularity theorem for elliptic curves"
+            "$c=0$",
+            "$b=0$",
+            "$b=c$",
+            "$b=-c$"
           ],
-          "answer": 1,
-          "hint": "The proof predates Faltings; the key tool is the Eisenstein ideal and its quotient of the Jacobian.",
-          "explain": "Mazur defined the Eisenstein ideal $I \\subset \\mathbb{T}$ in the Hecke algebra of $J_0(N)$ and studied the Eisenstein quotient $J_0(N)/IJ_0(N)$. He proved it has finite Mordell–Weil group (the rational points are essentially Eisenstein-class divisor classes). A formal-immersion lemma then forces any rational non-cuspidal point of $X_1(N)$ to reduce to a cusp at every prime, contradiction. The technique opened the entire subject of Galois deformations and ultimately fed into the proof of FLT."
+          "answer": 2,
+          "explain": "$3P=(c,b-c)$ must be equal to $-2P=(b,0)$. The point $b=c=0$ is an exception, and so are irrational points where the curve is not smooth."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A rational point $P$ satisfies $6P=O$, where $b=c+c^2$. What is $b$ for $c=3$?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "$3+9=12$.",
+          "hint": "Insert $c=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is there no elliptic curve over $\\mathbb Q$ with a rational point of the order $11$?",
+          "choices": [
+            "$X_1(11)$ has no rational points",
+            "$X_1(11)$ has the genus $0$",
+            "All rational points of $X_1(11)$ are cusps",
+            "$11$ is a prime number"
+          ],
+          "answer": 2,
+          "explain": "$X_1(11)$ is an elliptic curve with five rational points. A cusp does not belong to an elliptic curve with a point.",
+          "hint": "$X_1(11)$ does have rational points. What are they?"
         }
       ]
     }

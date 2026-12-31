@@ -10,7 +10,7 @@
       "prereqs": [
         "modular-form-definition"
       ],
-      "blurb": "Theta series encode lattice counts and often produce modular forms.",
+      "blurb": "The theta function $\\theta(\\tau)=\\sum_ne^{\\pi in^2\\tau}$ is a sum over the squares. For a lattice $L$ the series $\\sum_{v\\in L}q^{|v|^2/2}$ counts the vectors of each length.",
       "tags": [
         "foundation"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "theta-series-lattice"
       ],
-      "blurb": "The series converges absolutely on the upper half-plane; the q-expansion displays theta as a Laurent-in-q^{1/2} generating function.",
+      "blurb": "The terms have the size $e^{-\\pi n^2y}$, so the series converges very fast. It is a power series in $q^{1/2}$ and has the period $2$. Under $\\tau\\mapsto\\tau+1$ the odd terms change their sign.",
       "tags": [
         "foundation"
       ]
@@ -35,7 +35,7 @@
         "theta-q-expansion",
         "poisson-summation"
       ],
-      "blurb": "Poisson summation drives modular transformation formulas for theta functions.",
+      "blurb": "$\\theta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\theta(\\tau)$. This is Poisson summation for a bell curve. It turns a sum that converges slowly into one that converges fast, and it makes $\\theta$ a modular form of weight $\\frac12$.",
       "tags": [
         "duality"
       ]
@@ -45,9 +45,10 @@
       "title": "Dedekind eta and theta",
       "anchor": "eta",
       "prereqs": [
-        "theta-transformation-law"
+        "theta-transformation-law",
+        "jacobi-triple-product"
       ],
-      "blurb": "The Dedekind eta function η(τ) is a weight-1/2 companion to theta; η^24=Δ sits inside the theta world.",
+      "blurb": "$\\eta(\\tau)=q^{1/24}\\prod(1-q^n)$ is a theta series with signs, by Euler’s theorem. It has the weight $\\frac12$ too, and $\\eta^{24}=\\Delta$ is a modular form of the weight $12$.",
       "tags": [
         "classification"
       ]
@@ -57,9 +58,9 @@
       "title": "Jacobi triple product and q-identities",
       "anchor": "jtp",
       "prereqs": [
-        "dedekind-eta-theta"
+        "theta-q-expansion"
       ],
-      "blurb": "Product-sum identities connect partitions, q-series, and modular phenomena.",
+      "blurb": "$\\sum_nz^nq^{n^2/2}=\\prod(1-q^n)(1+zq^{n-1/2})(1+z^{-1}q^{n-1/2})$. The proof counts states of beads by charge and energy. It shows that $\\theta$ has no zeros, and it contains Euler’s pentagonal number theorem.",
       "tags": [
         "duality"
       ]

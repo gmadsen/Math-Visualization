@@ -11,7 +11,7 @@
         "horn-filling",
         "kan-complex"
       ],
-      "blurb": "A quasi-category is a simplicial set in which every inner horn has at least one filler. The 1-simplices are \"morphisms,\" 2-simplices are \"homotopies between composites,\" and so on; composition is well-defined only up to higher homotopy.",
+      "blurb": "An $\\infty$-category, or quasi-category, is a simplicial set in which each inner horn can be filled. Two arrows have many composites, but the space of all of them can be contracted to a point. Categories and spaces are the two extreme cases.",
       "tags": [
         "foundation",
         "lifting"
@@ -25,7 +25,7 @@
         "quasi-category",
         "categories-morphisms"
       ],
-      "blurb": "Quotienting a quasi-category $\\mathcal{C}$ by the equivalence relation \"there is a 2-simplex from $f$ to $g$\" gives an ordinary 1-category $h(\\mathcal{C})$. This is the shadow of $\\mathcal{C}$ visible to non-homotopical eyes.",
+      "blurb": "In $h(\\mathcal C)$ homotopic arrows are made equal: $\\operatorname{Hom}(x,y)=\\pi_0\\operatorname{Map}(x,y)$. The loops and the higher homotopies of the spaces of arrows are lost.",
       "tags": [
         "functoriality"
       ]
@@ -38,7 +38,7 @@
         "quasi-category",
         "functors-natural-transformations"
       ],
-      "blurb": "An $\\infty$-functor $\\mathcal{C} \\to \\mathcal{D}$ is just a map of simplicial sets; natural transformations are 1-simplices in the mapping quasi-category. The Yoneda embedding lifts to $\\infty$-categories — and is again fully faithful.",
+      "blurb": "A functor between $\\infty$-categories is a map of simplicial sets. It contains homotopies for all compositions, and these must fit together. A diagram that commutes only up to homotopy need not come from such a coherent diagram.",
       "tags": [
         "functoriality"
       ]
@@ -51,7 +51,7 @@
         "infty-functors",
         "limits-colimits"
       ],
-      "blurb": "Limits and colimits in an $\\infty$-category are defined via terminal/initial objects in slice quasi-categories. They generalize 1-categorical limits in the same way derived functors generalize ordinary functors — the homotopy data is built in.",
+      "blurb": "A limit is a terminal cone, where “exactly one arrow” is replaced by “a space of arrows that can be contracted”. In the $\\infty$-category of spaces this gives homotopy limits and homotopy colimits, such as spaces of loops and suspensions.",
       "tags": [
         "universal-property"
       ]
@@ -65,7 +65,7 @@
         "infty-limits",
         "adjunctions"
       ],
-      "blurb": "An $\\infty$-adjunction $f \\dashv g$ is a unit/counit pair living in the mapping spaces, satisfying the triangle identities up to coherent higher homotopy. Adjoint functor theorems carry over to the $\\infty$-categorical setting with extra accessibility hypotheses.",
+      "blurb": "An adjunction $f\\dashv g$ gives homotopy equivalences $\\operatorname{Map}(f(c),d)\\simeq\\operatorname{Map}(c,g(d))$. It can be found for one object after the other. Between presentable $\\infty$-categories a functor has a right adjoint exactly if it preserves small colimits.",
       "tags": [
         "universal-property",
         "functoriality"
@@ -80,7 +80,7 @@
         "infty-limits",
         "kan-extensions"
       ],
-      "blurb": "Left and right Kan extensions in $\\infty$-categories are pointwise computable as colimits/limits over comma quasi-categories. They are the engine of derived functors, ind-completion, and the universal property of the $\\infty$-category of presheaves.",
+      "blurb": "The left Kan extension of $F$ along $i\\colon\\mathcal C\\to\\mathcal D$ has at $d$ the value $\\operatorname{colim}F(c)$ over all arrows $i(c)\\to d$. Colimits, presheaves and derived functors are examples.",
       "tags": [
         "universal-property",
         "functoriality"

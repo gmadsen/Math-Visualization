@@ -5,61 +5,58 @@
       "title": "Theta series from lattices",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The Jacobi theta series $\\theta(\\tau)=\\sum_{n\\in\\mathbb{Z}} q^{n^2/2}$ with $q=e^{2\\pi i\\tau}$ can be read as a generating function for:",
-          "choices": [
-            "the number of primes $\\le n$",
-            "the count of lattice points on the rank-1 lattice $\\mathbb{Z}$ of squared norm $n^2$",
-            "the coefficients of $E_4$",
-            "partition numbers $p(n)$"
-          ],
-          "answer": 1,
-          "explain": "Each term $q^{n^2/2}$ comes from the vector $n\\in\\mathbb{Z}$ with squared norm $n^2$, so $\\theta$ counts lattice points by squared norm."
-        },
-        {
           "type": "numeric",
-          "q": "Evaluate the number $r_1(4)$ of ways to write $4=n^2$ with $n\\in\\mathbb{Z}$ (signs counted).",
+          "q": "What is the coefficient of $q^{8}$ in $\\theta(\\tau)=\\sum_nq^{n^2/2}$?",
           "answer": 2,
           "tol": 0.000001,
-          "explain": "Only $n=\\pm 2$ gives $n^2=4$, so $r_1(4)=2$."
+          "explain": "$\\frac{n^2}2=8$ has the solutions $n=4$ and $n=-4$."
         },
         {
-          "type": "numeric",
-          "q": "For $\\theta^2(\\tau)=\\sum_m r_2(m) q^{m/2}$, compute $r_2(1)$, the number of integer pairs $(a,b)$ with $a^2+b^2=1$.",
-          "answer": 4,
-          "tol": 0.000001,
-          "explain": "The solutions are $(\\pm 1,0)$ and $(0,\\pm 1)$, giving $r_2(1)=4$."
+          "type": "mcq",
+          "q": "What does the coefficient of $q^{m/2}$ in the theta series of a lattice $L$ count?",
+          "choices": [
+            "The vectors $v\\in L$ with $|v|\\le m$",
+            "The divisors of $m$",
+            "The vectors $v\\in L$ with $|v|^2=m$",
+            "The cells of $L$ with the volume $m$"
+          ],
+          "answer": 2,
+          "explain": "Each vector $v$ gives a term $q^{|v|^2/2}$, and equal terms are put together."
+        },
+        {
+          "type": "mcq",
+          "q": "Which direction has the arrow $2e^{\\pi in^2\\tau}$ for $\\tau=\\frac12+iy$ and $n=1$?",
+          "choices": [
+            "Up",
+            "To the left",
+            "Down",
+            "To the right"
+          ],
+          "answer": 0,
+          "explain": "Its angle is $\\pi n^2x=\\frac\\pi2$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For the $E_8$ lattice the theta series $\\Theta_{E_8}(\\tau)=\\sum_{\\lambda\\in E_8}q^{|\\lambda|^2/2}$ is a modular form of weight $4$ on $\\mathrm{SL}_2(\\mathbb{Z})$. Which statement correctly chains the relevant facts?",
+          "q": "Take $x=\\frac12$. Which directions occur among the arrows of $\\theta(\\tau)$?",
           "choices": [
-            "The space $M_4(\\mathrm{SL}_2(\\mathbb{Z}))$ is one-dimensional, so $\\Theta_{E_8}=E_4$ after normalising; this forces $r_{E_8}(2n)=240\\sigma_3(n)$",
-            "$\\Theta_{E_8}$ is a cusp form because $E_8$ is even and unimodular",
-            "$\\Theta_{E_8}=\\Delta$ because both have the same weight",
-            "The $E_8$ theta series converges only for $\\operatorname{Im}\\tau>1$"
+            "Only up and down",
+            "Right, up, left and down",
+            "Only right and left",
+            "Only right and up"
           ],
-          "answer": 0,
-          "hint": "A cusp form of weight $4$ on $SL_2(\\mathbb{Z})$ must vanish at $\\infty$.",
-          "explain": "$M_4(\\mathrm{SL}_2(\\mathbb{Z}))=\\mathbb{C}E_4$ is one-dimensional. Since $\\Theta_{E_8}$ is a modular form of weight $4$ with leading coefficient $1$, it equals the normalised Eisenstein series $E_4$, whose Fourier coefficients are $240\\sigma_3(n)$. This gives a closed formula for the number of $E_8$ lattice vectors of each squared norm."
+          "answer": 3,
+          "explain": "The angle is $\\frac{\\pi n^2}2$. For even $n$ the number $n^2$ is divisible by $4$. For odd $n$ it has the remainder $1$ modulo $4$.",
+          "hint": "What is the remainder of $n^2$ modulo $4$?"
         },
         {
           "type": "numeric",
-          "q": "The number of ways to write an integer $m$ as a sum of two squares satisfies $r_2(m)=4(d_1(m)-d_3(m))$ where $d_k(m)$ counts divisors $\\equiv k\\pmod{4}$. Compute $r_2(5)$.",
-          "answer": 8,
-          "tol": 0.000001,
-          "hint": "Count divisors of $m$ by residue class modulo $4$.",
-          "explain": "Divisors of $5$: $1$ and $5$. We have $1\\equiv 1\\pmod{4}$ and $5\\equiv 1\\pmod{4}$, so $d_1(5)=2$, $d_3(5)=0$. Thus $r_2(5)=4(2-0)=8$. Direct check: $(\\pm 1,\\pm 2)$ and $(\\pm 2,\\pm 1)$ give $8$ pairs."
-        },
-        {
-          "type": "numeric",
-          "q": "The rank-$2$ integer lattice $\\mathbb{Z}^2$ has theta series $\\theta^2(\\tau)$. Compute the coefficient $r_2(2)$ — the number of integer pairs $(a,b)$ with $a^2+b^2=2$.",
+          "q": "Let $L=\\mathbb Z^2$. What is the coefficient of $q^{1}$ in $\\Theta_L$?",
           "answer": 4,
           "tol": 0.000001,
-          "hint": "Four unit vectors $(\\pm 1, 0)$ and $(0, \\pm 1)$ contribute, plus reflections.",
-          "explain": "Solutions: $(\\pm 1,\\pm 1)$, giving $4$ pairs. Note $r_2(1)=4$ as well (unit circle), but $r_2(2)=4$ comes from the diagonal vectors."
+          "explain": "The vectors with $|v|^2=2$ are $(\\pm1,\\pm1)$.",
+          "hint": "Which $|v|^2$ belongs to the power $q^1$?"
         }
       ]
     },
@@ -68,70 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why does $\\theta(\\tau)=\\sum_{n\\in\\mathbb{Z}}q^{n^2/2}$ converge absolutely on the upper half-plane $\\mathcal{H}$?",
+          "q": "Which period does $\\theta$ have?",
           "choices": [
-            "because the series is alternating",
-            "because $|q^{n^2/2}|=e^{-\\pi n^2 \\operatorname{Im}\\tau}$ decays like a Gaussian in $n$ on any $\\operatorname{Im}\\tau\\ge\\varepsilon>0$",
-            "because $q$ is purely imaginary",
-            "because the terms eventually vanish"
+            "$1$",
+            "$2$",
+            "$\\frac12$",
+            "$\\pi$"
           ],
           "answer": 1,
-          "explain": "On $\\mathcal{H}$, $|q|=e^{-2\\pi\\operatorname{Im}\\tau}<1$, so $|q^{n^2/2}|=e^{-\\pi n^2\\operatorname{Im}\\tau}$ decays faster than any geometric rate. The resulting sum is absolutely and uniformly convergent on horizontal strips $\\operatorname{Im}\\tau\\ge\\varepsilon$."
-        },
-        {
-          "type": "numeric",
-          "q": "In the $q$-expansion $\\theta(\\tau)=\\sum_{m\\ge 0}r_1^*(m) q^{m/2}$, compute the coefficient $r_1^*(4)$, i.e. $\\#\\{n\\in\\mathbb{Z}:n^2=4\\}$.",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "The equation $n^2=4$ is solved by $n=\\pm 2$, giving $r_1^*(4)=2$. The integer $m=4$ is a perfect square, so the coefficient is $2$; non-squares contribute $0$."
+          "explain": "Under $\\tau\\mapsto\\tau+1$ the terms with odd $n$ change their sign."
         },
         {
           "type": "mcq",
-          "q": "Which periodicity does $\\theta(\\tau)$ satisfy under the real translation $\\tau\\mapsto \\tau+a$?",
+          "q": "Why does the series converge for each $\\tau\\in\\mathcal H$?",
           "choices": [
-            "$\\theta(\\tau+1)=\\theta(\\tau)$",
-            "$\\theta(\\tau+2)=\\theta(\\tau)$, but $\\theta(\\tau+1)\\ne\\theta(\\tau)$ in general",
-            "$\\theta$ is invariant under every real translation",
-            "$\\theta(\\tau+\\pi)=\\theta(\\tau)$"
+            "The terms have alternating signs",
+            "The $n$-th term has the absolute value $e^{-\\pi n^2y}$ with $y\\gt0$",
+            "Only finitely many terms are different from $0$",
+            "The angles of the terms are multiples of $\\pi$"
           ],
           "answer": 1,
-          "explain": "$\\theta(\\tau+2)=\\theta(\\tau)$ because $e^{\\pi i n^2\\cdot 2}=1$ for every $n$. Under $\\tau\\mapsto\\tau+1$ the $n=1$ term picks up $e^{\\pi i}=-1$, so the period is $2$, not $1$."
+          "explain": "These numbers are smaller than those of a geometric series."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the limit of $\\theta(iy)$ for $y\\to\\infty$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "Only the term with $n=0$ remains."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The period of $\\theta(\\tau)$ under $\\tau\\mapsto\\tau+1$ is $2$ rather than $1$. Which chain of reasoning is correct?",
+          "q": "What is $\\theta(\\tau)+\\theta(\\tau+1)$?",
           "choices": [
-            "$e^{\\pi i n^2(\\tau+1)}=e^{\\pi i n^2\\tau}\\cdot e^{\\pi i n^2}$; since $n^2$ is always even, $e^{\\pi i n^2}=1$ for all $n$, giving period $1$",
-            "$e^{\\pi i n^2(\\tau+1)}=e^{\\pi i n^2\\tau}\\cdot e^{\\pi i n^2}$; for odd $n$, $n^2$ is odd so $e^{\\pi i n^2}=-1\\ne 1$, hence period $\\ne 1$; but $e^{2\\pi i n^2}=1$ always, giving period $2$",
-            "The $q$-expansion has only integer powers of $q$, so the period must be $1$",
-            "The theta function has no periodicity because it is not a modular form"
+            "$0$",
+            "$2\\,\\theta(2\\tau)$",
+            "$2\\,\\theta(\\tau)$",
+            "$2\\,\\theta(4\\tau)$"
           ],
-          "answer": 1,
-          "hint": "The $q$-expansion uses $e^{\\pi i \\tau}$, not $e^{2\\pi i \\tau}$.",
-          "explain": "For odd $n$, $n^2\\equiv 1\\pmod{2}$, so $e^{\\pi in^2}=e^{\\pi i}=-1$. This changes the sign of those terms, breaking period-$1$ invariance. Under $\\tau\\mapsto\\tau+2$ every term gains $e^{2\\pi in^2}=1$, restoring invariance."
-        },
-        {
-          "type": "numeric",
-          "q": "Truncate $\\theta(iy)=\\sum_{n\\in\\mathbb{Z}} e^{-\\pi n^2 y}$ to $|n|\\le 2$ and evaluate at $y=1$. Using $e^{-\\pi}\\approx 0.04322$ and $e^{-4\\pi}\\approx 0.000037$, compute the truncated sum to three significant figures.",
-          "answer": 1.087,
-          "tol": 0.002,
-          "hint": "Only $n = 0, \\pm 1, \\pm 2$ contribute; use the symmetry $n \\leftrightarrow -n$.",
-          "explain": "$1 + 2e^{-\\pi} + 2e^{-4\\pi}\\approx 1 + 2(0.04322) + 2(0.000037)\\approx 1 + 0.08644 + 0.000074\\approx 1.087$. This illustrates how rapidly the Gaussian tails decay at $\\operatorname{Im}\\tau=1$."
+          "answer": 3,
+          "explain": "The odd terms cancel, and the even ones are doubled. With $n=2k$ we get $2\\sum_kq^{4k^2/2}=2\\theta(4\\tau)$.",
+          "hint": "Which terms cancel? Write the other ones with $n=2k$."
         },
         {
           "type": "mcq",
-          "q": "Which is a correct counterexample showing $\\theta$ is NOT modular of weight $1/2$ on the full $\\mathrm{SL}_2(\\mathbb{Z})$, only on the subgroup $\\Gamma_0(4)$?",
+          "q": "What is the $q$-expansion of $\\theta(\\tau+1)$?",
           "choices": [
-            "Under $\\tau\\mapsto\\tau+1$ the function is unchanged, which would be required for full modularity",
-            "Under $\\tau\\mapsto\\tau+1$ one gets $\\theta(\\tau+1)=(-1)\\cdot\\theta(\\tau)$ because odd-$n$ terms change sign; a weight-$\\frac{1}{2}$ form on $\\mathrm{SL}_2(\\mathbb{Z})$ must be invariant under $T$, giving a contradiction",
-            "$\\theta$ fails the Poisson summation formula on the full modular group",
-            "$\\theta$ grows too quickly near cusps for full $\\mathrm{SL}_2(\\mathbb{Z})$ modularity"
+            "$1-2q^{1/2}+2q^2-2q^{9/2}+\\cdots$",
+            "$1+2q^{1/2}-2q^2+\\cdots$",
+            "$1+2q+2q^4+\\cdots$",
+            "$-1-2q^{1/2}-2q^2-\\cdots$"
           ],
-          "answer": 1,
-          "hint": "The multiplier system makes $\\theta$ automorphic on $\\Gamma_0(4)$ instead.",
-          "explain": "$\\theta(\\tau+1)=\\sum e^{\\pi in^2}e^{\\pi in^2\\tau}$; for odd $n$ the prefactor is $-1$, so $\\theta(\\tau+1)\\ne\\theta(\\tau)$ and the standard modular condition under $T$ fails. The correct level is $\\Gamma_0(4)$, where $T^4$ is the minimal unipotent in the stabiliser."
+          "answer": 0,
+          "explain": "The term number $n$ gets the sign $(-1)^n$.",
+          "hint": "What is $e^{\\pi in^2}$?"
         }
       ]
     },
@@ -140,65 +129,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The modular transformation law for $\\theta(\\tau)=\\sum_{n\\in\\mathbb{Z}} e^{\\pi i n^2 \\tau}$ reads:",
+          "q": "Which formula is right for $t\\gt0$?",
           "choices": [
-            "$\\theta(-1/\\tau)=\\theta(\\tau)$",
-            "$\\theta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\theta(\\tau)$",
-            "$\\theta(-1/\\tau)=-\\theta(\\tau)$",
-            "$\\theta(-1/\\tau)=\\tau\\,\\theta(\\tau)$"
+            "$\\theta(it)=\\theta(i/t)$",
+            "$\\theta(it)=\\sqrt t\\,\\theta(i/t)$",
+            "$\\theta(it)=\\frac1{\\sqrt t}\\,\\theta(i/t)$",
+            "$\\theta(it)=\\frac1t\\,\\theta(i/t)$"
           ],
-          "answer": 1,
-          "explain": "Poisson summation applied to the Gaussian $e^{\\pi i n^2\\tau}$ yields $\\theta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\theta(\\tau)$, with the principal branch of the square root."
-        },
-        {
-          "type": "mcq",
-          "q": "Which identity is the analytic engine behind the theta transformation law?",
-          "choices": [
-            "the residue theorem",
-            "the Poisson summation formula",
-            "the Cauchy–Riemann equations",
-            "Stirling's approximation"
-          ],
-          "answer": 1,
-          "explain": "Poisson summation turns $\\sum_n f(n)$ into $\\sum_k\\hat f(k)$; applied to the Gaussian $f(x)=e^{\\pi i x^2\\tau}$ it exchanges $\\tau$ with $-1/\\tau$."
+          "answer": 2,
+          "explain": "For small $t$ the left side is large and $\\theta(i/t)$ is about $1$. So the factor must be large."
         },
         {
           "type": "numeric",
-          "q": "On the imaginary axis $\\tau=iy$, the identity becomes $\\theta(i/y)=\\sqrt{y}\\,\\theta(iy)$. Taking $y=1$, evaluate the multiplier $\\sqrt{y}$.",
-          "answer": 1,
+          "q": "$\\theta(i/4)$ is nearly a whole number. Which one?",
+          "answer": 2,
           "tol": 0.000001,
-          "explain": "At $y=1$ the multiplier is $\\sqrt{1}=1$, and indeed $\\theta(i)=\\theta(i)$ is a consistent fixed point."
+          "explain": "$\\theta(i/4)=\\sqrt4\\cdot\\theta(4i)$, and $\\theta(4i)=1+2e^{-4\\pi}+\\cdots$ is nearly $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which theorem gives the transformation law?",
+          "choices": [
+            "Bézout’s theorem",
+            "The fundamental theorem of algebra",
+            "Poisson summation",
+            "The mean value theorem"
+          ],
+          "answer": 2,
+          "explain": "It is applied to the function $e^{-\\pi tu^2}$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The proof of $\\theta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\theta(\\tau)$ via Poisson summation follows which step order?",
+          "q": "Two sums are cut after the term number $N$, and they differ. You make $N$ larger and larger. What shows that a factor is missing?",
           "choices": [
-            "Write $\\theta(\\tau)=\\sum_n f(n)$ with $f(x)=e^{\\pi ix^2\\tau}$; compute the Fourier transform $\\hat{f}(\\xi)=(-i\\tau)^{-1/2}e^{-\\pi i\\xi^2/\\tau}$; apply Poisson to get $\\sum_n\\hat{f}(n)=(-i\\tau)^{-1/2}\\theta(-1/\\tau)$; rearrange to obtain the stated law",
-            "Apply the residue theorem to $f$ on a rectangle, then use periodicity of $e^{\\pi in^2\\tau}$",
-            "Expand $\\theta$ in a Laurent series and match poles at $\\tau=0$",
-            "Use the Cauchy–Riemann equations to analytically continue $\\theta$ across the real axis"
+            "The difference gets smaller",
+            "Both sums grow at first",
+            "The difference goes to a number that is not $0$",
+            "One sum needs more terms than the other"
+          ],
+          "answer": 2,
+          "explain": "An error of the cut goes to $0$. An error of the formula remains.",
+          "hint": "Which error does not depend on $N$?"
+        },
+        {
+          "type": "mcq",
+          "q": "At which $t$ do $\\theta(it)$ and $\\theta(i/t)$ agree?",
+          "choices": [
+            "Only at $t=1$",
+            "At all $t$",
+            "At no $t$",
+            "At $t=1$ and $t=4$"
           ],
           "answer": 0,
-          "hint": "Apply Poisson summation to the Gaussian and change variables.",
-          "explain": "One sets $f(x)=e^{\\pi ix^2\\tau}$; its Fourier transform is $\\hat{f}(\\xi)=(-i\\tau)^{-1/2}e^{-\\pi i\\xi^2/\\tau}$ (Gaussian integral with imaginary variance). Poisson summation equates $\\sum f(n)=\\sum\\hat{f}(n)$, i.e. $\\theta(\\tau)=(-i\\tau)^{-1/2}\\theta(-1/\\tau)$, which rearranges to the stated law."
-        },
-        {
-          "type": "numeric",
-          "q": "The transformation law $\\theta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\theta(\\tau)$ applied twice gives $\\theta(\\tau)=c\\cdot\\theta(\\tau)$ for some constant $c$. Compute $c$.",
-          "answer": 1,
-          "tol": 0.000001,
-          "hint": "Iterating twice should give the original back, which constrains the multiplier.",
-          "explain": "Apply the law to $\\tau$: $\\theta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\theta(\\tau)$. Now apply it to $-1/\\tau$: $\\theta(\\tau)=\\sqrt{-i(-1/\\tau)}\\,\\theta(-1/\\tau)=\\sqrt{i/\\tau}\\cdot\\sqrt{-i\\tau}\\,\\theta(\\tau)=\\sqrt{1}\\,\\theta(\\tau)$. So $c=1$, consistent with $(S^2=-I)$ having finite order in $\\mathrm{SL}_2(\\mathbb{Z})$."
-        },
-        {
-          "type": "numeric",
-          "q": "Using the transformation law on the imaginary axis: $\\theta(i/y)=\\sqrt{y}\\,\\theta(iy)$. At $y=9$, compute the multiplier $\\sqrt{y}$.",
-          "answer": 3,
-          "tol": 0.000001,
-          "hint": "Compute $\\sqrt{9} = 3$.",
-          "explain": "$\\sqrt{y}=\\sqrt{9}=3$, so $\\theta(i/9)=3\\,\\theta(9i)$. Since $\\theta(9i)$ is extremely close to $1$ (the Gaussian terms decay as $e^{-9\\pi n^2}$), this shows how the functional equation relates a slow-decaying theta near $0$ to a fast-decaying one near $i\\infty$."
+          "explain": "Their quotient is $\\sqrt t$, up to the order. So they agree exactly for $\\sqrt t=1$.",
+          "hint": "Which factor lies between them?"
         }
       ]
     },
@@ -207,61 +193,47 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Dedekind eta function is defined by $\\eta(\\tau)=q^{1/24}\\prod_{n\\ge 1}(1-q^n)$ with $q=e^{2\\pi i\\tau}$. Which identity relates $\\eta$ to the discriminant modular form $\\Delta$?",
+          "q": "Why does the definition of $\\eta$ contain the factor $q^{1/24}$?",
           "choices": [
-            "$\\Delta=\\eta^{12}$",
-            "$\\Delta=\\eta^{24}$",
-            "$\\Delta=\\eta$",
-            "$\\Delta=\\eta^{48}$"
+            "Without it the product does not converge",
+            "It makes all coefficients positive",
+            "It makes $\\eta$ periodic with the period $1$",
+            "With it the exponents become squares, and $\\eta$ gets the symmetry $\\tau\\mapsto-\\frac1\\tau$"
           ],
-          "answer": 1,
-          "explain": "$\\Delta(\\tau)=\\eta(\\tau)^{24}=q\\prod_{n\\ge 1}(1-q^n)^{24}$ is the first cusp form of weight $12$ on $\\mathrm{SL}_2(\\mathbb{Z})$. Its Fourier coefficients are Ramanujan's $\\tau(n)$."
+          "answer": 3,
+          "explain": "$\\frac1{24}+\\frac{n(3n-1)}2=\\frac{(6n-1)^2}{24}$. So $\\eta$ is a theta series."
         },
         {
           "type": "numeric",
-          "q": "The eta function satisfies the modular transformation $\\eta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\eta(\\tau)$. On the imaginary axis $\\tau=iy$, the multiplier $\\sqrt{-i(iy)}=\\sqrt{y}$ at $y=4$ equals what?",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$\\sqrt{y}=\\sqrt{4}=2$ at $y=4$, so $\\eta(i/4)=2\\,\\eta(4i)$. This is the eta version of the Jacobi transformation law; the same Poisson-summation argument drives both."
-        },
-        {
-          "type": "numeric",
-          "q": "Expanding $\\Delta(\\tau)=\\eta(\\tau)^{24}=\\sum_{n\\ge 1}\\tau(n)\\,q^n$, what is Ramanujan's $\\tau(2)$?",
+          "q": "What is the coefficient of $q^2$ in $\\Delta=q\\prod(1-q^n)^{24}$?",
           "answer": -24,
           "tol": 0.000001,
-          "hint": "$\\tau(2)$ is the coefficient of $q^2$ in $q\\prod_{n\\ge1}(1-q^n)^{24}$. Which factor contributes a term in $q^1$ to the product?",
-          "explain": "Ramanujan's tau function begins $\\tau(1)=1,\\ \\tau(2)=-24,\\ \\tau(3)=252,\\ \\tau(4)=-1472,\\ldots$ The $-24$ comes from the constant $-24$ in the expansion of $(1-q)^{24}=1-24q+\\ldots$"
+          "explain": "The factor $q$ stands in front. So we need the coefficient of $q$ in $(1-q)^{24}\\cdots$, and this is $-24$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the weight of $\\eta^{24}$?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "$\\eta$ has the weight $\\frac12$, and weights are added in products."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "Ramanujan's tau function satisfies $\\tau(1)=1$, $\\tau(2)=-24$, $\\tau(3)=252$. Using multiplicativity $\\tau(6)=\\tau(2)\\tau(3)$, compute $\\tau(6)$.",
-          "answer": -6048,
+          "q": "What is the smallest $k\\ge1$ for which $\\eta^k$ is multiplied by $-1$ under $\\tau\\mapsto\\tau+1$?",
+          "answer": 12,
           "tol": 0.000001,
-          "hint": "Multiplicativity is only true for coprime arguments.",
-          "explain": "$\\tau(6)=\\tau(2)\\cdot\\tau(3)=(-24)(252)=-6048$. Multiplicativity holds because $\\Delta$ is a Hecke eigenform on $\\mathrm{SL}_2(\\mathbb{Z})$ and $\\gcd(2,3)=1$."
-        },
-        {
-          "type": "mcq",
-          "q": "The eta function satisfies the order-$24$ multiplier system under $\\mathrm{SL}_2(\\mathbb{Z})$, not a weight-$1/2$ automorphy. Which identity correctly chains $\\eta$ to $\\theta$ via their shared Poisson-summation engine?",
-          "choices": [
-            "$\\eta(\\tau)=\\theta(\\tau)^{1/3}$ because both satisfy the same functional equation",
-            "$\\eta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\eta(\\tau)$ is derived by the same Gaussian-Fourier argument as $\\theta$, since $\\eta$'s infinite product can be rewritten using a theta-type sum via the pentagonal number theorem",
-            "$\\eta=\\theta$ on the imaginary axis",
-            "$\\eta$ transforms as a weight-$1$ form because it is an infinite product"
-          ],
-          "answer": 1,
-          "hint": "The multiplier system has order $24$, reflecting the power $\\eta^{24}$.",
-          "explain": "Both $\\eta$ and $\\theta$ satisfy a modular transformation with multiplier $\\sqrt{-i\\tau}$ under $\\tau\\mapsto-1/\\tau$. The common engine is the Poisson summation formula applied to Gaussians; for $\\eta$ this enters via the rewriting of the product as a theta-type sum through the pentagonal number theorem."
+          "explain": "Each $\\eta$ gives a turn of $15^\\circ$, and $-1$ is a turn of $180^\\circ$.",
+          "hint": "$-1$ is half a turn."
         },
         {
           "type": "numeric",
-          "q": "The discriminant $\\Delta(\\tau)=\\eta(\\tau)^{24}$ has weight $12$. If a modular form $f$ of weight $12$ on $\\mathrm{SL}_2(\\mathbb{Z})$ is a cusp form, then $f=c\\Delta$ for some constant $c$. Given $\\Delta=\\sum\\tau(n)q^n$ and that $\\tau(1)=1$, what is the constant $c$ for $f=\\Delta$ itself?",
-          "answer": 1,
+          "q": "$\\tau(2)=-24$ and $\\tau(5)=4830$ are coefficients of $\\Delta$. What is $\\tau(10)$?",
+          "answer": -115920,
           "tol": 0.000001,
-          "hint": "The space $S_{12}$ is one-dimensional, so $f$ is a scalar multiple of $\\Delta$.",
-          "explain": "The space $S_{12}(\\mathrm{SL}_2(\\mathbb{Z}))$ is one-dimensional. The unique normalised cusp form is $\\Delta$ with leading coefficient $\\tau(1)=1$, so $c=1$."
+          "explain": "$2$ and $5$ have no common divisor, so $\\tau(10)=\\tau(2)\\tau(5)$.",
+          "hint": "Which rule did Ramanujan guess?"
         }
       ]
     },
@@ -270,65 +242,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Jacobi triple product identity states that $\\sum_{n\\in\\mathbb{Z}} z^n q^{n^2/2}$ equals:",
+          "q": "Which value of $z$ gives $\\theta(\\tau)$ in the triple product?",
           "choices": [
-            "$\\prod_{n\\ge 1}(1-q^n)$",
-            "$\\prod_{n\\ge 1}(1-q^n)(1+zq^{n-1/2})(1+z^{-1}q^{n-1/2})$",
-            "$\\prod_{n\\ge 1}(1-q^{n^2})$",
-            "$\\sum_{n\\ge 0}(-1)^n q^{n(3n-1)/2}$"
+            "$0$",
+            "$1$",
+            "$q$",
+            "$-1$"
           ],
           "answer": 1,
-          "explain": "This is the classical Jacobi triple product, turning the bilateral sum into a product over three factors per $n$."
+          "explain": "Then $z^nq^{n^2/2}=q^{n^2/2}$."
         },
         {
           "type": "numeric",
-          "q": "In the $q$-expansion $\\prod_{n\\ge 1}(1-q^n) = \\sum_{k\\in\\mathbb{Z}}(-1)^k q^{k(3k-1)/2}$ (Euler's pentagonal number theorem), compute the coefficient of $q^1$.",
-          "answer": -1,
+          "q": "What is the smallest energy of a state with the charge $3$?",
+          "answer": 4.5,
           "tol": 0.000001,
-          "explain": "The pentagonal numbers begin $0,1,2,5,7,\\ldots$, and $k=1$ contributes $(-1)^1 q^{1}=-q$, so $[q^1]=-1$."
+          "explain": "$\\frac12+\\frac32+\\frac52=\\frac92$, and this is $\\frac{3^2}2$."
         },
         {
-          "type": "numeric",
-          "q": "Setting $z=1$ in Jacobi's triple product gives $\\theta_3(\\tau)=\\sum_{n\\in\\mathbb{Z}} q^{n^2/2}$. Compute the coefficient of $q^{0}$ on the sum side.",
+          "type": "mcq",
+          "q": "Why has $\\theta$ no zeros in $\\mathcal H$?",
+          "choices": [
+            "Its coefficients are positive",
+            "It is a convergent product whose factors are different from $0$",
+            "It has the period $2$",
+            "Its first term is $1$"
+          ],
           "answer": 1,
-          "tol": 0.000001,
-          "explain": "Only $n=0$ contributes to the $q^0$ term in $\\sum_n q^{n^2/2}$, giving coefficient $1$."
+          "explain": "$1-q^n$ and $1+q^{n-1/2}$ are not $0$ for $|q|\\lt1$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Setting $z=-1$ in the Jacobi triple product gives a relation for which theta function, and what is the result?",
-          "choices": [
-            "$\\theta_4(\\tau)=\\prod_{n\\ge 1}(1-q^n)(1-q^{n-1/2})^2$, a function that does NOT vanish identically",
-            "$\\theta_2(\\tau)=0$ because $z=-1$ causes all terms to cancel",
-            "$\\theta_1(\\tau)=\\prod_{n\\ge 1}(1-q^n)^3$, which is essentially $\\eta^3$",
-            "The triple product is undefined at $z=-1$"
-          ],
-          "answer": 0,
-          "hint": "At $z = -1$ the product side becomes a pentagonal-type identity.",
-          "explain": "At $z=-1$ the bilateral sum $\\sum_n(-1)^n q^{n^2/2}$ is $\\theta_4(\\tau)$ (Jacobi's notation). The triple product gives $\\theta_4=\\prod_{n\\ge 1}(1-q^n)(1-q^{n-1/2})^2$. This is nonzero on $\\mathcal{H}$; its zeros lie only at the cusp."
+          "type": "numeric",
+          "q": "How many states have the charge $0$ and the energy $4$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "They belong to the ways to write $4$ as a sum of steps: $4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$.",
+          "hint": "The state of lowest energy with the charge $0$ has the energy $0$. How can the beads move by four steps in all?"
         },
         {
           "type": "numeric",
-          "q": "In Euler's pentagonal number theorem $\\prod_{n\\ge 1}(1-q^n)=\\sum_{k\\in\\mathbb{Z}}(-1)^k q^{k(3k-1)/2}$, the pentagonal number for $k=-1$ is $k(3k-1)/2=(-1)(-4)/2=2$. What is the signed contribution of the $k=-1$ term to the coefficient of $q^2$ in the expansion?",
-          "answer": -1,
+          "q": "Use Jacobi’s theorem from section 4: in how many ways is $65$ a sum of two squares, if order and signs count?",
+          "answer": 16,
           "tol": 0.000001,
-          "hint": "Substitute $k = 3$: $g_3 = 3 \\cdot 8 / 2$.",
-          "explain": "$k=-1$: exponent $= (-1)(3\\cdot(-1)-1)/2 = (-1)(-4)/2 = 2$; sign $= (-1)^{-1} = -1$. No other value of $k$ produces exponent $2$ (the next pentagonal numbers are $0,1,2,5,7,\\ldots$), so the coefficient of $q^2$ in $\\prod(1-q^n)$ is $-1$."
-        },
-        {
-          "type": "mcq",
-          "q": "The Jacobi triple product can be proven by showing both sides satisfy the same functional equation under $z\\mapsto qz$ and then matching a boundary condition. In the correct proof sketch, which step comes last?",
-          "choices": [
-            "Show the product side $P(z,q)=\\prod(1-q^n)(1+zq^{n-1/2})(1+z^{-1}q^{n-1/2})$ satisfies $P(qz,q)=z^{-1}q^{-1/2}P(z,q)$; write $P(z,q)=\\sum_n c_n(q)z^n$; derive the recursion $c_{n+1}=q^{n+1/2}c_n$ and fix $c_0$ by setting $z=i$ to match $P(i,q)=\\sum_n i^n q^{n^2/2}$",
-            "Compute the radius of convergence and apply the identity theorem",
-            "Apply the Riemann mapping theorem to the $z$-plane",
-            "Use the residue theorem to identify the poles of the bilateral sum"
-          ],
-          "answer": 0,
-          "hint": "The functional equation pins the ratio; then match at $q = 0$.",
-          "explain": "The key steps are: (1) verify the functional equation $P(qz,q)=z^{-1}q^{-1/2}P(z,q)$ from the product form; (2) deduce that $c_n(q)=c_0(q)q^{n^2/2}$; (3) fix $c_0$ by a special value (e.g. $z=i$ or $z=1$ combined with Jacobi's identity), completing the proof."
+          "explain": "The divisors $1,5,13,65$ all have the remainder $1$ modulo $4$. So there are $4\\cdot4$ ways. They come from $1+64$ and $16+49$.",
+          "hint": "Which remainders modulo $4$ do the divisors of $65$ have?"
         }
       ]
     }

@@ -99,6 +99,105 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Bézout's theorem, on the teaching patterns.
+    page: 'bezout.html',
+    interact: [
+      { widget: 'w-bz-line', drag: '#w-bz-line-board [data-key="t"]', by: [0, -40] },
+      { widget: 'w-bz-escape', range: '#bb-s' },
+      { widget: 'w-bz-contact', click: '#bc-c [data-v="n"]' },
+      { widget: 'w-bz-shadow', range: '#bd-c' },
+      { widget: 'w-bz-conics', drag: '#w-bz-conics-board [data-key="c"]', by: [-40, 0] },
+      { widget: 'w-bz-hexagon', drag: '#w-bz-hexagon-board [data-key="p3"]', by: [0, 50] },
+      { widget: 'w-bz-pencil', drag: '#w-bz-pencil-board [data-key="q"]', by: [-60, 0] },
+      { widget: 'w-bz-twist', range: '#bh-b' },
+    ],
+    quiz: 'bezout-theorem-core',
+  },
+  {
+    // Cohomology and duality, on the teaching patterns.
+    page: 'cohomology-and-duality.html',
+    interact: [
+      { widget: 'w-du-cuts', range: '#du-w' },
+      { widget: 'w-du-numbers', click: '#du-s [data-v="K"]' },
+      { widget: 'w-du-pair', drag: '#w-du-pair-board [data-key="w"]', by: [0, 31] },
+      { widget: 'w-du-product', click: '#du-y [data-v="T2"]' },
+      { widget: 'w-du-dual', click: '#w-du-dual-board [data-key="v20"]' },
+      { widget: 'w-du-strip', drag: '#w-du-strip-board [data-key="b"]', by: [33, 0] },
+      { widget: 'w-du-pages', range: '#du-m' },
+      { widget: 'w-du-push', drag: '#w-du-push-board [data-key="h2"]', by: [0, 60] },
+    ],
+    quiz: 'cd-poincare-duality',
+  },
+  {
+    // Morse theory, on the teaching patterns.
+    page: 'morse-theory.html',
+    interact: [
+      { widget: 'w-mo-lakes', range: '#mo-c' },
+      { widget: 'w-mo-form', range: '#mo-fb' },
+      { widget: 'w-mo-torus', range: '#mo-h' },
+      { widget: 'w-mo-bands', click: '#mo-t1 [data-v="1"]' },
+      { widget: 'w-mo-circle', drag: '#w-mo-circle-board [data-key="x3"]', by: [0, 64] },
+      { widget: 'w-mo-descent', range: '#mo-y' },
+      { widget: 'w-mo-tilt', range: '#mo-i' },
+      { widget: 'w-mo-axes', range: '#mo-ac' },
+      { widget: 'w-mo-family', range: '#mo-s' },
+    ],
+    quiz: 'mt-morse-inequalities',
+  },
+  {
+    // Calabi–Yau manifolds, on the teaching patterns.
+    page: 'calabi-yau-manifolds.html',
+    interact: [
+      { widget: 'w-cy-poles', range: '#cy-a' },
+      { widget: 'w-cy-degree', range: '#cy-d' },
+      { widget: 'w-cy-diamond', range: '#cy-hb' },
+      { widget: 'w-cy-chern', range: '#cy-cd' },
+      { widget: 'w-cy-kummer', click: '#cy-all [data-v="all"]' },
+      { widget: 'w-cy-period', range: '#cy-w' },
+      { widget: 'w-cy-mirror', click: '#cy-m [data-v="1"]' },
+      { widget: 'w-cy-torus', range: '#cy-tb' },
+    ],
+    quiz: 'cy-hodge-numbers',
+  },
+  {
+    // Birch and Swinnerton-Dyer, on the teaching patterns.
+    page: 'bsd.html',
+    interact: [
+      { widget: 'w-bs-points', range: '#bs-n' },
+      { widget: 'w-bs-counts', range: '#bs-p' },
+      { widget: 'w-bs-product', range: '#bs-k' },
+      { widget: 'w-bs-order', range: '#bs-o' },
+      { widget: 'w-bs-lattice', drag: '#w-bs-lattice-board [data-key="v"]', by: [60, 0] },
+      { widget: 'w-bs-local', range: '#bs-q' },
+      { widget: 'w-bs-formula', range: '#bs-m' },
+    ],
+    quiz: 'regulator',
+  },
+  {
+    // K-theory, on the teaching patterns.
+    page: 'k-theory.html',
+    interact: [
+      { widget: 'w-kt-glue', drag: '#w-kt-glue-board [data-key="w"]', by: [0, -80] },
+      { widget: 'w-kt-pairs', drag: '#w-kt-pairs-board [data-key="E"]', by: [30, 0] },
+      { widget: 'w-kt-twist', range: '#kt-r' },
+      { widget: 'w-kt-chern', range: '#kt-h' },
+      { widget: 'w-kt-winding', range: '#kt-m' },
+    ],
+    quiz: 'k-vector-bundles',
+  },
+  {
+    // Fixed-point theorems, on the teaching patterns.
+    page: 'fixed-point-theorems.html',
+    interact: [
+      { widget: 'w-fp-cobweb', drag: '#w-fp-cobweb-board [data-key="x"]', by: [60, 0] },
+      { widget: 'w-fp-disk', range: '#fp-a' },
+      { widget: 'w-fp-circle', range: '#fp-d' },
+      { widget: 'w-fp-jump', range: '#fp-l' },
+      { widget: 'w-fp-picard', range: '#fp-n' },
+    ],
+    quiz: 'fpt-banach',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just
@@ -1141,6 +1240,47 @@ const PAGES = [
     quiz: 'legendre-symbol',
   },
   {
+    // Infinity-categories, on the teaching patterns.
+    page: 'infinity-categories.html',
+    interact: [
+      { widget: 'w-ic-brackets', drag: '#w-ic-brackets-board [data-key="p"]', by: [0, -21] },
+      { widget: 'w-ic-arrows', click: '[data-key="e1"]' },
+      { widget: 'w-ic-tetra', click: '[data-key="t1"]' },
+      { widget: 'w-ic-between', range: '#ic-n' },
+      { widget: 'w-ic-cones', click: '[data-key="j1"]' },
+      { widget: 'w-ic-colours', click: '[data-key="k1"]' },
+      { widget: 'w-ic-extend', click: '[data-key="q1"]' },
+    ],
+    quiz: 'quasi-category',
+  },
+  {
+    // Theta functions, on the teaching patterns.
+    page: 'theta-functions.html',
+    interact: [
+      { widget: 'w-th-path', range: '#th-x' },
+      { widget: 'w-th-period', range: '#th-s' },
+      { widget: 'w-th-cut', click: '#th-f [data-v="0"]' },
+      { widget: 'w-th-circle', range: '#th-m' },
+      { widget: 'w-th-beads', click: '[data-key="b4"]' },
+      { widget: 'w-th-powers', range: '#th-k' },
+      { widget: 'w-th-lattice', click: '#th-g [data-v="h"]' },
+    ],
+    quiz: 'theta-series-lattice',
+  },
+  {
+    // Simplicial sets and the nerve, on the teaching patterns.
+    page: 'simplicial-sets-and-nerve.html',
+    interact: [
+      { widget: 'w-ss-maps', click: '[data-key="p1"]' },
+      { widget: 'w-ss-faces', click: '#ss-d [data-v="0"]' },
+      { widget: 'w-ss-glue', click: '#ss-e0 [data-v="a"]' },
+      { widget: 'w-ss-build', click: '[data-key="f"]' },
+      { widget: 'w-ss-horn', range: '#ss-p' },
+      { widget: 'w-ss-paths', drag: '#w-ss-paths-board [data-key="h"]', by: [30, 0] },
+    ],
+    quiz: 'simplex-category',
+  },
+  {
     // Integrable systems. Plane figures of js/figures/soliton-planes.mjs: buttons and sliders.
     page: 'integrable-systems.html',
     interact: [
@@ -1415,10 +1555,20 @@ const PAGES = [
     quiz: 'dyn-orbits-flows',
   },
   {
-    // Level buttons read their level from data-n (HTML lowercases attribute
-    // names, so a data-N / dataset.N pair silently reads undefined).
+    // Modular curves, on the teaching patterns.
     page: 'modular-curves.html',
-    interact: [{ widget: 'w-jac', click: 'button[data-n="23"]', expect: 'genus g(X₀(N)) = 2' }],
+    interact: [
+      { widget: 'w-mc-glue', click: '#mc-n [data-v="2"]' },
+      { widget: 'w-mc-subgroup', click: '[data-key="p12"]' },
+      { widget: 'w-mc-quotient', click: '[data-key="d11"]' },
+      { widget: 'w-mc-torus', range: '#mc-y' },
+      { widget: 'w-mc-genus', range: '#mc-g' },
+      { widget: 'w-mc-cusps', range: '#mc-f' },
+      { widget: 'w-mc-old', range: '#mc-o' },
+      { widget: 'w-mc-heegner', click: '#mc-h [data-v="7"]' },
+      { widget: 'w-mc-family', drag: '#w-mc-family-board [data-key="p"]', by: [39, 0] },
+    ],
+    quiz: 'mc-y0-x0',
   },
   {
     // Logic & foundations, on the teaching patterns. A goal met by editing a
@@ -2556,9 +2706,16 @@ const PAGES = [
     quiz: 'cs-sparse',
   },
   {
-    // Higher categories & toposes. Scrubber widget driven by its step buttons.
+    // Elementary topos theory, on the teaching patterns.
     page: 'elementary-topos-theory.html',
-    interact: [{ widget: 'w-omega-scrub', click: 'button >> nth=2' }],
+    interact: [
+      { widget: 'w-tp-curry', click: '[data-key="m0-0"]' },
+      { widget: 'w-tp-time', click: '[data-key="t2-1"]' },
+      { widget: 'w-tp-logic', range: '#tp-p' },
+      { widget: 'w-tp-power', click: '[data-key="a0"]' },
+      { widget: 'w-tp-orbits', click: '#tp-k [data-v="3"]' },
+    ],
+    quiz: 'topos-definition',
   },
   {
     // Mathematical physics. The figure module js/figures/fluid-charts.mjs: dragged points, sliders, goals met and conceded.
@@ -2665,14 +2822,6 @@ const PAGES = [
       { widget: 'w-bm', click: '#bm-s [data-v=half]', verify: goalState('met') },
     ],
     quiz: 'sample-spaces-events',
-  },
-  {
-    // Algebraic geometry. Second katex-select page (resultant explorer).
-    page: 'bezout.html',
-    interact: [
-      { widget: 'w-res', kselect: true },
-      { widget: 'w-linecircle', range: '#lc-t' },
-    ],
   },
   {
     // Measure theory, on the teaching patterns: strips, atoms, tiles, staircases, moving boxes,
