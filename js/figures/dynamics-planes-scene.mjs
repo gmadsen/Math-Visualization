@@ -58,6 +58,8 @@ export function cycle(mu) {
 export const logistic = (r) => (/** @type {number} */ x) => r * x * (1 - x);
 /** The limit of the orbit of x under the logistic map, or null. @param {number} r @param {number} x */
 export function limit(r, x) { const f = logistic(r); for (let i = 0; i < 12; i++, x = f(x)) { if (Math.abs(x) < 1e-12) return 0; if (r > 1 && Math.abs(x - 1 + 1 / r) < 1e-12) return 1 - 1 / r; } return r <= 1 ? 0 : r <= 3 ? 1 - 1 / r : null; }
+/** Does the orbit of x arrive exactly at the fixed point 1 − 1/r after a few steps? @param {number} r @param {number} x */
+export function arrives(r, x) { const f = logistic(r); for (let i = 0; i < 5; i++, x = f(x)) if (near(x, 1 - 1 / r)) return true; return false; }
 /** The two points of the two-cycle of the logistic map for r > 3, and the derivative of f² there. @param {number} r */
 export function pair(r) { const s = Math.sqrt((r + 1) * (r - 3)); return { p: (r + 1 - s) / (2 * r), q: (r + 1 + s) / (2 * r), m: 4 + 2 * r - r * r }; }
 /** Three families with a parameter m. @type {Record<string, { f: (x: number, m: number) => number, d: (x: number, m: number) => number, rest: (m: number) => number[] }>} */
@@ -178,8 +180,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => z,
         targets: [
-          { goal: 'Make a saddle: most orbits come nearer first and then go away.', setup, check: () => k() === 'saddle' || `it is ${k() === 'degenerate' ? 'no saddle: an eigenvalue is $0$' : `a ${k()}`}.`, hint: 'The product of the eigenvalues must be negative.', why: 'The determinant is the product of the eigenvalues. For $D\\lt0$ one of them is positive and one is negative.' },
-          { goal: 'Make all orbits go to $0$ while they turn around it.', setup, check: () => k() === 'stable spiral' || `it is ${k() === 'degenerate' ? 'no spiral: an eigenvalue is $0$' : `a ${k()}`}.`, hint: 'The real part of the eigenvalues is $\\frac T2$.', why: 'We need $T\\lt0$ and a point above the parabola. There $T^2\\lt4D$, and the eigenvalues are not real.' },
+          { goal: 'Make a saddle: most orbits come nearer first and then go away.', setup, check: () => k() === 'saddle' || `it is ${k() === 'degenerate' ? 'no saddle: an eigenvalue is $0$' : `${k()[0] === 'u' ? 'an' : 'a'} ${k()}`}.`, hint: 'The product of the eigenvalues must be negative.', why: 'The determinant is the product of the eigenvalues. For $D\\lt0$ one of them is positive and one is negative.' },
+          { goal: 'Make all orbits go to $0$ while they turn around it.', setup, check: () => k() === 'stable spiral' || `it is ${k() === 'degenerate' ? 'no spiral: an eigenvalue is $0$' : `${k()[0] === 'u' ? 'an' : 'a'} ${k()}`}.`, hint: 'The real part of the eigenvalues is $\\frac T2$.', why: 'We need $T\\lt0$ and a point above the parabola. There $T^2\\lt4D$, and the eigenvalues are not real.' },
           { goal: 'Take $D\\lt0$. Make the orbits turn around $0$.', setup, impossible: true, check: () => (z[1] >= 0 ? 'choose $D\\lt0$.' : 'the eigenvalues are real, and no orbit turns around $0$.'), why: 'For $D\\lt0$ the number $T^2-4D$ is positive. So there are two real eigenvalues, and the lines of their eigenvectors consist of orbits that no other orbit can cross.' },
         ],
         onSelect: () => draw(),
@@ -228,7 +230,7 @@ export const FIGURES = {
         state: () => [R.v, x],
         targets: [
           { goal: 'Take a start between $0$ and $1$. Make the orbit go to $0$.', setup, check: () => (ends() ? 'choose a start between $0$ and $1$.' : lim() === 0 || 'it does not go to $0$.'), hint: 'Make $r$ small. Then the graph lies below the diagonal.', why: 'For $r\\le1$ we have $f(x)\\lt x$ for $0\\lt x\\lt1$. So the orbit goes down, and its limit must be a fixed point. There is one more way: for $r=4$ the start $\\frac12$ goes to $1$ and then to $0$.' },
-          { goal: 'Make the orbit approach a limit from both sides in turn: larger, smaller, larger, …', setup, check: () => (ends() || lim() === null || lim() === 0 ? 'the orbit must go to a limit different from $0$.' : near(x, lim() ?? 0) || near(1 - x, lim() ?? 0) ? 'this orbit reaches its limit at once.' : (r() > 2 && r() <= 3) || 'it comes from one side in the end.'), hint: 'The derivative at the fixed point must be negative, but larger than $-1$.', why: 'Near the fixed point the distance is multiplied by about $f\'(x^*)=2-r$. For $2\\lt r\\lt3$ this lies between $-1$ and $0$. For $r=3$ the orbit still goes to its limit, but very slowly.' },
+          { goal: 'Make the orbit approach a limit from both sides in turn: larger, smaller, larger, …', setup, check: () => (ends() || lim() === null || lim() === 0 ? 'the orbit must go to a limit different from $0$.' : arrives(r(), x) ? 'this orbit reaches its limit after a few steps and stays there.' : (r() > 2 && r() <= 3) || 'it comes from one side in the end.'), hint: 'The derivative at the fixed point must be negative, but larger than $-1$.', why: 'Near the fixed point the distance is multiplied by about $f\'(x^*)=2-r$. For $2\\lt r\\lt3$ this lies between $-1$ and $0$. For $r=3$ the orbit still goes to its limit, but very slowly.' },
           { goal: 'Take $r=2.5$. Find a start between $0$ and $1$ whose orbit goes to $0$.', setup, impossible: true, check: () => (R.v !== 25 ? 'choose $r=2.5$.' : ends() ? 'choose a start between $0$ and $1$.' : 'it goes to $0.6$.'), why: 'Near $0$ the distance from $0$ is multiplied by about $2.5$ in each step. So an orbit cannot approach $0$. It would have to hit $0$, but $f(x)=0$ holds only for $x=0$ and $x=1$, and $f(x)\\le0.625$.' },
         ],
         onSelect: () => draw(),

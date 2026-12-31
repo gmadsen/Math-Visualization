@@ -167,7 +167,6 @@ Candidate uses, by engine. They are inputs to a page's rework (§ "Design-langua
 - `graph-edit-2d` → greedy colouring / chromatic number, degree sequences, Eulerian/matching conditions, expanders.
 - `complex-map-2d` → Möbius / disk automorphisms, $e^z$, critical points.
 - `osculating-circle-2d` → evolute as a locus, parabola/spiral curvature, Frenet radius-of-curvature.
-- `bifurcation-1d` → Hopf (2-D limit-cycle birth), saddle-node-of-cycles.
 - `xy-parameter-pad` → discriminant planes, option-Greek surfaces, two-parameter bifurcation unfoldings.
 - `bayes-mass-updater` → Gamma–Poisson conjugacy, PGM inference, Kalman/POMDP belief, observe-vs-intervene.
 - `algorithm-stepper` → Gaussian elimination, Gram–Schmidt, simplex, Dijkstra, Buchberger, RSK.
