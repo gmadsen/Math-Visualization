@@ -35,7 +35,7 @@ Each `<topic>.html` is generated from `content/<topic>.json` — the page's hero
 
 ## Learning pathways
 
-Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1928-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
+Start from [`pathway.html`](./pathway.html) to work toward a goal: pick one of the 34 capstone results (by field, then goal) and it shows how far along you are, the next concept to study with a link to it, and the route to the goal — every concept it needs, grouped by topic in an order that respects prerequisites. For free-form exploration over the entire 1942-concept graph (no goal required), [`mindmap.html`](./mindmap.html) lays the whole graph out as thirteen section islands that fill the window: click a section's name to fly there, find or click a concept to see what it needs first and what it leads to (and jump to the section that teaches it), or filter by section, level or your mastery. Both views read the same concept graph; pathway is goal-targeted, mindmap is free-explore.
 
 Each concept carries up to three quiz tiers — v1 (required), hard (unlocked after v1), and expert (unlocked after hard). Mastery is tracked in `localStorage` and lights up downstream concepts `locked → ready → mastered`, Brilliant-style. Topic cards on [`topics.html`](./topics.html) (all topics, by field) may carry a level badge: `prereq`, `advanced`, or `capstone`.
 
@@ -81,7 +81,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 
 ### Higher categories & toposes
 - [Elementary topos theory](https://gmadsen.github.io/Math-Visualization/elementary-topos-theory.html) — finitely complete cartesian closed + subobject classifier $\Omega$
-- [Heyting algebras and toposes](https://gmadsen.github.io/Math-Visualization/heyting-algebras-toposes.html) — internal language, Kripke–Joyal forcing, double-negation
+- [Heyting algebras and toposes](https://gmadsen.github.io/Math-Visualization/heyting-algebras-toposes.html) — open sets as truth values, worlds of Kripke, the object of truth values, internal language, Kripke–Joyal rules, double negation, geometric formulas, choice and excluded middle
 - [Grothendieck topologies and sites](https://gmadsen.github.io/Math-Visualization/grothendieck-topologies-sites.html) — sieves, sheafification, Giraud
 - [Simplicial sets and the nerve](https://gmadsen.github.io/Math-Visualization/simplicial-sets-and-nerve.html) — $\Delta$, geometric realization, nerve $N(C)$, Kan complexes, inner-horn filling
 - [∞-categories (quasi-categories)](https://gmadsen.github.io/Math-Visualization/infinity-categories.html) — Joyal's model, $h(\mathcal{C})$, ∞-functors / limits / adjunctions / Kan extensions
@@ -150,7 +150,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Algebraic topology](https://gmadsen.github.io/Math-Visualization/algebraic-topology.html) — fundamental groups, covers, homology
 - [Smooth manifolds](https://gmadsen.github.io/Math-Visualization/smooth-manifolds.html) — charts, tangent spaces, Lie brackets
 - [Differential forms](https://gmadsen.github.io/Math-Visualization/differential-forms.html) — $k$-forms, wedge, Stokes
-- [Differential geometry](https://gmadsen.github.io/Math-Visualization/differential-geometry.html) — curves, surfaces, Gauss–Bonnet
+- [Differential geometry](https://gmadsen.github.io/Math-Visualization/differential-geometry.html) — curvature and total turn of curves, tangent planes, first fundamental form, Gauss map, Theorema Egregium, geodesics, angles of triangles, holonomy, Gauss–Bonnet, the hyperbolic plane
 - [Riemannian geometry](https://gmadsen.github.io/Math-Visualization/riemannian-geometry.html) — metric, connection, curvature, geodesics
 - [Metric geometry](https://gmadsen.github.io/Math-Visualization/metric-geometry.html) — length spaces and shortest paths, curvature through comparison triangles, cones and polyhedra, fixed points in CAT(0) spaces, thin triangles, Gromov–Hausdorff distance, Lipschitz maps and embeddings
 - [Lie groups & algebras](https://gmadsen.github.io/Math-Visualization/lie-groups.html) — matrix groups, exponential map, root systems
@@ -160,7 +160,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Singularity theory](https://gmadsen.github.io/Math-Visualization/singularity-theory.html) — germs and the Morse lemma, the Milnor number, finite determinacy, the simple singularities A, D, E, unfoldings and catastrophes, caustics and Whitney's maps, the Milnor fibre and its link, monodromy, Zariski's question
 - [K-theory](https://gmadsen.github.io/Math-Visualization/k-theory.html) — topological $K^0/K^1$, Bott periodicity, $K$-homology, Atiyah index pairing
 - [Symplectic manifolds](https://gmadsen.github.io/Math-Visualization/symplectic-manifolds.html) — Darboux, Hamiltonian vector fields, Lagrangian submanifolds, Floer hints
-- [Knot polynomials](https://gmadsen.github.io/Math-Visualization/knot-polynomials.html) — Alexander, Jones, HOMFLY, Vassiliev invariants, Khovanov categorification
+- [Knot polynomials](https://gmadsen.github.io/Math-Visualization/knot-polynomials.html) — Reidemeister moves, three colours, the bracket of Kauffman, Jones, Seifert surfaces and Alexander, HOMFLY, Yang–Baxter equation, invariants of finite order, Khovanov homology
 - [Ricci flow](https://gmadsen.github.io/Math-Visualization/ricci-flow.html) — Hamilton's equation, neckpinches, Perelman entropy, geometrization
 - [Atiyah–Singer index theorem](https://gmadsen.github.io/Math-Visualization/atiyah-singer-index-theorem.html) — Dirac operators, analytic vs topological index, heat-kernel proof
 - [Noncommutative geometry](https://gmadsen.github.io/Math-Visualization/noncommutative-geometry.html) — C*-algebras as spaces, bad quotients, the noncommutative torus and Hofstadter's butterfly, irrational traces, cyclic cohomology, spectral triples, Weyl's law and the Dixmier trace, the Baum–Connes conjecture and the counterexamples of 2026
@@ -230,7 +230,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Schemes](https://gmadsen.github.io/Math-Visualization/schemes.html) — $\mathrm{Spec}$ of a ring, locally ringed spaces, generic points
 - [Sheaves](https://gmadsen.github.io/Math-Visualization/sheaves.html) — presheaves, gluing, stalks, sheafification, quasi-coherent sheaves
 - [Morphisms & fiber products](https://gmadsen.github.io/Math-Visualization/morphisms-fiber-products.html) — base change and families with ramified fibers
-- [Functor of points](https://gmadsen.github.io/Math-Visualization/functor-of-points.html) — $h_X = \mathrm{Hom}(-,X)$, Yoneda, representability
+- [Functor of points](https://gmadsen.github.io/Math-Visualization/functor-of-points.html) — solutions in every ring, dual numbers and tangent vectors, representable functors, Yoneda, the projective line over a ring, base change, twists, stacks
 - [Elliptic curves](https://gmadsen.github.io/Math-Visualization/elliptic-curves.html) — Weierstrass cubics, chord–tangent law, $j$-invariant, uniformization
 - [Singular cubics & reduction](https://gmadsen.github.io/Math-Visualization/singular-cubics-reduction.html) — nodal/cuspidal degenerations, Hasse counting
 - [Moduli spaces](https://gmadsen.github.io/Math-Visualization/moduli-spaces.html) — $j$-line, stable curves, Deligne–Mumford compactification

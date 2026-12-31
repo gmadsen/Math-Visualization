@@ -1,110 +1,81 @@
 {
   "topic": "differential-geometry",
   "title": "Differential geometry — curves, surfaces, curvature",
-  "katexMacros": {
-    "\\dddot": "\\overset{\\raisebox{-0.45em}{\\scriptsize ...}}{#1}"
-  },
-  "css": "  /* page colours beyond the shared tokens; light values on the next line */\n  :root{--table-rule:#1a1f29;}\n  html[data-theme=\"light\"]{--table-rule:#e6e1d8;}\n  table.simple{width:100%;border-collapse:collapse;font-size:.95rem;margin:.6rem 0}\n  table.simple th{color:var(--mute);text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);font-weight:600}\n  table.simple td{padding:.35rem .5rem;border-bottom:1px solid var(--table-rule)}",
-  "helpers": "function drawArrow(svg, p1, p2, opts={}){\n  const {color='var(--ink)', curve=0, label=null, labelSide=1, markerId='arr-default', dash=null, width=1.5} = opts;\n  ensureArrow(svg, markerId, color);\n  const [x1,y1]=p1, [x2,y2]=p2;\n  const dx=x2-x1, dy=y2-y1;\n  const L = Math.hypot(dx,dy) || 1;\n  const ux=dx/L, uy=dy/L;\n  const pad1 = opts.pad1 ?? 0, pad2 = opts.pad2 ?? 8;\n  const ax=x1+ux*pad1, ay=y1+uy*pad1;\n  const bx=x2-ux*pad2, by=y2-uy*pad2;\n  const mx=(ax+bx)/2 - uy*curve, my=(ay+by)/2 + ux*curve;\n  const path = SVG('path',{\n    d:`M${ax} ${ay} Q ${mx} ${my} ${bx} ${by}`,\n    fill:'none', stroke:color, 'stroke-width':width,\n    'marker-end':`url(#${markerId})`\n  });\n  if(dash) path.setAttribute('stroke-dasharray', dash);\n  svg.appendChild(path);\n  if(label){\n    const t = SVG('text',{x:mx + (labelSide? -uy*8 : uy*8), y:my + (labelSide? ux*8 : -ux*8) + 4,\n      'text-anchor':'middle','font-size':12, fill:color, 'font-style':'italic'});\n    t.textContent = label;\n    svg.appendChild(t);\n  }\n  return path;\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Differential geometry — curves, surfaces, curvature</h1>\n  <p class=\"sub\">The classical story from Frenet frames on space curves to the Gauss–Bonnet theorem, with a gentle bridge to abstract smooth and Riemannian manifolds. Curvature is the throughline: how a curve bends in its ambient space, how a surface bends intrinsically, and how those bendings conspire with topology.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Differential geometry</h1>\n  <p class=\"sub\">How strongly does a curve bend? How does a surface bend, and can an ant that lives on it notice this? This page starts with a circle that fits a curve. It leads to a number that knows the shape of a whole surface, and to spaces that no longer lie in any other space.</p>\n</section>",
   "sections": [
     {
       "id": "curves",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"curves\">\n<h2>1. Curves in the plane and in space</h2>\n<p>A <strong>parametrized smooth curve</strong> in $\\mathbb{R}^n$ is a $C^\\infty$ map $\\gamma\\colon I \\to \\mathbb{R}^n$ from an open interval $I \\subseteq \\mathbb{R}$. It is <em>regular</em> if $\\dot\\gamma(t) \\neq 0$ for all $t$; this is the only condition we need to talk about tangent lines and unit tangent vectors.</p>\n\n<p>The <strong>arc length</strong> from $t_0$ to $t$ is $s(t) = \\int_{t_0}^t \\lVert \\dot\\gamma(\\tau) \\rVert\\,d\\tau$. Since $\\dot s = \\lVert \\dot\\gamma \\rVert > 0$, the map $t \\mapsto s(t)$ is a diffeomorphism onto its image, and we can <em>reparametrize by arc length</em>. Throughout this section, primes denote $d/ds$, dots denote $d/dt$. When $\\gamma$ is arc-length parametrized, $\\lVert \\gamma'(s) \\rVert = 1$ identically — the <strong>unit tangent</strong> $T(s) = \\gamma'(s)$.</p>\n\n<p>Differentiating $T \\cdot T = 1$ gives $T \\cdot T' = 0$: the derivative of the unit tangent is always perpendicular to $T$. For a <em>plane curve</em> there is a preferred unit normal: rotate $T$ by $+\\pi/2$ to get $N$. The <strong>signed curvature</strong> is defined by</p>\n<p style=\"text-align:center\">$T'(s) = \\kappa(s)\\,N(s)$,</p>\n<p>and equivalently $\\kappa = \\det(\\dot\\gamma, \\ddot\\gamma) / \\lVert \\dot\\gamma \\rVert^3$ in any parametrization. Positive $\\kappa$ means left-turning, negative means right-turning. The sign flips if you traverse the curve in reverse.</p>\n\n<p>In $\\mathbb{R}^3$ things are more interesting. We still have $T(s) = \\gamma'(s)$, and $T' \\neq 0$ whenever the curve isn't locally a straight line. The <strong>principal normal</strong> and <strong>curvature</strong> are</p>\n<p style=\"text-align:center\">$N(s) = T'(s)/\\lVert T'(s) \\rVert, \\qquad \\kappa(s) = \\lVert T'(s) \\rVert \\ge 0.$</p>\n<p>(For space curves, $\\kappa \\ge 0$ by convention — the signed version requires a preferred orientation of the normal plane.) Complete the right-handed frame by setting $B = T \\times N$, the <strong>binormal</strong>. The plane spanned by $T$ and $N$ is the <em>osculating plane</em>; the curve locally lives in this plane up to $o(s^2)$.</p>\n\n<p>How fast does the osculating plane itself twist out of itself? That is measured by the <strong>torsion</strong> $\\tau(s)$, defined by $B'(s) = -\\tau(s)\\,N(s)$. Combining everything yields the <strong>Frenet–Serret formulas</strong>:</p>\n<div class=\"note\"><strong>Frenet–Serret.</strong> For an arc-length parametrized space curve with $\\kappa > 0$,\n$$\\begin{pmatrix} T' \\\\ N' \\\\ B' \\end{pmatrix} = \\begin{pmatrix} 0 & \\kappa & 0 \\\\ -\\kappa & 0 & \\tau \\\\ 0 & -\\tau & 0 \\end{pmatrix} \\begin{pmatrix} T \\\\ N \\\\ B \\end{pmatrix}.$$\nThe matrix is skew-symmetric because $(T,N,B)$ is orthonormal. Curvature $\\kappa$ is the in-plane turning rate; torsion $\\tau$ is the out-of-plane twisting rate.</div>\n\n<p>The fundamental theorem of space curves says that $\\kappa(s) > 0$ and $\\tau(s)$, as functions of arc length, determine $\\gamma$ up to a rigid motion of $\\mathbb{R}^3$. Two curves with the same curvature and torsion profiles are <em>congruent</em>. Curvature and torsion are the complete Euclidean invariants of a space curve.</p>\n\n<p>Arc length is rigid and coordinate-free, but in practice you almost never parametrize by it — the formulas in a general parametrization are</p>\n<p style=\"text-align:center\">$\\kappa = \\dfrac{\\lVert \\dot\\gamma \\times \\ddot\\gamma \\rVert}{\\lVert \\dot\\gamma \\rVert^3}, \\qquad \\tau = \\dfrac{(\\dot\\gamma \\times \\ddot\\gamma)\\cdot\\dddot\\gamma}{\\lVert \\dot\\gamma \\times \\ddot\\gamma \\rVert^2}.$</p>\n\n"
+          "html": "<section id=\"curves\">\n<h2>1. How strongly a curve bends</h2>\n<p>We describe a curve in the plane by a point $\\gamma(t)=(x(t),y(t))$ that moves in time. We ask that the derivatives exist and that the velocity $\\gamma'(t)$ is never $0$. A straight line does not bend. A small circle bends more than a large one. So for a circle of radius $r$ we take $\\frac1r$ as the measure of bending.</p>\n<p>For any other curve we look for the circle that fits best at a point. It has the same place, the same direction and the same second derivative, if we run along both with the speed $1$. It is called the <strong>osculating circle</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "bend-planes",
           "params": {
-            "widgetId": "w-plane",
-            "title": "Plane curve: tangent, normal, osculating circle",
-            "hint": "slide the point · watch $\\kappa(s)$ and $1/|\\kappa|$",
-            "readoutId": "pc-out",
-            "bodyScript": "",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"pc-pick\">curve:</label>\n    <select id=\"pc-pick\">\n      <option value=\"circle\">circle (radius 1)</option>\n      <option value=\"ellipse\" selected>ellipse (a=1.5, b=1)</option>\n      <option value=\"parabola\">parabola y = x²/2</option>\n      <option value=\"cardioid\">cardioid r = 1 − cosθ</option>\n      <option value=\"lemniscate\">lemniscate r² = cos(2θ)</option>\n      <option value=\"cycloid\">cycloid</option>\n    </select>\n    <label for=\"pc-t\">t:</label>\n    <input type=\"range\" id=\"pc-t\" min=\"0\" max=\"1000\" value=\"300\" step=\"1\">\n    <span class=\"small\" id=\"pc-tval\"></span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"pc-svg\" viewBox=\"-260 -180 520 360\" width=\"100%\" style=\"max-width:640px;height:auto\"><title>Plane curve: tangent, normal, osculating circle</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "pc-out"
-              }
-            ]
+            "widgetId": "w-gu-curve",
+            "title": "The circle that fits best",
+            "hint": "move the point along the curve; yellow: the circle that fits best, dashed: the tangent line",
+            "figure": "curve",
+            "controls": "<div class=\"row\" id=\"gu-c\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">curve</span><button type=\"button\" data-v=\"c\">circle</button><button type=\"button\" data-v=\"e\">ellipse</button><button type=\"button\" data-v=\"w\">wave</button></div><div class=\"row\"><label for=\"gu-t\">place</label><input id=\"gu-t\" type=\"range\" min=\"-12\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The place on the curve\"><span id=\"gu-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Things to notice while playing with the widget:</p>\n<ul>\n  <li>On a <em>circle</em> of radius $r$, $\\kappa = 1/r$ everywhere and the osculating circle equals the curve itself.</li>\n  <li>On the <em>ellipse</em>, $\\kappa$ is largest at the two ends of the major axis — the curve bends the most there — and smallest at the ends of the minor axis.</li>\n  <li>The <em>cardioid</em> has a cusp at the origin where $\\dot\\gamma = 0$; the curvature blows up there. The radius $1/|\\kappa|$ goes to zero.</li>\n  <li>The <em>parabola</em> flattens out at infinity: $\\kappa \\to 0$.</li>\n</ul>\n\n<p>For a space curve we lose the \"left vs right\" sign on $\\kappa$, but we gain torsion. The simplest test case is the <strong>helix</strong> $\\gamma(t) = (a\\cos t, a\\sin t, bt)$, for which one computes $\\kappa = a/(a^2+b^2)$ and $\\tau = b/(a^2+b^2)$ — both constants. Setting $b = 0$ gives a circle (no torsion); setting $a=0$ gives a straight line (both vanish). A helix is uniquely characterized among space curves as \"the curve of constant $\\kappa$ and constant $\\tau$.\"</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-space",
-            "title": "Space curve: the Frenet frame $T,N,B$",
-            "hint": "pick a curve · $t$ slider picks the point · drag the canvas to rotate · $T$ yellow, $N$ green, $B$ violet",
-            "readoutId": "sc-out",
-            "bodyScript": "",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"sc-pick\">curve:</label>\n    <select id=\"sc-pick\">\n      <option value=\"helix\" selected>helix</option>\n      <option value=\"trefoil\">trefoil knot</option>\n      <option value=\"torusk\">(2,3) torus knot</option>\n      <option value=\"vivi\">Viviani's curve</option>\n      <option value=\"helcyc\">helical cycloid</option>\n      <option value=\"ellcon\">elliptical conic helix</option>\n    </select>\n    <label for=\"sc-t\">t:</label>\n    <input type=\"range\" id=\"sc-t\" min=\"0\" max=\"1000\" value=\"250\" step=\"1\">\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"sc-svg\" viewBox=\"-240 -180 480 360\" width=\"100%\" style=\"max-width:640px;height:auto\"><title>Space curve: the Frenet frame $T,N,B$</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "sc-out"
-              }
-            ]
-          }
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n<script>\n/* =============================== §1 widgets =============================== */\n(function(){\n  const svg = $('#pc-svg'), pick = $('#pc-pick'), tSlider = $('#pc-t'),\n        tVal = $('#pc-tval'), out = $('#pc-out');\n  const W=520,H=360;\n  // Scale and centre are fitted to the chosen curve in draw(), so the cycloid\n  // (4π wide) fits the frame as well as the unit circle does.\n  let sc=90, ox=0, oy=0;\n  function tx(x){return (x-ox)*sc}\n  function ty(y){return -(y-oy)*sc}\n  const CURVES = {\n    circle: {\n      tMin:0, tMax:2*Math.PI,\n      g: t => [Math.cos(t), Math.sin(t)],\n      dg: t => [-Math.sin(t), Math.cos(t)],\n      ddg: t => [-Math.cos(t), -Math.sin(t)],\n      label:'circle', bbox:[[-1.2,1.2],[-1.2,1.2]]\n    },\n    ellipse: {\n      tMin:0, tMax:2*Math.PI,\n      g: t => [1.5*Math.cos(t), Math.sin(t)],\n      dg: t => [-1.5*Math.sin(t), Math.cos(t)],\n      ddg: t => [-1.5*Math.cos(t), -Math.sin(t)],\n      label:'ellipse a=1.5, b=1'\n    },\n    parabola: {\n      tMin:-1.8, tMax:1.8,\n      g: t => [t, 0.5*t*t],\n      dg: t => [1, t],\n      ddg: t => [0, 1],\n      label:'parabola y = x²/2'\n    },\n    cardioid: {\n      tMin:0.001, tMax:2*Math.PI-0.001,\n      g: t => { const r = 1-Math.cos(t); return [r*Math.cos(t), r*Math.sin(t)]; },\n      dg: t => {\n        // d/dt (r cosθ, r sinθ), r=1-cosθ, θ=t\n        // x = (1-cos t)cos t; y = (1-cos t)sin t\n        const s=Math.sin(t), c=Math.cos(t);\n        const dx = s*c + (1-c)*(-s);\n        const dy = s*s + (1-c)*c;\n        return [dx,dy];\n      },\n      ddg: t => {\n        const s=Math.sin(t), c=Math.cos(t);\n        // numeric second derivative via finite diff is simpler; use analytic:\n        // x'  = sin t cos t - (1-cos t) sin t = sin t (cos t - 1 + cos t) = sin t (2cos t - 1)\n        // x'' = cos t (2cos t - 1) + sin t (-2 sin t) = 2cos²t - cos t - 2sin²t\n        //     = 2cos²t - cos t - 2(1-cos²t) = 4cos²t - cos t - 2\n        // y'  = sin²t + (1-cos t)cos t = 1 - cos²t + cos t - cos²t = 1 + cos t - 2cos²t\n        // y'' = -sin t + 4 cos t sin t = sin t (4 cos t - 1)\n        const xpp = 4*c*c - c - 2;\n        const ypp = s*(4*c - 1);\n        return [xpp, ypp];\n      },\n      label:'cardioid r = 1 − cos θ'\n    },\n    lemniscate: {\n      tMin:-Math.PI/4+0.01, tMax:Math.PI/4-0.01,\n      g: t => { const r=Math.sqrt(Math.max(0,Math.cos(2*t))); return [r*Math.cos(t), r*Math.sin(t)]; },\n      dg: null, ddg:null, // use finite diff\n      label:'lemniscate (right lobe)'\n    },\n    cycloid: {\n      tMin:0, tMax:4*Math.PI,\n      g: t => [t - Math.sin(t), 1 - Math.cos(t)],\n      dg: t => [1 - Math.cos(t), Math.sin(t)],\n      ddg: t => [Math.sin(t), Math.cos(t)],\n      label:'cycloid'\n    }\n  };\n\n  function fd(f, t, h=1e-4){\n    const a = f(t+h), b = f(t-h);\n    return [(a[0]-b[0])/(2*h), (a[1]-b[1])/(2*h)];\n  }\n\n  function curveBox(key){\n    const c = CURVES[key];\n    const N = 400;\n    let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;\n    for(let i=0;i<=N;i++){\n      const t = c.tMin + (c.tMax-c.tMin)*i/N;\n      const p = c.g(t);\n      xmin=Math.min(xmin,p[0]); xmax=Math.max(xmax,p[0]);\n      ymin=Math.min(ymin,p[1]); ymax=Math.max(ymax,p[1]);\n    }\n    return [xmin,xmax,ymin,ymax];\n  }\n\n  function draw(){\n    svg.innerHTML='';\n    const key = pick.value;\n    const c = CURVES[key];\n    const tFrac = +tSlider.value / 1000;\n    const t = c.tMin + (c.tMax-c.tMin)*tFrac;\n    // Fit: the curve's box plus room for the T and N arrows and their labels.\n    const [bx0,bx1,by0,by1] = curveBox(key);\n    sc = Math.min(90, (W-180)/Math.max(bx1-bx0,1e-6), (H-160)/Math.max(by1-by0,1e-6));\n    ox = (bx0+bx1)/2; oy = (by0+by1)/2;\n    const gx0 = Math.floor(ox - W/2/sc), gx1 = Math.ceil(ox + W/2/sc);\n    const gy0 = Math.floor(oy - H/2/sc), gy1 = Math.ceil(oy + H/2/sc);\n\n    // background grid\n    for(let i=gx0;i<=gx1;i++) svg.appendChild(SVG('line',{x1:tx(i),y1:-H/2,x2:tx(i),y2:H/2,stroke:'color-mix(in srgb, var(--line) 60%, transparent)','stroke-width':0.5}));\n    for(let i=gy0;i<=gy1;i++) svg.appendChild(SVG('line',{x1:-W/2,y1:ty(i),x2:W/2,y2:ty(i),stroke:'color-mix(in srgb, var(--line) 60%, transparent)','stroke-width':0.5}));\n    svg.appendChild(SVG('line',{x1:-W/2,y1:ty(0),x2:W/2,y2:ty(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:tx(0),y1:-H/2,x2:tx(0),y2:H/2,stroke:'var(--line)'}));\n\n    // trace curve\n    const N = 400;\n    let d = '';\n    for(let i=0;i<=N;i++){\n      const u = c.tMin + (c.tMax-c.tMin)*i/N;\n      const p = c.g(u);\n      d += (i===0?'M':'L') + tx(p[0]) + ' ' + ty(p[1]) + ' ';\n    }\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--ink)','stroke-width':2}));\n\n    // current point, T, N, κ\n    const p = c.g(t);\n    let dp, ddp;\n    if(c.dg) dp = c.dg(t); else dp = fd(c.g, t);\n    if(c.ddg) ddp = c.ddg(t); else ddp = fd(x => c.dg?c.dg(x):fd(c.g,x), t);\n    // curvature (signed) = (dx * ddy - dy * ddx) / |dp|^3\n    const speed = Math.hypot(dp[0], dp[1]);\n    const cross = dp[0]*ddp[1] - dp[1]*ddp[0];\n    const kappa = cross / Math.max(speed*speed*speed, 1e-9);\n    const T = [dp[0]/speed, dp[1]/speed];\n    const N2 = [-T[1], T[0]]; // left-hand normal (90° CCW)\n\n    // osculating circle\n    const r = 1/Math.max(Math.abs(kappa),1e-6);\n    const sign = kappa>=0?1:-1;\n    const center = [p[0] + sign*r*N2[0], p[1] + sign*r*N2[1]];\n    if(isFinite(r) && r < 50){\n      svg.appendChild(SVG('circle',{\n        cx:tx(center[0]),cy:ty(center[1]),r:r*sc,\n        fill:'none',stroke:'var(--blue)','stroke-width':1.2,'stroke-opacity':0.8,'stroke-dasharray':'4 3'\n      }));\n      // The centre dot only when it is in the frame; the dashed arc still shows the circle.\n      if(Math.abs(tx(center[0])) < W/2-4 && Math.abs(ty(center[1])) < H/2-4)\n        svg.appendChild(SVG('circle',{cx:tx(center[0]),cy:ty(center[1]),r:2.5,fill:'var(--blue)'}));\n    }\n    // Arrow lengths fixed in pixels (63 and 45 at the default scale).\n    const aT = 63/sc, aN = 45/sc;\n\n    // tangent arrow (yellow)\n    drawArrow(svg, [tx(p[0]),ty(p[1])], [tx(p[0]+T[0]*aT), ty(p[1]+T[1]*aT)],\n      {color:'var(--yellow)', markerId:'pc-T', width:2.2, pad2:6});\n    svg.appendChild(SVG('text',{x:tx(p[0]+T[0]*aT*1.07)+4, y:ty(p[1]+T[1]*aT*1.07)-4,\n      fill:'var(--yellow)', 'font-size':14, 'font-style':'italic','font-weight':600})).textContent='T';\n\n    // normal arrow (green) — in direction of curvature\n    drawArrow(svg, [tx(p[0]),ty(p[1])], [tx(p[0]+sign*N2[0]*aN), ty(p[1]+sign*N2[1]*aN)],\n      {color:'var(--green)', markerId:'pc-N', width:2.2, pad2:6});\n    svg.appendChild(SVG('text',{x:tx(p[0]+sign*N2[0]*aN*1.1)+4, y:ty(p[1]+sign*N2[1]*aN*1.1)-4,\n      fill:'var(--green)', 'font-size':14, 'font-style':'italic','font-weight':600})).textContent='N';\n\n    // point\n    svg.appendChild(SVG('circle',{cx:tx(p[0]),cy:ty(p[1]),r:5, fill:'var(--ink)', stroke:'#111','stroke-width':1.5}));\n\n    tVal.textContent = `t = ${t.toFixed(3)}`;\n    out.textContent =\n      `${c.label}\\n` +\n      `point:      (${p[0].toFixed(3)}, ${p[1].toFixed(3)})\\n` +\n      `T:          (${T[0].toFixed(3)}, ${T[1].toFixed(3)})\\n` +\n      `N:          (${(sign*N2[0]).toFixed(3)}, ${(sign*N2[1]).toFixed(3)})\\n` +\n      `speed |γ'|: ${speed.toFixed(3)}\\n` +\n      `κ (signed): ${kappa.toFixed(4)}\\n` +\n      `radius 1/|κ|: ${(1/Math.max(Math.abs(kappa),1e-9)).toFixed(3)}`;\n  }\n\n  pick.addEventListener('change',draw);\n  tSlider.addEventListener('input',draw);\n  draw();\n})();\n\n/* space curve Frenet */\n(function(){\n  const svg = $('#sc-svg'), pick = $('#sc-pick'), tSlider = $('#sc-t'),\n        out = $('#sc-out');\n  const CURVES = {\n    helix: {\n      tMin:-4*Math.PI, tMax:4*Math.PI,\n      g: t => [Math.cos(t), Math.sin(t), 0.2*t],\n      label:'helix γ(t) = (cos t, sin t, 0.2 t)'\n    },\n    trefoil: {\n      tMin:0, tMax:2*Math.PI,\n      g: t => {\n        const s = Math.sin(t), c=Math.cos(t);\n        const x = Math.sin(t) + 2*Math.sin(2*t);\n        const y = Math.cos(t) - 2*Math.cos(2*t);\n        const z = -Math.sin(3*t);\n        return [0.35*x, 0.35*y, 0.55*z];\n      },\n      label:'trefoil knot'\n    },\n    torusk: {\n      tMin:0, tMax:2*Math.PI,\n      g: t => {\n        const R=1.2, rr=0.45, p=2, q=3;\n        const x = (R + rr*Math.cos(q*t))*Math.cos(p*t);\n        const y = (R + rr*Math.cos(q*t))*Math.sin(p*t);\n        const z = rr*Math.sin(q*t);\n        return [x, y, z];\n      },\n      label:'(2,3) torus knot'\n    },\n    vivi: {\n      tMin:-2*Math.PI, tMax:2*Math.PI,\n      g: t => [1+Math.cos(t), Math.sin(t), 2*Math.sin(t/2)],\n      label:\"Viviani's curve (torus × sphere)\"\n    },\n    helcyc: {\n      tMin:0, tMax:4*Math.PI,\n      g: t => [t - Math.sin(t), 1-Math.cos(t), 0.4*Math.sin(t)],\n      label:'helical cycloid'\n    },\n    ellcon: {\n      tMin:-3*Math.PI, tMax:3*Math.PI,\n      g: t => [Math.cos(t)*(1+0.1*t), 1.4*Math.sin(t)*(1+0.1*t), 0.3*t],\n      label:'elliptical conic helix'\n    }\n  };\n\n  function fd(f, t, h=1e-3){\n    const a = f(t+h), b = f(t-h);\n    return a.map((_,i)=>(a[i]-b[i])/(2*h));\n  }\n  function fd2(f, t, h=5e-3){\n    const a=f(t+h), b=f(t), c=f(t-h);\n    return a.map((_,i)=>(a[i]-2*b[i]+c[i])/(h*h));\n  }\n  function fd3(f, t, h=8e-3){\n    const a = f(t+2*h), b = f(t+h), c=f(t-h), d=f(t-2*h);\n    return a.map((_,i)=>(a[i]-2*b[i]+2*c[i]-d[i])/(2*h*h*h));\n  }\n\n  function draw(){\n    svg.innerHTML='';\n    const key = pick.value;\n    const c = CURVES[key];\n    const tFrac = +tSlider.value/1000;\n    const t = c.tMin + (c.tMax-c.tMin)*tFrac;\n    const yaw = view.yaw, pitch = view.pitch;\n\n    // compute a bunch of points for projection bounding\n    const N = 500;\n    const pts = [];\n    for(let i=0;i<=N;i++){\n      const u = c.tMin + (c.tMax-c.tMin)*i/N;\n      pts.push(proj3(c.g(u), yaw, pitch));\n    }\n    let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;\n    // The fit includes the length-2 axes, whose tips (and x, y, z labels) left the frame for small curves.\n    const axisTips = [[0,0,0],[2,0,0],[0,2,0],[0,0,2]].map(v => proj3(v, yaw, pitch));\n    for(const [x,y] of pts.concat(axisTips)){\n      xmin=Math.min(xmin,x); xmax=Math.max(xmax,x);\n      ymin=Math.min(ymin,y); ymax=Math.max(ymax,y);\n    }\n    const pad = 0.3;\n    xmin-=pad;xmax+=pad;ymin-=pad;ymax+=pad;\n    const spanX = xmax-xmin, spanY = ymax-ymin;\n    const scale = Math.min(440/spanX, 300/spanY);\n    const tx = x => (x - (xmin+xmax)/2)*scale;\n    const ty = y => -(y - (ymin+ymax)/2)*scale;\n\n    // axes (soft)\n    const O = proj3([0,0,0], yaw, pitch);\n    const X1 = proj3([2,0,0], yaw, pitch);\n    const Y1 = proj3([0,2,0], yaw, pitch);\n    const Z1 = proj3([0,0,2], yaw, pitch);\n    for(const [P,col,lab] of [[X1,'color-mix(in srgb, var(--mute) 35%, transparent)','x'],[Y1,'color-mix(in srgb, var(--mute) 35%, transparent)','y'],[Z1,'color-mix(in srgb, var(--mute) 35%, transparent)','z']]){\n      svg.appendChild(SVG('line',{x1:tx(O[0]),y1:ty(O[1]),x2:tx(P[0]),y2:ty(P[1]),\n        stroke:col,'stroke-width':1,'stroke-opacity':0.7}));\n      const lt = SVG('text',{x:tx(P[0])+4, y:ty(P[1])-4, 'font-size':11, fill:'var(--mute)'});\n      lt.textContent = lab; svg.appendChild(lt);\n    }\n\n    // trace curve — color along depth (z2)\n    let dstr = '';\n    for(let i=0;i<=N;i++){\n      const [x,y] = pts[i];\n      dstr += (i===0?'M':'L') + tx(x) + ' ' + ty(y) + ' ';\n    }\n    svg.appendChild(SVG('path',{d:dstr,fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-opacity':0.75}));\n\n    // compute T, N, B at t\n    const p = c.g(t);\n    const dp = fd(c.g, t);\n    const ddp = fd2(c.g, t);\n    const dddp = fd3(c.g, t);\n    const speed = vlen(dp);\n    const cross = vcross(dp, ddp);\n    const kappa = vlen(cross) / Math.pow(speed, 3);\n    const T = vnorm(dp);\n    // binormal: (dp × ddp) / |...|\n    const B = vlen(cross)>1e-9 ? vnorm(cross) : [0,0,1];\n    const Nv = vcross(B, T);\n    const torsion = vdot(cross, dddp) / Math.max(vdot(cross,cross), 1e-9);\n\n    // project p, and endpoints of T, N, B\n    const L = 0.55;\n    const projAt = v => proj3(vadd(p, vscl(v, L)), yaw, pitch);\n    const pP = proj3(p, yaw, pitch);\n    const pT = projAt(T);\n    const pN = projAt(Nv);\n    const pB = projAt(B);\n\n    // draw arrows\n    drawArrow(svg, [tx(pP[0]),ty(pP[1])], [tx(pT[0]),ty(pT[1])],\n      {color:'var(--yellow)', markerId:'sc-T', width:2.2, pad2:6});\n    drawArrow(svg, [tx(pP[0]),ty(pP[1])], [tx(pN[0]),ty(pN[1])],\n      {color:'var(--green)', markerId:'sc-N', width:2.2, pad2:6});\n    drawArrow(svg, [tx(pP[0]),ty(pP[1])], [tx(pB[0]),ty(pB[1])],\n      {color:'var(--violet)', markerId:'sc-B', width:2.2, pad2:6});\n\n    svg.appendChild(SVG('circle',{cx:tx(pP[0]),cy:ty(pP[1]),r:5, fill:'var(--ink)', stroke:'#111','stroke-width':1.5}));\n\n    // labels\n    function lab(pp, name, color){\n      const t = SVG('text',{x:tx(pp[0])+5, y:ty(pp[1])-5, 'font-size':14, fill:color, 'font-weight':600, 'font-style':'italic'});\n      t.textContent = name; svg.appendChild(t);\n    }\n    lab(pT,'T','var(--yellow)'); lab(pN,'N','var(--green)'); lab(pB,'B','var(--violet)');\n\n    out.textContent =\n      `${c.label}\\n` +\n      `t = ${t.toFixed(3)}\\n` +\n      `κ(t) = ${kappa.toFixed(4)}\\n` +\n      `τ(t) = ${torsion.toFixed(4)}\\n` +\n      `|γ'(t)| = ${speed.toFixed(3)}\\n` +\n      `yaw ${yaw.toFixed(2)} · pitch ${pitch.toFixed(2)} — drag to rotate`;\n  }\n\n  pick.addEventListener('change',draw);\n  tSlider.addEventListener('input',draw);\n  const view = make3DDraggable(svg, draw, { yaw: 1.8, pitch: 0.5 });\n  // Expose for MVStateURL (widget-state-url.js) — read-only handle on yaw/pitch.\n  window.__mvSpaceView = view;\n  window.__mvSpaceDraw = draw;\n  draw();\n})();\n</script>\n\n"
+          "html": "<p>The <strong>curvature</strong> $\\kappa$ is $\\frac1r$ for this circle, with the sign $+$ if the curve bends to the left and $-$ if it bends to the right. If no circle fits better than the tangent line, then $\\kappa=0$. There is a formula:</p>\n<p style=\"text-align:center\">$\\displaystyle \\kappa=\\frac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}} .$</p>\n<p>It becomes simple if we run along the curve with the speed $1$. Then the time is the <strong>arc length</strong> $s$, the length of the way so far. Let $T=\\gamma'(s)$ be the direction and $N$ the vector that we get by turning $T$ to the left by $90$ degrees. Then</p>\n<p style=\"text-align:center\">$\\displaystyle T'=\\kappa N .$</p>\n<p>So the curvature tells us how fast the direction turns, per unit of length.</p>\n<p>A curve in space can also leave its plane. There $\\kappa=|T'|$ is never negative. If $\\kappa\\ne0$, we take $N=T'/\\kappa$ and $B=T\\times N$. A second number, the <strong>torsion</strong> $\\tau$, says how fast the plane of $T$ and $N$ turns:</p>\n<p style=\"text-align:center\">$\\displaystyle T'=\\kappa N,\\qquad N'=-\\kappa T+\\tau B,\\qquad B'=-\\tau N .$</p>\n<div class=\"ok\"><strong>Theorem (fundamental theorem of space curves).</strong> For any two smooth functions $\\kappa(s)\\gt0$ and $\\tau(s)$ there is a curve in space with this curvature and this torsion. It is unique up to a motion of the space.</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "curve-curvature",
+          "html": "<div class=\"quiz\" data-concept=\"curve-curvature\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#gauss\">Differential geometry</a> · Gauss map and Gaussian curvature</div>\n    <div><a href=\"./differential-geometry.html#turning\">Differential geometry</a> · The total turn of a closed curve</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "osculating",
+      "id": "turning",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"osculating\">\n<h2>2. Osculating circles, evolutes, involutes</h2>\n<p>The circle of radius $1/|\\kappa|$ tangent to the curve at $p$, lying on the concave side, is the <strong>osculating circle</strong>. It agrees with the curve up to order two: $\\gamma$ and the osculating circle have the same value, same tangent direction, and same curvature at $p$. Its center, the <strong>center of curvature</strong>, is $p + (1/\\kappa)\\,N$.</p>\n\n<p>Trace the center of curvature as $p$ sweeps along $\\gamma$: the resulting curve is called the <strong>evolute</strong> of $\\gamma$. The evolute has beautiful properties:</p>\n<ul>\n  <li>The tangent line to the evolute at the center-of-curvature for $\\gamma(s)$ coincides with the <em>normal</em> line of $\\gamma$ at $s$.</li>\n  <li>Cusps of the evolute occur at points where $d\\kappa/ds = 0$ — vertices of $\\gamma$.</li>\n  <li>The evolute of an ellipse is an asteroid-like curve with four cusps, one per vertex.</li>\n  <li>The evolute of a cycloid is another cycloid, shifted by half a period.</li>\n</ul>\n\n<p>The <strong>involute</strong> is the inverse operation: start with a curve $\\gamma$, unroll a taut string along it, and trace the tip. Involutes are used in gear-tooth design because two involute-shaped gears mesh with a constant transmission ratio. The involute of a circle is the spiral that starts tight and grows linearly; it is the classical involute gear profile.</p>\n\n<p>A circle has constant curvature — no evolute worth drawing, since all centers of curvature pile up at one point. A parabola's evolute is a semicubical parabola (Neil's parabola), with a single cusp at the vertex. These facts all follow from the <em>elementary</em> observation that $\\kappa$ records second-order information and its derivative records third-order.</p>\n\n<h3>Vertex theorem</h3>\n<p>A simple closed plane curve has at least four <strong>vertices</strong> — points where $\\kappa'(s) = 0$, i.e. local extrema of $\\kappa$. The classical version (Mukhopadhyaya, 1909) covers convex ovals; Osserman (1985) extended it to <em>all</em> simple closed plane curves, convex or not. Circles achieve infinitely many (every point is a vertex); generic ovals have exactly four. The vertex theorem is an early example of a <em>global</em> geometric statement: local behaviour of curvature constrained by the topology of being a simple closed curve.</p>\n\n"
+          "html": "<section id=\"turning\">\n<h2>2. The total turn</h2>\n<p>We drive once around a closed curve and add up all changes of direction. Left turns count as positive, right turns as negative. By $T'=\\kappa N$ the sum is the integral of the curvature:</p>\n<p style=\"text-align:center\">$\\displaystyle \\int\\kappa\\,ds=\\text{the total turn of the direction} .$</p>\n<p>Which values are possible?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "osculating-circle-2d",
+          "slug": "bend-planes",
           "params": {
-            "widgetId": "w-osc-circle",
-            "svgId": "osc-circle-svg",
-            "outputId": "osc-circle-out",
-            "title": "The osculating circle: drag along the curve, watch the curvature",
-            "hint": "drag the point $P$ around the ellipse. The pink <strong>osculating circle</strong> is the circle that best hugs the curve at $P$ — it matches the position, tangent, and curvature there (second-order contact). Its radius is the <strong>radius of curvature</strong> $\\rho = 1/|\\kappa|$: small where the curve bends sharply (the pointed ends of the major axis), large where it flattens (the broad top and bottom), and $\\infty$ on a straight line. The centre of the circle is the <strong>centre of curvature</strong>; the violet dashed curve is its locus over all of $P$ — the curve's <em>evolute</em> (here an astroid).",
-            "svgTitle": "Drag a point along an ellipse; the osculating circle (radius 1/|kappa|) grows and shrinks with the curvature.",
-            "viewBox": "0 0 600 460",
-            "svgWidth": 600,
-            "svgHeight": 460,
-            "x0": -3.2,
-            "x1": 3.2,
-            "y0": -2.45,
-            "y1": 2.45,
-            "t0": 0,
-            "t1": 6.283185307179586,
-            "closed": true,
-            "initialT": 0.7,
-            "showEvolute": true,
-            "bodyScript": "function curve(t){ return [2*Math.cos(t), 1.2*Math.sin(t)]; }"
+            "widgetId": "w-gu-turn",
+            "title": "Drive around",
+            "hint": "the yellow arrow is the direction; the spiral in the dial shows how far it has turned",
+            "figure": "turn",
+            "controls": "<div class=\"row\" id=\"gu-k\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">curve</span><button type=\"button\" data-v=\"l\">a snail</button><button type=\"button\" data-v=\"e\">a figure eight</button></div><div class=\"row\"><label for=\"gu-a\">size $a$</label><input id=\"gu-a\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The size of the inner loop\"><span id=\"gu-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gu-s\">way</label><input id=\"gu-s\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"6\" aria-label=\"The part of the way\"><span id=\"gu-s-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -112,8 +83,17 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-osc-circle"
+          "type": "raw",
+          "html": "<p>The curvature at each point depends on the shape. But the total turn is always $360$ degrees times a whole number, the <strong>rotation number</strong>. If we deform the curve slowly and the velocity never becomes $0$, this number can't jump. So it stays the same. In the figure the snail has a cusp at $a=2$, where the velocity is $0$, and there the number changes.</p>\n<div class=\"ok\"><strong>Theorem (Hopf).</strong> A smooth closed curve without crossings, driven against the clock, has the rotation number $1$: $\\ \\int\\kappa\\,ds=2\\pi$.</div>\n<p>This is the first example of a pattern: we integrate a quantity that depends on every bump, and the result knows only the rough shape. We will see the same for surfaces in section 9.</p>\n<p>For curves in space there is no left and right, but we can integrate $\\kappa=|T'|$. Fenchel proved in 1929 that a closed curve always has $\\int\\kappa\\,ds\\ge2\\pi$. And István Fáry and John Milnor showed about 1950 that <a href=\"./knot-polynomials.html#knots\">a knotted curve</a> needs more than $4\\pi$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "turning-number",
+          "html": "<div class=\"quiz\" data-concept=\"turning-number\"></div>"
         },
         {
           "type": "raw",
@@ -121,7 +101,7 @@
         },
         {
           "type": "raw",
-          "html": "</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -130,7 +110,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"surfaces\">\n<h2>3. Surfaces in $\\mathbb{R}^3$</h2>\n<p>A <strong>regular surface</strong> $S \\subseteq \\mathbb{R}^3$ is a subset such that around every point $p \\in S$ there is an open neighborhood $U \\subseteq \\mathbb{R}^2$, an open $W \\ni p$ in $\\mathbb{R}^3$, and a smooth map $\\mathbf{x}\\colon U \\to W \\cap S$ that is a homeomorphism onto its image, with $d\\mathbf{x}_q$ injective at every $q \\in U$. The pair $(\\mathbf{x}, U)$ is a <strong>local parametrization</strong> (or <em>chart</em>) of $S$.</p>\n\n<p>Concretely: $\\mathbf{x}(u,v) = (x(u,v), y(u,v), z(u,v))$ is a smooth function of two variables with linearly independent partial derivatives $\\mathbf{x}_u = \\partial \\mathbf{x}/\\partial u$ and $\\mathbf{x}_v = \\partial \\mathbf{x}/\\partial v$. The condition \"$d\\mathbf{x}$ injective\" is equivalent to $\\mathbf{x}_u \\times \\mathbf{x}_v \\neq 0$.</p>\n\n<p>The <strong>tangent plane</strong> at $p = \\mathbf{x}(q)$ is</p>\n<p style=\"text-align:center\">$T_pS = \\operatorname{span}\\{\\mathbf{x}_u(q), \\mathbf{x}_v(q)\\}$.</p>\n<p>It is a two-dimensional subspace of $\\mathbb{R}^3$, independent of the chart (different charts give different bases for the same plane). The <strong>unit normal</strong> at $p$ is</p>\n<p style=\"text-align:center\">$\\mathbf{n}(p) = \\dfrac{\\mathbf{x}_u \\times \\mathbf{x}_v}{\\lVert \\mathbf{x}_u \\times \\mathbf{x}_v \\rVert}$.</p>\n\n<p>Like orientations of a line, $\\mathbf{n}$ has a sign ambiguity globally — some surfaces (Möbius band, Klein bottle) admit no continuous choice of unit normal; they are <em>non-orientable</em>. An <strong>orientable</strong> surface has two smooth normal fields $\\mathbf{n}$ and $-\\mathbf{n}$ and a choice between them is an <em>orientation</em>.</p>\n\n<p>Classic parametrizations used throughout this page:</p>\n<table class=\"simple\">\n<thead><tr><th>surface</th><th>parametrization</th><th>domain</th></tr></thead>\n<tbody>\n<tr><td>sphere $S^2_R$</td><td>$(R\\sin u\\cos v, R\\sin u\\sin v, R\\cos u)$</td><td>$u\\in(0,\\pi), v\\in[0,2\\pi)$</td></tr>\n<tr><td>cylinder</td><td>$(\\cos u, \\sin u, v)$</td><td>$(u,v)\\in[0,2\\pi)\\times\\mathbb{R}$</td></tr>\n<tr><td>torus</td><td>$((R+r\\cos v)\\cos u, (R+r\\cos v)\\sin u, r\\sin v)$</td><td>$(u,v)\\in [0,2\\pi)^2$</td></tr>\n<tr><td>saddle</td><td>$(u,v,u^2-v^2)$</td><td>$(u,v)\\in\\mathbb{R}^2$</td></tr>\n<tr><td>hyperboloid (1-sheet)</td><td>$(\\cosh u\\cos v, \\cosh u\\sin v, \\sinh u)$</td><td>$(u,v)\\in\\mathbb{R}\\times[0,2\\pi)$</td></tr>\n<tr><td>pseudosphere</td><td>$(\\mathrm{sech}\\,u\\cos v, \\mathrm{sech}\\,u\\sin v, u-\\tanh u)$</td><td>$(u,v)\\in(0,\\infty)\\times[0,2\\pi)$</td></tr>\n</tbody>\n</table>\n\n<p>Most of what follows applies to any surface; we'll use these explicit parametrizations in the widgets so the formulas compute in closed form.</p>\n\n"
+          "html": "<section id=\"surfaces\">\n<h2>3. Surfaces and their tangent planes</h2>\n<p>A surface has two directions, so we need two numbers to describe a point. A <strong>parametrization</strong> is a smooth map $x(u,v)$ from a region of the plane to space. For the sphere we can take the longitude $u$ and the latitude $v$:</p>\n<p style=\"text-align:center\">$\\displaystyle x(u,v)=(\\cos v\\cos u,\\ \\cos v\\sin u,\\ \\sin v) .$</p>\n<p>If we change only $u$, we run along a line on the surface. Its velocity is the vector $x_u=\\frac{\\partial x}{\\partial u}$. In the same way we get $x_v$. What does the surface look like near a point?</p>"
         },
         {
           "type": "raw",
@@ -138,20 +118,35 @@
         },
         {
           "type": "widget",
-          "slug": "diff-geom-surface-patch",
+          "slug": "bend-planes",
           "params": {
-            "widgetId": "w-dg-surface",
-            "title": "A regular surface patch and its tangent plane",
-            "hint": "Pick a surface; x_u, x_v span the tangent plane and x_u×x_v gives the normal."
+            "widgetId": "w-gu-patch",
+            "title": "Two arrows",
+            "hint": "yellow: $x_u$, blue: $x_v$; the arrows are not drawn in their true length; green: a piece of the tangent plane",
+            "figure": "patch",
+            "controls": "<div class=\"row\" id=\"gu-f\" role=\"group\" aria-label=\"The surface\"><span class=\"small\">surface</span><button type=\"button\" data-v=\"s\">sphere</button><button type=\"button\" data-v=\"t\">ring</button><button type=\"button\" data-v=\"g\">saddle</button></div><div class=\"row\"><label for=\"gu-u\">$u$</label><input id=\"gu-u\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The parameter u\"><span id=\"gu-u-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gu-v\">$v$</label><input id=\"gu-v\" type=\"range\" min=\"-6\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The parameter v\"><span id=\"gu-v-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-dg-surface"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>We call the parametrization <strong>regular</strong> at a point if $x_u$ and $x_v$ point in different directions, that is, $x_u\\times x_v\\ne0$. Then they span the <strong>tangent plane</strong>, and the surface is close to this plane near the point.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>regular surface</strong> is a subset of space such that a neighborhood of each point has a regular parametrization that is a homeomorphism onto this neighborhood.</div>\n<p>One parametrization need not cover the whole surface. No regular parametrization that is a homeomorphism covers the whole sphere. We use several, like the maps in an atlas. In a map only the names of the points change, not the surface.</p>\n<p>A useful way to find surfaces: let $f$ be a smooth function on space. If the gradient of $f$ is not $0$ at any point with $f=c$, then the set $f=c$ is a regular surface. This follows from <a href=\"./real-analysis.html#inverse-function-theorem\">the inverse function theorem</a>. For the sphere $f=x^2+y^2+z^2$ and $c=1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "curves-surfaces-dg",
+          "html": "<div class=\"quiz\" data-concept=\"curves-surfaces-dg\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -163,20 +158,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#first\">Differential geometry</a> · First/second fundamental forms</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#first\">Differential geometry</a> · The first fundamental form</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "curves-surfaces-dg",
-          "html": "<div class=\"quiz\" data-concept=\"curves-surfaces-dg\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -185,7 +175,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"first\">\n<h2>4. The first fundamental form</h2>\n<p>The ambient Euclidean inner product on $\\mathbb{R}^3$, restricted to each tangent plane $T_pS$, gives the surface an intrinsic way to measure lengths of tangent vectors, angles between them, and areas. Expressed in a local chart $(u,v)$, with $E = \\mathbf{x}_u \\cdot \\mathbf{x}_u$, $F = \\mathbf{x}_u \\cdot \\mathbf{x}_v$, $G = \\mathbf{x}_v \\cdot \\mathbf{x}_v$, the restricted inner product on a tangent vector $a\\,\\mathbf{x}_u + b\\,\\mathbf{x}_v$ has squared length $Ea^2 + 2Fab + Gb^2$. Writing $du, dv$ for the dual basis of tangent covectors:</p>\n<div class=\"note\"><strong>First fundamental form.</strong>\n$$I = E\\,du^2 + 2F\\,du\\,dv + G\\,dv^2, \\qquad E = \\mathbf{x}_u\\cdot\\mathbf{x}_u,\\ F = \\mathbf{x}_u\\cdot\\mathbf{x}_v,\\ G = \\mathbf{x}_v\\cdot\\mathbf{x}_v.$$\nIt is a positive-definite symmetric bilinear form on each tangent plane. It determines lengths, angles, and areas on $S$ intrinsically — no reference to the ambient $\\mathbb{R}^3$ needed after $(E,F,G)$ are known as functions of $(u,v)$.</div>\n\n<p>Once you have $I$, the following are automatic:</p>\n<ul>\n  <li><strong>Length of a curve</strong> $\\gamma(t) = \\mathbf{x}(u(t), v(t))$ on $S$:\n  $$\\mathrm{length}(\\gamma) = \\int \\sqrt{E\\dot u^2 + 2F\\dot u\\dot v + G\\dot v^2}\\,dt.$$</li>\n  <li><strong>Angle</strong> between two tangent vectors $w_1, w_2 \\in T_pS$: $\\cos\\theta = I(w_1,w_2)/\\sqrt{I(w_1)I(w_2)}$.</li>\n  <li><strong>Area element</strong>: $dA = \\sqrt{EG - F^2}\\,du\\,dv$. Note $EG - F^2 = \\lVert \\mathbf{x}_u\\times\\mathbf{x}_v\\rVert^2$, so this matches the Euclidean area of the parallelogram spanned by $\\mathbf{x}_u, \\mathbf{x}_v$.</li>\n</ul>\n\n<p>Two surfaces $S_1, S_2$ are <strong>locally isometric</strong> at $p_1 \\in S_1$ and $p_2 \\in S_2$ if there exist charts $\\mathbf{x}_1$ of $S_1$ around $p_1$ and $\\mathbf{x}_2$ of $S_2$ around $p_2$ with the same first fundamental form (as functions of $(u,v)$). Equivalently, there is a local diffeomorphism $\\phi\\colon (S_1, p_1) \\to (S_2, p_2)$ preserving lengths of curves.</p>\n\n<p>Key examples of isometric surfaces:</p>\n<ul>\n  <li>Plane and cylinder. The cylinder $\\mathbf{x}(u,v) = (\\cos u, \\sin u, v)$ has $E = G = 1$ and $F = 0$ — the same first fundamental form as the flat plane. You can roll a piece of paper into a cylinder without stretching; this is why cylinders are <em>developable</em> surfaces.</li>\n  <li>Plane and cone. Cut a cone along a generator and unroll it; the first fundamental form in the rolled-out coordinates is flat.</li>\n  <li>Catenoid and helicoid. Two strikingly different-looking surfaces — one a surface of revolution, one a ruled surface — are in fact locally isometric (you can continuously deform one into the other through a family of isometric minimal surfaces).</li>\n  <li>Sphere and anything. The round sphere is <em>not</em> locally isometric to the plane — no flat map of the globe preserves distances. This fact is essentially Gauss's Theorema Egregium.</li>\n</ul>\n\n<p>Whenever you compute something on $S$ from $(E,F,G)$ alone, without referring to the embedding, that quantity is <strong>intrinsic</strong>. Length, angle, area, and (surprise!) Gaussian curvature are intrinsic. Mean curvature, principal curvatures, and the second fundamental form are not — they depend on how $S$ sits in $\\mathbb{R}^3$.</p>\n\n"
+          "html": "<section id=\"first\">\n<h2>4. Measuring on a surface</h2>\n<p>An ant walks on the surface along $x(u(t),v(t))$. Its velocity is $u'x_u+v'x_v$, and the square of its speed is</p>\n<p style=\"text-align:center\">$\\displaystyle E\\,u'^2+2F\\,u'v'+G\\,v'^2,\\qquad E=x_u\\cdot x_u,\\ \\ F=x_u\\cdot x_v,\\ \\ G=x_v\\cdot x_v .$</p>\n<p>This is called the <strong>first fundamental form</strong>. The three functions $E,F,G$ are all we need to compute lengths from a map. For the sphere we get $E=\\cos^2v$, $F=0$ and $G=1$. So one degree of longitude is worth only $\\cos v$ degrees at the latitude $v$. The figure shows the lengths of two paths, and the first length divided by the second (the quotient).</p>"
         },
         {
           "type": "raw",
@@ -193,20 +183,25 @@
         },
         {
           "type": "widget",
-          "slug": "diff-geom-fundamental-forms",
+          "slug": "bend-planes",
           "params": {
-            "widgetId": "w-dg-forms",
-            "title": "First and second fundamental forms",
-            "hint": "I is the metric, II the bending; K = det II / det I."
+            "widgetId": "w-gu-chart",
+            "title": "Half of the globe as a map",
+            "hint": "drag the two places; lengths on the sphere are given in degrees of a great circle",
+            "figure": "chart"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-dg-forms"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>So the straight line in the map is in general not the shortest path. This is why planes from Europe to America fly over the north.</p>\n<p>The form also gives angles and areas. A small rectangle with the sides $du$ and $dv$ in the map becomes a parallelogram on the surface with the area</p>\n<p style=\"text-align:center\">$\\displaystyle |x_u\\times x_v|\\,du\\,dv=\\sqrt{EG-F^2}\\,du\\,dv .$</p>\n<p>For the sphere this is $\\cos v\\,du\\,dv$, and the integral over the whole sphere is $2\\pi\\cdot2=4\\pi$.</p>\n<p>We call a property <strong>intrinsic</strong> if it depends only on $E,F,G$. Lengths, angles and areas are intrinsic. An ant can measure them without knowing the space around the surface.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -219,11 +214,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#john\">Convex geometry</a> · John's ellipsoid &amp; Banach–Mazur distance</div>\n    <div><a href=\"./differential-geometry.html#gauss\">Differential geometry</a> · Gauss map and shape operator</div>\n    <div><a href=\"./differential-geometry.html#geodesics\">Differential geometry</a> · Gaussian curvature and geodesics</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#gauss\">Differential geometry</a> · Gauss map and Gaussian curvature</div>\n    <div><a href=\"./differential-geometry.html#geodesics\">Differential geometry</a> · Geodesics on a surface</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -232,88 +231,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gauss\">\n<h2>5. The Gauss map and the second fundamental form</h2>\n<p>Orient the surface $S$ with a unit normal field $\\mathbf{n}\\colon S \\to S^2$. This is the <strong>Gauss map</strong>. It records how the tangent plane rotates in $\\mathbb{R}^3$ as you move over $S$. If $S$ is flat (a plane), $\\mathbf{n}$ is constant. If $S$ is a sphere of radius $R$, $\\mathbf{n}(p) = p/R$ — the Gauss map is an isomorphism (up to scale), hitting every direction on $S^2$ exactly once.</p>\n\n<p>Differentiating $\\mathbf{n}$ at $p$ gives a linear map $dN_p\\colon T_pS \\to T_{\\mathbf{n}(p)}S^2$. Since $T_{\\mathbf{n}(p)}S^2$ is the plane perpendicular to $\\mathbf{n}(p)$ — which is exactly $T_pS$ — we can view</p>\n<p style=\"text-align:center\">$dN_p\\colon T_pS \\to T_pS$,</p>\n<p>a linear operator on the tangent plane. It is called the <strong>Weingarten map</strong> or <strong>shape operator</strong> (some authors use $S_p = -dN_p$). The shape operator captures how the surface curves in its ambient space.</p>\n\n<p>The <strong>second fundamental form</strong> is the associated quadratic form</p>\n<p style=\"text-align:center\">$II_p(w) = -\\langle dN_p(w), w\\rangle = \\langle S_p(w), w\\rangle.$</p>\n<p>Equivalently, $II_p(w) = \\langle \\ddot\\gamma(0), \\mathbf{n}(p)\\rangle$ for any curve $\\gamma$ on $S$ with $\\gamma(0)=p$ and $\\dot\\gamma(0)=w$. It measures how much an arc on $S$ in the direction $w$ departs from its tangent plane.</p>\n\n<p>In local coordinates, writing $e = \\mathbf{x}_{uu}\\cdot \\mathbf{n}$, $f = \\mathbf{x}_{uv}\\cdot \\mathbf{n}$, $g = \\mathbf{x}_{vv}\\cdot \\mathbf{n}$,</p>\n<p style=\"text-align:center\">$II = e\\,du^2 + 2f\\,du\\,dv + g\\,dv^2$.</p>\n\n<p>The shape operator, in the basis $(\\mathbf{x}_u, \\mathbf{x}_v)$, has matrix</p>\n<p style=\"text-align:center\">$[S_p] = I^{-1}\\,II = \\begin{pmatrix} E & F \\\\ F & G \\end{pmatrix}^{-1} \\begin{pmatrix} e & f \\\\ f & g \\end{pmatrix}.$</p>\n\n<p>It is <em>self-adjoint</em> with respect to $I$, hence diagonalizable with real eigenvalues. The eigenvalues are the <strong>principal curvatures</strong> $k_1 \\ge k_2$; the eigenvectors are the <strong>principal directions</strong>. Two rotationally invariant quantities are the <strong>Gaussian curvature</strong> and <strong>mean curvature</strong>:</p>\n<div class=\"note\">\n$$K(p) = \\det S_p = k_1 k_2 = \\frac{eg - f^2}{EG - F^2}, \\qquad H(p) = \\tfrac{1}{2}\\tr S_p = \\tfrac{1}{2}(k_1 + k_2) = \\frac{eG - 2fF + gE}{2(EG - F^2)}.$$\n</div>\n\n<p>Classification of points by $K$:</p>\n<ul>\n  <li><strong>Elliptic:</strong> $K > 0$. Both principal curvatures have the same sign; the surface looks like a dome locally. Sphere, ellipsoid, convex region of a torus.</li>\n  <li><strong>Hyperbolic:</strong> $K < 0$. Principal curvatures have opposite signs; saddle shape. Saddle surface, inside of torus.</li>\n  <li><strong>Parabolic:</strong> $K = 0$ but not both $k_i = 0$. Flat in one direction, curved in the other. Cylinder, cone.</li>\n  <li><strong>Planar:</strong> $k_1 = k_2 = 0$. Plane.</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-gmap",
-            "title": "The Gauss map",
-            "hint": "drag to rotate · move the point · watch $\\mathbf{n}(p)$ on $S^2$",
-            "readoutId": "gm-out",
-            "bodyScript": "",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"gm-pick\">surface:</label>\n    <select id=\"gm-pick\">\n      <option value=\"sphere\" selected>sphere</option>\n      <option value=\"cylinder\">cylinder</option>\n      <option value=\"torus\">torus</option>\n      <option value=\"saddle\">saddle z = x²−y²</option>\n      <option value=\"hyp\">hyperboloid (1-sheet)</option>\n      <option value=\"pseudo\">pseudosphere</option>\n    </select>\n    <label for=\"gm-u\">u:</label>\n    <input type=\"range\" id=\"gm-u\" min=\"0\" max=\"1000\" value=\"500\" step=\"1\">\n    <label for=\"gm-v\">v:</label>\n    <input type=\"range\" id=\"gm-v\" min=\"0\" max=\"1000\" value=\"500\" step=\"1\">\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"gm-svg\" viewBox=\"-340 -200 680 400\" width=\"100%\" style=\"max-width:720px;height:auto\"><title>The Gauss map</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "gm-out"
-              }
-            ]
-          }
+          "html": "<section id=\"gauss\">\n<h2>5. How a surface bends</h2>\n<p>Now we look from outside. At a point $p$ we choose a <strong>unit normal</strong> $n$, a vector of length $1$ perpendicular to the tangent plane. We cut the surface with a plane that contains $n$ and a direction $w$ of the tangent plane. The cut is a curve, and it has a curvature at $p$. We count it as positive if the curve bends towards $n$. It is called the <strong>normal curvature</strong> in the direction $w$.</p>\n<p>How does it depend on the direction? Euler found in 1760 that there are always two perpendicular directions with the smallest and the largest value. These values $\\kappa_1$ and $\\kappa_2$ are the <strong>principal curvatures</strong>. For a direction with the angle $\\theta$ to the first one the curvature is</p>\n<p style=\"text-align:center\">$\\displaystyle \\kappa_1\\cos^2\\theta+\\kappa_2\\sin^2\\theta .$</p>\n<p>The product of the two is the <strong>Gaussian curvature</strong> $K=\\kappa_1\\kappa_2$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Two qualitative behaviours stand out in the widget. For the <em>sphere</em> the Gauss map is a diffeomorphism onto $S^2$: as $p$ runs over $S^2_R$, $\\mathbf{n}(p)$ runs over $S^2$ exactly once. The <em>degree</em> of the Gauss map is $+1$. For a <em>saddle</em>, moving $p$ around a loop near the origin produces an image on $S^2$ that winds backwards — the Gauss map has negative Jacobian, which is exactly $K < 0$. For the <em>cylinder</em>, $\\mathbf{n}$ stays on the equator of $S^2$; the image is one-dimensional, and $K = 0$ everywhere.</p>\n\n<p>More quantitatively: the Jacobian of the Gauss map at $p$ equals $K(p)$ in absolute value, with sign matching the orientation behaviour. This identifies Gaussian curvature as a local measure of \"how much $\\mathbf{n}$ spreads on $S^2$\" per unit area on $S$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "bend-planes",
           "params": {
-            "widgetId": "w-khm",
-            "title": "Gaussian curvature heatmap",
-            "hint": "drag to rotate · green: $K > 0$ · pink: $K < 0$ · white: $K = 0$",
-            "readoutId": "kh-out",
-            "bodyScript": "",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"kh-pick\">surface:</label>\n    <select id=\"kh-pick\">\n      <option value=\"sphere\">sphere (K = 1/R², uniform green)</option>\n      <option value=\"plane\">plane (K = 0, uniform white)</option>\n      <option value=\"cylinder\">cylinder (K = 0, uniform white)</option>\n      <option value=\"torus\" selected>torus (mixed — striped)</option>\n      <option value=\"saddle\">saddle (K &lt; 0 at origin)</option>\n      <option value=\"hyp\">hyperboloid (K &lt; 0)</option>\n      <option value=\"pseudo\">pseudosphere (K = −1, uniform pink)</option>\n      <option value=\"ellipsoid\">ellipsoid</option>\n    </select>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"kh-svg\" viewBox=\"-240 -180 480 360\" width=\"100%\" style=\"max-width:640px;height:auto\"><title>Gaussian curvature heatmap</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "kh-out"
-              }
-            ]
-          }
-        },
-        {
-          "type": "widget",
-          "slug": "eigenvector-explorer-2d",
-          "params": {
-            "widgetId": "w-shape-eig",
-            "svgId": "shape-eig-svg",
-            "outputId": "shape-eig-out",
-            "title": "Principal directions: drag a tangent direction to find the eigenvectors of the shape operator",
-            "hint": "the shape operator $S$ at a surface point is a symmetric $2\\times2$ map of the tangent plane. Drag the cyan unit vector $v$: its image $Sv$ (pink) generally points elsewhere, but at two special <strong>principal directions</strong> $Sv$ is parallel to $v$ — those are the <strong>eigenvectors</strong>, and the eigenvalues are the <strong>principal curvatures</strong> $\\kappa_1,\\kappa_2$. Their product is the Gaussian curvature $K = \\det S = \\kappa_1\\kappa_2$ and their average is the mean curvature. Because $S$ is symmetric, the two principal directions are always orthogonal.",
-            "svgTitle": "Drag a tangent direction; where Sv is parallel to v are the principal directions (eigenvectors of the shape operator), with eigenvalues the principal curvatures.",
-            "viewBox": "0 0 520 520",
-            "svgWidth": 520,
-            "svgHeight": 520,
-            "range": 2.6,
-            "matrix": [
-              [
-                1.6,
-                0.5
-              ],
-              [
-                0.5,
-                0.7
-              ]
-            ],
-            "initialAngleDeg": 65,
-            "eigenLabel": "principal curvature"
+            "widgetId": "w-gu-normal",
+            "title": "Cut in every direction",
+            "hint": "left: green directions bend up, pink ones bend down; right: the cut in the yellow direction",
+            "figure": "normal",
+            "controls": "<div class=\"row\"><label for=\"gu-p\">$\\kappa_1$</label><input id=\"gu-p\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The first principal curvature\"><span id=\"gu-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gu-q\">$\\kappa_2$</label><input id=\"gu-q\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The second principal curvature\"><span id=\"gu-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gu-w\">$\\theta$</label><input id=\"gu-w\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The angle of the direction\"><span id=\"gu-w-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -321,16 +253,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-shape-eig"
+          "type": "raw",
+          "html": "<p>If we replace $n$ by $-n$, both principal curvatures change their sign, but $K$ does not. We have $K\\gt0$ for a sphere or an egg, $K\\lt0$ for a saddle, and $K=0$ for a tube, a cone and a plane. The mean value $H=\\frac{\\kappa_1+\\kappa_2}2$ is called the <strong>mean curvature</strong>. Soap films have $H=0$.</p>\n<p><strong>Where does the formula of Euler come from?</strong> The normal is a map $n$ from the surface to the unit sphere, the <strong>Gauss map</strong>. If we walk in the direction $w$, the normal changes by $dn(w)$, and this is again a tangent vector. The linear map $-dn$ of the tangent plane is symmetric: $dn(a)\\cdot b=a\\cdot dn(b)$. For from $n\\cdot x_u=0$ we get $dn(x_u)\\cdot x_v=-n\\cdot x_{uv}$, and this does not change if we exchange $u$ and $v$. The normal curvature in the direction of a unit vector $w$ is $-dn(w)\\cdot w$. A symmetric linear map has perpendicular eigenvectors, and $\\kappa_1,\\kappa_2$ are its eigenvalues. $\\square$</p>\n<p>So $K=\\det(-dn)=\\det(dn)$. This gives another picture: the Gauss map sends a small piece of the surface to a piece of the sphere, and $|K|$ is the quotient of the two areas. For a sphere of radius $R$ we have $n(p)=\\frac pR$, so $K=\\frac1{R^2}$.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -343,11 +271,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#gaussbonnet\">Differential geometry</a> · Gauss–Bonnet theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#john\">Convex geometry</a> · John's ellipsoid &amp; Banach–Mazur distance</div>\n    <div><a href=\"./differential-geometry.html#egregium\">Differential geometry</a> · Theorema Egregium</div>\n    <div><a href=\"./differential-geometry.html#gaussbonnet\">Differential geometry</a> · Triangles and holonomy</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n</section>\n\n<script>\n/* ========================== §5 Gauss map ========================== */\n(function(){\n  const svg = $('#gm-svg'), pick = $('#gm-pick'),\n        uS = $('#gm-u'), vS = $('#gm-v'), out = $('#gm-out');\n\n  // Each surface returns {point, n, uMin, uMax, vMin, vMax, paramLines, label}\n  const SURF = {\n    sphere: {\n      uMin:0.1, uMax:Math.PI-0.1, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => [Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), Math.cos(u)],\n      n: (u,v) => [Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), Math.cos(u)],\n      label:'unit sphere'\n    },\n    cylinder: {\n      uMin:0, uMax:2*Math.PI, vMin:-1.2, vMax:1.2,\n      x: (u,v) => [Math.cos(u), Math.sin(u), v],\n      n: (u,v) => [Math.cos(u), Math.sin(u), 0],\n      label:'cylinder'\n    },\n    torus: {\n      uMin:0, uMax:2*Math.PI, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => { const R=1.0, r=0.35;\n        return [(R+r*Math.cos(v))*Math.cos(u), (R+r*Math.cos(v))*Math.sin(u), r*Math.sin(v)];},\n      n: (u,v) => [Math.cos(v)*Math.cos(u), Math.cos(v)*Math.sin(u), Math.sin(v)],\n      label:'torus'\n    },\n    saddle: {\n      uMin:-1.0, uMax:1.0, vMin:-1.0, vMax:1.0,\n      x: (u,v) => [u, v, u*u - v*v],\n      n: (u,v) => { const nn=[-2*u, 2*v, 1]; const L=vlen(nn); return nn.map(c=>c/L); },\n      label:'saddle z = x² − y²'\n    },\n    hyp: {\n      uMin:-1.0, uMax:1.0, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => [Math.cosh(u)*Math.cos(v), Math.cosh(u)*Math.sin(v), Math.sinh(u)],\n      n: (u,v) => {\n        const xu = [Math.sinh(u)*Math.cos(v), Math.sinh(u)*Math.sin(v), Math.cosh(u)];\n        const xv = [-Math.cosh(u)*Math.sin(v), Math.cosh(u)*Math.cos(v), 0];\n        const nn = vcross(xu,xv); return vnorm(nn);\n      },\n      label:'hyperboloid of one sheet'\n    },\n    pseudo: {\n      uMin:0.3, uMax:2.2, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => { const s=1/Math.cosh(u); return [s*Math.cos(v), s*Math.sin(v), u - Math.tanh(u)]; },\n      n: (u,v) => {\n        const s=1/Math.cosh(u);\n        const th=Math.tanh(u);\n        const xu = [-s*th*Math.cos(v), -s*th*Math.sin(v), 1 - 1/Math.pow(Math.cosh(u),2)];\n        const xv = [-s*Math.sin(v), s*Math.cos(v), 0];\n        const nn = vcross(xu,xv); return vnorm(nn);\n      },\n      label:'pseudosphere'\n    }\n  };\n\n  function draw(){\n    svg.innerHTML='';\n    const key = pick.value; const S = SURF[key];\n    const u = S.uMin + (S.uMax-S.uMin)*(+uS.value/1000);\n    const v = S.vMin + (S.vMax-S.vMin)*(+vS.value/1000);\n\n    // left half: surface with wireframe — view angles come from the drag state\n    const yaw = view.yaw, pitch = view.pitch;\n    // decimate mesh while dragging for responsiveness\n    const NU = view.dragging ? 11 : 22;\n    const NV = view.dragging ? 15 : 30;\n    const verts = [];\n    for(let i=0;i<=NU;i++){\n      const row = [];\n      for(let j=0;j<=NV;j++){\n        const uu = S.uMin + (S.uMax-S.uMin)*i/NU;\n        const vv = S.vMin + (S.vMax-S.vMin)*j/NV;\n        const P = S.x(uu,vv);\n        const pp = proj3(P, yaw, pitch);\n        row.push({P, pp, u:uu, v:vv});\n      }\n      verts.push(row);\n    }\n    // bbox\n    let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;\n    for(const row of verts) for(const {pp} of row){\n      xmin=Math.min(xmin,pp[0]); xmax=Math.max(xmax,pp[0]);\n      ymin=Math.min(ymin,pp[1]); ymax=Math.max(ymax,pp[1]);\n    }\n    const leftCx = -170, leftCy = 0;\n    const pad=0.15;\n    xmin-=pad;xmax+=pad;ymin-=pad;ymax+=pad;\n    const scale = Math.min(280/(xmax-xmin), 330/(ymax-ymin));\n    const sx = x => leftCx + (x - (xmin+xmax)/2)*scale;\n    const sy = y => leftCy - (y - (ymin+ymax)/2)*scale;\n\n    // Build quads with average depth for painter's algorithm\n    const quads = [];\n    for(let i=0;i<NU;i++) for(let j=0;j<NV;j++){\n      const a = verts[i][j], b = verts[i+1][j], c = verts[i+1][j+1], d = verts[i][j+1];\n      const zavg = (a.pp[2]+b.pp[2]+c.pp[2]+d.pp[2])/4;\n      // face normal using cross of diagonals in 3D\n      const v1 = vsub(c.P, a.P), v2 = vsub(d.P, b.P);\n      const nn = vnorm(vcross(v1,v2));\n      const light = vnorm([0.4,0.3,0.8]);\n      const sh = Math.max(0.15, vdot(nn, light));\n      quads.push({a,b,c,d,zavg,sh});\n    }\n    quads.sort((x,y)=>x.zavg - y.zavg);\n    for(const q of quads){\n      const col = Math.round(80 + 120*q.sh);\n      const pts = [q.a.pp, q.b.pp, q.c.pp, q.d.pp].map(p=>sx(p[0])+','+sy(p[1])).join(' ');\n      svg.appendChild(SVG('polygon',{\n        points:pts, fill:`rgb(${col-30},${col-10},${col+30})`,\n        stroke:'var(--line)','stroke-width':0.35,'stroke-opacity':0.4\n      }));\n    }\n    // surface label\n    const lt = SVG('text',{x:leftCx, y:sy(ymax)-8, 'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    lt.textContent = S.label; svg.appendChild(lt);\n\n    // current point on surface\n    const Pcur = S.x(u,v);\n    const ppcur = proj3(Pcur, yaw, pitch);\n    svg.appendChild(SVG('circle',{cx:sx(ppcur[0]), cy:sy(ppcur[1]), r:5, fill:'var(--ink)', stroke:'#111','stroke-width':1.5}));\n    // normal at p projected\n    const nn = S.n(u,v);\n    const pEnd = proj3(vadd(Pcur, vscl(nn, 0.5)), yaw, pitch);\n    drawArrow(svg, [sx(ppcur[0]),sy(ppcur[1])], [sx(pEnd[0]),sy(pEnd[1])],\n      {color:'var(--blue)', markerId:'gm-n', width:2, pad2:5});\n\n    // RIGHT half: the unit sphere S²\n    const rightCx = 170, rightCy = 0, R = 120;\n    // background circle\n    svg.appendChild(SVG('circle',{cx:rightCx, cy:rightCy, r:R, fill:'var(--bg)',stroke:'var(--line)','stroke-width':1}));\n    // latitude lines (5)\n    for(let k=-2;k<=2;k++){\n      const lat = k*Math.PI/6;\n      let d='';\n      for(let j=0;j<=40;j++){\n        const lon = -Math.PI + 2*Math.PI*j/40;\n        const P=[Math.cos(lat)*Math.cos(lon), Math.cos(lat)*Math.sin(lon), Math.sin(lat)];\n        const pp = proj3(P, yaw, pitch);\n        d += (j===0?'M':'L') + (rightCx + pp[0]*R) + ' ' + (rightCy - pp[1]*R) + ' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--line)','stroke-width':0.7}));\n    }\n    // longitude lines (6)\n    for(let k=0;k<6;k++){\n      const lon = k*Math.PI/3;\n      let d='';\n      for(let j=0;j<=40;j++){\n        const lat = -Math.PI/2 + Math.PI*j/40;\n        const P=[Math.cos(lat)*Math.cos(lon), Math.cos(lat)*Math.sin(lon), Math.sin(lat)];\n        const pp = proj3(P, yaw, pitch);\n        d += (j===0?'M':'L') + (rightCx + pp[0]*R) + ' ' + (rightCy - pp[1]*R) + ' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--line)','stroke-width':0.7}));\n    }\n    // n(p) on sphere\n    const ppN = proj3(nn, yaw, pitch);\n    const isFront = ppN[2] > 0;\n    svg.appendChild(SVG('circle',{cx:rightCx + ppN[0]*R, cy:rightCy - ppN[1]*R, r:6,\n      fill:isFront?'var(--blue)':'color-mix(in srgb, var(--mute) 35%, transparent)', stroke:'var(--ink)','stroke-width':1.3, opacity:isFront?1:0.55}));\n\n    // image of a small neighborhood: trace n along a short u-v arc\n    let d2='';\n    const Nsamples = 40;\n    for(let k=0;k<=Nsamples;k++){\n      const dd = (k/Nsamples - 0.5);\n      const du = 0.25*(S.uMax-S.uMin)/Math.PI;\n      const nn2 = S.n(u + Math.cos(2*Math.PI*k/Nsamples)*du, v + Math.sin(2*Math.PI*k/Nsamples)*du);\n      const pp2 = proj3(nn2, yaw, pitch);\n      d2 += (k===0?'M':'L') + (rightCx + pp2[0]*R) + ' ' + (rightCy - pp2[1]*R) + ' ';\n    }\n    svg.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--violet)','stroke-width':1.5,'stroke-opacity':0.85}));\n\n    const lt2 = SVG('text',{x:rightCx, y:rightCy - R - 8, 'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    lt2.textContent = 'S² — unit normal image';\n    svg.appendChild(lt2);\n\n    out.textContent =\n      `surface: ${S.label}\\n` +\n      `(u,v) = (${u.toFixed(3)}, ${v.toFixed(3)})\\n` +\n      `p = (${Pcur.map(x=>x.toFixed(3)).join(', ')})\\n` +\n      `n(p) = (${nn.map(x=>x.toFixed(3)).join(', ')})\\n` +\n      `The violet loop on S² is the image of a small (u,v)-disk around p under the Gauss map.\\n` +\n      `yaw ${yaw.toFixed(2)} · pitch ${pitch.toFixed(2)} — drag to rotate`;\n  }\n  const view = make3DDraggable(svg, draw, { yaw: 0.75, pitch: 0.55 });\n  pick.addEventListener('change',draw);\n  uS.addEventListener('input',draw);\n  vS.addEventListener('input',draw);\n  draw();\n})();\n\n/* ========================== §5 Curvature heatmap ========================== */\n(function(){\n  const svg = $('#kh-svg'), pick = $('#kh-pick'), out = $('#kh-out');\n  const SURF = {\n    sphere: {\n      uMin:0.05, uMax:Math.PI-0.05, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => [Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), Math.cos(u)],\n      K: (u,v) => 1,\n      label:'sphere: K = 1/R² = 1 (R=1)'\n    },\n    plane: {\n      uMin:-1, uMax:1, vMin:-1, vMax:1,\n      x: (u,v) => [u, v, 0],\n      K: (u,v) => 0,\n      label:'plane: K = 0'\n    },\n    cylinder: {\n      uMin:0, uMax:2*Math.PI, vMin:-1.2, vMax:1.2,\n      x: (u,v) => [Math.cos(u), Math.sin(u), v],\n      K: (u,v) => 0,\n      label:'cylinder: K = 0 (developable)'\n    },\n    torus: {\n      uMin:0, uMax:2*Math.PI, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => { const R=1, r=0.4;\n        return [(R+r*Math.cos(v))*Math.cos(u), (R+r*Math.cos(v))*Math.sin(u), r*Math.sin(v)];},\n      K: (u,v) => {\n        const R=1, r=0.4;\n        return Math.cos(v)/(r*(R+r*Math.cos(v)));\n      },\n      label:'torus: K = cos v / (r(R+r cos v)) — mixed sign'\n    },\n    saddle: {\n      uMin:-1, uMax:1, vMin:-1, vMax:1,\n      x: (u,v) => [u, v, u*u - v*v],\n      K: (u,v) => -4/Math.pow(1 + 4*u*u + 4*v*v, 2),\n      label:'saddle z = x² − y²: K < 0'\n    },\n    hyp: {\n      uMin:-1, uMax:1, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => [Math.cosh(u)*Math.cos(v), Math.cosh(u)*Math.sin(v), Math.sinh(u)],\n      K: (u,v) => -1/Math.pow(Math.cosh(2*u), 2),\n      label:'hyperboloid (1-sheet): K < 0'\n    },\n    pseudo: {\n      uMin:0.4, uMax:2.0, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => { const s=1/Math.cosh(u); return [s*Math.cos(v), s*Math.sin(v), u - Math.tanh(u)]; },\n      K: (u,v) => -1,\n      label:'pseudosphere: K = −1 identically'\n    },\n    ellipsoid: {\n      uMin:0.05, uMax:Math.PI-0.05, vMin:0, vMax:2*Math.PI,\n      x: (u,v) => [1.5*Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), 0.7*Math.cos(u)],\n      K: (u,v) => {\n        const a=1.5, b=1, c=0.7;\n        const s=Math.sin(u), cu=Math.cos(u);\n        const num = a*a*b*b*c*c;\n        const den = Math.pow(a*a*b*b*cu*cu + c*c*(b*b*Math.cos(v)*Math.cos(v) + a*a*Math.sin(v)*Math.sin(v))*s*s, 2);\n        return num/den;\n      },\n      label:'ellipsoid: K > 0 everywhere, non-constant'\n    }\n  };\n\n  function draw(){\n    svg.innerHTML='';\n    const key = pick.value; const S = SURF[key];\n    // decimate mesh during drag for responsiveness; full mesh at rest\n    const NU = view.dragging ? 14 : 28;\n    const NV = view.dragging ? 20 : 40;\n    const verts = [];\n    for(let i=0;i<=NU;i++){\n      const row=[];\n      for(let j=0;j<=NV;j++){\n        const uu = S.uMin + (S.uMax-S.uMin)*i/NU;\n        const vv = S.vMin + (S.vMax-S.vMin)*j/NV;\n        const P = S.x(uu,vv);\n        const pp = proj3(P, view.yaw, view.pitch);\n        row.push({P,pp,u:uu,v:vv,K:S.K(uu,vv)});\n      }\n      verts.push(row);\n    }\n    // bbox\n    let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;\n    for(const row of verts) for(const {pp} of row){\n      xmin=Math.min(xmin,pp[0]); xmax=Math.max(xmax,pp[0]);\n      ymin=Math.min(ymin,pp[1]); ymax=Math.max(ymax,pp[1]);\n    }\n    const pad=0.15; xmin-=pad;xmax+=pad;ymin-=pad;ymax+=pad;\n    const scale = Math.min(420/(xmax-xmin), 320/(ymax-ymin));\n    const sx = x => (x - (xmin+xmax)/2)*scale;\n    const sy = y => -(y - (ymin+ymax)/2)*scale;\n\n    // normalize K range\n    let Kabs = 0;\n    for(const row of verts) for(const {K} of row) if(isFinite(K)) Kabs = Math.max(Kabs, Math.abs(K));\n    if(Kabs<1e-6) Kabs = 1;\n\n    const quads=[];\n    for(let i=0;i<NU;i++) for(let j=0;j<NV;j++){\n      const a=verts[i][j], b=verts[i+1][j], c=verts[i+1][j+1], d=verts[i][j+1];\n      const zavg=(a.pp[2]+b.pp[2]+c.pp[2]+d.pp[2])/4;\n      const Kavg=(a.K+b.K+c.K+d.K)/4;\n      quads.push({a,b,c,d,zavg,Kavg});\n    }\n    quads.sort((x,y)=>x.zavg-y.zavg);\n    for(const q of quads){\n      const pts=[q.a.pp,q.b.pp,q.c.pp,q.d.pp].map(p=>sx(p[0])+','+sy(p[1])).join(' ');\n      svg.appendChild(SVG('polygon',{\n        points:pts, fill:curvColor(q.Kavg/Kabs),\n        stroke:'var(--line)','stroke-width':0.3,'stroke-opacity':0.5\n      }));\n    }\n    // legend — anchored in the viewBox bottom-left, not in data coords\n    const lg = SVG('g',{transform:'translate(-230,155)'});\n    const grad = `linearGradient-kh-${Math.random().toString(36).slice(2,6)}`;\n    const defs = SVG('defs');\n    const lgrad = SVG('linearGradient',{id:grad, x1:0,y1:0,x2:1,y2:0});\n    lgrad.appendChild(SVG('stop',{offset:'0%','stop-color':curvColor(-1)}));\n    lgrad.appendChild(SVG('stop',{offset:'50%','stop-color':curvColor(0)}));\n    lgrad.appendChild(SVG('stop',{offset:'100%','stop-color':curvColor(1)}));\n    defs.appendChild(lgrad); svg.appendChild(defs);\n    lg.appendChild(SVG('rect',{x:0,y:0,width:120,height:10,fill:`url(#${grad})`,stroke:'var(--line)'}));\n    const t1 = SVG('text',{x:0,y:24,'font-size':10,fill:'var(--mute)'});   t1.textContent = 'K < 0';\n    const t2 = SVG('text',{x:120,y:24,'text-anchor':'end','font-size':10,fill:'var(--mute)'}); t2.textContent = 'K > 0';\n    const t3 = SVG('text',{x:60,y:24,'text-anchor':'middle','font-size':10,fill:'var(--mute)'}); t3.textContent = 'K = 0';\n    lg.appendChild(t1); lg.appendChild(t2); lg.appendChild(t3);\n    svg.appendChild(lg);\n\n    out.textContent = `${S.label}\\nmax |K| on the mesh: ${Kabs.toFixed(4)}\\nyaw ${view.yaw.toFixed(2)} · pitch ${view.pitch.toFixed(2)} — drag to rotate`;\n  }\n  const view = make3DDraggable(svg, draw, { yaw: 0.75, pitch: 0.55 });\n  pick.addEventListener('change',draw);\n  draw();\n})();\n</script>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -356,59 +288,51 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"egregium\">\n<h2>6. Gauss's <em>Theorema Egregium</em></h2>\n<p>The shape operator, the second fundamental form, the principal curvatures, and even the mean curvature $H$ all depend on how $S$ is embedded in $\\mathbb{R}^3$. If you bend an infinite cylinder — wrap a piece of paper around it — the second fundamental form changes (the mean curvature of the flat sheet is zero, but it's nonzero on the cylinder). These are <em>extrinsic</em> invariants.</p>\n\n<p>What Gauss discovered, to his own astonishment:</p>\n<div class=\"ok\"><strong>Theorema Egregium.</strong> The Gaussian curvature $K$ depends only on the first fundamental form $I$, not on the embedding. That is, $K$ is an <em>intrinsic</em> invariant of the surface.</div>\n\n<p>Formally: any local isometry preserves $K$. If you can deform $S_1$ to $S_2$ without stretching or tearing — without changing the induced metric — then their Gaussian curvature functions match up point by point.</p>\n\n<p>This is the reason no flat map of the Earth can be distance-preserving: $K = 1/R^2 > 0$ on the sphere and $K = 0$ on any flat sheet of paper, so no local isometry exists. All world maps must distort either distances or angles (or both). Mercator preserves angles (conformal) at the cost of area; equal-area projections distort angles.</p>\n\n<h3>Why it's \"extraordinary\"</h3>\n<p>The intrinsic side of the first fundamental form speaks in terms of $(E, F, G)$ and derivatives of these functions. The extrinsic shape operator speaks in terms of $(e, f, g)$ — the second derivatives of the parametrization <em>in the normal direction</em>. There is no obvious reason the product $k_1 k_2$, built from $(e,f,g)$, should be expressible in terms of $(E,F,G)$ alone. The <strong>Brioschi formula</strong> makes it explicit (one version of many):</p>\n\n<div class=\"note\"><strong>Brioschi.</strong> For $F = 0$ (orthogonal coordinates),\n$$K = \\frac{-1}{2\\sqrt{EG}}\\left(\\frac{\\partial}{\\partial u}\\frac{G_u}{\\sqrt{EG}} + \\frac{\\partial}{\\partial v}\\frac{E_v}{\\sqrt{EG}}\\right).$$\nOnly $(E,G)$ and their derivatives appear on the right — no $(e,f,g)$.</div>\n\n<p>A second formulation, via the <strong>Christoffel symbols</strong> $\\Gamma^k_{ij}$ (which themselves only depend on $I$), gives</p>\n<p style=\"text-align:center\">$K = R_{1212}/(EG - F^2)$,</p>\n<p>where $R_{ijkl}$ is the Riemann curvature tensor built from $\\Gamma$. The equation $K = R_{1212}/(EG-F^2)$ in two dimensions foreshadows the structure we will see in general Riemannian geometry (§10): curvature is always derivable from the metric, via the Levi-Civita connection.</p>\n\n<h3>The infinitesimal-triangle intuition</h3>\n<p>Here is the cleanest intuition for why $K$ is intrinsic. Consider a small geodesic triangle on $S$ with interior angles $\\alpha, \\beta, \\gamma$. The <strong>angle defect</strong> — the amount by which $\\alpha + \\beta + \\gamma$ fails to equal $\\pi$ — equals the integral of $K$ over the triangle:</p>\n<p style=\"text-align:center\">$\\alpha + \\beta + \\gamma - \\pi = \\displaystyle\\int_\\triangle K\\,dA.$</p>\n<p>But \"the angles in a geodesic triangle\" depends only on distances and angles — things $I$ sees. So the angle defect is intrinsic. Dividing by area and shrinking the triangle shows $K$ is intrinsic.</p>\n\n<p>Concretely: a spherical triangle with three right angles (one vertex at the pole, two on the equator at 90° longitude apart) has $\\alpha + \\beta + \\gamma = 3\\pi/2 > \\pi$. The extra $\\pi/2$ equals $\\int K\\,dA = (1/R^2)\\cdot(R^2\\cdot\\pi/2) = \\pi/2$ — area $R^2\\pi/2$ is one-eighth of the total sphere area $4\\pi R^2$. Check.</p>\n\n<p>On a hyperbolic surface ($K < 0$), triangle angles add to <em>less</em> than $\\pi$; you get an angle <em>deficit</em>. On the pseudosphere ($K = -1$), a triangle of area $A$ has angle deficit exactly $A$.</p>\n\n"
+          "html": "<section id=\"egregium\">\n<h2>6. What the ant can notice</h2>\n<p>Take a sheet of paper and bend it, without stretching. In space it changes its shape. The principal curvature $\\kappa_1$ across the tube grows. But the other one, along the tube, remains $0$. What does the ant on the paper notice?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-defect",
-          "slug": "surface-viewer",
+          "slug": "bend-planes",
           "params": {
-            "interaction": "standard",
-            "widgetId": "w-defect",
-            "svgId": "df-svg",
-            "title": "Angular defect on the unit sphere",
-            "hint": "two sliders shape a geodesic triangle · drag canvas to rotate · excess = area",
-            "viewBox": "-240 -180 480 360",
-            "svgWidth": "100%",
-            "svgStyle": "max-width:640px;height:auto",
-            "outputId": "df-out",
-            "controls": [
-              {
-                "kind": "slider",
-                "id": "df-lat",
-                "label": "latitude of B, C:",
-                "min": 50,
-                "max": 1500,
-                "step": 5,
-                "init": 700
-              },
-              {
-                "kind": "slider",
-                "id": "df-del",
-                "label": "longitude spread Δ:",
-                "min": 20,
-                "max": 625,
-                "step": 5,
-                "init": 310
-              }
-            ],
-            "initialYaw": 0.5,
-            "initialPitch": 0.45,
-            "sectionComment": "====================== §6 Needham angular-defect triangle =====================",
-            "bodyScript": "  const svg = $('#df-svg'), latS = $('#df-lat'), delS = $('#df-del'), out = $('#df-out');\n\n  // Interior angle of spherical triangle at vertex A, given unit-vector vertices A,B,C.\n  // Tangent to great-circle from A toward B is (B − (A·B)A); interior angle is angle between\n  // that and tangent toward C.\n  function angleAt(A, B, C){\n    const ab = vdot(A,B), ac = vdot(A,C);\n    const tB = vnorm(vsub(B, vscl(A, ab)));\n    const tC = vnorm(vsub(C, vscl(A, ac)));\n    return Math.acos(Math.max(-1, Math.min(1, vdot(tB, tC))));\n  }\n  // Van Oosterom–Strackee: tan(E/2) = |A·(B×C)| / (1 + A·B + B·C + C·A)\n  function excess(A, B, C){\n    const num = Math.abs(vdot(A, vcross(B, C)));\n    const den = 1 + vdot(A,B) + vdot(B,C) + vdot(C,A);\n    return 2 * Math.atan2(num, den);\n  }\n\n  function greatArc(P, Q, n=40){\n    // parametrize geodesic between unit vectors P and Q: (sin((1−t)ω)P + sin(tω)Q)/sin(ω)\n    const om = Math.acos(Math.max(-1, Math.min(1, vdot(P,Q))));\n    const s = Math.sin(om) || 1;\n    const pts = [];\n    for(let i=0;i<=n;i++){\n      const t = i/n;\n      pts.push(vadd(vscl(P, Math.sin((1-t)*om)/s), vscl(Q, Math.sin(t*om)/s)));\n    }\n    return pts;\n  }\n\n  function draw(){\n    svg.innerHTML = '';\n    const yaw = view.yaw, pitch = view.pitch;\n    const R = 130;\n\n    // vertices\n    const A = [0, 0, 1];  // north pole\n    const lat = +latS.value/1000;           // polar angle (0 = pole)\n    const del = +delS.value/100;            // longitude spread\n    const B = [Math.sin(lat)*Math.cos(-del/2), Math.sin(lat)*Math.sin(-del/2), Math.cos(lat)];\n    const C = [Math.sin(lat)*Math.cos( del/2), Math.sin(lat)*Math.sin( del/2), Math.cos(lat)];\n\n    // sphere wireframe (decimated during drag)\n    const Nw = view.dragging ? 30 : 60;\n    for(let k=-4;k<=4;k++){\n      const L = k*Math.PI/10;\n      let d='';\n      for(let j=0;j<=Nw;j++){\n        const lon = -Math.PI + 2*Math.PI*j/Nw;\n        const P=[Math.cos(L)*Math.cos(lon), Math.cos(L)*Math.sin(lon), Math.sin(L)];\n        const pp = proj3(P, yaw, pitch);\n        d += (j===0?'M':'L') + pp[0]*R + ' ' + (-pp[1]*R) + ' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--line)','stroke-width':0.6}));\n    }\n    for(let k=0;k<12;k++){\n      const lon = k*Math.PI/6;\n      let d='';\n      for(let j=0;j<=Nw;j++){\n        const lat2 = -Math.PI/2 + Math.PI*j/Nw;\n        const P=[Math.cos(lat2)*Math.cos(lon), Math.cos(lat2)*Math.sin(lon), Math.sin(lat2)];\n        const pp = proj3(P, yaw, pitch);\n        d += (j===0?'M':'L') + pp[0]*R + ' ' + (-pp[1]*R) + ' ';\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--line)','stroke-width':0.5}));\n    }\n    svg.appendChild(SVG('circle',{cx:0,cy:0,r:R,fill:'none',stroke:'var(--line)','stroke-width':1}));\n\n    // three great-circle arcs\n    const arcs = [greatArc(A,B), greatArc(B,C), greatArc(C,A)];\n    const toScreen = P => { const pp = proj3(P, yaw, pitch); return [pp[0]*R, -pp[1]*R]; };\n\n    // translucent fill (polygon approximation of the spherical triangle)\n    const fillPts = [\n      ...greatArc(A,B,20),\n      ...greatArc(B,C,20).slice(1),\n      ...greatArc(C,A,20).slice(1)\n    ].map(toScreen).map(p => p.join(',')).join(' ');\n    svg.appendChild(SVG('polygon',{points:fillPts, fill:'color-mix(in srgb, var(--yellow) 22%, transparent)', stroke:'none'}));\n\n    for(const arc of arcs){\n      let d='';\n      arc.forEach((P,i)=>{\n        const [x,y] = toScreen(P);\n        d += (i===0?'M':'L') + x + ' ' + y + ' ';\n      });\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    }\n\n    // vertex markers + labels\n    const labels = [['A', A, 'var(--yellow)'], ['B', B, 'var(--pink)'], ['C', C, 'var(--cyan)']];\n    for(const [name, P, col] of labels){\n      const [x,y] = toScreen(P);\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:5,fill:col,stroke:'#111','stroke-width':1.2}));\n      const t = SVG('text',{x:x+8, y:y-6, 'font-size':14, fill:col, 'font-weight':600}); t.textContent = name;\n      svg.appendChild(t);\n    }\n\n    // interior angles\n    const a = angleAt(A, B, C);\n    const b = angleAt(B, A, C);\n    const c = angleAt(C, A, B);\n    const sum = a + b + c;\n    const E = excess(A, B, C);     // = area on unit sphere\n    const sumFromExcess = Math.PI + E;\n\n    const deg = r => (r*180/Math.PI).toFixed(2)+'°';\n    out.textContent =\n      `angle at A = ${deg(a)}\\n` +\n      `angle at B = ${deg(b)}\\n` +\n      `angle at C = ${deg(c)}\\n` +\n      `sum α+β+γ  = ${deg(sum)}\\n` +\n      `excess     = ${deg(sum - Math.PI)}  (direct computation from tangents)\\n` +\n      `area ∫K dA = ${E.toFixed(4)} sr = ${deg(E)}  (Van Oosterom–Strackee, K ≡ 1)\\n` +\n      `consistency: ${Math.abs(sum - sumFromExcess) < 1e-6 ? 'α+β+γ − π = ∫K dA ✓' : 'mismatch'}\\n` +\n      `yaw ${yaw.toFixed(2)} · pitch ${pitch.toFixed(2)} — drag to rotate`;\n  }\n\n  [latS, delS].forEach(s => s.addEventListener('input', draw));\n  const view = make3DDraggable(svg, draw, { yaw: 0.5, pitch: 0.45 });\n  draw();"
+            "widgetId": "w-gu-paper",
+            "title": "A sheet and a tube",
+            "hint": "drag the two points on the flat sheet below; yellow: a path on the paper, dashed blue: straight through space",
+            "figure": "paper",
+            "controls": "<div class=\"row\"><label for=\"gu-b\">bend</label><input id=\"gu-b\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"How strongly the paper is bent\"><span id=\"gu-b-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-defect"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "<p>The ant notices nothing. The first fundamental form of the bent paper is the same as that of the flat one. The numbers $\\kappa_1$ and $H$ change, so they are not intrinsic. But the product $K$ has not changed. Is this an accident?</p>\n<div class=\"ok\"><strong>Theorema Egregium (Gauss 1827).</strong> The Gaussian curvature $K$ depends only on the first fundamental form. So if a surface is bent without stretching, then $K$ stays the same at each point.</div>\n<p>Gauss called this theorem \"egregium\", remarkable. For $K$ was defined with the normal, that is, from outside. In the special case $E=1$, $F=0$ the formula is short:</p>\n<p style=\"text-align:center\">$\\displaystyle K=-\\frac1{\\sqrt G}\\,\\frac{\\partial^2\\sqrt G}{\\partial u^2} .$</p>\n<p>For the unit sphere we use the latitude as $u$, so $\\sqrt G=\\cos u$ and $K=1$.</p>\n<p><strong>Consequence.</strong> No map of a part of the sphere shows all lengths correctly, not even up to a scale. For a flat map has $K=0$, and the sphere has $K\\gt0$. $\\square$</p>\n<p>How can the ant measure $K$? It walks around a point at the distance $r$ and measures the length of the way. In the plane this is $2\\pi r$. In general</p>\n<p style=\"text-align:center\">$\\displaystyle \\text{length}=2\\pi r-\\frac{\\pi}{3}K\\,r^3+\\dots$</p>\n<p>On a sphere the circles are too short, and on a saddle they are too long. You can use the theorem at the table: if you bend a slice of pizza across, it can't hang down along its length, because $K$ must remain $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "theorema-egregium",
+          "html": "<div class=\"quiz\" data-concept=\"theorema-egregium\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#riemann\">Differential geometry</a> · Riemannian metrics</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -417,97 +341,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"geodesics\">\n<h2>7. Geodesics</h2>\n<p>A <strong>geodesic</strong> on a surface is the analog of a straight line: a curve that is \"locally length-minimizing\" (more precisely, its length is critical among all nearby curves with the same endpoints). The <a href=\"./variational-methods.html#euler-lagrange\" data-auto-inline-link=\"1\" data-concept-id=\"vm-euler-lagrange\" data-blurb=\"Stationarity of $J(u)=\\int L(x,u,u&#39;)\\,dx$ against compactly-supported variations forces $\\frac{d}{dx}\\partial_{u&#39;}L = \\partial_u L$; the necessary condition every classical minimiser must satisfy.\">Euler–Lagrange equations</a> for the arc-length functional $\\int \\sqrt{g_{ij}\\dot\\gamma^i\\dot\\gamma^j}\\,dt$ give, after switching to the arc-length parametrization,</p>\n<div class=\"note\"><strong>Geodesic equation.</strong>\n$$\\ddot\\gamma^k + \\Gamma^k_{ij}\\,\\dot\\gamma^i \\dot\\gamma^j = 0, \\qquad k = 1, 2,$$\nwhere $\\Gamma^k_{ij}$ are the <strong>Christoffel symbols</strong> of the metric,\n$$\\Gamma^k_{ij} = \\tfrac{1}{2} g^{kl}\\bigl(\\partial_i g_{jl} + \\partial_j g_{il} - \\partial_l g_{ij}\\bigr).$$\n</div>\n\n<p>An equivalent extrinsic characterization: a curve $\\gamma$ on $S$ is a geodesic iff $\\ddot\\gamma$ is everywhere normal to $S$. In other words, the acceleration of a geodesic, as measured in $\\mathbb{R}^3$, points straight out of the surface — it has no tangential component. An ant walking in a \"straight line\" on a curved surface feels no sideways force.</p>\n\n<p>Known geodesics:</p>\n<ul>\n  <li>On the <strong>plane</strong>: straight lines. Christoffels vanish in Cartesian coordinates; the equation is $\\ddot\\gamma^k = 0$.</li>\n  <li>On the <strong>sphere</strong>: great circles. The ant walks in a circle whose center is the sphere's center.</li>\n  <li>On the <strong>cylinder</strong>: helices (including vertical generators and horizontal circles as limiting cases). Unroll the cylinder to a strip; a straight line on the strip becomes a helix when re-rolled.</li>\n  <li>On the <strong>cone</strong>: unroll it along a generator into a flat sector; geodesics are straight lines in the sector. When re-rolled, they spiral around the cone.</li>\n  <li>On a <strong>torus</strong>: complicated. Rational and irrational windings; a closed geodesic corresponds to a rational winding.</li>\n</ul>\n\n<p>The <strong>exponential map</strong> $\\exp_p\\colon T_pS \\to S$ sends a tangent vector $v$ to the point at arc-length $\\lVert v \\rVert$ along the geodesic from $p$ in direction $v/\\lVert v \\rVert$. On a small enough neighborhood it is a diffeomorphism; its derivative at $0$ is the identity. The exponential map gives a canonical system of <em>normal coordinates</em> around $p$: the metric becomes $\\delta_{ij} + O(\\lVert v \\rVert^2)$, with the quadratic correction governed by the curvature tensor.</p>\n\n"
+          "html": "<section id=\"geodesics\">\n<h2>7. Straight ahead on a surface</h2>\n<p>What is a straight line on a curved surface? The ant walks with constant speed and never turns to the left or right. In space its path may bend, but only in the direction of the normal $n$, because the surface forces it. Such a path is called a <strong>geodesic</strong>.</p>\n<p>For each point and each direction there is exactly one geodesic. The start point here lies on the outer equator, and we choose the angle to the equator. The ring has the distance $1$ from the axis to the middle of the tube, and the tube has the radius $0.45$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-geo",
-          "slug": "surface-viewer",
+          "slug": "bend-planes",
           "params": {
-            "interaction": "standard",
-            "widgetId": "w-geo",
-            "svgId": "ge-svg",
-            "title": "Geodesic flow on a surface",
-            "hint": "pick a surface · drag on the canvas to rotate · sliders set start + direction",
-            "viewBox": "-240 -180 480 360",
-            "svgWidth": "100%",
-            "svgStyle": "max-width:640px;height:auto",
-            "outputId": "ge-out",
-            "controls": [
-              {
-                "kind": "select",
-                "id": "ge-pick",
-                "label": "surface:",
-                "options": [
-                  {
-                    "value": "sphere",
-                    "label": "sphere (geodesics = great circles)",
-                    "selected": true
-                  },
-                  {
-                    "value": "cylinder",
-                    "label": "cylinder (geodesics = helices)"
-                  },
-                  {
-                    "value": "torus",
-                    "label": "torus (mixed)"
-                  },
-                  {
-                    "value": "cone",
-                    "label": "cone (unroll to straight line)"
-                  },
-                  {
-                    "value": "saddle",
-                    "label": "saddle"
-                  }
-                ]
-              },
-              {
-                "kind": "slider",
-                "id": "ge-u0",
-                "label": "u₀:",
-                "min": 0,
-                "max": 1000,
-                "step": 1,
-                "init": 500
-              },
-              {
-                "kind": "slider",
-                "id": "ge-v0",
-                "label": "v₀:",
-                "min": 0,
-                "max": 1000,
-                "step": 1,
-                "init": 500
-              },
-              {
-                "kind": "slider",
-                "id": "ge-ang",
-                "label": "angle:",
-                "min": 0,
-                "max": 628,
-                "step": 1,
-                "init": 180
-              },
-              {
-                "kind": "slider",
-                "id": "ge-len",
-                "label": "length:",
-                "min": 50,
-                "max": 1500,
-                "step": 10,
-                "init": 600
-              }
-            ],
-            "initialYaw": 0.75,
-            "initialPitch": 0.55,
-            "sectionComment": "============================ §7 geodesic ============================",
-            "bodyScript": "  const svg=$('#ge-svg'), pick=$('#ge-pick'),\n        u0S=$('#ge-u0'), v0S=$('#ge-v0'), angS=$('#ge-ang'), lenS=$('#ge-len'),\n        out = $('#ge-out');\n\n  // Each surface supplies x(u,v) and a function to compute the induced metric\n  // and Christoffel symbols numerically. We integrate the geodesic ODE in (u,v).\n  const SURF = {\n    sphere: {\n      uMin:0.1, uMax:Math.PI-0.1, vMin:0, vMax:2*Math.PI, periodic:[false,true],\n      x:(u,v)=>[Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), Math.cos(u)],\n      label:'unit sphere'\n    },\n    cylinder: {\n      uMin:0, uMax:2*Math.PI, vMin:-1.5, vMax:1.5, periodic:[true,false],\n      x:(u,v)=>[Math.cos(u), Math.sin(u), v],\n      label:'cylinder'\n    },\n    torus: {\n      uMin:0, uMax:2*Math.PI, vMin:0, vMax:2*Math.PI, periodic:[true,true],\n      x:(u,v)=>{const R=1, r=0.4;\n        return [(R+r*Math.cos(v))*Math.cos(u), (R+r*Math.cos(v))*Math.sin(u), r*Math.sin(v)];},\n      label:'torus (R=1, r=0.4)'\n    },\n    cone: {\n      uMin:0.05, uMax:1.5, vMin:0, vMax:2*Math.PI, periodic:[false,true],\n      // z = u (height along axis), radius = u·tan(α), α = 30°\n      x:(u,v)=>{const a=Math.tan(Math.PI/6);\n        return [a*u*Math.cos(v), a*u*Math.sin(v), u];},\n      label:'cone (half-angle 30°)'\n    },\n    saddle: {\n      uMin:-1.2, uMax:1.2, vMin:-1.2, vMax:1.2, periodic:[false,false],\n      x:(u,v)=>[u, v, 0.5*(u*u - v*v)],\n      label:'saddle z = ½(u² − v²)'\n    }\n  };\n\n  // numeric partial derivatives of x(u,v)\n  function partials(S, u, v, h=1e-4){\n    const xu = vscl(vsub(S.x(u+h,v), S.x(u-h,v)), 1/(2*h));\n    const xv = vscl(vsub(S.x(u,v+h), S.x(u,v-h)), 1/(2*h));\n    return {xu, xv};\n  }\n  function metric(S, u, v){\n    const {xu, xv} = partials(S,u,v);\n    return {E:vdot(xu,xu), F:vdot(xu,xv), G:vdot(xv,xv)};\n  }\n  function christoffel(S, u, v){\n    // second derivatives via finite differences\n    const h = 1e-3;\n    const {xu:xu0, xv:xv0} = partials(S,u,v,h);\n    const {xu:xuu1, xv:xvu1} = partials(S,u+h,v,h);\n    const {xu:xuu2, xv:xvu2} = partials(S,u-h,v,h);\n    const {xu:xuv1, xv:xvv1} = partials(S,u,v+h,h);\n    const {xu:xuv2, xv:xvv2} = partials(S,u,v-h,h);\n    const xuu = vscl(vsub(xuu1, xuu2), 1/(2*h));\n    const xvv = vscl(vsub(xvv1, xvv2), 1/(2*h));\n    const xuv = vscl(vsub(xuv1, xuv2), 1/(2*h));\n    const {xu, xv} = partials(S,u,v,h);\n    const E = vdot(xu,xu), F = vdot(xu,xv), G = vdot(xv,xv);\n    const det = E*G - F*F;\n    // In 2D: want Γ^k_ij where x_{ij} = Γ^1_{ij} x_u + Γ^2_{ij} x_v + L_{ij} n.\n    // Tangential component: [Γ^1_{ij}, Γ^2_{ij}] satisfies\n    //   [E F; F G] [Γ^1; Γ^2] = [ x_{ij}·x_u ; x_{ij}·x_v ]\n    function solve(a,b){\n      // (1/det) [ G -F; -F E] [a;b]\n      return [(G*a - F*b)/det, (-F*a + E*b)/det];\n    }\n    const g_uu = solve(vdot(xuu,xu), vdot(xuu,xv));\n    const g_uv = solve(vdot(xuv,xu), vdot(xuv,xv));\n    const g_vv = solve(vdot(xvv,xu), vdot(xvv,xv));\n    return {\n      G1: [[g_uu[0], g_uv[0]],[g_uv[0], g_vv[0]]],\n      G2: [[g_uu[1], g_uv[1]],[g_uv[1], g_vv[1]]],\n      E, F, G\n    };\n  }\n\n  function rk4Step(S, state, dt){\n    function deriv(s){\n      const [u,v,du,dv] = s;\n      const {G1, G2} = christoffel(S, u, v);\n      const ddu = -(G1[0][0]*du*du + 2*G1[0][1]*du*dv + G1[1][1]*dv*dv);\n      const ddv = -(G2[0][0]*du*du + 2*G2[0][1]*du*dv + G2[1][1]*dv*dv);\n      return [du, dv, ddu, ddv];\n    }\n    const k1 = deriv(state);\n    const k2 = deriv(state.map((s,i)=>s + dt/2*k1[i]));\n    const k3 = deriv(state.map((s,i)=>s + dt/2*k2[i]));\n    const k4 = deriv(state.map((s,i)=>s + dt*k3[i]));\n    return state.map((s,i)=>s + dt/6*(k1[i] + 2*k2[i] + 2*k3[i] + k4[i]));\n  }\n\n  function integrate(S, u0, v0, angle, totalLen, nSteps=800){\n    // pick initial direction in (u,v) with unit speed in the metric\n    const {E, F, G} = metric(S, u0, v0);\n    // want w = [cos(angle), sin(angle)] in orthonormal tangent basis;\n    // convert to (u,v) basis by Gram-Schmidt: ê1 = xu/√E, ê2 = (xv - (F/E)xu)/√(G - F²/E)\n    // so w in (u,v) coords = cosθ·(1/√E, 0) + sinθ·(-F/(E√(G-F²/E)), 1/√(G-F²/E))\n    const sE = Math.sqrt(E);\n    const GmFE = G - F*F/E;\n    const sGmFE = Math.sqrt(Math.max(GmFE, 1e-9));\n    const du0 = Math.cos(angle)/sE - Math.sin(angle)*F/(E*sGmFE);\n    const dv0 = Math.sin(angle)/sGmFE;\n    const dt = totalLen / nSteps;\n    let state = [u0, v0, du0, dv0];\n    const pts = [[u0,v0]];\n    for(let i=0;i<nSteps;i++){\n      state = rk4Step(S, state, dt);\n      // handle periodic coords\n      if(S.periodic[0]){ const span=S.uMax-S.uMin; state[0] = ((state[0]-S.uMin)%span + span)%span + S.uMin; }\n      if(S.periodic[1]){ const span=S.vMax-S.vMin; state[1] = ((state[1]-S.vMin)%span + span)%span + S.vMin; }\n      if(!isFinite(state[0]) || !isFinite(state[1])) break;\n      // clamp non-periodic bounds\n      if(!S.periodic[0] && (state[0]<S.uMin || state[0]>S.uMax)) break;\n      if(!S.periodic[1] && (state[1]<S.vMin || state[1]>S.vMax)) break;\n      pts.push([state[0], state[1]]);\n    }\n    return pts;\n  }\n\n  function draw(){\n    svg.innerHTML='';\n    const key = pick.value; const S = SURF[key];\n    const yaw = view.yaw, pitch = view.pitch;\n\n    const u0 = S.uMin + (S.uMax-S.uMin)*(+u0S.value/1000);\n    const v0 = S.vMin + (S.vMax-S.vMin)*(+v0S.value/1000);\n    const angle = +angS.value/100;\n    const len = +lenS.value/100;\n\n    // mesh (decimate during drag for responsiveness)\n    const NU = view.dragging ? 14 : 24;\n    const NV = view.dragging ? 18 : 32;\n    const verts = [];\n    for(let i=0;i<=NU;i++){\n      const row=[];\n      for(let j=0;j<=NV;j++){\n        const uu = S.uMin + (S.uMax-S.uMin)*i/NU;\n        const vv = S.vMin + (S.vMax-S.vMin)*j/NV;\n        const P=S.x(uu,vv);\n        const pp=proj3(P,yaw,pitch);\n        row.push({P,pp});\n      }\n      verts.push(row);\n    }\n    let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;\n    for(const row of verts) for(const {pp} of row){\n      xmin=Math.min(xmin,pp[0]); xmax=Math.max(xmax,pp[0]);\n      ymin=Math.min(ymin,pp[1]); ymax=Math.max(ymax,pp[1]);\n    }\n    const pad=0.2; xmin-=pad;xmax+=pad;ymin-=pad;ymax+=pad;\n    const scale=Math.min(420/(xmax-xmin), 320/(ymax-ymin));\n    const sx=x=>(x-(xmin+xmax)/2)*scale;\n    const sy=y=>-(y-(ymin+ymax)/2)*scale;\n\n    // draw surface with painter's algorithm\n    const quads=[];\n    for(let i=0;i<NU;i++) for(let j=0;j<NV;j++){\n      const a=verts[i][j], b=verts[i+1][j], c=verts[i+1][j+1], d=verts[i][j+1];\n      const zavg=(a.pp[2]+b.pp[2]+c.pp[2]+d.pp[2])/4;\n      const v1 = vsub(c.P, a.P), v2 = vsub(d.P, b.P);\n      const nn = vnorm(vcross(v1,v2));\n      const light = vnorm([0.3,0.4,0.9]);\n      const sh = Math.max(0.15, Math.abs(vdot(nn, light)));\n      quads.push({a,b,c,d,zavg,sh});\n    }\n    quads.sort((x,y)=>x.zavg-y.zavg);\n    for(const q of quads){\n      const col = Math.round(60 + 100*q.sh);\n      const pts=[q.a.pp,q.b.pp,q.c.pp,q.d.pp].map(p=>sx(p[0])+','+sy(p[1])).join(' ');\n      svg.appendChild(SVG('polygon',{\n        points:pts, fill:`rgb(${col-20},${col},${col+30})`,\n        stroke:'var(--line)','stroke-width':0.3,'stroke-opacity':0.4\n      }));\n    }\n\n    // integrate geodesic\n    const pts = integrate(S, u0, v0, angle, len);\n    let d='';\n    let lastScreen = null;\n    for(let i=0;i<pts.length;i++){\n      const P = S.x(pts[i][0], pts[i][1]);\n      const pp = proj3(P, yaw, pitch);\n      const scr = [sx(pp[0]), sy(pp[1])];\n      if(i===0){ d += 'M'+scr[0]+' '+scr[1]+' '; }\n      else {\n        // break on wrap for periodic coordinates to avoid long straight-line jumps\n        if(lastScreen && Math.hypot(scr[0]-lastScreen[0], scr[1]-lastScreen[1]) > 60){\n          d += 'M'+scr[0]+' '+scr[1]+' ';\n        } else {\n          d += 'L'+scr[0]+' '+scr[1]+' ';\n        }\n      }\n      lastScreen = scr;\n    }\n    svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--blue)','stroke-width':2.4}));\n\n    // start point\n    const Pstart = S.x(u0, v0);\n    const ppStart = proj3(Pstart, yaw, pitch);\n    svg.appendChild(SVG('circle',{cx:sx(ppStart[0]), cy:sy(ppStart[1]), r:5, fill:'var(--yellow)', stroke:'#111','stroke-width':1.5}));\n    // end point\n    const last = pts[pts.length-1];\n    const Pend = S.x(last[0], last[1]);\n    const ppEnd = proj3(Pend, yaw, pitch);\n    svg.appendChild(SVG('circle',{cx:sx(ppEnd[0]), cy:sy(ppEnd[1]), r:4, fill:'var(--pink)', stroke:'#111','stroke-width':1.3}));\n\n    out.textContent =\n      `${S.label}\\n` +\n      `start (u,v) = (${u0.toFixed(3)}, ${v0.toFixed(3)})\\n` +\n      `initial angle = ${angle.toFixed(3)} rad\\n` +\n      `geodesic length ≈ ${len.toFixed(2)}\\n` +\n      `integrated ${pts.length} RK4 steps\\n` +\n      `yellow = start · pink = current endpoint\\n` +\n      `yaw ${yaw.toFixed(2)} · pitch ${pitch.toFixed(2)} — drag to rotate`;\n  }\n\n  pick.addEventListener('change',draw);\n  [u0S,v0S,angS,lenS].forEach(s=>s.addEventListener('input',draw));\n  const view = make3DDraggable(svg, draw, { yaw: 0.75, pitch: 0.55 });\n  draw();"
+            "widgetId": "w-gu-geodesic",
+            "title": "Never turn",
+            "hint": "choose the start angle and the length of the way",
+            "figure": "geodesic",
+            "controls": "<div class=\"row\" id=\"gu-h\" role=\"group\" aria-label=\"The surface\"><span class=\"small\">surface</span><button type=\"button\" data-v=\"s\">sphere</button><button type=\"button\" data-v=\"t\">ring</button></div><div class=\"row\"><label for=\"gu-g\">angle</label><input id=\"gu-g\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The start angle\"><span id=\"gu-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gu-l\">length</label><input id=\"gu-l\" type=\"range\" min=\"1\" max=\"24\" step=\"1\" value=\"5\" aria-label=\"The length of the way\"><span id=\"gu-l-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>On the sphere the geodesics are the great circles. On a body that we get by turning a line around an axis there is a law, found by Clairaut in 1733. Let $\\rho$ be the distance to the axis, and $\\alpha$ the angle between the path and the circle around the axis. Then</p>\n<p style=\"text-align:center\">$\\displaystyle \\rho\\cos\\alpha\\ \\text{ is constant along a geodesic.}$</p>\n<p>On our ring the path starts with $\\rho=1.45$. To reach the inner circle, where $\\rho=0.55$, it needs $1.45\\cos\\alpha\\lt0.55$. So the start angle must be larger than about $67.7$ degrees.</p>\n<p>In coordinates a geodesic satisfies the differential equations</p>\n<p style=\"text-align:center\">$\\displaystyle u_k''+\\sum_{i,j}\\Gamma^k_{ij}\\,u_i'u_j'=0 .$</p>\n<p>The functions $\\Gamma^k_{ij}$ are called <strong>Christoffel symbols</strong>. They are computed from $E,F,G$ and their first derivatives. So geodesics are intrinsic.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Each shortest path between two points of a surface is a geodesic. Conversely, each geodesic is a shortest path as long as it is short enough.</div>\n<p>\"Short enough\" is needed. On the unit sphere a geodesic is a shortest path only up to the length $\\pi$, to the opposite point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -520,23 +381,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#gaussbonnet\">Differential geometry</a> · Gauss–Bonnet theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#gaussbonnet\">Differential geometry</a> · Triangles and holonomy</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-geo"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -545,108 +398,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gaussbonnet\">\n<h2>8. Gauss–Bonnet</h2>\n<p>For a geodesic triangle with interior angles $\\alpha, \\beta, \\gamma$ on a surface $S$, the angle sum is</p>\n<p style=\"text-align:center\">$\\alpha + \\beta + \\gamma = \\pi + \\displaystyle\\int_\\triangle K\\,dA.$</p>\n<p>If the boundary of the region is not geodesic but a piecewise smooth curve with exterior angles $\\epsilon_i$ at its corners and geodesic curvature $\\kappa_g$ along its smooth parts, the general local version is:</p>\n<div class=\"note\"><strong>Gauss–Bonnet (local).</strong> For a compact region $R \\subseteq S$ with piecewise smooth boundary,\n$$\\int_R K\\,dA + \\int_{\\partial R} \\kappa_g\\,ds + \\sum_i \\epsilon_i = 2\\pi.$$\nThe exterior angles $\\epsilon_i$ are the turning angles at corners.</div>\n\n<p>On a geodesic $\\kappa_g \\equiv 0$, so for a geodesic polygon with $n$ vertices and exterior angles $\\epsilon_i = \\pi - (\\text{interior angle}_i)$, the formula reduces to the angle-sum formula.</p>\n\n<p>The <em>global</em> version pastes local Gauss–Bonnet together over a triangulation of a closed surface, and the exterior-angle contributions telescope to the Euler characteristic:</p>\n<div class=\"ok\"><strong>Gauss–Bonnet (global).</strong> For a compact oriented surface $S$ without boundary,\n$$\\int_S K\\,dA = 2\\pi\\,\\chi(S),$$\nwhere $\\chi(S) = V - E + F$ is the Euler characteristic of any triangulation.</div>\n\n<p>Three striking consequences:</p>\n<ul>\n  <li>The total curvature of a sphere is $4\\pi$, regardless of how dented it is. You can deform a sphere by pushing some regions to negative curvature, but the total always returns to $4\\pi = 2\\pi\\cdot 2 = 2\\pi\\chi(S^2)$.</li>\n  <li>The total curvature of a torus is $0$. If you look at the outside (positive $K$) and the inside (negative $K$) of an embedded torus, they exactly cancel. $\\chi(T^2) = 0$.</li>\n  <li>A genus-$g$ surface has $\\chi = 2 - 2g$. A double torus has $\\chi = -2$ and total curvature $-4\\pi$. This topologically constrains the distribution of positive and negative curvature.</li>\n</ul>\n\n<h3>Worked example: the round sphere</h3>\n<p>Sphere of radius $R$. First fundamental form in spherical coordinates $(u, v) = (\\theta, \\phi)$ with $\\mathbf{x}(\\theta, \\phi) = (R\\sin\\theta\\cos\\phi, R\\sin\\theta\\sin\\phi, R\\cos\\theta)$:</p>\n<p style=\"text-align:center\">$E = R^2, \\qquad F = 0, \\qquad G = R^2\\sin^2\\theta.$</p>\n<p>Second fundamental form and Gauss map: $\\mathbf{n} = \\mathbf{x}/R$, shape operator equals $(1/R)\\cdot\\mathrm{id}$. So $k_1 = k_2 = 1/R$, hence $K = 1/R^2$ everywhere. Integral: $\\int_S K\\,dA = (1/R^2)\\cdot 4\\pi R^2 = 4\\pi$. And $\\chi(S^2) = 2$, so $2\\pi\\chi = 4\\pi$. Check.</p>\n\n<h3>Euler characteristic via triangulation</h3>\n<p>You can compute $\\chi$ combinatorially: triangulate the surface, count $V$ vertices, $E$ edges, $F$ faces; then $\\chi = V - E + F$ is an invariant of the surface, not of the triangulation. For a tetrahedron triangulating $S^2$: $V=4, E=6, F=4$, so $\\chi = 2$. For a torus triangulated nicely: say $V=9, E=27, F=18$, $\\chi=0$.</p>\n\n"
+          "html": "<section id=\"gaussbonnet\">\n<h2>8. Triangles</h2>\n<p>In the plane the angles of a triangle add up to $180$ degrees. What happens on a sphere, if the sides are parts of great circles? We look at the unit sphere. Its curvature is $K=1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "id": "w-gb",
-          "slug": "surface-viewer",
+          "slug": "bend-planes",
           "params": {
-            "interaction": "standard",
-            "widgetId": "w-gb",
-            "svgId": "gb-svg",
-            "title": "Gauss–Bonnet calculator",
-            "hint": "compare ∫K dA and 2πχ · drag to rotate",
-            "viewBox": "-260 -180 520 360",
-            "svgWidth": "100%",
-            "svgStyle": "max-width:680px;height:auto",
-            "outputId": "gb-out",
-            "controls": [
-              {
-                "kind": "select",
-                "id": "gb-pick",
-                "label": "surface:",
-                "options": [
-                  {
-                    "value": "sphere",
-                    "label": "sphere (g=0)",
-                    "selected": true
-                  },
-                  {
-                    "value": "torus",
-                    "label": "torus (g=1)"
-                  },
-                  {
-                    "value": "dtorus",
-                    "label": "double torus (g=2)"
-                  },
-                  {
-                    "value": "ellipsoid",
-                    "label": "ellipsoid (dented sphere)"
-                  }
-                ]
-              }
-            ],
-            "initialYaw": 0.75,
-            "initialPitch": 0.55,
-            "sectionComment": "====================== §8 Gauss–Bonnet widget ======================",
-            "bodyScript": "  const svg=$('#gb-svg'), pick=$('#gb-pick'), out=$('#gb-out');\n\n  // Each surface has: parametrization x(u,v), K(u,v), and a precomputed (V,E,F) for a reasonable triangulation.\n  const SURF = {\n    sphere: {\n      uMin:0.01, uMax:Math.PI-0.01, vMin:0, vMax:2*Math.PI,\n      x:(u,v)=>[Math.sin(u)*Math.cos(v), Math.sin(u)*Math.sin(v), Math.cos(u)],\n      K:(u,v)=>1, dA:(u,v)=>Math.sin(u),\n      genus:0, label:'unit sphere (tetrahedron triangulation: V=4, E=6, F=4)'\n    },\n    torus: {\n      uMin:0, uMax:2*Math.PI, vMin:0, vMax:2*Math.PI,\n      x:(u,v)=>{const R=1, r=0.4;\n        return [(R+r*Math.cos(v))*Math.cos(u), (R+r*Math.cos(v))*Math.sin(u), r*Math.sin(v)];},\n      K:(u,v)=>{const R=1,r=0.4; return Math.cos(v)/(r*(R+r*Math.cos(v)));},\n      dA:(u,v)=>{const R=1,r=0.4; return r*(R+r*Math.cos(v));},\n      genus:1, label:'torus — 9 vertices × 3 faces per vertex ⇒ V=9, E=27, F=18'\n    },\n    dtorus: {\n      // double torus represented symbolically (actual surface integration uses the identity χ=−2)\n      genus:2, label:'double torus — combinatorial: V=10, E=24, F=12 ⇒ χ = −2'\n    },\n    ellipsoid: {\n      uMin:0.02, uMax:Math.PI-0.02, vMin:0, vMax:2*Math.PI,\n      x:(u,v)=>[1.4*Math.sin(u)*Math.cos(v), 0.9*Math.sin(u)*Math.sin(v), 1.1*Math.cos(u)],\n      K:(u,v)=>{\n        const a=1.4,b=0.9,c=1.1;\n        const s=Math.sin(u), cu=Math.cos(u);\n        const num = a*a*b*b*c*c;\n        const den = Math.pow(a*a*b*b*cu*cu + c*c*(b*b*Math.cos(v)*Math.cos(v) + a*a*Math.sin(v)*Math.sin(v))*s*s, 2);\n        return num/den;\n      },\n      dA:(u,v)=>{\n        const a=1.4,b=0.9,c=1.1;\n        const s=Math.sin(u), cu=Math.cos(u);\n        return s*Math.sqrt(a*a*b*b*cu*cu + c*c*(b*b*Math.cos(v)*Math.cos(v) + a*a*Math.sin(v)*Math.sin(v))*s*s);\n      },\n      genus:0, label:'ellipsoid (diffeomorphic to S², χ=2)'\n    }\n  };\n\n  function integrateK(S){\n    const NU=80, NV=120;\n    let sum = 0;\n    const du = (S.uMax-S.uMin)/NU, dv = (S.vMax-S.vMin)/NV;\n    for(let i=0;i<NU;i++) for(let j=0;j<NV;j++){\n      const u = S.uMin + (i+0.5)*du, v = S.vMin + (j+0.5)*dv;\n      sum += S.K(u,v) * S.dA(u,v) * du * dv;\n    }\n    return sum;\n  }\n\n  function drawGenus2(){\n    // stylized double-torus silhouette\n    const d = 'M -130 0 C -130 -90 -30 -90 -30 -10 C -30 -90 30 -90 30 -10 C 30 -90 130 -90 130 0 C 130 90 30 90 30 10 C 30 90 -30 90 -30 10 C -30 90 -130 90 -130 0 Z';\n    svg.appendChild(SVG('path',{d,fill:'color-mix(in srgb, var(--green) 15%, transparent)',stroke:'var(--green)','stroke-width':2}));\n    // two \"holes\"\n    svg.appendChild(SVG('ellipse',{cx:-80,cy:0,rx:28,ry:10,fill:'rgba(0,0,0,0.4)',stroke:'var(--line)'}));\n    svg.appendChild(SVG('ellipse',{cx:80,cy:0,rx:28,ry:10,fill:'rgba(0,0,0,0.4)',stroke:'var(--line)'}));\n  }\n\n  function draw(){\n    svg.innerHTML='';\n    const key = pick.value; const S = SURF[key];\n    const chi = 2 - 2*S.genus;\n\n    if(key === 'dtorus'){\n      drawGenus2();\n      const t1 = SVG('text',{x:0,y:-110,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n      t1.textContent = 'double torus (genus 2)'; svg.appendChild(t1);\n      out.textContent =\n        `${S.label}\\n` +\n        `χ(Σ_2) = 2 − 2·2 = −2\\n` +\n        `2π·χ    = ${(2*Math.PI*chi).toFixed(4)}\\n` +\n        `∫ K dA  = −4π = ${(-4*Math.PI).toFixed(4)}  (by Gauss–Bonnet)\\n` +\n        `We represent this symbolically — triangulation V=10, E=24, F=12 ⇒ V−E+F = −2.`;\n      return;\n    }\n\n    const intK = integrateK(S);\n\n    // draw the surface with K color (decimate during drag)\n    const NU = view.dragging ? 14 : 26;\n    const NV = view.dragging ? 20 : 38;\n    const yaw = view.yaw, pitch = view.pitch;\n    const verts=[];\n    for(let i=0;i<=NU;i++){\n      const row=[];\n      for(let j=0;j<=NV;j++){\n        const uu = S.uMin + (S.uMax-S.uMin)*i/NU;\n        const vv = S.vMin + (S.vMax-S.vMin)*j/NV;\n        const P=S.x(uu,vv);\n        const pp=proj3(P,yaw,pitch);\n        row.push({P,pp,u:uu,v:vv,K:S.K(uu,vv)});\n      }\n      verts.push(row);\n    }\n    let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;\n    for(const row of verts) for(const {pp} of row){\n      xmin=Math.min(xmin,pp[0]); xmax=Math.max(xmax,pp[0]);\n      ymin=Math.min(ymin,pp[1]); ymax=Math.max(ymax,pp[1]);\n    }\n    const pad=0.2; xmin-=pad;xmax+=pad;ymin-=pad;ymax+=pad;\n    const scale=Math.min(460/(xmax-xmin), 320/(ymax-ymin));\n    const sx=x=>(x-(xmin+xmax)/2)*scale;\n    const sy=y=>-(y-(ymin+ymax)/2)*scale;\n\n    let Kabs=0;\n    for(const row of verts) for(const {K} of row) Kabs = Math.max(Kabs, Math.abs(K));\n    if(Kabs<1e-6) Kabs=1;\n\n    const quads=[];\n    for(let i=0;i<NU;i++) for(let j=0;j<NV;j++){\n      const a=verts[i][j], b=verts[i+1][j], c=verts[i+1][j+1], d=verts[i][j+1];\n      const zavg=(a.pp[2]+b.pp[2]+c.pp[2]+d.pp[2])/4;\n      const Kavg=(a.K+b.K+c.K+d.K)/4;\n      quads.push({a,b,c,d,zavg,Kavg});\n    }\n    quads.sort((x,y)=>x.zavg-y.zavg);\n    for(const q of quads){\n      const pts=[q.a.pp,q.b.pp,q.c.pp,q.d.pp].map(p=>sx(p[0])+','+sy(p[1])).join(' ');\n      svg.appendChild(SVG('polygon',{\n        points:pts, fill:curvColor(q.Kavg/Kabs),\n        stroke:'var(--line)','stroke-width':0.3,'stroke-opacity':0.5\n      }));\n    }\n\n    out.textContent =\n      `${S.label}\\n` +\n      `genus g = ${S.genus}, χ = 2 − 2g = ${chi}\\n` +\n      `2π·χ    = ${(2*Math.PI*chi).toFixed(4)}\\n` +\n      `∫ K dA  ≈ ${intK.toFixed(4)}   (numerical, ${80*120} midpoint samples)\\n` +\n      `match?  ${Math.abs(intK - 2*Math.PI*chi) < 0.05 ? 'yes ✓' : 'no'}\\n` +\n      `yaw ${yaw.toFixed(2)} · pitch ${pitch.toFixed(2)} — drag to rotate`;\n  }\n  pick.addEventListener('change',draw);\n  const view = make3DDraggable(svg, draw, { yaw: 0.75, pitch: 0.55 });\n  draw();"
+            "widgetId": "w-gu-triangle",
+            "title": "A triangle on the sphere",
+            "hint": "drag the corners; we see the front half of the sphere",
+            "figure": "triangle"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "gauss-bonnet",
-          "html": "<div class=\"quiz\" data-concept=\"gauss-bonnet\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./metric-geometry.html#cones\">Metric geometry</a> · Cones and polyhedral surfaces</div>\n    <div><a href=\"./teichmueller-theory.html#pants\">Teichmüller Theory</a> · Pants decomposition of a hyperbolic surface</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Harriot 1603, Girard 1629).</strong> A triangle on the unit sphere with the angles $\\alpha,\\beta,\\gamma$ has the area $\\alpha+\\beta+\\gamma-\\pi$.</div>\n<p><strong>Proof.</strong> Two great circles that meet at the angle $\\alpha$ cut out two opposite strips from pole to pole. Each has the area $2\\alpha$, because it is the part $\\frac{\\alpha}{2\\pi}$ of $4\\pi$. The three corners give three such pairs of strips. Together they cover the sphere once, but the triangle and its mirror image on the other side are covered three times. So</p>\n<p style=\"text-align:center\">$\\displaystyle 4\\alpha+4\\beta+4\\gamma=4\\pi+2A+2A .$</p>\n<p>This gives $A=\\alpha+\\beta+\\gamma-\\pi$. $\\square$</p>\n<p>On other surfaces the curvature varies from place to place. Then we must integrate it.</p>\n<div class=\"ok\"><strong>Theorem of Gauss and Bonnet, for a triangle.</strong> Let $D$ be a triangle on a surface that can be filled like a disk, with geodesics as sides. Then\n<p style=\"text-align:center\">$\\displaystyle \\alpha+\\beta+\\gamma-\\pi=\\int_DK\\,dA .$</p></div>\n<p>On a saddle the sum of the angles is smaller than $\\pi$. The ant can use this as well to measure the curvature.</p>\n<p>There is a second way to see the same number. We carry an arrow along a path on the surface. It always stays tangent to the surface, and apart from this it turns as little as possible. This is called <strong>parallel transport</strong>. In the plane the arrow comes back unchanged after a closed loop. What happens on the sphere? In the figure $v_0$ is the arrow at the start and $v(t)$ is the arrow on its way.</p>"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gb"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<h3>Discrete Gauss–Bonnet: polyhedra</h3>\n<p>There is a combinatorial version of Gauss–Bonnet for polyhedra, going back to Descartes. On a polyhedron, curvature is not spread over faces (which are flat) or along edges (where face tangent planes hinge, but the metric is locally Euclidean after unfolding). All the curvature is concentrated at the <strong>vertices</strong>, and at each vertex $p$ it takes the form of the <strong>angular defect</strong></p>\n<p style=\"text-align:center\">$\\delta(p) = 2\\pi - \\displaystyle\\sum_{\\text{faces at } p} \\alpha_i(p),$</p>\n<p>where $\\alpha_i(p)$ is the interior angle at $p$ of the $i$-th face meeting there. If the total were exactly $2\\pi$, you could unfold the neighborhood of $p$ flat — so $\\delta(p)$ measures how far the neighborhood is from being locally Euclidean, which is the discrete analog of $\\int_\\text{disk} K\\,dA$ over an infinitesimal disk around $p$.</p>\n<div class=\"ok\"><strong>Descartes' theorem (discrete Gauss–Bonnet).</strong> For any polyhedral surface that closes up, convex or not,\n$$\\sum_{p \\in V} \\delta(p) = 2\\pi\\,\\chi.$$\nSince $\\chi(S^2) = 2$, the total defect of any polyhedron homeomorphic to a sphere is exactly $4\\pi$.</div>\n<p>For a Platonic solid with regular $n$-gon faces, $k$ meeting at each vertex, the interior face angle is $(n-2)\\pi/n$ and the defect at every vertex is</p>\n<p style=\"text-align:center\">$\\delta = 2\\pi - k\\cdot\\dfrac{(n-2)\\pi}{n}.$</p>\n<p>Check the cube: $n=4, k=3$, so $\\delta = 2\\pi - 3\\cdot(\\pi/2) = \\pi/2$. Eight vertices times $\\pi/2$ is $4\\pi$. $\\checkmark$</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "id": "w-poly",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-poly",
-            "title": "Can you change the total defect?",
-            "hint": "raise or sink the faces, tap a vertex to unfold it: which defects go negative?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"pb-pick\">solid</label>\n    <select id=\"pb-pick\"><option value=\"tet\">tetrahedron</option><option value=\"cube\" selected>cube</option><option value=\"oct\">octahedron</option><option value=\"ico\">icosahedron</option></select>\n    <label for=\"pb-which\">move the centre of</label>\n    <select id=\"pb-which\"><option value=\"all\">every face</option><option value=\"one\">one face</option></select>\n    <label for=\"pb-t\">in / out</label><input id=\"pb-t\" type=\"range\" min=\"-90\" max=\"100\" step=\"0.25\" value=\"0\">\n    <button id=\"pb-next\" type=\"button\">next vertex</button>\n  </div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:14px;justify-content:center\">\n    <svg id=\"pb-svg\" viewBox=\"-170 -170 340 340\" width=\"340\" height=\"340\" style=\"flex:0 1 340px\"><title>A solid with the centres of its faces raised or sunk; each vertex is coloured by the sign of its angular defect</title></svg>\n    <svg id=\"pb-star\" viewBox=\"0 0 360 340\" width=\"360\" height=\"340\" style=\"flex:0 1 360px\"><title>The faces at the selected vertex unfolded flat, and the defects of all vertices added on a number line</title></svg>\n  </div>\n  <div id=\"pb-teach\"></div>"
-              }
-            ],
-            "sectionComment": "=============== §8 Polyhedral Gauss–Bonnet (discrete version) ===============",
-            "bodyScript": "  const svg = $('#pb-svg'), star = $('#pb-star'), pick = $('#pb-pick'), which = $('#pb-which'), tIn = $('#pb-t'), next = $('#pb-next');\n\n  const sqrt3 = Math.sqrt(3);\n  const phi   = (1 + Math.sqrt(5)) / 2;\n  const sIco  = 1 / Math.sqrt(1 + phi*phi);\n  const cc    = 1 / sqrt3;\n\n  // Tetrahedron (inscribed in unit sphere)\n  const tet_v = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p => p.map(c => c/sqrt3));\n  const tet_f = [[0,1,2],[0,3,1],[0,2,3],[1,3,2]];\n\n  // Cube\n  const cube_v = [\n    [-cc,-cc,-cc],[ cc,-cc,-cc],[ cc, cc,-cc],[-cc, cc,-cc],\n    [-cc,-cc, cc],[ cc,-cc, cc],[ cc, cc, cc],[-cc, cc, cc]\n  ];\n  const cube_f = [\n    [0,3,2,1], [4,5,6,7], [0,1,5,4],\n    [1,2,6,5], [2,3,7,6], [3,0,4,7]\n  ];\n\n  // Octahedron\n  const oct_v = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];\n  const oct_f = [\n    [0,2,4],[2,1,4],[1,3,4],[3,0,4],\n    [0,5,2],[2,5,1],[1,5,3],[3,5,0]\n  ];\n\n  // Icosahedron — compute faces algorithmically from vertex distances\n  const ia = sIco, ib = phi*sIco;\n  const ico_v = [\n    [0, ia, ib], [0,-ia, ib], [0, ia,-ib], [0,-ia,-ib],\n    [ia, ib, 0], [-ia, ib, 0], [ia,-ib, 0], [-ia,-ib, 0],\n    [ib, 0, ia], [ib, 0,-ia], [-ib, 0, ia], [-ib, 0,-ia]\n  ];\n  const ico_f = (() => {\n    const target = 4/(1+phi*phi);\n    const out = [];\n    const d2 = (u,v) => (u[0]-v[0])*(u[0]-v[0]) + (u[1]-v[1])*(u[1]-v[1]) + (u[2]-v[2])*(u[2]-v[2]);\n    for(let i=0;i<12;i++) for(let j=i+1;j<12;j++) for(let k=j+1;k<12;k++){\n      if(Math.abs(d2(ico_v[i],ico_v[j])-target)<1e-6 &&\n         Math.abs(d2(ico_v[j],ico_v[k])-target)<1e-6 &&\n         Math.abs(d2(ico_v[i],ico_v[k])-target)<1e-6){\n        out.push([i,j,k]);\n      }\n    }\n    return out;\n  })();\n\n  const SOLIDS = { tet:{v:tet_v,f:tet_f}, cube:{v:cube_v,f:cube_f}, oct:{v:oct_v,f:oct_f}, ico:{v:ico_v,f:ico_f} };\n  const YAW = 0.5, PITCH = -1.1;\n  // the face turned towards the reader at the start: the one moved in 'one face'\n  const front = S => { const z = S.f.map(F=>F.reduce((s,i)=>s + proj3(S.v[i],YAW,PITCH)[2],0)/F.length); return z.indexOf(Math.max(...z)); };\n  const DEG = 180/Math.PI, add = (a,b,s=1) => a.map((x,i)=>x + s*b[i]), dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2], len = a => Math.sqrt(dot(a,a));\n  let sel = 0, mesh = null;\n\n  // Every face becomes a fan of triangles about its centre; moving a centre by h along the\n  // face's normal leaves V − E + F alone. Angles and defects are then measured on the mesh.\n  function build(){\n    const S = SOLIDS[pick.value], v = S.v.map(p=>p.slice()), tri = [], t = +tIn.value/100;\n    S.f.forEach((face,fi)=>{\n      const c = [0,1,2].map(k=>face.reduce((s,i)=>s + S.v[i][k],0)/face.length), r = len(c);\n      const h = which.value === 'one' && fi !== front(S) ? 0 : t < 0 ? t*r : 1.8*t;\n      const tip = v.push(add(c, c, h/r)) - 1;\n      face.forEach((i,j)=>tri.push([i, face[(j+1) % face.length], tip]));\n    });\n    const at = v.map(()=>[]);\n    tri.forEach(T=>T.forEach((i,j)=>{\n      const a = add(v[T[(j+1)%3]], v[i], -1), b = add(v[T[(j+2)%3]], v[i], -1);\n      at[i].push(DEG*Math.acos(Math.max(-1, Math.min(1, dot(a,b)/(len(a)*len(b))))));\n    }));\n    return { v, tri, at, corners:S.v.length, defect:at.map(l=>360 - l.reduce((s,x)=>s + x, 0)) };\n  }\n  const sign = x => x > 0.5 ? 1 : x < -0.5 ? -1 : 0;\n  const hue = x => ['var(--pink)','var(--mute)','var(--green)'][sign(x) + 1];\n  const num = x => { const r = Math.round(x); return (r < 0 ? '−' + (-r) : String(r)) + '°'; };\n  const sum = () => mesh.defect.reduce((s,x)=>s + x, 0);\n\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const far = Math.max(...mesh.v.map(len)), K = 150/Math.max(1, far);\n    const P = mesh.v.map(p=>{ const q = proj3(p, view.yaw, view.pitch); return [q[0]*K, -q[1]*K, q[2]]; });\n    const items = [];\n    for(const T of mesh.tri){\n      const [a,b,c] = T.map(i=>mesh.v[i]), u = add(b,a,-1), w = add(c,a,-1);\n      const n = [u[1]*w[2]-u[2]*w[1], u[2]*w[0]-u[0]*w[2], u[0]*w[1]-u[1]*w[0]], nz = proj3(n, view.yaw, view.pitch)[2]/(len(n) || 1);\n      items.push({ z:(P[T[0]][2]+P[T[1]][2]+P[T[2]][2])/3, draw:()=>svg.appendChild(SVG('polygon',{\n        points:T.map(i=>P[i][0].toFixed(1)+','+P[i][1].toFixed(1)).join(' '),\n        fill:'color-mix(in srgb, var(--blue) ' + Math.round(14 + 34*Math.abs(nz)) + '%, var(--panel))', stroke:'var(--blue)','stroke-width':1,'stroke-linejoin':'round'})) });\n    }\n    P.forEach((q,i)=>items.push({ z:q[2] + 0.22, draw:()=>{\n      const g = SVG('g',{style:'cursor:pointer'});\n      if(i === sel) g.appendChild(SVG('circle',{cx:q[0],cy:q[1],r:10,fill:'none',stroke:'var(--yellow)','stroke-width':3}));\n      g.appendChild(SVG('circle',{cx:q[0],cy:q[1],r:5.5,fill:hue(mesh.defect[i]),stroke:'var(--panel)','stroke-width':1.2}));\n      g.appendChild(SVG('circle',{cx:q[0],cy:q[1],r:13,fill:'transparent'}));\n      g.addEventListener('pointerdown',e=>{ e.stopPropagation(); sel = i; draw(); drawStar(); });\n      svg.appendChild(g);\n    } }));\n    items.sort((a,b)=>a.z - b.z).forEach(o=>o.draw());\n  }\n  function text(x,y,s,o={}){ const t = SVG('text',{x,y,'text-anchor':'middle','font-size':14,...o}); t.textContent = s; star.appendChild(t); }\n  const ink = h => 'color-mix(in srgb, ' + h + ' var(--accent-text-mix), var(--ink))';\n  function sector(cx,cy,r,a,b){\n    const p = q => (cx + r*Math.cos(q/DEG)).toFixed(1) + ' ' + (cy - r*Math.sin(q/DEG)).toFixed(1);\n    if(b - a >= 359.9) return 'M' + p(0) + 'A' + r + ' ' + r + ' 0 1 0 ' + p(180) + 'A' + r + ' ' + r + ' 0 1 0 ' + p(0) + 'Z';\n    return 'M' + cx + ' ' + cy + 'L' + p(a) + 'A' + r + ' ' + r + ' 0 ' + (b - a > 180 ? 1 : 0) + ' 0 ' + p(b) + 'Z';\n  }\n  function drawStar(){\n    star.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const cx = 180, cy = 118, R = 82, d = mesh.defect[sel], tot = 360 - d;\n    // the faces at the vertex, laid side by side; the part past a full turn lies on top of the first faces\n    let a = 0;\n    mesh.at[sel].forEach((al,i)=>{\n      const e = Math.min(a + al, 360);\n      if(e > a) star.appendChild(SVG('path',{d:sector(cx,cy,R,a,e),fill:'color-mix(in srgb, var(--blue) ' + (i % 2 ? 26 : 40) + '%, var(--panel))',stroke:'var(--blue)','stroke-width':1}));\n      a += al;\n    });\n    if(sign(d) > 0) star.appendChild(SVG('path',{d:sector(cx,cy,R,tot,360),fill:'none',stroke:'var(--green)','stroke-width':2,'stroke-dasharray':'5 4'}));\n    if(sign(d) < 0) star.appendChild(SVG('path',{d:sector(cx,cy,R + 10,0,tot - 360),fill:'var(--pink)','fill-opacity':0.45,stroke:'var(--pink)','stroke-width':2}));\n    text(180,20,(sel < mesh.corners ? 'corner' : 'face centre') + ': angles add to ' + num(tot),{'font-weight':700});\n    text(180,224,sign(d) > 0 ? 'gap of ' + num(d) : sign(d) < 0 ? 'overlap of ' + num(-d) + ', defect ' + num(d) : 'closes up flat, defect 0°',{fill:ink(hue(d)),'font-weight':700});\n    // all defects, added tip to tail: positive ones to the right, then negative ones back\n    const pos = mesh.defect.filter(x=>x > 0).reduce((s,x)=>s + x, 0), neg = sum() - pos;\n    const X = v => 24 + 312*v/Math.max(1500, pos*1.04);\n    star.appendChild(SVG('line',{x1:X(0),y1:306,x2:336,y2:306,stroke:'var(--mute)','stroke-width':1}));\n    const bar = (u,w,y,c) => star.appendChild(SVG('line',{x1:X(u),y1:y,x2:X(w),y2:y,stroke:c,'stroke-width':8}));\n    bar(0,pos,278,'var(--green)');\n    if(neg < -0.5) bar(pos,pos + neg,292,'var(--pink)');\n    text(X(0),262,'all vertices: ' + num(pos) + (neg < -0.5 ? ' − ' + num(-neg) : ''),{'text-anchor':'start'});\n    star.appendChild(SVG('line',{x1:X(pos + neg),y1:270,x2:X(pos + neg),y2:312,stroke:'var(--yellow)','stroke-width':2.5}));\n    text(X(pos + neg),328,'total ' + num(sum()),{fill:ink('var(--yellow)'),'font-weight':700});\n  }\n  const lowest = () => { let k = 0; for(let i = 0; i < mesh.corners; i++) if(mesh.defect[i] < mesh.defect[k]) k = i; return k; };\n  // start on the corner nearest the reader\n  const nearest = () => { const v = SOLIDS[pick.value].v.map(p=>proj3(p,YAW,PITCH)[2]); return v.indexOf(Math.max(...v)); };\n  mesh = build(); sel = nearest();\n  const goals = MVTeach.targets('#pb-teach', {\n    state: () => mesh,\n    targets: [\n      { goal:'Make a corner with negative defect: more than $360^\\\\circ$ of face around it.',\n        check:m=>m.defect[lowest()] < -1 ? true : 'the smallest corner defect is ' + num(m.defect[lowest()]) + '.',\n        hint:'Move the centre of every face outwards.', why:'That corner has become a saddle, and the moved face centres pay for it with gaps of their own.' },\n      { goal:'Make a corner exactly flat, though the solid is not.',\n        check:m=>Math.abs(m.defect[lowest()]) < 2 ? true : 'the smallest corner defect is ' + num(m.defect[lowest()]) + '.',\n        hint:'Between a gap and an overlap there is a position with neither.', why:'The curvature that corner had now sits at the centres of its faces.' },\n      { goal:'Make the total of all the defects different from $720^\\\\circ$. Any solid, any shape.', impossible:true,\n        check:m=>Math.abs(sum() - 720) < 1e-6 ? 'the total is ' + num(sum()) + '.' : true,\n        why:'Each triangle brings $180^\\\\circ$, so the total is $360^\\\\circ V-180^\\\\circ F$. With $3F=2E$ this is $360^\\\\circ(V-E+F)=360^\\\\circ\\\\chi$, whatever the shape.' }\n    ]\n  });\n  const view = make3DDraggable(svg, ()=>draw(), { yaw:YAW, pitch:PITCH });\n  function change(){ mesh = build(); goals.update(); draw(); drawStar(); }\n  pick.addEventListener('change', ()=>{ sel = nearest(); change(); });\n  which.addEventListener('change', change);\n  tIn.addEventListener('input', change);\n  next.addEventListener('click', ()=>{ sel = (sel + 1) % mesh.v.length; draw(); drawStar(); });\n  draw(); drawStar();"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-poly"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n<p>As you refine a polyhedron (subdividing faces, flattening each patch), each vertex's defect shrinks but vertices multiply. In the limit, the <em>sum</em> of defects becomes $\\int K\\,dA$ and the statement becomes the smooth Gauss–Bonnet theorem. Descartes' theorem is its combinatorial skeleton.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
@@ -660,24 +438,88 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Parallel transport around a closed loop does <em>not</em> return the vector to itself — it rotates by an angle which, for a smooth simply-connected closed region (or equivalently a piecewise-geodesic loop with the exterior-angle terms absorbed), equals $\\int K\\,dA$ over the enclosed region. The fully general identity for a piecewise-smooth loop is the local Gauss–Bonnet form $\\text{holonomy} = \\int K\\,dA + \\int \\kappa_g\\,ds + \\sum_i \\varepsilon_i$, where $\\kappa_g$ is the geodesic curvature of the smooth arcs and $\\varepsilon_i$ the exterior angles at corners. This rotation is the <strong>holonomy</strong> of the Levi-Civita connection; on a flat surface it would be zero, and the fact that it isn't is exactly curvature. It is the local-to-global shadow of the exterior angle contribution in Gauss–Bonnet.</p>\n\n"
+          "html": "<p>If the loop encloses a region $D$ that can be filled like a disk, then the arrow comes back turned by the angle</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_DK\\,dA ,$</p>\n<p>up to full turns. This angle is called the <strong>holonomy</strong> of the loop. On the unit sphere it is the enclosed area. For a triangle it is the number $\\alpha+\\beta+\\gamma-\\pi$ from above. The loop does not need to consist of geodesics here. This is the beginning of <a href=\"./riemannian-geometry.html#christoffel\">the theory of connections</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "gauss-bonnet",
+          "html": "<div class=\"quiz\" data-concept=\"gauss-bonnet\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./differential-geometry.html#riemann\">Differential geometry</a> · Riemannian metrics</div>\n    <div><a href=\"./differential-geometry.html#total\">Differential geometry</a> · Total curvature and the Euler characteristic</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "manifolds",
+      "id": "total",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"manifolds\">\n<h2>9. Abstract smooth manifolds</h2>\n<p>So far $S$ has been an embedded surface in $\\mathbb{R}^3$. The abstract notion frees us from the ambient space. A <strong>smooth $n$-manifold</strong> is a topological space $M$ (second-countable Hausdorff) with an <strong>atlas</strong> $\\{(U_\\alpha, \\varphi_\\alpha)\\}$: each $\\varphi_\\alpha$ is a homeomorphism from $U_\\alpha$ to an open subset of $\\mathbb{R}^n$, and the transition maps $\\varphi_\\beta \\circ \\varphi_\\alpha^{-1}$ are $C^\\infty$ wherever defined.</p>\n\n<p>A function $f\\colon M \\to \\mathbb{R}$ is <strong>smooth</strong> if $f \\circ \\varphi_\\alpha^{-1}$ is smooth for every chart. The ring of smooth functions is $C^\\infty(M)$. Smooth maps between manifolds, diffeomorphisms, submanifolds, tangent vectors, etc., are all defined chart-wise.</p>\n\n<p>There are three equivalent definitions of the <strong>tangent space</strong> $T_pM$:</p>\n<ul>\n  <li><strong>Via velocities.</strong> Equivalence classes of smooth curves $\\gamma\\colon (-\\epsilon, \\epsilon) \\to M$ with $\\gamma(0) = p$, under the relation $\\gamma_1 \\sim \\gamma_2$ if their derivatives in some (equivalently, every) chart agree at $0$.</li>\n  <li><strong>Via derivations.</strong> $\\mathbb{R}$-linear maps $D\\colon C^\\infty(M) \\to \\mathbb{R}$ satisfying the Leibniz rule $D(fg) = f(p)\\,D(g) + g(p)\\,D(f)$.</li>\n  <li><strong>Via charts.</strong> Fix a chart $(U, \\varphi)$ with $p \\in U$; define $T_pM = T_{\\varphi(p)}\\mathbb{R}^n = \\mathbb{R}^n$ up to the change-of-chart rule given by Jacobians of transition maps.</li>\n</ul>\n\n<p>These are all canonically isomorphic; the derivation picture is the most elegant, the velocity picture the most hands-on. The <strong>tangent bundle</strong> $TM = \\bigsqcup_{p\\in M} T_pM$ is itself a $2n$-manifold with natural projection $\\pi\\colon TM \\to M$. Sections of $\\pi$ are <strong>vector fields</strong>; they form a Lie algebra under the commutator bracket $[X, Y]f = X(Yf) - Y(Xf)$.</p>\n\n<p>Classic examples of smooth manifolds that are not given as embedded surfaces:</p>\n<ul>\n  <li>$\\mathbb{R}P^n$, $\\mathbb{C}P^n$ — real and complex projective spaces.</li>\n  <li>Lie groups: $GL_n(\\mathbb{R})$, $SO(n)$, $U(n)$, $SU(n)$, Sp($n$). Each carries a smooth manifold structure, and multiplication and inversion are smooth.</li>\n  <li>Grassmannians $\\mathrm{Gr}(k, n)$ — the space of $k$-planes in $\\mathbb{R}^n$. $\\mathrm{Gr}(1, n+1) = \\mathbb{R}P^n$.</li>\n  <li>Configuration spaces: the space of $n$ distinct points on a surface, the space of classical mechanics trajectories, etc.</li>\n  <li>The 7-sphere $S^7$ has <em>exotic</em> smooth structures (Milnor, 1956): topologically the same as the round $S^7$ but diffeomorphically inequivalent. Dimension $4$ is even wilder — $\\mathbb{R}^4$ itself has uncountably many smooth structures.</li>\n</ul>\n\n<p>A key early fact: every smooth manifold admits an <strong>embedding</strong> into some $\\mathbb{R}^N$ (Whitney's embedding theorem, $N = 2n$ is enough). So at the cost of remembering a huge ambient space, you can always pretend to be a submanifold of Euclidean space. But intrinsic statements — things that depend only on the manifold structure, not the embedding — are cleaner.</p>\n\n</section>\n\n"
+          "html": "<section id=\"total\">\n<h2>9. The shape of the whole surface</h2>\n<p>Now we take a closed surface and add up the curvature of all its parts. We use bodies that we get by turning a line around an axis. If the line consists of straight pieces, the surface consists of pieces of cones. A cone can be cut open and laid flat, so it has no curvature. All the curvature sits on the circles between the pieces, and at the two tips.</p>\n<p>How much sits there? At the tip of a cone we can lay a ring of the surface flat, and an angle is missing. This missing angle is the curvature of the tip, as if we had rounded it off. For the circles there is a similar count.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "bend-planes",
+          "params": {
+            "widgetId": "w-gu-profile",
+            "title": "Bumps and waists",
+            "hint": "drag the five radii; above: the curvature that sits at each place, in degrees",
+            "figure": "profile"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem of Gauss and Bonnet.</strong> For each closed oriented surface $M$\n<p style=\"text-align:center\">$\\displaystyle \\int_MK\\,dA=2\\pi\\,\\chi(M),\\qquad\\chi=V-E+F .$</p></div>\n<p>Here we divide $M$ into triangles and count the corners $V$, the edges $E$ and the triangles $F$. The number $\\chi$ is <a href=\"./algebraic-topology.html#homology\">the Euler characteristic</a>. A sphere has $\\chi=2$, a ring has $\\chi=0$, and a surface with $g$ holes has $\\chi=2-2g$.</p>\n<p><strong>Proof.</strong> We take triangles with geodesic sides. This is possible if they are small enough. We add the theorem of section 8 over all of them. At each corner the angles add up to $2\\pi$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_MK\\,dA=2\\pi V-\\pi F .$</p>\n<p>Each triangle has three edges, and each edge belongs to two triangles. So $3F=2E$, and $-\\pi F=2\\pi F-3\\pi F=2\\pi F-2\\pi E$. $\\square$</p>\n<p>So the sum of the curvature does not depend on the shape at all. A ring must have points with $K\\lt0$, because the total is $0$ and its outermost points have $K\\gt0$. And a surface with two or more holes can't have $K\\ge0$ everywhere.</p>\n<p>For a body with flat faces the curvature sits at the corners. At a corner of a cube three right angles meet, and $360-270=90$ degrees are missing. Eight corners give $720$ degrees. Descartes knew this law about 1630.</p>\n<p>In higher dimensions there is a similar theorem, and it led to <a href=\"./atiyah-singer-index-theorem.html\">the index theorem</a> of Atiyah and Singer.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "total-curvature",
+          "html": "<div class=\"quiz\" data-concept=\"total-curvature\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./metric-geometry.html#cones\">Metric geometry</a> · Cones and polyhedral surfaces</div>\n    <div><a href=\"./teichmueller-theory.html#pants\">Teichmüller Theory</a> · Pants decomposition of a hyperbolic surface</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -686,29 +528,50 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"riemann\">\n<h2>10. Riemannian manifolds</h2>\n<p>A <strong>Riemannian metric</strong> $g$ on $M$ is a smooth, positive-definite, symmetric bilinear form on each tangent space $T_pM$, varying smoothly with $p$. Equivalently, it is a smooth section of $T^*M \\otimes T^*M$. In local coordinates, $g = g_{ij}(x)\\,dx^i\\,dx^j$ — this is the multi-dimensional analog of $(E, F, G)$.</p>\n\n<p>Given $g$, the <strong>Levi-Civita connection</strong> $\\nabla$ is the unique connection on $TM$ that is both:</p>\n<ul>\n  <li><em>Metric-compatible:</em> $\\partial_k g(X,Y) = g(\\nabla_k X, Y) + g(X, \\nabla_k Y)$ for any vector fields $X, Y$.</li>\n  <li><em>Torsion-free:</em> $\\nabla_X Y - \\nabla_Y X = [X, Y]$.</li>\n</ul>\n<p>Explicitly in coordinates, the <strong>Christoffel symbols</strong> are again</p>\n<p style=\"text-align:center\">$\\Gamma^k_{ij} = \\tfrac{1}{2}g^{kl}(\\partial_i g_{jl} + \\partial_j g_{il} - \\partial_l g_{ij}),$</p>\n<p>and $\\nabla_i \\partial_j = \\Gamma^k_{ij}\\partial_k$. This is a purely algebraic formula from the metric coefficients.</p>\n\n<p>The <strong>Riemann curvature tensor</strong> is</p>\n<p style=\"text-align:center\">$R(X, Y)Z = \\nabla_X \\nabla_Y Z - \\nabla_Y \\nabla_X Z - \\nabla_{[X,Y]}Z.$</p>\n<p>In coordinates, $R^l_{ijk} = \\partial_i \\Gamma^l_{jk} - \\partial_j \\Gamma^l_{ik} + \\Gamma^m_{jk}\\Gamma^l_{im} - \\Gamma^m_{ik}\\Gamma^l_{jm}.$ Lowering an index: $R_{lijk} = g_{lm}R^m_{ijk}$.</p>\n\n<p>Symmetries: $R_{ijkl} = -R_{jikl} = -R_{ijlk} = R_{klij}$, plus the <strong>algebraic (first) Bianchi identity</strong> $R_{i[jkl]} = 0$ and the <strong>differential (second) Bianchi identity</strong> $\\nabla_{[a} R_{bc]de} = 0$. The second Bianchi is the curvature analog of $d^2 = 0$ for the connection 1-form; contracting it twice yields the conservation law $\\nabla^j(\\mathrm{Ric}_{ij} - \\tfrac{1}{2}R\\,g_{ij}) = 0$, which makes the Einstein tensor divergence-free and is what forces $\\nabla^\\mu T_{\\mu\\nu} = 0$ in general relativity. Together with the index symmetries these constrain $R$ to $n^2(n^2-1)/12$ independent components at each point: $1$ in dim $2$, $6$ in dim $3$, $20$ in dim $4$, matching the classical tally.</p>\n\n<p>The <strong>sectional curvature</strong> of a 2-plane $\\sigma \\subseteq T_pM$ spanned by orthonormal $u, v$ is</p>\n<p style=\"text-align:center\">$K(\\sigma) = g(R(u,v)v, u).$</p>\n<p>When $M$ is a surface, $K$ is the Gaussian curvature of §5. In higher dimensions, $K(\\sigma)$ at each point is a function on the Grassmannian of 2-planes. Manifolds of <em>constant sectional curvature</em> are the space forms: spheres, Euclidean space, and hyperbolic space — up to scaling and quotients.</p>\n\n<h3>Ricci curvature</h3>\n<p>Contracting once: $\\mathrm{Ric}_{ij} = R^k{}_{kij}$, the trace of the Riemann tensor on its first upper index and second lower index. (Many modern textbooks — do Carmo, Lee, Petersen — instead contract on the second lower slot, writing $\\mathrm{Ric}_{ij} = R^k{}_{ikj}$; the two conventions differ only by the sign convention used to define $R^l{}_{ijk}$ in the line above, and yield the same symmetric tensor here.) The result is a symmetric 2-tensor. Geometrically, $\\mathrm{Ric}(v, v)$ is (essentially) the average of sectional curvatures over all 2-planes containing $v$. Ricci curvature governs the behaviour of volumes of geodesic tubes: where Ricci is positive, volumes grow slower than Euclidean; where negative, faster. This is the curvature that enters Einstein's field equations $\\mathrm{Ric} - \\tfrac{1}{2}R\\,g + \\Lambda g = 8\\pi T$ in general relativity.</p>\n\n<h3>Scalar curvature</h3>\n<p>Contracting once more: $R = g^{ij}\\mathrm{Ric}_{ij}$. A single number at each point, capturing the average curvature in all planes. In dimension 2, $R = 2K$. In higher dimensions $R$ is much weaker than $\\mathrm{Ric}$, which is much weaker than the full Riemann tensor.</p>\n\n<p>A hierarchy of invariants emerges:</p>\n<p style=\"text-align:center\">Riemann tensor $R^l_{ijk}$  $\\Rightarrow$  sectional curvature $K(\\sigma)$  $\\Rightarrow$  Ricci $\\mathrm{Ric}_{ij}$  $\\Rightarrow$  scalar $R$.</p>\n<p>Each arrow discards information. Theorems that control $R$ — e.g. the Gauss-Bonnet theorem in dim 2 and its higher-dimensional generalization the Chern-Gauss-Bonnet theorem — are more accessible than theorems controlling $\\mathrm{Ric}$, which are more accessible than theorems controlling the full curvature tensor.</p>\n\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "coda",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"coda\">\n<h2>11. Coda — what's next</h2>\n<p>Differential geometry is a crossroads. From the basic framework laid out above, several major directions fan out:</p>\n<ul>\n  <li><strong>Lie groups and principal bundles.</strong> A Lie group is a smooth manifold with a group structure where multiplication and inversion are smooth. The tangent space at the identity is a Lie algebra, and the adjoint representation ties the geometry to linear algebra. Principal $G$-bundles are the right setting for gauge theory; connections on them generalize the Levi-Civita connection. (Future notebook page: <code>lie-groups.html</code>.)</li>\n  <li><strong>Symplectic geometry.</strong> A symplectic manifold is a smooth manifold with a closed non-degenerate 2-form $\\omega$. The prototype is $T^*M$ with the canonical 2-form — the phase space of classical mechanics. Hamiltonian flows, Liouville's theorem, moment maps, and symplectic reduction live here. (Future: <code>symplectic.html</code>.)</li>\n  <li><strong>Complex geometry and Kähler manifolds.</strong> A complex structure $J$ on $M$ compatible with a Riemannian metric $g$ gives a Hermitian manifold; if the associated 2-form is closed, you get a <em>Kähler</em> manifold — the intersection of complex, symplectic, and Riemannian geometries. Examples: $\\mathbb{C}P^n$ with the Fubini-Study metric, Calabi-Yau manifolds. (Future: <code>complex-geometry.html</code>.)</li>\n  <li><strong>Global analysis and index theory.</strong> On a Riemannian manifold, elliptic operators — the Laplacian, Dirac, Dolbeault, de Rham — have Fredholm index determined by topology (Atiyah-Singer). This knits differential geometry to topology and analysis.</li>\n  <li><strong>General relativity.</strong> Einstein's theory is pseudo-Riemannian geometry in dimension 4 with signature $(-, +, +, +)$. The Einstein field equations relate curvature of spacetime to the stress-energy of matter. Schwarzschild, Kerr, FLRW solutions; black holes, cosmology.</li>\n  <li><strong>Geometric analysis.</strong> Curvature flows (Ricci flow, mean curvature flow) deform metrics toward canonical forms. Ricci flow was the key tool in Perelman's proof of the Poincaré conjecture.</li>\n</ul>\n\n<p>Classical differential geometry — the story of this page — is the common trunk. Every one of the branches above has its own character, its own questions, and its own techniques; but they all start with $(M, g)$, a smooth manifold and a way to measure.</p>\n\n<p>The big picture: a smooth manifold is a space where calculus works. A Riemannian metric is a local inner product that lets you measure. Curvature is the obstruction to the metric being flat. Topology constrains the total curvature (Gauss-Bonnet); conversely, controlled curvature constrains topology (Bonnet–Myers, Synge, Hadamard, Cheeger-Gromoll). The dialogue between curvature and topology is the deep engine of modern Riemannian geometry.</p>\n\n<div class=\"ok\">\n<p><strong>Recap.</strong></p>\n<ol>\n  <li>A curve has curvature ($\\kappa$) and torsion ($\\tau$) as its Euclidean invariants; a plane curve has signed $\\kappa(s)$, a space curve adds $\\tau(s)$. Together they determine the curve up to rigid motion.</li>\n  <li>A surface carries a first fundamental form $I$ (intrinsic — lengths, angles, areas) and a second fundamental form $II$ (extrinsic — how it bends in ambient space). The shape operator is $I^{-1}II$.</li>\n  <li>Gaussian curvature $K = \\det(S_p) = k_1 k_2$ is miraculously intrinsic (Theorema Egregium).</li>\n  <li>Geodesics satisfy $\\ddot\\gamma^k + \\Gamma^k_{ij}\\dot\\gamma^i\\dot\\gamma^j = 0$; on the sphere they are great circles, on the cylinder they are helices, on the plane they are straight lines.</li>\n  <li>Gauss–Bonnet: $\\int_S K\\,dA = 2\\pi\\chi(S)$. Curvature totals up to a topological invariant.</li>\n  <li>Abstract smooth manifolds generalize from $\\mathbb{R}^3$; Riemannian manifolds add a metric; Levi-Civita is unique torsion-free metric-compatible; Riemann curvature, Ricci, and scalar curvatures are successive contractions.</li>\n</ol>\n</div>\n\n</section>\n"
+          "html": "<section id=\"riemann\">\n<h2>10. Surfaces without a space around them</h2>\n<p>An ant needs only $E,F,G$. So why should the surface lie in space at all? In 1854 Bernhard Riemann proposed to start with the measuring itself. We take <a href=\"./smooth-manifolds.html#intro\">a smooth manifold</a>, a space that is covered by maps with smooth changes between them. A <strong>Riemannian metric</strong> $g$ is an inner product on each tangent space that varies smoothly. In coordinates</p>\n<p style=\"text-align:center\">$\\displaystyle ds^2=\\sum_{i,j}g_{ij}\\,dx_i\\,dx_j .$</p>\n<p>We can write down any positive definite $g_{ij}$ we like. A famous example is the upper half plane $y\\gt0$ with</p>\n<p style=\"text-align:center\">$\\displaystyle ds^2=\\frac{dx^2+dy^2}{y^2} .$</p>\n<p>So at the height $y$ a length is its usual length divided by $y$. What are the shortest paths?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n<!-- ====================== WIDGET STATE URL: space-curve 3D prototype ====================== -->\n"
+          "html": "\n"
         },
         {
-          "type": "widget-script",
-          "forWidget": "w-space",
-          "html": "<script>\n(function(){\n  function wire(){\n    if (!window.MVStateURL) return;\n    var widget = document.getElementById('w-space');\n    if (!widget) return;\n\n    // Register the <select> and the <input type=\"range\"> (handles curve choice + t).\n    window.MVStateURL.register('space-curve', {\n      inputs: ['#sc-pick', '#sc-t'],\n      onRestore: function(){ /* input/change events trigger the widget's own draw */ }\n    });\n\n    // Register yaw/pitch as a custom object — these aren't input elements.\n    window.MVStateURL.registerObject('space-curve-view', {\n      get: function(){\n        var v = window.__mvSpaceView;\n        if (!v) return null;\n        return { yaw: +v.yaw.toFixed(3), pitch: +v.pitch.toFixed(3) };\n      },\n      set: function(s){\n        var v = window.__mvSpaceView;\n        if (!v || !s) return;\n        if (typeof s.yaw   === 'number') v.yaw   = s.yaw;\n        if (typeof s.pitch === 'number') v.pitch = s.pitch;\n        if (typeof window.__mvSpaceDraw === 'function') window.__mvSpaceDraw();\n      }\n    });\n\n    // Observe drag end → snapshot yaw/pitch into the URL (debounced).\n    var svg = document.getElementById('sc-svg');\n    if (svg) {\n      var bump = function(){ window.MVStateURL.flush('space-curve-view'); };\n      svg.addEventListener('pointerup', bump);\n      svg.addEventListener('pointercancel', bump);\n    }\n\n    window.MVStateURL.addShareButton(widget, { label: '\\u{1F517} Share' });\n  }\n  // Delay one tick past DOMContentLoaded so the widget's IIFE has constructed `view`.\n  function deferred(){ setTimeout(wire, 0); }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', deferred);\n  else deferred();\n})();\n</script>"
+          "type": "widget",
+          "slug": "bend-planes",
+          "params": {
+            "widgetId": "w-gu-half",
+            "title": "The hyperbolic plane",
+            "hint": "drag the two points; yellow: the shortest path, blue: the straight path in the picture",
+            "figure": "half"
+          }
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>This is the <strong>hyperbolic plane</strong>. Its curvature follows from the formula in section 6. With $u=\\ln y$ the metric becomes $du^2+e^{-2u}dx^2$. So $\\sqrt G=e^{-u}$ and</p>\n<p style=\"text-align:center\">$\\displaystyle K=-\\frac{e^{-u}}{e^{-u}}=-1 .$</p>\n<p>By the theorem of section 8, a triangle in it with the angles $\\alpha,\\beta,\\gamma$ has the area $\\pi-(\\alpha+\\beta+\\gamma)$. No triangle has an area larger than $\\pi$, however long its sides are.</p>\n<p>Can we find this plane as a surface in space? David Hilbert proved in 1901 that there is no such smooth surface. Only pieces of it exist, for example on the pseudosphere, which looks like a trumpet. So the abstract point of view gives us something really new.</p>\n<p>In dimension $n$ one number is not enough. The curvature becomes <a href=\"./riemannian-geometry.html#curvature\">a tensor</a> that contains a number for each two-dimensional plane of directions. In <a href=\"./general-relativity.html#einstein-eq\">the theory of relativity</a> spacetime has such a metric, though not a positive one. Planets move on geodesics, and matter determines the curvature.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./smooth-manifolds.html#bundle\">Tangent bundle and vector fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "abstract-metrics",
+          "html": "<div class=\"quiz\" data-concept=\"abstract-metrics\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

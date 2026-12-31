@@ -6,70 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the functor-of-points picture, a scheme $X$ is encoded by which assignment?",
+          "q": "Let $X$ be given by $y^2=x^3+1$. What is $X(R)$?",
           "choices": [
-            "a single set $X(k)$ of $k$-rational points for a fixed field $k$",
-            "the functor $R \\mapsto X(R) := \\operatorname{Hom}_{\\mathsf{Sch}}(\\operatorname{Spec}\\,R, X)$ on $\\mathrm{CRing}$",
-            "the underlying topological space $|X|$ alone",
-            "the global sections $\\Gamma(X,\\mathcal{O}_X)$"
+            "The prime ideals of $R$",
+            "The real curve $y^2=x^3+1$",
+            "The pairs $(a,b)$ in $R^2$ with $b^2=a^3+1$",
+            "The polynomials in $x$ and $y$ over $R$"
           ],
-          "answer": 1,
-          "explain": "Yoneda says $X$ is determined by $h_X$. Restricting along $\\operatorname{Spec}\\dashv\\Gamma$ gives the functor $R\\mapsto X(R)=\\operatorname{Hom}(\\operatorname{Spec}\\,R,X)$ on commutative rings, which captures $X$ up to unique isomorphism."
-        },
-        {
-          "type": "mcq",
-          "q": "For $X = \\operatorname{Spec}\\,\\mathbb{Z}[x,y]/(y^2-x^3-1)$, what is $X(R)$?",
-          "choices": [
-            "$\\{(a,b)\\in R^2 : b^2 = a^3+1\\}$",
-            "the set of maximal ideals of $R$",
-            "the set of prime ideals of $\\mathbb{Z}[x,y]/(y^2-x^3-1)$",
-            "always a group of order $|R|$"
-          ],
-          "answer": 0,
-          "explain": "For an affine $X=\\operatorname{Spec}\\,A$, $X(R)=\\operatorname{Hom}_{\\mathrm{CRing}}(A,R)$. A ring hom out of $\\mathbb{Z}[x,y]/(y^2-x^3-1)$ is exactly a choice of $(a,b)\\in R^2$ satisfying the relation."
+          "answer": 2,
+          "explain": "A homomorphism from $\\mathbb Z[x,y]/(y^2-x^3-1)$ to $R$ is given by the images $a$ and $b$ of $x$ and $y$, and they must satisfy the equation."
         },
         {
           "type": "numeric",
-          "q": "For $X = \\operatorname{Spec}\\,\\mathbb{Z}[x,y]/(y^2-x^3-1)$, count $|X(\\mathbb{F}_2)|$ by brute force over $a,b\\in\\{0,1\\}$.",
-          "answer": 2,
+          "q": "How many solutions does $xy=1$ have in $\\mathbb Z/12$?",
+          "answer": 4,
           "tol": 0.000001,
-          "explain": "Over $\\mathbb{F}_2$, check all four pairs: $(0,0): 0\\ne 1$; $(0,1): 1=1$ ✓; $(1,0): 0 = 1^3+1 = 2 \\equiv 0$ ✓; $(1,1): 1 \\ne 0$. So $|X(\\mathbb{F}_2)|=2$."
+          "explain": "The units are $1,5,7,11$, and for each of them $y$ is determined."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a homomorphism $R\\to R'$ give?",
+          "choices": [
+            "A map $X(R)\\to X(R')$",
+            "A map $X(R')\\to X(R)$",
+            "An isomorphism $X(R)\\cong X(R')$",
+            "A map $X\\to X$"
+          ],
+          "answer": 0,
+          "explain": "We apply the homomorphism to each coordinate. The equations stay true."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Let $A = \\mathbb{Z}[x,y]/(y^2 - x^3 - 1)$ and $B = \\mathbb{Z}[t,t^{-1}]$. A ring map $f: A \\to B$ is determined by images $f(x) = u, f(y) = v$ in $B$ satisfying $v^2 = u^3 + 1$. Which of the following is a valid pair $(u,v)$ in $B = \\mathbb{Z}[t,t^{-1}]$?",
-          "choices": [
-            "$u = t,\\; v = 0$, since $0 = t^3 + 1$ in $B$",
-            "$u = 0,\\; v = 1$, since $1 = 0 + 1$ in $B$",
-            "$u = t^2,\\; v = t^3$, since $t^6 = t^6 + 1$ in $B$",
-            "$u = t^{-1},\\; v = t^{-2}$, since $t^{-4} = t^{-3} + 1$ in $B$"
-          ],
-          "answer": 1,
-          "hint": "A ring map is determined by images of generators subject to relations.",
-          "explain": "We need $v^2 = u^3 + 1$ in $\\mathbb{Z}[t,t^{-1}]$. Taking $u=0, v=1$ gives $1 = 0 + 1$ ✓. Taking $u=t, v=0$ would need $0 = t^3 + 1$, which is false in this ring. The other two similarly fail: neither $t^6 = t^6 + 1$ nor $t^{-4} = t^{-3} + 1$ holds."
-        },
-        {
           "type": "numeric",
-          "q": "Count $|X(\\mathbb{F}_3)|$ for $X = \\operatorname{Spec}\\,\\mathbb{Z}[x,y]/(y^2 - x^3 - 1)$ by checking all pairs $(a,b) \\in \\mathbb{F}_3^2$.",
-          "answer": 3,
+          "q": "How many solutions does $y^2=x^3+1$ have in $\\mathbb F_5$, without the point at infinity?",
+          "answer": 5,
           "tol": 0.000001,
-          "hint": "Enumerate $(a, b)$ pairs with $b^2 = a^3 + 1$ over $\\mathbb{F}_3$.",
-          "explain": "The squares in $\\mathbb{F}_3$ are $0$ and $1$. For $a=0$: $b^2=1$, so $b=1$ or $b=2$. For $a=1$: $b^2=2$, which has no solution. For $a=2$: $a^3+1=9=0$, so $b=0$. The points are $(0,1)$, $(0,2)$ and $(2,0)$, so $|X(\\mathbb{F}_3)|=3$."
+          "explain": "For $x=0,\\dots,4$ the number $x^3+1$ is $1,2,4,3,0$. The squares are $0,1,4$. So there are $2+0+2+0+1=5$ solutions.",
+          "hint": "List $x^3+1$ for all five $x$. Which of these numbers are squares?"
         },
         {
           "type": "mcq",
-          "q": "The correct order of reasoning that proves $h_X \\cong h_Y \\Rightarrow X \\cong Y$ (Yoneda uniqueness) is:",
+          "q": "$X(R)$ has exactly one element for every ring $R$. What is $X$?",
           "choices": [
-            "Choose a universal element in $h_X(Y)$, transport it to $h_Y(Y)$ via the natural isomorphism, then show the resulting maps $X\\to Y$ and $Y\\to X$ are inverses using naturality",
-            "Apply the Yoneda lemma with $F = h_Y$: $\\mathrm{Nat}(h_X, h_Y) \\cong h_Y(X) = \\operatorname{Hom}(X,Y)$, and symmetrically $\\mathrm{Nat}(h_Y,h_X)\\cong\\operatorname{Hom}(Y,X)$; composites of the two natural isomorphisms are identity natural transformations, hence the corresponding scheme maps compose to identities",
-            "Use that $h_X$ and $h_Y$ agree on all fields, so they agree on all rings by Noetherian induction",
-            "Observe that $h_X(\\mathbb{Z}) = \\operatorname{Hom}(X,\\mathbb{Z})$ determines $X$ as a topological space"
+            "The empty scheme",
+            "$\\mathbb A^1$",
+            "$\\operatorname{Spec}\\mathbb Q$",
+            "$\\operatorname{Spec}\\mathbb Z$"
           ],
-          "answer": 1,
-          "hint": "Yoneda gives a map by evaluating at $h_X(X) = \\mathrm{id}_X$.",
-          "explain": "Yoneda gives $\\mathrm{Nat}(h_X,h_Y)\\cong\\operatorname{Hom}(X,Y)$ and vice versa. A natural isomorphism $\\eta:h_X\\xrightarrow{\\sim}h_Y$ corresponds to $f:X\\to Y$ and $\\eta^{-1}$ to $g:Y\\to X$; since $\\eta^{-1}\\circ\\eta=\\mathrm{id}_{h_X}$ and Yoneda is an isomorphism of sets, $g\\circ f=\\mathrm{id}_X$ and $f\\circ g=\\mathrm{id}_Y$."
+          "answer": 3,
+          "explain": "There is exactly one homomorphism from $\\mathbb Z$ to each ring. For $\\mathbb Q$ there is none to $\\mathbb Z/2$.",
+          "hint": "Which ring has exactly one homomorphism to every other ring?"
         }
       ]
     },
@@ -78,70 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A functor $F:\\mathrm{CRing}\\to\\mathsf{Set}$ is representable by an affine scheme $\\operatorname{Spec}\\,A$ iff:",
+          "q": "Which ring represents the functor $R\\mapsto R^\\times$, the units?",
           "choices": [
-            "$F(R)$ is finite for every $R$",
-            "there is a natural isomorphism $F(R)\\cong\\operatorname{Hom}_{\\mathrm{CRing}}(A,R)$",
-            "$F$ preserves all colimits",
-            "$F$ sends fields to groups"
+            "$\\mathbb Z[t]$",
+            "$\\mathbb Z[t,t^{-1}]$",
+            "$\\mathbb Z[t]/(t^2)$",
+            "$\\mathbb Z$"
           ],
           "answer": 1,
-          "explain": "Representability by $\\operatorname{Spec}\\,A$ means exactly that $F\\cong h_{\\operatorname{Spec}\\,A}$, i.e. $F(R)\\cong\\operatorname{Hom}(A,R)$ naturally in $R$. The universal element is the image of $\\mathrm{id}_A$."
+          "explain": "A homomorphism sends $t$ to an element that has an inverse."
         },
         {
           "type": "mcq",
-          "q": "Which ring represents the multiplicative group functor $\\mathbb{G}_m$ with $\\mathbb{G}_m(R)=R^\\times$?",
+          "q": "When does a matrix over a ring $R$ have an inverse?",
           "choices": [
-            "$\\mathbb{Z}[t]$",
-            "$\\mathbb{Z}[t]/(t^2-1)$",
-            "$\\mathbb{Z}[t,t^{-1}]$",
-            "$\\mathbb{Z}[[t]]$"
+            "If its determinant is not $0$",
+            "If its determinant is a unit",
+            "If no entry is $0$",
+            "If all entries are units"
           ],
-          "answer": 2,
-          "explain": "A ring hom $\\mathbb{Z}[t,t^{-1}]\\to R$ is exactly a choice of unit of $R$ (the image of $t$ must be invertible). So $\\mathbb{G}_m=\\operatorname{Spec}\\,\\mathbb{Z}[t,t^{-1}]$."
+          "answer": 1,
+          "explain": "Modulo $6$ the determinant $2$ is not $0$, but it has no inverse."
         },
         {
           "type": "numeric",
-          "q": "The functor $\\mathrm{GL}_n$ is represented by $\\operatorname{Spec}\\,\\mathbb{Z}[x_{ij}, t]/(t\\det(X)-1)$. How many generators (counting $t$) does this ring have for $n=2$?",
-          "answer": 5,
+          "q": "How many matrices of size $2$ over $\\mathbb F_2$ have an inverse?",
+          "answer": 6,
           "tol": 0.000001,
-          "explain": "There are $n^2$ matrix entries $x_{ij}$ and one extra variable $t$ forcing $\\det$ invertible. For $n=2$: $4+1=5$ generators."
+          "explain": "The first column is one of $3$ vectors $\\ne0$, the second one of the $2$ others: $3\\cdot2=6$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The functor $F(R) = \\{f \\in R[x] : f \\text{ is monic of degree } 2\\}$ (monic quadratics over $R$) is representable. Which ring $A$ represents it?",
-          "choices": [
-            "$\\mathbb{Z}[a,b]$ — a monic degree-2 poly $x^2 + ax + b$ is a pair $(a,b)$",
-            "$\\mathbb{Z}[a,b]/(a^2 - 4b)$ — only squarefree polynomials",
-            "$\\mathbb{Z}[a,b,a^{-1}]$ — leading coefficient must be invertible",
-            "$\\mathbb{Z}[x]$ — polynomials are represented by the affine line"
-          ],
-          "answer": 0,
-          "hint": "Monic quadratics have two free coefficients: $A = \\mathbb{Z}[a_0, a_1]$.",
-          "explain": "A monic quadratic over $R$ is $x^2 + ax + b$ with $a,b \\in R$, determined by the pair $(a,b)$ freely. A ring map $\\mathbb{Z}[a,b] \\to R$ is exactly such a pair, so $F \\cong h_{\\operatorname{Spec}\\,\\mathbb{Z}[a,b]} = \\mathbb{A}^2$. No relation is needed since there is no constraint on $(a,b)$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following functors $\\mathrm{CRing} \\to \\mathsf{Set}$ is provably NOT representable by any scheme?",
-          "choices": [
-            "$R \\mapsto R$ (the forgetful functor)",
-            "$R \\mapsto \\operatorname{Hom}_{\\mathrm{CRing}}(\\mathbb{Z}[x], R)$",
-            "$R \\mapsto \\{\\text{idempotents of }R\\}/\\sim$, where $e\\sim e'$ iff $Re\\cong Re'$ as $R$-modules",
-            "$R \\mapsto R^\\times$"
-          ],
-          "answer": 2,
-          "hint": "Nonrepresentable functors usually fail descent or Zariski-sheafhood.",
-          "explain": "The functor of idempotents up to $\\sim$ is the functor of rank-1 projective modules; taking isomorphism classes rather than objects destroys the sheaf/descent condition (exactly as with $\\mathcal{M}_{1,1}$), so it is not representable by a scheme. The others are representable: $R \\mapsto R$ is $\\mathbb{A}^1$, $\\operatorname{Hom}(\\mathbb{Z}[x], R)$ is $\\mathbb{A}^1$ again, and $R^\\times$ is $\\mathbb{G}_m$."
-        },
-        {
           "type": "numeric",
-          "q": "The additive group scheme $\\mathbb{G}_a$ represents $R \\mapsto (R,+)$ and is $\\operatorname{Spec}\\,\\mathbb{Z}[t]$. Compute $|\\mathbb{G}_a(\\mathbb{F}_p)|$ for $p = 7$.",
-          "answer": 7,
+          "q": "How many matrices of size $2$ over $\\mathbb Z/4$ have an inverse?",
+          "answer": 96,
           "tol": 0.000001,
-          "hint": "Count $|\\mathbb{F}_4, +| = 4$.",
-          "explain": "$\\mathbb{G}_a(\\mathbb{F}_p) = (\\mathbb{F}_p, +)$, which has $p$ elements. For $p=7$: $|\\mathbb{G}_a(\\mathbb{F}_7)| = 7$."
+          "explain": "The determinant must be odd. So the matrix modulo $2$ has an inverse: $6$ possibilities. For each of them there are $2^4=16$ matrices modulo $4$.",
+          "hint": "A number modulo $4$ is a unit exactly if it is odd."
+        },
+        {
+          "type": "mcq",
+          "q": "The functor $F$ sends each scheme $T$ to the set of constant maps from $T$ to $\\{1,2\\}$. For $T$ with two pieces it has two elements. Why is it not representable?",
+          "choices": [
+            "It has too many elements for a field",
+            "Each representable functor has infinite values",
+            "It is not a functor",
+            "It is not a sheaf: different values on the two pieces can't be glued"
+          ],
+          "answer": 3,
+          "explain": "For a sheaf the two pieces could have independent values, and $F(T)$ would have four elements.",
+          "hint": "What are $F(U_1)$ and $F(U_2)$ for the two pieces?"
         }
       ]
     },
@@ -150,70 +124,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The moduli functor $\\mathcal{M}_{1,1}:R\\mapsto\\{\\text{elliptic curves over }R\\}/\\cong$ fails to be representable primarily because:",
+          "q": "What does a stack send to each $T$?",
           "choices": [
-            "there are too few elliptic curves over finite fields",
-            "elliptic curves have nontrivial automorphisms, so the set-valued functor cannot distinguish twisted families from products",
-            "elliptic curves are not algebraic varieties",
-            "the functor is not covariant"
+            "A groupoid",
+            "A ring",
+            "A number",
+            "A set"
           ],
-          "answer": 1,
-          "explain": "The automorphism $[-1]$ (and extra ones at $j=0,1728$) lets you build nontrivial families that are pointwise isomorphic to the trivial family but globally distinct. Passing to isomorphism classes forgets this gluing data, breaking the sheaf condition."
-        },
-        {
-          "type": "mcq",
-          "q": "The fix promoted by stacks is to replace the target category $\\mathsf{Set}$ by:",
-          "choices": [
-            "the category $\\mathsf{Top}$ of topological spaces",
-            "the category $\\mathsf{Grpd}$ of groupoids",
-            "the category $\\mathsf{Ab}$ of abelian groups",
-            "the category $\\mathsf{Ring}$ of rings"
-          ],
-          "answer": 1,
-          "explain": "An algebraic stack is (essentially) a sheaf of groupoids $\\mathrm{CRing}\\to\\mathsf{Grpd}$. Remembering automorphisms as 2-arrows restores descent, which taking isomorphism classes destroyed."
+          "answer": 0,
+          "explain": "Its objects are the families over $T$, and its arrows are the isomorphisms between them."
         },
         {
           "type": "numeric",
-          "q": "For an elliptic curve $E$ over a field of characteristic $0$ with generic $j$-invariant, what is $|\\mathrm{Aut}(E)|$?",
+          "q": "A family over the circle has $6$ points in each fibre, and after one turn they are shifted by $4$. How many connected pieces does it have?",
           "answer": 2,
           "tol": 0.000001,
-          "explain": "In characteristic $0$ a generic elliptic curve has automorphism group $\\{\\pm1\\}$, of order $2$ (only $j=0$ and $j=1728$ give larger automorphism groups)."
+          "explain": "The number of pieces is the greatest common divisor of $6$ and $4$."
+        },
+        {
+          "type": "mcq",
+          "q": "All fibres of a family are isomorphic. Is the family trivial?",
+          "choices": [
+            "Yes, always",
+            "Never",
+            "Not always, because one can glue with an automorphism",
+            "Only over a circle"
+          ],
+          "answer": 2,
+          "explain": "The shifted families over the circle are examples."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $S = \\{p_0, p_1\\}$ be a two-point base scheme and $E/k$ an elliptic curve. The product family $A = E \\times S$ and the twisted family $B$ (glued via $[-1]$ over one point) both have $\\mathcal{M}_{1,1}(\\{p_i\\}) = [E]$ for each $i$. Which statement correctly explains why this contradicts representability?",
+          "q": "What must the isomorphisms $\\varphi_{ij}$ satisfy, so that we can glue families with them?",
           "choices": [
-            "If $\\mathcal{M}_{1,1} \\cong h_M$, then any $S$-point of $M$ is a morphism $S \\to M$ uniquely determined by the functor value on $S$; but $A$ and $B$ are non-isomorphic families giving the same $S$-point, contradicting the bijection $\\mathcal{M}_{1,1}(S) \\cong \\operatorname{Hom}(S,M)$",
-            "The two families disagree at the level of $j$-invariants, so they must come from different points of $M$",
-            "A fine moduli space $M$ always has $|M(k)| = |\\mathcal{M}_{1,1}(k)|$, which fails for $k = \\mathbb{C}$",
-            "Stacks do not exist over non-algebraically-closed fields, so the argument is vacuous"
+            "$\\varphi_{ij}=\\varphi_{ji}$",
+            "$\\varphi_{ij}=1$",
+            "$\\varphi_{jk}\\varphi_{ij}=\\varphi_{ik}$ on triple intersections",
+            "$\\varphi_{ij}\\varphi_{jk}\\varphi_{ik}=0$"
           ],
-          "answer": 0,
-          "hint": "Twisting by $[-1] \\in \\mathrm{Aut}(E)$ gives a torsor that is not trivial globally.",
-          "explain": "A fine moduli space $M$ with $\\mathcal{M}_{1,1}\\cong h_M$ would give a bijection $\\mathcal{M}_{1,1}(S)\\cong\\operatorname{Hom}(S,M)$. Both $A$ and $B$ define the same element of $\\mathcal{M}_{1,1}(S)$ (same isomorphism class at each point), hence the same map $S\\to M$, hence $A\\cong B$ by the universal property — but $A \\not\\cong B$ as families. Contradiction."
+          "answer": 2,
+          "explain": "Going from $U_i$ to $U_k$ directly must be the same as going through $U_j$.",
+          "hint": "How can one go from $U_i$ to $U_k$?"
         },
         {
           "type": "mcq",
-          "q": "Elliptic curves with full level-$N$ structure (a choice of basis for $E[N]$) are representable by the modular curve $Y(N)$ for $N\\ge 3$. What is the key reason adding level structure restores representability?",
+          "q": "We glue coverings of the circle with $3$ points in each fibre from an arc, with any permutation. How many are there up to isomorphism?",
           "choices": [
-            "Level structure makes the curves proper over $\\operatorname{Spec}\\,\\mathbb{Z}$",
-            "Level structure forces $\\mathrm{Aut}(E,\\alpha_N) = \\{\\mathrm{id}\\}$ (over a base where $N$ is invertible), eliminating the automorphism obstruction",
-            "The modular curve $Y(N)$ is affine, unlike $\\mathcal{M}_{1,1}$",
-            "Level structure turns the problem into a linear algebra problem, hence always representable"
+            "Three",
+            "One",
+            "Six",
+            "Infinitely many"
           ],
-          "answer": 1,
-          "hint": "Level-$N$ kills the automorphism group for $N \\ge 3$.",
-          "explain": "An automorphism of $(E,\\alpha_N)$ must fix the level-$N$ basis. For $N\\ge 3$ the only automorphism of $E$ that fixes $E[N]$ pointwise is the identity (since $[-1]$ acts as $-1\\ne 1$ on $N$-torsion when $N>2$). With trivial automorphisms, the twisted-family obstruction vanishes and the moduli functor is representable."
-        },
-        {
-          "type": "numeric",
-          "q": "An elliptic curve with $j = 1728$ over $\\mathbb{Q}(i)$ has $\\mathrm{Aut}(E) \\cong \\mathbb{Z}/4\\mathbb{Z}$. What is $|\\mathrm{Aut}(E)|$?",
-          "answer": 4,
-          "tol": 0.000001,
-          "hint": "Automorphisms of $E$ at $j = 1728$ form $\\mathbb{Z}/4$; base change to $\\mathbb{Q}(i)$ sees them all.",
-          "explain": "The curve $y^2 = x^3 - x$ (j=1728) has the extra automorphism $(x,y)\\mapsto(-x,iy)$ of order 4 over a field containing $i$. So $|\\mathrm{Aut}(E)| = 4$."
+          "answer": 0,
+          "explain": "Two permutations give isomorphic coverings exactly if they are conjugate. In the group of permutations of $3$ things there are three classes: the identity, the swaps and the cycles of length $3$.",
+          "hint": "What changes if we number the points of the fibre differently?"
         }
       ]
     },
@@ -222,71 +188,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Yoneda embedding $h_{(-)}:\\mathsf{Sch} \\hookrightarrow \\mathrm{Fun}(\\mathsf{Sch}^{\\mathrm{op}},\\mathsf{Set})$ is:",
+          "q": "Which rule $R\\to R$, for all rings $R$, is a natural transformation?",
           "choices": [
-            "faithful but not full",
-            "full but not faithful",
-            "fully faithful",
-            "neither full nor faithful"
+            "$x\\mapsto1$ for units and $0$ otherwise",
+            "$x\\mapsto0$ for $x=0$ and $1$ otherwise",
+            "$x\\mapsto$ the inverse of $x$, or $0$ if there is none",
+            "$x\\mapsto x^3-x$"
           ],
-          "answer": 2,
-          "hint": "What does the Yoneda lemma say about natural transformations $h_X \\to h_Y$?",
-          "explain": "The Yoneda lemma gives $\\mathrm{Nat}(h_X, h_Y) \\cong \\operatorname{Hom}_{\\mathsf{Sch}}(X,Y)$ naturally, so $X \\mapsto h_X$ is fully faithful: every natural transformation between representables comes from a unique scheme map."
+          "answer": 3,
+          "explain": "The natural rules are exactly the polynomials with whole coefficients."
         },
         {
           "type": "mcq",
-          "q": "Under Yoneda, the universal element of $h_X(X) = \\operatorname{Hom}(X,X)$ that witnesses representability is:",
+          "q": "What follows if $h_X\\cong h_Y$?",
           "choices": [
-            "the zero map",
-            "the identity $\\mathrm{id}_X$",
-            "the structure map $X \\to \\operatorname{Spec}\\,\\mathbb{Z}$",
-            "any closed immersion"
+            "$X$ and $Y$ have the same dimension, but need not be isomorphic",
+            "$X\\cong Y$",
+            "Only $X(\\mathbb C)=Y(\\mathbb C)$",
+            "Nothing about $X$ and $Y$"
           ],
           "answer": 1,
-          "explain": "The Yoneda lemma identifies $\\mathrm{Nat}(h_X,F) \\cong F(X)$ by evaluating on $\\mathrm{id}_X$. So the identity is the universal $X$-point, and every natural transformation is recovered by pushing $\\mathrm{id}_X$ forward."
+          "explain": "The isomorphism and its inverse come from maps $X\\to Y$ and $Y\\to X$, and these are inverse to each other."
         },
         {
-          "type": "numeric",
-          "q": "Let $F(R) = R \\times R$ as a set-valued functor on $\\mathrm{CRing}$. Which scheme represents $F$? Enter the integer $n$ such that $F \\cong h_{\\mathbb{A}^n}$.",
-          "answer": 2,
-          "tol": 0.000001,
-          "explain": "$\\mathbb{A}^n(R) = \\operatorname{Hom}(\\mathbb{Z}[x_1,\\dots,x_n], R) = R^n$. To get $R \\times R = R^2$ we take $n=2$, so $F$ is represented by the affine plane $\\mathbb{A}^2$."
+          "type": "mcq",
+          "q": "In the proof of the lemma, to which element do we apply $\\alpha:h_X\\to F$?",
+          "choices": [
+            "To the zero map",
+            "To the identity $X\\to X$",
+            "To a point with values in a field",
+            "To all points at once"
+          ],
+          "answer": 1,
+          "explain": "Every point $g:T\\to X$ arises from the identity by composing with $g$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Suppose $\\eta: h_X \\Rightarrow h_Y$ is a natural transformation. Unraveling full faithfulness, the correct chain of steps to produce a scheme map $f: X \\to Y$ from $\\eta$ is:",
+          "q": "The rule $x\\mapsto x^p$ on all rings with $p=0$ in them respects sums and products. What does this give?",
           "choices": [
-            "Evaluate $\\eta$ at an arbitrary field $k$, pick any element of $h_X(k)$, and define $f$ by what $\\eta_k$ does to it",
-            "Apply the Yoneda lemma: $\\eta$ corresponds to an element $\\eta_X(\\mathrm{id}_X) \\in h_Y(X) = \\operatorname{Hom}(X,Y)$; this element is $f$; naturality of $\\eta$ recovers $\\eta_R$ for all $R$ as $h_Y(-)$ applied to $f$",
-            "Take the colimit of $\\eta_R$ over all $R$ to assemble a global map",
-            "Use that $h_X$ and $h_Y$ are sheaves for the Zariski topology, then apply the gluing axiom to local components of $\\eta$"
+            "An isomorphism $\\mathbb A^1\\cong\\mathbb A^1$",
+            "Nothing, because $x^p$ is not natural",
+            "The identity of $\\mathbb A^1$",
+            "A homomorphism of ring schemes $\\mathbb A^1\\to\\mathbb A^1$ over $\\mathbb F_p$"
           ],
-          "answer": 1,
-          "hint": "Evaluate the natural transformation at the identity element.",
-          "explain": "Full faithfulness goes: $\\mathrm{Nat}(h_X,h_Y)\\xrightarrow{\\sim}h_Y(X)=\\operatorname{Hom}(X,Y)$ by $\\eta\\mapsto\\eta_X(\\mathrm{id}_X)$. The inverse sends $f$ to the natural transformation whose $R$-component is $h_Y(-)\\circ f_* = (-\\circ f)$. Naturality is exactly this formula; no choices or colimits are needed."
+          "answer": 3,
+          "explain": "The rule is a polynomial, so it is a map of schemes. It is not an isomorphism, because no polynomial is an inverse. This is the Frobenius map.",
+          "hint": "Is the rule a polynomial? Does it have an inverse polynomial?"
         },
         {
           "type": "mcq",
-          "q": "A presheaf $F:\\mathsf{Sch}^{\\mathrm{op}}\\to\\mathsf{Set}$ lies in the essential image of the Yoneda embedding (i.e., is representable) iff it satisfies which conditions?",
+          "q": "Which are the natural rules $R^\\times\\to R^\\times$ that respect products?",
           "choices": [
-            "$F$ is a sheaf for the Zariski topology and $F$ has a cover by representable open subfunctors with affine overlaps",
-            "$F$ preserves all limits in $\\mathsf{Sch}$",
-            "$F$ sends colimits in $\\mathsf{Sch}$ to limits in $\\mathsf{Set}$",
-            "$F(k)$ is a variety over $k$ for every algebraically closed field $k$"
+            "The powers $x\\mapsto x^m$ with $m\\in\\mathbb Z$",
+            "Only $x\\mapsto x$",
+            "All polynomials",
+            "The powers $x\\mapsto x^m$ with $m\\ge0$"
           ],
           "answer": 0,
-          "hint": "Representability needs the Zariski-sheaf property and local representability.",
-          "explain": "By Grothendieck's representability theorem (in the affine case: Zariski sheaf + covering by representable opens), a presheaf is a scheme iff it satisfies Zariski descent and is locally isomorphic to affine schemes. Preserving limits is not sufficient: the structure sheaf condition is the key extra datum."
-        },
-        {
-          "type": "numeric",
-          "q": "Via Yoneda, $\\mathrm{Nat}(h_{\\mathbb{A}^1}, h_{\\mathbb{A}^2}) \\cong \\operatorname{Hom}_{\\mathsf{Sch}}(\\mathbb{A}^1, \\mathbb{A}^2) \\cong \\operatorname{Hom}_{\\mathrm{CRing}}(\\mathbb{Z}[x,y], \\mathbb{Z}[t])$. A ring map is determined by images $x\\mapsto f(t),\\, y\\mapsto g(t)$. How many such natural transformations correspond to linear maps $x\\mapsto t,\\, y\\mapsto t^2 - 1$? Enter $1$ if this is a valid natural transformation, $0$ otherwise.",
-          "answer": 1,
-          "tol": 0.000001,
-          "hint": "Natural transformations correspond to elements of $h_Y(\\mathbb{A}^1)$.",
-          "explain": "A ring map $\\mathbb{Z}[x,y]\\to\\mathbb{Z}[t]$ is determined freely by any images of $x$ and $y$ (no relations in $\\mathbb{Z}[x,y]$). So $x\\mapsto t,\\, y\\mapsto t^2-1$ is a valid ring map, hence a valid natural transformation via Yoneda. The answer is $1$."
+          "explain": "Such a rule is given by a unit in $\\mathbb Z[t,t^{-1}]$. The units are $\\pm t^m$, and the sign must be $+$, because $1$ goes to $1$.",
+          "hint": "What are the units of $\\mathbb Z[t,t^{-1}]$?"
         }
       ]
     },
@@ -295,70 +257,298 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "If $X \\to \\operatorname{Spec}\\,\\mathbb{Z}$ is a scheme and $S = \\operatorname{Spec}\\,k$, then for a $k$-algebra $R$ the base-changed scheme $X_k$ satisfies:",
+          "q": "What are the points of $X\\times_SS'$ with values in $T$?",
           "choices": [
-            "$X_k(R) = X(R)$ as a set",
-            "$X_k(R) = X(R)$ viewed only via its $k$-algebra structure on $R$",
-            "$X_k(R) = \\operatorname{Hom}_k(R, k)$",
-            "$X_k(R)$ is always empty when $k$ has characteristic $p$"
+            "All pairs of points",
+            "The points of $X$ that also lie in $S'$",
+            "The pairs of points with the same image in $S(T)$",
+            "The maps $X\\to S'$"
           ],
-          "answer": 1,
-          "explain": "Base change to $k$ remembers the same functor $X$ but restricted to the slice category of $k$-algebras. Equivalently $X_k(R) = X(R)$ where $R$ is regarded with its given $k$-algebra structure — pulling back along $\\operatorname{Spec}\\,R \\to \\operatorname{Spec}\\,k \\to \\operatorname{Spec}\\,\\mathbb{Z}$."
+          "answer": 2,
+          "explain": "This is the definition, for each $T$ separately."
         },
         {
           "type": "mcq",
-          "q": "The functor-of-points identity $(X \\times_S Y)(T) = X(T) \\times_{S(T)} Y(T)$ says that the fiber product of schemes:",
+          "q": "Which ring belongs to the fiber product of $\\operatorname{Spec}A$ and $\\operatorname{Spec}B$ over $\\operatorname{Spec}C$?",
           "choices": [
-            "is computed by taking pointwise fiber products of sets",
-            "requires a cofibrant replacement",
-            "only works when $S = \\operatorname{Spec}\\,\\mathbb{Z}$",
-            "agrees with the disjoint union $X(T) \\sqcup Y(T)$"
+            "$A\\oplus C\\oplus B$",
+            "$A\\times B$",
+            "$A\\otimes_CB$",
+            "$\\operatorname{Hom}(A,B)$"
           ],
-          "answer": 0,
-          "explain": "Representable functors preserve limits. So the representable functor of $X \\times_S Y$ is the pointwise fiber product of the representable functors of $X, S, Y$ — this is exactly what lets you compute base changes by solving equations over each test ring."
+          "answer": 2,
+          "explain": "A homomorphism from it is a pair of homomorphisms from $A$ and $B$ that agree on $C$."
         },
         {
           "type": "numeric",
-          "q": "Let $X = \\operatorname{Spec}\\,\\mathbb{Z}[x]/(x^2+1)$. How many elements does $X(\\mathbb{F}_5) = X \\times_{\\operatorname{Spec}\\,\\mathbb{Z}} \\operatorname{Spec}\\,\\mathbb{F}_5$ have at the level of $\\mathbb{F}_5$-points?",
+          "q": "Let $X\\to S$ be $s=x^2$ over $\\mathbb F_{13}$. How many points with values in $\\mathbb F_{13}$ does the fibre over $s=4$ have?",
           "answer": 2,
           "tol": 0.000001,
-          "explain": "$X(\\mathbb{F}_5) = \\{a \\in \\mathbb{F}_5 : a^2 = -1\\}$. Since $2^2 = 4 \\equiv -1 \\pmod 5$ and $3^2 = 9 \\equiv -1 \\pmod 5$, there are exactly $2$ solutions."
+          "explain": "$x=2$ and $x=11$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $X = \\operatorname{Spec}\\,\\mathbb{Z}[x]/(x^2 - p)$ for a prime $p$. At the special fiber $\\operatorname{Spec}\\,\\mathbb{F}_p$, the base-changed scheme $X_{\\mathbb{F}_p}$ is $\\operatorname{Spec}\\,\\mathbb{F}_p[x]/(x^2)$. What kind of scheme is this?",
+          "q": "Let $X=\\operatorname{Spec}\\mathbb C$, as a scheme over $\\mathbb R$. How many points does $X_{\\mathbb C}$ have?",
           "choices": [
-            "A reduced scheme with two $\\mathbb{F}_p$-points",
-            "A non-reduced fat point (double point): a single closed point with nilpotent in the structure ring",
-            "The empty scheme",
-            "A smooth curve over $\\mathbb{F}_p$"
+            "Two",
+            "One",
+            "Infinitely many",
+            "None"
           ],
-          "answer": 1,
-          "hint": "Base change to $\\mathbb{F}_p$: $x^2 \\equiv 0 \\pmod p$ has the special fiber.",
-          "explain": "$\\mathbb{F}_p[x]/(x^2)$ is the dual numbers over $\\mathbb{F}_p$: it has a unique maximal ideal $(x)$, so a single closed point, but $x$ is nonzero and nilpotent. This is a non-reduced fat point encoding the ramification of $p$ in $X$. The two generic roots $\\pm\\sqrt{p}$ collide modulo $p$."
+          "answer": 0,
+          "explain": "$\\mathbb C\\otimes_{\\mathbb R}\\mathbb C=\\mathbb C[x]/(x^2+1)\\cong\\mathbb C\\times\\mathbb C$.",
+          "hint": "Write $\\mathbb C=\\mathbb R[x]/(x^2+1)$ and factor $x^2+1$ over $\\mathbb C$."
         },
         {
           "type": "mcq",
-          "q": "The Weil restriction $\\mathrm{Res}_{\\mathbb{C}/\\mathbb{R}}\\,\\mathbb{A}^1_{\\mathbb{C}}$ represents the functor $R \\mapsto \\mathbb{A}^1_{\\mathbb{C}}(R \\otimes_{\\mathbb{R}} \\mathbb{C}) = R\\otimes_\\mathbb{R}\\mathbb{C}$ on $\\mathbb{R}$-algebras. Which real scheme represents this functor?",
+          "q": "Which real equation describes the Weil restriction of $x^2=-1$, with $x=a+bi$?",
           "choices": [
-            "$\\mathbb{A}^1_{\\mathbb{R}}$, since $R$ and $R\\otimes_\\mathbb{R}\\mathbb{C}$ have the same underlying set",
-            "$\\mathbb{A}^2_{\\mathbb{R}}$, since $R\\otimes_\\mathbb{R}\\mathbb{C}\\cong R\\times R$ as an $R$-module and the functor sends $R$ to $R^2$",
-            "$\\operatorname{Spec}\\,\\mathbb{R}[x,y]/(x^2+y^2-1)$, the real circle",
-            "$\\mathbb{A}^1_{\\mathbb{C}}$ viewed as a real scheme by restriction of scalars to $\\mathbb{R}$"
+            "$a^2+b^2=1$",
+            "$ab=1$",
+            "$a^2=-1$ and $b^2=-1$",
+            "$a^2-b^2=-1$ and $2ab=0$"
+          ],
+          "answer": 3,
+          "explain": "$(a+bi)^2=a^2-b^2+2abi$. We compare the real and the imaginary part with $-1$.",
+          "hint": "Square $a+bi$."
+        }
+      ]
+    },
+    "nilpotent-probes": {
+      "title": "Points with values in dual numbers",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why can no field tell $x=0$ and $x^2=0$ apart?",
+          "choices": [
+            "Fields have no zero",
+            "In a field $x^2=0$ gives $x=0$",
+            "In a field $x^2=0$ holds for all $x$",
+            "The two rings $\\mathbb Z[x]/(x)$ and $\\mathbb Z[x]/(x^2)$ are isomorphic"
           ],
           "answer": 1,
-          "hint": "Weil restriction doubles the dimension over $\\mathbb{R}$.",
-          "explain": "As an $\\mathbb{R}$-module, $\\mathbb{C} \\cong \\mathbb{R}^2$ (via $a+bi\\mapsto(a,b)$), so $R\\otimes_\\mathbb{R}\\mathbb{C}\\cong R^2$. The functor $R\\mapsto R^2$ is $\\mathbb{A}^2_{\\mathbb{R}}$. This is the classical fact that $\\mathrm{Res}_{\\mathbb{C}/\\mathbb{R}}\\,\\mathbb{A}^1$ is $\\mathbb{A}^2_{\\mathbb{R}}$, explaining why a complex variable has two real degrees of freedom."
+          "explain": "A field has no nilpotent elements except $0$."
         },
         {
           "type": "numeric",
-          "q": "Let $X = \\operatorname{Spec}\\,\\mathbb{Z}[x]/(x^2+1)$ and $Y = \\operatorname{Spec}\\,\\mathbb{Z}[y]/(y^2+1)$. Using the fiber-product formula $(X\\times_{\\operatorname{Spec}\\,\\mathbb{Z}} Y)(\\mathbb{F}_5) = X(\\mathbb{F}_5) \\times Y(\\mathbb{F}_5)$, compute $|(X \\times Y)(\\mathbb{F}_5)|$.",
-          "answer": 4,
+          "q": "How many solutions does $x^2=0$ have in the dual numbers over $\\mathbb F_{11}$?",
+          "answer": 11,
           "tol": 0.000001,
-          "hint": "Count ring maps to each of the factors.",
-          "explain": "$X(\\mathbb{F}_5) = \\{2,3\\}$ (solutions to $a^2\\equiv -1\\pmod 5$), so $|X(\\mathbb{F}_5)|=2$. Similarly $|Y(\\mathbb{F}_5)|=2$. The fiber-product formula gives $|X(\\mathbb{F}_5)|\\times|Y(\\mathbb{F}_5)| = 2\\times 2 = 4$."
+          "explain": "The solutions are $b\\varepsilon$ with $b\\in\\mathbb F_{11}$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is $(2+3\\varepsilon)(1-\\varepsilon)$?",
+          "choices": [
+            "$2-3\\varepsilon$",
+            "$2+\\varepsilon$",
+            "$2+3\\varepsilon$",
+            "$2$"
+          ],
+          "answer": 1,
+          "explain": "$2-2\\varepsilon+3\\varepsilon-3\\varepsilon^2=2+\\varepsilon$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many solutions does $x^2=0$ have in $\\mathbb Z/9$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$x$ must be divisible by $3$: $0,3,6$. This ring also has nilpotent elements.",
+          "hint": "When is $x^2$ divisible by $9$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The line $y=c$ meets the parabola $y=x^2$. For which real $c$ does the intersection have nilpotent functions?",
+          "choices": [
+            "For all $c$",
+            "For $c\\lt0$",
+            "For $c\\gt0$",
+            "Only for $c=0$"
+          ],
+          "answer": 3,
+          "explain": "The intersection is given by $x^2=c$. For $c\\ne0$ the polynomial has two different complex roots, and then there are no nilpotent functions.",
+          "hint": "When does $x^2-c$ have a double root?"
+        }
+      ]
+    },
+    "dual-number-points": {
+      "title": "Tangent vectors as points",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "The pair $P+\\varepsilon v$ is a point of the curve $f=0$. What does this say?",
+          "choices": [
+            "$P$ lies on the curve and $v$ is tangent to it at $P$",
+            "$P=0$",
+            "$P+v$ lies on the curve",
+            "$v$ has length $1$"
+          ],
+          "answer": 0,
+          "explain": "$f(P)=0$ is the part without $\\varepsilon$. The part with $\\varepsilon$ is the linear condition on $v$."
+        },
+        {
+          "type": "numeric",
+          "q": "Take $f=xy$ and $P=(0,0)$. What is the dimension of the tangent space?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$(\\varepsilon v_1)(\\varepsilon v_2)=0$ for all $v$. So all vectors are allowed."
+        },
+        {
+          "type": "numeric",
+          "q": "The curve is $y=x^2$ and $P=(3,9)$. For which $v_2$ is $P+\\varepsilon(1,v_2)$ a point of it?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$(3+\\varepsilon)^2=9+6\\varepsilon$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$1+\\varepsilon v$ is a matrix with entries in $k[\\varepsilon]$. When is its determinant $1$?",
+          "choices": [
+            "If $v=0$",
+            "If $\\det v=0$",
+            "If the trace of $v$ is $0$",
+            "Always"
+          ],
+          "answer": 2,
+          "explain": "$\\det(1+\\varepsilon v)=1+\\varepsilon\\operatorname{tr}v$. So the tangent space of $SL_n$ at $1$ consists of the matrices with trace $0$.",
+          "hint": "Compute the determinant for a matrix of size $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "$P$ is the point $(0,0)$ of $y^2=x^3$, and $v=(0,1)$. Does $P+\\varepsilon v$ come from a point with values in $k[t]/(t^3)$, if $t$ is sent to $\\varepsilon$?",
+          "choices": [
+            "Yes, take $(t^2,t)$",
+            "Yes, take $(0,t)$",
+            "No, because $y^2$ has the term $t^2$ and $x^3=0$",
+            "No, because $v$ is not tangent"
+          ],
+          "answer": 2,
+          "explain": "We need $x=at^2$ and $y=t+bt^2$. Then $x^3=0$, but $y^2=t^2\\ne0$. The vector is allowed, but it can't be continued.",
+          "hint": "Write $x=at^2$ and $y=t+bt^2$."
+        }
+      ]
+    },
+    "projective-functor": {
+      "title": "Points of projective space in a ring",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many points does $\\mathbb P^1$ have over $\\mathbb F_{17}$?",
+          "answer": 18,
+          "tol": 0.000001,
+          "explain": "The $17$ points $(x:1)$ and the point $(1:0)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which pair gives a point of $\\mathbb P^1$ over $\\mathbb Z/10$?",
+          "choices": [
+            "$(2:5)$",
+            "$(5:0)$",
+            "$(4:6)$",
+            "$(2:4)$"
+          ],
+          "answer": 0,
+          "explain": "$5-2\\cdot2=1$. In the other pairs both numbers are divisible by $2$ or by $5$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a point of $\\mathbb P^n$ with values in $R$?",
+          "choices": [
+            "Any submodule of $R^{n+1}$",
+            "A prime ideal of $R$",
+            "An element $\\ne0$ of $R^{n+1}$",
+            "A direct summand of $R^{n+1}$ of rank $1$"
+          ],
+          "answer": 3,
+          "explain": "Over a field these are the lines through $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many points does $\\mathbb P^1$ have over $\\mathbb Z/15$?",
+          "answer": 24,
+          "tol": 0.000001,
+          "explain": "A point modulo $15$ is a point modulo $3$ together with one modulo $5$: $4\\cdot6=24$.",
+          "hint": "Use $\\mathbb Z/15\\cong\\mathbb Z/3\\times\\mathbb Z/5$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does $\\mathbb P^1(\\mathbb Z)=\\mathbb P^1(\\mathbb Q)$ hold?",
+          "choices": [
+            "Both sets are empty",
+            "Each rational point can be written with whole coordinates without a common factor, unique up to sign",
+            "$\\mathbb Z$ and $\\mathbb Q$ are isomorphic",
+            "Each whole number is a unit in $\\mathbb Z$"
+          ],
+          "answer": 1,
+          "explain": "We multiply with the common denominator and divide by the greatest common divisor. Then $rx+sy=1$ has a solution.",
+          "hint": "Take $(\\frac12:\\frac13)$ and remove the denominators."
+        }
+      ]
+    },
+    "twists-moduli": {
+      "title": "Twists of elliptic curves",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "$E$ over $\\mathbb F_{11}$ has $15$ points. How many points does its twist $E'$ have?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "The sum is $2p+2=24$."
+        },
+        {
+          "type": "mcq",
+          "q": "Over which fields are $E:y^2=x^3+ax+b$ and $E':dy^2=x^3+ax+b$ isomorphic by $(x,y)\\mapsto(x,wy)$?",
+          "choices": [
+            "Over every field that contains $\\mathbb F_p$",
+            "Over fields that contain a root $w$ of $w^2=d$",
+            "Only over $\\mathbb F_p$",
+            "Over no field"
+          ],
+          "answer": 1,
+          "explain": "$(wy)^2=dy^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is the functor of elliptic curves up to isomorphism not representable?",
+          "choices": [
+            "There are infinitely many elliptic curves",
+            "Elliptic curves over $\\mathbb F_p$ do not exist",
+            "The number $j$ is not defined for all curves",
+            "Two different elements over $\\mathbb F_p$ become equal over a larger field"
+          ],
+          "answer": 3,
+          "explain": "For $h_M$ the map $M(\\mathbb F_p)\\to M(K)$ is injective."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "How does a point of order $N\\ge4$ help?",
+          "choices": [
+            "No automorphism except the identity keeps it fixed",
+            "It makes the curve singular",
+            "It makes $j=0$",
+            "It removes the point at infinity"
+          ],
+          "answer": 0,
+          "explain": "For example $(x,y)\\mapsto(x,-y)$ sends a point $P$ to $-P$, and $P=-P$ holds only if the order is $1$ or $2$.",
+          "hint": "What does $(x,y)\\mapsto(x,-y)$ do to the point?"
+        },
+        {
+          "type": "numeric",
+          "q": "Take $p=7$ and $y^2=x^3+1$. How many points does this curve have, with the point at infinity?",
+          "answer": 12,
+          "tol": 0.000001,
+          "explain": "$x^3$ is $0$ for $x=0$, it is $1$ for $x=1,2,4$ and $-1$ for $x=3,5,6$. So $x^3+1$ is $1$, three times $2$ and three times $0$. Since $2=3^2$ is a square, we get $2+6+3=11$ points, and one at infinity.",
+          "hint": "The third powers modulo $7$ are $0$, $1$ and $-1$."
         }
       ]
     }

@@ -3,7 +3,7 @@
 A **self-contained shared** renderer for drag-to-rotate 3D parametric surfaces.
 It is the registry's answer to the *dimension* monoculture (the corpus was
 ~99% 2D): any topic can drop in a rotatable surface without the page-global
-`make3DDraggable`/`proj3` helpers that the older `surface-viewer` slug requires.
+`make3DDraggable`/`proj3` helpers.
 
 The renderer owns the whole 3D engine; the author supplies only the surface.
 
@@ -36,4 +36,4 @@ See [`schema.json`](./schema.json). Required: `widgetId`, `svgId`, `outputId`,
 
 `renderScript` is the HTML/SVG engine; a react-three-fiber consumer can ignore
 it and rebuild the surface from `surf` + the structural params. `bodyScript` is
-an author artifact (the surface formula), like `parametric-plot`/`surface-viewer`.
+an author artifact (the surface formula), like `parametric-plot`.

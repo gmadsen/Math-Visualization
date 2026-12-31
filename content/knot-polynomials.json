@@ -1,38 +1,41 @@
 {
   "topic": "knot-polynomials",
   "title": "Knot polynomials",
-  "hero": "<section class=\"hero\">\n  <h1>Knot polynomials</h1>\n  <p class=\"sub\">Tangled circles in $S^3$, projected to a plane and reduced by three local moves, then turned into Laurent polynomials. From Alexander to Jones to HOMFLY to the modern quantum picture: each step trades more topology for more algebra.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Knot polynomials</h1>\n  <p class=\"sub\">Tie a knot in a string and glue the two ends together. Can you still untie it? If you try for an hour and fail, this proves nothing. This page shows how to prove it. We attach a colouring, a polynomial, and at last a whole table to a picture of a knot, and none of them changes when the string moves.</p>\n</section>",
   "sections": [
     {
       "id": "knots",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"knots\">\n<h2>1. Knots and links</h2>\n<p>A <em>knot</em> is an embedding $K\\colon S^1 \\hookrightarrow S^3$ — a circle sitting inside a 3-sphere without self-intersections. A <em>link</em> is the same but with finitely many disjoint circles. We never just look at the image: two embeddings count as the same knot when one can be continuously deformed into the other through embeddings, i.e. when there is an <strong>ambient isotopy</strong> of $S^3$ carrying one to the other. The equivalence class of the round circle is the <em>unknot</em>; everything else is a genuine tangle.</p>\n\n<p>Why $S^3$ and not $\\mathbb{R}^3$? Because the one-point compactification adds nothing topologically — every knot in $\\mathbb{R}^3$ misses some point at infinity, and any ambient isotopy can be pushed away from that point. Working in $S^3$ makes the symmetry between a knot and its complement cleaner: the knot complement $S^3 \\setminus K$ is a 3-manifold whose homotopy type detects (almost) everything about $K$.</p>\n\n<div class=\"ok\"><strong>Knot table starter pack.</strong> The simplest non-trivial knots are the <em>trefoil</em> $3_1$ (3 crossings, two mirror forms), the <em>figure-eight</em> $4_1$ (4 crossings, equal to its mirror), and the $5_1$ and $5_2$ knots. The simplest non-trivial link is the <em>Hopf link</em>, two circles linked through each other once.</div>\n\n"
+          "html": "<section id=\"knots\">\n<h2>1. Closed strings</h2>\n<p>A <strong>knot</strong> is a closed curve in space that does not meet itself. We think of a string whose ends are glued. Two knots are the same if we can move one into the other without cutting the string and without pulling it through itself. The knot that can be moved into a round circle is called the <strong>unknot</strong>.</p>\n<p>We draw a knot in the plane. At each crossing we show which strand runs below, by a gap. Such a picture is called a <strong>diagram</strong>. The simplest knot that can't be untied is the <strong>trefoil</strong>, with three crossings. The next one is the <strong>figure eight</strong> with four crossings. The figure tells you which knot you see. How it knows this is the subject of this page.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "knot-polynomials-gallery",
+          "slug": "knot-planes",
           "params": {
-            "widgetId": "w-knot-gallery",
-            "title": "Knot gallery",
-            "hint": "click a button to draw a diagram · the unknot is just a circle",
-            "bodyMarkup": "  <svg id=\"kg-svg\" viewBox=\"0 0 700 320\" width=\"700\" height=\"320\"><title>Knot gallery</title></svg>\n  <div class=\"row\">\n    <button id=\"kg-unknot\" class=\"active\">unknot</button>\n    <button id=\"kg-trefoil\">right trefoil $3_1$</button>\n    <button id=\"kg-fig8\">figure-eight $4_1$</button>\n    <button id=\"kg-hopf\">Hopf link</button>\n  </div>\n  <div class=\"readout\" id=\"kg-readout\">The round circle: the simplest equivalence class. Every knot is its diagram modulo Reidemeister moves; the unknot is the class of every diagram that can be reduced to a circle.</div>",
-            "sectionComment": "=============================== Section 1: knot gallery ===============================",
-            "bodyScript": "  const svg = $(\"#kg-svg\");\n  const readout = $(\"#kg-readout\");\n  const buttons = {\n    unknot: $(\"#kg-unknot\"),\n    trefoil: $(\"#kg-trefoil\"),\n    fig8: $(\"#kg-fig8\"),\n    hopf: $(\"#kg-hopf\")\n  };\n  const W = 700, H = 320;\n\n  // small helper to draw an over-strand \"arc with break\" — strand A goes over strand B at a crossing\n  function strand(svg, points, color){\n    let d = \"\";\n    for(let i=0;i<points.length;i++){\n      d += (i===0 ? \"M \" : \"L \") + points[i][0].toFixed(1) + \" \" + points[i][1].toFixed(1) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:color, \"stroke-width\":4, \"stroke-linecap\":\"round\", \"stroke-linejoin\":\"round\"}));\n  }\n  // crossing: under-strand has a small gap, over-strand is solid through\n  function gapStrand(svg, p1, p2, color){\n    const dx = p2[0]-p1[0], dy = p2[1]-p1[1];\n    const L = Math.hypot(dx,dy);\n    const ux = dx/L, uy = dy/L;\n    const gap = 9;\n    const a1 = [p1[0], p1[1]];\n    const a2 = [p1[0]+ux*(L/2-gap), p1[1]+uy*(L/2-gap)];\n    const b1 = [p1[0]+ux*(L/2+gap), p1[1]+uy*(L/2+gap)];\n    const b2 = [p2[0], p2[1]];\n    strand(svg,[a1,a2],color);\n    strand(svg,[b1,b2],color);\n  }\n\n  function drawUnknot(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG(\"title\")).textContent = \"Unknot\";\n    svg.appendChild(SVG(\"circle\",{cx:W/2, cy:H/2, r:80, fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":4}));\n    const lab = SVG(\"text\",{x:W/2, y:H/2+130, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--mute)\"});\n    lab.textContent = \"the unknot — every diagram reducible to a single circle is in this class\";\n    svg.appendChild(lab);\n  }\n\n  function drawTrefoil(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // a stylised trefoil: three lobes meeting at three crossings, all with the same handedness\n    const cx = W/2, cy = H/2 - 10;\n    const R = 75;\n    const lobePts = (k)=>{\n      const a = (k*2*Math.PI)/3 - Math.PI/2;\n      const pts = [];\n      for(let i=0;i<=40;i++){\n        const t = i/40;\n        const angle = a - 0.9 + t*1.8;\n        const r = R + 35*Math.sin(t*Math.PI);\n        pts.push([cx + r*Math.cos(angle), cy + r*Math.sin(angle)]);\n      }\n      return pts;\n    };\n    const colors = [\"var(--pink)\",\"var(--cyan)\",\"var(--yellow)\"];\n    for(let k=0;k<3;k++){\n      // overlay each lobe but interrupt its tail under the next lobe's head\n      const pts = lobePts(k);\n      // draw with gap near the end (simulating under-crossing)\n      const main = pts.slice(0, Math.floor(pts.length*0.86));\n      const tail = pts.slice(Math.floor(pts.length*0.92));\n      strand(svg, main, colors[k]);\n      strand(svg, tail, colors[k]);\n    }\n    const lab = SVG(\"text\",{x:cx, y:cy+150, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--mute)\"});\n    lab.textContent = \"right-handed trefoil 3₁ — 3 crossings, all positive (writhe +3)\";\n    svg.appendChild(lab);\n  }\n\n  function drawFig8(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cx = W/2, cy = H/2 - 10;\n    // figure-eight: parametrise as Lissajous (sin t, sin 2t)\n    const pts = [];\n    const A = 130, B = 80;\n    for(let i=0;i<=400;i++){\n      const t = (i/400)*2*Math.PI;\n      pts.push([cx + A*Math.sin(t), cy + B*Math.sin(2*t)]);\n    }\n    // colour-cycle so the four crossings show \"alternating\" structure\n    let d = \"\";\n    for(let i=0;i<pts.length;i++){\n      d += (i===0?\"M \":\"L \") + pts[i][0].toFixed(1) + \" \" + pts[i][1].toFixed(1) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--violet)\", \"stroke-width\":4, \"stroke-linejoin\":\"round\", \"stroke-linecap\":\"round\"}));\n    const lab = SVG(\"text\",{x:cx, y:cy+150, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--mute)\"});\n    lab.textContent = \"figure-eight 4₁ — 4 crossings, amphichiral (= its own mirror)\";\n    svg.appendChild(lab);\n  }\n\n  function drawHopf(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cx = W/2, cy = H/2 - 10;\n    const r = 60;\n    // two interlocking circles: shift them off centre\n    svg.appendChild(SVG(\"circle\",{cx:cx-40, cy:cy, r, fill:\"none\", stroke:\"var(--pink)\", \"stroke-width\":4}));\n    svg.appendChild(SVG(\"circle\",{cx:cx+40, cy:cy, r, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":4}));\n    // crude \"linking\" hint: pink crosses over cyan on the left, cyan crosses over pink on the right\n    svg.appendChild(SVG(\"circle\",{cx:cx-40, cy:cy, r, fill:\"none\", stroke:\"var(--bg)\", \"stroke-width\":10, \"stroke-dasharray\":\"6 350\", \"stroke-dashoffset\":160}));\n    svg.appendChild(SVG(\"circle\",{cx:cx-40, cy:cy, r, fill:\"none\", stroke:\"var(--pink)\", \"stroke-width\":4, \"stroke-dasharray\":\"6 350\", \"stroke-dashoffset\":156}));\n    const lab = SVG(\"text\",{x:cx, y:cy+130, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--mute)\"});\n    lab.textContent = \"Hopf link — two components, linking number ±1\";\n    svg.appendChild(lab);\n  }\n\n  const drawers = {\n    unknot: { fn: drawUnknot, msg: \"The round circle: the simplest equivalence class. Every knot is its diagram modulo Reidemeister moves; the unknot is the class of every diagram that can be reduced to a circle.\" },\n    trefoil: { fn: drawTrefoil, msg: \"The right-handed trefoil 3₁ — the simplest non-trivial knot. Crossing number 3. Its mirror image (left trefoil) is a different knot — they are distinguished by the Jones polynomial, not by Alexander.\" },\n    fig8: { fn: drawFig8, msg: \"The figure-eight 4₁ — the simplest amphichiral knot (equal to its mirror). Crossing number 4. Its complement in S³ has the largest hyperbolic volume of any 4-crossing knot.\" },\n    hopf: { fn: drawHopf, msg: \"The Hopf link — the simplest non-trivial 2-component link, linking number ±1. Its complement is fibred over the circle with annulus fibres (the Hopf link is a fibred link with fibre an annulus, not a torus — the complement only deformation retracts to T²).\" }\n  };\n\n  function select(key){\n    Object.keys(buttons).forEach(k => buttons[k].classList.toggle(\"active\", k===key));\n    drawers[key].fn();\n    readout.textContent = drawers[key].msg;\n  }\n\n  buttons.unknot.addEventListener(\"click\", ()=>select(\"unknot\"));\n  buttons.trefoil.addEventListener(\"click\", ()=>select(\"trefoil\"));\n  buttons.fig8.addEventListener(\"click\", ()=>select(\"fig8\"));\n  buttons.hopf.addEventListener(\"click\", ()=>select(\"hopf\"));\n  select(\"unknot\");"
+            "widgetId": "w-kn-cross",
+            "title": "Which knot is it?",
+            "hint": "click a crossing to put its lower strand above",
+            "figure": "cross",
+            "controls": "<div class=\"row\" id=\"kn-c\" role=\"group\" aria-label=\"The curve\"><span class=\"small\">curve</span><button type=\"button\" data-v=\"three\">three crossings</button><button type=\"button\" data-v=\"four\">four crossings</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Diagrams are how we actually compute. Project a knot onto a plane in general position: you get a 4-valent planar graph (the projection) decorated at every vertex with which strand crosses over the other. The number of crossings depends on the projection — the <em>crossing number</em> $c(K)$ is the minimum over all diagrams. For the trefoil, $c(3_1) = 3$; for the figure-eight, $c(4_1) = 4$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>One knot has many diagrams. The smallest number of crossings among them is the <strong>crossing number</strong> of the knot. It is $0$ for the unknot, $3$ for the trefoil, and $4$ for the figure eight. No knot has the crossing number $1$ or $2$.</p>\n<p>The trefoil exists in two forms, a left one and a right one. Each is the mirror image of the other. Are they the same knot? We will see in section 5 that they are not.</p>\n<p>Several closed curves together are called a <strong>link</strong>, and each curve is a <strong>piece</strong> of the link. So a knot is a link with one piece.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./knot-polynomials.html#reidemeister\">Knot polynomials</a> · Reidemeister moves</div>\n    <div><a href=\"./singularity-theory.html#fibre\">Singularity theory</a> · The Milnor fibre and the link</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -41,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Fundamental group</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./knot-polynomials.html#reidemeister\">Knot polynomials</a> · Reidemeister moves and the writhe</div>\n    <div><a href=\"./singularity-theory.html#fibre\">Singularity theory</a> · The Milnor fibre and the link</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -50,27 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reidemeister\">\n<h2>2. Reidemeister moves</h2>\n<p>Two diagrams represent the same knot iff one can be obtained from the other by a finite sequence of three local moves and planar isotopy. This is <strong>Reidemeister's theorem</strong>, and it converts a continuous 3D problem (ambient isotopy) into a combinatorial rewrite system on planar diagrams. The three moves are:</p>\n\n<ul>\n  <li><strong>R1</strong> — add or remove a single twist (a kink). Changes writhe by $\\pm 1$.</li>\n  <li><strong>R2</strong> — slide one strand under another and back (a \"poke\"). Adds or removes one $+$ and one $-$ crossing; writhe unchanged.</li>\n  <li><strong>R3</strong> — slide a strand across a crossing of two other strands. Same crossings, different positions; writhe unchanged.</li>\n</ul>\n\n"
+          "html": "<section id=\"reidemeister\">\n<h2>2. Three movements</h2>\n<p>When a string moves in space, its diagram changes. Most of the time only the shape of the curve changes. But at some moments crossings appear, disappear or change their places. Kurt Reidemeister showed in 1927 that three kinds of such moments are enough. Before we look at them, we give each crossing a sign.</p>\n<p>We choose a direction in which we run along the knot. At a crossing we turn the upper arrow against the clock until it points in the direction of the lower one. If this turn is less than $180$ degrees, the crossing gets the sign $+$, otherwise $-$. If we run along the knot in the other direction, both arrows turn around and the sign stays the same.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "knot-polynomials-reidemeister",
+          "slug": "knot-planes",
           "params": {
-            "widgetId": "w-reidemeister",
-            "title": "Reidemeister moves",
-            "hint": "switch between the three moves · before / after on each side",
-            "bodyMarkup": "  <svg id=\"rm-svg\" viewBox=\"0 0 720 280\" width=\"720\" height=\"280\"><title>Reidemeister moves before / after</title></svg>\n  <div class=\"row\">\n    <button id=\"rm-r1\" class=\"active\">R1 — twist</button>\n    <button id=\"rm-r2\">R2 — poke</button>\n    <button id=\"rm-r3\">R3 — slide</button>\n  </div>\n  <div class=\"readout\" id=\"rm-readout\">R1 — adding or removing a single twist (kink). Changes the writhe by ±1.</div>",
-            "sectionComment": "=============================== Section 2: Reidemeister moves ===============================",
-            "bodyScript": "  const svg = $(\"#rm-svg\");\n  const readout = $(\"#rm-readout\");\n  const buttons = { r1: $(\"#rm-r1\"), r2: $(\"#rm-r2\"), r3: $(\"#rm-r3\") };\n\n  function clear(){ while(svg.firstChild) svg.removeChild(svg.firstChild); }\n  function panel(x, y, label){\n    svg.appendChild(SVG(\"rect\",{x, y, width:280, height:200, fill:\"var(--bg)\", stroke:\"var(--line)\", rx:8}));\n    const t = SVG(\"text\",{x:x+140, y:y+20, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--mute)\"});\n    t.textContent = label;\n    svg.appendChild(t);\n  }\n  function arrow(){\n    svg.appendChild(SVG(\"text\",{x:360, y:130, \"text-anchor\":\"middle\", \"font-size\":24, fill:\"var(--yellow)\"}))\n      .textContent = \"↔\";\n  }\n\n  function drawR1(){\n    clear();\n    panel(20, 30, \"before — straight strand\"); panel(420, 30, \"after — one twist\");\n    // before: straight vertical strand\n    svg.appendChild(SVG(\"path\",{d:\"M 160 60 L 160 220\", fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":4}));\n    // after: strand with a single loop (twist)\n    const path = \"M 560 60 L 560 110 C 540 110, 530 145, 555 145 C 580 145, 575 130, 560 130 L 560 220\";\n    svg.appendChild(SVG(\"path\",{d:path, fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":4, \"stroke-linecap\":\"round\"}));\n    arrow();\n  }\n\n  function drawR2(){\n    clear();\n    panel(20, 30, \"before — two parallel strands\");\n    panel(420, 30, \"after — one strand poked through\");\n    // before: two vertical strands\n    svg.appendChild(SVG(\"path\",{d:\"M 120 60 L 120 220\", fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":4}));\n    svg.appendChild(SVG(\"path\",{d:\"M 200 60 L 200 220\", fill:\"none\", stroke:\"var(--pink)\", \"stroke-width\":4}));\n    // after: blue strand goes over and back under the pink\n    svg.appendChild(SVG(\"path\",{d:\"M 600 60 L 600 220\", fill:\"none\", stroke:\"var(--pink)\", \"stroke-width\":4}));\n    // blue: over, then under\n    svg.appendChild(SVG(\"path\",{d:\"M 520 60 L 520 100 C 520 120, 600 110, 600 130 C 600 130, 600 130, 600 130\", fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":4}));\n    // gap on blue where it goes under\n    svg.appendChild(SVG(\"path\",{d:\"M 600 145 C 600 155, 540 160, 530 175 L 530 220\", fill:\"none\", stroke:\"var(--blue)\", \"stroke-width\":4}));\n    arrow();\n  }\n\n  function drawR3(){\n    clear();\n    panel(20, 30, \"before — strand left of crossing\");\n    panel(420, 30, \"after — strand slid across\");\n    // before: two crossing strands plus a third on the left\n    // X: pink and cyan cross\n    svg.appendChild(SVG(\"path\",{d:\"M 120 70 L 250 220\", fill:\"none\", stroke:\"var(--pink)\", \"stroke-width\":4}));\n    svg.appendChild(SVG(\"path\",{d:\"M 250 70 L 180 130\", fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":4}));\n    svg.appendChild(SVG(\"path\",{d:\"M 195 145 L 120 220\", fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":4}));\n    // third strand (yellow) on left\n    svg.appendChild(SVG(\"path\",{d:\"M 60 70 L 60 220\", fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":4}));\n    // after: yellow strand has slid to the right of crossing\n    svg.appendChild(SVG(\"path\",{d:\"M 500 70 L 630 220\", fill:\"none\", stroke:\"var(--pink)\", \"stroke-width\":4}));\n    svg.appendChild(SVG(\"path\",{d:\"M 630 70 L 560 130\", fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":4}));\n    svg.appendChild(SVG(\"path\",{d:\"M 575 145 L 500 220\", fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":4}));\n    svg.appendChild(SVG(\"path\",{d:\"M 680 70 L 680 220\", fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":4}));\n    arrow();\n  }\n\n  const moves = {\n    r1: { fn: drawR1, msg: \"R1 — adding or removing a single twist (kink). Changes the writhe by ±1; this is why the Kauffman bracket needs a writhe correction to become Jones.\" },\n    r2: { fn: drawR2, msg: \"R2 — poking one strand under another and back. Adds one positive and one negative crossing; the writhe is unchanged. Translates to R · R⁻¹ = id.\" },\n    r3: { fn: drawR3, msg: \"R3 — sliding a strand across a crossing. Number of crossings and signs unchanged. Algebraically, this is the Yang–Baxter equation R₁₂ R₁₃ R₂₃ = R₂₃ R₁₃ R₁₂.\" }\n  };\n\n  function select(k){\n    Object.keys(buttons).forEach(b => buttons[b].classList.toggle(\"active\", b===k));\n    moves[k].fn();\n    readout.textContent = moves[k].msg;\n  }\n  buttons.r1.addEventListener(\"click\", ()=>select(\"r1\"));\n  buttons.r2.addEventListener(\"click\", ()=>select(\"r2\"));\n  buttons.r3.addEventListener(\"click\", ()=>select(\"r3\"));\n  select(\"r1\");"
+            "widgetId": "w-kn-moves",
+            "title": "Before and after",
+            "hint": "choose a movement and move the slider",
+            "figure": "moves",
+            "controls": "<div class=\"row\" id=\"kn-m\" role=\"group\" aria-label=\"The movement\"><span class=\"small\">movement</span><button type=\"button\" data-v=\"one\">first</button><button type=\"button\" data-v=\"two\">second</button><button type=\"button\" data-v=\"three\">third</button></div><div class=\"row\"><label for=\"kn-s\">time</label><input id=\"kn-s\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The part of the movement that is done\"><span id=\"kn-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Reidemeister's theorem is the engine behind every diagrammatic invariant on this page. To prove that some assignment $D \\mapsto P(D)$ is a knot invariant, you only need to check three local pictures: that $P$ is unchanged under R1, R2, R3. Many invariants are nearly invariant — only failing under R1 — and you have to multiply by a writhe-correction factor to get a true invariant. The Jones polynomial is exactly this story.</p>\n\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Algebraic topology — Fundamental group</a> (knots are detected by $\\pi_1(S^3 \\setminus K)$, the <em>knot group</em>; the unknot has $\\pi_1 = \\mathbb{Z}$, the trefoil has the braid group $B_3$ on 2 generators).</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#cube\">Khovanov homology</a> · The cube of resolutions</div>\n    <div><a href=\"./knot-polynomials.html#alexander\">Knot polynomials</a> · Alexander polynomial</div>\n    <div><a href=\"./knot-polynomials.html#jones\">Knot polynomials</a> · Jones polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Reidemeister 1927).</strong> Two diagrams show the same knot exactly if one can be changed into the other by finitely many of these three movements and by moving the curve in the plane without changing its crossings.</div>\n<p>This theorem turns a question about space into a question about pictures. Suppose that we attach something to each diagram, for example a number. If it does not change under the three movements, it belongs to the knot, not only to the diagram. It is called an <strong>invariant</strong>. If two diagrams have different invariants, they show different knots.</p>\n<p>The sum of the signs of all crossings is called the <strong>writhe</strong> $w$. The second and the third movement do not change it, but the first one does. So it is not an invariant. We will still need it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -79,53 +109,128 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#pi1\">Algebraic topology — Fundamental group</a> (knots are detected by $\\pi_1(S^3 \\setminus K)$, the <em>knot group</em>; the unknot has $\\pi_1 = \\mathbb{Z}$, the trefoil has the braid group $B_3$ on 2 generators).</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#cube\">Khovanov homology</a> · The cube of resolutions</div>\n    <div><a href=\"./knot-polynomials.html#three-colors\">Knot polynomials</a> · Colouring with three colours</div>\n    <div><a href=\"./knot-polynomials.html#alexander\">Knot polynomials</a> · The Alexander polynomial</div>\n    <div><a href=\"./knot-polynomials.html#bracket\">Knot polynomials</a> · The bracket of Kauffman</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
     {
-      "id": "alexander",
+      "id": "three-colors",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"alexander\">\n<h2>3. The Alexander polynomial</h2>\n<p>Alexander (1928) was the first knot polynomial, and it is the most \"topological\" — it comes from algebraic topology of the knot complement. Pick a <em>Seifert surface</em> $\\Sigma$ for $K$: an oriented surface in $S^3$ with $\\partial \\Sigma = K$. Such a $\\Sigma$ exists for every oriented knot (Seifert's algorithm constructs one from a diagram). The first homology $H_1(\\Sigma) \\cong \\mathbb{Z}^{2g}$ where $g$ is the genus of $\\Sigma$, and on it lives the <em>Seifert form</em> $V_{ij} = \\mathrm{lk}(\\alpha_i^+, \\alpha_j)$ — the linking number of a basis curve pushed up off the surface with another basis curve.</p>\n\n<p>The Alexander polynomial is then</p>\n<p style=\"text-align:center\">$\\displaystyle \\Delta_K(t) = \\det(V - tV^T) \\in \\mathbb{Z}[t, t^{-1}]$,</p>\n<p>well-defined up to a unit $\\pm t^k$. Different choices of Seifert surface give $V$'s related by elementary stabilization, and <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> changes by such a unit.</p>\n\n"
+          "html": "<section id=\"three-colors\">\n<h2>3. A proof with three colours</h2>\n<p>Our first invariant is a colouring. A strand of a diagram begins where it comes up from below another strand, and it ends where it goes below again. We give each strand one of three colours. At each crossing three strands meet: the upper one, and the two ends of the lower one. The rule is: at each crossing the three have the same colour, or they have three different colours.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "knot-polynomials-alexander",
+          "slug": "knot-planes",
           "params": {
-            "widgetId": "w-alexander",
-            "title": "Alexander polynomials in the catalog",
-            "hint": "pick a knot · the polynomial appears in factored Laurent form",
-            "bodyMarkup": "  <svg id=\"ax-svg\" viewBox=\"0 0 680 200\" width=\"680\" height=\"200\"><title>Alexander polynomial readout</title></svg>\n  <div class=\"row\">\n    <button id=\"ax-unknot\" class=\"active\">unknot</button>\n    <button id=\"ax-trefoil\">trefoil $3_1$</button>\n    <button id=\"ax-fig8\">figure-eight $4_1$</button>\n    <button id=\"ax-5_1\">torus knot $5_1$</button>\n    <button id=\"ax-5_2\">$5_2$</button>\n  </div>\n  <div class=\"readout\" id=\"ax-readout\">Δ(t) = 1 — the unknot has trivial Alexander polynomial.</div>",
-            "sectionComment": "=============================== Section 3: Alexander polynomial readout ===============================",
-            "bodyScript": "  const svg = $(\"#ax-svg\");\n  const readout = $(\"#ax-readout\");\n  const buttons = {\n    unknot: $(\"#ax-unknot\"), trefoil: $(\"#ax-trefoil\"), fig8: $(\"#ax-fig8\"),\n    \"5_1\": $(\"#ax-5_1\"), \"5_2\": $(\"#ax-5_2\")\n  };\n\n  const data = {\n    unknot:   { poly: \"Δ(t) = 1\", at1: 1, val: \"Δ(t) = 1 — the unknot has trivial Alexander polynomial.\" },\n    trefoil:  { poly: \"Δ(t) = t − 1 + t⁻¹\", at1: 1, val: \"Trefoil: Δ(t) = t − 1 + t⁻¹. Symmetric under t ↔ t⁻¹. Δ(1) = 1 (true for every knot, not just trefoil).\" },\n    fig8:     { poly: \"Δ(t) = −t + 3 − t⁻¹\", at1: 1, val: \"Figure-eight: Δ(t) = −t + 3 − t⁻¹. Δ(1) = 1; |Δ(−1)| = 5 (the determinant of 4₁).\" },\n    \"5_1\":    { poly: \"Δ(t) = t² − t + 1 − t⁻¹ + t⁻²\", at1: 1, val: \"Torus knot 5₁ = T(5,2): Δ(t) = t² − t + 1 − t⁻¹ + t⁻². Genus 2.\" },\n    \"5_2\":    { poly: \"Δ(t) = 2t − 3 + 2t⁻¹\", at1: 1, val: \"5₂: Δ(t) = 2t − 3 + 2t⁻¹. Different from 5₁ — Alexander already distinguishes 5₁ and 5₂.\" }\n  };\n\n  function render(k){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W = 680, H = 200;\n    svg.appendChild(SVG(\"rect\",{x:20, y:20, width:W-40, height:H-40, fill:\"var(--bg)\", stroke:\"var(--line)\", rx:8}));\n    const polyText = SVG(\"text\",{x:W/2, y:80, \"text-anchor\":\"middle\", \"font-size\":24, fill:\"var(--yellow)\", \"font-family\":\"ui-monospace,monospace\"});\n    polyText.textContent = data[k].poly;\n    svg.appendChild(polyText);\n    const at1 = SVG(\"text\",{x:W/2, y:130, \"text-anchor\":\"middle\", \"font-size\":14, fill:\"var(--mute)\"});\n    at1.textContent = \"Δ(1) = \" + data[k].at1 + \"    (always ±1 for knots)\";\n    svg.appendChild(at1);\n    const sym = SVG(\"text\",{x:W/2, y:155, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--cyan)\"});\n    sym.textContent = \"symmetry: Δ(t⁻¹) = Δ(t) up to ±tᵏ\";\n    svg.appendChild(sym);\n  }\n\n  function select(k){\n    Object.keys(buttons).forEach(b => buttons[b].classList.toggle(\"active\", b===k));\n    render(k);\n    readout.textContent = data[k].val;\n  }\n  Object.keys(buttons).forEach(k => buttons[k].addEventListener(\"click\", ()=>select(k)));\n  select(\"unknot\");"
+            "widgetId": "w-kn-colors",
+            "title": "Colour the strands",
+            "hint": "click the points to change the colours; a pink disk marks a crossing that breaks the rule",
+            "figure": "colors",
+            "controls": "<div class=\"row\" id=\"kn-k\" role=\"group\" aria-label=\"The knot\"><span class=\"small\">knot</span><button type=\"button\" data-v=\"t\">trefoil</button><button type=\"button\" data-v=\"u\">a twisted unknot</button><button type=\"button\" data-v=\"e\">figure eight</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Alexander's polynomial has a beautiful symmetry — $\\Delta_K(t^{-1}) = \\Delta_K(t)$ up to units — reflecting the fact that the knot complement has a Poincaré-duality structure. It satisfies a skein relation</p>\n<p style=\"text-align:center\">$\\Delta(L_+) - \\Delta(L_-) = (t^{1/2} - t^{-1/2})\\,\\Delta(L_0),$</p>\n<p>where $L_+, L_-, L_0$ are the standard $+/-/$smoothing diagrams at one chosen crossing — and this relation, plus $\\Delta(\\mathrm{unknot}) = 1$, recursively determines $\\Delta$ for any knot or link.</p>\n\n<div class=\"bad\"><strong>Limitation.</strong> The Alexander polynomial is invariant under mirroring: $\\Delta_{K^*} = \\Delta_K$. So it cannot distinguish the right trefoil from the left trefoil. It also fails to detect the unknot — there are infinitely many knots (the Conway knot, the Kinoshita–Terasaka knot, …) with $\\Delta = 1$.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Algebraic topology — Singular homology</a> (the Seifert form is the linking pairing on $H_1(\\Sigma)$, computed via $H_1$ of the knot complement and its infinite cyclic cover).</li>\n    <li><a href=\"./algebra.html#intro\">Abstract algebra — Groups, rings, and fields</a> (the polynomial lives in the Laurent ring $\\mathbb{Z}[t, t^{-1}]$, a principal ideal domain after localizing).</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> If one diagram of a knot can be coloured by the rule with more than one colour, then each diagram of this knot can.</div>\n<p><strong>Proof.</strong> We check the three movements. In each case the colours at the border of the small picture stay as they are.</p>\n<ul>\n  <li>First movement: at the single crossing the upper strand is also one of the two ends below. So two of the three colours are equal, and then all three are. We can remove the crossing.</li>\n  <li>Second movement: when a strand moves below another one, a new short piece appears between the two crossings. The rule gives it exactly one colour. When it moves back, the two ends had the same colour.</li>\n  <li>Third movement: only the short piece in the middle gets a new colour. There are few cases, and in each one the rule can be satisfied. $\\square$</li>\n</ul>\n<p>The unknot has a diagram without crossings, with only one strand. It can't have more than one colour. The trefoil can. So the trefoil can't be untied.</p>\n<p>The figure eight can't be coloured with three colours, so this does not decide whether it can be untied. Ralph Fox used more colours: the remainders modulo a prime number $p$. The rule becomes $a+b=2c$, where $c$ is the upper strand. For $p=3$ this is our rule. For $p=5$ the figure eight can be coloured with more than one colour. So it can't be untied either.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#knot-floer\">Heegaard Floer &amp; knot Floer homology</a> · Knot Floer homology</div>\n    <div><a href=\"./knot-polynomials.html#homfly\">Knot polynomials</a> · HOMFLY polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
-          "concept": "kp-alexander-polynomial",
-          "html": "<div class=\"quiz\" data-concept=\"kp-alexander-polynomial\"></div>"
+          "concept": "kp-three-colors",
+          "html": "<div class=\"quiz\" data-concept=\"kp-three-colors\"></div>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "bracket",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bracket\">\n<h2>4. Cut the crossings open</h2>\n<p>Now we want a polynomial. The idea, found by Louis Kauffman in 1987, is to remove all crossings. We can cut a crossing open in two ways. Turn the upper strand against the clock until it meets the lower one. It passes over two of the four regions around the crossing. The <strong>cut A</strong> joins these two regions, and the <strong>cut B</strong> joins the two others.</p>\n<p>If we choose a cut at each crossing, we get a <strong>state</strong>. It is a number of circles without crossings. A state with $a$ cuts of kind A, $b$ cuts of kind B and $k$ circles gets the term</p>\n<p style=\"text-align:center\">$\\displaystyle A^{a-b}\\,d^{\\,k-1},\\qquad d=-A^2-A^{-2} .$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "knot-planes",
+          "params": {
+            "widgetId": "w-kn-states",
+            "title": "Eight states",
+            "hint": "click a crossing of the right trefoil to take the other cut; each circle has its own colour",
+            "figure": "states"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The <strong>bracket</strong> $\\langle D\\rangle$ of a diagram $D$ is the sum of the terms of all states. It is a polynomial in $A$ and $A^{-1}$. A circle without crossings has the bracket $1$. If we look at one crossing only, we see the rule</p>\n<p style=\"text-align:center\">$\\displaystyle \\langle D\\rangle=A\\,\\langle D_A\\rangle+A^{-1}\\,\\langle D_B\\rangle ,$</p>\n<p>where $D_A$ and $D_B$ are the diagrams with this crossing cut open. A separate circle multiplies the bracket by $d$.</p>\n<p><strong>Why this strange $d$?</strong> Take a diagram with the two crossings of the second movement, and cut both open. Three of the four results look the same: two short arcs, and in one case also a small circle. Together they have the coefficient $A^2+A^{-2}+d$. The fourth result is the diagram after the movement, with the coefficient $A\\cdot A^{-1}=1$. So the bracket does not change exactly if $d=-A^2-A^{-2}$. $\\square$</p>\n<p>The third movement then follows from the second one: cut the crossing of the two upper strands open. In both results the lower strand can be moved across, in one of them by using the second movement twice.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "kp-kauffman-bracket",
+          "html": "<div class=\"quiz\" data-concept=\"kp-kauffman-bracket\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./knot-polynomials.html#jones\">Knot polynomials</a> · The Jones polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -134,59 +239,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"jones\">\n<h2>4. The Jones polynomial</h2>\n<p>Vaughan Jones (1984) discovered a different polynomial — coming from operator algebras on subfactors — that turned out to detect chirality. The cleanest combinatorial route is via Kauffman's <em>state-sum</em> bracket. Given an unoriented diagram $D$, the bracket $\\langle D \\rangle \\in \\mathbb{Z}[A^{\\pm 1}]$ is defined by three rules:</p>\n\n<ul>\n  <li><strong>Skein.</strong> $\\langle L_\\times \\rangle = A \\langle L_0 \\rangle + A^{-1} \\langle L_\\infty \\rangle$ — at each crossing, smooth in two ways and weight by $A^{\\pm 1}$.</li>\n  <li><strong>Loop.</strong> $\\langle \\bigcirc \\sqcup L \\rangle = (-A^2 - A^{-2}) \\langle L \\rangle$ — adding a disjoint circle multiplies by $\\delta = -A^2 - A^{-2}$.</li>\n  <li><strong>Empty.</strong> $\\langle \\varnothing \\rangle = 1$.</li>\n</ul>\n\n<p>To compute $\\langle D \\rangle$ on a diagram with $n$ crossings, expand each crossing both ways: you get $2^n$ <em>states</em>, each a planar collection of disjoint circles. Sum $A^{a-b} \\delta^{|s|-1}$ over all states $s$, where $a$ is the number of $A$-smoothings, $b$ the number of $A^{-1}$-smoothings, and $|s|$ the number of circles.</p>\n\n"
+          "html": "<section id=\"jones\">\n<h2>5. The Jones polynomial</h2>\n<p>And the first movement? A small loop with one crossing gives a circle in one of the two cuts. For the sign $+$ the bracket is multiplied by</p>\n<p style=\"text-align:center\">$\\displaystyle A\\,d+A^{-1}=-A^3 ,$</p>\n<p>and for the sign $-$ by $-A^{-3}$. So the bracket changes. But the writhe $w$ changes at the same time by $+1$ or $-1$. We can use the one to repair the other:</p>\n<p style=\"text-align:center\">$\\displaystyle V=(-A^3)^{-w}\\,\\langle D\\rangle,\\qquad t=A^{-4} .$</p>\n<div class=\"ok\"><strong>Theorem.</strong> $V$ is an invariant. It is called the <strong>Jones polynomial</strong> of the knot.</div>\n<p>For a knot, $V$ is a polynomial in $t$ and $t^{-1}$ with whole coefficients. The unknot has $V=1$, in each of its diagrams.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "knot-polynomials-bracket",
+          "slug": "knot-planes",
           "params": {
-            "widgetId": "w-bracket",
-            "title": "Kauffman state sum on the trefoil",
-            "hint": "8 states · click next to step through · running total displayed",
-            "bodyMarkup": "  <svg id=\"kb-svg\" viewBox=\"0 0 700 280\" width=\"700\" height=\"280\"><title>Kauffman state-sum walkthrough</title></svg>\n  <div class=\"row\">\n    <button id=\"kb-prev\">← prev</button>\n    <button id=\"kb-next\">next →</button>\n    <button id=\"kb-reset\">reset</button>\n    <span class=\"small\" id=\"kb-step\">state 1 / 8</span>\n  </div>\n  <div class=\"readout\" id=\"kb-readout\">State 1 of 8 — all three crossings smoothed as A. Weight: A³ · δ¹ (one circle). Running total updates as you step.</div>",
-            "sectionComment": "=============================== Section 4: Kauffman state-sum walk-through ===============================",
-            "bodyScript": "  const svg = $(\"#kb-svg\");\n  const readout = $(\"#kb-readout\");\n  const stepLabel = $(\"#kb-step\");\n  const btnPrev = $(\"#kb-prev\"), btnNext = $(\"#kb-next\"), btnReset = $(\"#kb-reset\");\n\n  // For the trefoil with 3 crossings, there are 2^3 = 8 states.\n  // Each state is encoded as 3 bits: 0 = A-smoothing (multiply by A), 1 = A^{-1}-smoothing (multiply by A^{-1}).\n  // Number of resulting circles is a precomputed combinatorial fact for the right-handed trefoil:\n  //   AAA → 2 circles, AAB = ABA = BAA → 1, ABB = BAB = BBA → 2, BBB → 3.\n  // Sanity check: A³·δ + 3·A·1 + 3·A⁻¹·δ + A⁻³·δ² = -A⁵ - A⁻³ + A⁻⁷ with δ = -A² - A⁻².\n  const states = [\n    { bits: \"AAA\", circles: 2, weight: \"A³\" },\n    { bits: \"AAB\", circles: 1, weight: \"A²A⁻¹ = A\" },\n    { bits: \"ABA\", circles: 1, weight: \"A²A⁻¹ = A\" },\n    { bits: \"ABB\", circles: 2, weight: \"A·A⁻² = A⁻¹\" },\n    { bits: \"BAA\", circles: 1, weight: \"A²A⁻¹ = A\" },\n    { bits: \"BAB\", circles: 2, weight: \"A·A⁻² = A⁻¹\" },\n    { bits: \"BBA\", circles: 2, weight: \"A·A⁻² = A⁻¹\" },\n    { bits: \"BBB\", circles: 3, weight: \"A⁻³\" }\n  ];\n\n  let idx = 0;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W = 700, H = 280;\n    svg.appendChild(SVG(\"rect\",{x:20, y:20, width:W-40, height:H-40, fill:\"var(--bg)\", stroke:\"var(--line)\", rx:8}));\n    const s = states[idx];\n    const big = SVG(\"text\",{x:W/2, y:90, \"text-anchor\":\"middle\", \"font-size\":26, fill:\"var(--yellow)\", \"font-family\":\"ui-monospace,monospace\"});\n    big.textContent = \"smoothings: \" + s.bits;\n    svg.appendChild(big);\n    const w = SVG(\"text\",{x:W/2, y:130, \"text-anchor\":\"middle\", \"font-size\":18, fill:\"var(--cyan)\", \"font-family\":\"ui-monospace,monospace\"});\n    w.textContent = \"weight: \" + s.weight + \" · δ^\" + (s.circles-1) + \"    (δ = -A² - A⁻²)\";\n    svg.appendChild(w);\n    const c = SVG(\"text\",{x:W/2, y:170, \"text-anchor\":\"middle\", \"font-size\":14, fill:\"var(--mute)\"});\n    c.textContent = \"this state contributes \" + s.circles + \" disjoint circles after smoothing\";\n    svg.appendChild(c);\n    // running formula for Kauffman bracket of trefoil\n    if(idx===states.length-1){\n      const f = SVG(\"text\",{x:W/2, y:220, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--green)\", \"font-family\":\"ui-monospace,monospace\"});\n      f.textContent = \"⟨3₁⟩ = -A⁵ - A⁻³ + A⁻⁷ (after summing all 8 states)\";\n      svg.appendChild(f);\n    }\n    stepLabel.textContent = \"state \" + (idx+1) + \" / \" + states.length;\n    readout.textContent = \"State \" + (idx+1) + \" of \" + states.length + \" — bits \" + s.bits +\n      \", weight \" + s.weight + \", \" + s.circles + \" circles. Bracket sums A^(a-b) · δ^(|s|-1) over all 8 states.\";\n  }\n\n  btnPrev.addEventListener(\"click\", ()=>{ idx = (idx - 1 + states.length) % states.length; render(); });\n  btnNext.addEventListener(\"click\", ()=>{ idx = (idx + 1) % states.length; render(); });\n  btnReset.addEventListener(\"click\", ()=>{ idx = 0; render(); });\n  render();"
+            "widgetId": "w-kn-flip",
+            "title": "One curve, four knots",
+            "hint": "click a crossing to put its lower strand above; $+$ and $-$ are the signs of the crossings",
+            "figure": "flip"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The bracket is invariant under R2 and R3 but not R1: an R1 twist multiplies it by $-A^{\\pm 3}$. Fix this with the <em>writhe</em> $w(D) = \\sum_{\\text{crossings}} \\pm 1$. The combination</p>\n<p style=\"text-align:center\">$X(D) = (-A)^{-3 w(D)} \\langle D \\rangle$</p>\n<p>is invariant under all three Reidemeister moves; setting $A = q^{-1/4}$ converts it to the <strong>Jones polynomial</strong> $V_K(q) \\in \\mathbb{Z}[q^{1/2}, q^{-1/2}]$.</p>\n\n<div class=\"ok\"><strong>Chirality detection.</strong> $V_{3_1}(q) = -q^4 + q^3 + q$ for the right-handed trefoil (the closure of the positive braid $\\sigma_1^3$); the left-handed mirror has $V = -q^{-4} + q^{-3} + q^{-1}$. They are different polynomials, so Jones distinguishes the trefoil from its mirror — a feat Alexander cannot perform.</div>\n\n<p>The Jones polynomial obeys its own skein relation</p>\n<p style=\"text-align:center\">$q^{-1} V(L_+) - q\\, V(L_-) = (q^{1/2} - q^{-1/2})\\, V(L_0),$</p>\n<p>and is also <em>categorified</em>: Khovanov homology assigns to each link $L$ a bigraded chain complex $\\mathrm{Kh}^{i,j}(L)$ whose graded Euler characteristic is exactly $V_L(q)$ (up to normalization). Knots have $\\mathrm{Kh}$, much like <a href=\"./point-set-topology.html#open\" data-auto-inline-link=\"1\" data-concept-id=\"open-sets\" data-blurb=\"A topology as a family of open sets closed under arbitrary unions and finite intersections; bases, subspace and product topologies.\">topological spaces</a> have singular homology — a richer invariant whose graded Euler characteristic recovers the polynomial.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n  <p>The state-sum walkthrough earlier in this section treats the diagram as <em>given</em>; now change the diagram itself. Below is a fixed closed curve with four crossings &mdash; <strong>click any crossing</strong> to flip which strand passes over, and the whole pipeline reruns: all $2^4$ Kauffman states are resummed, the writhe recounted, and $V(t)$ recomputed (here $t = A^{-4}$ is the section’s $q$). The boot state is the <em>figure-eight knot</em> $4_1$, whose palindromic polynomial ($V(t) = V(t^{-1})$) reflects its amphichirality. Flipping <em>any single crossing</em> collapses it to the unknot ($V = 1$) &mdash; the figure-eight has unknotting number $1$, and in this diagram every crossing is an unknotting crossing. Other patterns reach <em>both</em> trefoils &mdash; and the &#8644; Mirror button flips every crossing at once, sending $V(t) \\mapsto V(t^{-1})$, which is exactly how Jones certifies that the trefoil and its mirror are genuinely different knots. The crossings, arcs, and PD code are all derived from the drawn curve's self-intersections, so what you click is literally what gets summed.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "knot-crossing-toggle",
-          "params": {
-            "widgetId": "w-knot-toggle",
-            "svgId": "knot-toggle-svg",
-            "outputId": "knot-toggle-out",
-            "title": "Click the crossings — one diagram, many knots",
-            "hint": "click a dashed circle to flip that crossing; $V(t)$ recomputes from the full Kauffman state sum. Try: flip any one crossing (the figure-eight unknots &mdash; $u(4_1)=1$), then hunt down both trefoils",
-            "svgTitle": "A four-crossing knot diagram whose crossings toggle on click, with the Jones polynomial recomputed live; reaches the figure-eight knot, both trefoils, and the unknot"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-knot-toggle"
+          "html": "<p>In a mirror all crossings change their signs, and the cuts A and B change their roles. So $A$ becomes $A^{-1}$, and $t$ becomes $t^{-1}$. The right trefoil has</p>\n<p style=\"text-align:center\">$\\displaystyle V=t+t^3-t^4 ,$</p>\n<p>and the left one has $V=t^{-1}+t^{-3}-t^{-4}$. So they are different knots. The figure eight has $V=t^{-2}-t^{-1}+1-t+t^2$, which looks the same in the mirror. And the figure eight is indeed the same knot as its mirror image.</p>\n<p>Vaughan Jones found this polynomial in 1984 in a very different way. He studied <a href=\"./operator-algebras.html#vna\">von Neumann algebras</a> and found relations that looked like braids. Three years later Kauffman, Murasugi and Thistlethwaite used it to prove a conjecture that was about a hundred years old. A diagram is <strong>alternating</strong> if we run above and below in turn. If such a diagram has no crossing that can be removed by turning one half of it around, then it has the smallest possible number of crossings.</p>\n<p>Is there a knot with $V=1$ that is not the unknot? This is an open question (December 2026). <a href=\"https://arxiv.org/abs/2606.22410\">A preprint of June 2026</a> claims that there is none, but this is not confirmed. For links with several pieces the answer to the corresponding question is known: some of them have the same $V$ as separate circles, but can't be pulled apart.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Abstract algebra — Groups, rings, and fields</a> (the bracket lives in the Laurent ring $\\mathbb{Z}[A^{\\pm 1}]$; the skein relation makes computation algorithmic).</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#jones-categorification\">Khovanov homology</a> · Categorification of the Jones polynomial</div>\n    <div><a href=\"./khovanov-homology.html#cube\">Khovanov homology</a> · The cube of resolutions</div>\n    <div><a href=\"./knot-polynomials.html#homfly\">Knot polynomials</a> · HOMFLY polynomial</div>\n    <div><a href=\"./knot-polynomials.html#khovanov\">Knot polynomials</a> · Khovanov homology</div>\n    <div><a href=\"./knot-polynomials.html#quantum\">Knot polynomials</a> · Quantum invariants</div>\n    <div><a href=\"./knot-polynomials.html#vassiliev\">Knot polynomials</a> · Vassiliev (finite-type) invariants</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -195,7 +274,92 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Abstract algebra — Groups, rings, and fields</a> (the bracket lives in the Laurent ring $\\mathbb{Z}[A^{\\pm 1}]$; the skein relation makes computation algorithmic).</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#jones-categorification\">Khovanov homology</a> · Categorification of the Jones polynomial</div>\n    <div><a href=\"./khovanov-homology.html#cube\">Khovanov homology</a> · The cube of resolutions</div>\n    <div><a href=\"./knot-polynomials.html#quantum\">Knot polynomials</a> · Braids and the Yang–Baxter equation</div>\n    <div><a href=\"./knot-polynomials.html#vassiliev\">Knot polynomials</a> · Invariants of finite order</div>\n    <div><a href=\"./knot-polynomials.html#homfly\">Knot polynomials</a> · The HOMFLY polynomial</div>\n    <div><a href=\"./knot-polynomials.html#khovanov\">Knot polynomials</a> · The table of Khovanov</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "alexander",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"alexander\">\n<h2>6. The knot as a border</h2>\n<p>The first knot polynomial is much older. James Alexander published it in 1928. Its picture is a surface. Each knot is the border of a surface with two sides, called a <strong>Seifert surface</strong>. In the figure it consists of two disks and three twisted bands. We count the half twists of the bands as $p$, $q$ and $r$, with a sign. We take odd numbers, so that the surface has two sides and its border is a single curve.</p>\n<p>This surface has two loops, one through the first two bands and one through the last two. We push one loop a little off the surface and count how often it winds around another one. This gives a matrix of whole numbers</p>\n<p style=\"text-align:center\">$\\displaystyle M=\\frac12\\begin{pmatrix}p+q&q+1\\\\q-1&q+r\\end{pmatrix},\\qquad c=\\det M=\\frac{pq+qr+rp+1}4 .$</p>\n<p>The <strong>Alexander polynomial</strong> is $\\Delta(t)=\\det\\bigl(t^{1/2}M-t^{-1/2}M^T\\bigr)$. Here it is $c\\,t+(1-2c)+c\\,t^{-1}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "knot-planes",
+          "params": {
+            "widgetId": "w-kn-bands",
+            "title": "Two disks and three bands",
+            "hint": "choose the half twists; the yellow curve is the knot",
+            "figure": "bands",
+            "controls": "<div class=\"row\"><label for=\"kn-p\">$p$</label><input id=\"kn-p\" type=\"range\" min=\"-4\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"Half twists in the first band\"><span id=\"kn-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kn-q\">$q$</label><input id=\"kn-q\" type=\"range\" min=\"-4\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"Half twists in the second band\"><span id=\"kn-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"kn-r\">$r$</label><input id=\"kn-r\" type=\"range\" min=\"-4\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"Half twists in the third band\"><span id=\"kn-r-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The <strong>genus</strong> of such a surface is the number of its handles. A disk has the genus $0$, and the surface in the figure has the genus $1$. For other surfaces the matrix $M$ is larger. If the surface has the genus $g$, there are $2g$ loops.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The polynomial $\\Delta$ does not depend on the surface. It satisfies $\\Delta(1)=1$ and $\\Delta(t^{-1})=\\Delta(t)$. If the knot is the border of a surface of genus $g$, then no power of $t$ larger than $t^g$ occurs in $\\Delta$.</div>\n<p>So the polynomial gives a lower bound for the <strong>genus</strong> of a knot, the smallest genus of a Seifert surface. The trefoil has $\\Delta=t-1+t^{-1}$. So it is not the border of a disk.</p>\n<p>What does $\\Delta$ mean? The space around the knot has <a href=\"./algebraic-topology.html#covers\">a covering</a> with infinitely many sheets, one for each whole number. Going around the knot once leads one sheet higher. The letter $t$ stands for this step, and $\\Delta$ describes <a href=\"./algebraic-topology.html#homology\">the homology</a> of the covering.</p>\n<p>The polynomial has two weak points. It is the same for a knot and its mirror image. And it can be $1$ for knots that are not the unknot, as you saw for the bands with $-3$, $5$ and $7$ half twists. A stronger invariant repairs the second one: <a href=\"./heegaard-floer.html#knot-floer\">knot Floer homology</a> knows the genus of each knot.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "kp-alexander-polynomial",
+          "html": "<div class=\"quiz\" data-concept=\"kp-alexander-polynomial\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-topology.html#homology\">Algebraic topology — Singular homology</a> (the Seifert form is the linking pairing on $H_1(\\Sigma)$, computed via $H_1$ of the knot complement and its infinite cyclic cover).</li>\n    <li><a href=\"./algebra.html#intro\">Abstract algebra — Groups, rings, and fields</a> (the polynomial lives in the Laurent ring $\\mathbb{Z}[t, t^{-1}]$, a principal ideal domain after localizing).</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./heegaard-floer.html#knot-floer\">Heegaard Floer &amp; knot Floer homology</a> · Knot Floer homology</div>\n    <div><a href=\"./knot-polynomials.html#homfly\">Knot polynomials</a> · The HOMFLY polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -204,23 +368,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"homfly\">\n<h2>5. The HOMFLY polynomial</h2>\n<p>HOMFLY (Hoste, Ocneanu, Millett, Freyd, Lickorish, Yetter — and independently Przytycki, Traczyk: HOMFLYPT) is a two-variable polynomial $P_K(\\alpha, z) \\in \\mathbb{Z}[\\alpha^{\\pm 1}, z^{\\pm 1}]$ uniquely determined by:</p>\n\n<ul>\n  <li>$P(\\text{unknot}) = 1$,</li>\n  <li>the skein relation $\\alpha\\, P(L_+) - \\alpha^{-1}\\, P(L_-) = z\\, P(L_0)$.</li>\n</ul>\n\n<p>The two parameters $\\alpha, z$ make HOMFLY strictly more powerful than either Alexander or Jones — it specialises to both:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>specialisation</th><th>$\\alpha$</th><th>$z$</th><th>recovers</th></tr></thead>\n  <tbody>\n    <tr><td>Alexander</td><td>$1$</td><td>$t^{1/2} - t^{-1/2}$</td><td>$\\Delta_K(t)$</td></tr>\n    <tr><td>Jones</td><td>$q^{-1}$</td><td>$q^{1/2} - q^{-1/2}$</td><td>$V_K(q)$</td></tr>\n  </tbody>\n</table>\n\n"
+          "html": "<section id=\"homfly\">\n<h2>7. Change one crossing</h2>\n<p>How do $V$ and $\\Delta$ change if we change one crossing? Look at three diagrams that are equal except at one place. In $L_+$ there is a positive crossing, in $L_-$ a negative one. In $L_0$ the crossing is cut open such that both arrows can go on. From the rule of the bracket one gets for the Jones polynomial</p>\n<p style=\"text-align:center\">$\\displaystyle t^{-1}V(L_+)-t\\,V(L_-)=\\bigl(t^{1/2}-t^{-1/2}\\bigr)V(L_0) .$</p>\n<p>For the Alexander polynomial, extended to links, there is a similar rule: $\\Delta(L_+)-\\Delta(L_-)=(t^{1/2}-t^{-1/2})\\Delta(L_0)$. So it is natural to use two letters:</p>\n<div class=\"ok\"><strong>Theorem (1985).</strong> There is exactly one invariant $P$ of links with a direction that has the value $1$ for the unknot and satisfies\n<p style=\"text-align:center\">$\\displaystyle a\\,P(L_+)-a^{-1}P(L_-)=z\\,P(L_0) .$</p></div>\n<p>It is called the <strong>HOMFLY polynomial</strong>, after the first letters of six of the people who found it. Józef Przytycki and Paweł Traczyk found it at the same time. In the figure two strands are twisted around each other $n$ times and then closed, and we change the first crossing.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "knot-polynomials-homfly",
+          "slug": "knot-planes",
           "params": {
-            "widgetId": "w-homfly",
-            "title": "Skein-tree expansion",
-            "hint": "apply the HOMFLY skein at one crossing · watch the diagrams simplify",
-            "bodyMarkup": "  <svg id=\"hf-svg\" viewBox=\"0 0 700 280\" width=\"700\" height=\"280\"><title>HOMFLY skein tree</title></svg>\n  <div class=\"row\">\n    <button id=\"hf-step\">resolve one crossing</button>\n    <button id=\"hf-reset\">reset</button>\n    <span class=\"small\" id=\"hf-count\">depth 0</span>\n  </div>\n  <div class=\"readout\" id=\"hf-readout\">Start at the right trefoil. The HOMFLY skein resolves a crossing into a linear combination of L₋ and L₀ with α/z coefficients. Repeating brings every diagram down to disjoint unknots.</div>",
-            "sectionComment": "=============================== Section 5: HOMFLY skein tree ===============================",
-            "bodyScript": "  const svg = $(\"#hf-svg\");\n  const readout = $(\"#hf-readout\");\n  const stepBtn = $(\"#hf-step\");\n  const resetBtn = $(\"#hf-reset\");\n  const counter = $(\"#hf-count\");\n\n  // depth: how many times the skein has been applied\n  // Start: trefoil 3₁\n  // After one step: linear combo of (Hopf) and (smoothed = unknot ⊔ unknot)\n  // After two steps: linear combo of unknot, unknot ⊔ unknot, unknot ⊔ unknot ⊔ unknot, …\n  // Skein α P(L₊) − α⁻¹ P(L₋) = z P(L₀)  ⇒  P(L₊) = α⁻² P(L₋) + α⁻¹ z P(L₀).\n  // Trefoil 3₁ at one positive crossing: L₋ = unknot, L₀ = Hopf⁺.\n  // Hopf⁺ at one positive crossing: L₋ = unknot ⊔ unknot, L₀ = unknot.\n  // P(○ ⊔ L) = δ · P(L) with δ = (α − α⁻¹)/z, so α⁻³ z · δ = α⁻²−α⁻⁴.\n  let depth = 0;\n  const stages = [\n    { tex: \"P(3₁)\", text: \"right trefoil — 3 positive crossings\" },\n    { tex: \"α⁻² P(unknot) + α⁻¹ z P(Hopf)\", text: \"after one skein at one crossing: P(L₊) = α⁻² P(L₋) + α⁻¹ z P(L₀); here L₋ is the unknot and L₀ is the positive Hopf link\" },\n    { tex: \"α⁻² + α⁻¹ z [α⁻² P(unknot ⊔ unknot) + α⁻¹ z]\", text: \"after a second skein on the Hopf link: only the unknot and the 2-component unlink remain\" },\n    { tex: \"α⁻² + α⁻³ z δ + α⁻² z²\", text: \"fully reduced — δ = (α − α⁻¹)/z so α⁻³ z δ = α⁻² − α⁻⁴; collecting gives the HOMFLY of 3₁\" }\n  ];\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W = 700, H = 280;\n    svg.appendChild(SVG(\"rect\",{x:20, y:20, width:W-40, height:H-40, fill:\"var(--bg)\", stroke:\"var(--line)\", rx:8}));\n    const s = stages[depth];\n    const big = SVG(\"text\",{x:W/2, y:120, \"text-anchor\":\"middle\", \"font-size\":18, fill:\"var(--yellow)\", \"font-family\":\"ui-monospace,monospace\"});\n    big.textContent = s.tex;\n    svg.appendChild(big);\n    const sub = SVG(\"text\",{x:W/2, y:160, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--mute)\"});\n    sub.textContent = s.text;\n    svg.appendChild(sub);\n    if(depth===stages.length-1){\n      const ok = SVG(\"text\",{x:W/2, y:210, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--green)\"});\n      ok.textContent = \"P(3₁) = -α⁻⁴ + α⁻² z² + 2α⁻²    (Alexander check: α=1, z²=t−2+t⁻¹ ⇒ t−1+t⁻¹ = Δ_{3₁})\";\n      svg.appendChild(ok);\n    }\n    counter.textContent = \"depth \" + depth;\n  }\n  stepBtn.addEventListener(\"click\", ()=>{\n    if(depth < stages.length-1){ depth++; render();\n      readout.textContent = \"Depth \" + depth + \": \" + stages[depth].text;\n    }\n  });\n  resetBtn.addEventListener(\"click\", ()=>{ depth = 0; render();\n    readout.textContent = \"Start at the right trefoil. The HOMFLY skein resolves a crossing into a linear combination of L₋ and L₀ with α/z coefficients. Repeating brings every diagram down to disjoint unknots.\";\n  });\n  render();"
+            "widgetId": "w-kn-skein",
+            "title": "Two strands",
+            "hint": "choose the number of crossings of $L_+$; a negative number means negative crossings",
+            "figure": "skein",
+            "controls": "<div class=\"row\"><label for=\"kn-n\">$n$</label><input id=\"kn-n\" type=\"range\" min=\"-1\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The number of crossings\"><span id=\"kn-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Why two variables? The skein relation has three terms, and after fixing the value on the unknot, one variable's worth of freedom remains. This freedom is exactly what is needed to remember whether you are sitting in the $\\mathfrak{sl}_n$ representation theory for varying $n$ — see the next section.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Some pictures are drawn after the second movement, because a positive and a negative crossing have cancelled: $L_+$ for $n=0$ and $n=-1$, and $L_-$ for $n=2$ and $n=3$.</p>\n<p><strong>Why does the rule determine $P$?</strong> Each diagram becomes a diagram of separate unknots if we change some of its crossings. Start at any point, and make sure that we run above at the first visit of each crossing. Such a diagram falls apart, like a string that is laid down on a table. So the rule leads us from each diagram to simpler ones: some with a crossing less, and some that are closer to the unknot. The calculation comes to an end. For $k$ separate circles it gives $P=\\bigl(\\frac{a-a^{-1}}z\\bigr)^{k-1}$. That all ways to calculate give the same result is the hard part of the theorem.</p>\n<p>With $z=t^{1/2}-t^{-1/2}$ we get back the older polynomials: $a=1$ gives $\\Delta$, and $a=t^{-1}$ gives $V$. For the right trefoil</p>\n<p style=\"text-align:center\">$\\displaystyle P=z^2a^{-2}+2a^{-2}-a^{-4} .$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -229,11 +404,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./knot-polynomials.html#vassiliev\">Knot polynomials</a> · Vassiliev (finite-type) invariants</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -242,23 +421,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"quantum\">\n<h2>6. Quantum invariants</h2>\n<p>The unifying picture, due to Reshetikhin and Turaev (1990), is that every knot polynomial is a <em>quantum invariant</em>: a number obtained by reading an oriented tangle diagram top-to-bottom as a morphism in a <em>ribbon category</em> $\\mathcal{C}$, with each elementary piece sent to a fixed morphism:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>diagram piece</th><th>morphism in $\\mathcal{C}$</th></tr></thead>\n  <tbody>\n    <tr><td>vertical strand labelled $V$</td><td>$\\mathrm{id}_V \\colon V \\to V$</td></tr>\n    <tr><td>positive crossing</td><td>braiding $R_{V,V}\\colon V \\otimes V \\to V \\otimes V$</td></tr>\n    <tr><td>negative crossing</td><td>$R_{V,V}^{-1}$</td></tr>\n    <tr><td>cap (left) / cup (right)</td><td>evaluation $\\mathrm{ev}\\colon V \\otimes V^* \\to \\mathbf{1}$ / coevaluation $\\mathrm{coev}\\colon \\mathbf{1} \\to V \\otimes V^*$</td></tr>\n  </tbody>\n</table>\n\n<p>The compatibility of these morphisms is exactly what a ribbon category encodes. Reidemeister moves translate to algebraic identities:</p>\n\n<ul>\n  <li><strong>R3</strong> $\\Leftrightarrow$ Yang–Baxter equation: $R_{12} R_{13} R_{23} = R_{23} R_{13} R_{12}$.</li>\n  <li><strong>R2</strong> $\\Leftrightarrow$ $R \\cdot R^{-1} = \\mathrm{id}$.</li>\n  <li><strong>R1</strong> $\\Leftrightarrow$ ribbon-twist compatibility.</li>\n</ul>\n<p>For $U_q(\\mathfrak{sl}_2)$ acting on $V = \\mathbb{C}^2$ the $R$-matrix on $V \\otimes V$ is an explicit $4 \\times 4$ matrix. In the basis $e_{00}, e_{01}, e_{10}, e_{11}$ its diagonal entries are $q, 1, 1, q$ and it has a single off-diagonal entry $q - q^{-1}$ (conventions differ by an overall power of $q$). At $q = 1$ that entry vanishes and $R$ is the identity, so the braiding $P \\circ R$ is just the swap $P$ of the two factors: the classical limit. It satisfies the Yang–Baxter equation for every $q$.</p>\n\n"
+          "html": "<section id=\"quantum\">\n<h2>8. A braid as a calculation</h2>\n<p>Why do such polynomials exist at all? Here is a second look. Each knot can be written as a closed <strong>braid</strong>: strands that run down and change places. We put an arrow, up or down, on each strand at the top. At each crossing two arrows come in and two go out, and the crossing multiplies by a number. For a positive crossing we take:</p>\n<ul>\n  <li>two equal arrows: they go on, with the number $q$;</li>\n  <li>two different arrows: each one follows its strand, with the number $1$;</li>\n  <li>if the left arrow is up and the right one is down, there is a second possibility: the arrows stay where they are, left and right, with the number $q-q^{-1}$.</li>\n</ul>\n<p>For a whole braid we multiply along the way and add over all possibilities in the middle. Here are two braids that are related by the third movement.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "knot-polynomials-rmatrix",
+          "slug": "knot-planes",
           "params": {
-            "widgetId": "w-rmatrix",
-            "title": "$R$-matrix for $U_q(\\mathfrak{sl}_2)$",
-            "hint": "drag $q$ toward $1$: the off-diagonal entry $q - q^{-1}$ shrinks to $0$ and $R$ becomes the identity",
-            "bodyMarkup": "  <svg id=\"rmx-svg\" viewBox=\"0 0 680 300\" width=\"680\" height=\"300\"><title>The 4 by 4 R-matrix, entries depending on q</title></svg>\n  <div class=\"row\">\n    <label for=\"rmx-q\">$q$</label>\n    <input type=\"range\" id=\"rmx-q\" min=\"0.3\" max=\"3\" step=\"0.05\" value=\"1.4\">\n    <span class=\"small\" id=\"rmx-qval\">$q = 1.40$</span>\n  </div>\n  <div class=\"readout\" id=\"rmx-readout\"></div>",
-            "sectionComment": "=============================== Section 6: R-matrix entries vs q ===============================",
-            "bodyScript": "  const svg = $(\"#rmx-svg\");\n  const slider = $(\"#rmx-q\");\n  const qlabel = $(\"#rmx-qval\");\n  const readout = $(\"#rmx-readout\");\n\n  function render(q){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W = 680, H = 300;\n    svg.appendChild(SVG(\"rect\",{x:20, y:20, width:W-40, height:H-40, fill:\"var(--bg)\", stroke:\"var(--line)\", rx:8}));\n    // U_q(sl_2) R-matrix on V ⊗ V, V = C^2, in the basis 00, 01, 10, 11 (one common convention;\n    // others differ by an overall power of q):\n    //  R = [ q, 0, 0,        0;\n    //        0, 1, q-q^{-1}, 0;\n    //        0, 0, 1,        0;\n    //        0, 0, 0,        q ]\n    const r00 = q.toFixed(3);\n    const r11 = \"1\";\n    const r12 = (q - 1/q).toFixed(3);\n    const r22 = \"1\";\n    const r33 = q.toFixed(3);\n    // grid\n    const x0 = 240, y0 = 58, cell = 50;\n    for(let i=0;i<4;i++){\n      for(let j=0;j<4;j++){\n        svg.appendChild(SVG(\"rect\",{x:x0+j*cell, y:y0+i*cell, width:cell, height:cell, fill:\"var(--bg)\", stroke:\"var(--line)\"}));\n      }\n    }\n    // entries (only non-zero)\n    function place(i,j,txt,col){\n      const t = SVG(\"text\",{x:x0+j*cell+cell/2, y:y0+i*cell+cell/2+5, \"text-anchor\":\"middle\", \"font-size\":13, fill:col, \"font-family\":\"ui-monospace,monospace\"});\n      t.textContent = txt; svg.appendChild(t);\n    }\n    place(0,0, r00, \"var(--yellow)\");\n    place(1,1, r11, \"var(--mute)\");\n    place(1,2, r12, \"var(--cyan)\");\n    place(2,2, r22, \"var(--mute)\");\n    place(3,3, r33, \"var(--yellow)\");\n    for(let i=0;i<4;i++) for(let j=0;j<4;j++){\n      if((i===0&&j===0)||(i===1&&j===1)||(i===1&&j===2)||(i===2&&j===2)||(i===3&&j===3)) continue;\n      place(i,j, \"0\", \"var(--mute)\");\n    }\n    // labels\n    const tl = SVG(\"text\",{x:x0-12, y:y0+cell/2+5, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--mute)\"}); tl.textContent=\"00\"; svg.appendChild(tl);\n    const tl1 = SVG(\"text\",{x:x0-12, y:y0+cell+cell/2+5, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--mute)\"}); tl1.textContent=\"01\"; svg.appendChild(tl1);\n    const tl2 = SVG(\"text\",{x:x0-12, y:y0+2*cell+cell/2+5, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--mute)\"}); tl2.textContent=\"10\"; svg.appendChild(tl2);\n    const tl3 = SVG(\"text\",{x:x0-12, y:y0+3*cell+cell/2+5, \"text-anchor\":\"end\", \"font-size\":11, fill:\"var(--mute)\"}); tl3.textContent=\"11\"; svg.appendChild(tl3);\n    const tt = SVG(\"text\",{x:x0+cell/2, y:y0-8, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"}); tt.textContent=\"00\"; svg.appendChild(tt);\n    const tt1 = SVG(\"text\",{x:x0+cell+cell/2, y:y0-8, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"}); tt1.textContent=\"01\"; svg.appendChild(tt1);\n    const tt2 = SVG(\"text\",{x:x0+2*cell+cell/2, y:y0-8, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"}); tt2.textContent=\"10\"; svg.appendChild(tt2);\n    const tt3 = SVG(\"text\",{x:x0+3*cell+cell/2, y:y0-8, \"text-anchor\":\"middle\", \"font-size\":11, fill:\"var(--mute)\"}); tt3.textContent=\"11\"; svg.appendChild(tt3);\n  }\n\n  function update(){\n    const q = parseFloat(slider.value);\n    setMathHTML(qlabel, \"$q = \" + q.toFixed(2) + \"$\");\n    render(q);\n    const off = q - 1/q;\n    setMathHTML(readout, Math.abs(off) < 1e-9\n      ? \"At $q = 1$ the off-diagonal entry is $0$ and every diagonal entry is $1$: $R$ is the identity.\"\n      : \"Diagonal entries $q = \" + q.toFixed(3) + \"$ (yellow) and $1$; the one off-diagonal entry is $q - q^{-1} = \" + off.toFixed(3) + \"$ (cyan).\");\n  }\n  slider.addEventListener(\"input\", update);\n  update();"
+            "widgetId": "w-kn-spin",
+            "title": "The third movement again",
+            "hint": "click the arrows above the left braid to turn them; the bars show the numbers for the results at the bottom",
+            "figure": "spin",
+            "controls": "<div class=\"row\"><label for=\"kn-w\">$q$</label><input id=\"kn-w\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number q\"><span id=\"kn-w-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Different choices of $(\\mathcal{C}, V)$ give different polynomial invariants:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>category</th><th>object $V$</th><th>knot invariant</th></tr></thead>\n  <tbody>\n    <tr><td>$U_q(\\mathfrak{sl}_2)\\text{-mod}$</td><td>standard $\\mathbb{C}^2$</td><td>Jones $V_K(q)$</td></tr>\n    <tr><td>$U_q(\\mathfrak{sl}_n)\\text{-mod}$</td><td>standard $\\mathbb{C}^n$</td><td>$\\mathfrak{sl}_n$ HOMFLY</td></tr>\n    <tr><td>$U_q(\\mathfrak{sl}_2)\\text{-mod}$</td><td>$\\mathrm{Sym}^N \\mathbb{C}^2$</td><td>colored Jones $V_N(K; q)$</td></tr>\n    <tr><td>$U_q(\\mathfrak{so}_n)\\text{-mod}$</td><td>standard $\\mathbb{C}^n$</td><td>Kauffman polynomial</td></tr>\n  </tbody>\n</table>\n\n<p>This is the grand unification: knot polynomials, statistical-mechanics partition functions, and 3-dimensional topological quantum field theories are facets of one combinatorial-categorical object. Witten's interpretation makes them path integrals for Chern–Simons theory; Reshetikhin–Turaev makes them honest combinatorial invariants. The volume conjecture relates the $N \\to \\infty$ asymptotics of the colored Jones polynomial to the hyperbolic volume of the knot complement — a still-open bridge between quantum and hyperbolic topology.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If we write the numbers of a crossing as a matrix $R$ for two strands, the equality of both sides reads</p>\n<p style=\"text-align:center\">$\\displaystyle R_{12}R_{23}R_{12}=R_{23}R_{12}R_{23} .$</p>\n<p>This is the <strong>Yang–Baxter equation</strong>. It was known from physics: Chen-Ning Yang met it in 1967 for particles on a line, and Rodney Baxter in 1972 in models of <a href=\"./statistical-mechanics.html#ising-phase-transitions\">magnets</a>. The second movement holds too, because a negative crossing uses the inverse matrix.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Close a braid with $n$ strands and writhe $w$ to a knot. Take only the possibilities in which each arrow comes out as it went in. Multiply each with $q$ for every arrow up and with $q^{-1}$ for every arrow down, and add. The sum is $q^{2w}(q+q^{-1})\\,V(t)$ with $t=q^{-2}$.</div>\n<p>So the Jones polynomial is a sum over arrows. The matrix $R$ comes from <a href=\"./quantum-groups.html#r-matrix\">a quantum group</a>, a changed form of the symmetries of the plane. Other quantum groups give other invariants, and HOMFLY contains a whole family of them. Nicolai Reshetikhin and Vladimir Turaev built this theory in 1990. A year before, Edward Witten had explained the Jones polynomial by <a href=\"./gauge-theory.html\">a gauge theory</a> in three dimensions.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -267,11 +457,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#foams\">Khovanov homology</a> · Foams and $sl_n$ link homology</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -280,20 +478,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"vassiliev\">\n<h2>7. Vassiliev (finite-type) invariants</h2>\n<p>So far every invariant has been valued on actual knots. Vassiliev's idea (1990) is to <em>extend</em> any such invariant $V$ to <em>singular knots</em>: smooth immersions $S^1 \\looparrowright S^3$ with finitely many transverse double points. The extension is forced by the local rule</p>\n\n<p>$$V(K_\\times) \\;=\\; V(K_+) \\;-\\; V(K_-),$$</p>\n\n<p>where $K_\\times$ has one specified double point and $K_\\pm$ are its two crossing resolutions. Iterating replaces an $n$-fold singular knot by an alternating sum of $2^n$ ordinary knots — values at the singular end behave as <em>derivatives</em> of $V$.</p>\n\n<p>Say $V$ is of <strong>finite type of order $\\le n$</strong> if it vanishes on every singular knot with $\\ge n+1$ double points. Let $\\mathcal{V}_n$ be the $\\mathbb{Q}$-space of all such invariants. Then $\\mathcal{V}_0 \\subset \\mathcal{V}_1 \\subset \\mathcal{V}_2 \\subset \\cdots$ is an exhaustive filtration, and each quotient $\\mathcal{V}_n / \\mathcal{V}_{n-1}$ is finite-dimensional.</p>\n\n<div class=\"note\"><strong>Why finite-dimensional?</strong> A type-$n$ invariant on a singular knot with exactly $n$ double points depends only on the underlying <em>chord diagram</em>: the circle $S^1$ with $n$ unordered chords pairing double-point preimages. Chord diagrams modulo the <em>4T relation</em> (a four-term identity forced by sliding a chord across a strand) form a finite-dimensional space in each order, and $\\mathcal{V}_n / \\mathcal{V}_{n-1}$ embeds into its dual.</div>\n\n<p>The connection to existing invariants is striking. Substitute $q = e^h$ in the Jones polynomial and expand:</p>\n\n<p>$$V_K(e^h) \\;=\\; \\sum_{n\\ge 0} v_n(K)\\, h^n.$$</p>\n\n<p>Each $v_n: \\{\\text{knots}\\} \\to \\mathbb{Q}$ is a Vassiliev invariant of order $\\le n$ (Bar-Natan). The same holds for Conway $\\nabla_K(z)$ and HOMFLY. So Vassiliev's filtration <em>contains</em> the polynomial invariants — and conjecturally separates all knots (the open <strong>Vassiliev conjecture</strong>).</p>\n\n<table class=\"plain\">\n  <thead><tr><th>order $n$</th><th>$\\dim \\mathcal{V}_n / \\mathcal{V}_{n-1}$</th><th>basis (sample)</th></tr></thead>\n  <tbody>\n    <tr><td>0</td><td>1</td><td>constants</td></tr>\n    <tr><td>1</td><td>0</td><td>—</td></tr>\n    <tr><td>2</td><td>1</td><td>$a_2$ (Casson invariant)</td></tr>\n    <tr><td>3</td><td>1</td><td>third Jones coefficient $j_3$</td></tr>\n    <tr><td>4</td><td>3</td><td>$a_2^2,\\ a_4,\\ j_4$</td></tr>\n  </tbody>\n</table>\n\n<p>The crowning result is the <strong>Kontsevich integral</strong> $Z(K)$, a power series in chord diagrams that is a <em>universal</em> finite-type invariant: every Vassiliev invariant factors through $Z$. It realises the formal duality between knots and the algebra of chord diagrams via an iterated integral cousin to the KZ connection.</p>\n\n"
+          "html": "<section id=\"vassiliev\">\n<h2>9. Knots that meet themselves</h2>\n<p>Victor Vassiliev asked in 1990 what happens at the moment in which a string goes through itself. At this moment the curve has a <strong>double point</strong>. We extend an invariant $v$ to such curves by</p>\n<p style=\"text-align:center\">$\\displaystyle v(\\text{double point})=v(\\text{crossing }+)-v(\\text{crossing }-) .$</p>\n<p>With several double points we use the rule for each of them. So for $k$ double points we add $2^k$ values with signs. This is like a derivative: we measure how $v$ changes when we change a crossing. An invariant has the <strong>order</strong> at most $m$ if it is $0$ for all curves with more than $m$ double points. This is like a polynomial of degree $m$, whose derivatives of higher order are $0$.</p>\n<p>In the figure $v$ is the number $-\\frac16V''(1)$, computed from the Jones polynomial.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "knot-polynomials-vassiliev",
+          "slug": "knot-planes",
           "params": {
-            "widgetId": "w-vass",
-            "title": "Vassiliev v₂: the order-2 finite-type invariant = the Conway a₂",
-            "hint": "pick a knot; v₂ is the z² coefficient of its Conway polynomial"
+            "widgetId": "w-kn-double",
+            "title": "Let the string meet itself",
+            "hint": "click a crossing to change it or to make it a double point",
+            "figure": "double"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>An invariant of order $0$ does not change when we change a crossing. Since each diagram becomes the unknot by such changes, it is constant. There is no new invariant of order $1$. The number $v$ in the figure is the first interesting one, and it has the order $2$.</p>\n<p>If $v$ has the order $m$ and the curve has $m$ double points, then the other crossings do not matter. The value depends only on the order in which we pass the double points. We draw a circle for the string and connect the two visits of each double point by a line. This is called a <strong>chord diagram</strong>. For two double points there are two such diagrams: the lines cross or they do not. Our $v$ is $1$ for the first one and $0$ for the second one.</p>\n<div class=\"ok\"><strong>Theorem (Birman and Lin 1993).</strong> Put $t=e^h$ into the Jones polynomial and write it as a power series in $h$. The coefficient of $h^m$ is an invariant of order at most $m$.</div>\n<p>So the Jones polynomial consists of such invariants. For each $m$ there are only finitely many independent ones of order at most $m$, and Maxim Kontsevich described all of them by an integral. Do they together tell all knots apart? This is not known (December 2026).</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -302,7 +513,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -311,28 +526,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"khovanov\">\n<h2>8. Khovanov homology</h2>\n<p>The Jones polynomial $V_L(q)$ assigns an integer to each power of $q$. Khovanov's idea (1999) is to upgrade those integers to <em>vector spaces</em> and the formal $\\pm$ signs in the Kauffman state sum to a <em>differential</em>, producing a bigraded chain complex whose chain-homotopy type is a link invariant. Decategorifying — taking graded Euler characteristic — recovers Jones, but the upgrade is strict: Khovanov sees pairs of links Jones cannot.</p>\n\n<p>Fix an oriented diagram $D$ with $n_+$ positive and $n_-$ negative crossings. Each crossing has a <em>$0$-smoothing</em> and a <em>$1$-smoothing</em>; picking one at every crossing gives a <em>state</em> $s \\in \\{0,1\\}^n$ whose smoothed diagram is a union of $c(s)$ circles. Replace each circle by a 2-dim graded space $A = \\mathbb{Q}\\langle 1, X\\rangle$ with $\\deg(1) = 1$, $\\deg(X) = -1$:</p>\n\n<p>$$\\widetilde{C}^{i,j}(D) \\;=\\; \\bigoplus_{|s| - n_- = i} A^{\\otimes c(s)}\\{|s| + n_+ - 2n_-\\}.$$</p>\n\n<p>The differential $d: C^{i,j} \\to C^{i+1,j}$ comes from flipping one $0$ to a $1$: a merge of two circles uses multiplication $A \\otimes A \\to A$ (with $X^2 = 0$); a split uses comultiplication $A \\to A \\otimes A$. Then $d^2 = 0$, and $H^{i,j}(L)$ is invariant under R1, R2, R3 up to bigraded chain-homotopy equivalence.</p>\n\n<div class=\"ok\"><strong>Decategorification.</strong> $\\sum_{i,j} (-1)^i q^j \\dim H^{i,j}(L) = (q + q^{-1})\\, V_L(q^2)$, the unnormalised Jones polynomial. Each graded slice of the state sum has been replaced by a vector space; the $\\pm 1$ signs by $(-1)^i$.</div>\n\n<p>What does categorification gain? Three headline applications:</p>\n\n<ul>\n  <li><strong>Strictly stronger than Jones.</strong> Bar-Natan's tables exhibit pairs of knots with identical $V_L(q)$ but different $H^{*,*}(L)$.</li>\n  <li><strong>Unknot detection (Kronheimer–Mrowka, 2010).</strong> $H^{*,*}(L) \\cong \\mathbb{Q}[X]/X^2$ iff $L$ is the unknot. Whether Jones detects the unknot remains a celebrated open problem; Khovanov resolves it.</li>\n  <li><strong>Functoriality under cobordism.</strong> An oriented surface cobordism $\\Sigma: L_0 \\to L_1 \\subset \\mathbb{R}^3 \\times [0,1]$ induces a map $H^{*,*}(L_0) \\to H^{*,*}(L_1)$ of bidegree $(0, \\chi(\\Sigma))$, well-defined up to sign. Jones has no such 4-dimensional refinement.</li>\n</ul>\n\n<p>Khovanov homology was the first <em>link homology</em> and the start of a flood: Lee homology and Rasmussen's $s$-invariant (a combinatorial proof of the Milnor torus-knot conjecture), knot Floer homology, $\\mathfrak{sl}_n$ Khovanov–Rozansky theories, HOMFLY homology. The slogan is <strong>every quantum invariant should be the Euler characteristic of a homology theory</strong> — categorification (Crane–Frenkel) lifts polynomial invariants to functors out of a cobordism category.</p>\n\n"
+          "html": "<section id=\"khovanov\">\n<h2>10. From numbers to spaces</h2>\n<p>In 1999 Mikhail Khovanov replaced the numbers in the Jones polynomial by vector spaces. The way is like that from the <a href=\"./algebraic-topology.html#chi\">Euler characteristic</a> to homology. Take the states from section 4 again. To each circle belongs a space with two basis elements, $1$ in the degree $+1$ and $X$ in the degree $-1$. To a state with $k$ circles belongs the tensor product of $k$ such spaces.</p>\n<p>When we change one cut from A to B, two circles join, or one circle splits. For this there are two maps:</p>\n<p style=\"text-align:center\">$\\displaystyle 1\\cdot1=1,\\quad 1\\cdot X=X\\cdot1=X,\\quad X\\cdot X=0;\\qquad 1\\mapsto1\\otimes X+X\\otimes1,\\quad X\\mapsto X\\otimes X .$</p>\n<p>With suitable signs they form <a href=\"./homological.html#complexes\">a chain complex</a>. Its place $i$ counts the cuts of kind B, minus the number of negative crossings. The degree $j$ is counted by the basis elements and then shifted. The homology of this complex is the <strong>Khovanov homology</strong>. The figure shows its dimensions over the rational numbers.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "knot-polynomials-khovanov",
+          "slug": "knot-planes",
           "params": {
-            "widgetId": "w-khovanov",
-            "title": "Khovanov homology: the table whose Euler characteristic is Jones",
-            "hint": "pick a knot — the alternating sum of the bigraded table recovers the Jones polynomial"
+            "widgetId": "w-kn-table",
+            "title": "The table of a knot",
+            "hint": "click a crossing to put its lower strand above",
+            "figure": "table"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#complexes\">Chain complexes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem (Khovanov 1999).</strong> The table is an invariant of the knot, and\n<p style=\"text-align:center\">$\\displaystyle \\sum_{i,j}(-1)^i\\,q^j\\,\\dim H^{i,j}=(q+q^{-1})\\,V(q^2) .$</p></div>\n<p>So we can compute the Jones polynomial from the table, but not the other way round. There are knots with the same Jones polynomial and different tables. For $q=1$ the formula says that the entries with their signs add up to $2$, because $V(1)=1$ for each knot.</p>\n<p>Peter Kronheimer and Tomasz Mrowka proved in 2010 that only the unknot has the table with two entries. So here the question is answered that is open for $V$. Jacob Rasmussen found in the table a number that tells something about surfaces in four dimensions. With it Lisa Piccirillo showed in 2018 that the knot of Conway, with eleven crossings, is not the border of a smooth disk in the ball of dimension four. This question had been open for about fifty years. More is on the page about <a href=\"./khovanov-homology.html#cube\">Khovanov homology</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#applications\">Khovanov homology</a> · Applications and open problems</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -341,75 +561,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-knot-gallery"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#complexes\">Chain complexes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-reidemeister"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-alexander"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./khovanov-homology.html#applications\">Khovanov homology</a> · Applications and open problems</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bracket"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-homfly"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rmatrix"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-vass"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-khovanov"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "</section>\n"
         }
       ]
     }

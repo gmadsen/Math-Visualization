@@ -229,12 +229,17 @@ const PAGES = [
     quiz: 'categories-morphisms',
   },
   {
-    // Geometry & topology. The 3D helper block (make3DDraggable) — rotating
-    // the Frenet-frame space curve — plus a surface-viewer slider.
+    // Differential geometry, on the teaching patterns, with the sphere of js/figures/holonomy-sphere.mjs.
     page: 'differential-geometry.html',
     interact: [
-      { widget: 'w-space', drag: 'svg', by: [160, 50] },
-      { widget: 'w-defect', range: '#df-lat' },
+      { widget: 'w-gu-curve', click: '#gu-c [data-v="w"]' },
+      { widget: 'w-gu-turn', range: '#gu-s' },
+      { widget: 'w-gu-patch', click: '#gu-f [data-v="t"]' },
+      { widget: 'w-gu-chart', drag: '[data-key="z0"]', by: [30, -30] },
+      { widget: 'w-gu-normal', range: '#gu-w' },
+      { widget: 'w-gu-paper', range: '#gu-b' },
+      { widget: 'w-gu-geodesic', click: '#gu-h [data-v="t"]' },
+      { widget: 'w-gu-triangle', drag: '[data-key="z0"]', by: [30, 0] },
       // The sphere's sliders, by mouse and by keyboard; no angle before the end; 180° has one right answer; at 90° a full turn.
       { widget: 'w-hol', range: '#w-hol-t', verify: holonomy(/^Progress(?!.*(?:Δ|Ω))/) },
       { widget: 'w-hol', keys: '#w-hol-t', press: ['End'], verify: holonomy(/^Loop complete.*90/) },
@@ -243,8 +248,10 @@ const PAGES = [
       { widget: 'w-hol', click: '.mv-commit-reveal', expect: 'Your prediction holds' },
       { widget: 'w-hol', keys: '#w-hol-theta', press: ['End'], verify: async (w) => assert(await w.locator('#w-hol-theta').inputValue() === '90' && await w.locator('#w-hol-theta-v').textContent() === '90°', 'the angle slider did not move to 90°') },
       { widget: 'w-hol', click: '#w-hol-play', verify: async (w) => { await w.locator('#w-hol-play').click(); await w.locator('#w-hol-t').press('End'); await holonomy(/points the same way as.*one full turn/)(w); } },
+      { widget: 'w-gu-profile', drag: '[data-key="r2"]', by: [0, 30] },
+      { widget: 'w-gu-half', drag: '[data-key="z0"]', by: [-30, 0] },
     ],
-    outcomes: ['prediction w-hol correct'],
+    outcomes: ['prediction w-hol correct', 'goal w-gu-profile#1 met'],
   },
   {
     // Analysis. Points moved in the plane by keys and by the mouse, a goal
@@ -1448,6 +1455,55 @@ const PAGES = [
       { widget: 'w-oa-folner', click: '#oa-g [data-v="F"]' },
     ],
     quiz: 'cstar-basics',
+  },
+  {
+    // The functor of points, on the teaching patterns.
+    page: 'functor-of-points.html',
+    interact: [
+      { widget: 'w-xp-rings', range: '#xp-n' },
+      { widget: 'w-xp-double', click: '#xp-m [data-v="2"]' },
+      { widget: 'w-xp-tangent', drag: '[data-key="v"]', by: [-30, 30] },
+      { widget: 'w-xp-matrix', click: '[data-key="m0"]' },
+      { widget: 'w-xp-natural', click: '#xp-k [data-v="z"]' },
+      { widget: 'w-xp-proj', click: '#xp-j [data-v="j"]' },
+      { widget: 'w-xp-fibre', click: '#xp-b [data-v="q"]' },
+      { widget: 'w-xp-twist', range: '#xp-f' },
+      { widget: 'w-xp-circle', range: '#xp-w' },
+    ],
+    quiz: 'yoneda-functor-points',
+  },
+  {
+    // Heyting algebras and toposes, on the teaching patterns.
+    page: 'heyting-algebras-toposes.html',
+    interact: [
+      { widget: 'w-hy-line', click: '#hy-m [data-v="s"]' },
+      { widget: 'w-hy-arrow', drag: '[data-key="V0"]', by: [-40, 0] },
+      { widget: 'w-hy-worlds', click: '[data-key="p1"]' },
+      { widget: 'w-hy-time', range: '#hy-p' },
+      { widget: 'w-hy-function', drag: '[data-key="h2"]', by: [0, -30] },
+      { widget: 'w-hy-root', range: '#hy-l' },
+      { widget: 'w-hy-rooms', click: '[data-key="r1"]' },
+      { widget: 'w-hy-pull', drag: '[data-key="h2"]', by: [0, -30] },
+      { widget: 'w-hy-choice', click: '#hy-c [data-v="1"]' },
+    ],
+    quiz: 'heyting-algebra',
+  },
+  {
+    // Knot polynomials, on the teaching patterns.
+    page: 'knot-polynomials.html',
+    interact: [
+      { widget: 'w-kn-cross', click: '[data-key="x0"]' },
+      { widget: 'w-kn-moves', click: '#kn-m [data-v="three"]' },
+      { widget: 'w-kn-colors', click: '[data-key="s1"]' },
+      { widget: 'w-kn-states', click: '[data-key="x1"]' },
+      { widget: 'w-kn-flip', click: '[data-key="x0"]' },
+      { widget: 'w-kn-bands', range: '#kn-p' },
+      { widget: 'w-kn-skein', range: '#kn-n' },
+      { widget: 'w-kn-spin', click: '[data-key="t0"]' },
+      { widget: 'w-kn-double', click: '[data-key="x1"]' },
+      { widget: 'w-kn-table', click: '[data-key="x0"]' },
+    ],
+    quiz: 'kp-knots-and-links',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
