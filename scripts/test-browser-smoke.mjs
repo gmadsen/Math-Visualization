@@ -1597,6 +1597,20 @@ const PAGES = [
     quiz: 'mcg-dehn',
   },
   {
+    // Geometric group theory, on the teaching patterns.
+    page: 'geometric-and-combinatorial-group-theory.html',
+    interact: [
+      { widget: 'w-gg-word', click: '#gg-w [data-v="a"]' },
+      { widget: 'w-gg-length', range: '#gg-n' },
+      { widget: 'w-gg-quasi', range: '#gg-k' },
+      { widget: 'w-gg-growth', range: '#gg-r' },
+      { widget: 'w-gg-ends', range: '#gg-b' },
+      { widget: 'w-gg-thin', drag: '#w-gg-thin-board [data-key="t0"]', by: [20, -20] },
+      { widget: 'w-gg-dehn', range: '#gg-s' },
+    ],
+    quiz: 'gcgt-cayley-graph',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
