@@ -20,8 +20,8 @@
       const who = (ev.who || []).map(id => people.get(id)).filter(Boolean);
       const names = who.map(p => p.name.replace(/ \(.*\)$/, '')).join(' and ');
       const topicTitle = ev.topicAnchor ? titleOf(ev.topicAnchor) : '';
-      return { ...ev, i, names, topicTitle, color: eras.get(ev.era).color,
-        hay: [ev.title, ev.summary, ev.city, ev.region, names, topicTitle].join(' ').toLowerCase() };
+      return { ...ev, i, people: who, topicTitle, color: eras.get(ev.era).color,
+        hay: [ev.title, ev.summary, ev.city, ev.region, names, topicTitle].map(window.MVMindmapCore.fold).join(' | ') };
     });
     for (const ev of data.events) if (ev.topicAnchor) for (const id of ev.who || []){
       const list = data.personTopics[id] || (data.personTopics[id] = []);
@@ -36,6 +36,8 @@
       if (topic && data.events.some(ev => ev.topicTitle === topic.title)) data.initialQuery = topic.title;
     }
     if (!data.initialQuery) data.initialQuery = params.get('q') || '';
+    // ?event=<id> opens on that breakthrough (who's who links to it); an id that is not there changes nothing.
+    data.initialEvent = data.events.findIndex(ev => ev.id === params.get('event'));
     return data;
   }
 

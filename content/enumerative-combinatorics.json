@@ -1,37 +1,40 @@
 {
   "topic": "enumerative-combinatorics",
   "title": "Enumerative combinatorics — counting cleverly",
-  "hero": "<section class=\"hero\">\n  <h1>Enumerative combinatorics</h1>\n  <p class=\"sub\">How many things are there? From $\\binom{n}{k}$ and stars-and-bars through inclusion–exclusion, generating functions, and permutation statistics, the engine of counting is bijection: turn a hard count into an easy one by mapping onto something you already know.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Enumerative combinatorics</h1>\n  <p class=\"sub\">How many are there? For a small set we can make a list. For large sets we need a better idea. The best one is to pair the things that we want to count with things that we can already count. In this chapter we count choices, permutations, partitions and paths, and we learn how a whole sequence of answers can be put into one function.</p>\n</section>",
   "sections": [
     {
       "id": "basics",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"basics\">\n<h2>1. Binomials, multinomials, and stars-and-bars</h2>\n\n<p>The most fundamental count is the <strong>binomial coefficient</strong> $\\binom{n}{k}$ — the number of $k$-element subsets of $\\{1,\\ldots,n\\}$. Two equivalent definitions:</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\binom{n}{k} \\;=\\; \\frac{n!}{k!\\,(n-k)!} \\;=\\; \\frac{n(n-1)\\cdots(n-k+1)}{k!}.$</p>\n\n<p>The first version is symmetric: $\\binom{n}{k}=\\binom{n}{n-k}$, mirroring the bijection \"subset $\\leftrightarrow$ complement\". The second is the recipe: arrange $k$ distinguishable choices in $n(n-1)\\cdots(n-k+1)$ ways, then quotient by $k!$ to forget the order. The two together yield Pascal's recurrence:</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\binom{n}{k} \\;=\\; \\binom{n-1}{k-1} + \\binom{n-1}{k},$</p>\n\n<p>by partitioning $k$-subsets of $[n]$ according to whether they contain the element $n$ or not.</p>\n\n"
+          "html": "<section id=\"basics\">\n<h2>1. Choices, stars and bars</h2>\n<p>How many ways are there to choose $k$ of the numbers $1,\\dots,n$? This number is called the <strong>binomial coefficient</strong> $\\binom nk$. We first choose in some order: there are $n$ possibilities for the first number, $n-1$ for the second one, and so on. In this way each set of $k$ numbers appears $k!$ times, once for each order. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\binom nk=\\frac{n(n-1)\\cdots(n-k+1)}{k!}=\\frac{n!}{k!\\,(n-k)!}.$</p>\n<p>For example $\\binom52=\\frac{5\\cdot4}2=10$. There is also a way to compute these numbers from smaller ones. Let $1\\le k\\le n-1$. A set of $k$ numbers contains $n$ or not. If it does, the other $k-1$ numbers are chosen from $1,\\dots,n-1$. If not, all $k$ are. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\binom nk=\\binom{n-1}{k-1}+\\binom{n-1}k.$</p>\n<p>This is the rule of <strong>Pascal’s triangle</strong>. Notice that we did not calculate. We described the same sets in two ways.</p>\n<p>Now a harder question. How many ways are there to write $4$ as a sum of three numbers $0,1,2,\\dots$, if the order matters? Here is the idea: draw $4$ stars in a row and put $2$ bars between them. The bars separate the stars into three parts. In the figure there are six places for stars and bars.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "enumerative-combinatorics-pascal",
+          "slug": "counting-planes",
           "params": {
-            "widgetId": "w-pascal",
-            "title": "Pascal's triangle",
-            "hint": "click any cell · highlights its two parents and shows the recursive sum",
-            "bodyMarkup": "  <svg id=\"pascal-svg\" viewBox=\"0 0 720 380\" width=\"720\" height=\"380\"><title>Pascal's triangle with parent-cell highlighting</title></svg>\n  <div class=\"readout\" id=\"pascal-out\">Click a cell to see Pascal's recurrence in action.</div>",
-            "bodyScript": "  /* SECTION 1: Pascal's triangle clicker */\n  const svg = $('#pascal-svg'), out = $('#pascal-out');\n  const N = 9; // rows 0..N-1\n  const cellW = 56, cellH = 38;\n  const padL = 360, padT = 18;\n\n  function binom(n, k){\n    if(k < 0 || k > n) return 0;\n    if(k === 0 || k === n) return 1;\n    k = Math.min(k, n - k);\n    let v = 1;\n    for(let i = 0; i < k; i++) v = v * (n - i) / (i + 1);\n    return Math.round(v);\n  }\n\n  let highlight = null; // {n, k}\n  function cellPos(n, k){\n    const x = padL + (k - n / 2) * cellW;\n    const y = padT + n * cellH;\n    return [x, y];\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    for(let n = 0; n < N; n++){\n      for(let k = 0; k <= n; k++){\n        const [cx, cy] = cellPos(n, k);\n        let fill = \"var(--panel2)\", stroke = \"var(--line)\", textColor = \"var(--ink)\";\n        if(highlight){\n          const isCell = (highlight.n === n && highlight.k === k);\n          const isLeftParent = (highlight.n === n + 1 && highlight.k === k + 1);\n          const isRightParent = (highlight.n === n + 1 && highlight.k === k);\n          if(isCell){ fill = \"var(--yellow)\"; textColor = \"#111\"; stroke = \"var(--yellow)\"; }\n          else if(isLeftParent || isRightParent){ fill = \"var(--cyan)\"; textColor = \"#111\"; stroke = \"var(--cyan)\"; }\n        }\n        const rect = SVG(\"rect\", {\n          x: cx - cellW/2 + 2, y: cy - cellH/2 + 2,\n          width: cellW - 4, height: cellH - 4, rx: 4,\n          fill, stroke, \"stroke-width\": 1.2,\n          \"data-n\": n, \"data-k\": k, style: \"cursor:pointer\"\n        });\n        svg.appendChild(rect);\n        const t = SVG(\"text\", {\n          x: cx, y: cy + 4, \"text-anchor\": \"middle\",\n          \"font-size\": 13, \"font-weight\": 600, fill: textColor,\n          \"pointer-events\": \"none\"\n        });\n        t.textContent = String(binom(n, k));\n        svg.appendChild(t);\n      }\n    }\n  }\n\n  svg.addEventListener(\"click\", (ev) => {\n    const t = ev.target;\n    if(t.tagName !== \"rect\") return;\n    const n = +t.getAttribute(\"data-n\"), k = +t.getAttribute(\"data-k\");\n    highlight = {n, k};\n    const v = binom(n, k);\n    if(n === 0){\n      out.textContent = `C(0,0) = 1 — the empty subset of the empty set.`;\n    } else if(k === 0 || k === n){\n      out.textContent = `C(${n},${k}) = ${v} — boundary cell (the unique ${k===0 ? \"empty\" : \"full\"} subset).`;\n    } else {\n      const a = binom(n-1, k-1), b = binom(n-1, k);\n      out.textContent =\n        `C(${n},${k}) = C(${n-1},${k-1}) + C(${n-1},${k}) = ${a} + ${b} = ${v}.\\n` +\n        `Bijection: ${k}-subsets of [${n}] split by whether element ${n} is in (${a}) or out (${b}).`;\n    }\n    render();\n  });\n\n  render();"
+            "widgetId": "w-ec-stars",
+            "title": "Stars and bars",
+            "hint": "tap a place to change it from a star to a bar and back",
+            "figure": "stars"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Multinomials</h3>\n\n<p>If you want to split $n$ distinguishable objects into ordered bins of sizes $k_1, \\ldots, k_r$ (with $k_1+\\cdots+k_r = n$), the count is the <strong>multinomial coefficient</strong>:</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\binom{n}{k_1, k_2, \\ldots, k_r} \\;=\\; \\frac{n!}{k_1!\\,k_2!\\cdots k_r!}.$</p>\n\n<p>It is symmetric in the $k_i$'s. Setting $r=2$ recovers the binomial. The classic application: the number of distinct anagrams of MISSISSIPPI is $\\binom{11}{1,4,4,2} = 11!/(1!\\,4!\\,4!\\,2!) = 34650$.</p>\n\n<h3>Stars-and-bars</h3>\n\n<p>How many ways are there to write $n$ as an ordered sum $x_1 + \\cdots + x_r$ with each $x_i \\ge 0$? The bijection is the <em>stars-and-bars</em> trick: line up $n$ stars, then drop $r-1$ bars among them to mark the boundaries between bins. Each bin can be empty, and the bars can sit anywhere among the $n+r-1$ slots:</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\#\\{\\text{weak compositions of }n\\text{ into }r\\text{ parts}\\} \\;=\\; \\binom{n+r-1}{r-1}.$</p>\n\n<p>Example: $n=4, r=3$ gives $\\binom{6}{2}=15$ solutions to $x_1+x_2+x_3=4$. Counts of multisets, monomials of fixed degree in fixed variables, and lattice points in simplices all reduce to stars-and-bars.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>Each sum gives one row of stars and bars, and each row gives one sum. So both have the same number. And the rows are easy to count: we choose which places have the bars.</p>\n<div class=\"ok\"><strong>Proposition</strong> (stars and bars). Let $n\\ge0$ and $r\\ge1$. The number of ways to write $n$ as a sum of $r$ numbers $0,1,2,\\dots$ in a given order is $\\binom{n+r-1}{r-1}$.</div>\n<p>For $n=4$ and $r=3$ this is $\\binom62=15$. The same number counts the products $x^ay^bz^c$ of degree $4$ in three variables, since we need $a+b+c=4$.</p>\n<p>Sometimes we divide a set into more than two parts. The number of ways to put $n$ different things into $r$ named boxes, with $k_1$ things in the first box, $k_2$ in the second one and so on, is the <strong>multinomial coefficient</strong></p>\n<p style=\"text-align:center\">$\\displaystyle \\binom n{k_1,\\dots,k_r}=\\frac{n!}{k_1!\\cdots k_r!},\\qquad k_1+\\dots+k_r=n.$</p>\n<p>For example the letters of the word MISSISSIPPI can be put in $\\frac{11!}{1!\\,4!\\,4!\\,2!}=34650$ different orders. Here the “things” are the $11$ places, and the boxes are the letters M, I, S and P.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./designs.html#block-designs\">Designs</a> · Balanced incomplete block designs</div>\n    <div><a href=\"./enumerative-combinatorics.html#inclusion-exclusion\">Enumerative combinatorics</a> · Inclusion–exclusion and derangements</div>\n    <div><a href=\"./enumerative-combinatorics.html#permutation-stats\">Enumerative combinatorics</a> · Permutation statistics</div>\n    <div><a href=\"./enumerative-combinatorics.html#generating-functions\">Enumerative combinatorics</a> · Recurrences and generating functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -40,19 +43,27 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pascal"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./designs.html#block-designs\">Designs</a> · Balanced incomplete block designs</div>\n    <div><a href=\"./enumerative-combinatorics.html#inclusion-exclusion\">Enumerative combinatorics</a> · Inclusion–exclusion and derangements</div>\n    <div><a href=\"./enumerative-combinatorics.html#permutation-stats\">Enumerative combinatorics</a> · Permutation statistics</div>\n    <div><a href=\"./enumerative-combinatorics.html#generating-functions\">Enumerative combinatorics</a> · Recurrences and generating functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -61,22 +72,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"inclusion-exclusion\">\n<h2>2. Inclusion–exclusion and derangements</h2>\n\n<p>How big is a union? For two sets, $|A \\cup B| = |A| + |B| - |A \\cap B|$. The general formula corrects for over-counting at every level of intersection:</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\left| \\bigcup_{i=1}^n A_i \\right| \\;=\\; \\sum_{\\emptyset \\ne S \\subseteq [n]} (-1)^{|S|+1} \\left| \\bigcap_{i \\in S} A_i \\right|.$</p>\n\n<p>Equivalently — and often more useful — the count of elements in <em>none</em> of the $A_i$ is</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\left| \\overline{A_1} \\cap \\cdots \\cap \\overline{A_n} \\right| \\;=\\; \\sum_{S \\subseteq [n]} (-1)^{|S|} \\left| \\bigcap_{i \\in S} A_i \\right|.$</p>\n\n<p>The proof is one line: each element $x$ in the universe contributes $(1 - 1)^{|T(x)|} = 0$ if it lies in any $A_i$ (where $T(x) = \\{i : x \\in A_i\\}$) and $1$ if it lies in none.</p>\n\n<h3>The derangement count</h3>\n\n<p>A <strong>derangement</strong> of $[n]$ is a permutation $\\sigma$ with $\\sigma(i) \\ne i$ for every $i$. Let $A_i$ be the set of permutations fixing $i$. Then $|A_i| = (n-1)!$, $|A_i \\cap A_j| = (n-2)!$, and in general $|\\bigcap_{i \\in S} A_i| = (n-|S|)!$. Inclusion–exclusion:</p>\n\n<p style=\"text-align:center\">$\\displaystyle D_n \\;=\\; \\sum_{k=0}^n (-1)^k \\binom{n}{k} (n-k)! \\;=\\; n!\\sum_{k=0}^n \\frac{(-1)^k}{k!}.$</p>\n\n<p>So $D_n / n! \\to e^{-1} \\approx 0.3679$: the probability that a uniformly random permutation has no fixed points stabilises to $1/e$. The first few values are $D_1=0, D_2=1, D_3=2, D_4=9, D_5=44, D_6=265, \\ldots$.</p>\n\n"
+          "html": "<section id=\"inclusion-exclusion\">\n<h2>2. Counting with corrections</h2>\n<p>How many elements does the union of some sets have? If we add the sizes, then common elements are counted more than once. For two sets we subtract the common part: $|A\\cup B|=|A|+|B|-|A\\cap B|$. What happens for three sets?</p>\n<p>In the figure $AB$ is short for $A\\cap B$, and $ABC$ for $A\\cap B\\cap C$. The numbers in the picture say how often an element of this region is counted.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "enumerative-combinatorics-venn",
+          "slug": "counting-planes",
           "params": {
-            "widgetId": "w-venn",
-            "title": "Venn-diagram count visualiser",
-            "hint": "toggle each region · check the inclusion–exclusion bookkeeping",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"ie-a\">$|A|$:</label> <input type=\"number\" id=\"ie-a\" min=\"0\" max=\"200\" value=\"60\" style=\"width:5em\">\n    <label for=\"ie-b\">$|B|$:</label> <input type=\"number\" id=\"ie-b\" min=\"0\" max=\"200\" value=\"50\" style=\"width:5em\">\n    <label for=\"ie-c\">$|C|$:</label> <input type=\"number\" id=\"ie-c\" min=\"0\" max=\"200\" value=\"40\" style=\"width:5em\">\n    <label for=\"ie-ab\">$|A\\cap B|$:</label> <input type=\"number\" id=\"ie-ab\" min=\"0\" max=\"200\" value=\"20\" style=\"width:5em\">\n    <label for=\"ie-ac\">$|A\\cap C|$:</label> <input type=\"number\" id=\"ie-ac\" min=\"0\" max=\"200\" value=\"15\" style=\"width:5em\">\n    <label for=\"ie-bc\">$|B\\cap C|$:</label> <input type=\"number\" id=\"ie-bc\" min=\"0\" max=\"200\" value=\"10\" style=\"width:5em\">\n    <label for=\"ie-abc\">$|A\\cap B\\cap C|$:</label> <input type=\"number\" id=\"ie-abc\" min=\"0\" max=\"200\" value=\"5\" style=\"width:5em\">\n  </div>\n  <svg id=\"venn-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Three-set Venn diagram with region sizes</title></svg>\n  <div class=\"readout\" id=\"venn-out\"></div>",
-            "bodyScript": "  /* SECTION 2: three-set Venn count visualiser */\n  const svg = $('#venn-svg'), out = $('#venn-out');\n  const ids = [\"ie-a\",\"ie-b\",\"ie-c\",\"ie-ab\",\"ie-ac\",\"ie-bc\",\"ie-abc\"];\n  const inputs = ids.map(id => $('#' + id));\n\n  // circle centres for a Venn-3 (rough symmetric layout)\n  const cx = 360, cy = 160, R = 90;\n  const centres = [\n    [cx - 50, cy - 30],\n    [cx + 50, cy - 30],\n    [cx,      cy + 40]\n  ];\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const [A, B, C, AB, AC, BC, ABC] = inputs.map(i => Math.max(0, +i.value || 0));\n    // sizes of the seven disjoint regions\n    const onlyABC = ABC;\n    const onlyAB = Math.max(0, AB - ABC);\n    const onlyAC = Math.max(0, AC - ABC);\n    const onlyBC = Math.max(0, BC - ABC);\n    const onlyA = Math.max(0, A - AB - AC + ABC);\n    const onlyB = Math.max(0, B - AB - BC + ABC);\n    const onlyC = Math.max(0, C - AC - BC + ABC);\n    const colours = [\"var(--yellow)\", \"var(--cyan)\", \"var(--pink)\"];\n    centres.forEach(([x,y], k) => {\n      svg.appendChild(SVG(\"circle\", {\n        cx: x, cy: y, r: R,\n        fill: colours[k], \"fill-opacity\": 0.18,\n        stroke: colours[k], \"stroke-width\": 1.5\n      }));\n    });\n    // labels\n    const lbl = (x, y, txt, colour) => {\n      const t = SVG(\"text\", {x, y, \"text-anchor\":\"middle\", \"font-size\":13, fill:colour, \"font-weight\":600});\n      t.textContent = txt;\n      svg.appendChild(t);\n    };\n    lbl(centres[0][0]-70, centres[0][1]-70, \"A\", \"var(--yellow)\");\n    lbl(centres[1][0]+70, centres[1][1]-70, \"B\", \"var(--cyan)\");\n    lbl(centres[2][0]+70, centres[2][1]+80, \"C\", \"var(--pink)\");\n    // region size labels\n    lbl(centres[0][0]-35, centres[0][1]-15, String(onlyA), \"var(--ink)\");\n    lbl(centres[1][0]+35, centres[1][1]-15, String(onlyB), \"var(--ink)\");\n    lbl(centres[2][0],    centres[2][1]+45, String(onlyC), \"var(--ink)\");\n    lbl(cx,        centres[0][1]-15, String(onlyAB), \"var(--ink)\");\n    lbl(cx-30,     cy+30, String(onlyAC), \"var(--ink)\");\n    lbl(cx+30,     cy+30, String(onlyBC), \"var(--ink)\");\n    lbl(cx,        cy+8,  String(onlyABC), \"var(--ink)\");\n    const union = A + B + C - AB - AC - BC + ABC;\n    out.textContent =\n      `|A∪B∪C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|\\n` +\n      `        = ${A} + ${B} + ${C} − ${AB} − ${AC} − ${BC} + ${ABC} = ${union}\\n` +\n      `region sizes: A only ${onlyA}, B only ${onlyB}, C only ${onlyC}, A∩B only ${onlyAB}, A∩C only ${onlyAC}, B∩C only ${onlyBC}, A∩B∩C ${onlyABC}`;\n  }\n  inputs.forEach(i => i.addEventListener(\"input\", render));\n  render();"
+            "widgetId": "w-ec-regions",
+            "title": "How often is it counted?",
+            "hint": "a button puts its term into the sum with +, then with −, then takes it out",
+            "figure": "regions",
+            "controls": "<div class=\"row\" id=\"ie-t\" role=\"group\" aria-label=\"The terms of the sum\"><button type=\"button\" data-v=\"A\">$A$</button><button type=\"button\" data-v=\"B\">$B$</button><button type=\"button\" data-v=\"C\">$C$</button><button type=\"button\" data-v=\"AB\">$AB$</button><button type=\"button\" data-v=\"AC\">$AC$</button><button type=\"button\" data-v=\"BC\">$BC$</button><button type=\"button\" data-v=\"ABC\">$ABC$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (inclusion–exclusion). For finite sets $A_1,\\dots,A_n$ we have <p style=\"text-align:center\">$\\displaystyle |A_1\\cup\\dots\\cup A_n|=\\sum_i|A_i|-\\sum_{i\\lt j}|A_i\\cap A_j|+\\sum_{i\\lt j\\lt k}|A_i\\cap A_j\\cap A_k|-\\cdots$</p> The last term is $|A_1\\cap\\dots\\cap A_n|$ with the sign $(-1)^{n+1}$.</div>\n<p><strong>Proof.</strong> Take an element that lies in exactly $m\\ge1$ of the sets. The first sum counts it $m$ times, the second one $\\binom m2$ times, and so on. So it is counted $\\binom m1-\\binom m2+\\binom m3-\\cdots$ times. By the binomial theorem</p>\n<p style=\"text-align:center\">$\\displaystyle 0=(1-1)^m=1-\\binom m1+\\binom m2-\\binom m3+\\cdots,$</p>\n<p>so this number is exactly $1$. $\\square$</p>\n<p>Here is a famous use. Each of $n$ people puts their hat into a box, and then everyone takes a hat at random. How likely is it that nobody gets their own hat? A permutation without a fixed point is called a <strong>derangement</strong>. Let $A_i$ be the set of permutations with $i$ at its own place. If we fix the places of $k$ numbers, then $(n-k)!$ permutations are left. There are $\\binom nk$ ways to choose the $k$ numbers. We subtract the union from all $n!$ permutations and get the number of derangements</p>\n<p style=\"text-align:center\">$\\displaystyle D_n=\\sum_{k=0}^n(-1)^k\\binom nk(n-k)!=n!\\sum_{k=0}^n\\frac{(-1)^k}{k!}.$</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>$n$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th><th>$6$</th></tr></thead>\n<tbody>\n<tr><th>$D_n$</th><td>$0$</td><td>$1$</td><td>$2$</td><td>$9$</td><td>$44$</td><td>$265$</td></tr>\n<tr><th>$D_n/n!$</th><td>$0$</td><td>$0.5$</td><td>$0.333$</td><td>$0.375$</td><td>$0.367$</td><td>$0.368$</td></tr>\n</tbody></table>\n<p>The sum is the beginning of the series for $e^{-1}$. So the probability tends to $\\frac1e\\approx0.3679$, and it comes near this value very quickly. For ten people and for a million people the chance is nearly the same.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -85,23 +108,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./order-theory-and-lattices.html#mobius\">Order theory and lattices</a> · Möbius functions &amp; inversion</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-venn"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -110,22 +129,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"generating-functions\">\n<h2>3. Recurrences and generating functions</h2>\n\n<p>A sequence $a_0, a_1, a_2, \\ldots$ becomes a single object once you encode it as a power series. Two encodings are standard:</p>\n\n<p style=\"text-align:center\">$\\displaystyle A(x) \\;=\\; \\sum_{n\\ge 0} a_n x^n \\quad (\\text{ordinary}), \\qquad \\hat A(x) \\;=\\; \\sum_{n\\ge 0} a_n \\frac{x^n}{n!} \\quad (\\text{exponential}).$</p>\n\n<p>Operations on sequences become operations on series: shifting, convolution, scaling. A linear recurrence becomes a rational function; a convolution recurrence becomes a polynomial equation in $A(x)$.</p>\n\n<h3>The Catalan numbers</h3>\n\n<p>The Catalan numbers $C_0, C_1, C_2, \\ldots = 1, 1, 2, 5, 14, 42, \\ldots$ count many things: Dyck paths, triangulations, binary trees, non-crossing partitions. The fundamental recurrence is</p>\n\n<p style=\"text-align:center\">$\\displaystyle C_{n+1} \\;=\\; \\sum_{k=0}^{n} C_k\\,C_{n-k}.$</p>\n\n<p>(A non-empty Dyck path of $2(n+1)$ steps starts with an up-step, returns to the axis at some point, splitting into a Dyck path of length $2k$ and one of length $2(n-k)$.) Multiplying by $x^{n+1}$ and summing,</p>\n\n<p style=\"text-align:center\">$\\displaystyle C(x) - 1 \\;=\\; x\\,C(x)^2.$</p>\n\n<p>This is a quadratic in $C(x)$, with the branch chosen so $C(0)=1$:</p>\n\n<p style=\"text-align:center\">$\\displaystyle C(x) \\;=\\; \\frac{1 - \\sqrt{1 - 4x}}{2x}.$</p>\n\n<p>Expanding $\\sqrt{1 - 4x}$ via the generalised binomial theorem and simplifying yields the closed form:</p>\n\n<p style=\"text-align:center\">$\\displaystyle C_n \\;=\\; \\frac{1}{n+1}\\binom{2n}{n}.$</p>\n\n"
+          "html": "<section id=\"generating-functions\">\n<h2>3. A sequence as one function</h2>\n<p>Take a sequence $a_0,a_1,a_2,\\dots$ and write it as a power series:</p>\n<p style=\"text-align:center\">$\\displaystyle A(x)=a_0+a_1x+a_2x^2+a_3x^3+\\cdots$</p>\n<p>This is the <strong>generating function</strong> of the sequence. The powers of $x$ only keep the numbers in their places. We do not ask whether the series converges. We add series term by term, and multiply them like polynomials. In the product of $A(x)$ and $B(x)$ the coefficient of $x^n$ is</p>\n<p style=\"text-align:center\">$\\displaystyle a_0b_n+a_1b_{n-1}+\\dots+a_nb_0.$</p>\n<p>Why is this useful? Because a rule for the sequence becomes an equation for the function. In the figure you multiply the series of a sequence by a polynomial $B$. Can the product be simply $1$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "enumerative-combinatorics-genfun",
+          "slug": "counting-planes",
           "params": {
-            "widgetId": "w-genfun",
-            "title": "Generating-function coefficient extractor",
-            "hint": "pick a series · read off $[x^n]$ as $n$ varies",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"gf-series\">series:</label>\n    <select id=\"gf-series\">\n      <option value=\"geom\">$1/(1-x) = \\sum x^n$</option>\n      <option value=\"exp\">$e^x = \\sum x^n/n!$</option>\n      <option value=\"catalan\" selected>$C(x) = (1-\\sqrt{1-4x})/(2x)$</option>\n      <option value=\"fib\">$x/(1-x-x^2) = \\sum F_n x^n$</option>\n      <option value=\"binom4\">$(1+x)^4$</option>\n    </select>\n    <label for=\"gf-n\" style=\"margin-left:.6rem\">$n$:</label>\n    <input type=\"range\" id=\"gf-n\" min=\"0\" max=\"12\" step=\"1\" value=\"4\">\n    <span id=\"gf-ndisp\" style=\"color:var(--yellow);min-width:1.6em;text-align:right\">4</span>\n  </div>\n  <svg id=\"gf-svg\" viewBox=\"0 0 720 220\" width=\"720\" height=\"220\"><title>Generating-function coefficients $a_n$</title></svg>\n  <div class=\"readout\" id=\"gf-out\"></div>",
-            "bodyScript": "  /* SECTION 3: generating-function coefficient extractor */\n  const sel = $('#gf-series'), nIn = $('#gf-n'), nDisp = $('#gf-ndisp');\n  const svg = $('#gf-svg'), out = $('#gf-out');\n\n  function fact(k){ let v=1; for(let i=2;i<=k;i++) v *= i; return v; }\n  function binom(n, k){\n    if(k < 0 || k > n) return 0;\n    let v = 1;\n    for(let i = 0; i < k; i++) v = v * (n - i) / (i + 1);\n    return Math.round(v);\n  }\n  function fib(n){ if(n<=1) return n; let a=0, b=1; for(let i=2;i<=n;i++){ [a, b] = [b, a + b]; } return b; }\n  function catalan(n){ return Math.round(binom(2*n, n) / (n + 1)); }\n\n  function coef(name, n){\n    if(name === \"geom\") return 1;\n    if(name === \"exp\"){\n      // a_n = 1, since e^x = sum x^n / n! and the coefficient of x^n / n! is 1; we display a_n = 1\n      return 1;\n    }\n    if(name === \"catalan\") return catalan(n);\n    if(name === \"fib\") return fib(n);\n    if(name === \"binom4\") return n <= 4 ? binom(4, n) : 0;\n    return 0;\n  }\n  function label(name){\n    return ({\n      geom: \"[x^n] 1/(1-x) = 1 (constant sequence)\",\n      exp: \"[x^n/n!] e^x = 1 (so [x^n] = 1/n!)\",\n      catalan: \"[x^n] C(x) = C_n = (1/(n+1)) * C(2n, n)\",\n      fib: \"[x^n] x/(1-x-x^2) = F_n (Fibonacci, F_1=F_2=1)\",\n      binom4: \"[x^n] (1+x)^4 = C(4,n)\"\n    })[name] || \"\";\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const name = sel.value;\n    const n = +nIn.value;\n    nDisp.textContent = n;\n    const maxN = 12;\n    const vals = [];\n    let maxV = 1;\n    for(let i = 0; i <= maxN; i++){\n      const v = coef(name, i);\n      vals.push(v);\n      if(v > maxV) maxV = v;\n    }\n    // bar chart\n    const W = 720, H = 220, padX = 60, padY = 30;\n    const bw = (W - 2*padX) / (maxN + 1);\n    // axis\n    svg.appendChild(SVG(\"line\", {x1:padX, y1:H-padY, x2:W-padX, y2:H-padY, stroke:\"var(--line)\", \"stroke-width\":1}));\n    for(let i = 0; i <= maxN; i++){\n      const x = padX + i*bw + 4;\n      const v = vals[i];\n      const h = v > 0 ? (H - 2*padY) * v / maxV : 0;\n      const y = H - padY - h;\n      const isActive = (i === n);\n      svg.appendChild(SVG(\"rect\", {\n        x, y, width: bw - 8, height: h,\n        fill: isActive ? \"var(--yellow)\" : \"var(--cyan)\",\n        \"fill-opacity\": isActive ? 0.95 : 0.35,\n        stroke: isActive ? \"var(--yellow)\" : \"var(--cyan)\",\n        \"stroke-width\": 1\n      }));\n      const t = SVG(\"text\", {\n        x: x + (bw-8)/2, y: H - padY + 14,\n        \"text-anchor\": \"middle\", \"font-size\": 11,\n        fill: isActive ? \"var(--yellow)\" : \"var(--mute)\"\n      });\n      t.textContent = String(i);\n      svg.appendChild(t);\n      if(isActive){\n        const tv = SVG(\"text\", {\n          x: x + (bw-8)/2, y: y - 6,\n          \"text-anchor\": \"middle\", \"font-size\": 11,\n          fill: \"var(--yellow)\", \"font-weight\": 700\n        });\n        tv.textContent = String(v);\n        svg.appendChild(tv);\n      }\n    }\n    out.textContent =\n      `${label(name)}\\n` +\n      `a_${n} = ${vals[n]}` +\n      (name === \"exp\" ? `   (so 1/${fact(n)} = ${(1/fact(n)).toExponential(3)})` : \"\");\n  }\n  sel.addEventListener(\"change\", render);\n  nIn.addEventListener(\"input\", render);\n  render();"
+            "widgetId": "w-ec-product",
+            "title": "Find the inverse",
+            "hint": "tap the numbers of $B$ to change them; in the last row the numbers of the series $1$ are green",
+            "figure": "product",
+            "controls": "<div class=\"row\" id=\"gf-a\" role=\"group\" aria-label=\"The sequence\"><span class=\"small\">$A$</span><button type=\"button\" data-v=\"one\">$1,1,1,\\dots$</button><button type=\"button\" data-v=\"fib\">$1,1,2,3,\\dots$</button><button type=\"button\" data-v=\"late\">$0,1,1,\\dots$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So $1+x+x^2+\\cdots=\\frac1{1-x}$. This is the most important series of the chapter. And the <strong>Fibonacci numbers</strong> $1,1,2,3,5,\\dots$, in which each number is the sum of the two before it, have the generating function $\\frac1{1-x-x^2}$. In the same way every rule of the form $a_n=c_1a_{n-1}+\\dots+c_da_{n-d}$ with fixed numbers $c_i$ gives a quotient of two polynomials.</p>\n<h3>The Catalan numbers</h3>\n<p>Now a rule of another kind. A <strong>Dyck path</strong> has $2n$ steps. Each step goes up or down by $1$. The path starts and ends on a horizontal line and never goes below it. Let $C_n$ be the number of these paths, with $C_0=1$ for the empty path. They are called <strong>Catalan numbers</strong>.</p>\n<p>A path with at least one step begins with a step up. At some time it comes back to the line for the first time. So it has the form “up, a path, down, a path”. If the first inner path has $2k$ steps, then the second one has $2(n-k)$ steps, where the whole path has $2(n+1)$. So</p>\n<p style=\"text-align:center\">$\\displaystyle C_{n+1}=C_0C_n+C_1C_{n-1}+\\dots+C_nC_0.$</p>\n<p>On the right side stands a coefficient of a product. So for $C(x)=C_0+C_1x+C_2x^2+\\cdots$ the rule says</p>\n<p style=\"text-align:center\">$\\displaystyle C(x)=1+x\\,C(x)^2.$</p>\n<p>This is a quadratic equation for $C(x)$. Its solution with $C(0)=1$ is $C(x)=\\frac{1-\\sqrt{1-4x}}{2x}$. For the root one uses the binomial series of Newton, which gives</p>\n<p style=\"text-align:center\">$\\displaystyle \\sqrt{1-4x}=1-2\\sum_{n\\ge1}\\frac1n\\binom{2n-2}{n-1}x^n.$</p>\n<p>We put this in and read off the coefficients:</p>\n<div class=\"ok\"><strong>Theorem.</strong> The number of Dyck paths with $2n$ steps is $C_n=\\frac1{n+1}\\binom{2n}n$.</div>\n<p>The numbers begin with $1,1,2,5,14,42,132$. We found the formula without looking at a single path of length $12$.</p>\n<p>If the order of things matters, one often divides by $n!$ and takes the <strong>exponential generating function</strong> $\\sum a_n\\frac{x^n}{n!}$. For example the derangements have $\\sum D_n\\frac{x^n}{n!}=\\frac{e^{-x}}{1-x}$. This is the formula of section 2 in one line.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -134,23 +165,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./enumerative-combinatorics.html#partitions\">Enumerative combinatorics</a> · Integer partitions and Euler's product</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#series\">Polytopes and Ehrhart theory</a> · The Ehrhart series &amp; h*-vector</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-genfun"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -159,22 +186,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"permutation-stats\">\n<h2>4. Permutation statistics</h2>\n\n<p>$|S_n| = n!$ is the trivial count. The interesting questions are <em>refined</em>: how many permutations have $k$ inversions, $k$ descents, $k$ cycles? Each statistic gives a polynomial whose specialisation at $x=1$ is $n!$.</p>\n\n<h3>Inversions</h3>\n\n<p>An <strong>inversion</strong> of $\\sigma \\in S_n$ is a pair $i < j$ with $\\sigma(i) > \\sigma(j)$. The total inversion count $\\mathrm{inv}(\\sigma)$ measures how far $\\sigma$ is from the identity. The generating polynomial</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\sum_{\\sigma \\in S_n} q^{\\mathrm{inv}(\\sigma)} \\;=\\; [n]_q! \\;=\\; \\prod_{k=1}^n \\frac{1 - q^k}{1 - q}$</p>\n\n<p>is the $q$-factorial. At $q=1$ it specialises to $n!$; at $q=0$ it gives $1$ (only the identity has zero inversions).</p>\n\n<h3>Descents and Eulerian numbers</h3>\n\n<p>A <strong>descent</strong> of $\\sigma$ is a position $i$ with $\\sigma(i) > \\sigma(i+1)$. The Eulerian number $\\langle {n\\atop k}\\rangle$ counts permutations with exactly $k$ descents. Worpitzky's identity packages them: $x^n = \\sum_k \\langle {n\\atop k}\\rangle \\binom{x+k}{n}$.</p>\n\n<h3>Cycles and Stirling numbers</h3>\n\n<p>The (signless) <strong>Stirling number of the first kind</strong> $c(n, k)$ counts permutations of $[n]$ with exactly $k$ cycles. Their generating identity is the rising factorial:</p>\n\n<p style=\"text-align:center\">$\\displaystyle x(x+1)(x+2)\\cdots(x+n-1) \\;=\\; \\sum_{k=0}^{n} c(n,k)\\,x^k.$</p>\n\n<p>At $x=1$ this is $n!$, recovering $\\sum_k c(n,k) = n!$. The cycle-index polynomial of $S_n$ encodes the full cycle-type distribution and is the engine behind Pólya enumeration of colourings under group actions.</p>\n\n"
+          "html": "<section id=\"permutation-stats\">\n<h2>4. Three numbers for a permutation</h2>\n<p>There are $n!$ ways to put $1,\\dots,n$ in order. How far is an order from the usual one? There are several ways to measure this.</p>\n<ul>\n<li>An <strong>inversion</strong> is a pair of numbers in which the larger one stands before the smaller one.</li>\n<li>A <strong>descent</strong> is a place where the next number is smaller.</li>\n<li>For the third measure we read the order as a map: $i$ goes to the number at place $i$. If we follow this map from a number, we come back to it after some steps. This gives a <strong>cycle</strong>. So $(1\\ 3)(2)$ means that $1$ and $3$ change places and $2$ stays.</li>\n</ul>\n<p>In the figure two lines cross exactly if their numbers form an inversion.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "enumerative-combinatorics-perm",
+          "slug": "counting-planes",
           "params": {
-            "widgetId": "w-perm",
-            "title": "Permutation statistics",
-            "hint": "edit the one-line notation · inversions, descents, and cycles update live",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"perm-input\">$\\sigma$ in one-line notation:</label>\n    <input type=\"text\" id=\"perm-input\" value=\"3 1 4 2 6 5\" style=\"width:14em;font-family:ui-monospace,monospace\">\n    <button id=\"perm-rand\">randomise</button>\n    <button id=\"perm-id\">reset to identity</button>\n  </div>\n  <svg id=\"perm-svg\" viewBox=\"0 0 720 200\" width=\"720\" height=\"200\"><title>Permutation diagram with inversion crossings</title></svg>\n  <div class=\"readout\" id=\"perm-out\"></div>",
-            "bodyScript": "  /* SECTION 4: permutation-statistics calculator */\n  const inp = $('#perm-input'), btnRand = $('#perm-rand'), btnId = $('#perm-id');\n  const svg = $('#perm-svg'), out = $('#perm-out');\n\n  function parsePerm(s){\n    const toks = s.trim().split(/[\\s,]+/).filter(Boolean).map(Number);\n    if(toks.some(x => !Number.isFinite(x) || x < 1 || !Number.isInteger(x))) return null;\n    const seen = new Set(toks);\n    if(seen.size !== toks.length) return null;\n    const n = toks.length;\n    for(let i = 1; i <= n; i++) if(!seen.has(i)) return null;\n    return toks;\n  }\n  function inversions(p){\n    let c = 0;\n    for(let i = 0; i < p.length; i++) for(let j = i+1; j < p.length; j++) if(p[i] > p[j]) c++;\n    return c;\n  }\n  function descents(p){\n    let c = 0;\n    for(let i = 0; i < p.length - 1; i++) if(p[i] > p[i+1]) c++;\n    return c;\n  }\n  function cycles(p){\n    const n = p.length, seen = Array(n).fill(false);\n    const cs = [];\n    for(let i = 0; i < n; i++){\n      if(seen[i]) continue;\n      const cyc = [];\n      let j = i;\n      while(!seen[j]){ seen[j] = true; cyc.push(j+1); j = p[j] - 1; }\n      cs.push(cyc);\n    }\n    return cs;\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const p = parsePerm(inp.value);\n    if(!p){\n      out.textContent = \"Not a valid permutation of [1..n]: enter each integer 1..n exactly once.\";\n      return;\n    }\n    const n = p.length;\n    const W = 720, H = 200, padX = 60, padY = 30;\n    const dx = (W - 2*padX) / Math.max(1, n - 1);\n    const yTop = padY, yBot = H - padY;\n    // crossing diagram: top row = i, bottom row = sigma(i)\n    for(let i = 0; i < n; i++){\n      const xTop = padX + i*dx;\n      const xBot = padX + (p[i] - 1)*dx;\n      svg.appendChild(SVG(\"line\", {\n        x1: xTop, y1: yTop, x2: xBot, y2: yBot,\n        stroke: \"var(--cyan)\", \"stroke-width\": 1.4, \"stroke-opacity\": 0.7\n      }));\n    }\n    // top labels\n    for(let i = 0; i < n; i++){\n      const x = padX + i*dx;\n      const t = SVG(\"text\", {x, y: yTop - 8, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--mute)\"});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n      svg.appendChild(SVG(\"circle\", {cx:x, cy:yTop, r:3, fill:\"var(--ink)\"}));\n    }\n    // bottom labels\n    for(let j = 0; j < n; j++){\n      const x = padX + j*dx;\n      const t = SVG(\"text\", {x, y: yBot + 18, \"text-anchor\":\"middle\", \"font-size\":12, fill:\"var(--yellow)\"});\n      t.textContent = String(j+1);\n      svg.appendChild(t);\n      svg.appendChild(SVG(\"circle\", {cx:x, cy:yBot, r:3, fill:\"var(--yellow)\"}));\n    }\n    const inv = inversions(p), des = descents(p), cs = cycles(p);\n    const cyc = cs.map(c => \"(\" + c.join(\" \") + \")\").join(\" \");\n    out.textContent =\n      `n = ${n}\\n` +\n      `one-line: ${p.join(\" \")}\\n` +\n      `inversions = ${inv}    descents = ${des}    cycles = ${cs.length}: ${cyc}`;\n  }\n\n  inp.addEventListener(\"input\", render);\n  btnRand.addEventListener(\"click\", () => {\n    const n = 6 + Math.floor(Math.random()*4);\n    const arr = [];\n    for(let i = 1; i <= n; i++) arr.push(i);\n    for(let i = arr.length - 1; i > 0; i--){\n      const j = Math.floor(Math.random()*(i+1));\n      [arr[i], arr[j]] = [arr[j], arr[i]];\n    }\n    inp.value = arr.join(\" \");\n    render();\n  });\n  btnId.addEventListener(\"click\", () => {\n    inp.value = \"1 2 3 4 5 6\";\n    render();\n  });\n  render();"
+            "widgetId": "w-ec-strands",
+            "title": "Lines that cross",
+            "hint": "a button swaps the numbers at two neighbouring places",
+            "figure": "strands",
+            "controls": "<div class=\"row\" id=\"pe-s\" role=\"group\" aria-label=\"Swap two neighbours\"><span class=\"small\">swap places</span><button type=\"button\" data-v=\"1\">$1,2$</button><button type=\"button\" data-v=\"2\">$2,3$</button><button type=\"button\" data-v=\"3\">$3,4$</button><button type=\"button\" data-v=\"r\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>How many permutations have exactly $k$ inversions? Again we take all numbers together in one function. We build an order by putting in the numbers $1,2,3,\\dots$ one after the other. The number $m$ is larger than all numbers before it. If it stands before exactly $j$ of them, it gives $j$ new inversions, and $j$ can be $0,1,\\dots,m-1$. All these choices are free. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{\\sigma}q^{\\operatorname{inv}(\\sigma)}=1\\cdot(1+q)(1+q+q^2)\\cdots(1+q+\\dots+q^{n-1}).$</p>\n<p>The sum goes over all permutations $\\sigma$ of $1,\\dots,n$, and $\\operatorname{inv}(\\sigma)$ is the number of inversions. For $q=1$ we get $n!$. For $n=3$ the product is $1+2q+2q^2+q^3$, so two of the six orders have exactly one inversion.</p>\n<p>The same idea works for cycles. Now we put the numbers into the cycles one after the other. The number $m$ can start a new cycle, or it can go directly behind one of the $m-1$ numbers that are already there. So</p>\n<p style=\"text-align:center\">$\\displaystyle x(x+1)(x+2)\\cdots(x+n-1)=\\sum_kc(n,k)\\,x^k,$</p>\n<p>where $c(n,k)$ is the number of permutations of $1,\\dots,n$ with exactly $k$ cycles. These are the <strong>Stirling numbers of the first kind</strong> (without signs).</p>\n<p>The numbers of permutations with exactly $k$ descents are called <strong>Eulerian numbers</strong>. For $n=4$ they are $1,11,11,1$. They are the same if we read them from right to left: if we write an order backwards, each descent becomes an ascent, and each ascent a descent.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -183,23 +222,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-combinatorics.html#rsk\">Algebraic combinatorics</a> · The RSK correspondence</div>\n    <div><a href=\"./enumerative-combinatorics.html#bijections\">Enumerative combinatorics</a> · Bijective proofs</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-perm"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -208,22 +243,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"partitions\">\n<h2>5. Integer partitions and Euler's product</h2>\n\n<p>A <strong>partition</strong> of $n$ is a way to write $n = \\lambda_1 + \\lambda_2 + \\cdots + \\lambda_r$ with $\\lambda_1 \\ge \\lambda_2 \\ge \\cdots \\ge \\lambda_r \\ge 1$. The function $p(n)$ counts these. The first few values:</p>\n\n<p style=\"text-align:center\">$\\displaystyle p(0) = 1,\\; p(1) = 1,\\; p(2) = 2,\\; p(3) = 3,\\; p(4) = 5,\\; p(5) = 7,\\; p(6) = 11,\\; p(7) = 15,\\; \\ldots$</p>\n\n<p>There is no closed form, but Hardy–Ramanujan's asymptotic formula $p(n) \\sim \\frac{1}{4n\\sqrt{3}}\\,e^{\\pi\\sqrt{2n/3}}$ is one of the gems of analytic combinatorics. The starting point is Euler's <strong>infinite product</strong>:</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\sum_{n\\ge 0} p(n)\\,q^n \\;=\\; \\prod_{k\\ge 1} \\frac{1}{1 - q^k}.$</p>\n\n<p>The factor $1/(1-q^k) = 1 + q^k + q^{2k} + \\cdots$ chooses how many parts of size $k$ to use; multiplying across all $k$ enumerates partitions exactly.</p>\n\n<h3>Young diagrams</h3>\n\n<p>A partition $\\lambda$ is drawn as a left-justified array of boxes, the <strong>Young diagram</strong>. Conjugation — reflecting across the main diagonal — gives a bijection $\\lambda \\mapsto \\lambda'$ between partitions of $n$ that preserves the count but swaps \"number of parts\" with \"largest part\".</p>\n\n"
+          "html": "<section id=\"partitions\">\n<h2>5. Partitions</h2>\n<p>In section 1 the order of the parts mattered. What if it does not? A <strong>partition</strong> of $n$ is a way to write $n$ as a sum of positive integers, where we put the largest part first. For example $4$ has the five partitions</p>\n<p style=\"text-align:center\">$\\displaystyle 4,\\quad3+1,\\quad2+2,\\quad2+1+1,\\quad1+1+1+1.$</p>\n<p>The number of partitions of $n$ is called $p(n)$, with $p(0)=1$. We can draw a partition as rows of boxes, one row for each part. This is its <strong>Young diagram</strong>. In the figure a second diagram shows the mirror image: rows become columns.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "enumerative-combinatorics-young",
+          "slug": "counting-planes",
           "params": {
-            "widgetId": "w-young",
-            "title": "Young-diagram drawer",
-            "hint": "click to add or remove a box · the partition stays left- and top-justified",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"young-n\">$n$:</label>\n    <input type=\"range\" id=\"young-n\" min=\"1\" max=\"10\" step=\"1\" value=\"6\">\n    <span id=\"young-ndisp\" style=\"color:var(--yellow);min-width:1.6em;text-align:right\">6</span>\n    <button id=\"young-conj\">conjugate $\\lambda \\to \\lambda'$</button>\n    <button id=\"young-staircase\">staircase 4+3+2+1</button>\n    <button id=\"young-rect\">near-rectangle</button>\n  </div>\n  <svg id=\"young-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Young diagram for partition lambda</title></svg>\n  <div class=\"readout\" id=\"young-out\"></div>",
-            "bodyScript": "  /* SECTION 5: Young-diagram drawer */\n  const nIn = $('#young-n'), nDisp = $('#young-ndisp');\n  const svg = $('#young-svg'), out = $('#young-out');\n  const btnConj = $('#young-conj'), btnSt = $('#young-staircase'), btnRect = $('#young-rect');\n\n  let lambda = [3, 2, 1]; // current partition\n\n  function setN(n){ nIn.value = String(n); nDisp.textContent = n; }\n  function totalSize(l){ return l.reduce((a,b)=>a+b, 0); }\n  function fitToN(l, n){\n    // truncate to total size <= n, padding with single boxes where possible\n    let s = totalSize(l);\n    while(s > n){\n      // shrink last column or last part\n      const i = l.length - 1;\n      if(l[i] > 1) l[i] -= 1; else l.pop();\n      s = totalSize(l);\n    }\n    while(s < n){\n      // grow: add a box where it preserves weak-decreasing order\n      if(l.length === 0 || l[l.length-1] === 1) l.push(1);\n      else if(l[0] === Infinity) break;\n      else { l[l.length-1] += 1; }\n      s = totalSize(l);\n    }\n    return l;\n  }\n  function conjugate(l){\n    if(l.length === 0) return [];\n    const m = l[0];\n    const c = [];\n    for(let i = 1; i <= m; i++){\n      let r = 0;\n      for(const part of l) if(part >= i) r++;\n      c.push(r);\n    }\n    return c;\n  }\n  function staircase(n){\n    // 4+3+2+1 = 10 baseline; otherwise greedy staircase for n\n    const l = [];\n    let k = 1, s = 0;\n    while(true){\n      const cand = [];\n      let total = 0;\n      for(let i = k; i >= 1; i--){ cand.push(i); total += i; }\n      if(total <= n){ l.length = 0; l.push(...cand); k++; }\n      else break;\n    }\n    return fitToN(l.length ? l : [1], n);\n  }\n  function rectangle(n){\n    if(n === 1) return [1];\n    if(n === 2) return [2];\n    if(n === 3) return [3];\n    if(n === 4) return [2,2];\n    if(n === 5) return [3,2];\n    if(n === 6) return [3,3];\n    if(n === 7) return [4,3];\n    if(n === 8) return [4,4];\n    if(n === 9) return [3,3,3];\n    if(n === 10) return [5,5];\n    return [n];\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n = +nIn.value;\n    nDisp.textContent = n;\n    if(totalSize(lambda) !== n){ lambda = fitToN(lambda.slice(), n); }\n    // Cells shrink when there are many rows (up to 10 for λ = 1ⁿ), so the tallest diagram still fits the frame.\n    const W = 720, H = 320, padL = 60, padT = 30;\n    const cell = Math.min(36, Math.floor((H - padT - 6) / Math.max(1, lambda.length)));\n    const colours = [\"var(--yellow)\", \"var(--cyan)\", \"var(--pink)\", \"var(--violet)\", \"var(--green)\"];\n    lambda.forEach((part, i) => {\n      const colour = colours[i % colours.length];\n      for(let j = 0; j < part; j++){\n        const x = padL + j * cell, y = padT + i * cell;\n        svg.appendChild(SVG(\"rect\", {\n          x, y, width: cell - 2, height: cell - 2, rx: 3,\n          fill: colour, \"fill-opacity\": 0.25, stroke: colour, \"stroke-width\": 1.2\n        }));\n      }\n    });\n    // axis hints\n    const ax = SVG(\"text\", {x: padL, y: padT - 8, \"font-size\": 11, fill: \"var(--mute)\"});\n    ax.textContent = `λ = (${lambda.join(\", \")})`;\n    svg.appendChild(ax);\n    out.textContent =\n      `n = ${n},  λ = (${lambda.join(\", \")}),  parts = ${lambda.length},  largest = ${lambda[0] || 0}\\n` +\n      `conjugate λ' = (${conjugate(lambda).join(\", \")})`;\n  }\n\n  nIn.addEventListener(\"input\", () => {\n    const n = +nIn.value;\n    lambda = fitToN(lambda.slice(), n);\n    render();\n  });\n  btnConj.addEventListener(\"click\", () => { lambda = conjugate(lambda); render(); });\n  btnSt.addEventListener(\"click\", () => { lambda = staircase(+nIn.value); render(); });\n  btnRect.addEventListener(\"click\", () => { lambda = rectangle(+nIn.value); render(); });\n  render();"
+            "widgetId": "w-ec-boxes",
+            "title": "A partition and its mirror image",
+            "hint": "tap on the left to fill boxes or to take them away",
+            "figure": "boxes"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Rogers–Ramanujan</h3>\n\n<p>The deepest classical partition identities are due to Rogers and Ramanujan. They assert the surprising equinumeration:</p>\n\n<div class=\"ok\"><strong>Rogers–Ramanujan (first identity).</strong> For each $n$, the partitions of $n$ in which any two parts differ by at least $2$ equal the partitions of $n$ into parts congruent to $\\pm 1 \\pmod 5$.</div>\n\n<p>Equivalently, as power-series identities,</p>\n\n<p style=\"text-align:center\">$\\displaystyle \\sum_{n\\ge 0} \\frac{q^{n^2}}{(1-q)(1-q^2)\\cdots(1-q^n)} \\;=\\; \\prod_{n\\ge 0}\\frac{1}{(1-q^{5n+1})(1-q^{5n+4})}.$</p>\n\n<p>Both sides equal $\\sum_{n} a_n q^n$ where $a_n$ is the common count. There is no easy combinatorial bijection between the two families — the original proofs are analytic, and a bijective proof (Garsia–Milne) is genuinely intricate.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If we mirror twice, we are back. So the mirror pairs the partitions of $n$ with each other. The number of rows becomes the length of the longest row. This proves a small theorem without any calculation:</p>\n<div class=\"ok\"><strong>Proposition.</strong> The number of partitions of $n$ with exactly $r$ parts is equal to the number of partitions of $n$ with largest part $r$.</div>\n<p>There is no simple formula for $p(n)$. But the generating function is beautiful. For each $k$ we decide how many parts of size $k$ we take: $0$, $1$, $2$ and so on. In the series</p>\n<p style=\"text-align:center\">$\\displaystyle 1+q^k+q^{2k}+q^{3k}+\\cdots=\\frac1{1-q^k}$</p>\n<p>each of these decisions is one term. If we multiply the series for all $k$, we get each partition exactly once.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Euler). <p style=\"text-align:center\">$\\displaystyle \\sum_{n\\ge0}p(n)\\,q^n=\\prod_{k\\ge1}\\frac1{1-q^k}.$</p></div>\n<p>The numbers begin with $1,1,2,3,5,7,11,15,22$, and later they grow fast: $p(100)=190\\,569\\,292$. In 1918 Hardy and Ramanujan found how fast:</p>\n<p style=\"text-align:center\">$\\displaystyle p(n)\\sim\\frac1{4n\\sqrt3}\\,e^{\\pi\\sqrt{2n/3}}.$</p>\n<p>Products like the one of Euler can also show that two kinds of partitions have the same number. Here is a famous case.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Rogers and Ramanujan). The number of partitions of $n$ in which any two parts differ by at least $2$ is equal to the number of partitions of $n$ in which each part has the last digit $1$, $4$, $6$ or $9$.</div>\n<p>Let us test $n=6$. Of the first kind there are $6$, $5+1$ and $4+2$. Of the second kind there are $6$, $4+1+1$ and $1+1+1+1+1+1$. Both times we find three. The known proofs are not easy, and it took a long time until Garsia and Milne found a pairing in 1981, and it is complicated. More about partitions is on the page on <a href=\"./partitions-generating-functions.html\">partitions and generating functions</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -232,23 +278,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-combinatorics.html#tableaux\">Algebraic combinatorics</a> · Partitions, Young diagrams &amp; tableaux</div>\n    <div><a href=\"./enumerative-combinatorics.html#bijections\">Enumerative combinatorics</a> · Bijective proofs</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-young"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -257,22 +299,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bijections\">\n<h2>6. Bijective proofs</h2>\n\n<p><strong>Worked example: Catalan bijection.</strong></p>\n<p>The most satisfying proof of $|A| = |B|$ is a bijection $\\varphi : A \\to B$ — an explicit invertible map. Such a proof gives more than the count: it transports structure from one side to the other. The Catalan numbers are the prime example, with at least 200 known Catalan-counted families and a forest of bijections among them.</p>\n\n<h3>Dyck paths and triangulations</h3>\n\n<p>A <strong>Dyck path</strong> of length $2n$ is a lattice path from $(0,0)$ to $(2n,0)$ using steps $(+1,+1)$ (up) and $(+1,-1)$ (down) that never dips below the $x$-axis. There are $C_n$ of them.</p>\n\n<p>A <strong>triangulation</strong> of a convex $(n+2)$-gon is a maximal set of non-crossing diagonals; equivalently, a way to cut the polygon into $n$ triangles. There are also $C_n$ of these.</p>\n\n<p>The bijection: fix a base edge of the polygon. Walk the triangulation tree rooted at that edge in pre-order, recording an \"up\" step whenever you enter a child triangle and a \"down\" step whenever you back out. The resulting word of length $2n$ is a Dyck path.</p>\n\n"
+          "html": "<section id=\"bijections\">\n<h2>6. Proofs by pairing</h2>\n<p>We have now used the same idea many times: to show that two sets have the same size, we pair their elements. Such a pairing is a <strong>bijection</strong>. How do we know that a rule is a bijection? The safest way is to give a rule for the way back, and to check both round trips.</p>\n<p>Here is an example. A <strong>triangulation</strong> cuts a polygon into triangles by diagonals that do not cross inside. A polygon with $n+2$ corners always gives $n$ triangles. For a hexagon there are $14$ triangulations. And there are $C_4=14$ Dyck paths with $8$ steps. This is no accident.</p>\n<p>We choose one side of the polygon as the <strong>base</strong>. From a triangulation we make a path in this way:</p>\n<ul>\n<li>Look at the triangle at the base. To its left and to its right there are smaller polygons, or nothing.</li>\n<li>Write “up, the path of the left polygon, down, the path of the right polygon”. The new bases are the two other sides of the triangle.</li>\n<li>If there is nothing, write nothing.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "enumerative-combinatorics-bijection",
+          "slug": "counting-planes",
           "params": {
-            "widgetId": "w-bij",
-            "title": "Catalan path ↔ triangulation",
-            "hint": "step through the $C_n$ pairs · watch the bijection synchronise",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"bij-n\">$n$:</label>\n    <select id=\"bij-n\"><option value=\"3\">3 (C₃ = 5)</option><option value=\"4\" selected>4 (C₄ = 14)</option></select>\n    <label for=\"bij-i\" style=\"margin-left:.6rem\">index:</label>\n    <input type=\"range\" id=\"bij-i\" min=\"0\" max=\"13\" step=\"1\" value=\"0\">\n    <span id=\"bij-idx\" style=\"color:var(--yellow);min-width:2.4em;text-align:right\">0</span>\n    <button id=\"bij-prev\">‹ prev</button>\n    <button id=\"bij-next\">next ›</button>\n  </div>\n  <svg id=\"bij-svg\" viewBox=\"0 0 720 320\" width=\"720\" height=\"320\"><title>Dyck path paired with the corresponding triangulation</title></svg>\n  <div class=\"readout\" id=\"bij-out\"></div>",
-            "bodyScript": "  /* SECTION 6: Catalan path <-> triangulation bijection */\n  const nSel = $('#bij-n'), iIn = $('#bij-i'), iDisp = $('#bij-idx');\n  const btnPrev = $('#bij-prev'), btnNext = $('#bij-next');\n  const svg = $('#bij-svg'), out = $('#bij-out');\n\n  // generate all Dyck words of length 2n in lex order\n  function dyckWords(n){\n    const out = [];\n    function rec(w, ups, downs){\n      if(w.length === 2*n){ out.push(w); return; }\n      if(ups < n) rec(w + \"U\", ups + 1, downs);\n      if(downs < ups) rec(w + \"D\", ups, downs + 1);\n    }\n    rec(\"\", 0, 0);\n    return out;\n  }\n\n  // For a Dyck word w of length 2n, build a binary tree (left = first child of triangulation under base edge, right = sibling).\n  // Then convert to a triangulation of an (n+2)-gon by recording the recursive splits.\n  // We use the standard recursive bijection: a Dyck word w = U w1 D w2 corresponds to a triangulation built from two sub-triangulations.\n  // For drawing, we compute, for each non-empty Dyck word, the \"split index\" k such that the apex triangle of the polygon has vertex k.\n  function dyckToTriangulation(w, baseStart, baseEnd){\n    // returns list of triangles as triples [i,j,k] (vertex indices around the polygon)\n    if(w.length === 0) return [];\n    // split: U w1 D w2  -> w1 is balanced. Loop bound is `i <= w.length`\n    // (not `<`) so words whose first U closes at the very last position\n    // (e.g. \"UUDUDD\") still register split. With i<w.length, those return\n    // split=-1 incorrectly and the caller produces non-integer apex\n    // indices, leading to a verts[apex] = undefined crash.\n    let bal = 0;\n    let split = -1;\n    for(let i = 1; i <= w.length; i++){\n      if(w[i-1] === \"U\") bal++; else bal--;\n      // first time we return to depth 0 corresponds to closing the initial U;\n      // split is then i = (position of the matching D) + 1.\n      if(bal === 0){ split = i; break; }\n    }\n    if(split === -1) return [];\n    // chars strictly between first U (pos 0) and matching D (pos split-1):\n    // slice(1, split-1). chars after the matching D: slice(split).\n    const w1 = w.slice(1, split - 1);\n    const w2 = w.slice(split);\n    const n1 = w1.length / 2;\n    // The apex of the polygon over baseStart..baseEnd is at vertex baseStart + 1 + n1\n    const apex = baseStart + 1 + n1;\n    const tri = [[baseStart, apex, baseEnd]];\n    return tri.concat(\n      dyckToTriangulation(w1, baseStart, apex),\n      dyckToTriangulation(w2, apex, baseEnd)\n    );\n  }\n\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n = +nSel.value;\n    const words = dyckWords(n);\n    iIn.max = String(words.length - 1);\n    let idx = +iIn.value;\n    if(idx >= words.length) { idx = words.length - 1; iIn.value = String(idx); }\n    iDisp.textContent = String(idx);\n    const w = words[idx];\n\n    // left half: Dyck path\n    const padL = 50, padT = 50, cell = 30;\n    const baseY = padT + n * cell;\n    // axis\n    svg.appendChild(SVG(\"line\", {\n      x1: padL, y1: baseY, x2: padL + 2*n*cell, y2: baseY,\n      stroke: \"var(--line)\", \"stroke-width\": 1.2\n    }));\n    let x = padL, y = baseY;\n    let path = `M${x} ${y}`;\n    for(const c of w){\n      const dy = (c === \"U\") ? -cell : cell;\n      x += cell; y += dy;\n      path += ` L${x} ${y}`;\n    }\n    svg.appendChild(SVG(\"path\", {\n      d: path, fill: \"none\", stroke: \"var(--cyan)\", \"stroke-width\": 2\n    }));\n    // markers\n    let cx = padL, cy = baseY;\n    svg.appendChild(SVG(\"circle\", {cx, cy, r: 3, fill: \"var(--cyan)\"}));\n    for(const c of w){\n      cx += cell; cy += (c === \"U\") ? -cell : cell;\n      svg.appendChild(SVG(\"circle\", {cx, cy, r: 3, fill: \"var(--cyan)\"}));\n    }\n    // word label\n    const wt = SVG(\"text\", {\n      x: padL, y: padT - 18, \"font-size\": 12, fill: \"var(--yellow)\",\n      \"font-family\": \"ui-monospace,monospace\"\n    });\n    wt.textContent = \"Dyck word: \" + w;\n    svg.appendChild(wt);\n\n    // right half: polygon + triangulation\n    const N = n + 2;\n    const polyCx = 540, polyCy = 160, R = 110;\n    const verts = [];\n    // place vertex 0 at the bottom-right and 1 at the bottom-left so the \"base edge\" 0..1 is at the bottom\n    for(let k = 0; k < N; k++){\n      const angle = -Math.PI/2 + 2*Math.PI*k/N + Math.PI; // start near bottom\n      verts.push([polyCx + R*Math.cos(angle), polyCy + R*Math.sin(angle)]);\n    }\n    // polygon edges\n    for(let k = 0; k < N; k++){\n      const a = verts[k], b = verts[(k+1) % N];\n      svg.appendChild(SVG(\"line\", {\n        x1:a[0], y1:a[1], x2:b[0], y2:b[1],\n        stroke: \"var(--violet)\", \"stroke-width\": 1.5\n      }));\n    }\n    // diagonals from triangulation\n    const triangles = dyckToTriangulation(w, 0, N - 1);\n    const diagSet = new Set();\n    for(const [i,j,k] of triangles){\n      for(const [a,b] of [[i,j],[j,k],[i,k]]){\n        const lo = Math.min(a,b), hi = Math.max(a,b);\n        if(hi - lo > 1 && !(lo === 0 && hi === N - 1)) diagSet.add(`${lo}-${hi}`);\n      }\n    }\n    for(const key of diagSet){\n      const [lo, hi] = key.split(\"-\").map(Number);\n      const a = verts[lo], b = verts[hi];\n      svg.appendChild(SVG(\"line\", {\n        x1:a[0], y1:a[1], x2:b[0], y2:b[1],\n        stroke: \"var(--yellow)\", \"stroke-width\": 1.6, \"stroke-opacity\": 0.85\n      }));\n    }\n    // vertex markers\n    verts.forEach((v, k) => {\n      svg.appendChild(SVG(\"circle\", {cx:v[0], cy:v[1], r: 4, fill: \"var(--violet)\"}));\n      const t = SVG(\"text\", {\n        x: polyCx + (v[0]-polyCx)*1.18, y: polyCy + (v[1]-polyCy)*1.18 + 4,\n        \"text-anchor\": \"middle\", \"font-size\": 11, fill: \"var(--mute)\"\n      });\n      t.textContent = String(k);\n      svg.appendChild(t);\n    });\n\n    out.textContent =\n      `n = ${n}, total Catalan triangulations C_${n} = ${words.length}\\n` +\n      `index ${idx} of ${words.length - 1}    Dyck word: ${w}\\n` +\n      `triangulation diagonals: ${diagSet.size === 0 ? \"(none — already a triangle)\" : [...diagSet].map(s => \"(\" + s.replace(\"-\", \",\") + \")\").join(\" \")}`;\n  }\n\n  nSel.addEventListener(\"change\", () => { iIn.value = \"0\"; render(); });\n  iIn.addEventListener(\"input\", render);\n  btnPrev.addEventListener(\"click\", () => {\n    const v = +iIn.value;\n    if(v > 0){ iIn.value = String(v - 1); render(); }\n  });\n  btnNext.addEventListener(\"click\", () => {\n    const v = +iIn.value, max = +iIn.max;\n    if(v < max){ iIn.value = String(v + 1); render(); }\n  });\n  render();"
+            "widgetId": "w-ec-hexagon",
+            "title": "Triangles and paths",
+            "hint": "tap a diagonal to turn it, or a yellow corner of the path; equal numbers belong together",
+            "figure": "hexagon"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>RSK and Young tableaux</h3>\n\n<p>The <strong>Robinson–Schensted–Knuth correspondence</strong> is a bijection between non-negative integer matrices and pairs $(P, Q)$ of semistandard Young tableaux of the same shape. Restricted to permutation matrices it bijects $S_n$ with pairs of <em>standard</em> tableaux of the same shape, yielding the spectacular identity</p>\n\n<p style=\"text-align:center\">$\\displaystyle n! \\;=\\; \\sum_{\\lambda \\vdash n} f^\\lambda \\cdot f^\\lambda \\;=\\; \\sum_{\\lambda \\vdash n} (f^\\lambda)^2,$</p>\n\n<p>where $f^\\lambda$ is the number of standard Young tableaux of shape $\\lambda$. The tableau pair carries an enormous amount of structure: the shape determines the longest increasing subsequence (Schensted's theorem), and RSK underlies the entire combinatorics of <a href=\"./algebraic-combinatorics.html#symmetric\" data-auto-inline-link=\"1\" data-concept-id=\"ac-symmetric-functions\" data-blurb=\"The ring of symmetric functions has several bases indexed by partitions: monomial, elementary, complete homogeneous, and power-sum. Newton&#39;s identities convert between the e, h, and p families.\">symmetric functions</a>, Schur polynomials, and representations of $S_n$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>And the way back? A path that is not empty has exactly one form “up, a path, down, a path”, where the first down step of this form is the first return to the line. The length of the first inner path says how many triangles are on the left. So we know the triangle at the base, and we continue in the same way on both sides. The two rules undo each other in each step. So we have proved:</p>\n<div class=\"ok\"><strong>Theorem.</strong> A convex polygon with $n+2$ corners has exactly $C_n$ triangulations, for $n\\ge1$.</div>\n<p>A pairing tells us more than a number. It carries properties from one side to the other. For example the number of diagonals at the right corner of the base is the number of times that the path is on the line in between.</p>\n<h3>Permutations and pairs of tables</h3>\n<p>Another famous pairing has to do with Young diagrams. A <strong>standard Young tableau</strong> is a diagram with $n$ boxes in which the numbers $1,\\dots,n$ stand, such that they grow in each row to the right and in each column downwards. Let $f^\\lambda$ be the number of standard tableaux for the partition $\\lambda$. The pairing of Robinson and Schensted sends each permutation to two standard tableaux of the same shape. So</p>\n<p style=\"text-align:center\">$\\displaystyle n!=\\sum_\\lambda(f^\\lambda)^2,$</p>\n<p>where the sum goes over all partitions $\\lambda$ of $n$. For $n=3$ the partitions $3$, $2+1$, $1+1+1$ have $1$, $2$ and $1$ standard tableaux, and indeed $1+4+1=6$. How this pairing works is explained in <a href=\"./algebraic-combinatorics.html#rsk\">algebraic combinatorics</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -281,19 +334,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bij"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -302,7 +347,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>The generating-function / bijective-proof / cycle-index trinity is the workhorse of combinatorial counting — a small toolkit that surfaces almost everywhere a counting question arises.</p>\n\n<h3>Algebra and representations</h3>\n\n<p>Symmetric functions and the cycle index polynomial connect counting to <a href=\"./representation-theory.html\">representation theory</a>; the RSK correspondence and Schur–Weyl duality are the bridge to character theory of $S_n$ and $\\mathrm{GL}_n$.</p>\n\n<h3>Probability and probabilistic method</h3>\n\n<p>Generating-function methods (Wilf's \"snake oil\", saturation) come up in <a href=\"./probability-theory.html\">probability</a> for moment problems; <a href=\"./probabilistic-method.html\">probabilistic existence proofs</a> are often the only way to count an extremal object.</p>\n\n<h3>Algebraic combinatorics and posets</h3>\n\n<p>The Möbius function on posets generalises inclusion-exclusion; <a href=\"./matroid-theory.html\">matroid theory</a>, lattice theory, and Stanley's \"Combinatorics and Commutative Algebra\" all rest on this.</p>\n\n<h3>Analytic combinatorics</h3>\n\n<p>Singularity analysis of generating functions (Flajolet–Sedgewick) gives asymptotics of combinatorial sequences from the analytic structure of their OGFs/EGFs — the bridge to <a href=\"./complex-analysis.html\">complex analysis</a> via residues.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: cluster algebras (Fomin–Zelevinsky); flag algebras (Razborov, computer-assisted extremal proofs); positivity questions (Schubert calculus, Macdonald polynomials); algebraic combinatorics via <a href=\"./quantum-groups.html#hopf\" data-auto-inline-link=\"1\" data-concept-id=\"qg-hopf-algebras\" data-blurb=\"A Hopf algebra packages multiplication $m$, unit $\\eta$, comultiplication $\\Delta$, counit $\\varepsilon$, and antipode $S$ with compatibility axioms; the group ring $\\mathbb{C}[G]$ with $\\Delta(g)=g\\otimes g$ and $S(g)=g^{-1}$ is the prototypical example, while $U(\\mathfrak g)$ is the cocommutative Lie counterpart.\">Hopf algebras</a> and quasi-symmetric functions.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<p>We counted by choosing, by correcting, by multiplying series and by pairing. Some ways to continue:</p>\n<ul>\n<li><a href=\"./partitions-generating-functions.html\">Partitions and generating functions</a>: more identities, and how to prove them.</li>\n<li><a href=\"./order-theory-and-lattices.html\">Order theory and lattices</a>: inclusion–exclusion is a special case of a rule for ordered sets.</li>\n<li><a href=\"./algebraic-combinatorics.html\">Algebraic combinatorics</a>: tableaux, symmetric functions and permutations.</li>\n<li><a href=\"./probabilistic-method.html\">Probabilistic method</a>: how counting proves that something exists.</li>\n<li><a href=\"./complex-analysis.html\">Complex analysis</a>: if a generating function converges near $0$, its singular points nearest to $0$ tell us how fast the coefficients grow. The page explains singular points and how far such a series converges.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

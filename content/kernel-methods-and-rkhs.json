@@ -1,111 +1,64 @@
 {
   "topic": "kernel-methods-and-rkhs",
   "title": "Kernel methods and rkhs",
-  "hero": "<section class=\"hero\">\n  <h1>Kernel methods and RKHS</h1>\n  <p class=\"sub\">A single positive-definite kernel turns linear algorithms into nonlinear ones, builds an infinite-dimensional Hilbert space of functions you can still optimize over a finite sample, and unifies ridge regression, support vector machines, and Gaussian processes under one inner product.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Kernel methods</h1>\n  <p class=\"sub\">Many methods that learn from data use straight lines only. A kernel is a small trick that lets them draw curves, without any change of the method. Behind the trick there is a space of functions in which a function is made of bumps, and its length says how wild it is. This page starts with nine points on a line and ends with curves that know how unsure they are.</p>\n</section>",
   "sections": [
     {
       "id": "kernels",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kernels\">\n<h2>1. Positive-definite kernels &amp; the kernel trick</h2>\n<p>A great many learning algorithms — least squares, the perceptron, PCA, ridge regression — touch the data only through <strong>inner products</strong> $\\langle x_i,x_j\\rangle$. The <strong>kernel trick</strong> is the observation that we may replace every such inner product by a <strong>kernel</strong> $k(x_i,x_j)$, and so long as $k$ is a legitimate inner product in <em>some</em> feature space the algorithm runs unchanged — but now nonlinearly in the original inputs.</p>\n<p>Formally, fix a feature map $\\varphi\\colon\\mathcal{X}\\to\\mathcal{F}$ into a Hilbert space and set $k(x,y)=\\langle\\varphi(x),\\varphi(y)\\rangle_{\\mathcal{F}}$. The point of the trick is that we never build $\\varphi$ — for the Gaussian kernel $\\mathcal{F}$ is infinite-dimensional — yet we can compute $k$ in closed form.</p>\n\n<h3>Which $k$ are inner products?</h3>\n<p>A symmetric $k\\colon\\mathcal{X}\\times\\mathcal{X}\\to\\mathbb{R}$ is a <strong>positive-definite (Mercer) kernel</strong> iff for every finite set $x_1,\\dots,x_n$ the <strong>Gram matrix</strong></p>\n<p style=\"text-align:center\">$K=[\\,k(x_i,x_j)\\,]_{i,j=1}^{n}\\quad\\text{is positive semidefinite:}\\quad c^\\top K c=\\Big\\lVert\\textstyle\\sum_i c_i\\varphi(x_i)\\Big\\rVert^2\\ge 0\\ \\ \\forall c.$</p>\n<p>The equality on the right is the whole story: $c^\\top K c$ is the squared norm of $\\sum_i c_i\\varphi(x_i)$, which cannot be negative. Conversely (Moore–Aronszajn, §2) every PSD-Gram kernel <em>is</em> an inner product in a canonical feature space. PD kernels form a convex cone closed under sums, nonnegative scalings, and pointwise products.</p>\n\n<h3>The standard kernels</h3>\n<table class=\"plain\">\n<thead><tr><th>kernel</th><th>formula</th><th>feature space</th></tr></thead>\n<tbody>\n<tr><td>linear</td><td>$k(x,y)=x^\\top y$</td><td>$\\varphi(x)=x$ (no lift)</td></tr>\n<tr><td>polynomial, degree $d$</td><td>$k(x,y)=(x^\\top y+c)^{d}$</td><td>all monomials up to degree $d$</td></tr>\n<tr><td>RBF / Gaussian</td><td>$k(x,y)=\\exp\\!\\big(-\\lVert x-y\\rVert^2/(2\\sigma^2)\\big)$</td><td>infinite-dimensional</td></tr>\n</tbody>\n</table>\n<p>The bandwidth $\\sigma$ controls locality: small $\\sigma$ makes $k(x,\\cdot)$ a sharp bump (each point influences only its neighbors); large $\\sigma$ makes it broad and smooth. Note $k(x,x)=1$ for the RBF, so its Gram matrix has unit diagonal.</p>\n\n<div class=\"note\"><strong>Worked mini-example — the RBF Gram is PSD.</strong> For any points and coefficients, $c^\\top K c=\\sum_{i,j}c_i c_j e^{-\\lVert x_i-x_j\\rVert^2/(2\\sigma^2)}$. Bochner's theorem (§6) writes $e^{-\\lVert x-y\\rVert^2/(2\\sigma^2)}=\\mathbb{E}_\\omega[\\cos(\\omega^\\top(x-y))]=\\mathbb{E}_\\omega[\\langle z_\\omega(x),z_\\omega(y)\\rangle]$ for explicit features $z_\\omega$, so $c^\\top K c=\\mathbb{E}_\\omega\\lVert\\sum_i c_i z_\\omega(x_i)\\rVert^2\\ge 0$. The RBF is PD for every $\\sigma > 0$.</div>\n\n<p>Pick a kernel, set its parameters, and watch $k(x_0,\\cdot)$ as a function of a moving point — and read off the smallest eigenvalue of a sample Gram matrix to confirm it stays $\\ge 0$.</p>\n\n"
+          "html": "<section id=\"kernels\">\n<h2>1. Lift the points</h2>\n<p>On a line there are blue points in the middle and pink points outside. A computer may cut only once. Can it separate the two colours?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "kernel-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-kernels",
-            "svgId": "kernels-svg",
-            "outputId": "kernels-out",
-            "title": "Kernel shapes & the Gram matrix",
-            "hint": "pick a kernel; the curve is $k(x_0,\\cdot)$, the readout checks PSD",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Kernel as a function of one argument, with a positive-semidefiniteness check on a sample Gram matrix",
-            "outputInitial": "",
-            "pick": {
-              "id": "kernels-kind",
-              "label": "kernel:",
-              "options": [
-                {
-                  "value": "linear",
-                  "label": "linear $k=x^\\top y$"
-                },
-                {
-                  "value": "poly",
-                  "label": "polynomial $(x^\\top y+1)^d$"
-                },
-                {
-                  "value": "rbf",
-                  "label": "RBF $\\exp(-\\lVert x-y\\rVert^2/(2\\sigma^2))$",
-                  "selected": true
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "kernels-p1",
-                "outId": "kernels-p1-lbl",
-                "label": "bandwidth $\\sigma$ / degree $d$:",
-                "min": 0.2,
-                "max": 4,
-                "step": 0.1,
-                "init": 1
-              }
-            ],
-            "modes": {
-              "linear": {
-                "sliderDefaults": {
-                  "kernels-p1": {
-                    "min": 0.2,
-                    "max": 4,
-                    "step": 0.1,
-                    "init": 1
-                  }
-                }
-              },
-              "poly": {
-                "sliderDefaults": {
-                  "kernels-p1": {
-                    "min": 1,
-                    "max": 6,
-                    "step": 1,
-                    "init": 2
-                  }
-                }
-              },
-              "rbf": {
-                "sliderDefaults": {
-                  "kernels-p1": {
-                    "min": 0.2,
-                    "max": 4,
-                    "step": 0.1,
-                    "init": 1
-                  }
-                }
-              }
-            },
-            "initialMode": "rbf",
-            "bodyScript": "  const svg=$('#kernels-svg'), out=$('#kernels-out'), kind=$('#kernels-kind'), p1=$('#kernels-p1'), p1L=$('#kernels-p1-lbl');\n  const W=640,H=300,padL=52,padR=20,padT=22,padB=42;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const xmin=-3,xmax=3;          // 1D inputs\n  const center=0.6;              // x0 for k(x0, .)\n  function applyDefaults(){\n    const m={linear:{min:0.2,max:4,step:0.1,init:1},poly:{min:1,max:6,step:1,init:2},rbf:{min:0.2,max:4,step:0.1,init:1}}[kind.value];\n    p1.min=m.min;p1.max=m.max;p1.step=m.step;p1.value=m.init;\n  }\n  function k(a,b){\n    const v=+p1.value;\n    if(kind.value==='linear') return a*b;\n    if(kind.value==='poly') return Math.pow(a*b+1, v);\n    return Math.exp(-((a-b)*(a-b))/(2*v*v));        // rbf\n  }\n  // small sample Gram matrix + smallest eigenvalue via Jacobi (symmetric)\n  function gram(){\n    const xs=[-2,-1,-0.3,0.4,1.2,2.1];\n    const n=xs.length, A=[];\n    for(let i=0;i<n;i++){ A.push([]); for(let j=0;j<n;j++) A[i].push(k(xs[i],xs[j])); }\n    return {A,n};\n  }\n  function eigMinMax(A,n){\n    // Jacobi eigenvalue iteration on a symmetric matrix\n    const M=A.map(r=>r.slice());\n    for(let sweep=0;sweep<60;sweep++){\n      let p=0,q=1,off=0;\n      for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ if(Math.abs(M[i][j])>off){ off=Math.abs(M[i][j]); p=i; q=j; } }\n      if(off<1e-10) break;\n      const app=M[p][p],aqq=M[q][q],apq=M[p][q];\n      const phi=0.5*Math.atan2(2*apq, aqq-app);\n      const c=Math.cos(phi), s=Math.sin(phi);\n      for(let i=0;i<n;i++){ const mip=M[i][p],miq=M[i][q]; M[i][p]=c*mip-s*miq; M[i][q]=s*mip+c*miq; }\n      for(let i=0;i<n;i++){ const mpi=M[p][i],mqi=M[q][i]; M[p][i]=c*mpi-s*mqi; M[q][i]=s*mpi+c*mqi; }\n    }\n    const ev=[]; for(let i=0;i<n;i++) ev.push(M[i][i]);\n    return {min:Math.min(...ev), max:Math.max(...ev)};\n  }\n  function render(){\n    svg.innerHTML='';\n    const v=+p1.value;\n    p1L.textContent = kind.value==='poly' ? ('degree d = '+v) : (kind.value==='rbf' ? ('σ = '+v.toFixed(1)) : ('(unused for linear)'));\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:(y0+y1)/2,x2:x1,y2:(y0+y1)/2,stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:x0+(center-xmin)/(xmax-xmin)*(x1-x0),y1:y1,x2:x0+(center-xmin)/(xmax-xmin)*(x1-x0),y2:y0,stroke:'var(--line)','stroke-dasharray':'3 5',opacity:0.6}));\n    // value range for y-scaling\n    const vals=[]; for(let i=0;i<=200;i++){ const x=xmin+(xmax-xmin)*i/200; vals.push(k(center,x)); }\n    const vmax=Math.max(...vals,0.01), vmin=Math.min(...vals,-0.01);\n    const SX=x=>x0+(x-xmin)/(xmax-xmin)*(x1-x0);\n    const SY=val=>y0+(val-vmin)/((vmax-vmin)||1)*(y1-y0);\n    let dpath='M';\n    for(let i=0;i<=200;i++){ const x=xmin+(xmax-xmin)*i/200; dpath+=' '+SX(x).toFixed(1)+' '+SY(k(center,x)).toFixed(1); }\n    svg.appendChild(SVG('path',{d:dpath,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    // mark center\n    svg.appendChild(SVG('circle',{cx:SX(center),cy:SY(k(center,center)),r:4,fill:'var(--cyan)'}));\n    const lbl=SVG('text',{x:SX(center),y:SY(k(center,center))-9,'text-anchor':'middle','font-size':11,fill:'var(--cyan)'}); lbl.textContent='x₀='+center; svg.appendChild(lbl);\n    const cap=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); cap.textContent='second argument  →   curve is k(x₀, ·)'; svg.appendChild(cap);\n    const {A,n}=gram(); const {min,max}=eigMinMax(A,n);\n    out.textContent =\n      'kernel: '+kind.value+(kind.value==='poly'?('  (degree '+v+')'):(kind.value==='rbf'?('  (σ = '+v.toFixed(1)+')'):''))+'\\n'+\n      'k(x₀,x₀) = '+k(center,center).toFixed(3)+'\\n'+\n      '6×6 sample Gram matrix eigenvalues:  min = '+min.toFixed(4)+',  max = '+max.toFixed(4)+'\\n'+\n      (min>=-1e-6 ? 'min eigenvalue ≥ 0  ⇒  Gram is PSD ✓  (valid PD kernel)' : 'NEGATIVE eigenvalue ✗  — not a valid kernel here');\n  }\n  kind.addEventListener('change',()=>{ applyDefaults(); render(); });\n  p1.addEventListener('input',render);\n  applyDefaults(); render();"
+            "widgetId": "w-kern-lift",
+            "title": "Lift, then cut",
+            "hint": "choose if the points are lifted, and drag the two ends of the yellow line",
+            "figure": "lift",
+            "controls": "<div class=\"row\" id=\"lf-u\" role=\"group\" aria-label=\"Where are the points?\"><button type=\"button\" data-v=\"no\">on the line</button><button type=\"button\" data-v=\"yes\">lifted to $x^2$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-kernels"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>We gave each number $x$ a second coordinate and used the vector $\\varphi(x)=(x,x^2)$ in place of $x$. Such a map $\\varphi$ is called a <strong>feature map</strong>. A straight cut in the space of features is a curved cut in the old space.</p>\n<h3>The trick</h3>\n<p>For complicated curves one needs many features, perhaps infinitely many. That sounds expensive. But many methods use the data only through inner products $\\langle\\varphi(x),\\varphi(y)\\rangle$. If we can compute these directly, we never need the features themselves.</p>\n<p><strong>Example.</strong> Let $k(x,y)=(1+xy)^2$ for numbers $x,y$. We multiply out: $1+2xy+x^2y^2$. This is the inner product of $(1,\\sqrt2\\,x,x^2)$ and $(1,\\sqrt2\\,y,y^2)$. One multiplication and one square replace three features. For $(1+xy)^{100}$ they replace $101$.</p>\n<p>In general we can start with a function $k(x,y)$ that says how <em>similar</em> $x$ and $y$ are. Is each such function an inner product of some features? Try to find out. In the figure each point has a place $x_i$ and a weight $c_i$, its height. We look at the sum $\\sum_{i,j}c_ic_j\\,k(x_i,x_j)$.</p>\n<p>There are two similarities. “Near or not” is $1$ if $|x-y|\\le1$, and otherwise $0$. The <strong>bell kernel</strong> is $e^{-(x-y)^2/2}$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./statistical-learning-theory.html#erm\">Empirical risk minimization</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "kernel-planes",
+          "params": {
+            "widgetId": "w-kern-gram",
+            "title": "Find a negative sum",
+            "hint": "choose the similarity, and drag the three points: sideways the place, up and down the weight",
+            "figure": "gram",
+            "controls": "<div class=\"row\" id=\"gr-k\" role=\"group\" aria-label=\"Choose the similarity\"><button type=\"button\" data-v=\"near\">near or not</button><button type=\"button\" data-v=\"bell\">bell kernel</button></div>"
+          }
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#gp\">Kernel methods and RKHS</a> · Gaussian processes</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#mercer\">Kernel methods and RKHS</a> · Mercer's theorem &amp; feature maps</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#rkhs\">Kernel methods and RKHS</a> · Reproducing kernel Hilbert spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A symmetric function $k(x,y)$ on a set $X$ is a <strong>positive definite kernel</strong> if <p style=\"text-align:center\">$\\displaystyle \\sum_{i,j}c_ic_j\\,k(x_i,x_j)\\ge0$</p> for all finitely many points $x_1,\\dots,x_n$ of $X$ and all real weights $c_1,\\dots,c_n$. The table $K=\\bigl(k(x_i,x_j)\\bigr)$ is called the <strong>Gram matrix</strong> of the points. So the condition says that no Gram matrix has a negative eigenvalue.</div>\n<p>An inner product of features always passes the test, because the sum is a squared length:</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{i,j}c_ic_j\\langle\\varphi(x_i),\\varphi(x_j)\\rangle=\\Bigl\\|\\sum_ic_i\\varphi(x_i)\\Bigr\\|^2\\ge0.$</p>\n<p>The other direction is also true. We show it in the next section.</p>\n<h3>How to build kernels</h3>\n<div class=\"ok\"><strong>Theorem.</strong> If $k$ and $l$ are positive definite kernels, then so are $k+l$, $a\\,k$ for $a\\ge0$, the product $k\\cdot l$, and each limit of positive definite kernels at each pair of points.</div>\n<p><strong>Proof.</strong> Only the product needs an idea. A Gram matrix $L$ without negative eigenvalues can be written as $L_{ij}=\\sum_mv_{mi}v_{mj}$ with real numbers $v_{mi}$. So $\\sum_{i,j}c_ic_jK_{ij}L_{ij}=\\sum_m\\sum_{i,j}(c_iv_{mi})(c_jv_{mj})K_{ij}\\ge0$. $\\square$</p>\n<p><strong>Example: the bell kernel.</strong> We write $e^{-(x-y)^2/2}=e^{-x^2/2}\\,e^{-y^2/2}\\,e^{xy}$, and $e^{xy}=1+xy+\\frac{(xy)^2}2+\\dots$. So the features are <p style=\"text-align:center\">$\\displaystyle \\varphi_n(x)=e^{-x^2/2}\\,\\frac{x^n}{\\sqrt{n!}}\\qquad(n=0,1,2,\\dots).$</p> There are infinitely many of them, and yet the kernel is one short formula. For points in the plane or in space one uses $e^{-\\|x-y\\|^2/(2w^2)}$. The number $w$ is the <strong>width</strong>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -114,7 +67,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./statistical-learning-theory.html#erm\">Empirical risk minimization</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#gp\">Kernel methods and RKHS</a> · Gaussian processes</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#mercer\">Kernel methods and RKHS</a> · Mercer's theorem &amp; feature maps</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#rkhs\">Kernel methods and RKHS</a> · Reproducing kernel Hilbert spaces</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -123,138 +96,11 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rkhs\">\n<h2>2. Reproducing kernel Hilbert spaces</h2>\n<p>The kernel trick promised a feature space; the RKHS makes it canonical. A <strong>reproducing kernel Hilbert space</strong> $\\mathcal{H}_k$ is a Hilbert space of functions $f\\colon\\mathcal{X}\\to\\mathbb{R}$ in which the evaluation functional $\\delta_x\\colon f\\mapsto f(x)$ is <em>bounded</em> for every $x$ — small changes in $f$ (in norm) cannot produce wild swings in any pointwise value.</p>\n\n<h3>The reproducing property</h3>\n<p>Boundedness of $\\delta_x$ is exactly the hypothesis of the <strong>Riesz representation theorem</strong>: a bounded linear functional on a Hilbert space is inner product against a unique vector. Call that vector $k(x,\\cdot)$. Then for every $f$,</p>\n<p style=\"text-align:center\">$f(x)=\\delta_x(f)=\\langle f,\\,k(x,\\cdot)\\rangle_{\\mathcal{H}_k}\\qquad\\text{(reproducing property).}$</p>\n<p>Apply it to $f=k(y,\\cdot)$ to get $k(y,x)=\\langle k(y,\\cdot),k(x,\\cdot)\\rangle$ — the kernel is the Gram of its own representers, so $\\varphi(x):=k(x,\\cdot)$ is the canonical feature map and $k$ is positive-definite automatically.</p>\n\n<div class=\"note\"><strong>Moore–Aronszajn.</strong> The correspondence runs both ways: every positive-definite kernel $k$ is the reproducing kernel of one and only one RKHS. Build it by taking finite combinations $f=\\sum_i\\alpha_i k(x_i,\\cdot)$, defining $\\langle\\sum_i\\alpha_i k(x_i,\\cdot),\\sum_j\\beta_j k(y_j,\\cdot)\\rangle=\\sum_{i,j}\\alpha_i\\beta_j k(x_i,y_j)$, and completing. PD-ness makes this a genuine inner product; uniqueness is then forced.</div>\n\n<h3>The norm penalizes wiggliness</h3>\n<p>For $f=\\sum_i\\alpha_i k(x_i,\\cdot)$ the squared norm is $\\lVert f\\rVert_{\\mathcal{H}}^2=\\sum_{i,j}\\alpha_i\\alpha_j k(x_i,x_j)=\\alpha^\\top K\\alpha$. For the RBF kernel this norm grows with the high-frequency content of $f$, so $\\lVert\\cdot\\rVert_{\\mathcal{H}}$ is a smoothness penalty — the seed of regularization in §3. Not every function space is an RKHS: $L^2$ is not, because two functions equal almost everywhere have the same norm yet different pointwise values, so $\\delta_x$ is not even well defined.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> Place two RBF bumps with $\\alpha=(1,-1)$ at $x_1=-1,x_2=1$, so $f=k(-1,\\cdot)-k(1,\\cdot)$. Evaluate at $x=0$ two ways: directly, $f(0)=k(-1,0)-k(1,0)=e^{-1/2}-e^{-1/2}=0$; or as the inner product $\\langle f,k(0,\\cdot)\\rangle=\\alpha_1 k(-1,0)+\\alpha_2 k(1,0)=0$. They agree — that <em>is</em> the reproducing property.</div>\n\n<p>Place kernel bumps (drag the coefficient slider, click to add at the marked centers), then evaluate $f$ at a query point and compare the two computations.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-rkhs",
-            "svgId": "rkhs-svg",
-            "outputId": "rkhs-out",
-            "title": "Building f = Σ αᵢ k(xᵢ,·)",
-            "hint": "evaluate f two ways — direct sum vs. inner product",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "A function built as a sum of kernel bumps, evaluated by the reproducing property",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "rkhs-q",
-                "outId": "rkhs-q-lbl",
-                "label": "query point $x$:",
-                "min": -3,
-                "max": 3,
-                "step": 0.05,
-                "init": 0
-              },
-              {
-                "id": "rkhs-sig",
-                "outId": "rkhs-sig-lbl",
-                "label": "bandwidth $\\sigma$:",
-                "min": 0.3,
-                "max": 2,
-                "step": 0.1,
-                "init": 0.8
-              }
-            ],
-            "buttons": [
-              {
-                "id": "rkhs-flip",
-                "label": "flip last coeff sign"
-              },
-              {
-                "id": "rkhs-reset",
-                "label": "reset bumps"
-              }
-            ],
-            "bodyScript": "  const svg=$('#rkhs-svg'), out=$('#rkhs-out'), q=$('#rkhs-q'), qL=$('#rkhs-q-lbl'), sig=$('#rkhs-sig'), sigL=$('#rkhs-sig-lbl');\n  const flip=$('#rkhs-flip'), reset=$('#rkhs-reset');\n  const W=640,H=300,padL=46,padR=20,padT=20,padB=40;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const xmin=-3,xmax=3;\n  let bumps=[{c:-1,a:1},{c:1,a:-1}]; // {center, alpha}\n  function k(a,b){ const s=+sig.value; return Math.exp(-((a-b)*(a-b))/(2*s*s)); }\n  function f(x){ let s=0; for(const b of bumps) s+=b.a*k(b.c,x); return s; }\n  const SX=x=>x0+(x-xmin)/(xmax-xmin)*(x1-x0);\n  function render(){\n    svg.innerHTML='';\n    const qx=+q.value;\n    qL.textContent='x = '+qx.toFixed(2);\n    sigL.textContent='σ = '+(+sig.value).toFixed(1);\n    // y range\n    const vals=[]; for(let i=0;i<=200;i++){ const x=xmin+(xmax-xmin)*i/200; vals.push(f(x)); }\n    const vmax=Math.max(...vals,0.5), vmin=Math.min(...vals,-0.5);\n    const SY=v=>y0+(v-vmin)/((vmax-vmin)||1)*(y1-y0);\n    // zero axis\n    svg.appendChild(SVG('line',{x1:x0,y1:SY(0),x2:x1,y2:SY(0),stroke:'var(--line)'}));\n    // individual bumps faint\n    for(const b of bumps){ let dp='M'; for(let i=0;i<=160;i++){ const x=xmin+(xmax-xmin)*i/160; dp+=' '+SX(x).toFixed(1)+' '+SY(b.a*k(b.c,x)).toFixed(1); } svg.appendChild(SVG('path',{d:dp,fill:'none',stroke:'var(--violet)','stroke-width':1,opacity:0.5,'stroke-dasharray':'3 3'})); }\n    // total f\n    let dpath='M'; for(let i=0;i<=200;i++){ const x=xmin+(xmax-xmin)*i/200; dpath+=' '+SX(x).toFixed(1)+' '+SY(f(x)).toFixed(1); }\n    svg.appendChild(SVG('path',{d:dpath,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    // bump centers\n    for(const b of bumps) svg.appendChild(SVG('circle',{cx:SX(b.c),cy:SY(0),r:4,fill:b.a>=0?'var(--cyan)':'var(--pink)'}));\n    // query vertical + dot\n    svg.appendChild(SVG('line',{x1:SX(qx),y1:y1,x2:SX(qx),y2:y0,stroke:'var(--green)','stroke-dasharray':'4 4'}));\n    svg.appendChild(SVG('circle',{cx:SX(qx),cy:SY(f(qx)),r:5,fill:'var(--green)'}));\n    // two evaluations\n    const direct=f(qx);\n    let inner=0; for(const b of bumps) inner+=b.a*k(b.c,qx); // <f, k(x,.)> = Σ α_i k(x_i, x)\n    let normsq=0; for(const bi of bumps) for(const bj of bumps) normsq+=bi.a*bj.a*k(bi.c,bj.c);\n    out.textContent =\n      'bumps: '+bumps.map(b=>b.a.toFixed(0)+'·k('+b.c+',·)').join('  +  ')+'\\n'+\n      'evaluate f at x:        f(x) = Σ αᵢ k(xᵢ,x) = '+direct.toFixed(4)+'\\n'+\n      'RKHS inner product:  ⟨f, k(x,·)⟩ = Σ αᵢ ⟨k(xᵢ,·), k(x,·)⟩ = Σ αᵢ k(xᵢ,x) = '+inner.toFixed(4)+'\\n'+\n      'the middle step is the reproducing property ⟨k(xᵢ,·), k(x,·)⟩ = k(xᵢ,x) — which is exactly why the inner product equals the evaluation '+(Math.abs(direct-inner)<1e-9?'✓':'✗')+'\\n'+\n      '‖f‖²_H = αᵀKα = '+normsq.toFixed(4)+'   (RKHS norm — a smoothness penalty)';\n  }\n  q.addEventListener('input',render); sig.addEventListener('input',render);\n  flip.addEventListener('click',()=>{ if(bumps.length){ bumps[bumps.length-1].a*=-1; render(); } });\n  reset.addEventListener('click',()=>{ bumps=[{c:-1,a:1},{c:1,a:-1}]; render(); });\n  // click on the plot adds a bump at the nearest of three preset centers\n  svg.addEventListener('click',e=>{\n    const r=svg.getBoundingClientRect();\n    const px=(e.clientX-r.left)/r.width*W;\n    const xData=xmin+(px-x0)/((x1-x0)||1)*(xmax-xmin);\n    if(xData<xmin||xData>xmax) return;\n    bumps.push({c:Math.round(xData*2)/2, a:1});\n    render();\n  });\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rkhs"
+          "html": "<section id=\"rkhs\">\n<h2>2. A space made of bumps</h2>\n<p>We want to find a <em>function</em> that fits our data. In which space of functions should we look? A kernel gives a natural answer. For each point $x$ take the function $k(x,\\cdot)$, which sends $y$ to $k(x,y)$. For the bell kernel this is a bump over $x$. Now take all finite sums of bumps</p>\n<p style=\"text-align:center\">$\\displaystyle f=\\sum_ic_i\\,k(x_i,\\cdot).$</p>\n<p>You have already seen such sums: the blue curve in the last figure.</p>\n<p>We define the inner product of two bumps by $\\langle k(x,\\cdot),k(y,\\cdot)\\rangle=k(x,y)$, and extend it to sums. For the squared length we get $\\|f\\|^2=\\sum_{i,j}c_ic_jk(x_i,x_j)$, which is never negative. If we take the inner product of $f$ with a bump, something nice happens:</p>\n<p style=\"text-align:center\">$\\displaystyle \\langle f,k(x,\\cdot)\\rangle=\\sum_ic_i\\,k(x_i,x)=f(x).$</p>\n<p>To compute a value of $f$ is to take an inner product. This is called the <strong>reproducing property</strong>. It also shows that the inner product does not depend on how $f$ was written as a sum.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>reproducing kernel Hilbert space</strong> (RKHS) on a set $X$ is a <a href=\"./functional-analysis.html\">Hilbert space</a> $\\mathcal H$ of functions on $X$ in which for each $x$ there is a number $M_x$ with $|f(x)|\\le M_x\\|f\\|$ for all $f$.</div>\n<p>So functions with a small norm have small values. By the <a href=\"./functional-analysis.html#riesz\">theorem of Riesz</a> there is then for each $x$ a function $k_x$ in $\\mathcal H$ with $f(x)=\\langle f,k_x\\rangle$, and $k(x,y)=\\langle k_x,k_y\\rangle$ is a positive definite kernel.</p>\n<div class=\"ok\"><strong>Theorem (Moore and Aronszajn).</strong> For each positive definite kernel $k$ there is exactly one RKHS with the kernel $k$. It is made of the finite sums of bumps and their limits.</div>\n<p><strong>Proof idea.</strong> We have built the space of finite sums. By the inequality of Cauchy and Schwarz $|f(x)|\\le\\|f\\|\\sqrt{k(x,x)}$. So $\\|f\\|=0$ only for $f=0$, and a sequence of sums whose distances go to $0$ also has values that converge. We add these limit functions. If another RKHS has the same kernel, it contains the same bumps with the same inner products. And nothing else is in it: a function that is orthogonal to all bumps has $f(x)=\\langle f,k(x,\\cdot)\\rangle=0$ everywhere. $\\square$</p>\n<p>So with $\\varphi(x)=k(x,\\cdot)$ each positive definite kernel is an inner product of features.</p>\n<h3>What does the norm measure?</h3>\n<p><strong>Example.</strong> On the interval $[0,1]$ take $k(x,y)=\\min(x,y)$. Its RKHS consists of the functions with $f(0)=0$ that are integrals of their derivative $f'$, where $\\int_0^1f'(t)^2\\,dt$ is finite, and</p>\n<p style=\"text-align:center\">$\\displaystyle \\|f\\|^2=\\int_0^1f'(t)^2\\,dt.$</p>\n<p>To see this, note that $k(x,\\cdot)$ rises with the slope $1$ up to $x$ and is then constant. So $\\langle f,k(x,\\cdot)\\rangle=\\int_0^xf'(t)\\,dt=f(x)$. Here a large norm means steep slopes.</p>\n<p>For the bell kernel the norm is even more strict: a function that swings quickly has a huge norm. In all these spaces a small norm means a calm function.</p>\n<p><strong>Not every space is like this.</strong> In the space $L^2[0,1]$ the value at a point has no meaning. There are functions with a small norm and a very high, thin peak at $x$. No bound $M_x$ works.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>The representer theorem (next section) promises that the functions you actually need are finite combinations $f=\\sum_i \\alpha_i\\,k(x_i,\\cdot)$ — one kernel “bump” per data point, scaled by a weight. Grab the handles below: dragging one <em>sideways</em> slides a kernel’s center $x_i$, dragging it <em>up or down</em> sets its weight $\\alpha_i$ (negative pulls the bump below the axis). The bold curve is the resulting RKHS function $f$; the dashed curves are the individual terms $\\alpha_i\\,k(x_i,\\cdot)$ summing to it. With a handful of movable kernels you sweep out a rich finite-parameter family of these combinations. The representer theorem (next section) is why that is enough where it matters: for fitting data, the <em>optimal</em> $f$ always lands in the span of the kernels at the data points — a finite slice of the infinite-dimensional $\\mathcal{H}_k$.</p>"
-        },
-        {
-          "type": "widget",
-          "slug": "draggable-points-2d",
-          "params": {
-            "widgetId": "w-rkhs-rep",
-            "svgId": "rkhs-rep-svg",
-            "outputId": "rkhs-rep-out",
-            "title": "Drag the kernels: building f = Σ αᵢ k(xᵢ,·)",
-            "hint": "the representer theorem you can grab",
-            "svgTitle": "Dragging kernel centers and weights to build a function in a reproducing kernel Hilbert space as a finite combination of kernels at data points",
-            "viewBox": "0 0 540 340",
-            "svgWidth": 540,
-            "svgHeight": 340,
-            "points": [
-              {
-                "id": "k0",
-                "x": 134.4,
-                "y": 98,
-                "color": "var(--cyan)",
-                "minX": 50,
-                "maxX": 490,
-                "minY": 34,
-                "maxY": 306
-              },
-              {
-                "id": "k1",
-                "x": 224.8,
-                "y": 218,
-                "color": "var(--pink)",
-                "minX": 50,
-                "maxX": 490,
-                "minY": 34,
-                "maxY": 306
-              },
-              {
-                "id": "k2",
-                "x": 333.3,
-                "y": 80,
-                "color": "var(--green)",
-                "minX": 50,
-                "maxX": 490,
-                "minY": 34,
-                "maxY": 306
-              },
-              {
-                "id": "k3",
-                "x": 414.6,
-                "y": 230,
-                "color": "var(--orange)",
-                "minX": 50,
-                "maxX": 490,
-                "minY": 34,
-                "maxY": 306
-              }
-            ],
-            "bodyScript": "\n  const PX0=44, PX1=496, FY0=170, SCALE=60, SIG=0.9;\n  const cOf = px => -5 + (px-PX0)/(PX1-PX0)*10;       // handle x -> kernel center\n  const wOf = py => (FY0-py)/SCALE;                    // handle y -> weight alpha\n  const xpx = x => PX0 + (x+5)/10*(PX1-PX0);           // domain x -> pixel\n  const ypx = f => Math.max(34, Math.min(306, FY0 - f*SCALE)); // clamp into the plot band                      // value f -> pixel\n  const rbf = (x,c) => Math.exp(-(x-c)*(x-c)/(2*SIG*SIG));\n  function draw(){\n    G.innerHTML='';\n    // axes\n    G.appendChild(SVG('line',{x1:PX0,y1:FY0,x2:PX1,y2:FY0,stroke:'var(--line)','stroke-width':1}));\n    G.appendChild(SVG('line',{x1:PX0,y1:34,x2:PX0,y2:306,stroke:'var(--line)','stroke-width':1}));\n    for(var gx=-4;gx<=4;gx+=2){ G.appendChild(SVG('line',{x1:xpx(gx),y1:34,x2:xpx(gx),y2:306,stroke:'var(--line)','stroke-width':0.5,'stroke-opacity':0.35})); }\n    var centers=pts.map(function(p){return cOf(p.x);}), weights=pts.map(function(p){return wOf(p.y);});\n    // faint individual kernels  alpha_i k(.,x_i)\n    for(var i=0;i<pts.length;i++){ var d=''; for(var sx=-5;sx<=5.0001;sx+=0.1){ var y=weights[i]*rbf(sx,centers[i]); d+=(sx===-5?'M':'L')+xpx(sx).toFixed(1)+' '+ypx(y).toFixed(1)+' '; }\n      G.appendChild(SVG('path',{d:d,fill:'none',stroke:pts[i].color,'stroke-width':1,'stroke-opacity':0.5,'stroke-dasharray':'3 3'})); }\n    // bold sum  f = sum alpha_i k(.,x_i)\n    var df=''; for(var sx2=-5;sx2<=5.0001;sx2+=0.05){ var f=0; for(var k=0;k<pts.length;k++) f+=weights[k]*rbf(sx2,centers[k]); df+=(sx2===-5?'M':'L')+xpx(sx2).toFixed(1)+' '+ypx(f).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:df,fill:'none',stroke:'var(--ink)','stroke-width':2.5}));\n    // readout\n    var cs=centers.map(function(c){return c.toFixed(1);}).join(', '), ws=weights.map(function(w){return w.toFixed(1);}).join(', ');\n    out.innerHTML='$f=\\\\sum_i \\\\alpha_i\\\\,k(x_i,\\\\cdot)$ with RBF $k(x,x_i)=e^{-(x-x_i)^2/(2\\\\sigma^2)}$, $\\\\sigma=0.9$ &nbsp;\\u00b7&nbsp; centers <b>['+cs+']</b>, weights $\\\\alpha$ <b>['+ws+']</b> &nbsp;\\u00b7&nbsp; <span style=\\\"color:var(--mute)\\\">drag a handle: sideways slides a kernel\\u2019s center $x_i$, up/down sets its weight $\\\\alpha_i$ (negative below the axis). The bold curve is the RKHS function; the dashed bumps are the terms.</span>';\n    if(window.renderMathInElement) try{ renderMathInElement(out,{throwOnError:false,delimiters:[{left:'$',right:'$',display:false}]}); }catch(e){}\n  }\n",
-            "outputInitial": ""
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rkhs-rep"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./functional-analysis.html#riesz\">Riesz representation theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#ntk\">Deep learning theory</a> · The neural tangent kernel</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#representer\">Kernel methods and RKHS</a> · The representer theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -263,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#hilbert\">Banach and Hilbert spaces</a></li>\n    <li><a href=\"./functional-analysis.html#riesz\">Riesz representation theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./deep-learning-theory.html#ntk\">Deep learning theory</a> · The neural tangent kernel</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#representer\">Kernel methods and RKHS</a> · The representer theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -272,59 +138,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"representer\">\n<h2>3. The representer theorem</h2>\n<p>We want to learn a function $f\\in\\mathcal{H}_k$ from data by regularized empirical risk minimization:</p>\n<p style=\"text-align:center\">$\\min_{f\\in\\mathcal{H}_k}\\ \\sum_{i=1}^{n} L\\big(f(x_i),y_i\\big)+\\lambda\\,\\lVert f\\rVert_{\\mathcal{H}_k}^{2},\\qquad\\lambda > 0.$</p>\n<p>The search space $\\mathcal{H}_k$ is infinite-dimensional. The miracle is that the solution is not.</p>\n\n<div class=\"note\"><strong>Representer theorem (Kimeldorf–Wahba; Schölkopf–Herbrich–Smola).</strong> For any loss $L$ and any strictly increasing regularizer of $\\lVert f\\rVert_{\\mathcal{H}}$, a minimizer admits the finite representation\n$$f^\\star=\\sum_{i=1}^{n}\\alpha_i\\,k(x_i,\\cdot),\\qquad \\alpha\\in\\mathbb{R}^n.$$\n<strong>Proof sketch.</strong> Split $f=f_\\parallel+f_\\perp$, with $f_\\parallel\\in\\mathrm{span}\\{k(x_i,\\cdot)\\}$ and $f_\\perp$ orthogonal to it. By the reproducing property $f(x_j)=\\langle f,k(x_j,\\cdot)\\rangle=\\langle f_\\parallel,k(x_j,\\cdot)\\rangle=f_\\parallel(x_j)$, so $f_\\perp$ never affects the loss term. But $\\lVert f\\rVert^2=\\lVert f_\\parallel\\rVert^2+\\lVert f_\\perp\\rVert^2$, so any $f_\\perp\\neq 0$ strictly inflates the penalty. The optimum sets $f_\\perp=0$. $\\square$</div>\n\n<p>An infinite-dimensional variational problem collapses to $n$ <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> — and the data enter only through the Gram matrix $K$.</p>\n\n<h3>Kernel ridge regression</h3>\n<p>Take squared loss $L(f(x_i),y_i)=(f(x_i)-y_i)^2$. Writing $f=\\sum_i\\alpha_i k(x_i,\\cdot)$ gives $f(x_j)=(K\\alpha)_j$ and $\\lVert f\\rVert^2=\\alpha^\\top K\\alpha$, so the objective is $\\lVert K\\alpha-y\\rVert^2+\\lambda\\,\\alpha^\\top K\\alpha$. The gradient vanishes at $K(K+\\lambda I)\\alpha=Ky$, and since $K\\succeq 0$ the canonical solution is</p>\n<p style=\"text-align:center\">$\\boxed{\\ \\alpha=(K+\\lambda I)^{-1}y\\ }.$</p>\n<p>The $\\lambda I$ shift moves every eigenvalue of $K$ up by $\\lambda > 0$, so the inverse always exists and is numerically stable even when $K$ is singular — the regularizer and the conditioning fix are the same act.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> Two points with $k(x_1,x_2)=0.5$, $y=(1,0)^\\top$, $\\lambda=0.5$. Then $K+\\lambda I=\\left(\\begin{smallmatrix}1.5&0.5\\\\0.5&1.5\\end{smallmatrix}\\right)$, $\\det=2$, inverse $\\tfrac12\\left(\\begin{smallmatrix}1.5&-0.5\\\\-0.5&1.5\\end{smallmatrix}\\right)$, so $\\alpha=(0.75,-0.25)^\\top$. The negative $\\alpha_2$ pulls the fit down near $x_2$ to honor its $0$ label against the smoothing pressure of the shared bump.</div>\n\n<p>Slide $\\lambda$ and watch the fit $f=\\sum_i\\alpha_i k(x_i,\\cdot)$ go from interpolating wiggles ($\\lambda\\to 0$) to a flat, heavily smoothed curve (large $\\lambda$). The coefficients are recomputed live via $(K+\\lambda I)^{-1}y$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "parametric-plot",
-          "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-rep",
-            "svgId": "rep-svg",
-            "outputId": "rep-out",
-            "title": "Kernel ridge regression",
-            "hint": "α = (K + λI)⁻¹ y — slide λ from interpolation to smoothing",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "Kernel ridge regression fit as the regularization strength varies",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "rep-lam",
-                "outId": "rep-lam-lbl",
-                "label": "regularization $\\lambda$:",
-                "min": 0.001,
-                "max": 2,
-                "step": 0.001,
-                "init": 0.1
-              },
-              {
-                "id": "rep-sig",
-                "outId": "rep-sig-lbl",
-                "label": "bandwidth $\\sigma$:",
-                "min": 0.2,
-                "max": 2,
-                "step": 0.05,
-                "init": 0.6
-              }
-            ],
-            "buttons": [
-              {
-                "id": "rep-resample",
-                "label": "resample data"
-              }
-            ],
-            "bodyScript": "  const svg=$('#rep-svg'), out=$('#rep-out'), lam=$('#rep-lam'), lamL=$('#rep-lam-lbl'), sig=$('#rep-sig'), sigL=$('#rep-sig-lbl'), resample=$('#rep-resample');\n  const W=640,H=320,padL=48,padR=20,padT=22,padB=42;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const xmin=0,xmax=1;\n  let pts=[]; // {x,y}\n  function truth(x){ return Math.sin(2*Math.PI*x); }\n  function gen(){ pts=[]; const n=7; for(let i=0;i<n;i++){ const x=(i+0.5)/n; pts.push({x, y:truth(x)+(Math.random()-0.5)*0.5}); } }\n  function k(a,b){ const s=+sig.value; return Math.exp(-((a-b)*(a-b))/(2*s*s)); }\n  // Gaussian elimination solver for (K+λI) α = y\n  function solve(A,b){ const n=b.length; const M=A.map((r,i)=>[...r,b[i]]);\n    for(let c=0;c<n;c++){ let piv=c; for(let r=c+1;r<n;r++) if(Math.abs(M[r][c])>Math.abs(M[piv][c])) piv=r; [M[c],M[piv]]=[M[piv],M[c]];\n      const d=M[c][c]||1e-12; for(let j=c;j<=n;j++) M[c][j]/=d;\n      for(let r=0;r<n;r++){ if(r===c) continue; const fct=M[r][c]; for(let j=c;j<=n;j++) M[r][j]-=fct*M[c][j]; } }\n    return M.map(r=>r[n]); }\n  function fitAlpha(){\n    const n=pts.length, K=[], y=[];\n    for(let i=0;i<n;i++){ K.push([]); for(let j=0;j<n;j++) K[i].push(k(pts[i].x,pts[j].x)); y.push(pts[i].y); }\n    const lamv=+lam.value; const A=K.map((r,i)=>r.map((v,j)=>v+(i===j?lamv:0)));\n    return {alpha:solve(A,y), K};\n  }\n  function predict(alpha,x){ let s=0; for(let i=0;i<pts.length;i++) s+=alpha[i]*k(pts[i].x,x); return s; }\n  const SX=x=>x0+(x-xmin)/(xmax-xmin)*(x1-x0);\n  function render(){\n    svg.innerHTML='';\n    lamL.textContent='λ = '+(+lam.value).toFixed(3);\n    sigL.textContent='σ = '+(+sig.value).toFixed(2);\n    const {alpha}=fitAlpha();\n    const SY=v=>y0+(v-(-1.8))/(3.6)*(y1-y0); // fixed [-1.8,1.8]\n    // zero axis + frame\n    svg.appendChild(SVG('line',{x1:x0,y1:SY(0),x2:x1,y2:SY(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // truth dashed\n    let dt='M'; for(let i=0;i<=160;i++){ const x=xmin+(xmax-xmin)*i/160; dt+=' '+SX(x).toFixed(1)+' '+SY(truth(x)).toFixed(1); }\n    svg.appendChild(SVG('path',{d:dt,fill:'none',stroke:'var(--mute)','stroke-width':1.3,'stroke-dasharray':'5 4'}));\n    // fit\n    let df='M'; for(let i=0;i<=200;i++){ const x=xmin+(xmax-xmin)*i/200; df+=' '+SX(x).toFixed(1)+' '+SY(predict(alpha,x)).toFixed(1); }\n    svg.appendChild(SVG('path',{d:df,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    // data\n    for(const p of pts) svg.appendChild(SVG('circle',{cx:SX(p.x),cy:SY(p.y),r:4,fill:'var(--blue)'}));\n    // legend\n    function leg(x,y,c,t){ svg.appendChild(SVG('line',{x1:x,y1:y,x2:x+20,y2:y,stroke:c,'stroke-width':2.2})); const tt=SVG('text',{x:x+26,y:y+4,'font-size':11,fill:'var(--mute)'}); tt.textContent=t; svg.appendChild(tt); }\n    leg(x1-160,y1+6,'var(--mute)','truth sin(2πx)'); leg(x1-160,y1+22,'var(--yellow)','kernel ridge fit');\n    const cap=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); cap.textContent='x'; svg.appendChild(cap);\n    out.textContent =\n      'n = '+pts.length+' points,  σ = '+(+sig.value).toFixed(2)+',  λ = '+(+lam.value).toFixed(3)+'\\n'+\n      'solved α = (K + λI)⁻¹ y  via Gaussian elimination\\n'+\n      'α = ['+alpha.map(a=>a.toFixed(2)).join(', ')+']\\n'+\n      (+lam.value<0.02 ? 'λ→0: f interpolates the noisy data (wiggly, low bias / high variance)' :\n       (+lam.value>1 ? 'large λ: f is heavily smoothed toward 0 (high bias / low variance)' :\n       'moderate λ: f tracks the underlying sin(2πx)'));\n  }\n  lam.addEventListener('input',render); sig.addEventListener('input',render);\n  resample.addEventListener('click',()=>{ gen(); render(); });\n  gen(); render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rep"
+          "html": "<section id=\"representer\">\n<h2>3. The best curve is made of the data</h2>\n<p>We look for a curve through two given points. There are infinitely many. We want the calmest one, with the smallest norm. In the figure the dashed curve is a sum of two bumps, one at each point. The slider adds something that is $0$ at both points. Does it pay?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "kernel-planes",
+          "params": {
+            "widgetId": "w-kern-extra",
+            "title": "Add something extra",
+            "hint": "move the slider, and drag the two points up and down",
+            "figure": "extra",
+            "controls": "<div class=\"row\"><label for=\"ex-t\">extra</label><input id=\"ex-t\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"16\" aria-label=\"The extra part: its value at 0, from −2 to 2\"><span id=\"ex-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For real data with errors a curve through all points is not what we want. We choose a balance. Let $(x_1,y_1),\\dots,(x_n,y_n)$ be the data. We look for $f$ in the RKHS with the smallest value of</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{i=1}^nL\\bigl(f(x_i),y_i\\bigr)+\\lambda\\|f\\|^2\\qquad(\\lambda\\gt0).$</p>\n<p>Here $L$ measures the error at a point, and $\\lambda$ says how much we value a calm curve.</p>\n<div class=\"ok\"><strong>Theorem (Kimeldorf and Wahba).</strong> If this has a solution, each solution has the form <p style=\"text-align:center\">$\\displaystyle f=\\sum_{i=1}^n\\alpha_i\\,k(x_i,\\cdot).$</p></div>\n<p><strong>Proof.</strong> Write $f=g+h$, where $g$ is a sum of bumps at the data points, and $h$ is orthogonal to these bumps. Then $h(x_i)=\\langle h,k(x_i,\\cdot)\\rangle=0$ for all $i$. So $h$ changes none of the errors. But $\\|f\\|^2=\\|g\\|^2+\\|h\\|^2$. If $h$ were not $0$, we could leave it out and get a smaller value. $\\square$</p>\n<p>So we look for a function in a space of infinite dimension, and we need only $n$ numbers.</p>\n<h3>Kernel ridge regression</h3>\n<p>Take the squared error $L=(f(x_i)-y_i)^2$. With $f=\\sum\\alpha_ik(x_i,\\cdot)$ the values at the data are $K\\alpha$, and $\\|f\\|^2=\\alpha^TK\\alpha$. We need the smallest value of $\\|K\\alpha-y\\|^2+\\lambda\\,\\alpha^TK\\alpha$. The derivative is $2K\\bigl((K+\\lambda I)\\alpha-y\\bigr)$. It is $0$ for</p>\n<p style=\"text-align:center\">$\\displaystyle \\alpha=(K+\\lambda I)^{-1}y.$</p>\n<p>The matrix can be inverted, because all its eigenvalues are at least $\\lambda$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "kernel-planes",
+          "params": {
+            "widgetId": "w-kern-ridge",
+            "title": "Fit nine measurements",
+            "hint": "choose the penalty $\\lambda$ and the width of the kernel",
+            "figure": "ridge",
+            "controls": "<div class=\"row\"><label for=\"ri-l\">$\\lambda$</label><input id=\"ri-l\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The penalty, nine steps from 0.001 to 50\"><span id=\"ri-l-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ri-w\">width</label><input id=\"ri-w\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The width, six steps from 0.2 to 2.5\"><span id=\"ri-w-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Example.</strong> Two points with $k(x_1,x_2)=\\frac12$, $k(x_1,x_1)=k(x_2,x_2)=1$, the values $y=(1,0)$ and $\\lambda=\\frac12$. Then</p>\n<p style=\"text-align:center\">$\\displaystyle K+\\lambda I=\\begin{pmatrix}\\frac32&\\frac12\\\\\\frac12&\\frac32\\end{pmatrix},\\qquad\\alpha=\\frac12\\begin{pmatrix}\\frac32&-\\frac12\\\\-\\frac12&\\frac32\\end{pmatrix}\\begin{pmatrix}1\\\\0\\end{pmatrix}=\\begin{pmatrix}\\frac34\\\\-\\frac14\\end{pmatrix}.$</p>\n<p>The second bump points down, because the first one is too high at $x_2$.</p>\n<p><strong>How to choose $\\lambda$ and the width?</strong> In real life there is no dashed curve. One leaves out a part of the data, fits the rest, and looks at the errors on the part that was left out. Why this works is explained on the page on <a href=\"./statistical-learning-theory.html\">statistical learning theory</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -333,11 +197,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kernel-methods-and-rkhs.html#svm\">Kernel methods and RKHS</a> · Support vector machines</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -346,101 +218,56 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"svm\">\n<h2>4. Support vector machines</h2>\n<p>For binary labels $y_i\\in\\{\\pm1\\}$, the <strong>maximum-margin</strong> classifier seeks the separating hyperplane $w^\\top\\varphi(x)+b=0$ that stands as far as possible from both classes. The geometric margin of a separating $(w,b)$ is $1/\\lVert w\\rVert$, so maximizing margin is minimizing $\\lVert w\\rVert$. Allowing slack $\\xi_i\\ge 0$ for non-separable data gives the <strong>soft-margin primal</strong>:</p>\n<p style=\"text-align:center\">$\\min_{w,b,\\xi}\\ \\tfrac12\\lVert w\\rVert^2+C\\sum_{i=1}^{n}\\xi_i\\quad\\text{s.t.}\\quad y_i\\big(w^\\top\\varphi(x_i)+b\\big)\\ge 1-\\xi_i,\\ \\ \\xi_i\\ge 0.$</p>\n<p>The penalty $C$ trades margin width against violations: large $C$ punishes misclassification hard (narrow, hard margin); small $C$ tolerates it for a wider margin.</p>\n\n<h3>The dual — where the kernel enters</h3>\n<p>Forming the Lagrangian and eliminating $w,b,\\xi$ via the KKT conditions yields the <strong>dual QP</strong>:</p>\n<p style=\"text-align:center\">$\\max_{\\alpha}\\ \\sum_{i}\\alpha_i-\\tfrac12\\sum_{i,j}\\alpha_i\\alpha_j\\,y_i y_j\\,k(x_i,x_j)\\quad\\text{s.t.}\\quad 0\\le\\alpha_i\\le C,\\ \\ \\sum_i\\alpha_i y_i=0.$</p>\n<p>The inputs appear <em>only</em> through $k(x_i,x_j)=\\langle\\varphi(x_i),\\varphi(x_j)\\rangle$. Swap the linear kernel for an RBF and the same QP returns a curved boundary — the kernel trick at work. The solution recovers $w=\\sum_i\\alpha_i y_i\\varphi(x_i)$, and the decision function</p>\n<p style=\"text-align:center\">$g(x)=\\operatorname{sign}\\Big(\\sum_i\\alpha_i y_i\\,k(x_i,x)+b\\Big)$</p>\n<p>also touches the data only through kernels.</p>\n\n<h3>Support vectors</h3>\n<p>Complementary slackness forces $\\alpha_i=0$ for every point strictly outside the margin. The points with $\\alpha_i > 0$ — on the margin or violating it — are the <strong>support vectors</strong>; they alone determine the boundary. Discard the rest and the solution is unchanged. The margin generalization bound (Rademacher complexity $\\le BR/\\sqrt m$) explains why a large-margin SVM generalizes even in a huge feature space: the rate is dimension-free.</p>\n\n<div class=\"note\"><strong>Worked mini-example — a 2-point dual.</strong> One positive at $x_+$, one negative at $x_-$, hard margin ($C=\\infty$). The constraint $\\sum_i\\alpha_i y_i=0$ forces $\\alpha_+=\\alpha_-=:\\alpha$. The objective becomes $2\\alpha-\\tfrac12\\alpha^2\\big(k(x_+,x_+)+k(x_-,x_-)-2k(x_+,x_-)\\big)=2\\alpha-\\tfrac12\\alpha^2\\lVert\\varphi(x_+)-\\varphi(x_-)\\rVert^2$. Maximizing gives $\\alpha=2/\\lVert\\varphi(x_+)-\\varphi(x_-)\\rVert^2$ and a margin of $1/\\lVert w\\rVert=\\tfrac12\\lVert\\varphi(x_+)-\\varphi(x_-)\\rVert$ — exactly the perpendicular bisector, as it must be.</div>\n\n<p>Place two clouds of points, pick a kernel, slide $C$, and watch the boundary, the margin, and which points become support vectors (ringed).</p>\n\n"
+          "html": "<section id=\"svm\">\n<h2>4. The widest strip</h2>\n<p>Two groups of points can be separated by many lines. Which one is the best? A good line should keep away from the points of both groups. So let us look for the widest empty strip.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "kernel-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-svm",
-            "svgId": "svm-svg",
-            "outputId": "svm-out",
-            "title": "SVM decision boundary & support vectors",
-            "hint": "linear vs. RBF kernel; slide C; ringed points are support vectors",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "svgTitle": "Support vector machine decision boundary, margin, and support vectors for two point clouds",
-            "outputInitial": "",
-            "pick": {
-              "id": "svm-kernel",
-              "label": "kernel:",
-              "options": [
-                {
-                  "value": "linear",
-                  "label": "linear (straight boundary)"
-                },
-                {
-                  "value": "rbf",
-                  "label": "RBF (curved boundary)",
-                  "selected": true
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "svm-C",
-                "outId": "svm-C-lbl",
-                "label": "penalty $C$:",
-                "min": 0.1,
-                "max": 20,
-                "step": 0.1,
-                "init": 5
-              },
-              {
-                "id": "svm-sig",
-                "outId": "svm-sig-lbl",
-                "label": "RBF bandwidth $\\sigma$:",
-                "min": 0.4,
-                "max": 3,
-                "step": 0.1,
-                "init": 1.2
-              }
-            ],
-            "buttons": [
-              {
-                "id": "svm-resample",
-                "label": "resample points"
-              }
-            ],
-            "modes": {
-              "linear": {
-                "sliderDefaults": {
-                  "svm-C": {
-                    "min": 0.1,
-                    "max": 20,
-                    "step": 0.1,
-                    "init": 5
-                  }
-                }
-              },
-              "rbf": {
-                "sliderDefaults": {
-                  "svm-C": {
-                    "min": 0.1,
-                    "max": 20,
-                    "step": 0.1,
-                    "init": 5
-                  }
-                }
-              }
-            },
-            "initialMode": "rbf",
-            "bodyScript": "  const svg=$('#svm-svg'), out=$('#svm-out'), kern=$('#svm-kernel'), CSl=$('#svm-C'), CL=$('#svm-C-lbl'), sig=$('#svm-sig'), sigL=$('#svm-sig-lbl'), resample=$('#svm-resample');\n  const W=640,H=360,padL=30,padR=30,padT=20,padB=20;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const dmin=-3.2,dmax=3.2;\n  let pts=[]; // {x,y,label}\n  function gen(){\n    pts=[];\n    for(let i=0;i<7;i++) pts.push({x:-1.4+(Math.random()-0.5)*2.0, y:0.2+(Math.random()-0.5)*3.0, label:1});\n    for(let i=0;i<7;i++) pts.push({x: 1.4+(Math.random()-0.5)*2.0, y:-0.2+(Math.random()-0.5)*3.0, label:-1});\n  }\n  function k(a,b){\n    if(kern.value==='linear') return a.x*b.x+a.y*b.y;\n    const s=+sig.value; const dx=a.x-b.x, dy=a.y-b.y; return Math.exp(-(dx*dx+dy*dy)/(2*s*s));\n  }\n  // Train the dual by simplified SMO-style projected coordinate ascent on α (0<=α<=C, Σ α_i y_i = 0).\n  let alpha=[], bbias=0;\n  function train(){\n    const n=pts.length, C=+CSl.value;\n    alpha=new Array(n).fill(0);\n    const K=[]; for(let i=0;i<n;i++){ K.push([]); for(let j=0;j<n;j++) K[i].push(k(pts[i],pts[j])); }\n    const y=pts.map(p=>p.label);\n    function fval(i){ let s=0; for(let j=0;j<n;j++) s+=alpha[j]*y[j]*K[i][j]; return s+bbias; }\n    // SMO: optimize pairs (i,j)\n    for(let pass=0;pass<400;pass++){\n      let changed=0;\n      for(let i=0;i<n;i++){\n        const Ei=fval(i)-y[i];\n        if((y[i]*Ei<-1e-3 && alpha[i]<C)||(y[i]*Ei>1e-3 && alpha[i]>0)){\n          let j=(i+1+Math.floor(Math.random()*(n-1)))%n;\n          const Ej=fval(j)-y[j];\n          const ai=alpha[i], aj=alpha[j];\n          let L,Hh;\n          if(y[i]!==y[j]){ L=Math.max(0,aj-ai); Hh=Math.min(C,C+aj-ai); }\n          else { L=Math.max(0,ai+aj-C); Hh=Math.min(C,ai+aj); }\n          if(L===Hh) continue;\n          const eta=2*K[i][j]-K[i][i]-K[j][j];\n          if(eta>=0) continue;\n          let ajn=aj-y[j]*(Ei-Ej)/eta;\n          ajn=Math.min(Hh,Math.max(L,ajn));\n          if(Math.abs(ajn-aj)<1e-6) continue;\n          const ain=ai+y[i]*y[j]*(aj-ajn);\n          // bias update\n          const b1=bbias-Ei-y[i]*(ain-ai)*K[i][i]-y[j]*(ajn-aj)*K[i][j];\n          const b2=bbias-Ej-y[i]*(ain-ai)*K[i][j]-y[j]*(ajn-aj)*K[j][j];\n          alpha[i]=ain; alpha[j]=ajn;\n          if(ain>0&&ain<C) bbias=b1; else if(ajn>0&&ajn<C) bbias=b2; else bbias=(b1+b2)/2;\n          changed++;\n        }\n      }\n      if(changed===0) pass+= (pass>30?400:0);\n    }\n  }\n  function decide(qx,qy){ const n=pts.length; let s=0; for(let j=0;j<n;j++) s+=alpha[j]*pts[j].label*k(pts[j],{x:qx,y:qy}); return s+bbias; }\n  const SX=x=>x0+(x-dmin)/(dmax-dmin)*(x1-x0);\n  const SY=y=>y0+(y-dmin)/(dmax-dmin)*(y1-y0); // note y axis flipped via y0->y1\n  function render(){\n    svg.innerHTML='';\n    CL.textContent='C = '+(+CSl.value).toFixed(1);\n    sigL.textContent = kern.value==='rbf' ? ('σ = '+(+sig.value).toFixed(1)) : '(linear: σ unused)';\n    train();\n    // decision-region shading via a coarse grid\n    const G=40;\n    for(let gi=0;gi<G;gi++) for(let gj=0;gj<G;gj++){\n      const gx=dmin+(dmax-dmin)*(gi+0.5)/G, gy=dmin+(dmax-dmin)*(gj+0.5)/G;\n      const d=decide(gx,gy);\n      const col = d>=0 ? 'color-mix(in srgb, var(--cyan) 10%, transparent)' : 'color-mix(in srgb, var(--pink) 10%, transparent)';\n      svg.appendChild(SVG('rect',{x:SX(gx-( dmax-dmin)/(2*G)),y:SY(gy+(dmax-dmin)/(2*G)),width:(x1-x0)/G+1,height:(y0-y1)/G+1,fill:col}));\n    }\n    // boundary + margins via marching the grid for level sets d = 0, ±1 (draw small segments where sign flips)\n    function drawLevel(level,color,dash){\n      const N=120;\n      for(let gi=0;gi<N;gi++){ for(let gj=0;gj<N;gj++){\n        const gx=dmin+(dmax-dmin)*gi/N, gy=dmin+(dmax-dmin)*gj/N, h=(dmax-dmin)/N;\n        const a=decide(gx,gy)-level, b=decide(gx+h,gy)-level, c=decide(gx,gy+h)-level;\n        if(a*b<0){ const t=a/(a-b); svg.appendChild(SVG('circle',{cx:SX(gx+t*h),cy:SY(gy),r:0.9,fill:color})); }\n        if(a*c<0){ const t=a/(a-c); svg.appendChild(SVG('circle',{cx:SX(gx),cy:SY(gy+t*h),r:0.9,fill:color})); }\n      }}\n    }\n    drawLevel(0,'var(--yellow)'); drawLevel(1,'var(--mute)'); drawLevel(-1,'var(--mute)');\n    // points\n    const C=+CSl.value; let nsv=0;\n    for(let i=0;i<pts.length;i++){\n      const p=pts[i]; const sv=alpha[i]>1e-4;\n      if(sv) nsv++;\n      const fill=p.label===1?'var(--cyan)':'var(--pink)';\n      if(sv) svg.appendChild(SVG('circle',{cx:SX(p.x),cy:SY(p.y),r:9,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n      svg.appendChild(SVG('circle',{cx:SX(p.x),cy:SY(p.y),r:5,fill,stroke:'var(--ink)','stroke-width':1}));\n    }\n    // legend\n    const lg=SVG('text',{x:x0+4,y:y1+10,'font-size':11,fill:'var(--mute)'}); lg.textContent='cyan=+1, pink=−1, ringed=support vector, yellow=boundary, grey=margins'; svg.appendChild(lg);\n    let trainErr=0; for(const p of pts) if(Math.sign(decide(p.x,p.y))!==p.label) trainErr++;\n    out.textContent =\n      'kernel: '+kern.value+(kern.value==='rbf'?('  (σ='+(+sig.value).toFixed(1)+')'):'')+',  C = '+C.toFixed(1)+'\\n'+\n      'support vectors (α_i > 0): '+nsv+' of '+pts.length+'   bias b = '+bbias.toFixed(3)+'\\n'+\n      'training misclassifications: '+trainErr+'\\n'+\n      'decision: g(x) = sign(Σ αᵢyᵢ k(xᵢ,x) + b) — touches data only through the kernel';\n  }\n  kern.addEventListener('change',render); CSl.addEventListener('input',render); sig.addEventListener('input',render);\n  resample.addEventListener('click',()=>{ gen(); render(); });\n  gen(); render();"
+            "widgetId": "w-kern-margin",
+            "title": "Find the widest strip",
+            "hint": "drag the two ends of the yellow line",
+            "figure": "margin"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-svm"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>Let the points be $x_i$ and let the sign $y_i$ be $1$ for one group and $-1$ for the other. A line (in space: a plane) is given by $\\langle w,x\\rangle+b=0$. We scale $w$ and $b$ so that the closest points have $|\\langle w,x_i\\rangle+b|=1$. Then their distance from the line is $\\frac1{\\|w\\|}$. This distance is called the <strong>margin</strong>. A wide strip means a small $\\|w\\|$. So we want</p>\n<p style=\"text-align:center\">$\\displaystyle \\text{the smallest }\\tfrac12\\|w\\|^2\\quad\\text{with}\\quad y_i(\\langle w,x_i\\rangle+b)\\ge1\\text{ for all }i.$</p>\n<p>If the groups cannot be separated, we allow violations $\\xi_i\\ge0$ and pay the price $C$ for them: we want the smallest $\\frac12\\|w\\|^2+C\\sum\\xi_i$ with $y_i(\\langle w,x_i\\rangle+b)\\ge1-\\xi_i$. This is the <strong>support vector machine</strong>.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The solution is $w=\\sum_i\\alpha_iy_ix_i$, where the numbers $\\alpha_i$ give the largest value of <p style=\"text-align:center\">$\\displaystyle \\sum_i\\alpha_i-\\frac12\\sum_{i,j}\\alpha_i\\alpha_jy_iy_j\\langle x_i,x_j\\rangle\\quad\\text{with }0\\le\\alpha_i\\le C\\text{ and }\\sum_i\\alpha_iy_i=0.$</p> If $y_i(\\langle w,x_i\\rangle+b)\\gt1$, then $\\alpha_i=0$.</div>\n<p><strong>Proof idea.</strong> This is the <a href=\"./convex-optimization.html#lagrangian-duality\">dual problem</a>. For each condition we introduce a price: $\\alpha_i\\ge0$ for $y_i(\\langle w,x_i\\rangle+b)\\ge1-\\xi_i$, and $\\beta_i\\ge0$ for $\\xi_i\\ge0$. At the best point the derivatives are $0$. For $w$ this gives $w=\\sum\\alpha_iy_ix_i$, for $b$ it gives $\\sum\\alpha_iy_i=0$, and for $\\xi_i$ it gives $C=\\alpha_i+\\beta_i$. If we put this in, we get the formula. And a condition that is not tight has the price $0$. $\\square$</p>\n<p>The points with $\\alpha_i\\gt0$ are called <strong>support vectors</strong>. They lie at the edge of the strip or on its wrong side. All other points can be thrown away, and the line stays the same.</p>\n<h3>Now the kernel</h3>\n<p>The data appear only in inner products. So we replace $\\langle x_i,x_j\\rangle$ by $k(x_i,x_j)$, and a new point $x$ belongs to the first group if</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_i\\alpha_iy_i\\,k(x_i,x)+b\\gt0.$</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#lagrangian-duality\">Lagrangian duality and the KKT system</a></li>\n    <li><a href=\"./statistical-learning-theory.html#rademacher\">Rademacher complexity &amp; margins</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "kernel-planes",
+          "params": {
+            "widgetId": "w-kern-bend",
+            "title": "A curved border",
+            "hint": "choose the kernel, the price $C$ of a violation, and the width",
+            "figure": "bend",
+            "controls": "<div class=\"row\" id=\"be-k\" role=\"group\" aria-label=\"Choose the kernel\"><button type=\"button\" data-v=\"line\">ordinary inner product</button><button type=\"button\" data-v=\"bell\">bell kernel</button></div><div class=\"row\"><label for=\"be-c\">$C$</label><input id=\"be-c\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The price, six steps from 0.3 to 1000\"><span id=\"be-c-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"be-w\">width</label><input id=\"be-w\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The width, five steps from 0.4 to 2.5\"><span id=\"be-w-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With a small width or a large price the machine learns each single point by heart, also the wrong ones. With a small price it accepts a few mistakes and draws a simple border.</p>\n<p><strong>Example: two points.</strong> Let $x_+$ and $x_-$ be one point of each group, without a limit $C$. From $\\sum\\alpha_iy_i=0$ both have the same $\\alpha$. We look for the largest value of $2\\alpha-\\frac12\\alpha^2D^2$, where $D$ is the distance of $\\varphi(x_+)$ and $\\varphi(x_-)$. This gives $\\alpha=\\frac2{D^2}$ and $\\|w\\|=\\alpha D=\\frac2D$. So the margin is $\\frac D2$: the border is halfway between the two points, as it should be.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -449,7 +276,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#lagrangian-duality\">Lagrangian duality and the KKT system</a></li>\n    <li><a href=\"./statistical-learning-theory.html#rademacher\">Rademacher complexity &amp; margins</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -458,67 +297,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gp\">\n<h2>5. Gaussian processes</h2>\n<p>The same kernel that ran ridge regression also defines a <em>prior over functions</em>. A <strong>Gaussian process</strong> $f\\sim\\mathcal{GP}(m,k)$ is a collection of <a href=\"./probability-theory.html#rv\" data-auto-inline-link=\"1\" data-concept-id=\"random-variables\" data-blurb=\"A random variable is a measurable function $X:\\Omega\\to\\mathbb{R}$; its law $\\mathbb{P}_X$ is the push-forward measure on $(\\mathbb{R},\\mathcal{B})$.\">random variables</a> $\\{f(x)\\}_{x\\in\\mathcal{X}}$ such that every finite subset is jointly Gaussian: $(f(x_1),\\dots,f(x_n))\\sim\\mathcal{N}\\big(m(X),\\,K\\big)$ with $K=[k(x_i,x_j)]$. The kernel <em>is</em> the covariance — it encodes how strongly nearby function values co-vary, hence the smoothness and length scale of the prior.</p>\n\n<h3>GP regression</h3>\n<p>Observe noisy data $y=f(X)+\\varepsilon$, $\\varepsilon\\sim\\mathcal{N}(0,\\sigma^2 I)$. The joint distribution of the training targets $y$ and a test value $f(x_*)$ is Gaussian, and conditioning gives a closed-form Gaussian posterior with</p>\n<p style=\"text-align:center\">$m(x_*)=k_*^\\top(K+\\sigma^2 I)^{-1}y,\\qquad \\mathbb{V}[f(x_*)]=k(x_*,x_*)-k_*^\\top(K+\\sigma^2 I)^{-1}k_*,$</p>\n<p>where $k_*=(k(x_*,x_1),\\dots,k(x_*,x_n))^\\top$. The posterior mean is <em>identical</em> to kernel ridge regression with $\\lambda=\\sigma^2$ — the representer theorem in disguise. What GP regression adds for free is the predictive <strong>variance</strong>: it shrinks to near $\\sigma^2$ at the data and swells back to the prior $k(x_*,x_*)$ far from any observation, giving calibrated error bars.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> A single observation $y_1$ at $x_1$ with RBF kernel ($k(x,x)=1$), noise $\\sigma^2$. Then $m(x_*)=\\dfrac{k(x_*,x_1)}{1+\\sigma^2}\\,y_1$ and $\\mathbb{V}[f(x_*)]=1-\\dfrac{k(x_*,x_1)^2}{1+\\sigma^2}$. At $x_*=x_1$ the mean is $y_1/(1+\\sigma^2)$ (shrunk toward $0$ by the noise) and the variance is $1-1/(1+\\sigma^2)=\\sigma^2/(1+\\sigma^2)$ — small. As $x_*$ moves away, $k(x_*,x_1)\\to 0$, the mean reverts to the prior $0$, and the variance climbs back to $1$.</div>\n\n<p>Place observations, slide the bandwidth and noise, and watch the posterior mean curve plus its $\\pm 2$ standard-deviation band — and draw posterior sample functions to see the distribution itself.</p>\n\n"
+          "html": "<section id=\"gp\">\n<h2>5. Curves that know their doubts</h2>\n<p>A fit gives one curve. But how sure are we between the measurements? To answer this we need a probability on curves.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>Gaussian process</strong> with the mean $0$ and the kernel $k$ is a family of random variables $f(x)$, one for each $x$, such that for all $x_1,\\dots,x_n$ the vector $(f(x_1),\\dots,f(x_n))$ has the normal distribution with the mean $0$ and the covariance matrix $K$.</div>\n<p>A covariance matrix never has a negative eigenvalue. So we need exactly a positive definite kernel. With the bell kernel neighbours have almost the same value, and points far apart know nothing of each other.</p>\n<p>Now we measure $y_i=f(x_i)+\\varepsilon_i$, with independent normal errors $\\varepsilon_i$ of the variance $\\sigma^2$. What do we now believe about $f(x)$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "kernel-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-gp",
-            "svgId": "gp-svg",
-            "outputId": "gp-out",
-            "title": "Gaussian process regression",
-            "hint": "posterior mean + uncertainty band; click to add data",
-            "viewBox": "0 0 640 340",
-            "svgWidth": 640,
-            "svgHeight": 340,
-            "svgTitle": "Gaussian process posterior mean and predictive uncertainty band",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "gp-sig",
-                "outId": "gp-sig-lbl",
-                "label": "bandwidth $\\sigma_\\ell$:",
-                "min": 0.1,
-                "max": 1.5,
-                "step": 0.05,
-                "init": 0.4
-              },
-              {
-                "id": "gp-noise",
-                "outId": "gp-noise-lbl",
-                "label": "noise $\\sigma^2$:",
-                "min": 0.001,
-                "max": 0.3,
-                "step": 0.001,
-                "init": 0.02
-              }
-            ],
-            "buttons": [
-              {
-                "id": "gp-sample",
-                "label": "draw 3 samples"
-              },
-              {
-                "id": "gp-reset",
-                "label": "reset data"
-              }
-            ],
-            "bodyScript": "  const svg=$('#gp-svg'), out=$('#gp-out'), sig=$('#gp-sig'), sigL=$('#gp-sig-lbl'), noise=$('#gp-noise'), noiseL=$('#gp-noise-lbl'), sampleBtn=$('#gp-sample'), reset=$('#gp-reset');\n  const W=640,H=340,padL=46,padR=20,padT=22,padB=42;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const xmin=0,xmax=1, ylo=-2.2,yhi=2.2;\n  let data=[{x:0.2,y:0.7},{x:0.5,y:-0.4},{x:0.8,y:0.9}];\n  let showSamples=false;\n  function k(a,b){ const s=+sig.value; return Math.exp(-((a-b)*(a-b))/(2*s*s)); }\n  function solve(A,b){ const n=b.length; const M=A.map((r,i)=>[...r,b[i]]);\n    for(let c=0;c<n;c++){ let piv=c; for(let r=c+1;r<n;r++) if(Math.abs(M[r][c])>Math.abs(M[piv][c])) piv=r; [M[c],M[piv]]=[M[piv],M[c]];\n      const d=M[c][c]||1e-12; for(let j=c;j<=n;j++) M[c][j]/=d;\n      for(let r=0;r<n;r++){ if(r===c) continue; const fct=M[r][c]; for(let j=c;j<=n;j++) M[r][j]-=fct*M[c][j]; } }\n    return M.map(r=>r[n]); }\n  // returns Kinv (n×n) and y vector\n  function inverseKy(){\n    const n=data.length, Kn=+noise.value;\n    const A=[]; for(let i=0;i<n;i++){ A.push([]); for(let j=0;j<n;j++) A[i].push(k(data[i].x,data[j].x)+(i===j?Kn:0)); }\n    // build inverse columnwise by solving A x = e_i\n    const inv=Array.from({length:n},()=>new Array(n).fill(0));\n    for(let c=0;c<n;c++){ const e=new Array(n).fill(0); e[c]=1; const col=solve(A.map(r=>r.slice()),e); for(let r=0;r<n;r++) inv[r][c]=col[r]; }\n    const y=data.map(d=>d.y);\n    return {inv,y,n};\n  }\n  function posterior(xstar,inv,y,n){\n    const ks=data.map(d=>k(xstar,d.x));\n    let mean=0; for(let i=0;i<n;i++){ let row=0; for(let j=0;j<n;j++) row+=inv[i][j]*y[j]; mean+=ks[i]*row; }\n    // variance = k** - ks^T inv ks\n    let quad=0; for(let i=0;i<n;i++) for(let j=0;j<n;j++) quad+=ks[i]*inv[i][j]*ks[j];\n    const varr=Math.max(0, k(xstar,xstar)-quad);\n    return {mean, sd:Math.sqrt(varr)};\n  }\n  const SX=x=>x0+(x-xmin)/(xmax-xmin)*(x1-x0);\n  const SY=v=>y0+(v-ylo)/(yhi-ylo)*(y1-y0);\n  function render(){\n    svg.innerHTML='';\n    sigL.textContent='σ_ℓ = '+(+sig.value).toFixed(2);\n    noiseL.textContent='σ² = '+(+noise.value).toFixed(3);\n    // frame\n    svg.appendChild(SVG('line',{x1:x0,y1:SY(0),x2:x1,y2:SY(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    const N=120;\n    const xs=[],means=[],sds=[];\n    let inv=null,y=null,n=0;\n    if(data.length>0){ const r=inverseKy(); inv=r.inv; y=r.y; n=r.n; }\n    for(let i=0;i<=N;i++){ const x=xmin+(xmax-xmin)*i/N; xs.push(x);\n      if(n>0){ const p=posterior(x,inv,y,n); means.push(p.mean); sds.push(p.sd); } else { means.push(0); sds.push(1); } }\n    // uncertainty band ±2 sd\n    let top='M', bot='';\n    for(let i=0;i<=N;i++){ top+=' '+SX(xs[i]).toFixed(1)+' '+SY(means[i]+2*sds[i]).toFixed(1); }\n    for(let i=N;i>=0;i--){ bot+=' '+SX(xs[i]).toFixed(1)+' '+SY(means[i]-2*sds[i]).toFixed(1); }\n    svg.appendChild(SVG('path',{d:top+' L'+bot+' Z',fill:'color-mix(in srgb, var(--cyan) 16%, transparent)',stroke:'none'}));\n    // posterior samples (optional): mean + sd*standard normal, smoothed by reusing one normal per sample via correlated noise approx\n    if(showSamples && n>0){\n      for(let s=0;s<3;s++){\n        const cols=['var(--violet)','var(--pink)','var(--green)'][s];\n        // simple correlated draw: a slow random function = sum of a few cosines, scaled by sd\n        const a=[]; for(let m=0;m<5;m++) a.push((Math.random()*2-1));\n        let dp='M';\n        for(let i=0;i<=N;i++){ let g=0; for(let m=0;m<5;m++) g+=a[m]*Math.cos((m+1)*Math.PI*xs[i]); g/=2.2; dp+=' '+SX(xs[i]).toFixed(1)+' '+SY(means[i]+sds[i]*g).toFixed(1); }\n        svg.appendChild(SVG('path',{d:dp,fill:'none',stroke:cols,'stroke-width':1,opacity:0.7}));\n      }\n    }\n    // posterior mean\n    let dm='M'; for(let i=0;i<=N;i++) dm+=' '+SX(xs[i]).toFixed(1)+' '+SY(means[i]).toFixed(1);\n    svg.appendChild(SVG('path',{d:dm,fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    // data\n    for(const d of data) svg.appendChild(SVG('circle',{cx:SX(d.x),cy:SY(d.y),r:4.5,fill:'var(--blue)',stroke:'var(--ink)','stroke-width':1}));\n    const cap=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); cap.textContent='x   —   yellow: posterior mean,  cyan band: ±2 sd,  click to add data'; svg.appendChild(cap);\n    out.textContent =\n      'n = '+data.length+' observations,  σ_ℓ = '+(+sig.value).toFixed(2)+',  σ² = '+(+noise.value).toFixed(3)+'\\n'+\n      'posterior mean  m(x*) = k*ᵀ(K+σ²I)⁻¹ y     (= kernel ridge with λ=σ²)\\n'+\n      'posterior var  var[f(x*)] = k(x*,x*) − k*ᵀ(K+σ²I)⁻¹k*  → shrinks near data,  → prior k(x*,x*) far away  (predicting a new y adds σ²)\\n'+\n      (showSamples?'showing 3 posterior sample functions':'press “draw 3 samples” to see functions from the posterior');\n  }\n  sig.addEventListener('input',()=>{ render(); }); noise.addEventListener('input',render);\n  sampleBtn.addEventListener('click',()=>{ showSamples=true; render(); });\n  reset.addEventListener('click',()=>{ data=[{x:0.2,y:0.7},{x:0.5,y:-0.4},{x:0.8,y:0.9}]; showSamples=false; render(); });\n  svg.addEventListener('click',e=>{\n    const r=svg.getBoundingClientRect();\n    const px=(e.clientX-r.left)/r.width*W, py=(e.clientY-r.top)/r.height*H;\n    const xData=xmin+(px-x0)/((x1-x0)||1)*(xmax-xmin);\n    const yData=ylo+(py-y0)/((y1-y0)||1)*(yhi-ylo);\n    if(xData<xmin||xData>xmax||yData<ylo||yData>yhi) return;\n    data.push({x:xData,y:yData}); render();\n  });\n  render();"
+            "widgetId": "w-kern-gauss",
+            "title": "Three measurements",
+            "hint": "drag the measurements, and choose the width and the size $\\sigma$ of the errors",
+            "figure": "gauss",
+            "controls": "<div class=\"row\"><label for=\"gp-w\">width</label><input id=\"gp-w\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The width, four steps from 0.5 to 1.25\"><span id=\"gp-w-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gp-e\">$\\sigma$</label><input id=\"gp-e\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The size of the errors, four steps from 0.1 to 1\"><span id=\"gp-e-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-gp"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $k_x$ be the column of the numbers $k(x,x_1),\\dots,k(x,x_n)$. After the measurements $f(x)$ has the normal distribution with <p style=\"text-align:center\">$\\displaystyle \\text{mean }\\;k_x^T(K+\\sigma^2I)^{-1}y,\\qquad\\text{variance }\\;k(x,x)-k_x^T(K+\\sigma^2I)^{-1}k_x.$</p></div>\n<p><strong>Proof.</strong> Let $a=(K+\\sigma^2I)^{-1}k_x$, and look at $r=f(x)-a^Ty$. The covariances of $f(x)$ with $y$ are $k_x$, and the covariance matrix of $y$ is $K+\\sigma^2I$. So the covariances of $r$ with $y$ are $k_x-(K+\\sigma^2I)a=0$. For variables that are normal together, this means that $r$ is independent of $y$. So $f(x)=a^Ty+r$, where $a^Ty$ is known after the measurements, and $r$ is normal with the mean $0$. Its variance is $k(x,x)-a^Tk_x$. $\\square$</p>\n<p><strong>The same curve again.</strong> The mean is $\\sum\\alpha_ik(x_i,x)$ with $\\alpha=(K+\\sigma^2I)^{-1}y$. This is kernel ridge regression with $\\lambda=\\sigma^2$. The new thing is the variance. It does not depend on the values $y$, only on the places. So one can plan where to measure next, before any measurement is made.</p>\n<p><strong>Example.</strong> One measurement at $x_1$, with $k(x,x)=1$. At the distance where $k(x,x_1)=0.5$ and with $\\sigma^2=0.25$ the mean is $\\frac{0.5}{1.25}y_1=0.4\\,y_1$, and the variance is $1-\\frac{0.25}{1.25}=0.8$.</p>\n<p><strong>A warning.</strong> The band is right if the true curve really behaves as the kernel says. If the width is wrong, the band is wrong too. And with $n$ measurements one has to solve $n$ equations, which takes about $n^3$ steps. For a million points this is too much.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#clt\">The central limit theorem &amp; the Gaussian</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -527,7 +333,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#clt\">The central limit theorem &amp; the Gaussian</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -536,63 +354,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mercer\">\n<h2>6. Mercer's theorem &amp; feature maps</h2>\n<p>We have used \"$k(x,y)=\\langle\\varphi(x),\\varphi(y)\\rangle$ for some $\\varphi$\" repeatedly. Mercer's theorem makes $\\varphi$ explicit by diagonalizing the kernel as an operator. Define the <strong>integral operator</strong> on $L^2(\\mathcal{X},\\mu)$ for a compact domain,</p>\n<p style=\"text-align:center\">$(T_k f)(x)=\\int_{\\mathcal{X}} k(x,y)\\,f(y)\\,d\\mu(y).$</p>\n<p>For a continuous PD kernel, $T_k$ is compact, self-adjoint, and positive — exactly the hypotheses of the spectral theorem. So it has a discrete spectrum $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge 0$ with orthonormal eigenfunctions $\\varphi_j$, and</p>\n<p style=\"text-align:center\">$\\boxed{\\ k(x,y)=\\sum_{j\\ge 1}\\lambda_j\\,\\varphi_j(x)\\,\\varphi_j(y)\\ }\\quad\\text{(uniformly convergent).}$</p>\n\n<h3>The explicit feature map</h3>\n<p>Read off $\\varphi(x)=\\big(\\sqrt{\\lambda_1}\\,\\varphi_1(x),\\sqrt{\\lambda_2}\\,\\varphi_2(x),\\dots\\big)$, and indeed $\\langle\\varphi(x),\\varphi(y)\\rangle=\\sum_j\\lambda_j\\varphi_j(x)\\varphi_j(y)=k(x,y)$. The eigenvalues $\\lambda_j$ measure how much of the kernel lives along each eigen-direction; rapidly decaying $\\lambda_j$ (as for the RBF) means the effective feature space is low-dimensional even though it is formally infinite — the basis of low-rank Nyström approximations.</p>\n\n<h3>Random Fourier features</h3>\n<p>For shift-invariant kernels $k(x,y)=\\kappa(x-y)$, <strong>Bochner's theorem</strong> says $\\kappa$ is the Fourier transform of a nonnegative measure $p(\\omega)$. For the RBF, $p$ is itself Gaussian, and</p>\n<p style=\"text-align:center\">$k(x,y)=\\mathbb{E}_{\\omega\\sim p}\\big[\\cos(\\omega^\\top(x-y))\\big]\\approx\\frac1D\\sum_{r=1}^{D} z_{\\omega_r}(x)\\,z_{\\omega_r}(y),\\quad z_\\omega(x)=\\sqrt2\\cos(\\omega^\\top x+b).$</p>\n<p>Sampling $D$ frequencies gives an explicit, finite, $D$-dimensional feature map whose inner product is an unbiased estimate of $k$, converging as $D\\to\\infty$ at rate $O(1/\\sqrt D)$. This is how kernel methods scale to millions of points: approximate the infinite feature map by a random finite one.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> The eigenvalues of the RBF integral operator under a Gaussian input density decay <em>geometrically</em>, $\\lambda_j\\propto r^{j}$ with $r < 1$. Truncating after a handful of terms reconstructs $k$ to high accuracy — quantifying the \"effectively low-dimensional\" intuition. Random Fourier features reach the same accuracy by Monte Carlo instead of eigen-decomposition.</div>\n\n<p>Slide the number of random features $D$ and watch the approximation $\\frac1D\\sum_r z_{\\omega_r}(x)z_{\\omega_r}(0)$ converge to the true RBF kernel $k(x,0)$.</p>\n\n"
+          "html": "<section id=\"mercer\">\n<h2>6. Kernels made of waves</h2>\n<p>The bell kernel has infinitely many features. Can we get almost the same with a few? One idea is to use random ones. For a number $v$ take the two features $\\cos(vx)$ and $\\sin(vx)$. Their inner product is</p>\n<p style=\"text-align:center\">$\\displaystyle \\cos(vx)\\cos(vy)+\\sin(vx)\\sin(vy)=\\cos\\bigl(v(x-y)\\bigr).$</p>\n<p>Now choose $D$ numbers $v$ by chance, from the normal distribution, and take the mean of these waves.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "kernel-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-mercer",
-            "svgId": "mercer-svg",
-            "outputId": "mercer-out",
-            "title": "Random Fourier features converging to the RBF",
-            "hint": "raise D — the random-feature kernel approaches the true RBF",
-            "viewBox": "0 0 640 300",
-            "svgWidth": 640,
-            "svgHeight": 300,
-            "svgTitle": "Random Fourier feature approximation of the RBF kernel as the number of features grows",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "mercer-D",
-                "outId": "mercer-D-lbl",
-                "label": "random features $D$:",
-                "min": 1,
-                "max": 400,
-                "step": 1,
-                "init": 10
-              },
-              {
-                "id": "mercer-sig",
-                "outId": "mercer-sig-lbl",
-                "label": "bandwidth $\\sigma$:",
-                "min": 0.3,
-                "max": 2,
-                "step": 0.1,
-                "init": 1
-              }
-            ],
-            "buttons": [
-              {
-                "id": "mercer-resample",
-                "label": "resample frequencies"
-              }
-            ],
-            "bodyScript": "  const svg=$('#mercer-svg'), out=$('#mercer-out'), DSl=$('#mercer-D'), DL=$('#mercer-D-lbl'), sig=$('#mercer-sig'), sigL=$('#mercer-sig-lbl'), resample=$('#mercer-resample');\n  const W=640,H=300,padL=48,padR=20,padT=22,padB=42;\n  const x0=padL,x1=W-padR,y0=H-padB,y1=padT;\n  const xmin=-3,xmax=3;\n  // For RBF exp(-r^2/(2σ^2)) the spectral density is N(0, 1/σ^2). Sample many; use first D.\n  let freqs=[], phases=[];\n  function gauss(){ let u=0,v=0; while(u===0)u=Math.random(); while(v===0)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }\n  function resampleFreqs(){ freqs=[]; phases=[]; for(let i=0;i<400;i++){ freqs.push(gauss()/(+sig.value)); phases.push(Math.random()*2*Math.PI); } }\n  function trueK(x){ const s=+sig.value; return Math.exp(-(x*x)/(2*s*s)); } // k(x,0)\n  function approxK(x,D){ // (1/D) Σ z(x) z(0),  z=√2 cos(ω·x+b)\n    let s=0; for(let r=0;r<D;r++){ const zx=Math.SQRT2*Math.cos(freqs[r]*x+phases[r]); const z0=Math.SQRT2*Math.cos(freqs[r]*0+phases[r]); s+=zx*z0; } return s/D;\n  }\n  const SX=x=>x0+(x-xmin)/(xmax-xmin)*(x1-x0);\n  const SY=v=>y0+(v-(-0.6))/(1.8)*(y1-y0); // range [-0.6, 1.2]\n  function render(){\n    svg.innerHTML='';\n    const D=+DSl.value;\n    DL.textContent='D = '+D;\n    sigL.textContent='σ = '+(+sig.value).toFixed(1);\n    // frame\n    svg.appendChild(SVG('line',{x1:x0,y1:SY(0),x2:x1,y2:SY(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // true RBF\n    let dt='M'; for(let i=0;i<=200;i++){ const x=xmin+(xmax-xmin)*i/200; dt+=' '+SX(x).toFixed(1)+' '+SY(trueK(x)).toFixed(1); }\n    svg.appendChild(SVG('path',{d:dt,fill:'none',stroke:'var(--cyan)','stroke-width':2.6}));\n    // approximation\n    let da='M', err=0, cnt=0; for(let i=0;i<=200;i++){ const x=xmin+(xmax-xmin)*i/200; const a=approxK(x,D); da+=' '+SX(x).toFixed(1)+' '+SY(a).toFixed(1); err+=(a-trueK(x))*(a-trueK(x)); cnt++; }\n    svg.appendChild(SVG('path',{d:da,fill:'none',stroke:'var(--yellow)','stroke-width':1.8,opacity:0.95}));\n    // legend\n    function leg(x,y,c,t){ svg.appendChild(SVG('line',{x1:x,y1:y,x2:x+20,y2:y,stroke:c,'stroke-width':2.4})); const tt=SVG('text',{x:x+26,y:y+4,'font-size':11,fill:'var(--mute)'}); tt.textContent=t; svg.appendChild(tt); }\n    leg(x1-200,y1+6,'var(--cyan)','true RBF k(x,0)'); leg(x1-200,y1+22,'var(--yellow)','random-feature approx (D='+D+')');\n    const cap=SVG('text',{x:(x0+x1)/2,y:H-8,'text-anchor':'middle','font-size':12,fill:'var(--mute)'}); cap.textContent='x   (second argument fixed at 0)'; svg.appendChild(cap);\n    const rmse=Math.sqrt(err/cnt);\n    out.textContent =\n      'D = '+D+' random Fourier features,  σ = '+(+sig.value).toFixed(1)+'\\n'+\n      'k(x,0) ≈ (1/D) Σ_r √2 cos(ωᵣx+bᵣ)·√2 cos(bᵣ),   ωᵣ ~ N(0, 1/σ²)  (Bochner)\\n'+\n      'RMS error vs. true RBF over x∈[−3,3]: '+rmse.toFixed(4)+'\\n'+\n      (D<8 ? 'few features: noisy approximation' : (D>120 ? 'many features: tight — error decays like 1/√D' : 'converging toward the true kernel as D grows'));\n  }\n  DSl.addEventListener('input',render);\n  sig.addEventListener('input',()=>{ resampleFreqs(); render(); });\n  resample.addEventListener('click',()=>{ resampleFreqs(); render(); });\n  resampleFreqs(); render();"
+            "widgetId": "w-kern-waves",
+            "title": "The mean of random waves",
+            "hint": "choose the number $D$ of waves, and take new ones",
+            "figure": "waves",
+            "controls": "<div class=\"row\"><label for=\"wa-d\">$D$</label><input id=\"wa-d\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number of waves, seven steps from 1 to 1000\"><span id=\"wa-d-v\" class=\"small\"></span></div><div class=\"row\" id=\"wa-go\" role=\"group\" aria-label=\"Take new waves\"><button type=\"button\" data-v=\"new\">take new waves</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mercer"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The reason is the formula $\\mathbb E[\\cos(vd)]=e^{-d^2/2}$ for a normal number $v$ with the mean $0$ and the variance $1$. By the <a href=\"./probability-theory.html#lln\">law of large numbers</a> the mean goes to the bell kernel. This works for many kernels:</p>\n<div class=\"ok\"><strong>Theorem (Bochner).</strong> A continuous function $\\kappa$ on $\\mathbb R^m$ with $\\kappa(0)=1$ gives a positive definite kernel $k(x,y)=\\kappa(x-y)$ if and only if there is a random vector $v$ with <p style=\"text-align:center\">$\\displaystyle \\kappa(d)=\\mathbb E[\\cos\\langle v,d\\rangle]\\quad\\text{for all }d.$</p></div>\n<p>One direction is easy: each wave is a kernel, and a mean of kernels is a kernel. With $D$ random waves we have $2D$ ordinary features. Then a problem with a million points becomes an ordinary problem with, for example, $2000$ columns. A. Rahimi and B. Recht proposed this in 2007.</p>\n<p><strong>“Near or not”</strong> cannot be written in this way. For it we found a negative sum in section 1.</p>\n<h3>The best features</h3>\n<p>There is also a list of features that is made for a kernel, like the eigenvectors of a matrix.</p>\n<div class=\"ok\"><strong>Theorem (Mercer).</strong> Let $k$ be a continuous positive definite kernel on $[0,1]$. Then there are numbers $\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge0$ and functions $e_1,e_2,\\dots$ with $\\int_0^1e_ie_j\\,dx=1$ for $i=j$ and $0$ otherwise, such that $\\int_0^1k(x,y)\\,e_j(y)\\,dy=\\lambda_je_j(x)$ and <p style=\"text-align:center\">$\\displaystyle k(x,y)=\\sum_j\\lambda_j\\,e_j(x)\\,e_j(y).$</p> The sum converges uniformly.</div>\n<p>The proof uses the <a href=\"./functional-analysis.html#spectral\">spectral theorem</a> for the operator that sends $f$ to $\\int_0^1k(x,y)f(y)\\,dy$. The same holds on other compact spaces with a finite measure that gives each open set a positive size. The features are $\\sqrt{\\lambda_j}\\,e_j(x)$.</p>\n<p><strong>Example.</strong> For $k(x,y)=\\min(x,y)$ on $[0,1]$ the functions are $e_j(x)=\\sqrt2\\,\\sin\\bigl((j-\\frac12)\\pi x\\bigr)$ with $\\lambda_j=\\frac1{(j-\\frac12)^2\\pi^2}$. If we put $y=x$ and integrate, we get $\\sum\\lambda_j=\\int_0^1x\\,dx=\\frac12$. The first number alone is $\\frac4{\\pi^2}\\approx0.405$, so the first feature carries $81\\,\\%$ of the whole sum. This kernel is the covariance of <a href=\"./stochastic-calculus.html\">Brownian motion</a>, and the theorem writes a random path as a sum of sine waves with random independent weights.</p>\n<p>If the numbers $\\lambda_j$ fall quickly, a few features are enough. For the bell kernel they fall faster than each power of $\\frac1j$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#spectral\">Spectral theorem viewpoint</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -601,7 +390,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n\n\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro — pedagogy reviewer's templated closure pattern.\n═══════════════════════════════════════════════════════════════════ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#spectral\">Spectral theorem viewpoint</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -610,7 +411,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Kernels are the bridge from the linear theory to its nonlinear, infinite-dimensional cousin — and yet the same RKHS view that explains classical kernel machines is now central to deep-learning theory: the <em>neural tangent kernel</em> shows that infinitely wide networks train as kernel regression, so the representer theorem and these generalization bounds resurface where you least expect them. Open frontiers include learning the kernel itself (multiple-kernel learning, deep kernels), scaling exact GP inference past the $O(n^3)$ cost of $(K+\\sigma^2 I)^{-1}$, and understanding when the random-feature approximation suffices.</p>\n\n<ul>\n<li><a href=\"./statistical-learning-theory.html#erm\">Statistical learning theory — empirical risk minimization</a> — kernel methods are regularized ERM in an RKHS; the margin and Rademacher bounds there are exactly what makes large-margin SVMs generalize.</li>\n<li><a href=\"./functional-analysis.html#riesz\">Functional analysis — Riesz representation</a> — boundedness of evaluation plus Riesz is what conjures the reproducing representer $k(x,\\cdot)$ in the first place.</li>\n<li><a href=\"./functional-analysis.html#spectral\">Functional analysis — the spectral theorem</a> — Mercer's expansion is the spectral decomposition of the kernel integral operator, supplying the explicit feature map.</li>\n<li><a href=\"./convex-optimization.html#lagrangian-duality\">Convex optimization — Lagrangian duality</a> — the SVM dual QP and its support-vector sparsity come straight from KKT and complementary slackness.</li>\n<li><a href=\"./probability-theory.html#clt\">Probability theory — the Gaussian</a> — a Gaussian process is the function-space lift of the multivariate normal, with the kernel as covariance.</li>\n</ul>\n\n<p class=\"small\">Forward to come: deep-learning theory (the neural tangent kernel and what replaces <a href=\"./real-analysis.html#uniform-convergence\" data-auto-inline-link=\"1\" data-concept-id=\"uniform-convergence\" data-blurb=\"Uniform vs pointwise convergence of function sequences, Weierstrass M-test, and why uniform limits preserve continuity and integrability.\">uniform convergence</a>) and scalable inference (inducing-point and random-feature approximations) build directly on this RKHS foundation.</p>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where this leads</h2>\n<ul>\n<li><strong>Deep networks.</strong> If a neural network is very wide and is trained in small steps, it behaves almost like a method with a fixed kernel, the <em>neural tangent kernel</em>. See <a href=\"./deep-learning-theory.html\">deep learning theory</a>.</li>\n<li><strong>How well does it work on new data?</strong> For functions with a bounded norm in an RKHS there are bounds that do not depend on the number of features. See <a href=\"./statistical-learning-theory.html\">statistical learning theory</a>.</li>\n<li><strong>Other objects.</strong> A kernel needs only a similarity that passes the test of section 1. There are kernels for texts, molecules and networks. All methods of this page work for them at once.</li>\n<li><strong>Finding directions.</strong> The method that looks for the main directions in data also uses only inner products. With a kernel it finds curved patterns. The ordinary method is on the page on <a href=\"./spectral-methods-data.html\">spectral methods</a>.</li>\n</ul>\n<p><strong>Books.</strong> B. Schölkopf and A. Smola, <em>Learning with Kernels</em>, covers sections 1 to 4. C. Rasmussen and C. Williams, <em>Gaussian Processes for Machine Learning</em>, is the standard book for section 5 and free online. I. Steinwart and A. Christmann, <em>Support Vector Machines</em>, has all proofs.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

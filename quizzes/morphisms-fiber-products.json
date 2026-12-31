@@ -6,71 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A morphism of schemes $f\\colon X\\to Y$ is a continuous map $|X|\\to|Y|$ together with a map of sheaves of rings $f^{\\#}\\colon \\mathcal{O}_Y\\to f_{*}\\mathcal{O}_X$ satisfying which extra condition?",
+          "q": "A ring homomorphism $\\varphi\\colon A\\to B$ gives a morphism of schemes. In which direction?",
           "choices": [
-            "$f^{\\#}$ is an isomorphism of sheaves",
-            "the induced map on stalks $f^{\\#}_x\\colon \\mathcal{O}_{Y,f(x)}\\to \\mathcal{O}_{X,x}$ is a local homomorphism (sends maximal ideal into maximal ideal)",
-            "$f$ is a homeomorphism onto its image",
-            "$f^{\\#}$ is surjective on every open set"
+            "$\\operatorname{Spec}A\\to\\operatorname{Spec}B$",
+            "In both directions",
+            "$\\operatorname{Spec}B\\to\\operatorname{Spec}A$",
+            "In no direction, if $\\varphi$ is not surjective"
           ],
-          "answer": 1,
-          "explain": "A morphism of schemes is a morphism of locally ringed spaces: the stalk maps $f^{\\#}_x$ must be local, i.e. send the maximal ideal $\\mathfrak{m}_{f(x)}$ into $\\mathfrak{m}_x$. Without this, arbitrary ringed-space maps between spectra don't correspond to ring maps."
+          "answer": 2,
+          "explain": "A prime ideal $\\mathfrak q$ of $B$ goes to $\\varphi^{-1}(\\mathfrak q)$ in $A$."
         },
         {
           "type": "mcq",
-          "q": "For affine schemes, what is the anti-equivalence between rings and affine schemes?",
+          "q": "The map $t\\mapsto(t^2,t^3)$ goes from the line to the plane. What is the pullback of the function $xy$?",
           "choices": [
-            "Ring homomorphisms $A\\to B$ correspond to scheme morphisms $\\operatorname{Spec} A\\to \\operatorname{Spec} B$ (same direction)",
-            "Ring homomorphisms $A\\to B$ correspond to scheme morphisms $\\operatorname{Spec} B\\to \\operatorname{Spec} A$ (reversed direction)",
-            "Ring homomorphisms correspond to continuous maps only, not scheme morphisms",
-            "Every continuous map of spectra comes from a unique ring map"
+            "$t^5$",
+            "$t^2+t^3$",
+            "$t$",
+            "$t^6$"
           ],
-          "answer": 1,
-          "hint": "$\\operatorname{Spec}$ is contravariant. Given a ring map $\\varphi\\colon A\\to B$, which of the image or the preimage of a prime ideal is always prime?",
-          "explain": "$\\operatorname{Spec}$ is a contravariant functor: a ring map $\\varphi\\colon A\\to B$ induces $\\operatorname{Spec}\\varphi\\colon \\operatorname{Spec} B\\to\\operatorname{Spec} A$ by pulling back prime ideals via $\\mathfrak{q}\\mapsto \\varphi^{-1}(\\mathfrak{q})$."
+          "answer": 0,
+          "explain": "$t^2\\cdot t^3=t^5$."
         },
         {
           "type": "numeric",
-          "q": "How many morphisms $\\operatorname{Spec}\\mathbb{F}_5\\to \\operatorname{Spec}\\mathbb{Z}[x]/(x^2-1)$ over $\\operatorname{Spec}\\mathbb{Z}$ are there? (Equivalently, how many ring maps $\\mathbb{Z}[x]/(x^2-1)\\to \\mathbb{F}_5$ fixing $\\mathbb{Z}$?)",
-          "answer": 2,
+          "q": "The inclusion $\\mathbb Z\\to\\mathbb Z[i]$ sends the prime ideal $(3+2i)$ to $(p)$. What is the prime number $p$?",
+          "answer": 13,
           "tol": 0.000001,
-          "explain": "Such a ring map is determined by the image of $x$, which must satisfy $x^2=1$ in $\\mathbb{F}_5$. The solutions are $x=\\pm 1$, so there are $2$ morphisms."
+          "explain": "$(3+2i)(3-2i)=13$ lies in the ideal, and $(3+2i)\\cap\\mathbb Z=(13)$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Consider the ringed-space map $f\\colon \\operatorname{Spec}\\mathbb{C}\\to\\operatorname{Spec}\\mathbb{C}$ defined on the underlying space as the identity but with $f^{\\#}\\colon \\mathbb{C}\\to\\mathbb{C}$ being complex conjugation. Why is this NOT a morphism of schemes over $\\operatorname{Spec}\\mathbb{Q}$?",
+          "q": "What is a morphism from a scheme $X$ to $\\operatorname{Spec}\\mathbb Z[x]$?",
           "choices": [
-            "Complex conjugation is not a ring homomorphism",
-            "Complex conjugation is a ring automorphism of $\\mathbb{C}$ over $\\mathbb{Q}$, so this IS a valid scheme morphism over $\\operatorname{Spec}\\mathbb{Q}$",
-            "The stalk map is not local because it sends the maximal ideal to zero",
-            "The underlying continuous map is not the identity"
+            "A point of $X$",
+            "An open subset of $X$",
+            "A prime number",
+            "A function on $X$, that is, an element of $\\mathcal O_X(X)$"
           ],
-          "answer": 1,
-          "hint": "Morphisms of affine schemes correspond to opposite ring maps.",
-          "explain": "Complex conjugation $\\sigma\\colon\\mathbb{C}\\to\\mathbb{C}$ is a $\\mathbb{Q}$-algebra automorphism (it fixes $\\mathbb{Q}\\subset\\mathbb{R}$) and sends the unique maximal ideal $(0)$ to $(0)$, so the stalk map is local. It defines a perfectly valid non-trivial automorphism of $\\operatorname{Spec}\\mathbb{C}$ over $\\operatorname{Spec}\\mathbb{Q}$."
-        },
-        {
-          "type": "numeric",
-          "q": "How many ring maps $\\mathbb{Z}[x]/(x^2+1)\\to\\mathbb{F}_3$ are there? (Hint: how many solutions does $x^2\\equiv -1\\pmod 3$ have?)",
-          "answer": 0,
-          "tol": 0.000001,
-          "hint": "Solve $x^2 \\equiv -1 \\pmod 3$: check $x = 0, 1, 2$.",
-          "explain": "We need $x^2\\equiv -1\\equiv 2\\pmod 3$. Checking: $0^2=0$, $1^2=1$, $2^2=4\\equiv 1$. None equals $2$, so $x^2+1$ has no roots in $\\mathbb{F}_3$, and there are $0$ ring maps, meaning no morphisms $\\operatorname{Spec}\\mathbb{F}_3\\to\\operatorname{Spec}\\mathbb{Z}[i]$."
+          "answer": 3,
+          "explain": "It is a ring homomorphism $\\mathbb Z[x]\\to\\mathcal O_X(X)$, and it is given by the image of $x$.",
+          "hint": "Which ring homomorphisms start at $\\mathbb Z[x]$?"
         },
         {
           "type": "mcq",
-          "q": "Which of the following is the correct chain of implications for a morphism of locally ringed spaces $f\\colon(X,\\mathcal{O}_X)\\to(Y,\\mathcal{O}_Y)$?",
+          "q": "Which condition do we add for a morphism of schemes, besides the continuous map and the ring homomorphisms that fit together?",
           "choices": [
-            "Continuous map $+$ sheaf map $\\Rightarrow$ locally ringed space morphism, with no further condition",
-            "Continuous map $+$ sheaf map of rings $+$ locality of stalk maps $\\Rightarrow$ locally ringed space morphism $\\Rightarrow$ (if both are schemes) scheme morphism",
-            "Homeomorphism $+$ isomorphism of sheaves $\\Rightarrow$ scheme morphism",
-            "Any continuous map between the underlying topological spaces extends to a scheme morphism"
+            "The ring homomorphisms are surjective.",
+            "If a function is $0$ at $f(x)$, its pullback is $0$ at $x$.",
+            "Closed points go to closed points.",
+            "The map of points is injective."
           ],
           "answer": 1,
-          "hint": "Local ring maps send maximal ideals into maximal ideals.",
-          "explain": "A morphism of ringed spaces is a continuous map plus a map $f^{\\#}\\colon\\mathcal{O}_Y\\to f_*\\mathcal{O}_X$. It is a morphism of locally ringed spaces iff additionally each stalk map $f^{\\#}_x$ is local. When source and target are schemes this is exactly the correct notion of scheme morphism."
+          "explain": "The homomorphisms of the stalks must be local.",
+          "hint": "What could go wrong between $f$ and $f^\\#$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The inclusion $\\mathbb Z\\to\\mathbb Q$ gives a morphism $\\operatorname{Spec}\\mathbb Q\\to\\operatorname{Spec}\\mathbb Z$. What is its image?",
+          "choices": [
+            "All of $\\operatorname{Spec}\\mathbb Z$",
+            "The point $(0)$",
+            "The empty set",
+            "The points $(p)$ for all primes $p$"
+          ],
+          "answer": 1,
+          "explain": "$\\mathbb Q$ has only the prime ideal $(0)$, and $(0)\\cap\\mathbb Z=(0)$. So a closed point can go to a point that is not closed.",
+          "hint": "Which prime ideals does $\\mathbb Q$ have?"
         }
       ]
     },
@@ -79,70 +83,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A morphism $i\\colon Z\\to X$ is a closed immersion iff:",
+          "q": "Which homomorphism gives a closed immersion?",
           "choices": [
-            "$i$ is injective on points",
-            "$i$ is a homeomorphism onto a closed subset of $X$ and $i^{\\#}\\colon \\mathcal{O}_X\\to i_{*}\\mathcal{O}_Z$ is surjective",
-            "$i$ is open and injective",
-            "$i$ is proper and finite"
+            "$K\\to K[x]$",
+            "$\\mathbb Z\\to\\mathbb Q$",
+            "$\\mathbb Z\\to\\mathbb Z[i]$",
+            "$\\mathbb Z\\to\\mathbb Z/6$"
           ],
-          "answer": 1,
-          "explain": "Closed immersion = topological closed inclusion + surjective map of structure sheaves. The kernel of $i^{\\#}$ is the ideal sheaf cutting out $Z$."
+          "answer": 3,
+          "explain": "It is surjective, with the kernel $(6)$. The others are not surjective."
         },
         {
           "type": "mcq",
-          "q": "Which ring map corresponds to the open immersion $D(f)\\hookrightarrow \\operatorname{Spec} A$?",
+          "q": "What is the image of $\\operatorname{Spec}K[x]_x\\to\\operatorname{Spec}K[x]$, where we allow the powers of $x$ as denominators?",
           "choices": [
-            "$A\\twoheadrightarrow A/(f)$ (quotient)",
-            "$A\\to A_f$ (localization at $f$)",
-            "$A\\hookrightarrow A[x]$ (polynomial ring)",
-            "$A\\to A\\otimes_{\\mathbb{Z}} A$ (tensor square)"
+            "The line without the point $x=0$",
+            "The whole line",
+            "Only the point $x=0$",
+            "The empty set"
           ],
-          "answer": 1,
-          "explain": "Open immersions onto a basic open come from localization: $A\\to A_f = A[1/f]$ inverts $f$, and primes of $A_f$ correspond exactly to primes of $A$ not containing $f$."
+          "answer": 0,
+          "explain": "It is the open set $D(x)$ of all prime ideals that do not contain $x$."
         },
         {
           "type": "numeric",
-          "q": "The closed subscheme $V((x^2))\\hookrightarrow \\operatorname{Spec} k[x]$ has the same underlying topological space as $V((x))$ (just the origin), but a different structure sheaf. What is $\\dim_k \\Gamma(V((x^2)),\\mathcal{O}) = \\dim_k k[x]/(x^2)$?",
-          "answer": 2,
+          "q": "Let $K$ be a field of characteristic $0$. What is the dimension of $K[x]/(f)$ for $f=x^2(x-1)^3$?",
+          "answer": 5,
           "tol": 0.000001,
-          "explain": "$k[x]/(x^2)$ has $k$-basis $\\{1,x\\}$, so dimension $2$. This is the 'fat point' / tangent direction attached to the origin — a non-reduced closed subscheme."
+          "explain": "The dimension is the degree of $f$, here $2+3$. The scheme has only two points."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $Z\\hookrightarrow X$ be a closed immersion with ideal sheaf $\\mathcal{I}$, and let $U\\hookrightarrow X$ be the complementary open immersion onto $X\\setminus Z$. Which sequence of $\\mathcal{O}_X$-modules is exact?",
+          "q": "How do the closed subschemes $V(x)$ and $V(x^2)$ of the line differ?",
           "choices": [
-            "$0\\to\\mathcal{O}_Z\\to\\mathcal{O}_X\\to j_*\\mathcal{O}_U\\to 0$",
-            "$0\\to\\mathcal{I}\\to\\mathcal{O}_X\\to i_*\\mathcal{O}_Z\\to 0$",
-            "$0\\to\\mathcal{O}_X\\to\\mathcal{I}\\to i_*\\mathcal{O}_Z\\to 0$",
-            "$0\\to i_*\\mathcal{O}_Z\\to\\mathcal{O}_X\\to\\mathcal{I}\\to 0$"
+            "They have different points.",
+            "One of them is open.",
+            "They have the same points, but different rings of functions.",
+            "They do not differ."
           ],
-          "answer": 1,
-          "hint": "The open complement has structure sheaf equal to $\\mathcal{O}_X$ restricted.",
-          "explain": "The ideal sheaf $\\mathcal{I}\\subset\\mathcal{O}_X$ is the kernel of $i^{\\#}\\colon\\mathcal{O}_X\\twoheadrightarrow i_*\\mathcal{O}_Z$, giving the short exact sequence $0\\to\\mathcal{I}\\to\\mathcal{O}_X\\to i_*\\mathcal{O}_Z\\to 0$. This is the fundamental way closed subschemes encode their 'thickness' via ideal sheaves."
-        },
-        {
-          "type": "mcq",
-          "q": "Which is a valid counterexample showing that open immersions need NOT be affine?",
-          "choices": [
-            "$D(f)\\hookrightarrow\\operatorname{Spec} A$ — this is always affine",
-            "The complement of a codimension-$2$ closed subvariety in $\\mathbb{A}^n_k$ for $n\\ge 2$ is an open immersion that is not affine when $n=2$ and the removed set is a point",
-            "Every open immersion of affine schemes is again affine",
-            "The open subscheme $\\mathbb{P}^1_k\\setminus\\{P\\}\\cong\\mathbb{A}^1_k$ — this is not affine"
-          ],
-          "answer": 1,
-          "hint": "The line $\\mathbb{A}^2 \\setminus \\{0\\}$ is not affine.",
-          "explain": "$\\mathbb{A}^2_k\\setminus\\{(0,0)\\}$ is an open subscheme of $\\mathbb{A}^2_k$ but is not affine: its global sections are still $k[x,y]$ (by Hartogs), yet it is not isomorphic to $\\operatorname{Spec} k[x,y]$ because it is not affine (the structure sheaf has the right global sections but the space is not affine by Serre's criterion)."
+          "answer": 2,
+          "explain": "Both are the point $0$. The rings are $K$ and $K[x]/(x^2)$.",
+          "hint": "Compare $K[x]/(x)$ with $K[x]/(x^2)$."
         },
         {
           "type": "numeric",
-          "q": "The $n$-th infinitesimal neighborhood of the origin in $\\mathbb{A}^1_k$ is $\\operatorname{Spec} k[x]/(x^n)$. What is $\\dim_k k[x]/(x^3)$?",
-          "answer": 3,
+          "q": "How many closed subschemes of $\\operatorname{Spec}\\mathbb Z$ have exactly the points $(2)$ and $(3)$ and a ring with at most $24$ elements?",
+          "answer": 4,
           "tol": 0.000001,
-          "hint": "Compute dimension as $n$ using the basis $1, x, \\ldots, x^{n-1}$.",
-          "explain": "$k[x]/(x^3)$ has $k$-basis $\\{1,x,x^2\\}$, dimension $3$. Generally the $n$-th infinitesimal neighborhood has $\\dim_k = n$."
+          "explain": "The rings are $\\mathbb Z/n$ with $n=2^a3^b$ and $a,b\\ge1$. The numbers up to $24$ are $6,12,18$ and $24$.",
+          "hint": "The rings are $\\mathbb Z/n$. Which $n$ have exactly the prime factors $2$ and $3$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which closed subscheme of $\\operatorname{Spec}\\mathbb Z$ is reduced?",
+          "choices": [
+            "$\\operatorname{Spec}\\mathbb Z/4$",
+            "$\\operatorname{Spec}\\mathbb Z/12$",
+            "$\\operatorname{Spec}\\mathbb Z/30$",
+            "$\\operatorname{Spec}\\mathbb Z/9$"
+          ],
+          "answer": 2,
+          "explain": "$30=2\\cdot3\\cdot5$ has no square factor, so no element of $\\mathbb Z/30$ except $0$ has a power that is $0$.",
+          "hint": "In which ring is there no nilpotent element except $0$?"
         }
       ]
     },
@@ -150,71 +154,71 @@
       "title": "Fiber products and base change",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In the category of affine schemes, the fiber product $\\operatorname{Spec} A \\times_{\\operatorname{Spec} R} \\operatorname{Spec} B$ is represented by which ring?",
-          "choices": [
-            "$A\\times B$ (direct product)",
-            "$A\\oplus_R B$ (direct sum as $R$-modules)",
-            "$A\\otimes_R B$ (tensor product over $R$)",
-            "$A/R \\cdot B/R$"
-          ],
-          "answer": 2,
-          "explain": "Fiber product is the categorical pullback; on affines it's dual to the pushout in rings, which is the tensor product: $\\operatorname{Spec} A\\times_{\\operatorname{Spec} R}\\operatorname{Spec} B = \\operatorname{Spec}(A\\otimes_R B)$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which property is preserved under arbitrary base change?",
-          "choices": [
-            "being a bijection on underlying topological spaces",
-            "being a closed immersion",
-            "being surjective on closed points of a specific field",
-            "having exactly one point in every fiber"
-          ],
-          "answer": 1,
-          "explain": "Closed immersions are preserved by base change: if $Z\\hookrightarrow X$ is closed and $X'\\to X$ any morphism, then $Z\\times_X X'\\hookrightarrow X'$ is again a closed immersion. Topological bijectivity and point-count in fibers are not stable under base change."
-        },
-        {
           "type": "numeric",
-          "q": "As a $\\mathbb{Q}$-vector space, what is the dimension of $\\mathbb{Q}(\\sqrt{2})\\otimes_{\\mathbb{Q}} \\mathbb{Q}(\\sqrt{2})$?",
-          "answer": 4,
+          "q": "$X$ has $4$ points over $s$ and $1$ point over $s'$. $Y$ has $2$ points over $s$ and $3$ points over $s'$. For finite sets, how many points does $X\\times_SY$ have, if $S=\\{s,s'\\}$?",
+          "answer": 11,
           "tol": 0.000001,
-          "explain": "$\\mathbb{Q}(\\sqrt 2)$ has $\\mathbb{Q}$-dimension $2$, so the tensor product has dimension $2\\cdot 2 = 4$. Geometrically, $\\operatorname{Spec}\\mathbb{Q}(\\sqrt 2)\\times_{\\operatorname{Spec}\\mathbb{Q}}\\operatorname{Spec}\\mathbb{Q}(\\sqrt 2)$ is $4$-dimensional over $\\mathbb{Q}$ and splits as two points over $\\mathbb{Q}(\\sqrt 2)$."
+          "explain": "$4\\cdot2+1\\cdot3=11$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the fiber product of $\\operatorname{Spec}A$ and $\\operatorname{Spec}B$ over $\\operatorname{Spec}R$?",
+          "choices": [
+            "$\\operatorname{Spec}(A\\otimes_RB)$",
+            "$\\operatorname{Spec}(A\\cap B)$",
+            "$\\operatorname{Spec}(A\\times B)$",
+            "$\\operatorname{Spec}(A\\oplus R\\oplus B)$"
+          ],
+          "answer": 0,
+          "explain": "A homomorphism from $A\\otimes_RB$ is a pair of homomorphisms from $A$ and $B$ that agree on $R$."
+        },
+        {
+          "type": "mcq",
+          "q": "$X$ and $Y$ are closed subschemes of $S$. What is $X\\times_SY$?",
+          "choices": [
+            "Always empty",
+            "Their union",
+            "The complement of $X$",
+            "Their intersection"
+          ],
+          "answer": 3,
+          "explain": "In rings $A/I\\otimes_AA/J=A/(I+J)$, and this belongs to the points in both of them."
         }
       ],
       "hard": [
         {
+          "type": "numeric",
+          "q": "How many points does $\\operatorname{Spec}(\\mathbb C\\otimes_{\\mathbb R}\\mathbb C)$ have?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\mathbb C\\otimes_{\\mathbb R}\\mathbb C=\\mathbb C[x]/(x^2+1)\\cong\\mathbb C\\times\\mathbb C$.",
+          "hint": "Write the first $\\mathbb C$ as $\\mathbb R[x]/(x^2+1)$."
+        },
+        {
           "type": "mcq",
-          "q": "Compute $\\mathbb{F}_p\\otimes_{\\mathbb{Z}}\\mathbb{F}_p$ as a ring. Which option is correct?",
+          "q": "What is $\\mathbb Z/4\\otimes_{\\mathbb Z}\\mathbb Z/6$?",
           "choices": [
-            "$\\mathbb{F}_p\\otimes_{\\mathbb{Z}}\\mathbb{F}_p\\cong\\mathbb{F}_{p^2}$",
-            "$\\mathbb{F}_p\\otimes_{\\mathbb{Z}}\\mathbb{F}_p\\cong\\mathbb{F}_p$",
-            "$\\mathbb{F}_p\\otimes_{\\mathbb{Z}}\\mathbb{F}_p\\cong\\mathbb{Z}/p^2\\mathbb{Z}$",
-            "$\\mathbb{F}_p\\otimes_{\\mathbb{Z}}\\mathbb{F}_p\\cong 0$"
+            "$\\mathbb Z/24$",
+            "$\\mathbb Z/2$",
+            "$\\mathbb Z/12$",
+            "$0$"
           ],
           "answer": 1,
-          "hint": "The tensor product over $\\mathbb{Z}$ of $\\mathbb{F}_p$ with itself is $\\mathbb{F}_p$.",
-          "explain": "$\\mathbb{Z}/p\\mathbb{Z}\\otimes_{\\mathbb{Z}}\\mathbb{Z}/p\\mathbb{Z}\\cong\\mathbb{Z}/p\\mathbb{Z}$ because $\\mathbb{Z}/p\\otimes_{\\mathbb{Z}}\\mathbb{Z}/p\\cong\\mathbb{Z}/\\gcd(p,p)\\mathbb{Z}=\\mathbb{Z}/p\\mathbb{Z}=\\mathbb{F}_p$. Geometrically, $\\operatorname{Spec}\\mathbb{F}_p\\times_{\\operatorname{Spec}\\mathbb{Z}}\\operatorname{Spec}\\mathbb{F}_p=\\operatorname{Spec}\\mathbb{F}_p$: both copies lie over the same closed point $(p)\\in\\operatorname{Spec}\\mathbb{Z}$."
-        },
-        {
-          "type": "numeric",
-          "q": "The fiber product $\\operatorname{Spec}\\mathbb{C}\\times_{\\operatorname{Spec}\\mathbb{R}}\\operatorname{Spec}\\mathbb{C}$ corresponds to $\\mathbb{C}\\otimes_{\\mathbb{R}}\\mathbb{C}$. As a $\\mathbb{C}$-algebra this splits as $\\mathbb{C}\\times\\mathbb{C}$ (two points). What is $\\dim_{\\mathbb{R}}(\\mathbb{C}\\otimes_{\\mathbb{R}}\\mathbb{C})$?",
-          "answer": 4,
-          "tol": 0.000001,
-          "hint": "Compute $\\mathbb{C} \\otimes_\\mathbb{R} \\mathbb{C}$ as $\\mathbb{C}[x]/(x^2+1)$.",
-          "explain": "$\\mathbb{C}\\cong\\mathbb{R}[x]/(x^2+1)$, so $\\mathbb{C}\\otimes_{\\mathbb{R}}\\mathbb{C}\\cong\\mathbb{C}[x]/(x^2+1)\\cong\\mathbb{C}[x]/(x-i)(x+i)\\cong\\mathbb{C}\\times\\mathbb{C}$, which has $\\mathbb{R}$-dimension $4$. The base-change from $\\mathbb{R}$ to $\\mathbb{C}$ splits the single $\\mathbb{R}$-point of $\\operatorname{Spec}\\mathbb{C}$ into two $\\mathbb{C}$-conjugate points."
+          "explain": "It is $\\mathbb Z/(4,6)=\\mathbb Z/2$. The two closed subschemes of $\\operatorname{Spec}\\mathbb Z$ meet only in the point $(2)$.",
+          "hint": "Which ideal do $4$ and $6$ generate?"
         },
         {
           "type": "mcq",
-          "q": "The universal property of the fiber product $X\\times_S Y$ says: morphisms $T\\to X\\times_S Y$ correspond bijectively to pairs $(f\\colon T\\to X,\\ g\\colon T\\to Y)$ satisfying which condition?",
+          "q": "The lines with the coordinates $x$ and $y$ go to the line with the coordinate $s$ by $s=x^2$ and $s=y^3$. What is their fiber product?",
           "choices": [
-            "No condition — any pair works",
-            "$f$ and $g$ must both be closed immersions",
-            "The compositions $T\\to X\\to S$ and $T\\to Y\\to S$ agree",
-            "$f=g$ as morphisms"
+            "The plane",
+            "The curve $x^2=y^3$",
+            "One point",
+            "The curve $x=y$"
           ],
-          "answer": 2,
-          "hint": "Yoneda applied to the fiber product gives the universal property.",
-          "explain": "The fiber product is a categorical pullback: $T$-points are pairs $(f,g)$ such that $p_X\\circ f = p_Y\\circ g\\colon T\\to S$ (both map to the same point over $S$). This is the defining commutativity of the pullback square."
+          "answer": 1,
+          "explain": "$K[x]\\otimes_{K[s]}K[y]=K[x,y]/(x^2-y^3)$. It has a cusp, although both lines are smooth.",
+          "hint": "Which equation says that the images are equal?"
         }
       ]
     },
@@ -223,65 +227,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a morphism $f\\colon X\\to Y$ and a point $y\\in Y$ with residue field $\\kappa(y)$, the scheme-theoretic fiber $X_y$ is defined as:",
+          "q": "What is the fiber of the family $x^2=ty$ over $t=0$?",
           "choices": [
-            "$f^{-1}(y)$ with the subspace topology only",
-            "$X\\times_Y \\operatorname{Spec}\\kappa(y)$",
-            "$X\\sqcup \\operatorname{Spec}\\kappa(y)$",
-            "$\\operatorname{Spec}(\\mathcal{O}_{Y,y}/\\mathfrak{m}_y)$"
+            "The empty scheme",
+            "The whole plane",
+            "Two lines that cross",
+            "A line that is counted twice"
           ],
-          "answer": 1,
-          "explain": "The scheme-theoretic fiber is the base change $X\\times_Y \\operatorname{Spec}\\kappa(y)$. Its underlying topological space is $f^{-1}(y)$, but the scheme structure records multiplicities and nilpotents."
+          "answer": 3,
+          "explain": "The ring is $K[x,y]/(x^2)$. Its points form the line $x=0$, but $x$ is a nilpotent function that is not $0$."
         },
         {
           "type": "numeric",
-          "q": "Consider $f\\colon \\operatorname{Spec}\\mathbb{Z}[x]/(x^2-5)\\to \\operatorname{Spec}\\mathbb{Z}$. How many (geometric, i.e. over $\\overline{\\mathbb{F}_p}$) points does the fiber above the closed point $(5)\\in\\operatorname{Spec}\\mathbb{Z}$ have, counted without multiplicity?",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "The fiber over $(5)$ is $\\operatorname{Spec}\\mathbb{F}_5[x]/(x^2)$, a single point with a nilpotent — ramified. Topologically the fiber has $1$ point; scheme-theoretically its length is $2$."
-        },
-        {
-          "type": "numeric",
-          "q": "For the same family $f\\colon \\operatorname{Spec}\\mathbb{Z}[x]/(x^2-5)\\to \\operatorname{Spec}\\mathbb{Z}$, how many geometric points does the fiber over $(11)$ have? (Hint: is $5$ a square mod $11$? Check $4^2=16\\equiv 5$.)",
+          "q": "The morphism $\\operatorname{Spec}\\mathbb Z[x]\\to\\operatorname{Spec}\\mathbb Z[a]$ is given by $a=x^2$. How many points does the fiber over $p=7$, $a=2$ have?",
           "answer": 2,
           "tol": 0.000001,
-          "explain": "Since $5\\equiv 4^2\\pmod{11}$, the polynomial $x^2-5$ factors as $(x-4)(x+4)$ over $\\mathbb{F}_{11}$, so the fiber is $\\operatorname{Spec}\\mathbb{F}_{11}[x]/(x-4)(x+4)$, which has $2$ reduced points. The prime $11$ splits in $\\mathbb{Z}[\\sqrt 5]$."
+          "explain": "$3^2=9=2$ modulo $7$, so $x=3$ and $x=4$ are the two solutions."
+        },
+        {
+          "type": "mcq",
+          "q": "Over $\\mathbb Q$ the map $s=x^2$ has the fiber $\\operatorname{Spec}\\mathbb Q(\\sqrt3)$ over $s=3$. What is the geometric fiber?",
+          "choices": [
+            "Two points",
+            "No point",
+            "One point",
+            "Three points"
+          ],
+          "answer": 0,
+          "explain": "Over $\\overline{\\mathbb Q}$ the equation $x^2=3$ has two different solutions."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "For $f\\colon\\operatorname{Spec}\\mathbb{Z}[x]/(x^2-5)\\to\\operatorname{Spec}\\mathbb{Z}$, the fiber over the generic point $(0)$ is $\\operatorname{Spec}\\mathbb{Q}(\\sqrt{5})$. What is the correct sequence of fiber types as the prime $p$ varies?",
+          "q": "Why is the family $tx=0$ over the line with the coordinate $t$ not flat?",
           "choices": [
-            "All fibers are two distinct geometric points",
-            "The fiber over $p=5$ is a single point of multiplicity $2$ (ramified); over a prime $p$ with $5$ a non-square mod $p$ it is a single closed point (inert); over a prime $p$ with $5$ a square mod $p$ it is two distinct points (split)",
-            "The fiber is always a single geometric point for all primes",
-            "The fiber has three points for inert primes and two points for split primes"
+            "Its fiber over $0$ is empty.",
+            "All its fibers are lines.",
+            "$t$ kills the element $x\\ne0$ of the ring.",
+            "The ring is not finitely generated."
           ],
-          "answer": 1,
-          "hint": "At the generic point, tensor with $\\mathbb{Q}$; it splits if $5$ is a square.",
-          "explain": "The three behaviors of a prime in a quadratic extension $\\mathbb{Z}[\\sqrt{5}]$: ramified ($p=5$, fiber is a fat point of length $2$), inert (the Legendre symbol $(5/p)=-1$, fiber is a single point with residue field $\\mathbb{F}_{p^2}$), or split ($(5/p)=1$, fiber is two reduced $\\mathbb{F}_p$-points)."
+          "answer": 2,
+          "explain": "In $K[t,x,y]/(tx)$ we have $t\\cdot x=0$, but $x\\ne0$. The fiber over $0$ is larger than the others.",
+          "hint": "Which element of the ring is killed by a polynomial in $t$?"
         },
         {
           "type": "numeric",
-          "q": "The fiber of $f\\colon\\operatorname{Spec}\\mathbb{Z}[x]/(x^2+1)\\to\\operatorname{Spec}\\mathbb{Z}$ over the inert prime $(3)$ (since $-1$ is not a square mod $3$) is $\\operatorname{Spec}\\mathbb{F}_9$. What is $\\dim_{\\mathbb{F}_3}\\mathbb{F}_9$?",
-          "answer": 2,
+          "q": "In the family $\\operatorname{Spec}\\mathbb Z[x]\\to\\operatorname{Spec}\\mathbb Z[a]$ with $a=x^2$, how many elements does the ring of the fiber over $p=3$, $a=2$ have?",
+          "answer": 9,
           "tol": 0.000001,
-          "hint": "At $(3)$: $\\mathbb{F}_3[x]/(x^2+1)$ is the field $\\mathbb{F}_9$.",
-          "explain": "$\\mathbb{F}_9=\\mathbb{F}_{3^2}$ is a degree-$2$ extension of $\\mathbb{F}_3$, so $\\dim_{\\mathbb{F}_3}\\mathbb{F}_9=2$. Inert primes give irreducible fibers whose residue field is a degree-$2$ extension of $\\mathbb{F}_p$."
+          "explain": "$\\mathbb F_3[x]/(x^2-2)$ has the dimension $2$ over $\\mathbb F_3$. Since $2$ is no square modulo $3$, it is the field with $9$ elements.",
+          "hint": "What is the dimension of $\\mathbb F_3[x]/(x^2-2)$ over $\\mathbb F_3$?"
         },
         {
           "type": "mcq",
-          "q": "A morphism $f\\colon X\\to Y$ has geometrically connected fibers if $X_y\\times_{\\kappa(y)}\\overline{\\kappa(y)}$ is connected for every $y\\in Y$. Which is a counterexample where fibers are connected but NOT geometrically connected?",
+          "q": "Over which points $t$ is the fiber of $xy=t$ smooth?",
           "choices": [
-            "$\\mathbb{A}^1_{\\mathbb{R}}\\to\\operatorname{Spec}\\mathbb{R}$ — the fiber over the unique point is $\\mathbb{A}^1_{\\mathbb{R}}$, which is geometrically connected",
-            "$\\operatorname{Spec}\\mathbb{Q}(\\sqrt{2})\\to\\operatorname{Spec}\\mathbb{Q}$ — the fiber is one point over $\\mathbb{Q}$, but after base change to $\\overline{\\mathbb{Q}}$ it becomes two points",
-            "$\\mathbb{P}^1_{\\mathbb{Q}}\\to\\operatorname{Spec}\\mathbb{Q}$ — the fiber is $\\mathbb{P}^1_{\\mathbb{Q}}$, which is geometrically connected",
-            "$\\operatorname{Spec}\\mathbb{Q}\\to\\operatorname{Spec}\\mathbb{Q}$ — the fiber is a single point, trivially geometrically connected"
+            "Only over $t=0$",
+            "Over all $t$",
+            "Over all $t\\ne0$",
+            "Over no $t$"
           ],
-          "answer": 1,
-          "hint": "Base change to the algebraic closure to test geometric connectedness.",
-          "explain": "$\\operatorname{Spec}\\mathbb{Q}(\\sqrt 2)\\to\\operatorname{Spec}\\mathbb{Q}$ has a single-point fiber (connected) but $\\mathbb{Q}(\\sqrt 2)\\otimes_{\\mathbb{Q}}\\overline{\\mathbb{Q}}\\cong\\overline{\\mathbb{Q}}\\times\\overline{\\mathbb{Q}}$, which has two connected components. Thus the fiber is connected but not geometrically connected."
+          "answer": 2,
+          "explain": "Both derivatives $y$ and $x$ are $0$ only at $(0,0)$, and this point lies on the fiber only for $t=0$.",
+          "hint": "Where are both derivatives of $xy-t$ equal to $0$?"
         }
       ]
     },
@@ -290,75 +299,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A morphism $f\\colon X\\to S$ is separated iff the diagonal $\\Delta_f\\colon X\\to X\\times_S X$ is:",
+          "q": "Which of these schemes is not separated over $K$?",
           "choices": [
-            "an open immersion",
-            "a closed immersion",
-            "surjective",
-            "an isomorphism"
+            "The line with two origins",
+            "The projective line",
+            "The line",
+            "The plane"
           ],
-          "answer": 1,
-          "explain": "Separatedness = closed diagonal. This is the scheme-theoretic analog of Hausdorff, where in topology the diagonal is closed iff limits are unique."
+          "answer": 0,
+          "explain": "The arc $t\\mapsto t$ has two limits for $t\\to0$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following schemes over $\\operatorname{Spec} k$ fails to be separated?",
+          "q": "Which of these schemes is proper over $K$?",
           "choices": [
-            "$\\mathbb{A}^1_k$",
-            "$\\mathbb{P}^1_k$",
-            "the affine line with doubled origin (two copies of $\\mathbb{A}^1_k$ glued along $\\mathbb{A}^1_k\\setminus\\{0\\}$)",
-            "$\\operatorname{Spec} k[x,y]/(xy)$"
+            "The plane",
+            "The line",
+            "The line without $0$",
+            "The projective plane"
           ],
-          "answer": 2,
-          "explain": "The line with doubled origin is the canonical non-separated scheme: both origins are limits of the same punctured line, so the diagonal of the structure map is not closed. All other options are separated."
+          "answer": 3,
+          "explain": "Projective schemes are proper. In the other three there are arcs without a limit."
         },
         {
           "type": "mcq",
-          "q": "Which of these morphisms is proper?",
+          "q": "When is a morphism $X\\to S$ separated, by definition?",
           "choices": [
-            "$\\mathbb{A}^n_k\\to \\operatorname{Spec} k$",
-            "$\\mathbb{P}^n_k\\to \\operatorname{Spec} k$",
-            "$\\mathbb{G}_m = \\operatorname{Spec} k[x,x^{-1}]\\to \\operatorname{Spec} k$",
-            "a non-closed open immersion"
+            "If all its fibers are finite",
+            "If the diagonal $X\\to X\\times_SX$ is a closed immersion",
+            "If $X$ is affine",
+            "If the image of each closed set is closed"
           ],
           "answer": 1,
-          "explain": "Projective space is the prototype proper morphism over a field. Affine space fails the valuative criterion (a $K$-point like $1/t\\in\\mathbb{A}^1_K$ does not extend to the DVR), as does $\\mathbb{G}_m$."
+          "explain": "This is the analogue of the Hausdorff property."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The valuative criterion for properness states: $f\\colon X\\to S$ is proper (separated + finite type + universally closed) iff for every DVR $R$ with fraction field $K$, every commutative square $\\operatorname{Spec} K\\to X$, $\\operatorname{Spec} R\\to S$ has a unique filling $\\operatorname{Spec} R\\to X$. Which example demonstrates that $\\mathbb{A}^1_k\\to\\operatorname{Spec} k$ fails this criterion?",
+          "q": "How does the hyperbola $xy=1$ show that the line is not proper over $K$?",
           "choices": [
-            "The $K$-point $\\operatorname{Spec} K\\to\\mathbb{A}^1_k$ given by $t\\mapsto 0$ does not extend over $R=k[[t]]$",
-            "The $K$-point $\\operatorname{Spec} K\\to\\mathbb{A}^1_k$ given by $x=1/t$ does not extend over $R=k[[t]]$ since $1/t\\notin k[[t]]$",
-            "$\\mathbb{A}^1_k$ is not of finite type over $k$",
-            "Every DVR filling exists but is not unique"
+            "It is not closed in the plane.",
+            "It is closed in the plane, but its projection to an axis is not closed.",
+            "Its projection to an axis is a point.",
+            "It has two branches."
           ],
           "answer": 1,
-          "hint": "Existence first, then uniqueness of the extension.",
-          "explain": "The $K$-rational point $x=1/t\\in K=k((t))$ gives a map $\\operatorname{Spec} K\\to\\mathbb{A}^1_k$. To extend to $R=k[[t]]$ we would need $1/t\\in k[[t]]$, which is false since $1/t$ has a pole. So no filling exists, and $\\mathbb{A}^1_k\\to\\operatorname{Spec} k$ is not proper."
+          "explain": "The projection of the plane to the axis is a base change of the line over $K$. The image of the hyperbola is the axis without $0$.",
+          "hint": "What is the image of the hyperbola under $(x,y)\\mapsto x$?"
         },
         {
           "type": "mcq",
-          "q": "Which is the correct order of logical implications in the proof that a composition of proper morphisms is proper?",
+          "q": "Why is the diagonal of $\\operatorname{Spec}A\\to\\operatorname{Spec}R$ a closed immersion?",
           "choices": [
-            "Universally closed is stable under composition $\\Rightarrow$ separated is stable under composition $\\Rightarrow$ finite type is stable under composition $\\Rightarrow$ proper is stable",
-            "Finite type is stable under composition (straightforward), separated is stable (diagonal factors through $X\\times_S X\\times_S Y$), universally closed is stable (closed maps compose) $\\Rightarrow$ all three conditions compose $\\Rightarrow$ proper composes",
-            "Proper morphisms compose only when the base is Noetherian",
-            "Properness is not stable under composition in general"
+            "Because $A$ is an integral domain",
+            "Because $R\\to A$ is injective",
+            "Because $A\\otimes_RA$ is a field",
+            "Because $a\\otimes b\\mapsto ab$ is a surjective homomorphism $A\\otimes_RA\\to A$"
           ],
-          "answer": 1,
-          "hint": "Composition of closed immersions with proper base changes stays proper.",
-          "explain": "Each defining condition of properness (finite type, separated, universally closed) is stable under composition. Finite type: $\\mathcal{O}$-algebras of finite type compose. Separated: the diagonal of the composition factors through a closed immersion. Universally closed: if $f$ and $g$ are universally closed then so is $g\\circ f$ (closed sets map to closed sets through each step)."
+          "answer": 3,
+          "explain": "Every $a\\in A$ is the image of $a\\otimes1$.",
+          "hint": "Which ring homomorphism belongs to the diagonal?"
         },
         {
-          "type": "numeric",
-          "q": "The diagonal $\\Delta\\colon\\mathbb{P}^1_k\\to\\mathbb{P}^1_k\\times_k\\mathbb{P}^1_k$ is a closed immersion. The image of $\\Delta$ is the diagonal divisor in the surface $\\mathbb{P}^1\\times\\mathbb{P}^1$. What is the self-intersection number $\\Delta\\cdot\\Delta$ on $\\mathbb{P}^1\\times\\mathbb{P}^1$? (Hint: use $\\Delta^2=\\deg(T_{\\mathbb{P}^1})=\\chi(\\mathbb{P}^1)$.)",
-          "answer": 2,
-          "tol": 0.000001,
-          "hint": "Diagonal image is the anti-diagonal-complement inside $\\mathbb{P}^1 \\times \\mathbb{P}^1$.",
-          "explain": "The self-intersection of the diagonal equals the degree of the tangent bundle $T_{\\mathbb{P}^1}$, which equals $\\chi(\\mathbb{P}^1)=2$ (by Euler characteristic, $\\chi(\\mathbb{P}^1)=2$ since $\\mathbb{P}^1\\cong S^2$). Alternatively, $T_{\\mathbb{P}^1}\\cong\\mathcal{O}(2)$ has degree $2$."
+          "type": "mcq",
+          "q": "What is the limit of the arc $[t^2:t^3:t^5]$ in the projective plane for $t\\to0$?",
+          "choices": [
+            "$[1:0:0]$",
+            "$[0:0:1]$",
+            "$[1:1:1]$",
+            "There is no limit."
+          ],
+          "answer": 0,
+          "explain": "$[t^2:t^3:t^5]=[1:t:t^3]$, and for $t=0$ this is $[1:0:0]$.",
+          "hint": "Divide all coordinates by the same power of $t$."
         }
       ]
     }

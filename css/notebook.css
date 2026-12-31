@@ -356,8 +356,15 @@ input[type="range"]:focus-visible::-moz-range-thumb {
 }
 
 /* Touch devices need a larger tap target — WCAG 2.5.5 minimum is 24×24,
- * Apple HIG / Material both call for 44×44. Bump thumb on coarse pointers. */
+ * Apple HIG / Material both call for 44×44. Bump thumb on coarse pointers, and
+ * make the input itself 32px tall so a finger beside the 4px track still lands
+ * on it; the track is then painted along the middle. */
 @media (pointer: coarse) {
+  input[type="range"] {
+    height: 32px;
+    margin: 0;
+    background: linear-gradient(color-mix(in srgb, var(--line) 80%, transparent) 0 0) center / 100% 4px no-repeat;
+  }
   input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; }
   input[type="range"]::-moz-range-thumb     { width: 22px; height: 22px; }
 }

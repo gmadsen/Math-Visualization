@@ -6,34 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A 4-vector $v$ at a point of spacetime satisfies $g(v,v)<0$ in signature $(-,+,+,+)$. What is $v$?",
+          "q": "Why do people float in a space station?",
           "choices": [
-            "Spacelike",
-            "Lightlike (null)",
-            "Timelike",
-            "Undefined — the metric must be positive-definite"
+            "The pull of the earth is $0$ there.",
+            "The air in the station carries them.",
+            "The station and the people fall in the same way.",
+            "The moon pulls them up."
           ],
           "answer": 2,
-          "explain": "In signature $(-,+,+,+)$ a vector with $g(v,v)<0$ is timelike. Spacelike vectors satisfy $g(v,v)>0$ and lightlike vectors satisfy $g(v,v)=0$."
-        },
-        {
-          "type": "numeric",
-          "q": "In Minkowski space with metric $\\eta=\\mathrm{diag}(-1,1,1,1)$, compute $\\eta(v,v)$ for $v=(2,1,1,1)$.",
-          "answer": -1,
-          "tol": 0.000001,
-          "explain": "$\\eta(v,v)=-(2)^2+1+1+1=-4+3=-1$. The vector is timelike."
+          "explain": "The pull at this height is about nine tenths of the pull on the ground."
         },
         {
           "type": "mcq",
-          "q": "Why must spacetime be Lorentzian rather than Riemannian?",
+          "q": "Which path does a body follow, if only gravity acts on it?",
           "choices": [
-            "Because Riemannian metrics cannot be defined on 4-manifolds",
-            "Because a positive-definite metric has no light cones and no causal structure",
-            "Because Riemannian curvature is always zero",
-            "Because Einstein's equations require Euclidean signature"
+            "A geodesic of the metric",
+            "A circle",
+            "A path with $d\\tau=0$",
+            "A path that is at rest in all coordinates"
+          ],
+          "answer": 0,
+          "explain": "The pull is no force any more. It is part of the metric."
+        },
+        {
+          "type": "mcq",
+          "q": "What cannot be hidden by a laboratory that falls?",
+          "choices": [
+            "The pull at the place of the laboratory",
+            "The velocity of the laboratory",
+            "The height of the laboratory",
+            "The difference of the pull at two places"
+          ],
+          "answer": 3,
+          "explain": "This is the tide. It is measured by the curvature."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A ball falls beside another one. They are $10$ m apart and fall to the centre of the earth, which is $6400$ km away. After they have fallen $64$ km, by how many centimetres have they come nearer?",
+          "answer": 10,
+          "tol": 0.2,
+          "explain": "The two lines meet at the centre. The distance to the centre has become smaller by $\\frac1{100}$, so their distance has too: $10$ cm.",
+          "hint": "Draw the triangle with the centre of the earth."
+        },
+        {
+          "type": "mcq",
+          "q": "Two clocks stand on the ground floor and on the top of a tower. Which one shows more time after a year?",
+          "choices": [
+            "The lower one",
+            "The upper one",
+            "They show the same.",
+            "It depends on the season."
           ],
           "answer": 1,
-          "explain": "A Riemannian (positive-definite) metric makes every nonzero vector spacelike, so there is no notion of timelike worldline, light cone, or causality. The indefinite signature $(-,+,+,+)$ is what makes spacetime physical."
+          "explain": "$d\\tau=(1+\\phi)\\,dt$, and the potential $\\phi$ is larger at the top.",
+          "hint": "Where is $\\phi$ larger?"
+        },
+        {
+          "type": "mcq",
+          "q": "In some coordinates all $\\Gamma^i_{jk}$ are $0$ at one event. What do we know about the curvature there?",
+          "choices": [
+            "It is $0$.",
+            "Nothing, because this is possible at every event.",
+            "It is infinite.",
+            "It is constant near the event."
+          ],
+          "answer": 1,
+          "explain": "The curvature also contains derivatives of the $\\Gamma^i_{jk}$, and these need not be $0$.",
+          "hint": "What does the theorem say about every event?"
         }
       ]
     },
@@ -42,34 +83,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What does the Einstein tensor $G_{\\mu\\nu}=R_{\\mu\\nu}-\\tfrac12 g_{\\mu\\nu}R$ satisfy identically?",
+          "q": "A cloud of balls falls in empty space. What happens to its volume at first?",
           "choices": [
-            "$G_{\\mu\\nu}=0$",
-            "$\\nabla^\\mu G_{\\mu\\nu}=0$ (contracted Bianchi)",
-            "$G_{\\mu\\nu}=g_{\\mu\\nu}$",
-            "$G_{\\mu\\nu}$ is symmetric only on a Kähler manifold"
+            "It stays the same, but its form may change.",
+            "It gets smaller.",
+            "It gets larger.",
+            "Its volume and its form stay the same."
           ],
-          "answer": 1,
-          "explain": "The contracted second Bianchi identity gives $\\nabla^\\mu G_{\\mu\\nu}=0$. This automatically enforces conservation $\\nabla^\\mu T_{\\mu\\nu}=0$ on the matter side."
-        },
-        {
-          "type": "mcq",
-          "q": "In vacuum with $\\Lambda=0$, the Einstein equations reduce to:",
-          "choices": [
-            "$R=0$ (scalar curvature vanishes)",
-            "$R_{\\mu\\nu\\rho\\sigma}=0$ (flat spacetime)",
-            "$R_{\\mu\\nu}=0$ (Ricci-flat)",
-            "$g_{\\mu\\nu}=\\eta_{\\mu\\nu}$"
-          ],
-          "answer": 2,
-          "explain": "Tracing $G_{\\mu\\nu}=0$ gives $R=0$, hence $R_{\\mu\\nu}=0$. Vacuum spacetimes are Ricci-flat but generally not Riemann-flat — Schwarzschild and Kerr are nontrivial Ricci-flat solutions."
+          "answer": 0,
+          "explain": "The sum of the three strengths is $0$."
         },
         {
           "type": "numeric",
-          "q": "How many algebraically independent components does the symmetric tensor $g_{\\mu\\nu}$ have on a 4-dimensional spacetime?",
-          "answer": 10,
-          "tol": 0.5,
-          "explain": "A symmetric $4\\times4$ matrix has $4(4+1)/2=10$ independent components. Diffeomorphism gauge freedom subtracts 4 and the 4 ADM constraints (Hamiltonian + 3 momentum) subtract another 4, leaving $10-4-4=2$ physical propagating degrees of freedom — the two transverse-traceless gravitational-wave polarizations $h_+,h_\\times$."
+          "q": "In empty space a cloud has the strengths $-1$ in width and $-3$ in depth. What is the strength in height?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The sum must be $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "The equation $R_{ij}=0$ holds in empty space. Is space flat there?",
+          "choices": [
+            "Yes, always.",
+            "Yes, if there is no light.",
+            "No, it is never flat.",
+            "Not always. The tide can still be there."
+          ],
+          "answer": 3,
+          "explain": "Only ten of the twenty numbers of the curvature must be $0$. Outside the earth there is a tide."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Light has the pressure $p=\\frac\\rho3$ in all directions. How does it pull, compared with matter without pressure and with the same energy?",
+          "choices": [
+            "Twice as much",
+            "Not at all",
+            "The same",
+            "Three times as much"
+          ],
+          "answer": 0,
+          "explain": "$\\rho+3p=2\\rho$. For matter without pressure it is $\\rho$.",
+          "hint": "Compute $\\rho+3p$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the trace of the equation of Einstein give in empty space?",
+          "choices": [
+            "$R=4$",
+            "$R=8\\pi G$",
+            "$R=0$",
+            "Nothing about $R$"
+          ],
+          "answer": 2,
+          "explain": "$R-2R=0$. So the equation is $R_{ij}=0$.",
+          "hint": "The trace of $g_{ij}$ is $4$, and $T=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $R_{ij}=8\\pi G\\,T_{ij}$ not the right equation?",
+          "choices": [
+            "It would have no solutions in empty space.",
+            "$R_{ij}$ is not symmetric.",
+            "Energy and momentum are conserved, but the divergence of $R_{ij}$ is not $0$ in general.",
+            "It has too many unknown functions."
+          ],
+          "answer": 2,
+          "explain": "With $-\\frac12R\\,g_{ij}$ the divergence is $0$ in every spacetime.",
+          "hint": "What must hold for the divergence of $T_{ij}$?"
         }
       ]
     },
@@ -78,34 +160,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "At what radius $r$ (in units of $M$) does the Schwarzschild event horizon sit?",
-          "answer": 2,
+          "q": "A clock rests at $r=\\frac83M$. How much time does it show, while a clock far away shows $1$ hour? (In hours)",
+          "answer": 0.5,
           "tol": 0.000001,
-          "explain": "The metric component $g_{tt}=-(1-2M/r)$ vanishes at $r=2M$. This is the event horizon — a coordinate singularity, not a curvature singularity."
+          "explain": "$1-\\frac{2M}r=1-\\frac34=\\frac14$, and the root is $\\frac12$."
         },
         {
           "type": "mcq",
-          "q": "Which curvature invariant shows that $r=0$ in Schwarzschild is a genuine singularity?",
+          "q": "What is wrong with the metric of Schwarzschild at $r=2M$?",
           "choices": [
-            "$R=0$",
-            "$R_{\\mu\\nu}=0$",
-            "$R_{\\mu\\nu\\rho\\sigma}R^{\\mu\\nu\\rho\\sigma}=48 M^2/r^6$",
-            "The metric determinant"
-          ],
-          "answer": 2,
-          "explain": "The Kretschmann scalar $K=R_{\\mu\\nu\\rho\\sigma}R^{\\mu\\nu\\rho\\sigma}=48 M^2/r^6$ blows up as $r\\to 0$ but is finite at $r=2M$. This is coordinate-invariant, so $r=0$ is a true curvature singularity while $r=2M$ is just a chart artefact."
-        },
-        {
-          "type": "mcq",
-          "q": "Birkhoff's theorem states that:",
-          "choices": [
-            "Every spherically symmetric vacuum solution is static and equal to Schwarzschild",
-            "Schwarzschild is the unique stationary axisymmetric solution",
-            "Black holes have no hair beyond mass, charge, angular momentum",
-            "Gravitational waves carry no energy"
+            "The coordinate $t$ is not suitable there.",
+            "The curvature is infinite there.",
+            "The equation of Einstein fails there.",
+            "The mass is there."
           ],
           "answer": 0,
-          "explain": "Birkhoff's theorem: any spherically symmetric vacuum solution of Einstein's equations is static, asymptotically flat, and isometric to Schwarzschild. There is no monopole gravitational radiation."
+          "explain": "With $v$ in place of $t$ the formula has no gap there. The tide is finite."
+        },
+        {
+          "type": "mcq",
+          "q": "A ship is inside the horizon. What can a stronger engine do?",
+          "choices": [
+            "Bring the ship out",
+            "Hold the ship at a fixed $r$",
+            "Send light out",
+            "Nothing that keeps $r$ from getting smaller"
+          ],
+          "answer": 3,
+          "explain": "The ship is between two light rays, and both go to smaller $r$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A lamp is exactly at $r=2M$ and sends a light ray away from the centre. Where is it later?",
+          "choices": [
+            "Far away",
+            "Still at $r=2M$",
+            "At the centre",
+            "At $r=4M$"
+          ],
+          "answer": 1,
+          "explain": "$2\\,dr=\\bigl(1-\\frac{2M}r\\bigr)dv=0$.",
+          "hint": "Which slope does the outer ray have there?"
+        },
+        {
+          "type": "numeric",
+          "q": "One hole has ten times the mass of another one. How many times weaker is its tide at the horizon?",
+          "answer": 100,
+          "tol": 0.000001,
+          "explain": "At $r=2M$ the tide is $\\frac{2M}{8M^3}=\\frac1{4M^2}$.",
+          "hint": "Put $r=2M$ into $\\frac{2M}{r^3}$."
+        },
+        {
+          "type": "mcq",
+          "q": "The sun becomes a black hole with the same mass. What happens to the path of the earth?",
+          "choices": [
+            "The earth falls into the hole.",
+            "It stays the same.",
+            "The earth flies away.",
+            "The path becomes much smaller."
+          ],
+          "answer": 1,
+          "explain": "Outside of a round mass the metric depends only on $M$. The earth is far away from $r=3$ km.",
+          "hint": "Which numbers of the sun are in the metric outside?"
         }
       ]
     },
@@ -114,34 +232,70 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "For an extremal Kerr black hole the spin parameter $a$ saturates the bound $a=M$. Compute the horizon radius $r_+=M+\\sqrt{M^2-a^2}$ in units of $M$ when $a=M$.",
-          "answer": 1,
-          "tol": 0.000001,
-          "explain": "When $a=M$ the discriminant $M^2-a^2$ vanishes, so $r_+=M$. The two horizons of subextremal Kerr coalesce; beyond this the geometry has a naked singularity."
+          "q": "A hole has $M=1$ and the spin $a=0.8$. At which $r$ is the horizon?",
+          "answer": 1.6,
+          "tol": 0.001,
+          "explain": "$1+\\sqrt{1-0.64}=1.6$."
         },
         {
           "type": "mcq",
-          "q": "Inside the ergosphere of a Kerr black hole:",
+          "q": "A ship is in the ergosphere. Can it leave?",
           "choices": [
-            "Light cannot escape",
-            "No timelike observer can remain at fixed spatial coordinates — frame dragging forces co-rotation with the hole",
-            "Time runs backwards",
-            "The metric becomes Riemannian"
+            "No, only light can.",
+            "No, nothing can.",
+            "Yes, but only against the rotation.",
+            "Yes. The horizon is farther inside."
           ],
-          "answer": 1,
-          "explain": "The ergosphere lies between the event horizon and the outer stationary limit surface where $g_{tt}=0$. Inside it, $\\partial_t$ becomes spacelike, so no observer can be static in the asymptotic frame — they are dragged along $\\partial_\\phi$."
+          "answer": 3,
+          "explain": "Only the horizon is a point of no return. In the ergosphere one cannot rest."
         },
         {
           "type": "mcq",
-          "q": "The Penrose process extracts energy from a Kerr black hole by:",
+          "q": "Where on the sphere of the horizon does the ergosphere touch it?",
           "choices": [
-            "Annihilating matter at the singularity",
-            "Splitting an infalling particle inside the ergosphere so the negative-energy fragment crosses the horizon",
-            "Hawking radiation at large radius",
-            "Tidal heating of an orbiting companion"
+            "At the two poles",
+            "At the equator",
+            "Everywhere",
+            "Nowhere"
           ],
-          "answer": 1,
-          "explain": "Inside the ergosphere a particle can have negative Killing energy. If it splits and the negative-energy piece falls into the hole, the escaping piece carries more energy than the original, at the cost of the hole's angular momentum."
+          "answer": 0,
+          "explain": "For $\\theta=0$ the limit is $1+\\sqrt{1-a^2}$, and this is the horizon."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is the ergosphere for $a=0$?",
+          "choices": [
+            "It is the whole space outside.",
+            "It reaches from $r=1$ to $r=2$.",
+            "It is empty.",
+            "It is only at the poles."
+          ],
+          "answer": 2,
+          "explain": "The horizon and the limit are both at $r=2$.",
+          "hint": "Put $a=0$ into both formulas."
+        },
+        {
+          "type": "mcq",
+          "q": "A part with negative energy falls into the hole. Where does the energy that is won come from?",
+          "choices": [
+            "From light behind the horizon",
+            "From the engine of the ship",
+            "From the rotation of the hole",
+            "From nothing"
+          ],
+          "answer": 2,
+          "explain": "The hole loses mass and spin. For $a=0$ this is not possible.",
+          "hint": "What does the hole lose?"
+        },
+        {
+          "type": "numeric",
+          "q": "For $a=1$ and $M=1$, what is the largest angular speed that light allows at $r=2$ on the equator? (Two decimals)",
+          "answer": 0.33,
+          "tol": 0.006,
+          "explain": "$h(\\omega)=2\\omega-(4+1+1)\\omega^2=0$ gives $\\omega=0$ or $\\omega=\\frac13$.",
+          "hint": "Put $r=2$ into $h(\\omega)$ and look for its zeros."
         }
       ]
     },
@@ -150,34 +304,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the FLRW metric with scale factor $a(t)$, the cosmological redshift is:",
+          "q": "When does the first formula of Friedmann give $\\ddot a\\gt0$?",
           "choices": [
-            "$1+z = a(t_e)/a(t_0)$",
-            "$1+z = a(t_0)/a(t_e)$",
-            "$1+z = (a(t_0)-a(t_e))/a(t_e)$",
-            "$1+z = e^{H(t_0-t_e)}$"
+            "If the density is small",
+            "If space is flat",
+            "If $\\rho+3p\\lt0$",
+            "If $\\dot a\\gt0$"
           ],
-          "answer": 1,
-          "explain": "Photon wavelengths stretch with the scale factor: $\\lambda_0/\\lambda_e = a(t_0)/a(t_e) = 1+z$. So light emitted when the universe was half its current size arrives with $z=1$."
+          "answer": 2,
+          "explain": "This needs a strongly negative pressure, such as $p=-\\rho$."
         },
         {
           "type": "numeric",
-          "q": "If a galaxy is observed at redshift $z=2$, what was the ratio $a(t_e)/a(t_0)$ at the moment its light was emitted?",
-          "answer": 0.3333333333,
+          "q": "Light comes to us with waves three times as long as at its start. How large was the universe then, compared with today? (Two decimals)",
+          "answer": 0.33,
           "tol": 0.01,
-          "explain": "$1+z=3=a(t_0)/a(t_e)$, so $a(t_e)/a(t_0)=1/3\\approx0.333$. The universe was a third its current size when the photons left."
+          "explain": "$a=\\frac13$."
         },
         {
           "type": "mcq",
-          "q": "A positive cosmological constant $\\Lambda>0$ drives:",
+          "q": "The size of the universe doubles. What happens to the density of matter without pressure?",
           "choices": [
-            "Recollapse to a Big Crunch",
-            "Linear expansion $a(t)\\propto t$",
-            "Accelerating exponential expansion $a(t)\\propto e^{Ht}$ in vacuum",
-            "Static universe with no expansion"
+            "It becomes $\\frac18$ of its value.",
+            "It becomes $\\frac12$ of its value.",
+            "It stays the same.",
+            "It becomes $\\frac14$ of its value."
           ],
+          "answer": 0,
+          "explain": "The same matter is in a volume that is $2^3$ times as large."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which $a(t)$ solves $\\dot a^2=\\frac1a$, a flat universe with only matter?",
+          "choices": [
+            "$a=t$",
+            "$a=e^t$",
+            "$a=t^{1/2}$",
+            "$a=\\bigl(\\frac32t\\bigr)^{2/3}$"
+          ],
+          "answer": 3,
+          "explain": "$\\dot a=\\bigl(\\frac32t\\bigr)^{-1/3}=a^{-1/2}$.",
+          "hint": "Try each one: compute $\\dot a^2\\cdot a$."
+        },
+        {
+          "type": "numeric",
+          "q": "Take $\\Omega_m=2$ and $\\Omega_\\Lambda=0$. How large does the universe get, compared with today?",
           "answer": 2,
-          "explain": "With $\\Lambda$ dominating, the Friedmann equation gives $H^2=\\Lambda/3$, hence $a(t)\\propto e^{Ht}$ — de Sitter expansion. This is the leading model for dark-energy-driven late-time acceleration."
+          "tol": 0.000001,
+          "explain": "$\\dot a^2=\\frac2a-1=0$ at $a=2$.",
+          "hint": "At its largest size $\\dot a=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "How does the density of light change if the size of the universe doubles? Its pressure is $\\frac\\rho3$.",
+          "choices": [
+            "It becomes $\\frac18$ of its value.",
+            "It becomes $\\frac1{16}$ of its value.",
+            "It stays the same.",
+            "It becomes $\\frac14$ of its value."
+          ],
+          "answer": 1,
+          "explain": "$\\dot\\rho=-3\\frac{\\dot a}a\\cdot\\frac43\\rho=-4\\frac{\\dot a}a\\rho$, so $\\rho$ is like $\\frac1{a^4}$. The waves also get longer.",
+          "hint": "Use $\\dot\\rho=-3\\frac{\\dot a}a(\\rho+p)$."
         }
       ]
     },
@@ -186,39 +376,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A gravitational wave in transverse-traceless gauge has how many independent polarisation modes?",
-          "answer": 2,
-          "explain": "Linearised gravity has 10 metric components. Lorenz gauge fixes 4, residual gauge fixes 4 more, leaving 2 physical polarisations — the plus and cross modes.",
+          "q": "A wave comes straight to us. In which directions does it change distances?",
           "choices": [
-            "0",
-            "1",
-            "2",
-            "4"
-          ]
-        },
-        {
-          "type": "mcq",
-          "q": "The linearised Einstein equation in Lorenz gauge takes the form:",
-          "choices": [
-            "$\\Delta\\bar h_{\\mu\\nu}=0$ (Laplace)",
-            "$\\Box\\bar h_{\\mu\\nu}=-16\\pi G\\,T_{\\mu\\nu}$ (wave)",
-            "$\\partial_t \\bar h_{\\mu\\nu}=\\Delta\\bar h_{\\mu\\nu}$ (heat)",
-            "$\\bar h_{\\mu\\nu}=\\eta_{\\mu\\nu}$ (algebraic)"
+            "Only in the direction in which it runs",
+            "At a right angle to the direction in which it runs",
+            "In all directions equally",
+            "Only upwards"
           ],
           "answer": 1,
-          "explain": "In Lorenz gauge $\\partial^\\mu \\bar h_{\\mu\\nu}=0$ the linearised Einstein equation is the inhomogeneous wave equation $\\Box \\bar h_{\\mu\\nu}=-16\\pi G\\,T_{\\mu\\nu}$. Solutions propagate at $c$."
+          "explain": "It stretches one of these directions and makes the other one shorter."
+        },
+        {
+          "type": "numeric",
+          "q": "A wave has $h_+=2\\cdot10^{-21}$. An arm in the direction $x$ is $4000$ m long. By how many times $10^{-18}$ m does it get longer?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$\\frac12h_+\\cdot4000\\text{ m}=4\\cdot10^{-18}$ m."
         },
         {
           "type": "mcq",
-          "q": "LIGO's first detection (GW150914) measured a strain of order:",
+          "q": "Why can a wave not make a ring larger in all directions?",
           "choices": [
-            "$h\\sim 10^{-3}$",
-            "$h\\sim 10^{-9}$",
-            "$h\\sim 10^{-21}$",
-            "$h\\sim 10^{-40}$"
+            "Because the wave runs with the speed of light.",
+            "Because the wave is too weak.",
+            "Because the balls attract each other.",
+            "Because in empty space the sum of the tides is $0$."
+          ],
+          "answer": 3,
+          "explain": "This is the equation of section 2 for empty space."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "By which angle must we turn the wave with only $h_+$ to get the one with only $h_\\times$?",
+          "choices": [
+            "$45^\\circ$",
+            "$90^\\circ$",
+            "$180^\\circ$",
+            "$30^\\circ$"
+          ],
+          "answer": 0,
+          "explain": "With $h_+\\gt0$ the ring is longest along $x$, with $h_\\times\\gt0$ along the diagonal.",
+          "hint": "Compare the longest directions."
+        },
+        {
+          "type": "mcq",
+          "q": "Newton's gravity acts at once. What did the pair of stars of Hulse and Taylor show?",
+          "choices": [
+            "The stars rest.",
+            "The stars have no mass.",
+            "The stars lose energy at the rate that Einstein's theory gives for waves.",
+            "Light is bent by the stars."
           ],
           "answer": 2,
-          "explain": "Binary black hole mergers at hundreds of megaparsecs produce strains of $h\\sim 10^{-21}$ at Earth. Over LIGO's 4 km arms this is a $\\sim 10^{-18}$ m displacement — about $1/1000$ the diameter of a proton."
+          "explain": "The period gets shorter, because the stars come closer.",
+          "hint": "What changes slowly in this pair?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why did the light and the wave of 2017 show that both have nearly the same speed?",
+          "choices": [
+            "Both had the same energy.",
+            "Both were seen in the USA.",
+            "After $130$ million years they arrived within two seconds.",
+            "Both came from black holes."
+          ],
+          "answer": 2,
+          "explain": "Two seconds are a tiny part of $130$ million years.",
+          "hint": "Compare the two times."
         }
       ]
     }
