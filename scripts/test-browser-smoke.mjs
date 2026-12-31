@@ -1583,6 +1583,19 @@ const PAGES = [
     quiz: 'hasse-bound-angle',
   },
   {
+    // Singular cubics, on the teaching patterns.
+    page: 'singular-cubics-reduction.html',
+    interact: [
+      { widget: 'w-nd-family', range: '#nd-a' },
+      { widget: 'w-nd-lines', range: '#nd-t' },
+      { widget: 'w-nd-law', range: '#nd-p' },
+      { widget: 'w-nd-kinds', range: '#nd-x' },
+      { widget: 'w-nd-census', range: '#nd-g' },
+      { widget: 'w-nd-scale', range: '#nd-i' },
+    ],
+    quiz: 'singular-cubic-types',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

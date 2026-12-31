@@ -232,7 +232,7 @@ Each concept carries up to three quiz tiers — v1 (required), hard (unlocked af
 - [Morphisms & fiber products](https://gmadsen.github.io/Math-Visualization/morphisms-fiber-products.html) — base change and families with ramified fibers
 - [Functor of points](https://gmadsen.github.io/Math-Visualization/functor-of-points.html) — solutions in every ring, dual numbers and tangent vectors, representable functors, Yoneda, the projective line over a ring, base change, twists, stacks
 - [Elliptic curves](https://gmadsen.github.io/Math-Visualization/elliptic-curves.html) — Weierstrass cubics, chord–tangent law, $j$-invariant, uniformization
-- [Singular cubics & reduction](https://gmadsen.github.io/Math-Visualization/singular-cubics-reduction.html) — nodal/cuspidal degenerations, Hasse counting
+- [Singular cubics & reduction](https://gmadsen.github.io/Math-Visualization/singular-cubics-reduction.html) — node and cusp, the group on a singular cubic, good and bad primes, split and non-split nodes, the bound of Hasse, minimal equations and the conductor
 - [Moduli spaces](https://gmadsen.github.io/Math-Visualization/moduli-spaces.html) — $j$-line, stable curves, Deligne–Mumford compactification
 - [Sheaf cohomology](https://gmadsen.github.io/Math-Visualization/sheaf-cohomology.html) — Čech cohomology, $H^i(\mathbb{P}^n,\mathcal{O}(d))$, $\mathrm{Pic}(\mathbb{P}^n)=\mathbb{Z}$
 - [Stacks (Deligne–Mumford)](https://gmadsen.github.io/Math-Visualization/stacks.html) — Orbits with symmetries, gluing families, $BG$, quotient stacks, $\mathcal{M}_{1,1}$ and its weighted count

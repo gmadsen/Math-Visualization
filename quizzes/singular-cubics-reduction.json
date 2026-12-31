@@ -6,70 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "How many distinct tangent lines does the nodal cubic $y^2 = x^3 + x^2$ have at its singular point $(0,0)$?",
+          "q": "When is $y^2=x^3+ax+b$ singular?",
           "choices": [
-            "$0$",
-            "$1$ (with multiplicity $2$)",
-            "$2$ distinct lines",
-            "$3$ distinct lines"
+            "If $x^3+ax+b$ has a real root",
+            "If $a=b$",
+            "If $x^3+ax+b$ has a double root",
+            "If $b=0$"
           ],
           "answer": 2,
-          "explain": "The degree-$2$ part at the origin is $y^2 - x^2 = (y-x)(y+x)$, which factors into two distinct linear forms. So the tangent cone is two lines $y = \\pm x$, exactly the node picture."
+          "explain": "A singular point has $y=0$, and $x$ is a root of the polynomial and of its derivative."
         },
         {
           "type": "mcq",
-          "q": "At the cusp of $y^2 = x^3$, the degree-$2$ part of the defining polynomial is:",
+          "q": "Which singular point has $y^2=x^3+5x^2$ over $\\mathbb R$?",
           "choices": [
-            "$y^2 - x^2$ (two distinct lines)",
-            "$y^2$ (one line $y=0$ with multiplicity $2$)",
-            "$x^2 + y^2$ (irreducible over $\\mathbb{R}$)",
-            "identically zero"
+            "A node with two real tangent lines",
+            "An isolated point",
+            "A cusp",
+            "None"
           ],
-          "answer": 1,
-          "explain": "The lowest-order terms of $y^2 - x^3$ at the origin are just $y^2$, a single repeated factor. That single tangent direction with multiplicity $2$ is what distinguishes a cusp from a node."
+          "answer": 0,
+          "explain": "Near the origin it is almost $y^2=5x^2$, and $5$ is a square in $\\mathbb R$."
         },
         {
           "type": "numeric",
-          "q": "For the cuspidal parametrization $(x,y) = (t^2, t^3)$, evaluate $y$ at $t = 3$.",
-          "answer": 27,
-          "tol": 0.000001,
-          "explain": "$y = t^3 = 3^3 = 27$. The cusp $y^2 = x^3$ is parametrized by $t \\mapsto (t^2,t^3)$, with $t=0$ mapping to the singular point."
+          "q": "On $y^2=x^3+x^2$, what is the $x$ of the point on the line $y=3x$ that is not the origin?",
+          "answer": 8,
+          "tol": 0.001,
+          "explain": "$x=t^2-1=9-1$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The cuspidal cubic $y^2 = x^3$ and the nodal cubic $y^2 = x^3 + x^2$ are both singular at the origin. Which chain of implications correctly orders their tangent-cone analysis?",
-          "choices": [
-            "Compute lowest-degree terms → factor over $\\mathbb{R}$ → count distinct linear factors → one factor gives cusp, two give node",
-            "Compute the Jacobian rank → if rank $0$ the singularity is a cusp, rank $1$ is a node",
-            "Parametrize by $t$ → if $\\dot x(0)=\\dot y(0)=0$ the singularity is a node, otherwise a cusp",
-            "Evaluate $\\Delta$ → $\\Delta=0$ gives a cusp, $\\Delta\\ne 0$ gives a node"
-          ],
-          "answer": 0,
-          "hint": "Tangent cone factorization distinguishes nodes (two lines) from cusps (double line).",
-          "explain": "The standard procedure: isolate the lowest-degree (degree-$2$) homogeneous part at the singular point, then factor it over $\\mathbb{R}$. For $y^2-x^3$ the degree-$2$ part is $y^2$ (one repeated factor) → cusp; for $y^2-x^3-x^2$ it is $y^2-x^2=(y-x)(y+x)$ (two distinct factors) → node."
-        },
-        {
           "type": "numeric",
-          "q": "For the nodal cubic $C: y^2 = x^3 + x^2$, the parametrization $(x,y)=(t^2-1,\\, t(t^2-1))$ covers the smooth locus. Verify: compute $y^2 - x^3 - x^2$ at $t=2$ and give the answer.",
-          "answer": 0,
-          "tol": 0.000001,
-          "hint": "Substitute the parametrization and simplify to the defining equation.",
-          "explain": "At $t=2$: $x=4-1=3$, $y=2(4-1)=6$. Then $y^2-x^3-x^2=36-27-9=0$, confirming the point $(3,6)$ lies on the cubic."
+          "q": "For which $b\\gt0$ is $y^2=x^3-12x+b$ singular?",
+          "answer": 16,
+          "tol": 0.01,
+          "explain": "$4\\cdot(-12)^3+27b^2=0$ gives $b^2=256$. The double root is $x=2$.",
+          "hint": "The double root satisfies $3x^2-12=0$."
         },
         {
           "type": "mcq",
-          "q": "A cubic plane curve over $\\mathbb{C}$ with a node is NOT isomorphic (as an algebraic curve) to one with a cusp. Which is the best algebraic reason?",
+          "q": "On the node $y^2=x^3+x^2$ over $\\mathbb R$, how many smooth points $P$ satisfy $P+P=O$?",
           "choices": [
-            "They have different arithmetic genera",
-            "The smooth loci have non-isomorphic group structures: $\\mathbb{G}_m \\not\\cong \\mathbb{G}_a$ as algebraic groups",
-            "Their Jacobians have different dimension",
-            "The cusp has a disconnected smooth locus while the node does not"
+            "One",
+            "Four",
+            "None",
+            "Two: $O$ and $(-1,0)$"
           ],
-          "answer": 1,
-          "hint": "Nodes have two distinct tangent directions; cusps only one.",
-          "explain": "Both singularities give geometric genus $0$ curves, but the smooth part of the nodal cubic is $\\mathbb{G}_m \\cong \\mathbb{C}^*$ while the smooth part of the cuspidal cubic is $\\mathbb{G}_a \\cong \\mathbb{C}$. These are non-isomorphic algebraic groups, so the curves cannot be isomorphic."
+          "answer": 3,
+          "explain": "The group is $\\mathbb R^\\times$, and $w^2=1$ gives $w=1$ and $w=-1$.",
+          "hint": "Which real numbers $w\\ne0$ have the square $1$?"
         }
       ]
     },
@@ -78,70 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $E : y^2 = x^3 + ax + b$ with $a,b\\in\\mathbb{Z}$ and discriminant $\\Delta = -16(4a^3 + 27 b^2)$. The reduction $\\tilde E_p$ is singular (bad reduction) iff:",
+          "q": "$y^2=x^3+ax+b$ has $\\Delta=-2^4\\cdot7^2\\cdot19$. For which primes $p\\gt3$ is the reduction of this equation singular?",
           "choices": [
-            "$p \\mid a$",
-            "$p \\mid b$",
-            "$p \\mid \\Delta$",
-            "$p \\nmid \\Delta$"
+            "Only $19$",
+            "$7$ and $19$",
+            "All except $7$ and $19$",
+            "None"
           ],
-          "answer": 2,
-          "explain": "A Weierstrass cubic is smooth over $\\mathbb{F}_p$ exactly when its discriminant is nonzero mod $p$. So bad reduction at $p$ is the condition $p \\mid \\Delta$; good reduction is $p \\nmid \\Delta$."
+          "answer": 1,
+          "explain": "They are the primes $p\\gt3$ that divide $\\Delta$."
         },
         {
           "type": "numeric",
-          "q": "For $E : y^2 = x^3 + 1$ (so $a = 0, b = 1$), compute $\\Delta = -16(4a^3 + 27 b^2)$.",
-          "answer": -432,
-          "tol": 0.000001,
-          "explain": "$\\Delta = -16(4\\cdot 0 + 27\\cdot 1) = -16\\cdot 27 = -432 = -2^4\\cdot 3^3$, so the only primes of bad reduction for this model are $2$ and $3$."
+          "q": "What is $\\Delta$ for $y^2=x^3-x$?",
+          "answer": 64,
+          "tol": 0.001,
+          "explain": "$-16\\cdot4\\cdot(-1)^3=64$."
         },
         {
           "type": "mcq",
-          "q": "For $E : y^2 = x^3 + 1$ with $\\Delta = -432 = -2^4\\cdot 3^3$, at which prime below is the reduction good?",
+          "q": "What does $y^2=x^3+11$ become modulo $11$?",
           "choices": [
-            "$p = 2$",
-            "$p = 3$",
-            "$p = 5$",
-            "every prime is bad"
+            "An elliptic curve",
+            "A cusp",
+            "A node",
+            "Empty"
           ],
-          "answer": 2,
-          "explain": "Bad primes are those dividing $\\Delta = -432$, namely $p = 2$ and $p = 3$. Every other prime, including $p = 5$, is a prime of good reduction."
+          "answer": 1,
+          "explain": "It becomes $y^2=x^3$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $E: y^2 = x^3 - x$ with $\\Delta = 64$. Which prime $p$ gives bad reduction, and what is the singular type of $\\tilde E_p$?",
+          "q": "Why has an elliptic curve over $\\mathbb Q$ bad reduction at only finitely many primes?",
           "choices": [
-            "$p=2$: node (multiplicative reduction), since $\\Delta=2^6$ and the degree-$2$ part at the singular point factors over $\\mathbb{F}_2$",
-            "$p=2$: cusp (additive reduction), since $p\\mid\\Delta$ and $p=2$ always gives additive reduction",
-            "$p=3$: node, since $3\\nmid 64$ but $3\\mid(-1)$",
-            "$p=5$: bad reduction, since $5\\mid(4a^3+27b^2)=4(-1)^3+0=-4$"
+            "Because it has finitely many rational points",
+            "This is false",
+            "Because $\\mathbb F_p$ is finite",
+            "Because $\\Delta\\ne0$ has only finitely many prime factors"
           ],
-          "answer": 0,
-          "hint": "The discriminant is $64$, divisible only by $2$.",
-          "explain": "$\\Delta=64=2^6$, so the only prime of bad reduction is $p=2$. Reducing $y^2=x^3-x$ mod $2$ gives $y^2=x^3+x=x(x^2+1)=x(x+1)^2$ mod $2$; the singular point is $(1,0)$ and the tangent factors split over $\\mathbb{F}_2$, indicating a node (multiplicative reduction)."
+          "answer": 3,
+          "explain": "At all primes $p\\gt3$ that do not divide $\\Delta$ the equation stays smooth.",
+          "hint": "Which number decides?"
         },
         {
           "type": "numeric",
-          "q": "For $E: y^2 = x^3 - 7$ (so $a=0$, $b=-7$), compute $\\Delta = -16(4\\cdot 0 + 27\\cdot 49)$.",
-          "answer": -21168,
-          "tol": 0.000001,
-          "hint": "Compute $-16 \\cdot 27 \\cdot 49$.",
-          "explain": "$\\Delta = -16 \\cdot 27 \\cdot 49 = -16 \\cdot 1323 = -21168$. The prime factorization is $-2^4\\cdot 3^3\\cdot 7^2$, so bad primes are $2, 3, 7$."
-        },
-        {
-          "type": "mcq",
-          "q": "Suppose $E: y^2 = x^3 + px$ for a prime $p$. The discriminant is $\\Delta = -64p^3$. As we vary $p$, which statement about the good-reduction primes is correct?",
-          "choices": [
-            "Every prime $\\ell \\ne 2, p$ gives good reduction, since $\\ell \\nmid 64p^3$",
-            "Every prime $\\ell$ gives bad reduction because $p$ divides all discriminants",
-            "Primes $\\ell > p$ always give good reduction while $\\ell < p$ give bad reduction",
-            "There are only finitely many primes of good reduction"
-          ],
-          "answer": 0,
-          "hint": "Good reduction corresponds to primes coprime to the discriminant.",
-          "explain": "Bad primes are exactly those dividing $\\Delta = -64p^3 = -2^6 p^3$, namely $\\ell = 2$ and $\\ell = p$. Every other prime $\\ell\\ne 2,p$ satisfies $\\ell\\nmid\\Delta$ and thus gives good reduction."
+          "q": "$y^2=x^3+x+1$. Which prime $p\\gt3$ is bad?",
+          "answer": 31,
+          "tol": 0.001,
+          "explain": "$4+27=31$, and $31$ is a prime.",
+          "hint": "Compute $4a^3+27b^2$."
         }
       ]
     },
@@ -149,71 +123,58 @@
       "title": "Bad reduction taxonomy",
       "questions": [
         {
-          "type": "mcq",
-          "q": "In the Kodaira–Néron preview, the smooth locus of a cuspidal reduction $\\tilde E_p$ is isomorphic to:",
-          "choices": [
-            "$\\mathbb{G}_m(\\mathbb{F}_p) \\cong \\mathbb{F}_p^{\\times}$ (order $p-1$)",
-            "$\\mathbb{G}_a(\\mathbb{F}_p) \\cong \\mathbb{F}_p$ (order $p$)",
-            "a non-split torus (order $p+1$)",
-            "an elliptic curve over $\\mathbb{F}_p$"
-          ],
-          "answer": 1,
-          "explain": "Cuspidal reduction is called <i>additive</i> precisely because the smooth locus is the additive group $\\mathbb{G}_a(\\mathbb{F}_p) = \\mathbb{F}_p$, which has order $p$."
+          "type": "numeric",
+          "q": "$E$ has split multiplicative reduction at $p=17$. How many smooth points has the reduced curve over $\\mathbb F_{17}$, with $O$ counted?",
+          "answer": 16,
+          "tol": 0.001,
+          "explain": "The group is $\\mathbb F_{17}^\\times$."
         },
         {
           "type": "mcq",
-          "q": "A node over $\\mathbb{F}_p$ is called <i>split</i> multiplicative when:",
+          "q": "The reduced curve is $y^2=x^2(x+c)$ with $c\\ne0$. When is the reduction split?",
           "choices": [
-            "the two tangent slopes are defined over $\\mathbb{F}_p$",
-            "the two tangent slopes are conjugate over $\\mathbb{F}_{p^2}$ but not in $\\mathbb{F}_p$",
-            "the two tangent lines coincide",
-            "the singularity is a cusp"
+            "If $c$ is a square in $\\mathbb F_p$",
+            "If $c=1$ only",
+            "Always",
+            "If $p$ divides $c$"
           ],
           "answer": 0,
-          "explain": "Split means the tangent slopes $\\pm s$ lie in $\\mathbb{F}_p$, so the smooth locus is $\\mathbb{G}_m(\\mathbb{F}_p) \\cong \\mathbb{F}_p^\\times$ of order $p-1$. Non-split means the slopes live in $\\mathbb{F}_{p^2} \\setminus \\mathbb{F}_p$, giving a non-split torus of order $p+1$."
+          "explain": "The slopes satisfy $m^2=c$."
         },
         {
-          "type": "numeric",
-          "q": "For a non-split multiplicative reduction at $p = 7$, the smooth part of $\\tilde E_p$ has order $p+1$. Compute this order.",
-          "answer": 8,
-          "tol": 0.000001,
-          "explain": "The non-split torus has order $p + 1 = 7 + 1 = 8$. Split multiplicative would instead give $p - 1 = 6$; additive would give $p = 7$."
+          "type": "mcq",
+          "q": "Which reduction gives the group $(\\mathbb F_p,+)$?",
+          "choices": [
+            "Good",
+            "Split multiplicative",
+            "Additive",
+            "Non-split multiplicative"
+          ],
+          "answer": 2,
+          "explain": "This is the cusp."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "At additive reduction the smooth locus is $\\mathbb{G}_a(\\mathbb{F}_p)\\cong\\mathbb{F}_p$. If we naively count all $\\mathbb{F}_p$-points of $\\tilde E_p$ (including the singular point), what is $|\\tilde E_p(\\mathbb{F}_p)|$?",
+          "q": "The reduction at $p$ is non-split. How does the curve look over $\\mathbb F_{p^2}$?",
           "choices": [
-            "$p-1$ (just the smooth locus)",
-            "$p$ (smooth locus only, since the singular point cannot be added)",
-            "$p+1$ (smooth locus plus the singular point)",
-            "$p^2$"
+            "It is smooth there",
+            "It has a cusp there",
+            "It is split there",
+            "It stays non-split"
           ],
           "answer": 2,
-          "hint": "Count $|E^{\\mathrm{ns}}(\\mathbb{F}_p)| = p$.",
-          "explain": "The smooth locus has $p$ points (isomorphic to $\\mathbb{G}_a$). The singular point is one additional $\\mathbb{F}_p$-rational point, giving $p+1$ total $\\mathbb{F}_p$-points on $\\tilde E_p$. However, the group law applies only on the smooth locus."
+          "explain": "Each element of $\\mathbb F_p$ is a square in $\\mathbb F_{p^2}$. So the slopes lie in this field.",
+          "hint": "Which equation do the slopes satisfy?"
         },
         {
           "type": "numeric",
-          "q": "A split multiplicative reduction at $p=13$ has smooth locus $\\mathbb{G}_m(\\mathbb{F}_{13})\\cong\\mathbb{F}_{13}^\\times$. Compute the order of this group.",
-          "answer": 12,
-          "tol": 0,
-          "hint": "Compute $13 - 1 = 12$.",
-          "explain": "$|\\mathbb{F}_{13}^\\times| = 13-1 = 12$. For split multiplicative reduction the smooth locus order is always $p-1$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which sequence of reduction types correctly orders them by the group-theoretic complexity of their smooth locus, from simplest to most complex?",
-          "choices": [
-            "Additive ($\\mathbb{G}_a$) → Split multiplicative ($\\mathbb{G}_m$) → Non-split multiplicative (non-split torus) → Good reduction (elliptic curve)",
-            "Good reduction → Split multiplicative → Non-split multiplicative → Additive",
-            "Non-split multiplicative → Split multiplicative → Additive → Good reduction",
-            "All bad-reduction types have isomorphic smooth loci"
-          ],
-          "answer": 0,
-          "hint": "Additive has zero-dimensional growth $\\mathbb{G}_a$; multiplicative gives $\\mathbb{G}_m$.",
-          "explain": "$\\mathbb{G}_a$ is the simplest (unipotent, no torsion structure), $\\mathbb{G}_m$ is rank-$1$ multiplicative, the non-split torus is a rank-$1$ non-trivial form of $\\mathbb{G}_m$ with a Galois twist, and an elliptic curve is an abelian variety of dimension $1$. This is the natural complexity ladder."
+          "q": "$y^2=(x-1)^2(x+2)$ over $\\mathbb F_{11}$. How many smooth points are there, with $O$ counted?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "$m^2=3=5^2-22$, so $3$ is a square modulo $11$. The reduction is split, and there are $p-1$ points.",
+          "hint": "Is $3$ a square modulo $11$?"
         }
       ]
     },
@@ -221,71 +182,53 @@
       "title": "Point counting and the Hasse bound",
       "questions": [
         {
+          "type": "numeric",
+          "q": "$E$ over $\\mathbb F_{13}$ has $18$ points. What is $a_{13}$?",
+          "answer": -4,
+          "tol": 0.001,
+          "explain": "$13+1-18=-4$."
+        },
+        {
           "type": "mcq",
-          "q": "For an elliptic curve $E/\\mathbb{F}_p$ with good reduction, Hasse's theorem bounds $a_p := p + 1 - |E(\\mathbb{F}_p)|$ by:",
+          "q": "Which number of points is impossible for an elliptic curve over $\\mathbb F_{25}$? The bound of Hasse with $q=25$ in place of $p$ is $|q+1-N|\\le2\\sqrt q$.",
           "choices": [
-            "$|a_p| \\le p$",
-            "$|a_p| \\le 2\\sqrt p$",
-            "$|a_p| \\le \\sqrt{p}$",
-            "$|a_p| \\le p + 1$"
+            "$37$",
+            "$36$",
+            "$26$",
+            "$16$"
           ],
-          "answer": 1,
-          "explain": "Hasse's theorem (a Riemann-hypothesis analogue for $E/\\mathbb{F}_p$) gives $|a_p| \\le 2\\sqrt p$. Equivalently $|E(\\mathbb{F}_p)|$ lies in the interval $[p + 1 - 2\\sqrt p,\\; p + 1 + 2\\sqrt p]$."
+          "answer": 0,
+          "explain": "$2\\sqrt{25}=10$, so $N$ lies between $16$ and $36$."
         },
         {
           "type": "numeric",
-          "q": "For $E\\colon y^2 = x^3 - x$ over $\\mathbb{F}_5$, direct count gives $|E(\\mathbb{F}_5)| = 8$ (including $O$). Compute $a_5$.",
-          "answer": -2,
-          "tol": 0,
-          "explain": "$a_5 = p + 1 - |E(\\mathbb{F}_p)| = 5 + 1 - 8 = -2$. This satisfies $|a_5| = 2 \\le 2\\sqrt 5 \\approx 4.47$, so Hasse is happy."
-        },
-        {
-          "type": "mcq",
-          "q": "At a split multiplicative prime (a node with $\\mathbb{F}_p$-rational tangent slopes), the local $a_p$ is:",
-          "choices": [
-            "$0$",
-            "$+1$",
-            "$-1$",
-            "$\\pm 2\\sqrt p$"
-          ],
-          "answer": 1,
-          "explain": "Split multiplicative reduction contributes $a_p = +1$: the smooth locus is $\\mathbb{G}_m(\\mathbb{F}_p)$ of order $p-1$, plus the singular point gives $|\\tilde E(\\mathbb{F}_p)| = p$, so $a_p = p + 1 - p = 1$. Non-split gives $a_p = -1$; additive gives $a_p = 0$."
+          "q": "What is $a_p$ at a prime with additive reduction?",
+          "answer": 0,
+          "tol": 0.001,
+          "explain": "There are $p$ smooth points and the singular point, together $p+1$."
         }
       ],
       "hard": [
         {
+          "type": "mcq",
+          "q": "$p\\equiv2$ modulo $3$ and $p\\gt3$. How many points has $y^2=x^3+b$ with $b\\ne0$ over $\\mathbb F_p$?",
+          "choices": [
+            "This depends on $b$",
+            "$p$",
+            "$p-1$",
+            "$p+1$"
+          ],
+          "answer": 3,
+          "explain": "$3$ does not divide $p-1$, so $x\\mapsto x^3$ is a permutation of $\\mathbb F_p$. For each $y$ there is exactly one $x$, and $O$ is one more point.",
+          "hint": "Is $x\\mapsto x^3$ one-to-one on $\\mathbb F_p$?"
+        },
+        {
           "type": "numeric",
-          "q": "For $E: y^2 = x^3 - x$ over $\\mathbb{F}_7$, direct enumeration gives $|E(\\mathbb{F}_7)| = 8$ (including $O$). Compute $a_7$.",
-          "answer": 0,
-          "tol": 0,
-          "hint": "Use $a_7 = 7 + 1 - |E(\\mathbb{F}_7)|$.",
-          "explain": "$a_7 = 7 + 1 - 8 = 0$. A curve with $a_p=0$ is called supersingular at $p$; here $E$ has CM by $\\mathbb{Z}[i]$ and $7\\equiv 3\\pmod{4}$ is inert, forcing $a_7=0$."
-        },
-        {
-          "type": "mcq",
-          "q": "Hasse's bound $|a_p|\\le 2\\sqrt{p}$ implies $|E(\\mathbb{F}_p)|$ lies in an interval. For $p=101$, which interval is correct?",
-          "choices": [
-            "$[81, 123]$",
-            "$[82, 122]$",
-            "$[1, 201]$",
-            "$[100, 102]$"
-          ],
-          "answer": 1,
-          "hint": "Interval is $[102 - 2\\sqrt{101},\\ 102 + 2\\sqrt{101}]$.",
-          "explain": "$2\\sqrt{101}\\approx 20.1$, so $|E(\\mathbb{F}_{101})|\\in[101+1-20,\\,101+1+20]=[82,122]$. (Rounding down $2\\sqrt{101}<20.1$ confirms both endpoints.)"
-        },
-        {
-          "type": "mcq",
-          "q": "At a bad prime, is Hasse's theorem ($|a_p|\\le 2\\sqrt p$) still valid, and why?",
-          "choices": [
-            "Yes, Hasse's theorem holds unconditionally for all primes",
-            "No: at a bad prime the curve is not an elliptic curve over $\\mathbb{F}_p$, so the statement does not apply; instead $a_p\\in\\{-1,0,1\\}$",
-            "No: the bound becomes $|a_p|\\le\\sqrt p$ at bad primes",
-            "Yes, but only for multiplicative bad reduction, not additive"
-          ],
-          "answer": 1,
-          "hint": "Bad reduction still gives $|a_p| \\le 1$ from the Neron model.",
-          "explain": "Hasse's theorem is a statement about smooth elliptic curves over $\\mathbb{F}_p$. At a bad prime the reduction is singular (not an elliptic curve), so Hasse does not apply. Instead, $a_p$ takes the special values $+1$ (split mult.), $-1$ (non-split mult.), or $0$ (additive) by the explicit group-order formulas."
+          "q": "An elliptic curve over $\\mathbb F_7$ has a point of order $5$ and a point of order $2$. How many points has it?",
+          "answer": 10,
+          "tol": 0.001,
+          "explain": "The number is a multiple of $10$, and it is at most $8+2\\sqrt7\\lt14$.",
+          "hint": "The order of an element divides the order of the group."
         }
       ]
     },
@@ -293,72 +236,58 @@
       "title": "Minimal Weierstrass model and conductor",
       "questions": [
         {
+          "type": "numeric",
+          "q": "We replace $a$ by $\\frac a{u^4}$ and $b$ by $\\frac b{u^6}$. By which power of $u$ is $\\Delta$ divided?",
+          "answer": 12,
+          "tol": 0.001,
+          "explain": "$a^3$ and $b^2$ are both divided by $u^{12}$."
+        },
+        {
           "type": "mcq",
-          "q": "Under the substitution $(x,y) \\mapsto (u^2 x,\\, u^3 y)$ on a Weierstrass equation, the discriminant transforms as:",
+          "q": "$p\\gt3$, and the exponents of $p$ in $a$ and $b$ are $5$ and $6$. Is the equation minimal at $p$?",
           "choices": [
-            "$\\Delta \\mapsto u^2\\,\\Delta$",
-            "$\\Delta \\mapsto u^6\\,\\Delta$",
-            "$\\Delta \\mapsto u^{12}\\,\\Delta$",
-            "$\\Delta \\mapsto \\Delta$ (discriminant is invariant)"
+            "Yes",
+            "No, we can divide with $u=p$",
+            "This depends on $\\Delta$",
+            "Yes, because $5\\lt6$"
           ],
-          "answer": 2,
-          "hint": "$\\Delta = -16(4a^3 + 27 b^2)$, and the change of variables multiplies $a$ and $b$ by fixed powers of $u$. Which power comes out of both $a^3$ and $b^2$?",
-          "explain": "The short Weierstrass form transforms $a \\to u^{-4} a,\\, b \\to u^{-6} b$, and $\\Delta = -16(4a^3 + 27 b^2)$ picks up $u^{-12}$; when we clear denominators the integer model's discriminant scales by $u^{12}$. This is exactly why minimality asks for the smallest achievable $v_p(\\Delta)$ at each prime."
+          "answer": 1,
+          "explain": "$p^4\\mid a$ and $p^6\\mid b$."
         },
         {
           "type": "numeric",
-          "q": "For an elliptic curve $E/\\mathbb{Q}$ with multiplicative reduction at $p = 11$ and good reduction at every other prime, the conductor exponent at $11$ is $f_{11} = 1$. Compute the conductor $N(E)$.",
-          "answer": 11,
-          "tol": 0,
-          "explain": "$N(E) = \\prod_{p\\ \\text{bad}} p^{f_p} = 11^1 = 11$. The conductor $11$ is the smallest known for any elliptic curve over $\\mathbb{Q}$, achieved by the isogeny class 11a; the specific model $y^2 + y = x^3 - x^2$ is Cremona 11a3 (the optimal curve in this class is 11a1)."
-        },
-        {
-          "type": "mcq",
-          "q": "At a prime $p \\ne 2, 3$ of additive reduction, Ogg's formula gives a conductor exponent of:",
-          "choices": [
-            "$f_p = 0$",
-            "$f_p = 1$",
-            "$f_p = 2$",
-            "$f_p = 12$"
-          ],
-          "answer": 2,
-          "explain": "For $p \\ne 2, 3$ (tame reduction), additive reduction contributes $f_p = 2$ and multiplicative reduction contributes $f_p = 1$. At $p = 2, 3$ wild ramification in the Galois representation can add a non-negative correction."
+          "q": "$E$ has multiplicative reduction at $5$ and at $7$ and good reduction at all other primes. What is the conductor?",
+          "answer": 35,
+          "tol": 0.001,
+          "explain": "Each of the two primes has the exponent $1$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "To check minimality of a Weierstrass model at a prime $p\\ne 2,3$, which condition must fail for the model to be non-minimal?",
+          "q": "$y^2=x^3+5^4x$. What is the reduction at $5$?",
           "choices": [
-            "$p^4\\mid a$ and $p^6\\mid b$",
-            "$p\\mid\\Delta$",
-            "$p\\mid a$ or $p\\mid b$",
-            "$v_p(\\Delta)\\ge 12$"
+            "Additive",
+            "Good",
+            "Split multiplicative",
+            "Non-split multiplicative"
           ],
-          "answer": 0,
-          "hint": "Non-minimal means there is a scaling reducing the discriminant further.",
-          "explain": "For short Weierstrass $y^2=x^3+ax+b$ and $p\\ne 2,3$, the model is non-minimal at $p$ iff we can perform $(x,y)\\mapsto(p^2 x, p^3 y)$ to reduce $v_p(\\Delta)$ by $12$; this requires $p^4\\mid a$ and $p^6\\mid b$. If either fails, the model is already minimal at $p$."
-        },
-        {
-          "type": "numeric",
-          "q": "For the non-minimal model $y^2 = x^3 + 16x + 64$ (where $a=16=2^4$, $b=64=2^6$), apply $(x,y)\\mapsto(4x,8y)$ to get a minimal model $y^2=x^3+Ax+B$. Compute $A$.",
           "answer": 1,
-          "tol": 0,
-          "hint": "Scaling by $(u^2, u^3)$ changes coefficients by $u^4$ and $u^6$.",
-          "explain": "Under $(x,y)=(u^2 X, u^3 Y)$ with $u=2$: $a\\mapsto u^{-4}a=a/16=1$ and $b\\mapsto u^{-6}b=b/64=1$, giving the minimal model $Y^2=X^3+X+1$ with $A=1$."
+          "explain": "With $u=5$ we get $y^2=x^3+x$, and its $\\Delta=-64$ is not divisible by $5$.",
+          "hint": "Is the equation minimal at $5$?"
         },
         {
           "type": "mcq",
-          "q": "The conductor $N(E)=\\prod_p p^{f_p}$ for an elliptic curve $E/\\mathbb{Q}$. Which is the correct proof-step ordering to compute $N(E)$ for $E: y^2+y=x^3-x^2$?",
+          "q": "$y^2=x^3+5^2x$. What is the reduction at $5$, and what happens over the field $\\mathbb Q(\\sqrt5)$?",
           "choices": [
-            "Find a Weierstrass model → compute $\\Delta$ → identify bad primes → apply Ogg's formula at each bad prime → multiply",
-            "Compute $|E(\\mathbb{Q})|$ → apply Mordell's theorem → read off the conductor",
-            "Triangulate the associated modular curve → count cusps → that count is the conductor",
-            "Apply Hasse's theorem at every prime → the number of primes with $|a_p|=2\\sqrt p$ is the conductor"
+            "Good over both fields",
+            "Additive over both fields",
+            "Multiplicative over both fields",
+            "Additive, and good over $\\mathbb Q(\\sqrt5)$"
           ],
-          "answer": 0,
-          "hint": "Ogg formula: $f_p = v_p(\\Delta) - m + 1$ where $m$ is the number of components.",
-          "explain": "The standard algorithm: (1) put the curve in (minimal) Weierstrass form, (2) compute the discriminant $\\Delta$, (3) identify bad primes as prime divisors of $\\Delta$, (4) at each bad prime determine $f_p$ via Ogg's formula ($f_p=1$ for multiplicative, $f_p\\ge 2$ for additive), and (5) set $N=\\prod p^{f_p}$."
+          "answer": 3,
+          "explain": "Over $\\mathbb Q$ the equation is minimal and gives a cusp. Over $\\mathbb Q(\\sqrt5)$ we can take $u=\\sqrt5$, because $u^4=5^2$. This gives $y^2=x^3+x$.",
+          "hint": "Which $u$ satisfies $u^4=5^2$?"
         }
       ]
     }

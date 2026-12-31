@@ -1,48 +1,45 @@
 {
   "topic": "singular-cubics-reduction",
   "title": "Singular cubics and reduction mod $p$",
-  "hero": "<section class=\"hero\">\n  <h1>Singular cubics and reduction mod $p$</h1>\n  <p class=\"sub\">When the discriminant vanishes, an elliptic curve degenerates into a node or a cusp — and its \"group law\" collapses from the exotic group $E(\\mathbb{F}_p)$ down to either the multiplicative group $\\mathbb{G}_m$ or the additive group $\\mathbb{G}_a$. Reducing an integral Weierstrass equation modulo a prime turns this from accident into a systematic tool: good primes, bad primes, and the first glimpse of a local $L$-factor.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Singular cubics and reduction mod $p$</h1>\n  <p class=\"sub\">An elliptic curve over the rational numbers gives a curve modulo each prime $p$. For most primes this is again an elliptic curve. For a few primes it gets a singular point, and then the group on it becomes very simple. These few primes contain much of the arithmetic of the curve.</p>\n</section>",
   "sections": [
     {
       "id": "recap",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"recap\">\n<h2>1. Smooth elliptic curves, briefly</h2>\n\n<p>An <a href=\"./elliptic-curves.html\">elliptic curve</a> over a field $k$ of characteristic not $2$ or $3$ is a smooth projective cubic\n$$E : y^2 = x^3 + a x + b, \\qquad a,b \\in k,$$\ntogether with its point at infinity $O=[0:1:0]$. Smoothness is encoded by the <em>discriminant</em>\n$$\\Delta(E) \\;=\\; -16\\,(4 a^3 + 27 b^2).$$\nThe curve is smooth precisely when $\\Delta \\ne 0$; equivalently, the cubic $f(x) = x^3 + a x + b$ has three distinct roots over $\\bar k$.</p>\n\n<p>When $\\Delta \\ne 0$ the set $E(k)$ forms an abelian group under the chord-and-tangent construction, and the resulting group scheme $E/k$ is a one-dimensional abelian variety. This page asks: <em>what happens when $\\Delta = 0$?</em> The cubic is still a perfectly good plane curve — it just fails to be smooth. Its singular point either pinches two branches together (a node) or collapses them into a single cuspidal tangent. The smooth complement still carries a group law, but it is no longer the elliptic one: it is one of two much simpler groups.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-disc",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Discriminant watcher",
-            "hint": "drag $a$ and $b$ and watch the singularity form at $\\Delta=0$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n  <label>$a$ <input type=\"range\" id=\"d-a\" min=\"-3\" max=\"3\" step=\"0.02\" value=\"-1\"></label>\n  <span id=\"d-av\" class=\"small\">-1.00</span>\n  <label>$b$ <input type=\"range\" id=\"d-b\" min=\"-3\" max=\"3\" step=\"0.02\" value=\"0.5\"></label>\n  <span id=\"d-bv\" class=\"small\">0.50</span>\n  <button id=\"d-node\">snap to node ($a{=}1,b{=}0$ shift)</button>\n  <button id=\"d-cusp\">snap to cusp ($a{=}0,b{=}0$)</button>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"d-svg\" viewBox=\"0 0 560 360\" width=\"560\" height=\"360\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Discriminant watcher</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "d-out"
-              }
-            ],
-            "bodyScript": "  const A=$('#d-a'), B=$('#d-b'), Av=$('#d-av'), Bv=$('#d-bv');\n  const svg=$('#d-svg'), out=$('#d-out');\n  const nodeBtn=$('#d-node'), cuspBtn=$('#d-cusp');\n  const W=560,H=360,PAD=24;\n  const XMIN=-2.4,XMAX=2.4,YMIN=-2.8,YMAX=2.8;\n  const sx=x=>PAD+(x-XMIN)/(XMAX-XMIN)*(W-2*PAD);\n  const sy=y=>H-PAD-(y-YMIN)/(YMAX-YMIN)*(H-2*PAD);\n\n  function render(){\n    const a=+A.value, b=+B.value;\n    Av.textContent=a.toFixed(2); Bv.textContent=b.toFixed(2);\n    const D=-16*(4*a*a*a+27*b*b);\n    svg.innerHTML='';\n    // axes\n    svg.appendChild(SVG('line',{x1:PAD,y1:sy(0),x2:W-PAD,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:PAD,x2:sx(0),y2:H-PAD,stroke:'var(--line)'}));\n    // curve y^2 = f(x)\n    const N=700;\n    let up=[], dn=[];\n    for(let i=0;i<=N;i++){\n      const x=XMIN+(XMAX-XMIN)*i/N;\n      const r=x*x*x+a*x+b;\n      if(r<0){\n        if(up.length>1){\n          let d='M '+up.map(p=>p[0]+' '+p[1]).join(' L ');\n          svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':1.7}));\n          d='M '+dn.map(p=>p[0]+' '+p[1]).join(' L ');\n          svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':1.7}));\n        }\n        up=[]; dn=[];\n      } else {\n        const y=Math.sqrt(r);\n        up.push([sx(x),sy(y)]);\n        dn.push([sx(x),sy(-y)]);\n      }\n    }\n    if(up.length>1){\n      let d='M '+up.map(p=>p[0]+' '+p[1]).join(' L ');\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':1.7}));\n      d='M '+dn.map(p=>p[0]+' '+p[1]).join(' L ');\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':1.7}));\n    }\n    // mark singular point if near\n    let msg='Δ = -16(4a³ + 27b²) = '+D.toFixed(3)+'\\n';\n    if(Math.abs(D)<0.15){\n      // singular: f has a double root at x0 with f(x0)=0, f'(x0)=0 => x0=±sqrt(-a/3)\n      const disc=-a/3;\n      if(disc>=0){\n        const x0a=Math.sqrt(disc), x0b=-Math.sqrt(disc);\n        const va=x0a**3+a*x0a+b, vb=x0b**3+a*x0b+b;\n        const x0 = Math.abs(va)<Math.abs(vb)?x0a:x0b;\n        svg.appendChild(SVG('circle',{cx:sx(x0),cy:sy(0),r:5,fill:'var(--pink)'}));\n        svg.appendChild(SVG('text',{x:sx(x0)+10,y:sy(0)-6,'font-size':12,fill:'var(--pink)'})).textContent='singular';\n        msg += (Math.abs(a)<0.05?'cusp forming at origin (a→0, b→0).':'node forming.');\n      } else {\n        msg += 'Δ≈0 but no real singular point visible.';\n      }\n    } else if(D>0){\n      msg += 'smooth, two real components (oval + unbounded arm).';\n    } else {\n      msg += 'smooth, one real component.';\n    }\n    out.textContent=msg;\n  }\n  A.addEventListener('input',render);\n  B.addEventListener('input',render);\n  nodeBtn.addEventListener('click',()=>{ A.value=-3; B.value=2; render(); });\n  cuspBtn.addEventListener('click',()=>{ A.value=0; B.value=0; render(); });\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-disc"
+          "html": "<section id=\"recap\">\n<h2>1. Where does the curve stop being smooth?</h2>\n<p>Let $k$ be a field in which $2$ and $3$ are not $0$. We look at the curve <p style=\"text-align:center\">$\\displaystyle y^2=x^3+ax+b ,\\qquad a,b\\in k,$</p> together with one point $O$ at infinity. If the curve is smooth, it is an <a href=\"./elliptic-curves.html\">elliptic curve</a>, and its points form a group: three points on a line have the sum $O$.</p>\n<p>A point $(x,y)$ of the curve is <strong>singular</strong> if both partial derivatives of $y^2-x^3-ax-b$ are $0$ there. So $2y=0$ and $3x^2+a=0$. This means that $y=0$ and that $x$ is a double root of $x^3+ax+b$. A double root exists if and only if the <strong>discriminant</strong> is $0$: <p style=\"text-align:center\">$\\displaystyle \\Delta=-16\\,(4a^3+27b^2) .$</p> The factor $-16$ becomes useful in section 8. We look for singular curves over $\\mathbb R$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The buttons above step onto the discriminant locus $\\Delta = 0$. Two qualitatively different failures are possible, and the rest of this page is their anatomy.</p>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "node-planes",
+          "params": {
+            "widgetId": "w-nd-family",
+            "title": "Where does the curve stop being smooth?",
+            "hint": "choose $a$ and $b$; pink: the singular point",
+            "figure": "family",
+            "controls": "<div class=\"row\"><label for=\"nd-a\">$a$</label><input id=\"nd-a\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The number a\"><span id=\"nd-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nd-b\">$b$</label><input id=\"nd-b\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"5\" aria-label=\"The number b\"><span id=\"nd-b-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The number of pieces of the real curve does not tell us if it is smooth. A smooth curve can have one piece or two. And the curve with an isolated point has two pieces, but one of them is a single point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -51,37 +48,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sing\">\n<h2>2. Two singular cubic types: node and cusp</h2>\n\n<p>Up to a change of coordinates, every singular Weierstrass cubic over an algebraically closed field is isomorphic to exactly one of the following two curves:</p>\n\n<h3>The nodal cubic</h3>\n<p>$$C_{\\mathrm{node}} : y^2 = x^3 + x^2.$$\nThe singular point is the origin $(0,0)$. Writing $y^2 - x^3 - x^2 = 0$ and expanding the degree-$2$ part at the origin gives $y^2 - x^2 = (y-x)(y+x)$: two transverse linear factors. So at $(0,0)$ the curve has <em>two distinct tangent directions</em>, namely $y = x$ and $y = -x$. The point looks like two smooth branches crossing at an angle — a <strong>node</strong> (also called an <em>ordinary double point</em> or $A_1$-singularity).</p>\n\n<h3>The cuspidal cubic</h3>\n<p>$$C_{\\mathrm{cusp}} : y^2 = x^3.$$\nAgain the origin is singular. The degree-$2$ part at the origin is just $y^2$: a single linear factor $y$ repeated, giving <em>one tangent direction</em> $y = 0$ with multiplicity $2$. But the curve itself does not split into two branches; the unique tangent absorbs the singularity in a qualitatively different way. This is a <strong>cusp</strong> ($A_2$-singularity), parametrizable by $(x,y) = (t^2, t^3)$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-nvc",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Node vs. cusp side-by-side",
-            "hint": "tangent lines shown in yellow",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<svg id=\"nvc-svg\" viewBox=\"0 0 640 320\" width=\"640\" height=\"320\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Node vs. cusp side-by-side</title></svg>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\">Left: $y^2=x^3+x^2$ (node).  Right: $y^2=x^3$ (cusp).  Pink dot = singular point.</div>"
-              }
-            ],
-            "bodyScript": "  const svg=$('#nvc-svg');\n  const W=640,H=320,halfW=320,PAD=24;\n  const XMIN=-1.3,XMAX=2.3,YMIN=-2.2,YMAX=2.2;\n  function sx(panel,x){ const L=panel*halfW; return L+PAD+(x-XMIN)/(XMAX-XMIN)*(halfW-2*PAD); }\n  function sy(y){ return H-PAD-(y-YMIN)/(YMAX-YMIN)*(H-2*PAD); }\n  function plot(panel,f,color){\n    const N=900;\n    let up=[],dn=[];\n    for(let i=0;i<=N;i++){\n      const x=XMIN+(XMAX-XMIN)*i/N;\n      const r=f(x);\n      if(r<0){\n        if(up.length>1){\n          svg.appendChild(SVG('path',{d:'M '+up.map(p=>p[0]+' '+p[1]).join(' L '),fill:'none',stroke:color,'stroke-width':1.8}));\n          svg.appendChild(SVG('path',{d:'M '+dn.map(p=>p[0]+' '+p[1]).join(' L '),fill:'none',stroke:color,'stroke-width':1.8}));\n        }\n        up=[];dn=[];\n      } else {\n        const y=Math.sqrt(r);\n        up.push([sx(panel,x),sy(y)]);\n        dn.push([sx(panel,x),sy(-y)]);\n      }\n    }\n    if(up.length>1){\n      svg.appendChild(SVG('path',{d:'M '+up.map(p=>p[0]+' '+p[1]).join(' L '),fill:'none',stroke:color,'stroke-width':1.8}));\n      svg.appendChild(SVG('path',{d:'M '+dn.map(p=>p[0]+' '+p[1]).join(' L '),fill:'none',stroke:color,'stroke-width':1.8}));\n    }\n  }\n  function axes(panel){\n    svg.appendChild(SVG('line',{x1:sx(panel,XMIN),y1:sy(0),x2:sx(panel,XMAX),y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(panel,0),y1:PAD,x2:sx(panel,0),y2:H-PAD,stroke:'var(--line)'}));\n  }\n  // divider\n  svg.appendChild(SVG('line',{x1:halfW,y1:0,x2:halfW,y2:H,stroke:'var(--line)','stroke-dasharray':'3 4'}));\n  // Node\n  axes(0);\n  plot(0,x=>x*x*x+x*x,'var(--blue)');\n  // tangents y = ±x at origin\n  for(const s of [1,-1]){\n    svg.appendChild(SVG('line',{x1:sx(0,-1.1),y1:sy(-1.1*s),x2:sx(0,1.1),y2:sy(1.1*s),stroke:'var(--yellow)','stroke-width':1,'stroke-dasharray':'4 3',opacity:0.8}));\n  }\n  svg.appendChild(SVG('circle',{cx:sx(0,0),cy:sy(0),r:5,fill:'var(--pink)'}));\n  const t1=SVG('text',{x:sx(0,(XMAX+XMIN)/2),y:22,'font-size':13,fill:'var(--ink)','text-anchor':'middle','font-weight':600});\n  t1.textContent='y² = x³ + x²  (node)';\n  svg.appendChild(t1);\n  const t1b=SVG('text',{x:sx(0,0)-60,y:sy(0)-8,'font-size':11,fill:'var(--yellow)'});\n  t1b.textContent='two tangents: y = ±x';\n  svg.appendChild(t1b);\n\n  // Cusp\n  axes(1);\n  plot(1,x=>x*x*x,'var(--green)');\n  // tangent y=0 with multiplicity 2\n  svg.appendChild(SVG('line',{x1:sx(1,XMIN),y1:sy(0),x2:sx(1,XMAX),y2:sy(0),stroke:'var(--yellow)','stroke-width':2.5,'stroke-dasharray':'4 3',opacity:0.9}));\n  svg.appendChild(SVG('circle',{cx:sx(1,0),cy:sy(0),r:5,fill:'var(--pink)'}));\n  const t2=SVG('text',{x:sx(1,(XMAX+XMIN)/2),y:22,'font-size':13,fill:'var(--ink)','text-anchor':'middle','font-weight':600});\n  t2.textContent='y² = x³  (cusp)';\n  svg.appendChild(t2);\n  const t2b=SVG('text',{x:sx(1,0.4),y:sy(0)-8,'font-size':11,fill:'var(--yellow)'});\n  t2b.textContent='one tangent (mult 2): y = 0';\n  svg.appendChild(t2b);"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-nvc"
+          "html": "<section id=\"sing\">\n<h2>2. One line, one more point</h2>\n<p>We move the singular point to the origin. The equation becomes $y^2=x^3+cx^2$. Near the origin $x^3$ is very small, and we see almost $y^2=cx^2$.</p>\n<ul>\n<li>If $c\\ne0$, these are two different lines $y=\\pm\\sqrt c\\,x$. The singular point is a <strong>node</strong>, and the two lines are its tangent lines. They need not be defined over $k$: this depends on whether $c$ is a square in $k$.</li>\n<li>If $c=0$, the two lines are the same line $y=0$. The singular point is a <strong>cusp</strong>.</li>\n</ul>\n<p>Now take any line $y=tx$ through the origin. How often does it meet the curve?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><b>Algebraic test.</b> A singular point $(x_0,y_0)$ of the affine curve $F(x,y)=0$ is a node iff the Hessian $F_{xx} F_{yy} - F_{xy}^2$ is nonzero there (two distinct tangent lines), and a cusp iff it vanishes (tangent lines collide). For $F = y^2 - x^3 - a x - b$ at a singular point, this reduces cleanly to whether $a \\ne 0$ (node) or $a = 0$ (cusp) after translating the double root of $f(x)=x^3+ax+b$ to the origin.</div>\n\n<p>These two cases are exclusive and exhaustive for plane cubics: any singular Weierstrass cubic is, up to affine change of coordinates, either $y^2=x^3+x^2$ or $y^2=x^3$. Their global resolutions are both the projective line $\\mathbb{P}^1$ — each singular cubic is a <em>nodal</em> or <em>cuspidal degeneration</em> of genus $1$ down to genus $0$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "node-planes",
+          "params": {
+            "widgetId": "w-nd-lines",
+            "title": "One line, one more point",
+            "hint": "choose the curve and the slope $t$; pink: the singular point; green: the other point on the line",
+            "figure": "lines",
+            "controls": "<div class=\"row\" id=\"nd-c\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"1\">$y^2=x^3+x^2$</button><button type=\"button\" data-v=\"0\">$y^2=x^3$</button><button type=\"button\" data-v=\"-1\">$y^2=x^3-x^2$</button></div><div class=\"row\"><label for=\"nd-t\">$t$</label><input id=\"nd-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The slope t\"><span id=\"nd-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We put $y=tx$ into the equation and get $t^2x^2=x^3+cx^2$. So $x=0$ twice, or $x=t^2-c$. This gives formulas for all points: <p style=\"text-align:center\">$\\displaystyle x=t^2-c,\\qquad y=t\\,(t^2-c) .$</p> So a singular cubic is described by one number $t=\\frac yx$. A smooth cubic has no such formulas. In the language of <a href=\"./algebraic-curves-higher-genus.html\">algebraic curves</a>, the genus has gone down from $1$ to $0$.</p>\n<p>For a node the two values $t=\\pm\\sqrt c$ belong to the singular point. For a cusp it is one value, $t=0$. The point $O$ belongs to $t=\\infty$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Over an algebraically closed field in which $2$ and $3$ are not $0$, each singular curve $y^2=x^3+ax+b$ can be changed by a linear change of coordinates into $y^2=x^3+x^2$ (if $a\\ne0$) or into $y^2=x^3$ (if $a=0$).</div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -89,7 +83,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singular-cubics-reduction.html#reduction\">Singular cubics and reduction</a> · Reduction of a curve modulo $p$</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -98,7 +92,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -107,41 +109,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"grouplaw\">\n<h2>3. The group law on the smooth part</h2>\n\n<p>Remove the singular point from a nodal or cuspidal cubic, and what remains — the <em>smooth locus</em> $C^{\\mathrm{sm}}$ — is an honest variety of dimension $1$. Remarkably, the chord-and-tangent construction still produces a well-defined group law on $C^{\\mathrm{sm}}$. But the resulting group is no longer a mysterious elliptic thing; it is one of two very familiar commutative algebraic groups.</p>\n\n<h3>Nodal: smooth locus is the multiplicative group</h3>\n\n<p>Let $C : y^2 = x^3 + x^2$. The tangent directions at the node are $y = \\pm x$. The slope $u = y/x$ is a rational function on $C$, and substituting into the equation gives $u^2 = x+1$, so the curve is birational to the $u$-line via\n$$u \\longmapsto \\bigl(u^2-1,\\; u(u^2-1)\\bigr).$$\nThe two preimages of the node $(0,0)$ are $u = \\pm 1$ — one for each tangent branch. To turn this birational picture into an honest group, switch to the coordinate $t = (u+1)/(u-1)$ (a Möbius transformation that sends $u = 1$ to $\\infty$ and $u = -1$ to $0$). The smooth locus $C^{\\mathrm{sm}}$ then matches up with $t \\in \\mathbb{A}^1 \\setminus \\{0\\} = \\mathbb{G}_m$, and the chord-and-tangent law on $C^{\\mathrm{sm}}$ becomes ordinary multiplication in $t$:\n$$C^{\\mathrm{sm}} \\;\\xrightarrow{\\;\\sim\\;}\\; \\mathbb{G}_m.$$</p>\n\n<div class=\"ok\"><b>Statement.</b> On a nodal cubic, $C^{\\mathrm{sm}}(\\bar k) \\cong \\mathbb{G}_m(\\bar k) = \\bar k^{\\times}$ as algebraic groups.</div>\n\n<h3>Cuspidal: smooth locus is the additive group</h3>\n\n<p>Let $C : y^2 = x^3$. The unique tangent at the cusp is $y = 0$ with multiplicity $2$, and the affine curve is parametrized by\n$$t \\longmapsto (t^2, t^3), \\qquad t \\in \\mathbb{A}^1,$$\nwith the cusp itself at $t = 0$. To turn this into the group law, work projectively: the projective completion $Y^2 Z = X^3$ has the cusp $[0:0:1]$ and a smooth point at infinity $[0:1:0]$. Use the rational function $\\tau = x/y$ on $C$, which is regular on the smooth locus and satisfies $\\tau = 1/t$ in the affine parametrization (so $\\tau = 0$ at the point at infinity). The smooth locus is then identified with the $\\tau$-line $\\mathbb{A}^1$, and a direct check on the chord-and-tangent construction shows that addition of points on $C^{\\mathrm{sm}}$ corresponds to addition of $\\tau$-coordinates:\n$$C^{\\mathrm{sm}} \\;\\xrightarrow{\\;\\sim\\;}\\; \\mathbb{G}_a.$$</p>\n\n<div class=\"ok\"><b>Statement.</b> On a cuspidal cubic, $C^{\\mathrm{sm}}(\\bar k) \\cong \\mathbb{G}_a(\\bar k) = \\bar k$ as algebraic groups.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-param",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Parametrize the smooth locus",
-            "hint": "drag $t$; watch the point sweep",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n  <label><input type=\"radio\" name=\"pm\" value=\"node\" checked> nodal</label>\n  <label><input type=\"radio\" name=\"pm\" value=\"cusp\"> cuspidal</label>\n  <label>$t$ <input type=\"range\" id=\"pm-t\" min=\"-2.5\" max=\"2.5\" step=\"0.02\" value=\"1.2\"></label>\n  <span id=\"pm-tv\" class=\"small\">1.20</span>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"pm-svg\" viewBox=\"0 0 560 360\" width=\"560\" height=\"360\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Parametrize the smooth locus</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "pm-out"
-              }
-            ],
-            "bodyScript": "  const svg=$('#pm-svg'), tsl=$('#pm-t'), tv=$('#pm-tv'), out=$('#pm-out');\n  const radios=$$('input[name=\"pm\"]');\n  const W=560,H=360,PAD=28;\n  const XMIN=-1.4,XMAX=2.8,YMIN=-2.6,YMAX=2.6;\n  const sx=x=>PAD+(x-XMIN)/(XMAX-XMIN)*(W-2*PAD);\n  const sy=y=>H-PAD-(y-YMIN)/(YMAX-YMIN)*(H-2*PAD);\n  function mode(){ return radios.find(r=>r.checked).value; }\n  function render(){\n    const m=mode(), t=+tsl.value;\n    tv.textContent=t.toFixed(2);\n    svg.innerHTML='';\n    svg.appendChild(SVG('line',{x1:PAD,y1:sy(0),x2:W-PAD,y2:sy(0),stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:sx(0),y1:PAD,x2:sx(0),y2:H-PAD,stroke:'var(--line)'}));\n    // plot curve\n    const N=900;\n    let up=[],dn=[];\n    const f=m==='node'?(x=>x*x*x+x*x):(x=>x*x*x);\n    for(let i=0;i<=N;i++){\n      const x=XMIN+(XMAX-XMIN)*i/N;\n      const r=f(x);\n      if(r<0){\n        if(up.length>1){\n          svg.appendChild(SVG('path',{d:'M '+up.map(p=>p[0]+' '+p[1]).join(' L '),fill:'none',stroke:'var(--blue)','stroke-width':1.7}));\n          svg.appendChild(SVG('path',{d:'M '+dn.map(p=>p[0]+' '+p[1]).join(' L '),fill:'none',stroke:'var(--blue)','stroke-width':1.7}));\n        }\n        up=[];dn=[];\n      } else {\n        const y=Math.sqrt(r);\n        up.push([sx(x),sy(y)]); dn.push([sx(x),sy(-y)]);\n      }\n    }\n    if(up.length>1){\n      svg.appendChild(SVG('path',{d:'M '+up.map(p=>p[0]+' '+p[1]).join(' L '),fill:'none',stroke:'var(--blue)','stroke-width':1.7}));\n      svg.appendChild(SVG('path',{d:'M '+dn.map(p=>p[0]+' '+p[1]).join(' L '),fill:'none',stroke:'var(--blue)','stroke-width':1.7}));\n    }\n    // singular point\n    svg.appendChild(SVG('circle',{cx:sx(0),cy:sy(0),r:5,fill:'var(--pink)'}));\n    // parametrized point\n    let px,py,info;\n    if(m==='node'){\n      // (t^2-1, t(t^2-1))\n      px=t*t-1; py=t*(t*t-1);\n      info = '(x, y) = (t²-1, t(t²-1))\\n';\n      info+= 't='+t.toFixed(3)+'  ↦  ('+px.toFixed(3)+', '+py.toFixed(3)+')\\n';\n      info+= 'group law: t₁·t₂ (multiplication in 𝔾ₘ)';\n    } else {\n      px=t*t; py=t*t*t;\n      info = '(x, y) = (t², t³)\\n';\n      info+= 't='+t.toFixed(3)+'  ↦  ('+px.toFixed(3)+', '+py.toFixed(3)+')\\n';\n      info+= 'group law: t₁+t₂ (addition in 𝔾ₐ)';\n    }\n    if(Math.abs(t)>0.05 || m==='cusp'){\n      // For |t| large the point leaves the window: draw it on the edge, hollow, and say so.\n      const inWin = px>=XMIN && px<=XMAX && py>=YMIN && py<=YMAX;\n      const qx = sx(Math.max(XMIN,Math.min(XMAX,px))), qy = sy(Math.max(YMIN,Math.min(YMAX,py)));\n      svg.appendChild(SVG('circle',{cx:qx,cy:qy,r:5,fill:inWin?'var(--yellow)':'none',stroke:inWin?'var(--ink)':'var(--yellow)','stroke-width':inWin?1:1.6}));\n      const flipX = qx > W-150, flipY = qy < PAD+14;\n      const lbl=SVG('text',{x:qx+(flipX?-9:9),y:qy+(flipY?16:-4),'font-size':12,fill:'var(--yellow)','text-anchor':flipX?'end':'start'});\n      lbl.textContent = inWin ? 't' : 'point t is off the plot';\n      svg.appendChild(lbl);\n    }\n    out.textContent=info;\n  }\n  tsl.addEventListener('input',render);\n  radios.forEach(r=>r.addEventListener('change',render));\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-param"
+          "html": "<section id=\"grouplaw\">\n<h2>3. The group that is left</h2>\n<p>We remove the singular point. A line through two smooth points meets the curve in a third point, and this point is smooth too: a line through the singular point has only one other point. So we can define a group as before: three points on a line have the sum $O$. Which group is it?</p>\n<p>On the cusp $y^2=x^3$ we use the number $u=\\frac xy=\\frac1t$, with $u=0$ for $O$. On the node $y^2=x^3+x^2$ we use $w=\\frac{t+1}{t-1}$, with $w=1$ for $O$. The two values $t=\\pm1$ of the singular point become $w=\\infty$ and $w=0$. So $w$ takes all values $\\ne0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>These isomorphisms explain the entire structure. Over a field $k$, the smooth locus of a nodal cubic is $k^\\times$ (the \"multiplicative\" group law), while the smooth locus of a cuspidal cubic is $k$ itself (the \"additive\" group law). All the subtlety of an elliptic curve vanishes at the boundary; we are back in the territory of plain old algebra.</p>\n\n<div class=\"note\"><b>Why \"multiplicative\" / \"additive\" reduction.</b> The names come precisely from this: if the curve becomes nodal, its smooth locus looks like $\\mathbb{G}_m$ (multiplicative); if cuspidal, like $\\mathbb{G}_a$ (additive). The vocabulary is rigorously justified by the Néron model, but the mnemonic is already visible at the level of affine parametrizations.</div>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "node-planes",
+          "params": {
+            "widgetId": "w-nd-law",
+            "title": "Adding points on a line",
+            "hint": "choose the curve and two points by their numbers $u$ or $w$; yellow and orange: the two points; green: the third point on the line",
+            "figure": "law",
+            "controls": "<div class=\"row\" id=\"nd-k\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"c\">cusp, $u$</button><button type=\"button\" data-v=\"n\">node, $w$</button></div><div class=\"row\"><label for=\"nd-p\">first</label><input id=\"nd-p\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"5\" aria-label=\"The first point\"><span id=\"nd-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nd-q\">second</label><input id=\"nd-q\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"6\" aria-label=\"The second point\"><span id=\"nd-q-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Three smooth points are on a line if and only if $u_1+u_2+u_3=0$ on the cusp, and $w_1w_2w_3=1$ on the node. So the smooth points form the group $(k,+)$ for the cusp $y^2=x^3$, and the group $(k^\\times,\\cdot)$ for the node $y^2=x^3+x^2$.</div>\n<p><strong>Why?</strong> For the cusp, the point is $(\\frac1{u^2},\\frac1{u^3})$. It lies on the line $\\alpha x+\\beta y+\\gamma=0$ if $\\gamma u^3+\\alpha u+\\beta=0$. This polynomial has no term with $u^2$. So the sum of its roots is $0$. For the node the line gives a polynomial in $t$ of degree $3$: <p style=\"text-align:center\">$\\displaystyle q(t)=\\alpha(t^2-1)+\\beta t(t^2-1)+\\gamma .$</p> We have $q(1)=q(-1)=\\gamma$. If $q(t)=\\beta(t-t_1)(t-t_2)(t-t_3)$, this gives $\\prod(1-t_i)=\\prod(-1-t_i)=-\\prod(1+t_i)$. Therefore $\\prod\\frac{t_i+1}{t_i-1}=1$.</p>\n<p>These two groups are written $\\mathbb G_a$ and $\\mathbb G_m$. They are the simplest <a href=\"./group-schemes.html\">group schemes</a>. If the slopes $\\pm\\sqrt c$ of a node are not in $k$, the group is a twisted form of $k^\\times$. We meet it in section 6.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -150,45 +149,22 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reduction\">\n<h2>4. Reduction modulo $p$</h2>\n\n<p>Now let $E : y^2 = x^3 + a x + b$ with $a, b \\in \\mathbb{Z}$ — an elliptic curve over $\\mathbb{Q}$ with an <em>integral</em> Weierstrass model. For each prime $p$, reducing coefficients modulo $p$ gives a cubic over the finite field $\\mathbb{F}_p$:\n$$\\tilde E_p \\;:\\; y^2 \\equiv x^3 + \\bar a\\, x + \\bar b \\pmod{p}, \\qquad \\bar a, \\bar b \\in \\mathbb{F}_p.$$\nThis reduced curve $\\tilde E_p / \\mathbb{F}_p$ is sometimes an elliptic curve and sometimes a singular cubic. Which it is depends entirely on the discriminant modulo $p$.</p>\n\n<h3>A single arithmetic object, many faces</h3>\n\n<p>The family $\\tilde E_p$ as $p$ varies through all primes is not just a disconnected collection — it is the fiber family of a single scheme $\\mathcal{E} \\to \\Spec \\mathbb{Z}$, the <a href=\"./schemes.html\">scheme</a>-theoretic model of $E$ over the integers. The fiber over the closed point $(p) \\in \\Spec \\mathbb{Z}$ is exactly $\\tilde E_p$; the fiber over the generic point $(0)$ is $E/\\mathbb{Q}$. Singular fibers correspond to the primes of \"bad reduction.\"</p>\n\n<div class=\"note\"><b>Caveat: minimal models.</b> The reduction $\\tilde E_p$ depends on the chosen Weierstrass equation, not just on the $\\mathbb{Q}$-isomorphism class of $E$. For a given $E/\\mathbb{Q}$ there is a <em>minimal</em> Weierstrass equation at each $p$ (minimizing the $p$-adic valuation of $\\Delta$), and the \"official\" reduction type is read off the minimal model. On this page we take the chosen equation at face value.</div>\n\n<p>The basic dichotomy at a prime $p$ is:</p>\n<ul>\n  <li><strong>Good reduction</strong> at $p$: $\\tilde E_p$ is smooth, i.e.\\ an elliptic curve over $\\mathbb{F}_p$. This happens iff $\\Delta \\not\\equiv 0 \\pmod p$.</li>\n  <li><strong>Bad reduction</strong> at $p$: $\\tilde E_p$ is singular — a nodal or cuspidal cubic. This happens iff $p \\mid \\Delta$.</li>\n</ul>\n\n<p>Because $\\Delta$ is an integer, only finitely many primes divide it. Almost every prime is a prime of good reduction; the finitely many primes of bad reduction are distinguished arithmetic features of $E$ and collectively form its <em>conductor</em>.</p>\n\n"
+          "html": "<section id=\"reduction\">\n<h2>4. One curve, many primes</h2>\n<p>Let $a$ and $b$ be whole numbers with $\\Delta\\ne0$. Then $y^2=x^3+ax+b$ is an elliptic curve $E$ over $\\mathbb Q$. For each prime $p$ we can read the same equation modulo $p$. This is the <strong>reduction</strong> of the equation modulo $p$, a curve over the field $\\mathbb F_p$ with $p$ elements. Is it smooth?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "node-planes",
           "params": {
-            "widgetId": "w-fibration",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Arithmetic surface $\\mathcal{E} \\to \\Spec\\mathbb{Z}$",
-            "hint": "each vertical fiber is $\\tilde E_p$ over $\\mathbb{F}_p$",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n  <label>curve <select id=\"fb-curve\">\n    <option value=\"-1,0\">y² = x³ - x   (Δ = 64 = 2⁶)</option>\n    <option value=\"0,1\" selected>y² = x³ + 1   (Δ = -432 = -2⁴·3³)</option>\n    <option value=\"-7,10\">y² = x³ - 7x + 10</option>\n    <option value=\"1,-1\">y² = x³ + x - 1</option>\n  </select></label>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"fb-svg\" viewBox=\"0 0 640 280\" width=\"640\" height=\"280\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Arithmetic surface ℰ → Spec ℤ</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "fb-out"
-              }
-            ],
-            "bodyScript": "  const sel=$('#fb-curve'), svg=$('#fb-svg'), out=$('#fb-out');\n  const W=640,H=280,PADX=40,PADY=50;\n  const primes=[2,3,5,7,11,13,17,19,23,29,31];\n  function mod(n,m){ return ((n%m)+m)%m; }\n  function render(){\n    const [a,b]=sel.value.split(',').map(Number);\n    const D=-16*(4*a*a*a+27*b*b);\n    svg.innerHTML='';\n    // horizontal base line (Spec Z)\n    svg.appendChild(SVG('line',{x1:PADX-10,y1:H-PADY,x2:W-PADX+10,y2:H-PADY,stroke:'var(--mute)','stroke-width':1.5}));\n    // Under the base line's right end: beside it the label ran past the frame.\n    const t=SVG('text',{x:W-PADX+10,y:H-PADY+18,'font-size':12,fill:'var(--mute)','text-anchor':'end'});\n    t.textContent='Spec ℤ';\n    svg.appendChild(t);\n    // fiber above each prime\n    primes.forEach((p,i)=>{\n      const x=PADX + i*((W-2*PADX)/(primes.length-1));\n      const dm=mod(D,p);\n      const bad = dm===0;\n      let tag, color;\n      if(!bad){ tag='good'; color='var(--green)'; }\n      else {\n        // additive if a ≡ 0 mod p, else multiplicative\n        if(mod(a,p)===0 && mod(b,p)===0) { tag='add'; color='var(--pink)'; }\n        else if(mod(a,p)===0 && mod(b,p)!==0){ tag='add?'; color='var(--pink)'; }\n        else { tag='mult'; color='var(--yellow)'; }\n      }\n      // draw little oval/cross/pinch above the line\n      const cx=x, cy=H-PADY-50;\n      if(!bad){\n        // smooth torus: small oval\n        svg.appendChild(SVG('ellipse',{cx,cy,rx:14,ry:9,fill:'none',stroke:color,'stroke-width':1.6}));\n        svg.appendChild(SVG('ellipse',{cx,cy,rx:5,ry:3,fill:'none',stroke:color,'stroke-width':1}));\n      } else if(tag==='mult'){\n        // node: figure-8\n        svg.appendChild(SVG('path',{d:`M ${cx-12} ${cy-8} Q ${cx} ${cy+10} ${cx+12} ${cy-8} Q ${cx} ${cy+12} ${cx-12} ${cy-8} Z`,fill:'none',stroke:color,'stroke-width':1.6}));\n        svg.appendChild(SVG('circle',{cx,cy:cy+2,r:2.2,fill:color}));\n      } else {\n        // cusp: pointed shape\n        svg.appendChild(SVG('path',{d:`M ${cx-10} ${cy-10} Q ${cx} ${cy+12} ${cx+10} ${cy-10}`,fill:'none',stroke:color,'stroke-width':1.6}));\n        svg.appendChild(SVG('circle',{cx,cy:cy+6,r:2.2,fill:color}));\n      }\n      // vertical stem to axis\n      svg.appendChild(SVG('line',{x1:cx,y1:cy+12,x2:cx,y2:H-PADY-3,stroke:color,'stroke-width':1,'stroke-dasharray':'2 3'}));\n      // closed point on axis\n      svg.appendChild(SVG('circle',{cx,cy:H-PADY,r:3.2,fill:color}));\n      const lbl=SVG('text',{x:cx,y:H-PADY+18,'font-size':12,fill:'var(--ink)','text-anchor':'middle'});\n      lbl.textContent='('+p+')';\n      svg.appendChild(lbl);\n      const tg=SVG('text',{x:cx,y:cy-18,'font-size':10,fill:color,'text-anchor':'middle'});\n      tg.textContent=tag;\n      svg.appendChild(tg);\n    });\n    // generic point\n    const gx=W-PADX+8, gy=H-PADY;\n    // title\n    const ttl=SVG('text',{x:20,y:22,'font-size':12,fill:'var(--ink)'});\n    ttl.textContent='E : y² = x³ + ('+a+')x + ('+b+'),   Δ = '+D;\n    svg.appendChild(ttl);\n    // legend\n    const lg = [['smooth fiber (good)','var(--green)'],['nodal (mult)','var(--yellow)'],['cuspidal (add)','var(--pink)']];\n    lg.forEach((pair,k)=>{\n      const y0 = 46 + k*16;\n      svg.appendChild(SVG('circle',{cx:24,cy:y0-4,r:4,fill:pair[1]}));\n      const t=SVG('text',{x:34,y:y0,'font-size':11,fill:'var(--mute)'});\n      t.textContent=pair[0];\n      svg.appendChild(t);\n    });\n    // output: list bad primes\n    const badPrimes = primes.filter(p=>mod(D,p)===0);\n    out.textContent = 'Δ = '+D+'\\nbad primes in {2…31}: '+(badPrimes.length?badPrimes.join(', '):'(none)')+'\\nall other primes in range: good reduction.';\n  }\n  sel.addEventListener('change',render);\n  render();"
+            "widgetId": "w-nd-reduce",
+            "title": "One curve, many primes",
+            "hint": "choose the curve and the prime; the dots are the pairs $(x,y)$ that satisfy the equation modulo $p$; the pink ring marks a singular point",
+            "figure": "reduce",
+            "controls": "<div class=\"row\" id=\"nd-e\" role=\"group\" aria-label=\"The curve\"><button type=\"button\" data-v=\"r\">$x^3+2x+3$</button><button type=\"button\" data-v=\"s\">$x^3-2x+1$</button><button type=\"button\" data-v=\"t\">$x^3+7$</button></div><div class=\"row\" id=\"nd-l\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button></div>"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fibration"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#group\">Group law on cubic curves</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
@@ -196,11 +172,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./positive-characteristic-ag.html#f-singularities\">Positive-characteristic algebraic geometry</a> · $F$-singularities</div>\n    <div><a href=\"./singular-cubics-reduction.html#badtypes\">Singular cubics and reduction</a> · Bad reduction taxonomy</div>\n    <div><a href=\"./singular-cubics-reduction.html#counting\">Singular cubics and reduction</a> · Point counting and the Hasse bound</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>For $p\\gt3$ the reduction is smooth if and only if $p$ does not divide $\\Delta$. So only finitely many primes give a singular curve. We can see all these curves as members of one family: the equation defines a scheme over $\\operatorname{Spec}\\mathbb Z$. Over the prime $p$ its <a href=\"./schemes.html#fiber-over-point\">fibre</a> is the curve modulo $p$, and over the generic point it is $E$ itself.</p>\n<p>For $p=2$ and $p=3$ the short equation is not enough. There one uses the longer equation $y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6$ and a longer formula for $\\Delta$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -209,7 +185,23 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./positive-characteristic-ag.html#f-singularities\">Positive-characteristic algebraic geometry</a> · $F$-singularities</div>\n    <div><a href=\"./singular-cubics-reduction.html#badtypes\">Singular cubics and reduction</a> · Kinds of bad reduction</div>\n    <div><a href=\"./singular-cubics-reduction.html#counting\">Singular cubics and reduction</a> · Points modulo $p$ and the bound of Hasse</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -218,37 +210,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gvb\">\n<h2>5. Good reduction vs. bad reduction, numerically</h2>\n\n<p>The table below shows reduction types for several small examples. Scan for the pattern: good primes are the ones where $\\Delta$ remains a unit in $\\mathbb{F}_p$; bad primes are the ones where $p$ divides $\\Delta$.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-dtable",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Discriminant-mod-$p$ table",
-            "hint": "pick a curve; primes up to 19",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n  <label>curve <select id=\"dt-curve\">\n    <option value=\"-1,0\">y² = x³ - x  (Δ = 64)</option>\n    <option value=\"0,1\" selected>y² = x³ + 1  (Δ = -432)</option>\n    <option value=\"-7,10\">y² = x³ - 7x + 10  (conductor 40)</option>\n    <option value=\"-4,4\">y² = x³ - 4x + 4  (Δ = -4352)</option>\n    <option value=\"1,-1\">y² = x³ + x - 1  (Δ = -496)</option>\n  </select></label>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"dt-out\"></div>"
-              }
-            ],
-            "bodyScript": "  const sel=$('#dt-curve'), host=$('#dt-out');\n  const primes=[2,3,5,7,11,13,17,19];\n  function mod(n,m){ return ((n%m)+m)%m; }\n  function render(){\n    const [a,b]=sel.value.split(',').map(Number);\n    const D=-16*(4*a*a*a+27*b*b);\n    // build table\n    host.innerHTML='';\n    const tbl=document.createElement('table');\n    tbl.className='plain';\n    tbl.innerHTML = '<thead><tr><th>$p$</th><th>$\\\\Delta \\\\bmod p$</th><th>reduction</th><th>$|\\\\tilde E(\\\\mathbb{F}_p)|$</th></tr></thead>';\n    const tb=document.createElement('tbody');\n    for(const p of primes){\n      const dm = mod(D,p);\n      const good = dm !== 0;\n      let count='—';\n      if(good && p>2){\n        // compute |E(F_p)| via legendre\n        let N=1; // point at infinity\n        for(let x=0;x<p;x++){\n          const r=mod(x*x*x+a*x+b,p);\n          if(r===0) N++;\n          else {\n            // legendre symbol via Euler\n            let leg=1;\n            let base=r, e=(p-1)/2;\n            while(e>0){\n              if(e&1) leg=(leg*base)%p;\n              base=(base*base)%p;\n              e=Math.floor(e/2);\n            }\n            if(leg===1) N+=2;\n          }\n        }\n        count=String(N);\n      } else if(good && p===2){\n        // over F_2, just enumerate\n        let N=1;\n        for(let x=0;x<2;x++)\n          for(let y=0;y<2;y++)\n            if(mod(y*y - (x*x*x+a*x+b),2)===0) N++;\n        count=String(N);\n      }\n      // classify bad\n      let tag;\n      if(good){ tag='<span style=\"color:var(--green)\">good</span>'; }\n      else {\n        // check cusp vs node via gcd-style criterion: cusp iff a ≡ 0 mod p\n        if(mod(a,p)===0) tag='<span style=\"color:var(--pink)\">bad · additive (cusp)</span>';\n        else tag='<span style=\"color:var(--yellow)\">bad · multiplicative (node)</span>';\n      }\n      const tr=document.createElement('tr');\n      tr.innerHTML=`<td>${p}</td><td>${dm}</td><td>${tag}</td><td>${count}</td>`;\n      tb.appendChild(tr);\n    }\n    tbl.appendChild(tb);\n    host.appendChild(tbl);\n    const info=document.createElement('div');\n    info.className='small';\n    info.style.marginTop='.6rem';\n    info.innerHTML = '$\\\\Delta = -16(4a^3+27b^2) = '+D+'$';\n    host.appendChild(info);\n    if(typeof renderMathInElement==='function')\n      renderMathInElement(host,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});\n  }\n  sel.addEventListener('change',render);\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dtable"
+          "html": "<section id=\"gvb\">\n<h2>5. Good and bad primes</h2>\n<p>Different equations can describe the same curve $E$. We say that $E$ has <strong>good reduction</strong> at $p$ if some equation for it with whole coefficients is smooth modulo $p$. Otherwise it has <strong>bad reduction</strong>. In section 8 we find the best equation.</p>\n<table>\n<thead><tr><th>curve</th><th>$\\Delta$</th><th>bad primes $p\\gt3$</th></tr></thead>\n<tbody>\n<tr><td>$y^2=x^3+2x+3$</td><td>$-4400=-2^4\\cdot5^2\\cdot11$</td><td>$5$ and $11$, both with a node</td></tr>\n<tr><td>$y^2=x^3-2x+1$</td><td>$80=2^4\\cdot5$</td><td>$5$, a node</td></tr>\n<tr><td>$y^2=x^3+7$</td><td>$-21168=-2^4\\cdot3^3\\cdot7^2$</td><td>$7$, a cusp</td></tr>\n<tr><td>$y^2=x^3-x$</td><td>$64=2^6$</td><td>none</td></tr>\n</tbody></table>\n<p>For $p\\gt3$ it is easy to distinguish a node from a cusp. The singular curve has a cusp if and only if $x^3+ax+b$ has a triple root, and because the term $x^2$ is missing this means $a\\equiv b\\equiv0$ modulo $p$. No elliptic curve over $\\mathbb Q$ has good reduction at all primes. This is a theorem of John Tate.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The \"node vs. cusp\" determination in the table uses a coarse rule: at a prime $p \\mid \\Delta$, the reduction is additive (cusp) iff $\\bar a \\equiv 0$ in $\\mathbb{F}_p$, and otherwise it is multiplicative (node). This is correct when the singular point has been translated to the origin and no further vertical shift is needed — which holds, after a change of coordinates, for the examples above — but the precise distinction at small primes is subtle and is refined in the next section.</p>\n\n<div class=\"note\"><b>Conductor, briefly.</b> The conductor $N$ of an elliptic curve records which primes are bad <em>and</em> how bad: the $p$-adic valuation of $N$ is $1$ for multiplicative reduction and $\\ge 2$ for additive reduction (with $=2$ outside of $p=2,3$). This page stops short of defining $N$ precisely but everything here is a prerequisite.</div>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -257,38 +227,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"badtypes\">\n<h2>6. Bad reduction types: additive, split, non-split</h2>\n\n<p>Refining the good/bad dichotomy, bad reduction splits into three cases based on what kind of singularity appears and how it sits over $\\mathbb{F}_p$:</p>\n\n<table class=\"plain\">\n<thead><tr><th>reduction type</th><th>singularity</th><th>smooth part</th><th>criterion</th></tr></thead>\n<tbody>\n<tr><td><strong>good</strong></td><td>none</td><td>$E(\\mathbb{F}_p)$, a finite abelian group</td><td>$\\Delta \\not\\equiv 0 \\pmod p$</td></tr>\n<tr><td><strong>additive</strong></td><td>cusp</td><td>$\\mathbb{G}_a(\\mathbb{F}_p) \\cong \\mathbb{F}_p$, order $p$</td><td>$p \\mid \\Delta$; double root of $f(x)$ coincides with triple</td></tr>\n<tr><td><strong>split multiplicative</strong></td><td>node, tangents in $\\mathbb{F}_p$</td><td>$\\mathbb{G}_m(\\mathbb{F}_p) \\cong \\mathbb{F}_p^{\\times}$, order $p-1$</td><td>$p \\mid \\Delta$; tangent slopes $\\in \\mathbb{F}_p$</td></tr>\n<tr><td><strong>non-split multiplicative</strong></td><td>node, tangents in $\\mathbb{F}_{p^2}\\setminus\\mathbb{F}_p$</td><td>non-split torus, order $p+1$</td><td>$p \\mid \\Delta$; tangent slopes conjugate over $\\mathbb{F}_p$</td></tr>\n</tbody>\n</table>\n\n<h3>How to tell node from cusp from the tangent cone</h3>\n\n<p>Translate the singular point to the origin and look at the lowest-order terms of the equation. After the translation, the equation becomes, schematically,\n$$y^2 = (x - \\alpha)^2 (x - \\beta) \\;\\;\\leadsto\\;\\; y^2 - (\\alpha-\\beta)\\, x^2 + \\text{(higher)}.$$\nAt the singular point, the quadratic part is $y^2 - (\\alpha-\\beta) x^2$. This factors as\n$$(y - s x)(y + s x), \\qquad s = \\sqrt{\\alpha-\\beta},$$\nwhenever $\\alpha \\ne \\beta$ — giving two tangent lines and hence a node. When $\\alpha = \\beta$, the quadratic part degenerates to $y^2$, giving the single tangent of a cusp.</p>\n\n<p>For a node over $\\mathbb{F}_p$, the further question is whether the tangent slope $s = \\sqrt{\\alpha - \\beta}$ lives in $\\mathbb{F}_p$ or only in its quadratic extension $\\mathbb{F}_{p^2}$. This is precisely the question of whether $\\alpha - \\beta$ is a square in $\\mathbb{F}_p^{\\times}$ — a <a href=\"./quadratic-reciprocity.html\">Legendre symbol</a> computation.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-tan",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Tangent-cone classifier",
-            "hint": "enter a singular reduction; read off split vs. non-split",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n  <label>$a$ <input type=\"number\" id=\"tc-a\" value=\"3\" style=\"width:4.5rem\"></label>\n  <label>$b$ <input type=\"number\" id=\"tc-b\" value=\"2\" style=\"width:4.5rem\"></label>\n  <label>$p$ <input type=\"number\" id=\"tc-p\" value=\"5\" style=\"width:4.5rem\"></label>\n</div>"
-              },
-              {
-                "kind": "readout",
-                "id": "tc-out",
-                "content": "press classify…"
-              }
-            ],
-            "bodyScript": "  const A=$('#tc-a'), B=$('#tc-b'), P=$('#tc-p'), out=$('#tc-out');\n  function mod(n,m){ return ((n%m)+m)%m; }\n  function powmod(b,e,m){ let r=1; b=mod(b,m); while(e>0){ if(e&1) r=(r*b)%m; b=(b*b)%m; e=Math.floor(e/2);} return r; }\n  function leg(a,p){ a=mod(a,p); if(a===0) return 0; return powmod(a,(p-1)/2,p)===1?1:-1; }\n  function rootsCubic(a,b,p){\n    const r=[];\n    for(let x=0;x<p;x++) if(mod(x*x*x+a*x+b,p)===0) r.push(x);\n    return r;\n  }\n  function classify(){\n    const a=+A.value, b=+B.value, p=+P.value;\n    if(p<2 || !isPrime(p)){ out.textContent='p must be a prime ≥ 2.'; return; }\n    const D=mod(-16*(4*a*a*a+27*b*b),p);\n    if(D!==0){ out.textContent='Δ mod '+p+' = '+D+' ≠ 0 → good reduction (smooth over F_'+p+').'; return; }\n    // find double root of f(x) mod p: common root of f and f'\n    // f'=3x^2+a\n    let alpha=null;\n    for(let x=0;x<p;x++){\n      if(mod(x*x*x+a*x+b,p)===0 && mod(3*x*x+a,p)===0){ alpha=x; break; }\n    }\n    if(alpha===null){ out.textContent='Δ≡0 but no double root detected over F_'+p+' (likely a subtlety at small p).'; return; }\n    // find the simple root beta: f(x)=(x-alpha)^2 (x - beta), so -alpha^2 - 2 alpha beta ??? easier: sum of roots of x^3+ax+b = 0, so 2 alpha + beta = 0 mod p → beta = -2 alpha\n    const beta = mod(-2*alpha,p);\n    let msg = 'Δ ≡ 0 mod '+p+' → bad reduction.\\n';\n    msg += 'double root α = '+alpha+', simple root β = '+beta+' (mod '+p+').\\n';\n    if(mod(alpha-beta,p)===0){\n      msg += 'α = β → cusp → ADDITIVE reduction (smooth part ≅ 𝔾ₐ, order '+p+').';\n    } else {\n      const d = mod(alpha-beta,p);\n      const L = leg(d,p);\n      msg += 'α ≠ β; tangent-slope² ≡ '+d+' mod '+p+'.\\n';\n      if(L===1) msg += 'this is a square in F_'+p+' → SPLIT multiplicative (smooth part ≅ 𝔾ₘ, order '+(p-1)+').';\n      else msg += 'this is a non-square in F_'+p+' → NON-SPLIT multiplicative (smooth part order '+(p+1)+').';\n    }\n    out.textContent=msg;\n  }\n  function isPrime(n){ if(n<2) return false; for(let k=2;k*k<=n;k++) if(n%k===0) return false; return true; }\n  A.addEventListener('input',classify); B.addEventListener('input',classify); P.addEventListener('input',classify);\n  classify();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tan"
+          "html": "<section id=\"badtypes\">\n<h2>6. Which kind of node?</h2>\n<p>Let $x_0$ be the double root of $x^3+ax+b$ modulo $p$. The three roots have the sum $0$, so the third root is $-2x_0$, and <p style=\"text-align:center\">$\\displaystyle y^2=(x-x_0)^2\\,(x+2x_0) .$</p> Near $x_0$ the last factor is almost $3x_0$. So the slopes $m$ of the two tangent lines satisfy $m^2=3x_0$. If $x_0\\ne0$, this is a node. But are the slopes in $\\mathbb F_p$?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The non-split case is the subtlest. Over $\\mathbb{F}_p$ the two tangent lines are defined only after passing to $\\mathbb{F}_{p^2}$, where they get swapped by the Frobenius $\\mathrm{Frob}_p$. The smooth locus is then a <em>non-split torus</em> — the group of elements of norm $1$ in $\\mathbb{F}_{p^2}^{\\times}$, which has order $p+1$. Counting points of this non-split torus is what gives the characteristic \"$+1$\" (rather than \"$-1$\") behaviour in the $L$-factor at non-split primes.</p>\n\n<div class=\"note\"><b>Local $L$-factors (preview).</b> For an elliptic curve $E/\\mathbb{Q}$ and a prime $p$, the local factor of the <a href=\"./dirichlet-series-euler-products.html\">Hasse–Weil $L$-function</a> is\n$$L_p(E,s) \\;=\\; \\begin{cases} (1 - a_p p^{-s} + p^{1-2s})^{-1} & p \\text{ good} \\\\ (1 - p^{-s})^{-1} & p \\text{ split multiplicative} \\\\ (1 + p^{-s})^{-1} & p \\text{ non-split multiplicative} \\\\ 1 & p \\text{ additive} \\end{cases}$$\nwith $a_p = p + 1 - |\\tilde E(\\mathbb{F}_p)|$ in the good case. Read top to bottom: good primes contribute an order-$2$ Euler factor; bad primes degrade that factor to order $1$ (multiplicative) or kill it entirely (additive).</div>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "node-planes",
+          "params": {
+            "widgetId": "w-nd-kinds",
+            "title": "Which kind of node?",
+            "hint": "choose $p$ and the double root $x_0$; the ring marks the singular point",
+            "figure": "kinds",
+            "controls": "<div class=\"row\" id=\"nd-m\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"5\">$5$</button><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button></div><div class=\"row\"><label for=\"nd-x\">$x_0$</label><input id=\"nd-x\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The double root\"><span id=\"nd-x-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<table>\n<thead><tr><th>reduction</th><th>singular point</th><th>group of the smooth points</th><th>its order</th></tr></thead>\n<tbody>\n<tr><td>good</td><td>none</td><td>an elliptic curve over $\\mathbb F_p$</td><td>see section 7</td></tr>\n<tr><td>additive</td><td>cusp</td><td>$(\\mathbb F_p,+)$</td><td>$p$</td></tr>\n<tr><td>split multiplicative</td><td>node, slopes in $\\mathbb F_p$</td><td>$\\mathbb F_p^\\times$</td><td>$p-1$</td></tr>\n<tr><td>non-split multiplicative</td><td>node, slopes not in $\\mathbb F_p$</td><td>the elements of $\\mathbb F_{p^2}^\\times$ with $w^{p+1}=1$</td><td>$p+1$</td></tr>\n</tbody></table>\n<p>In the last case the slopes lie in the field $\\mathbb F_{p^2}$ with $p^2$ elements, and the map $z\\mapsto z^p$ exchanges them. A smooth point over $\\mathbb F_p$ has a number $w\\in\\mathbb F_{p^2}^\\times$, and exchanging the slopes changes $w$ to $\\frac1w$. So $w^p=\\frac1w$, and this means $w^{p+1}=1$.</p>\n<p>One can also ask how the whole family over $\\mathbb Z$ looks near the bad prime. If we make the surface smooth, the singular curve is replaced by several curves that meet in a certain pattern. Kunihiko Kodaira and André Néron found all patterns. For a node they form a ring of $n$ lines, where $n$ is the exponent of $p$ in $\\Delta$ (for the best equation of section 8, and $n=1$ gives the node itself). For cusps there are several other patterns.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -301,11 +267,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singular-cubics-reduction.html#minimal-model\">Singular cubics and reduction</a> · Minimal Weierstrass model and conductor</div>\n    <div><a href=\"./singular-cubics-reduction.html#counting\">Singular cubics and reduction</a> · Point counting and the Hasse bound</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singular-cubics-reduction.html#minimal-model\">Singular cubics and reduction</a> · Minimal equations and the conductor</div>\n    <div><a href=\"./singular-cubics-reduction.html#counting\">Singular cubics and reduction</a> · Points modulo $p$ and the bound of Hasse</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -314,75 +284,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"counting\">\n<h2>7. Counting points and the Hasse bound</h2>\n\n<p>The point count $|\\tilde E(\\mathbb{F}_p)|$ depends cleanly on the reduction type. Let us assemble the four cases.</p>\n\n<table class=\"plain\">\n<thead><tr><th>reduction</th><th>$|\\tilde E(\\mathbb{F}_p)|$</th><th>\"$a_p$\"</th></tr></thead>\n<tbody>\n<tr><td>good (smooth)</td><td>between $p+1-2\\sqrt{p}$ and $p+1+2\\sqrt{p}$</td><td>$a_p := p+1-|\\tilde E(\\mathbb{F}_p)|$</td></tr>\n<tr><td>split multiplicative</td><td>$p$ (that is, $(p-1)+1$ pts $=$ smooth locus $+$ singular pt)</td><td>$a_p = 1$</td></tr>\n<tr><td>non-split multiplicative</td><td>$p + 2$ $= (p+1)+1$</td><td>$a_p = -1$</td></tr>\n<tr><td>additive (cuspidal)</td><td>$p + 1$ $= p + 1$ pts $=$ smooth locus $\\mathbb{G}_a$ plus singular pt</td><td>$a_p = 0$</td></tr>\n</tbody>\n</table>\n\n<p>In each bad case the smooth locus contributes its known group order and the singular point adds $1$. In the good case there is no singular point and the genuinely deep bound is</p>\n\n<div class=\"ok\"><b>Hasse's theorem.</b> For $E/\\mathbb{F}_p$ smooth,\n$$\\bigl|\\,|E(\\mathbb{F}_p)| - (p+1)\\,\\bigr| \\;\\le\\; 2 \\sqrt{p}.$$\nEquivalently, $|a_p| \\le 2\\sqrt p$. This is a Riemann Hypothesis for $E$ over the finite field, proved by Hasse in 1933 and generalised to all varieties by Deligne.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-counter",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Point counter over $\\mathbb{F}_p$",
-            "hint": "try primes where the curve is good, and primes where it is bad",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n  <label>$a$ <input type=\"number\" id=\"ct-a\" value=\"-1\" style=\"width:4.5rem\"></label>\n  <label>$b$ <input type=\"number\" id=\"ct-b\" value=\"0\" style=\"width:4.5rem\"></label>\n  <label>$p$ <input type=\"number\" id=\"ct-p\" value=\"7\" style=\"width:4.5rem\"></label>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"ct-svg\" viewBox=\"0 0 400 400\" width=\"400\" height=\"400\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Point counter over $\\mathbb{F}_p$</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "ct-out"
-              }
-            ],
-            "bodyScript": "  const A=$('#ct-a'), B=$('#ct-b'), P=$('#ct-p'), svg=$('#ct-svg'), out=$('#ct-out');\n  const W=400,H=400,PAD=28;\n  function mod(n,m){ return ((n%m)+m)%m; }\n  function isPrime(n){ if(n<2) return false; for(let k=2;k*k<=n;k++) if(n%k===0) return false; return true; }\n  function render(){\n    const a=+A.value, b=+B.value, p=+P.value;\n    svg.innerHTML='';\n    if(p<2 || !isPrime(p) || p>41){ out.textContent='p must be a prime in [2,41].'; return; }\n    // grid\n    const cell=(W-2*PAD)/p;\n    for(let i=0;i<=p;i++){\n      svg.appendChild(SVG('line',{x1:PAD+i*cell,y1:PAD,x2:PAD+i*cell,y2:H-PAD,stroke:'color-mix(in srgb, var(--line) 60%, transparent)','stroke-width':0.5}));\n      svg.appendChild(SVG('line',{x1:PAD,y1:PAD+i*cell,x2:W-PAD,y2:PAD+i*cell,stroke:'color-mix(in srgb, var(--line) 60%, transparent)','stroke-width':0.5}));\n    }\n    // axes labels\n    const tx=SVG('text',{x:W/2,y:H-6,'font-size':11,fill:'var(--mute)','text-anchor':'middle'});\n    tx.textContent='x ∈ F_'+p; svg.appendChild(tx);\n    // points\n    const pts=[];\n    let singular=null;\n    const D=mod(-16*(4*a*a*a+27*b*b),p);\n    for(let x=0;x<p;x++){\n      const rhs=mod(x*x*x+a*x+b,p);\n      for(let y=0;y<p;y++){\n        if(mod(y*y-rhs,p)===0){\n          pts.push([x,y]);\n          // is (x,y) singular? partial: 2y, -(3x^2+a) both zero mod p\n          if(mod(2*y,p)===0 && mod(3*x*x+a,p)===0) singular=[x,y];\n        }\n      }\n    }\n    for(const [x,y] of pts){\n      const cx=PAD+(x+0.5)*cell, cy=H-PAD-(y+0.5)*cell;\n      const isSing = singular && singular[0]===x && singular[1]===y;\n      svg.appendChild(SVG('circle',{cx,cy,r:Math.max(2.2,cell*0.28),fill:isSing?'var(--pink)':'var(--green)'}));\n    }\n    const N = pts.length + 1; // +1 for point at infinity (O)\n    let msg = 'y² = x³ + ('+a+')x + ('+b+')  over F_'+p+'\\n';\n    msg += 'Δ mod p = '+D+'\\n';\n    if(D!==0){\n      msg += 'GOOD reduction.\\n';\n      msg += '|Ẽ(F_p)| = affine pts + O = '+pts.length+' + 1 = '+N+'\\n';\n      const ap = p+1-N;\n      msg += 'a_p = p + 1 − |Ẽ(F_p)| = '+ap+'\\n';\n      msg += '|a_p| ≤ 2√p ≈ '+(2*Math.sqrt(p)).toFixed(3)+'  (Hasse) → '+ (Math.abs(ap)<=2*Math.sqrt(p)+1e-9?'ok.':'VIOLATED?!');\n    } else {\n      msg += 'BAD reduction; singular point '+(singular?'at ('+singular[0]+','+singular[1]+')':'(not seen as an affine point)')+'\\n';\n      // classify\n      if(mod(a,p)===0 && mod(b,p)===0){\n        msg += 'looks cuspidal (a ≡ b ≡ 0) → ADDITIVE.\\n';\n      } else {\n        msg += 'nodal or cuspidal (see tangent-cone widget above).\\n';\n      }\n      msg += '|Ẽ(F_p)| (naive, counting the singular point) = '+N;\n    }\n    out.textContent = msg;\n  }\n  [A,B,P].forEach(e=>e.addEventListener('input',render));\n  [A,B,P].forEach(e=>e.addEventListener('change',render));\n  render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-counter"
+          "html": "<section id=\"counting\">\n<h2>7. How many points can a curve have?</h2>\n<p>Let $E$ be an elliptic curve over $\\mathbb F_p$. We count its points with $O$. For each $x$ there are $0$, $1$ or $2$ values $y$. If the squares were distributed by chance, we would expect about one for each $x$, and about $p+1$ points together. How far away from this can the number be?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "node-planes",
           "params": {
-            "widgetId": "w-hasse",
-            "titleTag": "span",
-            "hintTag": "span",
-            "title": "Hasse interval vs. point count",
-            "hint": "each dot is $|\\tilde E(\\mathbb{F}_p)|$ for one good prime",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n  <label>curve <select id=\"hs-curve\">\n    <option value=\"-1,0\">y² = x³ - x</option>\n    <option value=\"0,1\" selected>y² = x³ + 1</option>\n    <option value=\"-7,10\">y² = x³ - 7x + 10</option>\n    <option value=\"1,-1\">y² = x³ + x - 1</option>\n    <option value=\"-4,4\">y² = x³ - 4x + 4</option>\n  </select></label>\n</div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"hs-svg\" viewBox=\"0 0 640 320\" width=\"640\" height=\"320\" style=\"background:var(--inset);border:1px solid var(--line);border-radius:6px\"><title>Hasse interval vs. point count</title></svg>"
-              },
-              {
-                "kind": "readout",
-                "id": "hs-out"
-              }
-            ],
-            "bodyScript": "  const sel=$('#hs-curve'), svg=$('#hs-svg'), out=$('#hs-out');\n  const W=640,H=320,PADX=50,PADY=40;\n  const primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43];\n  function mod(n,m){ return ((n%m)+m)%m; }\n  function pointCount(a,b,p){\n    let N=1;\n    for(let x=0;x<p;x++){\n      const r=mod(x*x*x+a*x+b,p);\n      if(r===0){ N++; }\n      else if(p===2){\n        // F_2: check both y values\n        for(let y=0;y<2;y++) if(mod(y*y-r,2)===0) N++;\n      } else {\n        // Legendre symbol via Euler\n        let leg=1, base=r, e=(p-1)/2;\n        while(e>0){ if(e&1) leg=(leg*base)%p; base=(base*base)%p; e=Math.floor(e/2); }\n        if(leg===1) N+=2;\n      }\n    }\n    return N;\n  }\n  function render(){\n    const [a,b]=sel.value.split(',').map(Number);\n    const D=-16*(4*a*a*a+27*b*b);\n    svg.innerHTML='';\n    // axes\n    const pMin=2, pMax=primes[primes.length-1];\n    // y range: count from 0 to pMax + 2*sqrt(pMax)+2\n    const yMax = pMax + Math.ceil(2*Math.sqrt(pMax)) + 2;\n    const yMin = 0;\n    const sx = p => PADX + (p-pMin)/(pMax-pMin)*(W-2*PADX);\n    const sy = n => H-PADY - (n-yMin)/(yMax-yMin)*(H-2*PADY);\n    // axes\n    svg.appendChild(SVG('line',{x1:PADX,y1:sy(0),x2:W-PADX,y2:sy(0),stroke:'var(--mute)'}));\n    svg.appendChild(SVG('line',{x1:PADX,y1:PADY,x2:PADX,y2:H-PADY,stroke:'var(--mute)'}));\n    // tick marks on y axis\n    for(let v=0; v<=yMax; v+=10){\n      const y=sy(v);\n      svg.appendChild(SVG('line',{x1:PADX-4,y1:y,x2:PADX,y2:y,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:PADX-8,y:y+4,'font-size':10,fill:'var(--mute)','text-anchor':'end'});\n      t.textContent=String(v);\n      svg.appendChild(t);\n    }\n    // p+1 middle line\n    const midPts = primes.map(p=>[sx(p), sy(p+1)]);\n    svg.appendChild(SVG('path',{d:'M '+midPts.map(q=>q[0]+' '+q[1]).join(' L '),fill:'none',stroke:'var(--blue)','stroke-width':1,'stroke-dasharray':'4 3'}));\n    // Hasse band: p+1 ± 2 sqrt p, filled ribbon\n    const upper = primes.map(p=>[sx(p), sy(p+1+2*Math.sqrt(p))]);\n    const lower = primes.map(p=>[sx(p), sy(p+1-2*Math.sqrt(p))]);\n    const poly = upper.concat(lower.slice().reverse());\n    svg.appendChild(SVG('path',{d:'M '+poly.map(q=>q[0]+' '+q[1]).join(' L ')+' Z',fill:'var(--cyan)','fill-opacity':0.12,stroke:'var(--cyan)','stroke-width':0.6,'stroke-opacity':0.5}));\n    // plot points\n    const rows=[];\n    primes.forEach(p=>{\n      const dm = mod(D,p);\n      const x=sx(p);\n      if(dm===0){\n        // bad\n        svg.appendChild(SVG('line',{x1:x,y1:sy(0),x2:x,y2:sy(p+1),stroke:'var(--pink)','stroke-width':1,'stroke-dasharray':'2 3',opacity:0.6}));\n        svg.appendChild(SVG('text',{x,y:H-PADY+14,'font-size':10,fill:'var(--pink)','text-anchor':'middle'})).textContent='bad';\n        rows.push({p,N:'(bad)',ap:'—'});\n      } else {\n        const N = pointCount(a,b,p);\n        const ap = p+1-N;\n        svg.appendChild(SVG('circle',{cx:x,cy:sy(N),r:4,fill:'var(--yellow)',stroke:'#000','stroke-width':0.4}));\n        rows.push({p,N,ap});\n      }\n      // p label\n      const lbl=SVG('text',{x,y:H-PADY+14,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n      lbl.textContent=(dm===0?'':String(p));\n      if(dm!==0) svg.appendChild(lbl);\n    });\n    // legend\n    const lab1=SVG('text',{x:W/2,y:22,'font-size':12,fill:'var(--ink)','text-anchor':'middle'});\n    lab1.textContent='|Ẽ(F_p)| vs. Hasse band [p+1−2√p, p+1+2√p]';\n    svg.appendChild(lab1);\n    // build readout\n    let msg='';\n    rows.forEach(r=>{\n      msg += 'p='+String(r.p).padStart(3,' ')+'  |Ẽ|='+String(r.N).padStart(3,' ')+'  a_p='+r.ap+'\\n';\n    });\n    out.textContent=msg;\n  }\n  sel.addEventListener('change',render);\n  render();"
+            "widgetId": "w-nd-census",
+            "title": "How many points can a curve have?",
+            "hint": "choose $p$, $a$ and $b$; each bar shows how many of the smooth curves $y^2=x^3+ax+b$ have this number of points; pink: the distance $2\\sqrt p$ from $p+1$",
+            "figure": "census",
+            "controls": "<div class=\"row\" id=\"nd-n\" role=\"group\" aria-label=\"The prime p\"><span class=\"small\">$p=$</span><button type=\"button\" data-v=\"7\">$7$</button><button type=\"button\" data-v=\"11\">$11$</button><button type=\"button\" data-v=\"13\">$13$</button></div><div class=\"row\"><label for=\"nd-g\">$a$</label><input id=\"nd-g\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number a\"><span id=\"nd-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nd-h\">$b$</label><input id=\"nd-h\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The number b\"><span id=\"nd-h-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-hasse"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>A few calibration remarks. At a good prime, the group $\\tilde E(\\mathbb{F}_p)$ is a finite abelian group whose order lies in the Hasse interval $[p+1-2\\sqrt p,\\, p+1+2\\sqrt p]$; the integer $a_p$ is the single crucial invariant. At a multiplicative prime, $a_p \\in \\{+1,-1\\}$ encodes the split/non-split distinction and nothing else — the entire quadratic character over $\\mathbb{F}_{p^2}/\\mathbb{F}_p$ reduces to a sign. At additive primes there is no $a_p$ to speak of, and the Euler factor is trivial.</p>\n\n<h3>What this sets up</h3>\n\n<p>This page is the bridge between the global object $E/\\mathbb{Q}$ and its local behavior at a single prime. Each prime $p$ gives a local Euler factor $L_p(E,s)$; assembled over all primes they produce the global <a href=\"./dirichlet-series-euler-products.html\">Dirichlet series</a>\n$$L(E, s) \\;=\\; \\prod_p L_p(E, s),$$\nwhose analytic properties sit at the heart of modern number theory (modularity, Birch–Swinnerton-Dyer, and so on). The story of <a href=\"./modular-forms.html\">modular forms</a> enters because the coefficients $a_p$ of a suitable weight-$2$ modular form coincide with those of an elliptic curve — and the matching of $a_p$'s across good, split, non-split, and additive primes is exactly the compatibility one must verify.</p>\n\n<p>Two nearby pages deepen this picture from complementary directions. Reduction mod $p$ is the \"residue-field\" operation on the arithmetic scheme $\\mathcal{E} \\to \\Spec\\mathbb{Z}$; the general machinery of closed fibers and generic fibers is the subject of <a href=\"./schemes.html\">schemes</a> and <a href=\"./morphisms-fiber-products.html\">fiber products of morphisms</a>. On the other side, the local field $\\mathbb{Q}_p$ of <a href=\"./p-adic-numbers.html\">$p$-adic numbers</a> provides the right universe to study reduction as a <em>specialization</em>: the minimal Weierstrass model over $\\mathbb{Z}_p$, the Néron model, and the Tate uniformization of multiplicative-reduction curves $E(\\mathbb{Q}_p) = \\mathbb{Q}_p^{\\times}/q^{\\mathbb{Z}}$ all live there.</p>\n\n<div class=\"note\"><b>Forward reference.</b> The classification above is the local piece of a much larger picture. Globally, the modularity theorem of Wiles–Breuil–Conrad–Diamond–Taylor says that for every elliptic curve $E/\\mathbb{Q}$ there is a weight-$2$ cuspidal eigenform $f$ whose local Hecke eigenvalues $a_p(f)$ match the $a_p$'s computed here, prime by prime, including at bad primes. The four-case table of this section is exactly the local compatibility that modularity has to respect.</div>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (Hasse, 1933).</strong> $\\bigl|\\,p+1-|E(\\mathbb F_p)|\\,\\bigr|\\le2\\sqrt p$.</div>\n<p><strong>Why?</strong> Let $F$ be the map $(x,y)\\mapsto(x^p,y^p)$ of $E$ to itself. Its fixed points are the points over $\\mathbb F_p$. For whole numbers $m,n$ the degree of the homomorphism $mF-n$ is $pm^2-a_pmn+n^2$ with $a_p=p+1-|E(\\mathbb F_p)|$. A degree is never negative. So the quadratic form is never negative, and this gives $a_p^2-4p\\le0$.</p>\n<p>The numbers $a_p$ are put together in the <a href=\"./L-functions.html\">L-function</a> of $E$ over $\\mathbb Q$. Its factor at a good prime is $(1-a_pp^{-s}+p^{1-2s})^{-1}$. At a bad prime we define $a_p$ by the same count, where the singular point counts as one point. Then $a_p=1$ for split multiplicative, $a_p=-1$ for non-split multiplicative and $a_p=0$ for additive reduction, and the factor is $(1-a_pp^{-s})^{-1}$. That $L(E,s)$ comes from a modular form is the subject of the page on <a href=\"./modularity-and-flt.html\">modularity</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./elliptic-curves.html#group\">Group law on cubic curves</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -391,7 +324,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -400,15 +337,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"minimal-model\">\n<h2>8. Minimal Weierstrass models and the conductor</h2>\n\n<p>The reduction story so far was told over $\\mathbb{F}_p$, but for a global elliptic curve $E/\\mathbb{Q}$ we first have to pick <em>which</em> integer Weierstrass equation to reduce. Different models give different discriminants: replacing $(x,y) \\mapsto (u^2 x, u^3 y)$ scales $\\Delta$ by $u^{12}$, so an equation with $\\Delta = 2^{12}\\cdot 11$ describes the same curve as one with $\\Delta = 11$. The first is <em>non-minimal</em>; it has a spurious bad prime at $2$ that can be cleared.</p>\n\n<div class=\"note\"><strong>Minimal Weierstrass model.</strong> Over a discrete valuation ring $R$ with maximal ideal $\\mathfrak{p}$ (e.g. $R = \\mathbb{Z}_p$), a Weierstrass equation for $E$ with integer coefficients is <em>minimal at $\\mathfrak{p}$</em> if $v_{\\mathfrak{p}}(\\Delta)$ is as small as possible among integer models. Over $\\mathbb{Z}$, a <em>global minimal</em> model is one that is simultaneously minimal at every prime. For $E/\\mathbb{Q}$ such a global minimal model always exists (Néron), and its discriminant $\\Delta_{\\mathrm{min}}(E)$ is an invariant of the curve.</div>\n\n<p>Tate's algorithm is the explicit procedure: given any Weierstrass equation over $\\mathbb{Z}_p$, it either outputs a minimal model directly or detects a change of variables that reduces $v_p(\\Delta)$ by $12$. Iterate and you converge. Once you have the minimal model, the reduction type at $p$ (good, split/non-split multiplicative, or additive) is an invariant of the curve — not of the chosen equation.</p>\n\n<p>Attached to each bad prime is a non-negative integer $f_p$, the <strong>conductor exponent</strong>, defined so that</p>\n<p style=\"text-align:center\">$N(E) \\;=\\; \\prod_{p \\text{ bad}} p^{f_p}$</p>\n<p>is the <em>conductor</em> of $E$. The exponent encodes <em>how bad</em> the reduction is, and is bounded by:</p>\n\n<div class=\"ok\"><strong>Conductor exponents.</strong>\n<ul style=\"margin:.3rem 0\">\n  <li>$f_p = 1$ if the reduction is multiplicative (split or non-split) — a node.</li>\n  <li>$f_p = 2$ if the reduction is additive and $p \\ne 2, 3$ — a cusp.</li>\n  <li>$f_p \\le 2 + \\delta_p$ at $p = 2, 3$, where $\\delta_p$ is the additional \"wild\" part coming from ramification in the $\\ell$-adic Galois representation. Tate's algorithm computes $f_p$ case by case.</li>\n</ul>\nThis is Ogg's formula and the classification on Néron's list. The conductor $N(E)$ is the data that appears in every $L$-function formula for $E$.</div>\n\n<p>Worked example: take $E\\colon y^2 = x^3 + 1$ with (minimal) discriminant $\\Delta = -432 = -2^4\\cdot 3^3$. The curve has $j$-invariant $0$, and an analysis at each bad prime (Tate's algorithm) shows:</p>\n<ul>\n  <li>At $p = 2$: additive reduction, with $f_2 = 2$ (no wild contribution beyond the tame part for this curve).</li>\n  <li>At $p = 3$: additive reduction, with $f_3 = 2$.</li>\n</ul>\n<p>So the conductor is $N(E) = 2^2 \\cdot 3^2 = 36$ (this is Cremona 36a1 / LMFDB 36.a4). Note that $N = 36$ is strictly smaller than $|\\Delta| = 432$ — the conductor records the depth of the singular reduction, and the surplus power of $2$ and $3$ in $\\Delta$ does not feed into $N$. A different smooth curve with multiplicative reduction at $p = 11$ and good reduction elsewhere has $N = 11$, matching the famous \"smallest-conductor\" curve $y^2 + y = x^3 - x^2$ of Cremona label 11a3 (in the same isogeny class as the optimal 11a1).</p>\n\n<p>The conductor is the single most important arithmetic invariant of $E/\\mathbb{Q}$ after its $L$-function — modular forms of weight $2$ and level $N$ are (by modularity) in bijection with elliptic curves of conductor $N$, so the minimal model and its conductor are exactly the bridge between the geometric page above and the analytic picture on <a href=\"./modular-forms.html\">modular-forms.html</a>.</p>\n\n"
+          "html": "<section id=\"minimal-model\">\n<h2>8. The best equation</h2>\n<p>Put $x=u^2x_1$ and $y=u^3y_1$ into $y^2=x^3+ax+b$, and divide by $u^6$. We get $y_1^2=x_1^3+\\frac a{u^4}x_1+\\frac b{u^6}$. This is the same curve over $\\mathbb Q$, but its discriminant is $\\frac\\Delta{u^{12}}$. So $\\Delta$ can contain a prime only because the equation is badly chosen.</p>\n<p>We fix a prime $p\\gt3$ and look at the exponents of $p$ in $a$, $b$ and $\\Delta$. In general the exponent of $\\Delta$ is the smaller one of the exponents of $a^3$ and $b^2$. If these two are equal, the sum $4a^3+27b^2$ can contain extra factors $p$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "singular-cubics-minimal-model",
+          "slug": "node-planes",
           "params": {
-            "widgetId": "w-minmodel",
-            "title": "Minimal models and the u¹² scaling",
-            "hint": "pick a curve and a scaling $u$; watch $\\Delta = u^{12}\\Delta_0$ and the spurious bad primes"
+            "widgetId": "w-nd-scale",
+            "title": "Is this prime really bad?",
+            "hint": "choose the exponents of $p$ in $a$ and $b$, and the number of extra factors $p$ in $\\Delta$; dashed: the given equation; filled: after the division by $u^4$, $u^6$ and $u^{12}$ with the largest possible $u=p^k$",
+            "figure": "scale",
+            "controls": "<div class=\"row\"><label for=\"nd-i\">in $a$</label><input id=\"nd-i\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The exponent of p in a\"><span id=\"nd-i-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nd-j\">in $b$</label><input id=\"nd-j\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"1\" aria-label=\"The exponent of p in b\"><span id=\"nd-j-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"nd-z\">extra</label><input id=\"nd-z\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"Extra factors\"><span id=\"nd-z-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -416,20 +359,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-minmodel"
+          "type": "raw",
+          "html": "<p>An equation with whole coefficients is <strong>minimal</strong> at $p$ if the exponent of $p$ in $\\Delta$ is as small as possible. For $p\\gt3$ this means that $p^4\\nmid a$ or $p^6\\nmid b$. The curve has good reduction at $p$ if and only if the minimal equation is smooth modulo $p$. Over $\\mathbb Q$ there is always one equation (of the longer kind) that is minimal at all primes at once.</p>\n<p>The <strong>conductor</strong> $N$ of $E$ collects the bad primes with an exponent:</p>\n<table>\n<thead><tr><th>reduction at $p$</th><th>exponent of $p$ in $N$</th></tr></thead>\n<tbody>\n<tr><td>good</td><td>$0$</td></tr>\n<tr><td>multiplicative</td><td>$1$</td></tr>\n<tr><td>additive, $p\\gt3$</td><td>$2$</td></tr>\n<tr><td>additive, $p=2$ or $p=3$</td><td>at least $2$, at most $8$ for $p=2$ and at most $5$ for $p=3$</td></tr>\n</tbody></table>\n<p>For example, $y^2+y=x^3-x^2$ has $\\Delta=-11$ and the conductor $11$. This is the smallest conductor that an elliptic curve over $\\mathbb Q$ can have. An algorithm of John Tate from 1975 finds the minimal equation, the pattern of Kodaira and Néron and the conductor from any given equation.</p>\n<p>A cusp can disappear after we pass to a larger number field, a node cannot. For this reason multiplicative reduction is also called semistable. The page on <a href=\"./elliptic-curves.html\">elliptic curves</a> and the page on <a href=\"./bsd.html\">the conjecture of Birch and Swinnerton-Dyer</a> use all this.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./p-adic-numbers.html#abs\">p-adic norm and completion</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -438,7 +373,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
