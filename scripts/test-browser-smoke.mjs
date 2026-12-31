@@ -1306,9 +1306,18 @@ const PAGES = [
     interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
-    // Geometry. surface-3d engine (rotatable mesh).
+    // Riemannian geometry, on the teaching patterns.
     page: 'riemannian-geometry.html',
-    interact: [{ widget: 'w-curv-3d', drag: 'svg', by: [140, -40] }],
+    interact: [
+      { widget: 'w-rg-carry', click: '#ca-d [data-v="true"]' },
+      { widget: 'w-rg-paths', drag: '#w-rg-paths-board [data-key="M"]', by: [0, -90] },
+      { widget: 'w-rg-cylinder', click: '#cy-k [data-v="1"]' },
+      { widget: 'w-rg-triangle', drag: '#w-rg-triangle-board [data-key="c"]', by: [-40, 20] },
+      { widget: 'w-rg-spread', click: '#sp-k [data-v="-1"]' },
+      { widget: 'w-rg-ricci', click: '#w-rg-ricci-board [data-key="k0"]' },
+      { widget: 'w-rg-area', drag: '#w-rg-area-board [data-key="b"]', by: [60, 0] },
+    ],
+    quiz: 'riemannian-metrics',
   },
   {
     // Probability theory, on the teaching patterns: a sigma-algebra built from sets, product rules,
