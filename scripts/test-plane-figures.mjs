@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
+import { FIGURES as ESTIMATE, dice as estimateDice, error as walkError, look as lookAt, move as moveOn, steady as steadyFilter, step as filterStep, track as trackShip } from '../js/figures/estimate-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -43,7 +44,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'estimate-planes': ESTIMATE, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -91,6 +92,19 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
+});
+
+test('Kalman filtering: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  for (const [q, r] of [[1, 4], [2, 4], [1, 0.8], [3, 1]]) { const [P, K] = steadyFilter(q, r); let p = 8; for (let i = 0; i < 200; i++) p = filterStep(p, q, r); near(p, P); near(walkError(K, q, r), P); for (const k of [K - 0.05, K + 0.05]) assert.ok(walkError(k, q, r) > P); }
+  { const g = estimateDice(7); let x = 0, z = 0, s = 0; const n = 200000; for (let i = 0; i < n; i++) { x += g(); z += 0.6 * (x + 2 * g() - z); s += (z - x) ** 2; } near(s / n, walkError(0.6, 1, 4), 0.03); }
+  // The look back is the best fit to all measurements: solve the normal equations for the places and speeds directly.
+  { const y = [0.6, 1.4, 1.7, 3.2, 3.6, 5.4, 5.7, 7.3, 7.8], q = 0.1, n = y.length, N = 2 * n, A = Array.from({ length: N }, () => new Array(N + 1).fill(0)), add = (c, w, b) => { for (const [i, a] of c) { for (const [j, d] of c) A[i][j] += w * a * d; A[i][N] += w * a * b; } };
+    add([[0, 1]], 1 / 100, 0); add([[1, 1]], 1 / 4, 0); y.forEach((v, i) => add([[2 * i, 1]], 1, v)); const D = q * q * (1 / 3 - 1 / 4), I = [q / D, -q / 2 / D, q / 3 / D];
+    for (let t = 0; t + 1 < n; t++) { const u = [[2 * t, -1], [2 * t + 1, -1], [2 * t + 2, 1]], v = [[2 * t + 1, -1], [2 * t + 3, 1]], put = (c, d, w) => { for (const [i, a] of c) for (const [j, b] of d) A[i][j] += w * a * b; }; put(u, u, I[0]); put(u, v, I[1]); put(v, u, I[1]); put(v, v, I[2]); }
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (j !== i) { const f = A[j][i] / A[i][i]; for (let k = i; k <= N; k++) A[j][k] -= f * A[i][k]; }
+    const [f, b] = trackShip(y, q, 1); b.forEach((v, i) => near(v, A[2 * i][N] / A[2 * i][2 * i], 1e-6)); near(f[n - 1], b[n - 1]); }
+  { let c = [1, 0, 1]; for (let i = 0; i < 8; i++) { c = lookAt(moveOn(c), 1, 0.25); assert.ok(c[0] >= 1); } c = lookAt([4, 2, 3], 0, 1); near(c[0] + c[2], 3); }
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
