@@ -27,6 +27,15 @@
     color:var(--mute);font-size:0.82rem;padding:0.35rem 0.8rem;
     border-radius:999px;cursor:pointer;line-height:1.2;
     transition:color 120ms ease, background 120ms ease, border-color 120ms ease}
+  /* On a phone the thirteen fields are one menu, so the list starts on the first screen. */
+  .field-pick{display:none;margin:1.3rem 0 .6rem}
+  .field-pick label{display:block;color:var(--mute);font-size:.88rem;margin-bottom:.25rem}
+  .field-pick select{width:100%;max-width:100%;min-height:44px;font:inherit;font-size:1rem;text-overflow:ellipsis}
+  .list-state{color:var(--mute);font-size:.9rem;font-variant-numeric:tabular-nums;margin:0 0 1.2rem;
+    display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline}
+  .list-state button{border:0;background:none;padding:.2rem 0;color:var(--ink);font:inherit;cursor:pointer;
+    text-decoration:underline;text-underline-offset:.18em}
+  .list-state button[hidden]{display:none}
   .filters .chip:hover{color:var(--ink);background:var(--panel2)}
   .filters .chip.active{background:color-mix(in srgb, currentColor 14%, var(--panel));
     border-color:currentColor;color:var(--ink)}
@@ -82,6 +91,8 @@
   .ru-card.o .ru-section{color:var(--orange)}
 
   @media (max-width:640px){
+    .filters{display:none}
+    .field-pick{display:block}
     .ru-card{padding:0.5rem 0.65rem;gap:0.5rem;flex-wrap:wrap}
     .ru-card .ru-date{font-size:.8rem;min-width:5.2em}
     .ru-card .ru-title{font-size:0.88rem;flex:1 1 100%;order:3}
@@ -108,7 +119,9 @@
     <p class="sub">Every topic, most recently changed first. A topic's date is its last change a reader would notice: to its text or its quiz, not to how the page is built. Each topic's own list of changes is at the foot of its page.</p>
   </section>
 
-  <div class="filters" id="filters" role="toolbar" aria-label="Filter by section"></div>
+  <div class="filters" id="filters" role="toolbar" aria-label="Filter by field"></div>
+  <div class="field-pick" id="field-pick" hidden><label for="field">Field</label><select id="field"></select></div>
+  <p class="list-state" id="list-state" hidden><span role="status"></span><button type="button">Show all fields</button></p>
 
   <div id="list"></div>
 
@@ -161,29 +174,60 @@
     var filters = document.getElementById('filters');
     filters.innerHTML = '';
     var allChip = makeChip('__all__', 'All', null, counts.__all__);
-    allChip.classList.add('active');
-    allChip.setAttribute('aria-pressed', 'true');
     filters.appendChild(allChip);
     for(var k=0;k<sections.length;k++){
       var s = sections[k];
       if(!counts[s.id]) continue;
       filters.appendChild(makeChip(s.id, s.title, s.color, counts[s.id]));
     }
+    // The same fields as a menu, for a phone.
+    var chips = Array.prototype.slice.call(filters.children);
+    var pick = document.getElementById('field');
+    chips.forEach(function(chip){
+      var o = document.createElement('option');
+      o.value = chip.dataset.sectionId;
+      o.textContent = chip.firstChild.nodeValue + ' (' + counts[o.value] + ')';
+      pick.appendChild(o);
+    });
+    pick.parentNode.hidden = false;
+    var state = document.getElementById('list-state'), showAll = state.querySelector('button');
+    state.hidden = false;
 
-    renderList(entries, sectionMap, '__all__');
-
+    // The address holds the field (?field=<id>), so reload, Back and a shared link keep it.
+    function fieldInUrl(){
+      var id = new URLSearchParams(location.search).get('field');
+      return id && counts[id] && id !== '__all__' ? id : '__all__';
+    }
+    function show(id){
+      chips.forEach(function(chip){
+        var on = chip.dataset.sectionId === id;
+        chip.classList.toggle('active', on);
+        chip.setAttribute('aria-pressed', String(on));
+      });
+      pick.value = id;
+      state.firstChild.textContent = id === '__all__' ? entries.length + ' topics'
+        : counts[id] + ' of ' + entries.length + ' topics in ' + pick.selectedOptions[0].textContent.replace(/ \(\d+\)$/, '');
+      showAll.hidden = id === '__all__';
+      renderList(entries, sectionMap, id);
+    }
+    function choose(id){
+      if(id === fieldInUrl()) return;
+      var url = new URL(location.href);
+      if(id === '__all__') url.searchParams.delete('field'); else url.searchParams.set('field', id);
+      history.pushState(null, '', url);
+      show(id);
+    }
     filters.addEventListener('click', function(ev){
       var chip = ev.target.closest('.chip');
-      if(!chip) return;
-      var prev = filters.querySelector('.chip.active');
-      if(prev){
-        prev.classList.remove('active');
-        prev.setAttribute('aria-pressed', 'false');
-      }
-      chip.classList.add('active');
-      chip.setAttribute('aria-pressed', 'true');
-      renderList(entries, sectionMap, chip.dataset.sectionId);
+      if(chip) choose(chip.dataset.sectionId);
     });
+    pick.addEventListener('change', function(){ choose(pick.value); });
+    showAll.addEventListener('click', function(){
+      choose('__all__');
+      (pick.offsetParent ? pick : chips[0]).focus();   // the button pressed is gone
+    });
+    window.addEventListener('popstate', function(){ show(fieldInUrl()); });
+    show(fieldInUrl());
   }
 
   function makeChip(sectionId, label, color, count){
