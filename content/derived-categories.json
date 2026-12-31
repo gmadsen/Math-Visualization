@@ -1,39 +1,41 @@
 {
   "topic": "derived-categories",
   "title": "Derived categories",
-  "hero": "<section class=\"hero\">\n  <h1>Derived categories</h1>\n  <p class=\"sub\">Inverting quasi-isomorphisms: triangulated structure, exact triangles, and derived functors $RF, LF$.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Derived categories</h1>\n  <p class=\"sub\">To compute Ext or Tor we replace a module by a resolution, and there are many of them. All give the same answer. In the derived category they are the same object. Then derived functors become ordinary functors, Ext groups become groups of morphisms, and long exact sequences come from triangles.</p>\n</section>",
   "sections": [
     {
       "id": "homotopy-category",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"homotopy-category\">\n<h2>1. The homotopy category $K(\\mathcal{A})$</h2>\n<p>Fix an abelian category $\\mathcal{A}$ — concretely, $\\mathcal{A} = \\mathrm{Mod}\\,R$ for a ring $R$, or $\\mathcal{A} = \\mathrm{Sh}(X)$ for sheaves of abelian groups on a space. The category of <strong>chain complexes</strong> $\\mathrm{Ch}(\\mathcal{A})$ has, as objects, $\\mathbb{Z}$-graded sequences $\\dots \\to X^{n-1} \\xrightarrow{d} X^n \\xrightarrow{d} X^{n+1} \\to \\dots$ with $d \\circ d = 0$, and as morphisms <em>chain maps</em> $f^\\bullet$ commuting with the differentials. The cohomology functor $H^n(X^\\bullet) = \\ker d^n / \\mathrm{im}\\,d^{n-1}$ takes a complex to a graded object of $\\mathcal{A}$.</p>\n\n<p>Two chain maps $f, g \\colon X^\\bullet \\to Y^\\bullet$ are <strong>chain homotopic</strong>, written $f \\simeq g$, if there is a degree $-1$ map $s = (s^n \\colon X^n \\to Y^{n-1})$ with $f - g = ds + sd$. The geometric content: $s$ is a \"chain-level nullhomotopy\" of the difference $f - g$. Its key consequence is that homotopic maps induce the <em>same</em> map on cohomology — so cohomology is an invariant of the homotopy class.</p>\n\n<p>The <strong>homotopy category</strong> $K(\\mathcal{A})$ has the same objects as $\\mathrm{Ch}(\\mathcal{A})$ but morphisms $\\Hom_K(X, Y) = \\Hom_{\\mathrm{Ch}}(X, Y) / (\\simeq)$. Composition is well-defined because chain homotopy is preserved by pre- and post-composition. Equivalently $K(\\mathcal{A}) = \\mathrm{Ch}(\\mathcal{A})[\\text{nullhomotopic maps}^{-1}]$ — we have inverted chain maps homotopic to zero, which is enough to make $H^n$ a representable functor on $K(\\mathcal{A})$ but <em>not</em> yet enough to identify quasi-isomorphic complexes (that comes in §2).</p>\n\n<p>Why $K$ before $D$? Quasi-isomorphisms in $\\mathrm{Ch}(\\mathcal{A})$ don't admit a calculus of fractions — but their image in $K(\\mathcal{A})$ does, because identifying homotopic maps is exactly what's needed to make the localization manageable. $K(\\mathcal{A})$ already carries the shift functor $X[1]^n = X^{n+1}$ (with $d_{X[1]} = -d_X$) and the mapping cone construction; the localization map $K(\\mathcal{A}) \\to D(\\mathcal{A})$ will preserve both.</p>\n\n"
+          "html": "<section id=\"homotopy-category\">\n<h2>1. Chain maps up to homotopy</h2>\n<p>Let $\\mathcal A$ be an <a href=\"./homological.html#abelian\">abelian category</a>. You can think of abelian groups or of modules over a ring. A <strong>complex</strong> $X$ consists of objects $X^n$ for all integers $n$ and of maps $d\\colon X^n\\to X^{n+1}$ with $dd=0$. On this page the differential raises the degree. The <strong>cohomology</strong> is $H^n(X)=\\ker(d\\colon X^n\\to X^{n+1})/\\operatorname{im}(d\\colon X^{n-1}\\to X^n)$. A <strong>chain map</strong> $f\\colon X\\to Y$ consists of maps $f\\colon X^n\\to Y^n$ with $df=fd$. It gives maps $H^n(X)\\to H^n(Y)$.</p>\n<p>When do two chain maps give the same maps on cohomology? One good reason is this: there are maps $s\\colon X^n\\to Y^{n-1}$, one degree down, with $f-g=ds+sd$. We test it for $g=0$. The complex has $\\mathbb Z$ in the degrees $0$ and $1$, and $0$ elsewhere. The map $d$ is multiplication by a number, and so are $f$ and $s$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "derived-categories-chain-homotopy",
+          "slug": "derived-planes",
           "params": {
-            "widgetId": "w-chain-homotopy",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-chain-homotopy\">\n  <div class=\"hd\"><div class=\"ttl\">A chain homotopy between two maps</div><div class=\"hint\">click a vertical / diagonal arrow to inspect</div></div>\n  <svg id=\"svg-chain-homotopy\" viewBox=\"0 0 560 260\" width=\"100%\"><title>Chain complexes X and Y in three degrees with chain maps f, g and homotopy s</title>\n    <defs>\n      <marker id=\"ch-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/></marker>\n      <marker id=\"ch-arr-y\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--yellow)\"/></marker>\n      <marker id=\"ch-arr-c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--cyan)\"/></marker>\n      <marker id=\"ch-arr-p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--pink)\"/></marker>\n    </defs>\n    <!-- top row: X -->\n    <text x=\"40\"  y=\"80\" font-size=\"13\" fill=\"var(--mute)\">X•</text>\n    <text x=\"120\" y=\"80\" text-anchor=\"middle\" font-size=\"14\">Xⁿ⁻¹</text>\n    <text x=\"280\" y=\"80\" text-anchor=\"middle\" font-size=\"14\">Xⁿ</text>\n    <text x=\"440\" y=\"80\" text-anchor=\"middle\" font-size=\"14\">Xⁿ⁺¹</text>\n    <line x1=\"160\" y1=\"76\" x2=\"240\" y2=\"76\" stroke=\"var(--ink)\" stroke-width=\"1.4\" marker-end=\"url(#ch-arr)\"/>\n    <line x1=\"320\" y1=\"76\" x2=\"400\" y2=\"76\" stroke=\"var(--ink)\" stroke-width=\"1.4\" marker-end=\"url(#ch-arr)\"/>\n    <text x=\"200\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\">𝑑</text>\n    <text x=\"360\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\">𝑑</text>\n    <!-- bottom row: Y -->\n    <text x=\"40\"  y=\"220\" font-size=\"13\" fill=\"var(--mute)\">Y•</text>\n    <text x=\"120\" y=\"220\" text-anchor=\"middle\" font-size=\"14\">Yⁿ⁻¹</text>\n    <text x=\"280\" y=\"220\" text-anchor=\"middle\" font-size=\"14\">Yⁿ</text>\n    <text x=\"440\" y=\"220\" text-anchor=\"middle\" font-size=\"14\">Yⁿ⁺¹</text>\n    <line x1=\"160\" y1=\"216\" x2=\"240\" y2=\"216\" stroke=\"var(--ink)\" stroke-width=\"1.4\" marker-end=\"url(#ch-arr)\"/>\n    <line x1=\"320\" y1=\"216\" x2=\"400\" y2=\"216\" stroke=\"var(--ink)\" stroke-width=\"1.4\" marker-end=\"url(#ch-arr)\"/>\n    <text x=\"200\" y=\"234\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\">𝑑</text>\n    <text x=\"360\" y=\"234\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\">𝑑</text>\n    <!-- vertical f arrows (yellow, slight left offset) -->\n    <line class=\"ch-pick\" data-key=\"f-1\" x1=\"112\" y1=\"92\" x2=\"112\" y2=\"208\" stroke=\"var(--yellow)\" stroke-width=\"1.6\" marker-end=\"url(#ch-arr-y)\" style=\"cursor:pointer\"/>\n    <line class=\"ch-pick\" data-key=\"f-0\" x1=\"272\" y1=\"92\" x2=\"272\" y2=\"208\" stroke=\"var(--yellow)\" stroke-width=\"1.6\" marker-end=\"url(#ch-arr-y)\" style=\"cursor:pointer\"/>\n    <line class=\"ch-pick\" data-key=\"f-p\" x1=\"432\" y1=\"92\" x2=\"432\" y2=\"208\" stroke=\"var(--yellow)\" stroke-width=\"1.6\" marker-end=\"url(#ch-arr-y)\" style=\"cursor:pointer\"/>\n    <text x=\"100\" y=\"155\" font-size=\"12\" fill=\"var(--yellow)\">𝑓</text>\n    <!-- vertical g arrows (cyan, slight right offset) -->\n    <line class=\"ch-pick\" data-key=\"g-1\" x1=\"132\" y1=\"92\" x2=\"132\" y2=\"208\" stroke=\"var(--cyan)\" stroke-width=\"1.6\" marker-end=\"url(#ch-arr-c)\" style=\"cursor:pointer\"/>\n    <line class=\"ch-pick\" data-key=\"g-0\" x1=\"292\" y1=\"92\" x2=\"292\" y2=\"208\" stroke=\"var(--cyan)\" stroke-width=\"1.6\" marker-end=\"url(#ch-arr-c)\" style=\"cursor:pointer\"/>\n    <line class=\"ch-pick\" data-key=\"g-p\" x1=\"452\" y1=\"92\" x2=\"452\" y2=\"208\" stroke=\"var(--cyan)\" stroke-width=\"1.6\" marker-end=\"url(#ch-arr-c)\" style=\"cursor:pointer\"/>\n    <text x=\"138\" y=\"155\" font-size=\"12\" fill=\"var(--cyan)\">𝑔</text>\n    <!-- diagonal s arrows (pink, going up and to the left) -->\n    <line class=\"ch-pick\" data-key=\"s-0\" x1=\"260\" y1=\"208\" x2=\"160\" y2=\"92\" stroke=\"var(--pink)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" marker-end=\"url(#ch-arr-p)\" style=\"cursor:pointer\"/>\n    <line class=\"ch-pick\" data-key=\"s-p\" x1=\"420\" y1=\"208\" x2=\"320\" y2=\"92\" stroke=\"var(--pink)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\" marker-end=\"url(#ch-arr-p)\" style=\"cursor:pointer\"/>\n    <text x=\"210\" y=\"155\" font-size=\"12\" fill=\"var(--pink)\">𝑠</text>\n    <text x=\"370\" y=\"155\" font-size=\"12\" fill=\"var(--pink)\">𝑠</text>\n  </svg>\n  <div class=\"readout\" id=\"ch-readout\">click an arrow above — yellow $f$, cyan $g$, dashed pink $s$ — to see what it does and the relation $f - g = ds + sd$ at that degree.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const ro = document.getElementById('ch-readout');\n  if(!ro) return;\n  const TXT = {\n    'f-1': \"$f^{n-1}\\\\colon X^{n-1} \\\\to Y^{n-1}$ — a component of the chain map $f$. Chain-map condition: $d \\\\circ f^{n-1} = f^n \\\\circ d$.\",\n    'f-0': \"$f^{n}\\\\colon X^{n} \\\\to Y^{n}$ — degree-$n$ component of $f$. Used in the homotopy relation: $f^n - g^n = d \\\\circ s^n + s^{n+1} \\\\circ d$.\",\n    'f-p': \"$f^{n+1}\\\\colon X^{n+1} \\\\to Y^{n+1}$ — degree-$(n{+}1)$ component of $f$.\",\n    'g-1': \"$g^{n-1}\\\\colon X^{n-1} \\\\to Y^{n-1}$ — a competing chain map, possibly different from $f^{n-1}$.\",\n    'g-0': \"$g^{n}\\\\colon X^{n} \\\\to Y^{n}$ — at this degree, $f^n - g^n$ is precisely $d s^n + s^{n+1} d$.\",\n    'g-p': \"$g^{n+1}\\\\colon X^{n+1} \\\\to Y^{n+1}$.\",\n    's-0':  \"$s^{n}\\\\colon X^{n} \\\\to Y^{n-1}$ — degree $-1$, the chain homotopy. Witnesses $f \\\\simeq g$ via $f^n - g^n = d \\\\circ s^n + s^{n+1} \\\\circ d$. Note $s$ does NOT commute with $d$.\",\n    's-p':  \"$s^{n+1}\\\\colon X^{n+1} \\\\to Y^{n}$ — next component of the homotopy. Together with $s^n$ it controls degree $n$ of $f - g$.\",\n  };\n  document.querySelectorAll('#svg-chain-homotopy .ch-pick').forEach(el => {\n    el.addEventListener('click', () => {\n      const k = el.getAttribute('data-key');\n      ro.innerHTML = TXT[k] || '';\n      if(window.renderMathInElement){\n        renderMathInElement(ro, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n      }\n    });\n  });\n})();\n</script>"
+            "widgetId": "w-dv-homotopy",
+            "title": "Is this map homotopic to 0?",
+            "hint": "choose the numbers $d$, $f$ and $s$",
+            "figure": "homotopy",
+            "controls": "<div class=\"row\"><label for=\"dh-a\">$d$</label><input id=\"dh-a\" type=\"range\" min=\"1\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The number d\"><span id=\"dh-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"dh-f\">$f$</label><input id=\"dh-f\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\" aria-label=\"The number f\"><span id=\"dh-f-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"dh-s\">$s$</label><input id=\"dh-s\" type=\"range\" min=\"-1\" max=\"4\" step=\"1\" value=\"0\" aria-label=\"The number s\"><span id=\"dh-s-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-chain-homotopy"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<div class=\"note\"><strong>Worked example.</strong> Let $R = k$ a field and consider the complex $X = (\\,k \\xrightarrow{1} k\\,)$ in degrees $0,1$. The identity chain map $\\mathrm{id}_X$ and the zero chain map $0$ are <em>chain homotopic</em> via $s\\colon X^1 \\to X^0$, $s = 1$: indeed $ds + sd = 1 \\cdot 1 + 0 = 1 = \\mathrm{id} - 0$ in degree $1$, and similarly in degree $0$. So $[\\mathrm{id}] = [0]$ in $K(\\mathcal{A})$, hence $X \\cong 0$ already in $K(\\mathcal{A})$ — for an acyclic complex, passing to $D(\\mathcal{A})$ would also kill it via quasi-iso, but here homotopy already does the job.</div>\n\n"
+          "html": "<div class=\"ok\"><strong>Definition.</strong> Two chain maps $f,g\\colon X\\to Y$ are <strong>homotopic</strong>, $f\\simeq g$, if there are maps $s\\colon X^n\\to Y^{n-1}$ with $f-g=ds+sd$. The <strong>homotopy category</strong> $K(\\mathcal A)$ has the complexes as objects and the homotopy classes of chain maps as morphisms.</div>\n<p>This works because homotopy fits with composition. If $f-g=ds+sd$ and $h\\colon Y\\to Z$ is a chain map, then $hf-hg=d(hs)+(hs)d$. In the same way we can compose on the other side.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Homotopic chain maps give the same maps on cohomology.</div>\n<p><strong>Proof.</strong> Let $dx=0$. Then $f(x)-g(x)=ds(x)+sd(x)=d(s(x))$. So the difference is in the image of $d$, and it is $0$ in cohomology. $\\square$</p>\n<p>An isomorphism in $K(\\mathcal A)$ is called a <strong>homotopy equivalence</strong>. It consists of $f\\colon X\\to Y$ and $g\\colon Y\\to X$ with $gf\\simeq\\mathrm{id}$ and $fg\\simeq\\mathrm{id}$. A complex is <strong>contractible</strong> if its identity is homotopic to $0$. Then it is isomorphic to $0$ in $K(\\mathcal A)$. In the figure this is the case for $d=1$.</p>\n<p>Two operations on complexes will be used all the time. The <strong>shift</strong> $X[1]$ is $X$ moved one degree to the left: $X[1]^n=X^{n+1}$, and the differential gets a minus sign. So $H^n(X[1])=H^{n+1}(X)$. An object $M$ of $\\mathcal A$ is seen as the complex with $M$ in degree $0$ and $0$ elsewhere. Then $M[i]$ has $M$ in degree $-i$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#complexes\">Chain complexes and homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -46,11 +48,23 @@
         },
         {
           "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#complexes\">Chain complexes and homology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./algebraic-k-theory-foundations.html#q-construction\">Algebraic K-theory foundations</a> · Quillen's Q-construction and higher K-theory</div>\n    <div><a href=\"./derived-categories.html#quasi-isomorphisms\">Derived categories</a> · Quasi-isomorphisms and localization</div>\n    <div><a href=\"./model-categories.html#axioms\">Model categories</a> · Quillen's model category axioms</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -59,24 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"quasi-isomorphisms\">\n<h2>2. Quasi-isomorphisms and localization</h2>\n<p>A chain map $f \\colon X^\\bullet \\to Y^\\bullet$ is a <strong>quasi-isomorphism</strong> if the induced map $H^n(f) \\colon H^n(X) \\to H^n(Y)$ is an isomorphism for every $n \\in \\mathbb{Z}$. Quasi-isomorphisms generalize the relation between a complex and its cohomology: an injective resolution $M \\hookrightarrow I^\\bullet$ is the prototype example, with the inclusion $M[0] \\to I^\\bullet$ a quasi-iso even though $M$ and $I^\\bullet$ are very different complexes.</p>\n\n<p>Quasi-isomorphisms are <em>not</em> isomorphisms in $\\mathrm{Ch}(\\mathcal{A})$ or even in $K(\\mathcal{A})$ in general. Standard counterexample in $\\mathcal{A} = \\mathrm{Ab}$: the chain map $\\mathbb{Z} \\xrightarrow{2} \\mathbb{Z}$ (in degrees $0, 1$) maps to $0 \\to \\mathbb{Z}/2$ (concentrated in degree $1$) by reduction mod $2$ — a quasi-iso, but no chain map back exists, so it has no inverse in $K(\\mathcal{A})$.</p>\n\n<p>The fix is <strong>localization</strong>: invert quasi-isos formally. The derived category $D(\\mathcal{A}) := K(\\mathcal{A})[\\mathrm{qis}^{-1}]$ has the same objects, and morphisms $X \\to Y$ are <em>roofs</em> $X \\xleftarrow{s} Z \\xrightarrow{f} Y$ with $s$ a quasi-iso, modulo a calculus-of-fractions equivalence. The quasi-iso class satisfies the <strong>Ore conditions</strong> in $K(\\mathcal{A})$ (closed under composition, the \"two-out-of-three\" property, and a roof-completion property), so the localization is well-behaved and not merely abstract nonsense — every $D$-morphism has a roof representative.</p>\n\n<p>The universal property: any functor $F\\colon K(\\mathcal{A}) \\to \\mathcal{D}$ sending quasi-isos to isomorphisms factors uniquely through $D(\\mathcal{A})$. So $D(\\mathcal{A})$ is what you build when you accept \"having the same cohomology\" as the working definition of \"isomorphic complex.\"</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "derived-categories-qis-scrubber",
-          "params": {
-            "widgetId": "w-qis-scrubber",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-qis-scrubber\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  MVProofScrubber.init('#w-qis-scrubber', {\n    title: \"Anatomy of a quasi-isomorphism\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 460 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"Two complexes of abelian groups\",\n        body: \"Take $\\\\mathcal{A} = \\\\mathrm{Ab}$. The complex $X^\\\\bullet$ is $\\\\mathbb{Z} \\\\xrightarrow{\\\\,2\\\\,} \\\\mathbb{Z}$ in degrees $0$ and $1$. The complex $Y^\\\\bullet$ is $0 \\\\to \\\\mathbb{Z}/2$, also concentrated in degree $1$. They look very different — but their cohomologies coincide.\",\n        svgInner: \"<text x='30' y='40' font-size='13' fill='var(--mute)'>X•:</text><text x='80' y='40' font-size='14' fill='var(--ink)'>ℤ</text><text x='130' y='40' font-size='12' fill='var(--mute)'>—2→</text><text x='190' y='40' font-size='14' fill='var(--ink)'>ℤ</text><text x='240' y='40' font-size='12' fill='var(--mute)'>(degrees 0, 1)</text><text x='30' y='110' font-size='13' fill='var(--mute)'>Y•:</text><text x='80' y='110' font-size='14' fill='var(--ink)'>0</text><text x='130' y='110' font-size='12' fill='var(--mute)'>→</text><text x='190' y='110' font-size='14' fill='var(--ink)'>ℤ/2</text><text x='240' y='110' font-size='12' fill='var(--mute)'>(degrees 0, 1)</text>\"\n      },\n      {\n        title: \"Compute the cohomology of X\",\n        body: \"$H^0(X) = \\\\ker(2\\\\colon \\\\mathbb{Z} \\\\to \\\\mathbb{Z}) = 0$ — multiplication by $2$ is injective. $H^1(X) = \\\\mathrm{coker}(2) = \\\\mathbb{Z}/2$. So $H^\\\\bullet(X) = (0, \\\\mathbb{Z}/2)$ concentrated in degree $1$.\",\n        svgInner: \"<text x='30' y='40' font-size='13' fill='var(--mute)'>H⁰(X):</text><text x='130' y='40' font-size='14' fill='var(--yellow)'>0</text><text x='180' y='40' font-size='12' fill='var(--mute)'>(ker of ×2)</text><text x='30' y='110' font-size='13' fill='var(--mute)'>H¹(X):</text><text x='130' y='110' font-size='14' fill='var(--yellow)'>ℤ/2</text><text x='180' y='110' font-size='12' fill='var(--mute)'>(coker of ×2)</text>\"\n      },\n      {\n        title: \"Cohomology of Y is read off\",\n        body: \"Since $Y$ has zero in degree $0$ and $\\\\mathbb{Z}/2$ in degree $1$ with no nontrivial differentials, $H^0(Y) = 0$ and $H^1(Y) = \\\\mathbb{Z}/2$. So $X$ and $Y$ have isomorphic cohomology — already a strong hint they should be identified.\",\n        svgInner: \"<text x='30' y='40' font-size='13' fill='var(--mute)'>H⁰(Y):</text><text x='130' y='40' font-size='14' fill='var(--cyan)'>0</text><text x='30' y='110' font-size='13' fill='var(--mute)'>H¹(Y):</text><text x='130' y='110' font-size='14' fill='var(--cyan)'>ℤ/2</text>\"\n      },\n      {\n        title: \"Build a chain map f: X → Y\",\n        body: \"Define $f^0 = 0\\\\colon \\\\mathbb{Z} \\\\to 0$ and $f^1 = \\\\pi\\\\colon \\\\mathbb{Z} \\\\twoheadrightarrow \\\\mathbb{Z}/2$ the reduction mod $2$. Square commutes: $\\\\pi \\\\circ 2 = 0$ in $\\\\mathbb{Z}/2$, and $0 \\\\circ \\\\mathrm{id} = 0$ on the $Y$ side. So $f$ is a genuine chain map.\",\n        svgInner: \"<text x='30' y='40' font-size='13' fill='var(--mute)'>X•:</text><text x='80' y='40' font-size='14'>ℤ</text><text x='130' y='40' font-size='12' fill='var(--mute)'>—2→</text><text x='190' y='40' font-size='14'>ℤ</text><text x='30' y='110' font-size='13' fill='var(--mute)'>Y•:</text><text x='80' y='110' font-size='14'>0</text><text x='130' y='110' font-size='12' fill='var(--mute)'>→</text><text x='190' y='110' font-size='14'>ℤ/2</text><line x1='84' y1='52' x2='84' y2='100' stroke='var(--yellow)' stroke-width='1.6' marker-end='url(#qis-arr)'/><line x1='194' y1='52' x2='194' y2='100' stroke='var(--yellow)' stroke-width='1.6' marker-end='url(#qis-arr)'/><text x='95' y='80' font-size='12' fill='var(--yellow)'>f⁰=0</text><text x='205' y='80' font-size='12' fill='var(--yellow)'>f¹=π</text><defs><marker id='qis-arr' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='var(--yellow)'/></marker></defs>\"\n      },\n      {\n        title: \"Verify f is a quasi-isomorphism\",\n        body: \"On $H^0$: $H^0(X) = 0 \\\\xrightarrow{0} 0 = H^0(Y)$, trivially an iso. On $H^1$: $H^1(f)\\\\colon \\\\mathbb{Z}/2 \\\\to \\\\mathbb{Z}/2$ sends a representative $[a] \\\\in \\\\mathrm{coker}(2)$ to $\\\\pi(a) = a \\\\bmod 2$ — the identity map of $\\\\mathbb{Z}/2$. So $H^\\\\bullet(f)$ is iso in every degree: $f$ is a quasi-iso.\",\n        svgInner: \"<text x='40' y='50' font-size='13' fill='var(--ink)'>H⁰(f): 0 → 0</text><text x='250' y='50' font-size='12' fill='var(--green)'>✓ iso</text><text x='40' y='110' font-size='13' fill='var(--ink)'>H¹(f): ℤ/2 → ℤ/2</text><text x='250' y='110' font-size='12' fill='var(--green)'>✓ iso (= id)</text><text x='40' y='170' font-size='13' fill='var(--yellow)'>so f is a quasi-isomorphism.</text>\"\n      },\n      {\n        title: \"But f has no inverse in K(A)\",\n        body: \"Could a chain map $g\\\\colon Y \\\\to X$ invert $f$? Then $g^1 \\\\circ \\\\pi = \\\\mathrm{id}_{\\\\mathbb{Z}}$ in degree $1$ — impossible: $\\\\pi$ kills $2\\\\mathbb{Z}$ so any post-composition factors through $\\\\mathbb{Z}/2$, never reaching the surjection onto $\\\\mathbb{Z}$. No chain map back, so $f$ is not invertible in $K(\\\\mathrm{Ab})$.\",\n        svgInner: \"<text x='30' y='50' font-size='13' fill='var(--pink)'>Want: g: Y → X with f∘g = id, g∘f = id (in K).</text><text x='30' y='90' font-size='13' fill='var(--mute)'>Need g¹: ℤ/2 → ℤ with g¹∘π = id_ℤ.</text><text x='30' y='130' font-size='13' fill='var(--ink)'>Impossible: g¹ factors via |ℤ/2| = 2.</text><text x='30' y='170' font-size='13' fill='var(--pink)'>So in K(Ab), f is not an iso.</text>\"\n      },\n      {\n        title: \"Localize: invert quasi-isos formally\",\n        body: \"Defining $D(\\\\mathcal{A}) := K(\\\\mathcal{A})[\\\\mathrm{qis}^{-1}]$ forces $f$ to become an isomorphism. Morphisms in $D$ are <em>roofs</em> $X \\\\xleftarrow{s} Z \\\\xrightarrow{h} Y$ with $s$ a quasi-iso; the formal inverse $f^{-1}$ is the roof $Y \\\\xleftarrow{f} X \\\\xrightarrow{\\\\mathrm{id}} X$. Two complexes with the same cohomology become isomorphic in $D(\\\\mathcal{A})$.\",\n        svgInner: \"<text x='220' y='50' text-anchor='middle' font-size='13' fill='var(--ink)'>X • • Y</text><text x='220' y='110' text-anchor='middle' font-size='15' fill='var(--yellow)'>X ←—Z—→ Y</text><text x='220' y='130' text-anchor='middle' font-size='11' fill='var(--mute)'>(s a quasi-iso, h any chain map)</text><text x='220' y='180' text-anchor='middle' font-size='13' fill='var(--green)'>X ≅ Y in D(A)</text>\"\n      },\n    ],\n  });\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-qis-scrubber"
+          "html": "<section id=\"quasi-isomorphisms\">\n<h2>2. Quasi-isomorphisms</h2>\n<p>Which changes of a complex do not change the cohomology? We start with $\\mathbb Z\\xrightarrow{2}\\mathbb Z$ in the degrees $0$ and $1$. Its cohomology is $\\mathbb Z/2$ in degree $1$. Now we add pieces $\\mathbb Z\\xrightarrow{k}\\mathbb Z$ in two neighbouring degrees.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "derived-planes",
+          "params": {
+            "widgetId": "w-dv-pieces",
+            "title": "Larger complex, same cohomology?",
+            "hint": "tap the boxes; choose the number $k$ of the pieces",
+            "figure": "pieces",
+            "controls": "<div class=\"row\" id=\"dp-k\" role=\"group\" aria-label=\"The number k\"><span class=\"small\">$k=$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"0\">$0$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A chain map $f\\colon X\\to Y$ is a <strong>quasi-isomorphism</strong> if $H^n(f)\\colon H^n(X)\\to H^n(Y)$ is an isomorphism for every $n$. A complex is <strong>acyclic</strong> if all its cohomology is $0$.</div>\n<p>Every homotopy equivalence is a quasi-isomorphism. The piece with $k=1$ is contractible, so adding it gives a homotopy equivalence. But there are more interesting cases.</p>\n<p><strong>Example.</strong> Let $X$ be $\\mathbb Z\\xrightarrow{2}\\mathbb Z$ in the degrees $-1$ and $0$. The quotient map $\\mathbb Z\\to\\mathbb Z/2$ in degree $0$ is a chain map $s\\colon X\\to\\mathbb Z/2$. The cohomology of $X$ is $\\mathbb Z/2$ in degree $0$, and $s$ is a quasi-isomorphism. It has no inverse, not even up to homotopy: a chain map $\\mathbb Z/2\\to X$ needs a homomorphism $\\mathbb Z/2\\to\\mathbb Z$, and the only one is $0$.</p>\n<p>In general, a <a href=\"./homological.html#resolutions\">projective resolution</a> of a module $M$ is a quasi-isomorphism $P\\to M$, where $P$ consists of projective modules in degrees $\\le0$. An injective resolution is a quasi-isomorphism $M\\to I$, with injective modules in degrees $\\ge0$.</p>\n<h3>Projective modules make it easy</h3>\n<p>A complex is <strong>bounded above</strong> if $X^n=0$ for all large $n$, and <strong>bounded below</strong> if $X^n=0$ for all very negative $n$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $P$ be a complex of projective objects that is bounded above, and let $X$ be acyclic. Then every chain map $f\\colon P\\to X$ is homotopic to $0$.</div>\n<p><strong>Proof.</strong> We construct $s\\colon P^n\\to X^{n-1}$, starting with $s=0$ in large degrees and going down. Suppose that $f=ds+sd$ holds in degree $n+1$. In degree $n$ let $e=f-sd\\colon P^n\\to X^n$. Then</p>\n<p style=\"text-align:center\">$\\displaystyle de=fd-(ds)d=fd-(f-sd)d=sdd=0.$</p>\n<p>So the values of $e$ lie in $\\ker d$, and this is the image of $d\\colon X^{n-1}\\to X^n$, because $X$ is acyclic. Because $P^n$ is projective, $e=ds$ for some $s\\colon P^n\\to X^{n-1}$. This is $f=ds+sd$ in degree $n$. $\\square$</p>\n<p>In the same way, every chain map from an acyclic complex to a complex of injective objects that is bounded below is homotopic to $0$.</p>\n<div class=\"ok\"><strong>Consequence.</strong> A quasi-isomorphism between two complexes of projective objects that are bounded above is a homotopy equivalence.</div>\n<p>We will see the reason in <a href=\"#triangulated-structure\">section 4</a>, with the cone. In particular, two projective resolutions of $M$ are homotopy equivalent. That is why Ext and Tor do not depend on the resolution.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -93,7 +117,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -102,24 +130,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"derived-category\">\n<h2>3. The derived category $D(\\mathcal{A})$</h2>\n<p>The <strong>derived category</strong> $D(\\mathcal{A})$ is characterized by a universal property: it is a category equipped with a functor $Q\\colon K(\\mathcal{A}) \\to D(\\mathcal{A})$ that inverts every quasi-isomorphism, and is initial among such — any functor $F\\colon K(\\mathcal{A}) \\to \\mathcal{D}$ that sends quasi-isos to isomorphisms factors uniquely through $Q$. By the same trick used in commutative algebra, $D(\\mathcal{A})$ exists: morphisms are computed via the Ore calculus on roofs, modulo a chain-homotopy-and-equivalence relation.</p>\n\n<p>Concretely, a $D$-morphism $X \\to Y$ is an equivalence class of <em>roofs</em>:\n$$X \\xleftarrow{\\;s\\;} Z \\xrightarrow{\\;f\\;} Y, \\qquad s\\text{ a quasi-iso},$$\nwith two roofs equivalent if they admit a common refinement. Composition of roofs $X \\xleftarrow{s} Z \\xrightarrow{f} Y$ and $Y \\xleftarrow{t} W \\xrightarrow{g} V$ produces a third roof via a chosen pullback-style completion: pick $Z'$ with $Z' \\to Z$ a quasi-iso whose composition $Z' \\to Z \\to Y$ lifts to $W$. The Ore conditions guarantee such a $Z'$ exists.</p>\n\n<p>Standard sub-categories cut $D(\\mathcal{A})$ down by support:</p>\n<ul>\n  <li>$D^+(\\mathcal{A})$: complexes bounded below — $X^n = 0$ for $n \\ll 0$. The natural target of right derived functors.</li>\n  <li>$D^-(\\mathcal{A})$: complexes bounded above — $X^n = 0$ for $n \\gg 0$. The target of left derived functors.</li>\n  <li>$D^b(\\mathcal{A}) = D^+ \\cap D^-$: bounded complexes — the most-used variant in algebraic geometry, since $D^b(\\mathrm{Coh}\\,X)$ for a smooth projective $X$ is all you need.</li>\n</ul>\n\n<p>Worked example: for $R$ a ring, $D(\\mathrm{Mod}\\,R)$ contains $\\mathrm{Mod}\\,R$ as a full subcategory via $M \\mapsto M[0]$, and $\\Hom_{D}(M[0], N[i]) \\cong \\mathrm{Ext}_R^i(M, N)$. The classical Ext groups are recovered as Hom sets in $D$ between shifted modules — derived functors become representable.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "derived-categories-roof",
-          "params": {
-            "widgetId": "w-roof",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-roof\">\n  <div class=\"hd\"><div class=\"ttl\">Roofs in $D(\\mathcal{A})$</div><div class=\"hint\">click an arrow / object to see its role</div></div>\n  <svg id=\"svg-roof\" viewBox=\"0 0 460 230\" width=\"100%\"><title>A roof representing a morphism in the derived category</title>\n    <defs>\n      <marker id=\"rf-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/></marker>\n      <marker id=\"rf-arr-y\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--yellow)\"/></marker>\n      <marker id=\"rf-arr-c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--cyan)\"/></marker>\n    </defs>\n    <circle class=\"rf-pick\" data-key=\"X\"  cx=\"80\"  cy=\"180\" r=\"16\" fill=\"var(--panel2)\" stroke=\"var(--blue)\" style=\"cursor:pointer\"/>\n    <text x=\"80\"  y=\"184\" text-anchor=\"middle\" font-size=\"14\" pointer-events=\"none\">X</text>\n    <circle class=\"rf-pick\" data-key=\"Y\" cx=\"380\" cy=\"180\" r=\"16\" fill=\"var(--panel2)\" stroke=\"var(--blue)\" style=\"cursor:pointer\"/>\n    <text x=\"380\" y=\"184\" text-anchor=\"middle\" font-size=\"14\" pointer-events=\"none\">Y</text>\n    <circle class=\"rf-pick\" data-key=\"Z\" cx=\"230\" cy=\"60\"  r=\"16\" fill=\"var(--panel2)\" stroke=\"var(--violet)\" style=\"cursor:pointer\"/>\n    <text x=\"230\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" pointer-events=\"none\">Z</text>\n    <line class=\"rf-pick\" data-key=\"s\" x1=\"218\" y1=\"74\" x2=\"96\" y2=\"170\" stroke=\"var(--yellow)\" stroke-width=\"1.8\" marker-end=\"url(#rf-arr-y)\" style=\"cursor:pointer\"/>\n    <text x=\"135\" y=\"115\" font-size=\"13\" fill=\"var(--yellow)\">𝑠 (qis)</text>\n    <line class=\"rf-pick\" data-key=\"f\" x1=\"242\" y1=\"74\" x2=\"364\" y2=\"170\" stroke=\"var(--cyan)\" stroke-width=\"1.8\" marker-end=\"url(#rf-arr-c)\" style=\"cursor:pointer\"/>\n    <text x=\"320\" y=\"115\" font-size=\"13\" fill=\"var(--cyan)\">𝑓</text>\n    <line x1=\"100\" y1=\"180\" x2=\"360\" y2=\"180\" stroke=\"var(--mute)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\" marker-end=\"url(#rf-arr)\"/>\n    <text x=\"230\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--mute)\">induced morphism in D(𝓐): 𝑓 ∘ 𝑠⁻¹</text>\n  </svg>\n  <div class=\"readout\" id=\"rf-readout\">click any node or arrow to see its role in the roof.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const ro = document.getElementById('rf-readout');\n  if(!ro) return;\n  const TXT = {\n    'X': \"Source $X \\\\in D(\\\\mathcal{A})$ — an honest chain complex.\",\n    'Y': \"Target $Y \\\\in D(\\\\mathcal{A})$ — an honest chain complex.\",\n    'Z': \"Auxiliary complex $Z$ — the apex of the roof. Existence of $Z$ is guaranteed by the Ore conditions on quasi-isos in $K(\\\\mathcal{A})$. Different choices of $Z$ can give the <em>same</em> $D$-morphism — they're identified by a common refinement.\",\n    's': \"$s\\\\colon Z \\\\to X$ is a <strong>quasi-isomorphism</strong> in $K(\\\\mathcal{A})$. It is invertible in $D$, where the roof represents $f \\\\circ s^{-1}$.\",\n    'f': \"$f\\\\colon Z \\\\to Y$ is any chain map (homotopy class). Together with $s$, the pair $(s, f)$ encodes the formal fraction $f/s = f \\\\circ s^{-1}$ in $D(\\\\mathcal{A})$.\",\n  };\n  document.querySelectorAll('#svg-roof .rf-pick').forEach(el => {\n    el.addEventListener('click', () => {\n      const k = el.getAttribute('data-key');\n      ro.innerHTML = TXT[k] || '';\n      if(window.renderMathInElement){\n        renderMathInElement(ro, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n      }\n    });\n  });\n})();\n</script>"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-roof"
+          "html": "<section id=\"derived-category\">\n<h2>3. The derived category</h2>\n<p>We want a category in which every quasi-isomorphism has an inverse. We did this before with numbers: to divide by some numbers, we write fractions. Here a \"fraction\" is a pair of chain maps that start at the same complex:</p>\n<p style=\"text-align:center\">$\\displaystyle X\\xleftarrow{\\;s\\;}P\\xrightarrow{\\;f\\;}Y,\\qquad s\\text{ a quasi-isomorphism}.$</p>\n<p>It is called a <strong>roof</strong>. We read it as \"$f$ after the inverse of $s$\". The figure shows roofs from $\\mathbb Z/n$ to $\\mathbb Z[1]$. The complex $P$ is $\\mathbb Z\\xrightarrow{n}\\mathbb Z$, and $f$ is multiplication by $c$ in degree $-1$. There is no chain map $\\mathbb Z/n\\to\\mathbb Z[1]$ except $0$, because the two complexes live in different degrees.</p>\n<p>Each roof here also belongs to a group $E$ with an exact sequence $0\\to\\mathbb Z\\to E\\to\\mathbb Z/n\\to0$. We get it from $\\mathbb Z^2$ if we set the vector $(c,-n)$ to $0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "derived-planes",
+          "params": {
+            "widgetId": "w-dv-roof",
+            "title": "A morphism that is no chain map",
+            "hint": "choose $n$ and $c$",
+            "figure": "roof",
+            "controls": "<div class=\"row\"><label for=\"dr-n\">$n$</label><input id=\"dr-n\" type=\"range\" min=\"2\" max=\"6\" step=\"1\" value=\"4\" aria-label=\"The number n\"><span id=\"dr-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"dr-c\">$c$</label><input id=\"dr-c\" type=\"range\" min=\"0\" max=\"7\" step=\"1\" value=\"1\" aria-label=\"The number c\"><span id=\"dr-c-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>derived category</strong> $D(\\mathcal A)$ has the complexes as objects. A morphism $X\\to Y$ is a class of roofs $X\\xleftarrow{s}P\\xrightarrow{f}Y$ of morphisms in $K(\\mathcal A)$, with $s$ a quasi-isomorphism. Two roofs with the tops $P$ and $P'$ are equivalent if there are a complex $Q$ and maps $Q\\to P$ and $Q\\to P'$ such that the two composites $Q\\to X$ are equal and are a quasi-isomorphism, and the two composites $Q\\to Y$ are equal.</div>\n<p>To compose $X\\leftarrow P\\to Y$ with $Y\\leftarrow R\\to Z$, we need a third roof over $P\\to Y\\leftarrow R$. It exists in $K(\\mathcal A)$: there is a complex $Q$ with a quasi-isomorphism $Q\\to P$ and a map $Q\\to R$ such that the square commutes up to homotopy. In the category of complexes itself this can fail. This is the reason why we first pass to $K(\\mathcal A)$.</p>\n<div class=\"ok\"><strong>Theorem (universal property).</strong> The functor $K(\\mathcal A)\\to D(\\mathcal A)$ sends each quasi-isomorphism to an isomorphism. Every functor from $K(\\mathcal A)$ to a category that does this factors through $D(\\mathcal A)$ in exactly one way.</div>\n<p>For large categories $\\mathcal A$ one has to check that the morphisms between two objects form a set. For modules over a ring, and for sheaves on a space, this is true.</p>\n<p><strong>When is a roof $0$?</strong> A morphism $f\\colon X\\to Y$ of $K(\\mathcal A)$ becomes $0$ in $D(\\mathcal A)$ exactly if there is a quasi-isomorphism $t\\colon Q\\to X$ with $ft\\simeq0$. A complex is isomorphic to $0$ in $D(\\mathcal A)$ exactly if it is acyclic.</p>\n<h3>Morphisms can be computed</h3>\n<div class=\"ok\"><strong>Theorem.</strong> Let $P$ be a complex of projective objects that is bounded above. Then $\\operatorname{Hom}_{D(\\mathcal A)}(P,Y)=\\operatorname{Hom}_{K(\\mathcal A)}(P,Y)$ for each complex $Y$. The same holds for $\\operatorname{Hom}(X,I)$, if $I$ is a complex of injective objects that is bounded below.</div>\n<p>In the figure the morphisms $\\mathbb Z/n\\to\\mathbb Z[1]$ in $D$ are the homotopy classes of maps $P\\to\\mathbb Z[1]$. Such a map is a number $c$. It is homotopic to $0$ exactly if $c=s\\cdot n$ for some $s\\colon\\mathbb Z\\to\\mathbb Z$. So the morphisms form the group $\\mathbb Z/n=\\operatorname{Ext}^1(\\mathbb Z/n,\\mathbb Z)$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\mathcal A$ have enough projective or enough injective objects. For $M,N$ in $\\mathcal A$\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Hom}_{D(\\mathcal A)}(M,N[i])\\cong\\operatorname{Ext}^i(M,N)\\qquad\\text{for all }i,$</p> where the right side is $0$ for $i\\lt0$. For $i=0$ this is $\\operatorname{Hom}_{\\mathcal A}(M,N)$. So $\\mathcal A$ is a full subcategory of $D(\\mathcal A)$.</div>\n<p><strong>Proof</strong> (with enough projectives). Take a projective resolution $P\\to M$. Then the left side is $\\operatorname{Hom}_K(P,N[i])$. A chain map $P\\to N[i]$ is a map $g\\colon P^{-i}\\to N$ with $gd=0$. It is homotopic to $0$ exactly if $g=hd$ for some $h\\colon P^{-i+1}\\to N$. This is the cohomology in degree $i$ of the complex $\\operatorname{Hom}(P,N)$, and so it is $\\operatorname{Ext}^i(M,N)$. $\\square$</p>\n<p>All composites $M\\to N[i]\\to L[i+j]$ make sense. They give the product $\\operatorname{Ext}^j(N,L)\\times\\operatorname{Ext}^i(M,N)\\to\\operatorname{Ext}^{i+j}(M,L)$.</p>\n<p><strong>Cohomology does not see everything.</strong> The roofs in the figure give $0$ on each $H^n$, since $\\mathbb Z/n$ and $\\mathbb Z[1]$ have cohomology in different degrees. But for $n\\nmid c$ they are not $0$. Also, two complexes with isomorphic cohomology need not be isomorphic in $D(\\mathcal A)$: there must be a chain of quasi-isomorphisms that connects them. For abelian groups this is no problem. There each complex is isomorphic to the direct sum of its groups $H^n[-n]$. Over $k[x,y]$ this is false.</p>\n<p>The subcategories $D^+(\\mathcal A)$, $D^-(\\mathcal A)$ and $D^b(\\mathcal A)$ consist of the complexes that are bounded below, bounded above, and bounded on both sides.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -136,7 +174,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -145,32 +187,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"triangulated-structure\">\n<h2>4. Triangulated structure and exact triangles</h2>\n<p>$D(\\mathcal{A})$ is the standard example of a <strong>triangulated category</strong>. The data: a self-equivalence $[1]\\colon D \\to D$ (the shift, $X[1]^n = X^{n+1}$ with $d \\mapsto -d$) and a class of <strong>distinguished triangles</strong>\n$$X \\xrightarrow{u} Y \\xrightarrow{v} Z \\xrightarrow{w} X[1].$$\nA triangle is distinguished iff it is isomorphic in $D$ to a triangle of the form $X \\xrightarrow{f} Y \\to \\mathrm{Cone}(f) \\to X[1]$, where the <em>mapping cone</em> $\\mathrm{Cone}(f)$ has $\\mathrm{Cone}(f)^n = X^{n+1} \\oplus Y^n$ with differential $\\bigl(\\begin{smallmatrix}-d_X & 0 \\\\ f & d_Y\\end{smallmatrix}\\bigr)$.</p>\n\n<p>Verdier's axioms (TR1–TR4) capture how triangles compose. The crucial one is <strong>TR3 (rotation)</strong>: rotating a distinguished triangle gives another distinguished triangle, $Y \\xrightarrow{v} Z \\xrightarrow{w} X[1] \\xrightarrow{-u[1]} Y[1]$, and dually you can rotate backwards. This makes \"the third vertex of the triangle\" a functor $X \\to Y \\mapsto Z = \\mathrm{Cone}(u)$, replacing the cokernel of an abelian-category morphism. In an abelian category, a short exact sequence $0 \\to A \\to B \\to C \\to 0$ becomes a distinguished triangle $A \\to B \\to C \\to A[1]$ via the connecting map.</p>\n\n<p>The flagship payoff: the long exact cohomology sequence. Applying $H^0\\colon D(\\mathcal{A}) \\to \\mathcal{A}$ to a distinguished triangle yields\n$$\\dots \\to H^{-1}(Z) \\to H^0(X) \\to H^0(Y) \\to H^0(Z) \\to H^1(X) \\to \\dots$$\n— this is exact, an axiom of any triangulated category equipped with a cohomological functor. So the \"snake lemma / connecting map\" machinery of homological algebra is the shadow of triangle rotation.</p>\n\n<p>Beware: the cone is unique up to non-canonical isomorphism, so $D(\\mathcal{A})$ is not an abelian category — there is no functorial cokernel. This is what we trade for the triangulated structure; it is the reason \"the derived category\" is genuinely different from \"an abelian category of complexes.\"</p>\n\n"
+          "html": "<section id=\"triangulated-structure\">\n<h2>4. The cone and exact triangles</h2>\n<p>In $D(\\mathcal A)$ we have no good kernels and cokernels any more. The cone replaces both of them. Let $f\\colon X\\to Y$ be a chain map.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>cone</strong> of $f$ is the complex with $\\operatorname{Cone}(f)^n=X^{n+1}\\oplus Y^n$ and $d(x,y)=(-dx,\\;f(x)+dy)$.</div>\n<p>We have $dd=0$, because $f(-dx)+d(f(x))=0$. If $X$ and $Y$ are objects of $\\mathcal A$ in degree $0$, then the cone is $X\\xrightarrow{f}Y$ in the degrees $-1$ and $0$. So $H^{-1}$ is the kernel of $f$, and $H^0$ is the cokernel.</p>\n<p>In the figure $X$ and $Y$ are complexes of vector spaces with $d=0$. Both have the dimension $2$ in the degrees $0$ and $1$. You choose the ranks of $f$ in these degrees.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "derived-categories-triangle",
+          "slug": "derived-planes",
           "params": {
-            "widgetId": "w-triangle",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-triangle\">\n  <div class=\"hd\"><div class=\"ttl\">An exact triangle $X \\to Y \\to Z \\to X[1]$</div><div class=\"hint\">click any object or morphism</div></div>\n  <svg id=\"svg-triangle\" viewBox=\"0 0 480 320\" width=\"100%\"><title>A distinguished triangle in D(A) with shift on the fourth vertex</title>\n    <defs>\n      <marker id=\"tr-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/></marker>\n      <marker id=\"tr-arr-y\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--yellow)\"/></marker>\n      <marker id=\"tr-arr-c\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--cyan)\"/></marker>\n      <marker id=\"tr-arr-p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--pink)\"/></marker>\n    </defs>\n    <circle class=\"tr-pick\" data-key=\"X\"  cx=\"100\" cy=\"220\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--blue)\" style=\"cursor:pointer\"/>\n    <text x=\"100\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" pointer-events=\"none\">X</text>\n    <circle class=\"tr-pick\" data-key=\"Y\"  cx=\"240\" cy=\"80\"  r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--blue)\" style=\"cursor:pointer\"/>\n    <text x=\"240\" y=\"85\" text-anchor=\"middle\" font-size=\"15\" pointer-events=\"none\">Y</text>\n    <circle class=\"tr-pick\" data-key=\"Z\"  cx=\"380\" cy=\"220\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--blue)\" style=\"cursor:pointer\"/>\n    <text x=\"380\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" pointer-events=\"none\">Z</text>\n    <circle class=\"tr-pick\" data-key=\"X1\" cx=\"240\" cy=\"280\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--violet)\" style=\"cursor:pointer\"/>\n    <text x=\"240\" y=\"285\" text-anchor=\"middle\" font-size=\"13\" pointer-events=\"none\">X[1]</text>\n    <line class=\"tr-pick\" data-key=\"u\" x1=\"118\" y1=\"208\" x2=\"222\" y2=\"92\"  stroke=\"var(--yellow)\" stroke-width=\"1.8\" marker-end=\"url(#tr-arr-y)\" style=\"cursor:pointer\"/>\n    <text x=\"155\" y=\"140\" font-size=\"13\" fill=\"var(--yellow)\">u</text>\n    <line class=\"tr-pick\" data-key=\"v\" x1=\"258\" y1=\"92\" x2=\"362\" y2=\"208\"  stroke=\"var(--cyan)\" stroke-width=\"1.8\" marker-end=\"url(#tr-arr-c)\" style=\"cursor:pointer\"/>\n    <text x=\"320\" y=\"140\" font-size=\"13\" fill=\"var(--cyan)\">v</text>\n    <line class=\"tr-pick\" data-key=\"w\" x1=\"364\" y1=\"232\" x2=\"262\" y2=\"276\" stroke=\"var(--pink)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#tr-arr-p)\" style=\"cursor:pointer\"/>\n    <text x=\"335\" y=\"266\" font-size=\"13\" fill=\"var(--pink)\">w (deg +1)</text>\n    <line x1=\"218\" y1=\"276\" x2=\"116\" y2=\"232\" stroke=\"var(--mute)\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\" marker-end=\"url(#tr-arr)\"/>\n    <text x=\"160\" y=\"265\" font-size=\"11\" fill=\"var(--mute)\">≅ (rotates back to X)</text>\n  </svg>\n  <div class=\"readout\" id=\"tr-readout\">click X, Y, Z, X[1], or any morphism to see its role.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const ro = document.getElementById('tr-readout');\n  if(!ro) return;\n  const TXT = {\n    'X':  \"$X \\\\in D(\\\\mathcal{A})$ — the source. Its image under any cohomological functor $H$ enters the long exact sequence as $H^n(X)$.\",\n    'Y':  \"$Y \\\\in D(\\\\mathcal{A})$ — the middle term. Replaces the \\\"$B$\\\" of a SES $0 \\\\to A \\\\to B \\\\to C \\\\to 0$.\",\n    'Z':  \"$Z \\\\in D(\\\\mathcal{A})$ — the third vertex. For a chain map $u\\\\colon X \\\\to Y$, $Z \\\\cong \\\\mathrm{Cone}(u)$, the mapping cone. Replaces the role of a quotient / cokernel.\",\n    'X1': \"$X[1]$ — the shift of $X$ by one. Visiting this vertex is what makes a triangulated category genuinely <em>periodic</em>: you go around forever.\",\n    'u':  \"$u\\\\colon X \\\\to Y$ — the chain map you started with (or its image in $D$).\",\n    'v':  \"$v\\\\colon Y \\\\to Z$ — the canonical map into the cone $\\\\mathrm{Cone}(u)$, sending $y \\\\mapsto (0, y)$.\",\n    'w':  \"$w\\\\colon Z \\\\to X[1]$ — the connecting map of degree $+1$ (drawn dashed). Sends $(x, y) \\\\mapsto x$. On cohomology, $H^n(w)\\\\colon H^n(Z) \\\\to H^{n+1}(X)$ is the connecting homomorphism of the long exact sequence.\",\n  };\n  document.querySelectorAll('#svg-triangle .tr-pick').forEach(el => {\n    el.addEventListener('click', () => {\n      const k = el.getAttribute('data-key');\n      ro.innerHTML = TXT[k] || '';\n      if(window.renderMathInElement){\n        renderMathInElement(ro, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n      }\n    });\n  });\n})();\n</script>"
+            "widgetId": "w-dv-cone",
+            "title": "What is left over",
+            "hint": "choose the rank of $f$ in degree $0$ and in degree $1$",
+            "figure": "cone",
+            "controls": "<div class=\"row\"><label for=\"dc-a\">rank in degree $0$</label><input id=\"dc-a\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The rank in degree 0\"><span id=\"dc-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"dc-b\">rank in degree $1$</label><input id=\"dc-b\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The rank in degree 1\"><span id=\"dc-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-triangle"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>There are chain maps $Y\\to\\operatorname{Cone}(f)$, $y\\mapsto(0,y)$, and $\\operatorname{Cone}(f)\\to X[1]$, $(x,y)\\mapsto x$.</p>\n<div class=\"ok\"><strong>Definition.</strong> An <strong>exact triangle</strong> in $D(\\mathcal A)$ is a sequence $X\\to Y\\to Z\\to X[1]$ that is isomorphic to $X\\xrightarrow{f}Y\\to\\operatorname{Cone}(f)\\to X[1]$ for some chain map $f$. It is also called a distinguished triangle.</div>\n<div class=\"ok\"><strong>Theorem.</strong> Each exact triangle gives a long exact sequence\n<p style=\"text-align:center\">$\\displaystyle \\cdots\\to H^n(X)\\to H^n(Y)\\to H^n(Z)\\to H^{n+1}(X)\\to H^{n+1}(Y)\\to\\cdots$</p></div>\n<p><strong>Proof.</strong> For a cone there is a short exact sequence of complexes $0\\to Y\\to\\operatorname{Cone}(f)\\to X[1]\\to0$. Its <a href=\"./homological.html#les\">long exact sequence</a> is the one above. We must identify the connecting map $H^{n+1}(X)\\to H^{n+1}(Y)$: take $x$ with $dx=0$, lift it to $(x,0)$ and apply $d$. The result is $(0,f(x))$. So the connecting map is $H^{n+1}(f)$. $\\square$</p>\n<p><strong>Consequence.</strong> $f$ is a quasi-isomorphism exactly if $\\operatorname{Cone}(f)$ is acyclic. This also gives the consequence of <a href=\"#quasi-isomorphisms\">section 2</a>: let $f\\colon P\\to Q$ be a quasi-isomorphism of complexes of projective objects that are bounded above. Its cone is acyclic, and it consists of projective objects. So its identity is homotopic to $0$. From this homotopy we can read off an inverse of $f$ up to homotopy.</p>\n<p><strong>Short exact sequences.</strong> Let $0\\to X\\xrightarrow{f}Y\\xrightarrow{g}Z\\to0$ be an exact sequence of complexes. Then $\\operatorname{Cone}(f)\\to Z$, $(x,y)\\mapsto g(y)$, is a quasi-isomorphism. So we get an exact triangle $X\\to Y\\to Z\\to X[1]$. If $X,Y,Z$ are objects of $\\mathcal A$, the last map $Z\\to X[1]$ is an element of $\\operatorname{Ext}^1(Z,X)$. It is the class of the extension, up to a sign that depends on conventions.</p>\n<h3>Triangulated categories</h3>\n<p>Verdier collected the rules for exact triangles in a list of axioms. A category with a shift and a class of triangles that satisfies them is called <strong>triangulated</strong>. The main rules are:</p>\n<ul><li>Every morphism $X\\to Y$ is part of an exact triangle $X\\to Y\\to Z\\to X[1]$. The triangle $X\\xrightarrow{\\mathrm{id}}X\\to0\\to X[1]$ is exact.</li>\n<li><strong>Rotation.</strong> $X\\xrightarrow{u}Y\\xrightarrow{v}Z\\xrightarrow{w}X[1]$ is exact if and only if $Y\\xrightarrow{v}Z\\xrightarrow{w}X[1]\\xrightarrow{-u[1]}Y[1]$ is exact.</li>\n<li>If two exact triangles are given, and maps $X\\to X'$ and $Y\\to Y'$ that commute with $u$ and $u'$, then there is a map $Z\\to Z'$ that makes everything commute.</li>\n<li>The <strong>octahedral axiom</strong> compares the cones of $f$, $g$ and $gf$. They form an exact triangle too.</li></ul>\n<p>In the third rule the map $Z\\to Z'$ is not unique. So $Z$ is determined by $X\\to Y$ only up to an isomorphism that we cannot choose in a canonical way.</p>\n<p><strong>Why not abelian?</strong> In a triangulated category every monomorphism $u\\colon X\\to Y$ has a left inverse. For if we take the triangle $Z[-1]\\to X\\xrightarrow{u}Y\\to Z$, the composite of the first two maps is $0$, so the first map is $0$, and then $X$ is a direct summand of $Y$. So $D(\\mathcal A)$ is abelian only if every short exact sequence in $\\mathcal A$ splits.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#abelian\">Abelian categories and triangulated preview</a></li>\n    <li><a href=\"./homological.html#exact\">Exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -183,11 +227,23 @@
         },
         {
           "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#abelian\">Abelian categories and triangulated preview</a></li>\n    <li><a href=\"./homological.html#exact\">Exact sequences</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./cluster-algebras.html#categories\">Cluster algebras</a> · Cluster categories and τ-tilting</div>\n    <div><a href=\"./derived-categories.html#t-structures\">Derived categories</a> · $t$-structures and hearts</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -196,32 +252,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"derived-functors-triangulated\">\n<h2>5. Derived functors $RF, LF$</h2>\n<p>Let $F\\colon \\mathcal{A} \\to \\mathcal{B}$ be a left-exact additive functor between abelian categories — $F = \\Hom_R(M, -)$ or $F = \\Gamma(X, -)$ on sheaves, say. The classical right derived functors $R^i F$ are computed by choosing an injective resolution $X \\hookrightarrow I^\\bullet$ and setting $R^i F(X) = H^i(F(I^\\bullet))$. The construction depends on a choice but the answer doesn't.</p>\n\n<p>The triangulated viewpoint upgrades this: define the <strong>total right derived functor</strong>\n$$RF\\colon D^+(\\mathcal{A}) \\to D^+(\\mathcal{B}), \\qquad RF(X^\\bullet) = F(I^\\bullet),$$\nwhere $X^\\bullet \\to I^\\bullet$ is a quasi-iso to a complex of injectives. $RF$ is a triangulated functor — it commutes with shifts and sends distinguished triangles to distinguished triangles — and recovers the classical groups via $R^i F(X) = H^i(RF(X))$. Existence requires enough injectives in $\\mathcal{A}$; left derived functors $LF$ are dual, requiring projective resolutions and bounded-above complexes.</p>\n\n<p>Two payoffs:</p>\n<ul>\n  <li><strong>Ext as Hom in the derived category.</strong> $\\mathrm{Ext}^i_R(M, N) = R^i \\Hom_R(M, -)(N) = \\Hom_{D(\\mathrm{Mod}\\,R)}(M[0], N[i])$. The classical Yoneda Ext groups become genuine Hom sets between shifts.</li>\n  <li><strong>Composition.</strong> If $F\\colon \\mathcal{A} \\to \\mathcal{B}$ and $G\\colon \\mathcal{B} \\to \\mathcal{C}$ are left exact and $F$ sends injectives in $\\mathcal{A}$ to $G$-acyclics in $\\mathcal{B}$, then $R(G \\circ F) \\cong RG \\circ RF$ as functors on $D^+$. This is the abstract source of the Grothendieck spectral sequence: $E_2^{p,q} = R^p G(R^q F(X)) \\Rightarrow R^{p+q}(GF)(X)$.</li>\n</ul>\n\n<p>Worked example: for $R$ a Noetherian ring, $L \\otimes^L_R\\colon D^-(\\mathrm{Mod}\\,R) \\to D^-(\\mathrm{Mod}\\,R)$ is the left derived tensor, and $H^{-i}(M \\otimes^L N) = \\mathrm{Tor}_i^R(M, N)$. The classical Tor groups package into a single triangulated functor — the lone object $M \\otimes^L N$ knows everything the family $\\mathrm{Tor}_*^R(M,N)$ knows.</p>\n\n"
+          "html": "<section id=\"derived-functors-triangulated\">\n<h2>5. Derived functors</h2>\n<p>Let $F$ be an additive functor, for example $F(X)=X\\otimes\\mathbb Z/m$. We can apply $F$ to each term of a complex. But quasi-isomorphic complexes can have results that are not quasi-isomorphic. So $F$ does not give a functor on the derived category at once.</p>\n<p>In the figure we compare two complexes that are isomorphic in $D(\\mathcal A)$: the group $\\mathbb Z/n$, and its resolution $\\mathbb Z\\xrightarrow{n}\\mathbb Z$ in the degrees $-1$ and $0$. After $\\otimes\\,\\mathbb Z/m$ the resolution becomes $\\mathbb Z/m\\xrightarrow{n}\\mathbb Z/m$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "derived-categories-derived-functor-scrubber",
+          "slug": "derived-planes",
           "params": {
-            "widgetId": "w-rf-scrubber",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-rf-scrubber\"></div>",
-            "bodyScript": "\n<script>\n(function(){\n  if(!window.MVProofScrubber) return;\n  MVProofScrubber.init('#w-rf-scrubber', {\n    title: \"Computing $RF$ via an injective resolution\",\n    hint: \"drag the slider — or press play\",\n    viewBox: \"0 0 480 220\",\n    autoplayMs: 2400,\n    steps: [\n      {\n        title: \"The setup\",\n        body: \"Take $\\\\mathcal{A} = \\\\mathrm{Ab}$, $\\\\mathcal{B} = \\\\mathrm{Ab}$, $F = \\\\Hom_{\\\\mathbb{Z}}(\\\\mathbb{Z}/2, -)$ — a left-exact functor. We compute $RF(\\\\mathbb{Z})$, equivalently $\\\\mathrm{Ext}^*_{\\\\mathbb{Z}}(\\\\mathbb{Z}/2, \\\\mathbb{Z})$.\",\n        svgInner: \"<text x='40' y='80' font-size='14' fill='var(--ink)'>F = Hom(ℤ/2, −)</text><text x='40' y='130' font-size='14' fill='var(--ink)'>compute RF on X = ℤ.</text>\"\n      },\n      {\n        title: \"Pick an injective resolution\",\n        body: \"$\\\\mathbb{Z}$ is not injective in $\\\\mathrm{Ab}$ (it does not satisfy the divisibility lifting), but $\\\\mathbb{Q}$ and $\\\\mathbb{Q}/\\\\mathbb{Z}$ are. The standard injective resolution is $0 \\\\to \\\\mathbb{Z} \\\\to \\\\mathbb{Q} \\\\to \\\\mathbb{Q}/\\\\mathbb{Z} \\\\to 0$, giving the complex $I^\\\\bullet = (\\\\mathbb{Q} \\\\to \\\\mathbb{Q}/\\\\mathbb{Z})$ in degrees $0, 1$.\",\n        svgInner: \"<text x='40' y='60' font-size='13' fill='var(--mute)'>0 → ℤ → ℚ → ℚ/ℤ → 0</text><text x='40' y='110' font-size='13' fill='var(--ink)'>I• = (ℚ → ℚ/ℤ)</text><text x='40' y='150' font-size='13' fill='var(--mute)'>quasi-iso ℤ[0] → I• in D⁺(Ab)</text>\"\n      },\n      {\n        title: \"Apply F to the resolution\",\n        body: \"$F(\\\\mathbb{Q}) = \\\\Hom(\\\\mathbb{Z}/2, \\\\mathbb{Q}) = 0$ — there is no nonzero map from a torsion group to a torsion-free divisible group. $F(\\\\mathbb{Q}/\\\\mathbb{Z}) = \\\\Hom(\\\\mathbb{Z}/2, \\\\mathbb{Q}/\\\\mathbb{Z}) \\\\cong \\\\mathbb{Z}/2$, picking out the unique element of order $2$.\",\n        svgInner: \"<text x='40' y='60' font-size='13' fill='var(--ink)'>F(ℚ) = Hom(ℤ/2, ℚ) = 0</text><text x='40' y='110' font-size='13' fill='var(--ink)'>F(ℚ/ℤ) = Hom(ℤ/2, ℚ/ℤ) ≅ ℤ/2</text><text x='40' y='160' font-size='13' fill='var(--yellow)'>F(I•) = (0 → ℤ/2) (degrees 0, 1)</text>\"\n      },\n      {\n        title: \"RF(ℤ) is this complex itself\",\n        body: \"By definition $RF(\\\\mathbb{Z}) = F(I^\\\\bullet)$ as an object of $D^+(\\\\mathrm{Ab})$. Concretely: a 2-term complex $0 \\\\to \\\\mathbb{Z}/2$ with $\\\\mathbb{Z}/2$ in degree $1$. Note we did NOT take cohomology — we kept the complex.\",\n        svgInner: \"<text x='40' y='80' font-size='14' fill='var(--ink)'>RF(ℤ) = (0 → ℤ/2) ∈ D⁺(Ab)</text><text x='40' y='140' font-size='12' fill='var(--mute)'>(degrees 0, 1; trivial differential)</text>\"\n      },\n      {\n        title: \"Read off the classical Ext groups\",\n        body: \"$R^i F(\\\\mathbb{Z}) = H^i(RF(\\\\mathbb{Z}))$. Degree $0$: $H^0 = 0$, so $\\\\Hom(\\\\mathbb{Z}/2, \\\\mathbb{Z}) = 0$. Degree $1$: $H^1 = \\\\mathbb{Z}/2$, so $\\\\mathrm{Ext}^1_{\\\\mathbb{Z}}(\\\\mathbb{Z}/2, \\\\mathbb{Z}) \\\\cong \\\\mathbb{Z}/2$. Higher Ext vanish.\",\n        svgInner: \"<text x='40' y='50' font-size='13' fill='var(--mute)'>Hom(ℤ/2, ℤ) = 0</text><text x='40' y='100' font-size='13' fill='var(--yellow)'>Ext¹(ℤ/2, ℤ) ≅ ℤ/2</text><text x='40' y='150' font-size='13' fill='var(--mute)'>Extⁱ(ℤ/2, ℤ) = 0 for i ≥ 2</text>\"\n      },\n      {\n        title: \"Triangulated upshot\",\n        body: \"Apply $RF$ to the SES $0 \\\\to \\\\mathbb{Z} \\\\xrightarrow{2} \\\\mathbb{Z} \\\\to \\\\mathbb{Z}/2 \\\\to 0$ as a distinguished triangle in $D$. The induced long exact sequence in cohomology of $RF$ is exactly the classical Ext sequence connecting $\\\\Hom$ and $\\\\mathrm{Ext}^1$. Triangulated machinery $=$ classical homological algebra.\",\n        svgInner: \"<text x='40' y='60' font-size='13' fill='var(--ink)'>ℤ →² ℤ → ℤ/2 → ℤ[1]  (triangle)</text><text x='40' y='110' font-size='13' fill='var(--mute)'>↦  apply RF, get LES of Ext</text><text x='40' y='160' font-size='13' fill='var(--green)'>0 → 0 → 0 → ℤ/2 → ℤ/2 → ℤ/2 → ℤ/2 → 0</text>\"\n      },\n    ],\n  });\n})();\n</script>"
+            "widgetId": "w-dv-tensor",
+            "title": "Resolve first, then tensor",
+            "hint": "choose $n$ and $m$",
+            "figure": "tensor",
+            "controls": "<div class=\"row\"><label for=\"dt-n\">$n$</label><input id=\"dt-n\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The number n\"><span id=\"dt-n-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"dt-m\">$m$</label><input id=\"dt-m\" type=\"range\" min=\"2\" max=\"8\" step=\"1\" value=\"6\" aria-label=\"The number m\"><span id=\"dt-m-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-rf-scrubber"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The solution is to apply $F$ only to good complexes, for which quasi-isomorphisms are homotopy equivalences. Every additive functor respects homotopies.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $F\\colon\\mathcal A\\to\\mathcal B$ be right exact, and let $\\mathcal A$ have enough projective objects. For $X$ in $D^-(\\mathcal A)$ choose a quasi-isomorphism $P\\to X$, where $P$ consists of projective objects and is bounded above. Then $LF(X)=F(P)$ is the <strong>left derived functor</strong> $LF\\colon D^-(\\mathcal A)\\to D^-(\\mathcal B)$.\n<br>If $F$ is left exact and $\\mathcal A$ has enough injective objects, choose a quasi-isomorphism $X\\to I$ into a complex of injective objects that is bounded below. Then $RF(X)=F(I)$ is the <strong>right derived functor</strong> $RF\\colon D^+(\\mathcal A)\\to D^+(\\mathcal B)$.</div>\n<p>For an object $M$ of $\\mathcal A$ we get the <a href=\"./homological.html#derived\">classical derived functors</a>: $H^i(RF(M))=R^iF(M)$ and $H^{-i}(LF(M))=L_iF(M)$. But $RF(M)$ is one object, and it contains more than the list of its cohomology groups.</p>\n<ul><li>$M\\otimes^LN$ is the left derived functor of the tensor product, and $H^{-i}(M\\otimes^LN)=\\operatorname{Tor}_i(M,N)$. In the figure $H^{-1}=\\operatorname{Tor}_1(\\mathbb Z/n,\\mathbb Z/m)$.</li>\n<li>$R\\!\\operatorname{Hom}(M,N)$ has the cohomology $\\operatorname{Ext}^i(M,N)$.</li>\n<li>For a space $X$ the functor $\\Gamma(X,-)$ of global sections gives $R\\Gamma(X,\\mathcal F)$, and its cohomology is <a href=\"./sheaf-cohomology.html#derived\">sheaf cohomology</a>.</li></ul>\n<div class=\"ok\"><strong>Theorem.</strong> $RF$ and $LF$ commute with the shift and send exact triangles to exact triangles.</div>\n<p>The reason: $F$ sends the cone of a chain map to the cone of its image, because $F(X^{n+1}\\oplus Y^n)=F(X^{n+1})\\oplus F(Y^n)$. Together with the long exact sequence of a triangle we get the long exact sequences of derived functors, for example of Ext and Tor.</p>\n<div class=\"ok\"><strong>Theorem (composition).</strong> Let $F\\colon\\mathcal A\\to\\mathcal B$ and $G\\colon\\mathcal B\\to\\mathcal C$ be left exact, let $\\mathcal A$ and $\\mathcal B$ have enough injective objects, and let $R^iG(F(I))=0$ for each injective $I$ and all $i\\gt0$. Then $R(GF)\\cong RG\\circ RF$ on $D^+(\\mathcal A)$.</div>\n<p>This short formula replaces the <a href=\"./homological.html#cartan-eilenberg\">spectral sequence of Grothendieck</a>. If we need numbers, we take cohomology, and the spectral sequence comes back: $E_2^{p,q}=R^pG(R^qF(M))\\Rightarrow R^{p+q}(GF)(M)$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#derived\">Derived functors and Ext/Tor</a></li>\n    <li><a href=\"./homological.html#resolutions\">Resolutions: projective, injective, flat</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -234,11 +292,23 @@
         },
         {
           "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#derived\">Derived functors and Ext/Tor</a></li>\n    <li><a href=\"./homological.html#resolutions\">Resolutions: projective, injective, flat</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./derived-categories.html#d-coh\">Derived categories</a> · $D^b(\\mathrm{Coh}\\,X)$ and Fourier–Mukai</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -247,32 +317,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"t-structures\">\n<h2>6. $t$-structures and hearts</h2>\n<p>A <strong>$t$-structure</strong> on a triangulated category $\\mathcal{T}$ is a pair of full subcategories $\\mathcal{T}^{\\le 0}, \\mathcal{T}^{\\ge 0} \\subset \\mathcal{T}$, with $\\mathcal{T}^{\\le n} := \\mathcal{T}^{\\le 0}[-n]$ etc., satisfying:</p>\n<ol>\n  <li><strong>Inclusion:</strong> $\\mathcal{T}^{\\le -1} \\subset \\mathcal{T}^{\\le 0}$ and $\\mathcal{T}^{\\ge 1} \\subset \\mathcal{T}^{\\ge 0}$.</li>\n  <li><strong>Orthogonality:</strong> $\\Hom(\\mathcal{T}^{\\le 0}, \\mathcal{T}^{\\ge 1}) = 0$.</li>\n  <li><strong>Truncation:</strong> every $X \\in \\mathcal{T}$ fits in a distinguished triangle $\\tau_{\\le 0} X \\to X \\to \\tau_{\\ge 1} X \\to (\\tau_{\\le 0} X)[1]$ with $\\tau_{\\le 0} X \\in \\mathcal{T}^{\\le 0}$ and $\\tau_{\\ge 1} X \\in \\mathcal{T}^{\\ge 1}$.</li>\n</ol>\n\n<p>The <strong>heart</strong> $\\heartsuit := \\mathcal{T}^{\\le 0} \\cap \\mathcal{T}^{\\ge 0}$ is automatically an <em>abelian</em> category, and $H^0\\colon \\mathcal{T} \\to \\heartsuit$ defined by $H^0(X) = \\tau_{\\le 0} \\tau_{\\ge 0} X$ is a cohomological functor sending distinguished triangles to long exact sequences. So $t$-structures equip a triangulated category with a \"cohomology theory.\"</p>\n\n<p>The <strong>standard $t$-structure</strong> on $D(\\mathcal{A})$ has $D^{\\le 0}$ = complexes with $H^i = 0$ for $i &gt; 0$, and $D^{\\ge 0}$ = complexes with $H^i = 0$ for $i &lt; 0$. Truncation is the classical good truncation: $\\tau_{\\le 0}(X) = (\\dots \\to X^{-1} \\to \\ker d^0 \\to 0)$, sending $X$ to its piece concentrated in non-positive degree. The heart $D^{\\le 0} \\cap D^{\\ge 0}$ consists of complexes with cohomology only in degree $0$ — and the embedding $\\mathcal{A} \\hookrightarrow D(\\mathcal{A})$, $M \\mapsto M[0]$ is an equivalence onto this heart. So $D(\\mathcal{A})$ remembers $\\mathcal{A}$.</p>\n\n<p>But $D(\\mathcal{A})$ has <em>many</em> $t$-structures, not just the standard one. Tilting and perversity exploit this: the perverse $t$-structure on $D^b_c(X)$ (constructible sheaves) has heart the abelian category of perverse sheaves — totally different from the standard heart $\\mathrm{Sh}_c(X)$, but living inside the same triangulated category. This is the engine of intersection cohomology and <a href=\"./d-modules.html#riemann-hilbert\" data-auto-inline-link=\"1\" data-concept-id=\"dm-riemann-hilbert\" data-blurb=\"Kashiwara-Mebkhout (1980): the de Rham functor $\\mathrm{DR}_X : M \\mapsto \\Omega^\\bullet_X \\otimes^L_{\\mathcal{D}_X} M[\\dim X]$ is an equivalence between regular holonomic D-modules on $X$ and perverse sheaves on $X^{\\mathrm{an}}$. Restricted to flat connections it recovers the classical bijection {flat connections} $\\leftrightarrow$ {local systems}, settling Hilbert&#39;s 21st problem. Compatible with all six functors.\">the Riemann–Hilbert correspondence</a>.</p>\n\n"
+          "html": "<section id=\"t-structures\">\n<h2>6. $t$-structures and hearts</h2>\n<p>Can we find $\\mathcal A$ again if we know only the triangulated category $D(\\mathcal A)$? We need to know which objects \"live in degree $0$\". For this we cut complexes into a lower and an upper part.</p>\n<p>If we simply replace $X^{i}$ by $0$ for all $i\\gt n$, then the cohomology in degree $n$ changes. A better cut is</p>\n<p style=\"text-align:center\">$\\displaystyle \\tau_{\\le n}X=(\\cdots\\to X^{n-1}\\to\\ker d\\to0\\to\\cdots),\\qquad \\tau_{\\ge n+1}X=(\\cdots\\to0\\to X^{n+1}/\\operatorname{im}d\\to X^{n+2}\\to\\cdots).$</p>\n<p>In the figure $L=\\tau_{\\le n}X$ and $R=\\tau_{\\ge n+1}X$. The rows show dimensions of vector spaces. Each differential from degree $-2$ up to degree $2$ has the rank $1$. We write $D^{\\le0}$ for the complexes with cohomology only in degrees $\\le0$, and $D^{\\ge0}$ for those with cohomology only in degrees $\\ge0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "derived-categories-t-structure",
+          "slug": "derived-planes",
           "params": {
-            "widgetId": "w-tstruct",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-tstruct\">\n  <div class=\"hd\"><div class=\"ttl\">$D^{\\le n}$, $D^{\\ge n}$, and the heart</div><div class=\"hint\">click a band to see what lives there</div></div>\n  <svg id=\"svg-tstruct\" viewBox=\"0 0 480 280\" width=\"100%\"><title>The standard t-structure on D(A) by cohomology bounds</title>\n    <line x1=\"240\" y1=\"20\" x2=\"240\" y2=\"260\" stroke=\"var(--line)\" stroke-width=\"1\"/>\n    <text x=\"246\" y=\"28\" font-size=\"11\" fill=\"var(--mute)\">degree</text>\n    <text x=\"246\" y=\"50\" font-size=\"11\" fill=\"var(--mute)\">−2</text>\n    <line x1=\"232\" y1=\"50\" x2=\"248\" y2=\"50\" stroke=\"var(--line)\"/>\n    <text x=\"246\" y=\"90\" font-size=\"11\" fill=\"var(--mute)\">−1</text>\n    <line x1=\"232\" y1=\"90\" x2=\"248\" y2=\"90\" stroke=\"var(--line)\"/>\n    <text x=\"246\" y=\"130\" font-size=\"12\" fill=\"var(--ink)\">0</text>\n    <line x1=\"232\" y1=\"130\" x2=\"248\" y2=\"130\" stroke=\"var(--ink)\" stroke-width=\"1.6\"/>\n    <text x=\"246\" y=\"170\" font-size=\"11\" fill=\"var(--mute)\">1</text>\n    <line x1=\"232\" y1=\"170\" x2=\"248\" y2=\"170\" stroke=\"var(--line)\"/>\n    <text x=\"246\" y=\"210\" font-size=\"11\" fill=\"var(--mute)\">2</text>\n    <line x1=\"232\" y1=\"210\" x2=\"248\" y2=\"210\" stroke=\"var(--line)\"/>\n    <rect class=\"ts-pick\" data-key=\"leq0\"  x=\"40\"  y=\"100\" width=\"160\" height=\"160\" fill=\"color-mix(in srgb, var(--yellow) 10%, transparent)\" stroke=\"var(--yellow)\" stroke-dasharray=\"4 3\" style=\"cursor:pointer\"/>\n    <text x=\"120\" y=\"170\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--yellow)\">D^(≤0)</text>\n    <rect class=\"ts-pick\" data-key=\"geq0\"  x=\"280\" y=\"20\"  width=\"160\" height=\"120\" fill=\"color-mix(in srgb, var(--cyan) 10%, transparent)\" stroke=\"var(--cyan)\" stroke-dasharray=\"4 3\" style=\"cursor:pointer\"/>\n    <text x=\"360\" y=\"80\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--cyan)\">D^(≥0)</text>\n    <rect class=\"ts-pick\" data-key=\"heart\" x=\"280\" y=\"120\" width=\"160\" height=\"20\"  fill=\"color-mix(in srgb, var(--violet) 30%, transparent)\" stroke=\"var(--violet)\" style=\"cursor:pointer\"/>\n    <text x=\"360\" y=\"135\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--violet)\">heart ♡ ≃ 𝓐</text>\n    <rect class=\"ts-pick\" data-key=\"trunc\" x=\"40\"  y=\"40\"  width=\"160\" height=\"40\"  fill=\"color-mix(in srgb, var(--pink) 10%, transparent)\" stroke=\"var(--pink)\" stroke-dasharray=\"4 3\" style=\"cursor:pointer\"/>\n    <text x=\"120\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--pink)\">τ_{≥1}X \"lives upstairs\"</text>\n  </svg>\n  <div class=\"readout\" id=\"ts-readout\">click a colored band to read its definition.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const ro = document.getElementById('ts-readout');\n  if(!ro) return;\n  const TXT = {\n    'leq0':  \"$D^{\\\\le 0}(\\\\mathcal{A})$ — complexes $X$ with $H^i(X) = 0$ for $i &gt; 0$. Equivalently, quasi-isomorphic to a complex concentrated in non-positive degrees. Closed under shifts $[n]$ for $n \\\\ge 0$.\",\n    'geq0':  \"$D^{\\\\ge 0}(\\\\mathcal{A})$ — complexes $X$ with $H^i(X) = 0$ for $i &lt; 0$. Closed under shifts $[-n]$ for $n \\\\ge 0$. Together with $D^{\\\\le 0}$ they assemble the orthogonality axiom $\\\\Hom(D^{\\\\le 0}, D^{\\\\ge 1}) = 0$.\",\n    'heart': \"The <strong>heart</strong> $\\\\heartsuit = D^{\\\\le 0} \\\\cap D^{\\\\ge 0}$ — complexes with cohomology only in degree $0$. The functor $M \\\\mapsto M[0]$ embeds $\\\\mathcal{A}$ as an equivalence onto $\\\\heartsuit$. So you recover the abelian category from the triangulated one.\",\n    'trunc': \"Truncation $\\\\tau_{\\\\ge 1} X$ — the piece of $X$ \\\"upstairs\\\" of the heart. The triangle $\\\\tau_{\\\\le 0} X \\\\to X \\\\to \\\\tau_{\\\\ge 1} X \\\\to (\\\\tau_{\\\\le 0}X)[1]$ exhibits $X$ as glued from its non-positive and strictly-positive parts.\",\n  };\n  document.querySelectorAll('#svg-tstruct .ts-pick').forEach(el => {\n    el.addEventListener('click', () => {\n      const k = el.getAttribute('data-key');\n      ro.innerHTML = TXT[k] || '';\n      if(window.renderMathInElement){\n        renderMathInElement(ro, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n      }\n    });\n  });\n})();\n</script>"
+            "widgetId": "w-dv-cut",
+            "title": "Cut a complex",
+            "hint": "tap the cells of the first row; choose $n$",
+            "figure": "cut",
+            "controls": "<div class=\"row\"><label for=\"du-n\">$n$</label><input id=\"du-n\" type=\"range\" min=\"-2\" max=\"1\" step=\"1\" value=\"0\" aria-label=\"The number n\"><span id=\"du-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-tstruct"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>So $\\tau_{\\le n}X\\to X$ is an isomorphism on $H^i$ for $i\\le n$, and $X\\to\\tau_{\\ge n+1}X$ is one for $i\\gt n$. These two maps are part of an exact triangle.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>$t$-structure</strong> on a triangulated category $\\mathcal T$ is a pair of full subcategories $\\mathcal T^{\\le0}$ and $\\mathcal T^{\\ge0}$, closed under isomorphisms. We write $\\mathcal T^{\\le n}=\\mathcal T^{\\le0}[-n]$ and $\\mathcal T^{\\ge n}=\\mathcal T^{\\ge0}[-n]$, and we ask for:\n<ul><li>$\\mathcal T^{\\le-1}\\subset\\mathcal T^{\\le0}$ and $\\mathcal T^{\\ge1}\\subset\\mathcal T^{\\ge0}$;</li>\n<li>$\\operatorname{Hom}(A,B)=0$ for all $A$ in $\\mathcal T^{\\le0}$ and $B$ in $\\mathcal T^{\\ge1}$;</li>\n<li>each $X$ in $\\mathcal T$ has an exact triangle $A\\to X\\to B\\to A[1]$ with $A$ in $\\mathcal T^{\\le0}$ and $B$ in $\\mathcal T^{\\ge1}$.</li></ul>\nThe <strong>heart</strong> is $\\mathcal T^{\\le0}\\cap\\mathcal T^{\\ge0}$.</div>\n<div class=\"ok\"><strong>Theorem (Beilinson, Bernstein, Deligne).</strong> The heart of a $t$-structure is an abelian category. The functor $H^0=\\tau_{\\le0}\\tau_{\\ge0}$ from $\\mathcal T$ to the heart sends exact triangles to long exact sequences.</div>\n<p>For $D(\\mathcal A)$ with the subcategories $D^{\\le0}$ and $D^{\\ge0}$ from above we get the <strong>standard $t$-structure</strong>. An object of its heart has cohomology only in degree $0$. The maps $X\\leftarrow\\tau_{\\le0}X\\to H^0(X)$ are quasi-isomorphisms then. So the heart is $\\mathcal A$.</p>\n<p>The second rule for the standard $t$-structure: let $f\\colon A\\to B$ be a morphism in $D(\\mathcal A)$, given by a roof $A\\leftarrow P\\to B$. We can replace $P$ by $\\tau_{\\le0}P$ and $B$ by $\\tau_{\\ge1}B$. Then in each degree one of the two complexes is $0$.</p>\n<p>In the other direction there are often morphisms that are not $0$. The roofs of section 3 go from $\\mathbb Z/n$ in degree $0$ to $\\mathbb Z$ in degree $-1$, and they are elements of $\\operatorname{Ext}^1$.</p>\n<h3>Other hearts</h3>\n<p>One triangulated category can have many $t$-structures, with very different hearts. The most famous example comes from sheaves on a complex variety $X$. The <strong>perverse sheaves</strong> are the heart of another $t$-structure on the category $D^b_c(X)$ of complexes whose cohomology sheaves are constructible. If $X$ is smooth, connected and of dimension $n$, then $\\mathbb C_X[n]$ is a perverse sheaf. It is a complex in degree $-n$. Perverse sheaves appear in <a href=\"./d-modules.html#riemann-hilbert\">the Riemann–Hilbert correspondence</a>. The next section has a smaller example.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#abelian\">Abelian categories and triangulated preview</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -281,7 +353,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./homological.html#abelian\">Abelian categories and triangulated preview</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -290,36 +374,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"d-coh\">\n<h2>7. $D^b(\\mathrm{Coh}\\,X)$ and Fourier–Mukai</h2>\n<p>The bounded derived category of coherent sheaves $D^b(\\mathrm{Coh}\\,X)$ on a smooth projective variety $X$ is the natural home for intersection theory, vector-bundle problems, and modern moduli. Its Hom sets package classical Ext groups: $\\Hom_{D^b}(\\mathcal{E}, \\mathcal{F}[i]) = \\mathrm{Ext}^i(\\mathcal{E}, \\mathcal{F})$. Serre duality reads $\\Hom_{D^b}(\\mathcal{E}, \\mathcal{F}) \\cong \\Hom_{D^b}(\\mathcal{F}, \\mathcal{E} \\otimes \\omega_X[\\dim X])^\\vee$ — the canonical bundle becomes a shift by $\\dim X$ inside $D^b$.</p>\n\n<p>A landmark result of Bondal–Orlov: if $X$ has ample (or anti-ample) canonical bundle, then $X \\cong Y$ as varieties iff $D^b(\\mathrm{Coh}\\,X) \\simeq D^b(\\mathrm{Coh}\\,Y)$ as triangulated categories. So for varieties of general type, the derived category recovers the variety. But this fails dramatically for Calabi–Yau and abelian varieties, where genuinely distinct varieties can have equivalent derived categories — these \"derived equivalences\" are the central phenomenon.</p>\n\n<p>The mechanism is the <strong>Fourier–Mukai transform</strong>. Given a kernel $\\mathcal{P} \\in D^b(\\mathrm{Coh}(X \\times Y))$, define\n$$\\Phi_{\\mathcal{P}}\\colon D^b(\\mathrm{Coh}\\,X) \\to D^b(\\mathrm{Coh}\\,Y), \\qquad \\Phi_{\\mathcal{P}}(\\mathcal{E}) = R\\pi_{Y,*}\\bigl(\\pi_X^*\\mathcal{E} \\otimes^L \\mathcal{P}\\bigr),$$\nwhere $\\pi_X, \\pi_Y$ are the projections. Mukai's original example: $X$ an abelian variety, $\\hat X$ the dual, $\\mathcal{P}$ the Poincaré bundle on $X \\times \\hat X$. Then $\\Phi_{\\mathcal{P}}\\colon D^b(X) \\xrightarrow{\\sim} D^b(\\hat X)$ is an equivalence with $\\Phi_{\\mathcal{P}}^{-1} \\cong (-1_X)^* \\circ \\Phi_{\\mathcal{P}^\\vee}[\\dim X]$, where $(-1_X)\\colon X \\to X$ is the inverse-element involution on the abelian variety. This was the first example of a non-trivial derived equivalence between non-isomorphic varieties.</p>\n\n<p>Orlov's representability theorem strengthens the picture: every fully faithful triangulated functor $D^b(\\mathrm{Coh}\\,X) \\to D^b(\\mathrm{Coh}\\,Y)$ between smooth projective varieties is of Fourier–Mukai type for a unique kernel $\\mathcal{P}$. So the integral-kernel calculus is forced: any derived equivalence is geometric, given by sheaves on a product.</p>\n\n"
+          "html": "<section id=\"d-coh\">\n<h2>7. Coherent sheaves</h2>\n<p>Let $X$ be a smooth projective variety over an algebraically closed field $k$. The category $D^b(\\operatorname{Coh}X)$ of bounded complexes of <a href=\"./sheaves.html#qcoh\">coherent sheaves</a> is a rich invariant of $X$. We begin with the projective line and the line bundles $\\mathcal O(a)$. Here</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Hom}(\\mathcal O(a),\\mathcal O(b)[i])=\\operatorname{Ext}^i(\\mathcal O(a),\\mathcal O(b))=H^i(\\mathbb P^1,\\mathcal O(b-a)).$</p>\n<p>For $i=0$ a basis consists of the monomials $x^iy^j$ with $i+j=b-a$ and $i,j\\ge0$. For $i=1$ we need the monomials with both exponents negative, as we know from the <a href=\"./sheaf-cohomology.html#pn\">cohomology of projective space</a>. All other groups are $0$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "derived-categories-fourier-mukai",
+          "slug": "derived-planes",
           "params": {
-            "widgetId": "w-fm",
-            "bodyMarkup": "<div class=\"widget\" id=\"w-fm\">\n  <div class=\"hd\"><div class=\"ttl\">The Fourier–Mukai correspondence</div><div class=\"hint\">click a node or arrow</div></div>\n  <svg id=\"svg-fm\" viewBox=\"0 0 480 280\" width=\"100%\"><title>The Fourier-Mukai transform via the product X x Y and a kernel sheaf P</title>\n    <defs>\n      <marker id=\"fm-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--ink)\"/></marker>\n    </defs>\n    <rect class=\"fm-pick\" data-key=\"X\" x=\"40\"  y=\"180\" width=\"120\" height=\"60\" rx=\"10\" fill=\"var(--panel2)\" stroke=\"var(--blue)\" style=\"cursor:pointer\"/>\n    <text x=\"100\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" pointer-events=\"none\">Dᵇ(X)</text>\n    <rect class=\"fm-pick\" data-key=\"Y\" x=\"320\" y=\"180\" width=\"120\" height=\"60\" rx=\"10\" fill=\"var(--panel2)\" stroke=\"var(--blue)\" style=\"cursor:pointer\"/>\n    <text x=\"380\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" pointer-events=\"none\">Dᵇ(Y)</text>\n    <rect class=\"fm-pick\" data-key=\"XY\" x=\"180\" y=\"40\" width=\"120\" height=\"60\" rx=\"10\" fill=\"var(--panel2)\" stroke=\"var(--violet)\" style=\"cursor:pointer\"/>\n    <text x=\"240\" y=\"76\" text-anchor=\"middle\" font-size=\"14\" pointer-events=\"none\">Dᵇ(X × Y)</text>\n    <text x=\"240\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" pointer-events=\"none\" fill=\"var(--mute)\">kernel 𝓟</text>\n    <line class=\"fm-pick\" data-key=\"piX\" x1=\"190\" y1=\"100\" x2=\"120\" y2=\"178\" stroke=\"var(--yellow)\" stroke-width=\"1.6\" marker-end=\"url(#fm-arr)\" style=\"cursor:pointer\"/>\n    <text x=\"130\" y=\"140\" font-size=\"13\" fill=\"var(--yellow)\">π<tspan baseline-shift=\"sub\" font-size=\"0.75em\">X</tspan><tspan baseline-shift=\"super\" font-size=\"0.75em\">∗</tspan></text>\n    <line class=\"fm-pick\" data-key=\"piY\" x1=\"290\" y1=\"100\" x2=\"360\" y2=\"178\" stroke=\"var(--cyan)\" stroke-width=\"1.6\" marker-end=\"url(#fm-arr)\" style=\"cursor:pointer\"/>\n    <text x=\"335\" y=\"140\" font-size=\"13\" fill=\"var(--cyan)\">Rπ<tspan baseline-shift=\"sub\" font-size=\"0.75em\">Y,∗</tspan></text>\n    <line class=\"fm-pick\" data-key=\"phi\" x1=\"170\" y1=\"210\" x2=\"316\" y2=\"210\" stroke=\"var(--pink)\" stroke-width=\"2\" marker-end=\"url(#fm-arr)\" style=\"cursor:pointer\"/>\n    <text x=\"240\" y=\"200\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--pink)\">Φ_𝓟</text>\n  </svg>\n  <div class=\"readout\" id=\"fm-readout\">click a node or arrow to read its role.</div>\n</div>",
-            "bodyScript": "\n<script>\n(function(){\n  const ro = document.getElementById('fm-readout');\n  if(!ro) return;\n  const TXT = {\n    'X':   \"$D^b(X) := D^b(\\\\mathrm{Coh}\\\\,X)$, the source. For $X$ a smooth projective variety, this is the bounded derived category of coherent sheaves — the modern invariant for intersection theory.\",\n    'Y':   \"$D^b(Y)$, the target. The Fourier–Mukai transform $\\\\Phi_{\\\\mathcal{P}}$ may be an equivalence even when $X \\\\not\\\\cong Y$ — abelian varieties and their duals, for example.\",\n    'XY':  \"$D^b(X \\\\times Y)$, the home of the <strong>kernel</strong> $\\\\mathcal{P}$. Different kernels give different transforms; Orlov's theorem says EVERY fully-faithful triangulated functor $D^b(X) \\\\to D^b(Y)$ is of this form.\",\n    'piX': \"$\\\\pi_X^*$ — pullback along the projection $\\\\pi_X\\\\colon X \\\\times Y \\\\to X$. Lifts a sheaf $\\\\mathcal{E}$ on $X$ to $X \\\\times Y$.\",\n    'piY': \"$R\\\\pi_{Y,*}$ — derived pushforward along $\\\\pi_Y\\\\colon X \\\\times Y \\\\to Y$. Integrates the lifted sheaf, twisted by the kernel, down to $Y$.\",\n    'phi': \"$\\\\Phi_{\\\\mathcal{P}}(\\\\mathcal{E}) = R\\\\pi_{Y,*}(\\\\pi_X^*\\\\mathcal{E} \\\\otimes^L \\\\mathcal{P})$. The composite \\\"pull, twist, push\\\" — by analogy with the Fourier transform $\\\\hat f(\\\\xi) = \\\\int f(x) e^{-2\\\\pi i x \\\\xi}\\\\,dx$, with $\\\\mathcal{P}$ playing the role of the kernel $e^{-2\\\\pi i x \\\\xi}$.\",\n  };\n  document.querySelectorAll('#svg-fm .fm-pick').forEach(el => {\n    el.addEventListener('click', () => {\n      const k = el.getAttribute('data-key');\n      ro.innerHTML = TXT[k] || '';\n      if(window.renderMathInElement){\n        renderMathInElement(ro, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});\n      }\n    });\n  });\n})();\n</script>"
+            "widgetId": "w-dv-bundle",
+            "title": "Morphisms between line bundles",
+            "hint": "choose $E=\\mathcal O(a)$ and $F=\\mathcal O(b)$",
+            "figure": "bundle",
+            "controls": "<div class=\"row\"><label for=\"db-a\">$a$</label><input id=\"db-a\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number a\"><span id=\"db-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"db-b\">$b$</label><input id=\"db-b\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"2\" aria-label=\"The number b\"><span id=\"db-b-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-fm"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (Serre duality).</strong> Let $X$ be smooth and projective of dimension $n$, with the canonical bundle $\\omega_X$. For $E,F$ in $D^b(\\operatorname{Coh}X)$\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{Hom}(E,F)\\cong\\operatorname{Hom}(F,E\\otimes\\omega_X[n])^*.$</p></div>\n<p>On $\\mathbb P^1$ we have $\\omega=\\mathcal O(-2)$ and $n=1$. In the figure $E(-2)$ means $E\\otimes\\mathcal O(-2)$. We see the duality: the numbers for $E\\to F$ and $F\\to E\\otimes\\mathcal O(-2)[1]$ are equal. If we use $F[1]$ in place of $F$, we get the second pair.</p>\n<p><strong>A second heart.</strong> On $\\mathbb P^1$ let $T=\\mathcal O\\oplus\\mathcal O(1)$. By the figure $\\operatorname{Hom}(T,T[i])=0$ for $i\\ne0$. Beilinson showed that $R\\!\\operatorname{Hom}(T,-)$ is an equivalence from $D^b(\\operatorname{Coh}\\mathbb P^1)$ to $D^b$ of the finite-dimensional modules over the ring $\\operatorname{End}(T)$. Such a module is a pair of vector spaces with two linear maps $V\\rightrightarrows W$ between them. So the same triangulated category has two very different hearts: sheaves on a curve, and pairs of matrices.</p>\n<h3>Can we recover the variety?</h3>\n<div class=\"ok\"><strong>Theorem (Bondal, Orlov).</strong> Let $X$ and $Y$ be smooth projective varieties, and let $\\omega_X$ or its dual be ample. If $D^b(\\operatorname{Coh}X)$ and $D^b(\\operatorname{Coh}Y)$ are equivalent as triangulated categories, then $X\\cong Y$.</div>\n<p>Without this condition it can fail. The first example is due to Mukai. Let $A$ be an abelian variety, for example an <a href=\"./elliptic-curves.html#group\">elliptic curve</a>, and let $\\hat A$ be its dual, the variety that parametrizes the line bundles of degree $0$ on $A$. On $A\\times\\hat A$ there is a universal line bundle $\\mathcal P$. For general abelian varieties of dimension $\\ge2$, $A$ and $\\hat A$ are not isomorphic. But their derived categories are equivalent.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $\\mathcal P$ be an object of $D^b(\\operatorname{Coh}(X\\times Y))$, and let $p,q$ be the projections to $X$ and $Y$. The <strong>Fourier–Mukai transform</strong> with the kernel $\\mathcal P$ is the functor\n<p style=\"text-align:center\">$\\displaystyle \\Phi_{\\mathcal P}\\colon D^b(\\operatorname{Coh}X)\\to D^b(\\operatorname{Coh}Y),\\qquad \\Phi_{\\mathcal P}(E)=Rq_*(p^*E\\otimes^L\\mathcal P).$</p></div>\n<p>It looks like the <a href=\"./harmonic-analysis-fourier.html\">Fourier transform</a> $\\hat f(y)=\\int f(x)\\,e^{-2\\pi ixy}dx$: pull back to the product, multiply by a kernel, and \"integrate\" over the first variable. Two examples for an abelian variety $A$ of dimension $g$ and Mukai's $\\mathcal P$:</p>\n<ul><li>The skyscraper sheaf $k(x)$ of a point $x$ goes to a line bundle on $\\hat A$, namely the one that belongs to $x$.</li>\n<li>The sheaf $\\mathcal O_A$ goes to $k(0)[-g]$, a skyscraper sheaf at the point $0$ of $\\hat A$, placed in degree $g$.</li></ul>\n<p>So points become line bundles, and a line bundle becomes a point. A classical Fourier transform does the same with point masses and waves. If we apply the two transforms $A\\to\\hat A\\to A$, we get $E\\mapsto(-1)^*E[-g]$, where $-1$ is the map $x\\mapsto-x$. This proves that $\\Phi_{\\mathcal P}$ is an equivalence.</p>\n<div class=\"ok\"><strong>Theorem (Orlov).</strong> Let $X$ and $Y$ be smooth projective varieties. Every equivalence $D^b(\\operatorname{Coh}X)\\to D^b(\\operatorname{Coh}Y)$ of triangulated categories is a Fourier–Mukai transform. Its kernel is unique up to isomorphism.</div>\n<h3>Where this goes next</h3>\n<ul><li><a href=\"./mirror-symmetry.html#hms\">Homological mirror symmetry</a> compares $D^b(\\operatorname{Coh}X)$ with a triangulated category from symplectic geometry.</li>\n<li><a href=\"./intersection-theory-chow.html\">Intersection theory</a>: the classes of the objects of $D^b(\\operatorname{Coh}X)$ form the group in which the Riemann–Roch theorem is stated.</li></ul>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaves.html#qcoh\">Quasi-coherent sheaves on affine schemes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mirror-symmetry.html#hms\">Mirror symmetry</a> · Homological mirror symmetry (Kontsevich)</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -328,7 +410,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaves.html#qcoh\">Quasi-coherent sheaves on affine schemes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mirror-symmetry.html#hms\">Mirror symmetry</a> · Homological mirror symmetry (Kontsevich)</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

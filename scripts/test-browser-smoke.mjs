@@ -99,6 +99,20 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Derived categories, on the teaching patterns.
+    page: 'derived-categories.html',
+    interact: [
+      { widget: 'w-dv-homotopy', range: '#dh-s' },
+      { widget: 'w-dv-pieces', click: '#w-dv-pieces-board [data-key="p2"]' },
+      { widget: 'w-dv-roof', range: '#dr-c' },
+      { widget: 'w-dv-cone', range: '#dc-a' },
+      { widget: 'w-dv-tensor', range: '#dt-n' },
+      { widget: 'w-dv-cut', click: '#w-dv-cut-board [data-key="h1"]' },
+      { widget: 'w-dv-bundle', range: '#db-a' },
+    ],
+    quiz: 'homotopy-category-K',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just

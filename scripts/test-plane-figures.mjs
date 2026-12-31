@@ -17,6 +17,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { FIGURES as DERIVED, cohomology as pieceCohomology, cone as coneDims, cut as cutComplex, gcd as commonFactor, line as lineCohomology, times as timesModulo } from '../js/figures/derived-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -32,7 +33,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'derived-planes': DERIVED, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -459,3 +460,16 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Derived categories: pieces, cones, Tor, cuts and line bundles', () => {
+  const sum = (/** @type {number[]} */ v) => v.reduce((a, b) => a + b, 0), alt = (/** @type {number[]} */ v) => sum(v.map((x, i) => (i % 2 ? -x : x)));
+  for (const on of [[], [-1], [0, 1], [-1, 0, 1]]) assert.deepEqual(pieceCohomology(1, on), pieceCohomology(1, []));
+  assert.deepEqual(pieceCohomology(3, [1]), [{ rank: 0, torsion: [] }, { rank: 0, torsion: [] }, { rank: 0, torsion: [2] }, { rank: 0, torsion: [3] }]);
+  assert.deepEqual(pieceCohomology(0, [0]).map((h) => h.rank), [0, 1, 1, 0]);
+  // The long exact sequence: X and Y have the same alternating sum, so the cone has 0.
+  for (const a of [0, 1, 2]) for (const b of [0, 1, 2]) { const h = coneDims(a, b); assert.equal(alt(h), 0); assert.equal(h.every((x) => !x), a === 2 && b === 2); assert.ok(!(h[1] && !h[0] && !h[2])); }
+  for (let n = 1; n < 9; n++) for (let m = 2; m < 9; m++) { const t = timesModulo(n, m); assert.equal(t.kernel.length, commonFactor(n, m)); assert.equal(m / t.image.length, commonFactor(n, m)); }
+  // The two parts of a complex: exact in total, and each has its share of the cohomology.
+  for (let n = -2; n < 2; n++) for (let k = 0; k < 32; k++) { const h = [0, 1, 2, 3, 4].map((i) => (k >> i) & 1), t = cutComplex(h, n), low = h.map((x, i) => (i - 2 <= n ? x : 0)); assert.equal(alt(t.whole), alt(h)); assert.equal(alt(t.low), alt(low)); assert.equal(alt(t.high), alt(h) - alt(low)); assert.equal(sum(t.whole) - sum(t.low) - sum(t.high), 2); t.whole.forEach((x, i) => assert.ok(t.low[i] + t.high[i] <= x)); }
+  for (let d = -6; d < 7; d++) { const [p, q] = lineCohomology(d); assert.equal(p - q, d + 1); assert.equal(p * q, 0); assert.equal(q, lineCohomology(-d - 2)[0]); }
+});
