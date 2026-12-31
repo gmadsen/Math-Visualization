@@ -58,7 +58,7 @@ export const FIGURES = {
         /** @type {[number, boolean][]} */ ([[2, a], [4, b]]).forEach(([x, good]) => C.line([[x, -1.2], [x + 1, -1.2], [x + 1, 2.2], [x, 2.2]], { close: 1, stroke: 'none', fill: wash(good ? 'green' : 'pink', 16) }));
         C.line(LEFT.map((v, i) => [i, v]), { stroke: paint('blue'), 'stroke-width': 5 }); C.line(RIGHT.map((v, i) => [i + 4, v]), { stroke: paint('violet'), 'stroke-width': 5 }); C.line(s.map((v, i) => [i + 2, v]), { stroke: paint('yellow'), 'stroke-width': 2.5 });
         /** @type {[number, string, string][]} */ ([[0, 'blue', 's_1'], [2, 'yellow', 's_2'], [4, 'violet', 's_3']]).forEach(([x, c, name], i) => { const y = -0.5 - 0.25 * (i % 2); C.line([[x, y], [x + 3, y]], { stroke: paint(c), 'stroke-width': 3 }); C.text([[1, 3.5, 6][i], y], name, { ...THICK, ...mid(c) }, 0, i % 2 ? -9 : 14); });
-        s.forEach((v, i) => C.plane.drag('s' + (i + 2), `the value of s 2 at ${i + 2}`, C.at([i + 2, v]), { step: 30, vert: true, r: 8, ok: (/** @type {Pt} */ w) => w[1] >= -45 && w[1] <= 95, say: () => num(v) }, (/** @type {Pt} */ w) => { s = s.map((u, j) => (j === i ? (w[1] + 30) / 60 : u)); change(); }));
+        s.forEach((v, i) => C.plane.drag('s' + (i + 2), `the value of s 2 at ${i + 2}`, C.at([i + 2, v]), { step: 30, vert: true, r: 8, ok: (/** @type {Pt} */ w) => w[1] >= -45 && w[1] <= 61, say: () => num(v) }, (/** @type {Pt} */ w) => { s = s.map((u, j) => (j === i ? (w[1] + 30) / 60 : u)); change(); }));
         fig.write(290, 234, `U_1 ∩ U_2: ${a ? 'equal' : 'not equal'}. U_2 ∩ U_3: ${b ? 'equal' : 'not equal'}.`, {}); fig.write(290, 257, a && b ? 'the pieces give one function on (0, 7)' : 'there is no common function', { ...THICK, ...mid(a && b ? 'green' : 'pink') });
       }
       const setup = () => { s = [1, 1, 0, 0.5]; };
@@ -192,7 +192,7 @@ export const FIGURES = {
     draw(fig) {
       const C = chart(fig, 150, 142, 280, 260, [-2, 2], [-2, 3]); let j = 7, r = 1; const x = () => j / 10, f = (/** @type {number} */ t) => t * t - 1, change = () => { goals.update(); draw(); }, c = fig.choice('un-r', () => r, (/** @type {string} */ v) => { r = +v; change(); }), inv = () => !zeroIn(x(), r), unit = () => Math.abs(j) !== 10;
       function draw() {
-        c(); fig.clear(); C.frame([-1, 0, 1], [-1, 0, 1, 2]); C.line([[x() - r, -2], [x() + r, -2], [x() + r, 3], [x() - r, 3]], { close: 1, stroke: 'none', fill: wash(inv() ? 'green' : 'pink', 16) });
+        c(); fig.clear(); C.frame([-1, 0, 1], [-1, 0, 1]); C.line([[-2, 2], [2, 2]], { stroke: paint('line'), 'stroke-width': 0.7 }); C.line([[x() - r, -2], [x() + r, -2], [x() + r, 3], [x() - r, 3]], { close: 1, stroke: 'none', fill: wash(inv() ? 'green' : 'pink', 16) });
         C.line(Array.from({ length: 81 }, (_, i) => /** @type {Pt} */ ([(i - 40) / 20, f((i - 40) / 20)])), { stroke: paint('blue'), 'stroke-width': 3 }); for (const z of [-1, 1]) C.dot([z, 0], 6, paint('pink')); for (const t of [-1, 1]) C.text([t, -2], num(t), { 'font-size': 13, ...mid('mute') }, 0, -6);
         C.plane.drag('x', 'the point x', C.at([x(), 0]), { step: 7, flat: true, r: 8, ok: (/** @type {Pt} */ w) => Math.abs(w[0]) <= 70.5, say: () => num(x()) }, (/** @type {Pt} */ w) => { j = Math.round(w[0] / 7) + 0; change(); });
         const l = lines(fig, 312); l(40, 'f(t) = t^2 − 1', bold('blue')); l(72, `x = ${num(x())}, f(x) = ${num(f(x()))}`, bold('yellow')); l(96, `U = (${num(x() - r)}, ${num(x() + r)})`, START); l(136, '1/f is a function on U:', START); l(160, inv() ? 'yes' : 'no', bold(inv() ? 'green' : 'pink')); l(200, 'the germ of f at x', START); l(222, 'has an inverse:', START); l(246, unit() ? 'yes' : 'no', bold(unit() ? 'green' : 'pink'));
@@ -212,7 +212,7 @@ export const FIGURES = {
   },
   // A finitely generated module on Spec ℤ.
   tilde: {
-    height: 212,
+    height: 222,
     desc: 'Four columns for the primes 2, 3, 5 and 7 and one for the generic point. The cells hold the number of copies of ℤ/p in the module M and, in the last column, the number of copies of ℤ. Below each cell stands the dimension of the fibre at this point.',
     draw(fig) {
       const P = fig.plane(290, 74, 1, 262, 68, true); let r = 0, k = [1, 0, 0, 0]; const change = () => { goals.update(); draw(); };
@@ -223,7 +223,7 @@ export const FIGURES = {
           P.text([X(j), -48], String(d[j]), { ...THICK, ...mid(d[j] ? 'yellow' : 'mute') }, 0, 5);
         });
         P.text([X(4), 52], '(0)', THICK, 0, 5); cell(P, 'r', `copies of Z, now ${r}`, corners(X(4) - 42, -18, 84, 48), String(r), r ? 'blue' : 'line', () => { r = (r + 1) % 3; change(); }); P.text([X(4), -48], String(r), { ...THICK, ...mid(r ? 'yellow' : 'mute') }, 0, 5);
-        fig.write(290, 170, `M = ${sum([copies('ℤ', r), ...PRIMES.map((p, i) => (k[i] ? (k[i] > 1 ? `(ℤ/${p})^${k[i]}` : `ℤ/${p}`) : ''))])}`, THICK); fig.write(290, 198, 'below the cells: dimension of the fibre', mid('mute'));
+        const M = [copies('ℤ', r), ...PRIMES.map((p, i) => (k[i] ? (k[i] > 1 ? `(ℤ/${p})^${k[i]}` : `ℤ/${p}`) : ''))].filter((t) => t); fig.write(290, 164, `M = ${sum(M.slice(0, 3))}${M.length > 3 ? ' ⊕' : ''}`, THICK); fig.write(290, 186, M.length > 3 ? sum(M.slice(3)) : ' ', THICK); fig.write(290, 208, 'below the cells: dimension of the fibre', mid('mute'));
       }
       const setup = () => { r = 0; k = [1, 0, 0, 0]; };
       const goals = fig.goals({
