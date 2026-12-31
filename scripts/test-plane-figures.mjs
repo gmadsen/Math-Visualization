@@ -3,7 +3,7 @@
 // ABOUTME: a browser: the arithmetic, the layouts, pixels and points of a plane, and every figure's opening picture.
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
@@ -135,6 +135,7 @@ import * as EXPANDER from '../js/figures/expander-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
 const PAGES = { 'data-planes': DATA, 'gene-planes': GENES, 'net-planes': NETS, 'fisher-planes': FISHER, 'score-planes': SCORE, 'cause-planes': CAUSE, 'shape-planes': CLOUDS, 'period-planes': HODGE.FIGURES, 'quotient-planes': STACKS.FIGURES, 'dual-planes': MIRROR.FIGURES, 'additive-planes': ADDITIVE.FIGURES, 'belief-planes': BELIEF, 'reward-planes': REWARD, 'estimate-planes': ESTIMATE, 'finance-planes': FINANCE, 'soliton-planes': SOLITON, 'qubit-planes': QUBIT, 'level-planes': LEVEL.FIGURES, 'nerve-planes': NERVE.FIGURES, 'fixpoint-planes': FIXPOINT.FIGURES, 'theta-planes': THETA.FIGURES, 'coherence-planes': COHERENCE.FIGURES, 'topos-planes': TOPOS.FIGURES, 'bundle-planes': KBUNDLES, 'birch-planes': BIRCH, 'calabi-planes': CALABI, 'morse-planes': MORSE, 'duality-planes': DUALITY, 'bezout-planes': BEZOUT, 'residue-planes': RESIDUES, 'height-planes': HEIGHTS, 'spectrum-planes': SPECTRUM, 'string-planes': STRING, 'gauge-planes': GAUGE, 'vacuum-planes': VACUUM, 'eigen-planes': EIGEN, 'life-planes': LIFE, 'kernel-planes': KERNEL, 'graph-planes': PGM, 'payoff-planes': PAYOFF, 'steering-planes': STEERING, 'falling-planes': FALLING, 'spinor-planes': SPINOR, 'gravity-planes': GRAVITY, 'spectral-planes': SPECTRAL.FIGURES, 'complexity-planes': COMPLEXITY.FIGURES, 'zfc-planes': ZFC.FIGURES, 'chance-planes': CHANCE.FIGURES, 'counting-planes': COUNTING.FIGURES, 'type-planes': TYPE.FIGURES, 'ensemble-planes': ENSEMBLE, 'field-planes': FIELD, 'decision-planes': DECISIONS, 'quantum-planes': QUANTUM, 'spacetime-planes': SPACETIME, 'optimum-planes': OPTIMUM, 'walk-planes': WALK, 'statistics-planes': STATISTICS, 'learning-planes': LEARNING, 'rare-planes': RARE, 'highdim-planes': HIGHDIM, 'martingale-planes': MARTINGALE, 'harmonic-planes': HARMONIC, 'liealg-planes': LIEALG, 'frobenius-planes': FROBENIUS, 'sobolev-planes': SOBOLEV, 'morphism-planes': MORPHISMS, 'curve-planes': ALGEBRAIC, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'machine-planes': MACHINE.FIGURES, 'network-planes': NETWORK.FIGURES, 'order-planes': ORDER.FIGURES, 'forbidden-planes': FORBIDDEN.FIGURES, 'simplex-planes': SIMPLEX.FIGURES, 'functional-planes': FUNCTIONAL, 'classfield-planes': CLASSFIELD, 'class-planes': BUNDLES, 'site-planes': SITES, 'derived-planes': DERIVED, 'potential-planes': POTENTIAL_FIGURES, 'dynamics-planes': DYNAMICS, 'hecke-planes': HECKE };
+Object.assign(PAGES, { 'code-planes': CODE.FIGURES, 'design-planes': DESIGN.FIGURES, 'expander-planes': EXPANDER.FIGURES, 'forcing-planes': FORCING.FIGURES, 'matroid-planes': MATROID.FIGURES, 'model-planes': MODEL.FIGURES, 'partition-planes': PARTITION.FIGURES, 'polytope-planes': POLYTOPE.FIGURES, 'ramsey-planes': RAMSEY.FIGURES, 'tableau-planes': TABLEAU.FIGURES });
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -1218,6 +1219,11 @@ function controlsOf(html = '') {
   return { acts, dead: () => (html.match(/<button/g) ?? []).length - live.size, absent, control(id) { if (!html.includes(` id="${id}"`)) absent.add(id); if (!found.has(id)) found.set(id, plain()); return found.get(id); } };
 }
 const widgets = topicSlugs(ROOT).flatMap((slug) => JSON.parse(readFileSync(new URL(`../content/${slug}.json`, import.meta.url), 'utf8')).sections.flatMap((s) => s.blocks)).filter((b) => b.type === 'widget' && PAGES[b.slug]);
+
+test('every module of plane figures is in PAGES, so that the tests of all figures reach it', () => {
+  const folder = new URL('../js/figures/', import.meta.url), names = readdirSync(folder).flatMap((f) => [...readFileSync(new URL(f, folder), 'utf8').matchAll(/^mountPlanes\('([^']+)'/gm)].map((m) => m[1]));
+  assert.ok(names.length > 100); assert.deepEqual(names.filter((n) => !PAGES[n]), []);
+});
 
 for (const { slug, params } of widgets) {
   test(`${params.widgetId}: every line of text fits a narrow board, whatever the reader does`, () => {
