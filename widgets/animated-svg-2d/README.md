@@ -34,6 +34,7 @@ bar, power iteration rotating onto the dominant eigenvector.
 | `svgTitle` | | `title` | accessible `<title>` inside the SVG |
 | `viewBox` | | `0 0 640 380` | SVG viewBox |
 | `svgWidth` / `svgHeight` | | `640` / `380` | SVG width/height attrs |
+| `legend` | | — | `[{label, color, mark?}]`, a row under the drawing: `color` an accent's name, `mark` `line` or `bar` |
 | `steps` | | `120` | scrub granularity (slider max) |
 | `durationMs` | | `4000` | wall-clock for one full `t:0→1` pass |
 | `loop` | | `true` | wrap from `t=1` back to `t=0` |
