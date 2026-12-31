@@ -11,7 +11,7 @@
         "analyticity",
         "analytic-continuation"
       ],
-      "blurb": "A holomorphic germ at $a$ is a convergent power series $\\sum c_n(z-a)^n$; its disk of convergence has radius $1/\\limsup|c_n|^{1/n}$, and the identity theorem makes any two overlapping germs unique on their intersection.",
+      "blurb": "A convergent power series around $a$ is a germ. It converges in the largest disk around $a$ without a singular point, and it determines the function on each connected region.",
       "tags": [
         "foundation"
       ]
@@ -24,48 +24,74 @@
         "power-series-radius-analytic",
         "paths"
       ],
-      "blurb": "A chain of overlapping disks along an arc $\\gamma$ propagates a germ uniquely; Weierstrass' disk-chaining extends $f$ as far as the coefficients' radius of convergence permits.",
+      "blurb": "We extend a function step by step: each new disk has its centre in the disk before it. Along a fixed path there is at most one result, and equations stay true.",
       "tags": [
         "lifting"
       ]
     },
     {
       "id": "monodromy-theorem",
-      "title": "Monodromy theorem",
+      "title": "The monodromy theorem",
       "anchor": "mono",
       "prereqs": [
         "continuation-along-path",
         "simply-connected",
         "fundamental-group"
       ],
-      "blurb": "If $U$ is simply connected and a germ continues along every path in $U$, the continuation is single-valued; on non-simply-connected domains, looping around a branch point produces monodromy (e.g. $\\log$ shifts by $2\\pi i$).",
+      "blurb": "Two paths that can be deformed into each other give the same continuation. On a simply connected region the result is a function with single values. Around a branch point the value can change.",
       "tags": [
         "lifting"
       ]
     },
     {
       "id": "schwarz-reflection",
-      "title": "Schwarz reflection principle",
+      "title": "The reflection principle",
       "anchor": "schwarz",
       "prereqs": [
         "continuation-along-path",
         "harmonic-functions"
       ],
-      "blurb": "If $f$ is holomorphic on $U^+$ and extends continuously to a real boundary arc with real values, then $\\tilde f(\\bar z) = \\overline{f(z)}$ defines a holomorphic extension across the arc.",
+      "blurb": "A function above the real line that has real values on the line is extended below it by $f(\\bar z)=\\overline{f(z)}$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ac-natural-boundary",
+      "title": "Natural boundaries",
+      "anchor": "natural",
+      "prereqs": [
+        "power-series-radius-analytic"
+      ],
+      "blurb": "Some functions have no continuation across any piece of the border of their region. An example is $\\sum z^{2^k}$ on the unit disk.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "ac-zeta-strip",
+      "title": "Zeta beyond its series",
+      "anchor": "strip",
+      "prereqs": [
+        "power-series-radius-analytic",
+        "dirichlet-series-basics"
+      ],
+      "blurb": "The series $\\sum n^{-s}$ minus the integral of $x^{-s}$ converges for $\\operatorname{Re}s>0$. This continues $\\zeta$, with a simple pole at $s=1$.",
       "tags": [
         "foundation"
       ]
     },
     {
       "id": "zeta-functional-equation",
-      "title": "Riemann’s functional equation for $\\zeta$",
+      "title": "The functional equation of zeta",
       "anchor": "zeta",
       "prereqs": [
-        "continuation-along-path",
+        "ac-zeta-strip",
+        "schwarz-reflection",
         "mellin-transform-dirichlet",
         "theta-transformation-law"
       ],
-      "blurb": "Splitting the Mellin integral $\\pi^{-s/2}\\Gamma(s/2)\\zeta(s) = \\tfrac12\\int_0^\\infty(\\theta(x)-1)x^{s/2-1}dx$ at $x=1$ and applying the theta transformation $\\theta(1/x)=\\sqrt{x}\\,\\theta(x)$ produces the symmetry $\\xi(s)=\\xi(1-s)$ of the completed zeta function.",
+      "blurb": "The product $\\Lambda(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ continues to the whole plane with poles only at $0$ and $1$, and $\\Lambda(s)=\\Lambda(1-s)$.",
       "tags": [
         "duality"
       ]
