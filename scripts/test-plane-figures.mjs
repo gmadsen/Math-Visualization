@@ -41,9 +41,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as EXPANDER from '../js/figures/expander-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'expander-planes': EXPANDER.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -222,6 +223,24 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('Expanders: expansion, partners, sweep cuts, steps of Margulis, zigzag, walks among bad vertices, Ramanujan graphs', () => {
+  const { TWELVE, FOUR, sweep, PRIMES, partner, spec, prism, inner, ramanujan, steps, zigzag, stay } = EXPANDER, all = Array.from({ length: 4096 }, (_, m) => Array.from({ length: 12 }, (__, i) => i).filter((i) => (m >> i) & 1)), leave = (E, S) => E.filter(([i, j]) => S.includes(i) !== S.includes(j)).length;
+  for (const E of [TWELVE.one, TWELVE.two, FOUR]) { assert.equal(new Set(E.map(String)).size, 18); for (let i = 0; i < 12; i++) assert.equal(E.filter((e) => e.includes(i)).length, 3); }
+  // The expansion of the two graphs, and Cheeger's bounds.
+  const half = all.filter((S) => S.length && S.length < 7); assert.equal(half.length, 2509); const h = (E) => Math.min(...half.map((S) => leave(E, S) / S.length)); assert.ok(Math.abs(h(TWELVE.one) - 1 / 3) < 1e-12); assert.equal(h(TWELVE.two), 1); assert.ok(half.some((S) => S.length === 6 && leave(TWELVE.two, S) === 18));
+  for (const [E, first, best] of [[TWELVE.one, 0.438, 1 / 3], [TWELVE.two, 1.268, 1]]) { const { l, order } = sweep(E); assert.ok(Math.abs(l - first) < 1e-3); assert.ok(h(E) >= l / 2 && h(E) <= Math.sqrt(6 * l)); const cuts = Array.from({ length: 11 }, (_, i) => leave(E, order.slice(0, i + 1)) / Math.min(i + 1, 11 - i)); assert.ok(Math.abs(Math.min(...cuts) - best) < 1e-9); if (best < 1) assert.equal(cuts.filter((r) => r < best + 1e-9).length, 1); for (const S of half) assert.ok(leave(E, S) >= (l * S.length * (12 - S.length)) / 12 - 1e-9); }
+  // Partners on the circle.
+  for (const p of PRIMES) { for (let x = 1; x < p; x++) { assert.equal((x * partner('inverse', x, p)) % p, 1); assert.equal((x + partner('minus', x, p)) % p, 0); } assert.ok(Math.abs(3 - spec('minus', p)[1] - (2 - 2 * Math.cos((2 * Math.PI) / p))) < 1e-9); assert.ok(3 - spec('inverse', p)[1] > 0.177); }
+  // Steps of Margulis and steps to the neighbours.
+  const upTo = (rule) => { const d = steps(rule, 13); return Array.from({ length: 13 }, (_, t) => d.filter((x) => x <= t).length); }; assert.deepEqual(upTo('shear').slice(0, 8), [1, 5, 24, 92, 162, 168, 169, 169]); assert.equal(upTo('near').indexOf(169), 12); for (let t = 0; t < 7; t++) assert.equal(upTo('near')[t], 2 * t * t + 2 * t + 1);
+  // The zigzag product: each large step can be taken back, four different neighbours, everything is reached.
+  let seen = new Set(['0,1']); for (let t = 0; t < 5; t++) for (const s of [...seen]) { const z = s.split(',').map(Number), out = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => zigzag(z, a, b)); assert.equal(new Set(out.map((w) => String(w[3]))).size, 4); for (const w of out) { seen.add(String(w[3])); assert.ok([[1, 1], [1, -1], [-1, 1], [-1, -1]].some(([a, b]) => String(zigzag(w[3], a, b)[3]) === s)); } } assert.equal(seen.size, 20);
+  // Walks among bad vertices; omega is 2/3.
+  for (const B of all.filter((S) => S.length === 4)) { assert.ok(stay(B, 3) < 1 / 6 + 1e-9); } for (const B of all.filter((_, i) => i % 7 === 0)) for (const t of [1, 2, 5, 9]) assert.ok(stay(B, t) <= (B.length / 12) * (B.length / 12 + 2 / 3) ** (t - 1) + 1e-12); for (let t = 1; t < 13; t++) assert.ok(Math.abs(stay([0, 1, 2], t) - (1 / 4) * (2 / 3) ** (t - 1)) < 1e-12);
+  // Ramanujan graphs.
+  assert.deepEqual(Array.from({ length: 30 }, (_, i) => i + 3).filter((m) => m > 12 && ramanujan(prism(m))), [14]); assert.deepEqual(PRIMES.filter((p) => p > 40 && ramanujan(spec('inverse', p))), [41, 47, 53]); assert.equal(inner(prism(6)).length, 10);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {

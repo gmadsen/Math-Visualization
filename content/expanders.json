@@ -1,146 +1,41 @@
 {
   "topic": "expanders",
   "title": "Expanders",
-  "hero": "<section class=\"hero\">\n  <h1>Expanders</h1>\n  <p class=\"sub\">Sparse graphs that are nevertheless impossible to cut: every small set of vertices touches many new neighbours, the second eigenvalue stays bounded away from the trivial one, and a random walk forgets where it started in $O(\\log n)$ steps. Expanders are the workhorse of pseudorandomness — codes, derandomisation, and Reingold's $\\mathrm{LOGSPACE}$ algorithm for connectivity all run on them.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Expanders</h1>\n  <p class=\"sub\">A network should have few connections, because each one costs money. But it should also be impossible to cut a large part off by removing a few of them. Graphs that can do both are called expanders. They exist, they can be built, and they are useful in surprising places.</p>\n</section>",
   "sections": [
     {
       "id": "definition",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"definition\">\n<h2>1. Combinatorial expansion</h2>\n\n<p>Fix a $d$-regular graph $G=(V,E)$ on $n=|V|$ vertices. For a vertex set $S\\subseteq V$ write $N(S)$ for the set of vertices outside $S$ adjacent to something in $S$. We say $G$ is an <strong>$(n,d,\\varepsilon)$-expander</strong> when</p>\n<p style=\"text-align:center\">$|N(S)| \\;\\ge\\; (1+\\varepsilon)\\,|S| \\qquad \\text{for every } S \\text{ with } |S|\\le n/2.$</p>\n<p>Small sets always touch lots of new vertices. The restriction $|S|\\le n/2$ is unavoidable: $N(S)\\subseteq V\\setminus S$ has at most $n-|S|$ elements, so any inequality $|N(S)|\\ge(1+\\varepsilon)|S|$ forces $|S|\\le n/(2+\\varepsilon)$. The complement side is symmetric, so this is no real loss.</p>\n\n<p>The slogan: $G$ has no \"narrow waist\". A balanced cut $V=S\\sqcup\\bar S$ would have $|N(S)|\\le n-|S|=|S|$, which the expansion condition rules out; that is why expanders cannot be cleanly bisected.</p>\n\n"
+          "html": "<section id=\"definition\">\n<h2>1. Few edges, but no narrow place</h2>\n<p>Here are two graphs. Both have twelve vertices and three edges at each vertex, and they look equally tangled. But one of them has a narrow place.</p>\n<p>For a set $S$ of at most half of the vertices we count the edges that go from $S$ to the rest. The <strong>ratio</strong> of $S$ is this number divided by the number of vertices in $S$. A small ratio means that many vertices hang on few edges.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "expanders-vertex-expansion",
+          "slug": "expander-planes",
           "params": {
-            "widgetId": "w-expand",
-            "svgId": "exp-svg",
-            "outputId": "exp-out",
-            "title": "Vertex expansion explorer",
-            "hint": "click to toggle vertices · watch $|N(S)|/|S|$",
-            "viewBox": "0 0 720 320",
-            "svgWidth": 720,
-            "svgHeight": 320,
-            "svgTitle": "Vertex expansion explorer",
-            "outputInitial": "click vertices to add them to $S$.",
-            "pick": {
-              "id": "exp-graph",
-              "label": "graph:",
-              "options": [
-                {
-                  "value": "cycle10",
-                  "label": "cycle $C_{10}$ (poor expander)"
-                },
-                {
-                  "value": "petersen",
-                  "label": "Petersen graph (good)",
-                  "selected": true
-                },
-                {
-                  "value": "hypercube",
-                  "label": "3-cube $Q_3$ (medium)"
-                },
-                {
-                  "value": "k5",
-                  "label": "complete $K_5$ (best)"
-                }
-              ]
-            },
-            "buttons": [
-              {
-                "id": "exp-clear",
-                "label": "clear $S$"
-              }
-            ],
-            "bodyScript": "  const svg = $(\"#exp-svg\"), out = $(\"#exp-out\");\n  const sel = $(\"#exp-graph\"), btnClear = $(\"#exp-clear\");\n  const W = 720, H = 320;\n  const LIB = {\n    \"cycle10\": (function(){\n      const c=[360,160], r=120, P=[];\n      for(let k=0;k<10;k++){ const a=-Math.PI/2 + 2*Math.PI*k/10; P.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const E=[]; for(let i=0;i<10;i++) E.push([i,(i+1)%10]);\n      return {pos:P, edges:E};\n    })(),\n    \"petersen\": (function(){\n      const c=[360,160], r1=130, r2=58, P=[];\n      for(let k=0;k<5;k++){ const a=-Math.PI/2 + 2*Math.PI*k/5; P.push([c[0]+r1*Math.cos(a), c[1]+r1*Math.sin(a)]); }\n      for(let k=0;k<5;k++){ const a=-Math.PI/2 + 2*Math.PI*k/5; P.push([c[0]+r2*Math.cos(a), c[1]+r2*Math.sin(a)]); }\n      const E=[[0,1],[1,2],[2,3],[3,4],[4,0],[5,7],[7,9],[9,6],[6,8],[8,5],[0,5],[1,6],[2,7],[3,8],[4,9]];\n      return {pos:P, edges:E};\n    })(),\n    \"hypercube\": (function(){\n      const cx=360, cy=160, s=80;\n      const corners = [\n        [cx-s, cy-s], [cx+s, cy-s], [cx+s, cy+s], [cx-s, cy+s],\n        [cx-s+30, cy-s-30], [cx+s+30, cy-s-30], [cx+s+30, cy+s-30], [cx-s+30, cy+s-30]\n      ];\n      const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];\n      return {pos:corners, edges:E};\n    })(),\n    \"k5\": (function(){\n      const c=[360,160], r=110, P=[];\n      for(let k=0;k<5;k++){ const a=-Math.PI/2 + 2*Math.PI*k/5; P.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const E=[]; for(let i=0;i<5;i++) for(let j=i+1;j<5;j++) E.push([i,j]);\n      return {pos:P, edges:E};\n    })()\n  };\n  let state = {key:\"petersen\", S:new Set()};\n  function redraw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = SVG(\"title\"); t.textContent = \"Vertex expansion explorer\"; svg.appendChild(t);\n    const g = LIB[state.key];\n    // edges\n    for(const [a,b] of g.edges){\n      const inA = state.S.has(a), inB = state.S.has(b);\n      const cross = inA !== inB;\n      const color = cross ? \"var(--yellow)\" : (inA && inB ? \"var(--violet)\" : \"var(--line)\");\n      svg.appendChild(SVG(\"line\",{x1:g.pos[a][0],y1:g.pos[a][1],x2:g.pos[b][0],y2:g.pos[b][1],stroke:color,\"stroke-width\":1.8}));\n    }\n    // vertices\n    const N = new Set();\n    for(const [a,b] of g.edges){\n      if(state.S.has(a) && !state.S.has(b)) N.add(b);\n      if(state.S.has(b) && !state.S.has(a)) N.add(a);\n    }\n    for(let i=0;i<g.pos.length;i++){\n      const inS = state.S.has(i), inN = N.has(i);\n      const fill = inS ? \"var(--cyan)\" : (inN ? \"var(--yellow)\" : \"var(--panel2)\");\n      const stroke = inS ? \"var(--cyan)\" : (inN ? \"var(--yellow)\" : \"var(--mute)\");\n      const circ = SVG(\"circle\",{cx:g.pos[i][0],cy:g.pos[i][1],r:14,fill,stroke,\"stroke-width\":2,\"data-i\":i,style:\"cursor:pointer\"});\n      circ.addEventListener(\"click\", ()=>{\n        if(state.S.has(i)) state.S.delete(i); else state.S.add(i);\n        redraw();\n      });\n      svg.appendChild(circ);\n      const txt = SVG(\"text\",{x:g.pos[i][0],y:g.pos[i][1]+4,\"text-anchor\":\"middle\",\"font-size\":11,fill: inS ? \"var(--on-accent)\" : \"var(--ink)\",\"font-weight\":600,\"pointer-events\":\"none\"});\n      txt.textContent = String(i);\n      svg.appendChild(txt);\n    }\n    // legend\n    const legY = 18;\n    svg.appendChild(SVG(\"circle\",{cx:24,cy:legY,r:7,fill:\"var(--cyan)\",stroke:\"var(--cyan)\"}));\n    let tt = SVG(\"text\",{x:38,y:legY+4,\"font-size\":12,fill:\"var(--mute)\"}); tt.textContent = \"S\"; svg.appendChild(tt);\n    svg.appendChild(SVG(\"circle\",{cx:80,cy:legY,r:7,fill:\"var(--yellow)\",stroke:\"var(--yellow)\"}));\n    tt = SVG(\"text\",{x:94,y:legY+4,\"font-size\":12,fill:\"var(--mute)\"}); tt.textContent = \"N(S)\"; svg.appendChild(tt);\n    // readout\n    const sN = state.S.size, nN = N.size;\n    const ratio = sN > 0 ? (nN / sN).toFixed(3) : \"—\";\n    out.textContent = `|S| = ${sN}    |N(S)| = ${nN}    |N(S)|/|S| = ${ratio}`;\n  }\n  sel.addEventListener(\"change\", e=>{ state = {key:e.target.value, S:new Set()}; redraw(); });\n  btnClear.addEventListener(\"click\", ()=>{ state.S.clear(); redraw(); });\n  redraw();"
+            "widgetId": "w-xp-cut",
+            "title": "Where is the narrow place?",
+            "hint": "tap vertices to put them into $S$",
+            "figure": "cut",
+            "controls": "<div class=\"row\" id=\"xc-g\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph</span><button type=\"button\" data-v=\"one\">first</button><button type=\"button\" data-v=\"two\">second</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Toggle a few vertices on the cycle versus the Petersen graph: on $C_{10}$ a contiguous set of size $k\\le 5$ has $|N(S)|=2$ regardless of $k$, so $|N(S)|/|S|\\to 0$ — definitely not an expander. The Petersen graph keeps the ratio bounded above by $1$ for every small set; that is what expansion looks like at $n=10$.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<p>A graph <em>expands</em> when every way to split it cuts many edges. The <strong>edge expansion</strong> $h(G)=\\min_{S}\\dfrac{|\\partial S|}{\\min(|S|,|S^c|)}$ counts the crossing edges of the <em>worst</em> bottleneck per vertex of its smaller side — the sparsest cut. (This is the <em>edge</em> expansion, distinct from the <em>vertex</em> expansion $|N(S)|/|S|$ in the explorer above; the Cheeger <em>inequality</em> in §3 uses the degree-normalised conductance $\\phi=|\\partial S|/(d|S|)$, whereas here we count crossing edges directly.) Build the graph below — drag from one vertex onto another to toggle an edge, click empty space to add a vertex — and the widget finds the sparsest cut (the <span style=\"color:var(--cyan)\">cyan</span> side, its <span style=\"color:var(--yellow)\">crossing edges</span> highlighted) and reports $h(G)$. The starting graph is a <strong>dumbbell</strong>: two triangles joined by one bridge, so $h=\\tfrac13$ — cutting the single bridge isolates three vertices cheaply. Add edges across the middle and watch $h$ climb; a good expander has no cheap cut at all.</p>"
+          "html": "<p>We write $\\partial S$ for the set of edges between $S$ and the rest. The smallest ratio of all sets is the <strong>expansion</strong> of the graph:</p>\n<p style=\"text-align:center\">$\\displaystyle h(G)=\\min_{0\\lt|S|\\le n/2}\\frac{|\\partial S|}{|S|}.$</p>\n<p>So $h=\\frac13$ for the first graph and $h=1$ for the second one. A graph is called <strong>$d$-regular</strong> if each vertex has $d$ edges. Some authors divide $h$ by $d$ and call the result the <strong>conductance</strong>.</p>\n<p>For a single finite graph the question “is $h$ large?” has no clear answer. So we look at a whole sequence.</p>\n<div class=\"ok\"><strong>Definition.</strong> A sequence of $d$-regular graphs with a fixed $d$ and with more and more vertices is an <strong>expander family</strong> if there is one number $\\varepsilon\\gt0$ such that $h(G)\\ge\\varepsilon$ for all graphs $G$ of the sequence.</div>\n<p>The complete graphs are not such a family, because their degree grows. Cycles are not one either: we cut a cycle at two places, and the ratio is about $\\frac{4}{n}$, which goes to $0$.</p>\n<h3>Everything is near</h3>\n<p>In an expander, no two vertices are far apart. Let $B_t$ be the set of vertices that can be reached from a given vertex in at most $t$ steps. As long as $B_t$ has at most half of the vertices, at least $\\varepsilon|B_t|$ edges leave it. At most $d$ of them end at the same new vertex, so</p>\n<p style=\"text-align:center\">$\\displaystyle |B_{t+1}|\\ \\ge\\ \\Bigl(1+\\frac{\\varepsilon}{d}\\Bigr)|B_t|.$</p>\n<p>So the sets grow like a power, and after about $\\log n$ steps, up to a constant factor, they contain more than half of the vertices. This holds for any two starting points. Two sets with more than half of the vertices have a common vertex, and so there is a short way from one point to the other.</p>\n<p>Do expander families exist for a small $d$? A first proof was given by Kolmogorov and Barzdin in 1967, and Mark Pinsker gave the name in 1973. Both chose the edges at random. For each $d\\ge3$ a random $d$-regular graph is an expander with a probability that goes to $1$. This is a good example of the <a href=\"./probabilistic-method.html\">probabilistic method</a>. But how do we recognize a good graph, and how do we write one down?</p>"
         },
         {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-expand-cheeger",
-            "svgId": "expand-cheeger-svg",
-            "outputId": "expand-cheeger-out",
-            "title": "Build a graph: the sparsest cut and its expansion",
-            "hint": "h(G) = the worst bottleneck; drag vertex→vertex to add edges",
-            "svgTitle": "Editing a graph by direct manipulation while the engine highlights the sparsest cut and reports the edge-expansion Cheeger constant",
-            "viewBox": "0 0 460 280",
-            "svgWidth": 460,
-            "svgHeight": 280,
-            "nodeRadius": 13,
-            "initialNodes": [
-              [
-                90,
-                70
-              ],
-              [
-                90,
-                210
-              ],
-              [
-                175,
-                140
-              ],
-              [
-                285,
-                140
-              ],
-              [
-                370,
-                70
-              ],
-              [
-                370,
-                210
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                1
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                0,
-                2
-              ],
-              [
-                3,
-                4
-              ],
-              [
-                4,
-                5
-              ],
-              [
-                3,
-                5
-              ],
-              [
-                2,
-                3
-              ]
-            ],
-            "outputInitial": "",
-            "bodyScript": "\nfunction draw(g){\n  while(G.firstChild)G.removeChild(G.firstChild);\n  var n=g.nodes.length, idx={}; g.nodes.forEach(function(nd,i){ idx[nd.id]=i; });\n  var E=g.edges.map(function(e){ return [idx[e.u], idx[e.v]]; }).filter(function(p){ return p[0]!=null&&p[1]!=null; });\n  // Cheeger edge-expansion h(G)=min_S |bnd(S)|/min(|S|,|S^c|), brute force (cap n<=13).\n  var best=Infinity, bestMask=0, capped=(n>13);\n  if(n>=2 && !capped){\n    for(var m=1;m<(1<<n)-1;m++){ var sCount=0; for(var i=0;i<n;i++) if(m&(1<<i)) sCount++;\n      var bnd=0; for(var k=0;k<E.length;k++){ if(((m>>E[k][0])&1)!==((m>>E[k][1])&1)) bnd++; }\n      var r=bnd/Math.min(sCount,n-sCount); if(r<best){ best=r; bestMask=m; } } }\n  // edges (boundary of the sparsest cut highlighted)\n  for(var k2=0;k2<E.length;k2++){ var u=g.nodes[E[k2][0]], v=g.nodes[E[k2][1]];\n    var cut=(((bestMask>>E[k2][0])&1)!==((bestMask>>E[k2][1])&1));\n    G.appendChild(SVG('line',{x1:u.x,y1:u.y,x2:v.x,y2:v.y,stroke:cut?'var(--yellow)':'var(--line)','stroke-width':cut?3:1.8,'stroke-opacity':cut?0.95:0.65,'pointer-events':'none'})); }\n  // nodes: sparsest-cut side cyan, the rest violet\n  g.nodes.forEach(function(nd,i){ var inS=(bestMask>>i)&1;\n    G.appendChild(SVG('circle',{cx:nd.x,cy:nd.y,r:g.R,fill:inS?'var(--cyan)':'var(--violet)','fill-opacity':0.85,stroke:'var(--ink)','stroke-width':1.5})); });\n  // readout\n  var s2=0; for(var i3=0;i3<n;i3++) if(bestMask&(1<<i3)) s2++;\n  var bnd2=0; for(var k3=0;k3<E.length;k3++){ if(((bestMask>>E[k3][0])&1)!==((bestMask>>E[k3][1])&1)) bnd2++; }\n  var head=n+' vertices \\u00b7 '+E.length+' edges \\u00b7 ';\n  if(n<2){ out.innerHTML=head+'<span style=\\\"color:var(--mute)\\\">add a vertex (click empty space) and edges (drag vertex\\u2192vertex).</span>'; return; }\n  if(capped){ out.innerHTML=head+'<span style=\\\"color:var(--mute)\\\">too many vertices to brute-force the sparsest cut (cap 13).</span>'; return; }\n  if(best===0){ out.innerHTML=head+'edge expansion <b>h(G)=0</b> &nbsp;\\u00b7&nbsp; <span style=\\\"color:var(--pink)\\\">disconnected</span> <span style=\\\"color:var(--mute)\\\">\\u2014 a part has no edges leaving it. Connect the pieces to make h&gt;0.</span>'; return; }\n  out.innerHTML=head+'edge expansion <b>h(G) = '+best.toFixed(2)+'</b> &nbsp;\\u00b7&nbsp; <span style=\\\"color:var(--mute)\\\">sparsest cut: <span style=\\\"color:var(--cyan)\\\">'+s2+' vertices</span> with <span style=\\\"color:var(--yellow)\\\">'+bnd2+' crossing edge'+(bnd2===1?'':'s')+'</span>. Drag vertex\\u2192vertex to toggle an edge; a thin bottleneck is a bad expander \\u2014 add crossings to raise h.</span>';\n}\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-expand-cheeger"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -149,7 +44,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n    <li><a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Adjacency, degree, and the Laplacian</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -160,12 +63,8 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-expand"
-        },
-        {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -174,101 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"spectral-gap\">\n<h2>2. Spectral expansion</h2>\n\n<p>Now fix a $d$-regular graph and look at the <strong>normalized adjacency</strong> $\\widehat A = A/d$. Because $G$ is regular, $\\widehat A$ has $\\mathbf{1}$ as a top eigenvector with eigenvalue $1$; the rest of its spectrum lives in $[-1,1]$. Order the eigenvalues</p>\n<p style=\"text-align:center\">$1 = \\lambda_1 \\;\\ge\\; \\lambda_2 \\;\\ge\\; \\cdots \\;\\ge\\; \\lambda_n \\;\\ge\\; -1.$</p>\n<p>The graph is a <strong>spectral expander</strong> when there is a uniform <em>spectral gap</em> $1-\\lambda_2 \\ge \\delta > 0$ across the family. The largest non-trivial eigenvalue $\\lambda_2$ measures how close $G$ is to disconnecting (which would make $\\lambda_2 = 1$).</p>\n\n<p>Here is the easy direction of the equivalence with edge expansion. Given $S\\subseteq V$ with $|S|\\le n/2$, write $\\mathbf{1}_S = (|S|/n)\\mathbf{1} + v$ with $v\\perp\\mathbf{1}$. Then</p>\n<p style=\"text-align:center\">$\\langle \\mathbf{1}_S, \\widehat A \\mathbf{1}_S\\rangle \\;=\\; \\frac{|S|^2}{n} + \\langle v, \\widehat A v\\rangle \\;\\le\\; \\frac{|S|^2}{n} + \\lambda_2\\,\\|v\\|^2,$</p>\n<p>and the left side counts edges inside $S$ divided by $d$. A short calculation turns this into $|E(S,\\bar S)| \\ge d(1-\\lambda_2)\\,\\tfrac{|S|\\,|\\bar S|}{n}$, so a spectral gap forces edge expansion. (Vertex expansion follows up to constants.)</p>\n\n"
+          "html": "<section id=\"spectral-gap\">\n<h2>2. One number instead of all sets</h2>\n<p>A graph with $100$ vertices has more than $10^{29}$ sets $S$. We cannot test them all. But linear algebra gives a bound for all of them at the same time.</p>\n<p>Let $A$ be the matrix with a $1$ for each pair of neighbours and $0$ elsewhere. For a $d$-regular graph we take $L=dI-A$, the <a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Laplacian</a>. If $f$ is a function on the vertices, then</p>\n<p style=\"text-align:center\">$\\displaystyle f^{\\mathsf T}Lf=\\sum_{\\text{edges }ij}(f(i)-f(j))^2.$</p>\n<p>So all eigenvalues of $L$ are at least $0$. The first one is $\\lambda_1=0$ and belongs to the constant functions. The second one, $\\lambda_2$, is called the <strong>spectral gap</strong>. It is the largest number with $f^{\\mathsf T}Lf\\ge\\lambda_2\\,f^{\\mathsf T}f$ for all $f$ whose values have the sum $0$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> In a $d$-regular graph with $n$ vertices each set $S$ satisfies <p style=\"text-align:center\">$\\displaystyle |\\partial S|\\ \\ge\\ \\lambda_2\\,\\frac{|S|\\,(n-|S|)}{n}.$</p> In particular $h(G)\\ge\\frac12\\lambda_2$.</div>\n<p><strong>Proof.</strong> Let $s=|S|$. Put $f=1-\\frac sn$ on $S$ and $f=-\\frac sn$ elsewhere. The sum of the values is $0$. Two values differ by $1$ if one vertex lies in $S$ and the other does not. So $f^{\\mathsf T}Lf=|\\partial S|$. And $f^{\\mathsf T}f=s(1-\\frac sn)^2+(n-s)\\frac{s^2}{n^2}=\\frac{s(n-s)}n$. If $s\\le\\frac n2$, then $\\frac{n-s}{n}\\ge\\frac12$. $\\square$</p>\n<p>So a sequence of $d$-regular graphs is an expander family if $\\lambda_2$ stays above one positive number. Let us try two very simple rules. We take a prime number $p$ and put the numbers $0,\\dots,p-1$ on a circle. Neighbours on the circle are joined. Each $x$ also gets a partner: in the first graph it is $-x$, and in the second one it is $1/x$, where we calculate with remainders after division by $p$. So $1/x$ is the number $y$ with $xy=1$, and we join $0$ with itself. A point that is its own partner gets a loop, which counts as one edge.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "expander-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-spec",
-            "svgId": "spec-svg",
-            "outputId": "spec-out",
-            "title": "Spectrum of $\\widehat A$",
-            "hint": "drag the slider · watch $\\lambda_2$ collapse for cycles",
-            "viewBox": "0 0 720 220",
-            "svgWidth": 720,
-            "svgHeight": 220,
-            "svgTitle": "Spectrum of normalized adjacency",
-            "outputInitial": "",
-            "pick": {
-              "id": "spec-fam",
-              "label": "family:",
-              "options": [
-                {
-                  "value": "cycle",
-                  "label": "cycle $C_n$"
-                },
-                {
-                  "value": "kn",
-                  "label": "complete $K_n$"
-                },
-                {
-                  "value": "hypercube",
-                  "label": "hypercube $Q_k$",
-                  "selected": true
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "spec-size",
-                "label": "size:",
-                "min": 3,
-                "max": 32,
-                "step": 1,
-                "init": 8,
-                "outId": "spec-sizeval",
-                "initReadout": "n"
-              }
-            ],
-            "modes": {
-              "cycle": {
-                "sliderDefaults": {
-                  "spec-size": {
-                    "min": 3,
-                    "max": 32,
-                    "step": 1,
-                    "init": 8
-                  }
-                }
-              },
-              "kn": {
-                "sliderDefaults": {
-                  "spec-size": {
-                    "min": 3,
-                    "max": 32,
-                    "step": 1,
-                    "init": 8
-                  }
-                }
-              },
-              "hypercube": {
-                "sliderDefaults": {
-                  "spec-size": {
-                    "min": 2,
-                    "max": 8,
-                    "step": 1,
-                    "init": 8
-                  }
-                }
-              }
-            },
-            "initialMode": "hypercube",
-            "bodyScript": "  const svg = $(\"#spec-svg\"), out = $(\"#spec-out\");\n  const fam = $(\"#spec-fam\"), sz = $(\"#spec-size\"), szLabel = $(\"#spec-sizeval\");\n  const W=720, H=220;\n  function eigs(family, n){\n    if(family === \"cycle\"){\n      const out = [];\n      for(let k=0;k<n;k++) out.push(Math.cos(2*Math.PI*k/n));\n      return out.sort((a,b)=>b-a);\n    }\n    if(family === \"kn\"){\n      // adjacency of K_n has eigenvalues n-1 (once) and -1 (n-1 times); normalized by d=n-1\n      const out = [1];\n      for(let k=1;k<n;k++) out.push(-1/(n-1));\n      return out;\n    }\n    if(family === \"hypercube\"){\n      // Q_k has 2^k vertices, degree k, eigenvalues k - 2j with multiplicity C(k,j); normalize by k\n      const k = n; // reinterpret slider as dimension\n      const out = [];\n      function binom(n,r){ let v=1; for(let i=0;i<r;i++) v *= (n-i)/(i+1); return Math.round(v); }\n      for(let j=0;j<=k;j++){\n        const lam = (k - 2*j)/k;\n        const m = binom(k,j);\n        for(let i=0;i<m;i++) out.push(lam);\n      }\n      return out.sort((a,b)=>b-a);\n    }\n    return [];\n  }\n  function redraw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = SVG(\"title\"); t.textContent = \"Spectrum of normalized adjacency\"; svg.appendChild(t);\n    const family = fam.value;\n    const raw = parseInt(sz.value, 10);\n    let n = raw;\n    if(family === \"hypercube\"){ n = Math.max(2, Math.min(8, raw)); szLabel.textContent = \"k = \" + n; }\n    else { n = raw; szLabel.textContent = \"n = \" + n; }\n    const evs = eigs(family, n);\n    // axis\n    const xL = 80, xR = W - 60, y0 = H/2 + 10;\n    svg.appendChild(SVG(\"line\",{x1:xL,y1:y0,x2:xR,y2:y0,stroke:\"var(--mute)\",\"stroke-width\":1.2}));\n    for(const v of [-1, -0.5, 0, 0.5, 1]){\n      const x = xL + (v+1)/2 * (xR - xL);\n      svg.appendChild(SVG(\"line\",{x1:x,y1:y0-5,x2:x,y2:y0+5,stroke:\"var(--mute)\"}));\n      const tx = SVG(\"text\",{x,y:y0+22,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      tx.textContent = v.toFixed(1); svg.appendChild(tx);\n    }\n    // eigenvalue dots\n    for(let i=0;i<evs.length;i++){\n      const v = evs[i];\n      const x = xL + (v+1)/2 * (xR - xL);\n      const isTop = i === 0;\n      const isSecond = i === 1;\n      const color = isTop ? \"var(--green)\" : (isSecond ? \"var(--yellow)\" : \"var(--cyan)\");\n      svg.appendChild(SVG(\"circle\",{cx:x,cy:y0 - 22 - (i%5)*4,r:5,fill:color,opacity:0.9}));\n    }\n    // gap arrow\n    if(evs.length >= 2){\n      const x1 = xL + (evs[0]+1)/2 * (xR-xL);\n      const x2 = xL + (evs[1]+1)/2 * (xR-xL);\n      const ya = 60;\n      svg.appendChild(SVG(\"line\",{x1:x1,y1:ya,x2:x2,y2:ya,stroke:\"var(--yellow)\",\"stroke-width\":2}));\n      const tg = SVG(\"text\",{x:(x1+x2)/2,y:ya-8,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--yellow)\",\"font-weight\":600});\n      tg.textContent = \"gap = \" + (evs[0]-evs[1]).toFixed(3);\n      svg.appendChild(tg);\n    }\n    // title\n    const ttl = SVG(\"text\",{x:xL,y:30,\"font-size\":12,fill:\"var(--mute)\"});\n    ttl.textContent = `${family === \"cycle\" ? \"C_n\" : family === \"kn\" ? \"K_n\" : \"Q_k\"}: λ₁ = ${evs[0].toFixed(4)}, λ₂ = ${evs[1].toFixed(4)}`;\n    svg.appendChild(ttl);\n    // readout\n    out.textContent = `n = ${family === \"hypercube\" ? Math.pow(2,n) + \" (= 2^\" + n + \")\" : n}    spectral gap 1−λ₂ = ${(1 - evs[1]).toFixed(4)}`;\n  }\n  fam.addEventListener(\"change\", redraw);\n  sz.addEventListener(\"input\", redraw);\n  redraw();"
+            "widgetId": "w-xp-circle",
+            "title": "Two kinds of partners",
+            "hint": "choose the partner and the prime number",
+            "figure": "circle",
+            "controls": "<div class=\"row\" id=\"xq-r\" role=\"group\" aria-label=\"The partner of x\"><span class=\"small\">partner of $x$</span><button type=\"button\" data-v=\"minus\">−x</button><button type=\"button\" data-v=\"inverse\">1/x</button></div><div class=\"row\"><label for=\"xq-p\">$p$</label><input id=\"xq-p\" type=\"range\" min=\"1\" max=\"16\" step=\"1\" value=\"4\" aria-label=\"The prime number\"><span id=\"xq-p-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The slider sweeps $n$ (or $k$ for the cube); the dots on the strip $[-1,1]$ are the eigenvalues of $\\widehat A$. Watch the cycle: as $n$ grows, $\\lambda_2 = \\cos(2\\pi/n) \\to 1$ and the gap closes — confirming cycles are <em>not</em> an expander family. The hypercube has $\\lambda_2 = 1 - 2/k$, which also collapses but more slowly. Only families with a $\\delta$-uniform gap qualify.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Spectral graph theory — Adjacency, degree, and the Laplacian</a></li>\n    <li><a href=\"./random-walks-and-mixing.html#spectral\">Random walks and mixing — Spectral gap and rapid mixing</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>With $1/x$ we get an expander family. That it is one follows from a theorem that Atle Selberg proved in 1965 about <a href=\"./maass-forms.html\">waves on certain curved surfaces</a>. The rule is simple, but no simple proof is known for it. In section 4 we see a construction with an elementary proof.</p>\n<h3>Edges are spread evenly</h3>\n<p>If the other eigenvalues of $A$ are small, the graph behaves like a random one. Let $\\mu_1=d\\ge\\mu_2\\ge\\dots\\ge\\mu_n$ be the eigenvalues of $A$, so that $\\mu_k=d-\\lambda_k$. Let $\\mu$ be the largest of the numbers $|\\mu_2|,\\dots,|\\mu_n|$. For two sets $S$ and $T$ let $e(S,T)$ be the number of pairs $(i,j)$ of neighbours with $i$ in $S$ and $j$ in $T$.</p>\n<div class=\"ok\"><strong>Expander mixing lemma.</strong> <p style=\"text-align:center\">$\\displaystyle \\Bigl|\\,e(S,T)-\\frac dn|S|\\,|T|\\,\\Bigr|\\ \\le\\ \\mu\\sqrt{|S|\\,|T|}.$</p></div>\n<p><strong>Proof.</strong> Let $u$ be the function that is $1$ on $S$ and $0$ elsewhere, and $v$ the same for $T$. Then $e(S,T)=u^{\\mathsf T}Av$. We split $u=\\frac{|S|}n+u'$ and $v=\\frac{|T|}n+v'$, where $u'$ and $v'$ have the sum $0$. The constant parts give $\\frac dn|S||T|$, the mixed terms are $0$, and $|u'^{\\mathsf T}Av'|\\le\\mu\\,|u'|\\,|v'|\\le\\mu\\sqrt{|S||T|}$. $\\square$</p>\n<p>The number $\\frac dn|S||T|$ is what we expect if the edges are thrown at random. For example, if no two vertices of $S$ are neighbours, then we take $T=S$ and get $|S|\\le\\frac{\\mu}{d}\\,n$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#applications\">Expanders</a> · Applications</div>\n    <div><a href=\"./expanders.html#cheeger\">Expanders</a> · Cheeger inequality (graph version)</div>\n    <div><a href=\"./expanders.html#construction\">Expanders</a> · Explicit constructions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -280,12 +112,24 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-spec"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Spectral graph theory — Adjacency, degree, and the Laplacian</a></li>\n    <li><a href=\"./random-walks-and-mixing.html#spectral\">Random walks and mixing — Spectral gap and rapid mixing</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#applications\">Expanders</a> · Applications</div>\n    <div><a href=\"./expanders.html#cheeger\">Expanders</a> · Cheeger inequality (graph version)</div>\n    <div><a href=\"./expanders.html#construction\">Expanders</a> · Explicit constructions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -294,67 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cheeger\">\n<h2>3. The Cheeger inequality</h2>\n\n<p>Define the <strong>edge expansion</strong> (or Cheeger constant) of $G$ by</p>\n<p style=\"text-align:center\">$\\phi(G) \\;=\\; \\min_{|S|\\le n/2} \\frac{|E(S, \\bar S)|}{d\\,|S|}.$</p>\n<p>This is the discrete analogue of the isoperimetric ratio $\\operatorname{vol}(\\partial \\Omega)/\\operatorname{vol}(\\Omega)$ on a Riemannian manifold. Cheeger's classical 1970 theorem bounds the smallest positive Laplace eigenvalue from below by $h(M)^2/4$. The graph version, due to Alon–Milman and Dodziuk, says</p>\n<p style=\"text-align:center\">$\\frac{1}{2}\\,\\lambda_2(\\mathcal{L}) \\;\\le\\; \\phi(G) \\;\\le\\; \\sqrt{2\\,\\lambda_2(\\mathcal{L})},$</p>\n<p>where $\\lambda_2(\\mathcal{L}) = 1 - \\lambda_2(\\widehat A)$ is the second eigenvalue of the normalized Laplacian $\\mathcal{L} = I - \\widehat A$. The lower bound is straightforward; the upper bound is the deeper direction, proved by the <em>spectral sweep</em>: threshold the Fiedler eigenvector $u_2$ at every value, pick the best resulting cut, and that cut achieves the right ratio.</p>\n\n"
+          "html": "<section id=\"cheeger\">\n<h2>3. The other direction</h2>\n<p>A large $\\lambda_2$ makes the graph hard to cut. If $\\lambda_2$ is small, is there always a good cut? Yes, and an eigenvector shows where it is.</p>\n<p>Take an eigenvector $f$ for $\\lambda_2$. It has the smallest possible differences along the edges. So neighbours tend to have similar values. We put the vertices in a row in the order of their values, and cut the row at one place. In the figure all vertices left of the line form one side, and the ratio uses the smaller side.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "expander-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-cheeger",
-            "svgId": "ch-svg",
-            "outputId": "ch-out",
-            "title": "Cheeger ratio visualizer",
-            "hint": "slide threshold on the Fiedler vector · watch the cut",
-            "viewBox": "0 0 720 280",
-            "svgWidth": 720,
-            "svgHeight": 280,
-            "svgTitle": "Cheeger ratio visualizer",
-            "pick": {
-              "id": "ch-graph",
-              "label": "graph:",
-              "options": [
-                {
-                  "value": "dumbbell",
-                  "label": "dumbbell (two $K_5$ joined by an edge)",
-                  "selected": true
-                },
-                {
-                  "value": "path6",
-                  "label": "path $P_6$"
-                },
-                {
-                  "value": "cycle8",
-                  "label": "cycle $C_8$"
-                }
-              ]
-            },
-            "sliders": [
-              {
-                "id": "ch-thresh",
-                "label": "threshold:",
-                "min": -1,
-                "max": 1,
-                "step": 0.02,
-                "init": 0
-              }
-            ],
-            "modes": {
-              "dumbbell": {},
-              "path6": {},
-              "cycle8": {}
-            },
-            "initialMode": "dumbbell",
-            "bodyScript": "  const svg = $(\"#ch-svg\"), out = $(\"#ch-out\");\n  const gSel = $(\"#ch-graph\"), thr = $(\"#ch-thresh\");\n  const W=720, H=280;\n  const LIB = {\n    \"dumbbell\": (function(){\n      const P = [];\n      const cL=[200,140], cR=[520,140], r=70;\n      for(let k=0;k<5;k++){ const a=-Math.PI/2 + 2*Math.PI*k/5; P.push([cL[0]+r*Math.cos(a), cL[1]+r*Math.sin(a)]); }\n      for(let k=0;k<5;k++){ const a=-Math.PI/2 + 2*Math.PI*k/5; P.push([cR[0]+r*Math.cos(a), cR[1]+r*Math.sin(a)]); }\n      const E=[];\n      for(let i=0;i<5;i++) for(let j=i+1;j<5;j++) E.push([i,j]);\n      for(let i=5;i<10;i++) for(let j=i+1;j<10;j++) E.push([i,j]);\n      E.push([1,6]); // bridge\n      return {pos:P, edges:E};\n    })(),\n    \"path6\": (function(){\n      const P=[]; for(let i=0;i<6;i++) P.push([100+i*100,140]);\n      const E=[]; for(let i=0;i<5;i++) E.push([i,i+1]);\n      return {pos:P, edges:E};\n    })(),\n    \"cycle8\": (function(){\n      const c=[360,140], r=110, P=[];\n      for(let k=0;k<8;k++){ const a=-Math.PI/2 + 2*Math.PI*k/8; P.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); }\n      const E=[]; for(let i=0;i<8;i++) E.push([i,(i+1)%8]);\n      return {pos:P, edges:E};\n    })()\n  };\n  // small Jacobi eigensolver for the (regularized) normalized adjacency\n  function jacobi(A0){\n    const n = A0.length;\n    const A = A0.map(r=>r.slice());\n    const V = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1:0));\n    for(let it=0;it<200;it++){\n      let p=0,q=1,off=Math.abs(A[0][1]);\n      for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ if(Math.abs(A[i][j])>off){off=Math.abs(A[i][j]); p=i; q=j;} }\n      if(off<1e-11) break;\n      const app=A[p][p], aqq=A[q][q], apq=A[p][q];\n      const theta=(aqq-app)/(2*apq);\n      const t=(theta>=0?1:-1)/(Math.abs(theta)+Math.sqrt(theta*theta+1));\n      const c=1/Math.sqrt(1+t*t), s=t*c;\n      A[p][p]=app-t*apq; A[q][q]=aqq+t*apq; A[p][q]=0; A[q][p]=0;\n      for(let i=0;i<n;i++){\n        if(i!==p && i!==q){\n          const aip=A[i][p], aiq=A[i][q];\n          A[i][p]=c*aip-s*aiq; A[p][i]=A[i][p];\n          A[i][q]=s*aip+c*aiq; A[q][i]=A[i][q];\n        }\n      }\n      for(let i=0;i<n;i++){\n        const vip=V[i][p], viq=V[i][q];\n        V[i][p]=c*vip-s*viq; V[i][q]=s*vip+c*viq;\n      }\n    }\n    const idx = Array.from({length:n},(_,i)=>i).sort((a,b)=>A[a][a]-A[b][b]);\n    return {eigs: idx.map(i=>A[i][i]), vecs: idx.map(i=>V.map(row=>row[i]))};\n  }\n  function redraw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = SVG(\"title\"); t.textContent = \"Cheeger ratio visualizer\"; svg.appendChild(t);\n    const g = LIB[gSel.value];\n    const n = g.pos.length;\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    const deg = new Array(n).fill(0);\n    for(const [a,b] of g.edges){ A[a][b]=1; A[b][a]=1; deg[a]++; deg[b]++; }\n    // build symmetric normalized Laplacian L = I - D^{-1/2} A D^{-1/2}\n    const L = Array.from({length:n},()=>Array(n).fill(0));\n    for(let i=0;i<n;i++) for(let j=0;j<n;j++){\n      if(i===j) L[i][j] = deg[i] > 0 ? 1 : 0;\n      else if(deg[i]>0 && deg[j]>0) L[i][j] = -A[i][j]/Math.sqrt(deg[i]*deg[j]);\n    }\n    const {eigs, vecs} = jacobi(L);\n    // Fiedler is second-smallest\n    const fiedler = vecs[1];\n    // normalize by sqrt(deg) to get the actual Fiedler vector\n    const f = fiedler.map((x,i)=> deg[i]>0 ? x/Math.sqrt(deg[i]) : 0);\n    // recenter & rescale to [-1,1]\n    let mn=Infinity, mx=-Infinity;\n    for(const v of f){ if(v<mn) mn=v; if(v>mx) mx=v; }\n    const span = Math.max(1e-9, mx - mn);\n    const fScaled = f.map(v => 2*(v - mn)/span - 1);\n    // threshold cut\n    const tval = parseFloat(thr.value);\n    const S = fScaled.map(v => v <= tval);\n    // count cut edges\n    let cut = 0, sIn = 0;\n    for(let i=0;i<n;i++) if(S[i]) sIn++;\n    for(const [a,b] of g.edges){ if(S[a] !== S[b]) cut++; }\n    const dAvg = g.edges.length * 2 / n; // average degree\n    const sSize = Math.min(sIn, n - sIn);\n    const ratio = sSize > 0 ? cut / (dAvg * sSize) : 0;\n    // edges\n    for(const [a,b] of g.edges){\n      const isCut = S[a] !== S[b];\n      svg.appendChild(SVG(\"line\",{x1:g.pos[a][0],y1:g.pos[a][1],x2:g.pos[b][0],y2:g.pos[b][1],\n        stroke: isCut ? \"var(--yellow)\" : \"var(--line)\", \"stroke-width\": isCut ? 2.5 : 1.5}));\n    }\n    // vertices, colored by Fiedler value\n    for(let i=0;i<n;i++){\n      const v = fScaled[i];\n      const inS = S[i];\n      const fill = inS ? \"var(--cyan)\" : \"var(--pink)\";\n      svg.appendChild(SVG(\"circle\",{cx:g.pos[i][0],cy:g.pos[i][1],r:14,fill,stroke: inS ? \"var(--cyan)\" : \"var(--pink)\",\"stroke-width\":2}));\n      const tx = SVG(\"text\",{x:g.pos[i][0],y:g.pos[i][1]+4,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--on-accent)\",\"font-weight\":700});\n      tx.textContent = v.toFixed(2); svg.appendChild(tx);\n    }\n    // legend\n    const tx = SVG(\"text\",{x:20,y:20,\"font-size\":12,fill:\"var(--mute)\"});\n    tx.textContent = \"Fiedler value · cyan = below threshold (S)\";\n    svg.appendChild(tx);\n    out.textContent = `threshold = ${tval.toFixed(2)}    |S| = ${sIn}    |E(S, S̄)| = ${cut}    ratio |E(S,S̄)|/(d·|S|) = ${ratio.toFixed(3)}    λ₂(ℒ) = ${eigs[1].toFixed(3)}    √(2λ₂) = ${Math.sqrt(2*Math.max(0,eigs[1])).toFixed(3)}`;\n  }\n  gSel.addEventListener(\"change\", redraw);\n  thr.addEventListener(\"input\", redraw);\n  redraw();"
+            "widgetId": "w-xp-sweep",
+            "title": "The eigenvector sorts the vertices",
+            "hint": "move the line",
+            "figure": "sweep",
+            "controls": "<div class=\"row\" id=\"xs-g\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph of section 1</span><button type=\"button\" data-v=\"one\">first</button><button type=\"button\" data-v=\"two\">second</button></div><div class=\"row\"><label for=\"xs-k\">left of the line</label><input id=\"xs-k\" type=\"range\" min=\"1\" max=\"11\" step=\"1\" value=\"2\" aria-label=\"The number of vertices left of the line\"><span id=\"xs-k-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The dumbbell graph has a tight bottleneck: the Fiedler vector splits the two $K_5$ cleanly with $|E(S,\\bar S)|=1$, giving $\\phi \\approx 1/(5\\cdot 5) = 0.04$. Slide the threshold and watch the ratio $|E(S,\\bar S)|/(d\\,|S|)$ — its minimum across all sweep cuts is essentially the Cheeger upper bound, achieved at the natural split. On the path the optimal cut sits at the middle edge; on the cycle, no cut is good (every cut is balanced and uses two edges).</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#cheeger\">Spectral graph theory — Cheeger's inequality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Cheeger’s inequality for graphs). In a $d$-regular graph <p style=\"text-align:center\">$\\displaystyle \\frac{\\lambda_2}2\\ \\le\\ h(G)\\ \\le\\ \\sqrt{2d\\,\\lambda_2}.$</p></div>\n<p>The left part is the theorem of section 2. The right part says that a small $\\lambda_2$ always comes from a narrow place.</p>\n<p><strong>Proof of the right part.</strong> We may suppose that $f$ is positive at not more than half of the vertices, otherwise we take $-f$. Let $g(i)=f(i)$ where this is positive, and $g(i)=0$ elsewhere.</p>\n<p><em>Step 1.</em> At a vertex with $f(i)\\gt0$ we have</p>\n<p style=\"text-align:center\">$\\displaystyle (Lg)(i)=d\\,f(i)-\\sum_{j\\text{ neighbour of }i}g(j)\\ \\le\\ d\\,f(i)-\\sum_{j\\text{ neighbour of }i}f(j)=\\lambda_2f(i),$</p>\n<p>because $g\\ge f$. We multiply by $g(i)$ and add: $g^{\\mathsf T}Lg\\le\\lambda_2\\,g^{\\mathsf T}g$.</p>\n<p><em>Step 2.</em> By the <a href=\"./functional-analysis.html\">inequality of Cauchy and Schwarz</a></p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{\\text{edges }ij}|g(i)^2-g(j)^2|\\ \\le\\ \\Bigl(\\sum_{\\text{edges }ij}(g(i)-g(j))^2\\Bigr)^{1/2}\\Bigl(\\sum_{\\text{edges }ij}(g(i)+g(j))^2\\Bigr)^{1/2}.$</p>\n<p>The first sum is $g^{\\mathsf T}Lg\\le\\lambda_2\\,g^{\\mathsf T}g$. In the second one we use $(a+b)^2\\le2a^2+2b^2$ and get at most $2d\\,g^{\\mathsf T}g$. So the left side is at most $\\sqrt{2d\\lambda_2}\\;g^{\\mathsf T}g$.</p>\n<p><em>Step 3.</em> For $t\\gt0$ let $S_t$ be the set of vertices with $g(i)^2\\gt t$. It has at most half of the vertices. An edge $ij$ leaves $S_t$ exactly while $t$ lies between $g(i)^2$ and $g(j)^2$. So the left side of step 2 is $\\int_0^\\infty|\\partial S_t|\\,dt$. If $r$ is the smallest ratio among the sets $S_t$, this is at least $r\\int_0^\\infty|S_t|\\,dt=r\\,g^{\\mathsf T}g$. Hence $h(G)\\le r\\le\\sqrt{2d\\lambda_2}$. $\\square$</p>\n<p>The sets $S_t$ are the cuts of the figure. So the proof also gives a fast method that finds a good cut, while nobody knows a fast method that always finds the best one.</p>\n<p>Together, the two parts say that both definitions agree: $h(G)$ stays above a positive number exactly if $\\lambda_2$ does. The two bounds can be far apart. A cycle has $\\lambda_2\\approx\\frac{4\\pi^2}{n^2}$ and $h\\approx\\frac4n$, so it lies near the upper bound.</p>\n<p>Jeff Cheeger proved such an inequality in 1970 for <a href=\"./riemannian-geometry.html\">curved surfaces and spaces</a>. Dodziuk, and Alon with Milman, found the versions for graphs in the 1980s.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -366,12 +177,16 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-cheeger"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#cheeger\">Spectral graph theory — Cheeger's inequality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -380,30 +195,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"construction\">\n<h2>4. Explicit constructions</h2>\n\n<p>A non-trivial existence proof: a random $d$-regular graph is almost surely an expander (Pinsker, 1973). But pseudorandomness applications need <em>explicit</em> constructions — a deterministic recipe one can write down. There are three pillars.</p>\n\n<h3>Margulis–Gabber–Galil (1973–81)</h3>\n<p>Vertices are $(\\mathbb{Z}/n\\mathbb{Z})^2$. Edges are given by the action of eight maps from $SL_2(\\mathbb{Z})$:</p>\n<p style=\"text-align:center\">$T_1\\colon (x,y)\\mapsto(x,x+y),\\quad T_2\\colon (x,y)\\mapsto(x+y,y),\\quad T_3\\colon (x,y)\\mapsto(x,x+y+1),\\quad T_4\\colon (x,y)\\mapsto(x+y+1,y),$</p>\n<p>and their inverses. The spectral gap is uniform in $n$. Margulis's original 1973 construction used different generators, on $\\mathbb{F}_p^3$, and proved the gap via Kazhdan's <strong>property (T)</strong> for $SL_3(\\mathbb{Z})$. Gabber–Galil's 1981 sharpening gave the elementary $(\\mathbb{Z}/n\\mathbb{Z})^2$ generators above and proved the uniform gap directly by Fourier analysis on the additive group, avoiding property (T) entirely. Either way it was the first explicit family; the gap is sub-optimal but everything is elementary.</p>\n\n<h3>Lubotzky–Phillips–Sarnak (1988)</h3>\n<p>Fix primes $p\\ne q$ with $p\\equiv 1\\pmod 4$. Vertices of the LPS graph $X^{p,q}$ are elements of $\\mathrm{PGL}_2(\\mathbb{F}_q)$ (or $\\mathrm{PSL}_2$, depending on whether $p$ is a square mod $q$). Edges connect $g$ to $\\alpha_i g$ where the $\\alpha_i$ are the $p+1$ integer quaternions of norm $p$, projected into $\\mathrm{PGL}_2(\\mathbb{F}_q)$. The result is a $(p+1)$-regular Cayley graph with the <em>Ramanujan property</em> $|\\lambda| \\le 2\\sqrt p$ — saturating Alon–Boppana.</p>\n\n<h3>Zigzag product (Reingold–Vadhan–Wigderson, 2002)</h3>\n<p>Given a \"big\" graph $G$ on $N$ vertices with degree $D$ and a \"small\" graph $H$ on $D$ vertices with degree $d$, the <strong>zigzag product</strong> $G \\,\\boxtimes\\, H$ has $ND$ vertices, degree $d^2$, and a spectral gap that is essentially the product of the two parent gaps. Iterating this gives constant-degree expanders of arbitrary size from a single small \"seed\" graph — and the analysis is purely combinatorial. This is the construction behind Reingold's $\\mathrm{LOGSPACE}$ algorithm for connectivity.</p>\n\n"
+          "html": "<section id=\"construction\">\n<h2>4. How to build one</h2>\n<p>Random graphs are expanders, but a computer needs a rule. In 1973 Grigory Margulis found the first one. The vertices are the pairs $(x,y)$ of remainders after division by $n$, the cells of a square. From $(x,y)$ one can go to</p>\n<p style=\"text-align:center\">$\\displaystyle (x\\pm2y,\\;y),\\quad(x\\pm(2y+1),\\;y),\\quad(x,\\;y\\pm2x),\\quad(x,\\;y\\pm(2x+1)).$</p>\n<p>This is a later version of his rule. Each row is moved by another distance, and then each column. The square closes up: if one leaves it on one side, one comes back on the other. Compare this with steps to the four neighbouring cells.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "expanders-zigzag-product",
+          "slug": "expander-planes",
           "params": {
-            "widgetId": "w-zigzag",
-            "title": "Zigzag product schematic",
-            "hint": "click the seed degree · iterate to grow",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"zz-iter\">iterations:</label>\n    <input type=\"range\" id=\"zz-iter\" min=\"0\" max=\"6\" step=\"1\" value=\"2\">\n    <label for=\"zz-d\">seed degree $d$:</label>\n    <input type=\"number\" id=\"zz-d\" min=\"3\" max=\"8\" step=\"1\" value=\"4\" style=\"width:60px\">\n  </div>\n  <svg id=\"zz-svg\" viewBox=\"0 0 720 240\" width=\"720\" height=\"240\"><title>Zigzag iteration</title></svg>\n  <div class=\"readout\" id=\"zz-out\"></div>",
-            "bodyScript": "  const svg = $(\"#zz-svg\"), out = $(\"#zz-out\");\n  const itEl = $(\"#zz-iter\"), dEl = $(\"#zz-d\");\n  function redraw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = SVG(\"title\"); t.textContent = \"Zigzag iteration\"; svg.appendChild(t);\n    const it = parseInt(itEl.value, 10);\n    const d = Math.max(3, Math.min(8, parseInt(dEl.value, 10) || 4));\n    const seedN = d * d; // base graph: d^2 vertices, degree d (intuition)\n    const N = Math.pow(seedN, Math.pow(2, it));\n    const deg = d * d;\n    // approximate gap: each iteration loses a constant factor\n    const gap0 = 0.3;\n    const gap = gap0 / Math.pow(1.05, it);\n    // draw a row of \"graphs\" sized by iteration\n    const xs = [80, 220, 360, 500, 640];\n    for(let i=0;i<Math.min(it+1, 5);i++){\n      const cx = xs[i], cy = 120;\n      const r = 18 + i*4;\n      const fill = i === it ? \"var(--yellow)\" : \"var(--panel2)\";\n      const stroke = i === it ? \"var(--yellow)\" : \"var(--blue)\";\n      svg.appendChild(SVG(\"circle\",{cx,cy,r,fill,stroke,\"stroke-width\":2}));\n      // little dots around showing degree d^2\n      for(let k=0;k<deg;k++){\n        const a = 2*Math.PI*k/deg - Math.PI/2;\n        svg.appendChild(SVG(\"circle\",{cx:cx + (r+10)*Math.cos(a),cy:cy + (r+10)*Math.sin(a),r:2.5,fill:\"var(--cyan)\"}));\n      }\n      const lab = SVG(\"text\",{x:cx,y:cy+5,\"text-anchor\":\"middle\",\"font-size\":12,fill:i === it ? \"var(--on-accent)\" : \"var(--ink)\",\"font-weight\":700});\n      lab.textContent = \"G_\" + i; svg.appendChild(lab);\n      // arrow to next\n      if(i < Math.min(it, 4)){\n        const x1 = cx + r + 18, x2 = xs[i+1] - (18 + (i+1)*4) - 10;\n        drawArrow(svg, [x1, cy], [x2, cy], {color:\"var(--mute)\", markerId:\"zz-arr\"});\n      }\n    }\n    // labels\n    const tt = SVG(\"text\",{x:20,y:30,\"font-size\":12,fill:\"var(--mute)\"});\n    tt.textContent = \"G_{i+1} = (G_i)² ⓩ H, where H is the d²-vertex degree-d seed\";\n    svg.appendChild(tt);\n    out.textContent = `after ${it} iterations: |V| ≈ ${N.toExponential(2)}, degree = d² = ${deg}, approx spectral gap ≥ ${gap.toFixed(3)}`;\n  }\n  itEl.addEventListener(\"input\", redraw);\n  dEl.addEventListener(\"input\", redraw);\n  redraw();"
+            "widgetId": "w-xp-reach",
+            "title": "How fast does one get everywhere?",
+            "hint": "choose the kind of steps and their number",
+            "figure": "reach",
+            "controls": "<div class=\"row\" id=\"xr-r\" role=\"group\" aria-label=\"The kind of steps\"><span class=\"small\">steps</span><button type=\"button\" data-v=\"near\">to the neighbours</button><button type=\"button\" data-v=\"shear\">of Margulis</button></div><div class=\"row\"><label for=\"xr-t\">number</label><input id=\"xr-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The number of steps\"><span id=\"xr-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Each iteration squares the vertex count and keeps the degree at $d^2$ — exactly what is needed to get an infinite family at constant degree without losing the spectral gap. Bumping the seed degree raises the asymptotic gap.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#random-walks\">Random walks and the spectral gap</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Gabber and Galil 1981). For each $n$ the second eigenvalue of this $8$-regular graph is $\\mu_2\\le5\\sqrt2\\approx7.07$.</div>\n<p>So $\\lambda_2\\ge8-5\\sqrt2\\gt0.9$ for all $n$. Their proof uses only <a href=\"./harmonic-analysis-fourier.html\">Fourier analysis</a> on the square. Margulis had used a deep property of groups of matrices, the property $(T)$ of Kazhdan, and he knew that a positive bound exists, but not how large it is.</p>\n<h3>The zigzag product</h3>\n<p>In 2000 Omer Reingold, Salil Vadhan and Avi Wigderson found a completely different way. We start with a large graph $G$ of degree $D$ and a small graph $H$ with exactly $D$ vertices and degree $d$. Each vertex of $G$ is replaced by a <strong>cloud</strong>, a copy of $H$. Its $D$ vertices are the doors, one for each edge of $G$. One step of the new graph has three parts: a small step in the cloud, a large step through the door, and a small step in the new cloud.</p>\n<p>In the figure $G$ is the complete graph with five vertices $A,\\dots,E$, and $H$ is a cycle with four vertices. Door $j$ leads to the cloud that comes $j$ places later in the alphabet, where $A$ follows $E$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#ramanujan\">Expanders</a> · Ramanujan graphs and Alon–Boppana</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "expander-planes",
+          "params": {
+            "widgetId": "w-xp-zigzag",
+            "title": "Small, large, small",
+            "hint": "choose the two small steps, then go",
+            "figure": "zigzag",
+            "controls": "<div class=\"row\" id=\"xz-a\" role=\"group\" aria-label=\"The first small step\"><span class=\"small\">first small step</span><button type=\"button\" data-v=\"1\">door + 1</button><button type=\"button\" data-v=\"-1\">door − 1</button></div><div class=\"row\" id=\"xz-b\" role=\"group\" aria-label=\"The second small step\"><span class=\"small\">second small step</span><button type=\"button\" data-v=\"1\">door + 1</button><button type=\"button\" data-v=\"-1\">door − 1</button></div><div class=\"row\" id=\"xz-go\" role=\"group\" aria-label=\"Take the step\"><button type=\"button\" data-v=\"go\">take this step</button><button type=\"button\" data-v=\"new\">start again</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The degree of the new graph is $d^2$, since only the two small steps are free. It does not depend on $D$. And the new graph is almost as good as the old ones. For a graph let $\\omega=\\mu/d$, where $\\mu$ is the largest absolute value of an eigenvalue of $A$ other than the first. This number lies between $0$ and $1$, and a small $\\omega$ is good.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $G$ has the value $\\omega_G$ and $H$ has the value $\\omega_H$, then the zigzag product has at most $\\omega_G+\\omega_H+\\omega_H^2$.</div>\n<p>The product alone makes the graph larger and a little worse. To repair this, we take the <strong>square</strong> of a graph: its edges are the ways with two steps. This turns $\\omega$ into $\\omega^2$ and the degree into its square. Now let $H$ be one fixed graph with $d^4$ vertices, degree $d$ and $\\omega_H\\le\\frac15$. Such a graph can be found. We start with $G_1=H^2$ and take in each round the square, and then the product with $H$:</p>\n<table class=\"plain small\" style=\"max-width:560px\">\n<thead><tr><th></th><th>degree</th><th>$\\omega$ at most</th><th>vertices</th></tr></thead>\n<tbody>\n<tr><th>$G_t$</th><td>$d^2$</td><td>$\\frac25$</td><td>$N$</td></tr>\n<tr><th>its square</th><td>$d^4$</td><td>$\\frac4{25}$</td><td>$N$</td></tr>\n<tr><th>product with $H$</th><td>$d^2$</td><td>$\\frac4{25}+\\frac15+\\frac1{25}=\\frac25$</td><td>$N\\cdot d^4$</td></tr>\n</tbody></table>\n<p>So the degree and the bound stay the same, while the number of vertices grows by the factor $d^4$ in each round. This is an expander family.</p>\n<p>In 2004 Reingold used the same idea to solve an old question. A computer with very little memory shall find out whether there is a way between two points of a graph. The memory may hold only a few names of points at a time. He turned each connected part of the graph into an expander, step by step. There all ways are short, and one can try them all. See <a href=\"./complexity-theory.html#space\">computing with little memory</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -415,12 +257,24 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-zigzag"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#random-walks\">Random walks and the spectral gap</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./expanders.html#ramanujan\">Expanders</a> · Ramanujan graphs and Alon–Boppana</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -429,62 +283,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>5. Applications</h2>\n\n<p>Why does anyone care? Because expanders are the cheapest source of pseudorandomness in computer science. A short tour of where they show up:</p>\n\n<h3>Derandomisation: walk on an expander</h3>\n<p>Suppose a randomised algorithm uses $t$ independent random samples and you want to amplify success probability. Instead of $t \\log n$ random bits, take a single random vertex of an expander and walk for $t$ steps — only $\\log n + O(t)$ random bits, and the <strong>expander Chernoff bound</strong> says the empirical mean concentrates as well as for independent samples. This is <em>seed extension</em>.</p>\n\n<h3>Error-correcting codes (Sipser–Spielman, 1996)</h3>\n<p>Take a bipartite expander with $n$ left vertices (bits) and $cn$ right vertices (parity checks); each right vertex requires the bits in its neighbourhood to XOR to zero. Expansion forces low-weight error patterns to fail many checks, so an iterative bit-flipping decoder runs in linear time and corrects a constant fraction of errors. These were the first asymptotically good codes with linear-time encoding and decoding.</p>\n\n<h3>MCMC sampling</h3>\n<p>The mixing time of a reversible Markov chain on $G$ is $O((\\log n)/\\gamma)$ where $\\gamma=1-\\lambda_2$ is the spectral gap. Designing chains as random walks on expanders gives $O(\\log n)$ mixing and turns hard counting/integration problems into rapid sampling.</p>\n\n<h3>Reingold's $\\mathrm{LOGSPACE}$ connectivity (2004)</h3>\n<p>Given an undirected graph $G$ and vertices $s,t$, decide whether they are in the same component. Reingold turns $G$ into an expander by zigzag iteration <em>in logarithmic space</em>, then walks $\\Theta(\\log n)$ steps from $s$. If $t$ is reachable, the walk visits it w.h.p. The construction proves $\\mathrm{SL}=\\mathrm{L}$, settling a major question in space complexity.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>5. Almost as good as random</h2>\n<p>Many fast algorithms toss coins. Suppose that an algorithm chooses one of $n$ points at random, and that it gives a wrong answer at some of them, the <strong>bad</strong> points. We repeat it with several points and hope that not all are bad.</p>\n<p>For $t$ independent points we need $t\\log_2n$ random bits. It is cheaper to choose only the first point at random and then to walk along the edges of an expander. With three edges at each vertex a step costs only $\\log_23\\approx1.6$ bits, no matter how large $n$ is. But neighbouring points are not independent. Is a walk good enough?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "expander-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-mix",
-            "svgId": "mix-svg",
-            "outputId": "mix-out",
-            "title": "Mixing on an expander vs. a cycle",
-            "hint": "step the walk · expander forgets fast",
-            "viewBox": "0 0 720 280",
-            "svgWidth": 720,
-            "svgHeight": 280,
-            "svgTitle": "Mixing comparison",
-            "pick": {
-              "id": "mix-graph",
-              "label": "graph:",
-              "options": [
-                {
-                  "value": "cycle",
-                  "label": "cycle $C_{20}$ (no gap)"
-                },
-                {
-                  "value": "expander",
-                  "label": "3-regular expander (random)",
-                  "selected": true
-                }
-              ]
-            },
-            "buttons": [
-              {
-                "id": "mix-step",
-                "label": "step"
-              },
-              {
-                "id": "mix-reset",
-                "label": "reset"
-              }
-            ],
-            "modes": {
-              "cycle": {},
-              "expander": {}
-            },
-            "initialMode": "expander",
-            "bodyScript": "  const svg = $(\"#mix-svg\"), out = $(\"#mix-out\");\n  const stepBtn = $(\"#mix-step\"), resetBtn = $(\"#mix-reset\"), gSel = $(\"#mix-graph\");\n  const W=720, H=280;\n  let n = 20;\n  let P = null;\n  let dist = null;\n  let t = 0;\n  function buildCycle(n){\n    const M = Array.from({length:n},()=>Array(n).fill(0));\n    for(let i=0;i<n;i++){ M[i][(i+1)%n] = 0.5; M[i][(i-1+n)%n] = 0.5; }\n    return M;\n  }\n  function buildExpander(n){\n    // random 3-regular via random matching unions; deterministic seed for reproducibility\n    const M = Array.from({length:n},()=>Array(n).fill(0));\n    function matching(){\n      const perm = Array.from({length:n},(_,i)=>i);\n      // pseudo-random shuffle\n      for(let i=n-1;i>0;i--){\n        const j = Math.floor(Math.random()*(i+1));\n        [perm[i], perm[j]] = [perm[j], perm[i]];\n      }\n      const E = [];\n      for(let i=0;i<n;i+=2) E.push([perm[i], perm[i+1]]);\n      return E;\n    }\n    for(let r=0;r<3;r++){\n      const E = matching();\n      for(const [a,b] of E){ if(a!==b){ M[a][b] = 1/3; M[b][a] = 1/3; } }\n    }\n    // ensure rows sum to 1 (approximately) — fix any degenerate rows\n    for(let i=0;i<n;i++){\n      let s = 0;\n      for(let j=0;j<n;j++) s += M[i][j];\n      if(s < 0.01){ M[i][i] = 1; }\n      else if(Math.abs(s-1) > 0.01){ for(let j=0;j<n;j++) M[i][j] /= s; }\n    }\n    return M;\n  }\n  function reset(){\n    n = 20;\n    if(gSel.value === \"cycle\") P = buildCycle(n);\n    else P = buildExpander(n);\n    dist = new Array(n).fill(0); dist[0] = 1;\n    t = 0;\n    redraw();\n  }\n  function step(){\n    const next = new Array(n).fill(0);\n    for(let i=0;i<n;i++) for(let j=0;j<n;j++) next[j] += dist[i] * P[i][j];\n    dist = next;\n    t++;\n    redraw();\n  }\n  function redraw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const tt = SVG(\"title\"); tt.textContent = \"Mixing comparison\"; svg.appendChild(tt);\n    const padL = 60, padR = 30, padT = 30, padB = 50;\n    const gw = W - padL - padR, gh = H - padT - padB;\n    const bw = gw / n;\n    const uniform = 1/n;\n    const maxBar = Math.max(uniform * 2.5, ...dist);\n    // bars\n    for(let i=0;i<n;i++){\n      const h = (dist[i] / maxBar) * gh;\n      const x = padL + i*bw + 1, y = padT + (gh - h);\n      svg.appendChild(SVG(\"rect\",{x,y,width:Math.max(2,bw-2),height:h,fill:i===0?\"var(--yellow)\":\"var(--cyan)\",opacity:0.85}));\n    }\n    // uniform line\n    const yU = padT + gh - (uniform/maxBar)*gh;\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:yU,x2:padL+gw,y2:yU,stroke:\"var(--violet)\",\"stroke-width\":1.5,\"stroke-dasharray\":\"5 4\"}));\n    // axis\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT+gh,x2:padL+gw,y2:padT+gh,stroke:\"var(--mute)\"}));\n    const lbl = SVG(\"text\",{x:padL,y:20,\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"P^t(x_0, ·)   (yellow = start vertex; violet dashed = uniform)\";\n    svg.appendChild(lbl);\n    // tv distance\n    let tv = 0;\n    for(let i=0;i<n;i++) tv += Math.abs(dist[i] - uniform);\n    tv /= 2;\n    out.textContent = `t = ${t}    ‖P^t(x_0, ·) − π‖_TV = ${tv.toFixed(4)}`;\n  }\n  stepBtn.addEventListener(\"click\", step);\n  resetBtn.addEventListener(\"click\", reset);\n  gSel.addEventListener(\"change\", reset);\n  reset();"
+            "widgetId": "w-xp-bad",
+            "title": "Can the walk stay among bad points?",
+            "hint": "tap vertices to make them bad or good",
+            "figure": "bad",
+            "controls": "<div class=\"row\"><label for=\"xb-t\">samples</label><input id=\"xb-t\" type=\"range\" min=\"1\" max=\"12\" step=\"1\" value=\"3\" aria-label=\"The number of samples\"><span id=\"xb-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The bars show the distribution $P^t(x_0,\\cdot)$ after $t$ steps starting from a fixed vertex; the dashed line is the uniform distribution. On the cycle the distribution stays peaked for $\\Theta(n^2)$ steps; on the random 3-regular expander it flattens in $\\Theta(\\log n)$ — that is the spectral gap turning into the practical \"forget where you started\" speed.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./random-walks-and-mixing.html#mixing\">Random walks and mixing — Mixing time</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (after Ajtai, Komlós and Szemerédi 1987). Let the part $\\beta$ of all vertices be bad. We start at a random vertex and look at $t$ vertices of a random walk. The probability that all of them are bad is at most <p style=\"text-align:center\">$\\beta\\,(\\beta+\\omega)^{t-1}.$</p></div>\n<p><strong>Proof.</strong> Let $P=\\frac1dA$ be the matrix of the walk. Let $Q$ be the matrix that keeps the values at bad vertices and makes all others $0$. If $\\mathbf 1$ is the vector of ones, the probability is $\\frac1n\\mathbf 1^{\\mathsf T}(QPQ)^{t-1}Q\\mathbf 1$ for $t\\ge2$. Now $P=\\frac1n\\mathbf 1\\mathbf 1^{\\mathsf T}+R$, where $R$ makes no vector longer than $\\omega$ times its length. For a vector $z$ that is $0$ at good vertices, $|\\mathbf 1^{\\mathsf T}z|\\le\\sqrt{\\beta n}\\,|z|$. So the first part of $P$ followed by $Q$ multiplies the length of $z$ by at most $\\beta$, and the second by at most $\\omega$. Since $|Q\\mathbf 1|^2=\\beta n$, the result follows. $\\square$</p>\n<p>So if $\\beta+\\omega\\lt1$, the probability goes to $0$ like a power, as for independent samples. With $n=2^{100}$ points and $t=50$ samples, independent choices need $5000$ random bits, and a walk on an $8$-regular graph needs $100+49\\cdot3=247$.</p>\n<h3>Codes that correct errors</h3>\n<p>Michael Sipser and Daniel Spielman built <a href=\"./coding-theory.html#ldpc\">codes</a> from expanders in 1996. On the left there are the $n$ digits of a word, on the right there are some tests. Each digit takes part in $c$ tests. A word is allowed if in each test the number of ones is even.</p>\n<p>Suppose that each set $S$ of at most $\\alpha n$ digits is joined with more than $\\frac c2|S|$ tests. Then two different allowed words differ in more than $\\alpha n$ digits. Indeed, let $S$ be the set of digits in which they differ, and suppose $|S|\\le\\alpha n$. There are $c|S|$ edges from $S$ to more than $\\frac c2|S|$ tests. So some test has only one edge from $S$. It would be right for one word and wrong for the other. $\\square$</p>\n<p>If the expansion is even stronger, more than $\\frac34c|S|$ tests, then errors can be corrected very simply: as long as there is a digit with more wrong tests than right ones, change it.</p>\n<h3>Walks that forget</h3>\n<p>On an expander with $\\omega\\lt1$ a random walk is close to the even distribution after a number of steps that grows only like $\\log n$. On a cycle with an odd number $n$ of vertices it needs about $n^2$ steps. This matters if one wants to choose <a href=\"./random-walks-and-mixing.html#mcmc\">random objects by a walk</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -496,12 +322,16 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-mix"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./random-walks-and-mixing.html#mixing\">Random walks and mixing — Mixing time</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -510,62 +340,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ramanujan\">\n<h2>6. Ramanujan graphs and Alon–Boppana</h2>\n\n<p>How small can $\\lambda_2$ be in a $d$-regular graph family? The honest answer is given by the spectral measure of the $d$-regular infinite tree $T_d$ — the universal cover of every $d$-regular graph. Its spectrum is the interval $[-2\\sqrt{d-1},\\,2\\sqrt{d-1}]$ (Kesten 1959). Lifting to finite quotients:</p>\n\n<p><strong>Alon–Boppana lower bound.</strong> For any infinite family of $d$-regular graphs $G_n$ with $|V(G_n)|\\to\\infty$,</p>\n<p style=\"text-align:center\">$\\liminf_{n\\to\\infty} \\lambda_2(A_{G_n}) \\;\\ge\\; 2\\sqrt{d-1}.$</p>\n<p>The proof: the universal cover is $T_d$, so the spectrum of $G_n$ converges to that of $T_d$, whose top is $2\\sqrt{d-1}$.</p>\n\n<p><strong>Definition.</strong> A $d$-regular graph $G$ is <em>Ramanujan</em> when every nontrivial eigenvalue $\\lambda$ of its adjacency matrix satisfies $|\\lambda| \\le 2\\sqrt{d-1}$ — i.e. $G$ saturates Alon–Boppana.</p>\n\n<p>The LPS construction proves that infinite families of Ramanujan graphs exist at every degree $p+1$ where $p$ is prime. The depth of the result: it reduces the eigenvalue bound to <strong>Deligne's proof of the Ramanujan–Petersson conjecture</strong> for weight-$2$ modular forms. Each adjacency eigenvalue is a Hecke eigenvalue $a_p$ of a cusp form, and Deligne's $|a_p| \\le 2\\sqrt p$ (a corollary of his Weil-conjectures proof) is exactly the Ramanujan bound for the graph. The number-theoretic name is no accident.</p>\n\n"
+          "html": "<section id=\"ramanujan\">\n<h2>6. The best possible graphs</h2>\n<p>How large can $\\lambda_2=d-\\mu_2$ be if $d$ is fixed and $n$ is large? There is a limit, and it comes from a tree.</p>\n<p>Look at a vertex and its surroundings. If the graph has no short cycles, the surroundings look like a tree in which each vertex has $d$ neighbours. In the infinite tree a walk goes away from its start more often than it comes back. The number of ways with $2k$ steps that return to the start grows about like $(2\\sqrt{d-1})^{2k}$, not like $d^{2k}$. This number $2\\sqrt{d-1}$ is the limit for the graphs as well.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Alon and Boppana, 1986). For $d$-regular graphs with $n\\to\\infty$ vertices <p style=\"text-align:center\">$\\displaystyle \\liminf\\ \\mu_2\\ \\ge\\ 2\\sqrt{d-1}.$</p></div>\n<p>We prove a weaker statement: the same for $\\mu$, the largest of $|\\mu_2|,\\dots,|\\mu_n|$. The sum of the diagonal entries of $A^{2k}$ is $\\sum_i\\mu_i^{2k}$, and it counts the ways with $2k$ steps that return to their start. Each such way in the tree gives one in the graph. In the tree there are at least $C_k(d-1)^k$, where $C_k$ is the <a href=\"./enumerative-combinatorics.html\">Catalan number</a>: we choose a pattern of $k$ steps away and $k$ steps back, and for each step away there are at least $d-1$ possibilities. So</p>\n<p style=\"text-align:center\">$\\displaystyle d^{2k}+(n-1)\\,\\mu^{2k}\\ \\ge\\ n\\,C_k\\,(d-1)^k.$</p>\n<p>We divide by $n$ and let $n\\to\\infty$ with a fixed $k$. Then $\\liminf\\mu^{2k}\\ge C_k(d-1)^k$. And since $C_k^{1/2k}\\to2$, we get $\\liminf\\mu\\ge2\\sqrt{d-1}$. $\\square$</p>\n<p><strong>Definition.</strong> A connected $d$-regular graph is a <strong>Ramanujan graph</strong> if all eigenvalues of $A$ except $d$ and $-d$ lie between $-2\\sqrt{d-1}$ and $2\\sqrt{d-1}$.</p>\n<p>For $d=3$ the limit is $2\\sqrt2\\approx2.83$. In the figure we test two sequences. A <strong>prism</strong> consists of two polygons, one above the other, with an edge between any two corresponding corners. The other graph is the circle with the partners $1/x$ from section 2.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "expander-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-ram",
-            "svgId": "ram-svg",
-            "outputId": "ram-out",
-            "title": "Ramanujan eigenvalue check",
-            "hint": "slide $d$ · compare a graph's $\\lambda_2$ to $2\\sqrt{d-1}$",
-            "viewBox": "0 0 720 220",
-            "svgWidth": 720,
-            "svgHeight": 220,
-            "svgTitle": "Ramanujan eigenvalue check",
-            "pick": {
-              "id": "ram-graph",
-              "label": "graph:",
-              "options": [
-                {
-                  "value": "petersen",
-                  "label": "Petersen ($d=3$)",
-                  "selected": true
-                },
-                {
-                  "value": "cycle",
-                  "label": "cycle $C_{12}$ ($d=2$)"
-                },
-                {
-                  "value": "hypercube4",
-                  "label": "hypercube $Q_4$ ($d=4$)"
-                },
-                {
-                  "value": "random3",
-                  "label": "random 3-regular ($n=20$)"
-                }
-              ]
-            },
-            "modes": {
-              "petersen": {},
-              "cycle": {},
-              "hypercube4": {},
-              "random3": {}
-            },
-            "initialMode": "petersen",
-            "bodyScript": "  const svg = $(\"#ram-svg\"), out = $(\"#ram-out\");\n  const gSel = $(\"#ram-graph\");\n  const W=720, H=220;\n  function jacobi(A0){\n    const n = A0.length;\n    const A = A0.map(r=>r.slice());\n    const V = Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1:0));\n    for(let it=0;it<200;it++){\n      let p=0,q=1,off=Math.abs(A[0][1]);\n      for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ if(Math.abs(A[i][j])>off){off=Math.abs(A[i][j]); p=i; q=j;} }\n      if(off<1e-11) break;\n      const app=A[p][p], aqq=A[q][q], apq=A[p][q];\n      const theta=(aqq-app)/(2*apq);\n      const t=(theta>=0?1:-1)/(Math.abs(theta)+Math.sqrt(theta*theta+1));\n      const c=1/Math.sqrt(1+t*t), s=t*c;\n      A[p][p]=app-t*apq; A[q][q]=aqq+t*apq; A[p][q]=0; A[q][p]=0;\n      for(let i=0;i<n;i++){\n        if(i!==p && i!==q){\n          const aip=A[i][p], aiq=A[i][q];\n          A[i][p]=c*aip-s*aiq; A[p][i]=A[i][p];\n          A[i][q]=s*aip+c*aiq; A[q][i]=A[i][q];\n        }\n      }\n      for(let i=0;i<n;i++){\n        const vip=V[i][p], viq=V[i][q];\n        V[i][p]=c*vip-s*viq; V[i][q]=s*vip+c*viq;\n      }\n    }\n    return Array.from({length:n},(_,i)=>A[i][i]).sort((a,b)=>b-a);\n  }\n  function buildA(name){\n    let n, edges;\n    if(name === \"petersen\"){\n      n = 10;\n      edges = [[0,1],[1,2],[2,3],[3,4],[4,0],[5,7],[7,9],[9,6],[6,8],[8,5],[0,5],[1,6],[2,7],[3,8],[4,9]];\n    }\n    else if(name === \"cycle\"){\n      n = 12;\n      edges = [];\n      for(let i=0;i<12;i++) edges.push([i,(i+1)%12]);\n    }\n    else if(name === \"hypercube4\"){\n      n = 16;\n      edges = [];\n      for(let i=0;i<16;i++) for(let j=i+1;j<16;j++){\n        const xor = i ^ j;\n        if(xor && (xor & (xor-1)) === 0) edges.push([i,j]);\n      }\n    }\n    else { // random 3-regular\n      n = 20;\n      edges = [];\n      // simple ring + matching for guaranteed 3-regularity\n      for(let i=0;i<n;i++) edges.push([i,(i+1)%n]);\n      // pair opposite vertices\n      for(let i=0;i<n/2;i++) edges.push([i, i+n/2]);\n    }\n    const A = Array.from({length:n},()=>Array(n).fill(0));\n    let deg = 0;\n    for(const [a,b] of edges){ A[a][b]=1; A[b][a]=1; }\n    for(let j=0;j<n;j++) deg += A[0][j];\n    return {A, d: deg, n};\n  }\n  function redraw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const t = SVG(\"title\"); t.textContent = \"Ramanujan eigenvalue check\"; svg.appendChild(t);\n    const {A, d, n} = buildA(gSel.value);\n    const evs = jacobi(A);\n    // axis from -d to d\n    const xL = 60, xR = W - 40, y0 = H/2 + 20;\n    const xOf = v => xL + (v + d)/(2*d) * (xR - xL);\n    const ramR = 2*Math.sqrt(Math.max(1, d - 1));\n    // shaded ramanujan band\n    svg.appendChild(SVG(\"rect\",{x:xOf(-ramR),y:y0-30,width:xOf(ramR)-xOf(-ramR),height:60,fill:\"var(--yellow)\",opacity:0.15}));\n    // axis line + ticks\n    svg.appendChild(SVG(\"line\",{x1:xL,y1:y0,x2:xR,y2:y0,stroke:\"var(--mute)\",\"stroke-width\":1.5}));\n    for(let v=-d; v<=d; v++){\n      const x = xOf(v);\n      svg.appendChild(SVG(\"line\",{x1:x,y1:y0-4,x2:x,y2:y0+4,stroke:\"var(--mute)\"}));\n      if(v===-d || v===d || v===0){\n        const tx = SVG(\"text\",{x,y:y0+22,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n        tx.textContent = String(v); svg.appendChild(tx);\n      }\n    }\n    // band labels\n    const lL = SVG(\"text\",{x:xOf(-ramR),y:y0-38,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--yellow)\"});\n    lL.textContent = \"−2√(d−1)\"; svg.appendChild(lL);\n    const lR = SVG(\"text\",{x:xOf(ramR),y:y0-38,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--yellow)\"});\n    lR.textContent = \"+2√(d−1)\"; svg.appendChild(lR);\n    // eigenvalue dots\n    let lambda2 = -Infinity, isRam = true;\n    for(let i=0;i<evs.length;i++){\n      const v = evs[i];\n      const trivial = (Math.abs(v - d) < 1e-6) || (Math.abs(v + d) < 1e-6 && i === evs.length-1);\n      const x = xOf(v);\n      const yy = y0 - 4 - (i%6)*5;\n      const color = trivial ? \"var(--green)\" : (Math.abs(v) <= ramR + 1e-6 ? \"var(--cyan)\" : \"var(--pink)\");\n      if(!trivial && i > 0){ if(v > lambda2) lambda2 = v; if(Math.abs(v) > ramR + 1e-6) isRam = false; }\n      svg.appendChild(SVG(\"circle\",{cx:x,cy:yy,r:5,fill:color,opacity:0.92}));\n    }\n    const verdict = isRam ? \"Ramanujan ✓\" : \"not Ramanujan\";\n    const tv = SVG(\"text\",{x:20,y:24,\"font-size\":12,fill: isRam ? \"var(--green)\" : \"var(--pink)\",\"font-weight\":600});\n    tv.textContent = verdict; svg.appendChild(tv);\n    out.textContent = `n = ${n}    d = ${d}    λ₂ = ${lambda2.toFixed(4)}    Ramanujan bound 2√(d−1) = ${ramR.toFixed(4)}    ${isRam ? \"all nontrivial eigenvalues lie in the band.\" : \"some eigenvalue exceeds the band.\"}`;\n  }\n  gSel.addEventListener(\"change\", redraw);\n  redraw();"
+            "widgetId": "w-xp-band",
+            "title": "All eigenvalues in the band?",
+            "hint": "choose a graph and its size",
+            "figure": "band",
+            "controls": "<div class=\"row\" id=\"xm-g\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph</span><button type=\"button\" data-v=\"prism\">prism</button><button type=\"button\" data-v=\"inverse\">circle with 1/x</button></div><div class=\"row\"><label for=\"xm-n\">vertices</label><input id=\"xm-n\" type=\"range\" min=\"1\" max=\"16\" step=\"1\" value=\"4\" aria-label=\"The number of vertices\"><span id=\"xm-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The strip is $[-d, d]$; the shaded yellow band is the Ramanujan window $[-2\\sqrt{d-1}, 2\\sqrt{d-1}]$. A graph is Ramanujan iff every dot except the trivial $\\pm d$ falls inside the band. The Petersen graph (eigenvalues $3, 1^{(5)}, -2^{(4)}$) is Ramanujan — $1$ and $-2$ both fit inside $[-2\\sqrt 2, 2\\sqrt 2]$. The cycle isn't really an expander, so its $\\lambda_2 \\to d$ as $n\\to\\infty$ and it overflows the band.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#bipartite-expanders\">Spectral graph theory — Bipartite graphs, expanders, and Ramanujan</a></li>\n    <li><a href=\"./representation-theory.html#characters\">Representation theory — Characters and orthogonality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>A single small Ramanujan graph is easy to find. The question is whether there are infinitely many for the same $d$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Lubotzky, Phillips and Sarnak 1988, and independently Margulis 1988). Let $p$ be a prime number with the remainder $1$ after division by $4$. Then there are infinitely many Ramanujan graphs of degree $p+1$.</div>\n<p>The vertices are matrices with two rows whose entries are remainders after division by another prime number $q$. Two matrices count as the same if one is a multiple of the other, and sometimes only half of them are needed. The $p+1$ edges at each vertex come from the ways to write $p=a^2+b^2+c^2+d^2$ with $a$ odd and positive and $b,c,d$ even. That the eigenvalues are at most $2\\sqrt p$ is a statement about <a href=\"./modular-forms.html#qexp\">modular forms</a> that Ramanujan had conjectured in a similar case. The case that is needed here was proved by Eichler and Igusa in the 1950s, and Deligne proved the conjecture in general in 1974. This is where the name comes from.</p>\n<p>What about other degrees?</p>\n<ul>\n<li>In 1994 Moshe Morgenstern treated all degrees $q+1$ where $q$ is a power of a prime.</li>\n<li>In 2015 Adam Marcus, Daniel Spielman and Nikhil Srivastava proved that there are infinitely many <em>bipartite</em> Ramanujan graphs for each degree $d\\ge3$. In a bipartite graph the eigenvalues lie symmetrically, and so only one side of the band must be checked.</li>\n<li>Without the word “bipartite” it is an open question for the other degrees, for example for $d=7$.</li>\n<li>Joel Friedman proved in 2008 that random $d$-regular graphs come arbitrarily close to the limit. In 2024 Jiaoyang Huang, Theo McKenzie and Horng-Tzer Yau announced a proof that about $69\\%$ of them are really Ramanujan graphs, if $n$ is large.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -577,12 +379,16 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-ram"
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./spectral-graph-theory.html#bipartite-expanders\">Spectral graph theory — Bipartite graphs, expanders, and Ramanujan</a></li>\n    <li><a href=\"./representation-theory.html#characters\">Representation theory — Characters and orthogonality</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -591,7 +397,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Optimal expanders at every degree (not just $p+1$) became reality only in 2013–15: Marcus–Spielman–Srivastava produced bipartite Ramanujan graphs of every degree via interlacing polynomials, and the non-bipartite case at all $d\\ge 3$ remains open. High-dimensional analogues (simplicial complexes with spectral expansion in every dimension) are an active arena bridging combinatorics and geometry.</p>\n\n<ul>\n  <li><a href=\"./spectral-graph-theory.html#bipartite-expanders\">Spectral graph theory — Bipartite, expanders, Ramanujan</a> — the sibling page where the spectral viewpoint is developed for arbitrary graphs.</li>\n  <li><a href=\"./random-walks-and-mixing.html#spectral\">Random walks and mixing — Spectral gap and rapid mixing</a> — the gap that defines an expander is exactly the gap that bounds mixing time.</li>\n  <li><a href=\"./representation-theory.html#characters\">Representation theory — Characters</a> — the LPS bound on Cayley graph eigenvalues factors through irreducible representations of $\\mathrm{PGL}_2$.</li>\n  <li><a href=\"./modular-forms.html#qexp\">Modular forms — Hecke action</a> — Deligne's bound on Hecke eigenvalues of cusp forms is the source of the Ramanujan property for LPS graphs.</li>\n  <li><a href=\"./complexity-theory.html\">Complexity theory</a> — Reingold's $\\mathrm{SL}=\\mathrm{L}$ proof, expander codes, and PCP-style derandomisation are downstream applications.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<p>Expanders connect graphs, matrices, groups, numbers and computers. Some ways to continue:</p>\n<ul>\n<li><a href=\"./spectral-graph-theory.html\">Spectral graph theory</a>: more about eigenvalues of graphs.</li>\n<li><a href=\"./random-walks-and-mixing.html#spectral\">Random walks and mixing</a>: how the spectral gap controls a walk.</li>\n<li><a href=\"./representation-theory.html#characters\">Representation theory</a>: eigenvalues of graphs that come from groups.</li>\n<li><a href=\"./complexity-theory.html\">Complexity theory</a>: what randomness can do for a computer.</li>\n<li><a href=\"./extremal-combinatorics.html\">Extremal combinatorics</a>: other graphs that are as good as possible.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

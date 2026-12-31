@@ -1278,6 +1278,20 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Expanders. Plane figures of js/figures/expander-planes.mjs: vertices to tap, buttons, sliders.
+    page: 'expanders.html',
+    interact: [
+      { widget: 'w-xp-cut', click: '#w-xp-cut-board [data-key="v3"]' },
+      { widget: 'w-xp-circle', click: '#xq-r [data-v="inverse"]' },
+      { widget: 'w-xp-sweep', range: '#xs-k' },
+      { widget: 'w-xp-reach', click: '#xr-r [data-v="shear"]' },
+      { widget: 'w-xp-zigzag', click: '#xz-go [data-v="go"]' },
+      { widget: 'w-xp-bad', click: '#w-xp-bad-board [data-key="v5"]' },
+      { widget: 'w-xp-band', range: '#xm-n' },
+    ],
+    quiz: 'e-definition',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
