@@ -330,7 +330,7 @@ export const FIGURES = {
         state: () => [d(), a],
         targets: [
           { goal: 'Find a monomial that gives a class in $H^2$.', setup, check: () => degree(a) === 2 || now(), hint: 'All three exponents must be negative. What does this say about $d$?', why: 'The monomial is a section only over $U_0\\cap U_1\\cap U_2$. So it is not a difference of sections over the double overlaps. The exponents are at most $-1$, so $d\\le-3$.' },
-          { goal: 'Find $d$ with $\\dim H^2(\\mathbb P^2,\\mathcal O(d))=3$.', setup, check: () => top(d()) === 3 || `$\\dim H^2=${top(d())}$.`, hint: 'Count the violet points.', why: 'For $d=-4$ the exponents are $-2,-1,-1$ in some order. By duality this is the number of monomials of degree $-d-3=1$.' },
+          { goal: 'Find $d$ with $\\dim H^2(\\mathbb P^2,\\mathcal O(d))=3$.', setup, check: () => top(d()) === 3 || `$\\dim H^2=${top(d())}$.`, hint: 'Count the violet points.', why: 'For $d=-4$ the exponents are $-2,-1,-1$ in some order. Write each exponent as $-1-b$ with $b\\ge0$. Then the $b$ are the exponents of a monomial of degree $-d-3=1$, and there are three of these.' },
           { goal: 'Find a monomial that gives a class in $H^1$.', setup, impossible: true, check: () => now(), why: 'If one or two exponents are negative, there is an index $i$ with exponent $\\ge0$. The monomial is a section over $U_I$ exactly if it is one over $U_{I\\cup\\{i\\}}$. In the Čech complex these terms cancel in pairs.' },
         ],
         onSelect: () => draw(),

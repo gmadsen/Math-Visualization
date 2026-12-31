@@ -149,6 +149,23 @@ const PAGES = [
     ],
   },
   {
+    // Schemes. Plane figures of js/figures/scheme-planes.mjs: a point to drag, tapped points and ideals, buttons, sliders.
+    page: 'schemes.html',
+    interact: [
+      { widget: 'w-schemes-spec', range: '#in-n' },
+      { widget: 'w-speckx', drag: '#w-speckx-board [data-key="z"]', by: [-40, 0] },
+      { widget: 'w-schemes-specialization', click: '#w-schemes-specialization-board [data-key="x5"]', verify: goalState('open') },
+      { widget: 'w-speckxy', drag: '#w-speckxy-board [data-key="p"]', by: [40, 0] },
+      { widget: 'w-specz', range: '#fr-b' },
+      { widget: 'w-schemes-stalk', click: '#st-p [data-v="3"]' },
+      { widget: 'w-closed-sub', range: '#cu-c' },
+      { widget: 'w-glue', click: '#gl-g [data-v="same"]' },
+      { widget: 'w-schemes-proj', range: '#co-t' },
+      { widget: 'w-schemes-dimension', click: '#w-schemes-dimension-board [data-key="i2"]' },
+      { widget: 'w-fiber', range: '#fi-d' },
+    ],
+  },
+  {
     // Sheaf cohomology. Plane figures of js/figures/cohomology-planes.mjs: pieces of graphs to move, tapped arrows, buttons, sliders.
     page: 'sheaf-cohomology.html',
     interact: [
