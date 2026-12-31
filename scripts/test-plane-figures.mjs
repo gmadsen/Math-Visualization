@@ -17,7 +17,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
-import { FIGURES as RIEMANNIAN, apart, boxArea, carried, ricci, segment, spread, triangle } from '../js/figures/riemannian-planes-scene.mjs';
+import { FIGURES as RIEMANNIAN, apart, boxArea, carried, ricci, segment, spread as parting, triangle } from '../js/figures/riemannian-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -444,3 +444,12 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Riemannian geometry: transport, hyperbolic lengths, angle sums against areas, Ricci curvatures', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y) => assert.ok(Math.abs(x - y) < 1e-6, `${x} is not ${y}`);
+  for (const phi of [30, 90, 120]) for (const back of [false, true]) { const { at, v } = carried(phi, back, 12); near(at[2], 1); near(Math.atan2(v[1], v[0]), ((back ? -phi : phi) * Math.PI) / 180); }
+  near(segment([0, 1], [0, Math.E]), 1); near(apart([0, 1], [0, Math.E]), 1); near(apart([-1.5, 0.5], [1.5, 0.5]), 2 * Math.asinh(3));
+  for (const k of [1, -1]) { const { angles, area } = triangle(k, [[-0.5, -0.35], [0.55, -0.3], [0.05, 0.6]]); near((angles.reduce((x, y) => x + y) * Math.PI) / 180 - Math.PI, k * area); }
+  near(triangle(1, [[0, 0], [1, 0], [0, 1]]).area, Math.PI / 2); near(triangle(0, [[0, 0], [1, 0], [0, 1]]).area, 2); near(parting(4, Math.PI / 2), 0); near(parting(-1, 1), Math.sinh(1)); near(boxArea([0, 0.25], [1, 0.5]), 2);
+  assert.deepEqual(ricci([1, -1, 2]), { ric: [0, 3, 1], scalar: 4 });
+});
