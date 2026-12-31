@@ -5,67 +5,58 @@
       "title": "Binary quadratic forms",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The discriminant of the binary quadratic form $ax^2+bxy+cy^2$ is:",
-          "choices": [
-            "$D = b^2 - 4ac$",
-            "$D = 4ac - b^2$",
-            "$D = a^2 - 4bc$"
-          ],
-          "answer": 0,
-          "explain": "By definition $D = b^2 - 4ac$. For positive-definite forms $D < 0$."
-        },
-        {
-          "type": "mcq",
-          "q": "A form $ax^2+bxy+cy^2$ is called <em>primitive</em> when:",
-          "choices": [
-            "$\\gcd(a,b,c)=1$",
-            "$a>0$ and $D<0$",
-            "$b$ is even"
-          ],
-          "answer": 0,
-          "explain": "Primitivity means the three coefficients share no common factor greater than 1."
-        },
-        {
           "type": "numeric",
-          "q": "Compute the discriminant $D$ of the form $x^2+xy+y^2$.",
-          "answer": -3,
+          "q": "What is the discriminant of $3x^2+4xy+5y^2$?",
+          "answer": -44,
           "tol": 0.001,
-          "explain": "$D = b^2 - 4ac = 1 - 4(1)(1) = -3$."
+          "explain": "$b^2-4ac=16-60$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which number does $x^2+y^2$ not represent?",
+          "choices": [
+            "$5$",
+            "$9$",
+            "$7$",
+            "$10$"
+          ],
+          "answer": 2,
+          "explain": "$5=1+4$, $9=9+0$ and $10=1+9$. But $7$ is not a sum of two squares."
+        },
+        {
+          "type": "mcq",
+          "q": "Two forms are equivalent. What follows?",
+          "choices": [
+            "They have the same discriminant and represent the same numbers",
+            "They have the same $a$",
+            "They are equal",
+            "Their discriminants have different signs"
+          ],
+          "answer": 0,
+          "explain": "They are the same form in two bases of one lattice."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Which of the following is a correct counterexample showing that two forms with the same discriminant need not be $\\mathrm{SL}_2(\\mathbb{Z})$-equivalent?",
+          "q": "Why is $D$ never $\\equiv2$ or $3$ modulo $4$?",
           "choices": [
-            "$x^2+5y^2$ and $2x^2+2xy+3y^2$ both have discriminant $-20$ but represent different sets of odd primes",
-            "$x^2+y^2$ and $x^2+4y^2$ both have discriminant $-4$ and are equivalent",
-            "Any two forms of the same negative discriminant are equivalent over $\\mathbb{Q}$, so no counterexample exists"
+            "Because $D\\lt0$",
+            "Because $a$ and $c$ are odd",
+            "Because $f$ is positive",
+            "Because $D\\equiv b^2$ modulo $4$"
           ],
-          "answer": 0,
-          "hint": "Same discriminant can hide multiple classes; check represented values.",
-          "explain": "$x^2+5y^2$ and $2x^2+2xy+3y^2$ both have $D=-20$ and are primitive, yet they belong to different classes: $x^2+5y^2$ represents $5$ (set $x=0,y=1$) but $2x^2+2xy+3y^2$ does not represent $5$, witnessing non-equivalence."
+          "answer": 3,
+          "explain": "$4ac$ is a multiple of $4$, and a square has the remainder $0$ or $1$.",
+          "hint": "What is $b^2$ modulo $4$?"
         },
         {
           "type": "numeric",
-          "q": "The form $3x^2+2xy+5y^2$ has discriminant $D$. What is $D$?",
-          "answer": -56,
+          "q": "$f=x^2+xy+y^2$, $v=(1,1)$ and $w=(0,1)$. The new form is $aX^2+bXY+cY^2$. What is $b$?",
+          "answer": 3,
           "tol": 0.001,
-          "hint": "Use $D=b^2-4ac$ with $a=3,b=2,c=5$.",
-          "explain": "$D = b^2 - 4ac = 4 - 4(3)(5) = 4 - 60 = -56$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which chain of implications is correct for a positive-definite binary form $f = ax^2+bxy+cy^2$?",
-          "choices": [
-            "primitive $\\Rightarrow$ $\\gcd(a,b,c)=1$ $\\Rightarrow$ $f$ represents a value coprime to any given integer $N$",
-            "positive-definite $\\Rightarrow$ primitive $\\Rightarrow$ $a > 0$",
-            "$a > 0$ $\\Rightarrow$ $D < 0$ $\\Rightarrow$ $f$ is primitive"
-          ],
-          "answer": 0,
-          "hint": "Primitivity unlocks representation in coprime residue classes.",
-          "explain": "A primitive form has $\\gcd(a,b,c)=1$, and by a lemma of Gauss any primitive form represents integers in every residue class coprime to any fixed $N$. The other chains break: positive-definite does not imply primitive (e.g. $2x^2+2y^2$), and $a>0, D<0$ alone says nothing about $\\gcd$."
+          "explain": "$a=f(1,1)=3$, $c=f(0,1)=1$, and $f(v+w)=f(1,2)=7=a+b+c$. Check: $9-12=-3$ is the discriminant.",
+          "hint": "$f(v+w)=a+b+c$."
         }
       ]
     },
@@ -74,66 +65,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A positive-definite form $ax^2+bxy+cy^2$ is <em>reduced</em> in the sense of Gauss when:",
+          "q": "Which form is reduced?",
           "choices": [
-            "$|b| \\le a \\le c$, with $b \\ge 0$ if $|b|=a$ or $a=c$",
-            "$a \\le b \\le c$ and all coefficients are positive",
-            "$a < c$ and $b = 0$"
-          ],
-          "answer": 0,
-          "explain": "Gauss's reduction inequalities are $|b|\\le a\\le c$ with the tie-breaking sign conventions."
-        },
-        {
-          "type": "mcq",
-          "q": "Every equivalence class of primitive positive-definite forms of discriminant $D$:",
-          "choices": [
-            "contains infinitely many reduced forms",
-            "contains exactly one reduced form",
-            "may contain zero or one reduced forms"
+            "$3x^2+5xy+4y^2$",
+            "$2x^2+xy+3y^2$",
+            "$5x^2+2xy+2y^2$",
+            "$2x^2-2xy+3y^2$"
           ],
           "answer": 1,
-          "explain": "A key theorem: each class contains precisely one reduced representative, making the class number well-defined."
+          "explain": "We need $|b|\\le a\\le c$, and $b\\ge0$ if $|b|=a$."
         },
         {
           "type": "numeric",
-          "q": "How many reduced primitive positive-definite forms have discriminant $D=-4$? (i.e. what is $h(-4)$?)",
-          "answer": 1,
+          "q": "How many reduced forms have the discriminant $-23$?",
+          "answer": 3,
           "tol": 0.001,
-          "explain": "The only reduced form with $D=-4$ is $x^2+y^2$, so $h(-4)=1$."
+          "explain": "$(1,1,6)$, $(2,1,3)$ and $(2,-1,3)$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $h(D)$ finite for $D\\lt0$?",
+          "choices": [
+            "Because $D$ is a whole number",
+            "Because $3a^2\\le|D|$ for reduced forms",
+            "Because each form represents only finitely many numbers",
+            "Because all forms are equivalent"
+          ],
+          "answer": 1,
+          "explain": "So there are finitely many $a$, then finitely many $b$ with $|b|\\le a$, and $c$ is determined."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "What is the correct order of steps in Gauss's algorithm that reduces a positive-definite form $ax^2+bxy+cy^2$ to its reduced representative?",
+          "q": "Which reduced form is equivalent to $5x^2+4xy+y^2$?",
           "choices": [
-            "Replace $b$ by $b \\bmod 2a$ to achieve $|b|\\le a$; if $a > c$ swap $(a,c)$ and negate $b$; repeat until stable; apply tie-breaking sign rule",
-            "First swap $a$ and $c$, then reduce $b$ modulo $a$, then check $|b|\\le a$",
-            "Subtract multiples of $b$ from $a$ until $a < c$, with no further steps needed"
+            "$x^2+y^2$",
+            "$x^2+xy+y^2$",
+            "$2x^2+y^2$",
+            "$5x^2+y^2$"
           ],
           "answer": 0,
-          "hint": "Alternate between reducing $b$ mod $2a$ and swapping when $a>c$.",
-          "explain": "The reduction loop: (1) replace $b$ by the representative of $b$ in $(-a,a]$ via the substitution $y\\mapsto y - \\lfloor(b+a)/(2a)\\rfloor x$; (2) if $a>c$ swap via $x\\mapsto -y, y\\mapsto x$ and flip sign of $b$; iterate to fixed point; finally enforce $b\\ge 0$ when $|b|=a$ or $a=c$."
+          "explain": "The discriminant is $16-20=-4$, and $x^2+y^2$ is the only reduced form with $D=-4$.",
+          "hint": "Compute the discriminant first."
         },
         {
           "type": "numeric",
-          "q": "How many reduced primitive positive-definite forms of discriminant $D=-23$ are there? (Enter $h(-23)$.)",
-          "answer": 3,
+          "q": "What is $h(-15)$?",
+          "answer": 2,
           "tol": 0.001,
-          "hint": "Enumerate reduced forms with $|b|\\le a\\le c$ and $b^2-4ac=-23$.",
-          "explain": "The three reduced forms are $x^2+xy+6y^2$, $2x^2+xy+3y^2$, and $2x^2-xy+3y^2$, all satisfying $|b|\\le a\\le c$ with $D=b^2-4ac=-23$. So $h(-23)=3$."
-        },
-        {
-          "type": "multi-select",
-          "q": "Which of the following are correct counterexamples to the claim 'any form with $a \\le c$ is reduced'? Select all that apply.",
-          "choices": [
-            "$x^2 - 3xy + 3y^2$ has $a=1\\le c=3$ but $|b|=3 > a=1$, so it is not reduced",
-            "$x^2+2xy+2y^2$ has $a=1\\le c=2$ and $|b|=2>a=1$, so it is not reduced",
-            "No counterexample exists; $a\\le c$ is both necessary and sufficient for reduction"
-          ],
-          "answer": [0, 1],
-          "hint": "Check whether $|b|\\le a$ holds in each option; both forms violate it independently of the tie-break clause.",
-          "explain": "Both forms fail the inequality $|b|\\le a$ while satisfying $a\\le c$, so each is a valid counterexample. For $x^2 - 3xy + 3y^2$, $a=1, b=-3, c=3$: $|b|=3 > a=1$. For $x^2+2xy+2y^2$, $a=1, b=2, c=2$: $|b|=2 > a=1$. The tie-break clauses ($b\\ge 0$ when $|b|=a$ or $a=c$) are irrelevant here since the primary inequality $|b|\\le a$ already fails. So counterexamples exist: $a\\le c$ is necessary but far from sufficient — the $|b|\\le a$ condition can fail independently."
+          "explain": "$a\\le\\sqrt5$, so $a$ is $1$ or $2$, and $b$ is odd. $(1,1,4)$ and $(2,1,2)$ are reduced. $(2,-1,2)$ is not, because $a=c$ needs $b\\ge0$.",
+          "hint": "$a\\le\\sqrt{15/3}$, and $b$ is odd."
         }
       ]
     },
@@ -142,66 +124,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Under Dirichlet composition, the set of primitive form classes of fixed discriminant $D$ forms a:",
+          "q": "What is the inverse of the class of $(3,2,5)$?",
           "choices": [
-            "finite abelian group",
-            "infinite cyclic group",
-            "ring but not a group"
+            "The class of $(5,3,2)$",
+            "The class of $(1,0,14)$",
+            "The class of $(-3,-2,-5)$",
+            "The class of $(3,-2,5)$"
           ],
-          "answer": 0,
-          "explain": "Gauss–Dirichlet composition turns the set of primitive classes into a finite abelian group, the form class group of discriminant $D$."
+          "answer": 3,
+          "explain": "We change the sign of $b$."
         },
         {
           "type": "mcq",
-          "q": "The identity element of the form class group for discriminant $D<0$ odd is represented by:",
+          "q": "$f$ represents $3$ and $g$ represents $5$, both with the discriminant $D$. What does a form in the product of the classes represent?",
           "choices": [
-            "the principal form $x^2 - (D/4)y^2$ when $4\\mid D$, or $x^2+xy+\\frac{1-D}{4}y^2$ when $D\\equiv 1\\pmod 4$",
-            "any form with $a=1$",
-            "the zero form $0\\cdot x^2+0\\cdot xy+0\\cdot y^2$"
+            "$15$",
+            "$8$",
+            "$2$",
+            "$\\frac35$"
           ],
           "answer": 0,
-          "explain": "The principal form (the one representing $1$) is the identity; its exact form depends on the parity of $D$."
+          "explain": "$f(x,y)\\,g(z,w)=h(X,Y)$."
         },
         {
           "type": "numeric",
-          "q": "The class number $h(-23)$ equals 3. How many elements does the form class group of discriminant $-23$ have?",
+          "q": "$C(-23)$ has three elements. What is the order of the class of $2x^2+xy+3y^2$?",
           "answer": 3,
           "tol": 0.001,
-          "explain": "The form class group has order equal to the class number, so $h(-23)=3$ means a group of order 3."
+          "explain": "It is not the neutral element, and the order divides $3$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $[f]$ be the class of $f=2x^2+xy+3y^2$ in $\\mathrm{Cl}(-23)$, a group of order 3. What is $[f]^{-1}$?",
+          "q": "$C(-56)$ is cyclic of order $4$. The class of $3x^2+2xy+5y^2$ has the order $4$. What is its square?",
           "choices": [
-            "$[2x^2-xy+3y^2]$, the class of the form obtained by negating $b$",
-            "$[f]$ itself, since every element of order 3 is its own inverse",
-            "$[x^2+xy+6y^2]$, the principal class"
+            "$3x^2-2xy+5y^2$",
+            "$x^2+14y^2$",
+            "$2x^2+7y^2$",
+            "$3x^2+2xy+5y^2$"
           ],
-          "answer": 0,
-          "hint": "Negate $b$ to get the inverse class.",
-          "explain": "The inverse of a form class $[ax^2+bxy+cy^2]$ is $[ax^2-bxy+cy^2]$ (negate $b$, i.e. the transpose/opposite form). For $f=2x^2+xy+3y^2$, the inverse class is $[2x^2-xy+3y^2]$. In a group of order 3 the inverse of a non-identity element $g$ is $g^2$, consistent with this: $[f]^2=[2x^2-xy+3y^2]$."
+          "answer": 2,
+          "explain": "The square has the order $2$. The only class of order $2$ is $2x^2+7y^2$. It also represents $9=2+7$, the square of $3$.",
+          "hint": "Which reduced form with $b=0$ is not the principal form?"
         },
         {
           "type": "mcq",
-          "q": "Which statement correctly describes a necessary step in proving that Dirichlet composition is well-defined on classes (not just forms)?",
+          "q": "The class of $(a,b,c)$ is reduced with $a=c$. What is its order in the group?",
           "choices": [
-            "One must show that if $f_1 \\sim f_1'$ and $f_2 \\sim f_2'$ under $\\mathrm{SL}_2(\\mathbb{Z})$-equivalence, then $f_1\\circ f_2 \\sim f_1'\\circ f_2'$",
-            "One must verify that the composed form has the same leading coefficient as each factor",
-            "One must check that the composed form is always reduced in the sense of Gauss"
+            "Always $4$",
+            "Infinite",
+            "$1$ or $2$",
+            "Equal to $a$"
           ],
-          "answer": 0,
-          "hint": "Well-defined operations must respect the equivalence relation.",
-          "explain": "Well-definedness of a group operation on equivalence classes requires that the operation is compatible with the equivalence relation: replacing either input by an equivalent form must yield an equivalent output. The other properties are not required for well-definedness."
-        },
-        {
-          "type": "numeric",
-          "q": "For discriminant $D=-20$, the class group $\\mathrm{Cl}(-20)$ is isomorphic to $\\mathbb{Z}/2\\mathbb{Z}$. What is $h(-20)$?",
           "answer": 2,
-          "tol": 0.001,
-          "hint": "Read off the order of $\\mathbb{Z}/2$.",
-          "explain": "$|\\mathbb{Z}/2\\mathbb{Z}|=2$, so $h(-20)=2$. The two reduced forms are $x^2+5y^2$ (principal) and $2x^2+2xy+3y^2$."
+          "explain": "$(a,b,a)$ is equivalent to $(a,-b,a)$ by exchanging the two vectors. So the class is its own inverse.",
+          "hint": "Apply the step $(a,b,c)\\to(c,-b,a)$."
         }
       ]
     },
@@ -209,71 +187,63 @@
       "title": "Genus theory",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The number of genera of primitive forms of discriminant $D$ (with $t$ distinct prime divisors of $D$ counted appropriately) is:",
-          "choices": [
-            "$2^{t-1}$",
-            "$2^t$",
-            "$t$"
-          ],
-          "answer": 0,
-          "explain": "Gauss proved the number of genera is exactly $2^{t-1}$ where $t$ counts the number of prime discriminant divisors of $D$."
+          "type": "numeric",
+          "q": "$D=-84$ is the discriminant of $\\mathbb Q(\\sqrt{-21})$, and $84=2^2\\cdot3\\cdot7$. How many genera are there?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$t=3$, so there are $2^{2}$."
         },
         {
           "type": "mcq",
-          "q": "A genus character $\\chi_p$ for an odd prime $p\\mid D$ assigns to a form $f$ representing $m$ with $\\gcd(m,D)=1$ the value:",
+          "q": "When do two classes belong to the same genus?",
           "choices": [
-            "$\\left(\\frac{m}{p}\\right)$, the Legendre symbol",
-            "$m \\bmod p$",
-            "$(-1)^{(m-1)/2}$"
+            "If their values have the same remainders modulo $|D|$",
+            "If they are inverse to each other",
+            "If they have the same order",
+            "If they have the same $a$"
           ],
           "answer": 0,
-          "explain": "Each genus character is a Legendre symbol evaluated at integers represented by the form, linking genus theory to quadratic residue symbols."
+          "explain": "We only use remainders without a common factor with $D$."
         },
         {
           "type": "mcq",
-          "q": "The <em>principal genus</em> is:",
+          "q": "A prime $p\\ne2,5$ has the remainder $9$ modulo $20$. Which form represents it?",
           "choices": [
-            "the genus containing the principal form, equal to the subgroup of squares in the class group",
-            "the genus of largest cardinality",
-            "the unique genus of forms representing 1"
+            "None",
+            "$2x^2+2xy+3y^2$",
+            "Both",
+            "$x^2+5y^2$"
           ],
-          "answer": 0,
-          "explain": "The principal genus is the kernel of all genus characters; it equals the subgroup $\\mathrm{Cl}(D)^2$ of squares."
+          "answer": 3,
+          "explain": "For example, $29=9+5\\cdot4$."
         }
       ],
       "hard": [
         {
-          "type": "numeric",
-          "q": "The discriminant $D=-20$ has prime discriminant divisors $\\{-4, 5\\}$ so $t=2$. How many genera does $\\mathrm{Cl}(-20)$ have?",
-          "answer": 2,
-          "tol": 0.001,
-          "hint": "Apply $2^{t-1}$ with $t=2$.",
-          "explain": "Number of genera $= 2^{t-1} = 2^{2-1} = 2$. Since $h(-20)=2$ and there are 2 genera, each genus contains exactly 1 class."
+          "type": "mcq",
+          "q": "$C(D)$ is cyclic of order $6$. How many classes are in the principal genus?",
+          "choices": [
+            "$1$",
+            "$3$",
+            "$6$",
+            "$2$"
+          ],
+          "answer": 1,
+          "explain": "The squares in a cyclic group of order $6$ are a subgroup of order $3$.",
+          "hint": "Which elements of the group are squares?"
         },
         {
           "type": "mcq",
-          "q": "Which chain correctly derives the genus character value of the form $f = x^2+5y^2$ at the character $\\chi_5 = \\left(\\frac{\\cdot}{5}\\right)$?",
+          "q": "$D=-p$ for a prime $p\\equiv3$ modulo $4$. What do we know about $h(D)$?",
           "choices": [
-            "$f$ represents $1$ (take $x=1,y=0$); $\\gcd(1,20)=1$; $\\left(\\frac{1}{5}\\right)=+1$; so $\\chi_5(f)=+1$",
-            "$f$ represents $5$ (take $x=0,y=1$); $\\left(\\frac{5}{5}\\right)=0$; so the character is $0$",
-            "$f$ represents $6$ (take $x=1,y=1$); $\\left(\\frac{6}{5}\\right)=\\left(\\frac{1}{5}\\right)=+1$; both give $+1$ consistently"
+            "It is even",
+            "It is odd",
+            "It is $1$",
+            "It equals $p$"
           ],
-          "answer": 0,
-          "hint": "Pick a represented value coprime to $D$ before plugging into Legendre.",
-          "explain": "To evaluate $\\chi_5$ we need an $m$ represented by $f$ with $\\gcd(m,D)=\\gcd(m,-20)=1$. Taking $x=1,y=0$ gives $m=1$, which has $\\gcd(1,20)=1$; then $\\left(\\frac{1}{5}\\right)=1$. Using $m=5$ does not work: it has $\\gcd(5,20)=5\\ne1$ and is inadmissible."
-        },
-        {
-          "type": "mcq",
-          "q": "Gauss proved that every genus contains the same number of classes, and that each genus in the principal genus $\\mathrm{Cl}(D)^2$ is a coset of the principal genus. Which statement is a correct consequence?",
-          "choices": [
-            "The number of genera divides $h(D)$, and the principal genus has index $2^{t-1}$ in $\\mathrm{Cl}(D)$",
-            "Every element of $\\mathrm{Cl}(D)$ is a square, so $\\mathrm{Cl}(D)=\\mathrm{Cl}(D)^2$",
-            "All genera are equal to the principal genus whenever $h(D)$ is odd"
-          ],
-          "answer": 0,
-          "hint": "Genera are cosets of $\\mathrm{Cl}(D)^2$; the index is $2^{t-1}$.",
-          "explain": "Since the genera are cosets of the subgroup $\\mathrm{Cl}(D)^2$ of squares, the number of genera equals $[\\mathrm{Cl}(D):\\mathrm{Cl}(D)^2]=2^{t-1}$, which must divide $h(D)$. When $h(D)$ is odd, $\\mathrm{Cl}(D)^2=\\mathrm{Cl}(D)$ (every element is a square), so there is only 1 genus — but that requires $2^{t-1}=1$, i.e. $t=1$, not a general collapse."
+          "answer": 1,
+          "explain": "$t=1$, so there is one genus. Then each class is a square, and a finite group in which each element is a square has odd order.",
+          "hint": "How many genera are there?"
         }
       ]
     },
@@ -282,75 +252,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a negative discriminant $D$, the form class group $\\mathrm{Cl}^+(D)$ is isomorphic to:",
+          "q": "What does the principal form correspond to?",
           "choices": [
-            "the ideal class group of $\\mathbb{Q}(\\sqrt{D})$",
-            "the unit group of $\\mathbb{Z}[\\sqrt{D}]$",
-            "the Galois group of $\\mathbb{Q}(\\sqrt{D})/\\mathbb{Q}$"
+            "The prime ideals",
+            "The primes that divide $D$",
+            "The ideal $0$",
+            "The principal ideals"
           ],
-          "answer": 0,
-          "explain": "The classical correspondence sends a primitive form $ax^2+bxy+cy^2$ to the ideal $[a, (-b+\\sqrt{D})/2]$ in the ring of integers, yielding a group isomorphism."
+          "answer": 3,
+          "explain": "Both are the neutral elements of the two groups."
         },
         {
           "type": "mcq",
-          "q": "Under the forms-to-ideals bijection, the principal genus corresponds to:",
+          "q": "$D=-23$, and $x^3-x-1$ has no root modulo $p$. Which form represents $p$?",
           "choices": [
-            "the ideal classes that are squares",
-            "prime ideals of norm dividing $D$",
-            "the principal ideals only, for every $D$"
+            "$2x^2+xy+3y^2$",
+            "None",
+            "$x^2+23y^2$",
+            "$x^2+xy+6y^2$"
           ],
           "answer": 0,
-          "explain": "The principal genus is the kernel of the genus characters, and Gauss showed that this is the subgroup of squares $\\mathrm{Cl}(D)^2$. The bijection with ideal classes is a group isomorphism, so it carries squares to squares. The principal form goes to the class of principal ideals. That class is always in the principal genus, but it is the whole of it only when each genus contains a single class. For $D=-23$ the class group has order $3$, every class is a square, and the principal genus has three classes."
+          "explain": "$p$ splits in $K$, but not completely in $H$. Examples are $2$, $3$ and $13$."
         },
         {
-          "type": "mcq",
-          "q": "A prime $p$ (not dividing $D$) is represented by a principal form of discriminant $D<0$ if and only if:",
-          "choices": [
-            "$p$ splits completely in the Hilbert class field of $\\mathbb{Q}(\\sqrt{D})$",
-            "$p$ is inert in $\\mathbb{Q}(\\sqrt{D})$",
-            "$p \\equiv 1 \\pmod{|D|}$"
-          ],
-          "answer": 0,
-          "hint": "Under the ideal-form correspondence, $p$ is represented by the principal form when the prime above $p$ is principal. In which extension of $K$ do exactly those primes split completely?",
-          "explain": "Via the ideal-form isomorphism, $p$ is represented by a principal form iff the prime ideal above $p$ is principal, which happens iff $p$ splits completely in the Hilbert class field — the content of class field theory."
+          "type": "numeric",
+          "q": "$C(D)$ has $h=5$ elements. What part of all primes does the principal form represent? Give a number.",
+          "answer": 0.1,
+          "tol": 0.001,
+          "explain": "$\\frac1{2h}=\\frac1{10}$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Under the bijection, the form $f=2x^2+xy+3y^2$ of discriminant $-23$ maps to the ideal $\\mathfrak{a}=[2,\\frac{-1+\\sqrt{-23}}{2}]$ in $\\mathcal{O}_K$. What is the norm $N(\\mathfrak{a})$?",
+          "q": "$D=-20$. The ideal $(2,1+\\sqrt{-5})$ is not principal. What does its form tell us?",
           "choices": [
-            "$N(\\mathfrak{a}) = 2$, the leading coefficient of the form",
-            "$N(\\mathfrak{a}) = 6$, the product $ac$",
-            "$N(\\mathfrak{a}) = 23$, the absolute value of the discriminant"
+            "$2$ is a value of $x^2+5y^2$",
+            "$5$ is not a prime",
+            "$2$ is a value of $2x^2+2xy+3y^2$, and not of $x^2+5y^2$",
+            "$h(-20)=1$"
           ],
-          "answer": 0,
-          "hint": "The leading coefficient of the form is exactly the ideal norm.",
-          "explain": "The norm of the ideal $[a, \\frac{-b+\\sqrt{D}}{2}]$ corresponding to $ax^2+bxy+cy^2$ equals $a$, the leading coefficient. This is because $[\\mathcal{O}_K:\\mathfrak{a}]=a$."
+          "answer": 2,
+          "explain": "The norm of the ideal is $2$. It would be principal exactly if $x^2+5y^2=2$ had a solution.",
+          "hint": "What is the norm of the ideal?"
         },
         {
           "type": "mcq",
-          "q": "Which chain of equivalences correctly identifies when the prime $p=3$ is represented by $x^2+xy+6y^2$ (principal form, $D=-23$)?",
+          "q": "When does a congruence decide for each prime if the principal form represents it?",
           "choices": [
-            "$3$ is represented by the principal form $\\Leftrightarrow$ $(3)=\\mathfrak{p}\\bar{\\mathfrak{p}}$ splits in $\\mathbb{Q}(\\sqrt{-23})$ and $\\mathfrak{p}$ is principal $\\Leftrightarrow$ $3$ splits completely in the Hilbert class field of $\\mathbb{Q}(\\sqrt{-23})$",
-            "$3$ is represented by the principal form $\\Leftrightarrow$ $3\\mid D=-23$, which it does not, so $3$ is not represented",
-            "$3$ is represented by the principal form $\\Leftrightarrow$ $\\left(\\frac{-23}{3}\\right)=+1$, which alone suffices"
+            "If $h$ is odd and larger than $1$",
+            "Always",
+            "If the genus field is $H$",
+            "Never"
           ],
-          "answer": 0,
-          "hint": "Principal representation corresponds to splitting in the Hilbert class field.",
-          "explain": "The full chain: $p$ represented by principal form $\\Leftrightarrow$ prime ideal above $p$ is principal $\\Leftrightarrow$ $p$ splits completely in the Hilbert class field $H/\\mathbb{Q}(\\sqrt{-23})$. The Legendre symbol condition $\\left(\\frac{D}{p}\\right)=+1$ only tells us $p$ splits in $\\mathbb{Q}(\\sqrt{-23})$, not that the split ideal is principal — that requires the Hilbert class field condition."
-        },
-        {
-          "type": "mcq",
-          "q": "The isomorphism $\\phi: \\mathrm{Cl}(D) \\xrightarrow{\\sim} \\mathrm{Cl}(\\mathcal{O}_K)$ sends composition of forms to multiplication of ideals. Which step is critical for showing $\\phi$ is a group homomorphism?",
-          "choices": [
-            "Verifying that the ideal $\\mathfrak{a}_f \\cdot \\mathfrak{a}_g$ corresponding to the Dirichlet composition $f\\circ g$ equals the product ideal, using the explicit Dirichlet construction with the Bhargava–style matrix",
-            "Checking that all ideals are principal in $\\mathcal{O}_K$",
-            "Proving that $K = \\mathbb{Q}(\\sqrt{D})$ has class number 1"
-          ],
-          "answer": 0,
-          "hint": "Check Dirichlet composition matches ideal multiplication explicitly.",
-          "explain": "The key step is confirming that Dirichlet composition of forms corresponds precisely to ideal multiplication: if $f\\to\\mathfrak{a}$ and $g\\to\\mathfrak{b}$, then $f\\circ g\\to\\mathfrak{a}\\mathfrak{b}$. This requires tracing the explicit construction (finding $B$ with $B^2\\equiv D\\pmod{4a_1a_2}$ and writing the composed form). If $h(D)=1$ all ideals are principal, which would trivialize the class group, not help prove the homomorphism property."
+          "answer": 2,
+          "explain": "Then $H$ has a commutative Galois group over $\\mathbb Q$. This is the case with one class in each genus.",
+          "hint": "Which part of $H$ can congruences see?"
         }
       ]
     }

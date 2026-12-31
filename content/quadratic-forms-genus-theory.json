@@ -1,40 +1,28 @@
 {
   "topic": "quadratic-forms-genus-theory",
   "title": "Quadratic forms & genus theory — Gauss's classification of binary forms",
-  "css": "  /* page colours beyond the shared tokens; light values on the next line */\n  :root{--genus-violet:#2a1830;--genus-green:#1a2818;--genus-pink:#2a1818;}\n  html[data-theme=\"light\"]{--genus-violet:#f1e6f6;--genus-green:#e6f3e2;--genus-pink:#fae6e6;}\n  .form-chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);\n    border-radius:4px;padding:2px 8px;font-family:ui-monospace,monospace;font-size:.88rem;margin:1px;color:var(--yellow)}\n  .genus-chip{display:inline-flex;align-items:center;gap:4px;\n    border-radius:6px;padding:3px 10px;font-size:.87rem;margin:2px}\n  .genus-0{background:var(--tint-blue);border:1px solid var(--blue);color:var(--blue)}\n  .genus-1{background:var(--genus-violet);border:1px solid var(--violet);color:var(--violet)}\n  .genus-2{background:var(--genus-green);border:1px solid var(--green);color:var(--green)}\n  .genus-3{background:var(--genus-pink);border:1px solid var(--pink);color:var(--pink)}",
-  "helpers": "/* arithmetic helpers */\nfunction mod(a,n){ return ((a%n)+n)%n; }\nfunction gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){[a,b]=[b,a%b];} return a; }\nfunction disc(a,b,c){ return b*b - 4*a*c; }\n/* Enumerate reduced positive-definite primitive forms of discriminant D < 0 */\nfunction reducedForms(D){\n  /* D = b^2 - 4ac < 0, a > 0; reduced: |b| <= a <= c, tie-breaks */\n  const forms = [];\n  const Dabs = -D;\n  const blim = Math.ceil(Math.sqrt(Dabs/3));\n  for(let b = -blim; b <= blim; b++){\n    /* ac = (b^2 - D)/4 */\n    if((b*b - D) % 4 !== 0) continue;\n    const ac = (b*b - D) / 4;\n    /* a ranges: |b| <= a, a^2 <= ac */\n    for(let a = Math.max(1, Math.abs(b)); a * a <= ac; a++){\n      if(ac % a !== 0) continue;\n      const c = ac / a;\n      if(gcd(gcd(a, b), c) !== 1) continue;\n      if(a === Math.abs(b) && b < 0) continue; /* tie-break: b >= 0 */\n      if(a === c && b < 0) continue;           /* tie-break: b >= 0 */\n      forms.push([a, b, c]);\n    }\n  }\n  return forms;\n}\n/* Legendre symbol (a/p) by Euler criterion — p odd prime */\nfunction modPow(b,e,n){\n  b=mod(b,n); let r=1n, bb=BigInt(b), ee=BigInt(e), nn=BigInt(n);\n  while(ee>0n){ if(ee&1n) r=(r*bb)%nn; bb=(bb*bb)%nn; ee>>=1n; }\n  return Number(r);\n}\nfunction legendre(a,p){\n  a=mod(a,p); if(a===0) return 0;\n  const r=modPow(a,(p-1)/2,p); return r===1?1:-1;\n}\nfunction isPrime(n){\n  if(n<2) return false; if(n<4) return true; if(n%2===0) return false;\n  for(let i=3;i*i<=n;i+=2) if(n%i===0) return false; return true;\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Quadratic forms &amp; genus theory</h1>\n  <p class=\"sub\">Gauss's <em>Disquisitiones Arithmeticae</em> (1801) classifies binary quadratic forms $ax^2+bxy+cy^2$ by discriminant and equivalence. The resulting form class group, Gauss composition, and genus theory constitute both a computational masterpiece and the historical seed of modern algebraic number theory — every prime represented by a given form is governed by a congruence condition that traces directly back to Legendre symbols and, ultimately, to ideal class groups of imaginary quadratic fields.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Quadratic forms and genus theory</h1>\n  <p class=\"sub\">Which primes have the form $x^2+5y^2$? Which ones have the form $x^2+6y^2$ or $x^2+xy+6y^2$? Gauss saw in 1801 that such forms can be multiplied, and that for a fixed discriminant they form a finite group. For some of these questions a congruence gives the answer. For others it cannot, and this difference is measured by the group.</p>\n</section>",
   "sections": [
     {
       "id": "binary-forms-basics",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"binary-forms-basics\">\n<h2>1. Binary quadratic forms</h2>\n<p>A <strong>binary quadratic form</strong> is a homogeneous degree-2 polynomial in two variables:\n$$ f(x,y) = ax^2 + bxy + cy^2, \\qquad a,b,c \\in \\mathbb{Z}. $$\nThe single most important invariant is the <strong>discriminant</strong>\n$$ D = b^2 - 4ac. $$\nThe sign of $D$ determines the character of $f$: if $D < 0$ and $a > 0$ then $f(x,y) > 0$ for all $(x,y)\\ne(0,0)$ (<em>positive-definite</em>); if $D > 0$ then $f$ takes both positive and negative values (<em>indefinite</em>).</p>\n\n<p>Two forms $f$ and $g$ are <strong>properly equivalent</strong> if $g(x,y) = f(px+qy,\\,rx+sy)$ for some matrix $\\begin{pmatrix}p&q\\\\r&s\\end{pmatrix} \\in \\mathrm{GL}_2^+(\\mathbb{Z})$ (determinant $+1$). Equivalence preserves $D$ and the set of integers represented by $f$. A form is <strong>primitive</strong> if $\\gcd(a,b,c)=1$; primitivity is also preserved.</p>\n\n<div class=\"note\">\n<strong>Why discriminants?</strong> Completing the square gives $4af(x,y) = (2ax+by)^2 - Dy^2$. So for $D < 0$ the form is positive-definite (for $a>0$), and the root structure of the associated quadratic $at^2+bt+c$ has $D$ as the classical discriminant. The same $D$ governs which number field $\\mathbb{Q}(\\sqrt{D})$ the form \"lives over.\"\n</div>\n\n<h3>What integers does a form represent?</h3>\n<p>We say $f$ <em>represents</em> an integer $n$ if $f(x,y)=n$ for some $(x,y)\\in\\mathbb{Z}^2$. Two equivalent forms represent exactly the same integers. The key question of genus theory is: for which primes $p$ does a given form represent $p$? The answer will depend only on $p$ modulo $|D|$, a fact equivalent to quadratic reciprocity.</p>\n\n"
+          "html": "<section id=\"binary-forms-basics\">\n<h2>1. Which numbers can a form reach?</h2>\n<p>A <strong>binary quadratic form</strong> is an expression <p style=\"text-align:center\">$\\displaystyle f(x,y)=ax^2+bxy+cy^2$</p> with whole numbers $a,b,c$. We put in whole numbers for $x$ and $y$. If $f(x,y)=m$ for some $x,y$, then $f$ <strong>represents</strong> $m$. Here are two forms that look similar.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "genus-planes",
           "params": {
-            "widgetId": "w-discriminant",
-            "title": "Discriminant explorer",
-            "hint": "enter coefficients to see $D = b^2-4ac$",
-            "readoutId": "disc-out",
-            "bodyScript": "  const aI=$('#da'), bI=$('#db'), cI=$('#dc'), btn=$('#disc-btn'), out=$('#disc-out'), svg=$('#disc-svg');\n  function render(){\n    const a=parseInt(aI.value)||1, b=parseInt(bI.value)||0, c=parseInt(cI.value)||1;\n    const D = b*b - 4*a*c;\n    const g = gcd(gcd(Math.abs(a),Math.abs(b)),Math.abs(c));\n    const prim = g===1;\n    const defn = D<0&&a>0 ? 'positive-definite' : D<0&&a<0 ? 'negative-definite' : D===0 ? 'degenerate' : 'indefinite';\n    out.textContent = `f(x,y) = ${a}x² ${b>=0?'+':''}${b}xy ${c>=0?'+':''}${c}y²\\nD = ${b}²−4·${a}·${c} = ${D}\\nType: ${defn}\\nPrimitive: ${prim?'yes (gcd=1)':'no (gcd='+g+')'}`;\n\n    /* draw the form as a heat-map on a small grid */\n    svg.innerHTML = '';\n    // A 13×13 lattice of values: every dot and its 11 px label inside the frame, the legend under it.\n    const N=6, W=460, H=420, cx=W/2, cy=200, sc=30;\n    /* axes */\n    const ax1=SVG('line',{x1:0,y1:cy,x2:W,y2:cy,stroke:'var(--line)',  'stroke-width':1});\n    const ax2=SVG('line',{x1:cx,y1:0,x2:cx,y2:H,stroke:'var(--line)','stroke-width':1});\n    svg.appendChild(ax1); svg.appendChild(ax2);\n    /* axis labels */\n    const xl=SVG('text',{x:W-8,y:cy-6,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); xl.textContent='x'; svg.appendChild(xl);\n    const yl=SVG('text',{x:cx+6,y:12,'font-size':11,fill:'var(--mute)'}); yl.textContent='y'; svg.appendChild(yl);\n\n    let vmax=1;\n    for(let ix=-N;ix<=N;ix++) for(let iy=-N;iy<=N;iy++){\n      const v=a*ix*ix+b*ix*iy+c*iy*iy;\n      if(Math.abs(v)>vmax) vmax=Math.abs(v);\n    }\n    for(let ix=-N;ix<=N;ix++){\n      for(let iy=-N;iy<=N;iy++){\n        const v = a*ix*ix+b*ix*iy+c*iy*iy;\n        const t = Math.max(-1,Math.min(1,v/vmax));\n        let r,g2,bl;\n        if(t>=0){ r=Math.round(255*(1-t)*0.3+255*t*0.3); g2=Math.round(150+105*(1-t)); bl=Math.round(50); }\n        else { const s=-t; r=Math.round(200+55*s); g2=Math.round(70*(1-s)); bl=Math.round(60*(1-s)); }\n        const fill=`rgb(${r},${g2},${bl})`;\n        const px=SVG('circle',{cx:cx+ix*sc,cy:cy-iy*sc,r:13,fill,opacity:'0.85'});\n        svg.appendChild(px);\n        if(v!==0){\n          const lab=SVG('text',{x:cx+ix*sc,y:cy-iy*sc+4,'text-anchor':'middle','font-size':11,fill:'var(--on-accent)'});\n          lab.textContent=String(v); svg.appendChild(lab);\n        }\n      }\n    }\n    const leg=SVG('text',{x:8,y:H-8,'font-size':11,fill:'var(--mute)'});\n    leg.textContent='green=positive · red=negative · center=0'; svg.appendChild(leg);\n  }\n  btn.addEventListener('click',render);\n  [aI,bI,cI].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')render();}));\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"da\">$a$:</label><input type=\"number\" id=\"da\" value=\"1\" style=\"width:60px\">\n    <label for=\"db\">$b$:</label><input type=\"number\" id=\"db\" value=\"1\" style=\"width:60px\">\n    <label for=\"dc\">$c$:</label><input type=\"number\" id=\"dc\" value=\"1\" style=\"width:60px\">\n    <button id=\"disc-btn\">Compute</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "disc-out"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"disc-svg\" viewBox=\"0 0 460 420\" width=\"460\" height=\"420\" style=\"margin-top:.5rem\"><title>Discriminant explorer</title></svg>"
-              }
-            ]
+            "widgetId": "w-gn-values",
+            "title": "Which numbers can it reach?",
+            "hint": "choose the form and tap a point $(x,y)$; the numbers are the values of the form; $x$ grows to the right and $y$ upwards; the frame is blue if $x$ and $y$ have no common factor",
+            "figure": "values",
+            "controls": "<div class=\"row\" id=\"gn-f\" role=\"group\" aria-label=\"The form\"><button type=\"button\" data-v=\"p\">$x^2+5y^2$</button><button type=\"button\" data-v=\"q\">$2x^2+2xy+3y^2$</button></div>"
           }
         },
         {
@@ -42,16 +30,22 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-discriminant"
+          "type": "raw",
+          "html": "<p>So one of the two forms represents $21$, the other one $7$, and a simple rule modulo $5$ separates them. But how can we see if two forms are really different? Perhaps one becomes the other if we use other coordinates.</p>\n<p>We think of the points $(x,y)$ as a lattice, and of $f(x,y)$ as the square of the length of the vector. For $f=x^2+5y^2$ we can draw this exactly. Two vectors $v,w$ of the lattice give new coordinates: the vector $Xv+Yw$ has the value <p style=\"text-align:center\">$\\displaystyle f(Xv+Yw)=f(v)X^2+BXY+f(w)Y^2$</p> with a certain number $B$. This is a new form.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./quadratic-reciprocity.html#legendre\">The Legendre symbol</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "type": "widget",
+          "slug": "genus-planes",
+          "params": {
+            "widgetId": "w-gn-basis",
+            "title": "One lattice, many forms",
+            "hint": "move the yellow vector $v$ and the orange vector $w$; the text shows the new form with $a=f(v)$ and $c=f(w)$; the area is green if the determinant of $v,w$ is $1$",
+            "figure": "basis"
+          }
         },
         {
           "type": "raw",
@@ -59,11 +53,11 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#reduction-theory\">Quadratic forms &amp; genus theory</a> · Reduction theory</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<p>If <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> of $v$ and $w$ is $1$, then the vectors $Xv+Yw$ are all points of the lattice. The new form represents the same numbers as the old one, and we call the two forms <strong>equivalent</strong>. The <strong>discriminant</strong> <p style=\"text-align:center\">$\\displaystyle D=b^2-4ac$</p> is the same for equivalent forms. But the figure shows that the converse is false: $x^2+5y^2$ and $2x^2+2xy+3y^2$ have the same discriminant $-20$ and are not equivalent.</p>\n<p>From $4a\\,f(x,y)=(2ax+by)^2-Dy^2$ we see what the sign of $D$ means. If $D\\lt0$ and $a\\gt0$, then all values except $f(0,0)$ are positive, and $f$ is <strong>positive definite</strong>. If $D\\gt0$, there are positive and negative values. In the following $D$ is negative, all forms are positive definite, and $a,b,c$ have no common factor. Note that $D$ has the remainder $0$ or $1$ modulo $4$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -72,7 +66,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- ============================================================ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./quadratic-reciprocity.html#legendre\">The Legendre symbol</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#reduction-theory\">Quadratic forms &amp; genus theory</a> · Reduced forms and the class number</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -81,27 +95,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reduction-theory\">\n<h2>2. Reduction theory</h2>\n<p>For positive-definite forms ($D < 0$, $a > 0$), Gauss showed every equivalence class contains a unique <strong>reduced form</strong> satisfying:\n$$ |b| \\le a \\le c, \\quad \\text{and} \\quad b \\ge 0 \\text{ if } |b| = a \\text{ or } a = c. $$\nThis turns the set of equivalence classes into a finite, computable list. The number of such classes, the <strong>class number</strong> $h(D)$, depends only on $D$. For example, $h(-4)=1$, $h(-23)=3$, $h(-163)=1$ (a deep fact connected to Heegner numbers).</p>\n\n<h3>The reduction algorithm</h3>\n<p>Starting from any primitive positive-definite form $(a,b,c)$ with $D = b^2-4ac$:</p>\n<ol>\n  <li>If $a > c$, swap $a \\leftrightarrow c$ and negate $b$ (the substitution $(x,y)\\mapsto(y,-x)$, with matrix $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}\\in\\mathrm{SL}_2(\\mathbb{Z})$, sends $(a,b,c)$ to $(c,-b,a)$).</li>\n  <li>If $|b| > a$, replace $b$ by $b - 2ak$ where $k = \\lfloor (b+a)/(2a) \\rfloor$; update $c$ via $c \\leftarrow (b'^2 - D)/(4a)$ using new $b' = b-2ak$.</li>\n  <li>Repeat until the inequalities hold.</li>\n</ol>\n<p>This algorithm terminates because at each step $a$ strictly decreases or the pair $(a,|b|)$ improves lexicographically.</p>\n\n"
+          "html": "<section id=\"reduction-theory\">\n<h2>2. How many forms are there?</h2>\n<p>Each class of equivalent forms contains infinitely many forms. We choose the simplest one. Let $v$ be a shortest vector $\\ne0$ of the lattice, and let $w$ be a shortest one that completes it to a basis. This gives a <strong>reduced</strong> form: <p style=\"text-align:center\">$\\displaystyle |b|\\le a\\le c ,$</p> and if $|b|=a$ or $a=c$, then also $b\\ge0$.</p>\n<p>We can also reach it step by step. If $a\\gt c$, we go from $(a,b,c)$ to $(c,-b,a)$. If $|b|\\gt a$, we replace $w$ by $w-kv$, and this changes $b$ to $b-2ka$. After finitely many steps the form is reduced, because $a$ becomes smaller each time we exchange.</p>\n<div class=\"ok\"><strong>Theorem (Lagrange, Gauss).</strong> Each class contains exactly one reduced form.</div>\n<p>Now we can count. For a reduced form $|D|=4ac-b^2\\ge4a^2-a^2=3a^2$. So $a\\le\\sqrt{|D|/3}$, and there are only finitely many possibilities for $a$ and $b$. Then $c$ is determined.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "genus-planes",
           "params": {
-            "widgetId": "w-reduce",
-            "title": "Form reducer",
-            "hint": "enter $a,b,c$ with $b^2-4ac&lt;0$, $a&gt;0$",
-            "readoutId": "red-out",
-            "bodyScript": "  const aI=$('#ra'), bI=$('#rb'), cI=$('#rc'), btn=$('#red-btn'), out=$('#red-out');\n  function reduceForm(a,b,c){\n    const D = b*b - 4*a*c;\n    const steps=[];\n    steps.push(`Start: (${a}, ${b}, ${c}), D = ${D}`);\n    if(D>=0 || a<=0){ out.textContent='Need D < 0 and a > 0 for positive-definite reduction.'; return; }\n    let iter=0;\n    while(true){\n      iter++;\n      if(iter>200){ steps.push('(too many steps — aborting)'); break; }\n      if(a > c){ [a,c]=[c,a]; b=-b; steps.push(`Swap a↔c, negate b → (${a}, ${b}, ${c})`); continue; }\n      if(Math.abs(b) > a){\n        const k = Math.floor((b+a)/(2*a));\n        b = b - 2*a*k;\n        c = (b*b - D)/(4*a);\n        steps.push(`Shift b by -${2*a*k} → (${a}, ${b}, ${c})`);\n        continue;\n      }\n      break;\n    }\n    /* tie-break */\n    if(b < 0 && (Math.abs(b)===a || a===c)){ b=-b; }\n    steps.push(`Reduced: (${a}, ${b}, ${c}) — primitive: ${gcd(gcd(Math.abs(a),Math.abs(b)),Math.abs(c))===1?'yes':'no'}`);\n    out.textContent = steps.join('\\n');\n  }\n  btn.addEventListener('click',()=>{\n    reduceForm(parseInt(aI.value)||1, parseInt(bI.value)||0, parseInt(cI.value)||1);\n  });\n  reduceForm(3,4,5);",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"ra\">$a$:</label><input type=\"number\" id=\"ra\" value=\"3\" style=\"width:60px\">\n    <label for=\"rb\">$b$:</label><input type=\"number\" id=\"rb\" value=\"4\" style=\"width:60px\">\n    <label for=\"rc\">$c$:</label><input type=\"number\" id=\"rc\" value=\"5\" style=\"width:60px\">\n    <button id=\"red-btn\">Reduce</button>\n  </div>"
-              },
-              {
-                "kind": "readout",
-                "id": "red-out"
-              }
-            ]
+            "widgetId": "w-gn-table",
+            "title": "How many forms are there?",
+            "hint": "choose $D$; each point is a possible pair $(a,b)$ with $|b|\\le a$ and the right parity of $b$; green: the reduced forms with this $D$",
+            "figure": "table",
+            "controls": "<div class=\"row\"><label for=\"gn-d\">$D$</label><input id=\"gn-d\" type=\"range\" min=\"0\" max=\"80\" step=\"1\" value=\"8\" aria-label=\"The discriminant\"><span id=\"gn-d-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -109,44 +117,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-reduce"
-        },
-        {
           "type": "raw",
-          "html": "\n\n<h3>Class numbers for small $|D|$</h3>\n<p>The widget below lists all reduced forms of a chosen fundamental discriminant $D < 0$, giving a concrete picture of the class group before we make it algebraic.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-classlist",
-            "title": "Reduced forms lister",
-            "hint": "select $D$ to see all reduced primitive forms",
-            "bodyScript": "  const discs = [-3,-4,-7,-8,-11,-15,-20,-23,-24,-35,-40,-47,-56,-63,-68,-84,-120];\n  const sel=$('#disc-sel');\n  for(const d of discs){\n    const o=document.createElement('option'); o.value=d; o.textContent=String(d); sel.appendChild(o);\n  }\n  sel.value='-23';\n  const lst=$('#forms-list'), hnl=$('#hn-label');\n  function render(){\n    const D=parseInt(sel.value);\n    lst.innerHTML='';\n    const forms=reducedForms(D);\n    hnl.textContent=`h(${D}) = ${forms.length}`;\n    for(const [a,b,c] of forms){\n      const chip=document.createElement('span');\n      chip.className='form-chip';\n      const bsign = b>=0 ? (b===0?'':'+'+b) : String(b);\n      chip.textContent=`(${a}, ${b}, ${c})`;\n      chip.title=`${a}x²${bsign}xy+${c}y², D=${b*b-4*a*c}`;\n      lst.appendChild(chip);\n    }\n  }\n  sel.addEventListener('change',render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"disc-sel\">Discriminant $D$:</label>\n    <select id=\"disc-sel\"></select>\n    <span class=\"small\" id=\"hn-label\"></span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"forms-list\" style=\"margin-top:.5rem;display:flex;flex-wrap:wrap;gap:6px\"></div>"
-              }
-            ]
-          }
+          "html": "<p>The number of classes is the <strong>class number</strong> $h(D)$. The reduced form with $a=1$ is the <strong>principal form</strong>.</p>\n<p>There is a picture for the reduction too. The form $(a,b,c)$ belongs to the point $\\tau=\\frac{-b+\\sqrt D}{2a}$ of the <a href=\"./upper-half-plane-hyperbolic.html#sl2z\">upper half-plane</a>. Equivalent forms belong to points that $\\operatorname{SL}_2(\\mathbb Z)$ moves to each other. The form is reduced if $\\tau$ lies in the usual fundamental domain $|\\operatorname{Re}\\tau|\\le\\frac12$, $|\\tau|\\ge1$, where only one half of the edge is counted.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-classlist"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
         },
         {
           "type": "quiz",
@@ -159,11 +135,15 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#form-class-group\">Quadratic forms &amp; genus theory</a> · Form class group</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#form-class-group\">Quadratic forms &amp; genus theory</a> · Composition and the form class group</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n<!-- ============================================================ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -172,26 +152,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"form-class-group\">\n<h2>3. The form class group</h2>\n<p>The set $\\mathrm{Cl}(D)$ of proper equivalence classes of primitive forms of discriminant $D$ is more than a set — it carries a group structure discovered by Gauss (via composition of forms) and elegantly repackaged by Dirichlet. The <strong>Dirichlet composition</strong> of two primitive forms $f_1,f_2$ of discriminant $D$ is the unique primitive form $f_1 * f_2$ of discriminant $D$ such that:\n$$ f_1(x_1,y_1)\\cdot f_2(x_2,y_2) = (f_1*f_2)\\bigl(B(x_1,x_2,y_1,y_2),\\, C(x_1,x_2,y_1,y_2)\\bigr) $$\nfor explicit bilinear forms $B$ and $C$. This composition descends to an abelian group law on $\\mathrm{Cl}(D)$.</p>\n\n<p>The <strong>identity element</strong> is the class of the <em>principal form</em>:\n$$ f_0 = \\begin{cases} x^2 - \\tfrac{D}{4}y^2 & \\text{if } 4\\mid D, \\\\ x^2 + xy - \\tfrac{D-1}{4}y^2 & \\text{if } D \\equiv 1\\pmod{4}. \\end{cases} $$\nThe <strong>inverse</strong> of the class of $(a,b,c)$ is the class of $(a,-b,c)$ — simply negate the middle coefficient.</p>\n\n<div class=\"note\"><strong>A finite abelian group.</strong> $|\\mathrm{Cl}(D)| = h(D)$, the class number. By Minkowski's bound, every class contains a form with $a \\le \\sqrt{|D|/3}$, so $h(D)$ is finite. Its growth is predicted by the <em>Brauer–Siegel theorem</em>: for fundamental $D<0$ (where the regulator is $1$), $\\log h(D) \\sim \\tfrac12\\log|D|$, i.e. $h(D) = |D|^{1/2 + o(1)}$.</div>\n\n<h3>Group structure visualizer</h3>\n<p>For $D = -23$ the class group $\\mathrm{Cl}(-23) \\cong \\mathbb{Z}/3\\mathbb{Z}$ has three elements: the three reduced forms $(1,1,6)$, $(2,1,3)$, $(2,-1,3)$. Squaring the non-principal element cycles back to the identity.</p>\n\n"
+          "html": "<section id=\"form-class-group\">\n<h2>3. Multiply two forms</h2>\n<p>An old formula says <p style=\"text-align:center\">$\\displaystyle (x^2+5y^2)(z^2+5w^2)=(xz-5yw)^2+5(xw+yz)^2 .$</p> So the product of two values of $x^2+5y^2$ is a value of the same form. What about two values of $2x^2+2xy+3y^2$? Their product is a value of $x^2+5y^2$, for example $3\\cdot7=21=1^2+5\\cdot2^2$.</p>\n<p>In general, let $f$ and $g$ be forms with the same discriminant $D$. Then there is a form $h$ with the discriminant $D$ and a formula <p style=\"text-align:center\">$\\displaystyle f(x,y)\\,g(z,w)=h(X,Y) ,$</p> in which $X$ and $Y$ are sums of multiples of $xz,xw,yz,yw$. If we choose the signs in these formulas in the right way, the class of $h$ depends only on the classes of $f$ and $g$. It is the <strong>composition</strong> of the two classes.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "genus-planes",
           "params": {
-            "widgetId": "w-classgroup",
-            "title": "Class group of $D = -23$",
-            "hint": "see how composition cycles through the three classes",
-            "bodyScript": "  const svg=$('#cg-svg'), out=$('#cg-out');\n  const forms=[\n    {label:'(1,1,6)', name:'identity', color:'var(--yellow)'},\n    {label:'(2,1,3)', name:'g', color:'var(--blue)'},\n    {label:'(2,−1,3)', name:'g⁻¹', color:'var(--violet)'}\n  ];\n  const cx=230, cy=110, R=80;\n  const pts=forms.map((_,i)=>({\n    x: cx + R*Math.cos(-Math.PI/2 + 2*Math.PI*i/3),\n    y: cy + R*Math.sin(-Math.PI/2 + 2*Math.PI*i/3)\n  }));\n\n  function draw(highlighted=-1){\n    svg.innerHTML='';\n    /* title */\n    const t0=SVG('text',{x:230,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    t0.textContent='Cl(−23) ≅ ℤ/3ℤ — three reduced forms, cyclic of order 3'; svg.appendChild(t0);\n\n    /* curved arrows for the composition g+g=g⁻¹ and g+g⁻¹=e */\n    const arrowDefs=[\n      {from:0,to:1,lbl:'×g',c:-20},\n      {from:1,to:2,lbl:'×g',c:-20},\n      {from:2,to:0,lbl:'×g',c:-20}\n    ];\n    for(const {from,to,lbl,c} of arrowDefs){\n      drawArrow(svg, [pts[from].x,pts[from].y],[pts[to].x,pts[to].y],\n        {color:'var(--mute)',curve:c,label:lbl,markerId:'arr-cg'+from+to,pad1:24,pad2:24,width:1.2});\n    }\n    for(let i=0;i<forms.length;i++){\n      const {x,y}=pts[i];\n      const f=forms[i];\n      const active = i===highlighted;\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:28,\n        fill:active?f.color:'var(--panel2)',\n        stroke:f.color,'stroke-width':active?2.5:1.5,\n        style:'cursor:pointer'}));\n      const tl=SVG('text',{x,y:y-5,'text-anchor':'middle','font-size':11,\n        fill:active?'var(--on-accent)':'var(--ink)','font-weight':600});\n      tl.textContent=f.label; svg.appendChild(tl);\n      const ts=SVG('text',{x,y:y+10,'text-anchor':'middle','font-size':10,\n        fill:active?'var(--on-accent)':'var(--mute)'});\n      ts.textContent=f.name; svg.appendChild(ts);\n\n      svg.lastElementChild.parentNode; // no-op, keep structure\n      const ci = i;\n      svg.querySelectorAll('circle')[i+1]; // placeholder\n    }\n\n    /* make circles clickable — re-query after draw */\n    const circles = [...svg.querySelectorAll('circle')];\n    circles.forEach((circ,i)=>{\n      circ.style.cursor='pointer';\n      circ.addEventListener('click',()=>{\n        const table=[\n          ['e',  'g',   'g⁻¹'],\n          ['g',  'g⁻¹', 'e'],\n          ['g⁻¹','e',   'g']\n        ];\n        const names=forms.map(f=>f.name);\n        let rows=`Multiplication table (row × col):\\n    ${names.join('  ')}\\n`;\n        for(let r=0;r<3;r++){\n          rows+=`${names[r].padEnd(4)} ${table[r].map(x=>x.padEnd(4)).join(' ')}\\n`;\n        }\n        rows+=`\\nSelected: ${forms[i].label} (${forms[i].name})`;\n        out.textContent=rows;\n        draw(i);\n      });\n    });\n  }\n  draw();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<svg id=\"cg-svg\" viewBox=\"0 0 460 220\" style=\"height:220px\"><title>Class group of $D = -23$</title></svg>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"cg-out\" style=\"margin-top:.5rem\">Click a node to see composition table</div>"
-              }
-            ]
+            "widgetId": "w-gn-product",
+            "title": "Multiply two forms",
+            "hint": "choose $D$ and tap a first and a second form, written as $a,b,c$; green: the reduced form of the product",
+            "figure": "product",
+            "controls": "<div class=\"row\" id=\"gn-e\" role=\"group\" aria-label=\"The discriminant\"><span class=\"small\">$D=$</span><button type=\"button\" data-v=\"20\">$-20$</button><button type=\"button\" data-v=\"23\">$-23$</button><button type=\"button\" data-v=\"56\">$-56$</button><button type=\"button\" data-v=\"84\">$-84$</button></div>"
           }
         },
         {
@@ -199,12 +174,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-classgroup"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Gauss 1801).</strong> With the composition the classes of the discriminant $D$ form a finite commutative group, the <strong>form class group</strong> $C(D)$. The neutral element is the class of the principal form. The inverse of the class of $(a,b,c)$ is the class of $(a,-b,c)$.</div>\n<p>A useful special case is due to Dirichlet. If $a_1$, $a_2$ and $\\frac{b_1+b_2}2$ have no common factor, then there is a number $B$ with $B\\equiv b_1$ modulo $2a_1$, $B\\equiv b_2$ modulo $2a_2$ and $B^2\\equiv D$ modulo $4a_1a_2$. The product of $(a_1,b_1,c_1)$ and $(a_2,b_2,c_2)$ is the class of $\\bigl(a_1a_2,\\,B,\\,\\frac{B^2-D}{4a_1a_2}\\bigr)$.</p>\n<p>The four groups in the figure have the orders $2,3,4,4$. The last two are different: for $D=-56$ the group is cyclic, and for $D=-84$ each element is its own inverse.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -217,11 +192,19 @@
         },
         {
           "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#genus-theory\">Quadratic forms &amp; genus theory</a> · Genus theory</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n</section>\n\n<!-- ============================================================ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -230,38 +213,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"genus-theory\">\n<h2>4. Genus theory</h2>\n<p>Gauss observed that the form class group could be further partitioned into <em>genera</em>: classes that are indistinguishable by congruence conditions. A <strong>genus character</strong> for a prime $p \\mid D$ is a homomorphism\n$$ \\chi_p : \\mathrm{Cl}(D) \\to \\{\\pm 1\\}, \\qquad \\chi_p([f]) = \\left(\\frac{m}{p}\\right) $$\nwhere $m$ is any integer represented by $f$ with $\\gcd(m,D)=1$. The value is well-defined on the class (independent of which $m$ we pick) by the theory of the Legendre symbol.</p>\n\n<p>The collection of all genus characters combines into a single homomorphism\n$$ \\Phi : \\mathrm{Cl}(D) \\to (\\mathbb{Z}/2\\mathbb{Z})^{t-1}, $$\nwhere $t$ is the number of <em>prime discriminant</em> divisors of $D$ (odd primes $p \\mid D$ plus corrections for the factor of $4$ or $8$ at $2$). The image of $\\Phi$ is all of $(\\mathbb{Z}/2\\mathbb{Z})^{t-1}$, so the number of genera is exactly $2^{t-1}$, and each genus has the same number of classes.</p>\n\n<div class=\"note\"><strong>The principal genus.</strong> $\\ker\\Phi$ is the <em>principal genus</em>: it equals the subgroup of squares $\\mathrm{Cl}(D)^2 = \\{[f]^2 : [f] \\in \\mathrm{Cl}(D)\\}$. The quotient $\\mathrm{Cl}(D)/\\mathrm{Cl}(D)^2 \\cong (\\mathbb{Z}/2\\mathbb{Z})^{t-1}$ is the group of genera.</div>\n\n<h3>Ambiguous classes</h3>\n<p>A class $[f]$ is <em>ambiguous</em> if $[f] = [f]^{-1}$, i.e., if $[f]$ has order $\\le 2$ in $\\mathrm{Cl}(D)$. The reduced representative $(a,b,c)$ of an ambiguous class satisfies $b=0$, $b=a$, or $a=c$. The number of ambiguous classes is $2^{t-1}$ — exactly the number of genera. This is no coincidence: every genus contains exactly one ambiguous class.</p>\n\n"
+          "html": "<section id=\"genus-theory\">\n<h2>4. Can remainders tell two forms apart?</h2>\n<p>In section 1 we separated two forms by a rule modulo $5$. Does this always work? For each form $f$ we collect the remainders modulo $|D|$ of its values. We only use remainders that have no common factor with $D$.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
         },
         {
-          "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "genus-planes",
           "params": {
-            "widgetId": "w-genus",
-            "title": "Genus partition",
-            "hint": "select a discriminant to see classes sorted by genus",
-            "bodyScript": "  /* Compute genus for a form (a,b,c) with discriminant D using Legendre symbols at odd primes dividing D */\n  function genusVector(a,b,c,D){\n    /* find an m represented by f with gcd(m,D)=1 — try small values */\n    function rep(a,b,c){\n      for(let x=-10;x<=10;x++) for(let y=-10;y<=10;y++){\n        const v=a*x*x+b*x*y+c*y*y;\n        if(v>0 && gcd(Math.abs(v),Math.abs(D))===1) return v;\n      }\n      return a; /* fallback */\n    }\n    const m=rep(a,b,c);\n    /* collect odd prime discriminant divisors */\n    const Dabs=Math.abs(D); const primes=[];\n    for(let p=3;p<=Dabs;p+=2){ if(isPrime(p) && Dabs%p===0) primes.push(p); }\n    return {m, primes, chars: primes.map(p=>legendre(m,p))};\n  }\n\n  const discs=[-15,-20,-23,-24,-35,-40,-56,-84,-120];\n  const sel=$('#gen-sel');\n  for(const d of discs){ const o=document.createElement('option'); o.value=d; o.textContent=String(d); sel.appendChild(o); }\n  sel.value='-15';\n  const disp=$('#gen-display'), info=$('#gen-info'), out=$('#gen-out');\n\n  function render(){\n    const D=parseInt(sel.value);\n    const forms=reducedForms(D);\n    disp.innerHTML=''; out.textContent='';\n\n    /* group by genus character string */\n    const genera={};\n    for(const [a,b,c] of forms){\n      const {m,primes,chars}=genusVector(a,b,c,D);\n      const key=chars.join(',');\n      if(!genera[key]) genera[key]=[];\n      genera[key].push({a,b,c,m,chars,primes});\n    }\n\n    const genKeys=Object.keys(genera);\n    info.textContent=`h(${D})=${forms.length}, genera=${genKeys.length}`;\n\n    const colors=['genus-0','genus-1','genus-2','genus-3'];\n    genKeys.forEach((key,gi)=>{\n      const wrap=document.createElement('div');\n      wrap.style.cssText='margin-bottom:.5rem;';\n      const hdr=document.createElement('div');\n      const g=genera[key];\n      const charStr=g[0].primes.map((p,i)=>`(·/${p})=${g[0].chars[i]>=0?'+':''}${g[0].chars[i]}`).join(', ');\n      hdr.innerHTML=`<span class=\"genus-chip ${colors[gi%4]}\">Genus ${gi+1}: ${charStr||'principal'}</span>`;\n      wrap.appendChild(hdr);\n      const row=document.createElement('div');\n      row.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;';\n      for(const {a,b,c} of g){\n        const chip=document.createElement('span');\n        chip.className='form-chip';\n        chip.textContent=`(${a},${b},${c})`;\n        chip.addEventListener('click',()=>{\n          out.textContent=`Form (${a},${b},${c}): represents m=${g.find(x=>x.a===a&&x.b===b)?.m||'?'}, D=${b*b-4*a*c}`;\n        });\n        row.appendChild(chip);\n      }\n      wrap.appendChild(row);\n      disp.appendChild(wrap);\n    });\n  }\n  sel.addEventListener('change',render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"gen-sel\">$D$:</label>\n    <select id=\"gen-sel\"></select>\n    <span class=\"small\" id=\"gen-info\"></span>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div id=\"gen-display\" style=\"margin-top:.6rem\"></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"gen-out\" style=\"margin-top:.5rem\"></div>"
-              }
-            ]
+            "widgetId": "w-gn-genus",
+            "title": "Can remainders tell two forms apart?",
+            "hint": "choose $D$ and two forms by their numbers in the list; the boxes are the remainders modulo $|D|$ without a common factor with $D$; coloured: remainders of values of the first form (yellow) and of the second form (orange)",
+            "figure": "genus",
+            "controls": "<div class=\"row\" id=\"gn-k\" role=\"group\" aria-label=\"The discriminant\"><span class=\"small\">$D=$</span><button type=\"button\" data-v=\"20\">$-20$</button><button type=\"button\" data-v=\"23\">$-23$</button><button type=\"button\" data-v=\"56\">$-56$</button><button type=\"button\" data-v=\"84\">$-84$</button></div><div class=\"row\"><label for=\"gn-g\">first</label><input id=\"gn-g\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The first form\"><span id=\"gn-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gn-h\">second</label><input id=\"gn-h\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The second form\"><span id=\"gn-h-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -269,20 +235,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-genus"
+          "type": "raw",
+          "html": "<p>Two classes belong to the same <strong>genus</strong> if their values have the same remainders. The classes in the genus of the principal form are a subgroup, the <strong>principal genus</strong>, and the other genera are its cosets.</p>\n<div class=\"ok\"><strong>Theorem (Gauss).</strong> The principal genus consists of the squares in the group $C(D)$. If $D$ is the discriminant of a quadratic field and $t$ primes divide $D$, then there are $2^{t-1}$ genera.</div>\n<p>One half of the first statement is easy. If $f$ represents $m$, then $f\\cdot f$ represents $m^2$. The principal form represents $m^2$ as well, because $m^2=1\\cdot m^2+0$. So the two classes have a common remainder and belong to the same genus.</p>\n<p>The genus of a class can be computed with the <a href=\"./quadratic-reciprocity.html#legendre\">Legendre symbol</a>. For each odd prime $p$ that divides $D$, the symbol $\\left(\\frac mp\\right)$ is the same for all values $m$ of $f$ that $p$ does not divide. For even $D$ there can be one more sign from the remainder of $m$ modulo $4$ or $8$. The product of all signs is $1$, and this is a form of the <a href=\"./quadratic-reciprocity.html#reciprocity\">law of quadratic reciprocity</a>. This explains the number $2^{t-1}$: we have $t$ signs and one relation.</p>\n<p>If each genus has only one class, then a congruence decides which form represents a prime. For $D=-20$ we get: a prime $p\\ne2,5$ has the form $x^2+5y^2$ if and only if $p\\equiv1$ or $9$ modulo $20$. This is the case exactly if each element of $C(D)$ is its own inverse. For $D=-4n$ Euler found $65$ such values of $n$. The largest is $1848$. If the generalized Riemann hypothesis is true, the list is complete.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./quadratic-reciprocity.html#reciprocity\">Quadratic reciprocity law</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./additive-number-theory.html#three\">Additive number theory</a> · The theorem on three squares</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#ideals-vs-forms\">Quadratic forms &amp; genus theory</a> · Forms and ideal classes</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -291,7 +249,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n<!-- ============================================================ -->\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./quadratic-reciprocity.html#reciprocity\">Quadratic reciprocity law</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./additive-number-theory.html#three\">Additive number theory</a> · The theorem on three squares</div>\n    <div><a href=\"./quadratic-forms-genus-theory.html#ideals-vs-forms\">Quadratic forms &amp; genus theory</a> · Forms, ideals and the Hilbert class field</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -300,34 +278,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ideals-vs-forms\">\n<h2>5. Forms and ideal classes</h2>\n<p>The deepest connection in this theory is the identification of the form class group with <a href=\"./class-field-theory.html#cls\" data-auto-inline-link=\"1\" data-concept-id=\"idele-class-groups\" data-blurb=\"The ideal class group $\\operatorname{Cl}(K)$ is the group of fractional ideals modulo the principal ones. It is finite. For an imaginary quadratic field a class is the shape of a lattice in the plane.\">the ideal class group</a> of an imaginary quadratic field. Fix a fundamental discriminant $D < 0$ and let $K = \\mathbb{Q}(\\sqrt{D})$. The ring of integers $\\mathcal{O}_K$ is $\\mathbb{Z}[\\tfrac{1+\\sqrt{D}}{2}]$ if $D \\equiv 1 \\pmod{4}$, and $\\mathbb{Z}[\\sqrt{D}]$ otherwise.</p>\n\n<p><strong>The bijection.</strong> To a primitive form $(a,b,c)$ of discriminant $D$, associate the $\\mathcal{O}_K$-ideal\n$$ \\mathfrak{a} = a\\mathbb{Z} + \\frac{-b+\\sqrt{D}}{2}\\mathbb{Z}. $$\nThis construction sends proper equivalence classes of forms to ideal classes, and the Dirichlet composition corresponds exactly to ideal multiplication. The result is a canonical group isomorphism:\n$$ \\mathrm{Cl}(D) \\xrightarrow{\\;\\sim\\;} \\mathrm{Cl}(K). $$</p>\n\n<p>Under this isomorphism, the principal genus corresponds to the <em>principal genus of ideals</em> — ideals in the principal genus are exactly those whose ideal class lies in the kernel of all genus characters, which equals $\\mathrm{Cl}(K)^2$, the subgroup of squares.</p>\n\n"
+          "html": "<section id=\"ideals-vs-forms\">\n<h2>5. Which form gets the prime?</h2>\n<p>Let $D\\lt0$ be the discriminant of the <a href=\"./algebraic-number-theory.html#ramification\">number field</a> $K=\\mathbb Q(\\sqrt D)$ and $\\mathcal O$ its ring of integers. The form $(a,b,c)$ gives the ideal <p style=\"text-align:center\">$\\displaystyle I=\\mathbb Z\\,a+\\mathbb Z\\,\\frac{-b+\\sqrt D}2\\ \\subset\\mathcal O .$</p> The norm of an element $xa-y\\frac{-b+\\sqrt D}2$ of $I$ is $a\\cdot(ax^2+bxy+cy^2)$. So the form is the norm on $I$, divided by the norm $a$ of the ideal.</p>\n<div class=\"ok\"><strong>Theorem.</strong> This gives an isomorphism from the form class group $C(D)$ to the <a href=\"./algebraic-number-theory.html#units\">class group</a> of $K$. The composition of forms becomes the multiplication of ideals, and the principal form becomes the class of the principal ideals.</div>\n<p>Now let $p$ be a prime that does not divide $D$. Some form of the discriminant $D$ represents $p$ if and only if $D$ is a square modulo $4p$. For odd $p$ this means $\\left(\\frac Dp\\right)=1$. In this case $p$ is the product of two prime ideals of norm $p$, and their classes tell us which form it is. For $D=-23$ there are three classes in one genus, so no congruence can decide. But there is another rule.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Primes represented by the principal form</h3>\n<p>An odd prime $p$ not dividing $D$ is represented by the principal form of discriminant $D$ if and only if the prime ideal $\\mathfrak{p}$ above $p$ in $\\mathcal{O}_K$ is a principal ideal. By class field theory, this happens if and only if $p$ splits completely in the <em>Hilbert class field</em> $H/K$ — the maximal unramified abelian extension of $K$, which has degree $[H:K] = h(D)$. The primes represented by the principal form are exactly those in a specific set of congruence classes modulo $|D|$, determined by a product of Legendre symbols. This is the final link back to quadratic residues:</p>\n\n<div class=\"ok\">A prime $p$ (with $p \\nmid D$) is represented by the principal form $\\Leftrightarrow$ $\\left(\\frac{D}{p}\\right) = 1$ (splits in $K$) <em>and</em> $p$'s Frobenius in $\\Gal(H/K)$ is trivial — equivalently, $p$ splits completely in the Hilbert class field.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "genus-planes",
           "params": {
-            "widgetId": "w-splits",
-            "title": "Which primes are represented?",
-            "hint": "by the principal form of given discriminant",
-            "bodyScript": "  const discs=[-3,-4,-7,-8,-11,-23,-47];\n  const sel=$('#split-sel');\n  for(const d of discs){ const o=document.createElement('option'); o.value=d; o.textContent=`D=${d} (h=${reducedForms(d).length})`; sel.appendChild(o); }\n  sel.value='-23';\n  const out=$('#split-out'), svg=$('#split-svg');\n\n  function sieveRep(D, limit){\n    /* Find which primes p<=limit are represented by the principal form.\n       Principal form for D<0: if D≡0 mod 4 → (1,0,-D/4); if D≡1 mod 4 → (1,1,(1-D)/4).\n       We brute-force: check if p = f(x,y) for any small x,y. */\n    let a,b,c;\n    if(D%4===0){ a=1; b=0; c=-D/4; }\n    else { a=1; b=1; c=(1-D)/4; }\n    const primes=[];\n    for(let p=2;p<=limit;p++){\n      if(!isPrime(p)) continue;\n      if(D%p===0) continue;\n      let found=false;\n      outer: for(let x=0;x<=p;x++) for(let y=0;y<=p;y++){\n        if(a*x*x+b*x*y+c*y*y===p){ found=true; break outer; }\n      }\n      primes.push({p, rep:found});\n    }\n    return primes;\n  }\n\n  function render(){\n    const D=parseInt(sel.value);\n    const primes=sieveRep(D,100);\n    const yes=primes.filter(x=>x.rep).map(x=>x.p);\n    const no=primes.filter(x=>!x.rep).map(x=>x.p).slice(0,18);\n    out.textContent=`Principal form of D=${D}:\\nRepresented primes (≤100): ${yes.join(', ')}\\nNot represented (first 18): ${no.join(', ')}`;\n\n    svg.innerHTML='';\n    const W=460, pad=10, step=Math.min(18,(W-2*pad)/primes.length);\n    primes.slice(0,Math.floor((W-2*pad)/step)).forEach(({p,rep},i)=>{\n      const x=pad+i*step+step/2;\n      const col=rep?'var(--yellow)':'var(--panel2)';\n      const bc=rep?'var(--yellow)':'var(--mute)';\n      svg.appendChild(SVG('rect',{x:pad+i*step,y:20,width:step-2,height:60,\n        fill:col,rx:3,opacity:rep?'0.25':'0.12',stroke:bc,'stroke-width':'0.5'}));\n      const t=SVG('text',{x,y:55,'text-anchor':'middle','font-size':9,fill:rep?'var(--yellow)':'var(--mute)'});\n      t.textContent=String(p); svg.appendChild(t);\n    });\n    const leg=SVG('text',{x:8,y:14,'font-size':9,fill:'var(--mute)'});\n    leg.textContent='yellow = represented by principal form'; svg.appendChild(leg);\n  }\n  sel.addEventListener('change',render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"split-sel\">$D$:</label>\n    <select id=\"split-sel\"></select>\n  </div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"split-out\" style=\"margin-top:.5rem\"></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<svg id=\"split-svg\" viewBox=\"0 0 460 110\" style=\"height:110px;margin-top:.4rem\"><title>Which primes are represented?</title></svg>"
-              }
-            ]
+            "widgetId": "w-gn-primes",
+            "title": "Which form gets the prime?",
+            "hint": "tap a prime; green: $p=x^2+xy+6y^2$; blue: $p=2x^2+xy+3y^2$; orange: $23$, which divides $D$; the last line counts the roots of $x^3-x-1$ modulo $p$",
+            "figure": "primes"
           }
         },
         {
@@ -335,16 +299,16 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-splits"
+          "type": "raw",
+          "html": "<p>So $p\\ne23$ has the form $x^2+xy+6y^2$ if and only if $x^3-x-1$ has three roots modulo $p$. The reason is <a href=\"./class-field-theory.html#hcf\">class field theory</a>. There is a largest extension $H$ of $K$ that is unramified and has a commutative Galois group. It is the <strong>Hilbert class field</strong>, and its Galois group over $K$ is the class group of $K$. The principal form represents $p$ if and only if $p$ splits completely in $H$. For $D=-23$ the field $H$ is made from $K$ by adding the roots of $x^3-x-1$.</p>\n<p>The genera appear here too. The largest part of $H$ that has a commutative Galois group over $\\mathbb Q$ is the <strong>genus field</strong>. Its Galois group over $K$ is $C(D)/C(D)^2$. It is contained in a field $\\mathbb Q(e^{2\\pi i/|D|})$, and this is why congruences can see it. The rest of $H$ cannot be seen by congruences. For $D=-20$ the genus field is all of $H=\\mathbb Q(\\sqrt{-5},i)$.</p>\n<p>How often does each form represent a prime? By the <a href=\"./frobenius-and-reciprocity.html#chebotarev\">theorem of Chebotarev</a> the principal form gets $\\frac1{2h}$ of all primes. For $D=-23$ this is one prime out of six. The page on <a href=\"./complex-multiplication.html\">complex multiplication</a> shows how to find a polynomial for $H$ for each $D$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Class field theory in miniature</h3>\n<p>The isomorphism $\\mathrm{Cl}(D) \\cong \\Gal(H/K)$ (Artin isomorphism restricted to $K$) makes the Hilbert class field $H$ the \"universal\" field where every ideal class becomes principal. Gauss's genus theory then says: there is an intermediate field $K \\subset K^{\\mathrm{gen}} \\subset H$ such that\n$$ \\Gal(K^{\\mathrm{gen}}/K) \\cong \\mathrm{Cl}(D)/\\mathrm{Cl}(D)^2 \\cong (\\mathbb{Z}/2\\mathbb{Z})^{t-1}. $$\nThis field $K^{\\mathrm{gen}}$ is the <em>genus field</em>, an explicitly constructible abelian extension of $K$. Gauss's genus theory is thus a concrete preview of the main theorem of class field theory, proved over a century later.</p>\n\n<div class=\"note\">The full class field theory proof of $\\mathrm{Cl}(D) \\cong \\mathrm{Cl}(K)$ uses the fact that every fractional ideal of $\\mathcal{O}_K$ can be written in the form above, plus that two such ideals are in the same class iff the corresponding forms are properly equivalent. The key identity linking norms of ideals to values of forms is $N(\\mathfrak{a}) = a$, where $a$ is the leading coefficient.</div>\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#ramification\">Ideal factorization and ramification</a></li>\n    <li><a href=\"./class-field-theory.html#hcf\">Hilbert class field</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-number-theory.html#units\">Class group and units</a></li>\n    <li><a href=\"./class-field-theory.html#hcf\">Hilbert class field</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -353,7 +317,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

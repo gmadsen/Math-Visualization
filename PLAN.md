@@ -106,6 +106,6 @@ The owner declined history-based review scheduling. Do not suggest hard or exper
 
 - 263 topics, 1952 concepts, 34 capstones
 - 1994 widgets, 100% registry-driven.
-- Quiz tiers: v1 = 5857, hard = 2863, expert = 13
+- Quiz tiers: v1 = 5857, hard = 2858, expert = 13
 - Control theory & optimization (section 12) has 10 topics.
 - Roughly 39 per-widget verbatim slugs remain.

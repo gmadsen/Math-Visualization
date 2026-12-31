@@ -1586,6 +1586,15 @@ const PAGES = [
     quiz: 'hasse-bound-angle',
   },
   {
+    // Quadratic forms, on the teaching patterns.
+    page: 'quadratic-forms-genus-theory.html',
+    interact: [
+      { widget: 'w-gn-table', range: '#gn-d' },
+      { widget: 'w-gn-genus', range: '#gn-g' },
+    ],
+    quiz: 'binary-forms-basics',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

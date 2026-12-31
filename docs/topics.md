@@ -154,7 +154,7 @@
 - [Differential Galois theory](https://gmadsen.github.io/Math-Visualization/differential-galois-theory.html) — differential fields, Picard–Vessiot fields and their groups, Liouvillian solutions, Liouville’s theorem on integrals, Chebyshev’s rule, monodromy and Schwarz’s triangles, p-curvature
 - [Quadratic reciprocity](https://gmadsen.github.io/Math-Visualization/quadratic-reciprocity.html) — Legendre symbols and reciprocity law
 - [Additive number theory](https://gmadsen.github.io/Math-Visualization/additive-number-theory.html) — Sumsets, sums of two, three and four squares, Waring's problem, the circle method, Bernoulli numbers and Euler–Maclaurin
-- [Quadratic forms & genus theory](https://gmadsen.github.io/Math-Visualization/quadratic-forms-genus-theory.html) — binary forms, genus classes, representation of primes
+- [Quadratic forms & genus theory](https://gmadsen.github.io/Math-Visualization/quadratic-forms-genus-theory.html) — lattices and reduced forms, the class number, composition of forms, genera and remainders, ideals and the Hilbert class field
 - [Algebraic number theory](https://gmadsen.github.io/Math-Visualization/algebraic-number-theory.html) — rings of integers, class groups, Minkowski
 - [Geometry of numbers](https://gmadsen.github.io/Math-Visualization/geometry-of-numbers.html) — lattices and their bases, Minkowski's convex body theorem, sums of two squares, successive minima, LLL, dense lattice packings, covering radius and dual lattice, the space of lattices, and what is open in 2026
 - [p-adic numbers](https://gmadsen.github.io/Math-Visualization/p-adic-numbers.html) — inverse limits, Hensel lifting, p-adic metrics
