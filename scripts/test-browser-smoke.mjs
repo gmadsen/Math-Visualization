@@ -604,6 +604,23 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
+    // Special relativity. Plane figures of js/figures/spacetime-planes.mjs: events and velocities to drag, sliders, buttons.
+    page: 'special-relativity.html',
+    interact: [
+      { widget: 'w-sr-flash', range: '#fl-v' },
+      { widget: 'w-sr-boost', drag: '#w-sr-boost-board [data-key="P"]', by: [0, -40] },
+      { widget: 'w-sr-speeds', range: '#sp-u' },
+      { widget: 'w-sr-interval', range: '#in-v' },
+      { widget: 'w-sr-turn', drag: '#w-sr-turn-board [data-key="v"]', by: [0, -38] },
+      { widget: 'w-sr-twins', drag: '#w-sr-twins-board [data-key="z"]', by: [24, 0] },
+      { widget: 'w-sr-rod', click: '#ro-k [data-v="rod"]' },
+      { widget: 'w-sr-mass', drag: '#w-sr-mass-board [data-key="p"]', by: [-32, 0] },
+      { widget: 'w-sr-order', range: '#or-v' },
+      { widget: 'w-sr-message', range: '#me-v' },
+    ],
+    quiz: 'sr-postulates',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
