@@ -590,21 +590,18 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
-    // Special relativity. Plane figures of js/figures/spacetime-planes.mjs: events and velocities to drag, sliders, buttons.
-    page: 'special-relativity.html',
+    // Sheaves. Plane figures of js/figures/sheaf-planes.mjs: points to drag, tapped cells, buttons.
+    page: 'sheaves.html',
     interact: [
-      { widget: 'w-sr-flash', range: '#fl-v' },
-      { widget: 'w-sr-boost', drag: '#w-sr-boost-board [data-key="P"]', by: [0, -40] },
-      { widget: 'w-sr-speeds', range: '#sp-u' },
-      { widget: 'w-sr-interval', range: '#in-v' },
-      { widget: 'w-sr-turn', drag: '#w-sr-turn-board [data-key="v"]', by: [0, -38] },
-      { widget: 'w-sr-twins', drag: '#w-sr-twins-board [data-key="z"]', by: [24, 0] },
-      { widget: 'w-sr-rod', click: '#ro-k [data-v="rod"]' },
-      { widget: 'w-sr-mass', drag: '#w-sr-mass-board [data-key="p"]', by: [-32, 0] },
-      { widget: 'w-sr-order', range: '#or-v' },
-      { widget: 'w-sr-message', range: '#me-v' },
+      { widget: 'w-sv-glue', drag: '#w-sv-glue-board [data-key="s2"]', by: [0, 60] },
+      { widget: 'w-sv-two', click: '#w-sv-two-board [data-key="m10"]' },
+      { widget: 'w-sv-germs', drag: '#w-sv-germs-board [data-key="x"]', by: [70, 0] },
+      { widget: 'w-sv-lift', click: '#li-c [data-v="true"]' },
+      { widget: 'w-sv-parts', click: '#w-sv-parts-board [data-key="u5"]' },
+      { widget: 'w-sv-units', click: '#un-r [data-v="0.25"]' },
+      { widget: 'w-sv-tilde', click: '#w-sv-tilde-board [data-key="k3"]' },
     ],
-    quiz: 'sr-postulates',
+    quiz: 'presheaf-sheaf-axioms',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
