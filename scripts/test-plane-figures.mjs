@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
+import { FIGURES as SPACETIME, answer as answerBack, boost as lorentzBoost, both as addSpeeds, chain as boostChain, energy as shellEnergy, gamma as lorentzFactor, hits as lampHits, mass as pairMass, places as rodPlaces, push as boostMatrix, square as intervalOf, times as matrixTimes, years as twinYears } from '../js/figures/spacetime-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -29,7 +30,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'spacetime-planes': SPACETIME, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -57,6 +58,24 @@ test('a handle keeps to its grid, its line and its allowed places, and pixels le
   assert.deepEqual(z, [-0.5, 0]);
   drawn.handles.get('z').by([1, 0]);
   assert.deepEqual(z, [0, 0]);
+});
+
+test('special relativity: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The arrivals of the light are at the ends of the carriage, and the lamp at a = v makes them simultaneous.
+  for (const [a, v] of [[0, 0.3], [0.5, 0.5], [-0.4, 0.2]]) { const [r, l] = lampHits(a, v); near(a + r, 1 + v * r); near(a - l, -1 + v * l); } near(...lampHits(0.6, 0.6));
+  for (const v of [-0.8, 0.3, 0.6]) for (const z of [[2, 1], [1, 2], [-3, 5]]) { near(intervalOf(lorentzBoost(v, z)), intervalOf(z)); const back = lorentzBoost(-v, lorentzBoost(v, z)); near(back[0], z[0]); near(back[1], z[1]); }
+  for (const [u, v] of [[0.5, 0.5], [0.3, 0.8]]) { const a = lorentzBoost(u, lorentzBoost(v, [2, 1])), b = lorentzBoost(addSpeeds(u, v), [2, 1]); near(a[0], b[0]); near(a[1], b[1]); }
+  // The matrices preserve the form diag(−1, 1, 1); two boosts at a right angle leave the known angle; the order does not change the speed.
+  const eta = [[-1, 0, 0], [0, 1, 0], [0, 0, 1]], flip = (A) => A[0].map((_, j) => A.map((r) => r[j]));
+  for (const w of [[0.6, 0], [0.2, -0.8]]) matrixTimes(flip(boostMatrix(w)), matrixTimes(eta, boostMatrix(w))).forEach((r, i) => r.forEach((x, j) => near(x, eta[i][j])));
+  for (const [a, b] of [[0.6, 0.8], [0.2, 0.4]]) { const g = lorentzFactor(a), h = lorentzFactor(b), { w, turn } = boostChain([a, 0], [0, b]), o = boostChain([0, b], [a, 0]).w; near(Math.cos(turn), (g + h) / (1 + g * h)); near(Math.hypot(...w), Math.hypot(...o)); } near(boostChain([0.2, 0.4], [-0.4, -0.8]).turn, 0);
+  near(twinYears([3, 5]), 8); near(twinYears([0, 4]), 10);
+  // The events "left end enters" and "right end leaves" have the same coordinates after a boost.
+  { const v = 0.8, g = lorentzFactor(v), P = rodPlaces('ground', v, 0); near(P.rod[1] - P.rod[0], 5 / g); near(rodPlaces('rod', v, 0).shed[1], 1.5 / g); const enter = (from, sign) => { let lo = -20, hi = 20; const f = (t) => { const { shed, rod } = rodPlaces(from, v, t); return sign < 0 ? rod[0] - shed[0] : rod[1] - shed[1]; }; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; } return lo; }; for (const s of [-1, 1]) { const t = enter('ground', s), z = lorentzBoost(v, [s * 1.5, t]); near(z[1], enter('rod', s), 1e-6); near(z[0], s * 2.5, 1e-6); } }
+  near(pairMass(0.75, -0.75), 2.5); near(pairMass(1, 1), 2); near(shellEnergy(0.75), 1.25);
+  // The answer has the speed −u in the frame of the friend.
+  for (const [u, v] of [[2, 0.8], [3, 0.8], [1, 0.4]]) { const { at, back } = answerBack(u, v), p = lorentzBoost(v, at), q = lorentzBoost(v, [0, back]); near(at[0], u * at[1]); near(at[0], 1 + v * at[1]); near((q[0] - p[0]) / (q[1] - p[1]), -u, 1e-6); } near(answerBack(2, 0.8).back, 0); assert.ok(answerBack(3, 0.8).back < 0);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
