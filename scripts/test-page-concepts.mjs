@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
-import { linkedConceptIds, pageConcepts } from './lib/page-concepts.mjs';
+import { graphWithoutBlurbs, linkedConceptIds, pageConcepts } from './lib/page-concepts.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...p) => readFileSync(join(repoRoot, ...p), 'utf8');
@@ -66,4 +66,27 @@ test('every topic page draws the same lineage from its own file as from the whol
     for (const id of linkedConceptIds(read('content', `${slug}.json`))) assert.ok(known.has(id), `${slug}: linked concept ${id} missing`);
   }
   assert.ok(drawn > slugs.length / 2, `only ${drawn} pages drew a lineage; the comparison compared nothing`);
+});
+
+test('the graph is written without blurbs, and its two files together give back every concept', () => {
+  const { graph, blurbs } = graphWithoutBlurbs(topics);
+  assert.deepEqual(graph.far.concepts[1], { id: 'f2', title: 'F2', anchor: 's-f2', prereqs: ['f1'] });
+  assert.equal(topics.far.concepts[1].blurb, 'left out', 'the source is not changed');
+  assert.equal(blurbs.f2, 'left out');
+  const window = {};
+  new Function('window', read('concepts', 'bundle.js'))(window);
+  const built = window.__MVConcepts;
+  for (const t of Object.values(built.topics)) for (const x of t.concepts) assert.ok(!('blurb' in x), `${x.id}: blurb in bundle.js`);
+  new Function('window', read('concepts', 'blurbs.js'))(window);
+  for (const slug of built.index.topics) {
+    assert.deepEqual(built.topics[slug].concepts, JSON.parse(read('concepts', `${slug}.json`)).concepts.map((x) => ({ ...x, blurb: x.blurb || '' })), slug);
+  }
+});
+
+test('the pages that show a concept\'s blurb load the blurbs after the graph', () => {
+  for (const page of ['pathway.html', 'mindmap.html']) {
+    const html = read(page);
+    const at = ['bundle', 'blurbs'].map((f) => html.search(new RegExp(`<script[^>]*concepts/${f}\\.js`)));
+    assert.ok(at[0] > 0 && at[1] > at[0], page);
+  }
 });
