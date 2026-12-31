@@ -246,7 +246,7 @@ export const FIGURES = {
   },
   // Moving a point into the tile with z + 1, z − 1 and −1/z.
   tile: {
-    height: 290,
+    height: 290, last: 170,
     desc: 'The half-plane with the tile above the unit circle between −1/2 and 1/2. Buttons move the yellow point by z + 1, z − 1 or −1/z.',
     draw(fig) {
       const H = half(fig, 145, 130, 33, 4, 4.5), LOW = act([0, -1, 1, 0], act([1, -2, 0, 1], [0.3, 1.2])), HIGH = /** @type {Pt} */ ([0, 2]), GEN = /** @type {Record<string, number[]>} */ ({ S: [0, -1, 1, 0], T: [1, 1, 0, 1], U: [1, -1, 0, 1] }); let from = LOW, z = LOW, steps = 0, stop = false; const change = () => { goals.update(); draw(); };
