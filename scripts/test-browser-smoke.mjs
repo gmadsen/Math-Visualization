@@ -1742,6 +1742,35 @@ function proofStep(shown, step = 3) {
 // rendered KaTeX on the page.
 const META_PAGES = [
   {
+    // Themes: titles in full with their maths set, and the address, the open theme and the focus kept together.
+    page: 'tags.html',
+    check: async (page) => {
+      const state = () => page.evaluate(() => ({ hash: location.hash, open: document.querySelector('.tag-detail.shown #td-title')?.textContent || '',
+        pressed: [...document.querySelectorAll('.tag-card[aria-pressed="true"]')].map((c) => c.dataset.tag).join(), focus: document.activeElement.id || document.activeElement.dataset.tag || '' }));
+      const settles = async (want, when) => {
+        for (let i = 0; i < 30 && JSON.stringify(await state()) !== JSON.stringify(want); i++) await page.waitForTimeout(100);
+        assert(JSON.stringify(await state()) === JSON.stringify(want), `${when}: ${JSON.stringify(await state())}`);
+      };
+      const overview = { hash: '', open: '', pressed: '', focus: 'duality' };
+      const duality = { hash: '#duality', open: 'Duality', pressed: 'duality', focus: 'td-title' };
+      await page.locator('.tag-card[data-tag="duality"]').focus();
+      await page.keyboard.press('Enter');
+      await settles(duality, 'Enter on a theme');
+      const bad = await page.locator('.td-list .ttl').evaluateAll((ts) => ts.filter((t) => t.scrollWidth > t.clientWidth + 1 || /\$/.test(t.innerText)).map((t) => t.innerText));
+      assert(!bad.length, `cut off or with raw TeX: ${bad.slice(0, 3).join('; ')}`);
+      await page.keyboard.press('Escape');
+      await settles(overview, 'Escape');
+      await page.goForward();
+      await settles(duality, 'Forward');
+      await page.locator('.tag-card[data-tag="compactness"]').click();
+      await settles({ hash: '#compactness', open: 'Compactness', pressed: 'compactness', focus: 'td-title' }, 'another theme');
+      await page.goBack();
+      await settles(duality, 'Back');
+      await page.goBack();
+      await settles(overview, 'Back to the overview');
+    },
+  },
+  {
     // The history page: one breakthrough shown by the timeline, the globe and
     // the text together; true scale; search; a chapter with its globe; lineages.
     page: 'history.html',
