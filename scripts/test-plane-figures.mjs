@@ -16,6 +16,7 @@ import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, s
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { BUMPS, DECAY, FIGURES as HARMONIC, PERIODIC, SPREAD, erf, heat as warmth, overlap, peak, theta as thetaSums, tops, values as characterValues } from '../js/figures/harmonic-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { FIGURES as SURFACES, CHANGES, angle, corner, exists, follow, glued, hurwitz, missing, nearest, sheet } from '../js/figures/riemann-planes-scene.mjs';
@@ -29,7 +30,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'harmonic-planes': HARMONIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -417,3 +418,22 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Harmonic analysis: partial sums, transforms, convolutions, spreads, Poisson, heat and characters', () => {
+  const integral = (/** @type {(x: number) => number} */ f, /** @type {number} */ a, /** @type {number} */ b, n = 4000) => { let s = 0; for (let i = 0; i < n; i++) s += f(a + ((i + 0.5) * (b - a)) / n); return (s * (b - a)) / n; };
+  // The first maximum of the sum near the jump, and its height above 2/π times the sine integral of π.
+  for (let m = 1; m < 13; m++) { const { x, y } = peak(m), at = (/** @type {number} */ u) => PERIODIC.jump.sum(u, m); assert.ok(y >= at(x - 1e-4) && y >= at(x + 1e-4) && y > 1.1789); for (let i = 1; i < 20; i++) assert.ok(at((x * i) / 20) < y); }
+  // The transforms by integration, and the rule for a convolution.
+  for (const B of Object.values(BUMPS)) for (const a of [0.5, 1, 1.5]) for (const s of [0, 0.25, 1, 2.5]) assert.ok(Math.abs(B.hat(s, a) - integral((x) => B.f(x, a) * Math.cos(2 * Math.PI * s * x), -a, a)) < 1e-3);
+  for (const x of [-1.5, 0, 0.5, 2]) assert.ok(Math.abs(overlap(x, 1, 3) - integral((y) => +(Math.abs(y) <= 0.5) * +(Math.abs(x - y) <= 1.5), -3, 3)) < 5e-3);
+  assert.ok(Math.abs(DECAY.corner.hat(0.7) - integral((x) => 2 * Math.exp(-2 * Math.PI * x) * Math.cos(1.4 * Math.PI * x), 0, 6)) < 1e-4);
+  // The spreads by integration; the product is never below 1/4π.
+  for (const F of Object.values(SPREAD)) { const n = integral((x) => F.f(x) ** 2, -8, 8), d = Math.sqrt(integral((x) => x * x * F.f(x) ** 2, -8, 8) / n); assert.ok(Math.abs(d - F.dx) < 1e-3); assert.ok(4 * Math.PI * F.dx * F.ds > 1 - 1e-9); }
+  for (const k of ['gauss', 'wave']) { const F = SPREAD[k], n = integral((x) => F.hat(x) ** 2, -8, 8); assert.ok(Math.abs(Math.sqrt(integral((x) => x * x * F.hat(x) ** 2, -8, 8) / n) - F.ds) < 1e-3); }
+  assert.ok(Math.abs(SPREAD.tent.ds ** 2 - integral((x) => 1, -1, 1) / (4 * Math.PI ** 2) / integral((x) => SPREAD.tent.f(x) ** 2, -1, 1)) < 1e-4);
+  for (const t of [0.25, 0.5, 1, 2, 4]) { const [a, b] = thetaSums(t); assert.ok(Math.abs(a - b) < 1e-12); }
+  assert.ok(Math.abs(erf(1) - 0.8427007929) < 1e-9 && Math.abs(erf(3) - 0.9999779095) < 1e-9 && Math.abs(erf(2.5) - erf(2.5000001)) < 1e-7);
+  // Heat: the total stays 2, the temperature is positive everywhere, and two hills become one.
+  for (const k of ['one', 'two']) for (const t of [0.125, 1, 2]) { assert.ok(Math.abs(integral((x) => warmth(k, x, t), -20, 20) - 2) < 1e-6); assert.ok(warmth(k, 4, t) > 0); } assert.deepEqual([tops('one', 1), tops('two', 0.125), tops('two', 2)], [1, 2, 1]); assert.ok(warmth('one', 0, 1) > 0.5 && warmth('one', 0, 1.125) < 0.5);
+  for (let n = 2; n < 9; n++) for (let k = 0; k < n; k++) { let s = 0; for (let j = 0; j < n; j++) s += Math.cos((2 * Math.PI * j * k) / n); assert.ok(Math.abs(s - (k ? 0 : n)) < 1e-9); assert.equal(n % characterValues(n, k).length, 0); }
+});

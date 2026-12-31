@@ -590,6 +590,21 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
+    // Harmonic analysis, on the teaching patterns.
+    page: 'harmonic-analysis-fourier.html',
+    interact: [
+      { widget: 'w-ha-series', range: '#se-m' },
+      { widget: 'w-ha-transform', drag: '#w-ha-transform-board [data-key="s"]', by: [42, 0] },
+      { widget: 'w-ha-convolution', drag: '#w-ha-convolution-board [data-key="x"]', by: [32, 0] },
+      { widget: 'w-ha-decay', range: '#de-k' },
+      { widget: 'w-ha-spread', click: '#sp-k [data-v="wave"]' },
+      { widget: 'w-ha-poisson', range: '#po-t' },
+      { widget: 'w-ha-heat', range: '#he-t' },
+      { widget: 'w-ha-characters', range: '#ch-k' },
+    ],
+    quiz: 'fourier-series-circle',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [

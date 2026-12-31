@@ -15,7 +15,7 @@
         "duality",
         "completion"
       ],
-      "blurb": "On $\\mathbb{T} = \\mathbb{R}/\\mathbb{Z}$, the exponentials $e_n(x) = e^{2\\pi i n x}$ form an orthonormal Hilbert basis of $L^2(\\mathbb{T})$. Parseval / Plancherel turns the integral $\\int|f|^2$ into the sum $\\sum|\\hat f(n)|^2$, and pointwise convergence is the deeper Carleson question."
+      "blurb": "The functions $e^{2\\pi inx}$ form an orthonormal basis of $L^2(\\mathbb T)$. So each square-integrable periodic function is a sum of waves in the mean square, and $\\int|f|^2=\\sum|\\hat f(n)|^2$. Near a jump the partial sums keep a peak."
     },
     {
       "id": "fourier-transform-real-line",
@@ -29,7 +29,7 @@
       "tags": [
         "duality"
       ],
-      "blurb": "$\\hat f(\\xi) = \\int f(x) e^{-2\\pi i \\xi x}\\,dx$ for $f\\in L^1(\\mathbb{R})$, with Riemann–Lebesgue $\\hat f\\in C_0$. Inversion $f(x) = \\int \\hat f(\\xi) e^{2\\pi i \\xi x}\\,d\\xi$ holds under regularity, and Plancherel extends the transform to a unitary on $L^2$."
+      "blurb": "$\\hat f(s)=\\int f(x)\\,e^{-2\\pi isx}\\,dx$ for an integrable $f$. The transform is continuous and goes to $0$. If it is integrable too, one gets $f$ back from it. It extends to a unitary map of $L^2(\\mathbb R)$."
     },
     {
       "id": "convolution-theorem",
@@ -41,7 +41,7 @@
       "tags": [
         "functoriality"
       ],
-      "blurb": "The convolution $(f*g)(x) = \\int f(y)g(x-y)\\,dy$ commutes with the Fourier transform: $\\widehat{f*g} = \\hat f\\,\\hat g$. Translation, modulation, and dilation each have clean Fourier shadows; approximate identities recover pointwise convergence."
+      "blurb": "The convolution $(f*g)(x)=\\int f(y)\\,g(x-y)\\,dy$ is a moving mean value. The Fourier transform turns it into a product, $\\widehat{f*g}=\\hat f\\,\\hat g$, and it turns a derivative into the factor $2\\pi is$."
     },
     {
       "id": "schwartz-space-distributions",
@@ -55,7 +55,7 @@
         "duality",
         "completion"
       ],
-      "blurb": "Smooth rapidly-decreasing functions $\\mathcal{S}(\\mathbb{R}^n)$ form a Fréchet algebra closed under $\\hat{}$. The dual $\\mathcal{S}'$ — tempered distributions — extends $\\hat{}$ to objects like $\\delta$, $1$, the principal value $\\mathrm{p.v.}\\,1/x$, and polynomials, which have no $L^1$ Fourier transform."
+      "blurb": "The smoother $f$ is, the faster $\\hat f$ decays. The Schwartz space of smooth functions with fast decay is sent to itself. By duality one gets transforms of tempered distributions, for example $\\hat\\delta_0=1$ and $\\hat1=\\delta_0$."
     },
     {
       "id": "uncertainty-principle",
@@ -65,7 +65,7 @@
         "fourier-transform-real-line",
         "schwartz-space-distributions"
       ],
-      "blurb": "$\\|x f\\|_2\\,\\|\\xi\\hat f\\|_2 \\ge \\|f\\|_2^2/(4\\pi)$, with equality only for Gaussians. Localization in space and frequency are quantitatively incompatible — a hard constraint behind Plancherel theorems on locally compact abelian groups.",
+      "blurb": "If $\\int|f|^2=1$, the spreads satisfy $\\Delta x\\cdot\\Delta s\\ge\\frac1{4\\pi}$. So $f$ and $\\hat f$ cannot both be narrow. Only the functions $c\\,e^{-bx^2}$, moved in $x$ and $s$, reach the bound.",
       "tags": [
         "duality"
       ]
@@ -82,7 +82,7 @@
       "tags": [
         "duality"
       ],
-      "blurb": "$\\sum_{n\\in\\mathbb{Z}} f(n) = \\sum_{n\\in\\mathbb{Z}} \\hat f(n)$ for Schwartz $f$. Specializing to a Gaussian gives the modular transformation of Jacobi's theta function — the analytic continuation of $\\zeta(s)$ rests on this identity."
+      "blurb": "$\\sum_nf(n)=\\sum_k\\hat f(k)$ for each Schwartz function. For $f=e^{-\\pi tx^2}$ this is the formula $\\vartheta(1/t)=\\sqrt t\\,\\vartheta(t)$, which leads to modular forms and to the zeta function."
     },
     {
       "id": "heat-kernel-gaussian",
@@ -92,7 +92,7 @@
         "fourier-transform-real-line",
         "convolution-theorem"
       ],
-      "blurb": "$\\widehat{e^{-\\pi x^2}} = e^{-\\pi \\xi^2}$: the Gaussian is its own Fourier transform. Convolution with the heat kernel $K_t(x) = (4\\pi t)^{-1/2}e^{-x^2/4t}$ solves $\\partial_t u = \\partial_x^2 u$, and on the Fourier side this is multiplication by $e^{-4\\pi^2 t \\xi^2}$.",
+      "blurb": "$e^{-\\pi x^2}$ is its own Fourier transform. The solution of the heat equation is the convolution of the start with $K_t(x)=\\frac1{\\sqrt{4\\pi t}}e^{-x^2/4t}$. The wave with the frequency $s$ gets the factor $e^{-4\\pi^2s^2t}$.",
       "tags": [
         "duality"
       ]
@@ -109,7 +109,7 @@
         "duality",
         "group-action"
       ],
-      "blurb": "Every locally compact abelian group $G$ has a dual group $\\widehat G$ of continuous characters, and the Fourier transform is a unitary $L^2(G) \\to L^2(\\widehat G)$. The cases $G = \\mathbb{T}$ (dual $\\mathbb{Z}$), $G = \\mathbb{R}$ (self-dual), $G = \\mathbb{Z}/N$ (self-dual finite) are the same theorem in three keys."
+      "blurb": "The characters of a locally compact commutative group $G$ form the dual group $\\hat G$, and the dual of $\\hat G$ is $G$ again. Fourier series, the transform on $\\mathbb R$ and the discrete transform are the cases $\\mathbb T$, $\\mathbb R$ and $\\mathbb Z/n$."
     }
   ]
 }
