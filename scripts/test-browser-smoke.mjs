@@ -749,6 +749,21 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Probability. The figure module js/figures/risk-charts.mjs: risk curves, the region of risks, a pull to 0, a sequential test.
+    page: 'statistical-decision-theory.html',
+    interact: [
+      { widget: 'w-coin', keys: '#w-coin-a', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-rules', keys: '#w-rules-w', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-constant', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-constant', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-shrink', keys: '#w-shrink-c', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-stop', keys: '#w-stop-u', press: Array(4).fill('ArrowRight'), verify: goalState('open') },
+      { widget: 'w-stop', keys: '#w-stop-l', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-coin#1 met', 'goal w-rules#1 met', 'prediction w-constant#2 correct', 'goal w-shrink#1 met', 'goal w-stop#1 met'],
+    quiz: 'dec-risk',
+  },
+  {
     // Analysis. The figure module js/figures/haar-charts.mjs: dx/x, left and right translates, a transform, borders of sets.
     page: 'locally-compact-groups.html',
     interact: [
@@ -2277,6 +2292,7 @@ const PHONE_PAGES = [
   { page: 'symbolic-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-code', 'x']], 'w-code') },
   { page: 'universal-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-glue', 'v']], 'w-glue') },
   { page: 'locally-compact-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-scale', 'q']], 'w-scale') },
+  { page: 'statistical-decision-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
