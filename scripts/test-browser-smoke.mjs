@@ -644,6 +644,20 @@ const PAGES = [
     quiz: 'etale-morphism',
   },
   {
+    // Information theory, on the teaching patterns.
+    page: 'information-theory.html',
+    interact: [
+      { widget: 'w-it-lengths', click: '#w-it-lengths-board [data-key="A"]' },
+      { widget: 'w-it-simplex', drag: '#w-it-simplex-board [data-key="q"]', by: [40, 0] },
+      { widget: 'w-it-merge', click: '#w-it-merge-board [data-key="n3"]' },
+      { widget: 'w-it-repeat', click: '#re-n [data-v="5"]' },
+      { widget: 'w-it-distortion', drag: '#w-it-distortion-board [data-key="z"]', by: [-40, 0] },
+      { widget: 'w-it-typical', click: '#ty-n [data-v="200"]' },
+      { widget: 'w-it-fisher', click: '#fi-n [data-v="100"]' },
+    ],
+    quiz: 'it-shannon-entropy',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
