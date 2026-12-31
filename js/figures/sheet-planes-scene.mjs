@@ -160,15 +160,15 @@ export const FIGURES = {
       function draw() {
         S.show(String(p())); showK(); fig.clear(); frame(P, 142, 126); const { roots, type } = M(), Z = /** @type {Pt[]} */ ([[0, 66], [-76, -52], [76, -52]]), c = type === 0 ? 'pink' : 'blue'; if (type === 3) for (const i of [0, 1, 2]) go(P, Z[i], Z[(i + 1) % 3], 24, 'yellow', 2.2); if (type === 2) { go(P, [Z[1][0], Z[1][1] + 9], [Z[2][0], Z[2][1] + 9], 24, 'yellow', 2.2); go(P, [Z[2][0], Z[2][1] - 9], [Z[1][0], Z[1][1] - 9], 24, 'yellow', 2.2); }
         const D = type === 0 ? Math.max(1, roots.length) : 3; for (const i of range(0, D - 1)) { const t = type === 3 ? '?' : type === 2 ? (i ? '?' : String(roots[0])) : String(roots[i]); ring(P, Z[i], 18, { fill: t === '?' ? 'var(--inset)' : paint(c), stroke: paint(c), 'stroke-width': 2 }); P.text(Z[i], t, { ...NUM, fill: t === '?' ? 'var(--ink)' : 'var(--on-accent)' }, 0, 5); }
-        const l = lines(fig, 312); l(48, `${CUBICS[k].t} modulo ${p()}`, BOLD); l(84, roots.length ? `roots in the field: ${roots.join(', ')}` : 'no root in the field', bold('blue')); l(120, ['two roots are equal', 'every root is fixed', 'two roots are swapped', 'the roots go around'][type], bold(type ? 'yellow' : 'pink'));
+        const l = lines(fig, 312); l(48, `${CUBICS[k].t} modulo ${p()}`, BOLD); l(84, roots.length ? `roots in the field: ${roots.join(', ')}` : 'no root in the field', bold('blue')); l(120, ['roots are equal', 'every root is fixed', 'two roots are swapped', 'the roots go around'][type], bold(type ? 'yellow' : 'pink'));
       }
       const start = () => { S.v = 2; k = 'u'; };
       const goals = fig.goals({
         state: () => [p(), k.charCodeAt(0)],
         targets: [
           { goal: 'Take $x^3-2$, and find a prime for which every root is fixed.', setup: start, check: () => (k !== 'u' ? 'take $x^3-2$.' : M().type === 1 || `the field with $${p()}$ elements does not contain three different roots.`), why: 'The first ones are $31$ and $43$. On average this happens for one prime of six, because the group has $6$ elements.' },
-          { goal: 'Take $x^3-x-1$, and find a prime for which two roots are equal.', setup: start, check: () => (k !== 'v' ? 'take $x^3-x-1$.' : M().type === 0 || 'the three roots are different.'), why: 'Only $p=23$. Over all other primes the polynomial gives a cover without a bad point.' },
-          { goal: 'Take $x^3-3x+1$, and find a prime for which two roots are swapped.', setup: start, impossible: true, check: () => (k !== 'w' ? 'take $x^3-3x+1$.' : M().type === 0 ? 'two roots are equal here.' : M().type === 1 ? 'every root is fixed.' : 'the roots go around.'), why: 'If $\\alpha$ is a root, then $\\alpha^2-2$ is a root too. So one root gives all of them, and only the three turns are possible. The group is $\\mathbb Z/3$.' },
+          { goal: 'Take $x^3-x-1$, and find a prime for which roots are equal.', setup: start, check: () => (k !== 'v' ? 'take $x^3-x-1$.' : M().type === 0 || 'the three roots are different.'), why: 'Only $p=23$. Over all other primes the polynomial gives a cover without a bad point.' },
+          { goal: 'Take $x^3-3x+1$, and find a prime for which two roots are swapped.', setup: start, impossible: true, check: () => (k !== 'w' ? 'take $x^3-3x+1$.' : M().type === 0 ? 'roots are equal here.' : M().type === 1 ? 'every root is fixed.' : 'the roots go around.'), why: 'If $\\alpha$ is a root, then $\\alpha^2-2$ is a root too. So one root gives all of them, and only the three turns are possible. The group is $\\mathbb Z/3$.' },
         ],
         onSelect: () => draw(),
       });
