@@ -617,6 +617,19 @@ const PAGES = [
     quiz: 'fine-vs-coarse-moduli',
   },
   {
+    // Dirac equation. Plane figures of js/figures/spinor-planes.mjs: a draggable arrow, matrices to press, sliders and buttons.
+    page: 'dirac-equation.html',
+    interact: [
+      { widget: 'w-dir-wave', drag: '#w-dir-wave-board [data-key="u"]', by: [18, 0] },
+      { widget: 'w-dir-pairs', click: '#w-dir-pairs-board [data-key="XX"]' },
+      { widget: 'w-dir-turn', range: '#tu-a' },
+      { widget: 'w-dir-current', click: '#cu-w [data-v="-5"]' },
+      { widget: 'w-dir-sea', range: '#se-h' },
+      { widget: 'w-dir-levels', range: '#le-g' },
+    ],
+    quiz: 'dirac-derivation',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
