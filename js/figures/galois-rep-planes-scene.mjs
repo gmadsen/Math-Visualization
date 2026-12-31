@@ -133,7 +133,7 @@ export const FIGURES = {
         fig.clear(); out.textContent = String(p()); P.path(circle([0, 0], 1), { stroke: paint('line'), 'stroke-width': 1.5 });
         for (let a = 0; a < 9; a++) { const b = (a * p()) % 9; if (a !== b) arrow(P, at(a), at(b), a % 3 ? paint('blue') : paint('pink'), 9); }
         for (let a = 0; a < 9; a++) { const fixed = (a * p()) % 9 === a; P.dot(at(a), 7, a % 3 ? paint('blue') : paint('pink')); if (fixed) P.ring(at(a), 12 / P.u, { stroke: paint('green'), 'stroke-width': 2.5 }); const d = pol(25, (2 * Math.PI * a) / 9); P.text(at(a), String(a), { ...THICK, ...mid(a % 3 ? 'blue' : 'pink') }, d[0], 5 - d[1]); }
-        const l = lines(fig, 312), n = Array.from({ length: 9 }, (_, a) => a).filter((a) => (a * p()) % 9 === a).length; l(46, `p = ${p()}`, bold('yellow')); l(74, `ζ^a goes to ζ^{${p()}a}`); l(98, `${p()} = ${p() % 9} modulo 9`); l(122, `${p()} = ${p() % 3} modulo 3`, bold('pink')); l(162, `${n} fixed ${n === 1 ? 'root' : 'roots'}, with green rings`, bold('green'));
+        const l = lines(fig, 312), n = Array.from({ length: 9 }, (_, a) => a).filter((a) => (a * p()) % 9 === a).length; l(46, `p = ${p()}`, bold('yellow')); l(74, `ζ^a goes to ζ^{${p()}a}`); l(98, `${p()} = ${p() % 9} modulo 9`); l(122, `${p()} = ${p() % 3} modulo 3`, bold('pink')); l(162, n === 1 ? '1 fixed root, with a green ring' : `${n} fixed roots, with green rings`, bold('green'));
       }
       const setup = () => { s.value = 0; }, now = () => `$${p()}\\equiv${p() % 9}$ modulo $9$.`;
       const goals = fig.goals({
