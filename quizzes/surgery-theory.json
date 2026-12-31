@@ -6,34 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A $k$-handle attached to a manifold $M^n$ is a copy of which space, glued along which boundary piece?",
+          "q": "A handle $D^k\\times D^{m-k}$ is glued to the border $M$. Which piece of the handle becomes a part of the new border?",
           "choices": [
-            "$D^k\\times D^{n-k}$, glued along $S^{k-1}\\times D^{n-k}$",
-            "$D^k\\times S^{n-k}$, glued along $S^{k-1}\\times S^{n-k-1}$",
-            "$S^k\\times D^{n-k}$, glued along $S^k\\times S^{n-k-1}$",
-            "$D^n$, glued along its full boundary $S^{n-1}$"
+            "$S^{k-1}\\times D^{m-k}$",
+            "$S^{k-1}\\times S^{m-k-1}$",
+            "$D^k\\times S^{m-k-1}$",
+            "$D^k\\times D^{m-k}$"
           ],
-          "answer": 0,
-          "explain": "A $k$-handle has core $D^k\\times\\{0\\}$ and cocore $\\{0\\}\\times D^{n-k}$; its attaching region is the boundary piece $S^{k-1}\\times D^{n-k}$, embedded in $\\partial M$. After attachment, the new boundary piece $D^k\\times S^{n-k-1}$ replaces the old tube $S^{k-1}\\times D^{n-k}$ — that swap is exactly a surgery."
+          "answer": 2,
+          "explain": "The piece $S^{k-1}\\times D^{m-k}$ is glued and disappears. The other side stays visible."
         },
         {
-          "type": "multi-select",
-          "q": "Which statements about the surgery $M\\rightsquigarrow M'$ along an embedding $S^{k-1}\\times D^{n-k}\\hookrightarrow M$ are true? Select all.",
+          "type": "mcq",
+          "q": "$M$ has the dimension $6$. Which dimension has the trace of a surgery on $M$?",
           "choices": [
-            "$M$ and $M'$ are diffeomorphic in general",
-            "$M$ and $M'$ are cobordant via the trace cobordism",
-            "Surgery on $S^0\\times D^{n}$ in a connected $M$ takes the connected sum with $S^{n-1}\\times S^0$ — i.e. produces a 1-handle attachment",
-            "If $M = S^n$, surgery on a trivially embedded $S^{k-1}\\times D^{n-k+1}$ produces $S^{k-1}\\times S^{n-k}\\#\\,(\\text{stuff})$"
+            "$7$",
+            "$6$",
+            "$12$",
+            "$5$"
           ],
-          "answer": [1, 2, 3],
-          "explain": "Surgery does not preserve diffeomorphism type — that is the whole point. It does preserve cobordism class (the trace is a cobordism). 0-surgery is the connected-sum / 1-handle perspective. Surgery on a trivial $S^{k-1}\\hookrightarrow S^n$ produces $S^{k-1}\\times S^{n-k}$ up to handle stabilization."
+          "answer": 0,
+          "explain": "It is $M\\times[0,1]$ with a handle."
         },
         {
           "type": "numeric",
-          "q": "On $M=S^3$, surgery along an unknot $S^1\\hookrightarrow S^3$ (so $k=2$, $n=3$) with the $0$-framing produces $S^p\\times S^q$ for some $p,q\\ge 0$. What is $p+q$?",
+          "q": "We do a surgery on a round circle in $S^3$ with the framing $-4$. How many elements does $H_1$ of the result have?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "The number of elements is $|n|$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does one need a framing and not only the sphere?",
+          "choices": [
+            "It is only needed for $n=0$",
+            "Without it the sphere has no dimension",
+            "Because the sphere could be empty",
+            "Without it we don't know how the new piece is glued in"
+          ],
           "answer": 3,
-          "tol": 0.0001,
-          "explain": "Removing $S^1\\times D^2$ (a solid-torus neighbourhood of the unknot) from $S^3$ leaves another solid torus $D^2\\times S^1$; gluing in $D^2\\times S^1$ along $S^1\\times S^1$ via the $0$-framing produces $S^2\\times S^1$. So $(p,q)=(2,1)$ and $p+q=3$. (The $0$-framing identifies the meridian of the new handle with the longitude of the old.)"
+          "explain": "The framing identifies the tube with $S^{k-1}\\times D^{m-k}$. Different framings can give different results, as the figure shows.",
+          "hint": "What changes in the figure when $n$ changes?"
+        },
+        {
+          "type": "mcq",
+          "q": "A surgery on two points of $S^2$ replaces two disks by a tube $S^1\\times[0,1]$. Which closed oriented surface can be the result?",
+          "choices": [
+            "A sphere",
+            "A torus",
+            "Two spheres",
+            "A surface of genus $2$"
+          ],
+          "answer": 1,
+          "explain": "The Euler characteristic goes from $2$ to $0$.",
+          "hint": "Compute the Euler characteristic."
         }
       ]
     },
@@ -42,39 +70,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Smale's $h$-cobordism theorem proves that every $h$-cobordism $W^{n+1}$ between simply-connected manifolds is trivial — i.e. $W\\cong M_0\\times[0,1]$ — provided which dimensional hypothesis?",
+          "q": "Which $h$-cobordisms are products by Smale's theorem?",
           "choices": [
-            "$n\\ge 2$",
-            "$n\\ge 3$",
-            "$n\\ge 5$",
-            "$n\\ge 7$"
+            "All of them",
+            "Those with a simply connected $M_0$ of dimension at least $5$",
+            "Only those between spheres",
+            "Those with a simply connected $M_0$ of dimension at most $4$"
           ],
-          "answer": 2,
-          "explain": "The proof requires the Whitney trick — replacing a pair of intersection points of complementary-dimensional submanifolds with a clean isotopy via an embedded Whitney disk. Embedding the disk needs the ambient dimension to be at least 5 (so $W^{n+1}$ has $n+1\\ge 6$, hence $n\\ge 5$). In dimension 4 the Whitney trick fails smoothly; this is the source of the smooth Poincaré gap."
+          "answer": 1,
+          "explain": "Both conditions are used in the Whitney trick."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps of the standard $h$-cobordism handle-cancellation argument.",
-          "items": [
-            "Apply the Whitney trick to make the geometric intersection number of complementary-dimension handles equal to the algebraic count",
-            "Choose a Morse function $f\\colon W\\to[0,1]$ with $f^{-1}(0)=M_0$, $f^{-1}(1)=M_1$, no boundary critical points",
-            "Cancel each $(k,k+1)$ pair of geometrically dual handles via Smale's cancellation lemma",
-            "Use $H_*(W,M_0)=0$ to make the algebraic intersection numbers between index-$k$ and index-$(k+1)$ handles into matrices that can be diagonalized to $\\pm 1$"
-          ],
-          "answer": [1, 3, 0, 2],
-          "explain": "First produce a Morse function (a handle decomposition of $W$). Vanishing relative homology forces matching counts of handles in adjacent indices, with intersection matrix invertible over $\\mathbb{Z}$. Whitney's trick converts an algebraic count to a clean geometric one, after which Smale's cancellation lemma erases each matched pair."
+          "type": "numeric",
+          "q": "Two spheres cross in $7$ points, and the sum of the signs is $3$. The Whitney trick removes as many crossings as possible. How many are left?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "There are $5$ plus and $2$ minus signs. Two pairs vanish."
         },
         {
           "type": "mcq",
-          "q": "An immediate corollary of the $h$-cobordism theorem in dimensions $n\\ge 5$ is:",
+          "q": "What does a handle slide do with the table of crossings?",
           "choices": [
-            "The Hauptvermutung in dimension $n$",
-            "The smooth Poincaré conjecture: every homotopy $n$-sphere is diffeomorphic to $S^n$",
-            "The topological Poincaré conjecture: every homotopy $n$-sphere is homeomorphic to $S^n$",
-            "Whitney's embedding theorem in dimension $n$"
+            "It multiplies the whole table by $-1$",
+            "It removes a row",
+            "It exchanges rows and columns",
+            "It adds a row to another one, or subtracts it"
+          ],
+          "answer": 3,
+          "explain": "The determinant doesn't change."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the Whitney trick fail in dimension four?",
+          "choices": [
+            "The disk will in general cut itself in points",
+            "The signs are not defined there",
+            "There are no spheres in dimension four",
+            "Loops never bound a disk there"
+          ],
+          "answer": 0,
+          "explain": "Two surfaces in dimension four meet in points, and a small push does not remove them.",
+          "hint": "Add the dimensions of two surfaces."
+        },
+        {
+          "type": "mcq",
+          "q": "A closed manifold $\\Sigma$ is homotopy equivalent to $S^8$. What follows from the $h$-cobordism theorem?",
+          "choices": [
+            "$\\Sigma$ is a product of two spheres",
+            "$\\Sigma$ is diffeomorphic to $S^8$",
+            "$\\Sigma$ is homeomorphic to $S^8$",
+            "Nothing, because $8$ is even"
           ],
           "answer": 2,
-          "explain": "If $\\Sigma^n$ is a homotopy sphere, removing two open disks gives an $h$-cobordism between two copies of $S^{n-1}$; Smale's theorem says this is trivial, so $\\Sigma$ is the union of two disks — homeomorphic to $S^n$. The smooth version is FALSE: Milnor's $\\Theta_7\\ne 0$ already exhibits exotic smooth spheres, so the corollary is the topological / PL one (modulo the smooth-vs-PL gap)."
+          "explain": "$\\Sigma$ consists of two balls. The map that glues them can be such that no diffeomorphism exists.",
+          "hint": "What do we know about the map that glues the two balls?"
         }
       ]
     },
@@ -83,43 +134,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Whitehead group $\\mathrm{Wh}(\\pi)$ is defined as which quotient of $K_1(\\mathbb{Z}\\pi)$?",
+          "q": "When is an $h$-cobordism with $\\dim M_0\\ge5$ a product?",
           "choices": [
-            "$K_1(\\mathbb{Z}\\pi)/\\mathrm{SL}(\\mathbb{Z}\\pi)$",
-            "$K_1(\\mathbb{Z}\\pi)/\\,(\\pm\\pi)$, killing the units $\\pm g$ for $g\\in\\pi$",
-            "$K_1(\\mathbb{Z}\\pi)\\otimes\\mathbb{Q}$",
-            "$K_1(\\mathbb{Z}\\pi)/\\mathrm{torsion}$"
+            "Always",
+            "Never, if $\\pi\\ne1$",
+            "Exactly if its torsion in $\\mathrm{Wh}(\\pi)$ is $0$",
+            "Exactly if $\\pi$ is finite"
           ],
-          "answer": 1,
-          "explain": "$\\mathrm{Wh}(\\pi):=K_1(\\mathbb{Z}\\pi)/(\\pm\\pi)$. Every $g\\in\\pi$ gives a unit $g\\in(\\mathbb{Z}\\pi)^\\times$ and hence a $1\\times 1$ class in $K_1$; we mod out these `obvious' units (the $\\pm$ accounts for the sign automorphism). The quotient detects the genuine `combinatorial' torsion of an $h$-cobordism."
+          "answer": 2,
+          "explain": "This is the $s$-cobordism theorem."
         },
         {
-          "type": "matching",
-          "q": "Match each fundamental group $\\pi$ on the left with the (rank or order of) $\\mathrm{Wh}(\\pi)$ on the right.",
-          "left": [
-            "$\\pi=1$ (trivial)",
-            "$\\pi=\\mathbb{Z}$",
-            "$\\pi=\\mathbb{Z}/5$"
-          ],
-          "right": [
-            "$\\mathrm{Wh}(\\pi)$ is infinite cyclic ($\\mathbb{Z}$)",
-            "$\\mathrm{Wh}(\\pi)=0$",
-            "$\\mathrm{Wh}(\\pi)=0$ (Bass–Heller–Swan: $K_1$ of $\\mathbb{Z}[t,t^{-1}]$ contributes no Whitehead torsion)"
-          ],
-          "answer": [2, 0, 1],
-          "explain": "$\\mathrm{Wh}(1)=0$ since $K_1(\\mathbb{Z})=\\{\\pm 1\\}$ is exactly $\\pm\\pi$. $\\mathrm{Wh}(\\mathbb{Z})=0$ by the Bass–Heller–Swan formula. $\\mathrm{Wh}(\\mathbb{Z}/5)\\cong\\mathbb{Z}$ — generated by the class of the cyclotomic unit $1+t+t^2$ in $\\mathbb{Z}[\\mathbb{Z}/5]$. (Higman: $\\mathrm{Wh}(\\mathbb{Z}/n)=0$ for $n\\le 4$ and $n=6$, but already $\\ne 0$ for $n=5$.)"
+          "type": "numeric",
+          "q": "$\\pi$ is cyclic with $8$ elements. Compute the rank $r=\\lfloor\\frac n2\\rfloor+1-d(n)$ of $\\mathrm{Wh}(\\pi)$.",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$4+1-4=1$, because $8$ has the divisors $1,2,4,8$."
         },
         {
           "type": "mcq",
-          "q": "An $s$-cobordism $W$ between $M_0,M_1$ is a non-trivial $h$-cobordism iff:",
+          "q": "Which units of $\\mathbb Z[\\pi]$ give $0$ in the Whitehead group?",
           "choices": [
-            "$\\pi_1(W)$ is non-abelian",
-            "Whitehead torsion $\\tau(W)\\in\\mathrm{Wh}(\\pi_1 W)$ is non-zero",
-            "The signature of $W$ is non-zero",
-            "Some Stiefel–Whitney class of $W$ is non-zero"
+            "At least the elements $\\pm g$ with $g\\in\\pi$",
+            "Only $1$",
+            "All units",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "Multiplying a row by $\\pm g$ is an allowed move."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Let $t^5=1$. Which element is inverse to $t+t^4-1$?",
+          "choices": [
+            "$t+t^4+1$",
+            "$1-t-t^4$",
+            "$t^2+t^3$",
+            "$t^2+t^3-1$"
+          ],
+          "answer": 3,
+          "explain": "$(t+t^4-1)(t^2+t^3-1)=1$, as in the figure.",
+          "hint": "Use the figure with $n=5$."
+        },
+        {
+          "type": "mcq",
+          "q": "$M_0$ is the torus $T^6$, and $W$ is an $h$-cobordism that starts at $M_0$. What do we know?",
+          "choices": [
+            "$W$ is never a product",
+            "$W$ is a product, because $\\mathrm{Wh}(\\mathbb Z^6)=0$",
+            "Nothing, because $T^6$ has loops",
+            "$W$ is a product only if its torsion is not $0$"
           ],
           "answer": 1,
-          "explain": "An '$s$-cobordism' by definition has $\\tau(W)=0$, so the $s$-cobordism theorem says: $h$-cobordisms with simply-connected case extend to all $\\pi_1$ exactly when the torsion vanishes. Conversely $\\tau(W)\\ne 0$ exhibits a non-trivial $h$-cobordism — for example the Mazur manifold's relatives in dimension $\\ge 5$."
+          "explain": "Its torsion lies in the group $0$, so it is $0$.",
+          "hint": "What is the fundamental group of the torus?"
         }
       ]
     },
@@ -128,39 +198,67 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the surgery exact sequence $\\dots\\to L_{n+1}(\\mathbb{Z}\\pi)\\to\\mathcal{S}(M)\\to\\mathcal{N}(M)\\to L_n(\\mathbb{Z}\\pi)$, the structure set $\\mathcal{S}(M)$ classifies:",
+          "q": "What are the elements of $\\mathcal S(X)$?",
           "choices": [
-            "Closed $n$-manifolds homeomorphic to $M$",
-            "Pairs $(N,h)$ of a closed manifold $N$ and a homotopy equivalence $h\\colon N\\to M$, modulo $h$-cobordism",
-            "Embeddings $M\\hookrightarrow\\mathbb{R}^{n+k}$ up to isotopy",
-            "Smooth structures on $M$ modulo diffeomorphism"
+            "All maps $X\\to X$",
+            "Closed manifolds with a homotopy equivalence to $X$, up to $h$-cobordism",
+            "The subsets of $X$",
+            "The forms on the middle homology"
           ],
           "answer": 1,
-          "explain": "$\\mathcal{S}(M)$ is the set of equivalence classes of homotopy structures: a manifold $N$ together with a homotopy equivalence $N\\to M$, modulo $h$-cobordism (or $s$-cobordism — choices vary). Vanishing of $\\mathcal{S}(M)$ would mean $M$ is rigid: every homotopy-equivalent manifold is already $h$-cobordant to it."
+          "explain": "This is the set that one wants to compute."
         },
         {
           "type": "mcq",
-          "q": "Normal invariants $\\mathcal{N}(M)$ correspond to homotopy classes of maps into which space?",
+          "q": "$n=10$. A superfluous class in degree $3$ is removed by a surgery. In which degree does its partner vanish?",
           "choices": [
-            "$BO$",
-            "$G/O$ (or $G/\\mathrm{Top}$ in the topological category)",
-            "$BG$",
-            "$K(\\mathbb{Z},n)$"
+            "$3$",
+            "$13$",
+            "$5$",
+            "$7$"
           ],
-          "answer": 1,
-          "explain": "$\\mathcal{N}(M)=[M,G/O]$ — homotopy classes of maps from $M$ into the homotopy fibre of $BO\\to BG$. Equivalently, $\\mathcal{N}(M)$ is the set of degree-1 normal maps $f\\colon N\\to M$ modulo normal cobordism. The space $G/O$ (Sullivan) carries a deep characteristic-class structure: $\\pi_*(G/O)\\otimes\\mathbb{Q}\\cong L_*(\\mathbb{Z})\\otimes\\mathbb{Q}$, the classical surgery obstruction map."
+          "answer": 3,
+          "explain": "By duality the partner has the degree $n-k=10-3$."
         },
         {
-          "type": "ordering",
-          "q": "Trace the path of a single homotopy structure $[N\\to M]$ through the surgery exact sequence by ordering these conceptual steps.",
-          "items": [
-            "Choose a degree-1 normal map underlying the homotopy equivalence — landing in $\\mathcal{N}(M)$",
-            "Compute its surgery obstruction in $L_n(\\mathbb{Z}\\pi_1 M)$",
-            "If the obstruction vanishes, do surgery on $N$ to get a homotopy equivalence; if not, the structure does not lift",
-            "Recognise that two normal cobordant maps differ by an action of $L_{n+1}$"
+          "type": "mcq",
+          "q": "Which normal maps come from $\\mathcal S(X)$?",
+          "choices": [
+            "Exactly those with $\\sigma=0$",
+            "All",
+            "Exactly those with $\\sigma\\ne0$",
+            "Only the identity"
           ],
-          "answer": [0, 1, 2, 3],
-          "explain": "Forward: a structure projects to a normal invariant; that invariant has an algebraic surgery obstruction in $L_n$; vanishing lets us produce a manifold $N$ in the homotopy class. Backward: $L_{n+1}$ acts on the structure set by 'plumbing' a quadratic form's worth of new manifold pieces — an exact-sequence statement, not just a sequence-of-sets statement."
+          "answer": 0,
+          "explain": "This is the exactness at $\\mathcal N(X)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$n=9$, and we do a surgery on a trivial sphere of dimension $2$. Where do new classes appear?",
+          "choices": [
+            "In the degrees $2$ and $7$",
+            "In the degrees $1$ and $8$",
+            "In the degrees $3$ and $6$",
+            "Nowhere"
+          ],
+          "answer": 2,
+          "explain": "In the degrees $k+1=3$ and $n-k-1=6$.",
+          "hint": "Use the second rule before the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "$X$ is simply connected of dimension $9$. For which normal maps to $X$ can surgery reach a homotopy equivalence?",
+          "choices": [
+            "For none",
+            "For those with the signature $0$",
+            "For all, because $L_9=0$",
+            "For half of them"
+          ],
+          "answer": 2,
+          "explain": "$9=4\\cdot2+1$, and $L_n=0$ for odd $n$.",
+          "hint": "Look at the table in section 5."
         }
       ]
     },
@@ -168,35 +266,53 @@
       "title": "$L$-theory and the Wall obstruction",
       "questions": [
         {
+          "type": "numeric",
+          "q": "The form of a normal map in dimension $12$ has the signature $-24$. Which element of $L_{12}=\\mathbb Z$ is it?",
+          "answer": -3,
+          "tol": 0.001,
+          "explain": "The signature is divided by $8$."
+        },
+        {
           "type": "mcq",
-          "q": "For trivial $\\pi$, the Wall $L$-groups $L_n(\\mathbb{Z})$ are $4$-periodic. The values $(L_0,L_1,L_2,L_3)$ are:",
+          "q": "Which is the obstruction in dimension $6$?",
           "choices": [
-            "$(\\mathbb{Z},\\,0,\\,\\mathbb{Z}/2,\\,0)$",
-            "$(\\mathbb{Z}/8,\\,\\mathbb{Z}/2,\\,0,\\,0)$",
-            "$(\\mathbb{Z},\\,\\mathbb{Z}/2,\\,\\mathbb{Z},\\,\\mathbb{Z}/2)$",
-            "$(0,\\,\\mathbb{Z},\\,0,\\,\\mathbb{Z}/2)$"
+            "The signature",
+            "The Euler characteristic",
+            "The Arf invariant",
+            "There is none"
           ],
-          "answer": 0,
-          "explain": "$L_0(\\mathbb{Z})=\\mathbb{Z}$ via the signature$/8$ of the symmetric form (Hirzebruch / Milnor). $L_2(\\mathbb{Z})=\\mathbb{Z}/2$ via the Arf–Kervaire invariant of a non-degenerate quadratic refinement on a $\\mathbb{Z}/2$-symplectic form. The odd-dimensional groups $L_1,L_3$ vanish for trivial $\\pi$ because every formation is hyperbolic."
+          "answer": 2,
+          "explain": "$6=4+2$, so $L_6=\\mathbb Z/2$."
         },
         {
           "type": "numeric",
-          "q": "By Rokhlin's theorem, for a closed smooth simply-connected oriented $4$-manifold $M$ with even intersection form (i.e., $w_2=0$), the signature $\\sigma(M)$ is divisible by which integer?",
-          "answer": 16,
-          "tol": 0.0001,
-          "explain": "Rokhlin (1952): a closed smooth spin $4$-manifold has $\\sigma\\equiv 0\\pmod{16}$. The unimodular even form $E_8$ has signature 8 but is not realised smoothly — Freedman's $|E_8|$-manifold is topological only. Donaldson's diagonalizability theorem forbids smooth realisation of any negative-definite non-diagonalizable form."
+          "q": "$a\\cdot b=1$ and $q(a)=q(b)=1$. What is $q(a+b)$?",
+          "answer": 1,
+          "tol": 0.001,
+          "explain": "$1+1+1=3$, which is $1$ modulo $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "There is only one pair $a,b$ with $a\\cdot b=1$ and $q(a)=q(b)=1$. For how many of the four classes $0,a,b,a+b$ is $q=1$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$q(0)=0$ and the other three values are $1$. So the Arf invariant is $1$.",
+          "hint": "Compute $q(a+b)$ first."
         },
         {
           "type": "mcq",
-          "q": "Browder's surgery theorem says that a degree-1 normal map $f\\colon M^n\\to X$ is normally cobordant to a homotopy equivalence iff a single algebraic obstruction $\\sigma(f)$ vanishes — provided $n$ satisfies which condition?",
+          "q": "Why is there no closed smooth simply connected 4-manifold with the form $E_8$?",
           "choices": [
-            "$n=4$",
-            "$n\\ge 4$ for any $\\pi_1$",
-            "$n\\ge 5$",
-            "$n$ is even and $\\ge 6$"
+            "Its signature $8$ is not divisible by $16$",
+            "$E_8$ has a determinant different from $\\pm1$",
+            "$E_8$ is not even",
+            "Closed 4-manifolds have no forms"
           ],
-          "answer": 2,
-          "explain": "The argument folds into the surgery exact sequence and uses the Whitney trick to do middle-dimensional surgery, which requires the ambient dimension to be at least 5. In dimension $4$ surgery below the middle dimension still works but middle-dimensional surgery does not, and the algebraic obstruction is no longer the only obstruction (gauge-theoretic invariants enter)."
+          "answer": 0,
+          "explain": "This is Rokhlin's theorem. A topological manifold with this form exists.",
+          "hint": "What does Rokhlin's theorem say?"
         }
       ]
     },
@@ -205,38 +321,57 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "What is the order of the group $\\Theta_7$ of $h$-cobordism classes of homotopy 7-spheres (Kervaire–Milnor 1963)?",
-          "answer": 28,
-          "tol": 0.0001,
-          "explain": "$\\Theta_7\\cong\\mathbb{Z}/28$. Milnor (1956) constructed the first exotic 7-sphere as a $3$-sphere bundle over $S^4$ with non-standard Pontryagin number; Kervaire–Milnor's surgery computation gave the full count. $\\Theta_7$ comes entirely from the $\\mathrm{bP}_8$ subgroup (boundaries of parallelizable 8-manifolds)."
-        },
-        {
-          "type": "matching",
-          "q": "Match each dimension to the resolution status of the smooth Poincaré conjecture there.",
-          "left": [
-            "Dimension 3",
-            "Dimension 4",
-            "Dimension 7"
-          ],
-          "right": [
-            "False — Milnor's exotic 7-spheres ($\\Theta_7=\\mathbb{Z}/28$) imply 28 distinct smooth structures on the topological 7-sphere",
-            "True — proved via Ricci flow with surgery (Perelman, 2003)",
-            "Open — there are no known exotic smooth 4-spheres, but the conjecture has resisted both gauge-theory and surgery attacks"
-          ],
-          "answer": [2, 0, 1],
-          "explain": "Dim 3: Perelman finished Hamilton's program. Dim 4: smooth Poincaré is open — neither construction nor obstruction is known. Dim 7: false; $\\Theta_7\\cong\\mathbb{Z}/28$ exhibits 27 exotic smooth structures distinct from the round sphere. Dim 5,6: smooth Poincaré is true (Smale plus the fact that $\\Theta_5=\\Theta_6=0$). Dim $\\ge 7$: typically false because $\\Theta_n$ is generally nonzero."
+          "q": "Sphere number $6$ of dimension $7$ is added to sphere number $25$. Which number has the result?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$31-28=3$."
         },
         {
           "type": "mcq",
-          "q": "Why does the surgery program break in dimension 4 but succeed in dimension 5 and above?",
+          "q": "What is an exotic sphere?",
           "choices": [
-            "Because $\\pi_1$ becomes more complicated in low dimensions",
-            "Because the Whitney trick — used to convert algebraic intersection counts into clean geometric ones — needs the ambient dimension to be at least 5 to embed a Whitney disk",
-            "Because $L$-groups vanish in dimension 4",
-            "Because cobordism is not an equivalence relation in dimension 4"
+            "A sphere with a hole",
+            "A manifold that is homotopy equivalent but not homeomorphic to a sphere",
+            "A sphere of infinite dimension",
+            "A smooth manifold that is homeomorphic but not diffeomorphic to a sphere"
+          ],
+          "answer": 3,
+          "explain": "The shape is the same, but the smooth structure is another one."
+        },
+        {
+          "type": "mcq",
+          "q": "Which method proved the Poincaré conjecture in dimension three?",
+          "choices": [
+            "The Whitney trick",
+            "The Ricci flow",
+            "The Arf invariant",
+            "The signature theorem"
           ],
           "answer": 1,
-          "explain": "The Whitney trick eliminates a pair of canceling double points by an isotopy through an embedded 2-disk; in 4-manifolds the disk's interior may self-intersect, with no room to push the intersection off. Freedman recovered topologically embedded disks (so the topological surgery program succeeds in dim 4 for `good' fundamental groups), but smoothly the obstruction is genuine — Donaldson's invariants detect it."
+          "explain": "Perelman used Hamilton's Ricci flow in 2002 and 2003."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "How many copies of sphere number $8$ of dimension $7$ are needed until the sum is the usual sphere for the first time?",
+          "answer": 7,
+          "tol": 0.001,
+          "explain": "$8m$ is divisible by $28$ exactly if $2m$ is divisible by $7$.",
+          "hint": "Find the smallest $m\\ge1$ with $28\\mid8m$."
+        },
+        {
+          "type": "mcq",
+          "q": "A framed 8-manifold with the signature $8\\cdot56$ has a border that is homotopy equivalent to $S^7$. What is the border?",
+          "choices": [
+            "Sphere number $1$",
+            "The usual sphere",
+            "An exotic sphere of order $2$",
+            "Sphere number $14$"
+          ],
+          "answer": 1,
+          "explain": "$56$ is a multiple of $28$.",
+          "hint": "Which number modulo $28$ does it have?"
         }
       ]
     }
