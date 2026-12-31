@@ -232,7 +232,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [p()],
         targets: [
-          { goal: 'Find a prime $p\\gt50$ with all special values inside of the field.', setup: start, check: () => (p() < 50 ? 'take a larger prime.' : pairs() === 0 || `there ${pairs() === 1 ? 'is one pair' : `are $${pairs()}$ pairs`} outside.`), why: 'The primes $59$ and $71$. After $71$ there is no other one, however far we go.' },
+          { goal: 'Find a prime $p\\gt50$ with all special values inside the field.', setup: start, check: () => (p() < 50 ? 'take a larger prime.' : pairs() === 0 || `there ${pairs() === 1 ? 'is one pair' : `are $${pairs()}$ pairs`} outside.`), why: 'The primes $59$ and $71$. After $71$ there is no other one, however far we go.' },
           { goal: 'Find the smallest prime with a pair outside of the field.', setup: start, check: () => (!pairs() ? 'all special values are inside.' : first() || 'there is a smaller one.'), why: 'It is $37$. This is also the smallest prime that does not divide the order of the Monster.' },
           { goal: 'Find a prime that does not divide the order, but has all special values inside.', setup: start, impossible: true, check: () => (ORDER[p()] ? 'this prime divides the order.' : 'there is a pair outside.'), why: 'The two lists of primes are the same. Andrew Ogg saw this in 1975.' },
         ],
