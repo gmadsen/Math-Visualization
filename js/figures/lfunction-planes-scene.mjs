@@ -139,13 +139,13 @@ export const FIGURES = {
       function draw() {
         fig.clear(); so.textContent = 's = ' + num(s(), 1); ko.textContent = k() ? `up to ${PRIMES[k() - 1]}` : 'none'; K.frame([1, 2, 3, 4], [0, 2, 4, 6, 8]); under(K, [1, 2, 3, 4], 0); K.line([[1, 0], [1, 8]], { stroke: 'var(--mute)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
         graph(K, zeta, 1.01, 4.1, 0, 8, { stroke: 'var(--blue)', 'stroke-width': 3 }); graph(K, (x) => product(x, k()), 0.4, 4.1, 0, 8, { stroke: 'var(--yellow)', 'stroke-width': 3 }); const v = product(s(), k()); if (v <= 7.8) K.dot([s(), v], 7, 'var(--yellow)'); if (s() > 1 && zeta(s()) <= 7.8) K.dot([s(), zeta(s())], 5, 'var(--blue)');
-        const w = lines(fig, 310); w(50, `at s = ${num(s(), 1)}`, BOLD); w(84, `finite product: ${num(v, 3)}`, bold('yellow')); w(112, s() > 1 ? `ζ(s) = ${num(zeta(s()), 3)}` : 'the series diverges', bold('blue')); if (s() > 1) w(140, `difference: ${num(zeta(s()) - v, 3)}`);
+        const w = lines(fig, 310); w(50, `at s = ${num(s(), 1)}`, BOLD); w(84, `finite product: ${num(v, 3)}`, bold('yellow')); w(112, s() > 1 ? `ζ(s) = ${num(zeta(s()), 3)}` : 'the series diverges', bold('blue')); if (s() > 1) w(140, `difference: ${num(zeta(s()) - v, 4)}`);
       }
       const setup = (/** @type {number} */ x) => () => { si.value = x; ki.value = 1; }, at = (/** @type {number} */ x) => +si.value !== x && `here $s=${num(s(), 1)}$.`;
       const goals = fig.goals({
         state: () => [s(), k()],
         targets: [
-          { goal: 'At $s=2$, make a finite product that differs from $\\zeta(2)$ by less than $0.05$.', setup: setup(20), check: () => at(20) || zeta(2) - product(2, k()) < 0.05 || `the difference is $${num(zeta(2) - product(2, k()), 3)}$.`, hint: 'Take more primes.', why: 'Four primes are enough, because $\\sum\\frac1{n^2}$ converges quickly. $\\zeta(2)=\\frac{\\pi^2}6$.' },
+          { goal: 'At $s=2$, make a finite product that differs from $\\zeta(2)$ by less than $0.05$.', setup: setup(20), check: () => at(20) || zeta(2) - product(2, k()) < 0.05 || `the difference is $${num(zeta(2) - product(2, k()), 4)}$.`, hint: 'Take more primes.', why: 'Four primes are enough, because $\\sum\\frac1{n^2}$ converges quickly. $\\zeta(2)=\\frac{\\pi^2}6$.' },
           { goal: 'At $s=1$, make a finite product that is larger than $5$.', setup: setup(20), check: () => at(10) || product(1, k()) > 5 || `the product is $${num(product(1, k()), 3)}$.`, hint: 'Move $s$ to $1$ first.', why: 'At $s=1$ the products grow without a bound, because the series $\\sum\\frac1n$ diverges. This proves that there are infinitely many primes.' },
           { goal: 'At $s=2$, make a finite product that is larger than $\\zeta(2)$.', setup: setup(20), impossible: true, check: () => at(20) || `the product is smaller by $${num(zeta(2) - product(2, k()), 3)}$.`, why: 'The finite product is the sum of $n^{-2}$ over some of the numbers $n$. All terms are positive, so the full sum is larger.' },
         ],
@@ -183,7 +183,7 @@ export const FIGURES = {
     height: 300,
     desc: 'The complex plane with the circle of radius √2 and the two roots of X² − aX + 2.',
     draw(fig) {
-      const P = fig.plane(145, 145, 36, 3.6), ai = fig.control('ro-a', 0), ao = fig.control('ro-a-v'), a = () => +ai.value, change = () => { goals.update(); draw(); }; ai.addEventListener('input', change);
+      const P = fig.plane(145, 145, 34, 3.8), ai = fig.control('ro-a', 0), ao = fig.control('ro-a-v'), a = () => +ai.value, change = () => { goals.update(); draw(); }; ai.addEventListener('input', change);
       const roots = () => { const D = a() ** 2 - 8; return /** @type {Pt[]} */ (D < 0 ? [[a() / 2, Math.sqrt(-D) / 2], [a() / 2, -Math.sqrt(-D) / 2]] : [[(a() + Math.sqrt(D)) / 2, 0], [(a() - Math.sqrt(D)) / 2, 0]]); }, ok = () => a() ** 2 < 8;
       function draw() {
         fig.clear(); ao.textContent = 'a₂ = ' + num(a()); P.path(Array.from({ length: 91 }, (_, i) => /** @type {Pt} */ ([Math.SQRT2 * Math.cos((i * Math.PI) / 45), Math.SQRT2 * Math.sin((i * Math.PI) / 45)])), { stroke: 'var(--blue)', 'stroke-width': 2.5 }); for (const z of roots()) P.dot(z, 8, `var(--${ok() ? 'yellow' : 'pink'})`);

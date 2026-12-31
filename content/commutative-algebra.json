@@ -315,7 +315,7 @@
             "title": "Ideals of monomials",
             "hint": "click a monomial to add it to the ideal",
             "figure": "stairs",
-            "controls": "<div class=\"row\"><button type=\"button\" id=\"mo-r\">Start again</button></div>"
+            "controls": "<div class=\"row\" id=\"mo-r\" role=\"group\" aria-label=\"Clear the grid\"><button type=\"button\" data-v=\"new\">Start again</button></div>"
           }
         },
         {
@@ -502,7 +502,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"flat\">\n<h2>10. Flat modules</h2>\n<p>Take a ring $B$ that contains a parameter $t$, for example $B=K[t,x]/(x^2-t)$. For each number $t_0$ we get a ring $B/(t-t_0)B$, the functions on the points over $t_0$. So $B$ is a family of rings. In a good family the members change without jumps. How can we see this in $B$?</p>"
+          "html": "<section id=\"flat\">\n<h2>10. Flat modules</h2>\n<p>Take a ring $B$ that contains a parameter $t$, for example $B=K[t,x]/(x^2-t)$. For each number $t_0$ we get a ring $B/(t-t_0)B$, the functions on the points over $t_0$. So $B$ is a family of rings. In a good family the members change without jumps. The word for this is <em>flat</em>, and the exact definition comes after the figure. How can we see it in $B$?</p>"
         },
         {
           "type": "raw",
@@ -578,7 +578,7 @@
           "slug": "ring-planes",
           "params": {
             "widgetId": "w-tan",
-            "title": "Where a curve has no single tangent",
+            "title": "Where a curve is not smooth",
             "hint": "choose a curve and move the point",
             "figure": "tangents",
             "controls": "<div class=\"row\" id=\"ta-c\" role=\"group\" aria-label=\"Choose the curve\"><span class=\"small\">Curve</span><button type=\"button\" data-v=\"parabola\">$y=x^2$</button><button type=\"button\" data-v=\"node\">$y^2=x^3+x^2$</button><button type=\"button\" data-v=\"cusp\">$y^2=x^3$</button></div><div class=\"row\"><label for=\"ta-t\">point</label><input id=\"ta-t\" type=\"range\" min=\"-5\" max=\"5\" step=\"1\" value=\"3\" aria-label=\"The position of the point\"><span id=\"ta-t-v\" class=\"small\"></span></div>"
