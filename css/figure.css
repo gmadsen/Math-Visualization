@@ -249,11 +249,26 @@
 .mv-board .mv-line-x { stroke: color-mix(in srgb, var(--yellow) 60%, var(--panel)); stroke-width: 1.5; }
 .mv-board .mv-right-angle { stroke: var(--ink); stroke-width: 1.5; }
 .mv-board .mv-nearest { stroke: var(--green); stroke-width: 2.5; }
+.mv-board .mv-arrow.mv-bold { stroke-width: 3.6; }
+.mv-board .mv-match-ring { fill: none; stroke: var(--green); stroke-width: 1.8; stroke-dasharray: 3 2; }
+.mv-map-steps { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .35rem; margin: 0 0 .25rem; }
+.mv-map-steps[hidden] { display: none; }
+.mv-step-op { color: var(--mute); font-weight: 700; }
+.mv-step-term { font-family: inherit; font-size: .86rem; padding: .22rem .48rem; border-radius: 6px; border: 1.5px solid var(--line); background: var(--inset); color: var(--ink); cursor: pointer; }
+.mv-step-term.is-active { border-width: 2px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.mv-step-term[data-step="1"].is-active { border-color: var(--blue); }
+.mv-step-term[data-step="2"].is-active { border-color: var(--violet); }
+.mv-step-term[data-step="3"].is-active { border-color: var(--green); }
 
 /* Coordinated Fourier partial sum + rotating phasors showcase (js/figures/fourier-harmonics.mjs, #846). */
 .mv-fourier-board { max-width: 680px; width: 100%; margin: 0 auto .35rem; }
 .mv-fourier-svg { display: block; width: 100%; height: auto; }
 .mv-fourier-svg text { user-select: none; }
+.mv-fourier-svg[data-layout="narrow"] { display: none; }
+@media (max-width: 560px) {
+  .mv-fourier-svg[data-layout="wide"] { display: none; }
+  .mv-fourier-svg[data-layout="narrow"] { display: block; max-width: 420px; margin: 0 auto; }
+}
 .mv-harm-expr { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .35rem; margin: .25rem 0 .45rem; }
 .mv-harm-op { color: var(--mute); font-weight: 700; padding: 0 .1rem; }
 .mv-harm-term { font-family: inherit; font-size: .88rem; padding: .24rem .5rem; border-radius: 6px; border: 1.5px solid var(--line); background: var(--inset); color: var(--ink); cursor: pointer; }
@@ -262,4 +277,11 @@
 .mv-harm-term.is-selected.is-muted { text-decoration: underline line-through; }
 .widget[data-figure="fourier-harmonics"] .mv-teach { flex: 1 1 100%; min-width: 0; }
 .widget[data-figure="fourier-harmonics"] .mv-slider > span { min-width: 4.8em; }
+
+/* Exact binomial coin-flip bars against the fixed normal density (js/figures/dml-coins.mjs, #848). */
+.mv-dml-board { max-width: 640px; width: 100%; margin: 0 auto .4rem; }
+.mv-dml-svg { display: block; width: 100%; height: auto; }
+.mv-dml-svg text { user-select: none; }
+.widget[data-figure="dml-coins"] .mv-teach { flex: 1 1 100%; min-width: 0; }
+.widget[data-figure="dml-coins"] .mv-slider > span { min-width: 3.4em; }
 

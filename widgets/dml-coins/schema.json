@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://math-vis.local/widgets/dml-coins/schema.json",
+  "title": "dml-coins widget params",
+  "description": "Exact standardized Binomial(n, 1/2) bars stepped against a fixed standard normal density curve (probability-theory w-dml): prediction-before-reveal, pinned reference comparison, discrete elapsed-time playback pausing offscreen, keyboard controls, and reduced-motion still comparison.",
+  "meta": {
+    "family": "figure-module",
+    "dimension": "2d",
+    "gesture": "timeline",
+    "role": "exploratory"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "widgetId",
+    "title",
+    "hint"
+  ],
+  "properties": {
+    "widgetId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "DOM id on the outer `<div class=\"widget\">`; board, teach, control and readout ids are derived from it."
+    },
+    "title": {
+      "type": "string",
+      "description": "Widget title (plain text; escaped)."
+    },
+    "hint": {
+      "type": "string",
+      "description": "What the reader can do with the live figure, with $…$ maths."
+    }
+  }
+}

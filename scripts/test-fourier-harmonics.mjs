@@ -44,7 +44,7 @@ test('Parseval L^2 mean-square error increases by exactly c_k^2 / 2 when harmoni
   }
 });
 
-test('cutoff normalization clamps selectedK and reports muted terms that fall outside new N', () => {
+test('cutoff normalization clamps selectedK and reports muted terms that fall outside the new m', () => {
   const norm = F.normalizeState({ target: 'jump', nTerms: 2, selectedK: 7, mutedKs: [1, 7, 9], phase: 0.1 });
   assert.equal(norm.clampedSelected, true);
   assert.equal(norm.state.selectedK, 3);
@@ -52,7 +52,7 @@ test('cutoff normalization clamps selectedK and reports muted terms that fall ou
   assert.deepEqual(norm.droppedMuted, [7, 9]);
 });
 
-test('every reachable N <= 8 phasor chain stays inside the phasor plotFrame with unclamped affine vertical scale', () => {
+test('every reachable chain of m <= 8 arrows stays inside the phasor plotFrame with unclamped affine vertical scale', () => {
   const { wave, phasor } = F.plotFrames();
   const pp = phasor.plot;
   const wp = wave.plot;
@@ -82,20 +82,49 @@ test('every reachable N <= 8 phasor chain stays inside the phasor plotFrame with
   assert.ok(Math.abs(yVal - pVal) < 1e-9, 'waveform y and phasor y must share exact affine scale');
 });
 
-test('SVG includes non-colour selection/mute cues, distinct full vs. muted curves, and mean-square error readout label', () => {
+test('the narrow drawing for phones keeps its text readable and its arrows and wave inside their frames', () => {
+  const { wave, phasor } = F.plotFrames('narrow');
+  for (const target of /** @type {const} */ (['jump', 'tent'])) {
+    for (const phase of [-0.5, -0.25, 0, 0.25, 0.5]) {
+      const state = { target, nTerms: F.N_MAX, selectedK: 1, mutedKs: [], phase };
+      for (const s of F.phasorChain(state).segs) {
+        const [x, y] = F.phasorPointPx(s.to[0], s.to[1], 'narrow');
+        const p = phasor.plot;
+        assert.ok(x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h, `${target} x=${phase} k=${s.k}`);
+      }
+    }
+  }
+  const svg = F.renderSvg({ ...F.START, mutedKs: [1] }, { title: 't', desc: 'd' });
+  const [, narrow] = svg.split('data-layout="narrow"');
+  const width = Number(/viewBox="0 0 (\d+)/.exec(narrow)?.[1]);
+  // On a screen of 360 px the drawing is 270 px wide.
+  for (const [, size] of narrow.matchAll(/font-size="(\d+)"/g)) assert.ok((Number(size) * 270) / width >= 11, `text of ${size}`);
+  assert.ok(wave.plot.y > phasor.plot.y + phasor.plot.h, 'the wave stands below the arrows, next to the slider for x');
+  const html = renderMarkup({ widgetId: 'w-x', title: 't', hint: 'h' });
+  assert.ok(html.indexOf('id="w-x-phase"') < html.indexOf('id="w-x-expr"'), 'the slider for x comes first below the picture');
+});
+
+test('the text about the muted term k = 1 gives the values of the jump at x = 1/4', () => {
+  assert.match(F.predictionWhy(), /from \$0\.92\$ to \$-0\.35\$/);
+  assert.notEqual(F.PREDICTIONS[0].value, F.predictionAnswer());
+});
+
+test('SVG includes non-colour selection/mute cues, distinct full vs. muted curves, and mean square error readout label', () => {
   const svgMuted = F.drawSvgInner({ target: 'jump', nTerms: 4, selectedK: 3, mutedKs: [3], phase: 0.25 });
   assert.match(svgMuted, /data-layer="full-sum"/);
   assert.match(svgMuted, /data-layer="active-sum"/);
   assert.match(svgMuted, /data-layer="sync-guide"/);
   assert.match(svgMuted, /data-layer="phasor-tip"/);
   assert.match(svgMuted, /▲× k=3/);
+  assert.match(svgMuted, /sum without muted terms/);
+  assert.match(svgMuted, /sum of all 4 terms/);
 
-  assert.match(F.readoutTeX({ target: 'jump', nTerms: 4, selectedK: 1, mutedKs: [], phase: 0.25 }), /mean-square error/);
-  assert.match(F.readoutTeX({ target: 'jump', nTerms: 4, selectedK: 1, mutedKs: [1], phase: 0.25 }), /mean-square error/);
+  assert.match(F.readoutTeX({ target: 'jump', nTerms: 4, selectedK: 1, mutedKs: [], phase: 0.25 }), /mean square error/);
+  assert.match(F.readoutTeX({ target: 'jump', nTerms: 4, selectedK: 1, mutedKs: [1], phase: 0.25 }), /mean square error/);
 
   const html = renderMarkup({
     widgetId: 'w-ha-series',
-    title: 'Build a wave one harmonic at a time',
+    title: 'Build a wave one term at a time',
     hint: 'select a term',
   });
   assert.match(html, /data-figure="fourier-harmonics"/);
@@ -103,10 +132,10 @@ test('SVG includes non-colour selection/mute cues, distinct full vs. muted curve
   assert.match(html, /data-runtime="MVTeach"/);
 });
 
-test('live fourier-harmonics controller handles selection, mute/restore preserving phase & target, scrub-pause, cutoff N, and reduced motion', async () => {
+test('live fourier-harmonics controller handles selection, mute/restore preserving phase & target, scrub-pause, cutoff m, and reduced motion', async () => {
   const html = renderMarkup({
     widgetId: 'w-ha-series',
-    title: 'Build a wave one harmonic at a time',
+    title: 'Build a wave one term at a time',
     hint: 'select a term',
   });
   const dom = new JSDOM(`<!doctype html><body>${html}</body>`, { runScripts: 'outside-only' });
@@ -185,7 +214,7 @@ test('live fourier-harmonics controller handles selection, mute/restore preservi
     termsIn.dispatchEvent(new window.Event('input'));
     assert.equal(expr.querySelectorAll('button').length, 2);
     assert.equal(expr.querySelector('button[data-k="3"]')?.getAttribute('aria-pressed'), 'true');
-    assert.match(out.textContent || '', /left cutoff/);
+    assert.match(out.textContent || '', /no longer in the sum/);
 
     // Play advances phase by elapsed time; manual phase scrub pauses immediately.
     playBtn.click();
@@ -196,7 +225,7 @@ test('live fourier-harmonics controller handles selection, mute/restore preservi
     assert.notEqual(phaseIn.value, '60');
     phaseIn.value = '25';
     phaseIn.dispatchEvent(new window.Event('input'));
-    assert.equal(playBtn.textContent, 'Play phase');
+    assert.equal(playBtn.textContent, 'Play');
 
     // Reduced-motion play steps phase without scheduling rAF.
     reduced = true;
