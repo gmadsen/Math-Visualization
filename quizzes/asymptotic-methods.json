@@ -1,0 +1,338 @@
+{
+  "topic": "asymptotic-methods",
+  "quizzes": {
+    "asy-compare": {
+      "title": "Asymptotic expansions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which statement is true for $x\\to\\infty$?",
+          "choices": [
+            "$x^2+5x\\sim x^2$",
+            "$x^2+5x\\sim x^2+5$ is false",
+            "$x^2=o(x)$"
+          ],
+          "answer": 0,
+          "explain": "The ratio $1+\\tfrac5x$ tends to $1$. For the same reason $x^2+5x\\sim x^2+5$ is true.",
+          "hint": "Look at the ratios."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f(x)=\\dfrac{x}{x-2}$. What is the coefficient $a_2$ of $\\tfrac1{x^2}$ in its expansion?",
+          "answer": 4,
+          "tol": 1e-06,
+          "explain": "$\\tfrac1{1-2/x}=1+\\tfrac2x+\\tfrac4{x^2}+\\dots$",
+          "hint": "Use a geometric series in $\\tfrac2x$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does an asymptotic expansion promise?",
+          "choices": [
+            "More terms are always better.",
+            "For a fixed number of terms the error becomes small as $x$ grows.",
+            "The series converges for large $x$."
+          ],
+          "answer": 1,
+          "explain": "About the sum of all terms the definition says nothing.",
+          "hint": "What is fixed in the definition, and what grows?"
+        }
+      ]
+    },
+    "asy-divergent": {
+      "title": "Optimal truncation of a divergent series",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "For $x=10$ we take the terms $1-\\tfrac1{10}+\\tfrac2{100}$. What bound for the error does the proof give?",
+          "answer": 0.006,
+          "tol": 1e-05,
+          "explain": "It is the first term left out: $\\tfrac{3!}{10^3}=0.006$.",
+          "hint": "Which term comes next?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the series diverge for every $x$?",
+          "choices": [
+            "The signs change.",
+            "The integral is infinite.",
+            "$n!$ grows faster than $x^n$."
+          ],
+          "answer": 2,
+          "explain": "The terms do not even tend to $0$.",
+          "hint": "Look at the terms for large $n$."
+        },
+        {
+          "type": "mcq",
+          "q": "Where should one stop for $x=7$?",
+          "choices": [
+            "near the term number $7$",
+            "as late as possible",
+            "after the first term"
+          ],
+          "answer": 0,
+          "explain": "There the terms are smallest. Afterwards they grow.",
+          "hint": "When is $\\tfrac{N+1}x$ smaller than $1$?"
+        }
+      ]
+    },
+    "asy-laplace": {
+      "title": "Laplace’s method",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which place counts for $\\int_0^3e^{-x(t-1)^2}dt$ if $x$ is large?",
+          "choices": [
+            "$t=0$",
+            "$t=3$",
+            "$t=1$"
+          ],
+          "answer": 2,
+          "explain": "There $h(t)=(t-1)^2$ is smallest.",
+          "hint": "Where is $h$ smallest?"
+        },
+        {
+          "type": "numeric",
+          "q": "By which factor does the width of the bell change if $x$ becomes $4$ times as large?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "The width is like $\\tfrac1{\\sqrt x}$.",
+          "hint": "How does the width depend on $x$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does Stirling’s formula say about the ratio of both sides?",
+          "choices": [
+            "It tends to $1$.",
+            "It is always larger than $2$.",
+            "It tends to $0$."
+          ],
+          "answer": 0,
+          "explain": "This is the meaning of $\\sim$. The difference of both sides grows.",
+          "hint": "What does $\\sim$ mean?"
+        }
+      ]
+    },
+    "asy-stationary": {
+      "title": "Method of stationary phase",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Where does $h(t)=t^3-3t$ have stationary points?",
+          "choices": [
+            "$t=1$ and $t=-1$",
+            "$t=0$",
+            "$t=\\sqrt3$ and $t=-\\sqrt3$"
+          ],
+          "answer": 0,
+          "explain": "$h'(t)=3t^2-3$ is $0$ there.",
+          "hint": "Solve $h'(t)=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "There is no stationary point in $[a,b]$. How large is the integral?",
+          "choices": [
+            "It is exactly $0$.",
+            "It is like $\\tfrac1{\\sqrt x}$.",
+            "It is at most like $\\tfrac1x$."
+          ],
+          "answer": 2,
+          "explain": "Integration by parts gives a factor $\\tfrac1x$. What remains comes from the ends.",
+          "hint": "Read the first line of the theorem."
+        },
+        {
+          "type": "numeric",
+          "q": "A stationary point gives a part of the size $0.6$ for $x=5$. How large is it for $x=20$, by the formula?",
+          "answer": 0.3,
+          "tol": 1e-06,
+          "explain": "$x$ is $4$ times as large, so the size is $\\tfrac1{\\sqrt4}$ of the old one.",
+          "hint": "The size is like $\\tfrac1{\\sqrt x}$."
+        }
+      ]
+    },
+    "asy-saddle": {
+      "title": "Method of steepest descent",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why may one move the path of integration?",
+          "choices": [
+            "The function is real.",
+            "The path is short.",
+            "The function under the integral is holomorphic."
+          ],
+          "answer": 2,
+          "explain": "This is Cauchy’s theorem. The ends must stay, and no singularity may be in the way.",
+          "hint": "Which theorem is used?"
+        },
+        {
+          "type": "mcq",
+          "q": "How does $\\operatorname{Ai}(x)$ behave for large positive $x$?",
+          "choices": [
+            "It oscillates.",
+            "It grows like $e^x$.",
+            "It fades very quickly."
+          ],
+          "answer": 2,
+          "explain": "The factor is $e^{-\\frac23x^{3/2}}$.",
+          "hint": "Look at the sign in the exponent."
+        },
+        {
+          "type": "numeric",
+          "q": "The saddles of the phase $\\tfrac{t^3}3+9t$ are $\\pm i\\,r$. What is $r$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "$t^2+9=0$ gives $t=\\pm3i$.",
+          "hint": "Solve $t^2+9=0$."
+        }
+      ]
+    },
+    "asy-perturbation": {
+      "title": "Regular and singular perturbation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What happens to the roots of $\\varepsilon x^2+x-1=0$ for $\\varepsilon\\to0$?",
+          "choices": [
+            "One tends to $1$, and the other one runs to infinity.",
+            "Both tend to $1$.",
+            "Both disappear."
+          ],
+          "answer": 0,
+          "explain": "The other root is about $-\\tfrac1\\varepsilon$.",
+          "hint": "For $\\varepsilon=0$ only one root is left."
+        },
+        {
+          "type": "numeric",
+          "q": "By the first correction, what is the root of $x^2+0.2\\,x-1=0$ near $1$?",
+          "answer": 0.9,
+          "tol": 0.001,
+          "explain": "$1-\\tfrac{0.2}2=0.9$. The exact value is about $0.905$.",
+          "hint": "Use $x\\approx1-\\tfrac\\varepsilon2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the simple series for the pendulum fail after a long time?",
+          "choices": [
+            "The small error in the frequency adds up.",
+            "The pendulum stops.",
+            "The equation has no solution."
+          ],
+          "answer": 0,
+          "explain": "After a time of about $\\tfrac1\\varepsilon$ the shift is no longer small.",
+          "hint": "What does the term $t\\sin t$ do?"
+        }
+      ]
+    },
+    "asy-layers": {
+      "title": "Boundary layers and matching",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why must there be a layer in the example?",
+          "choices": [
+            "The number $\\varepsilon$ is negative.",
+            "The equation of first order can satisfy only one of the two conditions.",
+            "The solution is not continuous."
+          ],
+          "answer": 1,
+          "explain": "For each $\\varepsilon>0$ the solution is smooth. It only changes quickly in the layer.",
+          "hint": "How many free constants has the outer solution?"
+        },
+        {
+          "type": "numeric",
+          "q": "Let $b=1$ and $\\varepsilon=0.01$. At which $t$ has the term $e^{-t/\\varepsilon}$ fallen to $e^{-3}$?",
+          "answer": 0.03,
+          "tol": 0.0001,
+          "explain": "$\\tfrac t\\varepsilon=3$ gives $t=0.03$.",
+          "hint": "Solve $t/\\varepsilon=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does matching compare?",
+          "choices": [
+            "the inner solution for $s\\to0$ and the outer one at $t=1$",
+            "the inner solution for $s\\to\\infty$ and the outer one for $t\\to0$",
+            "the derivatives at both ends"
+          ],
+          "answer": 1,
+          "explain": "There is a region that is far out for the layer, but near the wall for the outer solution.",
+          "hint": "Where are both solutions good?"
+        }
+      ]
+    },
+    "asy-wkb": {
+      "title": "WKB approximation",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "At some place $Q$ becomes $16$ times as large. By which factor does the size of the WKB wave change?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "The size is like $Q^{-1/4}$, and $16^{-1/4}=\\tfrac12$.",
+          "hint": "Use $Q^{-1/4}$."
+        },
+        {
+          "type": "mcq",
+          "q": "Where does the WKB approximation break down?",
+          "choices": [
+            "where $Q$ is large",
+            "where $Q=0$",
+            "where $Q$ is constant"
+          ],
+          "answer": 1,
+          "explain": "There $Q^{-1/4}$ is infinite. The Airy function helps.",
+          "hint": "Look at the factor in front."
+        },
+        {
+          "type": "mcq",
+          "q": "A wall is made twice as wide, with the same height. What happens to the probability of about $e^{-w}$ to come through?",
+          "choices": [
+            "It becomes half as large.",
+            "It becomes about $e^{-2w}$.",
+            "It stays the same."
+          ],
+          "answer": 1,
+          "explain": "The exponent contains the integral over the wall.",
+          "hint": "What happens to the integral in the exponent?"
+        }
+      ]
+    },
+    "asy-beyond": {
+      "title": "Stokes lines and Borel summation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What does Borel’s method do first?",
+          "choices": [
+            "It leaves out every second term.",
+            "It divides the coefficients by $n!$.",
+            "It stops at the smallest term."
+          ],
+          "answer": 1,
+          "explain": "The new series often converges near $0$.",
+          "hint": "Read the recipe again."
+        },
+        {
+          "type": "numeric",
+          "q": "The series $1+\\tfrac{1!}x+\\tfrac{2!}{x^2}+\\dots$ has $B(u)=1+u+u^2+\\dots$ At which $u$ is its singularity?",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$B(u)=\\tfrac1{1-u}$. It lies on the positive axis, so one must go around it.",
+          "hint": "Sum the geometric series."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens at a Stokes line?",
+          "choices": [
+            "The function becomes infinite.",
+            "The series begins to converge.",
+            "An exponentially small term is switched on."
+          ],
+          "answer": 2,
+          "explain": "At this place it is smallest compared to the main term.",
+          "hint": "Where does the second exponential function come from?"
+        }
+      ]
+    }
+  }
+}

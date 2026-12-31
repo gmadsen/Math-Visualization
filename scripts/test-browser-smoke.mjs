@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Analysis. The figure module js/figures/limit-charts.mjs: a divergent series, two hills, a spiral, a boundary layer.
+    page: 'asymptotic-methods.html',
+    interact: [
+      { widget: 'w-series', keys: '#w-series-x', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-tail', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-tail', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-hills', keys: '#w-hills-a', press: Array(8).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-phase', keys: '#w-phase-c', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-layer', keys: '#w-layer-b', press: ['ArrowLeft'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-series#1 met', 'prediction w-tail#2 correct', 'goal w-hills#1 met', 'goal w-phase#1 met', 'goal w-layer#1 met'],
+    quiz: 'asy-compare',
+  },
+  {
     // Number theory. The figure module js/figures/orbit-charts.mjs: finite orbits, a clock, canonical heights, odd and even.
     page: 'arithmetic-dynamics.html',
     interact: [
@@ -2323,6 +2337,7 @@ const PHONE_PAGES = [
   { page: 'statistical-decision-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'survival-analysis.html', phone: true, check: phoneWidthCheck },
   { page: 'arithmetic-dynamics.html', phone: true, check: phoneWidthCheck },
+  { page: 'asymptotic-methods.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

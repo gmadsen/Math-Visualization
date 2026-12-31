@@ -1,0 +1,295 @@
+{
+  "topic": "asymptotic-methods",
+  "title": "Asymptotic methods",
+  "hero": "<section class=\"hero\">\n  <h1>Asymptotic methods: simple answers for very large and very small numbers</h1>\n  <p class=\"sub\">Some integrals and equations have no formula, but they become simple when a parameter is large or small. Only the highest point counts, waves cancel, thin layers appear. And a series that diverges can be better than one that converges.</p>\n</section>",
+  "sections": [
+    {
+      "id": "compare",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"compare\">\n<h2>1. What does “about equal” mean?</h2>\n<p>Many quantities of mathematics and physics have no simple formula. But often one parameter is very large or very small, and then something simple appears. How large is $100!$? How does light behave near a shadow? What does a liquid with little friction do near a wall? This page collects the methods that answer such questions.</p>\n<p>We begin with words for “small compared to”. Let $x\\to\\infty$.</p>\n<table class=\"plain\"><thead><tr><th>We write</th><th>if</th><th>Example</th></tr></thead><tbody>\n<tr><td>$f=O(g)$</td><td>$|f|\\le C|g|$ for all large $x$, with some number $C$</td><td>$3x+\\sin x=O(x)$</td></tr>\n<tr><td>$f=o(g)$</td><td>$f/g\\to0$</td><td>$\\log x=o(x)$</td></tr>\n<tr><td>$f\\sim g$</td><td>$f/g\\to1$</td><td>$x^2+x\\sim x^2$</td></tr>\n</tbody></table>\n<p>The sign $\\sim$ speaks about the <em>ratio</em>. The difference may still grow: $x^2+x\\sim x^2$, but the difference is $x$.</p>\n<div class=\"note\"><strong>Definition</strong> (Henri Poincaré, 1886). The series $a_0+\\tfrac{a_1}x+\\tfrac{a_2}{x^2}+\\dots$ is an <strong>asymptotic expansion</strong> of $f$ if for <em>each</em> $N$\n$$f(x)=a_0+\\frac{a_1}x+\\dots+\\frac{a_N}{x^N}+O\\Bigl(\\frac1{x^{N+1}}\\Bigr)\\qquad(x\\to\\infty).$$</div>\n<p>Compare this with convergence. A <a href=\"./real-analysis.html#power-series-real\">convergent series</a> gives $f(x)$ for a <em>fixed</em> $x$, if we take more and more terms. An asymptotic expansion makes a promise for a <em>fixed</em> number of terms, if $x$ grows. It may diverge for every $x$.</p>\n<p>A function has at most one expansion of this kind, since the coefficients can be found one after the other as limits. But different functions can have the same expansion. For example $e^{-x}$ has the expansion $0+0+0+\\dots$, because it is smaller than each power of $\\tfrac1x$. We come back to this in section 9.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-compare",
+          "html": "<div class=\"quiz\" data-concept=\"asy-compare\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "divergent",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"divergent\">\n<h2>2. A divergent series that works</h2>\n<p>Take the integral</p>\n$$F(x)=\\int_0^\\infty\\frac{e^{-t}}{1+t/x}\\,dt.$$\n<p>For large $x$ the denominator is nearly $1$, so $F(x)\\to1$. To get more, write the fraction as a geometric series and integrate each term. Since $\\int_0^\\infty t^ne^{-t}dt=n!$, we find</p>\n$$1-\\frac{1!}x+\\frac{2!}{x^2}-\\frac{3!}{x^3}+\\frac{4!}{x^4}-\\dots$$\n<p>This series diverges for <em>every</em> $x$: the factorials win. The reason is a small crime. The geometric series holds only for $t\\lt x$, and we have integrated over all $t$. Nevertheless, the first terms are excellent.</p>\n<p>In the figure each point shows the error of the sum with a certain number of terms. The scale on the left shows powers of ten: $-3$ means an error of one thousandth. The yellow point is your choice (or an arrow, if the error is too large for the frame), and the large green point marks the best choice.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "limit-charts",
+          "params": {
+            "widgetId": "w-series",
+            "mode": "series",
+            "title": "How many terms are best?",
+            "hint": "choose $x$ and the number of terms; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why is the error so small? The proof uses only the finite geometric sum. We call the term with $n!$ the term number $n$, so that the sum begins with number $0$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-tail",
+            "title": "The error is smaller than the next term",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 132",
+            "steps": [
+              {
+                "title": "Stop the geometric sum",
+                "body": "For $q=-\\tfrac tx$ we have $\\dfrac1{1-q}=1+q+\\dots+q^{N-1}+\\dfrac{q^N}{1-q}$, and this is true for every $t\\ge0$. Multiply by $e^{-t}$ and integrate. The last piece gives the error.",
+                "svgInner": "<path d=\"M8,112H184\" stroke=\"var(--mute)\" stroke-width=\"2\"/><rect x=\"16\" y=\"32\" width=\"16\" height=\"80\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"40\" y=\"56\" width=\"16\" height=\"56\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"64\" y=\"72\" width=\"16\" height=\"40\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"100\" y=\"82\" width=\"16\" height=\"30\" fill=\"var(--pink)\" opacity=\"1\"/><text x=\"108\" y=\"72\" font-size=\"18\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">?</text><text x=\"198\" y=\"58\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the sum has a rest</text><text x=\"198\" y=\"77\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">that we know</text>"
+              },
+              {
+                "title": "Look at the rest",
+                "body": "The error has the size $\\displaystyle\\int_0^\\infty\\frac{(t/x)^N}{1+t/x}\\,e^{-t}dt$. The factor $\\dfrac1{1+t/x}$ lies between $0$ and $1$.",
+                "svgInner": "<path d=\"M8,112H184\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M12,24H184\" stroke=\"var(--mute)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path d=\"M12,24C50,60 100,84 184,96\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.6\"/><text x=\"176\" y=\"18\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--mute) var(--accent-text-mix), var(--ink))\">1</text><text x=\"198\" y=\"58\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the factor is</text><text x=\"198\" y=\"77\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">between 0 and 1</text>",
+                "ask": {
+                  "prompt": "How large is $\\dfrac1{1+t/x}$ for $t>0$ and $x>0$?",
+                  "options": [
+                    "larger than $1$",
+                    "between $0$ and $1$",
+                    "it can have any sign"
+                  ],
+                  "answer": 1,
+                  "why": "The denominator is larger than $1$."
+                }
+              },
+              {
+                "title": "Leave the factor out",
+                "body": "So the error is smaller than $\\displaystyle\\int_0^\\infty\\frac{t^N}{x^N}e^{-t}dt=\\frac{N!}{x^N}$. This is the first term that we have left out.",
+                "svgInner": "<path d=\"M8,112H184\" stroke=\"var(--mute)\" stroke-width=\"2\"/><rect x=\"50\" y=\"32\" width=\"16\" height=\"80\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"80\" y=\"62\" width=\"16\" height=\"50\" fill=\"var(--pink)\" opacity=\"1\"/><path d=\"M76,62H150\" stroke=\"var(--mute)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><rect x=\"124\" y=\"80\" width=\"16\" height=\"32\" fill=\"var(--yellow)\" opacity=\"1\"/><text x=\"198\" y=\"58\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">error smaller than</text><text x=\"198\" y=\"77\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the next term</text>",
+                "ask": {
+                  "prompt": "What is $\\displaystyle\\int_0^\\infty\\frac{t^N}{x^N}e^{-t}dt$?",
+                  "options": [
+                    "$\\dfrac{N!}{x^N}$",
+                    "$\\dfrac{1}{x^N}$",
+                    "$\\dfrac{N!}{x}$"
+                  ],
+                  "answer": 0,
+                  "why": "The number $x^N$ does not depend on $t$, and $\\int_0^\\infty t^Ne^{-t}dt=N!$."
+                }
+              },
+              {
+                "title": "Where to stop",
+                "body": "From one term to the next the factor is $\\tfrac{N+1}x$. So the terms get smaller as long as $N+1\\lt x$, and then they grow. It is best to stop near the smallest term.",
+                "svgInner": "<path d=\"M8,112H184\" stroke=\"var(--mute)\" stroke-width=\"2\"/><rect x=\"12\" y=\"28\" width=\"16\" height=\"84\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"36\" y=\"54\" width=\"16\" height=\"58\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"60\" y=\"72\" width=\"16\" height=\"40\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"84\" y=\"82\" width=\"16\" height=\"30\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"108\" y=\"86\" width=\"16\" height=\"26\" fill=\"var(--yellow)\" opacity=\"1\"/><rect x=\"132\" y=\"80\" width=\"16\" height=\"32\" fill=\"var(--blue)\" opacity=\"1\"/><rect x=\"156\" y=\"62\" width=\"16\" height=\"50\" fill=\"var(--blue)\" opacity=\"1\"/><text x=\"198\" y=\"58\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">stop at the</text><text x=\"198\" y=\"77\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">smallest term</text>",
+                "ask": {
+                  "prompt": "When is the term number $N+1$ smaller than the term number $N$?",
+                  "options": [
+                    "always",
+                    "if $N+1>x$",
+                    "if $N+1\\lt x$"
+                  ],
+                  "answer": 2,
+                  "why": "The quotient of the two is $\\tfrac{(N+1)!}{x^{N+1}}\\cdot\\tfrac{x^N}{N!}=\\tfrac{N+1}x$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-tail"
+        },
+        {
+          "type": "raw",
+          "html": "<p>At the best place the first omitted term is about $\\sqrt{2\\pi x}\\,e^{-x}$, and the error is about half of it. So we do not reach every accuracy, but the error is <em>exponentially</em> small. For $x=10$ it is less than $0.0002$. To take a divergent series and to stop at the smallest term is called <strong>optimal truncation</strong>. Astronomers did this long before there was a theory.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-divergent",
+          "html": "<div class=\"quiz\" data-concept=\"asy-divergent\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "laplace",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"laplace\">\n<h2>3. Only the highest point counts</h2>\n<p>How large is $\\int_a^be^{-x\\,h(t)}dt$ for large $x$? The function $e^{-xh}$ is largest where $h$ is smallest. If $x$ is large, everything else is tiny compared to this place. Pierre-Simon Laplace used this in 1774.</p>\n<div class=\"note\"><strong>Laplace’s method.</strong> Let $h$ be smooth with its only minimum at a point $c$ inside the interval, let $h''(c)>0$, and let $g$ be continuous with $g(c)\\ne0$. Then\n$$\\int_a^bg(t)\\,e^{-x\\,h(t)}dt\\ \\sim\\ g(c)\\,e^{-x\\,h(c)}\\sqrt{\\frac{2\\pi}{x\\,h''(c)}}\\qquad(x\\to\\infty).$$</div>\n<p>The reason is simple. Near $c$ we have $h(t)\\approx h(c)+\\tfrac12h''(c)(t-c)^2$, so the function looks like a bell curve, and its area is known. The width of the bell is like $\\tfrac1{\\sqrt x}$.</p>\n<p>The figure takes $h(t)=(t^2-1)^2+a\\,t$. This $h$ has two valleys, and so $e^{-xh}$ has two hills. The dashed curve is the bell at the highest hill (at both, if they are equally high).</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "limit-charts",
+          "params": {
+            "widgetId": "w-hills",
+            "mode": "hills",
+            "title": "Two hills",
+            "hint": "choose $x$ and the tilt $a$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Example.</strong> The <a href=\"./special-functions.html#gamma\">Gamma function</a> gives $n!=\\int_0^\\infty t^ne^{-t}dt$. Put $t=nu$. Then</p>\n$$n!=n^{n+1}\\int_0^\\infty e^{-n(u-\\log u)}du.$$\n<p>The function $h(u)=u-\\log u$ has its minimum at $u=1$ with $h(1)=1$ and $h''(1)=1$. This gives <strong>Stirling’s formula</strong></p>\n$$n!\\sim\\sqrt{2\\pi n}\\,\\Bigl(\\frac ne\\Bigr)^n.$$\n<p>For $n=10$ it gives $3\\,598\\,696$ in place of $3\\,628\\,800$, so it is wrong by less than one hundredth. The next terms are $1+\\tfrac1{12n}+\\tfrac1{288n^2}-\\dots$ as a factor. This series diverges, too.</p>\n<p>The same thought is behind the theory of <a href=\"./large-deviations.html#cramer\">large deviations</a>: of all ways in which something rare can happen, only the least unlikely one counts.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-laplace",
+          "html": "<div class=\"quiz\" data-concept=\"asy-laplace\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "stationary",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"stationary\">\n<h2>4. When waves cancel</h2>\n<p>Now put an $i$ into the exponent: $\\int_a^bg(t)\\,e^{i\\,x\\,h(t)}dt$. The function under the integral has a constant size, but it turns around faster and faster if $x$ grows. No place is higher than the others. Still, some places count more.</p>\n<p>Where $h'(t)\\ne0$, neighbouring pieces cancel. Where $h'(c)=0$, the turning pauses, and pieces near $c$ point in nearly the same direction. This is the <strong>method of stationary phase</strong>.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let $g$ and $h$ be smooth on $[a,b]$.\n<ul>\n<li>If $h'\\ne0$ on all of $[a,b]$, then the integral is $O(\\tfrac1x)$.</li>\n<li>If $h'$ is $0$ only at one point $c$ inside, with $h''(c)\\ne0$ and $g(c)\\ne0$, then the integral is\n$$\\sim\\ g(c)\\,e^{i\\,x\\,h(c)}\\,e^{\\pm i\\pi/4}\\sqrt{\\frac{2\\pi}{x\\,|h''(c)|}},$$\nwith the sign of $h''(c)$ in front of $i\\pi/4$.</li>\n</ul></div>\n<p>The first line comes from integration by parts. The figure shows $\\int_{-2}^2e^{i\\,x(t-c)^2}dt$. On the left you see the real part of the function, on the right how the integral grows as a path in the complex plane, from one pink point to the other. The yellow piece belongs to the neighbourhood of $c$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "limit-charts",
+          "params": {
+            "widgetId": "w-phase",
+            "mode": "phase",
+            "title": "A path with two spirals",
+            "hint": "choose $x$ and the place $c$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The path is a part of the spiral of Leonhard Euler and Alfred Cornu. It tells how light goes around an edge. In general, light can be described as a sum over all ways. For a short wavelength only those ways count for which the travel time is stationary. These are the rays that we know: this is Fermat’s principle. In the same way classical mechanics comes out of <a href=\"./schrodinger-equation.html#path-integral\">quantum mechanics</a>. For pseudodifferential operators the method is a daily tool, see <a href=\"./microlocal-analysis.html#fio\">Fourier integral operators</a>.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-stationary",
+          "html": "<div class=\"quiz\" data-concept=\"asy-stationary\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "saddle",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"saddle\">\n<h2>5. Change the path</h2>\n<p>For a <a href=\"./complex-analysis.html#cauchy-theorem\">holomorphic function</a> we may move the path of integration without changing the integral, if the ends stay and no singularity is in the way. So we can look for a better path. A good one goes through a point with $h'(c)=0$ in the direction in which $e^{-xh}$ falls most quickly.</p>\n<p>By the maximum principle $\\operatorname{Re}h$ has no true minimum in the complex plane. So $c$ is a <strong>saddle</strong>: in one direction the function $|e^{-xh}|$ falls to both sides, in the other one it rises. In the first direction the imaginary part of $h$ is constant along the best path, so nothing turns, and Laplace’s method applies. This is the <strong>method of steepest descent</strong>. Bernhard Riemann used it in a paper that appeared after his death, and Peter Debye published it in 1909 for Bessel functions.</p>\n<p><strong>Example: the Airy function.</strong> In 1838 George Airy studied the light near a rainbow and found the integral</p>\n$$\\operatorname{Ai}(x)=\\frac1\\pi\\int_0^\\infty\\cos\\Bigl(\\frac{t^3}3+xt\\Bigr)dt.$$\n<p>It solves the equation $y''=xy$. The phase $\\tfrac{t^3}3+xt$ has the derivative $t^2+x$.</p>\n<ul>\n<li>For $x\\lt0$ there are two real stationary points $\\pm\\sqrt{|x|}$. Two waves meet, and $\\operatorname{Ai}$ oscillates. These are the extra bows inside the main rainbow.</li>\n<li>For $x>0$ the saddles are $\\pm i\\sqrt x$. We move the path up to $i\\sqrt x$ and find\n$$\\operatorname{Ai}(x)\\sim\\frac{e^{-\\frac23x^{3/2}}}{2\\sqrt\\pi\\,x^{1/4}}.$$</li>\n</ul>\n<p>Airy could only compute the first two dark bands, because the convergent series needs too many terms. In 1850 George Stokes used the divergent series and got fifty of them with little work.</p>\n<p>With the same method Godfrey Hardy and Srinivasa Ramanujan found in 1918 how the number of <a href=\"./partitions-generating-functions.html#pn\">partitions</a> grows: $p(n)\\sim\\tfrac1{4n\\sqrt3}e^{\\pi\\sqrt{2n/3}}$.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-saddle",
+          "html": "<div class=\"quiz\" data-concept=\"asy-saddle\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "perturbation",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"perturbation\">\n<h2>6. A small number in an equation</h2>\n<p>Now the small number $\\varepsilon$ stands in an equation. The first idea is to put $\\varepsilon=0$ and to correct the result with powers of $\\varepsilon$. Sometimes this works, and sometimes it fails.</p>\n<p><strong>It works</strong> for $x^2+\\varepsilon x-1=0$. Put $x=1+a\\varepsilon+b\\varepsilon^2+\\dots$ and compare the powers of $\\varepsilon$. This gives $x=1-\\tfrac\\varepsilon2+\\tfrac{\\varepsilon^2}8+\\dots$, and the other root in the same way. Such a problem is called <strong>regular</strong>.</p>\n<p><strong>It fails</strong> for $\\varepsilon x^2+x-1=0$. For $\\varepsilon=0$ only one root is left, $x=1$. Where is the other one? It must be so large that the first term counts. Try all pairs of terms that could cancel each other. If the first two do, $\\varepsilon x^2\\approx-x$, then $x\\approx-\\tfrac1\\varepsilon$, and the third term is in fact small in comparison. So the second root runs to infinity for $\\varepsilon\\to0$. Such a problem is <strong>singular</strong>. The way to find the right pair is called <strong>dominant balance</strong>.</p>\n<p>There is another trap: a small effect can add up over a long time. Take a pendulum with a small swing,</p>\n$$y''+y-\\varepsilon y^3=0,\\qquad y(0)=1,\\quad y'(0)=0.$$\n<p>The simple series gives $y=\\cos t+\\varepsilon\\bigl(\\tfrac38t\\sin t+\\dots\\bigr)$. The term with $t\\sin t$ grows without bound, although the true solution is periodic. What went wrong? The pendulum swings a little slower than $\\cos t$, and we have expanded a shift in time.</p>\n<p>The cure is to expand the frequency, too: put $y=Y(\\omega t)$ with $\\omega=1+\\omega_1\\varepsilon+\\dots$, and choose $\\omega_1$ so that no growing term appears. This gives $\\omega=1-\\tfrac38\\varepsilon+\\dots$ Anders Lindstedt found the trick in 1882, and Poincaré made a theory of it for the motion of the planets. In the <a href=\"./three-body-problem.html\">three-body problem</a> the series that arise in this way mostly diverge.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-perturbation",
+          "html": "<div class=\"quiz\" data-concept=\"asy-perturbation\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"layers\">\n<h2>7. Thin layers</h2>\n<p>What if $\\varepsilon$ stands in front of the highest derivative? Let</p>\n$$\\varepsilon y''+b\\,y'+y=0,\\qquad y(0)=y(1)=1,\\qquad b=1\\text{ or }b=-1.$$\n<p>For $\\varepsilon=0$ the equation is only of the first order. Its solution has one free constant, but there are two conditions. So the approximation must fail somewhere, in a thin <strong>boundary layer</strong>.</p>\n<p>Take $b=1$. Outside of the layer $y'+y\\approx0$, and with $y(1)=1$ we get the <strong>outer solution</strong> $e^{1-t}$. At $t=0$ it has the value $e$ and not $1$. Near $0$ we use a magnifying glass, $t=\\varepsilon s$. Then the equation becomes $y_{ss}+y_s+\\varepsilon y=0$, and the last term is small. So the <strong>inner solution</strong> is $A+B\\,e^{-s}$.</p>\n<p>How do the two fit together? Far out in the layer, $s\\to\\infty$, the inner solution tends to $A$. Near the wall, $t\\to0$, the outer one tends to $e$. So $A=e$, and $y(0)=1$ gives $B=1-e$. This is called <strong>matching</strong>. Together we get one approximation for the whole interval:</p>\n$$y\\approx e^{1-t}+(1-e)\\,e^{-t/\\varepsilon}.$$\n<p>In the figure the solution is yellow, the outer solution blue, and the joined approximation is the pink dashed curve.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "limit-charts",
+          "params": {
+            "widgetId": "w-layer",
+            "mode": "layer",
+            "title": "Where is the layer?",
+            "hint": "choose $\\varepsilon$ and the sign $b$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Ludwig Prandtl had this idea in 1904 for the flow around a wing. The friction of air is tiny, and without friction there is no drag at all in the theory. But at the surface the air stands still. So there must be a thin layer in which the speed changes quickly, and there the friction is important. See the page on <a href=\"./fluid-dynamics.html\">fluid dynamics</a>. That the boundary layer equations really describe the limit of small friction is proved only in special cases.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-layers",
+          "html": "<div class=\"quiz\" data-concept=\"asy-layers\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "wkb",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"wkb\">\n<h2>8. Short waves in a changing medium</h2>\n<p>Take the equation $y''+x^2Q(t)\\,y=0$ with a large number $x$. If $Q$ is a constant, the solutions are waves $e^{\\pm ix\\sqrt Q\\,t}$. If $Q$ changes slowly compared to the wavelength, we expect a wave whose frequency and size change slowly. Put $y=e^{ixS_0+S_1+\\dots}$ and compare the powers of $x$. The result is</p>\n$$y\\approx\\frac1{Q(t)^{1/4}}\\exp\\Bigl(\\pm i\\,x\\int^t\\sqrt{Q(s)}\\,ds\\Bigr).$$\n<p>This is the <strong>WKB approximation</strong>, after Gregor Wentzel, Hendrik Kramers and Léon Brillouin, who used it in 1926 for the new quantum mechanics. Joseph Liouville and George Green had it already in 1837. The size $Q^{-1/4}$ says that the energy flow is constant: a water wave gets higher when it slows down near the beach.</p>\n<p>At a <strong>turning point</strong> $Q=0$ the approximation breaks down. Near a simple zero the equation looks like $y''=ty$ with a new scale, and this is the equation of section 5. So the Airy function builds the bridge from the side where $y$ oscillates to the side where it fades.</p>\n<p>For the <a href=\"./schrodinger-equation.html#stationary\">Schrödinger equation</a> $-\\tfrac{\\hbar^2}{2m}y''+V(t)y=Ey$ we have $Q=2m(E-V)$ and $x=\\tfrac1\\hbar$. A particle between two turning points $a$ and $b$ needs a wave that fits. The two bridges together give</p>\n$$\\int_a^b\\sqrt{2m(E-V(t))}\\,dt\\approx\\pi\\hbar\\bigl(n+\\tfrac12\\bigr),\\qquad n=0,1,2,\\dots$$\n<p>So only certain energies are possible. For the harmonic oscillator $V=\\tfrac12m\\omega^2t^2$ the integral is $\\tfrac{\\pi E}\\omega$, and we find $E=\\hbar\\omega(n+\\tfrac12)$. This happens to be exact. Where $E\\lt V$, the wave fades but does not vanish. A particle can come through a wall with a probability of about $e^{-\\frac2\\hbar\\int\\sqrt{2m(V-E)}}$. George Gamow, and independently Ronald Gurney and Edward Condon, explained radioactive decay in this way in 1928.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-wkb",
+          "html": "<div class=\"quiz\" data-concept=\"asy-wkb\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "beyond",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"beyond\">\n<h2>9. Behind the last useful term</h2>\n<p>An expansion in powers of $\\tfrac1x$ does not see terms like $e^{-x}$. Can they be important? Yes. In 1857 Stokes noted something strange. Follow the Airy function around in the complex plane. In some directions one exponential function describes it, in others two are needed. Where does the second one come from? It is switched on at a <strong>Stokes line</strong>, at the place where it is smallest compared with the first one and hides behind its error. Michael Berry showed in 1989 that this switch is not a jump but follows a smooth curve, always the same one.</p>\n<p>So the divergent series knows more than one thinks. Émile Borel found in 1899 how to get it out. Divide the coefficient of $\\tfrac1{x^n}$ by $n!$. Often the new series converges near $0$. Continue its sum $B(t)$ along the positive axis, and take</p>\n$$\\int_0^\\infty e^{-t}\\,B\\bigl(\\tfrac tx\\bigr)\\,dt.$$\n<p>For the series of section 2 this gives $B(u)=1-u+u^2-\\dots=\\tfrac1{1+u}$, and we get back exactly the integral $F(x)$. The singularity at $u=-1$ is the reason for the divergence. If a singularity lies on the positive axis, one must go around it, above or below. The two results differ by an exponentially small term, and it is just the one of Stokes. Jean Écalle made this into a theory around 1980 and called it <strong>resurgence</strong>: the coefficients of one expansion contain the other expansions of the same problem.</p>\n<p>In physics divergent series are normal. Freeman Dyson argued in 1952 that the series of quantum electrodynamics must diverge. Carl Bender and Tai Tsun Wu studied in 1969 how fast the series for the energies of an oscillator with an additional force $t^4$ diverges. Sandro Graffi, Vincenzo Grecchi and Barry Simon proved in 1970 that Borel’s method gives the true energies from it.</p>\n<p>What is new? (As of December 2026.)</p>\n<ul>\n<li><strong>WKB without error.</strong> Nikita Nikolaev proved in a paper of 2023 that for a large class of equations as in section 8 the divergent WKB series can be summed with Borel’s method. The result is a true solution, and there is only one of this kind.</li>\n<li><strong>Light behind a lens of plasma or gravity.</strong> In a preprint of February 2026 Job Feldbrugge, Samuel Crew and Ue-Li Pen apply all this to the light of distant stars that passes a lens on its way. Each ray has its own divergent series. With the methods of this section they compute the image where rays meet and the simple formula of section 4 becomes infinite.</li>\n<li><strong>Quantum electrodynamics.</strong> Whether the series of the full theory can be summed in Borel’s way at all is not known.</li>\n</ul>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "asy-beyond",
+          "html": "<div class=\"quiz\" data-concept=\"asy-beyond\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
