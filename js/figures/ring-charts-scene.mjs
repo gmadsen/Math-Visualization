@@ -115,7 +115,7 @@ export const GOALS = {
       goal: 'Find an $A$ with $A^2=A$.',
       check: (s) => factor(s) === 1 || '$A^2$ is not $A$.',
       why: 'Then $A$ is a projection. The ring has many of them, and they split it into pieces: $1=A+(1-A)$.',
-      hint: 'The two directions should be perpendicular.',
+      hint: 'The two directions should be perpendicular. If you get $-A$, turn one of them by $180^\\circ$.',
     },
     {
       goal: 'Find an $A$ with $A^2\\ne0$, but $A^3=0$.',
