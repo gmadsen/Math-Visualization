@@ -1102,6 +1102,19 @@ const PAGES = [
     quiz: 'tr-algebraic',
   },
   {
+    // Complexity theory. Plane figures of js/figures/complexity-planes.mjs: cells and vertices to tap, buttons, a slider.
+    page: 'complexity-theory.html',
+    interact: [
+      { widget: 'w-cx-growth', click: '#gr-b [data-v="12"]' },
+      { widget: 'w-cx-witness', click: '#w-cx-witness-board [data-key="n2"]' },
+      { widget: 'w-cx-gates', click: '#w-cx-gates-board [data-key="y"]' },
+      { widget: 'w-cx-clique', click: '#cl-f [data-v="second"]' },
+      { widget: 'w-cx-game', click: '#w-cx-game-board [data-key="e2"]' },
+      { widget: 'w-cx-diagonal', click: '#w-cx-diagonal-board [data-key="c00"]' },
+    ],
+    quiz: 'cx-reductions',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

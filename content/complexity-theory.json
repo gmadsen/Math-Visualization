@@ -1,31 +1,41 @@
 {
   "topic": "complexity-theory",
   "title": "Complexity theory",
-  "hero": "<section class=\"hero\">\n  <h1>Complexity theory</h1>\n  <p class=\"sub\">Once we know what is computable, the next question is what is computable <em>cheaply</em>. Time and space, big-O and big-Omega, P and NP, polynomial-time reductions, the Cook–Levin tableau, Savitch's recursive simulation, and the diagonal hierarchy theorems — six concepts that carve the feasible from the infeasible.</p>\n</section>",
-  "intro": "<p>Computability fixed the boundary between solvable and unsolvable. Complexity refines the solvable side: how do resource costs (time, memory, randomness, advice) scale with input size? The headline class is $\\mathsf{P}$ — problems decidable by a deterministic Turing machine in polynomial time — paired with $\\mathsf{NP}$, problems with a polynomial-time <em>verifier</em>. Whether $\\mathsf{P}=\\mathsf{NP}$ is the deepest open problem in the field. Around this central drama sit the rest of the cast: polynomial-time reductions, NP-completeness, PSPACE, the hierarchy theorems, and the few separations we can actually prove.</p>\n\n<div class=\"note\"><strong>Plan.</strong> Section 1 fixes asymptotic notation and the time class $\\mathrm{DTIME}$. Section 2 introduces $\\mathsf{P}$ and $\\mathsf{NP}$ via the verifier definition. Section 3 establishes Cook–Levin and the notion of NP-completeness. Section 4 walks the Karp web — how 3-SAT propagates hardness to clique, vertex-cover, Hamiltonian cycle, subset-sum. Section 5 does the same for space: $\\mathsf{PSPACE}$, Savitch, TQBF. Section 6 turns the diagonal back on time and space themselves to prove the only strict separations we know.</div>",
+  "hero": "<section class=\"hero\">\n  <h1>Complexity theory</h1>\n  <p class=\"sub\">Some problems have an algorithm, and still no computer will ever solve them for large inputs, because the algorithm takes too long. Complexity theory asks how much time and memory a problem needs. Its best known question is whether finding a solution is harder than checking one. This is the question of $\\mathsf P$ and $\\mathsf{NP}$, and it is open.</p>\n</section>",
   "sections": [
     {
       "id": "time",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"time\">\n<h2>1. Time complexity and big-O</h2>\n\n<p>Fix a multitape Turing-machine model. The running time $t_M(x)$ of $M$ on input $x$ is the number of transitions before $M$ halts. The <strong>time class</strong> is</p>\n\n\\[ \\mathrm{DTIME}(f(n)) \\;=\\; \\{\\,L : \\exists\\,M\\text{ deciding }L\\text{ with }t_M(x)\\le f(|x|)\\text{ for all }x\\,\\}. \\]\n\n<p>Constants and lower-order terms are absorbed by <em>asymptotic notation</em>:</p>\n<ul>\n  <li><strong>Big-O.</strong> $f=O(g)$ iff $\\exists c>0,\\,n_0$ with $f(n)\\le c\\,g(n)$ for $n\\ge n_0$.</li>\n  <li><strong>Big-Omega.</strong> $f=\\Omega(g)$ iff $g=O(f)$.</li>\n  <li><strong>Big-Theta.</strong> $f=\\Theta(g)$ iff $f=O(g)$ and $f=\\Omega(g)$.</li>\n  <li><strong>Little-o.</strong> $f=o(g)$ iff $f(n)/g(n)\\to 0$.</li>\n</ul>\n\n<div class=\"ok\"><strong>Polynomial vs exponential.</strong> $\\mathsf{P}=\\bigcup_{k\\ge 1}\\mathrm{DTIME}(n^k)$ is the working notion of feasible. $\\mathsf{EXP}=\\bigcup_{k\\ge 1}\\mathrm{DTIME}(2^{n^k})$. The gap between $n^{100}$ and $2^n$ is enormous in practice but feels small on a log-log plot — the widget makes this concrete.</div>\n\n<p>The widget plots five canonical growth rates on log-log axes. On a linear scale, $2^n$ swallows $n^{100}$ instantly; on log-log, polynomials are <em>straight lines</em> (slope $=$ degree) and exponentials are <em>upward-curving</em> (slope $\\to\\infty$). Drag the slider to see where each curve sits at $n=2^k$.</p>\n\n"
+          "html": "<section id=\"time\">\n<h2>1. How the time grows</h2>\n<p>An algorithm gets an input, for example a list of numbers written with the signs $0$ and $1$. Let $n$ be the number of these signs, the <strong>length</strong> of the input. We count the steps of the algorithm in the worst case, that is for the slowest input of length $n$. The exact number depends on the machine. What matters is how it grows with $n$.</p>\n<p>Compare two algorithms, one with $n^3$ steps and one with $2^n$ steps.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "complexity-growth-rates",
+          "slug": "complexity-planes",
           "params": {
-            "widgetId": "w-bigo",
-            "title": "Growth rates on log-log axes",
-            "hint": "drag $n$ to read off each function's value",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"bigo-k\">$\\log_2 n$</label>\n    <input type=\"range\" id=\"bigo-k\" min=\"1\" max=\"20\" value=\"8\" step=\"1\">\n    <span class=\"readout\" id=\"bigo-k-val\" style=\"min-width:5em\">k=8 → n=256</span>\n  </div>\n  <svg id=\"bigo-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Growth rate comparison</title></svg>\n  <div class=\"readout\" id=\"bigo-out\"></div>",
-            "sectionComment": "=========================== Big-O log-log widget ===========================",
-            "bodyScript": "  const svg=$('#bigo-svg'), out=$('#bigo-out'), kIn=$('#bigo-k'), kVal=$('#bigo-k-val');\n  const W=620, H=320, padL=60, padR=30, padT=30, padB=40;\n  const KMIN=1, KMAX=20;\n  // y axis: log2(value), capped at 80 to keep 2^20 = 2^20 visible\n  const YMAX = 80;\n  // functions: name, color, log2-value at exponent k where n=2^k\n  const funcs = [\n    {id:'logn', name:'log n',    color:'var(--cyan)',   log2: k => Math.log2(Math.max(1, k))},\n    {id:'n',    name:'n',        color:'var(--blue)',   log2: k => k},\n    {id:'nlogn',name:'n log n',  color:'var(--green)',  log2: k => k + Math.log2(Math.max(1,k))},\n    {id:'n2',   name:'n²',       color:'var(--violet)', log2: k => 2*k},\n    {id:'2n',   name:'2^n',      color:'var(--pink)',   log2: k => Math.pow(2, k)}\n  ];\n\n  function xPx(k){ return padL + (k - KMIN) / (KMAX - KMIN) * (W - padL - padR); }\n  function yPx(v){ return H - padB - Math.min(v, YMAX) / YMAX * (H - padT - padB); }\n\n  function render(){\n    svg.innerHTML='';\n    // axes\n    svg.appendChild(SVG('line',{x1:padL, y1:H-padB, x2:W-padR, y2:H-padB,\n      stroke:'var(--line)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:padL, y1:padT, x2:padL, y2:H-padB,\n      stroke:'var(--line)','stroke-width':1}));\n    // x ticks (every 4)\n    for(let k=KMIN;k<=KMAX;k+=4){\n      const x=xPx(k);\n      svg.appendChild(SVG('line',{x1:x, y1:H-padB, x2:x, y2:H-padB+4,\n        stroke:'var(--mute)','stroke-width':1}));\n      const t=SVG('text',{x, y:H-padB+18,'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n      t.textContent = `2^${k}`;\n      svg.appendChild(t);\n    }\n    // y ticks\n    [1,4,16,64].forEach(v => {\n      const y=yPx(v);\n      svg.appendChild(SVG('line',{x1:padL-4, y1:y, x2:padL, y2:y,\n        stroke:'var(--mute)','stroke-width':1}));\n      const t=SVG('text',{x:padL-8, y:y+4,'text-anchor':'end','font-size':11, fill:'var(--mute)'});\n      t.textContent = `2^${v}`;\n      svg.appendChild(t);\n    });\n    // axis labels\n    const xl=SVG('text',{x:(padL+W-padR)/2, y:H-6,'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    xl.textContent = 'input size n  (log scale)';\n    svg.appendChild(xl);\n    const yl=SVG('text',{x:14, y:(padT+H-padB)/2,'text-anchor':'middle','font-size':12,\n      fill:'var(--mute)', transform:`rotate(-90, 14, ${(padT+H-padB)/2})`});\n    yl.textContent = 'value f(n)  (log scale)';\n    svg.appendChild(yl);\n\n    // plot each function\n    funcs.forEach(f => {\n      let d = '';\n      for(let k=KMIN;k<=KMAX;k++){\n        const v = f.log2(k);\n        const x = xPx(k), y = yPx(v);\n        d += (k===KMIN ? `M${x} ${y}` : ` L${x} ${y}`);\n      }\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:f.color,'stroke-width':2}));\n    });\n\n    // marker for current k\n    const k = parseInt(kIn.value, 10);\n    const cx = xPx(k);\n    svg.appendChild(SVG('line',{x1:cx, y1:padT, x2:cx, y2:H-padB,\n      stroke:'var(--yellow)','stroke-width':1, 'stroke-dasharray':'3 3'}));\n    funcs.forEach(f => {\n      const v = f.log2(k);\n      const cy = yPx(v);\n      svg.appendChild(SVG('circle',{cx, cy, r:4, fill:f.color,\n        stroke:'var(--bg)','stroke-width':1.5}));\n    });\n\n    // legend (viewport coords)\n    funcs.forEach((f,i) => {\n      const ly = padT + 14 + i*18;\n      svg.appendChild(SVG('rect',{x:W-padR-110, y:ly-9, width:14, height:3,\n        fill:f.color}));\n      const t = SVG('text',{x:W-padR-92, y:ly-3,'font-size':12, fill:f.color});\n      t.textContent = f.name;\n      svg.appendChild(t);\n    });\n  }\n\n  function update(){\n    const k = parseInt(kIn.value, 10);\n    const n = Math.pow(2, k);\n    kVal.textContent = `k=${k} → n=${n.toLocaleString()}`;\n    const lines = funcs.map(f => {\n      const v = f.log2(k);\n      const approx = v >= 60 ? `2^${v.toFixed(0)} (≈ ${v.toFixed(1)} bits)`\n                              : Math.round(Math.pow(2, v)).toLocaleString();\n      return `${f.name.padEnd(8)} = ${approx}`;\n    });\n    out.textContent =\n      `at n = 2^${k} = ${n.toLocaleString()}:\\n\\n` +\n      lines.join('\\n') +\n      `\\n\\nA polynomial n^d on log-log is a line of slope d.\\n` +\n      `An exponential 2^n rises off-chart almost immediately.`;\n    render();\n  }\n\n  kIn.addEventListener('input', update);\n  update();"
+            "widgetId": "w-cx-growth",
+            "title": "Which one can we still wait for?",
+            "hint": "move $n$; the dashed line shows how many steps we can afford",
+            "figure": "growth",
+            "controls": "<div class=\"row\" id=\"gr-b\" role=\"group\" aria-label=\"The number of steps that we can afford\"><span class=\"small\">steps</span><button type=\"button\" data-v=\"6\">$10^6$</button><button type=\"button\" data-v=\"9\">$10^9$</button><button type=\"button\" data-v=\"12\">$10^{12}$</button></div><div class=\"row\"><label for=\"gr-n\">length $n$</label><input id=\"gr-n\" type=\"range\" min=\"1\" max=\"60\" step=\"1\" value=\"20\" aria-label=\"The input length n\"><span id=\"gr-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A faster computer helps the first algorithm much more than the second one. The reason is not the computer but the function. To speak about growth without constants, we use a notation.</p>\n<div class=\"ok\"><strong>Definition.</strong> For functions $f$ and $g$ with positive values we write $f=O(g)$ if there are constants $c$ and $n_0$ such that $f(n)\\le c\\,g(n)$ for all $n\\ge n_0$. We write $f=o(g)$ if $f(n)/g(n)\\to0$.</div>\n<p>For example $5n^2+100n=O(n^2)$, and $n^{100}=o(2^n)$. The second example says that every power of $n$ is in the end much smaller than $2^n$, although this happens only for large $n$.</p>\n<p>As a machine we take a <a href=\"./computability-and-decidability.html#turing\">Turing machine</a> with several tapes. A <strong>language</strong> is a set $L$ of finite words in the signs $0$ and $1$. It stands for a question with the answers yes and no: is the input $x$ in $L$? A machine <strong>decides</strong> $L$ if it stops on every input and accepts exactly the words in $L$.</p>\n<div class=\"ok\"><strong>Definition.</strong> $\\mathrm{TIME}(f)$ is the set of all languages that some machine decides in $O(f(n))$ steps. Then\n<p style=\"text-align:center\">$\\displaystyle \\mathsf P=\\bigcup_{k\\ge1}\\mathrm{TIME}(n^k),\\qquad \\mathsf{EXP}=\\bigcup_{k\\ge1}\\mathrm{TIME}(2^{n^k}).$</p></div>\n<p>We say that the languages in $\\mathsf P$ can be decided in <strong>polynomial time</strong>. We often read “in $\\mathsf P$” as “there is a fast algorithm”. This is not exact, since $n^{100}$ steps are too many in practice. But the class has two advantages. It is the same for all usual models of a computer, because each can simulate the others with a polynomial loss of time. And if a fast algorithm uses another fast one as a part, it stays in the class.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -34,7 +44,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./computability-and-decidability.html#turing\">Turing machines</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -42,19 +60,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bigo"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -63,23 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"p-np\">\n<h2>2. P and NP</h2>\n\n<p>A decision problem is a language $L\\subseteq\\{0,1\\}^*$. We ask: given $x$, is $x\\in L$?</p>\n\n<p>$\\mathsf{P}=\\bigcup_k\\mathrm{DTIME}(n^k)$ is the class of languages with a polynomial-time decider. $\\mathsf{NP}$ is the class with a polynomial-time <em>verifier</em>:</p>\n\n\\[ L\\in\\mathsf{NP} \\iff \\exists\\,V\\in\\mathsf{P},\\,p\\in\\mathbb{Z}[x]\\text{ with } x\\in L \\iff \\exists w,|w|\\le p(|x|),\\,V(x,w)=1. \\]\n\n<p>The witness $w$ is a short certificate that $x$ is a yes-instance, and $V$ checks it in polynomial time.</p>\n\n<table class=\"plain\">\n  <thead><tr><th>problem</th><th>witness $w$</th><th>verifier $V(x,w)$</th></tr></thead>\n  <tbody>\n    <tr><td>SAT</td><td>satisfying assignment</td><td>plug in, evaluate clauses</td></tr>\n    <tr><td>CIRCUIT-SAT</td><td>input setting</td><td>simulate gates</td></tr>\n    <tr><td>HAMILTONIAN-CYCLE</td><td>cyclic ordering of vertices</td><td>check edges + visit each vertex once</td></tr>\n    <tr><td>CLIQUE</td><td>$k$-vertex subset</td><td>check all $\\binom{k}{2}$ edges present</td></tr>\n    <tr><td>SUBSET-SUM</td><td>chosen subset</td><td>add and compare</td></tr>\n  </tbody>\n</table>\n\n<p>Trivially $\\mathsf{P}\\subseteq\\mathsf{NP}$ — a decider is a verifier that ignores the witness. The reverse inclusion is the <strong>$\\mathsf{P}$ vs $\\mathsf{NP}$</strong> question: does every short certificate translate into an efficient algorithm? Almost everyone believes no, but no proof exists.</p>\n\n<div class=\"bad\"><strong>Equivalent formulation.</strong> $\\mathsf{NP}=\\bigcup_k\\mathrm{NTIME}(n^k)$, where $\\mathrm{NTIME}(f)$ uses a nondeterministic TM that on each step may branch and accepts iff <em>some</em> branch reaches $q_{\\text{acc}}$ within $f(n)$ steps. The branch leading to acceptance is exactly the witness.</div>\n\n<p>The widget shows a verifier in action on a small SAT instance. Pick a witness (a $\\{0,1\\}$-assignment), and watch the verifier check each clause — green if satisfied, pink if not. The instance is satisfiable iff some witness lights up all clauses.</p>\n\n"
+          "html": "<section id=\"p-np\">\n<h2>2. Finding and checking</h2>\n<p>Is there a choice among the given numbers with a given sum? This problem is called <span style=\"font-variant:small-caps\">Subset-Sum</span>. The list of numbers together with the target is an <strong>instance</strong>, one input for the problem. A choice with the right sum is called a <strong>witness</strong>, because it proves that the answer is yes.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "complexity-sat-verifier",
+          "slug": "complexity-planes",
           "params": {
-            "widgetId": "w-verify",
-            "title": "Polynomial-time verifier for 3-SAT",
-            "hint": "click each variable to toggle, watch clauses light up",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>witness</label>\n    <span id=\"vf-bits\"></span>\n    <button id=\"vf-sat\">try a satisfying witness</button>\n    <button id=\"vf-bad\">try a bad witness</button>\n  </div>\n  <svg id=\"vf-svg\" viewBox=\"0 0 620 256\" width=\"620\" height=\"256\"><title>3-SAT verifier</title></svg>\n  <div class=\"readout\" id=\"vf-out\"></div>",
-            "sectionComment": "=========================== SAT verifier widget ===========================",
-            "bodyScript": "  const svg=$('#vf-svg'), out=$('#vf-out'), bitsRow=$('#vf-bits');\n  const satBtn=$('#vf-sat'), badBtn=$('#vf-bad');\n  // formula: (x1 ∨ x2 ∨ ¬x3) ∧ (¬x1 ∨ x2 ∨ x4) ∧ (x1 ∨ ¬x2 ∨ x3) ∧ (¬x2 ∨ ¬x3 ∨ ¬x4)\n  // each clause: array of [varIndex, negated]\n  const clauses = [\n    [[0,false],[1,false],[2,true]],\n    [[0,true], [1,false],[3,false]],\n    [[0,false],[1,true], [2,false]],\n    [[1,true], [2,true], [3,true]]\n  ];\n  const N = 4;\n  let w = [false,false,false,false]; // current witness\n\n  function evalClause(c){\n    return c.some(([i, neg]) => neg ? !w[i] : w[i]);\n  }\n  function clauseStr(c){\n    return c.map(([i,neg]) => (neg?'¬':'') + 'x' + (i+1)).join(' ∨ ');\n  }\n\n  function buildBits(){\n    bitsRow.innerHTML = '';\n    for(let i=0;i<N;i++){\n      const b = document.createElement('button');\n      b.textContent = `x${i+1}=${w[i]?1:0}`;\n      b.addEventListener('click', () => { w[i] = !w[i]; render(); });\n      bitsRow.appendChild(b);\n    }\n  }\n\n  function render(){\n    // refresh bit buttons text\n    [...bitsRow.children].forEach((b,i) => {\n      b.textContent = `x${i+1}=${w[i]?1:0}`;\n      b.classList.toggle('active', w[i]);\n    });\n    svg.innerHTML='';\n    const W=620, H=256, padL=30, padT=20;\n    const cellH = 42;\n    // header\n    const h = SVG('text',{x:padL, y:padT,'font-size':12, fill:'var(--mute)'});\n    h.textContent = 'φ(x) = (x1 ∨ x2 ∨ ¬x3) ∧ (¬x1 ∨ x2 ∨ x4) ∧ (x1 ∨ ¬x2 ∨ x3) ∧ (¬x2 ∨ ¬x3 ∨ ¬x4)';\n    svg.appendChild(h);\n\n    // clauses\n    let allTrue = true;\n    clauses.forEach((c, i) => {\n      const y = padT + 30 + i*cellH;\n      const ok = evalClause(c);\n      if(!ok) allTrue = false;\n      svg.appendChild(SVG('rect',{x:padL, y, width:W-2*padL, height:cellH-8, rx:6,\n        fill: ok ? 'color-mix(in srgb, var(--green) 10%, transparent)' : 'color-mix(in srgb, var(--pink) 10%, transparent)',\n        stroke: ok ? 'var(--green)' : 'var(--pink)','stroke-width':1.5}));\n      // clause text\n      const t = SVG('text',{x:padL+14, y:y+cellH/2 - 1,'font-size':14,\n        'font-family':'ui-monospace,monospace', fill:'var(--ink)'});\n      t.textContent = `C${i+1}: (${clauseStr(c)})`;\n      svg.appendChild(t);\n      // literal evals\n      let lx = padL + 250;\n      c.forEach(([vi, neg]) => {\n        const lv = neg ? !w[vi] : w[vi];\n        const fill = lv ? 'var(--green)' : 'var(--mute)';\n        const t2 = SVG('text',{x:lx, y:y+cellH/2 - 1,'font-size':12,\n          'font-family':'ui-monospace,monospace', fill});\n        t2.textContent = `${neg?'¬':''}x${vi+1}=${lv?1:0}`;\n        svg.appendChild(t2);\n        lx += 70;\n      });\n      // verdict\n      const verd = SVG('text',{x:W-padL-14, y:y+cellH/2-1,'text-anchor':'end',\n        'font-size':14,'font-weight':700, fill: ok?'var(--green)':'var(--pink)'});\n      verd.textContent = ok ? '✓ satisfied' : '✗ unsatisfied';\n      svg.appendChild(verd);\n    });\n\n    // overall verdict bar\n    const vy = padT + 30 + clauses.length*cellH + 4;\n    svg.appendChild(SVG('rect',{x:padL, y:vy, width:W-2*padL, height:24, rx:6,\n      fill:'var(--panel2)', stroke: allTrue?'var(--green)':'var(--pink)','stroke-width':2}));\n    const v = SVG('text',{x:W/2, y:vy+16,'text-anchor':'middle','font-size':13,\n      'font-weight':700, fill: allTrue?'var(--green)':'var(--pink)'});\n    v.textContent = allTrue ? `V(φ, w) = 1  → witness accepted` : `V(φ, w) = 0  → some clause unsatisfied`;\n    svg.appendChild(v);\n\n    // readout\n    const wstr = w.map(b => b?1:0).join('');\n    const checks = clauses.map((c,i) => `C${i+1}: ${evalClause(c)?'✓':'✗'}`).join('  ');\n    out.textContent =\n      `witness w = ${wstr}\\n` +\n      `clauses   : ${checks}\\n` +\n      `verdict   : ${allTrue?'φ is satisfied — w is a valid certificate':'rejected — try another assignment'}\\n\\n` +\n      `The verifier ran in O(|φ|) time. NP = problems with such a verifier.`;\n  }\n\n  satBtn.addEventListener('click', ()=>{ w=[true,true,false,false]; render(); });\n  badBtn.addEventListener('click', ()=>{ w=[false,false,true,true]; render(); });\n\n  buildBits();\n  render();"
+            "widgetId": "w-cx-witness",
+            "title": "Is there a choice with this sum?",
+            "hint": "tap numbers to choose them; the six bits below are the witness",
+            "figure": "witness",
+            "controls": "<div class=\"row\" id=\"wi-t\" role=\"group\" aria-label=\"The target\"><span class=\"small\">target</span><button type=\"button\" data-v=\"38\">$38$</button><button type=\"button\" data-v=\"39\">$39$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With $n$ numbers there are $2^n$ choices, and nobody knows an algorithm that always finds one in polynomial time. But to check a given choice is easy. Many problems are of this kind.</p>\n<div class=\"ok\"><strong>Definition.</strong> A language $L$ is in $\\mathsf{NP}$ if there are a polynomial $p$ and an algorithm $V$ with polynomial time, called a <strong>verifier</strong>, such that for every word $x$\n<p style=\"text-align:center\">$\\displaystyle x\\in L\\quad\\Longleftrightarrow\\quad\\text{there is a word }w\\text{ of length at most }p(|x|)\\text{ such that }V\\text{ accepts }(x,w).$</p></div>\n<p>The bound for the length of $w$ is important. A witness that is too long to read would not help us.</p>\n<table class=\"plain small\" style=\"max-width:700px\">\n<thead><tr><th>problem</th><th>question</th><th>witness</th></tr></thead>\n<tbody>\n<tr><th><span style=\"font-variant:small-caps\">Subset-Sum</span></th><td>Do some of the numbers have the sum $t$?</td><td>these numbers</td></tr>\n<tr><th><span style=\"font-variant:small-caps\">Clique</span></th><td>Are there $k$ vertices in the graph that are all joined?</td><td>these vertices</td></tr>\n<tr><th><span style=\"font-variant:small-caps\">Hamilton cycle</span></th><td>Is there a closed walk through all vertices, each exactly once?</td><td>the order of the vertices</td></tr>\n<tr><th><span style=\"font-variant:small-caps\">Sat</span></th><td>Do some values of the variables make the formula true?</td><td>these values</td></tr>\n</tbody></table>\n<p>The name $\\mathsf{NP}$ comes from <em>nondeterministic polynomial time</em>. A <strong>nondeterministic</strong> machine may have several possible next steps, and it accepts if at least one sequence of choices leads to acceptance. The choices of such a run are a witness, and conversely such a machine can first guess a witness and then check it.</p>\n<p>We have $\\mathsf P\\subseteq\\mathsf{NP}$, since a decider can ignore the witness. We also have $\\mathsf{NP}\\subseteq\\mathsf{EXP}$, since we can try all witnesses one after the other. Whether $\\mathsf P=\\mathsf{NP}$ is one of the great open questions of mathematics. Most experts believe that the two classes are different.</p>\n<p>The definition is not symmetric. It asks for a witness for the answer yes. Languages whose <em>complement</em> is in $\\mathsf{NP}$ form the class $\\mathsf{coNP}$. It is also unknown if $\\mathsf{NP}=\\mathsf{coNP}$. If $\\mathsf P=\\mathsf{NP}$, then this would follow, because in $\\mathsf P$ we can exchange yes and no.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -88,23 +109,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complexity-theory.html#np-complete\">Complexity theory</a> · NP-completeness and Cook–Levin</div>\n    <div><a href=\"./computational-number-theory.html#factoring\">Computational number theory</a> · Integer factoring</div>\n    <div><a href=\"./mathematics-and-cryptography.html#dlog\">Mathematics and cryptography</a> · Discrete logarithm and Diffie–Hellman</div>\n    <div><a href=\"./quantum-information.html#algorithms\">Quantum information</a> · Quantum algorithms: interference and Grover</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-verify"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -113,23 +130,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"np-complete\">\n<h2>3. NP-completeness and Cook–Levin</h2>\n\n<p>A language $L$ is <strong>NP-hard</strong> (under polynomial-time many-one reductions) if every $A\\in\\mathsf{NP}$ admits a polynomial-time computable $f$ with $x\\in A \\iff f(x)\\in L$. It is <strong>NP-complete</strong> if additionally $L\\in\\mathsf{NP}$. NP-complete problems are the hardest in $\\mathsf{NP}$: a polynomial-time algorithm for any one would collapse $\\mathsf{P}=\\mathsf{NP}$.</p>\n\n<div class=\"bad\"><strong>Cook (1971), Levin (1973).</strong> <code>SAT</code> — boolean satisfiability — is NP-complete.</div>\n\n<p>The proof builds, from any nondeterministic polynomial-time machine $M$ and input $x$, a polynomial-size CNF $\\varphi_{M,x}$ such that $\\varphi_{M,x}$ is satisfiable iff $M$ accepts $x$. The construction lays out a <em>tableau</em>: rows are time steps $0,1,\\ldots,T(n)$, columns are tape cells $1,\\ldots,T(n)$, each cell holds a symbol or a (state, symbol) pair when the head is there. Variables $z_{i,j,s}$ encode \"cell $j$ at time $i$ holds $s$\". Clauses force:</p>\n\n<ul>\n  <li>each cell holds exactly one symbol (uniqueness);</li>\n  <li>row $0$ matches the input $x$ (initialisation);</li>\n  <li>each $2\\times 3$ <em>window</em> in adjacent rows respects $\\delta$ (transition);</li>\n  <li>some row reaches $q_{\\text{acc}}$ (acceptance).</li>\n</ul>\n\n<p>Each constraint is a constant-size clause; total size is $\\mathrm{poly}(T(n))=\\mathrm{poly}(n)$. A satisfying assignment is exactly an accepting computation history.</p>\n\n<p>The widget below shows a small tableau for a 2-step nondeterministic computation. Each row is a configuration; each $2\\times 3$ window highlighted in yellow is one transition constraint. Toggle \"show variables\" to see the encoding $z_{i,j,s}$.</p>\n\n"
+          "html": "<section id=\"np-complete\">\n<h2>3. A hardest problem in NP</h2>\n<p>Are some problems in $\\mathsf{NP}$ harder than all others? To compare two problems we translate one into the other.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>reduction</strong> from a language $A$ to a language $B$ is a function $f$ on words that can be computed in polynomial time and satisfies <p style=\"text-align:center\">$\\displaystyle x\\in A\\quad\\Longleftrightarrow\\quad f(x)\\in B.$</p> If there is one, we write $A\\le_{\\mathsf P}B$.</div>\n<p>If we have a fast algorithm for $B$, we get one for $A$: compute $f(x)$ and ask about $B$. So $A\\le_{\\mathsf P}B$ says that $A$ is at most as hard as $B$, up to polynomial time.</p>\n<div class=\"ok\"><strong>Definition.</strong> A language $B$ is <strong>$\\mathsf{NP}$-hard</strong> if $A\\le_{\\mathsf P}B$ for every $A$ in $\\mathsf{NP}$. It is <strong>$\\mathsf{NP}$-complete</strong> if it is also in $\\mathsf{NP}$.</div>\n<p>It is not clear that such a $B$ exists. The first one that was found is a problem of logic. A <strong>clause</strong> is a list of variables and negated variables connected by “or”, for example $x\\lor\\neg y$. The problem <span style=\"font-variant:small-caps\">Sat</span> asks if we can choose values for the variables such that all clauses of a given list are true. Why should all of $\\mathsf{NP}$ be contained in this? Because clauses can describe a computation. The figure shows this for a small circuit. We write $1$ for true and $0$ for false.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "complexity-cook-levin-tableau",
+          "slug": "complexity-planes",
           "params": {
-            "widgetId": "w-tableau",
-            "title": "Cook–Levin tableau",
-            "hint": "click a window to highlight its transition clause",
-            "bodyMarkup": "  <svg id=\"tab-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Cook–Levin tableau</title></svg>\n  <div class=\"readout\" id=\"tab-out\"></div>",
-            "sectionComment": "=========================== Cook-Levin tableau widget ===========================",
-            "bodyScript": "  const svg=$('#tab-svg'), out=$('#tab-out');\n  // 4 time steps, 6 cells. show a tiny computation: input \"11\", step right, halt.\n  const ROWS=4, COLS=6;\n  // each cell: symbol or (state,symbol) pair, displayed\n  const tableau = [\n    ['(q0,1)','1',  '_',  '_',  '_', '_'],\n    ['1',     '(q1,1)','_','_', '_', '_'],\n    ['1',     '1',  '(q1,_)','_','_','_'],\n    ['1',     '1',  '_',  '(qA,_)','_','_']\n  ];\n  let highlight = null;  // {row, col} of top-left of 2x3 window\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=320;\n    const padL=30, padT=30, cellW=80, cellH=46;\n    // row labels\n    for(let i=0;i<ROWS;i++){\n      const y = padT + i*cellH + cellH*0.6;\n      const t = SVG('text',{x:padL-10, y, 'text-anchor':'end','font-size':12, fill:'var(--mute)'});\n      t.textContent = `t=${i}`;\n      svg.appendChild(t);\n    }\n    // col headers\n    for(let j=0;j<COLS;j++){\n      const x = padL + j*cellW + cellW/2;\n      const t = SVG('text',{x, y:padT-8, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n      t.textContent = `j=${j+1}`;\n      svg.appendChild(t);\n    }\n    // cells\n    for(let i=0;i<ROWS;i++){\n      for(let j=0;j<COLS;j++){\n        const x = padL + j*cellW;\n        const y = padT + i*cellH;\n        const sym = tableau[i][j];\n        const isState = sym.startsWith('(');\n        svg.appendChild(SVG('rect',{x, y, width:cellW-4, height:cellH-4, rx:4,\n          fill: isState ? 'color-mix(in srgb, var(--yellow) 10%, transparent)' : 'var(--panel2)',\n          stroke: isState ? 'var(--yellow)' : 'var(--line)','stroke-width':1,\n          style:'cursor:pointer','data-i':i,'data-j':j}));\n        const t = SVG('text',{x:x+(cellW-4)/2, y:y+(cellH-4)*0.62,'text-anchor':'middle',\n          'font-size':12,'font-family':'ui-monospace,monospace',\n          fill: isState ? 'var(--yellow)' : 'var(--ink)','pointer-events':'none'});\n        t.textContent = sym;\n        svg.appendChild(t);\n      }\n    }\n\n    // highlight 2x3 window if set\n    if(highlight){\n      const {i, j} = highlight;\n      svg.appendChild(SVG('rect',{\n        x:padL + j*cellW - 3, y:padT + i*cellH - 3,\n        width: 3*cellW - 4 + 6, height: 2*cellH - 4 + 6, rx:6,\n        fill:'none', stroke:'var(--cyan)','stroke-width':3, 'stroke-dasharray':'5 4',\n        'pointer-events':'none'}));\n    }\n\n    // legend\n    const lY = H - 10;\n    const it1 = SVG('text',{x:padL, y:lY,'font-size':11, fill:'var(--mute)'});\n    it1.textContent = 'yellow cells = (state, head-symbol)   ·   click a cell to set the 2×3 transition window';\n    svg.appendChild(it1);\n\n    // readout\n    let detail;\n    if(highlight){\n      const {i, j} = highlight;\n      const top = tableau[i].slice(j, j+3).join(' ');\n      const bot = tableau[i+1] ? tableau[i+1].slice(j, j+3).join(' ') : '(off table)';\n      detail =\n        `2×3 window at rows t=${i},${i+1}, cols j=${j+1}..${j+3}:\\n\\n` +\n        `  ${top}\\n  ${bot}\\n\\n` +\n        `Cook–Levin clause: this window respects δ.\\n` +\n        `Encoded as a constant-size CNF over the variables\\n` +\n        `z_{${i},${j+1},·}, z_{${i},${j+2},·}, z_{${i},${j+3},·},\\n` +\n        `z_{${i+1},${j+1},·}, z_{${i+1},${j+2},·}, z_{${i+1},${j+3},·}.`;\n    } else {\n      detail =\n        `Tableau for a tiny nondeterministic TM run.\\n\\n` +\n        `Variables z_{i,j,s} = \"cell j at time i holds symbol s\".\\n` +\n        `Clauses force: row 0 = input  ·  each cell has one symbol  ·  every 2×3 window respects δ  ·  some row contains qA.\\n\\n` +\n        `Total CNF size = poly(T(n)).  Satisfiable iff M accepts x.\\n` +\n        `Click any cell to inspect a window.`;\n    }\n    out.textContent = detail;\n  }\n\n  svg.addEventListener('click', e => {\n    const ti = e.target.getAttribute && e.target.getAttribute('data-i');\n    const tj = e.target.getAttribute && e.target.getAttribute('data-j');\n    if(ti===null || ti===undefined || ti==='') return;\n    const i = parseInt(ti, 10), j = parseInt(tj, 10);\n    if(i >= ROWS-1) { highlight = null; render(); return; }\n    if(j > COLS-3) { highlight = null; render(); return; }\n    highlight = (highlight && highlight.i===i && highlight.j===j) ? null : {i, j};\n    render();\n  });\n  render();"
+            "widgetId": "w-cx-gates",
+            "title": "Can clauses force a computation to be right?",
+            "hint": "tap a value to change it; the first eight clauses describe the three gates, the last one asks for the output 1",
+            "figure": "gates"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Cook 1971, Levin 1973). <span style=\"font-variant:small-caps\">Sat</span> is $\\mathsf{NP}$-complete.</div>\n<p><strong>Idea of the proof.</strong> The values of the variables are a witness, so the problem is in $\\mathsf{NP}$. Now let $A$ be in $\\mathsf{NP}$ with the verifier $V$, and let $x$ be an input. We write the whole computation of $V$ on $(x,w)$ as a table. Row $t$ shows the tapes, the state and the places of the heads after $t$ steps. There are only polynomially many rows, and each row has only polynomially many places.</p>\n<p>The content of each place is described by a few variables with the values $0$ and $1$. It depends only on a small number of places in the row above, because a head moves by at most one place in a step. So a fixed number of clauses for each place says that the table is correct, as for the gates in the figure. We add clauses that say that the first row contains $x$, and that the machine accepts in the end. The word $w$ stays free. All clauses together can be made true exactly when there is a $w$ that $V$ accepts, so exactly when $x\\in A$. And the list of clauses can be written down in polynomial time. $\\square$</p>\n<p>So if someone finds a fast algorithm for <span style=\"font-variant:small-caps\">Sat</span>, then $\\mathsf P=\\mathsf{NP}$. And if someone proves that there is none, then $\\mathsf P\\ne\\mathsf{NP}$. One single problem decides the question for the whole class.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -138,7 +165,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./computability-and-decidability.html#reductions\">Undecidability via reduction</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -146,19 +181,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tableau"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -167,23 +194,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"reductions\">\n<h2>4. Karp reductions and complete problems</h2>\n\n<p>Once SAT is NP-complete, the cheapest way to show another problem $L$ is NP-complete is to find <em>any</em> known NP-complete $A$ with $A\\le_p L$. Karp's 1972 paper kicked off the bestiary by reducing SAT to 21 natural combinatorial problems; today the catalogue runs to thousands.</p>\n\n<p>Two illustrative reductions:</p>\n\n<ul>\n  <li><strong>3-SAT $\\le_p$ CLIQUE.</strong> Given a 3-CNF $\\varphi$ with $m$ clauses, build a graph $G$: one vertex per literal in each clause, edges between literals from <em>different</em> clauses unless they are negations of each other. A satisfying assignment picks one literal per clause, all mutually consistent — exactly an $m$-clique.</li>\n  <li><strong>CLIQUE $\\le_p$ INDEPENDENT-SET.</strong> Take the complement graph $\\overline G$. A clique in $G$ is an independent set in $\\overline G$ of the same size. (Trivially also $\\le_p$ in the other direction.)</li>\n</ul>\n\n<div class=\"ok\"><strong>Transitivity.</strong> $\\le_p$ is closed under composition: if $f$ and $g$ are polynomial-time, so is $g\\circ f$. So the Karp web propagates hardness wherever an arrow lands.</div>\n\n<p>The widget shows the standard \"Karp tree\" rooted at SAT. Click any arrow to read the reduction; nodes light up in pink as they inherit hardness from SAT.</p>\n\n"
+          "html": "<section id=\"reductions\">\n<h2>4. From one hard problem to the next</h2>\n<p>With one $\\mathsf{NP}$-complete problem it is much easier to find others. If $A$ is $\\mathsf{NP}$-hard and $A\\le_{\\mathsf P}B$, then $B$ is $\\mathsf{NP}$-hard, because we can do two reductions one after the other.</p>\n<p>As an example we reduce <span style=\"font-variant:small-caps\">Sat</span> to <span style=\"font-variant:small-caps\">Clique</span>. A <strong>clique</strong> in a graph is a set of vertices of which any two are joined. A variable or a negated variable is called a <strong>literal</strong>. From the clauses we build a graph:</p>\n<ul>\n<li>Each literal in each clause gives a vertex.</li>\n<li>We join two vertices if they come from different clauses and do not contradict each other, as $a$ and $\\neg a$ do.</li>\n</ul>\n<p>In the figure the first graph belongs to the clauses $a\\lor b$, $\\neg a\\lor c$ and $\\neg b\\lor\\neg c$. The second one belongs to $a\\lor b$, $a\\lor\\neg b$, $\\neg a\\lor b$ and $\\neg a\\lor\\neg b$. The vertices of one clause lie on a violet band.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "complexity-karp-reduction",
+          "slug": "complexity-planes",
           "params": {
-            "widgetId": "w-karp",
-            "title": "Karp reduction graph",
-            "hint": "click an arrow to read the reduction",
-            "bodyMarkup": "  <svg id=\"karp-svg\" viewBox=\"0 0 620 360\" width=\"620\" height=\"360\"><title>Karp reduction graph</title></svg>\n  <div class=\"readout\" id=\"karp-out\"></div>",
-            "sectionComment": "=========================== Karp graph widget ===========================",
-            "bodyScript": "  const svg=$('#karp-svg'), out=$('#karp-out');\n  const nodes = {\n    SAT:    {x:310, y:50,  label:'SAT',         color:'var(--pink)',   long:'boolean satisfiability'},\n    TSAT:   {x:310, y:130, label:'3-SAT',       color:'var(--pink)',   long:'each clause has 3 literals'},\n    CLI:    {x:140, y:220, label:'CLIQUE',      color:'var(--violet)', long:'does G have a k-clique?'},\n    IS:     {x:300, y:220, label:'IND-SET',     color:'var(--violet)', long:'k-vertex independent set'},\n    VC:     {x:460, y:220, label:'VERT-COVER',  color:'var(--violet)', long:'k-vertex cover'},\n    HAM:    {x:120, y:310, label:'HAM-CYC',     color:'var(--cyan)',   long:'Hamiltonian cycle'},\n    SS:     {x:300, y:310, label:'SUBSET-SUM',  color:'var(--yellow)', long:'subset summing to t'},\n    COL:    {x:480, y:310, label:'3-COLOR',     color:'var(--blue)',   long:'proper 3-coloring'}\n  };\n  // edges: A -> B means A ≤_p B; arrow points from easier-known-NP-hard to harder.\n  // For Karp tree rooted at SAT, all flow downward.\n  const edges = [\n    {from:'SAT',  to:'TSAT', text:'Replace each long clause by gadget clauses + auxiliary variables, e.g. $(\\\\ell_1 \\\\lor \\\\ell_2 \\\\lor \\\\ell_3 \\\\lor \\\\ell_4) \\\\equiv (\\\\ell_1 \\\\lor \\\\ell_2 \\\\lor y) \\\\land (\\\\bar y \\\\lor \\\\ell_3 \\\\lor \\\\ell_4)$. Polynomial blow-up; same satisfiability.'},\n    {from:'TSAT', to:'CLI',  text:'For each 3-clause make a triangle of three vertices labelled by the literals. Edges: between literals in different clauses, but only when they are not negations. A k-clique = one literal per clause, mutually consistent = satisfying assignment.'},\n    {from:'TSAT', to:'COL',  text:'Build a graph with a \"palette\" triangle T,F,B and gadgets per clause forcing some literal to be coloured T. A 3-colouring exists iff φ is satisfiable.'},\n    {from:'CLI',  to:'IS',   text:'A k-clique in G = a k-independent-set in the complement $\\\\bar G$. Compute $\\\\bar G$ in polynomial time.'},\n    {from:'IS',   to:'VC',   text:'$S$ is independent iff $V\\\\setminus S$ is a vertex cover. So IND-SET($G$, $k$) = VERT-COVER($G$, $|V|-k$).'},\n    {from:'TSAT', to:'HAM',  text:'Standard \"exclusive-or\" gadgets: one variable-component per $x_i$, one clause-component per $C_j$. A Hamiltonian cycle traverses each variable component left-to-right (true) or right-to-left (false), visiting each clause node iff that literal satisfies the clause.'},\n    {from:'TSAT', to:'SS',   text:'Encode each variable and clause as a digit-position; weights are large numbers whose digit-sum at each position counts truth/clause-satisfaction. The target sum is hit iff the assignment satisfies every clause.'}\n  ];\n  let highlight = null;\n\n  function render(){\n    svg.innerHTML='';\n    // edges\n    edges.forEach((e,i) => {\n      const a = nodes[e.from], b = nodes[e.to];\n      const isHL = (highlight === i);\n      drawArrow(svg, [a.x, a.y], [b.x, b.y], {\n        color: isHL ? 'var(--cyan)' : 'var(--mute)',\n        markerId: 'k-'+i,\n        width: isHL ? 2.4 : 1.4\n      });\n      // invisible thick path for click\n      const dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1;\n      const ux=dx/L, uy=dy/L;\n      const ax=a.x+ux*22, ay=a.y+uy*22;\n      const bx=b.x-ux*22, by=b.y-uy*22;\n      svg.appendChild(SVG('path',{\n        d:`M${ax} ${ay} L ${bx} ${by}`,\n        stroke:'transparent','stroke-width':16,\n        style:'cursor:pointer','data-edge':String(i)\n      }));\n    });\n    // nodes\n    Object.values(nodes).forEach(n => {\n      svg.appendChild(SVG('circle',{cx:n.x, cy:n.y, r:30, fill:'var(--panel2)',\n        stroke:n.color,'stroke-width':2}));\n      const t = SVG('text',{x:n.x, y:n.y+5,'text-anchor':'middle','font-size':11,\n        'font-weight':700, fill:n.color,'pointer-events':'none'});\n      t.textContent = n.label;\n      svg.appendChild(t);\n      const t2 = SVG('text',{x:n.x, y:n.y+50,'text-anchor':'middle','font-size':10,\n        fill:'var(--mute)','pointer-events':'none'});\n      t2.textContent = n.long;\n      svg.appendChild(t2);\n    });\n    // legend\n    const t = SVG('text',{x:30, y:340,'font-size':11, fill:'var(--mute)','font-style':'italic'});\n    t.textContent = 'A → B  means  A ≤_p B  (B is at least as hard as A).  All nodes inherit NP-hardness from SAT.';\n    svg.appendChild(t);\n\n    // readout\n    if(highlight !== null){\n      const e = edges[highlight];\n      out.textContent = `${e.from} ≤_p ${e.to}\\n\\n${e.text.replace(/\\\\bar\\s*([A-Za-z])/g,(m,c)=>c+'̅').replace(/\\\\ell/g,'ℓ').replace(/\\\\lor/g,'∨').replace(/\\\\land/g,'∧').replace(/\\\\equiv/g,'≡').replace(/\\\\setminus/g,'∖').replace(/\\$/g,'')}`;\n    } else {\n      out.textContent =\n        `click an arrow to read the reduction.\\n\\n` +\n        `Karp's web rooted at SAT: SAT ≤_p 3-SAT, then 3-SAT branches to clique, colouring, ` +\n        `Hamiltonian cycle, subset-sum.  Each ≤_p arrow is polynomial-time-computable.\\n\\n` +\n        `Once any one of these admits a polynomial-time algorithm, all of NP collapses into P.`;\n    }\n  }\n\n  svg.addEventListener('click', e => {\n    const idx = e.target.getAttribute && e.target.getAttribute('data-edge');\n    if(idx === null || idx === undefined || idx === '') return;\n    const k = parseInt(idx, 10);\n    highlight = (highlight === k) ? null : k;\n    render();\n  });\n  render();"
+            "widgetId": "w-cx-clique",
+            "title": "From a formula to a graph",
+            "hint": "tap vertices to choose them",
+            "figure": "clique",
+            "controls": "<div class=\"row\" id=\"cl-f\" role=\"group\" aria-label=\"The formula\"><span class=\"small\">formula</span><button type=\"button\" data-v=\"first\">first</button><button type=\"button\" data-v=\"second\">second</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Proposition.</strong> A list of $m$ clauses can be made true exactly when its graph has a clique with $m$ vertices.</div>\n<p><strong>Proof.</strong> If some values make all clauses true, we choose one true literal in each clause. These $m$ vertices come from different clauses, and true literals do not contradict each other. So they form a clique. Conversely, a clique with $m$ vertices has one vertex in each clause, since vertices of the same clause are not joined. We choose the values so that these literals are true. This is possible, because no two of them contradict each other. $\\square$</p>\n<p>The graph can be computed in polynomial time. So <span style=\"font-variant:small-caps\">Clique</span> is $\\mathsf{NP}$-complete. In 1972 Richard Karp showed in this way that $21$ well known problems are $\\mathsf{NP}$-complete, among them <span style=\"font-variant:small-caps\">Clique</span> and the problem of a Hamilton cycle. Today thousands are known. A fast algorithm for one of them would give fast algorithms for all.</p>\n<p>The direction of a reduction matters. To show that $B$ is hard, we must translate a hard problem <em>into</em> $B$. A translation of $B$ into a hard problem shows only that $B$ is not harder than that one. And small changes can make a problem easy. With at most two literals in each clause <span style=\"font-variant:small-caps\">Sat</span> is in $\\mathsf P$. With at most three it is $\\mathsf{NP}$-complete.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -192,19 +230,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-karp"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -213,23 +243,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"space\">\n<h2>5. Space complexity and PSPACE</h2>\n\n<p>Define $\\mathrm{DSPACE}(f)$ and $\\mathrm{NSPACE}(f)$ analogously to time, but counting the number of distinct tape cells touched (excluding the read-only input tape — so sub-linear space classes are meaningful). The standard hierarchy is</p>\n\n\\[ \\mathsf{L} = \\mathrm{DSPACE}(\\log n) \\subseteq \\mathsf{NL} = \\mathrm{NSPACE}(\\log n) \\subseteq \\mathsf{P} \\subseteq \\mathsf{NP} \\subseteq \\mathsf{PSPACE} = \\bigcup_k\\mathrm{DSPACE}(n^k) \\subseteq \\mathsf{EXP}. \\]\n\n<p>The simulation $\\mathsf{P}\\subseteq\\mathsf{PSPACE}$ is trivial; $\\mathsf{NP}\\subseteq\\mathsf{PSPACE}$ comes from enumerating all witnesses one at a time. The space side has a striking equality:</p>\n\n<div class=\"bad\"><strong>Savitch (1970).</strong> For $f(n)\\ge\\log n$, $\\;\\mathrm{NSPACE}(f)\\subseteq\\mathrm{DSPACE}(f^2)$. Hence $\\mathsf{PSPACE}=\\mathsf{NPSPACE}$.</div>\n\n<p><em>Idea.</em> A nondeterministic $f$-space machine has at most $2^{O(f)}$ configurations. To test whether $C_{\\text{start}}$ reaches $C_{\\text{acc}}$ in $\\le 2^k$ steps, recursively ask whether some midpoint $C'$ is reachable in $\\le 2^{k-1}$ steps from $C_{\\text{start}}$ and from $C'$ to $C_{\\text{acc}}$. Each level of recursion uses $O(f)$ space; depth is $O(f)$; total $O(f^2)$.</p>\n\n<p>The canonical PSPACE-complete problem is <strong>TQBF</strong> — given a fully quantified boolean formula $\\forall x_1\\exists x_2\\cdots Q_n x_n\\,\\varphi$, is it true? The alternating quantifiers correspond to alternating polynomial-space computation. Two-player games with polynomial-length play (geography, Reversi, generalised hex) reduce to TQBF.</p>\n\n<p>The widget visualises Savitch: a configuration graph with $2^k$ nodes, and the recursive midpoint search that decides reachability in $O(k^2)$ space.</p>\n\n"
+          "html": "<section id=\"space\">\n<h2>5. Memory</h2>\n<p>Memory can be used again, time cannot. So we now count the places on the tapes that a machine uses. The input stands on an extra tape that can only be read and is not counted. Then it makes sense to speak about less than $n$ places. $\\mathrm{SPACE}(f)$ is the set of languages that can be decided with $O(f(n))$ places. We define</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathsf{L}=\\mathrm{SPACE}(\\log n),\\qquad\\mathsf{PSPACE}=\\bigcup_{k\\ge1}\\mathrm{SPACE}(n^k).$</p>\n<p>With $\\log n$ places we can store a position in the input, but not a copy of it. The class $\\mathsf{NL}$ is defined like $\\mathsf L$ with nondeterministic machines.</p>\n<p>What can we do with polynomial memory and a lot of time? We can analyse a game. Two players move in turn, and we ask if the first one can force a win. The figure shows the tree of all plays of a small game.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "complexity-savitch-recursion",
+          "slug": "complexity-planes",
           "params": {
-            "widgetId": "w-savitch",
-            "title": "Savitch's recursive midpoint",
-            "hint": "drag $k$ to grow the search depth",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"sv-k\">recursion depth $k$</label>\n    <input type=\"range\" id=\"sv-k\" min=\"1\" max=\"6\" value=\"3\" step=\"1\">\n    <span class=\"readout\" id=\"sv-k-val\" style=\"min-width:9em\">k=3 → up to 2³ steps</span>\n  </div>\n  <svg id=\"sv-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Savitch midpoint search</title></svg>\n  <div class=\"readout\" id=\"sv-out\"></div>",
-            "sectionComment": "=========================== Savitch widget ===========================",
-            "bodyScript": "  const svg=$('#sv-svg'), out=$('#sv-out'), kIn=$('#sv-k'), kVal=$('#sv-k-val');\n\n  function render(){\n    const k = parseInt(kIn.value, 10);\n    kVal.textContent = `k=${k} → up to 2^${k} = ${1<<k} steps`;\n    svg.innerHTML='';\n    const W=620, H=280;\n    const padL=30, padT=20;\n    const usableH = H - padT - 40;\n    const levels = k + 1;  // recursion levels 0..k\n    const levelH = usableH / levels;\n\n    // Each level shows the segments at that depth.\n    // depth d has 2^d segments dividing [0, 2^k].\n    for(let d=0; d<=k; d++){\n      const numSegs = 1 << d;\n      const segLen = (W - 2*padL) / numSegs;\n      const y = padT + d*levelH + levelH*0.5;\n      // draw segments\n      for(let s=0; s<numSegs; s++){\n        const x1 = padL + s*segLen;\n        const x2 = x1 + segLen;\n        // segment line\n        svg.appendChild(SVG('line',{x1, y1:y, x2, y2:y,\n          stroke: d===0 ? 'var(--cyan)' : 'var(--violet)',\n          'stroke-width': d===0 ? 3 : 2, opacity: 0.4 + 0.5*d/k}));\n        // endpoint dots\n        svg.appendChild(SVG('circle',{cx:x1, cy:y, r:3, fill:'var(--ink)'}));\n        if(s===numSegs-1) svg.appendChild(SVG('circle',{cx:x2, cy:y, r:3, fill:'var(--ink)'}));\n        // midpoint dot for splitting\n        if(d < k){\n          const mx = (x1+x2)/2;\n          svg.appendChild(SVG('circle',{cx:mx, cy:y, r:4, fill:'var(--yellow)',\n            stroke:'var(--bg)','stroke-width':1.5}));\n        }\n      }\n      // depth label\n      const lbl = SVG('text',{x:padL-8, y:y+4,'text-anchor':'end','font-size':11, fill:'var(--mute)'});\n      lbl.textContent = `d=${d}`;\n      svg.appendChild(lbl);\n    }\n    // bracket the start/accept at level 0\n    const sLbl = SVG('text',{x:padL, y:padT+8,'font-size':11, fill:'var(--cyan)','font-weight':600});\n    sLbl.textContent = 'C_start';\n    svg.appendChild(sLbl);\n    const aLbl = SVG('text',{x:W-padL, y:padT+8,'text-anchor':'end','font-size':11,\n      fill:'var(--cyan)','font-weight':600});\n    aLbl.textContent = 'C_accept';\n    svg.appendChild(aLbl);\n\n    // bottom legend\n    const lg1 = SVG('text',{x:padL, y:H-22,'font-size':11, fill:'var(--mute)'});\n    lg1.textContent = `each yellow dot is a guessed midpoint;  recursion depth = ${k};  per-level space = O(f)`;\n    svg.appendChild(lg1);\n    const lg2 = SVG('text',{x:padL, y:H-8,'font-size':11, fill:'var(--mute)'});\n    lg2.textContent = `total space  = depth × per-level  = O(f) × O(f) = O(f²)`;\n    svg.appendChild(lg2);\n\n    out.textContent =\n      `Reach(C_start, C_accept, 2^${k}):\\n` +\n      `  for each guess C_mid:\\n` +\n      `    Reach(C_start, C_mid, 2^${k-1}) and Reach(C_mid, C_accept, 2^${k-1})\\n\\n` +\n      `Each level reuses the same O(f) workspace.\\n` +\n      `Recursion stack has depth ${k+1}, so total space = O(f²).\\n\\n` +\n      `Corollary: NPSPACE = PSPACE.`;\n  }\n\n  kIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-cx-game",
+            "title": "Who wins if both play well?",
+            "hint": "tap an end to change the winner there: $1$ means that you win, $0$ that the opponent wins",
+            "figure": "game"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>To compute who wins we do not need to store the tree. We walk through it, and we remember only the moves that lead to the current point, and the results on the way that are still needed. For a game with $m$ moves the tree has at least $2^m$ ends if there are always two possible moves, but we store only about $m$ things.</p>\n<p>A game is the same as a formula in which “there is” and “for all” alternate. The problem <span style=\"font-variant:small-caps\">Tqbf</span> asks if a formula such as $\\exists a\\,\\forall b\\,\\exists c\\ \\varphi(a,b,c)$ is true, where the variables have the values $0$ and $1$. It is $\\mathsf{PSPACE}$-complete: it is in $\\mathsf{PSPACE}$, and every language in $\\mathsf{PSPACE}$ has a reduction to it.</p>\n<p>How are the classes related? A machine with polynomial time uses only polynomially many places. And with polynomial memory we can try all witnesses one after the other in the same places. In the other direction, a machine that uses $s\\ge\\log n$ places has at most $2^{O(s)}$ different situations. If it stops, no situation repeats, so its time is at most $2^{O(s)}$. This gives</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathsf{L}\\subseteq\\mathsf{NL}\\subseteq\\mathsf P\\subseteq\\mathsf{NP}\\subseteq\\mathsf{PSPACE}\\subseteq\\mathsf{EXP}.$</p>\n<p>For $\\mathsf{NL}\\subseteq\\mathsf P$ we look at the graph of all situations, which has polynomially many vertices, and search a path from the start to acceptance.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Savitch 1970). If a nondeterministic machine decides $L$ with $s(n)\\ge\\log n$ places, then a usual machine can decide $L$ with $O(s(n)^2)$ places. (We suppose that $s(n)$ can be computed with $O(s(n))$ places.)</div>\n<p><strong>Proof.</strong> We ask if there is a path of at most $2^k$ steps from a situation $C$ to a situation $C'$. For $k=0$ we can check this directly. For larger $k$ we try all situations $M$ as the middle of the path. We ask first if there is a path of at most $2^{k-1}$ steps from $C$ to $M$, and then, in the same places, if there is one from $M$ to $C'$. So we need the memory for $k$ situations at a time. Here $k=O(s)$ is enough, because there are only $2^{O(s)}$ situations, and each one needs $O(s)$ places. $\\square$</p>\n<p>So for polynomial memory it makes no difference if a machine is nondeterministic. For time this is exactly the question that we cannot answer.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -238,23 +278,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./complexity-theory.html#hierarchy\">Complexity theory</a> · Time and space hierarchy theorems</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-savitch"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -263,23 +299,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hierarchy\">\n<h2>6. Time and space hierarchy theorems</h2>\n\n<p>Most separations between complexity classes are open ($\\mathsf{P}$ vs $\\mathsf{NP}$, $\\mathsf{NL}$ vs $\\mathsf{P}$, $\\mathsf{NP}$ vs $\\mathsf{PSPACE}$). The hierarchy theorems are the few separations we can prove — and they all come from diagonalisation.</p>\n\n<div class=\"ok\"><strong>Time hierarchy (Hartmanis–Stearns 1965).</strong> If $f, g$ are time-constructible and $f(n)\\log f(n) = o(g(n))$, then $\\mathrm{DTIME}(f)\\subsetneq\\mathrm{DTIME}(g)$.</div>\n\n<p><em>Sketch.</em> Build $D$ that on input $\\langle M\\rangle$ simulates $M$ on $\\langle M\\rangle$ for at most $g(n)$ steps; if $M$ accepts within budget, $D$ rejects, and vice versa. The simulation overhead is the $\\log f$ factor (universal-TM bookkeeping). $D$ runs in time $g$, so $L(D)\\in\\mathrm{DTIME}(g)$. If $L(D)\\in\\mathrm{DTIME}(f)$, some $M_0$ deciding it has time $\\le f(n)$, hence $D$ disagrees with $M_0$ on $\\langle M_0\\rangle$ — contradiction.</p>\n\n<div class=\"ok\"><strong>Space hierarchy.</strong> If $f, g$ space-constructible with $f=o(g)$, $\\;\\mathrm{DSPACE}(f)\\subsetneq\\mathrm{DSPACE}(g)$ (no $\\log$ factor — universal simulation in space is constant overhead).</div>\n\n<p>Concrete separations:</p>\n\n<ul>\n  <li>$\\mathsf{P}=\\bigcup_k\\mathrm{DTIME}(n^k)\\;\\subsetneq\\;\\mathrm{DTIME}(2^n)\\subseteq\\mathsf{EXP}$ — because $n^k\\log n^k = o(2^n)$ for every $k$.</li>\n  <li>$\\mathsf{L}=\\mathrm{DSPACE}(\\log n)\\;\\subsetneq\\;\\mathsf{PSPACE}$ — by space hierarchy with $f=\\log n$, $g=n$.</li>\n  <li>$\\mathsf{NL}\\subsetneq\\mathsf{NPSPACE}=\\mathsf{PSPACE}$ — combining space hierarchy and Savitch.</li>\n</ul>\n\n<p>What the hierarchy theorems do <em>not</em> give us is any separation across the determinism/nondeterminism boundary, or any \"natural\" separation: a polynomial-time language can be hard for $\\mathrm{DTIME}(n^{100})$ but easy for $\\mathrm{DTIME}(n^{200})$ — but no such language is known to be useful.</p>\n\n<p>The widget below visualises the diagonal: rows are machines $M_0, M_1, \\ldots$ in $\\mathrm{DTIME}(f)$, columns are inputs, and the cell shows what $M_i$ outputs on $\\langle M_i\\rangle$ within budget $g$. $D$ flips the diagonal — disagreeing with each $M_i$ at one point.</p>\n\n"
+          "html": "<section id=\"hierarchy\">\n<h2>6. More time helps</h2>\n<p>We know a long chain of classes, but for most neighbours in the chain we cannot prove that they are different. Can we prove any difference at all? Yes, if we compare the same resource with a small and a large bound. The idea is the <a href=\"./computability-and-decidability.html#halting\">diagonal argument</a> of Cantor and Turing.</p>\n<p>Each machine $M$ can be written as a word $\\langle M\\rangle$, its <strong>code</strong>. We build a machine $D$ that contradicts every fast machine at one place. On the input $\\langle M\\rangle$ it simulates $M$ with the input $\\langle M\\rangle$, and then it gives the opposite answer. In the figure there are only four machines and four codes.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "complexity-hierarchy-diagonal",
+          "slug": "complexity-planes",
           "params": {
-            "widgetId": "w-diag",
-            "title": "Hierarchy diagonal",
-            "hint": "drag the budget gap to widen the separation",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"dg-gap\">budget gap (g/f)</label>\n    <input type=\"range\" id=\"dg-gap\" min=\"2\" max=\"10\" value=\"4\" step=\"1\">\n    <span class=\"readout\" id=\"dg-gap-val\" style=\"min-width:5em\">×4</span>\n  </div>\n  <svg id=\"dg-svg\" viewBox=\"0 0 640 410\" width=\"640\" height=\"410\"><title>Hierarchy diagonal</title></svg>\n  <div class=\"readout\" id=\"dg-out\"></div>",
-            "sectionComment": "=========================== Hierarchy diagonal widget ===========================",
-            "bodyScript": "  const svg=$('#dg-svg'), out=$('#dg-out'), gapIn=$('#dg-gap'), gapVal=$('#dg-gap-val');\n  const N = 6;\n  // Each M_i has its own time budget f_i; D has budget g.\n  // We pick deterministic answers M_i(j) so the table is reproducible.\n  function answer(i, j){ return ((i*7 + j*3 + 5) % 5) < 3; }\n\n  function render(){\n    const gap = parseInt(gapIn.value, 10);\n    gapVal.textContent = `×${gap}`;\n    svg.innerHTML='';\n    // padL fits the longest row label, \"D  (g = 10·f budget)\", which grows leftward;\n    // H fits the 6 rows, the D row and the legend under it.\n    const W=640, H=410, padL=170, padT=40, cell=44;\n    // column headers (input length n_j)\n    for(let j=0;j<N;j++){\n      const t = SVG('text',{x:padL + cell/2 + j*cell, y:padT-12,'text-anchor':'middle',\n        'font-size':11, fill:'var(--mute)'});\n      t.textContent = `〈M${j}〉`;\n      svg.appendChild(t);\n    }\n    // row labels\n    for(let i=0;i<N;i++){\n      const ty = padT + cell/2 + i*cell + 5;\n      const lbl = SVG('text',{x:padL-12, y:ty,'text-anchor':'end','font-size':12,\n        fill:'var(--violet)','font-weight':600});\n      lbl.textContent = `M${i}  (f budget)`;\n      svg.appendChild(lbl);\n      for(let j=0;j<N;j++){\n        const x = padL + j*cell, y = padT + i*cell;\n        const onDiag = (i === j);\n        const v = answer(i, j);\n        svg.appendChild(SVG('rect',{x, y, width:cell, height:cell, rx:4,\n          fill: onDiag ? 'color-mix(in srgb, var(--yellow) 18%, transparent)' : 'var(--panel2)',\n          stroke: onDiag ? 'var(--yellow)' : 'var(--line)','stroke-width': onDiag ? 2 : 1}));\n        const m = SVG('text',{x:x+cell/2, y:y+cell*0.62,'text-anchor':'middle',\n          'font-size':14,'font-weight':700,\n          fill: v ? 'var(--green)' : 'var(--pink)','pointer-events':'none'});\n        m.textContent = v ? '1' : '0';\n        svg.appendChild(m);\n      }\n    }\n    // D row\n    const dy = padT + N*cell + 12;\n    const lbl = SVG('text',{x:padL-12, y:dy+cell/2+5,'text-anchor':'end','font-size':12,\n      fill:'var(--cyan)','font-weight':700});\n    lbl.textContent = `D  (g = ${gap}·f budget)`;\n    svg.appendChild(lbl);\n    for(let j=0;j<N;j++){\n      const x = padL + j*cell, y = dy;\n      svg.appendChild(SVG('rect',{x, y, width:cell, height:cell, rx:4,\n        fill:'var(--panel2)', stroke:'var(--cyan)','stroke-width':1.5}));\n      const dv = !answer(j, j);  // D flips the diagonal\n      const m = SVG('text',{x:x+cell/2, y:y+cell*0.62,'text-anchor':'middle',\n        'font-size':14,'font-weight':700, fill: dv ? 'var(--green)' : 'var(--pink)'});\n      m.textContent = dv ? '1' : '0';\n      svg.appendChild(m);\n    }\n    // dropped-budget annotation\n    [`needs ≥ ${gap}× the f budget`, 'to simulate Mᵢ and flip'].forEach((s, k) => {\n      const a = SVG('text',{x:padL + N*cell + 16, y:dy+cell/2 - 2 + k*15,'font-size':11,\n        fill:'var(--mute)','font-style':'italic'});\n      a.textContent = s;\n      svg.appendChild(a);\n    });\n\n    // legend (viewport coords)\n    const lY = H - 12;\n    const items = [\n      ['var(--green)', '1 = accept'],\n      ['var(--pink)',  '0 = reject'],\n      ['var(--yellow)','Mᵢ on 〈Mᵢ〉'],\n      ['var(--cyan)',  'D = ¬diagonal']\n    ];\n    items.forEach((p,k) => {\n      svg.appendChild(SVG('rect',{x:30+k*150, y:lY-12, width:14, height:14, rx:3,\n        fill:'transparent', stroke:p[0], 'stroke-width':1.5}));\n      const t = SVG('text',{x:48+k*150, y:lY-1,'font-size':11, fill:'var(--mute)'});\n      t.textContent = p[1];\n      svg.appendChild(t);\n    });\n\n    // readout\n    const diag = Array.from({length:N}, (_,i) => answer(i,i) ? 1 : 0).join(' ');\n    const drow = Array.from({length:N}, (_,i) => answer(i,i) ? 0 : 1).join(' ');\n    out.textContent =\n      `diagonal M_i on 〈M_i〉 : ${diag}\\n` +\n      `D's row (¬diagonal)   : ${drow}\\n\\n` +\n      `D disagrees with every M_i within budget f, so L(D) ∉ DTIME(f).\\n` +\n      `D itself runs in g = ${gap}·f time (one extra simulation factor + flip).\\n\\n` +\n      `Hierarchy theorem: when f log f = o(g), DTIME(f) ⊊ DTIME(g).`;\n  }\n\n  gapIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-cx-diagonal",
+            "title": "Can D be in the list?",
+            "hint": "tap a cell to change a machine; $1$ means that it accepts, $0$ that it rejects",
+            "figure": "diagonal"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (time hierarchy; Hartmanis and Stearns 1965). Let $f(n)\\ge n$ and $g$ be functions such that a machine can compute $g(n)$ in $O(g(n))$ steps. If $f(n)\\log f(n)=o(g(n))$, then <p style=\"text-align:center\">$\\displaystyle \\mathrm{TIME}(f)\\subsetneq\\mathrm{TIME}(g).$</p></div>\n<p><strong>Idea of the proof.</strong> The machine $D$ gets an input $x$ that contains the code of a machine $M$, followed by any number of extra signs. It simulates $M$ on $x$, and stops the simulation after $g(n)$ steps of its own. If the simulation has ended by then, $D$ answers the opposite. Otherwise it rejects. So $D$ needs $O(g(n))$ steps, and its language is in $\\mathrm{TIME}(g)$.</p>\n<p>Suppose that a machine $M$ decides the same language in $O(f(n))$ steps. A simulation of $t$ steps of $M$ needs at most $c\\,t\\log t$ steps, where $c$ depends on $M$ but not on the input. This is less than $g(n)$ if $n$ is large. With enough extra signs the input $x$ is that long. Then the simulation ends in time, and $D$ gives the opposite of the answer of $M$. So the two do not decide the same language. $\\square$</p>\n<p>For memory the same argument works without the logarithm: if $f=o(g)$, and $g$ is at least $\\log n$ and can be computed with $O(g(n))$ places, then $\\mathrm{SPACE}(f)\\subsetneq\\mathrm{SPACE}(g)$. This gives some real differences:</p>\n<ul>\n<li>$\\mathsf P\\ne\\mathsf{EXP}$. Every power $n^k$ is much smaller than $2^n$, so $\\mathsf P\\subseteq\\mathrm{TIME}(2^n)\\subsetneq\\mathrm{TIME}(2^{n^2})\\subseteq\\mathsf{EXP}$.</li>\n<li>$\\mathsf{NL}\\ne\\mathsf{PSPACE}$. By Savitch $\\mathsf{NL}\\subseteq\\mathrm{SPACE}(\\log^2n)$, and this is smaller than $\\mathrm{SPACE}(n)$.</li>\n</ul>\n<p>So in the chain $\\mathsf P\\subseteq\\mathsf{NP}\\subseteq\\mathsf{PSPACE}\\subseteq\\mathsf{EXP}$ at least one step is a real one. We do not know which. The diagonal argument alone cannot decide $\\mathsf P$ and $\\mathsf{NP}$. Baker, Gill and Solovay showed in 1975 that it works in the same way for machines that may ask an extra source for answers, and for some sources the two classes are equal, for others they are different.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -288,19 +334,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-diag"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -309,7 +347,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Complexity theory is computability theory after the resource bound becomes the protagonist. The theorems below say where this resource bound shows up elsewhere in mathematics.</p>\n\n<h3>Computability theory</h3>\n\n<p><a href=\"./computability-and-decidability.html\">Computability</a> is the limit theory: $\\mathrm{TIME}(\\infty) = $ recursive. Hierarchy theorems are the resource-bounded analog of the halting-problem argument.</p>\n\n<h3>Cryptography and number theory</h3>\n\n<p>One-way functions, hardness of factoring/discrete log, and lattice-based cryptography all rest on complexity assumptions. <a href=\"./algebraic-number-theory.html\">Number theory</a> provides the candidate hard problems.</p>\n\n<h3>Probabilistic / approximation algorithms</h3>\n\n<p>Randomization gives BPP, ZPP, RP; the probabilistic method (consumed by extremal combinatorics) is constructive iff one can derandomise. <a href=\"./probabilistic-method.html\">Probabilistic method</a> is one source of polynomial-time algorithms.</p>\n\n<h3>Interactive proofs and PCP</h3>\n\n<p>PCP and the IP=PSPACE theorem give a structural theory of proofs as resources. Hardness of approximation (Khot, Dinur) is the modern frontier.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: P vs NP itself, of course — but also fine-grained complexity (SETH, $k$-SUM, 3-SUM hardness), quantum complexity classes (BQP, QMA), and the geometric complexity-theory program (Mulmuley, Sohoni) attacking permanent-vs-determinant via representation theory.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<p>We measured problems by time and memory. With time alone we have a clear theory of what is hard relative to <span style=\"font-variant:small-caps\">Sat</span>, but almost no proofs that something is hard. Some ways to continue:</p>\n<ul>\n<li><a href=\"./computability-and-decidability.html\">Computability</a>: problems that no algorithm solves, however long we wait.</li>\n<li><a href=\"./combinatorial-optimization.html\">Combinatorial optimization</a>: fast algorithms for problems on graphs, and what to do when a problem is hard.</li>\n<li><a href=\"./probabilistic-method.html\">The probabilistic method</a>: random choices, as a method of proof and as a method for algorithms. Problems that a machine with random choices solves in polynomial time with a small error form the class $\\mathsf{BPP}$. It is not known if $\\mathsf{BPP}=\\mathsf P$.</li>\n<li><strong>Secrets.</strong> The security of many codes on the internet depends on problems that are believed to be hard, for example to find the prime factors of a large number. This problem is not known to be $\\mathsf{NP}$-hard, and most experts do not expect it.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

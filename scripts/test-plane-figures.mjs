@@ -27,9 +27,10 @@ import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurv
 import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, tau, turned } from '../js/figures/modular-planes-scene.mjs';
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
+import * as COMPLEXITY from '../js/figures/complexity-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'complexity-planes': COMPLEXITY.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -173,6 +174,25 @@ test('algebraic de Rham cohomology: differentials at a point, primitives, the pa
   // d(xⁿy) = (n·xⁿ⁻¹(x³ − x) + xⁿ(3x² − 1)/2)·dx/y at a value of x.
   for (const n of [0, 1, 2]) { const x = 1.7, sum = exact(n).reduce((s, c, k) => s + c * x ** k, 0); assert.ok(Math.abs(sum - (n * x ** (n - 1) * (x ** 3 - x) + (x ** n * (3 * x * x - 1)) / 2)) < 1e-9); }
   assert.deepEqual(reduce([0, 0, 0, 1, 0], 1).map(fraction), ['0', '3/5', '0', '0', '0']); assert.deepEqual(reduce(reduce([0, 0, 0, 0, 1], 2), 0).map(fraction), ['5/21', '0', '0', '0', '0']);
+});
+
+test('complexity theory: growth, witnesses, clauses for gates, cliques, a game, the diagonal', () => {
+  const { FORMULAS, GATES, NUMBERS, TIMES, bits, clauseGraph, flipped, game, holds, total } = COMPLEXITY, yes = (m, k) => !!((m >> k) & 1);
+  for (let n = 10; n <= 60; n++) assert.ok(TIMES.power(n) > TIMES.cube(n)); assert.ok(TIMES.power(9) < TIMES.cube(9)); assert.ok(2 ** 29 <= 1e9 && 2 ** 30 > 1e9 && 2 ** 39 <= 1e12 && 2 ** 40 > 1e12);
+  const sums = Array.from({ length: 64 }, (_, m) => total(NUMBERS.map((__, i) => yes(m, i)))); assert.equal(sums.filter((s) => s === 38).length, 2); assert.ok(!sums.includes(39)); assert.equal(NUMBERS.reduce((s, x) => s + bits(x), 0) + bits(38), 31); assert.equal(bits(39), bits(38));
+  // The clauses are true exactly for correct computations.
+  for (let m = 0; m < 64; m++) { const v = Object.fromEntries([...'xyzgho'].map((s, i) => [s, yes(m, i)])); assert.equal(GATES.every((c) => holds(c, v)), v.g === (v.x && v.y) && v.h === !v.z && v.o === (v.g && v.h)); }
+  // The largest clique is the largest number of clauses that are true together.
+  for (const F of Object.values(FORMULAS)) {
+    const { at, E } = clauseGraph(F), n = at.length; let clique = 0, most = 0;
+    for (let m = 0; m < 2 ** n; m++) { const S = at.map((_, i) => i).filter((i) => yes(m, i)); if (S.every((i, k) => S.slice(k + 1).every((j) => E.some(([p, q]) => p === i && q === j)))) clique = Math.max(clique, S.length); }
+    for (let m = 0; m < 8; m++) { const v = { a: yes(m, 0), b: yes(m, 1), c: yes(m, 2) }; most = Math.max(most, F.filter((c) => holds(c, v)).length); }
+    assert.equal(clique, most);
+  }
+  assert.deepEqual(Object.values(FORMULAS).map((F) => F.length), [3, 4]);
+  // The game: at least two ends for a win, at most four without one.
+  let few = 8, many = 0; for (let m = 0; m < 256; m++) { const L = Array.from({ length: 8 }, (_, i) => yes(m, i)), k = L.filter(Boolean).length; assert.equal(game(L).top, [0, 1].some((a) => [0, 1].every((b) => [0, 1].some((c) => L[4 * a + 2 * b + c])))); if (game(L).top) few = Math.min(few, k); else many = Math.max(many, k); } assert.deepEqual([few, many], [2, 4]);
+  for (let m = 0; m < 512; m++) { const T = [0, 1, 2].map((i) => [0, 1, 2].map((j) => yes(m, 3 * i + j))), D = flipped(T); assert.ok(T.every((r) => r.some((q, j) => q !== D[j]))); }
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
