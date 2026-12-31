@@ -1,51 +1,62 @@
 {
   "topic": "atiyah-singer-index-theorem",
   "title": "The Atiyah–Singer index theorem",
-  "hero": "<section class=\"hero\">\n  <h1>The Atiyah–Singer index theorem</h1>\n  <p class=\"sub\">An elliptic operator $D$ on a closed manifold has two integers attached to it: the analytic index $\\ind(D)=\\dim\\ker D-\\dim\\mathrm{coker}\\,D$, computed by hard PDE; and the topological index, computed from the K-theory class of its symbol. Atiyah–Singer (1963) says the two agree, and the resulting cohomological pairing $\\int_M\\mathrm{ch}\\cdot\\mathrm{Td}$ packages Gauss–Bonnet, Hirzebruch–Riemann–Roch, the signature theorem, and the $\\hat A$-genus into a single equation.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>The Atiyah–Singer index theorem</h1>\n  <p class=\"sub\">How many solutions has a differential equation on a closed surface? This number can jump when we change the equation a little. But if we subtract the number of conditions on the right-hand side, the result does not jump. It is a whole number that depends only on shapes, and the index theorem tells us how to compute it.</p>\n</section>",
   "sections": [
     {
-      "id": "statement",
+      "id": "index",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"statement\">\n<h2>1. The index theorem</h2>\n<p>Let $M$ be a closed (compact, no boundary) smooth manifold and $E,F\\to M$ smooth complex <a href=\"./characteristic-classes.html#vector-bundles\" data-auto-inline-link=\"1\" data-concept-id=\"cc-vector-bundles\" data-blurb=\"A vector bundle has a vector space over each point of $X$, and locally it is a product $U\\times\\mathbb R^n$. Transition functions $g_{ij}$ say how the pieces are glued. Over the circle there are exactly two real line bundles.\">vector bundles</a>. A linear differential operator $D\\colon\\Gamma(E)\\to\\Gamma(F)$ is <strong>elliptic</strong> if its principal symbol is invertible off the zero section of $T^*M$ (made precise in §2). On a closed manifold, ellipticity forces $D$ to be <em>Fredholm</em> as a map between Sobolev completions, and so</p>\n<p>$$\\ind(D) \\;=\\; \\dim\\ker D \\;-\\; \\dim\\mathrm{coker}\\,D \\;\\in\\;\\mathbb{Z}$$</p>\n<p>is a finite integer. The miracle is that this analytic invariant is rigid: it only depends on the homotopy class of the principal symbol $\\sigma(D)$, viewed as a K-theory class on $T^*M$.</p>\n\n<div class=\"ok\"><strong>The theorem (Atiyah–Singer 1963).</strong> For any elliptic $D$,\n$$\\boxed{\\;\\ind(D) \\;=\\; \\bigl\\langle\\,\\mathrm{ch}\\bigl([\\sigma(D)]\\bigr)\\smile\\mathrm{Td}\\bigl(TM\\otimes\\mathbb{C}\\bigr),\\,[T^*M]\\,\\bigr\\rangle.\\;}$$\nThe left side is computed by counting solutions and obstructions of a PDE; the right side, by integrating universal characteristic-class polynomials over $T^*M$. Both sides are integers, and they agree.</div>\n\n<p>What makes the equation interesting is the asymmetry between the two sides. The left side is genuinely about the operator: write down a different elliptic $D'$ with the same symbol class, and the kernel and cokernel will generally differ — but $\\dim\\ker-\\dim\\mathrm{coker}$ stays put. The right side is purely topological, mechanical to compute given the symbol and the topology of $M$. Atiyah–Singer is the bridge.</p>\n\n"
+          "html": "<section id=\"index\">\n<h2>1. A difference that does not jump</h2>\n<p>Let $A$ be a matrix with $m$ rows and $n$ columns. The equation $Au=f$ has two numbers. The first is the dimension of the <strong>kernel</strong>, the space of all $u$ with $Au=0$. The second is the dimension of the <strong>cokernel</strong>. It counts the independent conditions that $f$ must satisfy, so that there is a solution $u$. Both numbers change with the entries of $A$. But linear algebra says <p style=\"text-align:center\">$\\displaystyle \\dim\\ker A-\\dim\\operatorname{coker}A=n-m .$</p> The difference depends only on the size of the matrix.</p>\n<p>For a differential operator there is no size: it acts on spaces of infinite dimension. But the difference can still make sense.</p>\n<div class=\"ok\"><strong>Definition.</strong> A linear operator $D$ whose kernel and cokernel have finite dimension is called a <strong>Fredholm operator</strong>. Its <strong>index</strong> is $\\operatorname{ind}D=\\dim\\ker D-\\dim\\operatorname{coker}D$.</div>\n<p>Here is a small example. For a real number $a$ let $D_a=-i\\frac{d}{dx}-a$. It acts on functions on a circle of length $2\\pi$. For the waves $e^{inx}$ with whole $n$ we have $D_ae^{inx}=(n-a)e^{inx}$. So the numbers $n-a$ are the eigenvalues. We compare this with an interval of the same length, where we demand nothing at the two ends.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "atiyah-singer-index-family",
+          "slug": "index-planes",
           "params": {
-            "widgetId": "w-index",
-            "title": "Index of a $1$-parameter family of $1\\times 1$ operators",
-            "hint": "slide $\\lambda$ — eigenvalues cross zero, $\\dim\\ker-\\dim\\mathrm{coker}$ stays fixed",
-            "bodyMarkup": "  <svg id=\"ix-svg\" viewBox=\"0 0 820 280\" width=\"820\" height=\"280\"><title>One-parameter family of self-adjoint operators on the circle, eigenvalues plotted against parameter, with the index counted as a signed eigenvalue crossing</title></svg>\n  <div class=\"row\">\n    <label for=\"ix-lam\">$\\lambda$</label>\n    <input type=\"range\" id=\"ix-lam\" min=\"-2.5\" max=\"2.5\" step=\"0.05\" value=\"0\">\n  </div>\n  <div class=\"readout\" id=\"ix-readout\" aria-live=\"polite\">$D_\\lambda = -i\\partial_\\theta+\\lambda$ on $S^1$. Sliding $\\lambda$ shifts the eigenvalue lattice; eigenvalues cross zero, but the analytic index of the toy chiral operator $D=\\partial_x+f(x,\\lambda)$ stays fixed.</div>",
-            "sectionComment": "=============================== SECTION 1: Index of a 1-parameter family ===============================",
-            "bodyScript": "  const svg = $(\"#ix-svg\");\n  if(!svg) return;\n  const W = 820, H = 280;\n  const lam = $(\"#ix-lam\");\n  const readout = $(\"#ix-readout\");\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const cx = 410, cy = 140;\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:60,y1:cy,x2:760,y2:cy,stroke:\"var(--line)\",\"stroke-width\":1}));\n    svg.appendChild(SVG(\"line\",{x1:cx,y1:30,x2:cx,y2:250,stroke:\"var(--line)\",\"stroke-width\":1}));\n    const tax = SVG(\"text\",{x:760,y:cy-6,\"font-size\":12,fill:\"var(--mute)\",\"text-anchor\":\"end\"});\n    tax.textContent = \"k (mode)\";\n    svg.appendChild(tax);\n    const tay = SVG(\"text\",{x:cx+8,y:36,\"font-size\":12,fill:\"var(--mute)\"});\n    tay.textContent = \"eigenvalue\";\n    svg.appendChild(tay);\n    // zero line label\n    const tz = SVG(\"text\",{x:50,y:cy+4,\"font-size\":11,fill:\"var(--mute)\"});\n    tz.textContent = \"0\";\n    svg.appendChild(tz);\n\n    const L = parseFloat(lam.value);\n    const scale = 35; // pixels per unit\n    let cross = 0;\n    for(let k=-7;k<=7;k++){\n      const ev = k + L; // eigenvalues of -i d/dθ + λ on S^1\n      const x = cx + k*40;\n      const y = cy - ev*scale;\n      // draw eigenvalue dot\n      const fill = ev > 0 ? \"var(--cyan)\" : (ev < 0 ? \"var(--pink)\" : \"var(--yellow)\");\n      svg.appendChild(SVG(\"circle\",{cx:x,cy:y,r:4,fill,stroke:\"none\"}));\n      // labels\n      if(Math.abs(k)<=3){\n        const lab = SVG(\"text\",{x:x,y:cy+18,\"font-size\":10,fill:\"var(--mute)\",\"text-anchor\":\"middle\"});\n        lab.textContent = String(k);\n        svg.appendChild(lab);\n      }\n    }\n\n    // index of toy chiral operator: round(L) gives # of crossings\n    const ind = Math.round(L);\n    // chiral readout box\n    const box = SVG(\"rect\",{x:600,y:40,width:170,height:60,rx:8,fill:\"var(--panel2)\",stroke:\"var(--yellow)\"});\n    svg.appendChild(box);\n    const lbl = SVG(\"text\",{x:685,y:62,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--mute)\"});\n    lbl.textContent = \"spectral flow\";\n    svg.appendChild(lbl);\n    const val = SVG(\"text\",{x:685,y:88,\"text-anchor\":\"middle\",\"font-size\":18,fill:\"var(--yellow)\",\"font-weight\":600});\n    val.textContent = \"ind = \" + (ind>=0 ? \"+\" : \"\") + ind;\n    svg.appendChild(val);\n  }\n\n  function update(){\n    draw();\n    const L = parseFloat(lam.value);\n    const ind = Math.round(L);\n    readout.textContent = `D_λ = -i ∂_θ + λ on S¹, λ=${L.toFixed(2)}. Eigenvalues k+λ shift; net crossings of 0 (spectral flow) = ${ind}. The chiral toy operator has index = ${ind} — note how it stays integer-valued under continuous deformation.`;\n  }\n  lam.addEventListener(\"input\", update);\n  update();"
+            "widgetId": "w-ix-jump",
+            "title": "Kernel, conditions, and the difference",
+            "hint": "choose the space and move $a$; the points are the eigenvalues; yellow: the eigenvalue $0$",
+            "figure": "jump",
+            "controls": "<div class=\"row\" id=\"ix-s\" role=\"group\" aria-label=\"The space\"><button type=\"button\" data-v=\"c\">circle</button><button type=\"button\" data-v=\"i\">interval</button></div><div class=\"row\"><label for=\"ix-a\">$a$</label><input id=\"ix-a\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"5\" aria-label=\"The number a\"><span id=\"ix-a-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-index"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The integer $\\ind(D)$ is therefore a homotopy invariant of the symbol — exactly the kind of object K-theory was built to measure.</p>\n\n"
+          "html": "<p>On the circle the kernel jumps from $0$ to $1$ when $a$ is a whole number. At the same moment one condition appears: we cannot solve $D_au=e^{iax}$, since the factor $n-a$ is $0$ for $n=a$. The difference stays $0$.</p>\n<p>On the interval $e^{iax}$ solves $D_au=0$ for each $a$, and each right-hand side can be reached by an integral. So the index is $1$. The operator has the same formula, but the space has ends.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The index of a bounded Fredholm operator between Hilbert spaces does not change if we add an operator that is small enough, or a <a href=\"./functional-analysis.html#compact\">compact</a> operator.</div>\n<p>So the index is constant along each continuous family of Fredholm operators. A number of this kind should have a description by topology.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#chern-weil\">Chern–Weil theory</a></li>\n    <li><a href=\"./k-theory.html#applications\">Applications: index theorem & K-theory of $\\mathcal{O}_F$</a></li>\n    <li><a href=\"./k-theory.html#chern-character\">Chern character</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#cases\">The Atiyah–Singer index theorem</a> · Classical specialisations</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#dirac\">The Atiyah–Singer index theorem</a> · Dirac operators and the $\\hat A$-genus</div>\n    <div><a href=\"./noncommutative-geometry.html#assembly\">Noncommutative geometry</a> · The Baum–Connes conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./functional-analysis.html#compact\">Compact operators and Fredholm alternative</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#elliptic\">The Atiyah–Singer index theorem</a> · Elliptic operators</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
-          "concept": "atiyah-singer-statement",
-          "html": "<div class=\"quiz\" data-concept=\"atiyah-singer-statement\"></div>"
+          "concept": "as-index",
+          "html": "<div class=\"quiz\" data-concept=\"as-index\"></div>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -54,39 +65,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"elliptic\">\n<h2>2. Elliptic operators and the Fredholm property</h2>\n<p>A linear differential operator of order $m$, locally\n$$D \\;=\\; \\sum_{|\\alpha|\\le m} a_\\alpha(x)\\,\\partial^\\alpha,$$\nhas <strong>principal symbol</strong> $\\sigma_m(D)(x,\\xi)=\\sum_{|\\alpha|=m}a_\\alpha(x)(i\\xi)^\\alpha$, a polynomial in $\\xi\\in T_x^*M$ of degree exactly $m$. Globally $\\sigma_m(D)$ is a bundle map $\\pi^*E\\to\\pi^*F$ over $T^*M$, where $\\pi\\colon T^*M\\to M$.</p>\n\n<p>$D$ is <strong>elliptic</strong> if $\\sigma_m(D)(x,\\xi)$ is invertible for every $\\xi\\ne 0$. Three running examples:</p>\n\n<table class=\"plain\">\n  <thead><tr><th>operator</th><th>symbol</th><th>elliptic?</th></tr></thead>\n  <tbody>\n    <tr><td>Laplacian $-\\Delta$ on $\\mathbb{R}^n$</td><td>$|\\xi|^2$</td><td>yes — vanishes only at $\\xi=0$</td></tr>\n    <tr><td>heat operator $\\partial_t-\\Delta$ on $\\mathbb{R}^{n+1}$</td><td>$i\\tau+|\\xi|^2$</td><td>no — vanishes when $\\tau=0,\\,\\xi=0$ (parabolic)</td></tr>\n    <tr><td>Cauchy–Riemann $\\bar\\partial=\\tfrac{1}{2}(\\partial_x+i\\partial_y)$</td><td>$\\tfrac{i}{2}(\\xi_1+i\\xi_2)$</td><td>yes — non-zero off origin</td></tr>\n  </tbody>\n</table>\n\n<div class=\"note\"><strong>Why ellipticity is Fredholm.</strong> Pseudodifferential calculus produces a <em>parametrix</em> $Q$ for any elliptic $D$: an operator with $QD=I-S$ and $DQ=I-T$ where $S,T$ are smoothing (and hence compact between any Sobolev spaces). Compactness of the error pieces is the technical core: $D\\colon H^s(E)\\to H^{s-m}(F)$ has finite-dimensional kernel, closed range with finite-codimensional cokernel, and so a well-defined index. Elliptic regularity then says $u\\in\\ker D\\Rightarrow u\\in C^\\infty$ — kernels are smooth, not merely $L^2$.</div>\n\n"
+          "html": "<section id=\"elliptic\">\n<h2>2. Which operators have an index?</h2>\n<p>We look at the terms of a differential operator $D$ with the most derivatives, and forget the others. Let $m$ be this number of derivatives. We replace $\\frac{\\partial}{\\partial x}$ by $i\\xi$ and $\\frac{\\partial}{\\partial y}$ by $i\\eta$ with <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> $\\xi$ and $\\eta$. The result is the <strong>principal symbol</strong> $\\sigma(D)$. It says what $D$ does to very short waves, because $D\\,e^{i(\\xi x+\\eta y)}$ is the symbol times the wave, up to smaller terms.</p>\n<div class=\"ok\"><strong>Definition.</strong> $D$ is <strong>elliptic</strong> if its principal symbol at each point is invertible for all real $(\\xi,\\eta)\\ne(0,0)$.</div>\n<p>For one equation with one unknown function, invertible means: not $0$. For systems the symbol is a matrix. The figure shows four operators in the plane. The last one is the operator of Cauchy and Riemann. Its solutions are the <a href=\"./complex-analysis.html#holomorphic-function\" data-auto-inline-link=\"1\" data-concept-id=\"holomorphic-function\" data-blurb=\"Complex-differentiable on an open set; infinitely more rigid than real.\">holomorphic functions</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "atiyah-singer-symbol",
+          "slug": "index-planes",
           "params": {
-            "widgetId": "w-symbol",
-            "title": "Symbol of the Laplacian on $\\mathbb{R}^2$",
-            "hint": "$\\sigma_2(-\\Delta)(\\xi)=|\\xi|^2$ — vanishes only at the origin",
-            "bodyMarkup": "  <svg id=\"sy-svg\" viewBox=\"0 0 820 280\" width=\"820\" height=\"280\"><title>Heat-map of the principal symbol of the Laplacian on the cotangent space, with the zero set highlighted</title></svg>\n  <div class=\"row\">\n    <button class=\"sy-pick active\" data-key=\"laplace\" aria-pressed=\"true\">$-\\Delta$ (elliptic)</button>\n    <button class=\"sy-pick\" data-key=\"dbar\" aria-pressed=\"false\">$\\bar\\partial$ (elliptic)</button>\n    <button class=\"sy-pick\" data-key=\"wave\" aria-pressed=\"false\">$\\partial_t^2-\\Delta$ (hyperbolic)</button>\n  </div>\n  <div class=\"readout\" id=\"sy-readout\" aria-live=\"polite\">$-\\Delta$: $\\sigma_2(\\xi)=\\xi_1^2+\\xi_2^2$ — vanishes only at the origin, invertible elsewhere. The zero set in the cotangent fibre is just $\\{0\\}$, the canonical signature of ellipticity.</div>",
-            "sectionComment": "=============================== SECTION 2: Symbol of operators ===============================",
-            "bodyScript": "  const svg = $(\"#sy-svg\");\n  if(!svg) return;\n  const buttons = $$(\".sy-pick\");\n  const readout = $(\"#sy-readout\");\n  let current = \"laplace\";\n\n  function ops(key, x, y){\n    if(key === \"laplace\") return x*x + y*y;\n    if(key === \"dbar\") return Math.hypot(x, y); // |ξ|\n    if(key === \"wave\") return -x*x + y*y; // τ²-|ξ|² lookalike, sign indicates lightcone\n    return 0;\n  }\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=820, H=280;\n    const cx = 280, cy = 140, R = 110;\n    // heat-map grid sample\n    const N = 32;\n    const dx = (2*R)/N;\n    let maxV = 0;\n    const grid = [];\n    for(let i=0;i<N;i++){\n      const row = [];\n      for(let j=0;j<N;j++){\n        const xi = -R + (i+0.5)*dx;\n        const yi = -R + (j+0.5)*dx;\n        const v = ops(current, xi/40, yi/40);\n        row.push(v);\n        if(Math.abs(v)>maxV) maxV = Math.abs(v);\n      }\n      grid.push(row);\n    }\n    // plot\n    for(let i=0;i<N;i++){\n      for(let j=0;j<N;j++){\n        const v = grid[i][j];\n        const t = maxV>0 ? v/maxV : 0;\n        let fill;\n        if(current === \"wave\"){\n          fill = t > 0 ? `color-mix(in srgb, var(--cyan) ${(100*(0.15+0.6*Math.abs(t))).toFixed(1)}%, transparent)` : `color-mix(in srgb, var(--pink) ${(100*(0.15+0.6*Math.abs(t))).toFixed(1)}%, transparent)`;\n        } else {\n          const a = 0.1 + 0.7*Math.abs(t);\n          fill = `color-mix(in srgb, var(--yellow) ${(100*(a)).toFixed(1)}%, transparent)`;\n        }\n        svg.appendChild(SVG(\"rect\",{\n          x: cx-R + i*dx, y: cy-R + j*dx, width: dx+0.5, height: dx+0.5,\n          fill, stroke: \"none\"\n        }));\n      }\n    }\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:cx-R,y1:cy,x2:cx+R,y2:cy,stroke:\"var(--mute)\",\"stroke-width\":1,opacity:0.5}));\n    svg.appendChild(SVG(\"line\",{x1:cx,y1:cy-R,x2:cx,y2:cy+R,stroke:\"var(--mute)\",\"stroke-width\":1,opacity:0.5}));\n    const lab1 = SVG(\"text\",{x:cx+R+6,y:cy+4,\"font-size\":12,fill:\"var(--mute)\"});\n    lab1.textContent = \"ξ₁\";\n    svg.appendChild(lab1);\n    const lab2 = SVG(\"text\",{x:cx-4,y:cy-R-6,\"font-size\":12,fill:\"var(--mute)\",\"text-anchor\":\"end\"});\n    lab2.textContent = \"ξ₂\";\n    svg.appendChild(lab2);\n\n    // zero set marker\n    if(current === \"laplace\" || current === \"dbar\"){\n      svg.appendChild(SVG(\"circle\",{cx,cy,r:4,fill:\"var(--pink)\",stroke:\"none\"}));\n      const t = SVG(\"text\",{x:cx,y:cy+22,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--pink)\"});\n      t.textContent = \"zero set: {0}\";\n      svg.appendChild(t);\n    } else if(current === \"wave\"){\n      // zero set ξ₁²=ξ₂² i.e. lines ξ₁=±ξ₂\n      svg.appendChild(SVG(\"line\",{x1:cx-R,y1:cy-R,x2:cx+R,y2:cy+R,stroke:\"var(--pink)\",\"stroke-width\":2,opacity:0.85}));\n      svg.appendChild(SVG(\"line\",{x1:cx-R,y1:cy+R,x2:cx+R,y2:cy-R,stroke:\"var(--pink)\",\"stroke-width\":2,opacity:0.85}));\n      const t = SVG(\"text\",{x:cx,y:cy+R+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--pink)\"});\n      t.textContent = \"zero set: light-cone\";\n      svg.appendChild(t);\n    }\n\n    // legend\n    const lg = SVG(\"g\",{transform:\"translate(540,60)\"});\n    svg.appendChild(lg);\n    const tit = SVG(\"text\",{x:0,y:0,\"font-size\":13,fill:\"var(--ink)\",\"font-weight\":600});\n    tit.textContent = \"principal symbol σ(ξ)\";\n    lg.appendChild(tit);\n    const desc = SVG(\"text\",{x:0,y:24,\"font-size\":12,fill:\"var(--mute)\"});\n    if(current === \"laplace\") desc.textContent = \"−Δ : σ = ξ₁²+ξ₂²\";\n    else if(current === \"dbar\") desc.textContent = \"∂̄ : σ = (i/2)(ξ₁+iξ₂)\";\n    else desc.textContent = \"wave : σ = ξ₁²−ξ₂² (signed)\";\n    lg.appendChild(desc);\n\n    const stat = SVG(\"text\",{x:0,y:50,\"font-size\":12,fill:\"var(--yellow)\"});\n    if(current === \"laplace\") stat.textContent = \"elliptic (zero set is {0})\";\n    else if(current === \"dbar\") stat.textContent = \"elliptic (zero set is {0})\";\n    else stat.textContent = \"hyperbolic (zero set has codim 1)\";\n    lg.appendChild(stat);\n  }\n\n  function update(){\n    draw();\n    if(current === \"laplace\"){\n      readout.textContent = \"−Δ : σ₂(ξ)=|ξ|² — vanishes only at the origin, invertible elsewhere. Zero set in T*ₓM is the single point {0}, the canonical signature of ellipticity.\";\n    } else if(current === \"dbar\"){\n      readout.textContent = \"∂̄ : σ(ξ)=(i/2)(ξ₁+iξ₂) — zero only at ξ=0. Cauchy–Riemann is an order-1 elliptic operator on ℝ²; its kernel locally is the holomorphic functions.\";\n    } else {\n      readout.textContent = \"Wave : σ₂(τ,ξ)=−τ²+|ξ|² — vanishes on the entire light-cone. The zero set is codimension-1, so the operator is hyperbolic, not elliptic, and Atiyah–Singer does not apply.\";\n    }\n  }\n  buttons.forEach(b => b.addEventListener(\"click\", () => {\n    buttons.forEach(x => { x.classList.remove(\"active\"); x.setAttribute(\"aria-pressed\",\"false\"); });\n    b.classList.add(\"active\"); b.setAttribute(\"aria-pressed\",\"true\");\n    current = b.dataset.key;\n    update();\n  }));\n  update();"
+            "widgetId": "w-ix-symbol",
+            "title": "Where is the symbol zero?",
+            "hint": "choose an operator and drag the point $(\\xi,\\eta)$; pink: the directions in which the symbol is $0$",
+            "figure": "symbol",
+            "controls": "<div class=\"row\" id=\"ix-o\" role=\"group\" aria-label=\"The operator\"><span class=\"small\">$D=$</span><button type=\"button\" data-v=\"l\">$\\partial_x^2+\\partial_y^2$</button><button type=\"button\" data-v=\"w\">$\\partial_x^2-\\partial_y^2$</button><button type=\"button\" data-v=\"h\">$\\partial_x-\\partial_y^2$</button><button type=\"button\" data-v=\"c\">$\\tfrac12(\\partial_x+i\\partial_y)$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-symbol"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>So the <a href=\"./partial-differential-equations.html#classification\">wave operator and the heat operator</a> are not elliptic. In the heat operator only the term $-\\partial_y^2$ counts.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $M$ be a closed manifold, that is, compact and without boundary, and let $D$ be an elliptic operator between vector bundles on $M$. Then $D$ has a finite-dimensional kernel and cokernel, and all functions in the kernel are smooth.</div>\n<p>The idea: where the symbol is invertible, we can divide by it for all short waves. This gives an operator $Q$ for which $QD-1$ and $DQ-1$ make each function smooth. On a compact space such operators are compact, and then $D$ is a Fredholm operator.</p>\n<p>We need both hypotheses. On the whole plane $\\frac12(\\partial_x+i\\partial_y)$ is elliptic, but its kernel contains all polynomials in $z=x+iy$. The plane is not compact.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification of PDEs (elliptic / parabolic / hyperbolic)</a></li>\n    <li><a href=\"./partial-differential-equations.html#regularity\">Lax–Milgram and elliptic regularity</a></li>\n    <li><a href=\"./spectral-theory.html#spectral-bounded\">Spectral theorem (bounded self-adjoint)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./microlocal-analysis.html#elliptic\">Microlocal analysis</a> · Elliptic regularity via the parametrix</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -95,7 +101,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#classification\">Classification: elliptic / parabolic / hyperbolic</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#topological\">The Atiyah–Singer index theorem</a> · The topological index</div>\n    <div><a href=\"./microlocal-analysis.html#elliptic\">Microlocal analysis</a> · Elliptic regularity via the parametrix</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -104,35 +130,42 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"topological\">\n<h2>3. The topological index via $\\mathrm{ch}\\cdot\\mathrm{Td}$</h2>\n<p>The symbol of an elliptic operator is more than a function on $T^*M$: it is a bundle map $\\sigma\\colon\\pi^*E\\to\\pi^*F$ that is an isomorphism over $T^*M\\setminus 0$. Such data assemble into a <em>compactly supported</em> K-theory class\n$$[\\sigma(D)] \\;\\in\\; K^0_{\\mathrm{c}}(T^*M).$$\nOutside a compact subset of $T^*M$ the bundles $\\pi^*E$ and $\\pi^*F$ are identified by $\\sigma$, so the difference $[\\pi^*E]-[\\pi^*F]$ is supported on a compact piece — exactly the data $K^0_{\\mathrm{c}}$ records.</p>\n\n<p>Once the symbol lives in K-theory, the topological index is constructed by a sequence of natural pushforwards. Choose a closed embedding $i\\colon M\\hookrightarrow\\mathbb{R}^N$ (Whitney). Push forward $[\\sigma(D)]$ first to $K^0_{\\mathrm{c}}(T^*\\mathbb{R}^N)\\cong\\mathbb{Z}$ via the K-theoretic Thom isomorphism, then read off the integer:</p>\n<p>$$\\ind_{\\mathrm{top}}(D) \\;=\\; \\int_{T^*M}\\mathrm{ch}\\bigl([\\sigma(D)]\\bigr)\\cdot\\mathrm{Td}\\bigl(TM\\otimes\\mathbb{C}\\bigr).$$</p>\n<p>The sign depends on the orientation of $T^*M$. Here each cotangent direction is followed by the direction of $M$ that belongs to it. In the opposite order the formula has the factor $(-1)^n$ with $n=\\dim M$, as on the page about <a href=\"./k-theory.html\">K-theory</a>.</p>\n\n<div class=\"note\"><strong>Why the Todd class.</strong> The K-theory pushforward and the ordinary-cohomology pushforward (integration of the Chern character) disagree. The discrepancy is the <em>Todd genus</em> of the normal bundle of the embedding, which after some manipulation reduces to $\\mathrm{Td}(TM\\otimes\\mathbb{C})$. Demanding that the index be a homotopy invariant of $[\\sigma(D)]$ alone forces this correction term — it is the K-theoretic Riemann–Roch defect.</div>\n\n<p>The Todd polynomial in formal Chern roots $x_i$ of a complex bundle is\n$$\\mathrm{Td}(E) \\;=\\; \\prod_i \\frac{x_i}{1-e^{-x_i}} \\;=\\; 1 + \\tfrac{1}{2}c_1 + \\tfrac{1}{12}(c_1^2 + c_2) + \\tfrac{1}{24}c_1 c_2 + \\cdots,$$\na power series in the <a href=\"./intersection-theory-chow.html#chern-classes\" data-auto-inline-link=\"1\" data-concept-id=\"chern-classes\" data-blurb=\"A vector bundle $E$ of rank $r$ has Chern classes $c_i(E)\\in A^i(X)$ with $c(E)=c(E&#39;)\\,c(E&#39;&#39;)$ for exact sequences. If a section has zeros of codimension $r$, then their class is $c_r(E)$.\">Chern classes</a> with rational coefficients. The first few are revealing: for a curve $X$, $\\mathrm{Td}(TX)=1+\\tfrac{1}{2}c_1(TX)$, and Riemann–Roch says $\\chi(X,L)=\\deg L+1-g$.</p>\n\n"
+          "html": "<section id=\"topological\">\n<h2>3. What does the symbol remember?</h2>\n<p>Two elliptic operators whose symbols can be deformed into each other through invertible symbols have the same index. So we need the shape of the symbol only up to deformation. In the plane, $(\\xi,\\eta)$ can run once around the unit circle. For one equation the symbol is a complex number different from $0$, and it draws a closed curve around $0$. How many times does this curve go around?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "atiyah-singer-ch-td",
+          "slug": "index-planes",
           "params": {
-            "widgetId": "w-chtd",
-            "title": "Components of $\\mathrm{ch}(E)\\cdot\\mathrm{Td}(TM_\\mathbb{C})$",
-            "hint": "choose dim and rank — the dimension-matching component is the index",
-            "bodyMarkup": "  <svg id=\"ct-svg\" viewBox=\"0 0 820 280\" width=\"820\" height=\"280\"><title>Bar chart of the cohomological components of ch(E) cdot Td(TM), with the top-degree component highlighted as the index integrand</title></svg>\n  <div class=\"row\">\n    <label for=\"ct-d\">$\\dim_\\mathbb{C} M$</label>\n    <input type=\"range\" id=\"ct-d\" min=\"1\" max=\"4\" step=\"1\" value=\"2\">\n    <label for=\"ct-r\">rank $E$</label>\n    <input type=\"range\" id=\"ct-r\" min=\"1\" max=\"3\" step=\"1\" value=\"1\">\n  </div>\n  <div class=\"readout\" id=\"ct-readout\" aria-live=\"polite\">$\\dim_\\mathbb{C} M=2$, rank $E=1$: integrand is $\\bigl[\\mathrm{ch}(E)\\cdot\\mathrm{Td}(TM_\\mathbb{C})\\bigr]_4 = \\tfrac{1}{12}(c_1(TM)^2+c_2(TM)) + \\tfrac{1}{2}c_1(L)\\,c_1(TM) + \\tfrac{1}{2}c_1(L)^2$. Pair with $[M]$ to get $\\chi(X,L)$.</div>",
-            "sectionComment": "=============================== SECTION 3: ch · Td bar chart ===============================",
-            "bodyScript": "  const svg = $(\"#ct-svg\");\n  if(!svg) return;\n  const dimSlide = $(\"#ct-d\");\n  const rkSlide = $(\"#ct-r\");\n  const readout = $(\"#ct-readout\");\n\n  // Symbolic-ish: integer numerator / denominator for Td and ch coefficients up to deg 4\n  // We display the coefficients abstractly.\n  const tdCoefs = [\n    {deg:0, label:\"1\", val:1},\n    {deg:2, label:\"½ c₁(TM)\", val:0.5},\n    {deg:4, label:\"1/12 (c₁²+c₂)\", val:1/12},\n    {deg:6, label:\"1/24 c₁ c₂\", val:1/24},\n    {deg:8, label:\"−(1/720)(c₁⁴+...)\", val:1/720}\n  ];\n  const chCoefs = (rk) => [\n    {deg:0, label:\"rk = \"+rk, val:rk},\n    {deg:2, label:\"c₁(E)\", val:1},\n    {deg:4, label:\"½(c₁²−2c₂)\", val:0.5},\n    {deg:6, label:\"1/6 (c₁³−...)\", val:1/6},\n    {deg:8, label:\"1/24 (...)\", val:1/24}\n  ];\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const dC = parseInt(dimSlide.value); // dim_C\n    const rk = parseInt(rkSlide.value);\n    const topDeg = 2*dC; // real cohomology degree we need to integrate\n\n    const W=820, H=280;\n    const baseY = 220;\n    const barW = 80;\n    const gap = 30;\n    const x0 = 80;\n\n    // header\n    const h = SVG(\"text\",{x:W/2,y:30,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--ink)\"});\n    h.textContent = `ch(E)·Td(TM_ℂ) on M with dim_ℂ M = ${dC}, rk E = ${rk}`;\n    svg.appendChild(h);\n    const sub = SVG(\"text\",{x:W/2,y:50,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    sub.textContent = `integrate the degree-${topDeg} component over [M]`;\n    svg.appendChild(sub);\n\n    // bars\n    const ch = chCoefs(rk);\n    for(let i=0; i<5; i++){\n      const td = tdCoefs[i];\n      const c = ch[i];\n      const deg = td.deg;\n      const x = x0 + i*(barW+gap);\n      const isTop = (deg === topDeg);\n      // td bar\n      const tdH = Math.min(140, Math.abs(td.val)*120);\n      svg.appendChild(SVG(\"rect\",{\n        x:x, y:baseY-tdH, width:barW/2-2, height:tdH,\n        fill:isTop ? \"var(--yellow)\" : \"var(--violet)\", opacity: isTop ? 0.95 : 0.55\n      }));\n      const chH = Math.min(140, Math.abs(c.val)*60);\n      svg.appendChild(SVG(\"rect\",{\n        x:x+barW/2+2, y:baseY-chH, width:barW/2-2, height:chH,\n        fill:isTop ? \"var(--yellow)\" : \"var(--cyan)\", opacity: isTop ? 0.95 : 0.55\n      }));\n      // labels\n      const dlab = SVG(\"text\",{x:x+barW/2,y:baseY+18,\"text-anchor\":\"middle\",\"font-size\":11,fill:isTop?\"var(--yellow)\":\"var(--mute)\",\"font-weight\":isTop?600:400});\n      dlab.textContent = `H^${deg}`;\n      svg.appendChild(dlab);\n      const tdLab = SVG(\"text\",{x:x+barW/4,y:baseY+34,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\"});\n      tdLab.textContent = \"Td\";\n      svg.appendChild(tdLab);\n      const chLab = SVG(\"text\",{x:x+3*barW/4+2,y:baseY+34,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\"});\n      chLab.textContent = \"ch\";\n      svg.appendChild(chLab);\n    }\n    // arrow to top-degree\n    const idx = topDeg/2;\n    if(idx >= 0 && idx <= 4){\n      const x = x0 + idx*(barW+gap) + barW/2;\n      drawArrow(svg,[x,80],[x,baseY-150],{color:\"var(--yellow)\",label:\"the index integrand\",labelSide:0,markerId:\"ct-arr\"});\n    }\n  }\n\n  function update(){\n    draw();\n    const dC = parseInt(dimSlide.value);\n    const rk = parseInt(rkSlide.value);\n    if(dC === 1){\n      readout.textContent = `dim_ℂ M = 1 (curve), rk E = ${rk}: integrand is [ch(E)·Td(TX)]_2 = c₁(E) + (rk/2) c₁(TX). For a curve of genus g and L of degree d: χ(L)=d+1-g — Riemann–Roch.`;\n    } else if(dC === 2){\n      readout.textContent = `dim_ℂ M = 2 (surface), rk E = ${rk}: integrand is [ch(E)·Td(TM_ℂ)]_4 = (rk/12)(c₁(TM)²+c₂(TM)) + (1/2) c₁(E) c₁(TM) + ch₂(E), where ch₂(E) = (1/2)(c₁(E)²−2c₂(E)). Pair with [M] for χ(X,E).`;\n    } else {\n      readout.textContent = `dim_ℂ M = ${dC}: the relevant integrand is the degree-${2*dC} component of ch(E)·Td(TM_ℂ). Higher-degree pieces have rational coefficients; the integer index emerges from the integral.`;\n    }\n  }\n  dimSlide.addEventListener(\"input\", update);\n  rkSlide.addEventListener(\"input\", update);\n  update();"
+            "widgetId": "w-ix-turn",
+            "title": "One turn of the direction",
+            "hint": "choose an operator and move the direction $(\\xi,\\eta)$ once around the circle; on the right: the symbol, drawn with length $1$",
+            "figure": "turn",
+            "controls": "<div class=\"row\" id=\"ix-p\" role=\"group\" aria-label=\"The operator\"><span class=\"small\">$D=$</span><button type=\"button\" data-v=\"b\">$\\tfrac12(\\partial_x+i\\partial_y)$</button><button type=\"button\" data-v=\"a\">$\\tfrac12(\\partial_x-i\\partial_y)$</button><button type=\"button\" data-v=\"l\">$\\partial_x^2+\\partial_y^2$</button><button type=\"button\" data-v=\"q\">$\\tfrac14(\\partial_x+i\\partial_y)^2$</button></div><div class=\"row\"><label for=\"ix-t\">angle</label><input id=\"ix-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The angle of the direction\"><span id=\"ix-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-chtd"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The number of turns cannot change in a deformation. On a manifold $M$ we have such a symbol at each point, and these pieces are glued. Together they give an element <p style=\"text-align:center\">$\\displaystyle [\\sigma(D)]\\in K^0_c(T^*M)$</p> of the <a href=\"./k-theory.html#grothendieck\">K-group</a> of the space $T^*M$ of all pairs of a point and a direction $(\\xi,\\eta,\\dots)$. The small $c$ says that only a compact part matters: outside of it the symbol is invertible, and there it identifies the two bundles.</p>\n<p>From this element Atiyah and Singer get a whole number. They put $M$ into a space $\\mathbb R^N$, and carry the element over to $T^*\\mathbb R^N=\\mathbb R^{2N}$. There <a href=\"./k-theory.html#bott\">Bott periodicity</a> says that $K^0_c(\\mathbb R^{2N})=\\mathbb Z$. For $\\mathbb R^2$ this whole number is the number of turns, up to sign. The result is called the <strong>topological index</strong> of $D$.</p>\n<p>With the <a href=\"./k-theory.html#chern-character\">Chern character</a> we can write it as an integral: <p style=\"text-align:center\">$\\displaystyle \\operatorname{ind}_{\\mathrm{top}}D=\\int_{T^*M}\\operatorname{ch}\\bigl([\\sigma(D)]\\bigr)\\,\\operatorname{Td}(TM\\otimes\\mathbb C).$</p> The <strong>Todd class</strong> $\\operatorname{Td}$ is a fixed formula in the curvature of $M$. For a complex line bundle with the first <a href=\"./characteristic-classes.html#chern\">Chern class</a> $x$ it is $\\frac{x}{1-e^{-x}}=1+\\frac x2+\\frac{x^2}{12}-\\dots$</p>\n<p>The sign depends on the orientation of $T^*M$. Here each direction $\\xi_j$ is followed by the direction of $M$ that belongs to it. In the opposite order we get the factor $(-1)^n$ with $n=\\dim M$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./k-theory.html#vector-bundles\">Topological $K^0(X)$ from vector bundles</a></li>\n    <li><a href=\"./k-theory.html#grothendieck\">Grothendieck group $K_0$ of an exact category</a></li>\n    <li><a href=\"./k-theory.html#bott\">Bott periodicity</a></li>\n    <li><a href=\"./characteristic-classes.html#chern\">Chern classes</a></li>\n    <li><a href=\"./characteristic-classes.html#pontryagin\">Pontryagin classes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./k-theory.html#bott\">Bott periodicity</a></li>\n    <li><a href=\"./k-theory.html#chern-character\">Chern character</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#statement\">The Atiyah–Singer index theorem</a> · The index theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -141,7 +174,80 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
+    {
+      "id": "statement",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"statement\">\n<h2>4. The theorem</h2>\n<p>Now we have two whole numbers for each elliptic operator. One counts solutions and conditions. The other one is computed from the symbol and from the shape of $M$.</p>\n<div class=\"ok\"><strong>Theorem (Atiyah, Singer 1963).</strong> Let $D$ be an elliptic operator between complex vector bundles on a closed manifold $M$. Then <p style=\"text-align:center\">$\\displaystyle \\dim\\ker D-\\dim\\operatorname{coker}D=\\operatorname{ind}_{\\mathrm{top}}D .$</p></div>\n<p>We test this on a closed surface $C$ of genus $g$ with a complex structure. Let $L$ be a complex <a href=\"./riemann-surfaces.html#divisors\">line bundle</a> of degree $d$ on $C$ with holomorphic transition functions. Then the operator of Cauchy and Riemann acts on its sections. We call it $\\bar\\partial_L$. Its kernel consists of the holomorphic sections. On a surface the integral has two parts: <p style=\"text-align:center\">$\\displaystyle \\operatorname{ind}\\bar\\partial_L=\\int_C c_1(L)+\\frac12\\int_C c_1(T_C)=d+(1-g).$</p> The first part comes from $L$, the second one from the Todd class.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "index-planes",
+          "params": {
+            "widgetId": "w-ix-both",
+            "title": "Both sides of the equation",
+            "hint": "choose the genus and the degree; blue: the part from $L$; green: the part from the Todd class; below: what is known about the kernel and the cokernel",
+            "figure": "both",
+            "controls": "<div class=\"row\"><label for=\"ix-g\">$g$</label><input id=\"ix-g\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"2\" aria-label=\"The genus\"><span id=\"ix-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ix-d\">$d$</label><input id=\"ix-d\" type=\"range\" min=\"0\" max=\"11\" step=\"1\" value=\"6\" aria-label=\"The degree\"><span id=\"ix-d-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $0\\le d\\le2g-2$ the kernel depends on the choice of $L$ and $C$. It is an old and hard question which values occur. But the cokernel always changes by the same amount. The equation is the <a href=\"./algebraic-curves-higher-genus.html#riemann-roch\">theorem of Riemann and Roch</a>.</p>\n<p>Three things follow at once from the theorem:</p>\n<ul>\n<li>Terms with fewer derivatives do not matter for the index.</li>\n<li>The right-hand side is an integral of curvatures with fractions like $\\frac12$ and $\\frac1{12}$. Nothing in the formula shows that the result is a whole number. But the left-hand side is one.</li>\n<li>If the dimension of $M$ is odd, each elliptic <em>differential</em> operator has the index $0$. The circle in section 1 is an example.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "atiyah-singer-statement",
+          "html": "<div class=\"quiz\" data-concept=\"atiyah-singer-statement\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebraic-curves-higher-genus.html#riemann-roch\">Riemann–Roch on curves</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#cases\">The Atiyah–Singer index theorem</a> · Old theorems as special cases</div>\n    <div><a href=\"./noncommutative-geometry.html#assembly\">Noncommutative geometry</a> · The Baum–Connes conjecture</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -150,39 +256,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cases\">\n<h2>4. Classical specialisations</h2>\n<p>The point of bundling Gauss–Bonnet, Hirzebruch–Riemann–Roch, and the signature theorem under one umbrella is that all three pick a specific elliptic operator $D$ and read off the right-hand side of $\\ind(D)=\\int\\mathrm{ch}\\cdot\\mathrm{Td}$.</p>\n\n<table class=\"plain\">\n  <thead><tr><th>$D$</th><th>$\\ind(D)$</th><th>topological side</th></tr></thead>\n  <tbody>\n    <tr><td>$d+d^*\\colon\\Omega^{\\mathrm{ev}}\\to\\Omega^{\\mathrm{odd}}$</td><td>$\\chi(M)$</td><td>$\\int_M e(TM)$ — Gauss–Bonnet–Chern</td></tr>\n    <tr><td>signature operator $D_+\\colon\\Omega^+\\to\\Omega^-$</td><td>$\\sigma(M)$</td><td>$\\int_M L(TM)$ — Hirzebruch signature</td></tr>\n    <tr><td>$\\bar\\partial_E\\colon\\Omega^{0,\\mathrm{ev}}(E)\\to\\Omega^{0,\\mathrm{odd}}(E)$</td><td>$\\chi(X,E)$</td><td>$\\int_X\\mathrm{ch}(E)\\cdot\\mathrm{Td}(TX)$ — HRR</td></tr>\n    <tr><td>Dirac on a spin manifold</td><td>$\\hat A$-genus</td><td>$\\int_M\\hat A(TM)$ — see §5</td></tr>\n  </tbody>\n</table>\n\n<div class=\"ok\"><strong>Gauss–Bonnet–Chern in dim 2.</strong> Take $M^2$ a closed oriented surface and $D=d+d^*$ between even and odd forms. Hodge theory gives $\\dim\\ker D=\\dim H^0+\\dim H^2$ and $\\dim\\mathrm{coker}\\,D=\\dim H^1$. So $\\ind(D)=\\chi(M)$, and the topological side is $\\int_M e(TM)=\\tfrac{1}{2\\pi}\\int_M K\\,dA$. This is the classical Gauss–Bonnet theorem for surfaces.</div>\n\n<div class=\"ok\"><strong>Hirzebruch signature in dim 4.</strong> Take $M^4$ closed oriented; the signature operator on $\\Omega^2_+\\oplus\\Omega^0\\oplus\\Omega^4$ has index $\\sigma(M)$, the signature of the intersection form on $H^2$. The right side is $\\int_M L_1(TM)=\\tfrac{1}{3}\\langle p_1(TM),[M]\\rangle$, and so $\\sigma(M)=\\tfrac{1}{3}p_1[M]$. This forces $p_1$ to be divisible by $3$ on closed oriented $4$-manifolds.</div>\n\n<p>Hirzebruch–Riemann–Roch deserves separate treatment: on a closed complex manifold $X$ with a holomorphic vector bundle $E\\to X$, the Dolbeault operator $\\bar\\partial_E$ from $(0,\\mathrm{even})$- to $(0,\\mathrm{odd})$-forms has index equal to the holomorphic Euler characteristic $\\chi(X,E)=\\sum(-1)^k\\dim H^k(X,E)$. Atiyah–Singer says\n$$\\chi(X,E) \\;=\\; \\int_X \\mathrm{ch}(E)\\cdot\\mathrm{Td}(TX).$$\nFor $X=\\mathbb{P}^1$ and $E=\\mathcal{O}(d)$ this collapses to $\\chi(\\mathbb{P}^1,\\mathcal{O}(d))=d+1$. For a curve of genus $g$ and a line bundle $L$ of degree $d$, $\\chi(L)=d+1-g$ — Riemann–Roch.</p>\n\n"
+          "html": "<section id=\"cases\">\n<h2>5. Old theorems in one formula</h2>\n<p>Several famous theorems are the index theorem for one special operator. We begin with differential forms on a closed oriented Riemannian manifold $M$. The derivative $d$ makes a $k$-form into a $(k+1)$-form, and its adjoint $d^*$ goes back. The operator $d+d^*$ takes forms of even degree to forms of odd degree. Its square is the Laplacian. So its kernel consists of the <a href=\"./hodge-theory.html#harmonic\">harmonic forms</a> of even degree, and its cokernel is given by those of odd degree. By Hodge's theorem we get <p style=\"text-align:center\">$\\displaystyle \\operatorname{ind}(d+d^*)=\\dim H^0-\\dim H^1+\\dim H^2-\\dots=\\chi(M),$</p> the Euler characteristic.</p>\n<p>In the figure $M$ is a surface of genus $g$. We compare $d+d^*$ with the operator $\\bar\\partial$ on functions, and with $\\bar\\partial$ on vector fields.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "atiyah-singer-cases",
+          "slug": "index-planes",
           "params": {
-            "widgetId": "w-cases",
-            "title": "Classical specialisations dictionary",
-            "hint": "click an operator — see what the index theorem says about it",
-            "bodyMarkup": "  <svg id=\"cs-svg\" viewBox=\"0 0 820 280\" width=\"820\" height=\"280\"><title>Three rows showing the operator, its analytic index, and its topological-index integrand for Gauss-Bonnet, signature, and Hirzebruch-Riemann-Roch</title></svg>\n  <div class=\"row\">\n    <button class=\"cs-pick active\" data-key=\"gb\" aria-pressed=\"true\">$d+d^*$ (Gauss–Bonnet)</button>\n    <button class=\"cs-pick\" data-key=\"sig\" aria-pressed=\"false\">signature</button>\n    <button class=\"cs-pick\" data-key=\"hrr\" aria-pressed=\"false\">$\\bar\\partial$ (HRR)</button>\n  </div>\n  <div class=\"readout\" id=\"cs-readout\" aria-live=\"polite\">$d+d^*$ on a closed oriented manifold: $\\ind=\\chi(M)$, integrand $=e(TM)$. In dim 2, $\\chi=\\tfrac{1}{2\\pi}\\int K\\,dA$ — Gauss–Bonnet.</div>",
-            "sectionComment": "=============================== SECTION 4: Special-cases dictionary ===============================",
-            "bodyScript": "  const svg = $(\"#cs-svg\");\n  if(!svg) return;\n  const buttons = $$(\".cs-pick\");\n  const readout = $(\"#cs-readout\");\n  let current = \"gb\";\n\n  const data = {\n    gb: {\n      op: \"D = d + d* : Ω^ev → Ω^odd\",\n      ind: \"ind(D) = χ(M)\",\n      top: \"∫_M e(TM)\",\n      detail: \"Gauss–Bonnet–Chern: χ(M) = ∫_M Pf(R/2π) — in dim 2, this is ∫ K dA / (2π).\",\n      color: \"var(--cyan)\"\n    },\n    sig: {\n      op: \"D₊ : Ω₊ → Ω₋  (signature)\",\n      ind: \"ind(D₊) = σ(M)\",\n      top: \"∫_M L(TM)\",\n      detail: \"Hirzebruch signature: σ(M) = (1/3) p₁[M] in dim 4. Forces p₁ divisible by 3.\",\n      color: \"var(--violet)\"\n    },\n    hrr: {\n      op: \"∂̄_E : Ω^{0,ev}(E) → Ω^{0,odd}(E)\",\n      ind: \"ind(∂̄_E) = χ(X,E)\",\n      top: \"∫_X ch(E) · Td(TX)\",\n      detail: \"Hirzebruch–Riemann–Roch: for a curve of genus g, χ(L) = deg L + 1 − g.\",\n      color: \"var(--yellow)\"\n    }\n  };\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=820, H=280;\n    const d = data[current];\n    // three boxes: operator, ind, topological\n    const boxes = [\n      {x:30, w:240, label:\"operator\", text:d.op},\n      {x:295, w:200, label:\"= analytic index\", text:d.ind},\n      {x:520, w:270, label:\"= topological side\", text:d.top}\n    ];\n    for(const b of boxes){\n      svg.appendChild(SVG(\"rect\",{x:b.x,y:90,width:b.w,height:80,rx:8,fill:\"var(--panel2)\",stroke:d.color,\"stroke-width\":2}));\n      const t1 = SVG(\"text\",{x:b.x+b.w/2,y:114,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t1.textContent = b.label;\n      svg.appendChild(t1);\n      const t2 = SVG(\"text\",{x:b.x+b.w/2,y:140,\"text-anchor\":\"middle\",\"font-size\":13,fill:d.color,\"font-weight\":600});\n      t2.textContent = b.text;\n      svg.appendChild(t2);\n    }\n    // = signs between boxes\n    const eq1 = SVG(\"text\",{x:282,y:138,\"text-anchor\":\"middle\",\"font-size\":24,fill:\"var(--mute)\"});\n    eq1.textContent = \"↦\";\n    svg.appendChild(eq1);\n    const eq2 = SVG(\"text\",{x:507,y:138,\"text-anchor\":\"middle\",\"font-size\":24,fill:\"var(--mute)\"});\n    eq2.textContent = \"=\";\n    svg.appendChild(eq2);\n    // detail row\n    const dt = SVG(\"text\",{x:W/2,y:230,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\",\"font-style\":\"italic\"});\n    dt.textContent = d.detail;\n    svg.appendChild(dt);\n    // header\n    const h = SVG(\"text\",{x:W/2,y:50,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--ink)\",\"font-weight\":600});\n    h.textContent = \"Atiyah–Singer ⟹ classical theorem\";\n    svg.appendChild(h);\n  }\n\n  function update(){\n    draw();\n    const d = data[current];\n    if(current === \"gb\"){\n      readout.textContent = \"d+d* on a closed oriented manifold: ind = χ(M), integrand = e(TM). In dim 2, χ = (1/2π) ∫ K dA — Gauss–Bonnet.\";\n    } else if(current === \"sig\"){\n      readout.textContent = \"Signature operator on a 4k-manifold: ind = σ(M), integrand = L(TM). In dim 4, σ = (1/3) p₁[M].\";\n    } else {\n      readout.textContent = \"∂̄_E on a complex manifold: ind = χ(X,E) = Σ(−1)^k h^k(X,E), integrand = ch(E)·Td(TX). For a curve: χ(L) = d+1−g.\";\n    }\n  }\n  buttons.forEach(b => b.addEventListener(\"click\", () => {\n    buttons.forEach(x => { x.classList.remove(\"active\"); x.setAttribute(\"aria-pressed\",\"false\"); });\n    b.classList.add(\"active\"); b.setAttribute(\"aria-pressed\",\"true\");\n    current = b.dataset.key;\n    update();\n  }));\n  update();"
+            "widgetId": "w-ix-count",
+            "title": "Three operators on a surface",
+            "hint": "choose the operator and the genus; each box is one dimension",
+            "figure": "count",
+            "controls": "<div class=\"row\" id=\"ix-q\" role=\"group\" aria-label=\"The operator\"><button type=\"button\" data-v=\"e\">$d+d^*$</button><button type=\"button\" data-v=\"f\">$\\bar\\partial$ on functions</button><button type=\"button\" data-v=\"v\">$\\bar\\partial$ on vector fields</button></div><div class=\"row\"><label for=\"ix-h\">$g$</label><input id=\"ix-h\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"2\" aria-label=\"The genus\"><span id=\"ix-h-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-cases"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>The right-hand side for $d+d^*$ is the integral of the <a href=\"./characteristic-classes.html#euler\">Euler class</a>. On a surface it is $\\frac1{2\\pi}\\int K\\,dA$ with the Gauss curvature $K$. So we get the <a href=\"./differential-geometry.html#gaussbonnet\">theorem of Gauss and Bonnet</a>. Here is a list of such cases:</p>\n<table>\n<thead><tr><th>operator</th><th>index</th><th>integral</th><th>theorem</th></tr></thead>\n<tbody>\n<tr><td>$d+d^*$, from even to odd forms</td><td>$\\chi(M)$</td><td>$\\int_M e(TM)$</td><td>Gauss–Bonnet–Chern</td></tr>\n<tr><td>$\\bar\\partial_E+\\bar\\partial_E^*$, from even to odd $q$, on the $(0,q)$-forms with values in $E$ of a compact complex manifold</td><td>$\\chi(M,E)$</td><td>$\\int_M\\operatorname{ch}(E)\\operatorname{Td}(TM)$</td><td>Hirzebruch–Riemann–Roch</td></tr>\n<tr><td>$d+d^*$, with the forms split in another way, $\\dim M=4k$</td><td>signature $\\sigma(M)$</td><td>$\\int_M L(TM)$</td><td><a href=\"./characteristic-classes.html#signature\">Hirzebruch's signature theorem</a></td></tr>\n</tbody></table>\n<p>Here $\\chi(M,E)$ is the alternating sum of the dimensions of the groups $H^q(M,E)$ of <a href=\"./sheaf-cohomology.html\">sheaf cohomology</a>. The signature is defined for an oriented $M$ of dimension $4k$: the product of two classes in $H^{2k}(M,\\mathbb R)$ is a number, and $\\sigma(M)$ is the number of positive squares minus the number of negative squares. In dimension $4$ the theorem says $\\sigma(M)=\\frac13\\int_Mp_1(TM)$ with the first <a href=\"./characteristic-classes.html#pontryagin\">Pontryagin class</a> $p_1$.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#euler\">Euler class</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#applications\">The Atiyah–Singer index theorem</a> · Heat kernel, families, equivariant, anomalies</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -191,7 +292,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#euler\">Euler class</a></li>\n    <li><a href=\"./hodge-theory.html#harmonic\">Harmonic forms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#dirac\">The Atiyah–Singer index theorem</a> · The Dirac operator</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -200,39 +321,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dirac\">\n<h2>5. Dirac operators and the $\\hat A$-genus</h2>\n<p>The Dirac operator is the cleanest setting for Atiyah–Singer. On a Riemannian spin manifold $M^{2n}$ the spinor bundle $S\\to M$ splits as $S=S^+\\oplus S^-$, and the Dirac operator $D\\colon\\Gamma(S^+)\\to\\Gamma(S^-)$ is built from the spin connection by\n$$D \\;=\\; \\sum_i e_i\\cdot\\nabla_{e_i},$$\nwith $e_i\\cdot$ acting by Clifford multiplication. Its principal symbol $\\sigma(D)(x,\\xi)=i\\xi\\cdot$ is invertible on $\\xi\\ne 0$ since Clifford multiplication squares to $-|\\xi|^2$ — so $D$ is elliptic.</p>\n\n<div class=\"ok\"><strong>The Dirac index.</strong> Atiyah–Singer says\n$$\\ind(D) \\;=\\; \\int_M \\hat A(TM), \\qquad \\hat A \\;=\\; \\prod_i \\frac{x_i/2}{\\sinh(x_i/2)} \\;=\\; 1 - \\tfrac{1}{24}p_1 + \\tfrac{1}{5760}(7p_1^2 - 4p_2) + \\cdots,$$\nwhere $x_i$ are formal Pontryagin roots and $p_i$ are Pontryagin classes. On a closed spin $4$-manifold, $\\ind(D)=-\\langle p_1(TM),[M]\\rangle/24$. By the signature theorem, this equals $-\\sigma(M)/8$, giving Rokhlin's $\\sigma(M)\\equiv 0\\pmod{8}$ for spin $4$-manifolds; the strengthening to $\\sigma(M)\\equiv 0\\pmod{16}$ comes from the additional quaternionic structure on the spinor bundle $S^+$ in dimension $4$, which forces $\\ind(D)$ to be even.</div>\n\n<p>The Dirac operator's spectrum encodes geometric information directly. On the round $n$-sphere with metric of curvature $1$, $D^2=\\nabla^*\\nabla+\\tfrac{R}{4}$ (Lichnerowicz), and the eigenvalues are explicitly\n$$\\lambda_k \\;=\\; \\pm\\bigl(k+\\tfrac{n}{2}\\bigr), \\qquad k=0,1,2,\\ldots,$$\nwith multiplicities given by representation-theoretic Weyl-dimension formulas. None of the eigenvalues are zero, so $\\ker D=0$ and $\\ind(D)=0$ — consistent with $\\hat A(S^n)=0$ for $n\\ge 1$.</p>\n\n<div class=\"bad\"><strong>Lichnerowicz vanishing.</strong> If $M$ is a closed spin manifold admitting a metric with strictly positive scalar curvature, then $\\ker D=0$ and so $\\hat A(M)=\\ind(D)=0$. This is a sharp obstruction: the K3 surface has $\\hat A=2$, hence carries no positive-scalar-curvature metric — even though $K3$ is simply connected and topologically tame.</div>\n\n"
+          "html": "<section id=\"dirac\">\n<h2>6. A square root of the Laplacian</h2>\n<p>In 1928 Paul Dirac looked for an operator with first derivatives whose square is the wave operator. The same idea works for the Laplacian. In the plane we can take <p style=\"text-align:center\">$\\displaystyle D=\\begin{pmatrix}0&-\\partial_x+i\\partial_y\\\\ \\partial_x+i\\partial_y&0\\end{pmatrix},\\qquad D^2=-(\\partial_x^2+\\partial_y^2)\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}.$</p> So $D$ acts on pairs of functions, and it exchanges the two parts. In dimension $n$ one needs matrices $e_1,\\dots,e_n$ with $e_j^2=-1$ and $e_je_k=-e_ke_j$ for $j\\ne k$, and $D=\\sum e_j\\partial_j$.</p>\n<p>On a curved manifold $M$ the matrices at different points must fit together. This needs an extra structure on $M$, a <strong>spin structure</strong>, and not each manifold has one. If the dimension is even, the fields split into two parts $S^+$ and $S^-$, and $D$ takes $S^+$ to $S^-$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $M$ be a closed manifold of even dimension with a spin structure. Then the operator $D\\colon S^+\\to S^-$ has the index <p style=\"text-align:center\">$\\displaystyle \\operatorname{ind}D=\\int_M\\hat A(TM),\\qquad\\hat A=1-\\frac{p_1}{24}+\\frac{7p_1^2-4p_2}{5760}-\\dots$</p></div>\n<p>In dimension $4$ the index is $-\\frac1{24}\\int p_1=-\\frac{\\sigma(M)}8$. The figure builds manifolds of dimension $4$ from three pieces by connected sums: the complex surface $K3$ with $3$ positive and $19$ negative squares, the product $S^2\\times S^2$ with one of each, and the projective plane $\\mathbb{CP}^2$ with one positive square. The first two have a spin structure. A sum has one only if no $\\mathbb{CP}^2$ occurs.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "atiyah-singer-dirac-sphere",
+          "slug": "index-planes",
           "params": {
-            "widgetId": "w-dirac",
-            "title": "Dirac spectrum on the round sphere",
-            "hint": "slide the radius — eigenvalues $\\pm(k+n/2)/r$ rescale, but the index stays $0$",
-            "bodyMarkup": "  <svg id=\"dr-svg\" viewBox=\"0 0 820 280\" width=\"820\" height=\"280\"><title>Symmetric eigenvalue spectrum of the Dirac operator on the round n-sphere, paired across zero, with index pinned at zero by the symmetry</title></svg>\n  <div class=\"row\">\n    <label for=\"dr-r\">radius $r$</label>\n    <input type=\"range\" id=\"dr-r\" min=\"0.5\" max=\"2.5\" step=\"0.05\" value=\"1\">\n    <button class=\"dr-pick active\" data-key=\"2\" aria-pressed=\"true\">$S^2$</button>\n    <button class=\"dr-pick\" data-key=\"3\" aria-pressed=\"false\">$S^3$</button>\n    <button class=\"dr-pick\" data-key=\"4\" aria-pressed=\"false\">$S^4$</button>\n  </div>\n  <div class=\"readout\" id=\"dr-readout\" aria-live=\"polite\">$D$ on $S^2$ at $r=1$: eigenvalues $\\pm(k+1)$ for $k\\ge 0$, multiplicities $2(k+1)$. Spectrum is symmetric about $0$, so $\\dim\\ker=0$ and $\\ind(D)=0$, consistent with $\\hat A(S^2)=0$.</div>",
-            "sectionComment": "=============================== SECTION 5: Dirac eigenvalues on round sphere ===============================",
-            "bodyScript": "  const svg = $(\"#dr-svg\");\n  if(!svg) return;\n  const rSlide = $(\"#dr-r\");\n  const buttons = $$(\".dr-pick\");\n  const readout = $(\"#dr-readout\");\n  let n = 2;\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=820, H=280;\n    const cy = 140;\n    svg.appendChild(SVG(\"line\",{x1:60,y1:cy,x2:760,y2:cy,stroke:\"var(--line)\",\"stroke-width\":1}));\n    // 0 axis vertical\n    const cx = 410;\n    svg.appendChild(SVG(\"line\",{x1:cx,y1:30,x2:cx,y2:250,stroke:\"var(--mute)\",\"stroke-width\":1,opacity:0.4}));\n\n    const r = parseFloat(rSlide.value);\n    // eigenvalues on unit S^n: ±(k+n/2), k=0,1,2,...\n    // multiplicity ~ binom(n+k, n-1)*something ; we use simple weights\n    const Kmax = 6;\n    for(let k=0; k<=Kmax; k++){\n      const lam = (k + n/2) / r;\n      const mult = (k+1) * (n>=3 ? (k+2) : 1); // rough multiplicities\n      const x = cx + Math.min(330, lam*40);\n      const xn = cx - Math.min(330, lam*40);\n      // size of dot encodes multiplicity\n      const radius = 3 + Math.min(8, Math.sqrt(mult));\n      svg.appendChild(SVG(\"circle\",{cx:x,cy,r:radius,fill:\"var(--cyan)\",opacity:0.85}));\n      svg.appendChild(SVG(\"circle\",{cx:xn,cy,r:radius,fill:\"var(--pink)\",opacity:0.85}));\n      // labels for first few\n      if(k <= 3){\n        const lab = SVG(\"text\",{x:x,y:cy-radius-4,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\"});\n        lab.textContent = \"+(k=\" + k + \")\";\n        svg.appendChild(lab);\n        const lab2 = SVG(\"text\",{x:xn,y:cy+radius+12,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\"});\n        lab2.textContent = \"−(k=\" + k + \")\";\n        svg.appendChild(lab2);\n      }\n    }\n\n    // labels\n    const t1 = SVG(\"text\",{x:cx,y:48,\"text-anchor\":\"middle\",\"font-size\":13,fill:\"var(--ink)\",\"font-weight\":600});\n    t1.textContent = `Dirac spectrum on S^${n}, r=${r.toFixed(2)}`;\n    svg.appendChild(t1);\n    const t2 = SVG(\"text\",{x:cx,y:68,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n    t2.textContent = \"λ_k = ±(k + n/2)/r — symmetric, no zero modes\";\n    svg.appendChild(t2);\n    // index box\n    const box = SVG(\"rect\",{x:600,y:200,width:160,height:50,rx:8,fill:\"var(--panel2)\",stroke:\"var(--green)\"});\n    svg.appendChild(box);\n    const bl = SVG(\"text\",{x:680,y:222,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--mute)\"});\n    bl.textContent = \"ind D\";\n    svg.appendChild(bl);\n    const bv = SVG(\"text\",{x:680,y:242,\"text-anchor\":\"middle\",\"font-size\":18,fill:\"var(--green)\",\"font-weight\":600});\n    bv.textContent = \"0\";\n    svg.appendChild(bv);\n  }\n\n  function update(){\n    draw();\n    const r = parseFloat(rSlide.value);\n    readout.textContent = `D on S^${n} at r=${r.toFixed(2)}: eigenvalues ±(k+${n}/2)/r for k≥0. Spectrum is symmetric about 0, no zero-modes — so ind(D)=0, consistent with Â(S^${n})=0.`;\n  }\n  rSlide.addEventListener(\"input\", update);\n  buttons.forEach(b => b.addEventListener(\"click\", () => {\n    buttons.forEach(x => { x.classList.remove(\"active\"); x.setAttribute(\"aria-pressed\",\"false\"); });\n    b.classList.add(\"active\"); b.setAttribute(\"aria-pressed\",\"true\");\n    n = parseInt(b.dataset.key);\n    update();\n  }));\n  update();"
+            "widgetId": "w-ix-spin",
+            "title": "Is the number whole?",
+            "hint": "choose how many pieces of each kind; blue boxes: positive squares; pink boxes: negative squares",
+            "figure": "spin",
+            "controls": "<div class=\"row\"><label for=\"ix-k\">$K3$</label><input id=\"ix-k\" type=\"range\" min=\"0\" max=\"2\" step=\"1\" value=\"0\" aria-label=\"The number of pieces K3\"><span id=\"ix-k-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ix-m\">$S^2\\times S^2$</label><input id=\"ix-m\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"1\" aria-label=\"The number of pieces S² × S²\"><span id=\"ix-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ix-c\">$\\mathbb{CP}^2$</label><input id=\"ix-c\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The number of pieces CP²\"><span id=\"ix-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-dirac"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>For $\\mathbb{CP}^2$ we get $-\\frac18$. This is not a whole number, so $\\mathbb{CP}^2$ has no spin structure. If there is a spin structure, then $\\sigma(M)$ is a multiple of $8$. In dimension $4$ the spaces $S^+$ and $S^-$ are also modules over the quaternions, and $D$ respects this. So the kernel and the cokernel have even dimension. Hence $16$ divides $\\sigma(M)$. This is a theorem of Vladimir Rokhlin from 1952.</p>\n<p>The operator also sees curvature. André Lichnerowicz showed in 1963 that <p style=\"text-align:center\">$\\displaystyle D^2=\\nabla^*\\nabla+\\frac R4 ,$</p> where $R$ is the <a href=\"./riemannian-geometry.html#ricci\">scalar curvature</a>, and $\\nabla^*\\nabla$ is an operator without negative eigenvalues. If $R>0$ everywhere, then $Du=0$ is only possible for $u=0$, and the index is $0$. The index of $K3$ is $2$. So $K3$ has no metric with positive scalar curvature.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#pontryagin\">Pontryagin classes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#applications\">The Atiyah–Singer index theorem</a> · Heat kernel, families, equivariant, anomalies</div>\n    <div><a href=\"./noncommutative-geometry.html#distance\">Noncommutative geometry</a> · Spectral triples</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -241,7 +357,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./characteristic-classes.html#pontryagin\">Pontryagin classes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./atiyah-singer-index-theorem.html#applications\">The Atiyah–Singer index theorem</a> · The proof with heat</div>\n    <div><a href=\"./noncommutative-geometry.html#distance\">Noncommutative geometry</a> · Spectral triples</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -250,27 +386,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Heat kernel, families, equivariant, anomalies</h2>\n\n<h3>The heat-kernel proof</h3>\n<p>McKean–Singer (1967): for a Dirac-type operator $D$ on a closed manifold,\n$$\\ind(D) \\;=\\; \\tr\\bigl(e^{-tD^*D}\\bigr) - \\tr\\bigl(e^{-tDD^*}\\bigr), \\qquad \\forall\\,t>0.$$\nThe right-hand side is independent of $t$ because non-zero eigenvalues of $D^*D$ pair with equal eigenvalues of $DD^*$ (via $u\\mapsto Du/\\|Du\\|$) and contribute opposite signs that cancel. Sending $t\\to 0$, the heat-kernel asymptotic\n$$K_{D^2}(t,x,x) \\;\\sim\\; \\sum_{k\\ge 0} t^{(k-n)/2}\\,a_k(x)$$\nproduces a local <em>index density</em> $a_n(x)$ whose integral over $M$ gives $\\ind(D)$. After cancellation of the lower-order coefficients (a miraculous algebraic identity — Getzler's symbol calculus is the cleanest derivation), what survives is exactly $\\hat A(TM)\\,\\mathrm{ch}(E/S)$.</p>\n\n<h3>The families index theorem</h3>\n<p>Now let $D=\\{D_b\\}_{b\\in B}$ be a family of elliptic operators, smoothly parametrised by $b$ ranging over a compact base $B$. Naively the kernels and cokernels at different $b$ are vector spaces of varying dimension. After a small perturbation they assemble into a virtual bundle on $B$:\n$$\\ind_{\\text{fam}}(D) \\;=\\; [\\ker D] - [\\mathrm{coker}\\,D] \\;\\in\\; K^0(B).$$\nThe families index theorem of Atiyah–Singer (1971): this class is computed by a fibre integration of $\\mathrm{ch}\\cdot\\mathrm{Td}$ in cohomology of the total space. When $B=\\mathrm{pt}$ this collapses to the single-operator theorem.</p>\n\n<h3>Equivariant index</h3>\n<p>If a compact Lie group $G$ acts on $M$ and the operator $D$ is $G$-equivariant, $\\ker D$ and $\\mathrm{coker}\\,D$ are finite-dimensional $G$-representations. The $G$-equivariant index\n$$\\ind_G(D) \\;\\in\\; R(G)$$\nlives in the representation ring of $G$. Atiyah–Bott's fixed-point formula computes its character at $g\\in G$ as a sum of contributions localised at the fixed-point set $M^g$.</p>\n\n<h3>Anomalies and instantons</h3>\n<p>In gauge theory on a closed $4$-manifold $M$, the Dirac operator coupled to a gauge connection $A$ on a vector bundle $V\\to M$ has index\n$$\\ind(D_A) \\;=\\; \\int_M \\hat A(TM)\\,\\mathrm{ch}(V) \\;=\\; -\\!\\int_M c_2(V) - \\tfrac{1}{24}\\langle p_1(TM),[M]\\rangle\\,\\mathrm{rk}(V) + \\cdots,$$\nusing $\\mathrm{ch}_2(V)=-c_2(V)$ for an $\\mathrm{SU}(N)$ bundle (where $c_1=0$). The leading $-\\!\\int c_2(V)$ equals the <em>instanton number</em> $k=\\tfrac{1}{8\\pi^2}\\!\\int\\tr(F\\wedge F)$ — the topological charge of the gauge field, classifying $\\mathrm{SU}(N)$ bundles up to isomorphism. The chiral anomaly in physics literature is exactly the statement that $\\ind(D_A)$ does not vanish: the symmetry between left- and right-handed fermions is broken by the topology of the gauge bundle, by an integer the index theorem computes.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "atiyah-singer-anomaly",
-          "params": {
-            "widgetId": "w-anomaly",
-            "title": "Anomaly diagram: index as topological charge",
-            "hint": "slide instanton number $k$ — the chiral imbalance in the Dirac spectrum tracks $k$",
-            "bodyMarkup": "  <svg id=\"an-svg\" viewBox=\"0 0 820 280\" width=\"820\" height=\"280\"><title>Schematic of the Dirac spectrum on a 4-manifold with k instantons: k extra zero-modes on the chiral side, accounting for the index</title></svg>\n  <div class=\"row\">\n    <label for=\"an-k\">instanton number $k$</label>\n    <input type=\"range\" id=\"an-k\" min=\"-3\" max=\"3\" step=\"1\" value=\"1\">\n  </div>\n  <div class=\"readout\" id=\"an-readout\" aria-live=\"polite\">$k=1$: a single instanton on $M^4$ contributes one zero-mode of $D_A^+$ over $D_A^-$, so $\\ind(D_A)=+1=k=-\\!\\int_M c_2(V)$ (using $\\mathrm{ch}_2(V)=-c_2(V)$ for $\\mathrm{SU}(N)$). The chiral anomaly: $\\partial_\\mu j_5^\\mu = -\\tfrac{1}{8\\pi^2}\\tr(F\\wedge F)$ integrates to this index.</div>",
-            "sectionComment": "=============================== SECTION 6: Anomaly / instanton diagram ===============================",
-            "bodyScript": "  const svg = $(\"#an-svg\");\n  if(!svg) return;\n  const kSlide = $(\"#an-k\");\n  const readout = $(\"#an-readout\");\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const W=820, H=280;\n    const k = parseInt(kSlide.value);\n\n    // two columns: D_A^+ (left), D_A^- (right)\n    const colXs = [220, 600];\n    const labels = [\"ker D_A^+\", \"ker D_A^−\"];\n    const colors = [\"var(--cyan)\", \"var(--pink)\"];\n    // Dirac zero modes: |k| extra modes on side determined by sign(k)\n    const counts = k >= 0 ? [k, 0] : [0, -k];\n\n    // baseline + boxes\n    for(let c=0; c<2; c++){\n      svg.appendChild(SVG(\"rect\",{x:colXs[c]-100,y:60,width:200,height:180,rx:10,\n        fill:\"var(--panel2)\",stroke:colors[c],\"stroke-width\":1.5}));\n      const lab = SVG(\"text\",{x:colXs[c],y:84,\"text-anchor\":\"middle\",\"font-size\":13,fill:colors[c],\"font-weight\":600});\n      lab.textContent = labels[c];\n      svg.appendChild(lab);\n      const sub = SVG(\"text\",{x:colXs[c],y:104,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      sub.textContent = \"chiral spinors\";\n      svg.appendChild(sub);\n\n      // draw zero modes as horizontal lines\n      const cnt = counts[c];\n      for(let i=0;i<cnt;i++){\n        const y = 230 - i*22;\n        svg.appendChild(SVG(\"line\",{\n          x1: colXs[c]-70, y1: y, x2: colXs[c]+70, y2: y,\n          stroke: colors[c], \"stroke-width\":3\n        }));\n      }\n      // count badge\n      const b = SVG(\"text\",{x:colXs[c],y:225,\"text-anchor\":\"middle\",\"font-size\":22,fill:colors[c],\"font-weight\":700});\n      b.textContent = cnt === 0 ? \"(no zero modes)\" : \"\";\n      if(cnt === 0) svg.appendChild(b);\n    }\n\n    // arrow showing imbalance\n    const cy = 150;\n    drawArrow(svg, [330, cy], [490, cy], {color:\"var(--yellow)\", label:\"chiral imbalance = ind(D_A) = \"+(k>=0?\"+\":\"\")+k, markerId:\"an-arr\"});\n\n    // bottom equation\n    const eq = SVG(\"text\",{x:W/2,y:268,\"text-anchor\":\"middle\",\"font-size\":12,fill:\"var(--ink)\"});\n    eq.textContent = \"ind(D_A) = ∫_M Â(TM)·ch(V) ≈ −∫_M c₂(V) = k (instanton number, SU(N))\";\n    svg.appendChild(eq);\n    // header\n    const h = SVG(\"text\",{x:W/2,y:36,\"text-anchor\":\"middle\",\"font-size\":14,fill:\"var(--ink)\",\"font-weight\":600});\n    h.textContent = \"Dirac zero-modes vs gauge instanton number k\";\n    svg.appendChild(h);\n  }\n\n  function update(){\n    draw();\n    const k = parseInt(kSlide.value);\n    if(k === 0){\n      readout.textContent = \"k=0: trivial gauge bundle, no zero-modes, ind(D_A) = 0. The chiral anomaly is silent — left- and right-handed fermions are balanced.\";\n    } else {\n      readout.textContent = `k=${k}: ${Math.abs(k)} extra zero-mode${Math.abs(k)===1?\"\":\"s\"} on the ${k>0?\"left\":\"right\"} side of the chiral Dirac operator. ind(D_A) = ${k>=0?\"+\":\"\"}${k} = k = −∫_M c₂(V) (using ch₂(V)=−c₂(V) for SU(N)). The anomaly equation ∂_μ j₅^μ = −(1/8π²) tr(F∧F) integrates to this index.`;\n    }\n  }\n  kSlide.addEventListener(\"input\", update);\n  update();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-anomaly"
+          "html": "<section id=\"applications\">\n<h2>7. A proof with heat</h2>\n<p>Why is the index an integral over $M$? A beautiful proof uses the <a href=\"./partial-differential-equations.html#heat\">heat equation</a>. $D^*D$ and $DD^*$ have eigenvalues $\\lambda\\ge0$. If $D^*Du=\\lambda u$ with $\\lambda\\ne0$, then $DD^*(Du)=\\lambda\\,Du$, and $Du\\ne0$. So both operators have the same eigenvalues different from $0$, with the same multiplicities. Only the eigenvalue $0$ makes a difference.</p>\n<div class=\"ok\"><strong>Theorem (McKean, Singer 1967).</strong> For an elliptic operator $D$ with first derivatives on a closed manifold and for each $t>0$ <p style=\"text-align:center\">$\\displaystyle \\operatorname{ind}D=\\sum_{\\lambda}e^{-t\\lambda}-\\sum_{\\mu}e^{-t\\mu},$</p> where $\\lambda$ runs through the eigenvalues of $D^*D$, and $\\mu$ through those of $DD^*$, each as often as its multiplicity says.</div>\n<p>We look at the operator $\\bar\\partial_L$ on the round sphere, with a line bundle of degree $d\\ge0$. In suitable units the eigenvalues of $D^*D$ are $k(k+d+1)$ for $k=0,1,2,\\dots$ with the multiplicity $2k+d+1$. For $DD^*$ the number $k=0$ is missing.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "index-planes",
+          "params": {
+            "widgetId": "w-ix-heat",
+            "title": "Two sums and one difference",
+            "hint": "choose the degree $d$ and the time $t$; each bar belongs to one $k$, and its length is the multiplicity times $e^{-t\\lambda}$; yellow: $k=0$",
+            "figure": "heat",
+            "controls": "<div class=\"row\"><label for=\"ix-e\">$d$</label><input id=\"ix-e\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The degree\"><span id=\"ix-e-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ix-u\">$t$</label><input id=\"ix-u\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The time\"><span id=\"ix-u-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For large $t$ only the eigenvalue $0$ is left, and we see the kernel and the cokernel. For small $t$ both sums become infinite, but the difference stays the same. In a very short time heat does not get far. So for small $t$ the two sums are integrals of quantities that depend only on the metric near each point. This is why the index is an integral of curvatures. Vijay Patodi, Peter Gilkey, Michael Atiyah and Raoul Bott worked this out around 1973, and Ezra Getzler found a short calculation in the 1980s.</p>\n<p>The theorem grew in several directions:</p>\n<ul>\n<li><strong>Families.</strong> If the operator depends on a point of a compact space $B$, then the index is an element of the K-group $K^0(B)$, not only a number.</li>\n<li><strong>Symmetries.</strong> If a group acts, each element of the group gets a number, and it can often be computed at the fixed points alone (Atiyah and Bott).</li>\n<li><strong>Boundaries.</strong> For manifolds with a boundary Atiyah, Patodi and Singer found in 1975 an extra term, the eta invariant. It measures how far the eigenvalues on the boundary are from being symmetric around $0$.</li>\n<li><strong>Physics.</strong> In a <a href=\"./gauge-theory.html#instantons-selfdual\">gauge field</a> on a space of dimension $4$ the index of the Dirac operator counts the solutions of $Du=0$ that turn to the left, minus those that turn to the right. If it is not $0$, then a conservation law of the classical theory fails in the quantum theory. This is called an <em>anomaly</em>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#heat\">Heat equation and the heat kernel</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -279,7 +426,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -288,7 +439,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Atiyah–Singer is a hub theorem: it pulls together K-theory, characteristic classes, elliptic PDE, spin geometry, and gauge-theoretic physics into one accountancy. The frontier is broad — equivariant K-theory of loop spaces (Witten genus), index theory on non-compact and singular spaces (Atiyah–Patodi–Singer eta invariants and APS boundary conditions), $L^2$-index theorems for <a href=\"./algebraic-topology.html#covers\" data-auto-inline-link=\"1\" data-concept-id=\"covering-spaces\" data-blurb=\"Locally trivial surjections p:E→B with discrete fibers; the Galois correspondence between covers of B and subgroups of π₁(B).\">covering spaces</a> (Atiyah–Connes), and the recent NCG / coarse-index programme (Connes–Higson–Roe) where Atiyah–Singer becomes a special case of an index in $K$-homology paired against $K$-theory.</p>\n\n<ul>\n<li><a href=\"./k-theory.html#applications\">K-theory — applications</a> — supplies the topological-index home $K^0(T^*M)$ and the Bott periodicity that makes the construction natural.</li>\n<li><a href=\"./characteristic-classes.html#chern-weil\">Chern–Weil theory</a> — provides the de Rham representatives $\\mathrm{ch}$ and $\\mathrm{Td}$ that get integrated.</li>\n<li><a href=\"./partial-differential-equations.html#regularity\">PDE — elliptic regularity</a> — the analytic underpinning that makes $\\dim\\ker$ and $\\dim\\mathrm{coker}$ finite in the first place.</li>\n<li><a href=\"./differential-geometry.html\">Differential geometry</a> — connections, curvature, and spin structures are the inputs to the Dirac operator.</li>\n<li><a href=\"./spectral-theory.html#spectral-bounded\">Spectral theory</a> — Fredholm-operator framework on Hilbert spaces, the abstract setting in which the index is defined.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where this leads</h2>\n<p>Michael Atiyah and Isadore Singer received the Abel prize for the theorem in 2004. Its proof with K-theory is the reason why the <a href=\"./k-theory.html#applications\">K-groups</a> are so useful in analysis. The operators with symbols on curved spaces are studied in <a href=\"./microlocal-analysis.html#elliptic\">microlocal analysis</a>. And one can turn the picture around: a space without points, given only by an algebra of operators, still has a K-theory and an index. This is the start of <a href=\"./noncommutative-geometry.html\">noncommutative geometry</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

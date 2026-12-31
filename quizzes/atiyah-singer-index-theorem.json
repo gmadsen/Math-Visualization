@@ -5,43 +5,58 @@
       "title": "The index theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "What does the analytic index $\\operatorname{ind}(D)$ of an elliptic operator $D$ count?",
-          "choices": [
-            "$\\dim\\ker D + \\dim\\mathrm{coker}\\,D$",
-            "$\\dim\\ker D - \\dim\\mathrm{coker}\\,D$",
-            "The trace of $D$",
-            "The number of eigenvalues of $D$"
-          ],
-          "answer": 1,
-          "hint": "It is a signed count of obstructions: solutions minus obstructions to surjectivity.",
-          "explain": "$\\operatorname{ind}(D)=\\dim\\ker D-\\dim\\mathrm{coker}\\,D$. Both summands are finite when $D$ is elliptic on a closed manifold; the difference is a deformation-stable integer."
+          "type": "numeric",
+          "q": "A line bundle of degree $7$ on a curve of genus $3$: what is the index of $\\bar\\partial_L$?",
+          "answer": 5,
+          "tol": 0.001,
+          "explain": "$d+1-g=7+1-3$."
         },
         {
           "type": "mcq",
-          "q": "Atiyah–Singer asserts that $\\operatorname{ind}(D)$ depends only on which datum?",
+          "q": "Which hypothesis belongs to the theorem?",
           "choices": [
-            "The lower-order terms of $D$",
-            "The boundary values of solutions",
-            "The class of the principal symbol $[\\sigma(D)]\\in K^0(T^*M)$",
-            "The dimension of $M$"
+            "$M$ is a sphere",
+            "$M$ is compact and has no boundary",
+            "$D$ has only first derivatives",
+            "$D$ has no kernel"
+          ],
+          "answer": 1,
+          "explain": "Without it the kernel can have infinite dimension, as for holomorphic functions on the plane."
+        },
+        {
+          "type": "mcq",
+          "q": "We add terms with fewer derivatives to $D$. What happens to the index?",
+          "choices": [
+            "It grows",
+            "It becomes $0$",
+            "It stays the same",
+            "It can become any number"
           ],
           "answer": 2,
-          "hint": "Lower-order perturbations leave the index unchanged; only the leading symbol matters.",
-          "explain": "The index is a homotopy invariant of the symbol; it only sees the K-theory class $[\\sigma(D)]\\in K^0(T^*M)$, not the operator itself."
+          "explain": "The principal symbol does not change."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$L$ has degree $9$ on a curve of genus $4$. What is the dimension of the space of holomorphic sections of $L$?",
+          "answer": 6,
+          "tol": 0.001,
+          "explain": "$d=9>2g-2=6$, so the cokernel is $0$, and the kernel has dimension $9+1-4$.",
+          "hint": "Is the cokernel $0$?"
         },
         {
           "type": "mcq",
-          "q": "Why is invariance under deformation a non-trivial fact?",
+          "q": "$D$ is an elliptic differential operator on a closed manifold of dimension $3$, and its kernel has dimension $4$. What is the dimension of its cokernel?",
           "choices": [
-            "Both $\\dim\\ker D$ and $\\dim\\mathrm{coker}\\,D$ are individually constant",
-            "$\\ker D$ may jump under perturbation, but the difference $\\dim\\ker-\\dim\\mathrm{coker}$ stays put",
-            "The operator $D$ is rigid on closed manifolds",
-            "Closed manifolds admit no continuous deformation of operators"
+            "$4$",
+            "$0$",
+            "$3$",
+            "One cannot say"
           ],
-          "answer": 1,
-          "hint": "Eigenvalues can cross zero; one of $\\ker, \\mathrm{coker}$ may grow while the other shrinks by the same amount.",
-          "explain": "Continuous families of Fredholm operators have constant index even when individual kernel and cokernel dimensions jump — the jumps cancel. This stability is what lets the analytic index match a topological invariant."
+          "answer": 0,
+          "explain": "In odd dimensions the index is $0$.",
+          "hint": "What is the index in odd dimensions?"
         }
       ]
     },
@@ -50,42 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "An order-$m$ operator $D=\\sum_{|\\alpha|\\le m}a_\\alpha(x)\\partial^\\alpha$ is elliptic when which condition holds?",
+          "q": "Which operator in the plane is elliptic?",
           "choices": [
-            "$a_0(x)\\ne 0$ everywhere",
-            "Its principal symbol $\\sigma_m(D)(x,\\xi)=\\sum_{|\\alpha|=m}a_\\alpha(x)(i\\xi)^\\alpha$ is invertible for every $\\xi\\ne 0$",
-            "All coefficients are constant",
-            "The operator is self-adjoint"
+            "$\\partial_x$",
+            "$\\partial_x\\partial_y$",
+            "$\\partial_x^2-\\partial_y$",
+            "$\\partial_x^2+3\\partial_y^2+\\partial_x$"
           ],
-          "answer": 1,
-          "hint": "Look at the leading-order homogeneous part viewed as a function on $T^*M\\setminus 0$.",
-          "explain": "Ellipticity is the invertibility of the principal symbol away from the zero section of $T^*M$. The Laplacian $-\\Delta$ has $\\sigma_2=|\\xi|^2$, vanishing only at $\\xi=0$ — hence elliptic; the heat operator $\\partial_t-\\Delta$ has $\\sigma_2=|\\xi|^2$ which vanishes when $\\xi=0$ but the time covector is nonzero, making it parabolic, not elliptic."
+          "answer": 3,
+          "explain": "Its symbol is $-(\\xi^2+3\\eta^2)$. The other symbols $i\\xi$, $-\\xi\\eta$ and $-\\xi^2$ are $0$ for some $(\\xi,\\eta)\\ne(0,0)$."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the principal symbol of $\\partial_x^2+\\partial_y^2$ at $(\\xi,\\eta)=(3,4)$?",
+          "answer": -25,
+          "tol": 0.001,
+          "explain": "$(3i)^2+(4i)^2=-9-16$."
         },
         {
           "type": "mcq",
-          "q": "Why does ellipticity force $\\dim\\ker D<\\infty$ and $\\dim\\mathrm{coker}\\,D<\\infty$ on a closed manifold?",
+          "q": "What do we know about the kernel of an elliptic operator on a closed manifold?",
           "choices": [
-            "Sobolev embedding compactly embeds $H^s\\hookrightarrow H^{s-1}$, and a parametrix turns $D$ into a Fredholm operator",
-            "Eigenvalues of $D$ form a finite set",
-            "The closed manifold is finite-dimensional",
-            "Elliptic operators are bounded"
+            "It is $0$",
+            "It has finite dimension, and its functions are smooth",
+            "It has infinite dimension",
+            "It contains functions with jumps"
           ],
-          "answer": 0,
-          "hint": "A parametrix $Q$ inverts $D$ modulo compact errors; Fredholmness then follows.",
-          "explain": "On a closed manifold, an elliptic operator admits a pseudodifferential parametrix with $QD=I-S$, $DQ=I-T$ where $S,T$ are smoothing (compact between any Sobolev spaces). This identifies $D$ as a Fredholm map between Sobolev spaces."
+          "answer": 1,
+          "explain": "This is the theorem of this section."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the theorem not say that $\\frac12(\\partial_x+i\\partial_y)$ has a finite kernel on the plane?",
+          "choices": [
+            "It is not elliptic",
+            "Its symbol is complex",
+            "It has only first derivatives",
+            "The plane is not compact"
+          ],
+          "answer": 3,
+          "explain": "The symbol $\\frac i2(\\xi+i\\eta)$ is $0$ only at the origin. But the kernel contains $1,z,z^2,\\dots$",
+          "hint": "Check the two hypotheses one by one."
         },
         {
           "type": "mcq",
-          "q": "Elliptic regularity says: if $Du=f$ with $f\\in H^k$, then …",
+          "q": "For which real $c$ is $\\partial_x^2+c\\,\\partial_x\\partial_y+\\partial_y^2$ elliptic?",
           "choices": [
-            "$u\\in H^{k-m}$ for the order $m$",
-            "$u\\in H^{k+m}$, gaining $m$ derivatives over $f$",
-            "$u\\in L^2$ regardless of $f$",
-            "$u$ is bounded"
+            "For all $c$",
+            "For $|c|\\lt2$",
+            "For $c\\gt0$",
+            "Only for $c=0$"
           ],
           "answer": 1,
-          "hint": "Solving an order-$m$ equation should let you integrate the equation $m$ times.",
-          "explain": "Elliptic regularity: $f\\in H^k\\Rightarrow u\\in H^{k+m}$. Iterating, $f$ smooth implies $u$ smooth. Combined with Fredholmness, this means $\\ker D$ consists of smooth sections, so the analytic index is finite."
+          "explain": "$\\xi^2+c\\xi\\eta+\\eta^2$ has no real zero except the origin exactly if $c^2-4\\lt0$.",
+          "hint": "When has $s^2+cs+1$ no real zero?"
         }
       ]
     },
@@ -93,43 +128,58 @@
       "title": "The topological index",
       "questions": [
         {
-          "type": "mcq",
-          "q": "What is the K-theory home of the symbol class of an elliptic operator on $M$?",
-          "choices": [
-            "$K^0(M)$",
-            "$K^0(T^*M)$ (compactly supported)",
-            "$K^1(M)$",
-            "$H^*(M;\\mathbb{Z})$"
-          ],
-          "answer": 1,
-          "hint": "The symbol is a bundle map on $T^*M$, an isomorphism off the zero section.",
-          "explain": "$\\sigma(D)$ defines an iso between pulled-back bundles outside the zero section in $T^*M$, hence a compactly supported K-class $[\\sigma(D)]\\in K^0(T^*M)$. This is the entry point for the topological index."
+          "type": "numeric",
+          "q": "$(\\xi,\\eta)$ runs once around the unit circle. How often does $(\\xi+i\\eta)^3$ go around $0$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "At the angle $\\varphi$ the value is $e^{3i\\varphi}$."
         },
         {
           "type": "mcq",
-          "q": "The topological index is given by which cohomology pairing?",
+          "q": "What is $K^0_c(\\mathbb R^{2N})$?",
           "choices": [
-            "$\\langle c_n(TM),[M]\\rangle$",
-            "$\\bigl\\langle\\mathrm{ch}([\\sigma(D)])\\smile\\mathrm{Td}(TM\\otimes\\mathbb{C}),[T^*M]\\bigr\\rangle$",
-            "$\\int_M e(TM)$",
-            "$\\int_M\\mathrm{ch}(\\sigma(D))$"
+            "$0$",
+            "$\\mathbb Z/2$",
+            "$\\mathbb Z^N$",
+            "$\\mathbb Z$"
           ],
-          "answer": 1,
-          "hint": "The Todd class corrects for K-orientation when integrating over $T^*M$.",
-          "explain": "Atiyah–Singer's index formula: $\\operatorname{ind}_{\\mathrm{top}}(D)=\\int_{T^*M}\\mathrm{ch}([\\sigma(D)])\\cdot\\mathrm{Td}(TM_\\mathbb{C})$. The Todd class is the K-theoretic Thom-class correction translating into ordinary cohomology."
+          "answer": 3,
+          "explain": "This is Bott periodicity. So the class of the symbol becomes one whole number."
         },
         {
           "type": "mcq",
-          "q": "Why does the Todd class $\\mathrm{Td}$ appear in the formula?",
+          "q": "The symbols of two elliptic operators can be deformed into each other through invertible symbols. What follows?",
           "choices": [
-            "It enforces the K-theory Thom isomorphism on $T^*M$ when translated to ordinary cohomology",
-            "It cancels the Pontryagin class of $TM$",
-            "It is the Chern character of the trivial bundle",
-            "It controls torsion only"
+            "They have the same index",
+            "They have the same kernel",
+            "They are equal",
+            "Both have index $0$"
           ],
           "answer": 0,
-          "hint": "Both $\\mathrm{ch}$ and the Thom isomorphism need to be reconciled with each other.",
-          "explain": "The Riemann–Roch defect: the K-theory pushforward and the ordinary-cohomology pushforward disagree by $\\mathrm{Td}(TM_\\mathbb{C})$. Matching them is exactly the Riemann–Roch theorem; Atiyah–Singer is its index-theoretic incarnation."
+          "explain": "The index is constant in families of Fredholm operators."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the coefficient of $x$ in $\\operatorname{Td}(x)^3$ with $\\operatorname{Td}(x)=\\frac{x}{1-e^{-x}}$?",
+          "answer": 1.5,
+          "tol": 0.001,
+          "explain": "$(1+\\frac x2+\\dots)^3=1+\\frac{3x}2+\\dots$",
+          "hint": "Start from $1+\\frac x2+\\dots$"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is there no elliptic operator $a\\,\\partial_x+b\\,\\partial_y$ with <em>real</em> numbers $a$, $b$ in the plane?",
+          "choices": [
+            "Because its symbol goes around $0$ twice",
+            "Because it has only first derivatives",
+            "Because $a$ and $b$ could be $0$",
+            "Because $a\\xi+b\\eta$ is $0$ on a whole line"
+          ],
+          "answer": 3,
+          "explain": "$i(a\\xi+b\\eta)$ vanishes for $(\\xi,\\eta)=(b,-a)$. With complex coefficients this can be avoided.",
+          "hint": "Look for a direction with symbol $0$."
         }
       ]
     },
@@ -137,43 +187,58 @@
       "title": "Classical specialisations",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Applied to the operator $D=d+d^*\\colon\\Omega^{\\mathrm{even}}\\to\\Omega^{\\mathrm{odd}}$ on a closed oriented manifold, the index theorem recovers …",
-          "choices": [
-            "Hirzebruch–Riemann–Roch",
-            "Gauss–Bonnet–Chern: $\\chi(M)=\\int_M e(TM)$",
-            "The Hopf invariant",
-            "The Lefschetz fixed-point formula"
-          ],
-          "answer": 1,
-          "hint": "$\\ker(d+d^*)$ on even forms is even-dimensional harmonic cohomology by Hodge theory.",
-          "explain": "$\\operatorname{ind}(d+d^*)=\\sum_k(-1)^k\\dim H^k(M)=\\chi(M)$. The right-hand topological invariant integrates the Pfaffian/Euler form, recovering Gauss–Bonnet–Chern."
+          "type": "numeric",
+          "q": "What is the index of $d+d^*$, from even to odd forms, on a closed oriented surface of genus $4$?",
+          "answer": -6,
+          "tol": 0.001,
+          "explain": "$\\chi=2-2g=2-8$."
         },
         {
           "type": "mcq",
-          "q": "On a holomorphic vector bundle $E\\to X$ over a closed complex manifold, $\\operatorname{ind}(\\bar\\partial_E)$ equals …",
+          "q": "What is the kernel of $d+d^*$ on the even forms?",
           "choices": [
-            "$\\chi(X,E)=\\sum(-1)^k\\dim H^k(X,E)$",
-            "$\\dim H^0(X,E)$",
-            "$\\dim X$",
-            "$\\deg(E)$"
+            "All even forms",
+            "Only the constants",
+            "The harmonic forms of even degree",
+            "The exact forms"
+          ],
+          "answer": 2,
+          "explain": "$(d+d^*)^2$ is the Laplacian, and on a closed manifold it has the same kernel."
+        },
+        {
+          "type": "mcq",
+          "q": "Which operator gives the theorem of Hirzebruch, Riemann and Roch?",
+          "choices": [
+            "$d+d^*$ from even to odd forms",
+            "The wave operator",
+            "$\\bar\\partial_E+\\bar\\partial_E^*$",
+            "The Laplacian on functions"
+          ],
+          "answer": 2,
+          "explain": "Its kernel and cokernel are made of the groups $H^q(M,E)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A closed oriented manifold of dimension $4$ has $\\int p_1=-48$. What is its signature?",
+          "answer": -16,
+          "tol": 0.001,
+          "explain": "$\\sigma=\\frac13\\int p_1$. The surface $K3$ is an example.",
+          "hint": "Use the signature theorem in dimension $4$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the index of the Laplacian on the functions of a closed connected manifold?",
+          "choices": [
+            "$0$",
+            "$1$",
+            "$\\chi(M)$",
+            "$-1$"
           ],
           "answer": 0,
-          "hint": "Dolbeault cohomology gives the kernels and cokernels of $\\bar\\partial$ on $(0,k)$-forms with values in $E$.",
-          "explain": "$\\operatorname{ind}(\\bar\\partial_E)=\\sum_k(-1)^k\\dim H^k(X,E)$, the holomorphic Euler characteristic. Atiyah–Singer specialises to $\\chi(X,E)=\\int_X\\mathrm{ch}(E)\\cdot\\mathrm{Td}(TX)$, which is Hirzebruch–Riemann–Roch."
-        },
-        {
-          "type": "mcq",
-          "q": "The signature theorem identifies $\\sigma(M)$ with which integral?",
-          "choices": [
-            "$\\int_M\\mathrm{ch}(TM)$",
-            "$\\int_M L(TM)$ for the Hirzebruch $L$-genus",
-            "$\\int_M e(TM)^2$",
-            "$\\int_M\\hat A(TM)$"
-          ],
-          "answer": 1,
-          "hint": "$L=\\prod x_i/\\tanh(x_i)$ in formal Pontryagin roots.",
-          "explain": "For the signature operator $D_+\\colon\\Omega^+\\to\\Omega^-$ on a $4k$-manifold, the index equals the signature: $\\sigma(M)=\\int_M L(TM)$. In dimension $4$, $\\sigma=\\tfrac{1}{3}\\langle p_1,[M]\\rangle$."
+          "explain": "The kernel consists of the constants. And $\\Delta u=f$ needs one condition, $\\int f=0$. The operator is its own adjoint.",
+          "hint": "Which condition must $f$ satisfy in $\\Delta u=f$?"
         }
       ]
     },
@@ -182,42 +247,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On a $2n$-dimensional spin manifold, the index of the Dirac operator $D\\colon\\Gamma(S^+)\\to\\Gamma(S^-)$ equals …",
+          "q": "What is the square of the Dirac operator on flat space?",
           "choices": [
-            "$\\int_M e(TM)$",
-            "$\\int_M\\hat A(TM)$",
-            "$\\int_M L(TM)$",
-            "$\\chi(M)/2$"
+            "$0$",
+            "The wave operator",
+            "The identity",
+            "The Laplacian, up to sign, on each component"
           ],
-          "answer": 1,
-          "hint": "The $\\hat A$-genus has formal expansion $\\prod (x_i/2)/\\sinh(x_i/2)$.",
-          "explain": "Atiyah–Singer for the Dirac operator: $\\operatorname{ind}(D)=\\int_M\\hat A(TM)$. On a closed spin $4$-manifold, $\\hat A=-p_1/24$, so $\\operatorname{ind}(D)=-\\langle p_1,[M]\\rangle/24$, which equals $-\\sigma(M)/8$ via the signature theorem."
+          "answer": 3,
+          "explain": "The mixed terms cancel because $e_je_k=-e_ke_j$."
+        },
+        {
+          "type": "numeric",
+          "q": "$M$ has dimension $4$, a spin structure and the signature $-32$. What is the index of its Dirac operator?",
+          "answer": 4,
+          "tol": 0.001,
+          "explain": "$-\\frac{\\sigma}8=4$."
         },
         {
           "type": "mcq",
-          "q": "Lichnerowicz's vanishing theorem says that on a closed spin manifold of positive scalar curvature, …",
+          "q": "Why has $\\mathbb{CP}^2$ no spin structure?",
           "choices": [
-            "$\\hat A(M)$ is bounded",
-            "$\\hat A(M)=0$",
-            "$\\chi(M)=0$",
-            "$M$ is parallelizable"
+            "It is not compact",
+            "The index would be $-\\frac18$, not a whole number",
+            "It has positive curvature",
+            "Its Euler characteristic is odd"
           ],
           "answer": 1,
-          "hint": "The Bochner–Weitzenböck formula for $D^2$ has a positive curvature term forcing $\\ker D=0$.",
-          "explain": "Lichnerowicz: $D^2=\\nabla^*\\nabla+\\tfrac{R}{4}$ where $R$ is the scalar curvature. If $R>0$ everywhere, $\\ker D=0$, so $\\operatorname{ind}(D)=-\\dim\\mathrm{coker}\\,D\\le 0$ and dually $\\ge 0$, hence $0$. This obstructs many spin manifolds (e.g. $K3$) from carrying positive-scalar-curvature metrics."
+          "explain": "Its signature is $1$, and $-\\frac18$ cannot be a difference of dimensions."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$M$ is closed, has a spin structure, and a metric with $R\\gt0$ everywhere. What follows?",
+          "choices": [
+            "$M$ is a sphere",
+            "$\\int_M\\hat A(TM)=0$",
+            "$M$ has dimension $4$",
+            "$\\sigma(M)=16$"
+          ],
+          "answer": 1,
+          "explain": "By the formula of Lichnerowicz the kernels of $D$ and of $D^*$ are $0$.",
+          "hint": "What does $D^2=\\nabla^*\\nabla+\\frac R4$ say about the kernel?"
         },
         {
           "type": "mcq",
-          "q": "Why is the integrality of $\\hat A(M)$ a non-trivial output on a spin manifold?",
+          "q": "Which signature can a closed smooth manifold of dimension $4$ with a spin structure have?",
           "choices": [
-            "$\\hat A$ is rational a priori; integrality on spin manifolds comes from $\\operatorname{ind}(D)\\in\\mathbb{Z}$",
-            "$\\hat A$ is always integer-valued for any oriented manifold",
-            "$\\hat A$ vanishes on simply-connected manifolds",
-            "$\\hat A$ equals the Euler class"
+            "$-1$",
+            "$8$",
+            "$24$",
+            "$-48$"
           ],
-          "answer": 0,
-          "hint": "Without spin, $\\hat A$ would only land in $\\mathbb{Q}$, but $\\operatorname{ind}(D)$ is an integer.",
-          "explain": "The expansion of $\\hat A$ involves rational coefficients. The fact that its integral against $[M]$ is an integer when $M$ is spin is one of the first divisibility theorems that the index theorem produces — directly giving Rokhlin's $\\sigma\\equiv 0\\pmod{8}$ for spin $4$-manifolds (the mod-$16$ strengthening uses the additional quaternionic structure on $S^+$ in dim $4$)."
+          "answer": 3,
+          "explain": "$16$ divides the signature, by Rokhlin's theorem. $-48$ belongs to the sum of three $K3$.",
+          "hint": "Which number divides the signature?"
         }
       ]
     },
@@ -226,42 +311,116 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The McKean–Singer formula expresses $\\operatorname{ind}(D)$ as which trace?",
+          "q": "Why does $\\sum e^{-t\\lambda}-\\sum e^{-t\\mu}$ not depend on $t$?",
           "choices": [
-            "$\\operatorname{tr}(e^{-tD^*D})-\\operatorname{tr}(e^{-tDD^*})$, independent of $t>0$",
-            "$\\operatorname{tr}(D)$",
-            "$\\det(D)$",
-            "$\\lim_{t\\to\\infty}\\operatorname{tr}(e^{-tD})$"
+            "Because the eigenvalues different from $0$ occur in both sums",
+            "Because all eigenvalues are $0$",
+            "Because $t$ is small",
+            "Because the sums are finite"
           ],
           "answer": 0,
-          "hint": "Pair off non-zero eigenvalues of $D^*D$ and $DD^*$; only the kernels survive.",
-          "explain": "The supertrace of $e^{-tD^2}$ is independent of $t$. As $t\\to\\infty$ it picks out only $\\ker D$ and $\\ker D^*=\\mathrm{coker}\\,D$; as $t\\to 0$ the heat-kernel asymptotic produces a local index density. Equating the two limits is the heat-kernel proof."
+          "explain": "$u\\mapsto Du$ connects the eigenvectors for each $\\lambda\\ne0$."
+        },
+        {
+          "type": "numeric",
+          "q": "$D^*D$ has the eigenvalues $0,0,0,2,2,5,\\dots$ and $DD^*$ has $0,2,2,5,\\dots$ with the same continuation. What is the index?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "Only the eigenvalue $0$ counts: $3-1$."
         },
         {
           "type": "mcq",
-          "q": "In the families index theorem, the index of a family $\\{D_b\\}_{b\\in B}$ of elliptic operators lives in which group?",
+          "q": "What do we see for large $t$?",
           "choices": [
-            "$\\mathbb{Z}$",
-            "$K^0(B)$",
-            "$H^0(B;\\mathbb{Z})$",
-            "$\\mathrm{Diff}(B)$"
+            "The curvature",
+            "The volume of $M$",
+            "The kernel and the cokernel",
+            "Nothing, both sums become $0$"
+          ],
+          "answer": 2,
+          "explain": "All terms with an eigenvalue different from $0$ go to $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "An operator depends on a point of a compact space $B$. Where does its index live?",
+          "choices": [
+            "In $\\mathbb Z$ only",
+            "In $\\mathbb R$",
+            "In $K^0(B)$",
+            "In $\\pi_1(B)$"
+          ],
+          "answer": 2,
+          "explain": "If the kernels and the cokernels form vector bundles on $B$, it is the difference of these bundles.",
+          "hint": "Kernels over different points of $B$ can form a bundle."
+        },
+        {
+          "type": "numeric",
+          "q": "$D^*D$ has the eigenvalue $0$ once, and $\\operatorname{ind}D=-2$. How often has $DD^*$ the eigenvalue $0$?",
+          "answer": 3,
+          "tol": 0.001,
+          "explain": "$1-3=-2$. The kernel of $DD^*$ is the kernel of $D^*$, and it has the dimension of the cokernel of $D$.",
+          "hint": "The two kernels give the index."
+        }
+      ]
+    },
+    "as-index": {
+      "title": "The index of an operator",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A matrix has $5$ columns, $3$ rows and rank $2$. What is $\\dim\\ker-\\dim\\operatorname{coker}$?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The kernel has dimension $5-2=3$, the cokernel $3-2=1$. The difference is $5-3$."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the dimension of the cokernel count?",
+          "choices": [
+            "The independent conditions on $f$ in $Du=f$",
+            "The solutions of $Du=0$",
+            "The eigenvalues of $D$",
+            "The unknown functions"
+          ],
+          "answer": 0,
+          "explain": "If the cokernel is $0$, there is a solution for each $f$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the index of $-i\\frac d{dx}-3$ on the circle of length $2\\pi$?",
+          "choices": [
+            "$3$",
+            "$1$",
+            "$-1$",
+            "$0$"
+          ],
+          "answer": 3,
+          "explain": "The kernel is spanned by $e^{3ix}$, and there is one condition. $1-1=0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "$S$ takes a sequence $(a_0,a_1,a_2,\\dots)$ with finite $\\sum|a_n|^2$ to $(0,0,a_0,a_1,\\dots)$. What is its index?",
+          "answer": -2,
+          "tol": 0.001,
+          "explain": "The kernel is $0$. The first two entries of the right-hand side must be $0$, so there are two conditions.",
+          "hint": "Which sequences are reached?"
+        },
+        {
+          "type": "mcq",
+          "q": "$D$ is a Fredholm operator of index $1$, and $K$ is compact. What do we know about $D+K$?",
+          "choices": [
+            "Its kernel has dimension $1$",
+            "Its kernel is not $0$",
+            "Its cokernel is $0$",
+            "Nothing"
           ],
           "answer": 1,
-          "hint": "Generalise an integer to a virtual bundle on the parameter space.",
-          "explain": "The kernels and cokernels assemble into a virtual bundle $[\\ker D]-[\\mathrm{coker}\\,D]\\in K^0(B)$. The families version of Atiyah–Singer computes this via a fibre-integration of $\\mathrm{ch}\\cdot\\mathrm{Td}$."
-        },
-        {
-          "type": "mcq",
-          "q": "In gauge theory, the index of the chiral Dirac operator coupled to a connection $A$ on a $4$-manifold corresponds physically to …",
-          "choices": [
-            "The instanton number / second Chern number of the gauge field",
-            "The string tension",
-            "The mass of the lightest fermion",
-            "The Euler characteristic of spacetime"
-          ],
-          "answer": 0,
-          "hint": "$\\int\\mathrm{tr}(F\\wedge F)$ on the gauge bundle.",
-          "explain": "$\\operatorname{ind}(D_A)=\\int_M\\hat A(TM)\\cdot\\mathrm{ch}(E_A)$ — for a $\\mathrm{SU}(N)$ bundle in dim $4$ the leading piece is $\\int_M c_2(E_A)$, the instanton number. The chiral anomaly in physics is exactly this index."
+          "explain": "The index is still $1$. So $\\dim\\ker=1+\\dim\\operatorname{coker}\\ge1$. The two dimensions themselves can be larger.",
+          "hint": "Use $\\dim\\ker=\\operatorname{ind}+\\dim\\operatorname{coker}$."
         }
       ]
     }

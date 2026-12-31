@@ -1625,6 +1625,20 @@ const PAGES = [
     quiz: 'first-order-deformation',
   },
   {
+    // The index theorem, on the teaching patterns.
+    page: 'atiyah-singer-index-theorem.html',
+    interact: [
+      { widget: 'w-ix-jump', range: '#ix-a' },
+      { widget: 'w-ix-symbol', drag: '#w-ix-symbol-board [data-key="v"]', by: [20, 20] },
+      { widget: 'w-ix-turn', range: '#ix-t' },
+      { widget: 'w-ix-both', range: '#ix-d' },
+      { widget: 'w-ix-count', range: '#ix-h' },
+      { widget: 'w-ix-spin', range: '#ix-k' },
+      { widget: 'w-ix-heat', range: '#ix-u' },
+    ],
+    quiz: 'as-index',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
