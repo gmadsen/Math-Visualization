@@ -143,7 +143,7 @@ export const describe = (mode, s) => (mode === 'pair' ? `c = ${complex(s.p, s.q)
 const ROOT_TEX = ['1', '-\\tfrac12+\\tfrac{\\sqrt3}2i', '-\\tfrac12-\\tfrac{\\sqrt3}2i'];
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {
-  if (mode === 'spiral') return `$|\\lambda|=${num(s.r, 1)}$: ${{ zero: 'the orbit goes to $0$.', away: 'the orbit runs away.', other: 'the orbit goes to the other fixed point $1-\\lambda$.', open: s.r === 1 ? '$0$ neither attracts nor repels, and the first steps do not decide.' : 'the orbit leaves $0$ but does not run away.' }[fate(s)]}`;
+  if (mode === 'spiral') return `$|\\lambda|=${num(s.r, 1)}$: ${{ zero: 'the orbit goes to $0$.', away: 'the orbit runs away.', other: 'the orbit goes to the other fixed point $1-\\lambda$.', open: s.r === 1 ? 'this size does not decide what happens near $0$.' : 'the orbit leaves $0$ but does not run away.' }[fate(s)]}`;
   if (mode === 'pair') { const k = critical(s.p, s.q); return `$c=${complex(s.p, s.q)}$. The orbit of $0$ ${k.out !== null ? `leaves the disc $|z|\\le2$ at step $${k.out}$.` : k.cycle === 1 ? 'goes to a fixed point.' : k.cycle ? `goes to a cycle of length $${k.cycle}$.` : 'stays bounded.'}`; }
   const { path, root } = descent([s.x, s.y]);
   return root < 0 ? 'At $0$ the derivative is $0$, and there is no next step.' : `From $${complex(s.x, s.y)}$ it takes $${path.length - 1}$ steps to come within $0.001$ of $${ROOT_TEX[root]}$.`;
