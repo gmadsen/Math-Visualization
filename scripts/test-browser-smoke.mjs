@@ -2224,13 +2224,18 @@ const PAGES = [
     quiz: 'galois-rep-definition',
   },
   {
-    // The shared drag engine (widgets/draggable-points-2d): the same point moved by mouse and by arrow keys.
+    // Kalman filtering. Plane figures of js/figures/estimate-planes.mjs: sliders, buttons and a point to drag.
     page: 'kalman-filtering-and-state-estimation.html',
     interact: [
-      { widget: 'w-kf-drag-obs', drag: '.drag-handle >> nth=3', by: [0, -40], capture: kfCurves, verify: kfBothMove },
-      { widget: 'w-kf-drag-obs', keys: '.drag-handle >> nth=3', press: Array(6).fill('ArrowDown'), capture: kfCurves, verify: kfBothMove },
-      { widget: 'w-kf-drag-obs', keys: '.drag-handle >> nth=0', press: ['ArrowUp'], verify: tabsThrough(8) },
+      { widget: 'w-kf-trust', range: '#tr-k' },
+      { widget: 'w-kf-fuse', range: '#fu-m' },
+      { widget: 'w-kf-breath', range: '#br-q' },
+      { widget: 'w-kf-shape', click: '#el-o [data-v="m"]' },
+      { widget: 'w-kf-gain', drag: '#w-kf-gain-board [data-key="L"]', by: [40, 0] },
+      { widget: 'w-kf-past', range: '#pa-y' },
+      { widget: 'w-kf-honest', range: '#ho-b' },
     ],
+    quiz: 'kf-problem',
   },
   {
     // Its points on a line: the two end nodes are pinned, so they are not tab stops, and Home stops at the bound.
