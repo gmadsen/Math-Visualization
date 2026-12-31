@@ -6,36 +6,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of these maps $[2] \\to [3]$ is a coface (injective and order-preserving, skipping vertex $2$)?",
+          "q": "Which list $f(0),f(1),f(2)$ is a morphism $[2]\\to[3]$ of $\\Delta$?",
           "choices": [
-            "$0 \\mapsto 0,\\; 1 \\mapsto 1,\\; 2 \\mapsto 3$",
-            "$0 \\mapsto 0,\\; 1 \\mapsto 0,\\; 2 \\mapsto 1$",
-            "$0 \\mapsto 1,\\; 1 \\mapsto 0,\\; 2 \\mapsto 2$",
-            "$0 \\mapsto 0,\\; 1 \\mapsto 2,\\; 2 \\mapsto 2$"
+            "$2,1,3$",
+            "$3,2,1$",
+            "$1,1,3$",
+            "$0,3,2$"
           ],
-          "answer": 0,
-          "explain": "Coface $d^2\\colon [2] \\to [3]$ is the unique injective order-preserving map whose image misses $2 \\in [3]$. The map repeating the value $0$ is a codegeneracy ($s^0$), the one sending $0\\mapsto 1,\\ 1\\mapsto 0$ is not order-preserving, and the one sending both $1$ and $2$ to $2$ is neither injective nor missing $2$.",
-          "hint": "A coface is injective; a codegeneracy is surjective and doubles a vertex."
+          "answer": 2,
+          "explain": "The list must never fall. Equal neighbours are allowed."
         },
         {
           "type": "numeric",
-          "q": "How many morphisms $[1] \\to [3]$ are there in $\\Delta$?",
-          "answer": 10,
-          "tol": 0.5,
-          "hint": "An order-preserving map $[m]\\to[n]$ is a weakly increasing sequence of length $m+1$ from $\\{0,\\ldots,n\\}$. Count such sequences as multisets.",
-          "explain": "Order-preserving maps $[m] \\to [n]$ are in bijection with weakly increasing sequences of length $m+1$ from $\\{0,\\ldots,n\\}$, equivalently with multisets of size $m+1$ from $n+1$ elements: $\\binom{m+n+1}{m+1}$. For $m=1, n=3$ this is $\\binom{5}{2} = 10$."
+          "q": "How many morphisms $[1]\\to[2]$ are there in $\\Delta$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "The lists are $00,01,02,11,12,22$. The formula gives $\\binom42=6$."
         },
         {
           "type": "mcq",
-          "q": "Which simplicial identity does $d^j d^i = d^i d^{j-1}$ (for $i < j$) encode at the level of vertex labels of the standard simplex?",
+          "q": "What does the map $d^2\\colon[3]\\to[4]$ do?",
           "choices": [
-            "Two consecutive face inclusions are independent of the order in which the dropped vertices are removed.",
-            "Two degeneracies that double the same vertex commute.",
-            "A face followed by a degeneracy on a higher index is the identity.",
-            "A degeneracy followed by a face on the same index undoes the degeneracy."
+            "It is injective and leaves out the value $2$",
+            "It sends each number to $2$",
+            "It exchanges $2$ and $3$",
+            "It takes the value $2$ twice"
           ],
           "answer": 0,
-          "explain": "Inserting two missing vertices in either order gives the same coface composite up to a relabeling shift, which is the cosimplicial identity $d^j d^i = d^i d^{j-1}$ for $i\\lt j$. The other options describe the $s^j s^i$ identity (two degeneracies) and two of the mixed face/degeneracy identities."
+          "explain": "Its values are $0,1,3,4$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which composite is equal to $d^3d^1$?",
+          "choices": [
+            "$d^1d^4$",
+            "$d^1d^3$",
+            "$d^2d^1$",
+            "$d^1d^2$"
+          ],
+          "answer": 3,
+          "explain": "The rule $d^jd^i=d^id^{j-1}$ with $i=1$, $j=3$ gives $d^1d^2$. Both maps leave out the values $1$ and $3$.",
+          "hint": "Find out which two values are left out by each composite."
+        },
+        {
+          "type": "numeric",
+          "q": "How many surjective morphisms $[4]\\to[2]$ are there in $\\Delta$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "The list $f(0),\\dots,f(4)$ goes one step up at exactly two of the four places between neighbours: $\\binom42=6$.",
+          "hint": "At how many places does the list go up?"
         }
       ]
     },
@@ -43,58 +64,58 @@
       "title": "Simplicial sets as $\\Delta^{\\mathrm{op}} \\to \\mathbf{Set}$",
       "questions": [
         {
-          "type": "numeric",
-          "q": "How many non-degenerate $1$-simplices does the standard simplex $\\Delta^3$ have?",
-          "answer": 6,
-          "tol": 0.5,
-          "explain": "Non-degenerate $k$-simplices of $\\Delta^n$ are injective order-preserving maps $[k] \\to [n]$, counted by $\\binom{n+1}{k+1}$. For $n=3, k=1$: $\\binom{4}{2}=6$ — the six edges of a tetrahedron."
-        },
-        {
           "type": "mcq",
-          "q": "Which of these is the correct description of $(\\partial \\Delta^2)_1$, the set of $1$-simplices of the boundary of the standard $2$-simplex?",
+          "q": "Leave out the entry with the number $1$ in $[0,2,3]$. What do we get?",
           "choices": [
-            "All order-preserving maps $[1] \\to [2]$ — both injective and degenerate.",
-            "Only the three injective maps $[1] \\to [2]$, no degenerate edges.",
-            "All maps $[1] \\to [2]$ that miss vertex $0$.",
-            "The empty set, since $\\partial$ removes all interior simplices."
-          ],
-          "answer": 0,
-          "explain": "$\\partial \\Delta^2$ agrees with $\\Delta^2$ in dimensions $< 2$: it has the same vertices and edges (including degenerate ones — degeneracies are formal data attached to lower-dim simplices, never `interior'). It only differs from $\\Delta^2$ in dimension $2$, where the unique non-degenerate $2$-simplex of $\\Delta^2$ is removed.",
-          "hint": "Boundary only deletes the top-dimensional non-degenerate cell; lower-dimensional simplices including degeneracies all stay."
-        },
-        {
-          "type": "mcq",
-          "q": "Why is the data of a simplicial set equivalent to a presheaf on $\\Delta$?",
-          "choices": [
-            "Because $\\mathbf{Set}$ has all small limits, every functor $\\Delta^{\\mathrm{op}} \\to \\mathbf{Set}$ is automatically a presheaf.",
-            "Because the simplicial identities are exactly the relations among generators of $\\Delta$, so a $\\Delta^{\\mathrm{op}}$-action by $d_i, s_j$ is the same as a contravariant functor on $\\Delta$.",
-            "Because every presheaf is a colimit of representables.",
-            "Because the simplex category is filtered."
+            "$[0,2]$",
+            "$[0,3]$",
+            "$[2,3]$",
+            "$[0,2,3]$, because $1$ does not occur"
           ],
           "answer": 1,
-          "hint": "$\\Delta$ is generated by cofaces and codegeneracies subject to the cosimplicial identities. What data and relations does a functor out of $\\Delta^{\\mathrm{op}}$ therefore amount to?",
-          "explain": "$\\Delta$ is generated by cofaces and codegeneracies subject to the cosimplicial identities; dualizing gives that a simplicial set (graded set with $d_i, s_j$ satisfying the simplicial identities) is the same as a contravariant functor $\\Delta \\to \\mathbf{Set}$. Saying every functor on $\\Delta^{\\mathrm{op}}$ is automatically a presheaf because $\\mathbf{Set}$ has limits confuses 'presheaf' with 'valued in Set'; that presheaves are colimits of representables is the density theorem, true but irrelevant; and $\\Delta$ is not filtered."
+          "explain": "The entries are counted from $0$ on. So the entry with the number $1$ is $2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which simplex of $\\Delta^3$ is degenerate?",
+          "choices": [
+            "$[0,2]$",
+            "$[1,2,2]$",
+            "$[0,1,3]$",
+            "$[3]$"
+          ],
+          "answer": 1,
+          "explain": "A simplex of $\\Delta^n$ is degenerate exactly if an entry is repeated."
+        },
+        {
+          "type": "numeric",
+          "q": "How many simplices of $\\Delta^2$ are not degenerate?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "Three vertices, three edges and one triangle: $2^3-1=7$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Eilenberg–Zilber lemma says: every simplex $\\sigma \\in X_n$ factors uniquely as a degeneracy of a non-degenerate simplex. What concretely does this mean for representing a $\\sigma \\in X_3$?",
+          "q": "What is a map $\\Delta^2\\to X$ of simplicial sets?",
           "choices": [
-            "There exists a unique surjective $\\alpha\\colon [3]\\twoheadrightarrow [k]$ in $\\Delta$ and a unique non-degenerate $\\tau \\in X_k$ with $\\sigma = \\alpha^* \\tau$.",
-            "Every $\\sigma$ is itself either non-degenerate or a face of a non-degenerate simplex.",
-            "$\\sigma$ is a sum of non-degenerate simplices in some abelianization.",
-            "$\\sigma$ becomes non-degenerate after enough applications of $d_0$."
+            "A map from $X_2$ to a point",
+            "Three vertices of $X$",
+            "Three edges of $X$ that form a closed path",
+            "A $2$-simplex of $X$"
           ],
-          "answer": 0,
-          "explain": "Eilenberg–Zilber: $\\sigma = X(\\alpha)(\\tau)$ for a unique surjection $\\alpha$ in $\\Delta$ and a unique non-degenerate $\\tau$. This is what makes the geometric realization a CW-complex (one cell per non-degenerate simplex)."
+          "answer": 3,
+          "explain": "This is the Yoneda lemma. Three edges with matching vertices give only a map on the boundary $\\partial\\Delta^2$.",
+          "hint": "$\\Delta^2$ is the functor $\\operatorname{Hom}(-,[2])$."
         },
         {
           "type": "numeric",
-          "q": "How many simplices (degenerate + non-degenerate) does $\\Delta^1$ have in dimension $2$?",
+          "q": "How many $2$-simplices does $\\Delta^1$ have, with the degenerate ones?",
           "answer": 4,
-          "tol": 0.5,
-          "explain": "$(\\Delta^1)_2 = \\Delta([2],[1])$, the set of weakly-increasing length-$3$ sequences in $\\{0,1\\}$: $(0,0,0), (0,0,1), (0,1,1), (1,1,1)$. The two constants are double degeneracies of the vertices; the middle two are $s_1$ and $s_0$ applied to the non-degenerate edge. There are no non-degenerate $2$-simplices in $\\Delta^1$ (none in dimension $> 1$)."
+          "tol": 0.000001,
+          "explain": "The lists are $000,001,011,111$. All of them are degenerate, because $\\Delta^1$ has only two different vertices.",
+          "hint": "Write down all lists of three numbers $0$ or $1$ that never fall."
         }
       ]
     },
@@ -103,39 +124,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "What is $|\\Delta^n|$ as a topological space?",
+          "q": "A simplicial set has two vertices and three edges that are not degenerate, and all other simplices are degenerate. What is its realization?",
           "choices": [
-            "The standard topological $n$-simplex $\\{(t_0,\\ldots,t_n) \\in \\mathbb{R}^{n+1} : t_i \\geq 0,\\; \\sum t_i = 1\\}$.",
-            "The $n$-sphere $S^n$.",
-            "The disjoint union of $n+1$ points.",
-            "The closed unit ball $D^n$ with no further identifications."
+            "A graph with two points and three edges",
+            "Two points and three separate intervals",
+            "A triangle",
+            "A space with infinitely many cells"
           ],
           "answer": 0,
-          "explain": "By definition $|\\Delta^n|$ is the convex hull of $n+1$ affinely independent points; concretely the standard topological $n$-simplex. (It is homeomorphic to $D^n$, but the canonical model is the simplex itself, equipped with barycentric coordinates.)"
+          "explain": "Each simplex that is not degenerate gives exactly one cell. The degenerate ones give nothing new."
         },
         {
           "type": "mcq",
-          "q": "The geometric realization $|\\partial \\Delta^n|$ is homeomorphic to which space?",
+          "q": "A triangle has all its sides pressed to one point. Which space do we get?",
           "choices": [
-            "The $(n-1)$-sphere $S^{n-1}$.",
-            "The $n$-disk $D^n$.",
-            "A bouquet of $n+1$ spheres.",
-            "A point."
+            "A disk",
+            "A circle",
+            "A sphere",
+            "A projective plane"
           ],
-          "answer": 0,
-          "explain": "$|\\partial \\Delta^n|$ is the boundary of the topological $n$-simplex, which is homeomorphic to $S^{n-1}$. For $n=2$ this is the triangle's boundary $\\cong S^1$; for $n=3$ the tetrahedron's boundary $\\cong S^2$."
+          "answer": 2,
+          "explain": "A disk whose boundary becomes one point is a sphere."
         },
         {
           "type": "mcq",
-          "q": "$|\\Lambda^2_1|$, the realization of the inner horn of the $2$-simplex, is homeomorphic to:",
+          "q": "What are the $1$-simplices of $\\operatorname{Sing}(Y)$?",
           "choices": [
-            "Two edges meeting at the central vertex — i.e., the wedge of two intervals at $1$, contractible.",
-            "$S^1$.",
-            "A single edge $[0,1]$.",
-            "A disk $D^2$."
+            "The homotopy classes of paths in $Y$",
+            "The points of $Y$",
+            "The paths in $Y$",
+            "The connected pieces of $Y$"
+          ],
+          "answer": 2,
+          "explain": "$|\\Delta^1|$ is an interval, and a continuous map from it to $Y$ is a path. We do not identify paths that are homotopic."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A simplicial set has one vertex, two edges and one triangle that are not degenerate. What is the Euler number $V-E+F$ of its realization?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "$1-2+1=0$.",
+          "hint": "Count the cells with alternating signs."
+        },
+        {
+          "type": "numeric",
+          "q": "How many edges of $\\Delta^1\\times\\Delta^1$ are not degenerate?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "The four sides of the square and the diagonal from $(0,0)$ to $(1,1)$.",
+          "hint": "An edge is a pair of vertices $(a,b)$, $(c,d)$ with $a\\le c$ and $b\\le d$."
+        },
+        {
+          "type": "mcq",
+          "q": "The three sides of a triangle with one vertex are $d_2=a$, $d_0=a$ and $d_1=b$. What is $H_1$?",
+          "choices": [
+            "$\\mathbb Z$",
+            "$\\mathbb Z/2$",
+            "$\\mathbb Z^2$",
+            "$0$"
           ],
           "answer": 0,
-          "explain": "$\\Lambda^2_1 \\subset \\Delta^2$ is the union of the two edges through vertex $1$ — i.e., the edges $[0,1]$ and $[1,2]$. The realization is two segments joined at a midpoint; contractible (this is what makes the inner-horn extension property a kind of `composability' assertion, not a topological accident)."
+          "explain": "The boundary is $a-b+a=2a-b$. So $b=2a$, and only the loop $a$ remains free.",
+          "hint": "Write down $d_0-d_1+d_2$ and set it to $0$."
         }
       ]
     },
@@ -143,57 +195,66 @@
       "title": "The nerve $N(C)$ of a category",
       "questions": [
         {
-          "type": "numeric",
-          "q": "Let $C$ be the poset $\\{a < b < c\\}$ viewed as a category (one arrow $x \\to y$ whenever $x \\le y$). How many $2$-simplices does $N(C)$ have? (Count all of $N(C)_2$, including degeneracies.)",
-          "answer": 10,
-          "tol": 0.5,
-          "explain": "$N(C)_2$ is the set of composable pairs $(f,g)$, equivalently functors $[2] \\to C$, equivalently order-preserving maps $\\{0,1,2\\} \\to \\{a,b,c\\}$. That count is $\\binom{2+2+1}{2+1} = \\binom{5}{3} = 10$."
-        },
-        {
-          "type": "numeric",
-          "q": "Let $G$ be the group $\\mathbb{Z}/2$ regarded as a one-object groupoid $BG$. How many non-degenerate $2$-simplices does $N(BG)$ have?",
-          "answer": 1,
-          "tol": 0.5,
-          "explain": "$N(BG)_n = G^n$, with $(g_1, g_2)$ non-degenerate iff each $g_i \\neq e$. For $G = \\mathbb{Z}/2$ there is exactly one non-identity element, so the only non-degenerate $2$-simplex is $(g, g)$ — one in total."
+          "type": "mcq",
+          "q": "What is a $2$-simplex of the nerve $N(C)$?",
+          "choices": [
+            "Three objects of $C$",
+            "Any three arrows that form a triangle",
+            "Two arrows, one after the other",
+            "Two arrows with the same source and the same target"
+          ],
+          "answer": 2,
+          "explain": "The third side is then their composite. A triangle of three arrows is a simplex only if it commutes."
         },
         {
           "type": "mcq",
-          "q": "Under what condition on a small category $C$ is $N(C)_2$ empty?",
+          "q": "Which face of the chain $x_0\\xrightarrow{f}x_1\\xrightarrow{g}x_2$ is the composite $g\\circ f$?",
           "choices": [
-            "$C$ has no composable pairs of arrows — equivalently, every non-identity arrow has a target with no outgoing non-identity arrow.",
-            "$C$ has no non-identity arrows at all.",
-            "$C$ is the empty category.",
-            "Never — $N(C)_2$ always contains the degenerate $2$-simplices on identity arrows."
+            "None of them",
+            "$d_0$",
+            "$d_2$",
+            "$d_1$"
           ],
           "answer": 3,
-          "explain": "$N(C)_2$ contains all composable pairs $(f, g)$, including $(\\mathrm{id}_x, \\mathrm{id}_x)$ for every object $x$ of $C$ (this is $s_0 s_0$ of $x$). So $N(C)_2$ is empty only if $C$ itself has no objects — i.e., $C$ is the empty category, in which case all $N(C)_n$ are empty.",
-          "hint": "Identity arrows are still arrows; pairs of identities are still composable pairs."
+          "explain": "The face $d_1$ leaves out $x_1$. The faces $d_0$ and $d_2$ are $g$ and $f$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $G$ be a group with $3$ elements. How many $2$-simplices does $N(BG)$ have?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "A $2$-simplex is a pair of elements, so there are $3^2=9$. Some of them are degenerate."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Two small categories $C, D$ are equivalent iff $N(C) \\simeq N(D)$ in which model structure on simplicial sets?",
-          "choices": [
-            "The Joyal (quasi-category) model structure — equivalence of categories $\\iff$ Joyal-equivalence of nerves.",
-            "The Kan–Quillen model structure — equivalence of categories $\\iff$ weak homotopy equivalence of nerves.",
-            "Either: equivalences of categories give both Joyal- and Kan-equivalences.",
-            "Neither: $N$ is not homotopy-invariant in any way."
-          ],
-          "answer": 0,
-          "explain": "The nerve is fully faithful as a functor $\\mathbf{Cat} \\to \\mathbf{sSet}_{\\mathrm{Joyal}}$, and an equivalence of categories is exactly a Joyal equivalence of nerves. (A weak homotopy equivalence is much weaker — e.g. $N(C \\to *)$ is a weak homotopy equivalence whenever $C$ has an initial object, even though $C \\not\\simeq *$.)"
+          "type": "numeric",
+          "q": "Let $G$ be a group with $3$ elements. How many $2$-simplices of $N(BG)$ are not degenerate?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "Neither of the two elements may be the identity: $2\\cdot2=4$.",
+          "hint": "A degeneracy inserts an identity."
         },
         {
           "type": "mcq",
-          "q": "Which functor is left adjoint to the nerve $N\\colon \\mathbf{Cat} \\to \\mathbf{sSet}$?",
+          "q": "An ordered set has a smallest element. What do we know about the space $|N(P)|$?",
           "choices": [
-            "The homotopy category $h\\colon X \\mapsto \\tau_1 X$, generators-and-relations from $X_1$ modulo composition relations from $X_2$.",
-            "The left Kan extension along the Yoneda embedding.",
-            "Geometric realization $|{-}|$.",
-            "The fundamental groupoid $\\Pi_1$."
+            "It is a sphere",
+            "It can be contracted to a point",
+            "It is not connected",
+            "It has exactly one hole"
           ],
-          "answer": 0,
-          "explain": "$N$ has a left adjoint $h$, the `homotopy / fundamental category' of a simplicial set: objects are $X_0$, morphisms are generated by $X_1$ modulo the relations $d_1 \\sigma = d_0 \\sigma \\circ d_2 \\sigma$ for $\\sigma \\in X_2$. For $X = N(C)$, $h(X) \\cong C$."
+          "answer": 1,
+          "explain": "The arrows from the smallest element to all $x$ form a natural transformation from a constant functor to the identity.",
+          "hint": "Compare with the largest element $e$ in the figure."
+        },
+        {
+          "type": "numeric",
+          "q": "Look at the ordered set $0\\lt1\\lt2\\lt3$. How many triangles of its nerve are not degenerate?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "Each three of the four elements form a chain: $\\binom43=4$. The nerve is $\\Delta^3$.",
+          "hint": "Count the chains $x\\lt y\\lt z$."
         }
       ]
     },
@@ -201,45 +262,76 @@
       "title": "Kan complexes",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "Which of the following are Kan complexes?",
+          "type": "mcq",
+          "q": "Which sides does the horn $\\Lambda^2_1$ consist of?",
           "choices": [
-            "$N(C)$ for $C$ an arbitrary small category",
-            "$N(G)$ for $G$ a (small) groupoid",
-            "$\\mathrm{Sing}(X)$ for any topological space $X$",
-            "$\\Delta^n$ as a simplicial set",
-            "Any constant simplicial set"
+            "$0\\to1$ and $0\\to2$",
+            "$0\\to1$ and $1\\to2$",
+            "$0\\to2$ and $1\\to2$",
+            "All three sides"
           ],
-          "answer": [
-            1,
-            2,
-            4
-          ],
-          "explain": "Singular complexes and nerves of groupoids are Kan complexes. Constant simplicial sets are Kan trivially (every horn factors through the constant). $\\Delta^n$ and $N(C)$ for a non-groupoidal $C$ are NOT Kan: the outer horn $\\Lambda^2_0$ of a composable pair $f, g$ in $N(C)$ would require an arrow $g \\circ f^{-1}$, which need not exist."
+          "answer": 1,
+          "explain": "The side opposite to the vertex $1$ is missing. This is $0\\to2$."
         },
         {
           "type": "mcq",
-          "q": "Why is $\\mathrm{Sing}(X)$ a Kan complex for any topological space $X$?",
+          "q": "Which of these simplicial sets is not a Kan complex?",
           "choices": [
-            "Because $|\\Lambda^n_k|$ is a retract of $|\\Delta^n|$, so any continuous map $|\\Lambda^n_k| \\to X$ extends along $|\\Lambda^n_k| \\hookrightarrow |\\Delta^n|$.",
-            "Because $\\mathrm{Sing}$ preserves all colimits.",
-            "Because $X$ is Hausdorff.",
-            "Because every simplicial set is a Kan complex."
+            "$\\operatorname{Sing}(Y)$ for a sphere $Y$",
+            "The nerve of $\\mathbb Z$ with addition",
+            "The point $\\Delta^0$",
+            "The nerve of $\\mathbb N$ with addition"
           ],
-          "answer": 0,
-          "explain": "$|\\Lambda^n_k|$ is a strong deformation retract of $|\\Delta^n|$, so any continuous $|\\Lambda^n_k|\\to X$ extends to $|\\Delta^n|\\to X$. By the realization-singular adjunction this is exactly the lifting property defining Kan complex."
+          "answer": 3,
+          "explain": "In $\\mathbb N$ the equation $p+x=q$ has no solution for $p\\gt q$."
         },
         {
           "type": "mcq",
-          "q": "Quillen's theorem: the geometric realization $|{-}|\\dashv \\mathrm{Sing}$ adjunction descends to an equivalence of homotopy categories between Kan complexes (not all simplicial sets) and which class of spaces?",
+          "q": "When is the nerve of a category a Kan complex?",
           "choices": [
-            "CW-complexes (or, more generally, the homotopy category of all topological spaces with weak homotopy equivalences inverted).",
-            "Compact Hausdorff spaces.",
-            "Finite simplicial complexes only.",
-            "Locally contractible spaces."
+            "If each arrow is an isomorphism",
+            "If there is a terminal object",
+            "If there are only finitely many arrows",
+            "Always"
           ],
           "answer": 0,
-          "explain": "Quillen's theorem: the adjunction $|{-}| \\dashv \\mathrm{Sing}$ is a Quillen equivalence between $\\mathbf{sSet}_{\\mathrm{Kan}}$ and $\\mathbf{Top}$ with weak equivalences and Serre fibrations. On homotopy categories: Kan complexes $\\simeq$ CW-complexes."
+          "explain": "Such a category is called a groupoid. The outer horns give left and right inverses."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\operatorname{Sing}(Y)$ always a Kan complex?",
+          "choices": [
+            "Because $Y$ is a CW complex",
+            "Because each path in $Y$ is closed",
+            "Because the real simplex can be pressed onto the horn, with the horn fixed",
+            "Because each horn in it has exactly one filling"
+          ],
+          "answer": 2,
+          "explain": "We compose this map with the given map on the horn. This works for each space $Y$, and in general there are many other fillings.",
+          "hint": "A map on the horn must be extended to the whole simplex."
+        },
+        {
+          "type": "numeric",
+          "q": "In the nerve of $\\mathbb Z$ a horn $\\Lambda^2_0$ has the side $0\\to1$ with the number $5$ and the side $0\\to2$ with the number $2$. Which number does the third side have?",
+          "answer": -3,
+          "tol": 0.000001,
+          "explain": "$5+x=2$ gives $x=-3$.",
+          "hint": "The composite of $0\\to1$ and $1\\to2$ is $0\\to2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $N(C)$ be a Kan complex. What does the filling of the horn $\\Lambda^2_0$ with the sides $f$ and $\\mathrm{id}$ give?",
+          "choices": [
+            "A $g$ with $f\\circ g=\\mathrm{id}$",
+            "An arrow $g\\ne f$ with the same source and target",
+            "The composite $f\\circ f$",
+            "A $g$ with $g\\circ f=\\mathrm{id}$"
+          ],
+          "answer": 3,
+          "explain": "The side $0\\to1$ is $f$, the side $0\\to2$ is the identity, and the third side comes after $f$.",
+          "hint": "Draw the triangle and write the arrows on its sides."
         }
       ]
     },
@@ -248,65 +340,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of these is an *inner* horn?",
+          "q": "Each inner horn of $X$ has exactly one filling. What is $X$?",
           "choices": [
-            "$\\Lambda^3_1$",
-            "$\\Lambda^2_0$",
-            "$\\Lambda^3_0$",
-            "$\\Lambda^3_3$"
+            "A standard simplex",
+            "A Kan complex",
+            "The nerve of a category",
+            "$\\operatorname{Sing}$ of a space"
           ],
-          "answer": 0,
-          "explain": "$\\Lambda^n_k$ is inner iff $0 < k < n$. For $n=3$: inner horns are $\\Lambda^3_1$ and $\\Lambda^3_2$; $\\Lambda^3_0$ and $\\Lambda^3_3$ are outer. For $n=2$: only $\\Lambda^2_1$ is inner."
+          "answer": 2,
+          "explain": "The unique fillings give a composition, and it is associative. The outer horns need not have a filling."
         },
         {
           "type": "mcq",
-          "q": "A simplicial set $X$ has a *unique* filler for every inner horn $\\Lambda^n_k \\hookrightarrow X$ iff:",
+          "q": "What does a quasi-category ask for?",
           "choices": [
-            "$X \\cong N(C)$ for a uniquely determined small category $C$.",
-            "$X$ is a Kan complex.",
-            "$X = \\Delta^n$ for some $n$.",
-            "$X$ is the singular complex of some space."
+            "Each inner horn can be filled",
+            "Each inner horn can be filled in exactly one way",
+            "Each horn can be filled",
+            "Each outer horn can be filled"
           ],
           "answer": 0,
-          "explain": "This is the key characterisation: $X$ is the nerve of a $1$-category iff it is a quasi-category (inner horns extend) AND the extension is unique. Inner-horn fillers in $N(C)$ correspond to compositions $g \\circ f$, which exist and are unique."
+          "explain": "If all horns can be filled, we have a Kan complex. If the fillings of the inner horns are unique, we have a nerve."
         },
         {
           "type": "mcq",
-          "q": "The Joyal model structure on $\\mathbf{sSet}$ takes which class as fibrant objects?",
+          "q": "In $\\operatorname{Sing}(Y)$ two paths $f$ and $g$ have two different composites $h$ and $h'$. What do we know?",
           "choices": [
-            "Quasi-categories — simplicial sets with extensions for every inner horn (existence, not uniqueness).",
-            "Kan complexes — extensions for every horn including outer.",
-            "Nerves of $1$-categories.",
-            "All simplicial sets."
+            "$h=h'$ after all",
+            "$h$ and $h'$ are homotopic with fixed ends",
+            "$h$ and $h'$ have different ends",
+            "$h$ and $h'$ do not meet"
           ],
-          "answer": 0,
-          "explain": "Fibrant objects in the Joyal model structure are the quasi-categories (inner Kan complexes). Kan complexes are the fibrant objects in the Kan–Quillen model structure (a stricter condition); nerves of $1$-categories are quasi-categories with the additional uniqueness-of-fillers property."
+          "answer": 1,
+          "explain": "Both are homotopic to the path that first follows $f$ and then $g$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In $N(C)$, an inner horn $\\Lambda^2_1 \\to N(C)$ is a pair of arrows $f\\colon a \\to b$ and $g\\colon b \\to c$. Why is the filler $\\Delta^2 \\to N(C)$ not just `existence' (a quasi-category condition) but `unique'?",
+          "q": "Which simplicial set is both the nerve of a category and a Kan complex?",
           "choices": [
-            "Because composition in a $1$-category $C$ is a function — given $(f, g)$ the composite $g \\circ f$ is uniquely determined; there is only one $2$-simplex of $N(C)$ with $d_2 = f$, $d_0 = g$.",
-            "Because $N(C)$ is also a Kan complex.",
-            "Because every functor between $1$-categories preserves identities.",
-            "Because the filler property is a definition, not a theorem."
+            "The nerve of the ordered set $0\\lt1$",
+            "The nerve of $\\mathbb N$ with addition",
+            "The nerve of the category of all finite sets with at most two elements",
+            "The nerve of a group"
           ],
-          "answer": 0,
-          "explain": "A $2$-simplex of $N(C)$ is a triple of composable arrows $a \\xrightarrow{f} b \\xrightarrow{g} c$ together with the third edge — but in a $1$-category that third edge IS $g \\circ f$, uniquely determined. In a quasi-category there can be many fillers (homotopies between candidate composites), which is what makes higher categories `higher'."
+          "answer": 3,
+          "explain": "In a group each arrow has an inverse. In the other three categories there are arrows that are not isomorphisms.",
+          "hint": "In which category is each arrow an isomorphism?"
         },
         {
           "type": "mcq",
-          "q": "Outer-horn extension in $N(C)$ — for instance, given $f\\colon a \\to b$ and $h\\colon a \\to c$, can we always fill $\\Lambda^2_0$? — corresponds to which categorical property?",
+          "q": "What does the filling of the horn $\\Lambda^3_1$ in a nerve tell us?",
           "choices": [
-            "Existence of a morphism $g\\colon b \\to c$ with $h = g \\circ f$ — i.e., right-divisibility, which holds iff every morphism is invertible (so $C$ is a groupoid).",
-            "Existence of pullbacks.",
-            "The category being abelian.",
-            "Smallness of the category."
+            "Each arrow has an inverse",
+            "There is an identity for each object",
+            "Two arrows have a composite",
+            "The composition of three arrows is associative"
           ],
-          "answer": 0,
-          "explain": "$\\Lambda^2_0 \\hookrightarrow N(C)$ asks: given $f$ and $h$ sharing source $a$, is there $g$ with $h = g \\circ f$? This is right-divisibility by $f$. It holds for every $f$ iff every morphism is right-invertible, which for a small category means $C$ is a groupoid. (Symmetrically $\\Lambda^2_2$ corresponds to left-divisibility, also requiring groupoid.) Hence $N(C)$ is Kan iff $C$ is a groupoid."
+          "answer": 3,
+          "explain": "Three triangles of the tetrahedron are given, and the fourth one compares the two ways to compose.",
+          "hint": "A $3$-simplex has three arrows, one after the other."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $X=\\operatorname{Sing}(Y)$. What are the arrows of the category $h(X)$ from $x$ to $y$?",
+          "choices": [
+            "The paths from $x$ to $y$",
+            "The homotopy classes of paths from $x$ to $y$",
+            "Exactly one arrow, if a path exists",
+            "The closed paths at $x$"
+          ],
+          "answer": 1,
+          "explain": "Each triangle gives a relation between its sides, and this identifies homotopic paths. For $x=y$ we get the fundamental group.",
+          "hint": "When does a triangle with the sides $f$, a constant path and $g$ exist?"
         }
       ]
     }
