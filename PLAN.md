@@ -56,7 +56,7 @@ Open: where it is hosted once it is more than the owner's machine.
 
 **Shipped with the site** (pinned in `scripts/package.json`, copied to `vendor/` by `scripts/build-vendor.mjs`, no request leaves the site):
 
-- **JSXGraph 1.14.4** — function plots in figure modules (`js/figures/`). Its ES-module build, `vendor/jsxgraph/jsxgraphcore.mjs`: 1.03 MB, 258 KB gzipped. Loaded only by pages with a figure module (today `real-analysis`, `mobius-transformations`, `linear-algebra`, `feedback-control`, `percolation`, `online-learning`, `compressed-sensing`, `fluid-dynamics`, `proof-theory`, `transcendence`, `descriptive-set-theory`, `combinatorial-games`, `queueing-theory`, `measure-theory`, `complex-analysis`, `extreme-value-theory`, `functional-analysis`, `approximation-theory`, `partial-differential-equations`, `teichmueller-theory`, `smooth-manifolds`, `stochastic-pdes`, `differential-forms`, `conformal-field-theory`, `perfectoid-spaces`, `algebraic-number-theory`, `modular-forms`, `ordinary-differential-equations`, `elliptic-curves`, `representation-theory`, `special-functions`, `sheaf-cohomology`, `integral-transforms`, `schemes`, `electromagnetism`, `L-functions`, `linear-models`, `commutative-algebra`, `complex-dynamics`, `real-algebraic-geometry`, `elasticity`, `singularity-theory`, `operads`, `quiver-representations`, `noncommutative-geometry`, `geometry-of-numbers`, `discrete-geometry`, `linear-algebraic-groups`, `symbolic-dynamics`, `universal-algebra`, `locally-compact-groups`, `statistical-decision-theory` and `survival-analysis`); its stylesheet is not used (`css/figure.css` styles the board).
+- **JSXGraph 1.14.4** — function plots in figure modules (`js/figures/`). Its ES-module build, `vendor/jsxgraph/jsxgraphcore.mjs`: 1.03 MB, 258 KB gzipped. Loaded only by pages with a figure module (today `real-analysis`, `mobius-transformations`, `linear-algebra`, `feedback-control`, `percolation`, `online-learning`, `compressed-sensing`, `fluid-dynamics`, `proof-theory`, `transcendence`, `descriptive-set-theory`, `combinatorial-games`, `queueing-theory`, `measure-theory`, `complex-analysis`, `extreme-value-theory`, `functional-analysis`, `approximation-theory`, `partial-differential-equations`, `teichmueller-theory`, `smooth-manifolds`, `stochastic-pdes`, `differential-forms`, `conformal-field-theory`, `perfectoid-spaces`, `algebraic-number-theory`, `modular-forms`, `ordinary-differential-equations`, `elliptic-curves`, `representation-theory`, `special-functions`, `sheaf-cohomology`, `integral-transforms`, `schemes`, `electromagnetism`, `L-functions`, `linear-models`, `commutative-algebra`, `complex-dynamics`, `real-algebraic-geometry`, `elasticity`, `singularity-theory`, `operads`, `quiver-representations`, `noncommutative-geometry`, `geometry-of-numbers`, `discrete-geometry`, `linear-algebraic-groups`, `symbolic-dynamics`, `universal-algebra`, `locally-compact-groups`, `statistical-decision-theory`, `survival-analysis` and `arithmetic-dynamics`); its stylesheet is not used (`css/figure.css` styles the board).
 - **Three.js 0.187.0** — pictures in space in figure modules (`js/figures/stage.mjs`). Only the parts used, packed into one ES module, `vendor/three/three.mjs`: 578 KB, 143 KB gzipped. The package has no minified build (2.1 MB, 417 KB gzipped as published), so `build-vendor.mjs` packs it with esbuild; no code of ours goes through a bundler. Loaded only by pages with such a figure (today `mobius-transformations`).
 - **Observable Plot 0.6.19 with D3 7.9.2** — statistical plots in figure modules, through `js/figures/chart.mjs`. The plain builds, `vendor/plot/plot.umd.min.js` and `vendor/d3/d3.min.js`: 492 KB, 162 KB gzipped together. Loaded only by pages with such a chart (today `probabilistic-method`, `dirichlet-series-euler-products`, `sato-tate` and `quantum-information`). `history.html` loads D3 alone, for its timeline and globe.
 
@@ -99,7 +99,6 @@ The 2026-06-11 meta-layer audit program (defer-race fixes, validate-meta-pages g
 
 Every candidate from the 2026-06-11 catalog cross-check now has a page. The next ones come from the areas without a topic (`node scripts/stats-subjects.mjs`; `audits/subject-coverage.md`, 2026-12-30), chosen where a standard first-year or qualifying course has no page of its own. Some of these subjects appear on other pages already (the Fredholm alternative in `functional-analysis`, subshifts in `dynamical-systems`): link to those sections, do not repeat them. In this order:
 
-1. **Arithmetic dynamics** (37P).
 
 Standing notes:
 
@@ -153,7 +152,7 @@ Quiz items from PR #36 / #37 review (type-variety, hint coverage, trivia rewrite
 
 Items the user has explicitly de-prioritized. **Don't suggest these as "what next" without prompting.**
 
-- **Hard-tier quiz authoring** (1350 concepts lack hard tier).
+- **Hard-tier quiz authoring** (1359 concepts lack hard tier).
 - **Expert-tier authoring** (13 questions corpus-wide).
 
 These are real coverage gaps but not where the user wants to spend time: lowest-leverage direction; structural/architectural improvements come first.

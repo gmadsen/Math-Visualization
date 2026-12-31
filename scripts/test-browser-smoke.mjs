@@ -749,6 +749,20 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Number theory. The figure module js/figures/orbit-charts.mjs: finite orbits, a clock, canonical heights, odd and even.
+    page: 'arithmetic-dynamics.html',
+    interact: [
+      { widget: 'w-points', keys: '#w-points-a', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-clock', keys: '#w-clock-c', press: Array(7).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-jumps', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-jumps', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-height', keys: '#w-height-q', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-bits', keys: '#w-bits-x', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-points#1 met', 'goal w-clock#1 met', 'prediction w-jumps#2 correct', 'goal w-height#1 met', 'goal w-bits#1 met'],
+    quiz: 'ady-orbits',
+  },
+  {
     // Probability. The figure module js/figures/life-charts.mjs: hazards, Kaplan and Meier, Cox, a group with frail persons.
     page: 'survival-analysis.html',
     interact: [
@@ -2308,6 +2322,7 @@ const PHONE_PAGES = [
   { page: 'locally-compact-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-scale', 'q']], 'w-scale') },
   { page: 'statistical-decision-theory.html', phone: true, check: phoneWidthCheck },
   { page: 'survival-analysis.html', phone: true, check: phoneWidthCheck },
+  { page: 'arithmetic-dynamics.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
