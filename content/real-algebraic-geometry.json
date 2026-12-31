@@ -1,0 +1,339 @@
+{
+  "topic": "real-algebraic-geometry",
+  "title": "Real algebraic geometry",
+  "hero": "<section class=\"hero\">\n  <h1>Geometry with signs</h1>\n  <p class=\"sub\">Over the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> a polynomial has not only zeros but also a sign. This page counts roots, projects sets, proves inequalities with squares, and asks how many ovals a curve can have.</p>\n</section>",
+  "sections": [
+    {
+      "id": "roots",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"roots\">\n<h2>1. How many real roots?</h2>\n<p>Over the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>, counting is easy: a polynomial of degree $d$ has $d$ roots, if we count each root as often as it occurs. Over the real numbers the answer depends on the coefficients. The equation $x^2+1=0$ has no real root, and $x^2-1=0$ has two. This page is about what remains of algebraic geometry when only real solutions count, and about the tool that replaces what is lost: the sign.</p>\n<p>Can we count the real roots of $P$ without computing them? Jacques Charles François Sturm found a way in 1829. Start with $P_0=P$ and $P_1=P'$. Then divide with remainder, again and again, and each time turn the sign of the remainder:</p>\n$$P_{k+1}=-\\bigl(\\text{remainder of }P_{k-1}\\text{ divided by }P_k\\bigr).$$\n<p>Stop at the last polynomial that is not $0$. This list is <strong>Sturm’s chain</strong>. For a real number $x$, let $V(x)$ be the number of sign changes in the list $P_0(x),P_1(x),\\dots$, where zeros are left out.</p>\n<div class=\"note\"><strong>Theorem</strong> (Sturm). Let $a\\lt b$, and let neither $a$ nor $b$ be a multiple root of $P$. Then $P$ has exactly $V(a)-V(b)$ different roots in the interval $(a,b]$.</div>\n<p>Try it with $P=x^3-3x+1$. The chain is $P$, $3x^2-3$, $2x-1$, $\\tfrac94$. In the figure, $P$ is blue, $P'$ is green, and $2x-1$ is violet. The constant $\\tfrac94$ is always positive and is not drawn.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "real-charts",
+          "params": {
+            "widgetId": "w-sturm",
+            "mode": "sturm",
+            "title": "Counting by signs",
+            "hint": "move the ends a and b of the interval, on the axis or with the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Why does it work? The number $V(x)$ can change only where some member of the chain is $0$. If a member in the middle is $0$ at $x$, then its two neighbours have opposite signs there, since $P_{k-1}=Q\\,P_k-P_{k+1}$. So this triple has one change before, at and after $x$. Only at a root of $P$ itself something happens. Before a simple root, $P$ and $P'$ have opposite signs, and after it they have the same sign. One change is lost.</p>\n<p>For the whole line, look at the signs of the leading terms at $-\\infty$ and at $+\\infty$. So the number of real roots can be read off from the <em>signs of a few expressions in the coefficients</em>. This remark will carry us far.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#polyrings\">Polynomial rings and irreducibility</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./real-algebraic-geometry.html#squares\">Real algebraic geometry</a> · Nonnegative polynomials and sums of squares</div>\n    <div><a href=\"./real-algebraic-geometry.html#sets\">Real algebraic geometry</a> · Semialgebraic sets and their projections</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-roots",
+          "html": "<div class=\"quiz\" data-concept=\"rag-roots\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sets",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sets\">\n<h2>2. Sets given by signs</h2>\n<p>Look at the solutions of polynomial equations in $\\mathbb R^n$, for example the circle $x^2+y^2=1$. Now project the circle onto the $x$-axis. We get the interval $[-1,1]$. It is not given by equations: a polynomial in one variable that vanishes on an interval is $0$. But it is given by an inequality, $1-x^2\\ge0$. So we should allow inequalities from the start.</p>\n<div class=\"note\"><strong>Definition.</strong> A subset of $\\mathbb R^n$ is <strong>semialgebraic</strong> if it can be described by finitely many conditions $P=0$ and $Q>0$ with polynomials $P,Q$, joined by “and”, “or” and “not”.</div>\n<p>On the line these sets are simple. A polynomial has finitely many roots, and its sign is constant between them. So a semialgebraic subset of $\\mathbb R$ is a finite union of points and intervals. The set of integers is not semialgebraic, and neither is the graph of the sine, because it meets the $x$-axis in infinitely many single points.</p>\n<p>Unions, intersections and complements of semialgebraic sets are semialgebraic by definition. The surprise is that shadows are too.</p>\n<div class=\"note\"><strong>Theorem</strong> (Tarski, Seidenberg). If $S\\subset\\mathbb R^{n+1}$ is semialgebraic, then so is its projection to $\\mathbb R^n$.</div>\n<p>The idea is in section 1. A point $x$ belongs to the projection exactly if some real $y$ satisfies the conditions with this $x$. This is a question about roots of polynomials in $y$, whose coefficients depend on $x$, and about signs between the roots. Sturm’s method, extended to several polynomials, answers it by the signs of finitely many polynomials in $x$.</p>\n<p>Many things follow at once:</p>\n<ul>\n<li>The image of a semialgebraic set under a polynomial map is semialgebraic, because it is a projection of the graph.</li>\n<li>The closure and the interior of a semialgebraic set are semialgebraic.</li>\n<li>If a function has a semialgebraic graph, then so has its derivative, where it exists.</li>\n<li>A semialgebraic set has finitely many connected components, and each of them is semialgebraic.</li>\n</ul>\n<p>Over the complex numbers the matching statement is Chevalley’s theorem on <a href=\"./morphisms-fiber-products.html\">images of morphisms</a>. There only $=$ and $\\ne$ are needed.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-sets",
+          "html": "<div class=\"quiz\" data-concept=\"rag-sets\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./real-algebraic-geometry.html#decision\">Real algebraic geometry</a> · Deciding statements about real numbers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"decision\">\n<h2>3. A machine for true and false</h2>\n<p>To project means to remove a quantifier. The statement “there is a real $x$ with $x^2+bx+c=0$” speaks about $b$ and $c$ only, and we know how to say it without $x$: $b^2-4c\\ge0$. The theorem of section 2 says that this is always possible.</p>\n<div class=\"note\"><strong>Theorem</strong> (Tarski). Every statement that is built from polynomial equations and inequalities over $\\mathbb R$ with “and”, “or”, “not”, “there is a real $x$” and “for all real $x$” is equivalent to one without quantifiers. There is a method that finds it.</div>\n<p>Here is the next case. When does $x^3+px+q$ have three different real roots? The answer is $4p^3+27q^2\\lt0$. On the right this is the blue region. Its border has a <strong>cusp</strong> at the point $(0,0)$, where all three roots become equal.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "real-charts",
+          "params": {
+            "widgetId": "w-cusp",
+            "mode": "cusp",
+            "title": "Three roots or one",
+            "hint": "drag the yellow point in the plane of p and q, or use the sliders; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>If a statement has no free variables, the method ends with something like $0\\lt1$ or $1\\lt0$. So a machine can decide whether it is true. Most questions of school geometry can be written with coordinates, and so they are of this kind. Compare this with the integers: there no method can decide even whether a polynomial equation <a href=\"./first-order-logic-and-completeness.html#decidable\">has a solution</a>.</p>\n<p>The price is time. If a statement has $n$ variables and the quantifiers change often between “there is” and “for all”, every such method needs in the worst case a time of the form $2^{2^{cn}}$. George Collins found in 1975 a method that can be used in practice for few variables. It cuts the space into cells on which all the polynomials involved have constant signs.</p>\n<p>Tarski’s proof uses only a few properties of $\\mathbb R$. A field with an order is called <strong>real closed</strong> if every positive element has a square root and every polynomial of odd degree has a root. The real numbers are an example. So are the real algebraic numbers. A larger example is the field of real <em>Puiseux series</em>, that is, of power series in $t^{1/k}$ for some $k$, starting at any exponent, where $t$ is positive but smaller than every positive real number.</p>\n<div class=\"note\"><strong>Transfer.</strong> A statement of the kind above, with coefficients in $\\mathbb Q$, is true in one real closed field exactly if it is true in all of them.</div>\n<p>So one may prove a statement about $\\mathbb R$ in a field with infinitely small numbers, or the other way round. Section 5 shows how strong this is.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#decidable\">Decidable theories and quantifier elimination</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./real-algebraic-geometry.html#hilbert17\">Real algebraic geometry</a> · Hilbert’s seventeenth problem</div>\n    <div><a href=\"./real-algebraic-geometry.html#tame\">Real algebraic geometry</a> · O-minimal geometry</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-decision",
+          "html": "<div class=\"quiz\" data-concept=\"rag-decision\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "squares",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"squares\">\n<h2>4. Positive polynomials and sums of squares</h2>\n<p>How can we show that a polynomial $P$ is nowhere negative? The best proof is one that everybody can check: write it as a sum of squares. For example,</p>\n$$x^2-2xy+2y^2-2y+1=(x-y)^2+(y-1)^2.$$\n<p>Does every polynomial with $P\\ge0$ have such a form? In one variable, yes. Its real roots have even multiplicity, and the other roots come in pairs $z,\\bar z$. So up to a positive number, $P=Q\\,\\bar Q$ with $Q=A+iB$, where $A$ and $B$ have real coefficients. Hence $P=A^2+B^2$: two squares are enough.</p>\n<p>In 1888 David Hilbert found out exactly when this works.</p>\n<div class=\"note\"><strong>Theorem</strong> (Hilbert). Every polynomial of degree $d$ in $n$ variables that is nowhere negative is a sum of squares of polynomials exactly in these cases: $n=1$; $d=2$; or $n=2$ and $d=4$. (Here $d$ is even, as it must be.)</div>\n<p>Hilbert did not write down a counterexample for the other cases. The first simple one came almost eighty years later, in 1967. It is due to Theodore Motzkin:</p>\n$$M=x^4y^2+x^2y^4-3x^2y^2+1.$$\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-motzkin",
+            "title": "Never negative, and not a sum of squares",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "Never negative",
+                "body": "Take the three numbers $x^4y^2$, $x^2y^4$ and $1$. None is negative, and their product is $x^6y^6$. The arithmetic mean is at least the geometric mean, so $\\tfrac13(x^4y^2+x^2y^4+1)\\ge x^2y^2$. This says $M\\ge0$. The picture shows each term $x^iy^j$ of $M$ as the point $(i,j)$. The pink one has the coefficient $-3$.",
+                "svgInner": "<circle cx=\"30\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><path d=\"M30,102L110,62L70,22Z\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"102\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"110\" cy=\"62\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"22\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"62\" r=\"5\" fill=\"var(--pink)\"/><text x=\"70\" y=\"14\" font-size=\"14\" text-anchor=\"middle\">M</text>"
+              },
+              {
+                "title": "Suppose it is a sum",
+                "body": "Suppose $M=f_1^2+f_2^2+\\dots+f_r^2$. The terms of highest degree of the squares cannot cancel, so each $f_k$ has degree at most $3$. The picture on the right shows the terms that are possible now.",
+                "svgInner": "<circle cx=\"30\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><path d=\"M30,102L110,62L70,22Z\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"102\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"110\" cy=\"62\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"22\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"62\" r=\"5\" fill=\"var(--pink)\"/><text x=\"70\" y=\"14\" font-size=\"14\" text-anchor=\"middle\">M</text><circle cx=\"215\" cy=\"102\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"215\" cy=\"82\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"215\" cy=\"62\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"215\" cy=\"42\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"235\" cy=\"102\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"235\" cy=\"82\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"235\" cy=\"62\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"255\" cy=\"102\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"255\" cy=\"82\" r=\"5\" fill=\"var(--violet)\"/><circle cx=\"275\" cy=\"102\" r=\"5\" fill=\"var(--violet)\"/><text x=\"245\" y=\"14\" font-size=\"14\" text-anchor=\"middle\">each f</text>",
+                "ask": {
+                  "prompt": "Why can the highest terms of the squares not cancel?",
+                  "options": [
+                    "Their coefficients are integers.",
+                    "The degrees of the $f_k$ are all different.",
+                    "They are squares, and a sum of squares is $0$ only if each of them is."
+                  ],
+                  "answer": 2,
+                  "why": "This is where the real numbers matter. Over $\\mathbb C$ we have $1^2+i^2=0$."
+                }
+              },
+              {
+                "title": "Remove what cannot be there",
+                "body": "$M$ has no $x^6$, so no $f_k$ contains $x^3$. Now $x^4$ could only come from the square of $x^2$. $M$ has no $x^4$, so no $f_k$ contains $x^2$. In the same way $x$ goes, and all powers of $y$. The terms $1$, $xy$, $x^2y$ and $xy^2$ remain.",
+                "svgInner": "<circle cx=\"30\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><path d=\"M30,102L110,62L70,22Z\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"102\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"110\" cy=\"62\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"22\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"62\" r=\"5\" fill=\"var(--pink)\"/><text x=\"70\" y=\"14\" font-size=\"14\" text-anchor=\"middle\">M</text><circle cx=\"215\" cy=\"102\" r=\"5\" fill=\"var(--green)\"/><circle cx=\"215\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"215\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"215\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"235\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"235\" cy=\"82\" r=\"5\" fill=\"var(--green)\"/><circle cx=\"235\" cy=\"62\" r=\"5\" fill=\"var(--green)\"/><circle cx=\"255\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"255\" cy=\"82\" r=\"5\" fill=\"var(--green)\"/><circle cx=\"275\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><text x=\"245\" y=\"14\" font-size=\"14\" text-anchor=\"middle\">each f</text>",
+                "ask": {
+                  "prompt": "$M$ contains no $x^6$. What follows for the $f_k$?",
+                  "options": [
+                    "Their terms with $x^3$ cancel each other.",
+                    "None of them contains $x^3$.",
+                    "One of them is $0$."
+                  ],
+                  "answer": 1,
+                  "why": "The coefficient of $x^6$ in $M$ is the sum of the squares of the coefficients of $x^3$."
+                }
+              },
+              {
+                "title": "Look at one coefficient",
+                "body": "From the terms that remain, the product $x^2y^2$ arises only as $xy\\cdot xy$. So its coefficient in the sum is a sum of squares, and it is not negative. But in $M$ it is $-3$. This is a contradiction.",
+                "svgInner": "<circle cx=\"30\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"30\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"50\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"70\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"90\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"110\" cy=\"22\" r=\"1.6\" fill=\"var(--mute)\"/><path d=\"M30,102L110,62L70,22Z\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"1.5\"/><circle cx=\"30\" cy=\"102\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"110\" cy=\"62\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"22\" r=\"5\" fill=\"var(--blue)\"/><circle cx=\"70\" cy=\"62\" r=\"5\" fill=\"var(--pink)\"/><text x=\"70\" y=\"14\" font-size=\"14\" text-anchor=\"middle\">M</text><circle cx=\"215\" cy=\"102\" r=\"5\" fill=\"var(--green)\"/><circle cx=\"215\" cy=\"82\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"215\" cy=\"62\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"215\" cy=\"42\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"235\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"235\" cy=\"82\" r=\"5\" fill=\"var(--green)\"/><circle cx=\"235\" cy=\"62\" r=\"5\" fill=\"var(--green)\"/><circle cx=\"255\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><circle cx=\"255\" cy=\"82\" r=\"5\" fill=\"var(--green)\"/><circle cx=\"275\" cy=\"102\" r=\"1.6\" fill=\"var(--mute)\"/><text x=\"245\" y=\"14\" font-size=\"14\" text-anchor=\"middle\">each f</text><circle cx=\"235\" cy=\"82\" r=\"9\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/><circle cx=\"70\" cy=\"62\" r=\"9\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.5\"/>",
+                "ask": {
+                  "prompt": "Which products of the remaining terms give $x^2y^2$?",
+                  "options": [
+                    "only $xy\\cdot xy$",
+                    "$xy\\cdot xy$ and $1\\cdot x^2y$",
+                    "$x^2y\\cdot xy^2$"
+                  ],
+                  "answer": 0,
+                  "why": "$1\\cdot x^2y^2$ would be another way, but $x^2y^2$ has degree $4$ and is in no $f_k$."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-motzkin"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Is $M$ a rare exception? No. Fix an even degree $d\\ge4$ and let the number $n$ of variables grow. Grigoriy Blekherman showed in 2006 that then the sums of squares are only a vanishing part of all polynomials that are nowhere negative. Yet for small $n$ and $d$, which occur in practice, sums of squares work surprisingly often.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-squares",
+          "html": "<div class=\"quiz\" data-concept=\"rag-squares\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./real-algebraic-geometry.html#hilbert17\">Real algebraic geometry</a> · Hilbert’s seventeenth problem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "hilbert17",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"hilbert17\">\n<h2>5. Hilbert’s seventeenth problem</h2>\n<p>In 1900 Hilbert asked the next question. If squares of polynomials are not enough, are squares of <em>fractions</em> of polynomials enough? For the polynomial $M$ they are:</p>\n$$M=\\frac{x^2y^2\\,(x^2+y^2+1)\\,(x^2+y^2-2)^2+(x^2-y^2)^2}{(x^2+y^2)^2}.$$\n<p>If we multiply out $x^2+y^2+1$, this is a sum of four squares of fractions. So $M\\ge0$ can be seen from squares after all.</p>\n<div class=\"note\"><strong>Theorem</strong> (Artin, 1927). If a polynomial $P$ with real coefficients is nowhere negative on $\\mathbb R^n$, it is a sum of squares of fractions of polynomials with real coefficients.</div>\n<p>The proof is one of the finest uses of the ideas of this page. It has three steps.</p>\n<ol>\n<li>Let $K=\\mathbb R(x_1,\\dots,x_n)$ be the field of all fractions, and suppose that $P$ is <em>not</em> a sum of squares in $K$. Artin and Schreier had shown: in a field in which $-1$ is not a sum of squares, an element that is not a sum of squares is negative in at least one <strong>order</strong> of the field. So $K$ has an order with $P\\lt0$.</li>\n<li>Every field with an order lies in a real closed field $L$ whose order continues the given one. In $L$ the statement “there are $a_1,\\dots,a_n$ with $P(a_1,\\dots,a_n)\\lt0$” is true. Just take $a_i=x_i$, the variables themselves!</li>\n<li>By the transfer of section 3, which also holds for coefficients in $\\mathbb R$ if $L$ contains $\\mathbb R$, the statement is true in $\\mathbb R$. So $P$ has a negative value, against the assumption.</li>\n</ol>\n<p>How many squares are needed? Albrecht Pfister showed in 1967 that $2^n$ are always enough, whatever the degree is. For $n=2$ these are $4$ squares, and for $M$ fewer than four do not suffice. For $n\\ge3$ nobody knows whether $2^n$ is the best number.</p>\n<p>The proof does not say how to find the fractions. Later ones do, but the known bounds for their degrees are enormous.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-hilbert17",
+          "html": "<div class=\"quiz\" data-concept=\"rag-hilbert17\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./real-algebraic-geometry.html#certificates\">Real algebraic geometry</a> · The Positivstellensatz</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "certificates",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"certificates\">\n<h2>6. Proofs that there is no solution</h2>\n<p>Over $\\mathbb C$ there is a perfect proof that a system of equations $f_1=\\dots=f_r=0$ has no solution. By Hilbert’s <a href=\"./commutative-algebra.html#zariski\">Nullstellensatz</a> one can write $1=h_1f_1+\\dots+h_rf_r$. If all $f_i$ were $0$ at a point, this would say $1=0$.</p>\n<p>Over $\\mathbb R$ this fails: $x^2+1=0$ has no real solution, but $1$ is not a multiple of $x^2+1$. What we can write is $-1=x^2-(x^2+1)$: modulo $x^2+1$, the number $-1$ is a square. This is the right idea, and it works with inequalities as well.</p>\n<div class=\"note\"><strong>Positivstellensatz</strong> (Krivine 1964, Stengle 1974). The system\n$$f_1=0,\\dots,f_r=0,\\quad g_1\\ge0,\\dots,g_s\\ge0$$\nhas no solution in $\\mathbb R^n$ exactly if there is an identity\n$$-1=\\sum_i h_if_i+\\sum_{I}\\sigma_I\\,g_I.$$\nHere the $h_i$ are polynomials, $I$ runs through the subsets of $\\{1,\\dots,s\\}$, $g_I$ is the product of the $g_i$ with $i\\in I$ (and $g_\\varnothing=1$), and each $\\sigma_I$ is a sum of squares of polynomials.</div>\n<p>One direction is clear: at a solution the right side would be at least $0$. The other direction is proved as in section 5, with orders and transfer.</p>\n<p><strong>Example.</strong> The system $x\\ge0$, $-x-1\\ge0$ has no solution, and $-1=1\\cdot x+1\\cdot(-x-1)$ proves it. If all functions are linear, constants are enough for the $\\sigma_I$, and products are not needed. This is the lemma of Farkas, the basis of linear optimization.</p>\n<p>Often one wants more: a polynomial $P$ is positive on the set $S=\\{g_1\\ge0,\\dots,g_s\\ge0\\}$, and we want to write it with the $g_i$ and without fractions. If $S$ is bounded, this is possible.</p>\n<div class=\"note\"><strong>Theorem</strong> (Schmüdgen 1991, Putinar 1993). Let $S$ be bounded and $P>0$ on $S$. Then $P=\\sum_I\\sigma_I\\,g_I$ with sums of squares $\\sigma_I$. If one of the $g_i$ is $N-x_1^2-\\dots-x_n^2$ for some number $N$, the products are not needed:\n$$P=\\sigma_0+\\sigma_1g_1+\\dots+\\sigma_sg_s.$$</div>\n<p>“Positive” cannot be replaced by “not negative”. Take $g=(1-x^2)^3$ on the line. Then $S=[-1,1]$, and $P=1-x^2$ is not negative on $S$. Suppose $1-x^2=\\sigma_0+\\sigma_1(1-x^2)^3$. At $x=1$ this gives $\\sigma_0(1)=0$, and a sum of squares with a root there is divisible by $(x-1)^2$. So the right side has at least a double root at $1$, and the left side has a simple one.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./commutative-algebra.html#zariski\">Spec and Zariski topology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./real-algebraic-geometry.html#optimization\">Real algebraic geometry</a> · Minima by sums of squares</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-certificates",
+          "html": "<div class=\"quiz\" data-concept=\"rag-certificates\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "optimization",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"optimization\">\n<h2>7. Let the computer find the squares</h2>\n<p>How does one find a sum of squares? Take a polynomial of degree $4$ in one variable, and write the powers as a vector $v=(1,x,x^2)$. Then $P$ is a sum of squares exactly if there is a symmetric matrix $G$ with</p>\n$$P=v^{\\mathsf T}G\\,v,\\qquad G\\text{ has no negative eigenvalue}.$$\n<p>Indeed, such a $G$ can be written as $B^{\\mathsf T}B$, and then $P$ is the sum of the squares of the entries of $Bv$. The matrix is not unique, because $x\\cdot x=1\\cdot x^2$. So there is a free number in $G$. To search for a matrix without negative eigenvalues that satisfies linear conditions is <a href=\"./convex-optimization.html#conic-sdp\">semidefinite programming</a>, and computers do this fast.</p>\n<p>So we can find the smallest value of a polynomial: look for the largest $m$ for which $P-m$ is a sum of squares. Take $P=x^4-2x^2+2x+4$. For each $t>1$ one can check that</p>\n$$P-m=(x^2-t)^2+(2t-2)\\Bigl(x+\\frac1{2t-2}\\Bigr)^2+\\Bigl(4-t^2-\\frac1{2t-2}-m\\Bigr).$$\n<p>If the last bracket is not negative, this proves $P\\ge m$. On the left you see $P$ and the height $m$. On the right are $t$ and $m$. In the blue region the proof works. The dashed green line is the true smallest value of $P$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "real-charts",
+          "params": {
+            "widgetId": "w-bound",
+            "mode": "bound",
+            "title": "Bounds that prove themselves",
+            "hint": "drag the yellow point, or use the sliders, and look for the best bound; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The top of the blue region touches the green line. This is no accident: in one variable every polynomial that is nowhere negative is a sum of squares, so the best bound is the exact minimum.</p>\n<p>With more variables, or with conditions $g_i\\ge0$, the number that one gets may be too small. Then allow more: look for $P-m=\\sigma_0+\\sum_i\\sigma_ig_i$, where all terms have degree at most $2k$. This is again a semidefinite program for each $k$. Its value can only grow with $k$, and it never exceeds the true minimum. If one of the conditions is $N-x_1^2-\\dots-x_n^2\\ge0$, Putinar’s theorem shows that the values converge to the minimum. Jean Bernard Lasserre and Pablo Parrilo introduced this method around 2000. It is used to prove that <a href=\"./feedback-control.html\">control systems</a> are stable, to bound the solutions of hard <a href=\"./combinatorial-optimization.html\">combinatorial problems</a>, and in quantum information.</p>\n<p>There is a second way to see it. Instead of a point $x$, look for a probability measure $\\mu$ on $S$ that makes the mean value of $P$ small. Its moments $\\int x^k\\,d\\mu$ satisfy conditions of the same kind: the matrices formed from them have no negative eigenvalue. So sums of squares and moments are <a href=\"./convex-optimization.html#lagrangian-duality\">dual</a> to each other.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#conic-sdp\">Conic programming: LP, QP, SOCP, SDP</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-optimization",
+          "html": "<div class=\"quiz\" data-concept=\"rag-optimization\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "ovals",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"ovals\">\n<h2>8. The ovals of a curve</h2>\n<p>What can a real algebraic set look like? Take a smooth curve of degree $d$ in the real <a href=\"./projective-plane.html\">projective plane</a>. It consists of closed loops. A loop is called an <strong>oval</strong> if it cuts the plane into a disc and a rest. If $d$ is even, all loops are ovals. If $d$ is odd, exactly one is not.</p>\n<div class=\"note\"><strong>Theorem</strong> (Harnack, 1876). A smooth curve of degree $d$ in the real projective plane has at most $\\tfrac{(d-1)(d-2)}2+1$ loops. For every $d$ there is a curve that has so many.</div>\n<p>For $d=4$ these are $4$. To build examples, start with two ellipses that cross in four points. Their equations, multiplied, give a curve of degree $4$ with four crossings. Change the right side a little, and each crossing opens in one of two ways. The figure shows</p>\n$$(x^2+4y^2-4)(4x^2+y^2-4)=e+d\\,x.$$\n<p>The two ellipses are dashed.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "real-charts",
+          "params": {
+            "widgetId": "w-ovals",
+            "mode": "ovals",
+            "title": "Ovals from two ellipses",
+            "hint": "change the level and the slope of the right side, and count the ovals; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The number $\\tfrac{(d-1)(d-2)}2$ is the genus $g$ of the complex curve. Its complex points form a surface with $g$ holes, and complex conjugation is a reflection of this surface. The real points are what stays fixed. Felix Klein saw Harnack’s theorem in this way: on a surface of genus $g$, at most $g$ disjoint loops can be cut without falling into two pieces, and the fixed loops of a reflection cut it into at most two pieces. So there are at most $g+1$ of them.</p>\n<p>The next question is how the ovals lie. In 1900 Hilbert made it the first part of his sixteenth problem. For $d=6$ there can be $11$ ovals. Hilbert knew two arrangements with $11$: one oval contains others, and there are $1$ inside and $9$ outside of it, or $9$ inside and $1$ outside. He suspected that there is no other. In 1969 Dmitry Gudkov found the third one, with $5$ inside and $5$ outside, and showed that the list is then complete.</p>\n<p>The numbers $1,5,9$ differ by $4$. This is a law. Call an oval even if it lies inside of an even number of others, and odd otherwise. Let $p$ and $n$ be the numbers of even and odd ovals. If a curve of degree $d=2k$ has as many ovals as possible, then</p>\n$$p-n\\equiv k^2\\pmod 8.$$\n<p>Gudkov guessed this rule, and Vladimir Rokhlin proved it in 1972 with the topology of four-dimensional manifolds. For the three curves of degree $6$ the numbers $p-n$ are $10-1$, $6-5$ and $2-9$, and each leaves the remainder $1$ when divided by $8$, as $3^2$ does.</p>\n<p>Oleg Viro solved the case $d=7$ around 1980. He glued curves together from simple pieces, a method that later became part of <a href=\"./tropical-geometry.html\">tropical geometry</a>. For $d=8$ the list is still not complete.</p>\n<p>In higher dimensions there are bounds of the same kind. A set in $\\mathbb R^n$ given by polynomial equations of degree at most $d$ has at most $d\\,(2d-1)^{n-1}$ connected components, however many equations there are. Oleinik, Petrovsky, Thom and Milnor proved such bounds, for the higher <a href=\"./algebraic-topology.html\">Betti numbers</a> as well.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bezout.html#statement\">Bézout theorem</a></li>\n    <li><a href=\"./projective-plane.html#defn\">Projective points and lines</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-ovals",
+          "html": "<div class=\"quiz\" data-concept=\"rag-ovals\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "tame",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"tame\">\n<h2>9. Tame geometry</h2>\n<p>Semialgebraic sets cannot do anything wild. They have finitely many connected pieces. A bounded one can be cut into finitely many bent simplices: points, segments, triangles, tetrahedra and so on. Which larger families of sets are as well behaved? The answer is a definition that asks for very little.</p>\n<div class=\"note\"><strong>Definition.</strong> Take a family of subsets of $\\mathbb R,\\mathbb R^2,\\mathbb R^3,\\dots$ that contains all semialgebraic sets and is closed under unions, intersections, complements, products and projections. It is <strong>o-minimal</strong> if every set in it that lies in $\\mathbb R$ is a finite union of points and intervals.</div>\n<p>The condition speaks only about the line. But it controls all dimensions. For every function $f:\\mathbb R\\to\\mathbb R$ whose graph is in the family, the line can be cut into finitely many intervals on which $f$ is continuous and either constant or strictly monotone. In every dimension the sets of the family are finite unions of <strong>cells</strong>, that is, of simple pieces lying above each other. Each of them has finitely many components.</p>\n<p>The semialgebraic sets themselves are o-minimal, by Tarski’s theorem. A family that contains the graph of the sine on all of $\\mathbb R$ is not, since the set $\\pi\\mathbb Z$ would be in it. But there are large examples:</p>\n<ul>\n<li>all sets that can be described with polynomials and the function $e^x$ (Alex Wilkie, 1996),</li>\n<li>all sets that can be described with polynomials and analytic functions on closed boxes, for example the sine on $[0,1]$ (from work of Gabrielov, 1968),</li>\n<li>both together (van den Dries and Miller, 1994).</li>\n</ul>\n<p>This has consequences far away from geometry. Let a set in $\\mathbb R^n$ belong to an o-minimal family, and remove from it all connected semialgebraic pieces of positive dimension. Pila and Wilkie showed in 2006 that very few points with rational coordinates remain: for every $\\varepsilon>0$ there are at most $c\\,T^\\varepsilon$ whose numerators and denominators are at most $T$. This count became a main tool for conjectures about special points in <a href=\"./heights-arithmetic-geometry.html#bogomolov\">arithmetic geometry</a>.</p>\n<h3>What is not known</h3>\n<ul>\n<li>Is there a method that decides all statements about $\\mathbb R$ with $+$, $\\cdot$, $\\lt$ and $e^x$? Tarski asked this. Macintyre and Wilkie showed that there is one if a famous conjecture on <a href=\"./transcendence.html\">transcendental numbers</a>, that of Schanuel, is true.</li>\n<li>The second part of Hilbert’s sixteenth problem is about the differential equations $x'=P(x,y)$, $y'=Q(x,y)$ with polynomials of degree at most $d$. Is there a bound, depending only on $d$, for the number of <a href=\"./dynamical-systems.html#limit-cycles\">limit cycles</a>? Each single system has only finitely many, as Écalle and Ilyashenko showed around 1991. In 2026 proofs were announced that a common bound exists. They were written with AI systems, and some of the statements were checked by a computer in the language Lean. As of 31 December 2026 we know of no published review by an independent expert, so here we do not count the question as settled.</li>\n</ul>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "rag-tame",
+          "html": "<div class=\"quiz\" data-concept=\"rag-tame\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

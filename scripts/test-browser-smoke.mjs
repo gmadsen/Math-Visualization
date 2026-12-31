@@ -749,6 +749,21 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Algebraic geometry. The figure module js/figures/real-charts.mjs: Sturm's chain, the roots of a cubic, bounds by squares, ovals of a quartic.
+    page: 'real-algebraic-geometry.html',
+    interact: [
+      { widget: 'w-sturm', keys: '#w-sturm-b', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-cusp', keys: '#w-cusp-p', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-motzkin', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-motzkin', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-bound', keys: '#w-bound-t', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-bound', keys: '#w-bound-m', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-ovals', keys: '#w-ovals-e', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-sturm#1 met', 'goal w-cusp#1 met', 'prediction w-motzkin#2 correct', 'goal w-bound#1 met', 'goal w-ovals#1 met'],
+    quiz: 'rag-roots',
+  },
+  {
     // Analysis. The figure module js/figures/julia-charts.mjs: an orbit near a fixed point, the Mandelbrot set beside a filled Julia set, Newton's method.
     page: 'complex-dynamics.html',
     interact: [
@@ -2064,6 +2079,7 @@ const PHONE_PAGES = [
   { page: 'linear-models.html', phone: true, check: phoneWidthCheck },
   { page: 'permutation-groups.html', phone: true, check: phoneWidthCheck },
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
+  { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.
