@@ -83,7 +83,7 @@ export const FIGURES = {
       fig.press('de-b', (/** @type {string} */ v) => { note = ''; if (v === 'back') { if (p.length > from.length) p = p.slice(0, -1); else note = 'the blue bits stay'; } else if (p.length < 9) p += v; else note = 'there are only nine boxes here'; change(); });
       function draw() {
         fig.clear(); bits(P, p, 9, from.length, 1.2, 0.78);
-        SETS.forEach((D, i) => { const on = D.has(p), y = 0.2 - 0.72 * i, c = on ? 'green' : 'mute'; P.path(corners(-3.45, y - 0.3, 6.9, 0.6), { close: 1, stroke: paint(on ? 'green' : 'line'), 'stroke-width': on ? 2.5 : 1.2, fill: on ? wash('green', 12) : 'none' }); P.text([-3.25, y], `D${'₁₂₃'[i]}: ${D.s}`, { 'text-anchor': 'start', 'font-size': 14, ...THICK, ...(on ? onWash('green') : mid('ink')) }, 0, 5); P.text([2.75, y], on ? 'yes' : 'not yet', { 'font-size': 14, ...THICK, ...(on ? onWash('green') : mid(c)) }, 0, 5); });
+        SETS.forEach((D, i) => { const on = D.has(p), y = 0.2 - 0.72 * i, c = on ? 'green' : 'mute'; P.path(corners(-3.45, y - 0.3, 6.9, 0.6), { close: 1, stroke: paint(on ? 'green' : 'line'), 'stroke-width': on ? 2.5 : 1.2, fill: on ? wash('green', 12) : 'none' }); P.text([-3.25, y], `D${'₁₂₃'[i]}: ${D.s}`, { 'text-anchor': 'start', 'font-size': 14, ...THICK, ...(on ? onWash('green') : mid('ink')) }, 0, 5); P.text([3.25, y], on ? 'yes' : 'not yet', { 'text-anchor': 'end', 'font-size': 14, ...THICK, ...(on ? onWash('green') : mid(c)) }, 0, 5); });
         fig.write(290, 330, `the condition: ${p}`, { ...THICK, ...mid('yellow') }); fig.write(290, 360, note || `${many(p.length - from.length, 'new bit')}`, mid('mute'));
       }
       const setup = (/** @type {string} */ s) => () => { from = s; p = s; note = ''; }, start = (/** @type {string} */ s) => from === s && p.startsWith(s), now = (/** @type {number[]} */ I) => `the condition is not in ${I.filter((i) => !SETS[i].has(p)).map((i) => `$D_${i + 1}$`).join(' and not in ')}.`;
@@ -179,7 +179,7 @@ export const FIGURES = {
   // Several new sequences at once.
   rows: {
     height: 400,
-    desc: 'A table with three rows for three new sequences and five columns for the places 0 to 4. Each cell is empty, 0 or 1. Below it, for each pair of rows, whether the condition separates them.',
+    desc: 'A table with three rows for three new sequences and five columns for the places 0 to 4. Each cell is empty, 0 or 1. Below it stands each pair of rows, with a question mark as long as the condition does not separate them.',
     draw(fig) {
       const P = fig.plane(290, 148, 74, 3.65, 1.95, true), R = ['α', 'β', 'γ'], none = () => R.map(() => /** @type {(number | null)[]} */ (Array(5).fill(null))); let g = none(); g[0][1] = 1;
       const change = () => { goals.update(); draw(); }, count = () => g.flat().filter((x) => x !== null).length, PAIRS = /** @type {Pt[]} */ ([[0, 1], [0, 2], [1, 2]]);
@@ -187,7 +187,7 @@ export const FIGURES = {
         fig.clear(); const x = (/** @type {number} */ c) => -1.7 + 1.05 * c, y = (/** @type {number} */ r) => 0.95 - 0.8 * r;
         for (let c = 0; c < 5; c++) P.text([x(c), 1.62], String(c), { 'font-size': 14, ...mid('mute') }, 0, 5);
         R.forEach((s, r) => { P.text([-2.9, y(r)], `row ${s}`, { ...THICK, 'font-size': 15 }, 0, 5); g[r].forEach((v, c) => { const on = v !== null, box = corners(x(c) - 0.48, y(r) - 0.35, 0.96, 0.7); P.path(box, { close: 1, stroke: paint(on ? 'yellow' : 'line'), 'stroke-width': on ? 2.5 : 1.2, fill: on ? wash('yellow', 18) : 'var(--inset)' }); if (on) P.text([x(c), y(r)], String(v), { ...THICK, 'font-size': 18, ...onWash('yellow') }, 0, 6); P.tap(`c${r}${c}`, `row ${s}, place ${c}: ${on ? v : 'empty'}`, on, box, () => { g = g.map((q, i) => q.map((w, j) => (i === r && j === c ? (w === null ? 0 : w === 0 ? 1 : null) : w))); change(); }); }); });
-        PAIRS.forEach(([i, j], k) => { const on = apart(g, i, j); P.text([(k - 1) * 2.3, -1.55], on ? `${R[i]} ≠ ${R[j]}` : `${R[i]}, ${R[j]}: not yet`, { 'font-size': 14, ...THICK, ...mid(on ? 'green' : 'mute') }, 0, 5); });
+        PAIRS.forEach(([i, j], k) => { const on = apart(g, i, j); P.text([(k - 1) * 2.3, -1.55], `${R[i]} ≠ ${R[j]}${on ? '' : ' ?'}`, { 'font-size': 14, ...THICK, ...mid(on ? 'green' : 'mute') }, 0, 5); });
         const n = PAIRS.filter(([i, j]) => apart(g, i, j)).length; fig.write(290, 330, `${many(count(), 'cell')} filled`, { ...THICK, ...mid('yellow') }); fig.write(290, 358, `${many(n, 'pair')} separated`, THICK); fig.write(290, 386, 'tap a cell: 0, then 1, then empty', mid('mute'));
       }
       const setup = () => { g = none(); }, all = () => PAIRS.every(([i, j]) => apart(g, i, j)), size = (/** @type {number} */ n) => count() === n || `$${count()}$ cell${count() === 1 ? ' is' : 's are'} filled.`;

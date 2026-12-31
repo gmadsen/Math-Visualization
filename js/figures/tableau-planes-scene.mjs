@@ -92,7 +92,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Find a shape with exactly $5$ standard tableaux.', setup: setup([2, 1]), check: () => standard(p) === 5 || now(), hint: 'You know one from the last figure.', why: 'In this field $3+2$ and $3+3$ work, and their mirror images $2+2+1$ and $2+2+2$. The largest number in $3+3$ can only stand in the last corner, so $3+3$ has as many tableaux as $3+2$.' },
           { goal: 'Find a shape with $6$ boxes and exactly $16$ standard tableaux.', setup: setup([3, 3]), check: () => (n() === 6 && standard(p) === 16) || now(), hint: 'The hooks should be as small as possible. A staircase has small hooks.', why: 'The staircase $3+2+1$ has the hooks $5,3,1,3,1,1$, and $720/45=16$. No other shape with six boxes has so many tableaux.' },
-          { goal: 'Find a shape with $4$ boxes and at least $4$ standard tableaux.', setup: setup([2, 2]), impossible: true, check: () => (n() !== 4 ? `the shape has $${n()}$ box${n() === 1 ? '' : 'es'}.` : now()), why: 'The five shapes $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$ have $1,3,2,3,1$ standard tableaux. The first box has the hook length $4$, or $3$ in the case of $2+2$, so $24$ is divided by at least $8$.' },
+          { goal: 'Find a shape with $4$ boxes and at least $4$ standard tableaux.', setup: setup([2, 2]), impossible: true, check: () => (n() !== 4 ? `the shape has $${n()}$ box${n() === 1 ? '' : 'es'}.` : now()), why: 'The five shapes $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$ have $1,3,2,3,1$ standard tableaux. The products of their hook lengths are $24,8,12,8,24$, so there are never more than $\\frac{24}8=3$.' },
         ],
         onSelect: () => draw(),
       });
@@ -141,8 +141,8 @@ export const FIGURES = {
         state: () => [t, got],
         targets: [
           { goal: 'Find a semistandard tableau with the monomial $x^3$.', setup, impossible: true, check: () => (weight(t) !== 0 ? 'this filling has another monomial.' : 'this filling is not semistandard.'), why: 'It would have the number $1$ in all three boxes. But in the first column the numbers must increase.' },
-          { goal: 'Find two different semistandard tableaux with the monomial $xyz$.', setup, check: () => tally(4) === 2 || `$${tally(4)}$ such tableau${tally(4) === 1 ? ' has' : 'x have'} been found.`, hint: 'All three numbers occur once, and $1$ must be in the corner.', why: 'So $xyz$ has the coefficient $2$. If each number occurs once, semistandard means the same as standard.' },
-          { goal: 'Find all eight semistandard tableaux.', setup, check: () => got.length === 8 || now(), hint: 'Go through the numbers in the corner: with a $1$ there are six, with a $2$ there are two.', why: 'Look at the triangle: the coefficients are symmetric. The definition does not show this at all, since it treats $1,2,3$ very differently.' },
+          { goal: 'Find two different semistandard tableaux with the monomial $xyz$.', setup, check: () => tally(4) === 2 || `$${tally(4)}$ such tableau${tally(4) === 1 ? ' has' : 'x have'} been found.`, hint: 'All three numbers occur once, and $1$ must be in the first box.', why: 'So $xyz$ has the coefficient $2$. If each number occurs once, semistandard means the same as standard.' },
+          { goal: 'Find all eight semistandard tableaux.', setup, check: () => got.length === 8 || now(), hint: 'Go through the numbers in the first box: with a $1$ there are six, with a $2$ there are two.', why: 'Look at the triangle: the coefficients are symmetric. The definition does not show this at all, since it treats $1,2,3$ very differently.' },
         ],
         onSelect: () => draw(),
       });
