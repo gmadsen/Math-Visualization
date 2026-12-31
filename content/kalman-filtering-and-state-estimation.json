@@ -1,41 +1,68 @@
 {
   "topic": "kalman-filtering-and-state-estimation",
   "title": "Kalman filtering and state estimation",
-  "hero": "<section class=\"hero\">\n  <h1>Kalman filtering and state estimation</h1>\n  <p class=\"sub\">You want to know where a ship is, but you see it only through a bad sensor, and it moves all the time. How much should you trust each new measurement? There is an exact answer. It needs only a few numbers in memory, and it also says how sure one may be, as long as the assumptions are true.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Kalman filtering and state estimation</h1>\n  <p class=\"sub\">Track a hidden state through noisy measurements. Every Bayesian step is a Gaussian collapse; every prediction is an ellipse puffing up.</p>\n</section>",
   "sections": [
     {
       "id": "problem",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"problem\">\n<h2>1. Something you cannot see</h2>\n<p>A ship moves in the fog. In each minute it drifts a little by chance. A device tells you its place, but not exactly. You want to know where the ship is now. The last measurement alone is uncertain. The older ones are also useful, but the ship has moved since then. How much should you trust each new measurement?</p>\n<p>Try a simple rule. Keep an estimate $\\hat x$. When a measurement $y$ comes in, move the estimate towards it by the part $k$ of the difference: $\\hat x$ becomes $\\hat x+k(y-\\hat x)$. With $k=1$ you always believe the newest measurement. With a small $k$ you hardly listen to it. The <strong>mean square error</strong> is the mean of $(\\hat x-x)^2$ over a long time, where $x$ is the true place.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"problem\">\n<h2>1. The estimation problem</h2>\n\n<p>You can't see the thing you care about. A satellite's true position, a circuit's hidden voltage, a stock's latent volatility — the state $x_t$ is hidden behind a noisy sensor reading $y_t$, and the sensor lies. The state itself moves under its own dynamics, which you only know up to a noise term. Estimation is the art of fusing what physics predicts with what the sensor saw, and keeping a calibrated sense of your own uncertainty as you go.</p>\n\n<p>The linear-Gaussian setting writes both pieces as $$x_{t+1} = F\\,x_t + w_t,\\qquad y_t = H\\,x_t + v_t,$$ with mutually independent zero-mean Gaussian noises $w_t\\sim\\mathcal{N}(0,Q)$ and $v_t\\sim\\mathcal{N}(0,R)$. The matrix $F$ encodes the dynamics (\"if I'm at $x$ now, where will I be next?\"), $H$ encodes which projection of the state the sensor sees, and $Q$, $R$ encode how much you trust each side.</p>\n\n<p>The miracle that makes Kalman work: if you start with a Gaussian prior over $x_0$, then every $p(x_t\\mid y_{1:t})$ stays Gaussian forever. Two numbers per dimension — a mean and a covariance — describe your belief exactly, with no moment approximation.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "estimate-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-kf-trust",
-            "title": "The ship in the fog",
-            "hint": "choose how much to trust each measurement",
-            "figure": "trust",
-            "controls": "<div class=\"row\"><label for=\"tr-k\">$k$</label><input id=\"tr-k\" type=\"range\" min=\"1\" max=\"20\" step=\"1\" value=\"20\" aria-label=\"The part k of the difference, in twentieths\"><span id=\"tr-k-v\" class=\"small\"></span></div>"
+            "widgetId": "w-setup",
+            "title": "A noisy sensor over a smooth state",
+            "hint": "Drag <em>sensor noise</em> to see the observations shake free of the truth.",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "setup-R",
+                "label": "sensor noise $R$",
+                "min": 0.05,
+                "max": 3,
+                "value": 0.7,
+                "format": "separate",
+                "step": 0.05
+              },
+              {
+                "type": "span",
+                "id": "setup-Rv",
+                "class": "pill"
+              }
+            ],
+            "svg": {
+              "id": "setup-svg",
+              "viewBox": "0 0 760 240",
+              "role": "img",
+              "ariaLabel": "True hidden state and the noisy observations of it",
+              "title": "True hidden state and the noisy observations of it"
+            },
+            "readout": {
+              "id": "setup-out"
+            },
+            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('setup-svg');\n  const Rs = document.getElementById('setup-R');\n  const Rv = document.getElementById('setup-Rv');\n  const out = document.getElementById('setup-out');\n  const N = 60, W=760, H=240, pad=30;\n  // deterministic \"truth\": sin + drift\n  const truth = Array.from({length:N}, (_,i)=>{\n    const t = i/(N-1);\n    return 1.2*Math.sin(2*Math.PI*1.3*t) + 0.6*t - 0.2;\n  });\n  // deterministic Gaussian noise samples (Box-Muller from a fixed seed)\n  let seed = 7919;\n  function rand(){ seed = (seed*1664525+1013904223)>>>0; return seed/4294967296; }\n  const u1 = Array.from({length:N}, rand);\n  const u2 = Array.from({length:N}, rand);\n  const z = u1.map((u,i)=> Math.sqrt(-2*Math.log(u+1e-9))*Math.cos(2*Math.PI*u2[i]));\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const R = parseFloat(Rs.value);\n    Rv.textContent = 'R = '+R.toFixed(2);\n    const ymin=-2.2, ymax=2.2;\n    const X = i => pad + (W-2*pad)*i/(N-1);\n    const Y = v => H-pad - (H-2*pad)*(v-ymin)/(ymax-ymin);\n    // axes\n    svg.appendChild(SVG('line',{x1:pad,y1:Y(0),x2:W-pad,y2:Y(0),stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    // truth line\n    let d = '';\n    for(let i=0;i<N;i++){ d += (i?'L':'M')+X(i)+' '+Y(truth[i]); }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // observations\n    const sd = Math.sqrt(R);\n    let sse = 0;\n    for(let i=0;i<N;i++){\n      const obs = truth[i] + sd*z[i];\n      sse += (obs-truth[i])*(obs-truth[i]);\n      svg.appendChild(SVG('circle',{cx:X(i),cy:Y(obs),r:2.6,fill:'var(--yellow)','fill-opacity':0.85}));\n    }\n    // legend\n    const lg = SVG('g',{transform:'translate('+(W-180)+',18)'});\n    lg.appendChild(SVG('line',{x1:0,y1:8,x2:24,y2:8,stroke:'var(--cyan)','stroke-width':2}));\n    const t1 = SVG('text',{x:30,y:12,'font-size':12,fill:'var(--mute)'}); t1.textContent='true state xₜ'; lg.appendChild(t1);\n    lg.appendChild(SVG('circle',{cx:12,cy:30,r:3,fill:'var(--yellow)'}));\n    const t2 = SVG('text',{x:30,y:34,'font-size':12,fill:'var(--mute)'}); t2.textContent='observation yₜ'; lg.appendChild(t2);\n    svg.appendChild(lg);\n    out.textContent = 'measured RMS error from truth: '+Math.sqrt(sse/N).toFixed(3)+'  (sensor sd √R = '+sd.toFixed(2)+')';\n  }\n  Rs.addEventListener('input', draw); draw();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-setup"
         },
         {
           "type": "raw",
-          "html": "<p>We write this down in general. There is a hidden <strong>state</strong> $x_t$ at each time $t=0,1,2,\\dots$, for example the place and the speed of a ship. It moves by a known rule and an unknown push, and we measure a part of it: <p style=\"text-align:center\">$\\displaystyle x_{t+1}=Fx_t+w_t,\\qquad y_t=Hx_t+v_t.$</p> $F$ and $H$ are known matrices. The pushes $w_t$ and the errors $v_t$ of the measurements are normal random vectors with the mean $0$, all independent of each other and of the start $x_0$. The matrix $Q$ of the variances of $w_t$ says how much the state shakes, and the matrix $R$ of those of $v_t$ how bad the sensor is. In the figure all this is one number, with $F=H=1$, $Q=1$ and $R=4$.</p>\n<p>The question is: what do we know about $x_t$ after $y_0,\\dots,y_t$, and how can we compute it without keeping all old measurements?</p>"
+          "html": "\n\n<p>The smooth cyan trace is what you'd love to know; the yellow noisy dots are what the sensor hands you. As $R$ grows, the dots scatter further from the truth — and any honest estimate has to widen its error bars in response. That bookkeeping is what the rest of this page is about.</p>\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kalman-filtering-and-state-estimation.html#fusion\">Kalman filtering and state estimation</a> · Bayesian fusion of two Gaussians</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -44,27 +71,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#rv\">Random variables</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kalman-filtering-and-state-estimation.html#fusion\">Kalman filtering and state estimation</a> · Bayesian fusion of two Gaussians</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -73,34 +80,86 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fusion\">\n<h2>2. Two uncertain values</h2>\n<p>First without time. Two devices measure the same number $x$. The first says $0$, with the variance $2$. The second says something else and has another variance. What do we know now? Their errors are independent and normal, and before the measurements we knew nothing about $x$.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"fusion\">\n<h2>2. Bayesian fusion of two Gaussians</h2>\n\n<p>Before tackling time, do the static problem: two independent witnesses report scalar Gaussian beliefs about the same quantity. Witness 1 says $\\mathcal{N}(\\mu_1,\\sigma_1^2)$; witness 2 says $\\mathcal{N}(\\mu_2,\\sigma_2^2)$. Bayes multiplies the two densities and renormalises. Both exponents are quadratic in $x$, so the log-posterior is</p>\n\n$$-\\tfrac12\\!\\left[\\frac{(x-\\mu_1)^2}{\\sigma_1^2}+\\frac{(x-\\mu_2)^2}{\\sigma_2^2}\\right] = -\\tfrac12\\!\\left[\\!\\left(\\tfrac{1}{\\sigma_1^2}+\\tfrac{1}{\\sigma_2^2}\\right)\\!x^2 - 2\\!\\left(\\tfrac{\\mu_1}{\\sigma_1^2}+\\tfrac{\\mu_2}{\\sigma_2^2}\\right)\\!x\\right] + \\text{const}.$$\n\n<p>The coefficient of $x^2$ is the posterior <em>precision</em> (inverse variance); the coefficient of $-2x$ divided by twice the precision is the posterior mean. Read them off:</p>\n\n$$\\frac{1}{\\sigma^2} = \\frac{1}{\\sigma_1^2}+\\frac{1}{\\sigma_2^2},\\qquad \\mu = \\sigma^2\\left(\\frac{\\mu_1}{\\sigma_1^2}+\\frac{\\mu_2}{\\sigma_2^2}\\right).$$\n\n<p>Precisions add. The combined width is sharper than either input — even a hazy second witness narrows the picture. The combined mean is the precision-weighted average of $\\mu_1,\\mu_2$: the witness you trust more pulls the answer toward itself.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "estimate-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-kf-fuse",
-            "title": "Two measurements",
-            "hint": "choose what the second one says and how uncertain it is",
-            "figure": "fuse",
-            "controls": "<div class=\"row\"><label for=\"fu-m\">it says</label><input id=\"fu-m\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"6\" aria-label=\"The mean of the second measurement\"><span id=\"fu-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"fu-v\">its variance</label><input id=\"fu-v\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The variance of the second measurement\"><span id=\"fu-v-v\" class=\"small\"></span></div>"
+            "widgetId": "w-fusion",
+            "title": "Two Gaussians multiply into a sharper Gaussian",
+            "hint": "Shrink either standard deviation; watch the posterior snap toward that witness.",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "fus-m1",
+                "label": "$\\mu_1$",
+                "min": -4,
+                "max": 0,
+                "value": -1.5,
+                "format": "separate",
+                "step": 0.05
+              },
+              {
+                "type": "slider",
+                "id": "fus-s1",
+                "label": "$\\sigma_1$",
+                "min": 0.2,
+                "max": 2.5,
+                "value": 1.2,
+                "format": "separate",
+                "step": 0.05
+              },
+              {
+                "type": "slider",
+                "id": "fus-m2",
+                "label": "$\\mu_2$",
+                "min": 0,
+                "max": 4,
+                "value": 1.5,
+                "format": "separate",
+                "step": 0.05
+              },
+              {
+                "type": "slider",
+                "id": "fus-s2",
+                "label": "$\\sigma_2$",
+                "min": 0.2,
+                "max": 2.5,
+                "value": 0.6,
+                "format": "separate",
+                "step": 0.05
+              }
+            ],
+            "svg": {
+              "id": "fus-svg",
+              "viewBox": "0 0 720 260",
+              "role": "img",
+              "ariaLabel": "Two Gaussian priors and their Bayesian posterior product",
+              "title": "Two Gaussian priors and their Bayesian posterior product"
+            },
+            "readout": {
+              "id": "fus-out"
+            },
+            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('fus-svg');\n  const m1 = document.getElementById('fus-m1');\n  const s1 = document.getElementById('fus-s1');\n  const m2 = document.getElementById('fus-m2');\n  const s2 = document.getElementById('fus-s2');\n  const out = document.getElementById('fus-out');\n  const W=720, Hh=260, pad=30, xmin=-5, xmax=5;\n  function bell(x,m,s){ return Math.exp(-(x-m)*(x-m)/(2*s*s))/(s*Math.sqrt(2*Math.PI)); }\n  function path(m,s,scale){\n    let d=''; const xs = 240;\n    for(let i=0;i<=xs;i++){\n      const x = xmin + (xmax-xmin)*i/xs;\n      const y = bell(x,m,s)*scale;\n      const px = pad + (W-2*pad)*(x-xmin)/(xmax-xmin);\n      const py = Hh-pad - (Hh-2*pad)*y;\n      d += (i?'L':'M')+px.toFixed(2)+' '+py.toFixed(2);\n    }\n    return d;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const M1=parseFloat(m1.value), S1=parseFloat(s1.value);\n    const M2=parseFloat(m2.value), S2=parseFloat(s2.value);\n    const prec = 1/(S1*S1) + 1/(S2*S2);\n    const S = Math.sqrt(1/prec);\n    const M = (M1/(S1*S1) + M2/(S2*S2))/prec;\n    // scale: largest bell peak ~ 1/(min(s)*sqrt(2pi)). Normalise to 0.9 * panel.\n    const peak = Math.max(bell(M,M,S), bell(M1,M1,S1), bell(M2,M2,S2));\n    const scale = 0.9/peak;\n    // axis\n    const yzero = Hh-pad;\n    svg.appendChild(SVG('line',{x1:pad,y1:yzero,x2:W-pad,y2:yzero,stroke:'var(--line)'}));\n    // x ticks\n    for(let v=-4; v<=4; v++){\n      const px = pad + (W-2*pad)*(v-xmin)/(xmax-xmin);\n      svg.appendChild(SVG('line',{x1:px,y1:yzero,x2:px,y2:yzero+4,stroke:'var(--mute)'}));\n      const t = SVG('text',{x:px,y:yzero+18,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); t.textContent=v; svg.appendChild(t);\n    }\n    svg.appendChild(SVG('path',{d:path(M1,S1,scale),fill:'none',stroke:'var(--blue)','stroke-width':1.6,'stroke-opacity':0.85}));\n    svg.appendChild(SVG('path',{d:path(M2,S2,scale),fill:'none',stroke:'var(--pink)','stroke-width':1.6,'stroke-opacity':0.85}));\n    svg.appendChild(SVG('path',{d:path(M,S,scale),fill:'none',stroke:'var(--yellow)','stroke-width':2.4}));\n    // legend\n    const lg = SVG('g',{transform:'translate(20,16)'});\n    [['var(--blue)','witness 1'], ['var(--pink)','witness 2'], ['var(--yellow)','posterior']].forEach(([c,n],i)=>{\n      lg.appendChild(SVG('line',{x1:0,y1:8+i*16,x2:18,y2:8+i*16,stroke:c,'stroke-width':2}));\n      const t = SVG('text',{x:24,y:12+i*16,'font-size':12,fill:'var(--mute)'}); t.textContent=n; lg.appendChild(t);\n    });\n    svg.appendChild(lg);\n    out.textContent = 'posterior  μ = '+M.toFixed(3)+'   σ = '+S.toFixed(3)+\n      '    (precision  1/σ² = '+prec.toFixed(3)+' = '+(1/(S1*S1)).toFixed(3)+' + '+(1/(S2*S2)).toFixed(3)+')';\n  }\n  [m1,s1,m2,s2].forEach(el=> el.addEventListener('input', draw)); draw();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-fusion"
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let two independent measurements of $x$ give $\\mu_1$ with the variance $\\sigma_1^2$ and $\\mu_2$ with the variance $\\sigma_2^2$. Then $x$ given both is normal, with <p style=\"text-align:center\">$\\displaystyle \\frac1{\\sigma^2}=\\frac1{\\sigma_1^2}+\\frac1{\\sigma_2^2},\\qquad \\mu=\\sigma^2\\Bigl(\\frac{\\mu_1}{\\sigma_1^2}+\\frac{\\mu_2}{\\sigma_2^2}\\Bigr).$</p></div>\n<p><strong>Proof.</strong> By the <a href=\"./probability-theory.html#bayes\">rule of Bayes</a> the density of $x$ is proportional to the product of the two bell curves. So its logarithm is, up to a constant, <p style=\"text-align:center\">$\\displaystyle -\\frac{(x-\\mu_1)^2}{2\\sigma_1^2}-\\frac{(x-\\mu_2)^2}{2\\sigma_2^2}=-\\frac12\\Bigl(\\frac1{\\sigma_1^2}+\\frac1{\\sigma_2^2}\\Bigr)x^2+\\Bigl(\\frac{\\mu_1}{\\sigma_1^2}+\\frac{\\mu_2}{\\sigma_2^2}\\Bigr)x+\\text{const}.$</p> This is the logarithm of a bell curve. For one with $\\mu$ and $\\sigma^2$ the factors are $-\\frac1{2\\sigma^2}$ and $\\frac\\mu{\\sigma^2}$. We compare. $\\square$</p>\n<p>The number $\\frac1{\\sigma^2}$ is called the <strong>precision</strong>. Precisions add. We can also write the result as a correction: <p style=\"text-align:center\">$\\displaystyle \\mu=\\mu_1+K(\\mu_2-\\mu_1),\\qquad K=\\frac{\\sigma_1^2}{\\sigma_1^2+\\sigma_2^2},\\qquad \\sigma^2=(1-K)\\,\\sigma_1^2.$</p> This is the rule of section 1, and now we know the best part $K$.</p>"
+          "html": "\n\n<aside class=\"note\">This precision-weighted mean <em>is</em> the Kalman update. The rest of the algorithm pushes a Gaussian through linear dynamics so this same one-line trick can be reused step after step.</aside>\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability and Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kalman-filtering-and-state-estimation.html#scalar-cycle\">Kalman filtering and state estimation</a> · The 1D Kalman cycle — predict and update</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -109,27 +168,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#bayes\">Conditional probability and Bayes' rule</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kalman-filtering-and-state-estimation.html#scalar-cycle\">Kalman filtering and state estimation</a> · The 1D Kalman cycle: predict and update</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -138,34 +177,68 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"scalar-cycle\">\n<h2>3. Move, measure, move, measure</h2>\n<p>Back to the ship. When it moves we become less sure, and when we measure we become surer. Let us follow only the variance $P$ of our estimate. It begins with $8$. The walk adds the variance $q$ in each step, and the sensor has the variance $r$. In the third slider you can say after how many steps the sensor fails.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"scalar-cycle\">\n<h2>3. The 1D Kalman cycle — predict and update</h2>\n\n<p>Step the scalar state $x_{t+1}=a\\,x_t+w_t$ forward, then observe $y_t = x_t + v_t$. Run the belief $\\mathcal{N}(\\hat x_t,\\sigma_t^2)$ through two micro-moves:</p>\n\n<table class=\"plain\">\n<tr><th>Step</th><th>Mean</th><th>Variance</th></tr>\n<tr><td><strong>predict</strong> (no data)</td><td>$\\hat x_{t+1\\mid t} = a\\,\\hat x_{t\\mid t}$</td><td>$\\sigma_{t+1\\mid t}^2 = a^2\\sigma_{t\\mid t}^2 + q$</td></tr>\n<tr><td><strong>update</strong> (with $y_{t+1}$)</td><td>$\\hat x_{t+1\\mid t+1} = \\hat x_{t+1\\mid t} + K_{t+1}(y_{t+1}-\\hat x_{t+1\\mid t})$</td><td>$\\sigma_{t+1\\mid t+1}^2 = (1-K_{t+1})\\sigma_{t+1\\mid t}^2$</td></tr>\n</table>\n\n<p>The scalar gain is $K_{t+1} = \\sigma_{t+1\\mid t}^2/(\\sigma_{t+1\\mid t}^2 + r)$ — exactly the fusion formula in disguise, applied to \"my prediction\" and \"the new observation.\" A noisy observation ($r$ large) sends $K\\to0$ and the filter ignores $y$; a clean observation ($r$ small) sends $K\\to1$ and the filter accepts $y$ wholesale.</p>\n\n<p>Iterating predict + update settles the variance into a fixed point $\\sigma_*^2$ that solves $\\sigma_*^2 = (1-K_*)(a^2\\sigma_*^2 + q)$ — the scalar steady-state <em>Riccati equation</em> (a generic name for the quadratic-in-$\\sigma^2$ recurrences that govern covariance evolution in linear-Gaussian estimation and control). After that the filter runs in a regime where the predict-inflation and update-shrinkage exactly cancel.</p>\n\n<aside class=\"note\">The widget below specialises to $a=1$ (pure random walk) so the recurrence is easy to read; for $|a|<1$ the steady-state $\\sigma_*^2$ would be even smaller (mean-reverting dynamics damp predict-inflation), and for $|a|>1$ the variance can blow up faster than the filter can shrink it. The qualitative pattern of breathe-and-settle is the same.</aside>\n\n"
         },
         {
           "type": "widget",
-          "slug": "estimate-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-kf-breath",
-            "title": "The variance of the estimate",
-            "hint": "choose the walk, the sensor and when it fails",
-            "figure": "breath",
-            "controls": "<div class=\"row\"><label for=\"br-q\">$q$</label><input id=\"br-q\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"1\" aria-label=\"The variance q of the walk\"><span id=\"br-q-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"br-r\">$r$</label><input id=\"br-r\" type=\"range\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" aria-label=\"The variance r of the sensor\"><span id=\"br-r-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"br-n\">steps</label><input id=\"br-n\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"12\" aria-label=\"The number of steps with a measurement\"><span id=\"br-n-v\" class=\"small\"></span></div>"
+            "widgetId": "w-cycle",
+            "title": "Step through a 1D filter",
+            "hint": "Press <em>step</em> to alternate predict / update. The error bar puffs then snaps.",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "cyc-q",
+                "label": "process $q$",
+                "min": 0.01,
+                "max": 0.6,
+                "value": 0.15,
+                "format": "separate",
+                "step": 0.01
+              },
+              {
+                "type": "slider",
+                "id": "cyc-r",
+                "label": "sensor $r$",
+                "min": 0.01,
+                "max": 1.5,
+                "value": 0.4,
+                "format": "separate",
+                "step": 0.01
+              },
+              {
+                "type": "button",
+                "id": "cyc-step",
+                "text": "step"
+              },
+              {
+                "type": "button",
+                "id": "cyc-reset",
+                "text": "reset"
+              }
+            ],
+            "svg": {
+              "id": "cyc-svg",
+              "viewBox": "0 0 760 280",
+              "role": "img",
+              "ariaLabel": "Kalman filter tracking a one-dimensional random walk",
+              "title": "Kalman filter tracking a one-dimensional random walk"
+            },
+            "readout": {
+              "id": "cyc-out"
+            },
+            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('cyc-svg');\n  const out = document.getElementById('cyc-out');\n  const qSl = document.getElementById('cyc-q');\n  const rSl = document.getElementById('cyc-r');\n  const stepBtn = document.getElementById('cyc-step');\n  const resetBtn = document.getElementById('cyc-reset');\n  const W=760, Hh=280, pad=34;\n  const a = 1.0; // pure random walk\n  const Nmax = 40;\n  let state;\n  // deterministic noise streams (Box-Muller from seed)\n  function makeStream(seed){\n    let s = seed >>> 0;\n    return () => {\n      s = (s*1664525+1013904223)>>>0;\n      const u1 = s/4294967296;\n      s = (s*1664525+1013904223)>>>0;\n      const u2 = s/4294967296;\n      return Math.sqrt(-2*Math.log(u1+1e-9))*Math.cos(2*Math.PI*u2);\n    };\n  }\n  function reset(){\n    state = {\n      t: 0,\n      phase: 'predict', // next move to take\n      xhat: 0,\n      sig2: 1.0,\n      truth: [0.5],\n      obs: [],\n      means: [0],\n      vars: [1.0],\n      qRand: makeStream(11003),\n      rRand: makeStream(23071)\n    };\n    draw();\n  }\n  function step(){\n    const q = parseFloat(qSl.value);\n    const r = parseFloat(rSl.value);\n    if(state.phase === 'predict'){\n      // truth steps\n      const tnext = a*state.truth[state.truth.length-1] + Math.sqrt(q)*state.qRand();\n      state.truth.push(tnext);\n      // predict\n      state.xhat = a*state.xhat;\n      state.sig2 = a*a*state.sig2 + q;\n      state.means.push(state.xhat);\n      state.vars.push(state.sig2);\n      state.phase = 'update';\n    } else {\n      // observe\n      const y = state.truth[state.truth.length-1] + Math.sqrt(r)*state.rRand();\n      state.obs.push(y);\n      const K = state.sig2 / (state.sig2 + r);\n      state.xhat = state.xhat + K*(y - state.xhat);\n      state.sig2 = (1-K)*state.sig2;\n      state.means[state.means.length-1] = state.xhat;\n      state.vars[state.vars.length-1] = state.sig2;\n      state.t += 1;\n      state.phase = 'predict';\n    }\n    if(state.truth.length > Nmax){\n      state.truth.shift(); state.means.shift(); state.vars.shift();\n      if(state.obs.length) state.obs.shift();\n    }\n    draw();\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n = state.truth.length;\n    // A random walk drifts: widen the y-range to whatever the truth, observations and ±2σ band reach.\n    const reach = state.truth.concat(state.obs, state.means.map((m,i)=>m+2*Math.sqrt(state.vars[i])), state.means.map((m,i)=>m-2*Math.sqrt(state.vars[i])));\n    const ymin=Math.min(-3.5, Math.min(...reach)-0.3), ymax=Math.max(3.5, Math.max(...reach)+0.3);\n    const X = i => pad + (W-2*pad)*i/Math.max(1,Nmax-1);\n    const Y = v => Hh-pad - (Hh-2*pad)*(v-ymin)/(ymax-ymin);\n    svg.appendChild(SVG('line',{x1:pad,y1:Y(0),x2:W-pad,y2:Y(0),stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    // shaded ±2σ band around filter mean\n    let dUpper='', dLower='';\n    for(let i=0;i<n;i++){\n      const sd = Math.sqrt(state.vars[i]);\n      dUpper += (i?'L':'M')+X(i)+' '+Y(state.means[i]+2*sd);\n      dLower += 'L'+X(i)+' '+Y(state.means[i]-2*sd);\n    }\n    if(n>1){\n      // reverse the lower path for closing\n      let dRev='';\n      for(let i=n-1;i>=0;i--){\n        const sd = Math.sqrt(state.vars[i]);\n        dRev += (i===n-1?'L':'L')+X(i)+' '+Y(state.means[i]-2*sd);\n      }\n      svg.appendChild(SVG('path',{d:dUpper+dRev+'Z',fill:'var(--yellow)','fill-opacity':0.13,stroke:'none'}));\n    }\n    // truth\n    let dT=''; for(let i=0;i<n;i++) dT+=(i?'L':'M')+X(i)+' '+Y(state.truth[i]);\n    svg.appendChild(SVG('path',{d:dT,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // means\n    let dM=''; for(let i=0;i<n;i++) dM+=(i?'L':'M')+X(i)+' '+Y(state.means[i]);\n    svg.appendChild(SVG('path',{d:dM,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // obs dots\n    for(let i=0;i<state.obs.length;i++){\n      svg.appendChild(SVG('circle',{cx:X(i+1),cy:Y(state.obs[i]),r:3,fill:'var(--pink)'}));\n    }\n    // legend\n    const lg = SVG('g',{transform:'translate('+(W-200)+',16)'});\n    [['var(--cyan)','truth',true], ['var(--yellow)','filter mean',true], ['var(--pink)','obs',false]].forEach(([c,n2,line],i)=>{\n      if(line){\n        lg.appendChild(SVG('line',{x1:0,y1:8+i*16,x2:18,y2:8+i*16,stroke:c,'stroke-width':2}));\n      } else {\n        lg.appendChild(SVG('circle',{cx:9,cy:8+i*16,r:3,fill:c}));\n      }\n      const t = SVG('text',{x:24,y:12+i*16,'font-size':12,fill:'var(--mute)'}); t.textContent=n2; lg.appendChild(t);\n    });\n    svg.appendChild(lg);\n    const sd = Math.sqrt(state.vars[state.vars.length-1]);\n    const q = parseFloat(qSl.value), r = parseFloat(rSl.value);\n    // Preview the coming moves with the current Q and R, so each slider shows its effect before a step.\n    const s2 = state.vars[state.vars.length-1];\n    const s2pred = state.phase==='predict' ? s2 + q : s2;\n    const K = s2pred/(s2pred + r);\n    out.textContent = 'next move: '+state.phase+'    t='+state.t+'    σ = '+sd.toFixed(3)+\n      (state.phase==='predict' ? '    after predict σ ≈ '+Math.sqrt(s2pred).toFixed(3)+',  then K ≈ '+K.toFixed(3)\n                               : '    K ≈ '+K.toFixed(3)+',  then predict σ ≈ '+Math.sqrt((1-K)*s2pred+q).toFixed(3));\n  }\n  stepBtn.addEventListener('click', step);\n  resetBtn.addEventListener('click', reset);\n  [qSl,rSl].forEach(el=> el.addEventListener('input', draw));\n  reset();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-cycle"
         },
         {
           "type": "raw",
-          "html": "<p>Let the state be one number with $x_{t+1}=ax_t+w_t$ and $y_t=x_t+v_t$. We know $\\hat x$ with the variance $P$. One round of the <strong>Kalman filter</strong> has two parts.</p>\n<table class=\"plain small\">\n<thead><tr><th>Part</th><th>The estimate</th><th>The variance</th></tr></thead>\n<tbody>\n<tr><td>predict: one step of time</td><td>$\\hat x^-=a\\hat x$</td><td>$P^-=a^2P+q$</td></tr>\n<tr><td>correct: a measurement $y$</td><td>$\\hat x=\\hat x^-+K(y-\\hat x^-)$</td><td>$P=(1-K)P^-$</td></tr>\n</tbody></table>\n<p>Here $K=\\frac{P^-}{P^-+r}$ is the <strong>gain</strong>. The second part is the theorem of section 2, applied to the prediction and the measurement.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $q\\gt0$ and $r\\gt0$. Then the variance $P$ comes closer and closer to one number $P_*$, whatever the start is. This number satisfies $0\\lt P_*\\lt r$.</div>\n<p><strong>Proof.</strong> One round maps $P$ to $f(P)=\\frac{gr}{g+r}=r-\\frac{r^2}{g+r}$ with $g=a^2P+q$. If $a=0$, this is constant. Otherwise $f$ increases, it is bent down, $f(0)\\gt0$, and $f(P)\\lt r$. So its curve crosses the line $f(P)=P$ exactly once, at some $P_*\\lt r$. Below $P_*$ we have $P\\lt f(P)\\lt P_*$, and above it $P_*\\lt f(P)\\lt P$. So the variances move towards $P_*$ and never jump over it. Their limit is a fixed point, and there is only one. $\\square$</p>\n<p>For the ship of section 1 one gets $P_*=1.56$ and $K=0.39$. Note two things. The variances do not depend on the measured values, so they can be computed before the ship leaves. And even if the state runs away, with $|a|\\gt1$, the error of the estimate stays small as long as one measures.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n<p>Hold the noise sliders fixed and step the cycle repeatedly: the yellow ±2σ band breathes — wider after each predict, narrower after each update — and settles into a steady amplitude. That amplitude is $\\sigma_*$, and it shrinks whenever $r$ drops or $q$ drops.</p>\n\n"
         },
         {
           "type": "quiz",
@@ -174,19 +247,11 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kalman-filtering-and-state-estimation.html#vector\">Kalman filtering and state estimation</a> · Vector form and the covariance ellipse</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -195,34 +260,37 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"vector\">\n<h2>4. Speeds that nobody measures</h2>\n<p>Now the state is a pair: the place $p$ and the speed $v$ of a ship. In a step of time $(p,v)$ becomes $(p+v,v)$. Our uncertainty is now a table of three numbers: the variance of $p$, the variance of $v$, and how both go together, the <strong>covariance</strong>. We draw it as an ellipse. A tilted ellipse says: if the ship is further to the right than we think, it is probably also faster.</p>\n<p>In the figure both variances begin with $1$, and each measurement has the variance $\\frac14$. There are no unknown pushes. Can one learn the speed from places only?</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"vector\">\n<h2>4. Vector form and the covariance ellipse</h2>\n\n<p>Lift everything to $\\mathbb{R}^n$. The scalar variance $\\sigma^2$ becomes a covariance matrix $\\Sigma$ — same role, just symmetric and positive-definite instead of scalar (implementations often call this matrix $P$; both symbols mean the same thing, and the §6 widget exposes $P$ in its readout to match the convention used in tracking code).</p>\n\n<p>The mean $\\hat x$ is a vector; the covariance $\\Sigma$ is a positive-definite matrix you can picture as an ellipse $\\{x : (x-\\hat x)^\\top\\Sigma^{-1}(x-\\hat x) = 1\\}$. The principal axes of that ellipse are the eigenvectors of $\\Sigma$, and their lengths are the square roots of the eigenvalues.</p>\n\n<p>The two moves become matrix moves:</p>\n\n$$\\Sigma_{t+1\\mid t} = F\\,\\Sigma_{t\\mid t}\\,F^\\top + Q,\\qquad \\Sigma_{t+1\\mid t+1} = (I - K_{t+1}H)\\,\\Sigma_{t+1\\mid t}.$$\n\n<p>Read the prediction step geometrically: $F$ rotates and stretches the ellipse (the deterministic part of \"where will I be next?\"); then $+Q$ puffs it up isotropically (or anisotropically — $Q$ has its own shape). The update step is the dual move. The observation matrix $H$ picks out a subspace; the gain $K$ collapses the ellipse along that subspace by as much as the observation's precision allows.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "estimate-planes",
+          "slug": "clickable-diagram",
           "params": {
-            "widgetId": "w-kf-shape",
-            "title": "Place and speed",
-            "hint": "press what happens next",
-            "figure": "shape",
-            "controls": "<div class=\"row\" id=\"el-o\" role=\"group\" aria-label=\"What happens next\"><button type=\"button\" data-v=\"m\">time passes</button><button type=\"button\" data-v=\"p\">measure the place</button><button type=\"button\" data-v=\"v\">measure the speed</button><button type=\"button\" data-v=\"0\">start again</button></div>"
+            "interaction": "svg-diagram",
+            "widgetId": "w-ellipse",
+            "title": "A 2D belief stepped through predict + update",
+            "svgId": "ell-svg",
+            "svgViewBox": "-180 -180 360 360",
+            "svgTitle": "Covariance ellipse evolving through predict and update steps",
+            "svgExtraAttrs": " role=\"img\" aria-label=\"Covariance ellipse evolving through predict and update steps\"",
+            "hint": "Predict puffs the ellipse; update slices it along the observed axis.",
+            "outputId": "ell-out",
+            "layout": "controls-first",
+            "controlsLiteral": "    <label>observe</label>\n    <button id=\"ell-mode-x\" class=\"active\">$x$-coordinate</button>\n    <button id=\"ell-mode-y\">$y$-coordinate</button>\n    <button id=\"ell-step\">step</button>\n    <button id=\"ell-reset\">reset</button>",
+            "scriptBodyLiteral": "(function(){\n  const svg = document.getElementById('ell-svg');\n  const out = document.getElementById('ell-out');\n  const modeX = document.getElementById('ell-mode-x');\n  const modeY = document.getElementById('ell-mode-y');\n  const stepBtn = document.getElementById('ell-step');\n  const resetBtn = document.getElementById('ell-reset');\n  // 2x2 matrix helpers\n  function matmul(A,B){\n    return [[A[0][0]*B[0][0]+A[0][1]*B[1][0], A[0][0]*B[0][1]+A[0][1]*B[1][1]],\n            [A[1][0]*B[0][0]+A[1][1]*B[1][0], A[1][0]*B[0][1]+A[1][1]*B[1][1]]];\n  }\n  function mattrans(A){ return [[A[0][0],A[1][0]],[A[0][1],A[1][1]]]; }\n  function matadd(A,B){ return [[A[0][0]+B[0][0],A[0][1]+B[0][1]],[A[1][0]+B[1][0],A[1][1]+B[1][1]]]; }\n  function eig2(A){\n    // returns {l1,l2,v1,v2} for symmetric 2x2\n    const a=A[0][0], b=A[0][1], d=A[1][1];\n    const tr = a+d, det = a*d - b*b;\n    const disc = Math.max(0, tr*tr/4 - det);\n    const l1 = tr/2 + Math.sqrt(disc), l2 = tr/2 - Math.sqrt(disc);\n    let v1;\n    if(Math.abs(b) > 1e-9) v1 = [b, l1-a];\n    else v1 = (a >= d) ? [1,0] : [0,1];\n    const n = Math.hypot(v1[0],v1[1])||1; v1=[v1[0]/n, v1[1]/n];\n    const v2 = [-v1[1], v1[0]];\n    return {l1:Math.max(1e-9,l1), l2:Math.max(1e-9,l2), v1, v2};\n  }\n  // initial belief: F = small rotation+stretch, Q small, R given by mode\n  const F = [[1.0, 0.3],[0.0, 1.0]];        // shear\n  const Q = [[0.06, 0.0],[0.0, 0.06]];\n  const r = 0.15;\n  let state;\n  function reset(){\n    state = {\n      Sigma: [[0.6, 0.4],[0.4, 0.9]],\n      history: [],\n      phase: 'predict',\n      mode: 'x'\n    };\n    draw();\n  }\n  function step(){\n    if(state.phase === 'predict'){\n      state.history.push({label:'before predict', S: state.Sigma});\n      state.Sigma = matadd(matmul(matmul(F, state.Sigma), mattrans(F)), Q);\n      state.phase = 'update';\n    } else {\n      state.history.push({label:'after predict', S: state.Sigma});\n      // H is [1,0] or [0,1]\n      const H = state.mode==='x' ? [1,0] : [0,1];\n      // HSH^T scalar\n      const HSHt = H[0]*(state.Sigma[0][0]*H[0]+state.Sigma[0][1]*H[1])\n                 + H[1]*(state.Sigma[1][0]*H[0]+state.Sigma[1][1]*H[1]);\n      const den = HSHt + r;\n      // K = Sigma H^T / (HSH^T + r)  in 2D it's a 2-vector\n      const K = [(state.Sigma[0][0]*H[0]+state.Sigma[0][1]*H[1])/den,\n                 (state.Sigma[1][0]*H[0]+state.Sigma[1][1]*H[1])/den];\n      // Sigma <- (I - K H) Sigma\n      const KH = [[K[0]*H[0], K[0]*H[1]],[K[1]*H[0], K[1]*H[1]]];\n      const I = [[1,0],[0,1]];\n      const ImKH = [[I[0][0]-KH[0][0], I[0][1]-KH[0][1]],\n                    [I[1][0]-KH[1][0], I[1][1]-KH[1][1]]];\n      state.Sigma = matmul(ImKH, state.Sigma);\n      // keep symmetric\n      state.Sigma = [[state.Sigma[0][0], (state.Sigma[0][1]+state.Sigma[1][0])/2],\n                     [(state.Sigma[0][1]+state.Sigma[1][0])/2, state.Sigma[1][1]]];\n      state.phase = 'predict';\n    }\n    while(state.history.length > 3) state.history.shift();\n    draw();\n  }\n  function ellipsePath(S, scale){\n    const e = eig2(S);\n    const a = scale*Math.sqrt(e.l1), b = scale*Math.sqrt(e.l2);\n    const theta = Math.atan2(e.v1[1], e.v1[0])*180/Math.PI;\n    // approximate with 64 points\n    let d='';\n    for(let i=0;i<=64;i++){\n      const ph = 2*Math.PI*i/64;\n      const x = a*Math.cos(ph), y = b*Math.sin(ph);\n      const c = Math.cos(theta*Math.PI/180), s = Math.sin(theta*Math.PI/180);\n      const X = x*c - y*s, Y = x*s + y*c;\n      d += (i?'L':'M')+X.toFixed(2)+' '+Y.toFixed(2);\n    }\n    return d+'Z';\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    // axes\n    svg.appendChild(SVG('line',{x1:-160,y1:0,x2:160,y2:0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:0,y1:-160,x2:0,y2:160,stroke:'var(--line)'}));\n    const tx = SVG('text',{x:160,y:-6,'font-size':10,fill:'var(--mute)','text-anchor':'end'}); tx.textContent='x'; svg.appendChild(tx);\n    const ty = SVG('text',{x:6,y:-152,'font-size':10,fill:'var(--mute)'}); ty.textContent='y'; svg.appendChild(ty);\n    const scale = 110;\n    // ghost of last two\n    const cols = ['var(--violet)','var(--blue)','var(--yellow)'];\n    const labels = state.history.slice(-2).map(h=>h.label).concat([state.phase==='predict'?'current (about to predict)':'after predict']);\n    state.history.slice(-2).forEach((h,i)=>{\n      svg.appendChild(SVG('path',{d:ellipsePath(h.S, scale), fill:'none', stroke:cols[i],'stroke-width':1.2,'stroke-opacity':0.6,'stroke-dasharray':'4 3'}));\n    });\n    svg.appendChild(SVG('path',{d:ellipsePath(state.Sigma, scale), fill:'var(--yellow)','fill-opacity':0.1, stroke:'var(--yellow)','stroke-width':2}));\n    // mark observed axis\n    if(state.phase==='update'){\n      const axisCol = 'var(--pink)';\n      if(state.mode==='x'){\n        svg.appendChild(SVG('line',{x1:-150,y1:0,x2:150,y2:0,stroke:axisCol,'stroke-width':1.5,'stroke-dasharray':'5 3','stroke-opacity':0.7}));\n      } else {\n        svg.appendChild(SVG('line',{x1:0,y1:-150,x2:0,y2:150,stroke:axisCol,'stroke-width':1.5,'stroke-dasharray':'5 3','stroke-opacity':0.7}));\n      }\n    }\n    const e = eig2(state.Sigma);\n    out.textContent = 'next: '+state.phase+'    obs: '+state.mode+'-axis    Σ eigenvalues = '+\n      e.l1.toFixed(3)+', '+e.l2.toFixed(3)+'    det Σ = '+(e.l1*e.l2).toFixed(4);\n  }\n  function setMode(m){\n    state.mode = m;\n    modeX.classList.toggle('active', m==='x');\n    modeY.classList.toggle('active', m==='y');\n    draw();\n  }\n  modeX.addEventListener('click', ()=> setMode('x'));\n  modeY.addEventListener('click', ()=> setMode('y'));\n  stepBtn.addEventListener('click', step);\n  resetBtn.addEventListener('click', reset);\n  reset();\n})();"
           }
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n\n"
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-ellipse"
         },
         {
           "type": "raw",
-          "html": "<p>In general one collects these numbers in a symmetric matrix $P$, the <strong>covariance matrix</strong>: its entry $P_{ij}$ is the mean of $e_ie_j$, where $e=x-\\hat x$ is the error. The ellipse consists of the points $z$ with $z^{\\mathsf T}P^{-1}z=1$.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Kalman 1960)<strong>.</strong> Let $x_0$ be normal with the mean $\\hat x_0^-$ and the covariance matrix $P_0^-$. Let $R$ have an inverse. Then $x_t$, given all measurements up to the time $t$, is normal. Its mean $\\hat x_t$ and its covariance matrix $P_t$ follow from <p style=\"text-align:center\">$\\displaystyle \\begin{aligned}\\text{predict:}\\quad&\\hat x^-=F\\hat x,&&P^-=FPF^{\\mathsf T}+Q,\\\\\\text{correct:}\\quad&\\hat x=\\hat x^-+K(y-H\\hat x^-),&&P=(I-KH)P^-,\\\\&&&K=P^-H^{\\mathsf T}(HP^-H^{\\mathsf T}+R)^{-1}.\\end{aligned}$</p></div>\n<p><strong>Proof.</strong> The first line: the error of the prediction is $Fe+w$, and $w$ is independent of $e$ and of all measurements so far. For the second line let $e^-=x-\\hat x^-$ and look at the <strong>surprise</strong> $s=y-H\\hat x^-=He^-+v$. Its covariance matrix is $S=HP^-H^{\\mathsf T}+R$. The new error is $e=e^--Ks$. The mean of $e\\,s^{\\mathsf T}$ is $P^-H^{\\mathsf T}-KS=0$. So $e$ and $s$ do not go together, and since both are jointly normal, they are independent. Therefore the measured value of $s$ says nothing about $e$. So given the measurements, $x=\\hat x+e$ is normal with the mean $\\hat x$ and the covariance matrix of $e$, which is $P^--KSK^{\\mathsf T}=(I-KH)P^-$. $\\square$</p>\n<p>So one stores only $\\hat x$ and $P$. All old measurements are in them. And the third goal of the figure shows a limit: some parts of a state can never be found from a sensor. Whether this is so depends only on $F$ and $H$. It is the question of <a href=\"./feedback-control.html#observe\">observability</a> in control theory.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n<p>Watch <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> of $\\Sigma$ in the readout: it grows during predict (volume in state space spreads) and shrinks during update (the slice picks up information). Pick the $y$-axis to observe and the predict step's shear has more to fix; pick the $x$-axis and the cross-correlation is what gets collapsed.</p>\n\n"
         },
         {
           "type": "quiz",
@@ -231,19 +299,11 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./kalman-filtering-and-state-estimation.html#gain\">Kalman filtering and state estimation</a> · The Kalman gain as optimal mixing</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -252,33 +312,53 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gain\">\n<h2>5. Why this correction is the best</h2>\n<p>Suppose that we did not know the formula for $K$. The ship has the covariance matrix $\\begin{pmatrix}4&2\\\\2&3\\end{pmatrix}$ for the place and the speed, and we measure the place with the variance $1$. If the ship is $1$ further than expected, we move the place by $L_1$ and the speed by $L_2$. Drag the correction $(L_1,L_2)$, and look at the mean square errors.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"gain\">\n<h2>5. The Kalman gain as optimal mixing</h2>\n\n<p>The matrix $K_t = \\Sigma_{t\\mid t-1}H^\\top(H\\Sigma_{t\\mid t-1}H^\\top + R)^{-1}$ is forced on you by an optimality principle. Hold the prior $\\Sigma_{t\\mid t-1}$ fixed and ask: among all linear update rules $\\hat x_{t\\mid t} = \\hat x_{t\\mid t-1} + L\\,(y_t - H\\hat x_{t\\mid t-1})$ (the residual in parentheses is called the <em>innovation</em>), which $L$ minimises the trace of the posterior covariance? Differentiating in $L$ and setting the gradient to zero gives $L = K_t$ on the nose. Three estimation frameworks land at the same matrix:</p>\n\n<ul>\n  <li><strong>MMSE</strong> (<em>minimum mean-squared error</em>) — pick $\\hat x$ to minimise $\\mathbb{E}\\|\\hat x - x\\|^2$ given $y$.</li>\n  <li><strong>MAP</strong> (<em>maximum a posteriori</em>) — pick the $\\hat x$ that maximises $p(x\\mid y)$; equivalently, minimises $\\tfrac12(x-\\hat x_{t\\mid t-1})^\\top\\Sigma^{-1}(\\cdots) + \\tfrac12(y-Hx)^\\top R^{-1}(\\cdots)$.</li>\n  <li><strong>WLS</strong> (<em>weighted least squares</em>) — stack the prediction $\\hat x_{t\\mid t-1}$ and the $m$-dimensional observation $y_t$ as a joint residual and minimise with the inverse-noise weight matrices.</li>\n</ul>\n\n<p>This three-way agreement is special to the linear-Gaussian world — once the model is nonlinear or the noise is heavy-tailed, the three frameworks disagree and Kalman becomes a heuristic instead of an exact filter.</p>\n\n<p>A concrete check: with prior $\\Sigma_{\\mathrm{pred}}=\\begin{pmatrix}1 & 0\\\\ 0 & 0.5\\end{pmatrix}$, $H=[1\\;0]$, $R=0.25$, the innovation covariance is $H\\Sigma H^\\top + R = 1.25$ and $K = \\Sigma H^\\top/1.25 = (0.8,\\,0)^\\top$. The filter moves $\\hat x$ by $0.8$ of the residual in the $x$-direction; the unobserved $y$-coordinate is unmoved because the prior was uncorrelated. After update, $\\Sigma_{\\mathrm{post}} = \\mathrm{diag}(0.2,\\,0.5)$ — the observed axis shrinks by the factor $R/(H\\Sigma H^\\top+R) = 0.2$; the unobserved axis is untouched.</p>\n\n<aside class=\"note\">The letter $R$ is overloaded across the section: here it is the observation-noise covariance; in <a href=\"./optimal-control-and-dynamic-programming.html#lqr\">LQR</a> it is the control-effort cost matrix; in <a href=\"./mathematical-finance.html#risk-neutral\">mathematical finance</a> it can be the risk-free rate. They are conceptually different objects that happen to share the symbol — when reading LQG literature (the LQR + Kalman bundle) both $R$'s appear in the same equations, so context-switching is mandatory.</aside>\n\n"
         },
         {
           "type": "widget",
-          "slug": "estimate-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-kf-gain",
-            "title": "Choose the correction",
-            "hint": "drag the blue point",
-            "figure": "gain"
+            "widgetId": "w-gain",
+            "title": "How the gain mixes prior and observation",
+            "hint": "Sweep $R$ from sharp to noisy; watch $K$ shrink and $\\Sigma_{\\mathrm{post}}$ expand.",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "gain-R",
+                "label": "observation noise $R$",
+                "min": 0.02,
+                "max": 3,
+                "value": 0.3,
+                "format": "separate",
+                "step": 0.01
+              },
+              {
+                "type": "span",
+                "id": "gain-Rv",
+                "class": "pill"
+              }
+            ],
+            "svg": {
+              "id": "gain-svg",
+              "viewBox": "-180 -180 360 360",
+              "role": "img",
+              "ariaLabel": "Prior ellipse and posterior ellipse as observation noise R varies",
+              "title": "Prior ellipse and posterior ellipse as observation noise R varies"
+            },
+            "readout": {
+              "id": "gain-out"
+            },
+            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('gain-svg');\n  const out = document.getElementById('gain-out');\n  const Rs = document.getElementById('gain-R');\n  const Rv = document.getElementById('gain-Rv');\n  // Fixed prior covariance (visible asymmetric ellipse)\n  const Sigma = [[0.9, 0.4],[0.4, 0.6]];\n  // Observe x-coordinate: H = [1, 0]\n  function eig2(A){\n    const a=A[0][0], b=A[0][1], d=A[1][1];\n    const tr = a+d, det = a*d - b*b;\n    const disc = Math.max(0, tr*tr/4 - det);\n    const l1 = tr/2 + Math.sqrt(disc), l2 = tr/2 - Math.sqrt(disc);\n    let v1;\n    if(Math.abs(b) > 1e-9) v1 = [b, l1-a];\n    else v1 = (a >= d) ? [1,0] : [0,1];\n    const n = Math.hypot(v1[0],v1[1])||1; v1=[v1[0]/n, v1[1]/n];\n    return {l1:Math.max(1e-9,l1), l2:Math.max(1e-9,l2), v1};\n  }\n  function ellipsePath(S, scale){\n    const e = eig2(S);\n    const a = scale*Math.sqrt(e.l1), b = scale*Math.sqrt(e.l2);\n    const theta = Math.atan2(e.v1[1], e.v1[0]);\n    let d='';\n    for(let i=0;i<=64;i++){\n      const ph = 2*Math.PI*i/64;\n      const x = a*Math.cos(ph), y = b*Math.sin(ph);\n      const c = Math.cos(theta), s = Math.sin(theta);\n      const X = x*c - y*s, Y = x*s + y*c;\n      d += (i?'L':'M')+X.toFixed(2)+' '+Y.toFixed(2);\n    }\n    return d+'Z';\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG('line',{x1:-160,y1:0,x2:160,y2:0,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:0,y1:-160,x2:0,y2:160,stroke:'var(--line)'}));\n    const R = parseFloat(Rs.value);\n    Rv.textContent = 'R = '+R.toFixed(2);\n    // K = Sigma H^T / (H Sigma H^T + R), with H=[1,0]\n    const HSHt = Sigma[0][0];\n    const K = [Sigma[0][0]/(HSHt+R), Sigma[1][0]/(HSHt+R)];\n    // posterior Sigma = (I - K H) Sigma; with H=[1,0] this is\n    // Sigma' = Sigma - K * [Sigma[0][0], Sigma[0][1]]\n    const Sp = [\n      [Sigma[0][0] - K[0]*Sigma[0][0], Sigma[0][1] - K[0]*Sigma[0][1]],\n      [Sigma[1][0] - K[1]*Sigma[0][0], Sigma[1][1] - K[1]*Sigma[0][1]]\n    ];\n    // symmetrise for display\n    Sp[0][1] = Sp[1][0] = (Sp[0][1]+Sp[1][0])/2;\n    const scale = 110;\n    // prior\n    svg.appendChild(SVG('path',{d:ellipsePath(Sigma, scale), fill:'none', stroke:'var(--blue)','stroke-width':1.6,'stroke-opacity':0.7,'stroke-dasharray':'4 3'}));\n    // posterior\n    svg.appendChild(SVG('path',{d:ellipsePath(Sp, scale), fill:'var(--yellow)','fill-opacity':0.15, stroke:'var(--yellow)','stroke-width':2}));\n    // x-axis observation indicator\n    svg.appendChild(SVG('line',{x1:-150,y1:0,x2:150,y2:0,stroke:'var(--pink)','stroke-width':1.5,'stroke-opacity':0.6,'stroke-dasharray':'5 3'}));\n    // legend\n    const lg = SVG('g',{transform:'translate(-170,-170)'});\n    [['var(--blue)','prior','dash'], ['var(--yellow)','posterior','solid'], ['var(--pink)','observed axis','dash']].forEach(([c,n,k],i)=>{\n      lg.appendChild(SVG('line',{x1:0,y1:8+i*14,x2:18,y2:8+i*14,stroke:c,'stroke-width':2,'stroke-dasharray': k==='dash'?'4 3':null}));\n      const t = SVG('text',{x:24,y:12+i*14,'font-size':11,fill:'var(--mute)'}); t.textContent=n; lg.appendChild(t);\n    });\n    svg.appendChild(lg);\n    const ep = eig2(Sp), e = eig2(Sigma);\n    out.textContent = 'K = ['+K[0].toFixed(3)+', '+K[1].toFixed(3)+']    '+\n      'prior det = '+(e.l1*e.l2).toFixed(4)+'    post det = '+(ep.l1*ep.l2).toFixed(4)+\n      '    shrink ratio = '+((ep.l1*ep.l2)/(e.l1*e.l2)).toFixed(3);\n  }\n  Rs.addEventListener('input', draw); draw();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-gain"
         },
         {
           "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem.</strong> If one corrects by any matrix $L$, $\\hat x=\\hat x^-+Ls$, then the sum of the mean square errors of all parts is <p style=\"text-align:center\">$\\displaystyle \\operatorname{tr}\\bigl((I-KH)P^-\\bigr)+\\operatorname{tr}\\bigl((L-K)\\,S\\,(L-K)^{\\mathsf T}\\bigr).$</p> The second term is never negative, and it is $0$ only for $L=K$. Here $\\operatorname{tr}$ is the sum of the entries on the diagonal.</div>\n<p><strong>Proof.</strong> The error is $e^--Ls=(e^--Ks)-(L-K)s$. By the last section the two parts are independent, and their means are $0$. So their covariance matrices add. The first one is $(I-KH)P^-$, and the second one is $(L-K)S(L-K)^{\\mathsf T}$. Since $S$ is positive definite, the trace of the second one is positive if $L\\ne K$. $\\square$</p>\n<p>In the figure $S=4+1=5$, so the sum is $3+5\\,|L-K|^2$, and its curves are circles around $K=(0.8,0.4)$.</p>\n<p>Could a rule that is not linear do better? If all is normal, no: the mean $\\hat x$ of what we know has the smallest mean square error of all estimates that use the measurements. If the pushes and errors are not normal, but have the same variances and still do not go together, then the filter is the best <em>linear</em> rule, and a rule of another kind can be better.</p>\n<p>There is a mirror picture. To steer a system at the smallest cost one solves the same equation for $P$, but backwards in time and with $F$ and $H$ replaced by $F^{\\mathsf T}$ and the transposed matrix of the controls. See <a href=\"./optimal-control-and-dynamic-programming.html#lqr\">the linear regulator</a> (there in continuous time).</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "\n\n<p>$R\\to0$ collapses the ellipse onto the dashed pink line (the $x$-coordinate is now known); $R\\to\\infty$ leaves the prior unchanged. In between, you can read off the precision-weighted compromise as a smooth pinch.</p>\n\n"
         },
         {
           "type": "quiz",
@@ -287,15 +367,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./feedback-control.html#observe\">Observability and observers</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
         },
         {
           "type": "raw",
@@ -303,11 +375,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -316,34 +384,198 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tracking\">\n<h2>6. Now and looking back</h2>\n<p>A ship moves with nearly constant speed. Nine times its place is measured, with the variance $1$. The filter draws the blue line: at each time it knows only the measurements up to that time. But if we write a report later, we know all nine. The green line uses all of them for each time. Move the fifth measurement, the yellow point, and watch both lines.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"tracking\">\n<h2>6. Tracking a 2D moving target</h2>\n\n<p>Lift to the running example that built the whole field. The <em>constant-velocity</em> (CV) model treats acceleration as white noise: state is $(p_x,p_y,v_x,v_y)$, dynamics over time-step $\\Delta t$ propagate position by $v\\Delta t$ and leave velocity nominally unchanged, with all uncertainty injected through the acceleration channel.</p>\n\n$$F = \\begin{pmatrix}1 & 0 & \\Delta t & 0\\\\ 0 & 1 & 0 & \\Delta t\\\\ 0 & 0 & 1 & 0\\\\ 0 & 0 & 0 & 1\\end{pmatrix},\\qquad H = \\begin{pmatrix}1 & 0 & 0 & 0\\\\ 0 & 1 & 0 & 0\\end{pmatrix}.$$\n\n<p>The sensor sees only position, never velocity directly. Yet $\\Sigma_t$ develops nonzero $(p,v)$ off-diagonal entries after a few steps — exactly because the filter has noticed that the residuals $y_t - H\\hat x_{t\\mid t-1}$ are correlated across time in a way consistent with a moving target.</p>\n\n<p>Watch the off-diagonal coupling appear in one step. Take the 1D slice $(p,v)$ with $F=\\begin{pmatrix}1 & \\Delta t\\\\ 0 & 1\\end{pmatrix}$ and a diagonal prior $\\Sigma_0 = \\mathrm{diag}(\\sigma_p^2,\\sigma_v^2)$. Then</p>\n\n$$F\\Sigma_0 F^\\top = \\begin{pmatrix}\\sigma_p^2 + \\Delta t^2\\sigma_v^2 & \\Delta t\\,\\sigma_v^2\\\\ \\Delta t\\,\\sigma_v^2 & \\sigma_v^2\\end{pmatrix}.$$\n\n<p>The off-diagonal $\\Delta t\\,\\sigma_v^2$ wasn't there a moment ago. Add the CV process noise $Q$ (which also has a $\\Delta t^2/2$ off-diagonal — see the quiz) and the coupling deepens. Once the prior has that off-diagonal, the next position observation's update touches the velocity components too: that's mechanically how observing only positions improves the velocity estimate. Eliminating velocity from the picture by hand throws this signal away; that's the whole reason the Kalman tracker beats every naive position-only smoother.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "estimate-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-kf-past",
-            "title": "The filter and the look back",
-            "hint": "move the fifth measurement",
-            "figure": "past",
-            "controls": "<div class=\"row\"><label for=\"pa-y\">fifth measurement</label><input id=\"pa-y\" type=\"range\" min=\"-8\" max=\"16\" step=\"1\" value=\"0\" aria-label=\"The shift of the fifth measurement, in halves\"><span id=\"pa-y-v\" class=\"small\"></span></div>"
+            "widgetId": "w-track",
+            "title": "A Kalman tracker following a wobbly trajectory",
+            "hint": "Press <em>play</em>. Crank $R$ and watch the ellipses balloon.",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "trk-q",
+                "label": "process $q$",
+                "min": 0.001,
+                "max": 0.04,
+                "value": 0.008,
+                "format": "separate",
+                "step": 0.001
+              },
+              {
+                "type": "slider",
+                "id": "trk-r",
+                "label": "sensor $R$",
+                "min": 0.005,
+                "max": 0.4,
+                "value": 0.05,
+                "format": "separate",
+                "step": 0.005
+              },
+              {
+                "type": "button",
+                "id": "trk-play",
+                "text": "play"
+              },
+              {
+                "type": "button",
+                "id": "trk-reset",
+                "text": "reset"
+              }
+            ],
+            "svg": {
+              "id": "trk-svg",
+              "viewBox": "-250 -180 500 360",
+              "role": "img",
+              "ariaLabel": "Two-dimensional target track with uncertainty ellipses around the filter estimate",
+              "title": "Two-dimensional target track with uncertainty ellipses around the filter estimate"
+            },
+            "readout": {
+              "id": "trk-out"
+            },
+            "bodyScript": "\n\n<script>\n(function(){\n  const svg = document.getElementById('trk-svg');\n  const out = document.getElementById('trk-out');\n  const qSl = document.getElementById('trk-q');\n  const rSl = document.getElementById('trk-r');\n  const playBtn = document.getElementById('trk-play');\n  const resetBtn = document.getElementById('trk-reset');\n  const dt = 0.1;\n  const N = 140;\n  // truth: smooth Lissajous-ish curve\n  const truth = Array.from({length:N}, (_,i)=>{\n    const t = i*dt;\n    return {px: 1.4*Math.sin(0.8*t), py: 0.9*Math.sin(1.3*t + 0.7)};\n  });\n  // deterministic noise streams\n  function makeStream(seed){\n    let s = seed >>> 0;\n    return () => {\n      s = (s*1664525+1013904223)>>>0;\n      const u1 = s/4294967296;\n      s = (s*1664525+1013904223)>>>0;\n      const u2 = s/4294967296;\n      return Math.sqrt(-2*Math.log(u1+1e-9))*Math.cos(2*Math.PI*u2);\n    };\n  }\n  let state;\n  function reset(){\n    state = {\n      t: 0,\n      x: [0,0,0,0],\n      P: [[0.5,0,0,0],[0,0.5,0,0],[0,0,0.3,0],[0,0,0,0.3]],\n      filtered: [],\n      ells: [],\n      obs: [],\n      stream: makeStream(31337)\n    };\n    draw();\n  }\n  // 4x4 helpers (specialised)\n  function predict(x, P, q){\n    // F is constant; F x:\n    const xn = [x[0]+dt*x[2], x[1]+dt*x[3], x[2], x[3]];\n    // P' = F P F^T + Q\n    // F P:\n    const FP = [\n      [P[0][0]+dt*P[2][0], P[0][1]+dt*P[2][1], P[0][2]+dt*P[2][2], P[0][3]+dt*P[2][3]],\n      [P[1][0]+dt*P[3][0], P[1][1]+dt*P[3][1], P[1][2]+dt*P[3][2], P[1][3]+dt*P[3][3]],\n      [P[2][0], P[2][1], P[2][2], P[2][3]],\n      [P[3][0], P[3][1], P[3][2], P[3][3]]\n    ];\n    // (F P) F^T:\n    const FPFt = [\n      [FP[0][0]+dt*FP[0][2], FP[0][1]+dt*FP[0][3], FP[0][2], FP[0][3]],\n      [FP[1][0]+dt*FP[1][2], FP[1][1]+dt*FP[1][3], FP[1][2], FP[1][3]],\n      [FP[2][0]+dt*FP[2][2], FP[2][1]+dt*FP[2][3], FP[2][2], FP[2][3]],\n      [FP[3][0]+dt*FP[3][2], FP[3][1]+dt*FP[3][3], FP[3][2], FP[3][3]]\n    ];\n    // Q: pump noise into the velocity components (classic CV-model Q)\n    const Qm = [\n      [q*dt*dt*dt/3, 0, q*dt*dt/2, 0],\n      [0, q*dt*dt*dt/3, 0, q*dt*dt/2],\n      [q*dt*dt/2, 0, q*dt, 0],\n      [0, q*dt*dt/2, 0, q*dt]\n    ];\n    const Pn = FPFt.map((row,i)=> row.map((v,j)=> v + Qm[i][j]));\n    return {x:xn, P:Pn};\n  }\n  function update(x, P, y, r){\n    // H = [[1,0,0,0],[1,0]:[0,1,0,0]]\n    // innovation S = H P H^T + R = top-left 2x2 of P plus r I\n    const S = [[P[0][0]+r, P[0][1]],[P[1][0], P[1][1]+r]];\n    const detS = S[0][0]*S[1][1] - S[0][1]*S[1][0];\n    const Sinv = [[S[1][1]/detS, -S[0][1]/detS],[-S[1][0]/detS, S[0][0]/detS]];\n    // K = P H^T S^-1, shape 4x2\n    const PHt = [[P[0][0], P[0][1]],[P[1][0], P[1][1]],[P[2][0], P[2][1]],[P[3][0], P[3][1]]];\n    const K = PHt.map(row => [\n      row[0]*Sinv[0][0]+row[1]*Sinv[1][0],\n      row[0]*Sinv[0][1]+row[1]*Sinv[1][1]\n    ]);\n    // y - H x\n    const innov = [y[0]-x[0], y[1]-x[1]];\n    const xn = x.map((v,i)=> v + K[i][0]*innov[0] + K[i][1]*innov[1]);\n    // P' = (I - K H) P\n    // K H is 4x4 with first two columns = K[*][0], K[*][1] and last two = 0\n    const KH = [\n      [K[0][0], K[0][1], 0, 0],\n      [K[1][0], K[1][1], 0, 0],\n      [K[2][0], K[2][1], 0, 0],\n      [K[3][0], K[3][1], 0, 0]\n    ];\n    const ImKH = [\n      [1-KH[0][0], -KH[0][1], 0, 0],\n      [-KH[1][0], 1-KH[1][1], 0, 0],\n      [-KH[2][0], -KH[2][1], 1, 0],\n      [-KH[3][0], -KH[3][1], 0, 1]\n    ];\n    const Pn = [0,1,2,3].map(i=> [0,1,2,3].map(j=>\n      ImKH[i][0]*P[0][j]+ImKH[i][1]*P[1][j]+ImKH[i][2]*P[2][j]+ImKH[i][3]*P[3][j]));\n    return {x:xn, P:Pn};\n  }\n  function eig2(A00,A01,A11){\n    const tr = A00+A11, det = A00*A11 - A01*A01;\n    const disc = Math.max(0, tr*tr/4 - det);\n    const l1 = tr/2 + Math.sqrt(disc), l2 = tr/2 - Math.sqrt(disc);\n    let v1;\n    if(Math.abs(A01) > 1e-9) v1 = [A01, l1-A00];\n    else v1 = (A00 >= A11) ? [1,0] : [0,1];\n    const n = Math.hypot(v1[0],v1[1])||1; v1=[v1[0]/n, v1[1]/n];\n    return {l1:Math.max(1e-12,l1), l2:Math.max(1e-12,l2), v1};\n  }\n  function step(){\n    const q = parseFloat(qSl.value);\n    const r = parseFloat(rSl.value);\n    let {x, P} = predict(state.x, state.P, q);\n    const tr = truth[state.t];\n    const y = [tr.px + Math.sqrt(r)*state.stream(), tr.py + Math.sqrt(r)*state.stream()];\n    ({x, P} = update(x, P, y, r));\n    state.x = x; state.P = P;\n    state.filtered.push({px:x[0], py:x[1]});\n    state.obs.push({x:y[0], y:y[1]});\n    state.ells.push({P00:P[0][0], P01:P[0][1], P11:P[1][1], px:x[0], py:x[1]});\n    state.t += 1;\n  }\n  function replay(n){ reset(); while(state.t < n) step(); draw(); }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const X = px => 100*px;\n    const Y = py => -100*py;\n    // axes\n    svg.appendChild(SVG('line',{x1:-180,y1:0,x2:180,y2:0,stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    svg.appendChild(SVG('line',{x1:0,y1:-110,x2:0,y2:110,stroke:'var(--line)','stroke-dasharray':'3 3'}));\n    // truth curve (ground truth in full)\n    let dT='';\n    for(let i=0;i<N;i++) dT += (i?'L':'M')+X(truth[i].px).toFixed(2)+' '+Y(truth[i].py).toFixed(2);\n    svg.appendChild(SVG('path',{d:dT,fill:'none',stroke:'var(--cyan)','stroke-width':1.4,'stroke-opacity':0.45}));\n    // observations\n    state.obs.forEach(o=>{\n      svg.appendChild(SVG('circle',{cx:X(o.x),cy:Y(o.y),r:1.4,fill:'var(--pink)','fill-opacity':0.7}));\n    });\n    // filtered curve\n    if(state.filtered.length){\n      let dF='';\n      state.filtered.forEach((p,i)=> dF += (i?'L':'M')+X(p.px).toFixed(2)+' '+Y(p.py).toFixed(2));\n      svg.appendChild(SVG('path',{d:dF,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    }\n    // sparse ellipses (every ~8th step) showing position-block of covariance;\n    // the frame has 50 px of margin around the track so the ellipses at the largest R and Q still fit\n    state.ells.forEach((e,i)=>{\n      if(i%8 !== 0 && i !== state.ells.length-1) return;\n      const eig = eig2(e.P00, e.P01, e.P11);\n      const a = 100*1.5*Math.sqrt(eig.l1), b = 100*1.5*Math.sqrt(eig.l2);\n      const theta = Math.atan2(eig.v1[1], eig.v1[0])*180/Math.PI;\n      const g = SVG('g',{transform:`translate(${X(e.px).toFixed(2)} ${Y(e.py).toFixed(2)}) rotate(${(-theta).toFixed(2)})`});\n      g.appendChild(SVG('ellipse',{cx:0,cy:0,rx:a.toFixed(2),ry:b.toFixed(2),fill:'none',stroke:'var(--yellow)','stroke-opacity':0.45,'stroke-width':1}));\n      svg.appendChild(g);\n    });\n    // legend\n    const lg = SVG('g',{transform:'translate(-245,-170)'});\n    [['var(--cyan)','truth',true], ['var(--yellow)','filter',true], ['var(--pink)','obs',false]].forEach(([c,n2,line],i)=>{\n      if(line){ lg.appendChild(SVG('line',{x1:0,y1:6+i*12,x2:14,y2:6+i*12,stroke:c,'stroke-width':2})); }\n      else { lg.appendChild(SVG('circle',{cx:7,cy:6+i*12,r:2,fill:c})); }\n      const t = SVG('text',{x:18,y:9+i*12,'font-size':10,fill:'var(--mute)'}); t.textContent=n2; lg.appendChild(t);\n    });\n    svg.appendChild(lg);\n    const last = state.ells.length ? state.ells[state.ells.length-1] : null;\n    if(last){\n      const sd = Math.sqrt((last.P00+last.P11)/2);\n      out.textContent = 't='+state.t+'/'+N+'    position 1σ ≈ '+sd.toFixed(3)+\n        '    velocity uncertainty via off-diagonal: '+state.P[0][2].toFixed(3);\n    } else {\n      out.textContent = 'press play to start';\n    }\n  }\n  const player = playback(playBtn, {\n    figure: svg, every: 40,   // the whole track in 5.6 s\n    onStart: () => { if(state.t >= N) reset(); },\n    step: () => { step(); draw(); return state.t < N; }\n  });\n  resetBtn.addEventListener('click', ()=>{ player.pause(); reset(); });\n  [qSl, rSl].forEach(el=> el.addEventListener('input', ()=>{\n    // Paused: re-run the filter with the new Q, R up to where it was (the whole track if not started).\n    // Playing: they take effect on the next tick.\n    if(!player.playing) replay(state.t || N);\n  }));\n  reset();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
+          "type": "widget-script",
+          "ref": "w-track"
         },
         {
           "type": "raw",
-          "html": "<p>For the filter we took the state $(p,v)$ with $F=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ and $H=(1\\;\\;0)$. Unknown pushes change the speed all the time. If they are like a path of <a href=\"./stochastic-processes-and-martingales.html#continuous-martingales\">Brown</a> with the strength $q$, then the matrix for a step of the length $1$ is <p style=\"text-align:center\">$\\displaystyle Q=q\\begin{pmatrix}\\tfrac13&\\tfrac12\\\\[2pt]\\tfrac12&1\\end{pmatrix}.$</p> A push early in the step changes the place more than a late one. The mean of $(1-\\tau)^2$ for $\\tau$ between $0$ and $1$ is $\\frac13$, and the mean of $1-\\tau$ is $\\frac12$.</p>\n<p>The green line comes from a second round, backwards in time (Rauch, Tung and Striebel 1965). At the last time it is the same as the filter. Then for each earlier time <p style=\"text-align:center\">$\\displaystyle \\hat x_t^{\\text{all}}=\\hat x_t+G_t\\bigl(\\hat x_{t+1}^{\\text{all}}-\\hat x_{t+1}^-\\bigr),\\qquad G_t=P_tF^{\\mathsf T}\\bigl(P_{t+1}^-\\bigr)^{-1}.$</p> In words: if the look back finds that the ship was somewhere else at the time $t+1$ than predicted, then it corrects the time $t$ too. $G_t$ is again a gain. It says how much of a surprise about $x_{t+1}$ belongs to $x_t$.</p>"
+          "html": "\n\n<p>Two qualitative behaviours to play with:</p>\n<ul>\n  <li><strong>Crank $R$ up</strong> — sensor goes noisy. The filter trusts its dynamic model more and the yellow trace becomes a smoothed version of the truth that lags the high-frequency wiggles in the observations.</li>\n  <li><strong>Crank $Q$ up</strong> — process noise admits the model could be wrong. The filter trusts observations more and chases each measurement; uncertainty ellipses stay roughly the same size but the trace gets jittery.</li>\n</ul>\n\n<aside class=\"note\">The diagonal of $Q$ in this widget is structured as $q\\cdot\\bigl(\\Delta t^3/3,\\Delta t^3/3,\\Delta t,\\Delta t\\bigr)$ with off-diagonal $q\\Delta t^2/2$ couplings — the standard \"noise on acceleration, propagated through the kinematics\" choice for a CV model. That structure is why the velocity components stay correlated with positions through prediction.</aside>\n\n"
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "\n  <p>The widget above turns the model knobs ($Q$, $R$) — you never touch an individual measurement. Now hold the model fixed and grab the measurements themselves. Eight position observations feed the same CV filter (per-axis $[p,v]$ state, the $Q$ structure from the note above, $q=0.6$, $\\sigma_r = 12$ px). Two estimates are drawn: the <strong>causal filter</strong> $p(x_t \\mid z_0,\\dots,z_t)$, which can only react <em>from the dragged step onward</em> and only by the gain fraction, and the <strong>Rauch–Tung–Striebel smoother</strong> $p(x_t \\mid z_0,\\dots,z_T)$ — the same posterior conditioned on the <em>whole</em> record, re-explaining both sides of a surprise in hindsight. (No relation to the naive position-only smoothers dismissed above: this is the exact Bayesian posterior, run backward through the same $(p,v)$-coupled model — and it is a post-hoc reanalysis no online tracker can use.) Yank one observation off the track and watch the two disagree about the past.</p>\n\n"
+        },
+        {
+          "type": "widget",
+          "slug": "draggable-points-2d",
+          "params": {
+            "widgetId": "w-kf-drag-obs",
+            "svgId": "kf-drag-obs-svg",
+            "outputId": "kf-drag-obs-out",
+            "title": "Drag the observations — filter vs smoother",
+            "hint": "drag any $z_t$: the yellow causal filter bends only from $t$ onward (and only by the gain $K$); the violet RTS smoother bends on <em>both</em> sides — hindsight beats causality",
+            "svgTitle": "Eight draggable observations of a 2D track with the causal Kalman filter estimate and the RTS smoothed estimate recomputed live",
+            "viewBox": "0 0 640 360",
+            "svgWidth": 640,
+            "svgHeight": 360,
+            "points": [
+              {
+                "id": "z0",
+                "x": 70,
+                "y": 246,
+                "color": "var(--cyan)",
+                "label": "t=0",
+                "minX": 30,
+                "maxX": 610,
+                "minY": 40,
+                "maxY": 320,
+                "name": "Observation at t = 0"
+              },
+              {
+                "id": "z1",
+                "x": 138,
+                "y": 216,
+                "color": "var(--cyan)",
+                "label": "t=1",
+                "minX": 30,
+                "maxX": 610,
+                "minY": 40,
+                "maxY": 320,
+                "name": "Observation at t = 1"
+              },
+              {
+                "id": "z2",
+                "x": 206,
+                "y": 218,
+                "color": "var(--cyan)",
+                "label": "t=2",
+                "minX": 30,
+                "maxX": 610,
+                "minY": 40,
+                "maxY": 320,
+                "name": "Observation at t = 2"
+              },
+              {
+                "id": "z3",
+                "x": 274,
+                "y": 199,
+                "color": "var(--cyan)",
+                "label": "t=3",
+                "minX": 30,
+                "maxX": 610,
+                "minY": 40,
+                "maxY": 320,
+                "name": "Observation at t = 3"
+              },
+              {
+                "id": "z4",
+                "x": 342,
+                "y": 214,
+                "color": "var(--cyan)",
+                "label": "t=4",
+                "minX": 30,
+                "maxX": 610,
+                "minY": 40,
+                "maxY": 320,
+                "name": "Observation at t = 4"
+              },
+              {
+                "id": "z5",
+                "x": 410,
+                "y": 208,
+                "color": "var(--cyan)",
+                "label": "t=5",
+                "minX": 30,
+                "maxX": 610,
+                "minY": 40,
+                "maxY": 320,
+                "name": "Observation at t = 5"
+              },
+              {
+                "id": "z6",
+                "x": 478,
+                "y": 232,
+                "color": "var(--cyan)",
+                "label": "t=6",
+                "minX": 30,
+                "maxX": 610,
+                "minY": 40,
+                "maxY": 320,
+                "name": "Observation at t = 6"
+              },
+              {
+                "id": "z7",
+                "x": 546,
+                "y": 232,
+                "color": "var(--cyan)",
+                "label": "t=7",
+                "minX": 30,
+                "maxX": 610,
+                "minY": 40,
+                "maxY": 320,
+                "name": "Observation at t = 7"
+              }
+            ],
+            "bodyScript": "\n  // per-axis constant-velocity Kalman filter + RTS smoother, state [p, v],\n  // dt = 1, Q = q*[[1/3,1/2],[1/2,1]] (the section's CV structure), H = [1,0]\n  const Qv=0.6, Rv=144; // q and R = (12 px)^2 — fixed; the DATA is what moves\n  function kfAxis(zs){\n    const n=zs.length;\n    // causal init: position from z0, velocity from a diffuse prior\n    // (sigma_v = 50 px/step) -- the estimate at time t uses only z0..zt,\n    // so the yellow trace is exactly p(x_t | z_0..z_t) at every step\n    let x=[zs[0], 0], P=[[Rv,0],[0,2500]];\n    const xf=[], Pf=[], Pp=[], gains=[], innov=[], Sv=[];\n    for(var k=0;k<n;k++){\n      var xpred, Ppred;\n      if(k===0){ xpred=x; Ppred=P; }\n      else {\n        xpred=[x[0]+x[1], x[1]];\n        var a=P[0][0],b=P[0][1],c=P[1][0],d=P[1][1];\n        Ppred=[[a+b+c+d+Qv/3, b+d+Qv/2],[c+d+Qv/2, d+Qv]];\n      }\n      if(k>=1){\n        var S=Ppred[0][0]+Rv, K=[Ppred[0][0]/S, Ppred[1][0]/S];\n        var y=zs[k]-xpred[0];\n        x=[xpred[0]+K[0]*y, xpred[1]+K[1]*y];\n        P=[[(1-K[0])*Ppred[0][0], (1-K[0])*Ppred[0][1]],\n           [Ppred[1][0]-K[1]*Ppred[0][0], Ppred[1][1]-K[1]*Ppred[0][1]]];\n        gains.push(K[0]); innov.push(y); Sv.push(S);\n      } else { x=xpred; P=Ppred; gains.push(0); innov.push(0); Sv.push(1e9); }\n      Pp.push(Ppred); xf.push(x.slice()); Pf.push([P[0].slice(),P[1].slice()]);\n    }\n    const xs=new Array(n); xs[n-1]=xf[n-1].slice();\n    for(var k2=n-2;k2>=0;k2--){\n      var Pk=Pf[k2], P1=Pp[k2+1];\n      var PkFT=[[Pk[0][0]+Pk[0][1], Pk[0][1]],[Pk[1][0]+Pk[1][1], Pk[1][1]]];\n      var det=P1[0][0]*P1[1][1]-P1[0][1]*P1[1][0];\n      var inv=[[P1[1][1]/det,-P1[0][1]/det],[-P1[1][0]/det,P1[0][0]/det]];\n      var C=[[PkFT[0][0]*inv[0][0]+PkFT[0][1]*inv[1][0], PkFT[0][0]*inv[0][1]+PkFT[0][1]*inv[1][1]],\n             [PkFT[1][0]*inv[0][0]+PkFT[1][1]*inv[1][0], PkFT[1][0]*inv[0][1]+PkFT[1][1]*inv[1][1]]];\n      var xpk1=[xf[k2][0]+xf[k2][1], xf[k2][1]];\n      var dx=[xs[k2+1][0]-xpk1[0], xs[k2+1][1]-xpk1[1]];\n      xs[k2]=[xf[k2][0]+C[0][0]*dx[0]+C[0][1]*dx[1], xf[k2][1]+C[1][0]*dx[0]+C[1][1]*dx[1]];\n    }\n    return {filt:xf.map(function(v){return v[0];}), smooth:xs.map(function(v){return v[0];}), gains:gains, innov:innov, S:Sv};\n  }\n  function poly(xsArr, ysArr, color, dash, width){\n    var d2=''; for(var i=0;i<xsArr.length;i++){ d2+=(i?'L':'M')+xsArr[i].toFixed(1)+' '+ysArr[i].toFixed(1)+' '; }\n    var at={d:d2,fill:'none',stroke:color,'stroke-width':width||2,'pointer-events':'none'};\n    if(dash) at['stroke-dasharray']=dash;\n    G.appendChild(SVG('path',at));\n  }\n  function dots(xsArr, ysArr, color, r2){\n    for(var i=0;i<xsArr.length;i++) G.appendChild(SVG('circle',{cx:xsArr[i],cy:ysArr[i],r:r2,fill:color,'pointer-events':'none'}));\n  }\n  function draw(){\n    G.innerHTML='';\n    G.appendChild(SVG('rect',{x:20,y:28,width:600,height:312,fill:'none',stroke:'var(--line)','stroke-width':1,opacity:0.5,'pointer-events':'none'}));\n    var zx=pts.map(function(p){return p.x;}), zy=pts.map(function(p){return p.y;});\n    poly(zx, zy, 'var(--mute)', '3 4', 1.2);\n    var rx=kfAxis(zx), ry=kfAxis(zy);\n    poly(rx.smooth, ry.smooth, 'var(--violet)', null, 2.2);\n    dots(rx.smooth, ry.smooth, 'var(--violet)', 3);\n    poly(rx.filt, ry.filt, 'var(--yellow)', null, 2.2);\n    dots(rx.filt, ry.filt, 'var(--yellow)', 3);\n    var ly=46;\n    function leg(color, txt){ G.appendChild(SVG('line',{x1:32,y1:ly-4,x2:56,y2:ly-4,stroke:color,'stroke-width':3,'pointer-events':'none'}));\n      var t2=SVG('text',{x:62,y:ly,'font-size':11,fill:'var(--ink)','pointer-events':'none'}); t2.textContent=txt; G.appendChild(t2); ly+=16; }\n    leg('var(--mute)','observations z\\u209c (drag them)');\n    leg('var(--yellow)','causal filter  p(x\\u209c | z\\u2080..z\\u209c)');\n    leg('var(--violet)','RTS smoother  p(x\\u209c | all z)');\n    var bigK=1, bigD=0, bigN=0;\n    for(var k=1;k<rx.innov.length;k++){\n      var dN=Math.hypot(rx.innov[k]/Math.sqrt(rx.S[k]), ry.innov[k]/Math.sqrt(ry.S[k]));\n      if(dN>bigD){bigD=dN;bigK=k;bigN=Math.hypot(rx.innov[k], ry.innov[k]);}\n    }\n    var gain=rx.gains[bigK];\n    out.innerHTML='largest normalized innovation at t='+bigK+': \\u2016z \\u2212 H x\\u0302<sub>pred</sub>\\u2016/\\u221aS = <b>'+bigD.toFixed(1)+'</b> ('+bigN.toFixed(0)+' px) \\u00b7 gain K = '+gain.toFixed(2)+\n      ' \\u2014 the filter moves '+Math.round(gain*100)+'% of the way; the smoother re-explains the neighbourhood in hindsight';\n  }\n"
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-kf-drag-obs"
+        },
+        {
+          "type": "raw",
+          "html": "\n\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "quiz",
@@ -352,59 +584,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#markov\">Markov chains</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
-        }
-      ]
-    },
-    {
-      "id": "wrong-model",
-      "blocks": [
-        {
-          "type": "raw",
-          "html": "<section id=\"wrong-model\">\n<h2>7. When the filter is too sure</h2>\n<p>The filter reports not only an estimate but also how good it is. Can we believe this? Take again the ship of section 1, with $q=1$ and $r=4$. We know the truth here, so we can compare. Now something goes wrong. Either the sensor always shows a place that is shifted by the same amount, and the filter does not know it. Or the same measurement reaches the filter several times, and the filter takes the copies for independent measurements.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "widget",
-          "slug": "estimate-planes",
-          "params": {
-            "widgetId": "w-kf-honest",
-            "title": "Reported and true error",
-            "hint": "choose the shift and how often each measurement counts",
-            "figure": "honest",
-            "controls": "<div class=\"row\"><label for=\"ho-b\">shift</label><input id=\"ho-b\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"0\" aria-label=\"The shift of the sensor, in halves\"><span id=\"ho-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ho-m\">counted</label><input id=\"ho-m\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"How often each measurement counts\"><span id=\"ho-m-v\" class=\"small\"></span></div>"
-          }
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>The shift $b$ goes fully into the estimate in the long run, because the errors solve $e=(1-k)e+kb$, so $e=b$. The true mean square error is then $P+b^2$, but the report is still $P$. If a measurement counts $m$ times, the filter calculates with the variance $\\frac rm$. Its report becomes smaller, and the true error becomes larger.</p>\n<p>In practice one does not know the truth. But one sees the surprises $s=y-H\\hat x^-$. If the model is right, they have the mean $0$, the covariance matrix $S$, and different times are independent. So one watches them. A mean that is not $0$ points to a shift. Surprises that are often larger than $S$ allows, or that go together from one time to the next, point to a wrong $Q$ or $R$. A shift that one suspects can be made a part of the state. Then the filter estimates it, if it is observable. For the ship of the figure it is not: a shift of the sensor and another start look the same.</p>\n<p>What if the rule of motion is not linear? Then one often replaces it at each step by its derivative at the estimate. This is the <strong>extended</strong> Kalman filter. A version of it was used on the way to the moon in the Apollo flights. It is no longer exact, and it can fail if the uncertainty is large. Other methods send many sample points through the rule. A state that can be in several quite different places needs more than one ellipse.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -413,15 +593,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>8. Where to go next</h2>\n<ul>\n<li>Steering with a filter: <a href=\"./optimal-control-and-dynamic-programming.html\">optimal control</a> and <a href=\"./feedback-control.html\">feedback control</a>.</li>\n<li>Hidden states with finitely many values: <a href=\"./pomdps-and-belief-states.html\">decisions with a hidden state</a>.</li>\n<li>Time without steps: <a href=\"./stochastic-calculus.html\">stochastic calculus</a> has the tools for it. In continuous time the filter (Kalman and Bucy 1961) is given by a differential equation.</li>\n<li>The rule of Bayes: <a href=\"./probability-theory.html#bayes\">probability theory</a>.</li>\n</ul>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Kalman is exact only in the linear-Gaussian box. The frontier is everything outside it — nonlinear dynamics (EKF, UKF), non-Gaussian posteriors (particle filters), partial observability with unknown parameters (joint state-parameter estimation), and the data-association problem (which measurement corresponds to which target). Variational and message-passing formulations recover Kalman as a special case of <a href=\"./probabilistic-graphical-models.html#belief-propagation\" data-auto-inline-link=\"1\" data-concept-id=\"pgm-belief-propagation\" data-blurb=\"Each variable tells its neighbours what it knows and what it has heard from the others. On a tree this gives all distributions exactly. On a ring news comes back and is counted twice.\">belief propagation</a> on a Gaussian factor graph, opening the door to large-scale graphical-model inference.</p>\n\n<ul>\n<li><a href=\"./optimal-control-and-dynamic-programming.html#lqr\">Optimal control — Linear-quadratic regulator</a> — LQR pairs with the Kalman filter to give LQG, the canonical separation-principle controller for noisy linear systems.</li>\n<li><a href=\"./stochastic-calculus.html#applications\">Stochastic calculus — applications</a> — the continuous-time Kalman–Bucy filter is a Riccati ODE driven by an innovation process; the discrete recursion is its sampled version.</li>\n<li><a href=\"./mathematical-finance.html#ito-finance\">Mathematical finance — Itô diffusions</a> — latent-volatility models for option pricing reduce to a Kalman update when the volatility-driving SDE is linearised around the current estimate.</li>\n<li><a href=\"./probability-theory.html#bayes\">Probability theory — conditional probability and Bayes</a> — the entire filter is one repeated Bayesian update, made tractable by closure of the Gaussian family.</li>\n<li><a href=\"./convex-optimization.html#gradient-proximal\">Convex optimization — gradient methods</a> — the WLS view of the update recasts Kalman as a recursive quadratic optimisation step, the natural bridge to recursive estimation in machine learning.</li>\n</ul>\n</section>\n\n"
         }
       ]
     }
