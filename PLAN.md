@@ -57,7 +57,6 @@ Start with Fourier and Probability to test continuous motion and discrete steps.
 | --- | --- | --- |
 | [Fourier analysis #846](https://github.com/gmadsen/Math-Visualization/issues/846) | Mute one harmonic and scrub the phase | Keep the rotating vector, expression and sum in sync. |
 | [Probability #848](https://github.com/gmadsen/Math-Visualization/issues/848) | Pin a flip count and step to another | Compare discrete states on the same scale and revisit an exact frame. |
-| [Linear algebra #847](https://github.com/gmadsen/Math-Visualization/issues/847) | Predict an image and reveal its two contributions | Respect the prediction boundary and keep the guess visible. |
 | [Differential geometry #849](https://github.com/gmadsen/Math-Visualization/issues/849) | Transport an arrow around a loop | Separate camera movement from progress and preserve a useful still view. |
 
 ### 3. Agree on what the figures share
