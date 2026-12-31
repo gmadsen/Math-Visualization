@@ -912,6 +912,20 @@ const PAGES = [
     quiz: 'sp-filtrations',
   },
   {
+    // Topological data analysis. Plane figures of js/figures/shape-planes.mjs.
+    page: 'topological-data-analysis.html',
+    interact: [
+      { widget: 'w-tda-balls', range: '#ba-r' },
+      { widget: 'w-tda-cycles', click: '#w-tda-cycles-board [data-key="DE"]' },
+      { widget: 'w-tda-order', click: '#w-tda-order-board [data-key="AB"]' },
+      { widget: 'w-tda-move', drag: '#w-tda-move-board [data-key="p5"]', by: [0, 40] },
+      { widget: 'w-tda-cells', click: '#w-tda-cells-board [data-key="c02"]' },
+      { widget: 'w-tda-mapper', range: '#mp-n' },
+      { widget: 'w-tda-thin', range: '#th-k' },
+    ],
+    quiz: 'point-clouds-filtrations',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
