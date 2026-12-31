@@ -1,31 +1,103 @@
 {
   "topic": "stochastic-calculus",
   "title": "Stochastic calculus",
-  "helpers": "// standard-normal helpers (used in several widgets)\nfunction randn(){\n  let u=0,v=0;\n  while(u===0) u=Math.random();\n  while(v===0) v=Math.random();\n  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);\n}",
-  "hero": "<section class=\"hero\">\n  <h1>Stochastic calculus</h1>\n  <p class=\"sub\">Brownian motion has infinite total variation but finite quadratic variation $[B]_t=t$ — classical Riemann–Stieltjes calculus breaks, and a new integral is required. The Itô integral chooses the left endpoint, gains a martingale, and pays in a chain rule with a curvature correction. Out of this come SDEs, Girsanov's drift change, Feynman–Kac's PDE bridge, and the toolbox behind Black–Scholes, the Kalman filter, and optimal stopping.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Stochastic calculus</h1>\n  <p class=\"sub\">Stock prices and particles in water move along paths that have no derivative at any time. The usual integral does not work for such paths. Kiyosi Itô found one that does, and its chain rule has an additional term. This page builds the integral from a simple game and uses it to solve equations with noise.</p>\n</section>",
   "sections": [
+    {
+      "id": "intro",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"intro\">\n<h2>1. A fair game</h2>\n<p>A coin moves a position up or down by $1$. The start is $0$. Before each step we choose a stake $h$. If the step goes up, we win $h$. If it goes down, we lose $h$. A negative stake bets on a step down.</p>\n<p>The stake may depend on everything that has happened so far. It may not depend on the next step, which nobody knows yet. Can a good choice of the stakes beat a fair coin?</p>\n<p>In the figure the green lines are steps up and the pink lines are steps down. The number in each cell is the stake for the next step.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "stochastic-planes",
+          "params": {
+            "widgetId": "w-sc-stakes",
+            "title": "Choose your stakes",
+            "hint": "tap a cell to change its stake",
+            "figure": "stakes"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Let $S_0=0,S_1,S_2,\\dots$ be the positions and $h_k$ the stake for the step from $S_k$ to $S_{k+1}$. The total gain after $n$ steps is</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{k=0}^{n-1}h_k\\,(S_{k+1}-S_k).$</p>\n<p>This is already a stochastic integral, for a walk with steps. Its mean is $0$, because each stake is chosen before the step.</p>\n<p>What do we win if we always stake the position, $h_k=S_k$? Since $(S_{k+1}-S_k)^2=1$, we have $S_{k+1}^2-S_k^2=2S_k(S_{k+1}-S_k)+1$. We add these equations and get</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{k=0}^{n-1}S_k\\,(S_{k+1}-S_k)=\\tfrac12\\bigl(S_n^2-n\\bigr).$</p>\n<p>For a smooth function $s(t)$ with $s(0)=0$ the usual calculus gives $\\int s\\,ds=\\frac12s^2$. Here we have to subtract $\\frac n2$, half the sum of the squares of the steps. This is the main idea of this page.</p>\n<p>Now we let the steps become small and frequent. Then the walk becomes a <a href=\"./probability-theory.html#brownian\">Brownian motion</a> $B_t$: it starts at $B_0=0$, its paths are continuous, its increments over separate time intervals are independent, and $B_t-B_s$ has a normal distribution with mean $0$ and variance $t-s$. We write $\\mathcal F_t$ for the events that the path up to time $t$ decides. A process $H_t$ is <strong>adapted</strong> if $H_t$ is known at time $t$, that is, $\\mathcal F_t$-measurable.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "ito-integral",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ito-integral\">\n<h2>1. The Itô integral</h2>\n\n<p>Brownian motion's paths are continuous but nowhere differentiable, with quadratic variation $\\sum (B_{t_{k+1}}-B_{t_k})^2\\to t$ in $L^2$ as the partition $\\{t_k\\}$ refines. That blows up the total variation, so $\\int H_s\\,dB_s$ <em>cannot</em> be defined pathwise as a Riemann–Stieltjes integral. Itô's idea: build the integral in $L^2$ by approximation on simple processes, then choose an evaluation rule that keeps the integrand <strong>predictable</strong>.</p>\n\n<p><strong>Simple processes.</strong> A process is simple if it has the form $H_s=\\sum_{k=0}^{n-1}\\xi_k\\mathbf{1}_{(t_k,t_{k+1}]}(s)$ with $\\xi_k$ being $\\mathcal{F}_{t_k}$-measurable and bounded. For such $H$, define\n$$\\int_0^t H_s\\,dB_s\\;=\\;\\sum_{k=0}^{n-1}\\xi_k\\,(B_{t_{k+1}\\wedge t}-B_{t_k\\wedge t}).$$\nThe key fact is the <strong>Itô isometry</strong>: $\\mathbb{E}\\big[(\\int_0^t H_s\\,dB_s)^2\\big]=\\mathbb{E}\\int_0^t H_s^2\\,ds$. This makes the simple-process map $H\\mapsto\\int H\\,dB$ an isometry from $L^2(\\Omega\\times[0,T],ds\\,d\\mathbb{P})$ into $L^2(\\mathbb{P})$, and density of simple processes in this $L^2$ extends the integral uniquely.</p>\n\n<p><strong>The result is a martingale.</strong> Predictability of $H$ is what kills drift: $\\mathbb{E}\\big[\\xi_k(B_{t_{k+1}}-B_{t_k})\\mid\\mathcal{F}_{t_k}\\big]=\\xi_k\\cdot\\mathbb{E}[B_{t_{k+1}}-B_{t_k}\\mid\\mathcal{F}_{t_k}]=0$. So $\\int_0^t H_s\\,dB_s$ is a continuous $L^2$-martingale.</p>\n\n<p><strong>Itô vs. Stratonovich.</strong> Choosing the <em>midpoint</em> $\\tfrac{1}{2}(H_{t_k}+H_{t_{k+1}})$ yields the <strong>Stratonovich</strong> integral $\\int H\\circ dB$. It obeys the classical chain rule, but is no longer a martingale; the right-endpoint convention ($H_{t_{k+1}}$) is even worse — it correlates with the increment and adds a drift. The widget below lets you compute $\\int_0^t B_s\\,dB_s$ under each convention on a single Brownian path and see the gap converging to $\\pm t/2$.</p>\n\n"
+          "html": "<section id=\"ito-integral\">\n<h2>2. The Itô integral</h2>\n<p>We want to define $\\int_0^TH_t\\,dB_t$, the gain if at each time $t$ the stake is $H_t$. Why can we not use the usual integral? We look at a path closely. We divide the time from $0$ to $1$ into $n$ equal pieces and add up the steps of the path, once their sizes and once their squares.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stochastic-calc-ito-riemann-sums",
+          "slug": "stochastic-planes",
           "params": {
-            "widgetId": "w-ito",
-            "title": "Riemann sums for $\\int_0^t B_s\\,dB_s$",
-            "hint": "left = Itô · midpoint = Stratonovich · right adds drift",
-            "bodyMarkup": "  <svg id=\"ito-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Comparison of left, midpoint, and right endpoint Riemann sums against Brownian motion</title></svg>\n  <div class=\"row\">\n    <label for=\"ito-N\">partition $N$</label>\n    <input id=\"ito-N\" type=\"range\" min=\"10\" max=\"500\" step=\"5\" value=\"100\">\n    <span id=\"ito-Nv\" class=\"small\">N = 100</span>\n    <button id=\"ito-new\">new path</button>\n  </div>\n  <div class=\"readout\" id=\"ito-out\"></div>",
-            "sectionComment": "§1 — Itô vs Stratonovich vs right-endpoint Riemann sums",
-            "bodyScript": "  const svg=$('#ito-svg'), out=$('#ito-out');\n  const NIn=$('#ito-N'), NV=$('#ito-Nv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  const T=1.0, M=2000; // master fine grid for path\n  let path=null;\n  function genPath(){\n    const dt=T/M, B=new Float64Array(M+1);\n    for(let i=1;i<=M;i++) B[i]=B[i-1]+Math.sqrt(dt)*randn();\n    path=B;\n  }\n  function sums(N){\n    // sample path at N+1 points evenly\n    const idx=k=>Math.round(k*M/N);\n    const Bs=new Array(N+1);\n    for(let k=0;k<=N;k++) Bs[k]=path[idx(k)];\n    let SL=0, SM=0, SR=0;\n    for(let k=0;k<N;k++){\n      const dB=Bs[k+1]-Bs[k];\n      SL += Bs[k]*dB;\n      SM += 0.5*(Bs[k]+Bs[k+1])*dB;\n      SR += Bs[k+1]*dB;\n    }\n    return {SL,SM,SR,Bs};\n  }\n  function draw(){\n    const N=+NIn.value; NV.textContent='N = '+N;\n    const {SL,SM,SR,Bs}=sums(N);\n    svg.innerHTML='';\n    // axes\n    let bmin=Infinity, bmax=-Infinity;\n    for(const v of Bs){ if(v<bmin)bmin=v; if(v>bmax)bmax=v; }\n    const pad=0.3;\n    bmin-=pad; bmax+=pad;\n    const X=k=>x0 + (k/N)*(x1-x0);\n    const Y=v=>y1 - (v-bmin)/(bmax-bmin)*(y1-y0);\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // zero\n    if(bmin<0 && bmax>0){\n      const yz=Y(0);\n      svg.appendChild(SVG('line',{x1:x0,y1:yz,x2:x1,y2:yz,stroke:'var(--mute)','stroke-dasharray':'2 4'}));\n    }\n    // path polyline\n    let d='';\n    for(let k=0;k<=N;k++){ d += (k===0?'M':'L')+X(k)+','+Y(Bs[k])+' '; }\n    svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--yellow)','stroke-width':1.5}));\n    // little dots at sample points (downsample if N huge)\n    const showDots = N<=120;\n    if(showDots){\n      for(let k=0;k<=N;k++){\n        svg.appendChild(SVG('circle',{cx:X(k),cy:Y(Bs[k]),r:1.8,fill:'var(--yellow)'}));\n      }\n    }\n    // overlay rectangles: left-endpoint blocks (Itô)\n    for(let k=0;k<N;k++){\n      const xa=X(k), xb=X(k+1);\n      const va=Bs[k];\n      const yV=Y(va), yZ=Y(0);\n      const yTop=Math.min(yV,yZ), yBot=Math.max(yV,yZ);\n      svg.appendChild(SVG('rect',{x:xa,y:yTop,width:Math.max(0,xb-xa),height:Math.max(0,yBot-yTop),\n        fill: va>=0 ? 'color-mix(in srgb, var(--cyan) 10%, transparent)' : 'color-mix(in srgb, var(--pink) 10%, transparent)',\n        stroke:'var(--cyan)','stroke-width':0.4}));\n    }\n    // title\n    const cap=SVG('text',{x:W/2,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap.textContent = `Brownian path Bₜ on [0,1] · rectangles use left endpoint (Itô) — same widths, different heights for L/M/R`;\n    svg.appendChild(cap);\n    // limits annotation\n    const limit = 0.5*(Bs[N]*Bs[N] - T); // = SL by Itô\n    out.textContent =\n      `Sample sums for ∫₀¹ Bₛ dBₛ at N = ${N}\\n`+\n      `  Itô      (left)     SL = ${SL.toFixed(4)}\\n`+\n      `  Stratonovich (mid)  SM = ${SM.toFixed(4)}\\n`+\n      `  right endpoint      SR = ${SR.toFixed(4)}\\n\\n`+\n      `expected limits as N→∞ on this path:\\n`+\n      `  SL → (B_T² − T)/2  = ${limit.toFixed(4)}   (Itô)\\n`+\n      `  SM → SL + T/2      = ${(limit+T/2).toFixed(4)}   (Stratonovich)\\n`+\n      `  SR → SL + T        = ${(limit+T).toFixed(4)}     (drift = T)`;\n  }\n  $('#ito-new').addEventListener('click',()=>{genPath(); draw();});\n  NIn.addEventListener('input', draw);\n  genPath(); draw();"
+            "widgetId": "w-sc-rough",
+            "title": "Two ways to add up the steps",
+            "hint": "choose a curve and the number of pieces",
+            "figure": "rough",
+            "controls": "<div class=\"row\" id=\"ro-f\" role=\"group\" aria-label=\"Choose the curve\"><button type=\"button\" data-v=\"path\">Brownian path</button><button type=\"button\" data-v=\"smooth\">smooth curve</button></div><div class=\"row\" id=\"ro-n\" role=\"group\" aria-label=\"Choose the number of pieces\"><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"16\">$16$</button><button type=\"button\" data-v=\"64\">$64$</button><button type=\"button\" data-v=\"256\">$256$</button><button type=\"button\" data-v=\"1024\">$1024$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (quadratic variation).</strong> Divide $[0,t]$ into $n$ equal pieces by $0=t_0\\lt t_1\\lt\\dots\\lt t_n=t$. For $n\\to\\infty$ we have $\\sum_k(B_{t_{k+1}}-B_{t_k})^2\\to t$ in mean square.</div>\n<p><strong>Proof.</strong> Let $h=\\frac tn$. Each increment has the variance $h$, so its square has the mean $h$. The sum has the mean $nh=t$. The fourth moment of the increment is $3h^2$, so its square has the variance $3h^2-h^2=2h^2$. The increments are independent, so the variance of the sum is $n\\cdot2h^2=\\frac{2t^2}n\\to0$. $\\square$</p>\n<p>The sum of the squares is at most the largest step times the sum of the sizes. The largest step goes to $0$, because the path is continuous. So the sum of the sizes cannot stay bounded. The usual (Stieltjes) integral $\\int H\\,dB$ needs a path for which this sum is bounded. So we cannot use it.</p>\n<h3>Where do we read the stake?</h3>\n<p>Take $H_t=B_t$ and add up $H\\cdot(B_{t_{k+1}}-B_{t_k})$ over the pieces. We can read $H$ at the left end of each piece, at its right end, or take the mean of both. For smooth functions the limit would be the same.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "stochastic-planes",
+          "params": {
+            "widgetId": "w-sc-sums",
+            "title": "The same path, three sums",
+            "hint": "choose where $B$ is read, the number of pieces and the path; blue is $\\frac12B_t^2$, yellow the sum so far",
+            "figure": "sums",
+            "controls": "<div class=\"row\" id=\"su-w\" role=\"group\" aria-label=\"Choose where B is read\"><button type=\"button\" data-v=\"0\">left end</button><button type=\"button\" data-v=\"0.5\">mean of both</button><button type=\"button\" data-v=\"1\">right end</button></div><div class=\"row\" id=\"su-n\" role=\"group\" aria-label=\"Choose the number of pieces\"><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"16\">$16$</button><button type=\"button\" data-v=\"64\">$64$</button><button type=\"button\" data-v=\"1024\">$1024$</button></div><div class=\"row\" id=\"su-p\" role=\"group\" aria-label=\"Choose the path\"><span class=\"small\">path</span><button type=\"button\" data-v=\"0\">$1$</button><button type=\"button\" data-v=\"1\">$2$</button><button type=\"button\" data-v=\"2\">$3$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Itô takes the left end. This is the rule of the game: the stake is fixed before the step. We build the integral in two stages.</p>\n<p><strong>Stage 1.</strong> A process $H$ is <strong>simple</strong> if there are times $0=t_0\\lt\\dots\\lt t_n=T$ such that on each interval $(t_k,t_{k+1}]$ it has one value $\\xi_k$, where $\\xi_k$ is bounded and already known at time $t_k$. For such $H$ we put</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_0^TH_t\\,dB_t=\\sum_{k=0}^{n-1}\\xi_k\\,(B_{t_{k+1}}-B_{t_k}).$</p>\n<div class=\"ok\"><strong>Theorem (Itô isometry).</strong> For simple $H$ the integral has the mean $0$, and <p style=\"text-align:center\">$\\displaystyle \\mathbb E\\Bigl[\\Bigl(\\int_0^TH_t\\,dB_t\\Bigr)^2\\Bigr]=\\mathbb E\\int_0^TH_t^2\\,dt.$</p></div>\n<p><strong>Proof.</strong> Write $\\Delta_k=B_{t_{k+1}}-B_{t_k}$. The value $\\xi_k$ is known at time $t_k$ and $\\Delta_k$ is independent of the past. So $\\mathbb E[\\xi_k\\Delta_k]=\\mathbb E[\\xi_k]\\,\\mathbb E[\\Delta_k]=0$. In the square of the sum, take a product with $j\\lt k$: the factors $\\xi_j\\Delta_j\\xi_k$ are known at time $t_k$, so $\\mathbb E[\\xi_j\\Delta_j\\xi_k\\Delta_k]=0$. Only the squares remain, and $\\mathbb E[\\xi_k^2\\Delta_k^2]=\\mathbb E[\\xi_k^2]\\,(t_{k+1}-t_k)$. $\\square$</p>\n<p><strong>Stage 2.</strong> Let $H$ be an adapted process with $\\mathbb E\\int_0^TH_t^2\\,dt\\lt\\infty$. (To be precise, $H$ must also be measurable in $t$ and the path together, in such a way that on each interval $[0,t]$ only the path up to $t$ is used. All processes on this page are of this kind.) One can show that there are simple $H^{(n)}$ with $\\mathbb E\\int_0^T(H_t-H_t^{(n)})^2\\,dt\\to0$. By the isometry their integrals form a Cauchy sequence in $L^2$. The limit is the <strong>Itô integral</strong> $\\int_0^TH_t\\,dB_t$. It does not depend on the choice of the $H^{(n)}$, and the isometry holds for it too.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Under this condition on $H$ the process $M_t=\\int_0^tH_s\\,dB_s$ for $0\\le t\\le T$ is a martingale: for $s\\lt t$ the expected value of $M_t$, given everything up to time $s$, is $M_s$. It can be chosen with continuous paths.</div>\n<p><strong>Example.</strong> The sum over the left ends for $H=B$ is $\\frac12B_t^2-\\frac12\\sum_k\\Delta_k^2$. By the theorem on the quadratic variation</p>\n<p style=\"text-align:center\">$\\displaystyle \\int_0^tB_s\\,dB_s=\\tfrac12B_t^2-\\tfrac12t.$</p>\n<p>We test this. The mean of the right side is $\\frac12t-\\frac12t=0$. By the isometry the variance must be $\\int_0^t\\mathbb E[B_s^2]\\,ds=\\int_0^ts\\,ds=\\frac12t^2$, and indeed $\\frac14\\operatorname{Var}(B_t^2)=\\frac14\\cdot2t^2$.</p>\n<p><strong>Example.</strong> If $h(t)$ is a function without randomness, $\\int_0^Th\\,dB$ is a limit of sums of independent normal variables. So it is normal with mean $0$ and variance $\\int_0^Th(t)^2\\,dt$.</p>\n<p>The rule with the mean of both ends gives another integral, named after Stratonovich. For $H=B$ it is $\\frac12B_t^2$, as in usual calculus. The price is that this is not a martingale: its mean $\\frac12t$ grows.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -34,7 +106,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -42,23 +114,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#ito-finance\">Mathematical finance &amp; stochastic control</a> · Itô diffusions in finance</div>\n    <div><a href=\"./stochastic-calculus.html#ito-formula\">Stochastic calculus</a> · Itô's formula</div>\n    <div><a href=\"./stochastic-calculus.html#sde\">Stochastic calculus</a> · Stochastic differential equations</div>\n    <div><a href=\"./stochastic-pdes.html#product\">Stochastic PDEs</a> · Multiplicative noise and intermittency</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ito"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -67,23 +135,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ito-formula\">\n<h2>2. Itô's formula</h2>\n\n<p>For a $C^2$ function $f\\colon\\mathbb{R}\\to\\mathbb{R}$ and an Itô process $X_t$ with $dX_t=b_t\\,dt+\\sigma_t\\,dB_t$, Itô's formula states\n$$df(X_t)=f'(X_t)\\,dX_t+\\tfrac{1}{2}f''(X_t)\\,(dX_t)^2,\\qquad (dX_t)^2=\\sigma_t^2\\,dt.$$\nThe chain rule of ordinary calculus is the first term; the second term is the <strong>Itô correction</strong>, a Taylor remainder $\\tfrac{1}{2}f''(X)\\,d\\langle X\\rangle$ that is invisible for smooth $X$ but unavoidable when the quadratic variation is non-zero.</p>\n\n<p><strong>The pedagogical case: $f(x)=x^2$, $X_t=B_t$.</strong> Naive calculus would say $d(B_t^2)=2B_t\\,dB_t$ and conclude $B_t^2=2\\int_0^t B_s\\,dB_s$. Itô gives\n$$d(B_t^2)=2B_t\\,dB_t+dt\\quad\\Longrightarrow\\quad B_t^2 = 2\\int_0^t B_s\\,dB_s + t.$$\nThe discrepancy is exactly the quadratic variation: along any partition $\\sum(B_{t_{k+1}}-B_{t_k})^2\\to t$. The widget below plots $B_t^2$ in yellow against the naive prediction $2\\int_0^t B_s\\,dB_s$ in pink — the gap fills in to $t$ as time advances.</p>\n\n<p><strong>Time-dependent version.</strong> For $f(t,x)\\in C^{1,2}$,\n$$df(t,X_t)=\\partial_t f\\,dt+\\partial_x f\\,dX_t+\\tfrac{1}{2}\\partial_{xx} f\\,(dX_t)^2.$$\nThis is what makes the exponential martingale work: applying Itô to $f(t,B)=\\exp(\\theta B - \\tfrac{1}{2}\\theta^2 t)$ gives $df=\\theta f\\,dB$, i.e. zero drift. Time-dependent $f$ is also what links SDEs to PDEs in §5.</p>\n\n<div class=\"note\"><strong>Mnemonic: $(dB)^2=dt$, $dt\\,dB=0$, $(dt)^2=0$.</strong> All Itô calculations reduce to a Taylor expansion using these multiplication rules. The first is the only one that's surprising; it's the heart of stochastic calculus.</div>\n\n"
+          "html": "<section id=\"ito-formula\">\n<h2>3. Itô's formula</h2>\n<p>The usual chain rule would give $\\frac12B_t^2=\\int B\\,dB$. This is false, and the difference is $\\frac12t$. We look for the right rule for $f(B_t)$ with any smooth $f$.</p>\n<p>Consider one short step. From the point $x$ the path goes to $x+d$ or $x-d$ with equal probability. What happens to $f$ on average?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stochastic-calc-ito-formula-bsq",
+          "slug": "stochastic-planes",
           "params": {
-            "widgetId": "w-itof",
-            "title": "$B_t^2$ vs. naive $2\\int B\\,dB$",
-            "hint": "gap = $t$ = quadratic variation",
-            "bodyMarkup": "  <svg id=\"itof-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Plot of B_t squared, twice the Ito integral, and their difference t</title></svg>\n  <div class=\"row\">\n    <button id=\"itof-new\">new path</button>\n    <label for=\"itof-K\">step count</label>\n    <input id=\"itof-K\" type=\"range\" min=\"200\" max=\"4000\" step=\"100\" value=\"2000\">\n    <span id=\"itof-Kv\" class=\"small\">K = 2000</span>\n  </div>\n  <div class=\"readout\" id=\"itof-out\"></div>",
-            "sectionComment": "§2 — Itô's formula via B_t² versus 2∫B dB",
-            "bodyScript": "  const svg=$('#itof-svg'), out=$('#itof-out');\n  const KIn=$('#itof-K'), KV=$('#itof-Kv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  const T=1.0;\n  let B=null, K0=2000;\n  function genPath(K){\n    const dt=T/K; const arr=new Float64Array(K+1);\n    for(let i=1;i<=K;i++) arr[i]=arr[i-1]+Math.sqrt(dt)*randn();\n    return arr;\n  }\n  function compute(){\n    const K=+KIn.value; KV.textContent='K = '+K;\n    if(!B || B.length-1!==K) B = genPath(K);\n    const dt=T/K;\n    const sq=new Float64Array(K+1);\n    const I=new Float64Array(K+1); // 2*∫B dB cumulative\n    for(let i=1;i<=K;i++){\n      sq[i]=B[i]*B[i];\n      I[i]=I[i-1] + 2*B[i-1]*(B[i]-B[i-1]);\n    }\n    return {K, sq, I};\n  }\n  function draw(){\n    const {K, sq, I}=compute();\n    svg.innerHTML='';\n    // y range\n    let mn=Infinity, mx=-Infinity;\n    for(let i=0;i<=K;i++){\n      if(sq[i]<mn)mn=sq[i]; if(sq[i]>mx)mx=sq[i];\n      if(I[i]<mn)mn=I[i]; if(I[i]>mx)mx=I[i];\n    }\n    if(mn>0)mn=0;\n    if(mx<T)mx=T;\n    const pad=(mx-mn)*0.08+0.05; mn-=pad; mx+=pad;\n    const X=i=>x0 + (i/K)*(x1-x0);\n    const Y=v=>y1 - (v-mn)/(mx-mn)*(y1-y0);\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // zero\n    if(mn<0&&mx>0){ const yz=Y(0); svg.appendChild(SVG('line',{x1:x0,y1:yz,x2:x1,y2:yz,stroke:'var(--mute)','stroke-dasharray':'2 4'})); }\n    // y = t reference line (the gap)\n    let dt='';\n    for(let i=0;i<=K;i++){ const t=i/K*T; dt += (i===0?'M':'L')+X(i)+','+Y(t)+' '; }\n    svg.appendChild(SVG('path',{d:dt,fill:'none',stroke:'var(--cyan)','stroke-width':1.2,'stroke-dasharray':'4 3'}));\n    // 2*∫B dB\n    let dI='';\n    for(let i=0;i<=K;i++){ dI += (i===0?'M':'L')+X(i)+','+Y(I[i])+' '; }\n    svg.appendChild(SVG('path',{d:dI,fill:'none',stroke:'var(--pink)','stroke-width':1.4}));\n    // B^2\n    let ds='';\n    for(let i=0;i<=K;i++){ ds += (i===0?'M':'L')+X(i)+','+Y(sq[i])+' '; }\n    svg.appendChild(SVG('path',{d:ds,fill:'none',stroke:'var(--yellow)','stroke-width':1.6}));\n    // legend (viewport coords)\n    const lg=SVG('g',{transform:'translate(80,40)'});\n    function le(y,col,lab){\n      lg.appendChild(SVG('line',{x1:0,y1:y,x2:18,y2:y,stroke:col,'stroke-width':2}));\n      const t=SVG('text',{x:24,y:y+4,'font-size':12,fill:col}); t.textContent=lab; lg.appendChild(t);\n    }\n    le(0,'var(--yellow)','B²ₜ (Itô prediction)');\n    le(16,'var(--pink)','2 ∫ Bₛ dBₛ (naive)');\n    le(32,'var(--cyan)','y = t (the Itô correction)');\n    svg.appendChild(lg);\n    // x ticks\n    for(let k=0;k<=4;k++){\n      const xp=X(k*K/4);\n      svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=(k/4).toFixed(2); svg.appendChild(t);\n    }\n    const cap=SVG('text',{x:W/2,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap.textContent='time t ∈ [0,1]';\n    svg.appendChild(cap);\n    // readout\n    const i=K, gap=sq[i]-I[i];\n    out.textContent =\n      `at t = 1.000 on this path:\\n`+\n      `  B² = ${sq[i].toFixed(4)}\\n`+\n      `  2 ∫ B dB = ${I[i].toFixed(4)}\\n`+\n      `  gap = ${gap.toFixed(4)}   (theory: t = 1.000)\\n\\n`+\n      `the gap ≈ t holds path-by-path (it's the quadratic variation, deterministic).`;\n  }\n  $('#itof-new').addEventListener('click',()=>{B=null; draw();});\n  KIn.addEventListener('input',()=>{B=null; draw();});\n  draw();"
+            "widgetId": "w-sc-bend",
+            "title": "A fair step on a bent graph",
+            "hint": "drag the yellow point; choose $f$ and the size $d$ of the step",
+            "figure": "bend",
+            "controls": "<div class=\"row\" id=\"be-f\" role=\"group\" aria-label=\"Choose the function\"><span class=\"small\">$f(x)$</span><button type=\"button\" data-v=\"sq\">$x^2/2$</button><button type=\"button\" data-v=\"cube\">$x^3/6$</button><button type=\"button\" data-v=\"cos\">$\\cos x$</button></div><div class=\"row\" id=\"be-d\" role=\"group\" aria-label=\"Choose the size of the step\"><span class=\"small\">$d$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"0.5\">$0.5$</button><button type=\"button\" data-v=\"0.25\">$0.25$</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>By Taylor's formula $f(x\\pm d)=f(x)\\pm f'(x)\\,d+\\frac12f''(x)\\,d^2+\\dots$ On average the first derivative cancels, and $\\frac12f''(x)\\,d^2$ remains. In a time $\\Delta t$ the Brownian motion makes a step of size about $\\sqrt{\\Delta t}$, so $d^2=\\Delta t$. There are $\\frac t{\\Delta t}$ such steps. So the small changes $\\frac12f''\\,\\Delta t$ add up to an integral over the time.</p>\n<div class=\"ok\"><strong>Itô's formula.</strong> Let $f$ have a continuous second derivative. Then almost surely, for all $t\\ge0$, <p style=\"text-align:center\">$\\displaystyle f(B_t)=f(0)+\\int_0^tf'(B_s)\\,dB_s+\\frac12\\int_0^tf''(B_s)\\,ds.$</p></div>\n<p><strong>Idea of the proof.</strong> Divide $[0,t]$ into $n$ pieces and use Taylor's formula in each piece. The sum of the terms $f'(B_{t_k})\\,\\Delta_k$ goes to the Itô integral. The sum of the terms $\\frac12f''(B_{t_k})\\,\\Delta_k^2$ goes to $\\frac12\\int f''(B_s)\\,ds$, because $\\Delta_k^2$ can be replaced by $t_{k+1}-t_k$, as in the theorem on the quadratic variation. The rest goes to $0$.</p>\n<p>For some $f$ the mean $\\mathbb E\\int_0^tf'(B_s)^2\\,ds$ is infinite. The integral can still be defined if $\\int_0^tf'(B_s)^2\\,ds$ is finite almost surely, which is true here. But then it need not be a martingale, and its mean need not be $0$.</p>\n<h3>The general rule</h3>\n<p>An <strong>Itô process</strong> is a process $X_t=X_0+\\int_0^tb_s\\,ds+\\int_0^t\\sigma_s\\,dB_s$ with adapted $b$ and $\\sigma$, for which both integrals exist. We write this in short as $dX_t=b_t\\,dt+\\sigma_t\\,dB_t$. The first part is the <strong>drift</strong>, the second part the noise.</p>\n<p>If $f(t,x)$ has a continuous derivative in $t$ and two continuous derivatives in $x$, then</p>\n<p style=\"text-align:center\">$\\displaystyle df(t,X_t)=\\partial_tf\\,dt+\\partial_xf\\,dX_t+\\tfrac12\\,\\partial_{xx}f\\,(dX_t)^2,$</p>\n<p>where the derivatives are taken at $(t,X_t)$ and $(dX_t)^2$ is computed with $dB_t\\,dB_t=dt$, $dt\\,dB_t=0$ and $dt\\,dt=0$. So $(dX_t)^2=\\sigma_t^2\\,dt$. For two Itô processes with the same $B$ there is a product rule: $d(X_tY_t)=X_t\\,dY_t+Y_t\\,dX_t+dX_t\\,dY_t$.</p>\n<p><strong>Example.</strong> $f(x)=x^4$ gives $d(B_t^4)=4B_t^3\\,dB_t+6B_t^2\\,dt$. We take means. The first part gives $0$, so $\\frac d{dt}\\mathbb E[B_t^4]=6\\,\\mathbb E[B_t^2]=6t$ and $\\mathbb E[B_t^4]=3t^2$.</p>\n<p><strong>Example.</strong> Let $\\theta$ be a number and $Z_t=e^{\\theta B_t-\\frac12\\theta^2t}$. Here $f(t,x)=e^{\\theta x-\\frac12\\theta^2t}$ with $\\partial_tf=-\\frac12\\theta^2f$ and $\\partial_{xx}f=\\theta^2f$. The two terms with $dt$ cancel, and $dZ_t=\\theta Z_t\\,dB_t$. So $Z$ is a martingale, and $\\mathbb E[Z_t]=Z_0=1$. We need this process in section 5.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -92,106 +171,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n  <p>The widget above watches the gap between $B_t^2$ and its naive prediction fill in to $t$ on simulated paths. Now supply the path yourself. Draw $f$ and the widget accumulates the running quadratic variation $[f]_t = \\sum_{t_i \\le t} (\\Delta f)^2$ (yellow) — and then runs the test that makes QV meaningful: it recomputes $[f]_1$ on a $4\\times$ coarser mesh. A $C^1$ drawing collapses by $\\approx 4$ when the mesh refines — its QV is an artifact of discretization, and the Itô correction would vanish in the limit. Brownian motion $B_t$ is precisely the path whose QV <em>survives refinement</em> — $t$ in expectation at every mesh, exactly in the limit (the page writes $d\\langle X\\rangle$ for the same object this widget calls $[f]$). The game is Goldilocks: a gentle drawing collapses to $\\tfrac14$, sample-scale violence overshoots far past $1$ — Brownian motion threads the needle at $1$. See where your hand lands.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "sketch-curve-2d",
-          "params": {
-            "widgetId": "w-qv-sketch",
-            "svgId": "qv-sketch-svg",
-            "outputId": "qv-sketch-out",
-            "title": "Draw the path — does its quadratic variation survive refinement?",
-            "hint": "sketch a path; yellow = running $[f]_t$. Gentle drawing &rarr; ratio near $1/4$ (QV is a mesh artifact) &middot; sample-scale violence &rarr; overshoots far past $1$ &middot; Brownian motion threads the needle at $1$ — try to land the green",
-            "svgTitle": "A sketchable path whose running quadratic variation and mesh-refinement ratio are computed live, demonstrating that smooth paths lose their QV under refinement while rough paths keep it",
-            "viewBox": "0 0 640 380",
-            "svgWidth": 640,
-            "svgHeight": 380,
-            "samples": 64,
-            "x0": 0,
-            "x1": 1,
-            "ymin": -1,
-            "ymax": 1,
-            "initialY": [
-              0,
-              0.05,
-              0.099,
-              0.147,
-              0.194,
-              0.239,
-              0.282,
-              0.321,
-              0.358,
-              0.391,
-              0.42,
-              0.445,
-              0.465,
-              0.481,
-              0.492,
-              0.499,
-              0.5,
-              0.496,
-              0.487,
-              0.474,
-              0.456,
-              0.433,
-              0.406,
-              0.375,
-              0.34,
-              0.302,
-              0.261,
-              0.217,
-              0.171,
-              0.123,
-              0.075,
-              0.025,
-              -0.025,
-              -0.075,
-              -0.123,
-              -0.171,
-              -0.217,
-              -0.261,
-              -0.302,
-              -0.34,
-              -0.375,
-              -0.406,
-              -0.433,
-              -0.456,
-              -0.474,
-              -0.487,
-              -0.496,
-              -0.5,
-              -0.499,
-              -0.492,
-              -0.481,
-              -0.465,
-              -0.445,
-              -0.42,
-              -0.391,
-              -0.358,
-              -0.321,
-              -0.282,
-              -0.239,
-              -0.194,
-              -0.147,
-              -0.099,
-              -0.05,
-              0
-            ],
-            "bodyScript": "\n  // Running quadratic variation of the sketched path at the drawing mesh,\n  // plus the refinement test: QV recomputed on the 4x-coarsened mesh.\n  // A C^1 path's QV collapses ~4x when the mesh refines 4x; Brownian\n  // roughness is exactly the regime where it holds steady.\n  function qvAt(ys, s){\n    var q=0;\n    for(var j=0;j+s<M;j+=s){ const d2=ys[j+s]-ys[j]; q+=d2*d2; }\n    return q;\n  }\n  function draw(ys){\n    G.innerHTML='';\n    // sketched path\n    var d2='';\n    for(var i=0;i<M;i++){ d2+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(ys[i]).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:d2,fill:'none',stroke:'var(--cyan)','stroke-width':2,'pointer-events':'none'}));\n    // running QV at the fine mesh, drawn against the bottom of the strip\n    const run=[0];\n    for(var j=1;j<M;j++){ const dd=ys[j]-ys[j-1]; run.push(run[j-1]+dd*dd); }\n    const tot=run[M-1], qmax=Math.max(tot,1e-9);\n    const yb=Y(-1), yt=Y(1), span=(yb-yt)*0.55;\n    var dq='';\n    for(var j2=0;j2<M;j2++){ dq+=(j2?'L':'M')+X(j2).toFixed(1)+' '+(yb-span*run[j2]/qmax).toFixed(1)+' '; }\n    G.appendChild(SVG('path',{d:dq,fill:'none',stroke:'var(--yellow)','stroke-width':2,'pointer-events':'none'}));\n    var lg=SVG('text',{x:X(0)+4,y:yt-6,'font-size':11,fill:'var(--mute)','pointer-events':'none'});\n    lg.textContent='cyan: your path f \\u00b7 yellow: running [f]\\u209c (rescaled)'; G.appendChild(lg);\n    if(tot<1e-6){ out.innerHTML='draw a path \\u2014 a constant has zero quadratic variation'; return; }\n    // refinement test: fine vs 4x-coarse mesh\n    const q1=qvAt(ys,1);\n    var q4=qvAt(ys,4); q4*= (M-1)/(4*Math.floor((M-1)/4)); // cover the tail samples the stride misses\n    const ratio=q1/Math.max(q4,1e-12);\n    var ratioTxt=(ratio>99)?'\\u226b 1':ratio.toFixed(2);\n    var msg='[f]\\u2081 = <b>'+q1.toFixed(3)+'</b> at the drawing mesh \\u00b7 on a 4\\u00d7 coarser mesh: '+q4.toFixed(3)+' \\u00b7 fine/coarse ratio <b>'+ratioTxt+'</b>';\n    if(ratio<0.45){\n      msg+=' \\u00b7 collapsing under refinement \\u2014 a finite-variation path: the It\\u00f4 correction \\u00bdf\\u2033 d[f] would vanish and ordinary calculus returns';\n    } else if(ratio>2){\n      msg+=' \\u00b7 <span class=\"bad\">rougher than Brownian \\u2014 alternating at the sample scale; B\\u209c keeps the ratio near 1 (exactly, in the limit)</span>';\n    } else if(ratio>0.75){\n      msg+=' \\u00b7 <span class=\"ok\">mesh-stable \\u2014 Brownian-like roughness: the regime where dB\\u00b2 = dt is real and the It\\u00f4 term survives</span>';\n    } else {\n      msg+=' \\u00b7 in between \\u2014 roughen the drawing: Brownian paths keep the ratio near 1 at every mesh';\n    }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-qv-sketch"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -199,23 +179,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./diffusion-and-score-based-models.html#reverse\">Diffusion and score based models</a> · The reverse-time SDE</div>\n    <div><a href=\"./mathematical-finance.html#merton-portfolio\">Mathematical finance &amp; stochastic control</a> · Optimal portfolio selection (Merton)</div>\n    <div><a href=\"./mathematical-finance.html#bs-pde\">Mathematical finance &amp; stochastic control</a> · The Black–Scholes PDE</div>\n    <div><a href=\"./stochastic-calculus.html#feynman-kac\">Stochastic calculus</a> · Feynman–Kac formula</div>\n    <div><a href=\"./stochastic-calculus.html#girsanov\">Stochastic calculus</a> · Girsanov's theorem</div>\n    <div><a href=\"./stochastic-calculus.html#sde\">Stochastic calculus</a> · Stochastic differential equations</div>\n    <div class=\"more\">… and 1 more.</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-itof"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -224,23 +200,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sde\">\n<h2>3. Stochastic differential equations</h2>\n\n<p>An SDE writes a process as the sum of a drift and a diffusion:\n$$dX_t=b(t,X_t)\\,dt+\\sigma(t,X_t)\\,dB_t,\\qquad X_0=x_0.$$\nSolutions come in two flavours. A <strong>strong</strong> solution is a process $X$ adapted to the filtration of a <em>given</em> Brownian motion $B$ that satisfies the integrated form $X_t=x_0+\\int_0^t b\\,ds+\\int_0^t\\sigma\\,dB_s$. A <strong>weak</strong> solution only requires producing some probability space carrying $(X,B)$ jointly satisfying the equation in law — the driving Brownian motion is constructed along with the solution.</p>\n\n<p><strong><a href=\"./ordinary-differential-equations.html#picard\" data-auto-inline-link=\"1\" data-concept-id=\"ode-picard\" data-blurb=\"The equation becomes a fixed point problem $x=x_0+\\int f(s,x)\\,ds$. On a short interval putting in a function makes distances smaller, so the steps converge.\">Picard iteration</a> and Lipschitz uniqueness.</strong> If $b,\\sigma$ are globally Lipschitz with linear growth, the operator $T(X)_t=x_0+\\int_0^t b(s,X_s)\\,ds+\\int_0^t\\sigma(s,X_s)\\,dB_s$ is a contraction in $L^2$ on $[0,T]$ (use Itô isometry on the diffusion piece, Cauchy–Schwarz on the drift). Iterating gives a unique strong solution; the existence proof is parallel to ODE Picard, with the Itô isometry replacing $|\\int|\\le\\int|\\,|$.</p>\n\n<p><strong>Geometric Brownian motion.</strong> The canonical financial example is $dX_t=\\mu X_t\\,dt+\\sigma X_t\\,dB_t$. Apply Itô to $\\log X_t$: with $f(x)=\\log x$, $f'=1/x$, $f''=-1/x^2$,\n$$d\\log X_t=\\frac{1}{X_t}\\,dX_t-\\frac{1}{2X_t^2}\\,(dX_t)^2 = \\mu\\,dt+\\sigma\\,dB_t-\\tfrac{1}{2}\\sigma^2\\,dt = (\\mu-\\tfrac{1}{2}\\sigma^2)\\,dt+\\sigma\\,dB_t.$$\nIntegrating, $X_t=x_0\\exp((\\mu-\\sigma^2/2)t+\\sigma B_t)$. Two surprises live here: (1) $X_t$ stays positive a.s.; (2) $\\mathbb{E}[X_t]=x_0 e^{\\mu t}$ but the median grows like $x_0 e^{(\\mu-\\sigma^2/2)t}$ — the lognormal mean–median gap is a real phenomenon, \"volatility drag\".</p>\n\n"
+          "html": "<section id=\"sde\">\n<h2>4. Equations with noise</h2>\n<p>A <strong>stochastic differential equation</strong> is an equation</p>\n<p style=\"text-align:center\">$\\displaystyle dX_t=b(X_t)\\,dt+\\sigma(X_t)\\,dB_t,\\qquad X_0=x_0.$</p>\n<p>Here $b$ and $\\sigma$ are given functions. A solution is an adapted process with continuous paths that satisfies $X_t=x_0+\\int_0^tb(X_s)\\,ds+\\int_0^t\\sigma(X_s)\\,dB_s$ for all $t$.</p>\n<div class=\"ok\"><strong>Theorem (Itô).</strong> Suppose that there is a number $K$ with $|b(x)-b(y)|+|\\sigma(x)-\\sigma(y)|\\le K|x-y|$ for all $x,y$. Then for each $x_0$ and each Brownian motion the equation has exactly one solution for all times $t\\ge0$. (Two solutions agree for all $t$, almost surely.)</div>\n<p><strong>Idea of the proof.</strong> Start with the constant process $x_0$, put it into the right side, put the result into the right side again, and so on. This is <a href=\"./ordinary-differential-equations.html#picard\">the method of Picard</a> for ordinary equations. The difference of two consecutive steps is estimated in mean square, for the noise with the isometry.</p>\n<h3>Growth with noise</h3>\n<p>Let $X$ grow at the rate $\\mu$, with noise that is proportional to $X$: $dX_t=\\mu X_t\\,dt+\\sigma X_t\\,dB_t$, where $x_0\\gt0$ and $\\sigma\\ge0$. We look at $\\ln X_t$. With $f(x)=\\ln x$, $f'(x)=\\frac1x$ and $f''(x)=-\\frac1{x^2}$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle d\\ln X_t=\\mu\\,dt+\\sigma\\,dB_t-\\tfrac12\\sigma^2\\,dt,\\qquad\\text{so}\\qquad X_t=x_0\\,e^{(\\mu-\\frac12\\sigma^2)t+\\sigma B_t}.$</p>\n<p>(One can check with Itô's formula that this process is a solution, so it is the only one.) It is called <strong>geometric Brownian motion</strong>. Since $\\mathbb E[e^{\\sigma B_t-\\frac12\\sigma^2t}]=1$, the mean is $x_0e^{\\mu t}$. But $B_t$ is positive with probability $\\frac12$, so the median is $x_0e^{(\\mu-\\frac12\\sigma^2)t}$: half of the paths lie below it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stochastic-calc-geometric-brownian-motion",
+          "slug": "stochastic-planes",
           "params": {
-            "widgetId": "w-gbm",
-            "title": "Geometric Brownian motion",
-            "hint": "drift $\\mu$ · vol $\\sigma$ · ensemble of paths",
-            "bodyMarkup": "  <svg id=\"gbm-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Sample paths of geometric Brownian motion with mean and median curves</title></svg>\n  <div class=\"row\">\n    <label for=\"gbm-mu\">$\\mu$</label>\n    <input id=\"gbm-mu\" type=\"range\" min=\"-0.3\" max=\"0.3\" step=\"0.01\" value=\"0.05\">\n    <span id=\"gbm-muv\" class=\"small\">μ = 0.05</span>\n    <label for=\"gbm-sig\">$\\sigma$</label>\n    <input id=\"gbm-sig\" type=\"range\" min=\"0.05\" max=\"0.6\" step=\"0.01\" value=\"0.2\">\n    <span id=\"gbm-sigv\" class=\"small\">σ = 0.20</span>\n    <label for=\"gbm-K\">paths</label>\n    <input id=\"gbm-K\" type=\"range\" min=\"3\" max=\"50\" step=\"1\" value=\"20\">\n    <span id=\"gbm-Kv\" class=\"small\">K = 20</span>\n    <button id=\"gbm-new\">new sample</button>\n  </div>\n  <div class=\"readout\" id=\"gbm-out\"></div>",
-            "sectionComment": "§3 — geometric Brownian motion ensemble",
-            "bodyScript": "  const svg=$('#gbm-svg'), out=$('#gbm-out');\n  const muIn=$('#gbm-mu'), sigIn=$('#gbm-sig'), KIn=$('#gbm-K');\n  const muV=$('#gbm-muv'), sigV=$('#gbm-sigv'), KV=$('#gbm-Kv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  const T=2.0, N=400, x_init=1.0;\n  let seed=null;\n  function genSeeds(K){\n    const arr=[];\n    for(let k=0;k<K;k++){\n      const z=new Float64Array(N);\n      for(let i=0;i<N;i++) z[i]=randn();\n      arr.push(z);\n    }\n    return arr;\n  }\n  function path(z, mu, sig){\n    const dt=T/N; const X=new Float64Array(N+1); X[0]=x_init;\n    for(let i=1;i<=N;i++){\n      // exact: X_i = X_{i-1} * exp((mu-sig^2/2) dt + sig sqrt(dt) z_{i-1})\n      X[i] = X[i-1]*Math.exp((mu-0.5*sig*sig)*dt + sig*Math.sqrt(dt)*z[i-1]);\n    }\n    return X;\n  }\n  function draw(){\n    const mu=+muIn.value, sig=+sigIn.value, K=+KIn.value;\n    muV.textContent='μ = '+mu.toFixed(2);\n    sigV.textContent='σ = '+sig.toFixed(2);\n    KV.textContent='K = '+K;\n    if(!seed || seed.length<K) seed=genSeeds(Math.max(K,50));\n    const paths=[];\n    for(let k=0;k<K;k++) paths.push(path(seed[k], mu, sig));\n    svg.innerHTML='';\n    let mn=Infinity, mx=-Infinity;\n    for(const p of paths) for(const v of p){ if(v<mn)mn=v; if(v>mx)mx=v; }\n    mn=Math.max(0, mn-0.1*(mx-mn));\n    mx=mx+0.1*(mx-mn);\n    const X=i=>x0 + (i/N)*(x1-x0);\n    const Y=v=>y1 - (v-mn)/(mx-mn)*(y1-y0);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // ensemble paths in muted colour\n    for(let k=0;k<K;k++){\n      let d='';\n      for(let i=0;i<=N;i++){ d += (i===0?'M':'L')+X(i)+','+Y(paths[k][i])+' '; }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:'var(--violet)','stroke-width':0.7,'stroke-opacity':0.55}));\n    }\n    // theoretical mean curve  E[X_t] = x0 exp(mu t)\n    let dm=''; for(let i=0;i<=N;i++){ const t=i/N*T; dm+=(i===0?'M':'L')+X(i)+','+Y(x_init*Math.exp(mu*t))+' '; }\n    svg.appendChild(SVG('path',{d:dm,fill:'none',stroke:'var(--pink)','stroke-width':2}));\n    // median curve  exp((mu-sig^2/2) t)\n    let dmd=''; for(let i=0;i<=N;i++){ const t=i/N*T; dmd+=(i===0?'M':'L')+X(i)+','+Y(x_init*Math.exp((mu-0.5*sig*sig)*t))+' '; }\n    svg.appendChild(SVG('path',{d:dmd,fill:'none',stroke:'var(--cyan)','stroke-width':2,'stroke-dasharray':'4 3'}));\n    // legend\n    const lg=SVG('g',{transform:'translate(80,40)'});\n    function le(y,col,dash,lab){\n      const ln=SVG('line',{x1:0,y1:y,x2:18,y2:y,stroke:col,'stroke-width':2});\n      if(dash) ln.setAttribute('stroke-dasharray', dash);\n      lg.appendChild(ln);\n      const t=SVG('text',{x:24,y:y+4,'font-size':12,fill:col}); t.textContent=lab; lg.appendChild(t);\n    }\n    le(0,'var(--violet)',null,'sample paths');\n    le(16,'var(--pink)',null,'mean  E[Xₜ] = x₀ eᵘᵗ');\n    le(32,'var(--cyan)','4 3','median  x₀ exp((μ−σ²/2)t)');\n    svg.appendChild(lg);\n    // x ticks\n    for(let k=0;k<=4;k++){\n      const xp=X(k*N/4);\n      svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=(k/4*T).toFixed(1); svg.appendChild(t);\n    }\n    // empirical stats at t = T\n    let s=0, ss=0;\n    for(let k=0;k<K;k++){ const v=paths[k][N]; s+=v; ss+=v*v; }\n    const m=s/K, va=ss/K - m*m;\n    const meanTh=x_init*Math.exp(mu*T);\n    const medTh=x_init*Math.exp((mu-0.5*sig*sig)*T);\n    out.textContent =\n      `dXₜ = μ Xₜ dt + σ Xₜ dBₜ,  X₀ = ${x_init},  T = ${T}\\n`+\n      `closed form:  Xₜ = X₀ exp((μ − σ²/2) t + σ Bₜ)\\n\\n`+\n      `at t = T:   theory mean = ${meanTh.toFixed(3)},  theory median = ${medTh.toFixed(3)}\\n`+\n      `              gap (volatility drag) = ${(meanTh-medTh).toFixed(3)}\\n`+\n      `   empirical mean (K=${K})  = ${m.toFixed(3)},  empirical var = ${va.toFixed(3)}`;\n  }\n  muIn.addEventListener('input', draw);\n  sigIn.addEventListener('input', draw);\n  KIn.addEventListener('input', draw);\n  $('#gbm-new').addEventListener('click',()=>{seed=null; draw();});\n  draw();"
+            "widgetId": "w-sc-growth",
+            "title": "The mean and the typical path",
+            "hint": "move $\\mu$ and $\\sigma$; yellow is the mean, green the median, $x_0=1$",
+            "figure": "growth",
+            "controls": "<div class=\"row\"><label for=\"gr-m\">$\\mu$</label><input id=\"gr-m\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"1\" aria-label=\"The rate mu, in tenths\"><span id=\"gr-m-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"gr-s\">$\\sigma$</label><input id=\"gr-s\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"8\" aria-label=\"The noise sigma, in tenths\"><span id=\"gr-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<h3>A pull towards zero</h3>\n<p>Now let the drift pull the process back to $0$, with a strength $a\\gt0$: $dX_t=-aX_t\\,dt+\\sigma\\,dB_t$. By the product rule $d(e^{at}X_t)=e^{at}\\sigma\\,dB_t$, so</p>\n<p style=\"text-align:center\">$\\displaystyle X_t=e^{-at}x_0+\\sigma\\int_0^te^{-a(t-s)}\\,dB_s.$</p>\n<p>This is the <strong>Ornstein–Uhlenbeck process</strong>. The integral has a function without randomness, so $X_t$ is normal with mean $e^{-at}x_0$ and variance $\\sigma^2\\int_0^te^{-2a(t-s)}\\,ds=\\sigma^2\\,\\frac{1-e^{-2at}}{2a}$. For $a=0$ the process is $x_0+\\sigma B_t$ with variance $\\sigma^2t$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "stochastic-planes",
+          "params": {
+            "widgetId": "w-sc-pull",
+            "title": "Noise against a pull",
+            "hint": "drag the start; move $a$ and $\\sigma$; yellow is the mean, and the green strip reaches one standard deviation to each side",
+            "figure": "pull",
+            "controls": "<div class=\"row\"><label for=\"pu-a\">$a$</label><input id=\"pu-a\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"2\" aria-label=\"The strength a of the pull, in quarters\"><span id=\"pu-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"pu-s\">$\\sigma$</label><input id=\"pu-s\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"4\" aria-label=\"The noise sigma, in quarters\"><span id=\"pu-s-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $t\\to\\infty$ the distribution goes to the normal distribution with mean $0$ and variance $\\frac{\\sigma^2}{2a}$. The start is forgotten.</p>\n<h3>Without the condition</h3>\n<ul>\n<li><strong>The solution can end.</strong> $dX_t=X_t^2\\,dt$ with $x_0=1$ has the solution $\\frac1{1-t}$, which goes to infinity at $t=1$. The function $x^2$ is too steep for large $x$.</li>\n<li><strong>There can be several solutions.</strong> By Itô's formula $d(B_t^3)=3B_t\\,dt+3B_t^2\\,dB_t$. So $X_t=B_t^3$ solves $dX_t=3X_t^{1/3}\\,dt+3X_t^{2/3}\\,dB_t$ with $x_0=0$. But $X_t=0$ is a solution too. Both functions are too steep near $0$.</li>\n<li><strong>There can be a solution that is not determined by the noise.</strong> A solution in the sense above is called <strong>strong</strong>: the Brownian motion is given, and $X_t$ is computed from its path. For a <strong>weak</strong> solution we may also choose the probability space and the Brownian motion. Tanaka's equation $dX_t=\\operatorname{sgn}(X_t)\\,dB_t$ with $x_0=0$, where $\\operatorname{sgn}(x)=1$ for $x\\gt0$ and $-1$ otherwise, has weak solutions but no strong one.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -249,23 +259,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./diffusion-and-score-based-models.html#langevin\">Diffusion and score based models</a> · Langevin dynamics</div>\n    <div><a href=\"./mathematical-biology.html#kimura\">Mathematical biology</a> · Genetic drift and the Kimura diffusion</div>\n    <div><a href=\"./mathematical-finance.html#black-scholes-model\">Mathematical finance &amp; stochastic control</a> · The Black–Scholes model</div>\n    <div><a href=\"./stochastic-calculus.html#feynman-kac\">Stochastic calculus</a> · Feynman–Kac formula</div>\n    <div><a href=\"./stochastic-calculus.html#girsanov\">Stochastic calculus</a> · Girsanov's theorem</div>\n    <div><a href=\"./stochastic-pdes.html#waves\">Stochastic PDEs</a> · Stochastic heat equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gbm"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -274,23 +280,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"girsanov\">\n<h2>4. Girsanov's theorem and change of measure</h2>\n\n<p>Drift is measure-relative. Given a real-valued adapted process $\\theta_s$ satisfying Novikov's condition $\\mathbb{E}\\exp(\\tfrac{1}{2}\\int_0^T\\theta_s^2\\,ds)<\\infty$, define (in the Shreve / Karatzas–Shreve sign convention)\n$$Z_t=\\exp\\!\\Big(-\\int_0^t\\theta_s\\,dB_s-\\tfrac{1}{2}\\int_0^t\\theta_s^2\\,ds\\Big).$$\nBy Itô on $\\log Z$, $dZ_t=-Z_t\\,\\theta_t\\,dB_t$ — a strict Itô integral with no drift, hence $Z$ is a positive martingale with $\\mathbb{E}[Z_t]=1$. Use $Z_T$ to define a new probability measure $\\mathbb{Q}$ on $\\mathcal{F}_T$ by $d\\mathbb{Q}=Z_T\\,d\\mathbb{P}$. <strong>Girsanov's theorem</strong> says that under $\\mathbb{Q}$,\n$$\\tilde B_t = B_t + \\int_0^t\\theta_s\\,ds$$\nis a standard Brownian motion. Equivalently, $dB_t = d\\tilde B_t - \\theta_t\\,dt$ — the drift $\\int\\theta\\,ds$ has been absorbed into the change of measure.</p>\n\n<p><strong>Risk-neutral pricing.</strong> If the asset solves $dS_t=\\mu S_t\\,dt+\\sigma S_t\\,dB_t$ under the real-world measure $\\mathbb{P}$, set $\\theta=(\\mu-r)/\\sigma$ (the <em>market price of risk</em>). Substituting $dB_t = d\\tilde B_t - \\theta\\,dt$, under $\\mathbb{Q}$,\n$$dS_t = \\mu S_t\\,dt + \\sigma S_t(d\\tilde B_t-\\theta\\,dt) = (\\mu-\\sigma\\theta)\\,S_t\\,dt + \\sigma S_t\\,d\\tilde B_t = r S_t\\,dt + \\sigma S_t\\,d\\tilde B_t,$$\nso the discounted asset $e^{-rt}S_t$ becomes a martingale. Volatility $\\sigma$ is unchanged; only the drift shifts. This is why the Black–Scholes price doesn't depend on $\\mu$.</p>\n\n<p>The widget below shifts mass between two measures via a single $\\theta$ slider: same Brownian path, two laws of $B_T$. The base law is $\\mathcal{N}(0,T)$; under $\\mathbb{Q}$ the law of $B_T$ becomes $\\mathcal{N}(-\\theta T, T)$ — equivalently, $\\tilde B_T=B_T+\\theta T\\sim\\mathcal{N}(0,T)$.</p>\n\n"
+          "html": "<section id=\"girsanov\">\n<h2>5. Changing the probabilities</h2>\n<p>The event $B_1\\ge4$ has a probability of about $0.00003$. If we want to find this number by simulation, we almost never see the event. It would help to have a drift that pushes the path upwards. But then we compute the probability for another process. Girsanov's theorem says how to correct this.</p>\n<p>Begin with one time, $t=1$. The density of $B_1$ is $\\varphi(x)=\\frac1{\\sqrt{2\\pi}}e^{-\\frac12x^2}$. Multiply it by the weight $e^{\\theta x-\\frac12\\theta^2}$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac1{\\sqrt{2\\pi}}\\,e^{-\\frac12x^2}\\cdot e^{\\theta x-\\frac12\\theta^2}=\\frac1{\\sqrt{2\\pi}}\\,e^{-\\frac12(x-\\theta)^2}.$</p>\n<p>This is the density of a normal distribution with mean $\\theta$ and the same variance. The path is not changed. Only the probabilities of the outcomes are changed. We call the old probabilities $\\mathbb P$ and the new ones $\\mathbb Q$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stochastic-calc-girsanov-density",
+          "slug": "stochastic-planes",
           "params": {
-            "widgetId": "w-gir",
-            "title": "Girsanov: density of $B_T$ under $\\mathbb{P}$ vs $\\mathbb{Q}$",
-            "hint": "$\\theta$ shifts the mean",
-            "bodyMarkup": "  <svg id=\"gir-svg\" viewBox=\"0 0 760 300\" width=\"760\" height=\"300\"><title>Densities of B_T under P (centered) and Q (shifted by minus theta T) overlaid with Radon-Nikodym density</title></svg>\n  <div class=\"row\">\n    <label for=\"gir-th\">$\\theta$</label>\n    <input id=\"gir-th\" type=\"range\" min=\"-1.5\" max=\"1.5\" step=\"0.05\" value=\"0.6\">\n    <span id=\"gir-thv\" class=\"small\">θ = 0.60</span>\n    <label for=\"gir-T\">$T$</label>\n    <input id=\"gir-T\" type=\"range\" min=\"0.2\" max=\"3\" step=\"0.1\" value=\"1.0\">\n    <span id=\"gir-Tv\" class=\"small\">T = 1.0</span>\n  </div>\n  <div class=\"readout\" id=\"gir-out\"></div>",
-            "sectionComment": "§4 — Girsanov density-shift visualization",
-            "bodyScript": "  const svg=$('#gir-svg'), out=$('#gir-out');\n  const thIn=$('#gir-th'), TIn=$('#gir-T');\n  const thV=$('#gir-thv'), TV=$('#gir-Tv');\n  const W=760, H=300, x0=60, x1=W-30, y0=30, y1=H-40;\n  function phi(x,m,v){ return Math.exp(-((x-m)*(x-m))/(2*v))/Math.sqrt(2*Math.PI*v); }\n  function draw(){\n    const th=+thIn.value, T=+TIn.value;\n    thV.textContent='θ = '+th.toFixed(2);\n    TV.textContent='T = '+T.toFixed(1);\n    svg.innerHTML='';\n    // Shreve sign convention: dQ/dP = exp(-θ B_T - ½θ²T), so E_Q[B_T] = -θT.\n    const mQ = -th*T;\n    // x-axis range\n    const sd=Math.sqrt(T);\n    const xmin=Math.min(-3*sd, mQ-3*sd) - 0.3;\n    const xmax=Math.max( 3*sd, mQ+3*sd) + 0.3;\n    const ymax=phi(0,0,T)*1.15;\n    const X=v=>x0+(v-xmin)/(xmax-xmin)*(x1-x0);\n    const Y=v=>y1-(v/ymax)*(y1-y0);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // P density (centered)\n    let dP='', dQ='';\n    const STEPS=200;\n    for(let i=0;i<=STEPS;i++){\n      const x=xmin+(i/STEPS)*(xmax-xmin);\n      const yP=phi(x,0,T);\n      const yQ=phi(x,mQ,T);\n      dP += (i===0?'M':'L')+X(x)+','+Y(yP)+' ';\n      dQ += (i===0?'M':'L')+X(x)+','+Y(yQ)+' ';\n    }\n    // fill under P slightly\n    const dPfill = dP + 'L'+X(xmax)+','+Y(0)+' L'+X(xmin)+','+Y(0)+' Z';\n    svg.appendChild(SVG('path',{d:dPfill,fill:'color-mix(in srgb, var(--yellow) 10%, transparent)',stroke:'none'}));\n    svg.appendChild(SVG('path',{d:dP,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    svg.appendChild(SVG('path',{d:dQ,fill:'none',stroke:'var(--cyan)','stroke-width':2}));\n    // shift arrow at peaks\n    const pkP=[X(0), Y(phi(0,0,T))];\n    const pkQ=[X(mQ), Y(phi(mQ,mQ,T))];\n    drawArrow(svg, pkP, pkQ, {color:'var(--pink)', label:'shift = −θT', markerId:'gir-arr', width:1.5});\n    // x ticks\n    for(let k=0;k<=4;k++){\n      const v=xmin+(k/4)*(xmax-xmin);\n      const xp=X(v);\n      svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const t=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=v.toFixed(1); svg.appendChild(t);\n    }\n    // legend (viewport coords)\n    const lg=SVG('g',{transform:'translate(80,40)'});\n    function le(y,col,lab){\n      lg.appendChild(SVG('line',{x1:0,y1:y,x2:18,y2:y,stroke:col,'stroke-width':2}));\n      const t=SVG('text',{x:24,y:y+4,'font-size':12,fill:col}); t.textContent=lab; lg.appendChild(t);\n    }\n    le(0,'var(--yellow)','Bᴛ ~ 𝒩(0, T)    under ℙ');\n    le(16,'var(--cyan)', 'Bᴛ ~ 𝒩(−θT, T)  under ℚ');\n    svg.appendChild(lg);\n    const cap=SVG('text',{x:W/2,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap.textContent='dℚ/dℙ = exp(−θ Bᴛ − ½θ²T) — same path, different mass';\n    svg.appendChild(cap);\n    // readout\n    const ZbarMean = 1; // E_P[Z_T] = 1 by martingale prop\n    const tildeMean = 0; // E_Q[ B_T + θT ] = 0\n    out.textContent =\n      `density:  Zᴛ = exp(−θ Bᴛ − ½θ²T),  𝔼ℙ[Zᴛ] = ${ZbarMean}\\n`+\n      `under ℚ:  𝔼ℚ[Bᴛ] = −θT = ${mQ.toFixed(3)},  𝔼ℚ[Bᴛ + θT] = ${tildeMean}\\n`+\n      `Brownian motion under ℚ:  ̃Bₜ = Bₜ + θ t  (drift absorbed into the measure)`;\n  }\n  thIn.addEventListener('input', draw);\n  TIn.addEventListener('input', draw);\n  draw();"
+            "widgetId": "w-sc-tilt",
+            "title": "The same outcomes with new weights",
+            "hint": "move $\\theta$; drag the yellow point $x$; blue is the density under $\\mathbb P$, green the one under $\\mathbb Q$",
+            "figure": "tilt",
+            "controls": "<div class=\"row\"><label for=\"ti-t\">$\\theta$</label><input id=\"ti-t\" type=\"range\" min=\"-8\" max=\"8\" step=\"1\" value=\"4\" aria-label=\"The shift theta, in quarters\"><span id=\"ti-t-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For a whole path up to time $T$ the weight is $Z_T=e^{\\theta B_T-\\frac12\\theta^2T}$. By section 3 it is positive with mean $1$. So $\\mathbb Q(A)=\\mathbb E[Z_T\\mathbf 1_A]$ is a probability on the events of $\\mathcal F_T$. We write this as $d\\mathbb Q=Z_T\\,d\\mathbb P$.</p>\n<div class=\"ok\"><strong>Girsanov's theorem.</strong> Let $\\theta_t$ be an adapted process with $\\mathbb E\\exp\\bigl(\\frac12\\int_0^T\\theta_t^2\\,dt\\bigr)\\lt\\infty$ (Novikov's condition), and let <p style=\"text-align:center\">$\\displaystyle Z_t=\\exp\\Bigl(\\int_0^t\\theta_s\\,dB_s-\\frac12\\int_0^t\\theta_s^2\\,ds\\Bigr).$</p> Then $Z$ is a martingale with mean $1$. Under the probability $\\mathbb Q$ with $d\\mathbb Q=Z_T\\,d\\mathbb P$ the process <p style=\"text-align:center\">$\\displaystyle \\tilde B_t=B_t-\\int_0^t\\theta_s\\,ds,\\qquad0\\le t\\le T,$</p> is a Brownian motion.</div>\n<p>So under $\\mathbb Q$ the old process $B_t=\\tilde B_t+\\int_0^t\\theta_s\\,ds$ is a Brownian motion with a drift. For a constant $\\theta$ we can check this as in the figure: the increments of $B$ over separate intervals are independent, the weight is a product with one factor for each increment, and each factor shifts the mean of its increment by $\\theta$ times the length of the interval.</p>\n<p><strong>What does not change.</strong> The weight is positive. So an event has the probability $0$ under $\\mathbb Q$ exactly if it has the probability $0$ under $\\mathbb P$. Along a suitable sequence of divisions the sums of the squares of the steps go to $t$ with probability $1$, under $\\mathbb P$ and therefore under $\\mathbb Q$ too. A change of the probabilities can change the drift, but never the size $\\sigma$ of the noise.</p>\n<p><strong>Example.</strong> With $\\theta=4$ and $T=1$ we have $\\mathbb P(B_1\\ge4)=\\mathbb E_{\\mathbb Q}\\bigl[e^{-4B_1+8}\\,\\mathbf 1_{\\{B_1\\ge4\\}}\\bigr]$. Under $\\mathbb Q$ the event happens in half of all trials. We simulate with the drift and give each trial the weight $\\frac1{Z_1}$.</p>\n<p><strong>Example.</strong> A share follows $dS_t=\\mu S_t\\,dt+\\sigma S_t\\,dB_t$ with $\\sigma\\gt0$, and money in the bank earns interest at the rate $r$. Take the constant $\\theta=-\\frac{\\mu-r}\\sigma$. Then $dB_t=d\\tilde B_t+\\theta\\,dt$, and</p>\n<p style=\"text-align:center\">$\\displaystyle dS_t=(\\mu+\\sigma\\theta)S_t\\,dt+\\sigma S_t\\,d\\tilde B_t=rS_t\\,dt+\\sigma S_t\\,d\\tilde B_t.$</p>\n<p>Under $\\mathbb Q$ the share grows on average like money in the bank, and $e^{-rt}S_t$ is a martingale. Books on finance often write $\\theta$ for the number $\\frac{\\mu-r}\\sigma$, so the signs in their formulas are different.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -299,23 +316,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#expectation\">Expectation, variance, and moments</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./probability-theory.html#expectation\">Expectation, variance, and moments</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-finance.html#risk-neutral\">Mathematical finance &amp; stochastic control</a> · Risk-neutral pricing and martingale measures</div>\n    <div><a href=\"./stochastic-calculus.html#applications\">Stochastic calculus</a> · Applications: Black–Scholes, Kalman, optimal stopping</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
-          "type": "widget-script",
-          "ref": "w-gir"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -324,23 +345,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"feynman-kac\">\n<h2>5. Feynman–Kac formula</h2>\n\n<p>Itô gives a direct dictionary between SDEs and second-order parabolic PDEs. Suppose $u(t,x)\\in C^{1,2}$ solves the backward heat-type equation\n$$\\partial_t u + b(x)\\partial_x u + \\tfrac{1}{2}\\sigma(x)^2\\partial_{xx}u - r(x)u = 0,\\qquad u(T,x)=g(x),$$\nand let $X_t$ be the diffusion with drift $b$ and volatility $\\sigma$. Apply Itô to $e^{-\\int_0^s r\\,dr}u(s,X_s)$: the $dt$ pieces cancel by the PDE, leaving a martingale. Taking expectations gives the <strong>Feynman–Kac formula</strong>:\n$$u(t,x)=\\mathbb{E}\\!\\left[e^{-\\int_t^T r(X_s)\\,ds}\\,g(X_T)\\;\\Big|\\;X_t=x\\right].$$\nThe PDE evaluation problem reduces to averaging over Brownian paths.</p>\n\n<p><strong>The simplest case.</strong> With $b=0$, $\\sigma=1$, $r=0$ this is just $\\partial_t u+\\tfrac{1}{2}\\partial_{xx}u=0$, $u(T,x)=g(x)$ — the backward heat equation solved by Brownian convolution:\n$$u(t,x)=\\mathbb{E}[g(B_T)\\mid B_t=x]=\\int_{-\\infty}^\\infty g(y)\\,\\frac{e^{-(y-x)^2/2(T-t)}}{\\sqrt{2\\pi(T-t)}}\\,dy.$$\nThe Brownian heat kernel is the Green's function. The widget below draws the heat-equation solution at a slider time $t$, both as the analytic Gaussian convolution (yellow) and as a Monte-Carlo estimate over Brownian paths (cyan dots) — visually the <a href=\"./probability-theory.html#lln\" data-auto-inline-link=\"1\" data-concept-id=\"law-of-large-numbers\" data-blurb=\"For i.i.d.\\ integrable $X_n$ with mean $\\mu$, $\\bar X_N\\to\\mu$ — weakly by Chebyshev (WLLN), strongly by Kolmogorov (SLLN).\">law of large numbers</a> walking the PDE forward.</p>\n\n"
+          "html": "<section id=\"feynman-kac\">\n<h2>6. The Feynman–Kac formula</h2>\n<p>At a final time $T$ we get a reward $g(B_T)$. Now it is the time $t$, and the Brownian motion is at $x$. How large is the reward on average? We call this number $u(t,x)$. With $s=T-t$, the time that is left, and a standard normal variable $N$ we have</p>\n<p style=\"text-align:center\">$\\displaystyle u(t,x)=\\mathbb E[\\,g(B_T)\\mid B_t=x\\,]=\\mathbb E\\bigl[g(x+\\sqrt s\\,N)\\bigr].$</p>\n<p>In the figure there are three rewards: a step (the reward is $1$ if the end is positive), a tent and a wave.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stochastic-calc-feynman-kac-heat",
+          "slug": "stochastic-planes",
           "params": {
-            "widgetId": "w-fk",
-            "title": "Heat-equation solution as Brownian expectation",
-            "hint": "$u(t,x)=\\mathbb{E}[g(B_T)\\mid B_t=x]$ · $g$ a bump",
-            "bodyMarkup": "  <svg id=\"fk-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Solution u(t,x) of the backward heat equation displayed as analytic Gaussian convolution and as Monte Carlo Brownian estimate</title></svg>\n  <div class=\"row\">\n    <label for=\"fk-t\">$t$</label>\n    <input id=\"fk-t\" type=\"range\" min=\"0\" max=\"0.99\" step=\"0.01\" value=\"0.30\">\n    <span id=\"fk-tv\" class=\"small\">t = 0.30 (T = 1)</span>\n    <label for=\"fk-M\">paths</label>\n    <input id=\"fk-M\" type=\"range\" min=\"50\" max=\"2000\" step=\"50\" value=\"400\">\n    <span id=\"fk-Mv\" class=\"small\">M = 400</span>\n    <button id=\"fk-new\">resample</button>\n  </div>\n  <div class=\"readout\" id=\"fk-out\"></div>",
-            "sectionComment": "§5 — Feynman–Kac: heat equation = Brownian expectation, with MC overlay",
-            "bodyScript": "  const svg=$('#fk-svg'), out=$('#fk-out');\n  const tIn=$('#fk-t'), MIn=$('#fk-M');\n  const tV=$('#fk-tv'), MV=$('#fk-Mv');\n  const W=760, H=320, x0=60, x1=W-30, y0=30, y1=H-40;\n  const T=1.0;\n  // terminal condition g(x): a smooth bump centered at 1\n  function g(y){ return Math.exp(-2*(y-1)*(y-1)); }\n  // analytic u(t,x) = E[g(B_T)|B_t=x] = ∫ g(y) phi(y; x, T-t) dy\n  function uAnalytic(t,x){\n    const v=T-t;\n    if(v<=1e-6) return g(x);\n    let s=0;\n    const N=200, ymin=-4, ymax=4;\n    for(let i=0;i<=N;i++){\n      const y=ymin+(i/N)*(ymax-ymin);\n      const w=(i===0||i===N)?0.5:1;\n      const k=Math.exp(-((y-x)*(y-x))/(2*v))/Math.sqrt(2*Math.PI*v);\n      s += w * g(y) * k;\n    }\n    return s * (ymax-ymin)/N;\n  }\n  // MC: for each x, simulate M Brownian increments to T-t, average g(x + sqrt(T-t) Z)\n  let mcCache=null;\n  function uMC(t,xs,M){\n    const v=T-t;\n    if(v<=0) return xs.map(g);\n    if(!mcCache || mcCache.length<M){\n      mcCache=new Float64Array(M);\n      for(let k=0;k<M;k++) mcCache[k]=randn();\n    }\n    return xs.map(x=>{\n      let s=0;\n      for(let k=0;k<M;k++) s += g(x + Math.sqrt(v)*mcCache[k]);\n      return s/M;\n    });\n  }\n  function draw(){\n    const t=+tIn.value, M=+MIn.value;\n    tV.textContent=`t = ${t.toFixed(2)} (T = ${T.toFixed(0)})`;\n    MV.textContent='M = '+M;\n    svg.innerHTML='';\n    // x range\n    const xmin=-2.5, xmax=4.5, ymin=0, ymax=1.05;\n    const X=v=>x0+(v-xmin)/(xmax-xmin)*(x1-x0);\n    const Y=v=>y1-(v-ymin)/(ymax-ymin)*(y1-y0);\n    // axes\n    svg.appendChild(SVG('line',{x1:x0,y1:y1,x2:x1,y2:y1,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'var(--line)'}));\n    // grid for x\n    const xs=[];\n    const SN=200;\n    for(let i=0;i<=SN;i++) xs.push(xmin+(i/SN)*(xmax-xmin));\n    // analytic u(t,x)\n    let dU='';\n    xs.forEach((x,i)=>{ dU += (i===0?'M':'L')+X(x)+','+Y(uAnalytic(t,x))+' '; });\n    svg.appendChild(SVG('path',{d:dU,fill:'none',stroke:'var(--yellow)','stroke-width':2}));\n    // terminal g(x) faint\n    let dg='';\n    xs.forEach((x,i)=>{ dg += (i===0?'M':'L')+X(x)+','+Y(g(x))+' '; });\n    svg.appendChild(SVG('path',{d:dg,fill:'none',stroke:'var(--mute)','stroke-width':1.2,'stroke-dasharray':'3 3'}));\n    // MC dots at sparser x\n    const xsMC=[];\n    for(let i=0;i<=20;i++) xsMC.push(xmin+(i/20)*(xmax-xmin));\n    const uMCv = uMC(t, xsMC, M);\n    xsMC.forEach((x,i)=>{\n      svg.appendChild(SVG('circle',{cx:X(x),cy:Y(uMCv[i]),r:3,fill:'var(--cyan)'}));\n    });\n    // ticks\n    for(let k=0;k<=6;k++){\n      const v=xmin+(k/6)*(xmax-xmin);\n      const xp=X(v);\n      svg.appendChild(SVG('line',{x1:xp,y1:y1,x2:xp,y2:y1+4,stroke:'var(--mute)'}));\n      const tt=SVG('text',{x:xp,y:y1+18,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      tt.textContent=v.toFixed(1); svg.appendChild(tt);\n    }\n    // legend (viewport)\n    const lg=SVG('g',{transform:'translate(80,40)'});\n    function le(y,col,dash,lab){\n      const ln=SVG('line',{x1:0,y1:y,x2:18,y2:y,stroke:col,'stroke-width':2});\n      if(dash) ln.setAttribute('stroke-dasharray', dash);\n      lg.appendChild(ln);\n      const t=SVG('text',{x:24,y:y+4,'font-size':12,fill:col}); t.textContent=lab; lg.appendChild(t);\n    }\n    le(0,'var(--yellow)',null,'u(t,x) — heat-equation solution');\n    le(16,'var(--cyan)',null,'Monte-Carlo Brownian average');\n    le(32,'var(--mute)','3 3','g(x) terminal data');\n    svg.appendChild(lg);\n    const cap=SVG('text',{x:W/2,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap.textContent='backward heat:  ∂ₜu + ½ ∂ₓₓu = 0,  u(T,x) = g(x) = exp(−2(x−1)²)';\n    svg.appendChild(cap);\n    // readout — sample at x = 1\n    const xstar=1.0;\n    const aA=uAnalytic(t,xstar);\n    const aM = uMC(t, [xstar], M)[0];\n    out.textContent =\n      `at t = ${t.toFixed(2)}, x = 1:\\n`+\n      `  analytic u(t,1)  = ${aA.toFixed(4)}\\n`+\n      `  Monte-Carlo (M=${M}) = ${aM.toFixed(4)}\\n\\n`+\n      `as t → T the curve collapses onto g(x); as t → 0 the bump diffuses outward.`;\n  }\n  tIn.addEventListener('input', draw);\n  MIn.addEventListener('input',()=>{mcCache=null; draw();});\n  $('#fk-new').addEventListener('click',()=>{mcCache=null; draw();});\n  draw();"
+            "widgetId": "w-sc-reward",
+            "title": "The mean reward",
+            "hint": "choose $g$; move the time that is left; drag the yellow point",
+            "figure": "reward",
+            "controls": "<div class=\"row\" id=\"re-g\" role=\"group\" aria-label=\"Choose the reward\"><span class=\"small\">$g$</span><button type=\"button\" data-v=\"step\">step</button><button type=\"button\" data-v=\"tent\">tent</button><button type=\"button\" data-v=\"wave\">wave</button></div><div class=\"row\"><label for=\"re-s\">time left</label><input id=\"re-s\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"5\" aria-label=\"The time that is left, in tenths\"><span id=\"re-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The function $u$ satisfies an equation. In a short time $h$ the path goes to about $x\\pm\\sqrt h$ with equal probability. So $u(t,x)\\approx\\frac12\\bigl(u(t+h,x+\\sqrt h)+u(t+h,x-\\sqrt h)\\bigr)$. By Taylor's formula the right side is about $u+h\\,\\partial_tu+\\frac12h\\,\\partial_{xx}u$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\partial_tu+\\tfrac12\\,\\partial_{xx}u=0\\ \\text{ for }t\\lt T,\\qquad u(T,x)=g(x).$</p>\n<p>This is the <a href=\"./partial-differential-equations.html#heat\">heat equation</a>, but the time runs backwards: we know $u$ at the end. In the time $s$ that is left it is $\\partial_su=\\frac12\\partial_{xx}u$.</p>\n<p>The same idea works for other equations with noise, and also if the reward loses value over time at a rate $r$.</p>\n<div class=\"ok\"><strong>Theorem (Feynman–Kac).</strong> Let $b$ and $\\sigma$ be as in the theorem of section 4, and let $r(x)\\ge0$ be continuous. Suppose that $u(t,x)$ is continuous for $t\\le T$, has a continuous derivative in $t$ and two in $x$ for $t\\lt T$, and satisfies <p style=\"text-align:center\">$\\displaystyle \\partial_tu+b(x)\\,\\partial_xu+\\tfrac12\\sigma(x)^2\\,\\partial_{xx}u-r(x)\\,u=0,\\qquad u(T,x)=g(x).$</p> Suppose also that $u$ and $\\sigma\\,\\partial_xu$ are bounded. Then <p style=\"text-align:center\">$\\displaystyle u(t,x)=\\mathbb E\\Bigl[e^{-\\int_t^Tr(X_s)\\,ds}\\,g(X_T)\\Bigm|X_t=x\\Bigr],$</p> where $dX_s=b(X_s)\\,ds+\\sigma(X_s)\\,dB_s$.</div>\n<p><strong>Proof.</strong> Start at $X_t=x$ and let $D_s=e^{-\\int_t^sr(X_v)\\,dv}$, so $dD_s=-r(X_s)D_s\\,ds$. By the product rule and Itô's formula</p>\n<p style=\"text-align:center\">$\\displaystyle d\\bigl(D_s\\,u(s,X_s)\\bigr)=D_s\\bigl(\\partial_su+b\\,\\partial_xu+\\tfrac12\\sigma^2\\,\\partial_{xx}u-ru\\bigr)ds+D_s\\,\\sigma\\,\\partial_xu\\,dB_s.$</p>\n<p>The bracket is $0$. The integral with $dB$ has a bounded integrand, so its mean is $0$. So the mean of $D_su(s,X_s)$ is the same at $s=t$, where it is $u(t,x)$, and for $s\\to T$, where it is $\\mathbb E[D_T\\,g(X_T)]$. $\\square$</p>\n<p>The bounds make the proof short. Weaker conditions on the growth of $u$ are enough.</p>\n<p>The formula can be used in both directions. We can compute a mean by solving an equation. And we can solve an equation by simulating paths and taking the average. The error of an average of $N$ independent paths is about $\\frac1{\\sqrt N}$ times the standard deviation of one result, also if $x$ has a hundred coordinates, where a grid of points would be far too large.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -349,7 +381,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#heat\">Heat equation and the heat kernel</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -357,19 +397,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-fk"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -378,23 +410,57 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications: Black–Scholes, Kalman, optimal stopping</h2>\n\n<p>The three pieces — Itô's formula, SDE solutions, Girsanov, Feynman–Kac — assemble into the workhorses of mathematical finance, signal processing, and decision theory.</p>\n\n<h3>Black–Scholes</h3>\n<p>Under the risk-neutral measure $\\mathbb{Q}$, $S_T = S_0\\exp((r-\\sigma^2/2)T+\\sigma\\tilde B_T)$. The price of a European call $C=e^{-rT}\\mathbb{E}_\\mathbb{Q}[(S_T-K)^+]$ admits a closed form\n$$C = S_0\\,\\Phi(d_1) - K e^{-rT}\\,\\Phi(d_2),\\qquad d_{1,2} = \\frac{\\log(S_0/K) + (r\\pm\\sigma^2/2)T}{\\sigma\\sqrt T}.$$\nEquivalently, $C$ solves the Black–Scholes PDE $\\partial_t C+\\tfrac{1}{2}\\sigma^2 S^2\\partial_{SS}C+rS\\,\\partial_S C-rC=0$ with terminal $C(T,S)=(S-K)^+$. The widget below visualises the discrete-time binomial tree that converges (under the right parameters) to Black–Scholes.</p>\n\n<h3>Kalman filter</h3>\n<p>For the linear-Gaussian state-space SDE $dX_t=A X_t\\,dt+\\sigma\\,dB_t$ with linear noisy observation $Y_t$, the conditional distribution of $X_t$ given $\\mathcal{F}_t^Y$ remains Gaussian. The conditional mean $\\hat X_t=\\mathbb{E}[X_t\\mid\\mathcal{F}_t^Y]$ and covariance $P_t$ obey the closed Kalman–Bucy ODEs — recursive, online, and exact. This is the canonical example of conditional expectations as an orthogonal projection.</p>\n\n<h3>Optimal stopping</h3>\n<p>An American option pays $g(X_\\tau)$ at any stopping time $\\tau\\in[0,T]$ chosen by the holder, so\n$$V(t,x)=\\sup_{\\tau\\in[t,T]}\\mathbb{E}_\\mathbb{Q}\\!\\left[e^{-r(\\tau-t)}g(X_\\tau)\\,\\big|\\,X_t=x\\right].$$\n$V$ solves a <em>variational</em> PDE: $\\min(\\,-\\partial_t V-\\mathcal{L}V+rV,\\;V-g\\,)=0$, with a free boundary separating the continuation region (where the PDE part is active) from the exercise region (where $V=g$). This pattern — Brownian-driven SDE, Bellman/HJB, free boundary — is the prototype for stochastic control.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>7. Prices, decisions and estimates</h2>\n<h3>Copying an option</h3>\n<p>A <strong>call</strong> with strike $K$ pays $\\max(S_T-K,0)$ at time $T$: we may buy the share for $K$, and we do this if it is worth more. A <strong>put</strong> pays $\\max(K-S_T,0)$. What is a fair price?</p>\n<p>First take a very simple market. The share costs $100$ today and $80$ or $120$ tomorrow. There is no interest, and $K=100$. A portfolio of $a$ shares and an amount $c$ of cash is worth $aS+c$ if the share price is $S$. As a function of $S$ this is a line. A negative $a$ means that we have sold shares that we must buy back later.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "stochastic-calc-binomial-black-scholes",
+          "slug": "stochastic-planes",
           "params": {
-            "widgetId": "w-bs",
-            "title": "Binomial tree → Black–Scholes",
-            "hint": "$N$-step CRR tree backward-induced",
-            "bodyMarkup": "  <svg id=\"bs-svg\" viewBox=\"0 0 760 360\" width=\"760\" height=\"360\"><title>Cox-Ross-Rubinstein binomial tree for European call with backward induction</title></svg>\n  <div class=\"row\">\n    <label for=\"bs-N\">tree depth $N$</label>\n    <input id=\"bs-N\" type=\"range\" min=\"3\" max=\"9\" step=\"1\" value=\"5\">\n    <span id=\"bs-Nv\" class=\"small\">N = 5</span>\n    <label for=\"bs-K\">strike $K$</label>\n    <input id=\"bs-K\" type=\"range\" min=\"60\" max=\"140\" step=\"1\" value=\"100\">\n    <span id=\"bs-Kv\" class=\"small\">K = 100</span>\n    <label for=\"bs-sig\">$\\sigma$</label>\n    <input id=\"bs-sig\" type=\"range\" min=\"0.1\" max=\"0.6\" step=\"0.01\" value=\"0.25\">\n    <span id=\"bs-sigv\" class=\"small\">σ = 0.25</span>\n  </div>\n  <div class=\"readout\" id=\"bs-out\"></div>",
-            "sectionComment": "§6 — CRR binomial tree visualization with backward induction",
-            "bodyScript": "  const svg=$('#bs-svg'), out=$('#bs-out');\n  const NIn=$('#bs-N'), KIn=$('#bs-K'), sigIn=$('#bs-sig');\n  const NV=$('#bs-Nv'), KV=$('#bs-Kv'), sigV=$('#bs-sigv');\n  const W=760, H=360, x0=60, x1=W-50, y0=30, y1=H-30;\n  const S0=100, T=1.0, r=0.05;\n  function bsCall(S,K,r,sig,T){\n    if(T<=0) return Math.max(S-K,0);\n    const d1=(Math.log(S/K)+(r+0.5*sig*sig)*T)/(sig*Math.sqrt(T));\n    const d2=d1-sig*Math.sqrt(T);\n    function Phi(x){\n      // Abramowitz–Stegun 7.1.26\n      const sign=x<0?-1:1; x=Math.abs(x)/Math.SQRT2;\n      const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;\n      const t=1/(1+p*x);\n      const y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);\n      return 0.5*(1+sign*y);\n    }\n    return S*Phi(d1) - K*Math.exp(-r*T)*Phi(d2);\n  }\n  function draw(){\n    const N=+NIn.value, K=+KIn.value, sig=+sigIn.value;\n    NV.textContent='N = '+N;\n    KV.textContent='K = '+K;\n    sigV.textContent='σ = '+sig.toFixed(2);\n    svg.innerHTML='';\n    const dt=T/N;\n    const u=Math.exp(sig*Math.sqrt(dt));\n    const d=1/u;\n    const p=(Math.exp(r*dt)-d)/(u-d);\n    // build stock tree S[i][j], j = number of ups, i = step\n    const S=[]; for(let i=0;i<=N;i++){ S.push([]); for(let j=0;j<=i;j++) S[i].push(S0*Math.pow(u,j)*Math.pow(d,i-j)); }\n    // option tree by backward induction\n    const C=[]; for(let i=0;i<=N;i++) C.push(new Array(i+1).fill(0));\n    for(let j=0;j<=N;j++) C[N][j]=Math.max(S[N][j]-K,0);\n    for(let i=N-1;i>=0;i--){\n      for(let j=0;j<=i;j++){\n        C[i][j] = Math.exp(-r*dt)*(p*C[i+1][j+1] + (1-p)*C[i+1][j]);\n      }\n    }\n    // layout: each step at fixed x, nodes vertically spread\n    const X=i=>x0 + (i/N)*(x1-x0);\n    const Y=(i,j)=>{\n      // center at (y0+y1)/2; spread half-height = (y1-y0)/2 - 14\n      const half=(y1-y0)/2 - 18;\n      return (y0+y1)/2 - (j - i/2)*(half*2/Math.max(N,1));\n    };\n    // edges\n    for(let i=0;i<N;i++){\n      for(let j=0;j<=i;j++){\n        const a=[X(i),Y(i,j)];\n        const bUp=[X(i+1),Y(i+1,j+1)];\n        const bDn=[X(i+1),Y(i+1,j)];\n        svg.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:bUp[0],y2:bUp[1],stroke:'var(--green)','stroke-width':1,'stroke-opacity':0.55}));\n        svg.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:bDn[0],y2:bDn[1],stroke:'var(--pink)','stroke-width':1,'stroke-opacity':0.55}));\n      }\n    }\n    // nodes\n    for(let i=0;i<=N;i++){\n      for(let j=0;j<=i;j++){\n        const cx=X(i), cy=Y(i,j);\n        const itm = S[i][j] > K;\n        svg.appendChild(SVG('circle',{cx,cy,r:13, fill:'var(--panel2)', stroke: itm?'var(--green)':'var(--mute)','stroke-width':1.2}));\n        const t1=SVG('text',{x:cx,y:cy-1,'text-anchor':'middle','font-size':9,fill:'var(--ink)'});\n        t1.textContent='S='+S[i][j].toFixed(0);\n        svg.appendChild(t1);\n        const t2=SVG('text',{x:cx,y:cy+9,'text-anchor':'middle','font-size':9,fill:'var(--cyan)'});\n        t2.textContent='C='+C[i][j].toFixed(2);\n        svg.appendChild(t2);\n      }\n    }\n    // axis labels\n    for(let i=0;i<=N;i++){\n      const xp=X(i);\n      const t=SVG('text',{x:xp,y:y1+16,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent='t='+ (i*dt).toFixed(2);\n      svg.appendChild(t);\n    }\n    const cap=SVG('text',{x:W/2,y:20,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n    cap.textContent=`CRR tree:  u = e^(σ√Δt) = ${u.toFixed(3)},  d = 1/u = ${d.toFixed(3)},  p = ${p.toFixed(3)}`;\n    svg.appendChild(cap);\n    const treePrice = C[0][0];\n    const bsPrice = bsCall(S0,K,r,sig,T);\n    out.textContent =\n      `parameters:  S₀ = ${S0},  K = ${K},  r = ${r},  σ = ${sig.toFixed(2)},  T = ${T.toFixed(1)}\\n`+\n      `tree price (N = ${N}):  C₀ = ${treePrice.toFixed(4)}\\n`+\n      `Black–Scholes limit:    C₀ = ${bsPrice.toFixed(4)}\\n`+\n      `relative error:          ${(Math.abs(treePrice-bsPrice)/bsPrice*100).toFixed(2)} %`;\n  }\n  NIn.addEventListener('input', draw);\n  KIn.addEventListener('input', draw);\n  sigIn.addEventListener('input', draw);\n  draw();"
+            "widgetId": "w-sc-copy",
+            "title": "Build the option from shares and cash",
+            "hint": "drag the two ends of the line; the pink rings show what the option pays",
+            "figure": "copy",
+            "controls": "<div class=\"row\" id=\"co-k\" role=\"group\" aria-label=\"Choose the option\"><button type=\"button\" data-v=\"call\">call</button><button type=\"button\" data-v=\"put\">put</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The portfolio and the option pay the same in every case. So they must have the same price today. Otherwise one could buy the cheaper one, sell the other one, and earn money without any risk. The probability that the price rises plays no role.</p>\n<h3>The Black–Scholes equation</h3>\n<p>The same works in continuous time if the share follows $dS_t=\\mu S_t\\,dt+\\sigma S_t\\,dB_t$ with $\\sigma\\gt0$, there is interest at the rate $r$, and we may trade at all times without costs. Let $C(t,S)$ be the price of the option. We hold $a=\\partial_SC$ shares against it. When $a$ changes, we pay for the shares from a bank account, so trading itself brings no gain or loss. By Itô's formula</p>\n<p style=\"text-align:center\">$\\displaystyle dC-a\\,dS=\\bigl(\\partial_tC+\\tfrac12\\sigma^2S^2\\,\\partial_{SS}C\\bigr)dt.$</p>\n<p>The noise has disappeared. An amount without risk must grow like money in the bank, so the right side is $r(C-aS)\\,dt$. This gives the <strong>Black–Scholes equation</strong></p>\n<p style=\"text-align:center\">$\\displaystyle \\partial_tC+rS\\,\\partial_SC+\\tfrac12\\sigma^2S^2\\,\\partial_{SS}C-rC=0.$</p>\n<p>It has no $\\mu$. It is the equation of Feynman–Kac for a share with the drift $r$. So the price is the mean payment under the probability $\\mathbb Q$ of section 5, reduced by the interest:</p>\n<p style=\"text-align:center\">$\\displaystyle C(0,S)=e^{-rT}\\,\\mathbb E_{\\mathbb Q}\\bigl[\\max(S_T-K,0)\\bigr]=S\\,\\Phi(d_1)-Ke^{-rT}\\,\\Phi(d_2),$</p>\n<p style=\"text-align:center\">$\\displaystyle d_1=\\frac{\\ln(S/K)+(r+\\frac12\\sigma^2)T}{\\sigma\\sqrt T},\\qquad d_2=d_1-\\sigma\\sqrt T.$</p>\n<p>Here $\\Phi(x)$ is the probability that a standard normal variable is at most $x$. One also finds $\\partial_SC=\\Phi(d_1)$. This is the number of shares that we need at the start to copy the call. (A call and the derivative of its price are not bounded as in our version of the theorem, but the formula still holds.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "stochastic-planes",
+          "params": {
+            "widgetId": "w-sc-call",
+            "title": "The price of a call",
+            "hint": "drag the yellow point; choose the time $T$ and move $\\sigma$; here $K=100$ and $r=0$",
+            "figure": "call",
+            "controls": "<div class=\"row\" id=\"ca-t\" role=\"group\" aria-label=\"Choose the time\"><span class=\"small\">$T$</span><button type=\"button\" data-v=\"0.25\">$\\frac14$</button><button type=\"button\" data-v=\"0.5\">$\\frac12$</button><button type=\"button\" data-v=\"1\">$1$</button></div><div class=\"row\"><label for=\"ca-s\">$\\sigma$</label><input id=\"ca-s\" type=\"range\" min=\"0\" max=\"10\" step=\"1\" value=\"2\" aria-label=\"The noise sigma, in tenths\"><span id=\"ca-s-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<h3>When to stop</h3>\n<p>An <strong>American</strong> option may be used at any time up to $T$. Its owner chooses a <a href=\"./stochastic-processes-and-martingales.html#filtrations\">stopping time</a> $\\tau$, a time that is decided by the past only. For a payment $g(S)$ the price at time $t$, if the share costs $S$, is the largest possible mean</p>\n<p style=\"text-align:center\">$\\displaystyle V(t,S)=\\sup_{t\\le\\tau\\le T}\\mathbb E_{\\mathbb Q}\\bigl[e^{-r(\\tau-t)}\\,g(S_\\tau)\\bigm|S_t=S\\bigr].$</p>\n<p>There are two regions. Where $V\\gt g$ it is better to wait, and $V$ satisfies the Black–Scholes equation. Where $V=g$ one stops. The boundary between them is not given. It must be found together with $V$. For a call on a share without dividends and $r\\ge0$ it is never better to stop early, so the American call costs the same as the usual one. For a put with $r\\gt0$ it can be better, because the money then earns interest.</p>\n<h3>What do the data say?</h3>\n<p>A signal satisfies $dX_t=aX_t\\,dt+\\sigma\\,dB_t$ with a normally distributed start. We cannot see it. We only see $dY_t=X_t\\,dt+\\rho\\,dW_t$ with $\\rho\\gt0$, where $W$ is another Brownian motion and $X_0$, $B$ and $W$ are independent. The best estimate in mean square is $\\hat X_t$, the expected value of $X_t$ given the observations up to time $t$. The <strong>Kalman–Bucy filter</strong> computes it step by step:</p>\n<p style=\"text-align:center\">$\\displaystyle d\\hat X_t=a\\hat X_t\\,dt+\\frac{P_t}{\\rho^2}\\bigl(dY_t-\\hat X_t\\,dt\\bigr),\\qquad\\frac{dP_t}{dt}=2aP_t+\\sigma^2-\\frac{P_t^2}{\\rho^2}.$</p>\n<p>$P_t$ is the mean squared error. It does not depend on the data. The larger it is, the more the new observation counts.</p>\n<p><strong>Example.</strong> For $a=0$ and $\\sigma=\\rho=1$ we get $P'=1-P^2$. So $P_t\\to1$ for every start $P_0\\ge0$. In the long run the noise in the signal and the information in the data balance each other. More is on the page on the <a href=\"./kalman-filtering-and-state-estimation.html\">Kalman filter</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -403,19 +469,19 @@
         },
         {
           "type": "raw",
-          "html": "\n\n<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-processes-and-martingales.html#optional-stopping\">Optional stopping theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bs"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./stochastic-processes-and-martingales.html#optional-stopping\">Optional stopping theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -424,7 +490,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Itô calculus is the bridge between probability and analysis — once $dB^2 = dt$ is internalised, three classes of theorems start to feel inevitable rather than mysterious.</p>\n\n<h3>Stochastic processes and martingales</h3>\n\n<p><a href=\"./stochastic-processes-and-martingales.html\">The discrete and continuous-time martingale theory</a> is the structural backbone — Doob decomposition, optional stopping, BDG inequalities — on which the Itô integral is built. The integrand class (predictable, locally square-integrable) is exactly the language we used there.</p>\n\n<h3>Partial differential equations</h3>\n\n<p>Feynman–Kac is one face of a deep symmetry: parabolic PDEs and continuous-time <a href=\"./probability-theory.html#martingales\" data-auto-inline-link=\"1\" data-concept-id=\"martingales\" data-blurb=\"A process $(M_n)$ with $\\mathbb{E}[M_{n+1}\\mid\\mathcal{F}_n]=M_n$; Doob&#39;s optional-stopping and convergence theorems make martingales the backbone of modern probability.\">martingales</a> are two ways to look at the same flow of probability mass. <a href=\"./partial-differential-equations.html#heat\">The heat equation</a> and <a href=\"./harmonic-functions.html\">harmonic-function theory</a> reappear as expectations, and conversely PDE methods (maximum principles, semigroups) attack stochastic problems.</p>\n\n<h3>Mathematical finance</h3>\n\n<p>Black–Scholes is a self-financing-replication argument plus Itô's formula plus an SDE for the underlying. The change of measure that turns the discounted price into a martingale (the risk-neutral measure) is exactly the Girsanov transform of $\\S 4$. Beyond European options, jump-diffusion, stochastic volatility, and interest-rate term-structure models are all formulated this way.</p>\n\n<h3>Statistical mechanics and SPDEs</h3>\n\n<p>Fluctuation theory of interacting particle systems is the source of stochastic PDEs (KPZ, Allen–Cahn, the stochastic heat equation). Roughness theory (Hairer, Gubinelli) extends Itô calculus to drivers rougher than Brownian motion.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: rough-path theory and regularity structures (Hairer's Fields-medal work on KPZ); Malliavin calculus as a calculus of variations on Wiener space; stochastic optimal transport and entropic regularization, which connect Itô calculus to large deviations and the Schrödinger problem.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>8. What comes next</h2>\n<ul>\n<li><a href=\"./mathematical-finance.html\">Mathematical finance</a> uses this calculus for prices and for the best choice of a portfolio.</li>\n<li><a href=\"./stochastic-pdes.html\">Stochastic partial differential equations</a> have noise at every point of space.</li>\n<li><a href=\"./diffusion-and-score-based-models.html\">Diffusion models</a> add noise to pictures with a stochastic differential equation and then run it backwards in time to make new ones.</li>\n<li><a href=\"./harmonic-functions.html\">Harmonic functions</a> are the functions $u$ for which $u(B_t)$ has no drift, for a Brownian motion in the plane or in space.</li>\n<li><a href=\"./large-deviations.html\">Large deviations</a> studies how improbable it is that an equation with little noise goes far away from its solution without noise.</li>\n<li>Rough path theory defines integrals for paths that are rougher than Brownian motion, one path at a time.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
