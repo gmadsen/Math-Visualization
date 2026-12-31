@@ -179,7 +179,7 @@ export const GOALS = {
       goal: 'Leave no convex quadrilateral, with no three points on a line.',
       impossible: true,
       check: (s) => String(convex(0)(s)),
-      why: 'The outer polygon has five, four or three corners. This gives $5$, $3$ or $1$ quadrilaterals. Esther Klein found this in 1933.',
+      why: 'The outer polygon has five, four or three corners. This gives $5$, $3$ or $1$ quadrilaterals. Esther Klein found this in the early 1930s.',
     },
   ],
   unit: [
@@ -212,14 +212,14 @@ export const GOALS = {
     {
       goal: 'Give both ends the same colour, in two different cells.',
       check: (s) => (!same(s) ? TWO : !ends(s).one || 'the ends lie in one cell.'),
-      why: 'Two cells of one colour come as near as about $1.29$ times the diameter. So small cells are bad, too.',
+      why: 'Two cells of one colour come as near as about $1.32$ times the diameter. So small cells are bad, too.',
       hint: 'Make the cells small.',
     },
     {
       goal: 'Give both ends the same colour, with a diameter from $0.8$ to $0.95$.',
       impossible: true,
       check: (s) => (s.d < 0.79 || s.d > 0.96 ? 'the diameter is not between $0.8$ and $0.95$.' : TWO),
-      why: 'In one cell all distances are at most $0.95$. Between two cells of one colour they are at least $0.8\\cdot1.29\\gt1$. So seven colours are enough for the plane.',
+      why: 'In one cell all distances are at most $0.95$. Between two cells of one colour they are at least $0.8\\cdot1.32\\gt1$. So seven colours are enough for the plane.',
     },
   ],
 };
