@@ -202,8 +202,8 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [q, u, v],
         targets: [
-          { goal: '$q=2$: a surface has $9$ points over $\\mathbb F_2$ and $25$ over $\\mathbb F_4$. Find the eigenvalues in degree $2$.', setup, check: () => is(9, 25), hint: 'Subtract $1+q^2$ from the first number.', why: 'The eigenvalue $2$ appears twice. This is $\\mathbb P^1\\times\\mathbb P^1$ with $3\\cdot3=9$ and $5\\cdot5=25$ points. So $b_2=2$.' },
-          { goal: '$q=2$: a surface has $5$ points over $\\mathbb F_2$ and $25$ over $\\mathbb F_4$. Find the eigenvalues in degree $2$.', setup, check: () => is(5, 25), hint: 'The contributions over $\\mathbb F_2$ cancel.', why: 'The eigenvalues are $2$ and $-2$. This is a quadric whose two families of lines are exchanged by Frobenius. Over $\\mathbb F_4$ it is $\\mathbb P^1\\times\\mathbb P^1$.' },
+          { goal: '$q=2$: a surface has $9$ points over $\\mathbb F_2$ and $25$ over $\\mathbb F_4$. Find the eigenvalues in degree $2$.', setup, check: () => is(9, 25), hint: 'Subtract $1+q^2$ from the first number.', why: 'The eigenvalue $2$ appears twice. So $b_2=2$. For example, $\\mathbb P^1\\times\\mathbb P^1$ has $3\\cdot3=9$ and $5\\cdot5=25$ points.' },
+          { goal: '$q=2$: a surface has $5$ points over $\\mathbb F_2$ and $25$ over $\\mathbb F_4$. Find the eigenvalues in degree $2$.', setup, check: () => is(5, 25), hint: 'The contributions over $\\mathbb F_2$ cancel.', why: 'The eigenvalues are $2$ and $-2$. For example, this happens for a quadric whose two families of lines are exchanged by Frobenius.' },
           { goal: '$q=2$: find eigenvalues with $7$ points over $\\mathbb F_2$ and $25$ over $\\mathbb F_4$.', setup, impossible: true, check: () => is(7, 25), why: 'Let $u$ and $v$ be the numbers of copies of $2$ and $-2$. The first number gives $u-v=1$, and the second gives $u+v=2$. No whole numbers do this.' },
         ],
         onSelect: () => draw(),
