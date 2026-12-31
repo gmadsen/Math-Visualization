@@ -1189,6 +1189,20 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Coding theory. Plane figures of js/figures/code-planes.mjs: bits, cells and checks to tap, a button, sliders.
+    page: 'coding-theory.html',
+    interact: [
+      { widget: 'w-ct-between', click: '#w-ct-between-board [data-key="r1"]' },
+      { widget: 'w-ct-matrix', click: '#w-ct-matrix-board [data-key="h00"]' },
+      { widget: 'w-ct-circles', click: '#hm-s [data-v="c"]' },
+      { widget: 'w-ct-lines', range: '#rs-a' },
+      { widget: 'w-ct-zeros', click: '#w-ct-zeros-board [data-key="z3"]' },
+      { widget: 'w-ct-repair', click: '#w-ct-repair-board [data-key="b1"]' },
+      { widget: 'w-ct-discs', range: '#la-t' },
+    ],
+    quiz: 'ct-distance',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

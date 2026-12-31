@@ -33,9 +33,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as CODE from '../js/figures/code-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'code-planes': CODE.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -214,6 +215,25 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('codes: distances, checks, the Hamming code, lines modulo 5, zeros of cyclic codes, lost bits, lattices', () => {
+  const { CHECKS, SENT, best, distance, flip, hits, kernel, lightest, orbit, packing, peel, run, syndrome, words } = CODE;
+  const W5 = words(5), W7 = words(7), sum = (w) => w.reduce((a, b) => a + b, 0), O = Array(5).fill(0);
+  for (const b of W5) for (const r of W5) { if (distance(O, b) === 5) assert.ok(Math.max(distance(O, r), distance(r, b)) >= 3); if (distance(O, b) === 2 && distance(O, r) === 3 && distance(r, b) === 3) assert.equal([0, 1, 2, 3, 4].filter((i) => b[i] === 0 && r[i] === 1).length, 2); }
+  // All matrices with three rows and five columns: the distance is never 4 or more.
+  const most = {}; for (let m = 0; m < 2 ** 15; m++) { const H = [0, 1, 2].map((i) => [0, 1, 2, 3, 4].map((j) => (m >> (5 * i + j)) & 1)), cols = [0, 1, 2, 3, 4].map((j) => H.map((r) => r[j]).join('')), d = cols.includes('000') ? 1 : new Set(cols).size < 5 ? 2 : 3; if (m % 7 === 0) { const C = kernel(H); assert.equal(sum(lightest(C)), d); most[d] = Math.max(most[d] ?? 0, C.length); } } assert.deepEqual(most, { 1: 32, 2: 16, 3: 4 });
+  // The Hamming code: 16 words, each word is one step away or none; two errors lead to a wrong word.
+  const C = W7.filter((w) => !syndrome(w)); assert.equal(C.length, 16); assert.equal(sum(lightest(C)), 3); for (const w of W7) { const s = syndrome(w); assert.equal(C.filter((c) => distance(c, w) <= 1).length, 1); if (s) assert.equal(syndrome(flip(w, s)), 0); } for (const c of C) for (let i = 1; i < 8; i++) for (let j = i + 1; j < 8; j++) { const w = flip(flip(c, i), j), s = syndrome(w); assert.ok(s && s !== i && s !== j); }
+  // All lists of five values modulo 5: never two lines through four points; the first list has one good line.
+  let three = 0; for (let m = 0; m < 5 ** 5; m++) { const r = [0, 1, 2, 3, 4].map((i) => Math.floor(m / 5 ** i) % 5), [p, q] = best(r); assert.ok(p < 4 || q < 4); if (q >= 3) three++; } assert.ok(three > 0); assert.equal(hits([1, 0, 0, 2, 4], 2, 1), 4); assert.ok(best([1, 0, 0, 2, 4])[1] < 4);
+  // Cyclic codes of length 15 over the field with 16 elements, b^4 = b + 1: true distances and the bound.
+  const E = [1]; for (let i = 1; i < 15; i++) { const x = E[i - 1] << 1; E.push(x & 16 ? x ^ 19 : x); } assert.equal(new Set(E).size, 15); const reps = [0, 1, 3, 5, 7]; assert.deepEqual(reps.map((i) => orbit(i).length), [1, 4, 4, 2, 4]); const W15 = words(15);
+  for (let m = 0; m < 31; m++) { const T = reps.filter((_, i) => (m >> i) & 1), R = T.flatMap(orbit), bound = run(R)[1] + 1; if (15 - R.length >= 6) assert.ok(bound < 7); const D = W15.filter((w) => T.every((t) => w.reduce((s, x, i) => (x ? s ^ E[(i * t) % 15] : s), 0) === 0)); assert.equal(D.length, 2 ** (15 - R.length)); if (D.length > 1) assert.ok(sum(lightest(D)) >= bound); }
+  for (let s = 0; s < 15; s++) assert.ok(new Set([0, 1, 2, 3, 4, 5].flatMap((i) => orbit((s + i) % 15))).size >= 10); assert.deepEqual(run([...orbit(1), ...orbit(3)]), [1, 4]);
+  // Lost bits: one or two always come back; the stuck groups of three or four are codewords.
+  for (const s of CHECKS) assert.equal(s.reduce((a, i) => a + SENT[i], 0) % 2, 0); for (const w of words(6)) { const L = [0, 1, 2, 3, 4, 5].filter((i) => w[i]), left = peel(L); if (L.length && L.length < 3) assert.equal(left.length, 0); if (L.length === 4 && left.length === 4) for (const s of CHECKS) assert.equal(s.filter((i) => L.includes(i)).length, 2); }
+  for (let t = 40; t <= 140; t++) for (let l = 10; l <= 16; l++) assert.ok(packing(t, l / 10).part < 0.9069 + 1e-4); assert.ok(packing(60, 1).part > 0.9 && packing(130, 1).min < 1); assert.ok(Math.abs(packing(90, 1).part - Math.PI / 4) < 1e-9);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
