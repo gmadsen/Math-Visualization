@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
+import { FIGURES as SOLITON, back as sentBack, bound as boundStates, chain as pendulumChain, flow as laxFlow, toda as todaRun, top as topEigenvalue, turns as chainTurns, twoWaves } from '../js/figures/soliton-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -35,7 +36,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'soliton-planes': SOLITON, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -83,6 +84,18 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
+});
+
+test('integrable systems: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), diff = (f, x, h) => (f(x - 2 * h) - 8 * f(x - h) + 8 * f(x + h) - f(x + 2 * h)) / (12 * h);
+  // Two solitons solve the equation, and far away each has its height and is moved as the page says.
+  for (const [x, t] of [[0.3, 0], [-1, 0.1], [2.2, 0.31], [-3, -0.4]]) { const u = (y, s) => twoWaves(y, s, 1, 1.5), h = 0.02, ux = diff((y) => u(y, t), x, 1e-3), u3 = (u(x - 3 * h, t) - 8 * u(x - 2 * h, t) + 13 * u(x - h, t) - 13 * u(x + h, t) + 8 * u(x + 2 * h, t) - u(x + 3 * h, t)) / (8 * h ** 3); near(diff((s) => u(x, s), t, 1e-4) + 6 * u(x, t) * ux + u3, 0, 2e-2); }
+  { const b = 1.75, d = 0.5 * Math.log((b + 1) / (b - 1)), t = -3; near(twoWaves(4 * t + d, t, 1, b), 2, 1e-6); near(twoWaves(4 * b * b * t - d / b, t, 1, b), 2 * b * b, 1e-6); near(twoWaves(0, 0, 1, b), 2 * (b * b - 1)); }
+  for (const t of [0, 0.5, 1.7, 3]) { const m = laxFlow(t, 0), h = 1e-5, p = laxFlow(t + h, 0), q = laxFlow(t - h, 0); near(topEigenvalue(m), 1); near((p[0] - q[0]) / (2 * h), 2 * m[1] ** 2, 1e-6); near((p[1] - q[1]) / (2 * h), m[1] * (m[2] - m[0]), 1e-6); near(laxFlow(t, 1e-4)[0], m[0], 1e-3); }
+  assert.deepEqual([2, 6, 12].map((V) => boundStates(V)), [[1], [2, 1], [3, 2, 1]]); for (const V of [2, 6, 12]) near(sentBack(V, 0.3), 0); assert.ok(sentBack(4, 0.3) > 0.01);
+  for (const v of [[1, 0, -1], [2, 1, -1], [2, -1, 0], [-2, 0, 1]]) { const e = todaRun(v, 14).at(-1)[2], s = [...v].sort((a, b) => a - b); e.forEach((x, i) => near(x, s[i], 0.03)); }
+  for (const k of ['one', 'two', 'pair', 'breather']) for (const [x, t] of [[0.4, 0.7], [-1.3, 2], [2, -1.1]]) { const f = (y, s) => 2 * Math.PI * pendulumChain(k, y, s), h = 1e-3; near((f(x, t + h) - 2 * f(x, t) + f(x, t - h) - f(x + h, t) + 2 * f(x, t) - f(x - h, t)) / h ** 2 + Math.sin(f(x, t)), 0, 1e-4); }
+  assert.deepEqual(['one', 'two', 'pair', 'breather'].map((k) => chainTurns(k, 1.3)), [1, 2, 0, 0]);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {

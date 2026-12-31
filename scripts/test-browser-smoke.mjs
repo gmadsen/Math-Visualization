@@ -631,6 +631,19 @@ const PAGES = [
     quiz: 'cycles-and-equivalence',
   },
   {
+    // Integrable systems. Plane figures of js/figures/soliton-planes.mjs: buttons and sliders.
+    page: 'integrable-systems.html',
+    interact: [
+      { widget: 'w-is-torus', click: '#to-w [data-v="c"]' },
+      { widget: 'w-is-waves', range: '#wa-t' },
+      { widget: 'w-is-lax', click: '#la-h [data-v="0.1"]' },
+      { widget: 'w-is-hump', range: '#hu-v' },
+      { widget: 'w-is-toda', range: '#td-1' },
+      { widget: 'w-is-chain', click: '#ch-k [data-v="two"]' },
+    ],
+    quiz: 'is-integrability',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
