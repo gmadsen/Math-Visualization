@@ -76,7 +76,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Find a point of the orbit of $(3,1)$, other than $(3,1)$ itself.', setup: start, check: () => ((x() === 3 && y() === 1) ? 'take another point.' : x() * y() === 3 || 'this point has another value of $xy$.'), why: '$(1,3)$, $(-1,-3)$ or $(-3,-1)$. All points with $xy=3$ form one orbit.' },
           { goal: 'Find a point whose orbit is not closed.', setup: start, check: () => (x() || y() ? !x() !== !y() || 'this orbit is closed.' : 'this orbit is one point, and so it is closed.'), why: 'Exactly one coordinate is $0$. The orbit is an axis without the point $0$.' },
-          { goal: 'Find a point with $xy=0$, other than $(0,0)$, whose orbit is closed.', setup: start, impossible: true, check: () => (x() * y() ? 'here $xy$ is not $0$.' : x() || y() ? 'the orbit comes as close to $0$ as we like, but does not contain it.' : 'take another point than $(0,0)$.'), why: 'The points with $xy=0$ form three orbits: $0$ and the two axes without $0$. Only $0$ is closed.' },
+          { goal: 'Find a point with $xy=0$, other than $(0,0)$, whose orbit is closed.', setup: start, impossible: true, check: () => (x() * y() ? 'here $xy$ is not $0$.' : x() || y() ? 'the orbit comes as close to $0$ as we like, but does not contain it.' : 'take a point other than $(0,0)$.'), why: 'The points with $xy=0$ form three orbits: $0$ and the two axes without $0$. Only $0$ is closed.' },
         ],
         onSelect: () => draw(),
       });
@@ -138,16 +138,16 @@ export const FIGURES = {
       function draw() {
         S.show(`${15 * S.v}°`); fig.clear(); frame(P, 142, 126); const u = 48, at = (/** @type {Pt} */ w) => /** @type {Pt} */ ([w[0] * u, w[1] * u]), [c, d] = L(), H = [...W()], ctr = [0, 1].map((i) => H.reduce((x, w) => x + w[i], 0) / H.length); H.sort((p, q) => Math.atan2(p[1] - ctr[1], p[0] - ctr[0]) - Math.atan2(q[1] - ctr[1], q[0] - ctr[0])); const a = Math.min(132 / Math.max(Math.abs(d), 1e-9), 116 / Math.max(Math.abs(c), 1e-9)); P.path([[-d * a, c * a], [d * a, -c * a]], { stroke: paint('mute'), 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
         const C = H.filter((p, i) => H.length < 4 || !range(0, H.length - 1).some((j) => range(j + 1, H.length - 1).some((k) => range(k + 1, H.length - 1).some((m) => { const T = [H[j], H[k], H[m]]; if (i === j || i === k || i === m) return false; const z = T.map((q, r) => { const e = T[(r + 1) % 3]; return (e[0] - q[0]) * (p[1] - q[1]) - (e[1] - q[1]) * (p[0] - q[0]); }); return z.every((x) => x >= 0) || z.every((x) => x <= 0); })))); if (C.length > 1) P.path(C.map(at), { close: 1, fill: wash('blue', 22), stroke: paint('blue'), 'stroke-width': 2 });
-        go(P, [0, 0], [46 * c, 46 * d], 0, paint('yellow'), 2.6); P.dot([0, 0], 4.5, paint('ink')); for (const k of N) knob(P, at(WEIGHTS[k]), k, on.has(k), v(WEIGHTS[k]) > 1e-9 ? 'green' : 'pink');
-        const l = lines(fig, 312); l(48, ['0 lies outside of the hull', '0 lies on the edge of the hull', '0 lies inside of the hull'][s()], bold(['pink', 'yellow', 'green'][s()])); l(72, ['unstable', 'semistable, but not stable', 'stable'][s()], bold(['pink', 'yellow', 'green'][s()])); l(108, good() ? 'the arrow proves it' : 'the arrow proves nothing', bold(good() ? 'yellow' : 'mute')); if (note) l(144, note, bold('mute'));
+        go(P, [0, 0], [46 * c, 46 * d], 0, 'yellow', 2.6); P.dot([0, 0], 4.5, paint('ink')); for (const k of N) knob(P, at(WEIGHTS[k]), k, on.has(k), v(WEIGHTS[k]) > 1e-9 ? 'green' : 'pink');
+        const l = lines(fig, 312); l(48, ['0 lies outside the hull', '0 lies on the edge of the hull', '0 lies inside the hull'][s()], bold(['pink', 'yellow', 'green'][s()])); l(72, ['unstable', 'semistable, but not stable', 'stable'][s()], bold(['pink', 'yellow', 'green'][s()])); l(108, good() ? 'the arrow proves it' : 'the arrow proves nothing', bold(good() ? 'yellow' : 'mute')); if (note) l(144, note, bold('mute'));
       }
       const start = () => { S.v = 0; on = new Set('AB'); note = ''; };
       const goals = fig.goals({
         state: () => [S.v, ...N.map((k) => +on.has(k)), note.length],
         targets: [
           { goal: 'Take exactly $A$, $B$ and $E$ and find an arrow that proves that the point is unstable.', setup: start, check: () => ([...on].sort().join('') !== 'ABE' ? 'take $A$, $B$ and $E$.' : good() || 'one of the three weights is not on the side of the arrow.'), why: 'The arrow at $30^\\circ$ has a positive product with all three weights. An arrow near this one with whole coordinates, for example $(5,3)$, gives a map that sends all three coordinates to $0$.' },
-          { goal: 'Find a stable point with exactly three coordinates different from $0$.', setup: start, check: () => (on.size !== 3 ? `there are ${on.size} such coordinates.` : s() === 2 || '$0$ does not lie inside of the triangle.'), why: 'For example $A$, $B$ and $D$. No line through $0$ has all three weights on one side.' },
-          { goal: 'Find a point for which $0$ lies in the hull and an arrow proves that it is unstable.', setup: start, impossible: true, check: () => (good() ? '$0$ lies outside of the hull.' : s() ? 'the arrow proves nothing here.' : '$0$ lies outside of the hull, and the arrow proves nothing.'), why: 'If all products with the arrow are positive, they are positive on the whole hull. But $0$ has the product $0$.' },
+          { goal: 'Find a stable point with exactly three coordinates different from $0$.', setup: start, check: () => (on.size !== 3 ? `there are ${on.size} such coordinates.` : s() === 2 || '$0$ does not lie inside the triangle.'), why: 'For example $A$, $B$ and $D$. No line through $0$ has all three weights on one side.' },
+          { goal: 'Find a point for which $0$ lies in the hull and an arrow proves that it is unstable.', setup: start, impossible: true, check: () => (good() ? '$0$ lies outside the hull.' : s() ? 'the arrow proves nothing here.' : '$0$ lies outside the hull, and the arrow proves nothing.'), why: 'If all products with the arrow are positive, they are positive on the whole hull. But $0$ has the product $0$.' },
         ],
         onSelect: () => draw(),
       });
@@ -191,7 +191,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [u(), v()],
         targets: [
-          { goal: 'Choose the cuts so that the quotient is a product of two lines and we are not on a wall.', setup: start, check: () => (u() + v() > 6 ? 'the third side of the triangle is still there.' : !wall() || 'we are on a wall.'), why: 'For $u+v\\lt6$ the two cuts meet inside of the triangle. The third side of the triangle has disappeared.' },
+          { goal: 'Choose the cuts so that the quotient is a product of two lines and we are not on a wall.', setup: start, check: () => (u() + v() > 6 ? 'the third side of the triangle is still there.' : !wall() || 'we are on a wall.'), why: 'For $u+v\\lt6$ the two cuts meet inside the triangle. The third side of the triangle has disappeared.' },
           { goal: 'Choose the cuts so that the quotient is the plane and we are not on a wall.', setup: start, check: () => (V().length !== 3 ? 'at least one cut changes the triangle.' : !wall() || 'we are on a wall.'), why: 'For $u\\gt6$ and $v\\gt6$ the cuts do not meet the triangle.' },
           { goal: 'Choose the cuts so that the polygon has $6$ sides.', setup: start, impossible: true, check: () => `there are ${V().length} sides.`, why: 'There are only five conditions, and each gives at most one side.' },
         ],

@@ -1195,6 +1195,7 @@ for (const [page, figures] of Object.entries(PAGES)) {
       for (const [w, h] of [[640, height], [WIDE, height], [330, narrowHeight(drawn, last)]]) {
         const { scene } = layout(drawn, w);
         assert.ok(scene.strokes.length && !/NaN|undefined|Infinity/.test(JSON.stringify(scene)), `w = ${w}: a number is missing`);
+        assert.ok(!/var\(--(?:var|color-mix)/.test(JSON.stringify(scene)), `w = ${w}: a color is wrapped twice`);
         for (const { plot } of scene.charts) assert.ok(plot.x >= 0 && plot.x + plot.w <= w && plot.y + plot.h <= h, `w = ${w}: a plane leaves the frame`);
         for (const t of scene.captions) {
           const wide = 0.52 * t.size * t.text.replace(/[_^{}]/g, '').length, x = t.left ?? t.cx - wide / 2;
