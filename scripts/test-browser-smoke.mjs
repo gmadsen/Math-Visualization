@@ -749,6 +749,21 @@ const PAGES = [
     quiz: 'pg-actions',
   },
   {
+    // Thermodynamics and heat. The figure module js/figures/heat-charts.mjs: a cycle, Carnot's engine, van der Waals' curve, a rod.
+    page: 'thermodynamics.html',
+    interact: [
+      { widget: 'w-cycle', keys: '#w-cycle-board [data-mark=c]', press: ['ArrowDown'], verify: goalState('open') },
+      { widget: 'w-cycle', keys: '#w-cycle-board [data-mark=c]', press: ['ArrowDown', 'ArrowDown'], verify: goalState('met') },
+      { widget: 'w-engine', keys: '#w-engine-l', press: ['ArrowRight', 'ArrowRight'], verify: goalState('met') },
+      { widget: 'w-vapour', keys: '#w-vapour-p', press: Array(10).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-rod', keys: '#w-rod-a', press: ['ArrowLeft', 'ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-clausius', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-clausius', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+    ],
+    outcomes: ['goal w-cycle#1 met', 'goal w-engine#1 met', 'goal w-vapour#1 met', 'goal w-rod#1 met', 'prediction w-clausius#2 correct'],
+    quiz: 'thd-energy',
+  },
+  {
     // Differential Galois theory. The figure module js/figures/monodromy-charts.mjs: walks around 0, a series, integrals, triangles.
     page: 'differential-galois-theory.html',
     interact: [
@@ -2497,6 +2512,7 @@ const PHONE_PAGES = [
   { page: 'inequalities.html', phone: true, check: phoneWidthCheck },
   { page: 'nonstandard-analysis.html', phone: true, check: phoneWidthCheck },
   { page: 'differential-galois-theory.html', phone: true, check: phoneWidthCheck },
+  { page: 'thermodynamics.html', phone: true, check: phoneWidthCheck },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   // A shared drag engine's figure, and one whose own script listens for the drag.

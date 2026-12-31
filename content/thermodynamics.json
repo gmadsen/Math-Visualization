@@ -1,0 +1,347 @@
+{
+  "topic": "thermodynamics",
+  "title": "Thermodynamics and heat",
+  "hero": "<section class=\"hero\">\n  <h1>Thermodynamics: what heat can do, and what it cannot</h1>\n  <p class=\"sub\">Heat can become work, but never all of it. Two laws, written with differential forms, explain engines, boiling water and why hot coffee gets cold.</p>\n</section>",
+  "sections": [
+    {
+      "id": "states",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"states\">\n<h2>1. States and temperature</h2>\n<p>A litre of air contains more than $10^{22}$ molecules. Nobody can follow them. But a few numbers are enough to describe the air at rest: its volume $V$, its pressure $p$ and its temperature $T$. Thermodynamics is about such numbers. It was developed to understand steam engines, before anyone could prove that there are atoms.</p>\n<div class=\"note\"><strong>Definition.</strong> A system is in <strong>equilibrium</strong> if its measurable quantities no longer change and no heat flows in it. The points of the <strong>state space</strong> are the equilibrium states. A <strong>function of state</strong> is a function on this space.</div>\n<p>For a given amount of a gas the state space has the dimension $2$. Two of the numbers $V,p,T$ determine the third. For a thin gas the relation is simple. It is the law of the <strong>ideal gas</strong>:</p>\n$$pV=nRT.$$\n<p>Here $n$ is the amount of the gas and $R$ a constant of nature. The temperature is counted from the lowest one that is possible, in kelvin: $0$ kelvin is $-273.15$ degrees Celsius.</p>\n<p>Why is there such a number as temperature? This is a law about contact. If two bodies are each in equilibrium with a third one, then they are in equilibrium with each other. So “in equilibrium with” is an <a href=\"./naive-set-theory.html#equivalence\">equivalence relation</a>, and the temperature is a label for its classes.</p>\n<p>In what follows we choose the units so that $nR=1$. Then $pV=T$ for the ideal gas.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#equivalence\">Equivalence relations and quotients</a></li>\n    <li><a href=\"./real-analysis.html#real-continuity\">Continuity on R</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./thermodynamics.html#energy\">Thermodynamics and heat</a> · The first law of thermodynamics</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-states",
+          "html": "<div class=\"quiz\" data-concept=\"thd-states\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"energy\">\n<h2>2. Heat, work and energy</h2>\n<p>Press a gas together, and it gets warmer. So there are two ways to give energy to a body: by heat and by work. If the volume grows by $dV$ at the pressure $p$, the gas does the work $p\\,dV$. The gas pushes a piston, for example.</p>\n<div class=\"note\"><strong>First law.</strong> There is a function of state $U$, the <strong>energy</strong>, such that for each slow change\n$$dU=\\delta Q-p\\,dV.$$\nHere $\\delta Q$ is the heat that the system takes in.</div>\n<p>In the language of <a href=\"./differential-forms.html#d\">differential forms</a>, $\\delta Q$ and $p\\,dV$ are forms of the degree $1$ on the state space. Their difference is the differential of a function. They themselves are not. We write $\\delta Q$ and not $dQ$, because there is no function $Q$: a body does not “contain” an amount of heat.</p>\n<p>One sees it on a closed path. The state comes back, so the change of $U$ is $0$. But the work need not be $0$. By the theorem of <a href=\"./differential-forms.html#deRham\">Stokes</a></p>\n$$\\oint p\\,dV=\\text{area inside the path in the }(V,p)\\text{ plane},$$\n<p>if the path runs clockwise, and minus the area otherwise. This is what an engine does. It goes round and round, takes in heat and gives work.</p>\n<p>For a gas of single atoms, such as helium, $U=\\frac32pV$. In the figure such a gas goes around a rectangle. It starts at the corner $(1,1)$, first changes its pressure, then its volume, and then goes back in the same way. On the pink sides it takes in heat, on the blue sides it gives heat back. On the right you see the heat that it takes in, the heat that it gives back, and the work.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "heat-charts",
+          "params": {
+            "widgetId": "w-cycle",
+            "mode": "cycle",
+            "title": "A gas goes round and round",
+            "hint": "drag the corner $(V,p)$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>An example with the corner $(3,3)$. On the way up the gas needs the heat $\\frac32(3-1)=3$. On the way to the right the energy grows by $\\frac32(9-3)=9$, and the gas does the work $3\\cdot2=6$, so it needs the heat $15$. Together it takes in $18$, and the work of one round is the area $4$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./differential-forms.html#d\">Exterior derivative</a></li>\n    <li><a href=\"./differential-forms.html#deRham\">Stokes theorem and de Rham cohomology</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./thermodynamics.html#carnot\">Thermodynamics and heat</a> · Carnot’s engine and the second law</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-energy",
+          "html": "<div class=\"quiz\" data-concept=\"thd-energy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "carnot",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"carnot\">\n<h2>3. The best engine</h2>\n<p>How much of the heat can become work? Sadi Carnot asked this in 1824. An engine needs two temperatures: a hot store with $T_h$, such as a fire, and a cold one with $T_c$, such as a river. A single store is not enough. If it were, a ship could take heat from the sea and run without fuel.</p>\n<div class=\"note\"><strong>Second law</strong> (Rudolf Clausius, 1850). No process has as its only effect that heat goes from a colder body to a hotter one.</div>\n<p>A change is <strong>reversible</strong> if it can also run backwards through the same states. Heat must then flow without a difference of temperature, or almost so, and the change must be very slow. Carnot’s engine uses only reversible steps. A gas goes through a cycle of four:</p>\n<ol>\n<li>It expands at the temperature $T_h$ and takes in the heat $Q_h$ from the hot store.</li>\n<li>It expands without any exchange of heat, and cools down to $T_c$.</li>\n<li>It is compressed at the temperature $T_c$ and gives the heat $Q_c$ to the cold store.</li>\n<li>It is compressed without any exchange of heat, and warms up to $T_h$.</li>\n</ol>\n<p>For the ideal gas one can compute both heats. In step 1 the energy does not change, so the heat is equal to the work $\\int p\\,dV=T_h\\log\\frac{V_2}{V_1}$. In step 3 it is $T_c\\log\\frac{V_3}{V_4}$. In steps 2 and 4 the product $TV^{2/3}$ stays the same for a gas of single atoms, and this gives $\\frac{V_2}{V_1}=\\frac{V_3}{V_4}$. So</p>\n$$\\frac{Q_h}{T_h}=\\frac{Q_c}{T_c}\\qquad\\text{and}\\qquad\\frac{\\text{work}}{Q_h}=1-\\frac{T_c}{T_h}.$$\n<p>The quotient $\\frac{Q_h}{T_h}$ is written $\\Delta S$. In section 5 it will get a name. In the figure the heat $Q_h=T_h\\,\\Delta S$ is the area of the whole rectangle on the left. The blue part $T_c\\,\\Delta S$ is given back, and the yellow part is the work.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "heat-charts",
+          "params": {
+            "widgetId": "w-engine",
+            "mode": "engine",
+            "title": "How much of the heat becomes work?",
+            "hint": "choose the two temperatures and $\\Delta S$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Steam at $850$ kelvin and a river at $300$ kelvin allow a share of $65\\,\\%$. Real power stations reach less, since they are not reversible.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-carnot",
+          "html": "<div class=\"quiz\" data-concept=\"thd-carnot\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./thermodynamics.html#proof\">Thermodynamics and heat</a> · Carnot’s theorem on reversible engines</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"proof\">\n<h2>4. Why no engine is better</h2>\n<p>Carnot’s share depends only on the two temperatures. Perhaps a clever engine with another gas could do more? The second law forbids it. The proof uses no property of any gas.</p>\n<div class=\"note\"><strong>Theorem</strong> (Carnot, Clausius). No engine that works between the temperatures $T_h$ and $T_c$ turns a larger share of the heat into work than a reversible one. All reversible engines have the same share.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-clausius",
+            "title": "Two engines against each other",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 144",
+            "steps": [
+              {
+                "title": "What must be shown",
+                "body": "Let $R$ be a reversible engine and $X$ any other one, both between the same two stores. We assume that $X$ turns a larger share of its heat into work than $R$, and look for a contradiction.",
+                "svgInner": "<rect x=\"20\" y=\"4\" width=\"230\" height=\"26\" rx=\"5\" fill=\"color-mix(in srgb, var(--pink) 24%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"135\" y=\"22\" font-size=\"14\" text-anchor=\"middle\">hot</text><rect x=\"20\" y=\"114\" width=\"230\" height=\"26\" rx=\"5\" fill=\"color-mix(in srgb, var(--blue) 24%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"135\" y=\"132\" font-size=\"14\" text-anchor=\"middle\">cold</text><circle cx=\"80\" cy=\"72\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"80\" y=\"77\" font-size=\"14\" text-anchor=\"middle\">X</text><circle cx=\"190\" cy=\"72\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"190\" y=\"77\" font-size=\"14\" text-anchor=\"middle\">R</text><path d=\"M80,32v18m-5,-5l5,5l5,-5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80,94v18m-5,-5l5,5l5,-5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190,32v18m-5,-5l5,5l5,-5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190,94v18m-5,-5l5,5l5,-5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"292\" y=\"68\" font-size=\"14\" text-anchor=\"middle\">X better</text><text x=\"292\" y=\"86\" font-size=\"14\" text-anchor=\"middle\">than R?</text>"
+              },
+              {
+                "title": "Turn one engine around",
+                "body": "$R$ is reversible, so it can run backwards. Then it needs work, takes heat from the cold store and gives heat to the hot one. We choose the sizes so that $X$ delivers exactly the work $W$ that $R$ needs.",
+                "svgInner": "<rect x=\"20\" y=\"4\" width=\"230\" height=\"26\" rx=\"5\" fill=\"color-mix(in srgb, var(--pink) 24%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"135\" y=\"22\" font-size=\"14\" text-anchor=\"middle\">hot</text><rect x=\"20\" y=\"114\" width=\"230\" height=\"26\" rx=\"5\" fill=\"color-mix(in srgb, var(--blue) 24%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"135\" y=\"132\" font-size=\"14\" text-anchor=\"middle\">cold</text><circle cx=\"80\" cy=\"72\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"80\" y=\"77\" font-size=\"14\" text-anchor=\"middle\">X</text><circle cx=\"190\" cy=\"72\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"190\" y=\"77\" font-size=\"14\" text-anchor=\"middle\">R</text><path d=\"M80,32v18m-5,-5l5,5l5,-5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80,94v18m-5,-5l5,5l5,-5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190,32v18m-5,-13l5,-5l5,5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190,94v18m-5,-13l5,-5l5,5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M103,72H166m-6,-5l6,5l-6,5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"135\" y=\"62\" font-size=\"14\" text-anchor=\"middle\">W</text><text x=\"292\" y=\"68\" font-size=\"14\" text-anchor=\"middle\">R runs</text><text x=\"292\" y=\"86\" font-size=\"14\" text-anchor=\"middle\">backwards</text>",
+                "ask": {
+                  "prompt": "How can we compare $X$ and $R$ so that the second law says something?",
+                  "options": [
+                    "We let $R$ run backwards, driven by $X$.",
+                    "We let both engines run forwards, one after the other.",
+                    "We make the cold store as hot as the hot one."
+                  ],
+                  "answer": 0,
+                  "why": "Then no work is left over, and only heat moves between the stores."
+                }
+              },
+              {
+                "title": "Compare the heats",
+                "body": "Let $X$ take the heat $Q$ from the hot store, and let $R$ give the heat $Q'$ to it. The share of $X$ is $\\frac WQ$, and that of $R$ is $\\frac W{Q'}$. We assumed $\\frac WQ\\gt\\frac W{Q'}$. So $Q\\lt Q'$.",
+                "svgInner": "<rect x=\"20\" y=\"4\" width=\"230\" height=\"26\" rx=\"5\" fill=\"color-mix(in srgb, var(--pink) 24%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"135\" y=\"22\" font-size=\"14\" text-anchor=\"middle\">hot</text><rect x=\"20\" y=\"114\" width=\"230\" height=\"26\" rx=\"5\" fill=\"color-mix(in srgb, var(--blue) 24%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"135\" y=\"132\" font-size=\"14\" text-anchor=\"middle\">cold</text><circle cx=\"80\" cy=\"72\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"80\" y=\"77\" font-size=\"14\" text-anchor=\"middle\">X</text><circle cx=\"190\" cy=\"72\" r=\"20\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"190\" y=\"77\" font-size=\"14\" text-anchor=\"middle\">R</text><path d=\"M80,32v18m-5,-5l5,5l5,-5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M80,94v18m-5,-5l5,5l5,-5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190,32v18m-5,-13l5,-5l5,5\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190,94v18m-5,-13l5,-5l5,5\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M103,72H166m-6,-5l6,5l-6,5\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"135\" y=\"62\" font-size=\"14\" text-anchor=\"middle\">W</text><text x=\"60\" y=\"46\" font-size=\"14\" text-anchor=\"middle\">Q</text><text x=\"214\" y=\"46\" font-size=\"14\" text-anchor=\"middle\">Q′</text><text x=\"292\" y=\"77\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">Q &lt; Q′</text>",
+                "ask": {
+                  "prompt": "Both engines have the same work $W$. What do we know about the heats at the hot store?",
+                  "options": [
+                    "They are equal, since the work is the same.",
+                    "$X$ takes more than $R$ gives back.",
+                    "$X$ takes less than $R$ gives back."
+                  ],
+                  "answer": 2,
+                  "why": "A larger share for the same work means less heat."
+                }
+              },
+              {
+                "title": "Look at both together",
+                "body": "Together the engines need no work and give none. The hot store gains the heat $Q'-Q\\gt0$. By the first law it comes from the cold store. Nothing else has changed. The second law forbids this. So $X$ is not better than $R$. If $X$ is reversible, too, exchange the roles: then the shares are equal. $\\square$",
+                "svgInner": "<rect x=\"20\" y=\"4\" width=\"230\" height=\"26\" rx=\"5\" fill=\"color-mix(in srgb, var(--pink) 24%, transparent)\" stroke=\"var(--pink)\" stroke-width=\"2\"/><text x=\"135\" y=\"22\" font-size=\"14\" text-anchor=\"middle\">hot</text><rect x=\"20\" y=\"114\" width=\"230\" height=\"26\" rx=\"5\" fill=\"color-mix(in srgb, var(--blue) 24%, transparent)\" stroke=\"var(--blue)\" stroke-width=\"2\"/><text x=\"135\" y=\"132\" font-size=\"14\" text-anchor=\"middle\">cold</text><rect x=\"52\" y=\"44\" width=\"166\" height=\"54\" rx=\"8\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><path d=\"M135,112V32m-6,7l6,-7l6,7\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"92\" y=\"76\" font-size=\"14\" text-anchor=\"middle\">X, R</text><text x=\"178\" y=\"76\" font-size=\"14\" text-anchor=\"middle\">Q′ − Q</text><text x=\"292\" y=\"68\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">heat goes</text><text x=\"292\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--pink) var(--accent-text-mix), var(--ink))\">up by itself</text>",
+                "ask": {
+                  "prompt": "Where is the contradiction?",
+                  "options": [
+                    "The engines produce energy from nothing.",
+                    "Heat goes from cold to hot, and nothing else changes.",
+                    "The hot store becomes colder and colder."
+                  ],
+                  "answer": 1,
+                  "why": "This is exactly what Clausius’s second law excludes. The first law is not violated."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-clausius"
+        },
+        {
+          "type": "raw",
+          "html": "<p>This theorem has a surprising use. The share of a reversible engine depends on nothing but the two stores. So one can use it to <em>define</em> the temperature, without any special gas or liquid: $\\frac{T_c}{T_h}$ is $1$ minus this share. William Thomson, later Lord Kelvin, saw this in 1848.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-proof",
+          "html": "<div class=\"quiz\" data-concept=\"thd-proof\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./thermodynamics.html#entropy\">Thermodynamics and heat</a> · Clausius’s entropy as a function of state</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "entropy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"entropy\">\n<h2>5. Entropy</h2>\n<p>In Carnot’s cycle $\\frac{Q_h}{T_h}=\\frac{Q_c}{T_c}$. Count heat that is given back as negative. Then the sum of all “heat divided by temperature” is $0$. An arbitrary reversible cycle can be cut into many thin Carnot cycles, and in the limit</p>\n$$\\oint\\frac{\\delta Q}T=0.$$\n<p>A form whose integral over each closed path is $0$ is the differential of a function.</p>\n<div class=\"note\"><strong>Theorem and definition</strong> (Clausius, 1865). There is a function of state $S$, the <strong>entropy</strong>, with\n$$dS=\\frac{\\delta Q}T$$\nfor reversible changes. It is unique up to a constant.</div>\n<p>So the heat form $\\delta Q$ is not a differential, but it becomes one after the division by $T$. For our gas of single atoms $\\delta Q=\\frac32dT+\\frac TV\\,dV$, and division by $T$ gives $S=\\frac32\\log T+\\log V$ plus a constant.</p>\n<p>If heat flows from a hot body to a cold one, then the entropy grows. The hot body loses $\\frac Q{T_h}$, the cold one gains $\\frac Q{T_c}$, and this is more. In general the entropy of a system that is closed off from the rest of the world never falls. This is the second law in its modern form. It gives time a direction.</p>\n<p><strong>Example.</strong> Bring two equal blocks of metal with the temperatures $T_1$ and $T_2$ together. Each block has the energy $T$ in suitable units and so the entropy $\\log T$. At the end both have the temperature $\\frac{T_1+T_2}2$. The change of the entropy is</p>\n$$2\\log\\frac{T_1+T_2}2-\\log T_1-\\log T_2=2\\log\\frac{(T_1+T_2)/2}{\\sqrt{T_1T_2}}\\ge0.$$\n<p>So the second law contains the <a href=\"./inequalities.html#means\">inequality</a> between the arithmetic and the geometric mean.</p>\n<p>Constantin Carathéodory gave the theory a geometric form in 1909. He began with one axiom: near each state there are states that one cannot reach without an exchange of heat. From this he derived the functions $T$ and $S$. Elliott Lieb and Jakob Yngvason went further in 1999. They need only a comparison of states: which state can be reached from which other one, if at the end nothing else has changed except the height of a weight. The entropy is the number that orders the states. What the entropy means for the atoms, <a href=\"./statistical-mechanics.html#entropy-gibbs\">statistical mechanics</a> explains.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-entropy",
+          "html": "<div class=\"quiz\" data-concept=\"thd-entropy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./thermodynamics.html#potentials\">Thermodynamics and heat</a> · Free energy and Maxwell’s relations</div>\n    <div><a href=\"./thermodynamics.html#conduction\">Thermodynamics and heat</a> · Heat conduction and growing entropy</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "potentials",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"potentials\">\n<h2>6. Free energy, and a trick of Legendre</h2>\n<p>For reversible changes the two laws together are one equation:</p>\n$$dU=T\\,dS-p\\,dV.$$\n<p>So if we know $U$ as a function of $S$ and $V$, we get the rest by differentiating: $T=\\frac{\\partial U}{\\partial S}$ and $p=-\\frac{\\partial U}{\\partial V}$. But nobody has an instrument that measures $S$. In a laboratory one controls $T$. Can we change the variables from $(S,V)$ to $(T,V)$ without losing information?</p>\n<div class=\"note\"><strong>Definition.</strong> The <strong>free energy</strong> is $F=U-TS$, as a function of $T$ and $V$.</div>\n<p>Differentiate with the product rule:</p>\n$$dF=dU-T\\,dS-S\\,dT=-S\\,dT-p\\,dV.$$\n<p>So $S=-\\frac{\\partial F}{\\partial T}$ and $p=-\\frac{\\partial F}{\\partial V}$. This is a <strong>Legendre transformation</strong>, the same that leads to the dual problem in <a href=\"./convex-optimization.html#lagrangian-duality\">convex optimization</a>. If $U$ is a convex function of $S$, no information is lost, and one can go back.</p>\n<p>In the second step nothing new is needed. The mixed second derivatives of $F$ are equal:</p>\n$$\\frac{\\partial S}{\\partial V}\\Big|_T=-\\frac{\\partial^2F}{\\partial V\\,\\partial T}=\\frac{\\partial p}{\\partial T}\\Big|_V.$$\n<p>Here $\\big|_T$ means that $T$ is kept fixed. This is one of the four <strong>relations of James Clerk Maxwell</strong>. On the left stands something that one cannot measure directly, on the right something easy: how fast does the pressure rise if we heat a closed bottle? For the ideal gas $p=\\frac TV$, so both sides are $\\frac1V$, and this agrees with $S=\\frac32\\log T+\\log V$.</p>\n<p>Why is $F$ called free? Let a system stay in contact with a store of the temperature $T$, and let it go from one state with this temperature to another. Then it can do at most the work $F_{\\text{start}}-F_{\\text{end}}$. And if it does no work, it goes on by itself until $F$ is as small as possible.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#lagrangian-duality\">Lagrangian duality and the KKT system</a></li>\n    <li><a href=\"./real-analysis.html#multivariable-differentiation\">Multivariable differentiation</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./thermodynamics.html#phases\">Thermodynamics and heat</a> · Van der Waals’s gas and Maxwell’s equal areas</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-potentials",
+          "html": "<div class=\"quiz\" data-concept=\"thd-potentials\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "phases",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"phases\">\n<h2>7. Boiling</h2>\n<p>Water boils, and suddenly the same amount takes far more room. How can smooth formulas lead to a jump? Johannes Diderik van der Waals changed the law of the ideal gas in 1873. Molecules need room, and they attract each other a little. In suitable units his law is</p>\n$$p=\\frac{8T}{3V-1}-\\frac3{V^2}.$$\n<p>The units are chosen so that $T=1$, $p=1$, $V=1$ is the <strong>critical point</strong>. For a fixed $T\\gt1$ the pressure falls when the volume grows, as it should. For $T\\lt1$ the curve has a wave. On a part of it the pressure grows with the volume. Such a state cannot last: if a small part of the gas shrinks, its pressure falls, and the rest presses it together still more.</p>\n<p>What happens there? The substance splits into two parts, liquid and vapour, with the same pressure. While it boils, the pressure stays at one level. But at which one? The free energy decides. It must be the same if one goes from one end of the level to the other along the curve or along the level. Because of $p=-\\frac{\\partial F}{\\partial V}$ this says:</p>\n<div class=\"note\"><strong>Maxwell’s rule</strong> (1875). Liquid and vapour are in equilibrium at the level for which the two areas between the level and the curve are equal.</div>\n<p>In the figure you choose the temperature $T$ and the level $p$, the dashed line. The green area lies below the level, the pink one above it.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "heat-charts",
+          "params": {
+            "widgetId": "w-vapour",
+            "mode": "vapour",
+            "title": "At which pressure does it boil?",
+            "hint": "choose $T$ and the level $p$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>One can say the same with convex functions. The free energy $F$ as a function of $V$ is convex for $T\\ge1$. For $T\\lt1$ it has a dent. The substance replaces $F$ by the largest <a href=\"./convex-optimization.html#convex-sets-functions\">convex</a> function below it. Over the dent this is a straight line that touches $F$ at two points: the liquid and the vapour.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#convex-sets-functions\">Convex sets, functions, and the Legendre–Fenchel transform</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-phases",
+          "html": "<div class=\"quiz\" data-concept=\"thd-phases\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "conduction",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"conduction\">\n<h2>8. How heat spreads</h2>\n<p>Up to here all changes were very slow, and time did not occur. How fast does heat flow? Joseph Fourier gave the law in his book of 1822: the flow is proportional to the fall of the temperature. In a thin rod let $u(x,t)$ be the temperature at the place $x$ and the time $t$. The heat flow is $-k\\,u_x$, and what flows into a piece and does not flow out again heats it. In suitable units this gives the <a href=\"./partial-differential-equations.html#heat\">heat equation</a></p>\n$$u_t=u_{xx}.$$\n<p>Here $u_t$ is the derivative with respect to $t$ and $u_{xx}$ the second one with respect to $x$. In our rod of the length $1$ no heat can leave at the ends, so $u_x=0$ there. The functions $\\cos(n\\pi x)\\,e^{-n^2\\pi^2t}$ are solutions, and Fourier wrote the start as a sum of cosines. The narrow waves, with a large $n$, die out first.</p>\n<p>What does the second law say? Let the entropy be $S(t)=\\int_0^1\\log u\\,dx$, as for the blocks of metal in section 5. Differentiate, and integrate by parts:</p>\n$$S'(t)=\\int_0^1\\frac{u_{xx}}u\\,dx=\\int_0^1\\Bigl(\\frac{u_x}u\\Bigr)^2dx\\ge0.$$\n<p>So the entropy grows as long as the temperature is not the same everywhere.</p>\n<p>In the figure a part $f$ of the rod starts with the temperature $a$, the rest with $1$. The yellow curve is the temperature at the time $t$, the grey dashed line is the start, and the blue one the end.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "heat-charts",
+          "params": {
+            "widgetId": "w-rod",
+            "mode": "rod",
+            "title": "From hot and cold to lukewarm",
+            "hint": "choose the start with $a$ and $f$, and the time $t$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The equation has a flaw. A little heat arrives everywhere at once, even far away after a very short time. In reality nothing is faster than light. But the amounts are so small that one never notices it.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./partial-differential-equations.html#heat\">Heat equation and the heat kernel</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./thermodynamics.html#atoms\">Thermodynamics and heat</a> · Deriving the laws of heat from atoms</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-conduction",
+          "html": "<div class=\"quiz\" data-concept=\"thd-conduction\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "atoms",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"atoms\">\n<h2>9. From atoms to heat</h2>\n<p>Atoms move by Newton’s laws, and these laws can run backwards as well as forwards. The entropy can only grow. How can the second follow from the first? David Hilbert asked for such derivations in 1900, in the sixth problem of his list. Ludwig Boltzmann had shown the way: one follows the <strong>probability</strong> to find an atom at a place with a velocity. For a thin gas he found an equation for it in 1872, and he showed that its solutions have a growing entropy.</p>\n<p>To prove that this equation follows from the motion of hard balls is difficult. Oscar Lanford did it in 1975, but only for a very short time, less than the mean time between two collisions of a ball. In 2024 Yu Deng, Zaher Hani and Xiao Ma proved it for as long as Boltzmann’s equation has a smooth solution. In 2025 they <a href=\"https://arxiv.org/abs/2503.01800\">went on</a> from there to the equations for the flow of a fluid. The direction of time enters through the start: at the beginning the balls are independent of each other.</p>\n<p>This is about thin gases. For the law of Fourier in a solid body, or in any material whose atoms always influence each other, no such proof is known. One can take a chain of atoms with springs between them. If the springs are exactly linear, the law of Fourier is even false: the heat runs through like a sound wave. Rieder, Lebowitz and Lieb showed this in 1967. If one adds random collisions, one can prove the law. But for a chain that follows Newton’s laws alone it is an open question, as of December 2026.</p>\n<p>What about the lowest temperature? Walther Nernst’s <strong>third law</strong> says that one cannot reach $0$ kelvin in finitely many steps. Lluís Masanes and Jonathan Oppenheim proved a version of it in 2017 from quantum mechanics, with a bound for how cold a body can become in a given time.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./statistical-mechanics.html#entropy-gibbs\">Entropy and the Gibbs distribution</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "thd-atoms",
+          "html": "<div class=\"quiz\" data-concept=\"thd-atoms\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
