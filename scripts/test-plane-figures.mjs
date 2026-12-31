@@ -15,7 +15,7 @@ import { FIGURES as QUANTUM, all as allPaths, chain as pathChain, density as box
 import { FIGURES as DECISIONS, backup as bestStep, best as bestValues, errors as stepErrors, improve as improvePolicy, values as policyValues, worth as actionWorth } from '../js/figures/decision-planes-scene.mjs';
 import { FIGURES as FIELD, bundle as fieldBundle, charge as fieldCharge, moved as waveSeen, omega as waveOmega, parts as turnParts } from '../js/figures/field-planes-scene.mjs';
 import { FIGURES as ENSEMBLE, both as sharedWays, coarser as coarserCoupling, counts as particleCounts, crowd as crowdMeans, entropy as stateEntropy, filled as stateFilled, logWays, magnet as isingSquare, means as fieldMeans, onsager as isingMean, upper as upperLevel } from '../js/figures/ensemble-planes-scene.mjs';
-import { FIGURES as STRING, SPIN as stringSpin, counts as stringCounts, free as freeStrings, guide as stringGuide, pair2 as stringEnergy, string as stringPoint, sums as stringSums } from '../js/figures/string-planes-scene.mjs';
+import { FIGURES as STRING, SPIN as stringSpin, counts as stringCounts, free as freeStrings, guide as stringGuide, pair2 as windingEnergy, string as stringPoint, sums as stringSums } from '../js/figures/string-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -210,7 +210,7 @@ const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual([0, 1, 2, 3, 4].map((n) => stringSums(n).length), [1, 1, 2, 3, 5]);
   // Ten dimensions: 8, 128 and 1152 on both sides, and in no other dimension the lowest numbers agree.
   { const { B, F } = stringCounts(10); assert.deepEqual([B[1], B[3], B[5], B[7]], F.slice(0, 4)); assert.deepEqual(F.slice(0, 3), [8, 128, 1152]); assert.deepEqual([B[0], B[2]], [1, 36]); for (const D of [4, 6, 8, 12]) { const c = stringCounts(D); assert.equal(c.B[1], D - 2); assert.equal(c.F[0], 2 ** (D / 2 - 2)); assert.notEqual(c.B[1], c.F[0]); } }
-  for (const R of [0.25, 0.5, 1, 2, 4]) { for (let n = 0; n < 4; n++) for (let w = 0; w < 4; w++) near(stringEnergy(n, w, R), stringEnergy(w, n, 1 / R)); assert.ok(Math.min(stringEnergy(1, 0, R), stringEnergy(0, 1, R)) <= 1); }
+  for (const R of [0.25, 0.5, 1, 2, 4]) { for (let n = 0; n < 4; n++) for (let w = 0; w < 4; w++) near(windingEnergy(n, w, R), windingEnergy(w, n, 1 / R)); assert.ok(Math.min(windingEnergy(1, 0, R), windingEnergy(0, 1, R)) <= 1); }
   { const seen = new Set(); for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) for (let c = -3; c <= 3; c++) seen.add(freeStrings([a, b, c])); assert.deepEqual([...seen].sort((a, b) => a - b), [3, 5, 9]); }
   { const e = 1e-2; let s = 0; for (let n = 1; n < 5000; n++) s += n * Math.exp(-e * n); near(s - 1 / e ** 2, -1 / 12, 1e-5); near(s, 1 / (4 * Math.sinh(e / 2) ** 2), 1e-6); }
 });
