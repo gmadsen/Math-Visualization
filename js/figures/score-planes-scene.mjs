@@ -119,7 +119,7 @@ export const FIGURES = {
     height: 300,
     desc: '400 walkers begin at the left peak of a density with two equal peaks. They follow the score, and in each step a random push is added. The bars show where they are after some time, and the blue curve shows the density.',
     draw(fig) {
-      const D = { xs: XS, ys: /** @type {Pt} */ ([-0.12, 1.1]), ...D3 }, C = chart(fig, 150, 137, D.w, D.h, D.xs, D.ys); let k = 1; const change = () => { goals.update(); draw(); }, a = fig.choice('la-k', () => k, (/** @type {string} */ v) => { k = +v; change(); }), s = slider(fig, 'la-t', 3, (v) => `time ${num(TIMES[v])}`, change), memo = /** @type {Record<number, number[][]>} */ ({}), z = () => (memo[k] ??= walkers(k))[s.get()], right = () => part(z(), (v) => v > 0), mid = () => part(z(), (v) => Math.abs(v) < 0.5);
+      const D = { xs: XS, ys: /** @type {Pt} */ ([-0.12, 1.1]), ...D3 }, C = chart(fig, 150, 137, D.w, D.h, D.xs, D.ys); let k = 1; const change = () => { goals.update(); draw(); }, a = fig.choice('la-k', () => k, (/** @type {string} */ v) => { k = +v; change(); }), s = slider(fig, 'la-t', 3, (v) => num(TIMES[v]), change), memo = /** @type {Record<number, number[][]>} */ ({}), z = () => (memo[k] ??= walkers(k))[s.get()], right = () => part(z(), (v) => v > 0), mid = () => part(z(), (v) => Math.abs(v) < 0.5);
       function draw() {
         a(); s.show(); fig.clear(); C.frame([-2, 0, 2], [0, 0.5, 1]); under(C, [-2, 0, 2], -0.12); bars(C, z(), 'yellow', 1, 1.05); C.line(span(-3.4, 3.4, 160).map((v) => [v, density(TWINS, v)]), pen('blue', 3));
         const l = lines(fig, 312); l(46, `400 walkers, time ${num(TIMES[s.get()])}`, bold('yellow')); l(84, 'on the right side:', START); l(106, `${percent(right())}, should be 50 %`, BOLD); l(140, 'in the middle, |x| < 0.5:', START); l(162, `${percent(mid())}, should be 4.7 %`, BOLD); l(212, 'blue: the density', mute); l(236, 'bars: the walkers', mute);
@@ -201,7 +201,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [x, s],
         targets: [
-          { goal: 'Let the noisy value be at least $1$, but the best guess below $0.5$.', setup, check: () => (x < 0.999 ? '$x$ is below $1$.' : g() < 0.5 || `the best guess is $${num(g(), 2)}$.`), hint: 'Take strong noise.', why: 'If the noise is strong, the noisy value says little. Then the best guess is close to the mean of all clean values, $-\\frac13$.' },
+          { goal: 'Let the noisy value be at least $1$, but the best guess below $0.5$.', setup, check: () => (x < 0.999 ? '$x$ is below $1$.' : g() < 0.5 || `the best guess is $${num(g(), 2)}$.`), hint: 'Take strong noise.', why: 'If the noise is strong, the noisy value says little. Then the best guess moves towards the mean of all clean values, $-\\frac13$.' },
           { goal: 'Find a noisy value whose best guess is at least $1$ away from each clean value.', setup, check: () => away() > 0.999 || `the nearest clean value is only $${num(away(), 2)}$ away.`, hint: 'Look at the steep part of the curve.', why: 'The best guess is a mean. If $-1$ and $2$ are both possible, it lies between them, although it is not a clean value at all. With pictures this looks blurred. So one does not jump to the best guess at once, but makes many small steps.' },
           { goal: 'Find a noisy value whose best guess is larger than $2$.', setup, impossible: true, check: () => `the best guess is $${num(g(), 2)}$.`, why: 'A mean of $-2$, $-1$ and $2$ is never larger than the largest of them.' },
         ],
