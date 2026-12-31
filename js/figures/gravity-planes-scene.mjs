@@ -53,6 +53,13 @@ export function known(k, d) {
   return [p[0][0] + d, p[0][1], ...p[1], ...p[2], ...p.flatMap(([x, y]) => [-w * y, w * x])];
 }
 
+/** Four rounds of the length W, each in twelve parts of n states. Between two states the steps are c·r^(3/2), where r is the smallest distance. @param {number[]} x @param {number} W @param {number} [n] @param {number} [c] @returns {number[][]} */
+export function danceRun(x, W, n = 1, c = 0.01) {
+  const out = [x], O = W / 12 / n;
+  for (let i = 1; i <= 48 * n; i++) { for (let s = 0; s < O - 1e-12; ) { const r = Math.min(...[[0, 2], [0, 4], [2, 4]].map(([a, b]) => Math.hypot(x[b] - x[a], x[b + 1] - x[a + 1]))), h = Math.min(O - s, c * r ** 1.5); x = /** @type {number[]} */ (motion(pull, x, h, 1).at(-1)); s += h; } out.push(x); }
+  return out;
+}
+
 /** One step of the map that keeps areas. @param {number} k @param {Pt} z @returns {Pt} */
 export const step = (k, [u, v]) => [v, 2 * v - u + k * v * (1 - v)];
 /** The curve of the points that come from (0, 0): a short piece and its images after n steps, without points that are too close. @param {number} k @param {number} n @returns {Pt[]} */
@@ -147,13 +154,13 @@ export const FIGURES = {
     desc: 'Three equal bodies that run after each other on a curve like an eight, or a triangle that turns. The position of one body can be changed a little at the start.',
     draw(fig) {
       const V = view(fig, 145, 140, 92, [0, 0], 1.3), M = new Map(), q = fig.control('da-t', 2), s = fig.control('da-d', 0), qo = fig.control('da-t-v'), so = fig.control('da-d-v'); let k = 'eight'; const n = () => +q.value, d = () => +s.value / 100, change = () => { goals.update(); draw(); }, show = fig.choice('da-k', () => k, (/** @type {string} */ v) => { k = v; change(); }); for (const i of [q, s]) i.addEventListener('input', change);
-      const N = 100, W = () => ROUND[/** @type {'eight'} */ (k)], run = () => /** @type {number[][]} */ (memo(M, `${k} ${d()}`, () => motion(pull, known(k, d()), 4 * W(), W() / 12 / N))), at = () => run().slice(0, n() * N + 1), now = () => run()[n() * N];
+      const N = 100, W = () => ROUND[/** @type {'eight'} */ (k)], run = () => /** @type {number[][]} */ (memo(M, `${k} ${d()}`, () => danceRun(known(k, d()), W(), N))), at = () => run().slice(0, n() * N + 1), now = () => run()[n() * N];
       const sides = () => { const x = now(); return [[0, 2], [2, 4], [4, 0]].map(([i, j]) => Math.hypot(x[i] - x[j], x[i + 1] - x[j + 1])); }, back = () => { const a = run()[0], x = now(), f = (/** @type {number} */ i) => [0, 2, 4].map((j) => Math.hypot(x[i] - a[j], x[i + 1] - a[j + 1])), w = [0, 2, 4].map((i) => { const c = f(i), b = Math.min(...c); return b < 0.01 ? c.indexOf(b) : -1; }); return w.every((x) => x >= 0) && new Set(w).size === 3 ? w.join('') : ''; };
       function draw() {
         fig.clear(); show(); qo.textContent = `${num(n() / 12)} rounds`; so.textContent = num(d()); V.frame(9); const a = at(), x = now(), hue = ['blue', 'green', 'yellow'];
         if (k === 'triangle') V.region([0, 2, 4].map((i) => /** @type {Pt} */ ([Math.max(-1.3, Math.min(1.3, x[i])), Math.max(-1.3, Math.min(1.3, x[i + 1]))])), { fill: 'none', stroke: paint('mute'), 'stroke-width': 1.5 });
         for (let i = 0; i < 3; i++) V.path(every(a, 2 * i, 5), { stroke: paint(hue[i]), 'stroke-width': 2 }); for (let i = 0; i < 3; i++) { const p = /** @type {Pt} */ ([x[2 * i], x[2 * i + 1]]); if (V.inside(p)) V.dot(p, 7, hue[i], { stroke: paint('ink'), 'stroke-width': 1 }); }
-        const l = lines(fig, 312), g = sides(), left = [0, 2, 4].filter((i) => x[i] < (x[0] + x[2] + x[4]) / 3 - 1e-9).length, out = [0, 2, 4].filter((i) => Math.max(Math.abs(x[i]), Math.abs(x[i + 1])) > 1.3).length; l(46, k === 'eight' ? 'the figure-eight' : 'the triangle of Lagrange', bold('ink')); l(70, `after ${num(n() / 12)} rounds`); l(118, 'distances between the bodies:'); l(142, g.map((y) => num(y)).join(',  '), bold('green')); l(166, out ? `outside of the picture: ${out}` : ''); l(190, `energy: ${num(energy(x), 4)}`); l(214, `turning: ${num(Math.abs(spin(x)) < 5e-7 ? 0 : spin(x), 3)}`); l(238, `left of the centre: ${left} of 3`);
+        const l = lines(fig, 312), g = sides(), left = [0, 2, 4].filter((i) => x[i] < (x[0] + x[2] + x[4]) / 3 - 1e-9).length, out = [0, 2, 4].filter((i) => Math.max(Math.abs(x[i]), Math.abs(x[i + 1])) > 1.3).length; l(46, k === 'eight' ? 'the figure-eight' : 'the triangle of Lagrange', bold('ink')); l(70, `after ${num(n() / 12)} rounds`); l(118, 'distances between the bodies:'); l(142, g.map((y) => num(y)).join(',  '), bold('green')); l(166, out ? `outside of the picture: ${out}` : ''); l(190, `energy: ${num(energy(x), 4)}`); l(214, `angular momentum: ${num(Math.abs(spin(x)) < 5e-7 ? 0 : spin(x), 3)}`); l(238, `left of the centre: ${left} of 3`);
       }
       const start = (/** @type {string} */ a, /** @type {number} */ b, /** @type {number} */ c) => () => { k = a; q.value = b; s.value = c; };
       const goals = fig.goals({
@@ -227,7 +234,7 @@ export const FIGURES = {
       const run = () => /** @type {number[][]} */ (memo(M, `${v()}`, () => motion(drift, [L2 - 0.02, 0, 0, v() / MS], 300 / DAY, 0.5 / DAY))), at = () => run().slice(0, Math.round(((run().length - 1) * days()) / 300) + 1), gone = () => { const i = run().findIndex((x) => Math.hypot(x[0] - L2, x[1]) > 300 / KM); return i < 0 ? Infinity : (i * 300) / (run().length - 1); };
       function draw() {
         fig.clear(); so.textContent = `${v()} m/s`; qo.textContent = `${days()} days`; V.frame(9); V.path([[L2 - 0.15, 0], [L2 + 0.15, 0]], { stroke: paint('line'), 'stroke-width': 1 }); V.path(curve(0, 2 * Math.PI, (a) => [L2 + (300 / KM) * Math.cos(a), (300 / KM) * Math.sin(a)], 90), { stroke: paint('mute'), 'stroke-width': 1.5, 'stroke-dasharray': '4 5' });
-        V.path(at().map((x) => [x[0], x[1]]), { stroke: paint('blue'), 'stroke-width': 2.2 }); for (const w of [0.05]) for (const e of [1, -1]) V.path([[L2 - w / 7, (-e * w) / 7], [L2 + w / 7, (e * w) / 7]], { stroke: paint('ink'), 'stroke-width': 2 }); V.dot([L2 - 0.02, 0], 5, 'yellow'); const e = /** @type {Pt} */ (/** @type {number[]} */ (at().at(-1)).slice(0, 2)); if (V.inside(e)) V.dot(e, 6, 'green'); V.name([L2, 0], 'L₂', 'ink', 13, 20); V.small([L2 - 0.15, 0], '← earth', 30, -8);
+        V.path(at().map((x) => [x[0], x[1]]), { stroke: paint('blue'), 'stroke-width': 2.2 }); for (const w of [0.05]) for (const e of [1, -1]) V.path([[L2 - w / 7, (-e * w) / 7], [L2 + w / 7, (e * w) / 7]], { stroke: paint('ink'), 'stroke-width': 2 }); V.dot([L2 - 0.02, 0], 5, 'yellow'); const e = /** @type {Pt} */ (/** @type {number[]} */ (at().at(-1)).slice(0, 2)); if (V.inside(e)) V.dot(e, 6, 'green'); V.name([L2, 0], 'L₂', 'ink', 0, 200); V.small([L2 - 0.15, 0], '← earth', 30, -8);
         const l = lines(fig, 312), g = gone(), out = g <= days(); l(46, 'start: 43 000 km before L₂', bold('yellow')); l(70, `speed ${v()} m/s upwards`, bold('yellow')); l(118, `after ${days()} days`); l(142, out ? `it left the circle on day ${num(Math.ceil(g))}` : 'it is still in the circle', bold(out ? 'pink' : 'green')); l(190, 'radius of the circle:'); l(214, '300 000 km'); l(238, 'L₂ to earth: 1.5 million km');
       }
       const start = (/** @type {number} */ a, /** @type {number} */ b) => () => { s.value = a; q.value = b; };
