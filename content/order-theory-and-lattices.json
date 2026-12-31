@@ -1,53 +1,45 @@
 {
   "topic": "order-theory-and-lattices",
   "title": "Order theory and lattices",
-  "hero": "<section class=\"hero\">\n  <h1>Order theory and lattices</h1>\n  <p class=\"sub\">A partial order is just three axioms — reflexive, antisymmetric, transitive — but from them grow Hasse diagrams, meets and joins, the duality of chains and antichains, and fixed-point theorems that anchor everything from logic to denotational semantics.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Order theory and lattices</h1>\n  <p class=\"sub\">Numbers can be compared by size. Sets can be compared too: one may lie in the other. But for two sets it can also happen that neither lies in the other one. In this chapter we study orders in which not everything can be compared. We will find them in divisibility, in counting, and in a theorem that gives fixed points without any limit.</p>\n</section>",
   "sections": [
     {
       "id": "posets",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"posets\">\n<h2>1. Posets, Hasse diagrams, chains &amp; antichains</h2>\n<p>A <strong>partial order</strong> on a set $P$ is a relation $\\le$ that is</p>\n<ul>\n  <li><em>reflexive</em>: $a \\le a$ for all $a$;</li>\n  <li><em>antisymmetric</em>: if $a \\le b$ and $b \\le a$ then $a = b$;</li>\n  <li><em>transitive</em>: if $a \\le b$ and $b \\le c$ then $a \\le c$.</li>\n</ul>\n<p>The pair $(P, \\le)$ is a <strong>partially ordered set</strong>, or <em>poset</em>. The word <em>partial</em> is the whole point: two elements $a, b$ may be <strong>incomparable</strong>, with neither $a \\le b$ nor $b \\le a$. Drop antisymmetry and you have a preorder; add the demand that any two elements be comparable (<em>totality</em>) and you have a chain.</p>\n<p>Canonical examples: the divisors of an integer ordered by divisibility, the subsets of a set ordered by inclusion, the subspaces of a vector space, the open sets of a topology. A partial order is, structurally, just a special binary relation — the same raw material as an equivalence relation, but with antisymmetry replacing symmetry.</p>\n\n<h3>Hasse diagrams</h3>\n<p>Drawing every comparable pair clutters the picture, because transitivity forces most edges. The <strong>Hasse diagram</strong> instead draws only the <em>covering relations</em>: $y$ <em>covers</em> $x$ when $x < y$ and no $z$ satisfies $x < z < y$. Elements are placed so that larger ones sit higher, and we read off $x \\le y$ by following an upward path. Formally the Hasse diagram is the <em>transitive reduction</em> of the order relation — the minimal set of edges whose transitive closure recovers $\\le$.</p>\n\n<h3>Chains, antichains, height and width</h3>\n<p>A <strong>chain</strong> is a subset that is totally ordered (every two of its elements are comparable); an <strong>antichain</strong> is a subset of pairwise <em>incomparable</em> elements. The <strong>height</strong> of a finite poset is the size of its longest chain; the <strong>width</strong> is the size of its largest antichain. These two numbers are the protagonists of Dilworth and Mirsky in §3.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> The divisor lattice of $30$ — divisors $\\{1,2,3,5,6,10,15,30\\}$ under divisibility — is isomorphic to the Boolean lattice $B_3$ of subsets of $\\{2,3,5\\}$ (send each divisor to its set of prime factors). A chain is $1 \\mid 2 \\mid 6 \\mid 30$ (length $4$ = height); an antichain is $\\{6,10,15\\}$ — the three two-prime-factor divisors, matching the $\\binom{3}{2}=3$ size-$2$ subsets of $B_3$. The two middle layers (sizes $\\binom{3}{1}=\\binom{3}{2}=3$) are the widest, so the width is $3$.</div>\n\n<p>Click any two nodes in the divisor lattice of $30$ below: the widget reports whether they are comparable, highlights a maximal chain through a clicked element, or highlights the largest antichain. The height and width readouts update live.</p>\n\n"
+          "html": "<section id=\"posets\">\n<h2>1. When not everything can be compared</h2>\n<p>A <strong>partial order</strong> on a set $P$ is a relation $\\le$ with three properties:</p>\n<ul>\n<li>$a\\le a$ for each $a$;</li>\n<li>if $a\\le b$ and $b\\le a$, then $a=b$;</li>\n<li>if $a\\le b$ and $b\\le c$, then $a\\le c$.</li>\n</ul>\n<p>The set together with such a relation is called a <strong>poset</strong>, short for “partially ordered set”. We write $a\\lt b$ if $a\\le b$ and $a\\ne b$. If neither $a\\le b$ nor $b\\le a$ holds, then $a$ and $b$ <strong>cannot be compared</strong>.</p>\n<p>Two examples will stay with us:</p>\n<ul>\n<li>the subsets of a set, where $A\\le B$ means $A\\subseteq B$;</li>\n<li>the positive divisors of a number, where $a\\le b$ means that $a$ divides $b$. So $2\\le6$, but $4$ and $6$ cannot be compared.</li>\n</ul>\n<p>To draw a finite poset, we put larger elements higher. We draw a line from $a$ up to $b$ if $a\\lt b$ and nothing lies between them. Then $a\\le b$ holds exactly if we can go from $a$ to $b$ along lines that always lead upwards. This picture is called a <strong>Hasse diagram</strong>.</p>\n<p>A set of elements is a <strong>chain</strong> if any two of them can be compared. It is an <strong>antichain</strong> if no two different ones can. Here are the divisors of $60$:</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "order-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-posets",
-            "svgId": "posets-svg",
-            "outputId": "posets-out",
-            "title": "Hasse diagram of the divisor lattice of 30",
-            "hint": "click nodes to test comparability, grow a chain, or see the widest antichain",
-            "viewBox": "0 0 600 360",
-            "svgWidth": 600,
-            "svgHeight": 360,
-            "svgTitle": "Hasse diagram of the divisors of 30 under divisibility, isomorphic to the Boolean lattice B3",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "posets-mode",
-                "outId": "posets-mode-lbl",
-                "label": "mode (0 compare, 1 chain, 2 antichain):",
-                "min": 0,
-                "max": 2,
-                "step": 1,
-                "init": 0
-              }
-            ],
-            "buttons": [
-              {
-                "id": "posets-clear",
-                "label": "clear selection"
-              }
-            ],
-            "bodyScript": "  const svg=$('#posets-svg'), out=$('#posets-out');\n  const modeSl=$('#posets-mode'), modeL=$('#posets-mode-lbl'), clearBtn=$('#posets-clear');\n  const W=600,H=360;\n  // divisor lattice of 30 ~ B_3 of {2,3,5}; nodes laid out by number of prime factors (rank)\n  const nodes=[\n    {n:1, rank:0, x:300},\n    {n:2, rank:1, x:150}, {n:3, rank:1, x:300}, {n:5, rank:1, x:450},\n    {n:6, rank:2, x:150}, {n:10, rank:2, x:300}, {n:15, rank:2, x:450},\n    {n:30, rank:3, x:300}\n  ];\n  const ys={0:320,1:235,2:130,3:45};\n  for(const v of nodes) v.y=ys[v.rank];\n  const byN={}; for(const v of nodes) byN[v.n]=v;\n  function divides(a,b){ return b%a===0; }\n  // covering edges: a covers b when a|b, a!=b, no c strictly between\n  const covers=[];\n  for(const a of nodes) for(const b of nodes){\n    if(a.n!==b.n && divides(a.n,b.n)){\n      let mid=false;\n      for(const c of nodes) if(c.n!==a.n && c.n!==b.n && divides(a.n,c.n) && divides(c.n,b.n)) mid=true;\n      if(!mid) covers.push([a.n,b.n]);\n    }\n  }\n  let sel=[]; // up to two selected n-values\n  function comparable(a,b){ return divides(a,b) || divides(b,a); }\n  // maximal chain through one node: greedily extend down then up\n  function chainThrough(n){\n    let chain=[n];\n    let cur=n;\n    while(true){ const below=nodes.filter(v=>divides(v.n,cur)&&v.n!==cur).sort((p,q)=>q.n-p.n); let nxt=null; for(const v of below){ if(covers.some(e=>e[0]===v.n&&e[1]===cur)){nxt=v.n;break;} } if(nxt===null) break; chain.unshift(nxt); cur=nxt; }\n    cur=n;\n    while(true){ const above=nodes.filter(v=>divides(cur,v.n)&&v.n!==cur).sort((p,q)=>p.n-q.n); let nxt=null; for(const v of above){ if(covers.some(e=>e[0]===cur&&e[1]===v.n)){nxt=v.n;break;} } if(nxt===null) break; chain.push(nxt); cur=nxt; }\n    return chain;\n  }\n  const widestAntichain=[6,10,15]; // the rank-2 (and rank-1) levels have width 3\n  function render(){\n    const mode=+modeSl.value;\n    modeL.textContent = mode===0?'comparability (click 2 nodes)' : mode===1?'maximal chain (click 1 node)' : 'largest antichain';\n    svg.innerHTML='';\n    // highlighted edge/element sets\n    let hiNodes=new Set(), hiEdges=new Set();\n    let msg='';\n    if(mode===0){\n      sel.forEach(n=>hiNodes.add(n));\n      if(sel.length===2){ msg = sel[0]+' and '+sel[1]+' are '+(comparable(sel[0],sel[1])?'COMPARABLE ('+(divides(sel[0],sel[1])?sel[0]+' | '+sel[1]:sel[1]+' | '+sel[0])+')':'INCOMPARABLE (neither divides the other)'); }\n      else msg='click two nodes to test comparability';\n    } else if(mode===1){\n      if(sel.length>=1){ const ch=chainThrough(sel[sel.length-1]); ch.forEach(n=>hiNodes.add(n)); for(let i=0;i+1<ch.length;i++) hiEdges.add(ch[i]+'-'+ch[i+1]); msg='maximal chain through '+sel[sel.length-1]+': '+ch.join(' | ')+'   (length '+ch.length+')'; }\n      else msg='click a node to grow a maximal chain through it';\n    } else {\n      widestAntichain.forEach(n=>hiNodes.add(n)); msg='largest antichain: {'+widestAntichain.join(', ')+'} — three pairwise-incomparable divisors (width = 3)';\n    }\n    // draw edges\n    for(const [a,b] of covers){ const va=byN[a], vb=byN[b]; const hi=hiEdges.has(a+'-'+b);\n      svg.appendChild(SVG('line',{x1:va.x,y1:va.y,x2:vb.x,y2:vb.y,stroke: hi?'var(--yellow)':'var(--line)','stroke-width':hi?3.5:1.5,opacity:hi?1:0.7})); }\n    // draw nodes\n    for(const v of nodes){ const hi=hiNodes.has(v.n);\n      drawNode(svg,v.x,v.y,v.n,{r:18, fill: hi?'var(--panel)':'var(--panel2)', stroke: hi?'var(--yellow)':'var(--violet)', fontSize:13}); }\n    // height/width caption (viewport coords)\n    const cap=SVG('text',{x:20,y:24,'font-size':12,fill:'var(--mute)'}); cap.textContent='divisor lattice of 30  ≅  Boolean lattice B₃    height = 4 (longest chain)    width = 3 (largest antichain)'; svg.appendChild(cap);\n    out.textContent = msg;\n  }\n  svg.addEventListener('click',(ev)=>{\n    const pt=svg.getBoundingClientRect(); const sx=W/pt.width, sy=H/pt.height;\n    const mx=(ev.clientX-pt.left)*sx, my=(ev.clientY-pt.top)*sy;\n    let best=null,bd=1e9; for(const v of nodes){ const dd=(v.x-mx)**2+(v.y-my)**2; if(dd<bd){bd=dd;best=v;} }\n    if(best && bd<900){ const mode=+modeSl.value; if(mode===0){ sel.push(best.n); if(sel.length>2) sel=sel.slice(-2); } else { sel=[best.n]; } render(); }\n  });\n  modeSl.addEventListener('input',()=>{ sel=[]; render(); });\n  clearBtn.addEventListener('click',()=>{ sel=[]; render(); });\n  render();"
+            "widgetId": "w-or-chains",
+            "title": "Chains and antichains",
+            "hint": "lines lead up from a divisor to its multiples",
+            "figure": "chains"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-posets"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The number of elements of a longest chain is the <strong>height</strong> of the poset, and the number of elements of a largest antichain is its <strong>width</strong>. The divisors of $60$ have height $5$ and width $4$. In section 3 we will see how the two numbers are connected with colours.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ot-posets",
+          "html": "<div class=\"quiz\" data-concept=\"ot-posets\"></div>"
         },
         {
           "type": "raw",
@@ -59,16 +51,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#equality\">Combinatorial Game Theory</a> · Equality of games</div>\n    <div><a href=\"./order-theory-and-lattices.html#dilworth\">Order theory and lattices</a> · Dilworth's theorem</div>\n    <div><a href=\"./order-theory-and-lattices.html#lattices\">Order theory and lattices</a> · Lattices: meet &amp; join</div>\n    <div><a href=\"./order-theory-and-lattices.html#mobius\">Order theory and lattices</a> · Möbius functions &amp; inversion</div>\n    <div><a href=\"./order-theory-and-lattices.html#sperner\">Order theory and lattices</a> · Sperner &amp; the Boolean lattice</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "ot-posets",
-          "html": "<div class=\"quiz\" data-concept=\"ot-posets\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-games.html#equality\">Combinatorial Game Theory</a> · Equality of games</div>\n    <div><a href=\"./order-theory-and-lattices.html#dilworth\">Order theory and lattices</a> · Dilworth's theorem</div>\n    <div><a href=\"./order-theory-and-lattices.html#lattices\">Order theory and lattices</a> · Lattices: meet &amp; join</div>\n    <div><a href=\"./order-theory-and-lattices.html#mobius\">Order theory and lattices</a> · Möbius functions &amp; inversion</div>\n    <div><a href=\"./order-theory-and-lattices.html#sperner\">Order theory and lattices</a> · Sperner &amp; the Boolean lattice</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -77,65 +72,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lattices\">\n<h2>2. Lattices: meet &amp; join</h2>\n<p>A poset is a <strong>lattice</strong> when every pair of elements $a, b$ has both</p>\n<ul>\n  <li>a <strong>meet</strong> $a \\wedge b$ — the <em>greatest lower bound</em>, the largest element below both;</li>\n  <li>a <strong>join</strong> $a \\vee b$ — the <em>least upper bound</em>, the smallest element above both.</li>\n</ul>\n<p>On the divisor lattice these are $\\gcd$ and $\\operatorname{lcm}$; on the Boolean lattice of subsets they are $\\cap$ and $\\cup$. A lattice with a bottom $\\hat 0$ and top $\\hat 1$ is <strong>bounded</strong> (every finite lattice is). Meet and join are commutative, associative, idempotent, and absorptive — so a lattice can equally be defined algebraically as a set with two such operations.</p>\n\n<h3>Distributive and modular lattices</h3>\n<p>The richest lattices satisfy the <strong>distributive law</strong> $a \\wedge (b \\vee c) = (a \\wedge b) \\vee (a \\wedge c)$ (equivalently its dual). A weaker condition is <strong>modularity</strong>: $a \\le c$ implies $a \\vee (b \\wedge c) = (a \\vee b) \\wedge c$. Distributive $\\Rightarrow$ modular, never the reverse.</p>\n<p>What makes these conditions clean is that each is detected by a single forbidden sublattice:</p>\n<p style=\"text-align:center\">a lattice is <strong>modular</strong> $\\iff$ it has no sublattice isomorphic to the pentagon $N_5$;</p>\n<p style=\"text-align:center\">a lattice is <strong>distributive</strong> $\\iff$ it has no sublattice isomorphic to $N_5$ <em>or</em> to the diamond $M_3$.</p>\n<p>$N_5$ is the five-element non-modular lattice (a chain of length $3$ with one extra element bypassing the middle); $M_3$ is the diamond with three incomparable atoms between $\\hat 0$ and $\\hat 1$. $M_3$ is modular but not distributive, which is exactly why distributivity must forbid <em>both</em> $M_3$ and $N_5$ while modularity forbids only $N_5$. (These are Birkhoff's and Dedekind's theorems.)</p>\n\n<div class=\"note\"><strong>Worked mini-example ($M_3$ fails distributivity).</strong> Take distinct atoms $a,b,c$ in $M_3$. Then $a \\wedge (b \\vee c) = a \\wedge \\hat 1 = a$, but $(a \\wedge b) \\vee (a \\wedge c) = \\hat 0 \\vee \\hat 0 = \\hat 0 \\ne a$. So $M_3$ is not distributive — yet it is modular, since it contains no pentagon $N_5$.</div>\n\n<p>Pick a lattice from the menu — the divisor lattice of $30$ ($\\cong B_3$, distributive), the Boolean lattice $B_3$ itself, the diamond $M_3$, or the pentagon $N_5$ — then click two elements to see their meet and join highlighted. The readout reports whether the lattice is distributive and/or modular.</p>\n\n"
+          "html": "<section id=\"lattices\">\n<h2>2. Join and meet</h2>\n<p>For two numbers there is always the larger one. In a poset we look for the next best thing. An <strong>upper bound</strong> of $a$ and $b$ is an element $c$ with $a\\le c$ and $b\\le c$. If one of the upper bounds lies below all the others, it is called the <strong>join</strong> of $a$ and $b$, and we write $a\\vee b$. In the same way the largest of all lower bounds is the <strong>meet</strong> $a\\wedge b$.</p>\n<ul>\n<li>For subsets, the join is the union $A\\cup B$, and the meet is $A\\cap B$.</li>\n<li>For divisors, the join is the least common multiple, and the meet is the greatest common divisor.</li>\n</ul>\n<p>But does a join always exist? In the figure you decide which points are above which.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "order-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-lattices",
-            "svgId": "lattices-svg",
-            "outputId": "lattices-out",
-            "title": "Meet and join in four lattices",
-            "hint": "pick a lattice, click two elements; readout flags distributive / modular",
-            "viewBox": "0 0 600 360",
-            "svgWidth": 600,
-            "svgHeight": 360,
-            "svgTitle": "Computing the meet and join of two chosen lattice elements, with distributivity and modularity flags",
-            "outputInitial": "",
-            "pick": {
-              "id": "lattices-pick",
-              "label": "lattice:",
-              "options": [
-                {
-                  "value": "div30",
-                  "label": "divisor lattice of $30$ ($\\cong B_3$, distributive)",
-                  "selected": true
-                },
-                {
-                  "value": "b3",
-                  "label": "Boolean lattice $B_3$ (distributive)"
-                },
-                {
-                  "value": "m3",
-                  "label": "diamond $M_3$ (modular, not distributive)"
-                },
-                {
-                  "value": "n5",
-                  "label": "pentagon $N_5$ (not modular)"
-                }
-              ]
-            },
-            "buttons": [
-              {
-                "id": "lattices-clear",
-                "label": "clear selection"
-              }
-            ],
-            "modes": {
-              "div30": {},
-              "b3": {},
-              "m3": {},
-              "n5": {}
-            },
-            "initialMode": "div30",
-            "bodyScript": "  const svg=$('#lattices-svg'), out=$('#lattices-out'), pick=$('#lattices-pick');\n  const clearBtn=$('#lattices-clear');\n  const W=600,H=360;\n  // each lattice: nodes {id,x,y,label}, leq(a,b) predicate via reachability on covers\n  const LAT={};\n  // divisor lattice of 30\n  LAT.div30={ name:'divisor lattice of 30 (≅ B₃)', distributive:true, modular:true,\n    nodes:[{id:'1',x:300,y:320},{id:'2',x:150,y:225},{id:'3',x:300,y:225},{id:'5',x:450,y:225},{id:'6',x:150,y:120},{id:'10',x:300,y:120},{id:'15',x:450,y:120},{id:'30',x:300,y:35}],\n    covers:[['1','2'],['1','3'],['1','5'],['2','6'],['2','10'],['3','6'],['3','15'],['5','10'],['5','15'],['6','30'],['10','30'],['15','30']] };\n  // Boolean B3 over {a,b,c}\n  LAT.b3={ name:'Boolean lattice B₃', distributive:true, modular:true,\n    nodes:[{id:'∅',x:300,y:320},{id:'a',x:150,y:225},{id:'b',x:300,y:225},{id:'c',x:450,y:225},{id:'ab',x:150,y:120},{id:'ac',x:300,y:120},{id:'bc',x:450,y:120},{id:'abc',x:300,y:35}],\n    covers:[['∅','a'],['∅','b'],['∅','c'],['a','ab'],['a','ac'],['b','ab'],['b','bc'],['c','ac'],['c','bc'],['ab','abc'],['ac','abc'],['bc','abc']] };\n  // diamond M3\n  LAT.m3={ name:'diamond M₃', distributive:false, modular:true,\n    nodes:[{id:'0',x:300,y:300},{id:'a',x:160,y:180},{id:'b',x:300,y:180},{id:'c',x:440,y:180},{id:'1',x:300,y:60}],\n    covers:[['0','a'],['0','b'],['0','c'],['a','1'],['b','1'],['c','1']] };\n  // pentagon N5\n  LAT.n5={ name:'pentagon N₅', distributive:false, modular:false,\n    nodes:[{id:'0',x:300,y:310},{id:'a',x:170,y:200},{id:'b',x:170,y:90},{id:'c',x:430,y:200},{id:'1',x:300,y:35}],\n    covers:[['0','a'],['a','b'],['b','1'],['0','c'],['c','1']] };\n  let cur='div30', sel=[];\n  function reach(L){ // transitive closure: leq[x][y]\n    const ids=L.nodes.map(n=>n.id); const leq={}; ids.forEach(i=>{leq[i]={}; ids.forEach(j=>leq[i][j]=(i===j));});\n    L.covers.forEach(([a,b])=>leq[a][b]=true);\n    let changed=true; while(changed){ changed=false; for(const x of ids) for(const y of ids) if(leq[x][y]) for(const z of ids) if(leq[y][z]&&!leq[x][z]){leq[x][z]=true;changed=true;} }\n    return leq;\n  }\n  function meet(L,leq,a,b){ // greatest lower bound\n    const lower=L.nodes.map(n=>n.id).filter(z=>leq[z][a]&&leq[z][b]);\n    return lower.find(z=>lower.every(w=>leq[w][z]));\n  }\n  function join(L,leq,a,b){ const upper=L.nodes.map(n=>n.id).filter(z=>leq[a][z]&&leq[b][z]);\n    return upper.find(z=>upper.every(w=>leq[z][w])); }\n  function render(){\n    const L=LAT[cur]; const leq=reach(L);\n    svg.innerHTML='';\n    let hi=new Set(sel), mEl=null, jEl=null;\n    if(sel.length===2){ mEl=meet(L,leq,sel[0],sel[1]); jEl=join(L,leq,sel[0],sel[1]); if(mEl)hi.add(mEl); if(jEl)hi.add(jEl); }\n    const byId={}; L.nodes.forEach(n=>byId[n.id]=n);\n    for(const [a,b] of L.covers){ const va=byId[a],vb=byId[b];\n      svg.appendChild(SVG('line',{x1:va.x,y1:va.y,x2:vb.x,y2:vb.y,stroke:'var(--line)','stroke-width':1.5,opacity:0.7})); }\n    for(const n of L.nodes){ let fill='var(--panel2)', stroke='var(--violet)';\n      if(n.id===mEl){ stroke='var(--cyan)'; fill='var(--panel)'; }\n      else if(n.id===jEl){ stroke='var(--pink)'; fill='var(--panel)'; }\n      else if(sel.includes(n.id)){ stroke='var(--yellow)'; fill='var(--panel)'; }\n      drawNode(svg,n.x,n.y,n.id,{r:19,fill,stroke,fontSize:12}); }\n    const cap=SVG('text',{x:20,y:24,'font-size':12,fill:'var(--mute)'}); cap.textContent=L.name+'    cyan = meet (∧)    pink = join (∨)'; svg.appendChild(cap);\n    let msg;\n    if(sel.length===2) msg=sel[0]+' ∧ '+sel[1]+' = '+mEl+'    (greatest lower bound)\\n'+sel[0]+' ∨ '+sel[1]+' = '+jEl+'    (least upper bound)';\n    else msg='click two elements to compute their meet and join';\n    msg += '\\nlattice is '+(L.distributive?'DISTRIBUTIVE (no M₃ and no N₅ sublattice)':'NOT distributive')+'; '+(L.modular?'MODULAR (no N₅ sublattice)':'NOT modular (contains N₅)');\n    out.textContent=msg;\n  }\n  svg.addEventListener('click',(ev)=>{\n    const L=LAT[cur]; const pt=svg.getBoundingClientRect(); const sx=W/pt.width, sy=H/pt.height;\n    const mx=(ev.clientX-pt.left)*sx, my=(ev.clientY-pt.top)*sy;\n    let best=null,bd=1e9; for(const n of L.nodes){ const dd=(n.x-mx)**2+(n.y-my)**2; if(dd<bd){bd=dd;best=n;} }\n    if(best && bd<1100){ sel.push(best.id); if(sel.length>2) sel=sel.slice(-2); render(); }\n  });\n  pick.addEventListener('change',()=>{ cur=pick.value; sel=[]; render(); });\n  clearBtn.addEventListener('click',()=>{ sel=[]; render(); });\n  render();"
+            "widgetId": "w-or-build",
+            "title": "Is there a least upper bound?",
+            "hint": "a dashed line is not needed: it follows from the others",
+            "figure": "build"
           }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lattices"
         },
         {
           "type": "raw",
@@ -143,68 +94,34 @@
         },
         {
           "type": "raw",
-          "html": "\n  <p>The widget above walks a menu of fixed lattices. Now build the poset yourself — <em>height is the order</em>: an edge makes the higher element cover the lower one, and the partial order is the transitive closure. On every edit the widget checks two things. First, <strong>Hasse honesty</strong>: an edge already implied by a chain is a transitive shortcut (dashed pink) — Hasse diagrams draw only covering relations. Second, the <strong>lattice property</strong>: every pair must have a meet and a join. When it fails, the widget names the offending pair (yellow rings) and — when bounds exist but no <em>least</em> one does — the incomparable bound set (pink): the obstruction itself, not just a verdict. When you run out of experiments, try building $B_3$, the Boolean lattice on three atoms (8 elements, 12 covers — it fits).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-hasse-build",
-            "svgId": "hasse-build-svg",
-            "outputId": "hasse-build-out",
-            "title": "Build the Hasse diagram — lattice or not?",
-            "hint": "click empty space to add an element (height = order: higher means greater), drag element&rarr;element to toggle a covering edge, click an element to delete it. Delete the top of the starting diamond: the two middle elements lose their join. Add a <em>second</em> top instead: now they have two incomparable upper bounds (pink) — an upper bound exists but no least one. And a bottom-to-top shortcut gets flagged as non-Hasse",
-            "svgTitle": "An editable Hasse diagram that checks the lattice property (meets and joins for every pair) and flags transitive shortcut edges, with witnesses highlighted",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "initialNodes": [
-              [
-                320,
-                290
-              ],
-              [
-                210,
-                180
-              ],
-              [
-                430,
-                180
-              ],
-              [
-                320,
-                70
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                1
-              ],
-              [
-                0,
-                2
-              ],
-              [
-                1,
-                3
-              ],
-              [
-                2,
-                3
-              ]
-            ],
-            "outputInitial": "&nbsp;",
-            "bodyScript": "\n  // Height is the order: HIGHER on screen = GREATER element (ties by id).\n  // Edges are read as covering relations; the partial order is the\n  // reflexive-transitive closure. The widget checks Hasse validity\n  // (no transitive shortcut edges) and whether the poset is a lattice\n  // (every pair has a meet and a join), naming witnesses when it fails.\n  const MAXN=10;\n  function draw(g){\n    while(G.firstChild) G.removeChild(G.firstChild);\n    const byId={}; g.nodes.forEach(function(n){ byId[n.id]=n; });\n    const ids=g.nodes.map(function(n){ return n.id; });\n    var pairSet={}, witSet={};   // hoisted above the early branches: plain() reads them\n    if(g.n===0){ out.innerHTML='click empty space to add an element'; return; }\n    if(g.n>MAXN){\n      g.edges.forEach(function(e){ const a=byId[e.u], b=byId[e.v];\n        G.appendChild(SVG('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'var(--line)','stroke-width':2,'pointer-events':'none'})); });\n      g.nodes.forEach(function(n){ plain(n); });\n      out.innerHTML='more than '+MAXN+' elements \\u2014 remove some'; return;\n    }\n    // covers: [smaller, larger] with larger = smaller y (higher on screen)\n    const up={}; ids.forEach(function(i){ up[i]=[]; });\n    const covers=g.edges.map(function(e){\n      const a=byId[e.u], b=byId[e.v];\n      return (a.y>b.y || (a.y===b.y && e.u<e.v)) ? [e.u,e.v] : [e.v,e.u];\n    });\n    covers.forEach(function(c){ up[c[0]].push(c[1]); });\n    const leq={};\n    ids.forEach(function(a){\n      const s={}; s[a]=1; const st=[a];\n      while(st.length){ const v=st.pop(); up[v].forEach(function(w){ if(!s[w]){ s[w]=1; st.push(w); } }); }\n      leq[a]=s;\n    });\n    function le(a,b){ return !!leq[a][b]; }\n    const redundant={};\n    covers.forEach(function(c,i){\n      if(ids.some(function(x){ return x!==c[0]&&x!==c[1]&&le(c[0],x)&&le(x,c[1]); })){\n        const e=g.edges[i]; redundant[Math.min(e.u,e.v)+'-'+Math.max(e.u,e.v)]=1;\n      }\n    });\n    function bound(a,b,downward){\n      const B=ids.filter(function(c){ return downward ? (le(c,a)&&le(c,b)) : (le(a,c)&&le(b,c)); });\n      const ext=B.filter(function(c){ return !B.some(function(d2){ return d2!==c&&(downward?le(c,d2):le(d2,c)); }); });\n      return {ok: B.length>0 && ext.length===1, wit: ext};\n    }\n    var fail=null;\n    outer:\n    for(var i=0;i<ids.length;i++){\n      for(var j=i+1;j<ids.length;j++){\n        const m=bound(ids[i],ids[j],true);\n        if(!m.ok){ fail={pair:[ids[i],ids[j]], wit:m.wit, kind:'meet'}; break outer; }\n        const J=bound(ids[i],ids[j],false);\n        if(!J.ok){ fail={pair:[ids[i],ids[j]], wit:J.wit, kind:'join'}; break outer; }\n      }\n    }\n    // paint\n    g.edges.forEach(function(e){\n      const a=byId[e.u], b=byId[e.v], k=Math.min(e.u,e.v)+'-'+Math.max(e.u,e.v);\n      const at={x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:redundant[k]?'var(--pink)':'var(--line)','stroke-width':redundant[k]?3:2,'pointer-events':'none'};\n      if(redundant[k]) at['stroke-dasharray']='5 4';\n      G.appendChild(SVG('line',at));\n    });\n    if(fail){ fail.pair.forEach(function(v){ pairSet[v]=1; }); fail.wit.forEach(function(v){ witSet[v]=1; }); }\n    function plain(n){\n      G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,fill:witSet[n.id]?'var(--pink)':'var(--cyan)','fill-opacity':0.85,\n        stroke:pairSet[n.id]?'var(--yellow)':'var(--bg)','stroke-width':pairSet[n.id]?3.5:2}));\n      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':11,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});\n      t.textContent=String(n.id); G.appendChild(t);\n    }\n    g.nodes.forEach(plain);\n    const nRed=Object.keys(redundant).length;\n    var msg='';\n    if(nRed){ msg+='<span class=\"bad\">'+nRed+' dashed edge'+(nRed===1?' is a':'s are')+' transitive shortcut'+(nRed===1?'':'s')+' \\u2014 a Hasse diagram draws only covering relations</span> \\u00b7 '; }\n    if(!fail){\n      msg+='<span class=\"ok\">every pair has a meet and a join \\u2014 this poset is a lattice</span>';\n      const bot=ids.filter(function(a){ return ids.every(function(b){ return le(a,b); }); });\n      const top=ids.filter(function(a){ return ids.every(function(b){ return le(b,a); }); });\n      if(bot.length===1&&top.length===1) msg+=' \\u00b7 bounded: \\u22a5 = '+bot[0]+', \\u22a4 = '+top[0];\n    } else {\n      msg+='<span class=\"bad\">not a lattice:</span> '+fail.pair[0]+' and '+fail.pair[1]+' (yellow rings) have no '+fail.kind;\n      if(fail.wit.length>1) msg+=' \\u2014 their '+(fail.kind==='meet'?'maximal common lower':'minimal common upper')+' bounds {'+fail.wit.join(', ')+'} (pink) are incomparable';\n      else msg+=' \\u2014 they have no common '+(fail.kind==='meet'?'lower':'upper')+' bound at all';\n    }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hasse-build"
+          "html": "<p>So there are two reasons why a join can be missing. Perhaps there is no upper bound at all. Or there are several smallest ones, and none of them is below the others.</p>\n<p>A poset with at least one element in which any two elements have a join and a meet is called a <strong>lattice</strong>. The subsets of a set form a lattice, and so do the divisors of a number. The third goal shows a useful trick: a finite poset with a greatest element, in which any two elements have a meet, is a lattice already.</p>\n<h3>Can we calculate as usual?</h3>\n<p>For numbers we have $x(y+z)=xy+xz$. For sets the same holds with $\\cap$ and $\\cup$. Does it hold in each lattice? The <strong>distributive law</strong> says</p>\n<p style=\"text-align:center\">$\\displaystyle x\\wedge(y\\vee z)=(x\\wedge y)\\vee(x\\wedge z).$</p>\n<p>We test it in the divisors of $30$ and in two small lattices, which are called the <strong>diamond</strong> and the <strong>pentagon</strong> because of their shape.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "order-planes",
+          "params": {
+            "widgetId": "w-or-law",
+            "title": "Are both sides equal?",
+            "hint": "tap elements for $x$, $y$ and $z$; an element may be used twice",
+            "figure": "law",
+            "controls": "<div class=\"row\" id=\"dl-l\" role=\"group\" aria-label=\"The lattice\"><span class=\"small\">lattice</span><button type=\"button\" data-v=\"thirty\">divisors of 30</button><button type=\"button\" data-v=\"diamond\">diamond</button><button type=\"button\" data-v=\"pentagon\">pentagon</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>One half is always true: $(x\\wedge y)\\vee(x\\wedge z)\\le x\\wedge(y\\vee z)$, because $x\\wedge y$ and $x\\wedge z$ are both below $x$ and both below $y\\vee z$. A lattice in which the two sides are always equal is called <strong>distributive</strong>. The diamond and the pentagon are not only examples, they are the only reasons. A <strong>sublattice</strong> is a part of a lattice that contains with any two elements also their join and their meet.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Birkhoff). A lattice is distributive exactly if no sublattice of it looks like the diamond or the pentagon.</div>\n<p>There is also a weaker law. A lattice is called <strong>modular</strong> if the law holds in all cases with $z\\le x$, that is</p>\n<p style=\"text-align:center\">$\\displaystyle x\\wedge(y\\vee z)=(x\\wedge y)\\vee z\\qquad\\text{for }z\\le x.$</p>\n<p>By a theorem of Dedekind this is true exactly if no sublattice looks like the pentagon. So the diamond is modular. The subspaces of a vector space form a modular lattice. For the plane it is not distributive: three different lines through $0$, together with $0$ and the plane, form a diamond.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -213,11 +130,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./order-theory-and-lattices.html#completeness\">Order theory and lattices</a> · Complete lattices &amp; Knaster–Tarski</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -226,40 +151,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dilworth\">\n<h2>3. Dilworth's theorem</h2>\n<p>Chains and antichains are dual obstructions, and a finite poset balances them exactly.</p>\n<p style=\"text-align:center\"><strong>Dilworth's theorem (1950).</strong> In any finite poset, the size of a largest antichain (the <em>width</em>) equals the minimum number of chains needed to cover all the elements.</p>\n<p>One inequality is immediate: a single chain meets any antichain in at most one element, so if the width is $w$ you certainly need at least $w$ chains to cover the poset. The depth of the theorem is the reverse — that $w$ chains always <em>suffice</em>. The standard proof is by induction on $|P|$, or as a slick corollary of König's theorem on bipartite matchings.</p>\n\n<h3>Mirsky's dual</h3>\n<p>Swapping the roles of chains and antichains gives the dual statement.</p>\n<p style=\"text-align:center\"><strong>Mirsky's theorem (1971).</strong> In any finite poset, the size of a longest chain (the <em>height</em>) equals the minimum number of antichains needed to cover all the elements.</p>\n<p>Mirsky's direction is the easy one: rank each element by the length of the longest chain ending at it, and the elements of equal rank form antichains — a covering by exactly <em>height</em>-many antichains. Together, Dilworth and Mirsky say chains and antichains are perfectly dual covering resources.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> On the divisor lattice of $12$ ($\\{1,2,3,4,6,12\\}$), the largest antichain is $\\{4,6\\}$ (or $\\{2,3\\}$), so the width is $2$. Dilworth then promises a cover by $2$ chains, and indeed $1 \\mid 2 \\mid 4 \\mid 12$ together with $3 \\mid 6$ covers all six divisors. Dually the longest chain $1 \\mid 2 \\mid 4 \\mid 12$ has length $4$ = height, and the rank levels $\\{1\\}, \\{2,3\\}, \\{4,6\\}, \\{12\\}$ are $4$ antichains covering the poset (Mirsky).</div>\n\n<p>Step through the divisor lattice of $12$ below: the widget extracts a maximum antichain and a minimum chain cover and shows the two numbers coincide. Toggle to Mirsky's view to see the longest chain matched against the antichain (rank-level) cover.</p>\n\n"
+          "html": "<section id=\"dilworth\">\n<h2>3. How many chains do we need?</h2>\n<p>Suppose that the elements of a poset are tasks, and $a\\lt b$ means that $b$ can only begin after $a$ is done. One worker can do the tasks of a chain one after another. Tasks in an antichain do not need to wait for each other.</p>\n<p>So we ask two questions. Into how few chains can we divide the poset? And into how few antichains?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "order-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-dilworth",
-            "svgId": "dilworth-svg",
-            "outputId": "dilworth-out",
-            "title": "Dilworth & Mirsky on the divisor lattice of 12",
-            "hint": "width = min chain cover (Dilworth); height = min antichain cover (Mirsky)",
-            "viewBox": "0 0 600 340",
-            "svgWidth": 600,
-            "svgHeight": 340,
-            "svgTitle": "Dilworth's theorem (antichain vs chain cover) and Mirsky's dual (chain vs antichain cover) on the divisors of 12",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "dilworth-view",
-                "outId": "dilworth-view-lbl",
-                "label": "view (0 Dilworth, 1 Mirsky):",
-                "min": 0,
-                "max": 1,
-                "step": 1,
-                "init": 0
-              }
-            ],
-            "bodyScript": "  const svg=$('#dilworth-svg'), out=$('#dilworth-out');\n  const viewSl=$('#dilworth-view'), viewL=$('#dilworth-view-lbl');\n  const W=600,H=340;\n  // divisor lattice of 12\n  const nodes=[{n:1,x:300,y:300},{n:2,x:200,y:210},{n:3,x:400,y:210},{n:4,x:200,y:120},{n:6,x:400,y:120},{n:12,x:300,y:35}];\n  const byN={}; nodes.forEach(v=>byN[v.n]=v);\n  function divides(a,b){ return b%a===0; }\n  const covers=[];\n  for(const a of nodes) for(const b of nodes) if(a.n!==b.n && divides(a.n,b.n)){ let mid=false; for(const c of nodes) if(c.n!==a.n&&c.n!==b.n&&divides(a.n,c.n)&&divides(c.n,b.n)) mid=true; if(!mid) covers.push([a.n,b.n]); }\n  const chainCover=[[1,2,4,12],[3,6]]; // width 2 -> 2 chains\n  const antichain=[4,6];                // width = 2\n  const longestChain=[1,2,4,12];        // height = 4\n  const rankLevels=[[1],[2,3],[4,6],[12]]; // 4 antichains (Mirsky)\n  const chainColors=['var(--cyan)','var(--pink)','var(--green)'];\n  const acColors=['var(--yellow)','var(--cyan)','var(--pink)','var(--green)'];\n  function render(){\n    const view=+viewSl.value;\n    viewL.textContent = view===0?'Dilworth: antichain vs chain cover':'Mirsky: longest chain vs antichain cover';\n    svg.innerHTML='';\n    for(const [a,b] of covers){ const va=byN[a],vb=byN[b]; svg.appendChild(SVG('line',{x1:va.x,y1:va.y,x2:vb.x,y2:vb.y,stroke:'var(--line)','stroke-width':1.5,opacity:0.6})); }\n    let msg='';\n    if(view===0){\n      // color each node by which cover-chain it belongs to\n      const colorOf={}; chainCover.forEach((ch,i)=>ch.forEach(n=>colorOf[n]=chainColors[i]));\n      const acSet=new Set(antichain);\n      for(const v of nodes){ const isAc=acSet.has(v.n);\n        drawNode(svg,v.x,v.y,v.n,{r:18,fill: isAc?'var(--panel)':'var(--panel2)', stroke: colorOf[v.n]||'var(--violet)', fontSize:13}); }\n      // ring the antichain elements\n      for(const n of antichain){ const v=byN[n]; svg.appendChild(SVG('circle',{cx:v.x,cy:v.y,r:24,fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'4 3'})); }\n      const cap=SVG('text',{x:20,y:24,'font-size':12,fill:'var(--mute)'}); cap.textContent='dashed ring = maximum antichain    node color = which cover-chain'; svg.appendChild(cap);\n      msg='maximum antichain {'+antichain.join(', ')+'} has size 2 = WIDTH\\n'+'minimum chain cover: {'+chainCover.map(c=>c.join('|')).join('}, {')+'} = 2 chains\\n'+'width = min chain cover = 2  ✓  (Dilworth)';\n    } else {\n      const colorOf={}; rankLevels.forEach((lv,i)=>lv.forEach(n=>colorOf[n]=acColors[i]));\n      const chainSet=new Set(longestChain);\n      // highlight the chain edges\n      for(let i=0;i+1<longestChain.length;i++){ const va=byN[longestChain[i]],vb=byN[longestChain[i+1]]; svg.appendChild(SVG('line',{x1:va.x,y1:va.y,x2:vb.x,y2:vb.y,stroke:'var(--ink)','stroke-width':3.5})); }\n      for(const v of nodes){ drawNode(svg,v.x,v.y,v.n,{r:18,fill: chainSet.has(v.n)?'var(--panel)':'var(--panel2)', stroke: colorOf[v.n]||'var(--violet)', fontSize:13}); }\n      const cap=SVG('text',{x:20,y:24,'font-size':12,fill:'var(--mute)'}); cap.textContent='bold edges = longest chain    node color = which rank-level antichain'; svg.appendChild(cap);\n      msg='longest chain {'+longestChain.join(' | ')+'} has length 4 = HEIGHT\\n'+'antichain (rank-level) cover: '+rankLevels.map(l=>'{'+l.join(',')+'}').join(', ')+' = 4 antichains\\n'+'height = min antichain cover = 4  ✓  (Mirsky)';\n    }\n    out.textContent=msg;\n  }\n  viewSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-or-cover",
+            "title": "Divide the poset",
+            "hint": "each colour is one part",
+            "figure": "cover",
+            "controls": "<div class=\"row\" id=\"cv-m\" role=\"group\" aria-label=\"What the elements of one colour must form\"><span class=\"small\">each colour</span><button type=\"button\" data-v=\"chain\">a chain</button><button type=\"button\" data-v=\"anti\">an antichain</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-dilworth"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In each case one direction is clear. Different elements of an antichain need different chains, so there are at least as many chains as the width says. And different elements of a chain need different antichains. The surprise is that this is always enough.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Mirsky 1971). A finite poset of height $h$ can be divided into $h$ antichains.</div>\n<p><strong>Proof.</strong> For each element $x$ let $h(x)$ be the number of elements in a longest chain that ends at $x$. The possible values are $1,\\dots,h$. If $x\\lt y$, then we can put $y$ at the end of a chain that ends at $x$, so $h(x)\\lt h(y)$. Therefore two elements with the same value cannot be compared. $\\square$</p>\n<div class=\"ok\"><strong>Theorem</strong> (Dilworth 1950). A finite poset of width $w$ can be divided into $w$ chains.</div>\n<p>This is harder, since a longest chain may be a bad beginning, as we have seen. One proof uses <a href=\"./graph-theory-fundamentals.html#matching\">matchings</a>. For each element $x$ take two points $x'$ and $x''$, and join $x'$ with $y''$ if $x\\lt y$. A matching says which element follows which one in its chain. Each edge of the matching saves one chain, so $n$ elements with $m$ edges are divided into $n-m$ chains. By the theorem of König a largest matching with $m$ edges has a vertex cover with $m$ vertices. At most $m$ elements have one of their points in this cover. For the other elements, at least $n-m$, no two can be compared, since otherwise an edge would not be covered. So there is an antichain with $n-m$ elements, and $n-m\\le w$. $\\square$</p>\n<p>Here is a nice consequence. Take $n^2+1$ different numbers in a row. Then we can cross out some of them such that $n+1$ numbers are left that always grow or always fall. (Erdős and Szekeres 1935.) To see this, let $a\\lt b$ mean that $b$ comes later and is larger. If the longest chain has at most $n$ elements, then there are at most $n$ antichains, and one of them has more than $n$ elements. In an antichain the numbers fall.</p>"
         },
         {
           "type": "raw",
@@ -272,7 +187,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -281,40 +200,38 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sperner\">\n<h2>4. Sperner &amp; the Boolean lattice</h2>\n<p>The <strong>Boolean lattice</strong> $B_n$ is the poset of all subsets of an $n$-element set ordered by inclusion; meet is $\\cap$, join is $\\cup$, bottom is $\\varnothing$, top is the whole set. It is the universal distributive lattice and the natural home of Sperner's question: <em>how large can a family of subsets be if none contains another?</em> Such a family is precisely an <strong>antichain</strong> in $B_n$ — a <em>Sperner family</em>.</p>\n<p style=\"text-align:center\"><strong>Sperner's theorem (1928).</strong> The largest antichain in $B_n$ has size $\\binom{n}{\\lfloor n/2\\rfloor}$, attained by the middle layer of all $\\lfloor n/2\\rfloor$-element subsets.</p>\n<p>The subsets of $B_n$ split into $n+1$ <strong>layers</strong> by cardinality; layer $k$ has $\\binom{n}{k}$ subsets and is itself an antichain (equal-size sets never contain one another). The binomial coefficients peak at the middle, so the middle layer is the obvious large antichain. Sperner's content is that you can do no better with a <em>mixed</em> family.</p>\n\n<h3>The LYM proof</h3>\n<p>The cleanest argument is the <strong>LYM inequality</strong> (Lubell–Yamamoto–Meshalkin): for any antichain $\\mathcal{F}$ in $B_n$,</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{A \\in \\mathcal{F}} \\frac{1}{\\binom{n}{|A|}} \\le 1.$</p>\n<p>Lubell's one-line proof: a uniformly random maximal chain $\\varnothing \\subset \\cdots \\subset [n]$ passes through each fixed set $A$ with probability $1/\\binom{n}{|A|}$, and it can hit the antichain $\\mathcal F$ at most once, so the probabilities sum to at most $1$. Since every term is at least $1/\\binom{n}{\\lfloor n/2\\rfloor}$, we get $|\\mathcal{F}| \\le \\binom{n}{\\lfloor n/2\\rfloor}$ — Sperner's bound. The full extremal-set development of LYM lives in <a href=\"./extremal-combinatorics.html#sperner\">extremal combinatorics</a>; here we keep the poset framing and cross-link the proof rather than re-deriving it.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> In $B_4$ the layer sizes are $1,4,6,4,1$. The middle layer (the six $2$-element subsets) is the largest antichain, of size $\\binom{4}{2}=6$ — and no clever mix of small and large subsets beats $6$, by LYM. In $B_3$ the layers are $1,3,3,1$: the maximum antichain has size $\\binom{3}{1}=3$, and there are two extremal middle layers.</div>\n\n<p>Slide $n$ to draw the layers of $B_n$ as a stack of binomial coefficients. The widget highlights the middle layer, prints $\\binom{n}{\\lfloor n/2\\rfloor}$, and shows the LYM sum hitting its maximum exactly on the middle-layer antichain.</p>\n\n"
+          "html": "<section id=\"sperner\">\n<h2>4. Sets that do not contain each other</h2>\n<p>Let $B_n$ be the poset of all subsets of $\\{1,\\dots,n\\}$. How large can an antichain in it be? In other words: how many sets can we choose such that none of them lies in another one?</p>\n<p>In the figure we have $n=4$. We also count with chains. A longest chain in $B_4$ begins with $\\varnothing$ and gets one new element in each step. So it is given by the order in which the four elements come, and there are $4!=24$ longest chains. Below the picture we see on how many of them each chosen set lies.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "order-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-sperner",
-            "svgId": "sperner-svg",
-            "outputId": "sperner-out",
-            "title": "Layers of the Boolean lattice B_n",
-            "hint": "the middle layer is the largest antichain, size C(n, floor(n/2))",
-            "viewBox": "0 0 600 340",
-            "svgWidth": 600,
-            "svgHeight": 340,
-            "svgTitle": "Binomial-coefficient layers of the Boolean lattice B_n with the middle (largest-antichain) layer highlighted",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "sperner-n",
-                "outId": "sperner-n-lbl",
-                "label": "dimension $n$:",
-                "min": 2,
-                "max": 8,
-                "step": 1,
-                "init": 4
-              }
-            ],
-            "bodyScript": "  const svg=$('#sperner-svg'), out=$('#sperner-out');\n  const nSl=$('#sperner-n'), nL=$('#sperner-n-lbl');\n  const W=600,H=340;\n  function binom(n,k){ if(k<0||k>n) return 0; let r=1; for(let i=0;i<k;i++) r=r*(n-i)/(i+1); return Math.round(r); }\n  function render(){\n    const n=+nSl.value; nL.textContent='n = '+n;\n    svg.innerHTML='';\n    const layers=[]; for(let k=0;k<=n;k++) layers.push(binom(n,k));\n    const mid=Math.floor(n/2); const maxSize=binom(n,mid);\n    const top=40, rowH=Math.min(40,(H-90)/(n+1)), cx=W/2;\n    const maxBarW=W-160; const unit=maxBarW/maxSize;\n    for(let k=0;k<=n;k++){ const y=top+(n-k)*rowH; const w=layers[k]*unit; const isMid=(k===mid);\n      svg.appendChild(SVG('rect',{x:cx-w/2,y,width:Math.max(w,2),height:rowH-8,rx:5,\n        fill: isMid?'var(--yellow)':'var(--violet)', opacity: isMid?0.95:0.6, stroke:'var(--line)'}));\n      const lab=SVG('text',{x:cx-w/2-10,y:y+(rowH-8)/2+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'}); lab.textContent='|A|='+k; svg.appendChild(lab);\n      const cnt=SVG('text',{x:cx+w/2+8,y:y+(rowH-8)/2+4,'font-size':11,fill: isMid?'var(--yellow)':'var(--mute)','font-weight':isMid?700:400}); cnt.textContent='C('+n+','+k+')='+layers[k]; svg.appendChild(cnt);\n    }\n    // LYM sum for the middle-layer antichain: maxSize * (1/maxSize) = 1\n    const lymMid = maxSize * (1/binom(n,mid));\n    out.textContent =\n      'Boolean lattice B'+n+'    layer sizes: '+layers.join(', ')+'\\n'+\n      'middle layer |A| = '+mid+'  is the largest antichain, size  C('+n+','+mid+') = '+maxSize+'   (Sperner)\\n'+\n      'LYM check on the middle layer:  '+maxSize+' × 1/C('+n+','+mid+') = '+maxSize+'/'+binom(n,mid)+' = '+lymMid.toFixed(2)+'  ≤ 1  (tight)\\n'+\n      'every antichain in B'+n+' has at most '+maxSize+' sets; the LYM sum Σ 1/C(n,|A|) ≤ 1 forces it.';\n  }\n  nSl.addEventListener('input',render);\n  render();"
+            "widgetId": "w-or-sperner",
+            "title": "None in another one",
+            "hint": "$13$ means the set $\\{1,3\\}$",
+            "figure": "sperner"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-sperner"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Sperner 1928). An antichain in $B_n$ has at most $\\binom n{\\lfloor n/2\\rfloor}$ sets.</div>\n<p>Here $\\lfloor n/2\\rfloor$ is $\\frac n2$, rounded down. This is the number of sets in the middle row, so the bound can be reached.</p>\n<p><strong>Proof</strong> (Lubell). Let $F$ be an antichain. There are $n!$ longest chains. A set $A$ with $k$ elements lies on $k!\\,(n-k)!$ of them: first its own elements come in some order, then the others. No chain contains two sets of $F$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{A\\in F}|A|!\\,(n-|A|)!\\le n!.$</p>\n<p>We divide by $n!$ and get $\\sum_{A\\in F}1/\\binom n{|A|}\\le1$. The largest binomial coefficient is the one in the middle, so each term is at least $1/\\binom n{\\lfloor n/2\\rfloor}$. Therefore $F$ has at most $\\binom n{\\lfloor n/2\\rfloor}$ sets. $\\square$</p>\n<p>The inequality in this proof is known as the LYM inequality, after Lubell, Yamamoto and Meshalkin. More about it is in <a href=\"./extremal-combinatorics.html#sperner\">extremal combinatorics</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ot-sperner",
+          "html": "<div class=\"quiz\" data-concept=\"ot-sperner\"></div>"
         },
         {
           "type": "raw",
@@ -325,13 +242,12 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./extremal-combinatorics.html#sperner\">Sperner's theorem &amp; the LYM inequality (extremal-set proof)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "ot-sperner",
-          "html": "<div class=\"quiz\" data-concept=\"ot-sperner\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -340,49 +256,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"mobius\">\n<h2>5. Möbius functions &amp; inversion</h2>\n<p>Inclusion–exclusion, the inversion formula for the number-theoretic $\\mu$, and a dozen other \"alternating-sign\" identities are all one theorem in disguise — the <strong>Möbius function of a poset</strong>, introduced by Gian-Carlo Rota.</p>\n<p>Let $P$ be a locally finite poset (every interval $[x,y]$ is finite). Its Möbius function $\\mu : \\{(x,y) : x \\le y\\} \\to \\mathbb{Z}$ is defined recursively by</p>\n<p style=\"text-align:center\">$\\mu(x,x) = 1, \\qquad \\mu(x,y) = -\\!\\!\\sum_{x \\le z < y} \\mu(x,z) \\quad (x < y).$</p>\n<p>Equivalently $\\sum_{x \\le z \\le y} \\mu(x,z) = 0$ whenever $x < y$: the Möbius function is the inverse, in the <em>incidence algebra</em> of $P$, of the constant function $\\zeta(x,y) = 1$.</p>\n\n<h3>Möbius inversion</h3>\n<p>The payoff is an inversion principle. If $g(x) = \\sum_{y \\le x} f(y)$ for all $x$, then</p>\n<p style=\"text-align:center\">$\\displaystyle f(x) = \\sum_{y \\le x} \\mu(y,x)\\, g(y).$</p>\n<p>Two specializations recover classical theorems:</p>\n<ul>\n  <li>On the <strong>Boolean lattice</strong> $B_n$, $\\mu(A,B) = (-1)^{|B \\setminus A|}$, and Möbius inversion is exactly the <a href=\"./enumerative-combinatorics.html#inclusion-exclusion\">inclusion–exclusion</a> formula with its alternating signs.</li>\n  <li>On the <strong>divisor lattice</strong> (positive integers under divisibility), $\\mu(1,n)$ is the number-theoretic $\\mu(n)$ — $0$ if $n$ is not squarefree, else $(-1)^{(\\text{number of prime factors})}$ — and inversion becomes classical Möbius inversion $g(n) = \\sum_{d\\mid n} f(d) \\Leftrightarrow f(n) = \\sum_{d\\mid n}\\mu(n/d)g(d)$.</li>\n</ul>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> On $B_2$ (subsets of $\\{a,b\\}$): $\\mu(\\varnothing,\\varnothing)=1$, $\\mu(\\varnothing,\\{a\\}) = -1$, $\\mu(\\varnothing,\\{b\\})=-1$, and $\\mu(\\varnothing,\\{a,b\\}) = -(1 + (-1) + (-1)) = 1 = (-1)^2$. The signs $+,-,-,+$ are exactly the inclusion–exclusion pattern $|A\\cup B| = |A|+|B|-|A\\cap B|$. On the divisor side, $\\mu(1,12)=0$ because $12=2^2\\cdot 3$ is not squarefree, while $\\mu(1,30)=(-1)^3=-1$.</div>\n\n<p>Pick a poset — the Boolean lattice $B_3$ or the divisor lattice of $30$ — and a target element $y$. The widget computes $\\mu(\\hat 0, z)$ up the interval to $y$ by the recursion and displays the signed values; on the Boolean lattice they are $\\pm 1$ by parity, on the divisor lattice they are the number-theoretic $\\mu$.</p>\n\n"
+          "html": "<section id=\"mobius\">\n<h2>5. How to undo a sum</h2>\n<p>Suppose that each element $x$ of a finite poset has a number $f(x)$. We add up from below:</p>\n<p style=\"text-align:center\">$\\displaystyle g(x)=\\sum_{y\\le x}f(y).$</p>\n<p>Can we get $f$ back from $g$? For the numbers $1\\le2\\le3\\le\\dots$ this is easy: $f(x)=g(x)-g(x-1)$. In general we need the right numbers for a correction. For $x\\le y$ we define the <strong>Möbius function</strong> $\\mu(x,y)$ step by step:</p>\n<p style=\"text-align:center\">$\\displaystyle \\mu(x,x)=1,\\qquad\\sum_{x\\le z\\le y}\\mu(x,z)=0\\quad\\text{for }x\\lt y.$</p>\n<p>Each new value is found from the earlier ones. In the figure $x$ is the least element, and the numbers in the circles shall become $\\mu(x,y)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "order-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-mobius",
-            "svgId": "mobius-svg",
-            "outputId": "mobius-out",
-            "title": "Möbius function of a poset",
-            "hint": "computes mu(0,y) by recursion; B3 gives inclusion-exclusion signs, divisors give classical mu",
-            "viewBox": "0 0 600 340",
-            "svgWidth": 600,
-            "svgHeight": 340,
-            "svgTitle": "The Mobius function values from the bottom element across the Boolean lattice B3 or the divisor lattice of 30",
-            "outputInitial": "",
-            "pick": {
-              "id": "mobius-pick",
-              "label": "poset:",
-              "options": [
-                {
-                  "value": "b3",
-                  "label": "Boolean lattice $B_3$ (signs $(-1)^{|A|}$)",
-                  "selected": true
-                },
-                {
-                  "value": "div30",
-                  "label": "divisor lattice of $30$ (number-theoretic $\\mu$)"
-                }
-              ]
-            },
-            "modes": {
-              "b3": {},
-              "div30": {}
-            },
-            "initialMode": "b3",
-            "bodyScript": "  const svg=$('#mobius-svg'), out=$('#mobius-out'), pick=$('#mobius-pick');\n  const W=600,H=340;\n  const POS={};\n  POS.b3={ name:'Boolean lattice B₃', bottom:'∅',\n    nodes:[{id:'∅',x:300,y:300},{id:'a',x:150,y:210},{id:'b',x:300,y:210},{id:'c',x:450,y:210},{id:'ab',x:150,y:120},{id:'ac',x:300,y:120},{id:'bc',x:450,y:120},{id:'abc',x:300,y:35}],\n    covers:[['∅','a'],['∅','b'],['∅','c'],['a','ab'],['a','ac'],['b','ab'],['b','bc'],['c','ac'],['c','bc'],['ab','abc'],['ac','abc'],['bc','abc']] };\n  POS.div30={ name:'divisor lattice of 30', bottom:'1',\n    nodes:[{id:'1',x:300,y:300},{id:'2',x:150,y:210},{id:'3',x:300,y:210},{id:'5',x:450,y:210},{id:'6',x:150,y:120},{id:'10',x:300,y:120},{id:'15',x:450,y:120},{id:'30',x:300,y:35}],\n    covers:[['1','2'],['1','3'],['1','5'],['2','6'],['2','10'],['3','6'],['3','15'],['5','10'],['5','15'],['6','30'],['10','30'],['15','30']] };\n  let cur='b3';\n  function reach(P){ const ids=P.nodes.map(n=>n.id); const leq={}; ids.forEach(i=>{leq[i]={}; ids.forEach(j=>leq[i][j]=(i===j));}); P.covers.forEach(([a,b])=>leq[a][b]=true); let ch=true; while(ch){ch=false; for(const x of ids) for(const y of ids) if(leq[x][y]) for(const z of ids) if(leq[y][z]&&!leq[x][z]){leq[x][z]=true;ch=true;}} return leq; }\n  function mobiusFrom(P,leq,x){ // mu(x,y) for all y>=x, by recursion\n    const ids=P.nodes.map(n=>n.id).filter(y=>leq[x][y]);\n    // order by interval size (number of z with x<=z<=y)\n    ids.sort((p,q)=> ids.filter(z=>leq[x][z]&&leq[z][p]).length - ids.filter(z=>leq[x][z]&&leq[z][q]).length );\n    const mu={};\n    for(const y of ids){ if(y===x){ mu[y]=1; continue; } let s=0; for(const z of ids) if(z!==y && leq[x][z] && leq[z][y]) s+=mu[z]; mu[y]=-s; }\n    return mu;\n  }\n  function render(){\n    const P=POS[cur]; const leq=reach(P); const x=P.bottom; const mu=mobiusFrom(P,leq,x);\n    svg.innerHTML='';\n    const byId={}; P.nodes.forEach(n=>byId[n.id]=n);\n    for(const [a,b] of P.covers){ const va=byId[a],vb=byId[b]; svg.appendChild(SVG('line',{x1:va.x,y1:va.y,x2:vb.x,y2:vb.y,stroke:'var(--line)','stroke-width':1.5,opacity:0.6})); }\n    for(const n of P.nodes){ const m=mu[n.id]; const stroke = m===undefined?'var(--violet)':(m>0?'var(--cyan)':m<0?'var(--pink)':'var(--mute)');\n      drawNode(svg,n.x,n.y,n.id,{r:18,fill:'var(--panel2)',stroke,fontSize:12});\n      if(m!==undefined){ const t=SVG('text',{x:n.x+24,y:n.y+5,'font-size':12,fill:stroke,'font-weight':600}); t.textContent='μ='+m; svg.appendChild(t); } }\n    const cap=SVG('text',{x:20,y:24,'font-size':12,fill:'var(--mute)'}); cap.textContent=P.name+'    μ('+x+', · )    cyan = +,  pink = −,  grey = 0'; svg.appendChild(cap);\n    const ids=P.nodes.map(n=>n.id).filter(y=>leq[x][y]);\n    const lines=ids.map(y=>'μ('+x+','+y+') = '+mu[y]);\n    let extra = cur==='b3' ? 'on B₃ the values are (−1)^|set|, the inclusion–exclusion signs.' : 'on the divisor lattice μ(1,n) is the number-theoretic μ(n): −1 for one or three primes, +1 for two, 0 if not squarefree.';\n    out.textContent = lines.join('   ') + '\\n' + extra;\n  }\n  pick.addEventListener('change',()=>{ cur=pick.value; render(); });\n  render();"
+            "widgetId": "w-or-moebius",
+            "title": "Make the sums zero",
+            "hint": "$\\Sigma$ is the sum of the number itself and all numbers below it",
+            "figure": "moebius",
+            "controls": "<div class=\"row\" id=\"mo-p\" role=\"group\" aria-label=\"The poset\"><span class=\"small\">poset</span><button type=\"button\" data-v=\"twelve\">divisors of 12</button><button type=\"button\" data-v=\"diamond\">diamond</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-mobius"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Möbius inversion.</strong> If $g(x)=\\sum_{y\\le x}f(y)$ for all $x$, then $f(x)=\\sum_{y\\le x}\\mu(y,x)\\,g(y)$.</div>\n<p><strong>Proof.</strong> Let $Z$ be the matrix with the entry $1$ at $(x,y)$ if $x\\le y$, and $0$ otherwise. Let $M$ be the matrix with the entries $\\mu(x,y)$ for $x\\le y$, and $0$ otherwise. The definition of $\\mu$ says that $MZ$ is the unit matrix. For square matrices then $ZM$ is the unit matrix too. If we write $f$ and $g$ as rows, then $g=fZ$, and so $gM=fZM=f$. $\\square$</p>\n<p>Two well-known formulas are special cases:</p>\n<ul>\n<li>For subsets one gets $\\mu(A,B)=(-1)^{|B\\setminus A|}$. This gives the signs of <a href=\"./enumerative-combinatorics.html#inclusion-exclusion\">inclusion and exclusion</a>.</li>\n<li>For divisibility, $\\mu(1,n)$ is the Möbius function $\\mu(n)$ of number theory. It is $0$ if the square of some prime number divides $n$. Otherwise it is $1$ if $n$ has an even number of prime factors, and $-1$ if this number is odd. And $\\mu(d,n)=\\mu(\\frac nd)$.</li>\n</ul>\n<p>An example: let $g(n)=n$. Which $f$ has $\\sum_{d\\mid n}f(d)=n$ for all $n$? For $n=12$ the formula gives</p>\n<p style=\"text-align:center\">$\\displaystyle f(12)=\\mu(1)\\,12+\\mu(2)\\,6+\\mu(3)\\,4+\\mu(6)\\,2=12-6-4+2=4.$</p>\n<p>There are exactly four numbers from $1$ to $12$ that have no common factor with $12$: $1,5,7,11$. This is no accident. The function $f$ is the function $\\varphi$ of Euler, which counts such numbers.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ot-mobius",
+          "html": "<div class=\"quiz\" data-concept=\"ot-mobius\"></div>"
         },
         {
           "type": "raw",
@@ -393,13 +299,12 @@
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./enumerative-combinatorics.html#inclusion-exclusion\">Inclusion–exclusion (the $B_n$ specialization of Möbius inversion)</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
-          "type": "quiz",
-          "concept": "ot-mobius",
-          "html": "<div class=\"quiz\" data-concept=\"ot-mobius\"></div>"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -408,50 +313,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"completeness\">\n<h2>6. Complete lattices &amp; Knaster–Tarski</h2>\n<p>A lattice gives meets and joins of <em>pairs</em>; a <strong>complete lattice</strong> gives them for <em>arbitrary</em> subsets. Formally, every $S \\subseteq L$ has a meet $\\bigwedge S$ and a join $\\bigvee S$. Taking $S = L$ produces a global bottom $\\hat 0 = \\bigwedge L$ and top $\\hat 1 = \\bigvee L$, and taking $S = \\varnothing$ gives $\\bigvee \\varnothing = \\hat 0$, $\\bigwedge \\varnothing = \\hat 1$. Every finite lattice is complete; the powerset $(\\mathcal{P}(X), \\subseteq)$ and the lattice of subgroups of a group are infinite examples.</p>\n\n<h3>Knaster–Tarski</h3>\n<p>Completeness is exactly the hypothesis that turns \"monotone map\" into \"has a fixed point\" — with no continuity, no metric, no contraction.</p>\n<p style=\"text-align:center\"><strong>Knaster–Tarski theorem.</strong> Let $L$ be a complete lattice and $f : L \\to L$ monotone (order-preserving: $x \\le y \\Rightarrow f(x) \\le f(y)$). Then the set of fixed points of $f$ is itself a complete lattice. In particular $f$ has a <strong>least</strong> fixed point</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{lfp}(f) = \\bigwedge \\{ x \\in L : f(x) \\le x \\}$</p>\n<p>(the meet of all <em>pre-fixed points</em>) and, dually, a greatest fixed point $\\bigvee\\{x : x \\le f(x)\\}$.</p>\n<p>The proof is a two-line miracle: let $a = \\bigwedge\\{x : f(x) \\le x\\}$. For each such $x$, $a \\le x$ so $f(a) \\le f(x) \\le x$; taking the meet over all $x$ gives $f(a) \\le a$, so $a$ is a pre-fixed point. Then $f(a) \\le a$ gives $f(f(a)) \\le f(a)$, so $f(a)$ is also pre-fixed, whence $a \\le f(a)$. Antisymmetry forces $f(a) = a$.</p>\n\n<h3>Galois connections</h3>\n<p>The same machinery powers <strong>Galois connections</strong>: a pair of monotone maps $f : P \\to Q$, $g : Q \\to P$ with $f(p) \\le q \\iff p \\le g(q)$. The composites $g \\circ f$ and $f \\circ g$ are <em>closure</em> and <em>kernel</em> operators whose fixed points are the \"closed\" elements — the abstract skeleton behind Galois theory's field/group correspondence, and behind closure operators throughout algebra and logic.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> On the complete lattice $[0,1]$ (an interval, ordered as usual), the monotone map $f(x) = \\tfrac{1}{2}(x + x^2)$ has fixed points where $f(x)=x$, i.e. $x^2 = x$, so $x = 0$ or $x = 1$. The least fixed point is $0$ (iterating $f$ from $0$ stays at $0$); the greatest is $1$. Knaster–Tarski guarantees both without any limit argument, and Kleene's refinement says that for Scott-continuous $f$ the least fixed point is reached by iterating $f$ from $\\hat 0$.</div>\n\n<p>Iterate a monotone map on a finite chain lattice $\\{0,1,\\dots,m\\}$ below: starting from the bottom $\\hat 0$, the widget applies $f$ repeatedly and converges upward to the least fixed point, exactly as Knaster–Tarski (and Kleene) promise.</p>\n\n"
+          "html": "<section id=\"completeness\">\n<h2>6. Fixed points without limits</h2>\n<p>In a lattice any two elements have a join. So any finite number of elements has one: we take them in one after another. A <strong>complete lattice</strong> is a poset in which <em>every</em> set of elements has a join and a meet, also an infinite set and the empty set. It has a least element $0$ and a greatest element $1$.</p>\n<ul>\n<li>Each finite lattice is complete.</li>\n<li>All subsets of a set form a complete lattice, with $\\bigcup$ and $\\bigcap$.</li>\n<li>The interval $[0,1]$ is a complete lattice. The rational numbers in it are not: those with $x^2\\lt\\frac12$ have no least upper bound among them.</li>\n</ul>\n<p>A map $f$ from a poset to itself is <strong>monotone</strong> if $x\\le y$ implies $f(x)\\le f(y)$. An element with $f(x)=x$ is a <strong>fixed point</strong>. In the figure the poset is $0\\lt1\\lt\\dots\\lt5$, and you choose the map.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "order-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-completeness",
-            "svgId": "completeness-svg",
-            "outputId": "completeness-out",
-            "title": "Iterating to the least fixed point",
-            "hint": "a monotone map on a complete lattice; Kleene iteration from the bottom reaches the lfp",
-            "viewBox": "0 0 600 300",
-            "svgWidth": 600,
-            "svgHeight": 300,
-            "svgTitle": "Iterating a monotone map upward from the bottom of a finite chain lattice to its least fixed point (Knaster-Tarski)",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "completeness-m",
-                "outId": "completeness-m-lbl",
-                "label": "chain length $m$:",
-                "min": 4,
-                "max": 12,
-                "step": 1,
-                "init": 8
-              }
-            ],
-            "buttons": [
-              {
-                "id": "completeness-step",
-                "label": "step iteration"
-              },
-              {
-                "id": "completeness-reset",
-                "label": "reset to ⊥"
-              }
-            ],
-            "bodyScript": "  const svg=$('#completeness-svg'), out=$('#completeness-out');\n  const mSl=$('#completeness-m'), mL=$('#completeness-m-lbl'), stepBtn=$('#completeness-step'), resetBtn=$('#completeness-reset');\n  const W=600,H=300;\n  let m=+mSl.value;\n  // f clamps k into [a,b]; monotone (non-decreasing). Every k in [a,b] is a fixed\n  // point, so the fixed-point set is the interval [a,b] — itself a complete\n  // sublattice with least element a and greatest element b (Knaster-Tarski).\n  function bounds(mm){ return { a: Math.max(1, Math.floor(mm/3)), b: Math.min(mm-1, Math.ceil(2*mm/3)) }; }\n  function f(k){ const bb=bounds(m); return Math.max(bb.a, Math.min(bb.b, k)); }\n  let cur=0, history=[0], done=false;\n  function reset(){ m=+mSl.value; cur=0; history=[0]; done=false; }\n  function step(){ if(done) return; const nx=f(cur); if(nx===cur){ done=true; return; } cur=nx; history.push(cur); if(cur===f(cur)) done=true; }\n  function render(){\n    m=+mSl.value; mL.textContent='m = '+m;\n    if(history.some(h=>h>m)) reset();\n    svg.innerHTML='';\n    const bb=bounds(m), a=bb.a, b=bb.b;\n    const pad=60, span=W-2*pad; const y=150;\n    for(let k=0;k<=m;k++){ const x=pad+span*k/Math.max(m,1);\n      const isFixed=(k>=a && k<=b);\n      let stroke='var(--violet)', fill='var(--panel2)';\n      if(isFixed) stroke='var(--green)';\n      if(k===cur){ stroke='var(--yellow)'; fill='var(--panel)'; }\n      else if(history.includes(k)) stroke='var(--cyan)';\n      drawNode(svg,x,y,k,{r:15,fill,stroke,fontSize:12});\n      const fk=f(k), x2=pad+span*fk/Math.max(m,1);\n      if(fk!==k) drawArrow(svg,[x,y-18],[x2,y-18],{color:'var(--mute)',curve:18,markerId:'cmp-arr',width:1});\n    }\n    const xa=pad+span*a/Math.max(m,1), xb=pad+span*b/Math.max(m,1);\n    svg.appendChild(SVG('circle',{cx:xa,cy:y,r:22,fill:'none',stroke:'var(--green)','stroke-width':2.5}));\n    svg.appendChild(SVG('circle',{cx:xb,cy:y,r:22,fill:'none',stroke:'var(--green)','stroke-width':2.5,'stroke-dasharray':'4 3'}));\n    const cap=SVG('text',{x:20,y:28,'font-size':12,fill:'var(--mute)'}); cap.textContent='chain lattice {0,...,'+m+'}   arrows show f(k)   green = fixed points   solid ring = lfp, dashed = gfp'; svg.appendChild(cap);\n    const la=SVG('text',{x:xa,y:y+44,'text-anchor':'middle','font-size':12,fill:'var(--green)'}); la.textContent='lfp = '+a; svg.appendChild(la);\n    const lb=SVG('text',{x:xb,y:y+44,'text-anchor':'middle','font-size':12,fill:'var(--green)'}); lb.textContent='gfp = '+b; svg.appendChild(lb);\n    out.textContent =\n      'monotone map f on the complete lattice {0,...,'+m+'}:  f(k) = clamp(k, '+a+', '+b+')\\n'+\n      'iterating from the bottom 0:  '+history.join(' -> ')+(done?'  (stabilized at the lfp)':'  (press step)')+'\\n'+\n      'fixed points = the whole interval ['+a+', '+b+'] — a sublattice with least '+a+' (lfp, reached from the bottom) and greatest '+b+' (gfp, reached from the top '+m+')\\n'+\n      'Knaster-Tarski: monotonicity alone — no metric, no contraction — makes the fixed-point set a nonempty complete lattice.';\n  }\n  mSl.addEventListener('input',()=>{ reset(); render(); });\n  stepBtn.addEventListener('click',()=>{ step(); render(); });\n  resetBtn.addEventListener('click',()=>{ reset(); render(); });\n  reset(); render();"
+            "widgetId": "w-or-fixed",
+            "title": "Can a monotone map have no fixed point?",
+            "hint": "tap a cell to choose the value $f(x)$ in its column; the framed cells are those with $f(x)=x$",
+            "figure": "fixed"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-completeness"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Knaster and Tarski). Let $L$ be a complete lattice and $f$ a monotone map from $L$ to $L$. Then $f$ has a fixed point. There is even a least one, and a greatest one.</div>\n<p><strong>Proof.</strong> Let $D$ be the set of all $x$ with $f(x)\\le x$. We take the meet $a$ of all elements of $D$. For each $x$ in $D$ we have $a\\le x$, so $f(a)\\le f(x)\\le x$. So $f(a)$ is below all elements of $D$, and therefore $f(a)\\le a$. Now we apply $f$ and get $f(f(a))\\le f(a)$. So $f(a)$ is in $D$ too, and $a\\le f(a)$. Together $f(a)=a$. Each fixed point is in $D$, so $a$ is the least one. For the greatest one we turn everything upside down. $\\square$</p>\n<p>Notice what we did not need: no distance, no limit, no continuous map. Compare this with the <a href=\"./fixed-point-theorems.html#banach\">fixed-point theorem of Banach</a>, where a distance must shrink.</p>\n<h3>An application</h3>\n<p>Let $f:A\\to B$ and $g:B\\to A$ be two maps that are injective: different elements have different images. Then there is a bijection between $A$ and $B$. This is the theorem of Cantor, Schröder and Bernstein, and it follows from a fixed point. For a subset $S$ of $A$ let</p>\n<p style=\"text-align:center\">$\\displaystyle h(S)=A\\setminus g\\bigl(B\\setminus f(S)\\bigr).$</p>\n<p>If $S$ grows, then $f(S)$ grows, $B\\setminus f(S)$ shrinks, and so $h(S)$ grows. So $h$ is monotone, and there is an $S$ with $h(S)=S$. This says that $A\\setminus S$ is exactly the image of $B\\setminus f(S)$ under $g$. So we use $f$ on $S$, and we go back along $g$ on $A\\setminus S$. Together this is a bijection.</p>\n<h3>Two maps that belong together</h3>\n<p>Let $P$ and $Q$ be posets. Two monotone maps $f:P\\to Q$ and $g:Q\\to P$ form a <strong>Galois connection</strong> if</p>\n<p style=\"text-align:center\">$\\displaystyle f(p)\\le q\\quad\\text{exactly if}\\quad p\\le g(q).$</p>\n<p>For example, for integers $2m\\le n$ holds exactly if $m\\le\\lfloor\\frac n2\\rfloor$. So “multiply by $2$” and “halve and round down” belong together. Each of the two maps determines the other one. In <a href=\"./category-theory.html#adj\">category theory</a> this is a first example of adjoint functors.</p>"
         },
         {
           "type": "raw",
@@ -464,7 +348,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -473,7 +361,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Order theory is the connective tissue of mathematics: wherever something is \"built up\" — sets by inclusion, integers by divisibility, propositions by entailment, types by subtyping, opens by containment — a poset is lurking, and meets/joins/fixed points become the load-bearing operations. The frontier is less about open problems than about reach: lattice theory underwrites the semantics of programming languages (domains and denotational fixed points), the algebraic side of logic (Heyting and Boolean algebras), and the formal-concept analysis of data, while the duality theorems (Birkhoff, Stone, Priestley) keep revealing that \"spaces\" and \"lattices\" are two views of one object.</p>\n\n<ul>\n<li><a href=\"./naive-set-theory.html#sets\">Naive set theory — sets, functions &amp; relations</a> — a partial order is just a binary relation with three axioms; the powerset under inclusion is the prototype lattice.</li>\n<li><a href=\"./extremal-combinatorics.html#sperner\">Extremal combinatorics — Sperner &amp; LYM</a> — the extremal-set proof of the Boolean-lattice antichain bound, the engine behind §4.</li>\n<li><a href=\"./enumerative-combinatorics.html#inclusion-exclusion\">Enumerative combinatorics — inclusion–exclusion</a> — the special case of Möbius inversion on the Boolean lattice, with its alternating signs.</li>\n<li><a href=\"./category-theory.html#adj\">Category theory — Yoneda, limits &amp; adjunctions</a> — a poset is a thin category, meet and join are products and coproducts, and Galois connections are adjoint functors in miniature.</li>\n<li><a href=\"./fixed-point-theorems.html#banach\">Fixed-point theorems — Banach contraction</a> — the metric counterpart of Knaster–Tarski: a contraction gives a <em>unique</em> fixed point reached by iteration, where the order-theoretic theorem needs only monotonicity but gives a whole lattice of fixed points.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<p>We used only three simple rules, and we got bounds for families of sets, a way to undo sums, and fixed points. Some ways to continue:</p>\n<ul>\n<li><a href=\"./extremal-combinatorics.html#sperner\">Extremal combinatorics</a> asks for largest families of sets under many other conditions.</li>\n<li><a href=\"./enumerative-combinatorics.html#inclusion-exclusion\">Enumerative combinatorics</a> counts with inclusion and exclusion.</li>\n<li><a href=\"./heyting-algebras-toposes.html\">Heyting algebras</a> are distributive lattices in which one can do logic.</li>\n<li><a href=\"./matroid-theory.html#axioms\">Matroid theory</a> studies independence, and there the closed sets form a lattice.</li>\n<li><a href=\"./category-theory.html#adj\">Category theory</a> contains posets as a special case: there is at most one arrow from one element to another one.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

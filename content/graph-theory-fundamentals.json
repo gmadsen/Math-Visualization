@@ -1,57 +1,68 @@
 {
   "topic": "graph-theory-fundamentals",
   "title": "Graph theory fundamentals",
-  "hero": "<section class=\"hero\">\n  <h1>Graph theory fundamentals</h1>\n  <p class=\"sub\">The whole language of networks — degrees, trees, tours, planar drawings, colorings, and matchings — built from one idea: a set of dots and a symmetric relation saying which pairs are joined.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Graph theory fundamentals</h1>\n  <p class=\"sub\">A graph is a set of points, and some pairs of them are joined. That is all. But roads, friendships, timetables and molecules can be described in this way. In this chapter we ask simple questions about graphs. Some have a beautiful answer that one can check at a glance, and for others nobody knows a fast method.</p>\n</section>",
   "sections": [
     {
       "id": "basics",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"basics\">\n<h2>1. Graphs, degrees &amp; the handshake lemma</h2>\n<p>A <strong>(simple, undirected) graph</strong> is a pair $G=(V,E)$: a finite set $V$ of <em>vertices</em> and a set $E$ of <em>edges</em>, each edge an unordered pair $\\{u,v\\}$ of distinct vertices. Equivalently $E$ is a <a href=\"./naive-set-theory.html#sets\">symmetric, irreflexive relation</a> on $V$ — adjacency. We write $u\\sim v$ when $\\{u,v\\}\\in E$. The number of vertices $n=|V|$ is the <em>order</em>; $m=|E|$ is the <em>size</em>.</p>\n<p>The <strong>degree</strong> $\\deg(v)$ is the number of edges meeting $v$. The richest graph on $n$ vertices is the <strong>complete graph</strong> $K_n$, with every pair joined: $\\binom{n}{2}=\\tfrac{n(n-1)}2$ edges and every vertex of degree $n-1$.</p>\n\n<h3>The handshake lemma</h3>\n<p>Sum the degrees over all vertices. Each edge $\\{u,v\\}$ is counted exactly twice — once at $u$, once at $v$ — so</p>\n<p style=\"text-align:center\">$\\displaystyle\\sum_{v\\in V}\\deg(v)=2\\,|E|.$</p>\n<p>The right side is even, so the left side is too. Splitting the sum by parity, the even-degree vertices contribute an even total, hence the <em>odd</em>-degree vertices must also contribute an even total — which forces their <strong>count</strong> to be even. This is the handshake lemma: <strong>in any graph the number of vertices of odd degree is even.</strong> (At a party, the number of people who shook hands an odd number of times is even.)</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> Can a graph have degree sequence $(3,3,3,3,3)$? The degrees sum to $15$, which is odd — but $\\sum_v\\deg(v)=2|E|$ must be even. So no such graph exists: five vertices each of odd degree $3$ would be five odd-degree vertices, an odd count, contradicting the lemma. By contrast $(3,3,2,2,2)$ sums to $12=2\\cdot 6$, so it can (and does) describe a $6$-edge graph.</div>\n\n<p>Build a graph below: each new random edge bumps two degrees and the running total $\\sum\\deg$ stays locked at exactly $2|E|$.</p>\n\n"
+          "html": "<section id=\"basics\">\n<h2>1. Points and lines</h2>\n<p>A <strong>graph</strong> $G=(V,E)$ has a finite set $V$ of <strong>vertices</strong> and a set $E$ of <strong>edges</strong>. An edge is a pair $\\{u,v\\}$ of two different vertices. We say that $u$ and $v$ are <strong>joined</strong>, or that they are <strong>neighbours</strong>. The order of the two does not matter, and no pair is joined twice.</p>\n<p>These graphs come up again and again:</p>\n<ul>\n<li>In the <strong>complete graph</strong> $K_n$ all pairs of its $n$ vertices are joined. It has $\\frac{n(n-1)}2$ edges.</li>\n<li>The <strong>cycle</strong> $C_n$ with $n\\ge3$ has its vertices in a circle, and each one is joined to the next.</li>\n<li>In the <strong>complete bipartite graph</strong> $K_{m,n}$ there are two groups with $m$ and $n$ vertices. Each vertex of one group is joined to each vertex of the other group, and there are no other edges.</li>\n</ul>\n<p>The <strong>degree</strong> $\\deg(v)$ of a vertex is the number of its neighbours. What can the degrees of a graph be? Try it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "network-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-hand",
-            "svgId": "hand-svg",
-            "outputId": "hand-out",
-            "title": "Handshake counter",
-            "hint": "add edges — the degree sum tracks 2|E| exactly",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "A growing graph illustrating the handshake lemma",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "hand-n",
-                "outId": "hand-n-lbl",
-                "label": "number of vertices $n$:",
-                "min": 3,
-                "max": 9,
-                "step": 1,
-                "init": 6
-              }
-            ],
-            "buttons": [
-              {
-                "id": "hand-add",
-                "label": "add random edge"
-              },
-              {
-                "id": "hand-clear",
-                "label": "clear edges"
-              }
-            ],
-            "bodyScript": "  const svg=$('#hand-svg'), out=$('#hand-out');\n  const nSl=$('#hand-n'), nL=$('#hand-n-lbl'), add=$('#hand-add'), clr=$('#hand-clear');\n  const W=640,H=320, cx=W/2, cy=H/2-6, R=120;\n  let n=+nSl.value, edges=[]; // edges as \"i-j\" with i<j\n  function key(i,j){ return i<j? i+'-'+j : j+'-'+i; }\n  function positions(){\n    const p=[];\n    for(let i=0;i<n;i++){ const a=-Math.PI/2 + 2*Math.PI*i/n; p.push([cx+R*Math.cos(a), cy+R*Math.sin(a)]); }\n    return p;\n  }\n  function maxEdges(){ return n*(n-1)/2; }\n  function addRandom(){\n    if(edges.length>=maxEdges()) return;\n    let tries=0;\n    while(tries++<400){\n      const i=Math.floor(Math.random()*n), j=Math.floor(Math.random()*n);\n      if(i===j) continue;\n      const k=key(i,j);\n      if(!edges.includes(k)){ edges.push(k); return; }\n    }\n  }\n  function render(){\n    nL.textContent='n = '+n;\n    const p=positions();\n    svg.innerHTML='';\n    const deg=new Array(n).fill(0);\n    for(const e of edges){ const [i,j]=e.split('-').map(Number); deg[i]++; deg[j]++; }\n    // edges\n    for(const e of edges){ const [i,j]=e.split('-').map(Number);\n      svg.appendChild(SVG('line',{x1:p[i][0],y1:p[i][1],x2:p[j][0],y2:p[j][1],stroke:'var(--cyan)','stroke-width':2,opacity:0.85})); }\n    // vertices\n    for(let i=0;i<n;i++){\n      const odd=deg[i]%2===1;\n      drawNode(svg,p[i][0],p[i][1], deg[i], {r:16, fill:'var(--panel2)', stroke: odd?'var(--pink)':'var(--green)'});\n    }\n    const sum=deg.reduce((a,b)=>a+b,0);\n    const odds=deg.filter(d=>d%2===1).length;\n    out.textContent =\n      'edges |E| = '+edges.length+'   (max for n='+n+' is '+maxEdges()+')\\n'+\n      'degree sum  Σ deg(v) = '+sum+'      2|E| = '+(2*edges.length)+'   '+(sum===2*edges.length?'✓ equal':'✗')+'\\n'+\n      'odd-degree vertices (pink): '+odds+'   →  always even '+(odds%2===0?'✓':'✗');\n  }\n  nSl.addEventListener('input',()=>{ n=+nSl.value; edges=[]; render(); });\n  add.addEventListener('click',()=>{ addRandom(); render(); });\n  clr.addEventListener('click',()=>{ edges=[]; render(); });\n  // seed a couple of edges so the readout is non-trivial on load\n  addRandom(); addRandom(); render();"
+            "widgetId": "w-gt-degrees",
+            "title": "Which degrees are possible?",
+            "hint": "each vertex shows its degree; orange: odd, blue: even",
+            "figure": "degrees"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-hand"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If we add up all degrees, each edge is counted twice, once at each end:</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{v\\in V}\\deg(v)=2\\,|E|.$</p>\n<div class=\"ok\"><strong>Handshake lemma.</strong> In each graph the number of vertices of odd degree is even.</div>\n<p><strong>Proof.</strong> The sum of all degrees is even. The even degrees do not change this. So the sum of the odd degrees is even, and therefore there is an even number of them. $\\square$</p>\n<p>The name comes from a party: the number of guests who shook hands an odd number of times is even.</p>\n<h3>When are two graphs the same?</h3>\n<p>We can draw one graph in many ways, and we can give its vertices other names. Two graphs are called <strong>isomorphic</strong> if we can rename the vertices of one of them such that exactly the same pairs are joined as in the other one. In the figure we look for such names.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "network-planes",
+          "params": {
+            "widgetId": "w-gt-same",
+            "title": "The same graph in another drawing?",
+            "hint": "an edge on the right is green if the same two numbers are joined on the left",
+            "figure": "same",
+            "controls": "<div class=\"row\" id=\"is-p\" role=\"group\" aria-label=\"The pair of drawings\"><span class=\"small\">pair</span><button type=\"button\" data-v=\"one\">first</button><button type=\"button\" data-v=\"two\">second</button><button type=\"button\" data-v=\"three\">third</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>To show that two graphs are isomorphic, we give the names. To show that they are <em>not</em>, it is not enough that we found no names. We need a property that does not depend on names and is different in the two graphs. The degrees are the first thing to compare. If they agree, we can count triangles, or ask whether the graph is in one part. For small graphs this often helps. A method that is fast for <em>all</em> graphs is not known.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "gtf-basics",
+          "html": "<div class=\"quiz\" data-concept=\"gtf-basics\"></div>"
         },
         {
           "type": "raw",
@@ -63,16 +74,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./graph-theory-fundamentals.html#trees\">Graph theory fundamentals</a> · Connectivity, trees &amp; spanning trees</div>\n    <div><a href=\"./graph-theory-fundamentals.html#matching\">Graph theory fundamentals</a> · Matchings &amp; Hall's theorem</div>\n    <div><a href=\"./ramsey-theory.html#pigeonhole\">Ramsey theory</a> · Pigeonhole &amp; $R(3,3)=6$</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "gtf-basics",
-          "html": "<div class=\"quiz\" data-concept=\"gtf-basics\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./graph-theory-fundamentals.html#trees\">Graph theory fundamentals</a> · Connectivity, trees &amp; spanning trees</div>\n    <div><a href=\"./graph-theory-fundamentals.html#matching\">Graph theory fundamentals</a> · Matchings &amp; Hall's theorem</div>\n    <div><a href=\"./ramsey-theory.html#pigeonhole\">Ramsey theory</a> · Pigeonhole &amp; $R(3,3)=6$</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -81,104 +95,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"trees\">\n<h2>2. Connectivity, trees &amp; spanning trees</h2>\n<p>A <strong>walk</strong> is a sequence of vertices each adjacent to the next; a <strong>path</strong> repeats no vertex. $G$ is <strong>connected</strong> if every pair of vertices is joined by a path; the maximal connected pieces are its <strong>components</strong>. Adding an edge can only merge components, never split them — so $k$ edges added to $n$ isolated vertices leave at least $n-k$ components.</p>\n<p>A <strong>cycle</strong> is a closed path of length $\\ge 3$. A connected, acyclic graph is a <strong>tree</strong>. Trees are the leanest connected graphs, and the following are all equivalent for a graph on $n$ vertices:</p>\n<ul>\n  <li>$G$ is a tree (connected and acyclic);</li>\n  <li>$G$ is connected with exactly $n-1$ edges;</li>\n  <li>$G$ is acyclic with exactly $n-1$ edges;</li>\n  <li>any two vertices are joined by a <em>unique</em> path.</li>\n</ul>\n<p>Uniqueness of paths is the defining flavor: a second path between two vertices would close a cycle. Removing any edge of a tree disconnects it; adding any edge creates exactly one cycle.</p>\n\n<h3>Spanning trees and Cayley's formula</h3>\n<p>A <strong>spanning tree</strong> of a connected $G$ is a subgraph that is a tree touching every vertex. Every connected graph has one — keep deleting an edge from any cycle until none remain. How many spanning trees does the complete graph have? <strong>Cayley's formula</strong> answers it:</p>\n<p style=\"text-align:center\">$\\#\\{\\text{labeled trees on } n \\text{ vertices}\\}=n^{\\,n-2}.$</p>\n<p>So $K_n$ has $n^{n-2}$ spanning trees. (Kirchhoff's matrix-tree theorem generalizes this to any graph via a Laplacian cofactor.)</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> For $n=4$ Cayley gives $4^{2}=16$ labeled trees, so $K_4$ has $16$ spanning trees: $4$ \"stars\" (one center joined to the other three) and $12$ \"paths\" (orderings of the $4$ labels up to reversal, $4!/2=12$). For $n=2$ the formula reads $2^{0}=1$ — a single edge — and for $n=3$, $3^{1}=3$ paths, matching the three ways to pick the middle vertex.</div>\n\n<p>Slide $n$ to read $n^{n-2}$ and sample a random labeled tree; watch how the component count drops as you grow a tree edge by edge.</p>\n\n"
+          "html": "<section id=\"trees\">\n<h2>2. Trees</h2>\n<p>A <strong>walk</strong> goes from vertex to vertex along edges. A <strong>path</strong> is a walk that visits no vertex twice. A graph is <strong>connected</strong> if there is a path between any two of its vertices. If it is not, it consists of several connected parts, which are called its <strong>components</strong>. A <strong>cycle</strong> in a graph is a walk of at least three edges that comes back to its beginning and visits no other vertex twice.</p>\n<p>Suppose that the edges are roads, and that we want to save money. Which roads can we close?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "network-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-tree",
-            "svgId": "tree-svg",
-            "outputId": "tree-out",
-            "title": "Cayley counter & random tree",
-            "hint": "sample a labeled tree on n vertices; n^(n-2) of them exist",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "A random labeled spanning tree on n vertices and the Cayley count",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "tree-n",
-                "outId": "tree-n-lbl",
-                "label": "vertices $n$:",
-                "min": 2,
-                "max": 9,
-                "step": 1,
-                "init": 5
-              }
-            ],
-            "buttons": [
-              {
-                "id": "tree-sample",
-                "label": "sample a random tree"
-              }
-            ],
-            "bodyScript": "  const svg=$('#tree-svg'), out=$('#tree-out');\n  const nSl=$('#tree-n'), nL=$('#tree-n-lbl'), sample=$('#tree-sample');\n  const W=640,H=320, cx=W/2, cy=H/2-6, R=120;\n  let n=+nSl.value, treeEdges=[];\n  // random Prüfer sequence -> labeled tree (uniform over all n^(n-2) trees)\n  function randomTree(){\n    if(n<2){ treeEdges=[]; return; }\n    if(n===2){ treeEdges=[[0,1]]; return; }\n    const L=n-2, seq=[];\n    for(let i=0;i<L;i++) seq.push(Math.floor(Math.random()*n));\n    const degree=new Array(n).fill(1);\n    for(const s of seq) degree[s]++;\n    const edges=[];\n    const seqCopy=[...seq];\n    for(const s of seqCopy){\n      // smallest leaf\n      let leaf=-1; for(let v=0;v<n;v++){ if(degree[v]===1){ leaf=v; break; } }\n      edges.push([leaf,s]); degree[leaf]--; degree[s]--;\n    }\n    // last edge: the two remaining degree-1 vertices\n    const rem=[]; for(let v=0;v<n;v++) if(degree[v]===1) rem.push(v);\n    edges.push([rem[0],rem[1]]);\n    treeEdges=edges;\n  }\n  function positions(){\n    const p=[];\n    for(let i=0;i<n;i++){ const a=-Math.PI/2 + 2*Math.PI*i/n; p.push([cx+R*Math.cos(a), cy+R*Math.sin(a)]); }\n    return p;\n  }\n  function fmt(x){ return x>=1e6 ? x.toExponential(3) : String(x); }\n  function render(){\n    nL.textContent='n = '+n;\n    const p=positions();\n    svg.innerHTML='';\n    // component count as the tree is grown edge-by-edge (here: full tree => 1 component)\n    for(const [i,j] of treeEdges)\n      svg.appendChild(SVG('line',{x1:p[i][0],y1:p[i][1],x2:p[j][0],y2:p[j][1],stroke:'var(--yellow)','stroke-width':2.2}));\n    for(let i=0;i<n;i++) drawNode(svg,p[i][0],p[i][1], i+1, {r:16, fill:'var(--panel2)', stroke:'var(--blue)'});\n    const cayley = n>=2 ? Math.pow(n,n-2) : 0;\n    const comps = n - treeEdges.length; // each tree edge reduces component count by 1 (acyclic)\n    out.textContent =\n      'n = '+n+'   labeled trees: n^(n-2) = '+n+'^'+(n-2)+' = '+fmt(cayley)+'\\n'+\n      'sampled tree edges: '+treeEdges.length+'   (a tree on n vertices has n-1 = '+(n-1)+' edges)\\n'+\n      'components after adding all '+treeEdges.length+' edges: '+comps+'   (connected ⇔ 1 component)';\n  }\n  nSl.addEventListener('input',()=>{ n=+nSl.value; randomTree(); render(); });\n  sample.addEventListener('click',()=>{ randomTree(); render(); });\n  randomTree(); render();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tree"
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-forest",
-            "svgId": "forest-svg",
-            "outputId": "forest-out",
-            "title": "Spanning forest: which edges close a cycle?",
-            "hint": "build any graph — click empty space to add a vertex, drag between two vertices to toggle an edge, click a vertex to delete it. Green edges form a spanning forest (a maximal acyclic subgraph, $n-c$ edges for $n$ vertices in $c$ components); each pink dashed edge closes a cycle. The graph is a forest exactly when no edge is pink — this is the graphic matroid, where independent sets are the forests and the rank is $n-c$.",
-            "svgTitle": "Editable graph with its spanning forest highlighted green and cycle-closing edges pink; rank = n - c.",
-            "viewBox": "0 0 640 380",
-            "svgWidth": 640,
-            "svgHeight": 380,
-            "nodeRadius": 15,
-            "pad": 24,
-            "initialNodes": [
-              [
-                200,
-                120
-              ],
-              [
-                140,
-                260
-              ],
-              [
-                285,
-                250
-              ],
-              [
-                365,
-                120
-              ],
-              [
-                470,
-                290
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                1
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                2,
-                0
-              ],
-              [
-                0,
-                3
-              ]
-            ],
-            "outputInitial": "a triangle + a pendant + an isolated vertex — one edge closes a cycle",
-            "bodyScript": "function draw(g){\n  while(G.firstChild)G.removeChild(G.firstChild);\n  var byId={}; g.nodes.forEach(function(n){byId[n.id]=n;});\n  var parent={}; g.nodes.forEach(function(n){parent[n.id]=n.id;});\n  function find(a){ while(parent[a]!==a){ parent[a]=parent[parent[a]]; a=parent[a]; } return a; }\n  var tree=[],cyc=[];\n  g.edges.forEach(function(e){ var ra=find(e.u),rb=find(e.v); if(ra!==rb){ parent[ra]=rb; tree.push(e); } else cyc.push(e); });\n  var roots={}; g.nodes.forEach(function(n){ roots[find(n.id)]=1; }); var c=0; for(var k in roots) c++;\n  g.edges.forEach(function(e){ var a=byId[e.u],b=byId[e.v]; if(!a||!b)return;\n    var isCyc=cyc.indexOf(e)>=0;\n    G.appendChild(SVG('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:isCyc?'var(--pink)':'var(--green)','stroke-width':isCyc?2:3,'stroke-dasharray':isCyc?'5 4':'none'})); });\n  g.nodes.forEach(function(nd){ G.appendChild(SVG('circle',{cx:nd.x,cy:nd.y,r:g.R,fill:'var(--cyan)',stroke:'var(--ink)','stroke-width':1.5})); });\n  if(g.n===0){ out.innerHTML='empty graph \\u2014 click empty space to add a vertex'; return; }\n  var rank=tree.length, forest=cyc.length===0;\n  out.innerHTML=g.n+' vertices \\u00b7 '+c+' component'+(c===1?'':'s')+' \\u00b7 spanning forest = <b style=\\\"color:var(--green)\\\">'+rank+'</b> edges (rank = n\\u2212c) \\u00b7 '+(forest?'<b style=\\\"color:var(--green)\\\">acyclic \\u2014 a forest</b>':('<b style=\\\"color:var(--pink)\\\">'+(cyc.length===1?'1 edge closes':cyc.length+' edges close')+' a cycle</b>'));\n}"
+            "widgetId": "w-gt-roads",
+            "title": "Which roads do we need?",
+            "hint": "yellow roads lie on a cycle",
+            "figure": "roads"
           }
         },
         {
@@ -186,12 +116,30 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-forest"
+          "type": "raw",
+          "html": "<p>An edge is called a <strong>bridge</strong> if the graph has more components without it. In the figure we see the rule:</p>\n<div class=\"ok\">An edge is a bridge exactly if it does not lie on a cycle.</div>\n<p><strong>Proof.</strong> If the edge from $u$ to $v$ lies on a cycle, then the rest of the cycle is another way from $u$ to $v$. If we can still go from $u$ to $v$ without the edge, then a path from $u$ to $v$ and this edge form a cycle. $\\square$</p>\n<p>A connected graph without cycles is called a <strong>tree</strong>. In a tree each edge is a bridge. So a tree is a connected graph from which nothing can be taken away.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For a graph with $n\\ge1$ vertices these statements are equivalent:\n<ul>\n<li>it is a tree;</li>\n<li>it is connected and has $n-1$ edges;</li>\n<li>it has no cycle and has $n-1$ edges;</li>\n<li>between any two vertices there is exactly one path.</li>\n</ul></div>\n<p>The reason for the number $n-1$: we begin with $n$ vertices without edges, so there are $n$ components. Now we put in the edges one after another. A new edge either joins two components into one, or it lies inside a component and closes a cycle. A tree has no cycle, so each edge makes the number of components smaller by $1$. At the end one component is left, so there were $n-1$ edges.</p>\n<p>Each connected graph contains a tree with all its vertices: as long as there is a cycle, take one of its edges away. Such a tree is called a <strong>spanning tree</strong>.</p>\n<h3>How many trees are there?</h3>\n<p>Let the vertices have the names $1,\\dots,n$ with $n\\ge2$. How many trees can we make? Heinz Prüfer found a way to write a tree as a row of $n-2$ numbers. As long as there are more than two vertices, we look at the vertices with only one neighbour and take the one with the smallest name. We write down the name of its <em>neighbour</em> and take the vertex away.</p>\n<p>For example, let $1$, $2$ and $4$ be joined to $3$, and let $4$ also be joined to $5$. First we take $1$ away and write $3$. Then we take $2$ away and write $3$. Now $3$ has only one neighbour, so we take $3$ away and write $4$. The row is $3,3,4$.</p>\n<p>One can also go back: each row of $n-2$ numbers from $1$ to $n$ belongs to exactly one tree. In the figure you choose the row and see the tree.</p>"
         },
         {
           "type": "raw",
           "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "network-planes",
+          "params": {
+            "widgetId": "w-gt-code",
+            "title": "A tree from three numbers",
+            "hint": "the numbers may be equal",
+            "figure": "code"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>There are $n$ possibilities for each of the $n-2$ places. This gives</p>\n<div class=\"ok\"><strong>Cayley’s formula.</strong> There are $n^{n-2}$ trees with the vertices $1,\\dots,n$.</div>\n<p>For $n=4$ these are $4^2=16$ trees: $4$ in which one vertex is joined to all others, and $12$ paths. For $n=10$ there are already $100$ million.</p>"
         },
         {
           "type": "raw",
@@ -204,11 +152,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./graph-theory-fundamentals.html#euler-hamilton\">Graph theory fundamentals</a> · Eulerian &amp; Hamiltonian</div>\n    <div><a href=\"./graph-theory-fundamentals.html#coloring\">Graph theory fundamentals</a> · Graph coloring</div>\n    <div><a href=\"./graph-theory-fundamentals.html#planarity\">Graph theory fundamentals</a> · Planarity &amp; Euler's formula</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -217,54 +173,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"euler-hamilton\">\n<h2>3. Eulerian &amp; Hamiltonian</h2>\n<p>Two famous traversal questions look superficially alike but have wildly different difficulty. An <strong>Eulerian circuit</strong> is a closed walk using <em>every edge exactly once</em>; a <strong>Hamiltonian cycle</strong> is a cycle visiting <em>every vertex exactly once</em>.</p>\n\n<h3>Euler's theorem (the easy one)</h3>\n<p>Euler settled the Königsberg bridges in 1736 with a parity argument. Every time a closed walk passes <em>through</em> a vertex it uses two incident edges — one in, one out — so each vertex's edges must pair up:</p>\n<p style=\"text-align:center\"><strong>A connected graph has an Eulerian circuit $\\iff$ every vertex has even degree.</strong></p>\n<p>If exactly two vertices are odd, there is no circuit but there <em>is</em> an open <strong>Eulerian trail</strong> starting at one odd vertex and ending at the other. More than two odd vertices: no Eulerian trail at all. This is a <em>local</em> condition — just read off the degree parities — so Eulerianness is decidable in linear time.</p>\n\n<h3>Hamiltonicity (the hard one)</h3>\n<p>There is no comparable local test. Deciding whether a graph has a Hamiltonian cycle is <strong>NP-complete</strong>. We have only <em>sufficient</em> conditions, e.g. <strong>Dirac's theorem</strong>: if $n\\ge 3$ and every vertex has degree $\\ge n/2$, then $G$ is Hamiltonian. The two notions are independent: a graph can be Eulerian but not Hamiltonian, or vice versa.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> The Königsberg multigraph has four landmasses of degrees $3,3,3,5$ — four odd vertices, so no Eulerian trail (Euler's negative answer). The complete graph $K_5$ has every vertex of even degree $4$, so it <em>is</em> Eulerian; it is also Hamiltonian (any cyclic order of the $5$ vertices works). But $K_{2,3}$ is Eulerian-free (its degree-$2$ side meets degree-$3$ vertices: degrees $3,3,2,2,2$ give two odd vertices, so it has a trail but no circuit) and not Hamiltonian (any cycle must alternate sides, impossible with unequal parts).</div>\n\n<p>Toggle edges of a small graph; the readout reports the degree-parity test for Eulerianness and brute-checks for a Hamiltonian cycle.</p>\n\n"
+          "html": "<section id=\"euler-hamilton\">\n<h2>3. Round trips</h2>\n<p>In 1736 Leonhard Euler wrote about a question from the city of Königsberg. The city had seven bridges. Was there a walk that crosses each bridge exactly once? Here is a question of the same kind. Can we draw this house without lifting the pencil and without drawing a line twice?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "network-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-euler",
-            "svgId": "euler-svg",
-            "outputId": "euler-out",
-            "title": "Eulerian / Hamiltonian tester",
-            "hint": "click edges on/off — even-degree ⇒ Eulerian; Hamiltonicity is brute-checked",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "Toggle edges and test Eulerian and Hamiltonian properties",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "euler-n",
-                "outId": "euler-n-lbl",
-                "label": "vertices $n$:",
-                "min": 4,
-                "max": 7,
-                "step": 1,
-                "init": 5
-              }
-            ],
-            "buttons": [
-              {
-                "id": "euler-cycle",
-                "label": "cycle preset"
-              },
-              {
-                "id": "euler-complete",
-                "label": "complete preset"
-              },
-              {
-                "id": "euler-clear",
-                "label": "clear"
-              }
-            ],
-            "bodyScript": "  const svg=$('#euler-svg'), out=$('#euler-out');\n  const nSl=$('#euler-n'), nL=$('#euler-n-lbl');\n  const presetC=$('#euler-cycle'), presetK=$('#euler-complete'), clr=$('#euler-clear');\n  const W=640,H=320, cx=W/2, cy=H/2-6, R=120;\n  let n=+nSl.value, adj=[];\n  function reset(){ adj=Array.from({length:n},()=>new Array(n).fill(0)); }\n  function toggle(i,j){ if(i===j) return; adj[i][j]=adj[j][i]=adj[i][j]?0:1; }\n  function cyclePreset(){ reset(); for(let i=0;i<n;i++){ const j=(i+1)%n; adj[i][j]=adj[j][i]=1; } }\n  function completePreset(){ reset(); for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ adj[i][j]=adj[j][i]=1; } }\n  function positions(){ const p=[]; for(let i=0;i<n;i++){ const a=-Math.PI/2 + 2*Math.PI*i/n; p.push([cx+R*Math.cos(a), cy+R*Math.sin(a)]); } return p; }\n  function degrees(){ return adj.map(row=>row.reduce((a,b)=>a+b,0)); }\n  function edgeCount(){ let m=0; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) m+=adj[i][j]; return m; }\n  function connectedOnUsed(){ // connected ignoring isolated vertices\n    const used=[]; for(let i=0;i<n;i++) if(degrees()[i]>0) used.push(i);\n    if(used.length===0) return false;\n    const seen=new Set([used[0]]), stack=[used[0]];\n    while(stack.length){ const v=stack.pop(); for(let w=0;w<n;w++) if(adj[v][w] && !seen.has(w)){ seen.add(w); stack.push(w); } }\n    return used.every(v=>seen.has(v));\n  }\n  function hamiltonian(){ // brute force over permutations fixing vertex 0\n    if(edgeCount()<n) return false;\n    const rest=[]; for(let i=1;i<n;i++) rest.push(i);\n    let found=false;\n    function perm(arr,k){\n      if(found) return;\n      if(k===arr.length){\n        const cyc=[0,...arr];\n        for(let i=0;i<cyc.length;i++){ const a=cyc[i], b=cyc[(i+1)%cyc.length]; if(!adj[a][b]) return; }\n        found=true; return;\n      }\n      for(let i=k;i<arr.length;i++){ [arr[k],arr[i]]=[arr[i],arr[k]]; perm(arr,k+1); [arr[k],arr[i]]=[arr[i],arr[k]]; }\n    }\n    perm(rest,0); return found;\n  }\n  function render(){\n    nL.textContent='n = '+n;\n    const p=positions();\n    svg.innerHTML='';\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) if(adj[i][j])\n      svg.appendChild(SVG('line',{x1:p[i][0],y1:p[i][1],x2:p[j][0],y2:p[j][1],stroke:'var(--cyan)','stroke-width':2,opacity:0.85}));\n    // clickable midpoint pads for every possible edge\n    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){\n      const mx=(p[i][0]+p[j][0])/2, my=(p[i][1]+p[j][1])/2;\n      const pad=SVG('circle',{cx:mx,cy:my,r:7,fill: adj[i][j]?'var(--yellow)':'transparent',\n        stroke:'var(--line)','stroke-width':1, style:'cursor:pointer', 'data-i':i, 'data-j':j});\n      svg.appendChild(pad);\n    }\n    const deg=degrees();\n    for(let i=0;i<n;i++){ const odd=deg[i]%2===1; drawNode(svg,p[i][0],p[i][1], deg[i], {r:16, fill:'var(--panel2)', stroke: odd?'var(--pink)':'var(--green)'}); }\n    const odds=deg.filter(d=>d%2===1).length;\n    const conn=connectedOnUsed();\n    let euler;\n    if(!conn) euler='no (graph on its edges is disconnected)';\n    else if(odds===0) euler='YES — Eulerian circuit (all degrees even)';\n    else if(odds===2) euler='trail only (exactly 2 odd vertices), no circuit';\n    else euler='no ('+odds+' odd-degree vertices)';\n    const ham=hamiltonian();\n    out.textContent =\n      'click a small dot on an edge slot to toggle that edge.\\n'+\n      'degrees: ['+deg.join(', ')+']   odd-degree count: '+odds+'\\n'+\n      'Eulerian: '+euler+'\\n'+\n      'Hamiltonian cycle exists? '+(ham?'YES ✓':'no')+'   (brute-forced — NP-complete in general)';\n  }\n  svg.addEventListener('click',e=>{\n    const t=e.target;\n    if(t && t.hasAttribute && t.hasAttribute('data-i')){ toggle(+t.getAttribute('data-i'), +t.getAttribute('data-j')); render(); }\n  });\n  nSl.addEventListener('input',()=>{ n=+nSl.value; cyclePreset(); render(); });\n  presetC.addEventListener('click',()=>{ cyclePreset(); render(); });\n  presetK.addEventListener('click',()=>{ completePreset(); render(); });\n  clr.addEventListener('click',()=>{ reset(); render(); });\n  cyclePreset(); render();"
+            "widgetId": "w-gt-walk",
+            "title": "Draw the house in one go",
+            "hint": "tap the corners one after another",
+            "figure": "walk",
+            "controls": "<div class=\"row\" id=\"wk-b\" role=\"group\" aria-label=\"Change the walk\"><button type=\"button\" data-v=\"b\">one step back</button><button type=\"button\" data-v=\"r\">start again</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-euler"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A walk that uses each edge exactly once and comes back to its beginning is called an <strong>Euler circuit</strong>. If it need not come back, we call it an <strong>Euler trail</strong>.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Euler). A connected graph has an Euler circuit exactly if all its degrees are even. It has an Euler trail with two different ends if and only if exactly two vertices have an odd degree.</div>\n<p><strong>Proof.</strong> Whenever the circuit passes through a vertex, it uses two edges there. So all degrees are even. Now let all degrees be even. We begin somewhere and walk as long as there is a free edge. We can get stuck only at the beginning: at any other vertex we have used an odd number of edges when we arrive, so one more is free. If some edges are left, then one of them begins at a vertex of our walk, because the graph is connected. There we make a second round through edges that are still free, and we put it into the first one. We go on until no edge is left.</p>\n<p>If exactly two vertices $u$ and $v$ have an odd degree, we add a new vertex and join it to $u$ and $v$. Now all degrees are even, and there is a circuit. We take the new vertex away again, and a trail from $u$ to $v$ is left. In the other direction, a trail from $u$ to $v$ uses an odd number of edges at $u$ and at $v$, and an even number at all other vertices. $\\square$</p>\n<p>In Königsberg there were four pieces of land with $3$, $3$, $3$ and $5$ bridges. So there was no such walk. (There two pieces of land can be joined by several bridges. The proof is the same.)</p>\n<h3>All vertices instead of all edges</h3>\n<p>A <strong>Hamilton cycle</strong> is a cycle that contains all vertices. This sounds similar, but it is a different question. In $K_4$ there is a Hamilton cycle and no Euler circuit, because all degrees are $3$. Two triangles with one common vertex have an Euler circuit and no Hamilton cycle, since we would have to pass through the common vertex twice.</p>\n<p>And it is much harder. Nobody knows a simple rule like the one of Euler. The question whether a graph has a Hamilton cycle is <a href=\"./complexity-theory.html#np-complete\">NP-complete</a>: a fast method for all graphs would give fast methods for thousands of other problems, and most people believe that there is none. But some conditions are sufficient:</p>\n<div class=\"ok\"><strong>Theorem</strong> (Dirac 1952). If a graph has $n\\ge3$ vertices and each degree is at least $\\frac n2$, then it has a Hamilton cycle.</div>\n<p>The condition is not necessary. A long cycle has only degrees $2$, and it is its own Hamilton cycle.</p>"
         },
         {
           "type": "raw",
@@ -277,7 +209,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -286,54 +222,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"planarity\">\n<h2>4. Planarity &amp; Euler's formula</h2>\n<p>A graph is <strong>planar</strong> if it can be drawn in the plane with no edges crossing. Such a drawing carves the plane into <strong>faces</strong> (regions), counting the unbounded outer region as one face. Euler discovered that for any connected plane graph the alternating count is invariant:</p>\n<p style=\"text-align:center\">$V - E + F = 2.$</p>\n<p>This is Euler's polyhedron formula in disguise (cube: $8-12+6=2$). The proof is induction on edges: a tree has $F=1$ and $E=V-1$, giving $V-(V-1)+1=2$; each added edge either closes a new face ($F{+}1$) or links a new vertex ($V{+}1$), and both moves preserve $V-E+F$.</p>\n\n<h3>The edge bound and forbidden minors</h3>\n<p>Euler's formula caps how dense a planar graph can be. In a simple planar graph with $V\\ge 3$, every face is bounded by at least $3$ edges and every edge borders $2$ faces, so $3F\\le 2E$. Substituting into $F=2-V+E$ gives the workhorse corollary:</p>\n<p style=\"text-align:center\">$E \\le 3V-6\\qquad\\text{(and } E\\le 2V-4 \\text{ if triangle-free).}$</p>\n<p>Violating the bound certifies non-planarity. The complete characterization is <strong>Kuratowski–Wagner</strong>: a graph is planar iff it contains no <strong>$K_5$</strong> and no <strong>$K_{3,3}$</strong> as a minor (equivalently no subdivision of either).</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> $K_5$: $V=5$, $E=\\binom 52=10$, and $3V-6=9\\lt 10$ — the bound fails, so $K_5$ is non-planar. $K_{3,3}$: it is triangle-free (bipartite) with $V=6$, $E=9$, and the sharper $2V-4=8\\lt 9$ — non-planar too. Both are minimal obstructions: delete any edge of either and the result becomes planar. The octahedron ($V=6$, $E=12$, $F=8$) sits right at $E=3V-6=12$ — a maximal planar (triangulated) graph.</div>\n\n<p>Add edges to the circle layout and watch the Euler face count $F=E-V+2$ and the density bound $E\\le 3V-6$; once $E$ exceeds it the graph cannot be planar. Vertices in convex position cap at $E=2V-3$, so the bound itself is reached only with interior vertices — like the octahedron.</p>\n\n"
+          "html": "<section id=\"planarity\">\n<h2>4. Drawings without crossings</h2>\n<p>A graph is <strong>planar</strong> if it can be drawn in the plane such that edges meet only at their common vertices. The first drawing that we make may have crossings although there is a better one. In the figure the edges are straight lines. This is no restriction: if a planar graph can be drawn with curves, then it can also be drawn with straight lines. (This theorem is often called after Fáry.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "network-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-planar",
-            "svgId": "planar-svg",
-            "outputId": "planar-out",
-            "title": "Euler's formula checker",
-            "hint": "add edges; V−E+F=2 holds, and E≤3V−6 flags density",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "Euler's formula and the planar edge bound as edges are added",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "planar-n",
-                "outId": "planar-n-lbl",
-                "label": "vertices $V$:",
-                "min": 4,
-                "max": 8,
-                "step": 1,
-                "init": 6
-              }
-            ],
-            "buttons": [
-              {
-                "id": "planar-add",
-                "label": "add an edge"
-              },
-              {
-                "id": "planar-tri",
-                "label": "fan-triangulate"
-              },
-              {
-                "id": "planar-clear",
-                "label": "clear to spanning tree"
-              }
-            ],
-            "bodyScript": "  const svg=$('#planar-svg'), out=$('#planar-out');\n  const nSl=$('#planar-n'), nL=$('#planar-n-lbl');\n  const add=$('#planar-add'), tri=$('#planar-tri'), clr=$('#planar-clear');\n  const W=640,H=320, cx=W/2, cy=H/2-6, R=118;\n  let V=+nSl.value, edges=[];\n  function key(i,j){ return i<j? i+'-'+j : j+'-'+i; }\n  function positions(){ const p=[]; for(let i=0;i<V;i++){ const a=-Math.PI/2 + 2*Math.PI*i/V; p.push([cx+R*Math.cos(a), cy+R*Math.sin(a)]); } return p; }\n  function spanningTree(){ edges=[]; for(let i=1;i<V;i++) edges.push(key(0,i)); } // star: V-1 edges\n  function addOne(){\n    for(let i=0;i<V;i++) for(let j=i+1;j<V;j++){ const k=key(i,j); if(!edges.includes(k)){ edges.push(k); return true; } }\n    return false;\n  }\n  function triangulate(){ // outer cycle + fan from v0 = 2V−3 edges (the max for vertices in convex position)\n    edges=[];\n    for(let i=0;i<V;i++) edges.push(key(i,(i+1)%V)); // outer cycle\n    for(let i=2;i<V-1;i++) edges.push(key(0,i));     // fan from vertex 0 across the polygon\n  }\n  function render(){\n    nL.textContent='V = '+V;\n    const p=positions();\n    svg.innerHTML='';\n    for(const e of edges){ const [i,j]=e.split('-').map(Number);\n      svg.appendChild(SVG('line',{x1:p[i][0],y1:p[i][1],x2:p[j][0],y2:p[j][1],stroke:'var(--cyan)','stroke-width':1.8,opacity:0.85})); }\n    for(let i=0;i<V;i++) drawNode(svg,p[i][0],p[i][1], i+1, {r:14, fill:'var(--panel2)', stroke:'var(--violet)'});\n    const E=edges.length;\n    const bound=3*V-6;\n    const planarOK = E<=bound;\n    const F=E - V + 2;  // Euler: face count of a CONNECTED planar embedding\n    out.textContent = planarOK\n      ? ('V = '+V+'   E = '+E+'   (E ≤ 3V−6 = '+bound+', within the planar limit)\\n'+\n         'Euler then fixes the faces: F = E − V + 2 = '+F+'  (connected planar drawing)\\n'+\n         'fan-triangulating the circle reaches E = 2V−3 = '+(2*V-3)+' — the most for vertices in convex position; the 3V−6 bound (e.g. the octahedron) needs interior vertices')\n      : ('V = '+V+'   E = '+E+'\\n'+\n         'E > 3V−6 = '+bound+'  ⇒  NOT planar (every drawing crosses; contains a K5 or K3,3 minor)\\n'+\n         'Euler\\x27s V − E + F = 2 holds only for planar graphs — no consistent face count here');\n  }\n  nSl.addEventListener('input',()=>{ V=+nSl.value; spanningTree(); render(); });\n  add.addEventListener('click',()=>{ addOne(); render(); });\n  tri.addEventListener('click',()=>{ triangulate(); render(); });\n  clr.addEventListener('click',()=>{ spanningTree(); render(); });\n  spanningTree(); render();"
+            "widgetId": "w-gt-crossing",
+            "title": "Can we avoid the crossings?",
+            "hint": "move the vertices; pink edges meet another edge where they should not",
+            "figure": "crossing",
+            "controls": "<div class=\"row\" id=\"pl-g\" role=\"group\" aria-label=\"The graph\"><span class=\"small\">graph</span><button type=\"button\" data-v=\"cube\">cube</button><button type=\"button\" data-v=\"three\">two groups of three</button><button type=\"button\" data-v=\"five\">five vertices</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-planar"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A drawing without crossings cuts the plane into <strong>regions</strong>. The part outside is a region too. Let $V$, $E$ and $F$ now be the <em>numbers</em> of vertices, edges and regions.</p>\n<div class=\"ok\"><strong>Euler’s formula.</strong> If a connected graph is drawn without crossings, then $V-E+F=2$.</div>\n<p><strong>Proof.</strong> Draw only a spanning tree first. It has $V-1$ edges and encloses nothing, so there is one region, and $V-(V-1)+1=2$. Now put in the other edges one after another. Each of them closes a cycle and cuts one region into two. So $E$ and $F$ both grow by $1$, and $V-E+F$ stays the same. $\\square$</p>\n<p>So all drawings of a planar graph have the same number of regions. The formula also tells us that a planar graph cannot have too many edges.</p>\n<div class=\"ok\">A planar graph with $V\\ge3$ vertices has at most $3V-6$ edges. If it has no triangle, it has at most $2V-4$ edges.</div>\n<p><strong>Proof.</strong> We may assume that the graph is connected, since otherwise we could add edges between its components without making a triangle. If there are only two edges, then $V=3$, and both statements are right. Otherwise we walk round each region and count the edges that we pass. There are at least $3$ for each region, and at least $4$ if there is no triangle. Each edge is passed twice in total. So $3F\\le2E$. We put $F=2-V+E$ into this and get $E\\le3V-6$. In the same way $4F\\le2E$ gives $E\\le2V-4$. $\\square$</p>\n<p>$K_5$ has $10$ edges, but $3\\cdot5-6=9$. So $K_5$ is not planar. $K_{3,3}$ has no triangle and $9$ edges, but $2\\cdot6-4=8$. So it is not planar either. These two graphs are the reason in all other cases too. To <strong>subdivide</strong> an edge means to put new vertices on it.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Kuratowski 1930). A graph is planar exactly if no part of it is $K_5$ or $K_{3,3}$, or arises from one of them by subdividing edges.</div>\n<p>That a graph obeys $E\\le3V-6$ does not prove that it is planar: $K_{3,3}$ has $9\\le12$ edges.</p>"
         },
         {
           "type": "raw",
@@ -346,11 +258,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#euler\">Polytopes and Ehrhart theory</a> · Faces &amp; the Euler relation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./discrete-geometry.html#incidences\">Discrete geometry</a> · The Szemerédi–Trotter theorem</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#euler\">Polytopes and Ehrhart theory</a> · Faces &amp; the Euler relation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -359,69 +279,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"coloring\">\n<h2>5. Graph coloring</h2>\n<p>A <strong>proper $k$-coloring</strong> assigns one of $k$ colors to each vertex so that adjacent vertices differ. The <strong>chromatic number</strong> $\\chi(G)$ is the smallest such $k$. Coloring models conflict-free scheduling: vertices are tasks, edges are conflicts, colors are time slots. Bipartite graphs are exactly the $2$-colorable ones (no odd cycle); $\\chi(K_n)=n$; $\\chi(C_n)=2$ for even $n$ and $3$ for odd $n$.</p>\n\n<h3>Greedy and Brooks</h3>\n<p>Color vertices one at a time in some order, always picking the smallest color not yet used by an already-colored neighbor. A vertex has at most $\\Delta$ neighbors, so some color in $\\{1,\\dots,\\Delta+1\\}$ is always free:</p>\n<p style=\"text-align:center\">$\\chi(G)\\le \\Delta+1.$</p>\n<p>The order matters — a clever order can do far better than a bad one, though finding the optimum is NP-hard. <strong>Brooks' theorem</strong> sharpens the greedy bound: a connected graph has $\\chi(G)\\le\\Delta$ <em>unless</em> it is a complete graph (then $\\chi=\\Delta+1=n$) or an odd cycle (then $\\chi=3=\\Delta+1$). Those two families are the only ones needing the extra color.</p>\n\n<h3>Planar graphs</h3>\n<p>Planar graphs are special: the <strong>Five Color Theorem</strong> has a clean discharging/recoloring proof, while the <strong>Four Color Theorem</strong> (Appel–Haken, 1976) — that four colors always suffice — is the deep result, proved by reducing to thousands of computer-checked configurations.</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> The $5$-cycle $C_5$ has $\\Delta=2$, so greedy promises $\\chi\\le 3$. It is an odd cycle, so it is not bipartite ($\\chi\\ne 2$) and indeed $\\chi(C_5)=3$ — a Brooks exception. The Petersen graph has $\\Delta=3$ but is neither complete nor an odd cycle, so Brooks gives $\\chi\\le 3$, and in fact $\\chi=3$. Meanwhile $K_4$ (which is planar) needs all $4$ colors, saturating the Four Color bound.</p></div>\n\n<p>Pick a graph and a vertex order, then run <a href=\"./matroid-theory.html#greedy\" data-auto-inline-link=\"1\" data-concept-id=\"matroid-greedy\" data-blurb=\"Sort elements by decreasing weight and greedily add each if independence holds. Rado–Edmonds: a hereditary family is a matroid iff this greedy algorithm produces a maximum-weight independent set for every weight function.\">the greedy algorithm</a> and read off the colors used against the $\\Delta+1$ ceiling.</p>\n\n"
+          "html": "<section id=\"coloring\">\n<h2>5. Colours</h2>\n<p>Some exams have to be planned. Two exams must not be at the same time if a student has to take both. How many times do we need? We make a vertex for each exam and join two of them if they must not be at the same time. Then we give each vertex a time, or, as one says, a <strong>colour</strong>.</p>\n<p>A <strong>colouring</strong> of a graph gives a colour to each vertex such that neighbours have different colours. The smallest possible number of colours is the <strong>chromatic number</strong> $\\chi(G)$.</p>\n<ul>\n<li>$\\chi(K_n)=n$, because any two vertices are joined.</li>\n<li>$\\chi(C_n)=2$ if $n$ is even, and $3$ if $n$ is odd. In an odd cycle two colours in turns do not fit at the end.</li>\n<li>If two colours are enough, the graph is called <strong>bipartite</strong>. This is the case exactly if the graph has no cycle of odd length.</li>\n</ul>\n<p>A simple method takes the vertices in some order. Each vertex gets the first of the colours $1,2,3,\\dots$ that none of its neighbours has. This is called <strong>greedy</strong> colouring. How good is it?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "network-planes",
           "params": {
-            "interaction": "multi-mode",
-            "widgetId": "w-color",
-            "svgId": "color-svg",
-            "outputId": "color-out",
-            "title": "Greedy coloring",
-            "hint": "choose a graph and an ordering; greedy uses ≤ Δ+1 colors",
-            "viewBox": "0 0 640 320",
-            "svgWidth": 640,
-            "svgHeight": 320,
-            "svgTitle": "Greedy vertex coloring of a chosen graph in a chosen order",
-            "outputInitial": "",
-            "pick": {
-              "id": "color-graph",
-              "label": "graph:",
-              "options": [
-                {
-                  "value": "c5",
-                  "label": "odd cycle $C_5$ (Brooks exception)",
-                  "selected": true
-                },
-                {
-                  "value": "k4",
-                  "label": "complete graph $K_4$"
-                },
-                {
-                  "value": "petersen",
-                  "label": "Petersen graph"
-                },
-                {
-                  "value": "wheel",
-                  "label": "wheel $W_6$"
-                }
-              ]
-            },
-            "buttons": [
-              {
-                "id": "color-order",
-                "label": "reshuffle order"
-              },
-              {
-                "id": "color-run",
-                "label": "run greedy"
-              }
-            ],
-            "modes": {
-              "c5": {},
-              "k4": {},
-              "petersen": {},
-              "wheel": {}
-            },
-            "initialMode": "c5",
-            "bodyScript": "  const svg=$('#color-svg'), out=$('#color-out'), pick=$('#color-graph');\n  const shuffle=$('#color-order'), run=$('#color-run');\n  const W=640,H=320, cx=W/2, cy=H/2-6;\n  const palette=['var(--yellow)','var(--cyan)','var(--pink)','var(--green)','var(--violet)','var(--orange)'];\n  let graph=null, order=[], colors=[];\n  function ring(n,r,ox,oy){ const p=[]; for(let i=0;i<n;i++){ const a=-Math.PI/2+2*Math.PI*i/n; p.push([ (ox||cx)+r*Math.cos(a), (oy||cy)+r*Math.sin(a) ]); } return p; }\n  function build(kind){\n    if(kind==='c5'){ const pos=ring(5,120); const adj=[[1,4],[0,2],[1,3],[2,4],[3,0]]; return mk(pos,adj); }\n    if(kind==='k4'){ const pos=ring(4,110); const adj=[[1,2,3],[0,2,3],[0,1,3],[0,1,2]]; return mk(pos,adj); }\n    if(kind==='wheel'){ // hub + C5 rim => W6 (6 vertices)\n      const rim=ring(5,118); const pos=[[cx,cy],...rim];\n      const adj=[[1,2,3,4,5],[0,2,5],[0,1,3],[0,2,4],[0,3,5],[0,4,1]]; return mk(pos,adj); }\n    // petersen: outer 5-cycle (0..4) + inner pentagram (5..9), spokes i<->i+5\n    const outer=ring(5,135), inner=ring(5,68);\n    const pos=[...outer,...inner];\n    const adj=Array.from({length:10},()=>[]);\n    for(let i=0;i<5;i++){ link(adj,i,(i+1)%5); link(adj,i,i+5); link(adj,5+i,5+((i+2)%5)); }\n    return {pos,adj};\n  }\n  function link(adj,a,b){ if(!adj[a].includes(b)) adj[a].push(b); if(!adj[b].includes(a)) adj[b].push(a); }\n  function mk(pos,adj){ return {pos,adj}; }\n  function newOrder(){ order=graph.pos.map((_,i)=>i); for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; } }\n  function greedy(){\n    const n=graph.pos.length; colors=new Array(n).fill(-1);\n    for(const v of order){ const used=new Set(); for(const w of graph.adj[v]) if(colors[w]>=0) used.add(colors[w]);\n      let c=0; while(used.has(c)) c++; colors[v]=c; }\n  }\n  function render(){\n    svg.innerHTML='';\n    const {pos,adj}=graph;\n    const seen=new Set();\n    for(let i=0;i<pos.length;i++) for(const j of adj[i]){ const k=i<j?i+'-'+j:j+'-'+i; if(seen.has(k)) continue; seen.add(k);\n      svg.appendChild(SVG('line',{x1:pos[i][0],y1:pos[i][1],x2:pos[j][0],y2:pos[j][1],stroke:'var(--line)','stroke-width':1.6})); }\n    let Delta=0; for(let i=0;i<adj.length;i++) Delta=Math.max(Delta,adj[i].length);\n    for(let i=0;i<pos.length;i++){\n      const col = colors[i]>=0 ? palette[colors[i]%palette.length] : 'var(--panel2)';\n      drawNode(svg,pos[i][0],pos[i][1], colors[i]>=0?(colors[i]+1):'', {r:15, fill:col, stroke:'var(--ink)', textColor:'#0b0d10'});\n    }\n    const usedColors = new Set(colors.filter(c=>c>=0)).size;\n    let brooks;\n    const isComplete = adj.every(a=>a.length===adj.length-1);\n    const isOddCycle = adj.every(a=>a.length===2) && (adj.length%2===1);\n    if(isComplete) brooks='complete graph ⇒ χ = Δ+1 = '+adj.length;\n    else if(isOddCycle) brooks='odd cycle ⇒ χ = 3 = Δ+1 (Brooks exception)';\n    else brooks='neither complete nor odd cycle ⇒ Brooks: χ ≤ Δ = '+Delta;\n    out.textContent =\n      'order: ['+order.map(v=>v+1).join(', ')+']\\n'+\n      'max degree Δ = '+Delta+'   greedy ceiling Δ+1 = '+(Delta+1)+'\\n'+\n      'colors used by greedy: '+(usedColors||'(press “run greedy”)')+'\\n'+\n      brooks;\n  }\n  function reset(){ graph=build(pick.value); newOrder(); colors=graph.pos.map(()=>-1); render(); }\n  pick.addEventListener('change',reset);\n  shuffle.addEventListener('click',()=>{ newOrder(); colors=graph.pos.map(()=>-1); render(); });\n  run.addEventListener('click',()=>{ greedy(); render(); });\n  reset();"
+            "widgetId": "w-gt-greedy",
+            "title": "First come, first served",
+            "hint": "the numbers are the colours",
+            "figure": "greedy",
+            "controls": "<div class=\"row\" id=\"gd-b\" role=\"group\" aria-label=\"Change the order\"><button type=\"button\" data-v=\"b\">one step back</button><button type=\"button\" data-v=\"r\">start again</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-color"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The method can need more colours than necessary, but there is a limit. Let $\\Delta$ be the largest degree of the graph. When a vertex has its turn, its neighbours block at most $\\Delta$ colours. So one of the first $\\Delta+1$ colours is free:</p>\n<p style=\"text-align:center\">$\\displaystyle \\chi(G)\\le\\Delta+1.$</p>\n<div class=\"ok\"><strong>Theorem</strong> (Brooks 1941). For a connected graph even $\\chi(G)\\le\\Delta$ holds, except if it is a complete graph or a cycle of odd length.</div>\n<p>There is always an order for which the greedy method uses only $\\chi(G)$ colours: take a best colouring, first all vertices with colour $1$, then all with colour $2$, and so on. But to find such an order is as hard as to find a best colouring. Already the question whether three colours are enough is NP-complete.</p>\n<h3>Maps</h3>\n<p>On a map, two countries with a common border should have different colours. The countries are the vertices of a planar graph. How many colours do we need?</p>\n<div class=\"ok\">For each planar graph six colours are enough.</div>\n<p><strong>Proof.</strong> We have $2E\\le6V-12$ for $V\\ge3$, so the mean of all degrees is smaller than $6$. So some vertex has at most $5$ neighbours, and this is also true if $V\\le2$. We take this vertex away and colour the smaller graph, which is planar too. Then we put the vertex back. Its neighbours block at most $5$ colours. $\\square$</p>\n<p>With a little more work one gets five colours (Heawood 1890). That <strong>four</strong> colours are enough was proved by Kenneth Appel and Wolfgang Haken in 1976, and their proof was the first famous one that needed a computer for very many cases. Three are not always enough: $K_4$ is planar.</p>"
         },
         {
           "type": "raw",
@@ -434,7 +315,19 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./discrete-geometry.html#colouring\">Discrete geometry</a> · The chromatic number of the plane</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -443,50 +336,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"matching\">\n<h2>6. Matchings &amp; Hall's theorem</h2>\n<p>A <strong>matching</strong> $M\\subseteq E$ is a set of edges no two of which share a vertex. A vertex in some edge of $M$ is <em>matched</em>; a matching is <strong>perfect</strong> if it covers all vertices. The <strong>bipartite</strong> case — vertices split into parts $X$ and $Y$, all edges crossing — is the cleanest and most useful (job assignments, the \"marriage problem\").</p>\n\n<h3>Hall's marriage theorem</h3>\n<p>When can we match every vertex of $X$ into $Y$? Write $N(S)$ for the set of all neighbors of a subset $S\\subseteq X$. If some $S$ has fewer neighbors than members, those members cannot all be matched. Hall (1935) proved this obvious obstruction is the <em>only</em> one:</p>\n<p style=\"text-align:center\"><strong>$X$ can be matched into $Y$ $\\iff$ $|N(S)|\\ge |S|$ for every $S\\subseteq X$.</strong></p>\n\n<h3>Augmenting paths and König</h3>\n<p>Matchings are built by <strong>augmenting paths</strong>: a path that alternates non-matching/matching edges and starts and ends at unmatched vertices. Flipping every edge along it grows $M$ by one. Berge's theorem says $M$ is maximum iff no augmenting path exists — the algorithmic heart of bipartite matching. The min-max dual is <strong>König's theorem</strong>: in a bipartite graph,</p>\n<p style=\"text-align:center\">$\\max\\ \\text{matching size}=\\min\\ \\text{vertex-cover size},$</p>\n<p>the bipartite shadow of LP duality / max-flow–min-cut. (For general graphs the analogue is the Tutte–Berge formula.)</p>\n\n<div class=\"note\"><strong>Worked mini-example.</strong> Three applicants $x_1,x_2,x_3$ all qualified only for the same two jobs $y_1,y_2$: take $S=\\{x_1,x_2,x_3\\}$, then $N(S)=\\{y_1,y_2\\}$ so $|N(S)|=2\\lt 3=|S|$ — Hall fails, no full assignment exists, and a maximum matching has size $2$. By König a minimum vertex cover also has size $2$ (the two jobs cover every edge). Add a third job $y_3$ adjacent to $x_3$ and Hall's condition is restored: a perfect matching $x_1y_1,x_2y_2,x_3y_3$ appears.</div>\n\n<p>Toggle edges of a bipartite graph; the widget runs augmenting paths to a maximum matching and checks Hall's condition over all subsets of $X$.</p>\n\n"
+          "html": "<section id=\"matching\">\n<h2>6. Pairs</h2>\n<p>There are some persons and some jobs. A line says that this person can do this job. Can each person get a job, and no two persons the same one? A set of edges of which no two have a common vertex is called a <strong>matching</strong>. So we are looking for a matching that contains all persons.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "parametric-plot",
+          "slug": "network-planes",
           "params": {
-            "interaction": "single-mode",
-            "widgetId": "w-match",
-            "svgId": "match-svg",
-            "outputId": "match-out",
-            "title": "Bipartite matching & Hall",
-            "hint": "click cells to toggle edges; max matching via augmenting paths",
-            "viewBox": "0 0 640 340",
-            "svgWidth": 640,
-            "svgHeight": 340,
-            "svgTitle": "Bipartite matching with Hall-condition and König check",
-            "outputInitial": "",
-            "sliders": [
-              {
-                "id": "match-k",
-                "outId": "match-k-lbl",
-                "label": "vertices per side $|X|=|Y|$:",
-                "min": 2,
-                "max": 5,
-                "step": 1,
-                "init": 4
-              }
-            ],
-            "buttons": [
-              {
-                "id": "match-rand",
-                "label": "random bipartite graph"
-              },
-              {
-                "id": "match-clear",
-                "label": "clear edges"
-              }
-            ],
-            "bodyScript": "  const svg=$('#match-svg'), out=$('#match-out');\n  const kSl=$('#match-k'), kL=$('#match-k-lbl'), rand=$('#match-rand'), clr=$('#match-clear');\n  const W=640,H=340;\n  let k=+kSl.value, adj=[]; // adj[i][j]=1 means x_i ~ y_j\n  function reset(){ adj=Array.from({length:k},()=>new Array(k).fill(0)); }\n  function randomize(){ reset(); for(let i=0;i<k;i++) for(let j=0;j<k;j++) if(Math.random()<0.45) adj[i][j]=1; }\n  function xPos(i){ const top=70, gap=(H-120)/(k-1||1); return [180, top + i*gap]; }\n  function yPos(j){ const top=70, gap=(H-120)/(k-1||1); return [460, top + j*gap]; }\n  // max bipartite matching (Kuhn / augmenting paths). matchY[j] = i matched to y_j (or -1)\n  function maxMatching(){\n    const matchY=new Array(k).fill(-1);\n    function aug(i,vis){\n      for(let j=0;j<k;j++){ if(adj[i][j] && !vis[j]){ vis[j]=true;\n        if(matchY[j]===-1 || aug(matchY[j],vis)){ matchY[j]=i; return true; } } }\n      return false;\n    }\n    let size=0;\n    for(let i=0;i<k;i++){ const vis=new Array(k).fill(false); if(aug(i,vis)) size++; }\n    return {matchY,size};\n  }\n  function hallViolation(){ // find S ⊆ X with |N(S)| < |S| (brute over subsets)\n    for(let mask=1;mask<(1<<k);mask++){\n      const S=[]; for(let i=0;i<k;i++) if(mask&(1<<i)) S.push(i);\n      const N=new Set();\n      for(const i of S) for(let j=0;j<k;j++) if(adj[i][j]) N.add(j);\n      if(N.size<S.length) return {S,N:[...N]};\n    }\n    return null;\n  }\n  function render(){\n    kL.textContent='|X| = |Y| = '+k;\n    svg.innerHTML='';\n    const {matchY,size}=maxMatching();\n    const inM=new Set(); for(let j=0;j<k;j++) if(matchY[j]>=0) inM.add(matchY[j]+'-'+j);\n    // all edges\n    for(let i=0;i<k;i++) for(let j=0;j<k;j++) if(adj[i][j]){\n      const a=xPos(i), b=yPos(j), m=inM.has(i+'-'+j);\n      svg.appendChild(SVG('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],\n        stroke: m?'var(--green)':'var(--line)', 'stroke-width': m?3:1.4, opacity: m?1:0.7})); }\n    // clickable toggle pads near the X side for each (i,j)\n    for(let i=0;i<k;i++) for(let j=0;j<k;j++){\n      const a=xPos(i), b=yPos(j); const px=a[0]+(b[0]-a[0])*0.28, py=a[1]+(b[1]-a[1])*0.28;\n      svg.appendChild(SVG('circle',{cx:px,cy:py,r:6, fill: adj[i][j]?'var(--cyan)':'transparent',\n        stroke:'var(--line)','stroke-width':1, style:'cursor:pointer','data-i':i,'data-j':j})); }\n    for(let i=0;i<k;i++){ const a=xPos(i); drawNode(svg,a[0],a[1],'x'+(i+1),{r:16,fill:'var(--panel2)',stroke:'var(--violet)',fontSize:12}); }\n    for(let j=0;j<k;j++){ const b=yPos(j); drawNode(svg,b[0],b[1],'y'+(j+1),{r:16,fill:'var(--panel2)',stroke:'var(--blue)',fontSize:12}); }\n    const hv=hallViolation();\n    const perfect = size===k;\n    out.textContent =\n      'click a small dot to toggle edge x_i — y_j.   matched edges are thick green.\\n'+\n      'maximum matching size = '+size+'   (perfect needs '+k+')   '+(perfect?'PERFECT ✓':'')+'\\n'+\n      'König: min vertex cover = max matching = '+size+'\\n'+\n      (hv ? \"Hall FAILS: S = {\"+hv.S.map(i=>'x'+(i+1)).join(',')+\"} has |N(S)| = \"+hv.N.length+\" < \"+hv.S.length+\" = |S|\"\n          : \"Hall's condition holds for every S ⊆ X  ✓\"+(perfect?' (so X is fully matched)':''));\n  }\n  svg.addEventListener('click',e=>{ const t=e.target;\n    if(t && t.hasAttribute && t.hasAttribute('data-i')){ const i=+t.getAttribute('data-i'), j=+t.getAttribute('data-j'); adj[i][j]=adj[i][j]?0:1; render(); } });\n  kSl.addEventListener('input',()=>{ k=+kSl.value; randomize(); render(); });\n  rand.addEventListener('click',()=>{ randomize(); render(); });\n  clr.addEventListener('click',()=>{ reset(); render(); });\n  randomize(); render();"
+            "widgetId": "w-gt-jobs",
+            "title": "A job for everyone",
+            "hint": "tap a person and then a job",
+            "figure": "jobs",
+            "controls": "<div class=\"row\" id=\"ma-t\" role=\"group\" aria-label=\"The team\"><span class=\"small\">team</span><button type=\"button\" data-v=\"first\">first</button><button type=\"button\" data-v=\"second\">second</button></div><div class=\"row\" id=\"ma-m\" role=\"group\" aria-label=\"What a tap does\"><span class=\"small\">choose</span><button type=\"button\" data-v=\"pair\">pairs</button><button type=\"button\" data-v=\"group\">a group</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-match"
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>In the first team three persons had a job, and no job was free for the fourth person. But the others could change. Let us look at the reason in general. Suppose that we have a matching. An <strong>augmenting path</strong> begins at a person without a job and ends at a free job, and on it the edges outside and inside the matching take turns. If we find such a path, we exchange the two kinds of edges on it, and the matching has one edge more.</p>\n<p>In the second team there is no way. For a group $S$ of persons let $N(S)$ be the set of all jobs that at least one person of the group can do. If $|N(S)|\\lt|S|$, then the group cannot be served. This simple reason is the only one:</p>\n<div class=\"ok\"><strong>Theorem</strong> (Hall 1935). There is a matching that contains all persons exactly if $|N(S)|\\ge|S|$ for each group $S$ of persons.</div>\n<p><strong>Proof.</strong> We have seen that the condition is necessary. Now take a matching that is as large as possible, and suppose that a person $x$ has no job. Let $S$ be the group of $x$ and all persons who can be reached from $x$ by a path of this kind: from a person along any edge to a job, and from this job along the matching to the person who has it. Each job in $N(S)$ is taken, since a free one would give an augmenting path and a larger matching. And the person who has it belongs to $S$. So the jobs in $N(S)$ belong to different persons in $S$, but none of them to $x$. Therefore $|N(S)|\\lt|S|$. $\\square$</p>\n<p>So there are only two possibilities: we find the matching, or we find a group that proves that there is none. The proof is also a fast method, because we can search for these paths step by step.</p>\n<p>There is a similar statement about the size of a largest matching. A <strong>vertex cover</strong> is a set of vertices that contains at least one end of each edge. It cannot be smaller than a matching, because the edges of the matching need different vertices.</p>\n<div class=\"ok\"><strong>Theorem</strong> (König 1931). In a bipartite graph the largest matching has as many edges as the smallest vertex cover has vertices.</div>\n<p>In the second team three persons can get a job. And person $3$ with the jobs $b$ and $d$ is a vertex cover with three vertices. So nobody can find a matching with four edges. The word “bipartite” is needed: in a triangle the largest matching has one edge, but each vertex cover has at least two vertices.</p>"
         },
         {
           "type": "raw",
@@ -499,7 +372,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -508,7 +385,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>These six ideas are the trunk from which the rest of the section grows. Connectivity becomes a spectral question once you encode a graph as a matrix; the handshake lemma and planar face counts are the entry point to topological combinatorics; matching's min-max duality is the combinatorial face of linear programming. The frontier here is less about settling questions than about how hard they are: Eulerian is trivial, Hamiltonian is NP-complete, and the gap between them is a microcosm of complexity theory.</p>\n\n<ul>\n<li><a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Spectral graph theory — adjacency &amp; Laplacian</a> — connectivity and components reappear as the spectrum and kernel of $L=D-A$.</li>\n<li><a href=\"./extremal-combinatorics.html#turan\">Extremal combinatorics — Turán's theorem</a> — once you can count edges and forbid subgraphs, you ask how many edges force a $K_{r+1}$.</li>\n<li><a href=\"./simplicial-complexes-combinatorial.html#fvec\">Simplicial complexes — the f-vector &amp; Euler characteristic</a> — Euler's $V-E+F=2$ is the genus-$0$ case of the topological invariant $\\chi$.</li>\n<li><a href=\"./combinatorial-optimization.html#duality\">Combinatorial optimization — LP duality</a> — König's max-matching = min-cover is the integral shadow of LP duality and max-flow–min-cut.</li>\n<li><a href=\"./probabilistic-method.html#linearity\">Probabilistic method — linearity of expectation</a> — random graphs and colorings turn these existence questions into expectation calculations.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<p>We asked for a walk through all edges, a drawing without crossings, few colours and many pairs. Often there was a short proof for “yes” and another short proof for “no”. Where this is missing, as for Hamilton cycles, the problem is hard. Some ways to continue:</p>\n<ul>\n<li><a href=\"./spectral-graph-theory.html#adjacency-laplacian\">Spectral graph theory</a> writes a graph as a matrix. Its eigenvalues know the number of components and much more.</li>\n<li><a href=\"./extremal-combinatorics.html#turan\">Extremal combinatorics</a> asks how many edges a graph can have if it contains no triangle, or no $K_4$.</li>\n<li><a href=\"./ramsey-theory.html#pigeonhole\">Ramsey theory</a> colours the edges, and finds triangles of one colour that nobody can avoid.</li>\n<li><a href=\"./simplicial-complexes-combinatorial.html#fvec\">Simplicial complexes</a> have triangles and larger pieces besides vertices and edges. There $V-E+F$ gets its general form.</li>\n<li><a href=\"./combinatorial-optimization.html#matching\">Combinatorial optimization</a> finds best matchings, also if some pairs are better than others.</li>\n<li><a href=\"./probabilistic-method.html#linearity\">The probabilistic method</a> throws coins for the edges and proves in this way that certain graphs exist.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

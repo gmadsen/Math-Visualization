@@ -1,0 +1,338 @@
+{
+  "topic": "linear-algebraic-groups",
+  "quizzes": {
+    "lag-groups": {
+      "title": "Matrix groups given by polynomials",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which subgroup of $GL_1(\\mathbb C)$ is not a linear algebraic group?",
+          "choices": [
+            "the solutions of $z^5=1$",
+            "$GL_1(\\mathbb C)$ itself",
+            "the numbers with $|z|=1$"
+          ],
+          "answer": 2,
+          "explain": "A polynomial in $z$ has finitely many zeros or is $0$. The circle is infinite, but it is not everything.",
+          "hint": "Which sets are the zeros of polynomials in one variable?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many connected components does the group of the solutions of $z^6=1$ in $GL_1(\\mathbb C)$ have?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "Six single points.",
+          "hint": "How many elements does it have?"
+        },
+        {
+          "type": "mcq",
+          "q": "What is true for $f(G)$ if $f:G\\to H$ is a homomorphism of linear algebraic groups?",
+          "choices": [
+            "It is always all of $H$.",
+            "It is always closed in $H$.",
+            "It is always finite."
+          ],
+          "answer": 1,
+          "explain": "This is an advantage over Lie groups, where an image can wind densely around a torus.",
+          "hint": "Compare with the last paragraph of the section."
+        }
+      ]
+    },
+    "lag-jordan": {
+      "title": "Semisimple and unipotent parts",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the unipotent part of $\\begin{pmatrix}3&0\\\\0&5\\end{pmatrix}$?",
+          "choices": [
+            "the identity",
+            "the matrix itself",
+            "$\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$"
+          ],
+          "answer": 0,
+          "explain": "The matrix is diagonal. So it is its own semisimple part.",
+          "hint": "Is the matrix semisimple?"
+        },
+        {
+          "type": "numeric",
+          "q": "The semisimple part of $\\begin{pmatrix}4&2\\\\0&4\\end{pmatrix}$ is $4$ times the identity. What is the entry of the unipotent part in the upper right corner?",
+          "answer": 0.5,
+          "tol": 1e-06,
+          "explain": "$\\tfrac14\\begin{pmatrix}4&2\\\\0&4\\end{pmatrix}=\\begin{pmatrix}1&\\frac12\\\\0&1\\end{pmatrix}$.",
+          "hint": "Divide the matrix by $4$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is every homomorphism $\\mathbb G_a\\to\\mathbb G_m$ of algebraic groups trivial?",
+          "choices": [
+            "Because $\\mathbb G_a$ is finite, and a finite group has only finite images.",
+            "Because images of unipotent elements are unipotent, and in $\\mathbb G_m$ only $1$ is.",
+            "Because $\\mathbb G_m$ is not abelian, and images of abelian groups are."
+          ],
+          "answer": 1,
+          "explain": "A number is unipotent as a $1\\times1$ matrix only if it is $1$.",
+          "hint": "Which kind of elements does each group have?"
+        }
+      ]
+    },
+    "lag-orbits": {
+      "title": "Orbits of algebraic groups",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many orbits does $\\mathbb G_m$ have on the line $K$ by $t\\cdot x=tx$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "The point $0$, and all the rest.",
+          "hint": "Where can $t$ move the point $1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$\\mathbb G_m$ acts on the plane by $(tx,\\,t^{-1}y)$. Which orbit is closed?",
+          "choices": [
+            "the orbit of $(2,3)$",
+            "the orbit of $(1,0)$",
+            "the orbit of $(0,5)$"
+          ],
+          "answer": 0,
+          "explain": "It is the curve $xy=6$. The closures of the other two contain $(0,0)$.",
+          "hint": "Which orbit is the set of zeros of a polynomial?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which conjugacy classes in $GL_n$ are closed?",
+          "choices": [
+            "those of the unipotent elements",
+            "all of them",
+            "those of the semisimple elements"
+          ],
+          "answer": 2,
+          "explain": "The closure of a class contains the class of the semisimple part.",
+          "hint": "Think of $\\begin{pmatrix}1&x\\\\0&1\\end{pmatrix}$ with $x\\to0$."
+        }
+      ]
+    },
+    "lag-tori": {
+      "title": "Algebraic tori and their characters",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the rank of $SL_4$?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "The diagonal matrices with determinant $1$ have three free entries.",
+          "hint": "How many diagonal entries can you choose freely?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which map is a character of $\\mathbb G_m^2$?",
+          "choices": [
+            "$(s,t)\\mapsto s^2t^{-3}$",
+            "$(s,t)\\mapsto s+t$",
+            "$(s,t)\\mapsto s^{1/2}t$"
+          ],
+          "answer": 0,
+          "explain": "Characters are products of whole powers.",
+          "hint": "Which map takes products to products and is given by polynomials in $s^{\\pm1}$ and $t^{\\pm1}$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A torus acts linearly on $V$. What can one always find?",
+          "choices": [
+            "a point outside of $0$ that is fixed",
+            "a basis in which all elements act as diagonal matrices",
+            "an action of a larger torus with the same orbits"
+          ],
+          "answer": 1,
+          "explain": "$V$ is the direct sum of the weight spaces.",
+          "hint": "Use the theorem on weight spaces."
+        }
+      ]
+    },
+    "lag-borel": {
+      "title": "Borel’s fixed point theorem",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "$\\mathbb G_a$ acts on the projective line by $x\\mapsto x+t$. Which point is fixed?",
+          "choices": [
+            "the point $0$",
+            "the point at infinity",
+            "no point"
+          ],
+          "answer": 1,
+          "explain": "All other points move. The theorem promises at least one fixed point.",
+          "hint": "Where does $x+t$ go for $t\\to\\infty$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the theorem not contradict that $SL_2$ has no fixed point on the projective line?",
+          "choices": [
+            "$SL_2$ is not solvable.",
+            "The projective line is not complete.",
+            "$SL_2$ is not connected."
+          ],
+          "answer": 0,
+          "explain": "It is connected and equal to its own commutator subgroup.",
+          "hint": "Go through the conditions of the theorem."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the dimension of a Borel subgroup of $GL_3$?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "An upper triangular $3\\times3$ matrix has six entries that are free, with the diagonal not $0$.",
+          "hint": "Count the entries of an upper triangular matrix."
+        }
+      ]
+    },
+    "lag-bruhat": {
+      "title": "The Bruhat decomposition",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many sets $BwB$ does $GL_4$ have?",
+          "answer": 24,
+          "tol": 1e-06,
+          "explain": "$4!=24$ permutations.",
+          "hint": "One for each permutation."
+        },
+        {
+          "type": "numeric",
+          "q": "How many flags are there in the space of dimension $3$ over the field with two elements?",
+          "answer": 21,
+          "tol": 1e-06,
+          "explain": "$(1+2)(1+2+4)=21$. There are $7$ points, and each lies on $3$ lines.",
+          "hint": "Put $q=2$ in the formula of the section."
+        },
+        {
+          "type": "mcq",
+          "q": "Which flags in the figure form the type of the largest dimension?",
+          "choices": [
+            "those with $q=p$ and $m\\ne\\ell$",
+            "those with $m=\\ell$ and $q\\ne p$",
+            "those with $q$ not on $\\ell$ and $p$ not on $m$"
+          ],
+          "answer": 2,
+          "explain": "Two flags in general position. This type has the dimension $3$.",
+          "hint": "Which type has the fewest conditions?"
+        }
+      ]
+    },
+    "lag-roots": {
+      "title": "Roots and the Weyl group",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "How many roots does $GL_4$ have?",
+          "answer": 12,
+          "tol": 1e-06,
+          "explain": "The characters $t_i/t_j$ with $i\\ne j$: $4\\cdot3=12$.",
+          "hint": "Count the pairs $(i,j)$ with $i\\ne j$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two roots have an angle of $135$ degrees. What are the two integers?",
+          "choices": [
+            "$-2$ and $-1$",
+            "$-1$ and $-1$",
+            "$-3$ and $-1$"
+          ],
+          "answer": 0,
+          "explain": "The product is $4\\cos^2135^\\circ=2$, and both are negative.",
+          "hint": "Compute $4\\cos^2\\theta$."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the Weyl group of $GL_n$?",
+          "choices": [
+            "the group $S_n$ of permutations",
+            "the group $\\mathbb Z^n$",
+            "the group of diagonal matrices"
+          ],
+          "answer": 0,
+          "explain": "Permutation matrices permute the entries of a diagonal matrix.",
+          "hint": "What can conjugation do with a diagonal matrix?"
+        }
+      ]
+    },
+    "lag-classification": {
+      "title": "Chevalley’s classification of semisimple groups",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which group is reductive, but not semisimple?",
+          "choices": [
+            "$SL_3$",
+            "$GL_3$",
+            "$B_3$"
+          ],
+          "answer": 1,
+          "explain": "The scalar matrices are a connected normal solvable subgroup. They contain no unipotent element except $1$.",
+          "hint": "Look for a torus in the centre."
+        },
+        {
+          "type": "numeric",
+          "q": "The group of type $F_4$ has the dimension $52$ and the rank $4$. How many roots does it have?",
+          "answer": 48,
+          "tol": 1e-06,
+          "explain": "$52-4=48$.",
+          "hint": "The dimension is the rank plus the number of roots."
+        },
+        {
+          "type": "mcq",
+          "q": "How do $SL_2$ and $PGL_2$ differ in the classification?",
+          "choices": [
+            "They have different root systems, but the same lattices.",
+            "One of them is semisimple, and the other one is a torus.",
+            "They have the same root system, but different lattices."
+          ],
+          "answer": 2,
+          "explain": "Both have the type $A_1$, with a root and its negative. In $PGL_2$ the root generates all characters of $T$, in $SL_2$ only every second one.",
+          "hint": "What is needed besides the root system?"
+        }
+      ]
+    },
+    "lag-fields": {
+      "title": "Algebraic groups over other fields",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which property does $SU_2$ have as a group over $\\mathbb R$?",
+          "choices": [
+            "It is not connected.",
+            "It is anisotropic.",
+            "It is solvable."
+          ],
+          "answer": 1,
+          "explain": "It contains no copy of $\\mathbb G_m$ over $\\mathbb R$.",
+          "hint": "Does it contain the torus $\\mathbb G_m$ over $\\mathbb R$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does the Kneser–Tits problem ask?",
+          "choices": [
+            "whether $G(k)$ is finite",
+            "whether all maximal tori of $G$ are conjugate",
+            "whether certain unipotent subgroups generate $G(k)$"
+          ],
+          "answer": 2,
+          "explain": "For $SL_n(k)$ they do, by elimination.",
+          "hint": "Read the first point of the list."
+        },
+        {
+          "type": "mcq",
+          "q": "For which rings is the conjecture of Grothendieck and Serre proved in the literature up to 2025?",
+          "choices": [
+            "for all regular local rings",
+            "for no ring of dimension larger than $1$",
+            "for regular local rings that contain a field"
+          ],
+          "answer": 2,
+          "explain": "The remaining rings have mixed characteristic.",
+          "hint": "Read the third point of the list."
+        }
+      ]
+    }
+  }
+}

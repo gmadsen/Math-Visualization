@@ -11,7 +11,7 @@
         "projective-scheme",
         "riemann-surface-definition"
       ],
-      "blurb": "A smooth projective curve over an algebraically closed field $k$ is a smooth projective integral $k$-scheme of dimension 1. Its genus $g$ is the dimension of $H^0(C, \\Omega^1_C)$ — over $\\mathbb{C}$ this matches the topological genus of the Riemann surface $C(\\mathbb{C})$.",
+      "blurb": "A smooth projective curve is an irreducible curve in projective space without singular points. Its genus $g$ is the number of independent regular forms. Over $\\mathbb C$ it is the number of holes of the surface. A smooth plane curve of degree $d$ has the genus $\\frac{(d-1)(d-2)}2$.",
       "tags": [
         "foundation",
         "moduli"
@@ -25,7 +25,7 @@
         "smooth-projective-curve",
         "applications-picard-serre"
       ],
-      "blurb": "A divisor $D = \\sum n_p [p]$ is a finite formal $\\mathbb{Z}$-sum of points. The degree is $\\deg D = \\sum n_p$, and $\\mathrm{Pic}^d(C)$ classifies linear-equivalence classes of degree-$d$ divisors. $\\mathrm{Pic}^0(C)$ is the Jacobian — an abelian variety of dimension $g$.",
+      "blurb": "A divisor is a finite sum of points with integer coefficients. The divisor of a function has the degree $0$. The classes of degree $0$ form a group, the Jacobian. If $g\\ge1$, two different points are never equivalent.",
       "tags": [
         "moduli",
         "classification"
@@ -39,7 +39,7 @@
         "divisors-on-curves",
         "riemann-roch"
       ],
-      "blurb": "For a divisor $D$ on a smooth projective curve of genus $g$, $h^0(D) - h^0(K - D) = \\deg D - g + 1$, where $K$ is the canonical divisor. Riemann–Roch is the curve-level explanation of why genus controls the dimension of linear systems.",
+      "blurb": "$\\ell(D)-\\ell(K-D)=\\deg D+1-g$, where $\\ell(D)$ counts the independent functions with poles allowed by $D$. The canonical divisor $K$ has the degree $2g-2$. If $\\deg D\\gt2g-2$, then $\\ell(D)=\\deg D+1-g$.",
       "tags": [
         "duality"
       ]
@@ -52,7 +52,7 @@
         "riemann-roch-curves",
         "kahler-differentials"
       ],
-      "blurb": "If $g \\ge 2$ and $C$ is non-hyperelliptic, the canonical divisor $K$ embeds $C \\hookrightarrow \\mathbb{P}^{g-1}$ as a curve of degree $2g - 2$. The image is the canonical model — the most natural projective realization of an abstract curve.",
+      "blurb": "The regular forms of a curve of genus $g\\ge2$ give a map to $\\mathbb P^{g-1}$ that needs no choice. It is an embedding exactly if the curve is not hyperelliptic. The image then has the degree $2g-2$.",
       "tags": [
         "classification"
       ]
@@ -65,7 +65,7 @@
         "riemann-roch-curves",
         "branched-covers-rs"
       ],
-      "blurb": "A curve of genus $g \\ge 2$ is hyperelliptic if it admits a degree-2 map to $\\mathbb{P}^1$. Equivalently, $|K|$ does not separate points. Hyperelliptic curves form a codimension-$(g-2)$ locus in $\\mathcal{M}_g$ — most curves of genus $\\ge 3$ are not hyperelliptic.",
+      "blurb": "A hyperelliptic curve is a double cover of the projective line, $y^2=f(x)$ with $2g+2$ branch points. If the degree of $f$ is odd, infinity is one of them. Every curve of genus $2$ is hyperelliptic.",
       "tags": [
         "classification"
       ]
@@ -78,7 +78,7 @@
         "smooth-projective-curve",
         "dm-stacks-coarse-space"
       ],
-      "blurb": "$\\mathcal{M}_g$ is the moduli space (DM stack) of smooth projective curves of genus $g$. For $g \\ge 2$ it has dimension $3g - 3$; the Deligne–Mumford compactification $\\overline{\\mathcal{M}}_g$ adds stable nodal curves at the boundary.",
+      "blurb": "For $g\\ge2$ the curves of genus $g$ form a space $\\mathcal M_g$ of dimension $3g-3$. It becomes compact if we add the stable curves, which may have nodes. The hyperelliptic curves form a part of dimension $2g-1$.",
       "tags": [
         "moduli",
         "compactness"

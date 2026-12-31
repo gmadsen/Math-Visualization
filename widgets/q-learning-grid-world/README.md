@@ -2,9 +2,7 @@
 
 Bespoke **"edit-grid"** widget for **model-free reinforcement learning** on a
 grid-world: tabular **Q-learning**. First home: `reinforcement-learning
-§q-learning`. The learning counterpart to [`grid-world-mdp`](../grid-world-mdp/) —
-that widget *knows* the transition model and solves the Bellman optimality
-equation by value iteration; this one knows nothing and **learns** $Q(s,a)$ from
+§q-learning`. It does not know the transition model and **learns** $Q(s,a)$ from
 sampled experience.
 
 ## What it does
