@@ -6,34 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the formula $\\forall x\\,(P(x) \\to \\exists y\\, R(x,y)) \\land Q(z)$, which variables occur free?",
+          "q": "Which variables are free in $\\forall x\\,(P(x)\\to\\exists y\\,R(x,y))\\land P(z)$?",
           "choices": [
-            "$x$ only",
-            "$y$ only",
-            "$z$ only",
+            "$x$",
+            "$y$",
+            "$z$",
             "$x$ and $z$"
           ],
           "answer": 2,
-          "explain": "$x$ is bound by $\\forall x$ inside the first conjunct; $y$ is bound by $\\exists y$. $Q(z)$ is outside any quantifier scope, so $z$ is the only free variable."
-        },
-        {
-          "type": "numeric",
-          "q": "How many distinct terms of depth at most $1$ can be built from one constant $c$, one unary function $f$, and one variable $x$? (Depth $0$: variable or constant. Depth $1$: $f$ applied to a depth-$0$ term.)",
-          "answer": 4,
-          "tol": 0,
-          "explain": "Depth-$0$ terms: $c, x$ (2). Depth-$1$ terms: $f(c), f(x)$ (2). Total $2 + 2 = 4$."
+          "explain": "Every $x$ is reached by $\\forall x$, and $y$ is reached by $\\exists y$. No quantifier belongs to $z$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is a well-formed first-order formula in the language of arithmetic $\\{0, 1, +, \\cdot, =, <\\}$?",
+          "q": "Which expression is a formula in the language of arithmetic?",
           "choices": [
-            "$\\forall x\\,\\exists y\\,(x + y = 1)$",
-            "$\\forall < (x \\cdot y)$",
-            "$\\exists\\, +\\, (x = y)$",
-            "$\\forall x\\,(x)$"
+            "$\\forall x\\,\\exists y\\,(x+y=1)$",
+            "$x+(y\\cdot1)$",
+            "$\\exists x\\,(x+1)$",
+            "$\\forall{\\lt}\\,(0\\lt1)$"
           ],
           "answer": 0,
-          "explain": "The first is a sentence: 'every $x$ has an additive complement to $1$'. The others misuse symbols: relation/function symbols cannot be quantified over (that would be second-order), and $(x)$ is not a formula."
+          "explain": "$x+(y\\cdot1)$ and $x+1$ are terms: they name a number and say nothing. A quantifier needs a variable, not a relation symbol."
+        },
+        {
+          "type": "numeric",
+          "q": "The language has one constant $c$ and one function $g$ with two places. How many terms without variables contain $g$ at most once?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "They are $c$ and $g(c,c)$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In $\\exists y\\,(x\\lt y)$ we want to put a term in place of $x$. Which term is not allowed?",
+          "choices": [
+            "$x+1$",
+            "$0$",
+            "$z$",
+            "$y+1$"
+          ],
+          "answer": 3,
+          "explain": "In $\\exists y\\,(y+1\\lt y)$ the new $y$ is caught by the quantifier. In $\\mathbb N$ this sentence is false, but $\\exists y\\,(x\\lt y)$ is true for every $x$.",
+          "hint": "Which term contains a variable that becomes bound?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which formula says the same as $\\forall x\\,\\exists x\\,R(x,x)$ in every structure?",
+          "choices": [
+            "$\\forall x\\,R(x,x)$",
+            "$\\exists x\\,R(x,x)$",
+            "$R(x,x)$",
+            "$\\forall x\\,\\exists y\\,R(x,y)$"
+          ],
+          "answer": 1,
+          "explain": "Both $x$ in $R$ belong to the nearer quantifier $\\exists x$. The quantifier $\\forall x$ binds nothing.",
+          "hint": "Which quantifier is nearer to $R$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement about an order is written with quantifiers over elements only?",
+          "choices": [
+            "Every nonempty subset has a smallest element.",
+            "There is a smallest element.",
+            "There are only finitely many elements.",
+            "There is no infinite descending sequence."
+          ],
+          "answer": 1,
+          "explain": "It is $\\exists x\\,\\forall y\\,(x=y\\lor x\\lt y)$. The others speak about subsets, sequences or finiteness.",
+          "hint": "Try to write each one down."
         }
       ]
     },
@@ -42,34 +83,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Let $\\mathfrak{A} = (\\mathbb{Z}, +, 0)$ in the language $\\{+, 0\\}$. Which sentence is $\\mathfrak{A}$ a model of?",
+          "q": "Which sentence is true in $(\\mathbb Z,+,0)$?",
           "choices": [
-            "$\\forall x\\,\\exists y\\,(x + y = 0)$",
-            "$\\forall x\\,(x + x = 0)$",
-            "$\\exists x\\,\\forall y\\,(x + y = y \\land x \\ne 0)$",
-            "$\\forall x\\,(x = 0)$"
+            "$\\forall x\\,(x+x=0)$",
+            "$\\exists y\\,\\forall x\\,(x+y=0)$",
+            "$\\forall x\\,(x=0)$",
+            "$\\forall x\\,\\exists y\\,(x+y=0)$"
           ],
-          "answer": 0,
-          "explain": "Every integer has an additive inverse: $y = -x$. The second fails for $x = 1$. The third asks for a non-zero additive identity. The fourth is trivially false."
+          "answer": 3,
+          "explain": "For each $x$ we take $y=-x$. No single $y$ is good for all $x$."
         },
         {
           "type": "numeric",
-          "q": "Let $\\mathfrak{A}$ be the structure on $\\{a,b,c\\}$ where $R$ is interpreted as the relation $\\{(a,b),(b,c),(a,c)\\}$. How many ordered pairs $(x,y)$ satisfy $\\mathfrak{A}\\models R(x,y) \\lor R(y,x)$?",
+          "q": "A structure has the elements $a,b,c$ and the relation $R=\\{(a,b),(b,c),(a,c)\\}$. How many pairs $(x,y)$ satisfy $R(x,y)\\lor R(y,x)$?",
           "answer": 6,
-          "tol": 0,
-          "explain": "The relation $R \\cup R^{-1}$ has $3$ pairs each from $R$ and $R^{-1}$, all distinct: $(a,b),(b,c),(a,c),(b,a),(c,b),(c,a)$. So $6$ pairs."
+          "tol": 0.000001,
+          "explain": "The three pairs of $R$ and the three reversed pairs."
         },
         {
           "type": "mcq",
-          "q": "Which is the correct definition of $\\mathfrak{A}\\models \\forall x\\,\\varphi(x)\\,[s]$ under Tarski's recursion (with $s$ an assignment, $s[x\\mapsto a]$ the update)?",
+          "q": "When is $\\forall x\\,\\varphi$ true in $\\mathfrak A$ for the values $s$?",
           "choices": [
-            "$\\mathfrak{A}\\models \\varphi(x)\\,[s]$ for some $a$ in the domain.",
-            "$\\mathfrak{A}\\models \\varphi(x)\\,[s[x\\mapsto a]]$ for every $a$ in the domain.",
-            "$\\mathfrak{A}\\models \\varphi(a)$ for every closed term $a$.",
-            "$\\mathfrak{A}\\models \\varphi(x)$ when $s$ is the empty assignment."
+            "If $\\varphi$ is true for every value of $x$ in $\\mathfrak A$, with the other values as in $s$",
+            "If $\\varphi$ is true for the value that $s$ gives to $x$",
+            "If $\\varphi$ is true for the values of all constants",
+            "If $\\varphi$ is true in every structure"
           ],
-          "answer": 1,
-          "explain": "The semantic clause for $\\forall x$ is: $\\varphi$ holds for every value of $x$ ranging over the domain — i.e. for the modified assignment $s[x\\mapsto a]$ as $a$ varies. Restricting to closed terms is wrong: domains may contain elements named by no closed term."
+          "answer": 0,
+          "explain": "The variable $x$ runs over all elements, also over those without a name."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "$R$ is a strict order on a finite nonempty set. Which sentence must be false?",
+          "choices": [
+            "$\\forall x\\,\\neg R(x,x)$",
+            "$\\exists x\\,\\forall y\\,\\neg R(x,y)$",
+            "$\\forall x\\,\\exists y\\,R(x,y)$",
+            "$\\exists x\\,\\exists y\\,R(x,y)$"
+          ],
+          "answer": 2,
+          "explain": "If each element had a larger one, we could go up forever. In a finite set we would come back to an element, and this gives a loop.",
+          "hint": "Follow the arrows on a finite set."
+        },
+        {
+          "type": "numeric",
+          "q": "A structure has two elements and one relation $R$ with two places. For how many of the $16$ relations is $\\exists y\\,\\forall x\\,R(x,y)$ true?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "At least one of the two columns of the table is full. This gives $4+4-1=7$.",
+          "hint": "Count the tables with a full column."
+        },
+        {
+          "type": "mcq",
+          "q": "Which theory has no model?",
+          "choices": [
+            "$\\{\\exists x\\,P(x),\\ \\exists x\\,\\neg P(x)\\}$",
+            "$\\{\\forall x\\,\\exists y\\,R(x,y),\\ \\neg\\exists y\\,\\forall x\\,R(x,y)\\}$",
+            "$\\{\\forall x\\,\\neg R(x,x),\\ \\forall x\\,\\exists y\\,R(x,y)\\}$",
+            "$\\{\\exists y\\,\\forall x\\,R(x,y),\\ \\exists x\\,\\forall y\\,\\neg R(x,y)\\}$"
+          ],
+          "answer": 3,
+          "explain": "By the first sentence some $y$ has arrows from all $x$. By the second one some $x$ has no arrow at all. These two do not fit together.",
+          "hint": "Try to build a model with two or three elements."
         }
       ]
     },
@@ -78,34 +155,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The soundness theorem $\\Gamma\\vdash\\varphi \\Rightarrow \\Gamma\\models\\varphi$ is proved by:",
+          "q": "What gives modus ponens from $p\\to(q\\to r)$ and $p$?",
           "choices": [
-            "Constructing a model of $\\Gamma$ in which $\\varphi$ fails.",
-            "Induction on the length of the formal proof, checking each axiom is valid and each rule preserves validity.",
-            "Diagonalisation against the set of provable formulas.",
-            "The compactness theorem applied to $\\Gamma \\cup \\{\\neg\\varphi\\}$."
+            "$r$",
+            "$q$",
+            "$q\\to r$",
+            "$p\\to r$"
           ],
-          "answer": 1,
-          "explain": "Soundness is proved by induction on proofs. Logical axioms are tautologies, hence valid; rules like modus ponens preserve truth in every structure. Therefore every theorem of the calculus is semantically valid."
+          "answer": 2,
+          "explain": "If $\\varphi$ is $p$ and $\\psi$ is $q\\to r$, the lines are $\\varphi$ and $\\varphi\\to\\psi$."
         },
         {
           "type": "mcq",
-          "q": "Which of the following is the universal generalisation rule (or a correct restriction of it)?",
+          "q": "How do we prove soundness?",
           "choices": [
-            "From $\\Gamma\\vdash\\varphi(x)$ infer $\\Gamma\\vdash\\forall x\\,\\varphi(x)$, provided $x$ is not free in any formula of $\\Gamma$.",
-            "From $\\Gamma\\vdash\\varphi(x)$ infer $\\Gamma\\vdash\\forall x\\,\\varphi(x)$ unconditionally.",
-            "From $\\Gamma\\vdash\\varphi(c)$ for some constant $c$ infer $\\Gamma\\vdash\\forall x\\,\\varphi(x)$ unconditionally.",
-            "From $\\Gamma\\vdash\\exists x\\,\\varphi(x)$ infer $\\Gamma\\vdash\\forall x\\,\\varphi(x)$."
+            "By induction on the lines of the proof: each line is true in every model of $T$",
+            "By a list of all models of $T$",
+            "By a model in which $\\varphi$ is false",
+            "By the axiom of choice"
           ],
           "answer": 0,
-          "explain": "The side condition '$x$ not free in $\\Gamma$' is essential: from $\\{P(x)\\}$ we must NOT conclude $\\forall x\\,P(x)$, since $x$ is being used as a name. Dropping the side condition gives an unsound rule."
+          "explain": "The axioms are true in every structure, and the two rules keep the truth."
+        },
+        {
+          "type": "mcq",
+          "q": "We want to show that $\\varphi$ has no proof from $T$. What is enough?",
+          "choices": [
+            "A model of $T$ in which $\\varphi$ is false",
+            "A proof of $\\neg\\varphi$ from $T$",
+            "A model of $T$ in which $\\varphi$ is true",
+            "A long search without success"
+          ],
+          "answer": 0,
+          "explain": "By soundness a provable sentence is true in all models of $T$. A proof of $\\neg\\varphi$ would be enough only if we know that $T$ is consistent."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "From the premise $P(x)$ with a free variable $x$, generalization gives $\\forall x\\,P(x)$. Why is $P(x)\\to\\forall x\\,P(x)$ still not a theorem of logic?",
+          "choices": [
+            "Because $P$ may be empty",
+            "Because $\\forall x\\,P(x)$ is not a formula",
+            "Because generalization is not sound",
+            "Because the deduction theorem was stated only for assumptions that are sentences"
+          ],
+          "answer": 3,
+          "explain": "$P(x)\\to\\forall x\\,P(x)$ is false if $P$ is true for the value of $x$, but not for all elements. The variable $x$ is free in the assumption, so the deduction theorem does not apply.",
+          "hint": "Look at the condition in the deduction theorem."
         },
         {
           "type": "numeric",
-          "q": "In a Hilbert system with modus ponens as the only inference rule, how many premises does an application of MP take?",
-          "answer": 2,
-          "tol": 0,
-          "explain": "Modus ponens: from $\\varphi$ and $\\varphi\\to\\psi$ infer $\\psi$. Two premises."
+          "q": "The premises are $p$, $p\\to q$, $q\\to r$ and $r\\to s$. How many times do we need modus ponens to derive $s$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "We get $q$, then $r$, then $s$.",
+          "hint": "Which lines must come before $s$?"
+        },
+        {
+          "type": "mcq",
+          "q": "$T$ is not consistent. What is true?",
+          "choices": [
+            "$T\\vdash\\varphi$ for no sentence $\\varphi$.",
+            "$T\\vdash\\varphi$ for every sentence $\\varphi$.",
+            "$T$ has exactly one model.",
+            "$T$ is infinite."
+          ],
+          "answer": 1,
+          "explain": "From $\\varphi$ and $\\neg\\varphi$ we can derive every sentence. By soundness $T$ has no model.",
+          "hint": "What follows from a contradiction?"
         }
       ]
     },
@@ -114,35 +232,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Gödel's completeness theorem states:",
+          "q": "What does the completeness theorem say?",
           "choices": [
-            "Every true sentence of arithmetic is provable in PA.",
-            "$\\Gamma\\vdash\\varphi$ if and only if $\\Gamma\\models\\varphi$, equivalently every consistent theory has a model.",
-            "Every theory is decidable.",
-            "Every formula is equivalent to a quantifier-free formula."
+            "Every true sentence of arithmetic can be proved in Peano arithmetic.",
+            "A sentence follows from a theory exactly when it can be proved from it.",
+            "Every theory decides every sentence.",
+            "There is an algorithm that recognizes all true sentences."
           ],
           "answer": 1,
-          "explain": "Completeness equates syntactic provability with semantic entailment. The first option is the (false) statement that Gödel's incompleteness theorem refutes. The third and fourth are unrelated."
+          "explain": "$T\\vdash\\varphi$ exactly when $T\\models\\varphi$. The other statements are false."
         },
         {
           "type": "mcq",
-          "q": "Henkin's proof of completeness builds a model of a consistent theory $T$ by:",
+          "q": "What are the elements of the model in Henkin's proof?",
           "choices": [
-            "Extending $T$ to a maximal consistent theory with witnesses ($\\exists x\\,\\varphi \\Rightarrow \\varphi(c)$ for some constant $c$), then taking closed terms modulo provable equality as the domain.",
-            "Applying the compactness theorem directly.",
-            "Diagonalising against all $\\mathcal{L}$-structures.",
-            "Constructing a forcing extension of the standard model."
+            "The natural numbers",
+            "All sentences of the theory",
+            "The models of all finite subsets",
+            "Terms without variables, where two terms are the same if the theory says that they are equal"
           ],
-          "answer": 0,
-          "hint": "Henkin's construction has only the syntax to work with. What could serve as the elements of the model, and when should two of them count as equal?",
-          "explain": "Henkin's recipe: (1) add witness constants for every existential, in a chain; (2) Lindenbaum-extend to maximal consistency; (3) define $s\\sim t$ iff $T\\vdash s=t$; the quotient set of closed terms is the domain. Truth in this term model coincides with provability."
+          "answer": 3,
+          "explain": "We have only the language, so the terms must be the elements."
         },
         {
           "type": "numeric",
-          "q": "A consistent theory $T$ has at least how many models? (By the completeness theorem, the minimum guaranteed.)",
-          "answer": 1,
-          "tol": 0,
-          "explain": "Consistency $\\iff$ existence of a model. So at least $1$."
+          "q": "The language has a constant $c$ and a function $f$ with one place. The theory proves $f^5(c)=f^2(c)$, and all equations between terms that it proves follow from this one. How many elements does the model of terms have?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "They are $c,f(c),f^2(c),f^3(c),f^4(c)$. The next one is $f^2(c)$ again."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does the proof add new constants $c_\\psi$?",
+          "choices": [
+            "To give a name to an element that the theory only says to exist",
+            "To make the theory finite",
+            "To remove the equations",
+            "To make the language uncountable"
+          ],
+          "answer": 0,
+          "explain": "If $\\exists x\\,\\psi(x)$ is in the theory, some term must satisfy $\\psi$. Otherwise the sentence would be false in the model of terms.",
+          "hint": "Think of $\\exists x\\,f(x)=c$ in the figure."
+        },
+        {
+          "type": "mcq",
+          "q": "Peano arithmetic is consistent and does not decide the sentence $G$. What follows from the completeness theorem?",
+          "choices": [
+            "$G$ is true in all models.",
+            "$G$ is false in all models.",
+            "$G$ is true in some models of Peano arithmetic and false in others.",
+            "Peano arithmetic has only one model."
+          ],
+          "answer": 2,
+          "explain": "$G$ has no proof, so it is false in some model. $\\neg G$ has no proof either, so $G$ is true in some model.",
+          "hint": "Use the theorem for $G$ and for $\\neg G$."
+        },
+        {
+          "type": "mcq",
+          "q": "At some stage the theory $T_n$ is consistent, but $T_n\\cup\\{\\varphi\\}$ is not. Why can we add $\\neg\\varphi$?",
+          "choices": [
+            "Because $\\neg\\varphi$ is a logical axiom",
+            "Because $T_n$ has only finitely many sentences",
+            "Because then $T_n$ already proves $\\neg\\varphi$",
+            "Because $\\varphi$ is false in every structure"
+          ],
+          "answer": 2,
+          "explain": "From $T_n\\cup\\{\\varphi\\}$ we get a contradiction. By the deduction theorem $T_n$ proves $\\varphi\\to\\neg\\varphi$, and from this $\\neg\\varphi$.",
+          "hint": "Use the deduction theorem."
         }
       ]
     },
@@ -151,35 +309,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The compactness theorem states that a set $\\Sigma$ of first-order sentences is satisfiable iff:",
+          "q": "When does a theory have a model, by the compactness theorem?",
           "choices": [
-            "$\\Sigma$ is finite.",
-            "Every finite subset of $\\Sigma$ is satisfiable.",
-            "$\\Sigma$ is countable.",
-            "$\\Sigma$ is decidable."
+            "If each finite subset has a model",
+            "If it is finite",
+            "If one finite subset has a model",
+            "If it is countable"
           ],
-          "answer": 1,
-          "explain": "Finite-satisfiability of every finite subset implies global satisfiability. Proof: by completeness, satisfiability $\\iff$ consistency, and inconsistency requires a finite proof, hence a finite inconsistent subset."
+          "answer": 0,
+          "explain": "A contradiction has a finite proof, so it already comes from a finite subset."
         },
         {
           "type": "mcq",
-          "q": "To build a non-standard model of arithmetic from $\\mathrm{Th}(\\mathbb{N})$ via compactness, one adds a fresh constant $c$ and the sentences:",
+          "q": "We add $c\\gt0,\\ c\\gt1,\\ c\\gt2,\\dots$ to $\\operatorname{Th}(\\mathbb N)$. Why does each finite subset have a model?",
           "choices": [
-            "$c = 0, c = 1, c = 2, \\ldots$",
-            "$c \\ne \\overline{n}$ for every $n \\in \\mathbb{N}$ (where $\\overline{n}$ is the numeral for $n$).",
-            "$c < c$.",
-            "$\\forall x\\,(x < c)$."
+            "Because $c$ can be infinite in $\\mathbb N$",
+            "Because $\\operatorname{Th}(\\mathbb N)$ is finite",
+            "Because each finite set of sentences has a model",
+            "Because in $\\mathbb N$ we can take a number for $c$ that is large enough"
           ],
-          "answer": 1,
-          "hint": "You want $c$ to be an element that no standard numeral names, while every finite set of the new sentences can still be satisfied in $\\mathbb{N}$.",
-          "explain": "Each finite subset of $\\mathrm{Th}(\\mathbb{N}) \\cup \\{c \\ne \\overline{n} : n \\in \\mathbb{N}\\}$ is satisfiable in $\\mathbb{N}$ (interpret $c$ as a number larger than all numerals mentioned), so the whole set is satisfiable. The resulting model contains $c$ different from every standard numeral — a non-standard element."
+          "answer": 3,
+          "explain": "A finite subset contains only finitely many of the new sentences."
         },
         {
-          "type": "numeric",
-          "q": "Downward Löwenheim–Skolem: a satisfiable theory in a countable language has a model of cardinality $\\aleph_n$ for some $n$. Enter the smallest such $n$.",
-          "answer": 0,
-          "tol": 0,
-          "explain": "A countable model has cardinality $\\aleph_0$, so $n=0$."
+          "type": "mcq",
+          "q": "$T$ has a finite model with more than $n$ elements for every $n$. What follows?",
+          "choices": [
+            "All models of $T$ are finite.",
+            "$T$ has an infinite model.",
+            "$T$ is not consistent.",
+            "$T$ has exactly one infinite model."
+          ],
+          "answer": 1,
+          "explain": "Add the sentences “there are at least $n$ elements” for all $n$, and use compactness."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A nonstandard model of $\\operatorname{Th}(\\mathbb N)$ contains an element $c$ that is larger than $0,1,2,\\dots$. Which statement is true there?",
+          "choices": [
+            "$c$ has no predecessor.",
+            "$c$ is the largest element.",
+            "$c$ is even or $c+1$ is even.",
+            "Every nonempty subset of the model has a smallest element."
+          ],
+          "answer": 2,
+          "explain": "“$x$ or $x+1$ is even” can be written as a sentence, and it is true in $\\mathbb N$. The infinite elements form a nonempty subset without a smallest element, because $c-1$ is infinite too.",
+          "hint": "Which statement is a first-order sentence that is true in $\\mathbb N$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Is there a theory whose models are exactly the finite groups?",
+          "choices": [
+            "Yes, the axioms of a group and one more sentence",
+            "No, because there are arbitrarily large finite groups",
+            "Yes, but it needs infinitely many sentences",
+            "No, because groups have no relation symbol"
+          ],
+          "answer": 1,
+          "explain": "Such a theory would have arbitrarily large finite models. So it would have an infinite model too.",
+          "hint": "How large can finite groups be?"
+        },
+        {
+          "type": "mcq",
+          "q": "$\\varphi$ is true in all algebraically closed fields of characteristic $0$. For which primes $p$ must $\\varphi$ be true in all algebraically closed fields of characteristic $p$?",
+          "choices": [
+            "For all primes",
+            "For no prime, in general",
+            "Only for $p=2$",
+            "For all but finitely many primes"
+          ],
+          "answer": 3,
+          "explain": "A proof of $\\varphi$ uses only finitely many of the sentences $1+1\\ne0$, $1+1+1\\ne0,\\dots$. They hold in characteristic $p$ if $p$ is large.",
+          "hint": "How many axioms does a proof use?"
         }
       ]
     },
@@ -188,34 +391,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The downward Löwenheim–Skolem theorem says:",
+          "q": "$T$ is a theory in a countable language and has an uncountable model. What follows?",
           "choices": [
-            "Every theory has a finite model.",
-            "Every satisfiable theory in a countable first-order language has a countable model.",
-            "Every consistent theory has a unique model up to isomorphism.",
-            "Every model has a countable elementary extension."
+            "$T$ has a model of each infinite size.",
+            "$T$ has a finite model.",
+            "All models of $T$ are uncountable.",
+            "$T$ has a largest model."
           ],
-          "answer": 1,
-          "explain": "Downward LS: countable language + satisfiable $\\Rightarrow$ countable model. Upward LS would say models can be made arbitrarily large. Uniqueness of models is categoricity, a separate notion."
+          "answer": 0,
+          "explain": "This is the theorem of Löwenheim and Skolem. A finite model need not exist."
         },
         {
           "type": "mcq",
-          "q": "Skolem's paradox concerns the fact that:",
+          "q": "A countable model $M$ of set theory says “$r$ is uncountable”. What does this mean?",
           "choices": [
-            "ZFC is inconsistent.",
-            "ZFC has a countable model $M$, yet $M\\models$ '$\\mathbb{R}$ is uncountable'. The bijection $\\mathbb{N}\\to\\mathbb{R}^M$ exists externally but is not an element of $M$.",
-            "Every model of ZFC must be uncountable.",
-            "Cantor's theorem fails in non-standard models."
+            "$r$ has uncountably many elements in $M$.",
+            "$M$ is not a model of set theory.",
+            "$M$ contains no function from its natural numbers onto $r$.",
+            "$r$ is not an element of $M$."
           ],
-          "answer": 1,
-          "explain": "Skolem's resolution: 'uncountable in $M$' means 'no bijection $\\mathbb{N}^M\\to\\mathbb{R}^M$ exists inside $M$'. The external bijection is invisible to $M$. Uncountability is not absolute between models."
+          "answer": 2,
+          "explain": "There is such a function outside of $M$. $M$ does not contain it."
         },
         {
           "type": "numeric",
-          "q": "If a first-order theory in a countable language has an infinite model, by upward Löwenheim–Skolem it has models of every cardinality $\\kappa \\ge \\aleph_n$. Enter the smallest such $n$.",
+          "q": "How many elements has the smallest model of the sentence $\\exists x\\,\\exists y\\,\\exists z\\,(x\\ne y\\land x\\ne z\\land y\\ne z)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The sentence says that there are at least three elements."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is there no theory in a countable language whose only model, up to isomorphism, is $\\mathbb N$ with its addition and multiplication?",
+          "choices": [
+            "Because $\\mathbb N$ is countable",
+            "Because arithmetic is not consistent",
+            "Because a theory with an infinite model also has an uncountable model",
+            "Because $\\mathbb N$ has no name for each number"
+          ],
+          "answer": 2,
+          "explain": "An uncountable model is not isomorphic to $\\mathbb N$. This holds even if we take all true sentences of $\\mathbb N$.",
+          "hint": "Which sizes can the models have?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which theory can have a model of size $\\aleph_1$, but no model of size $\\aleph_0$?",
+          "choices": [
+            "One in an uncountable language",
+            "One with infinitely many sentences",
+            "One without a finite model",
+            "None at all"
+          ],
           "answer": 0,
-          "tol": 0,
-          "explain": "Upward LS: an infinite model implies models of every cardinality $\\kappa \\ge \\max(\\aleph_0, |\\mathcal{L}|) = \\aleph_0$. So $n=0$."
+          "explain": "Take $\\aleph_1$ constants, and say that all of them are different. In a countable language the theorem excludes this.",
+          "hint": "Look at the hypothesis of the theorem."
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof for size $\\kappa$ we add $\\kappa$ constants and the sentences $c_i\\ne c_j$. Why does each finite subset have a model?",
+          "choices": [
+            "Because $\\kappa$ is finite",
+            "Because $T$ has a model of size $\\kappa$ by assumption",
+            "Because the constants do not occur in the sentences",
+            "Because the infinite model of $T$ has enough different elements for finitely many constants"
+          ],
+          "answer": 3,
+          "explain": "Then compactness gives a model with $\\kappa$ different elements.",
+          "hint": "How many constants occur in a finite subset?"
         }
       ]
     },
@@ -224,34 +468,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A complete, recursively axiomatised first-order theory is automatically:",
+          "q": "$T$ is complete, and a computer can recognize its axioms. How do we decide a sentence $\\varphi$?",
           "choices": [
-            "Inconsistent.",
-            "Decidable: there is an algorithm that, given $\\varphi$, decides whether $T\\vdash\\varphi$.",
-            "Categorical in every cardinality.",
-            "Finite."
+            "We test $\\varphi$ in all models of $T$.",
+            "We list all proofs until $\\varphi$ or $\\neg\\varphi$ is proved.",
+            "We wait for a proof of $\\varphi$, and say “no” after a long time.",
+            "We add $\\varphi$ to the axioms."
           ],
           "answer": 1,
-          "explain": "Algorithm: enumerate proofs from the recursive axioms. Since $T$ is complete, exactly one of $\\varphi, \\neg\\varphi$ is a theorem; whichever appears first is the answer. Without completeness, some sentences are independent; without recursive axiomatisation we cannot enumerate proofs."
+          "explain": "Because $T$ is complete, one of the two proofs must appear."
         },
         {
           "type": "mcq",
-          "q": "Which theory admits quantifier elimination?",
+          "q": "Which formula is equivalent to $\\exists y\\,(x_1\\lt y\\land y\\lt x_2)$ in $(\\mathbb Q,\\lt)$?",
           "choices": [
-            "Peano arithmetic.",
-            "ZFC.",
-            "The theory of algebraically closed fields of fixed characteristic (ACF$_p$).",
-            "True arithmetic $\\mathrm{Th}(\\mathbb{N}, +, \\cdot, 0, 1)$."
+            "$x_1=x_2$",
+            "$x_1\\lt x_2$",
+            "$x_2\\lt x_1$",
+            "“always true”"
           ],
-          "answer": 2,
-          "explain": "ACF$_p$ admits QE in the language of rings: every formula is equivalent to a Boolean combination of polynomial equations (Tarski–Chevalley). PA and ZFC are incomplete; true arithmetic is undecidable (Tarski), so it does not admit QE."
+          "answer": 1,
+          "explain": "If $x_1\\lt x_2$, we can take $y=\\frac{x_1+x_2}2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which theory is <em>not</em> decidable?",
+          "choices": [
+            "The set of all sentences that are true in the ordered field $\\mathbb R$",
+            "Dense linear orders without ends",
+            "Algebraically closed fields of characteristic $0$",
+            "The set of all sentences that are true in $\\mathbb N$ with addition and multiplication"
+          ],
+          "answer": 3,
+          "explain": "It can speak about computations. The other three have quantifier elimination."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "What is $\\exists y\\,(x_1\\lt y\\land x_2\\lt y\\land y\\lt x_3)$ without $y$, in a dense order without ends?",
+          "choices": [
+            "$x_1\\lt x_3\\land x_2\\lt x_3$",
+            "$x_1\\lt x_3\\lor x_2\\lt x_3$",
+            "$x_1\\lt x_2$",
+            "$x_1\\lt x_2\\land x_2\\lt x_3$"
+          ],
+          "answer": 0,
+          "explain": "Each lower bound must be smaller than the upper bound. The order of $x_1$ and $x_2$ does not matter.",
+          "hint": "The larger one of $x_1$ and $x_2$ counts."
         },
         {
           "type": "numeric",
-          "q": "DLO (dense linear orders without endpoints) is $\\aleph_0$-categorical. How many countable models does DLO have, up to isomorphism?",
-          "answer": 1,
-          "tol": 0,
-          "explain": "Cantor's back-and-forth: any two countable dense linear orders without endpoints are isomorphic to $(\\mathbb{Q}, <)$. Exactly $1$ countable model up to isomorphism."
+          "q": "In $(\\mathbb Z,\\lt)$ let $x_1=0$. What is the smallest integer $x_2$ for which $\\exists y\\,(x_1\\lt y\\land y\\lt x_2)$ is true?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "For $x_2=1$ there is no integer between. For $x_2=2$ we take $y=1$.",
+          "hint": "There must be an integer between them."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can a computer not recognize a set of axioms for all true sentences of $\\mathbb N$ with addition and multiplication?",
+          "choices": [
+            "Because the language is not countable",
+            "Because $\\operatorname{Th}(\\mathbb N)$ is not consistent",
+            "Because $\\operatorname{Th}(\\mathbb N)$ is complete and not decidable",
+            "Because $\\mathbb N$ has nonstandard models"
+          ],
+          "answer": 2,
+          "explain": "A complete theory with axioms that a computer can recognize is decidable.",
+          "hint": "Use the theorem on complete theories."
         }
       ]
     }
