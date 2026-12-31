@@ -1278,6 +1278,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Partitions. Plane figures of js/figures/partition-planes.mjs: boxes, bars, numbers and columns to tap, buttons, a slider.
+    page: 'partitions-generating-functions.html',
+    interact: [
+      { widget: 'w-pt-mirror', click: '#w-pt-mirror-board [data-key="a1"]' },
+      { widget: 'w-pt-double', click: '#w-pt-double-board [data-key="b1"]' },
+      { widget: 'w-pt-move', click: '#pf-m button' },
+      { widget: 'w-pt-sides', click: '#w-pt-sides-board [data-key="p3"]' },
+      { widget: 'w-pt-rows', click: '#pr-m [data-v="7"]' },
+      { widget: 'w-pt-eta', range: '#pe-t' },
+    ],
+    quiz: 'partition-function-pn',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
