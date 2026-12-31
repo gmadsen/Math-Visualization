@@ -124,7 +124,7 @@ const percent = (v) => `${(100 * v).toFixed(1).replace(/\.0$/, '')}\\,\\%`;
 /** @param {Mode} mode @param {State} s */
 export function readoutTeX(mode, s) {
   if (mode === 'cycle') { const b = balance(s.c); return `The corner is $V=${s.c[0]}$, $p=${s.c[1]}$. In one round the gas takes in the heat $${num(b.got)}$ and gives back $${num(b.gave)}$. It does the work $${num(b.work)}$${b.work > 0 ? `, that is $${percent(b.work / b.got)}$ of the heat taken in` : b.work < 0 ? ', so we must do work on it' : ''}.`; }
-  if (mode === 'engine') return `In one round the engine takes in $T_h\\,\\Delta S=${s.h * s.s}$ joules of heat, does $${(s.h - s.l) * s.s}$ joules of work and gives back $T_c\\,\\Delta S=${s.l * s.s}$ joules. So $${percent(share(s))}$ of the heat become work.`;
+  if (mode === 'engine') return `In one round the engine takes in $T_h\\,\\Delta S=${s.h * s.s}$ joules of heat, does $${(s.h - s.l) * s.s}$ joules of work and gives back $T_c\\,\\Delta S=${s.l * s.s}$ joules. So $${percent(share(s))}$ of the heat becomes work.`;
   if (mode === 'vapour') { const v = volumes(s.T, s.p), [A, B] = areas(s); return `$T=${s.T.toFixed(2)}$, $p=${s.p.toFixed(2)}$. ${v.length < 3 ? `The level meets the curve once, at $V=${num(v[0])}$.` : `The level meets the curve at $V=${v.map((x) => num(x)).join(',\\ ')}$. The area below the level is $${num(A, 3)}$, the area above it $${num(B, 3)}$.`}`; }
   const ends = [warmth(s, 0), warmth(s, 1)]; return `At the time $${s.t.toFixed(2)}$ the left end has the temperature $${num(ends[0])}$ and the right end $${num(ends[1])}$. In the long run it is $${num(mean(s))}$ everywhere. The entropy has grown by $${num(gain(s), 3)}$.`;
 }
@@ -148,14 +148,14 @@ export const GOALS = {
     {
       goal: 'Turn at least half of the heat taken in into work.',
       impossible: true,
-      check: ({ c }) => { const b = balance(c); return b.work <= 0 ? 'the gas does no work.' : `only $${percent(b.work / b.got)}$ of the heat become work.`; },
+      check: ({ c }) => { const b = balance(c); return b.work <= 0 ? 'the gas does no work.' : `only $${percent(b.work / b.got)}$ of the heat becomes work.`; },
       why: 'On the way to the right the gas needs the heat $\\tfrac52p(V-1)$, and the work is only $(p-1)(V-1)$. So the share stays below $\\tfrac25$, however large the rectangle is.',
     },
   ],
   engine: [
     {
       goal: 'Turn exactly half of the heat into work.',
-      check: (s) => s.h === 2 * s.l || `$${percent(share(s))}$ of the heat become work.`,
+      check: (s) => s.h === 2 * s.l || `$${percent(share(s))}$ of the heat becomes work.`,
       why: 'The share is $1-\\frac{T_c}{T_h}$. It is one half if $T_h$ is twice $T_c$.',
       hint: 'Compare the heights of the two parts on the left.',
     },
