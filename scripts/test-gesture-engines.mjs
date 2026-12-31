@@ -341,7 +341,6 @@ const BOOT_ONLY = [
   'belief-grid-localization',
   'build-a-formula',
   'complex-map-2d',
-  'cup-product-grid',
   'eigenvector-explorer-2d',
   'functional-equation-mirror',
   'knot-crossing-toggle',

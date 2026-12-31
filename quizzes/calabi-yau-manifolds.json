@@ -6,39 +6,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which characterisation is **not** equivalent to the others for a compact Kähler $n$-fold $X$?",
+          "q": "What does it mean that the canonical bundle $K_X$ is trivial?",
           "choices": [
-            "$c_1(X) = 0$ in $H^2(X, \\mathbb{R})$",
-            "Trivial canonical bundle $K_X \\cong \\mathcal{O}_X$",
-            "Existence of a nowhere-vanishing holomorphic $n$-form",
-            "Vanishing $h^{1,0}(X)$"
+            "$X$ has no holomorphic forms",
+            "Each $n$-form is $0$",
+            "There is a holomorphic $n$-form without zeros",
+            "$X$ is a product of tori"
           ],
-          "answer": 3,
-          "explain": "The first three are equivalent (and define a CY in the strict sense). Vanishing of $h^{1,0}$ is an *extra* condition some authors impose to rule out tori — for example $h^{1,0}(\\mathrm{K3}) = 0$ but $h^{1,0}(\\text{elliptic curve}) = 1$, and both are CY by the first three criteria."
+          "answer": 2,
+          "explain": "If $\\Omega$ has no zeros, then each other $n$-form is a function times $\\Omega$."
         },
         {
           "type": "mcq",
-          "q": "Yau's theorem (Calabi conjecture) tells us:",
+          "q": "What does Yau's theorem say about a Calabi–Yau manifold?",
           "choices": [
-            "Every Kähler class on a CY contains a unique Ricci-flat Kähler metric",
-            "Every CY admits a flat Kähler metric (zero curvature)",
-            "Every CY is automatically projective",
-            "Every CY is simply connected"
+            "Each Kähler class contains exactly one metric with Ricci curvature $0$",
+            "Each Kähler metric has Ricci curvature $0$",
+            "Each Kähler class contains a flat metric",
+            "There is only one Kähler class"
           ],
           "answer": 0,
-          "explain": "Ricci-flat ($\\mathrm{Ric} = 0$), not flat ($R = 0$). The metric is unique inside each Kähler class, but the curvature tensor is generically nonzero — only its trace vanishes."
+          "explain": "Ricci curvature $0$ is weaker than flat. And there can be many Kähler classes, each with its own metric."
         },
         {
-          "type": "multi-select",
-          "q": "Which of the following are Calabi–Yau manifolds (in the broad sense $c_1 = 0$)?",
+          "type": "numeric",
+          "q": "On the sphere a form has exactly one zero, of order $1$, and exactly one pole. What is the order of the pole?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The sum of the orders is $-2=1-3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "How can we see that a K3 surface with the metric from Yau's theorem is not flat?",
           "choices": [
-            "An elliptic curve $\\mathbb{C}/\\Lambda$",
-            "$\\mathbb{P}^n$ for $n \\geq 1$",
-            "A smooth quartic surface in $\\mathbb{P}^3$ (a K3)",
-            "A smooth quintic 3-fold in $\\mathbb{P}^4$"
+            "Its volume is finite",
+            "Its Euler characteristic is $24$, and a compact flat manifold has the Euler characteristic $0$",
+            "It is simply connected, and flat manifolds are never compact",
+            "Its first Chern class is not $0$"
           ],
-          "answer": [0, 2, 3],
-          "explain": "$\\mathbb{P}^n$ has $K = \\mathcal{O}(-n-1)$, so $c_1 \\neq 0$ — it is Fano, not CY. The other three all have trivial canonical bundle by the adjunction formula on $\\mathbb{P}^N$."
+          "answer": 1,
+          "explain": "A compact flat manifold is covered by a torus with finitely many sheets, and the torus has $\\chi=0$.",
+          "hint": "Look for a number that is $0$ for each compact flat manifold."
+        },
+        {
+          "type": "mcq",
+          "q": "On an Enriques surface $K_X$ is not trivial, but $K_X^2$ is trivial. Which statement is true?",
+          "choices": [
+            "It has no metric with Ricci curvature $0$",
+            "It is a Calabi–Yau manifold by our definition",
+            "Its class $c_1$ in $H^2(X;\\mathbb R)$ is not $0$",
+            "Each Kähler class contains a metric with Ricci curvature $0$, but there is no holomorphic 2-form without zeros"
+          ],
+          "answer": 3,
+          "explain": "From $2c_1(K_X)=0$ we get $c_1=0$ with real coefficients. So Yau's theorem applies. But a 2-form without zeros would make $K_X$ trivial.",
+          "hint": "Yau's theorem uses $c_1$ with real coefficients."
         }
       ]
     },
@@ -47,29 +70,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "On a CY 3-fold $X$, what is $h^{3,0}(X)$?",
-          "choices": ["$0$", "$1$", "$h^{1,1}(X)$", "Depends on $X$"],
+          "q": "Why is $h^{n,0}=1$ on a connected Calabi–Yau manifold?",
+          "choices": [
+            "Because $\\chi$ is even",
+            "Because each holomorphic $n$-form is $\\Omega$ times a holomorphic function, and this function is constant",
+            "Because $h^{n,0}=1$ on each compact manifold",
+            "Because $b_n=1$"
+          ],
           "answer": 1,
-          "explain": "$H^{3,0}(X) = H^0(X, \\Omega^3) = H^0(X, K_X)$, and the trivialisation $K_X \\cong \\mathcal{O}_X$ gives a 1-dimensional space spanned by the holomorphic volume form $\\Omega$."
+          "explain": "On a compact connected complex manifold each holomorphic function is constant. The number $b_n$ can be much larger: for the quintic $b_3=204$."
         },
         {
           "type": "numeric",
-          "q": "The quintic 3-fold has $h^{1,1} = 1$ and $h^{2,1} = 101$. What is its Euler characteristic $\\chi$?",
-          "answer": -200,
-          "tol": 0,
-          "explain": "$\\chi = 2(h^{1,1} - h^{2,1}) = 2(1 - 101) = -200$. The diamond rows sum to $1, 0, 1, 102, 1, 0, 1$ across degrees $0,\\ldots,6$ with signs $+,-,+,-,+,-,+$."
+          "q": "A strict Calabi–Yau threefold has $h^{1,1}=2$ and $h^{2,1}=86$. What is $\\chi$?",
+          "answer": -168,
+          "tol": 0.000001,
+          "explain": "$2\\cdot(2-86)=-168$."
         },
         {
+          "type": "numeric",
+          "q": "A strict Calabi–Yau threefold has $b_3=12$. What is $h^{2,1}$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$b_3=2+2h^{2,1}$."
+        }
+      ],
+      "hard": [
+        {
           "type": "mcq",
-          "q": "Which symmetry of the Hodge diamond is **specific** to CY (and not true for an arbitrary compact Kähler manifold)?",
+          "q": "Which space describes the small changes of the complex structure of a Calabi–Yau threefold, and what is its dimension?",
           "choices": [
-            "$h^{p,q} = h^{q,p}$",
-            "$h^{p,q} = h^{n-p, n-q}$",
-            "$h^{n,0} = h^{0,0} = 1$",
-            "$\\sum (-1)^{p+q} h^{p,q} = \\chi$"
+            "$H^1(X,T_X)$, with the dimension $h^{1,1}$",
+            "$H^1(X,T_X)$, with the dimension $h^{2,1}$",
+            "$H^0(X,K_X)$, with the dimension $1$",
+            "$H^2(X;\\mathbb R)$, with the dimension $h^{1,1}$"
           ],
-          "answer": 2,
-          "explain": "Hodge symmetry, Serre duality, and the Euler-characteristic formula hold on any compact Kähler manifold. $h^{n,0} = 1 = h^{0,0}$ is the CY-specific statement, encoding the global holomorphic volume form."
+          "answer": 1,
+          "explain": "The form $\\Omega$ turns a tangent vector into a 2-form. So $T_X$ is isomorphic to the bundle of the holomorphic 2-forms, and $H^1$ of this bundle has the dimension $h^{2,1}$.",
+          "hint": "Insert a vector into $\\Omega$."
+        },
+        {
+          "type": "numeric",
+          "q": "The torus $\\mathbb C^3/\\Lambda$ is a Calabi–Yau manifold that is not strict. What is its number $h^{1,0}$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The forms $dz_1,dz_2,dz_3$ do not change if we add an element of $\\Lambda$, and they are independent. A holomorphic 1-form on the torus has constant coefficients.",
+          "hint": "Which 1-forms do not change under translations?"
         }
       ]
     },
@@ -77,40 +123,53 @@
       "title": "Examples: elliptic curves, K3, the quintic",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Why is a smooth quintic hypersurface $X \\subset \\mathbb{P}^4$ a Calabi–Yau 3-fold?",
-          "choices": [
-            "$\\mathbb{P}^4$ itself is CY",
-            "Adjunction: $K_X = (K_{\\mathbb{P}^4} \\otimes \\mathcal{O}(5))|_X = \\mathcal{O}(-5+5)|_X = \\mathcal{O}_X$",
-            "Every smooth projective 3-fold has trivial canonical bundle",
-            "It is a complete intersection of dimension $\\geq 3$"
-          ],
-          "answer": 1,
-          "explain": "$K_{\\mathbb{P}^n} = \\mathcal{O}(-n-1)$, so for a degree-$d$ hypersurface $X \\subset \\mathbb{P}^n$ the adjunction formula gives $K_X = \\mathcal{O}(d-n-1)|_X$. CY iff $d = n+1$: degree 5 in $\\mathbb{P}^4$, degree 4 in $\\mathbb{P}^3$ (K3), degree 3 in $\\mathbb{P}^2$ (elliptic curve)."
+          "type": "numeric",
+          "q": "For which degree $d$ is a smooth hypersurface in $\\mathbb P^5$ a Calabi–Yau manifold?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$d=N+1=6$. It has the dimension $4$."
         },
         {
           "type": "mcq",
-          "q": "What is the Hodge diamond of a K3 surface?",
+          "q": "What is $K_X$ for a smooth surface of degree $5$ in $\\mathbb P^3$?",
           "choices": [
-            "$1; 0,0; 1,20,1; 0,0; 1$",
-            "$1; 1,1; 1,2,1; 1,1; 1$",
-            "$1; 0,0; 1,0,1; 0,0; 1$",
-            "$1; 1,1; 1,20,1; 1,1; 1$"
+            "$\\mathcal O$",
+            "$\\mathcal O(-1)$",
+            "$\\mathcal O(5)$",
+            "$\\mathcal O(1)$"
+          ],
+          "answer": 3,
+          "explain": "$d-N-1=5-3-1=1$."
+        },
+        {
+          "type": "numeric",
+          "q": "A K3 surface has $\\chi=24$ and $b_1=b_3=0$. What is $b_2$?",
+          "answer": 22,
+          "tol": 0.000001,
+          "explain": "$24=1+b_2+1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Three equations of degrees $2$, $2$ and $d$ in $\\mathbb P^6$ give a smooth Calabi–Yau threefold. What is $d$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The sum of the degrees must be $N+1=7$.",
+          "hint": "Use $K_X=\\mathcal O(d_1+d_2+d_3-N-1)|_X$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the quotient of a complex torus of dimension $1$ by $z\\mapsto-z$ not give a Calabi–Yau curve?",
+          "choices": [
+            "Because $dz$ becomes $-dz$, so the form does not come from the quotient",
+            "Because the map has no fixed points",
+            "Because the quotient is not compact",
+            "Because the quotient has $16$ singular points"
           ],
           "answer": 0,
-          "explain": "K3 has $h^{1,0} = h^{0,1} = 0$ (simply connected, $b_1 = 0$) and $h^{1,1} = 20$. Total Betti numbers $b_0=1, b_1=0, b_2=22, b_3=0, b_4=1$ and $\\chi = 24$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following degrees $d$ make a smooth hypersurface $X^{n-1} \\subset \\mathbb{P}^n$ Calabi–Yau?",
-          "choices": [
-            "$d = n$",
-            "$d = n+1$",
-            "$d = 2n$",
-            "Any degree, as long as $X$ is smooth"
-          ],
-          "answer": 1,
-          "explain": "Adjunction gives $K_X = \\mathcal{O}(d - n - 1)|_X$; this is trivial iff $d = n+1$. Smaller $d$ gives Fano, larger $d$ gives general type."
+          "explain": "In dimension $2$ there are two signs, and they cancel. In dimension $1$ there is only one. The quotient is a sphere.",
+          "hint": "What does the map do with the form $dz$?"
         }
       ]
     },
@@ -119,34 +178,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In a family $\\{X_t\\}$ of CY $n$-folds, the period integrals $\\Pi_i(t) = \\int_{\\gamma_i} \\Omega_t$ are functions of $t$ that:",
+          "q": "Why do the periods of a family satisfy a linear differential equation?",
           "choices": [
-            "Are always polynomial in $t$",
-            "Satisfy a linear ODE — the Picard–Fuchs equation — derived from Gauss–Manin",
-            "Are locally constant by Stokes' theorem",
-            "Are independent of the choice of cycle $\\gamma_i$"
+            "Because $\\Omega$ does not depend on the parameter",
+            "Because the periods are integers",
+            "Because the cohomology has a finite dimension, so the derivatives of $\\Omega$ are linearly dependent",
+            "Because each period is a polynomial"
           ],
-          "answer": 1,
-          "explain": "The Gauss–Manin connection on $H^n_{\\mathrm{dR}}$ flat-translates cohomology classes; differentiating the periods enough times produces a linear relation, the Picard–Fuchs ODE. Solutions are typically transcendental (hypergeometric for the quintic)."
-        },
-        {
-          "type": "mcq",
-          "q": "Monodromy of the period map around a singular point in moduli measures:",
-          "choices": [
-            "How $\\Omega_t$ changes when you go around the puncture",
-            "The action on $H_n(X,\\mathbb{Z})$ when the cycles $\\gamma_i$ are transported around the singular fibre",
-            "The diffeomorphism class of the singular fibre",
-            "Nothing — periods are single-valued"
-          ],
-          "answer": 1,
-          "explain": "Monodromy is the parallel-transport action on integral cohomology after looping around a discriminant point. For a maximally unipotent boundary point of the quintic, the monodromy logarithm is nilpotent of index 4 — this is the data that mirror symmetry uses to identify the large-volume limit on the $A$-side."
-        },
-        {
-          "type": "mcq",
-          "q": "The mirror quintic family is governed by a Picard–Fuchs operator of order:",
-          "choices": ["2", "3", "4", "5"],
           "answer": 2,
-          "explain": "Order 4, matching $\\dim H^3(X,\\mathbb{C}) = 2 + 2h^{2,1} = 4$ for the mirror (which has $h^{2,1} = 1$). The four solutions encode the prepotential and, via mirror symmetry, the genus-0 Gromov–Witten invariants of the original quintic."
+          "explain": "If the dimension is $r$, then the $r+1$ classes $\\Omega,\\Omega',\\dots,\\Omega^{(r)}$ are linearly dependent."
+        },
+        {
+          "type": "numeric",
+          "q": "A family of strict threefolds has $h^{2,1}=1$. What is the dimension of $H^3(X;\\mathbb C)$?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$2+2\\cdot1=4$. So the equation has the order at most $4$."
+        },
+        {
+          "type": "mcq",
+          "q": "The parameter $\\lambda$ goes once around $0$, against the clock. What happens to $\\tau$ in our figure?",
+          "choices": [
+            "It stays the same",
+            "It becomes $-\\tau$",
+            "It becomes $\\tau+2$",
+            "It becomes $2\\tau$"
+          ],
+          "answer": 2,
+          "explain": "The loop $\\gamma_2$ becomes $\\gamma_2+2\\gamma_1$, so $\\omega_2/\\omega_1$ increases by $2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the coefficient of $z$ in $\\sum_k\\frac{(3k)!}{(k!)^3}z^k$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "$3!/1=6$. This series is a period of the cubic curves $x_1+x_2+\\frac z{x_1x_2}=1$.",
+          "hint": "Put $k=1$."
+        },
+        {
+          "type": "mcq",
+          "q": "The solution $f_1=f_0\\log z+\\dots$ is continued once around $z=0$, against the clock. What do we get?",
+          "choices": [
+            "$f_1+2\\pi i\\,f_0$",
+            "$f_1$",
+            "$2\\pi i\\,f_1$",
+            "$f_1+f_0$"
+          ],
+          "answer": 0,
+          "explain": "The logarithm increases by $2\\pi i$, and the power series do not change.",
+          "hint": "What happens to $\\log z$?"
         }
       ]
     },
@@ -154,40 +236,58 @@
       "title": "Mirror symmetry: swapping the diamond",
       "questions": [
         {
-          "type": "mcq",
-          "q": "If $(X, Y)$ is a mirror pair of CY 3-folds, which equality holds?",
-          "choices": [
-            "$h^{1,1}(X) = h^{1,1}(Y)$",
-            "$h^{1,1}(X) = h^{2,1}(Y)$ and $h^{2,1}(X) = h^{1,1}(Y)$",
-            "$\\chi(X) = \\chi(Y)$",
-            "$X \\cong Y$ as complex manifolds"
-          ],
-          "answer": 1,
-          "explain": "Mirror symmetry swaps the two non-trivial entries of the CY 3-fold Hodge diamond. Consequently $\\chi(X) = -\\chi(Y)$: the quintic ($\\chi = -200$) is mirror to a 3-fold with $\\chi = +200$."
+          "type": "numeric",
+          "q": "A strict Calabi–Yau threefold has $\\chi=-176$. What is the Euler characteristic of its mirror?",
+          "answer": 176,
+          "tol": 0.000001,
+          "explain": "The mirror exchanges $h^{1,1}$ and $h^{2,1}$, so $\\chi$ changes its sign."
         },
         {
           "type": "mcq",
-          "q": "On the physics side, mirror symmetry is a duality between:",
+          "q": "What is exchanged by mirror symmetry?",
           "choices": [
-            "Type IIA on $X$ and type IIB on $Y$",
-            "Bosonic and supersymmetric string theory",
-            "Open and closed strings on the same target",
-            "Gauge theory and gravity"
+            "The points and the lines of a quintic",
+            "The dimension and the degree",
+            "The numbers $h^{3,0}$ and $h^{0,0}$",
+            "The parameters of size and the parameters of shape"
           ],
-          "answer": 0,
-          "explain": "The two type-II string theories compactified on mirror CY 3-folds give the same 4D effective theory. The exchange swaps the Kähler moduli (controlled by $h^{1,1}$) with the complex-structure moduli (controlled by $h^{2,1}$)."
+          "answer": 3,
+          "explain": "The number $h^{1,1}$ belongs to the Kähler classes and $h^{2,1}$ to the complex structures."
         },
         {
           "type": "mcq",
-          "q": "The Candelas–de la Ossa–Green–Parkes prediction for the quintic is a count of:",
+          "q": "Why can a manifold with $h^{2,1}=0$ not have a Calabi–Yau threefold as its mirror?",
           "choices": [
-            "Lines on a generic quintic",
-            "Rational curves of every degree on a generic quintic 3-fold",
-            "Holomorphic 3-forms on the quintic",
-            "Periods of $\\Omega$ over integral cycles"
+            "The mirror would have $\\chi=0$",
+            "The mirror would have $h^{1,1}=0$, but the Kähler class is not $0$",
+            "The mirror would be singular",
+            "The mirror would have the dimension $2$"
           ],
           "answer": 1,
-          "explain": "The number of rational curves of each degree (genus-0 Gromov–Witten invariants) on the quintic was extracted from the periods of the mirror family — degree 1: 2875, degree 2: 609250, etc. — and later proved by Givental and Lian–Liu–Yau."
+          "explain": "The class of the Kähler form lies in $H^{1,1}$, so $h^{1,1}\\ge1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Suppose that $C(q)=5+10q+90q^2+\\dots$ for some counting problem with $C(q)=5+\\sum_dn_dd^3\\frac{q^d}{1-q^d}$. What is $n_2$?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "The coefficient of $q^2$ is $n_1+8n_2=10+8n_2=90$.",
+          "hint": "The term with $d=1$ also contributes to $q^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which functions on the side of the mirror $Y$ were used to count the lines on the quintic?",
+          "choices": [
+            "The Hodge numbers of $Y$",
+            "The periods of $Y$",
+            "The number of lines on $Y$",
+            "The volume of $Y$"
+          ],
+          "answer": 1,
+          "explain": "The periods $f_0$ and $f_1$ give the parameter $q$ and the function $C(q)$.",
+          "hint": "They are solutions of a differential equation."
         }
       ]
     },
@@ -196,39 +296,52 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Why are CY 3-folds the geometries used to compactify the extra dimensions of superstring theory?",
+          "q": "A torus $X$ has the base $3$ and circles of length $\\frac12$. What is the area of its mirror?",
           "choices": [
-            "They are easy to write down explicitly",
-            "Ricci-flatness + holonomy $\\mathrm{SU}(3)$ preserves $\\mathcal{N}=1$ supersymmetry in 4D",
-            "Their Hodge numbers count gauge bosons",
-            "They have no moduli"
+            "$\\frac32$",
+            "$\\frac23$",
+            "$\\frac16$",
+            "$6$"
           ],
-          "answer": 1,
-          "explain": "10D $\\mathcal{N}=1$ string on $\\mathbb{R}^{1,3} \\times X$ preserves $\\mathcal{N}=1$ in 4D iff $X$ has holonomy contained in $\\mathrm{SU}(n)$, i.e. $X$ is Calabi–Yau (the Killing-spinor equation reduces to a covariant constant spinor, which exists exactly when $\\mathrm{Ric} = 0$ Kähler)."
+          "answer": 3,
+          "explain": "The dual circles have the length $2$, and $3\\cdot2=6$."
+        },
+        {
+          "type": "numeric",
+          "q": "The spacetime of superstring theory has the dimension $10$. What is the complex dimension of the small space $X$, if we see $4$ dimensions?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The real dimension is $10-4=6$."
         },
         {
           "type": "mcq",
-          "q": "Donaldson–Thomas invariants of a CY 3-fold $X$ count:",
+          "q": "Why do we expect only finitely many curves of each class on a Calabi–Yau threefold?",
           "choices": [
-            "Holomorphic curves in $X$",
-            "Stable ideal sheaves with fixed Chern character",
-            "Critical points of a Morse function on $X$",
-            "Rational points of $X$ over $\\mathbb{F}_p$"
+            "Because the expected dimension of the family is $0$",
+            "Because it is compact",
+            "Because each curve is a line",
+            "Because $h^{1,1}$ is finite"
           ],
-          "answer": 1,
-          "explain": "DT invariants are virtual counts of stable ideal sheaves on $X$ — equivalently subschemes — and are conjecturally equivalent (MNOP) to Gromov–Witten counts of the same $X$. On the mirror side they swap with another curve count."
+          "answer": 0,
+          "explain": "For $n=3$ and $c_1(X)=0$ the formula $(n-3)(1-g)+\\int_Cc_1(X)$ gives $0$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A group with $20$ elements acts without fixed points on a Calabi–Yau threefold with $\\chi=-120$. The quotient is again a Calabi–Yau threefold. How many families of particles does the simplest model give for the quotient?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\chi=-120/20=-6$, and $\\frac12\\cdot6=3$.",
+          "hint": "First calculate the Euler characteristic of the quotient."
         },
         {
-          "type": "mcq",
-          "q": "The Strominger–Yau–Zaslow conjecture asserts that a CY 3-fold near a large-complex-structure limit admits:",
-          "choices": [
-            "A Ricci-flat Einstein metric",
-            "A holomorphic embedding into $\\mathbb{P}^N$",
-            "A special-Lagrangian $T^3$-fibration $X \\to B$, with the mirror obtained by dualising the fibres",
-            "A free action of a finite group whose quotient is again CY"
-          ],
+          "type": "numeric",
+          "q": "What is the expected dimension of the family of the lines, that is, of the curves of genus $0$ and degree $1$, on a smooth cubic threefold in $\\mathbb P^4$? Here $\\int_Cc_1(X)=2$.",
           "answer": 2,
-          "explain": "SYZ realises mirror symmetry T-duality fibrewise: dualising the special-Lagrangian 3-torus fibres of $X \\to B$ produces the mirror $Y \\to B$, giving a geometric (and not merely Hodge-theoretic) explanation for why mirrors exist."
+          "tol": 0.000001,
+          "explain": "$(3-3)(1-0)+2=2$. In fact the lines on a cubic threefold form a surface.",
+          "hint": "Use the formula with $n=3$ and $g=0$."
         }
       ]
     }

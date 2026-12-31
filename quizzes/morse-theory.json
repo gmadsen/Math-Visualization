@@ -5,43 +5,58 @@
       "title": "Morse functions",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A smooth function $f\\colon M\\to\\mathbb{R}$ is called Morse when every critical point...",
-          "choices": [
-            "is isolated, regardless of the Hessian",
-            "has invertible Hessian (non-degenerate)",
-            "is a local minimum",
-            "has rational coordinates"
-          ],
-          "answer": 1,
-          "hint": "Non-degenerate means $\\det \\mathrm{Hess}(f) \\ne 0$ at the critical point.",
-          "explain": "Morse = every critical point is non-degenerate, i.e. the Hessian is an invertible symmetric matrix. Non-degeneracy automatically implies isolated, but the converse fails (think $f(x)=x^4$)."
+          "type": "numeric",
+          "q": "What is the index of the critical point $0$ of $f=x^2-y^2-3z^2$ on $\\mathbb R^3$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The Hessian has the eigenvalues $2,-2,-6$. Two of them are negative."
         },
         {
           "type": "mcq",
-          "q": "On a chart around a non-degenerate critical point, the Morse lemma writes $f$ as $-x_1^2-\\cdots-x_k^2 + x_{k+1}^2+\\cdots+x_n^2 + c$. The integer $k$ is called the...",
+          "q": "Which function on $\\mathbb R$ is not a Morse function?",
           "choices": [
-            "degree of $f$",
-            "Morse index",
-            "Hessian determinant",
-            "codimension"
+            "$x^2$",
+            "$x^3$",
+            "$x^3-x$",
+            "$\\cos x$"
           ],
           "answer": 1,
-          "hint": "It counts the negative eigenvalues of the Hessian.",
-          "explain": "The Morse index $k$ is the number of negative eigenvalues of the Hessian — equivalently, the dimension of the maximal subspace on which the Hessian is negative definite."
+          "explain": "The critical point of $x^3$ is $0$, and there the second derivative is $0$. The function $x^3-x$ has the critical points $\\pm\\frac1{\\sqrt3}$ with second derivatives $\\ne0$."
         },
         {
           "type": "mcq",
-          "q": "Why is it harmless to assume the function we study is Morse?",
+          "q": "What does Morse's lemma say about two nondegenerate critical points with the same index, on manifolds of the same dimension?",
           "choices": [
-            "Every smooth function is automatically Morse.",
-            "Morse functions are dense in $C^\\infty(M,\\mathbb{R})$, so we may perturb any $f$ to one.",
-            "Only Morse functions admit a gradient.",
-            "Sard's theorem produces them for free."
+            "They have the same value of $f$",
+            "They lie on the same manifold",
+            "In suitable coordinates $f$ looks the same near both, up to a constant",
+            "They can be removed"
           ],
+          "answer": 2,
+          "explain": "Near both points $f$ is a constant plus the same sum of squares with signs."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "What is the index of $f=x^2+6xy+y^2$ at $0$?",
           "answer": 1,
-          "hint": "Density in the smooth topology lets us perturb generic statements.",
-          "explain": "Morse functions form an open dense subset of $C^\\infty(M,\\mathbb{R})$: an arbitrary smooth $f$ can be perturbed by an arbitrarily small amount to a Morse function. So results about Morse functions transfer to generic smooth ones."
+          "tol": 0.000001,
+          "explain": "Here $a=c=1$ and $b=3$, so $ac-b^2=-8\\lt0$. The two eigenvalues have different signs.",
+          "hint": "Calculate $ac-b^2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the index not depend on the coordinates?",
+          "choices": [
+            "Because $H$ and $J^THJ$ have the same number of negative eigenvalues for each invertible $J$",
+            "Because the Hessian is the same matrix in all coordinates",
+            "Because the eigenvalues do not change",
+            "Because the determinant does not change"
+          ],
+          "answer": 0,
+          "explain": "The eigenvalues and the determinant do change. The number of negative eigenvalues is the largest dimension of a subspace on which the form is negative, and this does not need coordinates.",
+          "hint": "What happens to the Hessian if we change the coordinates?"
         }
       ]
     },
@@ -50,42 +65,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "If $f$ has no critical values in $[a,b]$, how does the sublevel set $M^a=\\{f\\le a\\}$ relate to $M^b=\\{f\\le b\\}$?",
+          "q": "There is no critical value in $[a,b]$. What do we know about $M^a$ and $M^b$?",
           "choices": [
-            "$M^b$ has strictly more components.",
-            "$M^a$ is a deformation retract of $M^b$ — they are diffeomorphic.",
-            "$M^b$ has strictly larger Euler characteristic.",
-            "There is no relation."
+            "They are equal",
+            "They have different Euler characteristics",
+            "$M^b$ has one more component",
+            "They are diffeomorphic"
           ],
-          "answer": 1,
-          "hint": "Use the gradient flow downward to push $M^b$ onto $M^a$.",
-          "explain": "Without a critical value in between, the (rescaled) negative gradient flow gives a smooth deformation retraction of $M^b$ onto $M^a$. Topology only changes when $c$ crosses a critical value."
+          "answer": 3,
+          "explain": "The flow of the rescaled gradient moves $M^b$ onto $M^a$. The sets are different, but they have the same shape."
         },
         {
           "type": "mcq",
-          "q": "When $c$ crosses a critical value of a Morse function with a single index-$k$ critical point, $M^{c+\\epsilon}$ is obtained from $M^{c-\\epsilon}$ by attaching...",
+          "q": "The water passes a critical point of index $0$. What happens?",
           "choices": [
-            "an $n$-cell",
-            "a $k$-handle $D^k\\times D^{n-k}$",
-            "a single point",
-            "the cone on $\\partial M^{c-\\epsilon}$"
+            "Two lakes join",
+            "A new lake appears",
+            "An island is flooded",
+            "Nothing"
           ],
           "answer": 1,
-          "hint": "The stable manifold of the critical point has dimension equal to the Morse index $k$.",
-          "explain": "The thickened version of the index-$k$ cell is a $k$-handle: $D^k\\times D^{n-k}$ glued along $\\partial D^k\\times D^{n-k}$. The descending disk has dimension $k$; the ascending disk has dimension $n-k$."
+          "explain": "A $0$-handle is a new ball that is not glued to anything."
+        },
+        {
+          "type": "numeric",
+          "q": "A manifold has the dimension $5$. A $2$-handle is $D^2\\times D^m$. What is $m$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "The dimensions add up to $5$, so $m=5-2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "At a pass of a landscape the level $c$ of the water rises over the critical value. Which statement is always true?",
+          "choices": [
+            "The number of lakes decreases by $1$",
+            "The Euler characteristic of the flooded part decreases by $1$",
+            "A new island appears",
+            "The number of loops increases by $1$"
+          ],
+          "answer": 1,
+          "explain": "A band has been attached, and this changes the Euler characteristic by $-1$. Whether two lakes join or a loop is closed depends on where the ends of the band are.",
+          "hint": "There are two different cases in the first figure."
         },
         {
           "type": "mcq",
-          "q": "On the standard height function on $S^2$ (north and south poles), the handle decomposition consists of:",
+          "q": "Why must $[a,b]$ contain no critical value in the proof of theorem A?",
           "choices": [
-            "two 1-handles",
-            "a 0-handle (disk) and a 2-handle (disk) glued along $S^1$",
-            "an infinite chain of cells",
-            "a single 2-handle"
+            "Because $M$ would not be compact",
+            "Because the vector field $-\\nabla f/|\\nabla f|^2$ is not defined where $\\nabla f=0$",
+            "Because the metric would not exist",
+            "Because $f$ would not be smooth"
           ],
           "answer": 1,
-          "hint": "South pole = index 0, north pole = index 2.",
-          "explain": "South pole is a minimum (index 0): a 0-handle = $D^0\\times D^2$, a 2-disk. North pole is a maximum (index 2): a 2-handle = $D^2\\times D^0$, another 2-disk. Glued along their boundary circle they make $S^2$."
+          "explain": "At a critical point the gradient is $0$, and we cannot divide by its length.",
+          "hint": "Look at the vector field in the proof."
         }
       ]
     },
@@ -93,43 +128,58 @@
       "title": "CW structure",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The CW structure produced from a Morse function on $M$ has one cell of dimension $k$ for every...",
-          "choices": [
-            "smooth chart of $M$",
-            "critical point of $f$ of Morse index $k$",
-            "connected component of $M$",
-            "homology class of $M$"
-          ],
-          "answer": 1,
-          "hint": "Index $k$ critical point gives a $k$-cell.",
-          "explain": "Up to homotopy the $k$-handle attached at an index-$k$ critical point is a $k$-cell. So there is exactly one $k$-cell per index-$k$ critical point — that is the CW structure."
+          "type": "numeric",
+          "q": "A Morse function on a closed surface has $2$ minima, $6$ saddles and $2$ maxima. What is the Euler characteristic of the surface?",
+          "answer": -2,
+          "tol": 0.000001,
+          "explain": "$2-6+2=-2$. If the surface is orientable and connected, it has the genus $2$."
         },
         {
           "type": "mcq",
-          "q": "A height-function Morse decomposition of the torus $T^2$ (standard embedding in $\\mathbb{R}^3$) has critical points at indices $0,1,1,2$. The resulting CW structure has:",
+          "q": "A disk has two straight bands whose ends alternate around the edge. How many boundary circles are there?",
           "choices": [
-            "one 0-cell, two 1-cells, one 2-cell",
-            "four 2-cells",
-            "one cell of each dimension $0,1,2,3$",
-            "two 0-cells and two 1-cells"
+            "$4$",
+            "$2$",
+            "$3$",
+            "$1$"
+          ],
+          "answer": 3,
+          "explain": "This is the torus without a disk. If the ends do not alternate, there are $3$ boundary circles."
+        },
+        {
+          "type": "mcq",
+          "q": "The function $f$ on a closed manifold of dimension $4$ has a critical point of index $1$. What is its index for $-f$?",
+          "choices": [
+            "$3$",
+            "$1$",
+            "$-1$",
+            "$4$"
           ],
           "answer": 0,
-          "hint": "Read off cell counts directly from the index list.",
-          "explain": "Each index $k$ contributes one $k$-cell: indices $0,1,1,2$ give one 0-cell, two 1-cells, one 2-cell — exactly the standard CW structure on $T^2$."
-        },
+          "explain": "All eigenvalues of the Hessian change their sign, so the index becomes $4-1=3$."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "The Euler characteristic of $M$ in terms of critical-point counts $c_k$ is:",
+          "q": "Suppose that the two ends of a band lie on two different pieces. How do the Betti numbers $b_0$ and $b_1$ change?",
           "choices": [
-            "$\\sum_k c_k$",
-            "$\\sum_k (-1)^k c_k$",
-            "$c_0 \\cdot c_n$",
-            "$\\prod_k c_k$"
+            "$b_0$ increases by $1$",
+            "$b_1$ increases by $1$",
+            "$b_0$ decreases by $1$",
+            "Both increase by $1$"
           ],
-          "answer": 1,
-          "hint": "Cellular Euler characteristic: alternating sum of cell counts.",
-          "explain": "The CW Euler characteristic is $\\sum_k (-1)^k (\\text{number of } k\\text{-cells})$, which from a Morse function reads $\\sum_k (-1)^k c_k(f)$. This is independent of the Morse function chosen."
+          "answer": 2,
+          "explain": "The two pieces become one. No new loop appears. If the ends lie on the same piece, then $b_1$ increases by $1$.",
+          "hint": "Think of two lakes."
+        },
+        {
+          "type": "numeric",
+          "q": "A closed connected surface has a Morse function with $1$ minimum, $1$ maximum and Euler characteristic $-3$. How many saddles does the function have?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$1-c_1+1=-3$ gives $c_1=5$. The surface is not orientable, since the number is odd.",
+          "hint": "Use $c_0-c_1+c_2=\\chi$."
         }
       ]
     },
@@ -137,43 +187,58 @@
       "title": "Morse inequalities",
       "questions": [
         {
-          "type": "mcq",
-          "q": "The weak Morse inequality states that for any Morse $f$ and any $k$,",
-          "choices": [
-            "$b_k(M) = c_k(f)$",
-            "$b_k(M) \\le c_k(f)$",
-            "$b_k(M) \\ge c_k(f)$",
-            "$b_k(M) \\cdot c_k(f) = \\chi(M)$"
-          ],
-          "answer": 1,
-          "hint": "Betti numbers are bounded above by index counts.",
-          "explain": "Each index-$k$ critical point contributes a $k$-cell, and Betti numbers cannot exceed the number of $k$-cells in any CW structure. Hence $b_k(M)\\le c_k(f)$."
+          "type": "numeric",
+          "q": "What is the smallest possible number of critical points of a Morse function on the torus?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "The Betti numbers are $1,2,1$, and the height of the upright torus has exactly four critical points."
         },
         {
           "type": "mcq",
-          "q": "A Morse function is called perfect when",
+          "q": "A Morse function on a closed orientable surface has $c_1=4$. What do we know about the genus $g$?",
           "choices": [
-            "$b_k(M) = c_k(f)$ for every $k$",
-            "the Hessian is the identity at each critical point",
-            "it has a unique critical point",
-            "all critical points have index 0"
-          ],
-          "answer": 0,
-          "hint": "The chain complex differential vanishes — index counts equal Betti numbers.",
-          "explain": "A perfect Morse function realises the equality case of the weak inequality: the differential in the Morse complex is zero, so the count of index-$k$ critical points equals $b_k(M)$. They exist on $\\mathbb{C}P^n$, on flag varieties, and on compact Lie groups (Bott)."
-        },
-        {
-          "type": "mcq",
-          "q": "Any Morse function on the closed orientable genus-2 surface $\\Sigma_2$ must have at least how many critical points?",
-          "choices": [
-            "2",
-            "4",
-            "6",
-            "8"
+            "$g=2$",
+            "$g\\ge2$",
+            "$g\\le2$",
+            "$g=4$"
           ],
           "answer": 2,
-          "hint": "Sum the Betti numbers: $b_0 + b_1 + b_2 = 1 + 4 + 1$.",
-          "explain": "By the weak Morse inequality, $\\sum_k c_k \\ge \\sum_k b_k = 1+4+1 = 6$. Six critical points (one min, four saddles, one max) is achieved by the standard height function."
+          "explain": "$4=c_1\\ge b_1=2g$. The genus can be smaller, because there can be more saddles than necessary."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a perfect Morse function?",
+          "choices": [
+            "A function with $c_k=b_k$ for all $k$",
+            "A function without critical points",
+            "A function with exactly two critical points",
+            "A function with only one minimum"
+          ],
+          "answer": 0,
+          "explain": "It has the smallest number of critical points of each index that the Betti numbers allow."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "All critical points of a Morse function have an even index. What follows?",
+          "choices": [
+            "The manifold is a sphere",
+            "The Euler characteristic is $0$",
+            "There are only two critical points",
+            "$c_k=b_k$ for all $k$ and each field"
+          ],
+          "answer": 3,
+          "explain": "Each boundary map goes from $C_k$ to $C_{k-1}$, and one of these two groups is $0$. So all ranks $r_k$ are $0$.",
+          "hint": "What do we know about the boundary maps?"
+        },
+        {
+          "type": "numeric",
+          "q": "A Morse function on the closed orientable surface of genus $3$ has $2$ minima and $3$ maxima. How many saddles does it have?",
+          "answer": 9,
+          "tol": 0.000001,
+          "explain": "$\\chi=2-2\\cdot3=-4$, and $2-c_1+3=-4$ gives $c_1=9$.",
+          "hint": "First calculate the Euler characteristic."
         }
       ]
     },
@@ -182,42 +247,57 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the Morse chain complex, the generators of $C_k$ are",
+          "q": "What are the generators of the group $C_k$ in the Morse complex?",
           "choices": [
-            "all points of $M$",
-            "critical points of $f$ of Morse index $k$",
-            "smooth $k$-simplices in $M$",
-            "$k$-forms on $M$"
+            "All $k$-simplices",
+            "The critical points of index $k$",
+            "The lines of descent",
+            "The points of height $k$"
           ],
           "answer": 1,
-          "hint": "One generator per index-$k$ critical point.",
-          "explain": "$C_k$ is the free abelian group (or $\\mathbb{Z}/2$-vector space) on the index-$k$ critical points of a Morse–Smale pair $(f,g)$."
+          "explain": "The lines of descent appear in the boundary map."
+        },
+        {
+          "type": "numeric",
+          "q": "Two lines go from a saddle $s$ to the same minimum $q$, with opposite signs. What is the coefficient of $q$ in $\\partial s$?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "$1-1=0$. This happens for both saddles of the tilted torus."
         },
         {
           "type": "mcq",
-          "q": "The Morse boundary $\\partial\\colon C_k \\to C_{k-1}$ counts...",
+          "q": "Which numbers does the coefficient $n(p,q)$ count?",
           "choices": [
-            "all flow lines from each generator",
-            "signed gradient flow lines between critical points whose indices differ by 1",
-            "the sum of Hessian eigenvalues",
-            "the chart transitions between critical points"
+            "The critical points between $p$ and $q$",
+            "The lines of descent from $p$ to $q$, with signs",
+            "The difference of the heights",
+            "The eigenvalues of the Hessian"
           ],
           "answer": 1,
-          "hint": "Index drops by 1 along each rigid trajectory.",
-          "explain": "For a Morse–Smale gradient, the moduli space of unparameterised flow lines from index-$k$ to index-$(k-1)$ critical points is 0-dimensional and oriented; $\\partial$ counts these signed."
-        },
+          "explain": "Here the index of $q$ is smaller by $1$ than the index of $p$."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "What does Morse homology compute?",
+          "q": "A Morse function on a closed surface has one critical point of each index $0,1,2$, and $\\partial m=2s$, $\\partial s=0$. What is $H_1$?",
           "choices": [
-            "Nothing intrinsic — it depends on $f$.",
-            "It is canonically isomorphic to the singular homology $H_*(M)$.",
-            "Only the Euler characteristic.",
-            "The fundamental group."
+            "$\\mathbb Z$",
+            "$0$",
+            "$\\mathbb Z^2$",
+            "$\\mathbb Z/2$"
           ],
-          "answer": 1,
-          "hint": "Different Morse functions give chain-homotopy-equivalent complexes.",
-          "explain": "Morse homology $HM_*(M)$ is independent of the Morse–Smale pair (continuation maps give chain homotopy equivalences) and is canonically isomorphic to singular $H_*(M;\\mathbb{Z})$."
+          "answer": 3,
+          "explain": "The cycles in degree $1$ are the multiples of $s$, and the boundaries are the multiples of $2s$. The surface is the projective plane.",
+          "hint": "Divide the cycles by the boundaries."
+        },
+        {
+          "type": "numeric",
+          "q": "In the landscape let $u=5s+yt$. For which $y$ is $u$ a cycle?",
+          "answer": -5,
+          "tol": 0.000001,
+          "explain": "$\\partial u=(5+y)(B-A)$, so $y=-5$. Then $u=5(s-t)$ is five times the boundary of the hill.",
+          "hint": "Both passes have the boundary $B-A$."
         }
       ]
     },
@@ -226,37 +306,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A pair $(f,g)$ on $M$ (Morse function plus Riemannian metric) is called Morse–Smale when, for every two critical points $p\\ne q$,",
+          "q": "Let $p$ have the index $k$ on a manifold of dimension $n$. What is the dimension of the stable manifold $W^s(p)$?",
           "choices": [
-            "$W^u(p)\\cap W^s(q) = \\emptyset$ always",
-            "$W^u(p)$ and $W^s(q)$ intersect transversally inside $M$",
-            "$\\operatorname{ind}(p) = \\operatorname{ind}(q)$ implies $p = q$",
-            "the Hessians at $p$ and $q$ commute"
+            "$n-k$",
+            "$k$",
+            "$n$",
+            "$1$"
           ],
-          "answer": 1,
-          "hint": "Transversality of stable and unstable manifolds is the defining condition.",
-          "explain": "Morse–Smale: $W^u(p)\\pitchfork W^s(q)$ for every distinct pair of critical points. Equivalently, $T_xW^u(p) + T_xW^s(q) = T_xM$ at every intersection $x$. Smale showed that for any Morse $f$, the set of metrics making $(f,g)$ Morse–Smale is open and dense in the $C^\\infty$ topology."
-        },
-        {
-          "type": "numeric",
-          "q": "If $\\operatorname{ind}(p) = 3$ and $\\operatorname{ind}(q) = 1$ and $(f,g)$ is Morse–Smale on a closed manifold, what is the dimension of the moduli space $\\mathcal{M}(p,q)/\\mathbb{R}$ of unparameterised gradient trajectories from $p$ to $q$?",
-          "answer": 1,
-          "tol": 0,
-          "hint": "Dimension formula: $\\operatorname{ind}(p) - \\operatorname{ind}(q) - 1$.",
-          "explain": "The unparameterised moduli space has dimension $\\operatorname{ind}(p)-\\operatorname{ind}(q)-1$. With indices $3$ and $1$, the dimension is $3-1-1 = 1$ — a 1-manifold whose ends are broken trajectories through an intermediate index-$2$ critical point."
+          "answer": 0,
+          "explain": "The lines that end at $p$ come from the $n-k$ directions in which $f$ goes up."
         },
         {
           "type": "mcq",
-          "q": "Why does the Morse boundary $\\partial$ count only trajectories from index-$k$ to index-$(k-1)$ critical points (not index-$(k-2)$ etc.)?",
+          "q": "Why is the upright torus with its height not a Morse–Smale pair?",
           "choices": [
-            "It is an arbitrary convention.",
-            "Only consecutive-index moduli spaces are 0-dimensional, so the count is finite and signed.",
-            "Higher-difference trajectories don't exist generically.",
-            "Trajectories between non-consecutive indices are non-orientable."
+            "It has a degenerate critical point",
+            "It has too many critical points",
+            "A line of descent goes from one saddle to the other",
+            "The height is not smooth"
           ],
-          "answer": 1,
-          "hint": "Dimension of $\\mathcal{M}(p,q)/\\mathbb{R}$ is $\\operatorname{ind}(p)-\\operatorname{ind}(q)-1$.",
-          "explain": "When $\\operatorname{ind}(p)-\\operatorname{ind}(q) = 1$, the moduli space is $0$-dimensional (a finite set of points to count); for $\\operatorname{ind}(p)-\\operatorname{ind}(q) > 1$ it is positive-dimensional and there is no 'count'. Broken trajectories of total drop $1$ form the boundary of the $1$-dimensional moduli for drop $2$, which is exactly what gives $\\partial^2=0$."
+          "answer": 2,
+          "explain": "All critical points are nondegenerate. But the line between the saddles lies in two manifolds of dimension $1$ that have the same tangent."
+        },
+        {
+          "type": "numeric",
+          "q": "For a Morse–Smale pair, what is the dimension of the set of lines from a point of index $5$ to a point of index $2$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$k-l-1=5-2-1=2$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why is $\\partial\\partial p=0$ modulo $2$?",
+          "choices": [
+            "Because each critical point has an even index",
+            "Because there are no broken lines",
+            "Because the broken lines from $p$ to $q$ are the ends of curves, and each curve has two ends",
+            "Because each line can be reversed"
+          ],
+          "answer": 2,
+          "explain": "The coefficient of $q$ counts the broken lines. They come in pairs.",
+          "hint": "Look at the case $k-l=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "Can a line of descent return to the point where it started?",
+          "choices": [
+            "No, because the function decreases strictly along the line",
+            "Yes, if the function is not a Morse function",
+            "Yes, on a torus",
+            "Only for a Morse–Smale pair"
+          ],
+          "answer": 0,
+          "explain": "Along a line that is not constant the derivative of $f(\\gamma(t))$ is $-|\\nabla f|^2\\lt0$.",
+          "hint": "What happens to the height?"
         }
       ]
     },
@@ -265,42 +370,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Consider the 1-parameter family $f_t(x) = x^3 - tx$ on $\\mathbb{R}$. For which values of $t$ is $f_t$ a Morse function?",
+          "q": "Two critical points are born together. What do we know about their indices?",
           "choices": [
-            "All $t$",
-            "Only $t = 0$",
-            "All $t \\ne 0$",
-            "Only $t > 0$"
+            "They are equal",
+            "Nothing",
+            "They are $0$ and $n$",
+            "They differ by $1$"
           ],
-          "answer": 2,
-          "hint": "Compute $f'_t(x) = 3x^2 - t$ and check when its zeros are non-degenerate.",
-          "explain": "Critical points solve $3x^2 = t$. For $t>0$ there are two: $x = \\pm\\sqrt{t/3}$, with $f''_t = 6x \\ne 0$ — both non-degenerate. For $t<0$ there are no real critical points (vacuously Morse). At $t=0$ the only critical point is $x=0$ with $f''_0(0) = 0$, degenerate — the birth-death moment."
+          "answer": 3,
+          "explain": "In the direction $x_1$ one point is a minimum and the other one a maximum. In all other directions they agree."
+        },
+        {
+          "type": "numeric",
+          "q": "For which $s$ does $x^3-sx$ have a degenerate critical point?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "The critical points are $\\pm\\sqrt{s/3}$, with the second derivatives $\\pm6\\sqrt{s/3}$. This is $0$ only for $s=0$."
         },
         {
           "type": "mcq",
-          "q": "In the family $f_t(x) = x^3 - tx$, as $t$ increases through $0$, the indices of the two critical points born at $x = \\pm\\sqrt{t/3}$ are:",
+          "q": "Two critical values cross in a family. What happens to the critical points?",
           "choices": [
-            "both $0$",
-            "both $1$",
-            "$0$ and $1$",
-            "$1$ and $2$"
+            "They disappear",
+            "They exchange their indices",
+            "They stay, and only the order of their heights changes",
+            "A third one is born"
           ],
           "answer": 2,
-          "hint": "Index of a 1-dimensional non-degenerate critical point is $0$ if $f''>0$, $1$ if $f''<0$.",
-          "explain": "At $x = +\\sqrt{t/3}$, $f''_t = 6\\sqrt{t/3} > 0$ — local minimum, index $0$. At $x = -\\sqrt{t/3}$, $f''_t < 0$ — local maximum, index $1$. The pair (index $k$, index $k+1$) born together is the universal birth-death pattern."
-        },
+          "explain": "The two points can be far away from each other on the manifold. They only have the same height for a moment."
+        }
+      ],
+      "hard": [
         {
           "type": "mcq",
-          "q": "Cerf's theorem states that the space $C^\\infty(M,\\mathbb{R})$ of smooth functions on a closed manifold $M$ admits a stratification in which",
+          "q": "Which numbers do not change if a pair of critical points is born?",
           "choices": [
-            "every $f$ is Morse",
-            "Morse functions form an open dense set; the codimension-$1$ wall is the birth-death locus, the codimension-$1$ strata of higher type are independent crossings of critical values",
-            "only finitely many $f$ are Morse",
-            "the stratification has no codimension-$1$ wall"
+            "All numbers $c_k$",
+            "The alternating sum $\\sum(-1)^kc_k$",
+            "The number of critical points",
+            "The number of minima"
           ],
           "answer": 1,
-          "hint": "Generic 1-parameter families avoid codimension-$2$ phenomena; they cross only the codimension-$1$ wall.",
-          "explain": "Cerf's theorem: Morse functions are open and dense (codimension $0$). The codimension-$1$ stratum decomposes into birth-death points (locally $x^3 - tx + \\text{quadratic}$) and independent-crossing points (two critical values cross without index change). Generic 1-parameter families meet this stratum transversally and miss everything codimension $\\ge 2$ — this is the foundation of the $h$-cobordism theorem and Kirby calculus on handle slides."
+          "explain": "Two neighbouring numbers $c_k$ and $c_{k+1}$ increase by $1$, and in the alternating sum this cancels.",
+          "hint": "Compare with the Euler characteristic."
+        },
+        {
+          "type": "mcq",
+          "q": "A saddle and a minimum are joined by exactly one line of descent, and the other line from the saddle goes to another minimum. What can we do?",
+          "choices": [
+            "Nothing",
+            "Remove the saddle and the first minimum together",
+            "Remove both minima",
+            "Remove only the saddle"
+          ],
+          "answer": 1,
+          "explain": "The indices are $1$ and $0$, and there is exactly one line between the two points. So the pair can be cancelled. In the landscape we fill a valley up to the pass.",
+          "hint": "Use the rule for the cancellation of a pair."
         }
       ]
     },
@@ -309,42 +434,62 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Reeb's theorem says that a closed manifold $M$ admitting a Morse function with exactly two critical points is...",
+          "q": "A closed manifold has a Morse function with exactly two critical points. What does Reeb's theorem say?",
           "choices": [
-            "a torus",
-            "homeomorphic to a sphere",
-            "non-orientable",
-            "always smoothly the standard $S^n$"
+            "It is diffeomorphic to a sphere",
+            "It is homeomorphic to a sphere",
+            "It is a torus",
+            "Its dimension is $2$"
           ],
           "answer": 1,
-          "hint": "Two critical points = two handles, gluing two disks.",
-          "explain": "Two critical points must be a min (index 0) and max (index $n$). The two disks glued along their common boundary is homeomorphic to $S^n$ — but the smooth structure may be exotic (Milnor's exotic 7-spheres)."
+          "explain": "There are exotic spheres that have such a function but are not diffeomorphic to the usual sphere."
+        },
+        {
+          "type": "numeric",
+          "q": "How many critical points does $f=x^2+2y^2+3z^2$ have on the sphere $S^2$?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "Two on each axis. On the projective plane they give three points."
         },
         {
           "type": "mcq",
-          "q": "$\\mathbb{R}P^2$ admits a Morse function with critical-point indices $0,1,2$. The corresponding Morse counts $(c_0,c_1,c_2)=(1,1,1)$ give Euler characteristic:",
+          "q": "What are the critical points of the function in Floer's theory?",
           "choices": [
-            "$0$",
-            "$1$",
-            "$2$",
-            "$3$"
+            "Points of the manifold",
+            "Eigenvectors",
+            "Simplices",
+            "Periodic orbits of a mechanical system"
+          ],
+          "answer": 3,
+          "explain": "The function lives on the space of closed curves, and its critical points are the closed curves that solve the equations of motion."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Where can the homeomorphism in the proof of Reeb's theorem fail to be smooth?",
+          "choices": [
+            "Along the whole sphere in the middle",
+            "At the centre of the second ball",
+            "At the minimum",
+            "Nowhere"
           ],
           "answer": 1,
-          "hint": "$\\chi = c_0 - c_1 + c_2$.",
-          "explain": "$\\chi(\\mathbb{R}P^2) = 1 - 1 + 1 = 1$. Compare with $\\chi(S^2)=1-0+1=2$ from $(c_0,c_1,c_2)=(1,0,1)$ — the index-1 critical point is what distinguishes them topologically."
+          "explain": "The map $rx\\mapsto r\\,h(x)$ is smooth for $r\\gt0$. At $r=0$ it is differentiable only if $h$ is the restriction of a linear map.",
+          "hint": "Look at the formula $h(rx)=r\\,h(x)$."
         },
         {
           "type": "mcq",
-          "q": "Floer homology generalises Morse homology by replacing the finite-dimensional manifold $M$ with an infinite-dimensional space, e.g.",
+          "q": "Why must each Morse function on $\\mathbb{RP}^2$ have at least three critical points?",
           "choices": [
-            "the loop space $\\Lambda M$ or path space $\\mathcal{P}M$",
-            "the tangent bundle $TM$",
-            "the cotangent bundle $T^*M$",
-            "the universal cover $\\widetilde{M}$"
+            "Because its Betti numbers over $\\mathbb Z/2$ are $1,1,1$",
+            "Because its Betti numbers over $\\mathbb Q$ are $1,1,1$",
+            "Because its Euler characteristic is $3$",
+            "Because it is compact"
           ],
           "answer": 0,
-          "hint": "Critical points of the action functional on loops are periodic orbits.",
-          "explain": "Floer's insight: the symplectic action functional on the free loop space (or path space with Lagrangian boundary) has critical points = periodic orbits (or Lagrangian intersections), and gradient flow lines = pseudo-holomorphic strips. The Morse complex generalises term-by-term."
+          "explain": "Over $\\mathbb Q$ the Betti numbers are $1,0,0$, and this gives only one critical point. The inequalities hold for each field, so we can take the best one.",
+          "hint": "The answer depends on the field."
         }
       ]
     }
