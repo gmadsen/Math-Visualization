@@ -167,7 +167,7 @@ export const FIGURES = {
         state: () => [k.charCodeAt(0), A.v, B.v],
         targets: [
           { goal: 'Find a point of the ring with a horizontal tangent plane.', setup: start, check: () => (k !== 't' ? 'take the ring.' : Math.hypot(N()[0], N()[1]) < 1e-6 || 'the plane is not horizontal.'), hint: 'Both arrows must be horizontal.', why: 'The highest points of the ring form a whole circle, and so do the lowest ones. The tangent plane touches the ring along this circle.' },
-          { goal: 'Find a point of the sphere at which the two arrows span no plane.', setup: start, check: () => (k !== 's' ? 'take the sphere.' : broken() || 'the arrows span a plane.'), hint: 'Where do all the lines of the net meet?', why: 'At a pole the length can be anything, so $x_u=0$. The sphere has a tangent plane there, but these coordinates can\'t show it. We need other coordinates near the poles.' },
+          { goal: 'Find a point of the sphere at which the two arrows span no plane.', setup: start, check: () => (k !== 's' ? 'take the sphere.' : broken() || 'the arrows span a plane.'), hint: 'Where do all the lines of the net meet?', why: 'At a pole the longitude can be anything, so $x_u=0$. The sphere has a tangent plane there, but these coordinates can\'t show it. We need other coordinates near the poles.' },
           { goal: 'Find a point of the ring at which the two arrows span no plane.', setup: start, impossible: true, check: () => (k !== 't' ? 'take the ring.' : 'the arrows span a plane.'), why: 'The two arrows are always perpendicular, and none of them is $0$. So these coordinates work at every point of the ring.' },
         ],
         onSelect: () => draw(),
