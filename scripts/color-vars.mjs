@@ -67,7 +67,8 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { paletteCopies, themeLiterals } from './lib/theme-literals.mjs';
-import { allPages, handWrittenPages } from './lib/site-files.mjs';
+import { renderStory } from './lib/story-shell.mjs';
+import { allPages, handWrittenPages, storiesDir, storySlugs } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -487,12 +488,17 @@ function runGate() {
     const text = readFileSync(join(repoRoot, 'css', f), 'utf8');
     report(`css/${f}`, text, 0, text);
   }
+  // A story is checked as it renders, reported by the line of that render.
   const metaPages = [
     ...handWrittenPages(repoRoot),
     ...readdirSync(join(repoRoot, 'sections')).filter((f) => f.endsWith('.html')).sort().map((f) => `sections/${f}`),
-  ];
-  for (const f of metaPages) {
-    const text = readFileSync(join(repoRoot, f), 'utf8');
+  ].map((f) => [f, readFileSync(join(repoRoot, f), 'utf8')]);
+  for (const slug of storySlugs(repoRoot)) {
+    const html = renderStory(JSON.parse(readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8')));
+    metaPages.push([`stories/${slug}.json (rendered)`, html]);
+    reportCopies(`stories/${slug}.json (rendered)`, html);
+  }
+  for (const [f, text] of metaPages) {
     // One leftmost pass over both kinds of block: a <style> comment may
     // mention "<script>" and a script string may hold "<style>".
     let markup = text;
@@ -549,7 +555,7 @@ if (FIX) {
   const stylePerFile = [];
   const refused = [];
 
-  for (const { name: file, path: abs, topic } of pages) {
+  for (const { name: file, path: abs, topic, story } of pages) {
     let html;
     try { html = readFileSync(abs, 'utf8'); } catch { continue; }
 
@@ -567,7 +573,7 @@ if (FIX) {
     // Apply both substitution sets in one right-to-left pass (offsets are
     // from the ORIGINAL html, so merging the lists is safe).
     const combined = [...attrSubs, ...styleSubs];
-    if (combined.length > 0 && topic) {
+    if (combined.length > 0 && (topic || story)) {
       refused.push({ file, html, subs: combined });
       continue;
     }
@@ -607,8 +613,8 @@ if (FIX) {
   }
   if (refused.length > 0) {
     console.error('');
-    console.error(`color-vars [FIX]: refused to rewrite ${refused.length} topic page(s) — their HTML is`);
-    console.error('rendered from content/<topic>.json (sections, `css`, `helpers`) and css/topic.css,');
+    console.error(`color-vars [FIX]: refused to rewrite ${refused.length} topic or story page(s) — their HTML is`);
+    console.error('rendered from content/<topic>.json (sections, `css`, `helpers`) and css/topic.css, or from stories/<slug>.json,');
     console.error('so make these edits there, then run node scripts/rebuild.mjs:');
     for (const { file, html, subs } of refused) {
       for (const sub of subs.slice().sort((a, b) => a.start - b.start)) {

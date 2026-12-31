@@ -16,8 +16,7 @@
 // can never lock the page blank.
 //
 // Loaded by js/theme-toggle.js on the 143 pages that have it, and by a
-// direct <script> tag on the 5 pages that don't (capstone-{bsd,flt,satotate}-
-// story, search, widgets).
+// direct <script> tag on the pages that don't (search, widgets).
 
 (function () {
   try {

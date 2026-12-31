@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { JSDOM } from 'jsdom';
+import { storyPages } from './lib/site-files.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const scriptSrc = readFileSync(join(repoRoot, 'js', 'collections-nav.js'), 'utf8');
@@ -208,12 +209,8 @@ test('the way back from a theme names it', () => {
   assert.match(readFileSync(join(repoRoot, 'tags.html'), 'utf8'), /class="tag-detail"[^>]*>[\s\S]*id="td-title"/);
 });
 
-test('every story a collection links to can show the way back', () => {
-  for (const page of COLLECTION_PAGES.filter((p) => p !== 'tours.html')) {
-    for (const [, story] of readFileSync(join(repoRoot, page), 'utf8').matchAll(/href="\.\/(capstone-[a-z-]+\.html)/g)) {
-      assert.match(readFileSync(join(repoRoot, story), 'utf8'), /js\/collections-nav\.js/, `${page} links to ${story}`);
-    }
-  }
+test('every story can show the way back to the collection that linked to it', () => {
+  for (const { name, path } of storyPages(repoRoot)) assert.match(readFileSync(path, 'utf8'), /js\/collections-nav\.js/, name);
 });
 
 test('tags.html Escape handler does not close selected theme while Collections menu is open', () => {

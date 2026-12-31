@@ -47,8 +47,7 @@ const { JSDOM, VirtualConsole } = await import(
   pathToFileURL(join(scriptsDir, 'node_modules', 'jsdom', 'lib', 'api.js')).href
 );
 
-// Pages we don't jsdom-boot the same way as topic pages. Capstone "story"
-// pages are narrative-only (no sidetoc, no widgets); search.html is a UI
+// Pages we don't jsdom-boot the same way as topic pages. search.html is a UI
 // shell with no concept anchors; pathway.html has its own targeted suite
 // at the bottom of this file. They have their own correctness criteria.
 const SKIP = new Set([
@@ -66,18 +65,9 @@ const SKIP = new Set([
   'review.html',
   'search.html',
   'updates.html',
-  'capstone-bsd-story.html',
-  'capstone-flt-story.html',
-  'capstone-satotate-story.html',
-  'capstone-solvability-story.html',
-  'capstone-sound-to-wavelets-story.html',
-  'capstone-millennium-prizes-story.html',
-  'capstone-cohomology-story.html',
-  'capstone-sets-to-topoi-story.html',
-  'capstone-local-global-story.html',
-  'capstone-hodge-arc-story.html',
-  'capstone-langlands-arc-story.html',
 ]);
+// Nor the stories: prose with static figures (scripts/test-story-shell.mjs).
+const booted = (p) => !SKIP.has(p.name) && !p.story;
 
 const onlyEnv = process.env.TOPIC_JSDOM_ONLY;
 const onlyArg = (() => {
@@ -108,7 +98,7 @@ const isDriver = !isWorker && !userInvokedOnly;
 const RUN_EXTRAS = !isWorker || process.env.TOPIC_JSDOM_RUN_EXTRAS === '1';
 
 if (isDriver) {
-  const allFiles = allPages(repoRoot).map((p) => p.name).filter((f) => !SKIP.has(f));
+  const allFiles = allPages(repoRoot).filter(booted).map((p) => p.name);
   // Each jsdom worker peaks around 1.2 GiB resident during the heaviest
   // topic boots (mindmap suite + KaTeX-stubbed re-renders). On an 8-CPU /
   // 8-GiB-RAM machine the historic default of 8 parallel workers OOMs the
@@ -192,7 +182,7 @@ if (isDriver) {
 }
 
 const htmlFiles = allPages(repoRoot)
-  .filter((p) => !SKIP.has(p.name))
+  .filter(booted)
   .filter((p) => !onlySet || onlySet.has(p.name.replace(/\.html$/, '')));
 
 if (htmlFiles.length === 0 && !RUN_EXTRAS) {

@@ -20,7 +20,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
-import { allPages } from './lib/site-files.mjs';
+import { allPages, storyPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -112,9 +112,6 @@ async function main() {
   const NON_TOPIC = new Set([
     'history', 'pathway', 'mindmap', 'tours', 'index', 'tags', 'search',
     'progress', 'review', 'widgets', 'foundations',
-    'capstone-bsd-story', 'capstone-flt-story', 'capstone-satotate-story',
-    'capstone-flt-modularity-story', 'capstone-langlands-story', 'capstone-hodge-story',
-    'capstone-yoneda-story', 'capstone-modularity-story',
     'latex-cheatsheet'
   ]);
   const inboundCount = new Map();
@@ -123,10 +120,11 @@ async function main() {
       inboundCount.set(link.slug, (inboundCount.get(link.slug) || 0) + 1);
     }
   }
+  const stories = new Set(storyPages(REPO).map((p) => p.name.slice(0, -5)));
   const zeroInbound = [];
   for (const slug of anchors.keys()) {
     if (NON_TOPIC.has(slug)) continue;
-    if (slug.startsWith('capstone-')) continue;
+    if (stories.has(slug)) continue;
     if (slug.startsWith('aca-')) continue;
     if (!inboundCount.has(slug)) zeroInbound.push(slug);
   }

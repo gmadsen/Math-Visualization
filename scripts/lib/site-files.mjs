@@ -1,4 +1,4 @@
-// ABOUTME: Defines the site's pages (topics from content/, hand-written root pages, where a rendered topic page is) and
+// ABOUTME: Defines the site's pages (topics from content/, stories from stories/, hand-written root pages, where a rendered page is) and
 // ABOUTME: which repository files are deployed: tracked files minus repo-only tooling, plus the generated data files.
 
 import { execFileSync } from 'node:child_process';
@@ -13,7 +13,8 @@ import { join, relative } from 'node:path';
 // (validate-built-site would catch one that did). Keep the legacy symlink exclusion for older checkouts.
 // app/, service/ and compose.yaml are the web app's sources (app/README.md):
 // build-site.mjs takes what the site serves from app/dist, never from app/.
-const EXCLUDED_PREFIXES = ['scripts/', 'app/', 'service/'];
+// stories/ holds the stories' sources; the site serves their rendered pages.
+const EXCLUDED_PREFIXES = ['scripts/', 'app/', 'service/', 'stories/'];
 const EXCLUDED_FILES = new Set(['CLAUDE.md', 'compose.yaml']);
 
 export function isExcluded(rel) {
@@ -78,9 +79,9 @@ export function topicPagePath(repoRoot, slug) {
   return join(topicPagesDir(repoRoot), `${slug}.html`);
 }
 
-function missingPage(repoRoot, slug) {
-  return new Error(`${relative(repoRoot, topicPagePath(repoRoot, slug))} is missing: ` +
-    'run node scripts/rebuild.mjs --build-outputs to render the topic pages');
+function missingPage(repoRoot, path) {
+  return new Error(`${relative(repoRoot, path)} is missing: ` +
+    'run node scripts/rebuild.mjs --build-outputs to render the pages');
 }
 
 /** One topic's rendered page; throws, naming the page, if it has not been rendered. */
@@ -88,9 +89,44 @@ export function readTopicPage(repoRoot, slug) {
   try {
     return readFileSync(topicPagePath(repoRoot, slug), 'utf8');
   } catch (err) {
-    if (err.code === 'ENOENT') throw missingPage(repoRoot, slug);
+    if (err.code === 'ENOENT') throw missingPage(repoRoot, topicPagePath(repoRoot, slug));
     throw err;
   }
+}
+
+/** The directory of the stories' sources, one <slug>.json per story beside their schema.json. */
+export function storiesDir(repoRoot) {
+  return join(repoRoot, 'stories');
+}
+
+/** Every story's slug, one per stories/<slug>.json, sorted. */
+export function storySlugs(repoRoot) {
+  const dir = storiesDir(repoRoot);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'schema.json').sort().map((f) => f.slice(0, -5));
+}
+
+/** The gitignored directory rendered story pages are written to, as topicPagesDir is for topics. */
+export function storyPagesDir(repoRoot) {
+  return join(repoRoot, 'build', 'stories');
+}
+
+/** Absolute path of one story's rendered page. */
+export function storyPagePath(repoRoot, slug) {
+  return join(storyPagesDir(repoRoot), `${slug}.html`);
+}
+
+/**
+ * Every story as the site serves it: `{ slug, name, path }`, with `name` the
+ * file name at the site root (the story's `legacyFile`) and `path` its
+ * rendered page. The page need not have been rendered.
+ */
+export function storyPages(repoRoot) {
+  return storySlugs(repoRoot).map((slug) => ({
+    slug,
+    name: JSON.parse(readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8')).legacyFile,
+    path: storyPagePath(repoRoot, slug),
+  }));
 }
 
 /**
@@ -105,17 +141,22 @@ export function handWrittenPages(repoRoot) {
 }
 
 /**
- * Every page at the site root, hand-written and rendered topic pages, sorted
- * by the name the site serves it under: `{ name, path, topic }`, with `topic`
- * the slug of a topic page and null for a hand-written one. Throws, naming
- * the page, if a topic page has not been rendered.
+ * Every page at the site root, hand-written pages and rendered topic and
+ * story pages, sorted by the name the site serves it under:
+ * `{ name, path, topic, story }`, with `topic` the slug of a topic page and
+ * `story` that of a story, null otherwise. Throws, naming the page, if a topic
+ * or story page has not been rendered.
  */
 export function allPages(repoRoot) {
-  const pages = handWrittenPages(repoRoot).map((name) => ({ name, path: join(repoRoot, name), topic: null }));
+  const pages = handWrittenPages(repoRoot).map((name) => ({ name, path: join(repoRoot, name), topic: null, story: null }));
   for (const slug of topicSlugs(repoRoot)) {
     const path = topicPagePath(repoRoot, slug);
-    if (!existsSync(path)) throw missingPage(repoRoot, slug);
-    pages.push({ name: `${slug}.html`, path, topic: slug });
+    if (!existsSync(path)) throw missingPage(repoRoot, path);
+    pages.push({ name: `${slug}.html`, path, topic: slug, story: null });
+  }
+  for (const { slug, name, path } of storyPages(repoRoot)) {
+    if (!existsSync(path)) throw missingPage(repoRoot, path);
+    pages.push({ name, path, topic: null, story: slug });
   }
   return pages.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 }
@@ -135,8 +176,9 @@ export function topicPages(repoRoot) {
  * Repo-relative paths of every file the site takes from the repository:
  * tracked files present in the working tree (CI checks out a clean tree, so
  * that is HEAD) minus the exclusions above, plus every existing build output
- * (a missing one is validate-built-site's to report). The topic pages are
- * not among them: build-site.mjs takes those from the Astro build.
+ * (a missing one is validate-built-site's to report). The topic and story
+ * pages are not among them: build-site.mjs takes those from the Astro build
+ * and from storyPagesDir.
  */
 export function siteFiles(repoRoot) {
   const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repoRoot, encoding: 'utf8', maxBuffer: 1 << 30 })

@@ -7,7 +7,8 @@
 // creation, newest first, as [date, subject]. A topic is read from its
 // rendered page — the committed <slug>.html while it was tracked, then each
 // commit's content/<slug>.json rendered by today's renderers — and its
-// quizzes/<slug>.json; a meta page from its own HTML file.
+// quizzes/<slug>.json; a story from its rendered page in the same way (its
+// tracked HTML, then stories/<slug>.json); a meta page from its own HTML file.
 // build-recent-updates.mjs reads the topic files this writes: a topic's date
 // in "Recently updated" is its newest row.
 //
@@ -20,7 +21,7 @@
 //
 // Which meta pages get one: those whose HTML carries
 //   <script src="./changelogs/<page>.js"></script><script src="./js/changelog.js"></script>
-// (topic pages carry it from the template). A tag naming another page is an
+// (topic and story pages carry it from their templates). A tag naming another page is an
 // error. Stale changelogs/*.js files (a page was deleted) are removed.
 //
 // Usage: node scripts/build-changelogs.mjs
@@ -28,8 +29,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { changelogCommits, readPageHistories, requireGitCheckout, topicFiles } from './lib/page-history.mjs';
-import { handWrittenPages, topicSlugs } from './lib/site-files.mjs';
+import { changelogCommits, readPageHistories, requireGitCheckout, storyFiles, topicFiles } from './lib/page-history.mjs';
+import { handWrittenPages, storyPages, topicSlugs } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -71,7 +72,9 @@ async function main() {
   const topics = new Set(topicSlugs(repoRoot));
   const metaPages = metaPagesWithChangelog();
   const pages = new Map([...topics].map((t) => [t, topicFiles(t)]));
+  const stories = storyPages(repoRoot).map((s) => ({ page: s.name.slice(0, -5), files: storyFiles(s) }));
   for (const m of metaPages) pages.set(m, [`${m}.html`]);
+  for (const s of stories) pages.set(s.page, s.files);
   const histories = await readPageHistories(repoRoot, pages, WHO);
 
   mkdirSync(outDir, { recursive: true });
@@ -84,13 +87,13 @@ async function main() {
     written.add(`${page}.js`);
   };
   for (const t of [...topics].sort()) write(t, histories.get(t));
-  for (const m of metaPages) write(m, histories.get(m));
+  for (const m of [...metaPages, ...stories.map((s) => s.page)]) write(m, histories.get(m));
 
   let removed = 0;
   for (const f of existsSync(outDir) ? readdirSync(outDir) : []) {
     if (!written.has(f)) { unlinkSync(join(outDir, f)); removed++; }
   }
-  console.log(`${WHO}: wrote changelogs/<page>.js for ${topics.size} topic(s) + ${metaPages.length} meta page(s), ${rows} row(s)` +
+  console.log(`${WHO}: wrote changelogs/<page>.js for ${topics.size} topic(s) + ${stories.length} story page(s) + ${metaPages.length} meta page(s), ${rows} row(s)` +
     (removed ? `; removed ${removed} stale file(s)` : ''));
 }
 

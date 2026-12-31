@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Unit tests for the page-location helpers in scripts/lib/site-files.mjs (topicSlugs, topicPagePath,
-// ABOUTME: readTopicPage, handWrittenPages, allPages) against a temporary fixture repo with topics and hand-written pages.
+// ABOUTME: readTopicPage, storyPages, handWrittenPages, allPages) against a temporary fixture repo with topics, stories and hand-written pages.
 //
 // Every validator and audit finds topic pages through these helpers, so a
 // helper that silently returned nothing would turn those checks off without
@@ -10,7 +10,8 @@ import { mkdtempSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import {
-  allPages, handWrittenPages, readTopicPage, topicPagePath, topicPages, topicPagesDir, topicSlugs,
+  allPages, handWrittenPages, readTopicPage, storyPagePath, storyPages, storyPagesDir, storySlugs,
+  topicPagePath, topicPages, topicPagesDir, topicSlugs,
 } from './lib/site-files.mjs';
 
 const failures = [];
@@ -26,7 +27,13 @@ try {
   writeFileSync(join(root, 'content', 'notes.txt'), 'not a topic');
   mkdirSync(topicPagesDir(root), { recursive: true });
   for (const slug of ['zeta', 'algebra', 'b-topic']) writeFileSync(topicPagePath(root, slug), `<p>${slug}</p>`);
-  for (const page of ['index.html', 'capstone-x-story.html', 'tours.html']) writeFileSync(join(root, page), page);
+  for (const page of ['index.html', 'an-essay.html', 'tours.html']) writeFileSync(join(root, page), page);
+  check('no stories directory', JSON.stringify(storySlugs(root)) === '[]');
+  mkdirSync(join(root, 'stories'));
+  writeFileSync(join(root, 'stories', 'x.json'), '{"legacyFile":"x-story.html"}');
+  writeFileSync(join(root, 'stories', 'schema.json'), '{}');
+  mkdirSync(storyPagesDir(root), { recursive: true });
+  writeFileSync(storyPagePath(root, 'x'), 'story x');
   writeFileSync(join(root, 'README.md'), 'not a page');
   writeFileSync(join(root, 'sections', 'algebra.html'), 'a section index, not a root page');
 
@@ -43,19 +50,24 @@ try {
 
   // 3. Hand-written pages are the root *.html that are not a topic's page:
   //    no topic page, no non-HTML file, nothing from a subdirectory.
-  check('handWrittenPages', JSON.stringify(handWrittenPages(root)) === '["capstone-x-story.html","index.html","tours.html"]',
+  check('handWrittenPages', JSON.stringify(handWrittenPages(root)) === '["an-essay.html","index.html","tours.html"]',
     JSON.stringify(handWrittenPages(root)));
 
-  // 4. allPages is both kinds, in name order, each with its path and, for a
-  //    topic page, its slug.
+  // 4. allPages is all three kinds, in name order, each with its path and,
+  //    for a topic page or a story, its slug.
   const all = allPages(root);
   check('allPages names', JSON.stringify(all.map((p) => p.name)) ===
-    '["algebra.html","b-topic.html","capstone-x-story.html","index.html","tours.html","zeta.html"]',
+    '["algebra.html","an-essay.html","b-topic.html","index.html","tours.html","x-story.html","zeta.html"]',
     JSON.stringify(all.map((p) => p.name)));
   const zeta = all.find((p) => p.name === 'zeta.html');
   check('allPages topic entry', zeta.topic === 'zeta' && zeta.path === topicPagePath(root, 'zeta'), JSON.stringify(zeta));
   const index = all.find((p) => p.name === 'index.html');
   check('allPages hand-written entry', index.topic === null && index.path === join(root, 'index.html'), JSON.stringify(index));
+
+  const story = all.find((p) => p.name === 'x-story.html');
+  check('allPages story entry', story.story === 'x' && story.topic === null && story.path === storyPagePath(root, 'x'), JSON.stringify(story));
+  check('storyPages: served name and rendered path, without the schema', JSON.stringify(storyPages(root)) ===
+    JSON.stringify([{ slug: 'x', name: 'x-story.html', path: join(root, 'build', 'stories', 'x.html') }]), JSON.stringify(storyPages(root)));
 
   // 5. A missing rendered page is an error that names the page and the
   //    command that builds it, from both readTopicPage and allPages.

@@ -207,11 +207,11 @@ export function figureModules(bodyText) {
 // Escaping.
 // ---------------------------------------------------------------------------
 
-function escapeText(s) {
+export function escapeText(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function escapeAttr(s) {
+export function escapeAttr(s) {
   return escapeText(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
@@ -297,7 +297,7 @@ export function renderToc(doc) {
 // Shell pieces.
 // ---------------------------------------------------------------------------
 
-function katexLoader(doc) {
+export function katexLoader(doc) {
   const macros = Object.entries(topicMacros(doc))
     .map(([name, value]) => `  ${jsString(name)}:${jsString(value)}`)
     .join(',\n');

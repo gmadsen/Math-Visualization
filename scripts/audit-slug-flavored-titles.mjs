@@ -26,20 +26,10 @@ import { allPages } from './lib/site-files.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
 
-// Pages we don't audit (navigation pages, capstone story pages, special).
+// Pages we don't audit (navigation pages, special); stories are skipped too.
 const SKIP = new Set([
   'index.html', 'topics.html', 'pathway.html', 'mindmap.html', 'tags.html', 'search.html',
   'updates.html', 'progress.html', 'review.html', 'gallery.html', 'widgets.html', 'latex-cheatsheet.html',
-  'capstone-bsd-story.html', 'capstone-flt-story.html',
-  'capstone-satotate-story.html',
-  'capstone-solvability-story.html',
-  'capstone-sound-to-wavelets-story.html',
-  'capstone-millennium-prizes-story.html',
-  'capstone-cohomology-story.html',
-  'capstone-sets-to-topoi-story.html',
-  'capstone-local-global-story.html',
-  'capstone-hodge-arc-story.html',
-  'capstone-langlands-arc-story.html',
 ]);
 
 // Words that, when present, signal the title is grammatical English not a
@@ -172,7 +162,7 @@ function looksSlugFlavored(title) {
 }
 
 const errors = [];
-const files = allPages(repoRoot).filter((p) => !SKIP.has(p.name));
+const files = allPages(repoRoot).filter((p) => !SKIP.has(p.name) && !p.story);
 
 for (const { name: f, path } of files) {
   const html = readFileSync(path, 'utf8');

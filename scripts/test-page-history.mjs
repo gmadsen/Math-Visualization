@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   changedWords, changelogCommits, datingCommit, htmlChangedWords, MIN_CHANGED_WORDS, parseGitLog,
-  readableHtml, readableQuiz, readPageHistories, topicFiles, words,
+  readableHtml, readableQuiz, readPageHistories, storyFiles, topicFiles, words,
 } from './lib/page-history.mjs';
 
 const failures = [];
@@ -387,6 +387,32 @@ await suite(async () => {
     check('cut-over: rows span both sides of the cut-over',
       JSON.stringify(rows) === JSON.stringify(['feat(galois): a widget no renderer knows', 'feat(galois): radical towers (content only)',
         'feat(galois): explain the embedding (tracked page)', 'feat: galois — new topic']), JSON.stringify(rows));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// A story's cut-over: its tracked page goes and its JSON arrives in one
+// commit, which is no change however different today's template is.
+await suite(async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'page-history-'));
+  try {
+    const repo = join(dir, 'repo');
+    mkdirSync(repo);
+    git(repo, 'init', '-q');
+    const story = (html) => JSON.stringify({
+      slug: 'x', legacyFile: 'x-story.html', title: 'X', heading: 'X', byline: 'An essay', subtitle: 'A line.', accent: 'blue',
+      contextHtml: '<p>Context rows that the old page worded in quite another way, as it happens.</p>',
+      sections: [{ id: 'a', navLabel: 'A', heading: 'A', blocks: [{ type: 'raw', html }] }],
+    });
+    commitFiles(repo, '2026-04-18', 'feat: story x', { 'x-story.html': handWrittenPage('<h1>X</h1><p>The story.</p>') });
+    git(repo, 'rm', '-q', 'x-story.html');
+    commitFiles(repo, '2026-04-20', 'refactor: stories from JSON', { 'stories/x.json': story('<p>The story.</p>') });
+    commitFiles(repo, '2026-04-21', 'feat(x): more', { 'stories/x.json': story('<p>The story.</p><p>One paragraph more, with a good number of new words.</p>') });
+    const page = { slug: 'x', name: 'x-story.html' };
+    const history = (await readPageHistories(repo, new Map([['x-story', storyFiles(page)]]))).get('x-story') || [];
+    const rows = JSON.stringify(changelogCommits(history).map((c) => c.message));
+    check('story: rows span the cut-over, which is not one', rows === '["feat(x): more","feat: story x"]', messages(history) + rows);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

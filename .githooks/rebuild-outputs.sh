@@ -8,7 +8,7 @@
 # switch the copies on disk describe the old commit until they are rebuilt.
 # `node scripts/rebuild.mjs --build-outputs` takes a few seconds; it runs only
 # when the change touches what the outputs are built from (the paths below:
-# content and quiz sources, the concept graph, the widget registry, the
+# content, story and quiz sources, the concept graph, the widget registry, the
 # template and build scripts, the page runtime, and the HTML pages, which feed
 # the template and the changelogs), with its output in a log file and a
 # one-line summary here. A hook's exit status cannot undo the checkout, so a
@@ -24,7 +24,7 @@ if ! git cat-file -e "$old^{commit}" 2>/dev/null; then
 elif [ "$(git rev-parse "$old")" = "$(git rev-parse "$new")" ]; then
   exit 0
 else
-  changed=$(git diff --name-only "$old" "$new" -- content concepts quizzes widgets scripts js '*.html' ':(exclude)*.md' | head -n 1)
+  changed=$(git diff --name-only "$old" "$new" -- content stories concepts quizzes widgets scripts js '*.html' ':(exclude)*.md' | head -n 1)
 fi
 if [ -z "$changed" ]; then exit 0; fi
 

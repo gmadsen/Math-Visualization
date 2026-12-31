@@ -42,7 +42,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
-import { handWrittenPages, readTopicPage } from './lib/site-files.mjs';
+import { allPages, readTopicPage } from './lib/site-files.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const issues = [];
@@ -268,9 +268,9 @@ let luckyCount = 0;
 // Source file names, build commands and editing instructions belong in a code
 // comment or in console.error. Messages a script writes are not seen here.
 const MAINTAINER_NOTE = /[\w*-]+\.(?:m?js|json)\b|\bnode scripts\/|\bpython3? -m\b|\bedit (?:it |them )?there\b|\brebuild (?:the (?:bundle|repo)|with)\b|\bTODO\b|\bFIXME\b|\bfor (?:people maintaining|maintainers|authors)\b/i;
-for (const page of handWrittenPages(repoRoot)) {
+for (const { name: page, path } of allPages(repoRoot).filter((p) => !p.topic)) {
   if (page === 'widgets.html') continue;
-  const body = parse(readFileSync(join(repoRoot, page), 'utf8'), { comment: false }).querySelector('body');
+  const body = parse(readFileSync(path, 'utf8'), { comment: false }).querySelector('body');
   for (const el of body.querySelectorAll('script, style')) el.remove();
   const text = body.structuredText;
   const m = text.match(MAINTAINER_NOTE);

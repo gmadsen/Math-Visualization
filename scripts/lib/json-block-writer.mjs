@@ -45,7 +45,11 @@ export function loadTopicContent(topic, repoRoot) {
  * Returns `true` if the file was written, `false` otherwise.
  */
 export function saveTopicContent(topic, doc, repoRoot) {
-  const path = resolve(repoRoot, 'content', `${topic}.json`);
+  return saveJson(resolve(repoRoot, 'content', `${topic}.json`), doc);
+}
+
+/** Write `doc` to `path` as saveTopicContent does: only if the bytes differ, atomically. Returns whether it wrote. */
+export function saveJson(path, doc) {
   const next = JSON.stringify(doc, null, 2) + '\n';
   let prev = null;
   try {
