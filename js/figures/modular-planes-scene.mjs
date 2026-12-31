@@ -153,7 +153,7 @@ export const FIGURES = {
   },
   // A point and its partner in the standard domain.
   partner: {
-    height: 260,
+    height: 260, last: 172,
     desc: 'The tiles of the modular group in the upper half-plane, a movable point z, and the point of the set F in the same orbit.',
     draw(fig) {
       const H = half(fig, 145, 115, 62, 2.2, 2.2), START_Z = /** @type {Pt} */ ([1.2, 0.4]); let z = START_Z;

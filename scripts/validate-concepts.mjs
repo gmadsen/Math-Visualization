@@ -18,6 +18,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContentModel } from './lib/content-model.mjs';
+import { subjectErrors } from './lib/subjects.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -55,7 +56,8 @@ try {
         f !== 'sections.json' &&
         f !== 'capstones.json' &&
         f !== 'tags.json' &&
-        f !== 'lucky-widgets.json'
+        f !== 'lucky-widgets.json' &&
+        f !== 'subjects.json'
     )
     .map((f) => f.replace(/\.json$/, ''));
 } catch (e) {
@@ -100,6 +102,13 @@ if (!existsSync(sectionsPath)) {
         warn(`concepts/sections.json: "${t}" is listed but is not registered in concepts/index.json`);
     }
   }
+}
+
+// Subject codes: every registered topic has at least one, and each is known.
+{
+  const r = readJson(join(conceptsDir, 'subjects.json'));
+  if (!r.ok) err(`concepts/subjects.json: ${r.error}`);
+  else for (const m of subjectErrors(r.data, registeredTopics)) err(`concepts/subjects.json: ${m}`);
 }
 
 // Missing (registered) and unregistered (on-disk) topic files.

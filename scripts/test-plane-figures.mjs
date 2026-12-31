@@ -365,29 +365,30 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const seeded = (seed) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 /** Stand-ins for the controls in a widget's HTML: rows of buttons, sliders, and any other element. */
 function controlsOf(html = '') {
-  const found = new Map(), acts = [], plain = () => ({ textContent: '', innerHTML: '', addEventListener() {}, setAttribute() {}, querySelectorAll: () => [], classList: { toggle() {} } });
+  const found = new Map(), acts = [], live = new Set(), absent = new Set(), plain = () => ({ textContent: '', innerHTML: '', addEventListener() {}, setAttribute() {}, querySelectorAll: () => [], classList: { toggle() {} } });
   for (const [, id, inner] of html.matchAll(/<div class="row"[^>]*? id="([^"]+)"[^>]*>(.*?)<\/div>/g)) {
-    const buttons = [...inner.matchAll(/data-v="([^"]*)"/g)].map(([, v]) => { const b = { ...plain(), dataset: { v }, addEventListener: (_, f) => { acts.push(() => f({ currentTarget: b, target: b })); } }; return b; });
+    const buttons = [...inner.matchAll(/data-v="([^"]*)"/g)].map(([, v]) => { const b = { ...plain(), dataset: { v }, addEventListener: (_, f) => { live.add(b); acts.push(() => f({ currentTarget: b, target: b })); } }; return b; });
     found.set(id, { ...plain(), querySelectorAll: () => buttons });
   }
   for (const [tag, id] of html.matchAll(/<input id="([^"]+)"[^>]*>/g)) {
     const at = (name) => +tag.match(new RegExp(` ${name}="([^"]*)"`))[1], input = { ...plain(), value: String(at('value')), addEventListener: (_, f) => { acts.push((r) => { input.value = String(at('min') + Math.round(r() * (at('max') - at('min')))); f({ target: input }); }); } };
     found.set(id, input);
   }
-  return { acts, control(id) { if (!found.has(id)) found.set(id, plain()); return found.get(id); } };
+  return { acts, dead: () => (html.match(/<button/g) ?? []).length - live.size, absent, control(id) { if (!html.includes(` id="${id}"`)) absent.add(id); if (!found.has(id)) found.set(id, plain()); return found.get(id); } };
 }
 const widgets = topicSlugs(ROOT).flatMap((slug) => JSON.parse(readFileSync(new URL(`../content/${slug}.json`, import.meta.url), 'utf8')).sections.flatMap((s) => s.blocks)).filter((b) => b.type === 'widget' && PAGES[b.slug]);
 
 for (const { slug, params } of widgets) {
   test(`${params.widgetId}: every line of text fits a narrow board, whatever the reader does`, () => {
-    const { acts, control } = controlsOf(params.controls), r = seeded(7); let targets = [], show = () => {};
-    const drawn = record(PAGES[slug][params.figure].draw, { changed() {}, control, goals: (o) => { targets = o.targets; show = () => o.onSelect?.(); return { update() {} }; } });
-    const wide = new Set();
+    const { acts, control, dead, absent } = controlsOf(params.controls), r = seeded(7); let targets = [], show = () => {};
+    const { draw, last } = PAGES[slug][params.figure], drawn = record(draw, { changed() {}, control, goals: (o) => { targets = o.targets; show = () => o.onSelect?.(); return { update() {} }; } });
+    assert.deepEqual([...absent], [], 'the figure asks for a control that the page does not have'); assert.equal(dead(), 0, 'a button does nothing: the id that the figure uses must stand on the row around it');
+    const wide = new Set(), high = narrowHeight(drawn, last), low = new Set();
     for (let n = 0; n < 250; n++) {
       const moves = [...acts, ...targets.filter((t) => t.setup).map((t) => () => { t.setup(); show(); }), ...drawn.taps.map((t) => () => t.onTap()), ...[...drawn.handles.values()].flatMap((h) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map((d) => () => h.by(d)))];
       if (moves.length) moves[Math.floor(r() * moves.length)](r);
-      for (const t of layout(drawn, 330).scene.captions) { const w = 0.52 * t.size * t.text.replace(/[_^{}]/g, '').length, x = t.left ?? t.cx - w / 2; if (x < -4 || x + w > 336) wide.add(t.text); }
+      for (const w of [330, 300, 270]) for (const t of layout(drawn, w).scene.captions) { const long = 0.52 * t.size * t.text.replace(/[_^{}]/g, '').length, x = t.left ?? t.cx - long / 2; if (x < -4 || x + long > w + 6) wide.add(t.text); if (w === 330 && t.cy + 6 > high) low.add(t.text); }
     }
-    assert.deepEqual([...wide], []);
+    assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
