@@ -130,7 +130,7 @@ export const FIGURES = {
       function draw() {
         a(); fig.clear(); C.frame([-2, -1, 0, 1, 2, 3, 4, 5], [0, 1, 2, 3]); under(C, [-2, -1, 0, 1, 2, 3, 4, 5], -0.12); const cut = (/** @type {(y: number) => number} */ f, /** @type {any} */ s) => C.line(span(-2.4, 5.1, 1500).filter((y) => f(y) <= 3.05).map((y) => /** @type {Pt} */ ([y, f(y)])), s); cut(P, pen('mute', 2, '5 4')); cut(law().rate, pen('yellow', 3));
         handle(C, D, 'x', 'the value x', [x, 0], { sx: 0.1, x: [-2, 5], color: 'var(--green)', say: () => `x = ${num(x)}` }, (p) => { x = +p[0].toFixed(1) + 0; change(); }); if (R() <= 3.05) { C.line([[x, 0], [x, R()]], pen('green', 1.5, '4 4')); C.dot([x, R()], 5, paint('yellow')); }
-        const l = lines(fig, 312), r = R(); l(46, law().name, BOLD); l(70, `mean μ = ${num(law().mean)}, σ^{2} = ${num(law().variance)}`, START); l(110, `x = ${num(x)}`, bold('green')); l(134, `rate I(x): ${r === Infinity ? '∞' : num(r, 3)}`, bold('yellow')); l(158, `(x − μ)^{2}/(2σ^{2}): ${num(P(x), 3)}`, START); if (r === Infinity) l(192, 'the mean of the data is never x', START); l(236, 'dashed: the parabola', mute);
+        const l = lines(fig, 312), r = R(); l(46, law().name, BOLD); l(70, `mean μ = ${num(law().mean)}, σ^{2} = ${num(law().variance)}`, START); l(110, `x = ${num(x)}`, bold('green')); l(134, `rate I(x): ${r === Infinity ? '∞' : num(r, 3)}`, bold('yellow')); l(158, `(x − μ)^{2}/(2σ^{2}): ${num(P(x), 3)}`, START); if (r === Infinity) l(192, 'the mean of the data is never x', START); if (k === 'normal') l(192, 'both curves are the same here', START); l(236, 'dashed: the parabola', mute);
       }
       const setup = () => { k = 'normal'; x = 1; };
       const goals = fig.goals({
@@ -154,8 +154,8 @@ export const FIGURES = {
       function draw() {
         fig.clear(); C.frame([], []); C.plane.path(V.map(C.at), { close: 1, fill: 'none', ...pen('mute', 2) }); C.plane.path([spot([0.25, 0, 0.75]), spot([0, 0.5, 0.5]), V[2]].map(C.at), { close: 1, fill: wash('green', 25), ...pen('green', 2) });
         const h = H(), O = spot([1 / 3, 1 / 3, 1 / 3]); /** @type {Pt[]} */ let run = []; const flush = () => { if (run.length > 1) C.line(run, pen('yellow', 2.5)); run = []; }; for (let i = 0; i <= 240; i++) { const c = Math.cos((i * Math.PI) / 120), s = Math.sin((i * Math.PI) / 120), at = (/** @type {number} */ r) => /** @type {Pt} */ ([O[0] + r * c, O[1] + r * s]); let a = 0, b = 2; for (let j = 0; j < 40; j++) { const m = (a + b) / 2, v = shares(at(m)); if (Math.min(...v) >= 0 && entropy(v) <= h) a = m; else b = m; } if (Math.min(...shares(at(a))) > 1e-6) run.push(at(a)); else flush(); } flush();
-        C.dot(O, 5, paint('blue')); V.forEach((v, i) => C.text(v, String(i + 1), THICK, 0, i < 2 ? 20 : -9)); handle(C, D, 'v', 'the distribution ν', z, { sx: 0.025, sy: 0.025, x: [-1, 1], y: [-0.75, 0.975], say: () => S().map((x) => num(x, 2)).join(', ') }, (p) => { if (Math.min(...shares(p)) > -1e-9) { z = p; change(); } });
-        const l = lines(fig, 312), v = S(); l(46, 'shares of the numbers 1, 2, 3:', START); l(70, v.map((x) => num(x, 3)).join(', '), bold('yellow')); l(104, `mean: ${num(mean(), 3)}`, bold('green')); l(138, `relative entropy H = ${num(h, 4)}`, bold('yellow')); l(172, 'for 100 throws e^{−100H} is', START); l(194, ten(-100 * h), BOLD); l(236, 'blue: the fair distribution μ', mute);
+        C.dot(O, 5, paint('blue')); V.forEach((v, i) => C.text(v, String(i + 1), THICK, [-16, 16, 0][i], i < 2 ? 20 : -17)); handle(C, D, 'v', 'the distribution ν', z, { sx: 0.025, sy: 0.025, x: [-1, 1], y: [-0.75, 0.975], say: () => S().map((x) => num(x, 2)).join(', ') }, (p) => { if (Math.min(...shares(p)) > -1e-9) { z = p; change(); } });
+        const l = lines(fig, 312), v = S(); l(46, 'shares of the numbers 1, 2, 3:', START); l(70, v.map((x) => num(x, 3)).join(', '), bold('yellow')); l(104, `mean: ${num(mean(), 3)}`, bold('green')); l(138, `relative entropy H = ${num(h, 4)}`, bold('yellow')); l(172, 'e^{−100H}, for 100 throws:', START); l(194, ten(-100 * h), BOLD); l(236, 'blue: the fair distribution μ', mute);
       }
       const setup = () => { z = [0.35, -0.4]; };
       const goals = fig.goals({
@@ -179,7 +179,7 @@ export const FIGURES = {
       function draw() {
         s.show(); fig.clear(); C.frame([0, 0.25, 0.5, 0.75, 1], [0, 0.5, 1, 1.5, 2]); under(C, [0, 0.25, 0.5, 0.75, 1], -0.05); const xs = span(0, 1, 100); C.line(xs.map((y) => /** @type {Pt} */ ([y, LAWS.coin.rate(y)])), pen('blue', 3)); C.line(xs.map((y) => /** @type {Pt} */ ([y, sticky(S(), y)])), pen('yellow', 3));
         handle(C, D, 'x', 'the share x of heads', [x, R()], { sx: 0.05, x: [0, 1], say: () => `share ${num(x)}` }, (p) => { x = +p[0].toFixed(2) + 0; change(); });
-        const l = lines(fig, 312); l(46, `keeps its side with s = ${num(S())}`, BOLD); l(80, `share of heads x = ${num(x)}`, START); l(114, `rate: ${num(R(), 4)}`, bold('yellow')); l(138, `independent throws: ${num(free(), 4)}`, bold('blue')); l(172, 'for n = 100 e^{−nI} is', START); l(194, ten(-100 * R()), bold('yellow')); l(236, 'across: the share of heads', mute);
+        const l = lines(fig, 312); l(46, `keeps its side with s = ${num(S())}`, BOLD); l(80, `share of heads x = ${num(x)}`, START); l(114, `rate: ${num(R(), 4)}`, bold('yellow')); l(138, `independent throws: ${num(free(), 4)}`, bold('blue')); l(172, 'e^{−nI} for n = 100:', START); l(194, ten(-100 * R()), bold('yellow')); l(236, 'across: the share of heads', mute);
       }
       const setup = () => { s.set(7); x = 0.8; };
       const goals = fig.goals({

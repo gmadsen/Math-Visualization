@@ -163,7 +163,7 @@ export const FIGURES = {
       function draw() {
         fig.clear(); C.frame([0, 40, 80, 120], [0]); under(C, [0, 40, 80, 120], -9); const w = between(a, b, seed), T = w.length - 1; C.line([[0, b], [124, b]], pen('green', 2.5)); C.line([[0, a], [124, a]], pen('pink', 2.5)); C.line(w.slice(0, 121).map((y, i) => /** @type {Pt} */ ([i, y])), pen('blue', 1.8)); if (T <= 120) C.dot([T, w[T]], 5, paint('ink'));
         handle(C, D, 'b', 'the upper wall', [112, b], { y: [1, 8], color: 'var(--green)', say: () => `upper wall ${b}` }, (z) => { b = z[1]; change(); }); handle(C, D, 'a', 'the lower wall', [112, a], { y: [-8, -1], color: 'var(--pink)', say: () => `lower wall ${num(a)}` }, (z) => { a = z[1]; change(); });
-        const l = lines(fig, 312); l(46, `walls: ${num(a)} and ${b}`, BOLD); l(80, `chance of ${b}: ${num(p(), 3)}`, bold('green')); l(104, `chance of ${num(a)}: ${num(1 - p(), 3)}`, bold('pink')); l(138, `mean time: ${-a * b}`, BOLD); l(172, T > 120 ? `this walk ends later, at ${T}` : `this walk ends at time ${T}`, bold('blue')); l(236, 'across: the time', mute);
+        const l = lines(fig, 312); l(46, `walk ${seed}, walls ${num(a)} and ${b}`, BOLD); l(80, `chance of ${b}: ${num(p(), 3)}`, bold('green')); l(104, `chance of ${num(a)}: ${num(1 - p(), 3)}`, bold('pink')); l(138, `mean time: ${-a * b}`, BOLD); l(172, T > 120 ? `this walk ends later, at ${T}` : `this walk ends at time ${T}`, bold('blue')); l(236, 'across: the time', mute);
       }
       const setup = () => { a = -4; b = 4; seed = 1; };
       const goals = fig.goals({

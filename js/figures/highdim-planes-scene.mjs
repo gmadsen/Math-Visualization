@@ -52,7 +52,7 @@ const normal = (/** @type {() => number} */ r) => Math.sqrt(-2 * Math.log(1 - r(
 export const ball = (n, r) => { let v = n % 2 ? 2 * r : 1; for (let k = n % 2 ? 3 : 2; k <= n; k += 2) v *= (2 * Math.PI * r * r) / k; return v; };
 export const SIZES = [1, 2, 3, 5, 10, 20, 50, 100, 200];
 /** The density of |X|/√n for n independent normal coordinates, not yet divided by its integral, with largest value near 1. @param {number} n @param {number} r */
-const chi = (n, r) => (r <= 0 ? (n === 1 ? 1 : 0) : Math.exp((n - 1) * Math.log(r) - (n * (r * r - 1)) / 2));
+const chi = (n, r) => (r <= 0 ? (n === 1 ? Math.exp(0.5) : 0) : Math.exp((n - 1) * Math.log(r) - (n * (r * r - 1)) / 2));
 /** The share of the ball, or of the normal distribution, inside the radius r (for the normal one in units of √n). @param {string} k @param {number} n @param {number} r */
 export function inside(k, n, r) { if (k === 'ball') return Math.min(1, r) ** n; let a = 0, b = 0; const N = 3000, h = 5 / N; for (let i = 0; i < N; i++) { const x = (i + 0.5) * h, v = chi(n, x); b += v; if (x < r) a += v; } return a / b; }
 export const DIMS = [3, 10, 30, 100, 300, 1000];
@@ -108,10 +108,10 @@ export const FIGURES = {
     draw(fig) {
       const D = { xs: /** @type {Pt} */ ([-0.05, 1.65]), ys: /** @type {Pt} */ ([-0.05, 1.08]), ...D3 }, C = chart(fig, 150, 137, D.w, D.h, D.xs, D.ys); let k = 'ball', r = 0.5; const change = () => { goals.update(); draw(); }, a = fig.choice('sh-k', () => k, (/** @type {string} */ v) => { k = v; change(); }), s = slider(fig, 'sh-n', 1, (v) => `n = ${SIZES[v]}`, change), n = () => SIZES[s.get()], S = () => inside(k, n(), r);
       function draw() {
-        a(); s.show(); fig.clear(); C.frame([0, 0.5, 1, 1.5], [0]); under(C, [0, 0.5, 1, 1.5], -0.05); const f = k === 'ball' ? (/** @type {number} */ x) => x ** (n() - 1) : (/** @type {number} */ x) => chi(n(), x), end = k === 'ball' ? 1 : 1.65, area = span(0, Math.min(r, end), 200).map((x) => /** @type {Pt} */ ([x, Math.min(1, f(x))])), peak = k === 'ball' ? 1 : Math.max(...span(0, 1.65, 330).map(f)), scale = (/** @type {Pt} */ z) => /** @type {Pt} */ ([z[0], z[1] / Math.max(1, peak)]);
+        a(); s.show(); fig.clear(); C.frame([0, 0.5, 1, 1.5], [0]); under(C, [0, 0.5, 1, 1.5], -0.05); const f = k === 'ball' ? (/** @type {number} */ x) => x ** (n() - 1) : (/** @type {number} */ x) => chi(n(), x), end = k === 'ball' ? 1 : 1.65, area = span(0, Math.min(r, end), 200).map((x) => /** @type {Pt} */ ([x, f(x)])), peak = k === 'ball' ? 1 : Math.max(...span(0, 1.65, 330).map(f)), scale = (/** @type {Pt} */ z) => /** @type {Pt} */ ([z[0], z[1] / Math.max(1, peak)]);
         if (area.length > 1 && r > 0) C.plane.path([[0, 0], ...area.map(scale), [Math.min(r, end), 0]].map((z) => C.at(/** @type {Pt} */ (z))), { close: 1, stroke: 'none', fill: wash('blue', 40) }); C.line([...span(0, end, 400).map((x) => scale([x, f(x)])), ...(k === 'ball' ? [/** @type {Pt} */ ([1, 0])] : [])], pen('blue', 3));
         handle(C, D, 'r', 'the radius r', [r, 0], { sx: 0.005, x: [0, 1.6], say: () => `radius ${num(r, 3)}` }, (z) => { r = +z[0].toFixed(3) + 0; change(); });
-        const l = lines(fig, 312); l(46, k === 'ball' ? `ball in dimension ${n()}` : `${n()} normal coordinates`, BOLD); l(80, `radius r = ${num(r, 3)}${k === 'ball' ? '' : ' · √n'}`, bold('yellow')); l(114, `share inside r: ${num(S(), 4)}`, bold('blue')); l(138, `share outside r: ${num(1 - S(), 4)}`, START); l(236, k === 'ball' ? 'across: distance from the centre' : 'across: length divided by √n', mute);
+        const l = lines(fig, 312); l(46, k === 'ball' ? `ball in dimension ${n()}` : `${n()} normal coordinate${n() === 1 ? '' : 's'}`, BOLD); l(80, `radius r = ${num(r, 3)}${k === 'ball' ? '' : ' · √n'}`, bold('yellow')); l(114, `share inside r: ${num(S(), 4)}`, bold('blue')); l(138, `share outside r: ${num(1 - S(), 4)}`, START); l(236, k === 'ball' ? 'across: distance from the centre' : 'across: length divided by √n', mute);
       }
       const setup = () => { k = 'ball'; r = 0.5; s.set(1); };
       const goals = fig.goals({
@@ -205,7 +205,7 @@ export const FIGURES = {
       /** @type {Map<string, Record<string, number[]>>} */ const kept = new Map(), V = () => { const k = `${n} ${seed}`; let v = kept.get(k); if (!v) kept.set(k, (v = samples(n, seed))); return v[f]; }, S = () => spread(V()), name = () => /** @type {any} */ (RULES)[f].name;
       function draw() {
         a(); b(); fig.clear(); C.frame([-3, -2, -1, 0, 1, 2, 3], []); under(C, [-3, -2, -1, 0, 1, 2, 3], 0); const { m, s } = S(), far = V().filter((x) => Math.abs(x - m) > 3).length; bars(C, V().map((x) => x - m), [-3, 3], 24, paint('blue'), 1);
-        const l = lines(fig, 312); l(46, `${name()} of ${n} numbers`, BOLD); l(86, `mean: ${num(m, 2)}`, START); l(110, `standard deviation: ${num(s, 3)}`, bold('blue')); if (far) { l(150, `${far} of 1000 values lie`, START); l(172, 'outside of the picture', START); } l(236, 'across: distance from the mean', mute);
+        const l = lines(fig, 312); l(46, `${name()} of ${n} numbers`, BOLD); l(86, `mean: ${num(m, 2)}`, START); l(110, `standard deviation: ${num(s, 3)}`, bold('blue')); if (far) { l(150, `${far} of 1000 values ${far === 1 ? 'lies' : 'lie'}`, START); l(172, 'outside of the picture', START); } l(236, 'across: distance from the mean', mute);
       }
       const setup = () => { f = 'sum'; n = 10; seed = 1; };
       const goals = fig.goals({
@@ -259,7 +259,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [n, seed],
         targets: [
-          { goal: 'Find a case in which the farthest point is more than $20$ times as far away as the nearest.', setup, check: () => lo() / hi() < 0.05 || `now it is $${num(hi() / lo(), 1)}$ times as far.`, hint: 'In which dimension are there really near points?', why: 'In the plane a small disc around the point still contains some of the others. Here the word "nearest" means something.' },
+          { goal: 'Find a case in which the farthest point is more than $20$ times as far away as the nearest.', setup, check: () => lo() / hi() < 0.05 || `now it is $${num(hi() / lo(), 1)}$ times as far.`, hint: 'In which dimension are there really near points?', why: 'In the plane a small disc around the point still contains some of the others. Here the word “nearest” means something.' },
           { goal: 'Find a case in which the nearest point has more than $80\\,\\%$ of the distance of the farthest.', setup, check: () => lo() / hi() > 0.8 || `now it has $${num((100 * lo()) / hi(), 0)}\\,\\%$.`, hint: 'Take the highest dimension.', why: 'The square of the distance is a sum of $n$ independent terms. By the law of large numbers it is close to $\\frac n6$ for all points.' },
           { goal: 'In dimension $100$, find a point at a distance of more than $10$.', setup, impossible: true, check: () => (n !== 100 ? 'take the dimension $100$.' : `the farthest point has the distance $${num(hi(), 2)}$.`), why: 'The two ends of a long diagonal have the distance $\\sqrt{100}=10$, and nothing in the cube is farther. Usual distances are about $\\sqrt{100/6}\\approx4.1$, far below that.' },
         ],
