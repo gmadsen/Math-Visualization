@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { topicSlugs } from './lib/site-files.mjs';
 import { WIDE, box, div, fmt, layout, mul, narrowHeight, num, record, rich } from '../js/figures/plane-scene.mjs';
 import { EXTRA, FIGURES as MECHANICS, LAGRANGE, PAIRS as MASSES, action as brokenAction, energyOf, kicked, pairMotion, path as centralPath, pits, pitsField, round as roundTrip, spring as springState, step as eulerStep, walk as eulerWalk } from '../js/figures/mechanics-planes-scene.mjs';
+import { FIGURES as STRING, SPIN as stringSpin, counts as stringCounts, free as freeStrings, guide as stringGuide, pair2 as stringEnergy, string as stringPoint, sums as stringSums } from '../js/figures/string-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -35,7 +36,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'string-planes': STRING, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -83,6 +84,18 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   assert.deepEqual(kicked(0, [0.2, 0.3], 2).at(-1).map((x) => +x.toFixed(9)), [0.8, 0.3]);
   // The formula for 1/r solves u'' + u = 1/v² + 2cu/v², and the body starts at the distance 1.
   for (const [k, v] of [['newton', 1.25], ['extra', 1], ['extra', 1.5]]) { const { P, c } = centralPath(k, v), u = (x) => 1 / P + (1 - 1 / P) * Math.cos(c * x), x = 0.8, d = 1e-3; near(u(0), 1); near((u(x + d) - 2 * u(x) + u(x - d)) / d ** 2 + u(x), (1 + (k === 'extra' ? 2 * EXTRA * u(x) : 0)) / v ** 2, 1e-5); }
+});
+
+test('string theory: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The guiding curves have the speed 1 and the length 2. The spin, added up over the string, is the area inside compared with a circle.
+  for (const k of ['round', 'twice', 'square', 'line']) { const h = 1e-5; for (const u of [0.13, 0.77, 1.31, 1.9]) { const a = stringGuide(k, u - h), b = stringGuide(k, u + h); near(Math.hypot(b[0] - a[0], b[1] - a[1]) / (2 * h), 1, 1e-6); stringGuide(k, u).forEach((x, i) => near(x, stringGuide(k, u + 2)[i])); } let J = 0; for (let i = 0; i < 400; i++) for (const t of [0.05, 0.31, 0.62, 0.87]) { const s = (i + 0.5) / 400, x = stringPoint(k, t, s), a = stringPoint(k, t - h, s), b = stringPoint(k, t + h, s); J += (x[0] * (b[1] - a[1]) - x[1] * (b[0] - a[0])) / (2 * h) / 1600; } near(J * 2 * Math.PI, stringSpin[k], 5e-3); }
+  assert.deepEqual([0, 1, 2, 3, 4].map((n) => stringSums(n).length), [1, 1, 2, 3, 5]);
+  // Ten dimensions: 8, 128 and 1152 on both sides, and in no other dimension the lowest numbers agree.
+  { const { B, F } = stringCounts(10); assert.deepEqual([B[1], B[3], B[5], B[7]], F.slice(0, 4)); assert.deepEqual(F.slice(0, 3), [8, 128, 1152]); assert.deepEqual([B[0], B[2]], [1, 36]); for (const D of [4, 6, 8, 12]) { const c = stringCounts(D); assert.equal(c.B[1], D - 2); assert.equal(c.F[0], 2 ** (D / 2 - 2)); assert.notEqual(c.B[1], c.F[0]); } }
+  for (const R of [0.25, 0.5, 1, 2, 4]) { for (let n = 0; n < 4; n++) for (let w = 0; w < 4; w++) near(stringEnergy(n, w, R), stringEnergy(w, n, 1 / R)); assert.ok(Math.min(stringEnergy(1, 0, R), stringEnergy(0, 1, R)) <= 1); }
+  { const seen = new Set(); for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) for (let c = -3; c <= 3; c++) seen.add(freeStrings([a, b, c])); assert.deepEqual([...seen].sort((a, b) => a - b), [3, 5, 9]); }
+  { const e = 1e-2; let s = 0; for (let n = 1; n < 5000; n++) s += n * Math.exp(-e * n); near(s - 1 / e ** 2, -1 / 12, 1e-5); near(s, 1 / (4 * Math.sinh(e / 2) ** 2), 1e-6); }
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {
