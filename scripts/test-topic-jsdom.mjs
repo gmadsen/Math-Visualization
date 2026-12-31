@@ -66,7 +66,7 @@ const SKIP = new Set([
   'search.html',
   'updates.html',
 ]);
-// Nor the stories: prose with static figures (scripts/test-story-shell.mjs).
+// Nor the stories: prose (scripts/test-story-shell.mjs); a widget in one is a registry widget, tested by the widget tests.
 const booted = (p) => !SKIP.has(p.name) && !p.story;
 
 const onlyEnv = process.env.TOPIC_JSDOM_ONLY;

@@ -35,6 +35,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFile
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderDoc } from './lib/render-doc.mjs';
+import { storyIndex, storyNeighbours } from './lib/story-index.mjs';
 import { renderStory } from './lib/story-shell.mjs';
 import {
   handWrittenPages, storiesDir, storyPages, storyPagesDir, topicPagePath, topicPages, topicPagesDir,
@@ -83,6 +84,7 @@ for (const page of pages) {
 }
 
 const stories = storyPages(repoRoot);
+const index = storyIndex(repoRoot);
 const taken = new Set([...pages, ...handWrittenPages(repoRoot)]);
 mkdirSync(storyPagesDir(repoRoot), { recursive: true });
 for (const { slug, name, path } of stories) {
@@ -94,7 +96,8 @@ for (const { slug, name, path } of stories) {
   taken.add(name);
   let html;
   try {
-    html = Buffer.from(renderStory(JSON.parse(readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8'))));
+    const doc = JSON.parse(readFileSync(join(storiesDir(repoRoot), `${slug}.json`), 'utf8'));
+    html = Buffer.from(renderStory(doc, { neighbours: storyNeighbours(index, slug) }));
   } catch (err) {
     errors.push(`${source} does not render: ${err.message.split('\n')[0]}`);
     continue;

@@ -13,6 +13,8 @@ import { parse } from 'node-html-parser';
 import { allPages, storiesDir, storyPagePath, storyPages, storySlugs } from './lib/site-files.mjs';
 import { servedPages, startStaticServer } from './lib/static-server.mjs';
 import { renderStory, renderStoryPage, renderStoryRedirect, renderStoryWithRanges, STORY_ACCENTS } from './lib/story-shell.mjs';
+import { storyIndex, storyNeighbours } from './lib/story-index.mjs';
+import { parseTours } from './build-tours-data.mjs';
 import { siteContext, storyProblems } from './validate-stories.mjs';
 
 const scripts = dirname(fileURLToPath(import.meta.url));
@@ -106,10 +108,50 @@ test('a story, one directory below the site root, finds every file of the site f
 test('the parts for the site\'s build are the page without the script that typesets it', () => {
   for (const { doc } of stories) {
     const { head, body } = renderStoryPage(doc, { barExtra: '<i id="mark"></i>' });
-    assert.doesNotMatch(head + body, /renderMathInElement|auto-render|katex\.min\.js/);
+    // A figure writes maths while the reader works with it, so a story with a widget keeps the script.
+    const live = doc.sections.some((s) => s.blocks.some((b) => b.type === 'widget'));
+    assert.equal(/renderMathInElement|auto-render|katex\.min\.js/.test(head + body), live);
     assert.match(head, /window\.MVKatexMacros=/);
     assert.match(body, /<i id="mark"><\/i><\/div>/);
     assert.ok(renderStory(doc).includes(body.replace('<i id="mark"></i>', '')), 'the body differs from the rendered page');
+  }
+});
+
+test('a story with a widget loads what the widget needs, and no other story does', () => {
+  const block = { type: 'widget', slug: 'padic-planes', params: { widgetId: 'w-t', title: 'T', hint: 'h', figure: 'places' } };
+  const plain = structuredClone(stories.find(({ doc }) => doc.sections.every((s) => s.blocks.every((b) => b.type !== 'widget'))).doc);
+  const needs = /js\/figures\/|css\/figure\.css|figure-fit\.js|page-helpers\.js|widget-teach\.js/;
+  assert.doesNotMatch(renderStory(plain), needs);
+  plain.sections[0].blocks.push(block);
+  const html = renderStory(plain);
+  const page = parse(html);
+  assert.equal(page.querySelector('#w-t').getAttribute('data-figure-state'), 'static', 'served with its still picture');
+  assert.ok(page.querySelector('#w-t svg.mv-static'));
+  for (const src of ['js/figures/padic-planes.mjs', 'js/widget-teach.js', 'js/figure-fit.js', 'js/page-helpers.js']) assert.ok(page.querySelector(`script[src="../${src}"]`), src);
+  assert.ok(html.indexOf('page-helpers.js') < html.indexOf('id="w-t"'));
+  block.slug = 'no-such-widget';
+  assert.match(storyProblems(plain.slug, plain, siteContext(repoRoot)).join(), /does not render: .*no-such-widget/);
+});
+
+test('the stories follow the order of the tours, and each links to those beside it', () => {
+  const index = storyIndex(repoRoot);
+  assert.equal(index.length, stories.length);
+  const tours = parseTours(readFileSync(join(repoRoot, 'tours.html'), 'utf8')).map((t) => t.id);
+  assert.deepEqual(index.map((s) => s.tourId), tours.filter((id) => index.some((s) => s.tourId === id)));
+  assert.deepEqual(storyNeighbours(index, index[0].slug), { prev: null, next: index[1] });
+  assert.deepEqual(storyNeighbours(index, index.at(-1).slug), { prev: index.at(-2), next: null });
+  assert.deepEqual(storyNeighbours(index, 'no-such-story'), { prev: null, next: null });
+  const page = parse(renderStory(load(index[1].slug), { neighbours: storyNeighbours(index, index[1].slug) }));
+  assert.deepEqual(page.querySelectorAll('.page-steps a').map((a) => [a.getAttribute('class'), a.getAttribute('href'), text(a.querySelector('.step-title'))]),
+    [['prev', index[0]], ['next', index[2]]].map(([side, s]) => [side, `../stories/${s.slug}.html`, text(parse(s.heading))]));
+  assert.equal(parse(renderStory(load(index[1].slug))).querySelector('.page-steps'), null, 'only where asked for');
+});
+
+test('js/story-readiness.js can write the title of every topic a story names', () => {
+  // It typesets nothing, and turns only $\infty$ into a character.
+  for (const topic of new Set(stories.flatMap((s) => s.doc.relatedTopics))) {
+    const { title } = JSON.parse(readFileSync(join(repoRoot, 'concepts', `${topic}.json`), 'utf8'));
+    assert.doesNotMatch(title.replaceAll('$\\infty$', '∞'), /[$\\]/, topic);
   }
 });
 
@@ -157,7 +199,7 @@ let fixture;
 before(() => {
   fixture = mkdtempSync(join(tmpdir(), 'mvnb-stories-'));
   cpSync(storiesDir(repoRoot), storiesDir(fixture), { recursive: true });
-  cpSync(join(repoRoot, 'tours.html'), join(fixture, 'tours.html'));
+  for (const f of ['tours.html', 'tours-data.js']) cpSync(join(repoRoot, f), join(fixture, f));
   mkdirSync(join(fixture, 'content'));
   for (const topic of new Set(stories.flatMap((s) => s.doc.relatedTopics))) cpSync(join(repoRoot, 'content', `${topic}.json`), join(fixture, 'content', `${topic}.json`));
   const added = { ...structuredClone(stories[0].doc), slug: 'one-more', title: 'One more', heading: 'One more story' };
@@ -176,6 +218,19 @@ test('a new story is one JSON file', async () => {
   assert.equal(valid.status, 0, valid.stderr);
   assert.match(valid.stdout, new RegExp(`${stories.length + 1} stories OK`));
 
+  // The list on tours.html, and the line under its tour (the first story's, so it comes right after it).
+  const tours = () => readFileSync(join(fixture, 'tours.html'), 'utf8');
+  const listed = run('build-story-index.mjs');
+  assert.equal(listed.status, 1, 'the audit fails until tours.html lists the story');
+  assert.match(listed.stderr, /--fix/);
+  assert.equal(run('build-story-index.mjs', '--fix').status, 0);
+  assert.equal(run('build-story-index.mjs').status, 0);
+  const links = parse(tours()).querySelectorAll('.story-list a').map((a) => a.getAttribute('href'));
+  assert.equal(links.length, stories.length + 1);
+  const at = links.indexOf('./stories/one-more.html');
+  assert.equal(links[at - 1], `./stories/${stories[0].slug}.html`);
+  assert.match(parse(tours()).querySelector(`section#${stories[0].doc.tourId} .tour-essay`).toString(), /one-more\.html">One more story<\/a>/);
+
   // Topics are rendered by build-pages too, and tested elsewhere.
   rmSync(join(fixture, 'content'), { recursive: true });
   mkdirSync(join(fixture, 'content'));
@@ -186,6 +241,10 @@ test('a new story is one JSON file', async () => {
   const again = run('build-pages.mjs', '--check');
   assert.equal(again.status, 0, again.stderr);
   assert.match(readFileSync(storyPagePath(fixture, 'one-more'), 'utf8'), /<h1>One more story<\/h1>/);
+  // In the chain: the story before it leads on to it, and it to the one after.
+  const steps = (slug) => parse(readFileSync(storyPagePath(fixture, slug), 'utf8')).querySelectorAll('.page-steps a').map((a) => a.getAttribute('href').slice(3));
+  assert.equal(steps(stories[0].slug).at(-1), 'stories/one-more.html');
+  assert.deepEqual(steps('one-more').map((h) => `./${h}`), [links[at - 1], links[at + 1]]);
 
   assert.ok(storyPages(fixture).some((s) => s.name === 'stories/one-more.html'));
   assert.ok(servedPages(fixture).includes('stories/one-more.html'));
@@ -203,11 +262,14 @@ test('a new story is one JSON file', async () => {
   assert.match(run('build-pages.mjs', '--check').stderr, /one-more\.json is gone/);
   assert.equal(run('build-pages.mjs').status, 0);
   assert.ok(!existsSync(storyPagePath(fixture, 'one-more')));
+  assert.equal(run('build-story-index.mjs', '--fix').status, 0);
+  assert.equal(tours(), readFileSync(join(repoRoot, 'tours.html'), 'utf8'));
 });
 
 test('the validator fails the run on a bad story', () => {
   writeFileSync(join(storiesDir(fixture), 'broken.json'), '{"slug":"broken"}');
   const r = run('validate-stories.mjs');
+  assert.equal(run('build-story-index.mjs').status, 0, 'a file that is not yet a story is not listed');
   rmSync(join(storiesDir(fixture), 'broken.json'));
   assert.equal(r.status, 1);
   assert.match(r.stderr, /stories\/broken\.json: \/ must have required property 'title'/);

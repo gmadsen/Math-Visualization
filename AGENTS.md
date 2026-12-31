@@ -28,7 +28,7 @@ The hooks refresh generated files after pulls, branch switches and rebases. With
 | --- | --- |
 | Edit a topic | `content/<topic>.json`, [concepts](concepts/README.md) and [quizzes](quizzes/README.md). Generated HTML in `build/pages/` is overwritten. |
 | Add a topic | `node scripts/new-topic.mjs <slug> <section>`, then [finish registration](docs/authoring.md#register-a-topic). |
-| Edit or add a story | `stories/<slug>.json`, described by [its schema](stories/schema.json). One file is the whole story; the site serves it as `stories/<slug>.html`, rendered by the [story template](scripts/lib/story-shell.mjs), styled by `css/story.css`. |
+| Edit or add a story | `stories/<slug>.json`, described by [its schema](stories/schema.json). One file is the whole story; the site serves it as `stories/<slug>.html`, rendered by the [story template](scripts/lib/story-shell.mjs), styled by `css/story.css`. Its links on `tours.html` and from the stories beside it are generated; a `widget` block puts a registry widget in it. |
 | Change every topic | [Shared template](scripts/lib/topic-shell.mjs), `css/` and `js/`. Keep shell markup and shared helpers out of content. |
 | Add a renderer | `node scripts/new-widget.mjs <slug>` and the [registry contract](widgets/README.md#adding-a-widget). |
 | Build or audit | [Script catalog](scripts/README.md). Use [site-files](scripts/lib/site-files.mjs) to find pages, [content-model](scripts/lib/content-model.mjs) for graph, quizzes and parsed HTML, [widget-instances](scripts/lib/widget-instances.mjs) for raw params and [audit-utils](scripts/lib/audit-utils.mjs) for safe parsing. Reserve direct reads for checks needing raw bytes or data outside the model. |

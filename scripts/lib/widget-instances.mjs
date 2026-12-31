@@ -1,5 +1,5 @@
 // Shared loader for widget-registry *instances* — every `{ type: "widget",
-// slug, params }` block across content/<topic>.json, plus the per-slug test
+// slug, params }` block across content/<topic>.json and stories/<slug>.json, plus the per-slug test
 // fixtures (widgets/<slug>/example.json and widgets/<slug>/examples/*.json).
 //
 // Used by the widget test suite (test-widget-renderers.mjs,
@@ -22,12 +22,12 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { storySlugs, topicSlugs } from './site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 // scripts/lib/widget-instances.mjs → repo root is two levels up.
 const repoRoot = resolve(dirname(__filename), '..', '..');
 const widgetsDir = join(repoRoot, 'widgets');
-const contentDir = join(repoRoot, 'content');
 
 // JSON.parse with the failing file named — a bare SyntaxError from a sweep
 // over 200+ files is otherwise unattributable.
@@ -60,28 +60,28 @@ export function walkWidgetBlocks(node, visit) {
   for (const v of Object.values(node)) walkWidgetBlocks(v, visit);
 }
 
-// One sweep of content/ per process; instance arrays are shared, so callers
+// One sweep of content/ and stories/ per process; instance arrays are shared, so callers
 // must treat them as read-only.
 let _contentBySlug = null;
 
 /**
  * Map<slug, Array<{topic, params}>> of every widget block across content/,
- * in sorted topic order. Content instances only — no fixtures.
+ * in sorted topic order, then across stories/, whose `topic` is
+ * "stories/<slug>". No fixtures.
  */
 export function contentInstancesBySlug() {
   if (_contentBySlug) return _contentBySlug;
   const map = new Map();
-  if (existsSync(contentDir)) {
-    for (const f of readdirSync(contentDir).sort()) {
-      if (!f.endsWith('.json')) continue;
-      const topic = f.replace(/\.json$/, '');
-      const data = parseJsonFile(join(contentDir, f), `content/${f}`);
-      walkWidgetBlocks(data, (b) => {
-        if (!b.slug) return;
-        if (!map.has(b.slug)) map.set(b.slug, []);
-        map.get(b.slug).push({ topic, params: b.params || {} });
-      });
-    }
+  const pages = [
+    ...topicSlugs(repoRoot).map((slug) => ({ topic: slug, file: `content/${slug}.json` })),
+    ...storySlugs(repoRoot).map((slug) => ({ topic: `stories/${slug}`, file: `stories/${slug}.json` })),
+  ];
+  for (const { topic, file } of pages) {
+    walkWidgetBlocks(parseJsonFile(join(repoRoot, file), file), (b) => {
+      if (!b.slug) return;
+      if (!map.has(b.slug)) map.set(b.slug, []);
+      map.get(b.slug).push({ topic, params: b.params || {} });
+    });
   }
   _contentBySlug = map;
   return map;

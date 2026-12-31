@@ -114,6 +114,8 @@ const STEPS = [
   // Generate tours-data.js from tours.html for the tour-guide banner. --fix
   // writes; --no-fix audits drift (the banner data must track tours.html).
   { name: 'tours-data', script: 'build-tours-data.mjs',          fix: true  },
+  // The links to the stories on tours.html, from stories/*.json.
+  { name: 'story-index', script: 'build-story-index.mjs',        fix: true  },
   { name: 'schema',     script: 'validate-schema.mjs',          fix: false },
   // Every story against stories/schema.json, the tours and the topics.
   { name: 'stories',    script: 'validate-stories.mjs',         fix: false },

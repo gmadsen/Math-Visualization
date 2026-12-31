@@ -129,7 +129,7 @@
   body:not(.tour-active) section.tour.is-active,
   body:not(.tour-active) #tour-back{display:none}
   body.tour-active .hero,
-  body.tour-active .tour-cards{display:none}
+  body.tour-active :is(.tour-cards,.story-list){display:none}
   /* "← All tours" sticky pill at the top of an active tour. */
   #tour-back{position:sticky;top:var(--toc-h,3.3rem);z-index:8;
     margin:-3.4rem -1.5rem 0;padding:0.85rem 1.5rem;
@@ -303,6 +303,26 @@ const SVG = (tag,attrs={})=>{
   </a>
 </div>
 
+<!-- story-index-auto-begin -->
+<section class="story-list" id="stories" aria-labelledby="stories-title">
+<h2 id="stories-title">Stories</h2>
+<p>A story tells the subject of a tour at length, as one essay to read from start to end.</p>
+<ul>
+<li><a href="./stories/bsd.html">The million-dollar zero</a></li>
+<li><a href="./stories/flt.html">Fermat's Last Theorem</a></li>
+<li><a href="./stories/cohomology.html">What is cohomology?</a></li>
+<li><a href="./stories/sets-to-topoi.html">From naive sets to ∞-topoi</a></li>
+<li><a href="./stories/sound-to-wavelets.html">When Fourier is the wrong basis</a></li>
+<li><a href="./stories/local-global.html">The local–global principle</a></li>
+<li><a href="./stories/solvability.html">Abelian-in-stages, from radicals to motives</a></li>
+<li><a href="./stories/hodge-arc.html">What is Hodge theory?</a></li>
+<li><a href="./stories/langlands-arc.html">Langlands philosophy</a></li>
+<li><a href="./stories/millennium-prizes.html">The seven problems — Hilbert's heir, twenty-first-century edition</a></li>
+<li><a href="./stories/satotate.html">The Sato–Tate story</a></li>
+</ul>
+</section>
+<!-- story-index-auto-end -->
+
 <section class="tour" id="bsd-road" data-color="cyan">
 <h2>1. The road to BSD</h2>
 <p class="tour-goal">Why is there a million-dollar prize for the claim that two whole numbers are equal?</p>
@@ -347,7 +367,7 @@ const SVG = (tag,attrs={})=>{
 <section class="tour" id="flt-proof" data-color="yellow">
 <h2>2. How Fermat’s Last Theorem was proved</h2>
 <p class="tour-goal">How can an equation between $p$-th powers be decided by counting modular forms?</p>
-<p class="tour-essay">The same story told at length, on one page: <a href="./stories/flt.html">Three ideas, one proof</a>.</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./stories/flt.html">Fermat's Last Theorem</a>.</p>
 
 <ol class="tour">
   <li>
@@ -475,7 +495,7 @@ const SVG = (tag,attrs={})=>{
 <section class="tour" id="sound-to-wavelets" data-color="pink">
 <h2>5. From sound to wavelets</h2>
 <p class="tour-goal">When is it wrong to split a signal into frequencies, and what should replace them?</p>
-<p class="tour-essay">The same story told at length, on one page: <a href="./stories/sound-to-wavelets.html">From sound to wavelets</a>.</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./stories/sound-to-wavelets.html">When Fourier is the wrong basis</a>.</p>
 
 <ol class="tour">
   <li>
@@ -552,7 +572,7 @@ const SVG = (tag,attrs={})=>{
 <section class="tour" id="solvability-arc" data-color="violet">
 <h2>7. Solvability across mathematics</h2>
 <p class="tour-goal">What do the formula for cubic equations and the shape of a space have in common?</p>
-<p class="tour-essay">The same story told at length, on one page: <a href="./stories/solvability.html">Abelian-in-stages</a>.</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./stories/solvability.html">Abelian-in-stages, from radicals to motives</a>.</p>
 
 <ol class="tour">
   <li>
@@ -675,7 +695,7 @@ const SVG = (tag,attrs={})=>{
 <section class="tour" id="millennium-prizes" data-color="orange">
 <h2>10. The seven Millennium Prize Problems</h2>
 <p class="tour-goal">What do the seven problems ask, and which of them have been answered?</p>
-<p class="tour-essay">The same story told at length, on one page: <a href="./stories/millennium-prizes.html">The seven Millennium Prize Problems</a>.</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./stories/millennium-prizes.html">The seven problems — Hilbert's heir, twenty-first-century edition</a>.</p>
 
 <ol class="tour">
   <li>
@@ -726,7 +746,7 @@ const SVG = (tag,attrs={})=>{
 <section class="tour" id="sato-tate" data-color="cyan">
 <h2>11. Sato–Tate: semicircles from elliptic curves</h2>
 <p class="tour-goal">Count the points of one elliptic curve modulo many primes. How are the errors spread?</p>
-<p class="tour-essay">The same story told at length, on one page: <a href="./stories/satotate.html">Sato–Tate</a>.</p>
+<p class="tour-essay">The same story told at length, on one page: <a href="./stories/satotate.html">The Sato–Tate story</a>.</p>
 
 <ol class="tour">
   <li>
