@@ -1262,6 +1262,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Matroids. Plane figures of js/figures/matroid-planes.mjs: edges to tap, vectors to move, buttons, sliders.
+    page: 'matroid-theory.html',
+    interact: [
+      { widget: 'w-md-stuck', click: '#ms-r [data-v="g"]' },
+      { widget: 'w-md-swap', click: '#w-md-swap-board [data-key="e4"]' },
+      { widget: 'w-md-close', click: '#w-md-close-board [data-key="e2"]' },
+      { widget: 'w-md-dual', click: '#w-md-dual-board [data-key="e6"]' },
+      { widget: 'w-md-greedy', range: '#mg-2' },
+      { widget: 'w-md-sort', click: '#w-md-sort-board [data-key="e5"]' },
+    ],
+    quiz: 'matroid-independence-axioms',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

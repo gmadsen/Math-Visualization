@@ -10,7 +10,7 @@
       "prereqs": [
         "algebraic-structures"
       ],
-      "blurb": "Whitney's axioms: a non-empty hereditary family $\\mathcal{I} \\subseteq 2^E$ on a finite set, plus the exchange axiom (I3). Hereditary alone gives a simplicial complex; (I3) is what makes the family a matroid.",
+      "blurb": "A matroid is a finite set with a family of independent subsets. Subsets of independent sets are independent, and a smaller independent set can always be enlarged by an element of a larger one. Examples are linearly independent vectors and sets of edges without a cycle.",
       "tags": [
         "foundation"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "matroid-independence-axioms"
       ],
-      "blurb": "Maximal independent sets are bases (all of equal size); the rank function $r : 2^E \\to \\mathbb{Z}$ is monotone and submodular. Bases, rank, closure, and circuits each give an equivalent axiomatization — one matroid wears many costumes.",
+      "blurb": "A basis is an independent set to which nothing can be added. All bases have the same size, and one gets from one to another by exchanging one element at a time. The rank of a set is the size of its largest independent subsets.",
       "tags": [
         "classification"
       ]
@@ -34,7 +34,7 @@
       "prereqs": [
         "matroid-bases-rank"
       ],
-      "blurb": "The four canonical families. Vector matroids capture linear independence over a field; graphic matroids capture forests of a graph; uniform matroids $U_{r,n}$ are the toy benchmark; transversal matroids encode systems of distinct representatives via Hall's theorem.",
+      "blurb": "Matroids come from vectors, from the edges of a graph, from the rule “at most $r$ elements”, and from people who need different jobs. The matroid $U_{2,4}$ does not come from vectors over the field with two elements, and some matroids come from no field.",
       "tags": [
         "classification"
       ]
@@ -46,7 +46,7 @@
       "prereqs": [
         "matroid-bases-rank"
       ],
-      "blurb": "The closure operator $\\operatorname{cl}(S)$ collects elements that contribute nothing to the rank; closed sets (flats) form a graded, atomistic, semimodular lattice. Birkhoff: geometric lattices and simple matroids are the same data.",
+      "blurb": "The closure of $S$ consists of all elements that do not raise its rank. A set that is its own closure is a flat. The flats form a geometric lattice, and each finite geometric lattice comes from a matroid.",
       "tags": [
         "classification"
       ]
@@ -58,7 +58,7 @@
       "prereqs": [
         "matroid-bases-rank"
       ],
-      "blurb": "Every matroid $M$ has a dual $M^*$ on the same ground set whose bases are the complements of the bases of $M$. The construction is involutive; for planar graphs it recovers the planar-dual graph: $M(G)^* = M(G^*)$.",
+      "blurb": "The complements of the bases of a matroid $M$ are the bases of the dual matroid $M^*$. For a graph in the plane this is the matroid of the dual graph.",
       "tags": [
         "duality"
       ]
@@ -70,7 +70,7 @@
       "prereqs": [
         "matroid-bases-rank"
       ],
-      "blurb": "Sort elements by decreasing weight and greedily add each if independence holds. Rado–Edmonds: a hereditary family is a matroid iff this greedy algorithm produces a maximum-weight independent set for every weight function.",
+      "blurb": "Take the heaviest element that is still allowed, and never take anything back. This greedy algorithm finds the best set for all weights exactly if the allowed sets are the independent sets of a matroid.",
       "tags": [
         "classification"
       ]
@@ -83,7 +83,7 @@
         "matroid-duality",
         "matroid-greedy"
       ],
-      "blurb": "$T_M(x,y) = \\sum_{S} (x-1)^{r(E)-r(S)}(y-1)^{|S|-r(S)}$ — the deepest invariant of a matroid. Its specializations give the chromatic and flow polynomials, all-terminal reliability, and the random-cluster Potts partition function. Duality: $T_M(x,y) = T_{M^*}(y,x)$.",
+      "blurb": "The Tutte polynomial sorts all subsets by the number of missing and the number of superfluous elements. Its values count the bases, the independent sets, and the colourings of a graph.",
       "tags": [
         "duality",
         "classification"

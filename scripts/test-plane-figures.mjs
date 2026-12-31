@@ -41,9 +41,10 @@ import { FIGURES as MODULAR, CUBE, SQUARE, area, below, height, orbit, ratio, ta
 import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, name, norm, product, roots, smallest } from '../js/figures/integer-planes-scene.mjs';
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
+import * as MATROID from '../js/figures/matroid-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'matroid-planes': MATROID.FIGURES, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -222,6 +223,28 @@ test('first-order logic: quantifiers, modus ponens, the model of terms, sizes, d
   assert.deepEqual([1, 2, 3, 4, 5, 6, Infinity].filter((n) => SIZES.slice(0, 3).every((s) => s.ok(n))), [4]);
   // The rule for ∃y against a search, on the integers and on quarter steps.
   const X = [-1, 0, 1, 2]; for (const x of X.flatMap((a) => X.flatMap((b) => X.map((c) => [a, b, c])))) for (const b of [[-1, 1, 1], [-1, -1, 1], [1, -1, 0], [-1, -1, -1], [0, 0, 1]]) for (const dense of [true, false]) { const y = Array.from({ length: 81 }, (_, k) => (k - 40) / (dense ? 4 : 1)).some((v) => x.every((q, i) => !b[i] || (b[i] < 0 ? q < v : v < q))); assert.equal(between(x, b, dense).some, y); if (dense) assert.equal(y, eliminated(b).every(([i, j]) => x[i] < x[j])); }
+});
+
+test('matroids: getting stuck, exchange, pairs of vectors, closures, the dual graph, the greedy choice, the table of subsets', () => {
+  const { HOUSE, K4, KITE, RULES, TABLE, WHEEL, addable, allowed, best, closure, forest, freePairs, free, greedy, rank, subsets, total } = MATROID;
+  const matroid = (ok, n) => { const F = subsets(n).filter(ok); return F.every((I) => F.every((J) => I.length >= J.length || J.some((e) => !I.includes(e) && ok([...I, e].sort())))); };
+  assert.ok(matroid(RULES.g, 5)); assert.ok(!matroid(RULES.p, 5)); assert.ok(matroid((S) => allowed('t', S), 3)); assert.ok(!matroid((S) => allowed('p', S), 3));
+  for (const S of subsets(5)) { if (RULES.g(S) && !addable('g', S).length) assert.equal(S.length, 3); } assert.ok(subsets(5).some((S) => S.length === 2 && RULES.p(S) && !addable('p', S).length));
+  // Exchange: each blue edge can be replaced by some orange edge, but not by all of them.
+  const { n, E, blue, orange } = WHEEL; assert.ok(forest(n, E, blue)); assert.ok(forest(n, E, orange)); const fits = (x) => orange.filter((y) => forest(n, E, [...blue.filter((i) => i !== x), y])); assert.ok(blue.every((x) => fits(x).length > 0)); assert.deepEqual(fits(3), [6, 7]);
+  // Four different vectors.
+  const Z = Array.from({ length: 63 }, (_, i) => [(i % 9) - 4, Math.floor(i / 9) - 3]), near = Z.filter(([x, y]) => Math.abs(x) < 3 && Math.abs(y) < 3), seen = new Set(); for (const a of near) for (const b of near) for (const c of near) { if (a === b || b === c || a === c) continue; for (const e of near.slice(0, 13)) if (e !== a && e !== b && e !== c && [a, b, c, e].every((v) => v[0] || v[1])) seen.add(freePairs([a, b, c, e])); if (!free(a, b) && !free(b, c) && free(a, c)) assert.deepEqual(b, [0, 0]); } assert.deepEqual([...seen].sort(), [0, 3, 4, 5, 6]);
+  // Closures and flats of the complete graph on four points.
+  const cl = subsets(6).map((S) => closure(4, K4.E, S)), flats = new Set(cl.map(String)); assert.equal(flats.size, 15); assert.deepEqual([...new Set(cl.map((c) => c.length))].sort(), [0, 1, 2, 3, 6]);
+  for (const S of subsets(6)) assert.deepEqual(closure(4, K4.E, S), K4.E.map((_, i) => i).filter((i) => rank(4, K4.E, [...new Set([...S, i])]) === rank(4, K4.E, S)));
+  // Blue without a cycle exactly if orange is connected, and the other way round.
+  for (const S of subsets(7)) { const O = [0, 1, 2, 3, 4, 5, 6].filter((i) => !S.includes(i)); assert.equal(forest(5, HOUSE.E, S), rank(4, HOUSE.D, O) === 3); assert.equal(rank(5, HOUSE.E, S) === 4, forest(4, HOUSE.D, O)); if (S.length >= 4 && !forest(4, HOUSE.D, O)) assert.ok(!forest(5, HOUSE.E, S)); }
+  // Greedy is right for the triangle, and not for the row.
+  let wrong = 0; for (let a = 1; a < 8; a++) for (let b = 1; b < 8; b++) for (let c = 1; c < 8; c++) { const w = [a, b, c]; assert.equal(total(w, greedy('t', w)), a + b + c - Math.min(a, b, c)); assert.equal(total(w, best('t', w)), a + b + c - Math.min(a, b, c)); assert.equal(total(w, best('p', w)), Math.max(b, a + c)); wrong += +(total(w, greedy('p', w)) < total(w, best('p', w))); } assert.ok(wrong > 0);
+  // The table, the polynomial and the colourings.
+  assert.deepEqual(TABLE, [[8, 5, 1], [10, 2, 0], [5, 0, 0], [1, 0, 0]]); const T = (x, y) => TABLE.flatMap((r, m) => r.map((c, e) => c * (x - 1) ** m * (y - 1) ** e)).reduce((p, q) => p + q);
+  for (let x = -3; x < 4; x++) for (let y = -3; y < 4; y++) assert.equal(T(x, y), x ** 3 + 2 * x ** 2 + x + 2 * x * y + y + y ** 2); for (let k = 0; k < 7; k++) assert.equal(k * T(1 - k, 0) + k * (k - 1) * (k - 2) ** 2, 0);
+  assert.ok(KITE.E.length === 5);
 });
 
 test('p-adic numbers: distances, nested balls, square roots, Newton polygons, the equation a·x² + b·y² = z²', () => {
