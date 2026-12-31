@@ -10,7 +10,7 @@
       "prereqs": [
         "sets-functions"
       ],
-      "blurb": "A first-order language $\\mathcal{L}$ is a triple of constant, function, and relation symbols (with arities). Terms are built from variables, constants, and function applications; formulas from atomic predicates by Boolean connectives and quantifiers $\\forall, \\exists$. Free vs bound variables; sentences are formulas with no free variables.",
+      "blurb": "A first-order language has constants, functions and relations. Terms name elements, and formulas say something about them. A quantifier binds the variables that it reaches, and a sentence is a formula without free variables.",
       "tags": [
         "foundation"
       ]
@@ -22,7 +22,7 @@
       "prereqs": [
         "fol-syntax"
       ],
-      "blurb": "An $\\mathcal{L}$-structure $\\mathfrak{A}$ interprets each symbol on a non-empty domain. With a variable assignment $s$, terms denote elements and formulas denote truth values; $\\mathfrak{A}\\models\\varphi[s]$ is defined by recursion. A theory $T$ is satisfiable iff some $\\mathfrak{A}\\models T$, and $T\\models\\varphi$ iff every model of $T$ satisfies $\\varphi$.",
+      "blurb": "A structure gives a meaning to the symbols of a language. Then every sentence is true or false in it. A model of a theory $T$ is a structure in which all sentences of $T$ are true, and $T\\models\\varphi$ means that $\\varphi$ is true in every model of $T$.",
       "tags": [
         "foundation"
       ]
@@ -34,7 +34,7 @@
       "prereqs": [
         "fol-syntax"
       ],
-      "blurb": "A Hilbert-style or natural-deduction calculus assigns formal proofs $\\Gamma\\vdash\\varphi$. Soundness: $\\Gamma\\vdash\\varphi \\Rightarrow \\Gamma\\models\\varphi$, proved by induction on proofs. The hard direction — completeness — is the converse and is Gödel's theorem.",
+      "blurb": "A formal proof is a finite list of formulas. Each one is an axiom or comes from earlier lines by a rule such as modus ponens. Soundness: what we can prove from $T$ is true in every model of $T$.",
       "tags": [
         "foundation"
       ]
@@ -47,7 +47,7 @@
         "fol-semantics",
         "fol-deduction"
       ],
-      "blurb": "$\\Gamma\\vdash\\varphi \\iff \\Gamma\\models\\varphi$. Equivalently, every consistent theory has a model. Henkin's proof: add witness constants for every $\\exists x\\,\\psi(x)$, extend to a maximal consistent Henkin theory, then take the term model — closed terms modulo provable equality — as the canonical structure.",
+      "blurb": "A sentence can be proved from a theory exactly when it is true in all its models. Equivalently, every consistent theory has a model. Henkin's proof builds this model from the terms of the language.",
       "tags": [
         "foundation",
         "classification"
@@ -61,7 +61,7 @@
         "fol-completeness",
         "compactness"
       ],
-      "blurb": "Compactness theorem: a set of sentences is satisfiable iff every finite subset is. An immediate corollary of completeness, since proofs are finite. Adding a constant $c$ with $c>0, c>1, c>2,\\ldots$ to Peano arithmetic gives a consistent extension, hence a non-standard model of $\\mathbb{N}$ containing infinite elements.",
+      "blurb": "A theory has a model exactly when each of its finite subsets has one, because proofs are finite. So there are models of arithmetic with elements that are larger than all numbers $0,1,2,\\dots$.",
       "tags": [
         "compactness",
         "foundation"
@@ -76,7 +76,7 @@
         "countability",
         "compactness"
       ],
-      "blurb": "Downward Löwenheim–Skolem: any satisfiable theory in a countable language has a countable model. Applied to ZFC, this yields a countable model of set theory — even though ZFC proves $\\mathbb{R}$ is uncountable. The 'paradox' is resolved: 'uncountable' is internal; the bijection witnessing countability lives outside the model.",
+      "blurb": "A theory in a countable language that has an infinite model has models of every infinite size. So set theory, if it is consistent, has a countable model, although it proves that there are uncountable sets.",
       "tags": [
         "foundation"
       ]
@@ -88,7 +88,7 @@
       "prereqs": [
         "fol-completeness"
       ],
-      "blurb": "A theory $T$ is decidable if there's an algorithm to test $T\\vdash\\varphi$. Complete + recursively axiomatised $\\Rightarrow$ decidable. Quantifier elimination (e.g. for dense linear orders without endpoints, real closed fields, algebraically closed fields) reduces every formula to a quantifier-free one, giving decidability and a clean structure theory of definable sets.",
+      "blurb": "A theory is decidable if an algorithm can tell which sentences follow from it. Complete theories with a recognizable set of axioms are decidable. For dense orders and for some theories of fields we can remove all quantifiers.",
       "tags": [
         "foundation",
         "classification"
