@@ -180,6 +180,9 @@ drawArrow(svg, p1, p2, opts)    // curved arrow with optional label, marker auto
 drawNode(svg, x, y, label, opts) // circle + centered label
 dragSurface(svg)                // once per svg the reader drags in: a touch never scrolls the page,
                                 // and a finger near a handle (inline grab/resize cursor) takes it
+playback(button, {figure, …})   // a play button: frame(seconds) for smooth motion, or step() with
+                                // every (ms); return false at the end. Holds while the figure is off
+                                // screen or the tab hidden, and pauses when the reader takes `slider`
 setMathHTML(el, html)           // set el's HTML and typeset its $…$ maths with the page's
                                 // KaTeX macros — use it for any readout or label a script
                                 // rewrites (textContent leaves TeX raw)

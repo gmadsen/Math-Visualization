@@ -13,6 +13,7 @@
 <script defer src="./js/progress.js"></script>
 <script defer src="./concepts/bundle.js"></script>
 <script defer src="./history-data.js"></script>
+<script defer src="./js/mindmap-core.js"></script>
 <link rel="preload" href="./fonts/charis-sil/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/topic.css">
 <link rel="stylesheet" href="./css/page.css">
@@ -63,7 +64,14 @@
   .wc-topics a:hover{color:var(--yellow);border-bottom-color:var(--yellow)}
   .wc-mastery{display:inline-block;margin-left:.35rem;font-size:.8rem;font-weight:600;color:var(--green)}
   .wc-events{margin-top:.35rem;font-size:.78rem;color:var(--mute)}
-  .wc-events .ev{display:block}
+  .wc-events .ev{display:block;color:inherit;text-decoration:none;padding:.12rem 0}
+  .wc-events .ev .what{text-decoration:underline;text-underline-offset:.18em;
+    text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+  .wc-events .ev:hover{color:var(--ink)}
+  .wc-events .ev:hover .what{text-decoration-color:currentColor}
+  .who-card{scroll-margin-top:calc(var(--toc-h,4rem) + 1rem)}
+  .who-card:focus{outline:2px solid var(--yellow);outline-offset:3px}
+  @media (pointer:coarse){ .wc-events .ev{padding:.45rem 0} }
   .wc-events .yr{font-variant-numeric:tabular-nums;color:color-mix(in srgb, var(--era-color, var(--mute)) var(--accent-text-mix), var(--ink));margin-right:.4rem}
   .empty-state{color:var(--mute);padding:1.5rem .2rem;text-align:center;font-style:italic}
   @media (max-width:640px){ .who-grid{grid-template-columns:1fr} }
@@ -79,7 +87,7 @@
 <main>
 <section class="hero">
   <h1>Who's who</h1>
-  <p class="sub">The mathematicians behind the notebook's story, from the anonymous carver of the Lebombo bone to the still-living. Filter by era, search a name, and follow the links into the topics where their mathematics is unpacked — green percentages show how much of a linked topic you've already mastered. The narrative version lives on the <a href="./history.html">history page</a>.</p>
+  <p class="sub">The mathematicians behind the notebook's story, from the anonymous carver of the Lebombo bone to the still-living. Filter by era, search a name, and follow the links into the topics where their mathematics is unpacked — green percentages show how much of a linked topic you've already mastered. A dated event opens on the timeline of the <a href="./history.html">history page</a>.</p>
 </section>
 
 <div class="controls" id="controls">
@@ -142,6 +150,8 @@
       return `<span class="wc-mastery">${Math.round(100 * k / t.concepts.length)}%</span>`;
     }
 
+    // Case, accents and punctuation do not count: "Godel" and "GÖDEL" find Gödel.
+    const fold = window.MVMindmapCore.fold;
     const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const fmtYear = y => y < 0 ? `${-y} BCE` : `${y}`;
     const initialsOf = name => {
@@ -161,16 +171,17 @@
       c.style.setProperty('--era-color', era.color);
       c.innerHTML = `<i></i><span>${esc(era.label)}</span>`;
       c.setAttribute('aria-pressed', 'false');
-      c.addEventListener('click', () => {
-        state.era = state.era === era.id ? null : era.id;
-        chips.forEach(([id, el]) => {
-          el.classList.toggle('active', id === state.era);
-          el.setAttribute('aria-pressed', id === state.era ? 'true' : 'false');
-        });
-        applyFilter();
-      });
+      c.addEventListener('click', () => { setEra(state.era === era.id ? null : era.id); applyFilter(); keepUrl(); });
       chips.push([era.id, c]);
       controls.insertBefore(c, searchEl);
+    }
+
+    function setEra(id){
+      state.era = id;
+      chips.forEach(([era, el]) => {
+        el.classList.toggle('active', era === id);
+        el.setAttribute('aria-pressed', String(era === id));
+      });
     }
 
     // ----- render directory grouped by era -----
@@ -194,6 +205,8 @@
       for(const p of members){
         const card = document.createElement('article');
         card.className = 'who-card';
+        card.id = 'who-' + p.id;
+        card.tabIndex = -1;       // a link to the card puts the focus on it
         card.style.setProperty('--era-color', era.color);
         const range = (p.birth != null ? fmtYear(p.birth) : '?') + '–' + (p.death != null ? fmtYear(p.death) : 'present');
         const topics = personTopics[p.id] || [];
@@ -204,7 +217,7 @@
         const evs = (personEvents[p.id] || []).slice(0, 3);
         const evsHtml = evs.length
           ? `<div class="wc-events">` + evs.map(ev =>
-              `<span class="ev"><span class="yr">${esc(ev.display || fmtYear(ev.year))}</span>${esc(ev.title)}</span>`).join('') + `</div>`
+              `<a class="ev" href="./history.html?event=${esc(ev.id)}"><span class="yr">${esc(ev.display || fmtYear(ev.year))}</span><span class="what">${esc(ev.title)}</span></a>`).join('') + `</div>`
           : '';
         card.innerHTML =
           `<div class="wc-portrait" aria-hidden="true">${esc(initialsOf(p.name))}</div>` +
@@ -215,18 +228,18 @@
             topicsHtml + evsHtml +
           `</div>`;
         grid.appendChild(card);
-        const haystack = [p.name, p.place || '', p.blurb || '', ...topics.map(t => t.title)].join(' ').toLowerCase();
-        cards.push({ el: card, era: era.id, haystack, head, grid });
+        const haystack = [p.name, p.place || '', p.blurb || '', ...topics.map(t => t.title)].map(fold).join(' | ');
+        cards.push({ el: card, id: card.id, era: era.id, haystack, head, grid });
       }
     }
 
     const countRow = document.getElementById('count-row');
     function applyFilter(){
-      const q = state.q.trim().toLowerCase();
+      const typed = state.q.trim(), q = fold(typed);
       let shown = 0;
       for(const c of cards){
         const eraOk = !state.era || c.era === state.era;
-        const qOk = !q || c.haystack.includes(q);
+        const qOk = !typed || (!!q && c.haystack.includes(q));
         const visible = eraOk && qOk;
         c.el.classList.toggle('hidden', !visible);
         if(visible) shown++;
@@ -241,8 +254,44 @@
       const linked = Object.keys(personTopics).length;
       countRow.textContent = `${shown} of ${cards.length} mathematicians · ${linked} linked into the curriculum`;
     }
-    searchEl.addEventListener('input', () => { state.q = searchEl.value; applyFilter(); });
+    // The address keeps the search and the era, so that Back, reload and a
+    // shared link show the same people. Once typing pauses: browsers limit
+    // how often an address may change.
+    let pause = 0;
+    function writeUrl(){
+      clearTimeout(pause); pause = 0;
+      const url = new URL(location.href);
+      for(const [k, v] of [['q', state.q.trim()], ['era', state.era]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+      url.hash = '';
+      history.replaceState(null, '', url);
+    }
+    function keepUrl(){ clearTimeout(pause); pause = setTimeout(writeUrl, 250); }
+    searchEl.addEventListener('input', () => { state.q = searchEl.value; applyFilter(); keepUrl(); });
+
+    const params = new URLSearchParams(location.search);
+    state.q = searchEl.value = params.get('q') || '';
+    if(eraById.has(params.get('era'))) setEra(params.get('era'));
     applyFilter();
+
+    // whos-who.html#who-<id>: that person's card, whatever is being filtered.
+    // An id that is not there leaves the page as it is.
+    function toCard(){
+      const c = cards.find(c => '#' + c.id === location.hash);
+      if(!c) return;
+      if(c.el.classList.contains('hidden')){ state.q = searchEl.value = ''; setEra(null); applyFilter(); }
+      c.el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      c.el.focus({ preventScroll: true });
+    }
+    window.addEventListener('hashchange', toCard);
+
+    // Leaving by a card's link: this entry of the history remembers which, so that Back puts the focus on it.
+    dir.addEventListener('click', e => {
+      const a = e.target.closest('.who-card a');
+      if(!a) return;
+      if(pause) writeUrl();
+      const card = a.closest('.who-card');
+      history.replaceState({ card: card.id, link: [...card.querySelectorAll('a')].indexOf(a) }, '');
+    });
 
     // KaTeX over blurbs ($…$ appears in ~11 of them)
     if(typeof window.renderMathInElement === 'function'){
@@ -258,6 +307,13 @@
         });
       } catch(_){}
     }
+
+    // Last, once the maths is set and the cards have their heights.
+    const left = history.state;
+    if(left && left.card){
+      const a = document.getElementById(left.card)?.querySelectorAll('a')[left.link];
+      if(a) a.focus({ preventScroll: true });   // the browser restores the scroll position
+    } else toCard();
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
