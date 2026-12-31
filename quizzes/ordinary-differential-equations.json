@@ -1,0 +1,338 @@
+{
+  "topic": "ordinary-differential-equations",
+  "quizzes": {
+    "ode-fields": {
+      "title": "Slope fields and initial value problems",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A solution of $x'=x^2-t$ goes through the point $t=2$, $x=3$. What is its slope there?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "$3^2-2=7$. We do not need to know the solution.",
+          "hint": "Put the point into the right side."
+        },
+        {
+          "type": "mcq",
+          "q": "Which function solves $x'=x-t$ with $x(0)=3$?",
+          "choices": [
+            "$t+1+2e^t$",
+            "$3e^t$",
+            "$t+3$"
+          ],
+          "answer": 0,
+          "explain": "At $t=0$ it is $3$, and $x'=1+2e^t=x-t$.",
+          "hint": "Check the start value and the slope."
+        },
+        {
+          "type": "numeric",
+          "q": "Written as a system of first order, the equation $x'''=x\\,x''-\\sin t$ has how many unknown functions?",
+          "answer": 3,
+          "tol": 1e-06,
+          "explain": "They are $x$, $x'$ and $x''$. A start value consists of three numbers.",
+          "hint": "Each derivative below the highest one becomes an unknown."
+        }
+      ]
+    },
+    "ode-unique": {
+      "title": "Existence and uniqueness of solutions",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which initial value problem has more than one solution?",
+          "choices": [
+            "$x'=3x^{2/3}$, $x(0)=0$",
+            "$x'=x^2$, $x(0)=0$",
+            "$x'=|x|$, $x(0)=0$"
+          ],
+          "answer": 0,
+          "explain": "Both $x=0$ and $x=t^3$ solve it. The other two right sides satisfy a Lipschitz condition near $0$.",
+          "hint": "Which right side is infinitely steep at $x=0$?"
+        },
+        {
+          "type": "mcq",
+          "q": "The functions $x=1$ and $x=-1$ solve $x'=x^2-1$. A solution has $x(0)=0$. What can we say about $x(5)$, if it exists?",
+          "choices": [
+            "$-1\\lt x(5)<1$",
+            "$x(5)>1$",
+            "$x(5)=0$"
+          ],
+          "answer": 0,
+          "explain": "Solutions do not meet, so it stays between the two constant ones.",
+          "hint": "Can the solution cross the lines $x=1$ and $x=-1$?"
+        },
+        {
+          "type": "mcq",
+          "q": "What does continuity of $f$ alone give for $x'=f(t,x)$, $x(t_0)=x_0$?",
+          "choices": [
+            "exactly one solution for all time",
+            "nothing",
+            "at least one solution on a short interval"
+          ],
+          "answer": 2,
+          "explain": "This is Peano’s theorem. For uniqueness we need more.",
+          "hint": "Think of $x'=2\\sqrt{|x|}$."
+        }
+      ]
+    },
+    "ode-picard": {
+      "title": "Picard iteration",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Start the Picard steps for $x'=x$, $x(0)=1$ with the constant function $1$. What is the second step?",
+          "choices": [
+            "$1+t$",
+            "$e^t$",
+            "$1+t+\\tfrac{t^2}2$"
+          ],
+          "answer": 2,
+          "explain": "The first step is $1+t$, and $1+\\int_0^t(1+s)\\,ds=1+t+\\tfrac{t^2}2$. We get the series of $e^t$ term by term.",
+          "hint": "Do the first step, then put it in again."
+        },
+        {
+          "type": "numeric",
+          "q": "A function $f$ has the Lipschitz constant $L=4$. For all $h$ below which number does one step on $[0,h]$ make distances smaller by a fixed factor?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "We need $Lh<1$, so $h\\lt \\tfrac14$.",
+          "hint": "The factor is $Lh$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do we write the problem as an integral equation?",
+          "choices": [
+            "Integrals can always be computed by hand.",
+            "The integral equation has more solutions.",
+            "An integral does not make differences much larger, while a derivative can."
+          ],
+          "answer": 2,
+          "explain": "If two functions are close, their integrals are close, but their derivatives need not be. The integral equation has the same solutions.",
+          "hint": "What happens to a small, fast wiggle?"
+        }
+      ]
+    },
+    "ode-continue": {
+      "title": "Blow-up and Gronwall’s lemma",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The solution of $x'=x^2$ with $x(0)=4$ is $\\tfrac1{c-t}$. At which time does it go to infinity?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "$x(0)=\\tfrac1c=4$ gives $c=\\tfrac14$. A larger start value means a shorter life.",
+          "hint": "Find $c$ from the start value."
+        },
+        {
+          "type": "mcq",
+          "q": "For which equation does every solution exist for all time?",
+          "choices": [
+            "$x'=1+x^2$",
+            "$x'=t^2\\cos x$",
+            "$x'=x^3$"
+          ],
+          "answer": 1,
+          "explain": "Its right side is at most $t^2$, so $x$ stays bounded on every bounded interval. The others have solutions like $\\tan t$ that go to infinity.",
+          "hint": "Which right side does not grow with $x$?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two solutions of an equation with Lipschitz constant $L=1$ differ by $0.01$ at $t=0$. How much can they differ at $t=3$ at most?",
+          "choices": [
+            "about $0.03$",
+            "about $0.2$",
+            "by any amount"
+          ],
+          "answer": 1,
+          "explain": "$0.01\\cdot e^3\\approx0.2$.",
+          "hint": "Use the factor $e^{Lt}$."
+        }
+      ]
+    },
+    "ode-linear": {
+      "title": "Matrix exponential and Wronskian",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$. What is the upper right entry of $e^{5A}$?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$A^2=0$, so $e^{5A}=I+5A$.",
+          "hint": "Compute $A^2$ first."
+        },
+        {
+          "type": "mcq",
+          "q": "A matrix $A$ has the eigenvalues $-1+3i$ and $-1-3i$. What do the solutions of $x'=Ax$ do?",
+          "choices": [
+            "They turn and go to $0$.",
+            "They grow.",
+            "They stay on circles."
+          ],
+          "answer": 0,
+          "explain": "The size changes like $e^{-t}$, and the imaginary part gives the rotation.",
+          "hint": "Look at the real part."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $\\operatorname{tr}A(t)=0$ for all $t$. What is true for the Wronskian of $n$ solutions?",
+          "choices": [
+            "It is $0$.",
+            "It is constant.",
+            "It goes to $0$."
+          ],
+          "answer": 1,
+          "explain": "$W'=0\\cdot W=0$. The flow keeps volumes.",
+          "hint": "Use Liouville’s formula."
+        }
+      ]
+    },
+    "ode-forced": {
+      "title": "Variation of constants and resonance",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "What is the solution of $x'=-x+1$ with $x(0)=0$?",
+          "choices": [
+            "$t$",
+            "$1-e^{-t}$",
+            "$e^{-t}$"
+          ],
+          "answer": 1,
+          "explain": "$\\int_0^te^{-(t-s)}\\,ds=1-e^{-t}$. It goes to $1$, where force and friction are in balance.",
+          "hint": "Use the formula with $A=-1$ and $b=1$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $x''+2\\gamma x'+x=\\cos\\omega t$ with $\\gamma=0.1$ and $\\omega=1$. How large is the oscillation after a long time?",
+          "answer": 5,
+          "tol": 1e-06,
+          "explain": "$\\tfrac1{2\\gamma\\omega}=\\tfrac1{0.2}=5$.",
+          "hint": "For $\\omega=1$ the first term under the root is $0$."
+        },
+        {
+          "type": "mcq",
+          "q": "In which case do the solutions of $x''+9x=\\cos\\omega t$ grow without bound?",
+          "choices": [
+            "for $\\omega=0$",
+            "for $\\omega=9$",
+            "for $\\omega=3$"
+          ],
+          "answer": 2,
+          "explain": "The free solutions are $\\cos3t$ and $\\sin3t$, so $3$ is the frequency of the system.",
+          "hint": "Solve $x''+9x=0$."
+        }
+      ]
+    },
+    "ode-sturm": {
+      "title": "Sturm–Liouville problems",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "What is the smallest $\\lambda$ for which $-u''=\\lambda u$, $u(0)=u(1)=0$ has a solution that is not $0$? Give it divided by $\\pi^2$.",
+          "answer": 1,
+          "tol": 1e-06,
+          "explain": "$u=\\sin\\pi t$ gives $\\lambda=\\pi^2$. A shorter string has higher tones.",
+          "hint": "Which sine has its first zero after $0$ at $t=1$?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many zeros does the eigenfunction for the seventh eigenvalue have strictly between the end points?",
+          "answer": 6,
+          "tol": 1e-06,
+          "explain": "The $n$-th one has $n-1$.",
+          "hint": "The first eigenfunction has none."
+        },
+        {
+          "type": "mcq",
+          "q": "What makes eigenfunctions for different eigenvalues orthogonal?",
+          "choices": [
+            "The operator is symmetric with these conditions at the ends.",
+            "They are sines.",
+            "They have no zeros in common."
+          ],
+          "answer": 0,
+          "explain": "Two integrations by parts move $L$ from one function to the other. For general $p$, $q$ and $w$ they are not sines.",
+          "hint": "Think of eigenvectors of a symmetric matrix."
+        }
+      ]
+    },
+    "ode-series": {
+      "title": "Series solutions at regular singular points",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "For Hermite’s equation with $\\lambda=2$ and $a_0=1$, what is $a_2$?",
+          "answer": -2,
+          "tol": 1e-06,
+          "explain": "$\\tfrac{2(0-2)}{1\\cdot2}=-2$, and then $a_4=0$. The polynomial is $1-2t^2$.",
+          "hint": "Use the recurrence with $k=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which exponents $r$ are possible for $t^2u''-2u=0$ near $t=0$?",
+          "choices": [
+            "$0$ and $1$",
+            "$2$ and $-1$",
+            "$\\sqrt2$ and $-\\sqrt2$"
+          ],
+          "answer": 1,
+          "explain": "$r(r-1)=2$ has the solutions $2$ and $-1$. Here $t^2$ and $t^{-1}$ are exact solutions.",
+          "hint": "Put in $u=t^r$."
+        },
+        {
+          "type": "mcq",
+          "q": "The power series of a solution of $(1+t^2)u''+u=0$ at $t=0$ converges at least for which $t$?",
+          "choices": [
+            "for $|t|<1$",
+            "for all real $t$",
+            "for no $t\\ne0$"
+          ],
+          "answer": 0,
+          "explain": "After division by $1+t^2$ the coefficient has poles at $\\pm i$, at the distance $1$ from $0$.",
+          "hint": "Look for poles among the complex numbers."
+        }
+      ]
+    },
+    "ode-complex": {
+      "title": "Monodromy of a linear equation",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A solution of $z\\,x'=\\tfrac13x$ is continued once around $0$. By which number is it multiplied?",
+          "choices": [
+            "$\\tfrac13$",
+            "$e^{2\\pi i/3}$",
+            "$1$"
+          ],
+          "answer": 1,
+          "explain": "$z^{1/3}=e^{\\frac13\\log z}$, and $\\log z$ grows by $2\\pi i$. After three rounds the solution is back.",
+          "hint": "How does $\\log z$ change?"
+        },
+        {
+          "type": "mcq",
+          "q": "The equation $x'=A(z)x$ is linear and $A$ is holomorphic on all of $\\mathbb C$. What is its monodromy?",
+          "choices": [
+            "It depends on $A$.",
+            "Every closed path gives $-1$.",
+            "Every closed path gives the identity."
+          ],
+          "answer": 2,
+          "explain": "There is no hole to go around: every closed path in $\\mathbb C$ can be contracted.",
+          "hint": "Can the path be shrunk to a point?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which equation has a singular point that moves with the start value?",
+          "choices": [
+            "$z\\,x'=x$",
+            "$x'=\\tfrac x{z-1}$",
+            "$x'=x^2$"
+          ],
+          "answer": 2,
+          "explain": "The pole of $\\tfrac1{c-z}$ lies at $c$. The other two are linear, and their singular points can be read off from the equation.",
+          "hint": "Which one is not linear?"
+        }
+      ]
+    }
+  }
+}

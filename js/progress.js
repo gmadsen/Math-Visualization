@@ -125,6 +125,9 @@
   // setMastered(id, value)                -> legacy: sets v1 tier
   // setMastered(id, tier, value)          -> sets the named tier
   // Enforces tier implication rules documented at the top of this file.
+  // Returns undo(): it puts back exactly what this id held before (every tier
+  // and the time, or no record) and returns true; or, if the record has
+  // changed since, in this tab or another, leaves it alone and returns false.
   function setMastered(id, tierOrValue, maybeValue){
     let tier, value;
     if(arguments.length >= 3){
@@ -138,6 +141,7 @@
       throw new Error(`MVProgress.setMastered: unknown tier "${tier}"`);
     }
     const s = load();
+    const before = JSON.stringify(s[id]);   // undefined when there is no record
     const cur = coerce(s[id]);
     if(tier === 'v1'){
       cur.v1 = !!value;
@@ -155,7 +159,16 @@
     } else {
       s[id] = { v1: cur.v1, hard: cur.hard, expert: cur.expert, at: Date.now() };
     }
+    const after = JSON.stringify(s[id]);
     save(s);
+    return function undo(){
+      const now = load();
+      if(JSON.stringify(now[id]) !== after) return false;
+      if(before === undefined) delete now[id];
+      else now[id] = JSON.parse(before);
+      save(now);
+      return true;
+    };
   }
 
   function clearAll(){ localStorage.removeItem(KEY); }

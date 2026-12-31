@@ -1,0 +1,351 @@
+{
+  "topic": "integral-transforms",
+  "title": "Integral transforms and integral equations",
+  "hero": "<section class=\"hero\">\n  <h1>Change the function, solve, change back</h1>\n  <p class=\"sub\">An integral can turn a differential equation into algebra, a set of shadows into a picture, and a string into the sum of $1/n^2$. When does it work, when can we come back, and what does an error do on the way?</p>\n</section>",
+  "sections": [
+    {
+      "id": "kernel",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"kernel\">\n<h2>1. A matrix with infinitely many rows</h2>\n<p>A matrix takes a list of numbers $x_1,\\dots,x_n$ and makes a new list $y_i=\\sum_jK_{ij}x_j$. What if the list has no gaps? Then it is a function $f(t)$, the sum becomes an integral, and the matrix becomes a function of two variables:</p>\n$$F(s)=\\int K(s,t)\\,f(t)\\,dt.$$\n<p>This is an <strong>integral transform</strong>, and $K$ is its <strong>kernel</strong>. If we know $F$ and look for $f$, we have an <strong>integral equation</strong>. This page asks two questions. Which kernels make hard problems easy? And when can we go back from $F$ to $f$?</p>\n<p>For many matrices, for example all symmetric ones, we know a good answer to the first question: use a basis of eigenvectors, and the matrix becomes a list of numbers. With functions it is the same. The derivative takes $e^{st}$ to $s\\,e^{st}$, so the exponential functions are its eigenvectors. A transform with an exponential kernel turns the derivative into a multiplication.</p>\n<table class=\"plain\"><thead><tr><th>transform</th><th>formula</th><th>what becomes easy</th></tr></thead><tbody>\n<tr><td>Fourier</td><td>$\\displaystyle\\int_{-\\infty}^\\infty e^{-ist}f(t)\\,dt$</td><td>$f'$ becomes $is\\,F(s)$</td></tr>\n<tr><td>Laplace</td><td>$\\displaystyle\\int_0^\\infty e^{-st}f(t)\\,dt$</td><td>$f'$ becomes $s\\,F(s)-f(0)$</td></tr>\n<tr><td>Mellin</td><td>$\\displaystyle\\int_0^\\infty t^{s-1}f(t)\\,dt$</td><td>$t\\,f'(t)$ becomes $-s\\,F(s)$</td></tr>\n<tr><td>Radon</td><td>integrals of $f$ along all lines</td><td>pictures from X-rays</td></tr>\n</tbody></table>\n<p>The <a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform</a> has its own page. Here we meet the others, and then the equations.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n    <li><a href=\"./linear-algebra.html#eigen\">Eigenvalues and eigenvectors</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integral-transforms.html#laplace\">Integral transforms and integral equations</a> · Laplace transform of a function</div>\n    <div><a href=\"./integral-transforms.html#radon\">Integral transforms and integral equations</a> · Radon transform and the slice theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-kernel",
+          "html": "<div class=\"quiz\" data-concept=\"kr-kernel\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "laplace",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"laplace\">\n<h2>2. The Laplace transform</h2>\n<p>Many processes begin at a time $0$ and may grow. For $f(t)=e^t$ the Fourier integral makes no sense. Laplace’s transform first damps the function and then takes the area:</p>\n$$F(s)=\\int_0^\\infty e^{-st}f(t)\\,dt.$$\n<p>If $|f(t)|\\le Ce^{at}$, the integral converges for all $s>a$, and also for complex $s$ with a real part larger than $a$. In the figure $f(t)=e^{at}$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "transform-charts",
+          "params": {
+            "widgetId": "w-laplace",
+            "mode": "laplace",
+            "title": "An area under a damped function",
+            "hint": "change the growth a and the damping s with the sliders, and watch the area; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>So $e^{at}$ has the transform $\\tfrac1{s-a}$. A few more, all by integration by parts or by taking derivatives in $s$:</p>\n<table class=\"plain\"><thead><tr><th>$f(t)$</th><th>$1$</th><th>$t^n$</th><th>$e^{at}$</th><th>$\\cos\\omega t$</th><th>$\\sin\\omega t$</th></tr></thead><tbody>\n<tr><td>$F(s)$</td><td>$\\dfrac1s$</td><td>$\\dfrac{n!}{s^{n+1}}$</td><td>$\\dfrac1{s-a}$</td><td>$\\dfrac s{s^2+\\omega^2}$</td><td>$\\dfrac\\omega{s^2+\\omega^2}$</td></tr>\n</tbody></table>\n<p>Two rules make it useful. The first one is $f'\\mapsto s\\,F(s)-f(0)$. The start value is built in. The second one is about the <strong>convolution</strong></p>\n$$(f*g)(t)=\\int_0^tf(t-u)\\,g(u)\\,du,\\qquad f*g\\;\\mapsto\\;F(s)\\,G(s).$$\n<p><strong>Example.</strong> Solve $x'+x=e^{-t}$ with $x(0)=0$. The transform of the equation is</p>\n$$s\\,X+X=\\frac1{s+1},\\qquad\\text{so}\\qquad X=\\frac1{(s+1)^2}.$$\n<p>This is the transform of $t$, moved by $1$ to the left, and that belongs to $x(t)=t\\,e^{-t}$. There was no integration, only algebra. We have met this result before, as <a href=\"./ordinary-differential-equations.html#forced\">resonance</a>: the force has the same rate as the system.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./ordinary-differential-equations.html#forced\">Variation of constants and resonance</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integral-transforms.html#inverse\">Integral transforms and integral equations</a> · Inversion of the Laplace transform</div>\n    <div><a href=\"./integral-transforms.html#volterra\">Integral transforms and integral equations</a> · Volterra equations of the second kind</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-laplace",
+          "html": "<div class=\"quiz\" data-concept=\"kr-laplace\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "inverse",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"inverse\">\n<h2>3. The way back</h2>\n<p>In the example we read a table from right to left. Is this allowed? Could two functions have the same transform? <strong>Lerch’s theorem</strong> says no: two continuous functions with the same Laplace transform for all large $s$ are equal.</p>\n<p>There is also a formula. Let $f$ be continuous and piecewise smooth with $|f(t)|\\le Ce^{at}$. Then for $t>0$ and any $c>a$</p>\n$$f(t)=\\frac1{2\\pi i}\\lim_{R\\to\\infty}\\int_{c-iR}^{c+iR}e^{st}F(s)\\,ds.$$\n<p>The path is a vertical line in the complex plane, to the right of all singular points of $F$. If $F$ is a fraction of polynomials with the larger degree below, one can close the path on the left side and use the <a href=\"./complex-analysis.html#residue-theorem\">residue theorem</a>. Then $f$ is a sum over the poles.</p>\n<table class=\"plain\"><thead><tr><th>pole of $F$</th><th>part of $f$</th><th>what one sees</th></tr></thead><tbody>\n<tr><td>at $-2$</td><td>$e^{-2t}$</td><td>fades away</td></tr>\n<tr><td>at $0$</td><td>$1$</td><td>stays</td></tr>\n<tr><td>at $\\pm3i$</td><td>$\\cos3t$, $\\sin3t$</td><td>swings for ever</td></tr>\n<tr><td>at $1$</td><td>$e^t$</td><td>grows</td></tr>\n<tr><td>double, at $-1$</td><td>$e^{-t}$ and $t\\,e^{-t}$</td><td>fades, after a possible rise</td></tr>\n</tbody></table>\n<p>So one look at the poles tells us the behaviour for large $t$: the pole farthest to the right wins. Engineers <a href=\"./feedback-control.html#poles\">design machines</a> in this way, by moving poles.</p>\n<p>The behaviour for small $t$ is on the other side, at large $s$. <strong>Watson’s lemma</strong> says: if $f(t)=a_0+a_1t+a_2t^2+\\cdots$ near $0$, and $f$ grows at most exponentially, then for $s\\to\\infty$</p>\n$$F(s)\\sim\\frac{a_0}s+\\frac{1!\\,a_1}{s^2}+\\frac{2!\\,a_2}{s^3}+\\cdots.$$\n<p>The sign $\\sim$ means that the error after $n$ terms is smaller than the last term by any factor we like, if $s$ is large enough and that term is not $0$. The series itself may diverge for every $s$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#residue-theorem\">Residue theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integral-transforms.html#mellin\">Integral transforms and integral equations</a> · Mellin transform and scaling</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-inverse",
+          "html": "<div class=\"quiz\" data-concept=\"kr-inverse\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "mellin",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"mellin\">\n<h2>4. Mellin: when size does not matter</h2>\n<p>For the Laplace transform the time $0$ is special, and time is added. Some questions have to do with multiplication instead: what happens to $f(2t)$, or to a sum $f(t)+f(2t)+f(3t)+\\cdots$? For these there is the <strong>Mellin transform</strong></p>\n$$\\mathcal Mf(s)=\\int_0^\\infty t^{s-1}f(t)\\,dt=\\int_0^\\infty t^s\\,f(t)\\,\\frac{dt}t.$$\n<p>The measure $\\tfrac{dt}t$ does not change when we replace $t$ by $at$. So</p>\n$$f(at)\\;\\mapsto\\;a^{-s}\\,\\mathcal Mf(s)\\qquad(a>0).$$\n<p>The most famous example is $f(t)=e^{-t}$. Its Mellin transform is the <a href=\"./special-functions.html#gamma\">Gamma function</a>, for $s>0$. From the scaling rule we get, for $s>1$,</p>\n$$\\int_0^\\infty t^{s-1}\\left(e^{-t}+e^{-2t}+e^{-3t}+\\cdots\\right)dt=\\Gamma(s)\\left(1+2^{-s}+3^{-s}+\\cdots\\right)=\\Gamma(s)\\,\\zeta(s).$$\n<p>The bracket on the left is $\\tfrac1{e^t-1}$. A sum over all whole numbers has become a product of two functions. This is the first step in many proofs about the <a href=\"./analytic-continuation.html#zeta\">zeta function</a>.</p>\n<p>The Mellin transform usually converges only in a strip $\\alpha\\lt\\operatorname{Re}s\\lt\\beta$, because $t^{s-1}f(t)$ must be small enough at both ends. What lies outside the strip tells us about the ends. If $f(t)=a_0+a_1t+a_2t^2+\\cdots$ near $0$ and $f$ falls quickly for large $t$, then $\\mathcal Mf$ continues to the left, and it has at most simple poles at $s=0,-1,-2,\\dots$ with the residues $a_0,a_1,a_2,\\dots$ For $e^{-t}$ these are the residues $\\tfrac{(-1)^n}{n!}$ of $\\Gamma$.</p>\n<p>With $t=e^x$ the Mellin transform becomes a Fourier transform with a complex frequency. So Fourier, Laplace and Mellin are one idea in three coordinates: sort a function by how it behaves under shifts or under scaling.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./special-functions.html#gamma\">Gamma function and the Bohr–Mollerup theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-mellin",
+          "html": "<div class=\"quiz\" data-concept=\"kr-mellin\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "radon",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"radon\">\n<h2>5. Radon: a picture from its shadows</h2>\n<p>An X-ray that goes through a body becomes weaker. How much weaker depends on the sum of all it meets on its way. So one photograph gives integrals along parallel lines. Can we find out what is inside, if we take such shadows from many sides?</p>\n<p>Here is a very small body with nine cells. Each number is the sum along one row, one column or one diagonal.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "shadow-cells",
+          "params": {
+            "widgetId": "w-shadow",
+            "mode": "square",
+            "title": "Nine cells and their shadows",
+            "hint": "press a cell to fill or to empty it, or reach it with the arrow keys and press Enter; watch the sums; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Two directions are not enough. For functions in the plane no finite number of directions is enough: there is always a smooth function that is not $0$, vanishes outside some disc, and has no shadow in any of these directions. With all directions it works, for example for every smooth function that vanishes outside some disc. Let</p>\n$$\\mathcal Rf(\\theta,p)=\\int f\\quad\\text{along the line }x\\cos\\theta+y\\sin\\theta=p.$$\n<p>The reason is a short calculation with Fourier transforms, with the kernel $e^{-2\\pi ipr}$. Integrating first along the lines and then over $p$ is the same as integrating over the whole plane. This gives the <strong>slice theorem</strong>:</p>\n$$\\int_{-\\infty}^\\infty\\mathcal Rf(\\theta,p)\\,e^{-2\\pi ipr}\\,dp=\\widehat f(r\\cos\\theta,\\,r\\sin\\theta).$$\n<p>One shadow gives the Fourier transform of $f$ on one line through the origin. All shadows together give it everywhere. Written in polar coordinates, the inverse Fourier transform is then</p>\n$$f(x,y)=\\int_0^\\pi\\int_{-\\infty}^\\infty\\widehat{\\mathcal Rf}(\\theta,r)\\,e^{2\\pi ir(x\\cos\\theta+y\\sin\\theta)}\\,|r|\\,dr\\,d\\theta.$$\n<p>In words: sharpen each shadow with the factor $|r|$, smear it back over the plane along its lines, and add up. Johann Radon solved the problem in 1917. The first scanners for patients came more than fifty years later, and Cormack and Hounsfield received the Nobel Prize for them in 1979.</p>\n<p>The factor $|r|$ is also a warning. It makes fast ripples larger, and with them the errors of measurement. We come back to this in the last section.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-analysis-fourier.html#fourier-transform\">Fourier transform on $\\mathbb{R}$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-radon",
+          "html": "<div class=\"quiz\" data-concept=\"kr-radon\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "volterra",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"volterra\">\n<h2>6. Equations with a memory</h2>\n<p>Now the unknown function stands under the integral. In a <strong>Volterra equation</strong> of the second kind the present depends on the whole past:</p>\n$$x(t)=f(t)+\\int_0^tK(t,s)\\,x(s)\\,ds.$$\n<p>For example, let $x(t)$ be the number of births per year at the time $t$. The mothers were born at earlier times $s$, and $K(t,s)$ says how many children per year a person born at the time $s$ has on average at the age $t-s$. Those who have died count as $0$. A differential equation $x'=a(t)\\,x$ is the special case $K(t,s)=a(s)$.</p>\n<p>We solve it by repetition, as in <a href=\"./ordinary-differential-equations.html#picard\">Picard’s method</a>: put a function in on the right, get a new one, and repeat. There the interval had to be short. Here is a better estimate, which works for every length.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-memory",
+            "title": "Why the steps always converge",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 322 112",
+            "steps": [
+              {
+                "title": "Two functions",
+                "body": "Let $K$ be continuous with $|K|\\le M$ for $0\\le s\\le t\\le T$. Put two functions into the right side whose distance is at most $D$ everywhere. The picture shows the bound for $M=1$, $D=1$, $T=3$.",
+                "svgInner": "<path d=\"M40,6V100H252\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"244\" y=\"112\" font-size=\"12\" text-anchor=\"middle\">3</text><path d=\"M40.0,81.0L43.4,81.0L46.8,81.0L50.2,81.0L53.6,81.0L57.0,81.0L60.4,81.0L63.8,81.0L67.2,81.0L70.6,81.0L74.0,81.0L77.4,81.0L80.8,81.0L84.2,81.0L87.6,81.0L91.0,81.0L94.4,81.0L97.8,81.0L101.2,81.0L104.6,81.0L108.0,81.0L111.4,81.0L114.8,81.0L118.2,81.0L121.6,81.0L125.0,81.0L128.4,81.0L131.8,81.0L135.2,81.0L138.6,81.0L142.0,81.0L145.4,81.0L148.8,81.0L152.2,81.0L155.6,81.0L159.0,81.0L162.4,81.0L165.8,81.0L169.2,81.0L172.6,81.0L176.0,81.0L179.4,81.0L182.8,81.0L186.2,81.0L189.6,81.0L193.0,81.0L196.4,81.0L199.8,81.0L203.2,81.0L206.6,81.0L210.0,81.0L213.4,81.0L216.8,81.0L220.2,81.0L223.6,81.0L227.0,81.0L230.4,81.0L233.8,81.0L237.2,81.0L240.6,81.0L244.0,81.0\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2.8\"/><text x=\"46\" y=\"75\" font-size=\"14\" text-anchor=\"start\">n = 0</text>"
+              },
+              {
+                "title": "After one step",
+                "body": "The difference at the time $t$ is at most $\\int_0^tM\\,D\\,ds=D\\,Mt$. For small $t$ this is much better than before, for large $t$ it may be worse.",
+                "svgInner": "<path d=\"M40,6V100H252\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"244\" y=\"112\" font-size=\"12\" text-anchor=\"middle\">3</text><path d=\"M40.0,81.0L43.4,81.0L46.8,81.0L50.2,81.0L53.6,81.0L57.0,81.0L60.4,81.0L63.8,81.0L67.2,81.0L70.6,81.0L74.0,81.0L77.4,81.0L80.8,81.0L84.2,81.0L87.6,81.0L91.0,81.0L94.4,81.0L97.8,81.0L101.2,81.0L104.6,81.0L108.0,81.0L111.4,81.0L114.8,81.0L118.2,81.0L121.6,81.0L125.0,81.0L128.4,81.0L131.8,81.0L135.2,81.0L138.6,81.0L142.0,81.0L145.4,81.0L148.8,81.0L152.2,81.0L155.6,81.0L159.0,81.0L162.4,81.0L165.8,81.0L169.2,81.0L172.6,81.0L176.0,81.0L179.4,81.0L182.8,81.0L186.2,81.0L189.6,81.0L193.0,81.0L196.4,81.0L199.8,81.0L203.2,81.0L206.6,81.0L210.0,81.0L213.4,81.0L216.8,81.0L220.2,81.0L223.6,81.0L227.0,81.0L230.4,81.0L233.8,81.0L237.2,81.0L240.6,81.0L244.0,81.0\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.8\"/><text x=\"46\" y=\"75\" font-size=\"14\" text-anchor=\"start\">n = 0</text><path d=\"M40.0,100.0L43.4,99.0L46.8,98.1L50.2,97.2L53.6,96.2L57.0,95.3L60.4,94.3L63.8,93.3L67.2,92.4L70.6,91.5L74.0,90.5L77.4,89.5L80.8,88.6L84.2,87.7L87.6,86.7L91.0,85.8L94.4,84.8L97.8,83.8L101.2,82.9L104.6,82.0L108.0,81.0L111.4,80.0L114.8,79.1L118.2,78.2L121.6,77.2L125.0,76.3L128.4,75.3L131.8,74.3L135.2,73.4L138.6,72.5L142.0,71.5L145.4,70.5L148.8,69.6L152.2,68.7L155.6,67.7L159.0,66.8L162.4,65.8L165.8,64.8L169.2,63.9L172.6,63.0L176.0,62.0L179.4,61.1L182.8,60.1L186.2,59.1L189.6,58.2L193.0,57.3L196.4,56.3L199.8,55.4L203.2,54.4L206.6,53.4L210.0,52.5L213.4,51.6L216.8,50.6L220.2,49.6L223.6,48.7L227.0,47.8L230.4,46.8L233.8,45.9L237.2,44.9L240.6,43.9L244.0,43.0\" fill=\"none\" stroke=\"var(--violet)\" stroke-width=\"2.8\"/><text x=\"252\" y=\"48\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))\">n = 1</text>",
+                "ask": {
+                  "prompt": "How large can the difference be at the time $t$ after one step?",
+                  "options": [
+                    "$D\\,M\\,T$, the same for all $t$",
+                    "$D\\,e^{Mt}$",
+                    "$D\\,M\\,t$"
+                  ],
+                  "answer": 2,
+                  "why": "The integral goes only from $0$ to $t$. This is the point where a memory of the past helps."
+                }
+              },
+              {
+                "title": "After two steps",
+                "body": "Now put this bound in: the difference is at most $\\int_0^tM\\cdot D\\,Ms\\,ds=D\\,\\tfrac{(Mt)^2}2$.",
+                "svgInner": "<path d=\"M40,6V100H252\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"244\" y=\"112\" font-size=\"12\" text-anchor=\"middle\">3</text><path d=\"M40.0,81.0L43.4,81.0L46.8,81.0L50.2,81.0L53.6,81.0L57.0,81.0L60.4,81.0L63.8,81.0L67.2,81.0L70.6,81.0L74.0,81.0L77.4,81.0L80.8,81.0L84.2,81.0L87.6,81.0L91.0,81.0L94.4,81.0L97.8,81.0L101.2,81.0L104.6,81.0L108.0,81.0L111.4,81.0L114.8,81.0L118.2,81.0L121.6,81.0L125.0,81.0L128.4,81.0L131.8,81.0L135.2,81.0L138.6,81.0L142.0,81.0L145.4,81.0L148.8,81.0L152.2,81.0L155.6,81.0L159.0,81.0L162.4,81.0L165.8,81.0L169.2,81.0L172.6,81.0L176.0,81.0L179.4,81.0L182.8,81.0L186.2,81.0L189.6,81.0L193.0,81.0L196.4,81.0L199.8,81.0L203.2,81.0L206.6,81.0L210.0,81.0L213.4,81.0L216.8,81.0L220.2,81.0L223.6,81.0L227.0,81.0L230.4,81.0L233.8,81.0L237.2,81.0L240.6,81.0L244.0,81.0\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.8\"/><text x=\"46\" y=\"75\" font-size=\"14\" text-anchor=\"start\">n = 0</text><path d=\"M40.0,100.0L43.4,99.0L46.8,98.1L50.2,97.2L53.6,96.2L57.0,95.3L60.4,94.3L63.8,93.3L67.2,92.4L70.6,91.5L74.0,90.5L77.4,89.5L80.8,88.6L84.2,87.7L87.6,86.7L91.0,85.8L94.4,84.8L97.8,83.8L101.2,82.9L104.6,82.0L108.0,81.0L111.4,80.0L114.8,79.1L118.2,78.2L121.6,77.2L125.0,76.3L128.4,75.3L131.8,74.3L135.2,73.4L138.6,72.5L142.0,71.5L145.4,70.5L148.8,69.6L152.2,68.7L155.6,67.7L159.0,66.8L162.4,65.8L165.8,64.8L169.2,63.9L172.6,63.0L176.0,62.0L179.4,61.1L182.8,60.1L186.2,59.1L189.6,58.2L193.0,57.3L196.4,56.3L199.8,55.4L203.2,54.4L206.6,53.4L210.0,52.5L213.4,51.6L216.8,50.6L220.2,49.6L223.6,48.7L227.0,47.8L230.4,46.8L233.8,45.9L237.2,44.9L240.6,43.9L244.0,43.0\" fill=\"none\" stroke=\"var(--violet)\" stroke-width=\"1.8\"/><text x=\"252\" y=\"48\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))\">n = 1</text><path d=\"M40.0,100.0L43.4,100.0L46.8,99.9L50.2,99.8L53.6,99.6L57.0,99.4L60.4,99.1L63.8,98.8L67.2,98.5L70.6,98.1L74.0,97.6L77.4,97.1L80.8,96.6L84.2,96.0L87.6,95.3L91.0,94.7L94.4,93.9L97.8,93.1L101.2,92.3L104.6,91.4L108.0,90.5L111.4,89.5L114.8,88.5L118.2,87.4L121.6,86.3L125.0,85.2L128.4,83.9L131.8,82.7L135.2,81.4L138.6,80.0L142.0,78.6L145.4,77.2L148.8,75.7L152.2,74.1L155.6,72.5L159.0,70.9L162.4,69.2L165.8,67.5L169.2,65.7L172.6,63.9L176.0,62.0L179.4,60.1L182.8,58.1L186.2,56.1L189.6,54.0L193.0,51.9L196.4,49.7L199.8,47.5L203.2,45.3L206.6,43.0L210.0,40.6L213.4,38.2L216.8,35.8L220.2,33.3L223.6,30.7L227.0,28.2L230.4,25.5L233.8,22.8L237.2,20.1L240.6,17.3L244.0,14.5\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.8\"/><text x=\"252\" y=\"19.5\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--cyan) var(--accent-text-mix), var(--ink))\">n = 2</text>",
+                "ask": {
+                  "prompt": "And after two steps?",
+                  "options": [
+                    "$D\\,\\tfrac{(Mt)^2}2$",
+                    "$D\\,(Mt)^2$",
+                    "$2\\,D\\,Mt$"
+                  ],
+                  "answer": 0,
+                  "why": "We integrate $s$ from $0$ to $t$, and this gives $\\tfrac{t^2}2$."
+                }
+              },
+              {
+                "title": "After n steps",
+                "body": "After $n$ steps the bound is $D\\,\\tfrac{(Mt)^n}{n!}$. It goes to $0$ for every $M$ and every $T$. So the steps converge, and there is exactly one continuous solution.",
+                "svgInner": "<path d=\"M40,6V100H252\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"244\" y=\"112\" font-size=\"12\" text-anchor=\"middle\">3</text><path d=\"M40.0,81.0L43.4,81.0L46.8,81.0L50.2,81.0L53.6,81.0L57.0,81.0L60.4,81.0L63.8,81.0L67.2,81.0L70.6,81.0L74.0,81.0L77.4,81.0L80.8,81.0L84.2,81.0L87.6,81.0L91.0,81.0L94.4,81.0L97.8,81.0L101.2,81.0L104.6,81.0L108.0,81.0L111.4,81.0L114.8,81.0L118.2,81.0L121.6,81.0L125.0,81.0L128.4,81.0L131.8,81.0L135.2,81.0L138.6,81.0L142.0,81.0L145.4,81.0L148.8,81.0L152.2,81.0L155.6,81.0L159.0,81.0L162.4,81.0L165.8,81.0L169.2,81.0L172.6,81.0L176.0,81.0L179.4,81.0L182.8,81.0L186.2,81.0L189.6,81.0L193.0,81.0L196.4,81.0L199.8,81.0L203.2,81.0L206.6,81.0L210.0,81.0L213.4,81.0L216.8,81.0L220.2,81.0L223.6,81.0L227.0,81.0L230.4,81.0L233.8,81.0L237.2,81.0L240.6,81.0L244.0,81.0\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.8\"/><text x=\"46\" y=\"75\" font-size=\"14\" text-anchor=\"start\">n = 0</text><path d=\"M40.0,100.0L43.4,99.0L46.8,98.1L50.2,97.2L53.6,96.2L57.0,95.3L60.4,94.3L63.8,93.3L67.2,92.4L70.6,91.5L74.0,90.5L77.4,89.5L80.8,88.6L84.2,87.7L87.6,86.7L91.0,85.8L94.4,84.8L97.8,83.8L101.2,82.9L104.6,82.0L108.0,81.0L111.4,80.0L114.8,79.1L118.2,78.2L121.6,77.2L125.0,76.3L128.4,75.3L131.8,74.3L135.2,73.4L138.6,72.5L142.0,71.5L145.4,70.5L148.8,69.6L152.2,68.7L155.6,67.7L159.0,66.8L162.4,65.8L165.8,64.8L169.2,63.9L172.6,63.0L176.0,62.0L179.4,61.1L182.8,60.1L186.2,59.1L189.6,58.2L193.0,57.3L196.4,56.3L199.8,55.4L203.2,54.4L206.6,53.4L210.0,52.5L213.4,51.6L216.8,50.6L220.2,49.6L223.6,48.7L227.0,47.8L230.4,46.8L233.8,45.9L237.2,44.9L240.6,43.9L244.0,43.0\" fill=\"none\" stroke=\"var(--violet)\" stroke-width=\"1.8\"/><text x=\"252\" y=\"48\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--violet) var(--accent-text-mix), var(--ink))\">n = 1</text><path d=\"M40.0,100.0L43.4,100.0L46.8,99.9L50.2,99.8L53.6,99.6L57.0,99.4L60.4,99.1L63.8,98.8L67.2,98.5L70.6,98.1L74.0,97.6L77.4,97.1L80.8,96.6L84.2,96.0L87.6,95.3L91.0,94.7L94.4,93.9L97.8,93.1L101.2,92.3L104.6,91.4L108.0,90.5L111.4,89.5L114.8,88.5L118.2,87.4L121.6,86.3L125.0,85.2L128.4,83.9L131.8,82.7L135.2,81.4L138.6,80.0L142.0,78.6L145.4,77.2L148.8,75.7L152.2,74.1L155.6,72.5L159.0,70.9L162.4,69.2L165.8,67.5L169.2,65.7L172.6,63.9L176.0,62.0L179.4,60.1L182.8,58.1L186.2,56.1L189.6,54.0L193.0,51.9L196.4,49.7L199.8,47.5L203.2,45.3L206.6,43.0L210.0,40.6L213.4,38.2L216.8,35.8L220.2,33.3L223.6,30.7L227.0,28.2L230.4,25.5L233.8,22.8L237.2,20.1L240.6,17.3L244.0,14.5\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"1.8\"/><text x=\"252\" y=\"19.5\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--cyan) var(--accent-text-mix), var(--ink))\">n = 2</text><path d=\"M40.0,100.0L43.4,100.0L46.8,100.0L50.2,100.0L53.6,100.0L57.0,100.0L60.4,100.0L63.8,100.0L67.2,100.0L70.6,100.0L74.0,100.0L77.4,100.0L80.8,100.0L84.2,100.0L87.6,100.0L91.0,100.0L94.4,100.0L97.8,100.0L101.2,100.0L104.6,100.0L108.0,100.0L111.4,100.0L114.8,100.0L118.2,99.9L121.6,99.9L125.0,99.9L128.4,99.9L131.8,99.8L135.2,99.8L138.6,99.8L142.0,99.7L145.4,99.6L148.8,99.6L152.2,99.5L155.6,99.4L159.0,99.2L162.4,99.1L165.8,98.9L169.2,98.8L172.6,98.5L176.0,98.3L179.4,98.0L182.8,97.7L186.2,97.4L189.6,97.0L193.0,96.6L196.4,96.1L199.8,95.6L203.2,95.0L206.6,94.3L210.0,93.6L213.4,92.7L216.8,91.8L220.2,90.9L223.6,89.8L227.0,88.6L230.4,87.3L233.8,85.9L237.2,84.3L240.6,82.6L244.0,80.8\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2.8\"/><text x=\"252\" y=\"85.7625\" font-size=\"14\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">n = 6</text>",
+                "ask": {
+                  "prompt": "What happens to $\\tfrac{(MT)^n}{n!}$ for large $n$?",
+                  "options": [
+                    "It grows if $MT>1$.",
+                    "It goes to $0$, whatever $MT$ is.",
+                    "It stays near $1$."
+                  ],
+                  "answer": 1,
+                  "why": "From $n>2MT$ on, each step at least halves it. In the picture it rises until $n=2$ and $n=3$, and then it falls."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-memory"
+        },
+        {
+          "type": "raw",
+          "html": "<p>If the kernel depends only on the difference, $K(t,s)=k(t-s)$, then the integral is a convolution, and the Laplace transform solves the equation in one line, as far as the transforms exist:</p>\n$$X=F+\\widehat k\\,X,\\qquad X(s)=\\frac{F(s)}{1-\\widehat k(s)},\\qquad\\widehat k(s)=\\int_0^\\infty e^{-st}k(t)\\,dt.$$\n<p>For the births, the growth rate of the population is the real number $s$ with $\\widehat k(s)=1$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./ordinary-differential-equations.html#picard\">Picard iteration</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integral-transforms.html#fredholm\">Integral transforms and integral equations</a> · Fredholm equations and their alternative</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-volterra",
+          "html": "<div class=\"quiz\" data-concept=\"kr-volterra\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "fredholm",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"fredholm\">\n<h2>7. Equations without a direction</h2>\n<p>In a <strong>Fredholm equation</strong> the limits are fixed. Every point acts on every other one, as with the temperatures of glowing surfaces in a room:</p>\n$$x(t)=f(t)+\\lambda\\int_a^bK(t,s)\\,x(s)\\,ds.$$\n<p>Take the simple kernel $K(t,s)=ts$ on $[0,1]$ and $f(t)=t$. The integral is then always a multiple of $t$, and so are all the steps if we start with $x_0(t)=t$. Do they converge again?</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "transform-charts",
+          "params": {
+            "widgetId": "w-steps",
+            "mode": "steps",
+            "title": "Steps toward a solution, or away from it",
+            "hint": "choose λ and the step with the sliders; the thin lines are the earlier steps; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>There are three cases here. For $|\\lambda|\\lt3$ the steps find the solution. For other $\\lambda\\ne3$ the solution exists, but the steps do not find it. And for $\\lambda=3$ there is none.</p>\n<p>What we did with one product $ts$ works for every sum $K(t,s)=\\sum_{i=1}^na_i(t)\\,b_i(s)$. With the numbers $m_i=\\int b_i\\,x$ the equation becomes $n$ linear equations for $m_1,\\dots,m_n$. For such equations we know what can happen. Fredholm saw in 1900 that the same is true for every continuous kernel.</p>\n<div class=\"note\"><strong>Theorem</strong> (Fredholm alternative). Let $K$ be continuous on $[a,b]\\times[a,b]$. For each $\\lambda$ exactly one of these holds:\n<ul>\n<li>the equation has exactly one continuous solution for every continuous $f$, or</li>\n<li>the equation with $f=0$ has a solution that is not $0$.</li>\n</ul>\nIn the second case the equation with $f$ is solvable exactly when $\\int_a^bf\\,y\\,dt=0$ for all $y$ with $y(t)=\\lambda\\int_a^bK(s,t)\\,y(s)\\,ds$. The numbers $\\lambda$ of the second kind are at most countably many, and each bounded region contains only finitely many.</div>\n<p>In our example $\\lambda=3$ is the only such number. The solutions for $f=0$ are the multiples of $t$. So $f(t)=t$ is not allowed, since $\\int_0^1t\\cdot t\\,dt=\\tfrac13\\ne0$. But for $f(t)=1-\\tfrac32t$ the integral is $0$, and then there are infinitely many solutions, $x(t)=1-\\tfrac32t+ct$.</p>\n<p>In today’s language the integral is a <a href=\"./spectral-theory.html#compact-fredholm\">compact operator</a>, and the theorem is one about all compact operators. It began here.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#kernel\">Kernel, image and rank</a></li>\n    <li><a href=\"./spectral-theory.html#compact-fredholm\">Compact operators and the Fredholm alternative</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integral-transforms.html#symmetric\">Integral transforms and integral equations</a> · Symmetric kernels and Green functions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-fredholm",
+          "html": "<div class=\"quiz\" data-concept=\"kr-fredholm\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "symmetric",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"symmetric\">\n<h2>8. Symmetric kernels</h2>\n<p>For a symmetric matrix there is an orthonormal basis of eigenvectors. Hilbert asked in 1904 for the same with integrals. Let $K$ be real and continuous with $K(t,s)=K(s,t)$. Then there are orthonormal functions $\\varphi_1,\\varphi_2,\\dots$ and <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> $\\mu_n\\ne0$, finitely many or with $\\mu_n\\to0$, such that</p>\n$$\\int_a^bK(t,s)\\,\\varphi_n(s)\\,ds=\\mu_n\\,\\varphi_n(t),\\qquad K(t,s)=\\sum_n\\mu_n\\,\\varphi_n(t)\\,\\varphi_n(s).$$\n<p>The sum converges in the mean square. If all $\\mu_n$ are positive, it even converges uniformly (Mercer), and then one may set $s=t$ and integrate:</p>\n$$\\int_a^bK(t,t)\\,dt=\\sum_n\\mu_n.$$\n<p>This is the infinite version of “the trace is the sum of the eigenvalues”.</p>\n<p><strong>Example.</strong> A string is fixed at $0$ and $\\pi$. A force $g$ gives it the shape $u$ with $-u''=g$ and $u(0)=u(\\pi)=0$. By linearity it is enough to know the shape for a push at one point $s$, a triangle with its top at $s$. This is the <strong>Green function</strong></p>\n$$G(t,s)=\\begin{cases}\\dfrac{t\\,(\\pi-s)}\\pi&\\text{for }t\\le s,\\\\[1ex]\\dfrac{s\\,(\\pi-t)}\\pi&\\text{for }t\\ge s,\\end{cases}\\qquad u(t)=\\int_0^\\pi G(t,s)\\,g(s)\\,ds.$$\n<p>So the integral with the kernel $G$ is the inverse of $-\\tfrac{d^2}{dt^2}$. The <a href=\"./ordinary-differential-equations.html#sturm\">eigenfunctions</a> of that are $\\sin nt$ with the eigenvalues $n^2$, and those of $G$ are the same functions with $\\mu_n=\\tfrac1{n^2}$. Now use the trace:</p>\n$$\\sum_{n=1}^\\infty\\frac1{n^2}=\\int_0^\\pi G(t,t)\\,dt=\\int_0^\\pi\\frac{t\\,(\\pi-t)}\\pi\\,dt=\\frac{\\pi^2}6.$$\n<p>We found Euler’s famous sum with a string. The example also shows why one turns a differential equation into an integral equation. A derivative makes functions rougher, and its eigenvalues grow. An integral makes them smoother, and its eigenvalues go to $0$. The second is much easier to control.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#spectral\">The spectral theorem for symmetric maps</a></li>\n    <li><a href=\"./ordinary-differential-equations.html#sturm\">Sturm–Liouville problems</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./integral-transforms.html#first-kind\">Integral transforms and integral equations</a> · Ill-posed equations of the first kind</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-symmetric",
+          "html": "<div class=\"quiz\" data-concept=\"kr-symmetric\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "first-kind",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"first-kind\">\n<h2>9. Undoing a blur</h2>\n<p>Now the unknown stands only under the integral:</p>\n$$\\int K(t,s)\\,x(s)\\,ds=g(t).$$\n<p>This is an equation <strong>of the first kind</strong>. One of the oldest is due to Abel, in 1823. A bead slides without friction down a wire. We know how long it needs from each height $y$. What is the shape of the wire? This gives an equation for the slope, where $x(s)$ is the length of the wire per unit of height, up to a constant factor:</p>\n$$\\int_0^y\\frac{x(s)}{\\sqrt{y-s}}\\,ds=g(y).$$\n<p>The kernel is a convolution with $t^{-1/2}$, whose Laplace transform is $\\sqrt{\\pi/s}$. Using it twice gives $\\tfrac\\pi s$, that is, $\\pi$ times an ordinary integral. So “half an integral” can be undone by another half and one derivative:</p>\n$$x(y)=\\frac1\\pi\\,\\frac d{dy}\\int_0^y\\frac{g(s)}{\\sqrt{y-s}}\\,ds.$$\n<p>If the time is the same from every height, $g=c$, then $x(y)=\\tfrac c{\\pi\\sqrt y}$, and the wire is a cycloid. Huygens had found this curve before, for a clock.</p>\n<p>In practice such equations are dangerous. Even the simplest one, $\\int_0^tx(s)\\,ds=g(t)$, asks for a derivative, $x=g'$, and it has a solution only if $g(0)=0$. In the figure the true data are $g(t)=\\tfrac{t^2}2$ and the true answer is $x(t)=t$, drawn as thin lines. A measurement adds the small error $\\varepsilon\\sin\\omega t$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "transform-charts",
+          "params": {
+            "widgetId": "w-ripple",
+            "mode": "ripple",
+            "title": "A small error in the data",
+            "hint": "change the height and the speed of the error with the sliders; compare the data with the answer; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Every integral with a continuous kernel on a finite interval has this effect: it nearly deletes fast ripples. So to go back one must make them large again, and nobody can tell a ripple of the truth from a ripple of the error. So errors of the data as small as we like can lead to large errors of the answer. Such problems are called <strong>ill-posed</strong>. The word is also used when there is no solution, or more than one.</p>\n<p>The way out is to ask for less. Tikhonov’s method looks for the $x$ that makes</p>\n$$\\int\\left(\\int K(t,s)\\,x(s)\\,ds-g(t)\\right)^2dt+\\alpha\\int x(s)^2\\,ds$$\n<p>as small as possible, with a number $\\alpha>0$. The second part forbids large ripples. A small $\\alpha$ trusts the data, a large $\\alpha$ trusts our wish for a calm answer. If one knows something else about the truth, for example that it consists of few parts, one can put this in instead, as in <a href=\"./compressed-sensing.html\">compressed sensing</a>. Sharp photographs from blurred ones, pictures from X-rays and maps of the earth’s inside from earthquakes are found with such extra knowledge.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "kr-first-kind",
+          "html": "<div class=\"quiz\" data-concept=\"kr-first-kind\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
