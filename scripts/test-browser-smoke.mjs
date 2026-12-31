@@ -583,6 +583,20 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
+    // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
+    page: 'algebraic-de-rham-cohomology.html',
+    interact: [
+      { widget: 'w-dr-fibre', click: '#ka-c [data-v="cusp"]' },
+      { widget: 'w-dr-powers', click: '#w-dr-powers-board [data-key="n-1"]' },
+      { widget: 'w-dr-overlap', click: '#w-dr-overlap-board [data-key="m0"]' },
+      { widget: 'w-dr-periods', drag: '#w-dr-periods-board [data-key="c"]', by: [0, -54] },
+      { widget: 'w-dr-line', drag: '#w-dr-line-board [data-key="v"]', by: [54, 0] },
+      { widget: 'w-dr-diamond', click: '#w-dr-diamond-board [data-key="h11"]' },
+      { widget: 'w-dr-reduce', click: '#re-d [data-v="1"]' },
+    ],
+    quiz: 'de-rham-complex',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
