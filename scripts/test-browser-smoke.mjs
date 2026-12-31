@@ -1147,6 +1147,19 @@ const PAGES = [
     quiz: 'fol-semantics',
   },
   {
+    // Type theory. Plane figures of js/figures/type-planes.mjs: terms, places, tables and edges to tap, buttons.
+    page: 'type-theory-and-hott.html',
+    interact: [
+      { widget: 'w-tt-terms', click: '#w-tt-terms-board [data-key="t1"]' },
+      { widget: 'w-tt-family', click: '#w-tt-family-board [data-key="e21"]' },
+      { widget: 'w-tt-transport', click: '#tr-s [data-v="p"]' },
+      { widget: 'w-tt-carried', click: '#w-tt-carried-board [data-key="o0"]' },
+      { widget: 'w-tt-circle', click: '#ci-s [data-v="1"]' },
+      { widget: 'w-tt-space', click: '#w-tt-space-board [data-key="k2"]' },
+    ],
+    quiz: 'tt-pi-sigma',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [

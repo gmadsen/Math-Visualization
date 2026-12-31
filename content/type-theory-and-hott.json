@@ -1,31 +1,41 @@
 {
   "topic": "type-theory-and-hott",
   "title": "Type theory and HoTT",
-  "hero": "<section class=\"hero\">\n  <h1>Type theory and HoTT</h1>\n  <p class=\"sub\">A foundation that replaces 'membership in a set' with 'derivation of a typing judgment', then discovers that its identity types behave like spaces. From Π/Σ and the Curry–Howard correspondence to univalence, higher inductive types, and the simplicial-set model.</p>\n</section>",
-  "intro": "<p>Set theory says 'mathematics is the study of what's in collections'. <strong>Type theory</strong> says 'mathematics is the study of what we can derive', and replaces the global $\\in$ with a structured deduction system over <em>typing judgments</em>. Every term carries its type with it; well-formed expressions are the ones with a derivation. Layered on top of this — first by Martin-Löf, then by Voevodsky and the HoTT community — sits a startling discovery: the identity type $\\mathsf{Id}_A(a,b)$ behaves like the space of paths from $a$ to $b$, with all the higher-cell coherences of homotopy theory. The univalence axiom then forces 'isomorphism = identity' as a theorem.</p>\n\n<div class=\"note\"><strong>Plan.</strong> Sections 1–2 are the apparatus of dependent type theory: judgments, contexts, the Π/Σ duo and Curry–Howard. Section 3 introduces identity types and the path-space picture. Sections 4–5 are HoTT proper: univalence and higher inductive types. Section 6 sketches Voevodsky's simplicial-set model — what makes the syntax a coherent foundation.</div>",
+  "hero": "<section class=\"hero\">\n  <h1>Type theory and HoTT</h1>\n  <p class=\"sub\">Set theory builds everything from one relation: $x$ is an element of $y$. Type theory begins with another idea. Each thing has a type from the start, a proof is a thing like any other, and to use a proof means to compute with it. Then there is a surprise. If we ask what it means that two things are equal, the types begin to behave like spaces, and equalities like paths.</p>\n</section>",
   "sections": [
     {
       "id": "judgments",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"judgments\">\n<h2>1. Judgments and contexts</h2>\n\n<p>The primitive notion of type theory is the <strong>judgment</strong>. There are four basic forms:</p>\n<table class=\"plain\">\n<thead><tr><th>judgment</th><th>read as</th></tr></thead>\n<tbody>\n<tr><td>$\\Gamma\\vdash A\\;\\mathsf{type}$</td><td>'in context $\\Gamma$, the expression $A$ is a type'</td></tr>\n<tr><td>$\\Gamma\\vdash a:A$</td><td>'in context $\\Gamma$, the term $a$ has type $A$'</td></tr>\n<tr><td>$\\Gamma\\vdash A\\equiv B\\;\\mathsf{type}$</td><td>'$A$ and $B$ are definitionally equal types'</td></tr>\n<tr><td>$\\Gamma\\vdash a\\equiv b:A$</td><td>'$a$ and $b$ are definitionally equal terms of $A$'</td></tr>\n</tbody>\n</table>\n\n<p>A <strong>context</strong> $\\Gamma$ is a finite list $(x_1:A_1,\\,x_2:A_2(x_1),\\,\\ldots,\\,x_n:A_n(x_1,\\ldots,x_{n-1}))$ where each $A_i$ is a type in the previous context. Variables in a context are <em>distinct</em>, and later types may depend on earlier ones — that's where the 'dependent' in dependent type theory enters. Well-formedness is itself a judgment, $\\Gamma\\;\\mathsf{ctx}$, derivable by an obvious recursion.</p>\n\n<div class=\"note\"><strong>Why judgments instead of \"$a\\in A$\".</strong> In set theory, $\\in$ is a global relation: any term can in principle be tested for membership in any set. In type theory, '$a:A$' is meaningful only as the conclusion of a derivation. You can't ask 'is $\\pi:\\mathbb{N}$?' as a yes/no question — there is simply no derivation. This makes type-checking decidable in nice cases, and it makes the foundation <em>computational</em>: every well-typed term reduces.</div>\n\n<p>The widget below builds up a context one variable at a time and pretty-prints the typing derivation.</p>\n\n"
+          "html": "<section id=\"judgments\">\n<h2>1. Everything has a type</h2>\n<p>We write $a:A$ and say that $a$ is a <strong>term</strong> of type $A$. For example $3:\\mathbb N$. This looks like $3\\in\\mathbb N$, but there is a difference. In set theory we first have an object, and then we can ask whether it lies in some set. In type theory a term comes with its type. The question whether $\\pi$ is a natural number cannot even be stated, because $\\pi$ was built as a real number.</p>\n<p>How do we build terms? The most important rule is about functions. If $f:A\\to B$ and $a:A$, then we may apply $f$ to $a$ and get a term of type $B$. We write it as $f\\,a$. If the types do not fit, then there is no such term.</p>\n<p>A function with two arguments is a function whose value is again a function. So $h:A\\to(B\\to C)$ takes an $a:A$ and gives $h\\,a:B\\to C$. This takes a $b:B$ and gives $h\\,a\\,b:C$. One also writes $A\\to B\\to C$ for this type.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "type-theory-context-builder",
+          "slug": "type-planes",
           "params": {
-            "widgetId": "w-ctx",
-            "title": "Context builder",
-            "hint": "add variables left-to-right; each new type may depend on earlier ones",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"ctx-scenario\">scenario</label>\n    <select id=\"ctx-scenario\">\n      <option value=\"0\" selected>vector of length n</option>\n      <option value=\"1\">matrix m × n</option>\n      <option value=\"2\">graph + vertex + path</option>\n      <option value=\"3\">just a function f : A → B</option>\n    </select>\n    <button id=\"ctx-step-back\">−</button>\n    <button id=\"ctx-step-fwd\">+</button>\n  </div>\n  <svg id=\"ctx-svg\" viewBox=\"0 0 620 220\" width=\"620\" height=\"220\"><title>Context builder</title></svg>\n  <div class=\"readout\" id=\"ctx-out\"></div>",
-            "sectionComment": "=========================== Context builder ===========================",
-            "bodyScript": "  const svg=$('#ctx-svg'), out=$('#ctx-out'), sel=$('#ctx-scenario');\n  const back=$('#ctx-step-back'), fwd=$('#ctx-step-fwd');\n  // each scenario: list of context entries, each {var, type, depHTML, deps:[indices of earlier vars]}\n  const scenarios = [\n    [\n      {v:'n', t:'ℕ', deps:[]},\n      {v:'v', t:'Vec(ℝ, n)', deps:[0]},\n      {v:'f', t:'Vec(ℝ, n) → ℝ', deps:[0]}\n    ],\n    [\n      {v:'m', t:'ℕ', deps:[]},\n      {v:'n', t:'ℕ', deps:[]},\n      {v:'M', t:'Mat(ℝ, m, n)', deps:[0,1]}\n    ],\n    [\n      {v:'G', t:'Graph', deps:[]},\n      {v:'x', t:'Vert(G)', deps:[0]},\n      {v:'y', t:'Vert(G)', deps:[0]},\n      {v:'p', t:'Path(G, x, y)', deps:[0,1,2]}\n    ],\n    [\n      {v:'A', t:'Type', deps:[]},\n      {v:'B', t:'Type', deps:[]},\n      {v:'f', t:'A → B', deps:[0,1]}\n    ]\n  ];\n  let scenarioIdx = 0;\n  let step = 1; // 1..n entries shown\n\n  function clamp(){\n    const n = scenarios[scenarioIdx].length;\n    if(step < 1) step = 1;\n    if(step > n) step = n;\n  }\n\n  function render(){\n    clamp();\n    svg.innerHTML='';\n    const ctx = scenarios[scenarioIdx];\n    const W = 620, H = 220;\n    const padX = 30, padY = 36;\n    const colW = (W - 2*padX) / Math.max(1, ctx.length);\n    // colors\n    const FILL_ON  = 'color-mix(in srgb, var(--cyan) 14%, transparent)';\n    const FILL_OFF = 'color-mix(in srgb, var(--mute) 7%, transparent)';\n    const STR_ON   = 'var(--cyan)';\n    const STR_OFF  = 'var(--line)';\n    // dep arrows first (later columns -> earlier) for visible variables\n    for(let i=0;i<ctx.length;i++){\n      if(i >= step) continue;\n      for(const d of ctx[i].deps){\n        if(d >= step) continue;\n        const x1 = padX + d*colW + colW*0.5;\n        const x2 = padX + i*colW + colW*0.5;\n        const y  = padY + 70;\n        const mid = (x1+x2)/2;\n        const path = SVG('path',{\n          d:`M${x2-22} ${y+24} C ${mid} ${y+72}, ${mid} ${y+72}, ${x1+22} ${y+24}`,\n          fill:'none', stroke:'var(--violet)', 'stroke-width':1, 'stroke-dasharray':'3 3'\n        });\n        svg.appendChild(path);\n      }\n    }\n    // boxes\n    for(let i=0;i<ctx.length;i++){\n      const on = i < step;\n      const cx = padX + i*colW + colW*0.5;\n      const cy = padY + 50;\n      svg.appendChild(SVG('rect',{x:cx-colW*0.45, y:cy-22, width:colW*0.9, height:46, rx:8, ry:8,\n        fill: on ? FILL_ON : FILL_OFF, stroke: on ? STR_ON : STR_OFF, 'stroke-width':1.4}));\n      const t = SVG('text',{x:cx, y:cy+5,'text-anchor':'middle','font-size':14, fill: on ? 'var(--ink)' : 'var(--mute)'});\n      t.textContent = `${ctx[i].v} : ${ctx[i].t}`;\n      svg.appendChild(t);\n    }\n    // label\n    const lbl = SVG('text',{x:W/2, y:18, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    lbl.textContent = 'context Γ — left-to-right; dashed arrows = type depends on this earlier variable';\n    svg.appendChild(lbl);\n    // judgment\n    const judg = SVG('text',{x:W/2, y:H-14,'text-anchor':'middle','font-size':14, fill:'var(--yellow)','font-family':'ui-monospace,monospace'});\n    let pieces = [];\n    for(let i=0;i<step;i++) pieces.push(`${ctx[i].v}:${ctx[i].t}`);\n    judg.textContent = `Γ = ( ${pieces.join(', ')} )    ⊢  Γ ctx`;\n    svg.appendChild(judg);\n    renderReadout();\n  }\n  function renderReadout(){\n    const ctx = scenarios[scenarioIdx];\n    const lines = [];\n    lines.push('derivation of  Γ ctx :');\n    lines.push('');\n    lines.push('  · ctx              (empty context)');\n    let acc = [];\n    for(let i=0;i<step;i++){\n      const en = ctx[i];\n      const depStr = en.deps.length ? `  uses {${en.deps.map(d=>ctx[d].v).join(',')}}` : '';\n      const head = acc.length ? `  ( ${acc.map(a=>a.v+':'+a.t).join(', ')} )` : '  ·';\n      lines.push(`${head}  ⊢  ${en.t}  type${depStr}`);\n      acc.push(en);\n      lines.push(`  ⇒ ( ${acc.map(a=>a.v+':'+a.t).join(', ')} ) ctx`);\n    }\n    lines.push('');\n    lines.push(`free vars: { ${acc.map(a=>a.v).join(', ')} }`);\n    lines.push(`step ${step} / ${ctx.length}`);\n    out.textContent = lines.join('\\n');\n  }\n\n  sel.addEventListener('change', ()=>{ scenarioIdx = parseInt(sel.value,10); step = 1; render(); });\n  back.addEventListener('click', ()=>{ step--; render(); });\n  fwd.addEventListener('click', ()=>{ step++; render(); });\n  render();"
+            "widgetId": "w-tt-terms",
+            "title": "What can we build?",
+            "hint": "tap a function, then its argument",
+            "figure": "terms",
+            "controls": "<div class=\"row\" id=\"ty-r\"><button type=\"button\" data-v=\"r\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The four terms on the left were given. We call such a list of variables with their types a <strong>context</strong>, and denote it by $\\Gamma$. All that type theory says has the form “in the context $\\Gamma$ we can derive …”. This is a <strong>judgment</strong>. There are four kinds:</p>\n<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>judgment</th><th>meaning</th></tr></thead>\n<tbody>\n<tr><th>$\\Gamma\\vdash A\\ \\mathsf{type}$</th><td>$A$ is a type</td></tr>\n<tr><th>$\\Gamma\\vdash a:A$</th><td>$a$ is a term of type $A$</td></tr>\n<tr><th>$\\Gamma\\vdash A\\equiv B$</th><td>$A$ and $B$ are the same type by definition</td></tr>\n<tr><th>$\\Gamma\\vdash a\\equiv b:A$</th><td>$a$ and $b$ are the same term by definition</td></tr>\n</tbody></table>\n<p>The sign $\\equiv$ means that we get one side from the other by computing or by putting in a definition. For example $2+2\\equiv4$.</p>\n<p>In a context a type may depend on the variables before it. For example let $\\mathsf{Vec}(n)$ be the type of lists of <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> with length $n$. Then $n:\\mathbb N,\\ v:\\mathsf{Vec}(n)$ is a context. The other order makes no sense: $v:\\mathsf{Vec}(n)$ needs an $n$ that is already there. A type like $\\mathsf{Vec}(n)$ is called a <strong>family of types</strong> over $\\mathbb N$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -34,7 +44,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./naive-set-theory.html#sets\">Sets and functions</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -42,19 +60,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ctx"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -63,23 +73,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pi-sigma\">\n<h2>2. Π and Σ types</h2>\n\n<p>The two type-formers that bring dependence to life are <strong>Π</strong> (dependent function) and <strong>Σ</strong> (dependent pair).</p>\n\n<table class=\"plain\">\n<thead><tr><th></th><th>$\\Pi_{x:A} B(x)$</th><th>$\\Sigma_{x:A} B(x)$</th></tr></thead>\n<tbody>\n<tr><td>introduce</td><td>$\\lambda x.\\,b(x)$ where $b(x):B(x)$</td><td>$(a,b)$ where $a:A,\\ b:B(a)$</td></tr>\n<tr><td>eliminate</td><td>apply: $f(a):B(a)$</td><td>project: $\\mathrm{pr}_1(p):A$, $\\mathrm{pr}_2(p):B(\\mathrm{pr}_1 p)$</td></tr>\n<tr><td>compute</td><td>$(\\lambda x.b)(a)\\equiv b[a/x]$</td><td>$\\mathrm{pr}_1(a,b)\\equiv a$, $\\mathrm{pr}_2(a,b)\\equiv b$</td></tr>\n<tr><td>logic side</td><td>$\\forall x.\\,B(x)$</td><td>$\\exists x.\\,B(x)$</td></tr>\n<tr><td>set-theory side</td><td>section of the bundle $B\\to A$</td><td>total space of the bundle $B\\to A$</td></tr>\n</tbody>\n</table>\n\n<p>When $B$ does not actually mention $x$, $\\Pi_{x:A} B$ collapses to the function type $A\\to B$ and $\\Sigma_{x:A} B$ collapses to the product $A\\times B$. The dependent versions are how type theory talks about <em>vectors of length $n$</em>, <em>polynomials of degree $\\le d$</em>, or <em>matrices of shape $(m,n)$</em> without escaping into a metatheory.</p>\n\n<div class=\"ok\"><strong>Curry–Howard slogan.</strong> $\\forall \\leftrightarrow \\Pi$, $\\exists \\leftrightarrow \\Sigma$, $\\Rightarrow \\leftrightarrow \\to$, $\\land \\leftrightarrow \\times$, $\\lor \\leftrightarrow +$, $\\neg P \\leftrightarrow P\\to\\bot$. A program of type $T$ <em>is</em> a constructive proof of the proposition $T$.</div>\n\n<p>The widget evaluates a small λ-calculus term step by step. Watch β-reduction unfold.</p>\n\n"
+          "html": "<section id=\"pi-sigma\">\n<h2>2. Functions and pairs over a family</h2>\n<p>Let $B$ be a family of types over $A$. So for each $a:A$ there is a type $B(a)$. From it we build two new types.</p>\n<ul>\n<li>A term of $\\prod_{x:A}B(x)$ is a <strong>dependent function</strong>. It gives for each $a:A$ a term of type $B(a)$.</li>\n<li>A term of $\\sum_{x:A}B(x)$ is a <strong>dependent pair</strong> $(a,b)$ with $a:A$ and $b:B(a)$.</li>\n</ul>\n<p>For example, the function that sends $n$ to the list of $n$ zeros has the type $\\prod_{n:\\mathbb N}\\mathsf{Vec}(n)$. And a list together with its length is a term of $\\sum_{n:\\mathbb N}\\mathsf{Vec}(n)$. If $B$ is the same type for each $a$, then we get the usual functions $A\\to B$ and the usual pairs $A\\times B$.</p>\n<p>In the figure $A$ has three elements $1,2,3$, and $B(1),B(2),B(3)$ are finite types. How many elements do $\\Pi$ and $\\Sigma$ have?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "type-theory-lambda-reduction",
+          "slug": "type-planes",
           "params": {
-            "widgetId": "w-lambda",
-            "title": "λ-reduction stepper",
-            "hint": "step β-redex by β-redex; readout shows free variables",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"lam-pick\">term</label>\n    <select id=\"lam-pick\">\n      <option value=\"0\" selected>(λx.λy.x) a b   — K, returns a</option>\n      <option value=\"1\">(λx.λy.y) a b   — KI, returns b</option>\n      <option value=\"2\">(λf.λx.f(f x)) g a   — Church 2 applied to g</option>\n      <option value=\"3\">(λx.x x)(λx.x x)   — Ω, diverges</option>\n    </select>\n    <button id=\"lam-step\">step</button>\n    <button id=\"lam-reset\">reset</button>\n  </div>\n  <svg id=\"lam-svg\" viewBox=\"0 0 620 200\" width=\"620\" height=\"200\"><title>λ-reduction stepper</title></svg>\n  <div class=\"readout\" id=\"lam-out\"></div>",
-            "sectionComment": "=========================== λ-reduction stepper ===========================",
-            "bodyScript": "  const svg=$('#lam-svg'), out=$('#lam-out'), pick=$('#lam-pick');\n  const stepBtn=$('#lam-step'), resetBtn=$('#lam-reset');\n  // strings only — the redexes are picked by left-to-right beta on a parenthesised string\n  const programs = [\n    ['(λx.λy.x) a b', 6],\n    ['(λx.λy.y) a b', 6],\n    ['(λf.λx.f (f x)) g a', 8],\n    ['(λx.x x) (λx.x x)', 4]\n  ];\n  let progIdx = 0;\n  let history = [];\n\n  function reduce(s){\n    // a tiny ad-hoc β-reducer for the four hand-picked terms:\n    // we look for \"(λX.M) N \" and substitute. M, N are atomic or balanced parens.\n    // We bail out / mark stuck if no redex.\n    const m = s.match(/^\\(λ([a-z])\\.([\\s\\S]+)\\)\\s+([^\\s()]+|\\([^()]*(?:\\([^()]*\\)[^()]*)*\\))(.*)$/);\n    if(!m) return null;\n    const [, v, body, arg, rest] = m;\n    // capture-free substitution body[arg/v] (our examples avoid clashes)\n    const sub = body.replace(new RegExp(`(?<![a-zA-Z])${v}(?![a-zA-Z])`,'g'), arg);\n    return (sub + rest).trim();\n  }\n\n  // Better: use a hard-coded redex chain per scenario (so we don't need a\n  // production parser for divergence detection).\n  const chains = [\n    ['(λx.λy.x) a b', '(λy.a) b', 'a'],\n    ['(λx.λy.y) a b', '(λy.y) b', 'b'],\n    ['(λf.λx.f (f x)) g a', '(λx.g (g x)) a', 'g (g a)'],\n    ['(λx.x x) (λx.x x)', '(λx.x x) (λx.x x)', '(λx.x x) (λx.x x)']  // self-similar\n  ];\n\n  function reset(){\n    progIdx = parseInt(pick.value,10);\n    history = [chains[progIdx][0]];\n    render();\n  }\n\n  function step(){\n    const chain = chains[progIdx];\n    const i = history.length;\n    if(i >= chain.length) return;\n    history.push(chain[i]);\n    render();\n  }\n\n  function render(){\n    svg.innerHTML='';\n    const W = 620, H = 200;\n    const padX = 30, top = 28;\n    const stepH = 28;\n    const cur = history[history.length-1];\n    // render history as stacked lines (most recent at bottom highlighted)\n    const max = Math.min(history.length, 5);\n    const startIdx = Math.max(0, history.length - max);\n    for(let k=startIdx; k<history.length; k++){\n      const y = top + (k-startIdx)*stepH;\n      const isLast = k === history.length-1;\n      const t = SVG('text',{x:padX, y:y, 'font-size':14,\n        fill: isLast ? 'var(--yellow)' : 'var(--mute)',\n        'font-family':'ui-monospace,monospace'});\n      t.textContent = (k===0 ? '   ' : '→  ') + history[k];\n      svg.appendChild(t);\n      if(isLast){\n        // underline\n        svg.appendChild(SVG('line',{x1:padX-4, y1:y+6, x2:padX+history[k].length*8.4 + 30, y2:y+6,\n          stroke:'var(--yellow)','stroke-width':1, 'stroke-dasharray':'2 4'}));\n      }\n    }\n    // status badge\n    const chain = chains[progIdx];\n    const isDiv = (progIdx === 3);\n    let status;\n    if(isDiv && history.length >= 4){\n      status = '↻ diverges (Ω self-replicates)';\n    } else if(history.length >= chain.length){\n      status = '✓ normal form reached';\n    } else {\n      status = `step ${history.length-1} / ${chain.length-1}  — click step to reduce`;\n    }\n    const stTxt = SVG('text',{x:padX, y:H-16,'font-size':12, fill:'var(--mute)'});\n    stTxt.textContent = status;\n    svg.appendChild(stTxt);\n    renderReadout();\n  }\n\n  function renderReadout(){\n    const cur = history[history.length-1];\n    // free-variable scan: lower-case letters that aren't immediately preceded by λ.\n    const free = new Set();\n    const bound = new Set();\n    cur.replace(/λ([a-z])/g, (_,v)=>{ bound.add(v); return _; });\n    for(const m of cur.matchAll(/(?<![a-zA-Z])([a-z])(?![a-zA-Z])/g)){\n      if(!bound.has(m[1])) free.add(m[1]);\n    }\n    const lines = [];\n    lines.push(`current term : ${cur}`);\n    lines.push(`bound vars   : { ${[...bound].join(', ')} }`);\n    lines.push(`free vars    : { ${[...free].join(', ')} }`);\n    lines.push(`reductions   : ${history.length - 1}`);\n    lines.push('');\n    if(progIdx === 3){\n      lines.push('this is Ω = (λx.xx)(λx.xx). β-reducing gives back Ω: an');\n      lines.push('infinite β-chain inside untyped λ-calculus.  Crucially, Ω');\n      lines.push('is NOT typable in simply-typed λ-calculus — types rule it out.');\n    } else {\n      lines.push('β-rule:  (λx.M) N  ⟶  M[N/x]');\n    }\n    out.textContent = lines.join('\\n');\n  }\n\n  pick.addEventListener('change', reset);\n  stepBtn.addEventListener('click', step);\n  resetBtn.addEventListener('click', reset);\n  reset();"
+            "widgetId": "w-tt-family",
+            "title": "One point in each column",
+            "hint": "tap a place to change the number of elements in its column",
+            "figure": "family"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The sign $\\Pi$ is used for products and $\\Sigma$ for sums, and for finite types this is exactly right.</p>\n<h3>How to compute</h3>\n<p>For each new type there is a rule to build terms, a rule to use them, and a rule that says what happens if we first build and then use.</p>\n<table class=\"plain small\" style=\"max-width:620px\">\n<thead><tr><th></th><th>$\\prod_{x:A}B(x)$</th><th>$\\sum_{x:A}B(x)$</th></tr></thead>\n<tbody>\n<tr><th>build</th><td>$\\lambda x.\\,b(x)$, where $b(x):B(x)$</td><td>$(a,b)$, where $a:A$ and $b:B(a)$</td></tr>\n<tr><th>use</th><td>$f\\,a:B(a)$</td><td>$\\mathsf{pr}_1(p):A$ and $\\mathsf{pr}_2(p):B(\\mathsf{pr}_1(p))$</td></tr>\n<tr><th>compute</th><td>$(\\lambda x.\\,b(x))\\,a\\equiv b(a)$</td><td>$\\mathsf{pr}_1(a,b)\\equiv a$ and $\\mathsf{pr}_2(a,b)\\equiv b$</td></tr>\n</tbody></table>\n<p>Here $\\lambda x.\\,b(x)$ is the function that sends $x$ to $b(x)$. For example $(\\lambda x.\\,x+x)\\,3\\equiv3+3\\equiv6$.</p>\n<h3>Statements are types</h3>\n<p>Now comes the central idea, found by Curry and Howard. We read a statement as the type of its proofs. A statement is proved if we have a term of this type.</p>\n<table class=\"plain small\" style=\"max-width:640px\">\n<thead><tr><th>statement</th><th>type</th><th>a proof is …</th></tr></thead>\n<tbody>\n<tr><th>$P$ and $Q$</th><td>$P\\times Q$</td><td>a pair of proofs</td></tr>\n<tr><th>if $P$, then $Q$</th><td>$P\\to Q$</td><td>a function from proofs of $P$ to proofs of $Q$</td></tr>\n<tr><th>$P$ or $Q$</th><td>$P+Q$</td><td>a proof of one of them, and the information which one</td></tr>\n<tr><th>for all $x:A$, $B(x)$</th><td>$\\prod_{x:A}B(x)$</td><td>a function that proves $B(a)$ for each $a$</td></tr>\n<tr><th>there is an $x:A$ with $B(x)$</th><td>$\\sum_{x:A}B(x)$</td><td>an example with a proof for it</td></tr>\n<tr><th>not $P$</th><td>$P\\to\\mathbf 0$</td><td>a function to the empty type $\\mathbf 0$</td></tr>\n</tbody></table>\n<p>So a proof of “there is” contains an example. This logic is <strong>constructive</strong>. In general it does not prove “$P$ or not $P$”. One can add this as an axiom, but then not every proof computes any more. How the steps of a proof become steps of a computation is explained in <a href=\"./proof-theory.html#programs\">proof theory</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -88,23 +108,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./type-theory-and-hott.html#identity\">Type theory and HoTT</a> · Identity types</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lambda"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -113,23 +129,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"identity\">\n<h2>3. Identity types</h2>\n\n<p>For every type $A$ and every $a,b:A$ we form the <strong>identity type</strong> $\\mathsf{Id}_A(a,b)$. It has exactly one constructor:</p>\n$$\\mathsf{refl}_a : \\mathsf{Id}_A(a,a)$$\n\n<p>and one elimination rule, the <strong>J-rule</strong> (path induction): to define a function out of $\\mathsf{Id}_A(a,b)$ for arbitrary $a,b$, it suffices to specify what it does on $\\mathsf{refl}_a$ for arbitrary $a$. From J alone one derives:</p>\n<ul>\n  <li>concatenation $\\mathsf{Id}_A(a,b)\\to \\mathsf{Id}_A(b,c)\\to \\mathsf{Id}_A(a,c)$, written $p\\cdot q$;</li>\n  <li>inversion $\\mathsf{Id}_A(a,b)\\to \\mathsf{Id}_A(b,a)$, written $p^{-1}$;</li>\n  <li>action of any function $f:A\\to B$ on identifications: $\\mathsf{ap}_f:\\mathsf{Id}_A(a,b)\\to \\mathsf{Id}_B(f(a),f(b))$;</li>\n  <li>transport along $p$: if $P:A\\to\\mathsf{Type}$ and $u:P(a)$, then $p_*(u):P(b)$.</li>\n</ul>\n\n<div class=\"note\"><strong>Path-space picture.</strong> Read $A$ as a topological space, $a,b:A$ as points, $p:\\mathsf{Id}_A(a,b)$ as a path, $\\mathsf{refl}_a$ as the constant path. Concatenation, inversion, and $\\mathsf{ap}_f$ are then literally path concatenation, path reversal, and post-composition with a continuous map. This is the picture HoTT takes seriously.</div>\n\n<p>The widget below shows two endpoints in a small square; drag one of them to see how the path between $a$ and $b$ moves, and watch its homotopy class read out.</p>\n\n"
+          "html": "<section id=\"identity\">\n<h2>3. When are two terms equal?</h2>\n<p>If statements are types, then the statement “$a$ is equal to $b$” must be a type too. For $a,b:A$ we call it the <strong>identity type</strong> and write it as $a=_Ab$, or just $a=b$. In older texts it is $\\mathsf{Id}_A(a,b)$. There is one rule to build terms: for each $a:A$ we have</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathsf{refl}_a:a=a.$</p>\n<p>And how do we use an equality $p:a=b$? The rule is called <strong>path induction</strong>. We want to construct something for all $b$ and all $p:a=b$. Then it is enough to do this for the case that $b$ is $a$ and $p$ is $\\mathsf{refl}_a$. For example:</p>\n<ul>\n<li>From $p:a=b$ we get $p^{-1}:b=a$. For $\\mathsf{refl}_a$ we take $\\mathsf{refl}_a$.</li>\n<li>From $p:a=b$ and $q:b=c$ we get $p\\cdot q:a=c$. If $p$ is $\\mathsf{refl}_a$, we take $q$.</li>\n<li>Let $B$ be a family of types over $A$. From $p:a=b$ we get a function $B(a)\\to B(b)$. For $\\mathsf{refl}_a$ it is the function that changes nothing. We call it <strong>transport</strong> along $p$.</li>\n</ul>\n<p>Transport says that equal things have the same properties. But it does more: it is a function, and it can move things. To see this, think of $A$ as a space, of its terms as points, and of $p:a=b$ as a <strong>path</strong> from $a$ to $b$. Over each point $x$ stands the type $B(x)$. In the figure there are three points and three paths, and three elements over each point.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "type-theory-path-space",
+          "slug": "type-planes",
           "params": {
-            "widgetId": "w-path",
-            "title": "Path space Id_A(a,b)",
-            "hint": "drag <em>a</em> or <em>b</em>; the path stretches; refl is the loop at a point",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"path-coincide\">make a = b (refl)</button>\n    <button id=\"path-spread\">spread apart</button>\n    <button id=\"path-loop\">loop a back to itself</button>\n  </div>\n  <svg id=\"path-svg\" viewBox=\"0 0 620 260\" width=\"620\" height=\"260\" style=\"touch-action:none\"><title>Path space</title></svg>\n  <div class=\"readout\" id=\"path-out\"></div>",
-            "sectionComment": "=========================== Path-space widget ===========================",
-            "bodyScript": "  const svg=$('#path-svg'), out=$('#path-out');\n  const W=620, H=260;\n  let A = {x: 180, y: 130};\n  let B = {x: 440, y: 130};\n  let dragging = null;\n\n  function clamp(p){\n    p.x = Math.max(40, Math.min(W-40, p.x));\n    p.y = Math.max(40, Math.min(H-40, p.y));\n  }\n\n  function render(){\n    svg.innerHTML='';\n    // panel\n    svg.appendChild(SVG('rect',{x:20, y:20, width:W-40, height:H-40, rx:10, ry:10,\n      fill:'color-mix(in srgb, var(--cyan) 4%, transparent)', stroke:'var(--line)', 'stroke-width':1, 'stroke-dasharray':'4 4'}));\n    const lblA = SVG('text',{x:30, y:38,'font-size':12, fill:'var(--mute)'});\n    lblA.textContent = 'type A (a \"space\")';\n    svg.appendChild(lblA);\n\n    const dx = B.x - A.x, dy = B.y - A.y;\n    const dist = Math.hypot(dx,dy);\n    const same = dist < 6;\n\n    // path between A and B\n    if(same){\n      // refl loop: small circle at A\n      svg.appendChild(SVG('circle',{cx:A.x+22, cy:A.y, r:18, fill:'none',\n        stroke:'var(--yellow)','stroke-width':2}));\n      const t = SVG('text',{x:A.x+22, y:A.y-26,'text-anchor':'middle','font-size':12,\n        fill:'var(--yellow)','font-style':'italic'});\n      t.textContent = 'refl_a';\n      svg.appendChild(t);\n    } else {\n      // curved path\n      const mx = (A.x+B.x)/2;\n      const my = (A.y+B.y)/2 - 30;\n      svg.appendChild(SVG('path',{\n        d:`M${A.x} ${A.y} Q ${mx} ${my} ${B.x} ${B.y}`,\n        fill:'none', stroke:'var(--cyan)','stroke-width':2.4\n      }));\n      // arrow at end\n      const ang = Math.atan2(B.y-my, B.x-mx);\n      const ah = SVG('path',{\n        d:`M${B.x} ${B.y} L ${B.x - 10*Math.cos(ang-0.4)} ${B.y - 10*Math.sin(ang-0.4)} L ${B.x - 10*Math.cos(ang+0.4)} ${B.y - 10*Math.sin(ang+0.4)} Z`,\n        fill:'var(--cyan)'});\n      svg.appendChild(ah);\n      const t = SVG('text',{x:mx, y:my-6,'text-anchor':'middle','font-size':13,\n        fill:'var(--cyan)','font-style':'italic'});\n      t.textContent = 'p : Id_A(a, b)';\n      svg.appendChild(t);\n    }\n\n    // endpoints\n    function ep(p, label, color){\n      svg.appendChild(SVG('circle',{cx:p.x, cy:p.y, r:8, fill:color, stroke:'#000','stroke-width':1.5,\n        style:'cursor:grab','data-pt':label}));\n      const t = SVG('text',{x:p.x, y:p.y-14, 'text-anchor':'middle','font-size':14,\n        fill:color,'font-weight':700});\n      t.textContent = label;\n      svg.appendChild(t);\n    }\n    ep(A, 'a', 'var(--pink)');\n    if(!same) ep(B, 'b', 'var(--violet)');\n    else {\n      // overlap badge\n      const t = SVG('text',{x:A.x, y:A.y-14, 'text-anchor':'middle','font-size':14,\n        fill:'var(--pink)','font-weight':700});\n      t.textContent = 'a = b';\n      svg.appendChild(t);\n    }\n    renderReadout(same, dist);\n  }\n\n  function renderReadout(same, dist){\n    const lines = [];\n    lines.push(`endpoints  : a = (${A.x.toFixed(0)}, ${A.y.toFixed(0)}),  b = (${B.x.toFixed(0)}, ${B.y.toFixed(0)})`);\n    lines.push(`euclid dist: ${dist.toFixed(1)} px  (visualisation only)`);\n    lines.push('');\n    if(same){\n      lines.push('endpoints coincide (we view both as the same point a),');\n      lines.push('so  Id_A(a, a)  is inhabited by the constant path  refl_a.');\n      lines.push('refl_a  is the canonical witness of *propositional* equality —');\n      lines.push('a term of the type  Id_A(a, a) — distinct from the *judgment*');\n      lines.push('a ≡ a : A  of definitional equality.');\n    } else {\n      lines.push('a ≠ b (as drawn).  An element  p : Id_A(a, b)  asserts');\n      lines.push('an identification of a with b.  Picture: a path from a to b.');\n      lines.push('');\n      lines.push('  · concat:   p · q : Id_A(a, c)   when q : Id_A(b, c)');\n      lines.push('  · inverse:  p⁻¹  : Id_A(b, a)');\n      lines.push('  · ap_f(p)  : Id_B(f a, f b)   for f : A → B');\n    }\n    out.textContent = lines.join('\\n');\n  }\n\n  function ptFromEvent(e){\n    const r = svg.getBoundingClientRect();\n    const sx = (e.clientX - r.left) * (W/r.width);\n    const sy = (e.clientY - r.top)  * (H/r.height);\n    return {x:sx, y:sy};\n  }\n  svg.addEventListener('pointerdown', e=>{\n    const tag = e.target && e.target.getAttribute && e.target.getAttribute('data-pt');\n    if(tag === 'a'){ dragging = A; }\n    else if(tag === 'b'){ dragging = B; }\n    if(dragging){ svg.setPointerCapture(e.pointerId); }\n  });\n  svg.addEventListener('pointermove', e=>{\n    if(!dragging) return;\n    const p = ptFromEvent(e);\n    dragging.x = p.x; dragging.y = p.y;\n    clamp(dragging);\n    render();\n  });\n  svg.addEventListener('pointerup', e=>{\n    if(dragging){ svg.releasePointerCapture(e.pointerId); }\n    dragging = null;\n  });\n  svg.addEventListener('pointercancel', ()=>{ dragging = null; });\n\n  $('#path-coincide').addEventListener('click', ()=>{ B.x = A.x; B.y = A.y; render(); });\n  $('#path-spread').addEventListener('click', ()=>{ A = {x:180, y:130}; B = {x:440, y:130}; render(); });\n  $('#path-loop').addEventListener('click', ()=>{ B.x = A.x + 0.5; B.y = A.y + 0.5; render(); });\n  render();"
+            "widgetId": "w-tt-transport",
+            "title": "Carry a point along paths",
+            "hint": "a button goes along its path; the buttons with −1 go back",
+            "figure": "transport",
+            "controls": "<div class=\"row\" id=\"tr-s\" role=\"group\" aria-label=\"Steps along the paths\"><button type=\"button\" data-v=\"p\">$p$</button><button type=\"button\" data-v=\"q\">$q$</button><button type=\"button\" data-v=\"r\">$r$</button><button type=\"button\" data-v=\"p-\">$p^{-1}$</button><button type=\"button\" data-v=\"q-\">$q^{-1}$</button><button type=\"button\" data-v=\"r-\">$r^{-1}$</button><button type=\"button\" data-v=\"x\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The path $p\\cdot q\\cdot r$ leads from $a$ to $a$. If it were equal to $\\mathsf{refl}_a$, then transport along it would change nothing. But it sends $1$ to $2$. So here $a=a$ has more than one term.</p>\n<p>Is this a contradiction to path induction? It seems to say that every path is $\\mathsf{refl}$. But read it again: the end point $b$ must be free. We can prove something for <em>all</em> $b$ and <em>all</em> $p:a=b$ together. We cannot do it only for the paths from $a$ to $a$. For a long time it was open whether one can prove in type theory that each $p:a=a$ is equal to $\\mathsf{refl}_a$. In 1994 Martin Hofmann and Thomas Streicher showed that one cannot. In their model types are groupoids, and an identity type may have several elements.</p>\n<p>So we have a choice. We can add the rule that all paths between two points are equal. Or we can take the picture of spaces seriously. The second way is <strong>homotopy type theory</strong>, or HoTT.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -138,23 +165,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./type-theory-and-hott.html#hits\">Type theory and HoTT</a> · Higher inductive types</div>\n    <div><a href=\"./type-theory-and-hott.html#univalence\">Type theory and HoTT</a> · Univalence axiom</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-path"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -163,23 +186,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"univalence\">\n<h2>4. The univalence axiom</h2>\n\n<p>For any two types $A,B$ in a universe $\\mathcal{U}$, there is a canonical map</p>\n$$\\mathsf{idtoeqv}: (A=B) \\to (A\\simeq B)$$\n<p>built from path induction: an identification $p:A=B$ transports any element of $A$ to one of $B$, and the inverse operation transports back. <strong>Voevodsky's univalence axiom</strong> says this canonical map is itself an equivalence:</p>\n$$ \\mathsf{ua}: (A=B) \\;\\simeq\\; (A\\simeq B). $$\n\n<p>Consequences are immediate and dramatic:</p>\n<ul>\n  <li>If $A\\simeq B$, then there is an identification $A=B$. <em>Isomorphism is identity.</em></li>\n  <li>Every property invariant under equivalence is automatically invariant under identification — and vice versa. So you can transport a theorem from a structure to anything equivalent.</li>\n  <li>It contradicts Streicher's axiom K (uniqueness of identity proofs): the universe at $(\\mathbb{B},\\mathbb{B})$ has the swap equivalence as a non-reflexive identification.</li>\n  <li>It implies <em>function extensionality</em> ($\\Pi\\,x.\\,f(x)=g(x)$ implies $f=g$).</li>\n</ul>\n\n<div class=\"ok\"><strong>Use case.</strong> If $A$ is the type of finite groups and $B$ the type of bijections of $A$ with itself, univalence says proving a property of finite groups up to isomorphism really does prove it 'on the nose' — no boilerplate to transport along a chosen isomorphism. The bookkeeping vanishes.</div>\n\n<p>The widget below shows two finite types that happen to be equivalent (a $2$-element type and the booleans), and lets you toggle the canonical equivalence (identity) vs the swap. Both produce identifications $\\mathbb{B}=\\mathbb{B}$ under univalence — and they're <em>different</em>.</p>\n\n"
+          "html": "<section id=\"univalence\">\n<h2>4. When are two types equal?</h2>\n<p>Types can themselves be terms: there is a type $\\mathcal U$ whose terms are types. It is called a <strong>universe</strong>. (It does not contain itself. There is a larger universe for this, and so on.) So we can ask what $A=B$ means for two types.</p>\n<p>In everyday mathematics we treat two types as the same if there is a function $f:A\\to B$ with a function back, such that both round trips change nothing. We call such an $f$ an <strong>equivalence</strong> and write $A\\simeq B$ for the type of all equivalences. (For types that are not sets the exact definition needs a little more care.) If $p:A=B$ is a path, then transport along $p$ gives an equivalence from $A$ to $B$. So there is a function</p>\n<p style=\"text-align:center\">$\\displaystyle (A=B)\\longrightarrow(A\\simeq B).$</p>\n<div class=\"ok\"><strong>Univalence axiom</strong> (Voevodsky). This function is itself an equivalence. So each equivalence $e:A\\simeq B$ comes from a path $\\mathsf{ua}(e):A=B$, and transport along $\\mathsf{ua}(e)$ is $e$.</div>\n<p>In short: equal means equivalent. Let $\\mathbf 2$ be the type with the two elements $0$ and $1$. There are exactly two equivalences from $\\mathbf 2$ to $\\mathbf 2$: the one that changes nothing, and the swap of $0$ and $1$. So $\\mathbf 2=\\mathbf 2$ has exactly two terms up to equality. The universe is a space with loops.</p>\n<p>What happens to an operation on $\\mathbf 2$ if we carry it along the path of the swap?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "type-theory-univalence-toggle",
+          "slug": "type-planes",
           "params": {
-            "widgetId": "w-univ",
-            "title": "Equivalence ↔ identification",
-            "hint": "two equivalences B → B give two distinct identifications B = B",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>equivalence</label>\n    <button id=\"univ-id\" class=\"active\">id</button>\n    <button id=\"univ-swap\">swap</button>\n  </div>\n  <svg id=\"univ-svg\" viewBox=\"0 0 620 240\" width=\"620\" height=\"240\"><title>Equivalence ↔ identification</title></svg>\n  <div class=\"readout\" id=\"univ-out\"></div>",
-            "sectionComment": "=========================== Univalence toggle ===========================",
-            "bodyScript": "  const svg=$('#univ-svg'), out=$('#univ-out');\n  const idBtn=$('#univ-id'), swBtn=$('#univ-swap');\n  let mode = 'id'; // 'id' | 'swap'\n\n  function render(){\n    svg.innerHTML='';\n    idBtn.classList.toggle('active', mode==='id');\n    swBtn.classList.toggle('active', mode==='swap');\n    const W=620, H=240;\n    // two columns: left B, right B\n    const Lx = 160, Rx = 460;\n    const tt = 70, ff = 160;\n    function panel(x, label){\n      svg.appendChild(SVG('rect',{x:x-90, y:30, width:180, height:H-60, rx:12, ry:12,\n        fill:'var(--panel2)', stroke:'var(--line)','stroke-width':1.2}));\n      const t = SVG('text',{x:x, y:24, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n      t.textContent = label;\n      svg.appendChild(t);\n      drawNode(svg, x, tt, 'tt', {r:18, stroke:'var(--cyan)'});\n      drawNode(svg, x, ff, 'ff', {r:18, stroke:'var(--cyan)'});\n    }\n    panel(Lx, 'B (left)');\n    panel(Rx, 'B (right)');\n    const c1 = mode==='id' ? 'var(--green)' : 'var(--pink)';\n    const c2 = c1;\n    if(mode === 'id'){\n      drawArrow(svg, [Lx+22, tt], [Rx-22, tt], {color:c1, markerId:'uv-id-1', label:'tt ↦ tt', labelSide:0});\n      drawArrow(svg, [Lx+22, ff], [Rx-22, ff], {color:c2, markerId:'uv-id-2', label:'ff ↦ ff', labelSide:0});\n    } else {\n      drawArrow(svg, [Lx+22, tt], [Rx-22, ff], {color:c1, markerId:'uv-sw-1', curve:30, label:'tt ↦ ff'});\n      drawArrow(svg, [Lx+22, ff], [Rx-22, tt], {color:c2, markerId:'uv-sw-2', curve:-30, label:'ff ↦ tt'});\n    }\n    // path-bar at top\n    const py = 6;\n    const pcLabel = SVG('text',{x:W/2, y:18,'text-anchor':'middle','font-size':13,\n      fill: mode==='id' ? 'var(--green)' : 'var(--pink)'});\n    pcLabel.textContent = mode==='id' ? 'p_id : Id_𝒰(B, B) — the trivial identification' : 'p_swap : Id_𝒰(B, B) — the swap identification';\n    svg.appendChild(pcLabel);\n    renderReadout();\n  }\n  function renderReadout(){\n    const lines = [];\n    lines.push('equivalence  : e : B ≃ B');\n    lines.push(mode==='id' ?\n      '             tt ↦ tt,  ff ↦ ff   (identity)' :\n      '             tt ↦ ff,  ff ↦ tt   (swap)');\n    lines.push('');\n    lines.push('univalence  ⇒  ua(e) : B = B');\n    lines.push('');\n    lines.push('Different e ⇒ different ua(e).  Two distinct elements');\n    lines.push('of  Id_𝒰(B, B)  — refuting axiom K (UIP).');\n    lines.push('');\n    lines.push(mode==='id' ?\n      'note: ua(id) is itself the reflexive identification refl_B.' :\n      'note: ua(swap) ≠ refl_B  in the universe.');\n    out.textContent = lines.join('\\n');\n  }\n  idBtn.addEventListener('click', ()=>{ mode='id'; render(); });\n  swBtn.addEventListener('click', ()=>{ mode='swap'; render(); });\n  render();"
+            "widgetId": "w-tt-carried",
+            "title": "The same operation with other names",
+            "hint": "tap the left table to change an operation $x\\circ y$; $x$ stands on the left and $y$ on top",
+            "figure": "carried"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>This is what mathematicians do all the time. If two groups are isomorphic, then we carry each theorem about the one to the other. In set theory this is a habit that has to be justified for each statement. For example “the number $0$ is an element of the group” is a statement that does not go along. In homotopy type theory such statements cannot be made. From univalence one can prove: if two groups are isomorphic, then they are equal, so they have all properties in common.</p>\n<p>Two more consequences:</p>\n<ul>\n<li>If $f\\,x=g\\,x$ for all $x$, then $f=g$. This is called <strong>function extensionality</strong>. Without univalence it must be added as an axiom of its own.</li>\n<li>Not all paths between two points can be equal, as the two paths from $\\mathbf 2$ to $\\mathbf 2$ show. So univalence excludes the first choice of section 3.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -188,7 +221,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./category-theory.html#cat\">Categories and morphisms</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -196,19 +237,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-univ"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -217,23 +250,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hits\">\n<h2>5. Higher inductive types</h2>\n\n<p>An ordinary inductive type — like $\\mathbb{N}$ generated by $0$ and $\\mathsf{succ}$ — specifies <strong>point</strong> constructors. A <strong>higher inductive type</strong> (HIT) additionally takes <strong>path</strong> constructors, and recursively <em>higher-cell</em> constructors. The canonical example is the <strong>circle</strong>:</p>\n\n$$ S^1 \\;\\;\\text{generated by}\\;\\; \\mathsf{base}:S^1, \\quad \\mathsf{loop}:\\mathsf{Id}_{S^1}(\\mathsf{base},\\mathsf{base}). $$\n\n<p>That is the entire definition. From it one can reconstruct, inside the type theory, the fact that $\\pi_1(S^1)\\simeq\\mathbb{Z}$ — the generator is $\\mathsf{loop}$, and iterating it produces every integer winding number. Other examples:</p>\n\n<table class=\"plain\">\n<thead><tr><th>HIT</th><th>generators</th></tr></thead>\n<tbody>\n<tr><td>interval $I$</td><td>$0, 1:I$,  $\\mathsf{seg}:\\mathsf{Id}(0,1)$</td></tr>\n<tr><td>$2$-sphere $S^2$</td><td>$\\mathsf{base}:S^2$,  $\\mathsf{surf}:\\mathsf{Id}_{\\Omega(S^2)}(\\mathsf{refl},\\mathsf{refl})$</td></tr>\n<tr><td>suspension $\\Sigma A$</td><td>$\\mathsf{N},\\mathsf{S}$,  $\\mathsf{merid}: A\\to\\mathsf{Id}(\\mathsf{N},\\mathsf{S})$</td></tr>\n<tr><td>pushout $B\\sqcup_A C$</td><td>injections + a path constructor identifying the two copies along $A$</td></tr>\n<tr><td>set-quotient $A/{\\sim}$</td><td>$[\\cdot]:A\\to A/{\\sim}$,  paths $\\mathsf{eq}:a\\sim b\\to\\mathsf{Id}([a],[b])$, and a truncation</td></tr>\n</tbody>\n</table>\n\n<div class=\"note\"><strong>Why it works.</strong> An ordinary inductive type's elimination rule says 'to map out, define what to do on each constructor'. For HITs the same recipe extends: to map $S^1\\to X$, give a point $x:X$ and a loop $\\ell:\\mathsf{Id}(x,x)$. The recursion principle then computes coherently with the path constructor.</div>\n\n<p>The widget shows $S^1$ as the HIT $(\\mathsf{base},\\mathsf{loop})$. Click to add additional iterations of the loop; watch the winding number tick.</p>\n\n"
+          "html": "<section id=\"hits\">\n<h2>5. Types that are built with paths</h2>\n<p>The type $\\mathbb N$ is given by two rules: $0$ is a natural number, and with $n$ also $n+1$ is one. To define a function on $\\mathbb N$ we say what it does in these two cases. Such types are called <strong>inductive</strong>. If types are like spaces, then we can also give rules that build paths. This is a <strong>higher inductive type</strong>. The most famous one is the <strong>circle</strong> $S^1$. It has two rules:</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathsf{base}:S^1,\\qquad\\mathsf{loop}:\\mathsf{base}=\\mathsf{base}.$</p>\n<p>To define a function from $S^1$ to a type $X$, we choose a point $x:X$ for $\\mathsf{base}$ and a path $x=x$ for $\\mathsf{loop}$. That is all.</p>\n<p>How many paths are there from $\\mathsf{base}$ to $\\mathsf{base}$? We can go around the loop several times, forwards or backwards. Are all these paths different? Here is a beautiful trick. We define a family of types over the circle, that is, a function from $S^1$ to $\\mathcal U$. For $\\mathsf{base}$ we take the type $\\mathbb Z$ of integers. For $\\mathsf{loop}$ we need a path $\\mathbb Z=\\mathbb Z$. By univalence we can take the one that comes from the equivalence $n\\mapsto n+1$. Then transport along $\\mathsf{loop}$ adds $1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "type-theory-circle-winding",
+          "slug": "type-planes",
           "params": {
-            "widgetId": "w-circle",
-            "title": "Circle as a HIT",
-            "hint": "+/− to wind; element of π₁(S¹) ≅ ℤ readout",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"cir-add\">loop +1</button>\n    <button id=\"cir-sub\">loop −1</button>\n    <button id=\"cir-zero\">refl_base</button>\n  </div>\n  <svg id=\"cir-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Circle as a HIT</title></svg>\n  <div class=\"readout\" id=\"cir-out\"></div>",
-            "sectionComment": "=========================== Circle / winding-number widget ===========================",
-            "bodyScript": "  const svg=$('#cir-svg'), out=$('#cir-out');\n  let n = 1;  // signed winding number\n\n  function render(){\n    svg.innerHTML='';\n    const W=620, H=280;\n    const cx = 310, cy = 140, R = 90;\n    // base circle\n    svg.appendChild(SVG('circle',{cx, cy, r:R, fill:'none',\n      stroke:'var(--line)', 'stroke-width':1.5, 'stroke-dasharray':'4 4'}));\n    // wound path: |n| full circles, direction by sign\n    const turns = Math.abs(n);\n    const dir = n >= 0 ? 1 : -1;\n    if(turns >= 1){\n      // animated-looking spiral via slight radius variation\n      const segs = 60 * turns;\n      let d = '';\n      for(let i=0;i<=segs;i++){\n        const t = i/segs;\n        const ang = dir * (t * 2 * Math.PI * turns) - Math.PI/2;\n        const rr = R + Math.sin(t * 6 * Math.PI) * 1.5;\n        const x = cx + rr*Math.cos(ang);\n        const y = cy + rr*Math.sin(ang);\n        d += (i===0?'M':' L') + x.toFixed(2) + ' ' + y.toFixed(2);\n      }\n      svg.appendChild(SVG('path',{d, fill:'none', stroke:'var(--cyan)','stroke-width':2.4}));\n    }\n    // base point\n    drawNode(svg, cx, cy - R, 'base', {r:11, stroke:'var(--yellow)', fontSize:11});\n    // labels\n    const t1 = SVG('text',{x:cx, y:30, 'text-anchor':'middle','font-size':13, fill:'var(--mute)'});\n    t1.textContent = 'S¹  generated by  base : S¹  and  loop : Id(base, base)';\n    svg.appendChild(t1);\n    const t2 = SVG('text',{x:cx, y:H-22, 'text-anchor':'middle','font-size':14, fill:'var(--yellow)','font-family':'ui-monospace,monospace'});\n    t2.textContent = `current path: loop^${n}   ∈  π₁(S¹) ≅ ℤ`;\n    svg.appendChild(t2);\n    renderReadout();\n  }\n  function renderReadout(){\n    const lines = [];\n    lines.push(`winding number n = ${n}`);\n    if(n === 0){\n      lines.push('this is refl_base : Id(base, base) — the constant path.');\n    } else {\n      const sign = n > 0 ? '+' : '−';\n      lines.push(`element of  Ω(S¹, base) :   loop^${n}`);\n      lines.push(`under the iso  Ω(S¹) ≅ ℤ:   maps to ${n}`);\n      lines.push('');\n      lines.push(`identification: a path that wraps base around the circle ${Math.abs(n)} times (${sign} direction).`);\n    }\n    lines.push('');\n    lines.push('inside HoTT: π₁(S¹) ≅ ℤ is a *theorem* (Licata–Shulman),');\n    lines.push('not an axiom — derived from the HIT definition + univalence.');\n    out.textContent = lines.join('\\n');\n  }\n  $('#cir-add').addEventListener('click', ()=>{ n++; render(); });\n  $('#cir-sub').addEventListener('click', ()=>{ n--; render(); });\n  $('#cir-zero').addEventListener('click', ()=>{ n=0; render(); });\n  render();"
+            "widgetId": "w-tt-circle",
+            "title": "Around the circle",
+            "hint": "a button goes once around the circle; the yellow number says where we are above the base",
+            "figure": "circle",
+            "controls": "<div class=\"row\" id=\"ci-s\" role=\"group\" aria-label=\"Steps around the circle\"><button type=\"button\" data-v=\"1\">$\\mathsf{loop}$</button><button type=\"button\" data-v=\"-1\">$\\mathsf{loop}^{-1}$</button><button type=\"button\" data-v=\"x\">start again</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Now send each path $p:\\mathsf{base}=\\mathsf{base}$ to the integer where $0$ goes under transport along $p$. Paths with different integers are different. One can also show that paths with the same integer are equal. So:</p>\n<div class=\"ok\"><strong>Theorem.</strong> The type $\\mathsf{base}=\\mathsf{base}$ is equivalent to $\\mathbb Z$.</div>\n<p>In <a href=\"./algebraic-topology.html#universal-cover-circle\">algebraic topology</a> this is the statement that the <a href=\"./algebraic-topology.html#pi1\" data-auto-inline-link=\"1\" data-concept-id=\"fundamental-group\" data-blurb=\"π₁(X,x₀): loop classes under concatenation. π₁(S¹)=ℤ, basepoint-change, functoriality.\">fundamental group</a> of the circle is $\\mathbb Z$. The proof there uses the line that winds around above the circle, and the family of the figure is exactly this line. But here nobody has spoken about real numbers or continuous functions. The proof in type theory can be checked by a computer, step by step.</p>\n<p>Other higher inductive types:</p>\n<ul>\n<li>The <strong>sphere</strong> $S^2$ has a point $\\mathsf{base}$ and a path between paths, from $\\mathsf{refl}_{\\mathsf{base}}$ to itself.</li>\n<li>The <strong>suspension</strong> of $A$ has two points and for each $a:A$ a path from the first to the second one. The suspension of $\\mathbf 2$ has two paths between two points, and this is again a circle.</li>\n<li>A <strong>quotient</strong> of $A$ has the points of $A$, a path $[a]=[b]$ whenever $a$ and $b$ shall be the same, and a rule that makes all paths between two points equal.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -242,23 +286,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./infinity-topoi.html#internal-logic\">$\\infty$-topoi (Lurie's higher topos theory)</a> · Internal logic: homotopy type theory and ∞-toposes</div>\n    <div><a href=\"./type-theory-and-hott.html#models\">Type theory and HoTT</a> · Models of HoTT</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-circle"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -267,31 +307,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"models\">\n<h2>6. Models of HoTT</h2>\n\n<p>Syntax must mean something. A <strong>model</strong> of HoTT is a categorical structure that interprets every type, term, and judgment, validating all the rules. The flagship model is Voevodsky's:</p>\n\n<ul>\n  <li>Types ↦ <strong>Kan complexes</strong> (fibrant simplicial sets, presenting $\\infty$-groupoids).</li>\n  <li>Dependent type $B$ over $A$ ↦ a <strong>Kan fibration</strong> $B\\to A$.</li>\n  <li>$\\Sigma_{x:A} B(x)$ ↦ total space of the fibration.</li>\n  <li>$\\Pi_{x:A} B(x)$ ↦ space of sections (fibred mapping space).</li>\n  <li>Identity type $\\mathsf{Id}_A(a,b)$ ↦ <strong>path object</strong> $A^I$ at the pair $(a,b)$.</li>\n  <li>Universe $\\mathcal{U}$ ↦ a <strong>univalent universe</strong> classifying small Kan fibrations.</li>\n</ul>\n\n<p>Univalence holds because, by construction, the path space of the universe at $(A,B)$ matches the space of equivalences $A\\simeq B$. Higher inductive types have models too: $S^1$ in the model is a Kan complex weakly equivalent to the topological circle.</p>\n\n<div class=\"ok\"><strong>Why a model matters.</strong> A consistent model proves the theory consistent. Voevodsky's construction is what tells us HoTT is a coherent foundation, not a syntax that might secretly prove $0=1$. Subsequently other models (cubical, Bezem–Coquand, Orton–Pitts) made constructive sense of univalence — leading to <em>cubical type theory</em> with computational univalence.</p></div>\n\n<p>The widget below sketches how a single type $A$ unfolds, in the model, into an $\\infty$-groupoid: points, paths between points, paths between paths, and so on.</p>\n\n"
+          "html": "<section id=\"models\">\n<h2>6. Does this make sense?</h2>\n<p>We can write down rules as we like. But do they contradict each other? As in <a href=\"./first-order-logic-and-completeness.html#semantics\">first-order logic</a>, the answer is a model: we give each type a meaning in a world that we know. For homotopy type theory this world is the world of spaces. We describe spaces by points, edges, triangles and so on, as <a href=\"./simplicial-sets-and-nerve.html#kan-complex\">Kan complexes</a>.</p>\n<table class=\"plain small\" style=\"max-width:560px\">\n<thead><tr><th>type theory</th><th>spaces</th></tr></thead>\n<tbody>\n<tr><th>type $A$</th><td>a space</td></tr>\n<tr><th>term $a:A$</th><td>a point</td></tr>\n<tr><th>$p:a=b$</th><td>a path from $a$ to $b$</td></tr>\n<tr><th>a path between two paths</th><td>a deformation, like a filled triangle</td></tr>\n<tr><th>family $B$ over $A$</th><td>a space over $A$, in which paths can be lifted</td></tr>\n<tr><th>$\\sum_{x:A}B(x)$</th><td>this whole space over $A$</td></tr>\n<tr><th>$\\prod_{x:A}B(x)$</th><td>its sections: a point over each point of $A$, chosen continuously</td></tr>\n</tbody></table>\n<p>Some spaces are simple. A type is called a <strong>set</strong> if any two paths between the same two points are equal. So a set may have many paths, but no loops that cannot be filled. Its elements are then the pieces of the space. Let us build a small space from points, edges and one triangle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "type-theory-infty-groupoid",
+          "slug": "type-planes",
           "params": {
-            "widgetId": "w-model",
-            "title": "Type ↦ ∞-groupoid",
-            "hint": "cycle through dimensions: 0-cells (points), 1-cells (paths), 2-cells (homotopies)",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"mdl-dim\">show up to dimension</label>\n    <input type=\"range\" id=\"mdl-dim\" min=\"0\" max=\"3\" step=\"1\" value=\"1\">\n    <span class=\"pill\" id=\"mdl-dim-pill\">1</span>\n  </div>\n  <svg id=\"mdl-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Type as ∞-groupoid</title></svg>\n  <div class=\"readout\" id=\"mdl-out\"></div>",
-            "sectionComment": "=========================== Type ↦ ∞-groupoid widget ===========================",
-            "bodyScript": "  const svg=$('#mdl-svg'), out=$('#mdl-out');\n  const dim=$('#mdl-dim'), pill=$('#mdl-dim-pill');\n\n  function render(){\n    svg.innerHTML='';\n    const d = parseInt(dim.value, 10);\n    pill.textContent = String(d);\n    const W=620, H=280;\n    // Three sample 0-cells\n    const pts = [\n      {x:160, y:160, label:'a'},\n      {x:320, y:90,  label:'b'},\n      {x:480, y:160, label:'c'},\n      {x:320, y:220, label:'d'}\n    ];\n    // 1-cells (paths)\n    const paths = [\n      {from:0, to:1, lbl:'p'},\n      {from:1, to:2, lbl:'q'},\n      {from:0, to:2, lbl:'p·q'},\n      {from:0, to:3, lbl:'r'}\n    ];\n    // outline / panel\n    svg.appendChild(SVG('rect',{x:20, y:30, width:W-40, height:H-50, rx:14, ry:14,\n      fill:'color-mix(in srgb, var(--cyan) 4%, transparent)', stroke:'var(--line)','stroke-width':1, 'stroke-dasharray':'5 5'}));\n\n    // 1-cells — only when d≥1\n    if(d >= 1){\n      for(const e of paths){\n        drawArrow(svg, [pts[e.from].x, pts[e.from].y], [pts[e.to].x, pts[e.to].y],\n          {color:'var(--cyan)', curve:14, markerId:`mdl-arr-${e.from}-${e.to}`,\n           label:e.lbl, labelSide:1, width:1.6});\n      }\n    }\n    // 2-cells (homotopy between p·q and the direct path) — only when d≥2\n    if(d >= 2){\n      // homotopy diamond between path {0->1->2} and direct {0->2}\n      svg.appendChild(SVG('path',{\n        d:`M${pts[0].x} ${pts[0].y} Q 320 50, ${pts[2].x} ${pts[2].y} Q 320 220, ${pts[0].x} ${pts[0].y} Z`,\n        fill:'color-mix(in srgb, var(--yellow) 8%, transparent)', stroke:'none'}));\n      const t = SVG('text',{x:320, y:140, 'text-anchor':'middle','font-size':13,\n        fill:'var(--yellow)','font-style':'italic'});\n      t.textContent = 'α : Id(p·q, direct)';\n      svg.appendChild(t);\n    }\n    // 3-cells (badge) — d=3\n    if(d >= 3){\n      svg.appendChild(SVG('rect',{x:430, y:230, width:170, height:34, rx:8, ry:8,\n        fill:'color-mix(in srgb, var(--violet) 12%, transparent)', stroke:'var(--violet)','stroke-width':1.2}));\n      const t3 = SVG('text',{x:515, y:252,'text-anchor':'middle','font-size':12,fill:'var(--violet)'});\n      t3.textContent = '... and 3-cells, 4-cells, ...';\n      svg.appendChild(t3);\n    }\n    // 0-cells\n    for(let i=0;i<pts.length;i++){\n      drawNode(svg, pts[i].x, pts[i].y, pts[i].label, {r:14, stroke:'var(--pink)'});\n    }\n    const tag = SVG('text',{x:W/2, y:48, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n    tag.textContent = 'a single type A unfolds in the model as an ∞-groupoid';\n    svg.appendChild(tag);\n    renderReadout(d);\n  }\n  function renderReadout(d){\n    const lines = [];\n    lines.push(`dimension cap d = ${d}`);\n    lines.push('');\n    if(d >= 0) lines.push('0-cells : terms of A         (points)');\n    if(d >= 1) lines.push('1-cells : Id_A(a, b)         (paths)');\n    if(d >= 2) lines.push('2-cells : Id_{Id_A}(p, q)    (homotopies)');\n    if(d >= 3) lines.push('3-cells : Id of Id of Id     (and so on, up the tower)');\n    lines.push('');\n    lines.push('Voevodsky\\'s simplicial-set model:');\n    lines.push('  type        ↦  Kan complex');\n    lines.push('  Π,Σ          ↦  fibred mapping space, total space');\n    lines.push('  identity     ↦  path object');\n    lines.push('  universe     ↦  classifier of small Kan fibrations');\n    lines.push('  univalence   ↦  paths in 𝒰  =  equivalences');\n    out.textContent = lines.join('\\n');\n  }\n  dim.addEventListener('input', render);\n  render();"
+            "widgetId": "w-tt-space",
+            "title": "Set or not?",
+            "hint": "tap an edge to add or remove it; the button fills the left triangle or empties it",
+            "figure": "space",
+            "controls": "<div class=\"row\" id=\"sp-f\"><button type=\"button\" data-v=\"f\">fill or empty the left triangle</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#completeness\">First-order logic · Gödel's completeness theorem</a> — the analogous syntax-vs-semantics bridge for first-order logic.</li>\n    <li><a href=\"./simplicial-sets-and-nerve.html#kan-complex\">Kan complexes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "<p>So homotopy type theory does not replace the world of sets. The sets are in it, as the types without interesting paths. A type with exactly one element up to equality, and with no other information, is called <strong>contractible</strong>. A type in which any two terms are equal is called a <strong>proposition</strong>. For a proposition it matters only whether it has an element. The types above the sets are those with paths between paths that matter, and so on without end.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Voevodsky; written up by Kapulkin and Lumsdaine). Kan complexes give a model of type theory in which the univalence axiom is true.</div>\n<p>So if usual set theory with some large cardinals for the universes is free of contradictions, then type theory with univalence is so too. In 2019 Michael Shulman showed that every <a href=\"./infinity-topoi.html#internal-logic\">$\\infty$-topos</a> gives a model. So one proof in type theory is a theorem in many worlds at the same time.</p>\n<p>One problem was left. As an axiom, univalence does not compute: a term of type $\\mathbb N$ that uses it may be stuck and never become a number. <strong>Cubical type theory</strong>, by Cohen, Coquand, Huber and Mörtberg, repairs this. In it univalence is a theorem, and its proofs can be run.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#liquid-tensor-experiment\">Condensed mathematics</a> · The Liquid Tensor Experiment</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -300,19 +343,27 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-model"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./first-order-logic-and-completeness.html#completeness\">First-order logic · Gödel's completeness theorem</a> — the analogous syntax-vs-semantics bridge for first-order logic.</li>\n    <li><a href=\"./simplicial-sets-and-nerve.html#kan-complex\">Kan complexes</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./condensed-mathematics.html#liquid-tensor-experiment\">Condensed mathematics</a> · The Liquid Tensor Experiment</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -321,7 +372,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>7. Connections</h2>\n\n<p>Homotopy type theory replaces sets with $\\infty$-groupoids and props with paths. The theorems above are the moves; the bridges below are how the new foundation sits next to its neighbours.</p>\n\n<h3>First-order logic via Curry–Howard</h3>\n\n<p><a href=\"./first-order-logic-and-completeness.html\">First-order logic</a> with proofs becomes type theory with terms — the Curry–Howard correspondence makes \"$\\varphi$ is provable\" the same as \"type $\\varphi$ is inhabited\". HoTT is the homotopy-coherent enrichment.</p>\n\n<h3>Category theory and topoi</h3>\n\n<p>Internal type theory of an $\\infty$-topos is HoTT (modulo strictness). <a href=\"./category-theory.html\">Category theory</a> + <a href=\"./infinity-topoi.html\">$\\infty$-topoi</a> are the semantic counterpart; univalence is the property that \"internal logic = external structure\".</p>\n\n<h3>Set theory as alternative foundation</h3>\n\n<p><a href=\"./zfc-and-ordinals.html\">ZFC</a> proposes a different bedrock — material set theory. Conservativity over ZFC, and the role of large cardinals in HoTT, are active research questions.</p>\n\n<h3>Computer-verified mathematics</h3>\n\n<p>Coq, Lean, Agda all implement variants of dependent type theory; mathlib (Lean) and the Coq HoTT library have formalised significant chunks of analysis, algebra, and topology.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: cubical type theory (computational univalence); synthetic homotopy theory (proving real homotopy theorems inside HoTT); modal HoTT and shape theory; cohesive type theory and synthetic differential geometry.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>7. Where to go next</h2>\n<p>We began with terms and types, read statements as types, and found that equality has a shape. Some ways to continue:</p>\n<ul>\n<li><a href=\"./proof-theory.html\">Proof theory</a>: what happens to a proof if we remove its detours.</li>\n<li><a href=\"./algebraic-topology.html\">Algebraic topology</a>: paths, loops and coverings of real spaces.</li>\n<li><a href=\"./simplicial-sets-and-nerve.html\">Simplicial sets</a>: how spaces are built from points, edges and triangles.</li>\n<li><a href=\"./infinity-topoi.html\">$\\infty$-topoi</a>: the worlds in which homotopy type theory is true.</li>\n<li><a href=\"./zfc-and-ordinals.html\">ZFC and ordinals</a>: the foundation that type theory is compared with.</li>\n</ul>\n<p>Programs such as Lean, Rocq (formerly Coq) and Agda check proofs that are written in a type theory. Large parts of mathematics have been written down in this way.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
