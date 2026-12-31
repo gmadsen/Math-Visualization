@@ -129,11 +129,35 @@ test('solid() coordinates are finite, comparison label IDs match MARKS, and labe
   }
 });
 
+test('the readout keeps the angle for the end of the loop, and reads the equator as a full turn', () => {
+  for (const loop of ['triangle', 'small', 'latitude']) {
+    for (const thetaDeg of [15, 45, 60, 90]) {
+      for (const t of [0.05, 0.5, 0.95]) assert.doesNotMatch(H.readoutTeX({ loop, thetaDeg, t }), /alpha|Omega/, `${loop} at t=${t} gives the answer away`);
+    }
+  }
+  assert.match(H.readoutTeX({ loop: 'triangle', thetaDeg: 60, t: 1 }), /alpha=90\^/);
+  const equator = H.readoutTeX({ loop: 'latitude', thetaDeg: 90, t: 1 });
+  assert.match(equator, /same way as \$v_0\$.*Omega=6\.28.*2\\pi\$, one full turn/);
+});
+
+test('the flat view\'s two captions stay apart at every width, and do not change on the way', () => {
+  for (const w of [260, 300, 340, 400, 480]) {
+    const titles = new Set();
+    for (const s of STATES) {
+      const [title, angle] = H.scene(s, w, w * 0.8).captions;
+      const wide = (c) => c.text.length * H.TICK_PX * 0.62;
+      assert.ok(title.left + wide(title) + 8 <= w - angle.right - wide(angle), `captions touch at ${w} px: "${title.text}" and "${angle.text}"`);
+      titles.add(title.text);
+    }
+    assert.equal(titles.size, 1);
+  }
+});
+
 test('holonomy-sphere MVTeach.commit wiring renders prompt, options, and explanation in jsdom', () => {
   const src = readFileSync(join(repoRoot, 'js', 'figures', 'holonomy-sphere.mjs'), 'utf8');
   assert.ok(src.includes('prompt:'), 'passes supported prompt option to MVTeach.commit');
   assert.ok(src.includes('explain:'), 'passes supported explain option to MVTeach.commit');
-  assert.ok(src.includes('{ value: 0, label:'), 'passes { value, label } option objects to MVTeach.commit');
+  assert.ok(src.includes('options: PREDICTIONS'), 'passes the scene\'s { value, label } options to MVTeach.commit');
 
   const teachSrc = readFileSync(join(repoRoot, 'js', 'widget-teach.js'), 'utf8');
   const dom = new JSDOM('<!doctype html><html><body><div class="widget" id="w-hol"><div id="host"></div></div></body></html>', {
@@ -146,11 +170,7 @@ test('holonomy-sphere MVTeach.commit wiring renders prompt, options, and explana
   const host = dom.window.document.getElementById('host');
   dom.window.MVTeach.commit(host, {
     prompt: 'After carrying $v_0$ all the way around this loop, will it return pointing the same way?',
-    options: [
-      { value: 0, label: 'Same direction ($0^\\circ$)' },
-      { value: 1, label: 'Rotated by a nonzero angle' },
-      { value: 2, label: 'Reversed ($180^\\circ$)' },
-    ],
+    options: H.PREDICTIONS,
     answer: () => H.predictionAnswer(state),
     explain: () => H.predictionWhy(state),
     onReveal: () => { revealed = true; },
