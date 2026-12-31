@@ -388,7 +388,6 @@ const BOOT_ONLY = [
   'ramsey-two-coloring',
   'bayes-mass-updater',
   'belief-grid-localization',
-  'best-response-explorer-2d',
   'bifurcation-1d',
   'build-a-formula',
   'complex-map-2d',
@@ -400,7 +399,6 @@ const BOOT_ONLY = [
   'q-learning-grid-world',
   'sampling-box',
   'simplicial-glue',
-  'three-body-launcher',
   'torus-orbit-explorer',
   'unroll-the-cover',
 ];

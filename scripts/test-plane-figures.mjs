@@ -15,6 +15,11 @@ import { FIGURES as QUANTUM, all as allPaths, chain as pathChain, density as box
 import { FIGURES as DECISIONS, backup as bestStep, best as bestValues, errors as stepErrors, improve as improvePolicy, values as policyValues, worth as actionWorth } from '../js/figures/decision-planes-scene.mjs';
 import { FIGURES as FIELD, bundle as fieldBundle, charge as fieldCharge, moved as waveSeen, omega as waveOmega, parts as turnParts } from '../js/figures/field-planes-scene.mjs';
 import { FIGURES as ENSEMBLE, both as sharedWays, coarser as coarserCoupling, counts as particleCounts, crowd as crowdMeans, entropy as stateEntropy, filled as stateFilled, logWays, magnet as isingSquare, means as fieldMeans, onsager as isingMean, upper as upperLevel } from '../js/figures/ensemble-planes-scene.mjs';
+import { FIGURES as GRAVITY, ROUND as danceRound, L2 as hillPoint, away as tangleCurve, crossings, danceRun, drift as hillMotion, drop as frameDrop, energy as trioEnergy, fly as trioFly, euler as eulerPoints, hill as framePotential, known as knownDance, pull as trioPull, rest as gapsRest, spin as trioSpin, step as tangleStep, strength as gapStrength } from '../js/figures/gravity-planes-scene.mjs';
+import { FIGURES as SPINOR, MASS as spinorMass, apply as spinorApply, commute as lettersCommute, energy as seaEnergy, flow as spinorFlow, level as spinLevel, vector as spinorVector } from '../js/figures/spinor-planes-scene.mjs';
+import { FIGURES as FALLING, fall as fallTo, history as worldHistory, outward as outwardLight, ring as waveRing, spins as holeSpins, voyage as holeVoyage } from '../js/figures/falling-planes-scene.mjs';
+import { FIGURES as STEERING, CELLS as roadCells, bend as pathBend, best as bestGain, bill as gainBill, dice as diceChances, drive as driveCar, mean as diceMean, park as parkCar, reach as carReach, rest as roadRest, toll as pathToll } from '../js/figures/steering-planes-scene.mjs';
+import { FIGURES as PAYOFF, GAME as gameTable, GROUPS as gameGroups, KICK as gameKick, SQUARE as gameSquare, floor as kickFloor, gain as bidGain, pay as gamePay, regret as gameRegret, roof as kickRoof, shapley as gameShapley, worse as gameWorse } from '../js/figures/payoff-planes-scene.mjs';
 import { FIGURES as COMPLEX } from '../js/figures/complex-planes-scene.mjs';
 import { FIGURES as PDE, boxHeat, erfc, slopes, twoHumps } from '../js/figures/pde-planes-scene.mjs';
 import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, polar, rank, turns } from '../js/figures/manifold-planes-scene.mjs';
@@ -68,7 +73,7 @@ import * as COUNTING from '../js/figures/counting-planes-scene.mjs';
 import * as TYPE from '../js/figures/type-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'spectral-planes': SPECTRAL.FIGURES, 'complexity-planes': COMPLEXITY.FIGURES, 'zfc-planes': ZFC.FIGURES, 'chance-planes': CHANCE.FIGURES, 'counting-planes': COUNTING.FIGURES, 'type-planes': TYPE.FIGURES, 'ensemble-planes': ENSEMBLE, 'field-planes': FIELD, 'decision-planes': DECISIONS, 'quantum-planes': QUANTUM, 'spacetime-planes': SPACETIME, 'optimum-planes': OPTIMUM, 'walk-planes': WALK, 'statistics-planes': STATISTICS, 'learning-planes': LEARNING, 'rare-planes': RARE, 'highdim-planes': HIGHDIM, 'martingale-planes': MARTINGALE, 'harmonic-planes': HARMONIC, 'liealg-planes': LIEALG, 'frobenius-planes': FROBENIUS, 'sobolev-planes': SOBOLEV, 'morphism-planes': MORPHISMS, 'curve-planes': ALGEBRAIC, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'payoff-planes': PAYOFF, 'steering-planes': STEERING, 'falling-planes': FALLING, 'spinor-planes': SPINOR, 'gravity-planes': GRAVITY, 'spectral-planes': SPECTRAL.FIGURES, 'complexity-planes': COMPLEXITY.FIGURES, 'zfc-planes': ZFC.FIGURES, 'chance-planes': CHANCE.FIGURES, 'counting-planes': COUNTING.FIGURES, 'type-planes': TYPE.FIGURES, 'ensemble-planes': ENSEMBLE, 'field-planes': FIELD, 'decision-planes': DECISIONS, 'quantum-planes': QUANTUM, 'spacetime-planes': SPACETIME, 'optimum-planes': OPTIMUM, 'walk-planes': WALK, 'statistics-planes': STATISTICS, 'learning-planes': LEARNING, 'rare-planes': RARE, 'highdim-planes': HIGHDIM, 'martingale-planes': MARTINGALE, 'harmonic-planes': HARMONIC, 'liealg-planes': LIEALG, 'frobenius-planes': FROBENIUS, 'sobolev-planes': SOBOLEV, 'morphism-planes': MORPHISMS, 'curve-planes': ALGEBRAIC, 'symplectic-planes': SYMPLECTIC, 'convex-planes': CONVEX, 'galois-rep-planes': GALOIS_REP, 'hyperbolic-planes': HYPERBOLIC, 'projective-planes': PROJECTIVE, 'information-planes': INFORMATION, 'riemannian-planes': RIEMANNIAN, 'etale-planes': ETALE, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -200,6 +205,81 @@ const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y
   near(Math.tanh(coarserCoupling(1, 0.8)), Math.tanh(0.8) ** 2); { let a = 0.1, b = 1; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (coarserCoupling(2, c) < c) a = c; else b = c; } near(a, 0.3047, 1e-3); near(2 * Math.tanh(4 * a), 1.68, 1e-2); near(Math.LN2 / Math.log(2 * Math.tanh(4 * a)), 1.34, 1e-2); }
   // The tops of the distribution come near the solutions of the equation, and the variance is T times the answer.
   { const z = crowdMeans(2000, 0.8, 0), top = z.reduce((a, b) => (b[1] > a[1] ? b : a))[0]; near(Math.abs(top), fieldMeans(0.8, 0)[2], 2e-3); const M = (h) => { let a = 0, b = 0, c = 0; for (const [m, y] of crowdMeans(100, 1.5, h)) { a += y; b += y * 100 * m; c += y * 1e4 * m * m; } return [b / a, c / a - (b / a) ** 2]; }; near((M(0.051)[0] - M(0.049)[0]) / 0.002, M(0.05)[1] / 1.5, 1e-2); }
+});
+
+test('Three-body problem: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`), run = (f, x, t, n) => { const h = t / n, go = (a, b, k) => a.map((y, i) => y + k * b[i]); for (let i = 0; i < n; i++) { const a = f(x), b = f(go(x, a, h / 2)), c = f(go(x, b, h / 2)), d = f(go(x, c, h)); x = x.map((y, j) => y + (h * (a[j] + 2 * b[j] + 2 * c[j] + d[j])) / 6); } return x; };
+  // A changed triangle has close meetings: the energy must stay the same through them.
+  { const a = knownDance('triangle', 0.01), z = danceRun(a, danceRound.triangle); assert.equal(z.length, 49); for (const x of z) { near(trioEnergy(x), trioEnergy(a), 1e-5); near(trioSpin(x), trioSpin(a), 1e-6); } }
+  // Both dances come back after a round, keep energy and turning, and in the eight each body takes the next place after a third.
+  for (const k of ['eight', 'triangle']) { const a = knownDance(k, 0), b = run(trioPull, a, danceRound[k], 4000); a.forEach((x, i) => near(b[i], x, 1e-4)); near(trioEnergy(b), trioEnergy(a)); near(trioSpin(b), trioSpin(a)); } near(trioSpin(knownDance('eight', 0)), 0); near(trioEnergy(knownDance('triangle', 0)), -1.5);
+  { const a = knownDance('eight', 0), b = run(trioPull, a, danceRound.eight / 3, 2000); for (const i of [0, 2, 4]) assert.ok([0, 2, 4].some((j) => j !== i && Math.hypot(b[i] - a[j], b[i + 1] - a[j + 1]) < 1e-4)); }
+  // With short steps the energy stays, also when bodies come close, and shorter steps give the same places.
+  { const x = [-1, 0, 1, 0, 0.5, 1.5, 0, -0.5, 0, 0.5, 0, 0], a = trioFly(x, 0.01, 8), b = trioFly(x, 0.005, 8), c = trioFly(x, 0.3, 8), e = trioEnergy(x), l = (z) => z[z.length - 1]; near(trioEnergy(l(a)), e, 1e-3); assert.ok(Math.abs(trioEnergy(l(c)) - e) > 1); l(a).slice(0, 6).forEach((v, i) => near(v, l(b)[i], 0.01)); }
+  // The points of rest, the constant of Jacobi, and the border of stability of the triangle.
+  for (const m of [0.012, 0.1]) { const h = 1e-5, g = (x, y) => [(framePotential(m, [x + h, y]) - framePotential(m, [x - h, y])) / (2 * h), (framePotential(m, [x, y + h]) - framePotential(m, [x, y - h])) / (2 * h)]; for (const z of [...eulerPoints(m).map((x) => [x, 0]), [0.5 - m, Math.sqrt(3) / 2]]) for (const d of g(...z)) near(d, 0, 1e-5); const p = frameDrop(m, [0.6, 0.6], 6); for (const [x, y, a, b] of p) near((a * a + b * b) / 2 + framePotential(m, [x, y]), framePotential(m, [0.6, 0.6]), 2e-3); }
+  // The map keeps areas, its mirror is its inverse, and crossings appear only after the first loop.
+  { const k = 1.5, z = [0.3, 0.7], [a, b] = tangleStep(k, z), [c, d] = tangleStep(k, [b, a]); near(c, z[1]); near(d, z[0]); for (const [n, c0] of [[6, 0], [7, 1], [9, 9]]) { const y = tangleCurve(k, n); assert.equal(crossings(y, y.map(([u, v]) => [v, u])), c0); assert.equal(crossings(y, y, true), 0); } }
+  near(gapStrength((Math.sqrt(5) - 1) / 2), 0.381966); near(gapStrength(0.4), 0); assert.ok(gapsRest(0.025) > 1 - 2.74 * 0.025); assert.ok(gapsRest(0.025) < 0.94);
+  // At rest at the second point nothing moves, and small errors grow with the exponent sqrt(1 + 2 sqrt 7).
+  for (const v of hillMotion([hillPoint, 0, 0, 0])) near(v, 0); { const l = Math.sqrt(1 + 2 * Math.sqrt(7)); near(l ** 4 - 2 * l * l - 27, 0); near(58.13 / l, 23.2, 0.1); }
+});
+
+test('Dirac equation: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // H has the square k² + m², and the two vectors belong to the frequencies 5 and −5.
+  for (const k of [0, 1.5, 4]) for (const u of [[1, 0], [0.5, -2]]) spinorApply(k, spinorApply(k, u)).forEach((v, i) => near(v, (k * k + spinorMass ** 2) * u[i])); for (const w of [5, -5]) { const u = spinorVector(w); near(Math.hypot(...u), 1); spinorApply(4, u).forEach((v, i) => near(v, w * u[i])); }
+  // The rule for two letters agrees with the real 4 × 4 matrices.
+  { const c = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], O = [0, 0], E = [1, 0], P = { 1: [[E, O], [O, E]], X: [[O, E], [E, O]], Y: [[O, [0, -1]], [[0, 1], O]], Z: [[E, O], [O, [-1, 0]]] }, big = (s) => [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => c(P[s[0]][i >> 1][j >> 1], P[s[1]][i & 1][j & 1]))), mul = (a, b) => a.map((r) => b[0].map((_, j) => r.reduce((t, v, l) => { const z = c(v, b[l][j]); return [t[0] + z[0], t[1] + z[1]]; }, O))), all = [...'1XYZ'].flatMap((a) => [...'1XYZ'].map((b) => a + b));
+    for (const a of all) { mul(big(a), big(a)).forEach((r, i) => r.forEach((v, j) => near(Math.hypot(v[0] - (i === j ? 1 : 0), v[1]), 0))); for (const b of all) { const s = lettersCommute(a, b) ? 1 : -1, y = mul(big(b), big(a)); mul(big(a), big(b)).forEach((r, i) => r.forEach((v, j) => near(Math.hypot(v[0] - s * y[i][j][0], v[1] - s * y[i][j][1]), 0))); } }
+    const F = ['XX', 'XY', 'XZ', 'Z1', 'Y1']; for (const a of F) for (const b of F) assert.equal(lettersCommute(a, b), a === b); let most = 0; const grow = (S, i) => { most = Math.max(most, S.length); for (let j = i; j < 16; j++) if (S.every((s) => !lettersCommute(s, all[j]))) grow([...S, all[j]], j + 1); }; grow([], 0); assert.equal(most, 5); }
+  // The current stays between −ρ and ρ, one wave alone has the speed k/ω, and the pair of levels for g = 2.
+  for (const w of [5, -5]) for (const b of [0, 0.75, 1.5]) for (let x = 0; x < 1.6; x += 0.1) { const [r, j] = spinorFlow(w, b, x); assert.ok(r > 0 && Math.abs(j) <= r + 1e-12); } { const [r, j] = spinorFlow(5, 1e6, 0.3); near(j / r, 0.8, 1e-5); }
+  near(seaEnergy(4), 5); for (const n of [0, 1, 4]) near(spinLevel(1.5, 2, 1, n + 1), spinLevel(1.5, 2, -1, n)); near(spinLevel(3, 2, 1, 0), 0);
+});
+
+test('General relativity: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The tide 1/10 sideways and 2/10 upwards for small distances and times, and the energy of a falling ball.
+  { const A = fallTo([0, 0]), S = fallTo([0.01, 0]), U = fallTo([0, 0.01]), i = 8, t = 0.2; near((S[i][0] / 0.01 - 1) / (t * t / 2), -0.1, 1e-3); near(((U[i][1] - A[i][1]) / 0.01 - 1) / (t * t / 2), 0.2, 2e-3); const [x, y, a, b] = A.at(-1); near((a * a + b * b) / 2 - 100 / Math.hypot(x, y + 10), -10, 1e-6); }
+  // Light away from the hole: r + 2 ln|r − 2| ·2 grows with s, and inside every ship ends at r = 0.
+  { const zs = holeVoyage(3, 1), F = (r) => r + 4 * Math.log(Math.abs(r - 2)); for (const [r, s] of zs) near(F(r) - F(3), s, 2e-3); for (const r of [0.5, 1, 1.75]) for (const p of [0, 0.5, 1]) assert.equal(holeVoyage(r, p).at(-1)[0], 0); near(holeVoyage(4, 0.75).at(-1)[0], 4); assert.equal(outwardLight(2), 0); }
+  // The limits of the angular speed are the zeros of h, and both are positive in the ergosphere.
+  for (const a of [0.3, 0.9]) for (const r of [2, 1.96, 3, 5]) { const b = holeSpins(a, r); for (const w of b) near(1 - 2 / r + (4 * a * w) / r - (r * r + a * a + (2 * a * a) / r) * w * w, 0, 1e-9); assert.ok(r < 2 ? b[0] > 0 : b[0] <= 1e-12); } assert.equal(holeSpins(0.9, 1.1), null);
+  // Known ages: 2/3 with matter alone, 0.964 for our universe, and the end of a universe with much matter.
+  near(worldHistory(1, 0).age, 2 / 3, 1e-3); near(worldHistory(0.3, 0.7).age, 0.9641, 1e-3); near(worldHistory(0, 0).age, 1, 2e-3); assert.equal(worldHistory(0, 1).age, Infinity); { const { age, end, zs } = worldHistory(2, 0); near(age + end, 2 * Math.PI, 5e-3); near(Math.max(...zs.map((z) => z[1])), 2, 1e-3); }
+  for (let m = 0; m <= 20; m++) for (let l = 0; l <= 10; l++) assert.equal(worldHistory(m / 10, l / 10).age === Infinity, m === 0 && l === 10, `${m} ${l}`); for (let m = 0; m <= 20; m++) assert.equal(worldHistory(m / 10, 0).end < Infinity, m > 10);
+  near(waveRing(0.3, 0.3).turn, 22.5); near(waveRing(0, 0.4).turn, 45); near(waveRing(0.3, 0.4).size, 0.25);
+});
+
+test('Optimal control: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-6) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // The car reaches the mark exactly if |x + 3v| ≤ 3, and from rest it can stop there only from |x| ≤ 2.
+  for (let x = -8; x <= 8; x++) for (let v = -4; v <= 4; v++) { assert.equal(carReach([x, v]) > 0, Math.abs(x + 3 * v) <= 3); if (!v) assert.equal(carReach([x, 0]) === 2, Math.abs(x) <= 2); } assert.deepEqual(driveCar([-2, 0], [1, 0, -1]).at(-1), [0, 0]);
+  // The formula for the cost of a path agrees with the integral.
+  for (const [e, b, s] of [[0.65, 0, 0], [0.3, 0.4, 4], [1, -0.5, 1]]) { let J = (s * e * e) / 2; const N = 4000; for (let i = 0; i < N; i++) { const t = (i + 0.5) / N, h = 1e-4; J += (pathBend(e, b, t) ** 2 + ((pathBend(e, b, t + h) - pathBend(e, b, t - h)) / (2 * h)) ** 2) / (2 * N); } near(J, pathToll(e, b, s), 1e-5); }
+  // Parking: the known times, and no start on a grid is faster than the bound for a rest at 0.
+  near(parkCar([-4, 0], 1, 2).stop, 0); near(parkCar([-4, 0], 1, 2).time, 4); near(parkCar([-0.5, -1], 1, 2).stop, 0); near(parkCar([-0.5, -1], 1, 2).time, 3); assert.equal(parkCar([0, 1], 1, 0).time, 1); assert.equal(parkCar([0, 1], -1, 0).stop, null);
+  // The best gain: no other one on a fine grid is cheaper, and the cost agrees with r·k.
+  for (const [r, k] of [[0.2, 5], [1, 3], [2.4, 2.5]]) { near(bestGain(r), k); near(gainBill(k, r), r * k); for (let q = 1.05; q < 9; q += 0.05) assert.ok(gainBill(q, r) >= gainBill(k, r) - 1e-12); }
+  // The road: the values from the end agree with all ways, and the greedy way costs 9.
+  { let low = Infinity; const walk = (c, r, s) => { if (c === 3) { low = Math.min(low, s); return; } for (const q of [r - 1, r, r + 1]) if (q >= 0 && q < 3) walk(c + 1, q, s + roadCells[c + 1][q]); }; for (let r = 0; r < 3; r++) walk(0, r, roadCells[0][r]); assert.equal(low, 7); assert.equal(Math.min(...[0, 1, 2].map((r) => roadCells[0][r] + roadRest(0, r))), 7); let r = 0, s = 1; for (let c = 1; c < 4; c++) { r = [r - 1, r, r + 1].filter((q) => q >= 0 && q < 3).sort((a, b) => roadCells[c][a] - roadCells[c][b])[0]; s += roadCells[c][r]; } assert.equal(s, 9); }
+  // The die: the chances add up to 1, and the best rules have the means 4.25 and 14/3.
+  { let two = 0, three = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) { near(diceChances(3, a, b).reduce((x, y) => x + y), 1); two = Math.max(two, diceMean(diceChances(2, a, b))); three = Math.max(three, diceMean(diceChances(3, a, b))); } near(two, 4.25); near(three, 14 / 3); near(diceMean(diceChances(3, 5, 4)), 14 / 3); }
+});
+
+test('Game theory: the numbers behind each figure', () => {
+const near = (x, y, e = 1e-9) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  // Every order of striking out ends in row 2 with column B, the only cell of best answers.
+  { const ends = new Set(), go = (G) => { const next = [...'123ABC'].filter((k) => !G.includes(k) && gameWorse(G, k)); if (!next.length) ends.add([...'123ABC'].filter((k) => !G.includes(k)).join('')); for (const k of next) go([...G, k]); }; go([]); assert.deepEqual([...ends], ['2B']); const best = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (gameTable.every((r) => r[j][0] <= gameTable[i][j][0]) && gameTable[i].every((c) => c[1] <= gameTable[i][j][1])) best.push([i, j]); assert.deepEqual(best, [[1, 1]]); }
+  // The equilibria of the three games on the grid of tenths.
+  { const find = (g) => { const out = []; for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) if (gameRegret(g, i / 10, j / 10).every((x) => x < 1e-9)) out.push([i, j]); return out; }; assert.deepEqual(find('date'), [[0, 0], [6, 4], [10, 10]]); assert.deepEqual(find('coins'), [[5, 5]]); assert.deepEqual(find('crime'), [[0, 0]]); near(gamePay(gameSquare.date[0], 0.6, 0.4), 1.2); near(gamePay(gameSquare.date[1], 0.6, 0.4), 1.2); }
+  // The penalty: the best floor and the best roof are 67.
+  { const xs = Array.from({ length: 1001 }, (_, i) => i / 1000); near(Math.max(...xs.map(kickFloor)), 67); near(Math.min(...xs.map(kickRoof)), 67); near(kickFloor(0.4), 67); near(kickRoof(0.3), 67); assert.equal(kickFloor(1), gameKick[0]); assert.equal(kickRoof(0), gameKick[1]); }
+  gameShapley(gameGroups.band).forEach((x, i) => near(x, [5, 4, 3][i])); gameShapley(gameGroups.gloves).forEach((x, i) => near(x, [2, 2, 8][i])); gameShapley(gameGroups.vote).forEach((x) => near(x, 4));
+  // Which splits in whole coins no group wants to leave: several, one and none.
+  { const core = (g) => { let n = 0; const v = gameGroups[g]; for (let a = 0; a <= 12; a++) for (let b = 0; a + b <= 12; b++) { const c = 12 - a - b; if ([a, b, c, a + b, a + c, b + c].every((x, i) => x >= v[i])) n++; } return n; }; assert.ok(core('band') > 3); assert.equal(core('gloves'), 1); assert.equal(core('vote'), 0); }
+  for (let b = 0; b <= 10; b++) for (let r = 0; r <= 10; r++) assert.ok(bidGain('second', b, r) <= bidGain('second', 6, r)); assert.equal(bidGain('own', 4, 3), 2);
 });
 
 test('partial differential equations: 1 − erf, the spread of a warm interval, characteristic slopes', () => {

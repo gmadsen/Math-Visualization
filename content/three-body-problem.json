@@ -1,42 +1,41 @@
 {
   "topic": "three-body-problem",
   "title": "The three-body problem",
-  "hero": "<section class=\"hero\">\n  <h1>The three-body problem</h1>\n  <p class=\"sub\">Three masses, gravity, and the ten classical integrals — and the surprise that what's left is enough to invent dynamical systems, KAM theory, and modern celestial mechanics.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>The three-body problem</h1>\n  <p class=\"sub\">Two bodies that pull each other move on simple curves. Three bodies do not. On this page we look for the motions that we can still understand: a few exact dances, five places of rest, and an order that survives. And we see where a motion without any chance cannot be predicted.</p>\n</section>",
   "sections": [
     {
       "id": "newton-eq",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"newton-eq\">\n<h2>1. Newton's equations and conserved quantities</h2>\n\n<p>Three point masses $m_1,m_2,m_3$ at positions $r_1,r_2,r_3\\in\\mathbb{R}^3$, interacting only by gravity, satisfy\n$$\\ddot r_i \\;=\\; G\\sum_{j\\ne i} m_j\\,\\frac{r_j - r_i}{|r_j-r_i|^3}\\,, \\qquad i=1,2,3.$$\nSix second-order ODEs in three dimensions: $18$-dimensional phase space. Newton (1687) wrote down the equations; the next two centuries were a search for explicit solutions, and the next century after that was a forced retreat from that search.</p>\n\n<p>The system is Hamiltonian with $H = \\sum_i \\tfrac{|p_i|^2}{2m_i} - G\\sum_{i&lt;j}\\frac{m_im_j}{|r_i-r_j|}$, so it carries the ten classical integrals: total energy $E$, total linear momentum $P$ (3 components), centre of mass $R(t) = R_0 + Pt/M$ (3 components), and total angular momentum $L$ (3 components). After Galilean reduction the effective phase space is $8$-dimensional; in the planar problem it reduces to $4$. Bruns (1887) proved <em>no further algebraic integrals exist</em> — there is no closed-form solution.</p>\n\n"
+          "html": "<section id=\"newton-eq\">\n<h2>1. Three bodies that pull each other</h2>\n<p>For two bodies the problem is solved: each one moves on an ellipse, a parabola or a hyperbola, and we have a formula. Now we add a third body. The law is the same. Each body is pulled towards the two others, and the pull goes down with the square of the distance:\n<p style=\"text-align:center\">$\\displaystyle \\ddot r_i=\\sum_{j\\ne i}m_j\\,\\frac{r_j-r_i}{|r_j-r_i|^3},\\qquad i=1,2,3.$</p>\nHere $r_i$ is the place of the body $i$ and $m_i$ its mass, and the constant of gravity is $1$. So what do we get?</p>\n<p>We let a computer follow the motion in small steps. If $r$ is the smallest distance between two of the bodies, the next step takes the time $c\\,r^{3/2}$. So the steps are shorter when two bodies come close. The number $c$ can be chosen. All three masses are $1$. The blue and the green body start on a common circle, and the yellow one starts at rest. The dashed paths belong to a second run, in which the third body starts $0.001$ further to the right.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "three-body-nbody-simulator",
+          "slug": "gravity-planes",
           "params": {
-            "widgetId": "w-tbp-sim",
-            "title": "Two-body & three-body simulator",
-            "hint": "orbit traces; conservation readout",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"tbp-sim-preset-2body\" class=\"active\">2-body Kepler</button>\n    <button id=\"tbp-sim-preset-equilateral\">Lagrange equilateral</button>\n    <button id=\"tbp-sim-preset-eight\">figure-eight</button>\n    <button id=\"tbp-sim-preset-chaotic\">generic 3-body</button>\n  </div>\n  <div class=\"row\">\n    <button id=\"tbp-sim-toggle\">pause</button>\n    <button id=\"tbp-sim-reset\">reset</button>\n    <label>speed <input id=\"tbp-sim-speed\" type=\"range\" min=\"1\" max=\"20\" value=\"6\"></label>\n  </div>\n  <svg id=\"tbp-sim\" viewBox=\"-260 -180 520 360\" width=\"100%\" style=\"max-width:680px;background:var(--inset);border:1px solid var(--line);border-radius:6px\" aria-label=\"Two- and three-body gravitational orbit simulation\"></svg>\n  <div class=\"readout\" id=\"tbp-sim-readout\">init…</div>\n  <p class=\"small\">Energy $E$, angular momentum $L_z$, and centre of mass $R$ are conserved exactly by the equations; the readout tracks how well the leapfrog integrator preserves them. The figure-eight initial conditions (Chenciner–Montgomery) are <code>r₁=(0.97,−0.243)</code>, <code>r₃=−r₁</code>, <code>r₂=0</code>, with velocities $\\dot r_2 = -2\\dot r_1 = -2\\dot r_3 = (-0.93, 0.864)/2$ and $G=m_i=1$.</p>",
-            "sectionComment": "Widget 1: N-body simulator",
-            "bodyScript": "  const svg = document.getElementById(\"tbp-sim\");\n  const readout = document.getElementById(\"tbp-sim-readout\");\n  if(!svg) return;\n  const colors = [\"var(--yellow)\",\"var(--cyan)\",\"var(--pink)\"];\n  let bodies = [];\n  let trails = [];\n  let running = true;\n  let speed = 6;\n  const G = 1.0;\n\n  const PRESETS = {\n    \"2body\": () => {\n      const v = Math.sqrt(G*1.0/1.5);\n      return [\n        {m:1.0, x:-0.5, y:0, vx:0, vy:-v*0.5},\n        {m:1.0, x: 1.0, y:0, vx:0, vy: v*0.5},\n        {m:0.0, x:0,    y:0, vx:0, vy:0}\n      ];\n    },\n    \"equilateral\": () => {\n      const a = 1.5;\n      const r = a/Math.sqrt(3);\n      const omega = Math.sqrt(G*3/(a*a*a));\n      const pts = [\n        {x:r*Math.cos(Math.PI/2), y:r*Math.sin(Math.PI/2)},\n        {x:r*Math.cos(Math.PI/2 + 2*Math.PI/3), y:r*Math.sin(Math.PI/2 + 2*Math.PI/3)},\n        {x:r*Math.cos(Math.PI/2 + 4*Math.PI/3), y:r*Math.sin(Math.PI/2 + 4*Math.PI/3)}\n      ];\n      return pts.map(p=>({m:1.0, x:p.x, y:p.y, vx:-omega*p.y, vy:omega*p.x}));\n    },\n    \"eight\": () => {\n      const x1=0.97000436, y1=-0.24308753;\n      const vx=0.93240737/2, vy=0.86473146/2;\n      return [\n        {m:1.0, x: x1, y: y1, vx: vx, vy: vy},\n        {m:1.0, x:-x1, y:-y1, vx: vx, vy: vy},\n        {m:1.0, x: 0,  y: 0,  vx:-2*vx, vy:-2*vy}\n      ];\n    },\n    \"chaotic\": () => [\n      {m:1.0, x:-1.0, y: 0.2, vx: 0.1,  vy: 0.5},\n      {m:1.0, x: 1.0, y: 0.0, vx: 0.0,  vy:-0.5},\n      {m:1.0, x: 0.0, y:-0.6, vx:-0.2,  vy: 0.1}\n    ]\n  };\n\n  let currentPreset = \"2body\";\n  function reset(){\n    bodies = PRESETS[currentPreset]().map(b => Object.assign({}, b));\n    trails = bodies.map(()=>[]);\n    initialEnergy = totalEnergy();\n    initialL = totalL();\n  }\n\n  function totalEnergy(){\n    let K=0, U=0;\n    for(let i=0;i<bodies.length;i++){\n      K += 0.5*bodies[i].m*(bodies[i].vx*bodies[i].vx + bodies[i].vy*bodies[i].vy);\n      for(let j=i+1;j<bodies.length;j++){\n        const dx = bodies[i].x-bodies[j].x, dy = bodies[i].y-bodies[j].y;\n        const r = Math.hypot(dx,dy);\n        if(r>1e-6 && bodies[i].m>0 && bodies[j].m>0) U -= G*bodies[i].m*bodies[j].m/r;\n      }\n    }\n    return K+U;\n  }\n  function totalL(){\n    let L=0;\n    for(const b of bodies) L += b.m*(b.x*b.vy - b.y*b.vx);\n    return L;\n  }\n\n  function accel(i){\n    let ax=0, ay=0;\n    for(let j=0;j<bodies.length;j++){\n      if(j===i) continue;\n      const dx = bodies[j].x-bodies[i].x, dy = bodies[j].y-bodies[i].y;\n      const r2 = dx*dx+dy*dy;\n      if(r2 < 0.0025) continue;\n      const r3 = r2*Math.sqrt(r2);\n      ax += G*bodies[j].m*dx/r3;\n      ay += G*bodies[j].m*dy/r3;\n    }\n    return [ax,ay];\n  }\n\n  function step(dt){\n    const ax = bodies.map((_,i)=>accel(i));\n    for(let i=0;i<bodies.length;i++){\n      bodies[i].x += bodies[i].vx*dt + 0.5*ax[i][0]*dt*dt;\n      bodies[i].y += bodies[i].vy*dt + 0.5*ax[i][1]*dt*dt;\n    }\n    const ax2 = bodies.map((_,i)=>accel(i));\n    for(let i=0;i<bodies.length;i++){\n      bodies[i].vx += 0.5*(ax[i][0]+ax2[i][0])*dt;\n      bodies[i].vy += 0.5*(ax[i][1]+ax2[i][1])*dt;\n    }\n  }\n\n  let initialEnergy=0, initialL=0;\n  reset();\n\n  const SCALE = 80;\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    for(let i=0;i<bodies.length;i++){\n      if(bodies[i].m<=0) continue;\n      if(trails[i].length>2){\n        let d = `M${trails[i][0][0]} ${trails[i][0][1]}`;\n        for(let k=1;k<trails[i].length;k++) d += ` L${trails[i][k][0]} ${trails[i][k][1]}`;\n        const p = SVG(\"path\",{d, fill:\"none\", stroke:colors[i], \"stroke-width\":1, \"stroke-opacity\":0.6});\n        svg.appendChild(p);\n      }\n    }\n    for(let i=0;i<bodies.length;i++){\n      if(bodies[i].m<=0) continue;\n      const r = 4 + 2*Math.log(1+bodies[i].m);\n      svg.appendChild(SVG(\"circle\",{cx:bodies[i].x*SCALE, cy:-bodies[i].y*SCALE, r, fill:colors[i], stroke:\"var(--ink)\",\"stroke-width\":0.8}));\n    }\n    const E = totalEnergy(), L = totalL();\n    const dE = initialEnergy === 0 ? 0 : (E-initialEnergy)/Math.abs(initialEnergy);\n    const dL = initialL === 0 ? 0 : (L-initialL)/Math.abs(initialL);\n    readout.textContent = `preset=${currentPreset}  E=${E.toFixed(4)} (ΔE/E=${dE.toExponential(1)})  L_z=${L.toFixed(4)} (ΔL/L=${dL.toExponential(1)})`;\n  }\n\n  let last = performance.now();\n  function loop(now){\n    const dtReal = Math.min(0.04, (now-last)/1000);\n    last = now;\n    if(running){\n      const dt = 0.002;\n      const steps = Math.floor(speed*dtReal/dt);\n      for(let s=0;s<steps;s++){\n        step(dt);\n        for(let i=0;i<bodies.length;i++){\n          if(bodies[i].m>0) trails[i].push([bodies[i].x*SCALE, -bodies[i].y*SCALE]);\n          if(trails[i].length>1200) trails[i].shift();\n        }\n      }\n    }\n    draw();\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n\n  document.getElementById(\"tbp-sim-toggle\").addEventListener(\"click\", e=>{\n    running = !running;\n    e.target.textContent = running ? \"pause\" : \"resume\";\n  });\n  document.getElementById(\"tbp-sim-reset\").addEventListener(\"click\", reset);\n  document.getElementById(\"tbp-sim-speed\").addEventListener(\"input\", e=>{ speed = +e.target.value; });\n  [\"2body\",\"equilateral\",\"eight\",\"chaotic\"].forEach(k=>{\n    document.getElementById(\"tbp-sim-preset-\"+k).addEventListener(\"click\", e=>{\n      currentPreset = k;\n      [...document.querySelectorAll(\"[id^=tbp-sim-preset-]\")].forEach(b=>b.classList.remove(\"active\"));\n      e.target.classList.add(\"active\");\n      reset();\n    });\n  });"
+            "widgetId": "w-tb-trio",
+            "title": "Three equal bodies",
+            "hint": "drag the yellow start, choose $c$ and the time",
+            "figure": "trio",
+            "controls": "<div class=\"row\" id=\"tr-h\" role=\"group\" aria-label=\"The number c for the length of the steps\"><span class=\"small\">$c=$</span><button type=\"button\" data-v=\"0.3\">$0.3$</button><button type=\"button\" data-v=\"0.1\">$0.1$</button><button type=\"button\" data-v=\"0.01\">$0.01$</button></div><div class=\"row\"><label for=\"tr-t\">time</label><input id=\"tr-t\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"8\" aria-label=\"The time, in halves\"><span id=\"tr-t-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-tbp-sim"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> In this motion the following quantities are constant: the energy $E=\\sum_i\\frac12m_i|\\dot r_i|^2-\\sum_{i\\lt j}\\frac{m_im_j}{|r_i-r_j|}$, the momentum $P=\\sum_im_i\\dot r_i$ and the angular momentum $L=\\sum_im_i\\,r_i\\times\\dot r_i$. The centre $\\frac1M\\sum_im_ir_i$, with $M=m_1+m_2+m_3$, moves on a straight line with constant speed.</div>\n<p><strong>Proof.</strong> The force of $j$ on $i$ is the opposite of the force of $i$ on $j$. So all forces cancel in $\\dot P$, and the centre has the constant velocity $\\frac PM$. In $\\dot L$ the pair $i,j$ gives $(r_i-r_j)\\times F$, and the force $F$ has the direction of $r_i-r_j$. So this is $0$. The forces come from the potential energy $V=-\\sum\\frac{m_im_j}{|r_i-r_j|}$, that is $m_i\\ddot r_i=-\\frac{\\partial V}{\\partial r_i}$. Therefore $\\dot E=\\sum_i\\dot r_i\\cdot\\bigl(m_i\\ddot r_i+\\frac{\\partial V}{\\partial r_i}\\bigr)=0$. $\\square$</p>\n<p>In space these are ten numbers: one for the energy, three each for the momentum and the angular momentum, and three for the start of the centre. For two bodies they are enough to find the motion. For three bodies they are not. Can we find more? Bruns proved in 1887 that there are no others that are algebraic in the places and velocities. In 1912 Sundman did find a series that gives the solution for all times, if $L\\ne0$. But it converges so slowly that nobody can use it.</p>\n<p>So we need other questions. Which special motions can we find exactly? Which motions stay in order for a long time? And why are the others so hard to predict?</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#orbits\">Orbits, flows, and vector fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./three-body-problem.html#special\">The three-body problem</a> · Lagrange, Euler, and the figure-eight</div>\n    <div><a href=\"./three-body-problem.html#restricted\">The three-body problem</a> · Restricted three-body problem &amp; Lagrange points</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -45,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#orbits\">Orbits, flows, and vector fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./three-body-problem.html#restricted\">The three-body problem</a> · A small body and the points of Lagrange</div>\n    <div><a href=\"./three-body-problem.html#special\">The three-body problem</a> · Triangle, line and eight</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -54,59 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"restricted\">\n<h2>2. Restricted three-body & Lagrange points</h2>\n\n<p>Drop the third mass to zero. The two primaries $m_1,m_2$ now decouple — they trace a Keplerian ellipse — and the test particle obeys</p>\n$$\\ddot r \\;=\\; -G\\,\\frac{m_1(r-r_1(t))}{|r-r_1(t)|^3} \\;-\\; G\\,\\frac{m_2(r-r_2(t))}{|r-r_2(t)|^3}.$$\n<p>In the <em>circular restricted</em> case, the primaries orbit at fixed separation; passing to a frame co-rotating at angular velocity $\\Omega$ pins them at constant positions and gives a time-independent <em>effective potential</em></p>\n$$U_{\\mathrm{eff}}(x,y) \\;=\\; -\\tfrac{1}{2}\\Omega^2(x^2+y^2) \\;-\\; \\frac{Gm_1}{r_1} \\;-\\; \\frac{Gm_2}{r_2}.$$\n<p>Critical points $\\nabla U_{\\mathrm{eff}} = 0$ are equilibria of the full rotating-frame dynamics (the Coriolis force vanishes at zero velocity). They form Lagrange's five points: three collinear $L_1, L_2, L_3$ on the $m_1$–$m_2$ axis (saddles for every mass ratio), and two equilateral $L_4, L_5$ at the apexes of equilateral triangles on the two sides of that axis.</p>\n\n<p class=\"note\">Routh (1875): $L_4$ and $L_5$ are linearly stable (centres) when $\\frac{m_1}{m_2} > \\frac{25 + 3\\sqrt{69}}{2} \\approx 24.96$. The Sun–Jupiter ratio is $\\approx 1047$, so the equilateral wells trap the Trojans. Earth–Moon is $\\approx 81$, also stable; Sun–Earth is $\\approx 333{,}000$, comfortably so.</p>\n\n"
+          "html": "<section id=\"restricted\">\n<h2>2. A small body near two large ones</h2>\n<p>A spacecraft does not move the earth or the moon. So let the third body be so small that it does not pull the others. The two large bodies move on circles round their centre. We choose the units so that their masses are $1-m$ and $m$, their distance is $1$ and their angular speed is $1$.</p>\n<p>We look at everything from a turning frame, in which the two large bodies rest at $(-m,0)$ and $(1-m,0)$. In this frame two more forces appear. The centrifugal force pushes outwards. The force of Coriolis acts only on moving bodies and is always at a right angle to the velocity. We put the first one into a potential\n<p style=\"text-align:center\">$\\displaystyle U(x,y)=-\\frac{x^2+y^2}2-\\frac{1-m}{\\varrho_1}-\\frac m{\\varrho_2},$</p>\nwhere $\\varrho_1$ and $\\varrho_2$ are the distances from the two large bodies. In the figure the small body starts at rest. In the shaded region $U$ is greater than at its start. Five crosses mark the points at which both derivatives of $U$ are $0$. The point $L_1$ lies between the two large bodies, and we call it the gate between them. Where can the small body go?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "three-body-lagrange-points",
+          "slug": "gravity-planes",
           "params": {
-            "widgetId": "w-tbp-l",
-            "title": "Effective potential & Lagrange points",
-            "hint": "drag the slider; watch $L_1$–$L_5$ slide",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>mass ratio $\\mu = m_2/(m_1+m_2)$ <input id=\"tbp-l-mu\" type=\"range\" min=\"0.001\" max=\"0.5\" step=\"0.001\" value=\"0.1\"></label>\n    <span id=\"tbp-l-mu-readout\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label><input type=\"checkbox\" id=\"tbp-l-contours\" checked> show equipotential contours</label>\n    <label><input type=\"checkbox\" id=\"tbp-l-zvc\"> highlight $C =$ const Hill region</label>\n  </div>\n  <svg id=\"tbp-l\" viewBox=\"-200 -150 400 300\" width=\"100%\" style=\"max-width:680px;background:var(--inset);border:1px solid var(--line);border-radius:6px\" aria-label=\"Lagrange points of the restricted three-body problem\"></svg>\n  <div class=\"readout\" id=\"tbp-l-readout\"></div>",
-            "sectionComment": "Widget 2: Lagrange points",
-            "bodyScript": "  const svg = document.getElementById(\"tbp-l\");\n  const readout = document.getElementById(\"tbp-l-readout\");\n  const slider = document.getElementById(\"tbp-l-mu\");\n  const muRO = document.getElementById(\"tbp-l-mu-readout\");\n  const cbContours = document.getElementById(\"tbp-l-contours\");\n  const cbZVC = document.getElementById(\"tbp-l-zvc\");\n  if(!svg) return;\n  const SCALE = 110;\n\n  function lagrange(mu){\n    function bisect(f, a, b){\n      let fa=f(a), fb=f(b);\n      for(let k=0;k<60 && Math.abs(b-a)>1e-7;k++){\n        const m=(a+b)/2, fm=f(m);\n        if(fa*fm<=0){ b=m; fb=fm; } else { a=m; fa=fm; }\n      }\n      return (a+b)/2;\n    }\n    const dU = x => x - (1-mu)*(x+mu)/Math.pow(Math.abs(x+mu),3) - mu*(x-1+mu)/Math.pow(Math.abs(x-1+mu),3);\n    const L1 = bisect(dU, -mu+1e-3, 1-mu-1e-3);\n    const L2 = bisect(dU, 1-mu+1e-3, 2);\n    const L3 = bisect(dU, -2, -mu-1e-3);\n    const L4 = {x: 0.5 - mu, y: Math.sqrt(3)/2};\n    const L5 = {x: 0.5 - mu, y: -Math.sqrt(3)/2};\n    return {\n      L1:{x:L1,y:0}, L2:{x:L2,y:0}, L3:{x:L3,y:0}, L4, L5,\n      m1:{x:-mu,y:0}, m2:{x:1-mu,y:0}\n    };\n  }\n\n  function Ueff(x,y,mu){\n    const r1 = Math.hypot(x+mu, y);\n    const r2 = Math.hypot(x-1+mu, y);\n    return -0.5*(x*x+y*y) - (1-mu)/Math.max(r1,1e-3) - mu/Math.max(r2,1e-3);\n  }\n\n  function draw(){\n    const mu = +slider.value;\n    muRO.textContent = `μ=${mu.toFixed(3)}; mass ratio m₁/m₂=${((1-mu)/mu).toFixed(2)}; Routh threshold = 24.96 ⇒ L₄,₅ ${(1-mu)/mu>24.96?\"stable\":\"unstable\"}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n\n    if(cbContours.checked){\n      const NX=120, NY=80;\n      const xmin=-1.6, xmax=1.6, ymin=-1.1, ymax=1.1;\n      const grid = [];\n      for(let j=0;j<NY;j++){\n        const row=[];\n        for(let i=0;i<NX;i++){\n          const x = xmin + i*(xmax-xmin)/(NX-1);\n          const y = ymin + j*(ymax-ymin)/(NY-1);\n          row.push(Math.max(-3.5, Math.min(-1.5, Ueff(x,y,mu))));\n        }\n        grid.push(row);\n      }\n      const levels = [-3.2,-3.0,-2.8,-2.6,-2.4,-2.2,-2.0,-1.85,-1.7,-1.6];\n      for(const L of levels){\n        let pathD = \"\";\n        for(let j=0;j<NY-1;j++){\n          for(let i=0;i<NX-1;i++){\n            const v00=grid[j][i], v10=grid[j][i+1], v01=grid[j+1][i], v11=grid[j+1][i+1];\n            const x0=xmin+i*(xmax-xmin)/(NX-1), x1=xmin+(i+1)*(xmax-xmin)/(NX-1);\n            const y0=ymin+j*(ymax-ymin)/(NY-1), y1=ymin+(j+1)*(ymax-ymin)/(NY-1);\n            const above = [v00>L, v10>L, v11>L, v01>L];\n            const idx = (above[0]?1:0)|(above[1]?2:0)|(above[2]?4:0)|(above[3]?8:0);\n            if(idx===0||idx===15) continue;\n            const lerp = (a,b,va,vb)=>{ const t=(L-va)/(vb-va); return [a+(b-a)*t]; };\n            const ts = (va,vb)=>(L-va)/(vb-va);\n            const e = [\n              [x0+ts(v00,v10)*(x1-x0), y0],\n              [x1, y0+ts(v10,v11)*(y1-y0)],\n              [x0+ts(v01,v11)*(x1-x0), y1],\n              [x0, y0+ts(v00,v01)*(y1-y0)]\n            ];\n            const cases = {1:[3,0],2:[0,1],3:[3,1],4:[1,2],5:[3,2,0,1],6:[0,2],7:[3,2],\n                           8:[2,3],9:[2,0],10:[2,3,0,1],11:[2,1],12:[1,3],13:[1,0],14:[0,3]};\n            const segs = cases[idx]||[];\n            for(let s=0;s<segs.length;s+=2){\n              const A = e[segs[s]], B = e[segs[s+1]];\n              pathD += `M${A[0]*SCALE} ${-A[1]*SCALE} L${B[0]*SCALE} ${-B[1]*SCALE} `;\n            }\n          }\n        }\n        if(pathD) svg.appendChild(SVG(\"path\",{d:pathD, fill:\"none\", stroke:\"var(--mute)\",\"stroke-width\":0.5,\"stroke-opacity\":0.5}));\n      }\n    }\n\n    const pts = lagrange(mu);\n    if(cbZVC.checked){\n      const Cstar = -1.55;\n      const NX=120, NY=80;\n      const xmin=-1.6, xmax=1.6, ymin=-1.1, ymax=1.1;\n      let pathD = \"\";\n      for(let j=0;j<NY;j++){\n        for(let i=0;i<NX;i++){\n          const x = xmin + i*(xmax-xmin)/(NX-1);\n          const y = ymin + j*(ymax-ymin)/(NY-1);\n          if(Ueff(x,y,mu) > Cstar){\n            pathD += `M${x*SCALE} ${-y*SCALE} l1 0 `;\n          }\n        }\n      }\n      if(pathD) svg.appendChild(SVG(\"path\",{d:pathD, fill:\"none\", stroke:\"var(--pink)\",\"stroke-width\":1.2,\"stroke-opacity\":0.18}));\n    }\n\n    svg.appendChild(SVG(\"circle\",{cx:pts.m1.x*SCALE, cy:-pts.m1.y*SCALE, r:8, fill:\"var(--yellow)\"}));\n    svg.appendChild(SVG(\"circle\",{cx:pts.m2.x*SCALE, cy:-pts.m2.y*SCALE, r:5, fill:\"var(--cyan)\"}));\n    const t1 = SVG(\"text\",{x:pts.m1.x*SCALE-12, y:-pts.m1.y*SCALE-12, \"font-size\":11, fill:\"var(--mute)\"}); t1.textContent = \"m₁\"; svg.appendChild(t1);\n    const t2 = SVG(\"text\",{x:pts.m2.x*SCALE+8, y:-pts.m2.y*SCALE-8, \"font-size\":11, fill:\"var(--mute)\"}); t2.textContent = \"m₂\"; svg.appendChild(t2);\n\n    [[\"L1\",pts.L1,\"var(--pink)\"],[\"L2\",pts.L2,\"var(--pink)\"],[\"L3\",pts.L3,\"var(--pink)\"],\n     [\"L4\",pts.L4,\"var(--green)\"],[\"L5\",pts.L5,\"var(--green)\"]].forEach(([name,p,col])=>{\n       svg.appendChild(SVG(\"circle\",{cx:p.x*SCALE, cy:-p.y*SCALE, r:5, fill:col, stroke:\"var(--ink)\",\"stroke-width\":1}));\n       const tx = SVG(\"text\",{x:p.x*SCALE+8, y:-p.y*SCALE+4,\"font-size\":11,fill:col,\"font-weight\":600});\n       tx.textContent = name; svg.appendChild(tx);\n    });\n\n    readout.textContent = `L₁=(${pts.L1.x.toFixed(3)},0)  L₂=(${pts.L2.x.toFixed(3)},0)  L₃=(${pts.L3.x.toFixed(3)},0)  L₄=(${pts.L4.x.toFixed(3)},${pts.L4.y.toFixed(3)})  L₅=(${pts.L5.x.toFixed(3)},${pts.L5.y.toFixed(3)})`;\n  }\n  slider.addEventListener(\"input\", draw);\n  cbContours.addEventListener(\"change\", draw);\n  cbZVC.addEventListener(\"change\", draw);\n  draw();"
+            "widgetId": "w-tb-frame",
+            "title": "A small body in the turning frame",
+            "hint": "choose the masses and drag the start",
+            "figure": "frame",
+            "controls": "<div class=\"row\" id=\"fr-m\" role=\"group\" aria-label=\"The mass of the smaller body\"><span class=\"small\">$m=$</span><button type=\"button\" data-v=\"0.012\">$0.012$ (moon)</button><button type=\"button\" data-v=\"0.1\">$0.1$</button></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-tbp-l"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Jacobi)<strong>.</strong> In the turning frame the number $\\frac12v^2+U$ is constant along the path of the small body, where $v$ is its speed.</div>\n<p><strong>Proof.</strong> The equations are $\\ddot x-2\\dot y=-\\frac{\\partial U}{\\partial x}$ and $\\ddot y+2\\dot x=-\\frac{\\partial U}{\\partial y}$. We multiply the first by $\\dot x$ and the second by $\\dot y$ and add. The terms $-2\\dot x\\dot y$ and $2\\dot x\\dot y$ cancel. The rest says that $\\frac{d}{dt}\\bigl(\\frac12v^2+U\\bigr)=0$. $\\square$</p>\n<p>So for a start at rest, the potential there shows at once which places the body can never reach.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Euler 1767, Lagrange 1772)<strong>.</strong> There are exactly five points at which a small body can rest in the turning frame: $L_1,L_2,L_3$ on the line of the two large bodies, and $L_4,L_5$, which form triangles with equal sides with them.</div>\n<p><strong>Proof.</strong> We need both derivatives of $U$ to be $0$:\n<p style=\"text-align:center\">$\\displaystyle x=\\frac{(1-m)(x+m)}{\\varrho_1^3}+\\frac{m(x-1+m)}{\\varrho_2^3},\\qquad y=y\\,\\Bigl(\\frac{1-m}{\\varrho_1^3}+\\frac m{\\varrho_2^3}\\Bigr).$</p>\nFirst let $y\\ne0$. Then the bracket is $1$. We put this into the first equation, and $x$ drops out. What is left is $(1-m)m\\bigl(\\frac1{\\varrho_1^3}-\\frac1{\\varrho_2^3}\\bigr)=0$. So $\\varrho_1=\\varrho_2$, and because the bracket is $1$ both are $1$. Now let $y=0$. The two bodies cut the line into three parts. On each part $U$ goes to $-\\infty$ at both ends, and\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\partial^2U}{\\partial x^2}=-1-\\frac{2(1-m)}{\\varrho_1^3}-\\frac{2m}{\\varrho_2^3}\\lt0.$</p>\nSo on each part there is exactly one point with the derivative $0$. $\\square$</p>\n<p>Are these points stable? The points on the line are not. At $L_4$ and $L_5$ the potential has a top, so one would think that a body falls away. But when it moves, the force of Coriolis bends its path. For small distances we may replace the equations by linear ones. The motion then has the form $e^{\\lambda t}$ with\n<p style=\"text-align:center\">$\\displaystyle \\lambda^4+\\lambda^2+\\tfrac{27}4m(1-m)=0.$</p>\nAll $\\lambda$ are imaginary and different, so that nothing grows, exactly if $m(1-m)\\lt\\frac1{27}$. This means $m\\lt0.0385$ (Gascheau 1843, Routh 1875). The moon has $m=0.012$ and Jupiter, together with the sun, $m=0.00095$. Near the points $L_4$ and $L_5$ of Jupiter astronomers have found more than ten thousand small bodies, the <strong>Trojans</strong>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n  <p>The landscape above is a map; now throw something into it. Below, the two primaries sit pinned in the rotating frame at the Earth&ndash;Moon-like ratio $\\mu = 0.012$ (in units with $G(m_1{+}m_2) = 1$, $\\Omega = 1$, separation $1$). <strong>Press</strong> anywhere to place a massless test particle, <strong>drag</strong> to stretch its rotating-frame velocity arrow, <strong>release</strong> to launch: the trajectory integrates $\\ddot x = 2\\dot y - \\partial_x U_{\\mathrm{eff}}$, $\\ddot y = -2\\dot x - \\partial_y U_{\\mathrm{eff}}$ &mdash; gravity and centrifugal in the gradient, Coriolis in the velocity terms. The readout reports the <em>Jacobi constant</em> $C = -2U_{\\mathrm{eff}} - v^2$, the lone conserved quantity the rotating frame retains. Two experiments to run: release a particle <em>at rest</em> near $L_4$ and watch it stay &mdash; a tadpole orbit, stable because $\\mu = 0.012$ sits below Routh's threshold (in the ratio form of the note above, $m_1/m_2 \\approx 82 > 24.96$) even though $L_4$ is a <em>maximum</em> of $U_{\\mathrm{eff}}$ (Coriolis bends the falling particle into a loop before it can leave). Then launch at rest near $L_1$ and watch it fall through the gateway toward one primary or the other.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "three-body-launcher",
-          "params": {
-            "widgetId": "w-tbp-launch",
-            "svgId": "tbp-launch-svg",
-            "outputId": "tbp-launch-out",
-            "title": "Place and launch — the restricted problem under your hand",
-            "hint": "press to place, drag to aim, release to launch; ✕ clears, ↺ re-seeds the L4 tadpole; older launches fade to grey. Try: rest near L4 (stays), rest near L1 (falls through)",
-            "svgTitle": "Rotating frame of the planar circular restricted three-body problem with both primaries, the five Lagrange points, and click-drag-release launching of test-particle trajectories"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tbp-launch"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#fixed\">dynamical-systems — Fixed points and linearization</a> — the same Hartman–Grobman analysis classifies the Lagrange points as saddles vs centres.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./three-body-problem.html#poincare\">The three-body problem</a> · Poincaré's tangle — the birth of chaos</div>\n    <div><a href=\"./three-body-problem.html#applications\">The three-body problem</a> · Spacecraft trajectories and Trojan asteroids</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -115,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#fixed\">dynamical-systems — Fixed points and linearization</a> — the linear part at a fixed point decides whether $L_1$ to $L_3$ are saddles.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./three-body-problem.html#applications\">The three-body problem</a> · Craft and Trojans</div>\n    <div><a href=\"./three-body-problem.html#poincare\">The three-body problem</a> · The tangle of Poincaré</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -124,27 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"special\">\n<h2>3. Lagrange, Euler, and the figure-eight</h2>\n\n<p>The full three-body problem, away from the restricted limit, admits only a thin family of explicit solutions. Three classes of <em>relative equilibria</em> — solutions that look stationary in some rotating frame — were known before 1900:</p>\n\n<ul>\n  <li><strong>Lagrange (1772) — equilateral.</strong> Place the three masses at the vertices of an equilateral triangle with side $a$. Choose velocities so the triangle rigidly rotates about the common centre of mass. The configuration stays equilateral forever; in the planar case it can also expand and contract along a Keplerian similarity (homographic motions).</li>\n  <li><strong>Euler (1767) — collinear.</strong> Three masses on a rotating line, with separations in fixed ratios determined by a quintic in $m_1,m_2,m_3$. Three orderings of masses give three Euler families.</li>\n  <li><strong>Chenciner–Montgomery (2000) — figure-eight.</strong> For three <em>equal</em> masses, there exists a planar orbit on which all three bodies trace a single curve in the shape of a lemniscate, chasing each other with equal time-spacing. Discovered numerically by Moore (1993), proved rigorously by Chenciner and Montgomery via an action minimisation on a symmetry-constrained loop space.</li>\n</ul>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "three-body-special-solutions",
-          "params": {
-            "widgetId": "w-tbp-sp",
-            "title": "Three special solutions",
-            "hint": "click a button; watch the orbit",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"tbp-sp-eq\" class=\"active\">Lagrange equilateral</button>\n    <button id=\"tbp-sp-col\">Euler collinear</button>\n    <button id=\"tbp-sp-eight\">figure-eight</button>\n  </div>\n  <svg id=\"tbp-sp\" viewBox=\"-200 -150 400 300\" width=\"100%\" style=\"max-width:680px;background:var(--inset);border:1px solid var(--line);border-radius:6px\" aria-label=\"Special periodic three-body solutions\"></svg>\n  <div class=\"readout\" id=\"tbp-sp-readout\"></div>\n  <p class=\"small\">All three are <em>choreographies</em> in a generalised sense: every mass follows a translate (or the same copy) of one curve. The figure-eight is the only currently known choreography of three equal masses on a single curve in the plane that is not a relative equilibrium.</p>",
-            "sectionComment": "Widget 3: Special solutions",
-            "bodyScript": "  const svg = document.getElementById(\"tbp-sp\");\n  const readout = document.getElementById(\"tbp-sp-readout\");\n  if(!svg) return;\n  const SCALE = 80;\n  const colors = [\"var(--yellow)\",\"var(--cyan)\",\"var(--pink)\"];\n  let mode = \"eq\";\n  let t = 0;\n  let trails = [[],[],[]];\n\n  function positions(t){\n    if(mode === \"eq\"){\n      const a = 1.5;\n      const r = a/Math.sqrt(3);\n      const om = Math.sqrt(3)/(a*Math.sqrt(a));\n      return [0,1,2].map(i=>{\n        const ang = Math.PI/2 + i*2*Math.PI/3 + om*t;\n        return [r*Math.cos(ang), r*Math.sin(ang)];\n      });\n    }\n    if(mode === \"col\"){\n      const om = 1.0;\n      const ang = om*t;\n      const c = Math.cos(ang), s = Math.sin(ang);\n      return [[-1.5*c,-1.5*s],[0,0],[1.5*c,1.5*s]];\n    }\n    if(mode === \"eight\"){\n      const T = 6.3259;\n      const phase = (t % T)/T;\n      const u = phase * 2*Math.PI;\n      const a = 1.0, b = 0.45;\n      const denom = 1 + Math.sin(u)*Math.sin(u);\n      const x = a*Math.cos(u)/denom;\n      const y = b*Math.sin(2*u)/denom;\n      return [\n        [x, y],\n        [a*Math.cos(u + 2*Math.PI/3)/(1 + Math.sin(u+2*Math.PI/3)**2), b*Math.sin(2*(u+2*Math.PI/3))/(1+Math.sin(u+2*Math.PI/3)**2)],\n        [a*Math.cos(u + 4*Math.PI/3)/(1 + Math.sin(u+4*Math.PI/3)**2), b*Math.sin(2*(u+4*Math.PI/3))/(1+Math.sin(u+4*Math.PI/3)**2)]\n      ];\n    }\n    return [[0,0],[0,0],[0,0]];\n  }\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const xax = SVG(\"line\",{x1:-200,y1:0,x2:200,y2:0,stroke:\"var(--line)\",\"stroke-width\":0.5});\n    svg.appendChild(xax);\n    for(let i=0;i<3;i++){\n      if(trails[i].length>2){\n        let d = `M${trails[i][0][0]} ${trails[i][0][1]}`;\n        for(let k=1;k<trails[i].length;k++) d += ` L${trails[i][k][0]} ${trails[i][k][1]}`;\n        svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:colors[i], \"stroke-width\":1.5, \"stroke-opacity\":0.5}));\n      }\n    }\n    const pos = positions(t);\n    for(let i=0;i<3;i++){\n      svg.appendChild(SVG(\"circle\",{cx:pos[i][0]*SCALE, cy:-pos[i][1]*SCALE, r:6, fill:colors[i], stroke:\"var(--ink)\",\"stroke-width\":0.8}));\n    }\n    const labels = {eq:\"Lagrange equilateral (rotating triangle)\", col:\"Euler collinear (3 masses on a rotating line)\", eight:\"figure-eight (Chenciner–Montgomery 2000)\"};\n    readout.textContent = `${labels[mode]}  t=${t.toFixed(2)}`;\n  }\n\n  function reset(){ trails = [[],[],[]]; t=0; }\n\n  let last = performance.now();\n  function loop(now){\n    const dt = Math.min(0.05, (now-last)/1000);\n    last = now;\n    t += dt*0.6;\n    const pos = positions(t);\n    for(let i=0;i<3;i++){\n      trails[i].push([pos[i][0]*SCALE, -pos[i][1]*SCALE]);\n      if(trails[i].length>800) trails[i].shift();\n    }\n    draw();\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n\n  document.getElementById(\"tbp-sp-eq\").addEventListener(\"click\", e=>{ mode=\"eq\"; reset(); setActive(e.target); });\n  document.getElementById(\"tbp-sp-col\").addEventListener(\"click\", e=>{ mode=\"col\"; reset(); setActive(e.target); });\n  document.getElementById(\"tbp-sp-eight\").addEventListener(\"click\", e=>{ mode=\"eight\"; reset(); setActive(e.target); });\n  function setActive(btn){\n    [\"tbp-sp-eq\",\"tbp-sp-col\",\"tbp-sp-eight\"].forEach(id=>document.getElementById(id).classList.remove(\"active\"));\n    btn.classList.add(\"active\");\n  }"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tbp-sp"
+          "html": "<section id=\"special\">\n<h2>3. Dances that never end</h2>\n<p>For three bodies with any masses there are some motions that we know exactly. The oldest ones look like a rigid figure that turns.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Lagrange 1772)<strong>.</strong> Three bodies with any masses stand at the corners of a triangle with equal sides $a$. If they start to turn round their centre with the angular speed $\\omega$, where $\\omega^2=\\frac{m_1+m_2+m_3}{a^3}$, then the triangle turns for ever and keeps its size.</div>\n<p><strong>Proof.</strong> Let the centre be $0$, so $\\sum m_jr_j=0$, and let $M$ be the sum of the masses. All distances are $a$. So the acceleration of the body $i$ is\n<p style=\"text-align:center\">$\\displaystyle \\frac1{a^3}\\sum_jm_j(r_j-r_i)=\\frac1{a^3}(0-Mr_i)=-\\omega^2r_i.$</p>\nThis is exactly the acceleration on a circle round $0$ with the angular speed $\\omega$. $\\square$</p>\n<p>Euler had found in 1767 that three bodies on a line can also turn like this, if their distances have the right quotient. For more than two hundred years no other motion with such a simple description was known. Then in 1993 Moore found a new one with a computer, and in 2000 Chenciner and Montgomery proved that it exists. Three equal bodies run after each other on one curve in the form of an eight.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "gravity-planes",
+          "params": {
+            "widgetId": "w-tb-dance",
+            "title": "An eight and a triangle",
+            "hint": "choose the motion, a small change at the start and the time",
+            "figure": "dance",
+            "controls": "<div class=\"row\" id=\"da-k\" role=\"group\" aria-label=\"The motion\"><button type=\"button\" data-v=\"eight\">eight</button><button type=\"button\" data-v=\"triangle\">triangle</button></div><div class=\"row\"><label for=\"da-d\">change</label><input id=\"da-d\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"How far the first body is moved at the start, in hundredths\"><span id=\"da-d-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"da-t\">time</label><input id=\"da-t\" type=\"range\" min=\"0\" max=\"48\" step=\"1\" value=\"2\" aria-label=\"The time, in twelfths of a round\"><span id=\"da-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>How does one prove that there is an eight? The starting values of a computer have only finitely many digits, so the computer alone proves nothing. Chenciner and Montgomery looked at all closed curves with the right symmetry and took the one with the smallest <em>action</em>. This is the integral of $\\sum\\frac12m_i|\\dot r_i|^2-V$ over one round. Such a curve satisfies the equations of motion, if no two bodies meet on it. The hard part was to show that a curve with a meeting always has a larger action.</p>\n<p>A motion that exists need not be seen in nature. The triangle is stable only if one mass is much larger than the others. The condition is\n<p style=\"text-align:center\">$\\displaystyle \\frac{(m_1+m_2+m_3)^2}{m_1m_2+m_2m_3+m_3m_1}\\gt27.$</p>\nFor three equal masses the quotient is only $3$. The eight, on the other hand, survives small changes in computations. But this holds only for masses that are almost equal, and nobody has seen three stars on an eight.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -153,11 +174,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./three-body-problem.html#applications\">The three-body problem</a> · Spacecraft trajectories and Trojan asteroids</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./three-body-problem.html#applications\">The three-body problem</a> · Craft and Trojans</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -166,35 +195,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"poincare\">\n<h2>4. Poincaré's tangle and the birth of chaos</h2>\n\n<p>King Oscar II of Sweden offered a prize in 1885 for an explicit series solution to the $n$-body problem. Poincaré won in 1889 with a memoir on the restricted three-body problem — and then, while preparing the published version, he discovered an error. His correction was deeper than the original work: stable and unstable manifolds of a hyperbolic periodic orbit can intersect transversally, and once they do, they must do so infinitely often.</p>\n\n<p>Poincaré's own description (1899): <em>\"When one tries to depict the figure formed by these two curves and their infinitely many intersections... one is struck by the complexity of this figure, which I shall not even attempt to draw.\"</em> The picture — the <strong>homoclinic tangle</strong> — is the geometric heart of chaos.</p>\n\n<p>Smale (1965) extracted a topological model: take a unit square, stretch it horizontally by a factor $\\lambda > 2$, compress it vertically by $\\lambda^{-1}$, fold it into a horseshoe shape, and lay it back inside the original square. The invariant set $\\Lambda = \\bigcap_{n\\in\\mathbb{Z}} f^n(Q)$ is a Cantor-like set on which the dynamics is conjugate to the full shift $\\sigma$ on $\\{0,1\\}^{\\mathbb{Z}}$:</p>\n\n$$\\bigl(\\Lambda, f\\bigr) \\;\\cong\\; \\bigl(\\{0,1\\}^{\\mathbb{Z}},\\, \\sigma\\bigr).$$\n\n<p>Consequences: countably many periodic orbits of every period, a dense orbit, sensitive dependence on initial conditions, positive topological entropy. Wherever a homoclinic tangle exists, a horseshoe is embedded — and so is chaos.</p>\n\n"
+          "html": "<section id=\"poincare\">\n<h2>4. The picture that Poincaré did not draw</h2>\n<p>In 1885 the king of Sweden offered a prize for a solution of the problem of $n$ bodies. Poincaré won it in 1889 with a work on the small body of section 2. It was already printed when he found a mistake in it, and the copies had to be called back. The correction became more important than the prize.</p>\n<p>Poincaré did not follow the whole path. He noted the state of the body only when it passes a chosen line, always with the same value of $\\frac12v^2+U$. A state is then a pair of numbers, place and speed along the line. The motion gives a map of a plane that takes each state to the next one. This map preserves areas, because it comes from a motion of <a href=\"./hamiltonians-classical-mechanics.html\">classical mechanics</a>. A closed path is a <strong>fixed point</strong> of the map.</p>\n<p>Many of these fixed points are not stable. There are two curves through such a point $0$. On one curve lie the states that move <em>towards</em> $0$ step by step. On the other one lie those that <em>come from</em> $0$, if we follow them back. What happens far away from $0$? The figure shows this for a simple map of the same kind,\n<p style=\"text-align:center\">$\\displaystyle (u,v)\\mapsto\\bigl(v,\\;2v-u+kv(1-v)\\bigr).$</p>\nWe begin with a very short piece of the yellow curve near $0$ and take its images. The blue curve is the mirror image of the yellow one.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "three-body-horseshoe",
+          "slug": "gravity-planes",
           "params": {
-            "widgetId": "w-tbp-h",
-            "title": "Smale horseshoe — symbolic itinerary",
-            "hint": "click points; read off the binary code",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"tbp-h-step\">step $f$</button>\n    <button id=\"tbp-h-back\">step $f^{-1}$</button>\n    <button id=\"tbp-h-reset\">reset</button>\n    <label>iterations <input id=\"tbp-h-iter\" type=\"range\" min=\"0\" max=\"6\" value=\"2\"></label>\n  </div>\n  <svg id=\"tbp-h\" viewBox=\"-180 -150 360 300\" width=\"100%\" style=\"max-width:680px;background:var(--inset);border:1px solid var(--line);border-radius:6px\" aria-label=\"Smale horseshoe map and symbolic itineraries\"></svg>\n  <div class=\"readout\" id=\"tbp-h-readout\"></div>\n  <p class=\"small\">Each iteration of the horseshoe map cuts the surviving set into thinner horizontal strips. After $n$ iterations forward (and $n$ back) what remains is $2^{2n}$ rectangles indexed by length-$2n$ binary words — the symbolic itinerary $\\dots a_{-2}a_{-1}.a_0a_1a_2\\dots$ of the Cantor set $\\Lambda$.</p>",
-            "sectionComment": "Widget 4: Smale horseshoe",
-            "bodyScript": "  const svg = document.getElementById(\"tbp-h\");\n  const readout = document.getElementById(\"tbp-h-readout\");\n  const iter = document.getElementById(\"tbp-h-iter\");\n  if(!svg) return;\n\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const n = +iter.value;\n    const S = 100;\n    svg.appendChild(SVG(\"rect\",{x:-S, y:-S, width:2*S, height:2*S, fill:\"none\", stroke:\"var(--mute)\",\"stroke-width\":1.2,\"stroke-dasharray\":\"4 3\"}));\n    const labelQ = SVG(\"text\",{x:-S, y:-S-6,\"font-size\":11,fill:\"var(--mute)\"}); labelQ.textContent = \"Q (unit square)\"; svg.appendChild(labelQ);\n\n    const stripsH = Math.pow(2, n);\n    const w = (2*S)/stripsH;\n    for(let k=0;k<stripsH;k++){\n      const code = k.toString(2).padStart(n,\"0\");\n      const isLeft = code[0]===\"0\";\n      const fill = isLeft ? \"var(--cyan)\" : \"var(--pink)\";\n      svg.appendChild(SVG(\"rect\",{x:-S+k*w, y:-S, width:w, height:2*S, fill, \"fill-opacity\":0.18, stroke:fill,\"stroke-width\":0.5}));\n    }\n\n    const stripsV = Math.pow(2, n);\n    const h = (2*S)/stripsV;\n    for(let k=0;k<stripsV;k++){\n      const code = k.toString(2).padStart(n,\"0\");\n      const isTop = code[0]===\"0\";\n      const fill = isTop ? \"var(--yellow)\" : \"var(--green)\";\n      svg.appendChild(SVG(\"rect\",{x:-S, y:-S+k*h, width:2*S, height:h, fill, \"fill-opacity\":0.10, stroke:fill,\"stroke-width\":0.4}));\n    }\n\n    const total = Math.pow(4, n);\n    let bin = \"\";\n    for(let i=0;i<n;i++) bin += \"0\";\n    bin += \".\";\n    for(let i=0;i<n;i++) bin += \"1\";\n    readout.textContent = `iterations n=${n}  |Λ_n|=${total} surviving rectangles  example itinerary: …${bin}…  (Λ ≅ {0,1}^Z under conjugation by σ)`;\n  }\n  iter.addEventListener(\"input\", draw);\n  document.getElementById(\"tbp-h-step\").addEventListener(\"click\", ()=>{ iter.value = Math.min(6, +iter.value + 1); draw(); });\n  document.getElementById(\"tbp-h-back\").addEventListener(\"click\", ()=>{ iter.value = Math.max(0, +iter.value - 1); draw(); });\n  document.getElementById(\"tbp-h-reset\").addEventListener(\"click\", ()=>{ iter.value = 0; draw(); });\n  draw();"
+            "widgetId": "w-tb-tangle",
+            "title": "Two curves of a fixed point",
+            "hint": "choose $k$ and the number of steps",
+            "figure": "tangle",
+            "controls": "<div class=\"row\" id=\"ta-k\" role=\"group\" aria-label=\"The number k\"><span class=\"small\">$k=$</span><button type=\"button\" data-v=\"1\">$1$</button><button type=\"button\" data-v=\"1.5\">$1.5$</button><button type=\"button\" data-v=\"2\">$2$</button></div><div class=\"row\"><label for=\"ta-n\">steps</label><input id=\"ta-n\" type=\"range\" min=\"4\" max=\"9\" step=\"1\" value=\"5\" aria-label=\"The number of steps\"><span id=\"ta-n-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-tbp-h"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Poincaré)<strong>.</strong> If the two curves of the fixed point $0$ meet in another point $p$, they meet in infinitely many points.</div>\n<p><strong>Proof.</strong> Let $f$ be the map. The image of a point on one of the curves is on the same curve. So $f(p)$, $f(f(p))$ and so on lie on both curves. These points are all different: otherwise $p$ would come back to itself again and again. But $p$ moves towards $0$, and $p\\ne0$. $\\square$</p>\n<p>The yellow curve has to pass through all these points without ever crossing itself. The points crowd together near $0$, but areas are preserved. So the folds of the curve become thinner and longer at the same time. Poincaré wrote that he would not even try to draw this figure.</p>\n<p>What does it mean for the small body? Smale showed in the 1960s: if the two curves cross at an angle, then near the crossing the map behaves like a sequence of coins. Take any endless sequence of heads and tails. There is a start whose path visits two chosen regions in just this order, if we look after every $N$ steps for some fixed $N$. There are two starts extremely close to each other whose first hundred signs agree and whose next ones differ. So a rule without any chance has motions that look like chance. This is <a href=\"./dynamical-systems.html#chaos\">chaos</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#poincare\">dynamical-systems — Poincaré sections and return maps</a> — the horseshoe lives on a Poincaré section transverse to a periodic orbit.</li>\n    <li><a href=\"./dynamical-systems.html#chaos\">dynamical-systems — Chaos and Lyapunov exponents</a> — sensitive dependence + transitivity + dense periodic orbits.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#strange-attractors\">Mathematical chaos</a> · Strange attractors and the horseshoe</div>\n    <div><a href=\"./three-body-problem.html#kam\">The three-body problem</a> · KAM theorem and stability of the solar system</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -203,7 +231,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#poincare\">dynamical-systems — Poincaré sections and return maps</a> — the horseshoe lives on a Poincaré section transverse to a periodic orbit.</li>\n    <li><a href=\"./dynamical-systems.html#chaos\">dynamical-systems — Chaos and Lyapunov exponents</a> — sensitive dependence + transitivity + dense periodic orbits.</li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#strange-attractors\">Mathematical chaos</a> · Strange attractors and the horseshoe</div>\n    <div><a href=\"./three-body-problem.html#kam\">The three-body problem</a> · Order that survives</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -212,35 +260,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"kam\">\n<h2>5. KAM and the stability of the solar system</h2>\n\n<p>Poincaré's tangle is a worst-case scenario: chaos is generic. But planetary orbits have been quasi-stable for billions of years — so what saves them?</p>\n\n<p>The answer is the <strong>Kolmogorov–Arnold–Moser theorem</strong>. Start with an integrable Hamiltonian $H_0(I)$ on action-angle variables $(I,\\theta)\\in\\mathbb{R}^n\\times\\mathbb{T}^n$ — the phase space is foliated by invariant tori $\\{I = \\mathrm{const}\\}$, on each of which the flow is linear with frequency $\\omega(I) = \\partial H_0/\\partial I$. Perturb:</p>\n$$H(I,\\theta) \\;=\\; H_0(I) \\;+\\; \\varepsilon\\,H_1(I,\\theta).$$\n\n<p>Naively, every torus could break up under arbitrarily small $\\varepsilon$. KAM (Kolmogorov 1954, Arnold 1963, Moser 1962) shows otherwise: <em>most</em> tori survive, deformed but topologically intact. The survivors are exactly those whose frequencies $\\omega$ are <strong>Diophantine</strong>: there exist $\\gamma > 0,\\ \\tau > n-1$ with</p>\n$$|k\\cdot\\omega| \\;\\ge\\; \\frac{\\gamma}{|k|^\\tau} \\quad\\text{for all }0\\ne k\\in\\mathbb{Z}^n.$$\n<p>The set of Diophantine $\\omega$ has full Lebesgue measure as $\\gamma\\to 0$, and the proof uses a Newton-style super-convergent iteration to defeat the small-denominator divergences $1/(k\\cdot\\omega)$ that doomed the classical perturbation series.</p>\n\n<p class=\"note\">Resonant tori (where $k\\cdot\\omega = 0$ for some $k$) generically dissolve into <em>Birkhoff zones</em> of alternating elliptic and hyperbolic islands. Between the surviving KAM tori, chaos can leak through (Arnold diffusion); but for $n=2$ degrees of freedom, KAM tori topologically <em>enclose</em> the chaotic regions and bound them forever.</p>\n\n"
+          "html": "<section id=\"kam\">\n<h2>5. Order that survives</h2>\n<p>The planets have moved in good order for more than four billion years. How does this fit with section 4?</p>\n<p>If the planets did not pull each other, each one would run on its own ellipse for ever. Such a motion is a motion on a <a href=\"./hamiltonians-classical-mechanics.html#integrable\">torus</a>: every planet has its own frequency. Now the small pulls between the planets come in. If two frequencies have a simple quotient, such as $\\frac25$, the planets meet again and again at the same places. The small pulls then add up. If the quotient is far from all simple fractions, the pulls mostly cancel.</p>\n<p>How many numbers are far from all fractions? Around each fraction $\\frac pq$ between $0$ and $1$ we take away a piece of the half length $\\frac\\gamma{q^3}$. The number $\\gamma$ says how much the simple fractions disturb. Is anything left, if we do this for all fractions?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "three-body-kam-tori",
+          "slug": "gravity-planes",
           "params": {
-            "widgetId": "w-tbp-k",
-            "title": "KAM: tori vs. perturbation",
-            "hint": "drag $\\varepsilon$; watch resonances destroy tori first",
-            "bodyMarkup": "  <div class=\"row\">\n    <label>$\\varepsilon$ <input id=\"tbp-k-eps\" type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0\"></label>\n    <span id=\"tbp-k-eps-readout\" class=\"small\"></span>\n  </div>\n  <svg id=\"tbp-k\" viewBox=\"-200 -150 400 300\" width=\"100%\" style=\"max-width:680px;background:var(--inset);border:1px solid var(--line);border-radius:6px\" aria-label=\"KAM tori and resonances in phase space\"></svg>\n  <div class=\"readout\" id=\"tbp-k-readout\"></div>\n  <p class=\"small\">Schematic: each ring is an invariant torus indexed by its rotation number $\\rho = \\omega_2/\\omega_1$. Rational $\\rho$ resonates first — the torus breaks into a Birkhoff chain of islands. Irrational $\\rho$ with high Diophantine constant survive longest. The golden mean $\\rho = (\\sqrt{5}-1)/2$ is the most robust (Greene's residue criterion).</p>",
-            "sectionComment": "Widget 5: KAM tori",
-            "bodyScript": "  const svg = document.getElementById(\"tbp-k\");\n  const readout = document.getElementById(\"tbp-k-readout\");\n  const epsSlider = document.getElementById(\"tbp-k-eps\");\n  const epsRO = document.getElementById(\"tbp-k-eps-readout\");\n  if(!svg) return;\n\n  function diophantineConst(rho){\n    let best = Infinity;\n    for(let q=1;q<=40;q++){\n      const p = Math.round(rho*q);\n      if(q===0) continue;\n      const d = Math.abs(rho - p/q);\n      if(d > 0) best = Math.min(best, d * q*q);\n    }\n    return best;\n  }\n\n  function draw(){\n    const eps = +epsSlider.value;\n    epsRO.textContent = `ε=${eps.toFixed(2)}`;\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n\n    const tori = [];\n    for(let n=1;n<=20;n++){\n      const rho = (n / 21) * 1.0;\n      tori.push({rho, R: 30 + n*5});\n    }\n    tori.push({rho:(Math.sqrt(5)-1)/2, R: 30 + 21*5, golden:true});\n\n    for(const tor of tori){\n      const dc = diophantineConst(tor.rho);\n      const breakEps = Math.max(0.01, dc*2.5);\n      const broken = eps > breakEps;\n      if(!broken){\n        const pts = [];\n        for(let k=0;k<=64;k++){\n          const a = k/64*2*Math.PI;\n          const wob = eps*0.4*Math.sin(3*a + tor.rho*8);\n          pts.push([(tor.R+wob*tor.R*0.05)*Math.cos(a), (tor.R+wob*tor.R*0.05)*Math.sin(a)]);\n        }\n        let d = `M${pts[0][0]} ${pts[0][1]}`;\n        for(let k=1;k<pts.length;k++) d += ` L${pts[k][0]} ${pts[k][1]}`;\n        d += \" Z\";\n        const col = tor.golden ? \"var(--yellow)\" : \"var(--cyan)\";\n        svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:col, \"stroke-width\": tor.golden?1.6:0.9, \"stroke-opacity\":0.85}));\n      } else {\n        const islands = Math.max(3, Math.round(1/Math.max(dc,0.02)));\n        const cap = Math.min(islands, 13);\n        for(let k=0;k<cap;k++){\n          const a = k/cap*2*Math.PI;\n          const ix = tor.R*Math.cos(a), iy = tor.R*Math.sin(a);\n          svg.appendChild(SVG(\"ellipse\",{cx:ix, cy:iy, rx:6, ry:3, fill:\"none\", stroke:\"var(--pink)\",\"stroke-width\":0.8,\"stroke-opacity\":0.55,\n            transform:`rotate(${(a*180/Math.PI)+90} ${ix} ${iy})`}));\n        }\n      }\n    }\n    svg.appendChild(SVG(\"circle\",{cx:0, cy:0, r:3, fill:\"var(--ink)\"}));\n    const txt = SVG(\"text\",{x:0,y:-130,\"font-size\":11,fill:\"var(--mute)\",\"text-anchor\":\"middle\"});\n    txt.textContent = \"rings = invariant tori; pink islands = broken (resonant) tori; gold = golden-mean torus\";\n    svg.appendChild(txt);\n    const surviving = tori.filter(t => eps <= Math.max(0.01, diophantineConst(t.rho)*2.5)).length;\n    readout.textContent = `ε=${eps.toFixed(2)}  surviving tori: ${surviving}/${tori.length}  (resonant tori break first; the golden-mean torus is most robust — Greene's residue criterion)`;\n  }\n  epsSlider.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-tb-gaps",
+            "title": "Numbers far from all fractions",
+            "hint": "choose the yellow number and $\\gamma$",
+            "figure": "gaps",
+            "controls": "<div class=\"row\" id=\"ga-k\" role=\"group\" aria-label=\"The yellow number\"><button type=\"button\" data-v=\"frac\">$\\frac25$</button><button type=\"button\" data-v=\"gold\">golden</button><button type=\"button\" data-v=\"pi\">$\\pi-3$</button></div><div class=\"row\"><label for=\"ga-g\">$\\gamma$</label><input id=\"ga-g\" type=\"range\" min=\"0\" max=\"20\" step=\"1\" value=\"4\" aria-label=\"The number gamma, in fortieths\"><span id=\"ga-g-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-tbp-k"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> All these pieces together have at most the length $2.74\\,\\gamma$. So for small $\\gamma$ nearly all numbers are left.</div>\n<p><strong>Proof.</strong> For $q\\ge2$ there are at most $q-1$ fractions $\\frac pq$ in lowest terms between $0$ and $1$. Each one takes away $\\frac{2\\gamma}{q^3}$. For $q=1$ we lose half a piece at $0$ and half a piece at $1$, together $2\\gamma$. The sum is at most $2\\gamma\\bigl(1+\\sum_{q\\ge2}\\frac{q-1}{q^3}\\bigr)$, and this is finite. If we count only the fractions in lowest terms exactly, the sum is $2\\gamma\\,\\frac{\\zeta(2)}{\\zeta(3)}\\approx2.74\\,\\gamma$. (Here $\\zeta(s)=\\sum_{n\\ge1}n^{-s}$.) $\\square$</p>\n<div class=\"ok\"><strong>Theorem</strong> (Kolmogorov 1954, Arnold 1963, Moser 1962)<strong>.</strong> A motion on tori is disturbed by a small smooth change of the energy of the size $\\varepsilon$, and the frequencies really change from torus to torus. Then every torus whose frequencies $\\omega=(\\omega_1,\\dots,\\omega_n)$ satisfy\n<p style=\"text-align:center\">$\\displaystyle |k_1\\omega_1+\\dots+k_n\\omega_n|\\ge\\frac\\gamma{|k|^\\tau}\\quad\\text{for all whole numbers }k\\ne0$</p>\nsurvives, a little bent, if $\\varepsilon$ is small enough compared with $\\gamma^2$. Here $\\tau\\gt n-1$ is fixed. For small $\\varepsilon$ the surviving tori fill almost the whole space.</div>\n<p>For two frequencies and $\\tau=2$ this is our condition up to a constant factor, because $|q\\,x-p|\\ge\\frac\\gamma{q^2}$ means that $x=\\frac{\\omega_1}{\\omega_2}$ is not in the piece of $\\frac pq$. We do not prove the theorem here. The condition is needed because the numbers $k_1\\omega_1+\\dots+k_n\\omega_n$ appear as denominators in the corrections. They must not be too small.</p>\n<p>So order and chaos live side by side. Between the tori that survive are thin regions with the pictures of section 4. For two frequencies the tori are walls, and a path between two of them can never get out. With more frequencies they are no longer walls.</p>\n<p>Does this prove that the solar system is stable? No. The masses of the real planets are much larger than what the theorem allows. Laskar and Gastineau computed 2500 possible futures in 2009, with starts that differed by less than a metre. In about one of a hundred the orbit of Mercury becomes very long and narrow in the next five billion years, and in some of these Mercury hits another planet or the sun.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#hamiltonian\">symplectic-manifolds — Hamiltonian vector fields and flows</a> — KAM is a theorem about Hamiltonian perturbations of integrable systems on a symplectic manifold.</li>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#kam\">Mathematical chaos</a> · KAM theorem and Hamiltonian chaos</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -249,7 +296,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./symplectic-manifolds.html#hamiltonian\">symplectic-manifolds — Hamiltonian vector fields and flows</a> — KAM is a theorem about Hamiltonian perturbations of integrable systems on a symplectic manifold.</li>\n    <li><a href=\"./measure-theory.html#lebesgue\">Lebesgue measure</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./mathematical-chaos.html#kam\">Mathematical chaos</a> · KAM theorem and Hamiltonian chaos</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -258,27 +325,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Spacecraft, Trojans, and exoplanet stability</h2>\n\n<p>Three-body dynamics is not academic. The Lagrange points are real estate; the homoclinic web is a transit network; KAM bounds tell us which exoplanet architectures can persist.</p>\n\n<table class=\"plain\">\n  <thead><tr><th>Mission / object</th><th>Where</th><th>Three-body role</th></tr></thead>\n  <tbody>\n    <tr><td>JWST</td><td>Sun–Earth $L_2$ halo</td><td>$L_2$ saddle exploited; passive shading from sun, earth, moon</td></tr>\n    <tr><td>SOHO, ACE, DSCOVR</td><td>Sun–Earth $L_1$</td><td>continuous solar-wind monitor between sun and earth</td></tr>\n    <tr><td>LRO, lunar gateway</td><td>Earth–Moon $L_1, L_2$</td><td>cislunar staging on near-rectilinear halo orbits</td></tr>\n    <tr><td>Voyager 1 / 2</td><td>Jupiter, Saturn flybys</td><td>gravity assists $\\Rightarrow$ solar-system escape</td></tr>\n    <tr><td>Trojan asteroids</td><td>Sun–Jupiter $L_4, L_5$</td><td>$\\sim 10^4$ bodies librating in equilateral wells</td></tr>\n    <tr><td>Genesis (2001)</td><td>Sun–Earth $L_1$ &amp; $L_2$</td><td>low-energy transfer along stable manifolds (Koon–Lo–Marsden–Ross)</td></tr>\n  </tbody>\n</table>\n\n<p>The <strong>interplanetary transport network</strong>, formalised by Koon, Lo, Marsden, and Ross around 2000, exploits the same homoclinic tangle Poincaré described to design near-zero-fuel transfers between planets. Trajectories ride invariant manifolds of $L_1$/$L_2$ Lyapunov orbits; intersections of stable and unstable manifolds in different three-body subsystems splice into a multi-planet itinerary.</p>\n\n<p>For exoplanets, KAM and resonance overlap criteria (Wisdom, Murray–Holman) bound which multi-planet architectures are dynamically stable on Gyr timescales. Mean-motion resonances (e.g. Trappist-1's seven planets b–h, with consecutive period ratios $\\tfrac{8}{5},\\,\\tfrac{5}{3},\\,\\tfrac{3}{2},\\,\\tfrac{3}{2},\\,\\tfrac{4}{3},\\,\\tfrac{3}{2}$ — a Laplace-resonant chain) sit on the boundary between order and chaos — protected by KAM tori on one side, eaten by Arnold diffusion on the other.</p>\n\n<p>The figure below integrates the planar problem near $L_2$ in Hill's approximation, where Earth's mass is small and the Sun is far away. The frame turns with the Earth, the craft starts on the Earth side of $L_2$, and a dot marks every ten days.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "three-body-halo-orbits",
-          "params": {
-            "widgetId": "w-tbp-h2",
-            "title": "Can you park a spacecraft at $L_2$?",
-            "hint": "choose the launch speed at the yellow point; can you make the craft stay?",
-            "bodyMarkup": "  <div class=\"row\"><label for=\"tbp-h2-v\">launch speed (m/s)</label><input id=\"tbp-h2-v\" type=\"range\" min=\"100\" max=\"350\" step=\"1\" value=\"150\" style=\"flex:1 1 260px\"></div>\n  <svg id=\"tbp-h2\" viewBox=\"0 0 480 300\" width=\"480\" height=\"300\"><title>The path of a spacecraft near the Sun–Earth point L₂, in the frame that turns with the Earth</title></svg>\n  <div class=\"readout\" id=\"tbp-h2-readout\" aria-live=\"polite\"></div>\n  <div id=\"tbp-h2-teach\"></div>",
-            "sectionComment": "Planar orbits near L₂ in Hill’s approximation",
-            "bodyScript": "  const svg = $('#tbp-h2'), out = $('#tbp-h2-readout'), sl = $('#tbp-h2-v');\n  if(!svg) return;\n  // Hill's limit of the restricted problem, in the plane, centred on Earth with the Sun far to the left:\n  // x'' = 2y' + 3x − x/r³, y'' = −2x' − y/r³. Unit of length μ^(1/3) AU, unit of time one year / 2π.\n  const XL = Math.pow(3,-1/3), KM = 2.158, DAY = 58.13, MS = 429.7, X0 = XL - 0.08, LEFT = 0.5;\n  const K = 330, px = x => 62 + K*x, py = y => 150 - K*y;\n  const rhs = ([x,y,u,v]) => { const r3 = Math.hypot(x,y)**3; return [u,v,2*v + 3*x - x/r3,-2*u - y/r3]; };\n  const ad = (a,b,k) => a.map((q,i)=>q + k*b[i]);\n  // Fly until the craft is LEFT from L₂ in x: turns counts whole turns about L₂, from the angle swept there\n  // (crossings of the Sun–Earth line would also count excursions that stay on the Earth side of L₂).\n  function fly(){\n    const h = 0.004, path = [[X0,0]]; let s = [X0,0,0,+sl.value/MS], angle = 0, turns = 0, t = 0;\n    while(t < 14){\n      const a = rhs(s), b = rhs(ad(s,a,h/2)), c = rhs(ad(s,b,h/2)), d = rhs(ad(s,c,h)), n = s.map((q,i)=>q + h*(a[i] + 2*b[i] + 2*c[i] + d[i])/6);\n      const [p,q] = [s[0] - XL,s[1]], [P,Q] = [n[0] - XL,n[1]];\n      angle += Math.atan2(p*Q - q*P,p*P + q*Q); turns = Math.max(turns,Math.floor(Math.abs(angle)/(2*Math.PI)));\n      s = n; t += h; path.push([s[0],s[1]]);\n      if(Math.abs(s[0] - XL) > LEFT) break;\n    }\n    return { v:+sl.value, path, turns, days:Math.round(t*DAY), end:s[0] < XL ? 'Earth' : 'space' };\n  }\n  const round = f => f.turns === 0 ? 'never gets round $L_2$' : 'goes ' + (f.turns === 1 ? 'once' : '$' + f.turns + '$ times') + ' round $L_2$';\n  let F = fly();\n  const ink = h => 'color-mix(in srgb, var(--' + h + ') var(--accent-text-mix), var(--ink))';\n  function text(x,y,t,o){ const e = SVG('text',{x,y,'font-size':14,'text-anchor':'middle',...o}); e.textContent = t; svg.appendChild(e); }\n  function draw(){\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    svg.appendChild(SVG('line',{x1:8,y1:150,x2:472,y2:150,stroke:'var(--line)'}));\n    text(8,136,'← Sun',{'text-anchor':'start',fill:'var(--mute)'});\n    const hue = F.end === 'Earth' ? 'pink' : 'violet';\n    svg.appendChild(SVG('path',{d:F.path.map(([x,y],i)=>(i ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(y).toFixed(1)).join(''),fill:'none',stroke:'var(--' + hue + ')','stroke-width':2.4}));\n    // a dot every ten days, so that spacing shows speed\n    for(let d = 10; ; d += 10){ const i = Math.round(d/DAY/0.004); if(i >= F.path.length) break; const [x,y] = F.path[i]; svg.appendChild(SVG('circle',{cx:px(x),cy:py(y),r:3,fill:'var(--' + hue + ')'})); }\n    svg.appendChild(SVG('circle',{cx:px(0),cy:150,r:9,fill:'var(--cyan)'})); text(px(0),178,'Earth',{fill:ink('cyan'),'font-weight':700});\n    svg.appendChild(SVG('path',{d:'M' + (px(XL) - 6) + ' 144l12 12m0 -12l-12 12',stroke:'var(--ink)','stroke-width':2.4})); text(px(XL) + 16,142,'L₂',{'font-weight':700,class:'halo'});\n    svg.appendChild(SVG('circle',{cx:px(X0),cy:150,r:7,fill:'var(--yellow)',stroke:'var(--panel)','stroke-width':1.5}));\n    const w = K/KM/2; svg.appendChild(SVG('path',{d:'M' + (464 - w) + ' 284v6h' + w + 'v-6',fill:'none',stroke:'var(--mute)','stroke-width':1.5})); text(464 - w/2,278,'500,000 km',{fill:'var(--mute)',class:'halo'});\n    setMathHTML(out,'Launched at $' + F.v + '$ m/s, the craft ' + round(F) + ' and is lost ' + (F.end === 'Earth' ? 'towards Earth' : 'to deep space') + ' after $' + F.days + '$ days.');\n  }\n  const lost = f => 'it is lost ' + (f.end === 'Earth' ? 'towards Earth' : 'to deep space') + ' after ' + f.days + ' days.';\n  const goals = MVTeach.targets('#tbp-h2-teach', {\n    state:()=>F,\n    targets:[\n      { goal:'Lose the craft to deep space.', check:f=>f.end === 'space' ? true : lost(f), hint:'Launch it faster.',\n        why:'Beyond $L_2$ the Sun’s tide and the rotation win over Earth’s pull, and nothing brings the craft back.' },\n      { goal:'Make it go once around $L_2$ before it is lost.', check:f=>f.turns >= 1 ? true : 'it ' + round(f) + '.',\n        hint:'Look between the speeds that fall back and the speeds that escape.', why:'Between falling back and escaping there is one speed that closes up: a periodic orbit about $L_2$. One loop takes about half a year.' },\n      { goal:'Make it go around twice, with the speed set to the nearest m/s.', impossible:true, check:f=>f.turns >= 2 ? true : 'it ' + round(f) + '.',\n        why:'$L_2$ is a saddle: in one loop an error grows about two thousandfold. The periodic orbit exists, but no launch hits it well enough, so real missions correct their course every few weeks or months.' }\n    ]\n  });\n  sl.addEventListener('input',()=>{ F = fly(); goals.update(); draw(); });\n  draw();"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tbp-h2"
+          "html": "<section id=\"applications\">\n<h2>6. A place for a telescope</h2>\n<p>The point $L_2$ of the sun and the earth lies $1.5$ million kilometres behind the earth. There the sun, the earth and the moon are always on the same side. This is a good place for a telescope that must stay cold. The James Webb telescope has been there since 2022. But $L_2$ is not stable. How does a craft stay there?</p>\n<p>Near the earth we may use a simpler form of the equations, found by Hill in 1878. In the figure the frame turns with the earth. The craft starts on the side of the earth, $43\\,000$ kilometres before $L_2$, with a speed at a right angle to the line from the earth.</p>"
         },
         {
           "type": "raw",
-          "html": "\n<p>Missions fly the three-dimensional relatives of that periodic orbit. Sun–Earth <em>halo orbits</em> branch off the planar orbits at in-plane amplitude $A_x\\approx 2\\times 10^5$ km, so none is smaller; SOHO's, about $L_1$, has $A_x\\approx 2.1\\times 10^5$ km, $A_y\\approx 6.7\\times 10^5$ km and $A_z\\approx 1.2\\times 10^5$ km. They are unstable in the same way, which is also what makes them useful: a tiny push is enough to leave along an unstable manifold.</p>\n\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "gravity-planes",
+          "params": {
+            "widgetId": "w-tb-craft",
+            "title": "How to stay near a point that is not stable",
+            "hint": "choose the speed and the time",
+            "figure": "craft",
+            "controls": "<div class=\"row\"><label for=\"cr-v\">speed</label><input id=\"cr-v\" type=\"range\" min=\"0\" max=\"80\" step=\"1\" value=\"40\" aria-label=\"The speed, in metres per second\"><span id=\"cr-v-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"cr-t\">time</label><input id=\"cr-t\" type=\"range\" min=\"0\" max=\"30\" step=\"1\" value=\"12\" aria-label=\"The time, in tens of days\"><span id=\"cr-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Near $L_2$ we can solve the linear equations. In Hill's units they are $\\ddot x-2\\dot y=9x$ and $\\ddot y+2\\dot x=-3y$, where $x$ and $y$ are measured from $L_2$. The solutions are built from $e^{\\lambda t}$, $e^{-\\lambda t}$ and an oscillation, with $\\lambda^2=1+2\\sqrt7$, so $\\lambda\\approx2.5$. One unit of time is $58$ days. So an error grows by the factor $e$ in $58:2.5\\approx23$ days. For one speed the growing part is not there, and the craft goes round $L_2$. This is the closed path that the figure almost hits.</p>\n<p>Real missions use relatives of this path in space, called <strong>halo orbits</strong>. The first craft on one was ISEE-3 in 1978, at $L_1$ between the earth and the sun. Since 1996 SOHO has watched the sun from there. All of them correct their speed from time to time. That the paths are not stable has a good side: a tiny push is enough to leave. Craft such as Genesis (2001) used the curves of section 4, those that lead to a closed path and those that come from it, to travel with very little fuel.</p>\n<table class=\"plain small\">\n<thead><tr><th>Where</th><th>Stable?</th><th>What is there</th></tr></thead>\n<tbody>\n<tr><td>sun and Jupiter, $L_4$ and $L_5$</td><td>yes</td><td>more than ten thousand Trojans</td></tr>\n<tr><td>sun and earth, $L_1$</td><td>no</td><td>craft that watch the sun, such as SOHO</td></tr>\n<tr><td>sun and earth, $L_2$</td><td>no</td><td>telescopes, such as James Webb</td></tr>\n<tr><td>earth and moon, $L_4$ and $L_5$</td><td>yes, without the pull of the sun</td><td>clouds of dust, perhaps</td></tr>\n</tbody></table>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -287,7 +361,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -296,7 +374,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>The three-body problem is unsolved in a precise sense: no algebraic first integrals beyond the classical ten exist (Bruns, Poincaré), and Sundman's 1912 convergent series — though formally giving a global solution — converges so slowly that no useful number ever emerges. The questions that remain open are surprising: <em>are all bounded planar solutions either Lagrangian, Euler, or chaotic? do new choreographies with more bodies exist generically? how thick is Arnold diffusion in the real solar system, and can it explain Mercury's marginal long-term stability?</em></p>\n\n<ul>\n  <li><a href=\"./dynamical-systems.html#chaos\">dynamical-systems — Chaos and Lyapunov exponents</a> — the qualitative theory Poincaré invented to handle this problem.</li>\n  <li><a href=\"./symplectic-manifolds.html#hamiltonian\">symplectic-manifolds — Hamiltonian flows</a> — the geometric stage on which KAM is proved.</li>\n  <li><a href=\"./symplectic-manifolds.html#poisson\">symplectic-manifolds — Poisson bracket</a> — energy and angular momentum Poisson-commute, encoding the conservation laws.</li>\n  <li><a href=\"./hamiltonians-classical-mechanics.html#phase-space\">hamiltonians-classical-mechanics</a> — action-angle variables and integrable systems are the backdrop KAM perturbs.</li>\n  <li><a href=\"./morse-theory.html#morse-functions\">morse-theory — Critical points and Morse functions</a> — the variational construction of the figure-eight is Morse theory on a constrained loop space.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<ul>\n<li>Maps, fixed points and chaos in general: <a href=\"./dynamical-systems.html\">dynamical systems</a> and <a href=\"./mathematical-chaos.html\">mathematical chaos</a>.</li>\n<li>Energy, momentum and motions on tori: <a href=\"./hamiltonians-classical-mechanics.html\">classical mechanics</a>.</li>\n<li>The geometry behind maps that preserve areas: <a href=\"./symplectic-manifolds.html\">symplectic manifolds</a>.</li>\n<li>How tops, passes and valleys of a function describe a space: <a href=\"./morse-theory.html\">Morse theory</a>.</li>\n<li>How to steer a craft with little fuel: <a href=\"./optimal-control-and-dynamic-programming.html\">optimal control</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

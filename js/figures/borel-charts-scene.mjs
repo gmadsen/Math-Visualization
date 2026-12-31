@@ -295,7 +295,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
       const z = /** @type {V} */ ([c[0] + (d + a / 4) * Math.cos((k * Math.PI) / 12), c[1] + d * Math.sin((k * Math.PI) / 12)]); if (z[0] - a / 2 < 1 || z[0] + a / 2 > w - 1 || z[1] - b / 2 < 24 || z[1] + b / 2 > h - 1) continue;
       const v = Math.min(...walls.map((x) => far(z, x)), ...others.map((x) => Math.hypot(z[0] - x[0], z[1] - x[1]) - 6), ...done.map((l) => Math.hypot(z[0] - l.cx, z[1] - l.cy) - 10)) - d / 8; if (v > most + 1e-9) { most = v; best = z; }
     }
-    out.labels.push({ id, text, color, cx: best[0], cy: best[1], box: { x: best[0] - a / 2, y: best[1] - b / 2, w: a, h: b } });
+    out.labels.push({ id, text, color, cx: best[0], cy: best[1], box: { x: best[0] - a / 2, y: best[1] - b / 2, w: a, h: b }, ok: true });
   }
   for (const c of out.charts) { c.spines = []; c.ticks = []; c.tickLabels = []; } // pictures, not plots: no axes
   return out;
