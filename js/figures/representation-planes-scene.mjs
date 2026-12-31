@@ -85,7 +85,7 @@ const ROW = ['yellow', 'blue', 'pink', 'green', 'violet'];
 export const FIGURES = {
   // Turns as a representation of the cyclic group of order 6.
   turn: {
-    height: 300,
+    height: 300, last: 204,
     desc: 'A circle with the vector v and its images under the powers of a turn by the angle θ.',
     draw(fig) {
       const P = fig.plane(150, 145, 80, 1.82, 1.7, true), ti = fig.control('re-t', 2), to = fig.control('re-t-v'), t = () => +ti.value, good = () => (6 * t()) % 24 === 0, order = () => { let n = 1; while ((n * t()) % 24) n++; return n; }, change = () => { goals.update(); draw(); };

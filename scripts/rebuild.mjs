@@ -182,6 +182,13 @@ const STEPS = [
   { name: 'kac-cells-unit', script: 'test-kac-cells.mjs', fix: false },
   { name: 'root-charts-unit', script: 'test-root-charts.mjs', fix: false },
   { name: 'digit-cells-unit', script: 'test-digit-cells.mjs', fix: false },
+  { name: 'ode-charts-unit', script: 'test-ode-charts.mjs', fix: false },
+  { name: 'series-cells-unit', script: 'test-series-cells.mjs', fix: false },
+  { name: 'function-charts-unit', script: 'test-function-charts.mjs', fix: false },
+  { name: 'hyper-cells-unit', script: 'test-hyper-cells.mjs', fix: false },
+  { name: 'transform-charts-unit', script: 'test-transform-charts.mjs', fix: false },
+  { name: 'shadow-cells-unit', script: 'test-shadow-cells.mjs', fix: false },
+  { name: 'subjects-unit', script: 'test-subjects.mjs', fix: false },
   { name: 'theme-literals-unit', script: 'test-theme-literals.mjs', fix: false },
   { name: 'colour-schemes-unit', script: 'test-colour-schemes.mjs', fix: false },
   { name: 'slider-svg-2d-unit', script: 'test-slider-svg-2d.mjs', fix: false },
@@ -245,6 +252,8 @@ const STEPS = [
   { name: 'topic-jsdom', script: 'test-topic-jsdom.mjs',        fix: false },
   // Writes audits/coverage-stats.md (nothing reads it back; docs link to it).
   { name: 'stats',      script: 'stats-coverage.mjs',           fix: false, output: true },
+  // Writes audits/subject-coverage.md: areas of mathematics no topic covers.
+  { name: 'subjects',   script: 'stats-subjects.mjs',           fix: false, output: true },
   { name: 'notation',   script: 'audit-notation.mjs',           fix: false },
   { name: 'draft-cards', script: 'audit-draft-index-cards.mjs', fix: false },
   { name: 'slug-titles', script: 'audit-slug-flavored-titles.mjs', fix: false },

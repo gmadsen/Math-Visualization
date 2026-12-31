@@ -127,7 +127,7 @@ export const FIGURES = {
       function draw() {
         fig.clear(); panel(P, 250, 92); P.path(corners(-235, 26, 470, 38), { close: 1, stroke: `var(--${col(null)})`, 'stroke-width': 2, fill: wash(col(null), 22) }); P.text([0, 45], 'the generic point (0)', THICK, 0, 5); P.path([[-245, -22], [245, -22]], { stroke: 'var(--line)', 'stroke-width': 2 });
         for (const x of XS) { P.dot([54 * x, -22], 10, `var(--${col(x)})`); P.text([54 * x, -58], num(x), { 'font-size': 13 }, 0, 5); P.tap('x' + (x + 4), `the point ${num(x)}: ${inside(x) ? 'in' : 'not in'} D(f)`, roots.includes(x), corners(54 * x - 24, -72, 48, 72), () => { none = false; roots = roots.includes(x) ? roots.filter((y) => y !== x) : [...roots, x].sort((a, b) => a - b); change(); }); }
-        fig.write(290, 220, none ? 'f = 0' : roots.length ? `f has the zeros ${roots.map((x) => num(x)).join(', ')}` : 'f = 1', THICK); fig.write(290, 248, none ? 'D(f) is empty' : 'green: the points of D(f)', mid(none ? 'pink' : 'green'));
+        fig.write(290, 220, none ? 'f = 0' : roots.length > 5 ? `f has ${roots.length} zeros` : roots.length ? `f has the zeros ${roots.map((x) => num(x)).join(', ')}` : 'f = 1', THICK); fig.write(290, 248, none ? 'D(f) is empty' : 'green: the points of D(f)', mid(none ? 'pink' : 'green'));
       }
       const setup = () => { roots = []; none = false; }, now = () => (none ? '$D(f)$ is empty.' : roots.length ? `$f$ has the zeros $${roots.join(',\\ ')}$.` : '$D(f)$ contains all points.');
       const goals = fig.goals({
@@ -200,7 +200,7 @@ export const FIGURES = {
       function draw() {
         btn(); fig.clear(); ao.textContent = 'a = ' + num(+ai.value); bo.textContent = 'b = ' + bi.value; panel(P, 250, 88); ['pole', 'unit', `in (${p})`].forEach((h, i) => P.text([-28 + 110 * i, 62], h, { ...THICK, ...mid(C[i]) }, 0, 5));
         [s(), t()].forEach((v, j) => { const y = 14 - 58 * j; P.text([-165, y], (j ? '1 − s = ' : 's = ') + say(v), { 'font-size': 13 }, 0, 5); [0, 1, 2].forEach((i) => { const on = kind(v) === i; P.path(corners(-80 + 110 * i, y - 21, 104, 42), { close: 1, stroke: `var(--${on ? C[i] : 'line'})`, 'stroke-width': on ? 2.5 : 1, fill: on ? wash(C[i], 30) : 'none' }); if (on) P.text([-28 + 110 * i, y], i ? `value ${valueAt(v[0], v[1], p)}` : 'no value', { 'font-size': 13 }, 0, 5); }); });
-        fig.write(290, 216, kind(s()) ? `s lies in the local ring ℤ_{(${p})}` : `s does not lie in ℤ_{(${p})}`); fig.write(290, 244, kind(s()) === 1 ? 's is a unit there' : kind(s()) ? 's lies in the maximal ideal' : '', { ...THICK, ...mid(C[kind(s())]) });
+        fig.write(290, 216, kind(s()) ? `s lies in the local ring ℤ_{(${p})}` : `s does not lie in ℤ_{(${p})}`); fig.write(290, 244, kind(s()) === 1 ? 's is a unit there' : kind(s()) ? 's lies in the maximal ideal' : 's has a pole there', { ...THICK, ...mid(C[kind(s())]) });
       }
       const setup = () => { p = 2; ai.value = 3; bi.value = 2; }, N = ['has a pole', 'is a unit', 'lies in the maximal ideal'], now = () => `$s$ ${N[kind(s())]}, and $1-s$ ${N[kind(t())]}.`;
       const goals = fig.goals({
@@ -296,7 +296,7 @@ export const FIGURES = {
       function draw() {
         fig.clear(); panel(P, 250, 105); for (let i = 1; i < on.length; i++) { const a = TILES[on[i - 1]], b = TILES[on[i]]; P.path([a.at, b.at], { stroke: a.in.includes(on[i]) ? 'var(--yellow)' : 'var(--pink)', 'stroke-width': 3, ...(a.in.includes(on[i]) ? {} : { 'stroke-dasharray': '5 4' }) }); }
         TILES.forEach((t, i) => { const [x, y] = t.at, c = on.includes(i), box = corners(x - 72, y - 20, 144, 40); P.path(box, { close: 1, stroke: `var(--${c ? (t.prime ? 'yellow' : 'pink') : 'line'})`, 'stroke-width': c ? 2.5 : 1.5, fill: 'var(--inset)' }); if (c) P.cell(x - 72, y - 20, 144, 40, wash(t.prime ? 'yellow' : 'pink', 24)); P.text(/** @type {Pt} */ (t.at), t.name, THICK, 0, 5); P.tap('i' + i, `the ideal ${t.name}`, c, box, () => { on = c ? on.filter((j) => j !== i) : [...on, i].sort((a, b) => a - b); change(); }); });
-        const r = is(); fig.write(290, 250, !on.length ? 'choose an ideal' : r === 'prime' ? '(xy) is not prime: it contains neither x nor y' : r === 'apart' ? 'two of these are not one inside the other' : `a chain of length ${r}`, { ...THICK, ...mid(typeof r === 'number' ? 'green' : 'pink') });
+        const r = is(); fig.write(290, 250, !on.length ? 'choose an ideal' : r === 'prime' ? '(xy) is not a prime ideal' : r === 'apart' ? 'two of these are not nested' : `a chain of length ${r}`, { ...THICK, ...mid(typeof r === 'number' ? 'green' : 'pink') });
       }
       const setup = () => { on = [0, 4]; }, now = () => { const r = is(); return !on.length ? 'nothing is chosen.' : r === 'prime' ? '$(xy)$ is not a prime ideal.' : r === 'apart' ? 'this is not a chain.' : `this chain has the length $${r}$.`; };
       const goals = fig.goals({

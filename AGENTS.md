@@ -52,7 +52,7 @@ gallery.html                  figures to play with: hand-picked pictures by fiel
 pathway.html                  a goal's route: progress, the next concept, its topics in study order (js/pathway-*.js)
 build/pages/<topic>.html      one page per topic, rendered from content/<topic>.json at build time (gitignored; never edit); validator input, not what the site serves
 content/                      per-topic page source: { topic, title, hero, sections, css?, helpers?, katexMacros?, intro?, afterMain? }
-concepts/                     concept graph JSONs + index.json + sections.json (topic→subject) + capstones.json
+concepts/                     concept graph JSONs + index.json + sections.json (topic→subject) + subjects.json (topic→MSC areas) + capstones.json
 quizzes/                      quiz bank JSONs (quizzes/<topic>.js are generated)
 widgets/                      widget registry: schema.json + index.mjs + README.md per slug
 schemas/                      JSON Schemas for concept graph, quiz banks and content/<topic>.json
@@ -205,7 +205,8 @@ After scaffolding, you still need to:
 1. **Replace the draft card in `topics.html`** — the scaffolder leaves literal "draft" text in the thumb SVG and a placeholder `.desc`. Both are flagged by `audit-draft-index-cards.mjs`. Replace with: (a) a motif SVG matching one of the topic's central diagrams, (b) a 1–2 sentence `.desc`, (c) a `.tag` with 3–4 dot-separated keywords. See `category-theory`'s card as the template.
 2. Replace the placeholder concept, its question and the TODO markers with real sections, concepts and quiz banks; revise the auto-stub README bullet in [`README.md`](./README.md).
 3. If it's a capstone, add an entry (with `section` field) to [`concepts/capstones.json`](./concepts/capstones.json).
-4. **Run `node scripts/rebuild.mjs`** — the page is rendered from JSON, generated files are rebuilt, validators run, and any drift is surfaced. Its last step, `audit-doc-drift`, fails on the hand-written concept counts in `README.md` and `PLAN.md` the new concepts changed; update them to the values it prints.
+4. Add the topic's subject codes to [`concepts/subjects.json`](./concepts/subjects.json); the build fails without them.
+5. **Run `node scripts/rebuild.mjs`** — the page is rendered from JSON, generated files are rebuilt, validators run, and any drift is surfaced. Its last step, `audit-doc-drift`, fails on the hand-written concept counts in `README.md` and `PLAN.md` the new concepts changed; update them to the values it prints.
 
 ## Registering a new widget
 
