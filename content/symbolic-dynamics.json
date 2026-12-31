@@ -11,6 +11,14 @@
           "html": "<section id=\"shifts\">\n<h2>1. A moving point as a sequence</h2>\n<p>Follow a point that moves by a fixed rule, and write down only a rough note at each step, for example left or right. The point becomes a sequence of symbols. One step of the motion becomes a shift of the sequence by one place. <strong>Symbolic dynamics</strong> studies motion through such sequences.</p>\n<p>Take a finite set $A$ of symbols, the <strong>alphabet</strong>. Let $A^{\\mathbb Z}$ be the set of all sequences $x=\\dots x_{-1}x_0x_1x_2\\dots$ that are infinite in both directions. The <strong>shift</strong> $\\sigma$ moves such a sequence by one place:</p>\n$$(\\sigma x)_i=x_{i+1}.$$\n<p>Two sequences are near to each other if they agree on a long piece around the place $0$. With this distance $A^{\\mathbb Z}$ is <a href=\"./point-set-topology.html#compact\">compact</a>, and $\\sigma$ is continuous.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>shift space</strong> is a closed set $X\\subset A^{\\mathbb Z}$ with $\\sigma(X)=X$. This means the same as: there is a list of forbidden words, and $X$ consists of all sequences in which none of them occurs.</div>\n<p>All of $A^{\\mathbb Z}$ is the <strong>full shift</strong>. If we forbid only the word $11$, we get the <strong>golden mean shift</strong>. If we forbid $10^n1$ for all odd $n$, where $0^n$ means $n$ zeros, we get the <strong>even shift</strong>: between two ones there is always an even number of zeros.</p>\n<p>How many words of the length $n$ occur in $X$? Let $w_n$ be this number. It grows roughly like $e^{hn}$, where</p>\n$$h(X)=\\lim_{n\\to\\infty}\\frac{\\log w_n}n$$\n<p>is the <strong>entropy</strong> of the shift space. The limit exists, because $w_{m+n}\\le w_mw_n$. The full shift with $k$ symbols has the entropy $\\log k$. It measures how much freedom is left at each step. Claude Shannon used this number in 1948 for channels that cannot carry every word (compare the <a href=\"./information-theory.html#entropy\">entropy of information theory</a>).</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#symbolic\">Symbolic dynamics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#finite-type\">Symbolic dynamics</a> · Shifts of finite type</div>\n    <div><a href=\"./symbolic-dynamics.html#sturmian\">Symbolic dynamics</a> · Sturmian sequences</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "sd-shifts",
           "html": "<div class=\"quiz\" data-concept=\"sd-shifts\"></div>"
@@ -43,6 +51,14 @@
           "html": "<div class=\"note\"><strong>Theorem.</strong> The entropy of the shift of a graph is $\\log\\lambda$, where $\\lambda$ is the largest eigenvalue of its matrix (if there is an infinite walk at all).</div>\n<p>If one can walk from each vertex to each other one, the graph is <strong>irreducible</strong>. Then the theorem of Oskar Perron and Georg Frobenius says that $\\lambda$ is a simple eigenvalue with a positive eigenvector. (It is also behind the <a href=\"./random-walks-and-mixing.html#stationary\">stationary distribution</a> of a random walk.) William Parry used it in 1964 to give the arrows probabilities: there is exactly one shift-invariant probability measure on an irreducible shift of finite type whose <a href=\"./ergodic-theory.html#entropy\">entropy as a measure</a> is as large as $h(X)$.</p>\n<p>Which numbers can $\\lambda$ be? Douglas Lind answered this in 1984. The numbers $\\lambda$ of the graphs in which all walks of some fixed length exist are exactly the <strong>Perron numbers</strong>: real algebraic integers $\\lambda\\ge1$ that are larger than the absolute value of each of their other conjugates.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#eigen\">Eigenvalues and eigenvectors</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#coding\">Symbolic dynamics</a> · Coding maps by symbols</div>\n    <div><a href=\"./symbolic-dynamics.html#sofic\">Symbolic dynamics</a> · Sofic shifts and sliding block codes</div>\n    <div><a href=\"./symbolic-dynamics.html#periodic\">Symbolic dynamics</a> · The zeta function of a shift</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "sd-finite-type",
           "html": "<div class=\"quiz\" data-concept=\"sd-finite-type\"></div>"
@@ -59,6 +75,14 @@
         {
           "type": "raw",
           "html": "<section id=\"periodic\">\n<h2>3. Counting periodic points</h2>\n<p>A sequence with $\\sigma^nx=x$ repeats after $n$ places. In the shift of a graph it is a closed walk of the length $n$. So their number is the sum of the diagonal entries of $A^n$:</p>\n$$p_n=\\operatorname{tr}A^n=\\lambda_1^n+\\dots+\\lambda_r^n,$$\n<p>with the eigenvalues $\\lambda_i$ of $A$. For the golden mean shift this gives the Lucas numbers $1,3,4,7,11,\\dots$</p>\n<p>All the numbers $p_n$ fit into one function, the <strong>zeta function</strong> of Michael Artin and Barry Mazur:</p>\n$$\\zeta(t)=\\exp\\Bigl(\\sum_{n\\ge1}\\frac{p_n}nt^n\\Bigr).$$\n<div class=\"note\"><strong>Theorem</strong> (Rufus Bowen and Oscar Lanford, 1970). For the shift of a graph with the matrix $A$,\n$$\\zeta(t)=\\frac1{\\det(I-tA)}.$$</div>\n<p><strong>Proof.</strong> For one eigenvalue, $\\sum_n\\tfrac{(\\lambda t)^n}n=-\\log(1-\\lambda t)$. The exponential of the sum over all eigenvalues is $\\prod_i\\tfrac1{1-\\lambda_it}$, and this is $\\tfrac1{\\det(I-tA)}$.</p>\n<p>So infinitely many numbers are known from finitely many. The formula is like the one for the <a href=\"./etale-cohomology.html#weil\">zeta function of a curve over a finite field</a>, where the solutions of equations are counted.</p>\n<p><strong>Example.</strong> For the full shift with two symbols $p_n=2^n$ and $\\zeta(t)=\\tfrac1{1-2t}$. The graph with two arrows in each direction and no loop has $\\det(I-tA)=1-4t^2$. It has the same entropy, but no fixed point. So the two shifts are different.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#det\">The determinant</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#conjugacy\">Symbolic dynamics</a> · Conjugacy of shifts of finite type</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -82,6 +106,10 @@
           "type": "quiz",
           "concept": "sd-sofic",
           "html": "<div class=\"quiz\" data-concept=\"sd-sofic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#automata\">Symbolic dynamics</a> · Cellular automata</div>\n    <div><a href=\"./symbolic-dynamics.html#conjugacy\">Symbolic dynamics</a> · Conjugacy of shifts of finite type</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -187,6 +215,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#open\">Symbolic dynamics</a> · Open questions on shifts</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -213,6 +245,10 @@
           "html": "<p>Now questions about $T$ become questions about sequences, and these are easy. Is there a point with a dense orbit? Write all finite words one after the other. Are there points with every period? Repeat a word. Do near points separate? Yes, as soon as their digits differ. These three properties are often taken together as the definition of <a href=\"./dynamical-systems.html#chaos\">chaos</a>.</p>\n<p>The coding is not perfect. Numbers like $\\tfrac12$ would have two sequences, and one of them is not used. For the entropy and for almost all points this does not matter.</p>\n<p>The same works for many systems. Stephen Smale’s <strong>horseshoe</strong> from the 1960s is a map that stretches a square and folds it. The points that stay in the square for all times, past and future, correspond exactly to the sequences in $\\{0,1\\}^{\\mathbb Z}$. Yakov Sinai and Bowen constructed good partitions, called <strong>Markov partitions</strong>, for all <strong>hyperbolic</strong> systems. These are systems in which nearby points separate or approach at an exponential rate in fixed directions. So shifts of finite type are models for a large part of <a href=\"./dynamical-systems.html#symbolic\">dynamical systems</a>.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#chaos\">Chaos and Lyapunov exponents</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "sd-coding",
           "html": "<div class=\"quiz\" data-concept=\"sd-coding\"></div>"
@@ -234,6 +270,10 @@
           "type": "quiz",
           "concept": "sd-conjugacy",
           "html": "<div class=\"quiz\" data-concept=\"sd-conjugacy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#open\">Symbolic dynamics</a> · Open questions on shifts</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -261,6 +301,14 @@
         {
           "type": "raw",
           "html": "<div class=\"note\"><strong>Garden of Eden theorem</strong> (Edward Moore 1962, John Myhill 1963). A cellular automaton on $\\mathbb Z^d$ is surjective exactly if it never gives the same next state to two different states that differ in only finitely many cells.</div>\n<p>So injective cellular automata on $\\mathbb Z^d$ are surjective. A state that has no state before it is called a Garden of Eden. In dimension $1$ an algorithm decides whether a rule is injective or surjective. In dimension $2$ there is no such algorithm. Jarkko Kari proved this around 1990.</p>\n<p>In the plane many simple questions become undecidable. Take a shift of finite type on $\\mathbb Z^2$: colourings of the grid with finitely many forbidden patterns. Is there any colouring at all? Robert Berger proved in 1966 that <a href=\"./computability-and-decidability.html#reductions\">no algorithm</a> can decide this. The reason is that some of these shifts are not empty, but have no periodic point. This is the same phenomenon as for the <a href=\"./discrete-geometry.html#tilings\">tilings without a period</a>. Even the entropies are different: Michael Hochman and Tom Meyerovitch showed in 2010 that they are exactly the numbers $\\ge0$ that an algorithm can approach from above.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./computability-and-decidability.html#reductions\">Undecidability via reduction</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#open\">Symbolic dynamics</a> · Open questions on shifts</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",

@@ -2273,7 +2273,8 @@ async function phoneDragCheck(page, attr, points, swiped) {
     await page.waitForTimeout(200);
     const now = await handle.boundingBox(), moved = await page.evaluate(() => scrollY) - top;
     assert(moved === 0, `${widget}: dragging ${mark} with a finger scrolled the page ${moved}px`);
-    assert(await handle.getAttribute('aria-label') !== said && now.y < box.y - 5, `${widget}: ${mark} did not follow the finger`);
+    // A mark that lives on a horizontal axis can follow the finger to the right only.
+    assert(await handle.getAttribute('aria-label') !== said && (now.y < box.y - 5 || (Math.abs(now.y - box.y) < 1 && now.x > box.x + 5)), `${widget}: ${mark} did not follow the finger`);
   }
   // Off its points a chart still holds the page; the tick numbers beside it scroll it, so a reader can get past.
   const board = page.locator(`#${swiped}-board`);
