@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesOverlap } from '../js/figures/layout.mjs';
-import { FRAME, GOALS, HANDLES, MATRICES, MENUS, REACH, apply, at, combination, coordinates, det, direction, dot, inBasis, invariantLines, kernelDirection, lineAngle, moved, nearest, norm, opening, pointAt, rank, readoutTeX, scene, singular, W } from '../js/figures/linear-plane-scene.mjs';
+import { FRAME, GOALS, HANDLES, MATRICES, MENUS, REACH, apply, at, combination, coordinates, det, direction, dot, inBasis, invariantLines, kernelDirection, lineAngle, mapParts, moved, nearest, norm, opening, pointAt, rank, readoutTeX, scene, singular, W } from '../js/figures/linear-plane-scene.mjs';
 
 const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) < tol, `${a} vs ${b}`);
 const MODES = Object.keys(HANDLES);
@@ -156,3 +156,58 @@ test('labels stay in the frame and off one another, at the page\'s size and a ph
   }
   assert.deepEqual(bad, []);
 });
+
+test('map showcase (#847): hidden before check, steps 1->2->3 highlight each contribution, handles negative coeff, rank-1 collapse, and coinciding guess', () => {
+  const base = opening('map'); // shear [[1,0],[1,1]], x = [2,-1] (negative coeff!), Tx = [1,-1]
+  // Hidden before Check: no y dot, no bold contribution arrows.
+  const hidden = scene('map', base, 760, 392);
+  assert.equal(hidden.dots.some((d) => d.id === 'y'), false);
+  assert.equal(hidden.arrows.some((a) => a.bold), false);
+
+  // Step 1: highlights only x1*Te1 (blue bold), hides x2*Te2 and y.
+  const s1 = scene('map', { ...base, revealed: true, step: 1 }, 760, 392);
+  assert.equal(s1.dots.some((d) => d.id === 'y'), false);
+  assert.deepEqual(s1.arrows.filter((a) => a.bold).map((a) => a.color), ['blue']);
+
+  // Step 2: highlights x2*Te2 (violet bold), keeps x1*Te1 dashed reference, still before final y dot.
+  const s2 = scene('map', { ...base, revealed: true, step: 2 }, 760, 392);
+  assert.equal(s2.dots.some((d) => d.id === 'y'), false);
+  assert.deepEqual(s2.arrows.filter((a) => a.bold).map((a) => a.color), ['violet']);
+
+  // Step 3 (direct jump to result): shows green bold resultant and y dot.
+  const s3 = scene('map', { ...base, revealed: true, step: 3 }, 760, 392);
+  assert.equal(s3.dots.some((d) => d.id === 'y'), true);
+  assert.deepEqual(s3.arrows.filter((a) => a.bold).map((a) => a.color), ['green']);
+
+  // Negative coefficient formatting in mapParts.
+  const parts = mapParts(base);
+  assert.deepEqual(parts.term1, [2, 0]);
+  assert.deepEqual(parts.term2, [-1, -1]);
+  assert.deepEqual(parts.sum, [1, -1]);
+  assert.match(parts.c2Text, /\(−1\)·Te₂ = \(−1, −1\)/);
+
+  // Coinciding guess and result emit distinct match ring and keep labels non-overlapping at desktop and phone sizes.
+  const exact = { ...base, g: /** @type {[number, number]} */ ([1, -1]), revealed: true, step: 3 };
+  assert.equal(mapParts(exact).coincides, true);
+  for (const [w, h] of [[760, 392], [330, 686]]) {
+    const sc = scene('map', exact, w, h);
+    assert.equal(sc.shapes.some((sh) => sh.cls === 'mv-match-ring'), true);
+    assert.equal(sc.dots.some((d) => d.id === 'g' && d.hollow), true);
+    assert.equal(sc.dots.some((d) => d.id === 'y' && !d.hollow), true);
+    sc.labels.forEach((a, i) => sc.labels.slice(i + 1).forEach((b) => {
+      assert.equal(boxesOverlap(a.box, b.box), false, `coinciding labels overlap at ${w}x${h}: ${a.id} vs ${b.id}`);
+    }));
+  }
+
+  // Rank-1 collapse (projection onto the x-axis): collapsed flag true, term2 = [0,0], result stays on x-axis.
+  const proj = { ...base, cols: MATRICES.project.cols.map((c) => [...c]), x: /** @type {[number, number]} */ ([2, -2]), g: /** @type {[number, number]} */ ([2, 0]), revealed: true, step: 3 };
+  const pParts = mapParts(proj);
+  assert.equal(pParts.collapsed, true);
+  assert.deepEqual(pParts.term2, [0, 0]);
+  assert.deepEqual(pParts.sum, [2, 0]);
+  assert.equal(pParts.coincides, true);
+  const pScene = scene('map', proj, 330, 686);
+  assert.equal(pScene.dots.some((d) => d.id === 'y'), true);
+  assert.equal(pScene.shapes.some((sh) => sh.cls === 'mv-match-ring'), true);
+});
+

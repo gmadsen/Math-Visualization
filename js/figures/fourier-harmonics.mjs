@@ -36,11 +36,14 @@ export function mountFourierHarmonics(widget) {
   const id = widget.id;
   const el = (/** @type {string} */ part) => /** @type {any} */ (document.getElementById(`${id}-${part}`));
   const board = /** @type {HTMLElement} */ (el('board'));
-  const sceneGroup = /** @type {SVGGElement} */ (board.querySelector('.mv-fourier-scene'));
-  const descEl = /** @type {SVGDescElement | null} */ (board.querySelector('desc'));
+  const drawings = [...board.querySelectorAll('.mv-fourier-svg')].map((svg) => ({
+    layout: /** @type {import('./fourier-harmonics-scene.mjs').LayoutName} */ (/** @type {SVGElement} */ (svg).dataset.layout),
+    scene: /** @type {SVGGElement} */ (svg.querySelector('.mv-fourier-scene')),
+    desc: /** @type {SVGDescElement} */ (svg.querySelector('desc')),
+  }));
   const targetGroup = /** @type {HTMLElement} */ (el('target'));
-  const termsIn = /** @type {HTMLInputElement} */ (document.getElementById('se-m') || el('n'));
-  const termsVal = /** @type {HTMLElement} */ (document.getElementById('se-m-v') || el('n-v'));
+  const termsIn = /** @type {HTMLInputElement} */ (el('n'));
+  const termsVal = /** @type {HTMLElement} */ (el('n-v'));
   const phaseIn = /** @type {HTMLInputElement} */ (el('phase'));
   const phaseVal = /** @type {HTMLElement} */ (el('phase-v'));
   const playBtn = /** @type {HTMLButtonElement} */ (el('play'));
@@ -89,7 +92,7 @@ export function mountFourierHarmonics(widget) {
       const prefix = isSelected ? '▸ ' : '';
       const suffix = isMuted ? ' (muted)' : '';
       btn.textContent = `${prefix}${termFormulaText(state.target, k)}${suffix}`;
-      btn.title = `Harmonic k = ${k}, c_${k} = ${coeffOf(state.target, k).toFixed(3)}${isMuted ? ' (muted)' : ''}`;
+      btn.title = `Term k = ${k}, c_${k} = ${coeffOf(state.target, k).toFixed(3)}${isMuted ? ' (muted)' : ''}`;
       btn.addEventListener('click', () => {
         stopPlay();
         cutoffNote = '';
@@ -116,10 +119,10 @@ export function mountFourierHarmonics(widget) {
     termsIn.min = String(N_MIN);
     termsIn.max = String(N_MAX);
     termsIn.value = String(state.nTerms);
-    termsVal.textContent = `${state.nTerms} (up to k=${2 * state.nTerms - 1})`;
+    termsVal.textContent = `${state.nTerms} (up to k = ${2 * state.nTerms - 1})`;
     phaseIn.value = String(Math.round((state.phase + 0.5) * 100));
     phaseVal.textContent = `x = ${state.phase.toFixed(2)}`;
-    playBtn.textContent = playing ? 'Pause' : 'Play phase';
+    playBtn.textContent = playing ? 'Pause' : 'Play';
     playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     const selMuted = state.mutedKs.includes(state.selectedK);
     muteBtn.textContent = selMuted ? `Restore k = ${state.selectedK}` : `Mute k = ${state.selectedK}`;
@@ -129,10 +132,11 @@ export function mountFourierHarmonics(widget) {
   }
 
   function draw() {
-    sceneGroup.innerHTML = drawSvgInner(state);
-    if (descEl) {
-      const mutedTxt = state.mutedKs.length ? ` with harmonic(s) ${state.mutedKs.join(', ')} muted` : '';
-      descEl.textContent = `Fourier partial sum of ${state.target} wave with ${state.nTerms} odd harmonics${mutedTxt}, selected k=${state.selectedK} highlighted beside tip-to-tail rotating phasors at phase x=${state.phase.toFixed(2)}.`;
+    const muted = state.mutedKs.length ? `, without the terms k=${state.mutedKs.join(', ')}` : '';
+    const text = `Sum of the first ${state.nTerms} terms for the ${state.target}${muted}. The term k=${state.selectedK} is highlighted, and the arrows of the terms stand end to end for x=${state.phase.toFixed(2)}.`;
+    for (const { layout, scene, desc } of drawings) {
+      scene.innerHTML = drawSvgInner(state, layout);
+      desc.textContent = text;
     }
     renderExpression();
     syncControls();
@@ -187,10 +191,10 @@ export function mountFourierHarmonics(widget) {
   let predictor = null;
   if (MVTeach && teachHost) {
     predictor = MVTeach.commit(teachHost, {
-      prompt: 'For the jump wave with $N=4$ harmonics, which feature disappears if you mute the fundamental $k=1$ term?',
+      prompt: 'Take the jump with $m=4$ terms. What happens to the sum if you mute the term with $k=1$?',
       options: PREDICTIONS,
       answer: () => predictionAnswer(),
-      explain: () => predictionWhy(state),
+      explain: () => predictionWhy(),
       onReveal: () => {
         stopPlay();
         cutoffNote = '';
@@ -223,8 +227,8 @@ export function mountFourierHarmonics(widget) {
     const norm = normalizeState({ ...state, nTerms: nextN });
     state = norm.state;
     const notes = [];
-    if (norm.clampedSelected) notes.push(`($k=${prevSelected}$ left cutoff; moved to $k=${state.selectedK}$).`);
-    if (norm.droppedMuted.length) notes.push(`(Muted $k=${norm.droppedMuted.join(',')}$ outside cutoff.)`);
+    if (norm.clampedSelected) notes.push(`The term $k=${prevSelected}$ is no longer in the sum, so $k=${state.selectedK}$ is selected.`);
+    if (norm.droppedMuted.length) notes.push(`$k=${norm.droppedMuted.join(',')}$ was muted and is no longer in the sum.`);
     cutoffNote = notes.join(' ');
     draw();
   });

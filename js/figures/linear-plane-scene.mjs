@@ -14,7 +14,7 @@ import { aroundPoint, boxAt, clipLine, clipSegment, placeLabels, plotFrame } fro
 /** @typedef {[number, number]} V */
 /** @typedef {[V, V]} Cols  the matrix as its two columns, the images of e₁ and e₂ */
 /** @typedef {'map' | 'kernel' | 'det' | 'basis' | 'eigen' | 'project' | 'stretch'} Mode */
-/** @typedef {{ cols: Cols, x: V, g: V, b1: V, b2: V, v: V, t: number, angle: number, revealed: boolean }} State */
+/** @typedef {{ cols: Cols, x: V, g: V, b1: V, b2: V, v: V, t: number, angle: number, revealed: boolean, step?: 1 | 2 | 3 }} State */
 /** @typedef {{ id: string, name: string, chart: 0 | 1, move: 'plane' | 'circle' | 'line', color: string, step: number }} Handle */
 
 const EPS = 1e-9;
@@ -163,8 +163,28 @@ export function opening(mode) {
   return {
     cols: copy(MATRICES[mode === 'basis' ? 'swap' : 'shear'].cols),
     x: mode === 'kernel' ? [1, 1] : [2, -1], g: [-2, 2], b1: [1, 0], b2: [0, 1],
-    v: mode === 'project' ? [1, 3] : [3, 1], t: -1, angle: mode === 'stretch' ? 150 : 110, revealed: false,
+    v: mode === 'project' ? [1, 3] : [3, 1], t: -1, angle: mode === 'stretch' ? 150 : 110, revealed: false, step: 3,
   };
+}
+
+/**
+ * Breakdown of Tx = x₁Te₁ + x₂Te₂ for the map showcase (#847): scaled basis images,
+ * their sum, whether the guess coincides with Tx, and whether T collapses the plane.
+ * @param {State} s
+ */
+export function mapParts(s) {
+  const clean = (/** @type {V} */ v) => /** @type {V} */ ([v[0] + 0, v[1] + 0]);
+  const term1 = clean(scale(s.cols[0], s.x[0]));
+  const term2 = clean(scale(s.cols[1], s.x[1]));
+  const sum = clean(add(term1, term2));
+  const coincides = norm(add(sum, scale(s.g, -1))) < 0.01;
+  const collapsed = rank(s.cols) < 2;
+  const fmtSigned = (/** @type {number} */ v) => num(v).replace('-', '−');
+  const fmtVec = (/** @type {V} */ v) => `(${fmtSigned(v[0])}, ${fmtSigned(v[1])})`;
+  const c1Text = `${fmtSigned(s.x[0])}·Te₁ = ${fmtVec(term1)}`;
+  const c2Text = `${s.x[1] < 0 ? `(${fmtSigned(s.x[1])})` : fmtSigned(s.x[1])}·Te₂ = ${fmtVec(term2)}`;
+  const sumText = `Tx = ${fmtVec(sum)}`;
+  return { term1, term2, sum, coincides, collapsed, c1Text, c2Text, sumText };
 }
 
 /** Where a handle is, in its chart. @param {Mode} mode @param {State} s @param {string} id @returns {V} */
@@ -381,7 +401,7 @@ export function scene(mode, s, w, h, { measure = estimateSize } = {}) {
 
   /** @type {{ chart: number, d: string, cls: string }[]} */
   const shapes = [];
-  /** @type {{ chart: number, from: Pt, to: Pt, color: string, dashed: boolean, head: boolean }[]} */
+  /** @type {{ chart: number, from: Pt, to: Pt, color: string, dashed: boolean, head: boolean, bold?: boolean }[]} */
   const arrows = [];
   /** @type {{ id: string, name: string, chart: number, p: Pt, color: string, handle: boolean, hollow: boolean }[]} */
   const dots = [];
@@ -413,12 +433,12 @@ export function scene(mode, s, w, h, { measure = estimateSize } = {}) {
   };
   /** @param {number} c @param {V[]} ps @param {string} cls */
   const polygon = (c, ps, cls) => shapes.push({ chart: c, d: `${path(ps.map((p) => px(c, p)))}Z`, cls });
-  /** @param {number} c @param {V} to @param {string} color @param {{ from?: V, dashed?: boolean, head?: boolean }} [o] */
-  const arrow = (c, to, color, { from = [0, 0], dashed = false, head = true } = {}) => {
+  /** @param {number} c @param {V} to @param {string} color @param {{ from?: V, dashed?: boolean, head?: boolean, bold?: boolean }} [o] */
+  const arrow = (c, to, color, { from = [0, 0], dashed = false, head = true, bold = false } = {}) => {
     const a = px(c, from), b = px(c, to);
     const seg = clipSegment(a, b, charts[c].plot);
     if (!seg || Math.hypot(b[0] - a[0], b[1] - a[1]) < 1) return;
-    arrows.push({ chart: c, from: seg[0], to: seg[1], color, dashed, head: head && Math.hypot(seg[1][0] - b[0], seg[1][1] - b[1]) < 0.5 });
+    arrows.push({ chart: c, from: seg[0], to: seg[1], color, dashed, head: head && Math.hypot(seg[1][0] - b[0], seg[1][1] - b[1]) < 0.5, bold });
     lines.push(seg);
   };
   const inside = (/** @type {V} */ z) => z.every((q) => Math.abs(q) <= half + 1e-6);
@@ -436,10 +456,23 @@ export function scene(mode, s, w, h, { measure = estimateSize } = {}) {
     E(); columns();
     arrow(0, s.x, 'yellow', { head: false });
     if (s.revealed) {
-      const y = apply(m, s.x), via = scale(m[0], s.x[0]);
-      arrow(1, via, 'blue', { dashed: true });
-      arrow(1, y, 'violet', { from: via, dashed: true });
-      mark('y', '<i>T</i><i>x</i>', 1, y, 'green');
+      const step = s.step ?? 3;
+      const { term1, sum: y, coincides } = mapParts(s);
+      if (step >= 1) arrow(1, term1, 'blue', { dashed: step !== 1, bold: step === 1 });
+      if (step >= 2) arrow(1, y, 'violet', { from: term1, dashed: step !== 2, bold: step === 2 });
+      if (step === 3) {
+        arrow(1, y, 'green', { dashed: false, bold: true });
+        mark('y', '<i>T</i><i>x</i>', 1, y, 'green');
+        if (coincides && inside(y)) {
+          // Outer green diamond ring around coinciding G and Tx so both stay distinguishable.
+          const [cx, cy] = px(1, y), r = RADIUS + 5;
+          shapes.push({
+            chart: 1,
+            d: `M${(cx).toFixed(1)},${(cy - r).toFixed(1)}L${(cx + r).toFixed(1)},${(cy).toFixed(1)}L${(cx).toFixed(1)},${(cy + r).toFixed(1)}L${(cx - r).toFixed(1)},${(cy).toFixed(1)}Z`,
+            cls: 'mv-match-ring',
+          });
+        }
+      }
     }
   } else if (mode === 'kernel') {
     const r = rank(m);
