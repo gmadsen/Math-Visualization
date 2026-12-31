@@ -1,0 +1,343 @@
+{
+  "topic": "symbolic-dynamics",
+  "title": "Symbolic dynamics",
+  "hero": "<section class=\"hero\">\n  <h1>Symbolic dynamics: motion written in symbols</h1>\n  <p class=\"sub\">Replace a moving point by a sequence of symbols, and its motion by a shift. Then chaos can be counted: with walks on a graph, words from a line, digits of a number, and rows of cells that change all at once.</p>\n</section>",
+  "sections": [
+    {
+      "id": "shifts",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"shifts\">\n<h2>1. A moving point as a sequence</h2>\n<p>Follow a point that moves by a fixed rule, and write down only a rough note at each step, for example left or right. The point becomes a sequence of symbols. One step of the motion becomes a shift of the sequence by one place. <strong>Symbolic dynamics</strong> studies motion through such sequences.</p>\n<p>Take a finite set $\\mathcal A$ of symbols, the <strong>alphabet</strong>. Let $\\mathcal A^{\\mathbb Z}$ be the set of all sequences $x=\\dots x_{-1}x_0x_1x_2\\dots$ that are infinite in both directions. The <strong>shift</strong> $\\sigma$ moves such a sequence by one place:</p>\n$$(\\sigma x)_i=x_{i+1}.$$\n<p>Two sequences are near to each other if they agree on a long piece around the place $0$. With this distance $\\mathcal A^{\\mathbb Z}$ is <a href=\"./point-set-topology.html#compact\">compact</a>, and $\\sigma$ is continuous.</p>\n<div class=\"note\"><strong>Definition.</strong> A <strong>shift space</strong> is a closed set $X\\subset \\mathcal A^{\\mathbb Z}$ with $\\sigma(X)=X$. This means the same as: there is a list of forbidden words, and $X$ consists of all sequences in which none of them occurs.</div>\n<p>All of $\\mathcal A^{\\mathbb Z}$ is the <strong>full shift</strong>. If we forbid only the word $11$, we get the <strong>golden mean shift</strong>. If we forbid $10^n1$ for all odd $n$, where $0^n$ means $n$ zeros, we get the <strong>even shift</strong>: between two ones there is always an even number of zeros.</p>\n<p>How many words of the length $n$ occur in $X$? Let $w_n$ be this number. It grows roughly like $e^{hn}$, where</p>\n$$h(X)=\\lim_{n\\to\\infty}\\frac{\\log w_n}n$$\n<p>is the <strong>entropy</strong> of the shift space. The limit exists, because $w_{m+n}\\le w_mw_n$. The full shift with $k$ symbols has the entropy $\\log k$. It measures how much freedom is left at each step. Claude Shannon used this number in 1948 for channels that cannot carry every word (compare the <a href=\"./information-theory.html#entropy\">entropy of information theory</a>).</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#symbolic\">Symbolic dynamics</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./arithmetic-dynamics.html#p-adic\">Arithmetic dynamics</a> · Orbits in p-adic distance</div>\n    <div><a href=\"./symbolic-dynamics.html#finite-type\">Symbolic dynamics</a> · Shifts of finite type</div>\n    <div><a href=\"./symbolic-dynamics.html#sturmian\">Symbolic dynamics</a> · Sturmian sequences</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-shifts",
+          "html": "<div class=\"quiz\" data-concept=\"sd-shifts\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "finite-type",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"finite-type\">\n<h2>2. Walks on a graph</h2>\n<p>If finitely many forbidden words are enough, $X$ is a <strong>shift of finite type</strong>. Such a shift has a short memory. So one can draw it as a graph: the sequences are the walks along the arrows, infinite in both directions. The symbols are the arrows themselves.</p>\n<p>All information is in the matrix $A$ whose entry $A_{ij}$ is the number of arrows from vertex $i$ to vertex $j$. The number of walks of the length $n$ from $i$ to $j$ is the entry $(i,j)$ of $A^n$. In the figure you choose a graph with two vertices. The number $\\lambda$ is the largest eigenvalue of $A$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "shift-charts",
+          "params": {
+            "widgetId": "w-graph",
+            "mode": "graph",
+            "title": "How fast does the number of walks grow?",
+            "hint": "choose the numbers of arrows; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem.</strong> The entropy of the shift of a graph is $\\log\\lambda$, where $\\lambda$ is the largest eigenvalue of its matrix (if there is an infinite walk at all).</div>\n<p>If one can walk from each vertex to each other one, the graph is <strong>irreducible</strong>. Then the theorem of Oskar Perron and Georg Frobenius says that $\\lambda$ is a simple eigenvalue with a positive eigenvector. (It is also behind the <a href=\"./random-walks-and-mixing.html#stationary\">stationary distribution</a> of a random walk.) William Parry used it in 1964 to give the arrows probabilities: there is exactly one shift-invariant probability measure on an irreducible shift of finite type whose <a href=\"./ergodic-theory.html#entropy\">entropy as a measure</a> is as large as $h(X)$.</p>\n<p>Which numbers can $\\lambda$ be? Douglas Lind answered this in 1984. The numbers $\\lambda$ of irreducible graphs in which the lengths of the cycles have no common factor are exactly the <strong>Perron numbers</strong>: real algebraic integers $\\lambda\\ge1$ that are larger than the absolute value of each of their other conjugates.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#eigen\">Eigenvalues and eigenvectors</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#coding\">Symbolic dynamics</a> · Coding maps by symbols</div>\n    <div><a href=\"./symbolic-dynamics.html#sofic\">Symbolic dynamics</a> · Sofic shifts and sliding block codes</div>\n    <div><a href=\"./symbolic-dynamics.html#periodic\">Symbolic dynamics</a> · The zeta function of a shift</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-finite-type",
+          "html": "<div class=\"quiz\" data-concept=\"sd-finite-type\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "periodic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"periodic\">\n<h2>3. Counting periodic points</h2>\n<p>A sequence with $\\sigma^nx=x$ repeats after $n$ places. In the shift of a graph it is a closed walk of the length $n$. So their number is the sum of the diagonal entries of $A^n$:</p>\n$$p_n=\\operatorname{tr}A^n=\\lambda_1^n+\\dots+\\lambda_r^n,$$\n<p>with the eigenvalues $\\lambda_i$ of $A$. For the golden mean shift this gives the Lucas numbers $1,3,4,7,11,\\dots$</p>\n<p>All the numbers $p_n$ fit into one function, the <strong>zeta function</strong> of Michael Artin and Barry Mazur:</p>\n$$\\zeta(t)=\\exp\\Bigl(\\sum_{n\\ge1}\\frac{p_n}nt^n\\Bigr).$$\n<div class=\"note\"><strong>Theorem</strong> (Rufus Bowen and Oscar Lanford, 1970). For the shift of a graph with the matrix $A$,\n$$\\zeta(t)=\\frac1{\\det(I-tA)}.$$</div>\n<p><strong>Proof.</strong> For one eigenvalue, $\\sum_n\\tfrac{(\\lambda t)^n}n=-\\log(1-\\lambda t)$. The exponential of the sum over all eigenvalues is $\\prod_i\\tfrac1{1-\\lambda_it}$, and this is $\\tfrac1{\\det(I-tA)}$.</p>\n<p>So infinitely many numbers are known from finitely many. The formula is like the one for the <a href=\"./etale-cohomology.html#weil\">zeta function of a curve over a finite field</a>, where the solutions of equations are counted.</p>\n<p><strong>Example.</strong> For the full shift with two symbols $p_n=2^n$ and $\\zeta(t)=\\tfrac1{1-2t}$. The graph with two arrows in each direction and no loop has $\\det(I-tA)=1-4t^2$. It has the same entropy, but no fixed point. So the two shifts are different.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-algebra.html#det\">The determinant</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#conjugacy\">Symbolic dynamics</a> · Conjugacy of shifts of finite type</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-periodic",
+          "html": "<div class=\"quiz\" data-concept=\"sd-periodic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sofic",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sofic\">\n<h2>4. Sofic shifts</h2>\n<p>The even shift is not of finite type. After many zeros one has to remember whether their number is even, and no fixed length of memory is enough. But a machine with two states can check it. Benjamin Weiss studied such shifts in 1973 and called them <strong>sofic</strong>, from the Hebrew word for finite.</p>\n<div class=\"note\"><strong>Definition.</strong> A shift space is <strong>sofic</strong> if it consists of the labels of all walks on a finite graph whose arrows carry symbols. Different arrows may carry the same symbol.</div>\n<p>For the even shift take two vertices. At the first one there is a loop with the label $1$. An arrow with the label $0$ goes to the second vertex, and another one with the label $0$ comes back.</p>\n<p>A map between shift spaces that commutes with $\\sigma$ and is continuous has a very simple form. It is a <strong>sliding block code</strong>: the symbol $y_i$ of the image depends only on $x_{i-r},\\dots,x_{i+r}$ for a fixed $r$. This is the theorem of Morton Curtis, Gustav Hedlund and Roger Lyndon, published in 1969. The reason is that a continuous function on a compact space is uniformly continuous. So sofic shifts are exactly the images of shifts of finite type under sliding block codes.</p>\n<p>In the language of computer science, the words of a sofic shift form a <strong>regular language</strong>. Not every shift space is so simple. There are uncountably many shift spaces with two symbols, but only countably many sofic ones. The next section shows some that are not sofic.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-sofic",
+          "html": "<div class=\"quiz\" data-concept=\"sd-sofic\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#automata\">Symbolic dynamics</a> · Cellular automata</div>\n    <div><a href=\"./symbolic-dynamics.html#conjugacy\">Symbolic dynamics</a> · Conjugacy of shifts of finite type</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sturmian",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sturmian\">\n<h2>5. The simplest sequences without a period</h2>\n<p>How simple can a sequence be that does not repeat? Let $p(n)$ be the number of different words of the length $n$ that occur in it. Draw a line with a slope $\\alpha$ between $0$ and $1$, and follow it with a staircase on the grid. Write $1$ (pink) if the staircase goes up at the end of a step, and $0$ (blue) if it does not.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "shift-charts",
+          "params": {
+            "widgetId": "w-word",
+            "mode": "word",
+            "title": "Words from a line",
+            "hint": "choose one of eight slopes and the length of the words; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For an irrational slope there are exactly $n+1$ words of each length $n$. These sequences are called <strong>Sturmian</strong>. The slope $\\tfrac{\\sqrt5-1}2$ gives the Fibonacci word. It also comes from the rule that replaces $1$ by $10$ and $0$ by $1$, again and again: $1,10,101,10110,\\dots$ Nothing simpler is possible:</p>\n<div class=\"note\"><strong>Theorem</strong> (Marston Morse and Gustav Hedlund, 1938). If $p(n)\\le n$ for a single $n\\ge1$, then the sequence is periodic.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-morse",
+            "title": "Few words force a period",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 122",
+            "steps": [
+              {
+                "title": "What is given",
+                "body": "Let $x$ be a sequence that is infinite in both directions, with $p(n)\\le n$ for some $n$. The numbers $p(1),p(2),\\dots$ never get smaller, because every word can be continued. If $p(1)=1$, the sequence is constant. So let $p(1)\\ge2$.",
+                "svgInner": "<path d=\"M24,104H190M24,104V14\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M38,74L158,14\" stroke=\"var(--mute)\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><circle cx=\"38\" cy=\"74\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"38\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">1</text><circle cx=\"68\" cy=\"59\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"68\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">2</text><circle cx=\"98\" cy=\"44\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"98\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">3</text><circle cx=\"128\" cy=\"44\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"128\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">4</text><circle cx=\"158\" cy=\"44\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"158\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">5</text><text x=\"200\" y=\"56\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">p(5) = 4, below</text><text x=\"200\" y=\"75\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the dashed line k + 1</text>"
+              },
+              {
+                "title": "A step without growth",
+                "body": "The numbers start with at least $2$ at $k=1$ and are at most $n$ at $k=n$. If each step added at least $1$, we would have $p(n)\\ge n+1$. So $p(k+1)=p(k)$ for some $k\\lt n$.",
+                "svgInner": "<path d=\"M24,104H190M24,104V14\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.5\"/><path d=\"M38,74L158,14\" stroke=\"var(--mute)\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><circle cx=\"38\" cy=\"74\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"38\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">1</text><circle cx=\"68\" cy=\"59\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"68\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">2</text><circle cx=\"98\" cy=\"44\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"98\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">3</text><circle cx=\"128\" cy=\"44\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"128\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">4</text><circle cx=\"158\" cy=\"44\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"158\" y=\"119\" font-size=\"13\" text-anchor=\"middle\">5</text><path d=\"M98,44H128\" stroke=\"var(--green)\" stroke-width=\"4\"/><circle cx=\"98\" cy=\"44\" r=\"4.5\" fill=\"var(--yellow)\"/><circle cx=\"128\" cy=\"44\" r=\"4.5\" fill=\"var(--yellow)\"/><text x=\"200\" y=\"56\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a step without</text><text x=\"200\" y=\"75\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">growth</text>",
+                "ask": {
+                  "prompt": "What follows from $p(1)\\ge2$ and $p(n)\\le n$?",
+                  "options": [
+                    "$p(k+1)=p(k)$ for some $k$",
+                    "$p(k+1)\\lt p(k)$ for some $k$",
+                    "$p(k)=k$ for all $k$"
+                  ],
+                  "answer": 0,
+                  "why": "From $k=1$ to $k=n$ there are $n-1$ steps, but the growth is at most $n-2$."
+                }
+              },
+              {
+                "title": "No choice",
+                "body": "Every word of the length $k$ begins some word of the length $k+1$. There are equally many of both. So each word of the length $k$ has only <em>one</em> next letter. In the same way it has only one letter before it.",
+                "svgInner": "<rect x=\"105\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"115\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"127\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"137\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"149\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"159\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"171\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"181\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"83\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"93\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"193\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"203\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><text x=\"149\" y=\"82\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">a word of the length k</text><text x=\"149\" y=\"103\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">one letter before it, one letter after it</text>",
+                "ask": {
+                  "prompt": "What does $p(k+1)=p(k)$ say about the next letter?",
+                  "options": [
+                    "It is always $0$.",
+                    "It is the same after every word.",
+                    "After each word of the length $k$ there is only one possible letter."
+                  ],
+                  "answer": 2,
+                  "why": "If one word had two continuations, there would be more words of the length $k+1$ than of the length $k$."
+                }
+              },
+              {
+                "title": "The sequence repeats",
+                "body": "There are only finitely many words of the length $k$. So some word occurs at two places, at a distance $d$. From both places the sequence goes on in the same way, to the right and to the left. So it has the period $d$.",
+                "svgInner": "<rect x=\"11\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"21\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"33\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"43\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"55\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"65\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"77\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"87\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"99\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"109\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"121\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"131\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"143\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"153\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"165\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"175\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"187\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"197\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"209\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"219\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"231\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--yellow)\" stroke-width=\"2\"/><text x=\"241\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"253\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"263\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"275\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"285\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><rect x=\"297\" y=\"36\" width=\"20\" height=\"24\" fill=\"var(--panel2)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"307\" y=\"53\" font-size=\"15\" text-anchor=\"middle\">0</text><path d=\"M11,26V18H165V26\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"2\"/><text x=\"88\" y=\"12\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--green) var(--accent-text-mix), var(--ink))\">the distance d</text><text x=\"165\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the same word twice,</text><text x=\"165\" y=\"107\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">and the same letters after it</text>",
+                "ask": {
+                  "prompt": "Why must some word of the length $k$ occur twice?",
+                  "options": [
+                    "because the sequence is Sturmian",
+                    "because there are infinitely many places and only finitely many words",
+                    "because $k$ is even"
+                  ],
+                  "answer": 1,
+                  "why": "This is the pigeonhole principle."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-morse"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The set of all sequences with the same words as a Sturmian one is a shift space of the entropy $0$. It is <strong>minimal</strong>: every orbit in it is dense. So it has no periodic points, and it is not sofic: a sofic shift that is not empty always has some, from the cycles of its graph. Its motion is the rotation of a circle by the angle $\\alpha$, written in symbols (compare <a href=\"./continued-fractions.html\">continued fractions</a>).</p>\n<p>What happens for a plane instead of a line of places? Maurice Nivat conjectured in 1997: if a colouring of $\\mathbb Z^2$ has at most $mn$ different $m\\times n$ patterns for some $m$ and $n$, then it has a period. Section 9 says what is known.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-sturmian",
+          "html": "<div class=\"quiz\" data-concept=\"sd-sturmian\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#open\">Symbolic dynamics</a> · Open questions on shifts</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "coding",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"coding\">\n<h2>6. Coding a map</h2>\n<p>Now we come back to the start: points that move. Take $T(x)=2x$ on $[0,1)$, where the whole part is thrown away. Write $0$ if $x\\lt\\tfrac12$ and $1$ if $x\\ge\\tfrac12$, then apply $T$, and so on. The symbols are the digits of $x$ in base $2$, and $T$ throws the first one away. In the figure $x$ is a fraction. The green way goes up to the graph, then to the diagonal, and so on.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "shift-charts",
+          "params": {
+            "widgetId": "w-code",
+            "mode": "code",
+            "title": "Digits as a way",
+            "hint": "drag $x$ and choose its denominator; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Now questions about $T$ become questions about sequences, and these are easy. Is there a point with a dense orbit? Write all finite words one after the other. Is there a periodic point near every point? Take the first digits of the point and repeat them. Do near points separate? Yes, as soon as their digits differ. These three properties are often taken together as the definition of <a href=\"./dynamical-systems.html#chaos\">chaos</a>.</p>\n<p>The coding is not perfect. Numbers like $\\tfrac12$ would have two sequences, and one of them is not used. For the entropy and for almost all points this does not matter.</p>\n<p>The same works for many systems. Stephen Smale’s <strong>horseshoe</strong> from the 1960s is a map that stretches a square and folds it. The points that stay in the square for all times, past and future, correspond exactly to the sequences in $\\{0,1\\}^{\\mathbb Z}$. Yakov Sinai and Bowen constructed good partitions, called <strong>Markov partitions</strong>, for all <strong>hyperbolic</strong> systems. These are systems in which nearby points separate or approach at an exponential rate, in certain directions at each point. So shifts of finite type are models for a large part of <a href=\"./dynamical-systems.html#symbolic\">dynamical systems</a>.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#chaos\">Chaos and Lyapunov exponents</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-coding",
+          "html": "<div class=\"quiz\" data-concept=\"sd-coding\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "conjugacy",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"conjugacy\">\n<h2>7. When are two shifts the same?</h2>\n<p>Two shift spaces are <strong>conjugate</strong> if there is a sliding block code from one to the other that has an inverse of the same kind. Then they have the same entropy and equally many points of each period. Is there a way to decide it for two graphs?</p>\n<p>Different graphs can give conjugate shifts. For example, one can split a vertex into two and divide its arrows. Robert Williams found in 1973 what this means for the matrices.</p>\n<div class=\"note\"><strong>Theorem</strong> (Williams). The shifts of two graphs with the matrices $A$ and $B$ are conjugate exactly if one can go from $A$ to $B$ in finitely many steps of the form\n$$A=RS\\quad\\longrightarrow\\quad SR=B$$\nwith rectangular matrices $R$ and $S$ of non-negative integers. This is called <strong>strong shift equivalence</strong>.</div>\n<p><strong>Example.</strong> $(2)=\\begin{pmatrix}1&1\\end{pmatrix}\\begin{pmatrix}1\\\\1\\end{pmatrix}$, and in the other order the product is $\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$. So the graph with two loops at one vertex and the graph with two vertices and all four arrows both give the full shift with two symbols.</p>\n<p>The trouble is that the definition does not say how many steps and how large matrices are needed. For fifty years no algorithm was known (see section 9). Williams compared this with a simpler relation, <strong>shift equivalence</strong>: there are $R,S$ and a number $\\ell$ with</p>\n$$AR=RB,\\quad SA=BS,\\quad A^\\ell=RS,\\quad B^\\ell=SR.$$\n<p>This one can be decided by an algorithm, as Ki Hang Kim and Fred Roush showed. Williams conjectured that the two relations are the same. Kim and Roush refuted this, in 1992 for reducible graphs and in 1999 for irreducible ones.</p>\n<p>A weaker relation has a complete answer. Two irreducible shifts of finite type with the same entropy are <strong>finitely equivalent</strong>: a third one maps onto both, with finitely many points over each point. Parry proved it in 1977. For practical coding there is a theorem of Roy Adler, Don Coppersmith and Martin Hassner from 1983. It says how to turn any data into sequences that a disk can store, if the entropy is large enough.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-conjugacy",
+          "html": "<div class=\"quiz\" data-concept=\"sd-conjugacy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#open\">Symbolic dynamics</a> · Open questions on shifts</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "automata",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"automata\">\n<h2>8. Cellular automata and the plane</h2>\n<p>A sliding block code from a full shift to itself is a <strong>cellular automaton</strong>. All cells change at the same time, and each one looks only at its neighbours. With two symbols and one neighbour on each side there are $2^8=256$ rules. The number of a rule is $\\sum f(a,b,c)\\,2^{4a+2b+c}$, where $f(a,b,c)$ is the new value of a cell $b$ with the neighbours $a$ and $c$. In the figure the top row is given, and time runs down. The row is closed to a ring. The readout is about rows that are infinite in both directions.</p>\n<p>A rule is <strong>injective</strong> if two different rows never have the same next row. It is <strong>surjective</strong> if every row is the next row of some row.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "shift-charts",
+          "params": {
+            "widgetId": "w-rule",
+            "mode": "rule",
+            "title": "One of 256 rules",
+            "hint": "choose the number of the rule; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Garden of Eden theorem</strong> (Edward Moore 1962, John Myhill 1963). A cellular automaton on $\\mathbb Z^d$ is surjective exactly if it never gives the same next state to two different states that differ in only finitely many cells.</div>\n<p>So injective cellular automata on $\\mathbb Z^d$ are surjective. A state that has no state before it is called a Garden of Eden. In dimension $1$ an algorithm decides whether a rule is injective or surjective. In dimension $2$ there is no such algorithm. Jarkko Kari proved this around 1990.</p>\n<p>In the plane many simple questions become undecidable. Take a shift of finite type on $\\mathbb Z^2$: colourings of the grid with finitely many forbidden patterns. Is there any colouring at all? Robert Berger proved in 1966 that <a href=\"./computability-and-decidability.html#reductions\">no algorithm</a> can decide this. The reason is that some of these shifts are not empty, but have no periodic point. This is the same phenomenon as for the <a href=\"./discrete-geometry.html#tilings\">tilings without a period</a>. Even the entropies are different: Michael Hochman and Tom Meyerovitch showed in 2010 that they are exactly the numbers $\\ge0$ that an algorithm can approach from above.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./computability-and-decidability.html#reductions\">Undecidability via reduction</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./symbolic-dynamics.html#open\">Symbolic dynamics</a> · Open questions on shifts</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-automata",
+          "html": "<div class=\"quiz\" data-concept=\"sd-automata\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"open\">\n<h2>9. The year 2026</h2>\n<p>This is the state of some large questions on 31 December 2026.</p>\n<ul>\n<li><strong>Is conjugacy decidable?</strong> For the shifts of two finite graphs this has been the main open question since Williams’s work in 1973. In December 2026 three texts said yes. Ruijun Wang published a proof for all finite graphs. A note published by Anthropic, written by its AI model Claude, claims the same. Both proofs were checked by a computer in the language Lean. Boris Bilich, Kevin Brix, Chris Bruce and Adam Dor-On give an algorithm in a preprint, for irreducible graphs in which the lengths of the cycles have no common factor. None of these texts is refereed yet, and we know of no independent check.</li>\n<li><strong>Injective automata on groups.</strong> Replace $\\mathbb Z^d$ by any group $G$. Walter Gottschalk asked in 1973 whether an injective cellular automaton on $G$ is always surjective. Mikhail Gromov and Benjamin Weiss proved it for all <strong>sofic</strong> groups. These are groups that can be approximated by finite permutations, and the word is the same as in section 4. For a long time no group was known that is not sofic. In the summer of 2026 OpenAI announced the first one, and mathematicians soon found others. In October OpenAI published a group with an automaton that is injective but not surjective. So the answer to Gottschalk’s question is no. In November Andrei Jaikin-Zapirain wrote out a proof of the key step for human readers. All these papers are still preprints.</li>\n<li><strong>Multiplication by $2$ and by $3$.</strong> Hillel Furstenberg proved in 1967 that a closed infinite subset of the circle that is invariant under $x\\mapsto2x$ and $x\\mapsto3x$ is the whole circle. He asked for the same about measures: is the length the only invariant probability measure without atoms that cannot be split? Daniel Rudolph proved it in 1990 for measures of positive entropy. The case of entropy $0$ is open.</li>\n<li><strong>Nivat’s conjecture.</strong> Van Cyr and Bryna Kra proved in 2015 that at most $\\tfrac{mn}2$ patterns force a period. Since September 2026 several proofs of the full statement have been published on the internet. They were found with AI models, and a computer has checked them in Lean. But no mathematician has published a review yet, as far as we know. So we call it a claim.</li>\n</ul>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "sd-open",
+          "html": "<div class=\"quiz\" data-concept=\"sd-open\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}

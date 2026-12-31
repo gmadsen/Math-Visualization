@@ -375,7 +375,6 @@ const BOOT_ONLY = [
   'osculating-circle-2d',
   'q-learning-grid-world',
   'sampling-box',
-  'simplicial-glue',
   'torus-orbit-explorer',
   'unroll-the-cover',
 ];

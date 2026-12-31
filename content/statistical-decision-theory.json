@@ -1,0 +1,351 @@
+{
+  "topic": "statistical-decision-theory",
+  "title": "Statistical decision theory",
+  "hero": "<section class=\"hero\">\n  <h1>Statistical decision theory: how to choose when data have chance in them</h1>\n  <p class=\"sub\">Each rule for a decision has a risk that depends on the unknown state. Average it, or look at the worst case, and use symmetry. On the way we meet a famous surprise: for three or more unknown numbers the obvious estimate is not the best.</p>\n</section>",
+  "sections": [
+    {
+      "id": "risk",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"risk\">\n<h2>1. How good is a rule?</h2>\n<p>A doctor sees a test result and must choose a treatment. An engineer measures a length ten times and must write down one number. In both cases somebody has data with chance in it, must do something, and pays for errors. Abraham Wald made one theory of all such problems, in papers from 1939 on and in a book of 1950.</p>\n<p>It has four parts:</p>\n<ul>\n<li>the <strong>state</strong> $\\theta$, which we do not know,</li>\n<li>the data $X$, whose distribution $P_\\theta$ depends on the state,</li>\n<li>the <strong>actions</strong> $a$ from which we choose,</li>\n<li>the <strong>loss</strong> $L(\\theta,a)\\ge0$ that we pay for the action $a$ in the state $\\theta$.</li>\n</ul>\n<p>A <strong>decision rule</strong> $\\delta$ says which action $\\delta(X)$ to take for each possible data. Its <strong>risk</strong> is the <a href=\"./probability-theory.html#expectation\">expected</a> loss</p>\n$$R(\\theta,\\delta)=\\mathbb E_\\theta\\,L(\\theta,\\delta(X)).$$\n<p>The risk is a function of the state, not a number. If we <a href=\"./mathematical-statistics.html#estimators\">estimate</a> a number $\\theta$, the action is the estimate, and a usual loss is $(\\theta-a)^2$. Then the risk is the mean squared error.</p>\n<p><strong>Example.</strong> A coin lands on heads with the unknown probability $p$. We toss it $n$ times and see $X$ heads. The blue curve in the figure is the risk of the estimate $\\tfrac Xn$. The yellow curve belongs to</p>\n$$\\frac{X+k}{n+2k}.$$\n<p>This rule acts as if we had seen $k$ more heads and $k$ more tails. The figure shows both risks multiplied by $n$, so that the blue curve is the same for all $n$.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "risk-charts",
+          "params": {
+            "widgetId": "w-coin",
+            "mode": "coin",
+            "title": "Two rules for one coin",
+            "hint": "choose the number of tosses and of added heads and tails; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>In most cases the curves cross. So there is no best rule without a further principle. The next sections treat the principles that people use.</p>\n<p>Two facts help in all of them. One may also choose an action by chance, with a <strong>randomized</strong> rule. But if the actions form a <a href=\"./convex-optimization.html#convex-sets-functions\">convex set</a> in $\\mathbb R^k$ and the loss is convex in the action, then the mean of the random action is at least as good, by Jensen’s inequality. And it is enough to look at rules that depend on a <a href=\"./mathematical-statistics.html#estimators\">sufficient statistic</a>, if randomized ones are allowed.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#estimators\">Point estimators: bias, consistency, MSE, sufficiency</a></li>\n    <li><a href=\"./probability-theory.html#expectation\">Expectation, variance, and moments</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-decision-theory.html#bayes\">Statistical decision theory</a> · Bayes rules</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-risk",
+          "html": "<div class=\"quiz\" data-concept=\"dec-risk\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "bayes",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"bayes\">\n<h2>2. If the states have probabilities</h2>\n<p>Suppose that we know how probable each state is before we see the data. This is a <a href=\"./mathematical-statistics.html#bayesian\">prior</a> $\\pi$. Then each rule has one number, its mean risk $\\int R(\\theta,\\delta)\\,d\\pi(\\theta)$. A rule with the smallest mean risk is a <strong>Bayes rule</strong>, and this smallest value is the <strong>Bayes risk</strong> of $\\pi$.</p>\n<div class=\"note\"><strong>How to find it.</strong> For each value $x$ of the data, take the posterior distribution of $\\theta$ given $X=x$, and choose the action with the smallest expected loss under it.</div>\n<p>So we need not search among all functions $\\delta$. We solve one small problem for each $x$. The solution depends on the loss:</p>\n<table class=\"plain\"><thead><tr><th>Loss</th><th>Bayes rule</th></tr></thead><tbody>\n<tr><td>$(\\theta-a)^2$</td><td>the mean of the posterior distribution</td></tr>\n<tr><td>$|\\theta-a|$</td><td>a median of it</td></tr>\n<tr><td>$1$ if $a\\ne\\theta$, else $0$</td><td>a most probable state (for finitely many states)</td></tr>\n</tbody></table>\n<p>The yellow rule of section 1 with $a\\gt0$ is the Bayes rule for the prior with the density proportional to $p^{a-1}(1-p)^{a-1}$.</p>\n<p>The figure shows a problem with two states and a <strong>signal</strong>, which names the right state with the probability $q$. We must name the state, and an error costs $1$. There are four rules:</p>\n<ul>\n<li>A: always say “state 1”.</li>\n<li>B: always say “state 2”.</li>\n<li>F: follow the signal.</li>\n<li>O: say the opposite of the signal.</li>\n</ul>\n<p>Each rule is a point. Its coordinates are its risks in the two states. If we choose among the rules by chance, we get all points of the blue region. The number $\\pi$ is the prior probability of state 1. On the pink line are all points with the smallest possible mean risk.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "risk-charts",
+          "params": {
+            "widgetId": "w-rules",
+            "mode": "rules",
+            "title": "Which rule is best for this prior?",
+            "hint": "choose the prior and the signal; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For another prior the line has another slope. It always touches the region from below on the left.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#bayesian\">Bayesian inference: posteriors, conjugate priors, credible intervals</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-decision-theory.html#admissible\">Statistical decision theory</a> · Admissible rules</div>\n    <div><a href=\"./statistical-decision-theory.html#minimax\">Statistical decision theory</a> · Minimax rules</div>\n    <div><a href=\"./statistical-decision-theory.html#tests\">Statistical decision theory</a> · Tests as decisions</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-bayes",
+          "html": "<div class=\"quiz\" data-concept=\"dec-bayes\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "admissible",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"admissible\">\n<h2>3. Rules that nobody should use</h2>\n<p>A rule $\\delta'$ is <strong>better</strong> than $\\delta$ if $R(\\theta,\\delta')\\le R(\\theta,\\delta)$ for all $\\theta$, with $\\lt$ for at least one $\\theta$. If there is a better rule, $\\delta$ is called <strong>inadmissible</strong>. Otherwise it is <strong>admissible</strong>. In the last figure O is inadmissible, because F is better.</p>\n<p>Admissible does not mean good. The rule “always estimate $p=\\tfrac12$” has the risk $0$ at $p=\\tfrac12$. It is admissible, since no other rule has that. But it does not look at the data at all.</p>\n<div class=\"note\"><strong>Theorem.</strong> Let there be finitely many states.\n<ul>\n<li>If the prior $\\pi$ gives each state a positive probability, then each Bayes rule for $\\pi$ is admissible.</li>\n<li>Each admissible rule is a Bayes rule for some prior.</li>\n</ul></div>\n<p>The first part is short. A better rule would have a smaller mean risk. For the second part one looks at the set of all risk points, as in the figure. It is convex, because rules can be mixed. If a rule is admissible, no point of the set lies below and to the left of its point. So a line (in higher dimensions a <a href=\"./functional-analysis.html#bigfour\">hyperplane</a>) separates the set from the points below and to the left. The coefficients of the line are not negative, and they give the prior.</p>\n<p>So it is no matter of belief whether one uses priors. Everyone who avoids inadmissible rules acts like someone with a prior. If there are infinitely many states, one also needs limits of Bayes rules. For instance, the mean of normal data on the line is an admissible estimate, but it is not the Bayes rule of any prior.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./convex-optimization.html#convex-sets-functions\">Convex sets, functions, and the Legendre–Fenchel transform</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-decision-theory.html#stein\">Statistical decision theory</a> · Stein’s paradox</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-admissible",
+          "html": "<div class=\"quiz\" data-concept=\"dec-admissible\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "minimax",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"minimax\">\n<h2>4. Prepare for the worst state</h2>\n<p>What if we have no prior? One can compare rules by their worst case $\\sup_\\theta R(\\theta,\\delta)$. A rule for which this is smallest is called <strong>minimax</strong>.</p>\n<div class=\"note\"><strong>Theorem.</strong> If $\\delta$ is a Bayes rule for some prior $\\pi$ and has the same risk $c$ in all states, then $\\delta$ is minimax.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-constant",
+            "title": "Constant risk and Bayes give minimax",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 330 132",
+            "steps": [
+              {
+                "title": "What is given",
+                "body": "Let $\\delta$ be a Bayes rule for $\\pi$, with $R(\\theta,\\delta)=c$ for all $\\theta$. Its mean risk under $\\pi$ is $c$, too.",
+                "svgInner": "<path d=\"M18,112L160,112\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M18,112L18,10\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"89\" y=\"126\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--mute) var(--accent-text-mix), var(--ink))\">state</text><path d=\"M18,66L160,66\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><text x=\"9\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">c</text><text x=\"172\" y=\"56\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">the rule has the</text><text x=\"172\" y=\"75\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">same risk c everywhere</text>"
+              },
+              {
+                "title": "Another rule",
+                "body": "Let $\\delta'$ be any other rule. Then $\\int R(\\theta,\\delta')\\,d\\pi(\\theta)\\ge c$. In the picture this mean is the dashed line.",
+                "svgInner": "<path d=\"M18,112L160,112\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M18,112L18,10\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"89\" y=\"126\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--mute) var(--accent-text-mix), var(--ink))\">state</text><path d=\"M18,66L160,66\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><text x=\"9\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">c</text><path d=\"M18,98L20.5,97.8L22.9,97.1L25.2,96.1L27.4,94.7L29.6,93L31.6,90.9L33.5,88.6L35.4,86.1L37.3,83.3L39.1,80.4L40.9,77.3L42.7,74.1L44.4,70.8L46.2,67.4L48,64L49.8,60.6L51.7,57.2L53.6,53.9L55.5,50.7L57.6,47.6L59.7,44.7L61.9,41.9L64.2,39.4L66.6,37.1L69.1,35L71.8,33.3L74.6,31.9L77.6,30.9L80.7,30.2L84,30L84,30L87.3,30.2L90.5,30.8L93.6,31.7L96.5,33L99.4,34.6L102.1,36.4L104.7,38.4L107.3,40.7L109.7,43.2L112.1,45.8L114.5,48.5L116.8,51.3L119.1,54.2L121.3,57.1L123.5,60L125.7,62.9L127.9,65.7L130.1,68.4L132.3,71.1L134.5,73.6L136.8,75.9L139.1,78L141.4,79.8L143.8,81.5L146.3,82.8L148.9,83.8L151.5,84.4L154.2,84.7L157.1,84.6L160,84\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.5\"/><path d=\"M18,58L160,58\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"172\" y=\"56\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">another rule: its mean</text><text x=\"172\" y=\"75\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">cannot be below c</text>",
+                "ask": {
+                  "prompt": "What do we know about the mean risk of another rule $\\delta'$ under $\\pi$?",
+                  "options": [
+                    "It is at least $c$, because $\\delta$ is a Bayes rule.",
+                    "It is $c$, because the risk of $\\delta$ is constant.",
+                    "Nothing, because $\\delta'$ may have another prior."
+                  ],
+                  "answer": 0,
+                  "why": "A Bayes rule has the smallest mean risk among all rules."
+                }
+              },
+              {
+                "title": "From the mean to one state",
+                "body": "If $R(\\theta,\\delta')\\lt c$ held for all $\\theta$, the mean would be less than $c$. So there is a state $\\theta$ with $R(\\theta,\\delta')\\ge c$.",
+                "svgInner": "<path d=\"M18,112L160,112\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M18,112L18,10\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"89\" y=\"126\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--mute) var(--accent-text-mix), var(--ink))\">state</text><path d=\"M18,66L160,66\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><text x=\"9\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">c</text><path d=\"M48,64L49.8,60.6L51.7,57.2L53.6,53.9L55.5,50.7L57.6,47.6L59.7,44.7L61.9,41.9L64.2,39.4L66.6,37.1L69.1,35L71.8,33.3L74.6,31.9L77.6,30.9L80.7,30.2L84,30L84,30L87.3,30.2L90.5,30.8L93.6,31.7L96.5,33L99.4,34.6L102.1,36.4L104.7,38.4L107.3,40.7L109.7,43.2L112.1,45.8L114.5,48.5L116.8,51.3L119.1,54.2L121.3,57.1L123.5,60L125.7,62.9L127.9,65.7Z\" fill=\"color-mix(in srgb, var(--blue) 30%, transparent)\" stroke=\"none\"/><path d=\"M18,98L20.5,97.8L22.9,97.1L25.2,96.1L27.4,94.7L29.6,93L31.6,90.9L33.5,88.6L35.4,86.1L37.3,83.3L39.1,80.4L40.9,77.3L42.7,74.1L44.4,70.8L46.2,67.4L48,64L49.8,60.6L51.7,57.2L53.6,53.9L55.5,50.7L57.6,47.6L59.7,44.7L61.9,41.9L64.2,39.4L66.6,37.1L69.1,35L71.8,33.3L74.6,31.9L77.6,30.9L80.7,30.2L84,30L84,30L87.3,30.2L90.5,30.8L93.6,31.7L96.5,33L99.4,34.6L102.1,36.4L104.7,38.4L107.3,40.7L109.7,43.2L112.1,45.8L114.5,48.5L116.8,51.3L119.1,54.2L121.3,57.1L123.5,60L125.7,62.9L127.9,65.7L130.1,68.4L132.3,71.1L134.5,73.6L136.8,75.9L139.1,78L141.4,79.8L143.8,81.5L146.3,82.8L148.9,83.8L151.5,84.4L154.2,84.7L157.1,84.6L160,84\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.5\"/><text x=\"172\" y=\"56\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">so the curve is</text><text x=\"172\" y=\"75\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">somewhere at least c</text>",
+                "ask": {
+                  "prompt": "The mean of a function is at least $c$. What follows?",
+                  "options": [
+                    "The function is at least $c$ everywhere.",
+                    "The function is constant.",
+                    "The function is at least $c$ somewhere."
+                  ],
+                  "answer": 2,
+                  "why": "A mean value cannot be larger than all values."
+                }
+              },
+              {
+                "title": "The worst case",
+                "body": "So $\\sup_\\theta R(\\theta,\\delta')\\ge c=\\sup_\\theta R(\\theta,\\delta)$. No rule has a better worst case than $\\delta$.",
+                "svgInner": "<path d=\"M18,112L160,112\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><path d=\"M18,112L18,10\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"2\"/><text x=\"89\" y=\"126\" font-size=\"13\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--mute) var(--accent-text-mix), var(--ink))\">state</text><path d=\"M18,66L160,66\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"3\"/><text x=\"9\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">c</text><path d=\"M18,98L20.5,97.8L22.9,97.1L25.2,96.1L27.4,94.7L29.6,93L31.6,90.9L33.5,88.6L35.4,86.1L37.3,83.3L39.1,80.4L40.9,77.3L42.7,74.1L44.4,70.8L46.2,67.4L48,64L49.8,60.6L51.7,57.2L53.6,53.9L55.5,50.7L57.6,47.6L59.7,44.7L61.9,41.9L64.2,39.4L66.6,37.1L69.1,35L71.8,33.3L74.6,31.9L77.6,30.9L80.7,30.2L84,30L84,30L87.3,30.2L90.5,30.8L93.6,31.7L96.5,33L99.4,34.6L102.1,36.4L104.7,38.4L107.3,40.7L109.7,43.2L112.1,45.8L114.5,48.5L116.8,51.3L119.1,54.2L121.3,57.1L123.5,60L125.7,62.9L127.9,65.7L130.1,68.4L132.3,71.1L134.5,73.6L136.8,75.9L139.1,78L141.4,79.8L143.8,81.5L146.3,82.8L148.9,83.8L151.5,84.4L154.2,84.7L157.1,84.6L160,84\" fill=\"none\" stroke=\"var(--blue)\" stroke-width=\"2.5\"/><path d=\"M18,30L160,30\" fill=\"none\" stroke=\"var(--pink)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"84\" cy=\"30\" r=\"5\" fill=\"var(--pink)\"/><text x=\"172\" y=\"56\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">its worst risk</text><text x=\"172\" y=\"75\" font-size=\"13\" text-anchor=\"start\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">is at least c</text>",
+                "ask": {
+                  "prompt": "Why is $c$ the worst case of $\\delta$ itself?",
+                  "options": [
+                    "because $\\pi$ is the worst prior",
+                    "because its risk is $c$ in every state",
+                    "because each Bayes rule has the worst case $c$"
+                  ],
+                  "answer": 1,
+                  "why": "Here we use the constant risk."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-constant"
+        },
+        {
+          "type": "raw",
+          "html": "<p><strong>Example.</strong> For the coin, the first goal in section 1 gave a constant risk for $k=\\tfrac12\\sqrt n$. The rule is a Bayes rule. So it is minimax, and its risk is $\\dfrac1{4(1+\\sqrt n)^2}$. The worst case of $\\tfrac Xn$ is $\\tfrac1{4n}$. For $n=16$ this is about $1.6$ times as much, and for large $n$ the two are almost equal. But if $p$ is far from $\\tfrac12$, the rule $\\tfrac Xn$ is much better. So the minimax rule is not always what one wants.</p>\n<p>One can see the problem as a <a href=\"./game-theory.html#minimax\">game</a>. Nature chooses the prior, and we choose the rule. If there are finitely many states and the loss is bounded, John von Neumann’s idea applies. With randomized rules one has</p>\n$$\\sup_\\pi\\,\\inf_\\delta\\,\\int R(\\theta,\\delta)\\,d\\pi(\\theta)=\\inf_\\delta\\,\\sup_\\theta\\,R(\\theta,\\delta).$$\n<p>A prior that reaches the left side is called <strong>least favourable</strong>. In the figure of section 2, $\\pi=\\tfrac12$ is one, and so is every $\\pi$ between $1-q$ and $q$.</p>\n<p>In most problems one cannot compute the minimax risk. But each prior gives a lower bound for it, namely its Bayes risk. For example, let $X$ be normal with the mean $\\theta\\in\\mathbb R^d$ and the covariance matrix $1$, and take the loss $|\\theta-a|^2$. The estimate $X$ has the risk $d$ for every $\\theta$. For the prior in which the coordinates of $\\theta$ are independent and normal with the mean $0$ and the variance $\\tau^2$, the Bayes risk is $\\dfrac{d\\,\\tau^2}{1+\\tau^2}$. It tends to $d$ if $\\tau$ grows. So $X$ is minimax.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./game-theory.html#minimax\">Zero-sum games & the minimax theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-decision-theory.html#symmetry\">Statistical decision theory</a> · Equivariant rules</div>\n    <div><a href=\"./statistical-decision-theory.html#many\">Statistical decision theory</a> · Minimax rates</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-minimax",
+          "html": "<div class=\"quiz\" data-concept=\"dec-minimax\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "stein",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"stein\">\n<h2>5. Three estimates are better than one</h2>\n<p>We stay with this example: $X$ is normal in $\\mathbb R^d$ with the unknown mean $\\theta$ and the covariance matrix $1$. To estimate $\\theta$ by $X$ is minimax. Everybody believed that it is also admissible.</p>\n<div class=\"note\"><strong>Theorem</strong> (Charles Stein 1956, Willard James and Stein 1961). For $d\\ge3$ the estimate $X$ is inadmissible. For $0\\lt c\\lt2(d-2)$ the rule\n$$\\Bigl(1-\\frac c{|X|^2}\\Bigr)X$$\nhas a smaller risk for every $\\theta$. For $d=1$ and $d=2$ the estimate $X$ is admissible.</div>\n<p>The rule pulls the estimate to $0$, and more so if $X$ is short. The figure shows its risk (yellow) and that of $X$ (blue). It depends only on the distance $|\\theta|$ of the mean from $0$. If $c$ is large, the yellow curve leaves the frame at the top.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "risk-charts",
+          "params": {
+            "widgetId": "w-shrink",
+            "mode": "shrink",
+            "title": "How much does the pull help?",
+            "hint": "choose the dimension and the strength $c$; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>The proof is one computation. Integration by parts gives <strong>Stein’s identity</strong> $\\mathbb E\\,(X-\\theta)\\cdot g(X)=\\mathbb E\\operatorname{div}g(X)$ for suitable functions $g:\\mathbb R^d\\to\\mathbb R^d$. For $g(x)=\\tfrac x{|x|^2}$ the divergence is $\\tfrac{d-2}{|x|^2}$. So</p>\n$$\\mathbb E\\,\\Bigl|X-\\theta-\\frac{cX}{|X|^2}\\Bigr|^2=d+\\bigl(c^2-2c(d-2)\\bigr)\\,\\mathbb E\\frac1{|X|^2}.$$\n<p>The bracket is negative exactly for $0\\lt c\\lt2(d-2)$.</p>\n<p>What is strange here? The coordinates may have nothing to do with each other: the price of tea, the weight of a planet, the speed of a runner. Still one gets a smaller <em>sum</em> of squared errors if one treats them together. For a single coordinate the error can become larger. And the point $0$ plays no special role. One can pull to any other fixed point, too.</p>\n<p>Bradley Efron and Carl Morris tried it in 1975 with $18$ baseball players. From the first $45$ attempts of each player they estimated how often the player would hit in the rest of the season. If one pulls the estimates to their common mean, the total squared error becomes about $3.5$ times smaller.</p>\n<p>If $|X|^2\\lt c$, the factor is negative, which makes no sense. If one replaces it by $0$, the rule gets better. But this one is inadmissible, too. <a href=\"./linear-models.html#shrinkage\">Ridge regression</a> uses the same idea of a pull to $0$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./linear-models.html#shrinkage\">Ridge regression and shrinkage</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-decision-theory.html#many\">Statistical decision theory</a> · Minimax rates</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-stein",
+          "html": "<div class=\"quiz\" data-concept=\"dec-stein\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"tests\">\n<h2>6. Tests as decisions</h2>\n<p>A <a href=\"./mathematical-statistics.html#testing\">test</a> is a decision between two actions. Let there be two states with the densities $f_0$ and $f_1$. We say “0” or “1”. To say “1” in the state $0$ costs $c_0$, and to say “0” in the state $1$ costs $c_1$. Let $\\pi_0$ and $\\pi_1=1-\\pi_0$ be the prior probabilities, all of them positive.</p>\n<p>The Bayes rule compares the two expected losses for the given $x$. It says “1” if</p>\n$$\\frac{f_1(x)}{f_0(x)}\\gt\\frac{\\pi_0\\,c_0}{\\pi_1\\,c_1}.$$\n<p>The quotient on the left is the <strong>likelihood ratio</strong>. The data enter only there. Prior and costs enter only in the bound on the right.</p>\n<p><strong>Example.</strong> One of $100$ persons has an illness. To miss it costs $50$ times as much as a needless treatment. Then the bound is $\\tfrac{0.99\\cdot1}{0.01\\cdot50}=1.98$. If an error of each kind cost the same, the bound would be $99$.</p>\n<div class=\"note\"><strong>Lemma</strong> (Jerzy Neyman and Egon Pearson, 1933). Consider a test that says “1” if $\\tfrac{f_1}{f_0}\\gt k$ and “0” if $\\tfrac{f_1}{f_0}\\lt k$. If its probability to say “1” in the state $0$ is $\\alpha$, then no test with at most this probability is more often right in the state $1$.</div>\n<p>In our language: these tests are the Bayes rules for two states. By section 3 all admissible tests are among them. Their risk points form the lower left border of the region.</p>\n<p>A <strong>$p$-value</strong> is the probability, in the state $0$, of data that speak at least as much against this state as ours do. It is not a decision. A rule such as “say 1 if $p\\lt0.05$” fixes one of the two errors and forgets the costs. For an illness and for a new colour of a button the right bound is not the same.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./mathematical-statistics.html#testing\">Hypothesis testing: Neyman–Pearson and likelihood ratios</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./statistical-decision-theory.html#sequential\">Statistical decision theory</a> · Sequential tests</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-tests",
+          "html": "<div class=\"quiz\" data-concept=\"dec-tests\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "symmetry",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"symmetry\">\n<h2>7. Use the symmetry</h2>\n<p>We measure a length $\\theta$ several times: $X_i=\\theta+\\varepsilon_i$, where the errors $\\varepsilon_i$ are independent with a known density $f$. If somebody moves the zero of the ruler by $c$, all data and the true value move by $c$. A reasonable estimate should do the same:</p>\n$$\\delta(x_1+c,\\dots,x_n+c)=\\delta(x_1,\\dots,x_n)+c.$$\n<p>Such a rule is called <strong>equivariant</strong>. If the loss depends only on $\\theta-a$, the risk of an equivariant rule is the same for every $\\theta$. So we can compare these rules by one number, and we can ask for the best one. For the squared error Edwin Pitman found it in 1939 (if the integrals are finite):</p>\n$$\\delta(x)=\\frac{\\int\\theta\\,f(x_1-\\theta)\\cdots f(x_n-\\theta)\\,d\\theta}{\\int f(x_1-\\theta)\\cdots f(x_n-\\theta)\\,d\\theta}.$$\n<p>This looks like the posterior mean for a prior that gives each interval of the line its length. This is no probability, but it is the <a href=\"./locally-compact-groups.html#haar\">Haar measure</a> of the group of shifts.</p>\n<p><strong>Example.</strong> Let the errors be uniform on $[-\\tfrac12,\\tfrac12]$. Then the best equivariant rule is $\\tfrac12(\\min x_i+\\max x_i)$. Its risk is $\\tfrac1{2(n+1)(n+2)}$. The usual mean has the risk $\\tfrac1{12n}$. For $n=10$ this is $\\tfrac1{264}$ against $\\tfrac1{120}$.</p>\n<p>Is the best equivariant rule also minimax? Not always. Gilbert Hunt and Charles Stein showed in the 1940s that it is, under some conditions on the problem, if the group is <a href=\"./locally-compact-groups.html#amenable\">amenable</a>. The reason is a mean value: from any rule one gets an equivariant one by averaging over the group, and the worst case does not grow. The groups of shifts are amenable. The group of all invertible $d\\times d$ matrices is not, for $d\\ge2$. If one estimates a covariance matrix, the best rule that fits this group is indeed not minimax for a natural loss, as James and Stein found in 1961.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./locally-compact-groups.html#amenable\">Amenable groups</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-symmetry",
+          "html": "<div class=\"quiz\" data-concept=\"dec-symmetry\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "sequential",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"sequential\">\n<h2>8. When to stop</h2>\n<p>So far the number of observations was fixed. But one can look at the data as they come and stop when they are clear. In 1943 Wald found a test that works like this, for the control of weapons production. The result was kept secret at first.</p>\n<p>Take two states with the densities $f_0,f_1$. After each observation compute the likelihood ratio of all data so far. Stop when it leaves an interval $(\\tfrac1B,A)$ and say “1” above and “0” below. This is the <strong>sequential probability ratio test</strong>.</p>\n<p>In the figure a coin has heads with the probability $0.6$ (green runs) or $0.4$ (blue runs). For this pair the likelihood ratio depends only on the number of heads minus the number of tails. So we stop when this difference reaches the upper bound $a$ or the lower bound $-b$. At the upper bound we say “heads are frequent”, at the lower bound “heads are rare”. The figure shows four fixed runs. The probabilities below it are exact and belong to all possible runs.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "risk-charts",
+          "params": {
+            "widgetId": "w-stop",
+            "mode": "stop",
+            "title": "How long must one toss?",
+            "hint": "choose the two bounds; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"note\"><strong>Theorem</strong> (Abraham Wald and Jacob Wolfowitz, 1948). Let the observations be independent with the same distribution. Among all tests whose two error probabilities are not larger, the sequential probability ratio test needs the smallest mean number of observations, in both states.</div>\n<p>A test whose two error probabilities are $5\\%$ needs at least $32.7$ tosses on average, whatever its rule for stopping is. This is why the third goal cannot be met. The number comes from <strong>Wald’s identity</strong>. If $D$ is the mean of $\\log\\tfrac{f_1}{f_0}$ in the state $1$ (the <a href=\"./information-theory.html#kl-divergence\">relative entropy</a>), then the logarithm of the likelihood ratio at the time $\\tau$ of the stop has the mean $D\\cdot\\mathbb E\\tau$. And small errors force this mean to be large. This is an <a href=\"./stochastic-processes-and-martingales.html#optional-stopping\">optional stopping</a> argument.</p>\n<p>One must not do this with the usual tests. Suppose that there is no effect, and somebody computes a $p$-value for the mean of normal data after each observation, and stops as soon as $p\\lt0.05$. If they have enough patience, they will stop with probability $1$. A safe way is a <strong>test martingale</strong>: a process $W_n\\ge0$ with $W_0=1$ that is a <a href=\"./probability-theory.html#martingales\">martingale</a> if there is no effect. Jean Ville showed in 1939 that then</p>\n$$P\\bigl(W_n\\ge\\tfrac1\\alpha\\text{ for some }n\\bigr)\\le\\alpha.$$\n<p>So one may look at $W_n$ after each observation and stop when one likes. The likelihood ratio is one example.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./information-theory.html#kl-divergence\">Kullback–Leibler divergence</a></li>\n    <li><a href=\"./stochastic-processes-and-martingales.html#optional-stopping\">Optional stopping theorem</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-sequential",
+          "html": "<div class=\"quiz\" data-concept=\"dec-sequential\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "many",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"many\">\n<h2>9. Many unknown numbers, and the year 2026</h2>\n<p>In modern problems the state is a long vector or a whole function. Exact minimax rules are rare then. One asks how fast the minimax risk goes to $0$, up to a constant factor.</p>\n<ul>\n<li><strong>A smooth function.</strong> We see a function on $[0,1]$ at $n$ equally spaced points, with independent normal errors. If its derivatives up to the order $\\beta$ are bounded by a fixed number, the best possible mean squared error is of the order $n^{-2\\beta/(2\\beta+1)}$. This was found around 1980. So a rough function needs much more data.</li>\n<li><strong>A sparse vector.</strong> In the example of section 5, let at most $k$ of the $d$ coordinates of $\\theta$ be different from $0$. If $\\tfrac kd$ is small, the minimax risk is about $2k\\log\\tfrac dk$ instead of $d$. David Donoho and Iain Johnstone reached it in the 1990s with a simple rule: replace small coordinates of $X$ by $0$.</li>\n</ul>\n<p>What is new, and what is open? (As of December 2026.)</p>\n<ul>\n<li><strong>A standard method of economics is inadmissible.</strong> To find the effect of a cause, economists use <strong>instruments</strong>: quantities that push the cause, but have no other influence. The usual estimate from them is called two-stage least squares. In October 2026 Isaiah Andrews and Anna Mikusheva published a note about a model with normal data that describes large samples with weak instruments. In it this estimate is inadmissible for the squared error if there are at least three instruments. As in section 5, a pull helps. AI models found the proof and wrote the note. The authors checked it, and there is a version in the computer language Lean. It is not refereed yet.</li>\n<li><strong>How long must a sequential test run?</strong> Often “no effect” is not one distribution but a whole set of them. For such tests one used a bound with the smallest relative entropy to a member of the set. In April 2026 Ashwin Ram and Aaditya Ramdas published a preprint with examples in which this bound cannot be reached, and with the right constant for the growth of the evidence. In a preprint of December 2026 Rémy Degenne and Gaëtan Serré show that the same constant governs how long a test must run. Their main results were checked in Lean.</li>\n<li><strong>A simple best rule for section 5.</strong> William Strawderman found rules in 1971 that are Bayes rules and also minimax, for $d\\ge5$. Peter Shao and Strawderman found a rule in 1994 that is better than the one with the factor cut off at $0$. We do not know of an explicit rule that is both better than that one and admissible.</li>\n</ul>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dec-many",
+          "html": "<div class=\"quiz\" data-concept=\"dec-many\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
