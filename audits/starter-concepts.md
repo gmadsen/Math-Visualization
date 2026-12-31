@@ -39,7 +39,7 @@ at brand-new progress alongside genuine entry points like
 | coding-theory | `ct-distance` | Hamming distance and the Singleton bound |
 | convex-geometry | `cg-convex-bodies` | Convex bodies & supporting hyperplanes |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
-| game-theory | `gt-normal-form` | Normal-form games & dominance |
+| game-theory | `gt-normal-form` | Games and dominated choices |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
 ## THIN-NEW — new-arc concepts with intra-topic-only prereqs (13)

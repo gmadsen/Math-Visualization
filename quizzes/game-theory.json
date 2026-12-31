@@ -6,39 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In the Prisoner's Dilemma each player chooses Cooperate or Defect, with payoffs (higher is better): if both Cooperate each gets $3$; if both Defect each gets $1$; if one Defects while the other Cooperates the defector gets $5$ and the cooperator gets $0$. Which statement is correct?",
+          "q": "When does the row $k$ dominate the row $i$?",
           "choices": [
-            "Defect strictly dominates Cooperate for each player, so $(D,D)$ is the unique Nash equilibrium even though $(C,C)$ Pareto-dominates it",
-            "Cooperate strictly dominates Defect, so $(C,C)$ is the unique equilibrium",
-            "Neither strategy dominates the other, so there is no pure equilibrium",
-            "$(C,C)$ is the unique Nash equilibrium because it maximizes total payoff"
+            "If it brings more to player 1 for some column",
+            "If its largest number is larger",
+            "If it brings more to player 1 for every column",
+            "If it brings more to both players"
           ],
-          "answer": 0,
-          "explain": "Hold the opponent fixed. If they Cooperate, Defecting gives $5 > 3$; if they Defect, Defecting gives $1 > 0$. So Defect beats Cooperate against every opponent action — it strictly dominates. Both players reason this way, landing on $(D,D)$ with payoff $1$ each, even though $(C,C)$ gives $3$ each. The conflict between individual incentives and the Pareto-superior outcome is the whole point of the dilemma."
+          "answer": 2,
+          "explain": "Then player 1 has no reason to take the row $i$, whatever player 2 does."
         },
         {
           "type": "mcq",
-          "q": "A pure strategy $s_i$ of player $i$ is strictly dominated when:",
+          "q": "In the dilemma of the prisoners, why do both talk?",
           "choices": [
-            "there is another strategy $s_i'$ giving player $i$ strictly higher payoff for every strategy profile of the opponents",
-            "$s_i$ gives a lower payoff than $s_i'$ for at least one opponent profile",
-            "$s_i$ is never a best response to any single opponent strategy",
-            "$s_i$ gives player $i$ the lowest payoff in the entire matrix"
+            "To talk is better for each one, whatever the other one does.",
+            "Both get more if both talk.",
+            "They do not know the table.",
+            "They want to hurt the other one."
           ],
           "answer": 0,
-          "explain": "Strict dominance requires that the dominating strategy $s_i'$ beat $s_i$ against every opponent profile, simultaneously. (Weak dominance only asks for $\\ge$ everywhere with strict somewhere.) A strictly dominated strategy is never played in any Nash equilibrium, which is why iterated elimination of strictly dominated strategies is a sound first step."
+          "explain": "$5\\gt3$ and $1\\gt0$."
         },
         {
-          "type": "multi-select",
-          "q": "Which data are part of the specification of a finite game in normal (strategic) form?",
+          "type": "numeric",
+          "q": "Player 1 gets $(2,7,1)$ in the first row, $(3,8,4)$ in the second and $(1,9,0)$ in the third, for the three columns. How many of these rows are dominated by another one?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "The second row dominates the first one. The third row has the largest number in the second column, and the second row has the largest ones in the others."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A cell is left after we have struck out all others by dominated rows and columns. What can we say?",
           "choices": [
-            "A finite set of players",
-            "For each player, a finite set of pure strategies",
-            "For each player, a payoff function on the profiles of all players' strategies",
-            "A fixed order in which players move"
+            "It is the best cell for both players.",
+            "Another order could leave another cell.",
+            "It has the largest sum of points.",
+            "Each player has a best answer to the other one there."
           ],
-          "answer": [0, 1, 2],
-          "explain": "Normal form is exactly (players, strategy sets, payoff functions). It is simultaneous-move by construction — there is no notion of move order; that timing structure belongs to the extensive (game-tree) form, not the normal form."
+          "answer": 3,
+          "explain": "For the prisoners the cell that is left has the smallest sum.",
+          "hint": "Think of the prisoners."
+        },
+        {
+          "type": "mcq",
+          "q": "Player 2 gets a new choice that is dominated by an old one. What changes?",
+          "choices": [
+            "Player 1 may now choose anything.",
+            "Nothing, if both players think carefully.",
+            "The game has no solution any more.",
+            "Player 2 always gets fewer points."
+          ],
+          "answer": 1,
+          "explain": "It can be struck out at once, and then the old game is left.",
+          "hint": "What is the first step now?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the crime game each one who talks must now pay $3$ points to a friend. What do both do?",
+          "choices": [
+            "Both talk.",
+            "Both stay silent.",
+            "One talks and one stays silent.",
+            "Nothing can be struck out."
+          ],
+          "answer": 1,
+          "explain": "To talk now gives $2$ and $-2$, and to stay silent gives $3$ and $0$. So a contract with a penalty can help both.",
+          "hint": "Write down the new table."
         }
       ]
     },
@@ -47,39 +83,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A strategy profile $s^* = (s_1^*, \\dots, s_n^*)$ is a Nash equilibrium when:",
+          "q": "What is a Nash equilibrium?",
           "choices": [
-            "no player can strictly increase their own payoff by unilaterally changing strategy while the others hold fixed",
-            "every player is using a strictly dominant strategy",
-            "the sum of all players' payoffs is maximized",
-            "all players receive equal payoffs"
+            "A result that is best for all",
+            "A choice for each player, so that nobody can get more by changing alone",
+            "A result with equal points for all",
+            "A result in which nobody uses chance"
           ],
-          "answer": 0,
-          "explain": "Nash equilibrium is a mutual best-response condition: each $s_i^*$ is a best response to $s_{-i}^*$, so no unilateral deviation helps. It need not maximize total welfare (the Prisoner's Dilemma equilibrium does not), need not be symmetric, and need not involve dominant strategies."
+          "answer": 1,
+          "explain": "Two players who change together may both get more."
         },
         {
           "type": "mcq",
-          "q": "Nash's existence theorem guarantees that every finite game has at least one Nash equilibrium. In what sense, and via what tool?",
+          "q": "Two drivers can take the left or the right side of the road. Both get $1$ if they take the same side, else $0$. How many equilibria with sure choices are there?",
           "choices": [
-            "In mixed strategies, proved by applying Kakutani's fixed-point theorem to the best-response correspondence",
-            "In pure strategies, proved by backward induction",
-            "In mixed strategies, proved by the simplex method",
-            "Only for zero-sum games, proved by LP duality"
+            "None",
+            "Two",
+            "One",
+            "Four"
           ],
-          "answer": 0,
-          "explain": "Pure equilibria can fail to exist (matching pennies has none). Nash's theorem secures a mixed-strategy equilibrium for every finite game. The proof puts the best-response correspondence on the compact convex product of strategy simplices and applies Kakutani's fixed-point theorem; a fixed point is precisely a profile where everyone best-responds to everyone, i.e. a Nash equilibrium."
+          "answer": 1,
+          "explain": "Both left and both right. The countries of the world use both."
         },
         {
           "type": "mcq",
-          "q": "Consider the $2\\times2$ coordination game where players pick A or B: payoffs are $(2,2)$ at $(A,A)$, $(1,1)$ at $(B,B)$, and $(0,0)$ at the two mismatched cells. Which are the pure Nash equilibria?",
+          "q": "What does the theorem of Nash say?",
           "choices": [
-            "$(A,A)$ and $(B,B)$",
-            "$(A,A)$ only",
-            "$(A,B)$ and $(B,A)$",
-            "There are no pure equilibria"
+            "The equilibrium can always be found fast.",
+            "Every finite game has exactly one equilibrium.",
+            "Every finite game has an equilibrium with sure choices.",
+            "Every finite game has an equilibrium, if mixed choices are allowed."
           ],
-          "answer": 0,
-          "explain": "At $(A,A)$ neither player gains by switching to B (payoff drops $2 \\to 0$); same at $(B,B)$ ($1 \\to 0$). The mismatched cells are not equilibria — either player can move to a matching cell and raise their payoff from $0$. So both $(A,A)$ and $(B,B)$ are pure Nash equilibria (there is also a mixed one); coordination games typically have multiple equilibria."
+          "answer": 3,
+          "explain": "The game with coins has no equilibrium with sure choices."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In the proof, why is there a used choice $s$ with $g_i(s)=0$?",
+          "choices": [
+            "Because all choices are equally good",
+            "Because the game is finite",
+            "Because the map is continuous",
+            "Because not all used choices can be better than their mean"
+          ],
+          "answer": 3,
+          "explain": "The points of the player are the mean over the used choices.",
+          "hint": "How are the points of a mixed choice computed?"
+        },
+        {
+          "type": "numeric",
+          "q": "In the game “evening” with the chances $p=0.6$ and $q=0.4$, what is the chance that the friends meet?",
+          "answer": 0.48,
+          "tol": 0.001,
+          "explain": "$0.6\\cdot0.4+0.4\\cdot0.6=0.48$.",
+          "hint": "They meet if both take the first choice or both the second one."
+        },
+        {
+          "type": "mcq",
+          "q": "Scissors, stone, paper: which mixed choice is in the equilibrium?",
+          "choices": [
+            "Always stone",
+            "Each with the chance $\\frac13$",
+            "Stone and paper with the chance $\\frac12$ each",
+            "There is no equilibrium."
+          ],
+          "answer": 1,
+          "explain": "Against it every choice wins, loses and ends in a draw equally often. If one choice were more likely, the other player could use this.",
+          "hint": "Which choice can the other player not use?"
         }
       ]
     },
@@ -88,34 +160,65 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Von Neumann's minimax theorem for a two-player zero-sum game with payoff matrix $A$ (row player maximizes $x^\\top A y$, column player minimizes) states that:",
+          "q": "What does “zero-sum” mean?",
           "choices": [
-            "$\\max_x \\min_y x^\\top A y = \\min_y \\max_x x^\\top A y$, the common value being the value $v$ of the game",
-            "$\\max_x \\min_y x^\\top A y < \\min_y \\max_x x^\\top A y$ in general",
-            "the game always has a pure-strategy saddle point",
-            "the value of the game is the average of all matrix entries"
+            "What one player wins, the other one loses.",
+            "The mean of all numbers in the table is $0$.",
+            "Both players get $0$.",
+            "The game has no value."
           ],
           "answer": 0,
-          "explain": "The max-min (what the row player can guarantee) always lower-bounds the min-max (what the column player can hold them to). Minimax asserts equality once mixed strategies are allowed: $\\max_x\\min_y x^\\top A y = \\min_y\\max_x x^\\top A y = v$. A pure saddle point exists only when the game has one; mixing is what closes the gap in general."
-        },
-        {
-          "type": "mcq",
-          "q": "Why is the minimax theorem said to be equivalent to LP duality?",
-          "choices": [
-            "The row player's optimal mixed strategy solves a linear program whose dual is solved by the column player's optimal strategy, and strong duality forces the two optimal values to coincide at $v$",
-            "Because every zero-sum game is itself a linear program with no constraints",
-            "Because the simplex method is the only way to find a Nash equilibrium",
-            "Because LP duality only applies to symmetric games"
-          ],
-          "answer": 0,
-          "explain": "Maximizing the value the row player can guarantee is an LP (maximize $v$ subject to $x^\\top A \\ge v\\mathbf{1}$, $x$ a distribution). Its dual is exactly the column player's value-minimization LP. Strong duality says the optimal primal and dual objectives are equal — which is precisely $\\max_x\\min_y = \\min_y\\max_x = v$. So minimax and LP strong duality are two faces of one theorem."
+          "explain": "So one matrix is enough to describe the game."
         },
         {
           "type": "numeric",
-          "q": "Matching pennies as a zero-sum game has payoff matrix $A = \\begin{pmatrix} 1 & -1 \\\\ -1 & 1 \\end{pmatrix}$ (row player's payoff). What is the value $v$ of the game?",
+          "q": "The shooter in the example goes left with the chance $p=0.5$. How many percent does the shooter make sure of?",
+          "answer": 60,
+          "tol": 0.000001,
+          "explain": "If the keeper goes left: $\\frac12(25+95)=60$. If the keeper goes right: $\\frac12(85+55)=70$."
+        },
+        {
+          "type": "mcq",
+          "q": "Player 1 knows the mixed choice of player 2 before the game. In which games does this not help, if player 2 plays well?",
+          "choices": [
+            "In zero-sum games",
+            "In all games",
+            "In no game",
+            "In games with one choice"
+          ],
           "answer": 0,
-          "tol": 0,
-          "explain": "By symmetry each player mixes $(\\tfrac12,\\tfrac12)$. Then $x^\\top A y = \\tfrac14(1-1-1+1) = 0$, and neither player can do better, so the value is $v = 0$. There is no pure saddle point — the equality $\\max_x\\min_y = \\min_y\\max_x = 0$ holds only because mixed strategies are allowed."
+          "explain": "This is the meaning of the theorem of von Neumann."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Let $A=\\begin{pmatrix}3&1\\\\0&2\\end{pmatrix}$. What is the value of the game?",
+          "answer": 1.5,
+          "tol": 0.000001,
+          "explain": "With the chance $p$ for the first row the columns give $3p$ and $p+2(1-p)=2-p$. They are equal for $p=\\frac12$.",
+          "hint": "Make the two columns equally good."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $A=\\begin{pmatrix}4&2\\\\3&1\\end{pmatrix}$. What is the value of the game?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The first row dominates the second one. Then player 2 takes the second column.",
+          "hint": "Is a row dominated?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\max_x\\min_yx^\\top Ay$ never larger than $\\min_y\\max_xx^\\top Ay$?",
+          "choices": [
+            "Because $A$ has positive numbers",
+            "Because of the theorem of Brouwer",
+            "Because player 1 is weaker",
+            "Because $x^\\top Ay$ lies between both, for all $x$ and $y$"
+          ],
+          "answer": 3,
+          "explain": "This simple half needs no equilibrium.",
+          "hint": "Look at the first line of the proof."
         }
       ]
     },
@@ -124,34 +227,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The indifference principle for a mixed Nash equilibrium says that:",
+          "q": "In an equilibrium a player uses two choices, each with a positive chance. What do we know?",
           "choices": [
-            "each player makes the other indifferent among all pure strategies in the support of that other player's mix",
-            "each player is indifferent among all of their own pure strategies, used or not",
-            "both players must receive the same expected payoff",
-            "a player only randomizes over strategies that strictly dominate the rest"
+            "Both have the chance $\\frac12$.",
+            "The better one is used more often.",
+            "Both bring the same points.",
+            "One of them is dominated."
           ],
-          "answer": 0,
-          "explain": "If a player randomizes over several pure strategies in equilibrium, every one of those must yield the same expected payoff against the opponent's mix — otherwise the player would shift all weight to the best one. So in a mixed equilibrium, each player chooses their own probabilities to make the opponent exactly indifferent over the opponent's support. This is the equation you solve to find the mix."
+          "answer": 2,
+          "explain": "Otherwise the player would take the better one for sure."
         },
         {
           "type": "numeric",
-          "q": "In matching pennies the row player wins $+1$ on a match and loses $1$ on a mismatch (column player opposite). Let the column player play Heads with probability $q$. For the row player to be indifferent between Heads and Tails, what value must $q$ take?",
-          "answer": 0.5,
-          "tol": 0.01,
-          "explain": "Row's payoff to Heads is $q(1) + (1-q)(-1) = 2q - 1$; to Tails it is $q(-1) + (1-q)(1) = 1 - 2q$. Indifference $2q-1 = 1-2q$ gives $q = \\tfrac12$. By symmetry the row player also mixes $\\tfrac12$/$\\tfrac12$, so the unique (mixed) Nash equilibrium is $\\big((\\tfrac12,\\tfrac12),(\\tfrac12,\\tfrac12)\\big)$."
+          "q": "At the bridge a crash costs $c=4$. With which chance does each driver go in the mixed equilibrium?",
+          "answer": 0.2,
+          "tol": 0.001,
+          "explain": "$p=\\frac1{1+c}=\\frac15$."
         },
         {
           "type": "mcq",
-          "q": "Matching pennies has no pure-strategy Nash equilibrium. Why does an equilibrium still exist?",
+          "q": "Which numbers fix the chances of player 1 in a mixed equilibrium of a game with two choices each?",
           "choices": [
-            "Nash's theorem guarantees a mixed equilibrium for every finite game; here it is each player mixing $\\tfrac12$/$\\tfrac12$",
-            "Because one player has a strictly dominant strategy",
-            "Because the game is symmetric, the diagonal cells are equilibria",
-            "It does not — matching pennies is a counterexample to Nash's theorem"
+            "The sum of all points",
+            "The points of player 1",
+            "The points of player 2",
+            "Only the largest number of the table"
+          ],
+          "answer": 2,
+          "explain": "They must make both choices of player 2 equally good."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In the game “coins” player 1 now gets $3$ and not $1$ if both show heads. Player 2 still loses only $1$. What happens to the chance $p$ of heads for player 1?",
+          "choices": [
+            "It stays $\\frac12$.",
+            "It becomes smaller.",
+            "It becomes $1$.",
+            "It becomes larger."
           ],
           "answer": 0,
-          "explain": "In every pure cell of matching pennies one player wants to switch (the loser flips to win), so no pure equilibrium exists. But Nash's theorem promises a mixed equilibrium, and the indifference computation gives it: both players randomize uniformly, making each indifferent and removing any profitable deviation."
+          "explain": "The numbers of player 2 are the same, so $p$ is the same. What changes is the chance of player 2: $3q-(1-q)=-q+(1-q)$ gives $q=\\frac13$.",
+          "hint": "Whose numbers fix the chance of player 1?"
+        },
+        {
+          "type": "numeric",
+          "q": "Player 1 gets $6$ and $0$ in the first row and $2$ and $4$ in the second row. With which chance must player 2 take the first column, so that both rows are equally good?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "$6q=2q+4(1-q)$ gives $8q=4$.",
+          "hint": "Write down the mean for each row."
+        },
+        {
+          "type": "mcq",
+          "q": "At the bridge, how many equilibria are there for $c=4$?",
+          "choices": [
+            "One",
+            "Two",
+            "None",
+            "Three"
+          ],
+          "answer": 3,
+          "explain": "Two with sure choices, in which one goes and the other one waits, and the mixed one.",
+          "hint": "Do not forget the sure choices."
         }
       ]
     },
@@ -160,34 +299,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In a transferable-utility cooperative game with characteristic function $v$, an allocation $x = (x_1,\\dots,x_n)$ is in the core when:",
+          "q": "What is the core?",
           "choices": [
-            "$\\sum_i x_i = v(N)$ (efficiency) and $\\sum_{i\\in S} x_i \\ge v(S)$ for every coalition $S$ (no coalition can do better alone)",
-            "$x_i = v(\\{i\\})$ for every player",
-            "every player receives the same amount $v(N)/n$",
-            "$x_i$ equals player $i$'s Shapley value"
+            "The group with the most points",
+            "All ways to share so that no group could get more alone",
+            "The fairest way to share",
+            "The mean over all orders"
           ],
-          "answer": 0,
-          "explain": "The core is the set of efficient allocations of the grand coalition's worth $v(N)$ that are coalitionally stable: no subset $S$ could secure more than $\\sum_{i\\in S}x_i$ by breaking away, i.e. $\\sum_{i\\in S}x_i \\ge v(S)$ for all $S$. The core can be large, a single point, or empty; the Shapley value need not lie in it."
+          "answer": 1,
+          "explain": "It can be empty."
         },
         {
           "type": "numeric",
-          "q": "Three players form a $1$-unit-value game: $v(S) = 1$ for any coalition $S$ containing player $1$ and at least one other player, $v(N) = 1$, and $v(S) = 0$ for all coalitions of size $\\le 1$ and for $\\{2,3\\}$. Player $1$ is essential to every productive coalition. What is the Shapley value $\\varphi_1$ of player $1$?",
-          "answer": 0.6667,
-          "tol": 0.01,
-          "explain": "Average player $1$'s marginal contribution over all $3! = 6$ orderings. Player $1$ contributes $1$ unless they arrive first (no coalition yet, contributes $0$): they arrive first in $2$ of the $6$ orderings. So $\\varphi_1 = \\tfrac{1}{6}(0+0+1+1+1+1) = \\tfrac{4}{6} = \\tfrac{2}{3} \\approx 0.667$. Players $2$ and $3$ split the remaining $\\tfrac13$ equally, $\\varphi_2 = \\varphi_3 = \\tfrac16$."
+          "q": "Two people earn $10$ together. Alone the first one earns $4$ and the second one $2$. What does the rule of Shapley give the first one?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "In one order the first one adds $4$, in the other one $10-2=8$. The mean is $6$."
         },
         {
-          "type": "multi-select",
-          "q": "The Shapley value is the unique allocation rule satisfying which axioms?",
+          "type": "mcq",
+          "q": "Why is the core of the vote empty?",
           "choices": [
-            "Efficiency: the payoffs sum to $v(N)$",
-            "Symmetry: interchangeable players get equal shares",
-            "Dummy (null) player: a player contributing nothing to any coalition gets $0$",
-            "Additivity: the value of a sum of two games is the sum of the values"
+            "Because nobody votes",
+            "Because one player gets everything",
+            "Because the coins cannot be divided",
+            "Because for each split some pair gets less than $12$"
           ],
-          "answer": [0, 1, 2, 3],
-          "explain": "Shapley's theorem: there is exactly one value satisfying efficiency, symmetry, the dummy axiom, and additivity, and it is the average marginal contribution $\\varphi_i = \\frac{1}{n!}\\sum_{\\text{orderings}} [v(\\text{predecessors}\\cup\\{i\\}) - v(\\text{predecessors})]$. All four axioms are needed for uniqueness."
+          "answer": 3,
+          "explain": "The third player always gets something from a pair, or a pair is left with less."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "In a game a player adds exactly $5$ to every group. What does the rule of Shapley give this player?",
+          "choices": [
+            "$0$",
+            "$5$",
+            "$\\frac53$",
+            "It depends on the others."
+          ],
+          "answer": 1,
+          "explain": "In each order the player adds $5$, so the mean is $5$.",
+          "hint": "What is added in each order?"
+        },
+        {
+          "type": "numeric",
+          "q": "Four players have one left glove each, and a fifth one has a right glove. A pair is sold for $20$. How much does the fifth one get by the rule of Shapley?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "The fifth player adds $20$, unless this player comes first. The chance for this is $\\frac15$. So the mean is $\\frac45\\cdot20=16$.",
+          "hint": "When does the player with the right glove add nothing?"
+        },
+        {
+          "type": "mcq",
+          "q": "Let $u$ be the game in which a group earns $1$ if players 1 and 2 are in it, else $0$. There are three players. What does the rule of Shapley give?",
+          "choices": [
+            "$\\frac13,\\frac13,\\frac13$",
+            "$1,0,0$",
+            "$1,1,0$",
+            "$\\frac12,\\frac12,0$"
+          ],
+          "answer": 3,
+          "explain": "Player 3 adds nothing, and players 1 and 2 are alike.",
+          "hint": "Use the properties 1, 2 and 3."
         }
       ]
     },
@@ -196,39 +371,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "In a sealed-bid second-price (Vickrey) auction for a single item, the highest bidder wins and pays the second-highest bid. Why is bidding your true valuation a dominant strategy?",
+          "q": "The winner pays the second highest bid. The painting is worth $6$ to you. What should you bid?",
           "choices": [
-            "Your bid only decides whether you win, never what you pay (that is set by others), so bidding truthfully wins exactly the profitable auctions and never causes a loss",
-            "Because the seller forces all bidders to bid their valuation",
-            "Because the second-highest bid always equals your valuation",
-            "Because shading your bid downward increases the price you pay"
+            "Less than $6$",
+            "More than $6$",
+            "It depends on the others.",
+            "Exactly $6$"
           ],
-          "answer": 0,
-          "explain": "Your own bid in a second-price auction never sets your price — the runner-up's bid does. Bidding above your value can only make you win a too-expensive auction (paying more than it is worth); bidding below can only make you lose an auction you would have profited from. Bidding exactly your value $v_i$ is weakly dominant: you win iff the price is below $v_i$, which is exactly when winning is profitable. The single-item Vickrey auction is the simplest VCG mechanism."
+          "answer": 3,
+          "explain": "The honest bid is at least as good as every other one, whatever the others do."
+        },
+        {
+          "type": "numeric",
+          "q": "The bids are $10$, $7$ and $4$. The winner pays the second highest bid. How much is this?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "The buyer with the bid $10$ wins and pays $7$."
         },
         {
           "type": "mcq",
-          "q": "How does a first-price auction (winner pays their own bid) differ strategically from a second-price auction?",
+          "q": "The winner pays the own bid. Why do the buyers not bid their full value?",
           "choices": [
-            "In a first-price auction bidders shade their bids below their valuations to leave room for surplus, so truthful bidding is not a dominant strategy",
-            "In a first-price auction truthful bidding is still dominant",
-            "A first-price auction always raises more revenue with certainty",
-            "The two auctions always produce identical bids"
+            "Then a victory would bring them nothing.",
+            "It is forbidden.",
+            "They do not know their value.",
+            "Then they would never win."
           ],
           "answer": 0,
-          "explain": "In a first-price auction your bid is your price, so bidding your true value $v_i$ yields zero surplus when you win. Rational bidders shade down, and the optimal shade depends on beliefs about rivals — so truthtelling is not dominant and equilibrium bidding requires a Bayesian model. The second-price auction removes this coupling, which is exactly why truthful bidding becomes dominant there."
+          "explain": "The gain would be the value minus the same number."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why does my bid not change the price under the rule with the second bid?",
+          "choices": [
+            "Because the seller fixes the price",
+            "Because the price is the highest bid of the others, if I win",
+            "Because all bids are equal",
+            "Because I always win"
+          ],
+          "answer": 1,
+          "explain": "My bid only decides whether I win.",
+          "hint": "Which bid is the second highest one, if I win?"
+        },
+        {
+          "type": "numeric",
+          "q": "Two buyers bid half of their value, as in the theorem. Your value is $0.8$. What is your mean gain?",
+          "answer": 0.32,
+          "tol": 0.001,
+          "explain": "$2b(w-b)$ with $b=0.4$ gives $0.8\\cdot0.4=0.32$.",
+          "hint": "The chance to win is $2b$."
         },
         {
           "type": "mcq",
-          "q": "Suppose three bidders have valuations $\\$10$, $\\$7$, $\\$4$ for an item and all bid truthfully in a second-price auction. Who wins and what do they pay?",
+          "q": "One buyer controls two letters and bids honestly in one of them. Under the rule with the second bid, what can the second letter do for this buyer?",
           "choices": [
-            "The $\\$10$ bidder wins and pays $\\$7$",
-            "The $\\$10$ bidder wins and pays $\\$10$",
-            "The $\\$7$ bidder wins and pays $\\$4$",
-            "The $\\$10$ bidder wins and pays $\\$4$"
+            "It always lowers the price.",
+            "It makes a victory more likely.",
+            "It can only leave the price as it is or raise it.",
+            "It lets the buyer win for free."
           ],
-          "answer": 0,
-          "explain": "Highest bidder wins (the $\\$10$ valuation) and pays the second-highest bid, $\\$7$. Their surplus is $\\$10 - \\$7 = \\$3 > 0$, confirming truthful bidding was safe. The mechanism allocates the item efficiently (to the highest-value bidder) while charging the externality the winner imposes — the runner-up's forgone value."
+          "answer": 2,
+          "explain": "If the first letter wins, the second one can be the second highest bid.",
+          "hint": "What if the second letter has the second highest bid?"
         }
       ]
     }
