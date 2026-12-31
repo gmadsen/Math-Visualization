@@ -1,69 +1,41 @@
 {
   "topic": "several-complex-variables",
   "title": "Several complex variables & Stein manifolds",
-  "hero": "<section class=\"hero\">\n  <h1>Several complex variables &amp; Stein manifolds</h1>\n  <p class=\"sub\">In $\\mathbb{C}^n$ for $n\\ge 2$, isolated singularities are forbidden, the <a href=\"./complex-analysis.html#riemann-mapping\" data-auto-inline-link=\"1\" data-concept-id=\"riemann-mapping\" data-blurb=\"Any simply connected proper open U ⊂ C is conformally equivalent to D.\">Riemann mapping theorem</a> fails, and the geometry of a domain dictates whether holomorphic functions live there at all. This page walks the SCV canon: the Hartogs phenomenon, plurisubharmonic functions and the Levi form, Hörmander's $L^2$-solution to $\\bar\\partial$, pseudoconvexity and the Levi problem, Stein manifolds with Cartan's Theorems&nbsp;A and&nbsp;B, and the Cousin problems.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Functions of several complex variables</h1>\n  <p class=\"sub\">Holomorphic functions of one variable can stop anywhere: for every region in the plane there is a function that cannot be continued beyond it. With two variables this is no longer true. Some regions are too small, and every function on them continues by itself to a larger region. This page asks which regions are the natural ones, and what we can build on them.</p>\n</section>",
   "sections": [
     {
       "id": "hartogs",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hartogs\">\n<h2>1. Hartogs phenomenon — extension is forced</h2>\n<p>One-variable complex analysis is built around <em>local</em> singularities. An isolated singularity at $z_0\\in\\mathbb{C}$ is removable, polar, or essential — the trichotomy is real, and $e^{1/z}$ at $0$ shows the third case is genuinely populated. Pass to $\\mathbb{C}^n$ with $n\\ge 2$ and the third case empties out. <em>There are no isolated singularities at all.</em></p>\n\n<div class=\"note\"><strong>Hartogs's extension theorem (1906).</strong> Let $\\Omega\\subset\\mathbb{C}^n$ ($n\\ge 2$) be a domain and $K\\subset\\Omega$ a compact set with $\\Omega\\setminus K$ connected. Every holomorphic $f\\colon \\Omega\\setminus K\\to\\mathbb{C}$ extends uniquely to a holomorphic function on all of $\\Omega$.</div>\n\n<p>The cleanest test case is the <strong>Hartogs figure</strong>. Fix radii $0&lt;r<1$ and consider, in $\\mathbb{C}^2$ with coordinates $(z_1,z_2)$, the open set</p>\n$$H_r \\;=\\; \\bigl\\{|z_1|<1,\\, r<|z_2|<1\\bigr\\}\\,\\cup\\,\\bigl\\{r<|z_1|<1,\\, |z_2|<1\\bigr\\}.$$\n<p>This is the bidisk $\\mathbb{D}^2$ with a smaller closed bidisk removed — concretely, the polydisk shell. Hartogs proves that any holomorphic function on $H_r$ extends to all of $\\mathbb{D}^2$. The argument is concrete: for fixed $z_1$ with $|z_1|&lt;r$, the map $z_2\\mapsto f(z_1,z_2)$ is defined only for $r<|z_2|<1$, where it has a Laurent expansion $\\sum_{k\\in\\mathbb{Z}} c_k(z_1)\\,z_2^k$. The Cauchy integrals defining the negative-power coefficients $c_k(z_1)$ for $k<0$ depend holomorphically on $z_1$ on the larger set $|z_1|<1$ (since $f$ is holomorphic on $r<|z_1|<1$ for $|z_2|<1$), and they vanish there because the inner-radius integral can be deformed to zero. By the identity principle, $c_k(z_1)\\equiv 0$ for $k<0$ everywhere on $|z_1|<1$ — so $f$ has no negative powers in $z_2$ at all, and the Taylor part defines the extension.</p>\n\n<p>Iterating this lemma across nested compact holes gives the general statement: in dimension $n\\ge 2$, any compact set in a connected domain is a removable obstacle for holomorphic functions. The phenomenon has no one-dimensional shadow because in $\\mathbb{C}$ the boundary of a compact hole disconnects $\\Omega\\setminus K$ — the connectivity hypothesis fails immediately.</p>\n\n"
+          "html": "<section id=\"hartogs\">\n<h2>1. Holes that fill themselves</h2>\n<p>The function $\\frac1z$ is <a href=\"./complex-analysis.html#holomorphic-function\">holomorphic</a> on $\\mathbb C$ without $0$, and it cannot be continued to $0$. Is there such a function on $\\mathbb C^2$ without the point $(0,0)$?</p>\n<p>A function $f(z_1,z_2)$ on an open set of $\\mathbb C^2$ is <strong>holomorphic</strong> if it is continuous and holomorphic in each variable. We compare two domains. The <strong>bidisk</strong> is the set of all points with $|z_1|\\lt1$ and $|z_2|\\lt1$. The <strong>shell</strong> is the bidisk without the points with $|z_1|\\le r$ and $|z_2|\\le r$. The other domain is the disk $|z_1|\\lt1$ times the ring $r\\lt|z_2|\\lt1$.</p>\n<p>For a fixed $z_1$ we look at all $z_2$ with $(z_1,z_2)$ in the domain. This is a slice of the domain.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "domain-planes",
           "params": {
-            "widgetId": "w-hartogs",
-            "title": "Hartogs figure",
-            "hint": "slide the inner shell radius; the pink hole is the forced-extension target",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "hg-r",
-                "label": "inner shell radius $r$:",
-                "min": 0.05,
-                "max": 0.85,
-                "value": 0.45,
-                "format": "separate",
-                "step": 0.02
-              },
-              {
-                "type": "span",
-                "id": "hg-r-out",
-                "class": "readout",
-                "text": "0.45"
-              }
-            ],
-            "svg": {
-              "id": "hg-svg",
-              "viewBox": "0 0 620 320",
-              "width": 620,
-              "height": 320,
-              "title": "Hartogs figure: shell of polydisk and the forced-extension interior"
-            },
-            "readout": {
-              "id": "hg-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#hg-svg'), rIn = $('#hg-r'), rOut = $('#hg-r-out'), out = $('#hg-out');\n  const W = 620, H = 320;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--bg)\"}));\n    const r = +rIn.value;\n    rOut.textContent = r.toFixed(2);\n    const hd = SVG(\"text\",{x:30, y:32, \"font-size\":14, fill:\"var(--ink)\"});\n    hd.textContent = \"Hartogs figure in ℂ²: 2D schematic of the polydisk slice\";\n    svg.appendChild(hd);\n    const cx = W/2, cy = 180, S = 110;\n    svg.appendChild(SVG(\"rect\",{x:cx-S, y:cy-S, width:2*S, height:2*S, fill:\"none\", stroke:\"var(--mute)\", \"stroke-width\":1.5, \"stroke-dasharray\":\"5 4\"}));\n    const olbl = SVG(\"text\",{x:cx-S, y:cy-S-8, \"font-size\":12, fill:\"var(--mute)\"});\n    olbl.textContent = \"polydisk \\u{1D53B}² (full domain)\";\n    svg.appendChild(olbl);\n    const s = S * r;\n    svg.appendChild(SVG(\"rect\",{x:cx-S, y:cy-S, width:2*S, height:2*S, fill:\"var(--cyan)\", opacity:0.18}));\n    svg.appendChild(SVG(\"rect\",{x:cx-s, y:cy-s, width:2*s, height:2*s, fill:\"var(--bg)\"}));\n    svg.appendChild(SVG(\"rect\",{x:cx-s, y:cy-s, width:2*s, height:2*s, fill:\"var(--pink)\", opacity:0.32, stroke:\"var(--pink)\", \"stroke-width\":1.5, \"stroke-dasharray\":\"4 3\"}));\n    svg.appendChild(SVG(\"rect\",{x:cx-S, y:cy-S, width:2*S, height:2*S, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":1.6}));\n    svg.appendChild(SVG(\"rect\",{x:30, y:280, width:14, height:10, fill:\"var(--cyan)\", opacity:0.5}));\n    const l1 = SVG(\"text\",{x:50, y:289, \"font-size\":12, fill:\"var(--ink)\"}); l1.textContent = \"shell: f given holomorphic\"; svg.appendChild(l1);\n    svg.appendChild(SVG(\"rect\",{x:240, y:280, width:14, height:10, fill:\"var(--pink)\", opacity:0.5}));\n    const l2 = SVG(\"text\",{x:260, y:289, \"font-size\":12, fill:\"var(--ink)\"}); l2.textContent = \"hole: extension forced (Hartogs)\"; svg.appendChild(l2);\n    let defs = SVG(\"defs\");\n    const m = SVG(\"marker\",{id:\"hg-arrow\", viewBox:\"0 0 10 10\", refX:9, refY:5, markerWidth:6, markerHeight:6, orient:\"auto\"});\n    m.appendChild(SVG(\"path\",{d:\"M0,0 L10,5 L0,10 z\", fill:\"var(--yellow)\"}));\n    defs.appendChild(m); svg.appendChild(defs);\n    const arr = SVG(\"path\",{d:`M ${cx + s + 16} ${cy} L ${cx + s - 8} ${cy}`, stroke:\"var(--yellow)\", \"stroke-width\":1.6, fill:\"none\", \"marker-end\":\"url(#hg-arrow)\"});\n    svg.appendChild(arr);\n    const v4 = Math.pow(r, 4);\n    const bm = Math.pow(r, 3);\n    out.textContent =\n      `inner radius r = ${r.toFixed(2)}\\ninner 4-volume / full polydisk = r⁴ ≈ ${v4.toFixed(3)}\\nshell 4-volume / full polydisk = 1 − r⁴ ≈ ${(1 - v4).toFixed(3)}\\nBochner–Martinelli boundary measure on ∂K scales ∼ r³ ≈ ${bm.toFixed(3)}\\nAny holomorphic f on the cyan shell extends uniquely to the pink hole — isolated singularities are forbidden in ℂ².`;\n  }\n  rIn.addEventListener(\"input\", render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-hv-slice",
+            "title": "Which part of a disk belongs to the domain?",
+            "hint": "choose a domain, $|z_1|$ and $r$; left: the domain, drawn with the absolute values, and the slice in yellow; right: the same slice in the plane of $z_2$",
+            "figure": "slice",
+            "controls": "<div class=\"row\" id=\"hv-d\" role=\"group\" aria-label=\"The domain\"><button type=\"button\" data-v=\"r\">disk × ring</button><button type=\"button\" data-v=\"s\">shell</button></div><div class=\"row\"><label for=\"hv-x\">$|z_1|$</label><input id=\"hv-x\" type=\"range\" min=\"0\" max=\"19\" step=\"1\" value=\"6\" aria-label=\"The absolute value of z₁\"><span id=\"hv-x-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hv-r\">$r$</label><input id=\"hv-r\" type=\"range\" min=\"2\" max=\"18\" step=\"1\" value=\"10\" aria-label=\"The radius r\"><span id=\"hv-r-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-hartogs"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Reinhardt domains and the logarithmic image</h3>\n<p>A domain $\\Omega\\subset\\mathbb{C}^n$ is <strong>Reinhardt</strong> if $(z_1,\\ldots,z_n)\\in\\Omega$ implies $(\\zeta_1 z_1,\\ldots,\\zeta_n z_n)\\in\\Omega$ for all $|\\zeta_j|=1$. Every Reinhardt domain is determined by its image $\\log|\\Omega| = \\{(\\log|z_1|,\\ldots,\\log|z_n|) : z\\in\\Omega\\}\\subset\\mathbb{R}^n$. The <em>logarithmically convex</em> hull of this image — the smallest convex set containing it — turns out to be exactly the <em>holomorphically convex hull</em>. Hartogs phenomena correspond to non-convex points: a Reinhardt domain whose log-image is non-convex admits an extension to its log-convex hull.</p>\n\n<div class=\"ok\"><strong>Slogan.</strong> Convexity in $\\log$-coordinates of a Reinhardt domain $\\Leftrightarrow$ no Hartogs extension. The non-Hartogs domains are exactly the log-convex Reinhardt domains.</div>\n\n"
+          "html": "<div class=\"ok\"><strong>Theorem (Friedrich Hartogs 1906).</strong> Let $n\\ge2$, let $\\Omega\\subset\\mathbb C^n$ be open and connected, and let $K\\subset\\Omega$ be compact such that $\\Omega\\setminus K$ is connected. Then every holomorphic function on $\\Omega\\setminus K$ continues to a holomorphic function on $\\Omega$, in exactly one way.</div>\n<p><strong>Proof for the shell.</strong> For a fixed $z_1$ the function $f(z_1,z_2)$ is holomorphic for $r\\lt|z_2|\\lt1$. So it has a <a href=\"./complex-analysis.html#laurent-series\">Laurent series</a> <p style=\"text-align:center\">$\\displaystyle f(z_1,z_2)=\\sum_{j=-\\infty}^\\infty c_j(z_1)\\,z_2^{\\,j} .$</p> The coefficients are integrals over a circle, so $c_j$ is holomorphic for $|z_1|\\lt1$. For $|z_1|\\gt r$ the slice is the full disk. So for these $z_1$ all negative powers are missing, and $c_j(z_1)=0$ for $j\\lt0$. A holomorphic function of one variable that is $0$ on an open set is $0$ everywhere. So all negative powers are missing for every $z_1$. The remaining power series converges on the whole bidisk.</p>\n<p>In particular, a holomorphic function of two variables has no isolated singularity. It also has no isolated zero: otherwise $\\frac1f$ would have an isolated singularity.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#cauchy-integral-formula\">Cauchy integral formula</a></li>\n    <li><a href=\"./complex-analysis.html#holomorphic-function\">Holomorphic functions</a></li>\n    <li><a href=\"./complex-analysis.html#laurent-series\">Laurent series</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./several-complex-variables.html#pseudoconvex\">Several complex variables &amp; Stein manifolds</a> · Domains of holomorphy and Levi pseudoconvexity</div>\n    <div><a href=\"./several-complex-variables.html#psh\">Several complex variables &amp; Stein manifolds</a> · Plurisubharmonic functions and the Levi form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -72,7 +44,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./complex-analysis.html#cauchy-integral-formula\">Cauchy integral formula</a></li>\n    <li><a href=\"./complex-analysis.html#holomorphic-function\">Holomorphic functions</a></li>\n    <li><a href=\"./complex-analysis.html#laurent-series\">Laurent series</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./several-complex-variables.html#pseudoconvex\">Several complex variables &amp; Stein manifolds</a> · Domains of holomorphy and pseudoconvexity</div>\n    <div><a href=\"./several-complex-variables.html#psh\">Several complex variables &amp; Stein manifolds</a> · Plurisubharmonic functions and the Levi form</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -81,62 +73,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"psh\">\n<h2>2. Plurisubharmonic functions and the Levi form</h2>\n<p>Subharmonic functions in one variable — upper-semicontinuous functions with $\\Delta u\\ge 0$ in the distributional sense — are the convex-flavored objects that govern logarithms of moduli of holomorphic functions: $\\log|f|$ is subharmonic. In several variables the right replacement is <strong>plurisubharmonic</strong> (PSH).</p>\n\n<div class=\"note\"><strong>Definition.</strong> An upper-semicontinuous function $u\\colon\\Omega\\to[-\\infty,\\infty)$ on $\\Omega\\subset\\mathbb{C}^n$ is <em>plurisubharmonic</em> (PSH) if for every complex line $\\ell\\colon\\zeta\\mapsto a+\\zeta b$, the restriction $\\zeta\\mapsto u(a+\\zeta b)$ is subharmonic on the open set where it is defined.</div>\n\n<p>Equivalently, when $u$ is $C^2$, plurisubharmonicity is the positivity of the <em>complex Hessian</em>:</p>\n$$\\bigl(\\partial\\bar\\partial u\\bigr)_{j\\bar k} \\;=\\; \\frac{\\partial^2 u}{\\partial z_j\\,\\partial\\bar z_k}, \\qquad u\\text{ PSH}\\;\\Longleftrightarrow\\; \\bigl[\\tfrac{\\partial^2 u}{\\partial z_j\\partial\\bar z_k}\\bigr]_{j,k}\\ge 0\\;\\text{(Hermitian positive semidefinite)}.$$\n<p>The current $i\\,\\partial\\bar\\partial u$ is a real $(1,1)$-form, and PSH says exactly that this current is non-negative as a $(1,1)$-form. Note that PSH is more restrictive than subharmonic: $\\Delta u = 4\\sum_j u_{j\\bar j}\\ge 0$ only requires the trace of the complex Hessian to be non-negative, while PSH requires every diagonal entry — and in fact the entire matrix — to be non-negative.</p>\n\n<h3>Examples</h3>\n<ul>\n<li><strong>$\\log|f|$ for holomorphic $f$.</strong> Indeed $\\bar\\partial\\log|f|^2 = \\bar\\partial\\log|f|^2$ is well-defined, and $\\partial\\bar\\partial\\log|f|^2 = 0$ wherever $f\\ne 0$, while at zeros it picks up a positive current (Lelong number). So $\\log|f|$ is PSH on the whole domain.</li>\n<li><strong>$|z|^2 = \\sum |z_j|^2$.</strong> The Hessian is the identity $I$ — strictly PSH. More generally, any convex function of $|z_1|^2,\\ldots,|z_n|^2$ that is non-decreasing in each argument is PSH.</li>\n<li><strong>$\\log\\bigl(|f_1|^2+\\cdots+|f_m|^2\\bigr)$</strong> for holomorphic $f_1,\\ldots,f_m$ — the regularized $\\log|f|$ for vector-valued data.</li>\n</ul>\n\n<h3>The Levi form</h3>\n<p>For a real-valued $C^2$ defining function $\\rho$ of a domain $\\Omega = \\{\\rho<0\\}$ with $d\\rho\\ne 0$ on $\\partial\\Omega$, the boundary $\\partial\\Omega$ inherits a complex tangent bundle $T^{1,0}\\partial\\Omega$ of complex rank $n-1$ — the kernel of $\\partial\\rho$ in $T^{1,0}\\mathbb{C}^n$. The <strong>Levi form</strong> at a boundary point $p$ is the restriction of the Hermitian form $\\partial\\bar\\partial\\rho|_p$ to $T^{1,0}_p\\partial\\Omega$. The boundary is <em>Levi pseudoconvex</em> at $p$ if this restricted form is $\\ge 0$, and <em>strictly Levi pseudoconvex</em> if $> 0$. The condition is independent of the choice of defining function (changing $\\rho\\to e^h\\rho$ rescales the Levi form by $e^h>0$ on the tangent directions).</p>\n\n"
+          "html": "<section id=\"psh\">\n<h2>2. Bending upward in complex directions</h2>\n<p>How can we recognize a natural domain? We need a kind of convexity that fits holomorphic functions. Let us first find the right functions.</p>\n<p>If $f$ is holomorphic in one variable, $\\log|f|$ is <a href=\"./harmonic-functions.html#subharmonic\">subharmonic</a>: its value at a point is at most its mean value on a circle around it. For a smooth function $u$ this means $\\frac{\\partial^2u}{\\partial z\\,\\partial\\bar z}\\ge0$. This number is a quarter of the Laplace operator of $u$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A function $u$ on an open set of $\\mathbb C^n$ is <strong>plurisubharmonic</strong> if it is upper semicontinuous and its restriction to each complex line is subharmonic (or $-\\infty$ everywhere).</div>\n<p>For a smooth $u$ the restriction to the line $z=p+\\zeta a$ gives the condition <p style=\"text-align:center\">$\\displaystyle L_u(a)=\\sum_{j,k}\\frac{\\partial^2u}{\\partial z_j\\,\\partial\\bar z_k}\\,a_j\\,\\overline{a_k}\\ge0\\qquad\\text{for all }a\\in\\mathbb C^n .$</p> This expression is called the <strong>Levi form</strong> of $u$. For $u=A|z_1|^2+B|z_2|^2+2C\\operatorname{Re}(z_1\\bar z_2)$ with real numbers $A,B,C$ it is $A|a_1|^2+B|a_2|^2+2C\\operatorname{Re}(a_1\\bar a_2)$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "slider-svg-2d",
+          "slug": "domain-planes",
           "params": {
-            "widgetId": "w-levi",
-            "title": "Levi form: defining function explorer",
-            "hint": "tilt the model boundary; watch the Levi form's eigenvalue at the marked tangent direction flip sign",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lv-a",
-                "label": "tilt parameter $a$:",
-                "min": -1.6,
-                "max": 1.6,
-                "value": 0.4,
-                "format": "separate",
-                "step": 0.04
-              },
-              {
-                "type": "span",
-                "id": "lv-a-out",
-                "class": "readout",
-                "text": "0.40"
-              }
-            ],
-            "svg": {
-              "id": "lv-svg",
-              "viewBox": "0 0 620 320",
-              "width": 620,
-              "height": 320,
-              "title": "Levi form: tangent direction at boundary point versus complex Hessian eigenvalue sign"
-            },
-            "readout": {
-              "id": "lv-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#lv-svg'), aIn = $('#lv-a'), aOut = $('#lv-a-out'), out = $('#lv-out');\n  const W = 620, H = 320;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--bg)\"}));\n    const a = +aIn.value;\n    aOut.textContent = a.toFixed(2);\n    const cx = W/2, cy = H/2;\n    // Sketch a 2D slice of the boundary surface rho(z) = |z|^2 - 1 + a*|z2|^2 (toy)\n    // The Levi form has eigenvalues 1 and 1 + a in our coordinate; positive iff a > -1.\n    // Strictly pseudoconvex when 1+a > 0; degenerate at a = -1; non-pseudoconvex below.\n    // Draw a rough domain curve.\n    const xs = [];\n    for (let i = -120; i <= 120; i++) {\n      const t = i / 120;\n      // rho = x^2 - (1-a*t^2) = 0  -> x = sqrt(1 - a*t^2) when meaningful\n      const inside = 1 - a * t * t;\n      if (inside <= 0) continue;\n      const x = Math.sqrt(inside);\n      xs.push([cx + 90 * x, cy - 130 * t]);\n      xs.push([cx - 90 * x, cy - 130 * t]);\n    }\n    xs.sort((p, q) => p[1] - q[1] || p[0] - q[0]);\n    const path = \"M \" + xs.map(p => p[0] + \" \" + p[1]).join(\" L \");\n    svg.appendChild(SVG(\"path\", {d: path, fill: \"none\", stroke: \"var(--cyan)\", \"stroke-width\": 1.4, opacity: 0.8}));\n    // Boundary point and marked tangent\n    const px = cx, py = cy - 130 * 0.0; // top centre\n    const pxR = cx + 90, pyR = cy;       // right point\n    svg.appendChild(SVG(\"circle\", {cx: pxR, cy: pyR, r: 5, fill: \"var(--yellow)\"}));\n    const tlbl = SVG(\"text\", {x: pxR + 10, y: pyR + 4, \"font-size\": 12, fill: \"var(--yellow)\"});\n    tlbl.textContent = \"p ∈ ∂Ω\"; svg.appendChild(tlbl);\n    // Tangent arrow at p (pointing along the boundary)\n    const arrowEnd = [pxR, pyR - 60];\n    svg.appendChild(SVG(\"line\", {x1: pxR, y1: pyR, x2: arrowEnd[0], y2: arrowEnd[1], stroke: \"var(--violet)\", \"stroke-width\": 1.6}));\n    const tlab = SVG(\"text\", {x: pxR + 12, y: pyR - 30, \"font-size\": 12, fill: \"var(--violet)\"});\n    tlab.textContent = \"tangent T¹⁻°∂Ω\"; svg.appendChild(tlab);\n    // Title\n    const hd = SVG(\"text\", {x: 30, y: 30, \"font-size\": 13, fill: \"var(--ink)\"});\n    hd.textContent = \"Toy domain: ρ(z) = |z|² − 1 + a·|z₂|²  (slice)\"; svg.appendChild(hd);\n    const eigen = 1 + a;\n    const sign = eigen > 0.001 ? \"strictly pseudoconvex\" : (eigen < -0.001 ? \"Levi-NEGATIVE — fails pseudoconvex\" : \"degenerate (eigenvalue = 0)\");\n    const color = eigen > 0.001 ? \"var(--green)\" : (eigen < -0.001 ? \"var(--pink)\" : \"var(--yellow)\");\n    svg.appendChild(SVG(\"rect\", {x: 28, y: 250, width: 14, height: 10, fill: color}));\n    const sl = SVG(\"text\", {x: 50, y: 260, \"font-size\": 12, fill: \"var(--ink)\"});\n    sl.textContent = \"Levi eigenvalue at p along marked tangent = 1 + a = \" + eigen.toFixed(2);\n    svg.appendChild(sl);\n    out.textContent =\n      `tilt a = ${a.toFixed(2)}  →  Levi eigenvalue 1 + a = ${eigen.toFixed(2)}\\n` +\n      `boundary status: ${sign}\\n` +\n      `(at a = -1 the second eigenvalue collapses; below that the boundary fails to be Levi pseudoconvex.)`;\n  }\n  aIn.addEventListener(\"input\", render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
+            "widgetId": "w-hv-levi",
+            "title": "In which directions does the function bend upward?",
+            "hint": "choose $A$, $B$ and $C$; in the direction $(\\cos t,\\sin t)$ the distance of the curve from $0$ is the size of the Levi form; green: positive; pink: negative",
+            "figure": "levi",
+            "controls": "<div class=\"row\"><label for=\"hv-a\">$A$</label><input id=\"hv-a\" type=\"range\" min=\"-1\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The coefficient A\"><span id=\"hv-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hv-b\">$B$</label><input id=\"hv-b\" type=\"range\" min=\"-1\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The coefficient B\"><span id=\"hv-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hv-c\">$C$</label><input id=\"hv-c\" type=\"range\" min=\"-3\" max=\"3\" step=\"1\" value=\"0\" aria-label=\"The coefficient C\"><span id=\"hv-c-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-levi"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The link between PSH and Levi pseudoconvexity is the bridge between interior (PSH exhaustion functions) and boundary (Levi form) descriptions of the same notion. Both perspectives appear in the next section, when we ask for a definition of pseudoconvexity that doesn't depend on the existence of a smooth defining function.</p>\n\n"
+          "html": "<p>Every convex function is plurisubharmonic, but not the other way round. For example, $\\log|f|$ is plurisubharmonic for each holomorphic $f$. The real part of a holomorphic function has the Levi form $0$. So $u$ can bend downward in some real directions. Only the sum over the two real directions of a complex line counts.</p>\n<p>There is another good property. If $F$ is a holomorphic map and $u$ is plurisubharmonic, then $u\\circ F$ is plurisubharmonic too. Convexity does not survive such a change of coordinates. This makes plurisubharmonic functions the right tool.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-functions.html#subharmonic\">Subharmonic functions and Perron's method</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#levi-form\">Conformal and CR geometry</a> · The Levi form and strict pseudoconvexity</div>\n    <div><a href=\"./several-complex-variables.html#pseudoconvex\">Several complex variables &amp; Stein manifolds</a> · Domains of holomorphy and Levi pseudoconvexity</div>\n    <div><a href=\"./several-complex-variables.html#dbar\">Several complex variables &amp; Stein manifolds</a> · The $\\bar\\partial$-equation and Hörmander's $L^2$ estimates</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -145,7 +109,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./harmonic-functions.html#subharmonic\">Subharmonic functions and Perron's method</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#levi-form\">Conformal and CR geometry</a> · The Levi form and strict pseudoconvexity</div>\n    <div><a href=\"./several-complex-variables.html#pseudoconvex\">Several complex variables &amp; Stein manifolds</a> · Domains of holomorphy and pseudoconvexity</div>\n    <div><a href=\"./several-complex-variables.html#dbar\">Several complex variables &amp; Stein manifolds</a> · The $\\bar\\partial$-equation</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -154,40 +138,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dbar\">\n<h2>3. The $\\bar\\partial$-equation and Hörmander's $L^2$ estimates</h2>\n<p>The Cauchy–Riemann operator splits as $d = \\partial + \\bar\\partial$ on a complex manifold, where $\\partial$ raises holomorphic degree and $\\bar\\partial$ raises antiholomorphic degree. Holomorphy is precisely the kernel of $\\bar\\partial$, and the question driving SCV at the technical level is:</p>\n\n<div class=\"ok\"><strong>The $\\bar\\partial$-problem.</strong> Given a $\\bar\\partial$-closed $(0,q)$-form $\\alpha$ on $\\Omega\\subset\\mathbb{C}^n$ — meaning $\\bar\\partial\\alpha=0$ — does there exist a $(0,q-1)$-form $u$ with $\\bar\\partial u = \\alpha$, and how big can we keep $u$?</div>\n\n<p>For $q=1$ on a planar domain ($n=1$), this is the inhomogeneous Cauchy–Riemann equation $\\partial_{\\bar z} u = f$, always solvable on planar <a href=\"./algebraic-topology.html#pi1\" data-auto-inline-link=\"1\" data-concept-id=\"simply-connected\" data-blurb=\"Path-connected space with trivial fundamental group — the domain hypothesis behind existence theorems in complex analysis.\">simply connected domains</a> by the Cauchy–Pompeiu integral. In $n\\ge 2$ the analytical situation is much more delicate, and the right tool is <strong>Hörmander's $L^2$ estimate</strong>.</p>\n\n<div class=\"note\"><strong>Hörmander (1965).</strong> Let $\\Omega\\subset\\mathbb{C}^n$ be a pseudoconvex domain and $\\varphi\\colon\\Omega\\to\\mathbb{R}$ a smooth strictly plurisubharmonic weight. For every $\\bar\\partial$-closed $(0,1)$-form $\\alpha = \\sum \\alpha_j\\, d\\bar z_j$ with\n$$\\int_\\Omega |\\alpha|^2_{i\\partial\\bar\\partial\\varphi}\\,e^{-\\varphi}\\,dV \\;<\\; \\infty,$$\nthere exists a function $u\\colon\\Omega\\to\\mathbb{C}$ with $\\bar\\partial u = \\alpha$ and\n$$\\int_\\Omega |u|^2 e^{-\\varphi}\\,dV \\;\\le\\; \\int_\\Omega |\\alpha|^2_{i\\partial\\bar\\partial\\varphi}\\,e^{-\\varphi}\\,dV.$$\n</div>\n\n<p>The norm on $\\alpha$ is taken with respect to the metric $i\\partial\\bar\\partial\\varphi$ on $(0,1)$-forms — the metric is non-degenerate exactly because the weight is <em>strictly</em> PSH. The estimate replaces \"is the system overdetermined?\" with \"find the minimal-norm solution\" and quantifies the cost via an explicit weight.</p>\n\n<h3>What Hörmander buys you</h3>\n<p>Pulling on the weight $\\varphi$ is the entire game. Three flagship choices:</p>\n<ul>\n<li><strong>Existence of $\\bar\\partial$-solutions on pseudoconvex domains.</strong> Pick $\\varphi(z)=|z|^2$ on a bounded $\\Omega$. Then $i\\partial\\bar\\partial\\varphi$ is the standard Hermitian metric; the estimate gives a global solution $u$ with explicit $L^2$ control.</li>\n<li><strong>Ohsawa–Takegoshi extension theorem.</strong> A holomorphic function on a complex submanifold $V\\subset\\Omega$ extends to a holomorphic function on all of $\\Omega$ with $L^2$ bounds. The proof solves a $\\bar\\partial$-equation for the trivial extension's defect, with a weight tailored to vanish to second order along $V$.</li>\n<li><strong>Approximation theorems.</strong> Polynomials are dense in the holomorphic functions on a pseudoconvex domain in suitable weighted $L^2$ spaces — proved by writing a target $f$ as $f = (\\text{partial sum}) + \\bar\\partial(\\text{thing})^{-1}\\bar\\partial(\\text{remainder})$, with weights tuned to the polynomial's degree.</li>\n</ul>\n\n"
+          "html": "<section id=\"dbar\">\n<h2>3. An equation that builds functions</h2>\n<p>To find holomorphic functions we often start with a smooth function that does roughly the right thing, and then we correct it. Let <p style=\"text-align:center\">$\\displaystyle \\frac{\\partial}{\\partial\\bar z}=\\frac12\\Bigl(\\frac{\\partial}{\\partial x}+i\\frac{\\partial}{\\partial y}\\Bigr),\\qquad\\bar\\partial u=\\sum_j\\frac{\\partial u}{\\partial\\bar z_j}\\,d\\bar z_j .$</p> A function is holomorphic exactly if $\\bar\\partial u=0$. If $v$ is smooth and we can solve $\\bar\\partial u=\\bar\\partial v$ with a small $u$, then $v-u$ is holomorphic and close to $v$.</p>\n<p>First one variable. We want $\\frac{\\partial u}{\\partial\\bar z}=g$ for a density $g$ that depends only on $|z|$. A solution is <p style=\"text-align:center\">$\\displaystyle u(z)=\\frac1{\\pi z}\\int_{|w|\\lt|z|}g(w)\\,dA .$</p> So we need the integral of $g$ over a disk. One may be tempted to take the area of the disk times the value of $g$ on its edge. Let us test this for $g(z)=e^{-|z|^2}$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "domain-planes",
           "params": {
-            "widgetId": "w-dbar",
-            "title": "Choose a solution of $\\bar\\partial u = d\\bar z$",
-            "hint": "drag the zero of $u$: which solution costs least?",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"db-c\">weight $c=$ <output id=\"db-cv\"></output></label><input id=\"db-c\" type=\"range\" min=\"0.3\" max=\"3\" step=\"0.05\" value=\"1\">\n  </div>\n  <div class=\"row\">\n    <label for=\"db-r\">disc radius $R=$ <output id=\"db-rv\"></output></label><input id=\"db-r\" type=\"range\" min=\"0.5\" max=\"2.5\" step=\"0.05\" value=\"1.5\">\n  </div>\n  <div style=\"display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start\">\n    <svg id=\"db-svg\" viewBox=\"0 0 340 400\" width=\"340\" height=\"400\" style=\"flex:0 1 340px;touch-action:none\"><title>The disc shaded by the weighted size of u, with a draggable zero, and bars comparing the cost of u with the bound</title></svg>\n    <div style=\"flex:1 1 280px\"><p class=\"small\">Every $u = \\bar z - \\bar w$ solves the equation, and $w$ is its zero. Shading: $|u|^2e^{-\\varphi}$ with $\\varphi = c|z|^2$. The cost is $\\|u\\|^2_\\varphi / \\|d\\bar z\\|^2_\\varphi$.</p><div id=\"db-teach\"></div></div>\n  </div>"
-              }
-            ],
-            "sectionComment": "§3 dbar: the least-norm solution against the Hörmander bound",
-            "bodyScript": "  const svg = $('#db-svg'), cS = $('#db-c'), rS = $('#db-r');\n  if(!svg) return;\n  const U = 62, O = 170, w = {x:0.9,y:0.6};\n  // z̄ is orthogonal to the constants on a disc with a radial weight, so cost(z̄ − w̄) = mean of |z|² + |w|².\n  const st = () => { const c = +cS.value, R = +rS.value, e = Math.exp(-c*R*R), base = 1/c - R*R*e/(1 - e), d = Math.hypot(w.x,w.y); return {c,R,d,base,cost:base + d*d,bound:1/c}; };\n  function text(x,y,s,o){ const t = SVG('text',{x,y,'font-size':14,...o}); t.textContent = s; svg.appendChild(t); }\n  function draw(){\n    const focus = document.activeElement && document.activeElement.id === 'db-w';\n    svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());\n    const s = st(), NR = 14, NT = 40; $('#db-cv').textContent = s.c.toFixed(2); $('#db-rv').textContent = s.R.toFixed(2);\n    const pt = (r,k) => { const t = 2*Math.PI*k/NT; return (O + U*r*Math.cos(t)).toFixed(1) + ' ' + (O - U*r*Math.sin(t)).toFixed(1); };\n    for(let i = 0; i < NR; i++) for(let k = 0; k < NT; k++){\n      const r0 = s.R*i/NR, r1 = s.R*(i + 1)/NR, r = (r0 + r1)/2, t = 2*Math.PI*(k + 0.5)/NT;\n      const v = ((r*Math.cos(t) - w.x)**2 + (r*Math.sin(t) - w.y)**2)*Math.exp(-s.c*r*r), m = Math.round(100*v/(v + 0.6)), col = 'color-mix(in srgb, var(--cyan) ' + m + '%, var(--inset))';\n      svg.appendChild(SVG('path',{d:'M' + pt(r0,k) + 'L' + pt(r1,k) + 'L' + pt(r1,k + 1) + 'L' + pt(r0,k + 1) + 'Z',fill:col,stroke:col,'stroke-width':0.6}));\n    }\n    svg.appendChild(SVG('circle',{cx:O,cy:O,r:U*s.R,fill:'none',stroke:'var(--mute)','stroke-width':1.5}));\n    svg.appendChild(SVG('path',{d:'M' + (O - 5) + ' ' + O + 'h10M' + O + ' ' + (O - 5) + 'v10',stroke:'var(--mute)','stroke-width':1.5}));\n    const h = SVG('circle',{id:'db-w',cx:O + U*w.x,cy:O - U*w.y,r:9,fill:'var(--yellow)',stroke:'var(--panel)','stroke-width':2,tabindex:0,role:'button','aria-label':'zero of u, move with the arrow keys',style:'cursor:grab'});\n    svg.appendChild(h); if(focus) h.focus();\n    text(O + U*w.x + 13,O - U*w.y + 5,'w',{'font-style':'italic','font-weight':700,class:'halo'});\n    const ok = s.cost <= s.bound + 1e-9;\n    [['cost of u',s.cost,ok ? 'var(--green)' : 'var(--pink)',352],['bound 1/c',s.bound,'var(--violet)',378]].forEach(([l,v,col,y])=>{\n      text(76,y + 13,l,{'text-anchor':'end'}); svg.appendChild(SVG('rect',{x:84,y,width:Math.min(200,v*40),height:17,rx:3,fill:col})); text(292,y + 13,v.toFixed(2),{}); });\n  }\n  const over = s => s.cost <= s.bound + 1e-9 ? '' : 'it costs ' + s.cost.toFixed(2) + ', and the bound is ' + s.bound.toFixed(2) + '.';\n  const goals = MVTeach.targets('#db-teach',{ state:st, targets:[\n    { goal:'Find a solution within Hörmander’s bound.', check:s=>over(s) || true, hint:'Try moving $w$ towards the centre.', why:'The theorem promises that one solution fits. Most do not.' },\n    { goal:'Keep $|w| \\\\ge 1$ and stay within the bound.', check:s=>s.d < 0.995 ? 'the zero is only ' + s.d.toFixed(2) + ' from the centre.' : over(s) || true, hint:'The bound is $1/c$. Which way does $c$ have to go?', why:'A flatter weight gives a weaker bound, so more solutions fit under it.' },\n    { goal:'Find a solution that costs less than $u=\\\\bar z$ on the same disc.', impossible:true, check:s=>s.cost < s.base - 1e-9 ? true : '$\\\\bar z$ costs ' + s.base.toFixed(2) + ', and this one costs ' + s.cost.toFixed(2) + '.', why:'$\\\\bar z$ is orthogonal to every holomorphic $h$, so $\\\\|\\\\bar z+h\\\\|^2=\\\\|\\\\bar z\\\\|^2+\\\\|h\\\\|^2$. The least-norm solution is the one orthogonal to $\\\\ker\\\\bar\\\\partial$.' }\n  ]});\n  const change = () => { goals.update(); draw(); };\n  function to(x,y){ const n = Math.hypot(x,y), k = n > 2.5 ? 2.5/n : 1; w.x = x*k; w.y = y*k; if(Math.hypot(w.x,w.y) < 0.06) w.x = w.y = 0; change(); }\n  let drag = false;\n  const move = e => { const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()); to((p.x - O)/U,(O - p.y)/U); };\n  svg.addEventListener('pointerdown',e=>{ if(e.target.id !== 'db-w') return; drag = true; svg.setPointerCapture(e.pointerId); e.preventDefault(); });\n  svg.addEventListener('pointermove',e=>{ if(drag) move(e); });\n  ['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>{ drag = false; }));\n  svg.addEventListener('keydown',e=>{ const k = {ArrowLeft:[-0.1,0],ArrowRight:[0.1,0],ArrowUp:[0,0.1],ArrowDown:[0,-0.1]}[e.key]; if(!k || e.target.id !== 'db-w') return; e.preventDefault(); to(w.x + k[0],w.y + k[1]); });\n  cS.addEventListener('input',change); rS.addEventListener('input',change); draw();"
+            "widgetId": "w-hv-gauss",
+            "title": "Why is the area times the density wrong?",
+            "hint": "choose the radius $r=|z|$; across: the radius; green: the integral of $g$, divided by $\\pi$; pink: the area times the value on the edge, divided by $\\pi$; blue: $|u|$",
+            "figure": "gauss",
+            "controls": "<div class=\"row\"><label for=\"hv-g\">$r$</label><input id=\"hv-g\" type=\"range\" min=\"1\" max=\"30\" step=\"1\" value=\"4\" aria-label=\"The radius r\"><span id=\"hv-g-v\" class=\"small\"></span></div>"
           }
         },
         {
-          "type": "widget-script",
-          "ref": "w-dbar"
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The proof of Hörmander's estimate is functional-analytic at heart: it constructs the minimal-norm solution by orthogonal projection in a weighted $L^2$ space, and the strict plurisubharmonicity of the weight bounds the projection's norm via an integration-by-parts identity (the <em>Bochner–Kodaira–Nakano</em> identity in disguise). The same scheme generalizes to bundles, complex manifolds, and the boundary $\\bar\\partial$-Neumann problem (Kohn–Hörmander).</p>\n\n"
+          "html": "<p>The integral is $\\pi(1-e^{-r^2})$, and so $u(z)=\\frac{1-e^{-|z|^2}}z$. The product of the area and the edge value is $\\pi r^2e^{-r^2}$. For small $r$ both are almost equal, because $g$ is almost constant. For large $r$ the first one goes to $\\pi$ and the second one to $0$.</p>\n<p>This solution does not vanish outside of a large disk, although $g$ does so almost. It cannot be otherwise: the integral of $g$ is not $0$. In $\\mathbb C^n$ with $n\\ge2$ the situation is better. There the right side $\\alpha=\\sum\\alpha_jd\\bar z_j$ must satisfy a condition, $\\bar\\partial\\alpha=0$, that is, $\\frac{\\partial\\alpha_j}{\\partial\\bar z_k}=\\frac{\\partial\\alpha_k}{\\partial\\bar z_j}$. If moreover $\\alpha$ is $0$ outside of a compact set, there is a solution $u$ that is also $0$ outside of a compact set. This gives a short proof of Hartogs’ theorem.</p>\n<p>For the existence with a bound there is a famous theorem. The domains in it are explained in the next section.</p>\n<div class=\"ok\"><strong>Theorem (Lars Hörmander 1965).</strong> Let $\\Omega\\subset\\mathbb C^n$ be pseudoconvex, and let $\\varphi$ be a function for which $\\varphi-|z|^2$ is plurisubharmonic. If $\\bar\\partial\\alpha=0$ and the right side below is finite, then there is a $u$ with $\\bar\\partial u=\\alpha$ and <p style=\"text-align:center\">$\\displaystyle \\int_\\Omega|u|^2e^{-\\varphi}\\,dV\\le\\int_\\Omega|\\alpha|^2e^{-\\varphi}\\,dV .$</p></div>\n<p>We may choose $\\varphi$. If $\\varphi$ goes to $-\\infty$ in a suitable way at a point $p$, the left side is finite only if $u(p)=0$. So we can build holomorphic functions with given values.</p>"
         },
         {
           "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n    <li><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces $W^{k,p}$ and $H^s$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./several-complex-variables.html#stein\">Several complex variables &amp; Stein manifolds</a> · Stein manifolds and Cartan's Theorems A and B</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -196,7 +174,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./measure-theory.html#lp\">Lᵖ spaces</a></li>\n    <li><a href=\"./sobolev-spaces-distributions.html#sobolev\">Sobolev spaces $W^{k,p}$ and $H^s$</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./several-complex-variables.html#stein\">Several complex variables &amp; Stein manifolds</a> · Stein manifolds</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -205,15 +203,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pseudoconvex\">\n<h2>4. Domains of holomorphy and Levi pseudoconvexity</h2>\n<p>In one variable, every open set $\\Omega\\subseteq\\mathbb{C}$ admits a holomorphic function that does not extend across any boundary point — most spectacularly, the Riemann mapping theorem says simply connected proper open subsets of $\\mathbb{C}$ are conformal copies of the disk, on which one can pole or cut. The phenomenon is so universal that it has no name. In $\\mathbb{C}^n$ for $n\\ge 2$, by contrast, Hartogs's theorem already shows that <em>most</em> domains have hidden extensions. The domains that don't are special.</p>\n\n<div class=\"note\"><strong>Definition.</strong> $\\Omega\\subset\\mathbb{C}^n$ is a <em>domain of holomorphy</em> if there exists a holomorphic $f$ on $\\Omega$ with no holomorphic extension to any larger connected open set. Equivalently — by the work of Cartan–Thullen — $\\Omega$ is <em>holomorphically convex</em>: for every compact $K\\subset\\Omega$ the holomorphic hull\n$$\\widehat K_\\Omega \\;=\\; \\bigl\\{\\,z\\in\\Omega : |f(z)|\\le\\sup_K|f|\\;\\text{for all $f\\in\\mathcal{O}(\\Omega)$}\\,\\bigr\\}$$\nis itself compact in $\\Omega$.</div>\n\n<p>The intrinsic geometric characterization came later: a domain of holomorphy is exactly a <strong>pseudoconvex</strong> domain. There are several equivalent formulations of pseudoconvexity; for a domain with smooth boundary the cleanest is via the Levi form.</p>\n\n<div class=\"note\"><strong>Levi pseudoconvex (smooth case).</strong> A bounded $\\Omega\\subset\\mathbb{C}^n$ with $C^2$ boundary defined by $\\rho<0$ is <em>Levi pseudoconvex</em> if at every $p\\in\\partial\\Omega$ the Levi form (i.e. $\\partial\\bar\\partial\\rho|_p$ restricted to $T^{1,0}_p\\partial\\Omega$) is positive semidefinite. <em>Strictly Levi pseudoconvex</em> means strictly positive at every boundary point. The condition is intrinsic: it does not depend on the choice of defining function.</div>\n\n<p>Without smoothness, pseudoconvexity is the existence of a continuous PSH exhaustion: a continuous PSH function $\\rho\\colon\\Omega\\to\\mathbb{R}$ with $\\rho\\to+\\infty$ at $\\partial\\Omega$. The boundary version (Levi) and interior version (PSH exhaustion) agree on smooth domains, and both assertions are equivalent to holomorphic convexity.</p>\n\n<div class=\"ok\"><strong>Levi's problem (Oka 1942, Bremermann–Norguet 1954, Grauert).</strong> $\\Omega\\subset\\mathbb{C}^n$ is a domain of holomorphy if and only if it is pseudoconvex.</div>\n\n<p>This is the SCV analog of \"every simply connected proper open subset of $\\mathbb{C}$ is biholomorphic to the disk.\" It says the geometric shape of the boundary — the sign of the Levi form — determines whether $\\Omega$ can host a maximally extended holomorphic function. Levi gave the necessary condition (a domain of holomorphy is pseudoconvex) in 1910; Oka, Bremermann, and Norguet proved sufficiency three decades later, and Grauert later generalized to complex manifolds.</p>\n\n<h3>Strict pseudoconvexity and the Diederich–Fornæss exponent</h3>\n<p>Stronger than pseudoconvex is <em>strictly pseudoconvex</em>: the Levi form is strictly positive at every boundary point. Strictly pseudoconvex domains have the most regular $\\bar\\partial$-Neumann problem, and the Bergman / Szegő kernels admit explicit <a href=\"./asymptotic-methods.html#compare\" data-auto-inline-link=\"1\" data-concept-id=\"asy-compare\" data-blurb=\"A promise for a fixed number of terms when $x$ grows. The series itself may diverge.\">asymptotic expansions</a> (Fefferman, Boutet de Monvel–Sjöstrand). Between strict and ordinary pseudoconvex sits a useful quantitative refinement.</p>\n\n<div class=\"note\"><strong>Diederich–Fornæss (1977).</strong> A bounded smooth pseudoconvex domain $\\Omega\\subset\\mathbb{C}^n$ admits a defining function $r$ with $-(-r)^\\eta$ plurisubharmonic for some $\\eta\\in(0,1]$. The supremum of allowable exponents is the <em>Diederich–Fornæss exponent</em> $\\eta(\\Omega)\\in(0,1]$.</div>\n\n<p>The exponent measures how robustly pseudoconvex $\\Omega$ is. Strictly pseudoconvex domains have $\\eta(\\Omega)=1$. Worm domains (Diederich–Fornæss's original counterexample) have $\\eta$ strictly less than $1$ — the obstruction reflects a winding annular boundary geometry that defeats the simplest weighted $L^2$ estimates and breaks the global regularity of the $\\bar\\partial$-Neumann problem.</p>\n\n<table class=\"plain\">\n<thead><tr><th>property</th><th>witness</th><th>where it lives</th></tr></thead>\n<tbody>\n<tr><td>strictly pseudoconvex</td><td>strictly convex domain in $\\mathbb{C}^n$, e.g. ball $\\mathbb{B}^n$</td><td>$\\eta(\\Omega) = 1$</td></tr>\n<tr><td>weakly pseudoconvex</td><td>polydisk $\\mathbb{D}^n$ (smooth faces)</td><td>Levi form is identically zero on each smooth face</td></tr>\n<tr><td>pseudoconvex with $\\eta<1$</td><td>worm domain (Diederich–Fornæss 1977)</td><td>annular obstruction; $\\bar\\partial$-Neumann fails to be globally regular</td></tr>\n<tr><td>not pseudoconvex</td><td>Hartogs figure</td><td>some holomorphic function extends</td></tr>\n</tbody>\n</table>\n\n"
+          "html": "<section id=\"pseudoconvex\">\n<h2>4. Which domains are natural?</h2>\n<div class=\"ok\"><strong>Definition.</strong> A connected open set $\\Omega\\subset\\mathbb C^n$ is a <strong>domain of holomorphy</strong> if there is no larger region to which all its holomorphic functions continue. More precisely: there are no connected open set $V\\not\\subset\\Omega$ and no nonempty open set $W\\subset V\\cap\\Omega$ such that for each holomorphic $f$ on $\\Omega$ some holomorphic function on $V$ agrees with $f$ on $W$.</div>\n<p>In $\\mathbb C$ every connected open set has this property. In $\\mathbb C^2$ the shell does not. Here is another domain. Let $0\\lt s\\lt1$, and take all points for which $|z_1|\\lt1,\\ |z_2|\\lt s$ or $|z_1|\\lt s,\\ |z_2|\\lt1$. A holomorphic function on it has a power series in $z_1,z_2$. Where does this series converge?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "several-complex-variables-reinhardt-pseudoconvex",
+          "slug": "domain-planes",
           "params": {
-            "widgetId": "w-scv-reinhardt",
-            "title": "Reinhardt domains: pseudoconvex ⟺ log-convex",
-            "hint": "raise/lower the boundary's middle; a dent is filled by the holomorphic hull"
+            "widgetId": "w-hv-hull",
+            "title": "Which points does every function reach?",
+            "hint": "blue: the absolute values of the points of the domain; yellow: the region to which every function continues; choose $s$ and a point; the second picture shows the logarithms of the absolute values",
+            "figure": "hull",
+            "controls": "<div class=\"row\" id=\"hv-m\" role=\"group\" aria-label=\"The picture\"><button type=\"button\" data-v=\"v\">absolute values</button><button type=\"button\" data-v=\"l\">logarithms</button></div><div class=\"row\"><label for=\"hv-s\">$s$</label><input id=\"hv-s\" type=\"range\" min=\"2\" max=\"19\" step=\"1\" value=\"6\" aria-label=\"The number s\"><span id=\"hv-s-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hv-p\">$|z_1|$</label><input id=\"hv-p\" type=\"range\" min=\"1\" max=\"19\" step=\"1\" value=\"4\" aria-label=\"The absolute value of z₁\"><span id=\"hv-p-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hv-q\">$|z_2|$</label><input id=\"hv-q\" type=\"range\" min=\"1\" max=\"19\" step=\"1\" value=\"6\" aria-label=\"The absolute value of z₂\"><span id=\"hv-q-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -221,12 +225,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-scv-reinhardt"
+          "type": "raw",
+          "html": "<p><strong>Why is it this region?</strong> The terms of the power series satisfy $|c_{jk}|\\,a^j\\,b^k\\le M$ if $(a,b)$ is a point of the picture inside of the blue part. If this holds for two points $(a,b)$ and $(a',b')$, it also holds for $(a^ta'^{1-t},\\,b^tb'^{1-t})$ with $0\\le t\\le1$. In the picture of the logarithms these are the points of the line between them. So the series converges for the points of the smallest convex set around the domain. On the other hand, $\\frac1{z_1z_2-c}$ with $|c|=s$ is holomorphic for $|z_1z_2|\\lt s$ and stops there.</p>\n<p>For general domains we need the functions of section 2.</p>\n<div class=\"ok\"><strong>Definition.</strong> A domain $\\Omega$ is <strong>pseudoconvex</strong> if there is a continuous plurisubharmonic function $\\rho$ on it for which all sets $\\{\\rho\\le c\\}$ are compact.</div>\n<p>Such a $\\rho$ grows without bound toward the boundary. If the boundary is smooth, this is the same as a condition at each boundary point: if $\\Omega=\\{\\rho\\lt0\\}$ and the gradient of $\\rho$ is not $0$ on the boundary, the Levi form of $\\rho$ must be $\\ge0$ in all complex directions tangent to the boundary. Eugenio Levi found this condition around 1910. Is it enough?</p>\n<div class=\"ok\"><strong>Theorem (Kiyoshi Oka; Hans Bremermann; François Norguet).</strong> A domain in $\\mathbb C^n$ is a domain of holomorphy exactly if it is pseudoconvex.</div>\n<p>One direction was easy. The other one, the <strong>Levi problem</strong>, was open for about thirty years. Oka solved it for $n=2$ in 1942 and the general case followed around 1953. Hörmander’s theorem gives a direct proof today.</p>\n<p>Not all natural domains look the same. Every simply connected domain in $\\mathbb C$, except $\\mathbb C$ itself, is equivalent to the disk by <a href=\"./complex-analysis.html#riemann-mapping\">Riemann’s mapping theorem</a>. But the ball in $\\mathbb C^2$ and the bidisk are not equivalent, as Henri Poincaré found in 1907. The boundary has invariants, see <a href=\"./conformal-and-cr-geometry.html\">CR geometry</a>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -235,11 +239,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#cr-structure\">Conformal and CR geometry</a> · CR structures and the Heisenberg model</div>\n    <div><a href=\"./several-complex-variables.html#stein\">Several complex variables &amp; Stein manifolds</a> · Stein manifolds and Cartan's Theorems A and B</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./conformal-and-cr-geometry.html#cr-structure\">Conformal and CR geometry</a> · CR structures and the Heisenberg model</div>\n    <div><a href=\"./several-complex-variables.html#stein\">Several complex variables &amp; Stein manifolds</a> · Stein manifolds</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -248,55 +260,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"stein\">\n<h2>5. Stein manifolds</h2>\n<p>Pseudoconvex open subsets of $\\mathbb{C}^n$ are the standard environment for SCV. To globalize — to do SCV on a complex manifold $X$ rather than a chart of $\\mathbb{C}^n$ — one isolates the manifolds whose function theory is as rich as it is on a domain of holomorphy. These are the <strong>Stein manifolds</strong>.</p>\n\n<div class=\"note\"><strong>Definition (Stein 1951).</strong> A complex manifold $X$ is <em>Stein</em> if it satisfies all three:\n<ol>\n<li><em>Holomorphically convex.</em> For every compact $K\\subset X$ the holomorphic hull $\\widehat K_X$ is compact.</li>\n<li><em>Holomorphically separable.</em> For every $p\\ne q$ there exists $f\\in\\mathcal{O}(X)$ with $f(p)\\ne f(q)$.</li>\n<li><em>Holomorphic local coordinates.</em> Around every point there are $f_1,\\ldots,f_n\\in\\mathcal{O}(X)$ giving a chart (i.e. a local biholomorphism onto its image).</li>\n</ol>\nEquivalently: $X$ admits a smooth strictly plurisubharmonic exhaustion $\\rho\\colon X\\to\\mathbb{R}$ (Grauert). Equivalently: $X$ is biholomorphic to a closed complex submanifold of some $\\mathbb{C}^N$ (Remmert–Bishop–Narasimhan embedding).</div>\n\n<h3>Stein is the SCV analog of \"affine\"</h3>\n<p>The slogan is that Stein manifolds are to complex manifolds what affine varieties are to schemes. Concretely:</p>\n<ul>\n<li>Affine variety $\\Spec(R) \\rightsquigarrow $ closed in some $\\mathbb{A}^N$. Stein manifold $X \\rightsquigarrow$ closed in some $\\mathbb{C}^N$.</li>\n<li>Affine: regular functions separate points and give local coordinates. Stein: holomorphic functions do the same.</li>\n<li>Affine: cohomology of quasi-coherent sheaves vanishes in positive degree (Serre). Stein: cohomology of coherent analytic sheaves vanishes in positive degree (<strong>Cartan's Theorem B</strong>).</li>\n</ul>\n\n<p>Examples of Stein manifolds you already know: $\\mathbb{C}^n$ itself, every domain of holomorphy in $\\mathbb{C}^n$ (so every pseudoconvex domain), every open Riemann surface (Behnke–Stein 1949), the complement of a hypersurface in any Stein manifold. Non-examples: $\\mathbb{CP}^n$ (compact, hence has only constant holomorphic functions — fails separability), any compact complex manifold of positive dimension, Hopf surfaces.</p>\n\n<div class=\"ok\"><strong>Cartan's Theorems A and B (1953).</strong> Let $X$ be a Stein manifold and $\\mathcal{F}$ a coherent analytic sheaf on $X$.\n<br><strong>Theorem A:</strong> The global sections $H^0(X,\\mathcal{F})$ generate every stalk $\\mathcal{F}_x$ as an $\\mathcal{O}_{X,x}$-module.\n<br><strong>Theorem B:</strong> $H^q(X,\\mathcal{F}) = 0$ for all $q\\ge 1$.</div>\n\n<p>Theorem B is the cohomological miracle that makes Stein manifolds tractable: every short exact sequence of coherent sheaves becomes a short exact sequence of global sections, every Čech cohomology computation collapses, and every analytic problem expressible as a sheaf-cohomology obstruction is automatically solvable on a Stein manifold. Theorem A is the local-to-global \"you can find global sections through a given stalk vector\" statement; together with Theorem B it is the analytic counterpart to Serre's vanishing theorem on affine schemes.</p>\n\n<h3>The proof in three moves</h3>\n<p>The Cartan theorems for $\\mathcal{F}=\\mathcal{O}_X$ (the structure sheaf, the easiest case) reduce to the following:</p>\n<ol>\n<li><strong>Stein exhaustion.</strong> Choose a smooth strictly PSH exhaustion $\\rho\\colon X\\to\\mathbb{R}$. The sublevel sets $X_c = \\{\\rho&lt;c\\}$ are an increasing exhaustion of $X$ by strictly pseudoconvex relatively compact open sets.</li>\n<li><strong>Hörmander on each $X_c$.</strong> Solve $\\bar\\partial$ with $L^2$ control on each $X_c$ via the Hörmander estimate, with a weight tailored to dominate the desired data on $X_c$.</li>\n<li><strong>Approximation and limit.</strong> Use Runge-type approximation to extend solutions from $X_c$ to $X_{c'}$ for $c'>c$, and pass to the limit. The cohomology vanishes because every Čech cocycle is the $\\bar\\partial$-coboundary of a controllable function.</li>\n</ol>\n\n"
+          "html": "<section id=\"stein\">\n<h2>5. The same idea on manifolds</h2>\n<p>On a compact connected complex manifold every holomorphic function is constant, by the <a href=\"./harmonic-functions.html#maximum\" data-auto-inline-link=\"1\" data-concept-id=\"hf-maximum-principle\" data-blurb=\"A harmonic function on a connected open set that has a largest value there is constant. So on a bounded region the largest and the smallest value of a harmonic function that is continuous up to the boundary lie on the boundary, and the Dirichlet problem has at most one solution.\">maximum principle</a>. Which manifolds have as many functions as a domain of holomorphy?</p>\n<div class=\"ok\"><strong>Definition (Karl Stein 1951).</strong> A complex manifold $X$ is a <strong>Stein manifold</strong> if</div>\n<ul><li>for two points $p\\ne q$ there is a holomorphic function with $f(p)\\ne f(q)$;</li>\n<li>for each compact $K\\subset X$ the set of all $x$ with $|f(x)|\\le\\max_K|f|$ for all holomorphic $f$ is compact.</li></ul>\n<p>As in section 4 there is also a description with one function: Hans Grauert proved that $X$ is Stein exactly if there is a smooth function $\\rho$ with a positive Levi form for which all sets $\\{\\rho\\le c\\}$ are compact. Let us look at the simplest case, the unit disk.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "domain-planes",
           "params": {
-            "widgetId": "w-stein",
-            "title": "Cartan B walk-through",
-            "layout": [
-              {
-                "kind": "row",
-                "children": [
-                  {
-                    "kind": "button",
-                    "id": "st-prev",
-                    "label": "◀ prev"
-                  },
-                  {
-                    "kind": "button",
-                    "id": "st-next",
-                    "label": "next ▶"
-                  },
-                  {
-                    "kind": "button",
-                    "id": "st-reset",
-                    "label": "reset"
-                  },
-                  {
-                    "kind": "span",
-                    "attrs": " class=\"readout\" id=\"st-step-out\" style=\"min-width:5em;display:inline-block\"",
-                    "content": "step 1 / 4"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "st-svg",
-                "viewBox": "0 0 620 320",
-                "width": 620,
-                "height": 320,
-                "titleText": "Stein manifold: PSH exhaustion sublevel sets and Cartan B argument"
-              },
-              {
-                "kind": "readout",
-                "id": "st-out"
-              }
-            ],
-            "hint": "step through the three moves of the Theorem B proof",
-            "bodyScript": "  const svg = $('#st-svg'), prev = $('#st-prev'), next = $('#st-next'), reset = $('#st-reset'), so = $('#st-step-out'), out = $('#st-out');\n  const W = 620, H = 320;\n  let step = 1;\n  const STEPS = [\n    {\n      title: \"Step 1. Smooth strictly PSH exhaustion ρ on X\",\n      body: \"X is Stein ⇒ admits a smooth strictly plurisubharmonic ρ : X → ℝ with ρ → +∞ at infinity. The sublevels X_c = {ρ < c} are relatively compact + strictly pseudoconvex.\",\n      cs: [1.3, 1.8, 2.4]\n    },\n    {\n      title: \"Step 2. Hörmander solves ∂̄ on each X_c\",\n      body: \"On each strictly pseudoconvex X_c the weighted ∂̄-equation ∂̄u = α has an L²-bounded solution with weight φ_c chosen to dominate α on X_c (Hörmander).\",\n      cs: [1.3, 1.8, 2.4]\n    },\n    {\n      title: \"Step 3. Runge-style approximation across c < c'\",\n      body: \"Solutions on X_c approximate to solutions on X_{c'} via PSH-weight tracking: the difference is a holomorphic function on X_c, polynomially approximable on the holomorphic hull ⇒ hull = X_c (Stein).\",\n      cs: [1.3, 1.8, 2.4]\n    },\n    {\n      title: \"Step 4. Pass to the limit → Theorem B for ℱ = ℱ_X\",\n      body: \"Take c ↗ ∞. The compatible local solutions glue to a global one. Conclusion: H^q(X, O_X) = 0 for q ≥ 1. The same argument with sheaf-theoretic adjustments handles every coherent ℱ.\",\n      cs: [1.3, 1.8, 2.4]\n    },\n  ];\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--bg)\"}));\n    so.textContent = \"step \" + step + \" / \" + STEPS.length;\n    const s = STEPS[step - 1];\n    const cx = W / 2, cy = H / 2;\n    // Draw concentric \"X_c\" sublevel sets\n    const baseR = 30;\n    const colors = [\"var(--violet)\", \"var(--cyan)\", \"var(--green)\"];\n    s.cs.forEach((c, i) => {\n      const r = baseR * c * 1.4;\n      svg.appendChild(SVG(\"circle\", {cx, cy: cy + 20, r, fill: colors[i], opacity: step >= 1 ? 0.10 + 0.07 * i : 0.03, stroke: colors[i], \"stroke-width\": 1.4}));\n      const lab = SVG(\"text\", {x: cx + r + 6, y: cy + 20 + 4, \"font-size\": 11, fill: colors[i]});\n      lab.textContent = \"X_{c=\" + c.toFixed(1) + \"}\"; svg.appendChild(lab);\n    });\n    if (step >= 2) {\n      const tag = SVG(\"text\", {x: cx - 200, y: 70, \"font-size\": 12, fill: \"var(--yellow)\"});\n      tag.textContent = \"Hörmander ∂̄u_c = α_c with weight φ_c\"; svg.appendChild(tag);\n    }\n    if (step >= 3) {\n      const tag = SVG(\"text\", {x: cx - 200, y: 95, \"font-size\": 12, fill: \"var(--cyan)\"});\n      tag.textContent = \"Runge: u_c approximates u_{c'} as c ↗\"; svg.appendChild(tag);\n    }\n    if (step >= 4) {\n      const tag = SVG(\"text\", {x: cx - 200, y: 120, \"font-size\": 12, fill: \"var(--green)\"});\n      tag.textContent = \"limit u : X → ℂ globalises ⇒ H^q(X, ℱ) = 0\"; svg.appendChild(tag);\n    }\n    const t = SVG(\"text\", {x: 30, y: 30, \"font-size\": 13, fill: \"var(--ink)\", \"font-weight\": 600});\n    t.textContent = s.title; svg.appendChild(t);\n    out.textContent = s.body;\n  }\n  prev.addEventListener(\"click\", () => { step = Math.max(1, step - 1); render(); });\n  next.addEventListener(\"click\", () => { step = Math.min(STEPS.length, step + 1); render(); });\n  reset.addEventListener(\"click\", () => { step = 1; render(); });\n  render();"
+            "widgetId": "w-hv-exhaust",
+            "title": "Does the set stay away from the edge?",
+            "hint": "choose a function $\\rho$ on the unit disk and a level $c$; filled: the points with $\\rho\\le c$; the edge does not belong to the disk",
+            "figure": "exhaust",
+            "controls": "<div class=\"row\" id=\"hv-f\" role=\"group\" aria-label=\"The function\"><button type=\"button\" data-v=\"a\">$|z|^2$</button><button type=\"button\" data-v=\"b\">$\\frac1{1-|z|^2}$</button><button type=\"button\" data-v=\"c\">$(\\operatorname{Re}z)^2$</button></div><div class=\"row\"><label for=\"hv-l\">$c$</label><input id=\"hv-l\" type=\"range\" min=\"1\" max=\"16\" step=\"1\" value=\"1\" aria-label=\"The level c\"><span id=\"hv-l-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -304,20 +282,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-stein"
+          "type": "raw",
+          "html": "<p>Examples of Stein manifolds are $\\mathbb C^n$, all domains of holomorphy, and all closed submanifolds of $\\mathbb C^N$. For a closed submanifold we can take $\\rho=|z|^2$. The converse is a theorem of Reinhold Remmert, Errett Bishop and Raghavan Narasimhan: every connected Stein manifold is a closed submanifold of some $\\mathbb C^N$. Heinrich Behnke and Stein proved in 1949 that every connected <a href=\"./riemann-surfaces.html\">Riemann surface</a> that is not compact is a Stein manifold.</p>\n<p>What makes Stein manifolds so useful is a statement about <a href=\"./sheaf-cohomology.html\">sheaf cohomology</a>. A <strong>coherent sheaf</strong> is locally described by finitely many generators and finitely many relations between them. Examples are the holomorphic functions $\\mathcal O$, the sections of a holomorphic vector bundle, and the functions that are $0$ on a submanifold.</p>\n<div class=\"ok\"><strong>Theorems A and B (Henri Cartan, Jean-Pierre Serre).</strong> Let $\\mathcal F$ be a coherent sheaf on a Stein manifold $X$. A: at each point the sections of $\\mathcal F$ on all of $X$ generate the sheaf. B: $H^q(X,\\mathcal F)=0$ for all $q\\gt0$.</div>\n<p><strong>What does B give us?</strong> Let $Y\\subset X$ be a closed submanifold and $g$ a holomorphic function on $Y$. Locally we can continue $g$ to $X$. The differences of two local continuations are $0$ on $Y$. So the obstruction to a global continuation lies in $H^1$ of a coherent sheaf, and this group is $0$. Hence every holomorphic function on $Y$ is the restriction of one on $X$.</p>\n<p>Stein manifolds are the analog of <a href=\"./schemes.html\">affine varieties</a>: there too all higher cohomology of coherent sheaves is $0$. Their topology is also restricted. A Stein manifold of complex dimension $n$ has the real dimension $2n$, but it is built from cells of dimension at most $n$, as follows from <a href=\"./morse-theory.html\">Morse theory</a> for $\\rho$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaves.html#sheaves\">Presheaves and sheaf condition</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./several-complex-variables.html#cousin\">Several complex variables &amp; Stein manifolds</a> · Cousin problems and applications</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -326,7 +296,27 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./sheaves.html#sheaves\">Presheaves and sheaf condition</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./several-complex-variables.html#cousin\">Several complex variables &amp; Stein manifolds</a> · The two Cousin problems</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -335,54 +325,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cousin\">\n<h2>6. Cousin problems and applications</h2>\n<p>The historical entry point to sheaf cohomology in SCV is via the two <strong>Cousin problems</strong>, posed by Pierre Cousin in 1895. They are the SCV analogs of Mittag-Leffler and Weierstrass: prescribe local meromorphic / divisor data on overlaps and ask if it can be globalized.</p>\n\n<h3>The first Cousin problem (additive, Mittag-Leffler-style)</h3>\n<p>Given an open cover $\\{U_i\\}$ of $\\Omega\\subset\\mathbb{C}^n$ and meromorphic functions $f_i$ on $U_i$ such that the differences $f_i - f_j$ are holomorphic on $U_i\\cap U_j$, find a meromorphic $f$ on $\\Omega$ with $f - f_i$ holomorphic on each $U_i$. The differences $f_i - f_j\\in\\mathcal{O}(U_i\\cap U_j)$ form a Čech 1-cocycle, and the existence of $f$ is equivalent to writing this cocycle as a coboundary $f_i - f_j = g_i - g_j$ — that is, equivalent to vanishing in $H^1(\\Omega,\\mathcal{O})$.</p>\n\n<div class=\"ok\"><strong>First Cousin theorem.</strong> The first Cousin problem on $\\Omega$ is solvable for every choice of cover and local data $\\Leftrightarrow H^1(\\Omega,\\mathcal{O}) = 0$. By Cartan's Theorem B, this holds whenever $\\Omega$ is Stein.</div>\n\n<p>In one variable, $H^1(\\Omega,\\mathcal{O}) = 0$ for every open $\\Omega\\subset\\mathbb{C}$ (use Mittag-Leffler), so the first Cousin problem is always solvable on planar domains — that is exactly the classical Mittag-Leffler theorem prescribing principal parts. In several variables, the obstruction is real on non-Stein domains: there exist domains $\\Omega\\subset\\mathbb{C}^2$ with $H^1(\\Omega,\\mathcal{O})\\ne 0$ where the first Cousin problem can fail.</p>\n\n<h3>The second Cousin problem (multiplicative, Weierstrass-style)</h3>\n<p>Given a cover $\\{U_i\\}$ and meromorphic $f_i\\not\\equiv 0$ on $U_i$ such that $f_i / f_j$ is nowhere-zero holomorphic on $U_i\\cap U_j$, find a meromorphic $f$ on $\\Omega$ with $f / f_i$ nowhere-zero holomorphic on each $U_i$. This is divisor data: the $f_i$ prescribe local zero / pole sets that match on overlaps, and $f$ realizes this divisor globally.</p>\n\n<p>The transition functions $f_i/f_j\\in\\mathcal{O}^\\times(U_i\\cap U_j)$ form a Čech 1-cocycle for $\\mathcal{O}^\\times$, the sheaf of nowhere-zero holomorphic functions. Solvability is equivalent to vanishing in $H^1(\\Omega,\\mathcal{O}^\\times) = \\mathrm{Pic}(\\Omega)$ — the Picard group of holomorphic line bundles. The exponential exact sequence</p>\n$$0\\to \\mathbb{Z}\\to\\mathcal{O}\\xrightarrow{\\exp 2\\pi i\\,\\cdot}\\mathcal{O}^\\times \\to 0$$\n<p>is the bridge: its long exact cohomology sequence gives</p>\n$$H^1(\\Omega,\\mathcal{O})\\to H^1(\\Omega,\\mathcal{O}^\\times)\\to H^2(\\Omega,\\mathbb{Z})\\to H^2(\\Omega,\\mathcal{O}).$$\n<p>If $\\Omega$ is Stein, $H^k(\\Omega,\\mathcal{O}) = 0$ for $k\\ge 1$ by Cartan B, so</p>\n$$\\mathrm{Pic}(\\Omega) \\;\\cong\\; H^2(\\Omega,\\mathbb{Z}).$$\n\n<div class=\"note\"><strong>Second Cousin theorem (Stein).</strong> On a Stein manifold $\\Omega$, the second Cousin problem is solvable iff the divisor's Chern class in $H^2(\\Omega,\\mathbb{Z})$ vanishes. In particular, on a Stein manifold with $H^2(\\Omega,\\mathbb{Z}) = 0$ — for instance on every $\\mathbb{C}^n$, polydisk, or contractible Stein manifold — every second Cousin problem is solvable.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-cousin",
-            "title": "Cousin obstructions on $\\mathbb{CP}^1$",
-            "hint": "toggle the divisor's homology class; second Cousin solves iff Chern class = 0",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "co-d",
-                "label": "divisor degree $d$:",
-                "min": -3,
-                "max": 3,
-                "value": 0,
-                "format": "separate",
-                "step": 1
-              },
-              {
-                "type": "span",
-                "id": "co-d-out",
-                "class": "readout",
-                "text": "0"
-              }
-            ],
-            "svg": {
-              "id": "co-svg",
-              "viewBox": "0 0 620 280",
-              "width": 620,
-              "height": 280,
-              "title": "Second Cousin obstruction lives in H^2(\\Omega, Z); zero degree class is solvable"
-            },
-            "readout": {
-              "id": "co-out"
-            },
-            "bodyScript": "\n<script>\n(function(){\n  const svg = $('#co-svg'), dIn = $('#co-d'), dOut = $('#co-d-out'), out = $('#co-out');\n  const W = 620, H = 280;\n  function render(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    svg.appendChild(SVG(\"rect\",{x:0,y:0,width:W,height:H,fill:\"var(--bg)\"}));\n    const d = +dIn.value;\n    dOut.textContent = \"\" + d;\n    const cx = W / 2, cy = H / 2;\n    // Draw two open sets / a cylinder\n    svg.appendChild(SVG(\"ellipse\", {cx: cx - 130, cy: cy, rx: 110, ry: 70, fill: \"var(--cyan)\", opacity: 0.18, stroke: \"var(--cyan)\", \"stroke-width\": 1.4}));\n    svg.appendChild(SVG(\"ellipse\", {cx: cx + 130, cy: cy, rx: 110, ry: 70, fill: \"var(--violet)\", opacity: 0.18, stroke: \"var(--violet)\", \"stroke-width\": 1.4}));\n    const lU1 = SVG(\"text\", {x: cx - 220, y: cy - 80, \"font-size\": 12, fill: \"var(--cyan)\"}); lU1.textContent = \"U₁\"; svg.appendChild(lU1);\n    const lU2 = SVG(\"text\", {x: cx + 200, y: cy - 80, \"font-size\": 12, fill: \"var(--violet)\"}); lU2.textContent = \"U₂\"; svg.appendChild(lU2);\n    // Overlap label\n    const lO = SVG(\"text\", {x: cx - 25, y: cy - 80, \"font-size\": 12, fill: \"var(--mute)\"}); lO.textContent = \"U₁ ∩ U₂\"; svg.appendChild(lO);\n    // Cocycle label\n    const lab = SVG(\"text\", {x: cx, y: cy + 5, \"font-size\": 14, fill: \"var(--yellow)\", \"text-anchor\": \"middle\", \"font-weight\": 600});\n    lab.textContent = \"f₁ / f₂ = z^\" + d + \"  (transition cocycle)\";\n    svg.appendChild(lab);\n    // Status\n    const ok = d === 0;\n    const colour = ok ? \"var(--green)\" : \"var(--pink)\";\n    const stxt = ok ? \"Chern class = 0 → second Cousin SOLVABLE\" : \"Chern class = \" + d + \" ≠ 0 → second Cousin OBSTRUCTED\";\n    svg.appendChild(SVG(\"rect\", {x: 30, y: H - 50, width: 14, height: 10, fill: colour}));\n    const stl = SVG(\"text\", {x: 50, y: H - 41, \"font-size\": 12, fill: \"var(--ink)\"}); stl.textContent = stxt; svg.appendChild(stl);\n    const hd = SVG(\"text\", {x: 30, y: 30, \"font-size\": 13, fill: \"var(--ink)\"});\n    hd.textContent = \"Toy: U₁ = neighbourhood of ‘zero', U₂ = neighbourhood of ‘infinity', overlap an annulus.\";\n    svg.appendChild(hd);\n    out.textContent =\n      `divisor degree d = ${d}\\n` +\n      `transition cocycle f₁/f₂ = z^${d} on U₁ ∩ U₂\\n` +\n      `class in H²(Ω, ℤ) = ${d}\\n` +\n      (ok\n        ? `→ second Cousin solvable: f exists on Ω with prescribed divisor.`\n        : `→ second Cousin obstructed: no global f realises this divisor (degree ${d} cocycle is not a coboundary).`);\n  }\n  dIn.addEventListener(\"input\", render);\n  render();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cousin"
+          "html": "<section id=\"cousin\">\n<h2>6. From local data to one function</h2>\n<p>In 1895 Pierre Cousin asked two questions. Can we prescribe the poles of a function? Can we prescribe its zeros? In $\\mathbb C$ the answer is yes, by the theorems of Mittag-Leffler and Weierstrass.</p>\n<p><strong>The first problem.</strong> Let $X$ be covered by open sets $U_i$, and let a meromorphic function $f_i$ be given on each of them, such that $f_i-f_j$ is holomorphic on $U_i\\cap U_j$. We look for a meromorphic $f$ on $X$ for which each $f-f_i$ is holomorphic. This means: write the differences as $f_i-f_j=g_j-g_i$ with holomorphic $g_i$ on $U_i$. Then $f=f_i+g_i$ does not depend on $i$. The obstruction is a class in <a href=\"./sheaf-cohomology.html#cech\">the cohomology group</a> $H^1(X,\\mathcal O)$.</p>\n<p>Take $X=\\mathbb C^2\\setminus\\{0\\}$ with $U_1=\\{z_1\\ne0\\}$ and $U_2=\\{z_2\\ne0\\}$. The functions on $U_1\\cap U_2$ are sums of monomials $z_1^iz_2^j$, where $i$ and $j$ may be negative. Which of them are a difference of a function on $U_1$ and one on $U_2$?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<h3>Why the second Cousin can fail</h3>\n<p>The classic obstruction lives on a non-Stein domain. Take $\\Omega = \\mathbb{C}^2\\setminus\\{(0,0)\\}$ — not Stein: by Hartogs's extension theorem every holomorphic function on $\\Omega$ extends to all of $\\mathbb{C}^2$, so $\\mathcal{O}(\\Omega) = \\mathcal{O}(\\mathbb{C}^2)$ cannot separate $\\Omega$ from a strictly larger open set, and concretely $H^1(\\Omega,\\mathcal{O})\\ne 0$ so Theorem B fails. The cleanest non-Stein example with a non-trivial Picard group is the Hopf surface $X = (\\mathbb{C}^2\\setminus\\{0\\})/\\langle (z,w)\\sim(2z,2w)\\rangle$, a non-Stein compact complex surface whose second Cousin problem can fail because $H^2(X,\\mathbb{Z}) = 0$ is forced but the exponential exact sequence yields a non-zero $H^1(X,\\mathcal{O}^\\times) = \\mathrm{Pic}(X)\\ne 0$ via the non-vanishing $H^1(X,\\mathcal{O})$ piece — divisors exist that are not Chern-class-zero realisable.</p>\n\n<p>In one variable, the second Cousin theorem reduces to Weierstrass: $H^2$ of any planar domain vanishes, so every second Cousin problem on $\\mathbb{C}$ is solvable. The genuine multivariable obstruction is what makes Stein-and-not-just-pseudoconvex worth naming.</p>\n\n<h3>The bigger picture</h3>\n<p>The two Cousin problems are the historical seeds of sheaf cohomology in SCV. Cartan's Theorem B is the comprehensive answer: on a Stein manifold, every additive Čech obstruction vanishes ($H^q(\\Omega,\\mathcal{O})=0$), so every Cousin-flavored problem is solvable up to the multiplicative obstruction in $H^2(\\Omega,\\mathbb{Z})$, which is purely topological. The leap from \"solve $\\bar\\partial$\" to \"compute coherent sheaf cohomology\" — Hörmander estimates implicitly — is the tactical reason SCV connects to algebraic geometry (GAGA, Stein factorizations) and complex geometric topology (the Oka principle).</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "domain-planes",
+          "params": {
+            "widgetId": "w-hv-cousin",
+            "title": "Which functions can we split?",
+            "hint": "choose the exponents in $f=z_1^iz_2^j$; across: $i$; up: $j$; blue: holomorphic on $U_1$; yellow: on $U_2$; green: on both",
+            "figure": "cousin",
+            "controls": "<div class=\"row\"><label for=\"hv-i\">$i$</label><input id=\"hv-i\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The exponent i\"><span id=\"hv-i-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"hv-j\">$j$</label><input id=\"hv-j\" type=\"range\" min=\"-4\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The exponent j\"><span id=\"hv-j-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>So $H^1(\\mathbb C^2\\setminus\\{0\\},\\mathcal O)$ is not $0$, and $\\mathbb C^2\\setminus\\{0\\}$ is not a Stein manifold. This agrees with section 1: all its functions continue to $0$. On a Stein manifold $H^1(X,\\mathcal O)=0$ by Theorem B. So the first problem always has a solution there.</p>\n<p><strong>The second problem.</strong> Now holomorphic $f_i$ are given on $U_i$ for which the quotients $\\frac{f_i}{f_j}$ are holomorphic and have no zeros on $U_i\\cap U_j$. We look for a holomorphic $f$ on $X$ with the same zeros, that is, $\\frac f{f_i}$ has no zeros. The obstruction lies in $H^1(X,\\mathcal O^*)$, where $\\mathcal O^*$ are the holomorphic functions without zeros. The exponential function connects the two groups: <p style=\"text-align:center\">$\\displaystyle 0\\to\\mathbb Z\\to\\mathcal O\\xrightarrow{\\;e^{2\\pi i f}\\;}\\mathcal O^*\\to0 .$</p></p>\n<div class=\"ok\"><strong>Theorem (Oka, Serre).</strong> On a Stein manifold $H^1(X,\\mathcal O^*)\\cong H^2(X,\\mathbb Z)$. So the second problem has a solution exactly if a class in $H^2(X,\\mathbb Z)$ is $0$. In particular, it always has one if $H^2(X,\\mathbb Z)=0$.</div>\n<p><strong>Proof.</strong> The sequence gives an exact sequence of cohomology groups $H^1(X,\\mathcal O)\\to H^1(X,\\mathcal O^*)\\to H^2(X,\\mathbb Z)\\to H^2(X,\\mathcal O)$. By Theorem B the first and the last group are $0$.</p>\n<p>The group on the right belongs to topology. So on a Stein manifold it is only topology that decides if there is a holomorphic solution. Oka saw more such cases, and one calls this the <strong>Oka principle</strong>. For example, Grauert proved that two holomorphic <a href=\"./characteristic-classes.html#vector-bundles\" data-auto-inline-link=\"1\" data-concept-id=\"cc-vector-bundles\" data-blurb=\"A vector bundle has a vector space over each point of $X$, and locally it is a product $U\\times\\mathbb R^n$. Transition functions $g_{ij}$ say how the pieces are glued. Over the circle there are exactly two real line bundles.\">vector bundles</a> on a Stein manifold are isomorphic as holomorphic bundles if they are isomorphic as continuous ones.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -395,16 +365,15 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
-        }
-      ]
-    },
-    {
-      "id": "connections",
-      "blocks": [
+          "html": "\n"
+        },
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Several complex variables sits at the intersection of analysis, geometry, and algebraic geometry. The $\\bar\\partial$-Neumann theory connects to elliptic PDE and microlocal analysis (Kohn–Hörmander, Catlin's subelliptic estimates); the Stein theory feeds directly into algebraic geometry via Serre's GAGA and the Stein factorization of proper morphisms; the Oka principle (homotopy classes of holomorphic and continuous maps from a Stein manifold agree) is being upgraded by Forstnerič and collaborators into \"Oka theory,\" a parallel to model categories for holomorphic geometry. Open frontiers include the regularity of the $\\bar\\partial$-Neumann problem on weakly pseudoconvex domains (Christ's worm-domain irregularity), the analytic side of mirror symmetry (SYZ fibrations), and the Cauchy–Riemann embedding problem for abstract CR manifolds.</p>\n\n<ul>\n<li><a href=\"./advanced-complex-analysis.html#scv\">Advanced complex analysis — several complex variables</a> — the overview that introduces the theorem of Hartogs.</li>\n<li><a href=\"./kahler-geometry.html#kahler-form\">Kähler geometry — Hermitian metric and the Kähler form</a> — Stein manifolds carry plurisubharmonic exhaustions; Kähler manifolds carry closed positive $(1,1)$-forms. The shared tool $i\\partial\\bar\\partial$ is the same in both.</li>\n<li><a href=\"./sheaf-cohomology.html#cech\">Sheaf cohomology — Čech cohomology</a> — the Cousin problems are Čech cocycles in $\\mathcal{O}$ and $\\mathcal{O}^\\times$; Cartan B is the SCV analog of Serre's affine vanishing theorem.</li>\n<li><a href=\"./harmonic-functions.html#subharmonic\">Harmonic functions — subharmonic functions and Perron's method</a> — plurisubharmonic functions are the multivariable continuation of the subharmonic theory, with the Levi form replacing the Laplacian.</li>\n<li><a href=\"./microlocal-analysis.html#wavefront\">Microlocal analysis — wavefront set</a> — the boundary regularity of the $\\bar\\partial$-Neumann problem is governed by microlocal estimates on the cotangent bundle of $\\partial\\Omega$.</li>\n<li><a href=\"./moduli-spaces.html\">Moduli spaces</a> — the analytic theory of Teichmüller space, complex manifold deformations, and Hodge structures all live downstream of SCV via Stein-fibred constructions.</li>\n</ul>\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }
