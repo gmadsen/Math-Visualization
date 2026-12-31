@@ -281,7 +281,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('disc', 0, range(96).map((t) => [s.r * Math.cos(2 * Math.PI * t), s.r * Math.sin(2 * Math.PI * t)]), 'stroke:var(--blue);stroke-width:2', false);
   }
   const out = fig.finish(), size = measure ?? ((/** @type {string} */ t, /** @type {number} */ p) => /** @type {[number, number]} */ ([Math.ceil(t.length * p * 0.62), Math.ceil(p * 1.35)]));
-  for (const { id, text, color, z, up = 0 } of names) { const [cx, y] = px(0, z), cy = y - up, [a, b] = size(text, 14); out.labels.push({ id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b } }); }
+  for (const { id, text, color, z, up = 0 } of names) { const [cx, y] = px(0, z), cy = y - up, [a, b] = size(text, 14); out.labels.push({ id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b }, ok: true }); }
   if (mode === 'orbit') for (const c of out.charts) { c.spines = []; c.ticks = []; c.tickLabels = []; } // a picture, not a plot: no axes
   return out;
 }

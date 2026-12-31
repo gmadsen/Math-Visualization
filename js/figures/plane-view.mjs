@@ -26,7 +26,10 @@ export const curve = (a, b, f, n = 240) => Array.from({ length: n + 1 }, (_, i) 
 
 /** The parts of a curve in the box [x0, x1] × [y0, y1], cut exactly at its border. @param {Pt[]} zs @param {Pt} xs @param {Pt} ys @returns {Pt[][]} */
 export function cut(zs, [x0, x1], [y0, y1]) {
-  /** @type {Pt[][]} */ const out = []; /** @type {Pt[]} */ let run = [];
+  /** @type {Pt[][]} */
+  const out = [];
+  /** @type {Pt[]} */
+  let run = [];
   const flush = () => { if (run.length > 1) out.push(run); run = []; };
   for (let i = 1; i < zs.length; i++) {
     const p = zs[i - 1], d = sub(zs[i], p); let a = 0, b = 1;
@@ -63,7 +66,7 @@ export function plot(fig, cx, cy, w, h, [x0, x1], ys, m = 36, n = 12) {
     ...C, small: (/** @type {Pt} */ z, /** @type {string} */ s, dx = 0, dy = 0, style = {}) => C.text(z, s, { ...small, ...style }, dx, dy),
     /** The frame with lines at the given places. @param {number[]} xt @param {number[]} yt */
     frame(xt, yt) { C.frame(xt, []); for (const y of yt) C.line([[l, y], [r, y]], { stroke: paint(y ? 'line' : 'mute'), 'stroke-width': y ? 0.7 : 1 }); },
-    /** A graph between x0 and x1, cut off at the box. @param {(x: number) => number} f @param {any} style @param {number} [n] */
+    /** A graph between x0 and x1, cut off at the box. @param {(x: number) => number} f @param {any} style @param {number} [k] */
     graph(f, style, k = 240) { for (const r of cut(curve(x0, x1, (x) => [x, f(x)], k), [x0, x1], ys)) C.line(r, style); },
     /** Any curve, cut off at the box. @param {Pt[]} zs @param {any} style */
     path(zs, style) { for (const q of cut(zs, [l, r], ys)) C.line(q, style); },
