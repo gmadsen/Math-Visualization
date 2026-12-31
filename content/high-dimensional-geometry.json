@@ -1,34 +1,104 @@
 {
   "topic": "high-dimensional-geometry",
   "title": "High-dimensional geometry",
-  "hero": "<section class=\"hero\">\n  <h1>High-dimensional geometry</h1>\n  <p class=\"sub\">In high dimension, geometry stops feeling spatial and starts behaving like probability. Lipschitz functions on $S^{n-1}$ concentrate near a single value; convex bodies hide $(\\log n)$-dimensional almost-Euclidean sections; random projections preserve distances; and the Gaussian measure is sharper than the sphere. Concentration of measure is the geometric backbone of modern data analysis.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>High-dimensional geometry</h1>\n  <p class=\"sub\">A picture with $1000$ pixels is a point with $1000$ coordinates. What does the space of all these points look like? Our eyes know only two or three dimensions, and they are wrong about almost everything here. This page shows where the volume of a ball lies, why two random directions are almost at a right angle, and why chance becomes very reliable in high dimensions.</p>\n</section>",
   "sections": [
+    {
+      "id": "volume",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"volume\">\n<h2>1. Where is the volume?</h2>\n<p>Take a cube with the side $1$. Put a ball with the radius $\\frac14$ into each corner so that it touches the sides. Then put one more ball into the middle, just large enough to touch all the others. In the plane the ball in the middle is tiny. What happens to it if we do the same in more dimensions?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "highdim-planes",
+          "params": {
+            "widgetId": "w-hd-corner",
+            "title": "The ball in the middle",
+            "hint": "choose the dimension $n$; green is the largest ball inside the cube",
+            "figure": "corner",
+            "controls": "<div class=\"row\"><label for=\"co-n\">$n$</label><input id=\"co-n\" type=\"range\" min=\"2\" max=\"11\" step=\"1\" value=\"2\" aria-label=\"The dimension\"><span id=\"co-n-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We can only draw the plane, but we can compute in each dimension. The middle of the cube has the distance $\\frac{\\sqrt n}2$ from a corner and $\\frac{\\sqrt n}4$ from the middle of a ball in the corner. So the yellow ball has the radius $\\frac{\\sqrt n-1}4$.</p>\n<p>The figure shows two surprises. The corners of a cube are far away. And a ball has almost no volume compared with the cube around it. A ball with the radius $1$ in $\\mathbb R^n$ has the volume</p>\n<p style=\"text-align:center\">$\\displaystyle v_n=\\frac{\\pi^{n/2}}{\\Gamma(\\frac n2+1)},\\qquad v_2=\\pi,\\quad v_3=\\tfrac43\\pi,\\quad v_n=\\tfrac{2\\pi}n\\,v_{n-2}.$</p>\n<p>From $n=7$ on the factor $\\frac{2\\pi}n$ is less than $1$, so the volume goes to $0$, and very fast.</p>\n<h3>The volume is in the shell</h3>\n<p>We cut the ball into thin shells, like an onion. Guess: how thick is the outer shell that contains half of the volume, if the dimension is $20$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "highdim-planes",
+          "params": {
+            "widgetId": "w-hd-shell",
+            "title": "How far from the centre?",
+            "hint": "choose the dimension and drag the radius $r$; the blue area is the share inside $r$",
+            "figure": "shell",
+            "controls": "<div class=\"row\" id=\"sh-k\" role=\"group\" aria-label=\"Choose the distribution\"><button type=\"button\" data-v=\"ball\">ball of radius $1$</button><button type=\"button\" data-v=\"normal\">normal coordinates</button></div><div class=\"row\"><label for=\"sh-n\">$n$</label><input id=\"sh-n\" type=\"range\" min=\"0\" max=\"8\" step=\"1\" value=\"1\" aria-label=\"The dimension, nine steps from 1 to 200\"><span id=\"sh-n-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> <ul><li>The part of a ball of radius $1$ in $\\mathbb R^n$ inside the radius $r\\le1$ has the share $r^n$ of the volume.</li><li>Let $X_1,\\dots,X_n$ be independent and normal with the mean $0$ and the variance $1$, and $|X|=\\sqrt{X_1^2+\\dots+X_n^2}$. Then for each $\\varepsilon\\gt0$ <p style=\"text-align:center\">$\\displaystyle \\mathbb P\\Bigl(\\Bigl|\\frac{|X|^2}n-1\\Bigr|\\ge\\varepsilon\\Bigr)\\le\\frac2{n\\varepsilon^2}.$</p></li></ul></div>\n<p><strong>Proof.</strong> If we shrink a body by the factor $r$, its volume gets the factor $r^n$. For the second part, $X_i^2$ has the mean $1$ and the variance $\\mathbb E[X_i^4]-1=2$. So $\\frac{|X|^2}n$ has the mean $1$ and the variance $\\frac2n$, and we use Chebyshev's inequality. $\\square$</p>\n<p>So a normal vector in $\\mathbb R^n$ lies almost certainly close to the sphere with the radius $\\sqrt n$. The shell stays about equally thick for all $n$, while its radius grows.</p>\n<p><strong>Example.</strong> For $n=200$ half of the volume of a ball lies outside the radius $2^{-1/200}\\approx0.9965$. If you peel such an orange, you throw away most of it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
+        }
+      ]
+    },
     {
       "id": "sphere",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sphere\">\n<h2>1. Concentration on the sphere</h2>\n\n<p>Let $\\sigma$ be the uniform probability measure on the unit sphere $S^{n-1}\\subset\\mathbb{R}^{n}$. <strong>Lévy's lemma</strong> says that for any $1$-Lipschitz $f:S^{n-1}\\to\\mathbb{R}$ with median $M_{f}=\\mathrm{med}\\,f$,\n$$\\sigma\\bigl(\\{x:|f(x)-M_{f}|>t\\}\\bigr)\\le 2\\,e^{-(n-1)t^{2}/2}.$$\nThe deviation scale is $1/\\sqrt n$ — Lipschitz functionals are essentially constant on most of the sphere, and the higher the dimension, the more concentrated they get. This is the <em>blessing of dimensionality</em>: random inputs produce predictable outputs.</p>\n\n<p><strong>Generic vectors are nearly orthogonal.</strong> If $u,v\\sim\\sigma$ are independent, $\\mathbb{E}[\\langle u,v\\rangle^{2}]=1/n$, so $|\\langle u,v\\rangle|\\lesssim 1/\\sqrt n$ with overwhelming probability. Pick $N=e^{c n}$ random unit vectors and they form an almost-orthonormal system — the foundation of randomised dimension reduction.</p>\n\n<div class=\"note\"><strong>Where the constant comes from.</strong> Maurey's proof uses the spherical isoperimetric inequality (Schmidt): among Borel sets on $S^{n-1}$ of fixed measure, spherical caps minimise the boundary measure. A $1$-Lipschitz $f$ maps the $\\varepsilon$-neighbourhood of $\\{f\\le M_{f}\\}$ inside $\\{f\\le M_{f}+\\varepsilon\\}$, and the small-cap estimate is $\\sigma\\bigl(\\{x\\in S^{n-1}:\\langle x,e\\rangle\\ge\\sin\\theta\\}\\bigr)\\le \\tfrac12\\,e^{-(n-1)\\sin^{2}\\theta/2}$ for any unit $e$ and $\\theta\\in[0,\\pi/2]$ — equivalently, the polar cap of angular radius $\\pi/2-\\theta$ has measure at most $\\tfrac12 e^{-(n-1)\\sin^{2}\\theta/2}$, decreasing in $\\theta$ as a small-cap bound should.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hdg-sphere-concentration-band",
-          "params": {
-            "widgetId": "w-sphere",
-            "title": "Concentration band on $S^{n-1}$",
-            "hint": "slide $n$ — watch the Gaussian tail $2e^{-(n-1)t^{2}/2}$ collapse around $t=0$",
-            "bodyMarkup": "  <svg id=\"sphere-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Lévy concentration: tail probability vs deviation t</title></svg>\n  <div class=\"row\">\n    <label for=\"sp-n\">dimension $n$</label>\n    <input id=\"sp-n\" type=\"range\" min=\"2\" max=\"200\" step=\"1\" value=\"20\">\n    <span id=\"sp-n-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"sp-out\"></div>",
-            "bodyScript": "  const svg = $(\"#sphere-svg\"), out = $(\"#sp-out\");\n  const ns = $(\"#sp-n\"), nv = $(\"#sp-n-v\");\n  const W = 760, H = 320, padL = 60, padR = 30, padT = 30, padB = 50;\n  const tMin = 0, tMax = 1.4;\n  function px(t){ return padL + (t - tMin)/(tMax - tMin) * (W - padL - padR); }\n  function py(p){ return H - padB - p * (H - padT - padB); }\n  function tail(n, t){ return Math.min(1, 2*Math.exp(-(n-1)*t*t/2)); }\n  function draw(){\n    const n = +ns.value;\n    nv.textContent = \"n = \" + n;\n    svg.innerHTML = \"\";\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    let lbl = SVG(\"text\",{x:W-padR,y:H-padB+18,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"deviation t\"; svg.appendChild(lbl);\n    lbl = SVG(\"text\",{x:padL-6,y:padT+10,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"tail prob\"; svg.appendChild(lbl);\n    // grid lines at p = 0.5, 0.1, 0.01\n    [0.5, 0.1, 0.01].forEach(p => {\n      svg.appendChild(SVG(\"line\",{x1:padL,y1:py(p),x2:W-padR,y2:py(p),stroke:\"var(--line)\",\"stroke-dasharray\":\"2 4\"}));\n      const tl = SVG(\"text\",{x:padL-4,y:py(p)+4,\"text-anchor\":\"end\",\"font-size\":10,fill:\"var(--mute)\"});\n      tl.textContent = String(p); svg.appendChild(tl);\n    });\n    // tail curve for current n\n    let d = \"\";\n    const N = 200;\n    for(let i = 0; i <= N; i++){\n      const t = tMin + (tMax - tMin)*i/N;\n      d += (d ? \"L\" : \"M\") + px(t) + \" \" + py(tail(n, t)) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2.5}));\n    // ghost reference n=2\n    let dRef = \"\";\n    for(let i = 0; i <= N; i++){\n      const t = tMin + (tMax - tMin)*i/N;\n      dRef += (dRef ? \"L\" : \"M\") + px(t) + \" \" + py(tail(2, t)) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dRef, fill:\"none\", stroke:\"var(--mute)\", \"stroke-width\":1, \"stroke-dasharray\":\"3 4\"}));\n    // shaded concentration band where tail < 0.05\n    let tStar = Math.sqrt(2*Math.log(40)/(n-1));\n    if(tStar > tMax) tStar = tMax;\n    svg.appendChild(SVG(\"rect\",{x:padL, y:padT, width:px(tStar)-padL, height:H-padT-padB,\n      fill:\"var(--cyan)\", \"fill-opacity\":0.08}));\n    const lblBand = SVG(\"text\",{x:padL+4, y:padT+14, \"font-size\":11, fill:\"var(--cyan)\"});\n    lblBand.textContent = \"≥95% mass\"; svg.appendChild(lblBand);\n    // legend\n    svg.appendChild(SVG(\"rect\",{x:W-padR-160, y:padT+4, width:14, height:3, fill:\"var(--yellow)\"}));\n    let t1 = SVG(\"text\",{x:W-padR-140, y:padT+9, \"font-size\":11, fill:\"var(--mute)\"});\n    t1.textContent = \"2 e^(−(n−1)t²/2)\"; svg.appendChild(t1);\n    svg.appendChild(SVG(\"rect\",{x:W-padR-160, y:padT+20, width:14, height:3, fill:\"var(--mute)\"}));\n    let t2 = SVG(\"text\",{x:W-padR-140, y:padT+25, \"font-size\":11, fill:\"var(--mute)\"});\n    t2.textContent = \"n = 2 reference\"; svg.appendChild(t2);\n    out.textContent =\n      \"Lipschitz functions on S^{n-1} concentrate within ≈ \" + tStar.toFixed(3) + \" of the median (95% mass).\\n\" +\n      \"Tail at t=0.5 : 2·exp(−(n−1)·0.125) = \" + tail(n, 0.5).toExponential(2) + \"\\n\" +\n      \"Tail at t=1.0 : 2·exp(−(n−1)·0.5)   = \" + tail(n, 1.0).toExponential(2);\n  }\n  ns.addEventListener(\"input\", draw);\n  draw();",
-            "sectionComment": "=============================== §1 Sphere concentration ==============================="
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sphere"
+          "html": "<section id=\"sphere\">\n<h2>2. Everything is near the equator</h2>\n<p>Choose a point on the surface of the earth by chance. How probable is it that it lies near the equator? On the earth this is not very probable. Now try the same in more dimensions.</p>\n<p>Let $S^{n-1}$ be the unit sphere in $\\mathbb R^n$, and let $\\sigma$ be the uniform probability on it: the one that does not change if we rotate the sphere. We call the plane $x_1=0$ the equator.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "highdim-planes",
+          "params": {
+            "widgetId": "w-hd-strip",
+            "title": "A strip around the equator",
+            "hint": "choose the dimension and drag the half width $t$; blue is the share of the sphere with $|x_1|\\le t$",
+            "figure": "strip",
+            "controls": "<div class=\"row\"><label for=\"st-n\">$n$</label><input id=\"st-n\" type=\"range\" min=\"0\" max=\"5\" step=\"1\" value=\"0\" aria-label=\"The dimension, six steps from 3 to 1000\"><span id=\"st-n-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> For $0\\le t\\le1$ we have $\\sigma(x_1\\ge t)\\le e^{-nt^2/2}$.</div>\n<p><strong>Proof.</strong> The set $x_1\\ge t$ on the sphere is a cap. Join each of its points with $0$. This gives a cone $C$ in the unit ball, and the share of $C$ in the volume of the ball is the share of the cap in the sphere. Now we put $C$ into a small ball. A point of $C$ is $su$ with $0\\le s\\le1$, $|u|=1$ and $u_1\\ge t$. Let $e=(1,0,\\dots,0)$.</p>\n<ul>\n<li>Let $t\\le\\frac1{\\sqrt2}$. Then $|su-te|^2\\le s^2-2st^2+t^2$. This is a convex function of $s$, so it is largest at $s=0$ or $s=1$. The values there are $t^2$ and $1-t^2$, and $t^2\\le1-t^2$. So $C$ lies in a ball of radius $\\sqrt{1-t^2}$, and its share is at most $(1-t^2)^{n/2}\\le e^{-nt^2/2}$.</li>\n<li>Let $t\\gt\\frac1{\\sqrt2}$. Then $\\bigl|su-\\frac1{2t}e\\bigr|^2\\le s^2-s+\\frac1{4t^2}\\le\\frac1{4t^2}$. So the share is at most $\\frac1{(2t)^n}$. We have $2t\\ge e^{t^2/2}$, because $\\ln(2t)-\\frac{t^2}2$ grows for $t\\lt1$ and is positive at $\\frac1{\\sqrt2}$. $\\square$</li>\n</ul>\n<p>There is nothing special about the first direction. The sphere is close to each of its equators at the same time.</p>\n<h3>Room for many directions</h3>\n<p>Choose two points $x,y$ of the sphere by chance, independently. We may rotate the sphere so that $y$ becomes $e$. So $\\langle x,y\\rangle$ has the same distribution as $x_1$, and</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb P\\bigl(|\\langle x,y\\rangle|\\ge t\\bigr)\\le2e^{-nt^2/2}.$</p>\n<p>Two random directions are almost at a right angle. In $\\mathbb R^n$ at most $n$ directions can be exactly at right angles to each other. But if we allow small errors, there is room for many more.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $0\\lt t\\lt1$ and $N\\le e^{nt^2/4}$. Then there are $N$ points on $S^{n-1}$ with $|\\langle x,y\\rangle|\\lt t$ for each two of them.</div>\n<p><strong>Proof.</strong> We choose them by chance. There are $\\frac{N(N-1)}2$ pairs. The probability that at least one of them is bad is at most $\\frac{N(N-1)}2\\cdot2e^{-nt^2/2}\\lt N^2e^{-nt^2/2}\\le1$. So sometimes all pairs are good. $\\square$</p>\n<p><strong>Example.</strong> For $n=10\\,000$ and $t=0.1$ we may take $N=e^{25}\\approx7\\cdot10^{10}$ directions. Each two of them have an angle between $84^\\circ$ and $96^\\circ$.</p>\n<h3>Functions that are almost constant</h3>\n<p>The coordinate $x_1$ is almost constant on the sphere. This is true for all functions that do not change too quickly.</p>\n<div class=\"ok\"><strong>Definition.</strong> A function $f$ is <strong>$L$-Lipschitz</strong> if $|f(x)-f(y)|\\le L\\,|x-y|$ for all $x,y$. A number $m$ is a <strong>median</strong> of $f$ if $f\\ge m$ and $f\\le m$ both have at least the probability $\\frac12$.</div>\n<div class=\"ok\"><strong>Theorem (Lévy).</strong> Let $f$ be $1$-Lipschitz on $S^{n-1}$ with $n\\ge3$, and let $m$ be a median. Then $\\sigma(|f-m|\\ge t)\\le2e^{-(n-2)t^2/2}$ for all $t\\ge0$.</div>\n<p><strong>Idea of the proof.</strong> The set $A=\\{f\\le m\\}$ has at least half of the sphere. If $f(x)\\ge m+t$, then $x$ has at least the distance $t$ from $A$. Now one needs a theorem of Lévy and Schmidt: among all sets with half of the sphere, a half-sphere has the fewest points at a distance of less than $t$. So the bad set is not larger than the cap that is far from a half-sphere, and caps are small. The other side works in the same way. We meet this idea again in section 6.</p>\n<p>The effect has the name <strong>concentration of measure</strong>. If a quantity depends on many coordinates, but only a little on each of them, it is almost constant.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -37,7 +107,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -45,11 +115,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./high-dimensional-geometry.html#dvoretzky\">High-dimensional geometry</a> · Dvoretzky's theorem</div>\n    <div><a href=\"./high-dimensional-geometry.html#isoperimetry\">High-dimensional geometry</a> · Gaussian isoperimetry</div>\n    <div><a href=\"./high-dimensional-geometry.html#jl\">High-dimensional geometry</a> · Johnson–Lindenstrauss</div>\n    <div><a href=\"./high-dimensional-geometry.html#talagrand\">High-dimensional geometry</a> · Talagrand's inequality</div>\n    <div><a href=\"./random-matrix-theory.html#mp\">Random matrix theory</a> · Marchenko–Pastur and sample covariance</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -58,27 +136,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"dvoretzky\">\n<h2>2. Dvoretzky's theorem</h2>\n\n<p>Let $K\\subset\\mathbb{R}^{n}$ be a centred convex body with associated norm $\\|\\cdot\\|_{K}$. <strong>Dvoretzky's theorem</strong> (1961, sharpened by Milman 1971) asserts the existence of a subspace $E\\subset\\mathbb{R}^{n}$ of dimension\n$$k=k(K,\\varepsilon)\\ge c\\,\\varepsilon^{2}\\log n$$\nsuch that, for some $r>0$, every $x\\in E$ satisfies\n$$r\\,|x|\\le\\|x\\|_{K}\\le (1+\\varepsilon)\\,r\\,|x|.$$\nThat is, every centred convex body has an almost-Euclidean section of logarithmic dimension. The body $\\ell^{\\infty}_{n}$ shows the $\\log n$ scaling is sharp.</p>\n\n<p><strong>Milman's proof in one paragraph.</strong> Concentration on $S^{n-1}$ shows the random variable $\\|X\\|_{K}$ (for $X\\sim\\sigma$) is concentrated within $1/\\sqrt n$ of its mean $M$. So on $S^{n-1}$ the level sets $\\{x:|\\|x\\|_{K}-M|<\\varepsilon M\\}$ have measure exponentially close to $1$. An $\\varepsilon$-net argument over the Grassmannian $\\mathrm{Gr}(k,n)$ — whose entropy is $\\sim k\\,n$ — combined with a union bound produces a single $k$-dim subspace $E$ on which the deviation is uniform.</p>\n\n<div class=\"ok\"><strong>Constant for $\\ell^{p}$.</strong> For $K=B_{\\ell^{p}_{n}}$, the Figiel–Lindenstrauss–Milman scaling is $k(\\ell^{p}_{n},\\varepsilon)\\asymp\\varepsilon^{2}n$ for $1\\le p\\le 2$, $\\asymp\\varepsilon^{2}n^{2/p}$ for $2\\le p<\\infty$, and $\\asymp\\varepsilon^{2}\\log n$ at $p=\\infty$. The exponent peaks at $p=2$ (the body is already Hilbertian) and degrades to logarithmic only in the cube limit.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hdg-dvoretzky-section",
-          "params": {
-            "widgetId": "w-dvor",
-            "title": "Random two-dimensional sections of the cube $B(\\ell^{\\infty}_{n})$",
-            "hint": "slide $n$ from 3 to 100,000 and resample: how fast does the ratio $r_{\\mathrm{max}}/r_{\\mathrm{min}}$ of the section fall toward 1?",
-            "bodyMarkup": "  <svg id=\"dvor-svg\" viewBox=\"-160 -160 640 320\" width=\"760\" height=\"380\"><title>A random two-dimensional section of the n-dimensional cube, and the roundness of every section drawn so far against n</title></svg>\n  <div class=\"row\">\n    <label for=\"dv-n\">dimension $n$</label>\n    <input id=\"dv-n\" type=\"range\" min=\"0.48\" max=\"5\" step=\"0.01\" value=\"1.3\">\n    <span id=\"dv-n-v\" class=\"small\"></span>\n    <button id=\"dv-resample\">resample</button>\n  </div>\n  <div class=\"readout\" id=\"dv-out\"></div>",
-            "bodyScript": "  const svg = $(\"#dvor-svg\"), out = $(\"#dv-out\");\n  const ns = $(\"#dv-n\"), nv = $(\"#dv-n-v\"), btn = $(\"#dv-resample\");\n  // mulberry32: long enough a period for 2·10^5 Gaussians a draw\n  let state = 5;\n  function rand(){ state = (state + 0x6D2B79F5) | 0; let t = Math.imul(state ^ (state>>>15), 1 | state);\n    t = (t + Math.imul(t ^ (t>>>7), 61 | t)) ^ t; return ((t ^ (t>>>14)) >>> 0) / 4294967296; }\n  function gauss(){ return Math.sqrt(-2*Math.log(Math.max(rand(),1e-12)))*Math.cos(2*Math.PI*rand()); }\n  // A uniformly random plane, as an orthonormal pair (u, v), and the section\n  // {a u + b v : |a u_i + b v_i| <= 1 for all i} sampled in 720 directions.\n  function section(n){\n    const u = new Float64Array(n), v = new Float64Array(n);\n    let uu = 0, uv = 0, vv = 0;\n    for(let i=0;i<n;i++){ u[i] = gauss(); v[i] = gauss(); uu += u[i]*u[i]; }\n    uu = Math.sqrt(uu);\n    for(let i=0;i<n;i++){ u[i] /= uu; uv += u[i]*v[i]; }\n    for(let i=0;i<n;i++){ v[i] -= uv*u[i]; vv += v[i]*v[i]; }\n    vv = Math.sqrt(vv);\n    for(let i=0;i<n;i++) v[i] /= vv;\n    const half = [];\n    let rMin = Infinity, rMax = 0;\n    for(let k=0;k<360;k++){\n      const c = Math.cos(Math.PI*k/360), s = Math.sin(Math.PI*k/360);\n      let m = 0;\n      for(let i=0;i<n;i++){ const w = Math.abs(c*u[i] + s*v[i]); if(w > m) m = w; }\n      const r = 1/m; half.push([c*r, s*r]);\n      if(r < rMin) rMin = r; if(r > rMax) rMax = r;\n    }\n    return {n, pts: half.concat(half.map(([a,b])=>[-a,-b])), rMin, rMax, ratio: rMax/rMin};\n  }\n  const past = [];                     // {n, ratio} of every section drawn\n  let cur = null;\n  const X = n => 215 + (Math.log10(n)-0.45)/4.6*240, Y = q => 120 - (Math.min(q,2.4)-1)/1.4*230;\n  function line(x1,y1,x2,y2,o){ svg.appendChild(SVG(\"line\",Object.assign({x1,y1,x2,y2,stroke:\"var(--line)\"},o))); }\n  function text(x,y,s,o){ const t = SVG(\"text\",Object.assign({x,y,\"font-size\":11,fill:\"var(--mute)\"},o)); t.textContent = s; svg.appendChild(t); }\n  function draw(){\n    const n = cur.n;\n    nv.textContent = \"n = \" + n.toLocaleString(\"en-US\");\n    while(svg.lastChild && svg.lastChild.nodeName.toLowerCase() !== \"title\") svg.removeChild(svg.lastChild);\n    line(-150,0,150,0); line(0,-150,0,150);\n    const scale = 130/cur.rMax;\n    svg.appendChild(SVG(\"path\",{d:cur.pts.map(([a,b],i)=>(i?\"L\":\"M\") + (a*scale).toFixed(2) + \" \" + (-b*scale).toFixed(2)).join(\" \") + \" Z\",\n      fill:\"var(--cyan)\",\"fill-opacity\":0.18,stroke:\"var(--cyan)\",\"stroke-width\":1.6}));\n    [[cur.rMin,\"var(--yellow)\"],[cur.rMax,\"var(--violet)\"]].forEach(([r,c])=>\n      svg.appendChild(SVG(\"circle\",{cx:0,cy:0,r:r*scale,fill:\"none\",stroke:c,\"stroke-width\":1.2,\"stroke-dasharray\":\"4 4\"})));\n    // roundness against n\n    line(205,120,460,120); line(205,120,205,-115);\n    [1,1.5,2].forEach(q=>{ line(205,Y(q),460,Y(q),{opacity:0.5}); text(199,Y(q)+4,q.toFixed(1),{\"text-anchor\":\"end\"}); });\n    [[10,\"10\"],[100,\"100\"],[1000,\"1,000\"],[10000,\"10,000\"],[100000,\"100,000\"]].forEach(([m,s])=>{\n      line(X(m),120,X(m),125); text(X(m),139,s,{\"text-anchor\":\"middle\"}); });\n    text(332,155,\"dimension n (log scale)\",{\"text-anchor\":\"middle\"});\n    text(205,-128,\"r max / r min of each section drawn\");\n    past.forEach(s=>svg.appendChild(SVG(\"circle\",{cx:X(s.n),cy:Y(s.ratio),r:2.6,fill:\"var(--cyan)\",opacity:0.6})));\n    svg.appendChild(SVG(\"circle\",{cx:X(n),cy:Y(cur.ratio),r:5,fill:\"var(--yellow)\"}));\n    setMathHTML(out, \"This section has $r_{\\\\mathrm{max}}/r_{\\\\mathrm{min}} = \" + cur.ratio.toFixed(3) + \"$; a perfect disk has ratio $1$.\");\n  }\n  function sample(){\n    cur = section(Math.max(3, Math.min(100000, Math.round(Math.pow(10, +ns.value)))));\n    past.push({n: cur.n, ratio: cur.ratio}); if(past.length > 400) past.shift();\n    draw();\n  }\n  [3,10,100,1000,10000].forEach(n=>{ for(let k=0;k<6;k++) past.push({n, ratio: section(n).ratio}); });\n  ns.addEventListener(\"input\", sample);\n  btn.addEventListener(\"click\", sample);\n  sample();",
-            "sectionComment": "=============================== §2 Dvoretzky: random 2-D sections of the cube ==============================="
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dvor"
+          "html": "<section id=\"dvoretzky\">\n<h2>3. Round slices of a cube</h2>\n<p>Cut an ordinary cube with a plane through its centre. You get a figure with four or six sides. Now cut a cube in $1000$ dimensions with a plane. It has $2000$ sides, and it is full of corners. What do you see on the plane?</p>"
         },
         {
           "type": "raw",
-          "html": "\n<p>Slowly. The median ratio of a random plane section is about $1.5$ at $n=10$, still about $1.3$ at $n=1000$, and near $1.2$ at $n=100{,}000$: the cube is the extreme case, where the deviation from a disk shrinks only like a power of $1/\\log n$. A lopsided polygon at $n=80$ is what the theorem predicts, not a failure of it.</p>\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "highdim-planes",
+          "params": {
+            "widgetId": "w-hd-slice",
+            "title": "A plane through a cube",
+            "hint": "choose the dimension and take new planes; each plane is chosen by chance",
+            "figure": "slice",
+            "controls": "<div class=\"row\" id=\"sl-n\" role=\"group\" aria-label=\"Choose the dimension\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"3\">$3$</button><button type=\"button\" data-v=\"10\">$10$</button><button type=\"button\" data-v=\"100\">$100$</button><button type=\"button\" data-v=\"1000\">$1000$</button></div><div class=\"row\" id=\"sl-go\" role=\"group\" aria-label=\"Take a new plane\"><button type=\"button\" data-v=\"new\">take a new plane</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For large $n$ the slices become rounder, but very slowly: for $n=1000$ the quotient of the two circles is usually about $1.3$. Each body that is convex and symmetric about its centre has some slices that are almost round. But for a very flat body a random plane does not find them. A convex body that is symmetric about its centre is the unit ball $\\{\\|x\\|\\le1\\}$ of a <a href=\"./functional-analysis.html#intro\">norm</a> on $\\mathbb R^n$.</p>\n<div class=\"ok\"><strong>Theorem (Dvoretzky).</strong> For each $\\varepsilon\\gt0$ there is a number $c(\\varepsilon)\\gt0$ with this property. For each norm on $\\mathbb R^n$ with $n\\ge2$ there are a number $M\\gt0$ and a linear subspace $V$ with a dimension of at least $c(\\varepsilon)\\ln n$ such that <p style=\"text-align:center\">$\\displaystyle M\\,|x|\\le\\|x\\|\\le(1+\\varepsilon)M\\,|x|\\qquad(x\\in V).$</p></div>\n<p>So the slice $\\{x\\in V:\\|x\\|\\le1\\}$ lies between two balls of $V$ whose radii have the quotient $1+\\varepsilon$.</p>\n<p><strong>Idea of the proof</strong> (V. Milman). The function $f(x)=\\|x\\|$ is Lipschitz on the sphere. Let $b$ be its largest value and $M$ its mean. By concentration $f$ is close to $M$ at each fixed point, except with a probability of about $e^{-c\\,\\varepsilon^2n(M/b)^2}$. Now we choose the subspace $V$ by chance. On its unit sphere we choose a finite set of points that comes close to all others. In dimension $k$ about $\\bigl(\\frac C\\varepsilon\\bigr)^k$ points are enough. If</p>\n<p style=\"text-align:center\">$\\displaystyle k\\le c(\\varepsilon)\\,n\\,\\Bigl(\\frac Mb\\Bigr)^2,$</p>\n<p>then $f$ is close to $M$ at all these points at once, with a high probability. Because $f$ is a norm, it is then close to $M$ on the whole sphere of $V$. It remains to make $\\frac Mb$ large enough. For this one first applies a linear map to the body. The slice that we find is then almost an ellipsoid, and an ellipsoid has round slices of half its dimension. $\\square$</p>\n<p><strong>Example: the cube.</strong> Here $\\|x\\|=\\max_i|x_i|$, so $b=1$. For a random point of the sphere the largest of the $n$ coordinates is about $\\sqrt{\\frac{2\\ln n}n}$. So $n\\bigl(\\frac Mb\\bigr)^2\\approx2\\ln n$: the slices have a dimension of about $\\ln n$.</p>\n<p>For the cube one cannot do better:</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let a slice of the cube $[-1,1]^n$ with a $k$-dimensional subspace lie in a ball of radius $R$ around $0$. Then $k\\le2R^2\\ln(2n)$.</div>\n<p><strong>Proof.</strong> Let $r\\gt R$, and look at the sphere with the radius $r$ in the subspace. None of its points lies in the cube. So for each of them one of the $2n$ inequalities $x_i\\gt1$, $-x_i\\gt1$ is true. On the subspace $x_i=\\langle x,u\\rangle$ with $|u|\\le1$. So the points of the sphere with $x_i\\gt1$ lie in a cap that has at most the share $e^{-k/(2r^2)}$, by the theorem of section 2 with $t=\\frac1r$. The $2n$ caps cover the sphere, so $2n\\,e^{-k/(2r^2)}\\ge1$. Let $r$ go to $R$. $\\square$</p>\n<p>Now let $r_0$ be the radius of the largest ball around $0$ in the slice. Then $r_0|u|\\le1$ for each of the vectors $u$, and the same proof gives $k\\le2\\bigl(\\frac R{r_0}\\bigr)^2\\ln(2n)$. So a slice with the quotient $1+\\varepsilon$ of the radii has at most the dimension $2(1+\\varepsilon)^2\\ln(2n)$.</p>\n<p><strong>Another body.</strong> For $\\|x\\|=|x_1|+\\dots+|x_n|$ we have $b=\\sqrt n$, and $M$ is about $\\sqrt{\\frac{2n}\\pi}$. Then $\\frac Mb$ does not go to $0$, and there are almost round slices whose dimension is a fixed part of $n$. More about such bodies is on the page on <a href=\"./convex-geometry.html#dvoretzky\">convex geometry</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -87,7 +172,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -95,11 +180,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./convex-geometry.html#dvoretzky\">Convex geometry</a> · Spherical sections &amp; Dvoretzky</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -108,27 +201,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"jl\">\n<h2>3. Johnson–Lindenstrauss</h2>\n\n<p><strong>Johnson–Lindenstrauss lemma (1984).</strong> Given $N$ points $x_{1},\\ldots,x_{N}\\in\\mathbb{R}^{n}$ and $\\varepsilon\\in(0,1)$, there is a linear map $\\Phi:\\mathbb{R}^{n}\\to\\mathbb{R}^{k}$ with\n$$k=O\\!\\left(\\frac{\\log N}{\\varepsilon^{2}}\\right)$$\nsuch that for every pair $i,j$,\n$$(1-\\varepsilon)\\,\\|x_{i}-x_{j}\\|^{2}\\le\\|\\Phi x_{i}-\\Phi x_{j}\\|^{2}\\le(1+\\varepsilon)\\,\\|x_{i}-x_{j}\\|^{2}.$$\nThe target dimension is independent of the ambient dimension $n$. A random Gaussian matrix $\\Phi=\\frac{1}{\\sqrt k}G$ with $G_{ij}\\sim\\mathcal{N}(0,1)$ does the job with high probability.</p>\n\n<p><strong>Proof sketch.</strong> For a fixed unit vector $x$, $\\|\\Phi x\\|^{2}=\\frac{1}{k}\\sum_{i=1}^{k}(g_{i}\\cdot x)^{2}$ is a $\\chi^{2}_{k}/k$ variable; concentration gives\n$$\\mathbb{P}\\bigl(|\\,\\|\\Phi x\\|^{2}-1\\,|>\\varepsilon\\bigr)\\le 2e^{-c\\varepsilon^{2}k}.$$\nApply to all $\\binom{N}{2}$ difference vectors $x_{i}-x_{j}$ and union-bound: choosing $k\\gtrsim\\log(N^{2})/\\varepsilon^{2}$ makes the failure probability $<1$, so a fixed projection works.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hdg-jl-distortion-histogram",
-          "params": {
-            "widgetId": "w-jl",
-            "title": "JL distortion histogram",
-            "hint": "slide $k$ — distortion ratios collapse onto $1$ as $k$ increases",
-            "bodyMarkup": "  <svg id=\"jl-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Histogram of pairwise-distance distortions under random Gaussian projection</title></svg>\n  <div class=\"row\">\n    <label for=\"jl-n\">ambient $n$</label>\n    <input id=\"jl-n\" type=\"range\" min=\"20\" max=\"500\" step=\"10\" value=\"200\">\n    <span id=\"jl-n-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"jl-k\">target $k$</label>\n    <input id=\"jl-k\" type=\"range\" min=\"2\" max=\"200\" step=\"1\" value=\"20\">\n    <span id=\"jl-k-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"jl-N\">point count $N$</label>\n    <input id=\"jl-N\" type=\"range\" min=\"20\" max=\"200\" step=\"5\" value=\"60\">\n    <span id=\"jl-N-v\" class=\"small\"></span>\n    <button id=\"jl-resample\">resample</button>\n  </div>\n  <div class=\"readout\" id=\"jl-out\"></div>",
-            "bodyScript": "  const svg = $(\"#jl-svg\"), out = $(\"#jl-out\");\n  const nIn = $(\"#jl-n\"), nV = $(\"#jl-n-v\");\n  const kIn = $(\"#jl-k\"), kV = $(\"#jl-k-v\");\n  const NIn = $(\"#jl-N\"), NV = $(\"#jl-N-v\");\n  const btn = $(\"#jl-resample\");\n  const W = 760, H = 320, padL = 60, padR = 30, padT = 30, padB = 50;\n  let seed = 7;\n  function rand(){ seed = (seed*9301 + 49297) % 233280; return seed/233280; }\n  function gauss(){ const u=Math.max(rand(),1e-9), v=rand(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }\n  function px(r, rMin, rMax){ return padL + (r - rMin)/(rMax - rMin) * (W - padL - padR); }\n  function py(c, cMax){ return H - padB - c/cMax * (H - padT - padB); }\n  function compute(){\n    const n = +nIn.value, k = +kIn.value, N = +NIn.value;\n    nV.textContent = \"n = \" + n;\n    kV.textContent = \"k = \" + k;\n    NV.textContent = \"N = \" + N;\n    // generate N random unit vectors in R^n\n    const X = [];\n    for(let p = 0; p < N; p++){\n      const x = []; let s = 0;\n      for(let i = 0; i < n; i++){ const g = gauss(); x.push(g); s += g*g; }\n      const r = 1/Math.sqrt(Math.max(s, 1e-9));\n      X.push(x.map(c=>c*r));\n    }\n    // random Gaussian projection k x n with std 1/sqrt(k)\n    const G = [];\n    const sd = 1/Math.sqrt(k);\n    for(let i = 0; i < k; i++){\n      const row = []; for(let j = 0; j < n; j++) row.push(sd*gauss());\n      G.push(row);\n    }\n    // for each pair compute distortion ratio ‖Φ(x_i − x_j)‖² / ‖x_i − x_j‖²\n    const ratios = [];\n    for(let i = 0; i < N; i++){\n      for(let j = i+1; j < N; j++){\n        let dn2 = 0;\n        for(let c = 0; c < n; c++){ const d = X[i][c] - X[j][c]; dn2 += d*d; }\n        if(dn2 < 1e-12) continue;\n        let dk2 = 0;\n        for(let r = 0; r < k; r++){\n          let s = 0;\n          for(let c = 0; c < n; c++) s += G[r][c]*(X[i][c]-X[j][c]);\n          dk2 += s*s;\n        }\n        ratios.push(dk2/dn2);\n      }\n    }\n    return ratios;\n  }\n  function draw(){\n    const ratios = compute();\n    svg.innerHTML = \"\";\n    if(!ratios.length){ out.textContent = \"no pairs\"; return; }\n    // histogram\n    // The range always includes the ideal ratio 1, so its marker and label are drawn in frame.\n    let rMin = Math.min(...ratios, 1), rMax = Math.max(...ratios, 1);\n    const span = Math.max(rMax - rMin, 1e-3);\n    rMin -= span*0.05; rMax += span*0.05;\n    const B = 28;\n    const bins = new Array(B).fill(0);\n    for(const r of ratios){\n      const idx = Math.min(B-1, Math.max(0, Math.floor((r - rMin)/(rMax - rMin)*B)));\n      bins[idx]++;\n    }\n    const cMax = Math.max(...bins, 1);\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    // bars\n    const barW = (W - padL - padR)/B;\n    bins.forEach((c, i) => {\n      const x0 = padL + i*barW;\n      const y0 = py(c, cMax);\n      svg.appendChild(SVG(\"rect\",{x:x0+0.5, y:y0, width:barW-1, height:(H-padB)-y0,\n        fill:\"var(--cyan)\", \"fill-opacity\":0.55}));\n    });\n    // ideal x = 1 marker\n    const x1 = px(1, rMin, rMax);\n    svg.appendChild(SVG(\"line\",{x1, y1:padT, x2:x1, y2:H-padB, stroke:\"var(--yellow)\", \"stroke-width\":1.5, \"stroke-dasharray\":\"4 4\"}));\n    let tl = SVG(\"text\",{x:x1+4, y:padT+12, \"font-size\":11, fill:\"var(--yellow)\"});\n    tl.textContent = \"ideal = 1\"; svg.appendChild(tl);\n    // x-axis ticks\n    [rMin, 1, rMax].forEach(r => {\n      const x = px(r, rMin, rMax);\n      const t = SVG(\"text\",{x, y:H-padB+16,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--mute)\"});\n      t.textContent = r.toFixed(2); svg.appendChild(t);\n    });\n    let lbl = SVG(\"text\",{x:W-padR, y:H-padB+30, \"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"‖Φ(x−y)‖² / ‖x−y‖²\"; svg.appendChild(lbl);\n    // stats\n    const mean = ratios.reduce((a,b)=>a+b,0)/ratios.length;\n    const sd = Math.sqrt(ratios.reduce((a,b)=>a+(b-mean)*(b-mean),0)/ratios.length);\n    out.textContent =\n      \"mean ratio = \" + mean.toFixed(4) + \" (theoretical 1)\\n\" +\n      \"std = \" + sd.toFixed(4) + \" (theoretical √(2/k) = \" + Math.sqrt(2/(+kIn.value)).toFixed(4) + \")\\n\" +\n      \"max distortion observed: \" + Math.max(...ratios.map(r=>Math.abs(r-1))).toFixed(4);\n  }\n  [nIn, kIn, NIn].forEach(el => el.addEventListener(\"input\", draw));\n  btn.addEventListener(\"click\", ()=>{ seed = (seed*48271 + Date.now()) % 1e7 + 17; draw(); });\n  draw();",
-            "sectionComment": "=============================== §3 Johnson–Lindenstrauss histogram ==============================="
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-jl"
+          "html": "<section id=\"jl\">\n<h2>4. Forget most of the coordinates</h2>\n<p>You have $100$ long texts, and each is described by $50\\,000$ numbers. To compare them, you need all distances between them. Can you make the lists of numbers shorter and still keep the distances?</p>\n<p>Here is a strange idea: do not even look at the texts. Multiply each list by a matrix of random numbers. The figure tries this with $N$ points whose distances are all $1$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "highdim-planes",
+          "params": {
+            "widgetId": "w-hd-squash",
+            "title": "All distances at once",
+            "hint": "choose the number $N$ of points and the new dimension $k$; the yellow lines are the smallest and the largest distance",
+            "figure": "squash",
+            "controls": "<div class=\"row\" id=\"sq-n\" role=\"group\" aria-label=\"Choose the number of points\"><span class=\"small\">$N$</span><button type=\"button\" data-v=\"10\">$10$</button><button type=\"button\" data-v=\"30\">$30$</button><button type=\"button\" data-v=\"100\">$100$</button></div><div class=\"row\"><label for=\"sq-k\">$k$</label><input id=\"sq-k\" type=\"range\" min=\"0\" max=\"9\" step=\"1\" value=\"1\" aria-label=\"The new dimension, ten steps from 1 to 500\"><span id=\"sq-k-v\" class=\"small\"></span></div><div class=\"row\" id=\"sq-go\" role=\"group\" aria-label=\"Take a new map\"><button type=\"button\" data-v=\"new\">take a new map</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Johnson and Lindenstrauss).</strong> Let $0\\lt\\varepsilon\\lt1$, let $x_1,\\dots,x_N$ be points in $\\mathbb R^n$, and let <p style=\"text-align:center\">$\\displaystyle k\\ge\\frac{2\\ln N}{\\varepsilon^2/4-\\varepsilon^3/6}.$</p> Then there is a linear map $P:\\mathbb R^n\\to\\mathbb R^k$ with <p style=\"text-align:center\">$\\displaystyle (1-\\varepsilon)|x_i-x_j|\\le|Px_i-Px_j|\\le(1+\\varepsilon)|x_i-x_j|\\qquad\\text{for all }i,j.$</p></div>\n<p>The old dimension $n$ does not appear at all, and the number of points only as a logarithm.</p>\n<p><strong>Proof.</strong> Let $G$ be a $k\\times n$ matrix whose entries are independent and normal with the mean $0$ and the variance $1$, and let $P=\\frac1{\\sqrt k}G$. Take a vector $x$ with $|x|=1$. The $k$ entries $g_1,\\dots,g_k$ of $Gx$ are independent and again normal with the variance $1$. So $|Px|^2=\\frac1k(g_1^2+\\dots+g_k^2)$ has the mean $1$. We need its tails.</p>\n<p>For $\\theta\\lt\\frac12$ we have $\\mathbb E[e^{\\theta g^2}]=(1-2\\theta)^{-1/2}$. For $\\theta\\gt0$ Markov's inequality gives $\\mathbb P(|Px|^2\\ge1+\\varepsilon)\\le e^{-\\theta k(1+\\varepsilon)}(1-2\\theta)^{-k/2}$. The best choice is $\\theta=\\frac\\varepsilon{2(1+\\varepsilon)}$, and then</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb P\\bigl(|Px|^2\\ge1+\\varepsilon\\bigr)\\le\\bigl((1+\\varepsilon)e^{-\\varepsilon}\\bigr)^{k/2}\\le e^{-k(\\varepsilon^2/4-\\varepsilon^3/6)},$</p>\n<p>because $\\ln(1+\\varepsilon)\\le\\varepsilon-\\frac{\\varepsilon^2}2+\\frac{\\varepsilon^3}3$. In the same way $\\mathbb P(|Px|^2\\le1-\\varepsilon)\\le\\bigl((1-\\varepsilon)e^\\varepsilon\\bigr)^{k/2}\\le e^{-k\\varepsilon^2/4}$.</p>\n<p>We use this for $x=\\frac{x_i-x_j}{|x_i-x_j|}$, for each of the $\\frac{N(N-1)}2$ pairs. The probability that one of them fails is at most $N(N-1)\\,e^{-k(\\varepsilon^2/4-\\varepsilon^3/6)}\\lt N^2\\cdot N^{-2}=1$. So some matrix works for all pairs. For it the squares of the distances change by a factor between $1-\\varepsilon$ and $1+\\varepsilon$, and then so do the distances. $\\square$</p>\n<p><strong>Example.</strong> For a million points and $\\varepsilon=0.2$ the bound is $k\\ge3189$. It does not matter if the points had ten thousand coordinates or ten billion.</p>\n<p>If we make $k$ a little larger, for example with $3\\ln N$ instead of $2\\ln N$, then a random matrix works with a probability of at least $1-\\frac1N$. In 2017 K. Larsen and J. Nelson showed that no other map, linear or not, can do much better: for some sets of points $k$ must be at least a constant times $\\frac{\\ln(\\varepsilon^2N)}{\\varepsilon^2}$, unless $\\varepsilon$ is extremely small.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -137,7 +237,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -145,11 +245,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./compressed-sensing.html#rip\">Compressed Sensing</a> · Restricted isometry and random matrices</div>\n    <div><a href=\"./high-dimensional-geometry.html#applications\">High-dimensional geometry</a> · Applications</div>\n    <div><a href=\"./spectral-methods-data.html#randomized-svd\">Spectral methods for massive data sets</a> · Randomized SVD and Johnson–Lindenstrauss</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -158,27 +266,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"talagrand\">\n<h2>4. Talagrand's inequality</h2>\n\n<p>Let $\\Omega=\\Omega_{1}\\times\\cdots\\times\\Omega_{n}$ be a product probability space and $A\\subset\\Omega$. The <strong>convex distance</strong> from $x$ to $A$ is\n$$d_{T}(x,A)=\\sup_{\\|\\alpha\\|_{2}=1}\\inf_{y\\in A}\\sum_{i:\\,x_{i}\\ne y_{i}}\\alpha_{i}.$$\nTalagrand's inequality (1995) says\n$$\\mathbb{P}(A)\\cdot\\mathbb{P}(d_{T}(\\cdot,A)>t)\\le e^{-t^{2}/4}.$$\nFor a convex $1$-Lipschitz $f:[0,1]^{n}\\to\\mathbb{R}$ this implies the dimension-free tail\n$$\\mathbb{P}\\bigl(|f(X)-\\mathrm{med}\\,f|>t\\bigr)\\le 4e^{-t^{2}/4},$$\nwith no $n$ on the right-hand side. The $L^{p}$-Lipschitz cousin gives sub-Gaussian tails with constant determined by the Lipschitz norm.</p>\n\n<p><strong>Why convex distance is the right yardstick.</strong> On $[0,1]^{n}$ with i.i.d.\\ uniform coordinates, the linear functional $f(x)=\\sum_{i}x_{i}$ is $1$-Lipschitz coordinatewise and has standard deviation $\\sqrt{n}/(2\\sqrt 3)$ — growing in $n$, so the deviation cannot be dimension-free for general coordinatewise-Lipschitz $f$. By contrast a convex $1$-Lipschitz functional like $f(x)=\\max_{i}x_{i}$ has $O(1)$ standard deviation; the convex distance $d_{T}$ absorbs the coordinatewise variability that the Hamming metric misses, and that's exactly what convex Lipschitz functionals see.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hdg-talagrand-deviation",
-          "params": {
-            "widgetId": "w-tala",
-            "title": "Hamming vs convex deviation",
-            "hint": "drag $n$ — Hamming-Lipschitz max grows as $\\sqrt n$; convex-Lipschitz $f$ stays $O(1)$",
-            "bodyMarkup": "  <svg id=\"tala-svg\" viewBox=\"0 0 760 280\" width=\"760\" height=\"280\"><title>Hamming-Lipschitz vs convex-Lipschitz deviation scaling in n</title></svg>\n  <div class=\"row\">\n    <label for=\"tl-n\">dimension $n$</label>\n    <input id=\"tl-n\" type=\"range\" min=\"4\" max=\"400\" step=\"4\" value=\"100\">\n    <span id=\"tl-n-v\" class=\"small\"></span>\n    <button id=\"tl-resample\">resample</button>\n  </div>\n  <div class=\"readout\" id=\"tl-out\"></div>",
-            "bodyScript": "  const svg = $(\"#tala-svg\"), out = $(\"#tl-out\");\n  const nIn = $(\"#tl-n\"), nV = $(\"#tl-n-v\"), btn = $(\"#tl-resample\");\n  const W = 760, H = 280, padL = 60, padR = 30, padT = 30, padB = 50;\n  let seed = 13;\n  function rand(){ seed = (seed*9301 + 49297) % 233280; return seed/233280; }\n  function px(n, nMax){ return padL + n/nMax * (W - padL - padR); }\n  function py(d, dMax){ return H - padB - d/dMax * (H - padT - padB); }\n  function draw(){\n    const nMax = +nIn.value;\n    nV.textContent = \"n = \" + nMax;\n    svg.innerHTML = \"\";\n    // sample, for n in {4,8,16,...,nMax}, the std dev of two functionals on {0,1}^n :\n    // f_H(x) = sum x_i  (Hamming Lipschitz with constant 1)\n    // f_C(x) = max_i x_i  (convex Lipschitz with constant 1 via continuous relaxation)\n    // Show: std(f_H) ~ √(n)/2, std(f_C) ~ O(1)\n    const ns = [];\n    for(let n = 4; n <= nMax; n = Math.max(n+1, Math.ceil(n*1.25))) ns.push(n);\n    if(ns[ns.length-1] !== nMax) ns.push(nMax);\n    const samples = 400;\n    const dataH = [], dataC = [];\n    for(const n of ns){\n      let sH = 0, sH2 = 0, sC = 0, sC2 = 0;\n      for(let s = 0; s < samples; s++){\n        let sum = 0, mx = 0;\n        for(let i = 0; i < n; i++){\n          const u = rand();\n          sum += u;\n          if(u > mx) mx = u;\n        }\n        sH += sum; sH2 += sum*sum;\n        sC += mx; sC2 += mx*mx;\n      }\n      const mH = sH/samples, mC = sC/samples;\n      dataH.push(Math.sqrt(Math.max(sH2/samples - mH*mH, 0)));\n      dataC.push(Math.sqrt(Math.max(sC2/samples - mC*mC, 0)));\n    }\n    const dMax = Math.max(...dataH, 1) * 1.1;\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    let lbl = SVG(\"text\",{x:W-padR,y:H-padB+18,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"n\"; svg.appendChild(lbl);\n    lbl = SVG(\"text\",{x:padL-6,y:padT+10,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"std(f)\"; svg.appendChild(lbl);\n    // theory curves\n    let dTh = \"\";\n    for(let i = 0; i <= 200; i++){\n      const n = 4 + (nMax-4)*i/200;\n      dTh += (dTh ? \"L\" : \"M\") + px(n, nMax) + \" \" + py(Math.sqrt(n)/(2*Math.sqrt(3)), dMax) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dTh, fill:\"none\", stroke:\"var(--mute)\", \"stroke-width\":1, \"stroke-dasharray\":\"4 4\"}));\n    // Hamming line\n    let dH = \"\";\n    ns.forEach((n,i)=>{ dH += (i?\"L\":\"M\") + px(n, nMax) + \" \" + py(dataH[i], dMax) + \" \"; });\n    svg.appendChild(SVG(\"path\",{d:dH, fill:\"none\", stroke:\"var(--pink)\", \"stroke-width\":2.2}));\n    // Convex line\n    let dC = \"\";\n    ns.forEach((n,i)=>{ dC += (i?\"L\":\"M\") + px(n, nMax) + \" \" + py(dataC[i], dMax) + \" \"; });\n    svg.appendChild(SVG(\"path\",{d:dC, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":2.2}));\n    // legend\n    const legend = [\n      {color:\"var(--pink)\",  label:\"std of f_H = Σ U_i (Hamming-Lip)\"},\n      {color:\"var(--cyan)\",  label:\"std of f_C = max U_i (convex-Lip, dim-free)\"},\n      {color:\"var(--mute)\",  label:\"theory √n/(2√3)\"}\n    ];\n    legend.forEach((it, i) => {\n      const ly = padT + 8 + i*16;\n      svg.appendChild(SVG(\"rect\",{x:W-padR-260, y:ly-9, width:14, height:3, fill:it.color}));\n      const t = SVG(\"text\",{x:W-padR-240, y:ly-3, \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = it.label; svg.appendChild(t);\n    });\n    out.textContent =\n      \"at n = \" + nMax + \":\\n\" +\n      \"  std(Σ U_i) = \" + dataH[dataH.length-1].toFixed(3) + \"  (grows like √n)\\n\" +\n      \"  std(max U_i) = \" + dataC[dataC.length-1].toFixed(3) + \"  (Talagrand: dimension-free)\";\n  }\n  nIn.addEventListener(\"input\", draw);\n  btn.addEventListener(\"click\", ()=>{ seed = (seed*48271 + Date.now()) % 1e7 + 17; draw(); });\n  draw();",
-            "sectionComment": "=============================== §4 Talagrand: Hamming vs convex deviation ==============================="
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tala"
+          "html": "<section id=\"talagrand\">\n<h2>5. Many small chances</h2>\n<p>Throw a random number between $0$ and $1$, a thousand times. Three people compute something from the $1000$ numbers: Anna their sum, Ben the length $\\sqrt{X_1^2+\\dots+X_n^2}$ of the vector, and Clara the largest number. Tomorrow they do it again with new numbers. Who gets almost the same result as today?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "highdim-planes",
+          "params": {
+            "widgetId": "w-hd-steady",
+            "title": "Which result can you trust?",
+            "hint": "choose what we compute and the number $n$ of random numbers; the bars show $1000$ samples",
+            "figure": "steady",
+            "controls": "<div class=\"row\" id=\"sd-f\" role=\"group\" aria-label=\"Choose the function\"><button type=\"button\" data-v=\"sum\">sum</button><button type=\"button\" data-v=\"length\">length</button><button type=\"button\" data-v=\"max\">largest number</button></div><div class=\"row\" id=\"sd-n\" role=\"group\" aria-label=\"Choose the number of random numbers\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"10\">$10$</button><button type=\"button\" data-v=\"100\">$100$</button><button type=\"button\" data-v=\"1000\">$1000$</button></div><div class=\"row\" id=\"sd-go\" role=\"group\" aria-label=\"Take new samples\"><button type=\"button\" data-v=\"new\">take new samples</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The sum gets farther and farther from its mean if $n$ grows. (Compared with the mean itself this is still small.) The other two do not. Our first tool explains the sum.</p>\n<div class=\"ok\"><strong>Theorem (McDiarmid).</strong> Let $X_1,\\dots,X_n$ be independent, and let $f(X)$ change by at most $c_i$ if only the $i$-th variable changes. Then for $t\\ge0$ <p style=\"text-align:center\">$\\displaystyle \\mathbb P\\bigl(|f(X)-\\mathbb E f(X)|\\ge t\\bigr)\\le2\\exp\\Bigl(-\\frac{2t^2}{c_1^2+\\dots+c_n^2}\\Bigr).$</p></div>\n<p><strong>Proof.</strong> We learn the variables one after another. Let $D_i$ be the change of the expected value of $f(X)$ when we learn $X_i$. The sum of all $D_i$ is $f(X)-\\mathbb Ef(X)$. If $X_1,\\dots,X_{i-1}$ are known, $D_i$ has the mean $0$, and all its values lie in an interval of length $c_i$. Hoeffding's lemma says that then $\\mathbb E[e^{\\theta D_i}]\\le e^{\\theta^2c_i^2/8}$. We multiply these bounds, beginning with the last one: $\\mathbb E[e^{\\theta(f-\\mathbb Ef)}]\\le e^{\\theta^2(c_1^2+\\dots+c_n^2)/8}$. Markov's inequality with $\\theta=\\frac{4t}{c_1^2+\\dots+c_n^2}$ gives $\\exp\\bigl(-\\frac{2t^2}{c_1^2+\\dots+c_n^2}\\bigr)$ for one side, and $-f$ gives the other. $\\square$</p>\n<p>For the sum all $c_i=1$, and the spread is at most of the size $\\sqrt n$. This is the truth. But for the length of the vector the theorem also gives only $\\sqrt n$: a single number can change the length by $1$ if all others are $0$. The figure shows that this is far too pessimistic. M. Talagrand found a better tool.</p>\n<h3>The convex distance</h3>\n<p>Let $A$ be a set of possible samples, and $x$ a sample. Compare $x$ with each $y\\in A$: write $1$ at each place where $x_i\\ne y_i$, and $0$ at the others. This gives points of $\\{0,1\\}^n$. Take the smallest convex set that contains all of them.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>convex distance</strong> $d(x,A)$ is the distance of the point $0$ from this convex set.</div>\n<p><strong>Example.</strong> Let $n=2$, $x=(0,0)$ and $A=\\{(1,0),(0,1)\\}$. We get the points $(1,0)$ and $(0,1)$. The segment between them has the distance $\\frac1{\\sqrt2}$ from $0$. So $d(x,A)=\\frac1{\\sqrt2}$, although $x$ and each point of $A$ differ at a whole place.</p>\n<div class=\"ok\"><strong>Theorem (Talagrand).</strong> Let $X_1,\\dots,X_n$ be independent, and let $\\mathbb P(X\\in A)\\gt0$. Then for $t\\ge0$ <p style=\"text-align:center\">$\\displaystyle \\mathbb P(X\\in A)\\cdot\\mathbb P\\bigl(d(X,A)\\ge t\\bigr)\\le e^{-t^2/4}.$</p></div>\n<p>The proof goes by induction on $n$. It is short, but one does not see much in it. We use the theorem for functions.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $X_1,\\dots,X_n$ be independent with values in $[0,1]$. Let $f$ be convex and $1$-Lipschitz on $[0,1]^n$, and let $m$ be a median of $f(X)$. Then $\\mathbb P(|f(X)-m|\\ge t)\\le4e^{-t^2/4}$ for $t\\ge0$.</div>\n<p><strong>Proof.</strong> Let $A=\\{f\\le a\\}$. Since $f$ is convex, $A$ is convex. Let $d(x,A)=s$. Then some convex combination $\\sum_j\\lambda_js_j$ of our points of $\\{0,1\\}^n$ has the length $s$, where $s_j$ belongs to $y_j\\in A$. The point $y=\\sum_j\\lambda_jy_j$ lies in $A$. At each place $x$ and $y_j$ differ by at most $1$, and only where $s_j$ has a $1$. So $|x-y|\\le s$, and $f(x)\\le f(y)+s\\le a+s$.</p>\n<p>So $f(x)\\ge a+t$ is possible only for $d(x,A)\\ge t$, and $\\mathbb P(f\\le a)\\cdot\\mathbb P(f\\ge a+t)\\le e^{-t^2/4}$. For $a=m$ the first factor is at least $\\frac12$, and for $a=m-t$ the second one is. This gives two bounds of $2e^{-t^2/4}$. $\\square$</p>\n<p>There is no $n$ in this bound. The length of a vector and its largest entry are convex and $1$-Lipschitz, so their spread stays bounded for all $n$. The same is true for the largest singular value of a matrix with independent entries in $[0,1]$.</p>\n<p><strong>The word “convex” is needed.</strong> Let the $X_i$ be $0$ or $1$ with the probability $\\frac12$. Let $A$ be the set of the points of $\\{0,1\\}^n$ with at most $\\frac n2$ ones, and $f(x)$ the distance from $x$ to the nearest point of $A$. Then $f$ is $1$-Lipschitz and has the median $0$. But with a probability of about $2\\,\\%$ there are at least $\\frac n2+\\sqrt n$ ones. Then $x$ and $y\\in A$ differ at $\\sqrt n$ places or more, and $f(x)\\ge n^{1/4}$. This grows with $n$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -187,7 +302,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -195,11 +310,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./high-dimensional-geometry.html#applications\">High-dimensional geometry</a> · Applications</div>\n    <div><a href=\"./statistical-learning-theory.html#rademacher\">Statistical learning theory</a> · Rademacher complexity &amp; margins</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -208,27 +331,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"isoperimetry\">\n<h2>5. Gaussian isoperimetry</h2>\n\n<p>Let $\\gamma_{n}$ be the standard Gaussian measure on $\\mathbb{R}^{n}$. The <strong>Gaussian <a href=\"./variational-methods.html#isoperimetric\" data-auto-inline-link=\"1\" data-concept-id=\"vm-isoperimetric\" data-blurb=\"Among planar regions of fixed perimeter $L$, the disk uniquely maximises area: $4\\pi A\\le L^2$. The Euler–Lagrange analysis gives constant geodesic curvature, and a calibration argument certifies the disk as the global optimum — the soap-bubble principle.\">isoperimetric inequality</a></strong> (Borell, Sudakov–Tsirelson 1975) asserts: among Borel sets of equal Gaussian measure, halfspaces $H=\\{x:\\langle x,v\\rangle\\le c\\}$ minimise the Gaussian boundary measure. Equivalently, for any Borel $A$ with $\\gamma_{n}(A)=\\Phi(a)$,\n$$\\gamma_{n}(A_{t})\\ge\\Phi(a+t),\\qquad A_{t}=\\{x:d(x,A)\\le t\\},$$\nwhere $\\Phi$ is the standard Gaussian CDF.</p>\n\n<p><strong>Tail consequence.</strong> If $A\\subset\\mathbb{R}^{n}$ has $\\gamma_{n}(A)\\ge 1/2$, then $\\gamma_{n}(A_{t})\\ge\\Phi(t)\\ge 1-e^{-t^{2}/2}$. Applied to $A=\\{f\\le M_{f}\\}$ for a $1$-Lipschitz $f$: $\\gamma_{n}(f>M_{f}+t)\\le e^{-t^{2}/2}$ — Gaussian concentration is dimension-free, sharper than the sphere.</p>\n\n<p><strong>Sphere $\\to$ Gauss limit.</strong> Project the uniform measure on $S^{n-1}(\\sqrt n)$ onto the first $k$ coordinates: as $n\\to\\infty$, the marginal converges to $\\mathcal{N}(0,I_{k})$ (Maxwell–Poincaré). Lévy's $(n-1)t^{2}/2$ tail rescales to $t^{2}/2$ — Gaussian concentration is the high-dimensional shadow of the sphere.</p>\n\n<div class=\"ok\"><strong>Log-Sobolev (Gross 1975).</strong> For $f$ in the Gaussian Sobolev space, $\\mathrm{Ent}_{\\gamma}(f^{2})\\le 2\\int|\\nabla f|^{2}\\,d\\gamma$. This <em>functional</em> isoperimetric inequality is dimension-free, tensorises perfectly across products, and is equivalent to hypercontractivity of the Ornstein–Uhlenbeck semigroup. Bobkov's inequality $I(\\mathbb{E}f)\\le\\mathbb{E}\\sqrt{I(f)^{2}+|\\nabla f|^{2}}$ (where $I=\\varphi\\circ\\Phi^{-1}$) is the sharp functional refinement that recovers Gaussian isoperimetry directly.</div>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hdg-isoperimetry-tail",
-          "params": {
-            "widgetId": "w-iso",
-            "title": "Gaussian halfspace tail vs sphere cap",
-            "hint": "slide $n$ — sphere cap (rescaled) approaches Gaussian tail $1-\\Phi(t)$",
-            "bodyMarkup": "  <svg id=\"iso-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Sphere cap measure rescaled to Gaussian tail comparison</title></svg>\n  <div class=\"row\">\n    <label for=\"is-n\">sphere dim $n$</label>\n    <input id=\"is-n\" type=\"range\" min=\"3\" max=\"500\" step=\"1\" value=\"20\">\n    <span id=\"is-n-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"is-out\"></div>",
-            "bodyScript": "  const svg = $(\"#iso-svg\"), out = $(\"#is-out\");\n  const nIn = $(\"#is-n\"), nV = $(\"#is-n-v\");\n  const W = 760, H = 320, padL = 60, padR = 30, padT = 30, padB = 50;\n  const tMin = 0, tMax = 3.5;\n  function px(t){ return padL + (t - tMin)/(tMax - tMin) * (W - padL - padR); }\n  function py(p){ return H - padB - p * (H - padT - padB); }\n  // standard normal CDF via erf approximation\n  function erf(x){\n    const a1=0.254829592, a2=-0.284496736, a3=1.421413741;\n    const a4=-1.453152027, a5=1.061405429, p=0.3275911;\n    const sign = x<0 ? -1 : 1; x = Math.abs(x);\n    const t = 1/(1+p*x);\n    const y = 1 - (((((a5*t + a4)*t) + a3)*t + a2)*t + a1)*t*Math.exp(-x*x);\n    return sign*y;\n  }\n  function Phi(x){ return 0.5*(1+erf(x/Math.SQRT2)); }\n  // sphere cap measure on S^{n-1}: σ({x_1 > a}) for a ∈ [-1, 1]\n  // = (1/B(½,(n−1)/2)) ∫_a^1 (1-u²)^{(n-3)/2} du.  We compute by trapezoidal numerics.\n  function capUpper(n, a){\n    if(a >= 1) return 0;\n    if(a <= -1) return 1;\n    const N = 600;\n    let total = 0, partial = 0;\n    const exp_ = (n-3)/2;\n    for(let i = 0; i <= N; i++){\n      const u = -1 + 2*i/N;\n      const w = (i===0||i===N) ? 0.5 : 1;\n      const f = Math.pow(Math.max(1-u*u, 0), exp_);\n      total += w*f;\n      if(u >= a) partial += w*f;\n    }\n    return partial/total;\n  }\n  function draw(){\n    const n = +nIn.value;\n    nV.textContent = \"n = \" + n;\n    svg.innerHTML = \"\";\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    let lbl = SVG(\"text\",{x:W-padR,y:H-padB+18,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"deviation t\"; svg.appendChild(lbl);\n    lbl = SVG(\"text\",{x:padL-6,y:padT+10,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"tail prob\"; svg.appendChild(lbl);\n    [0.5, 0.1, 0.01].forEach(p => {\n      svg.appendChild(SVG(\"line\",{x1:padL,y1:py(p),x2:W-padR,y2:py(p),stroke:\"var(--line)\",\"stroke-dasharray\":\"2 4\"}));\n      const tl = SVG(\"text\",{x:padL-4,y:py(p)+4,\"text-anchor\":\"end\",\"font-size\":10,fill:\"var(--mute)\"});\n      tl.textContent = String(p); svg.appendChild(tl);\n    });\n    // Gaussian tail: 1 - Phi(t)\n    let dG = \"\";\n    const N = 200;\n    for(let i = 0; i <= N; i++){\n      const t = tMin + (tMax - tMin)*i/N;\n      dG += (dG ? \"L\" : \"M\") + px(t) + \" \" + py(1 - Phi(t)) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dG, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2.2}));\n    // sphere cap rescaled: a = t/√n, plot σ({x_1 > a})\n    let dS = \"\";\n    for(let i = 0; i <= N; i++){\n      const t = tMin + (tMax - tMin)*i/N;\n      const a = t/Math.sqrt(n);\n      dS += (dS ? \"L\" : \"M\") + px(t) + \" \" + py(capUpper(n, a)) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dS, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":2}));\n    // legend\n    const legend = [\n      {color:\"var(--yellow)\", label:\"Gaussian tail 1 − Φ(t)\"},\n      {color:\"var(--cyan)\",   label:\"sphere cap σ(x₁ > t/√n)\"}\n    ];\n    legend.forEach((it, i) => {\n      const ly = padT + 8 + i*16;\n      svg.appendChild(SVG(\"rect\",{x:W-padR-220, y:ly-9, width:14, height:3, fill:it.color}));\n      const t = SVG(\"text\",{x:W-padR-200, y:ly-3, \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = it.label; svg.appendChild(t);\n    });\n    out.textContent =\n      \"Sphere cap (rescaled) → Gaussian tail as n → ∞:\\n\" +\n      \"  at t = 1: cap = \" + capUpper(n, 1/Math.sqrt(n)).toExponential(3) + \",  Gauss = \" + (1-Phi(1)).toExponential(3) + \"\\n\" +\n      \"  at t = 2: cap = \" + capUpper(n, 2/Math.sqrt(n)).toExponential(3) + \",  Gauss = \" + (1-Phi(2)).toExponential(3);\n  }\n  nIn.addEventListener(\"input\", draw);\n  draw();",
-            "sectionComment": "=============================== §5 Gaussian isoperimetry: sphere → Gauss limit ==============================="
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-iso"
+          "html": "<section id=\"isoperimetry\">\n<h2>6. Which sets grow most slowly?</h2>\n<p>In the section on the sphere we used a fact about sets that grow. For normal random numbers this fact has a very simple form. Start with a set that has the probability $\\frac12$. Then add all points that are at most at the distance $t$ from it. Which shape gains the least?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "highdim-planes",
+          "params": {
+            "widgetId": "w-hd-grow",
+            "title": "Sets that grow",
+            "hint": "choose the set and drag its yellow edge; the set starts at the blue edge",
+            "figure": "grow",
+            "controls": "<div class=\"row\" id=\"gr-k\" role=\"group\" aria-label=\"Choose the set\"><button type=\"button\" data-v=\"half\">half-plane</button><button type=\"button\" data-v=\"disc\">disc</button><button type=\"button\" data-v=\"strip\">strip</button><button type=\"button\" data-v=\"out\">outside of a disc</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>Let $\\gamma$ be the distribution of a vector $X$ in $\\mathbb R^n$ with independent normal entries (mean $0$, variance $1$), and let $\\Phi$ be the distribution function for one such entry. For a set $A$ let $A_t$ be the set of all points at a distance of at most $t$ from $A$. A half-space $H=\\{x_1\\le a\\}$ has $\\gamma(H)=\\Phi(a)$ and $\\gamma(H_t)=\\Phi(a+t)$, in each dimension.</p>\n<div class=\"ok\"><strong>Theorem (Borell; Sudakov and Tsirelson).</strong> Let $A$ be a closed set in $\\mathbb R^n$ and $\\gamma(A)=\\Phi(a)$. Then $\\gamma(A_t)\\ge\\Phi(a+t)$ for all $t\\ge0$.</div>\n<p>This is an <strong><a href=\"./variational-methods.html#isoperimetric\" data-auto-inline-link=\"1\" data-concept-id=\"vm-isoperimetric\" data-blurb=\"Among planar regions of fixed perimeter $L$, the disk uniquely maximises area: $4\\pi A\\le L^2$. The Euler–Lagrange analysis gives constant geodesic curvature, and a calibration argument certifies the disk as the global optimum — the soap-bubble principle.\">isoperimetric inequality</a></strong>. The classical one says that among all bodies with the same volume the ball has the smallest surface. For the normal distribution the best sets are not balls, but half-spaces.</p>\n<p><strong>Where does it come from?</strong> Take the sphere with the radius $\\sqrt N$ in a very high dimension $N$, and look only at the first $n$ coordinates of a random point. For $N\\to\\infty$ their distribution goes to $\\gamma$. On the sphere the caps grow most slowly, and the caps become half-spaces.</p>\n<p>A slightly weaker bound has a complete proof in a few lines.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For a closed set $A$ with $\\gamma(A)\\gt0$ and $t\\ge0$ we have $1-\\gamma(A_t)\\le\\frac1{\\gamma(A)}e^{-t^2/4}$.</div>\n<p><strong>Proof</strong> (B. Maurey). We use the <a href=\"./convex-geometry.html#brunn-minkowski\">inequality of Prékopa and Leindler</a>: if $w\\bigl(\\frac{x+y}2\\bigr)^2\\ge u(x)v(y)$ for all $x,y$, then $(\\int w)^2\\ge\\int u\\cdot\\int v$. Let $\\varphi$ be the density of $\\gamma$, let $\\delta(x)$ be the distance from $x$ to $A$, and</p>\n<p style=\"text-align:center\">$\\displaystyle u=e^{\\delta^2/4}\\varphi,\\qquad v=\\varphi\\text{ on }A,\\ 0\\text{ outside},\\qquad w=\\varphi.$</p>\n<p>Since $\\bigl|\\frac{x+y}2\\bigr|^2=\\frac{|x|^2+|y|^2}2-\\frac{|x-y|^2}4$, we have $\\varphi\\bigl(\\frac{x+y}2\\bigr)^2=\\varphi(x)\\varphi(y)\\,e^{|x-y|^2/4}$. For $y\\in A$ this is at least $u(x)v(y)$. So $1\\ge\\int e^{\\delta^2/4}d\\gamma\\cdot\\gamma(A)$. By Markov's inequality $\\delta\\gt t$ has at most the probability $e^{-t^2/4}\\int e^{\\delta^2/4}d\\gamma$. $\\square$</p>\n<h3>What it means for functions</h3>\n<div class=\"ok\"><strong>Theorem.</strong> Let $f$ be $L$-Lipschitz on $\\mathbb R^n$, and let $m$ be a median of $f(X)$. Then $\\mathbb P(f(X)\\ge m+t)\\le1-\\Phi\\bigl(\\frac tL\\bigr)\\le\\frac12e^{-t^2/(2L^2)}$ for $t\\ge0$. The same holds for $f(X)\\le m-t$.</div>\n<p><strong>Proof.</strong> The set $A=\\{f\\le m\\}$ has $\\gamma(A)\\ge\\frac12=\\Phi(0)$. For $s\\lt\\frac tL$ we have $f\\lt m+t$ on $A_s$, and $\\gamma(A_s)\\ge\\Phi(s)$. Let $s\\to\\frac tL$. For the other side take $-f$. $\\square$</p>\n<p>Here $f$ need not be convex.</p>\n<p><strong>Example: the largest of many.</strong> Let $f(x)=\\max_ix_i$. This is $1$-Lipschitz. For a million independent normal numbers the median of the largest one is about $4.83$. The probability that it differs from this by $2$ or more is at most $e^{-2}\\approx0.14$, and in truth it is much smaller. The numbers need not even be independent: if the vector $(X_1,\\dots,X_n)$ is normal and all variances are at most $1$, the same bound holds around the median.</p>\n<p><strong>Example: the length.</strong> The function $f(x)=|x|$ is $1$-Lipschitz. So $|X|$ differs from its median by $3$ or more with a probability of at most $e^{-9/2}\\approx0.011$, for all $n$ at once. This is the thin shell of section 1.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -237,7 +367,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -245,7 +375,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -254,27 +388,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>6. Applications</h2>\n\n<p>Concentration of measure is the geometric backbone of high-dimensional data analysis. Four signature applications:</p>\n\n<p><strong>Compressed sensing.</strong> Candès–Romberg–Tao (2006): a $k$-sparse signal $x\\in\\mathbb{R}^{n}$ can be recovered exactly from $m=O(k\\log(n/k))$ random linear measurements via $\\ell^{1}$-minimisation. The proof rests on the <em>Restricted Isometry Property</em>: for every $k$-sparse $x$, $(1-\\delta)\\|x\\|^{2}\\le\\|Ax\\|^{2}\\le(1+\\delta)\\|x\\|^{2}$. JL-type concentration applied to all $\\binom{n}{k}$ coordinate subspaces gives RIP with high probability.</p>\n\n<p><strong>Random matrix theory.</strong> For $W$ an $m\\times n$ matrix with i.i.d.\\ centred entries (variance $1$), the empirical spectral distribution of the $n\\times n$ Gram matrix $\\frac{1}{n}W^{*}W$ converges, as $m,n\\to\\infty$ with $m/n\\to\\lambda$, to the <strong>Marchenko–Pastur law</strong> on $\\bigl[(1-\\sqrt\\lambda)^{2},(1+\\sqrt\\lambda)^{2}\\bigr]$ (the $m\\times m$ matrix $\\frac{1}{n}WW^{*}$ has the same non-zero spectrum). Wigner's semicircle and Tracy–Widom edge fluctuations are companion phenomena. Concentration controls the operator norm: $\\|W\\|_{op}\\le 2\\sqrt n+O(1)$ for $n\\times n$ Wigner.</p>\n\n<p><strong>Statistical learning (PAC).</strong> For a hypothesis class $\\mathcal{H}$ of VC dimension $d$, the empirical-risk minimiser $\\hat h$ on $m$ samples satisfies\n$$\\mathbb{P}\\!\\left(\\sup_{h\\in\\mathcal{H}}|R_{\\mathrm{emp}}(h)-R(h)|>\\varepsilon\\right)\\le 8\\,m^{d}e^{-m\\varepsilon^{2}/32}.$$\nThe proof uses uniform concentration over $\\mathcal{H}$ — Talagrand's inequality and chaining are the modern tools. Sample complexity $m=O(d/\\varepsilon^{2})$.</p>\n\n<p><strong>Random tensors.</strong> An $n\\times n\\times n$ tensor with i.i.d.\\ Gaussian entries has injective norm $\\sim\\sqrt{n\\log n}$ — concentration at order $\\sqrt n$ is much harder to establish than for matrices and is an active research frontier (Bandeira, Boedihardjo, van Handel).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "hdg-marchenko-pastur",
-          "params": {
-            "widgetId": "w-mp",
-            "title": "Marchenko–Pastur spectrum",
-            "hint": "slide $\\lambda=m/n$ — empirical eigenvalue histogram fits the MP density",
-            "bodyMarkup": "  <svg id=\"mp-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Marchenko–Pastur empirical spectral distribution</title></svg>\n  <div class=\"row\">\n    <label for=\"mp-l\">aspect $\\lambda=m/n$</label>\n    <input id=\"mp-l\" type=\"range\" min=\"0.2\" max=\"2.5\" step=\"0.05\" value=\"0.6\">\n    <span id=\"mp-l-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"mp-n\">$n$</label>\n    <input id=\"mp-n\" type=\"range\" min=\"20\" max=\"300\" step=\"10\" value=\"120\">\n    <span id=\"mp-n-v\" class=\"small\"></span>\n    <button id=\"mp-resample\">resample</button>\n  </div>\n  <div class=\"readout\" id=\"mp-out\"></div>",
-            "bodyScript": "  const svg = $(\"#mp-svg\"), out = $(\"#mp-out\");\n  const lIn = $(\"#mp-l\"), lV = $(\"#mp-l-v\");\n  const nIn = $(\"#mp-n\"), nV = $(\"#mp-n-v\");\n  const btn = $(\"#mp-resample\");\n  const W = 760, H = 320, padL = 60, padR = 30, padT = 30, padB = 50;\n  let seed = 23;\n  function rand(){ seed = (seed*9301 + 49297) % 233280; return seed/233280; }\n  function gauss(){ const u=Math.max(rand(),1e-9), v=rand(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }\n  // Wishart eigenvalue computation by power iteration is overkill — use Jacobi on (1/n) WW^T (n×n) for small n.\n  function eigsSym(A, n){\n    // Jacobi eigenvalue algorithm\n    const B = A.map(row => row.slice());\n    let off = 0;\n    for(let i = 0; i < n; i++) for(let j = i+1; j < n; j++) off += 2*B[i][j]*B[i][j];\n    let iter = 0;\n    while(off > 1e-8 && iter < 60*n){\n      // pick largest off-diagonal\n      let p = 0, q = 1, mx = 0;\n      for(let i = 0; i < n; i++) for(let j = i+1; j < n; j++){\n        const a = Math.abs(B[i][j]); if(a > mx){ mx = a; p = i; q = j; }\n      }\n      const app = B[p][p], aqq = B[q][q], apq = B[p][q];\n      const theta = (aqq - app)/(2*apq);\n      const t = Math.sign(theta)/(Math.abs(theta) + Math.sqrt(theta*theta + 1));\n      const c = 1/Math.sqrt(1+t*t), s = t*c;\n      B[p][p] = app - t*apq; B[q][q] = aqq + t*apq; B[p][q] = 0; B[q][p] = 0;\n      for(let i = 0; i < n; i++){\n        if(i!==p && i!==q){\n          const aip = B[i][p], aiq = B[i][q];\n          B[i][p] = c*aip - s*aiq; B[p][i] = B[i][p];\n          B[i][q] = c*aiq + s*aip; B[q][i] = B[i][q];\n        }\n      }\n      off = 0;\n      for(let i = 0; i < n; i++) for(let j = i+1; j < n; j++) off += 2*B[i][j]*B[i][j];\n      iter++;\n    }\n    const ev = [];\n    for(let i = 0; i < n; i++) ev.push(B[i][i]);\n    return ev.sort((a,b)=>a-b);\n  }\n  function compute(){\n    const lambda = +lIn.value, nB = +nIn.value;\n    const n = Math.min(nB, 80);   // computational cap (Jacobi is O(n^3))\n    const m = Math.max(2, Math.round(lambda*n));\n    // Build W (m × n) Gaussian, compute (1/n) W^T W (n × n)\n    const W_ = [];\n    for(let i = 0; i < m; i++){\n      const row = [];\n      for(let j = 0; j < n; j++) row.push(gauss());\n      W_.push(row);\n    }\n    const A = [];\n    for(let i = 0; i < n; i++){ const r = []; for(let j = 0; j < n; j++) r.push(0); A.push(r); }\n    for(let i = 0; i < n; i++){\n      for(let j = 0; j < n; j++){\n        let s = 0;\n        for(let k = 0; k < m; k++) s += W_[k][i]*W_[k][j];\n        A[i][j] = s/n;\n      }\n    }\n    return { eigs: eigsSym(A, n), lambda };\n  }\n  function px(x, xMin, xMax){ return padL + (x - xMin)/(xMax - xMin) * (W - padL - padR); }\n  function py(p, pMax){ return H - padB - p/pMax * (H - padT - padB); }\n  function mpDensity(x, lambda){\n    const lp = (1+Math.sqrt(lambda))**2, lm = (1-Math.sqrt(lambda))**2;\n    if(x < lm || x > lp) return 0;\n    return Math.sqrt((lp - x)*(x - lm)) / (2*Math.PI*lambda*x);\n  }\n  function draw(){\n    const { eigs, lambda } = compute();\n    nV.textContent = \"n = \" + (+nIn.value);\n    lV.textContent = \"λ = \" + lambda.toFixed(2);\n    svg.innerHTML = \"\";\n    const lp = (1+Math.sqrt(lambda))**2, lm = (1-Math.sqrt(lambda))**2;\n    const xMin = Math.max(0, lm - 0.2);\n    const xMax = lp + 0.4;\n    // histogram of eigenvalues\n    const B = 32;\n    const bins = new Array(B).fill(0);\n    for(const e of eigs){\n      if(e < xMin || e > xMax) continue;\n      const idx = Math.min(B-1, Math.max(0, Math.floor((e - xMin)/(xMax - xMin)*B)));\n      bins[idx]++;\n    }\n    const binW = (xMax - xMin)/B;\n    // density estimate from histogram: count / (n * binW)\n    const density = bins.map(c => c/(eigs.length * binW));\n    // theoretical max\n    let theoryMax = 0;\n    for(let i = 1; i <= 60; i++){\n      const x = lm + (lp - lm)*i/60;\n      theoryMax = Math.max(theoryMax, mpDensity(x, lambda));\n    }\n    const pMax = Math.max(theoryMax, ...density, 0.1) * 1.15;\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    // x ticks\n    [xMin, lm, lp, xMax].forEach(x => {\n      const tx = px(x, xMin, xMax);\n      svg.appendChild(SVG(\"line\",{x1:tx,y1:H-padB,x2:tx,y2:H-padB+4,stroke:\"var(--mute)\"}));\n      const tl = SVG(\"text\",{x:tx,y:H-padB+18,\"text-anchor\":\"middle\",\"font-size\":10,fill:\"var(--mute)\"});\n      tl.textContent = x.toFixed(2); svg.appendChild(tl);\n    });\n    let lbl = SVG(\"text\",{x:W-padR,y:H-padB+34,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"eigenvalue\"; svg.appendChild(lbl);\n    // bars\n    bins.forEach((c, i) => {\n      const x0 = px(xMin + i*binW, xMin, xMax);\n      const x1 = px(xMin + (i+1)*binW, xMin, xMax);\n      const y0 = py(density[i], pMax);\n      svg.appendChild(SVG(\"rect\",{x:x0+0.5, y:y0, width:Math.max(x1-x0-1,0.5), height:(H-padB)-y0,\n        fill:\"var(--cyan)\", \"fill-opacity\":0.45}));\n    });\n    // theory curve\n    let d = \"\";\n    const N = 240;\n    for(let i = 0; i <= N; i++){\n      const x = xMin + (xMax - xMin)*i/N;\n      d += (d ? \"L\" : \"M\") + px(x, xMin, xMax) + \" \" + py(mpDensity(x, lambda), pMax) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2}));\n    // legend\n    svg.appendChild(SVG(\"rect\",{x:W-padR-200, y:padT+4, width:14, height:3, fill:\"var(--cyan)\"}));\n    let t1 = SVG(\"text\",{x:W-padR-180, y:padT+9, \"font-size\":11, fill:\"var(--mute)\"});\n    t1.textContent = \"empirical (n=\" + Math.min(+nIn.value, 80) + \")\"; svg.appendChild(t1);\n    svg.appendChild(SVG(\"rect\",{x:W-padR-200, y:padT+20, width:14, height:3, fill:\"var(--yellow)\"}));\n    let t2 = SVG(\"text\",{x:W-padR-180, y:padT+25, \"font-size\":11, fill:\"var(--mute)\"});\n    t2.textContent = \"Marchenko–Pastur\"; svg.appendChild(t2);\n    out.textContent =\n      \"support [(1−√λ)² , (1+√λ)²] = [\" + lm.toFixed(3) + \" , \" + lp.toFixed(3) + \"]\\n\" +\n      \"computed n = \" + Math.min(+nIn.value, 80) + \" (capped for speed)\\n\" +\n      \"min eig = \" + eigs[0].toFixed(3) + \", max eig = \" + eigs[eigs.length-1].toFixed(3);\n  }\n  [lIn, nIn].forEach(el => el.addEventListener(\"input\", draw));\n  btn.addEventListener(\"click\", ()=>{ seed = (seed*48271 + Date.now()) % 1e7 + 17; draw(); });\n  draw();",
-            "sectionComment": "=============================== §6 Marchenko–Pastur ==============================="
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-mp"
+          "html": "<section id=\"applications\">\n<h2>7. What this does to data</h2>\n<p>A shop wants to find the customer who is most similar to you. Each customer is a point with one coordinate for each question. More questions should make the search better. Is this true?</p>\n<p>In the figure all coordinates are independent and uniform between $0$ and $1$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "highdim-planes",
+          "params": {
+            "widgetId": "w-hd-nearest",
+            "title": "Is there a nearest neighbour?",
+            "hint": "choose the dimension; the bars show the distances from one point to $200$ others",
+            "figure": "nearest",
+            "controls": "<div class=\"row\" id=\"ne-n\" role=\"group\" aria-label=\"Choose the dimension\"><span class=\"small\">$n$</span><button type=\"button\" data-v=\"2\">$2$</button><button type=\"button\" data-v=\"10\">$10$</button><button type=\"button\" data-v=\"100\">$100$</button><button type=\"button\" data-v=\"1000\">$1000$</button></div><div class=\"row\" id=\"ne-go\" role=\"group\" aria-label=\"Take new points\"><button type=\"button\" data-v=\"new\">take new points</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>For two points $x,y$ of the cube the terms $(x_i-y_i)^2$ are independent with the mean $\\frac16$. So $\\frac{|x-y|^2}n$ goes to $\\frac16$ for $n\\to\\infty$, for each fixed number of points at once. All points become equally far, and the nearest one is no better than the others. One calls this the <strong>curse of dimensionality</strong>.</p>\n<p>Real data are often better. Their coordinates depend on each other, and the points lie near a set of a much smaller dimension. Then neighbours have a meaning.</p>\n<h3>Random matrices</h3>\n<p>Let $G$ be an $m\\times n$ matrix with independent normal entries (mean $0$, variance $1$). Its largest singular value $s(G)=\\max_{|x|=1}|Gx|$ is a $1$-Lipschitz function of the $mn$ entries. So it is almost constant.</p>\n<div class=\"ok\"><strong>Theorem.</strong> For $t\\ge0$ we have $\\mathbb P\\bigl(s(G)\\ge\\sqrt m+\\sqrt n+t\\bigr)\\le e^{-t^2/2}$.</div>\n<p>The hard part is that the mean of $s(G)$ is at most $\\sqrt m+\\sqrt n$. Y. Gordon proved this. The rest is concentration (here around the mean, not the median). For $m\\ge n$ the smallest singular value is close to $\\sqrt m-\\sqrt n$, and the page on <a href=\"./random-matrix-theory.html#mp\">random matrices</a> shows how the others lie between the two.</p>\n<p><strong>Example.</strong> For $m=n=100$ the matrix has $10\\,000$ random entries. But $s(G)$ is larger than $23$ with a probability of at most $e^{-9/2}\\approx0.011$.</p>\n<h3>Few measurements</h3>\n<p>A vector in $\\mathbb R^n$ has at most $s$ entries that are not $0$, but we do not know which. How many measurements $\\langle a_i,x\\rangle$ do we need to find it? With random vectors $a_i$ about $s\\ln\\frac ns$ are enough, up to a constant factor. The proof uses the tails of section 4 for all the $\\binom ns$ possible places at once. This is <a href=\"./compressed-sensing.html#rip\">compressed sensing</a>.</p>\n<h3>Learning</h3>\n<p>A computer chooses the best rule among many, using $m$ examples. Is this rule also good for new examples? The largest error between the examples and the truth, over all rules, is a function of $m$ independent examples, and each of them changes it by at most $\\frac1m$, if the error of one example lies between $0$ and $1$. By McDiarmid's theorem it is almost constant. This is the first step of the theory of <a href=\"./statistical-learning-theory.html\">statistical learning</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -283,7 +424,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -291,7 +432,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -300,7 +445,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>High-dimensional geometry is where probability, geometry, and analysis meet on equal terms. The active frontier sits at <em>structured</em> high-dimensional models: matrix concentration with dependent entries (van Handel), free probability for non-commutative limits, and concentration on manifolds with Ricci curvature lower bounds (Sturm–Lott–Villani). Random tensors and the geometry of overparametrised neural-network losses are open at the research level.</p>\n\n<ul>\n  <li><a href=\"./probability-theory.html#expectation\">Probability theory — expectation &amp; moments</a> — concentration is a quantitative law of large numbers.</li>\n  <li><a href=\"./large-deviations.html#cramer\">Large deviations — Cramér</a> — exponential tail rates packaged as a Legendre transform; Gaussian isoperimetry is the geometric face.</li>\n  <li><a href=\"./functional-analysis.html#hilbert\">Functional analysis — Banach &amp; Hilbert spaces</a> — Dvoretzky says every Banach space hides Hilbert geometry in $\\log n$ dimensions.</li>\n  <li><a href=\"./information-theory.html\">Information theory</a> — KL divergence is the Sanov rate function and the Gaussian log-Sobolev constant.</li>\n  <li><a href=\"./harmonic-analysis-fourier.html\">Harmonic analysis</a> — hypercontractivity of the Ornstein–Uhlenbeck semigroup is dual to Gaussian log-Sobolev.</li>\n</ul>\n</section>\n\n\n\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where this leads</h2>\n<ul>\n<li><strong>Rare events.</strong> Concentration says that a rare event has at most a certain probability. <a href=\"./large-deviations.html#cramer\">Large deviations</a> give the exact exponent.</li>\n<li><strong>Convex bodies.</strong> Almost all the volume of a convex body in a high dimension lies in a thin shell too, after a suitable linear map. This and other questions about volume belong to <a href=\"./convex-geometry.html\">convex geometry</a>.</li>\n<li><strong>Curved spaces.</strong> M. Gromov extended Lévy's theorem from the sphere to spaces whose Ricci curvature is large. The page on <a href=\"./riemannian-geometry.html\">Riemannian geometry</a> explains curvature.</li>\n<li><strong>Data in few dimensions.</strong> A random map keeps distances without looking at the data. <a href=\"./spectral-methods-data.html\">Spectral methods</a> look at the data and choose the best map.</li>\n</ul>\n<p><strong>Books.</strong> K. Ball, <em>An Elementary Introduction to Modern Convex Geometry</em>, is short and full of pictures. R. Vershynin, <em>High-Dimensional Probability</em>, is a textbook with many applications. M. Ledoux, <em>The Concentration of Measure Phenomenon</em>, has many of the proofs of sections 2, 5 and 6. J. Matoušek, <em>Lectures on Discrete Geometry</em>, explains sections 3 and 4.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

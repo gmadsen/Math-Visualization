@@ -38,9 +38,10 @@ export function renderMarkup(params) {
     title: params.title,
     hint: params.hint,
     board: staticSvg(id, params.title, mode),
+    // The question first: its verdict is then next to the plane it is about, on a phone too.
     controls: [
-      `${menu ? `<label for="${id}-matrix">map</label><select id="${id}-matrix">${options}</select>` : ''}<button type="button" id="${id}-reset">Reset</button>`,
       `<div class="mv-teach" id="${id}-teach" data-runtime="MVTeach"></div>`,
+      `${menu ? `<label for="${id}-matrix">map</label><select id="${id}-matrix">${options}</select>` : ''}<button type="button" id="${id}-reset">Reset</button>`,
     ],
     readout: escapeHtml(readoutTeX(mode, opening(mode))),
   }).replace('data-figure="linear-plane"', `data-figure="linear-plane" data-mode="${mode}"`);

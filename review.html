@@ -91,6 +91,8 @@
   .skip-list .sk-topic{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--mute)}
   .skip-list .sk-unskip{font-size:0.78rem;padding:0.2rem 0.55rem}
 
+  .rv-last{padding:.5rem .8rem;border-left:2px solid var(--green);background:var(--panel2)}
+
   .empty{color:var(--mute);font-style:italic;padding:0.6rem 0.2rem}
 
   /* Interval table — styled as a small reference card */
@@ -135,7 +137,7 @@
 
 <section id="due">
 <h2>1. Due for review</h2>
-<p>Concepts whose last-mastered timestamp has crossed a spaced-repetition interval for their tier. Click <strong>Re-quiz</strong> to jump straight to the concept's section and re-take the quiz. If you pass again, the notebook stamps a fresh timestamp and the interval doubles-forward on its schedule.</p>
+<p>Concepts whose last-mastered timestamp has crossed a spaced-repetition interval for their tier. Click <strong>Re-quiz</strong> to go straight to the concept's quiz; a link under the quiz brings you back here. If you pass again, the notebook stamps a fresh timestamp and the interval doubles-forward on its schedule.</p>
 
 <div class="widget" id="w-due">
   <div class="hd"><div class="ttl">Review queue</div><div class="hint" id="due-hint">loading…</div></div>
@@ -450,7 +452,7 @@
       li.textContent = 'All caught up — nothing due for review right now.';
       dueList.appendChild(li);
     } else {
-      for(const row of due) dueList.appendChild(renderRow(row, 'due'));
+      due.forEach((row, i) => dueList.appendChild(renderRow(row, 'due', i)));
     }
 
     // Upcoming list — grouped by window.
@@ -474,13 +476,13 @@
       ['Next 2–3 days',   in3d],
       ['Next 4–7 days',   in7d]
     ];
-    let anyUp = false;
+    let anyUp = false, upRow = 0;
     for(const [label, arr] of allWindows){
       if(arr.length === 0) continue;
       anyUp = true;
       upList.appendChild(addGroupHeader(label, arr.length));
       arr.sort((a,b)=> a.sched.firstDueAt - b.sched.firstDueAt);
-      for(const row of arr) upList.appendChild(renderRow(row, 'upcoming'));
+      for(const row of arr) upList.appendChild(renderRow(row, 'upcoming', upRow++));
     }
     if(!anyUp){
       const li = document.createElement('li');
@@ -490,6 +492,8 @@
     }
 
     renderSkipSection(skips);
+    // The first pass over the page typesets it whole; a later render sets its own maths.
+    if(window.renderMathInElement) window.renderMathInElement($('main'), { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
   }
 
   function makeQS(cls, n, label){
@@ -505,10 +509,11 @@
     return block;
   }
 
-  function renderRow(row, mode){
+  function renderRow(row, mode, i){
     const { rec, info, sched } = row;
     const li = document.createElement('li');
     li.className = 'rv-row';
+    li.dataset.concept = info.id;
     if(sched.state === 'overdue') li.classList.add('overdue');
     else if(sched.state === 'due' || sched.state === 'legacy') li.classList.add('due');
 
@@ -549,7 +554,9 @@
     const go = document.createElement('a');
     go.className = 'rv-go';
     go.textContent = 'Re-quiz →';
-    go.href = './' + info.page + (info.anchor ? ('#' + info.anchor) : '');
+    // js/quiz.js opens the concept's quiz and links back to this row; the section is where a reader lands without it.
+    go.href = './' + info.page + '?review=' + encodeURIComponent(info.id) + '&row=' + mode + '-' + i
+      + (info.anchor ? ('#' + info.anchor) : '');
     actions.appendChild(go);
     const skip = document.createElement('button');
     skip.className = 'rv-skip';
@@ -626,7 +633,35 @@
     });
   }
 
+  // Back from a quiz (?last=<concept>&row=<list>-<n>): say how that concept
+  // stands, and put the reader on its row, or on the row that has taken its
+  // place in the queue.
+  function arriveFromQuiz(){
+    const url = new URL(location.href), info = BY_ID.get(url.searchParams.get('last'));
+    const at = /^(due|upcoming)-(\d+)$/.exec(url.searchParams.get('row') || '');
+    url.searchParams.delete('last'); url.searchParams.delete('row');
+    history.replaceState(null, '', url);
+    if(!info) return;
+    const rec = getProgressEntries().find(r => r.id === info.id), sched = rec && schedule(rec, Date.now());
+    const note = document.createElement('li');
+    note.className = 'rv-last'; note.id = 'rv-last'; note.tabIndex = -1;
+    if(sched){
+      const days = sched.state === 'upcoming' ? Math.max(1, Math.round((sched.firstDueAt - Date.now()) / DAY_MS)) : 0;
+      note.textContent = info.title + (days ? ': next review in ' + days + (days === 1 ? ' day.' : ' days.') : ': still due.');
+    }
+    const list = $('#' + (at ? at[1] : 'due') + '-list'), rows = $$('.rv-row', list);
+    const row = rows.find(r => r.dataset.concept === info.id) || rows[Math.min(at ? +at[2] : 0, rows.length - 1)];
+    const target = row ? row.querySelector('.rv-go') : note;
+    if(note.textContent) row ? row.before(note) : list.append(note);
+    if(row) target.setAttribute('aria-describedby', 'rv-last');
+    (row || note).scrollIntoView({ block: 'center', behavior: 'instant' });
+    target.focus({ preventScroll: true });
+  }
+
   render();
+  arriveFromQuiz();
+  // Back to a page the browser kept as it was: the record may have changed since.
+  window.addEventListener('pageshow', e => { if(e.persisted) render(); });
 
   // -------------------------------------------------------------------
   // Sidetoc population is handled by the shared ./js/sidetoc.js include

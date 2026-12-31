@@ -1,94 +1,28 @@
 {
   "topic": "combinatorial-optimization",
   "title": "Combinatorial optimization — LP, max-flow, matching, and duality",
-  "hero": "<section class=\"hero\">\n  <h1>Combinatorial optimization</h1>\n  <p class=\"sub\">Linear programming, network flows, and matchings, glued together by <em>duality</em> — every $\\max$ over a discrete structure equals a $\\min$ over a dual one. From the simplex method walking vertices of a polytope to LP relaxation feeding constant-factor approximation algorithms, the subject turns \"find the best subset\" into geometry.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Combinatorial optimization</h1>\n  <p class=\"sub\">Find the best plan, the largest flow, the largest number of pairs. On this page we do not only find the best solution. We also find a short proof that nothing is better, and this proof is the solution of a second problem. At the end we see what to do when no such proof is known.</p>\n</section>",
   "sections": [
     {
       "id": "lp-simplex",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"lp-simplex\">\n<h2>1. Linear programming and the simplex method</h2>\n\n<p>A <strong>linear program</strong> in standard form asks</p>\n<p style=\"text-align:center\">$\\max\\; c^\\top x \\quad \\text{subject to}\\quad Ax \\le b,\\; x \\ge 0,$</p>\n<p>where $A\\in\\mathbb{R}^{m\\times n}$, $b\\in\\mathbb{R}^m$, $c\\in\\mathbb{R}^n$, and the inequalities are entrywise. The set $P=\\{x\\ge 0 : Ax\\le b\\}$ is a <strong>polyhedron</strong>: an intersection of finitely many closed half-spaces. When $P$ is bounded, it is a <strong>polytope</strong>.</p>\n\n<p>The first structural fact is the <em>fundamental theorem of LP</em>:</p>\n\n<div class=\"note\"><strong>Theorem.</strong> If the optimum is finite, it is attained at a <em>vertex</em> of $P$ — a point where $n$ linearly independent constraints meet with equality.</div>\n\n<p>Vertices are zero-dimensional faces; the linear objective $c^\\top x$, restricted to any bounded face, is again linear, so its maximum sits at a corner. This converts a continuous optimization to a <em>combinatorial search</em>: among the $\\binom{n+m}{n}$ basic feasible solutions (BFS), find the best one.</p>\n\n<p><strong>The simplex method</strong> (Dantzig, 1947) walks adjacent vertices in directions of strictly increasing objective. At each BFS we pick a non-basic variable with positive <em>reduced cost</em> ($c_j - c_B^\\top B^{-1} A_j > 0$) to enter the basis, then a ratio test picks the leaving variable so feasibility is preserved. The algorithm terminates either because no improving entry exists (optimality, via complementary slackness) or because the ratio test signals unboundedness.</p>\n\n<p>The Klee–Minty cube (1972) shows worst-case exponential pivots; the smoothed-analysis result of Spielman–Teng (2004) explains why simplex is empirically fast — random perturbations smooth the worst case to polynomial.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-lp-poly",
-            "title": "2D feasibility polytope",
-            "hint": "slide the constraint slope · watch the optimal vertex flip",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "lp-slope",
-                "label": "constraint $a_1 x_1 + a_2 x_2 \\le b$ — slope $a_1$",
-                "min": 0.5,
-                "max": 3,
-                "value": 1.2,
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "lp-slope-out",
-                "class": "pill",
-                "text": "a₁=1.2"
-              },
-              {
-                "type": "slider",
-                "id": "lp-obj",
-                "label": "objective slope ($c_2/c_1$)",
-                "min": 0.2,
-                "max": 3,
-                "value": 1,
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "lp-obj-out",
-                "class": "pill",
-                "text": "slope=1.0"
-              }
-            ],
-            "svg": {
-              "id": "lp-poly-svg",
-              "viewBox": "0 0 640 320",
-              "width": "100%",
-              "height": 320,
-              "ariaLabel": "LP feasibility polytope",
-              "title": "Feasibility polytope with rotating objective"
-            },
-            "readout": {
-              "id": "lp-poly-out"
-            },
-            "bodyScript": "\n<script>\n/* ====================== SECTION 1: LP feasibility polytope ====================== */\n(function(){\n  const svg = $('#lp-poly-svg'), out = $('#lp-poly-out');\n  const slopeIn = $('#lp-slope'), slopeOut = $('#lp-slope-out');\n  const objIn = $('#lp-obj'), objOut = $('#lp-obj-out');\n  const W=640, H=320;\n  /* Three fixed constraints + one tunable:\n     (A) x1 + (slope*) x2 <= 6   — tunable\n     (B) x1 <= 5\n     (C) x2 <= 4\n     x1>=0, x2>=0\n     We render the polytope vertices in screen coords and the objective indifference line.\n  */\n  function ptIntersect(a,b,c, A,B,C){\n    /* solve [[a,b],[A,B]] x = [c,C] */\n    const det = a*B - b*A;\n    if(Math.abs(det) < 1e-12) return null;\n    return [ (c*B - b*C)/det, (a*C - A*c)/det ];\n  }\n  function inFeasible(x,y,slope){\n    const eps=1e-7;\n    return x>=-eps && y>=-eps && x<=5+eps && y<=4+eps && x + slope*y <= 6+eps;\n  }\n  function draw(){\n    const slope = parseFloat(slopeIn.value);\n    const objSlope = parseFloat(objIn.value); /* c2/c1 — direction of objective gradient */\n    slopeOut.textContent = `a₁=${slope.toFixed(2)}`;\n    objOut.textContent = `slope=${objSlope.toFixed(2)}`;\n    /* Set c1=1, c2=objSlope (always >0). Objective is c1*x + c2*y. */\n    const c1=1, c2=objSlope;\n    /* Determine all polytope vertices by pairwise intersection then filter. */\n    const lines = [\n      [1,0,0],      /* x>=0 */\n      [0,1,0],      /* y>=0 */\n      [1,0,5],      /* x<=5 */\n      [0,1,4],      /* y<=4 */\n      [1,slope,6]   /* x + slope*y <= 6 */\n    ];\n    const verts = [];\n    for(let i=0;i<lines.length;i++) for(let j=i+1;j<lines.length;j++){\n      const p = ptIntersect(lines[i][0],lines[i][1],lines[i][2], lines[j][0],lines[j][1],lines[j][2]);\n      if(p && inFeasible(p[0],p[1],slope)) verts.push(p);\n    }\n    /* dedupe + sort CCW about centroid */\n    const dedup = [];\n    for(const v of verts){\n      if(!dedup.some(u=>Math.hypot(u[0]-v[0],u[1]-v[1])<1e-5)) dedup.push(v);\n    }\n    const cx = dedup.reduce((s,v)=>s+v[0],0)/dedup.length;\n    const cy = dedup.reduce((s,v)=>s+v[1],0)/dedup.length;\n    dedup.sort((u,v)=>Math.atan2(u[1]-cy,u[0]-cx)-Math.atan2(v[1]-cy,v[0]-cx));\n    /* find optimal vertex */\n    let best=null, bestv=-Infinity;\n    for(const v of dedup){\n      const val = c1*v[0] + c2*v[1];\n      if(val>bestv){ bestv=val; best=v; }\n    }\n    /* Map data to screen: x in [0,6] -> [60,560], y in [0,5] -> [280, 40] */\n    const sx = x => 60 + (x/6)*500;\n    const sy = y => 280 - (y/5)*240;\n    svg.innerHTML='';\n    /* axes */\n    const ax = SVG('g'); svg.appendChild(ax);\n    ax.appendChild(SVG('line',{x1:60,y1:280,x2:580,y2:280,stroke:'var(--mute)','stroke-width':1}));\n    ax.appendChild(SVG('line',{x1:60,y1:300,x2:60,y2:30,stroke:'var(--mute)','stroke-width':1}));\n    for(let i=0;i<=6;i++){\n      const t = SVG('text',{x:sx(i),y:298,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = i; ax.appendChild(t);\n    }\n    for(let i=0;i<=5;i++){\n      const t = SVG('text',{x:50,y:sy(i)+4,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent = i; ax.appendChild(t);\n    }\n    const xl = SVG('text',{x:sx(6)+10,y:285,'font-size':11,fill:'var(--mute)'}); xl.textContent='x₁'; ax.appendChild(xl);\n    const yl = SVG('text',{x:60,y:sy(5)-6,'text-anchor':'middle','font-size':11,fill:'var(--mute)'}); yl.textContent='x₂'; ax.appendChild(yl);\n    /* polytope fill */\n    if(dedup.length>=3){\n      const pts = dedup.map(v=>`${sx(v[0])},${sy(v[1])}`).join(' ');\n      svg.appendChild(SVG('polygon',{points:pts,fill:'color-mix(in srgb, var(--pink) 18%, transparent)',\n        stroke:'var(--pink)','stroke-width':1.5}));\n    }\n    /* objective indifference line through best vertex */\n    if(best){\n      /* line c1*x + c2*y = bestv -> y = (bestv - c1*x)/c2 */\n      const x0 = 0, x1 = 6;\n      const y0 = (bestv - c1*x0)/c2, y1 = (bestv - c1*x1)/c2;\n      svg.appendChild(SVG('line',{x1:sx(x0),y1:sy(y0),x2:sx(x1),y2:sy(y1),\n        stroke:'var(--yellow)','stroke-width':1.4,'stroke-dasharray':'5,4'}));\n    }\n    /* vertices */\n    for(const v of dedup){\n      const isBest = best && Math.hypot(v[0]-best[0],v[1]-best[1])<1e-5;\n      svg.appendChild(SVG('circle',{cx:sx(v[0]),cy:sy(v[1]),r:isBest?7:4.5,\n        fill:isBest?'var(--yellow)':'var(--pink)',stroke:'var(--ink)','stroke-width':isBest?1.5:1}));\n    }\n    /* legend */\n    const lg = SVG('g',{transform:'translate(410, 30)'});\n    const r1 = SVG('rect',{x:-4,y:-12,width:220,height:60,fill:'var(--panel2)',stroke:'var(--line)',rx:4});\n    lg.appendChild(r1);\n    const tt1 = SVG('text',{x:6,y:2,'font-size':11,fill:'var(--ink)'}); tt1.textContent = `optimum ≈ ${best ? bestv.toFixed(3) : '∞'}`;\n    lg.appendChild(tt1);\n    const tt2 = SVG('text',{x:6,y:18,'font-size':10,fill:'var(--mute)'}); tt2.textContent = `at vertex (${best?best[0].toFixed(2):'—'}, ${best?best[1].toFixed(2):'—'})`;\n    lg.appendChild(tt2);\n    const tt3 = SVG('text',{x:6,y:34,'font-size':10,fill:'var(--mute)'}); tt3.textContent = `c = (1, ${c2.toFixed(2)});  yellow = indifference line`;\n    lg.appendChild(tt3);\n    svg.appendChild(lg);\n    out.textContent = `Polytope has ${dedup.length} vertices; optimum c⊤x* = ${best ? bestv.toFixed(4) : 'unbounded'} at (x₁,x₂) ≈ (${best?best[0].toFixed(3):'—'}, ${best?best[1].toFixed(3):'—'}).`;\n  }\n  slopeIn.addEventListener('input', draw);\n  objIn.addEventListener('input', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-lp-poly"
+          "html": "<section id=\"lp-simplex\">\n<h2>1. The best point of a region</h2>\n<p>Two numbers $x_1,x_2\\ge0$ must satisfy $x_1+x_2\\le4$, $x_1\\le3$ and $x_2\\le3$. The points that are allowed form a region with five corners. We want to make the value $2x_1+x_2$ as large as possible. Where is the best point? And does the answer change if we want another value $c_1x_1+c_2x_2$?</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Drag the sliders: as you rotate the objective vector, the optimal vertex jumps from one corner to the next. The polytope is fixed; only the indifference line $c^\\top x = \\text{const}$ pivots, and the optimum is whichever corner it touches last as you sweep it across the feasible region.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "animated-svg-2d",
+          "slug": "optimum-planes",
           "params": {
-            "widgetId": "w-simplex-anim",
-            "svgId": "simplex-anim-svg",
-            "outputId": "simplex-anim-out",
-            "title": "The simplex walk: vertex to vertex toward the optimum",
-            "hint": "press play — the simplex method starts at a vertex of the feasible polytope and pivots along edges to an adjacent vertex that increases the objective cᵀx (violet = the cᵀx level line through the current vertex; green = the increasing direction), stopping when no neighbour improves — the LP optimum",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "steps": 3,
-            "durationMs": 3600,
-            "loop": true,
-            "outputInitial": "press ▶ to run the simplex pivots",
-            "bodyScript": "const V=[[1,0],[3,0],[4,2],[2.5,3.5],[0.5,2.5],[0,1]];\nconst adj=[[1,5],[0,2],[1,3],[2,4],[3,5],[4,0]];\nconst c=[1,1.2];\nfunction obj(i){return c[0]*V[i][0]+c[1]*V[i][1];}\nconst PATH=[0];(function(){var cur=0;while(true){var best=cur,bv=obj(cur);for(var n=0;n<adj[cur].length;n++){var nb=adj[cur][n];if(obj(nb)>bv+1e-9){bv=obj(nb);best=nb;}}if(best===cur)break;PATH.push(best);cur=best;}})();\nconst K=PATH.length-1;\nfunction px(x){return 140+x*82;}function py(y){return 325-y*82;}\nfunction frame(t){\n  while(G.firstChild)G.removeChild(G.firstChild);\n  var k=Math.round(t*K);\n  var pd='';for(var i=0;i<V.length;i++)pd+=(i?'L':'M')+px(V[i][0]).toFixed(1)+' '+py(V[i][1]).toFixed(1)+' ';pd+='Z';\n  G.appendChild(SVG('path',{d:pd,fill:'var(--cyan)','fill-opacity':0.10,stroke:'var(--mute)','stroke-width':1.5}));\n  for(var i=0;i<V.length;i++)G.appendChild(SVG('circle',{cx:px(V[i][0]),cy:py(V[i][1]),r:3,fill:'var(--mute)'}));\n  var sl=SVG('text',{x:px(V[0][0]),y:py(V[0][1])+18,'font-size':12,fill:'var(--mute)','text-anchor':'middle'});sl.textContent='start';G.appendChild(sl);\n  var cv=V[PATH[k]];\n  var dlx=-c[1],dly=c[0],s=1.1;\n  G.appendChild(SVG('line',{x1:px(cv[0]-dlx*s),y1:py(cv[1]-dly*s),x2:px(cv[0]+dlx*s),y2:py(cv[1]+dly*s),stroke:'var(--violet)','stroke-width':1.5,'stroke-dasharray':'5 4',opacity:0.85}));\n  var wd='';for(var i=0;i<=k;i++)wd+=(i?'L':'M')+px(V[PATH[i]][0]).toFixed(1)+' '+py(V[PATH[i]][1]).toFixed(1)+' ';\n  if(k>0)G.appendChild(SVG('path',{d:wd,fill:'none',stroke:'var(--yellow)','stroke-width':3,'stroke-linejoin':'round'}));\n  for(var i=0;i<=k;i++)G.appendChild(SVG('circle',{cx:px(V[PATH[i]][0]),cy:py(V[PATH[i]][1]),r:5,fill:'var(--yellow)'}));\n  G.appendChild(SVG('circle',{cx:px(cv[0]),cy:py(cv[1]),r:7,fill:'var(--cyan)',stroke:'var(--bg)','stroke-width':1.5}));\n  if(k===K){var ol=SVG('text',{x:px(cv[0])+12,y:py(cv[1])-8,'font-size':13,fill:'var(--cyan)','font-weight':600});ol.textContent='\\u2713 optimum';G.appendChild(ol);}\n  var bx=0.15,by=2.7;\n  G.appendChild(SVG('line',{x1:px(bx),y1:py(by),x2:px(bx+c[0]*0.5),y2:py(by+c[1]*0.5),stroke:'var(--green)','stroke-width':2.5}));\n  var al=SVG('text',{x:px(bx+c[0]*0.5)+6,y:py(by+c[1]*0.5),'font-size':13,fill:'var(--green)'});al.textContent='max c\\u1d40x';G.appendChild(al);\n  var optimal=(k===K);\n  out.innerHTML='pivot '+k+' / '+K+' &nbsp;\\u00b7&nbsp; vertex ('+cv[0]+', '+cv[1]+') &nbsp;\\u00b7&nbsp; c\\u1d40x = '+obj(PATH[k]).toFixed(2)+' &nbsp;\\u00b7&nbsp; '+(optimal?'optimal \\u2014 no adjacent vertex improves c\\u1d40x':'climbing to a better adjacent vertex');\n}"
+            "widgetId": "w-co-corner",
+            "title": "The best point",
+            "hint": "choose the direction $c$ and drag the point $x$",
+            "figure": "corner",
+            "controls": "<div class=\"row\"><label for=\"co-1\">$c_1$</label><input id=\"co-1\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"2\" aria-label=\"The first number of the direction c\"><span id=\"co-1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"co-2\">$c_2$</label><input id=\"co-2\" type=\"range\" min=\"-2\" max=\"2\" step=\"1\" value=\"1\" aria-label=\"The second number of the direction c\"><span id=\"co-2-v\" class=\"small\"></span></div>"
           }
         },
         {
@@ -96,8 +30,17 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-simplex-anim"
+          "type": "raw",
+          "html": "<p>All points with the same value lie on a line at a right angle to $c$. We push this line in the direction $c$ until it is about to leave the region. The last points that it touches are the best ones.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>linear program</strong> asks for the largest value of $c\\cdot x=c_1x_1+\\dots+c_nx_n$ over all $x\\in\\mathbb R^n$ with\n<p style=\"text-align:center\">$\\displaystyle Ax\\le b,\\qquad x\\ge0.$</p>\nHere $A$ is a matrix with $m$ rows, and the inequalities hold in every coordinate. An allowed point with the largest value is called <strong>optimal</strong>.</div>\n<p>The set $P$ of all allowed points is a <strong>polyhedron</strong>. A <strong>corner</strong> of $P$ is a point of $P$ that is not the middle of a segment in $P$ (of positive length).</p>\n<div class=\"ok\"><strong>Theorem.</strong> If a linear program has an optimal point, then some corner of $P$ is optimal.</div>\n<p><strong>Proof.</strong> There are $m+n$ inequalities. Take an optimal point $x$ for which as many of them as possible are equalities. Suppose that $x$ is not a corner. Then $x+d$ and $x-d$ are in $P$ for some $d\\ne0$. Neither is better than $x$, so $c\\cdot d=0$. If an inequality is an equality at $x$, then it holds at $x+d$ and at $x-d$ only if it stays an equality on the whole line through both points. Now we walk from $x$ along this line. The line leaves $P$ in one direction, because $x\\ge0$ holds in $P$. At the last point in $P$ a new inequality has become an equality, and the value is still optimal. This contradicts the choice of $x$. $\\square$</p>\n<p>At a corner at least $n$ of the $m+n$ inequalities are equalities. So there are only finitely many corners, and the problem is one about a finite set. But the finite set can be huge. A cube in $\\mathbb R^{100}$ has $2^{100}$ corners.</p>\n<h3>Walking from corner to corner</h3>\n<p>The <strong>simplex method</strong> (Dantzig, 1947) starts at a corner. If an edge of $P$ leads from there to larger values, the method follows it to its other end, which is the next corner. It stops if no edge goes up. If an edge goes up for ever, there is no largest value.</p>\n<p>Why is the corner at which it stops optimal? Near a corner every point of $P$ is the corner plus a sum of steps along its edges. If no edge goes up, then no point nearby is better. And if a point far away were better, all points on the segment to it would be better too, also those nearby.</p>\n<p>Several inequalities more than necessary can meet in one corner. Then the method may stay there for some steps, and a careful rule is needed so that it does not go round for ever. In practice the method is very fast. But Klee and Minty found examples in 1972 for which the usual rule of that time visits all $2^n$ corners of a deformed cube. Spielman and Teng showed that small random changes of the numbers make such bad cases disappear on average. Other methods need only polynomial time for every linear program, for example the ellipsoid method of section 6.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "lp-simplex",
+          "html": "<div class=\"quiz\" data-concept=\"lp-simplex\"></div>"
         },
         {
           "type": "raw",
@@ -109,16 +52,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#ip-tu\">Combinatorial optimization</a> · Integer programming and total unimodularity</div>\n    <div><a href=\"./combinatorial-optimization.html#duality\">Combinatorial optimization</a> · LP duality and min-max theorems</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "quiz",
-          "concept": "lp-simplex",
-          "html": "<div class=\"quiz\" data-concept=\"lp-simplex\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#duality\">Combinatorial optimization</a> · Duality of linear programs</div>\n    <div><a href=\"./combinatorial-optimization.html#ip-tu\">Combinatorial optimization</a> · Integer programs and whole corners</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -127,101 +73,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"duality\">\n<h2>2. LP duality and min-max theorems</h2>\n\n<p>To every primal LP $\\max\\; c^\\top x : Ax \\le b,\\; x\\ge 0$ there is a <strong>dual</strong></p>\n<p style=\"text-align:center\">$\\min\\; b^\\top y \\quad \\text{s.t.}\\quad A^\\top y \\ge c,\\; y \\ge 0.$</p>\n\n<p><strong>Weak duality</strong> is one line: if $x$ is primal-feasible and $y$ dual-feasible, then $c^\\top x \\le (A^\\top y)^\\top x = y^\\top A x \\le y^\\top b$. So every dual feasible $y$ certifies an upper bound, and every primal $x$ a lower bound, with no gap larger than $b^\\top y - c^\\top x$.</p>\n\n<p><strong>Strong duality</strong> (von Neumann, 1947) says the gap closes whenever either LP has a finite optimum: $\\max c^\\top x = \\min b^\\top y$. The optimal values match. This is special to <em>linear</em> constraints; convex programs can have a positive duality gap in general.</p>\n\n<p>The combinatorial face of LP duality is a small zoo of <em>min–max theorems</em>:</p>\n\n<table class=\"plain\">\n<thead><tr><th>primal max</th><th>=</th><th>dual min</th><th>name</th></tr></thead>\n<tbody>\n<tr><td>max matching in bipartite $G$</td><td>$=$</td><td>min vertex cover</td><td>König–Egerváry</td></tr>\n<tr><td>max $s$–$t$ flow</td><td>$=$</td><td>min $s$–$t$ cut</td><td>Ford–Fulkerson / Menger</td></tr>\n<tr><td>max payoff (row player)</td><td>$=$</td><td>min payoff (col player)</td><td>von Neumann minimax</td></tr>\n<tr><td>max edge-disjoint $s$–$t$ paths</td><td>$=$</td><td>min edge $s$–$t$ separator</td><td>Menger (edge form)</td></tr>\n</tbody>\n</table>\n\n<p>Each row is LP duality applied to a $\\{0,1\\}$-relaxation whose constraint matrix is <em>totally unimodular</em>, so the LP optimum is automatically integral (next section).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-duality",
-            "title": "Weak &amp; strong duality",
-            "hint": "pick a feasible $x$ and $y$ · check the sandwich",
-            "controls": [
-              {
-                "type": "slider",
-                "id": "dual-x1",
-                "label": "primal $x_1$",
-                "min": 0,
-                "max": 4,
-                "value": 2,
-                "step": 0.1
-              },
-              {
-                "type": "span",
-                "id": "dual-x1-out",
-                "class": "pill",
-                "text": "x₁=2"
-              },
-              {
-                "type": "slider",
-                "id": "dual-x2",
-                "label": "primal $x_2$",
-                "min": 0,
-                "max": 4,
-                "value": 1,
-                "step": 0.1,
-                "labelAttrs": " style=\"margin-left:.6rem\""
-              },
-              {
-                "type": "span",
-                "id": "dual-x2-out",
-                "class": "pill",
-                "text": "x₂=1"
-              },
-              {
-                "type": "slider",
-                "id": "dual-y1",
-                "label": "dual $y_1$",
-                "min": 0,
-                "max": 3,
-                "value": 1,
-                "step": 0.05
-              },
-              {
-                "type": "span",
-                "id": "dual-y1-out",
-                "class": "pill",
-                "text": "y₁=1"
-              },
-              {
-                "type": "slider",
-                "id": "dual-y2",
-                "label": "dual $y_2$",
-                "min": 0,
-                "max": 3,
-                "value": 0.5,
-                "step": 0.05,
-                "labelAttrs": " style=\"margin-left:.6rem\""
-              },
-              {
-                "type": "span",
-                "id": "dual-y2-out",
-                "class": "pill",
-                "text": "y₂=0.5"
-              }
-            ],
-            "svg": {
-              "id": "dual-svg",
-              "viewBox": "0 0 640 200",
-              "width": "100%",
-              "height": 200,
-              "ariaLabel": "weak-duality sandwich",
-              "title": "Primal–dual bound sandwich"
-            },
-            "readout": {
-              "id": "dual-out"
-            },
-            "bodyScript": "\n<script>\n/* ====================== SECTION 2: weak / strong duality ====================== */\n(function(){\n  const svg = $('#dual-svg'), out = $('#dual-out');\n  /* toy LP:\n     primal: max  4 x1 + 3 x2  s.t.  2 x1 +    x2 <= 8  (y1)\n                                       x1 + 2 x2 <= 7   (y2)\n                                       x1, x2 >= 0\n     dual:   min  8 y1 + 7 y2  s.t.  2 y1 +    y2 >= 4\n                                       y1 + 2 y2 >= 3\n                                       y1, y2 >= 0\n     optimum: x* = (3,2), y* = (5/3, 2/3), value 18. */\n  const C=[4,3], B=[8,7];\n  const A=[[2,1],[1,2]];\n  const x1in=$('#dual-x1'), x2in=$('#dual-x2'), y1in=$('#dual-y1'), y2in=$('#dual-y2');\n  const x1o=$('#dual-x1-out'), x2o=$('#dual-x2-out'), y1o=$('#dual-y1-out'), y2o=$('#dual-y2-out');\n  function draw(){\n    const x = [parseFloat(x1in.value), parseFloat(x2in.value)];\n    const y = [parseFloat(y1in.value), parseFloat(y2in.value)];\n    x1o.textContent = `x₁=${x[0].toFixed(2)}`;\n    x2o.textContent = `x₂=${x[1].toFixed(2)}`;\n    y1o.textContent = `y₁=${y[0].toFixed(2)}`;\n    y2o.textContent = `y₂=${y[1].toFixed(2)}`;\n    /* primal feasibility */\n    const pf1 = A[0][0]*x[0]+A[0][1]*x[1] <= B[0] + 1e-9;\n    const pf2 = A[1][0]*x[0]+A[1][1]*x[1] <= B[1] + 1e-9;\n    const pfeas = pf1 && pf2 && x[0]>=-1e-9 && x[1]>=-1e-9;\n    /* dual feasibility */\n    const df1 = A[0][0]*y[0]+A[1][0]*y[1] >= C[0] - 1e-9;\n    const df2 = A[0][1]*y[0]+A[1][1]*y[1] >= C[1] - 1e-9;\n    const dfeas = df1 && df2 && y[0]>=-1e-9 && y[1]>=-1e-9;\n    const cx = C[0]*x[0]+C[1]*x[1];\n    const by = B[0]*y[0]+B[1]*y[1];\n    const optimum = 18;\n    /* draw a horizontal sandwich: scale to width */\n    svg.innerHTML='';\n    const xLeft = 40, xRight = 600;\n    const sx = v => xLeft + (v/30)*(xRight-xLeft);\n    /* axis */\n    svg.appendChild(SVG('line',{x1:xLeft,y1:140,x2:xRight,y2:140,stroke:'var(--mute)','stroke-width':1}));\n    for(let v=0;v<=30;v+=5){\n      svg.appendChild(SVG('line',{x1:sx(v),y1:138,x2:sx(v),y2:144,stroke:'var(--mute)','stroke-width':1}));\n      const t = SVG('text',{x:sx(v),y:156,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent=v; svg.appendChild(t);\n    }\n    /* optimum marker */\n    svg.appendChild(SVG('line',{x1:sx(optimum),y1:60,x2:sx(optimum),y2:120,stroke:'var(--yellow)','stroke-width':1.2,'stroke-dasharray':'4,3'}));\n    const ol = SVG('text',{x:sx(optimum),y:56,'text-anchor':'middle','font-size':11,fill:'var(--yellow)'}); ol.textContent='optimum 18'; svg.appendChild(ol);\n    /* c⊤x bar */\n    const colP = pfeas ? 'var(--green)' : 'var(--mute)';\n    svg.appendChild(SVG('rect',{x:xLeft,y:90,width:sx(cx)-xLeft,height:18,fill:colP,opacity:0.7}));\n    const tlP = SVG('text',{x:xLeft,y:84,'font-size':11,fill:'var(--ink)'});\n    tlP.textContent = `c⊤x = ${cx.toFixed(2)} ${pfeas?'(feasible)':'(INFEAS)'}`; svg.appendChild(tlP);\n    /* b⊤y bar */\n    const colD = dfeas ? 'var(--pink)' : 'var(--mute)';\n    svg.appendChild(SVG('rect',{x:xLeft,y:170,width:sx(by)-xLeft,height:18,fill:colD,opacity:0.7}));\n    const tlD = SVG('text',{x:xLeft,y:186,'font-size':11,fill:'var(--ink)','dominant-baseline':'hanging'});\n    tlD.textContent = `b⊤y = ${by.toFixed(2)} ${dfeas?'(feasible)':'(INFEAS)'}`; svg.appendChild(tlD);\n    /* sandwich annotation */\n    const tk = SVG('text',{x:sx(15),y:130,'font-size':10,fill:'var(--mute)','text-anchor':'middle'});\n    if(pfeas && dfeas){\n      tk.textContent = `weak duality: ${cx.toFixed(2)} ≤ ${by.toFixed(2)} = b⊤y`;\n    } else {\n      tk.textContent = 'set both feasible to see the sandwich';\n    }\n    svg.appendChild(tk);\n    let msg = '';\n    if(pfeas && dfeas){\n      const gap = by - cx;\n      msg = `Weak duality holds: c⊤x = ${cx.toFixed(2)} ≤ ${by.toFixed(2)} = b⊤y (gap ${gap.toFixed(2)}). `;\n      if(Math.abs(gap)<0.01) msg += 'Zero gap — you found an optimal pair (strong duality).';\n      else msg += `Both sandwich the true optimum 18: ${cx.toFixed(2)} ≤ 18 ≤ ${by.toFixed(2)}.`;\n    } else {\n      msg = pfeas ? 'Dual infeasible — no upper bound certified yet.' : (dfeas ? 'Primal infeasible — no lower bound from this x.' : 'Neither feasible.');\n    }\n    out.textContent = msg;\n  }\n  [x1in,x2in,y1in,y2in].forEach(el=>el.addEventListener('input',draw));\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-duality"
+          "html": "<section id=\"duality\">\n<h2>2. Prices that prove a bound</h2>\n<p>A workshop has $4$ planks of wood and $6$ hours of work. The first product needs $1$ plank and $2$ hours and brings $3$ coins. The second one needs $1$ plank and $1$ hour and brings $2$ coins. The workshop makes the amounts $x_1$ and $x_2$ and wants</p>\n<p style=\"text-align:center\">$\\displaystyle 3x_1+2x_2\\to\\max,\\qquad x_1+x_2\\le4,\\quad2x_1+x_2\\le6,\\quad x\\ge0.$</p>\n<p>Somebody claims that no plan brings more than $12$ coins. How can one prove this without trying all plans? Put a price $y_1$ on a plank and $y_2$ on an hour. The prices are <em>high enough</em> if the supplies for each product cost at least what the product brings: $y_1+2y_2\\ge3$ and $y_1+y_2\\ge2$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Pick any feasible primal $x$ and any feasible dual $y$ in the toy LP shown. The bar chart shows $c^\\top x \\le b^\\top y$ at all times (weak duality); the optimum sits at $c^\\top x^* = b^\\top y^*$ (strong duality), reached when complementary slackness holds: $x_j(c_j - (A^\\top y)_j) = 0$ and $y_i(b_i - (Ax)_i)=0$ for every $i,j$.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "optimum-planes",
+          "params": {
+            "widgetId": "w-co-prices",
+            "title": "A plan and prices",
+            "hint": "drag the plan $x$ and the prices $y$",
+            "figure": "prices"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> The <strong>dual</strong> of the program $\\max c\\cdot x$, $Ax\\le b$, $x\\ge0$ is the program\n<p style=\"text-align:center\">$\\displaystyle \\min\\;b\\cdot y,\\qquad A^{\\mathsf T}y\\ge c,\\quad y\\ge0.$</p></div>\n<div class=\"ok\"><strong>Theorem</strong> (weak duality)<strong>.</strong> If $x$ is allowed in the first program and $y$ in the dual one, then $c\\cdot x\\le b\\cdot y$.</div>\n<p><strong>Proof.</strong> Because $x\\ge0$ and $c\\le A^{\\mathsf T}y$, we have $c\\cdot x\\le(A^{\\mathsf T}y)\\cdot x=y\\cdot(Ax)$. Because $y\\ge0$ and $Ax\\le b$, this is at most $y\\cdot b$. $\\square$</p>\n<p>So each allowed $y$ is a <strong>certificate</strong>: a short proof that no $x$ is better than $b\\cdot y$. If we find $x$ and $y$ with $c\\cdot x=b\\cdot y$, then both are optimal, and everybody can check this in one line. In the example these are $x=(2,2)$ and $y=(1,1)$. The surprising fact is that such a pair always exists.</p>\n<div class=\"ok\"><strong>Theorem</strong> (strong duality)<strong>.</strong> If one of the two programs has an optimal point, then so has the other one, and the largest value of $c\\cdot x$ equals the smallest value of $b\\cdot y$.</div>\n<p>One can read the optimal prices from the last corner of the simplex method. Another proof separates two convex sets by a plane. The page on <a href=\"./convex-optimization.html#lagrangian-duality\">convex optimization</a> has duality for more general problems.</p>\n<div class=\"ok\"><strong>Corollary.</strong> Let $x$ and $y$ be allowed. Both are optimal exactly if\n<ul>\n<li>$y_i=0$ for each supply $i$ that is not used up, $(Ax)_i\\lt b_i$, and</li>\n<li>$x_j=0$ for each product $j$ whose supplies cost more than it brings, $(A^{\\mathsf T}y)_j\\gt c_j$.</li>\n</ul></div>\n<p><strong>Proof.</strong> By strong duality, both are optimal exactly if $c\\cdot x=b\\cdot y$. So both inequalities in the proof of weak duality must be equalities. They are sums of the terms $x_j\\bigl((A^{\\mathsf T}y)_j-c_j\\bigr)\\ge0$ and $y_i\\bigl(b_i-(Ax)_i\\bigr)\\ge0$, and such a sum is $0$ exactly if each term is $0$. $\\square$</p>\n<p>The price $y_i$ also says what one more unit of the supply $i$ is worth. If the dual program has only one optimal point, then a small change $\\delta$ of $b_i$ changes the best income by $y_i\\delta$. This holds because the same corner of the dual stays the best one.</p>\n<p>In the next sections we meet such pairs again and again: a largest number of one kind equals a smallest number of another kind. For <a href=\"./game-theory.html#minimax\">games</a> the same theorem gives the value of a game.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -230,11 +108,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#flows\">Combinatorial optimization</a> · Network flows: max-flow / min-cut</div>\n    <div><a href=\"./convex-optimization.html#lagrangian-duality\">Convex optimization</a> · Lagrangian duality and the KKT system</div>\n    <div><a href=\"./game-theory.html#minimax\">Game theory</a> · Zero-sum games &amp; the minimax theorem</div>\n    <div><a href=\"./optimal-transport.html#duality\">Optimal transport</a> · Kantorovich duality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#flows\">Combinatorial optimization</a> · Largest flow and smallest cut</div>\n    <div><a href=\"./convex-optimization.html#lagrangian-duality\">Convex optimization</a> · Lagrangian duality and the KKT system</div>\n    <div><a href=\"./game-theory.html#minimax\">Game theory</a> · Zero-sum games &amp; the minimax theorem</div>\n    <div><a href=\"./optimal-transport.html#duality\">Optimal transport</a> · Kantorovich duality</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -243,49 +129,21 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"flows\">\n<h2>3. Network flows: max-flow / min-cut</h2>\n\n<p>Fix a directed graph $G=(V,E)$ with non-negative capacities $c:E\\to\\mathbb{R}_{\\ge 0}$, a source $s\\in V$, and a sink $t\\in V$. A <strong>flow</strong> is $f:E\\to\\mathbb{R}_{\\ge 0}$ obeying</p>\n<ul>\n  <li><em>capacity:</em> $0 \\le f(e) \\le c(e)$ for every edge $e$;</li>\n  <li><em>conservation:</em> at every vertex $v\\notin\\{s,t\\}$, total flow in equals total flow out.</li>\n</ul>\n<p>The <strong>value</strong> $|f|$ is the net flow out of $s$ (equivalently, into $t$).</p>\n\n<p>An <strong>$s$–$t$ cut</strong> is a partition $V = S\\cup T$ with $s\\in S$, $t\\in T$; its <strong>capacity</strong> is the sum of $c(e)$ over edges from $S$ to $T$. Trivially, every flow value is bounded by every cut capacity.</p>\n\n<div class=\"note\"><strong>Max-flow / min-cut theorem (Ford–Fulkerson, 1956).</strong> $\\max_f |f| = \\min_{S,T} \\operatorname{cap}(S,T)$.</div>\n\n<p>This is LP duality in disguise: the LP $\\max\\sum_{e\\,\\text{out of}\\,s} f(e)$ subject to capacities and conservation has the cut-LP as its dual, and the constraint matrix (incidence + capacity) is totally unimodular, so the optimum is integral when capacities are integers.</p>\n\n<p>The algorithmic side is the <strong>augmenting-path</strong> idea. Define the <em>residual graph</em> $G_f$: for each edge $e=(u,v)$ with $f(e)&lt;c(e)$, add a forward residual edge of capacity $c(e)-f(e)$; for each edge with $f(e)>0$, add a backward residual edge of capacity $f(e)$. An augmenting path is any $s$–$t$ path in $G_f$; pushing flow equal to its bottleneck capacity along the path strictly improves $|f|$. When no augmenting path exists, the reachable vertices from $s$ in $G_f$ define a min cut, and we are done.</p>\n\n<p>Choosing augmenting paths via BFS (shortest-edge-count) gives the <strong>Edmonds–Karp algorithm</strong>, whose $O(|V||E|^2)$ bound is the first proof that max-flow is strongly polynomial.</p>\n\n"
+          "html": "<section id=\"flows\">\n<h2>3. How much can flow through a network?</h2>\n<p>Water flows from $s$ to $t$ through the pipes in the figure. Each arrow shows how much flows now and how much it can carry. At $a$ and $b$ nothing is lost: what comes in goes out. The flow is $3$. All three paths along the arrows, $s,a,t$ and $s,b,t$ and $s,a,b,t$, have a full arrow. Is $3$ the largest possible flow?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "optimum-planes",
           "params": {
-            "widgetId": "w-flow",
-            "title": "Max-flow / min-cut",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "flow-svg",
-                "viewBox": "0 0 640 280",
-                "width": "100%",
-                "height": 280,
-                "ariaLabel": "max-flow / min-cut grid network",
-                "titleText": "Augmenting paths on a small directed network"
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "flow-reset",
-                    "label": "reset flow"
-                  },
-                  {
-                    "id": "flow-auto",
-                    "label": "find augmenting path"
-                  },
-                  {
-                    "id": "flow-mincut",
-                    "label": "show min cut"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "flow-out"
-              }
-            ],
-            "hint": "click an edge to augment along an $s$–$t$ path through it · see flow and cut update",
-            "bodyScript": "  const svg = $('#flow-svg'), out = $('#flow-out');\n  const btnReset = $('#flow-reset'), btnAuto = $('#flow-auto'), btnMin = $('#flow-mincut');\n  /* small grid network: s, a, b, c, d, t.\n     Edges with capacities (we'll display as flow/cap and tick after augmentation): */\n  const V = ['s','a','b','c','d','t'];\n  const POS = { s:[60,140], a:[200,60], b:[200,220], c:[400,60], d:[400,220], t:[560,140] };\n  let E = [\n    {u:'s', v:'a', cap:4, flow:0},\n    {u:'s', v:'b', cap:5, flow:0},\n    {u:'a', v:'c', cap:3, flow:0},\n    {u:'a', v:'b', cap:2, flow:0},\n    {u:'b', v:'d', cap:4, flow:0},\n    {u:'c', v:'t', cap:5, flow:0},\n    {u:'c', v:'d', cap:2, flow:0},\n    {u:'d', v:'t', cap:3, flow:0},\n  ];\n  let showCut = false;\n  function reset(){\n    for(const e of E) e.flow=0;\n    showCut=false;\n    draw();\n  }\n  function residualBFS(){\n    const adj = {}; for(const u of V) adj[u]=[];\n    for(const e of E){\n      if(e.flow < e.cap) adj[e.u].push({to:e.v, e, dir:1, slack:e.cap-e.flow});\n      if(e.flow > 0)     adj[e.v].push({to:e.u, e, dir:-1, slack:e.flow});\n    }\n    const prev = {s:null}; const Q=['s'];\n    while(Q.length){\n      const u=Q.shift();\n      if(u==='t') break;\n      for(const {to,e,dir,slack} of adj[u]){\n        if(prev[to]===undefined){ prev[to]={u,e,dir,slack}; Q.push(to); }\n      }\n    }\n    if(prev.t===undefined) return null;\n    /* trace path */\n    const path = [];\n    let cur='t';\n    while(cur!=='s'){\n      const p = prev[cur];\n      path.push({...p, v:cur});\n      cur = p.u;\n    }\n    path.reverse();\n    const bottleneck = Math.min(...path.map(p=>p.slack));\n    return {path, bottleneck};\n  }\n  function augment(){\n    const r = residualBFS();\n    if(!r){ out.textContent = `No augmenting path. Max flow = ${flowVal()}.  Click \"show min cut\" for the witness.`; return; }\n    for(const p of r.path){\n      p.e.flow += p.dir<0 ? -r.bottleneck : r.bottleneck;\n    }\n    showCut=false;\n    draw();\n    out.textContent = `Augmented along s → ${r.path.map(p=>p.v).join(' → ')} by ${r.bottleneck}. |f| = ${flowVal()}.`;\n  }\n  function flowVal(){ let s=0; for(const e of E) if(e.u==='s') s += e.flow; return s; }\n  function minCut(){\n    /* Max-flow / min-cut only certifies optimality after augmentations are exhausted.\n       Auto-run to completion (silently, no per-step UI churn) so the cut we report really is minimum. */\n    let autoSteps = 0;\n    while(true){\n      const r = residualBFS();\n      if(!r) break;\n      for(const p of r.path){\n        p.e.flow += p.dir<0 ? -r.bottleneck : r.bottleneck;\n      }\n      autoSteps++;\n      if(autoSteps > 1000){ out.textContent = 'Auto-augment safety cap (1000 steps) hit before the residual was exhausted; the cut below is NOT certified minimum. Please file a bug.'; return; }\n    }\n    /* reachable set in residual from s */\n    const adj = {}; for(const u of V) adj[u]=[];\n    for(const e of E){\n      if(e.flow < e.cap) adj[e.u].push(e.v);\n      if(e.flow > 0)     adj[e.v].push(e.u);\n    }\n    const seen = new Set(['s']); const Q=['s'];\n    while(Q.length){ const u=Q.shift(); for(const v of adj[u]) if(!seen.has(v)){ seen.add(v); Q.push(v); } }\n    const S = [...seen], T = V.filter(u=>!seen.has(u));\n    const cutEdges = E.filter(e=>seen.has(e.u) && !seen.has(e.v));\n    showCut={S,T,cutEdges};\n    draw();\n    const prefix = autoSteps > 0 ? `Auto-augmented ${autoSteps} path${autoSteps===1?'':'s'} to optimality. ` : '';\n    out.textContent = `${prefix}Min cut: S = {${S.join(', ')}}, T = {${T.join(', ')}}. Capacity = ${cutEdges.reduce((s,e)=>s+e.cap,0)} = |f| = ${flowVal()}.`;\n  }\n  function draw(){\n    svg.innerHTML='';\n    /* edges */\n    for(const e of E){\n      const [x1,y1]=POS[e.u], [x2,y2]=POS[e.v];\n      const isCutEdge = showCut && showCut.cutEdges && showCut.cutEdges.includes(e);\n      const stroke = isCutEdge ? 'var(--pink)' : (e.flow>0 ? 'var(--cyan)' : 'var(--mute)');\n      const sw = isCutEdge ? 3 : (e.flow>0 ? 2 : 1.2);\n      svg.appendChild(SVG('line',{x1,y1,x2,y2,stroke,'stroke-width':sw,'data-edge':`${e.u}-${e.v}`,style:'cursor:pointer'}));\n      /* label at midpoint */\n      const mx=(x1+x2)/2, my=(y1+y2)/2;\n      const lbl = SVG('text',{x:mx,y:my-6,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n      lbl.textContent = `${e.flow}/${e.cap}`;\n      svg.appendChild(lbl);\n    }\n    /* nodes */\n    for(const v of V){\n      const [x,y] = POS[v];\n      const inS = showCut && showCut.S && showCut.S.includes(v);\n      const inT = showCut && showCut.T && showCut.T.includes(v);\n      const fill = inS ? 'color-mix(in srgb, var(--cyan) 35%, var(--panel2))' :\n                   inT ? 'color-mix(in srgb, var(--pink) 35%, var(--panel2))' : 'var(--panel2)';\n      const stroke = (v==='s' || v==='t') ? 'var(--yellow)' : 'var(--ink)';\n      svg.appendChild(SVG('circle',{cx:x,cy:y,r:18,fill,stroke,'stroke-width':1.5}));\n      const t = SVG('text',{x,y:y+5,'text-anchor':'middle','font-size':14,fill:'var(--ink)','font-weight':600});\n      t.textContent = v; svg.appendChild(t);\n    }\n    if(!out.textContent) out.textContent = `|f| = ${flowVal()}. Click \"find augmenting path\" to push flow along one BFS path.`;\n  }\n  svg.addEventListener('click', ev=>{\n    const tgt = ev.target;\n    if(tgt && tgt.getAttribute && tgt.getAttribute('data-edge')){\n      /* augment along path through this edge (best effort: just call augment) */\n      augment();\n    }\n  });\n  btnReset.addEventListener('click', ()=>{ reset(); out.textContent = 'Flow reset to zero.'; });\n  btnAuto.addEventListener('click', augment);\n  btnMin.addEventListener('click', minCut);\n  reset();",
-            "sectionComment": "====================== SECTION 3: max-flow / min-cut ======================"
+            "widgetId": "w-co-flow",
+            "title": "A flow and a cut",
+            "hint": "send one unit along a path, or tap $a$ and $b$",
+            "figure": "flow",
+            "controls": "<div class=\"row\" id=\"fl-p\" role=\"group\" aria-label=\"One more unit along a path\"><span class=\"small\">send 1:</span><button type=\"button\" data-v=\"sat\">$s,a,t$</button><button type=\"button\" data-v=\"sbt\">$s,b,t$</button><button type=\"button\" data-v=\"sabt\">$s,a,b,t$</button><button type=\"button\" data-v=\"sbat\">$s,b,a,t$</button><button type=\"button\" data-v=\"none\">empty</button></div>"
           }
         },
         {
@@ -293,93 +151,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-flow"
+          "type": "raw",
+          "html": "<p>Let $G$ be a directed graph with vertices $s$ and $t$ and a capacity $c(e)\\ge0$ for each edge $e$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A <strong>flow</strong> gives each edge a number $f(e)$ with $0\\le f(e)\\le c(e)$ such that at each vertex other than $s$ and $t$ the flow in equals the flow out. Its <strong>value</strong> is the flow out of $s$ minus the flow into $s$.<br>\nA <strong>cut</strong> is a set $S$ of vertices with $s\\in S$ and $t\\notin S$. Its <strong>capacity</strong> is the sum of $c(e)$ over all edges that lead from $S$ to a vertex outside.</div>\n<p>The value of a flow is never larger than the capacity of a cut. Indeed, we add the balance over all vertices of $S$. The value is the flow on the edges out of $S$ minus the flow on the edges into $S$, and this is at most the capacity.</p>\n<p>How can we improve a flow? We look for a path from $s$ to $t$ on which each step either follows an edge with $f(e)\\lt c(e)$, or goes against an edge with $f(e)\\gt0$. This is an <strong>augmenting path</strong>. Along it we add a small number to the edges that we follow and take it away from the edges that we go against. All vertices stay balanced, and the value grows.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Ford and Fulkerson, 1956)<strong>.</strong> The largest value of a flow equals the smallest capacity of a cut. If all capacities are whole numbers, there is a largest flow with whole numbers on all edges.</div>\n<p><strong>Proof.</strong> A largest flow $f$ exists, because the flows form a closed and bounded set. It has no augmenting path. Let $S$ be the set of all vertices that we can reach from $s$ by steps of the kind above. Then $t\\notin S$, so $S$ is a cut. Every edge out of $S$ is full, for otherwise we could reach its end. Every edge into $S$ is empty, for otherwise we could go against it. So the value of $f$ is exactly the capacity of $S$.</p>\n<p>If the capacities are whole numbers, we start with the empty flow and use augmenting paths, one after another. Each step can add a whole number, at least $1$. The value is bounded, so after finitely many steps no augmenting path is left. As we just saw, the flow is then a largest one. $\\square$</p>\n<p>The proof is also an algorithm, and at the end it gives the certificate $S$. With a bad choice of the paths it can be slow. If we always take a path with the fewest edges, then at most a constant times $|V||E|$ paths are needed (Edmonds and Karp). Together this takes a time of order $|V||E|^2$.</p>\n<p>With all capacities $1$ we get a theorem on graphs: the largest number of paths from $s$ to $t$ without a common edge equals the smallest number of edges whose removal separates $t$ from $s$. This is a form of the theorem of <strong>Menger</strong>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The widget shows a small grid network with $s$ at the left and $t$ at the right. Edge labels are <code>flow / capacity</code>. \"Find augmenting path\" runs one BFS step on the residual graph and pushes the bottleneck through it. After enough augmentations no path remains; \"show min cut\" highlights the saturated cut edges and the partition that achieves min capacity.</p>\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n  <p>The stepper above runs the full algorithm click-by-click on one fixed, general-capacity network. Now build the network. Every edge here has capacity $1$ — the gesture edits topology, not numbers — and position fixes each edge’s direction (left→right, so the graph is a DAG by construction). The theorem on display is therefore Menger’s special case — the last row of §2’s min–max table, live: the maximum number of <em>edge-disjoint</em> $s$–$t$ paths (green) equals the minimum number of edges whose removal disconnects $t$ from $s$ (pink, dashed — found from the residual reachability of $s$, whose side is ringed). Thicken one layer of the network and watch the cut migrate to the new thinnest layer; prune the source’s edges and the cut snaps back to them. And notice each green path is severed by exactly one pink edge — that bijection <em>is</em> the min–max statement.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-maxflow-build",
-            "svgId": "maxflow-build-svg",
-            "outputId": "maxflow-build-out",
-            "title": "Build the network — max-flow = min-cut, live",
-            "hint": "click empty space to add a node, drag node&rarr;node to toggle an edge, click a node to delete it; edges have capacity 1 and point left&rarr;right. Green = flow-carrying, pink dashed = a minimum cut — the two numbers never disagree",
-            "svgTitle": "An editable unit-capacity flow network whose max-flow, edge-disjoint path set, and minimum cut recompute on every edit",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "initialNodes": [
-              [
-                80,
-                180
-              ],
-              [
-                560,
-                180
-              ],
-              [
-                220,
-                90
-              ],
-              [
-                220,
-                270
-              ],
-              [
-                390,
-                90
-              ],
-              [
-                390,
-                270
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                2
-              ],
-              [
-                0,
-                3
-              ],
-              [
-                2,
-                4
-              ],
-              [
-                3,
-                5
-              ],
-              [
-                4,
-                1
-              ],
-              [
-                5,
-                1
-              ]
-            ],
-            "outputInitial": "&nbsp;",
-            "bodyScript": "\n  // s = node id 0, t = node id 1; every edge has capacity 1 and points\n  // left-to-right (x-order, ties by id). Max-flow by BFS augmenting paths\n  // on the residual network; min cut from the residual reachability of s.\n  // Unit capacities make the theorem Menger's: max #edge-disjoint s-t paths\n  // = min #edges whose removal disconnects t from s.\n  const MAXN=10;\n  function draw(g){\n    while(G.firstChild) G.removeChild(G.firstChild);\n    const byId={}; g.nodes.forEach(function(n){ byId[n.id]=n; });\n    const hasS=(0 in byId), hasT=(1 in byId);\n    function arrow(a,b,color,w2,dash){\n      const dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L;\n      const x1=a.x+ux*g.R, y1=a.y+uy*g.R, x2=b.x-ux*(g.R+3), y2=b.y-uy*(g.R+3);\n      const at={x1:x1,y1:y1,x2:x2,y2:y2,stroke:color,'stroke-width':w2,'pointer-events':'none'};\n      if(dash) at['stroke-dasharray']=dash;\n      G.appendChild(SVG('line',at));\n      G.appendChild(SVG('path',{d:'M'+x2+' '+y2+' L'+(x2-9*ux-4*uy)+' '+(y2-9*uy+4*ux)+' L'+(x2-9*ux+4*uy)+' '+(y2-9*uy-4*ux)+' Z',fill:color,'pointer-events':'none'}));\n    }\n    function node(n, inS){\n      const isS=n.id===0, isT=n.id===1;\n      G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,\n        fill:isS?'var(--cyan)':(isT?'var(--yellow)':'var(--violet)'),'fill-opacity':0.85,\n        stroke:inS?'var(--cyan)':'var(--bg)','stroke-width':inS?3:2}));\n      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});\n      t.textContent=isS?'s':(isT?'t':String(n.id)); G.appendChild(t);\n    }\n    if(!hasS||!hasT){\n      g.edges.forEach(function(e){ arrow(byId[e.u],byId[e.v],'var(--line)',2); });\n      g.nodes.forEach(function(n){ node(n,false); });\n      var missing=[]; if(!hasS) missing.push('s (source)'); if(!hasT) missing.push('t (sink)');\n      out.innerHTML='<span class=\"bad\">'+missing.join(' and ')+(missing.length>1?' were':' was')+' deleted \\u2014 hit Reset</span>';\n      return;\n    }\n    if(g.n>MAXN){\n      g.edges.forEach(function(e){ arrow(byId[e.u],byId[e.v],'var(--line)',2); });\n      g.nodes.forEach(function(n){ node(n,false); });\n      out.innerHTML='more than '+MAXN+' nodes \\u2014 remove some';\n      return;\n    }\n    // directed edges by x-order\n    const dir=g.edges.map(function(e){\n      const a=byId[e.u], b=byId[e.v];\n      return (a.x<b.x||(a.x===b.x&&e.u<e.v))?[e.u,e.v]:[e.v,e.u];\n    });\n    // residual caps\n    const cap={};\n    g.nodes.forEach(function(n){ cap[n.id]={}; });\n    dir.forEach(function(d2){\n      cap[d2[0]][d2[1]]=(cap[d2[0]][d2[1]]||0)+1;\n      if(cap[d2[1]][d2[0]]===undefined) cap[d2[1]][d2[0]]=0;\n    });\n    var flow=0;\n    while(true){\n      const par={0:0}; const q=[0]; var ok=false;\n      while(q.length&&!ok){\n        const x=q.shift();\n        for(var y in cap[x]){ if(cap[x][y]>0&&par[y]===undefined){ par[y]=x; if(+y===1){ ok=true; break; } q.push(+y); } }\n      }\n      if(!ok) break;\n      var v=1; while(v!==0){ const u=par[v]; cap[u][v]--; cap[v][u]=(cap[v][u]||0)+1; v=+u; }\n      flow++;\n    }\n    // S-side and min cut\n    const S={0:1}; const q2=[0];\n    while(q2.length){ const x=q2.shift(); for(var y2 in cap[x]){ if(cap[x][y2]>0&&!S[y2]){ S[y2]=1; q2.push(+y2); } } }\n    const cutKeys={}, flowKeys={};\n    dir.forEach(function(d2){\n      const k=Math.min(d2[0],d2[1])+'-'+Math.max(d2[0],d2[1]);\n      if(S[d2[0]]&&!S[d2[1]]) cutKeys[k]=1;\n      if(cap[d2[0]][d2[1]]===0) flowKeys[k]=1;   // saturated original arc carries flow\n    });\n    dir.forEach(function(d2,i){\n      const e=g.edges[i], k=Math.min(e.u,e.v)+'-'+Math.max(e.u,e.v);\n      if(cutKeys[k]) arrow(byId[d2[0]],byId[d2[1]],'var(--pink)',3.5,'5 4');\n      else if(flowKeys[k]) arrow(byId[d2[0]],byId[d2[1]],'var(--green)',3);\n      else arrow(byId[d2[0]],byId[d2[1]],'var(--line)',2);\n    });\n    g.nodes.forEach(function(n){ node(n, !!S[n.id] && n.id!==0); });\n    var nCut=Object.keys(cutKeys).length;\n    var msg='max-flow = <b>'+flow+'</b> (unit capacities: '+flow+' edge-disjoint s\\u2192t path'+(flow===1?'':'s')+', green)';\n    if(flow===0){\n      msg+=' \\u00b7 <span class=\"bad\">t is unreachable from s \\u2014 no flow at all</span>';\n    } else {\n      var ringed=Object.keys(S).length-1;\n      msg+=' \\u00b7 min cut (pink, dashed): <b>'+nCut+'</b> edge'+(nCut===1?'':'s')+' \\u2014 <span class=\"ok\">max-flow = min-cut</span>; each green path is severed by exactly one pink edge \\u2014 that bijection is the theorem';\n      msg+=ringed>0?' (ringed nodes: the s-side of the cut)':' (the cut sits right at the source)';\n    }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-maxflow-build"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -388,11 +165,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#matching\">Combinatorial optimization</a> · Matching and assignment</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#matching\">Combinatorial optimization</a> · Matchings and vertex covers</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -401,49 +186,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"matching\">\n<h2>4. Matching and assignment</h2>\n\n<p>Given a graph $G=(V,E)$, a <strong>matching</strong> is a set of edges $M\\subseteq E$ such that no two edges share a vertex. A <em>maximum matching</em> has the largest possible $|M|$. For <em>bipartite</em> $G$ with parts $L\\sqcup R$, the problem reduces to max-flow on the network $s\\to L\\to R\\to t$ with unit capacities — so the König–Egerváry theorem $\\max|M|=\\min|\\text{vertex cover}|$ falls out for free from min-cut.</p>\n\n<p>The algorithmic engine is <strong>augmenting paths</strong>. Berge's lemma: $M$ is maximum iff there is no <em>$M$-augmenting path</em> — a path that alternates non-matching / matching edges, starting and ending at unmatched vertices. Flipping such a path's edge-labels turns $M$ into $M'$ with $|M'|=|M|+1$.</p>\n\n<p>The <strong>Hungarian algorithm</strong> (Kuhn, 1955) maintains feasible <em>node weights</em> $\\alpha_u,\\beta_v$ with $\\alpha_u + \\beta_v \\ge w(uv)$ on a weighted bipartite graph, alternates augmenting-path searches on the <em>equality subgraph</em> (edges with $\\alpha_u+\\beta_v=w(uv)$), and adjusts weights when the search fails. Its $O(n^3)$ complexity solves the assignment problem (best matching by total weight) in polynomial time.</p>\n\n<p>For <em>general</em> (non-bipartite) graphs, augmenting-path search is delicate because of <strong>odd cycles</strong>. Edmonds (1965) introduced the <em>blossom</em> contraction — shrink an odd cycle to a single super-vertex, recurse, then expand — giving the first polynomial algorithm for maximum matching in general graphs and the polyhedral description that defines this subject.</p>\n\n"
+          "html": "<section id=\"matching\">\n<h2>4. Pairs</h2>\n<p>Four people, $L_1$ to $L_4$, can do four jobs, $R_1$ to $R_4$. An edge shows who can do which job. Each person does at most one job, and each job needs only one person. How many jobs can be done? The figure starts with two pairs, and no third one can be added.</p>\n<p>Later you will also need the other side of the question: choose as few vertices as possible, such that every edge has a chosen vertex as an end.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "optimum-planes",
           "params": {
-            "widgetId": "w-matching",
-            "title": "Bipartite matching via augmenting paths",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "match-svg",
-                "viewBox": "0 0 640 280",
-                "width": "100%",
-                "height": 280,
-                "ariaLabel": "bipartite augmenting-path search",
-                "titleText": "Augmenting paths in a bipartite graph"
-              },
-              {
-                "kind": "row",
-                "buttons": [
-                  {
-                    "id": "match-reset",
-                    "label": "reset"
-                  },
-                  {
-                    "id": "match-step",
-                    "label": "next augmenting path"
-                  },
-                  {
-                    "id": "match-cover",
-                    "label": "show min vertex cover"
-                  }
-                ]
-              },
-              {
-                "kind": "readout",
-                "id": "match-out"
-              }
-            ],
-            "hint": "click an unmatched vertex on the left · widget grows the search tree and flips an alternating path",
-            "bodyScript": "  const svg = $('#match-svg'), out = $('#match-out');\n  const btnReset = $('#match-reset'), btnStep = $('#match-step'), btnCover = $('#match-cover');\n  /* Bipartite graph L = {l1..l4}, R = {r1..r4} with these edges. */\n  const L = ['l1','l2','l3','l4'];\n  const R = ['r1','r2','r3','r4'];\n  const POS = {\n    l1:[160,40], l2:[160,120], l3:[160,200], l4:[160,260],\n    r1:[480,40], r2:[480,120], r3:[480,200], r4:[480,260],\n  };\n  const EDGES = [\n    ['l1','r1'],['l1','r2'],\n    ['l2','r1'],['l2','r3'],\n    ['l3','r2'],['l3','r3'],['l3','r4'],\n    ['l4','r4'],\n  ];\n  let M = new Set(); /* set of \"u-v\" strings, matched edges */\n  let cover = null;  /* min vertex cover after computation */\n  function reset(){ M = new Set(); cover=null; draw(); }\n  function matchedPartner(u){\n    for(const e of M){\n      const [a,b]=e.split('-');\n      if(a===u) return b;\n      if(b===u) return a;\n    }\n    return null;\n  }\n  function augmentStep(){\n    cover=null;\n    /* find an unmatched left vertex, BFS for alternating path to unmatched right. */\n    for(const u of L){\n      if(matchedPartner(u)!==null) continue;\n      const prev = {[u]:null};\n      const Q = [u];\n      let endpoint=null;\n      while(Q.length){\n        const x = Q.shift();\n        if(L.includes(x)){\n          /* take non-matching edges to right */\n          for(const [a,b] of EDGES){\n            const r = a===x?b:(b===x?a:null);\n            if(!r) continue;\n            const edgeKey = `${x}-${r}`, rev = `${r}-${x}`;\n            if(M.has(edgeKey) || M.has(rev)) continue;\n            if(prev[r]===undefined){\n              prev[r] = {from:x, edge:edgeKey};\n              if(matchedPartner(r)===null){ endpoint=r; Q.length=0; break; }\n              Q.push(r);\n            }\n          }\n        } else {\n          /* x is right — take matching edge */\n          const partner = matchedPartner(x);\n          if(partner && prev[partner]===undefined){\n            prev[partner] = {from:x, edge:`${x}-${partner}`};\n            Q.push(partner);\n          }\n        }\n      }\n      if(endpoint){\n        /* flip path */\n        let cur = endpoint;\n        const flips=[];\n        while(prev[cur]){\n          flips.push(prev[cur].edge);\n          cur = prev[cur].from;\n        }\n        for(const e of flips){\n          const rev = e.split('-').reverse().join('-');\n          if(M.has(e)) M.delete(e);\n          else if(M.has(rev)) M.delete(rev);\n          else M.add(e);\n        }\n        draw();\n        out.textContent = `Augmenting path from ${u} to ${endpoint}: flipped ${flips.length} edges. |M| = ${M.size}.`;\n        return;\n      }\n    }\n    out.textContent = `No augmenting path remains. Maximum matching of size ${M.size}.`;\n  }\n  function showCover(){\n    /* König–Egerváry only certifies |M| = |cover| once no augmenting path remains.\n       Auto-run augmentations to completion (silently) before computing the cover. */\n    let autoSteps = 0;\n    while(true){\n      const before = M.size;\n      augmentStep();\n      if(M.size === before) break;\n      autoSteps++;\n      if(autoSteps > 1000){ out.textContent = 'Auto-augment safety cap (1000 steps) hit before maximum matching was reached; the cover below is NOT certified minimum. Please file a bug.'; return; }\n    }\n    /* König: from the residual reachability, compute min vertex cover.\n       Z = unmatched-left ∪ {reachable via alt paths}.  Cover = (L\\Z) ∪ (R∩Z).\n       Here we approximate by BFS in the same alternating graph. */\n    const Z = new Set();\n    for(const u of L) if(matchedPartner(u)===null){ Z.add(u); }\n    let changed = true;\n    while(changed){\n      changed=false;\n      for(const v of [...Z]){\n        if(L.includes(v)){\n          for(const [a,b] of EDGES){\n            const r = a===v?b:(b===v?a:null);\n            if(!r) continue;\n            const key = `${v}-${r}`, rev = `${r}-${v}`;\n            if(M.has(key)||M.has(rev)) continue;\n            if(!Z.has(r)){ Z.add(r); changed=true; }\n          }\n        } else {\n          const p = matchedPartner(v);\n          if(p && !Z.has(p)){ Z.add(p); changed=true; }\n        }\n      }\n    }\n    const C = new Set();\n    for(const u of L) if(!Z.has(u)) C.add(u);\n    for(const r of R) if(Z.has(r)) C.add(r);\n    cover = C;\n    draw();\n    const prefix = autoSteps > 0 ? `Auto-augmented ${autoSteps} path${autoSteps===1?'':'s'} to maximum matching. ` : '';\n    out.textContent = `${prefix}Min vertex cover: {${[...C].join(', ')}}, size ${C.size}. By König–Egerváry this equals |M| = ${M.size}.`;\n  }\n  function draw(){\n    svg.innerHTML='';\n    /* edges */\n    for(const [a,b] of EDGES){\n      const matched = M.has(`${a}-${b}`) || M.has(`${b}-${a}`);\n      svg.appendChild(SVG('line',{\n        x1:POS[a][0], y1:POS[a][1], x2:POS[b][0], y2:POS[b][1],\n        stroke: matched ? 'var(--yellow)' : 'var(--mute)',\n        'stroke-width': matched ? 3 : 1.2,\n      }));\n    }\n    /* nodes */\n    for(const v of [...L, ...R]){\n      const inCover = cover && cover.has(v);\n      svg.appendChild(SVG('circle',{\n        cx:POS[v][0], cy:POS[v][1], r:18,\n        fill: inCover ? 'color-mix(in srgb, var(--pink) 35%, var(--panel2))' : 'var(--panel2)',\n        stroke: L.includes(v) ? 'var(--cyan)' : 'var(--violet)',\n        'stroke-width': 1.6,\n      }));\n      const t = SVG('text',{x:POS[v][0], y:POS[v][1]+5, 'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n      t.textContent=v; svg.appendChild(t);\n    }\n    /* legend */\n    const lg = SVG('g',{transform:'translate(20, 20)'});\n    const t1 = SVG('text',{x:0,y:0,'font-size':10,fill:'var(--mute)'}); t1.textContent='cyan ring = left part'; lg.appendChild(t1);\n    const t2 = SVG('text',{x:0,y:14,'font-size':10,fill:'var(--mute)'}); t2.textContent='violet ring = right part'; lg.appendChild(t2);\n    const t3 = SVG('text',{x:0,y:28,'font-size':10,fill:'var(--mute)'}); t3.textContent='yellow edge = matched'; lg.appendChild(t3);\n    const t4 = SVG('text',{x:0,y:42,'font-size':10,fill:'var(--mute)'}); t4.textContent='pink fill = vertex cover'; lg.appendChild(t4);\n    svg.appendChild(lg);\n    if(!out.textContent) out.textContent = `Matching size |M| = ${M.size}. Click \"next augmenting path\".`;\n  }\n  btnReset.addEventListener('click', ()=>{ reset(); out.textContent='Matching reset.'; });\n  btnStep.addEventListener('click', augmentStep);\n  btnCover.addEventListener('click', showCover);\n  reset();",
-            "sectionComment": "====================== SECTION 4: bipartite matching ======================"
+            "widgetId": "w-co-match",
+            "title": "Pairs and guards",
+            "hint": "tap the marks on the edges, or the vertices",
+            "figure": "match"
           }
         },
         {
@@ -451,12 +207,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-matching"
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Definition.</strong> A <strong>matching</strong> in a graph is a set of edges without common ends. A <strong>vertex cover</strong> is a set of vertices such that each edge has at least one end in it.</div>\n<p>In every graph a matching $M$ has at most as many edges as a vertex cover $C$ has vertices, because $C$ needs a separate vertex for each edge of $M$. So a matching and a cover of the same size prove for each other that they are optimal. A graph is <strong>bipartite</strong> if its vertices can be divided into two sides $L$ and $R$ such that every edge joins the two sides.</p>\n<div class=\"ok\"><strong>Theorem</strong> (König)<strong>.</strong> In a finite bipartite graph the largest number of edges in a matching equals the smallest number of vertices in a vertex cover.</div>\n<p><strong>Proof.</strong> We build a network. An edge of capacity $1$ goes from $s$ to each vertex in $L$, and one from each vertex in $R$ to $t$. The edges of the graph lead from $L$ to $R$ and get a very large whole number as capacity. By the theorem of section 3 there is a largest flow with whole numbers. The edges of the graph with flow $1$ form a matching, and every matching comes from such a flow. So the largest flow is the size $k$ of the largest matching. Let $S$ be a cut of capacity $k$. No edge of the graph leads out of $S$, because its capacity is too large. So each edge has its end in $L$ outside $S$ or its end in $R$ inside $S$. These vertices, $L\\setminus S$ and $R\\cap S$, form a vertex cover, and their number is the capacity $k$. $\\square$</p>\n<p>The augmenting paths of the network have a simple form in the graph. They start and end at vertices without a partner, and their edges are in turn outside and inside of the matching. If we exchange the two kinds, the matching grows by one edge. In the figure, $L_4,R_2,L_3,R_3$ is such a path for the matching at the start. Berge showed that in every graph a matching without such a path is a largest one. The page on <a href=\"./graph-theory-fundamentals.html\">graph theory</a> also has the theorem of König.</p>\n<h3>Pairs with a value</h3>\n<p>Let each edge $uv$ have a value $w(uv)$, and look for a perfect matching (one that uses all vertices) with the largest sum. The certificate is again a set of prices: numbers $\\alpha_u$ and $\\beta_v$ with $\\alpha_u+\\beta_v\\ge w(uv)$ for each edge. The sum of all prices is at least the sum of each perfect matching, and it is equal if the matching uses only edges with $\\alpha_u+\\beta_v=w(uv)$. The <strong>Hungarian method</strong> (Kuhn, 1955) changes prices and matching in turn until this happens. A good version takes a time of order $n^3$ for $n$ pairs.</p>\n<h3>Graphs that are not bipartite</h3>\n<p>In a triangle a matching has at most one edge, but a vertex cover needs two vertices. So the theorem of König fails. The reason is the cycle with an odd number of edges. Edmonds found in 1965 how to find a largest matching in every graph in polynomial time: when the search meets an odd cycle, it shrinks the cycle to one vertex and goes on.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>The widget seeds a small $K_{4,4}$-subgraph and lets you watch augmenting paths grow. When no path remains, \"show min vertex cover\" returns the König witness — a vertex cover of exactly $|M|$ vertices, proving $M$ is maximum.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -465,11 +221,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#polyhedral\">Combinatorial optimization</a> · Polyhedral combinatorics</div>\n    <div><a href=\"./optimal-transport.html#monge-kantorovich\">Optimal transport</a> · The Monge and Kantorovich problems</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#polyhedral\">Combinatorial optimization</a> · The matching polytope</div>\n    <div><a href=\"./optimal-transport.html#monge-kantorovich\">Optimal transport</a> · The Monge and Kantorovich problems</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -478,45 +242,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ip-tu\">\n<h2>5. Integer programming and total unimodularity</h2>\n\n<p>An <strong>integer linear program</strong> (ILP) adds the constraint $x\\in\\mathbb{Z}^n$ to an LP. Unlike LP, ILP is NP-hard in general — 0-1 integer programming appears directly on Karp's original list of 21 NP-complete problems (reduced from SAT). But there is a rich class of <em>polynomial</em> integer programs, characterised by structure of the constraint matrix.</p>\n\n<p>A matrix $A\\in\\mathbb{Z}^{m\\times n}$ is <strong>totally unimodular</strong> (TU) if every square submatrix has determinant in $\\{-1,0,+1\\}$.</p>\n\n<div class=\"note\"><strong>Theorem (Hoffman–Kruskal, 1956).</strong> If $A$ is TU and $b$ is integer, then every vertex of $\\{x\\ge 0 : Ax\\le b\\}$ has integer coordinates.</div>\n\n<p>So when an LP relaxation has a TU constraint matrix, the LP optimum is automatically integral — no rounding needed. The canonical examples are:</p>\n<ul>\n  <li><em>Bipartite incidence matrices</em> (vertex–edge incidence of a bipartite graph) are TU. Hence max bipartite matching is solvable by LP.</li>\n  <li><em>Network-flow constraint matrices</em> (signed edge–vertex incidence of any directed graph) are TU. Hence max-flow has an integral optimum when capacities are integer.</li>\n  <li><em>Interval matrices</em> with consecutive-ones property (each column has a contiguous block of ones) are TU.</li>\n</ul>\n\n<p>The characterisation: $A$ is TU iff for every subset of rows there is a $\\pm 1$ sign pattern making the column sums lie in $\\{-1,0,+1\\}$ (Ghouila-Houri). Failure of TU isn't fatal — the LP can still be a useful <em>relaxation</em> giving bounds and approximation guarantees (see § 7).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-tu",
-            "title": "TU witness",
-            "hint": "pick a small $\\pm 1$ matrix · audit subdeterminants and incidence type",
-            "controls": [
-              {
-                "type": "select",
-                "id": "tu-matrix",
-                "label": "matrix:",
-                "optionsHtml": "\n      <option value=\"bip-k3\" selected>bipartite $K_{2,2}$ incidence (TU)</option>\n      <option value=\"cycle3\">odd cycle $C_3$ incidence (not TU)</option>\n      <option value=\"net\">small network incidence (TU)</option>\n      <option value=\"interval\">interval / consecutive-ones (TU)</option>\n      <option value=\"generic\">generic 3×3 $\\pm 1$ matrix</option>\n    "
-              }
-            ],
-            "svg": {
-              "id": "tu-svg",
-              "viewBox": "0 0 640 240",
-              "width": "100%",
-              "height": 240,
-              "ariaLabel": "TU matrix audit",
-              "title": "Total-unimodularity audit on small matrices"
-            },
-            "readout": {
-              "id": "tu-out"
-            },
-            "bodyScript": "\n<script>\n/* ====================== SECTION 5: total unimodularity audit ====================== */\n(function(){\n  const svg = $('#tu-svg'), out = $('#tu-out');\n  const sel = $('#tu-matrix');\n  const PRESETS = {\n    'bip-k3': {\n      label: 'bipartite K₂,₂ incidence',\n      M: [[1,1,0,0],[0,0,1,1],[1,0,1,0],[0,1,0,1]],\n      desc: 'Vertex–edge incidence of a bipartite graph: each column has exactly two 1s, one from each side.',\n    },\n    'cycle3': {\n      label: 'odd cycle C₃ incidence (not TU)',\n      M: [[1,1,0],[1,0,1],[0,1,1]],\n      desc: 'Odd cycle incidence: det = ±2, the standard non-TU witness.',\n    },\n    'net': {\n      label: 'directed network incidence',\n      M: [[1,1,0,0],[-1,0,1,0],[0,-1,-1,1],[0,0,0,-1]],\n      desc: 'Signed incidence of a directed graph: each column has +1 (tail) and −1 (head).',\n    },\n    'interval': {\n      label: 'consecutive-ones (interval)',\n      M: [[1,1,0,0],[0,1,1,0],[0,0,1,1],[1,0,0,1]],\n      desc: 'Each row has a contiguous block of 1s — TU by Ghouila-Houri.',\n    },\n    'generic': {\n      label: 'generic ±1 3×3',\n      M: [[1,-1,1],[1,1,-1],[-1,1,1]],\n      desc: 'Generic ±1 matrix; det = ±4, so not TU.',\n    },\n  };\n  function det(M){\n    const n = M.length;\n    if(n===1) return M[0][0];\n    if(n===2) return M[0][0]*M[1][1]-M[0][1]*M[1][0];\n    if(n===3){\n      const [a,b,c]=M[0],[d,e,f]=M[1],[g,h,i]=M[2];\n      return a*(e*i-f*h) - b*(d*i-f*g) + c*(d*h-e*g);\n    }\n    return null;\n  }\n  function combos(arr, k){\n    const res=[];\n    const helper=(start, cur)=>{\n      if(cur.length===k){ res.push(cur.slice()); return; }\n      for(let i=start;i<arr.length;i++){ cur.push(arr[i]); helper(i+1,cur); cur.pop(); }\n    };\n    helper(0,[]);\n    return res;\n  }\n  function audit(M){\n    const rows = M.length, cols = M[0].length;\n    const ri = Array.from({length:rows},(_,i)=>i);\n    const ci = Array.from({length:cols},(_,i)=>i);\n    const bad = [];\n    for(let k=1;k<=Math.min(rows,cols);k++){\n      if(k>3) break;\n      for(const rs of combos(ri,k)){\n        for(const cs of combos(ci,k)){\n          const sub = rs.map(r=>cs.map(c=>M[r][c]));\n          const d = det(sub);\n          if(d===null) continue;\n          if(![-1,0,1].includes(d)) bad.push({rs,cs,d});\n        }\n      }\n    }\n    return bad;\n  }\n  function draw(){\n    svg.innerHTML='';\n    const key = sel.value;\n    const P = PRESETS[key];\n    const M = P.M, rows=M.length, cols=M[0].length;\n    const cellW=42, cellH=28, offX=80, offY=30;\n    /* matrix */\n    for(let i=0;i<rows;i++){\n      for(let j=0;j<cols;j++){\n        svg.appendChild(SVG('rect',{x:offX+j*cellW, y:offY+i*cellH, width:cellW, height:cellH,\n          fill: M[i][j]===0?'var(--panel2)':(M[i][j]>0?'color-mix(in srgb, var(--cyan) 25%, var(--panel))':'color-mix(in srgb, var(--pink) 25%, var(--panel))'),\n          stroke:'var(--line)','stroke-width':1}));\n        const t = SVG('text',{x:offX+j*cellW+cellW/2, y:offY+i*cellH+cellH/2+4, 'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n        t.textContent = M[i][j]; svg.appendChild(t);\n      }\n    }\n    /* audit report */\n    const bad = audit(M);\n    const tu = bad.length===0;\n    const summary = SVG('text',{x:offX+cellW*cols+20, y:offY+14, 'font-size':12, fill: tu?'var(--green)':'var(--pink)','font-weight':600});\n    summary.textContent = tu ? '✓ TU (all small subdeterminants in {−1,0,1})' : `✗ NOT TU (${bad.length} bad subdeterminant${bad.length===1?'':'s'})`;\n    svg.appendChild(summary);\n    const desc = SVG('text',{x:offX+cellW*cols+20, y:offY+34,'font-size':11,fill:'var(--mute)'});\n    desc.textContent = P.desc; svg.appendChild(desc);\n    if(bad.length){\n      const witness = bad[0];\n      const w = SVG('text',{x:offX+cellW*cols+20, y:offY+54,'font-size':11,fill:'var(--pink)'});\n      w.textContent = `e.g. rows ${witness.rs.map(r=>r+1).join(',')} × cols ${witness.cs.map(c=>c+1).join(',')} → det = ${witness.d}`;\n      svg.appendChild(w);\n    }\n    out.textContent = tu\n      ? `${P.label}: TU. LP relaxation over this constraint matrix is automatically integral by Hoffman–Kruskal.`\n      : `${P.label}: not TU. ${bad.length} subdeterminants out of {−1,0,1}; LP relaxation generally has a strict integrality gap.`;\n  }\n  sel.addEventListener('change', draw);\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tu"
+          "html": "<section id=\"ip-tu\">\n<h2>5. When are the corners whole?</h2>\n<p>Half a table cannot be sold. Often only points $x$ with whole numbers make sense. This is an <strong>integer program</strong>. If we forget the condition for a moment and find the best corner, is it whole? We compare two systems, both with $x\\ge0$ and with whole numbers $b_1,b_2$ on the right side:</p>\n<p style=\"text-align:center\">$\\displaystyle \\text{first: }\\;x_1+x_2\\le b_1,\\;\\;x_1\\le b_2\\qquad\\qquad\\text{second: }\\;x_1+x_2\\le b_1,\\;\\;x_1-x_2\\le b_2.$</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>For each preset, the widget lists every $2\\times 2$ and $3\\times 3$ subdeterminant. The bipartite incidence stays in $\\{-1,0,1\\}$; the odd-cycle incidence breaks immediately ($\\det=\\pm 2$). The latter is exactly why <em>non-bipartite</em> matching needs blossoms.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "optimum-planes",
+          "params": {
+            "widgetId": "w-co-whole",
+            "title": "Corners and whole numbers",
+            "hint": "choose the system and the numbers $b_1$, $b_2$",
+            "figure": "whole",
+            "controls": "<div class=\"row\" id=\"wh-k\" role=\"group\" aria-label=\"The system\"><button type=\"button\" data-v=\"good\">first system</button><button type=\"button\" data-v=\"bad\">second system</button></div><div class=\"row\"><label for=\"wh-1\">$b_1$</label><input id=\"wh-1\" type=\"range\" min=\"1\" max=\"5\" step=\"1\" value=\"4\" aria-label=\"The number b1\"><span id=\"wh-1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"wh-2\">$b_2$</label><input id=\"wh-2\" type=\"range\" min=\"0\" max=\"4\" step=\"1\" value=\"1\" aria-label=\"The number b2\"><span id=\"wh-2-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A corner is the solution of $n$ equations with $n$ unknowns. By the rule of Cramer, each coordinate is a quotient of two determinants. The numerator is a whole number, and the denominator is <a href=\"./linear-algebra.html#det\" data-auto-inline-link=\"1\" data-concept-id=\"lin-determinant\" data-blurb=\"The signed factor by which a linear map scales volume: the one alternating multilinear function of the columns that is $1$ on the identity. It is multiplicative, and non-zero exactly when the map is invertible.\">the determinant</a> of the equations. For the second system it can be $\\det\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}=-2$. So we may have to divide by $2$.</p>\n<div class=\"ok\"><strong>Definition.</strong> A matrix $A$ is <strong>totally unimodular</strong> if the determinant of each square submatrix is $-1$, $0$ or $1$.</div>\n<div class=\"ok\"><strong>Theorem</strong> (Hoffman and Kruskal, one direction)<strong>.</strong> If $A$ is totally unimodular and $b$ has whole coordinates, then all corners of $\\{x\\ge0:Ax\\le b\\}$ have whole coordinates.</div>\n<p><strong>Proof.</strong> At a corner, $n$ of the inequalities with linearly independent rows are equalities. Some of them have the form $x_j=0$. We put these zeros into the others. What is left is a system with a square submatrix of $A$ and a determinant that is not $0$. So this determinant is $1$ or $-1$, and by the rule of Cramer the solution is whole. $\\square$</p>\n<p>The other direction is also true: if $A$ has whole entries and all corners are whole for every whole $b$, then $A$ is totally unimodular.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $A$ have a row for each vertex and a column for each edge of a bipartite graph, with a $1$ where the vertex is an end of the edge and $0$ elsewhere. Then $A$ is totally unimodular.</div>\n<p><strong>Proof.</strong> We use induction on the size of the square submatrix $B$. For the size $1$ the claim is clear. Each column of $B$ has at most two entries $1$. If a column is $0$, then $\\det B=0$. If a column has exactly one $1$, we expand along it and get, up to the sign, a smaller determinant. If every column has two entries $1$, one belongs to a vertex in $L$ and one to a vertex in $R$. Then the sum of the rows from $L$ equals the sum of the rows from $R$, so $\\det B=0$. $\\square$</p>\n<p>So linear programming finds a largest matching in a bipartite graph, and strong duality for this program is another proof of the theorem of König. The matrices of directed graphs, with $-1$ at the start and $1$ at the end of each edge, are totally unimodular too. This explains the whole flows of section 3.</p>\n<p>For a triangle the matrix is $\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix}$ with the determinant $2$. In general, integer programs are hard. The question whether an integer program has an allowed point at all is <a href=\"./complexity-theory.html#np-complete\">NP-complete</a>, so nobody knows a method that is fast in all cases.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -525,11 +278,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#polyhedral\">Combinatorial optimization</a> · Polyhedral combinatorics</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#polyhedral\">Combinatorial optimization</a> · The matching polytope</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -538,52 +299,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"polyhedral\">\n<h2>6. Polyhedral combinatorics</h2>\n\n<p>Given a combinatorial family $\\mathcal{F}\\subseteq 2^E$ (matchings, spanning trees, stable sets, …) of a finite ground set $E$, its <strong>characteristic polytope</strong> is</p>\n<p style=\"text-align:center\">$P(\\mathcal{F}) = \\operatorname{conv}\\{\\chi_F : F \\in \\mathcal{F}\\} \\subseteq \\mathbb{R}^E,$</p>\n<p>where $\\chi_F\\in\\{0,1\\}^E$ is the indicator vector. Linear optimization over $\\mathcal{F}$ — find $F$ maximising $\\sum_{e\\in F} w_e$ — equals max $w^\\top x$ over $P(\\mathcal{F})$, by the LP fundamental theorem.</p>\n\n<p>The art of polyhedral combinatorics is to <em>describe $P(\\mathcal{F})$ by linear inequalities</em>. When you find such a description, integer optimization over $\\mathcal{F}$ becomes solving an LP — and the dual gives min–max combinatorial theorems for free.</p>\n\n<p><strong>Edmonds' matching polytope theorem.</strong> For a general graph $G$, the matching polytope $P_{\\mathrm{match}}(G)$ is exactly</p>\n<p style=\"text-align:center\">$\\bigl\\{x\\ge 0 : \\sum_{e\\ni v} x_e \\le 1\\ \\forall v,\\quad \\sum_{e\\subseteq S} x_e \\le \\tfrac{|S|-1}{2}\\ \\forall \\text{odd }S\\subseteq V\\bigr\\}.$</p>\n<p>The first family says \"match each vertex at most once\" — these alone suffice for bipartite graphs. The <em>odd-set inequalities</em> are the new content: every odd-sized vertex subset contains at most $\\lfloor |S|/2\\rfloor$ matching edges. There are exponentially many such inequalities, but they suffice.</p>\n\n<p><strong>Separation = optimization (Grötschel–Lovász–Schrijver, 1981).</strong> A polytope admits polynomial-time linear optimization iff it admits a polynomial-time <em>separation oracle</em> — given $x\\notin P$, return a violated inequality. Combined with the <strong>ellipsoid method</strong> (Khachiyan, 1979), this gives polynomial algorithms for LPs with exponentially many constraints, as long as the separation problem is tractable.</p>\n\n<p>For matching, separation amounts to finding an odd subset whose constraint is violated — solvable by a min-cut computation. Hence Edmonds' polynomial matching algorithm follows from ellipsoid + matching polytope description, an alternate route to blossoms.</p>\n\n<p><strong>Chvátal–Gomory cuts</strong> systematically tighten an LP relaxation: from any inequality $a^\\top x \\le b$ valid on $P$, infer the integer-rounded inequality $a^\\top x \\le \\lfloor b\\rfloor$, which is valid on $P\\cap\\mathbb{Z}^E$. Iterating closes the integrality gap; the Chvátal rank measures how many rounds are needed.</p>\n\n"
+          "html": "<section id=\"polyhedral\">\n<h2>6. The missing inequalities</h2>\n<p>We look for a largest matching in a cycle with five vertices. We give each edge a weight: $1$ if it is in the matching and $0$ if not. At each vertex the sum of the two weights must be at most $1$. What happens if we also allow the weight $\\frac12$?</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "optimum-planes",
           "params": {
-            "widgetId": "w-poly",
-            "title": "Matching polytope vs. fractional relaxation",
-            "layout": [
-              {
-                "kind": "row",
-                "children": [
-                  {
-                    "kind": "button",
-                    "id": "poly-prev",
-                    "label": "‹ prev"
-                  },
-                  {
-                    "kind": "button",
-                    "id": "poly-next",
-                    "label": "next ›"
-                  },
-                  {
-                    "kind": "span",
-                    "attrs": " id=\"poly-step-out\" class=\"pill\"",
-                    "content": "step 0 / 3"
-                  }
-                ]
-              },
-              {
-                "kind": "svg",
-                "id": "poly-svg",
-                "viewBox": "0 0 640 320",
-                "width": "100%",
-                "height": 320,
-                "ariaLabel": "LP relaxation tightening",
-                "titleText": "LP relaxation tightening with odd-set inequalities"
-              },
-              {
-                "kind": "readout",
-                "id": "poly-out"
-              }
-            ],
-            "hint": "step the inequalities · watch the LP relaxation tighten toward integer hull",
-            "bodyScript": "  const svg = $('#poly-svg'), out = $('#poly-out');\n  const btnPrev = $('#poly-prev'), btnNext = $('#poly-next'), step = $('#poly-step-out');\n  let s = 0;\n  const STEPS = [\n    {\n      title:'Step 0: LP relaxation with degree constraints only',\n      text:'On the 5-cycle C₅, the LP relaxation {x ≥ 0, Σ_{e∋v} x_e ≤ 1} has fractional optimum x_e = 1/2 on every edge, giving Σ x_e = 5/2 — but no integer matching exceeds 2.',\n      x:[0.5,0.5,0.5,0.5,0.5],\n      bound:'∑ x_e ≤ 5/2 (fractional)',\n    },\n    {\n      title:'Step 1: add the odd-set inequality on V(C₅)',\n      text:'For the odd set S=V (size 5), Edmonds\\' inequality is Σ_{e⊆S} x_e ≤ ⌊5/2⌋ = 2. Add this constraint.',\n      x:[0.5,0.5,0.5,0.5,0.5],\n      bound:'Σ x_e ≤ 2 (forced by odd-set on V)',\n    },\n    {\n      title:'Step 2: LP relaxation now respects the odd-set bound',\n      text:'The LP fractional optimum drops to 2 — matching the integer hull. Any extreme point now has every x_e ∈ {0, 1}.',\n      x:[1,0,1,0,0],\n      bound:'∑ x_e = 2 (integer optimum)',\n    },\n    {\n      title:'Step 3: equivalence with the matching polytope',\n      text:'Adding the odd-set inequality for every odd S ⊆ V (only V here, but in larger graphs there are exponentially many) yields exactly Edmonds\\' matching polytope description.',\n      x:[1,0,1,0,0],\n      bound:'matching polytope = degree + odd-set constraints',\n    },\n  ];\n  function draw(){\n    svg.innerHTML='';\n    const cur = STEPS[s];\n    step.textContent = `step ${s} / ${STEPS.length-1}`;\n    /* draw 5-cycle */\n    const cx=200, cy=160, r=110;\n    const V=[];\n    for(let k=0;k<5;k++){\n      const a = -Math.PI/2 + 2*Math.PI*k/5;\n      V.push([cx + r*Math.cos(a), cy + r*Math.sin(a)]);\n    }\n    /* edges with thickness ∝ x_e */\n    for(let k=0;k<5;k++){\n      const [x1,y1]=V[k], [x2,y2]=V[(k+1)%5];\n      const w = cur.x[k];\n      const thickness = 1 + w*7;\n      const col = w>=1-1e-6 ? 'var(--yellow)' : (w<=1e-6 ? 'var(--mute)' : 'var(--cyan)');\n      svg.appendChild(SVG('line',{x1,y1,x2,y2,stroke:col,'stroke-width':thickness,opacity:w>1e-6?1:0.4}));\n      const mx=(x1+x2)/2 + (V[k][0]-cx)*0.15, my=(y1+y2)/2 + (V[k][1]-cy)*0.15;\n      const t = SVG('text',{x:mx,y:my+4,'text-anchor':'middle','font-size':11,fill:'var(--ink)'});\n      t.textContent = w.toFixed(2); svg.appendChild(t);\n    }\n    /* nodes */\n    for(let k=0;k<5;k++){\n      svg.appendChild(SVG('circle',{cx:V[k][0],cy:V[k][1],r:14,fill:'var(--panel2)',stroke:'var(--ink)','stroke-width':1.4}));\n      const t = SVG('text',{x:V[k][0],y:V[k][1]+5,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n      t.textContent = `v${k+1}`; svg.appendChild(t);\n    }\n    /* annotation panel right */\n    const panel = SVG('g',{transform:'translate(380, 30)'});\n    const r1 = SVG('rect',{x:0,y:0,width:240,height:260,fill:'var(--panel2)',stroke:'var(--line)',rx:6});\n    panel.appendChild(r1);\n    const ttl = SVG('text',{x:12,y:24,'font-size':13,fill:'var(--ink)','font-weight':600});\n    ttl.textContent = cur.title; panel.appendChild(ttl);\n    /* wrap text */\n    const words = cur.text.split(' ');\n    let line='', lineNo=0;\n    for(const w of words){\n      const test = (line?line+' ':'')+w;\n      if(test.length>32 && line){\n        const t = SVG('text',{x:12,y:48+lineNo*15,'font-size':11,fill:'var(--mute)'});\n        t.textContent = line; panel.appendChild(t);\n        line = w; lineNo++;\n      } else line=test;\n    }\n    if(line){\n      const t = SVG('text',{x:12,y:48+lineNo*15,'font-size':11,fill:'var(--mute)'});\n      t.textContent = line; panel.appendChild(t);\n      lineNo++;\n    }\n    const bound = SVG('text',{x:12,y:48+(lineNo+1)*15,'font-size':11,fill:'var(--yellow)'});\n    bound.textContent = cur.bound; panel.appendChild(bound);\n    svg.appendChild(panel);\n    const sumX = cur.x.reduce((a,b)=>a+b,0);\n    out.textContent = `Step ${s}: Σ x_e = ${sumX.toFixed(2)}.`;\n  }\n  btnPrev.addEventListener('click', ()=>{ s = (s-1+STEPS.length)%STEPS.length; draw(); });\n  btnNext.addEventListener('click', ()=>{ s = (s+1)%STEPS.length; draw(); });\n  draw();",
-            "sectionComment": "====================== SECTION 6: matching polytope stepper ======================"
+            "widgetId": "w-co-cycle",
+            "title": "Weights on a cycle",
+            "hint": "tap the weights on the edges",
+            "figure": "cycle"
           }
         },
         {
@@ -591,12 +320,12 @@
           "html": "\n"
         },
         {
-          "type": "widget-script",
-          "ref": "w-poly"
+          "type": "raw",
+          "html": "<p>So the inequalities at the vertices are not enough. The linear program has a corner with the value $\\frac52$, although no matching has more than $2$ edges. But one more inequality removes this corner: the sum of all five weights is at most $2$.</p>\n<p>Behind this is a general idea. Let $E$ be the set of edges. A matching $M$ gives a point $\\chi_M\\in\\mathbb R^E$ with the coordinate $1$ for each edge in $M$ and $0$ for the others. The <a href=\"./convex-geometry.html#polytopes\">convex hull</a> of all these points is the <strong>matching polytope</strong>. Its corners are exactly the points $\\chi_M$. So the best matching for any weights $w$ is the solution of a linear program, if we know the inequalities of the polytope.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Edmonds, 1965)<strong>.</strong> The matching polytope of a graph is the set of all $x\\ge0$ with\n<ul>\n<li>$\\displaystyle\\sum_{e\\ni v}x_e\\le1$ for each vertex $v$, and</li>\n<li>$\\displaystyle\\sum_{e\\subseteq U}x_e\\le\\frac{|U|-1}2$ for each set $U$ of an odd number of vertices.</li>\n</ul>\nFor a bipartite graph the first kind is enough.</div>\n<p>Each matching satisfies them, because a matching inside $U$ leaves at least one vertex of $U$ without a partner. The hard part is that no further inequality is needed. The statement on bipartite graphs follows from section 5.</p>\n<h3>Very many inequalities</h3>\n<p>A graph with $100$ vertices has more than $10^{29}$ sets $U$ with an odd number of vertices. Nobody can write down this program. But we do not need to. It is enough to have a fast test that takes a point $x$ and either says that all inequalities hold or finds one that fails. The <strong>ellipsoid method</strong> uses such a test. It keeps an ellipsoid that contains the solution, asks the test about its centre, and cuts a part away.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Grötschel, Lovász, Schrijver, 1981; in short form)<strong>.</strong> For a family of polytopes with corners of bounded size, one can find best points in polynomial time exactly if one can test points in polynomial time.</div>\n<p>For the matching polytope the test is possible with flows (Padberg and Rao).</p>\n<h3>Where do new inequalities come from?</h3>\n<p>For the cycle we can derive the missing one. We add the inequalities of all five vertices. Each edge has two ends, so the sum is $2(x_1+\\dots+x_5)\\le5$, or $x_1+\\dots+x_5\\le\\frac52$. For whole numbers the left side is whole, so we may round the right side down to $2$. Such a step is called a <strong>cut of Chvátal and Gomory</strong>. For every bounded region with rational data, finitely many rounds of such cuts lead to the convex hull of the whole points. But the number of rounds can be large.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>On a 5-cycle the fractional relaxation gives $x_e = 1/2$ on all edges, with $w^\\top x = 5/2$ — but no matching exceeds $2$. Adding the odd-set constraint $\\sum_{e\\subseteq V} x_e \\le 2$ for $|V|=5$ cuts that fractional optimum off. Step through the inequalities and watch the relaxation tighten.</p>\n\n"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -605,11 +334,19 @@
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#approximation\">Combinatorial optimization</a> · LP rounding and approximation algorithms</div>\n    <div><a href=\"./convex-geometry.html#polytopes\">Convex geometry</a> · Polytopes &amp; the f-vector</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#polytopes\">Polytopes and Ehrhart theory</a> · Convex polytopes: V- and H-representations</div>\n</aside>\n<!-- backlinks-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./combinatorial-optimization.html#approximation\">Combinatorial optimization</a> · Rounding and approximation</div>\n    <div><a href=\"./convex-geometry.html#polytopes\">Convex geometry</a> · Polytopes &amp; the f-vector</div>\n    <div><a href=\"./polytopes-and-ehrhart.html#polytopes\">Polytopes and Ehrhart theory</a> · Convex polytopes: V- and H-representations</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -618,50 +355,56 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"approximation\">\n<h2>7. LP rounding and approximation algorithms</h2>\n\n<p>When the constraint matrix is <em>not</em> TU and the integrality gap is positive, LP relaxation still buys a great deal. Solve the LP, then <em>round</em> the fractional solution to an integer one, paying a controlled approximation ratio.</p>\n\n<p><strong>Vertex cover, 2-approximation.</strong> Given $G=(V,E)$ with vertex weights $w_v$, the IP is $\\min\\sum w_v x_v$ subject to $x_u+x_v\\ge 1\\ \\forall(u,v)\\in E$, $x\\in\\{0,1\\}^V$. The LP relaxation drops $x\\in\\{0,1\\}$ to $x\\in[0,1]$. Solve the LP, then round: set $\\hat x_v = 1$ if $x_v\\ge 1/2$, else $0$. Every edge has $x_u+x_v\\ge 1$, so at least one endpoint is $\\ge 1/2$ — feasibility is preserved — and the cost at most doubles. This is the textbook 2-approximation; it remains the best known under UGC (Khot–Regev 2008).</p>\n\n<p><strong>Set cover, $\\ln n$-approximation.</strong> The LP $\\min\\sum c_S x_S : \\sum_{S\\ni e} x_S\\ge 1\\ \\forall e\\in U$ has a famous logarithmic gap. Two algorithms achieve $H_n = 1+\\tfrac12+\\cdots+\\tfrac1n \\le \\ln n + 1$: the <em>greedy</em> algorithm (Johnson 1974), and <em>randomised rounding</em> with repetition (Raghavan–Thompson 1987). The greedy matches the LP lower bound via the dual fitting analysis; randomised rounding shows the LP is tight up to log factors.</p>\n\n<p><strong>Max-cut, Goemans–Williamson (1995).</strong> Maximize the number of cut edges in $G$. The IP is quadratic, but a <em>semidefinite</em> relaxation lifts each vertex to a unit vector $v_i\\in S^{n-1}$ with the cut counted as $\\sum_{ij\\in E}(1-v_i\\cdot v_j)/2$. Round by a random hyperplane $r\\sim\\mathcal{N}(0,I)$, assigning vertex $i$ to side $+$ or $-$ by $\\operatorname{sign}(r\\cdot v_i)$. The probability $(u,v)$ is cut is $\\theta(u,v)/\\pi$, where $\\theta$ is the angle. Comparing $\\theta/\\pi$ to $(1-\\cos\\theta)/2$ gives the celebrated ratio $\\alpha_{\\mathrm{GW}} \\approx 0.878567$, the best polynomial-time approximation under UGC.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "slider-svg-2d",
-          "params": {
-            "widgetId": "w-approx",
-            "title": "LP rounding playground",
-            "hint": "edit a vertex-cover instance · run LP rounding · check the 2-approximation",
-            "controls": [
-              {
-                "type": "select",
-                "id": "approx-pick",
-                "label": "instance:",
-                "optionsHtml": "\n      <option value=\"triangle\" selected>triangle $C_3$ (LP-optimal $3/2$, IP-optimal $2$)</option>\n      <option value=\"square\">$C_4$ (bipartite — LP = IP)</option>\n      <option value=\"c5\">5-cycle $C_5$ (odd cycle — LP $5/2$, IP $3$)</option>\n    "
-              },
-              {
-                "type": "button",
-                "id": "approx-run",
-                "text": "round at ½"
-              }
-            ],
-            "svg": {
-              "id": "approx-svg",
-              "viewBox": "0 0 640 260",
-              "width": "100%",
-              "height": 260,
-              "ariaLabel": "vertex cover LP rounding",
-              "title": "LP relaxation + threshold rounding for vertex cover"
-            },
-            "readout": {
-              "id": "approx-out"
-            },
-            "bodyScript": "\n<script>\n/* ====================== SECTION 7: LP rounding ====================== */\n(function(){\n  const svg = $('#approx-svg'), out = $('#approx-out');\n  const sel = $('#approx-pick'), btnRun = $('#approx-run');\n  const INST = {\n    triangle: {\n      V: ['a','b','c'],\n      pos: { a:[260,40], b:[180,200], c:[340,200] },\n      E: [['a','b'],['b','c'],['a','c']],\n      lpX: { a:0.5, b:0.5, c:0.5 }, /* LP optimum: all 1/2 */\n      lpOpt: 1.5,\n      ipOpt: 2,\n    },\n    square: {\n      V: ['a','b','c','d'],\n      pos: { a:[180,40], b:[340,40], c:[340,200], d:[180,200] },\n      E: [['a','b'],['b','c'],['c','d'],['d','a']],\n      lpX: { a:1, b:0, c:1, d:0 }, /* TU — LP gives integer */\n      lpOpt: 2,\n      ipOpt: 2,\n    },\n    c5: {\n      V: ['1','2','3','4','5'],\n      pos: { '1':[260,40], '2':[400,140], '3':[340,240], '4':[180,240], '5':[120,140] },\n      E: [['1','2'],['2','3'],['3','4'],['4','5'],['5','1']],\n      lpX: { '1':0.5,'2':0.5,'3':0.5,'4':0.5,'5':0.5 },\n      lpOpt: 2.5,\n      ipOpt: 3,\n    },\n  };\n  let mode = 'lp';\n  function draw(){\n    svg.innerHTML='';\n    const inst = INST[sel.value];\n    /* edges */\n    for(const [u,v] of inst.E){\n      const [x1,y1]=inst.pos[u], [x2,y2]=inst.pos[v];\n      svg.appendChild(SVG('line',{x1,y1,x2,y2,stroke:'var(--mute)','stroke-width':1.2}));\n    }\n    /* nodes — radial fill = lpX, ring = rounded {0,1} */\n    for(const v of inst.V){\n      const [cx,cy]=inst.pos[v];\n      const xv = inst.lpX[v];\n      const rounded = xv >= 0.5 ? 1 : 0;\n      /* base ring */\n      const kept = rounded && mode==='lpround';\n      svg.appendChild(SVG('circle',{cx,cy,r:22,fill:'var(--panel2)',stroke:kept?'var(--yellow)':'var(--mute)','stroke-width':kept?3:1.4}));\n      /* fractional fill: a pie slice covering xv * 2π */\n      if(mode==='lp' || mode==='lpround'){\n        const ang = -Math.PI/2 + 2*Math.PI*xv;\n        const x1 = cx + 18*Math.cos(-Math.PI/2);\n        const y1 = cy + 18*Math.sin(-Math.PI/2);\n        const x2 = cx + 18*Math.cos(ang);\n        const y2 = cy + 18*Math.sin(ang);\n        const large = xv > 0.5 ? 1 : 0;\n        const d = xv>0.999\n          ? `M ${cx} ${cy-18} A 18 18 0 1 1 ${cx-0.01} ${cy-18} Z`\n          : `M ${cx} ${cy} L ${x1} ${y1} A 18 18 0 ${large} 1 ${x2} ${y2} Z`;\n        svg.appendChild(SVG('path',{d,fill:'color-mix(in srgb, var(--cyan) 55%, transparent)'}));\n      }\n      /* label */\n      const t = SVG('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':12,fill:'var(--ink)','font-weight':600});\n      t.textContent = v; svg.appendChild(t);\n      /* fractional value */\n      // Above the node for vertices on the bottom row, below it otherwise.\n      const f = SVG('text',{x:cx,y:cy > 210 ? cy-26 : cy+38,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      f.textContent = `x=${xv.toFixed(2)}`; svg.appendChild(f);\n    }\n    /* legend */\n    const lg = SVG('g',{transform:'translate(480, 20)'});\n    const t1 = SVG('text',{x:0,y:0,'font-size':10,fill:'var(--cyan)'}); t1.textContent='cyan fill = LP fractional x_v'; lg.appendChild(t1);\n    const t2 = SVG('text',{x:0,y:14,'font-size':10,fill:'var(--yellow)'}); t2.textContent='yellow ring = rounded (x_v ≥ ½)'; lg.appendChild(t2);\n    const t3 = SVG('text',{x:0,y:28,'font-size':10,fill:'var(--mute)'}); t3.textContent='gray ring = excluded'; lg.appendChild(t3);\n    svg.appendChild(lg);\n    let roundedCost = 0;\n    for(const v of inst.V) if(inst.lpX[v]>=0.5) roundedCost++;\n    const ratio = (roundedCost/inst.lpOpt).toFixed(2);\n    out.textContent = mode!=='lpround' ? `LP optimum = ${inst.lpOpt.toFixed(2)}, fractional cover drawn. Which vertices does rounding at ½ keep?` : `LP optimum = ${inst.lpOpt.toFixed(2)}. Threshold rounding → cover of size ${roundedCost}. Approximation ratio ${ratio} ≤ 2 (guaranteed).  IP optimum = ${inst.ipOpt}.`;\n  }\n  sel.addEventListener('change', ()=>{ mode='lp'; draw(); });\n  btnRun.addEventListener('click', ()=>{ mode='lpround'; draw(); });\n  draw();\n})();\n</script>",
-            "wrapperHasId": true
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-approx"
+          "html": "<section id=\"approximation\">\n<h2>7. Good solutions for hard problems</h2>\n<p>We want guards at as few crossings of a town as possible, such that each street has a guard at one end. This is a smallest vertex cover. For graphs that are not bipartite nobody knows a fast method, because the problem is NP-hard. So we ask for less: find a cover fast that is not much larger than the best one.</p>\n<p>In the figure we give each vertex the weight $0$, $\\frac12$ or $1$. Each edge needs a sum of at least $1$ at its two ends. Then we round: weights from $\\frac12$ on become $1$, and the others become $0$.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n<p>Pick an instance; the widget solves the (tiny) LP, displays each fractional $x_v$ as a partially-filled disk, and rounds to the integer cover by the $\\ge 1/2$ rule. On the triangle, the LP returns $x_v=1/2$ for all three vertices (cost $3/2$), and rounding includes all three (cost $3$) — exactly the worst 2-approximation case. On $C_4$ (bipartite, TU constraint matrix) the LP already returns an integer solution and there is no slack.</p>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "optimum-planes",
+          "params": {
+            "widgetId": "w-co-cover",
+            "title": "Weights that cover the edges",
+            "hint": "tap the vertices",
+            "figure": "cover"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let $x$ be a best solution of the linear program $\\min\\sum x_v$ with $x_u+x_v\\ge1$ for each edge $uv$ and $x\\ge0$. The vertices with $x_v\\ge\\frac12$ form a vertex cover, and it has at most twice as many vertices as the smallest one.</div>\n<p><strong>Proof.</strong> For each edge one of the two numbers is at least $\\frac12$, so the set is a cover. Its size is at most $\\sum2x_v$. The smallest cover, written with $0$ and $1$, is allowed in the linear program, so $\\sum x_v$ is at most its size. $\\square$</p>\n<p>The linear program helps twice: it gives the solution that we round, and it gives the bound with which we compare. We never need to know the best cover. For a complete graph with $n$ vertices all weights $\\frac12$ give $\\frac n2$, and every cover has at least $n-1$ vertices. So this method cannot prove a factor below $2$. No fast method with a constant factor below $2$ is known. If the <strong>unique games conjecture</strong> is true, then finding one is NP-hard (Khot and Regev).</p>\n<h3>Covering a set</h3>\n<p>Given are subsets of a set with $n$ elements, and we want to cover it with as few of them as possible. The simple rule is to take the subset with the most new elements each time.</p>\n<div class=\"ok\"><strong>Theorem.</strong> This rule uses at most $H_n=1+\\frac12+\\dots+\\frac1n$ times as many subsets as necessary.</div>\n<p><strong>Proof.</strong> Let $k$ subsets be enough. When $r$ elements are still uncovered, one of the $k$ subsets contains at least $\\frac rk$ of them. So the rule takes a subset with at least $\\frac rk$ new elements. We share the cost $1$ of this subset equally among its new elements, and each pays at most $\\frac kr$. We number the elements in the order in which they are covered, starting with $n$ and counting down. When the element number $j$ is covered, at least $j$ elements were still uncovered before this step, so it pays at most $\\frac kj$. The sum is at most $kH_n$. $\\square$</p>\n<p>Since $H_n\\le1+\\ln n$, the factor grows slowly. It is almost the best possible: for each $\\varepsilon\\gt0$ it is NP-hard to reach the factor $(1-\\varepsilon)\\ln n$ (Dinur and Steurer).</p>\n<h3>Rounding with a random plane</h3>\n<p>We divide the vertices of a graph into two groups and want as many edges as possible between the groups. This is the <strong>largest cut</strong>. Goemans and Williamson give each vertex $i$ an arrow $v_i$ of length $1$ in $\\mathbb R^n$ instead of a side. An edge $ij$ counts $\\frac{1-v_i\\cdot v_j}2$. For arrows in opposite directions this is $1$, for equal arrows $0$. The best arrows can be found fast, with any accuracy, because this is a <a href=\"./convex-optimization.html\">convex problem</a>. Then a random plane through $0$ divides the arrows into two groups.</p>\n<p>What do we lose? Only the plane of the two arrows matters. A random line through $0$ separates two arrows with the angle $\\theta$ if it falls between them, and the chance is $\\frac\\theta\\pi$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "optimum-planes",
+          "params": {
+            "widgetId": "w-co-angle",
+            "title": "Two arrows and a random line",
+            "hint": "choose the angle",
+            "figure": "angle",
+            "controls": "<div class=\"row\"><label for=\"an-t\">angle</label><input id=\"an-t\" type=\"range\" min=\"1\" max=\"36\" step=\"1\" value=\"12\" aria-label=\"The angle, in steps of 5 degrees\"><span id=\"an-t-v\" class=\"small\"></span></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Goemans and Williamson, 1995)<strong>.</strong> For the best arrows the expected number of edges between the two groups is at least $\\alpha$ times the size of the largest cut, where\n<p style=\"text-align:center\">$\\displaystyle \\alpha=\\min_{0\\lt\\theta\\le\\pi}\\frac{\\theta/\\pi}{(1-\\cos\\theta)/2}=0.8785\\ldots$</p></div>\n<p><strong>Proof.</strong> An edge whose arrows have the angle $\\theta$ is cut with the chance $\\frac\\theta\\pi\\ge\\alpha\\,\\frac{1-\\cos\\theta}2$. We add this over all edges. The expected number is at least $\\alpha$ times the value of the best arrows. A cut is a special choice of arrows, $v$ and $-v$, so the value of the best arrows is at least the size of the largest cut. $\\square$</p>\n<p>If the unique games conjecture is true, no fast method has a better factor for all graphs.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -670,7 +413,11 @@
         },
         {
           "type": "raw",
-          "html": "\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -679,7 +426,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Combinatorial optimization is the meeting place between linear algebra, polyhedral geometry, and graph algorithms. Almost every structural fact above is a special case of LP duality; almost every algorithmic improvement comes from finding a smaller polyhedral description of the integer hull. The frontier is <em>approximation under hardness</em>: which problems admit constant-factor approximation (vertex cover, max-cut, set cover) and which inherit super-constant gaps from PCP and the Unique Games Conjecture (e.g. max-coverage variants, label cover).</p>\n\n<ul>\n  <li><a href=\"./spectral-graph-theory.html#cheeger\">Spectral graph theory — Cheeger's inequality</a> — the spectral half of expansion bounds; LP/SDP and spectral give two routes to the same min-cut intuition.</li>\n  <li><a href=\"./probabilistic-method.html#concentration\">Probabilistic method — concentration inequalities</a> — randomised rounding's correctness proofs are Chernoff / Lovász local lemma in disguise.</li>\n  <li><a href=\"./complexity-theory.html#np-complete\">Complexity theory — NP-completeness</a> — ILP is NP-hard; the line between polynomial (TU, matroid intersection) and hard (general ILP) is the central classification question.</li>\n  <li><a href=\"./information-theory.html#kl-divergence\">Information theory — KL divergence</a> — entropy-based proofs of LP duality bounds in coding/source theory share the convex-dual machinery.</li>\n  <li><a href=\"./matroid-theory.html#greedy\">Matroid theory — the greedy algorithm</a> — matroid intersection generalises bipartite matching; the polyhedral description (matroid polytope intersection) is another TU-like miracle.</li>\n</ul>\n</section>\n\n"
+          "html": "<section id=\"connections\">\n<h2>8. Where to go next</h2>\n<ul>\n<li>Problems with curved regions, and duality for them: <a href=\"./convex-optimization.html\">convex optimization</a>.</li>\n<li>When the simple rule “take the best next element” is exactly right: <a href=\"./matroid-theory.html#greedy\">matroids</a>.</li>\n<li>Pairs with a value, for continuous amounts: <a href=\"./optimal-transport.html\">optimal transport</a>.</li>\n<li>Strategies as a pair of dual programs: <a href=\"./game-theory.html#minimax\">game theory</a>.</li>\n<li>Cuts of a graph found with eigenvalues: <a href=\"./spectral-graph-theory.html#cheeger\">spectral graph theory</a>.</li>\n<li>Regions with whole corners, and the number of whole points in them: <a href=\"./polytopes-and-ehrhart.html\">polytopes</a>.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

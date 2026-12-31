@@ -1,46 +1,71 @@
 {
   "topic": "quantum-field-theory",
   "title": "Quantum field theory",
-  "hero": "<section class=\"hero\">\n  <h1>Quantum field theory</h1>\n  <p class=\"sub\">Take a field, such as the height of a string or the field of light. Each of its waves moves like a spring, and quantum mechanics allows a spring only certain energies. The steps between them are what we call particles. On this page we count them, let them meet and find out why the strength of a force depends on the energy.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Quantum field theory</h1>\n  <p class=\"sub\">The capstone of the relativistic-physics arc: promote $\\phi(x)$ and $\\psi(x)$ to operator-valued distributions, organize amplitudes by Feynman diagrams, run couplings with <a href=\"./statistical-mechanics.html#renormalization-group\" data-auto-inline-link=\"1\" data-concept-id=\"renormalization-group\" data-blurb=\"Leaving out every second arrow gives a new coupling $K&#39;$. On the square lattice a fixed point between $0$ and infinity is the critical point, and the slope there gives the critical exponents.\">the renormalization group</a>, and gauge the symmetries — the framework that produces every Standard-Model prediction.</p>\n</section>",
   "sections": [
     {
       "id": "canonical-quantization",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"canonical-quantization\">\n<h2>1. A field is a row of springs</h2>\n<p>Pluck a guitar string. It seems to move in a complicated way. But every motion is a sum of simple waves, and each of these waves swings alone, like a weight on a spring. The figure shows a closed string with the length $2\\pi$. The blue wave is a multiple of $\\cos x$ and the orange one of $\\cos3x$. Together they give the green curve.</p>\n<p>A string that moves has energy, and a string that is stretched has energy, too. How do both parts change for each wave?</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"canonical-quantization\">\n<h2>1. From classical fields to operator-valued distributions</h2>\n\n<p>Klein-Gordon's $j^0$ failed as a probability density (negative on superpositions of positive- and negative-energy modes; see the <a href=\"./klein-gordon-equation.html#current\">KG current widget</a>). Dirac's first-order equation fixed the sign of $j^0$ but introduced a filled negative-energy <em>sea</em> as the heuristic for antiparticles. <strong>Quantum field theory</strong> dissolves both problems by promoting $\\phi(x)$ and $\\psi(x)$ from c-number functions to <strong>operator-valued distributions</strong> on a Fock space, with the negative-energy branch reinterpreted as positive-energy antiparticles from the start.</p>\n\n<p>For a free real scalar, impose the equal-time canonical commutation relation</p>\n\n$$[\\phi(t,\\vec x),\\,\\pi(t,\\vec y)] \\;=\\; i\\hbar\\,\\delta^3(\\vec x - \\vec y),\\qquad \\pi = \\dot\\phi,$$\n\n<p>and decompose into momentum modes:</p>\n\n$$\\phi(x) \\;=\\; \\int\\!\\frac{d^3p}{(2\\pi)^3 2E_p}\\Bigl[a_p\\,e^{-ip\\cdot x} + a_p^\\dagger\\,e^{+ip\\cdot x}\\Bigr],\\qquad E_p = \\sqrt{|\\vec p|^2 + m^2}.$$\n\n<p>The coefficients satisfy $[a_p, a_q^\\dagger] = (2\\pi)^3 2E_p\\,\\delta^3(\\vec p - \\vec q)$ — the algebra of an infinite collection of harmonic oscillators, one per momentum mode. Define the vacuum $|0\\rangle$ by $a_p|0\\rangle = 0$ for all $p$; the $n$-particle states $a_{p_1}^\\dagger\\cdots a_{p_n}^\\dagger|0\\rangle$ span <strong>Fock space</strong>. The Hamiltonian is $H = \\int (d^3p/(2\\pi)^3 2E_p)\\,E_p\\,a_p^\\dagger a_p$ after <strong>normal-ordering</strong> ($:O:$ — re-arranging all $a^\\dagger$ to the left of all $a$, dropping the formally-infinite zero-point c-number that results), manifestly bounded below.</p>\n\n<p>For a Dirac fermion, the same construction with <em>anticommutators</em> $\\{b_p,b_q^\\dagger\\} = \\delta(\\vec p-\\vec q)$ produces creation operators $b_p^\\dagger$ for electrons and a separate set $d_p^\\dagger$ for positrons — antiparticles are positive-energy excitations of a <em>different</em> creation operator, not holes in a sea. The sea was a useful pre-QFT crutch; QFT replaces it with the operator algebra and the antiparticle prediction stands.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "vacuum-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-qf-modes",
-            "title": "Two waves on a string",
-            "hint": "choose the size of both waves and the time",
-            "figure": "modes",
-            "controls": "<div class=\"row\"><label for=\"mo-a\">blue</label><input id=\"mo-a\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The size of the blue wave, in halves\"><span id=\"mo-a-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-b\">orange</label><input id=\"mo-b\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"2\" aria-label=\"The size of the orange wave, in halves\"><span id=\"mo-b-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mo-t\">time in $\\pi$</label><input id=\"mo-t\" type=\"range\" min=\"0\" max=\"24\" step=\"1\" value=\"1\" aria-label=\"The time, in parts of pi\"><span id=\"mo-t-v\" class=\"small\"></span></div>"
+            "widgetId": "qft-modes",
+            "title": "Quantum field as a stack of harmonic oscillators",
+            "hint": "click modes to add/remove quanta; toggle bose/fermi to see Pauli exclusion",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "qft-modes-cutoff",
+                "label": "momentum cutoff $|\\vec p|_{\\mathrm{max}}$:",
+                "min": 2,
+                "max": 9,
+                "value": 6,
+                "format": "separate",
+                "step": 1
+              },
+              {
+                "type": "span",
+                "id": "qft-modes-cutoff-out"
+              },
+              {
+                "type": "button",
+                "id": "qft-modes-bose",
+                "text": "bosons (any occupation)",
+                "class": "active"
+              },
+              {
+                "type": "button",
+                "id": "qft-modes-fermi",
+                "text": "fermions (Pauli: 0 or 1)"
+              },
+              {
+                "type": "button",
+                "id": "qft-modes-clear",
+                "text": "vacuum"
+              }
+            ],
+            "svg": {
+              "id": "qft-modes-svg",
+              "viewBox": "-260 -150 520 280",
+              "width": "100%",
+              "height": 320,
+              "title": "Field-mode occupations on Fock space"
+            },
+            "readout": {
+              "id": "qft-modes-out"
+            },
+            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('qft-modes-svg');\n  const out = document.getElementById('qft-modes-out');\n  const cutoff = document.getElementById('qft-modes-cutoff');\n  const cutoffOut = document.getElementById('qft-modes-cutoff-out');\n  const btnBose = document.getElementById('qft-modes-bose');\n  const btnFermi = document.getElementById('qft-modes-fermi');\n  const btnClear = document.getElementById('qft-modes-clear');\n  let stat = 'bose';\n  let occ = {};\n  function key(p){ return String(p); }\n  function modes(){\n    const N = +cutoff.value;\n    const arr = [];\n    for(let i = -N; i <= N; i++) if(i !== 0) arr.push(i);\n    return arr;\n  }\n  function E(p){ const m = 1; return Math.sqrt(p*p + m*m); }\n  function totalE(){\n    let e = 0; for(const k in occ){ e += E(+k) * occ[k]; } return e;\n  }\n  function totalN(){ let n = 0; for(const k in occ) n += occ[k]; return n; }\n  function totalP(){ let pp = 0; for(const k in occ) pp += (+k) * occ[k]; return pp; }\n  function clickMode(p){\n    const k = key(p);\n    const cur = occ[k] || 0;\n    if(stat === 'fermi'){ occ[k] = cur === 0 ? 1 : 0; }\n    else { occ[k] = cur + 1; if(occ[k] > 5) occ[k] = 0; }\n    if(occ[k] === 0) delete occ[k];\n    draw();\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const N = +cutoff.value;\n    cutoffOut.textContent = `${2*N} modes (p = ±1, ±2, …, ±${N})`;\n    const xs = modes();\n    const W = 480, x0 = -W/2 + 20, x1 = W/2 - 20;\n    const stepX = (x1 - x0) / (xs.length - 1);\n    const baseY = 80;\n    svg.appendChild(SVG('line',{x1:x0-10,y1:baseY,x2:x1+10,y2:baseY,stroke:'var(--mute)','stroke-width':1}));\n    const lblP = SVG('text',{x:x1+24,y:baseY+5,'text-anchor':'start','font-size':12,fill:'var(--mute)'}); lblP.textContent='p'; svg.appendChild(lblP);\n    const lblE = SVG('text',{x:x0-24,y:-110,'text-anchor':'end','font-size':12,fill:'var(--mute)'}); lblE.textContent='E_p'; svg.appendChild(lblE);\n    const Emax = E(N);\n    for(let i = 0; i < xs.length; i++){\n      const p = xs[i];\n      const x = x0 + i * stepX;\n      const e = E(p);\n      const yE = baseY - 30 - (e/Emax) * 130;\n      const k = key(p);\n      const n = occ[k] || 0;\n      svg.appendChild(SVG('line',{x1:x,y1:baseY,x2:x,y2:yE+8,stroke:'var(--line)','stroke-width':0.8,'stroke-dasharray':'2 3'}));\n      const r = SVG('rect',{x:x-14,y:yE,width:28,height:18,rx:4,fill:n>0?'var(--panel2)':'transparent',stroke:'var(--cyan)','stroke-width':1.2,style:'cursor:pointer'});\n      r.dataset.p = String(p);\n      r.addEventListener('click', () => clickMode(p));\n      svg.appendChild(r);\n      const lbl = SVG('text',{x:x,y:yE-4,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      lbl.textContent = (p > 0 ? '+' : '') + p;\n      svg.appendChild(lbl);\n      const nT = SVG('text',{x:x,y:yE+13,'text-anchor':'middle','font-size':11,fill:n>0?'var(--yellow)':'var(--mute)','font-weight':600,style:'pointer-events:none'});\n      nT.textContent = String(n);\n      svg.appendChild(nT);\n      for(let q = 0; q < n; q++){\n        const dy = baseY - 12 - q * 9;\n        svg.appendChild(SVG('circle',{cx:x,cy:dy,r:3.5,fill:'var(--yellow)',stroke:'var(--bg)','stroke-width':0.8,style:'pointer-events:none'}));\n      }\n    }\n    const stateStr = (() => {\n      const ks = Object.keys(occ).sort((a,b)=>(+a)-(+b));\n      if(ks.length === 0) return '|0⟩  (vacuum)';\n      const parts = ks.map(k => `${occ[k]}_{p=${k}}`);\n      return `|${parts.join(', ')}⟩`;\n    })();\n    const t = SVG('text',{x:0,y:-130,'text-anchor':'middle','font-size':13,fill:'var(--ink)'});\n    t.textContent = `Fock-space state: ${stateStr}`;\n    svg.appendChild(t);\n    const capped = stat === 'bose' && Object.values(occ).some(v => v >= 5);\n    const capNote = capped ? '    (boson cap: 5 quanta per mode for display — click again to wrap to 0)' : '';\n    out.textContent = `statistics: ${stat === 'bose' ? 'bosonic (any occupation; display caps at 5/mode)' : 'fermionic (Pauli: 0 or 1)'}    N = ${totalN()}    Σp = ${totalP()}    E = ${totalE().toFixed(3)} (units of m)    Click mode boxes to add/remove quanta. The vacuum |0⟩ is the no-particle state; click any mode to populate it.${capNote}`;\n  }\n  cutoff.addEventListener('input', () => { occ = {}; draw(); });\n  btnBose.addEventListener('click', () => { stat = 'bose'; btnBose.classList.add('active'); btnFermi.classList.remove('active'); draw(); });\n  btnFermi.addEventListener('click', () => {\n    stat = 'fermi';\n    btnFermi.classList.add('active'); btnBose.classList.remove('active');\n    for(const k in occ) if(occ[k] > 1) occ[k] = 1;\n    draw();\n  });\n  btnClear.addEventListener('click', () => { occ = {}; draw(); });\n  draw();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>A <strong>field</strong> $\\varphi$ has a number at each place $x$ and each time $t$. We take the <a href=\"./klein-gordon-equation.html#equation\">equation of Klein and Gordon</a> $\\partial_t^2\\varphi=\\partial_x^2\\varphi-m^2\\varphi$ on a circle of the length $2\\pi$, with $\\hbar=c=1$. For $m=0$ it describes the string. Its energy is <p style=\"text-align:center\">$\\displaystyle H=\\tfrac12\\int_0^{2\\pi}\\bigl((\\partial_t\\varphi)^2+(\\partial_x\\varphi)^2+m^2\\varphi^2\\bigr)\\,dx.$</p></p>\n<div class=\"ok\"><strong>Theorem.</strong> Write $\\varphi=\\sum_jq_j(t)\\,e_j(x)$, where the $e_j$ are the functions $\\cos kx$ and $\\sin kx$, each multiplied by a number so that $\\int e_j^2\\,dx=1$. Then each $q_j$ moves like a spring with the frequency $\\omega_k=\\sqrt{k^2+m^2}$, and the energies are added:\n<p style=\"text-align:center\">$\\displaystyle \\ddot q_j=-\\omega_k^2q_j,\\qquad H=\\sum_j\\tfrac12\\bigl(\\dot q_j^2+\\omega_k^2q_j^2\\bigr).$</p></div>\n<p><strong>Proof.</strong> We have $\\partial_x^2e_j=-k^2e_j$. So the equation of the field says $\\sum\\ddot q_je_j=\\sum(-k^2-m^2)q_je_j$, and we can compare both sides for each $j$. For the energy we use that the integral of $e_ie_j$ is $0$ for $i\\ne j$. By parts, $\\int(\\partial_x\\varphi)^2dx=-\\int\\varphi\\,\\partial_x^2\\varphi\\,dx=\\sum k^2q_j^2$. $\\square$</p>\n<p>Now we know what to do. We have springs, and we know the quantum theory of a spring. For each one we take operators $q$ and $p$ with $qp-pq=i$ and the energy $\\frac12(p^2+\\omega^2q^2)$. Let <p style=\"text-align:center\">$\\displaystyle a=\\frac{\\omega q+ip}{\\sqrt{2\\omega}},\\qquad a^\\dagger=\\frac{\\omega q-ip}{\\sqrt{2\\omega}}.$</p></p>\n<div class=\"ok\"><strong>Theorem.</strong> We have $aa^\\dagger-a^\\dagger a=1$, and the energy is $H=\\omega\\,(a^\\dagger a+\\frac12)$. If a state has the energy $E$, then $a^\\dagger$ makes from it a state with the energy $E+\\omega$, and $a$ makes one with the energy $E-\\omega$ or gives $0$. The possible energies are $\\omega(n+\\frac12)$ with $n=0,1,2,\\dots$</div>\n<p><strong>Proof.</strong> We multiply out: $a^\\dagger a=\\frac1{2\\omega}(\\omega^2q^2+p^2+i\\omega(qp-pq))=\\frac H\\omega-\\frac12$. In the other order the last term has the other sign. This gives the first two claims. From them, $Ha^\\dagger=a^\\dagger H+\\omega a^\\dagger$ and $Ha=aH-\\omega a$. So if $H\\psi=E\\psi$, then $Ha^\\dagger\\psi=(E+\\omega)a^\\dagger\\psi$, and the same for $a$ with $-\\omega$. The energy is never negative, so after some steps down $a$ must give $0$. In the last state before this $a^\\dagger a\\psi=0$, so its energy is $\\frac\\omega2$. All others lie whole steps $\\omega$ above it. $\\square$</p>\n<p>So a wave cannot have any energy. It takes energy only in portions of the size $\\omega_k=\\sqrt{k^2+m^2}$. But this is exactly the energy of a particle with the mass $m$ and the momentum $k$! This is the main idea of <strong>quantum field theory</strong>: the number $n$ of a spring is the number of <strong>particles</strong> in this wave. From $\\cos kx$ and $\\sin kx$ we build the waves $e^{ikx}$ and $e^{-ikx}$. They belong to the momenta $k$ and $-k$.</p>\n<p>The state in which all $n$ are $0$ is the <strong>vacuum</strong>. It has no particles, but its field is not $0$. Each spring has the energy $\\frac{\\omega_k}2$, and the sum of all these is infinite. We measure only differences of energies, so we count from there and leave this number out. There is a second infinite number: the mean of $\\varphi(x)^2$ in the vacuum is $\\frac1{2\\pi}\\sum_k\\frac1{2\\omega_k}=\\infty$. So the field <em>at one point</em> is not a good operator. Only means of $\\varphi$ over a small region are. One says that $\\varphi$ is a <strong>distribution</strong> with operators as values.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "qft-canonical-quantization",
-          "html": "<div class=\"quiz\" data-concept=\"qft-canonical-quantization\"></div>"
+          "type": "widget-script",
+          "ref": "qft-modes"
         },
         {
           "type": "raw",
@@ -52,19 +77,16 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-field-theory.html#fock-space\">Quantum field theory</a> · Fock space and multi-particle states</div>\n    <div><a href=\"./quantum-field-theory.html#path-integral\">Quantum field theory</a> · The Feynman path integral</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "qft-canonical-quantization",
+          "html": "<div class=\"quiz\" data-concept=\"qft-canonical-quantization\"></div>"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-field-theory.html#fock-space\">Quantum field theory</a> · Fock space, bosons and fermions</div>\n    <div><a href=\"./quantum-field-theory.html#path-integral\">Quantum field theory</a> · Sums over all histories of a field</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -73,30 +95,66 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"fock-space\">\n<h2>2. States with many particles</h2>\n<p>Now we need no strings any more. A state is a list of numbers: how many particles have each momentum. In the figure the particles have the mass $12$, and we look at only five momenta. The energy of each particle is $\\sqrt{p^2+12^2}$. It stands above the column.</p>\n<p>There are two kinds of particles. Of the first kind, the <strong>bosons</strong>, any number may have the same momentum. Of the second kind, the <strong>fermions</strong>, there is at most one in each state. Which states have a small energy?</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"fock-space\">\n<h2>2. Fock space and multi-particle states</h2>\n\n<p>The Hilbert space of a free field is the <strong>Fock space</strong></p>\n\n$$\\mathcal{F} \\;=\\; \\bigoplus_{n\\ge 0}\\mathcal{H}^{(n)},\\qquad \\mathcal{H}^{(0)} = \\mathbb{C}\\cdot|0\\rangle,\\quad \\mathcal{H}^{(1)} = \\mathcal{H}_1,$$\n\n<p>and for each $n\\ge 2$, $\\mathcal{H}^{(n)} = \\mathrm{Sym}^n\\mathcal{H}_1$ (bosons) or $\\mathcal{H}^{(n)} = \\Lambda^n\\mathcal{H}_1$ (fermions). The (anti)symmetrization is automatic — it falls out of the (anti)commutation algebra of the creation operators:</p>\n\n$$a_p^\\dagger a_q^\\dagger|0\\rangle = +a_q^\\dagger a_p^\\dagger|0\\rangle\\ \\text{(boson)},\\qquad b_p^\\dagger b_q^\\dagger|0\\rangle = -b_q^\\dagger b_p^\\dagger|0\\rangle\\ \\text{(fermion)}.$$\n\n<p>Setting $p=q$ in the fermion case gives $b_p^\\dagger b_p^\\dagger|0\\rangle = 0$ — the <strong>Pauli exclusion principle</strong> as a structural identity, not an axiom. The <strong>spin-statistics theorem</strong> (Pauli 1940) shows that integer spin must use commutators and half-integer spin must use anticommutators: any other choice is incompatible with Lorentz invariance and microcausality $[\\mathcal{O}(x),\\mathcal{O}(y)]=0$ for spacelike-separated $x,y$ (i.e. $(x-y)^2 < 0$ in the mostly-minus signature used in §4).</p>\n\n<p>The number operator $\\hat N = \\int (d^3p/(2\\pi)^3 2E_p)\\,a_p^\\dagger a_p$ satisfies $\\hat N|n_{p_1},\\ldots,n_{p_k}\\rangle = (n_{p_1}+\\cdots+n_{p_k})|\\cdots\\rangle$ — Fock states are simultaneous eigenstates of $\\hat N$ and $H$. This is the field-theoretic upgrade of the harmonic-oscillator ladder: each momentum slot has its own ladder, and the global state is a tensor of single-mode kets.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "vacuum-planes",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-qf-fock",
-            "title": "Fill the columns",
-            "hint": "choose the kind of particles and press the columns",
-            "figure": "fock",
-            "controls": "<div class=\"row\" id=\"fo-k\" role=\"group\" aria-label=\"The kind of particles\"><button type=\"button\" data-v=\"bose\">bosons</button><button type=\"button\" data-v=\"fermi\">fermions</button></div>"
+            "widgetId": "qft-fock",
+            "title": "Spin-statistics on display: drag particles to swap",
+            "layout": [
+              {
+                "kind": "row",
+                "buttons": [
+                  {
+                    "id": "qft-fock-bose",
+                    "className": "active",
+                    "label": "bosons: $|p_1, p_2\\rangle = +|p_2, p_1\\rangle$"
+                  },
+                  {
+                    "id": "qft-fock-fermi",
+                    "label": "fermions: $|p_1, p_2\\rangle = -|p_2, p_1\\rangle$"
+                  }
+                ]
+              },
+              {
+                "kind": "row",
+                "buttons": [
+                  {
+                    "id": "qft-fock-swap",
+                    "label": "swap particles"
+                  },
+                  {
+                    "id": "qft-fock-same",
+                    "label": "put both in same mode"
+                  },
+                  {
+                    "id": "qft-fock-reset",
+                    "label": "reset"
+                  }
+                ]
+              },
+              {
+                "kind": "svg",
+                "id": "qft-fock-svg",
+                "viewBox": "-220 -130 440 260",
+                "width": "100%",
+                "height": 300,
+                "titleText": "Two-particle (anti)symmetric Fock state"
+              },
+              {
+                "kind": "readout",
+                "id": "qft-fock-out"
+              }
+            ],
+            "hint": "two particles, two slots; toggle bose/fermi and watch the wave-function sign",
+            "bodyScript": "  const svg = document.getElementById('qft-fock-svg');\n  const out = document.getElementById('qft-fock-out');\n  const bBose = document.getElementById('qft-fock-bose');\n  const bFermi = document.getElementById('qft-fock-fermi');\n  const bSwap = document.getElementById('qft-fock-swap');\n  const bSame = document.getElementById('qft-fock-same');\n  const bReset = document.getElementById('qft-fock-reset');\n  let stat = 'bose';\n  let p1 = 1, p2 = 2;\n  let sign = +1;\n  let history = [];\n  function setBose(){ stat='bose'; bBose.classList.add('active'); bFermi.classList.remove('active'); reset(); }\n  function setFermi(){ stat='fermi'; bFermi.classList.add('active'); bBose.classList.remove('active'); reset(); }\n  function reset(){ p1=1; p2=2; sign=+1; history=['initial']; draw(); }\n  function swap(){\n    const t = p1; p1 = p2; p2 = t;\n    sign = stat === 'fermi' ? -sign : +sign;\n    history.push('swap');\n    draw();\n  }\n  function same(){ p1 = 1; p2 = 1; sign = +1; history.push('same-mode'); draw(); }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const slotX = [-100, 0, 100];\n    const slotY = -10;\n    for(let i = 0; i < 3; i++){\n      const x = slotX[i];\n      svg.appendChild(SVG('rect',{x:x-26,y:slotY-26,width:52,height:52,rx:6,fill:'var(--panel2)',stroke:'var(--line)','stroke-width':1.2}));\n      const lbl = SVG('text',{x:x,y:slotY+44,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n      lbl.textContent = `p = ${i+1}`;\n      svg.appendChild(lbl);\n    }\n    const slot1 = slotX[p1-1], slot2 = slotX[p2-1];\n    const sameSlot = (p1 === p2);\n    const collide = stat === 'fermi' && sameSlot;\n    const colA = collide ? 'var(--pink)' : 'var(--cyan)';\n    const colB = collide ? 'var(--pink)' : 'var(--yellow)';\n    if(sameSlot){\n      svg.appendChild(SVG('circle',{cx:slot1-9,cy:slotY,r:9,fill:colA,stroke:'var(--bg)','stroke-width':1.5}));\n      svg.appendChild(SVG('circle',{cx:slot1+9,cy:slotY,r:9,fill:colB,stroke:'var(--bg)','stroke-width':1.5}));\n      const lbl = SVG('text',{x:slot1-9,y:slotY+4,'text-anchor':'middle','font-size':10,fill:'var(--on-accent)','font-weight':700}); lbl.textContent='1'; svg.appendChild(lbl);\n      const lbl2 = SVG('text',{x:slot1+9,y:slotY+4,'text-anchor':'middle','font-size':10,fill:'var(--on-accent)','font-weight':700}); lbl2.textContent='2'; svg.appendChild(lbl2);\n    } else {\n      svg.appendChild(SVG('circle',{cx:slot1,cy:slotY,r:11,fill:colA,stroke:'var(--bg)','stroke-width':1.5}));\n      svg.appendChild(SVG('circle',{cx:slot2,cy:slotY,r:11,fill:colB,stroke:'var(--bg)','stroke-width':1.5}));\n      const lbl1 = SVG('text',{x:slot1,y:slotY+4,'text-anchor':'middle','font-size':11,fill:'var(--on-accent)','font-weight':700}); lbl1.textContent='1'; svg.appendChild(lbl1);\n      const lbl2 = SVG('text',{x:slot2,y:slotY+4,'text-anchor':'middle','font-size':11,fill:'var(--on-accent)','font-weight':700}); lbl2.textContent='2'; svg.appendChild(lbl2);\n    }\n    const titleText = stat === 'bose' ? 'Symmetric (boson)' : 'Antisymmetric (fermion)';\n    const tT = SVG('text',{x:0,y:-95,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600}); tT.textContent=titleText; svg.appendChild(tT);\n    let stateText;\n    if(collide){\n      stateText = `b†_{p=${p1}} b†_{p=${p2}} |0⟩ = 0  (Pauli exclusion: identical fermions cannot share a state)`;\n    } else if(sameSlot){\n      stateText = `(a†_{p=${p1}})² |0⟩ = √2 · |2_{p=${p1}}⟩  (double-occupation, allowed for bosons)`;\n    } else {\n      const op = stat === 'bose' ? 'a†' : 'b†';\n      stateText = `${op}_{p=${p1}} ${op}_{p=${p2}} |0⟩  =  ${sign>0?'+':'−'} ${op}_{p=${p2}} ${op}_{p=${p1}} |0⟩`;\n    }\n    const tS = SVG('text',{x:0,y:80,'text-anchor':'middle','font-size':11,fill:collide?'var(--pink)':'var(--ink)'});\n    tS.textContent = stateText;\n    svg.appendChild(tS);\n    const tHist = SVG('text',{x:0,y:100,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n    tHist.textContent = `history: ${history.slice(-4).join(' → ')}    structural sign per single swap: ${stat==='fermi'?'−1 (antisymmetric)':'+1 (symmetric)'}    cumulative after ${history.length-1} swap(s): ${sign>0?'+1':'−1'}`;\n    svg.appendChild(tHist);\n    let label;\n    if(collide){ label = 'state vanishes'; }\n    else if(sameSlot){ label = 'double occupancy (boson)'; }\n    else { label = `swap parity: ${sign>0 ? '+1 (symmetric)' : '−1 (antisymmetric)'}`; }\n    out.textContent = `statistics: ${stat}    state: ${stateText}    ${label}    Click 'swap' to exchange the two particles. Bosons keep the sign; fermions flip it. Try 'put both in same mode' under fermion statistics: the state vanishes — that's Pauli exclusion derived, not assumed.`;\n  }\n  bBose.addEventListener('click', setBose);\n  bFermi.addEventListener('click', setFermi);\n  bSwap.addEventListener('click', swap);\n  bSame.addEventListener('click', same);\n  bReset.addEventListener('click', reset);\n  reset();"
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>For each momentum $k$ there are operators $a_k$ and $a_k^\\dagger$. The second one adds a particle, the first one takes one away. The space with the basis $|n_1,n_2,\\dots\\rangle$, where only finitely many numbers are not $0$, is the <strong>Fock space</strong> (after its completion). For bosons the operators of different springs do not disturb each other: <p style=\"text-align:center\">$\\displaystyle a_ka_l^\\dagger-a_l^\\dagger a_k=\\begin{cases}1&k=l\\\\0&k\\ne l\\end{cases},\\qquad a_k^\\dagger a_l^\\dagger=a_l^\\dagger a_k^\\dagger.$</p> So it makes no difference which particle came first. The particles have no names.</p>\n<p>For fermions all minus signs are replaced by plus signs: $b_kb_l^\\dagger+b_l^\\dagger b_k=1$ or $0$, and $b_k^\\dagger b_l^\\dagger=-b_l^\\dagger b_k^\\dagger$. For $k=l$ this says $b_k^\\dagger b_k^\\dagger=0$. Two particles in the same state are impossible. This is the <strong>rule of Pauli</strong>. Electrons are fermions, and particles of light are bosons. In a theory that fits special relativity, one has no choice: particles with whole spin are bosons, and those with half spin, as in the <a href=\"./dirac-equation.html#spin-half\">equation of Dirac</a>, are fermions (Fierz 1939, Pauli 1940).</p>\n<div class=\"ok\"><strong>Theorem.</strong> A state of $N$ particles with the mass $m$ and the momenta $p_1,\\dots,p_N$ has the energy <p style=\"text-align:center\">$\\displaystyle E\\ge\\sqrt{(Nm)^2+P^2},\\qquad P=p_1+\\dots+p_N.$</p></div>\n<p><strong>Proof.</strong> Draw the arrows $(m,p_1),\\dots,(m,p_N)$ in a plane, one after the other. The energy $\\sqrt{m^2+p_i^2}$ is the length of an arrow, so $E$ is the length of the whole way. The way ends at $(Nm,P)$. No way is shorter than the straight line. $\\square$</p>\n<p>So the vacuum is the only state with the energy $0$, and there is a gap of the size $m$ above it. There are no negative energies any more. How does this fit to the waves with negative frequency, which made trouble in the equations of <a href=\"./klein-gordon-equation.html#negative-energy\">Klein and Gordon</a> and <a href=\"./dirac-equation.html#antiparticles\">Dirac</a>? The field has two parts, <p style=\"text-align:center\">$\\displaystyle \\varphi(x,t)=\\sum_k\\frac1{\\sqrt{2\\pi\\cdot2\\omega_k}}\\bigl(a_k\\,e^{i(kx-\\omega_kt)}+a_k^\\dagger\\,e^{-i(kx-\\omega_kt)}\\bigr).$</p> The part with the “wrong” sign does not describe a particle with negative energy. It <em>makes</em> a particle with positive energy. For the electron the field $\\psi$ contains the operator $b_k$, which removes an electron, and another operator $d_k^\\dagger$, which makes a positron. So antiparticles are there from the beginning, without a full sea.</p>"
+          "type": "widget-script",
+          "ref": "qft-fock"
         },
         {
           "type": "raw",
@@ -109,11 +167,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -122,30 +176,67 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"path-integral\">\n<h2>3. The sum over all histories</h2>\n<p>There is a second way to compute with fields. On the page about the <a href=\"./schrodinger-equation.html#path-integral\">equation of Schrödinger</a> we added an arrow $e^{iS}$ for each path of a particle, where $S$ is the action. For a field we add over all <em>histories</em> of the field. Such sums become much simpler with a trick: we replace the time $t$ by $-i\\tau$. Then the arrows turn into positive numbers $e^{-S}$, and we can speak of weights.</p>\n<p>In the figure we look at a field at only one place, at five times. For the values $\\varphi_0,\\dots,\\varphi_4$ the action is <p style=\"text-align:center\">$\\displaystyle S=\\sum_{j}\\tfrac12(\\varphi_{j+1}-\\varphi_j)^2+\\sum_{j}\\tfrac12m^2\\varphi_j^2.$</p> The first sum punishes jumps, the second one the distance from $0$. The values at both ends are fixed, so we leave them out in the second sum. Which history has the largest weight?</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"path-integral\">\n<h2>3. The Feynman path integral</h2>\n\n<p>An equivalent — and for many purposes more powerful — formulation of QFT is Feynman's <strong>path integral</strong>. The transition amplitude between field configurations $\\phi_i$ at time $t_i$ and $\\phi_f$ at time $t_f$ is</p>\n\n$$\\langle\\phi_f, t_f \\mid \\phi_i, t_i\\rangle \\;=\\; \\int_{\\phi(t_i)=\\phi_i}^{\\phi(t_f)=\\phi_f}\\!\\mathcal{D}\\phi\\;\\;\\exp\\!\\Bigl(\\,\\frac{i}{\\hbar}S[\\phi]\\,\\Bigr),\\qquad S[\\phi] = \\int d^4x\\,\\mathcal{L}(\\phi,\\partial\\phi).$$\n\n<p>The integral is over <em>every</em> field history with the given boundary conditions — classical solutions, near-misses, wildly non-classical zigzags. Each contributes the phase $e^{iS/\\hbar}$.</p>\n\n<p>The classical limit is <strong>stationary phase</strong>: as $\\hbar\\to 0$, the phase $S/\\hbar$ oscillates rapidly except near configurations where $\\delta S/\\delta\\phi = 0$ — exactly the Euler-Lagrange equation. Off-classical contributions cancel by destructive interference; the dominant configurations are <em>stationary</em>, not zero-action. Quantum corrections are the leading deviation: expand $S[\\phi_{\\mathrm{cl}} + \\eta]$ to quadratic order in the fluctuation $\\eta$, and the resulting Gaussian integral gives the one-loop result.</p>\n\n<p>Wick rotation $t \\to -i\\tau$ maps $iS \\to -S_E$ with $S_E > 0$; the path integral becomes</p>\n\n$$Z_E \\;=\\; \\int\\mathcal{D}\\phi\\;e^{-S_E[\\phi]/\\hbar}$$\n\n<p>— a Boltzmann sum, identical in form to a statistical-mechanics partition function. Euclidean QFT in $d$ dimensions and classical statistical mechanics in $d$ dimensions are the same formalism: phase transitions in spin systems map to RG flows of the dual QFT, lattice regularizations compute thermodynamic quantities, and Monte Carlo methods cross over freely. The Lorentzian theory is recovered by <a href=\"./complex-analysis.html#analytic-continuation\" data-auto-inline-link=\"1\" data-concept-id=\"analytic-continuation\" data-blurb=\"The identity theorem lets a holomorphic germ extend uniquely along paths; loops around branch points produce monodromy, and $\\log z$ or $\\sqrt z$ live naturally on a Riemann surface rather than $\\mathbb{C}\\setminus\\{0\\}$.\">analytic continuation</a> back to real time.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "vacuum-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-qf-history",
-            "title": "The most likely history",
-            "hint": "choose the mass and drag the three yellow points",
-            "figure": "history",
-            "controls": "<div class=\"row\" id=\"hi-m\" role=\"group\" aria-label=\"The square of the mass\"><button type=\"button\" data-v=\"mass\">$m^2=\\frac12$</button><button type=\"button\" data-v=\"zero\">$m=0$</button></div>"
+            "widgetId": "qft-paths",
+            "title": "Sum over paths: classical limit by stationary phase",
+            "hint": "drag $\\hbar$; classical (stationary-action) path emerges as the slider drops",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "qft-paths-hbar",
+                "label": "$\\hbar$:",
+                "min": 0.05,
+                "max": 3,
+                "value": 1.5,
+                "format": "separate",
+                "step": 0.05
+              },
+              {
+                "type": "span",
+                "id": "qft-paths-hbar-out"
+              },
+              {
+                "type": "slider",
+                "id": "qft-paths-n",
+                "label": "number of trial paths:",
+                "min": 3,
+                "max": 40,
+                "value": 20,
+                "format": "separate",
+                "step": 1
+              },
+              {
+                "type": "span",
+                "id": "qft-paths-n-out"
+              },
+              {
+                "type": "button",
+                "id": "qft-paths-redo",
+                "text": "resample paths"
+              }
+            ],
+            "svg": {
+              "id": "qft-paths-svg",
+              "viewBox": "-260 -150 520 280",
+              "width": "100%",
+              "height": 320,
+              "title": "Feynman sum over paths and stationary-phase concentration"
+            },
+            "readout": {
+              "id": "qft-paths-out"
+            },
+            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('qft-paths-svg');\n  const out = document.getElementById('qft-paths-out');\n  const hSlide = document.getElementById('qft-paths-hbar');\n  const hOut = document.getElementById('qft-paths-hbar-out');\n  const nSlide = document.getElementById('qft-paths-n');\n  const nOut = document.getElementById('qft-paths-n-out');\n  const redo = document.getElementById('qft-paths-redo');\n  let paths = [];\n  function makePaths(n){\n    const xs = []; for(let k = 0; k < 25; k++) xs.push(k/24);\n    const arr = [];\n    // Seed path 0 with the action-minimizing (y ≡ 0) classical solution so\n    // the small-ℏ stationary-phase concentration is visible.\n    arr.push({xs, ys: xs.map(() => 0)});\n    for(let i = 1; i < n; i++){\n      const amp = (Math.random() - 0.5) * 1.6;\n      const ph = Math.random() * Math.PI;\n      const ys = xs.map(x => amp * Math.sin(Math.PI * x + ph) * x * (1 - x));\n      arr.push({xs, ys});\n    }\n    return arr;\n  }\n  function action(p){\n    let S = 0;\n    for(let i = 1; i < p.xs.length; i++){\n      const dx = p.xs[i] - p.xs[i-1];\n      const dy = p.ys[i] - p.ys[i-1];\n      const v = dy / dx;\n      const yMid = (p.ys[i] + p.ys[i-1]) / 2;\n      S += (0.5 * v * v - 0.5 * 4 * yMid * yMid) * dx;\n    }\n    return 8 * S;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const hbar = +hSlide.value;\n    const n = +nSlide.value;\n    if(paths.length !== n) paths = makePaths(n);\n    hOut.textContent = `ℏ = ${hbar.toFixed(2)}`;\n    nOut.textContent = `n = ${n} paths`;\n    const W = 480, H = 220, x0 = -W/2 + 20, y0 = -H/2 + 20;\n    svg.appendChild(SVG('rect',{x:x0,y:y0,width:W-40,height:H-40,fill:'transparent',stroke:'var(--line)','stroke-width':0.8}));\n    const X = t => x0 + t * (W - 40);\n    const Y = y => y0 + (H - 40)/2 - y * 60;\n    svg.appendChild(SVG('line',{x1:x0,y1:Y(0),x2:x0+(W-40),y2:Y(0),stroke:'var(--line)','stroke-width':0.6,'stroke-dasharray':'2 4'}));\n    let sumRe = 0, sumIm = 0;\n    let actMin = Infinity, actMax = -Infinity;\n    paths.forEach(p => { const S = action(p); if(S<actMin) actMin=S; if(S>actMax) actMax=S; });\n    const span = Math.max(0.001, actMax - actMin);\n    // True coherent phase sum: each path contributes e^{iS/ℏ} with unit\n    // weight. Visual opacity tracks |ΔS/ℏ|: nearby-stationary paths add\n    // coherently and stay visible at small ℏ; far-from-classical paths\n    // oscillate rapidly and average to near-zero, dimmed to mimic that\n    // washing-out. Sort so the classical seed renders on top.\n    const ordered = paths.map((p,i) => ({p, S: action(p), i}))\n      .sort((a,b) => Math.abs(b.S - actMin) - Math.abs(a.S - actMin));\n    ordered.forEach(({p, S}) => {\n      const phase = S / hbar;\n      const dS = S - actMin;\n      // Coherence width: paths within ~ℏ of the stationary action add\n      // constructively; beyond that they wash out. Width ∝ ℏ matches the\n      // width of the stationary-phase saddle.\n      const coherent = Math.exp(-Math.pow(dS / Math.max(0.05, hbar), 2));\n      const norm = dS / span;\n      const isClass = norm < 0.02 || (S === actMin);\n      const col = isClass ? 'var(--yellow)' : (norm < 0.4 ? 'var(--cyan)' : 'var(--mute)');\n      const opacity = Math.max(0.06, isClass ? 0.95 : 0.15 + 0.7 * coherent);\n      let d = `M ${X(p.xs[0])} ${Y(p.ys[0])}`;\n      for(let i = 1; i < p.xs.length; i++) d += ` L ${X(p.xs[i])} ${Y(p.ys[i])}`;\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:col,'stroke-width':isClass?2.2:1.0,opacity:opacity.toFixed(3)}));\n      sumRe += Math.cos(phase);\n      sumIm += Math.sin(phase);\n    });\n    const cx = -180, cy = 80, R = 28;   // cy leaves room for the caption under the dial\n    svg.appendChild(SVG('circle',{cx,cy,r:R,fill:'transparent',stroke:'var(--line)','stroke-width':0.8}));\n    svg.appendChild(SVG('line',{x1:cx-R-2,y1:cy,x2:cx+R+2,y2:cy,stroke:'var(--line)','stroke-width':0.5}));\n    svg.appendChild(SVG('line',{x1:cx,y1:cy-R-2,x2:cx,y2:cy+R+2,stroke:'var(--line)','stroke-width':0.5}));\n    const aR = sumRe / Math.max(1, paths.length);\n    const aI = sumIm / Math.max(1, paths.length);\n    const aMag = Math.hypot(aR, aI);\n    const ang = Math.atan2(aI, aR);\n    const tipX = cx + R * Math.cos(ang) * Math.min(1, aMag * 1.2);\n    const tipY = cy + R * Math.sin(ang) * Math.min(1, aMag * 1.2);\n    drawArrow(svg, [cx, cy], [tipX, tipY], { color: 'var(--yellow)', markerId:'qft-paths-arr', width:1.6 });\n    const lblA = SVG('text',{x:cx,y:cy+R+14,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    lblA.textContent = `mean of exp(iS/ℏ)`;\n    svg.appendChild(lblA);\n    const lblM = SVG('text',{x:cx,y:cy-R-6,'text-anchor':'middle','font-size':10,fill:'var(--yellow)'});\n    lblM.textContent = `|sum| ≈ ${aMag.toFixed(3)}`;\n    svg.appendChild(lblM);\n    const note = hbar < 0.4\n      ? 'small ℏ: classical (yellow) path dominates by stationary phase.'\n      : hbar > 1.8\n        ? 'large ℏ: every path contributes coherently — fully quantum regime.'\n        : 'intermediate ℏ: classical path leads; near-classical paths interfere constructively.';\n    const ntT = SVG('text',{x:0,y:-130,'text-anchor':'middle','font-size':12,fill:'var(--ink)'});\n    ntT.textContent = note;\n    svg.appendChild(ntT);\n    out.textContent = `ℏ = ${hbar.toFixed(2)}    n = ${n}    classical action S_min = ${actMin.toFixed(3)}    sum vector |⟨e^{iS/ℏ}⟩| = ${aMag.toFixed(3)}    Yellow paths are within 5% of stationary action; cyan within 40%; grey are far. Drag ℏ down: see how off-classical contributions wash out by destructive interference, leaving the classical path.`;\n  }\n  hSlide.addEventListener('input', draw);\n  nSlide.addEventListener('input', () => { paths = []; draw(); });\n  redo.addEventListener('click', () => { paths = []; draw(); });\n  draw();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>In general $S=\\frac12\\sum A_{ij}\\varphi_i\\varphi_j$ with a symmetric matrix $A$, and $S\\gt0$ for $\\varphi\\ne0$. Then $e^{-S}$, divided by its integral, is a density of <a href=\"./probability-theory.html\">probability</a>. We write $\\langle\\ \\rangle$ for the mean.</p>\n<div class=\"ok\"><strong>Theorem</strong> (the mean of an exponential function)<strong>.</strong> Let $G=A^{-1}$. For all numbers $J_i$ we have\n<p style=\"text-align:center\">$\\displaystyle \\Bigl\\langle e^{\\sum J_i\\varphi_i}\\Bigr\\rangle=e^{\\frac12\\sum G_{ij}J_iJ_j}.$</p>\nIn particular $\\langle\\varphi_i\\rangle=0$ and $\\langle\\varphi_i\\varphi_j\\rangle=G_{ij}$.</div>\n<p><strong>Proof.</strong> We complete the square. With $\\varphi=\\eta+GJ$ we have $-\\frac12\\varphi^\\top A\\varphi+J^\\top\\varphi=-\\frac12\\eta^\\top A\\eta+\\frac12J^\\top GJ$. The integral over $\\eta$ is the same as without $J$. For the second claim we compare the terms with $J_i$ and with $J_iJ_j$ on both sides. $\\square$</p>\n<p>What does $G$ tell us? Let the time have no ends, so that $j$ runs through all whole numbers. Then $A$ has $2+m^2$ on the diagonal and $-1$ beside it.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $0\\lt r\\lt1$ be the number with $r+\\frac1r=2+m^2$. Then $G_{ij}=\\dfrac{r^{|i-j|}}{\\frac1r-r}$.</div>\n<p><strong>Proof.</strong> We check $AG=1$. Let $n=i-j$. For $n\\ne0$ the entry of $AG$ is, up to the denominator, $(2+m^2)r^{|n|}-r^{|n|-1}-r^{|n|+1}=0$. For $n=0$ it is $(2+m^2)-2r=\\frac1r-r$, and we divide by the same number. $\\square$</p>\n<p>So the values of the field forget each other. After each step only the part $r$ is left. For $m^2=\\frac12$ this is $r=\\frac12$. If the steps have the small length $\\varepsilon$ and the mass term is $\\varepsilon^2m^2$, then $r\\approx e^{-m\\varepsilon}$. So one can <strong>read off the mass from the way in which $G$ becomes smaller</strong>. This is not only a toy. In this way big computers find the mass of the proton from the theory of quarks, with four dimensions and millions of values.</p>\n<p>The weight $e^{-S}$ is the same as the <a href=\"./statistical-mechanics.html#boltzmann-canonical\">weight of Boltzmann</a> for a chain of magnets. So quantum field theory in imaginary time and statistical mechanics are the same mathematics, with one dimension more for the time.</p>"
+          "type": "widget-script",
+          "ref": "qft-paths"
         },
         {
           "type": "raw",
@@ -158,19 +249,11 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-field-theory.html#feynman-diagrams\">Quantum field theory</a> · Perturbation theory and Feynman diagrams</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-field-theory.html#feynman-diagrams\">Quantum field theory</a> · Pairs and Feynman diagrams</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -179,30 +262,59 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"feynman-diagrams\">\n<h2>4. Pictures for long sums</h2>\n<p>What is the mean of a product of <em>four</em> values, $\\langle\\varphi_1\\varphi_2\\varphi_3\\varphi_4\\rangle$? There is a rule with pictures. Join the points in pairs. Each line between $i$ and $j$ gives the factor $G_{ij}$, and all pictures are added.</p>\n<p>In the figure $G_{ij}=1$ for neighbours on the square and $G_{ij}=3$ across. We also want to see when the rule holds. So the values can have a mean that is not $0$. Then a point may stay alone, and it gives the mean as a factor.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"feynman-diagrams\">\n<h2>4. Perturbation theory and Feynman diagrams</h2>\n\n<aside class=\"note\"><strong>Convention.</strong> Throughout this page we work in <em>mostly-minus</em> signature $\\eta_{\\mu\\nu} = \\mathrm{diag}(+1,-1,-1,-1)$, matching the <a href=\"./dirac-equation.html#equation\">Dirac equation</a> page; an on-shell timelike 4-momentum carries $p^2 = E^2 - |\\vec p|^2 = m^2 > 0$, which is what makes the Feynman propagator $i/(p^2 - m^2 + i\\epsilon)$ have its pole at the physical mass. <a href=\"./special-relativity.html#minkowski\">Special relativity</a> and <a href=\"./klein-gordon-equation.html#equation\">Klein-Gordon</a> use the opposite mostly-plus convention; all amplitudes are convention-independent, but watch the sign when comparing $p^2-m^2$ across pages.</aside>\n\n<p>For an interacting theory $\\mathcal{L} = \\mathcal{L}_0 + \\mathcal{L}_{\\mathrm{int}}$, the path integral exponential factors as $e^{iS_0/\\hbar}\\,e^{iS_{\\mathrm{int}}/\\hbar}$ and one expands the second factor in powers of the coupling. <strong>Wick's theorem</strong> reduces time-ordered products of free fields to sums over pairwise contractions, and each surviving term is a <strong>Feynman diagram</strong>.</p>\n\n<p>The dictionary, in the canonical QED vocabulary:</p>\n\n<ul>\n<li><strong>Vertices</strong> come from $\\mathcal{L}_{\\mathrm{int}}$. The QED vertex is $-ie\\gamma^\\mu$ — one fermion line in, one fermion line out, one photon line.</li>\n<li><strong>Internal lines</strong> are <strong>propagators</strong>: $i/(p^2-m^2+i\\epsilon)$ for a scalar, $i(\\not{p}+m)/(p^2-m^2+i\\epsilon)$ for a Dirac fermion, $-i\\eta^{\\mu\\nu}/(p^2+i\\epsilon)$ for a Feynman-gauge photon. Internal lines are <em>off-shell</em> ($p^2\\ne m^2$) — they are virtual particles, not observable on their own.</li>\n<li><strong>External lines</strong> are on-shell wave functions $u(p),v(p),\\epsilon^\\mu(p)$ from the <strong>LSZ reduction formula</strong> (Lehmann-Symanzik-Zimmermann: the amputation rule that converts time-ordered correlation functions into physical scattering amplitudes by stripping external propagators and projecting onto on-shell states), with $p^2 = m^2$.</li>\n<li><strong>Closed loops</strong> introduce a momentum integral $\\int d^4k/(2\\pi)^4$ — this is where the famous UV divergences live.</li>\n</ul>\n\n<p>The textbook calculation $e^+e^-\\to\\mu^+\\mu^-$ at tree level gives $\\sigma = 4\\pi\\alpha^2/(3s)$ in the limit $\\sqrt s\\gg m_\\mu$. At $\\sqrt s = 100\\,\\mathrm{GeV}$ the cross-section is $\\sim 8.7\\times 10^{-3}\\,\\mathrm{nb} \\approx 8.7\\,\\mathrm{pb}$ — measured to subpercent precision at LEP, and the universal benchmark for $e^+e^-$ collider analyses.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "vacuum-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-qf-pairs",
-            "title": "Join the points",
-            "hint": "choose the number of points and the mean, and press two points to join them",
-            "figure": "pairs",
-            "controls": "<div class=\"row\" id=\"pa-n\" role=\"group\" aria-label=\"The number of points\"><span class=\"small\">points</span><button type=\"button\" data-v=\"4\">$4$</button><button type=\"button\" data-v=\"3\">$3$</button></div><div class=\"row\" id=\"pa-m\" role=\"group\" aria-label=\"The mean of the values\"><span class=\"small\">mean</span><button type=\"button\" data-v=\"0\">$0$</button><button type=\"button\" data-v=\"2\">$2$</button></div>"
+            "widgetId": "qft-diagrams",
+            "title": "Feynman amplitude assembly: $e^+e^- \\to \\mu^+\\mu^-$ tree, plus a one-loop correction",
+            "hint": "slide energy; click to add a vacuum-polarization bubble; tree finite, loop diverges",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "qft-diag-energy",
+                "label": "$\\sqrt s$ (GeV):",
+                "min": 10,
+                "max": 500,
+                "value": 91,
+                "format": "separate",
+                "step": 5
+              },
+              {
+                "type": "span",
+                "id": "qft-diag-energy-out"
+              },
+              {
+                "type": "button",
+                "id": "qft-diag-tree",
+                "text": "tree only",
+                "class": "active"
+              },
+              {
+                "type": "button",
+                "id": "qft-diag-loop",
+                "text": "+ one-loop vacuum polarization"
+              }
+            ],
+            "svg": {
+              "id": "qft-diag-svg",
+              "viewBox": "-240 -130 480 260",
+              "width": "100%",
+              "height": 300,
+              "title": "QED tree and one-loop diagrams"
+            },
+            "readout": {
+              "id": "qft-diag-out"
+            },
+            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('qft-diag-svg');\n  const out = document.getElementById('qft-diag-out');\n  const eSlide = document.getElementById('qft-diag-energy');\n  const eOut = document.getElementById('qft-diag-energy-out');\n  const bTree = document.getElementById('qft-diag-tree');\n  const bLoop = document.getElementById('qft-diag-loop');\n  const ALPHA = 1/137.036;\n  let mode = 'tree';\n  function setTree(){ mode='tree'; bTree.classList.add('active'); bLoop.classList.remove('active'); draw(); }\n  function setLoop(){ mode='loop'; bLoop.classList.add('active'); bTree.classList.remove('active'); draw(); }\n  function squiggle(svg, x1, y, x2, color){\n    const n = 8, d = (x2 - x1) / n;\n    let path = `M ${x1} ${y}`;\n    for(let i = 1; i <= n; i++){\n      const cx = x1 + d * (i - 0.5);\n      const cy = y + (i % 2 ? -6 : 6);\n      const tx = x1 + d * i;\n      path += ` Q ${cx} ${cy} ${tx} ${y}`;\n    }\n    svg.appendChild(SVG('path',{d:path,fill:'none',stroke:color,'stroke-width':1.4}));\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const sqrt_s = +eSlide.value;\n    eOut.textContent = `√s = ${sqrt_s} GeV`;\n    const s = sqrt_s * sqrt_s;\n    const sigma_tree_GeVm2 = (4 * Math.PI / 3) * ALPHA * ALPHA / s;\n    const sigma_tree_nb = sigma_tree_GeVm2 * 3.89e5;\n    const verticalCenter = -10;\n    const eIn1 = [-180, verticalCenter - 60];\n    const eIn2 = [-180, verticalCenter + 60];\n    const v1 = [-60, verticalCenter];\n    const v2 = [60, verticalCenter];\n    const muOut1 = [180, verticalCenter - 60];\n    const muOut2 = [180, verticalCenter + 60];\n    drawArrow(svg, eIn1, v1, { color:'var(--cyan)', markerId:'qft-diag-arr-1', width:1.4 });\n    drawArrow(svg, eIn2, v1, { color:'var(--cyan)', markerId:'qft-diag-arr-2', width:1.4 });\n    const tIn1 = SVG('text',{x:eIn1[0]-12,y:eIn1[1]+5,'text-anchor':'end','font-size':12,fill:'var(--cyan)'}); tIn1.textContent='e⁻'; svg.appendChild(tIn1);\n    const tIn2 = SVG('text',{x:eIn2[0]-12,y:eIn2[1]+5,'text-anchor':'end','font-size':12,fill:'var(--cyan)'}); tIn2.textContent='e⁺'; svg.appendChild(tIn2);\n    drawArrow(svg, v2, muOut1, { color:'var(--yellow)', markerId:'qft-diag-arr-3', width:1.4 });\n    drawArrow(svg, v2, muOut2, { color:'var(--yellow)', markerId:'qft-diag-arr-4', width:1.4 });\n    const tOut1 = SVG('text',{x:muOut1[0]+12,y:muOut1[1]+5,'text-anchor':'start','font-size':12,fill:'var(--yellow)'}); tOut1.textContent='μ⁻'; svg.appendChild(tOut1);\n    const tOut2 = SVG('text',{x:muOut2[0]+12,y:muOut2[1]+5,'text-anchor':'start','font-size':12,fill:'var(--yellow)'}); tOut2.textContent='μ⁺'; svg.appendChild(tOut2);\n    squiggle(svg, v1[0]+4, v1[1], v2[0]-4, 'var(--violet)');\n    const tPh = SVG('text',{x:0,y:verticalCenter-10,'text-anchor':'middle','font-size':11,fill:'var(--violet)'}); tPh.textContent='γ*'; svg.appendChild(tPh);\n    svg.appendChild(SVG('circle',{cx:v1[0],cy:v1[1],r:4,fill:'var(--ink)'}));\n    svg.appendChild(SVG('circle',{cx:v2[0],cy:v2[1],r:4,fill:'var(--ink)'}));\n    let loopFactor = 0;\n    let loopOK = true;\n    if(mode === 'loop'){\n      const lc = [0, verticalCenter];\n      svg.appendChild(SVG('circle',{cx:lc[0],cy:lc[1],r:14,fill:'transparent',stroke:'var(--pink)','stroke-width':1.4}));\n      const lblL = SVG('text',{x:lc[0],y:lc[1]-22,'text-anchor':'middle','font-size':10,fill:'var(--pink)'});\n      lblL.textContent = '1-loop vac. pol. (Π)';\n      svg.appendChild(lblL);\n      const Lambda_GeV = 1e16;\n      const m = 0.000511;\n      loopFactor = (ALPHA / (3 * Math.PI)) * Math.log(Lambda_GeV / m);\n      loopOK = isFinite(loopFactor);\n    }\n    const tT = SVG('text',{x:0,y:-115,'text-anchor':'middle','font-size':12,fill:'var(--ink)','font-weight':600});\n    tT.textContent = mode === 'tree' ? 'tree-level diagram' : 'tree + 1-loop vacuum polarization (UV-divergent without renormalization)';\n    svg.appendChild(tT);\n    const lines = [\n      `tree amplitude: |M|² ∝ e⁴ / s, σ_tree = (4πα²/3s) ≈ ${sigma_tree_nb.toExponential(3)} nb`,\n    ];\n    if(mode === 'loop'){\n      lines.push(`vac. pol. log (drives running α): (α/3π) ln(Λ/m_e) ≈ ${loopFactor.toFixed(3)} (Λ = 10¹⁶ GeV, m_e = 0.511 MeV)`);\n      lines.push('without renormalization the loop diverges as Λ → ∞ — must absorb into Z-factors. See §5.');\n    }\n    lines.forEach((line,i) => {\n      const tt = SVG('text',{x:0,y:90+i*16,'text-anchor':'middle','font-size':11,fill: i===2 ? 'var(--pink)' : 'var(--mute)'});\n      tt.textContent = line;\n      svg.appendChild(tt);\n    });\n    out.textContent = `√s = ${sqrt_s} GeV    σ_tree(e⁺e⁻ → μ⁺μ⁻) = ${sigma_tree_nb.toExponential(3)} nb    mode: ${mode}    The tree diagram has one virtual photon (violet wavy line) connecting the e⁺e⁻ vertex (left) to the μ⁺μ⁻ vertex (right). Adding a one-loop vacuum-polarization bubble (pink) on the photon line introduces an integral ∫d⁴k/k² that diverges logarithmically — the cure is renormalization, and the resulting (α/3π) ln(Λ/m) is what drives the running of α.`;\n  }\n  eSlide.addEventListener('input', draw);\n  bTree.addEventListener('click', setTree);\n  bLoop.addEventListener('click', setLoop);\n  draw();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<div class=\"ok\"><strong>Theorem</strong> (Isserlis 1918, Wick 1950)<strong>.</strong> For the density $e^{-S}$ of section 3 the mean $\\langle\\varphi_1\\cdots\\varphi_n\\rangle$ is $0$ if $n$ is odd. If $n$ is even, it is the sum over all ways to put $1,\\dots,n$ into pairs, where each pair $\\{i,j\\}$ gives the factor $G_{ij}$.</div>\n<p><strong>Proof.</strong> We compare the terms with $J_1J_2\\cdots J_n$ on both sides of the first theorem of section 3. On the left side we find the mean $\\langle\\varphi_1\\cdots\\varphi_n\\rangle$. On the right side we write $\\frac12\\sum G_{ij}J_iJ_j$ with each pair $i\\ne j$ only once, as $\\sum_{i\\lt j}G_{ij}J_iJ_j$, plus terms with squares. The squares cannot help. The exponential function of the sum is the product of the factors $1+G_{ij}J_iJ_j+\\dots$ To get each $J_i$ exactly once, we must choose pairs that contain each number exactly once. $\\square$</p>\n<p>If the values have the mean $\\mu$, we write $\\varphi_i=\\mu+\\eta_i$ and multiply out. This gives the pictures with points that stand alone.</p>\n<h3>Particles that meet</h3>\n<p>So far the particles fly through each other. Let us add a term to the action, for example $\\lambda\\sum\\varphi_j^4$ with a small number $\\lambda$. We write $e^{-\\lambda\\varphi^4}=1-\\lambda\\varphi^4+\\frac12\\lambda^2\\varphi^8-\\dots$ and use the rule with pairs. Each factor $\\varphi_j^4$ is a point where <em>four</em> lines end. So we get larger pictures, the <strong>Feynman diagrams</strong> (1949). In real time and with momenta the rules look like this, for electrons and light:</p>\n<table class=\"plain small\">\n<thead><tr><th>Part of the picture</th><th>Meaning</th><th>Factor</th></tr></thead>\n<tbody>\n<tr><td>inner line</td><td>a particle on its way between two points</td><td>$\\frac i{p^2-m^2}$ for a particle without spin</td></tr>\n<tr><td>point</td><td>an electron sends out or takes in light</td><td>$e$, with $e^2=4\\pi\\alpha$ and $\\alpha\\approx\\frac1{137}$</td></tr>\n<tr><td>outer line</td><td>a particle that comes in or goes out</td><td>a wave with $p^2=m^2$</td></tr>\n<tr><td>closed loop</td><td>a momentum that is not fixed</td><td>an integral over this momentum</td></tr>\n</tbody></table>\n<p>In an inner line $p^2$ need not be $m^2$. Such a line is a part of a formula and not a particle that one could catch. A simple example: an electron and a positron meet and become a muon and its antiparticle. The simplest picture has two points, so the chance has the factor $\\alpha^2$. If the energy $\\sqrt s$ is much larger than all masses, and if we look only at the electric force, one finds the area $\\sigma=\\frac{4\\pi\\alpha^2}{3s}$. A second example: the electron is a small magnet. One loop changes its strength by the part $\\frac\\alpha{2\\pi}\\approx0.00116$ (Schwinger 1948). This fits the measurements in the first three digits, and with more loops the agreement is one of the best in all of science.</p>\n<h3>Do these sums have a value?</h3>\n<p>We test this for one single value $x$ in place of the field: $Z(\\lambda)=\\frac1{\\sqrt{2\\pi}}\\int e^{-x^2/2-\\lambda x^4}dx$ with $\\lambda\\ge0$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The series $\\displaystyle\\sum_n\\frac{(-\\lambda)^n}{n!}\\,1\\cdot3\\cdot5\\cdots(4n-1)$ for $Z(\\lambda)$ diverges for every $\\lambda\\gt0$. But if we stop somewhere, the error is at most as large as the first term that we leave out.</div>\n<p><strong>Proof.</strong> By the theorem on pairs $\\langle x^{4n}\\rangle=1\\cdot3\\cdots(4n-1)$. This gives the terms. The size of the term $n+1$ divided by that of the term $n$ is $\\frac{\\lambda(4n+1)(4n+3)}{n+1}$, and this goes to infinity. For the second claim let $y=\\lambda x^4\\ge0$. If we stop the series of $e^{-y}$ after the power $n$, the error is at most $\\frac{y^{n+1}}{(n+1)!}$. Now we take the mean. $\\square$</p>\n<p>For $\\lambda=0.01$ the terms become smaller up to $n=7$, and then they grow without end. In 1952 Dyson gave a reason why the series for electrons and light should do the same. Nevertheless their first terms are extremely good.</p>"
+          "type": "widget-script",
+          "ref": "qft-diagrams"
         },
         {
           "type": "raw",
@@ -215,19 +327,11 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-field-theory.html#gauge-fields\">Quantum field theory</a> · Quantum gauge fields and the Standard Model</div>\n    <div><a href=\"./quantum-field-theory.html#renormalization\">Quantum field theory</a> · Renormalization and running couplings</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-field-theory.html#gauge-fields\">Quantum field theory</a> · Gauge fields, the Higgs field and masses</div>\n    <div><a href=\"./quantum-field-theory.html#renormalization\">Quantum field theory</a> · Renormalization and couplings that run</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -236,30 +340,66 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"renormalization\">\n<h2>5. Numbers that depend on the energy</h2>\n<p>A closed loop gives an integral over all momenta, and often it is infinite. What can we do? First we do as if there were no momenta above a large number $\\Lambda$, the <strong>cutoff</strong>. Then all is finite, but the results depend on $\\Lambda$.</p>\n<p>Now comes the main point. The strength of a force in the formulas, the <strong>coupling</strong> $g$, is not what we measure. We measure a strength at some low energy. So we must choose the coupling at the cutoff in such a way that the measured value is right. In the figure the measured value at the energy $1$ is $0.25$. The coupling changes with the energy so that $\\frac1g$ changes by $1$ for each factor $10$. In some theories the coupling grows with the energy, in others it becomes smaller. The yellow line shows the cutoff.</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"renormalization\">\n<h2>5. Renormalization and running couplings</h2>\n\n<p>One-loop diagrams in QED contain divergent integrals like $\\int d^4k\\,(k^2-m^2)^{-2}$. The cure is the <strong>renormalization program</strong>: regulate, absorb, and rewrite.</p>\n\n<ol>\n<li><strong>Regulate.</strong> Replace $\\int d^4k$ by a finite version: dimensional regularization $d = 4-\\epsilon$, Pauli-Villars subtraction with heavy regulator masses, or a hard cutoff $\\Lambda$.</li>\n<li><strong>Absorb.</strong> Write the bare Lagrangian's couplings as $g_0 = g + \\delta g$, $m_0^2 = m^2 + \\delta m^2$, $\\psi_0 = \\sqrt{Z_\\psi}\\,\\psi$, and choose the counterterms $\\delta g, \\delta m^2, Z_\\psi - 1$ to cancel the divergent pieces of every loop integral. This is mechanical at one loop and works to all orders in renormalizable theories.</li>\n<li><strong>Rewrite.</strong> The physical observable is a finite function of the <strong>renormalized</strong> coupling $g(\\mu)$ at a sliding scale $\\mu$.</li>\n</ol>\n\n<p>The running of $g(\\mu)$ with $\\mu$ is captured by the <strong>renormalization-group equation</strong></p>\n\n$$\\mu\\frac{\\partial g(\\mu)}{\\partial\\mu} \\;=\\; \\beta(g),$$\n\n<p>where the sign of $\\beta$ matters. In QED, $\\beta_{\\mathrm{QED}}(\\alpha) = +(2/3\\pi)\\alpha^2$ at one loop, so $\\alpha(\\mu)$ <em>grows</em> with energy — measured at LEP as $\\alpha(M_Z)\\approx 1/128$ vs $\\alpha(0)\\approx 1/137$. In QCD, $\\beta_{\\mathrm{QCD}}(\\alpha_s) = -(7/2\\pi)\\alpha_s^2$ (Gross-Wilczek-Politzer 1973), so $\\alpha_s(\\mu)$ <em>shrinks</em> — quarks are nearly free at high energy (asymptotic freedom) and confined at low energy.</p>\n\n<p><strong>Wilson's effective-field-theory reframing</strong> reads renormalization as integrating out high-momentum modes: a theory at scale $\\Lambda$ is mapped to an effective theory at scale $\\mu < \\Lambda$ with redefined couplings. Renormalizability is the special case where only finitely many couplings survive in the IR; non-renormalizable theories are still meaningful effective theories below their cutoff (the Fermi theory of weak interactions, gravitons, low-energy chiral perturbation theory).</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "vacuum-planes",
+          "slug": "slider-svg-2d",
           "params": {
-            "widgetId": "w-qf-run",
-            "title": "From the cutoff down to the measurement",
-            "hint": "choose the kind of theory, the coupling at the cutoff and the cutoff",
-            "figure": "run",
-            "controls": "<div class=\"row\" id=\"ru-k\" role=\"group\" aria-label=\"How the coupling changes with the energy\"><span class=\"small\">with the energy it</span><button type=\"button\" data-v=\"up\">grows</button><button type=\"button\" data-v=\"down\">becomes smaller</button></div><div class=\"row\"><label for=\"ru-g\">coupling</label><input id=\"ru-g\" type=\"range\" min=\"1\" max=\"20\" step=\"1\" value=\"12\" aria-label=\"The coupling at the cutoff, in tenths\"><span id=\"ru-g-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"ru-l\">cutoff</label><input id=\"ru-l\" type=\"range\" min=\"1\" max=\"6\" step=\"1\" value=\"2\" aria-label=\"The cutoff, a power of ten\"><span id=\"ru-l-v\" class=\"small\"></span></div>"
+            "widgetId": "qft-rg-flow",
+            "title": "RG running: $\\alpha_{\\mathrm{QED}}$ grows, $\\alpha_s$ shrinks with energy",
+            "hint": "slide $\\mu$ between $1\\,\\mathrm{GeV}$ and $10^{16}\\,\\mathrm{GeV}$; watch the curves cross",
+            "controls": [
+              {
+                "type": "slider",
+                "id": "qft-rg-mu",
+                "label": "log₁₀(μ / GeV):",
+                "min": 0,
+                "max": 16,
+                "value": 2,
+                "format": "separate",
+                "step": 0.1
+              },
+              {
+                "type": "span",
+                "id": "qft-rg-mu-out"
+              },
+              {
+                "type": "button",
+                "id": "qft-rg-toggle-qed",
+                "text": "show α_1 (U(1))",
+                "class": "active"
+              },
+              {
+                "type": "button",
+                "id": "qft-rg-toggle-su2",
+                "text": "show α_2 (SU(2))",
+                "class": "active"
+              },
+              {
+                "type": "button",
+                "id": "qft-rg-toggle-qcd",
+                "text": "show α_3 (SU(3))",
+                "class": "active"
+              }
+            ],
+            "svg": {
+              "id": "qft-rg-svg",
+              "viewBox": "-260 -150 520 280",
+              "width": "100%",
+              "height": 320,
+              "title": "RG flow of QED and QCD couplings"
+            },
+            "readout": {
+              "id": "qft-rg-out"
+            },
+            "bodyScript": "<script>\n(function(){\n  const svg = document.getElementById('qft-rg-svg');\n  const out = document.getElementById('qft-rg-out');\n  const muSl = document.getElementById('qft-rg-mu');\n  const muOut = document.getElementById('qft-rg-mu-out');\n  const bQED = document.getElementById('qft-rg-toggle-qed');\n  const bSU2 = document.getElementById('qft-rg-toggle-su2');\n  const bQCD = document.getElementById('qft-rg-toggle-qcd');\n  let showQED = true, showSU2 = true, showQCD = true;\n  // One-loop SM β-coefficients (standard textbook normalization):\n  // α_i^{-1}(μ) = α_i^{-1}(M_Z) - (b_i / 2π) ln(μ/M_Z),\n  // with (b_1, b_2, b_3) = (41/10, -19/6, -7) and the GUT-normalized\n  // α_1 = (5/3) α_Y. At M_Z, α_1^{-1} ≈ 59.0, α_2^{-1} ≈ 29.6,\n  // α_3^{-1} ≈ 8.5; the three lines nearly meet at μ ~ 10^{15} GeV.\n  const MZ = 91.1876;\n  const b1 = 41/10, b2 = -19/6, b3 = -7;\n  const inv1_MZ = 59.0, inv2_MZ = 29.6, inv3_MZ = 8.5;\n  function alphaInv(b, invMZ, mu){\n    return invMZ - (b / (2 * Math.PI)) * Math.log(mu / MZ);\n  }\n  function alpha1(mu){ const i = alphaInv(b1, inv1_MZ, mu); return i > 0.5 ? 1/i : 1.0; }\n  function alpha2(mu){ const i = alphaInv(b2, inv2_MZ, mu); return i > 0.5 ? 1/i : 1.0; }\n  function alpha3(mu){ const i = alphaInv(b3, inv3_MZ, mu); return i > 0.5 ? 1/i : 1.0; }\n  function alphaEM(mu){ // QED-physical α reconstructed from α_1, α_2 via\n    // 1/α_em = (5/3)/α_1 + 1/α_2  (Weinberg-angle / EW unification).\n    const i = (3/5) * alphaInv(b1, inv1_MZ, mu) + alphaInv(b2, inv2_MZ, mu);\n    return i > 0.5 ? 1/i : 1.0;\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const muLog = +muSl.value;\n    const mu = Math.pow(10, muLog);\n    muOut.textContent = `μ = 10^${muLog.toFixed(1)} GeV ≈ ${mu.toExponential(2)} GeV`;\n    const W = 480, H = 220, x0 = -W/2 + 30, y0 = -H/2 + 20;\n    const xMax = x0 + W - 60, yMax = y0 + H - 50;\n    svg.appendChild(SVG('line',{x1:x0,y1:yMax,x2:xMax,y2:yMax,stroke:'var(--mute)','stroke-width':1}));\n    svg.appendChild(SVG('line',{x1:x0,y1:y0,x2:x0,y2:yMax,stroke:'var(--mute)','stroke-width':1}));\n    const X = lg => x0 + (lg/16) * (xMax - x0);\n    const Y = a => yMax - Math.min(a, 0.5) / 0.5 * (yMax - y0);\n    for(let l = 0; l <= 16; l += 4){\n      const x = X(l);\n      svg.appendChild(SVG('line',{x1:x,y1:yMax,x2:x,y2:yMax+4,stroke:'var(--mute)'}));\n      const t = SVG('text',{x:x,y:yMax+16,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = `10^${l}`;\n      svg.appendChild(t);\n    }\n    for(let v = 0; v <= 0.5; v += 0.1){\n      const y = Y(v);\n      svg.appendChild(SVG('line',{x1:x0-4,y1:y,x2:x0,y2:y,stroke:'var(--mute)'}));\n      const t = SVG('text',{x:x0-8,y:y+3,'text-anchor':'end','font-size':10,fill:'var(--mute)'});\n      t.textContent = v.toFixed(1);\n      svg.appendChild(t);\n    }\n    const lblX = SVG('text',{x:(x0+xMax)/2,y:yMax+34,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    lblX.textContent = 'log₁₀(μ / GeV)';\n    svg.appendChild(lblX);\n    const lblY = SVG('text',{x:x0-32,y:(y0+yMax)/2,'text-anchor':'middle','font-size':11,fill:'var(--mute)','transform':`rotate(-90 ${x0-32} ${(y0+yMax)/2})`});\n    lblY.textContent = 'coupling α(μ)';\n    svg.appendChild(lblY);\n    function drawCurve(fn, color, fromLog){\n      let d = ''; let started = false;\n      for(let l = fromLog; l <= 16; l += 0.2){\n        const m = Math.pow(10, l);\n        const a = fn(m);\n        const x = X(l), y = Y(a);\n        d += (started ? 'L' : 'M') + ` ${x} ${y} `;\n        started = true;\n      }\n      svg.appendChild(SVG('path',{d,fill:'none',stroke:color,'stroke-width':1.8}));\n    }\n    if(showQED) drawCurve(alpha1, 'var(--cyan)', 0);\n    if(showSU2) drawCurve(alpha2, 'var(--violet)', 0);\n    if(showQCD) drawCurve(alpha3, 'var(--yellow)', Math.log10(0.5));\n    const xCur = X(muLog);\n    svg.appendChild(SVG('line',{x1:xCur,y1:y0,x2:xCur,y2:yMax,stroke:'var(--pink)','stroke-width':1.2,'stroke-dasharray':'4 3'}));\n    const a1 = alpha1(mu), a2 = alpha2(mu), a3 = alpha3(mu), aEM = alphaEM(mu);\n    if(showQED) svg.appendChild(SVG('circle',{cx:xCur,cy:Y(a1),r:4,fill:'var(--cyan)'}));\n    if(showSU2) svg.appendChild(SVG('circle',{cx:xCur,cy:Y(a2),r:4,fill:'var(--violet)'}));\n    if(showQCD && mu >= 0.5) svg.appendChild(SVG('circle',{cx:xCur,cy:Y(a3),r:4,fill:'var(--yellow)'}));\n    const lblQEDleg = SVG('text',{x:xMax-10,y:Y(0.025)+4,'text-anchor':'end','font-size':11,fill:'var(--cyan)'});\n    lblQEDleg.textContent = 'α_1 ≡ (5/3)α_Y  (β_1 > 0)';\n    svg.appendChild(lblQEDleg);\n    const lblSU2leg = SVG('text',{x:xMax-10,y:Y(0.06)+4,'text-anchor':'end','font-size':11,fill:'var(--violet)'});\n    lblSU2leg.textContent = 'α_2  (SU(2): β_2 < 0, mild)';\n    svg.appendChild(lblSU2leg);\n    const lblQCDleg = SVG('text',{x:xMax-10,y:Y(0.18)+4,'text-anchor':'end','font-size':11,fill:'var(--yellow)'});\n    lblQCDleg.textContent = 'α_3  (SU(3): β_3 < 0, asymptotic freedom)';\n    svg.appendChild(lblQCDleg);\n    out.textContent = `μ = ${mu.toExponential(2)} GeV    α_em(μ) ≈ ${aEM.toFixed(5)} (≈ 1/${(1/aEM).toFixed(1)})    α_2(μ) = ${a2.toFixed(4)}    α_3(μ) = ${(mu>=0.5?a3.toFixed(4):'(non-pert: μ < Λ_QCD)')}    One-loop SM running with full b_1=41/10, b_2=-19/6, b_3=-7. At M_Z, α_em ≈ 1/128 (vs 1/137 at zero energy); the three GUT-normalized couplings nearly meet near 10^{15} GeV — the textbook hint that supersymmetric extensions sharpen into actual unification.`;\n  }\n  muSl.addEventListener('input', draw);\n  bQED.addEventListener('click', () => { showQED = !showQED; bQED.classList.toggle('active', showQED); draw(); });\n  bSU2.addEventListener('click', () => { showSU2 = !showSU2; bSU2.classList.toggle('active', showSU2); draw(); });\n  bQCD.addEventListener('click', () => { showQCD = !showQCD; bQCD.classList.toggle('active', showQCD); draw(); });\n  draw();\n})();\n</script>",
+            "wrapperHasId": true
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>Where does this change come from? Here is a typical loop in four dimensions, after the step to imaginary time:</p>\n<div class=\"ok\"><strong>Theorem.</strong> <p style=\"text-align:center\">$\\displaystyle \\int_{|k|\\lt\\Lambda}\\frac{d^4k}{(2\\pi)^4}\\,\\frac1{(k^2+m^2)^2}=\\frac1{16\\pi^2}\\Bigl(\\ln\\bigl(1+\\tfrac{\\Lambda^2}{m^2}\\bigr)-\\frac{\\Lambda^2}{\\Lambda^2+m^2}\\Bigr).$</p></div>\n<p><strong>Proof.</strong> The sphere with the radius $k$ in four dimensions has the size $2\\pi^2k^3$. With $u=k^2$ the integral becomes $\\frac1{16\\pi^2}\\int_0^{\\Lambda^2}\\frac{u\\,du}{(u+m^2)^2}$. The function $\\ln(u+m^2)+\\frac{m^2}{u+m^2}$ has the derivative $\\frac u{(u+m^2)^2}$. We insert both ends. $\\square$</p>\n<p>So the integral grows without end, but only like a logarithm. And its dependence on the cutoff is simple: two loops with different masses have the same term $2\\ln\\Lambda$, and in the difference it cancels. If we write all results with the <em>measured</em> coupling and not with the one at the cutoff, then all these terms cancel, in every order. A theory in which this works with finitely many measured numbers is called <strong>renormalizable</strong>.</p>\n<p>The coupling at the energy $\\mu$ is a function $g(\\mu)$. Its change is described by $\\mu\\frac{dg}{d\\mu}=\\beta(g)$. In the simplest approximation $\\beta(g)=bg^2$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> If $\\mu\\frac{dg}{d\\mu}=bg^2$ and $g\\gt0$, then $\\dfrac1{g(\\mu)}=\\dfrac1{g(\\mu_0)}-b\\,\\ln\\dfrac\\mu{\\mu_0}$, as long as the right side is positive.</div>\n<p><strong>Proof.</strong> $\\mu\\frac d{d\\mu}\\frac1g=-\\frac1{g^2}\\,\\mu\\frac{dg}{d\\mu}=-b$. $\\square$</p>\n<p>For $b\\gt0$ the coupling grows with the energy, and at some energy it becomes infinite. This happens for electrons and light. There $\\frac1\\alpha$ is $137$ at low energies and about $128$ at the mass of the particle $Z$, and the energy at which $\\alpha$ would become infinite is far beyond all experiments. For $b\\lt0$ the coupling goes to $0$ at high energies. In 1973 Gross, Wilczek and Politzer found that the force between quarks is of this kind. At high energy quarks are almost free. At low energy the force becomes so strong that one never finds a single quark.</p>\n<p>Wilson gave these computations a clear meaning around 1971. We always see the world with some blur, and we cannot see waves that are shorter than some length. To make the picture coarser changes the coupling. The same steps are used for <a href=\"./statistical-mechanics.html#renormalization-group\">magnets near the critical temperature</a>. So a theory with a cutoff is not a bad theory. It is an honest one: it says up to which energy we trust it.</p>"
+          "type": "widget-script",
+          "ref": "qft-rg-flow"
         },
         {
           "type": "raw",
@@ -272,19 +412,11 @@
         },
         {
           "type": "raw",
-          "html": "\n"
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-field-theory.html#gauge-fields\">Quantum field theory</a> · Quantum gauge fields and the Standard Model</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./quantum-field-theory.html#gauge-fields\">Quantum field theory</a> · Gauge fields, the Higgs field and masses</div>\n</aside>\n<!-- backlinks-auto-end -->"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n"
         }
       ]
     },
@@ -293,29 +425,61 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gauge-fields\">\n<h2>6. Light and the heavy particles</h2>\n<p>Where do the forces come from? The phase of the field $\\psi$ of an electron cannot be measured. We may replace $\\psi$ by $e^{i\\alpha}\\psi$. May we also take a different $\\alpha$ at each place? The derivative destroys this, because $\\partial_\\mu(e^{i\\alpha}\\psi)=e^{i\\alpha}(\\partial_\\mu\\psi+i(\\partial_\\mu\\alpha)\\psi)$. We can repair it with a new field.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $A_\\mu$ be a field, and let $D_\\mu\\psi=\\partial_\\mu\\psi-igA_\\mu\\psi$. If we replace $\\psi$ by $\\psi'=e^{i\\alpha}\\psi$ and $A_\\mu$ by $A_\\mu'=A_\\mu+\\frac1g\\partial_\\mu\\alpha$, then $D'_\\mu\\psi'=e^{i\\alpha}D_\\mu\\psi$.</div>\n<p><strong>Proof.</strong> $D'_\\mu\\psi'=e^{i\\alpha}\\bigl(\\partial_\\mu\\psi+i(\\partial_\\mu\\alpha)\\psi-igA_\\mu\\psi-i(\\partial_\\mu\\alpha)\\psi\\bigr)$, and two terms cancel. $\\square$</p>\n<p>So if we want this freedom, there must be a field $A_\\mu$, and it must act on the electron. It is the field of light! In place of the numbers $e^{i\\alpha}$ one can use matrices from a <a href=\"./lie-groups.html\">Lie group</a>. Then there is one field for each dimension of the group. The <strong>standard model</strong> of the elementary particles uses the group <p style=\"text-align:center\">$\\displaystyle SU(3)\\times SU(2)\\times U(1)$</p> of dimension $8+3+1=12$: eight fields for the strong force, three fields $W^1,W^2,W^3$, and one field $B$.</p>\n<p>But there is a problem. A term $\\frac12M^2A_\\mu A^\\mu$ for a mass is not allowed, because it changes if we replace $A_\\mu$ by $A_\\mu'$. So all these particles should have the mass $0$, like light. In nature three of them are as heavy as large atoms. The way out is one more field that is <em>not</em> $0$ in the vacuum, the <strong>Higgs field</strong>. Then other fields can cost energy even if they are constant, and this is what a mass does.</p>\n<p>In the figure we mix the fields $W^3$ and $B$. The cost is $(2W^3-B)^2$, with simple numbers in place of the real ones. Is there a mixture that feels nothing of the Higgs field?</p>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
+          "html": "<section id=\"gauge-fields\">\n<h2>6. Quantum gauge fields and the Standard Model</h2>\n\n<p>Promoting a continuous symmetry from <em>global</em> to <em>local</em> is the central organizational idea of the Standard Model. If $\\psi(x) \\to e^{i\\alpha^a(x)T^a}\\psi(x)$ is to leave the Lagrangian invariant, the kinetic term must use a <strong>covariant derivative</strong></p>\n\n$$D_\\mu \\;=\\; \\partial_\\mu - igA_\\mu^a T^a,\\qquad A_\\mu^a(x) \\to A_\\mu^a + \\tfrac{1}{g}\\partial_\\mu\\alpha^a + f^{abc}\\alpha^b A_\\mu^c,$$\n\n<p>where $T^a$ generate the gauge Lie algebra (with structure constants $f^{abc}$) and $A_\\mu^a$ is the <strong>gauge field</strong>. The kinetic term for $A_\\mu^a$ is the Yang-Mills action $-\\tfrac14 F^a_{\\mu\\nu}F^{a\\mu\\nu}$ with $F^a_{\\mu\\nu} = \\partial_\\mu A^a_\\nu - \\partial_\\nu A^a_\\mu + gf^{abc}A^b_\\mu A^c_\\nu$.</p>\n\n<p>The <strong>Standard Model</strong> gauge group is</p>\n\n$$G_{\\mathrm{SM}} \\;=\\; \\mathrm{SU}(3)_C \\times \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$$\n\n<p>— $\\dim = 8 + 3 + 1 = 12$ gauge bosons in total: 8 gluons $G^a_\\mu$ (color SU(3)), 3 weak bosons $W^1, W^2, W^3$, and the hypercharge $B$. Quantizing requires <strong>gauge fixing</strong> (the Faddeev-Popov procedure introduces ghost fields in non-Abelian gauges) and the <strong>BRST</strong> formalism (Becchi-Rouet-Stora-Tyutin: a nilpotent graded operator $Q$ with $Q^2=0$ that encodes the residual gauge freedom after gauge-fixing; physical states are the cohomology $\\mathrm{ker}\\,Q / \\mathrm{im}\\,Q$, ghosts and anti-ghosts cancel unphysical longitudinal modes) that reorganizes the residual graded symmetry.</p>\n\n<p>The <strong>Higgs mechanism</strong> breaks $\\mathrm{SU}(2)_L\\times\\mathrm{U}(1)_Y \\to \\mathrm{U}(1)_{\\mathrm{em}}$ via a vev $\\langle\\phi\\rangle\\ne 0$. The vev's electric charge $Q\\langle\\phi\\rangle = 0$, so one combination of $W^3$ and $B$ — the <strong>photon</strong> $A_\\mu = \\sin\\theta_W\\,W^3_\\mu + \\cos\\theta_W\\,B_\\mu$ — does not couple to it and stays exactly massless. The orthogonal combinations $Z_\\mu, W^\\pm_\\mu$ acquire masses $M_Z = M_W/\\cos\\theta_W \\approx 91\\,\\mathrm{GeV}$, $M_W \\approx 80\\,\\mathrm{GeV}$. Renormalizability survives the spontaneous breaking ('t Hooft 1971), and every Standard-Model precision test — the LEP electroweak fits, the muon $g-2$, the Higgs discovery at the LHC — closes the loop on this mechanism.</p>\n\n"
         },
         {
           "type": "widget",
-          "slug": "vacuum-planes",
+          "slug": "button-stepper",
           "params": {
-            "widgetId": "w-qf-mass",
-            "title": "Two fields and their cost",
-            "hint": "drag the point",
-            "figure": "mass"
+            "widgetId": "qft-sm-fields",
+            "title": "Standard Model gauge group: SU(3)×SU(2)×U(1)",
+            "layout": [
+              {
+                "kind": "row",
+                "buttons": [
+                  {
+                    "id": "qft-sm-su3",
+                    "label": "SU(3)_C"
+                  },
+                  {
+                    "id": "qft-sm-su2",
+                    "label": "SU(2)_L"
+                  },
+                  {
+                    "id": "qft-sm-u1",
+                    "label": "U(1)_Y"
+                  }
+                ]
+              },
+              {
+                "kind": "row",
+                "buttons": [
+                  {
+                    "id": "qft-sm-higgs",
+                    "label": "toggle Higgs mechanism"
+                  }
+                ]
+              },
+              {
+                "kind": "svg",
+                "id": "qft-sm-svg",
+                "viewBox": "-260 -150 520 320",
+                "width": "100%",
+                "height": 350,
+                "titleText": "Standard Model gauge bosons before and after electroweak breaking"
+              },
+              {
+                "kind": "readout",
+                "id": "qft-sm-out"
+              }
+            ],
+            "hint": "click a factor to inspect its bosons; toggle Higgs to see W,Z gain mass while γ stays massless",
+            "bodyScript": "  const svg = document.getElementById('qft-sm-svg');\n  const out = document.getElementById('qft-sm-out');\n  const bSU3 = document.getElementById('qft-sm-su3');\n  const bSU2 = document.getElementById('qft-sm-su2');\n  const bU1 = document.getElementById('qft-sm-u1');\n  const bH = document.getElementById('qft-sm-higgs');\n  let pick = 'all';\n  let higgs = false;\n  function setPick(p){\n    pick = (pick === p) ? 'all' : p;\n    [bSU3, bSU2, bU1].forEach(b => b.classList.remove('active'));\n    if(pick === 'su3') bSU3.classList.add('active');\n    else if(pick === 'su2') bSU2.classList.add('active');\n    else if(pick === 'u1') bU1.classList.add('active');\n    draw();\n  }\n  function setHiggs(){ higgs = !higgs; bH.classList.toggle('active', higgs); draw(); }\n  function bosonBox(x, y, name, mass, color, dim){\n    svg.appendChild(SVG('rect',{x:x-26,y:y-16,width:52,height:32,rx:5,fill:'var(--panel2)',stroke:color,'stroke-width':1.4}));\n    const t = SVG('text',{x,y:y-2,'text-anchor':'middle','font-size':12,fill:color,'font-weight':600});\n    t.textContent = name;\n    svg.appendChild(t);\n    const tm = SVG('text',{x,y:y+12,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n    tm.textContent = mass;\n    svg.appendChild(tm);\n    if(dim){\n      const td = SVG('text',{x,y:y-22,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n      td.textContent = dim;\n      svg.appendChild(td);\n    }\n  }\n  function draw(){\n    while(svg.firstChild) svg.removeChild(svg.firstChild);\n    const tT = SVG('text',{x:0,y:-130,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n    tT.textContent = higgs ? 'Higgs mechanism ON: SU(2)_L × U(1)_Y → U(1)_em (W,Z massive, γ massless)' : 'Unbroken Standard Model gauge group SU(3) × SU(2) × U(1)';\n    svg.appendChild(tT);\n    const showSU3 = pick === 'all' || pick === 'su3';\n    const showSU2 = pick === 'all' || pick === 'su2';\n    const showU1 = pick === 'all' || pick === 'u1';\n    if(showSU3){\n      const groupTitle = SVG('text',{x:-180,y:-95,'text-anchor':'middle','font-size':11,fill:'var(--green)','font-weight':600});\n      groupTitle.textContent = 'SU(3)_C  (8 gluons)';\n      svg.appendChild(groupTitle);\n      const labels = ['G¹','G²','G³','G⁴','G⁵','G⁶','G⁷','G⁸'];\n      for(let i = 0; i < 8; i++){\n        const x = -220 + (i % 4) * 30;\n        const y = -55 + Math.floor(i / 4) * 38;\n        svg.appendChild(SVG('rect',{x:x-12,y:y-10,width:24,height:20,rx:3,fill:'var(--panel2)',stroke:'var(--green)','stroke-width':1.1}));\n        const t = SVG('text',{x,y:y+4,'text-anchor':'middle','font-size':9,fill:'var(--green)','font-weight':600});\n        t.textContent = labels[i];\n        svg.appendChild(t);\n      }\n      const tNote = SVG('text',{x:-180,y:25,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n      tNote.textContent = 'massless · self-interacting (non-Abelian)';\n      svg.appendChild(tNote);\n    }\n    if(showSU2 || showU1){\n      const xCenter = pick === 'su2' ? -50 : (pick === 'u1' ? 50 : 50);\n      const groupTitle = SVG('text',{x:xCenter,y:-95,'text-anchor':'middle','font-size':11,fill:'var(--cyan)','font-weight':600});\n      groupTitle.textContent = higgs ? 'After Higgs: γ, Z, W±' : 'SU(2)_L × U(1)_Y  (4 bosons)';\n      svg.appendChild(groupTitle);\n      if(higgs){\n        bosonBox(xCenter - 60, -55, 'γ', 'm = 0', 'var(--yellow)', 'photon');\n        bosonBox(xCenter, -55, 'Z', '91.2 GeV', 'var(--violet)', '');\n        bosonBox(xCenter + 60, -55, 'W⁺', '80.4 GeV', 'var(--pink)', '');\n        bosonBox(xCenter + 60, -10, 'W⁻', '80.4 GeV', 'var(--pink)', '');\n        const ar1 = SVG('text',{x:xCenter,y:32,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n        ar1.textContent = 'γ = sin(θ_W) W³ + cos(θ_W) B';\n        svg.appendChild(ar1);\n        const ar2 = SVG('text',{x:xCenter,y:46,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n        ar2.textContent = 'Z = cos(θ_W) W³ − sin(θ_W) B';\n        svg.appendChild(ar2);\n      } else {\n        if(showSU2){\n          bosonBox(xCenter - 30, -55, 'W¹', '0', 'var(--cyan)', '');\n          bosonBox(xCenter + 0, -55, 'W²', '0', 'var(--cyan)', '');\n          bosonBox(xCenter + 30, -55, 'W³', '0', 'var(--cyan)', '');\n        }\n        if(showU1){\n          const xB = pick === 'u1' ? xCenter : xCenter + 90;\n          bosonBox(xB, -55, 'B', '0', 'var(--blue)', '');\n        }\n        const sl = SVG('text',{x:xCenter,y:25,'text-anchor':'middle','font-size':9,fill:'var(--mute)'});\n        sl.textContent = 'all massless · awaits Higgs vev to break to U(1)_em';\n        svg.appendChild(sl);\n      }\n    }\n    const tCount = SVG('text',{x:0,y:90,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n    tCount.textContent = `total: 8 gluons + 3 W + 1 B = 12 gauge bosons${higgs ? ' (3 absorbed into W±, Z longitudinal modes via Higgs)' : ''}`;\n    svg.appendChild(tCount);\n    const tHiggs = SVG('text',{x:0,y:108,'text-anchor':'middle','font-size':10,fill:higgs?'var(--violet)':'var(--mute)'});\n    tHiggs.textContent = higgs ? 'Higgs vev v ≈ 246 GeV: W,Z eat 3 Goldstone modes from φ doublet → longitudinal polarization' : 'Higgs OFF: 4 electroweak bosons all massless';\n    svg.appendChild(tHiggs);\n    const status = higgs ? 'broken (electroweak)' : 'unbroken';\n    out.textContent = `selected: ${pick}    Higgs mechanism: ${higgs ? 'ON' : 'OFF'}    electroweak status: ${status}    The photon stays massless because Q⟨φ⟩ = 0 — its U(1)_em subgroup commutes with the vev. Click a gauge factor to filter; click 'Higgs' to break SU(2)_L × U(1)_Y → U(1)_em and watch W±, Z pick up mass.`;\n  }\n  bSU3.addEventListener('click', () => setPick('su3'));\n  bSU2.addEventListener('click', () => setPick('su2'));\n  bU1.addEventListener('click', () => setPick('u1'));\n  bH.addEventListener('click', setHiggs);\n  draw();"
           }
         },
         {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "<p>Here is the computation. The Higgs field has two complex components, and in the vacuum it is $\\phi=\\frac1{\\sqrt2}\\binom0v$ with a number $v\\gt0$. The fields act on it by the matrix $\\frac g2(W^1\\sigma_1+W^2\\sigma_2+W^3\\sigma_3)+\\frac{g'}2B$, with the <a href=\"./dirac-equation.html#spin-half\">matrices of Pauli</a> and two couplings $g,g'\\gt0$. The cost is the square of the length of the result.</p>\n<div class=\"ok\"><strong>Theorem.</strong> The cost is $\\frac{v^2}8\\bigl(g^2(W^1)^2+g^2(W^2)^2+(gW^3-g'B)^2\\bigr)$. So the masses are\n<p style=\"text-align:center\">$\\displaystyle M_W=\\tfrac12gv,\\qquad M_Z=\\tfrac12\\sqrt{g^2+g'^2}\\;v,\\qquad M_A=0,$</p>\nwhere $Z=\\dfrac{gW^3-g'B}{\\sqrt{g^2+g'^2}}$ and $A=\\dfrac{g'W^3+gB}{\\sqrt{g^2+g'^2}}$.</div>\n<p><strong>Proof.</strong> The matrix is $\\frac12\\begin{pmatrix}gW^3+g'B&g(W^1-iW^2)\\\\g(W^1+iW^2)&-gW^3+g'B\\end{pmatrix}$. Applied to $\\phi$ it gives $\\frac v{2\\sqrt2}$ times the vector with the entries $g(W^1-iW^2)$ and $-gW^3+g'B$. This gives the cost. A field $X$ with the mass $M$ has the cost $\\frac12M^2X^2$. For $W^1$ this is $\\frac{v^2g^2}8$, so $M=\\frac12gv$. The fields $Z$ and $A$ come from $W^3$ and $B$ by a rotation, and the cost contains only $Z$, with $\\frac{v^2}8(g^2+g'^2)Z^2$. $\\square$</p>\n<p>So exactly one mixture stays without mass, and this is the field $A$ of light. The theorem also gives the relation $M_W=M_Z\\cos\\theta$, where $\\cos\\theta=\\frac g{\\sqrt{g^2+g'^2}}$. The angle can be measured in other experiments. The masses are $80.4$ and $91.2$, in units in which the proton has the mass $0.94$. The particles $W$ and $Z$ were found in 1983, and the particle that belongs to the Higgs field in 2012. That such a theory can be renormalized was shown by 't Hooft in 1971.</p>\n<p>What is missing? Gravity is not in the model. If one treats it in the same way, ever more measured numbers are needed. And from the view of mathematics much is still open. For the theory with $SU(3)$ nobody has given a full construction in four dimensions. To do this, and to show that there is a gap above the vacuum as in section 2, is one of the <a href=\"./capstone-millennium-prizes-story.html\">seven prize problems</a>.</p>"
+          "type": "widget-script",
+          "ref": "qft-sm-fields"
         },
         {
           "type": "raw",
@@ -328,11 +492,7 @@
         },
         {
           "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "\n</section>\n\n<!-- ═══════════════════════════════════════════════════════════════════\n     Connections outro.\n═══════════════════════════════════════════════════════════════════ -->\n"
         }
       ]
     },
@@ -341,15 +501,7 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"connections\">\n<h2>7. Where to go next</h2>\n<ul>\n<li>The equations of single particles, and why they are not enough: <a href=\"./klein-gordon-equation.html\">Klein and Gordon</a> and <a href=\"./dirac-equation.html\">Dirac</a>.</li>\n<li>The geometry behind the fields $A_\\mu$: <a href=\"./gauge-theory.html\">gauge theory</a>.</li>\n<li>The groups of the standard model and their actions: <a href=\"./lie-algebras.html\">Lie algebras</a> and <a href=\"./representation-theory.html\">representation theory</a>.</li>\n<li>Weights $e^{-S}$ for magnets: <a href=\"./statistical-mechanics.html\">statistical mechanics</a>.</li>\n<li>Small strings in place of points, a way to include gravity: <a href=\"./string-theory.html\">string theory</a>.</li>\n</ul>"
-        },
-        {
-          "type": "raw",
-          "html": "\n"
-        },
-        {
-          "type": "raw",
-          "html": "</section>\n"
+          "html": "<section id=\"connections\">\n<h2>Connections</h2>\n\n<p>Quantum field theory is the framework, not the endpoint. The Standard Model successfully predicts every collider observable to date, but open frontiers remain: <strong>quantum gravity</strong> (general-relativity quantization fails as a renormalizable QFT — gravitons have dimension-2 couplings, signaling effective-field-theory only); <strong>strong-CP</strong> (why is the QCD $\\theta$-angle observably zero?); <strong>neutrino masses</strong> (Majorana vs Dirac, double-beta decay); the <strong>hierarchy problem</strong> ($M_H \\ll M_{\\mathrm{Pl}}$ requires fine-tuning); and the <strong>dark sector</strong> (no SM particle accounts for cosmological dark matter or dark energy). The conjectured Langlands-style geometric reformulations and string-theoretic UV completions continue to drive mathematical interaction, while precision-frontier measurements at the LHC, lepton colliders, and neutrino experiments tighten the noose.</p>\n\n<ul>\n<li><a href=\"./dirac-equation.html#equation\">Dirac equation</a> — the immediate precursor; QFT promotes Dirac's $\\psi$ to an operator-valued field, making antiparticles structural rather than sea-holes and giving each Dirac field a dedicated antiparticle creation operator.</li>\n<li><a href=\"./klein-gordon-equation.html#equation\">Klein-Gordon equation</a> — the simpler precursor; QFT cures KG's negative-probability problem by reinterpreting $j^\\mu$ as a charge current and the negative-energy branch as positive-energy antiparticles.</li>\n<li><a href=\"./gauge-theory.html#principal-bundles-connections\">Gauge theory</a> — the classical (mathematical) version: principal bundles, connections, curvature. QFT quantizes the connection $A_\\mu^a$ and reads gauge-fixing as a constraint on the path integral, with Faddeev-Popov ghosts and the BRST formalism.</li>\n<li><a href=\"./lie-algebras.html#axioms\">Lie algebras</a> — the gauge-group generators $T^a$ live in $\\mathfrak{su}(3)\\oplus\\mathfrak{su}(2)\\oplus\\mathfrak{u}(1)$; structure constants $f^{abc}$ control non-Abelian self-interactions of $W^a$ and gluons.</li>\n<li><a href=\"./representation-theory.html#def\">Representation theory</a> — quark and lepton multiplets are irreducible representations of $G_{\\mathrm{SM}}$; the labelling (color triplet, weak doublet, hypercharge) is a representation-theoretic statement, and the Higgs vev singles out the unbroken $\\mathrm{U}(1)_{\\mathrm{em}}$ representation that the photon couples to.</li>\n<li><a href=\"./string-theory.html#worldsheet-action\">String theory</a> — the natural successor capstone: replaces point-particle QFT by a 2-dimensional worldsheet QFT whose target-space limit reproduces gravity plus matter, and whose dualities (T-duality, mirror symmetry, AdS/CFT) feed back into pure mathematics.</li>\n</ul>\n</section>\n\n"
         }
       ]
     }

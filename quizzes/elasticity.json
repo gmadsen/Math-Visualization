@@ -1,0 +1,350 @@
+{
+  "topic": "elasticity",
+  "quizzes": {
+    "els-strain": {
+      "title": "Displacement and strain",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "Let $u=(0.02\\,y,\\;0)$. What is $e_{12}$?",
+          "answer": 0.01,
+          "tol": 1e-06,
+          "explain": "$e_{12}=\\tfrac12(\\partial_1u_2+\\partial_2u_1)=\\tfrac12(0+0.02)$.",
+          "hint": "Take half of the sum of the two mixed derivatives."
+        },
+        {
+          "type": "mcq",
+          "q": "Which displacement has the strain $0$?",
+          "choices": [
+            "$u=0.01\\,(x,y,z)$",
+            "$u=0.01\\,(-y,x,0)$",
+            "$u=0.01\\,(y,x,0)$"
+          ],
+          "answer": 1,
+          "explain": "It is a small turn around the $z$-axis. The first one makes everything larger, and the third one is a shear.",
+          "hint": "For which one is the matrix $\\nabla u$ antisymmetric?"
+        },
+        {
+          "type": "mcq",
+          "q": "The eigenvalues of the strain are $0.02$, $-0.01$ and $-0.01$. What happens to the volume, to first order?",
+          "choices": [
+            "It grows by $2\\%$.",
+            "It stays the same.",
+            "It shrinks by $1\\%$."
+          ],
+          "answer": 1,
+          "explain": "The relative change is the sum $0.02-0.01-0.01=0$.",
+          "hint": "Add the eigenvalues."
+        }
+      ]
+    },
+    "els-stress": {
+      "title": "The stress tensor",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "The principal stresses in a plane are $6$ and $2$. What is the largest shear on any cut?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "It is $\\tfrac{\\sigma_1-\\sigma_2}2=2$, on the cuts at $45^\\circ$.",
+          "hint": "It is the radius of Mohr’s circle."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the weight of a tiny tetrahedron play no role in Cauchy’s argument?",
+          "choices": [
+            "The weight acts only at the surface of a body.",
+            "It is like $r^3$, and the forces on the faces are like $r^2$.",
+            "Its weight is balanced by its mass."
+          ],
+          "answer": 1,
+          "explain": "For $r\\to0$ the weight becomes small compared with the forces on the faces.",
+          "hint": "Compare volume and area."
+        },
+        {
+          "type": "mcq",
+          "q": "On which cuts is there no shear?",
+          "choices": [
+            "on those at $45^\\circ$ to the principal directions",
+            "on every horizontal cut",
+            "on those whose normal is a principal direction"
+          ],
+          "answer": 2,
+          "explain": "There $\\sigma n$ is a multiple of $n$, so the force is straight across the cut.",
+          "hint": "When is $\\sigma n$ parallel to $n$?"
+        }
+      ]
+    },
+    "els-hooke": {
+      "title": "Hooke’s law and the elastic constants",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A material has $\\lambda=\\mu=1$. What is Poisson’s ratio?",
+          "answer": 0.25,
+          "tol": 1e-06,
+          "explain": "$\\nu=\\tfrac{\\lambda}{2(\\lambda+\\mu)}=\\tfrac14$.",
+          "hint": "Use the formula for $\\nu$."
+        },
+        {
+          "type": "mcq",
+          "q": "A rod with $\\nu=0$ is pulled. What happens to its thickness?",
+          "choices": [
+            "It becomes smaller.",
+            "It becomes larger.",
+            "It stays the same."
+          ],
+          "answer": 2,
+          "explain": "The rod becomes thinner by the part $\\nu s/E=0$. Cork is close to this.",
+          "hint": "What does $\\nu$ measure?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why is $\\nu=0.6$ impossible for a stable isotropic material?",
+          "choices": [
+            "The rod would break.",
+            "$K$ would be negative: pressure from all sides would make it larger.",
+            "$\\mu$ would be negative."
+          ],
+          "answer": 1,
+          "explain": "$\\nu>\\tfrac12$ with $E>0$ means $K\\lt0$. The material could give energy away for ever.",
+          "hint": "Which of the two conditions $\\mu>0$ and $K>0$ fails?"
+        }
+      ]
+    },
+    "els-balance": {
+      "title": "The Navier equations and Korn’s inequality",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why is Korn’s inequality needed?",
+          "choices": [
+            "The energy can be negative.",
+            "The forces are not smooth.",
+            "The energy contains only the symmetric part of $\\nabla u$."
+          ],
+          "answer": 2,
+          "explain": "The inequality shows that the strain controls the turn as well.",
+          "hint": "Which part of $\\nabla u$ does the energy not contain?"
+        },
+        {
+          "type": "mcq",
+          "q": "A body is not held anywhere. What goes wrong with uniqueness?",
+          "choices": [
+            "A rigid motion can be added to every solution.",
+            "There are infinitely many strains.",
+            "Nothing, the solution is still unique."
+          ],
+          "answer": 0,
+          "explain": "Shifts and small turns have the strain $0$, so they change neither the energy nor the equations.",
+          "hint": "Which displacements have no strain?"
+        },
+        {
+          "type": "mcq",
+          "q": "In the proof, what is $\\int\\sum_{i,j}\\partial_iu_j\\,\\partial_ju_i$ equal to, if $u=0$ on the boundary?",
+          "choices": [
+            "$\\int|\\nabla u|^2$",
+            "$0$",
+            "$\\int(\\operatorname{div}u)^2$"
+          ],
+          "answer": 2,
+          "explain": "Integrating by parts twice lets the two derivatives change places.",
+          "hint": "Integrate by parts twice."
+        }
+      ]
+    },
+    "els-waves": {
+      "title": "Elastic waves",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In which direction do the points swing in an S wave?",
+          "choices": [
+            "across the way of the wave",
+            "along the way of the wave",
+            "always up and down"
+          ],
+          "answer": 0,
+          "explain": "Here $a$ is perpendicular to $n$. This may be any direction across, not only the vertical one.",
+          "hint": "Which waves are the slower ones?"
+        },
+        {
+          "type": "numeric",
+          "q": "A material has $\\lambda=2$, $\\mu=1$ and $\\rho=1$. How large is $c_P/c_S$?",
+          "answer": 2,
+          "tol": 1e-06,
+          "explain": "$c_P=\\sqrt{2+2}=2$ and $c_S=1$.",
+          "hint": "$c_P^2=(\\lambda+2\\mu)/\\rho$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are there no S waves in a liquid?",
+          "choices": [
+            "It has no resistance to shear, $\\mu=0$.",
+            "Its density is too high.",
+            "Its volume cannot change."
+          ],
+          "answer": 0,
+          "explain": "Then $c_S=\\sqrt{\\mu/\\rho}=0$.",
+          "hint": "Which constant is $0$ in a liquid?"
+        }
+      ]
+    },
+    "els-buckling": {
+      "title": "Bending and Euler buckling",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "A column carries at most $900$ N before it buckles. How much, in N, does one of the same kind carry that is three times as long?",
+          "answer": 100,
+          "tol": 1e-06,
+          "explain": "$P_c=\\pi^2EI/L^2$, so it is $900/9$.",
+          "hint": "How does $P_c$ depend on $L$?"
+        },
+        {
+          "type": "mcq",
+          "q": "A board is laid flat and then turned to stand on its narrow side. It is $10$ times as wide as thick. How much stiffer is it now against bending?",
+          "choices": [
+            "$10$ times",
+            "$1000$ times",
+            "$100$ times"
+          ],
+          "answer": 2,
+          "explain": "$bh^3/12$ and $hb^3/12$ have the ratio $(b/h)^2=100$.",
+          "hint": "Compare $bh^3$ with $hb^3$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the linear theory of section 4 not show buckling?",
+          "choices": [
+            "It always has exactly one solution.",
+            "It is valid only for steel.",
+            "It ignores the pressure in the column."
+          ],
+          "answer": 0,
+          "explain": "Buckling means that there are several states of rest under the same load.",
+          "hint": "How many solutions has the linear problem?"
+        }
+      ]
+    },
+    "els-holes": {
+      "title": "Stress at holes and cracks",
+      "questions": [
+        {
+          "type": "numeric",
+          "q": "An elliptic hole is $6$ cm wide across the pull and $2$ cm high. How many times the pull is the largest stress?",
+          "answer": 7,
+          "tol": 1e-06,
+          "explain": "$1+\\tfrac{2a}b=1+2\\cdot3=7$.",
+          "hint": "Use $1+\\tfrac{2a}b$ with $a/b=3$."
+        },
+        {
+          "type": "mcq",
+          "q": "A round hole is made half as large. What happens to the largest stress near it?",
+          "choices": [
+            "It stays the same.",
+            "It becomes half as large.",
+            "It becomes smaller by a quarter."
+          ],
+          "answer": 0,
+          "explain": "It is three times the pull for every small round hole. But the region where it is felt is smaller.",
+          "hint": "Does the factor $3$ contain the radius?"
+        },
+        {
+          "type": "mcq",
+          "q": "By Griffith’s rule, how does the critical stress change if the crack is four times as long?",
+          "choices": [
+            "It is a quarter as large.",
+            "It is twice as large.",
+            "It is half as large."
+          ],
+          "answer": 2,
+          "explain": "$s=\\sqrt{2E\\gamma/(\\pi a)}$ contains $1/\\sqrt a$.",
+          "hint": "How does $a$ enter the formula?"
+        }
+      ]
+    },
+    "els-large": {
+      "title": "Nonlinear elasticity and polyconvexity",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why must $W(RF)=W(F)$ hold for every rotation $R$?",
+          "choices": [
+            "A turn after the deformation changes no lengths.",
+            "The material is the same in all directions.",
+            "The volume is preserved."
+          ],
+          "answer": 0,
+          "explain": "This holds for every material. That it is the same in all directions means $W(FR)=W(F)$.",
+          "hint": "Which rotation comes first, and which after?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why can the energy of a real material not be a convex function of $F$?",
+          "choices": [
+            "Convex functions are never infinite.",
+            "Convex functions have no smallest value.",
+            "The middle between two free rotations would have to be free too."
+          ],
+          "answer": 2,
+          "explain": "For two turns by $90^\\circ$ and $-90^\\circ$ in the plane the middle is $0$, where the energy is infinite.",
+          "hint": "Look at the middle between two rotations."
+        },
+        {
+          "type": "mcq",
+          "q": "What is special about the minors of $\\nabla y$?",
+          "choices": [
+            "They are always positive.",
+            "They pass to the limit when deformations converge weakly.",
+            "They are linear in $\\nabla y$."
+          ],
+          "answer": 1,
+          "explain": "They are divergences, and this is what makes Ball’s theorem work.",
+          "hint": "What does the direct method need?"
+        }
+      ]
+    },
+    "els-open": {
+      "title": "Open questions of nonlinear elasticity",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Why can one not simply vary a state $y$ of least energy to get the equations?",
+          "choices": [
+            "A small variation can make $\\det\\nabla y\\le0$ somewhere, where the energy is infinite.",
+            "The energy has no derivative anywhere.",
+            "There may be several states of least energy."
+          ],
+          "answer": 0,
+          "explain": "So the derivative of the energy in that direction may not exist.",
+          "hint": "Where is $W$ infinite?"
+        },
+        {
+          "type": "mcq",
+          "q": "For which maps is it still open whether rank-one convexity implies quasiconvexity?",
+          "choices": [
+            "for maps of the space into the space",
+            "for maps of the plane into the plane",
+            "for maps of the line into the plane"
+          ],
+          "answer": 1,
+          "explain": "For three or more components Šverák’s counterexample of 1992 decides it. On the line both conditions are ordinary convexity.",
+          "hint": "How many components has Šverák’s counterexample?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which older inequality does the theorem of Friesecke, James and Müller extend to large turns?",
+          "choices": [
+            "the triangle inequality",
+            "Korn’s inequality",
+            "the inequality of the two means"
+          ],
+          "answer": 1,
+          "explain": "Korn’s inequality says that small strain means closeness to a small turn. Here the turn may be large.",
+          "hint": "Which inequality compares the strain with the turn?"
+        }
+      ]
+    }
+  }
+}
