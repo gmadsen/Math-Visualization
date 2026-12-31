@@ -1987,6 +1987,7 @@ const META_PAGES = [
       await page.locator('#list-state button').click();
       assert(await rows() === all && !/field=/.test(page.url()), 'Show all fields did not');
       await page.goBack();
+      await page.waitForFunction((n) => document.querySelectorAll('.ru-card').length === n, some, { timeout: 5000 }).catch(() => {});
       assert(await rows() === some && await page.locator('#field').inputValue() === 'analysis', 'Back did not return to the field');
     },
   },
@@ -2425,15 +2426,23 @@ const META_PAGES = [
         return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.className;
       });
       assert(under === 'back-btn', `"All tours" is covered by "${under}"`);
+      const at = () => page.evaluate(() => ({ y: Math.round(scrollY), focus: document.activeElement.dataset.tour || document.activeElement.closest('section.tour')?.id || '', n: history.length }));
+      // Closing a tour goes back in history, which takes a moment, and the page places the focus and the scroll
+      // twice, the second time on the next frame: only after that frame may a test move the focus itself.
+      const closed = async (tour, how) => {
+        await page.waitForFunction((id) => ![...document.querySelectorAll('section.tour')].some((s) => s.offsetParent)
+          && document.activeElement.dataset.tour === id, tour, { timeout: 5000 })
+          .catch(async () => { throw new AssertionFailure(`${how} left "${await open()}" open, at ${JSON.stringify(await at())}`); });
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      };
       await page.locator('#tour-back .back-btn').click();
-      assert(await open() === '', `"All tours" left "${await open()}" open`);
+      await closed('one-triangle', '"All tours"');
       // By keyboard: the tour's heading takes the focus; Escape and Back return to the card, where it was, adding no history.
       const card = page.locator('.tour-card[data-tour="sato-tate"]');
       await card.focus();
-      const at = () => page.evaluate(() => ({ y: Math.round(scrollY), focus: document.activeElement.dataset.tour || document.activeElement.closest('section.tour')?.id || '', n: history.length }));
       const before = await at();
       const returned = async (how) => {
-        await page.waitForTimeout(300);
+        await closed('sato-tate', how);
         const now = await at();
         assert(await open() === '' && now.focus === 'sato-tate' && Math.abs(now.y - before.y) < 3, `${how} returned to ${JSON.stringify(now)}, left from ${JSON.stringify(before)}`);
         return now;
