@@ -1,7 +1,7 @@
 {
   "topic": "singularity-theory",
   "title": "Singularity theory",
-  "hero": "<section class=\"hero\">\n  <h1>Where functions stop being boring</h1>\n  <p class=\"sub\">Near most points a function is a straight slope in the right coordinates. At its critical points there is a hidden order: a number that counts, a list with the letters A, D and E, a ball that jumps, the bright curve in a cup of coffee, and a knot.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>What a function hides at a critical point</h1>\n  <p class=\"sub\">Near most points a function is a straight slope in the right coordinates. At its critical points there is a hidden order: a number that counts, a list with the letters A, D and E, a ball that jumps, the bright curve in a cup of coffee, and a knot.</p>\n</section>",
   "sections": [
     {
       "id": "germs",
@@ -81,6 +81,14 @@
           "html": "<p>For complex functions the signs disappear, because $-v^2=(iv)^2$. So there is exactly one type of nondegenerate critical point in each dimension.</p>\n<p>If the matrix of second derivatives has the rank $n-c$, one can still split off $n-c$ squares. What remains is a function of only $c$ variables without terms of degree $2$. The number $c$ is called the <strong>corank</strong>. So for the harder questions few variables are often enough.</p>\n"
         },
         {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./morse-theory.html#morse-functions\">Morse functions and non-degenerate critical points</a></li>\n    <li><a href=\"./real-analysis.html#inverse-function-theorem\">Inverse & implicit function theorems</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singularity-theory.html#milnor\">Singularity theory</a> · The Milnor number</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
           "type": "quiz",
           "concept": "sgt-germs",
           "html": "<div class=\"quiz\" data-concept=\"sgt-germs\"></div>"
@@ -110,7 +118,15 @@
         },
         {
           "type": "raw",
-          "html": "<p>For $\\varepsilon\\lt0$ the two critical points are still there, but they are complex. This is why the theory likes complex numbers: over $\\mathbb C$ no critical point gets lost.</p>\n<p>A second number belongs to the <em>curve</em> $f=0$ and not to the function. The <strong>Tjurina number</strong> is $\\tau=\\dim\\mathcal O/(f,\\partial_1f,\\dots,\\partial_nf)$. Always $\\tau\\le\\mu$. If we can give the variables weights so that all terms of $f$ have the same weight, then $f$ is a combination of its derivatives, by Euler’s formula, and $\\tau=\\mu$. Kyoji Saito proved in 1971 that the converse holds as well: if $\\tau=\\mu$, such weights exist after a change of coordinates.</p>\n"
+          "html": "<p>For $\\varepsilon\\lt0$ the two critical points are still there, but they are complex. This is why the theory likes <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a>: over $\\mathbb C$ no critical point gets lost.</p>\n<p>A second number belongs to the <em>curve</em> $f=0$ and not to the function. The <strong>Tjurina number</strong> is $\\tau=\\dim\\mathcal O/(f,\\partial_1f,\\dots,\\partial_nf)$. Always $\\tau\\le\\mu$. If we can give the variables weights so that all terms of $f$ have the same weight, then $f$ is a combination of its derivatives, by Euler’s formula, and $\\tau=\\mu$. Kyoji Saito proved in 1971 that the converse holds as well: if $\\tau=\\mu$, such weights exist after a change of coordinates.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./bezout.html#mult\">Intersection multiplicity</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singularity-theory.html#determinacy\">Singularity theory</a> · Finite determinacy</div>\n    <div><a href=\"./singularity-theory.html#fibre\">Singularity theory</a> · The Milnor fibre and the link</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -134,6 +150,10 @@
           "type": "quiz",
           "concept": "sgt-determinacy",
           "html": "<div class=\"quiz\" data-concept=\"sgt-determinacy\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singularity-theory.html#simple\">Singularity theory</a> · Simple singularities and the ADE list</div>\n    <div><a href=\"./singularity-theory.html#catastrophes\">Singularity theory</a> · Unfoldings and elementary catastrophes</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
@@ -169,6 +189,10 @@
         },
         {
           "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singularity-theory.html#monodromy\">Singularity theory</a> · Monodromy of a singularity</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
           "html": "</section>"
         }
       ]
@@ -193,6 +217,14 @@
         {
           "type": "raw",
           "html": "<p>Move $b$ back and forth at a fixed negative $a$. The ball jumps at another place on the way back than on the way there. This is called <strong>hysteresis</strong>, and magnets do it. And there is a third effect: go around the tip of the border, through $a>0$, and you reach the other valley without any jump.</p>\n<p>How special is this example? We ask for a family that contains <em>all</em> possible small changes of $f$.</p>\n<div class=\"note\"><strong>Theorem</strong> (on unfoldings). Let $f$ have an isolated singularity, and let $g_1,\\dots,g_\\mu$ be a basis of $\\mathcal O/J$. Then every small deformation of $f$, with any number of parameters, comes from the family $f+s_1g_1+\\dots+s_\\mu g_\\mu$ by a change of the coordinates and a map between the parameters.</div>\n<p>Such a family with the least number of parameters is called the <strong>miniversal unfolding</strong>. For $f=x^4$ we have $J=(x^3)$, and the basis is $1,x,x^2$. Adding a constant does not move the ball. So $x^4+a\\,x^2+b\\,x$ is, up to factors, the whole truth about $x^4$, and with two controls nothing more complicated than our figure occurs, except by a coincidence that a small change destroys.</p>\n<p>René Thom drew the conclusion that made the theory famous. If a height depends on at most four controls and is not special, then its degenerate critical points belong to only seven types, however many state variables there are. He called them the <strong>elementary catastrophes</strong>: in Arnold’s list they are $A_2$, $A_3$, $A_4$, $A_5$, two real forms of $D_4$, and $D_5$. Thom’s book of 1972 led to applications from biology to the stock exchange. Many of them were criticized, and rightly: the theorem says which jumps are possible, but not that a given system has such a height at all.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./dynamical-systems.html#bifurcation\">Bifurcations</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singularity-theory.html#caustics\">Singularity theory</a> · Caustics and stable maps</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
@@ -243,6 +275,14 @@
         {
           "type": "raw",
           "html": "<section id=\"fibre\">\n<h2>7. A knot around each singular point</h2>\n<p>Now let $f(x,y)$ be a polynomial in two <em>complex</em> variables with an isolated singularity at $0$. The curve $f=0$ is a surface in $\\mathbb C^2=\\mathbb R^4$. We cannot see it, but we can cut it with a small sphere of dimension $3$ around $0$. The cut is a curve in the sphere, that is, a <a href=\"./knot-polynomials.html#knots\">knot</a> or a link of several closed curves. It is called the <strong>link</strong> of the singularity, and it does not depend on the size of the sphere if this is small enough. The part of the curve inside of the ball looks like the cone over the link.</p>\n<p><strong>Example.</strong> For a smooth point the link is a circle without a knot. For $y^2=x^3$ it is the trefoil. To see this, put $x=re^{2i\\varphi}$ and $y=r^{3/2}e^{3i\\varphi}$. While $\\varphi$ makes one turn, $x$ turns twice and $y$ three times. In general $x^p=y^q$, for $p$ and $q$ without a common divisor, gives the torus knot of the type $(p,q)$.</p>\n<p>What about the levels nearby? Take a small ball $B$ around $0$ and a value $t\\ne0$ that is much smaller still. The set $F_t=\\{x\\in B:f(x)=t\\}$ is the <strong>Milnor fibre</strong>. It is smooth.</p>\n<div class=\"note\"><strong>Theorem</strong> (John Milnor, 1968). For an isolated singularity in $\\mathbb C^n$ with $n\\ge2$ the Milnor fibre has the homotopy type of $\\mu$ spheres of dimension $n-1$ that are joined at one point.</div>\n<p>So the algebraic number $\\mu$ from section 2 is a topological one. The spheres are called <strong>vanishing cycles</strong>, because they shrink to a point when the level becomes critical. In the figure of section 2 you saw one of the two for the cusp, the oval. The Milnor fibre of the cusp is a torus with a hole. Its edge is the trefoil.</p>\n<p>For a curve with one branch, the edge of the Milnor fibre is one circle, so the fibre is a surface of some genus $g$ with one hole, and $\\mu=2g$. For $x^p=y^q$ this gives $g=\\tfrac{(p-1)(q-1)}2$. Milnor conjectured that one cannot untie this knot with fewer than $g$ crossing changes. Kronheimer and Mrowka proved it in 1993, with methods from physics.</p>\n<p>In higher dimensions the links are full of surprises. Egbert Brieskorn found in 1966 that the links of</p>\n$$x_1^{6k-1}+x_2^3+x_3^2+x_4^2+x_5^2=0,\\qquad k=1,\\dots,28,$$\n<p>are all homeomorphic to the sphere $S^7$, but no two of them are diffeomorphic if the orientation is kept. They are exactly the $28$ smooth structures on this sphere, which Milnor and Kervaire had counted before.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./knot-polynomials.html#knots\">Knots and links</a></li>\n    <li><a href=\"./morse-theory.html#cw-structure\">CW structure from a Morse function</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./singularity-theory.html#monodromy\">Singularity theory</a> · Monodromy of a singularity</div>\n    <div><a href=\"./singularity-theory.html#open\">Singularity theory</a> · Zariski’s question and constant Milnor number</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "quiz",
