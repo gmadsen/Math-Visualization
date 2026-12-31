@@ -1,0 +1,335 @@
+{
+  "topic": "permutation-groups",
+  "title": "Permutation groups and finite simple groups",
+  "hero": "<section class=\"hero\">\n  <h1>What a few moves can do</h1>\n  <p class=\"sub\">Take a puzzle and its moves. Which arrangements can be reached? The answer leads to blocks, to groups that move pairs and triples freely, and to the list of all finite simple groups.</p>\n</section>",
+  "sections": [
+    {
+      "id": "actions",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"actions\">\n<h2>1. What a few moves can reach</h2>\n<p>A group is often given by a few moves: the turns of a puzzle, the steps of a card shuffle. A <strong>permutation group</strong> is a set of permutations of $n$ things that contains, with any two moves, also their combination and their reverse. How large is the group that some given moves generate? What can be reached, and what cannot?</p>\n<p>Here are five tiles and two moves, each in both directions. One move turns all five tiles, the other one only the first three.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "group-cells",
+          "params": {
+            "widgetId": "w-puzzle",
+            "mode": "puzzle",
+            "title": "Five tiles, two moves",
+            "hint": "press a button to make a move; a green tile is in its own place; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>These moves reach $60$ of the $120$ arrangements. They generate the <strong>alternating group</strong> $A_5$, the group of all even permutations.</p>\n<p>The same group can act on other things. An <a href=\"./algebra.html#orbits\">action</a> of $G$ on a set gives for each $g$ a permutation, such that combining goes along with combining. It is <strong>transitive</strong> if one can get from every point to every other one. We need only transitive actions, since each action splits into orbits. For a point $x$ let $G_x$ be its <strong>stabiliser</strong>, the subgroup of all $g$ that leave $x$ in place. Then the points correspond to the cosets of $G_x$, and</p>\n$$\\text{number of points}=\\frac{|G|}{|G_x|}.$$\n<p>So the transitive actions of $G$ are known as soon as its subgroups are known. For $A_5$ one can see them on an icosahedron, because $A_5$ is also the group of its rotations:</p>\n<table class=\"plain\"><thead><tr><th>What is moved</th><th>How many</th><th>Order of the stabiliser</th></tr></thead><tbody>\n<tr><td>five tiles</td><td>$5$</td><td>$12$</td></tr>\n<tr><td>axes through opposite corners</td><td>$6$</td><td>$10$</td></tr>\n<tr><td>axes through opposite faces</td><td>$10$</td><td>$6$</td></tr>\n<tr><td>corners</td><td>$12$</td><td>$5$</td></tr>\n<tr><td>faces</td><td>$20$</td><td>$3$</td></tr>\n<tr><td>edges</td><td>$30$</td><td>$2$</td></tr>\n</tbody></table>\n<p>Every group is a permutation group: let it act on itself by multiplication. This is Cayley’s theorem. But the interesting actions are the ones on few points.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#orbits\">Group actions, orbits, and Burnside</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./permutation-groups.html#chain\">Permutation groups and finite simple groups</a> · Bases and stabiliser chains</div>\n    <div><a href=\"./permutation-groups.html#blocks\">Permutation groups and finite simple groups</a> · Blocks and primitive actions</div>\n    <div><a href=\"./permutation-groups.html#transfer\">Permutation groups and finite simple groups</a> · The transfer and normal complements</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-actions",
+          "html": "<div class=\"quiz\" data-concept=\"pg-actions\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"blocks\">\n<h2>2. Blocks</h2>\n<p>How can we split an action into simpler ones? Look for sets of points that stay together.</p>\n<div class=\"note\"><strong>Definition.</strong> Let $G$ act transitively. A non-empty set $B$ of points is a <strong>block</strong> if each image $g(B)$ is either equal to $B$ or has no point in common with it.</div>\n<p>The images of a block fill the whole set without overlap, and $G$ moves them around as single things. All have the same size, so the size of a block divides the number of points. Try it with the $12$ symmetries of a hexagon.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "group-cells",
+          "params": {
+            "widgetId": "w-blocks",
+            "mode": "blocks",
+            "title": "Which corners stay together?",
+            "hint": "press corners to choose a set; if it is a block, its images get their own colours; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>One point alone is always a block, and so is the whole set. If there are no other blocks, the action is called <strong>primitive</strong>. The primitive actions are the ones that cannot be split. For example, every transitive action on a prime number of points is primitive, because the size of a block divides the prime.</p>\n<p>Blocks can be found among the subgroups. If $B$ is a block with the point $x$ in it, then the $g$ with $g(B)=B$ form a subgroup between $G_x$ and $G$. Each subgroup in between comes from exactly one block. So:</p>\n<div class=\"note\">A transitive action on more than one point is primitive exactly if $G_x$ is a <strong>maximal</strong> subgroup: there is no subgroup strictly between $G_x$ and $G$.</div>\n<p>In the hexagon, the stabiliser of a corner has two elements. The subgroups between it and the whole group have $4$ and $6$ elements. They give the blocks with $2$ and with $3$ corners.</p>\n<p>Normal subgroups give blocks too. If $N$ is normal in $G$, then the orbits of $N$ are blocks, because $g(N(x))=N(g(x))$. So a normal subgroup of a primitive group is transitive, unless it moves nothing at all. This will help us in section 8 to show that a group has no normal subgroups.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-blocks",
+          "html": "<div class=\"quiz\" data-concept=\"pg-blocks\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./permutation-groups.html#large\">Permutation groups and finite simple groups</a> · Jordan’s theorem on primitive groups</div>\n    <div><a href=\"./permutation-groups.html#multiply\">Permutation groups and finite simple groups</a> · Multiply transitive groups</div>\n    <div><a href=\"./permutation-groups.html#wreath\">Permutation groups and finite simple groups</a> · Wreath products</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "multiply",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"multiply\">\n<h2>3. Moving pairs and triples</h2>\n<p>Transitive means that one point can be sent anywhere. We can ask for more. An action is <strong>$k$-transitive</strong> if each list of $k$ different points can be sent to every other such list. The symmetries of the hexagon are not even $2$-transitive, since they keep opposite corners opposite.</p>\n<p>The <strong>Fano plane</strong> has $7$ points and $7$ lines, with $3$ points on each line, and one of the lines is drawn as a circle. Its symmetries are the permutations of the points that take lines to lines.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "group-cells",
+          "params": {
+            "widgetId": "w-fano",
+            "mode": "fano",
+            "title": "Symmetries of the Fano plane",
+            "hint": "press the new places of the points 1, 2 and 4, one after the other; the rest follows; the small numbers name the places, and one more press starts again; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>For $1$ there are $7$ places, for $2$ there are $6$, and for $4$ all places off the line of the first two, which are $4$. Everything else is then fixed, since each line is known by two of its points. So the group has $7\\cdot6\\cdot4=168$ elements. It is $2$-transitive, but not $3$-transitive: three points on a line cannot go to three points off a line. If one numbers the points by the non-zero vectors of $\\mathbb F_2^3$, the group is the group $GL_3(2)$ of all invertible $3\\times3$ matrices over $\\mathbb F_2$.</p>\n<p>A $2$-transitive action on at least three points is primitive. Suppose that a block contains $a$ and $b$, but not $c$. Some $g$ leaves $a$ in place and sends $b$ to $c$. The image of the block contains $a$, so it is the same block, and it contains $c$, so it is not.</p>\n<p>A few families are highly transitive:</p>\n<ul>\n<li>$S_n$ is $n$-transitive, and $A_n$ is $(n-2)$-transitive.</li>\n<li>The <a href=\"./mobius-transformations.html#three-points\">Möbius maps</a> $z\\mapsto\\tfrac{az+b}{cz+d}$ over a field with $q$ elements act on its $q$ elements and $\\infty$. They are $3$-transitive, and for each two triples there is exactly one map.</li>\n<li>The maps $x\\mapsto Mx+b$ on a vector space are $2$-transitive on its points.</li>\n</ul>\n<p>In 1861 and 1873 Émile Mathieu found groups that were $4$- and even $5$-transitive and still did not contain $A_n$. For more than a century people looked for others. We come back to this in the last section.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-multiply",
+          "html": "<div class=\"quiz\" data-concept=\"pg-multiply\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./permutation-groups.html#simple\">Permutation groups and finite simple groups</a> · The classification of finite simple groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "large",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"large\">\n<h2>4. One small move makes everything</h2>\n<p>Suppose that we know a single element of a primitive group. If it moves only a few points, the group must be very large. This is the simplest case:</p>\n<div class=\"note\"><strong>Theorem</strong> (Jordan). Let $G$ be a primitive group on $n$ points that contains a move which exchanges two points and leaves the others in place. Then $G=S_n$.</div>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "proof-scrubber",
+          "params": {
+            "widgetId": "w-jordan",
+            "title": "From one exchange to all",
+            "hint": "step through; in steps 2 to 4, choose each move before it is shown",
+            "viewBox": "0 0 320 122",
+            "steps": [
+              {
+                "title": "Friends",
+                "body": "Write $(i\\,j)$ for the move that exchanges $i$ and $j$ only. Call $i$ and $j$ friends if $i=j$ or if $(i\\,j)$ is in $G$. An arc in the picture joins two friends. We know that there is at least one arc.",
+                "svgInner": "<path d=\"M40,51Q62,33 84,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><circle cx=\"40\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"40\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">i</text><circle cx=\"84\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"84\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">j</text><circle cx=\"128\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"128\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">k</text><circle cx=\"190\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">l</text><circle cx=\"234\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"234\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">m</text><circle cx=\"278\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"278\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">n</text>"
+              },
+              {
+                "title": "Friends of friends",
+                "body": "If $(i\\,j)$ and $(j\\,k)$ are in $G$, so is $(i\\,j)(j\\,k)(i\\,j)=(i\\,k)$. So friends of friends are friends, and the points fall into classes of friends.",
+                "svgInner": "<path d=\"M40,51Q62,33 84,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M84,51Q106,33 128,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M40,51Q84,7 128,51\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.4\" stroke-dasharray=\"6 4\"/><circle cx=\"40\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"40\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">i</text><circle cx=\"84\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"84\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">j</text><circle cx=\"128\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"128\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">k</text><circle cx=\"190\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">l</text><circle cx=\"234\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"234\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">m</text><circle cx=\"278\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"278\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">n</text>",
+                "ask": {
+                  "prompt": "$(i\\,j)$ and $(j\\,k)$ are in $G$. Which product gives $(i\\,k)$?",
+                  "options": [
+                    "$(i\\,j)(j\\,k)$",
+                    "$(j\\,k)(i\\,j)$",
+                    "$(i\\,j)(j\\,k)(i\\,j)$"
+                  ],
+                  "answer": 2,
+                  "why": "Each product of two exchanges with a common point is a cycle of length $3$. Three of them give an exchange again."
+                }
+              },
+              {
+                "title": "The classes are blocks",
+                "body": "Let $g$ be in $G$. Then $g\\,(i\\,j)\\,g^{-1}$ exchanges $g(i)$ and $g(j)$ and nothing else. So $g$ takes friends to friends, and whole classes to whole classes. The classes are blocks.",
+                "svgInner": "<rect x=\"18\" y=\"22\" width=\"132\" height=\"66\" rx=\"14\" fill=\"color-mix(in srgb, var(--green) 12%, transparent)\" stroke=\"var(--green)\" stroke-width=\"1.6\"/><rect x=\"168\" y=\"22\" width=\"132\" height=\"66\" rx=\"14\" fill=\"color-mix(in srgb, var(--green) 12%, transparent)\" stroke=\"var(--green)\" stroke-width=\"1.6\"/><path d=\"M150,102C158,112 176,112 184,102\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.8\"/><path d=\"M178,102L185,101L185,108\" fill=\"none\" stroke=\"var(--mute)\" stroke-width=\"1.8\"/><text x=\"204\" y=\"110\" font-size=\"14\" text-anchor=\"middle\" fill=\"color-mix(in srgb, var(--yellow) var(--accent-text-mix), var(--ink))\">g</text><path d=\"M40,51Q62,33 84,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M84,51Q106,33 128,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M40,51Q84,7 128,51\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.4\"/><path d=\"M190,51Q212,33 234,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M234,51Q256,33 278,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M190,51Q234,7 278,51\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.4\"/><circle cx=\"40\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"40\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">i</text><circle cx=\"84\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"84\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">j</text><circle cx=\"128\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"128\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">k</text><circle cx=\"190\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">l</text><circle cx=\"234\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"234\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">m</text><circle cx=\"278\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"278\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">n</text>",
+                "ask": {
+                  "prompt": "What is $g\\,(i\\,j)\\,g^{-1}$?",
+                  "options": [
+                    "$(g(i)\\ g(j))$",
+                    "$(i\\,j)$",
+                    "$(g(i)\\ j)$"
+                  ],
+                  "answer": 0,
+                  "why": "Go back with $g^{-1}$, exchange, and go forward: $g(i)\\to i\\to j\\to g(j)$."
+                }
+              },
+              {
+                "title": "There is one class",
+                "body": "$G$ is primitive, and one class has at least two points. So this class contains all points. Then all exchanges are in $G$, and every permutation is a product of exchanges. Hence $G=S_n$.",
+                "svgInner": "<rect x=\"18\" y=\"22\" width=\"282\" height=\"66\" rx=\"14\" fill=\"color-mix(in srgb, var(--green) 12%, transparent)\" stroke=\"var(--green)\" stroke-width=\"1.6\"/><path d=\"M40,51Q62,33 84,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M84,51Q106,33 128,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M40,51Q84,7 128,51\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.4\"/><path d=\"M190,51Q212,33 234,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M234,51Q256,33 278,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><path d=\"M190,51Q234,7 278,51\" fill=\"none\" stroke=\"var(--cyan)\" stroke-width=\"2.4\"/><path d=\"M128,51Q159,33 190,51\" fill=\"none\" stroke=\"var(--yellow)\" stroke-width=\"2.4\"/><circle cx=\"40\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"40\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">i</text><circle cx=\"84\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"84\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">j</text><circle cx=\"128\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"128\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">k</text><circle cx=\"190\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"190\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">l</text><circle cx=\"234\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"234\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">m</text><circle cx=\"278\" cy=\"62\" r=\"11\" fill=\"var(--panel)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/><text x=\"278\" y=\"67\" font-size=\"14\" text-anchor=\"middle\">n</text>",
+                "ask": {
+                  "prompt": "Which blocks does a primitive group have?",
+                  "options": [
+                    "blocks of every size that divides $n$",
+                    "only single points and the whole set",
+                    "none at all"
+                  ],
+                  "answer": 1,
+                  "why": "This is the definition. A class with two points must therefore be everything."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "widget-script",
+          "ref": "w-jordan"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With almost the same proof, a primitive group that contains a cycle of length $3$ contains $A_n$. Jordan went further in 1873: a cycle of a prime length $p\\le n-3$ is enough. This is a good test for a computer. Take random products of the given moves, and look for a power of one that is such a cycle.</p>\n<p>The puzzle of section 1 is an example. Five is a prime, so the group is primitive. It contains a cycle of length $3$, so it contains $A_5$, and since both moves are even, it is equal to $A_5$.</p>\n<p>What if the moves are chosen by chance? Netto guessed in the 19th century that two random permutations nearly always generate $A_n$ or $S_n$. John Dixon proved it in 1969: the probability goes to $1$ when $n$ grows. It is about $1-\\tfrac1n$, since the most common failure is a point that both leave in place.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-large",
+          "html": "<div class=\"quiz\" data-concept=\"pg-large\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./permutation-groups.html#uses\">Permutation groups and finite simple groups</a> · Consequences of the classification</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"chain\">\n<h2>5. How to count a group</h2>\n<p>The cube of Rubik has $6$ moves, and they permute $48$ coloured stickers. The group has $43\\,252\\,003\\,274\\,489\\,856\\,000$ elements. Nobody can list them. How can a computer find this number in a fraction of a second?</p>\n<p>It fixes one point after the other. Choose points $x_1,x_2,\\dots,x_m$ such that only the identity leaves all of them in place. Such a list is called a <strong>base</strong>. Let $G_0=G$, and let $G_i$ be the subgroup that leaves $x_1,\\dots,x_i$ in place. Then</p>\n$$|G|=n_1n_2\\cdots n_m,\\qquad n_i=\\text{number of places to which }G_{i-1}\\text{ can send }x_i.$$\n<p>This is the formula of section 1, used again and again. We have already done it with the Fano plane. The base is $1,2,4$, and the orbits have $7$, $6$ and $4$ points.</p>\n<p>The rotations of a cube are another example. One corner can go to $8$ places. The rotations that leave it in place turn the cube around a diagonal, and a neighbouring corner then has $3$ places. If both stay, nothing moves. So there are $8\\cdot3=24$ rotations.</p>\n<p>To find $n_1$ is easy: start with $x_1$, apply the given moves, and collect all points that turn up. For $n_2$ one needs generators of $G_1$. For every point $y$ in the orbit, remember one element $t_y$ of $G$ that sends $x_1$ to $y$.</p>\n<div class=\"note\"><strong>Schreier’s lemma.</strong> If the moves $s$ generate $G$, then the elements $t_{s(y)}^{-1}\\,s\\,t_y$, for all moves $s$ and all $y$ in the orbit of $x_1$, generate $G_1$.</div>\n<p>Each of them goes from $x_1$ to $y$, then with $s$ to $s(y)$, and back to $x_1$. There are too many of them, but most are superfluous, and Charles Sims showed around 1970 how to leave these out. With his method one can also decide whether a given permutation belongs to the group: move $x_1$ back into its place, then $x_2$, and so on. If something remains at the end, or if some $x_i$ is in a place that cannot be reached, it does not belong to the group. For the cube of Rubik this tells whether somebody has taken it apart and put it together in a wrong way.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-chain",
+          "html": "<div class=\"quiz\" data-concept=\"pg-chain\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "wreath",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"wreath\">\n<h2>6. Swaps in a tree</h2>\n<p>What does a group with blocks look like? It moves the blocks, and inside of each block it moves the points. The largest group that keeps a given system of blocks can do both freely. In the figure the blocks form a tree. Each node swaps the two halves below it.</p>\n"
+        },
+        {
+          "type": "widget",
+          "slug": "group-cells",
+          "params": {
+            "widgetId": "w-tree",
+            "mode": "tree",
+            "title": "Eight leaves",
+            "hint": "press a node to swap the two halves below it; a green leaf is in its own place; meet each goal, or say that it cannot be met"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "<p>Look only at the four lowest nodes. They act independently and form the group $C_2^4$, where $C_n$ is the cyclic group with $n$ elements. The nodes above permute these four pairs. This way of putting two groups together is called the <strong>wreath product</strong>.</p>\n<div class=\"note\"><strong>Definition.</strong> Let $H$ act on a set $B$, and let $K$ act on $m$ things. The wreath product $H\\wr K$ is the group of all moves on $m$ copies of $B$ that permute the copies by an element of $K$, and apply in each copy its own element of $H$. It has $|H|^m\\cdot|K|$ elements.</div>\n<p>Every transitive group with a block $B$ is a subgroup of a wreath product: take for $H$ what the group does inside of $B$, and for $K$ what it does with the images of $B$.</p>\n<p>The tree is $C_2\\wr C_2\\wr C_2$, with $2^7=128$ elements. Now $8!=40320=2^7\\cdot315$. So this is a <a href=\"./algebra.html#sylow\">Sylow $2$-subgroup</a> of $S_8$. In the same way the Sylow $p$-subgroup of $S_{p^k}$ is a wreath product of $k$ copies of $C_p$, that is, the swaps become turns in a tree with $p$ branches at every node.</p>\n<p>In the cube of Rubik the $8$ corner pieces can change places and turn, and the $12$ edge pieces can change places and flip. So its group is a subgroup of $(C_3\\wr S_8)\\times(C_2\\wr S_{12})$. It is $\\tfrac1{12}$ of this group. The turns of the corners must cancel, the flips of the edges must cancel, and the two permutations are both even or both odd. This gives the factors $3$, $2$ and $2$.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#sylow\">Sylow theorems</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-wreath",
+          "html": "<div class=\"quiz\" data-concept=\"pg-wreath\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"transfer\">\n<h2>7. Taking groups apart</h2>\n<p>Each finite group is built from <a href=\"./algebra.html#composition-series-jordan-holder\">simple groups</a>, the groups without normal subgroups except for $1$ and themselves. So there are two tasks: find the simple groups, and find out how they can be glued together. The second task means: given $N$ and $Q$, which groups $G$ have $N$ as a normal subgroup with $G/N\\cong Q$? For abelian $N$ the answer is in <a href=\"./group-cohomology.html#h2\">group cohomology</a>. One case is easy.</p>\n<div class=\"note\"><strong>Theorem</strong> (Schur, Zassenhaus). If $|N|$ and $|Q|$ have no common factor, then $G$ contains a subgroup isomorphic to $Q$ that meets $N$ only in $1$. So $G$ is a <a href=\"./algebra.html#semidirect\">semidirect product</a>.</div>\n<p>For the first task one needs ways to find normal subgroups. Permutations give a very simple one. Suppose that $|G|=2m$ with an odd number $m$. Let $G$ act on itself by multiplication. There is an element $t$ of order $2$, and it leaves no element in place, so it consists of $m$ exchanges. Since $m$ is odd, $t$ is an odd permutation. The even ones among the elements of $G$ then form a normal subgroup with $m$ elements. So for $m>1$ the group is not simple.</p>\n<p>The idea behind it is to map $G$ to a small abelian group. A general tool of this kind is the <strong>transfer</strong>. Let $H$ be a subgroup, and let $x_1,\\dots,x_n$ be one element from each coset, so that $G$ is the union of the $x_iH$. For $g$ in $G$ write $gx_i=x_jh_i$ with $h_i$ in $H$. Then</p>\n$$V(g)=h_1h_2\\cdots h_n\\ \\text{ in the abelian group }H/H'$$\n<p>does not depend on the choice of the $x_i$ or on their order, and $V$ is a homomorphism from $G$ to $H/H'$. Here $H'$ is the subgroup that is generated by all $aba^{-1}b^{-1}$.</p>\n<div class=\"note\"><strong>Theorem</strong> (Burnside). Let $P$ be a Sylow $p$-subgroup of $G$. If every element of $P$ commutes with every element of its normaliser $N_G(P)$, then $G$ has a normal subgroup $N$ with $G/N\\cong P$.</div>\n<p>For the proof one computes that in this case $V$ is one-to-one on $P$. As a consequence, if a Sylow $2$-subgroup is cyclic, then $G$ has a normal subgroup of the index $|P|$. So a simple group whose order is even and larger than $2$ has an order divisible by $4$.</p>\n<p>Two famous theorems go much further. Burnside proved in 1904 that a group of the order $p^aq^b$, with two primes, is <a href=\"./algebra.html#solvable-groups\">solvable</a>. He used <a href=\"./representation-theory.html\">characters</a>. Walter Feit and John Thompson proved in 1963 that every group of odd order is solvable. Their proof has $255$ pages. So apart from the cyclic groups of prime order, each simple group has an even order with at least three different primes in it.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#semidirect\">Semidirect products and short exact sequences</a></li>\n    <li><a href=\"./algebra.html#sylow\">Sylow theorems</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./permutation-groups.html#simple\">Permutation groups and finite simple groups</a> · The classification of finite simple groups</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-transfer",
+          "html": "<div class=\"quiz\" data-concept=\"pg-transfer\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "simple",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"simple\">\n<h2>8. The simple groups</h2>\n<p>How does one show that a group is simple? Here is a test that uses primitive actions.</p>\n<div class=\"note\"><strong>Iwasawa’s test.</strong> Let $G$ act primitively, such that only $1$ moves nothing. Suppose that $G$ is generated by all $aba^{-1}b^{-1}$, and that $G_x$ has an abelian normal subgroup $A$ whose conjugates generate $G$. Then $G$ is simple.</div>\n<p>The proof is short. Let $N\\ne1$ be normal. By section 2 it is transitive, so $G=NG_x$. Each $g$ is $ns$ with $n$ in $N$ and $s$ in $G_x$, so $gAg^{-1}=nAn^{-1}$ lies in $NA$. The conjugates generate $G$, hence $G=NA$. Then $G/N$ is an image of $A$, and so it is abelian. But a group that is generated by all $aba^{-1}b^{-1}$ has no abelian quotient except $1$. So $N=G$.</p>\n<p>The test works for matrices. Let $PSL_n(q)$ be the group of the $n\\times n$ matrices with determinant $1$ over the field with $q$ elements, where multiples of a matrix count as equal. It acts $2$-transitively on the lines through $0$. For $A$ one takes the matrices $I+uf$, where $u$ is a fixed vector on the line $x$ and $f$ runs through the linear functions with $f(u)=0$. One finds that $PSL_n(q)$ is simple for all $n\\ge2$, except for $PSL_2(2)\\cong S_3$ and $PSL_2(3)\\cong A_4$. The first orders are</p>\n<table class=\"plain\"><thead><tr><th>Order</th><th>Simple group</th></tr></thead><tbody>\n<tr><td>$60$</td><td>$A_5\\cong PSL_2(4)\\cong PSL_2(5)$</td></tr>\n<tr><td>$168$</td><td>$PSL_2(7)\\cong GL_3(2)$, the group of the Fano plane</td></tr>\n<tr><td>$360$</td><td>$A_6\\cong PSL_2(9)$</td></tr>\n<tr><td>$504$</td><td>$PSL_2(8)$</td></tr>\n<tr><td>$660$</td><td>$PSL_2(11)$</td></tr>\n</tbody></table>\n<p>The order nearly always determines a simple group. The smallest exception is $20160$, the order of $A_8$ and of $PSL_3(4)$.</p>\n<div class=\"note\"><strong>Classification of the finite simple groups.</strong> Each finite simple group is one of these:\n<ul>\n<li>a cyclic group of prime order,</li>\n<li>an alternating group $A_n$ with $n\\ge5$,</li>\n<li>a group of Lie type: a group of matrices over a finite field, such as $PSL_n(q)$, or one of its relatives,</li>\n<li>one of $26$ single groups, the <strong>sporadic</strong> ones.</li>\n</ul></div>\n<p>(The derived group of one group of Lie type, the Tits group, is sometimes counted as a case of its own.) The smallest sporadic group is Mathieu’s group $M_{11}$ with $7920$ elements. The largest is the <a href=\"./moonshine.html#monster\">Monster</a> with about $8\\cdot10^{53}$.</p>\n<p>The proof is spread over some $500$ papers with more than $10\\,000$ pages. Daniel Gorenstein announced its end in 1983. One part turned out to be missing, and Michael Aschbacher and Stephen Smith closed the gap in 2004 with two books. A second, more orderly proof is being written since the 1990s. In October 2026 the company Axiom announced that a computer has checked the theorem in the language Lean, with about $43$ million lines written by AI models. As of 31 December 2026 we know of no published independent review of this work.</p>\n"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#composition-series-jordan-holder\">Composition series & Jordan–Hölder</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./permutation-groups.html#uses\">Permutation groups and finite simple groups</a> · Consequences of the classification</div>\n</aside>\n<!-- backlinks-auto-end -->"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-simple",
+          "html": "<div class=\"quiz\" data-concept=\"pg-simple\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "blocks": [
+        {
+          "type": "raw",
+          "html": "<section id=\"uses\">\n<h2>9. What the list is good for</h2>\n<p>With the classification, a question about all finite groups often becomes a question about a list. First to our own questions about permutation groups:</p>\n<ul>\n<li>All $2$-transitive groups are known. Apart from $S_n$ and $A_n$, the only $4$-transitive groups are the Mathieu groups $M_{11}$, $M_{12}$, $M_{23}$ and $M_{24}$, on $11$, $12$, $23$ and $24$ points. Of these, $M_{12}$ and $M_{24}$ are $5$-transitive. Only $S_n$ and $A_n$ go beyond $5$. No proof without the classification is known.</li>\n<li>The primitive groups fall into a few types, by a theorem of O’Nan and Scott. They are small: a primitive group on $n$ points has at most $n^{\\,c\\log n}$ elements for some constant $c$, except for groups built in a simple way from $A_m$ or $S_m$. (Compare this with $n!$.)</li>\n<li>Every finite simple group is generated by two elements.</li>\n</ul>\n<p>Such facts are used outside of group theory. To decide whether two <a href=\"./graph-theory-fundamentals.html\">graphs</a> are the same up to the names of the points, one has to understand their permutation groups. László Babai showed in 2015, with the help of the classification, that $n^{(\\log n)^c}$ steps are enough. This is little more than a power of $n$. Whether a power of $n$ is enough is open.</p>\n<p>The largest Mathieu group shows how such a group can come from a beautiful object. There is a system of $759$ sets of $8$ points out of $24$, such that any $5$ points lie in exactly one of the sets. The permutations that keep the system form $M_{24}$. It has</p>\n$$24\\cdot23\\cdot22\\cdot21\\cdot20\\cdot48=244\\,823\\,040$$\n<p>elements. The same $759$ sets are the shortest words of the <a href=\"./designs.html#codes\">Golay code</a>, which corrects three errors in $24$ bits.</p>\n<p>One old question connects all this with equations. Is every finite group the <a href=\"./galois.html\">Galois group</a> of a polynomial with rational coefficients? For solvable groups Shafarevich answered yes. For $S_n$ and $A_n$ the answer is yes by Hilbert, and for the sporadic groups it had been yes since the 1980s for all but one, $M_{23}$. In August 2026 six authors gave a polynomial of degree $23$ for this group in a preprint. For the groups of Lie type many cases are open, and so is the question for all groups.</p>\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "pg-uses",
+          "html": "<div class=\"quiz\" data-concept=\"pg-uses\"></div>"
+        },
+        {
+          "type": "raw",
+          "html": "</section>"
+        }
+      ]
+    }
+  ]
+}
