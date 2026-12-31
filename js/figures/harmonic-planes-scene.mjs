@@ -87,7 +87,7 @@ export const FIGURES = {
         C.graph((x) => F.sum(x, m), { stroke: paint('blue'), 'stroke-width': 2.5 }); P.dot(k === 'jump' ? C.at(q.x, q.y) : C.at(0, 1 - q.off), 6, paint('pink'));
         const l = lines(fig, 312); l(48, `${m} term${m > 1 ? 's' : ''}`, bold('blue')); l(72, k === 'jump' ? `last: sin(2π·${2 * m - 1}x)` : `last: cos(2π·${2 * m - 1}x)`);
         if (k === 'jump') { l(120, 'first maximum:'); l(144, `height ${num(q.y, 3)}`, bold('pink')); l(168, `at x = ${num(q.x, 3)}`, bold('pink')); } else { l(120, 'largest error:'); l(144, num(q.off, 3), bold('pink')); l(168, 'at x = 0', bold('pink')); }
-        l(216, 'mean square error:'); l(240, num(k === 'jump' ? 1 - range(1, m, m - 1 || 1).slice(0, m).reduce((s, j) => s + 8 / (PI * (2 * j - 1)) ** 2, 0) : 1 / 3 - range(1, m, m - 1 || 1).slice(0, m).reduce((s, j) => s + 32 / (PI * (2 * j - 1)) ** 4, 0), 4), BOLD);
+        l(216, 'mean square error:'); const err = k === 'jump' ? 1 - range(1, m, m - 1 || 1).slice(0, m).reduce((s, j) => s + 8 / (PI * (2 * j - 1)) ** 2, 0) : 1 / 3 - range(1, m, m - 1 || 1).slice(0, m).reduce((s, j) => s + 32 / (PI * (2 * j - 1)) ** 4, 0); l(240, err < 1e-4 ? 'less than 0.0001' : num(err, 4), BOLD);
       }
       const setup = () => { k = 'jump'; M.v = 1; };
       const goals = fig.goals({
