@@ -618,6 +618,23 @@ const PAGES = [
     quiz: 'de-rham-complex',
   },
   {
+    // Stochastic calculus. Plane figures of js/figures/stochastic-planes.mjs.
+    page: 'stochastic-calculus.html',
+    interact: [
+      { widget: 'w-sc-stakes', click: '#w-sc-stakes-board [data-key="h0"]' },
+      { widget: 'w-sc-rough', click: '#ro-f [data-v="smooth"]' },
+      { widget: 'w-sc-sums', click: '#su-w [data-v="0.5"]' },
+      { widget: 'w-sc-bend', drag: '#w-sc-bend-board [data-key="x"]', by: [-50, 0] },
+      { widget: 'w-sc-growth', range: '#gr-s' },
+      { widget: 'w-sc-pull', drag: '#w-sc-pull-board [data-key="x"]', by: [0, 40] },
+      { widget: 'w-sc-tilt', range: '#ti-t' },
+      { widget: 'w-sc-reward', drag: '#w-sc-reward-board [data-key="x"]', by: [-60, 0] },
+      { widget: 'w-sc-copy', drag: '#w-sc-copy-board [data-key="lo"]', by: [0, 40] },
+      { widget: 'w-sc-call', click: '#ca-t [data-v="1"]' },
+    ],
+    quiz: 'sc-ito-integral',
+  },
+  {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
     page: 'p-adic-numbers.html',
     interact: [
