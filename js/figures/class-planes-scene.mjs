@@ -159,7 +159,7 @@ export const FIGURES = {
   // The first Pontryagin class of such a sum.
   circle: {
     height: 300, last: 250,
-    desc: 'A plane with the axes a and b. The yellow point stands for the sum of the line bundles of the degrees a and b. A green circle around 0 goes through it. White points show the sums that are the same real bundle.',
+    desc: 'A plane with the axes a and b. The yellow point stands for the sum of the line bundles of the degrees a and b. A green circle around 0 goes through it. White points show the sums that we get by changing the sign of a or b. They are the same real bundle.',
     draw(fig) {
       const A = 142 / 28, B = 126 / 28, P = fig.plane(152, 140, 28, A, B); let z = /** @type {Pt} */ ([1, 1]); const change = () => { goals.update(); draw(); }; const p1 = () => z[0] ** 2 + z[1] ** 2;
       function draw() {
@@ -224,7 +224,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [kind, Sx.v, T.v],
         targets: [
-          { goal: 'Take the sphere. Change its form, until some part has negative curvature.', setup, check: () => (kind !== 'sphere' ? 'choose the sphere.' : dents() || 'the curvature is positive everywhere.'), hint: 'Make a waist in the middle.', why: 'At a waist the surface is curved like a saddle. The positive parts have grown by the same amount, and the total is still $2\\cdot2\\pi$.' },
+          { goal: 'Take the sphere. Change its form, until some part has negative curvature.', setup, check: () => (kind !== 'sphere' ? 'choose the sphere.' : dents() || 'the curvature is positive everywhere.'), hint: 'Make a waist in the middle.', why: 'At a waist, or around a dent, the surface is curved like a saddle. The positive parts have grown by the same amount, and the total is still $2\\cdot2\\pi$.' },
           { goal: 'Find a surface with the total curvature $0$.', setup, check: () => Math.abs(sum(K())) < 0.01 || 'the total is not $0$.', hint: 'Its Euler characteristic must be $0$.', why: 'On the torus the outer side has positive curvature and the inner side negative curvature. Together they give $0$, for every form of the tube.' },
           { goal: 'Take the sphere. Change its form, until the total curvature is less than $2\\cdot2\\pi$.', setup, impossible: true, check: () => (kind !== 'sphere' ? 'choose the sphere.' : 'the total is $2\\cdot2\\pi$.'), why: 'The total is $2\\pi\\chi$, and the Euler characteristic $\\chi=2$ does not depend on the form. Every new dent brings as much negative curvature as positive curvature.' },
         ],
