@@ -141,7 +141,7 @@ export const FIGURES = {
         state: () => [k, S.v],
         targets: [
           { goal: 'For the curve $B$ find a prime with exactly $p+1$ points.', setup: start, check: () => (k !== 'B' ? 'take the curve $B$.' : a() === 0 || `$a_p$ is $${a()}$.`), hint: 'Then $a_p=0$. Try the primes between $10$ and $20$.', why: 'For $p=17$ and $p=19$ the curve has exactly as many points as a line. On average $a_p$ is small, but it is seldom $0$.' },
-          { goal: 'Find a curve and a prime with $N_p/p\\ge1.8$.', setup: start, check: () => n() / p() >= 1.8 || `$N_p/p$ is $${(n() / p()).toFixed(2)}$.`, hint: 'For small primes the quotient can be large.', why: 'For small primes the bound $2\\sqrt p$ is large compared with $p$. The curves $C$ and $D$ have many rational points, and they give many points modulo small primes.' },
+          { goal: 'Find a curve and a prime with $N_p/p\\ge1.8$.', setup: start, check: () => n() / p() >= 1.8 || `$N_p/p$ is $${(n() / p()).toFixed(2)}$.`, hint: 'For small primes the quotient can be large.', why: 'For small primes the bound $2\\sqrt p$ is large compared with $p$. So a single small prime says little: even the curve $A$ of rank $0$ has $5$ points modulo $2$. But $C$ and $D$ have large quotients for several primes.' },
           { goal: 'Find a curve and a prime with $|a_p|\\gt2\\sqrt p$.', setup: start, impossible: true, check: () => `$|a_p|$ is $${Math.abs(a())}$, and $2\\sqrt p$ is about $${(2 * Math.sqrt(p())).toFixed(2)}$.`, why: 'This is Hasse\'s theorem: $|a_p|\\le2\\sqrt p$ for each elliptic curve and each prime.' },
         ],
         onSelect: () => draw(),
