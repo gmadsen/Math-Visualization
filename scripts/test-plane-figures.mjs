@@ -426,3 +426,20 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Sobolev spaces: integration by parts, powers, inclusions, potentials and energies', () => {
+  const near = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-4) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  for (const x of [-0.7, 0.1, 0.5]) near((smoothBump(x + 1e-5) - smoothBump(x - 1e-5)) / 2e-5, bumpSlope(x));
+  // Without a jump the two integrals agree; for the step the first one is the value at 0.
+  for (const a of [0, 0.3, -0.5, 1]) for (const [k, e] of /** @type {[string, number][]} */ ([['abs', 0], ['abs', 0.25], ['step', 0.25], ['step', 0]])) { const { f, d } = smoothed(k, e), left = -integral((x) => f(x) * bumpSlope(x - a), a - 1, a + 1), right = integral((x) => d(x) * smoothBump(x - a), a - 1, a + 1); near(left, k === 'step' && !e ? smoothBump(a) : right, 1e-3); }
+  // |x|^α lies in W^{1,p} exactly if (α − 1)p > −n.
+  for (let a = -4; a <= 4; a++) for (const p of [1, 2, 3, 4]) for (const n of [1, 2, 3]) if (a) { const R = powerIn(a / 4, p, n); assert.equal(R.u && R.du, (a / 4 - 1) * p > -n); }
+  assert.deepEqual([inclusion(3, 3, 1, 1, 0), inclusion(3, 3, 1, 2, 0), inclusion(2, 3, 1, 1, 0), inclusion(3, 6, 1, 3, 0), inclusion(3, 3, 1, 3, 1), inclusion(3, 3, 1, 4, 1), inclusion(1, 1, 0, 6, 1)], ['edge', 'compact', 'compact', 'no', 'same', 'edge', 'no']);
+  // The value at the end is bounded by both integrals.
+  for (const v of [[1, 1, 1], [0, 0, 0], [0.7, 0.5, 0.2], [0.4, 0.1, 0]]) { const [a, b] = lineNorms([1, ...v, 0]); assert.ok(4 * a * b >= 1); }
+  near(lineNorms([1, 0.75, 0.5, 0.25, 0])[0], 1 / 3); near(lineNorms([1, 0.75, 0.5, 0.25, 0])[1], 1);
+  // The slope of the potential times the area factor is the charge inside.
+  for (const n of [1, 2, 3]) for (const [e, r] of [[1, 0.5], [0.5, 1], [2, 1.5]]) near(((potential(n, e, r + 1e-5).u - potential(n, e, r - 1e-5).u) / 2e-5) * r ** (n - 1), potential(n, e, r).share);
+  // No broken line on the grid beats the solution.
+  const G = Array.from({ length: 9 }, (_, i) => i / 4); for (const k of ['even', 'point']) { const all = G.flatMap((a) => G.flatMap((b) => G.map((c) => stringEnergy(k, [a, b, c])))); near(Math.min(...all), stringEnergy(k, BEST[k])); } assert.deepEqual([stringEnergy('even', BEST.even), stringEnergy('point', BEST.point)], [-2.5, -2]);
+});
