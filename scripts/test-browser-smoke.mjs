@@ -948,6 +948,20 @@ const PAGES = [
     quiz: 'gt-normal-form',
   },
   {
+    // String theory. Plane figures of js/figures/string-planes.mjs: buttons, sliders, columns to press and points to drag.
+    page: 'string-theory.html',
+    interact: [
+      { widget: 'w-st-rod', click: '#ro-k [data-v="round"]' },
+      { widget: 'w-st-tones', click: '#w-st-tones-board [data-key="c1"]' },
+      { widget: 'w-st-masses', range: '#ma-d' },
+      { widget: 'w-st-match', click: '#mt-k [data-v="half"]' },
+      { widget: 'w-st-hidden', range: '#hi-r' },
+      { widget: 'w-st-dual', range: '#du-n' },
+      { widget: 'w-st-branes', drag: '#w-st-branes-board [data-key="b1"]', by: [34, 0] },
+    ],
+    quiz: 'worldsheet-action',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
