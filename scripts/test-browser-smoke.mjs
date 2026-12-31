@@ -1336,6 +1336,21 @@ const PAGES = [
     quiz: 'pomdp-model',
   },
   {
+    // Continued fractions, on the teaching patterns.
+    page: 'continued-fractions.html',
+    interact: [
+      { widget: 'w-kf-squares', range: '#kf-a' },
+      { widget: 'w-kf-slope', drag: '[data-key="s"]', by: [0, 30] },
+      { widget: 'w-kf-quality', range: '#kf-c' },
+      { widget: 'w-kf-period', range: '#kf-r' },
+      { widget: 'w-kf-gap', range: '#kf-m' },
+      { widget: 'w-kf-bounds', click: '#kf-t [data-v="R"]' },
+      { widget: 'w-kf-tree', click: '[data-key="x"]' },
+      { widget: 'w-kf-powers', range: '#kf-i' },
+    ],
+    quiz: 'cf-convergents',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
