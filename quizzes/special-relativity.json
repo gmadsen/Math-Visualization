@@ -5,37 +5,71 @@
       "title": "Einstein's postulates and inertial frames",
       "questions": [
         {
-          "type": "multi-select",
-          "q": "Which of the following are direct consequences of Einstein's two postulates? (Select all that apply.)",
-          "choices": [
-            "Velocity addition is no longer linear.",
-            "Simultaneity becomes frame-dependent.",
-            "Energy and mass are interconvertible.",
-            "Accelerated frames are equivalent to gravitational fields."
-          ],
-          "answer": [0, 1, 2],
-          "hint": "The equivalence principle belongs to GR, not SR.",
-          "explain": "The relativity principle (covariance of physical laws) plus the constancy of $c$ together imply: the relativistic addition law $(u+v)/(1+uv/c^2)$, since Galilean addition would change the speed of light; frame-dependent simultaneity, from the Lorentz mixing of $t$ and $x$; and mass-energy equivalence $E=\\gamma mc^2$, from the Lorentz-invariant length of the 4-momentum. The equivalence of accelerated frames and gravity is the foundational postulate of *general* relativity, not special relativity."
-        },
-        {
           "type": "mcq",
-          "q": "Why does the constancy of $c$ in every inertial frame force Galilean velocity addition $u' = u - v$ to fail?",
+          "q": "A lamp in a train that moves with the speed $0.5$ shines forwards. Which speed has the light for somebody on the ground?",
           "choices": [
-            "Because Galilean addition is not a Lie group law.",
-            "Because if light moves at $c$ in frame $S$, Galilean addition would give a different speed $c-v$ in $S'$, contradicting postulate 2.",
-            "Because Galilean addition only works for non-relativistic speeds, and light is always non-relativistic.",
-            "Because $c$ is infinite."
+            "$1.5$",
+            "$0.5$",
+            "$1$",
+            "It depends on the colour of the light."
           ],
-          "answer": 1,
-          "explain": "Galilean addition predicts the speed of a $c$-pulse in $S'$ to be $c-v$, which is only $c$ if $v=0$. To preserve invariance of $c$ for all frames, the addition law must be nonlinear — the relativistic formula $(u+v)/(1+uv/c^2)$."
+          "answer": 2,
+          "explain": "The second assumption says that light has the same speed in every inertial frame, whatever its source does."
         },
         {
           "type": "numeric",
-          "q": "An object moves at $u=0.8c$ in frame $S'$, which itself moves at $v=0.6c$ relative to $S$. Compute the object's speed in $S$ (in units of $c$, to two decimal places).",
-          "answer": 0.95,
-          "tol": 0.01,
-          "hint": "Galilean addition gives $1.4c$, which is impossible. Use the relativistic velocity-addition law from Q2.",
-          "explain": "$(0.8+0.6)/(1+0.48) = 1.4/1.48 \\approx 0.946$. Note Galilean addition would give $1.4c$, exceeding the speed of light."
+          "q": "The carriage in the figure has the speed $0.5$, and its ends are at $-1$ and $1$ when the lamp at $0$ flashes. At which time does the light reach the right end?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "The right end is at $1+0.5t$ and the light at $t$. They meet at $t=2$."
+        },
+        {
+          "type": "mcq",
+          "q": "For a passenger, the light reaches both ends of the carriage at the same time. What do we say on the ground?",
+          "choices": [
+            "The passenger has made a mistake.",
+            "The light is slower in one direction.",
+            "The two arrivals are not simultaneous in our frame.",
+            "The lamp is not in the middle of the carriage."
+          ],
+          "answer": 2,
+          "explain": "Both descriptions are right, each in its own frame. Simultaneity at different places depends on the frame."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Which of these frames is an inertial frame, to a good approximation and without gravity?",
+          "choices": [
+            "A space ship with its engine off that does not rotate",
+            "A carousel",
+            "A rocket that gets faster",
+            "A car in a bend"
+          ],
+          "answer": 0,
+          "explain": "In a carousel, in the bend and in the rocket a free ball does not move on a straight line with constant speed. With the engine off and without rotation it does.",
+          "hint": "In which of them does a free ball move on a straight line with constant speed?"
+        },
+        {
+          "type": "mcq",
+          "q": "Two events happen at the same time and at the same place in one frame. What about other frames?",
+          "choices": [
+            "They are simultaneous only in frames with a small speed.",
+            "They are at the same place, but not at the same time.",
+            "Nothing can be said.",
+            "They are at the same time and at the same place in every frame."
+          ],
+          "answer": 3,
+          "explain": "Same place and same time means that both are the same point of the picture. Every frame gives one pair of coordinates to this point. Frames can disagree only if the places are different.",
+          "hint": "How many points of the picture are these?"
+        },
+        {
+          "type": "numeric",
+          "q": "The carriage moves with the speed $0.6$. Where must the lamp stand, between $-1$ and $1$, for the light to reach both ends at the same time on the ground?",
+          "answer": 0.6,
+          "tol": 0.001,
+          "explain": "$\\frac{1-a}{1-0.6}=\\frac{1+a}{1+0.6}$ gives $1.6(1-a)=0.4(1+a)$, so $a=0.6$.",
+          "hint": "The right end is reached at $\\frac{1-a}{1-v}$, and the left end at $\\frac{1+a}{1+v}$."
         }
       ]
     },
@@ -43,36 +77,61 @@
       "title": "Lorentz transformations",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Which of the following is the Lorentz boost along $x$ with velocity $v$?",
-          "choices": [
-            "$t' = t,\\quad x' = x - vt$",
-            "$t' = \\gamma(t - vx/c^2),\\quad x' = \\gamma(x - vt)$",
-            "$t' = \\gamma t,\\quad x' = \\gamma x$",
-            "$t' = t + vx/c^2,\\quad x' = x - v t$"
-          ],
-          "answer": 1,
-          "hint": "In the Galilean limit $\\beta \\to 0$, $\\gamma \\to 1$ — the correct boost should reduce to $t' = t,\\ x' = x - vt$.",
-          "explain": "The Lorentz boost mixes $t$ and $x$ symmetrically by $\\gamma$. $t'=t,\\ x'=x-vt$ is the Galilean limit; $t'=\\gamma t,\\ x'=\\gamma x$ is missing the cross-coupling that mixes time with space."
+          "type": "numeric",
+          "q": "What is $\\gamma$ for the speed $v=0.6$?",
+          "answer": 1.25,
+          "tol": 0.001,
+          "explain": "$\\sqrt{1-0.36}=0.8$ and $\\frac1{0.8}=1.25$."
         },
         {
           "type": "numeric",
-          "q": "Compute $\\gamma$ at $\\beta = v/c = 0.6$ (to three decimal places).",
+          "q": "An event has $x=5$ and $t=4$. The frame $S'$ has the speed $0.6$. What is $t'$?",
           "answer": 1.25,
-          "tol": 0.005,
-          "explain": "$\\gamma = 1/\\sqrt{1 - 0.36} = 1/\\sqrt{0.64} = 1/0.8 = 1.25$."
+          "tol": 0.001,
+          "explain": "$t'=\\gamma(t-vx)=1.25\\,(4-3)=1.25$."
+        },
+        {
+          "type": "numeric",
+          "q": "A ship flies with the speed $0.5$ and fires a probe forwards with the speed $0.8$ relative to the ship. How fast is the probe for us? Give three decimals.",
+          "answer": 0.929,
+          "tol": 0.001,
+          "explain": "$\\frac{0.5+0.8}{1+0.4}=\\frac{1.3}{1.4}\\approx0.929$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "Why must the factors satisfy $ab=1$ in the proof of the formulas?",
+          "choices": [
+            "Because the determinant of a linear map is always $1$",
+            "Because the way back is a boost with the opposite speed, and a mirror exchanges the two factors",
+            "Because light has the speed $1$",
+            "Because $x'=0$ is the path $x=vt$"
+          ],
+          "answer": 1,
+          "explain": "The way back has the factors $\\frac1a$ and $\\frac1b$. By symmetry it also has the factors $b$ and $a$. So $\\frac1a=b$.",
+          "hint": "Which argument in the proof compares the way there with the way back?"
+        },
+        {
+          "type": "numeric",
+          "q": "Two boosts with the rapidity $\\varphi$ each give the speed $0.8$. What is the speed of one of them?",
+          "answer": 0.5,
+          "tol": 0.001,
+          "explain": "$\\frac{2v}{1+v^2}=0.8$ gives $v^2-2.5v+1=0$, so $v=0.5$. (The other solution is $2$.)",
+          "hint": "Solve $\\frac{2v}{1+v^2}=\\frac45$."
         },
         {
           "type": "mcq",
-          "q": "Composing two collinear boosts of speeds $v_1$ and $v_2$ gives a third boost of speed $v_3$. What is $v_3$?",
+          "q": "Light moves to the right. How fast is it in a frame that follows it with the speed $0.99$?",
           "choices": [
-            "$v_1 + v_2$",
-            "$\\dfrac{v_1 + v_2}{1 + v_1 v_2/c^2}$",
-            "$\\sqrt{v_1^2 + v_2^2}$",
-            "$\\dfrac{v_1 v_2}{c}$"
+            "$0.01$",
+            "$1$",
+            "$0$",
+            "$0.99$"
           ],
           "answer": 1,
-          "explain": "The relativistic velocity-addition formula. It guarantees $|v_3|\\lt c$ whenever $|v_1|,|v_2|\\lt c$, and gives $v_3 = c$ iff one input was already $c$."
+          "explain": "The formula gives $\\frac{1-0.99}{1-0.99}=1$. One cannot come nearer to the speed of light by chasing it.",
+          "hint": "Use the formula for two speeds with $1$ and $-0.99$."
         }
       ]
     },
@@ -80,48 +139,71 @@
       "title": "Minkowski metric and the spacetime interval",
       "questions": [
         {
+          "type": "numeric",
+          "q": "Two events have the differences $\\Delta x=3$ and $\\Delta t=5$, with $c=1$. What is $s^2$?",
+          "answer": -16,
+          "tol": 0.000001,
+          "explain": "$9-25=-16$. The interval is timelike."
+        },
+        {
           "type": "mcq",
-          "q": "In mostly-plus Minkowski metric $\\eta = \\mathrm{diag}(-1,+1,+1,+1)$, what is the spacetime interval $\\Delta s^2$ between two events with separation $(\\Delta t, \\Delta x, \\Delta y, \\Delta z)$?",
+          "q": "Two events have $\\Delta x=4$ and $\\Delta t=3$. What is true?",
           "choices": [
-            "$c^2\\Delta t^2 + \\Delta x^2 + \\Delta y^2 + \\Delta z^2$",
-            "$-c^2\\Delta t^2 + \\Delta x^2 + \\Delta y^2 + \\Delta z^2$",
-            "$\\Delta x^2 + \\Delta y^2 + \\Delta z^2$",
-            "$c^2\\Delta t^2 - \\Delta x^2 - \\Delta y^2 - \\Delta z^2$"
+            "A body can be at both events.",
+            "Light can go from one to the other.",
+            "In some frame both happen at the same place.",
+            "In some frame both happen at the same time."
           ],
-          "answer": 1,
-          "explain": "In mostly-plus signature, $\\Delta s^2 = -c^2\\Delta t^2 + |\\Delta\\vec x|^2$. $c^2\\Delta t^2 - |\\Delta\\vec x|^2$ is the same quantity in the mostly-minus convention $(+,-,-,-)$ with the opposite sign — both conventions are in use; pick one and stick with it."
+          "answer": 3,
+          "explain": "$s^2=16-9=7\\gt0$, so the interval is spacelike. For $v=\\frac34$ we get $\\Delta t'=0$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which matrix equation says that $\\Lambda$ is a Lorentz transformation?",
+          "choices": [
+            "$\\Lambda^{\\mathsf T}\\eta\\Lambda=\\eta$",
+            "$\\Lambda\\eta=\\eta\\Lambda$",
+            "$\\det\\Lambda=1$",
+            "$\\Lambda^{\\mathsf T}\\Lambda=1$"
+          ],
+          "answer": 0,
+          "explain": "The interval of $\\Lambda z$ is $z^{\\mathsf T}\\Lambda^{\\mathsf T}\\eta\\Lambda z$, and it must be $z^{\\mathsf T}\\eta z$ for all $z$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "The directions of two boosts are neither equal nor opposite, and neither boost is $0$. What are they together?",
+          "choices": [
+            "A pure rotation",
+            "Always a pure boost",
+            "A boost after a rotation, and the rotation is not trivial",
+            "Not a Lorentz transformation"
+          ],
+          "answer": 2,
+          "explain": "Each Lorentz transformation of this kind is a rotation followed by a boost. For such directions the rotation is not trivial.",
+          "hint": "Boosts alone do not form a group."
         },
         {
           "type": "numeric",
-          "q": "Two events have separation $(c\\Delta t, \\Delta x, \\Delta y, \\Delta z) = (5, 3, 0, 0)$ (in some unit). Compute $\\Delta s^2$ in the mostly-plus convention.",
-          "answer": -16,
-          "tol": 0.0001,
-          "explain": "$\\Delta s^2 = -25 + 9 = -16$. Negative, so the events are timelike-separated; a massive observer can be present at both."
+          "q": "Two boosts at a right angle both have $\\gamma=2$. How many degrees has the rotation that is left? Round to whole degrees.",
+          "answer": 37,
+          "tol": 0.5,
+          "explain": "$\\cos\\theta=\\frac{2+2}{1+4}=0.8$, so $\\theta\\approx36.9°$.",
+          "hint": "Use the formula for $\\cos\\theta$ at a right angle."
         },
         {
           "type": "mcq",
-          "q": "Two events are spacelike-separated. Which statement is TRUE?",
+          "q": "$P$ turns the sign of $x$, $y$ and $z$, and $T$ turns the sign of $t$. In which piece of the Lorentz group is $PT$?",
           "choices": [
-            "There exists a frame in which they are simultaneous.",
-            "They lie on the future light cone of each other.",
-            "A massive observer can be present at both.",
-            "Their proper time separation is positive."
-          ],
-          "answer": 0,
-          "explain": "Spacelike separation $\\Delta s^2 > 0$ means there is a Lorentz boost making $\\Delta t' = 0$ — a frame in which they are simultaneous (and indeed spatially separated by $\\sqrt{\\Delta s^2}$). No causal curve connects them, so 1 and 2 are false; proper time is only defined along timelike worldlines, so 3 is meaningless."
-        },
-        {
-          "type": "spot-the-error",
-          "q": "Find the error in the following argument: \"Two events $A$ and $B$ are timelike-separated, with $\\Delta s^2 = -16$. Therefore there exists a Lorentz boost making them simultaneous in some frame.\"",
-          "steps": [
-            "Compute $\\Delta s^2 = -c^2\\Delta t^2 + |\\Delta\\vec x|^2 = -16$ (negative).",
-            "A negative interval means the events are timelike-separated.",
-            "Apply the rule: there exists a Lorentz boost making any two events simultaneous in some frame.",
-            "Conclude: a frame exists in which $A$ and $B$ are simultaneous."
+            "In the piece with the rotations and boosts",
+            "$\\det=-1$ and $\\Lambda_{00}\\ge1$",
+            "$\\det=1$ and $\\Lambda_{00}\\le-1$",
+            "$\\det=-1$ and $\\Lambda_{00}\\le-1$"
           ],
           "answer": 2,
-          "hint": "Check the sign of $\\Delta s^2$ in the rule's hypothesis.",
-          "explain": "Step 3 is wrong: a Lorentz boost can make two events simultaneous only when they are *spacelike*-separated ($\\Delta s^2 > 0$). Timelike pairs ($\\Delta s^2 < 0$) have invariant temporal ordering — every observer sees $A$ before $B$ (or vice versa). Boosting a timelike pair only rescales $\\Delta t$ by $\\gamma$ factors, never to zero."
+          "explain": "$PT=-1$ has the determinant $(-1)^4=1$ and the entry $\\Lambda_{00}=-1$.",
+          "hint": "$PT$ is minus the unit matrix in dimension $4$."
         }
       ]
     },
@@ -129,37 +211,66 @@
       "title": "Time dilation and length contraction",
       "questions": [
         {
-          "type": "mcq",
-          "q": "A clock at rest in a frame moving at speed $v$ relative to the lab measures a proper time interval $\\Delta\\tau$ between two of its ticks. The lab measures the interval as $\\Delta t$. Which holds?",
-          "choices": [
-            "$\\Delta t = \\Delta\\tau / \\gamma$ (lab clock runs slow)",
-            "$\\Delta t = \\Delta\\tau$ (clocks always agree)",
-            "$\\Delta t = \\gamma\\Delta\\tau$ (moving clock runs slow as seen from lab)",
-            "$\\Delta t = \\gamma^2 \\Delta\\tau$"
-          ],
-          "answer": 2,
-          "explain": "Moving clocks run slow by a factor $\\gamma$: a tick separated by proper time $\\Delta\\tau$ on the moving clock takes lab-frame time $\\Delta t = \\gamma \\Delta\\tau$, which is longer."
+          "type": "numeric",
+          "q": "A clock flies past with the speed $0.8$. It shows that $6$ seconds have passed. How many seconds have passed in our frame?",
+          "answer": 10,
+          "tol": 0.000001,
+          "explain": "$\\gamma=\\frac1{0.6}$, so $t=\\frac6{0.6}=10$."
         },
         {
           "type": "numeric",
-          "q": "A muon's proper lifetime is $2.2\\,\\mu\\text{s}$. Travelling at $\\beta = 0.99$ (so $\\gamma \\approx 7.09$), what is its lifetime as measured in the lab, in microseconds (to one decimal place)?",
-          "answer": 15.6,
-          "tol": 0.3,
-          "hint": "Lab measures the dilated lifetime: $\\Delta t = \\gamma\\Delta\\tau$. The muon's own lifetime is the proper time. Multiply, don't divide.",
-          "explain": "$\\Delta t = \\gamma \\Delta\\tau \\approx 7.09 \\times 2.2 \\approx 15.6\\,\\mu\\text{s}$. This is why atmospheric muons reach the ground rather than decaying within their proper lifetime."
+          "q": "A rod is $10$ metres long at rest. How long is it for us if it flies along its direction with the speed $0.6$?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "$\\frac{10}\\gamma=10\\cdot0.8=8$ metres."
         },
         {
           "type": "mcq",
-          "q": "A rod of proper length $L_0 = 1\\text{ m}$ flies past you at $\\gamma = 2$. Its length in your (lab) frame is:",
+          "q": "What do we mean by the length of a moving rod?",
           "choices": [
-            "$2\\text{ m}$ (length-dilated by $\\gamma$, by symmetry with time dilation)",
-            "$1\\text{ m}$ (same as proper length, lengths don't change)",
-            "$0.5\\text{ m}$ (length-contracted by $1/\\gamma$)",
-            "$\\sqrt{1-1/\\gamma^2}\\,\\text{m} = \\tfrac{\\sqrt{3}}{2}\\,\\text{m}$ (using $\\sqrt{1-\\beta^2}$ in the wrong place)"
+            "The distance of its ends at the same time in our frame",
+            "The distance of its ends at the same time in the frame of the rod",
+            "How long the rod looks in a photograph",
+            "The largest distance of its ends at any time"
           ],
-          "answer": 2,
-          "hint": "Length contracts; it does not dilate. $L = L_0/\\gamma$ along the direction of motion.",
-          "explain": "Length contraction: $L = L_0/\\gamma = 1/2 = 0.5\\text{ m}$. The contraction is along the direction of motion only; transverse dimensions are unchanged. The answer $2\\text{ m}$ mistakes time dilation's $\\Delta t = \\gamma\\Delta\\tau$ for length dilation — but lengths and times transform inversely. The answer $\\tfrac{\\sqrt3}{2}\\,\\text{m}$ garbles $1/\\gamma = \\sqrt{1-\\beta^2}$ by misplacing the square root."
+          "answer": 0,
+          "explain": "The two events “left end here” and “right end there” must be simultaneous for us. That is why the length depends on the frame."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A traveller flies to a star that is $4$ light years away, with the speed $0.8$, and comes back at once with the same speed. By how many years is the traveller older?",
+          "answer": 6,
+          "tol": 0.000001,
+          "explain": "For the earth it takes $\\frac8{0.8}=10$ years. The traveller is older by $10\\cdot0.6=6$ years.",
+          "hint": "First compute the time on the earth."
+        },
+        {
+          "type": "mcq",
+          "q": "From the rod, the shed is only $1.8$ long, and the rod is $5$ long. Why does this not contradict that from the ground the whole rod is in the shed for a moment?",
+          "choices": [
+            "The rod is really bent.",
+            "One of the two frames is not inertial.",
+            "The rod is shorter in its own frame.",
+            "The two frames do not agree on which events are simultaneous."
+          ],
+          "answer": 3,
+          "explain": "“Both ends are inside at the same time” speaks about two events at different places. The frames agree on each event, but not on their order.",
+          "hint": "Which words in the statement depend on the frame?"
+        },
+        {
+          "type": "mcq",
+          "q": "Which path between two events with timelike distance takes the longest proper time?",
+          "choices": [
+            "The path with the highest speed",
+            "The straight path with constant velocity",
+            "A path along the paths of light",
+            "All paths take the same time."
+          ],
+          "answer": 1,
+          "explain": "In the frame in which the straight path rests, its proper time is the full time $t$. Every other path has $\\int\\sqrt{1-v^2}\\,dt\\lt t$.",
+          "hint": "Choose the frame in which both events are at the same place."
         }
       ]
     },
@@ -167,36 +278,61 @@
       "title": "Relativistic energy-momentum",
       "questions": [
         {
+          "type": "numeric",
+          "q": "A particle has the mass $3$ and the momentum $4$, with $c=1$. What is its energy?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$E=\\sqrt{4^2+3^2}=5$."
+        },
+        {
           "type": "mcq",
-          "q": "What is the relativistic energy-momentum relation for a particle of rest mass $m$?",
+          "q": "Which statement holds for light?",
           "choices": [
-            "$E = \\tfrac12 m v^2$",
-            "$E = m c^2$ exactly (always, for any speed)",
-            "$E^2 = |\\vec p|^2 c^2 + m^2 c^4$",
-            "$E = m c^2 + |\\vec p| c$"
+            "$E=0$, because its mass is $0$",
+            "$E=|p|$",
+            "$E=\\gamma m$ with $\\gamma=1$",
+            "$p=0$, because its mass is $0$"
           ],
-          "answer": 2,
-          "explain": "$E^2 - |\\vec p|^2 c^2 = m^2 c^4$ is the Lorentz-invariant length of the 4-momentum. $E = mc^2$ holds only at rest; $\\tfrac12 mv^2$ is the Newtonian kinetic energy."
+          "answer": 1,
+          "explain": "With $m=0$ the formula $E^2=p^2+m^2$ gives $E=|p|$. The formula $\\gamma m$ makes no sense at the speed $1$."
         },
         {
           "type": "numeric",
-          "q": "A particle has rest mass $m$ and moves at $\\beta = 0.6$. Compute its total energy in units of $mc^2$ (to two decimal places).",
-          "answer": 1.25,
-          "tol": 0.01,
-          "explain": "$E = \\gamma m c^2 = 1.25\\, m c^2$. The kinetic energy is $E - mc^2 = 0.25\\, mc^2$, much larger than the Newtonian $\\tfrac12 m v^2 = 0.18\\, m c^2$."
+          "q": "Two balls of mass $1$ have the velocities $0.6$ and $-0.6$ and stick together. What is the mass of the new body?",
+          "answer": 2.5,
+          "tol": 0.001,
+          "explain": "Each energy is $\\gamma=1.25$, and the total momentum is $0$. So $M=2.5$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A body of mass $5$ at rest breaks into two equal parts, which fly away with the speeds $\\pm0.6$. What is the mass of one part?",
+          "answer": 2,
+          "tol": 0.001,
+          "explain": "The energy of each part is $\\frac52=\\gamma m=1.25\\,m$, so $m=2$. The mass $1$ that is missing has become energy of motion.",
+          "hint": "Each part has half of the energy."
         },
         {
           "type": "mcq",
-          "q": "Which is TRUE for a photon (rest mass $m=0$)?",
+          "q": "Can a single ray of light turn into an electron and a positron (both with mass) in empty space?",
           "choices": [
-            "Photons have $E = 0$ and $|\\vec p| = 0$.",
-            "Photons satisfy $E = |\\vec p| c$ — momentum without rest mass.",
-            "Photons have $\\gamma = 1$.",
-            "Photons satisfy $E = mc^2$ with $m$ replaced by relativistic mass $\\gamma m$, so a photon's energy depends on $\\gamma$."
+            "Yes, if its energy is at least the energy of rest of both",
+            "No, because light has no energy",
+            "Yes, if the two fly in the same direction",
+            "No, because the mass of the two together would have to be $0$"
           ],
-          "answer": 1,
-          "hint": "Set $m=0$ in $E^2 = p^2c^2 + m^2c^4$ and read off.",
-          "explain": "Setting $m=0$ in $E^2 = p^2 c^2 + m^2 c^4$ yields $E = |\\vec p| c$. Photons carry momentum (e.g. radiation pressure) despite zero rest mass. Using $E = mc^2$ with $\\gamma m$ is the classic \"relativistic mass\" trap — the formula $E = \\gamma m c^2$ is indeterminate for photons ($\\gamma = \\infty$, $m = 0$); the rest-mass energy-momentum relation handles the massless limit cleanly. The answer $\\gamma = 1$ confuses photons being massless with $\\gamma = 1$ (photons have no rest frame, so $\\gamma$ is undefined for them)."
+          "answer": 3,
+          "explain": "The ray has $E^2-p^2=0$. This number is conserved, but two particles with mass have $M\\ge m_1+m_2\\gt0$. Near a nucleus, which takes some of the momentum, it is possible.",
+          "hint": "Compare $E^2-p^2$ before and after."
+        },
+        {
+          "type": "numeric",
+          "q": "Two rays of light have the energy $3$ each and fly at a right angle to each other. What is $M^2$ for both together?",
+          "answer": 18,
+          "tol": 0.000001,
+          "explain": "The energy is $6$, and the momentum is the vector $(3,3)$ with $|p|^2=18$. So $M^2=36-18=18$.",
+          "hint": "Momenta are vectors."
         }
       ]
     },
@@ -205,41 +341,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Two events are timelike-separated, with event $A$ in the past light cone of event $B$. Under a proper orthochronous Lorentz boost, what happens to their time ordering?",
+          "q": "In our frame $A$ happens at $0$ and $B$ at $x=1$, $t=3$. What do other frames say?",
           "choices": [
-            "The order can be reversed if the boost is large enough.",
-            "The order is preserved — $A$ remains before $B$ in every inertial frame.",
-            "The order can be reversed by an improper Lorentz transformation (e.g. time reversal $t \\mapsto -t$).",
-            "The order is preserved only in frames where $A$ and $B$ are at rest."
+            "$A$ is first in every frame.",
+            "In some frames $B$ is first.",
+            "In some frame both are simultaneous.",
+            "In every frame both happen at the same place."
           ],
-          "answer": 1,
-          "hint": "Proper orthochronous Lorentz transformations preserve the future light cone.",
-          "explain": "Proper orthochronous Lorentz transformations (the connected component $\\mathrm{SO}^+(1,3)$) preserve the future light cone, hence the time-ordering of timelike-separated events. Only spacelike-separated events admit *proper orthochronous* frames in which their temporal order reverses. The time-reversal answer is a real conceptual snag — \"proper orthochronous\" is a load-bearing qualifier; under improper or non-orthochronous transformations (e.g. parity, time reversal) all sorts of orderings flip, but those are not physical changes of inertial frame."
+          "answer": 0,
+          "explain": "$|x|\\le t$, so $B$ is in the future cone of $A$, and $t'\\gt0$ in every frame."
         },
         {
-          "type": "ordering",
-          "q": "Order the steps of the tachyonic-antitelephone argument showing that FTL signaling violates causality.",
-          "items": [
-            "Receiver at $B$ sends an FTL reply in the boosted frame, aimed back toward $A$.",
-            "In some boosted frame $S'$, the temporal order of $A$ and $B$ is reversed: $B$ now precedes $A$.",
-            "Alice sends an FTL signal from event $A$ to event $B$; since the signal exceeds $c$, $A$ and $B$ are spacelike-separated.",
-            "The reply arrives at $A$ before the original signal was sent — a closed causal loop."
-          ],
-          "answer": [2, 1, 0, 3],
-          "hint": "Start with the original signal; end with the closed loop.",
-          "explain": "(1) The original FTL signal $A\\to B$ has $\\Delta s^2>0$, so $A$ and $B$ are spacelike-separated. (2) Spacelike pairs admit boosts that flip their temporal order — pick one. (3) From $B$ (now \"earlier\" in $S'$), send an FTL reply back; in $S'$ this is again forward-in-time. (4) Transforming back, the reply arrives at $A$ before $A$ was sent — the tachyonic antitelephone. Each individual signal is fine in its own frame; what fails is the global consistency of cause and effect."
+          "type": "numeric",
+          "q": "$B$ has $x=5$ and $t=2$. For which speed of $S'$ is $B$ simultaneous with the event $0$?",
+          "answer": 0.4,
+          "tol": 0.001,
+          "explain": "$t'=\\gamma(t-vx)=0$ for $v=\\frac tx=\\frac25$."
         },
         {
           "type": "mcq",
-          "q": "Two flashbulbs $A$ and $B$, at rest a distance $L$ apart in frame $S$, fire simultaneously at $t = 0$. In a boosted frame $S'$ moving in the $+x$ direction relative to $S$:",
+          "q": "Which events can the event $0$ influence?",
           "choices": [
-            "$A$ and $B$ still fire simultaneously, by the relativity principle.",
-            "$A$ and $B$ fire at different times in $S'$ — simultaneity is frame-dependent for spacelike-separated events.",
-            "$A$ and $B$ are now timelike-separated in $S'$, so one causes the other.",
-            "$A$ and $B$ fire at the same time only if $L = c\\Delta t$."
+            "All events with $t\\gt0$ and $x^2+y^2+z^2\\le t^2$",
+            "All events with $x^2+y^2+z^2\\ge t^2$",
+            "All events with $t\\gt0$",
+            "Only the events at the same place"
+          ],
+          "answer": 0,
+          "explain": "An influence needs a signal with at most the speed of light. The events outside the cone are too far away."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A lamp on the earth turns, and its spot on a far cloud moves faster than light. Is this possible?",
+          "choices": [
+            "No, nothing can move faster than light.",
+            "Yes, because no information goes from one place on the cloud to another.",
+            "Yes, because a cloud is not an inertial frame.",
+            "No, because the lamp cannot turn so fast."
           ],
           "answer": 1,
-          "explain": "The events $A$ and $B$ are spacelike-separated (distance $L$, no time gap). In $S'$, $\\Delta t' = -\\gamma v L/c^2 \\ne 0$, so they are no longer simultaneous. There is no contradiction: spacelike-separated events have no causal relationship, so reordering is harmless."
+          "explain": "Each piece of light goes from the lamp to the cloud with the speed of light. The spot at two places comes from different pieces.",
+          "hint": "What would somebody at the first place on the cloud have to do to send a message to the second one?"
+        },
+        {
+          "type": "mcq",
+          "q": "$A$ can influence $B$, and $B$ can influence $C$. What about $A$ and $C$?",
+          "choices": [
+            "$A$ and $C$ can be simultaneous in some frame.",
+            "$C$ can influence $A$.",
+            "$A$ can influence $C$.",
+            "Nothing can be said."
+          ],
+          "answer": 2,
+          "explain": "If two vectors lie in the future cone, so does their sum: $|x_1+x_2|\\le|x_1|+|x_2|\\le t_1+t_2$.",
+          "hint": "Add the two steps."
+        },
+        {
+          "type": "numeric",
+          "q": "A friend moves away with the speed $0.5$. From which signal speed on would an answer come back before the start, in the thought experiment of this section? The friend is at the place $1$ at the start, and we need $u(uv-1)\\gt u-v$. Find the $u\\gt1$ with equality, with two decimals.",
+          "answer": 3.73,
+          "tol": 0.006,
+          "explain": "$0.5u^2-u=u-0.5$ gives $u^2-4u+1=0$, so $u=2+\\sqrt3\\approx3.73$.",
+          "hint": "This is a quadratic equation."
         }
       ]
     }

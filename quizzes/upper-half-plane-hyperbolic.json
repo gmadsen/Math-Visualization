@@ -6,68 +6,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which set is the upper half-plane $\\mathbb H$?",
+          "q": "Which of these is a line of $\\mathbb H$?",
           "choices": [
-            "$\\{x+iy:y\\ge 0\\}$",
-            "$\\{x+iy:y>0\\}$",
-            "$\\{x+iy:x>0\\}$"
+            "The horizontal line $y=1$",
+            "The semicircle with the centre $3$ and the radius $2$ above the real axis",
+            "The circle with the centre $2i$ and the radius $1$",
+            "The half-line from $0$ through $1+i$"
           ],
           "answer": 1,
-          "explain": "The boundary $y=0$ is excluded."
-        },
-        {
-          "type": "numeric",
-          "q": "What is $\\operatorname{Im}(3+4i)$?",
-          "answer": 4,
-          "tol": 0.001,
-          "explain": "Imaginary part is 4."
+          "explain": "Lines are the vertical half-lines and the semicircles with their centre on the real axis."
         },
         {
           "type": "mcq",
-          "q": "Why is the real axis special in the model?",
+          "q": "How many lines through a point $P$ do not meet a given line $L$ that does not contain $P$?",
           "choices": [
-            "It is the ideal boundary at infinity",
-            "It is a geodesic inside $\\mathbb H$",
-            "It is the set of elliptic fixed points"
+            "None",
+            "Exactly one",
+            "Infinitely many",
+            "Exactly two"
           ],
-          "answer": 0,
-          "explain": "The boundary is not in the space but appears as ideal points."
+          "answer": 2,
+          "explain": "In this point the geometry differs from the usual one."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the centre of the line through $1+i$ and $3+i$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "Both points have the usual distance $\\sqrt2$ from $2$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "Which statement is a correct counterexample showing the real axis $\\partial\\mathbb{H}$ is NOT in $\\mathbb{H}$?",
-          "choices": [
-            "The point $3+0i$ has $\\operatorname{Im}=0$, so it fails the strict inequality $y>0$ and lies outside $\\mathbb{H}$",
-            "The real axis has measure zero, so it can be included without changing the space",
-            "Boundary points are excluded only in the disk model, not the upper half-plane model",
-            "Any point with $\\operatorname{Re}>0$ is in $\\mathbb{H}$"
-          ],
-          "answer": 0,
-          "hint": "Points of $\\mathbb{H}$ have strictly positive imaginary part.",
-          "explain": "$\\mathbb{H}=\\{x+iy:y>0\\}$ strictly. The point $3+0i$ has $y=0$, which fails $y>0$, so it is an ideal boundary point — it encodes a direction at infinity for geodesics, not an interior point."
-        },
-        {
           "type": "numeric",
-          "q": "The map $\\phi(z)=\\frac{z-i}{z+i}$ sends $\\mathbb{H}$ biholomorphically to the open unit disk $\\mathbb{D}$. Compute $|\\phi(2i)|$.",
-          "answer": 0.333,
-          "tol": 0.001,
-          "hint": "Substitute $z = 2i$ into $(z-i)/(z+i)$ and take absolute value.",
-          "explain": "$\\phi(2i)=\\frac{2i-i}{2i+i}=\\frac{i}{3i}=\\frac{1}{3}$, so $|\\phi(2i)|=1/3\\approx 0.333$."
+          "q": "What is the centre of the line through $i$ and $3+2i$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$c^2+1=(3-c)^2+4$ gives $6c=12$.",
+          "hint": "The centre $c$ has the same usual distance to both points."
         },
         {
           "type": "mcq",
-          "q": "What is the correct proof-step ordering to show $\\mathbb{H}$ is conformally equivalent to the unit disk $\\mathbb{D}$?",
+          "q": "Which line through $2i$ has the end $1$ on the real axis?",
           "choices": [
-            "Apply Riemann mapping, then exhibit the explicit map $\\phi(z)=(z-i)/(z+i)$, then verify $\\phi(\\mathbb{H})=\\mathbb{D}$",
-            "Show $\\mathbb{H}$ is compact, then apply Liouville, then conclude biholomorphism",
-            "Triangulate $\\mathbb{H}$, compute Euler characteristic, then invoke uniformisation",
-            "Use the Schwarz lemma directly without finding $\\phi$ explicitly"
+            "The one from $1$ to $-4$",
+            "The one from $1$ to $-1$",
+            "The one from $1$ to $4$",
+            "The vertical one"
           ],
           "answer": 0,
-          "hint": "Construct an explicit Mobius map and verify it is biholomorphic.",
-          "explain": "The standard argument: Riemann mapping guarantees a biholomorphism exists (since $\\mathbb{H}$ is simply connected and not all of $\\mathbb{C}$); the Cayley map $\\phi(z)=(z-i)/(z+i)$ is the explicit choice; checking $y>0$ gives $|\\phi(z)|<1$ verifies the image is $\\mathbb{D}$."
+          "explain": "For a semicircle through $2i$ with the ends $p$ and $q$ we have $pq=-4$.",
+          "hint": "Find $c$ with $|2i-c|=|1-c|$."
+        },
+        {
+          "type": "mcq",
+          "q": "Can two different lines of $\\mathbb H$ have two common points?",
+          "choices": [
+            "Yes, two semicircles often do",
+            "Yes, but only if one is vertical",
+            "No, because different lines never meet",
+            "No, because through two points there is only one line"
+          ],
+          "answer": 3,
+          "explain": "The centre of the semicircle is determined by two of its points.",
+          "hint": "How many lines contain two given points?"
         }
       ]
     },
@@ -75,69 +77,71 @@
       "title": "Hyperbolic metric",
       "questions": [
         {
+          "type": "numeric",
+          "q": "What is the hyperbolic length of the horizontal segment from $5i$ to $10+5i$?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$\\frac{10}5$."
+        },
+        {
           "type": "mcq",
-          "q": "The line element in $\\mathbb H$ is:",
+          "q": "What is the hyperbolic length of the vertical segment from $i$ to $4i$?",
           "choices": [
-            "$ds^2=dx^2+dy^2$",
-            "$ds^2=(dx^2+dy^2)/y^2$",
-            "$ds^2=y^2(dx^2+dy^2)$"
+            "$3$",
+            "$\\ln4$",
+            "$\\frac34$",
+            "$\\ln3$"
           ],
           "answer": 1,
-          "explain": "Hyperbolic length scales Euclidean length by 1/y."
-        },
-        {
-          "type": "numeric",
-          "q": "At height $y=2$, what is the scaling factor on Euclidean length?",
-          "answer": 0.5,
-          "tol": 0.001,
-          "explain": "Factor is $1/y=1/2$."
+          "explain": "$\\int_1^4\\frac{dy}y=\\ln4$."
         },
         {
           "type": "mcq",
-          "q": "As $y\\to 0^+$, short Euclidean segments have hyperbolic length:",
+          "q": "Why does no path of finite length reach the real axis?",
           "choices": [
-            "going to 0",
-            "staying bounded",
-            "blowing up"
+            "Paths may not go down.",
+            "The length $\\ln\\frac1\\varepsilon$ down to the height $\\varepsilon$ goes to $\\infty$.",
+            "The real axis has the hyperbolic length $1$.",
+            "Near the axis all steps are short."
           ],
-          "answer": 2,
-          "explain": "Division by $y$ makes lengths diverge near boundary."
+          "answer": 1,
+          "explain": "Near the axis a usual step counts very much, because we divide by the height."
         }
       ],
       "hard": [
         {
+          "type": "mcq",
+          "q": "Which path has the same length as the vertical one from $i$ to $3i$?",
+          "choices": [
+            "From $3i$ to $5i$",
+            "From $i$ to $2i$",
+            "From $2i$ to $4i$",
+            "From $2i$ to $6i$"
+          ],
+          "answer": 3,
+          "explain": "Only the quotient of the heights counts: $\\frac62=\\frac31$.",
+          "hint": "The length is $\\ln\\frac ba$."
+        },
+        {
           "type": "numeric",
-          "q": "Compute the hyperbolic distance between $i$ and $2i$ in $\\mathbb{H}$. (Use $d(i,2i)=\\ln(y_2/y_1)$ for points on the same vertical geodesic.)",
-          "answer": 0.693,
-          "tol": 0.001,
-          "hint": "Use the closed form $d(i\\alpha, i\\beta) = |\\ln(\\beta/\\alpha)|$.",
-          "explain": "$d(i,2i)=\\int_1^2 \\frac{dy}{y}=\\ln 2\\approx 0.693$. Points on a vertical line are at hyperbolic distance $|\\ln(y_2/y_1)|$."
+          "q": "What is the hyperbolic area of the region $0\\le x\\le6$, $y\\ge2$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\int_0^6\\int_2^\\infty\\frac{dy}{y^2}dx=6\\cdot\\frac12$.",
+          "hint": "A small piece at the height $y$ has its usual area divided by $y^2$."
         },
         {
           "type": "mcq",
-          "q": "Which of these is a correct counterexample showing the hyperbolic metric is NOT conformal to the Euclidean metric (i.e., the ratio $ds_{\\text{hyp}}/ds_{\\text{Eucl}}$ is not constant)?",
+          "q": "Why are hyperbolic angles equal to the usual angles?",
           "choices": [
-            "At $y=1$ the ratio is $1$, but at $y=2$ the ratio is $1/2$, so the scaling factor varies with height",
-            "The metrics agree on the real axis $y=0$, proving they are the same metric",
-            "Both metrics give the same distance between $i$ and $2i$",
-            "Conformal equivalence requires equal arc lengths, which holds for all $y>0$"
+            "Because at each point all directions are measured with the same factor",
+            "Because all lines are straight",
+            "Because the height is always $1$",
+            "Because distances are equal too"
           ],
           "answer": 0,
-          "hint": "Conformal means angles match; the conformal factor $1/y$ depends on position.",
-          "explain": "The local scaling factor is $1/y$, which depends on $y$. At $y=1$ it is $1$ and at $y=2$ it is $0.5$, so the metrics are pointwise proportional with a non-constant ratio — they are conformally related but not isometric."
-        },
-        {
-          "type": "mcq",
-          "q": "What is the correct order of steps to derive the hyperbolic line element $ds^2=(dx^2+dy^2)/y^2$ from the requirement that $PSL_2(\\mathbb{R})$ acts by isometries?",
-          "choices": [
-            "Postulate $ds^2=f(x,y)(dx^2+dy^2)$ → require invariance under $z\\mapsto z+1$ (translation) to get $f=f(y)$ → require invariance under $z\\mapsto -1/z$ to pin down $f(y)=1/y^2$",
-            "Set $f=1/x^2$ by symmetry, then verify under the full group",
-            "Use the Gauss–Bonnet theorem first, then back-solve for the metric",
-            "Require constant Gaussian curvature $+1$ to determine $f(y)=y^2$"
-          ],
-          "answer": 0,
-          "hint": "Start from $SL_2(\\mathbb{R})$-invariance and the imaginary-part transformation rule.",
-          "explain": "Translation invariance forces $f$ to depend only on $y$. The inversion $z\\mapsto -1/z$ maps $iy\\mapsto i/y$; requiring this to be an isometry pins down $f(y)=c/y^2$. Normalising curvature to $-1$ sets $c=1$."
+          "explain": "The factor $\\frac1y$ depends only on the point and not on the direction.",
+          "hint": "What does the factor $\\frac1y$ depend on?"
         }
       ]
     },
@@ -146,68 +150,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which curves are geodesics in $\\mathbb H$?",
+          "q": "What is the shortest path from $-1+i$ to $1+i$?",
           "choices": [
-            "Only horizontal lines",
-            "Vertical lines and semicircles orthogonal to the real axis",
-            "All circles"
+            "The horizontal segment",
+            "A path straight down and up again",
+            "The arc of the circle with the centre $0$ and the radius $\\sqrt2$",
+            "There is no shortest path."
           ],
-          "answer": 1,
-          "explain": "This is the defining geometric picture of the model."
-        },
-        {
-          "type": "mcq",
-          "q": "The vertical ray $x=1,y>0$ is:",
-          "choices": [
-            "not geodesic",
-            "a geodesic",
-            "a horocycle"
-          ],
-          "answer": 1,
-          "explain": "Every vertical line in H is geodesic."
+          "answer": 2,
+          "explain": "The centre of the line must have the same distance to both points, so it is $0$."
         },
         {
           "type": "numeric",
-          "q": "How many intersection points can two distinct geodesics in H have inside H?",
-          "answer": 1,
-          "tol": 0.001,
-          "explain": "Like Euclidean lines, distinct geodesics intersect at most once in the interior."
+          "q": "$\\cosh d(z,w)=1+\\frac{|z-w|^2}{2\\operatorname{Im}z\\operatorname{Im}w}$. What is $\\cosh d(i,2+i)$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$1+\\frac4{2\\cdot1\\cdot1}$."
+        },
+        {
+          "type": "mcq",
+          "q": "At which angle does a semicircle with its centre on the real axis meet the real axis?",
+          "choices": [
+            "$45^\\circ$",
+            "$0^\\circ$",
+            "$90^\\circ$",
+            "This depends on the radius."
+          ],
+          "answer": 2,
+          "explain": "The tangent at the end is orthogonal to the radius, and the radius lies on the axis."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "In hyperbolic geometry there exist infinitely many lines through a given point not meeting a given geodesic. Which configuration is a concrete counterexample to the Euclidean parallel postulate in $\\mathbb{H}$?",
+          "q": "We move two points straight up, so that their usual distance stays the same. What happens to the hyperbolic distance?",
           "choices": [
-            "The geodesic $x=0$ and the point $2i$: the two semicircles through $2i$ with endpoints $(-1,0)$ and $(1,0)$ both avoid $x=0$, giving two distinct parallel geodesics through the same point",
-            "Vertical lines $x=0$ and $x=1$ together with the point $i$ show a unique parallel exists",
-            "No two geodesics in $\\mathbb{H}$ are disjoint — they always meet on the boundary",
-            "The parallel postulate holds in $\\mathbb{H}$ because it is simply connected"
+            "It becomes smaller.",
+            "It becomes larger.",
+            "It stays the same.",
+            "It first grows and then shrinks."
           ],
           "answer": 0,
-          "hint": "The parallel postulate fails because of multiple non-intersecting geodesics.",
-          "explain": "Through any point outside a hyperbolic line there are infinitely many parallel geodesics (those whose ideal endpoints lie between the two ideal endpoints of the given geodesic). This is the defining failure of Euclid's fifth postulate in the model."
+          "explain": "In the formula $|z-w|$ stays the same and the heights grow.",
+          "hint": "Look at the formula for $\\cosh d$."
         },
         {
           "type": "numeric",
-          "q": "The semicircle geodesic with Euclidean center $3$ and radius $2$ has ideal endpoints at what two real numbers? Give the larger one.",
+          "q": "Which $b\\gt1$ belongs to the point $bi$ with the same distance from $i$ as $\\frac i5$?",
           "answer": 5,
-          "tol": 0.001,
-          "hint": "Center at $3$, radius $2$: endpoints are $3 \\pm 2$.",
-          "explain": "A semicircle of radius $r$ centered at $a\\in\\mathbb{R}$ meets the real axis at $a\\pm r$. Here $3+2=5$ and $3-2=1$, so the larger endpoint is $5$."
+          "tol": 0.000001,
+          "explain": "$d(i,\\frac i5)=\\ln5=d(i,5i)$.",
+          "hint": "The distance on a vertical line is the logarithm of the quotient of the heights."
         },
         {
           "type": "mcq",
-          "q": "To prove that semicircles orthogonal to $\\mathbb{R}$ are geodesics, which is the correct proof strategy?",
+          "q": "Why is the vertical segment from $ia$ to $ib$, $a\\lt b$, the shortest path?",
           "choices": [
-            "Show every such semicircle is the orbit of the imaginary axis under some $g\\in PSL_2(\\mathbb{R})$, and the imaginary axis minimises arc length by a direct integral calculation",
-            "Compute the second fundamental form and show it vanishes",
-            "Apply the Hopf–Rinow theorem directly to deduce completeness implies geodesicity",
-            "Use the fact that all circles in $\\mathbb{C}$ are geodesics of some Riemannian metric"
+            "Without the part $x'^2$ the integral becomes smaller or stays equal, and then it is at least $\\ln\\frac ba$.",
+            "It has the smallest usual length, and usual and hyperbolic lengths are proportional.",
+            "It is the only path between the points.",
+            "All points on it have the same height."
           ],
           "answer": 0,
-          "hint": "Use variational principle or the Mobius transitivity on geodesics.",
-          "explain": "The imaginary axis is geodesic by the arc-length calculation $\\int dy/y=\\ln(y_2/y_1)$. Any semicircle orthogonal to $\\mathbb{R}$ is the image of the imaginary axis under a Möbius transformation in $PSL_2(\\mathbb{R})$, which is an isometry, so it is also a geodesic."
+          "explain": "$\\frac{\\sqrt{x'^2+y'^2}}y\\ge\\frac{y'}y$, and equality needs $x'=0$.",
+          "hint": "Compare $\\sqrt{x'^2+y'^2}$ with $y'$."
         }
       ]
     },
@@ -216,68 +222,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The action of $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ on $\\tau$ is:",
+          "q": "What is the image of $2i$ under $z\\mapsto-\\frac1z$?",
           "choices": [
-            "$a\\tau+b$",
-            "$(a\\tau+b)/(c\\tau+d)$",
-            "$a/(c\\tau+d)$"
+            "$-2i$",
+            "$-\\frac12$",
+            "$2i$",
+            "$\\frac i2$"
           ],
-          "answer": 1,
-          "explain": "This is the Möbius (fractional linear) action."
+          "answer": 3,
+          "explain": "$-\\frac1{2i}=\\frac i2$."
         },
         {
           "type": "numeric",
-          "q": "For $T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ and $\\tau=i$, compute $T\\cdot\\tau$ imaginary part.",
-          "answer": 1,
-          "tol": 0.001,
-          "explain": "$T\\cdot i=i+1$, whose imaginary part is 1."
+          "q": "The map $z\\mapsto\\frac{z}{z+1}$ belongs to the matrix with the rows $(1,0)$ and $(1,1)$. What is the height of the image of $i$?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "$\\frac{\\operatorname{Im}z}{|cz+d|^2}=\\frac1{|i+1|^2}$."
         },
         {
           "type": "mcq",
-          "q": "Restricting to $SL_2(\\mathbb Z)$ gives:",
+          "q": "Which condition makes sure that $z\\mapsto\\frac{az+b}{cz+d}$ with real numbers maps $\\mathbb H$ to itself?",
           "choices": [
-            "Euclidean tilings of the plane",
-            "the modular tessellation/fundamental-domain story",
-            "only finite orbits"
+            "$a+d=1$",
+            "$ad-bc=1$",
+            "$c=0$",
+            "$ad-bc=0$"
           ],
           "answer": 1,
-          "explain": "This is the entry point to modular forms."
+          "explain": "Then the height of the image is $\\frac{\\operatorname{Im}z}{|cz+d|^2}\\gt0$. For $ad-bc=0$ the map would be constant."
         }
       ],
       "hard": [
         {
-          "type": "numeric",
-          "q": "For $S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$, compute $\\operatorname{Im}(S\\cdot(1+i))$.",
-          "answer": 0.5,
-          "tol": 0.001,
-          "hint": "Apply $z \\mapsto -1/z$ and extract the imaginary part.",
-          "explain": "$S\\cdot\\tau=-1/\\tau$. With $\\tau=1+i$: $-1/(1+i)=-(1-i)/2=(-1+i)/2$. The imaginary part is $1/2=0.5$."
-        },
-        {
           "type": "mcq",
-          "q": "The generators $T(z)=z+1$ and $S(z)=-1/z$ of $SL_2(\\mathbb{Z})$ satisfy $S^2=-I$. What does the relation $S^2=\\mathrm{id}$ as a Möbius map tell us about the kernel?",
+          "q": "Which map from $\\operatorname{SL}_2(\\mathbb Z)$ increases the height of $z=\\frac i3$?",
           "choices": [
-            "It shows $SL_2(\\mathbb{Z})$ has order $2$",
-            "In $PSL_2(\\mathbb{Z})=SL_2(\\mathbb{Z})/\\{\\pm I\\}$ the element $S$ has order $2$, since $S^2=-I$ maps to the identity coset",
-            "The map $S$ is parabolic because $S^2=\\mathrm{id}$",
-            "$S$ generates a free group of rank $1$ inside $PSL_2(\\mathbb{Z})$"
+            "$z\\mapsto z+1$",
+            "$z\\mapsto-\\frac1z$",
+            "$z\\mapsto z-1$",
+            "None"
           ],
           "answer": 1,
-          "hint": "In $PSL_2$, $-I$ acts trivially, so $S^2$ descends to the identity.",
-          "explain": "$S^2=-I$ in $SL_2(\\mathbb{Z})$, and $-I$ acts trivially on $\\mathbb{H}$, so in $PSL_2(\\mathbb{Z})$ the class $[S]$ satisfies $[S]^2=[\\mathrm{id}]$: order $2$. This reflects the elliptic fixed point of $S$ at $i$."
+          "explain": "$-\\frac1z=3i$. The two shifts do not change the height.",
+          "hint": "Compute the three images."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the largest height among all images of $z=\\frac{1+i}2$ under $\\operatorname{SL}_2(\\mathbb Z)$?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "$-\\frac1z=-1+i$, and $z+1$ gives $i$, which lies in $D$. In $D$ the height is the largest one.",
+          "hint": "Move the point into the tile $D$."
         },
         {
           "type": "mcq",
-          "q": "Which is the correct chain of reasoning to show $\\operatorname{Im}(g\\cdot\\tau)=\\operatorname{Im}(\\tau)/|c\\tau+d|^2$ for $g=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in SL_2(\\mathbb{R})$?",
+          "q": "The tile $D$ is infinitely high. Why does it have a finite area?",
           "choices": [
-            "Write $g\\cdot\\tau=(a\\tau+b)/(c\\tau+d)$, multiply numerator and denominator by $\\overline{c\\tau+d}$, extract imaginary part using $\\operatorname{Im}(\\tau)=(\\tau-\\bar\\tau)/(2i)$, use $ad-bc=1$",
-            "Use the Schwarz lemma to bound $\\operatorname{Im}(g\\cdot\\tau)$ above by $\\operatorname{Im}(\\tau)$",
-            "Observe that $g$ is conformal so it preserves imaginary parts",
-            "Apply Cauchy–Schwarz to $|c\\tau+d|$ and the Jacobian of $g$"
+            "Its usual area is finite.",
+            "Its angles are all $0$.",
+            "Only the points of the edge count.",
+            "A piece at the height $y$ has its usual area divided by $y^2$, and $\\int_1^\\infty\\frac{dy}{y^2}$ is finite."
           ],
-          "answer": 0,
-          "hint": "Multiply numerator and denominator by the conjugate of $c\\tau + d$.",
-          "explain": "Direct computation: $g\\cdot\\tau=(a\\tau+b)/(c\\tau+d)$. Multiplying by $\\overline{c\\tau+d}/\\overline{c\\tau+d}$ gives $\\operatorname{Im}(g\\cdot\\tau)=(ad-bc)\\operatorname{Im}(\\tau)/|c\\tau+d|^2=\\operatorname{Im}(\\tau)/|c\\tau+d|^2$ since $\\det g=1$."
+          "answer": 3,
+          "explain": "The area is $\\frac\\pi3$.",
+          "hint": "How is the area measured at a great height?"
         }
       ]
     },
@@ -286,68 +294,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The kernel of the $SL_2(\\mathbb R)$ action on $\\mathbb H$ is:",
+          "q": "What kind of map is $z\\mapsto z+5$?",
           "choices": [
-            "the trivial subgroup $\\{I\\}$",
-            "$\\{\\pm I\\}$",
-            "the upper-triangular subgroup"
+            "Parabolic",
+            "Elliptic",
+            "Hyperbolic",
+            "It does not keep distances."
           ],
-          "answer": 1,
-          "explain": "Both $g$ and $-g$ give the same Möbius map, so the effective group is $PSL_2(\\mathbb R)=SL_2(\\mathbb R)/\\{\\pm I\\}$."
-        },
-        {
-          "type": "mcq",
-          "q": "An element $g\\in PSL_2(\\mathbb R)$ with $|\\operatorname{tr} g|<2$ is:",
-          "choices": [
-            "hyperbolic (two fixed points on $\\partial\\mathbb H$)",
-            "parabolic (one fixed point at the boundary)",
-            "elliptic (a single fixed point inside $\\mathbb H$)"
-          ],
-          "answer": 2,
-          "explain": "Trace-squared minus 4 is the discriminant of the fixed-point quadratic; negative discriminant puts the fixed point inside $\\mathbb H$."
+          "answer": 0,
+          "explain": "The matrix has the rows $(1,5)$ and $(0,1)$ and the trace $2$. The only fixed point is $\\infty$."
         },
         {
           "type": "numeric",
-          "q": "For $g=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$, compute $|\\operatorname{tr} g|$.",
+          "q": "The matrix with the rows $(2,3)$ and $(1,2)$ has the determinant $1$. How many fixed points does its map have on the real axis?",
           "answer": 2,
-          "tol": 0.001,
-          "explain": "$\\operatorname{tr} g = 1+1 = 2$, so $g$ is parabolic with its unique fixed point at $\\infty$."
+          "tol": 0.000001,
+          "explain": "The trace is $4\\gt2$. The equation $z^2=3$ has the solutions $\\pm\\sqrt3$."
+        },
+        {
+          "type": "mcq",
+          "q": "When do two matrices of $\\operatorname{SL}_2(\\mathbb R)$ give the same map of $\\mathbb H$?",
+          "choices": [
+            "If they have the same trace",
+            "If they have the same determinant",
+            "If they are equal up to the sign",
+            "If one is the inverse of the other"
+          ],
+          "answer": 2,
+          "explain": "In $\\frac{az+b}{cz+d}$ a common factor cancels, and the determinant $1$ allows only $\\pm1$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Which is a correct counterexample showing that a hyperbolic element $g$ (with $|\\operatorname{tr} g|>2$) cannot have a fixed point inside $\\mathbb{H}$?",
+          "q": "Which map has a fixed point in $\\mathbb H$?",
           "choices": [
-            "The fixed-point equation $(c\\tau^2+(d-a)\\tau-b)=0$ has discriminant $(d-a)^2+4bc=(\\operatorname{tr} g)^2-4$; for $|\\operatorname{tr} g|>2$ this is positive, so both roots are real and lie on $\\partial\\mathbb{H}$",
-            "Hyperbolic elements always fix the point $i$ inside $\\mathbb{H}$",
-            "A positive discriminant means complex roots, which lie inside $\\mathbb{H}$",
-            "The trace condition only applies over $\\mathbb{F}_p$, not over $\\mathbb{R}$"
+            "The one with the rows $(1,1)$ and $(0,1)$",
+            "The one with the rows $(2,1)$ and $(1,1)$",
+            "The one with the rows $(0,-1)$ and $(1,1)$",
+            "The one with the rows $(3,0)$ and $(0,\\frac13)$"
           ],
-          "answer": 0,
-          "hint": "Hyperbolic elements fix only the two ideal boundary points.",
-          "explain": "The fixed-point equation is $c\\tau^2+(d-a)\\tau-b=0$. Its discriminant is $(d-a)^2+4bc=(a+d)^2-4(ad-bc)=(\\operatorname{tr} g)^2-4$. For $|\\operatorname{tr} g|>2$ the discriminant is positive, giving two distinct real fixed points on the real axis — none inside $\\mathbb{H}$."
-        },
-        {
-          "type": "numeric",
-          "q": "For $g=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$, compute $|\\operatorname{tr} g|$ and classify $g$. Enter just $|\\operatorname{tr} g|$.",
-          "answer": 3,
-          "tol": 0.001,
-          "hint": "Trace is $2 + 1 = 3$; classify by $|\\operatorname{tr}| > 2$.",
-          "explain": "$\\operatorname{tr} g=2+1=3$, so $|\\operatorname{tr} g|=3>2$. The element is hyperbolic with two real fixed points."
+          "answer": 2,
+          "explain": "Its trace is $1$. The others have the traces $2$, $3$ and $\\frac{10}3$.",
+          "hint": "Compute the traces."
         },
         {
           "type": "mcq",
-          "q": "What is the correct proof-step ordering to show every elliptic element of $PSL_2(\\mathbb{R})$ is conjugate to a rotation $\\begin{pmatrix}\\cos\\theta & -\\sin\\theta\\\\ \\sin\\theta & \\cos\\theta\\end{pmatrix}$?",
+          "q": "The map $z\\mapsto-\\bar z$ keeps all hyperbolic distances. Why does it not belong to $\\operatorname{PSL}_2(\\mathbb R)$?",
           "choices": [
-            "Send the fixed point $p\\in\\mathbb{H}$ to $i$ via a Möbius transformation $h$; conjugate $g$ by $h$ to get $hgh^{-1}$ fixing $i$; show the stabiliser of $i$ in $PSL_2(\\mathbb{R})$ is $SO(2)/\\{\\pm I\\}\\cong S^1$",
-            "Diagonalise $g$ over $\\mathbb{R}$ directly, then read off the rotation angle",
-            "Use the Cayley–Hamilton theorem to express $g$ as a polynomial in the identity",
-            "Apply the Jordan normal form theorem over $\\mathbb{C}$ and restrict to $\\mathbb{R}$"
+            "It changes the orientation.",
+            "It does not map $\\mathbb H$ to itself.",
+            "It has no fixed points.",
+            "It moves the real axis."
           ],
           "answer": 0,
-          "hint": "Diagonalize over $\\mathbb{C}$ and then descend to $SO(2)$.",
-          "explain": "Any elliptic $g$ has a unique fixed point $p\\in\\mathbb{H}$. Choose $h\\in PSL_2(\\mathbb{R})$ with $h(p)=i$; then $hgh^{-1}$ fixes $i$. The stabiliser of $i$ consists of matrices with $a=d, b=-c, a^2+b^2=1$, i.e., rotations $SO(2)$ mod $\\pm I$."
+          "explain": "It is a reflection in the line over $0$. All maps $z\\mapsto g\\cdot z$ keep the orientation.",
+          "hint": "What does a mirror do with a rotation to the left?"
+        },
+        {
+          "type": "numeric",
+          "q": "The map $z\\mapsto9z$ is given by a matrix with the entries $3,0,0,\\frac13$. By which factor does it multiply the hyperbolic distance of two points?",
+          "answer": 1,
+          "tol": 0.000001,
+          "explain": "It multiplies usual lengths and heights by $9$, so the quotient stays the same.",
+          "hint": "What happens to the heights?"
         }
       ]
     }
