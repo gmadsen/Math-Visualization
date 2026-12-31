@@ -14,6 +14,7 @@ import { FIGURES as MANIFOLD, MAPS, around, bumps, eight, flow, legs, onCircle, 
 import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greedy, keeps, mean, partial, rate, smooth, ROUGH, stage, sums, total, variation } from '../js/figures/analysis-planes-scene.mjs';
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
+import { EQUATIONS, FIGURES as RINGS, NONZERO, PLANE_CURVES, above, away, bezout, colength, components, depth5, factors, fibreDim, minimal, primes as primeFactors, quotient, times, val } from '../js/figures/ring-planes-scene.mjs';
 import { FIGURES as SCHEMES, TILES, chainOf, cubic, fibre, meet, primesOf, valueAt } from '../js/figures/scheme-planes-scene.mjs';
 import { FIGURES as REPRESENTATIONS, INDUCED, TABLES, clebsch, dimension, fourier, inPower, inner, integrand, orbit as orbitOfColours, partsS3, smaller, spanOfLetters } from '../js/figures/representation-planes-scene.mjs';
 import { FIGURES as ELLIPTIC, SQUARE as LEMNISCATE, TWO, disc, multiples, onCurve, plus, points, roots as cubicRoots, tower } from '../js/figures/elliptic-planes-scene.mjs';
@@ -22,7 +23,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'complex-planes': COMPLEX, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -135,6 +136,24 @@ test('L-functions: factors, point counts against forms, the functional equation,
   }
   assert.deepEqual(FIELDS.map(classNumber), [1, 1, 1, 1, 1, 2, 1, 2, 3, 2, 1]);
   for (const d of FIELDS) { let x = 0; for (let n = 1; n <= 20000; n++) x += kronecker(d, n) / n; assert.ok(Math.abs(x - atOne(d)) < 0.002, `${d}`); }
+});
+
+test('commutative algebra: quotients, fractions, monomial ideals, digits, curves, components, valuations', () => {
+  assert.deepEqual(primeFactors(60), [2, 3, 5]); assert.equal(factors(72), 5);
+  // F₃[x]/(x² + ux + v): the kind, against a search through all products.
+  for (let u = 0; u < 3; u++) for (let v = 0; v < 3; v++) { const zero = (f, g) => times(f, g, u, v).every((x) => !x); const kind = NONZERO.some((f) => zero(f, f)) ? 'nilpotent' : NONZERO.some((f) => NONZERO.some((g) => zero(f, g))) ? 'product' : 'field'; assert.equal(quotient(u, v), kind, `${u} ${v}`); }
+  for (let a = 1; a <= 30; a++) for (let b = 1; b <= 30; b++) { const [r, s] = bezout(a, b); const g = r * a + s * b; assert.ok(g > 0 && a % g === 0 && b % g === 0, `${a} ${b}`); }
+  // a/1 = 0 in the localization of Z/12 at s exactly if a power of s kills a.
+  for (let s = 1; s < 12; s++) for (let a = 0; a < 12; a++) { let v = a; for (let k = 0; k < 4; k++) v = (v * s) % 12; assert.equal(a % away(12, s) === 0, v === 0, `${a} at ${s}`); }
+  assert.equal(colength([[3, 0], [1, 1], [0, 2]]), 4); assert.equal(colength([[1, 1]]), Infinity); assert.deepEqual(minimal([[2, 1], [1, 1], [0, 3], [1, 1]]), [[1, 1], [0, 3]]);
+  assert.equal(depth5(57, -1), 3); assert.equal(depth5(68, -1), 3); for (let x = 0; x < 625; x++) assert.equal(depth5(x, 2), 0);
+  assert.deepEqual([fibreDim('square', 0), fibreDim('extra', 0), fibreDim('extra', 1), fibreDim('inverse', 0), fibreDim('inverse', 2)], [2, 2, 1, 0, 1]);
+  for (const c of Object.values(PLANE_CURVES)) for (let i = -8; i <= 8; i++) { const t = i / 4, [x, y] = c.at(t), [u, v] = c.dir(t), h = 1e-5, dx = (c.F(x + h, y) - c.F(x - h, y)) / (2 * h), dy = (c.F(x, y + h) - c.F(x, y - h)) / (2 * h); assert.ok(Math.abs(c.F(x, y)) < 1e-9 && Math.abs(dx * u + dy * v) < 1e-6); assert.equal(c.singular(t), Math.hypot(dx, dy) < 1e-6, `${c.name} at ${t}`); }
+  for (let c = -2; c <= 2; c++) for (let u = -4; u <= 4; u++) for (const [x, y] of above(c, u).real) assert.ok(Math.abs(x * y - 1) < 1e-9 && Math.abs(x + c * y - u) < 1e-9);
+  assert.equal(above(0, 0).count, 0); assert.equal(above(1, 2).count, 1); assert.equal(above(-1, 0).count, 2);
+  // Every point with coordinates 0 or 1 solves the equations exactly if it lies on a component; and Krull's bound.
+  for (let k = 0; k < 64; k++) { const eqs = EQUATIONS.filter((_, i) => k & (1 << i)), C = components(eqs); assert.ok(C.every((s) => s.length <= eqs.length)); for (let p = 0; p < 8; p++) { const at = { x: p & 1, y: (p >> 1) & 1, z: p >> 2 }; assert.equal(eqs.every((e) => [...e].some((v) => !at[v])), C.some((s) => s.every((v) => !at[v]))); } }
+  for (const p of [2, 3]) for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) { const [x, y, z] = [a, b, a + b].map((n) => val(n, p)); assert.ok(x === y ? z >= x : z === Math.min(x, y)); }
 });
 
 test('schemes: primes, values of fractions, zeros, intersections, chains, fibres', () => {
@@ -276,23 +295,24 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const seeded = (seed) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 /** Stand-ins for the controls in a widget's HTML: rows of buttons, sliders, and any other element. */
 function controlsOf(html = '') {
-  const found = new Map(), acts = [], plain = () => ({ textContent: '', innerHTML: '', addEventListener() {}, setAttribute() {}, querySelectorAll: () => [], classList: { toggle() {} } });
+  const found = new Map(), acts = [], live = new Set(), absent = new Set(), plain = () => ({ textContent: '', innerHTML: '', addEventListener() {}, setAttribute() {}, querySelectorAll: () => [], classList: { toggle() {} } });
   for (const [, id, inner] of html.matchAll(/<div class="row"[^>]*? id="([^"]+)"[^>]*>(.*?)<\/div>/g)) {
-    const buttons = [...inner.matchAll(/data-v="([^"]*)"/g)].map(([, v]) => { const b = { ...plain(), dataset: { v }, addEventListener: (_, f) => { acts.push(() => f({ currentTarget: b, target: b })); } }; return b; });
+    const buttons = [...inner.matchAll(/data-v="([^"]*)"/g)].map(([, v]) => { const b = { ...plain(), dataset: { v }, addEventListener: (_, f) => { live.add(b); acts.push(() => f({ currentTarget: b, target: b })); } }; return b; });
     found.set(id, { ...plain(), querySelectorAll: () => buttons });
   }
   for (const [tag, id] of html.matchAll(/<input id="([^"]+)"[^>]*>/g)) {
     const at = (name) => +tag.match(new RegExp(` ${name}="([^"]*)"`))[1], input = { ...plain(), value: String(at('value')), addEventListener: (_, f) => { acts.push((r) => { input.value = String(at('min') + Math.round(r() * (at('max') - at('min')))); f({ target: input }); }); } };
     found.set(id, input);
   }
-  return { acts, control(id) { if (!found.has(id)) found.set(id, plain()); return found.get(id); } };
+  return { acts, dead: () => (html.match(/<button/g) ?? []).length - live.size, absent, control(id) { if (!html.includes(` id="${id}"`)) absent.add(id); if (!found.has(id)) found.set(id, plain()); return found.get(id); } };
 }
 const widgets = topicSlugs(ROOT).flatMap((slug) => JSON.parse(readFileSync(new URL(`../content/${slug}.json`, import.meta.url), 'utf8')).sections.flatMap((s) => s.blocks)).filter((b) => b.type === 'widget' && PAGES[b.slug]);
 
 for (const { slug, params } of widgets) {
   test(`${params.widgetId}: every line of text fits a narrow board, whatever the reader does`, () => {
-    const { acts, control } = controlsOf(params.controls), r = seeded(7); let targets = [], show = () => {};
+    const { acts, control, dead, absent } = controlsOf(params.controls), r = seeded(7); let targets = [], show = () => {};
     const { draw, last } = PAGES[slug][params.figure], drawn = record(draw, { changed() {}, control, goals: (o) => { targets = o.targets; show = () => o.onSelect?.(); return { update() {} }; } });
+    assert.deepEqual([...absent], [], 'the figure asks for a control that the page does not have'); assert.equal(dead(), 0, 'a button does nothing: the id that the figure uses must stand on the row around it');
     const wide = new Set(), high = narrowHeight(drawn, last), low = new Set();
     for (let n = 0; n < 250; n++) {
       const moves = [...acts, ...targets.filter((t) => t.setup).map((t) => () => { t.setup(); show(); }), ...drawn.taps.map((t) => () => t.onTap()), ...[...drawn.handles.values()].flatMap((h) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map((d) => () => h.by(d)))];
