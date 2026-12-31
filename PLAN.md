@@ -97,8 +97,20 @@ The 2026-06-11 meta-layer audit program (defer-race fixes, validate-meta-pages g
 
 ## Missing-topic candidates
 
-Every candidate from the 2026-06-11 catalog cross-check now has a page. The next ones come from the areas without a topic (`node scripts/stats-subjects.mjs`; `audits/subject-coverage.md`, 2026-12-30), chosen where a standard first-year or qualifying course has no page of its own. Some of these subjects appear on other pages already (the Fredholm alternative in `functional-analysis`, subshifts in `dynamical-systems`): link to those sections, do not repeat them. In this order:
+Every candidate from the 2026-06-11 catalog cross-check now has a page. The next ones come from the areas without a topic (`node scripts/stats-subjects.mjs`; `audits/subject-coverage.md`, 2026-12-31), chosen where a standard first-year or qualifying course has no page of its own. Some of these subjects appear on other pages already (the Fredholm alternative in `functional-analysis`, subshifts in `dynamical-systems`): link to those sections, do not repeat them. In this order:
 
+1. **Asymptotic methods** (34E, 41A).
+2. **Noncommutative rings** (16).
+3. **Spectral sequences** (55T).
+4. **Difference and functional equations** (39).
+5. **Probabilistic number theory** (11K).
+6. **Metric geometry** (51F).
+7. **Topological vector spaces** (46A).
+8. **Hardy spaces and Banach algebras of functions** (30H, 46J).
+9. **Inequalities** (26D).
+10. **Nonstandard analysis** (03H, 26E).
+11. **Differential Galois theory** (12H).
+12. **Thermodynamics and heat** (80).
 
 Standing notes:
 
