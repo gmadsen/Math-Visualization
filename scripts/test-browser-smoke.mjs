@@ -700,7 +700,7 @@ const PAGES = [
     page: 'electromagnetism.html',
     interact: [
       { widget: 'w-loop', keys: '#w-loop-r', press: ['ArrowRight'] },
-      { widget: 'w-loop', keys: '#w-loop-c', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-loop', keys: '#w-loop-c', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
       { widget: 'w-current', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
       { widget: 'w-current', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
       { widget: 'w-polar', keys: '#w-polar-d', press: Array(3).fill('ArrowRight') },

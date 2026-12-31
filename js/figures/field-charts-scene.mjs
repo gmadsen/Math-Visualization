@@ -56,10 +56,10 @@ export const DETECTOR = 3;
 
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
-  loop: [{ x: [-5, 5], y: [-5, 5], square: true, title: 'two wires, seen from the end', every: { x: 2, y: 2 } }],
+  loop: [{ x: [-4, 4], y: [-4, 4], square: true, title: 'two wires, seen from the end', every: { x: 2, y: 2 } }],
   polar: [{ x: [-1.7, 1.7], y: [-1.7, 1.7], square: true, title: 'the field E at one place', every: { x: 1, y: 1 } }],
   observer: [{ x: [-1.7, 5], y: [-1.7, 5], square: true, title: 'E across, B up', every: { x: 1, y: 1 } }],
-  news: [{ x: [-4.6, 4.6], y: [-4.6, 4.6], square: true, title: 'field lines of one charge', every: { x: 2, y: 2 } }],
+  news: [{ x: [-4.6, 4.6], y: [-4.6, 4.6], square: true, title: 'charge (green), detector (pink)', every: { x: 2, y: 2 } }],
 };
 /** The size the build draws each mode at. @returns {[number, number]} */
 export const sizeOf = () => [640, 400];
@@ -73,13 +73,13 @@ export const MARKS = {
 /** @typedef {{ key: 'c' | 'r' | 'a' | 'd' | 'b' | 'v' | 't', label: string, min: number, max: number, step: number, digits: number }} Slider */
 /** @type {Record<Mode, Slider[]>} */
 export const SLIDERS = {
-  loop: [{ key: 'c', label: 'center', min: -1.5, max: 1.5, step: 0.5, digits: 1 }, { key: 'r', label: 'radius', min: 0.5, max: 2.5, step: 0.5, digits: 1 }],
+  loop: [{ key: 'c', label: 'center', min: -1, max: 1, step: 0.5, digits: 1 }, { key: 'r', label: 'radius', min: 0.5, max: 2, step: 0.5, digits: 1 }],
   polar: [{ key: 'a', label: 'first part $a$', min: 0, max: 1.5, step: 0.25, digits: 2 }, { key: 'd', label: 'delay $\\delta$ in degrees', min: 0, max: 180, step: 15, digits: 0 }],
   observer: [{ key: 'b', label: '$B$ at rest', min: 0, max: 2, step: 0.25, digits: 2 }, { key: 'v', label: 'speed $v$', min: -0.8, max: 0.8, step: 0.05, digits: 2 }],
   news: [{ key: 'v', label: 'speed $v$', min: 0, max: 0.9, step: 0.1, digits: 1 }, { key: 't', label: 'time $t$', min: 0, max: 4, step: 0.5, digits: 1 }],
 };
 /** @param {Mode} mode @returns {State} */
-export const opening = (mode) => ({ c: 0, r: 1, a: 0.5, d: 45, b: 0.5, v: mode === 'news' ? 0.5 : 0, t: 2 });
+export const opening = (mode) => ({ c: 0, r: 0.5, a: 0.5, d: 45, b: 0.5, v: mode === 'news' ? 0.5 : 0, t: 2 });
 // No point of these charts is the reader's to move.
 /** @param {Mode} _mode @param {State} s */ export const moved = (_mode, s) => s;
 /** @param {Mode} _mode @param {State} s */ export const nudged = (_mode, s) => s;
@@ -207,8 +207,8 @@ export function scene(mode, s, w, h, { measure } = {}) {
   const AXIS = 'stroke:var(--mute);stroke-width:1.2', circle = (/** @type {V} */ m, /** @type {number} */ r) => Array.from({ length: 121 }, (_, i) => /** @type {V} */ ([m[0] + r * Math.cos((TAU * i) / 120), m[1] + r * Math.sin((TAU * i) / 120)]));
   if (mode === 'loop') {
     curve('loop', 0, circle([s.c, 0], s.r), 'stroke:var(--yellow);stroke-width:2.6');
-    for (let i = 0; i < 20; i++) {
-      const p = (TAU * (i + 0.5)) / 20, n = /** @type {V} */ ([Math.cos(p), Math.sin(p)]), z = /** @type {V} */ ([s.c + s.r * n[0], s.r * n[1]]), e = wireField(z), size = Math.hypot(...e), k = Math.min(0.95, 2.2 * size) / size;
+    for (let i = 0; i < 14; i++) {
+      const p = (TAU * (i + 0.5)) / 14, n = /** @type {V} */ ([Math.cos(p), Math.sin(p)]), z = /** @type {V} */ ([s.c + s.r * n[0], s.r * n[1]]), e = wireField(z), size = Math.hypot(...e), k = Math.min(0.95, 1.5 * Math.sqrt(size)) / size;
       curve(`e${i}`, 0, arrow(z, [z[0] + k * e[0], z[1] + k * e[1]]), `stroke:var(--${e[0] * n[0] + e[1] * n[1] > 0 ? 'green' : 'pink'});stroke-width:1.8`);
     }
     WIRES.forEach((q, i) => mark(`w${i}`, q.q > 0 ? `+${q.q}` : `\u2212${-q.q}`, q.q > 0 ? 'green' : 'pink', 0, [[q.x, 0]]));
@@ -233,7 +233,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
       curve(`ring${i}`, 0, Array.from({ length: 31 }, (_, k) => on(from + (bend * k) / 30)), 'stroke:var(--yellow);stroke-width:3');
       curve(`out${i}`, 0, [on(pi ? Math.PI : p), exit([0, 0], [Math.cos(p), Math.sin(p)], 4.6)], 'stroke:var(--blue);stroke-width:1.8');
     }
-    mark('charge', 'charge', 'green', 0, [now]); mark('det', 'detector', 'pink', 0, [[0, DETECTOR]]);
+    mark('charge', '', 'green', 0, [now]); mark('det', '', 'pink', 0, [[0, DETECTOR]]);
   }
   return fig.finish();
 }
