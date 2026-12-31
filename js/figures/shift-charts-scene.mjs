@@ -77,7 +77,7 @@ export function rows(r) { const out = [FIRST]; while (out.length < DEEP) { const
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
   graph: [{ x: [-3, 3], y: [-3, 3], square: true, title: '' }],
-  word: [{ x: [-0.3, 27], y: [-2, 14.2], title: '' }],
+  word: [{ x: [-0.3, 27], y: [-2, 14.2], even: true, left: 12, title: '' }],
   code: [{ x: [0, 1], y: [0, 1], square: true, title: '', every: { x: 0.5, y: 0.5 } }],
   rule: [{ x: [0, WIDE], y: [0, DEEP], square: true, title: '' }],
 };

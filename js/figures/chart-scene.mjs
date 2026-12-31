@@ -11,7 +11,7 @@ import { aroundPoint, boxAt, placeLabels, plotFrame } from './layout.mjs';
 /** @typedef {import('./layout.mjs').Pt} Pt */
 /** @typedef {[number, number]} V */
 /** @typedef {(text: string, px: number) => [number, number]} Measure */
-/** @typedef {{ x: V, y: V, square?: boolean, title: string, every?: { x?: number, y?: number }, left?: number }} ChartSpec  `left`: room in px for the numbers beside a wide-numbered y axis */
+/** @typedef {{ x: V, y: V, square?: boolean, even?: boolean, title: string, every?: { x?: number, y?: number }, left?: number }} ChartSpec  `square`: a square frame; `even`: one unit is equally long on both axes, whatever the ranges; `left`: room in px for the numbers beside a wide-numbered y axis */
 /** @typedef {{ id: string, name?: string, chart: number, bare?: boolean, hollow?: boolean }} FigureMark  one with a `name` is the reader's to move; a `bare` one is a name without a point */
 
 export const LABEL_PX = 14, TICK_PX = 12, RADIUS = 6;
@@ -28,7 +28,8 @@ export function chartScene(specs, w, h, measure = estimateSize) {
   const stacked = specs.length > 1 && h > w, cw = stacked ? w : w / specs.length, ch = stacked ? h / specs.length : h;
   const charts = specs.map((c, k) => {
     const x0 = stacked ? 0 : k * cw, y0 = stacked ? k * ch : 0, room = c.left ?? PAD.left, aw = cw - room - PAD.right, ah = ch - PAD.top - PAD.bottom;
-    const side = Math.min(aw, ah), pw = c.square ? side : aw, ph = c.square ? side : ah, left = x0 + room + (aw - pw) / 2, top = y0 + PAD.top;
+    const side = Math.min(aw, ah), across = c.x[1] - c.x[0], up = c.y[1] - c.y[0], unit = Math.min(aw / across, ah / up);
+    const pw = c.even ? unit * across : c.square ? side : aw, ph = c.even ? unit * up : c.square ? side : ah, left = x0 + room + (aw - pw) / 2, top = y0 + PAD.top;
     return plotFrame({ w, h, pad: { left, top, right: w - left - pw, bottom: h - top - ph }, x: c.x, y: c.y, tickPx: TICK_PX, measure, every: c.every });
   });
   /** @type {import('./panels.mjs').Stroke[]} */

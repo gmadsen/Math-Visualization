@@ -39,6 +39,10 @@ test('words: the picture lists each word once and frames the first one, as long 
   }
 });
 
+test('words: one step across is as long as one step up, in every frame, so a slope looks as steep as it is', () => {
+  for (const [w, h] of [sizeOf('word'), [640, 360], [320, 256]]) { const { kx, ky } = scene('word', opening('word'), w, h).charts[0]; assert.ok(Math.abs(kx - ky) < 1e-9, `${kx} ${ky} at ${w}`); }
+});
+
 test('digits: they give the number back, and the period fits the denominator', () => {
   for (const s of states('code')) {
     assert.ok(Math.abs(parseInt(digits(s, 40), 2) / 2 ** 40 - s.k / s.m) < 1e-11);
