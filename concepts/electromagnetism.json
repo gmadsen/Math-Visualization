@@ -1,0 +1,124 @@
+{
+  "topic": "electromagnetism",
+  "title": "Electromagnetism",
+  "page": "electromagnetism.html",
+  "concepts": [
+    {
+      "id": "em-fields",
+      "title": "Electric and magnetic fields",
+      "anchor": "fields",
+      "prereqs": [
+        "ode-fields"
+      ],
+      "blurb": "Two vectors at each point, noticed through the force $q(E+v\\times B)$. The magnetic part turns a particle and does no work.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "em-gauss",
+      "title": "Gauss’s law for the electric flux",
+      "anchor": "gauss",
+      "prereqs": [
+        "em-fields",
+        "integration-on-chains",
+        "hf-laplace-equation"
+      ],
+      "blurb": "The flux of $E$ out of a closed surface is the charge inside. At a point: $\\operatorname{div}E=\\rho$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "em-maxwell",
+      "title": "Maxwell’s equations",
+      "anchor": "maxwell",
+      "prereqs": [
+        "em-gauss"
+      ],
+      "blurb": "Four equations for $E$ and $B$. The term $\\partial_tE$ is needed because charge is conserved.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "em-waves",
+      "title": "Electromagnetic waves and polarisation",
+      "anchor": "waves",
+      "prereqs": [
+        "em-maxwell",
+        "pde-wave-equation"
+      ],
+      "blurb": "In empty space the fields satisfy the wave equation. Light swings sideways, in general along an ellipse.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "em-energy",
+      "title": "Energy and momentum of the field",
+      "anchor": "energy",
+      "prereqs": [
+        "em-waves"
+      ],
+      "blurb": "The energy per volume is $\\tfrac12(|E|^2+|B|^2)$, and it flows along $E\\times B$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "em-two-form",
+      "title": "Maxwell’s equations as two equations for a two-form",
+      "anchor": "two-form",
+      "prereqs": [
+        "em-maxwell",
+        "exterior-derivative",
+        "sr-minkowski"
+      ],
+      "blurb": "With $F=E\\wedge dt+B$ the four equations are $dF=0$ and $d{*F}=J$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "em-observer",
+      "title": "Fields for a moving observer",
+      "anchor": "observer",
+      "prereqs": [
+        "em-two-form",
+        "sr-lorentz"
+      ],
+      "blurb": "A change of the observer mixes $E$ and $B$. All agree on $|E|^2-|B|^2$ and on $E\\cdot B$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "em-potentials",
+      "title": "Electromagnetic potentials and gauge freedom",
+      "anchor": "potentials",
+      "prereqs": [
+        "em-two-form",
+        "stokes-derham"
+      ],
+      "blurb": "$F=dA$, and $A+d\\chi$ gives the same field. Around a hole the integral of $A$ along a loop has a meaning of its own.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "em-radiation",
+      "title": "Radiation of an accelerated charge",
+      "anchor": "radiation",
+      "prereqs": [
+        "em-potentials",
+        "em-energy",
+        "sr-causality"
+      ],
+      "blurb": "News of a push travels with the speed of light. Its field falls like $\\tfrac1r$, and the charge loses the power $\\tfrac{q^2a^2}{6\\pi}$.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
