@@ -1,0 +1,123 @@
+{
+  "topic": "special-functions",
+  "title": "Special functions",
+  "page": "special-functions.html",
+  "concepts": [
+    {
+      "id": "sf-gamma",
+      "title": "Gamma function and the Bohr–Mollerup theorem",
+      "anchor": "gamma",
+      "prereqs": [
+        "riemann-integral"
+      ],
+      "blurb": "$\\Gamma(x)=\\int_0^\\infty t^{x-1}e^{-t}\\,dt$ continues the factorial. It is the only positive solution of $f(x+1)=x\\,f(x)$, $f(1)=1$ whose logarithm is convex.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sf-orthogonal",
+      "title": "Orthogonal polynomials for a weight",
+      "anchor": "orthogonal",
+      "prereqs": [
+        "lin-projection",
+        "riemann-integral"
+      ],
+      "blurb": "From $x^n$ take away its projection to the smaller degrees. The weights $1$, $e^{-x}$ and $e^{-x^2}$ give the polynomials of Legendre, Laguerre and Hermite.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sf-zeros",
+      "title": "Zeros and three-term recurrence of orthogonal polynomials",
+      "anchor": "zeros",
+      "prereqs": [
+        "sf-orthogonal",
+        "lin-spectral-theorem"
+      ],
+      "blurb": "An orthogonal polynomial of degree $n$ has $n$ different zeros inside the interval, and each polynomial follows from the two before it.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sf-gauss",
+      "title": "Gaussian quadrature at the zeros",
+      "anchor": "gauss-rule",
+      "prereqs": [
+        "sf-zeros"
+      ],
+      "blurb": "With $n$ measurements at the zeros of $p_n$, one integrates all polynomials up to degree $2n-1$ exactly.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sf-sphere",
+      "title": "Spherical harmonics and Legendre polynomials",
+      "anchor": "sphere",
+      "prereqs": [
+        "sf-orthogonal",
+        "hf-laplace-equation"
+      ],
+      "blurb": "Harmonic polynomials of degree $l$ on the sphere form a space of dimension $2l+1$. The one with symmetry around an axis is $P_l(\\cos\\theta)$.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sf-bessel",
+      "title": "Bessel functions and the drum",
+      "anchor": "bessel",
+      "prereqs": [
+        "ode-series",
+        "fourier-series-circle"
+      ],
+      "blurb": "$J_n$ is the solution of Bessel’s equation that stays finite at $0$. Its zeros are the tones of a drum, and far out it is a slowly fading wave.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sf-hypergeometric",
+      "title": "Hypergeometric function of Gauss",
+      "anchor": "hypergeometric",
+      "prereqs": [
+        "ode-series",
+        "sf-gamma",
+        "riemann-sphere"
+      ],
+      "blurb": "The series $F(a,b;c;x)$ solves the linear equation of second order with three regular singular points $0,1,\\infty$. Many named functions are cases or limits of it.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sf-elliptic",
+      "title": "Elliptic integrals and the arithmetic-geometric mean",
+      "anchor": "elliptic",
+      "prereqs": [
+        "sf-hypergeometric"
+      ],
+      "blurb": "The period of a pendulum is an elliptic integral. Gauss computed it by taking arithmetic and geometric means again and again.",
+      "tags": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "sf-symmetry",
+      "title": "Addition theorems and Bochner’s classification",
+      "anchor": "symmetry",
+      "prereqs": [
+        "sf-sphere",
+        "sf-bessel",
+        "group-representations"
+      ],
+      "blurb": "Special functions are entries of matrices of symmetry groups, and their addition theorems are the group law. Only three families of orthogonal polynomials for a positive weight solve one common equation $Ap_n''+Bp_n'=\\lambda_np_n$.",
+      "tags": [
+        "foundation"
+      ]
+    }
+  ]
+}
