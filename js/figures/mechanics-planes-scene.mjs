@@ -347,7 +347,7 @@ export const FIGURES = {
         state: () => [k, +s.value],
         targets: [
           { goal: 'Take the force of gravity, $V=-\\frac1r$. Let the body leave for ever.', setup: start('newton', 4), check: () => (k !== 'newton' ? other : state() === 'leaves' || now()), hint: 'The energy $\\frac{v^2}2-1$ must not be negative.', why: 'For $v\\ge\\sqrt2$ the energy is at least $0$, and the path is one branch of a hyperbola (for $v=\\sqrt2$ a parabola).' },
-          { goal: 'Take gravity with the extra term. Find a closed path.', setup: start('extra', 4), check: () => (k !== 'extra' ? other : state() === 'closed' || now()), hint: 'Which path is closed for every attracting force, if the speed is right?', why: 'A circle is always closed. Here all other speeds give paths whose farthest or nearest points move round the centre.' },
+          { goal: 'Take gravity with the extra term. Find a closed path.', setup: start('extra', 4), check: () => (k !== 'extra' ? other : state() === 'closed' || now()), hint: 'Which path is closed for every attracting force, if the speed is right?', why: 'A circle is always closed. The other paths here that stay near the centre without falling into it are not closed: their farthest points move round.' },
           { goal: 'Take the force of gravity. Find a path that is not closed, but stays near the centre for ever.', setup: start('newton', 4), impossible: true, check: () => (k !== 'newton' ? other : state() === 'open' || now()), why: 'With an energy below $0$ the path is an ellipse with the centre of the force in one focus. A conserved vector points along its long axis, so the axis cannot turn.' },
         ],
         onSelect: () => draw(),
