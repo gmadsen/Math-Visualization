@@ -264,6 +264,11 @@
 .mv-fourier-board { max-width: 680px; width: 100%; margin: 0 auto .35rem; }
 .mv-fourier-svg { display: block; width: 100%; height: auto; }
 .mv-fourier-svg text { user-select: none; }
+.mv-fourier-svg[data-layout="narrow"] { display: none; }
+@media (max-width: 560px) {
+  .mv-fourier-svg[data-layout="wide"] { display: none; }
+  .mv-fourier-svg[data-layout="narrow"] { display: block; max-width: 420px; margin: 0 auto; }
+}
 .mv-harm-expr { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .35rem; margin: .25rem 0 .45rem; }
 .mv-harm-op { color: var(--mute); font-weight: 700; padding: 0 .1rem; }
 .mv-harm-term { font-family: inherit; font-size: .88rem; padding: .24rem .5rem; border-radius: 6px; border: 1.5px solid var(--line); background: var(--inset); color: var(--ink); cursor: pointer; }
