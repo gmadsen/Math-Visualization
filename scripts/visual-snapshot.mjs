@@ -19,7 +19,7 @@
 //   node scripts/visual-snapshot.mjs compare <baselineDir> <candidateDir> [--max N] [--only a,b]
 //
 // Pages captured: every topic (content/<slug>.json → <slug>.html) and every other
-// root-level *.html (meta pages, capstone stories); sections/ holds only redirects.
+// root-level page (meta pages, stories); sections/ holds only redirects.
 // `--root <dir>` serves and captures another tree of pages instead of the
 // repo (a build-site.mjs output, or the Astro build's app/dist), so two
 // renderers of the same pages can be compared. `--browser` picks the engine
@@ -55,7 +55,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { chromium, firefox } from 'playwright';
 import { blockExternalRequests } from './lib/block-external.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
-import { startStaticServer } from './lib/static-server.mjs';
+import { servedPages, startStaticServer } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -124,9 +124,7 @@ function listPages(root) {
     .map((f) => `${f.slice(0, -5)}.html`)
     .sort();
   const topicSet = new Set(topics);
-  const meta = readdirSync(root)
-    .filter((f) => f.endsWith('.html') && !topicSet.has(f))
-    .sort();
+  const meta = servedPages(root).filter((f) => !f.includes('/') && !topicSet.has(f));
   return [...topics, ...meta];
 }
 

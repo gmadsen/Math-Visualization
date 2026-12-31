@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ABOUTME: Keeps the site's top bar on every hand-written page (home, all topics, pathway, tours, the stories, …)
+// ABOUTME: Keeps the site's top bar on every hand-written page (home, all topics, pathway, tours, …)
 // ABOUTME: identical to the topic pages' own: renderSiteBar from the topic template, checked or rewritten in place.
 //
 // A topic page gets its bar from the template (scripts/lib/topic-shell.mjs);
@@ -18,8 +18,8 @@
 // <html data-display="theme"> (its Display menu offers the theme only: the
 // topic pages' reading views would act on a page they were not written for).
 //
-// sections/*.html are written by scripts/build-section-indexes.mjs, which
-// renders the same bar itself.
+// sections/*.html (scripts/build-section-indexes.mjs) and the stories
+// (scripts/lib/story-shell.mjs) render the same bar themselves.
 //
 //   - Audit mode (no flag): exits 1 on any page whose bar differs, any missing
 //     requirement, or a hand-written page that is not listed here.
@@ -54,17 +54,6 @@ const BAR_PAGES = new Map([
   ['gallery.html', 'Figures'],
   ['widgets.html', 'Widget catalogue'],
   ['latex-cheatsheet.html', 'LaTeX cheatsheet'],
-  ['capstone-bsd-story.html', 'Story'],
-  ['capstone-cohomology-story.html', 'Story'],
-  ['capstone-flt-story.html', 'Story'],
-  ['capstone-hodge-arc-story.html', 'Story'],
-  ['capstone-langlands-arc-story.html', 'Story'],
-  ['capstone-local-global-story.html', 'Story'],
-  ['capstone-millennium-prizes-story.html', 'Story'],
-  ['capstone-satotate-story.html', 'Story'],
-  ['capstone-sets-to-topoi-story.html', 'Story'],
-  ['capstone-solvability-story.html', 'Story'],
-  ['capstone-sound-to-wavelets-story.html', 'Story'],
 ]);
 
 // What a page with the bar must load, in its <head>: [pattern, what to add].

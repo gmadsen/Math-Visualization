@@ -11,7 +11,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { servedPages, startStaticServer } from './lib/static-server.mjs';
-import { topicPagesDir } from './lib/site-files.mjs';
+import { storyPagePath, storyPagesDir, topicPagesDir } from './lib/site-files.mjs';
 
 const failures = [];
 function check(name, cond, detail) {
@@ -37,6 +37,12 @@ try {
   writeFileSync(join(topicPagesDir(checkout), 'galois.html'), 'galois page');
   writeFileSync(join(topicPagesDir(checkout), 'notes.txt'), 'not a page');
 
+  // A story is served under the name its JSON gives.
+  mkdirSync(join(checkout, 'stories'));
+  writeFileSync(join(checkout, 'stories', 'waves.json'), '{"legacyFile":"waves-story.html"}');
+  mkdirSync(storyPagesDir(checkout), { recursive: true });
+  writeFileSync(storyPagePath(checkout, 'waves'), 'waves story');
+
   // A built site: every page at its root, no topic-pages directory.
   const site = join(base, 'site');
   mkdirSync(join(site, 'css'), { recursive: true });
@@ -44,9 +50,9 @@ try {
   writeFileSync(join(site, 'galois.html'), 'built galois');
   writeFileSync(join(site, 'css', 'topic.css'), 'site css');
 
-  // 1. Listing: a checkout's topic pages are listed at the root beside the
+  // 1. Listing: a checkout's topic pages and stories are listed at the root beside the
   //    hand-written ones; only HTML; a built site lists what is at its root.
-  check('servedPages checkout', JSON.stringify(servedPages(checkout)) === '["galois.html","index.html","sections/algebra.html"]',
+  check('servedPages checkout', JSON.stringify(servedPages(checkout)) === '["galois.html","index.html","waves-story.html","sections/algebra.html"]',
     JSON.stringify(servedPages(checkout)));
   check('servedPages site', JSON.stringify(servedPages(site)) === '["galois.html","index.html"]', JSON.stringify(servedPages(site)));
 
@@ -56,6 +62,8 @@ try {
   try {
     const topic = await get(server.origin, '/galois.html');
     check('checkout topic page at the root', topic.status === 200 && topic.body === 'galois page', JSON.stringify(topic));
+    const story = await get(server.origin, '/waves-story.html');
+    check('checkout story at the root', story.status === 200 && story.body === 'waves story', JSON.stringify(story));
     const home = await get(server.origin, '/');
     check('checkout index', home.status === 200 && home.body === 'home', JSON.stringify(home));
     const css = await get(server.origin, '/css/topic.css');

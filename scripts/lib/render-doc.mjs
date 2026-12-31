@@ -145,14 +145,18 @@ export async function renderDocWithRanges(doc) {
     if (part.kind === 'sections') ranges.push(...blockRanges);
     else ranges.push({ ...part });
   }
-  let offset = 0;
+  return joinRanges(ranges);
+}
+
+/** Joins ordered page parts into `html`, setting each part's `start` and `end` offset in it. */
+export function joinRanges(ranges) {
+  let html = '';
   for (const r of ranges) {
-    const len = (r.content ?? r.render).length;
-    r.start = offset;
-    r.end = offset + len;
-    offset += len;
+    r.start = html.length;
+    html += r.content ?? r.render;
+    r.end = html.length;
   }
-  return { ranges, html: ranges.map((r) => r.content ?? r.render).join('') };
+  return { ranges, html };
 }
 
 /**

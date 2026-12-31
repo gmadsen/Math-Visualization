@@ -50,7 +50,9 @@
 //   - JSON-sourced pages: inserts are applied to the source raw block
 //     via offset-mapping (see scripts/lib/render-doc.mjs). The HTML is
 //     then re-rendered by build-pages later in the rebuild chain.
-//   - Hand-authored pages (capstone story pages, pathway, etc.):
+//   - Stories: the same, on stories/<slug>.json and its ranges
+//     (scripts/lib/story-shell.mjs).
+//   - Hand-authored pages (tours, history, etc.):
 //     inserts go directly to the HTML file (legacy path).
 //
 // CLI:
@@ -89,11 +91,13 @@ import {
 } from './lib/inline-links-detect.mjs';
 import {
   loadTopicContent,
+  saveJson,
   saveTopicContent,
 } from './lib/json-block-writer.mjs';
 import { renderDocWithRanges, findRangeAt } from './lib/render-doc.mjs';
 import { MARKUP_FIELDS } from './lib/topic-shell.mjs';
-import { handWrittenPages, topicPages } from './lib/site-files.mjs';
+import { STORY_MARKUP_FIELDS, renderStoryWithRanges } from './lib/story-shell.mjs';
+import { handWrittenPages, storiesDir, storyPages, topicPages } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -204,11 +208,12 @@ if (existsSync(blocklistPath)) {
 // ─────────────────────────────────────────────────────────────────────────
 // Page discovery.
 
-// Topic pages are rendered from their JSON in memory below, so only the
+// Topic and story pages are rendered from their JSON in memory below, so only the
 // hand-written pages are read from disk.
 const SPECIAL = new Set(['index.html', 'topics.html', 'pathway.html']);
+const storyOf = new Map(storyPages(repoRoot).map((p) => [p.name, p.slug]));
 function listTopicPages() {
-  return [...handWrittenPages(repoRoot), ...topicPages(repoRoot)]
+  return [...handWrittenPages(repoRoot), ...storyOf.keys(), ...topicPages(repoRoot)]
     .filter((f) => !SPECIAL.has(f))
     .sort();
 }
@@ -283,7 +288,7 @@ function applyFixToHtml(html, pageTopic, pageName) {
 // uniqueness check (the same phrase may appear multiple times in one
 // block) that mirrors exactly what offset mapping already gives for free.
 
-function stripAutoLinksFromDoc(doc, pageName) {
+function stripAutoLinksFromDoc(doc, pageName, fields) {
   // Wrap the per-field strip so we can surface a warning when an
   // unexpected location (widget body, frame field) actually had bytes
   // mutated. silent-failure-hunter on PR #227 flagged that a hand-paste
@@ -291,7 +296,7 @@ function stripAutoLinksFromDoc(doc, pageName) {
   function stripIn(label, s) {
     if (typeof s !== 'string') return s;
     const next = stripAutoLinks(s);
-    if (next !== s && label !== 'raw-block' && label !== 'quiz-block' && !MARKUP_FIELDS.includes(label)) {
+    if (next !== s && label !== 'raw-block' && label !== 'quiz-block' && !fields.includes(label)) {
       console.warn(
         `audit-inline-links: ${pageName || '?'} — stripped auto-link anchor(s) from ` +
         `unexpected location "${label}". If this anchor was hand-authored, ` +
@@ -300,7 +305,7 @@ function stripAutoLinksFromDoc(doc, pageName) {
     }
     return next;
   }
-  for (const field of MARKUP_FIELDS) {
+  for (const field of fields) {
     if (typeof doc[field] === 'string') doc[field] = stripIn(field, doc[field]);
   }
   for (const section of doc.sections) {
@@ -324,11 +329,11 @@ function stripAutoLinksFromDoc(doc, pageName) {
   }
 }
 
-async function applyFixToJson(doc, pageTopic, pageName) {
+async function applyFixToJson(source, doc, pageTopic, pageName) {
   // Strip first so candidate detection sees clean prose.
-  stripAutoLinksFromDoc(doc, pageName);
+  stripAutoLinksFromDoc(doc, pageName, source.fields);
 
-  const { html, ranges } = await renderDocWithRanges(doc);
+  const { html, ranges } = await source.render(doc);
 
   // isWritable: tell findCandidatesInPage to drop matches that land in
   // widget-block bytes WITHOUT consuming the per-page dedupe slot, so a
@@ -400,26 +405,44 @@ let pagesTouched = 0;
 let totalInserted = 0;
 let totalSkipped = 0;
 
-function contentJsonPath(topic) {
-  return resolve(repoRoot, 'content', `${topic}.json`);
+// The JSON a page is rendered from, or null for a hand-written page.
+function jsonSourceOf(page) {
+  const story = storyOf.get(page);
+  if (story) {
+    const path = join(storiesDir(repoRoot), `${story}.json`);
+    return {
+      fields: STORY_MARKUP_FIELDS,
+      load: () => JSON.parse(readFileSync(path, 'utf8')),
+      save: (doc) => saveJson(path, doc),
+      render: renderStoryWithRanges,
+    };
+  }
+  const topic = topicOfPage(page);
+  if (!existsSync(resolve(repoRoot, 'content', `${topic}.json`))) return null;
+  return {
+    fields: MARKUP_FIELDS,
+    load: () => loadTopicContent(topic, repoRoot),
+    save: (doc) => saveTopicContent(topic, doc, repoRoot),
+    render: renderDocWithRanges,
+  };
 }
 
 for (const page of pages) {
   const pagePath = join(repoRoot, page);
   const pageTopic = topicOfPage(page);
-  const hasJsonSource = existsSync(contentJsonPath(pageTopic));
-  const html = hasJsonSource ? null : readFileSync(pagePath, 'utf8');
+  const source = jsonSourceOf(page);
+  const html = source ? null : readFileSync(pagePath, 'utf8');
 
   let reportHtml = html;
   let reportIsWritable = null; // unused on HTML-direct pages (everything writable)
 
   if (FIX) {
-    if (hasJsonSource) {
-      // JSON-aware path: write to content/<topic>.json so build-pages
+    if (source) {
+      // JSON-aware path: write to the page's JSON so build-pages
       // doesn't wipe the change on the next render.
-      const doc = loadTopicContent(pageTopic, repoRoot);
-      const { applied, skipped } = await applyFixToJson(doc, pageTopic, page);
-      const wrote = saveTopicContent(pageTopic, doc, repoRoot);
+      const doc = source.load();
+      const { applied, skipped } = await applyFixToJson(source, doc, pageTopic, page);
+      const wrote = source.save(doc);
       if (wrote) pagesTouched++;
       totalInserted += applied;
       totalSkipped += skipped;
@@ -428,12 +451,12 @@ for (const page of pages) {
       // used at write time. Without this, widget-byte-only matches would
       // resurface in the recheck and falsely trip --strict in CI even
       // though they're correctly un-fixable.
-      const { html: rendered, ranges } = await renderDocWithRanges(doc);
+      const { html: rendered, ranges } = await source.render(doc);
       reportHtml = rendered;
       reportIsWritable = makeIsWritable(ranges);
     } else {
       // Legacy HTML-direct path for hand-authored pages with no JSON source
-      // (capstone story pages, etc.). The HTML IS the source of truth here.
+      // (tours, history, etc.). The HTML IS the source of truth here.
       const { html: newHtml, inserts } = applyFixToHtml(html, pageTopic, page);
       if (newHtml !== html) {
         writeFileSync(pagePath, newHtml);
@@ -442,13 +465,12 @@ for (const page of pages) {
       totalInserted += inserts;
       reportHtml = newHtml;
     }
-  } else if (hasJsonSource) {
+  } else if (source) {
     // Audit mode on a JSON-sourced page: load the JSON purely to build the
     // ranges, so audit-mode candidate detection also drops widget-byte
     // matches via isWritable. Without this, --no-fix mode (CI) would flag
     // unfixable widget-byte candidates and --strict would fail spuriously.
-    const doc = loadTopicContent(pageTopic, repoRoot);
-    const { html: rendered, ranges } = await renderDocWithRanges(doc);
+    const { html: rendered, ranges } = await source.render(source.load());
     reportHtml = rendered;
     reportIsWritable = makeIsWritable(ranges);
   }
@@ -547,13 +569,12 @@ async function scanForStale(page, html) {
   }
 }
 for (const page of pages) {
-  const pageTopic = topicOfPage(page);
-  if (existsSync(contentJsonPath(pageTopic))) {
+  const source = jsonSourceOf(page);
+  if (source) {
     // JSON-sourced: render the current JSON in-memory so any rename
     // applied earlier in this run is visible. The on-disk HTML is
     // still stale until build-pages renders it again.
-    const doc = loadTopicContent(pageTopic, repoRoot);
-    const { html: rendered } = await renderDocWithRanges(doc);
+    const { html: rendered } = await source.render(source.load());
     await scanForStale(page, rendered);
   } else {
     await scanForStale(page, readFileSync(join(repoRoot, page), 'utf8'));

@@ -35,7 +35,8 @@ import { fileURLToPath } from 'node:url';
 import { matchClose } from './lib/html-walk.mjs';
 import { MARKUP_FIELDS } from './lib/topic-shell.mjs';
 import { labelFigures } from './lib/figure-a11y.mjs';
-import { handWrittenPages, topicPages, topicSlugs as contentTopicSlugs } from './lib/site-files.mjs';
+import { STORY_MARKUP_FIELDS } from './lib/story-shell.mjs';
+import { handWrittenPages, storiesDir, storyPages, topicPages, topicSlugs as contentTopicSlugs } from './lib/site-files.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const repoRoot = resolve(dirname(__filename), '..');
@@ -46,9 +47,10 @@ const FIX = argv.includes('--fix');
 // Pages the accessibility audit intentionally skips landing-level scaffolds
 // for — but for this fix we want to operate on every repo HTML. Naked SVG
 // and missing-label checks are equally valid on index.html / pathway.html
-// etc. The audit already scans them; we match its scope. A topic page is
-// patched in its content JSON, so its rendered page need not exist.
-const htmlFiles = [...handWrittenPages(repoRoot), ...topicPages(repoRoot)].sort();
+// etc. The audit already scans them; we match its scope. A topic or story
+// page is patched in its JSON, so its rendered page need not exist.
+const storyOf = new Map(storyPages(repoRoot).map((p) => [p.name, p.slug]));
+const htmlFiles = [...handWrittenPages(repoRoot), ...storyOf.keys(), ...topicPages(repoRoot)].sort();
 
 // ─────────────────────────────────────────────────────────────────────────
 // Helpers.
@@ -526,7 +528,7 @@ function extractSectionH2(blocks) {
   return null;
 }
 
-function processContentJson(jsonPath) {
+function processContentJson(jsonPath, fields = MARKUP_FIELDS) {
   const before = readFileSync(jsonPath, 'utf8');
   const data = JSON.parse(before);
 
@@ -550,16 +552,18 @@ function processContentJson(jsonPath) {
     return r.newHtml;
   };
 
-  for (const field of MARKUP_FIELDS) {
+  for (const field of fields) {
     if (typeof data[field] === 'string') data[field] = visit(data[field], null);
   }
   if (Array.isArray(data.sections)) {
     for (const sec of data.sections) {
       if (!sec || !Array.isArray(sec.blocks)) continue;
-      const h2 = extractSectionH2(sec.blocks);
+      const h2 = sec.heading ?? extractSectionH2(sec.blocks);
       for (const block of sec.blocks) {
         if (block.type === 'raw') {
           block.html = visit(block.html, h2);
+        } else if (block.type === 'figure') {
+          block.svg = visit(block.svg, h2);
         } else if (block.type === 'widget' && !block.slug && typeof block.html === 'string') {
           // Inline (artifact-style) widget block: { type: 'widget', id, html,
           // script } with no registry slug. The naked-SVG fix applies to its
@@ -606,10 +610,12 @@ const topicSlugs = new Set(contentTopicSlugs(repoRoot));
 for (const file of htmlFiles) {
   const slug = file.slice(0, -'.html'.length);
 
-  if (topicSlugs.has(slug)) {
-    // JSON-mode: patch content/<slug>.json.
-    const jsonPath = join(contentDir, `${slug}.json`);
-    const r = processContentJson(jsonPath);
+  const story = storyOf.get(file);
+  if (story || topicSlugs.has(slug)) {
+    // JSON-mode: patch content/<slug>.json or stories/<slug>.json.
+    const r = story
+      ? processContentJson(join(storiesDir(repoRoot), `${story}.json`), STORY_MARKUP_FIELDS)
+      : processContentJson(join(contentDir, `${slug}.json`));
     totals.nakedSvgs += r.nakedBefore;
     totals.missingLabels += r.missingBefore;
     if (FIX) {

@@ -70,7 +70,7 @@ if (onlyIdx !== -1) {
 // Output builders sit early so every later step that reads their files finds
 // them, even on a fresh clone where none exist yet.
 const STEPS = [
-  // <slug>.html for every content/<slug>.json. First: the search index,
+  // <slug>.html for every content/<slug>.json and stories/<slug>.json. First: the search index,
   // content-model and most validators and audits read the rendered pages.
   { name: 'pages',      script: 'build-pages.mjs',              fix: false, output: true },
   // vendor/: KaTeX, which every page loads, and JSXGraph, which pages with a
@@ -115,6 +115,8 @@ const STEPS = [
   // writes; --no-fix audits drift (the banner data must track tours.html).
   { name: 'tours-data', script: 'build-tours-data.mjs',          fix: true  },
   { name: 'schema',     script: 'validate-schema.mjs',          fix: false },
+  // Every story against stories/schema.json, the tours and the topics.
+  { name: 'stories',    script: 'validate-stories.mjs',         fix: false },
   { name: 'widget-params', script: 'validate-widget-params.mjs', fix: false },
   { name: 'widget-renderers', script: 'test-widget-renderers.mjs', fix: false },
   { name: 'widget-hydration', script: 'test-widget-hydration.mjs', fix: false },
@@ -146,6 +148,7 @@ const STEPS = [
   { name: 'a11y-unit',  script: 'test-audit-accessibility.mjs', fix: false },
   { name: 'figure-a11y-unit', script: 'test-figure-a11y.mjs', fix: false },
   { name: 'topic-shell-unit', script: 'test-topic-shell.mjs', fix: false },
+  { name: 'story-shell-unit', script: 'test-story-shell.mjs', fix: false },
   { name: 'figure-layout-unit', script: 'test-figure-layout.mjs', fix: false },
   { name: 'plane-figures-unit', script: 'test-plane-figures.mjs', fix: false },
   { name: 'figure-units', script: 'test-figure-units.mjs', fix: false },

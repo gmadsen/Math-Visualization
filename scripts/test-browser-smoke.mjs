@@ -63,6 +63,7 @@ import { readabilityReport } from './lib/contrast-check.mjs';
 import { canvasRecorderInitScript } from './lib/canvas-recorder.mjs';
 import { blockExternalRequests } from './lib/block-external.mjs';
 import { RANDOM_SEED, seedRandomInitScript } from './lib/seeded-random.mjs';
+import { storyPages } from './lib/site-files.mjs';
 import { servedPages, startStaticServer } from './lib/static-server.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -4402,7 +4403,7 @@ const PHONE_VIEWPORT = { width: 390, height: 844 };
 const PHONE_PAGES = [
   { page: 'quantum-information.html', phone: true, check: phoneBarCheck },
   { page: 'pathway.html', phone: true, meta: true, check: pathwayPhoneCheck },
-  { page: 'capstone-bsd-story.html', phone: true, meta: true, check: phoneBarCheck },
+  { page: storyPages(repoRoot)[0].name, phone: true, meta: true, check: phoneBarCheck },
   // Both were wider than a phone screen until their widest parts were contained.
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },

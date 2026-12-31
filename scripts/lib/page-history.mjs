@@ -43,6 +43,11 @@
 // may overcount but never drops a real change, and a warning names the blob.
 // Only blobs a commit touched are rendered, at ~2 ms each.
 //
+// Stories follow the same rule: <page>.html while it was tracked, then
+// stories/<slug>.json rendered by scripts/lib/story-shell.mjs. Their JSON was
+// added by the commit that removed their pages, so that addition is part of
+// the cut-over and is not a change either.
+//
 // Reducing HTML to text drops, in one left-to-right pass: every fenced
 // `<!-- <name>-auto-begin -->…<!-- <name>-auto-end -->` region; comments; the
 // contents of <script>, <style>, <head>, <title> (also SVG titles), <nav> (TOC
@@ -252,7 +257,7 @@ export function htmlChangedWords(before, after) {
 function readerKind(path) {
   if (path.endsWith('.html')) return 'html';
   if (path.startsWith('quizzes/') && path.endsWith('.json')) return 'quiz';
-  if (path.startsWith('content/') && path.endsWith('.json')) return 'render';
+  if (/^(?:content|stories)\/.*\.json$/.test(path)) return 'render';
   return null;
 }
 
@@ -276,6 +281,11 @@ export function readableContent(json) {
 /** A topic's files: its rendered page (read while tracked), quiz bank (read) and content JSON (read once the page is not tracked). */
 export function topicFiles(slug) {
   return [`${slug}.html`, `quizzes/${slug}.json`, `content/${slug}.json`];
+}
+
+/** A story's files, given its storyPages() entry: its page (read while tracked) and its JSON. */
+export function storyFiles({ slug, name }) {
+  return [name, `stories/${slug}.json`];
 }
 
 // --- changelog rows and the dating commit ----------------------------------
@@ -425,13 +435,14 @@ const RENDER_CHUNK = 64;
 const EMPTY_RENDER = { html: EMPTY_ENTRY, json: '', text: '' };
 async function measureRenders(repoRoot, items, idx, deltas, warnings) {
   const { renderDoc } = await import('./render-doc.mjs');
+  const { renderStory } = await import('./story-shell.mjs');
   const uses = new Map();
   for (const k of idx) for (const sha of [items[k].old, items[k].new]) if (sha) uses.set(sha, (uses.get(sha) || 0) + 1);
   const renders = new Map();
   const render = async (path, sha, buf) => {
     const json = buf.toString('utf8');
     try {
-      return { html: blobEntry(Buffer.from(await renderDoc(JSON.parse(json)))), json };
+      return { html: blobEntry(Buffer.from(await (path.startsWith('stories/') ? renderStory : renderDoc)(JSON.parse(json)))), json };
     } catch (err) {
       warnings.push(`${path} at blob ${sha.slice(0, 12)} does not render with today's renderers ` +
         `(${err.message.split('\n')[0]}); its changes are measured on its JSON text instead`);
@@ -517,7 +528,7 @@ export async function readPageHistories(repoRoot, pages, who = 'page-history', {
   for (const [key, files] of pages) for (const f of files) pageOf.set(f, key);
   let log = '';
   try {
-    log = execSync('git log --format=%x00%H%x09%ad%x09%s --date=short --raw --no-abbrev --no-renames -- content quizzes "*.html"',
+    log = execSync('git log --format=%x00%H%x09%ad%x09%s --date=short --raw --no-abbrev --no-renames -- content quizzes stories "*.html"',
       { cwd: repoRoot, encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (err) {
     console.warn(`${who}: git log failed: ${err.message}`);
@@ -542,7 +553,7 @@ export async function readPageHistories(repoRoot, pages, who = 'page-history', {
   const work = [];
   const deltas = new Map();
   for (const [key, history] of histories) {
-    const isTopic = pages.get(key).some((f) => readerKind(f) === 'render');
+    const hasJson = pages.get(key).some((f) => readerKind(f) === 'render');
     const creation = history[history.length - 1];
     creation.words = null;
     // Walk oldest first, tracking whether the page's HTML is in the tree after
@@ -551,6 +562,7 @@ export async function readPageHistories(repoRoot, pages, who = 'page-history', {
     for (let i = history.length - 1; i >= 0; i--) {
       const entry = history[i];
       const files = changes.get(entry);
+      const untracked = files.some((f) => readerKind(f.path) === 'html' && f.new === null);
       for (const f of files) if (readerKind(f.path) === 'html') htmlTracked = f.new !== null;
       if (entry === creation) continue;
       const delta = new Map();
@@ -558,8 +570,8 @@ export async function readPageHistories(repoRoot, pages, who = 'page-history', {
       for (const f of files) {
         const kind = readerKind(f.path);
         if (!kind) continue;
-        if (kind === 'html' && f.new === null && isTopic) continue;
-        if (kind === 'render' && htmlTracked) continue;
+        if (kind === 'html' && f.new === null && hasJson) continue;
+        if (kind === 'render' && (htmlTracked || (untracked && f.old === null))) continue;
         work.push({ path: f.path, kind, old: f.old, new: f.new, delta });
       }
     }

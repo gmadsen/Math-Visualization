@@ -19,9 +19,9 @@ Longest-prefix match, so multi-word names work either `inject used-in-backlinks`
 
 ## Orchestration
 
-[`rebuild.mjs`](./rebuild.mjs) runs the full chain (step list below). `--no-fix` is CI's content gate: fixers run audit-only, and the run fails if any tracked file changed. `--build-outputs` runs only the steps that write the untracked, gitignored build outputs (`output: true` in `STEPS`): the topic pages, KaTeX in `vendor/katex/`, then the bundles, indexes and changelogs — what a fresh clone needs, and what the `post-merge` / `post-checkout` / `post-rewrite` hooks in `.githooks/` run after a pull, branch switch or rebase that changed their sources (a few seconds). `--only <step>` runs one step. It invokes the individual scripts directly (not through `cli.mjs`) so no CLI dependency is forced on CI.
+[`rebuild.mjs`](./rebuild.mjs) runs the full chain (step list below). `--no-fix` is CI's content gate: fixers run audit-only, and the run fails if any tracked file changed. `--build-outputs` runs only the steps that write the untracked, gitignored build outputs (`output: true` in `STEPS`): the topic and story pages, KaTeX in `vendor/katex/`, then the bundles, indexes and changelogs — what a fresh clone needs, and what the `post-merge` / `post-checkout` / `post-rewrite` hooks in `.githooks/` run after a pull, branch switch or rebase that changed their sources (a few seconds). `--only <step>` runs one step. It invokes the individual scripts directly (not through `cli.mjs`) so no CLI dependency is forced on CI.
 
-[`build-site.mjs`](./build-site.mjs) `<outDir>` builds the deployable site: `rebuild.mjs --build-outputs`, then the Astro build in `app/` (`npm run build` there, on the Node running `build-site`), then copies the served files into a fresh directory outside the repo and runs `validate-built-site.mjs` on it. Every topic page comes from the Astro build (maths typeset at build time), with what only the app produces (`_astro/`, `record.html`, `status.json` saying the service is absent, and the lab page `lab-island-pullback.html`: `category-theory` with one widget rebuilt as a React island, linked from nowhere); everything else, the home page included, from the repository (tracked files minus `scripts/`, `app/`, `service/`, dot-paths, `CLAUDE.md` and `compose.yaml`, plus the build outputs): one producer per file. The topic pages `build-pages.mjs` renders into `build/pages/` are the validators' input and a local preview, not served. It needs Node 22 or later and `npm ci` in `app/`, and says so before doing anything without them; and it fails, naming the file, on a topic with no Astro page, an app copy of a shared file (`app/public/`, for the app on its own) whose bytes differ from the repository's, or anything else `app/dist` holds that the site would drop. `.github/workflows/site.yml` runs it on pushes to main and PRs that touch any file outside Markdown, browser-tests the result and uploads that directory as the Pages artifact (deployed on `main`). The rebuild chain needs neither `app/` nor Node 22.
+[`build-site.mjs`](./build-site.mjs) `<outDir>` builds the deployable site: `rebuild.mjs --build-outputs`, then the Astro build in `app/` (`npm run build` there, on the Node running `build-site`), then copies the served files into a fresh directory outside the repo and runs `validate-built-site.mjs` on it. Every topic page comes from the Astro build (maths typeset at build time), with what only the app produces (`_astro/`, `record.html`, `status.json` saying the service is absent, and the lab page `lab-island-pullback.html`: `category-theory` with one widget rebuilt as a React island, linked from nowhere); everything else, the home page included, from the repository (the stories `build-pages.mjs` renders into `build/stories/`, and tracked files minus `scripts/`, `stories/`, `app/`, `service/`, dot-paths, `CLAUDE.md` and `compose.yaml`, plus the build outputs): one producer per file. The topic pages `build-pages.mjs` renders into `build/pages/` are the validators' input and a local preview, not served. It needs Node 22 or later and `npm ci` in `app/`, and says so before doing anything without them; and it fails, naming the file, on a topic with no Astro page, an app copy of a shared file (`app/public/`, for the app on its own) whose bytes differ from the repository's, or anything else `app/dist` holds that the site would drop. `.github/workflows/site.yml` runs it on pushes to main and PRs that touch any file outside Markdown, browser-tests the result and uploads that directory as the Pages artifact (deployed on `main`). The rebuild chain needs neither `app/` nor Node 22.
 
 ## Builders (derived files)
 
@@ -29,7 +29,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 
 | Script | What it does |
 |---|---|
-| [`build-pages.mjs`](./build-pages.mjs) | `content/<slug>.json` → `build/pages/<slug>.html` *(gitignored)*, every topic page, through `lib/render-doc.mjs`; rewrites only pages whose bytes changed, fails naming any topic that does not render, and removes a rendered page whose content file is gone. Also removes a topic page left at the repository root by an older checkout: only an untracked root `<slug>.html` for a current `content/<slug>.json` that is a rendered page, never anything else. `--check` renders again and fails on any difference: `rebuild.mjs --no-fix`'s determinism check. |
+| [`build-pages.mjs`](./build-pages.mjs) | `content/<slug>.json` → `build/pages/<slug>.html` *(gitignored)*, every topic page, through `lib/render-doc.mjs`, and `stories/<slug>.json` → `build/stories/<slug>.html`, every story, through `lib/story-shell.mjs`; rewrites only pages whose bytes changed, fails naming any that does not render, and removes a rendered page whose source file is gone. Also removes a topic page left at the repository root by an older checkout: only an untracked root `<slug>.html` for a current `content/<slug>.json` that is a rendered page, never anything else. `--check` renders again and fails on any difference: `rebuild.mjs --no-fix`'s determinism check. |
 | [`build-vendor.mjs`](./build-vendor.mjs) | The pinned libraries in `scripts/node_modules` → `vendor/` *(untracked)*: KaTeX to `vendor/katex/` (`katex.min.css`, `katex.min.js`, `contrib/auto-render.min.js` and the whole `fonts/` directory), which every page loads, and JSXGraph's ES-module build to `vendor/jsxgraph/jsxgraphcore.mjs` (with its `LICENSE.MIT`), which pages with a figure module load, and the parts of Three.js our figures use, packed by esbuild into `vendor/three/three.mjs` (with its `LICENSE`), which pages with a figure in space load (the site makes no third-party request). Fails if an installed package is not the exact version `scripts/package.json` pins, the one place each version lives. |
 | [`build-concepts-bundle.mjs`](./build-concepts-bundle.mjs) | `concepts/*.json` → `concepts/bundle.js`, the whole graph without blurbs, `concepts/blurbs.js`, the blurbs, for the pages that show one, and `concepts/pages/<topic>.js`, the part one topic page loads *(untracked)*, for `file://` use. |
 | [`build-quizzes-bundle.mjs`](./build-quizzes-bundle.mjs) | `quizzes/<topic>.json` → `quizzes/<topic>.js` *(untracked)*, one per topic; each topic page loads only its own. |
@@ -38,7 +38,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`build-home-index.mjs`](./build-home-index.mjs) | Field, topic and concept titles with page and anchor, plus `concepts/lucky-widgets.json` → `home-index.js` *(untracked, ~90 KB)*, the small index the home page's typeahead and "Show me something to play with" button load instead of the full-text index or the concept graph. Pure builder in `lib/home-index.mjs`. |
 | [`build-gallery.mjs`](./build-gallery.mjs) | The hand-picked figures in `widgets/gallery.json` → `gallery/start.js` and `gallery/<field>.js` *(untracked, ~1.1 MB in 14 files; a view loads one or two)*, what `gallery.html` shows. Each picture is drawn by the widget's own script, run on its rendered page in jsdom (`lib/figure-snapshot.mjs`), so it follows the figure. Drawn pictures are kept in `build/gallery-cache.json` until the page or a shared widget script changes. Fails on an entry that no longer exists or draws no SVG. |
 | [`build-section-indexes.mjs`](./build-section-indexes.mjs) | Generate `sections/<slug>.html` per field, a redirect to `topics.html#<section id>` for old links, and the home page's fields index (name, topic count, colour; each links to `topics.html#<section id>`) in `index.html`. |
-| [`build-changelogs.mjs`](./build-changelogs.mjs) | `git log` → `changelogs/<page>.js` *(untracked)*, one per topic and per meta page that loads one: the page's changelog rows (the commits that changed what a reader of the page can read, plus its creation, newest first; `lib/page-history.mjs`), rendered as the `<details class="changelog">` footer by `js/changelog.js`. |
+| [`build-changelogs.mjs`](./build-changelogs.mjs) | `git log` → `changelogs/<page>.js` *(untracked)*, one per topic, per story and per meta page that loads one: the page's changelog rows (the commits that changed what a reader of the page can read, plus its creation, newest first; `lib/page-history.mjs`), rendered as the `<details class="changelog">` footer by `js/changelog.js`. |
 | [`build-recent-updates.mjs`](./build-recent-updates.mjs) | `changelogs/<topic>.js` → `recent-updates.js` + `.json` mirror *(untracked)* for the home page's "Recently updated" rail: each topic dated by its newest changelog row. Runs after `build-changelogs`; reads no git itself. |
 | [`build-tours-data.mjs`](./build-tours-data.mjs) | `tours.html` → `tours-data.js` (`window.MV_TOURS`): the machine-readable tour→stops structure `js/tour-banner.js` consumes. `--fix` writes; default audits drift (CI gate). Stop titles keep `$…$` KaTeX. |
 | [`reorder-section-cards.mjs`](./reorder-section-cards.mjs) | One-shot home-page card-ordering pass (pedagogical sequence within each section). Idempotent; safe to re-run. |
@@ -81,11 +81,12 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`validate-concepts.mjs`](./validate-concepts.mjs) | Concept graph: duplicate ids, broken prereqs, cycles, missing fields, `concepts/index.json` ↔ `concepts/sections.json` coverage. |
 | [`audit-concept-latex.mjs`](./audit-concept-latex.mjs) | Concept-data sanity: every `\foo` / `^{...}` / `_{...}` in concept titles + blurbs (incl. `concepts/capstones.json`) is enclosed in `$…$`, `$$…$$`, `\(…\)`, or `\[…\]`. Catches authoring mistakes before they leak into nav strips, the pathway's route, or its goal picker. |
 | [`validate-schema.mjs`](./validate-schema.mjs) | `concepts/*.json`, `quizzes/*.json` and `content/*.json` against `schemas/*.json` via AJV 2020-12. |
+| [`validate-stories.mjs`](./validate-stories.mjs) | Every `stories/<slug>.json` against `stories/schema.json`, and what a schema can't see: the slug is the file's name, no address is used twice, section ids are unique, `tourId` is a tour the story links to, `relatedTopics` are topics, and links within the page resolve. |
 | [`validate-quiz-references.mjs`](./validate-quiz-references.mjs) | Quiz explanations, hints and choices that point at an option by a number or letter the page does not show, name the wrong step of a proof, or show a cut-off hint or a TeX space outside maths. |
 | [`validate-meta-pages.mjs`](./validate-meta-pages.mjs) | Meta pages stay in sync with `concepts/sections.json`: every section has its `sections/<slug>.html` (slugified *title*, mirrors `build-section-indexes.mjs`), a `topics.html#<id>` link in the home page's fields index, a `topics.html` field link (`#<id>`, exact title, accent class) and `.sec` header; no orphan files in `sections/`; no stale pre-rename section titles (`'Foundations'`/`'Algebra'`) used as JS keys/fallbacks on any meta page; every `topics.html` topic card's level badge matches `concepts/index.json` → `levels` (no badge for `standard`); every `concepts/lucky-widgets.json` entry names a registered topic whose page has a `.widget` with that id; no hand-written page but `widgets.html` shows the reader a note to maintainers (file names, build commands, editing instructions; design principle P7). The "added a section, some page silently didn't notice" gate from PR #512. |
 | [`inject-meta-nav.mjs`](./inject-meta-nav.mjs) | Every hand-written page at the root carries the topic pages' top bar (`renderSiteBar` from `lib/topic-shell.mjs`), rewritten in place under `--fix`; its in-page `#` anchors are kept for the contents rail. Also checks each page loads the shared stylesheets and scripts the bar needs (`css/topic.css`, `css/page.css`, `js/breadcrumb.js`, `js/display-prefs.js`, …) and fails on a root page that is neither a topic page nor listed in it. |
 | [`validate-tour-anchors.mjs`](./validate-tour-anchors.mjs) | Gates every internal `./<page>.html#<anchor>` link in `tours.html` (stop links + bridge cross-refs + footnotes): the page must exist and, when an anchor is present, some `id="<anchor>"` must exist on it. Topic pages regenerate from JSON, so a renamed section id silently strands a tour stop at the top of the page (the `L-functions#elliptic` rot the PLAN cited). Pure core (`findUnresolvedLinks`) exported for the unit test. |
-| [`validate-built-site.mjs`](./validate-built-site.mjs) | `<siteDir>`: gates an assembled site (the `build-site.mjs` output). Every build output in `.gitignore`'s generated-outputs block, and the rendered page of every `content/<slug>.json`, exists and is non-empty; every root/`sections/` page's local `<script src>`, `<link href>`, relative `<a href>` and Astro island URL resolves in the tree, and so does every import of the module scripts they load, followed from module to module; no external script or stylesheet is allowed (the site makes no third-party request; KaTeX's files are among the build outputs); `status.json` must say the service is absent. Needs no `node_modules`. |
+| [`validate-built-site.mjs`](./validate-built-site.mjs) | `<siteDir>`: gates an assembled site (the `build-site.mjs` output). Every build output in `.gitignore`'s generated-outputs block, and the page of every `content/<slug>.json` and `stories/<slug>.json`, exists and is non-empty; every root/`sections/` page's local `<script src>`, `<link href>`, relative `<a href>` and Astro island URL resolves in the tree, and so does every import of the module scripts they load, followed from module to module; no external script or stylesheet is allowed (the site makes no third-party request; KaTeX's files are among the build outputs); `status.json` must say the service is absent. Needs no `node_modules`. |
 | [`validate-widget-params.mjs`](./validate-widget-params.mjs) | `slug`-bearing widget blocks in `content/*.json` validate against `widgets/<slug>/schema.json`. |
 | [`test-widget-renderers.mjs`](./test-widget-renderers.mjs) | Unit tests (built-in `node:test`) for every widget slug: schema sanity, renderMarkup/renderScript purity, every content/ instance renders non-empty markup containing its widgetId. |
 | [`test-widget-hydration.mjs`](./test-widget-hydration.mjs) | jsdom-backed hydration test: for every widget that has a `js/widget-<slug>.js` runtime library, boots the lib, runs the rendered `<script>`, and asserts the host div ends up with ≥1 child element (no script errors). Per-instance fixtures from `content/*.json` + `widgets/<slug>/example.json`. |
@@ -96,7 +97,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-katex-mathml.mjs`](./test-katex-mathml.mjs) | Unit test for `lib/katex-mathml.mjs` and `lib/mathml-tokens.mjs`: the parse errors and operator-name cases it flags, the forms it passes, each KaTeX construct that nests an element in a token element (rewritten so a spec-compliant parser keeps it MathML; ordinary formulas unchanged byte for byte), and that the walk reaches widget params, expert quiz tiers and entity-escaped formulas. |
 | [`audit-no-inline-widgets.mjs`](./audit-no-inline-widgets.mjs) | Strict gate against regression: counts `<div class="widget">` in `content/*.json` raw blocks and fails CI if any topic exceeds its baseline (`audits/inline-widgets-baseline.json`). New widgets MUST be authored as registry-typed `widget` + `widget-script` blocks referencing `widgets/<slug>/`. The baseline grandfathers 48 pre-existing legacy widgets across 9 topics; entries can drop as those are migrated. Pass `--fix` to rewrite the baseline to the live state (use sparingly, with a code-review explanation). |
 | [`smoke-test.mjs`](./smoke-test.mjs) | Per-page scaffolding: sidebar, nav, quiz wiring, anchors, changelog loader, callback/backlink invariants. |
-| [`test-topic-jsdom.mjs`](./test-topic-jsdom.mjs) | jsdom DOM-execution boot per topic page: inlines local scripts, drops the KaTeX scripts and stubs their globals + browser-only globals, runs the page, asserts no script errors and that sidetoc / widgets / quiz headers actually populated. Filter via `--only <slug,…>` or `TOPIC_JSDOM_ONLY`. |
+| [`test-topic-jsdom.mjs`](./test-topic-jsdom.mjs) | jsdom DOM-execution boot per topic page: inlines local scripts, drops the KaTeX scripts and stubs their globals + browser-only globals, runs the page, asserts no script errors and that sidetoc / widgets / quiz headers actually populated. Stories have no widgets or quizzes and are left to `test-story-shell`. Filter via `--only <slug,…>` or `TOPIC_JSDOM_ONLY`. |
 | [`test-json-block-writer.mjs`](./test-json-block-writer.mjs) | Unit tests for `lib/json-block-writer.mjs` (the JSON-source-of-truth equivalent of `lib/html-injector.mjs`). Round-trip neutrality, fence upsert/strip idempotency, position resolution (`before-quiz`/`after-quiz`/`before-section-end`/`after-fence:<other>`). |
 | [`test-multi-iife-split.mjs`](./test-multi-iife-split.mjs) | Unit tests for `splitMultiIife()` in `repair-widget-scripts.mjs` — string/comment/brace state-machine across 13 fixture cases (single, two-clean, banner, nested-string, nested-template, comments, empty-body, unterminated string, opener-without-close, no-semi, Crockford, named, async/arrow, escaped quotes). |
 | [`test-html-walk.mjs`](./test-html-walk.mjs) | Unit tests for `lib/html-walk.mjs` and the parser-fallback helpers in `lib/audit-utils.mjs` (`parseTopicHtmlSafe`, `recoverDroppedNodes`). Synthetic + corpus-regression coverage of the two known-fragile sections. Also `sectionNestingError`. |
@@ -115,17 +116,18 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`test-page-concepts.mjs`](./test-page-concepts.mjs) | Unit tests for `lib/page-concepts.mjs`, the part of the concept graph a topic page loads, and a check that every page's "Builds on" / "Leads to" lines are the same from it as from the whole graph. |
 | [`test-mindmap-core.mjs`](./test-mindmap-core.mjs) | Unit tests for `js/mindmap-core.js`, the DOM-free logic behind `mindmap.html`: ranked concept search (including the obvious hit first on the live concept graph), camera fit and zoom-about-a-point, the section → topic → concept label tiers, prerequisite closure, the portrait quarter-turn and its inverse, title TeX to plain text for SVG labels, the outlier-trimmed section box, and the field and topic discs (spread apart, links counted between groups, names beside their disc). |
 | [`test-widget-design-rules.mjs`](./test-widget-design-rules.mjs) | Unit tests for `lib/widget-design-rules.mjs`, the pure rules behind `audit-widget-design.mjs`: untypeset-maths patterns against TeX hits and prose non-hits, shouted capitals, hint cues, readout change statistics, frame cut-offs (invisible, clipped, `<defs>` and background elements never count; long curves and patterns cropped by the frame are allowed; HTML and canvas labels judged like SVG ones, an unclipped HTML label reported as spilling) and per-widget rule failures. |
-| [`test-page-history.mjs`](./test-page-history.mjs) | Unit tests for `lib/page-history.mjs`: readable text on synthetic before/after pages (widget markup moved into a registry block, fenced and unfenced "See also"/"Used in" asides, aria-label and script-only edits, new prose, a quiz question, a fix below `MIN_CHANGED_WORDS`, the three historical page shapes reading alike, section-wise comparison falling back when a script straddles a section); `changelogCommits()` / `datingCommit()`; `parseGitLog()`; and `readPageHistories()` end to end on a throwaway git repo (HTML-era creation, rows, dating) and its depth-1 clone (one row, the tip), and across the cut-over on another (untracking the page is no change; a content-only edit is measured on today's render; content re-plumbing and a template-only commit are not changes; a blob that no longer renders is measured on its JSON text, with a warning). |
+| [`test-page-history.mjs`](./test-page-history.mjs) | Unit tests for `lib/page-history.mjs`: readable text on synthetic before/after pages (widget markup moved into a registry block, fenced and unfenced "See also"/"Used in" asides, aria-label and script-only edits, new prose, a quiz question, a fix below `MIN_CHANGED_WORDS`, the three historical page shapes reading alike, section-wise comparison falling back when a script straddles a section); `changelogCommits()` / `datingCommit()`; `parseGitLog()`; and `readPageHistories()` end to end on a throwaway git repo (HTML-era creation, rows, dating) and its depth-1 clone (one row, the tip), and across the cut-over on another (untracking the page is no change; a content-only edit is measured on today's render; content re-plumbing and a template-only commit are not changes; a blob that no longer renders is measured on its JSON text, with a warning), and a story's cut-over. |
 | [`test-maths-check.mjs`](./test-maths-check.mjs) | Unit tests for `maths-check.mjs` on throwaway git repositories: states read from trailers and branches, and only one of two sessions claiming a page gets it. |
 | [`test-validate-tour-anchors.mjs`](./test-validate-tour-anchors.mjs) | Unit tests for `validate-tour-anchors.mjs`. Drives the pure core (`findUnresolvedLinks`) with synthetic tours markup + a stub id-resolver, so the failure paths (missing file, missing anchor, dedupe, external-link skip) are verified — CI only ever sees the live, clean `tours.html`. |
-| [`test-site-pages.mjs`](./test-site-pages.mjs) | Unit tests for the page helpers in `lib/site-files.mjs` on a temporary fixture repo: topics come from `content/`, their pages live in `build/pages/`, hand-written pages are the root `*.html`, `allPages` lists both in name order, and a missing rendered page is an error naming it and `rebuild.mjs --build-outputs`. |
-| [`test-static-server.mjs`](./test-static-server.mjs) | Unit tests for `lib/static-server.mjs` on temporary fixture trees: a checkout's `build/pages/` topic pages are served and listed at the root beside its own files (only `*.html`, never under a subdirectory); a built site is served and listed as it is. |
+| [`test-site-pages.mjs`](./test-site-pages.mjs) | Unit tests for the page helpers in `lib/site-files.mjs` on a temporary fixture repo: topics come from `content/`, their pages live in `build/pages/`, stories come from `stories/` and their pages live in `build/stories/`, hand-written pages are the root `*.html`, `allPages` lists all three in name order, and a missing rendered page is an error naming it and `rebuild.mjs --build-outputs`. |
+| [`test-static-server.mjs`](./test-static-server.mjs) | Unit tests for `lib/static-server.mjs` on temporary fixture trees: a checkout's `build/pages/` topic pages and `build/stories/` stories are served and listed at the root beside its own files (only `*.html`, never under a subdirectory); a built site is served and listed as it is. |
 | [`test-validate-built-site.mjs`](./test-validate-built-site.mjs) | Unit tests for `validate-built-site.mjs`: synthetic pages for each reference kind (missing targets, disallowed external URLs, other KaTeX versions, root-absolute paths, inline-script false positives, island URLs) plus temporary fixture sites for missing/empty build outputs, a missing topic page, a module import that does not resolve, and the app variant's `status.json`. |
 | [`test-inject-plan-snapshot.mjs`](./test-inject-plan-snapshot.mjs) | Unit tests for `inject-plan-snapshot.mjs`. Forks the real script with `MV_REPO_ROOT` pointing at tmpdir fixtures; covers in-sync exit 0, drift exit 1, fix-mode round-trip, three `SCHEMA DRIFT` exit-2 paths (missing verbatim-renderer, malformed capstones, zero-widget sanity gate), and the anchored-regex isolation against prose decoys elsewhere in PLAN.md. |
 | [`test-theme-literals.mjs`](./test-theme-literals.mjs) | Unit tests for `lib/theme-literals.mjs` (the `color-vars --gate` rules): what is flagged (paint properties, `var()` fallbacks, literal custom properties outside token blocks, dark-palette values copied into widget code) and what is allowed (token blocks, shadows, print, scrims, `url(#…)`). |
 | [`test-colour-schemes.mjs`](./test-colour-schemes.mjs) | Unit test for `css/colour-schemes.css` (the Display menu's Colours): reads the default palette, the light theme and every scheme from the stylesheets and checks, per scheme in dark and light, every text/background token pair (4.5:1 for body text, 3:1 otherwise), that each accent stays in the hue band of its name (prose says "the yellow curve"), that a scheme sets only existing tokens, and that the colour-blind scheme separates its accents better than the default under simulated protan, deutan and tritan vision. The default is held to the hue-band and blue-bluer-than-cyan rules; its contrast pairs are reported, not failed. `--report` prints every ratio. |
 | [`test-figure-a11y.mjs`](./test-figure-a11y.mjs) | Unit tests for `lib/figure-a11y.mjs`: name from root `<title>` / widget title, role `img` vs `group`, TeX flattening, idempotence. |
 | [`test-topic-shell.mjs`](./test-topic-shell.mjs) | For every topic: the page shell's pieces (`renderDocPage()`: head contents, body section, body parts, the pieces the Astro build in `app/` writes into its own `<head>` and `<body>`) reassemble to exactly the page `renderDoc()` writes, and the `katex` option moves KaTeX and changes nothing else. |
+| [`test-story-shell.mjs`](./test-story-shell.mjs) | For every story: landmarks, accent, contents, numbered sections, figures, and that every link of its data is on the page and leads somewhere. Also the template's ranges, each of `validate-stories`'s errors, and a fixture tree with one more `stories/<slug>.json`, which is validated, rendered, served and removed again with no script edited. |
 | [`test-figure-layout.mjs`](./test-figure-layout.mjs) | The figure modules' pure parts, no browser: tick steps, clipping and label placement in `js/figures/layout.mjs`, the mean value theorem's mathematics and readout, and every label of `w-mvt` inside the frame and clear of other labels, tick numbers and lines for every reachable a and each function, at the page's size and a phone's. |
 | [`test-plane-figures.mjs`](./test-plane-figures.mjs) | The figures drawn on planes, no browser: the arithmetic and grid of `js/figures/plane-scene.mjs`, pixels and points of a plane, and the opening picture of every figure in the pages' scene files, whole and inside its frame at the page's size and a phone's. |
 | [`test-figure-units.mjs`](./test-figure-units.mjs) | Auto-discovers and runs every per-figure unit test in `scripts/test-*.mjs` not listed explicitly in `rebuild.mjs`, so new figure tests run in CI without editing `rebuild.mjs` or `scripts/README.md`. |
@@ -210,7 +212,7 @@ Outputs marked *(untracked)* are gitignored build outputs, never committed.
 | [`audit-hint-leakage.mjs`](./audit-hint-leakage.mjs) | "Leaky" quiz hints — keyword fingerprints, paraphrase of explain, derivation walks, count leaks, matching enumeration, ordering recipes. |
 | [`audit-worked-examples.mjs`](./audit-worked-examples.mjs) | Concepts missing a `**Worked example:**` block. |
 | [`audit-cross-topic-prereqs.mjs`](./audit-cross-topic-prereqs.mjs) | Suggested cross-topic prereq edges from prose/quiz co-mentions. |
-| [`audit-inline-links.mjs`](./audit-inline-links.mjs) | Unlinked concept-title mentions. `--fix` wraps first per *page* (JSON-aware; writes to `content/<topic>.json` raw blocks for JSON-sourced pages, HTML for hand-authored pages). `--strict` is the CI-gate form: exits nonzero on leftover candidates or stale `data-concept-id` wraps. Honors `audits/inline-links-blocklist.json` per-page suppressions. |
+| [`audit-inline-links.mjs`](./audit-inline-links.mjs) | Unlinked concept-title mentions. `--fix` wraps first per *page* (JSON-aware; writes to `content/<topic>.json` or `stories/<slug>.json` raw blocks for JSON-sourced pages, HTML for hand-authored pages). `--strict` is the CI-gate form: exits nonzero on leftover candidates or stale `data-concept-id` wraps. Honors `audits/inline-links-blocklist.json` per-page suppressions. |
 | [`audit-backlinks.mjs`](./audit-backlinks.mjs) | Backlink structure ("Used in" distribution: dead-ends, hubs, orphaned hubs) + coupling-depth scoring per (concept, consumer) pair. |
 | [`audit-notation.mjs`](./audit-notation.mjs) | KaTeX macro / notation consistency. |
 | [`audit-math-rendering-leaks.mjs`](./audit-math-rendering-leaks.mjs) | Math-rendering hazards the structural validators miss: CLASS A — raw `<letter` inside `$…$` (HTML tag-open → swallows prose, reader-visible content loss); CLASS B — `renderMathInElement()` lacking a single-`$` delimiter (silent no-op, advisory); CLASS C — LaTeX inside SVG `<text>` (can't render, reader sees raw source). Scans CLASS A prose + CLASS B inline scripts across **every** top-level `*.html` (topics + `index`/`pathway`/`updates`/capstone-story pages), CLASS B also across the shared `js/*.js` runtime, plus CLASS A in quiz banks + concept/capstone title+blurb; CLASS C is topic-scoped. Also flags fields whose unbalanced delimiters could leave the CLASS A scan incomplete (advisory). `--strict` exits 1 on any CLASS A **or** CLASS C hit — both are reader-visible bugs swept to zero across PRs #392–#399, so the gate locks them in (CLASS B stays advisory); `--write` dumps `audits/math-rendering-leaks.md`. |
@@ -245,13 +247,14 @@ The browser tests are not in the rebuild chain. They need `(cd scripts && npx pl
 | [`lib/widget-instances.mjs`](./lib/widget-instances.mjs) | `listRegisteredSlugs()`, `walkWidgetBlocks()`, `contentInstancesBySlug()`, `fixtureInstances(slug)`, `loadInstances(slug)`, `loadInstancesPerSlug()` — every `{type:"widget", slug, params}` block across `content/*.json` plus the `widgets/<slug>/example.json` / `examples/*.json` test fixtures. Returns raw `params` (deliberately *not* the normalized content model) for the widget test suite (`test-widget-renderers`, `test-widget-hydration`, `test-gesture-engines`). |
 | [`lib/script-scan.mjs`](./lib/script-scan.mjs) | `findScripts(html)`, `referencedIdsInScript(scriptInner)` — used by `repair-widget-scripts` for widget-script auto-pairing. |
 | [`lib/topic-shell.mjs`](./lib/topic-shell.mjs) | The topic-page template, one source for both renderers: `shellPage(doc, sectionsHtml, ctx)` renders everything around a topic's sections (head contents, the body's `data-section`, and the body as parts: bar + TOC, rail mount, page opening, quiz wiring, page end with changelog loader) from the doc's per-topic fields plus `concepts/sections.json` and `tours.html` (`loadShellContext`); `shellParts(doc, sectionsHtml, ctx)` is the whole document as `build-pages` writes it. The Astro build (`app/src/lib/topic.ts`) puts `shellPage`'s pieces in its own `<head>` and `<body>`. Every page loads KaTeX from `./vendor/katex/`. Also `KATEX_MACROS`, `topicMacros`, `renderToc`, `MARKUP_FIELDS`. |
-| [`lib/page-history.mjs`](./lib/page-history.mjs) | Which commits are about a page: a commit updates a page iff it changes the words a reader of the page can read (its rendered HTML — the tracked page while topic pages were tracked, then each commit's content JSON rendered by today's renderers — plus a topic's quiz bank) by at least `MIN_CHANGED_WORDS` tokens. `readPageHistories(repoRoot, pages)` (one `git log --raw` pass, blobs through parallel `git cat-file --batch` workers, compared section by section), `topicFiles`, `readableHtml` / `readableQuiz` / `readableContent` / `words` / `changedWords` / `htmlChangedWords`, `parseGitLog`, `changelogCommits` (a page's changelog rows), `datingCommit` (its newest row), `requireGitCheckout`. Used by `build-changelogs`. |
+| [`lib/story-shell.mjs`](./lib/story-shell.mjs) | The story template: `renderStory(doc)` — `stories/<slug>.json` → full page HTML, with the section numbers, contents list and accent made from the data; `renderStoryWithRanges` for tools that write back to the JSON. Styles are in `css/story.css`. |
+| [`lib/page-history.mjs`](./lib/page-history.mjs) | Which commits are about a page: a commit updates a page iff it changes the words a reader of the page can read (its rendered HTML — the tracked page while topic pages were tracked, then each commit's content JSON rendered by today's renderers — plus a topic's quiz bank; a story's page and JSON count the same way) by at least `MIN_CHANGED_WORDS` tokens. `readPageHistories(repoRoot, pages)` (one `git log --raw` pass, blobs through parallel `git cat-file --batch` workers, compared section by section), `topicFiles`, `storyFiles`, `readableHtml` / `readableQuiz` / `readableContent` / `words` / `changedWords` / `htmlChangedWords`, `parseGitLog`, `changelogCommits` (a page's changelog rows), `datingCommit` (its newest row), `requireGitCheckout`. Used by `build-changelogs`. |
 | [`lib/site-nav.mjs`](./lib/site-nav.mjs) | `SITE_BAR` — the site links in the top bar every page carries (`renderSiteBar`). |
 | [`lib/json-block-writer.mjs`](./lib/json-block-writer.mjs) | `loadTopicContent`, `saveTopicContent`, `findSection`, `upsertFencedBlock`, `stripFencedBlock` — JSON-source-of-truth equivalent of `lib/html-injector.mjs`. |
 | [`lib/html-injector.mjs`](./lib/html-injector.mjs) | Shared idempotent inserter; used by the `inject-*` scripts when their target is HTML. |
 | [`lib/render-doc.mjs`](./lib/render-doc.mjs) | `renderDoc(doc)` — content JSON → full page HTML (rendered sections inside the `lib/topic-shell` template; registry widget markup passes through `lib/figure-a11y`); used by `build-pages`, `render-topic`, `new-topic` and `lib/page-history` (which renders past content blobs). `renderDocPage(doc, opts)` returns the same page as `topic-shell`'s `shellPage` pieces plus the rendered blocks, for the Astro build in `app/`. |
 | [`lib/figure-a11y.mjs`](./lib/figure-a11y.mjs) | `labelFigures(html, {script})` — every widget `<svg>`/`<canvas>` gets `role` (`img`, or `group` when operated) + `aria-label` on the element, so a script's redraw cannot delete the text alternative; used by `render-doc` and `fix-a11y`. |
-| [`lib/site-files.mjs`](./lib/site-files.mjs) | The site's pages: `topicSlugs` (one per `content/<slug>.json`), `topicPagePath` / `readTopicPage` (where a rendered topic page is: `build/pages/<slug>.html`; `topicPagesDir` is the one place that says so, and reading a missing page throws, naming it), `handWrittenPages` (the root `*.html`) and `allPages` (both, by the name the site serves them under). Every script that reads a topic page goes through these; none lists the root to find one. Also which files make up the deployed site: `siteFiles(repoRoot)` (tracked minus repo-only tooling, plus `.gitignore`'s generated outputs), `isExcluded`, `buildOutputPatterns`, and `topicPages` (every `content/<slug>.json`'s page as the site serves it, which `build-site` takes from the Astro build). |
+| [`lib/site-files.mjs`](./lib/site-files.mjs) | The site's pages: `topicSlugs` (one per `content/<slug>.json`), `topicPagePath` / `readTopicPage` (where a rendered topic page is: `build/pages/<slug>.html`; `topicPagesDir` is the one place that says so, and reading a missing page throws, naming it), `storySlugs` / `storyPages` / `storyPagePath` (one story per `stories/<slug>.json`, served under its `legacyFile` name and rendered to `build/stories/<slug>.html`), `handWrittenPages` (the root `*.html`) and `allPages` (all three, by the name the site serves them under). Every script that reads a topic page goes through these; none lists the root to find one. Also which files make up the deployed site: `siteFiles(repoRoot)` (tracked minus repo-only tooling, plus `.gitignore`'s generated outputs), `isExcluded`, `buildOutputPatterns`, and `topicPages` (every `content/<slug>.json`'s page as the site serves it, which `build-site` takes from the Astro build). |
 | [`lib/contrast-check.mjs`](./lib/contrast-check.mjs) | `readabilityReport(page, { minRatio })` — Playwright helper: `hits`, the visible text (HTML, SVG `<text>`, and text drawn on a 2D canvas) whose contrast against what is painted behind it (alpha layers composited; SVG text against the shapes painted under it, and HTML or SVG text over a canvas or another SVG against that figure's pixels or shapes, sampled at five points along its midline and judged by the median; canvas text against the pixels around it) is below `MIN_RATIO` (3:1). one `{ id, sel, text, fg, bg, ratio }` per element (`canvasText: true` for canvas text); and `unjudged`, text over a canvas whose pixels cannot be read or canvas text painted with a gradient, which the smoke test fails too. Canvas pixels and text need `lib/canvas-recorder.mjs` installed. |
 | [`lib/canvas-recorder.mjs`](./lib/canvas-recorder.mjs) | `canvasRecorderInitScript` — init script (installed by `test-browser-smoke`, `audit-widget-design` and the drawing-libraries lab) that records every 2D canvas's current text draws (`fillText` / `strokeText`, carried through `drawImage`; dropped when painted over or resized) and forces WebGL `preserveDrawingBuffer` so the canvas can be read back. Exposes `window.__mvCanvas.kind()` / `.texts()`. |
 | [`lib/figure-frames.mjs`](./lib/figure-frames.mjs) | `figureFramesInitScript` — the W6 frame records for one widget or figure (`window.__mvFigureFrames(root)` → `{ recs, unjudged }`): SVG elements, HTML labels positioned over a figure, canvas text, plus the canvases no check can read. Shared by `audit-widget-design.mjs` and `lab/drawing-libraries/src/measure.mjs`; judged by `frameOverflow` in `lib/widget-design-rules.mjs`. |
@@ -259,7 +262,7 @@ The browser tests are not in the rebuild chain. They need `(cd scripts && npx pl
 | [`lib/katex-mathml.mjs`](./lib/katex-mathml.mjs) | `mathmlArityErrors(tex, {macros, displayMode})`, `tokenNestingErrors(tex, {macros, displayMode})`, `katexParseError(tex, {macros, displayMode})`, `checkMathStrings(model, repoRoot)` — formulas the pinned KaTeX cannot typeset, MathML elements with the wrong number of children, and token elements still holding elements after the rewrite. |
 | [`lib/mathml-tokens.mjs`](./lib/mathml-tokens.mjs) | `unnestTokenElements(html)`, `nestedTokens(html)` — rewrites a MathML token element (`mi`, `mo`, `mn`, `ms`, `mtext`) that holds elements, as one `<mo>` when it is an operator spelled in upright letters (`\bmod`), else as an `<mrow>`, so KaTeX's MathML survives HTML parsing (`\varprojlim`, `\bmod`, `\stackrel`, …); dependency-free, imported by the app's build-time typesetting (`app/src/lib/katex-ssr.ts`) and the `katex-mathml` gate. |
 | [`lib/theme-literals.mjs`](./lib/theme-literals.mjs) | `themeLiterals(css)` — the theme-insensitive colour literals in a CSS string, with selector, property and offset; `paletteCopies(source, palette)` — dark-palette values written out in widget code, with the token each stands for. |
-| [`lib/static-server.mjs`](./lib/static-server.mjs) / [`lib/block-external.mjs`](./lib/block-external.mjs) | `startStaticServer(dir)` and `blockExternalRequests(context, origin)` — the local server behind the browser tests, and the route that aborts and reports every non-local request. Serving a checkout, the server presents its `build/pages/` topic pages at the root, where their `./css/`, `./js/` and `./vendor/` references resolve; `servedPages(dir)` lists the pages it serves (root, topic pages included, and `sections/`). A built site is served as it is. |
+| [`lib/static-server.mjs`](./lib/static-server.mjs) / [`lib/block-external.mjs`](./lib/block-external.mjs) | `startStaticServer(dir)` and `blockExternalRequests(context, origin)` — the local server behind the browser tests, and the route that aborts and reports every non-local request. Serving a checkout, the server presents its `build/pages/` topic pages and `build/stories/` stories at the root, where their `./css/`, `./js/` and `./vendor/` references resolve; `servedPages(dir)` lists the pages it serves (root, topic pages included, and `sections/`). A built site is served as it is. |
 | [`lib/seeded-random.mjs`](./lib/seeded-random.mjs) | `seedRandomInitScript` + `RANDOM_SEED` — a fixed-seed `Math.random` for pages under test, so widgets that randomise at load look the same on every run of `test-browser-smoke` and `visual-snapshot`. |
 | [`lib/widget-design-rules.mjs`](./lib/widget-design-rules.mjs) | Pure rules for `audit-widget-design.mjs`: `rawMathHits` (untypeset-maths patterns), `shoutedWords` + `ACRONYM_ALLOWLIST`, `hintCue`, `countWords`, `readoutStats`, `frameOverflow` / `frameCuts` (which drawn elements count as cut off by the frame), `widgetFailures` and the `THRESHOLDS` it applies. DOM-free, so saved audit facts can be re-scored without a browser. |
 
@@ -297,78 +300,80 @@ CI: [`.github/workflows/verify.yml`](../.github/workflows/verify.yml) runs `rebu
 13. `build-recent-updates.mjs`
 14. `build-tours-data.mjs --fix`
 15. `validate-schema.mjs`
-16. `validate-widget-params.mjs`
-17. `test-widget-renderers.mjs`
-18. `test-widget-hydration.mjs`
-19. `test-gesture-engines.mjs`
-20. `test-teach-patterns.mjs`
-21. `test-multi-iife-split.mjs`
-22. `test-html-walk.mjs`
-23. `test-json-block-writer.mjs`
-24. `test-ajv.mjs`
-25. `test-doc-drift.mjs`
-26. `test-progress.mjs`
-27. `test-quiz-events.mjs`
-28. `test-page-helpers.mjs`
-29. `test-page-concepts.mjs`
-30. `test-mindmap-core.mjs`
-31. `test-home-core.mjs`
-32. `test-gallery.mjs`
-33. `test-topics-core.mjs`
-34. `test-pathway-core.mjs`
-35. `test-dropped-condition.mjs`
-36. `test-widget-design-rules.mjs`
-37. `test-page-history.mjs`
-38. `test-maths-check.mjs`
-39. `test-inject-plan-snapshot.mjs`
-40. `test-validate-tour-anchors.mjs`
-41. `test-validate-built-site.mjs`
-42. `test-site-pages.mjs`
-43. `test-static-server.mjs`
-44. `test-audit-accessibility.mjs`
-45. `test-figure-a11y.mjs`
-46. `test-topic-shell.mjs`
-47. `test-figure-layout.mjs`
-48. `test-plane-figures.mjs`
-49. `test-figure-units.mjs`
-50. `test-subjects.mjs`
-51. `test-theme-literals.mjs`
-52. `test-colour-schemes.mjs`
-53. `test-slider-svg-2d.mjs`
-54. `test-inline-links-detect.mjs`
-55. `test-katex-mathml.mjs`
-56. `validate-concepts.mjs`
-57. `audit-concept-latex.mjs`
-58. `validate-katex.mjs`
-59. `validate-katex-mathml.mjs`
-60. `audit-no-inline-widgets.mjs`
-61. `color-vars.mjs --gate`
-62. `audit-callbacks.mjs --fix --strict`
-63. `inject-used-in-backlinks.mjs --fix`
-64. `build-section-map.mjs --fix`
-65. `inject-index-stats.mjs --fix`
-66. `inject-plan-snapshot.mjs --fix`
-67. `fix-a11y.mjs --fix`
-68. `audit-inline-links.mjs --fix --strict`
-69. `build-pages.mjs` (`--check` under `--no-fix`)
-70. `smoke-test.mjs`
-71. `validate-tour-anchors.mjs`
-72. `test-topic-jsdom.mjs`
-73. `stats-coverage.mjs`
-74. `stats-subjects.mjs`
-75. `audit-notation.mjs`
-76. `audit-draft-index-cards.mjs`
-77. `audit-slug-flavored-titles.mjs`
-78. `audit-starter-concepts.mjs`
-79. `audit-worked-examples.mjs`
-80. `audit-blurb-question-alignment.mjs`
-81. `audit-hint-leakage.mjs`
-82. `audit-widget-interactivity.mjs --strict`
-83. `audit-math-rendering-leaks.mjs --strict`
-84. `test-validate-quiz-references.mjs`
-85. `validate-quiz-references.mjs`
-86. `audit-doc-drift.mjs`
+16. `validate-stories.mjs`
+17. `validate-widget-params.mjs`
+18. `test-widget-renderers.mjs`
+19. `test-widget-hydration.mjs`
+20. `test-gesture-engines.mjs`
+21. `test-teach-patterns.mjs`
+22. `test-multi-iife-split.mjs`
+23. `test-html-walk.mjs`
+24. `test-json-block-writer.mjs`
+25. `test-ajv.mjs`
+26. `test-doc-drift.mjs`
+27. `test-progress.mjs`
+28. `test-quiz-events.mjs`
+29. `test-page-helpers.mjs`
+30. `test-page-concepts.mjs`
+31. `test-mindmap-core.mjs`
+32. `test-home-core.mjs`
+33. `test-gallery.mjs`
+34. `test-topics-core.mjs`
+35. `test-pathway-core.mjs`
+36. `test-dropped-condition.mjs`
+37. `test-widget-design-rules.mjs`
+38. `test-page-history.mjs`
+39. `test-maths-check.mjs`
+40. `test-inject-plan-snapshot.mjs`
+41. `test-validate-tour-anchors.mjs`
+42. `test-validate-built-site.mjs`
+43. `test-site-pages.mjs`
+44. `test-static-server.mjs`
+45. `test-audit-accessibility.mjs`
+46. `test-figure-a11y.mjs`
+47. `test-topic-shell.mjs`
+48. `test-story-shell.mjs`
+49. `test-figure-layout.mjs`
+50. `test-plane-figures.mjs`
+51. `test-figure-units.mjs`
+52. `test-subjects.mjs`
+53. `test-theme-literals.mjs`
+54. `test-colour-schemes.mjs`
+55. `test-slider-svg-2d.mjs`
+56. `test-inline-links-detect.mjs`
+57. `test-katex-mathml.mjs`
+58. `validate-concepts.mjs`
+59. `audit-concept-latex.mjs`
+60. `validate-katex.mjs`
+61. `validate-katex-mathml.mjs`
+62. `audit-no-inline-widgets.mjs`
+63. `color-vars.mjs --gate`
+64. `audit-callbacks.mjs --fix --strict`
+65. `inject-used-in-backlinks.mjs --fix`
+66. `build-section-map.mjs --fix`
+67. `inject-index-stats.mjs --fix`
+68. `inject-plan-snapshot.mjs --fix`
+69. `fix-a11y.mjs --fix`
+70. `audit-inline-links.mjs --fix --strict`
+71. `build-pages.mjs` (`--check` under `--no-fix`)
+72. `smoke-test.mjs`
+73. `validate-tour-anchors.mjs`
+74. `test-topic-jsdom.mjs`
+75. `stats-coverage.mjs`
+76. `stats-subjects.mjs`
+77. `audit-notation.mjs`
+78. `audit-draft-index-cards.mjs`
+79. `audit-slug-flavored-titles.mjs`
+80. `audit-starter-concepts.mjs`
+81. `audit-worked-examples.mjs`
+82. `audit-blurb-question-alignment.mjs`
+83. `audit-hint-leakage.mjs`
+84. `audit-widget-interactivity.mjs --strict`
+85. `audit-math-rendering-leaks.mjs --strict`
+86. `test-validate-quiz-references.mjs`
+87. `validate-quiz-references.mjs`
+88. `audit-doc-drift.mjs`
 
-The topic pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
+The topic and story pages are rendered twice. First, so every later step that reads them finds them, even in a fresh clone. Again after the fixers, because they may edit content JSON: smoke and topic-jsdom then check the pages as the fixers left them, not as they were before — otherwise a fixer's edit that broke a page would pass its first rebuild and only fail the next one. Under `--no-fix` nothing edits the JSON, and the second render runs with `--check`: a separate process must produce the same bytes, which is CI's proof that rendering is deterministic.
 
-`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `gallery`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `page-concepts-unit`, `mindmap-core-unit`, `home-core-unit`, `gallery-unit`, `topics-core-unit`, `pathway-core-unit`, `dropped-condition-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `figure-layout-unit`, `plane-figures-unit`, `figure-units`, `subjects-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `subjects`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `quiz-references-unit`, `quiz-references`, `doc-drift`.
+`--only <step>` runs one step. Valid names: `pages`, `vendor`, `concepts`, `quizzes`, `widgets-bundle`, `search`, `home-index`, `gallery`, `section-indexes`, `meta-pages`, `meta-nav`, `changelogs`, `recent-updates`, `tours-data`, `schema`, `stories`, `widget-params`, `widget-renderers`, `widget-hydration`, `gesture-engines`, `teach-patterns-unit`, `multi-iife-split`, `html-walk`, `json-block-writer-unit`, `ajv`, `doc-drift-unit`, `progress-unit`, `quiz-events-unit`, `page-helpers-unit`, `page-concepts-unit`, `mindmap-core-unit`, `home-core-unit`, `gallery-unit`, `topics-core-unit`, `pathway-core-unit`, `dropped-condition-unit`, `widget-design-rules-unit`, `page-history-unit`, `maths-check-unit`, `plan-snapshot-unit`, `tour-anchors-unit`, `built-site-unit`, `site-pages-unit`, `static-server-unit`, `a11y-unit`, `figure-a11y-unit`, `topic-shell-unit`, `story-shell-unit`, `figure-layout-unit`, `plane-figures-unit`, `figure-units`, `subjects-unit`, `theme-literals-unit`, `colour-schemes-unit`, `slider-svg-2d-unit`, `inline-links-detect-unit`, `katex-mathml-unit`, `validate`, `concept-latex`, `katex`, `katex-mathml`, `no-inline-widgets`, `theme-literals`, `callbacks`, `backlinks`, `section-map`, `index-stats`, `plan-snapshot`, `a11y`, `inline-links`, `rerender`, `smoke`, `tour-anchors`, `topic-jsdom`, `stats`, `subjects`, `notation`, `draft-cards`, `slug-titles`, `starter`, `worked-examples`, `blurb-question`, `hint-leakage`, `widget-interactivity`, `math-leaks`, `quiz-references-unit`, `quiz-references`, `doc-drift`.

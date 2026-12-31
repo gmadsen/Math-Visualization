@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Story",
+  "description": "One long-form story, stories/<slug>.json. scripts/lib/story-shell.mjs renders it; scripts/validate-stories.mjs checks it against this schema and the rest of the site.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "legacyFile", "title", "heading", "byline", "subtitle", "accent", "tourId", "relatedTopics", "contextHtml", "sections"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The file's own name, without .json." },
+    "legacyFile": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.html$", "description": "File name the site serves the story under, at its root." },
+    "title": { "$ref": "#/$defs/text", "description": "Browser tab title." },
+    "heading": { "$ref": "#/$defs/text", "description": "The page's h1, and the title of the contents rail." },
+    "byline": { "$ref": "#/$defs/text", "description": "The line above the h1." },
+    "subtitle": { "$ref": "#/$defs/markup", "description": "The line under the h1 (inline markup)." },
+    "accent": { "enum": ["yellow", "blue", "cyan", "green", "orange", "pink", "violet"], "description": "The story's colour, a token css/story.css maps to the theme's." },
+    "tourId": { "type": "string", "minLength": 1, "description": "The guided tour of the same subject: a section id in tours.html." },
+    "relatedTopics": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" }, "description": "Slugs in content/ of the topics the story draws on." },
+    "katexMacros": { "type": "object", "propertyNames": { "pattern": "^\\\\[A-Za-z]+$" }, "additionalProperties": { "type": "string" }, "description": "Macros beyond the shared ones." },
+    "contextHtml": { "$ref": "#/$defs/markup", "description": "The context rows under the opening, with the link to the tour." },
+    "intro": { "$ref": "#/$defs/markup", "description": "What comes before the first section." },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "navLabel", "heading", "blocks"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$", "description": "The section's anchor. Other pages link to it." },
+          "navLabel": { "$ref": "#/$defs/text", "description": "Its entry in the contents; the number is added." },
+          "heading": { "$ref": "#/$defs/text", "description": "Its h2; the number is added." },
+          "blocks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/block" } }
+        }
+      }
+    },
+    "closing": { "$ref": "#/$defs/markup", "description": "What comes after the last section." }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S", "description": "Plain text, escaped on the page; may hold $…$ maths." },
+    "markup": { "type": "string", "pattern": "\\S", "description": "HTML." },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "html"],
+          "properties": { "type": { "const": "raw" }, "html": { "$ref": "#/$defs/markup" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "svg", "caption"],
+          "properties": {
+            "type": { "const": "figure" },
+            "svg": { "type": "string", "pattern": "^\\s*<svg[\\s>]" },
+            "caption": { "$ref": "#/$defs/markup" },
+            "plate": { "type": "boolean", "description": "Set the drawing on a framed panel." }
+          }
+        }
+      ]
+    }
+  }
+}
