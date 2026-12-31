@@ -21,7 +21,7 @@ const range = (/** @type {number} */ a, /** @type {number} */ b) => Array.from({
 /** The number of cubic fields with a discriminant of size at most 10², …, 10⁸: 'r' with three real embeddings, 'c' with one. @type {Record<string, number[]>} */
 export const CUBIC = { r: [2, 27, 382, 4804, 54600, 592922, 6248290], c: [7, 127, 1520, 17041, 182417, 1905514, 19609185] };
 /** The theorem of Davenport and Heilbronn: the main term for X, and the second term. @param {string} k @param {number} X */
-export const cubic = (k, X) => (k === 'r' ? [0.06932560 * X, -0.14833 * X ** (5 / 6)] : [0.20797681 * X, -0.25692 * X ** (5 / 6)]);
+export const cubic = (k, X) => (k === 'r' ? [0.06932561 * X, -0.147685 * X ** (5 / 6)] : [0.20797684 * X, -0.255798 * X ** (5 / 6)]);
 /** The class groups of the imaginary quadratic fields with |d| ≤ 10², …, 10⁶. Counted by the part that belongs to p: trivial, cyclic with p elements, cyclic with p², (ℤ/p)², all others. Last: the mean number of elements with p·x = 0. @type {Record<string, number[][]>} */
 export const CLASS = {
   3: [[26, 5, 0, 0, 0, 1.3226], [221, 72, 11, 0, 1, 1.5508], [2002, 761, 231, 5, 44, 1.698], [18892, 7747, 2615, 156, 982, 1.799], [182323, 80115, 26458, 2020, 13052, 1.8633]],
