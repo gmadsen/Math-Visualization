@@ -1,44 +1,36 @@
 {
   "topic": "partitions-generating-functions",
   "title": "Partitions and generating functions — pentagonal miracles and Ramanujan congruences",
-  "hero": "<section class=\"hero\">\n  <h1>Partitions and generating functions</h1>\n  <p class=\"sub\">How many ways can you break $n$ into a sum of positive integers, ignoring order? The answers $p(1)=1,\\ p(2)=2,\\ p(3)=3,\\ p(4)=5,\\ p(5)=7$ start out gentle, then $p(100)$ explodes to roughly $1.9\\times 10^8$. One infinite product $\\prod 1/(1{-}q^n)$ encodes every value at once; its reciprocal collapses to a sparse signed sum over pentagonal numbers; raising the product to the $24$th power lands us in the world of modular forms where Ramanujan's miraculous congruences live.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Partitions and generating functions</h1>\n  <p class=\"sub\">The number $4$ can be written as a sum in five ways: $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$. For $100$ there are $190{,}569{,}292$ ways. How can one count them without writing them down? The answer leads from boxes in rows to an infinite product, and from there to modular forms.</p>\n</section>",
   "sections": [
     {
       "id": "pn",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pn\">\n<h2>1. The partition function $p(n)$</h2>\n<p>A <strong>partition</strong> of a positive integer $n$ is an unordered multiset $\\{\\lambda_1 \\ge \\lambda_2 \\ge \\cdots \\ge \\lambda_k\\}$ of positive integers summing to $n$. We do not distinguish the order of the parts — $3+1$ and $1+3$ are the same partition — and we write\n$$p(n) = \\#\\{\\text{partitions of }n\\}.$$\nBy convention $p(0) = 1$ (the empty partition). A compact picture: each partition is a <strong>Young diagram</strong>, a left-justified row-arrangement of boxes whose row lengths are the parts. The partition $4 = 2+1+1$ becomes two boxes above one box above one box.</p>\n\n<h3>The first ten values</h3>\n<table class=\"plain\">\n  <tr><th>$n$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>\n  <tr><td>$p(n)$</td><td>1</td><td>2</td><td>3</td><td>5</td><td>7</td><td>11</td><td>15</td><td>22</td><td>30</td><td>42</td></tr>\n</table>\n\n<p>The seven partitions of $5$: $\\;5,\\ 4{+}1,\\ 3{+}2,\\ 3{+}1{+}1,\\ 2{+}2{+}1,\\ 2{+}1{+}1{+}1,\\ 1{+}1{+}1{+}1{+}1.$ The eleven partitions of $6$ include a new partition type $6$ itself plus mixtures like $3{+}3$ and $2{+}2{+}2$. No pattern is obvious — that is precisely what makes the generating function so dramatic.</p>\n\n<div class=\"note\"><strong>Sanity check vs. naive enumeration.</strong> Counting by hand is fine for $n\\le 10$. By $n=20$ we have $p(20) = 627$, still enumerable but already painful; by $n=100$, $p(100) = 190\\,569\\,292$. The <em>combinatorial explosion</em> is tamed below by Euler's product and then by the pentagonal-number recurrence, which computes $p(1),\\ldots,p(N)$ in only $O(N^{3/2})$ arithmetic operations.</p></div>\n\n"
+          "html": "<section id=\"pn\">\n<h2>1. Sums and boxes</h2>\n<p>A <strong>partition</strong> of $n$ is a way to write $n$ as a sum of positive integers, where the order does not matter. The numbers in the sum are its <strong>parts</strong>. We write the largest part first. Let $p(n)$ be the number of partitions of $n$. We also set $p(0)=1$, for the empty sum.</p>\n<table class=\"plain small\" style=\"max-width:620px\">\n<thead><tr><th>$n$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>\n<tbody>\n<tr><th>$p(n)$</th><td>1</td><td>2</td><td>3</td><td>5</td><td>7</td><td>11</td><td>15</td><td>22</td><td>30</td><td>42</td></tr>\n</tbody></table>\n<p>A partition can be drawn as rows of boxes, one row for each part. This is its <strong>diagram</strong>. If we exchange rows and columns, we get the diagram of another partition of the same number. We call it the mirror image.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "partition-planes",
           "params": {
-            "widgetId": "w-pn",
-            "title": "Partition explorer",
-            "hint": "pick $n \\le 12$; see every partition as a Young diagram",
-            "svgId": "pn-svg",
-            "viewBox": "0 0 620 320",
-            "sectionComment": "============================ widget 1: partition explorer =========================",
-            "bodyScript": "  const svg = $('#pn-svg'), slider = $('#pn-n'), out = $('#pn-nv');\n  // Enumerate partitions of n as arrays, parts in non-increasing order.\n  function partitionsOf(n){\n    const res = [];\n    function go(rem, max, cur){\n      if(rem===0){ res.push(cur.slice()); return; }\n      const lim = Math.min(rem, max);\n      for(let k=lim; k>=1; k--){\n        cur.push(k);\n        go(rem-k, k, cur);\n        cur.pop();\n      }\n    }\n    go(n, n, []);\n    return res;\n  }\n\n  function render(){\n    svg.innerHTML = '';\n    const n = parseInt(slider.value,10);\n    const parts = partitionsOf(n);\n    out.textContent = `n = ${n},  p(${n}) = ${parts.length}`;\n    const W = 620, H = 320;\n    const pad = 16;\n    // Determine grid: we have parts.length partitions; want grid of columns × rows.\n    // Each cell sized to fit the widest partition (largest part) × max rows.\n    const maxPart = n; // widest any diagram gets\n    const maxRows = n; // tallest any diagram gets\n    const cellW = maxPart * 10 + 12; // +gutter\n    const cellH = maxRows * 10 + 22;\n    const cols = Math.max(1, Math.floor((W - 2*pad) / cellW));\n    const rows = Math.ceil(parts.length / cols);\n    const totalH = rows * cellH + 2*pad;\n    // rescale vertically if too tall\n    let scale = 1;\n    if(totalH > H){ scale = (H - 2*pad) / (rows * cellH); }\n    const box = Math.round(10*scale);\n    for(let i=0;i<parts.length;i++){\n      const col = i % cols;\n      const row = Math.floor(i/cols);\n      const cx = pad + col*cellW*scale;\n      const cy = pad + row*cellH*scale;\n      const p = parts[i];\n      for(let r=0;r<p.length;r++){\n        for(let c=0;c<p[r];c++){\n          svg.appendChild(SVG('rect',{\n            x: cx + c*box, y: cy + r*box,\n            width: box-1, height: box-1,\n            fill:'var(--cyan)', opacity: 0.85\n          }));\n        }\n      }\n      // label: part list\n      const lbl = SVG('text',{\n        x: cx, y: cy + p.length*box + 11,\n        'font-size': Math.max(9, 10*scale), fill:'var(--mute)'\n      });\n      lbl.textContent = p.join('+');\n      svg.appendChild(lbl);\n    }\n    // If rows exceed the box, add a hint\n    if(scale < 1){\n      const t = SVG('text',{x:W-pad, y:H-4, 'text-anchor':'end','font-size':11, fill:'var(--mute)'});\n      t.textContent = `grid scaled ×${scale.toFixed(2)}`;\n      svg.appendChild(t);\n    }\n  }\n  slider.addEventListener('input', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"pn-n\">$n$</label>\n    <input type=\"range\" id=\"pn-n\" min=\"1\" max=\"12\" step=\"1\" value=\"5\">\n    <span id=\"pn-nv\" class=\"readout\" style=\"min-width:140px;flex:0 0 auto\">n = 5,  p(5) = 7</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "pn-svg",
-                "viewBox": "0 0 620 320",
-                "width": 620,
-                "height": 320
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\">Each tile is one box; each row of tiles is one part. The partitions are sorted by lex order on their part sequences (largest part first, then ties broken by the next, etc.).</div>"
-              }
-            ]
+            "widgetId": "w-pt-mirror",
+            "title": "Exchange rows and columns",
+            "hint": "tap + and −",
+            "figure": "mirror"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The number of rows becomes the length of the first row, and the other way round. So without any calculation we have a theorem.</p>\n<div class=\"ok\"><strong>Theorem.</strong> There are as many partitions of $n$ into at most $k$ parts as partitions of $n$ in which each part is at most $k$.</div>\n<p>For $n=5$ and $k=2$ these are $5$, $4+1$, $3+2$ and $2+2+1$, $2+1+1+1$, $1+1+1+1+1$. There are three of each kind.</p>"
         },
         {
           "type": "raw",
@@ -59,23 +51,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./partitions-generating-functions.html#euler\">Partitions and generating functions</a> · Euler's partition product</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pn"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -84,41 +72,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"euler\">\n<h2>2. Euler's product formula</h2>\n<p>The magic. Consider the formal product\n$$\\prod_{n=1}^{\\infty} \\frac{1}{1 - q^n} \\;=\\; \\prod_{n=1}^{\\infty}\\bigl(1 + q^n + q^{2n} + q^{3n} + \\cdots\\bigr).$$\nPick one term from each factor. The $n$th factor contributes $q^{k_n \\cdot n}$ where $k_n \\ge 0$ records \"how many copies of the part $n$ we include\". The total contribution is\n$$q^{k_1\\cdot 1 + k_2\\cdot 2 + k_3\\cdot 3 + \\cdots} \\;=\\; q^{\\,\\text{total}},$$\nand the total equals a given integer $m$ in exactly $p(m)$ ways — one per partition of $m$, where the multiplicity of part $n$ is $k_n$. Collecting:\n$$\\boxed{\\;\\sum_{n=0}^{\\infty} p(n)\\,q^n \\;=\\; \\prod_{n=1}^{\\infty} \\frac{1}{1 - q^n}\\;}$$\nThis is <strong>Euler's partition product identity</strong>. One line of formal-series manipulation turns an apparently intractable counting problem into an infinite product.</p>\n\n<h3>Bijective consequences</h3>\n<p>The product form is a licensing stamp for combinatorial identities.</p>\n<ul>\n<li><strong>Euler's theorem (1748).</strong> Partitions of $n$ into <em>odd</em> parts are equinumerous with partitions into <em>distinct</em> parts, because\n$$\\prod_{k\\ge 1}\\frac{1}{1-q^{2k-1}} \\;=\\; \\prod_{n\\ge 1}\\frac{1-q^{2n}}{1-q^n} \\;=\\; \\prod_{n\\ge 1}(1+q^n).$$\nThe middle step is the telescoping $1-q^{2n} = (1-q^n)(1+q^n)$. <strong>Glaisher's theorem (1883)</strong> is the strict generalization: for every $k \\ge 2$, partitions in which no part appears $\\ge k$ times are equinumerous with partitions in which no part is divisible by $k$. Euler's theorem is the case $k=2$.</li>\n<li><strong>Odd$\\to$distinct mapping.</strong> Given a partition into odd parts, split each part as a sum of distinct powers of $2$ times the odd — binary-decomposing the multiplicity of each odd. This is the binary (Sylvester) bijection realizing the $k=2$ case.</li>\n</ul>\n\n"
+          "html": "<section id=\"euler\">\n<h2>2. One product for all partitions</h2>\n<p>Leonhard Euler had the idea to put all numbers $p(n)$ into one power series, a <a href=\"./enumerative-combinatorics.html#generating-functions\">generating function</a>. Let us look at the product</p>\n<p style=\"text-align:center\">$\\displaystyle (1+q+q^{2}+q^{3}+\\cdots)\\,(1+q^2+q^{4}+q^{6}+\\cdots)\\,(1+q^3+q^{6}+q^{9}+\\cdots)\\cdots$</p>\n<p>To multiply out, we choose one term from each bracket. The first choice says how many parts $1$ we take, the second how many parts $2$, and so on. For example $q^2\\cdot q^4\\cdot q^3$ stands for $1+1+2+2+3=9$. So $q^n$ occurs once for each partition of $n$. Each bracket is a geometric series, and we get</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum_{n\\ge0}p(n)\\,q^n=\\prod_{m\\ge1}\\frac1{1-q^m}.$</p>\n<p>With such products one can prove facts about partitions. Here is Euler’s most famous example. In the figure each bar is a part of a partition of $12$. Joining two equal parts makes different parts, and cutting even parts makes odd ones.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "partition-planes",
           "params": {
-            "widgetId": "w-euler",
-            "title": "Expanding $\\prod_{n=1}^{N} \\frac{1}{1-q^n}$",
-            "hint": "first coefficients stabilize to $p(m)$ as $N$ grows",
-            "svgId": "euler-svg",
-            "viewBox": "0 0 620 240",
-            "sectionComment": "=========================== widget 2: Euler product expansion ====================",
-            "bodyScript": "  const svg = $('#euler-svg'), Nin = $('#euler-N'), Nv = $('#euler-Nv'), out = $('#euler-out');\n  const D = 20; // show up to q^20\n\n  // true partition numbers\n  const Ptrue = [1,1,2,3,5,7,11,15,22,30,42,56,77,101,135,176,231,297,385,490,627];\n\n  // (1 - q^n)^{-1} up to q^D\n  function invOneMinus(n){\n    const p = new Array(D+1).fill(0);\n    for(let k=0; k*n<=D; k++) p[k*n] = 1;\n    return p;\n  }\n  function mul(A,B){\n    const C = new Array(D+1).fill(0);\n    for(let i=0;i<=D;i++){\n      if(!A[i]) continue;\n      for(let j=0;i+j<=D;j++){\n        if(!B[j]) continue;\n        C[i+j] += A[i]*B[j];\n      }\n    }\n    return C;\n  }\n\n  function truncatedProduct(N){\n    let P = new Array(D+1).fill(0); P[0] = 1;\n    for(let n=1;n<=N;n++) P = mul(P, invOneMinus(n));\n    return P;\n  }\n\n  function render(){\n    const N = parseInt(Nin.value,10);\n    Nv.textContent = `N = ${N}`;\n    const P = truncatedProduct(N);\n    svg.innerHTML = '';\n    const W = 620, H = 240, pad = {l:50,r:14,t:24,b:36};\n    const maxV = Math.max(1, ...Ptrue.slice(0,D+1));\n    const scale = v => Math.log(1+v)/Math.log(1+maxV);\n    const cw = (W - pad.l - pad.r)/(D+1);\n\n    svg.appendChild(SVG('line',{x1:pad.l,y1:H-pad.b,x2:W-pad.r,y2:H-pad.b,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:H-pad.b,stroke:'var(--line)'}));\n\n    for(let m=0;m<=D;m++){\n      const a = P[m], b = Ptrue[m];\n      const x = pad.l + m*cw;\n      const ha = a>0 ? scale(a)*(H-pad.t-pad.b) : 0;\n      const hb = b>0 ? scale(b)*(H-pad.t-pad.b) : 0;\n      if(ha>0) svg.appendChild(SVG('rect',{x:x+1,y:H-pad.b-ha,width:Math.max(1,cw/2-1),height:ha,fill:'var(--blue)',opacity:0.85}));\n      if(hb>0) svg.appendChild(SVG('rect',{x:x+cw/2,y:H-pad.b-hb,width:Math.max(1,cw/2-1),height:hb,fill:'var(--yellow)',opacity:0.75}));\n      if(m%2===0){\n        const t = SVG('text',{x:x+cw/2,y:H-pad.b+14,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n        t.textContent = m; svg.appendChild(t);\n      }\n    }\n    // legend\n    svg.appendChild(SVG('rect',{x:W-pad.r-180,y:pad.t,width:10,height:10,fill:'var(--blue)'}));\n    const t1 = SVG('text',{x:W-pad.r-164,y:pad.t+9,'font-size':11,fill:'var(--ink)'}); t1.textContent='truncated product'; svg.appendChild(t1);\n    svg.appendChild(SVG('rect',{x:W-pad.r-180,y:pad.t+16,width:10,height:10,fill:'var(--yellow)'}));\n    const t2 = SVG('text',{x:W-pad.r-164,y:pad.t+25,'font-size':11,fill:'var(--ink)'}); t2.textContent='true p(m)'; svg.appendChild(t2);\n\n    const ax = SVG('text',{x:(W+pad.l-pad.r)/2, y:H-6, 'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    ax.textContent = 'exponent m (coefficient of q^m)';\n    svg.appendChild(ax);\n\n    // textual summary of first disagreement\n    const diffs = [];\n    for(let m=0;m<=D;m++) if(P[m]!==Ptrue[m]) diffs.push(m);\n    const rows = [];\n    rows.push(`truncated prod matches p(m) for m = 0, 1, ..., ${N}`);\n    if(diffs.length){\n      rows.push(`first disagreement at m = ${diffs[0]}:  truncated=${P[diffs[0]]}, true=${Ptrue[diffs[0]]}`);\n    } else {\n      rows.push('coefficients shown all agree (N ≥ D).');\n    }\n    rows.push('first few true values: ' + Ptrue.slice(0,11).map((v,i)=>`p(${i})=${v}`).join(', '));\n    out.textContent = rows.join('\\n');\n  }\n  Nin.addEventListener('input', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"euler-N\">truncation $N$</label>\n    <input type=\"range\" id=\"euler-N\" min=\"1\" max=\"14\" step=\"1\" value=\"6\">\n    <span id=\"euler-Nv\" class=\"readout\" style=\"min-width:80px;flex:0 0 auto\">N = 6</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "euler-svg",
-                "viewBox": "0 0 620 240",
-                "width": 620,
-                "height": 240
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"euler-out\" style=\"font-size:.85rem\"></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\">Blue bars: coefficients of the truncated product $\\prod_{n=1}^{N}\\tfrac{1}{1-q^n}$. Yellow bars: the true partition counts $p(m)$. The first $N{+}1$ coefficients coincide — truncating at $N$ corrupts only the coefficients of $q^{N+1}$ and higher, where \"parts $>N$\" start to matter.</div>"
-              }
-            ]
+            "widgetId": "w-pt-double",
+            "title": "Odd parts and different parts",
+            "hint": "choose join or cut, then tap a bar",
+            "figure": "double",
+            "controls": "<div class=\"row\" id=\"pd-m\" role=\"group\" aria-label=\"What a tap does\"><span class=\"small\">a tap will</span><button type=\"button\" data-v=\"j\">join equal parts</button><button type=\"button\" data-v=\"s\">cut a part into halves</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Euler 1748). There are as many partitions of $n$ into odd parts as partitions of $n$ into different parts.</div>\n<p><strong>First proof.</strong> Start with odd parts, and join equal parts as long as possible. Then all parts are different. In the other direction cut even parts as long as possible. Each way undoes the other one. If an odd part $a$ occurs $r$ times, we write $r$ as a sum of different powers of $2$, and this is possible in only one way. So we get the parts $a\\cdot2^i$ for the powers $2^i$ in this sum.</p>\n<p><strong>Second proof.</strong> For different parts we may take each part at most once, so the product is $\\prod(1+q^m)$. Now $1+q^m=\\frac{1-q^{2m}}{1-q^m}$. In the product all factors with even exponents cancel, and only the odd ones remain below the line:</p>\n<p style=\"text-align:center\">$\\displaystyle \\prod_{m\\ge1}(1+q^m)=\\prod_{m\\ge1}\\frac{1-q^{2m}}{1-q^m}=\\prod_{m\\text{ odd}}\\frac1{1-q^m}.\\qquad\\square$</p>\n<p>James Glaisher found in 1883 that this works for each number $k\\ge2$ in place of $2$. There are as many partitions in which no part occurs $k$ times or more as partitions in which no part is divisible by $k$.</p>"
         },
         {
           "type": "raw",
@@ -139,19 +116,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-euler"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -160,41 +129,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"pent\">\n<h2>3. Euler's pentagonal number theorem</h2>\n<p>Here is the surprise of surprises. Invert Euler's product — the series with $p(n)$ coefficients becomes $\\prod(1-q^n)$, a product of signs and differences. Expanding this you might expect coefficients growing like $p(n)$ in magnitude with chaotic signs. Instead, the expansion is <em>almost entirely zero</em>:\n$$\\prod_{n=1}^{\\infty} (1 - q^n) \\;=\\; 1 - q - q^2 + q^5 + q^7 - q^{12} - q^{15} + q^{22} + q^{26} - \\cdots$$\nOnly a sparse set of exponents survive, and each has coefficient $\\pm 1$. The exponents are the <strong>generalized pentagonal numbers</strong>\n$$g_k \\;=\\; \\frac{k(3k-1)}{2}, \\qquad k = 1,\\ -1,\\ 2,\\ -2,\\ 3,\\ -3,\\ \\ldots$$\nyielding $1,\\ 2,\\ 5,\\ 7,\\ 12,\\ 15,\\ 22,\\ 26,\\ 35,\\ 40,\\ldots$ and the identity\n$$\\boxed{\\;\\prod_{n \\ge 1}(1-q^n) \\;=\\; \\sum_{k \\in \\mathbb{Z}} (-1)^k\\, q^{k(3k-1)/2}.\\;}$$\nThis is <strong>Euler's pentagonal number theorem</strong>, proved by Euler after a decade of numerical experiments.</p>\n\n<h3>Why \"pentagonal\"?</h3>\n<p>The ordinary pentagonal numbers $1,5,12,22,35,\\ldots$ count dots in successive nested pentagons. The formula $P_k = k(3k-1)/2$ gives $k=1,2,3,\\ldots \\to 1,5,12,22,\\ldots$. Plugging negative $k$ yields $2,7,15,26,\\ldots$ — the \"generalized\" pentagonals that fill in between. Franklin's famous bijective proof (1881) exhibits a signed involution on partitions into distinct parts whose fixed points correspond exactly to these pentagonal exponents.</p>\n\n<h3>The Euler recurrence for $p(n)$</h3>\n<p>Multiplying $\\sum p(n)q^n$ by $\\prod(1-q^n) = \\sum_k(-1)^k q^{g_k}$ must give $1$ (that is the very point of the reciprocal). Matching coefficients of $q^n$ for $n \\ge 1$:\n$$0 \\;=\\; p(n) - p(n-1) - p(n-2) + p(n-5) + p(n-7) - p(n-12) - p(n-15) + \\cdots$$\nSolving for $p(n)$:\n$$p(n) \\;=\\; \\sum_{k\\ge 1} (-1)^{k+1}\\,\\bigl[\\,p(n - g_k) + p(n - g_{-k})\\,\\bigr], \\qquad p(0)=1,\\ p(m)=0\\text{ for }m<0.$$\nOnly $O(\\sqrt{n})$ pentagonal numbers fit below $n$, so computing $p(n)$ takes $O(\\sqrt{n})$ additions given the earlier values. Tabulating $p(1),\\ldots,p(N)$ is $O(N^{3/2})$. This recurrence is how computer algebra systems actually evaluate $p(n)$ for large $n$.</p>\n\n"
+          "html": "<section id=\"pent\">\n<h2>3. The surprise in the other product</h2>\n<p>What do we get if we multiply out the product below the line, without the fraction?</p>\n<p style=\"text-align:center\">$\\displaystyle \\prod_{m\\ge1}(1-q^m)=1-q-q^2+q^5+q^7-q^{12}-q^{15}+q^{22}+q^{26}-\\cdots$</p>\n<p>Nearly everything cancels. Why? The coefficient of $q^n$ counts the partitions of $n$ into different parts, with the sign $+$ for an even number of parts and $-$ for an odd number. We would like to pair each even partition with an odd one.</p>\n<p>Fabian Franklin found such a pairing in 1881. Look at the last row, and at the <strong>slope</strong>: the boxes at the right end that go down like stairs, beginning with the first row.</p>\n<ul>\n<li>If the last row is not longer than the slope, put its boxes at the ends of the first rows, one box in each.</li>\n<li>If the last row is longer than the slope, take the slope away and make a new last row of it.</li>\n</ul>\n<p>The number of rows changes by one. And if we move twice, we are back.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "partition-planes",
           "params": {
-            "widgetId": "w-pent",
-            "title": "Pentagonal recurrence engine",
-            "hint": "drag $N$ to compute the full table $p(0),\\ldots,p(N)$",
-            "svgId": "pent-svg",
-            "viewBox": "0 0 620 240",
-            "sectionComment": "======================== widget 3: pentagonal recurrence =========================",
-            "bodyScript": "  const svg = $('#pent-svg'), Nin = $('#pent-N'), Nv = $('#pent-Nv'), out = $('#pent-out');\n\n  // Generate generalized pentagonal numbers and their signs\n  // Sequence: g_1=1 (k=1), g_{-1}=2 (k=-1), g_2=5 (k=2), g_{-2}=7, ...\n  // Sign = (-1)^{k+1} for k=1, -1 meaning same sign as k=1's group; actually:\n  // recurrence: p(n) = sum over k=1,2,... of (-1)^{k+1} [p(n-g_k) + p(n-g_{-k})]\n  // where g_k = k(3k-1)/2, g_{-k} = k(3k+1)/2.\n  function pentList(maxN){\n    const out = [];\n    for(let k=1; k*(3*k-1)/2 <= maxN; k++){\n      const s = (k%2===1) ? +1 : -1;\n      out.push([k*(3*k-1)/2, s]);\n      if(k*(3*k+1)/2 <= maxN) out.push([k*(3*k+1)/2, s]);\n    }\n    return out;\n  }\n\n  function computeP(N){\n    const P = new Array(N+1).fill(0);\n    P[0] = 1;\n    const pent = pentList(N);\n    for(let n=1;n<=N;n++){\n      let s = 0;\n      for(const [g,sign] of pent){\n        if(g>n) break;\n        s += sign * P[n-g];\n      }\n      P[n] = s;\n    }\n    return { P, pent };\n  }\n\n  function render(){\n    const N = parseInt(Nin.value,10);\n    Nv.textContent = `N = ${N}`;\n    const { P, pent } = computeP(N);\n    svg.innerHTML = '';\n    const W=620, H=240, pad={l:50,r:14,t:22,b:36};\n    const maxV = Math.max(1, ...P);\n    const scale = v => v>0 ? Math.log(1+v)/Math.log(1+maxV) : 0;\n    const cw = (W-pad.l-pad.r)/(N+1);\n    svg.appendChild(SVG('line',{x1:pad.l,y1:H-pad.b,x2:W-pad.r,y2:H-pad.b,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:H-pad.b,stroke:'var(--line)'}));\n    for(let n=0;n<=N;n++){\n      const v = P[n], x = pad.l + n*cw;\n      const h = scale(v)*(H-pad.t-pad.b);\n      if(h>0){\n        svg.appendChild(SVG('rect',{x:x+1,y:H-pad.b-h,width:Math.max(1,cw-2),height:h,\n          fill:'var(--green)',opacity:0.85}));\n      }\n      if(n%5===0){\n        const t = SVG('text',{x:x+cw/2,y:H-pad.b+14,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n        t.textContent = n; svg.appendChild(t);\n      }\n    }\n    const ax = SVG('text',{x:(W+pad.l-pad.r)/2, y:H-6, 'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    ax.textContent = 'n  (log bar height ∝ p(n))';\n    svg.appendChild(ax);\n    const tt = SVG('text',{x:W-pad.r, y:pad.t+4, 'text-anchor':'end','font-size':11, fill:'var(--blue)','font-style':'italic'});\n    tt.textContent = `p(${N}) = ${P[N].toLocaleString()}`;\n    svg.appendChild(tt);\n\n    // readout: trace the recurrence for n=N\n    const used = [];\n    let acc = 0;\n    for(const [g,sign] of pent){\n      if(g>N) break;\n      const contribution = sign * P[N-g];\n      used.push(`  ${sign>0?'+':'-'} p(${N-g}) = ${sign>0?'+':'-'}${P[N-g]}`);\n      acc += contribution;\n    }\n    const rows = [];\n    rows.push(`p(${N}) via pentagonal recurrence:`);\n    rows.push(used.join('\\n'));\n    rows.push(`  = ${acc} = p(${N})  ✓`);\n    rows.push('');\n    rows.push('pentagonal numbers used: ' + pent.map(([g,s])=> (s>0?'+':'-')+g).slice(0, Math.min(10,pent.length)).join(', ') + (pent.length>10?', …':''));\n    out.textContent = rows.join('\\n');\n  }\n  Nin.addEventListener('input', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"pent-N\">$N$</label>\n    <input type=\"range\" id=\"pent-N\" min=\"5\" max=\"60\" step=\"1\" value=\"20\">\n    <span id=\"pent-Nv\" class=\"readout\" style=\"min-width:110px;flex:0 0 auto\">N = 20</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "pent-svg",
-                "viewBox": "0 0 620 240",
-                "width": 620,
-                "height": 240
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"pent-out\" style=\"font-size:.85rem\"></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\">The bar plot shows the values on a log scale to accommodate the rapid growth. The readout traces one step of the recurrence so you can watch the pentagonal shifts in action.</div>"
-              }
-            ]
+            "widgetId": "w-pt-move",
+            "title": "Which diagrams stay alone?",
+            "hint": "build a diagram with different rows, then move",
+            "figure": "move",
+            "controls": "<div class=\"row\" id=\"pf-m\" role=\"group\" aria-label=\"Franklin's move\"><button type=\"button\" data-v=\"m\">move the boxes</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The move fails only if the slope reaches the last row and they have a box in common, and if also the last row has as many boxes as the slope, or one more. If there are $k$ rows, their lengths are then</p>\n<ul>\n<li>$k,k+1,\\dots,2k-1$ with the sum $\\frac{k(3k-1)}2$, or</li>\n<li>$k+1,k+2,\\dots,2k$ with the sum $\\frac{k(3k+1)}2$.</li>\n</ul>\n<p>These are the numbers $1,2,5,7,12,15,22,26,\\dots$ For all other $n$ everything cancels.</p>\n<div class=\"ok\"><strong>Theorem</strong> (Euler’s pentagonal number theorem).</div>\n<p style=\"text-align:center\">$\\displaystyle \\prod_{m\\ge1}(1-q^m)=1+\\sum_{k\\ge1}(-1)^k\\left(q^{k(3k-1)/2}+q^{k(3k+1)/2}\\right).$</p>\n<p>The name comes from the numbers $1,5,12,22,\\dots$, which count points in growing pentagons.</p>\n<h3>A fast way to calculate $p(n)$</h3>\n<p>The two products of this page multiply to $1$. So for $n\\ge1$ the coefficient of $q^n$ in the product of the two series is $0$. This gives a rule:</p>\n<p style=\"text-align:center\">$\\displaystyle p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+p(n-12)+p(n-15)-\\cdots$</p>\n<p>We stop when the numbers in the brackets become negative. For example $p(6)=p(5)+p(4)-p(1)=7+5-1=11$. For $p(100)$ one needs only $16$ terms, once the smaller values are known. Percy MacMahon calculated all values up to $p(200)=3{,}972{,}999{,}029{,}388$ by hand in this way.</p>"
         },
         {
           "type": "raw",
@@ -215,19 +173,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-pent"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -236,57 +186,37 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"jtp\">\n<h2>4. The Jacobi triple product</h2>\n<p>Euler's identity sits inside a two-variable master identity — the <strong>Jacobi triple product</strong>:\n$$\\sum_{n \\in \\mathbb{Z}} z^n\\, q^{n^2} \\;=\\; \\prod_{n=1}^{\\infty} \\bigl(1 - q^{2n}\\bigr)\\bigl(1 + z\\, q^{2n-1}\\bigr)\\bigl(1 + z^{-1}\\, q^{2n-1}\\bigr).$$\nThis converts a bilateral sum over the integers into a product of three infinite factors. See <a href=\"./theta-functions.html\">theta functions</a> for the analytic side of this identity — both sides are $q$-expansions of the Jacobi theta function $\\vartheta(z,\\tau)$, and the equality says that one function has two completely different closed forms.</p>\n\n<h3>Specializations — where pentagonal numbers hide</h3>\n<p>Substituting $z = -q^{1/2}$ and replacing $q^2 \\mapsto q^3$ (equivalently, sending $q \\mapsto q^{3/2}$ on the sum side):\n$$\\prod_{n \\ge 1}(1 - q^n) \\;=\\; \\sum_{n \\in \\mathbb{Z}} (-1)^n\\, q^{n(3n-1)/2}.$$\nThat is Euler's pentagonal number theorem falling out of the triple product as one specialization. The other famous specialization, $z = -1$, gives\n$$\\prod_{n \\ge 1}(1 - q^{2n})(1 - q^{2n-1})^2 \\;=\\; \\sum_{n \\in \\mathbb{Z}} (-1)^n\\, q^{n^2},$$\na sister identity used in the proof of <strong>Jacobi's two-square theorem</strong> $r_2(n) = 4(d_1(n) - d_3(n))$.</p>\n\n<div class=\"note\"><strong>Why a product equals a sum.</strong> Both sides are holomorphic in $(q,z)$ on $|q|<1$, $z\\ne 0$, and both satisfy the same first-order functional equation $F(z q^2) = z^{-1} q^{-1} F(z)$. A normalization pins down the constant. Combinatorially, one sees a sign-reversing involution on partitions into distinct parts whose fixed points correspond to pentagonal exponents — Franklin's 1881 bijection is the combinatorial soul of the analytic identity.</div>\n\n"
+          "html": "<section id=\"jtp\">\n<h2>4. A product with two variables</h2>\n<p>There is a similar formula with a second variable $z$. It contains Euler’s theorem and much more. We begin with a game. Choose some of the odd numbers $1,3,5,\\dots$ above, and some below. We look at two things: the <strong>difference</strong> between how many you chose above and how many below, and the <strong>sum</strong> of all chosen numbers.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "partition-planes",
           "params": {
-            "widgetId": "w-jtp",
-            "title": "Triple product at $z = -q$, recovering Euler",
-            "hint": "two parallel expansions stay in lockstep",
-            "svgId": "jtp-svg",
-            "viewBox": "0 0 620 240",
-            "sectionComment": "============================== widget 4: triple product ==========================",
-            "bodyScript": "  const svg = $('#jtp-svg'), Nin = $('#jtp-N'), Nv = $('#jtp-Nv'), out = $('#jtp-out');\n  const D = 30;\n  function zeros(){ return new Array(D+1).fill(0); }\n  function mul(A,B){\n    const C = zeros();\n    for(let i=0;i<=D;i++){\n      if(!A[i]) continue;\n      for(let j=0;i+j<=D;j++){\n        if(!B[j]) continue;\n        C[i+j] += A[i]*B[j];\n      }\n    }\n    return C;\n  }\n  function pentSum(N){\n    const S = zeros();\n    for(let k=-N;k<=N;k++){\n      const g = k*(3*k-1)/2;\n      if(g>=0 && g<=D) S[g] += (k%2===0)?1:-1;\n    }\n    return S;\n  }\n  function eulerProduct(N){\n    let P = zeros(); P[0] = 1;\n    for(let n=1;n<=N;n++){\n      const q = zeros(); q[0] = 1;\n      if(n<=D) q[n] = -1;\n      P = mul(P, q);\n    }\n    return P;\n  }\n  function render(){\n    const N = parseInt(Nin.value,10);\n    Nv.textContent = `N = ${N}`;\n    const S = pentSum(N), P = eulerProduct(N);\n    svg.innerHTML = '';\n    const W=620,H=240,pad={l:40,r:12,t:22,b:36};\n    const cw = (W-pad.l-pad.r)/(D+1);\n    const allV = [...S, ...P].map(Math.abs);\n    const maxV = Math.max(1, ...allV);\n    svg.appendChild(SVG('line',{x1:pad.l,y1:H-pad.b,x2:W-pad.r,y2:H-pad.b,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:H-pad.b,stroke:'var(--line)'}));\n    for(let m=0;m<=D;m++){\n      const a = S[m], b = P[m];\n      const x = pad.l + m*cw;\n      const midY = H - pad.b;\n      const ha = Math.abs(a)/maxV * (H-pad.t-pad.b);\n      const hb = Math.abs(b)/maxV * (H-pad.t-pad.b);\n      if(a!==0){\n        const top = a>0 ? midY-ha : midY;\n        svg.appendChild(SVG('rect',{x:x+1,y:top,width:Math.max(1,cw/2-1),height:ha,\n          fill: a>0?'var(--blue)':'var(--pink)', opacity:0.85}));\n      }\n      if(b!==0){\n        const top = b>0 ? midY-hb : midY;\n        svg.appendChild(SVG('rect',{x:x+cw/2,y:top,width:Math.max(1,cw/2-1),height:hb,\n          fill: b>0?'var(--yellow)':'var(--pink)', opacity:0.85}));\n      }\n      if(m%5===0){\n        const t = SVG('text',{x:x+cw/2,y:H-pad.b+14,'text-anchor':'middle','font-size':10,fill:'var(--mute)',class:'halo'});\n        t.textContent = m; svg.appendChild(t);\n      }\n    }\n    svg.appendChild(SVG('rect',{x:W-pad.r-180,y:pad.t,width:10,height:10,fill:'var(--blue)'}));\n    const t1 = SVG('text',{x:W-pad.r-164,y:pad.t+9,'font-size':11,fill:'var(--ink)'}); t1.textContent='pentagonal sum'; svg.appendChild(t1);\n    svg.appendChild(SVG('rect',{x:W-pad.r-180,y:pad.t+16,width:10,height:10,fill:'var(--yellow)'}));\n    const t2 = SVG('text',{x:W-pad.r-164,y:pad.t+25,'font-size':11,fill:'var(--ink)'}); t2.textContent='Euler product'; svg.appendChild(t2);\n\n    const rows = [];\n    rows.push(`first coefficients (sum | product):`);\n    for(let m=0;m<=Math.min(15,D);m++){\n      rows.push(`  [q^${String(m).padStart(2,' ')}]  ${String(S[m]).padStart(3,' ')}  |  ${String(P[m]).padStart(3,' ')}${S[m]===P[m]?' ✓':' ≠'}`);\n    }\n    out.textContent = rows.join('\\n');\n  }\n  Nin.addEventListener('input', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"jtp-N\">truncation $N$</label>\n    <input type=\"range\" id=\"jtp-N\" min=\"3\" max=\"20\" step=\"1\" value=\"10\">\n    <span id=\"jtp-Nv\" class=\"readout\" style=\"min-width:80px;flex:0 0 auto\">N = 10</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "jtp-svg",
-                "viewBox": "0 0 620 240",
-                "width": 620,
-                "height": 240
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"jtp-out\" style=\"font-size:.85rem\"></div>"
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"small\">Blue: sum side $\\sum_{|k|\\le N} (-1)^k q^{k(3k-1)/2}$. Yellow: product side $\\prod_{n=1}^N (1-q^n)$. Both converge coefficient-by-coefficient; disagreement at $q^m$ arises only when $m$ is beyond the truncation window.</div>"
-              }
-            ]
+            "widgetId": "w-pt-sides",
+            "title": "Above and below",
+            "hint": "tap the numbers",
+            "figure": "sides"
           }
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-jtp"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<p>To count all choices we give the factor $z\\,q^m$ to the number $m$ above and $z^{-1}q^m$ to the number $m$ below. The choices with the difference $c$ and the sum $s$ then give the term $z^cq^s$ in the product</p>\n<p style=\"text-align:center\">$\\displaystyle \\prod_{m\\text{ odd}}(1+z\\,q^{m})(1+z^{-1}q^{m}).$</p>\n<p>How many choices have the difference $c$? The smallest sum is $c^2$, since $1+3+\\dots+(2c-1)=c^2$. All other sums are $c^2+2n$, and there are exactly $p(n)$ choices for each $n$. For $c=0$ we can see this in the diagram of a partition of $n$. Its diagonal cuts each row and each column that it meets:</p>\n<ul>\n<li>if there are $a$ boxes to the right of a box on the diagonal, choose $2a+1$ above,</li>\n<li>if there are $b$ boxes below it, choose $2b+1$ below.</li>\n</ul>\n<p>Together the numbers $a+b+1$ add up to $n$, so the sum of the chosen numbers is $2n$. For other $c$ one shifts everything by $c$ places. So the product above is $\\sum_c z^cq^{c^2}$ times $\\sum_np(n)q^{2n}$. We bring the last series to the other side, and Euler’s product gives:</p>\n<div class=\"ok\"><strong>Theorem</strong> (Carl Gustav Jacobi 1829, the triple product).</div>\n<p style=\"text-align:center\">$\\displaystyle \\prod_{m\\ge1}(1-q^{2m})(1+z\\,q^{2m-1})(1+z^{-1}q^{2m-1})=\\sum_{c=-\\infty}^{\\infty}z^c\\,q^{c^2}.$</p>\n<p>If we replace $q$ by $q^{3/2}$ and put $z=-q^{1/2}$, the three factors become all the $1-q^m$, and we get the pentagonal number theorem again. For $z=1$ the right side is the <a href=\"./theta-functions.html\">theta function</a> that counts sums of squares. Jacobi also derived a formula for the third power of Euler’s product, which we need now:</p>\n<p style=\"text-align:center\">$\\displaystyle \\prod_{m\\ge1}(1-q^m)^3=\\sum_{j\\ge0}(-1)^j(2j+1)\\,q^{j(j+1)/2}=1-3q+5q^3-7q^6+\\cdots$</p>"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -295,37 +225,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"ram\">\n<h2>5. Ramanujan's congruences</h2>\n<p>Look again at the table:\n$$p(4)=5,\\ p(9)=30,\\ p(14)=135,\\ p(19)=490,\\ p(24)=1575,\\ p(29)=4565,\\ \\ldots$$\nEvery single value is divisible by $5$. The indices are $4,9,14,19,24,29$ — the arithmetic progression $5n+4$. Ramanujan noticed this in 1919 and proved:\n$$\\boxed{\\;p(5n+4)\\equiv 0 \\pmod 5,\\quad p(7n+5)\\equiv 0 \\pmod 7,\\quad p(11n+6)\\equiv 0 \\pmod{11}\\;}$$\nfor all $n \\ge 0$. Three primes, three arithmetic progressions, three clean divisibility statements. He wrote: \"<em>It appears that there are no equally simple properties for any moduli involving primes other than these three.</em>\" That intuition was spectacular; the next such congruence occurs only for prime power moduli like $p(25n+24)\\equiv 0\\pmod{25}$ and $p(49n+47)\\equiv 0\\pmod{49}$.</p>\n\n<h3>Why $5$, $7$, and $11$?</h3>\n<p>The deep reason is modular. Each congruence can be rephrased as a statement about the $q$-expansion of $\\eta(\\tau)^{-1}$ at a particular cusp of $\\Gamma_0(N)$ for $N = 5, 7, 11$. Ramanujan's own proof for mod $5$ went through the identity\n$$\\sum_{n\\ge 0} p(5n+4)\\, q^n \\;=\\; 5\\, \\frac{\\prod_{n\\ge 1}(1-q^{5n})^5}{\\prod_{n\\ge 1}(1-q^n)^6},$$\nwhich makes the factor of $5$ explicit. The deeper explanation — why no other prime $\\ell$ admits a congruence $p(\\ell n + a) \\equiv 0 \\pmod\\ell$ for an entire progression — is part of the theory of <strong>mock modular forms</strong> and Ramanujan's famous letter from the sanatorium to Hardy about the mock theta functions.</p>\n\n<div class=\"note\"><strong>Ono's theorem.</strong> In 2000 Ken Ono proved that for <em>every</em> prime $\\ell \\ge 5$ and every $k \\ge 1$, there exist infinitely many arithmetic progressions $An + B$ with $p(An + B) \\equiv 0 \\pmod{\\ell^k}$. The simple progressions $5n{+}4,\\ 7n{+}5,\\ 11n{+}6$ are just the beginning — partition congruences are everywhere, but only for those three primes can one be written down with a one-digit modulus.</div>\n\n"
+          "html": "<section id=\"ram\">\n<h2>5. What Ramanujan saw in a table</h2>\n<p>MacMahon’s table was printed in blocks of five numbers. Srinivasa Ramanujan looked at it and saw something. In the figure the numbers $p(0),p(1),p(2),\\dots$ are written in rows. Not the numbers themselves are shown, but their remainders after division by $5$, $7$, $11$ or $13$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "partition-planes",
           "params": {
-            "widgetId": "w-ram",
-            "title": "Ramanujan congruence checker",
-            "hint": "pick $n$; watch the three residues",
-            "svgId": "ram-svg",
-            "viewBox": "0 0 620 200",
-            "sectionComment": "============================== widget 5: Ramanujan check =========================",
-            "bodyScript": "  const svg = $('#ram-svg'), input = $('#ram-n'), out = $('#ram-out');\n  // table of p(n) up to 80 using pentagonal recurrence\n  function buildTable(N){\n    const P = new Array(N+1).fill(0); P[0] = 1;\n    const pent = [];\n    for(let k=1; k*(3*k-1)/2 <= N; k++){\n      const s = (k%2===1) ? +1 : -1;\n      pent.push([k*(3*k-1)/2, s]);\n      if(k*(3*k+1)/2 <= N) pent.push([k*(3*k+1)/2, s]);\n    }\n    for(let n=1;n<=N;n++){\n      let s = 0;\n      for(const [g,sign] of pent){\n        if(g>n) break;\n        s += sign * P[n-g];\n      }\n      P[n] = s;\n    }\n    return P;\n  }\n  const Ptable = buildTable(80);\n\n  function render(){\n    let n = parseInt(input.value, 10);\n    if(!Number.isFinite(n)) n = 0;\n    n = Math.max(0, Math.min(80, n));\n    input.value = n;\n\n    const pn = Ptable[n];\n    const mods = [\n      { mod:5,  r:4, name:'5n+4' },\n      { mod:7,  r:5, name:'7n+5' },\n      { mod:11, r:6, name:'11n+6' }\n    ];\n\n    svg.innerHTML = '';\n    const W=620,H=200;\n    const labelRow = 36;\n    // Three badges\n    for(let i=0;i<mods.length;i++){\n      const { mod, r, name } = mods[i];\n      const res = ((pn % mod) + mod) % mod;\n      const inProg = (n % mod) === r;\n      const predicted = inProg ? 0 : null;\n      const passes = inProg && res === 0;\n\n      const cx = 120 + i*180;\n      const cy = 85;\n      let color = 'var(--mute)';\n      if(inProg){\n        color = res === 0 ? 'var(--green)' : 'var(--pink)';\n      } else {\n        color = 'var(--cyan)';\n      }\n      svg.appendChild(SVG('rect',{x:cx-80,y:cy-44,width:160,height:88,rx:8,\n        fill:'var(--panel2)',stroke:color,'stroke-width':2}));\n      const t1 = SVG('text',{x:cx,y:cy-24,'text-anchor':'middle','font-size':13,fill:'var(--ink)','font-weight':600});\n      t1.textContent = `mod ${mod}`; svg.appendChild(t1);\n      const t2 = SVG('text',{x:cx,y:cy-4,'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n      t2.textContent = `p(${n}) = ${pn.toLocaleString()}`; svg.appendChild(t2);\n      const t3 = SVG('text',{x:cx,y:cy+14,'text-anchor':'middle','font-size':14,fill:color,'font-weight':600});\n      t3.textContent = `≡ ${res} (mod ${mod})`; svg.appendChild(t3);\n      const t4 = SVG('text',{x:cx,y:cy+34,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      if(inProg){\n        t4.textContent = passes ? `✓ ${name} form: matches` : `✗ ${name}: expected 0!`;\n      } else {\n        t4.textContent = `n not in ${name}`;\n      }\n      svg.appendChild(t4);\n    }\n    // small note\n    const note = SVG('text',{x:W/2,y:H-14,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    note.textContent = `n = ${n}.  ramanujan's congruences hold iff n ∈ {5k+4, 7k+5, 11k+6} in the corresponding column.`;\n    svg.appendChild(note);\n\n    // readout\n    const rows = [];\n    rows.push(`n = ${n},  p(n) = ${pn.toLocaleString()}`);\n    for(const { mod, r, name } of mods){\n      const inProg = (n % mod) === r;\n      const res = ((pn % mod) + mod) % mod;\n      rows.push(`  p(n) mod ${mod} = ${res}  ${inProg? (res===0?`   ← n=${n} is of form ${name}, divisible ✓` : `   ← n of form ${name}, expected 0, got ${res} (CHECK)`): ''}`);\n    }\n    out.textContent = rows.join('\\n');\n  }\n  input.addEventListener('input', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"ram-n\">$n$</label>\n    <input type=\"number\" id=\"ram-n\" min=\"0\" max=\"80\" step=\"1\" value=\"14\">\n    <span class=\"small\">try $4, 9, 14, 19$ (mod 5); $5, 12, 19, 26$ (mod 7); $6, 17, 28$ (mod 11)</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "ram-svg",
-                "viewBox": "0 0 620 200",
-                "width": 620,
-                "height": 200
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"ram-out\" style=\"font-size:.88rem\"></div>"
-              }
-            ]
+            "widgetId": "w-pt-rows",
+            "title": "Look for a green column",
+            "hint": "choose the divisor, then tap a column",
+            "figure": "rows",
+            "controls": "<div class=\"row\" id=\"pr-m\" role=\"group\" aria-label=\"The divisor\"><span class=\"small\">divide by</span><button type=\"button\" data-v=\"5\">5</button><button type=\"button\" data-v=\"7\">7</button><button type=\"button\" data-v=\"11\">11</button><button type=\"button\" data-v=\"13\">13</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Ramanujan 1919). For all $n\\ge0$ the number $p(5n+4)$ is divisible by $5$, and $p(7n+5)$ by $7$. Also $p(11n+6)$ is always divisible by $11$.</div>\n<p><strong>Proof for $5$.</strong> Let $E(q)=\\prod(1-q^m)$. We count modulo $5$, that is, we only look at remainders after division by $5$. The binomial coefficients $5,10,10,5$ are divisible by $5$, so $(1-q^m)^5\\equiv1-q^{5m}$, and $E(q)^5\\equiv E(q^5)$. Hence</p>\n<p style=\"text-align:center\">$\\displaystyle \\sum p(n)q^n=\\frac1{E(q)}=\\frac{E(q)^4}{E(q)^5}\\equiv\\frac{E(q)^4}{E(q^5)}.$</p>\n<p>Below the line only powers of $q^5$ occur. So it is enough to show: in $E(q)^4$ the coefficients of $q^4,q^9,q^{14},\\dots$ are divisible by $5$.</p>\n<p>Write $E^4=E\\cdot E^3$ and use the theorem of section 3 and Jacobi’s formula. We get a sum of terms $\\pm(2j+1)\\,q^s$ with</p>\n<p style=\"text-align:center\">$\\displaystyle s=\\frac{k(3k+1)}2+\\frac{j(j+1)}2,\\qquad 2(k+1)^2+(2j+1)^2=8(s+1)-10k^2-5.$</p>\n<p>Here $k$ runs through all integers. If $s$ has the remainder $4$, then the right side is divisible by $5$. But squares have only the remainders $0,1,4$. So $2(k+1)^2$ has the remainder $0$, $2$ or $3$, and the sum of the two can be $0$ only if both are $0$. Then $2j+1$ is divisible by $5$, and this is the coefficient. $\\square$</p>\n<p>For $7$ there is a similar proof with $E^6=(E^3)^2$. For $11$ it is harder. Ramanujan also found that $p(25n+24)$ is always divisible by $25$ and $p(49n+47)$ by $49$.</p>\n<h3>Are there others?</h3>\n<p>Ramanujan guessed that no other prime number has a property as simple as these three. Scott Ahlgren and Matthew Boylan proved this in 2003. If $\\ell$ is a prime number and all $p(\\ell n+b)$ are divisible by $\\ell$, then $\\ell$ is $5$, $7$ or $11$.</p>\n<p>But there are more complicated ones for other primes. Ken Ono proved in 2000 that for each prime number $\\ell\\ge5$ there are infinitely many progressions $An+B$ with $p(An+B)$ divisible by $\\ell$ for all $n$. The numbers can be large. For $13$ an example of A. O. L. Atkin is $p(17303\\,n+237)$. The proofs use <a href=\"./modular-forms.html\">modular forms</a>.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "ramanujan-congruences",
+          "html": "<div class=\"quiz\" data-concept=\"ramanujan-congruences\"></div>"
         },
         {
           "type": "raw",
@@ -337,28 +269,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "ramanujan-congruences",
-          "html": "<div class=\"quiz\" data-concept=\"ramanujan-congruences\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-ram"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -367,37 +282,39 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"eta\">\n<h2>6. The Dedekind eta function</h2>\n<p>All of this lives upstairs on the upper half-plane. Set $q = e^{2\\pi i \\tau}$ and define the <strong>Dedekind eta function</strong>\n$$\\eta(\\tau) \\;=\\; q^{1/24}\\, \\prod_{n \\ge 1}\\bigl(1 - q^n\\bigr), \\qquad \\tau \\in \\mathcal{H}.$$\nThe factor $q^{1/24}$ is not cosmetic. Without it, $\\prod(1-q^n)$ is a power series with no transformation law. With it, $\\eta$ becomes a holomorphic function on $\\mathcal{H}$ satisfying\n$$\\eta(\\tau + 1) \\;=\\; e^{\\pi i / 12}\\, \\eta(\\tau), \\qquad \\eta\\bigl(-1/\\tau\\bigr) \\;=\\; \\sqrt{-i\\tau}\\,\\eta(\\tau).$$\nThe first identity is a direct read-off of the $q^{1/24}$ prefactor; the second is equivalent, via the Jacobi triple product, to the Jacobi <a href=\"./theta-functions.html#trans\" data-auto-inline-link=\"1\" data-concept-id=\"theta-transformation-law\" data-blurb=\"$\\theta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\theta(\\tau)$. This is Poisson summation for a bell curve. It turns a sum that converges slowly into one that converges fast, and it makes $\\theta$ a modular form of weight $\\frac12$.\">theta transformation law</a>. Together they make $\\eta$ a modular form of weight $\\tfrac 12$ with a multiplier system — see <a href=\"./modular-forms.html\">modular forms</a> for the framework and <a href=\"./theta-functions.html\">theta functions</a> for the companion object.</p>\n\n<h3>Partition generating function as $1/\\eta$</h3>\n<p>The identity we proved in §2 can now be rewritten modularly:\n$$\\sum_{n \\ge 0} p(n) q^n \\;=\\; \\prod_{n \\ge 1}\\frac{1}{1 - q^n} \\;=\\; \\frac{q^{1/24}}{\\eta(\\tau)}.$$\nThe partition generating function is essentially $\\eta(\\tau)^{-1}$. The modular transformation of $\\eta$ therefore induces one for the partition generating function — and this is how Rademacher in 1937 obtained his exact infinite-series formula\n$$p(n) \\;=\\; \\frac{1}{\\pi\\sqrt{2}} \\sum_{k=1}^{\\infty} \\sqrt{k}\\, A_k(n) \\frac{d}{dn}\\! \\left[\\frac{\\sinh\\!\\bigl(\\tfrac{\\pi}{k}\\sqrt{\\tfrac{2}{3}(n - \\tfrac{1}{24})}\\bigr)}{\\sqrt{n - \\tfrac{1}{24}}}\\right],$$\nwhere $A_k(n)$ is a certain Kloosterman sum. The leading $k=1$ term is the Hardy–Ramanujan asymptotic of §7.</p>\n\n<h3>The discriminant $\\Delta = \\eta^{24}$</h3>\n<p>Raising $\\eta$ to the $24$th power kills the multiplier phase $e^{\\pi i/12}$ (because $(e^{\\pi i/12})^{24} = e^{2\\pi i} = 1$) and gives a true modular form of weight $12$ on $\\mathrm{SL}_2(\\mathbb{Z})$:\n$$\\Delta(\\tau) \\;=\\; \\eta(\\tau)^{24} \\;=\\; q \\prod_{n \\ge 1}(1-q^n)^{24} \\;=\\; \\sum_{n \\ge 1} \\tau(n)\\, q^n,$$\nthe first nonzero cusp form of weight $12$. Its coefficients $\\tau(1), \\tau(2), \\tau(3), \\ldots = 1, -24, 252, \\ldots$ are Ramanujan's famous $\\tau$-function. The jump from partitions ($\\eta^{-1}$) to the discriminant ($\\eta^{24}$) is a $25$th-power of $\\eta$ in disguise — the whole story lives inside a single modular object.</p>\n\n"
+          "html": "<section id=\"eta\">\n<h2>6. A hidden symmetry</h2>\n<p>Until now $q$ was only a symbol. Now let $q=e^{2\\pi i\\tau}$, where $\\tau$ is a complex number with a positive imaginary part. Then $|q|\\lt1$, and Euler’s product has a value. With a small factor in front it is called the <strong>eta function</strong> of Richard Dedekind:</p>\n<p style=\"text-align:center\">$\\displaystyle \\eta(\\tau)=q^{1/24}\\prod_{m\\ge1}(1-q^m),\\qquad q=e^{2\\pi i\\tau}.$</p>\n<p>Why this strange factor? We look at $\\tau=it$ with $t\\gt0$, so that $q=e^{-2\\pi t}$ is a real number. The curve in the figure shows $\\sqrt[4]t\\;\\eta(it)$, with or without the factor $q^{1/24}$. The axis is drawn so that $t$ and $\\frac1t$ are equally far from the middle.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "button-stepper",
+          "slug": "partition-planes",
           "params": {
-            "widgetId": "w-eta",
-            "title": "$\\eta$ as the partition engine",
-            "hint": "compare $\\sum p(n) q^n$ with $q^{1/24}/\\eta(\\tau)$ coefficient-by-coefficient",
-            "svgId": "eta-svg",
-            "viewBox": "0 0 620 220",
-            "sectionComment": "============================== widget 6: 1/eta expansion =========================",
-            "bodyScript": "  const svg = $('#eta-svg'), Kin = $('#eta-K'), Kv = $('#eta-Kv'), out = $('#eta-out');\n  const D = 16;\n  const Ptrue = [1,1,2,3,5,7,11,15,22,30,42,56,77,101,135,176,231];\n  function zeros(){ return new Array(D+1).fill(0); }\n  function mul(A,B){\n    const C = zeros();\n    for(let i=0;i<=D;i++){\n      if(!A[i]) continue;\n      for(let j=0;i+j<=D;j++){\n        if(!B[j]) continue;\n        C[i+j] += A[i]*B[j];\n      }\n    }\n    return C;\n  }\n  function invOneMinus(n){\n    const p = zeros();\n    for(let k=0;k*n<=D;k++) p[k*n] = 1;\n    return p;\n  }\n  function truncRecip(K){\n    let P = zeros(); P[0] = 1;\n    for(let n=1;n<=K;n++) P = mul(P, invOneMinus(n));\n    return P;\n  }\n  function render(){\n    const K = parseInt(Kin.value,10);\n    Kv.textContent = `K = ${K}`;\n    const P = truncRecip(K);\n    svg.innerHTML='';\n    const W=620, H=220, pad={l:50,r:14,t:22,b:34};\n    const cw = (W-pad.l-pad.r)/(D+1);\n    const maxV = Math.max(1, ...Ptrue);\n    const scale = v => v>0 ? Math.log(1+v)/Math.log(1+maxV) : 0;\n    svg.appendChild(SVG('line',{x1:pad.l,y1:H-pad.b,x2:W-pad.r,y2:H-pad.b,stroke:'var(--line)'}));\n    svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:H-pad.b,stroke:'var(--line)'}));\n    for(let m=0;m<=D;m++){\n      const a = P[m], b = Ptrue[m]||0;\n      const x = pad.l + m*cw;\n      const ha = scale(a)*(H-pad.t-pad.b);\n      const hb = scale(b)*(H-pad.t-pad.b);\n      if(ha>0) svg.appendChild(SVG('rect',{x:x+1,y:H-pad.b-ha,width:Math.max(1,cw/2-1),height:ha,fill:'var(--violet)',opacity:0.85}));\n      if(hb>0) svg.appendChild(SVG('rect',{x:x+cw/2,y:H-pad.b-hb,width:Math.max(1,cw/2-1),height:hb,fill:'var(--yellow)',opacity:0.8}));\n      const t = SVG('text',{x:x+cw/2,y:H-pad.b+14,'text-anchor':'middle','font-size':10,fill:'var(--mute)'});\n      t.textContent = m; svg.appendChild(t);\n    }\n    svg.appendChild(SVG('rect',{x:W-pad.r-190,y:pad.t,width:10,height:10,fill:'var(--violet)'}));\n    const t1 = SVG('text',{x:W-pad.r-174,y:pad.t+9,'font-size':11,fill:'var(--ink)'}); t1.textContent='q^{1/24}/η  (truncated)'; svg.appendChild(t1);\n    svg.appendChild(SVG('rect',{x:W-pad.r-190,y:pad.t+16,width:10,height:10,fill:'var(--yellow)'}));\n    const t2 = SVG('text',{x:W-pad.r-174,y:pad.t+25,'font-size':11,fill:'var(--ink)'}); t2.textContent='true p(n)'; svg.appendChild(t2);\n\n    const rows = [];\n    rows.push(`coefficient of q^n in q^{1/24}/η(τ) vs. p(n):`);\n    for(let m=0;m<=Math.min(12,D);m++){\n      const ok = (P[m]===Ptrue[m]) ? '✓' : '(trunc)';\n      rows.push(`  n=${String(m).padStart(2,' ')}:  ${String(P[m]).padStart(5,' ')}  vs  p(n)=${String(Ptrue[m]).padStart(5,' ')}  ${ok}`);\n    }\n    out.textContent = rows.join('\\n');\n  }\n  Kin.addEventListener('input', render);\n  render();",
-            "layout": [
-              {
-                "kind": "raw",
-                "html": "<div class=\"row\">\n    <label for=\"eta-K\">product truncation $K$</label>\n    <input type=\"range\" id=\"eta-K\" min=\"4\" max=\"25\" step=\"1\" value=\"12\">\n    <span id=\"eta-Kv\" class=\"readout\" style=\"min-width:80px;flex:0 0 auto\">K = 12</span>\n  </div>"
-              },
-              {
-                "kind": "svg",
-                "id": "eta-svg",
-                "viewBox": "0 0 620 220",
-                "width": 620,
-                "height": 220
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"eta-out\" style=\"font-size:.85rem\"></div>"
-              }
-            ]
+            "widgetId": "w-pt-eta",
+            "title": "With and without the factor",
+            "hint": "choose, then move $t$",
+            "figure": "eta",
+            "controls": "<div class=\"row\" id=\"pe-m\" role=\"group\" aria-label=\"The factor\"><span class=\"small\">the factor</span><button type=\"button\" data-v=\"w\">with it</button><button type=\"button\" data-v=\"o\">without it</button></div><div class=\"row\"><label for=\"pe-t\">$t$</label><input id=\"pe-t\" type=\"range\" min=\"0\" max=\"12\" step=\"1\" value=\"4\" aria-label=\"The number t\"><span id=\"pe-t-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Dedekind 1877). For all $\\tau$ in the upper half-plane</div>\n<p style=\"text-align:center\">$\\displaystyle \\eta(\\tau+1)=e^{\\pi i/12}\\,\\eta(\\tau),\\qquad\\eta\\!\\left(-\\frac1\\tau\\right)=\\sqrt{\\frac\\tau i}\\;\\eta(\\tau).$</p>\n<p>The first formula is clear: $q$ does not change, and the factor $q^{1/24}$ gives $e^{2\\pi i/24}$. The second one is the symmetry of the figure. For $\\tau=it$ it says $\\eta(i/t)=\\sqrt t\\,\\eta(it)$. One can prove it with the pentagonal number theorem: it turns $\\eta$ into a sum like a <a href=\"./theta-functions.html#trans\">theta function</a>, and there Poisson’s summation formula helps.</p>\n<p>In the language of <a href=\"./modular-forms.html#forms\">modular forms</a>, $\\eta$ has the weight $\\frac12$, apart from the factors of absolute value $1$. They disappear in the $24$th power, since $(e^{\\pi i/12})^{24}=1$. The result is a modular form of weight $12$, the <strong>discriminant</strong>:</p>\n<p style=\"text-align:center\">$\\displaystyle \\Delta(\\tau)=\\eta(\\tau)^{24}=q\\prod_{m\\ge1}(1-q^m)^{24}=q-24q^2+252q^3-1472q^4+\\cdots$</p>\n<p>And the series of the partition numbers is $q^{1/24}/\\eta(\\tau)$. So it inherits a symmetry that nobody would expect from boxes in rows.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "quiz",
+          "concept": "dedekind-eta-modular",
+          "html": "<div class=\"quiz\" data-concept=\"dedekind-eta-modular\"></div>"
         },
         {
           "type": "raw",
@@ -417,28 +334,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
-        },
-        {
-          "type": "quiz",
-          "concept": "dedekind-eta-modular",
-          "html": "<div class=\"quiz\" data-concept=\"dedekind-eta-modular\"></div>"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-eta"
-        },
-        {
-          "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -447,49 +347,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"hr\">\n<h2>7. Hardy–Ramanujan asymptotics</h2>\n<p>How fast does $p(n)$ grow? In 1918 Hardy and Ramanujan proved the celebrated asymptotic\n$$\\boxed{\\;p(n) \\;\\sim\\; \\frac{1}{4n\\sqrt{3}}\\, \\exp\\!\\Bigl(\\pi\\sqrt{\\tfrac{2n}{3}}\\Bigr) \\qquad (n \\to \\infty).\\;}$$\nThe exponent $\\pi\\sqrt{2n/3}$ grows as $\\sqrt{n}$, so $p(n)$ is super-polynomial but sub-exponential. Numerically the formula is excellent almost immediately: at $n = 100$ the asymptotic gives $1.993\\times 10^8$ while $p(100) = 1.906\\times 10^8$, a $4\\%$ relative error.</p>\n\n<h3>Why $\\pi\\sqrt{2n/3}$?</h3>\n<p>The saddle-point calculation on the modular transformation $\\eta(-1/\\tau) = \\sqrt{-i\\tau}\\, \\eta(\\tau)$ pins down the constants. The partition generating function has a pole at $\\tau = 0$ (equivalently $q = 1$); its behavior there, through modularity, is controlled by the $q^{1/24}$ prefactor and yields precisely\n$$\\sum p(n) q^n \\;\\sim\\; \\frac{1}{(2\\pi)^{1/2}}\\, (\\tau/i)^{1/2}\\, \\exp\\!\\Bigl(\\frac{\\pi i}{12\\tau}\\Bigr) \\qquad (\\tau \\to 0, \\operatorname{Im}\\tau > 0).$$\nA saddle-point in $\\tau$ for the coefficient extraction $p(n) = \\tfrac{1}{2\\pi i}\\oint q^{-n-1}\\sum_m p(m) q^m\\, dq$ (contour $|q| = $ const $< 1$) lands at $\\tau \\sim i/\\sqrt{24n}$, giving the $\\pi\\sqrt{2n/3}$ exponent. Rademacher's exact formula (end of §6) sums the contributions of <em>all</em> cusps $\\tau = a/c$ of $\\mathrm{SL}_2(\\mathbb{Z})$ and converges, remarkably, to the integer $p(n)$ on the nose.</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "button-stepper",
-          "params": {
-            "widgetId": "w-hr",
-            "title": "Hardy–Ramanujan vs. exact $p(n)$",
-            "hint": "relative error shrinks like $1/\\sqrt{n}$",
-            "svgId": "hr-svg",
-            "viewBox": "0 0 620 260",
-            "sectionComment": "============================== widget 7: HR asymptotic ==========================",
-            "bodyScript": "  const svg = $('#hr-svg'), out = $('#hr-out');\n  // precompute p up to 200\n  const N = 200;\n  const P = new Array(N+1).fill(0); P[0] = 1;\n  const pent = [];\n  for(let k=1; k*(3*k-1)/2 <= N; k++){\n    const s = (k%2===1) ? +1 : -1;\n    pent.push([k*(3*k-1)/2, s]);\n    if(k*(3*k+1)/2 <= N) pent.push([k*(3*k+1)/2, s]);\n  }\n  for(let n=1;n<=N;n++){\n    let s = 0;\n    for(const [g,sign] of pent){\n      if(g>n) break;\n      s += sign * P[n-g];\n    }\n    P[n] = s;\n  }\n  function HR(n){\n    if(n<=0) return 1;\n    return Math.exp(Math.PI*Math.sqrt(2*n/3)) / (4*n*Math.sqrt(3));\n  }\n  svg.innerHTML = '';\n  const W=620, H=260, pad={l:60,r:20,t:24,b:40};\n  // plot log10(p(n)) and log10(HR(n)) vs n\n  const minN = 5;\n  const maxN = N;\n  const pts1=[], pts2=[];\n  for(let n=minN;n<=maxN;n++){\n    pts1.push([n, Math.log10(P[n])]);\n    pts2.push([n, Math.log10(HR(n))]);\n  }\n  const yMax = Math.log10(P[N])+1;\n  const X = x => pad.l + (x-minN)/(maxN-minN)*(W-pad.l-pad.r);\n  const Y = v => H - pad.b - (v/yMax)*(H-pad.t-pad.b);\n  svg.appendChild(SVG('line',{x1:pad.l,y1:H-pad.b,x2:W-pad.r,y2:H-pad.b,stroke:'var(--line)'}));\n  svg.appendChild(SVG('line',{x1:pad.l,y1:pad.t,x2:pad.l,y2:H-pad.b,stroke:'var(--line)'}));\n\n  for(let v=2; v<=Math.floor(yMax); v+=2){\n    const y = Y(v);\n    svg.appendChild(SVG('line',{x1:pad.l-4,y1:y,x2:pad.l,y2:y,stroke:'var(--mute)'}));\n    const t = SVG('text',{x:pad.l-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--mute)'});\n    t.textContent = '10^'+v; svg.appendChild(t);\n  }\n  for(const xv of [10,50,100,150,200]){\n    const x = X(xv);\n    svg.appendChild(SVG('line',{x1:x,y1:H-pad.b,x2:x,y2:H-pad.b+4,stroke:'var(--mute)'}));\n    const t = SVG('text',{x,y:H-pad.b+16,'text-anchor':'middle','font-size':11,fill:'var(--mute)'});\n    t.textContent = xv; svg.appendChild(t);\n  }\n  const pathOf = (pts, color, dash) => {\n    const d = pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');\n    const pth = SVG('path',{d,fill:'none',stroke:color,'stroke-width':2.2});\n    if(dash) pth.setAttribute('stroke-dasharray', dash);\n    svg.appendChild(pth);\n  };\n  pathOf(pts1, 'var(--blue)');\n  pathOf(pts2, 'var(--yellow)', '5 3');\n  // legend\n  const lg = SVG('g',{}); svg.appendChild(lg);\n  lg.appendChild(SVG('line',{x1:W-pad.r-200,y1:pad.t+12,x2:W-pad.r-170,y2:pad.t+12,stroke:'var(--blue)','stroke-width':2.2}));\n  const t1 = SVG('text',{x:W-pad.r-166,y:pad.t+16,'font-size':12,fill:'var(--ink)'}); t1.textContent='log₁₀ p(n)'; lg.appendChild(t1);\n  lg.appendChild(SVG('line',{x1:W-pad.r-200,y1:pad.t+30,x2:W-pad.r-170,y2:pad.t+30,stroke:'var(--yellow)','stroke-width':2.2,'stroke-dasharray':'5 3'}));\n  const t2 = SVG('text',{x:W-pad.r-166,y:pad.t+34,'font-size':12,fill:'var(--ink)'}); t2.textContent='log₁₀ HR(n)'; lg.appendChild(t2);\n  // axis labels\n  const xl = SVG('text',{x:(W+pad.l-pad.r)/2, y:H-6, 'text-anchor':'middle','font-size':12,fill:'var(--mute)'});\n  xl.textContent = 'n'; svg.appendChild(xl);\n\n  const rows = [];\n  rows.push('   n      p(n)            HR(n)           rel. err');\n  for(const n of [10, 20, 50, 100, 150, 200]){\n    const ex = P[n], ap = HR(n);\n    const err = ((ap-ex)/ex)*100;\n    rows.push(`  ${String(n).padStart(3,' ')}  ${String(ex).padStart(14,' ')}  ${ap.toExponential(4).padStart(12,' ')}   ${err.toFixed(2).padStart(7,' ')}%`);\n  }\n  out.textContent = rows.join('\\n');",
-            "layout": [
-              {
-                "kind": "svg",
-                "id": "hr-svg",
-                "viewBox": "0 0 620 260",
-                "width": 620,
-                "height": 260
-              },
-              {
-                "kind": "raw",
-                "html": "<div class=\"readout\" id=\"hr-out\" style=\"font-size:.85rem\"></div>"
-              }
-            ]
-          }
+          "html": "<section id=\"hr\">\n<h2>7. How fast does p(n) grow?</h2>\n<p>The symmetry tells us how large $p(n)$ is. For small $t$ the product is hard to calculate directly. But $\\frac1t$ is large, and there $\\eta$ is nearly equal to its factor. In this way Godfrey Hardy and Ramanujan found in 1918:</p>\n<p style=\"text-align:center\">$\\displaystyle p(n)\\sim\\frac1{4n\\sqrt3}\\,e^{\\pi\\sqrt{2n/3}}.$</p>\n<p>The sign $\\sim$ means that the quotient of the two sides goes to $1$.</p>\n<table class=\"plain small\" style=\"max-width:560px\">\n<thead><tr><th>$n$</th><th>$p(n)$</th><th>the formula</th><th>quotient</th></tr></thead>\n<tbody>\n<tr><th>10</th><td>42</td><td>48.1</td><td>1.145</td></tr>\n<tr><th>100</th><td>$190{,}569{,}292$</td><td>$199{,}280{,}893$</td><td>1.046</td></tr>\n<tr><th>1000</th><td>$2.406\\cdot10^{31}$</td><td>$2.440\\cdot10^{31}$</td><td>1.014</td></tr>\n</tbody></table>\n<h3>Where the exponent comes from</h3>\n<p>One half of the result needs only a few lines. Let $q=e^{-s}$ with $s\\gt0$. All terms of the series are positive, so $p(n)q^n$ is at most the whole sum. We take logarithms and use $-\\log(1-x)=\\sum_k\\frac{x^k}k$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\log\\sum_np(n)q^n=\\sum_{k\\ge1}\\frac1k\\cdot\\frac{1}{e^{ks}-1}\\lt\\sum_{k\\ge1}\\frac1{k^2s}=\\frac{\\pi^2}{6s}.$</p>\n<p>So $p(n)\\lt e^{ns+\\pi^2/(6s)}$ for each $s$. The best choice is $s=\\frac{\\pi}{\\sqrt{6n}}$, and it gives $p(n)\\lt e^{\\pi\\sqrt{2n/3}}$. This is the right exponent.</p>\n<p>In 1937 Hans Rademacher found a series that gives $p(n)$ exactly. Its first term is close to the formula above. It comes from the point $q=1$, near which the product $\\prod\\frac1{1-q^m}$ becomes large. The other terms come from the other roots of unity, that is from the <a href=\"./complex-analysis.html#complex-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"complex-numbers\" data-blurb=\"Arithmetic on $\\mathbb{C} = \\mathbb{R}^2$ with multiplication; polar form $z = re^{i\\theta}$ and the one-point compactification to the Riemann sphere $\\hat{\\mathbb{C}}$ via stereographic projection.\">complex numbers</a> $q$ with $q^m=1$ for some $m$. Near them the product becomes large, too.</p>"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-hr"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -498,7 +364,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"forward\">\n<h2>Where this goes next</h2>\n<p>Every strand widens downstream.</p>\n<ul>\n  <li><a href=\"./theta-functions.html\">Theta functions</a>: the Jacobi triple product is the combinatorial soul of the Jacobi $\\vartheta$ function; the pentagonal theorem is one of its many specializations.</li>\n  <li><a href=\"./modular-forms.html\">Modular forms</a>: $\\eta^{24} = \\Delta$ is the first cusp form of weight $12$; Ramanujan's congruences for $p(n)$ are shadows of congruences for $\\tau(n)$ and for mod-$\\ell$ Galois representations attached to $\\Delta$.</li>\n  <li><a href=\"./dirichlet-series-euler-products.html\">Dirichlet series &amp; Euler products</a>: the analytic continuation of $\\sum \\tau(n)/n^s$ and its functional equation mirror the analytic machinery Rademacher used to derive the exact formula for $p(n)$.</li>\n  <li><a href=\"./additive-number-theory.html#question\">Sums of squares</a>: the $z=-1$ specialization of the triple product gives Jacobi's two-square theorem; the pattern \"product-sum identity $\\Rightarrow$ arithmetic closed form\" repeats throughout.</li>\n  <li><a href=\"./hecke-operators.html\">Hecke operators</a>: the modular interpretation of partition congruences mod $\\ell$ is that certain Hecke eigenvalues vanish mod $\\ell$ — the beginning of Deligne–Serre and Ono's theorem on infinite families of partition congruences.</li>\n</ul>\n\n<p class=\"small\">Further afield: <em>mock modular forms</em> explain Ramanujan's mysterious mock theta functions as \"holomorphic parts\" of harmonic Maass forms; their $q$-expansions encode yet another layer of partition-theoretic phenomena.</p>\n</section>\n"
+          "html": "<section id=\"forward\">\n<h2>8. Where to go next</h2>\n<p>We began with boxes and arrived at symmetries of functions. Some ways to continue:</p>\n<ul>\n<li><a href=\"./algebraic-combinatorics.html\">Algebraic combinatorics</a>: diagrams filled with numbers.</li>\n<li><a href=\"./theta-functions.html\">Theta functions</a>: the triple product as a function, and sums of squares.</li>\n<li><a href=\"./modular-forms.html\">Modular forms</a>: the world in which $\\eta$ and $\\Delta$ live.</li>\n<li><a href=\"./hecke-operators.html\">Hecke operators</a>: why the coefficients of $\\Delta$ multiply so nicely.</li>\n</ul>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

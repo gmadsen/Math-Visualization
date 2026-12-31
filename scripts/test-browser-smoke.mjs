@@ -2661,6 +2661,71 @@ const PAGES = [
     quiz: 'ac-partitions-tableaux',
   },
   {
+    // Polytopes and Ehrhart theory. Plane figures of js/figures/polytope-planes.mjs: conditions and corners to tap, points to move, buttons, sliders.
+    page: 'polytopes-and-ehrhart.html',
+    interact: [
+      { widget: 'w-pe-halves', click: '#w-pe-halves-board [data-key="h2"]' },
+      { widget: 'w-pe-cut', click: '#w-pe-cut-board [data-key="v4"]' },
+      { widget: 'w-pe-grow', range: '#gr-t' },
+      { widget: 'w-pe-mirror', range: '#mi-t' },
+      { widget: 'w-pe-star', range: '#st-a' },
+    ],
+    quiz: 'pe-polytopes',
+  },
+  {
+    // Matroids. Plane figures of js/figures/matroid-planes.mjs: edges to tap, vectors to move, buttons, sliders.
+    page: 'matroid-theory.html',
+    interact: [
+      { widget: 'w-md-stuck', click: '#ms-r [data-v="g"]' },
+      { widget: 'w-md-swap', click: '#w-md-swap-board [data-key="e4"]' },
+      { widget: 'w-md-close', click: '#w-md-close-board [data-key="e2"]' },
+      { widget: 'w-md-dual', click: '#w-md-dual-board [data-key="e6"]' },
+      { widget: 'w-md-greedy', range: '#mg-2' },
+      { widget: 'w-md-sort', click: '#w-md-sort-board [data-key="e5"]' },
+    ],
+    quiz: 'matroid-independence-axioms',
+  },
+  {
+    // Partitions. Plane figures of js/figures/partition-planes.mjs: boxes, bars, numbers and columns to tap, buttons, a slider.
+    page: 'partitions-generating-functions.html',
+    interact: [
+      { widget: 'w-pt-mirror', click: '#w-pt-mirror-board [data-key="a1"]' },
+      { widget: 'w-pt-double', click: '#w-pt-double-board [data-key="b1"]' },
+      { widget: 'w-pt-move', click: '#pf-m button' },
+      { widget: 'w-pt-sides', click: '#w-pt-sides-board [data-key="p3"]' },
+      { widget: 'w-pt-rows', click: '#pr-m [data-v="7"]' },
+      { widget: 'w-pt-eta', range: '#pe-t' },
+    ],
+    quiz: 'partition-function-pn',
+  },
+  {
+    // Designs. Plane figures of js/figures/design-planes.mjs: points, cells and people to tap, buttons, sliders.
+    page: 'designs.html',
+    interact: [
+      { widget: 'w-ds-missing', click: '#w-ds-missing-board [data-key="p6"]' },
+      { widget: 'w-ds-matrix', click: '#w-ds-matrix-board [data-key="c3F"]' },
+      { widget: 'w-ds-plane', click: '#w-ds-plane-board [data-key="p4"]' },
+      { widget: 'w-ds-squares', range: '#dq-a' },
+      { widget: 'w-ds-words', click: '#w-ds-words-board [data-key="p3"]' },
+      { widget: 'w-ds-days', click: '#w-ds-days-board [data-key="p1"]' },
+    ],
+    quiz: 'd-block-designs',
+  },
+  {
+    // Expanders. Plane figures of js/figures/expander-planes.mjs: vertices to tap, buttons, sliders.
+    page: 'expanders.html',
+    interact: [
+      { widget: 'w-xp-cut', click: '#w-xp-cut-board [data-key="v3"]' },
+      { widget: 'w-xp-circle', click: '#xq-r [data-v="inverse"]' },
+      { widget: 'w-xp-sweep', range: '#xs-k' },
+      { widget: 'w-xp-reach', click: '#xr-r [data-v="shear"]' },
+      { widget: 'w-xp-zigzag', click: '#xz-go [data-v="go"]' },
+      { widget: 'w-xp-bad', click: '#w-xp-bad-board [data-key="v5"]' },
+      { widget: 'w-xp-band', range: '#xm-n' },
+    ],
+    quiz: 'e-definition',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
