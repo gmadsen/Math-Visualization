@@ -112,7 +112,7 @@ export const FIGURES = {
   },
   // A character is known from its value at a generator.
   character: {
-    height: 290,
+    height: 290, last: 246,
     desc: 'The unit circle. The yellow point z is the value of χ at a generator g of the group of units modulo N. The powers of z are the values at the powers of g. This gives a character if the power that belongs to the class 1 is the number 1.',
     draw(fig) {
       const P = fig.plane(145, 142, 100, 1.38), G = /** @type {Record<number, number>} */ ({ 5: 2, 7: 3 }); let N = 5, k = 2; const change = () => { goals.update(); draw(); }, b = fig.choice('ch-n', () => N, (/** @type {string} */ v) => { N = +v; k = 2; change(); }), classes = () => powers(G[N], N), turn = (/** @type {number} */ j) => (((k * j) % 24) + 24) % 24, spot = (/** @type {number} */ i) => /** @type {Pt} */ (pol(1, (i * Math.PI) / 12)), closes = () => turn(N - 1) === 0;
