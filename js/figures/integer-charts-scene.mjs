@@ -31,7 +31,8 @@ export const TESTS = [[0, 'none'], [1, '2'], [2, '2, 3'], [3, '2, 3, 5'], [4, '2
 /** Whether a pair has no common prime factor among the tested ones. @param {State} s @param {number} a @param {number} b */
 export const passes = ({ v }, a, b) => PRIMES.slice(0, TESTS[v][0]).every((p) => a % p || b % p);
 /** The pairs of the square, split into those that pass and the others. @param {State} s @returns {[V[], V[]]} */
-export function pairs(s) { /** @type {[V[], V[]]} */ const out = [[], []]; for (let a = 1; a <= s.n; a++) for (let b = 1; b <= s.n; b++) out[passes(s, a, b) ? 0 : 1].push([a, b]); return out; }
+export function pairs(s) {
+  /** @type {[V[], V[]]} */ const out = [[], []]; for (let a = 1; a <= s.n; a++) for (let b = 1; b <= s.n; b++) out[passes(s, a, b) ? 0 : 1].push([a, b]); return out; }
 /** @param {State} s */
 export const share = (s) => pairs(s)[0].length / s.n ** 2;
 /** The product of 1 − 1/p² over the tested primes, or over all. @param {State} s */

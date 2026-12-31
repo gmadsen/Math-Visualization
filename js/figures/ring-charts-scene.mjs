@@ -207,13 +207,17 @@ export function scene(mode, s, w, h, { measure } = {}) {
     curve('image', 0, [at(u, -1), at(u, 1)], 'stroke:var(--yellow);stroke-width:3', false); dots('image-ends', [at(u, -1), at(u, 1)], 'yellow', 9);
     if (t) curve('image-2', 0, [at(u, -t), at(u, t)], 'stroke:var(--pink);stroke-width:7', false); dots('image-2-ends', t ? [at(u, -t), at(u, t)] : [[0, 0]], 'pink', 12);
   } else if (mode === 'blocks') {
-    /** @type {V[][]} */ const d = [], up = []; let from = 0;
+    /** @type {V[][]} */
+    const d = [];
+    /** @type {V[][]} */
+    const up = []; let from = 0;
     for (const n of sizes(s)) { d.push([[from, SIZE - from - n], [from + n, SIZE - from]]); if (from + n < SIZE) up.push([[from + n, SIZE - from - n], [SIZE, SIZE - from]]); from += n; }
     boxes('above', up, 'fill:color-mix(in srgb, var(--pink) 45%, transparent);stroke:none'); boxes('blocks', d, 'fill:color-mix(in srgb, var(--yellow) 60%, transparent);stroke:none');
     strokes.push({ id: 'grid', chart: 0, css: 'stroke:var(--mute);stroke-width:1.2', d: Array.from({ length: SIZE + 1 }, (_, j) => [px(0, [j, 0]), px(0, [j, SIZE]), px(0, [0, j]), px(0, [SIZE, j])]).map(([a, b, c, e]) => `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}M${c[0].toFixed(1)},${c[1].toFixed(1)}L${e[0].toFixed(1)},${e[1].toFixed(1)}`).join('') });
   } else {
     const c = mode === 'weyl' ? order(s.m, s.n) : counts(s), sum = mode === 'weyl' ? c.reduce((a, b) => a + b, 0) : 1, top = CHARTS[mode][0].y[1];
-    /** @type {V[][]} */ const in_ = []; /** @type {V[]} */ const over = [];
+    /** @type {V[][]} */ const in_ = [];
+    /** @type {V[]} */ const over = [];
     c.forEach((v, j) => { const x = mode === 'weyl' ? s.n - j : j, y = v / sum; in_.push([[x - 0.32, 0], [x + 0.32, Math.min(y, top)]]); if (y > top) over.push([x, top]); });
     boxes('bars', mode === 'weyl' ? in_.slice(1) : in_, 'fill:var(--yellow);stroke:none'); if (mode === 'weyl') boxes('first', in_.slice(0, 1), 'fill:var(--blue);stroke:none');
     if (over.length) strokes.push({ id: 'over', chart: 0, css: 'stroke:var(--on-accent);stroke-width:2.5;fill:none', d: over.map((z) => { const [x, y] = px(0, z); return `M${(x - 6).toFixed(1)},${(y + 14).toFixed(1)}L${x.toFixed(1)},${(y + 7).toFixed(1)}L${(x + 6).toFixed(1)},${(y + 14).toFixed(1)}`; }).join('') });
