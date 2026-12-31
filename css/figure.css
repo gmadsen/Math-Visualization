@@ -249,3 +249,14 @@
 .mv-board .mv-line-x { stroke: color-mix(in srgb, var(--yellow) 60%, var(--panel)); stroke-width: 1.5; }
 .mv-board .mv-right-angle { stroke: var(--ink); stroke-width: 1.5; }
 .mv-board .mv-nearest { stroke: var(--green); stroke-width: 2.5; }
+.mv-board .mv-arrow.mv-bold { stroke-width: 3.6; }
+.mv-board .mv-match-ring { fill: none; stroke: var(--green); stroke-width: 1.8; stroke-dasharray: 3 2; }
+.mv-map-steps { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .35rem; margin: 0 0 .25rem; }
+.mv-map-steps[hidden] { display: none; }
+.mv-step-op { color: var(--mute); font-weight: 700; }
+.mv-step-term { font-family: inherit; font-size: .86rem; padding: .22rem .48rem; border-radius: 6px; border: 1.5px solid var(--line); background: var(--inset); color: var(--ink); cursor: pointer; }
+.mv-step-term.is-active { border-width: 2px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.mv-step-term[data-step="1"].is-active { border-color: var(--blue); }
+.mv-step-term[data-step="2"].is-active { border-color: var(--violet); }
+.mv-step-term[data-step="3"].is-active { border-color: var(--green); }
+
