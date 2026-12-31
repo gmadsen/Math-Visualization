@@ -221,7 +221,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [k, s],
         targets: [
-          { goal: 'Find $s$ such that the largest eigenvalue lies to the right with about the probability $\\frac12$ (between $48\\,\\%$ and $52\\,\\%$).', setup, check: () => Math.abs(up() - 0.5) <= 0.02 || `it is $${num(100 * up(), 1)}\\,\\%$.`, hint: 'Go to the left of the edge.', why: 'The largest eigenvalue usually stays a little inside the edge. The others push it outwards, but the force that holds all of them is stronger.' },
+          { goal: 'Find $s$ such that the largest eigenvalue lies to the right with about the probability $\\frac12$ (between $48\\,\\%$ and $52\\,\\%$).', setup, check: () => Math.abs(up() - 0.5) <= 0.02 || `it is $${num(100 * up(), 1)}\\,\\%$.`, hint: 'Go to the left of the edge.', why: 'The largest eigenvalue usually stays a little inside the edge. There the semicircle has only a share of about $\\frac1N$ left, just enough for one of them.' },
           { goal: 'Find $s$ such that the probability to be right of $s$ is at least twice as large as for the normal density.', setup, check: () => up() >= 2 * bell() || `the two are $${num(100 * up(), 2)}\\,\\%$ and $${num(100 * bell(), 2)}\\,\\%$.`, hint: 'Go far to the right.', why: 'On the right the density falls like $e^{-\\frac23\\beta s^{3/2}}$, more slowly than a normal one. On the left it falls like $e^{-\\frac\\beta{24}|s|^3}$, faster.' },
           { goal: 'Set $s=0$, and make the probability to be right of it larger than $\\frac12$.', setup, impossible: true, check: () => (!near(s, 0) ? 'set $s=0$.' : `it is $${num(100 * up(), 1)}\\,\\%$.`), why: 'It is $3\\,\\%$ for complex and $17\\,\\%$ for real matrices.' },
         ],
@@ -267,7 +267,7 @@ export const FIGURES = {
       const goals = fig.goals({
         state: () => [k, N(), seed],
         targets: [
-          { goal: 'Fill the interval: make the largest hole between neighbouring eigenvalues smaller than $0.3$.', setup, check: () => hole() < 0.3 || `it is $${num(hole())}$.`, hint: 'Turn $B$, and take a large matrix.', why: 'Both matrices have only the eigenvalues $1$ and $-1$. But the directions do not fit together, so the sum gets eigenvalues everywhere between $-2$ and $2$.' },
+          { goal: 'Fill the interval: make the largest hole between neighbouring eigenvalues smaller than $0.3$.', setup, check: () => (hole() >= 0.3 ? `it is $${num(hole())}$.` : (k === 'turned' && N() >= 30) || 'this case has only a few eigenvalues. Take $B$ turned by chance and a larger $N$.'), hint: 'Turn $B$, and take a large matrix.', why: 'Both matrices have only the eigenvalues $1$ and $-1$. But the directions do not fit together, so the sum gets eigenvalues everywhere between $-2$ and $2$.' },
           { goal: 'Take $N=80$, and find a sum with exactly three different eigenvalues.', setup, check: () => (N() !== 80 ? 'take $N=80$.' : kinds() === 3 || `it has $${kinds()}$.`), hint: 'What if both matrices are diagonal?', why: 'If $A$ and $B$ have the same eigenvectors, each eigenvalue of the sum is $1+1$, $1-1$ or $-1-1$.' },
           { goal: 'Find a sum with an eigenvalue larger than $2$.', setup, impossible: true, check: () => `the largest one is $${num(Math.max(...now()), 3)}$.`, why: 'For a vector $x$ of length $1$ we have $\\langle Ax,x\\rangle\\le1$ and $\\langle Bx,x\\rangle\\le1$. So $\\langle(A+B)x,x\\rangle\\le2$, however $B$ is turned.' },
         ],
