@@ -1,30 +1,64 @@
 {
   "topic": "large-deviations",
   "title": "Large deviations",
-  "hero": "<section class=\"hero\">\n  <h1>Large deviations</h1>\n  <p class=\"sub\">The law of large numbers says $\\bar X_n\\to\\mu$. Large-deviation theory asks <em>how unlikely</em> the rare excursion $\\bar X_n\\approx x\\ne\\mu$ actually is — and answers $\\mathbb{P}(\\bar X_n\\approx x)\\asymp e^{-nI(x)}$, where the rate function $I$ is the Legendre transform of the log-MGF. Cramér, Sanov, Gärtner–Ellis, Schilder, and Freidlin–Wentzell are five faces of one principle.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Large deviations</h1>\n  <p class=\"sub\">Throw a fair coin a thousand times. It is possible that $700$ throws show heads, but it will never happen to you. How improbable is it really? This page shows that the probabilities of such rare events fall like $e^{-nI}$, how to find the number $I$, and what a rare event looks like when it does happen.</p>\n</section>",
   "sections": [
     {
       "id": "cramer",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"cramer\">\n<h2>1. Cramér's theorem</h2>\n\n<p>Let $X_1,X_2,\\ldots$ be i.i.d.\\ real <a href=\"./probability-theory.html#rv\" data-auto-inline-link=\"1\" data-concept-id=\"random-variables\" data-blurb=\"A random variable is a measurable function $X:\\Omega\\to\\mathbb{R}$; its law $\\mathbb{P}_X$ is the push-forward measure on $(\\mathbb{R},\\mathcal{B})$.\">random variables</a> with finite log-MGF\n$$\\Lambda(\\theta)=\\log\\mathbb{E}[e^{\\theta X_1}]<\\infty\\quad\\text{for }\\theta\\text{ in a neighbourhood of }0,$$\nand write $\\bar X_n=\\tfrac{1}{n}\\sum_{i=1}^n X_i$ and $\\mu=\\mathbb{E}[X_1]$. The strong law gives $\\bar X_n\\to\\mu$ a.s.; <strong>Cramér's theorem</strong> quantifies the rare event $\\{\\bar X_n\\ge x\\}$ for $x>\\mu$:\n$$\\lim_{n\\to\\infty}\\frac{1}{n}\\log\\mathbb{P}(\\bar X_n\\ge x)=-I(x),\\qquad I(x)=\\sup_{\\theta\\in\\mathbb{R}}\\bigl\\{\\theta x-\\Lambda(\\theta)\\bigr\\}.$$\nThe right-hand side is the <strong>Legendre–Fenchel transform</strong> of $\\Lambda$. Tail probabilities decay <em>exponentially</em> in $n$ at rate $I(x)$.</p>\n\n<p><strong>Two-sided:</strong> the same identity holds for $\\mathbb{P}(\\bar X_n\\le x)$ when $x<\\mu$, and the joint statement\n$\\mathbb{P}(\\bar X_n\\in F)\\lesssim e^{-n\\inf_F I}$ (closed $F$), $\\mathbb{P}(\\bar X_n\\in G)\\gtrsim e^{-n\\inf_G I}$ (open $G$) is the <strong>large-deviation principle</strong> (LDP) — the canonical packaging.</p>\n\n<div class=\"note\"><strong>Why a Legendre transform?</strong> The exponential tilt $\\mathbb{P}_\\theta(dx)=e^{\\theta x-\\Lambda(\\theta)}\\mathbb{P}(dx)$ makes $x$ the <em>typical</em> mean: choose $\\theta=\\theta^*$ so $\\Lambda'(\\theta^*)=x$. Under $\\mathbb{P}_\\theta$ the event becomes typical and a Radon–Nikodym change of measure costs $e^{-n(\\theta x-\\Lambda(\\theta))}=e^{-nI(x)}$. The Legendre sup is \"pick the cheapest tilt that makes $x$ typical.\"</div>\n\n<p><strong>Worked Gaussian example.</strong> If $X_i\\sim\\mathcal{N}(0,1)$, then $\\Lambda(\\theta)=\\theta^2/2$. Maximising $\\theta x-\\theta^2/2$ gives $\\theta^*=x$ and $I(x)=x^2/2$. So $\\mathbb{P}(\\bar X_n\\ge x)\\sim e^{-nx^2/2}$ — exactly the Gaussian tail bound, but now the constant is sharp on the log scale.</p>\n\n<p><strong>Bernoulli example.</strong> If $X_i\\sim\\text{Bernoulli}(p)$, $\\Lambda(\\theta)=\\log(1-p+pe^\\theta)$ and\n$$I(x)=x\\log\\tfrac{x}{p}+(1-x)\\log\\tfrac{1-x}{1-p}=H(\\text{Ber}(x)\\,\\|\\,\\text{Ber}(p))$$\non $[0,1]$ — exactly the Kullback–Leibler divergence. Coin tossing is the simplest non-Gaussian instance and already exposes the link to information theory.</p>\n\n"
+          "html": "<section id=\"cramer\">\n<h2>1. How rare is a rare mean?</h2>\n<p>A fair coin shows heads with the probability $\\frac12$. In $10$ throws a share of $0.7$ or more is nothing special: it has the probability $0.17$. What happens with this probability if we throw more often? The <a href=\"./probability-theory.html#lln\">law of large numbers</a> says that it goes to $0$. But how fast?</p>\n<p>The figure has a special scale: one step down divides the probability by a power of $10$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "large-dev-cramer-tilt",
+          "slug": "rare-planes",
           "params": {
-            "widgetId": "w-cramer",
-            "title": "Cramér rate via Legendre tilt",
-            "hint": "drag the slider — see the supporting line $\\theta x-\\Lambda(\\theta)$",
-            "bodyMarkup": "  <svg id=\"cramer-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Cramér's theorem: Legendre transform of the log-MGF</title></svg>\n  <div class=\"row\">\n    <label for=\"cr-dist\">law of $X_1$</label>\n    <select id=\"cr-dist\">\n      <option value=\"gauss\">$X_1\\sim\\mathcal{N}(0,1)$ (so $\\Lambda=\\theta^2/2$)</option>\n      <option value=\"bern\">$X_1\\sim\\text{Ber}(0.5)$</option>\n      <option value=\"exp\">$X_1\\sim\\text{Exp}(1)$ (mean 1)</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"cr-x\">target $x$</label>\n    <input id=\"cr-x\" type=\"range\" min=\"-1.5\" max=\"3\" step=\"0.01\" value=\"1.5\">\n    <span id=\"cr-x-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"cr-out\"></div>",
-            "sectionComment": "=============================== §1 Cramér: Legendre transform ===============================",
-            "bodyScript": "  const svg = $(\"#cramer-svg\"), out = $(\"#cr-out\");\n  const dist = $(\"#cr-dist\"), xs = $(\"#cr-x\"), xv = $(\"#cr-x-v\");\n  const W = 760, H = 320, padL = 60, padR = 30, padT = 30, padB = 50;\n  // inner plot is the Legendre construction in (theta, value)-space.\n  const tMin = -2, tMax = 2;\n  function lambda(theta, kind){\n    if(kind === \"gauss\") return theta*theta/2;\n    if(kind === \"bern\")  return Math.log(0.5 + 0.5*Math.exp(theta));\n    if(kind === \"exp\")   return theta < 1 ? -Math.log(1 - theta) : Infinity;\n    return 0;\n  }\n  function lambdaDeriv(theta, kind){\n    if(kind === \"gauss\") return theta;\n    if(kind === \"bern\"){ const e = Math.exp(theta); return e/(1+e); }\n    if(kind === \"exp\")   return theta < 1 ? 1/(1 - theta) : Infinity;\n    return 0;\n  }\n  // numerical Legendre sup\n  function rate(x, kind){\n    let best = -Infinity, bestT = 0;\n    const N = 800;\n    for(let i = 0; i <= N; i++){\n      const t = tMin + (tMax - tMin)*i/N;\n      const v = t*x - lambda(t, kind);\n      if(isFinite(v) && v > best){ best = v; bestT = t; }\n    }\n    return {I: best, theta: bestT};\n  }\n  function px(t){ return padL + (t - tMin)/(tMax - tMin) * (W - padL - padR); }\n  function py(v, vMin, vMax){ return H - padB - (v - vMin)/(vMax - vMin) * (H - padT - padB); }\n  function draw(){\n    const kind = dist.value;\n    const x = +xs.value;\n    xv.textContent = x.toFixed(2);\n    svg.innerHTML = \"\";\n    // determine y-range from samples of Lambda and theta*x\n    let vMin = Infinity, vMax = -Infinity;\n    const samples = [];\n    const N = 240;\n    for(let i = 0; i <= N; i++){\n      const t = tMin + (tMax - tMin)*i/N;\n      const Lt = lambda(t, kind);\n      const Tx = t*x;\n      samples.push({t, Lt, Tx});\n      if(isFinite(Lt)){ vMin = Math.min(vMin, Lt); vMax = Math.max(vMax, Lt); }\n      if(isFinite(Tx)){ vMin = Math.min(vMin, Tx); vMax = Math.max(vMax, Tx); }\n    }\n    vMin = Math.min(vMin, -2); vMax = Math.max(vMax, 3);\n    // axes\n    const xAxisY = py(0, vMin, vMax);\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:xAxisY,x2:W-padR,y2:xAxisY,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:px(0),y1:padT,x2:px(0),y2:H-padB,stroke:\"var(--line)\"}));\n    // axis labels\n    let lbl = SVG(\"text\",{x:W-padR,y:xAxisY-6,\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"θ\"; svg.appendChild(lbl);\n    lbl = SVG(\"text\",{x:px(0)+6,y:padT+12,\"text-anchor\":\"start\",\"font-size\":12,fill:\"var(--mute)\"});\n    lbl.textContent = \"value\"; svg.appendChild(lbl);\n    // Lambda(theta) curve\n    let d = \"\";\n    for(const s of samples){\n      if(!isFinite(s.Lt)) continue;\n      d += (d ? \"L\" : \"M\") + px(s.t) + \" \" + py(s.Lt, vMin, vMax) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":2}));\n    // theta*x line (the affine being maximised)\n    let d2 = \"\";\n    for(const s of samples){\n      d2 += (d2 ? \"L\" : \"M\") + px(s.t) + \" \" + py(s.Tx, vMin, vMax) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:d2, fill:\"none\", stroke:\"var(--violet)\", \"stroke-width\":1.5, \"stroke-dasharray\":\"4 4\"}));\n    // sup gap = theta*x - Lambda(theta)\n    let d3 = \"\";\n    for(const s of samples){\n      if(!isFinite(s.Lt)) continue;\n      d3 += (d3 ? \"L\" : \"M\") + px(s.t) + \" \" + py(s.Tx - s.Lt, vMin, vMax) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:d3, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2}));\n    // mark the maximiser\n    const r = rate(x, kind);\n    const mx = px(r.theta), myG = py(r.theta*x - lambda(r.theta, kind), vMin, vMax);\n    svg.appendChild(SVG(\"circle\",{cx:mx, cy:myG, r:5, fill:\"var(--yellow)\"}));\n    // vertical drop showing I(x)\n    svg.appendChild(SVG(\"line\",{x1:mx, y1:myG, x2:mx, y2:py(0, vMin, vMax),\n      stroke:\"var(--yellow)\", \"stroke-dasharray\":\"3 3\"}));\n    // legend\n    const legend = [\n      {color:\"var(--cyan)\",   label:\"Λ(θ) log-MGF\"},\n      {color:\"var(--violet)\", label:\"θ·x affine\"},\n      {color:\"var(--yellow)\", label:\"θx − Λ(θ)\"}\n    ];\n    legend.forEach((it, i) => {\n      const ly = padT + 8 + i*16;\n      svg.appendChild(SVG(\"rect\",{x:W-padR-150, y:ly-9, width:14, height:3, fill:it.color}));\n      const t = SVG(\"text\",{x:W-padR-130, y:ly-3, \"font-size\":11, fill:\"var(--mute)\"});\n      t.textContent = it.label;\n      svg.appendChild(t);\n    });\n    out.textContent =\n      \"Λ(θ*) = \" + lambda(r.theta, kind).toFixed(4) + \", θ* = \" + r.theta.toFixed(3) + \"\\n\" +\n      \"I(x) = sup_θ [θ·x − Λ(θ)] = \" + r.I.toFixed(4) + \"\\n\" +\n      \"P(̄X_n ≥ x) ≍ exp(−n · \" + r.I.toFixed(3) + \")\";\n  }\n  dist.addEventListener(\"change\", draw);\n  xs.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-ld-tail",
+            "title": "A tail on the scale of powers of 10",
+            "hint": "choose the share $x$ and the number $n$ of throws; blue is the probability $P$ of a share of $x$ or more",
+            "figure": "tail",
+            "controls": "<div class=\"row\" id=\"ta-x\" role=\"group\" aria-label=\"Choose the share of heads\"><span class=\"small\">$x$</span><button type=\"button\" data-v=\"0.6\">$0.6$</button><button type=\"button\" data-v=\"0.7\">$0.7$</button><button type=\"button\" data-v=\"0.8\">$0.8$</button></div><div class=\"row\"><label for=\"ta-n\">$n$</label><input id=\"ta-n\" type=\"range\" min=\"1\" max=\"30\" step=\"1\" value=\"4\" aria-label=\"The number of throws, in tens\"><span id=\"ta-n-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>On this scale the curve is almost a straight line. So $P$ falls like $e^{-nI}$ with some number $I$, the <strong>rate</strong>. We now look for this number.</p>\n<p>Let $X_1,X_2,\\dots$ be independent <a href=\"./probability-theory.html#rv\" data-auto-inline-link=\"1\" data-concept-id=\"random-variables\" data-blurb=\"A random variable is a measurable function $X:\\Omega\\to\\mathbb{R}$; its law $\\mathbb{P}_X$ is the push-forward measure on $(\\mathbb{R},\\mathcal{B})$.\">random variables</a> with the same distribution as $X$ and with the mean $\\mu$, and let $\\bar X_n=\\frac1n(X_1+\\dots+X_n)$.</p>\n<div class=\"ok\"><strong>Definition.</strong> Let $\\Lambda(\\theta)=\\ln\\mathbb E[e^{\\theta X}]$ for real $\\theta$. The <strong>rate function</strong> of $X$ is <p style=\"text-align:center\">$\\displaystyle I(x)=\\sup_{\\theta}\\bigl(\\theta x-\\Lambda(\\theta)\\bigr).$</p></div>\n<p><strong>Where does this come from?</strong> For each $\\theta\\ge0$ Markov's inequality gives</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb P(\\bar X_n\\ge x)\\le e^{-n\\theta x}\\,\\mathbb E\\bigl[e^{\\theta(X_1+\\dots+X_n)}\\bigr]=e^{-n(\\theta x-\\Lambda(\\theta))}.$</p>\n<p>We may choose $\\theta$ as we like. So we take the one with the largest exponent.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "rare-planes",
+          "params": {
+            "widgetId": "w-ld-touch",
+            "title": "Choose the best bound",
+            "hint": "drag $\\theta$ to the best place",
+            "figure": "touch",
+            "controls": "<div class=\"row\" id=\"to-k\" role=\"group\" aria-label=\"Choose the distribution\"><button type=\"button\" data-v=\"coin\">coin, $x=0.8$</button><button type=\"button\" data-v=\"normal\">normal, $x=1$</button><button type=\"button\" data-v=\"wait\">waiting times, $x=2$</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Cramér).</strong> Let $\\Lambda(\\theta)$ be finite for all $\\theta$, let $x\\gt\\mu$, and let $\\mathbb P(X\\gt x)\\gt0$. Then $\\mathbb P(\\bar X_n\\ge x)\\le e^{-n\\,I(x)}$ for all $n$, and <p style=\"text-align:center\">$\\displaystyle \\lim_{n\\to\\infty}\\frac1n\\ln\\mathbb P(\\bar X_n\\ge x)=-I(x).$</p></div>\n<p><strong>Proof.</strong> <em>The upper bound.</em> We have seen it for $\\theta\\ge0$. For $\\theta\\lt0$ we have $\\Lambda(\\theta)\\ge\\theta\\mu$, because the exponential function is convex. So $\\theta x-\\Lambda(\\theta)\\le\\theta(x-\\mu)\\lt0$, and such $\\theta$ do not matter for the supremum.</p>\n<p><em>The lower bound.</em> The function $g(\\theta)=\\theta x-\\Lambda(\\theta)$ has the slope $x-\\mu\\gt0$ at $0$, and it goes to $-\\infty$ for $\\theta\\to\\infty$, because $X$ is larger than $x$ with a positive probability. So it is largest at some $\\theta\\gt0$, and there $\\Lambda'(\\theta)=x$.</p>\n<p>Now we change the probabilities: each value $y$ of $X$ gets the additional factor $e^{\\theta y-\\Lambda(\\theta)}$. This is again a distribution, and we call it the <strong>tilted</strong> one. Its mean is $\\Lambda'(\\theta)=x$. So the rare event becomes normal. Its variance is positive, because $X\\gt x$ still has a positive probability. Let $\\delta\\gt0$. If $x\\le\\bar X_n\\le x+\\delta$, the factor of the whole sample is at most $e^{n(\\theta x+\\theta\\delta-\\Lambda(\\theta))}$. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb P(\\bar X_n\\ge x)\\ge e^{-n(I(x)+\\theta\\delta)}\\;\\widetilde{\\mathbb P}\\bigl(x\\le\\bar X_n\\le x+\\delta\\bigr),$</p>\n<p>where $\\widetilde{\\mathbb P}$ belongs to the tilted distribution. By the <a href=\"./probability-theory.html#clt\">central limit theorem</a> the last factor goes to $\\frac12$. We take the logarithm, divide by $n$ and let first $n\\to\\infty$ and then $\\delta\\to0$. $\\square$</p>\n<p>For $x\\lt\\mu$ the same holds for $\\mathbb P(\\bar X_n\\le x)$.</p>\n<p><strong>Example: a coin.</strong> Let $X=1$ with the probability $p$ and $X=0$ otherwise. Then $\\Lambda(\\theta)=\\ln(1-p+pe^\\theta)$. For $0\\lt x\\lt1$ the best $\\theta$ satisfies $e^\\theta=\\frac{x(1-p)}{(1-x)p}$, and</p>\n<p style=\"text-align:center\">$\\displaystyle I(x)=x\\ln\\frac xp+(1-x)\\ln\\frac{1-x}{1-p}.$</p>\n<p>For $p=\\frac12$ we have $I(0.7)\\approx0.0823$. So $700$ heads in $1000$ throws have a probability of at most $e^{-82}\\approx10^{-36}$.</p>\n<p><strong>What the rate does not say.</strong> The theorem gives only the exponent. For a fair coin and $\\frac12\\lt x\\lt1$ one can show that $P$ is close to $\\frac{C(x)}{\\sqrt n}e^{-nI(x)}$ for large $n$ (if $xn$ is a whole number), with $C(x)=\\frac x{(2x-1)\\sqrt{2\\pi x(1-x)}}$. For $x=0.7$ this is $C\\approx1.52$, and the figure shows it in the line “times $\\sqrt n$”.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -33,7 +67,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -41,23 +75,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./extreme-value-theory.html#one-jump\">Extreme Value Theory</a> · Principle of one big jump</div>\n    <div><a href=\"./high-dimensional-geometry.html#applications\">High-dimensional geometry</a> · Applications</div>\n    <div><a href=\"./large-deviations.html#rate-function\">Large deviations</a> · Rate functions and convex duality</div>\n    <div><a href=\"./statistical-learning-theory.html#pac\">Statistical learning theory</a> · PAC learning &amp; sample complexity</div>\n    <div><a href=\"./statistical-mechanics.html#large-deviations-equilibrium\">Statistical mechanics</a> · Large deviations and equilibrium fluctuations</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-cramer"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -66,23 +96,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"rate-function\">\n<h2>2. Rate functions and convex duality</h2>\n\n<p>Cramér gives a recipe; the rate function $I$ has structural properties worth isolating. A <strong>(good) rate function</strong> on a Polish space $\\mathcal{X}$ is $I:\\mathcal{X}\\to[0,\\infty]$ with:</p>\n\n<ul>\n  <li><strong>Lower semicontinuity</strong>: level sets $\\{x:I(x)\\le\\alpha\\}$ are closed.</li>\n  <li><strong>Compactness of level sets</strong> (the <em>good</em> qualifier): closed and bounded in $\\mathcal{X}$.</li>\n  <li><strong>Vanishing at the LLN limit</strong>: $I(\\mu)=0$, since $\\theta=0$ achieves the sup when $\\Lambda'(0)=\\mu$.</li>\n</ul>\n\n<p>When $I=\\Lambda^*$ for a convex $\\Lambda$, the <strong>Legendre involution</strong> $(\\Lambda^*)^*=\\Lambda$ holds wherever $\\Lambda$ is convex and lower semicontinuous. Geometrically, $\\Lambda$ and $I$ are dual: each is the supporting-hyperplane envelope of the other.</p>\n\n<p><strong>Quadratic example.</strong> Gaussian: $\\Lambda(\\theta)=\\sigma^2\\theta^2/2+\\mu\\theta\\Rightarrow I(x)=(x-\\mu)^2/(2\\sigma^2)$. The rate function is the squared Mahalanobis distance — Gaussian tails are exactly quadratic.</p>\n\n<p><strong>Bernoulli/binomial.</strong> $I(x)=H(\\text{Ber}(x)\\,\\|\\,\\text{Ber}(p))$ on $[0,1]$, $+\\infty$ off $[0,1]$. The infinite values force support: the empirical mean cannot exceed $1$, no matter how rare we are willing to consider.</p>\n\n<p><strong>Exponential.</strong> If $X_i\\sim\\text{Exp}(1)$ (mean $1$), $\\Lambda(\\theta)=-\\log(1-\\theta)$ for $\\theta<1$ and $I(x)=x-1-\\log x$ on $(0,\\infty)$ — the <em>Itakura–Saito</em> divergence from $1$. Note $I(x)$ is asymmetric: large $x$ is more punishing than small $x$.</p>\n\n<div class=\"note\"><strong>Reading off probabilities.</strong> If $I$ is strictly convex with minimum at $\\mu$, a quadratic Taylor expansion $I(x)\\approx\\tfrac{1}{2}I''(\\mu)(x-\\mu)^2$ recovers the central limit theorem: $\\sqrt n(\\bar X_n-\\mu)\\Rightarrow\\mathcal{N}(0,1/I''(\\mu))$. The CLT is the LDP <em>linearised</em> at $\\mu$, and $I''(\\mu)=1/\\sigma^2$.</div>\n\n"
+          "html": "<section id=\"rate-function\">\n<h2>2. Reading a rate function</h2>\n<p>The central limit theorem also says something about $\\bar X_n$. Can we not simply use the normal distribution for rare events? Here are three distributions. The dashed parabola is what we would get from the normal distribution with the same mean and variance.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "large-dev-rate-gallery",
+          "slug": "rare-planes",
           "params": {
-            "widgetId": "w-rate",
-            "title": "Rate-function gallery",
-            "hint": "compare $I$ across families and zoom on the LLN minimum",
-            "bodyMarkup": "  <svg id=\"rate-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Rate function I(x) for several i.i.d. families</title></svg>\n  <div class=\"row\">\n    <button id=\"r-gauss\" class=\"active\">Gaussian I(x)=x²/2</button>\n    <button id=\"r-bern\">Bernoulli p=½</button>\n    <button id=\"r-exp\">Exp(1)</button>\n    <button id=\"r-poisson\">Poisson(1)</button>\n  </div>\n  <div class=\"row\">\n    <label for=\"r-zoom\">zoom near minimum</label>\n    <input id=\"r-zoom\" type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0\">\n    <span id=\"r-zoom-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"r-out\"></div>",
-            "sectionComment": "=============================== §2 Rate-function gallery ===============================",
-            "bodyScript": "  const svg = $(\"#rate-svg\"), out = $(\"#r-out\");\n  const zoom = $(\"#r-zoom\"), zv = $(\"#r-zoom-v\");\n  const W = 760, H = 320, padL = 50, padR = 30, padT = 25, padB = 45;\n  const families = {\n    gauss:   {mean:0, fn:x=> x*x/2,                   xMin:-3, xMax:3,   label:\"Gaussian\"},\n    bern:    {mean:0.5, fn:x=> (x<=0||x>=1)? Infinity : x*Math.log(2*x)+(1-x)*Math.log(2*(1-x)),\n              xMin:0, xMax:1,   label:\"Bernoulli p=½\"},\n    exp:     {mean:1, fn:x=> x<=0 ? Infinity : x - 1 - Math.log(x), xMin:0.05, xMax:4, label:\"Exp(1)\"},\n    poisson: {mean:1, fn:x=> x<=0 ? Infinity : x*Math.log(x) - x + 1, xMin:0.05, xMax:4, label:\"Poisson(1)\"}\n  };\n  let active = \"gauss\";\n  function draw(){\n    svg.innerHTML = \"\";\n    const F = families[active];\n    const z = +zoom.value;\n    zv.textContent = \"×\" + (1 + 4*z).toFixed(2);\n    // x range collapses toward the mean as z→1\n    const half = (F.xMax - F.xMin)/2 / (1 + 4*z);\n    const xMin = F.mean - half, xMax = F.mean + half;\n    const N = 320;\n    let yMax = 0;\n    const pts = [];\n    for(let i = 0; i <= N; i++){\n      const x = xMin + (xMax - xMin)*i/N;\n      const y = F.fn(x);\n      pts.push({x, y});\n      if(isFinite(y)) yMax = Math.max(yMax, y);\n    }\n    yMax = Math.max(yMax, 0.4);\n    function px(x){ return padL + (x - xMin)/(xMax - xMin) * (W - padL - padR); }\n    function py(y){ return H - padB - Math.min(y, yMax)/yMax * (H - padT - padB); }\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:H-padB,x2:W-padR,y2:H-padB,stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL,y1:padT,x2:padL,y2:H-padB,stroke:\"var(--line)\"}));\n    // gridlines / ticks\n    for(let k = 0; k <= 4; k++){\n      const yv = yMax*k/4;\n      const yp = py(yv);\n      svg.appendChild(SVG(\"line\",{x1:padL, y1:yp, x2:W-padR, y2:yp,\n        stroke:\"var(--line)\", \"stroke-dasharray\":\"2 4\", opacity:0.4}));\n      const t = SVG(\"text\",{x:padL-8, y:yp+4, \"text-anchor\":\"end\", \"font-size\":10, fill:\"var(--mute)\"});\n      t.textContent = yv.toFixed(2);\n      svg.appendChild(t);\n    }\n    // x ticks\n    for(let k = 0; k <= 4; k++){\n      const xv = xMin + (xMax - xMin)*k/4;\n      const xp = px(xv);\n      const t = SVG(\"text\",{x:xp, y:H-padB+14, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--mute)\"});\n      t.textContent = xv.toFixed(2);\n      svg.appendChild(t);\n    }\n    // curve\n    let d = \"\";\n    for(const p of pts){\n      if(!isFinite(p.y)) continue;\n      d += (d ? \"L\" : \"M\") + px(p.x) + \" \" + py(p.y) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2.2}));\n    // mean marker\n    const mp = px(F.mean);\n    if(mp >= padL && mp <= W - padR){\n      svg.appendChild(SVG(\"line\",{x1:mp, y1:padT, x2:mp, y2:H-padB,\n        stroke:\"var(--green)\", \"stroke-dasharray\":\"3 3\", opacity:0.7}));\n      const t = SVG(\"text\",{x:mp + 4, y:padT + 12, \"font-size\":11, fill:\"var(--green)\"});\n      t.textContent = \"μ = \" + F.mean;\n      svg.appendChild(t);\n    }\n    // axis labels\n    const xl = SVG(\"text\",{x:W - padR, y:H - padB - 6, \"text-anchor\":\"end\", \"font-size\":12, fill:\"var(--mute)\"});\n    xl.textContent = \"x\"; svg.appendChild(xl);\n    const yl = SVG(\"text\",{x:padL + 6, y:padT + 12, \"font-size\":12, fill:\"var(--mute)\"});\n    yl.textContent = \"I(x)\"; svg.appendChild(yl);\n    // family label\n    const fl = SVG(\"text\",{x:W - padR - 10, y:padT + 14, \"text-anchor\":\"end\", \"font-size\":12, fill:\"var(--yellow)\", \"font-weight\":600});\n    fl.textContent = F.label;\n    svg.appendChild(fl);\n    // sample I-values\n    const xs = [F.mean - half/2, F.mean + half/2];\n    out.textContent = \"I(\" + xs[0].toFixed(3) + \") = \" + F.fn(xs[0]).toFixed(4) +\n                      \"    I(\" + xs[1].toFixed(3) + \") = \" + F.fn(xs[1]).toFixed(4) +\n                      \"\\nI(μ) = \" + F.fn(F.mean).toFixed(4) + \"  (LLN minimum is 0)\";\n  }\n  document.querySelectorAll(\"#w-rate .row button\").forEach(b=>{\n    b.addEventListener(\"click\",()=>{\n      document.querySelectorAll(\"#w-rate .row button\").forEach(x=>x.classList.remove(\"active\"));\n      b.classList.add(\"active\");\n      active = b.id.replace(\"r-\",\"\");\n      draw();\n    });\n  });\n  zoom.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-ld-shapes",
+            "title": "Not only a parabola",
+            "hint": "drag $x$ and choose the distribution; yellow is the rate function",
+            "figure": "shapes",
+            "controls": "<div class=\"row\" id=\"ha-k\" role=\"group\" aria-label=\"Choose the distribution\"><button type=\"button\" data-v=\"normal\">normal</button><button type=\"button\" data-v=\"coin\">fair coin</button><button type=\"button\" data-v=\"wait\">waiting times</button></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<table class=\"plain small\" style=\"max-width:480px\">\n<thead><tr><th>distribution of X</th><th>$\\Lambda(\\theta)$</th><th>$I(x)$</th></tr></thead>\n<tbody>\n<tr><th>normal, $\\mu$, $\\sigma^2$</th><td>$\\mu\\theta+\\frac{\\sigma^2\\theta^2}2$</td><td>$\\frac{(x-\\mu)^2}{2\\sigma^2}$</td></tr>\n<tr><th>coin, $0$ or $1$</th><td>$\\ln(1-p+pe^\\theta)$</td><td>$x\\ln\\frac xp+(1-x)\\ln\\frac{1-x}{1-p}$</td></tr>\n<tr><th>density $e^{-x}$, $x\\ge0$</th><td>$-\\ln(1-\\theta)$, $\\theta\\lt1$</td><td>$x-1-\\ln x$</td></tr>\n</tbody></table>\n<p>The coin has $I(x)=\\infty$ for $x$ outside $[0,1]$, and the waiting times for $x\\le0$.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $\\Lambda(\\theta)$ be finite in an interval around $0$, and let $\\sigma^2\\gt0$ be the variance of $X$. Then $I$ is convex, $I\\ge0$, and $I(x)=0$ only for $x=\\mu$. Close to $\\mu$ one has $I(x)=\\frac{(x-\\mu)^2}{2\\sigma^2}+O\\bigl(|x-\\mu|^3\\bigr)$.</div>\n<p><strong>Proof.</strong> For each $\\theta$ the function $x\\mapsto\\theta x-\\Lambda(\\theta)$ is linear, and a supremum of linear functions is convex. For $\\theta=0$ it is $0$, so $I\\ge0$. We have $\\Lambda(0)=0$, $\\Lambda'(0)=\\mu$ and $\\Lambda''(0)=\\sigma^2$, so $\\theta x-\\Lambda(\\theta)=\\theta(x-\\mu)-\\frac{\\sigma^2\\theta^2}2+O(\\theta^3)$. If $x\\ne\\mu$, this is positive for a small $\\theta$ with the sign of $x-\\mu$. So $I(x)\\gt0$. Since $\\Lambda(\\theta)\\ge\\theta\\mu$, we have $I(\\mu)=0$. If $x$ is close to $\\mu$, the largest value lies at a small $\\theta$ with $\\theta\\approx\\frac{x-\\mu}{\\sigma^2}$, and there it has the size that the theorem says. $\\square$</p>\n<p>So the parabola is right near the mean, and there the two theorems agree. Farther away the whole distribution counts, not only its variance.</p>\n<h3>More than half-lines</h3>\n<p>We also want the probabilities of other sets. The idea is that a rare event happens in the least improbable way. So only the smallest value of $I$ on the set counts.</p>\n<div class=\"ok\"><strong>Definition.</strong> Random points $Y_n$ of a metric space satisfy a <strong>large deviation principle</strong> with the rate function $I$, a function with values in $[0,\\infty]$ whose sets $\\{I\\le c\\}$ are closed, if <p style=\"text-align:center\">$\\displaystyle \\limsup_{n\\to\\infty}\\frac1n\\ln\\mathbb P(Y_n\\in F)\\le-\\inf_FI,\\qquad\\liminf_{n\\to\\infty}\\frac1n\\ln\\mathbb P(Y_n\\in G)\\ge-\\inf_GI$</p> for each closed set $F$ and each open set $G$.</div>\n<p>Under the conditions of Cramér's theorem the means $\\bar X_n$ satisfy it. (It even holds without any condition on $\\Lambda$.)</p>\n<p><strong>Example.</strong> For a fair coin the probability that the share of heads is at most $0.3$ or at least $0.8$ falls with the rate $\\min(I(0.3),I(0.8))=I(0.3)\\approx0.082$. If the event happens, the share is almost always close to $0.3$.</p>\n<div class=\"ok\"><strong>Theorem (contraction).</strong> Let $Y_n$ satisfy a large deviation principle with the rate function $I$, whose sets $\\{I\\le c\\}$ are compact, and let $f$ be a continuous map into another metric space. Then $f(Y_n)$ satisfies one with the rate function $J(z)=\\inf\\{I(y):f(y)=z\\}$.</div>\n<p><strong>Proof</strong> of the two bounds. The event $f(Y_n)\\in F$ is the event $Y_n\\in f^{-1}(F)$, and $f^{-1}(F)$ is closed or open if $F$ is. The infimum of $I$ over $f^{-1}(F)$ is the infimum of $J$ over $F$. (The compact sets are needed to show that the sets $\\{J\\le c\\}$ are closed.) $\\square$</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -91,23 +132,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./large-deviations.html#gartner-ellis\">Large deviations</a> · Gärtner–Ellis theorem</div>\n    <div><a href=\"./large-deviations.html#sanov\">Large deviations</a> · Sanov's theorem</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-rate"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -116,23 +153,33 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"sanov\">\n<h2>3. Sanov's theorem and KL divergence</h2>\n\n<p>Cramér tracks the empirical mean $\\bar X_n$. <strong>Sanov's theorem</strong> tracks the <em>full empirical distribution</em>\n$$L_n=\\frac{1}{n}\\sum_{i=1}^n\\delta_{X_i}\\in\\mathcal{P}(\\mathcal{X})$$\nof i.i.d.\\ samples from $\\mu$. It is the LDP on the space of probability measures: for measurable $A\\subset\\mathcal{P}(\\mathcal{X})$,\n$$\\mathbb{P}(L_n\\in A)\\asymp\\exp\\Bigl(-n\\inf_{\\nu\\in A}H(\\nu\\,\\|\\,\\mu)\\Bigr),$$\nwhere $H(\\nu\\,\\|\\,\\mu)=\\int\\log(d\\nu/d\\mu)\\,d\\nu$ (= $+\\infty$ if $\\nu\\not\\ll\\mu$) is the <strong>Kullback–Leibler divergence</strong>.</p>\n\n<p>This is the most basic instance of the slogan \"<em>entropy is the rate function of i.i.d.\\ statistics</em>.\" On a finite alphabet $\\mathcal{X}=\\{a_1,\\ldots,a_k\\}$, $L_n$ is just the histogram, and\n$$H(\\nu\\,\\|\\,\\mu)=\\sum_{i=1}^k\\nu_i\\log\\frac{\\nu_i}{\\mu_i}.$$\nBy Pinsker, $H\\ge 2\\|\\nu-\\mu\\|_{TV}^2$, so KL controls every weaker metric.</p>\n\n<div class=\"note\"><strong>Cramér from Sanov via contraction.</strong> The empirical mean is a continuous functional of $L_n$: $\\bar X_n=\\int x\\,dL_n(x)$. The <strong>contraction principle</strong> says: if $L_n$ satisfies an LDP with rate $H(\\,\\cdot\\,\\|\\,\\mu)$ and $f$ is continuous, then $f(L_n)$ has rate $I(y)=\\inf\\{H(\\nu\\,\\|\\,\\mu):\\int x\\,d\\nu(x)=y\\}$. Solving the constrained minimisation by Lagrange multipliers reproduces $I(y)=\\sup_\\theta\\{\\theta y-\\Lambda(\\theta)\\}$.</div>\n\n<p><strong>Worked example: biased coin.</strong> $\\mu=\\text{Ber}(1/2)$, target $\\nu=\\text{Ber}(p)$. Then $H(\\nu\\,\\|\\,\\mu)=p\\log(2p)+(1-p)\\log(2(1-p))$. The probability that $n$ fair coin flips produce a fraction-of-heads close to $p=0.9$ is approximately $e^{-n\\cdot 0.368}$. For $n=100$ this is $\\approx e^{-36.8}\\approx 10^{-16}$ — astronomically rare, but the rate is sharp.</p>\n\n"
+          "html": "<section id=\"sanov\">\n<h2>3. What does a rare sample look like?</h2>\n<p>Somebody throws a die with the numbers $1$, $2$ and $3$, all equally probable. After $100$ throws the mean is $2.5$. This is very improbable, but it has happened. How many throws have shown $1$, $2$ and $3$?</p>\n<p>We now look at all shares at once. Let $\\mu$ be a distribution on a finite set, where each element $a$ has a probability $\\mu(a)\\gt0$. After $n$ independent throws let $L_n(a)$ be the share of the throws that show $a$. Then $L_n$ is itself a distribution, and it is random.</p>\n<div class=\"ok\"><strong>Definition.</strong> The <strong>relative entropy</strong> of a distribution $\\nu$ with respect to $\\mu$ is <p style=\"text-align:center\">$\\displaystyle H(\\nu\\|\\mu)=\\sum_a\\nu(a)\\ln\\frac{\\nu(a)}{\\mu(a)},$</p> where a term with $\\nu(a)=0$ counts as $0$.</div>\n<p>It is $\\ge0$, and it is $0$ only for $\\nu=\\mu$. The page on <a href=\"./information-theory.html#kl-divergence\">information theory</a> explains it in detail.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "large-dev-sanov-kl",
+          "slug": "rare-planes",
           "params": {
-            "widgetId": "w-sanov",
-            "title": "Empirical histogram vs.\\ KL rate",
-            "hint": "edit target $\\nu$ on a 4-letter alphabet",
-            "bodyMarkup": "  <svg id=\"sanov-svg\" viewBox=\"0 0 760 280\" width=\"760\" height=\"280\"><title>Sanov's theorem: empirical histogram and KL divergence</title></svg>\n  <div class=\"row\">\n    <label for=\"s-q1\">ν(a) <span id=\"s-q1-v\" class=\"small\"></span></label>\n    <input id=\"s-q1\" type=\"range\" min=\"0.02\" max=\"0.92\" step=\"0.01\" value=\"0.4\">\n  </div>\n  <div class=\"row\">\n    <label for=\"s-q2\">ν(b) <span id=\"s-q2-v\" class=\"small\"></span></label>\n    <input id=\"s-q2\" type=\"range\" min=\"0.02\" max=\"0.92\" step=\"0.01\" value=\"0.3\">\n  </div>\n  <div class=\"row\">\n    <label for=\"s-q3\">ν(c) <span id=\"s-q3-v\" class=\"small\"></span></label>\n    <input id=\"s-q3\" type=\"range\" min=\"0.02\" max=\"0.92\" step=\"0.01\" value=\"0.2\">\n  </div>\n  <div class=\"readout\" id=\"s-out\"></div>",
-            "sectionComment": "=============================== §3 Sanov: empirical histogram + KL ===============================",
-            "bodyScript": "  const svg = $(\"#sanov-svg\"), out = $(\"#s-out\");\n  const q1 = $(\"#s-q1\"), q2 = $(\"#s-q2\"), q3 = $(\"#s-q3\");\n  const v1 = $(\"#s-q1-v\"), v2 = $(\"#s-q2-v\"), v3 = $(\"#s-q3-v\");\n  const W = 760, H = 280, padT = 30, padB = 60;\n  const mu = [0.25, 0.25, 0.25, 0.25]; // reference uniform\n  const labels = [\"a\",\"b\",\"c\",\"d\"];\n  function normalise(){\n    let a = +q1.value, b = +q2.value, c = +q3.value;\n    let d = 1 - a - b - c;\n    if(d < 0.02){\n      const s = a + b + c;\n      const scale = 0.98/s;\n      a *= scale; b *= scale; c *= scale; d = 0.02;\n    }\n    return [a, b, c, d];\n  }\n  function kl(nu, mu){\n    let s = 0;\n    for(let i = 0; i < nu.length; i++){\n      if(nu[i] <= 0) continue;\n      s += nu[i] * Math.log(nu[i]/mu[i]);\n    }\n    return s;\n  }\n  function draw(){\n    const nu = normalise();\n    v1.textContent = nu[0].toFixed(2);\n    v2.textContent = nu[1].toFixed(2);\n    v3.textContent = nu[2].toFixed(2);\n    svg.innerHTML = \"\";\n    // 2 grouped bars per letter: mu and nu\n    const groupW = 130, gap = 40;\n    const startX = (W - 4*groupW - 3*gap)/2;\n    const barH = 160;\n    const baseY = H - padB;\n    const topY = baseY - barH;\n    // baseline\n    svg.appendChild(SVG(\"line\",{x1:30, y1:baseY, x2:W-30, y2:baseY, stroke:\"var(--line)\"}));\n    for(let i = 0; i < 4; i++){\n      const gx = startX + i*(groupW + gap);\n      const muH = mu[i] * barH;\n      const nuH = nu[i] * barH;\n      // mu bar (left half)\n      svg.appendChild(SVG(\"rect\",{x:gx, y:baseY - muH, width:groupW/2 - 4, height:muH,\n        fill:\"var(--violet)\", opacity:0.85}));\n      // nu bar (right half)\n      svg.appendChild(SVG(\"rect\",{x:gx + groupW/2 + 4, y:baseY - nuH, width:groupW/2 - 4, height:nuH,\n        fill:\"var(--yellow)\", opacity:0.9}));\n      // letter label\n      const lt = SVG(\"text\",{x:gx + groupW/2, y:baseY + 18, \"text-anchor\":\"middle\", \"font-size\":13, fill:\"var(--ink)\", \"font-weight\":600});\n      lt.textContent = labels[i];\n      svg.appendChild(lt);\n      // value labels\n      const mt = SVG(\"text\",{x:gx + groupW/4 - 2, y:baseY - muH - 4, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--violet)\"});\n      mt.textContent = mu[i].toFixed(2);\n      svg.appendChild(mt);\n      const nt = SVG(\"text\",{x:gx + 3*groupW/4 + 4, y:baseY - nuH - 4, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--yellow)\"});\n      nt.textContent = nu[i].toFixed(2);\n      svg.appendChild(nt);\n    }\n    // legend at top\n    svg.appendChild(SVG(\"rect\",{x:50, y:padT, width:14, height:10, fill:\"var(--violet)\"}));\n    let lt = SVG(\"text\",{x:70, y:padT + 9, \"font-size\":11, fill:\"var(--mute)\"});\n    lt.textContent = \"μ (uniform reference)\";\n    svg.appendChild(lt);\n    svg.appendChild(SVG(\"rect\",{x:240, y:padT, width:14, height:10, fill:\"var(--yellow)\"}));\n    lt = SVG(\"text\",{x:260, y:padT + 9, \"font-size\":11, fill:\"var(--mute)\"});\n    lt.textContent = \"ν (target)\";\n    svg.appendChild(lt);\n    const klv = kl(nu, mu);\n    // P(L_n ≈ ν) ≈ e^{-n·KL}\n    const ns = [10, 100, 1000];\n    const probs = ns.map(n => \"n=\" + n + \": ≍ exp(−\" + (n*klv).toFixed(2) + \") ≈ \" +\n      (n*klv > 30 ? \"e^−\" + (n*klv).toFixed(1) : Math.exp(-n*klv).toExponential(2))).join(\"    \");\n    out.textContent = \"H(ν‖μ) = \" + klv.toFixed(4) + \" nats    \" + probs +\n      \"\\nUniform μ achieves H = 0; the further ν is from μ in KL, the rarer the empirical histogram.\";\n  }\n  q1.addEventListener(\"input\", draw);\n  q2.addEventListener(\"input\", draw);\n  q3.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-ld-triangle",
+            "title": "The nearest way to be unusual",
+            "hint": "drag the distribution $\\nu$; in the green part the mean is $2.5$ or more",
+            "figure": "triangle"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem.</strong> Let the finite set have $k$ elements, and let $\\nu$ be a distribution for which all $n\\,\\nu(a)$ are whole numbers. Then <p style=\"text-align:center\">$\\displaystyle \\frac1{(n+1)^k}\\,e^{-nH(\\nu\\|\\mu)}\\le\\mathbb P(L_n=\\nu)\\le e^{-nH(\\nu\\|\\mu)}.$</p></div>\n<p><strong>Proof.</strong> A single sequence of throws with the shares $\\nu$ has the probability $\\prod_a\\mu(a)^{n\\nu(a)}$. If we throw with the distribution $\\nu$ instead, it has the probability $\\prod_a\\nu(a)^{n\\nu(a)}$. The quotient of the two is $e^{-nH(\\nu\\|\\mu)}$, the same for all these sequences. So</p>\n<p style=\"text-align:center\">$\\displaystyle \\mathbb P_\\mu(L_n=\\nu)=e^{-nH(\\nu\\|\\mu)}\\,\\mathbb P_\\nu(L_n=\\nu).$</p>\n<p>The last factor is at most $1$. This is the upper bound. For the lower one we need: if we throw with $\\nu$, then $\\nu$ is the most probable value of $L_n$. There are at most $(n+1)^k$ possible values, so the most probable one has at least the probability $(n+1)^{-k}$.</p>\n<p>To see this, compare $\\nu$ with another possible value $\\rho$. If $\\nu(a)=0\\lt\\rho(a)$ for some $a$, then $\\rho$ has the probability $0$. Otherwise we use $\\frac{r!}{s!}\\ge s^{\\,r-s}$, which holds for all whole numbers $r,s\\ge0$ with $0^0=1$. With $s=n\\nu(a)$ and $r=n\\rho(a)$ we get</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{\\mathbb P_\\nu(L_n=\\nu)}{\\mathbb P_\\nu(L_n=\\rho)}=\\prod_a\\frac{(n\\rho(a))!}{(n\\nu(a))!}\\,\\nu(a)^{n\\nu(a)-n\\rho(a)}\\ge\\prod_an^{\\,n\\rho(a)-n\\nu(a)}=1.\\qquad\\square$</p>\n<p>The number $(n+1)^k$ grows only like a power of $n$. On the scale of the exponents it does not count.</p>\n<div class=\"ok\"><strong>Theorem (Sanov).</strong> Let $A$ be a set of distributions on the finite set that is the closure of a non-empty open set of distributions. Then <p style=\"text-align:center\">$\\displaystyle \\lim_{n\\to\\infty}\\frac1n\\ln\\mathbb P(L_n\\in A)=-\\min_{\\nu\\in A}H(\\nu\\|\\mu).$</p></div>\n<p><strong>Proof.</strong> At most $(n+1)^k$ values of $L_n$ lie in $A$. Each has a probability of at most $e^{-n\\min_AH}$. This gives the upper bound. For the lower bound we take an open set $B$ with the closure $A$. For large $n$ the possible values of $L_n$ come as close as we like to each point of $B$. Since $H$ is continuous, we find possible $\\nu_n$ in $A$ with $H(\\nu_n\\|\\mu)\\to\\min_AH$, and we use the lower bound of the last theorem. $\\square$</p>\n<h3>The answer for the die</h3>\n<p>Let the elements $a$ be <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a>. For each $\\theta$ let $\\mu_\\theta(a)=e^{\\theta a-\\Lambda(\\theta)}\\mu(a)$ be the tilted distribution of section 1. For each $\\nu$ with the mean $x$ we compute</p>\n<p style=\"text-align:center\">$\\displaystyle H(\\nu\\|\\mu)=H(\\nu\\|\\mu_\\theta)+\\theta x-\\Lambda(\\theta).$</p>\n<p>Let $x$ lie strictly between the smallest and the largest $a$. Then we can choose $\\theta$ so that $\\mu_\\theta$ also has the mean $x$. The first term on the right is $\\ge0$, and it is $0$ only for $\\nu=\\mu_\\theta$. So among all distributions with the mean $x$ the tilted one has the smallest relative entropy, and this smallest value is $I(x)$. For an $X$ with finitely many values, Cramér's theorem follows from Sanov's theorem.</p>\n<p><strong>Example.</strong> For the die we need $\\frac{\\sum_aa\\,e^{\\theta a}}{\\sum_ae^{\\theta a}}=2.5$. With $u=e^\\theta$ this is $u^2-u-3=0$, so $u\\approx2.303$. The shares are in the ratio $1:u:u^2$. They are about $0.116$, $0.268$ and $0.616$. So we expect $12$, $27$ and $62$ throws. (The sum is $101$ because we rounded.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -141,23 +188,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./information-theory.html#kl-divergence\">Information theory</a> · Kullback–Leibler divergence</div>\n    <div><a href=\"./large-deviations.html#applications\">Large deviations</a> · Applications: Schilder, Freidlin–Wentzell, entropy</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-sanov"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -166,23 +209,34 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"gartner-ellis\">\n<h2>4. Gärtner–Ellis: beyond i.i.d.</h2>\n\n<p>Cramér assumes i.i.d.\\ summands, which is a strong restriction. The <strong>Gärtner–Ellis theorem</strong> replaces \"i.i.d.\\ log-MGF\" with a <em>limiting log-MGF at scale $n$</em>:\n$$\\Lambda(\\theta)\\ :=\\ \\lim_{n\\to\\infty}\\frac{1}{n}\\log\\mathbb{E}\\bigl[e^{n\\theta\\bar X_n}\\bigr].$$\nIf this limit exists, is finite on a neighbourhood of $0$, and is <strong>essentially smooth</strong> (differentiable in the interior of its effective domain with $|\\Lambda'|\\to\\infty$ at the boundary), then $\\bar X_n$ satisfies an LDP with rate $I=\\Lambda^*$.</p>\n\n<p>This covers a wide zoo: ergodic <a href=\"./probability-theory.html#markov\" data-auto-inline-link=\"1\" data-concept-id=\"markov-chains\" data-blurb=\"A memoryless stochastic process on a state space; steps compose by multiplying transition matrices, and a finite chain that is irreducible and aperiodic converges to its unique stationary distribution.\">Markov chains</a> (where $\\Lambda$ comes from the Perron eigenvalue of the tilted transition operator), stationary <a href=\"./kernel-methods-and-rkhs.html#gp\" data-auto-inline-link=\"1\" data-concept-id=\"km-gp\" data-blurb=\"A Gaussian process is a distribution over functions whose finite marginals are Gaussian with covariance $k$. GP regression returns a posterior mean $m(x_*)=k_*^\\top(K+\\sigma^2 I)^{-1}y$ and a predictive variance — kernel ridge plus calibrated uncertainty.\">Gaussian processes</a> (where $\\Lambda$ involves the spectral density), and bounded weakly dependent sums.</p>\n\n<p><strong>Worked example: AR(1) chain.</strong> Let $X_n=\\rho X_{n-1}+\\xi_n$ with $\\xi_n\\sim\\mathcal{N}(0,1)$ i.i.d., stationary mean $0$, variance $1/(1-\\rho^2)$. The limiting log-MGF for $\\bar X_n$ is\n$$\\Lambda(\\theta)=\\frac{\\theta^2}{2(1-\\rho)^2},\\qquad I(x)=\\frac{(1-\\rho)^2 x^2}{2}.$$\nPersistence ($\\rho>0$) <em>flattens</em> the rate function — large deviations become less rare because the chain \"drifts\" coherently rather than averaging out.</p>\n\n<div class=\"note\"><strong>Why essential smoothness?</strong> Without it, the upper bound of the LDP still holds, but the lower bound can fail at <em>exposed</em> points $x$ where $I(x)$ is achieved only at the boundary of $\\Lambda$'s domain. A classic counterexample: $\\Lambda$ piecewise linear (e.g.\\ for rare-event-conditioned chains) — then $\\Lambda^*$ has flat regions and some atypical values are unreachable by tilting.</div>\n\n"
+          "html": "<section id=\"gartner-ellis\">\n<h2>4. Throws that remember</h2>\n<p>In real life the next value often depends on the last one. If it rains today, it will more probably rain tomorrow. How rare is a month with rain on $80\\,\\%$ of the days?</p>\n<p>Our coin now keeps its side with the probability $s$, and it changes it with the probability $1-s$. The first throw is fair. For $s=\\frac12$ the throws are independent.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "large-dev-gartner-ar1",
+          "slug": "rare-planes",
           "params": {
-            "widgetId": "w-gartner",
-            "title": "AR(1): how persistence reshapes $I(x)$",
-            "hint": "$\\rho=0$ recovers Cramér; $\\rho\\to 1$ flattens",
-            "bodyMarkup": "  <svg id=\"gartner-svg\" viewBox=\"0 0 760 320\" width=\"760\" height=\"320\"><title>Gärtner–Ellis: rate function for AR(1) chain at varying persistence</title></svg>\n  <div class=\"row\">\n    <label for=\"g-rho\">persistence ρ</label>\n    <input id=\"g-rho\" type=\"range\" min=\"-0.95\" max=\"0.95\" step=\"0.01\" value=\"0.5\">\n    <span id=\"g-rho-v\" class=\"small\"></span>\n  </div>\n  <div class=\"row\">\n    <label for=\"g-x\">target $x$</label>\n    <input id=\"g-x\" type=\"range\" min=\"-3\" max=\"3\" step=\"0.01\" value=\"1\">\n    <span id=\"g-x-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"g-out\"></div>",
-            "sectionComment": "=============================== §4 Gärtner–Ellis: AR(1) ===============================",
-            "bodyScript": "  const svg = $(\"#gartner-svg\"), out = $(\"#g-out\");\n  const rho = $(\"#g-rho\"), rv = $(\"#g-rho-v\");\n  const xs = $(\"#g-x\"), xv = $(\"#g-x-v\");\n  const W = 760, H = 320, padL = 60, padR = 40, padT = 25, padB = 50;\n  const xMin = -3, xMax = 3;\n  function rateFor(r){\n    const k = (1 - r)*(1 - r) / 2;\n    return x => k*x*x;\n  }\n  function px(x){ return padL + (x - xMin)/(xMax - xMin) * (W - padL - padR); }\n  function draw(){\n    const r = +rho.value;\n    const x = +xs.value;\n    rv.textContent = r.toFixed(2);\n    xv.textContent = x.toFixed(2);\n    svg.innerHTML = \"\";\n    const yMax = 4;\n    function py(y){ return H - padB - Math.min(y, yMax)/yMax * (H - padT - padB); }\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL, y1:H-padB, x2:W-padR, y2:H-padB, stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL, y1:padT, x2:padL, y2:H-padB, stroke:\"var(--line)\"}));\n    // gridlines\n    for(let k = 1; k <= 4; k++){\n      const yp = py(k);\n      svg.appendChild(SVG(\"line\",{x1:padL, y1:yp, x2:W-padR, y2:yp,\n        stroke:\"var(--line)\", \"stroke-dasharray\":\"2 4\", opacity:0.4}));\n      const t = SVG(\"text\",{x:padL-8, y:yp+4, \"text-anchor\":\"end\", \"font-size\":10, fill:\"var(--mute)\"});\n      t.textContent = String(k);\n      svg.appendChild(t);\n    }\n    for(let k = -3; k <= 3; k++){\n      const xp = px(k);\n      const t = SVG(\"text\",{x:xp, y:H-padB+14, \"text-anchor\":\"middle\", \"font-size\":10, fill:\"var(--mute)\"});\n      t.textContent = String(k);\n      svg.appendChild(t);\n    }\n    // ghost rho=0 (Cramér / Gaussian)\n    const ghostFn = rateFor(0);\n    let dg = \"\";\n    for(let i = 0; i <= 240; i++){\n      const xx = xMin + (xMax - xMin)*i/240;\n      dg += (dg ? \"L\" : \"M\") + px(xx) + \" \" + py(ghostFn(xx)) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d:dg, fill:\"none\", stroke:\"var(--mute)\", \"stroke-width\":1.4, \"stroke-dasharray\":\"4 4\"}));\n    // active rate function\n    const fn = rateFor(r);\n    let d = \"\";\n    for(let i = 0; i <= 240; i++){\n      const xx = xMin + (xMax - xMin)*i/240;\n      d += (d ? \"L\" : \"M\") + px(xx) + \" \" + py(fn(xx)) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--cyan)\", \"stroke-width\":2.4}));\n    // marker at target x\n    const mp = px(x), mq = py(fn(x));\n    svg.appendChild(SVG(\"circle\",{cx:mp, cy:mq, r:5, fill:\"var(--yellow)\"}));\n    svg.appendChild(SVG(\"line\",{x1:mp, y1:mq, x2:mp, y2:py(0),\n      stroke:\"var(--yellow)\", \"stroke-dasharray\":\"3 3\"}));\n    // axis labels and legend\n    let l = SVG(\"text\",{x:W-padR, y:H-padB-6, \"text-anchor\":\"end\", \"font-size\":12, fill:\"var(--mute)\"});\n    l.textContent = \"x\"; svg.appendChild(l);\n    l = SVG(\"text\",{x:padL+6, y:padT+12, \"font-size\":12, fill:\"var(--mute)\"});\n    l.textContent = \"I(x)\"; svg.appendChild(l);\n    svg.appendChild(SVG(\"rect\",{x:W-padR-180, y:padT, width:14, height:3, fill:\"var(--mute)\"}));\n    l = SVG(\"text\",{x:W-padR-160, y:padT+6, \"font-size\":11, fill:\"var(--mute)\"});\n    l.textContent = \"ρ=0 (i.i.d.)\"; svg.appendChild(l);\n    svg.appendChild(SVG(\"rect\",{x:W-padR-180, y:padT+18, width:14, height:3, fill:\"var(--cyan)\"}));\n    l = SVG(\"text\",{x:W-padR-160, y:padT+24, \"font-size\":11, fill:\"var(--cyan)\"});\n    l.textContent = \"ρ=\" + r.toFixed(2); svg.appendChild(l);\n    out.textContent =\n      \"Λ(θ) = θ²/(2(1−ρ)²),  I(x) = (1−ρ)²·x²/2\\n\" +\n      \"ρ = \" + r.toFixed(3) + \",  I(\" + x.toFixed(2) + \") = \" + fn(x).toFixed(4) +\n      \"    (i.i.d. baseline I(x) = \" + ghostFn(x).toFixed(4) + \")\\n\" +\n      \"Persistence ratio I_ρ / I_0 = \" + (fn(x)/Math.max(ghostFn(x),1e-9)).toFixed(3);\n  }\n  rho.addEventListener(\"input\", draw);\n  xs.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-ld-sticky",
+            "title": "A coin with memory",
+            "hint": "choose $s$ and drag the share $x$ of heads",
+            "figure": "sticky",
+            "controls": "<div class=\"row\"><label for=\"st-s\">$s$</label><input id=\"st-s\" type=\"range\" min=\"1\" max=\"9\" step=\"1\" value=\"7\" aria-label=\"The probability to keep the side, in tenths\"><span id=\"st-s-v\" class=\"small\"></span></div>"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>We cannot multiply the means of the single factors any more. But the exponent of the whole sum may still have a limit, and this is all we need.</p>\n<div class=\"ok\"><strong>Theorem (Gärtner, Ellis).</strong> Let $Y_n$ be random variables for which the limit <p style=\"text-align:center\">$\\displaystyle \\Lambda(\\theta)=\\lim_{n\\to\\infty}\\frac1n\\ln\\mathbb E\\bigl[e^{n\\theta Y_n}\\bigr]$</p> exists, is finite, and has a derivative for each real $\\theta$. Then the $Y_n$ satisfy a large deviation principle with the rate function $I(x)=\\sup_\\theta(\\theta x-\\Lambda(\\theta))$.</div>\n<p><strong>Idea of the proof.</strong> The upper bound is again Markov's inequality. For the lower bound we tilt the distribution of $Y_n$ by the factor $e^{n\\theta Y_n}$. The derivative $\\Lambda'(\\theta)$ is the point to which $Y_n$ then goes. This is why we need it.</p>\n<p>For $Y_n=\\bar X_n$ with independent $X_i$ the expression does not depend on $n$, and we are back at Cramér's theorem.</p>\n<p><strong>Example: the coin with memory.</strong> Let $Y_n$ be the share of heads. We put the numbers into a matrix. Its rows belong to the present side and its columns to the next one, first tails and then heads. A step to heads gets the factor $e^\\theta$:</p>\n<p style=\"text-align:center\">$\\displaystyle M=\\begin{pmatrix}s&(1-s)e^\\theta\\\\1-s&s\\,e^\\theta\\end{pmatrix}.$</p>\n<p>Then $\\mathbb E[e^{n\\theta Y_n}]$ is a sum of entries of $M^{n-1}$ with positive factors that do not depend on $n$. So it grows like $\\lambda^n$, where $\\lambda$ is the largest eigenvalue of $M$. Hence</p>\n<p style=\"text-align:center\">$\\displaystyle \\Lambda(\\theta)=\\ln\\lambda=\\ln\\frac{s(1+e^\\theta)+\\sqrt{s^2(1+e^\\theta)^2-4(2s-1)e^\\theta}}2.$</p>\n<p>In the same way one treats each <a href=\"./random-walks-and-mixing.html#stationary\">irreducible Markov chain</a> on a finite set.</p>\n<p><strong>Example.</strong> Let $X_k=\\rho X_{k-1}+Z_k$ with $|\\rho|\\lt1$, $X_0=0$ and independent normal $Z_k$ with the mean $0$ and the variance $1$. The mean $\\bar X_n$ is normal, and $n$ times its variance goes to $\\frac1{(1-\\rho)^2}$. So $\\Lambda(\\theta)=\\frac{\\theta^2}{2(1-\\rho)^2}$ and $I(x)=\\frac{(1-\\rho)^2x^2}2$. For $\\rho$ near $1$ the rate is small.</p>\n<h3>If the derivative is missing</h3>\n<p>We have two coins. One shows heads with the probability $0.2$, the other with $0.8$. We take one of them by chance, only once, and throw it $n$ times. Now $\\Lambda(\\theta)$ is the larger of the two functions $\\ln(0.8+0.2e^\\theta)$ and $\\ln(0.2+0.8e^\\theta)$. It has a corner at $\\theta=0$, with the slopes $0.2$ and $0.8$. The formula gives $I(x)=0$ for all $x$ between $0.2$ and $0.8$. But a share of $0.5$ is rare for both coins: the true rate is $\\frac12\\ln\\frac{0.5}{0.2}+\\frac12\\ln\\frac{0.5}{0.8}\\approx0.223$. The upper bound is still right, but it says very little.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -191,7 +245,7 @@
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -199,23 +253,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./large-deviations.html#applications\">Large deviations</a> · Applications: Schilder, Freidlin–Wentzell, entropy</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-gartner"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -224,23 +274,56 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"applications\">\n<h2>5. Applications: Schilder, Freidlin–Wentzell, entropy</h2>\n\n<p>The same machinery scales up to path space and to thermodynamics.</p>\n\n<h3>Schilder's theorem</h3>\n<p>Scaled <a href=\"./probability-theory.html#brownian\" data-auto-inline-link=\"1\" data-concept-id=\"brownian-motion\" data-blurb=\"The continuous-time Gaussian process $(W_t)_{t\\ge 0}$ with independent stationary increments $W_t-W_s\\sim\\mathcal{N}(0,t-s)$ — the scaling limit of random walks and the fundamental stochastic process.\">Brownian motion</a> $\\sqrt\\varepsilon\\,W$ on $C([0,T];\\mathbb{R}^d)$ satisfies an LDP at speed $1/\\varepsilon$ with rate\n$$I(\\phi)=\\frac{1}{2}\\int_0^T|\\dot\\phi(t)|^2\\,dt\\qquad(\\phi\\text{ absolutely continuous, }\\phi(0)=0)$$\nand $I(\\phi)=+\\infty$ otherwise. The minimum-action path between two points is a straight line — Brownian sample paths \"want\" to stay still, and any deviation costs Dirichlet energy.</p>\n\n<h3>Freidlin–Wentzell</h3>\n<p>For the small-noise SDE $dX^\\varepsilon_t=b(X^\\varepsilon_t)\\,dt+\\sqrt\\varepsilon\\,dW_t$, replace $\\dot\\phi$ in Schilder's rate by the deviation from the deterministic flow:\n$$S(\\phi)=\\frac{1}{2}\\int_0^T|\\dot\\phi(t)-b(\\phi(t))|^2\\,dt.$$\nThe <strong>quasi-potential</strong> $V(x_0,y)=\\inf\\{S(\\phi):\\phi(0)=x_0,\\phi(T)=y,T\\ge 0\\}$ governs rare exit times: if $D$ is a basin of an attractor $x_0$, the mean exit time satisfies\n$$\\mathbb{E}_{x_0}[\\tau_D]\\asymp\\exp\\bigl(V(x_0,\\partial D)/\\varepsilon\\bigr).$$\nEyring–Kramers refines the prefactor; transition pathways concentrate on the <em>instanton</em>, the action minimiser through the saddle.</p>\n\n<h3>Boltzmann entropy</h3>\n<p>For an ideal gas with $n$ particles in $k$ momentum cells, the empirical occupation $L_n$ satisfies Sanov: $\\mathbb{P}(L_n\\approx\\nu)\\asymp e^{-nH(\\nu\\,\\|\\,\\mu)}$. Equivalently, the number of microstates compatible with macrostate $\\nu$ is $W\\asymp e^{nS(\\nu)}$ where $S=-H(\\nu\\,\\|\\,\\mu)$ — recovering Boltzmann's $S=k\\log W$ with $k=k_B$ the conversion to physical units. The <strong>Gibbs measure</strong> $e^{-\\beta E}/Z$ is the maximiser of $S-\\beta\\langle E\\rangle$, i.e.\\ the minimiser of free energy. Statistical mechanics, entirely from large deviations.</p>\n\n"
+          "html": "<section id=\"applications\">\n<h2>5. Rare paths</h2>\n<p>A small particle in water moves a little by chance. Can it go to a place far away? Yes, but this is rare. If it does, which way does it take?</p>\n<p>Let $W$ be <a href=\"./stochastic-calculus.html\">Brownian motion</a> and $\\varepsilon\\gt0$ a small number. The path $\\sqrt\\varepsilon\\,W$ stays near $0$. We ask for the probability that it is close to a given path $\\varphi$ with $\\varphi(0)=0$ on $[0,1]$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "large-dev-schilder-paths",
+          "slug": "rare-planes",
           "params": {
-            "widgetId": "w-app",
-            "title": "Schilder paths and Freidlin–Wentzell action",
-            "hint": "drag the endpoint — minimum-action path adjusts",
-            "bodyMarkup": "  <svg id=\"app-svg\" viewBox=\"0 0 760 360\" width=\"760\" height=\"360\"><title>Schilder/Freidlin-Wentzell: minimum-action path under drift</title></svg>\n  <div class=\"row\">\n    <label for=\"a-mode\">drift $b(x)$</label>\n    <select id=\"a-mode\">\n      <option value=\"zero\">zero (Schilder)</option>\n      <option value=\"linear\">linear pull to 0 ($b=-x$)</option>\n      <option value=\"double\">double-well $b=x-x^3$</option>\n    </select>\n  </div>\n  <div class=\"row\">\n    <label for=\"a-y\">endpoint $y$</label>\n    <input id=\"a-y\" type=\"range\" min=\"-2\" max=\"2\" step=\"0.01\" value=\"1.5\">\n    <span id=\"a-y-v\" class=\"small\"></span>\n  </div>\n  <div class=\"readout\" id=\"a-out\"></div>",
-            "sectionComment": "=============================== §5 Schilder / Freidlin–Wentzell paths ===============================",
-            "bodyScript": "  const svg = $(\"#app-svg\"), out = $(\"#a-out\");\n  const mode = $(\"#a-mode\"), ys = $(\"#a-y\"), yv = $(\"#a-y-v\");\n  const W = 760, H = 360, padL = 60, padR = 30, padT = 30, padB = 50;\n  const T = 1, N = 80;\n  function bDrift(x, kind){\n    if(kind === \"zero\")   return 0;\n    if(kind === \"linear\") return -x;\n    if(kind === \"double\") return x - x*x*x;\n    return 0;\n  }\n  function buildPath(yEnd, kind){\n    // Schilder: zero-drift minimum-action path is the straight line\n    // (φ(t) = (t/T) y_end). Under non-zero drift we approximate the\n    // Freidlin–Wentzell minimiser by Newton-style relaxation of\n    // S(φ) = (1/2) ∫ |dφ/dt − b(φ)|² dt with fixed endpoints. A few\n    // gradient steps suffice for a visual minimiser.\n    const dt = T/N;\n    const phi = new Array(N+1);\n    for(let i = 0; i <= N; i++) phi[i] = (i/N) * yEnd;\n    if(kind === \"zero\") return phi;\n    const lr = 0.05;\n    for(let it = 0; it < 200; it++){\n      const grad = new Array(N+1).fill(0);\n      for(let i = 0; i < N; i++){\n        const phidot = (phi[i+1] - phi[i])/dt;\n        const mid = 0.5*(phi[i] + phi[i+1]);\n        const v = phidot - bDrift(mid, kind);\n        // contribution to S: 0.5 * v^2 * dt; dS/dphi[i+1] = v · (1/dt − 0.5 b'(mid))\n        const bDeriv = (kind === \"linear\") ? -1 : (1 - 3*mid*mid);\n        const dSdMid = -v * bDeriv * 0.5 * dt;\n        const dSdPhi_ip1 = v * 1.0;\n        const dSdPhi_i   = -v * 1.0;\n        grad[i+1] += dSdPhi_ip1 + dSdMid;\n        grad[i]   += dSdPhi_i   + dSdMid;\n      }\n      // fix endpoints\n      grad[0] = 0; grad[N] = 0;\n      for(let i = 1; i < N; i++) phi[i] -= lr * grad[i];\n    }\n    return phi;\n  }\n  function action(phi, kind){\n    const dt = T/N;\n    let S = 0;\n    for(let i = 0; i < N; i++){\n      const phidot = (phi[i+1] - phi[i])/dt;\n      const mid = 0.5*(phi[i] + phi[i+1]);\n      const v = phidot - bDrift(mid, kind);\n      S += 0.5 * v*v * dt;\n    }\n    return S;\n  }\n  function draw(){\n    const kind = mode.value;\n    const yEnd = +ys.value;\n    yv.textContent = yEnd.toFixed(2);\n    svg.innerHTML = \"\";\n    const xMin = 0, xMax = T;\n    const yMin = -2.2, yMax = 2.2;\n    function px(t){ return padL + (t - xMin)/(xMax - xMin) * (W - padL - padR); }\n    function py(y){ return H - padB - (y - yMin)/(yMax - yMin) * (H - padT - padB); }\n    // axes\n    svg.appendChild(SVG(\"line\",{x1:padL, y1:py(0), x2:W-padR, y2:py(0), stroke:\"var(--line)\"}));\n    svg.appendChild(SVG(\"line\",{x1:padL, y1:padT, x2:padL, y2:H-padB, stroke:\"var(--line)\"}));\n    // y ticks\n    for(let v = -2; v <= 2; v++){\n      const yp = py(v);\n      svg.appendChild(SVG(\"line\",{x1:padL, y1:yp, x2:W-padR, y2:yp,\n        stroke:\"var(--line)\", \"stroke-dasharray\":\"2 4\", opacity:0.3}));\n      const t = SVG(\"text\",{x:padL-8, y:yp+4, \"text-anchor\":\"end\", \"font-size\":10, fill:\"var(--mute)\"});\n      t.textContent = String(v);\n      svg.appendChild(t);\n    }\n    // background drift field as horizontal arrows on a coarse grid\n    if(kind !== \"zero\"){\n      ensureArrow(svg, \"drift-arrow\", \"var(--mute)\");\n      const tg = 4, yg = 6;\n      for(let i = 0; i < tg; i++){\n        for(let j = 0; j < yg; j++){\n          const tt = (i + 0.5)/tg * T;\n          const yy = -2 + (j + 0.5) * (4/yg);\n          const b = bDrift(yy, kind);\n          const len = Math.max(-30, Math.min(30, b*30));\n          const x1 = px(tt), y1 = py(yy);\n          const y2 = py(yy + b*0.12);\n          svg.appendChild(SVG(\"line\",{x1, y1, x2:x1, y2, stroke:\"var(--mute)\", opacity:0.45,\n            \"marker-end\":\"url(#drift-arrow)\"}));\n        }\n      }\n    }\n    // Schilder reference: straight line\n    const lineD = \"M\" + px(0) + \" \" + py(0) + \" L\" + px(T) + \" \" + py(yEnd);\n    svg.appendChild(SVG(\"path\",{d:lineD, fill:\"none\", stroke:\"var(--violet)\",\n      \"stroke-width\":1.6, \"stroke-dasharray\":\"4 4\"}));\n    // minimum-action path\n    const phi = buildPath(yEnd, kind);\n    let d = \"\";\n    for(let i = 0; i <= N; i++){\n      d += (i === 0 ? \"M\" : \"L\") + px(i/N * T) + \" \" + py(phi[i]) + \" \";\n    }\n    svg.appendChild(SVG(\"path\",{d, fill:\"none\", stroke:\"var(--yellow)\", \"stroke-width\":2.4}));\n    // start and end\n    svg.appendChild(SVG(\"circle\",{cx:px(0), cy:py(0), r:5, fill:\"var(--green)\"}));\n    svg.appendChild(SVG(\"circle\",{cx:px(T), cy:py(yEnd), r:5, fill:\"var(--cyan)\"}));\n    // sample noisy paths around the minimiser\n    for(let s = 0; s < 4; s++){\n      let pd = \"M\" + px(0) + \" \" + py(0);\n      let cur = 0;\n      const dt = T/N;\n      const eps = 0.06;\n      for(let i = 1; i <= N; i++){\n        const drift = bDrift(cur, kind);\n        // bridge term to land near yEnd by t=T (linear interpolation toward target)\n        const tnow = i/N * T;\n        const remaining = (T - tnow);\n        const bridge = remaining > 0 ? (yEnd - cur)/remaining : 0;\n        cur += (drift + bridge*0.6) * dt + Math.sqrt(eps*dt) * (Math.random() - 0.5) * 3;\n        pd += \" L\" + px(tnow) + \" \" + py(cur);\n      }\n      svg.appendChild(SVG(\"path\",{d:pd, fill:\"none\", stroke:\"var(--mute)\", \"stroke-width\":0.8, opacity:0.45}));\n    }\n    // axis labels\n    let l = SVG(\"text\",{x:W-padR, y:py(0)-6, \"text-anchor\":\"end\", \"font-size\":12, fill:\"var(--mute)\"});\n    l.textContent = \"t\"; svg.appendChild(l);\n    l = SVG(\"text\",{x:padL+6, y:padT+12, \"font-size\":12, fill:\"var(--mute)\"});\n    l.textContent = \"φ(t)\"; svg.appendChild(l);\n    // legend\n    svg.appendChild(SVG(\"rect\",{x:W-padR-220, y:padT, width:14, height:3, fill:\"var(--violet)\"}));\n    l = SVG(\"text\",{x:W-padR-200, y:padT+6, \"font-size\":11, fill:\"var(--mute)\"});\n    l.textContent = \"Schilder reference (line)\"; svg.appendChild(l);\n    svg.appendChild(SVG(\"rect\",{x:W-padR-220, y:padT+18, width:14, height:3, fill:\"var(--yellow)\"}));\n    l = SVG(\"text\",{x:W-padR-200, y:padT+24, \"font-size\":11, fill:\"var(--cyan)\"});\n    l.textContent = \"min-action path\"; svg.appendChild(l);\n    svg.appendChild(SVG(\"rect\",{x:W-padR-220, y:padT+36, width:14, height:3, fill:\"var(--mute)\"}));\n    l = SVG(\"text\",{x:W-padR-200, y:padT+42, \"font-size\":11, fill:\"var(--mute)\"});\n    l.textContent = \"noisy ε-paths\"; svg.appendChild(l);\n    const S = action(phi, kind);\n    const Slin = action(phi.map((_,i)=> i/N * yEnd), kind);\n    out.textContent =\n      \"Action S(φ*) = \" + S.toFixed(4) + \"    (Schilder line: \" + Slin.toFixed(4) + \")\\n\" +\n      \"P(X^ε reaches y by T=1) ≍ exp(−S/ε)\\n\" +\n      \"Drift mode: \" + kind + \".  Increase persistence away from b's flow to raise the action.\";\n  }\n  mode.addEventListener(\"change\", draw);\n  ys.addEventListener(\"input\", draw);\n  draw();"
+            "widgetId": "w-ld-path",
+            "title": "The cheapest path",
+            "hint": "drag the three yellow points; the start and the end are fixed",
+            "figure": "path"
           }
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem (Schilder).</strong> Let $\\varphi$ be continuous on $[0,1]$ with $\\varphi(0)=0$, and piecewise smooth. Then <p style=\"text-align:center\">$\\displaystyle \\lim_{\\delta\\to0}\\,\\lim_{\\varepsilon\\to0}\\,\\varepsilon\\ln\\mathbb P\\Bigl(\\sup_{0\\le t\\le1}|\\sqrt\\varepsilon\\,W_t-\\varphi(t)|\\lt\\delta\\Bigr)=-\\frac12\\int_0^1\\varphi'(t)^2\\,dt.$</p></div>\n<p>So the number $\\frac1\\varepsilon$ plays the role of $n$, and the paths have the rate function $\\frac12\\int\\varphi'^2\\,dt$.</p>\n<p><strong>Why this formula?</strong> We look only at the times $t_0\\lt t_1\\lt\\dots\\lt t_m$. The steps $\\sqrt\\varepsilon(W_{t_i}-W_{t_{i-1}})$ are independent and normal with the variance $\\varepsilon(t_i-t_{i-1})$. The density for the steps of $\\varphi$ contains the factor</p>\n<p style=\"text-align:center\">$\\displaystyle \\exp\\Bigl(-\\frac1{2\\varepsilon}\\sum_i\\frac{(\\varphi(t_i)-\\varphi(t_{i-1}))^2}{t_i-t_{i-1}}\\Bigr),$</p>\n<p>and for a finer division the sum goes to $\\int\\varphi'^2\\,dt$.</p>\n<p><strong>Example.</strong> The cheapest path from $0$ to $1$ is the straight line with the cost $\\frac12$. By contraction the probability of $\\sqrt\\varepsilon\\,W_1\\ge1$ falls like $e^{-1/(2\\varepsilon)}$. This is right, because $\\sqrt\\varepsilon\\,W_1$ is normal with the variance $\\varepsilon$.</p>\n<h3>Out of the valley</h3>\n<p>Now a force pulls the particle back to the lowest point of a valley. Let $U$ be the height of the valley, with $U(0)=0$, and let</p>\n<p style=\"text-align:center\">$\\displaystyle dX_t=-U'(X_t)\\,dt+\\sqrt\\varepsilon\\,dW_t,\\qquad X_0=0.$</p>\n<p>In the figure $U(x)=\\frac{x^2}2$. We wait until $X$ reaches $1$ or $-1$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "widget",
+          "slug": "rare-planes",
+          "params": {
+            "widgetId": "w-ld-escape",
+            "title": "A long wait and a quick exit",
+            "hint": "choose the strength $\\varepsilon$ of the random forces; yellow is one path",
+            "figure": "escape",
+            "controls": "<div class=\"row\"><label for=\"es-e\">$\\varepsilon$</label><input id=\"es-e\" type=\"range\" min=\"2\" max=\"20\" step=\"1\" value=\"8\" aria-label=\"The strength epsilon, in steps of 0.05\"><span id=\"es-e-v\" class=\"small\"></span></div><div class=\"row\" id=\"es-go\" role=\"group\" aria-label=\"Take a new path\"><button type=\"button\" data-v=\"new\">take a new path</button></div>"
+          }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>M. Freidlin and A. Wentzell showed that the cost of a path is now $\\frac12\\int(\\varphi'+U'(\\varphi))^2\\,dt$. A path that only follows the force costs nothing.</p>\n<div class=\"ok\"><strong>Theorem.</strong> A path $\\varphi$ from $0$ to $x$ in any time $T$ has at least the cost $2U(x)$.</div>\n<p><strong>Proof.</strong> We have $(\\varphi'+U'(\\varphi))^2=(\\varphi'-U'(\\varphi))^2+4\\,U'(\\varphi)\\varphi'$. The first term is $\\ge0$. The integral of $\\frac12\\cdot4\\,U'(\\varphi)\\varphi'$ is $2U(\\varphi(T))-2U(\\varphi(0))=2U(x)$. $\\square$</p>\n<p>The cost is close to $2U(x)$ if $\\varphi'$ is close to $U'(\\varphi)$. So the best way up is the way down, run backwards. For our valley the mean time $\\tau$ until the particle leaves satisfies $\\varepsilon\\ln\\tau\\to2U(1)=1$ for $\\varepsilon\\to0$. Chemists know this rule: the time that a reaction takes grows like the exponential of the height of a barrier, divided by the temperature.</p>\n<h3>Why hot things follow Boltzmann</h3>\n<p>A gas has a huge number $n$ of particles. Each has one of the energies $e_1,\\dots,e_k$, all with the same probability at first. We learn that the mean energy is $x$. By section 3 the shares of the energies are then almost certainly close to the tilted distribution</p>\n<p style=\"text-align:center\">$\\displaystyle \\frac{e^{-\\beta e_i}}{\\sum_je^{-\\beta e_j}},$</p>\n<p>where $\\beta=-\\theta$ is chosen so that the mean is $x$. This is the <strong>Gibbs distribution</strong>, the starting point of <a href=\"./statistical-mechanics.html\">statistical mechanics</a>. The number $\\frac1\\beta$ is proportional to the temperature. ($\\beta$ is positive if $x$ is less than the plain average of the energies.)</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -249,7 +332,11 @@
         },
         {
           "type": "raw",
-          "html": "\n\n</section>\n\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -258,19 +345,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>6. Connections</h2>\n\n<p>Large-deviation theory is the precise statement of \"rare events have an asymptotic exponential rate\". It surfaces in three places that initially look unrelated.</p>\n\n<h3>Probability theory and CLT</h3>\n\n<p><a href=\"./probability-theory.html\">Probability theory</a> supplies the LLN / CLT-quality control on means; large deviations is the next-order correction telling you the exponential decay rate of the LLN exception.</p>\n\n<h3>Information theory</h3>\n\n<p><a href=\"./information-theory.html\">Sanov's theorem</a> identifies the rate function with KL-divergence, which is the same KL-divergence that appears in <a href=\"./information-theory.html#source-coding\" data-auto-inline-link=\"1\" data-concept-id=\"it-source-coding\" data-blurb=\"Shannon&#39;s source-coding theorem: $H(X)$ is the asymptotic minimum bits-per-symbol for lossless compression. Huffman coding achieves prefix-free codes with average length within one bit of $H(X)$; the asymptotic equipartition property (AEP) explains why typical sequences fill a set of size $\\approx 2^{nH(X)}$.\">source coding</a> and channel capacity. The two theories are the same theorem on different sides.</p>\n\n<h3>Statistical mechanics</h3>\n\n<p>Boltzmann entropy is a rate function; Gibbs measures are the maximisers of an entropy / energy variational problem (Gibbs variational principle). LDP theorems are the modern way to derive thermodynamic limits.</p>\n\n<h3>Stochastic calculus and Schilder</h3>\n\n<p><a href=\"./stochastic-calculus.html\">SDE solutions</a> with small noise satisfy a Freidlin–Wentzell LDP; the rate function is an action integral. This is one of the bridges to <a href=\"./partial-differential-equations.html\">PDE</a> via Hamilton–Jacobi-style minimisation.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: LDP for interacting particle systems (KPZ, hydrodynamic limits); Schrödinger problem and entropic optimal transport (Léonard, Mikami); large deviations for non-equilibrium statistical mechanics (Macroscopic Fluctuation Theory).</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>6. Where this leads</h2>\n<ul>\n<li><strong>Learning.</strong> Bounds of the form $e^{-nc}$ say how many examples a computer needs to learn a rule. See <a href=\"./statistical-learning-theory.html#pac\">statistical learning theory</a>.</li>\n<li><strong>Tests.</strong> Let $\\mu_0$ be the distribution of the data if there is nothing to find, and $\\mu_1$ the one if there is. If one keeps the probability of a false alarm fixed, the best tests miss with a probability that falls like $e^{-nH(\\mu_0\\|\\mu_1)}$. This is a lemma of Stein. The tests are on the page on <a href=\"./mathematical-statistics.html#testing\">mathematical statistics</a>.</li>\n<li><strong>Heavy tails.</strong> If $\\Lambda(\\theta)=\\infty$ for all $\\theta\\gt0$, as for incomes or damages, everything changes. Often one single large value makes the mean large. <a href=\"./extreme-value-theory.html#one-jump\">Extreme value theory</a> studies such values.</li>\n<li><strong>Transport.</strong> Which way do many particles take if they must arrive in a given distribution? Schrödinger's question leads from Sanov's theorem to <a href=\"./optimal-transport.html\">optimal transport</a>.</li>\n<li><strong>Simulation.</strong> To estimate the probability $10^{-9}$ by trying, one needs billions of trials. It is better to simulate with the tilted distribution, where the event is normal, and to correct each result by its factor.</li>\n</ul>\n<p><strong>Books.</strong> A. Dembo and O. Zeitouni, <em>Large Deviations Techniques and Applications</em>, is the standard work. F. den Hollander, <em>Large Deviations</em>, is shorter. For section 5 see M. Freidlin and A. Wentzell, <em>Random Perturbations of Dynamical Systems</em>.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-app"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n\n\n\n\n"
+          "html": "</section>\n"
         }
       ]
     }
