@@ -999,6 +999,19 @@ const PAGES = [
     quiz: 'homotopy-category-K',
   },
   {
+    // Grothendieck topologies and sites, on the teaching patterns.
+    page: 'grothendieck-topologies-sites.html',
+    interact: [
+      { widget: 'w-gt-sieve', click: '#w-gt-sieve-board [data-key="o3"]' },
+      { widget: 'w-gt-pull', click: '#gp-v [data-v="5"]' },
+      { widget: 'w-gt-roots', range: '#gr-d' },
+      { widget: 'w-gt-glue', click: '#w-gt-glue-board [data-key="U2"]' },
+      { widget: 'w-gt-closed', click: '#w-gt-closed-board [data-key="o4"]' },
+      { widget: 'w-gt-image', click: '#w-gt-image-board [data-key="x0"]' },
+    ],
+    quiz: 'sieves',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
