@@ -20,6 +20,14 @@ To check a page or widget outside the sample interactively, add an entry to `PAG
 
 `scripts/test-topic-jsdom.mjs` (in the rebuild chain) boots every topic in jsdom and catches script errors and empty widgets, but sees no CSS, layout, or real input. A clean jsdom run is not a browser check.
 
+### Contrast and typesetting failures
+
+The smoke test checks text against its background at 3:1 in dark, light and high contrast. The sample also covers colour schemes and interaction states. [The contrast check](../scripts/lib/contrast-check.mjs) samples SVG labels and the pixels under labels over canvas or WebGL. It cannot inspect lettering drawn inside a WebGL scene. Keep those labels in HTML.
+
+Fix unreadable information with colour tokens. For a false positive, add a narrow rule and fixture to the checker and run `node scripts/test-contrast-check.mjs`. Never exempt a page.
+
+Firefox can report an incorrect MathML child count while a formula is still arriving. The smoke test checks the settled MathML instead. Nested typesetting, error badges and raw TeX still fail.
+
 ## Driving the browser yourself: chrome / Playwright MCP
 
 For a look at a specific interaction, a browser MCP (`chrome-devtools-mcp`, `playwright-mcp`, or Claude in Chrome) drives a real browser against a local server:

@@ -543,15 +543,6 @@ const PAGES = [
     quiz: 'euler-product-structure',
   },
   {
-    // Real point counts: the bound rises when the prediction is revealed, and n = 4 and 8 show the curve is not Sato–Tate.
-    page: 'sato-tate.html',
-    interact: [
-      { widget: 'w-moments', click: '[data-curve=gauss]', verify: async (w) => { await chartSays('up to', 1)(w); assert(!(await w.locator('#w-moments-x').isVisible()), 'the bound moves before a prediction'); } },
-      { widget: 'w-moments', click: '#w-moments-teach .mv-linkbtn', verify: chartSays('average', 1) },
-    ],
-    outcomes: ['prediction w-moments shown'],
-  },
-  {
     // Quantum information. Plane figures of js/figures/qubit-planes.mjs: sliders, gates to press, numbers and qubits to change.
     page: 'quantum-information.html',
     interact: [
@@ -901,7 +892,10 @@ const PAGES = [
     // Harmonic analysis, on the teaching patterns.
     page: 'harmonic-analysis-fourier.html',
     interact: [
-      { widget: 'w-ha-series', range: '#se-m' },
+      { widget: 'w-ha-series', click: '#w-ha-series-expr button[data-k="3"]' },
+      { widget: 'w-ha-series', click: '#w-ha-series-mute' },
+      { widget: 'w-ha-series', range: '#w-ha-series-phase' },
+      { widget: 'w-ha-series', range: '#w-ha-series-n' },
       { widget: 'w-ha-transform', drag: '#w-ha-transform-board [data-key="s"]', by: [42, 0] },
       { widget: 'w-ha-convolution', drag: '#w-ha-convolution-board [data-key="x"]', by: [32, 0] },
       { widget: 'w-ha-decay', range: '#de-k' },
@@ -1564,6 +1558,32 @@ const PAGES = [
       { widget: 'w-ct-zeta', keys: '[data-key="s"]', press: ['ArrowUp'] },
     ],
     quiz: 'power-series-radius-analytic',
+  },
+  {
+    // Adèles and idèles, on the teaching patterns.
+    page: 'adeles-and-ideles.html',
+    interact: [
+      { widget: 'w-ae-product', range: '#ae-b' },
+      { widget: 'w-ae-tuple', click: '#ae-t [data-v="i"]' },
+      { widget: 'w-ae-lattice', range: '#ae-la' },
+      { widget: 'w-ae-idele', range: '#ae-m0' },
+      { widget: 'w-ae-near', range: '#ae-n' },
+      { widget: 'w-ae-shell', range: '#ae-k' },
+    ],
+    quiz: 'places-and-local-fields',
+  },
+  {
+    // The Sato–Tate law, on the teaching patterns.
+    page: 'sato-tate.html',
+    interact: [
+      { widget: 'w-sx-count', range: '#sx-p' },
+      { widget: 'w-sx-spread', range: '#sx-n' },
+      { widget: 'w-sx-globe', range: '#sx-j' },
+      { widget: 'w-sx-bars', range: '#sx-x' },
+      { widget: 'w-sx-half', click: '#sx-r [data-v="f3"]' },
+      { widget: 'w-sx-test', range: '#sx-y' },
+    ],
+    quiz: 'hasse-bound-angle',
   },
   {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
@@ -3858,6 +3878,23 @@ const META_PAGES = [
       assert(landed.widget && landed.target, `lucky button went to ${landed.url}, which names no .widget`);
       assert(landed.top >= landed.navBottom - 1 && landed.top < landed.vh,
         `lucky widget at ${landed.url} is not in view below the nav (top ${landed.top}, nav bottom ${landed.navBottom}, viewport ${landed.vh})`);
+      await page.goBack({ waitUntil: 'load' });
+
+      // Quiet figure preview (#798): shows a pre-rendered gallery SVG and opens at its widget below the sticky nav.
+      assert(await page.locator('#figure-preview-art svg').count() === 1, 'home figure preview did not render its gallery SVG');
+      await Promise.all([page.waitForURL(/\/complex-analysis\.html#w-res-contour$/, { timeout: NAV_TIMEOUT_MS }), page.locator('#preview-open').click()]);
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(400);
+      const previewLanded = await page.evaluate(() => {
+        const t = document.getElementById('w-res-contour');
+        const nav = document.querySelector('nav.toc');
+        if (!t) return { ok: false };
+        const r = t.getBoundingClientRect();
+        return { ok: t.classList.contains('widget') && t.matches(':target'), top: r.top, navBottom: nav ? nav.getBoundingClientRect().bottom : 0, vh: innerHeight };
+      });
+      assert(previewLanded.ok, 'home figure preview link did not target #w-res-contour');
+      assert(previewLanded.top >= previewLanded.navBottom - 1 && previewLanded.top < previewLanded.vh,
+        `home figure preview target not visible below sticky nav (top ${previewLanded.top}, nav bottom ${previewLanded.navBottom})`);
       await page.goBack({ waitUntil: 'load' });
 
       // Continue appears once the reader has mastered something, with links to

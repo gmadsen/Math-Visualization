@@ -1,6 +1,6 @@
 # Design principles
 
-What a page, a widget and the notebook as a whole are supposed to do for a reader, written as rules that can be checked. Mechanics (file formats, colour tokens, build steps) are in [`AGENTS.md`](../AGENTS.md); this document is the reasoning those mechanics serve. When the two disagree, fix one of them in the same change.
+What a page, a widget and the notebook as a whole are supposed to do for a reader, written as rules that can be checked. The [authoring guide](authoring.md) covers file formats and colour tokens. The [agent guide](../AGENTS.md) covers builds and verification. When the two disagree, fix one of them in the same change.
 
 Each rule has an id (`P1`, `W4`, `S2`, `A3`) so audits, reviews and PR descriptions can cite it.
 

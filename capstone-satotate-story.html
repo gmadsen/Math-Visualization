@@ -83,7 +83,7 @@
 <section id="observation">
 <h2>1. The experimental observation</h2>
 
-<p>In the early 1960s, Mikio Sato sat at a desk in Tokyo, pencil and worksheet in hand, working out the number of points on a fixed elliptic curve $E/\mathbb{Q}$ modulo each prime $p$. For every good prime he formed the trace
+<p>In the early 1960s, Mikio Sato and his colleagues in Tokyo used a computer to work out the number of points on a fixed elliptic curve $E/\mathbb{Q}$ modulo each prime $p$. For every good prime he formed the trace
 $$a_p = p + 1 - \#E(\mathbb{F}_p),$$
 and, using <a href="./elliptic-curves.html">Hasse's bound</a> $|a_p|\le 2\sqrt{p}$, the rescaled angle
 $$\theta_p \in [0,\pi], \qquad a_p = 2\sqrt{p}\cos\theta_p.$$
@@ -207,9 +207,9 @@ Call the whole thing $L(\mathrm{Sym}^n E, s)$.</p>
 
 <p>Serre distilled Tate's insight into a Tauberian-style principle that is the beating heart of the whole story:</p>
 
-<div class="note"><strong>Serre's reduction.</strong> If $L(\mathrm{Sym}^n E, s)$ admits meromorphic continuation to a neighborhood of $\mathrm{Re}(s)=1$ and is non-vanishing on that line, for every $n\ge 1$, then the Frobenius angles $\theta_p$ equidistribute with respect to the Sato–Tate measure.</div>
+<div class="note"><strong>Serre's reduction.</strong> If $L(\mathrm{Sym}^n E, s)$ continues to a neighborhood of $\mathrm{Re}(s)\ge 1$ with neither a pole nor a zero there, for every $n\ge 1$, then the Frobenius angles $\theta_p$ equidistribute with respect to the Sato–Tate measure.</div>
 
-<p>The logic: partial-summation identities turn bounds on prime averages of $\chi_n(\theta_p)$ into bounds on $\log L(\mathrm{Sym}^n E, s)$ near the edge $s=1$. Non-vanishing on $\mathrm{Re}(s)=1$ gives Weyl's criterion. Sato–Tate is thereby reduced to an <em>infinite list</em> of analytic continuations — one per symmetric power. Each is, on its face, a harder problem than the one before.</p>
+<p>The logic: partial-summation identities turn bounds on prime averages of $\chi_n(\theta_p)$ into bounds on $\log L(\mathrm{Sym}^n E, s)$ near the edge $s=1$. The absence of poles and zeros on $\mathrm{Re}(s)=1$ gives Weyl's criterion. Sato–Tate is thereby reduced to an <em>infinite list</em> of analytic continuations — one per symmetric power. Each is, on its face, a harder problem than the one before.</p>
 
 <p>What makes $L(\mathrm{Sym}^n E, s)$ tractable is a miracle that had been conjectured since Hasse and refined by <a href="./modularity-and-flt.html">Langlands</a>: such $L$-functions should <em>be</em> $L$-functions of automorphic forms. Concretely, there should exist a cuspidal automorphic representation $\pi_n$ of $\mathrm{GL}_{n+1}(\mathbb{A}_\mathbb{Q})$ — a generalization of a classical cusp form to the adelic world — whose standard $L$-function matches $L(\mathrm{Sym}^n E, s)$ at every place. <strong>Automorphy</strong>, if established, provides the <a href="./complex-analysis.html#analytic-continuation" data-auto-inline-link="1" data-concept-id="analytic-continuation" data-blurb="The identity theorem lets a holomorphic germ extend uniquely along paths; loops around branch points produce monodromy, and $\log z$ or $\sqrt z$ live naturally on a Riemann surface rather than $\mathbb{C}\setminus\{0\}$.">analytic continuation</a> and the non-vanishing on $\mathrm{Re}(s)=1$ for free, by the Rankin–Selberg method and the work of Jacquet–Shalika.</p>
 
@@ -221,7 +221,7 @@ Call the whole thing $L(\mathrm{Sym}^n E, s)$.</p>
 
 <p>Automorphy is brutally hard. For $n=1$ it is <a href="./modularity-and-flt.html#modularity" data-auto-inline-link="1" data-concept-id="modularity-theorem" data-blurb="For each elliptic curve over $\mathbb Q$ with the conductor $N$ there is an eigenform of weight $2$ and level $N$ whose coefficients $a_\ell$ count the points modulo $\ell$ (Wiles, Taylor and Wiles 1995; all curves 2001).">the modularity theorem</a> of Wiles–Taylor–Breuil–Conrad–Diamond, the engine that powered Fermat's Last Theorem. For $n=2$, Shimura had handled it by lifting $\mathrm{Sym}^2$ from $\mathrm{GL}_2$ to $\mathrm{GL}_3$. For $n=3,4$, Kim–Shahidi gave automorphic functorial lifts in the early 2000s. Beyond that, a case-by-case approach was dead: an infinite tower of liftings was out of reach.</p>
 
-<p>Richard Taylor's insight, developed with Michael Harris and several collaborators over 2003–2008, was to weaken the target. Rather than proving $\mathrm{Sym}^n\rho_E$ automorphic over $\mathbb{Q}$, prove it <em>potentially</em> automorphic — that is, automorphic after restriction to some (possibly huge) Galois extension $F/\mathbb{Q}$. For the Sato–Tate equidistribution what you actually need is meromorphic continuation and non-vanishing on $\mathrm{Re}(s)=1$, and <strong>potential automorphy is enough</strong>: Brauer's induction theorem writes the L-function over $\mathbb{Q}$ as a product of L-functions of Hecke characters over $F$ with signed exponents. Each Hecke L-function has the analytic properties you need; the product inherits meromorphic continuation and — with care — non-vanishing.</p>
+<p>Richard Taylor's insight, developed with Michael Harris and several collaborators over 2003–2008, was to weaken the target. Rather than proving $\mathrm{Sym}^n\rho_E$ automorphic over $\mathbb{Q}$, prove it <em>potentially</em> automorphic — that is, automorphic after restriction to some (possibly huge) Galois extension $F/\mathbb{Q}$. For the Sato–Tate equidistribution what you actually need is a continuation without poles and zeros on $\mathrm{Re}(s)=1$, and <strong>potential automorphy is enough</strong>: Brauer's induction theorem writes the L-function over $\mathbb{Q}$ as a product of automorphic L-functions over fields between $\mathbb{Q}$ and $F$ with signed exponents. None of these has a pole or a zero on $\mathrm{Re}(s)=1$, so neither does the product.</p>
 
 <div class="note"><strong>The residual potential modularity engine.</strong> Fix a Galois representation $\rho: G_F\to\mathrm{GL}_N(\overline{\mathbb{Q}}_\ell)$ coming from an algebraic variety. Its reduction mod $\ell$ is the residual representation $\bar\rho$. If one can establish:
 <ol style="margin-top:.3rem">
@@ -236,18 +236,18 @@ then $\rho$ itself is automorphic. Passing to a large enough extension $F$ lets 
 <section id="proof">
 <h2>5. The proof: Clozel–Harris–Shepherd-Barron–Taylor</h2>
 
-<p>Between 2006 and 2008 a sequence of four papers — Clozel–Harris–Taylor; Harris–Shepherd-Barron–Taylor; Taylor; and a synthesis by Barnet-Lamb–Geraghty–Harris–Taylor — assembled the full proof for non-CM elliptic curves over totally real fields. The sketch, stripped to its bones:</p>
+<p>Between 2008 and 2011 a sequence of four papers — Clozel–Harris–Taylor; Harris–Shepherd-Barron–Taylor; Taylor; and a synthesis by Barnet-Lamb–Geraghty–Harris–Taylor — assembled the full proof for non-CM elliptic curves over totally real fields. The sketch, stripped to its bones:</p>
 
 <ol>
   <li><strong>Reduce to automorphy in symmetric-power families.</strong> Serre's argument from §3 reduces Sato–Tate to automorphy (or potential automorphy) of $\mathrm{Sym}^n\rho_E$ for every $n\ge 1$.</li>
   <li><strong>Construct a moduli-theoretic source of $\mathrm{Sym}^n$ representations.</strong> HSBT build a family of smooth projective Calabi–Yau varieties whose cohomology, for a suitable piece, realizes $\mathrm{Sym}^n\rho_E\otimes \rho_\psi$ for an auxiliary Hecke character $\psi$ — close enough to the target that the rest of the machine applies.</li>
   <li><strong>Find an automorphic fiber.</strong> Over a sufficiently large totally real extension $F/\mathbb{Q}$, at least one fiber of this family has CM or otherwise known automorphy. This "seed" fiber gives residual automorphy of $\bar\rho$ over $F$ for a suitable auxiliary prime $\ell$.</li>
   <li><strong>Deform.</strong> An $R = T$-style modularity lifting theorem — the Taylor–Wiles patching argument refined by Kisin, and extended to higher dimensions by Clozel–Harris–Taylor — propagates residual automorphy to the full characteristic-zero $\rho$. That gives potential automorphy of $\mathrm{Sym}^n\rho_E$ over $F$.</li>
-  <li><strong>Descend by Brauer induction.</strong> Brauer's theorem expresses the induced representation from $F$ back to $\mathbb{Q}$ as a virtual sum of inductions from solvable subgroups. The L-function identity gives meromorphic continuation and non-vanishing on $\mathrm{Re}(s)=1$ for $L(\mathrm{Sym}^n E, s)$ — exactly what Serre's reduction demanded.</li>
+  <li><strong>Descend by Brauer induction.</strong> Brauer's theorem expresses the induced representation from $F$ back to $\mathbb{Q}$ as a virtual sum of inductions from solvable subgroups. The L-function identity gives a meromorphic continuation without poles and zeros on $\mathrm{Re}(s)=1$ for $L(\mathrm{Sym}^n E, s)$ — exactly what Serre's reduction demanded.</li>
   <li><strong>Loop $n$.</strong> The argument is uniform in $n$. The Calabi–Yau family exists for every $n$; the modularity lifting is available in every dimension provided the residual representation satisfies certain "big image" and Taylor–Wiles hypotheses, which hold when $E$ is non-CM.</li>
 </ol>
 
-<p>The final assembly is attributed to the four-author team Clozel–Harris–Shepherd-Barron–Taylor (CHSBT), with the last remaining obstructions removed by the Barnet-Lamb–Geraghty–Harris–Taylor paper (2011) that extended the result from totally real to arbitrary number fields and to a wide class of Hilbert modular forms. After four decades, Sato–Tate for non-CM elliptic curves over $\mathbb{Q}$ became a theorem.</p>
+<p>The final assembly is attributed to the four-author team Clozel–Harris–Shepherd-Barron–Taylor (CHSBT), with the last remaining obstructions removed by the Barnet-Lamb–Geraghty–Harris–Taylor paper (2011) that removed the condition on the $j$-invariant and extended the result to a wide class of Hilbert modular forms over totally real fields. After four decades, Sato–Tate for non-CM elliptic curves over $\mathbb{Q}$ became a theorem.</p>
 
 <figure>
   <div class="fig-plate">
@@ -265,7 +265,7 @@ then $\rho$ itself is automorphic. Passing to a large enough extension $F$ lets 
 
         <rect x="330" y="20" width="150" height="50" rx="6" fill="var(--panel2)" stroke="var(--pink)" stroke-width="1.4"/>
         <text x="405" y="41" text-anchor="middle" fill="var(--pink)" font-weight="600">Calabi–Yau family</text>
-        <text x="405" y="57" text-anchor="middle" fill="var(--mute)">HSBT, 2006</text>
+        <text x="405" y="57" text-anchor="middle" fill="var(--mute)">HSBT, 2010</text>
 
         <rect x="330" y="140" width="150" height="50" rx="6" fill="var(--panel2)" stroke="var(--violet)" stroke-width="1.4"/>
         <text x="405" y="161" text-anchor="middle" fill="var(--violet)" font-weight="600">Potential automorphy</text>
@@ -300,9 +300,9 @@ then $\rho$ itself is automorphic. Passing to a large enough extension $F$ lets 
   <li><span class="yr">1968</span>Serre formalizes the reduction to non-vanishing of $L(\mathrm{Sym}^n E, s)$.</li>
   <li><span class="yr">1970s</span>Shimura: automorphy of $\mathrm{Sym}^2$ for modular forms.</li>
   <li><span class="yr">2002</span>Kim–Shahidi: functoriality of $\mathrm{Sym}^3$ and $\mathrm{Sym}^4$.</li>
-  <li><span class="yr">2006</span>Harris–Shepherd-Barron–Taylor: Calabi–Yau families realizing $\mathrm{Sym}^n$.</li>
   <li><span class="yr">2008</span>Clozel–Harris–Taylor and Taylor: potential automorphy of every $\mathrm{Sym}^n\rho_E$ over totally real fields.</li>
-  <li><span class="yr">2011</span>Barnet-Lamb–Geraghty–Harris–Taylor: extension to arbitrary number fields; full Sato–Tate over totally real fields.</li>
+  <li><span class="yr">2010</span>Harris–Shepherd-Barron–Taylor: Calabi–Yau families realizing $\mathrm{Sym}^n$.</li>
+  <li><span class="yr">2011</span>Barnet-Lamb–Geraghty–Harris–Taylor: full Sato–Tate over totally real fields, without a condition on the $j$-invariant.</li>
 </ul>
 </section>
 
