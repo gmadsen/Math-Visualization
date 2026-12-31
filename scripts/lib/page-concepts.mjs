@@ -11,6 +11,22 @@
 
 const LINK_RE = /data-concept-id=\\?["']([^"'\\]+)/g;
 
+/**
+ * The graph with the concepts' blurbs taken out, and the blurbs by concept id.
+ * @param {Record<string, {concepts: object[]}>} topics
+ */
+export function graphWithoutBlurbs(topics) {
+  const blurbs = {};
+  const graph = {};
+  for (const [t, topic] of Object.entries(topics)) {
+    graph[t] = { ...topic, concepts: topic.concepts.map(({ blurb, ...rest }) => {
+      if (blurb) blurbs[rest.id] = blurb;
+      return rest;
+    }) };
+  }
+  return { graph, blurbs };
+}
+
 /** Ids of the concepts a topic's content (its JSON text) links to in its prose. */
 export function linkedConceptIds(contentText) {
   return new Set([...contentText.matchAll(LINK_RE)].map((m) => m[1]));

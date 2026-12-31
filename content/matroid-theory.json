@@ -1,26 +1,37 @@
 {
   "topic": "matroid-theory",
   "title": "Matroid theory — independence, duality, and the greedy algorithm",
-  "hero": "<section class=\"hero\">\n  <h1>Matroid theory</h1>\n  <p class=\"sub\">A matroid is the combinatorial skeleton shared by linear independence and graph acyclicity. The data is sparse — a finite ground set $E$ together with a family of \"independent\" subsets — yet it is enough to make the greedy algorithm provably optimal, to define a duality that swaps every theorem with its partner, and to encode a polynomial whose specializations include the chromatic polynomial, network reliability, and the partition function of a Potts model. This page traces the cryptomorphic axiom systems and their interplay.</p>\n</section>",
+  "hero": "<section class=\"hero\">\n  <h1>Matroid theory</h1>\n  <p class=\"sub\">Take vectors one after the other, as long as they are linearly independent. Or take edges of a graph, as long as there is no cycle. In both cases you never get stuck too early. A matroid is what these two situations have in common, and it explains when the simplest method, always taking the best, is right.</p>\n</section>",
   "sections": [
     {
       "id": "axioms",
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"axioms\">\n<h2>1. Independence axioms</h2>\n<p>Whitney's 1935 starting point. Fix a finite <strong>ground set</strong> $E$. A <strong>matroid</strong> on $E$ is a non-empty family $\\mathcal{I} \\subseteq 2^E$ of subsets called <em>independent sets</em>, satisfying:</p>\n<ul>\n  <li><strong>(I1) Non-triviality.</strong> $\\emptyset \\in \\mathcal{I}$.</li>\n  <li><strong>(I2) Hereditary.</strong> If $I \\in \\mathcal{I}$ and $J \\subseteq I$, then $J \\in \\mathcal{I}$.</li>\n  <li><strong>(I3) Exchange.</strong> If $I, J \\in \\mathcal{I}$ with $|I| < |J|$, there exists $e \\in J \\setminus I$ such that $I \\cup \\{e\\} \\in \\mathcal{I}$.</li>\n</ul>\n<p>(I1) and (I2) alone define a <em>simplicial complex</em> — a downward-closed family. The novel content is (I3), the <strong>augmentation</strong> or <strong>exchange</strong> axiom: any smaller independent set can always be enlarged from any strictly larger one. It forces every maximal independent set to have the same size; without it, \"independent\" becomes a meaningless label.</p>\n\n<h3>Two motivating examples</h3>\n<p>Both examples below satisfy (I1)–(I3); the abstract definition is engineered to capture the common skeleton.</p>\n<ul>\n<li><strong>Vector matroid $M[A]$.</strong> Let $A$ be an $r \\times n$ matrix over a field $k$, with columns indexed by $E = \\{1,\\ldots,n\\}$. Set $\\mathcal{I} = \\{S \\subseteq E : \\text{columns}\\ \\{a_i : i \\in S\\}\\ \\text{are linearly independent}\\}$. Hereditary is obvious; exchange is the Steinitz exchange lemma from linear algebra.</li>\n<li><strong>Graphic matroid $M(G)$.</strong> Let $G$ be a finite graph with edge set $E$. Set $\\mathcal{I} = \\{F \\subseteq E : F\\ \\text{contains no cycle}\\}$ — the <em>forests</em> of $G$. Hereditary because removing edges cannot create a cycle. Exchange: if $F, F'$ are forests with $|F| < |F'|$, then $F$ has more connected components than $F'$, so some edge of $F'$ joins two components of $F$ and can be added without forming a cycle.</li>\n</ul>\n\n<div class=\"note\"><strong>Why the same axioms?</strong> The Steinitz exchange and the forest exchange feel like different facts. The matroid abstraction says they are not — both are instances of (I3). The dictionary then propagates: a basis (max independent), a circuit (min dependent), a dual matroid, a rank function, etc., all have parallel meanings on both sides. The pages on <a href=\"./algebra.html#extensions\">field extensions</a> and <a href=\"./algebraic-topology.html#paths\">cycles in algebraic topology</a> are downstream consumers of this skeleton.</div>\n\n"
+          "html": "<section id=\"axioms\">\n<h2>1. When is nothing left to add?</h2>\n<p>Let us choose things from a finite set $E$. There is a rule that says which choices are allowed. We compare two rules:</p>\n<ul>\n<li>$E$ consists of the five edges of a square with a diagonal. Allowed are sets of edges without a cycle.</li>\n<li>$E$ consists of five points in a row. Allowed are sets of points in which no two are neighbours.</li>\n</ul>\n<p>In both cases, if a set is allowed, then each smaller set inside it is allowed, too. But there is a big difference. Try it out.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "matroid-axiom-checker",
+          "slug": "matroid-planes",
           "params": {
-            "widgetId": "w-axioms",
-            "title": "Independence-axiom checker",
-            "hint": "edit a family $\\mathcal{I}$ and test (I1) (I2) (I3)",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"axioms-E\">ground set</label>\n    <input type=\"text\" id=\"axioms-E\" value=\"a,b,c,d\" style=\"min-width:140px\">\n    <label for=\"axioms-I\">independent sets (one per line)</label>\n  </div>\n  <div class=\"row\">\n    <textarea id=\"axioms-I\" rows=\"6\" style=\"width:100%;background:var(--inset);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.4rem .55rem;font-family:ui-monospace,monospace;font-size:.92rem\">{}\n{a}\n{b}\n{c}\n{d}\n{a,b}\n{a,c}\n{a,d}\n{b,c}\n{b,d}\n{c,d}</textarea>\n  </div>\n  <div class=\"row\">\n    <button id=\"axioms-uniform\">load $U_{2,4}$</button>\n    <button id=\"axioms-bad\">load broken example</button>\n  </div>\n  <div class=\"readout\" id=\"axioms-out\">click \"check axioms\" to run (I1)/(I2)/(I3) against the family above…</div>\n  <div class=\"small\">Sets are written as comma-separated elements between braces; whitespace is ignored. The default load is $U_{2,4}$ — the uniform matroid where every $\\le 2$-subset of $\\{a,b,c,d\\}$ is independent.</div>",
-            "sectionComment": "============================ widget 1: axiom checker ============================",
-            "bodyScript": "  const Ein = $('#axioms-E'), Iin = $('#axioms-I'), out = $('#axioms-out');\n  const btnUni = $('#axioms-uniform'), btnBad = $('#axioms-bad');\n\n  function parseE(s){\n    return s.split(',').map(t=>t.trim()).filter(Boolean);\n  }\n  function parseI(s){\n    const lines = s.split('\\n').map(t=>t.trim()).filter(Boolean);\n    const out = [];\n    for(const ln of lines){\n      const m = ln.match(/^\\{(.*)\\}$/);\n      if(!m) return null;\n      const inner = m[1].trim();\n      const els = inner ? inner.split(',').map(t=>t.trim()).filter(Boolean) : [];\n      out.push(new Set(els));\n    }\n    return out;\n  }\n  function setEq(a,b){ if(a.size!==b.size) return false; for(const x of a) if(!b.has(x)) return false; return true; }\n  function setIn(s, list){ return list.some(t=>setEq(s,t)); }\n  function subsetOf(a,b){ for(const x of a) if(!b.has(x)) return false; return true; }\n\n  function runCheck(){\n    const E = parseE(Ein.value);\n    const I = parseI(Iin.value);\n    if(!I){ out.textContent = 'parse error: each line must look like {a,b,c} or {}'; return; }\n    const lines = [];\n    // (I1)\n    const hasEmpty = I.some(s=>s.size===0);\n    lines.push((hasEmpty ? '✓' : '✗') + ' (I1) non-trivial: ' + (hasEmpty ? '∅ is independent' : '∅ is missing — fail'));\n    // (I2) hereditary\n    let heredOk = true; let heredWit = null;\n    for(const J of I){\n      // every subset of J should be in I\n      const els = [...J];\n      const n = els.length;\n      for(let mask=0; mask<(1<<n); mask++){\n        const sub = new Set();\n        for(let k=0;k<n;k++) if(mask&(1<<k)) sub.add(els[k]);\n        if(!setIn(sub,I)){ heredOk=false; heredWit = {sub, sup:J}; break; }\n      }\n      if(!heredOk) break;\n    }\n    if(heredOk){\n      lines.push('✓ (I2) hereditary: every subset of an independent set is independent');\n    } else {\n      const fmt = s => '{' + [...s].join(',') + '}';\n      lines.push('✗ (I2) hereditary fails: ' + fmt(heredWit.sub) + ' ⊂ ' + fmt(heredWit.sup) + ' but only the larger is listed');\n    }\n    // (I3) exchange\n    let exOk = true; let exWit = null;\n    for(const A of I) for(const B of I){\n      if(A.size >= B.size) continue;\n      // need some e in B\\A with A∪{e} ∈ I\n      let found = false;\n      for(const e of B){\n        if(A.has(e)) continue;\n        const cand = new Set([...A, e]);\n        if(setIn(cand, I)){ found = true; break; }\n      }\n      if(!found){ exOk = false; exWit = {A,B}; break; }\n    }\n    if(exOk){\n      lines.push('✓ (I3) exchange: any smaller independent set can be augmented from a larger one');\n    } else {\n      const fmt = s => '{' + [...s].join(',') + '}';\n      lines.push('✗ (I3) exchange fails: from A=' + fmt(exWit.A) + ', no element of B=' + fmt(exWit.B) + '\\\\A produces a listed independent set');\n    }\n    const allOk = hasEmpty && heredOk && exOk;\n    lines.push('');\n    lines.push(allOk\n      ? 'verdict: this family IS a matroid on ground set {' + E.join(',') + '}.'\n      : 'verdict: NOT a matroid — fix the failing axiom above.');\n    out.textContent = lines.join('\\n');\n  }\n  Ein.addEventListener('input', runCheck);\n  Iin.addEventListener('input', runCheck);\n  btnUni.addEventListener('click', ()=>{\n    Ein.value = 'a,b,c,d';\n    Iin.value = '{}\\n{a}\\n{b}\\n{c}\\n{d}\\n{a,b}\\n{a,c}\\n{a,d}\\n{b,c}\\n{b,d}\\n{c,d}';\n    runCheck();\n  });\n  btnBad.addEventListener('click', ()=>{\n    // (I2) hereditary fails: {a,b,c} is listed but its subset {a,c} (and {b,c}) is not — every subset of an independent set should also be listed independent\n    Ein.value = 'a,b,c,d';\n    Iin.value = '{}\\n{a}\\n{b}\\n{c}\\n{d}\\n{a,b}\\n{a,b,c}';\n    runCheck();\n  });\n  runCheck();"
+            "widgetId": "w-md-stuck",
+            "title": "Add as long as you can",
+            "hint": "choose a rule, then tap",
+            "figure": "stuck",
+            "controls": "<div class=\"row\" id=\"ms-r\" role=\"group\" aria-label=\"The rule\"><span class=\"small\">choose from</span><button type=\"button\" data-v=\"g\">edges</button><button type=\"button\" data-v=\"p\">points in a row</button></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>With the points one can get stuck with two, although three are possible. With the edges this never happens. This is the property that we want.</p>\n<p><strong>Definition</strong> (Hassler Whitney 1935). A <strong>matroid</strong> consists of a finite set $E$ and some subsets of $E$, which are called <strong>independent</strong>, with three properties:</p>\n<ul>\n<li>The empty set is independent.</li>\n<li>Each subset of an independent set is independent.</li>\n<li><strong>Exchange.</strong> If $I$ and $J$ are independent and $I$ has fewer elements than $J$, then there is an element $e$ in $J$ but not in $I$ such that $I\\cup\\{e\\}$ is independent.</li>\n</ul>\n<p>The two examples behind this definition are:</p>\n<ul>\n<li><strong>Vectors.</strong> $E$ is a finite list of vectors, and “independent” means linearly independent. The exchange property is a well-known lemma of linear algebra: if no $e$ in $J$ could be added, all of $J$ would lie in the space spanned by $I$, but this space is too small.</li>\n<li><strong>Edges of a graph.</strong> “Independent” means without a cycle. Let the graph have $n$ corners. A set of $k$ edges without a cycle divides them into $n-k$ connected pieces. So if $J$ has more edges than $I$, it gives fewer pieces. Some edge of $J$ must then join two pieces of $I$, and we can add it.</li>\n</ul>\n<p>Our points in a row do not form a matroid. For $I=\\{2,4\\}$ and $J=\\{1,3,5\\}$ the exchange fails.</p>"
         },
         {
           "type": "raw",
@@ -33,7 +44,15 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#intro\">Groups, rings, and fields</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "raw",
@@ -41,19 +60,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-axioms"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -62,19 +73,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"bases\">\n<h2>2. Bases, rank, and cryptomorphism</h2>\n<p>A maximal independent set is a <strong>basis</strong>. The exchange axiom (I3) forces all bases to have the same cardinality, called the <strong>rank</strong> $r(M)$. More generally, for any $S \\subseteq E$ define\n$$r(S) \\;=\\; \\max\\{\\,|I| : I \\subseteq S,\\ I \\in \\mathcal{I}\\,\\}.$$\nThis <strong>rank function</strong> $r : 2^E \\to \\mathbb{Z}_{\\ge 0}$ is the second face of a matroid.</p>\n\n<h3>Basis exchange</h3>\n<p>From (I3) one extracts the cleaner symmetric statement: for any two bases $B, B'$ and any element $x \\in B \\setminus B'$, there exists $y \\in B' \\setminus B$ with $(B \\setminus \\{x\\}) \\cup \\{y\\}$ also a basis. You \"swap one in, one out.\" This <em>basis-exchange axiom</em> is itself enough to recover the whole matroid — the family of bases determines $\\mathcal{I}$ as $\\{I : I \\subseteq B\\ \\text{for some basis}\\ B\\}$.</p>\n\n<h3>Rank-function axioms</h3>\n<p>The rank function is characterized by three properties:</p>\n<ul>\n<li><strong>(R1)</strong> $0 \\le r(S) \\le |S|$.</li>\n<li><strong>(R2) Monotone:</strong> $S \\subseteq T \\implies r(S) \\le r(T)$.</li>\n<li><strong>(R3) Submodular:</strong> $r(S \\cup T) + r(S \\cap T) \\le r(S) + r(T)$.</li>\n</ul>\n<p>Conversely, any function $r$ satisfying (R1)–(R3) with integer values defines a matroid by $\\mathcal{I} = \\{S : r(S) = |S|\\}$ — these are the sets where every element contributes one to the rank. The phenomenon that bases, independent sets, rank, closure, and circuits each give an equivalent axiomatization of the same object is called <strong>cryptomorphism</strong>; one matroid wears many costumes.</p>\n\n<div class=\"note\"><strong>Submodularity is the heart.</strong> The inequality $r(S \\cup T) + r(S \\cap T) \\le r(S) + r(T)$ is the combinatorial fingerprint that distinguishes matroids from arbitrary simplicial complexes. It says rank exhibits \"diminishing returns\": adding $T$ on top of $S$ gains less than adding $T$ to a smaller intersection. This is exactly why the greedy algorithm works (§ 6).</div>\n\n"
+          "html": "<section id=\"bases\">\n<h2>2. Bases and rank</h2>\n<p>An independent set to which nothing can be added is a <strong>basis</strong>. All bases have the same number of elements. Otherwise we could add something to the smaller one from the larger one, by the exchange property.</p>\n<p>For a connected graph the bases are the trees that connect all corners. In the figure the four blue edges are one basis, and the four orange edges are another one. We exchange one edge at a time.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "matroid-bases-rank-explorer",
+          "slug": "matroid-planes",
           "params": {
-            "widgetId": "w-bases",
-            "title": "Bases & rank explorer",
-            "hint": "pick a uniform $U_{r,n}$ and a subset; see all bases and the rank",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"bases-n\">$n$</label>\n    <input type=\"range\" id=\"bases-n\" min=\"2\" max=\"6\" step=\"1\" value=\"4\">\n    <span id=\"bases-nv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">n = 4</span>\n    <label for=\"bases-r\">$r$</label>\n    <input type=\"range\" id=\"bases-r\" min=\"0\" max=\"6\" step=\"1\" value=\"2\">\n    <span id=\"bases-rv\" class=\"readout\" style=\"min-width:60px;flex:0 0 auto\">r = 2</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"bases-S\">test subset $S$ (subset of $\\{1,\\ldots,n\\}$)</label>\n    <input type=\"text\" id=\"bases-S\" value=\"1,3\" style=\"min-width:160px\">\n  </div>\n  <svg id=\"bases-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Bases &amp; rank explorer</title></svg>\n  <div class=\"readout\" id=\"bases-out\"></div>\n  <div class=\"small\">$U_{r,n}$ is the matroid where every $r$-subset of $\\{1,\\ldots,n\\}$ is a basis. The rank $r(S) = \\min(|S|, r)$. Submodularity: $r(S \\cup T) + r(S \\cap T) \\le r(S) + r(T)$ for every pair.</div>",
-            "sectionComment": "============================ widget 2: bases & rank ============================",
-            "bodyScript": "  const nIn = $('#bases-n'), rIn = $('#bases-r');\n  const nv = $('#bases-nv'), rv = $('#bases-rv');\n  const Sin = $('#bases-S');\n  const svg = $('#bases-svg'), out = $('#bases-out');\n\n  function combos(arr, k){\n    const res = [];\n    function go(i, cur){\n      if(cur.length===k){ res.push(cur.slice()); return; }\n      for(let j=i; j<arr.length; j++){ cur.push(arr[j]); go(j+1, cur); cur.pop(); }\n    }\n    go(0, []); return res;\n  }\n  function parseS(s, n){\n    const xs = s.split(',').map(t=>parseInt(t.trim(),10)).filter(x=>!Number.isNaN(x) && x>=1 && x<=n);\n    return [...new Set(xs)].sort((a,b)=>a-b);\n  }\n  function rankUniform(S, n, r){ return Math.min(S.length, r); }\n\n  function render(){\n    const n = parseInt(nIn.value,10);\n    const r = Math.min(parseInt(rIn.value,10), n);\n    rIn.max = String(n);\n    if(parseInt(rIn.value,10) > n){ rIn.value = String(n); }\n    nv.textContent = `n = ${n}`;\n    rv.textContent = `r = ${r}`;\n    const E = Array.from({length:n}, (_,i)=>i+1);\n    const S = parseS(Sin.value, n);\n    const bases = combos(E, r);\n\n    svg.innerHTML = '';\n    const W = 620, H = 280, pad = 22;\n    const colW = (W - 2*pad) / Math.max(1, bases.length);\n    const rowH = 18;\n    const top = pad + 26;\n\n    // legend / header\n    svg.appendChild(SVG('text', {x:pad, y:pad+10, 'font-size':12, fill:'var(--mute)'})).textContent = `${bases.length} bases of $U_{${r},${n}}$ (each column is a basis; yellow = element in basis)`;\n    svg.lastChild.textContent = `${bases.length} bases of U_{${r},${n}} — each column is one basis`;\n\n    for(let i=0;i<n;i++){\n      const t = SVG('text',{x:pad+4, y: top + i*rowH + rowH*0.7, 'font-size':11, fill:'var(--mute)','text-anchor':'start'});\n      t.textContent = String(i+1);\n      svg.appendChild(t);\n    }\n    for(let j=0;j<bases.length;j++){\n      const B = new Set(bases[j]);\n      const cx = pad + 18 + j*((W - 2*pad - 18) / Math.max(1, bases.length));\n      for(let i=0;i<n;i++){\n        const inB = B.has(i+1);\n        const inS = S.includes(i+1);\n        const rect = SVG('rect',{\n          x: cx, y: top + i*rowH,\n          width: Math.max(6, (W - 2*pad - 18) / Math.max(1, bases.length) - 2),\n          height: rowH-2,\n          fill: inB ? (inS ? 'var(--cyan)' : 'var(--yellow)') : (inS ? 'var(--violet)' : 'var(--panel2)'),\n          opacity: inB ? 0.9 : 0.35,\n          stroke: 'var(--line)'\n        });\n        svg.appendChild(rect);\n      }\n    }\n    // legend swatches at bottom\n    const legY = top + n*rowH + 16;\n    const swatches = [\n      ['var(--yellow)', 'in basis'],\n      ['var(--cyan)',   'in basis ∩ S'],\n      ['var(--violet)', 'in S, not in basis'],\n      ['var(--panel2)', 'in neither']\n    ];\n    let lx = pad;\n    for(const [c, lbl] of swatches){\n      svg.appendChild(SVG('rect',{x:lx, y:legY, width:10, height:10, fill:c, opacity:0.9}));\n      const t = SVG('text',{x:lx+14, y:legY+9, 'font-size':11, fill:'var(--ink)'});\n      t.textContent = lbl;\n      svg.appendChild(t);\n      lx += 8 + 14 + 8 + (lbl.length*6);\n    }\n\n    // rank readout: r(S), r(E\\S), submodular check on (S, complement-half)\n    const E1 = new Set(E);\n    const Scomp = E.filter(x=>!S.includes(x));\n    const T = Scomp.slice(0, Math.ceil(Scomp.length/2));\n    const Sset = new Set(S), Tset = new Set(T);\n    const cup = new Set([...S, ...T]);\n    const cap = new Set(S.filter(x=>Tset.has(x)));\n    const rS = rankUniform(S, n, r);\n    const rT = rankUniform(T, n, r);\n    const rCup = rankUniform([...cup], n, r);\n    const rCap = rankUniform([...cap], n, r);\n    const lhs = rCup + rCap;\n    const rhs = rS + rT;\n\n    const fmt = a => '{' + a.join(',') + '}';\n    out.textContent =\n      `S = ${fmt(S)},  r(S) = ${rS}\\n` +\n      `T = ${fmt(T)},  r(T) = ${rT}    (T chosen as first half of E\\\\S)\\n` +\n      `r(S ∪ T) = ${rCup},  r(S ∩ T) = ${rCap}\\n` +\n      `submodularity: r(S∪T)+r(S∩T) = ${lhs}  ≤  r(S)+r(T) = ${rhs}    ${lhs<=rhs?'✓':'✗'}\\n` +\n      `rank of M:    r(M) = ${r}    (max basis size)`;\n  }\n\n  nIn.addEventListener('input', render);\n  rIn.addEventListener('input', render);\n  Sin.addEventListener('input', render);\n  render();"
+            "widgetId": "w-md-swap",
+            "title": "From one tree to another",
+            "hint": "tap a blue edge, then an orange one",
+            "figure": "swap"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (exchange of bases). Let $B$ and $B'$ be bases, and let $x$ be in $B$ but not in $B'$. Then there is a $y$ in $B'$ but not in $B$ such that $B$ without $x$ and with $y$ is again a basis.</div>\n<p><strong>Proof.</strong> $B$ without $x$ is independent and has one element fewer than $B'$. So we can add an element $y$ of $B'$. The result is independent and has as many elements as a basis, so it is one. Also $y\\ne x$, because $x$ is not in $B'$. $\\square$</p>\n<p>If we continue, we get from any basis to any other one, and each step is a basis.</p>\n<h3>The rank</h3>\n<p>For each subset $S$ of $E$ let the <strong>rank</strong> $r(S)$ be the size of the largest independent sets in $S$. For vectors this is the dimension of the space that they span. For edges it is the number of corners minus the number of connected pieces. The rank has these properties:</p>\n<ul>\n<li>$0\\le r(S)\\le|S|$, where $|S|$ is the number of elements.</li>\n<li>If $S$ lies in $T$, then $r(S)\\le r(T)$.</li>\n<li>$r(S\\cup T)+r(S\\cap T)\\le r(S)+r(T)$.</li>\n</ul>\n<p>The last one says: the more you already have, the less a new element helps. Conversely, each function with integer values and these three properties is the rank of a matroid. A set is independent if $r(S)=|S|$. So one can define matroids by independent sets, by bases or by the rank, and one gets the same objects.</p>"
         },
         {
           "type": "raw",
@@ -87,23 +108,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./matroid-theory.html#closure\">Matroid theory</a> · Closure, flats, and the geometric lattice</div>\n    <div><a href=\"./matroid-theory.html#duality\">Matroid theory</a> · Matroid duality</div>\n    <div><a href=\"./matroid-theory.html#greedy\">Matroid theory</a> · The greedy algorithm</div>\n    <div><a href=\"./matroid-theory.html#examples\">Matroid theory</a> · Vector, graphic, uniform, transversal matroids</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-bases"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -112,18 +129,20 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"examples\">\n<h2>3. Vector, graphic, uniform, transversal</h2>\n<p>The class of matroids is wide enough to be interesting and narrow enough to be tractable. Four canonical families:</p>\n\n<h3>Uniform matroid $U_{r,n}$</h3>\n<p>Ground set $\\{1,\\ldots,n\\}$; independent sets are all subsets of size $\\le r$. Every $r$-subset is a basis; the rank function is $r(S) = \\min(|S|, r)$. The case $U_{n,n}$ is \"everything is independent\" (the <em>free matroid</em>); $U_{0,n}$ is the trivial matroid. $U_{2,4}$ is the smallest non-representable example over $\\mathbb{F}_2$ — it cannot arise as a vector matroid over the two-element field — and is a useful sanity-check counterexample.</p>\n\n<h3>Vector matroid $M[A]$</h3>\n<p>Already seen. A matroid is <strong>$k$-representable</strong> if it equals $M[A]$ for some matrix $A$ over the field $k$. Not every matroid is representable — the smallest non-representable example is the <em>Vámos matroid</em> on $8$ elements, which fails to be a vector matroid over <em>any</em> field. Tutte (1958) gave an excluded-minor characterization of $\\mathbb{F}_2$-representable matroids: $M$ is binary $\\iff$ $U_{2,4}$ is not a minor of $M$.</p>\n\n<h3>Graphic matroid $M(G)$</h3>\n<p>Independent sets = forests of $G$. Bases = spanning forests; if $G$ is connected, bases = spanning trees. The rank is $r(M(G)) = |V(G)| - c(G)$ where $c$ counts connected components. Graphic matroids are always $\\mathbb{F}_2$-representable (and in fact $\\mathbb{F}_p$-representable for every $p$): take the signed incidence matrix.</p>\n\n<h3>Transversal matroid</h3>\n<p>Given a finite collection $\\mathcal{A} = (A_1, \\ldots, A_m)$ of subsets of $E$, declare $S \\subseteq E$ independent if there is an injective <em>system of distinct representatives</em> — an injection $\\phi : S \\to \\{1,\\ldots,m\\}$ with $s \\in A_{\\phi(s)}$ for all $s \\in S$. Hall's marriage theorem shows this is a matroid; bases are maximum partial transversals. Transversal matroids are exactly the matroids of certain bipartite-graph matchings, and form the bridge between matroid theory and combinatorial optimization.</p>\n\n<table class=\"plain\">\n  <thead><tr><th>family</th><th>independent sets</th><th>rank</th><th>example</th></tr></thead>\n  <tbody>\n    <tr><td>$U_{r,n}$</td><td>all $S$ with $|S| \\le r$</td><td>$\\min(|S|, r)$</td><td>\"every $r$-subset is a basis\"</td></tr>\n    <tr><td>$M[A]$</td><td>linearly independent column sets</td><td>column rank of $A|_S$</td><td>over $\\mathbb{R}$, $\\mathbb{F}_p$, etc.</td></tr>\n    <tr><td>$M(G)$</td><td>forests of $G$</td><td>$|V(S)| - c(S)$</td><td>$M(K_4)$ has $16$ spanning trees</td></tr>\n    <tr><td>transversal</td><td>partial transversals of $\\mathcal{A}$</td><td>max-matching size</td><td>König's theorem</td></tr>\n  </tbody>\n</table>\n\n<div class=\"note\"><strong>$M(K_4)$ as a vector matroid.</strong> The complete graph $K_4$ on four vertices has six edges and rank $3$. Label the edges by the six $2$-subsets of a basis $\\{e_1,e_2,e_3,e_4\\}$ of $\\mathbb{R}^4$: edge $\\{i,j\\} \\mapsto e_i - e_j$. Forests of $K_4$ correspond exactly to linearly independent subsets of these difference vectors. So $M(K_4)$ is a vector matroid over <em>every</em> field, and in fact realises the rank-$3$ \"$K_4$-geometry\" used as a building block in finite geometry.</div>\n\n"
+          "html": "<section id=\"examples\">\n<h2>3. Vectors, graphs and other examples</h2>\n<p>Let us look at the first example again. Four vectors in the plane give a matroid on $E=\\{1,2,3,4\\}$. Two vectors are independent if they do not lie on one line through the origin. Move the vectors and see which matroids are possible.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "matroid-graph-forests",
+          "slug": "matroid-planes",
           "params": {
-            "widgetId": "w-graph",
-            "title": "Graphic matroid: forests & cycles",
-            "hint": "click an edge to add or remove it from $F$; the widget reports independence & rank",
-            "bodyMarkup": "  <svg id=\"graph-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Graphic matroid: forests and cycles</title></svg>\n  <div class=\"row\">\n    <button id=\"graph-clear\">clear $F$</button>\n    <button id=\"graph-spanning\">find a spanning tree</button>\n  </div>\n  <div class=\"readout\" id=\"graph-out\">click an edge to begin…</div>\n  <div class=\"small\">The graph is $K_4$ on four vertices: $6$ edges, $16$ spanning trees. $F$ is the user-selected edge set. Yellow = in $F$ &amp; safe (forest); pink = in $F$ but creates a cycle; grey = not selected.</div>",
-            "sectionComment": "============================ widget 3: graphic matroid (K4) ============================",
-            "bodyScript": "  const svg = $('#graph-svg'), out = $('#graph-out');\n  const btnClear = $('#graph-clear'), btnSpan = $('#graph-spanning');\n\n  // K_4: vertices at corners of a square, all pairs connected.\n  const V = [\n    {id:0, x:160, y: 60},\n    {id:1, x:460, y: 60},\n    {id:2, x:160, y:260},\n    {id:3, x:460, y:260}\n  ];\n  const Eraw = [];\n  for(let i=0;i<V.length;i++) for(let j=i+1;j<V.length;j++) Eraw.push({u:i, v:j, id:`${i}-${j}`});\n\n  let F = new Set(); // selected edge ids\n\n  // union–find on V\n  function uf(){\n    const p = V.map((_,i)=>i);\n    function find(x){ while(p[x]!==x){ p[x]=p[p[x]]; x=p[x]; } return x; }\n    function union(x,y){ const rx=find(x), ry=find(y); if(rx!==ry){ p[rx]=ry; return true; } return false; }\n    return {find, union, p};\n  }\n\n  function analyze(){\n    const u = uf();\n    const safe = new Set(), cyc = new Set();\n    for(const e of Eraw){\n      if(!F.has(e.id)) continue;\n      if(u.union(e.u, e.v)) safe.add(e.id);\n      else cyc.add(e.id);\n    }\n    const comps = new Set();\n    for(let i=0;i<V.length;i++) comps.add(u.find(i));\n    const rank = V.length - comps.size;\n    return {safe, cyc, rank, comps:comps.size};\n  }\n\n  function render(){\n    svg.innerHTML = '';\n    const {safe, cyc, rank, comps} = analyze();\n    // edges first\n    for(const e of Eraw){\n      const a = V[e.u], b = V[e.v];\n      let stroke = 'var(--line)', width = 2, opacity = 0.7;\n      if(safe.has(e.id)){ stroke = 'var(--yellow)'; width = 4; opacity = 1; }\n      else if(cyc.has(e.id)){ stroke = 'var(--pink)'; width = 4; opacity = 1; }\n      const path = SVG('line',{x1:a.x, y1:a.y, x2:b.x, y2:b.y, stroke, 'stroke-width':width, opacity, 'data-edge':e.id, 'pointer-events':'stroke'});\n      path.style.cursor = 'pointer';\n      path.addEventListener('click', ()=>{\n        if(F.has(e.id)) F.delete(e.id); else F.add(e.id);\n        render();\n      });\n      // hit-area\n      const hit = SVG('line',{x1:a.x, y1:a.y, x2:b.x, y2:b.y, stroke:'transparent','stroke-width':16, 'data-edge':e.id});\n      hit.style.cursor='pointer';\n      hit.addEventListener('click', ()=>{\n        if(F.has(e.id)) F.delete(e.id); else F.add(e.id);\n        render();\n      });\n      svg.appendChild(hit);\n      svg.appendChild(path);\n      // edge label at midpoint\n      const mx = (a.x+b.x)/2, my = (a.y+b.y)/2;\n      const lbl = SVG('text',{x:mx + (e.u===0&&e.v===3?-8:0), y:my - 6, 'text-anchor':'middle','font-size':12, fill:'var(--mute)'});\n      lbl.textContent = `e_{${e.u},${e.v}}`;\n      svg.appendChild(lbl);\n    }\n    // vertices\n    for(const v of V){\n      svg.appendChild(SVG('circle',{cx:v.x, cy:v.y, r:18, fill:'var(--panel2)', stroke:'var(--blue)', 'stroke-width':1.6}));\n      const t = SVG('text',{x:v.x, y:v.y+5, 'text-anchor':'middle', 'font-size':14, 'font-weight':600});\n      t.textContent = String(v.id+1);\n      svg.appendChild(t);\n    }\n    const total = F.size;\n    const lines = [];\n    lines.push(`|F| = ${total}`);\n    lines.push(`safe edges (forest part): ${safe.size}`);\n    lines.push(`cycle-creating edges:    ${cyc.size}    ${cyc.size>0?'⇒ F is dependent':'⇒ F is independent (a forest)'}`);\n    lines.push(`rank r(F) = ${rank}    (= |V| − components = 4 − ${comps})`);\n    if(rank===3 && cyc.size===0) lines.push('F is a basis (spanning tree).');\n    out.textContent = lines.join('\\n');\n  }\n  btnClear.addEventListener('click', ()=>{ F.clear(); render(); });\n  btnSpan.addEventListener('click', ()=>{\n    F = new Set(['0-1','0-2','0-3']); // star at vertex 0 spans\n    render();\n  });\n  render();"
+            "widgetId": "w-md-vectors",
+            "title": "Which pairs are independent?",
+            "hint": "move the ends of the arrows",
+            "figure": "vectors"
           }
         },
         {
@@ -132,76 +151,11 @@
         },
         {
           "type": "raw",
-          "html": "\n  <p>The forests widget above samples independence inside one fixed graph. Now build the graph and watch the whole matroid respond: the rank $r = |V| - c$, the nullity $|E| - r$ (the number of independent cycles — the cycle-space dimension), and — by the <strong>matrix-tree theorem</strong> (a determinant of <a href=\"./spectral-methods-data.html#graph-laplacian\" data-auto-inline-link=\"1\" data-concept-id=\"graph-laplacian\" data-blurb=\"On a weighted graph $G$, the Laplacian $L=D-A$ is symmetric PSD with $f^{T}Lf=\\sum_{ij\\in E}w_{ij}(f_i-f_j)^{2}$. The multiplicity of $0$ counts components; small $\\lambda_2$ (the Fiedler value) signals a near-bottleneck. The symmetric normalisation $L_{\\mathrm{sym}}=I-D^{-1/2}AD^{-1/2}$ has spectrum in $[0,2]$.\">the graph Laplacian</a>) — the exact number of <strong>bases</strong>, recomputed per component on every edit. Close a cycle and the new <strong>circuit</strong> glows pink: a minimal dependent set, the matroid’s atom of dependence. Delete an edge of that circuit and <em>that</em> circuit dies — circuits die one edge at a time, though others may survive (the boot graph carries two).</p>\n\n"
-        },
-        {
-          "type": "widget",
-          "slug": "graph-edit-2d",
-          "params": {
-            "widgetId": "w-graphic-matroid",
-            "svgId": "graphic-matroid-svg",
-            "outputId": "graphic-matroid-out",
-            "title": "Build the graph — the graphic matroid M(G)",
-            "hint": "click empty space to add a vertex, drag vertex&rarr;vertex to toggle an edge, click a vertex to delete it; the cycle you just closed glows pink — a circuit — and the readout tracks rank $n-c$, nullity, and the basis count by matrix-tree. Add the second diagonal to reach $K_4$ and check the quiz&rsquo;s 16 bases live",
-            "svgTitle": "An editable graph whose graphic-matroid rank, nullity, basis count (matrix-tree theorem), and freshly-closed circuits recompute on every edit",
-            "viewBox": "0 0 640 360",
-            "svgWidth": 640,
-            "svgHeight": 360,
-            "initialNodes": [
-              [
-                160,
-                100
-              ],
-              [
-                480,
-                100
-              ],
-              [
-                480,
-                260
-              ],
-              [
-                160,
-                260
-              ]
-            ],
-            "initialEdges": [
-              [
-                0,
-                1
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                2,
-                3
-              ],
-              [
-                3,
-                0
-              ],
-              [
-                0,
-                2
-              ]
-            ],
-            "outputInitial": "&nbsp;",
-            "bodyScript": "\n  // Graphic matroid M(G): rank n - c, nullity m - r, bases counted by the\n  // matrix-tree theorem (Kirchhoff, per component). When a single edge edit\n  // closes a cycle, the fundamental circuit through it glows pink.\n  const MAXN=10;\n  var prevKeys=null, lastCircuit=null;\n  // registered before the engine's own Reset handler, so a Reset replays the\n  // boot path (no stale circuit glow when the restored keyset is identical)\n  var _rbtn=$('#w-graphic-matroid-reset');\n  if(_rbtn) _rbtn.addEventListener('click',function(){ prevKeys=null; lastCircuit=null; });\n  function ekey(u,v){ return Math.min(u,v)+'-'+Math.max(u,v); }\n  function draw(g){\n    while(G.firstChild) G.removeChild(G.firstChild);\n    const byId={}; g.nodes.forEach(function(n){ byId[n.id]=n; });\n    const keys=g.edges.map(function(e){ return ekey(e.u,e.v); }).sort();\n    // detect a single just-added cycle-closing edge\n    if(prevKeys!==null){\n      const added=keys.filter(function(k){ return prevKeys.indexOf(k)<0; });\n      const removed=prevKeys.filter(function(k){ return keys.indexOf(k)<0; });\n      if(added.length===1&&removed.length===0){\n        const uv=added[0].split('-').map(Number);\n        // BFS u..v avoiding the new edge\n        const par={}; par[uv[0]]=uv[0]; const st=[uv[0]]; var found2=false;\n        while(st.length&&!found2){\n          const x=st.shift();\n          g.adj[x].forEach(function(w){\n            if(ekey(x,w)===added[0]) return;\n            if(par[w]===undefined){ par[w]=x; if(w===uv[1]) found2=true; st.push(w); }\n          });\n        }\n        if(found2){\n          lastCircuit={}; lastCircuit[added[0]]=1;\n          var cur=uv[1]; while(cur!==uv[0]){ lastCircuit[ekey(cur,par[cur])]=1; cur=par[cur]; }\n        } else lastCircuit=null;\n      } else if(added.length||removed.length) lastCircuit=null;\n    }\n    prevKeys=keys;\n    if(lastCircuit){ for(var k2 in lastCircuit){ if(keys.indexOf(k2)<0){ lastCircuit=null; break; } } }\n    g.edges.forEach(function(e){\n      const a=byId[e.u], b=byId[e.v], hot=lastCircuit&&lastCircuit[ekey(e.u,e.v)];\n      G.appendChild(SVG('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:hot?'var(--pink)':'var(--line)','stroke-width':hot?3.5:2,'pointer-events':'none'}));\n    });\n    g.nodes.forEach(function(n){\n      G.appendChild(SVG('circle',{cx:n.x,cy:n.y,r:g.R,fill:'var(--cyan)','fill-opacity':0.85,stroke:'var(--bg)','stroke-width':2}));\n      const t=SVG('text',{x:n.x,y:n.y+4,'font-size':12,fill:'var(--on-accent)','text-anchor':'middle','font-weight':'bold','pointer-events':'none'});\n      t.textContent=String(n.id); G.appendChild(t);\n    });\n    if(g.n===0){ out.innerHTML='click empty space to add a vertex'; return; }\n    if(g.n>MAXN){\n      const seenB={}; var cB=0;\n      g.nodes.forEach(function(n){ if(seenB[n.id]) return; cB++;\n        const stB=[n.id]; seenB[n.id]=1;\n        while(stB.length){ const v=stB.pop(); g.adj[v].forEach(function(w){ if(!seenB[w]){ seenB[w]=1; stB.push(w); } }); } });\n      out.innerHTML='M(G): n = '+g.n+', m = '+g.m+' \\u00b7 rank r = n \\u2212 c = <b>'+(g.n-cB)+'</b> \\u00b7 nullity = <b>'+(g.m-g.n+cB)+'</b> \\u00b7 bases: more than '+MAXN+' nodes \\u2014 too many to count; remove some';\n      return;\n    }\n    // components\n    const seen={}; var c=0;\n    g.nodes.forEach(function(n){\n      if(seen[n.id]) return; c++;\n      const st2=[n.id]; seen[n.id]=1;\n      while(st2.length){ const v=st2.pop(); g.adj[v].forEach(function(w){ if(!seen[w]){ seen[w]=1; st2.push(w); } }); }\n    });\n    const r=g.n-c, nul=g.m-r;\n    // matrix-tree per component\n    var bases=1;\n    const seen2={};\n    g.nodes.forEach(function(n0){\n      if(seen2[n0.id]) return;\n      const comp=[]; const st3=[n0.id]; seen2[n0.id]=1;\n      while(st3.length){ const v=st3.pop(); comp.push(v); g.adj[v].forEach(function(w){ if(!seen2[w]){ seen2[w]=1; st3.push(w); } }); }\n      if(comp.length===1) return;\n      const idx={}; comp.forEach(function(v,i){ idx[v]=i; });\n      const kk=comp.length;\n      const L=[]; for(var i2=0;i2<kk;i2++){ L.push(new Array(kk).fill(0)); }\n      g.edges.forEach(function(e){\n        if(idx[e.u]!==undefined&&idx[e.v]!==undefined){\n          const a2=idx[e.u], b2=idx[e.v];\n          L[a2][a2]++; L[b2][b2]++; L[a2][b2]--; L[b2][a2]--;\n        }\n      });\n      const M=L.slice(1).map(function(row){ return row.slice(1); });\n      var det=1;\n      for(var i3=0;i3<kk-1;i3++){\n        var p2=i3; while(p2<kk-1&&Math.abs(M[p2][i3])<1e-9) p2++;\n        if(p2===kk-1){ det=0; break; }\n        if(p2!==i3){ const tmp=M[p2]; M[p2]=M[i3]; M[i3]=tmp; det=-det; }\n        det*=M[i3][i3];\n        for(var r2=i3+1;r2<kk-1;r2++){ const f=M[r2][i3]/M[i3][i3]; for(var c3=i3;c3<kk-1;c3++) M[r2][c3]-=f*M[i3][c3]; }\n      }\n      bases*=Math.round(Math.abs(det));\n    });\n    var msg='M(G): n = '+g.n+', m = '+g.m+' \\u00b7 rank r = n \\u2212 c = <b>'+r+'</b> \\u00b7 nullity m \\u2212 r = <b>'+nul+'</b> \\u00b7 bases (maximal spanning forests): <b>'+bases+'</b> by matrix-tree';\n    if(lastCircuit){\n      msg+=' \\u00b7 <span class=\"bad\">the pink cycle is a circuit \\u2014 a minimal dependent set</span>';\n    } else if(nul===0&&g.m>0){\n      msg+=' \\u00b7 <span class=\"ok\">no circuits \\u2014 the whole edge set is independent (a forest, and a basis of itself)</span>';\n    }\n    out.innerHTML=msg;\n  }\n"
-          }
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-graphic-matroid"
+          "html": "<p>An element that is dependent on its own, like the zero vector, is a <strong>loop</strong>. In a graph this is an edge that begins and ends in the same corner. Two elements that are no loops but dependent as a pair are called <strong>parallel</strong>. In a graph these are two edges with the same ends.</p>\n<table class=\"plain small\" style=\"max-width:640px\">\n<thead><tr><th>matroid</th><th>elements</th><th>independent sets</th><th>rank</th></tr></thead>\n<tbody>\n<tr><th>vectors</th><td>vectors in a vector space</td><td>linearly independent</td><td>dimension of the span</td></tr>\n<tr><th>graph</th><td>the edges</td><td>without a cycle</td><td>corners minus pieces</td></tr>\n<tr><th>uniform, $U_{r,n}$</th><td>$1,\\dots,n$</td><td>at most $r$ elements</td><td>$r$</td></tr>\n<tr><th>transversal</th><td>people</td><td>each gets a job of their own</td><td>the most people with jobs</td></tr>\n</tbody></table>\n<p>In the last row each person can do some of the jobs. A set of people is independent if we can give each of them a suitable job, and no job twice. That this is a matroid was shown by Edmonds and Fulkerson in 1965. It is connected with <a href=\"./graph-theory-fundamentals.html#matching\">matchings</a>.</p>\n<h3>Does every matroid come from vectors?</h3>\n<p>It depends on the field. Each graph gives vectors over any field: the edge between the corners $i$ and $j$ becomes $e_i-e_j$. A cycle gives a sum that is $0$, if we choose the signs correctly.</p>\n<p>The matroid $U_{2,4}$ is different. It needs four vectors in the plane such that any two are independent. Over the <a href=\"./real-analysis.html#real-numbers\" data-auto-inline-link=\"1\" data-concept-id=\"real-numbers\" data-blurb=\"The complete ordered field: least-upper-bound property, sequences and Cauchy completeness, and why Q isn&#39;t enough.\">real numbers</a> this is easy. But over the field with two elements the plane has only three nonzero vectors, $(1,0)$, $(0,1)$ and $(1,1)$. So $U_{2,4}$ is not possible there. And it is, in a sense, the only reason: a matroid comes from vectors over the field with two elements exactly if one cannot get $U_{2,4}$ from it by the operations of section 7 (Tutte 1958).</p>\n<p>There are also matroids that come from no field at all. The smallest have $8$ elements, and the best-known one was found by Peter Vámos in 1968. They are not rare. Peter Nelson proved in 2016 that almost all matroids are of this kind: among the matroids on $n$ elements, the part that comes from vectors goes to $0$ as $n$ grows.</p>"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#polyrings\">Polynomial rings and irreducibility</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
+          "html": "\n"
         },
         {
           "type": "quiz",
@@ -210,19 +164,19 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-graph"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
+          "html": "<!-- callback-auto-begin -->\n<aside class=\"callback\">\n  <div class=\"ttl\">See also</div>\n  <ul>\n    <li><a href=\"./algebra.html#polyrings\">Polynomial rings and irreducibility</a></li>\n  </ul>\n</aside>\n<!-- callback-auto-end -->"
         },
         {
           "type": "raw",
-          "html": "\n</section>\n"
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     },
@@ -231,19 +185,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"closure\">\n<h2>4. Closure, flats, and the geometric lattice</h2>\n<p>For $S \\subseteq E$, the <strong>closure</strong> $\\operatorname{cl}(S)$ is\n$$\\operatorname{cl}(S) \\;=\\; \\{\\,e \\in E : r(S \\cup \\{e\\}) = r(S)\\,\\}.$$\nThat is, $\\operatorname{cl}(S)$ contains every element that contributes nothing extra to the rank — exactly the \"linear span\" intuition for the vector-matroid case. A subset $F \\subseteq E$ is a <strong>flat</strong> (or <em>closed set</em>) if $F = \\operatorname{cl}(F)$.</p>\n\n<h3>Closure axioms</h3>\n<p>The closure operator $\\operatorname{cl}: 2^E \\to 2^E$ satisfies:</p>\n<ul>\n<li><strong>(C1) Extensive:</strong> $S \\subseteq \\operatorname{cl}(S)$.</li>\n<li><strong>(C2) Monotone:</strong> $S \\subseteq T \\implies \\operatorname{cl}(S) \\subseteq \\operatorname{cl}(T)$.</li>\n<li><strong>(C3) Idempotent:</strong> $\\operatorname{cl}(\\operatorname{cl}(S)) = \\operatorname{cl}(S)$.</li>\n<li><strong>(C4) Mac Lane–Steinitz exchange:</strong> if $y \\in \\operatorname{cl}(S \\cup \\{x\\}) \\setminus \\operatorname{cl}(S)$, then $x \\in \\operatorname{cl}(S \\cup \\{y\\})$.</li>\n</ul>\n<p>(C1)–(C3) make $\\operatorname{cl}$ a <em>closure operator</em> on a poset; the matroid content is (C4), which says \"if $y$ depended on $S \\cup \\{x\\}$ but not on $S$, then $x$ depended on $S \\cup \\{y\\}$\" — the closure-side avatar of the exchange axiom. Any operator satisfying (C1)–(C4) on $2^E$ is the closure of a unique matroid.</p>\n\n<h3>The lattice of flats</h3>\n<p>Order flats by inclusion. The result is a <strong>geometric lattice</strong>: graded (by rank), atomistic (every flat is the join of rank-$1$ flats, which are the singletons or \"points\"), and semimodular ($r(F \\vee G) + r(F \\wedge G) \\le r(F) + r(G)$). Birkhoff's theorem (1935) says geometric lattices and simple matroids — those without loops or parallel elements — are the same data.</p>\n\n<div class=\"note\"><strong>Projective planes are matroids.</strong> Take the points of $\\mathrm{PG}(2,q)$ as the ground set; declare a $3$-subset independent unless its three points are collinear. The result is a rank-$3$ matroid whose flats are: $\\emptyset$, the points, the lines, and $E$. The geometric-lattice structure recovers the incidence axioms of the projective plane. See <a href=\"./projective-plane.html#defn\">projective plane § axioms</a>.</div>\n\n"
+          "html": "<section id=\"closure\">\n<h2>4. What depends on what</h2>\n<p>Two edges of a triangle are chosen. Then the third edge brings nothing new: its two ends are already connected. In general we say that $e$ <strong>depends</strong> on $S$ if adding $e$ does not change the rank. The <strong>closure</strong> of $S$ consists of all elements that depend on $S$:</p>\n<p style=\"text-align:center\">$\\displaystyle \\operatorname{cl}(S)=\\{e\\in E: r(S\\cup\\{e\\})=r(S)\\}.$</p>\n<p>It contains $S$. For vectors it consists of all vectors in the list that lie in the span of $S$.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "matroid-flats-stepper",
+          "slug": "matroid-planes",
           "params": {
-            "widgetId": "w-flats",
-            "title": "Flats of $M(K_4)$",
-            "hint": "step through ranks 0–3 of the geometric lattice",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"flats-prev\">prev</button>\n    <button id=\"flats-next\">next</button>\n    <span id=\"flats-step\" class=\"readout\" style=\"min-width:120px;flex:0 0 auto\">rank 0</span>\n  </div>\n  <svg id=\"flats-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Flats of $M(K_4)$</title></svg>\n  <div class=\"readout\" id=\"flats-out\"></div>\n  <div class=\"small\">In the graphic matroid $M(G)$, flats correspond to edge sets closed under \"complete-the-cycle.\" Rank-$0$ flat: $\\emptyset$. Rank-$1$ flats: each single edge (a \"point\"). Rank-$2$ flats: the \"triangles\" — the three edges of any $K_3$ subgraph — plus the disjoint pairs of edges, all closed. Rank-$3$ flat: $E$ itself.</div>",
-            "sectionComment": "============================ widget 4: flats of M(K_4) ============================",
-            "bodyScript": "  const svg = $('#flats-svg'), out = $('#flats-out'), step = $('#flats-step');\n  const btnPrev = $('#flats-prev'), btnNext = $('#flats-next');\n\n  // K_4 vertex positions\n  const V = [\n    {x:120, y: 70},\n    {x:500, y: 70},\n    {x:120, y:250},\n    {x:500, y:250}\n  ];\n  // 6 edges as pairs of vertex indices\n  const E = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];\n\n  // closure on edge subset = edges of induced \"rank-saturated\" hull.\n  // For graphic matroid: cl(F) = F ∪ {edges e : r(F ∪ e) = r(F)} = F ∪ (edges whose endpoints lie in same component of F).\n  function rankF(F){\n    const p=[0,1,2,3];\n    function find(x){ while(p[x]!==x){ p[x]=p[p[x]]; x=p[x]; } return x; }\n    for(const i of F){ const [u,v]=E[i]; const ru=find(u),rv=find(v); if(ru!==rv) p[ru]=rv; }\n    const comps = new Set(); for(let i=0;i<4;i++) comps.add(find(i));\n    return 4 - comps.size;\n  }\n  function closure(F){\n    const r0 = rankF(F);\n    const out = new Set(F);\n    for(let i=0;i<6;i++){\n      if(out.has(i)) continue;\n      if(rankF([...F, i]) === r0) out.add(i);\n    }\n    return [...out].sort((a,b)=>a-b);\n  }\n\n  // enumerate all flats grouped by rank\n  function allFlats(){\n    const seen = new Set(); const result = [[],[],[],[]]; // ranks 0..3\n    for(let mask=0; mask<64; mask++){\n      const F = []; for(let i=0;i<6;i++) if(mask&(1<<i)) F.push(i);\n      const c = closure(F).join(',');\n      if(seen.has(c)) continue;\n      seen.add(c);\n      const r = rankF(F);\n      const key = c.split(',').filter(Boolean).map(Number);\n      result[r].push(key);\n    }\n    return result;\n  }\n  const flatsByRank = allFlats();\n  const ranks = [0,1,2,3];\n  let cur = 0;\n\n  function edgeName(i){ const [u,v]=E[i]; return `${u+1}${v+1}`; }\n  function fmtFlat(F){ return F.length ? '{' + F.map(edgeName).join(',') + '}' : '∅'; }\n\n  function render(){\n    svg.innerHTML = '';\n    const r = ranks[cur];\n    const flats = flatsByRank[r];\n    step.textContent = `rank ${r}, ${flats.length} flats`;\n\n    // draw graph backdrop\n    for(const [u,v] of E){\n      svg.appendChild(SVG('line',{x1:V[u].x, y1:V[u].y, x2:V[v].x, y2:V[v].y, stroke:'var(--line)', 'stroke-width':1.5, opacity:0.4}));\n    }\n    for(const v of V){\n      svg.appendChild(SVG('circle',{cx:v.x, cy:v.y, r:14, fill:'var(--panel2)', stroke:'var(--mute)', 'stroke-width':1.2}));\n    }\n    // overlay one representative flat (largest by cardinality)\n    if(flats.length){\n      const F = flats.reduce((a,b)=> b.length>a.length ? b : a, flats[0]);\n      for(const i of F){\n        const [u,v] = E[i];\n        svg.appendChild(SVG('line',{x1:V[u].x, y1:V[u].y, x2:V[v].x, y2:V[v].y, stroke:'var(--cyan)', 'stroke-width':4, opacity:0.95}));\n      }\n      const lbl = SVG('text',{x:310, y:300, 'text-anchor':'middle', 'font-size':12, fill:'var(--cyan)'});\n      lbl.textContent = `representative flat: ${fmtFlat(F)}    (rank ${r}, |F| = ${F.length})`;\n      svg.appendChild(lbl);\n    } else {\n      const lbl = SVG('text',{x:310, y:300, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n      lbl.textContent = '(no flats at this rank — unexpected for K_4)';\n      svg.appendChild(lbl);\n    }\n\n    const lines = [`rank ${r}: ${flats.length} flats`];\n    for(const F of flats) lines.push('  ' + fmtFlat(F));\n    out.textContent = lines.join('\\n');\n  }\n  btnPrev.addEventListener('click', ()=>{ cur = (cur+ranks.length-1) % ranks.length; render(); });\n  btnNext.addEventListener('click', ()=>{ cur = (cur+1) % ranks.length; render(); });\n  render();"
+            "widgetId": "w-md-close",
+            "title": "Find the closure",
+            "hint": "tap the edges",
+            "figure": "close"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>A set that is its own closure is called a <strong>flat</strong>. For vectors, flats are the parts of the list that one can cut out with a subspace. In the figure the flats have $0$, $1$, $2$, $3$ or $6$ edges.</p>\n<p>The closure has a property that reminds of the exchange:</p>\n<div class=\"ok\">If $y$ depends on $S\\cup\\{x\\}$, but not on $S$, then $x$ depends on $S\\cup\\{y\\}$.</div>\n<p><strong>Proof.</strong> Let $r(S)=k$. Since $y$ does not depend on $S$, we have $r(S\\cup\\{y\\})=k+1$. Since $y$ depends on $S\\cup\\{x\\}$, we have $r(S\\cup\\{x,y\\})=r(S\\cup\\{x\\})\\le k+1$. So adding $x$ to $S\\cup\\{y\\}$ does not change the rank. $\\square$</p>\n<h3>The flats form a lattice</h3>\n<p>Order the flats by inclusion. Any two of them have a largest common flat, their intersection, and a smallest flat that contains both. So they form a <a href=\"./order-theory-and-lattices.html#lattices\">lattice</a>. The lattices that occur here are called <strong>geometric</strong>. Conversely, each finite geometric lattice comes from a matroid (Garrett Birkhoff 1935). If there are no loops and no parallel elements, it determines the matroid.</p>\n<p>An example is a finite <a href=\"./projective-plane.html\">projective plane</a>. The elements are its points, and three points are independent if they do not lie on a line. The flats are the empty set, the points, the lines and the whole plane.</p>"
         },
         {
           "type": "raw",
@@ -256,19 +220,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-flats"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -277,19 +233,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"duality\">\n<h2>5. Matroid duality</h2>\n<p>Every matroid $M$ on ground set $E$ has a <strong>dual matroid</strong> $M^*$ on the same ground set, defined by\n$$\\mathcal{B}(M^*) \\;=\\; \\{\\, E \\setminus B : B \\in \\mathcal{B}(M)\\,\\}.$$\nThe bases of $M^*$ are precisely the complements of the bases of $M$. Verifying this satisfies the basis-exchange axiom is a one-line consequence of the original exchange — and the construction is involutive: $(M^*)^* = M$.</p>\n\n<h3>Dual rank</h3>\n<p>The rank functions are linked by\n$$r_{M^*}(S) \\;=\\; |S| - r(M) + r(E \\setminus S).$$\nIn particular $r(M) + r(M^*) = |E|$. Loops of $M$ are coloops of $M^*$; circuits of $M^*$ are <strong>cocircuits</strong> of $M$, the minimal cuts that disconnect a basis.</p>\n\n<h3>The dual of a graphic matroid</h3>\n<p>Here is the punchline. If $G$ is a planar graph and $G^*$ is its planar dual (vertex per face, edge per shared boundary), then\n$$M(G)^* \\;=\\; M(G^*).$$\nSpanning trees of $G$ are in bijection with spanning trees of $G^*$ via edge-complement. For non-planar $G$, $M(G)^*$ exists as a matroid but is no longer graphic — Whitney's planarity criterion (1932) says $G$ is planar iff $M(G)^*$ is graphic, with the dual graph providing a witness. The same matroid-theoretic statement subsumes Kuratowski's $K_5$/$K_{3,3}$ criterion.</p>\n\n<div class=\"note\"><strong>Every theorem has a co-theorem.</strong> A statement about matroids automatically has a dual: replace \"basis\" by \"complement of basis\", \"circuit\" by \"cocircuit\", \"rank\" by the dual formula. The greedy algorithm § 6 has a dual interpretation as a \"reverse-greedy\" deletion procedure. Tutte polynomial § 7 is symmetric under $T_M(x,y) = T_{M^*}(y,x)$. This duality is the matroid-theoretic shadow of the planar-graph face/vertex duality and of the linear-algebra duality between row space and column space.</div>\n\n"
+          "html": "<section id=\"duality\">\n<h2>5. The other half</h2>\n<p>A map has corners, borders and countries. Put a new point into each country and one for the outside, and draw a new line across each border. We get a second graph, the <strong>dual</strong> graph. In the figure the ring stands for the outside. For each edge you decide: either the blue edge is there, or the orange line across it.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "matroid-dual-explorer",
+          "slug": "matroid-planes",
           "params": {
-            "widgetId": "w-dual",
-            "title": "Dual of $U_{r,n}$ and a graphic example",
-            "hint": "step the slider to inspect $M^*$ — bases, rank, cocircuits",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"dual-uni\" class=\"active\">$U_{2,4}$</button>\n    <button id=\"dual-k4mt\">$M(K_4)$ minus an edge</button>\n  </div>\n  <svg id=\"dual-svg\" viewBox=\"0 0 620 280\" width=\"620\" height=\"280\"><title>Dual matroid explorer</title></svg>\n  <div class=\"readout\" id=\"dual-out\"></div>\n  <div class=\"small\">For $U_{r,n}$ the dual is $U_{n-r,n}$ (uniform matroids are self-dual under \"complement\"). For graphic matroids the dual is graphic iff the underlying graph is planar.</div>",
-            "sectionComment": "============================ widget 5: dual matroid ============================",
-            "bodyScript": "  const svg = $('#dual-svg'), out = $('#dual-out');\n  const btnU = $('#dual-uni'), btnG = $('#dual-k4mt');\n\n  function combos(arr, k){\n    const res = [];\n    function go(i, cur){\n      if(cur.length===k){ res.push(cur.slice()); return; }\n      for(let j=i;j<arr.length;j++){ cur.push(arr[j]); go(j+1, cur); cur.pop(); }\n    }\n    go(0, []); return res;\n  }\n\n  function showUniform(){\n    const n=4, r=2;\n    const E = [1,2,3,4];\n    const Bs = combos(E, r);\n    const Bs_dual = Bs.map(B => E.filter(x => !B.includes(x)));\n    svg.innerHTML = '';\n    const W=620, H=280, pad=20;\n    const colW = (W - 2*pad) / Math.max(Bs.length, 1);\n    const top = 40;\n    const bottom = 170;\n    // top label\n    const t = SVG('text',{x:W/2, y:24, 'text-anchor':'middle','font-size':13, fill:'var(--ink)'}); t.textContent = `M = U_{2,4}: ${Bs.length} bases   |   M* = U_{2,4}: ${Bs_dual.length} bases (= complements)`; svg.appendChild(t);\n    for(let j=0;j<Bs.length;j++){\n      const x = pad + 30 + j*((W - 2*pad - 30)/Math.max(Bs.length,1));\n      // M basis\n      const lblM = SVG('text',{x:x, y:top-6, 'text-anchor':'start','font-size':11, fill:'var(--yellow)'});\n      lblM.textContent = '{'+Bs[j].join(',')+'}'; svg.appendChild(lblM);\n      // M* basis\n      const lblD = SVG('text',{x:x, y:bottom-6, 'text-anchor':'start','font-size':11, fill:'var(--cyan)'});\n      lblD.textContent = '{'+Bs_dual[j].join(',')+'}'; svg.appendChild(lblD);\n      // arrow connecting\n      drawArrow(svg, [x+18, top+6], [x+18, bottom-22], {color:'var(--mute)', markerId:'arr-dual', curve:0, dash:'3,3'});\n    }\n    const lab1 = SVG('text',{x:pad, y:top, 'font-size':11, fill:'var(--mute)'}); lab1.textContent='M:'; svg.appendChild(lab1);\n    const lab2 = SVG('text',{x:pad, y:bottom, 'font-size':11, fill:'var(--mute)'}); lab2.textContent='M*:'; svg.appendChild(lab2);\n\n    out.textContent =\n      'M = U_{2,4}\\n' +\n      '  ground set E = {1,2,3,4},  r(M) = 2,  bases = all 2-subsets (6 of them)\\n' +\n      'M* defined by basis-complement:\\n' +\n      '  bases of M* = E \\\\ B for each B ∈ B(M)\\n' +\n      '  ⇒ B(M*) = all 2-subsets of E   ⇒   M* = U_{4-2,4} = U_{2,4}\\n' +\n      '  U_{r,n} is self-dual when r = n−r, i.e. n = 2r.\\n' +\n      'rank check: r(M) + r(M*) = 2 + 2 = 4 = |E| ✓';\n  }\n\n  function showGraphic(){\n    // K4 minus the edge {3,4}: 4 vertices, 5 edges. r = 3 (still spanning).\n    // Edges: e1={1,2}, e2={1,3}, e3={1,4}, e4={2,3}, e5={2,4}\n    // Number of spanning trees of K_4 minus an edge = 8.\n    const Vlist = [[120,80],[460,80],[120,260],[460,260]];\n    const Elist = [[0,1],[0,2],[0,3],[1,2],[1,3]]; // 5 edges\n    function rankF(F){\n      const p=[0,1,2,3];\n      function find(x){ while(p[x]!==x){ p[x]=p[p[x]]; x=p[x]; } return x; }\n      for(const i of F){ const [u,v]=Elist[i]; const ru=find(u),rv=find(v); if(ru!==rv) p[ru]=rv; }\n      const comps=new Set(); for(let i=0;i<4;i++) comps.add(find(i));\n      return 4 - comps.size;\n    }\n    const total = Elist.length;\n    const Bs = [], Bs_dual = [];\n    for(let mask=0; mask<(1<<total); mask++){\n      const F=[]; for(let i=0;i<total;i++) if(mask&(1<<i)) F.push(i);\n      if(F.length === 3 && rankF(F) === 3){ // basis\n        Bs.push(F);\n        const compl = []; for(let i=0;i<total;i++) if(!F.includes(i)) compl.push(i);\n        Bs_dual.push(compl);\n      }\n    }\n    svg.innerHTML = '';\n    // draw graph on left\n    for(let i=0;i<Elist.length;i++){\n      const [u,v]=Elist[i];\n      svg.appendChild(SVG('line',{x1:Vlist[u][0], y1:Vlist[u][1], x2:Vlist[v][0], y2:Vlist[v][1], stroke:'var(--line)', 'stroke-width':2}));\n      const mx=(Vlist[u][0]+Vlist[v][0])/2, my=(Vlist[u][1]+Vlist[v][1])/2;\n      const t = SVG('text',{x:mx, y:my-6, 'text-anchor':'middle', 'font-size':11, fill:'var(--mute)'});\n      t.textContent = `e_${i+1}`; svg.appendChild(t);\n    }\n    for(let i=0;i<Vlist.length;i++){\n      svg.appendChild(SVG('circle',{cx:Vlist[i][0], cy:Vlist[i][1], r:14, fill:'var(--panel2)', stroke:'var(--blue)', 'stroke-width':1.4}));\n      const t = SVG('text',{x:Vlist[i][0], y:Vlist[i][1]+4, 'text-anchor':'middle','font-size':12,'font-weight':600});\n      t.textContent = String(i+1); svg.appendChild(t);\n    }\n\n    const lines = [];\n    lines.push(`G = K_4 minus edge {3,4}.   |E| = 5,  r(M) = 3.`);\n    lines.push(`bases of M (spanning trees): ${Bs.length}`);\n    for(const B of Bs) lines.push('  {' + B.map(i=>`e_${i+1}`).join(',') + '}');\n    lines.push('');\n    lines.push(`bases of M* = complements:`);\n    for(const B of Bs_dual) lines.push('  {' + B.map(i=>`e_${i+1}`).join(',') + '}');\n    lines.push('');\n    lines.push(`rank check: r(M) + r(M*) = 3 + 2 = 5 = |E| ✓`);\n    lines.push(`G is planar ⇒ M* is graphic; cocircuits of M = bonds (minimal cuts) of G.`);\n    out.textContent = lines.join('\\n');\n  }\n\n  let mode = 'uniform';\n  function render(){\n    btnU.classList.toggle('active', mode==='uniform');\n    btnG.classList.toggle('active', mode==='graphic');\n    if(mode==='uniform') showUniform(); else showGraphic();\n  }\n  btnU.addEventListener('click', ()=>{ mode='uniform'; render(); });\n  btnG.addEventListener('click', ()=>{ mode='graphic'; render(); });\n  render();"
+            "widgetId": "w-md-dual",
+            "title": "Blue or orange",
+            "hint": "tap an edge",
+            "figure": "dual"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The blue edges are a basis exactly if the orange lines are one. This works for every matroid, even if there is no picture.</p>\n<div class=\"ok\"><strong>Theorem.</strong> Let $M$ be a matroid on $E$. The complements $E\\setminus B$ of all bases $B$ of $M$ are the bases of a matroid $M^*$ on $E$. It is called the <strong>dual matroid</strong>, and $(M^*)^*=M$.</div>\n<p>We show the exchange of bases for the complements. This property, for a family that is not empty, is enough for a matroid.</p>\n<p><strong>Proof.</strong> Take the complements of $B$ and $B'$, and let $x$ be in the first but not in the second. So $x$ is in $B'$ but not in $B$. The elements of $B\\cap B'$ together with $x$ are independent, since they all lie in $B'$. Add elements of $B$ until we have a basis. This basis consists of $x$ and all elements of $B$ except one, say $y$, and $y$ is not in $B'$. In the complement of $B$ this means: $x$ goes out and $y$, an element of the complement of $B'$, comes in. $\\square$</p>\n<p>If $M$ has rank $r$ and $E$ has $n$ elements, then $M^*$ has rank $n-r$. For a connected graph in the plane with $V$ corners, $n$ edges and $F$ countries (with the outside) the blue trees have $V-1$ edges and the orange ones $F-1$. Together they are all $n$ edges. So $V-1+F-1=n$, and this is <a href=\"./graph-theory-fundamentals.html#planarity\">Euler’s formula</a>.</p>\n<p>For a graph that cannot be drawn in the plane without crossings the dual matroid also exists, but it does not come from a graph. This is a theorem of Whitney. So a property of drawings can be seen from the matroid alone.</p>"
         },
         {
           "type": "raw",
@@ -302,23 +268,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./matroid-theory.html#tutte\">Matroid theory</a> · The Tutte polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-dual"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -327,19 +289,30 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"greedy\">\n<h2>6. The greedy algorithm</h2>\n<p>Suppose each $e \\in E$ has a non-negative weight $w(e)$, and we want a maximum-weight independent set. The <strong>greedy algorithm</strong>:</p>\n<ol>\n  <li>Sort the elements so that $w(e_1) \\ge w(e_2) \\ge \\cdots \\ge w(e_n)$.</li>\n  <li>Initialize $I \\leftarrow \\emptyset$.</li>\n  <li>For $i = 1, 2, \\ldots, n$: if $I \\cup \\{e_i\\} \\in \\mathcal{I}$, set $I \\leftarrow I \\cup \\{e_i\\}$.</li>\n</ol>\n<p>Output $I$. The cost is $O(n \\log n)$ for the sort plus $n$ independence tests. The classic application is <em>Kruskal's minimum-spanning-tree algorithm</em>: take the graphic matroid, weights = edge weights, greedy = Kruskal.</p>\n\n<h3>Rado–Edmonds: matroids are exactly where greedy works</h3>\n<p>The deepest theorem of elementary matroid theory:</p>\n<div class=\"note\"><strong>Theorem (Rado 1957, Edmonds 1971).</strong> Let $\\mathcal{I}$ be a non-empty hereditary family on $E$. The greedy algorithm finds a maximum-weight independent set <em>for every</em> non-negative weight function $w$ if and only if $\\mathcal{I}$ satisfies the exchange axiom (I3) — i.e. iff $(E, \\mathcal{I})$ is a matroid.</div>\n<p>One direction ($\\Leftarrow$): suppose $\\mathcal{I}$ is a matroid and the greedy returns $I = \\{e_{i_1}, \\ldots, e_{i_k}\\}$ with $w(e_{i_1}) \\ge \\cdots \\ge w(e_{i_k})$. Suppose for contradiction some $J \\in \\mathcal{I}$ has strictly greater total weight, with $J = \\{e_{j_1}, \\ldots, e_{j_\\ell}\\}$ in decreasing order. Both $I$ and $J$ are independent and $|I|, |J| \\le r(M)$. Apply (I3) to extend $I_{&lt;i}$ from $J_{&lt;i+1}$ at each step; you discover $w(e_{i_t}) \\ge w(e_{j_t})$ for every $t$, contradicting $w(J) > w(I)$.</p>\n\n<p>The reverse direction ($\\Rightarrow$) is more striking: hereditary plus \"greedy is always optimal\" forces the exchange axiom. So matroids are <em>characterized</em> by the optimality of greedy. Whenever a combinatorial-optimization problem on a hereditary family is solved by sort-and-take, the underlying structure is a matroid; whenever the greedy fails on some instance, you have built a non-matroid.</p>\n\n<h3>Matroid intersection (sketch)</h3>\n<p>Given two matroids $M_1, M_2$ on the same ground set, finding a maximum-cardinality common independent set $I \\in \\mathcal{I}_1 \\cap \\mathcal{I}_2$ is solvable in polynomial time (Edmonds 1970). The intersection captures <em>bipartite matching</em> ($M_1, M_2$ = partition matroids on the two sides), <em>arborescences</em> (graphic + partition), and many more. Three matroids' intersection is NP-hard; two is the boundary of tractability.</p>\n\n"
+          "html": "<section id=\"greedy\">\n<h2>6. Always take the best</h2>\n<p>Now each element $e$ has a weight $w(e)\\ge0$. We look for an independent set with the largest total weight. The simplest idea is the <strong>greedy algorithm</strong>: go through the elements, the heaviest first, and take each one that is still allowed. Never take anything back.</p>\n<p>Is the result the best possible? We compare two rules again. In the row, points $1$ and $3$ are allowed together. In the triangle any two edges are allowed.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "matroid-greedy-vs-nonmatroid",
+          "slug": "matroid-planes",
           "params": {
-            "widgetId": "w-greedy",
-            "title": "Greedy on $M(K_4)$ vs. a non-matroid",
-            "hint": "drag weights; watch greedy succeed on the matroid and fail on the non-matroid",
-            "bodyMarkup": "  <div class=\"row\">\n    <label for=\"greedy-w1\">$w(e_1)$</label>\n    <input type=\"range\" id=\"greedy-w1\" min=\"0\" max=\"10\" step=\"1\" value=\"6\">\n    <span id=\"greedy-w1v\" class=\"small\" style=\"min-width:36px\">6</span>\n    <label for=\"greedy-w2\">$w(e_2)$</label>\n    <input type=\"range\" id=\"greedy-w2\" min=\"0\" max=\"10\" step=\"1\" value=\"5\">\n    <span id=\"greedy-w2v\" class=\"small\" style=\"min-width:36px\">5</span>\n    <label for=\"greedy-w3\">$w(e_3)$</label>\n    <input type=\"range\" id=\"greedy-w3\" min=\"0\" max=\"10\" step=\"1\" value=\"4\">\n    <span id=\"greedy-w3v\" class=\"small\" style=\"min-width:36px\">4</span>\n  </div>\n  <div class=\"row\">\n    <label for=\"greedy-w4\">$w(e_4)$</label>\n    <input type=\"range\" id=\"greedy-w4\" min=\"0\" max=\"10\" step=\"1\" value=\"3\">\n    <span id=\"greedy-w4v\" class=\"small\" style=\"min-width:36px\">3</span>\n    <label for=\"greedy-w5\">$w(e_5)$</label>\n    <input type=\"range\" id=\"greedy-w5\" min=\"0\" max=\"10\" step=\"1\" value=\"2\">\n    <span id=\"greedy-w5v\" class=\"small\" style=\"min-width:36px\">2</span>\n    <label for=\"greedy-w6\">$w(e_6)$</label>\n    <input type=\"range\" id=\"greedy-w6\" min=\"0\" max=\"10\" step=\"1\" value=\"1\">\n    <span id=\"greedy-w6v\" class=\"small\" style=\"min-width:36px\">1</span>\n  </div>\n  <svg id=\"greedy-svg\" viewBox=\"0 0 620 320\" width=\"620\" height=\"320\"><title>Greedy on $M(K_4)$ vs. a non-matroid</title></svg>\n  <div class=\"readout\" id=\"greedy-out\"></div>\n  <div class=\"small\">Left: greedy on the graphic matroid $M(K_4)$ — exhaustively searches all spanning trees and confirms greedy's choice equals the maximum. Right: the same greedy procedure run on the non-matroid family $\\mathcal{F} = \\{\\emptyset, \\{e_1\\}, \\{e_2\\}, \\{e_3\\}, \\{e_4\\}, \\{e_5\\}, \\{e_6\\}, \\{e_1,e_2\\}, \\{e_3,e_4,e_5\\}\\}$ — greedy commits early and misses the bigger triple.</div>",
-            "sectionComment": "============================ widget 6: greedy success/failure ============================",
-            "bodyScript": "  const out = $('#greedy-out'), svg = $('#greedy-svg');\n  const ws = [1,2,3,4,5,6].map(i => $('#greedy-w'+i));\n  const wsv = [1,2,3,4,5,6].map(i => $('#greedy-w'+i+'v'));\n\n  // K_4 edges in canonical order e1..e6.\n  // e1=12, e2=13, e3=14, e4=23, e5=24, e6=34\n  const Eedges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];\n  const V = [[150,70],[150,250],[470,70],[470,250]];\n\n  function rankF(F){\n    const p=[0,1,2,3];\n    function find(x){ while(p[x]!==x){ p[x]=p[p[x]]; x=p[x]; } return x; }\n    for(const i of F){ const [u,v]=Eedges[i]; const ru=find(u),rv=find(v); if(ru!==rv) p[ru]=rv; }\n    const c=new Set(); for(let i=0;i<4;i++) c.add(find(i)); return 4-c.size;\n  }\n  function isMatroidIndep(F){ return rankF(F) === F.length; }\n\n  // Non-matroid family — explicitly listed.\n  const FAMILY = [\n    [],\n    [0],[1],[2],[3],[4],[5],\n    [0,1],\n    [2,3,4]\n  ];\n  function inFamily(S){\n    const sk = [...S].sort((a,b)=>a-b).join(',');\n    return FAMILY.some(F => F.slice().sort((a,b)=>a-b).join(',') === sk);\n  }\n\n  function greedyMatroid(weights){\n    const order = [0,1,2,3,4,5].sort((a,b)=>weights[b]-weights[a]);\n    const I = [];\n    for(const e of order){ if(isMatroidIndep([...I, e])) I.push(e); }\n    return {I, order, w: I.reduce((s,e)=>s+weights[e],0)};\n  }\n  function bestMatroid(weights){\n    let best=[]; let bw=-1;\n    for(let mask=0; mask<64; mask++){\n      const F=[]; for(let i=0;i<6;i++) if(mask&(1<<i)) F.push(i);\n      if(!isMatroidIndep(F)) continue;\n      const w = F.reduce((s,e)=>s+weights[e],0);\n      if(w>bw){ bw=w; best=F; }\n    }\n    return {best, w:bw};\n  }\n  function greedyNonMatroid(weights){\n    const order = [0,1,2,3,4,5].sort((a,b)=>weights[b]-weights[a]);\n    const I=[];\n    for(const e of order){ if(inFamily([...I, e])) I.push(e); }\n    return {I, order, w:I.reduce((s,e)=>s+weights[e],0)};\n  }\n  function bestNonMatroid(weights){\n    let best=[]; let bw=-1;\n    for(const F of FAMILY){\n      const w = F.reduce((s,e)=>s+weights[e],0);\n      if(w>bw){ bw=w; best=F; }\n    }\n    return {best, w:bw};\n  }\n\n  function render(){\n    const w = ws.map((s,i)=>{ wsv[i].textContent = s.value; return parseInt(s.value,10); });\n    svg.innerHTML = '';\n    // left: K_4 with greedy result highlighted\n    const W=620, H=320;\n    const Wgl = greedyMatroid(w), Bgl = bestMatroid(w);\n    const Wnm = greedyNonMatroid(w), Bnm = bestNonMatroid(w);\n\n    // graph\n    for(let i=0;i<Eedges.length;i++){\n      const [u,v]=Eedges[i];\n      const inG = Wgl.I.includes(i);\n      const inB = Bgl.best.includes(i);\n      let stroke='var(--line)', width=2, opacity=0.6;\n      if(inG && inB){ stroke='var(--green)'; width=4; opacity=1; }\n      else if(inG){ stroke='var(--pink)'; width=4; opacity=1; }\n      else if(inB){ stroke='var(--cyan)'; width=3; opacity=0.8; }\n      svg.appendChild(SVG('line',{x1:V[u][0], y1:V[u][1], x2:V[v][0], y2:V[v][1], stroke, 'stroke-width':width, opacity}));\n      const mx=(V[u][0]+V[v][0])/2, my=(V[u][1]+V[v][1])/2;\n      const t = SVG('text',{x:mx, y:my-8, 'text-anchor':'middle','font-size':11, fill:'var(--mute)'});\n      t.textContent = `e_${i+1}=${w[i]}`;\n      svg.appendChild(t);\n    }\n    for(const v of V){\n      svg.appendChild(SVG('circle',{cx:v[0], cy:v[1], r:14, fill:'var(--panel2)', stroke:'var(--blue)', 'stroke-width':1.4}));\n    }\n    const lab = SVG('text',{x:310, y:298, 'text-anchor':'middle', 'font-size':12, fill:'var(--mute)'});\n    lab.textContent = 'green = greedy ∩ optimum   pink = greedy only   cyan = optimum only';\n    svg.appendChild(lab);\n\n    const lines = [];\n    const fmt = arr => '{' + arr.map(i=>`e_${i+1}`).join(',') + '}';\n    lines.push(`MATROID  M(K_4)`);\n    lines.push(`  greedy order: ` + Wgl.order.map(i=>`e_${i+1}`).join(', '));\n    lines.push(`  greedy picks ${fmt(Wgl.I)}, weight ${Wgl.w}`);\n    lines.push(`  best basis ${fmt(Bgl.best)}, weight ${Bgl.w}`);\n    lines.push(`  ${Wgl.w === Bgl.w ? '✓ greedy optimal (Rado–Edmonds)' : '✗ greedy not optimal — bug!'}`);\n    lines.push('');\n    lines.push(`NON-MATROID  F = {∅, {e_1},…,{e_6}, {e_1,e_2}, {e_3,e_4,e_5}}`);\n    lines.push(`  greedy order: ` + Wnm.order.map(i=>`e_${i+1}`).join(', '));\n    lines.push(`  greedy picks ${fmt(Wnm.I)}, weight ${Wnm.w}`);\n    lines.push(`  best member  ${fmt(Bnm.best)}, weight ${Bnm.w}`);\n    lines.push(`  ${Wnm.w === Bnm.w ? '✓ (greedy happens to be optimal here)' : '✗ greedy SUBOPTIMAL — F fails (I3)'}`);\n    out.textContent = lines.join('\\n');\n  }\n  ws.forEach(s => s.addEventListener('input', render));\n  render();"
+            "widgetId": "w-md-greedy",
+            "title": "Is greedy good enough?",
+            "hint": "choose a rule and three weights",
+            "figure": "greedy",
+            "controls": "<div class=\"row\" id=\"mg-r\" role=\"group\" aria-label=\"The rule\"><span class=\"small\">choose from</span><button type=\"button\" data-v=\"p\">points in a row</button><button type=\"button\" data-v=\"t\">triangle</button></div><div class=\"row\"><label for=\"mg-1\">$w(1)$</label><input id=\"mg-1\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"4\" aria-label=\"The weight of element 1\"><span id=\"mg-1-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mg-2\">$w(2)$</label><input id=\"mg-2\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"2\" aria-label=\"The weight of element 2\"><span id=\"mg-2-v\" class=\"small\"></span></div><div class=\"row\"><label for=\"mg-3\">$w(3)$</label><input id=\"mg-3\" type=\"range\" min=\"1\" max=\"7\" step=\"1\" value=\"6\" aria-label=\"The weight of element 3\"><span id=\"mg-3-v\" class=\"small\"></span></div>"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<div class=\"ok\"><strong>Theorem</strong> (Rado 1957, Gale 1968, Edmonds 1971). Suppose that the empty set is allowed, and with each set also all its subsets. The greedy algorithm finds a best allowed set for <em>all</em> weights $w\\ge0$ exactly if the allowed sets are the independent sets of a matroid.</div>\n<p><strong>Proof, first part.</strong> Let the sets form a matroid. Greedy finds a basis $i_1,\\dots,i_r$, with decreasing weights. Let $j_1,\\dots,j_r$ be another basis, with decreasing weights. We show $w(i_k)\\ge w(j_k)$ for all $k$. Suppose that $w(i_k)\\lt w(j_k)$. By the exchange property one of the elements $j_1,\\dots,j_k$ can be added to $i_1,\\dots,i_{k-1}$. Its weight is at least $w(j_k)$, so it is heavier than $i_k$. Then greedy looked at it before $i_k$ and would have taken it. This is a contradiction.</p>\n<p><strong>Second part.</strong> Suppose that the exchange fails for $I$ and $J$, where $I$ has $m$ elements and $J$ has more. Give each element of $I$ the weight $m+2$, each other element of $J$ the weight $m+1$, and all the rest the weight $0$. Greedy takes all of $I$. Then it can take nothing more from $J$. Its result is $m(m+2)$. But $J$ has at least the weight $(m+1)^2=m(m+2)+1$. $\\square$</p>\n<p>For graphs this is the algorithm of Kruskal (1956). To connect towns by the cheapest network of roads, take the roads in order of cost, the cheapest first, and leave out each one that closes a cycle.</p>\n<h3>Two matroids at once</h3>\n<p>Some problems ask for a set that is independent in two matroids. Take the edges of a graph between people and jobs. In the first matroid each person may occur at most once, in the second one each job. A set that is independent in both is a matching. Greedy can fail here, but Jack Edmonds found an algorithm that is still fast. For three matroids no fast algorithm is known, and the problem is <a href=\"./complexity-theory.html#reductions\">NP-hard</a>.</p>"
         },
         {
           "type": "raw",
@@ -352,23 +325,19 @@
         },
         {
           "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
           "html": "<!-- backlinks-auto-begin -->\n<aside class=\"related\">\n  <div class=\"ttl\">Used in</div>\n    <div><a href=\"./matroid-theory.html#tutte\">Matroid theory</a> · The Tutte polynomial</div>\n</aside>\n<!-- backlinks-auto-end -->"
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-greedy"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -377,19 +346,29 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"tutte\">\n<h2>7. The Tutte polynomial</h2>\n<p>The deepest invariant of a matroid is a two-variable polynomial whose specializations enumerate spanning trees, count colorings, compute reliability, and read out the partition function of statistical-mechanics models. Define the <strong>Tutte polynomial</strong> via corank–nullity:\n$$T_M(x,y) \\;=\\; \\sum_{S \\subseteq E} (x-1)^{r(E) - r(S)} \\, (y-1)^{|S| - r(S)}.$$\nThe exponent $r(E) - r(S)$ is the <em>corank</em> of $S$ (how far short of full rank); $|S| - r(S)$ is the <em>nullity</em> (how many cycles $S$ contains). Despite the strange shifts, $T_M(x,y) \\in \\mathbb{Z}_{\\ge 0}[x,y]$ — every coefficient is a non-negative integer (Tutte 1947).</p>\n\n<h3>The deletion–contraction recursion</h3>\n<p>For an element $e \\in E$ that is neither a loop nor a coloop:\n$$T_M(x,y) \\;=\\; T_{M \\setminus e}(x,y) + T_{M / e}(x,y).$$\nHere $M \\setminus e$ is the matroid <em>deletion</em> (remove $e$, restrict $\\mathcal{I}$) and $M/e$ is the <em>contraction</em> (treat $e$ as committed; rank drops by $1$). Loops and coloops produce boundary cases: $T_M = y \\cdot T_{M \\setminus e}$ if $e$ is a loop, and $T_M = x \\cdot T_{M / e}$ if $e$ is a coloop. The recursion plus the boundary identities computes $T_M$ from scratch in polynomial-time-per-leaf but exponentially-many-leaves recursion: deciding whether $T_M(x,y) = 0$ at a generic point is $\\#P$-hard.</p>\n\n<h3>Specializations</h3>\n<table class=\"plain\">\n  <thead><tr><th>evaluation</th><th>meaning</th></tr></thead>\n  <tbody>\n    <tr><td>$T_M(1,1)$</td><td>number of bases of $M$</td></tr>\n    <tr><td>$T_M(2,1)$</td><td>number of independent sets</td></tr>\n    <tr><td>$T_M(1,2)$</td><td>number of spanning sets (sets containing a basis)</td></tr>\n    <tr><td>$T_M(2,2)$</td><td>$2^{|E|}$ — every subset, weighted appropriately</td></tr>\n    <tr><td>$k^{c(G)} (-1)^{r(M)} T_{M(G)}(1-k,0)$</td><td>chromatic polynomial $P_G(k)$ of the graph $G$ ($c(G) =$ components)</td></tr>\n    <tr><td>$(-1)^{|E|-r(M)} T_{M(G)}(0, 1-k)$</td><td>flow polynomial of $G$</td></tr>\n    <tr><td>$T_{M(G)}(1, 1/(1-p))$</td><td>$($up to a factor$)$ all-terminal reliability of $G$ at edge-failure $p$</td></tr>\n    <tr><td>$T_M(x,y)$</td><td>partition function of the random-cluster Potts model</td></tr>\n  </tbody>\n</table>\n\n<p>Each row in this table is a separate combinatorial-or-physical theory. The Tutte polynomial unifies them: pick the right substitution and the answer falls out. The duality $T_M(x,y) = T_{M^*}(y,x)$ exchanges chromatic and flow specializations — explaining, on the matroid side, why coloring and flow are dual stories on planar graphs.</p>\n\n<div class=\"note\"><strong>Whitney rank polynomial.</strong> Some authors use $R_M(u,v) = \\sum_{S \\subseteq E} u^{r(E)-r(S)} v^{|S|-r(S)} = T_M(u+1, v+1)$. The Tutte normalization shifts the variables so that $T_M(1,1)$ counts bases. Same polynomial; choose your conventions.</p></div>\n\n"
+          "html": "<section id=\"tutte\">\n<h2>7. A polynomial that counts</h2>\n<p>Take any set $S$ of edges of our square with a diagonal. Two numbers say how far it is from being a basis:</p>\n<ul>\n<li>How many edges are <strong>missing</strong>? This is $r(E)-r(S)$.</li>\n<li>How many edges are <strong>too many</strong>? This is $|S|-r(S)$.</li>\n</ul>\n<p>The table shows how many of the $32$ sets have each pair of numbers.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
         },
         {
           "type": "widget",
-          "slug": "matroid-tutte-polynomial",
+          "slug": "matroid-planes",
           "params": {
-            "widgetId": "w-tutte",
-            "title": "Tutte polynomial calculator",
-            "hint": "pick a small matroid; compute $T_M(x,y)$ and selected evaluations",
-            "bodyMarkup": "  <div class=\"row\">\n    <button id=\"tutte-uni\" class=\"active\">$U_{2,4}$</button>\n    <button id=\"tutte-k3\">$M(K_3)$ (triangle)</button>\n    <button id=\"tutte-k4\">$M(K_4)$</button>\n  </div>\n  <div class=\"row\">\n    <label for=\"tutte-x\">$x$</label>\n    <input type=\"range\" id=\"tutte-x\" min=\"0\" max=\"3\" step=\"0.1\" value=\"1\">\n    <span id=\"tutte-xv\" class=\"small\" style=\"min-width:38px\">1.0</span>\n    <label for=\"tutte-y\">$y$</label>\n    <input type=\"range\" id=\"tutte-y\" min=\"0\" max=\"3\" step=\"0.1\" value=\"1\">\n    <span id=\"tutte-yv\" class=\"small\" style=\"min-width:38px\">1.0</span>\n  </div>\n  <div class=\"readout\" id=\"tutte-out\"></div>\n  <div class=\"small\">$T_M(x,y)$ is computed directly from $\\sum_S (x-1)^{r(E)-r(S)}(y-1)^{|S|-r(S)}$ over all $2^{|E|}$ subsets. The slider evaluates at user-specified $(x,y)$; the table beneath lists the canonical evaluations.</div>",
-            "sectionComment": "============================ widget 7: Tutte polynomial ============================",
-            "bodyScript": "  const out = $('#tutte-out');\n  const xIn = $('#tutte-x'), yIn = $('#tutte-y');\n  const xv = $('#tutte-xv'), yv = $('#tutte-yv');\n  const btnU = $('#tutte-uni'), btnK3 = $('#tutte-k3'), btnK4 = $('#tutte-k4');\n\n  // matroid descriptors: provide rank function on subsets given as bitmask of |E| elements.\n  const MS = {\n    'U_{2,4}': {\n      n: 4,\n      rank: F => Math.min(F.length, 2),\n      desc: 'uniform U_{2,4}: r(S) = min(|S|, 2),  r(E)=2,  |E|=4'\n    },\n    'M(K_3)': {\n      n: 3, // triangle on 3 vertices, 3 edges; rank 2\n      // edges e_1=12, e_2=13, e_3=23\n      Eedges:[[0,1],[0,2],[1,2]],\n      rank: function(F){\n        const p=[0,1,2];\n        function find(x){ while(p[x]!==x){ p[x]=p[p[x]]; x=p[x]; } return x; }\n        for(const i of F){ const [u,v]=this.Eedges[i]; const ru=find(u),rv=find(v); if(ru!==rv) p[ru]=rv; }\n        const c=new Set(); for(let i=0;i<3;i++) c.add(find(i));\n        return 3-c.size;\n      },\n      desc: 'graphic M(K_3): triangle.  |E|=3, r(E)=2.'\n    },\n    'M(K_4)': {\n      n: 6,\n      Eedges:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],\n      rank: function(F){\n        const p=[0,1,2,3];\n        function find(x){ while(p[x]!==x){ p[x]=p[p[x]]; x=p[x]; } return x; }\n        for(const i of F){ const [u,v]=this.Eedges[i]; const ru=find(u),rv=find(v); if(ru!==rv) p[ru]=rv; }\n        const c=new Set(); for(let i=0;i<4;i++) c.add(find(i));\n        return 4-c.size;\n      },\n      desc: 'graphic M(K_4): complete graph.  |E|=6, r(E)=3.  16 spanning trees.'\n    }\n  };\n\n  function tutteCoeffs(M){\n    // returns array coeffs[i][j] = coeff of (x-1)^i (y-1)^j (i.e. of u^i v^j after substitution),\n    // grouped as flat coeffs in two-variable polynomial T(x,y) expressed in (x-1, y-1).\n    const n = M.n, R = M.rank.bind(M);\n    const coeffs = {};\n    const rE = R(Array.from({length:n},(_,k)=>k));\n    for(let mask=0; mask<(1<<n); mask++){\n      const F=[]; for(let i=0;i<n;i++) if(mask&(1<<i)) F.push(i);\n      const rF = R(F);\n      const i = rE - rF, j = F.length - rF;\n      const key = i+','+j;\n      coeffs[key] = (coeffs[key]||0) + 1;\n    }\n    return {coeffs, rE, n};\n  }\n  function evalT(M, x, y){\n    let s = 0;\n    const n = M.n, R = M.rank.bind(M);\n    const rE = R(Array.from({length:n},(_,k)=>k));\n    for(let mask=0; mask<(1<<n); mask++){\n      const F=[]; for(let i=0;i<n;i++) if(mask&(1<<i)) F.push(i);\n      const rF = R(F);\n      s += Math.pow(x-1, rE - rF) * Math.pow(y-1, F.length - rF);\n    }\n    return s;\n  }\n  function chrom(M, k){\n    // P_G(k) = k^{c(G)} (-1)^{r} T(1-k, 0).  c(G) = #components.\n    // For our connected graphs M(K_3), M(K_4): c = 1, but we compute mechanically.\n    const T = evalT(M, 1-k, 0);\n    const r = M.rank(Array.from({length:M.n},(_,i)=>i));\n    // |V| = r + c, so c = |V| - r.  M(K_3): |V|=3, r=2 ⇒ c=1.  M(K_4): |V|=4, r=3 ⇒ c=1.\n    const V = M.Eedges ? Math.max(...M.Eedges.flat()) + 1 : r + 1;\n    const c = V - r;\n    return Math.pow(k, c) * Math.pow(-1, r) * T;\n  }\n\n  function fmtPoly(coeffs){\n    // express T(x,y) in terms of (x-1)^i (y-1)^j as sum\n    const items = Object.entries(coeffs).map(([k,v])=>{\n      const [i,j] = k.split(',').map(Number);\n      const u = i===0 ? '' : (i===1 ? '(x−1)' : `(x−1)^${i}`);\n      const w = j===0 ? '' : (j===1 ? '(y−1)' : `(y−1)^${j}`);\n      const term = (u+w) || '1';\n      return v + '·' + term;\n    });\n    return items.join(' + ');\n  }\n\n  let cur = 'U_{2,4}';\n  function render(){\n    btnU.classList.toggle('active', cur==='U_{2,4}');\n    btnK3.classList.toggle('active', cur==='M(K_3)');\n    btnK4.classList.toggle('active', cur==='M(K_4)');\n    const M = MS[cur];\n    const x = parseFloat(xIn.value), y = parseFloat(yIn.value);\n    xv.textContent = x.toFixed(1);\n    yv.textContent = y.toFixed(1);\n    const {coeffs} = tutteCoeffs(M);\n\n    const lines = [];\n    lines.push(M.desc);\n    lines.push('');\n    lines.push('T_M(x,y) (in shifted variables (x−1, y−1) for compactness):');\n    lines.push('  T = ' + fmtPoly(coeffs));\n    lines.push('');\n    lines.push(`evaluation at (${x.toFixed(1)}, ${y.toFixed(1)}):`);\n    lines.push(`  T_M(${x.toFixed(1)}, ${y.toFixed(1)}) = ${evalT(M, x, y).toFixed(4)}`);\n    lines.push('');\n    lines.push('canonical evaluations:');\n    lines.push(`  T(1,1) = ${Math.round(evalT(M,1,1))}    (number of bases)`);\n    lines.push(`  T(2,1) = ${Math.round(evalT(M,2,1))}    (number of independent sets)`);\n    lines.push(`  T(1,2) = ${Math.round(evalT(M,1,2))}    (number of spanning sets)`);\n    lines.push(`  T(2,2) = ${Math.round(evalT(M,2,2))}    (= 2^{|E|} = ${Math.pow(2,M.n)})`);\n    if(cur !== 'U_{2,4}'){\n      lines.push('');\n      lines.push('chromatic polynomial of the graph (k = number of colors):');\n      for(const k of [2,3,4]){\n        lines.push(`  P_G(${k}) = ${Math.round(chrom(M, k))}`);\n      }\n    }\n    out.textContent = lines.join('\\n');\n  }\n\n  btnU.addEventListener('click', ()=>{ cur='U_{2,4}'; render(); });\n  btnK3.addEventListener('click', ()=>{ cur='M(K_3)'; render(); });\n  btnK4.addEventListener('click', ()=>{ cur='M(K_4)'; render(); });\n  xIn.addEventListener('input', render);\n  yIn.addEventListener('input', render);\n  render();"
+            "widgetId": "w-md-sort",
+            "title": "Missing and too many",
+            "hint": "tap the edges",
+            "figure": "sort"
           }
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "<p>The <strong>Tutte polynomial</strong> puts such a table into one formula:</p>\n<p style=\"text-align:center\">$\\displaystyle T(x,y)=\\sum_{S\\subseteq E}(x-1)^{r(E)-r(S)}\\,(y-1)^{|S|-r(S)}.$</p>\n<p>With the numbers from the figure we get</p>\n<p style=\"text-align:center\">$\\displaystyle T=(x-1)^3+5(x-1)^2+10(x-1)+8+2(x-1)(y-1)+5(y-1)+(y-1)^2.$</p>\n<p>If we multiply out, this is $x^3+2x^2+x+2xy+y+y^2$. All coefficients are nonnegative, and this is always so.</p>\n<p>Now put in numbers. For $x=1$ all terms with a missing edge disappear, because $0^k=0$ for $k\\ge1$ and $0^0=1$. So we can read off:</p>\n<table class=\"plain small\" style=\"max-width:560px\">\n<thead><tr><th>value</th><th>it counts</th><th>in the figure</th></tr></thead>\n<tbody>\n<tr><th>$T(1,1)$</th><td>the bases</td><td>$8$</td></tr>\n<tr><th>$T(2,1)$</th><td>the independent sets</td><td>$1+5+10+8=24$</td></tr>\n<tr><th>$T(1,2)$</th><td>the sets that contain a basis</td><td>$8+5+1=14$</td></tr>\n<tr><th>$T(2,2)$</th><td>all sets</td><td>$32$</td></tr>\n</tbody></table>\n<h3>One element less</h3>\n<p>We can also calculate $T$ step by step. Take an element $e$. We can <strong>delete</strong> it, or we can <strong>contract</strong> it: in a graph its two ends become one corner. The new matroids are $M\\setminus e$ and $M/e$. If $e$ is not a loop and does not lie in every basis, then</p>\n<p style=\"text-align:center\">$\\displaystyle T_M=T_{M\\setminus e}+T_{M/e}.$</p>\n<p>The reason is that the sets without $e$ belong to $M\\setminus e$, and the sets with $e$ to $M/e$. If $e$ is a loop, then $T_M=y\\,T_{M\\setminus e}$. If $e$ lies in every basis, then $T_M=x\\,T_{M/e}$. Many quantities follow the first rule, and so they can be found in $T$.</p>\n<p>The most famous example: let $P(k)$ be the number of ways to colour the corners of a graph with $k$ colours so that the ends of each edge have different colours. For a graph with $c$ connected pieces and rank $r$</p>\n<p style=\"text-align:center\">$\\displaystyle P(k)=(-1)^r\\,k^c\\;T(1-k,\\,0).$</p>\n<p>For our square with a diagonal this gives $k(k-1)(k-2)^2$. One can check it: colour the ends of the diagonal first, and then the other two corners. A similar formula gives the probability that a network stays connected if each edge works with the probability $p$.</p>\n<p>Duality only exchanges the two variables: $T_{M^*}(x,y)=T_M(y,x)$. What is missing in $M$ is too much in $M^*$.</p>\n<p>Whitney studied such sums for graphs in 1932, and William Tutte the polynomial in 1954. Henry Crapo carried it over to matroids in 1969. In general $T$ is hard to calculate: no fast algorithm is known, even for the number of colourings with three colours.</p>"
         },
         {
           "type": "raw",
@@ -402,19 +381,11 @@
         },
         {
           "type": "raw",
-          "html": ""
-        },
-        {
-          "type": "widget-script",
-          "ref": "w-tutte"
+          "html": "\n"
         },
         {
           "type": "raw",
-          "html": "\n\n"
-        },
-        {
-          "type": "raw",
-          "html": "\n</section>\n"
+          "html": "</section>\n"
         }
       ]
     },
@@ -423,7 +394,15 @@
       "blocks": [
         {
           "type": "raw",
-          "html": "<section id=\"outro\">\n<h2>8. Connections</h2>\n\n<p>Matroids axiomatise \"linear independence\" in a way that no longer requires linear algebra. Their bridges below are where the abstraction pays off.</p>\n\n<h3>Linear algebra and field-representability</h3>\n\n<p>Every finite-dimensional vector configuration is a matroid; the converse fails — there are matroids representable over no field at all. The classification of matroids representable over $\\mathbb{F}_2, \\mathbb{F}_3, \\dots$ is one of the deep results of the subject.</p>\n\n<h3>Algebraic geometry and the Bergman fan</h3>\n\n<p>The Bergman fan of a matroid is the support of its Chow ring (Adiprasito–Huh–Katz). The hard Lefschetz theorem and Hodge–Riemann relations hold for these rings, providing the proof of Rota’s log-concavity conjecture.</p>\n\n<h3>Probabilistic and extremal combinatorics</h3>\n\n<p><a href=\"./probabilistic-method.html\">The probabilistic method</a> and <a href=\"./extremal-combinatorics.html\">extremal combinatorics</a> use matroid-style independence arguments routinely; matroid-union and matroid-intersection theorems are deep tools for partition problems.</p>\n\n<h3>Optimisation and the greedy algorithm</h3>\n\n<p>The defining feature of a matroid is that the greedy algorithm computes the maximum-weight independent set. This is the right axiomatic setting for Edmonds-style polynomial-time combinatorial optimisation.</p>\n\n<p class=\"small\" style=\"margin-top:2.5rem\">Open frontiers: tropical geometry of matroids (the Bergman fan / log-concavity link); the matroid axiomatisation of Coxeter groups (oriented matroids and arrangements); algebraic matroids and the field-of-definition problem.</p>\n</section>\n"
+          "html": "<section id=\"outro\">\n<h2>8. Where to go next</h2>\n<p>One simple property connects vectors, graphs, algorithms and a polynomial. Some ways to continue:</p>\n<ul>\n<li><a href=\"./combinatorial-optimization.html\">Combinatorial optimization</a>: greedy methods, matchings and the polytopes that belong to them.</li>\n<li><a href=\"./graph-theory-fundamentals.html\">Graph theory</a>: trees, matchings and graphs in the plane.</li>\n<li><a href=\"./order-theory-and-lattices.html\">Order theory</a>: more about lattices.</li>\n</ul>\n<h3>A recent theorem</h3>\n<p>Order the numbers of independent sets by size. In our figure they are $1,5,10,8$. They first grow and then fall, and even more is true: the square of each number is at least the product of its two neighbours, here $25\\ge10$ and $100\\ge40$. That this holds for all matroids was a conjecture for decades. Karim Adiprasito, June Huh and Eric Katz proved it in a paper of 2018. They carried ideas from algebraic geometry over to matroids that have no geometric space behind them. Huh received a Fields Medal in 2022 for this and related work.</p>"
+        },
+        {
+          "type": "raw",
+          "html": "\n"
+        },
+        {
+          "type": "raw",
+          "html": "</section>\n"
         }
       ]
     }

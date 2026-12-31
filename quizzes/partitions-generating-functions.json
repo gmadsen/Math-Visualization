@@ -6,65 +6,65 @@
       "questions": [
         {
           "type": "numeric",
-          "q": "How many partitions of $5$ are there? (List them in your head: $5,\\ 4{+}1,\\ 3{+}2,\\ 3{+}1{+}1,\\ 2{+}2{+}1,\\ 2{+}1{+}1{+}1,\\ 1{+}1{+}1{+}1{+}1$.)",
+          "q": "How many partitions does $5$ have?",
           "answer": 7,
-          "tol": 1e-9,
-          "explain": "$p(5)=7$. The seven partitions are exactly the ones listed."
+          "tol": 0.000001,
+          "explain": "$5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+1+1+1$, $1+1+1+1+1$."
         },
         {
           "type": "mcq",
-          "q": "Which sequence starts $p(1),p(2),p(3),p(4),p(5),p(6),p(7)$?",
+          "q": "What is the mirror image of $4+2+1$?",
           "choices": [
-            "$1,2,3,5,7,11,15$",
-            "$1,1,2,3,5,8,13$",
-            "$1,2,4,8,16,32,64$",
-            "$1,3,6,10,15,21,28$"
+            "$4+2+1$",
+            "$3+3+1$",
+            "$3+2+1+1$",
+            "$2+2+2+1$"
           ],
-          "answer": 0,
-          "explain": "$p(n)$ begins $1,2,3,5,7,11,15,22,30,42,\\ldots$. The second sequence is Fibonacci; the third is powers of two; the fourth is triangular numbers."
+          "answer": 2,
+          "explain": "The columns of the diagram have $3,2,1,1$ boxes."
         },
         {
-          "type": "numeric",
-          "q": "Compute $p(10)$ — the number of partitions of $10$.",
-          "answer": 42,
-          "tol": 1e-9,
-          "explain": "$p(10)=42$. It is the last entry of the classical small-$n$ table $1,2,3,5,7,11,15,22,30,42$."
+          "type": "mcq",
+          "q": "A partition has $6$ parts. What do we know about its mirror image?",
+          "choices": [
+            "It has $6$ parts.",
+            "All its parts are equal.",
+            "Its smallest part is $6$.",
+            "Its largest part is $6$."
+          ],
+          "answer": 3,
+          "explain": "The first column becomes the first row."
         }
       ],
       "hard": [
         {
           "type": "numeric",
-          "q": "Compute $p(13)$. Use the pentagonal recurrence: $p(n)=p(n{-}1)+p(n{-}2)-p(n{-}5)-p(n{-}7)+p(n{-}12)+\\cdots$ with $p(0)=1$. You may use $p(12)=77$, $p(11)=56$, $p(8)=22$, $p(6)=11$, $p(1)=1$.",
-          "answer": 101,
-          "tol": 1e-9,
-          "hint": "Iterate the recurrence up through $n = 13$ using prior values.",
-          "explain": "Pentagonal offsets up to $13$: $1,2,5,7,12$ with signs $+,+,-,-,+$. So $p(13)=p(12)+p(11)-p(8)-p(6)+p(1)=77+56-22-11+1=101$."
+          "q": "How many partitions of $7$ have at most $2$ parts?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "$7$, $6+1$, $5+2$, $4+3$.",
+          "hint": "How large can the smaller part be?"
+        },
+        {
+          "type": "numeric",
+          "q": "How many partitions of $8$ equal their mirror image?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "$4+2+1+1$ and $3+3+2$. Cut such a diagram into hooks along the diagonal: the hooks have different odd lengths, and $8=7+1=5+3$.",
+          "hint": "Cut the diagram into the first row with the first column, then the second row with the second column, and so on. What can the sizes be?"
         },
         {
           "type": "mcq",
-          "q": "Which of the following statements about $p(n)$ is a counterexample to the naive guess that $p(n)$ is always odd?",
+          "q": "Why are there as many partitions of $10$ with exactly $3$ parts as partitions of $10$ whose largest part is $3$?",
           "choices": [
-            "$p(2)=2$, which is even",
-            "$p(1)=1$, which is odd, confirming the guess",
-            "$p(n)$ is always prime for $n\\le 5$",
-            "$p(n)$ grows exponentially, so parity cannot repeat"
+            "Both numbers are $p(3)$.",
+            "Because $10$ is not divisible by $3$",
+            "Exchanging rows and columns turns one kind into the other.",
+            "It is a coincidence."
           ],
-          "answer": 0,
-          "hint": "Compute a specific small value directly to refute the odd-always claim.",
-          "explain": "$p(2)=2$ is even. In fact, roughly half of all $p(n)$ are even. The parity of $p(n)$ remains mysterious; it is an open problem to determine which $n$ give even $p(n)$ in closed form."
-        },
-        {
-          "type": "mcq",
-          "q": "Correct the following flawed 'proof' step: 'The number of partitions of $n$ equals the coefficient of $x^n$ in $\\sum_{k=0}^{n} x^k$.' Which is wrong?",
-          "choices": [
-            "The sum $\\sum_{k=0}^{n} x^k$ counts compositions, not partitions",
-            "The generating function for $p(n)$ is instead $\\prod_{k\\ge 1}(1-x^k)^{-1}$, an infinite product, because each part size $k$ may appear any number of times",
-            "The sum is correct but the index should start at $k=1$",
-            "The generating function is $\\sum_{k\\ge 0} p(k) x^k$ with no product form"
-          ],
-          "answer": 1,
-          "hint": "The product has to allow arbitrarily many copies of each part size.",
-          "explain": "The polynomial $\\sum_{k=0}^{n}x^k$ records only one part per size and ignores multiplicities. The correct function is $\\prod_{k\\ge 1}(1-x^k)^{-1}$, where each factor $(1-x^k)^{-1}=\\sum_{j\\ge 0}x^{jk}$ accounts for 0, 1, 2, … copies of part $k$."
+          "answer": 2,
+          "explain": "The number of rows becomes the length of the first row.",
+          "hint": "What happens in the diagram?"
         }
       ]
     },
@@ -73,70 +73,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Euler's identity states that the generating function $\\sum_{n\\ge 0} p(n) q^n$ equals which of the following?",
+          "q": "Which partition belongs to the choice $q^3$ from the first bracket, $1$ from the second and $q^6$ from the third?",
           "choices": [
-            "$\\prod_{n\\ge 1} (1 - q^n)$",
-            "$\\prod_{n\\ge 1} \\dfrac{1}{1 - q^n}$",
-            "$\\prod_{n\\ge 1} (1 + q^n)$",
-            "$\\sum_{n\\ge 1} \\dfrac{q^n}{1-q^n}$"
+            "$3+6$",
+            "$3+3+1+1+1$",
+            "$6+1+1+1$",
+            "$3+2+1$"
           ],
           "answer": 1,
-          "explain": "Each factor $\\tfrac{1}{1-q^n}=1+q^n+q^{2n}+\\cdots$ records 'how many copies of the part $n$'. Multiplying over $n\\ge 1$ sums over all partitions, with $q$-weight equal to the total."
-        },
-        {
-          "type": "mcq",
-          "q": "Euler's theorem (1748) says the number of partitions of $n$ into <em>odd</em> parts equals the number of partitions of $n$ into <em>distinct</em> parts. Which product identity is the generating-function form of that?",
-          "choices": [
-            "$\\prod_{k\\ge 1}\\dfrac{1}{1-q^{2k-1}} = \\prod_{n\\ge 1}(1+q^n)$",
-            "$\\prod_{n\\ge 1}(1-q^n) = \\prod_{n\\ge 1}(1-q^{2n-1})$",
-            "$\\sum p(n) q^n = \\prod(1+q^n)$",
-            "$\\prod(1-q^n)=\\sum(-1)^n q^{n(3n-1)/2}$"
-          ],
-          "answer": 0,
-          "explain": "Both sides equal $\\prod_{n\\ge 1}\\tfrac{1-q^{2n}}{1-q^n}$; the left counts odd-part partitions, the right counts distinct-part partitions. This is the baby case of a long string of Rogers–Ramanujan-style identities."
+          "explain": "Three parts $1$, no part $2$, and two parts $3$."
         },
         {
           "type": "numeric",
-          "q": "Expand $\\prod_{n=1}^{3} \\dfrac{1}{1-q^n}$ as a power series and read off the coefficient of $q^4$. (This counts partitions of $4$ with all parts $\\le 3$.)",
+          "q": "Into how many partitions with only different parts can we divide $6$?",
           "answer": 4,
-          "tol": 1e-9,
-          "explain": "The partitions of $4$ with all parts $\\le 3$ are $3{+}1,\\ 2{+}2,\\ 2{+}1{+}1,\\ 1{+}1{+}1{+}1$, giving $4$. The partition $4$ itself is excluded, so this is $p(4)-1=4$."
+          "tol": 0.000001,
+          "explain": "$6$, $5+1$, $4+2$, $3+2+1$. There are also four with odd parts: $5+1$, $3+3$, $3+1+1+1$ and six times $1$."
+        },
+        {
+          "type": "mcq",
+          "q": "Join equal parts of $1+1+1+1+1$ as long as possible. What do we get?",
+          "choices": [
+            "$4+1$",
+            "$5$",
+            "$3+2$",
+            "$2+2+1$"
+          ],
+          "answer": 0,
+          "explain": "First $2+2+1$, then $4+1$, since $5=4+1$ in the binary system."
         }
       ],
       "hard": [
         {
+          "type": "mcq",
+          "q": "Which product counts the partitions into parts that are at most $3$?",
+          "choices": [
+            "$\\frac1{(1-q)(1-q^2)(1-q^3)}$",
+            "$\\frac1{(1-q)^3}$",
+            "$(1+q)(1+q^2)(1+q^3)$",
+            "$1+q+q^2+q^3$"
+          ],
+          "answer": 0,
+          "explain": "We take only the brackets for the parts $1$, $2$ and $3$.",
+          "hint": "Which brackets of Euler’s product do we need?"
+        },
+        {
+          "type": "mcq",
+          "q": "What belongs to $7+6$ if we cut even parts until all are odd?",
+          "choices": [
+            "$7+5+1$",
+            "$7+2+2+2$",
+            "$7$ and six times $1$",
+            "$7+3+3$"
+          ],
+          "answer": 3,
+          "explain": "$6$ becomes $3+3$, and $3$ is odd.",
+          "hint": "Cut $6$ into halves. Is this enough?"
+        },
+        {
           "type": "numeric",
-          "q": "From the product $\\prod_{n=1}^{4}\\dfrac{1}{1-q^n}$, extract the coefficient of $q^5$. This counts partitions of $5$ with all parts $\\le 4$.",
-          "answer": 6,
-          "tol": 1e-9,
-          "hint": "List partitions of $5$ whose largest part is at most $4$.",
-          "explain": "Partitions of $5$ with parts $\\le 4$: $4{+}1,\\ 3{+}2,\\ 3{+}1{+}1,\\ 2{+}2{+}1,\\ 2{+}1{+}1{+}1,\\ 1^5$. That is $6$ partitions; the partition $5$ itself is excluded since $5>4$."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following is the correct chain of equalities showing that odd-part partitions and distinct-part partitions are equinumerous?",
-          "choices": [
-            "$\\prod_{k\\ge 1}\\frac{1}{1-q^{2k-1}} = \\prod_{k\\ge 1}\\frac{1-q^{2k}}{1-q^k} = \\prod_{k\\ge 1}(1+q^k)$",
-            "$\\prod_{k\\ge 1}\\frac{1}{1-q^{2k-1}} = \\prod_{k\\ge 1}(1-q^{2k-1}) = \\prod_{k\\ge 1}(1+q^k)$",
-            "$\\prod_{k\\ge 1}(1+q^k) = \\prod_{k\\ge 1}\\frac{1}{1-q^k} = \\sum p(n) q^n$",
-            "$\\prod_{k\\ge 1}(1-q^{2k})=\\prod_{k\\ge 1}(1-q^k)^2$"
-          ],
-          "answer": 0,
-          "hint": "Rewrite $(1-q^n)^{-1}$ using factorization $(1+q^n)(1-q^{2n})^{-1}$ and cancel.",
-          "explain": "Key step: $(1-q^{2k})=(1-q^k)(1+q^k)$, so $\\tfrac{1-q^{2k}}{1-q^k}=1+q^k$. Restricting the first product to odd $k$ and cancelling even factors against $\\prod(1-q^{2k})$ yields the chain. The factor $(1+q^k)$ in the last product enforces 'at most one copy of each part', i.e., distinct parts."
-        },
-        {
-          "type": "mcq",
-          "q": "Identify the flaw in this argument: 'Because $\\prod_{n\\ge 1}(1-q^n)^{-1}$ converges for all $q$, we can evaluate it at $q=1$ to get the total number of all partitions of all integers.' What is wrong?",
-          "choices": [
-            "The product diverges at $q=1$ because each factor $(1-1^n)^{-1}$ is undefined (division by zero), so the radius of convergence is $|q|<1$",
-            "The product converges at $q=1$ to $e$",
-            "Setting $q=1$ is valid and gives $\\sum_{n\\ge 0} p(n)$, which is finite",
-            "The product is only defined for $q$ a root of unity"
-          ],
-          "answer": 0,
-          "hint": "Formal power series convergence does not license numerical evaluation at $q=1$.",
-          "explain": "Every factor $(1-q^n)^{-1}$ blows up at $q=1$, and $\\sum p(n)=\\infty$ anyway. The radius of convergence is exactly $1$; inside the disk the product and series both converge absolutely, but $q=1$ is on the boundary and is a natural boundary of the function."
+          "q": "How many partitions of $5$ have no part that occurs three times or more?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "By Glaisher’s theorem there are as many as partitions without the part $3$: $5$, $4+1$, $2+2+1$, $2+1+1+1$, $1+1+1+1+1$. And indeed: $5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$.",
+          "hint": "Write down all seven and cross some out."
         }
       ]
     },
@@ -145,70 +145,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Euler's pentagonal number theorem states that $\\prod_{n\\ge 1}(1-q^n) = \\sum_{k\\in\\mathbb{Z}} (-1)^k q^{g_k}$, where the exponents $g_k$ are:",
+          "q": "What is the coefficient of $q^{10}$ in $\\prod(1-q^m)$?",
           "choices": [
-            "the triangular numbers $k(k+1)/2$",
-            "the squares $k^2$",
-            "the generalized pentagonal numbers $k(3k-1)/2$",
-            "the primes"
+            "$1$",
+            "$0$",
+            "$10$",
+            "$-1$"
           ],
-          "answer": 2,
-          "explain": "The nonzero exponents are the generalized pentagonal numbers $1,2,5,7,12,15,22,26,\\ldots$, from $k=\\pm 1,\\pm 2,\\pm 3,\\ldots$ in $k(3k-1)/2$."
+          "answer": 1,
+          "explain": "$10$ is not one of the numbers $1,2,5,7,12,15,\\dots$"
         },
         {
           "type": "numeric",
-          "q": "Use Euler's recurrence $p(n) = p(n{-}1) + p(n{-}2) - p(n{-}5) - p(n{-}7) + p(n{-}12) + \\cdots$ (with $p(0)=1$, $p(m)=0$ for $m<0$) to compute $p(7)$ given $p(6)=11$, $p(5)=7$, $p(2)=2$, $p(0)=1$.",
+          "q": "Use $p(7)=p(6)+p(5)-p(2)-p(0)$ to calculate $p(7)$.",
           "answer": 15,
-          "tol": 1e-9,
-          "explain": "The pentagonal shifts up to $7$ are $1,2,5,7$ with signs $+,+,-,-$. Hence $p(7)=p(6)+p(5)-p(2)-p(0)=11+7-2-1=15$, matching the table entry."
+          "tol": 0.000001,
+          "explain": "$11+7-2-1=15$."
         },
         {
           "type": "mcq",
-          "q": "Why is the pentagonal-number recurrence so efficient compared to enumerating partitions of $n$?",
+          "q": "What does Franklin’s move do to the number of rows?",
           "choices": [
-            "because it uses only $O(\\sqrt{n})$ previous values (the pentagonal numbers up to $n$ thin out like $k^2$)",
-            "because it uses a closed form with no previous values",
-            "because $p(n)$ grows linearly",
-            "because most partitions are pentagonal"
+            "It does not change it.",
+            "It changes it by one.",
+            "It doubles it.",
+            "It makes it even."
           ],
-          "answer": 0,
-          "explain": "The pentagonal numbers $1,2,5,7,12,15,22,26,35,40,\\ldots$ have density $\\sim\\sqrt{n}$, so Euler's recurrence needs only $O(\\sqrt{n})$ additions per new value. Total work to table $p(1),\\ldots,p(N)$ is $O(N^{3/2})$, dramatically better than enumerating $p(N)\\sim e^{\\pi\\sqrt{2N/3}}$ partitions."
+          "answer": 1,
+          "explain": "So it pairs partitions with an even number of parts and partitions with an odd number."
         }
       ],
       "hard": [
         {
+          "type": "mcq",
+          "q": "What does Franklin’s move make of $6+3+1$?",
+          "choices": [
+            "$6+4$",
+            "$5+3+2$",
+            "$7+3$",
+            "It cannot be moved."
+          ],
+          "answer": 2,
+          "explain": "The last row has one box, the slope has one box too. So the last row goes to the end of the first row.",
+          "hint": "How long are the last row and the slope?"
+        },
+        {
           "type": "numeric",
-          "q": "List the first four positive generalized pentagonal numbers $g_k = k(3k-1)/2$ for $k=1,-1,2,-2$. What is their sum?",
-          "answer": 15,
-          "tol": 1e-9,
-          "hint": "The four values are $1, 2, 5, 7$ for $k = 1, -1, 2, -2$.",
-          "explain": "$g_1=1,\\ g_{-1}=2,\\ g_2=5,\\ g_{-2}=7$. Sum $=1+2+5+7=15$."
+          "q": "Calculate $p(11)$ from $p(10)=42$, $p(9)=30$, $p(6)=11$ and $p(4)=5$.",
+          "answer": 56,
+          "tol": 0.000001,
+          "explain": "$42+30-11-5=56$.",
+          "hint": "$p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+\\cdots$"
         },
         {
           "type": "mcq",
-          "q": "Euler's proof of the pentagonal number theorem proceeds by a combinatorial involution on partitions. What does the involution do, and why does it almost always cancel?",
+          "q": "$n=15$ has $27$ partitions into different parts. How many of them have an even number of parts?",
           "choices": [
-            "It maps each partition to its conjugate; they cancel because conjugation is an involution of order 2",
-            "It swaps the smallest part $s$ with the bottom element of the longest run of consecutive integers starting from $1$; these operations are mutually inverse except when the partition has a specific staircase shape corresponding to a pentagonal number",
-            "It reverses the order of parts; most partitions are not palindromes, so they cancel in pairs",
-            "It adds $1$ to the largest part; this is an involution because applying it twice returns to the original"
+            "$14$",
+            "$27$",
+            "$12$",
+            "$13$"
           ],
-          "answer": 1,
-          "hint": "The involution swaps two specific kinds of partition, canceling all but exceptions.",
-          "explain": "Franklin's bijective proof uses two moves on the Ferrers diagram: move the bottom row to a new diagonal slope, or vice versa. The moves fail to be mutually inverse only for 'staircase' shapes $1+2+\\cdots+k$ or slight variants — exactly the generalized pentagonal shapes — yielding the $\\pm 1$ survivors in the product expansion."
-        },
-        {
-          "type": "mcq",
-          "q": "Which of the following is the correct ordering of steps to derive Euler's partition recurrence from the pentagonal theorem?",
-          "choices": [
-            "Write $P(q)=\\prod(1-q^n)^{-1}$; multiply both sides of $\\prod(1-q^n)=\\sum(-1)^k q^{\\omega_k}$ by $P(q)$; equate the coefficient of $q^n$ on each side to get $p(n)$ in terms of $p(n-\\omega_k)$",
-            "Differentiate $\\prod(1-q^n)$ term-by-term; integrate to recover $P(q)$; read off coefficients",
-            "Apply the binomial theorem to each $(1-q^n)$; sum over $n$; cancel even and odd terms",
-            "Use the Jacobi triple product first; then specialise variables to get pentagonal exponents; then invert"
-          ],
-          "answer": 0,
-          "hint": "Start from the pentagonal identity and extract the coefficient of $q^n$.",
-          "explain": "The key step: $P(q)\\cdot\\prod(1-q^n)=1$, so $\\bigl(\\sum p(n)q^n\\bigr)\\cdot\\bigl(\\sum(-1)^k q^{\\omega_k}\\bigr)=1$. Comparing coefficients of $q^n$ for $n\\ge 1$ gives $\\sum_k (-1)^k p(n-\\omega_k)=0$, i.e., the recurrence."
+          "answer": 3,
+          "explain": "The coefficient of $q^{15}$ is $-1$: there is one more with an odd number of parts, and $13+14=27$.",
+          "hint": "What is the sign of $q^{15}$ in the product?"
         }
       ]
     },
@@ -217,65 +217,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "Which of the following is one of Ramanujan's three famous partition congruences?",
+          "q": "Which of these numbers is surely divisible by $5$?",
           "choices": [
-            "$p(2n) \\equiv 0 \\pmod{2}$ for all $n$",
-            "$p(5n+4) \\equiv 0 \\pmod{5}$ for all $n\\ge 0$",
-            "$p(3n+1) \\equiv 0 \\pmod{3}$ for all $n$",
-            "$p(n) \\equiv n \\pmod{7}$"
+            "$p(24)$",
+            "$p(23)$",
+            "$p(20)$",
+            "$p(25)$"
           ],
-          "answer": 1,
-          "explain": "Ramanujan's three congruences are $p(5n+4)\\equiv 0\\pmod 5$, $p(7n+5)\\equiv 0\\pmod 7$, $p(11n+6)\\equiv 0\\pmod{11}$. The moduli $5,7,11$ are the only primes for which such a simple arithmetic progression congruence holds for $p$."
+          "answer": 0,
+          "explain": "$24=5\\cdot4+4$. In fact $p(24)=1575$ is even divisible by $25$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does the table with the divisor $13$ have no green column?",
+          "choices": [
+            "$13$ is not a prime number.",
+            "$13$ is too large.",
+            "None of the numbers $p(0),\\dots,p(12)$ is divisible by $13$.",
+            "There is one, but it lies further to the right."
+          ],
+          "answer": 2,
+          "explain": "Each column begins with one of these numbers."
         },
         {
           "type": "numeric",
-          "q": "Verify Ramanujan's mod-5 congruence by computing $p(9) \\bmod 5$ (note $9 = 5\\cdot 1 + 4$, so this falls in the progression).",
-          "answer": 0,
-          "tol": 1e-9,
-          "explain": "$p(9)=30$, and $30 = 6\\cdot 5$, so $p(9)\\equiv 0\\pmod{5}$. The pattern continues: $p(4)=5,\\ p(9)=30,\\ p(14)=135,\\ p(19)=490,\\ \\ldots$ — all divisible by $5$."
-        },
-        {
-          "type": "numeric",
-          "q": "Verify Ramanujan's mod-7 congruence at the first case $n=5$ (so $7n+5=5$). Compute $p(5)\\bmod 7$.",
-          "answer": 0,
-          "tol": 1e-9,
-          "explain": "$p(5)=7\\equiv 0\\pmod 7$. The next cases are $p(12)=77=11\\cdot 7$ and $p(19)=490=70\\cdot 7$, all clean multiples of $7$."
+          "q": "What is the smallest $n$ for which Ramanujan’s theorem says that $p(n)$ is divisible by $7$?",
+          "answer": 5,
+          "tol": 0.000001,
+          "explain": "$p(5)=7$."
         }
       ],
       "hard": [
         {
-          "type": "numeric",
-          "q": "Verify Ramanujan's mod-11 congruence at the first case: $n=0$ gives $11n+6=6$. Compute $p(6)\\bmod 11$.",
-          "answer": 0,
-          "tol": 1e-9,
-          "hint": "Compute $p(6) = 11$ directly and reduce modulo $11$.",
-          "explain": "$p(6)=11\\equiv 0\\pmod{11}$. The next instances are $p(17)=297=27\\cdot 11$ and $p(28)=3718=338\\cdot 11$."
-        },
-        {
           "type": "mcq",
-          "q": "Which generating-function identity is the standard starting point for Atkin and Watson's proof of $p(5n+4)\\equiv 0\\pmod{5}$?",
+          "q": "Why is $(1-x)^5\\equiv1-x^5$ modulo $5$?",
           "choices": [
-            "$\\sum_{n\\ge 0} p(5n+4) q^n \\equiv 5\\,\\dfrac{(q^5;q^5)_\\infty^5}{(q;q)_\\infty^6} \\pmod{5}$",
-            "$\\sum p(n) q^n = \\prod(1+q^n)$",
-            "$p(5n+4) = 5 p(n)$ exactly for all $n$",
-            "$\\prod(1-q^n)\\equiv\\prod(1-q^{5n}) \\pmod 5$ as polynomials"
+            "Because $x$ is a small number",
+            "Because $5$ is odd",
+            "It is true only for $x=1$.",
+            "The other binomial coefficients $5,10,10,5$ are divisible by $5$."
           ],
-          "answer": 0,
-          "hint": "The modular argument uses the $\\eta$-quotient for $\\Delta$ and theta-series identities.",
-          "explain": "The key identity is $\\sum_{n\\ge 0}p(5n+4)q^n = 5\\,(q^5;q^5)_\\infty^5/(q;q)_\\infty^6$. Since the right-hand side is visibly divisible by $5$ as a formal power series with integer coefficients, every coefficient $p(5n+4)$ is divisible by $5$."
+          "answer": 3,
+          "explain": "Only the first and the last term remain.",
+          "hint": "Write down the binomial formula for the fifth power."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the smallest $n$ for which Ramanujan’s theorem says that $p(n)$ is divisible by both $5$ and $7$?",
+          "answer": 19,
+          "tol": 0.000001,
+          "explain": "$5a+4$ gives $4,9,14,19$ and $7b+5$ gives $5,12,19$. Indeed $p(19)=490$.",
+          "hint": "Write down the beginnings of both lists."
         },
         {
           "type": "mcq",
-          "q": "Ramanujan conjectured but could not prove the mod-11 congruence in his 1919 paper; it was first proved by whom, and the proof used which key tool?",
+          "q": "What did Ahlgren and Boylan prove in 2003?",
           "choices": [
-            "Hardy, using the circle method and saddle-point estimates",
-            "Atkin (1967), using the theory of modular forms and Hecke operators on $\\Gamma_0(11)$",
-            "Rademacher (1937), using his exact convergent series for $p(n)$",
-            "Selberg (1954), using sieve methods applied to multiplicative structure of $p(n)$"
+            "$p(n)$ is never divisible by $13$.",
+            "For primes other than $5,7,11$ no column in a table like the one above is green for ever.",
+            "$p(11n+6)$ is divisible by $11$.",
+            "$p(n)$ is even for infinitely many $n$."
           ],
           "answer": 1,
-          "hint": "Winquist gave the elementary mod-$11$ proof; no $p$-adic machinery was needed.",
-          "explain": "The mod-11 congruence resisted proof until A. O. L. Atkin in 1967, who used the action of Hecke operators on the space of modular forms of level $11$ to show the generating series for $p(11n+6)$ is divisible by $11$. This was a landmark application of modular-form machinery to partition congruences."
+          "explain": "Here the number of columns equals the prime number. With other numbers of columns there are examples by the theorem of Ono.",
+          "hint": "Think of the table with the divisor $13$."
         }
       ]
     },
@@ -284,70 +289,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Dedekind eta function $\\eta(\\tau)=q^{1/24}\\prod_{n\\ge 1}(1-q^n)$ bridges partitions and modular forms because:",
+          "q": "What is $\\eta(i/4)$ compared with $\\eta(4i)$?",
           "choices": [
-            "$\\eta$ is rational in $q$",
-            "the product $\\prod(1-q^n)$ is the reciprocal of the partition generating function, and the $q^{1/24}$ prefactor makes $\\eta$ transform modularly",
-            "$\\eta$ is a polynomial",
-            "$\\eta=\\sum p(n) q^n$"
+            "$\\eta(i/4)=4\\,\\eta(4i)$",
+            "$\\eta(i/4)=\\eta(4i)$",
+            "$\\eta(i/4)=2\\,\\eta(4i)$",
+            "$\\eta(i/4)=-\\eta(4i)$"
           ],
-          "answer": 1,
-          "explain": "$\\prod(1-q^n)^{-1}=\\sum p(n)q^n$, so the partition generating function is essentially $q^{1/24}/\\eta$. The fractional prefactor $q^{1/24}$ is exactly what makes $\\eta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\eta(\\tau)$ — a weight-$1/2$ modular transformation."
+          "answer": 2,
+          "explain": "$\\eta(i/t)=\\sqrt t\\,\\eta(it)$ with $t=4$."
         },
         {
           "type": "mcq",
-          "q": "Raising $\\eta$ to the 24th power gives the discriminant modular form $\\Delta(\\tau)=\\eta(\\tau)^{24}$. Its weight on $\\mathrm{SL}_2(\\mathbb{Z})$ is:",
+          "q": "What is the series $\\sum p(n)q^n$ in terms of $\\eta$?",
           "choices": [
-            "$1$",
-            "$12$",
-            "$24$",
-            "$1/2$"
+            "$q^{1/24}/\\eta(\\tau)$",
+            "$q^{1/24}\\,\\eta(\\tau)$",
+            "$\\eta(\\tau)^{24}$",
+            "$1/\\eta(\\tau)^{24}$"
           ],
-          "answer": 1,
-          "explain": "Each factor of $\\eta$ contributes weight $1/2$, so $\\eta^{24}$ has weight $12$. $\\Delta$ is the first nonzero cusp form on $\\mathrm{SL}_2(\\mathbb{Z})$; its Fourier coefficients are Ramanujan's $\\tau(n)$."
+          "answer": 0,
+          "explain": "$\\eta(\\tau)=q^{1/24}\\prod(1-q^m)$, and the series is $1/\\prod(1-q^m)$."
         },
         {
           "type": "numeric",
-          "q": "Using Hardy–Ramanujan's asymptotic $p(n)\\sim \\dfrac{1}{4n\\sqrt{3}}\\exp\\!\\bigl(\\pi\\sqrt{2n/3}\\bigr)$, compute the exponent $\\pi\\sqrt{2n/3}$ at $n=6$. (Round to two decimals.)",
-          "answer": 6.28,
-          "tol": 0.02,
-          "explain": "At $n=6$: $2n/3 = 4$, so $\\sqrt{2n/3}=2$ and $\\pi\\sqrt{2n/3}=2\\pi\\approx 6.283$. Exponentiating and dividing by $4\\cdot 6\\cdot\\sqrt{3}\\approx 41.57$ gives $p(6)\\approx 13.0$; the true value is $11$, so the leading asymptotic is already within a factor of $1.2$ at $n=6$."
+          "q": "What is the coefficient of $q^2$ in $\\Delta=q\\prod(1-q^m)^{24}$?",
+          "answer": -24,
+          "tol": 0.000001,
+          "explain": "The first factor gives $(1-q)^{24}=1-24q+\\cdots$, and we multiply by $q$."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The modular transformation $\\eta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\eta(\\tau)$ implies which weight for $\\eta$?",
+          "q": "What is the smallest $k\\ge1$ such that $\\eta(\\tau+1)^k=\\eta(\\tau)^k$ for all $\\tau$?",
           "choices": [
-            "Weight $1$, because the prefactor is $(-i\\tau)^{1/2}$ and $(c\\tau+d)^k$ with $k=1$ for the $S$-matrix $\\bigl(\\begin{smallmatrix}0&-1\\\\1&0\\end{smallmatrix}\\bigr)$",
-            "Weight $1/2$, because $(c\\tau+d)^{1/2}=(-i\\tau)^{1/2}$ for $c=1,d=0$ in the $S$-transformation",
-            "Weight $12$, inherited from $\\Delta=\\eta^{24}$",
-            "Weight $0$, because $\\eta$ is a unit in the ring of modular functions"
+            "$12$",
+            "$8$",
+            "$2$",
+            "$24$"
           ],
-          "answer": 1,
-          "hint": "The multiplier $\\sqrt{-i\\tau}$ has square root of weight $1/2$.",
-          "explain": "For the $S$-matrix, $c\\tau+d=\\tau$, giving the automorphy factor $(\\tau)^k$. Comparing with $\\sqrt{-i\\tau}=(-i)^{1/2}\\tau^{1/2}$ shows $k=1/2$. One must track the multiplier system (an eighth-root-of-unity character) separately."
-        },
-        {
-          "type": "numeric",
-          "q": "Use the Hardy–Ramanujan asymptotic $p(n)\\approx \\dfrac{1}{4n\\sqrt{3}}e^{\\pi\\sqrt{2n/3}}$ to estimate $p(100)$. Which power $10^k$ is nearest to the estimate? Enter the exponent $k$. ($\\pi\\sqrt{200/3}\\approx 25.65$.)",
-          "answer": 8,
-          "tol": 0.000001,
-          "hint": "Use $\\sqrt{2 \\cdot 100 / 3} \\approx 8.165$ and exponentiate.",
-          "explain": "$e^{25.65}\\approx 1.38\\times 10^{11}$, and $4\\cdot 100\\cdot\\sqrt{3}\\approx 693$. The quotient is about $2\\times 10^8$, so $k=8$. The exact value is $p(100)=190{,}569{,}292$."
+          "answer": 3,
+          "explain": "We need $e^{\\pi ik/12}=1$, so $k$ is a multiple of $24$.",
+          "hint": "What is $(e^{\\pi i/12})^k$?"
         },
         {
           "type": "mcq",
-          "q": "Place these steps of the Hardy–Ramanujan circle-method derivation of the asymptotic for $p(n)$ in correct order:",
+          "q": "Why does $q=e^{2\\pi i\\tau}$ need a $\\tau$ with a positive imaginary part?",
           "choices": [
-            "Write $p(n)$ as a Cauchy integral of $P(q)$ on a circle; apply Farey dissection near each root of unity; approximate each major-arc integral using modular transformations of $\\eta$; sum contributions and take $n\\to\\infty$",
-            "Expand $P(q)$ in Taylor series; differentiate $n$ times; evaluate at $q=0$; apply Stirling",
-            "Apply the pentagonal recurrence repeatedly until $n=0$; divide by $n!$; exponentiate",
-            "Use Euler–Maclaurin summation on $\\log P(q)$; invert the Laplace transform; read off asymptotics"
+            "So that $q$ is real",
+            "So that $|q|\\lt1$ and the product has a value",
+            "So that $q$ is not $0$",
+            "So that $\\eta$ is periodic"
           ],
-          "answer": 0,
-          "hint": "Farey dissection comes before the saddle-point estimate on major arcs.",
-          "explain": "Hardy and Ramanujan's (1918) method: (1) express $p(n)$ as a contour integral via Cauchy's theorem; (2) dissect the circle into major arcs near Farey fractions $p/q$; (3) use the modular transformation $\\eta(-1/\\tau)=\\sqrt{-i\\tau}\\,\\eta(\\tau)$ to evaluate each arc; (4) dominating contribution from $p/q=0/1$ gives the main asymptotic, with corrections from other Farey fractions giving Rademacher's exact convergent series."
+          "answer": 1,
+          "explain": "$|q|=e^{-2\\pi y}$, where $y$ is the imaginary part of $\\tau$.",
+          "hint": "Calculate $|q|$."
+        },
+        {
+          "type": "mcq",
+          "q": "We want $\\prod(1-q^m)$ for $q=e^{-2\\pi t}$ with the small number $t=0.01$. How does the symmetry help?",
+          "choices": [
+            "The product is $0$ there.",
+            "We can calculate at $1/t=100$, where the product is practically $1$.",
+            "We can replace $t$ by $-t$.",
+            "It does not help."
+          ],
+          "answer": 1,
+          "explain": "$\\eta(it)=\\sqrt{1/t}\\;\\eta(i/t)$, and for $i/t=100i$ only the factor $q^{1/24}$ matters.",
+          "hint": "What is $1/t$, and how large is $q$ there?"
         }
       ]
     }

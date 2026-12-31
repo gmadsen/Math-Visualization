@@ -269,7 +269,7 @@
   }
 
   // Flatten all concepts across all topics into a list carrying topic + section.
-  // Each entry: { id, title, anchor, prereqs, blurb, topic, topicTitle, page, section }
+  // Each entry: { id, title, anchor, prereqs, topic, topicTitle, page, section }
   const ALL = [];
   const CONCEPT_BY_ID = new Map();
   for(const topicKey of Object.keys(MVC.topics)){
@@ -281,7 +281,6 @@
         title: c.title,
         anchor: c.anchor,
         prereqs: Array.isArray(c.prereqs) ? c.prereqs.slice() : [],
-        blurb: c.blurb || '',
         topic: topicKey,
         topicTitle: t.title || topicKey,
         page: t.page || (topicKey + '.html'),
