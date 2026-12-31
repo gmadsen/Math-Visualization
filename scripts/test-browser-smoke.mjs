@@ -2138,6 +2138,27 @@ const META_PAGES = [
       assert(under === 'back-btn', `"All tours" is covered by "${under}"`);
       await page.locator('#tour-back .back-btn').click();
       assert(await open() === '', `"All tours" left "${await open()}" open`);
+      // By keyboard: the tour's heading takes the focus; Escape and Back return to the card, where it was, adding no history.
+      const card = page.locator('.tour-card[data-tour="sato-tate"]');
+      await card.focus();
+      const at = () => page.evaluate(() => ({ y: Math.round(scrollY), focus: document.activeElement.dataset.tour || document.activeElement.closest('section.tour')?.id || '', n: history.length }));
+      const before = await at();
+      const returned = async (how) => {
+        await page.waitForTimeout(300);
+        const now = await at();
+        assert(await open() === '' && now.focus === 'sato-tate' && Math.abs(now.y - before.y) < 3, `${how} returned to ${JSON.stringify(now)}, left from ${JSON.stringify(before)}`);
+        return now;
+      };
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+      const inside = await at();
+      assert(await open() === 'sato-tate' && await page.evaluate(() => document.activeElement.tagName) === 'H2' && inside.y === 0, `Enter on a card left the focus at ${JSON.stringify(inside)}`);
+      await page.keyboard.press('Escape');
+      const after = await returned('Escape');
+      assert(after.n === inside.n, 'closing a tour added a history entry');
+      await page.goForward();
+      await page.goBack();
+      await returned('Back');
     },
   },
   {
