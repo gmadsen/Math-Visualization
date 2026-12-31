@@ -26,7 +26,6 @@ The table below covers the registry's **shared** modules (one renderer for many 
 | `composition-explorer` | bespoke | finite-category composition toy; on no page now, kept with `example.json` for `examples/react-consumer/`. |
 | `natural-transformation-explorer` | bespoke | naturality square for Hom functors; on no page now (its ✓ could not fail), kept with `example.json` as a fixture. |
 | `clickable-diagram` | shared | click-on-SVG widgets with readout / proof-stepper / static-diagram branches. Covers category-theory + the broader Phase C corpus. |
-| `clickable-graph` | shared | click-on-SVG widgets whose interaction reads graph structure (nodes + edges) rather than a fixed diagram — covers the 9-widget cluster that `clickable-diagram` didn't fit. |
 | `parametric-plot` | shared | slider-driven 2D plots. Single-mode (one plot) and multi-mode (select + plots) branches via `oneOf`; `labelWraps` flag handles the `<label>text <input></label>` markup variant. |
 | `button-stepper` | shared | SVG + button-only widgets (no sliders) — step through a sequence of states. |
 | `slider-svg-2d` | shared | the standard controls row (sliders / buttons / selects / number inputs) + SVG + readout chrome, with a typed `controls` list and the drawing in `bodyScript`. |
@@ -59,7 +58,7 @@ Pick by what the reader *does*, not by what's easiest to wire:
 | **scrub** through a proof | `proof-scrubber`           | Multi-step argument with synchronized prose + diagram; scrubber + play/pause; longer than a stepper. |
 | **drag a slider** to vary one parameter | `parametric-plot`, `recurrence-plotter`, `modular-arithmetic-clock` | Parameter sweep, bifurcation, iteration, basis change, region morphing. Pick by what's being plotted. |
 | **drag a 3D view** | `surface-viewer`           | 3D surface, manifold, polyhedron, trajectory — yaw/pitch via `make3DDraggable`.                   |
-| **click** a node / region of an SVG | `clickable-diagram`, `clickable-graph` | Selection-driven exploration: pick a morphism / pick a graph node, see consequences in a readout.  |
+| **click** a node / region of an SVG | `clickable-diagram` | Selection-driven exploration: pick a morphism or a graph node, see consequences in a readout.  |
 | **browse a curated case library** | `counterexample-explorer`  | "Here are 4 candidates and 4 hypotheses; for each pair, does it pass?" Pure data, no eval.        |
 | **edit and run code** | `inline-code-cell`         | Computational asides — number-theory experiments, lattice searches, sieve playgrounds. JS in a Web Worker. |
 | **predict, build, find a limit, compare** | `MVTeach` / `MVFinSets` in a `button-stepper` body, or `proof-scrubber` with `ask` | The teaching patterns below: commit before a reveal, build to a checked target, push to a boundary, contrast two cases, fill in a worked proof. |
