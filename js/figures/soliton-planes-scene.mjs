@@ -79,7 +79,7 @@ export const FIGURES = {
         state: () => [b(), t()],
         targets: [
           { goal: 'Make the high wave four times as fast as the low one.', setup: start(6, -8), check: () => b() === 2 || `the high one is $${tex(b() * b())}$ times as fast.`, hint: 'The speed is $4\\kappa^2$.', why: 'The speed grows with the square of $\\kappa$, and the height, too. A wave that is four times as high is four times as fast and half as wide.' },
-          { goal: 'Take $\\kappa=2$. Find a time at which there is only one hump.', setup: start(8, -8), check: () => (b() !== 2 ? 'this is another $\\kappa$.' : tops().length === 1 || 'there are two humps.'), hint: 'They meet at the time $0$.', why: 'For a moment both waves are one hump with the height $6$. This is less than the $8$ of the high wave alone! Then both come out again with the old heights.' },
+          { goal: 'Take $\\kappa=2$. Find a time at which there is only one hump.', setup: start(8, -8), check: () => (b() !== 2 ? 'this is another $\\kappa$.' : tops().length === 1 || 'there are two humps.'), hint: 'They meet at the time $0$.', why: 'At the time $0$ both waves are one hump with the height $6$. This is less than the $8$ of the high wave alone! Then both come out again with the old heights.' },
           { goal: 'Find a time at which the water is higher than the high wave was before.', setup: start(7, -6), impossible: true, check: () => high() > 2 * b() * b() + 1e-6 || `the highest point is $${tex(high())}$, and before it was $${tex(2 * b() * b())}$.`, why: 'For ordinary waves the heights are added. Here they are not. At the time $0$ the height in the middle is $2(\\kappa^2-1)$, the difference of the two heights.' },
         ],
         onSelect: () => draw(),
