@@ -99,6 +99,23 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Hecke operators, on the teaching patterns.
+    page: 'hecke-operators.html',
+    interact: [
+      { widget: 'w-he-mix', range: '#mi-t' },
+      { widget: 'w-he-sub', drag: '#w-he-sub-board [data-key="v"]', by: [27, 0] },
+      { widget: 'w-he-points', click: '#po-p [data-v="3"]' },
+      { widget: 'w-he-coef', click: '#w-he-coef-board [data-key="c4"]' },
+      { widget: 'w-he-order', click: '#w-he-order-board [data-key="a1"]' },
+      { widget: 'w-he-chains', click: '#ch-a [data-v="2"]' },
+      { widget: 'w-he-space', drag: '#w-he-space-board [data-key="z"]', by: [0, 46] },
+      { widget: 'w-he-table', range: '#ta-2' },
+      { widget: 'w-he-adjoint', range: '#ad-w' },
+      { widget: 'w-he-roots', range: '#ro-p' },
+    ],
+    quiz: 'hecke-operator-tp',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just

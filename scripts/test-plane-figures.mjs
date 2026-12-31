@@ -17,6 +17,7 @@ import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, a
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
 import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
+import { FIGURES as HECKE, FORMS as QSERIES, MOVES, PRIMES as RAMANUJAN, TAU as TAUS, apply as heckeList, built, chains as chainCount, defect, distinct, down as stepDown, hecke, holds as holdsPoint, points as heckePoints, reduce as toDomain, share as barHeight, sigma as powerSum, skew, sublattices, twelve } from '../js/figures/hecke-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -31,7 +32,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'hecke-planes': HECKE, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -443,3 +444,24 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
+
+test('Hecke operators: coefficients, sublattices, points, chains and eigenvectors', () => {
+  const close = (/** @type {number} */ a, /** @type {number} */ b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e * Math.max(1, Math.abs(b)), `${a} ${b}`);
+  // τ(n) from the product of (1 − qⁿ)²⁴, and E₄³ from its two eigenforms.
+  { let P = [1, ...Array(48).fill(0)]; for (let n = 1; n <= 48; n++) for (let e = 0; e < 24; e++) for (let i = 48; i >= n; i--) P[i] -= P[i - n]; assert.deepEqual(TAUS, [0, ...P.slice(0, 10)]); for (const [p, t] of RAMANUJAN) assert.equal(P[p - 1], t); }
+  QSERIES.cube.a.forEach((a, n) => { if (n) close(a, (65520 * powerSum(11, n)) / 691 + (432000 * TAUS[n]) / 691); });
+  // Eigenforms: cₙ = a_p aₙ / a₁ for E₄ and Δ, not for E₄³.
+  for (const f of ['eis', 'delta', 'cube']) { const { k, a } = QSERIES[f]; let bad = 0; for (const p of [2, 3, 5]) for (let n = 1; p * n <= 10; n++) bad += +(Math.abs((hecke(a, k, p, n) ?? 0) * a[1] - a[p] * a[n]) > 1e-9 * Math.abs(a[p] * a[n])); assert.equal(bad > 0, f === 'cube'); assert.equal(hecke(a, k, 2, 6), null); assert.equal(hecke(a, k, 3, 0), (1 + 3 ** (k - 1)) * a[0]); }
+  assert.equal(defect(0), 0); assert.equal(defect(1), 0); for (const t of [-1, 0.25, 0.5, 2]) close(defect(t), -t * (1 - t) * 2073 * 176896);
+  // T_m T_n against the sum over the common divisors, for any list.
+  { const a = Array.from({ length: 72 }, (_, i) => (i * i * 7 + 3) % 11); for (const k of [2, 4]) { assert.deepEqual(heckeList(heckeList(a, k, 2), k, 3), heckeList(a, k, 6)); assert.deepEqual(heckeList(heckeList(a, k, 4), k, 6), heckeList(heckeList(a, k, 6), k, 4)); const two = heckeList(heckeList(a, k, 2), k, 2), four = heckeList(a, k, 4); two.forEach((x, i) => assert.equal(x, four[i] + 2 ** (k - 1) * a[i])); } }
+  // Each point outside pΛ lies in one sublattice, and the p + 1 sublattices have the index p.
+  for (const p of [2, 3, 5]) for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) assert.equal(sublattices(p, [x, y]).length, x % p || y % p ? 1 : p + 1);
+  // The points of T_p, moved into the fundamental domain, do not depend on the choice of τ in its orbit.
+  for (const p of [2, 3]) for (let i = -4; i <= 4; i++) for (let j = 2; j <= 6; j++) { const z = /** @type {[number, number]} */ ([i / 4, j / 4]), key = (/** @type {[number, number]} */ w) => distinct(heckePoints(p, w).map(toDomain)).map(([x, y]) => `${x.toFixed(6)} ${y.toFixed(6)}`.replace('-0.000000', '0.000000').replace('-0.500000', '0.500000')).sort().join(); for (const g of ['shift', 'turn']) assert.equal(key(MOVES[g](z)), key(z)); }
+  { let one = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const n = chainCount(i, j); assert.ok(n === 1 || n === 3); one += +(n === 1); } assert.equal(one, 6); const B = stepDown([[0, 1], [1, 0]], 1); assert.ok(holdsPoint(B, [1, 1]) && !holdsPoint(B, [1, 0])); }
+  assert.deepEqual(twelve(2, [1, -1]), [2049, -2049]); assert.deepEqual(twelve(3, [0, 1]), [0, 252]);
+  assert.deepEqual([4, 6, 8, 9, 10, 12, 15, 16].map((n) => built([-2, -1, 1], n)), [2, 2, 0, -2, -2, -2, -1, -4]);
+  { const a = skew(45, [1, 1]), b = skew(45, [1, 0]); close(a[0], -1); close(a[1], -1); assert.deepEqual(b.map((x) => x || 0), [2, 0]); }
+  RAMANUJAN.forEach(([p, t], i) => { close(barHeight(i, 1), t / p ** 5.5); close(barHeight(i, 2), (t * t - p ** 11) / p ** 11); });
+});
