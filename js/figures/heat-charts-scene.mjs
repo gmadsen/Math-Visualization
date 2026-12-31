@@ -85,7 +85,7 @@ export function gain(s) {
 const CHARTS = {
   cycle: [{ x: [0, 4.4], y: [0, 4.4], square: true, title: 'pressure over volume', every: { x: 1, y: 1 } }, { x: [0, 4], y: [0, 36], title: 'one round', every: { x: 1, y: 10 } }],
   engine: [{ x: [0, 5], y: [0, 950], title: 'temperature over entropy', every: { x: 1, y: 200 } }, { x: [0, 4], y: [0, 3700], title: 'one round', every: { x: 1, y: 1000 } }],
-  vapour: [{ x: [0.4, 5], y: [0, 1.5], title: 'pressure over volume', every: { x: 1, y: 0.5 } }, { x: [0, 3], y: [0, 0.6], title: 'the two areas', every: { x: 1, y: 0.2 } }],
+  vapour: [{ x: [0.4, 5], y: [0, 1.5], title: 'pressure over volume', every: { x: 1, y: 0.5 } }, { x: [0, 3], y: [0, 1.1], title: 'the two areas', every: { x: 1, y: 0.5 } }],
   rod: [{ x: [0, 1], y: [0, 6.4], title: 'temperature', every: { x: 0.5, y: 2 } }, { x: [0, 0.5], y: [0, 0.4], title: 'gain of entropy', every: { x: 0.25, y: 0.1 } }],
 };
 /** The size the build draws each mode at. @param {Mode} _mode @returns {[number, number]} */
@@ -203,7 +203,7 @@ export const GOALS = {
       goal: 'Wait until the temperatures of the two ends differ by less than $0.1$.',
       check: (s) => { const d = warmth(s, 0) - warmth(s, 1); return d < 0.1 || `they differ by $${num(d)}$.`; },
       why: 'After a short time the difference falls like $e^{-\\pi^2t}$. So each further step in the time makes it smaller by the same factor.',
-      hint: 'Only the time matters here.',
+      hint: 'You only need to change the time.',
     },
     {
       goal: 'Find a time at which some place is hotter than the hottest place at the start.',
@@ -261,7 +261,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     const v = volumes(s.T, s.p), [A, B] = areas(s), line = (/** @type {number} */ a, /** @type {number} */ b) => range(80).map((u) => /** @type {V} */ ([a + u * (b - a), pressure(s.T, a + u * (b - a))]));
     if (A) { const [a, b, c] = v; pieces('below', 0, [[...line(a, b), [a, s.p]]], wash('green')); pieces('above', 0, within([...line(b, Math.min(c, 5)), [Math.min(c, 5), s.p], [b, s.p]], 0, 1.5), wash('pink')); } else { pieces('below', 0, [], wash('green')); pieces('above', 0, [], wash('pink')); }
     pieces('level', 0, [[[0.4, s.p], [5, s.p]]], flat); pieces('curve', 0, within(line(0.4, 5), 0, 1.5), bold); dots('meet', 0, v.filter((x) => x >= 0.4 && x <= 5).map((x) => [x, s.p]), 'ink', 8);
-    pieces('A', 1, A ? [box(0.6, 1.4, 0, Math.min(A, 0.6))] : [], wash('green')); pieces('B', 1, B ? [box(1.6, 2.4, 0, Math.min(B, 0.6))] : [], wash('pink'));
+    pieces('A', 1, A ? [box(0.6, 1.4, 0, A)] : [], wash('green')); pieces('B', 1, B ? [box(1.6, 2.4, 0, B)] : [], wash('pink'));
   } else {
     pieces('start', 0, [[[0, s.a], [s.f, s.a], [s.f, 1], [1, 1]]], 'stroke:var(--mute);stroke-width:2;stroke-dasharray:3 4'); pieces('mean', 0, [[[0, mean(s)], [1, mean(s)]]], flat);
     if (s.t) pieces('warmth', 0, [range(160).map((x) => [x, warmth(s, x)])], bold); else pieces('warmth', 0, [[[0, s.a], [s.f, s.a], [s.f, 1], [1, 1]]], bold);
