@@ -604,6 +604,20 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
+    // Schrödinger equation. Plane figures of js/figures/quantum-planes.mjs: sliders and buttons.
+    page: 'schrodinger-equation.html',
+    interact: [
+      { widget: 'w-sch-packet', range: '#pa-t' },
+      { widget: 'w-sch-box', click: '#bx-k [data-v="both"]' },
+      { widget: 'w-sch-shoot', range: '#so-e' },
+      { widget: 'w-sch-ladder', click: '#la-p [data-v="up"]' },
+      { widget: 'w-sch-atom', click: '#at-n [data-v="2"]' },
+      { widget: 'w-sch-wall', range: '#wa-e' },
+      { widget: 'w-sch-paths', click: '#pt-h [data-v="half"]' },
+    ],
+    quiz: 'se-time-dependent',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
