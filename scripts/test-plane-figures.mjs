@@ -20,6 +20,7 @@ import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } fro
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { FIGURES as MODULI, S3 as CORNERS, bad as cubicDisc, cross as crossRatio, different, fits as keepsSides, jAt, jLambda, jOf, joined, rounds, six as sixValues } from '../js/figures/moduli-planes-scene.mjs';
 import { FIGURES as CHOW, MAPS as RATIONAL, common as commonPoints, euler as eulerNumber, gcd as commonDivisor, selfNumber } from '../js/figures/chow-planes-scene.mjs';
+import { FIGURES as SPECTRUM, FORCE as stringForce, distance as spectrumDistance, factor as plateauFactor, left as leftHalf, missing as seriesRest, partial as seriesPart, residual as boxResidual, share as spectralShare, smallest as smallestSingular, tones as drumTones, turns as symbolTurns } from '../js/figures/spectrum-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
 import { FIGURES as PADIC, ball, nearest as nearestNumber, order, place, sides, size, solvable, squares, val as power, witness } from '../js/figures/padic-planes-scene.mjs';
 import { BENT, FIGURES as STOCHASTIC, REWARDS, SEEDS, bell, below as normal, brownian, call, gains, lift, running, spread, steps as stepSums, thin, wavy } from '../js/figures/stochastic-planes-scene.mjs';
@@ -35,7 +36,7 @@ import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, squ
 import { FIGURES as LOGIC, PREMISES, SIZES, between, binders, eliminated, ponens, quantifiers, show, termModel, truth } from '../js/figures/logic-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'spectrum-planes': SPECTRUM, 'chow-planes': CHOW, 'moduli-planes': MODULI, 'mechanics-planes': MECHANICS, 'stochastic-planes': STOCHASTIC, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'logic-planes': LOGIC, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -506,4 +507,22 @@ test('Intersection theory: cycles of f = t, common points, self-intersections an
   for (let i = 0; i < 625; i++) { const [a, b, c, d] = [0, 1, 2, 3].map((j) => (Math.floor(i / 5 ** j) % 5) - 2); if (a === c && b === d) continue; for (const k of ['parabola', 'line']) { const r = commonPoints(k, [a, b], [c, d]); assert.equal(r.proper, !(k === 'line' && b === 1 && d === 1)); if (r.proper) assert.equal(r.plane.reduce((s, q) => s + q[2], 0) + r.far, r.n); for (const [x, y] of r.plane) if (!y) assert.ok(Math.abs((x - a) * (d - b) - ((k === 'line' ? 1 : x * x - 1) - b) * (c - a)) < 1e-9); } }
   // d² − m² is never 2, and the Euler characteristic of O(d) is the number of monomials.
   for (let d = -9; d < 10; d++) { for (let m = -9; m < 10; m++) assert.notEqual(selfNumber(d, m), 2); let n = 0; for (let i = 0; i <= d; i++) n += d - i + 1; const e = eulerNumber(d); if (d >= 0) assert.equal(e.chi, n); assert.equal(e.chi, eulerNumber(-3 - d).chi); assert.equal(e.chi, e.h0 + e.h2); assert.equal(e.chi, d * d / 2 + 3 * d / 2 + 1); }
+});
+
+test('spectral theory: residuals, resolvents, series, spectral measures, the index, the count of tones, the box', () => {
+  const sum = (/** @type {(x: number) => number} */ f, /** @type {number} */ a, /** @type {number} */ b, n = 4000) => { let s = 0; for (let i = 0; i < n; i++) s += f(a + ((b - a) * (i + 0.5)) / n); return (s * (b - a)) / n; }, close = (/** @type {number} */ x, /** @type {number} */ y, e = 1e-5) => assert.ok(Math.abs(x - y) < e, `${x} is not ${y}`);
+  for (const k of ['x', 'flat']) for (const [a, b] of [[0, 0.25], [0.2, 0.6], [0.3, 0.7], [0.55, 1]]) for (const l of [0, 0.5, 1.2]) close(boxResidual(k, l, a, b) ** 2, sum((x) => (plateauFactor(k, x) - l) ** 2, a, b) / (b - a));
+  assert.equal(boxResidual('flat', 0.5, 0.35, 0.6), 0);
+  for (let x = -6; x < 7; x++) for (let y = -5; y < 6; y++) { const z = [x / 2, y / 2], d = spectrumDistance('s', z), r = Math.hypot(...z); close(smallestSingular('s', z), d, 1e-7); assert.ok(smallestSingular('n', z) <= r + 1e-9); if (r) close(1 / smallestSingular('n', z), (1 + Math.sqrt(1 + 4 * r * r)) / (2 * r * r), 1e-6); }
+  for (const f of Object.values(stringForce)) for (let n = 1; n < 6; n++) close(f.c(n), sum((x) => -(f.u(x + 1e-3) - 2 * f.u(x) + f.u(x - 1e-3)) * 1e6 * Math.SQRT2 * Math.sin(n * Math.PI * x), 0, 1), 2e-3);
+  for (const [k, f] of Object.entries(stringForce)) { close(seriesPart(k, 300, 0.3), f.u(0.3), 1e-6); for (const N of [1, 3, 6]) { close(seriesRest(k, N) ** 2, sum((x) => (f.u(x) - seriesPart(k, N, x)) ** 2, 0, 1, 600), 1e-7); assert.ok(seriesRest(k, N) <= Math.sqrt(f.norm) / ((N + 1) * Math.PI) ** 2 + 1e-12); } }
+  // The moments of the measure of S + S* are the numbers of closed paths on a ladder.
+  for (const [n, want] of [[0, 1], [2, 1], [3, 0], [4, 2], [6, 5]]) { let s = 0; for (let i = 0; i < 2000; i++) { const a = -2 + i / 500; s += spectralShare('h', a, a + 1 / 500) * (a + 1 / 1000) ** n; } close(s, want, 1e-3); }
+  assert.equal(spectralShare('b', 0.75, 1.25), 0.5); assert.equal(spectralShare('m', -2, 2), 1);
+  // The winding number of z + z² around λ is the number of zeros of z² + z − λ in the unit disk.
+  for (let x = -5; x < 6; x++) for (let y = -4; y < 5; y++) { const l = [x / 2, y / 2], a = 1 + 4 * l[0], b = 4 * l[1], m = Math.hypot(a, b), r = [Math.sqrt((m + a) / 2), Math.sign(b || 1) * Math.sqrt((m - a) / 2)], q = [1, -1].map((s) => Math.hypot((-1 + s * r[0]) / 2, (s * r[1]) / 2)); if (q.some((v) => Math.abs(v - 1) < 1e-6)) continue; assert.equal(symbolTurns('l', l), q.filter((v) => v < 1).length); assert.equal(symbolTurns('h', [x / 2, 0.5]), 0); }
+  assert.deepEqual([symbolTurns('z', [0, 0]), symbolTurns('w', [1, 1]), symbolTurns('z', [1, 0]), symbolTurns('z', [1, 1])], [1, -1, null, 0]);
+  for (const [a, b] of [[1, 1], [2, 1], [1.5, 1.5]]) for (let r = 1; r < 13; r++) { const n = drumTones(a, b, r).length, W = (Math.PI / 4) * a * b * r * r; assert.ok(n <= W && n >= W - (a + b) * r); }
+  assert.equal(drumTones(1, 1, 5).length, 15);
+  for (const [a, w] of [[0, 1], [0.6, 2], [Math.PI / 4, 0]]) close(leftHalf(a, w), sum((x) => { const u = Math.SQRT2 * Math.sin(Math.PI * x), v = Math.SQRT2 * Math.sin(2 * Math.PI * x); return (Math.cos(a) * u) ** 2 + (Math.sin(a) * v) ** 2 + Math.sin(2 * a) * u * v * Math.cos(w); }, 0, 0.5));
 });

@@ -99,6 +99,22 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Spectral theory, on the teaching patterns.
+    page: 'spectral-theory.html',
+    interact: [
+      { widget: 'w-sp-almost', drag: '#w-sp-almost-board [data-key="c"]', by: [40, 0] },
+      { widget: 'w-sp-disk', drag: '#w-sp-disk-board [data-key="z"]', by: [40, 0] },
+      { widget: 'w-sp-terms', range: '#sc-n' },
+      { widget: 'w-sp-share', drag: '#w-sp-share-board [data-key="e1"]', by: [22, 0] },
+      { widget: 'w-sp-phase', range: '#se-t' },
+      { widget: 'w-sp-index', drag: '#w-sp-index-board [data-key="z"]', by: [-50, 0] },
+      { widget: 'w-sp-sums', range: '#sg-a' },
+      { widget: 'w-sp-drum', click: '#sh-k [data-v="2"]' },
+      { widget: 'w-sp-box', range: '#si-t' },
+    ],
+    quiz: 'st-self-adjoint-spectrum',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just
