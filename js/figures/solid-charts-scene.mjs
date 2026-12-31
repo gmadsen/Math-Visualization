@@ -104,7 +104,7 @@ export const moved = (_mode, s, _id, _z) => s;
 export const nudged = (_mode, s, _id, _by, _up) => s;
 /** @param {Mode} _mode @param {ReturnType<typeof scene>} _sc @param {V} at @returns {V} */
 export const pointAt = (_mode, _sc, at) => at;
-export const describe = () => '';
+/** @param {Mode} _mode @param {State} _s */ export const describe = (_mode, _s) => '';
 
 const num = (/** @type {number} */ v, d = 2) => { const t = v.toFixed(d); return +t === 0 ? (0).toFixed(d) : t; };
 const same = (/** @type {number} */ u, /** @type {number} */ v) => Math.abs(u - v) < 1e-9;
@@ -114,8 +114,8 @@ export function readoutTeX(mode, s) {
   if (mode === 'strain') { const { mixed, turn } = split(s); return `Strain: $e_{12}=${num(mixed)}$. Turn: $${num(turn)}$, about $${num((turn * 180) / Math.PI, 0)}^\\circ$.`; }
   if (mode === 'cut') { const { normal, shear } = across(s); return `Across the cut: pull $${num(normal)}$${normal < -1e-9 ? ' (a pressure)' : ''}, shear $${num(shear)}$.`; }
   if (mode === 'column') {
-    if (s.p <= 1) return `The load is $${num(s.p, 1)}$ of the critical one. The column is straight, whatever the push.`;
-    return s.f === 0 ? `The load is $${num(s.p, 1)}$ of the critical one. The column stands straight, but the smallest push makes it bend.` : `The load is $${num(s.p, 1)}$ of the critical one. The ends turn by $${num((tilt(s.p) * 180) / Math.PI, 0)}^\\circ$, and the height is $${num(height(s))}$ of the length.`;
+    if (s.p <= 1) return `The load is $${num(s.p, 1)}$ times the critical one. The column is straight, whatever the push.`;
+    return s.f === 0 ? `The load is $${num(s.p, 1)}$ times the critical one. The column stands straight, but the smallest push makes it bend.` : `The load is $${num(s.p, 1)}$ times the critical one. The ends turn by $${num((tilt(s.p) * 180) / Math.PI, 0)}^\\circ$, and the height is $${num(height(s))}$ of the length.`;
   }
   if (mode === 'hole') return `At the side the stress is $${num(most(s))}$ times the pull, at the top $${num(rim(s, Math.PI / 2))}$ times.`;
   return `At the stretch $${num(s.l, 1)}$ the pressure is $${num(pressure(s.l, s.c))}$. ${rises(s.c) ? 'It rises on the whole way.' : s.c === 0 ? 'It rises and then falls.' : 'It rises, falls, and rises again.'}`;

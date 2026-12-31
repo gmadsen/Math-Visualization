@@ -2,7 +2,7 @@
 
 Each topic page has a quiz bank under `quizzes/<topic>.json`. Banks are loaded by `js/quiz.js` (via the per-topic `quizzes/<topic>.js` for `file://` and a `fetch()` fallback for dev servers) and wired into the page by an `MVQuiz.init('<topic>')` call at the bottom of the topic HTML.
 
-This file documents the bank schema, the ten question types, the three-tier mastery model, and the integration touchpoints. CLAUDE.md only carries the operational checklist — full reference lives here.
+This file documents the bank schema, the ten question types, the three-tier mastery model, and the integration touchpoints. AGENTS.md only carries the operational checklist — full reference lives here.
 
 ## Page wiring
 
@@ -79,6 +79,8 @@ Banks without `hard` or `expert` keys keep behaving as before — nothing change
 ```json
 { "type": "numeric", "q": "...", "answer": 5, "tol": 1e-6, "explain": "..." }
 ```
+
+The reader types a decimal (`-3`, `.5`, `1.2e-3`) or a fraction of two (`1/2`). In every question type with number boxes (`numeric`, `complex`, `guess-my-rule`) the whole entry must read as a number: anything else (`12xyz`, `1e`, `50%`, a blank) is not graded, and the question says which forms it takes.
 
 ### `complex` — `[re, im]` answer within absolute tolerance per component
 
@@ -196,6 +198,10 @@ The single `localStorage` key is `mvnb.progress.v1`. Legacy entries (bare boolea
 On v1 all-correct, the widget calls `setMastered(conceptId, 'v1', true)` and exposes a "Harder tier unlocked" button if the bank has a `hard` array. Clicking it renders the hard tier; on all-correct there, the widget calls `setMastered(conceptId, 'hard', true)` and surfaces an "Expert tier unlocked" button if the bank has an `expert` array. On expert all-correct, the widget calls `setMastered(conceptId, 'expert', true)`.
 
 `pathway.html` shows only v1 mastery in its route (mastered / ready / locked); a concept's details there say when its harder (and expert) questions are passed too.
+
+## Arriving from the review queue
+
+`<topic>.html?review=<concept-id>&row=<list>-<n>#<section>` is the address `review.html` gives a concept's **Re-quiz** link. `js/quiz.js` finds that concept's quiz, shows it even if quizzes are hidden (the others stay hidden, and so does the setting), brings it to the top of the screen in whichever reading view is on (`MVReadingView.showQuiz` in `js/reading-view.js`), puts the focus on it, and adds "Back to your review queue" at its end, which returns to the same row. A concept with no quiz on the page leaves the reader at its section.
 
 ## "Next up" panel
 

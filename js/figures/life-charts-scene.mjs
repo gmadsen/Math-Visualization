@@ -60,7 +60,7 @@ export function crossing(s) { const at = Array.from({ length: 600 }, (_, n) => (
 export const CHARTS = {
   hazard: [{ x: [0, 5], y: [0, 4], title: 'hazard', every: { x: 1, y: 1 } }, { x: [0, 5], y: [0, 1.05], title: 'still alive', every: { x: 1, y: 0.5 } }],
   steps: [{ x: [0, 9], y: [0, 9], title: 'persons', every: { x: 2, y: 2 } }, { x: [0, 9], y: [0, 1.05], title: 'estimate', every: { x: 2, y: 0.5 } }],
-  cox: [{ x: [0, 10.6], y: [0, 11], title: 'persons', every: { x: 2, y: 2 } }, { x: [-2, 3], y: [-22, -11], title: 'log likelihood', every: { x: 1, y: 2 } }],
+  cox: [{ x: [0, 10.6], y: [0, 11], title: 'persons', every: { x: 2, y: 2 } }, { x: [-2.3, 3.3], y: [-22, -11], title: 'log likelihood', every: { x: 2, y: 2 } }],
   mix: [{ x: [0, LAST], y: [0, 4.2], title: 'hazard of the group', every: { x: 1, y: 1 } }, { x: [0, LAST], y: [0, 1.05], title: 'still alive', every: { x: 1, y: 0.5 } }],
 };
 /** The size the build draws each mode at. @param {Mode} _mode @returns {[number, number]} */
@@ -71,7 +71,7 @@ export const MARKS = { hazard: [], steps: [], cox: [], mix: [] };
 /** @type {Record<Mode, Slider[]>} */
 export const SLIDERS = {
   hazard: [{ key: 'k', label: 'shape $k$', min: 0.5, max: 3, step: 0.25, digits: 2 }, { key: 'l', label: 'scale $\\lambda$', min: 1, max: 3, step: 0.5, digits: 1 }],
-  steps: [{ key: 'i', label: 'one leaver', min: 0, max: PERSONS, step: 1, digits: 0 }, { key: 'j', label: 'another', min: 0, max: PERSONS, step: 1, digits: 0 }],
+  steps: [{ key: 'i', label: 'one leaves at', min: 0, max: PERSONS, step: 1, digits: 0 }, { key: 'j', label: 'another at', min: 0, max: PERSONS, step: 1, digits: 0 }],
   cox: [{ key: 'b', label: '$\\beta$', min: -2, max: 3, step: 0.1, digits: 1 }, { key: 'e', label: 'clock $m$', min: 0.5, max: 3, step: 0.25, digits: 2 }],
   mix: [{ key: 'f', label: 'share $f$', min: 0, max: 0.8, step: 0.1, digits: 1 }, { key: 'g', label: 'hazard $g$', min: 1, max: 5, step: 0.5, digits: 1 }],
 };

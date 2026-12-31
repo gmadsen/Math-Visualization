@@ -85,7 +85,7 @@ export const OPERADS = [
   { name: 'Com', dims: () => 1, f: (/** @type {number} */ x) => Math.exp(x) - 1, dual: 2 },
   { name: 'Lie', dims: (/** @type {number} */ n) => fact(n - 1), f: (/** @type {number} */ x) => (x < 1 ? -Math.log(1 - x) : NaN), dual: 1 },
   { name: 'Mag', dims: (/** @type {number} */ n) => (fact(n) * choose(2 * n - 2, n - 1)) / n, f: (/** @type {number} */ x) => (x <= 0.25 ? (1 - Math.sqrt(1 - 4 * x)) / 2 : NaN), dual: 4 },
-  { name: 'Nil', dims: (/** @type {number} */ n) => (n <= 2 ? n : 0), f: (/** @type {number} */ x) => x + x * x, dual: 3 },
+  { name: 'Nil', dims: (/** @type {number} */ n) => (n <= 2 ? n : 0), f: (/** @type {number} */ x) => (x >= -0.5 ? x + x * x : NaN), dual: 3 },
 ];
 const fact = (/** @type {number} */ n) => { let p = 1; for (let i = 2; i <= n; i++) p *= i; return p; };
 const choose = (/** @type {number} */ n, /** @type {number} */ k) => { let p = 1; for (let i = 1; i <= k; i++) p = (p * (n - k + i)) / i; return p; };
@@ -295,7 +295,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     graph('f', OPERADS[s.p - 1].f, 'stroke:var(--blue);stroke-width:2.5'); graph('g', (x) => -OPERADS[s.q - 1].f(-x), 'stroke:var(--pink);stroke-width:2.5');
   }
   const out = fig.finish(), size = measure ?? ((/** @type {string} */ t, /** @type {number} */ p) => /** @type {[number, number]} */ ([Math.ceil(t.length * p * 0.62), Math.ceil(p * 1.35)]));
-  for (const { id, text, color, k, z } of names) { const [cx, cy] = px(k, z), [a, b] = size(text, 14); out.labels.push({ id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b } }); }
+  for (const { id, text, color, k, z } of names) { const [cx, cy] = px(k, z), [a, b] = size(text, 14); out.labels.push({ id, text, color, cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b }, ok: true }); }
   if (mode !== 'mirror') for (const c of out.charts) { c.spines = []; c.ticks = []; c.tickLabels = []; } // pictures, not plots: no axes
   return out;
 }

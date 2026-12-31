@@ -330,7 +330,7 @@ for (const { name: file, path: abs } of htmlFiles) {
           // jsdom doesn't ship a canvas implementation; calling
           // `getContext('2d')` on an HTMLCanvasElement throws a "Not
           // Implemented" error. Stub a minimal 2D context so widgets that
-          // paint to canvas (e.g. julia-playground) boot cleanly. We
+          // paint to canvas boot cleanly. We
           // explicitly stub the most-common methods, then wrap the result
           // in a Proxy so any UNLISTED method (arcTo, ellipse, clip,
           // setLineDash, etc.) silently no-ops instead of throwing

@@ -5,40 +5,61 @@
       "title": "Empirical risk minimization",
       "questions": [
         {
-          "type": "mcq",
-          "q": "Empirical risk minimization returns $h_S=\\arg\\min_{h\\in\\mathcal{H}}\\widehat R(h)$. Why can $\\widehat R(h_S)$ be a badly optimistic estimate of $R(h_S)$?",
-          "choices": [
-            "Because $\\widehat R$ uses the wrong loss function",
-            "Because $h_S$ is selected using the same sample on which $\\widehat R$ is evaluated, biasing it downward",
-            "Because the law of large numbers does not apply to averages of losses",
-            "Because $R(h_S)$ ignores the noise in $Y$"
-          ],
-          "answer": 1,
-          "explain": "For a single fixed $h$, $\\widehat R(h)$ is unbiased for $R(h)$. But $h_S$ is chosen to minimize the empirical risk on the very same data, so $\\widehat R(h_S)$ is biased low — this selection effect is exactly what uniform convergence over $\\mathcal{H}$ is needed to control."
+          "type": "numeric",
+          "q": "A rule makes $6$ mistakes on $40$ examples. What is its risk on the sample, for the loss $0$ or $1$?",
+          "answer": 0.15,
+          "tol": 0.000001,
+          "explain": "$\\frac6{40}=0.15$."
         },
         {
           "type": "mcq",
-          "q": "Under $0$–$1$ loss for binary classification with $\\eta(x)=\\mathbb{P}(Y=1\\mid X=x)$, the Bayes-optimal predictor is:",
+          "q": "What does empirical risk minimization choose?",
           "choices": [
-            "$h^\\star(x)=\\eta(x)$",
-            "$h^\\star(x)=\\mathbf{1}[\\eta(x)\\ge \\tfrac12]$",
-            "$h^\\star(x)=\\mathbb{E}[Y\\mid X=x]$ rounded to the nearest training label",
-            "$h^\\star(x)=\\arg\\min_{h\\in\\mathcal{H}} R(h)$"
+            "The rule with the smallest true risk",
+            "The simplest rule of the class",
+            "A rule of the class with the smallest risk on the sample",
+            "The best of all possible rules"
           ],
-          "answer": 1,
-          "explain": "The Bayes classifier predicts the more likely label: $\\mathbf{1}[\\eta(x)\\ge\\tfrac12]$. Its risk is the irreducible Bayes risk $R^\\star$. The regression function $\\mathbb{E}[Y\\mid X=x]=\\eta(x)$ is Bayes-optimal for squared loss, not $0$–$1$ loss."
+          "answer": 2,
+          "explain": "The true risk is not known. We can only compute the risk on the sample."
         },
         {
-          "type": "multi-select",
-          "q": "The excess risk $R(h_S)-R^\\star$ splits into estimation error and approximation error. Select every statement that is correct.",
+          "type": "numeric",
+          "q": "For a given $x$ the label is $1$ with the probability $0.7$. What is the probability of a mistake at this $x$ for the best rule?",
+          "answer": 0.3,
+          "tol": 0.000001,
+          "explain": "The best rule says $1$ here, because $0.7\\ge\\frac12$. It is wrong with the probability $0.3$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "The best of all rules has the risk $0.1$, the best rule of the class $0.15$, and the chosen rule $0.22$. How large is the estimation error?",
+          "answer": 0.07,
+          "tol": 0.000001,
+          "explain": "$0.22-0.15=0.07$. The approximation error is $0.15-0.1=0.05$.",
+          "hint": "Compare two rules of the same class."
+        },
+        {
+          "type": "mcq",
+          "q": "We replace the class by a larger one that contains it. What is always true?",
           "choices": [
-            "Enlarging $\\mathcal{H}$ tends to decrease approximation error",
-            "Enlarging $\\mathcal{H}$ tends to decrease estimation error",
-            "Approximation error is $R(h^\\star_{\\mathcal{H}})-R^\\star$, the gap between the best-in-class and the Bayes risk",
-            "Estimation error is $R(h_S)-R(h^\\star_{\\mathcal{H}})$, the cost of learning from a finite sample"
+            "The smallest risk on the sample does not become larger.",
+            "The estimation error becomes smaller.",
+            "The approximation error becomes larger.",
+            "The true risk of the chosen rule becomes smaller."
           ],
-          "answer": [0, 2, 3],
-          "explain": "A richer class lowers approximation error (it can represent more) but raises estimation error (more ways to overfit a finite sample). Approximation error $=R(h^\\star_{\\mathcal{H}})-R^\\star$ and estimation error $=R(h_S)-R(h^\\star_{\\mathcal{H}})$; so enlarging $\\mathcal{H}$ does not tend to decrease the estimation error."
+          "answer": 0,
+          "explain": "All old rules are still there, so the smallest value can only fall. The true risk of the chosen rule may grow.",
+          "hint": "For which quantity do we take the smallest value over a larger set?"
+        },
+        {
+          "type": "numeric",
+          "q": "We predict a number with the loss $(h(x)-y)^2$. Given $x$, the value $Y$ is $0$ with the probability $0.8$ and $10$ with the probability $0.2$. Which answer has the smallest mean loss?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "It is the mean $0.8\\cdot0+0.2\\cdot10$. The mean loss is then the variance $16$, while the answer $0$ has the mean loss $20$.",
+          "hint": "For the squared loss the best answer is a mean."
         }
       ]
     },
@@ -46,35 +67,66 @@
       "title": "PAC learning & sample complexity",
       "questions": [
         {
+          "type": "mcq",
+          "q": "Why is the bound for a single rule not enough for the rule that we choose?",
+          "choices": [
+            "The loss of the chosen rule can be negative.",
+            "The chosen rule has no true risk.",
+            "The examples are not independent.",
+            "We choose the rule after we have seen the examples."
+          ],
+          "answer": 3,
+          "explain": "Among many rules some look good by chance. If we choose the one that looks best, we choose this chance too."
+        },
+        {
           "type": "numeric",
-          "q": "Realizable PAC with a finite class: using $m\\ge\\frac1\\varepsilon\\big(\\ln|\\mathcal{H}|+\\ln\\frac1\\delta\\big)$, how many samples suffice for $|\\mathcal{H}|=e^{10}$, $\\varepsilon=0.1$, $\\delta=e^{-2}$? (Report the bound rounded to the nearest integer.)",
-          "answer": 120,
-          "tol": 1,
-          "explain": "$\\ln|\\mathcal{H}|=10$, $\\ln(1/\\delta)=2$, so $m\\ge\\frac{1}{0.1}(10+2)=10\\cdot 12=120$."
+          "q": "What is the bound $2e^{-2mt^2}$ of Hoeffding for $m=200$ and $t=0.1$, to three decimals?",
+          "answer": 0.037,
+          "tol": 0.0006,
+          "explain": "$2e^{-4}\\approx2\\cdot0.0183$."
         },
         {
           "type": "mcq",
-          "q": "Hoeffding's inequality bounds $\\mathbb{P}(|\\frac1m\\sum Z_i-\\mu|>t)$ for i.i.d. $Z_i\\in[0,1]$ by:",
+          "q": "We want half the error $\\varepsilon$, with the same $\\delta$ and the same finite class. How does the number of examples in the first theorem on finite classes change?",
           "choices": [
-            "$\\tfrac{1}{mt^2}$ (Chebyshev rate)",
-            "$2e^{-2mt^2}$ (sub-Gaussian rate)",
-            "$2e^{-mt}$ (sub-exponential rate)",
-            "$e^{-mt^2/\\sigma^2}$ with $\\sigma^2$ the variance"
+            "It becomes twice as large.",
+            "It does not change.",
+            "It becomes four times as large.",
+            "It becomes half as large."
+          ],
+          "answer": 2,
+          "explain": "The number contains $\\frac1{\\varepsilon^2}$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "Some rule of a class with $1024$ rules has the true risk $0$. We want $\\varepsilon=0.05$ and $\\delta=0.01$. How many examples are enough by the second theorem on finite classes? ($\\ln1024\\approx6.931$, $\\ln100\\approx4.605$)",
+          "answer": 231,
+          "tol": 0.000001,
+          "explain": "$20\\cdot(6.931+4.605)=230.7$, so $231$ examples.",
+          "hint": "Use $\\frac1\\varepsilon\\bigl(\\ln|\\mathcal H|+\\ln\\frac1\\delta\\bigr)$."
+        },
+        {
+          "type": "numeric",
+          "q": "A rule has the true risk $0.1$. What is the probability that it makes no mistake on $20$ independent examples, to three decimals?",
+          "answer": 0.122,
+          "tol": 0.0006,
+          "explain": "$0.9^{20}\\approx0.1216$. This is less than $e^{-2}\\approx0.135$.",
+          "hint": "It must be right $20$ times."
+        },
+        {
+          "type": "mcq",
+          "q": "We square the number of rules in a finite class, and leave $\\varepsilon$ and $\\delta$ as they are. What happens to the number of examples in the first theorem on finite classes?",
+          "choices": [
+            "It is squared.",
+            "It is at most doubled.",
+            "It does not change.",
+            "It becomes four times as large or more."
           ],
           "answer": 1,
-          "explain": "Hoeffding gives the sub-Gaussian tail $2e^{-2mt^2}$ for bounded summands — no variance estimate needed. Applied to losses $\\ell(h(x_i),y_i)\\in[0,1]$, $\\widehat R(h)$ concentrates around $R(h)$ at deviation scale $1/\\sqrt m$."
-        },
-        {
-          "type": "mcq",
-          "q": "Why does the agnostic finite-class sample complexity scale as $1/\\varepsilon^2$ while the realizable one scales as $1/\\varepsilon$?",
-          "choices": [
-            "Agnostic learning needs a two-sided Hoeffding bound at level $\\varepsilon/2$, whose exponent $e^{-m\\varepsilon^2/2}$ forces $m\\propto 1/\\varepsilon^2$",
-            "Realizable learning uses a larger hypothesis class",
-            "Agnostic learning ignores the union bound",
-            "The realizable bound is simply loose by a factor of $1/\\varepsilon$"
-          ],
-          "answer": 0,
-          "explain": "In the realizable case only consistent hypotheses ($\\widehat R=0$) survive, giving a one-sided multiplicative-Chernoff rate $\\propto 1/\\varepsilon$. The agnostic case must control two-sided deviations of magnitude $\\varepsilon/2$, and Hoeffding's $e^{-m\\varepsilon^2/2}$ forces $m\\propto 1/\\varepsilon^2$ — the price of label noise."
+          "explain": "$\\ln|\\mathcal H|^2=2\\ln|\\mathcal H|$, and the term $\\ln\\frac2\\delta$ stays.",
+          "hint": "What is the logarithm of a square?"
         }
       ]
     },
@@ -82,36 +134,61 @@
       "title": "VC dimension & shattering",
       "questions": [
         {
-          "type": "numeric",
-          "q": "What is the VC dimension of the class of half-planes (affine threshold classifiers) in $\\mathbb{R}^2$?",
-          "answer": 3,
-          "tol": 0,
-          "explain": "Half-planes in $\\mathbb{R}^d$ have VC dimension $d+1$, so $d=2$ gives $3$. Three points in general position are shattered (all $8$ labelings are linearly separable), but no $4$ points can be — e.g. the XOR labeling of a square is not linearly separable."
-        },
-        {
           "type": "mcq",
-          "q": "The Sauer–Shelah lemma states that if $\\mathrm{VC}(\\mathcal{H})=d<\\infty$ then for $m\\ge d$:",
+          "q": "What does it mean that a class shatters three points?",
           "choices": [
-            "$\\Pi_{\\mathcal{H}}(m)=2^m$ for all $m$",
-            "$\\Pi_{\\mathcal{H}}(m)\\le\\sum_{i=0}^{d}\\binom{m}{i}\\le(em/d)^d$ — polynomial in $m$",
-            "$\\Pi_{\\mathcal{H}}(m)\\le m^2$ regardless of $d$",
-            "$\\Pi_{\\mathcal{H}}(m)\\le 2^d$, independent of $m$"
+            "Each rule of the class separates the three points.",
+            "For each of the $8$ labelings of the points some rule of the class makes it.",
+            "No rule of the class is right for all three points.",
+            "The class has at least three rules."
           ],
           "answer": 1,
-          "explain": "Finite VC dimension forces the growth function from exponential ($2^m$) down to a degree-$d$ polynomial: $\\Pi_{\\mathcal{H}}(m)\\le\\sum_{i\\le d}\\binom{m}{i}\\le(em/d)^d$. This polynomial bound is what makes infinite classes learnable, replacing $\\ln|\\mathcal{H}|$ by $\\approx d\\ln(em/d)$."
+          "explain": "Three points have $2^3=8$ labelings, and all must occur."
         },
         {
-          "type": "matching",
-          "q": "Match each concept class to its VC dimension.",
-          "left": ["1", "2", "4", "d+1"],
-          "right": [
-            "Thresholds $\\mathbf{1}[x\\ge a]$ on $\\mathbb{R}$",
-            "Intervals $\\mathbf{1}[x\\in[a,b]]$ on $\\mathbb{R}$",
-            "Axis-aligned rectangles in $\\mathbb{R}^2$",
-            "Half-planes in $\\mathbb{R}^d$"
+          "type": "numeric",
+          "q": "What is the VC dimension of the intervals on the line?",
+          "answer": 2,
+          "tol": 0.000001,
+          "explain": "Two points can get all labels. For three points the labels $1,0,1$ are not possible."
+        },
+        {
+          "type": "numeric",
+          "q": "How many labelings do the rules “$1$ from $a$ on” make on $7$ different points of the line?",
+          "answer": 8,
+          "tol": 0.000001,
+          "explain": "Only the number of points with the label $1$ matters, and they are the last ones. So there are $0,1,\\dots,7$ of them."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A class shatters some set of $4$ points, and there is a set of $3$ points that it does not shatter. What is true?",
+          "choices": [
+            "The VC dimension is $3$.",
+            "The VC dimension is at least $4$.",
+            "This is not possible.",
+            "The VC dimension is $2$."
           ],
-          "answer": [0, 1, 2, 3],
-          "explain": "Thresholds shatter 1 point but not 2 (can't realize $(1,0)$ left-to-right): VC 1. Intervals shatter 2 but not 3 (can't realize $1,0,1$): VC 2. Axis-aligned rectangles shatter 4 points but not 5: VC 4. Half-planes in $\\mathbb{R}^d$: VC $d+1$."
+          "answer": 1,
+          "explain": "One set with $4$ points is enough. For half-planes three points on a line are not shattered, but the VC dimension is $3$.",
+          "hint": "Must all sets of this size be shattered?"
+        },
+        {
+          "type": "numeric",
+          "q": "A class has the VC dimension $2$. What is the largest number of labelings on $6$ points that the theorem of Sauer and Shelah allows?",
+          "answer": 22,
+          "tol": 0.000001,
+          "explain": "$\\binom60+\\binom61+\\binom62=1+6+15$.",
+          "hint": "Add the first binomial coefficients."
+        },
+        {
+          "type": "numeric",
+          "q": "The rules say $1$ on at most two intervals of the line and $0$ outside. What is the VC dimension of this class?",
+          "answer": 4,
+          "tol": 0.000001,
+          "explain": "Four points: at most two groups of neighbours have the label $1$, so all labels are possible. For five points $1,0,1,0,1$ needs three intervals.",
+          "hint": "Which labels need as many intervals as possible?"
         }
       ]
     },
@@ -119,40 +196,66 @@
       "title": "Uniform convergence & the fundamental theorem",
       "questions": [
         {
-          "type": "mcq",
-          "q": "As the sample size $m$ grows with the VC dimension $d$ held fixed, the VC generalization bound $O\\!\\big(\\sqrt{(d\\ln(m/d)+\\ln(1/\\delta))/m}\\big)$ behaves like:",
-          "choices": [
-            "$\\Theta(d/m)$ — linear decay",
-            "$\\Theta(\\sqrt{d/m})$ up to a $\\sqrt{\\ln m}$ factor — it tends to $0$",
-            "$\\Theta(1)$ — it does not vanish",
-            "$\\Theta(\\sqrt{m/d})$ — it grows"
-          ],
-          "answer": 1,
-          "explain": "The dominant term is $\\sqrt{d\\ln(m/d)/m}\\to 0$ as $m\\to\\infty$: the bound decays essentially like $\\sqrt{d/m}$ (with a mild logarithmic factor). More data tightens it; more capacity $d$ loosens it."
-        },
-        {
-          "type": "multi-select",
-          "q": "By the Fundamental Theorem of Statistical Learning (binary classes, $0$–$1$ loss), which of the following are equivalent to '$\\mathcal{H}$ has finite VC dimension'?",
-          "choices": [
-            "$\\mathcal{H}$ is agnostic-PAC-learnable",
-            "$\\mathcal{H}$ has the uniform convergence property",
-            "Every ERM rule is a successful learner for $\\mathcal{H}$",
-            "$\\mathcal{H}$ is finite"
-          ],
-          "answer": [0, 1, 2],
-          "explain": "The theorem chains finite VC dimension $\\iff$ uniform convergence $\\iff$ (agnostic and realizable) PAC-learnability $\\iff$ ERM succeeds. Finiteness of $\\mathcal{H}$ is sufficient but not necessary — half-planes are infinite yet have VC dimension $d+1$."
+          "type": "numeric",
+          "q": "For all rules of a class the risk on the sample differs from the true risk by at most $0.04$. The best rule of the class has the true risk $0.1$. What is the largest possible true risk of the chosen rule?",
+          "answer": 0.18,
+          "tol": 0.000001,
+          "explain": "$0.1+2\\cdot0.04$."
         },
         {
           "type": "mcq",
-          "q": "Uniform convergence ($\\sup_h|R(h)-\\widehat R(h)|\\le\\varepsilon$) implies that ERM's output $h_S$ satisfies:",
+          "q": "Which condition means that we can learn a class of rules with the answers $0$ and $1$?",
           "choices": [
-            "$R(h_S)=\\widehat R(h_S)$ exactly",
-            "$R(h_S)\\le R(h^\\star_{\\mathcal{H}})+2\\varepsilon$",
-            "$R(h_S)=R^\\star$",
-            "$\\widehat R(h_S)\\le\\varepsilon$ always"
+            "The class is finite.",
+            "Some rule of the class has the risk $0$.",
+            "The distribution of the examples is known.",
+            "The VC dimension is finite."
           ],
-          "answer": 1,
-          "explain": "Chaining: $R(h_S)\\le\\widehat R(h_S)+\\varepsilon\\le\\widehat R(h^\\star_{\\mathcal{H}})+\\varepsilon\\le R(h^\\star_{\\mathcal{H}})+2\\varepsilon$. The middle step uses that $h_S$ minimizes empirical risk; the outer two use uniform convergence applied to $h_S$ and to $h^\\star_{\\mathcal{H}}$."
+          "answer": 3,
+          "explain": "A finite class has a finite VC dimension, but there are also infinite classes that we can learn, for example the half-planes."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is uniform convergence stronger than the law of large numbers for each single rule?",
+          "choices": [
+            "The error must be small for all rules at the same time.",
+            "The error must be exactly $0$.",
+            "It needs no independent examples.",
+            "It holds only for finite classes."
+          ],
+          "answer": 0,
+          "explain": "For each single rule the error goes to $0$. But for a given sample there can still be some rule with a large error."
+        }
+      ],
+      "hard": [
+        {
+          "type": "mcq",
+          "q": "A class shatters every finite set of points. On our sample of different points, some rule of the class makes no mistake. What does this tell us?",
+          "choices": [
+            "The rule has a small true risk.",
+            "The labels have no random errors.",
+            "Nothing about the true risk: for a class that makes all labels of these points this always happens.",
+            "The sample is too large."
+          ],
+          "answer": 2,
+          "explain": "The class can follow all labels, also random ones. So a perfect fit is no news.",
+          "hint": "Would the same happen with random labels?"
+        },
+        {
+          "type": "numeric",
+          "q": "The rules “$1$ from $a$ on” have $\\Pi(m)=m+1$. What is $\\sqrt{\\frac{2\\ln\\Pi(m)}m}$ for $m=999$, to three decimals? ($\\ln1000\\approx6.908$)",
+          "answer": 0.118,
+          "tol": 0.0006,
+          "explain": "$\\sqrt{\\frac{13.816}{999}}\\approx\\sqrt{0.01383}\\approx0.118$.",
+          "hint": "Put $\\Pi(999)=1000$ into the formula."
+        },
+        {
+          "type": "numeric",
+          "q": "In the proof with $2m$ shattered points the method has seen $m$ different points and knows their labels. It guesses for the others. What is its mean risk?",
+          "answer": 0.25,
+          "tol": 0.000001,
+          "explain": "A new $x$ is an unknown point with the probability $\\frac12$, and there the answer is wrong with the probability $\\frac12$.",
+          "hint": "How probable is it that a new point was not seen?"
         }
       ]
     },
@@ -160,35 +263,66 @@
       "title": "Rademacher complexity & margins",
       "questions": [
         {
-          "type": "numeric",
-          "q": "For the class of ALL $\\pm1$-valued functions on $m$ fixed points, what is the empirical Rademacher complexity $\\widehat{\\mathfrak{R}}_S=\\mathbb{E}_\\sigma[\\sup_h\\frac1m\\sum_i\\sigma_i h(x_i)]$?",
-          "answer": 1,
-          "tol": 1e-9,
-          "explain": "The class realizes every sign pattern, so for any $\\sigma$ we pick $h(x_i)=\\sigma_i$, giving $\\frac1m\\sum\\sigma_i^2=\\frac1m\\sum 1=1$. Hence $\\widehat{\\mathfrak{R}}_S=1$ — maximal capacity. A class that fits arbitrary noise perfectly cannot generalize."
-        },
-        {
           "type": "mcq",
-          "q": "In the Rademacher bound $R(h)\\le\\widehat R(h)+2\\,\\widehat{\\mathfrak{R}}_S(\\ell\\circ\\mathcal{H})+3\\sqrt{\\ln(2/\\delta)/(2m)}$, where does the leading factor of $2$ come from?",
+          "q": "What does the Rademacher complexity of a class measure?",
           "choices": [
-            "From the two-sided nature of the loss",
-            "From the symmetrization (ghost-sample) step that introduces the Rademacher signs",
-            "From the union bound over two hypotheses",
-            "From the variance being at most $1/2$"
+            "The number of its rules",
+            "The smallest risk of its rules",
+            "How well its rules can follow random signs",
+            "The time to compute the best rule"
           ],
-          "answer": 1,
-          "explain": "The $2$ is the symmetrization constant: bounding $\\mathbb{E}\\sup_h(R-\\widehat R)$ by introducing an independent ghost sample and Rademacher signs costs a factor of $2$ in front of $\\widehat{\\mathfrak{R}}_S$. McDiarmid then converts the expectation bound into a high-probability bound, contributing the $\\sqrt{\\ln(2/\\delta)/(2m)}$ term."
+          "answer": 2,
+          "explain": "It is the mean of the best agreement with random signs."
+        },
+        {
+          "type": "numeric",
+          "q": "What is the Rademacher complexity of a class with only one function?",
+          "answer": 0,
+          "tol": 0.000001,
+          "explain": "There is nothing to choose, and the mean of $\\frac1m\\sum_i\\sigma_if(x_i)$ is $0$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $|w|\\le2$ and $|x_i|\\le3$ for $m=100$ examples. What is the bound $\\frac{Br}{\\sqrt m}$?",
+          "answer": 0.6,
+          "tol": 0.000001,
+          "explain": "$\\frac{2\\cdot3}{10}$. The dimension of the space does not appear."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "A class has two rules, the constants $1$ and $-1$. The sample has $2$ points. What is its Rademacher complexity?",
+          "answer": 0.5,
+          "tol": 0.000001,
+          "explain": "The best agreement is $\\frac12|\\sigma_1+\\sigma_2|$. It is $1$ if the signs are equal and $0$ otherwise, so its mean is $\\frac12$.",
+          "hint": "Go through the four choices of the signs."
         },
         {
           "type": "mcq",
-          "q": "Margin-based bounds for $\\|w\\|\\le B$ linear classifiers on $\\|x\\|\\le R$ data generalize at rate $\\tilde O\\!\\big(BR/(\\gamma\\sqrt m)\\big)$ for margin $\\gamma$. The striking feature is that this rate is:",
+          "q": "We multiply all functions of a class by $3$. What happens to its Rademacher complexity?",
           "choices": [
-            "Independent of the ambient dimension — only $B$, $R$, $\\gamma$, $m$ enter",
-            "Independent of the margin $\\gamma$",
-            "Exponentially small in the dimension",
-            "Proportional to the number of support vectors squared"
+            "It becomes $3$ times as large.",
+            "It becomes $9$ times as large.",
+            "It becomes $\\sqrt3$ times as large.",
+            "It does not change."
           ],
           "answer": 0,
-          "explain": "Because $\\widehat{\\mathfrak{R}}_S$ of the norm-bounded linear class is $\\le BR/\\sqrt m$ (Cauchy–Schwarz + Jensen), the bound has no explicit dependence on dimension. This dimension-freeness is exactly why large-margin SVMs and boosting generalize despite enormous parameter counts."
+          "explain": "The factor $3$ can be taken out of the sum, of the largest value and of the mean.",
+          "hint": "Look at the definition with $3f$ in place of $f$."
+        },
+        {
+          "type": "mcq",
+          "q": "Two rules $h(x)=\\langle w,x\\rangle$ with $|w|\\le B$ are right for all examples. For the first all margins are at least $1$, for the second some are only $0.1$. For which one does the bound with margins promise more, if we fix a good $\\gamma$ in advance?",
+          "choices": [
+            "For the first, because the term $\\frac{2Br}{\\gamma\\sqrt m}$ is smaller for $\\gamma=1$.",
+            "For the second, because its weights are smaller.",
+            "For both the same, because they have the same risk on the sample.",
+            "For none, because the bound needs a finite class."
+          ],
+          "answer": 0,
+          "explain": "For the first rule we can take $\\gamma=1$ and still have $\\widehat R_\\gamma=0$. For the second we need $\\gamma\\le0.1$, and the term is ten times as large.",
+          "hint": "Which $\\gamma$ can we take without examples of a small margin?"
         }
       ]
     },
@@ -196,40 +330,61 @@
       "title": "Bias–variance, regularization & SRM",
       "questions": [
         {
+          "type": "numeric",
+          "q": "At a place $x$ the square of the bias is $0.04$, the variance is $0.05$, and the measurements have the variance $0.09$. What is the mean squared error for a new measurement?",
+          "answer": 0.18,
+          "tol": 0.000001,
+          "explain": "$0.04+0.05+0.09$."
+        },
+        {
           "type": "mcq",
-          "q": "In the squared-error decomposition $\\mathbb{E}_S[(\\hat f_S(x)-y)^2]=\\text{bias}^2+\\text{variance}+\\sigma^2$, which term does a richer (more flexible) model class primarily reduce?",
+          "q": "A polynomial of very high degree goes through all measurements. What is typical?",
           "choices": [
-            "Variance",
-            "The noise floor $\\sigma^2$",
-            "Bias",
-            "All three equally"
+            "A large bias and a small variance",
+            "A small bias and a small variance",
+            "A large bias and no variance",
+            "A small bias and a large variance"
           ],
+          "answer": 3,
+          "explain": "It follows also the random errors. Another sample gives a very different curve."
+        },
+        {
+          "type": "numeric",
+          "q": "We make $(w-3)^2+2|w|$ as small as possible. What is $w$?",
           "answer": 2,
-          "explain": "A more flexible class can approximate $f$ more closely, lowering bias — but it is more sensitive to the particular sample, raising variance. The noise $\\sigma^2$ is irreducible (the Bayes floor). The optimal complexity sits at the bottom of the resulting U-shaped total error."
+          "tol": 0.000001,
+          "explain": "$z-\\frac\\lambda2=3-1$."
+        }
+      ],
+      "hard": [
+        {
+          "type": "numeric",
+          "q": "We fit polynomials of degree at most $4$ to $50$ measurements with the variance $1$. What is the variance of the fit, averaged over the places?",
+          "answer": 0.1,
+          "tol": 0.000001,
+          "explain": "$\\frac{(4+1)\\cdot1}{50}$.",
+          "hint": "How many coefficients does the polynomial have?"
         },
         {
           "type": "mcq",
-          "q": "Which property distinguishes lasso ($\\ell_1$) regularization from ridge ($\\ell_2$)?",
+          "q": "Which penalty can remove some coordinates completely from a linear rule?",
           "choices": [
-            "Lasso never reduces variance",
-            "Lasso's constraint region has corners on the axes, so it drives some coefficients exactly to zero — producing sparse models",
-            "Ridge produces sparse models while lasso does not",
-            "Lasso increases bias to zero"
+            "$\\lambda\\sum_jw_j^2$, because squares are never negative",
+            "$\\lambda\\sum_j|w_j|$, because small weights become exactly $0$",
+            "Both in the same way",
+            "None: the weights only become smaller."
           ],
           "answer": 1,
-          "explain": "The $\\ell_1$ ball is a cross-polytope with vertices on the coordinate axes; the constrained optimum often lands on a corner, zeroing out coefficients (variable selection). Ridge's $\\ell_2$ ball is smooth, so it shrinks all coefficients toward $0$ but rarely sets any exactly to $0$."
+          "explain": "At $w=0$ the slope of $\\lambda|w|$ is still $\\lambda$, while that of $\\lambda w^2$ is $0$. So only the first keeps a small weight at $0$.",
+          "hint": "Compare the slopes of the two penalties near $w=0$."
         },
         {
-          "type": "mcq",
-          "q": "Structural risk minimization chooses among nested classes $\\mathcal{H}_1\\subset\\mathcal{H}_2\\subset\\cdots$ by minimizing:",
-          "choices": [
-            "Empirical risk alone, over the largest class",
-            "Empirical risk plus a capacity penalty $\\mathrm{pen}(d_k,m,\\delta)$, balancing fit against complexity",
-            "The VC dimension alone",
-            "The training accuracy on a single held-out point"
-          ],
-          "answer": 1,
-          "explain": "SRM minimizes the guaranteed risk — empirical risk plus the complexity penalty from the uniform-convergence bound. This automates the choice of capacity, formalizing the U-curve's minimum: large classes fit better but pay a bigger penalty."
+          "type": "numeric",
+          "q": "We make $(w-6)^2+\\lambda w^2$ as small as possible and get $w=1.5$. What is $\\lambda$?",
+          "answer": 3,
+          "tol": 0.000001,
+          "explain": "$\\frac6{1+\\lambda}=1.5$, so $1+\\lambda=4$.",
+          "hint": "Use $w=\\frac z{1+\\lambda}$."
         }
       ]
     }

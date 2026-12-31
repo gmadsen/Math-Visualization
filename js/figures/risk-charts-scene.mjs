@@ -70,7 +70,7 @@ export const MARKS = { coin: [], rules: ['A', 'B', 'F', 'O'].map((id) => ({ id, 
 /** @typedef {{ key: 'n' | 'a' | 'w' | 'q' | 'd' | 'c' | 'u' | 'l', label: string, min: number, max: number, step: number, digits: number }} Slider */
 /** @type {Record<Mode, Slider[]>} */
 export const SLIDERS = {
-  coin: [{ key: 'n', label: 'tosses $n$', min: 1, max: 25, step: 1, digits: 0 }, { key: 'a', label: 'added $a$', min: 0, max: 4, step: 0.5, digits: 1 }],
+  coin: [{ key: 'n', label: 'tosses $n$', min: 1, max: 25, step: 1, digits: 0 }, { key: 'a', label: 'added $k$', min: 0, max: 4, step: 0.5, digits: 1 }],
   rules: [{ key: 'w', label: 'prior $\\pi$', min: 0.05, max: 0.95, step: 0.05, digits: 2 }, { key: 'q', label: 'signal $q$', min: 0.55, max: 0.95, step: 0.05, digits: 2 }],
   shrink: [{ key: 'd', label: 'dimension $d$', min: 3, max: 10, step: 1, digits: 0 }, { key: 'c', label: '$c$', min: 0, max: 20, step: 1, digits: 0 }],
   stop: [{ key: 'u', label: 'upper $a$', min: 1, max: 12, step: 1, digits: 0 }, { key: 'l', label: 'lower $b$', min: 1, max: 12, step: 1, digits: 0 }],
@@ -103,16 +103,16 @@ export function readoutTeX(mode, s) {
 export const GOALS = {
   coin: [
     {
-      goal: 'Choose $n$ and $a$ so that the risk of the yellow rule is the same for every $p$.',
+      goal: 'Choose $n$ and $k$ so that the risk of the yellow rule is the same for every $p$.',
       check: (s) => Math.abs(4 * s.a * s.a - s.n) < 1e-9 || (4 * s.a * s.a < s.n ? 'the risk is larger in the middle.' : 'the risk is larger at the ends.'),
-      why: 'This happens for $a=\\tfrac12\\sqrt n$. Then the terms with $p$ in the formula cancel.',
-      hint: 'Keep $n=16$ and move $a$.',
+      why: 'This happens for $k=\\tfrac12\\sqrt n$. Then the terms with $p$ in the formula cancel.',
+      hint: 'Keep $n=16$ and move $k$.',
     },
     {
       goal: 'At $p=\\tfrac12$, get at most half of the risk of the blue rule.',
       check: (s) => 2 * coinRisk(s.n, s.a, 0.5) <= 1 / (4 * s.n) || `it is $${num(100 * 4 * s.n * coinRisk(s.n, s.a, 0.5), 0)}\\%$ of it.`,
       why: 'Added tosses pull the estimate to $\\tfrac12$. This helps if $p$ is close to $\\tfrac12$, and it hurts if $p$ is close to $0$ or $1$.',
-      hint: 'Take few tosses and a large $a$.',
+      hint: 'Take few tosses and a large $k$.',
     },
     {
       goal: 'Make the risk of the yellow rule smaller than that of the blue rule for every $p$.',
@@ -243,7 +243,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
         for (const o of done) room = Math.min(room, Math.max(Math.abs(x - o.x - o.w / 2) - (a + o.w) / 2, Math.abs(y - o.y - o.h / 2) - (b + o.h) / 2));
         const score = Math.min(room, 4) - far / 20; if (score > most) { most = score; cx = x; cy = y; }
       }
-      const box = { x: cx - a / 2, y: cy - b / 2, w: a, h: b }; done.push(box); out.labels.push({ id, text, color: 'ink', cx, cy, box });
+      const box = { x: cx - a / 2, y: cy - b / 2, w: a, h: b }; done.push(box); out.labels.push({ id, text, color: 'ink', cx, cy, box, ok: true });
     }
   }
   return out;

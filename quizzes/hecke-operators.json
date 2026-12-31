@@ -6,68 +6,75 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "$T_p$ is best viewed as:",
+          "q": "How many sublattices of index $7$ does a lattice in $\\mathbb C$ have?",
           "choices": [
-            "a derivative in $q$",
-            "an averaging operator over index-$p$ correspondences",
-            "a projection to cusp forms only"
+            "$7$",
+            "$49$",
+            "$8$",
+            "$6$"
           ],
-          "answer": 1,
-          "explain": "Geometrically it averages over degree-$p$ isogeny/lattice data."
-        },
-        {
-          "type": "numeric",
-          "q": "$T_p$ depends on a prime parameter. For $T_5$, what is $p$?",
-          "answer": 5,
-          "tol": 0.001,
-          "explain": "By notation, the subscript is the prime."
+          "answer": 2,
+          "explain": "There are $p+1$ of them, one for each line in $\\Lambda/p\\Lambda$. For $p=7$ this is $8$."
         },
         {
           "type": "mcq",
-          "q": "Applying $T_p$ to modular forms keeps you in:",
+          "q": "Which sublattice of index $3$ of $\\mathbb Z\\tau+\\mathbb Z$ contains $\\tau+2$?",
           "choices": [
-            "the same finite-dimensional space",
-            "a larger weight",
-            "non-holomorphic space only"
+            "$\\mathbb Z(\\tau+2)+\\mathbb Z\\,3$",
+            "$\\mathbb Z\\,3\\tau+\\mathbb Z$",
+            "$\\mathbb Z(\\tau+1)+\\mathbb Z\\,3$",
+            "$\\mathbb Z\\tau+\\mathbb Z\\,3$"
           ],
           "answer": 0,
-          "explain": "Hecke operators act endomorphically on standard modular-form spaces."
+          "explain": "The point is not in $3\\Lambda$, so exactly one sublattice of index $3$ contains it. $\\mathbb Z(\\tau+2)+\\mathbb Z\\,3$ obviously does."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is it clear from the definition that $T_pf$ has the right transformation rule?",
+          "choices": [
+            "The factor $p^{k-1}$ is a whole number",
+            "Each single term $f(\\frac{\\tau+b}p)$ is a modular form for $\\mathrm{SL}_2(\\mathbb Z)$",
+            "$f$ is a cusp form",
+            "The sum uses only the lattice, not a basis"
+          ],
+          "answer": 3,
+          "explain": "A function of lattices with $F(c\\Lambda)=c^{-k}F(\\Lambda)$ gives a function of $\\tau$ with the rule of weight $k$. A single term is not modular for the whole group; only the sum is."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "Let $f\\in S_k(\\Gamma_0(N))$ be a normalized eigenform with $T_p f=\\lambda_p f$. Which statement correctly links $\\lambda_p$ to the $q$-expansion coefficient $a_p$?",
+          "q": "Let $F(c\\Lambda)=c^{-k}F(\\Lambda)$ for all $c$. What is $F(\\Lambda_b)$ for $\\Lambda_b=\\mathbb Z(\\tau+b)+\\mathbb Zp$ and $f(\\tau)=F(\\mathbb Z\\tau+\\mathbb Z)$?",
           "choices": [
-            "$\\lambda_p = a_p$ because normalization sets $a_1=1$ and the eigenvalue equals the $p$-th coefficient",
-            "$\\lambda_p = p^{k-1}$ regardless of $f$",
-            "$\\lambda_p = a_p^2 - p^{k-1}$ by the functional equation",
-            "$\\lambda_p$ is always an integer, but $a_p$ may be irrational"
+            "$p^{k}f(\\frac{\\tau+b}p)$",
+            "$p^{-k}f(\\frac{\\tau+b}p)$",
+            "$p^{-k}f(p\\tau+b)$",
+            "$f(\\tau+b)$"
           ],
-          "answer": 0,
-          "hint": "For a normalized eigenform, $\\lambda_p$ equals the $p$-th Fourier coefficient.",
-          "explain": "For a normalized eigenform ($a_1=1$), applying $T_p$ and reading the $n=1$ slot of the resulting $q$-expansion gives $a_p(T_p f)=\\lambda_p a_1=\\lambda_p$, so $\\lambda_p=a_p$ exactly."
+          "answer": 1,
+          "explain": "$\\Lambda_b=p\\,(\\mathbb Z\\frac{\\tau+b}p+\\mathbb Z)$, and the factor $p$ gives $p^{-k}$.",
+          "hint": "Take the factor $p$ out of the lattice."
         },
         {
           "type": "numeric",
-          "q": "The $q$-expansion of the unique normalized cusp form $\\Delta\\in S_{12}(\\mathrm{SL}_2(\\mathbb{Z}))$ begins $q-24q^2+252q^3-\\cdots$. Its Hecke eigenvalue $\\lambda_2$ equals $a_2$. What is $\\lambda_2$?",
-          "answer": -24,
-          "tol": 0.001,
-          "hint": "Apply the Hecke recursion with $a_1 = 1$, $a_2 = -24$.",
-          "explain": "For a normalized eigenform, $\\lambda_p=a_p$. The Ramanujan tau function gives $\\tau(2)=a_2=-24$."
+          "q": "Let $f$ be constant, $f=1$, and forget for a moment that this is no form of weight $k\\gt0$. What does the formula $p^{k-1}f(p\\tau)+\\frac1p\\sum_bf(\\frac{\\tau+b}p)$ give for $p=3$ and $k=4$?",
+          "answer": 28,
+          "tol": 0.000001,
+          "explain": "$3^3\\cdot1+\\frac13\\cdot3\\cdot1=28$. This is the factor $1+p^{k-1}$ of the constant term.",
+          "hint": "The sum has $3$ equal terms."
         },
         {
           "type": "mcq",
-          "q": "Which is a correct counterexample showing that $T_p$ does NOT preserve the space of Eisenstein series $E_k$ by sending it to $S_k$?",
+          "q": "Take $\\tau=i$ and $p=2$. The three sublattices give the points $2i$, $\\frac i2$ and $\\frac{i+1}2$. Which of them belong to lattices of the same shape?",
           "choices": [
-            "It is a counterexample: $T_p E_k$ is always a cusp form",
-            "There is no counterexample; $T_p$ maps $E_k$ to a scalar multiple of itself, so Eisenstein series are eigenvectors of $T_p$",
-            "$T_p$ is undefined on Eisenstein series",
-            "$T_p E_k=0$ because all coefficients vanish"
+            "All three",
+            "Only $2i$ and $\\frac i2$",
+            "Only $\\frac i2$ and $\\frac{i+1}2$",
+            "No two of them"
           ],
           "answer": 1,
-          "hint": "Eisenstein series are eigenforms; $T_p$ scales them instead of mapping to cusp forms.",
-          "explain": "$E_k$ is itself an eigenform for every $T_p$: the eigenvalue is $\\sigma_{k-1}(p)=1+p^{k-1}$. So Eisenstein series are not sent to cusp forms — they remain Eisenstein series."
+          "explain": "$-1/(2i)=\\frac i2$. The point $\\frac{i+1}2$ goes to $-1+i$, and this is the shape of $\\mathbb Zi+\\mathbb Z$ itself.",
+          "hint": "Apply $\\tau\\mapsto-1/\\tau$."
         }
       ]
     },
@@ -76,68 +83,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For weight $k$, the coefficient rule includes the term:",
+          "q": "$f=\\sum a_nq^n$ has weight $k$. What is the coefficient of $q^5$ in $T_3f$?",
           "choices": [
-            "$p^{k-1}a_{n/p}$",
-            "$p^k a_n$",
-            "$a_{n+p}$ only"
+            "$a_8$",
+            "$a_{15}+3^{k-1}a_5$",
+            "$3^{k-1}a_{15}$",
+            "$a_{15}$"
           ],
-          "answer": 0,
-          "explain": "The standard formula is $a'_n=a_{pn}+p^{k-1}a_{n/p}$."
-        },
-        {
-          "type": "numeric",
-          "q": "In weight $k=2$, what is $p^{k-1}$ when $p=3$?",
           "answer": 3,
-          "tol": 0.001,
-          "explain": "$p^{k-1}=3^1=3$."
+          "explain": "$c_5=a_{15}+3^{k-1}a_{5/3}$, and the second term is $0$, because $3$ does not divide $5$."
         },
         {
           "type": "mcq",
-          "q": "Why is this coefficient formula useful?",
+          "q": "And the coefficient of $q^6$ in $T_3f$?",
           "choices": [
-            "It gives an explicit computable recurrence on coefficients",
-            "It avoids Fourier series",
-            "It only applies to Eisenstein series"
+            "$a_9+a_2$",
+            "$a_2+3^{k-1}a_{18}$",
+            "$a_{18}$",
+            "$a_{18}+3^{k-1}a_2$"
           ],
-          "answer": 0,
-          "explain": "It makes Hecke action algorithmic on q-series data."
+          "answer": 3,
+          "explain": "$c_n=a_{pn}+p^{k-1}a_{n/p}$ with $p=3$ and $n=6$."
+        },
+        {
+          "type": "numeric",
+          "q": "Let $f=\\sum a_nq^n$ have weight $4$ with $a_1=1$, $a_2=9$, $a_4=73$. Compute the coefficient of $q^2$ in $T_2f$.",
+          "answer": 81,
+          "tol": 0.000001,
+          "explain": "$c_2=a_4+2^3a_1=73+8=81$. It is $9\\cdot a_2$, as it must be for the form $\\frac1{240}E_4$."
         }
       ],
       "hard": [
         {
+          "type": "mcq",
+          "q": "We know $a_0,\\dots,a_{100}$ of a form. Which coefficients of $T_7f$ can we compute from the formula?",
+          "choices": [
+            "$c_0,\\dots,c_{14}$",
+            "$c_0,\\dots,c_{100}$",
+            "$c_0,\\dots,c_{93}$",
+            "Only $c_n$ with $7\\mid n$"
+          ],
+          "answer": 0,
+          "explain": "We need $a_{7n}$, so $7n\\le100$, that is, $n\\le14$.",
+          "hint": "Which coefficient with a large number does $c_n$ need?"
+        },
+        {
+          "type": "mcq",
+          "q": "Why do only the $a_n$ with $p\\mid n$ stay in $\\frac1p\\sum_bf(\\frac{\\tau+b}p)$?",
+          "choices": [
+            "The other $a_n$ are $0$",
+            "The other terms are too small",
+            "For the other $n$ the numbers $e^{2\\pi inb/p}$ add up to $0$",
+            "Because $f$ is a cusp form"
+          ],
+          "answer": 2,
+          "explain": "If $p$ does not divide $n$, then $b\\mapsto e^{2\\pi inb/p}$ runs through all $p$-th roots of unity, and their sum is $0$.",
+          "hint": "Look at the sum over $b$."
+        },
+        {
           "type": "numeric",
-          "q": "For $f\\in S_{12}$ with $q$-expansion $\\sum a_n q^n$ and $a_3=252$, use $T_3 f=a_3 f$ (normalized eigenform) to find the coefficient of $q^3$ in $T_3 f$.",
-          "answer": 63504,
-          "tol": 0.001,
-          "hint": "The eigenvalue $a_3$ applied to $a_1$ gives the coefficient $a_3 \\cdot a_1$.",
-          "explain": "$T_3 f = 252 f$, so the $q^3$ coefficient of $T_3 f$ is $252 \\cdot a_3 = 252 \\times 252 = 63504$."
-        },
-        {
-          "type": "mcq",
-          "q": "In weight $k=12$, the formula for the $n$-th coefficient of $T_p f$ is $a'_n = a_{pn} + p^{11}a_{n/p}$. For $p=2, n=1$, which term survives?",
-          "choices": [
-            "Only $a_{2}$, since $a_{1/2}$ is undefined ($1/2\\notin\\mathbb{Z}$)",
-            "Only $p^{11}a_{1/2}$",
-            "Both terms contribute equally",
-            "Neither term survives; $a'_1=0$"
-          ],
-          "answer": 0,
-          "hint": "At $n=1$ the term $a_{n/p}$ vanishes unless $n/p$ is a positive integer.",
-          "explain": "$a_{n/p}$ is set to $0$ when $p\\nmid n$. For $n=1, p=2$, we have $2\\nmid 1$, so only $a_{pn}=a_2$ survives and $a'_1=a_2$. This matches $\\lambda_2=a_2$ for a normalized eigenform."
-        },
-        {
-          "type": "mcq",
-          "q": "The Hecke recursion for prime powers gives $a_{p^{r+1}}=a_p a_{p^r}-p^{k-1}a_{p^{r-1}}$. This relation chains which two concepts?",
-          "choices": [
-            "The $q$-expansion action of $T_p$ and the multiplicativity of eigenform coefficients",
-            "The Petersson inner product and the Atkin–Lehner involution",
-            "The Eichler–Shimura relation and $\\ell$-adic representations",
-            "Eisenstein series and the constant term of the $q$-expansion"
-          ],
-          "answer": 0,
-          "hint": "This recursion says $a_{p^r}$ lives in a linear recurrence of order two.",
-          "explain": "The recursion is derived by applying the $q$-expansion formula for $T_{p^r}$ and using multiplicativity of eigenform coefficients; it links the coefficient formula directly to the multiplicative structure."
+          "q": "On $S_{24}$ we have $T_2g_1=696g_1+20736000g_2$ and $T_2g_2=g_1+384g_2$. What is the trace of $T_2$ on $S_{24}$?",
+          "answer": 1080,
+          "tol": 0.000001,
+          "explain": "The trace is the sum of the diagonal entries, $696+384$.",
+          "hint": "Write down the matrix."
         }
       ]
     },
@@ -146,68 +155,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "A key structural fact is:",
+          "q": "Which formula is true on $M_k$ for all primes $p$?",
           "choices": [
-            "$T_mT_n=T_nT_m$",
-            "$T_mT_n=-T_nT_m$",
-            "$T_n^2=0$ always"
+            "$T_p^2=T_{p^2}$",
+            "$T_p^2=T_{p^2}-p^{k-1}$",
+            "$T_p^2=T_{p^2}+p^{k-1}$",
+            "$T_p^2=p\\,T_{p^2}$"
           ],
-          "answer": 0,
-          "explain": "Hecke operators form a commutative algebra in this setting."
+          "answer": 2,
+          "explain": "$p\\Lambda$ is reached by $p+1$ chains, but it is counted only once in $T_{p^2}$. The $p$ additional terms give $p^{k-1}$ times the identity."
         },
         {
           "type": "mcq",
-          "q": "Commutativity allows one to:",
+          "q": "Which product is a single operator $T_n$?",
           "choices": [
-            "simultaneously diagonalize on suitable spaces",
-            "force all eigenvalues equal",
-            "eliminate cusp forms"
+            "$T_4T_9$",
+            "$T_2T_2$",
+            "$T_3T_6$",
+            "$T_4T_6$"
           ],
           "answer": 0,
-          "explain": "Commuting normal/self-adjoint operators admit joint eigenbases."
+          "explain": "$4$ and $9$ have no common divisor, so $T_4T_9=T_{36}$. In the other pairs there is a common divisor."
         },
         {
           "type": "numeric",
-          "q": "If $f$ is an eigenvector for $T_2,T_3$ with eigenvalues 5 and -1, what is $(T_2+T_3)f$ eigenvalue?",
-          "answer": 4,
-          "tol": 0.001,
-          "explain": "Linearity gives $(5+(-1))f=4f$."
+          "q": "How many chains $\\Lambda''\\subset\\Lambda'\\subset\\Lambda$ with $[\\Lambda:\\Lambda']=[\\Lambda':\\Lambda'']=3$ are there?",
+          "answer": 16,
+          "tol": 0.000001,
+          "explain": "There are $4$ choices for each step: $(p+1)^2=16$."
         }
       ],
       "hard": [
         {
-          "type": "mcq",
-          "q": "The Hecke algebra $\\mathbb{T}$ acts on $S_k(\\Gamma_0(N))$. Over $\\mathbb{C}$ it is semisimple and commutative. Which statement about its structure is correct?",
-          "choices": [
-            "$\\mathbb{T}\\otimes\\mathbb{C}\\cong\\mathbb{C}^d$ where $d=\\dim S_k(\\Gamma_0(N))$, since simultaneous diagonalization gives $d$ algebra characters",
-            "$\\mathbb{T}$ is always isomorphic to $\\mathbb{Z}[x]$",
-            "$\\mathbb{T}$ is non-commutative for $N>1$",
-            "$\\mathbb{T}\\otimes\\mathbb{C}$ has dimension larger than $\\dim S_k$"
-          ],
-          "answer": 0,
-          "hint": "Commutativity plus semisimplicity forces simultaneous diagonalizability.",
-          "explain": "A commutative semisimple algebra over $\\mathbb{C}$ splits as a product of copies of $\\mathbb{C}$, one per algebra homomorphism $\\mathbb{T}\\to\\mathbb{C}$; these correspond exactly to normalized eigenforms, so the product has $d$ factors."
-        },
-        {
-          "type": "mcq",
-          "q": "Commutativity $T_mT_n=T_nT_m$ holds for all $m,n$. Which identity is the key step for coprime $m,n$?",
-          "choices": [
-            "$T_{mn}=T_m T_n$ when $\\gcd(m,n)=1$",
-            "$T_{mn}=T_m+T_n$ for all $m,n$",
-            "$T_{p^2}=T_p^2$ for every prime $p$",
-            "$T_m=m\\cdot\\mathrm{id}$ for composite $m$"
-          ],
-          "answer": 0,
-          "hint": "For coprime arguments, $T_{mn} = T_m T_n$ is the key identity.",
-          "explain": "Multiplicativity $T_{mn}=T_m T_n$ for $\\gcd(m,n)=1$ is the main relation; since multiplication of integers is commutative, $T_mT_n=T_{mn}=T_nT_m$."
-        },
-        {
           "type": "numeric",
-          "q": "If $f$ is a simultaneous eigenvector with $T_2 f=a_2 f$ and $T_3 f=a_3 f$, then $T_6 f = a_2 a_3 f$ by multiplicativity. Given $a_2=-24$ and $a_3=252$ (Ramanujan $\\Delta$ in $S_{12}$), compute the $T_6$ eigenvalue.",
-          "answer": -6048,
-          "tol": 0.001,
-          "hint": "Multiplicativity gives $a_6 = a_2 \\cdot a_3$.",
-          "explain": "$T_6$ eigenvalue $= a_2 \\cdot a_3 = (-24)(252) = -6048$."
+          "q": "How many sublattices of index $4$ does a lattice have?",
+          "answer": 7,
+          "tol": 0.000001,
+          "explain": "There are $9$ chains with two steps of index $2$. Three of them lead to $2\\Lambda$, and the other $6$ lead to different lattices. So there are $6+1=7$. All sublattices of index $4$ occur, because a group of order $4$ has a subgroup of order $2$.",
+          "hint": "Count the chains and correct for $2\\Lambda$."
+        },
+        {
+          "type": "mcq",
+          "q": "Let $k=4$. Write $T_8$ with the help of $T=T_2$.",
+          "choices": [
+            "$T^3+8$",
+            "$T^3-8\\,T$",
+            "$T^3$",
+            "$T^3-16\\,T$"
+          ],
+          "answer": 3,
+          "explain": "$T_4=T^2-8$ and $T_8=T\\,T_4-8\\,T=T^3-16T$.",
+          "hint": "Use the recursion twice, with $p^{k-1}=8$."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is there exactly one chain to a sublattice $\\Lambda''$ of index $6$ with first step $2$ and second step $3$?",
+          "choices": [
+            "Because $6$ is even",
+            "Because $\\Lambda''=6\\Lambda$",
+            "Because $\\Lambda$ has only one sublattice of index $2$",
+            "Because $\\Lambda/\\Lambda''$ has exactly one subgroup of order $3$"
+          ],
+          "answer": 3,
+          "explain": "The lattice $\\Lambda'$ in the middle must have the index $3$ over $\\Lambda''$. So $\\Lambda'/\\Lambda''$ is a subgroup of order $3$ in a commutative group of order $6$, and there is exactly one.",
+          "hint": "Look at the finite group $\\Lambda/\\Lambda''$."
         }
       ]
     },
@@ -216,68 +227,70 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "For a normalized eigenform, the first coefficient $a_1$ is:",
+          "q": "$f=q+\\dots$ is a normalized eigenform. What is the eigenvalue of $T_5$?",
           "choices": [
-            "0",
-            "1",
-            "p"
+            "$5$",
+            "$a_5$",
+            "$1+5^{k-1}$ always",
+            "$a_5^2$"
           ],
           "answer": 1,
-          "explain": "Normalization sets $a_1=1$."
-        },
-        {
-          "type": "mcq",
-          "q": "Eigenforms are central because they provide:",
-          "choices": [
-            "Euler products with arithmetic coefficients",
-            "finite support q-series",
-            "only geometric intersection numbers"
-          ],
-          "answer": 0,
-          "explain": "Their coefficients satisfy multiplicative relations giving Euler factors."
+          "explain": "The coefficient of $q$ in $T_5f=\\lambda f$ is $a_5$ on the left and $\\lambda$ on the right. The value $1+5^{k-1}$ belongs to the Eisenstein series only."
         },
         {
           "type": "numeric",
-          "q": "If multiplicativity gives $a_{mn}=a_ma_n$ for $(m,n)=1$, and $a_2=3,a_3=-2$, compute $a_6$.",
-          "answer": -6,
-          "tol": 0.001,
-          "explain": "Coprime multiplicativity yields $a_6=a_2a_3=3(-2)=-6$."
+          "q": "For $\\Delta$ we have $\\tau(3)=252$ and $\\tau(5)=4830$. Compute $\\tau(15)$.",
+          "answer": 1217160,
+          "tol": 0.000001,
+          "explain": "$3$ and $5$ have no common divisor. So $\\tau(15)=252\\cdot4830=1217160$."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these forms of weight $12$ is an eigenform?",
+          "choices": [
+            "$E_4^3$",
+            "$5\\,\\Delta$",
+            "$E_{12}+\\Delta$",
+            "$E_6^2$"
+          ],
+          "answer": 1,
+          "explain": "A multiple of an eigenform is an eigenform. The eigenforms in $M_{12}$ are the multiples of $\\Delta$ and of $E_{12}$. The other three forms are mixtures of both kinds."
         }
       ],
       "hard": [
         {
+          "type": "numeric",
+          "q": "A normalized eigenform of weight $4$ has $a_2=1$. Compute $a_8$.",
+          "answer": -15,
+          "tol": 0.000001,
+          "explain": "$a_4=a_2^2-8=-7$ and $a_8=a_2a_4-8a_2=-7-8=-15$.",
+          "hint": "Use $a_{p^{r+1}}=a_pa_{p^r}-p^{k-1}a_{p^{r-1}}$ twice."
+        },
+        {
           "type": "mcq",
-          "q": "The local Euler factor at a good prime $p$ for a normalized eigenform $f$ with eigenvalue $a_p$ is $(1-a_p p^{-s}+p^{k-1-2s})^{-1}$. Which statement about this factor is correct?",
+          "q": "A normalized eigenform has a constant term $a_0\\ne0$ and weight $6$. What is $a_7$?",
           "choices": [
-            "It factors as $(1-\\alpha_p p^{-s})^{-1}(1-\\beta_p p^{-s})^{-1}$ where $\\alpha_p+\\beta_p=a_p$ and $\\alpha_p\\beta_p=p^{k-1}$",
-            "It equals $(1-p^{-s})^{-1}$ for all eigenforms",
-            "The denominator is always a linear polynomial in $p^{-s}$",
-            "It is only defined when $a_p=0$"
+            "$7^5$",
+            "It cannot be known",
+            "$1+7^6$",
+            "$1+7^5$"
+          ],
+          "answer": 3,
+          "explain": "The constant term of $T_7f$ is $(1+7^5)a_0$, and it is also $a_7a_0$.",
+          "hint": "Compare the constant terms of $T_7f$ and $a_7f$."
+        },
+        {
+          "type": "mcq",
+          "q": "The eigenvalues of $T_2$ on $S_{24}$ are $540\\pm12\\sqrt{144169}$. What follows for the two normalized eigenforms?",
+          "choices": [
+            "Their coefficients $a_2$ are irrational",
+            "They have only rational coefficients",
+            "They are equal",
+            "They are not cusp forms"
           ],
           "answer": 0,
-          "hint": "Multiplicativity of Fourier coefficients factorizes the Dirichlet series.",
-          "explain": "The quadratic $1-a_p X+p^{k-1}X^2$ factors over $\\mathbb{C}$ with roots $1/\\alpha_p,1/\\beta_p$ satisfying $\\alpha_p+\\beta_p=a_p$ and $\\alpha_p\\beta_p=p^{k-1}$ (Hecke eigenvalue relations)."
-        },
-        {
-          "type": "numeric",
-          "q": "For $\\Delta\\in S_{12}$, the Euler factor at $p=2$ is $(1+24\\cdot 2^{-s}+2^{11-2s})^{-1}$. At $s=11$ this becomes $(1+24\\cdot 2^{-11}+2^{-11})^{-1}$. Compute the numerator (i.e., $1+24\\cdot 2^{-11}+2^{-11}$) as a fraction with denominator $2048$.",
-          "answer": 2073,
-          "tol": 0.5,
-          "hint": "Substitute $s = 11$ so $p^{11-2s} = p^{-11}$.",
-          "explain": "$1+24/2048+1/2048 = (2048+24+1)/2048 = 2073/2048$, so the numerator is $2073$."
-        },
-        {
-          "type": "mcq",
-          "q": "Two distinct normalized eigenforms in $S_k(\\Gamma_0(N))$ have different systems of Hecke eigenvalues. Which principle guarantees this?",
-          "choices": [
-            "The Ramanujan conjecture",
-            "The strong multiplicity-one theorem: an eigenform is determined up to scalar by its $T_p$-eigenvalues for all but finitely many primes",
-            "The Weil conjectures applied to the associated $\\ell$-adic representation",
-            "Atkin–Lehner theory, which forces distinct eigenvalues at the level"
-          ],
-          "answer": 1,
-          "hint": "Strong multiplicity one pins the form down by its eigenvalues almost everywhere.",
-          "explain": "Strong multiplicity one (for $\\mathrm{GL}_1$ and $\\mathrm{GL}_2$) says if two newforms share $T_p$-eigenvalues for almost all $p$, they are identical. This ensures distinct eigenforms have distinct eigenvalue systems."
+          "explain": "$a_2$ is the eigenvalue of $T_2$. The number $144169$ is not a square, since $379^2=143641$ and $380^2=144400$.",
+          "hint": "What is the coefficient $a_2$ of a normalized eigenform?"
         }
       ]
     },
@@ -286,68 +299,80 @@
       "questions": [
         {
           "type": "mcq",
-          "q": "The Petersson inner product on $S_k$ integrates against which measure?",
+          "q": "What does it mean that $T_p$ is self-adjoint on $S_k$?",
           "choices": [
-            "$dx\\,dy$ on the fundamental domain $\\mathcal{F}$",
-            "$y^{k-2}\\,dx\\,dy$ on $\\mathcal{F}$",
-            "$y^{-k}\\,dx\\,dy$ on all of $\\mathcal{H}$"
+            "$T_pf=f$ for all $f$",
+            "$\\langle T_pf,T_pg\\rangle=\\langle f,g\\rangle$ for all $f$ and $g$",
+            "$\\langle T_pf,g\\rangle=\\langle f,T_pg\\rangle$ for all $f$ and $g$",
+            "$T_p$ is its own inverse"
           ],
-          "answer": 1,
-          "explain": "The weighting $y^{k-2}\\,dx\\,dy$ makes $f(\\tau)\\overline{g(\\tau)}\\,y^k \\cdot y^{-2}\\,dx\\,dy$ an $\\mathrm{SL}_2(\\mathbb{Z})$-invariant integrand on the hyperbolic quotient."
+          "answer": 2,
+          "explain": "This is the definition. Maps that keep the inner product are a different class."
         },
         {
           "type": "mcq",
-          "q": "Why does self-adjointness of the $T_p$ (for $p\\nmid N$) matter?",
+          "q": "$f$ and $g$ are normalized eigenforms in $S_k$ with $a_2\\ne b_2$. What is $\\langle f,g\\rangle$?",
           "choices": [
-            "It makes $T_p$ invertible on $S_k$",
-            "It guarantees real eigenvalues and, with commutativity, a joint orthonormal eigenbasis",
-            "It forces every modular form to be a cusp form"
+            "$1$",
+            "$a_2b_2$",
+            "$0$",
+            "It cannot be known"
           ],
-          "answer": 1,
-          "explain": "Self-adjoint + commuting operators are simultaneously diagonalizable with real eigenvalues — that is exactly the spectral theorem producing the eigenform basis."
+          "answer": 2,
+          "explain": "$a_2\\langle f,g\\rangle=\\langle T_2f,g\\rangle=\\langle f,T_2g\\rangle=b_2\\langle f,g\\rangle$, because $b_2$ is real. So $\\langle f,g\\rangle=0$."
         },
         {
-          "type": "numeric",
-          "q": "On $S_k(\\Gamma_0(N))$, the standard Hecke operator $T_p$ is self-adjoint for primes $p$ satisfying $\\gcd(p,N)=1$. For $N=15$, how many of the primes $p\\in\\{2,3,5,7,11\\}$ give a self-adjoint $T_p$?",
-          "answer": 3,
-          "tol": 0.001,
-          "explain": "Self-adjointness requires $p\\nmid 15$, so $p\\in\\{2,7,11\\}$ — three primes. At $p=3,5$ one gets Atkin–Lehner involutions instead."
+          "type": "mcq",
+          "q": "Why are the coefficients of a normalized eigenform in $S_k$ real?",
+          "choices": [
+            "They are eigenvalues of self-adjoint maps",
+            "Because all modular forms have real coefficients",
+            "Because $k$ is even",
+            "Because $q$ is real"
+          ],
+          "answer": 0,
+          "explain": "$a_n$ is the eigenvalue of $T_n$, and eigenvalues of self-adjoint maps are real. The form $i\\,\\Delta$ shows that not all modular forms have real coefficients."
         }
       ],
       "hard": [
         {
           "type": "mcq",
-          "q": "The Petersson inner product $\\langle f,g\\rangle=\\int_{\\mathcal{F}} f(\\tau)\\overline{g(\\tau)}y^k\\,d\\mu$ is well-defined on $S_k$ but NOT on the full space $M_k$. Why?",
+          "q": "Why do we need that the operators commute in order to get a common basis of eigenvectors?",
           "choices": [
-            "The integral diverges for Eisenstein series because they do not decay at the cusp",
-            "Holomorphic functions cannot be integrated against their conjugate",
-            "The fundamental domain $\\mathcal{F}$ is compact so the integral is always zero",
-            "The measure $y^{k-2}\\,dx\\,dy$ is only $\\mathrm{SL}_2(\\mathbb{Z})$-invariant when $k<2$"
+            "Without it, no single operator has a basis of eigenvectors",
+            "Then all operators are equal",
+            "Then all eigenvalues are positive",
+            "Then each operator maps the eigenspaces of the others to themselves"
           ],
-          "answer": 0,
-          "hint": "The volume form $y^k d\\mu$ ensures $SL_2(\\mathbb{Z})$-invariance on the fundamental domain.",
-          "explain": "Cusp forms decay exponentially at $\\infty$, making the integral convergent. Eisenstein series have polynomial growth at cusps, causing the Petersson integral to diverge. This is why self-adjointness is stated for $T_p$ on $S_k$, not on $M_k$."
+          "answer": 3,
+          "explain": "If $T_2f=\\lambda f$, then $T_2(T_3f)=\\lambda T_3f$. So we can look for eigenvectors of $T_3$ inside an eigenspace of $T_2$.",
+          "hint": "Apply $T_2$ to $T_3f$ for an eigenvector $f$ of $T_2$."
         },
         {
           "type": "mcq",
-          "q": "Self-adjointness of $T_p$ (for $p\\nmid N$) combined with commutativity of the Hecke algebra implies, via the spectral theorem, that $S_k(\\Gamma_0(N))$ has an orthonormal basis of eigenforms. Which would be a correct counterexample if $T_p$ were NOT self-adjoint?",
+          "q": "$\\Lambda'\\subset\\Lambda$ has the index $p$. Which statement shows the symmetry behind the theorem?",
           "choices": [
-            "The eigenvalues could be non-real, so $a_p\\notin\\mathbb{R}$ for some eigenform, contradicting known rationality results",
-            "The space $S_k$ could become infinite-dimensional",
-            "The Euler product would diverge for $\\mathrm{Re}(s)<1$",
-            "The Ramanujan bound $|a_p|\\le 2p^{(k-1)/2}$ would be violated"
+            "$\\Lambda\\subset\\Lambda'$ has the index $p$",
+            "$p\\Lambda\\subset\\Lambda'$ has the index $p$",
+            "$p\\Lambda'\\subset\\Lambda$ has the index $p$",
+            "$\\Lambda'=p\\Lambda$"
           ],
-          "answer": 0,
-          "hint": "Spectral theorem on a commuting family of self-adjoint operators gives an orthogonal basis.",
-          "explain": "Non-self-adjoint operators can have complex eigenvalues. Since $a_p\\in\\mathbb{R}$ for eigenforms of $\\mathrm{SL}_2(\\mathbb{Z})$ is a theorem, failure of self-adjointness would contradict this — it is a key ingredient in proving real eigenvalues."
+          "answer": 1,
+          "explain": "$p\\Lambda$ has the index $p^2$ in $\\Lambda$, so it has the index $p$ in $\\Lambda'$. Up to the factor $p$, the lattice $\\Lambda$ is a sublattice of index $p$ of $\\Lambda'$.",
+          "hint": "What is the index of $p\\Lambda$ in $\\Lambda$?"
         },
         {
-          "type": "numeric",
-          "q": "The adjoint of $T_p$ with respect to the Petersson inner product satisfies $T_p^* = \\langle p\\rangle^{-1}T_p$ where $\\langle p\\rangle$ is the diamond operator. For $\\Gamma_0(N)$ with $\\gcd(p,N)=1$, the diamond operator $\\langle p\\rangle$ acts on $S_k$ as multiplication by what integer (using that it acts trivially on $S_k(\\Gamma_0(N))$ since there is no nebentypus)?",
+          "type": "mcq",
+          "q": "$S_k$ has the dimension $2$, and $f_1,f_2$ are its normalized eigenforms. Which $f$ is an eigenform?",
+          "choices": [
+            "$f_1+f_2$",
+            "$-3f_2$",
+            "$2f_1+f_2$",
+            "$f_1-f_2$"
+          ],
           "answer": 1,
-          "tol": 0.001,
-          "hint": "Newforms have trivial character at good primes, simplifying the adjoint.",
-          "explain": "On $S_k(\\Gamma_0(N))$ (trivial nebentypus), the diamond operator $\\langle p\\rangle$ acts as the identity ($\\times 1$), so $T_p^*=T_p$, confirming self-adjointness."
+          "explain": "For some $n$ the two eigenvalues are different. A sum with both parts is not an eigenvector of this $T_n$. The multiples of $f_1$ and $f_2$ are the only eigenforms.",
+          "hint": "Apply an operator $T_n$ with two different eigenvalues."
         }
       ]
     }

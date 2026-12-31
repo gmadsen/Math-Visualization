@@ -53,8 +53,8 @@ export const risk = (t, l) => ({ bias: (t * l / (1 + l)) ** 2, noise: 1 / (1 + l
 /** @type {Record<Mode, import('./chart-scene.mjs').ChartSpec[]>} */
 export const CHARTS = {
   line: [{ x: [-0.4, 4.4], y: [-1, 6], title: 'x across, y up', every: { x: 1, y: 1 } }],
-  lever: [{ x: [0, 12.6], y: [-0.6, 7.4], title: 'x across, y up', every: { x: 2, y: 2 } }],
-  groups: [{ x: [0, 4], y: [0, 10.6], title: 'three groups, value up', every: { x: 5, y: 2 } }],
+  lever: [{ x: [-0.6, 12.6], y: [-0.6, 7.4], title: 'x across, y up', every: { x: 2, y: 2 } }],
+  groups: [{ x: [0.05, 4], y: [0, 10.6], title: 'three groups, value up', every: { x: 5, y: 2 } }],
   shrink: [{ x: [0, 5], y: [0, 3.7], title: 'penalty λ across, error up', every: { x: 1, y: 1 } }],
 };
 /** The size the build draws each mode at. @returns {[number, number]} */
@@ -78,9 +78,9 @@ export const SLIDERS = {
 /** @param {Mode} _mode @returns {State} */
 export const opening = (_mode) => ({ a: 1.5, b: 0, u: 6, z: 3.5, m: 0.5, w: 1, t: 1, l: 0 });
 // No point of these charts is the reader's to move.
-/** @param {Mode} _mode @param {State} s */ export const moved = (_mode, s) => s;
-/** @param {Mode} _mode @param {State} s */ export const nudged = (_mode, s) => s;
-/** @returns {V} */ export const pointAt = () => [0, 0];
+/** @param {Mode} _mode @param {State} s @param {string} _id @param {V} _z */ export const moved = (_mode, s, _id, _z) => s;
+/** @param {Mode} _mode @param {State} s @param {string} _id @param {number} _dx @param {number} _dy */ export const nudged = (_mode, s, _id, _dx, _dy) => s;
+/** @param {Mode} _mode @param {any} _sc @param {V} _at @returns {V} */ export const pointAt = (_mode, _sc, _at) => [0, 0];
 export const describe = () => '';
 
 const num = (/** @type {number} */ v, d = 2) => { const t = v.toFixed(d); return +t === 0 ? (0).toFixed(d) : t; };
@@ -211,7 +211,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     key('n-old', 'without pink', 'blue', 0.5, 6.95, DASH); key('n-new', 'with pink', 'yellow', 6.6, 6.95);
     FIVE.forEach((p, i) => mark(`p${i}`, '', 'blue', 0, [p])); mark('sixth', '', 'pink', 0, [[s.u, s.z]]);
   } else if (mode === 'groups') {
-    curve('mean', 0, [[0, 5], [4, 5]], 'stroke:var(--mute);stroke-width:1.4;stroke-dasharray:4 4');
+    curve('mean', 0, [[0.05, 5], [4, 5]], 'stroke:var(--mute);stroke-width:1.4;stroke-dasharray:4 4');
     groups(s).forEach((g, k) => {
       const hue = ['blue', 'green', 'violet'][k];
       curve(`m${k}`, 0, [[k + 0.6, 5 + (k - 1) * s.m], [k + 1.4, 5 + (k - 1) * s.m]], `stroke:var(--${hue});stroke-width:3`);

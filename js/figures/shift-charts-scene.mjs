@@ -250,7 +250,7 @@ export function scene(mode, s, w, h, { measure } = {}) {
     loops('frame', [[[0, 0], [WIDE, 0], [WIDE, DEEP], [0, DEEP]]], 'stroke:var(--line);stroke-width:1.5'); loops('first', blocks.filter((z) => z[0][1] === DEEP), 'stroke:none;fill:var(--yellow)'); loops('cells', blocks.filter((z) => z[0][1] < DEEP), 'stroke:none;fill:var(--blue)');
   }
   const out = fig.finish(), size = measure ?? ((/** @type {string} */ t) => /** @type {[number, number]} */ ([8 * t.length, 17]));
-  if (mode === 'graph') for (const [id, text, x] of /** @type {const} */ ([['n-1', '1', -1.4], ['n-2', '2', 1.4]])) { const [cx, cy] = px(0, [x, 0]), [a, b] = size(text, 14); out.labels.push({ id, text, color: 'yellow', cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b } }); }
+  if (mode === 'graph') for (const [id, text, x] of /** @type {const} */ ([['n-1', '1', -1.4], ['n-2', '2', 1.4]])) { const [cx, cy] = px(0, [x, 0]), [a, b] = size(text, 14); out.labels.push({ id, text, color: 'yellow', cx, cy, box: { x: cx - a / 2, y: cy - b / 2, w: a, h: b }, ok: true }); }
   if (mode !== 'code') for (const c of out.charts) { c.spines = []; c.ticks = []; c.tickLabels = []; } // pictures, not plots: no axes
   return out;
 }

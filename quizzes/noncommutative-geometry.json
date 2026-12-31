@@ -8,9 +8,9 @@
           "type": "mcq",
           "q": "What corresponds to a point of $X$ in the algebra $C(X)$?",
           "choices": [
-            "an element $f$ with $f^2=f$",
+            "an element $f$ of the algebra with $f^2=f$ and $f\\ne0$",
             "a map to $\\mathbb C$ that respects sums, products and the unit",
-            "an invertible element"
+            "an element of the algebra that has an inverse"
           ],
           "answer": 1,
           "explain": "It is the evaluation $f\\mapsto f(x)$.",
@@ -21,7 +21,7 @@
           "q": "How many maps $M_2(\\mathbb C)\\to\\mathbb C$ respect sums, products and the unit?",
           "answer": 0,
           "tol": 1e-06,
-          "explain": "The kernel would be an ideal, and $M_2(\\mathbb C)$ has none except $0$ and itself. A map with the kernel $0$ is impossible, because the dimension is $4$. So this algebra has no points in this sense.",
+          "explain": "The kernel would be an ideal, and $M_2(\\mathbb C)$ has none except $0$ and itself. A map with the kernel $0$ is impossible too: $\\mathbb C$ is commutative, but $M_2(\\mathbb C)$ is not. So this algebra has no points in this sense.",
           "hint": "What would the kernel be?"
         },
         {
@@ -54,8 +54,8 @@
           "q": "Why are there no interesting continuous functions on the space of orbits of an irrational rotation?",
           "choices": [
             "Each orbit is dense, so a continuous function that is constant on it is constant.",
-            "There are too few orbits.",
-            "The orbits are not disjoint."
+            "There are only finitely many orbits, so the quotient is too small.",
+            "Two orbits can cross, so the quotient does not exist as a set."
           ],
           "answer": 0,
           "explain": "There are infinitely many orbits, but each one comes near to every point.",
@@ -176,8 +176,8 @@
           "type": "mcq",
           "q": "Why does the Hall conductance not change if the material changes a little?",
           "choices": [
-            "The trace of a projection is always an integer.",
-            "Impurities do not influence electrons.",
+            "The trace of a projection in any algebra of operators is an integer.",
+            "Impurities have no influence on the electrons in a magnetic field.",
             "It depends only on the class of a projection in K-theory, and it is an integer."
           ],
           "answer": 2,
@@ -280,8 +280,8 @@
           "q": "What is $C_r^*(\\mathbb Z)$?",
           "choices": [
             "the continuous functions on the circle",
-            "the integers",
-            "the bounded sequences"
+            "the integers with their sum",
+            "the bounded sequences of numbers"
           ],
           "answer": 0,
           "explain": "Fourier series turn the shift by $1$ into the function $z$.",

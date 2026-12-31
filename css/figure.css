@@ -70,7 +70,9 @@
    without WebGL (data-stage="none"), show the flat view alone. */
 .mv-pair { display: flex; gap: .75rem; justify-content: center; align-items: center; margin: 0 auto .4rem; }
 .mv-pair .mv-board { flex: 1 1 0; margin: 0; }
-.widget:is([data-figure="mobius-sphere"], [data-figure="mobius-sky"]) .mv-board { max-width: 400px; aspect-ratio: 400 / 320; min-height: 0; }
+.widget:is([data-figure="mobius-sphere"], [data-figure="mobius-sky"], [data-figure="holonomy-sphere"]) .mv-board { max-width: 400px; aspect-ratio: 400 / 320; min-height: 0; }
+.widget[data-figure="holonomy-sphere"][data-figure-state="live"] .mv-board { cursor: default !important; touch-action: pan-y !important; }
+.widget[data-figure="holonomy-sphere"] .mv-teach { flex: 1 1 100%; min-width: 0; }
 .mv-stage { position: relative; flex: 1 1 0; max-width: 400px; aspect-ratio: 400 / 320; overflow: hidden; }
 .mv-board + .mv-stage { max-width: 340px; aspect-ratio: 1; margin: 0 auto .4rem; }
 .mv-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; border-radius: 6px; }
@@ -87,7 +89,7 @@
   .widget[data-figure^="mobius-"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 208; }
   .widget:is([data-figure="mobius-order"], [data-figure="mobius-torus"], [data-figure="mobius-period"], [data-figure="mobius-weight"])[data-figure-state="live"] .mv-board { aspect-ratio: 100 / 150; }
   .widget[data-figure="mobius-modular"][data-figure-state="live"] .mv-board { aspect-ratio: 100 / 128; }
-  .widget:is([data-figure="mobius-sphere"], [data-figure="mobius-sky"])[data-figure-state="live"] .mv-board { aspect-ratio: 400 / 320; }
+  .widget:is([data-figure="mobius-sphere"], [data-figure="mobius-sky"], [data-figure="holonomy-sphere"])[data-figure-state="live"] .mv-board { aspect-ratio: 400 / 320; }
 }
 
 /* The coordinate grid and its image under a linear map: the lines parallel
@@ -117,6 +119,10 @@
 .mv-slider label { white-space: nowrap; }
 .mv-slider input[type="range"] { flex: 1; min-width: 0; }
 .mv-slider > span { min-width: 2.2em; }
+@media (max-width: 700px) {
+  .mv-slider { flex-wrap: wrap; row-gap: 0; }
+  .mv-slider input[type="range"] { min-width: 9rem; }
+}
 .widget[data-figure="feedback-loop"] .mv-teach { flex: 1 1 100%; min-width: 0; }
 @media (max-width: 560px) {
   .widget[data-figure="feedback-loop"][data-figure-state="live"]:not([data-mode="plan"], [data-mode="reach"]) .mv-board { aspect-ratio: 100 / 208; }

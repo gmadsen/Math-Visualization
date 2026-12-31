@@ -67,3 +67,16 @@ test('no line runs through a name in a key', () => {
     for (const x of sc.strokes) if (!x.id.startsWith('k-')) { const ps = [...x.d.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)].map((m) => [+m[1], +m[2]]); for (let i = 1; i < ps.length; i++) for (const l of keys) assert.ok(!hits(ps[i - 1], ps[i], l.box), `${mode} ${x.id} through ${l.id} at ${w}`); }
   }
 });
+
+test('arrows in the smallest loops leave room in the middle, and a stronger field gives a longer arrow', () => {
+  for (const s of states('loop')) {
+    const [w, h] = sizeOf(), sc = scene('loop', s, w, h), px = (id) => [...sc.strokes.find((x) => x.id === id).d.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+    const loop = px('loop'), mid = [(loop[0][0] + loop[60][0]) / 2, loop[0][1]], R = (loop[0][0] - loop[60][0]) / 2, list = [], n = s.r < 1 ? 8 : 14;
+    for (let i = 0; i < n; i++) {
+      const [p, q] = px(`e${i}`), a = (2 * Math.PI * (i + 0.5)) / n;
+      assert.ok(Math.hypot(q[0] - mid[0], q[1] - mid[1]) > 0.35 * R, `${s.c} ${s.r} ${i}`);
+      list.push([Math.hypot(...wireField([s.c + s.r * Math.cos(a), s.r * Math.sin(a)])), Math.hypot(p[0] - q[0], p[1] - q[1])]);
+    }
+    list.sort((x, y) => x[0] - y[0]); for (let i = 1; i < n; i++) assert.ok(list[i][1] > list[i - 1][1] - 0.3);
+  }
+});

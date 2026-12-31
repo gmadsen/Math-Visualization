@@ -41,7 +41,7 @@ at brand-new progress alongside genuine entry points like
 | discrete-geometry | `dg-lines` | The Sylvester–Gallai theorem |
 | discrete-geometry | `dg-tilings` | Aperiodic tilings |
 | feedback-control | `fb-feedback-loop` | Open loop and closed loop |
-| game-theory | `gt-normal-form` | Normal-form games & dominance |
+| game-theory | `gt-normal-form` | Games and dominated choices |
 | tropical-geometry | `trop-semiring` | The tropical semiring |
 
 ## THIN-NEW — new-arc concepts with intra-topic-only prereqs (13)
