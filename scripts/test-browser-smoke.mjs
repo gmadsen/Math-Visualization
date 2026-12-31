@@ -122,7 +122,9 @@ const PAGES = [
       // faded worked example: step 3 is withheld until its question is answered.
       { widget: 'w-proof', click: '.ps-chip >> nth=1' },
       { widget: 'w-proof', click: '.ps-chip >> nth=2', verify: proofStep(false) },
-      { widget: 'w-proof', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true) },
+      // answered by keyboard: focus moves to the feedback, Tab reaches "next step"
+      // and Space takes it, leaving focus on step 4's title.
+      { widget: 'w-proof', keys: '.ps-ask .mv-choice >> nth=1', press: ['Enter', 'Tab', 'Space'], verify: async (w) => { await proofStep(true)(w); await focusOn('.ps-step-title')(w); const at = await w.locator('.ps-counter').textContent(); assert(at.startsWith('4 '), `the proof is at ${at}, not step 4`); } },
     ],
     outcomes: ['goal w-cat#1 met', 'prediction w-pb correct', 'prediction w-proof#3 correct'],
     quiz: 'categories-morphisms',
@@ -604,6 +606,191 @@ const PAGES = [
     quiz: 'presheaf-sheaf-axioms',
   },
   {
+    // Moduli spaces, on the teaching patterns.
+    page: 'moduli-spaces.html',
+    interact: [
+      { widget: 'w-ms-cross', drag: '#w-ms-cross-board [data-key="d"]', by: [-42, 0] },
+      { widget: 'w-ms-weights', drag: '#w-ms-weights-board [data-key="z"]', by: [27, 27] },
+      { widget: 'w-ms-map', range: '#ma-t' },
+      { widget: 'w-ms-glue', click: '#gl-s [data-v="r"]' },
+      { widget: 'w-ms-six', drag: '#w-ms-six-board [data-key="z"]', by: [-22, 0] },
+      { widget: 'w-ms-parts', click: '#pa-m [data-v="3"]' },
+    ],
+    quiz: 'fine-vs-coarse-moduli',
+  },
+  {
+    // Intersection theory, on the teaching patterns.
+    page: 'intersection-theory-chow.html',
+    interact: [
+      { widget: 'w-ch-level', drag: '#w-ch-level-board [data-key="t"]', by: [0, 40] },
+      { widget: 'w-ch-remove', range: '#re-e' },
+      { widget: 'w-ch-proper', drag: '#w-ch-proper-board [data-key="A"]', by: [38, 38] },
+      { widget: 'w-ch-quadric', range: '#qu-a' },
+      { widget: 'w-ch-blowup', range: '#bl-m' },
+      { widget: 'w-ch-bundle', range: '#bu-a' },
+      { widget: 'w-ch-euler', range: '#eu-d' },
+    ],
+    quiz: 'cycles-and-equivalence',
+  },
+  {
+    // Étale cohomology. Plane figures of js/figures/etale-planes.mjs: points to drag, tapped cells, sliders, buttons.
+    page: 'etale-cohomology.html',
+    interact: [
+      { widget: 'w-et-cover', drag: '#w-et-cover-board [data-key="t"]', by: [-60, 0] },
+      { widget: 'w-et-roots', click: '#ro-p [data-v="7"]' },
+      { widget: 'w-et-circle', click: '#ci-m [data-v="-1"]' },
+      { widget: 'w-et-counts', drag: '#w-et-counts-board [data-key="α"]', by: [-70, 0] },
+      { widget: 'w-et-surface', click: '#w-et-surface-board [data-key="minus"]' },
+      { widget: 'w-et-torsion', click: '#to-o [data-v="false"]' },
+    ],
+    quiz: 'etale-morphism',
+  },
+  {
+    // Information theory, on the teaching patterns.
+    page: 'information-theory.html',
+    interact: [
+      { widget: 'w-it-lengths', click: '#w-it-lengths-board [data-key="A"]' },
+      { widget: 'w-it-simplex', drag: '#w-it-simplex-board [data-key="q"]', by: [40, 0] },
+      { widget: 'w-it-merge', click: '#w-it-merge-board [data-key="n3"]' },
+      { widget: 'w-it-repeat', click: '#re-n [data-v="5"]' },
+      { widget: 'w-it-distortion', drag: '#w-it-distortion-board [data-key="z"]', by: [-40, 0] },
+      { widget: 'w-it-typical', click: '#ty-n [data-v="200"]' },
+      { widget: 'w-it-fisher', click: '#fi-n [data-v="100"]' },
+    ],
+    quiz: 'it-shannon-entropy',
+  },
+  {
+    // The projective plane, on the teaching patterns.
+    page: 'projective-plane.html',
+    interact: [
+      { widget: 'w-pp-charts', click: '#cx-c [data-v="X"]' },
+      { widget: 'w-pp-seven', click: '#w-pp-seven-board [data-key="p3"]' },
+      { widget: 'w-pp-infinity', click: '#in-c [data-v="parabola"]' },
+      { widget: 'w-pp-conic', range: '#cn-c' },
+      { widget: 'w-pp-polar', drag: '#w-pp-polar-board [data-key="P"]', by: [-47, 47] },
+      { widget: 'w-pp-ratio', range: '#cr-s' },
+    ],
+    quiz: 'projective-points-lines',
+  },
+  {
+    // The upper half-plane, on the teaching patterns.
+    page: 'upper-half-plane-hyperbolic.html',
+    interact: [
+      { widget: 'w-uhp-parallel', range: '#pa-c' },
+      { widget: 'w-uhp-ruler', range: '#ru-h' },
+      { widget: 'w-uhp-inversion', drag: '#w-uhp-inversion-board [data-key="P"]', by: [40, 0] },
+      { widget: 'w-uhp-types', range: '#ty-t' },
+      { widget: 'w-uhp-triangle', drag: '#w-uhp-triangle-board [data-key="A"]', by: [-40, 0] },
+      { widget: 'w-uhp-tile', click: '#ti-m [data-v="S"]' },
+      { widget: 'w-uhp-tile', click: '#ti-m [data-v="R"]' },
+    ],
+    quiz: 'upper-half-plane-model',
+  },
+  {
+    // Symplectic manifolds, on the teaching patterns.
+    page: 'symplectic-manifolds.html',
+    interact: [
+      { widget: 'w-sy-area', drag: '#w-sy-area-board [data-key="v"]', by: [-40, 0] },
+      { widget: 'w-sy-fourmap', range: '#fm-b' },
+      { widget: 'w-sy-band', drag: '#w-sy-band-board [data-key="a"]', by: [0, -25] },
+      { widget: 'w-sy-flow', click: '#fl-h [data-v="hill"]' },
+      { widget: 'w-sy-blob', range: '#bl-t' },
+      { widget: 'w-sy-bracket', drag: '#w-sy-bracket-board [data-key="z"]', by: [-40, 0] },
+      { widget: 'w-sy-noether', click: '#no-f [data-v="narrow"]' },
+      { widget: 'w-sy-graph', range: '#gr-b' },
+      { widget: 'w-sy-shadow', range: '#sh-s' },
+      { widget: 'w-sy-section', range: '#se-b' },
+    ],
+    quiz: 'sm-symplectic-form',
+  },
+  {
+    // Algebraic curves of higher genus, on the teaching patterns.
+    page: 'algebraic-curves-higher-genus.html',
+    interact: [
+      { widget: 'w-ac-roots', drag: '#w-ac-roots-board [data-key="a"]', by: [30, 0] },
+      { widget: 'w-ac-triangle', range: '#tr-d' },
+      { widget: 'w-ac-divisor', range: '#di-m' },
+      { widget: 'w-ac-poles', range: '#po-n' },
+      { widget: 'w-ac-ladder', drag: '#w-ac-ladder-board [data-key="D"]', by: [34, -34] },
+      { widget: 'w-ac-quartic', click: '#qu-w [data-v="slope"]' },
+      { widget: 'w-ac-infinity', range: '#in-n' },
+      { widget: 'w-ac-forms', drag: '#w-ac-forms-board [data-key="r"]', by: [36, 0] },
+      { widget: 'w-ac-pinch', click: '#w-ac-pinch-board [data-key="c1"]' },
+    ],
+    quiz: 'smooth-projective-curve',
+  },
+  {
+    // Morphisms and fiber products, on the teaching patterns.
+    page: 'morphisms-fiber-products.html',
+    interact: [
+      { widget: 'w-mo-back', range: '#ba-m' },
+      { widget: 'w-mo-closed', range: '#cl-a' },
+      { widget: 'w-mo-pairs', click: '#w-mo-pairs-board [data-key="x0"]' },
+      { widget: 'w-mo-product', range: '#pr-c' },
+      { widget: 'w-mo-fiber', click: '#fi-k [data-v="double"]' },
+      { widget: 'w-mo-family', drag: '#w-mo-family-board [data-key="z"]', by: [34, 0] },
+      { widget: 'w-mo-arc', click: '#ar-k [data-v="two"]' },
+    ],
+    quiz: 'scheme-morphisms',
+  },
+  {
+    // Sobolev spaces and distributions, on the teaching patterns.
+    page: 'sobolev-spaces-distributions.html',
+    interact: [
+      { widget: 'w-so-pair', click: '#pa-k [data-v="point"]' },
+      { widget: 'w-so-weak', click: '#we-k [data-v="step"]' },
+      { widget: 'w-so-power', range: '#po-a' },
+      { widget: 'w-so-embed', drag: '#w-so-embed-board [data-key="t"]', by: [-34, 0] },
+      { widget: 'w-so-trace', drag: '#w-so-trace-board [data-key="v0"]', by: [0, 60] },
+      { widget: 'w-so-charge', range: '#ch-r' },
+      { widget: 'w-so-energy', click: '#en-k [data-v="point"]' },
+    ],
+    quiz: 'test-functions-distributions',
+  },
+  {
+    // Frobenius and reciprocity, on the teaching patterns.
+    page: 'frobenius-and-reciprocity.html',
+    interact: [
+      { widget: 'w-fr-factor', click: '#fa-k [data-v="five"]' },
+      { widget: 'w-fr-above', range: '#ab-p' },
+      { widget: 'w-fr-orbit', click: '#w-fr-orbit-board [data-key="g5"]' },
+      { widget: 'w-fr-move', click: '#mo-s [data-v="r"]' },
+      { widget: 'w-fr-count', range: '#co-n' },
+      { widget: 'w-fr-wheel', range: '#wh-m' },
+      { widget: 'w-fr-form', drag: '#w-fr-form-board [data-key="z"]', by: [24, -24] },
+    ],
+    quiz: 'frobenius-element',
+  },
+  {
+    // Lie algebras, on the teaching patterns.
+    page: 'lie-algebras.html',
+    interact: [
+      { widget: 'w-la-loop', drag: '#w-la-loop-board [data-key="p"]', by: [-40, 40] },
+      { widget: 'w-la-adjoint', range: '#ad-a' },
+      { widget: 'w-la-series', click: '#w-la-series-board [data-key="n2"]' },
+      { widget: 'w-la-roots', click: '#w-la-roots-board [data-key="h1_1_m2"]' },
+      { widget: 'w-la-weights', click: '#w-la-weights-board [data-key="w4"]' },
+      { widget: 'w-la-pair', click: '#pr-k [data-v="g"]' },
+      { widget: 'w-la-arms', range: '#ar-q' },
+    ],
+    quiz: 'la-axioms',
+  },
+  {
+    // Harmonic analysis, on the teaching patterns.
+    page: 'harmonic-analysis-fourier.html',
+    interact: [
+      { widget: 'w-ha-series', range: '#se-m' },
+      { widget: 'w-ha-transform', drag: '#w-ha-transform-board [data-key="s"]', by: [42, 0] },
+      { widget: 'w-ha-convolution', drag: '#w-ha-convolution-board [data-key="x"]', by: [32, 0] },
+      { widget: 'w-ha-decay', range: '#de-k' },
+      { widget: 'w-ha-spread', click: '#sp-k [data-v="wave"]' },
+      { widget: 'w-ha-poisson', range: '#po-t' },
+      { widget: 'w-ha-heat', range: '#he-t' },
+      { widget: 'w-ha-characters', range: '#ch-k' },
+    ],
+    quiz: 'fourier-series-circle',
+  },
+  {
     // Algebraic de Rham cohomology. Plane figures of js/figures/derham-planes.mjs: points to drag, tapped cells, buttons.
     page: 'algebraic-de-rham-cohomology.html',
     interact: [
@@ -616,6 +803,113 @@ const PAGES = [
       { widget: 'w-dr-reduce', click: '#re-d [data-v="1"]' },
     ],
     quiz: 'de-rham-complex',
+  },
+  {
+    // Stochastic calculus. Plane figures of js/figures/stochastic-planes.mjs.
+    page: 'stochastic-calculus.html',
+    interact: [
+      { widget: 'w-sc-stakes', click: '#w-sc-stakes-board [data-key="h0"]' },
+      { widget: 'w-sc-rough', click: '#ro-f [data-v="smooth"]' },
+      { widget: 'w-sc-sums', click: '#su-w [data-v="0.5"]' },
+      { widget: 'w-sc-bend', drag: '#w-sc-bend-board [data-key="x"]', by: [-50, 0] },
+      { widget: 'w-sc-growth', range: '#gr-s' },
+      { widget: 'w-sc-pull', drag: '#w-sc-pull-board [data-key="x"]', by: [0, 40] },
+      { widget: 'w-sc-tilt', range: '#ti-t' },
+      { widget: 'w-sc-reward', drag: '#w-sc-reward-board [data-key="x"]', by: [-60, 0] },
+      { widget: 'w-sc-copy', drag: '#w-sc-copy-board [data-key="lo"]', by: [0, 40] },
+      { widget: 'w-sc-call', click: '#ca-t [data-v="1"]' },
+    ],
+    quiz: 'sc-ito-integral',
+  },
+  {
+    // Statistical learning theory. Plane figures of js/figures/learning-planes.mjs.
+    page: 'statistical-learning-theory.html',
+    interact: [
+      { widget: 'w-sl-gap', drag: '#w-sl-gap-board [data-key="a"]', by: [40, 0] },
+      { widget: 'w-sl-luck', click: '#lu-k [data-v="1000"]' },
+      { widget: 'w-sl-split', drag: '#w-sl-split-board [data-key="d"]', by: [0, 50] },
+      { widget: 'w-sl-grow', click: '#gr-k [data-v="half"]' },
+      { widget: 'w-sl-band', drag: '#w-sl-band-board [data-key="e"]', by: [0, -40] },
+      { widget: 'w-sl-noise', click: '#w-sl-noise-board [data-key="s2"]' },
+      { widget: 'w-sl-wiggle', click: '#wi-go [data-v="new"]' },
+      { widget: 'w-sl-shrink', drag: '#w-sl-shrink-board [data-key="z"]', by: [-40, 0] },
+    ],
+    quiz: 'slt-erm',
+  },
+  {
+    // Mathematical statistics. Plane figures of js/figures/statistics-planes.mjs.
+    page: 'mathematical-statistics.html',
+    interact: [
+      { widget: 'w-ms-aim', drag: '#w-ms-aim-board [data-key="t"]', by: [-60, 0] },
+      { widget: 'w-ms-fit', drag: '#w-ms-fit-board [data-key="m"]', by: [40, 0] },
+      { widget: 'w-ms-curve', click: '#cu-n [data-v="160"]' },
+      { widget: 'w-ms-floor', click: '#fl-k [data-v="peak"]' },
+      { widget: 'w-ms-choose', click: '#w-ms-choose-board [data-key="o5"]' },
+      { widget: 'w-ms-test', drag: '#w-ms-test-board [data-key="c"]', by: [40, 0] },
+      { widget: 'w-ms-cover', click: '#co-go [data-v="new"]' },
+      { widget: 'w-ms-agree', click: '#ag-go [data-v="t10"]' },
+      { widget: 'w-ms-delta', drag: '#w-ms-delta-board [data-key="p"]', by: [40, 0] },
+    ],
+    quiz: 'ms-estimators',
+  },
+  {
+    // Random walks. Plane figures of js/figures/walk-planes.mjs.
+    page: 'random-walks-and-mixing.html',
+    interact: [
+      { widget: 'w-rw-spread', click: '#sp-go [data-v="step"]' },
+      { widget: 'w-rw-balance', click: '#w-rw-balance-board [data-key="w2"]' },
+      { widget: 'w-rw-tell', click: '#w-rw-tell-board [data-key="n0"]' },
+      { widget: 'w-rw-lazy', range: '#la-p' },
+      { widget: 'w-rw-modes', click: '#mo-go [data-v="step"]' },
+      { widget: 'w-rw-bridge', click: '#w-rw-bridge-board [data-key="e13"]' },
+      { widget: 'w-rw-meet', click: '#me-r [data-v="turns"]' },
+      { widget: 'w-rw-cards', click: '#w-rw-cards-board [data-key="l4"]' },
+      { widget: 'w-rw-accept', range: '#ac-r' },
+    ],
+    quiz: 'rw-markov-chains',
+  },
+  {
+    // Large deviations. Plane figures of js/figures/rare-planes.mjs.
+    page: 'large-deviations.html',
+    interact: [
+      { widget: 'w-ld-tail', click: '#ta-x [data-v="0.8"]' },
+      { widget: 'w-ld-touch', drag: '#w-ld-touch-board [data-key="t"]', by: [40, 0] },
+      { widget: 'w-ld-shapes', drag: '#w-ld-shapes-board [data-key="x"]', by: [40, 0] },
+      { widget: 'w-ld-triangle', drag: '#w-ld-triangle-board [data-key="v"]', by: [-20, -40] },
+      { widget: 'w-ld-sticky', drag: '#w-ld-sticky-board [data-key="x"]', by: [-40, 0] },
+      { widget: 'w-ld-path', drag: '#w-ld-path-board [data-key="b"]', by: [0, -40] },
+      { widget: 'w-ld-escape', click: '#es-go [data-v="new"]' },
+    ],
+    quiz: 'ld-cramer-theorem',
+  },
+  {
+    // High-dimensional geometry. Plane figures of js/figures/highdim-planes.mjs.
+    page: 'high-dimensional-geometry.html',
+    interact: [
+      { widget: 'w-hd-corner', range: '#co-n' },
+      { widget: 'w-hd-shell', drag: '#w-hd-shell-board [data-key="r"]', by: [30, 0] },
+      { widget: 'w-hd-strip', drag: '#w-hd-strip-board [data-key="t"]', by: [-20, 0] },
+      { widget: 'w-hd-slice', click: '#sl-n [data-v="100"]' },
+      { widget: 'w-hd-squash', click: '#sq-n [data-v="30"]' },
+      { widget: 'w-hd-steady', click: '#sd-f [data-v="length"]' },
+      { widget: 'w-hd-grow', drag: '#w-hd-grow-board [data-key="t"]', by: [20, 0] },
+      { widget: 'w-hd-nearest', click: '#ne-n [data-v="100"]' },
+    ],
+    quiz: 'hdg-sphere-concentration',
+  },
+  {
+    // Stochastic processes and martingales. Plane figures of js/figures/martingale-planes.mjs.
+    page: 'stochastic-processes-and-martingales.html',
+    interact: [
+      { widget: 'w-sp-known', click: '#w-sp-known-board [data-key="o1"]' },
+      { widget: 'w-sp-fair', drag: '#w-sp-fair-board [data-key="HH"]', by: [0, -20] },
+      { widget: 'w-sp-rule', click: '#ru-k [data-v="first"]' },
+      { widget: 'w-sp-walls', drag: '#w-sp-walls-board [data-key="b"]', by: [0, 26] },
+      { widget: 'w-sp-drift', click: '#dr-go [data-v="up"]' },
+      { widget: 'w-sp-settle', click: '#se-k [data-v="urn"]' },
+      { widget: 'w-sp-cloud', click: '#cl-k [data-v="square"]' },
+    ],
+    quiz: 'sp-filtrations',
   },
   {
     // p-adic numbers. Plane figures of js/figures/padic-planes.mjs, and an inline-code-cell (Web Worker sandbox).
@@ -846,6 +1140,160 @@ const PAGES = [
     ],
     outcomes: ['goal w-puzzle#1 met', 'goal w-blocks#1 met', 'goal w-fano#1 met', 'prediction w-jordan#2 correct', 'goal w-tree#1 met'],
     quiz: 'pg-actions',
+  },
+  {
+    // Algebra. The figure module js/figures/borel-charts.mjs: kept lines, orbits of a torus, two flags, two roots.
+    page: 'linear-algebraic-groups.html',
+    interact: [
+      { widget: 'w-matrix', keys: '[data-mark="u"]', press: ['ArrowDown'] },
+      { widget: 'w-matrix', keys: '[data-mark="v"]', press: ['ArrowRight', 'ArrowLeft'] },
+      { widget: 'w-matrix', keys: '[data-mark="u"]', press: ['ArrowLeft', 'ArrowRight'] },
+      { widget: 'w-matrix', keys: '[data-mark="v"]', press: ['ArrowUp', 'ArrowDown'], verify: goalState('met') },
+      { widget: 'w-orbit', keys: '#w-orbit-a', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-gauss', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-gauss', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-flags', keys: '[data-mark="q"]', press: Array(3).fill('ArrowDown') },
+      { widget: 'w-flags', keys: '[data-mark="r"]', press: ['ArrowDown'], verify: goalState('met') },
+      { widget: 'w-roots', keys: '[data-mark="b"]', press: ['ArrowDown', 'ArrowRight'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-matrix#1 met', 'goal w-orbit#1 met', 'prediction w-gauss#2 correct', 'goal w-flags#1 met', 'goal w-roots#1 met'],
+    quiz: 'lag-groups',
+  },
+  {
+    // Combinatorics. The figure module js/figures/point-charts.mjs: Sylvester–Gallai, convex quadrilaterals, unit distances, seven colours.
+    page: 'discrete-geometry.html',
+    interact: [
+      { widget: 'w-lines', keys: '[data-mark="p1"]', press: [...Array(3).fill('ArrowRight'), ...Array(2).fill('ArrowDown')] },
+      { widget: 'w-lines', keys: '[data-mark="p2"]', press: ['ArrowRight', 'ArrowDown'] },
+      { widget: 'w-lines', keys: '[data-mark="p3"]', press: ['ArrowLeft', 'ArrowLeft', 'ArrowDown'] },
+      { widget: 'w-lines', keys: '[data-mark="p4"]', press: ['ArrowLeft', 'ArrowUp'] },
+      { widget: 'w-lines', keys: '[data-mark="p5"]', press: ['ArrowLeft', ...Array(4).fill('ArrowUp')] },
+      { widget: 'w-lines', keys: '[data-mark="p6"]', press: [...Array(3).fill('ArrowRight'), ...Array(2).fill('ArrowUp')], verify: goalState('met') },
+      { widget: 'w-kelly', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-kelly', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-convex', keys: '[data-mark="p4"]', press: [...Array(3).fill('ArrowRight'), ...Array(5).fill('ArrowDown')] },
+      { widget: 'w-convex', keys: '[data-mark="p5"]', press: Array(3).fill('ArrowDown'), verify: goalState('met') },
+      { widget: 'w-unit', keys: '[data-mark="p1"]', press: ['ArrowRight'] },
+      { widget: 'w-plane', keys: '#w-plane-d', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-lines#1 met', 'prediction w-kelly#2 correct', 'goal w-convex#1 met', 'goal w-plane#1 met'],
+    quiz: 'dg-lines',
+  },
+  {
+    // Number theory. The figure module js/figures/lattice-charts.mjs: two vectors of a lattice, Minkowski's theorem, disc packings, a lattice in motion.
+    page: 'geometry-of-numbers.html',
+    interact: [
+      { widget: 'w-basis', keys: '[data-mark="u"]', press: ['ArrowLeft'] },
+      { widget: 'w-basis', keys: '[data-mark="v"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-body', keys: '#w-body-a', press: Array(7).fill('ArrowLeft') },
+      { widget: 'w-body', keys: '#w-body-b', press: Array(3).fill('ArrowRight') },
+      { widget: 'w-body', keys: '#w-body-d', press: Array(5).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-squares', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-squares', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-pack', keys: '[data-mark="z"]', press: [...Array(4).fill('ArrowRight'), ...Array(7).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-flow', keys: '#w-flow-k', press: ['ArrowRight', 'ArrowRight'] },
+      { widget: 'w-flow', keys: '#w-flow-t', press: Array(67).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-basis#1 met', 'goal w-body#1 met', 'prediction w-squares#2 correct', 'goal w-pack#1 met', 'goal w-flow#1 met'],
+    quiz: 'gn-lattice',
+  },
+  {
+    // Geometry and topology. The figure module js/figures/torus-charts.mjs: orbits of a rotation, Hofstadter's butterfly, the distance formula, Weyl's law.
+    page: 'noncommutative-geometry.html',
+    interact: [
+      { widget: 'w-orbit', keys: '#w-orbit-w', press: ['ArrowLeft'], verify: goalState('met') },
+      { widget: 'w-butterfly', keys: '[data-mark="at"]', press: Array(11).fill('ArrowDown'), verify: goalState('met') },
+      { widget: 'w-trace', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-trace', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-slope', keys: '[data-mark="f1"]', press: ['ArrowUp'] },
+      { widget: 'w-slope', keys: '[data-mark="f3"]', press: ['ArrowUp'] },
+      { widget: 'w-slope', keys: '[data-mark="f2"]', press: Array(2).fill('ArrowUp'), verify: goalState('met') },
+      { widget: 'w-hear', keys: '#w-hear-a', press: Array(2).fill('ArrowRight') },
+      { widget: 'w-hear', keys: '#w-hear-b', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-hear', keys: '#w-hear-r', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-orbit#1 met', 'goal w-butterfly#1 met', 'prediction w-trace#2 correct', 'goal w-slope#1 met', 'goal w-hear#1 met'],
+    quiz: 'ncg-algebras',
+  },
+  {
+    // Algebra. The figure module js/figures/quiver-charts.mjs: bars of a chain, the Tits form, an Auslander-Reiten quiver, four lines.
+    page: 'quiver-representations.html',
+    interact: [
+      { widget: 'w-bars', keys: '#w-bars-r', press: ['ArrowRight'] },
+      { widget: 'w-bars', keys: '#w-bars-s', press: ['ArrowRight'] },
+      { widget: 'w-bars', keys: '#w-bars-c', press: ['ArrowRight'], verify: goalState('met') },
+      { widget: 'w-form', keys: '#w-form-m', press: ['ArrowRight'] },
+      { widget: 'w-form', keys: '[data-mark="d"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-count', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-count', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-knit', keys: '[data-mark="N"]', press: ['ArrowUp'], verify: goalState('met') },
+      { widget: 'w-lines', keys: '#w-lines-t', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-bars#1 met', 'goal w-form#1 met', 'prediction w-count#2 correct', 'goal w-knit#1 met', 'goal w-lines#1 met'],
+    quiz: 'qr-quivers',
+  },
+  {
+    // Higher categories. The figure module js/figures/operad-charts.mjs: grafting, the pentagon of trees, two little discs, partner operads.
+    page: 'operads.html',
+    interact: [
+      { widget: 'w-graft', keys: '#w-graft-m', press: Array(2).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-pentagon', keys: '[data-mark="at"]', press: [...Array(14).fill('ArrowDown'), ...Array(8).fill('ArrowRight')], verify: goalState('met') },
+      { widget: 'w-tiles', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-tiles', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-swap', keys: '[data-mark="two"]', press: [...Array(6).fill('ArrowUp'), ...Array(4).fill('ArrowLeft'), ...Array(4).fill('ArrowUp'), ...Array(12).fill('ArrowLeft'), ...Array(4).fill('ArrowDown'), ...Array(4).fill('ArrowLeft'), ...Array(6).fill('ArrowDown')], verify: goalState('met') },
+      { widget: 'w-mirror', keys: '#w-mirror-q', press: ['ArrowLeft'], verify: goalState('met') },
+    ],
+    outcomes: ['goal w-graft#1 met', 'goal w-pentagon#1 met', 'prediction w-tiles#2 correct', 'goal w-swap#1 met', 'goal w-mirror#1 met'],
+    quiz: 'opd-operations',
+  },
+  {
+    // Geometry and topology. The figure module js/figures/germ-charts.mjs: levels, a Newton polygon, a ball in a landscape, light in a cup, monodromy.
+    page: 'singularity-theory.html',
+    interact: [
+      { widget: 'w-morse', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-morse', click: '.ps-ask .mv-choice >> nth=1', verify: proofStep(true, 2) },
+      { widget: 'w-split', keys: '#w-split-e', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-split', keys: '#w-split-t', press: Array(8).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-newton', keys: '#w-newton-m', press: Array(2).fill('ArrowLeft') },
+      { widget: 'w-newton', keys: '#w-newton-n', press: ['ArrowRight'] },
+      { widget: 'w-newton', keys: '[data-mark="pq"]', press: Array(3).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-valley', keys: '#w-valley-b', press: Array(10).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-cup', keys: '[data-mark="P"]', press: Array(15).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-turn', keys: '#w-turn-s', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+    ],
+    outcomes: ['prediction w-morse#2 correct', 'goal w-split#1 met', 'goal w-newton#1 met', 'goal w-valley#1 met', 'goal w-cup#1 met', 'goal w-turn#1 met'],
+    quiz: 'sgt-germs',
+  },
+  {
+    // Mathematical physics. The figure module js/figures/solid-charts.mjs: strain, the stress on a cut, buckling, a hole in a plate, a balloon.
+    page: 'elasticity.html',
+    interact: [
+      { widget: 'w-strain', keys: '#w-strain-b', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-cut', keys: '#w-cut-w', press: ['ArrowRight'] },
+      { widget: 'w-cut', keys: '#w-cut-s', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-korn', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-korn', click: '.ps-ask .mv-choice >> nth=0', verify: proofStep(true, 2) },
+      { widget: 'w-column', keys: '#w-column-p', press: Array(6).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-hole', keys: '#w-hole-h', press: Array(4).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-balloon', keys: '#w-balloon-l', press: Array(16).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-strain#1 met', 'goal w-cut#1 met', 'prediction w-korn#2 correct', 'goal w-column#1 met', 'goal w-hole#1 met', 'goal w-balloon#1 met'],
+    quiz: 'els-strain',
+  },
+  {
+    // Algebraic geometry. The figure module js/figures/real-charts.mjs: Sturm's chain, the roots of a cubic, bounds by squares, ovals of a quartic.
+    page: 'real-algebraic-geometry.html',
+    interact: [
+      { widget: 'w-sturm', keys: '#w-sturm-b', press: Array(3).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-cusp', keys: '#w-cusp-p', press: Array(4).fill('ArrowLeft'), verify: goalState('met') },
+      { widget: 'w-motzkin', click: '.ps-chip >> nth=1', verify: proofStep(false, 2) },
+      { widget: 'w-motzkin', click: '.ps-ask .mv-choice >> nth=2', verify: proofStep(true, 2) },
+      { widget: 'w-bound', keys: '#w-bound-t', press: Array(4).fill('ArrowRight') },
+      { widget: 'w-bound', keys: '#w-bound-m', press: Array(12).fill('ArrowRight'), verify: goalState('met') },
+      { widget: 'w-ovals', keys: '#w-ovals-e', press: Array(6).fill('ArrowLeft'), verify: goalState('met') },
+    ],
+    outcomes: ['goal w-sturm#1 met', 'goal w-cusp#1 met', 'prediction w-motzkin#2 correct', 'goal w-bound#1 met', 'goal w-ovals#1 met'],
+    quiz: 'rag-roots',
   },
   {
     // Analysis. The figure module js/figures/julia-charts.mjs: an orbit near a fixed point, the Mandelbrot set beside a filled Julia set, Newton's method.
@@ -1127,6 +1575,20 @@ const PAGES = [
     quiz: 'tr-algebraic',
   },
   {
+    // First-order logic. Plane figures of js/figures/logic-planes.mjs: tapped cells, points to drag, buttons.
+    page: 'first-order-logic-and-completeness.html',
+    interact: [
+      { widget: 'w-fol-scope', click: '#w-fol-scope-board [data-key="v1"]' },
+      { widget: 'w-fol-relation', click: '#w-fol-relation-board [data-key="r10"]' },
+      { widget: 'w-fol-proof', click: '#pf-s [data-v="back"]' },
+      { widget: 'w-fol-terms', click: '#te-d [data-v="true"]' },
+      { widget: 'w-fol-nonstandard', click: '#ns-m [data-v="big"]' },
+      { widget: 'w-fol-sizes', click: '#w-fol-sizes-board [data-key="top"]' },
+      { widget: 'w-fol-dense', drag: '#w-fol-dense-board [data-key="x1"]', by: [80, 0] },
+    ],
+    quiz: 'fol-semantics',
+  },
+  {
     // Logic. The figure module js/figures/proof-cells.mjs: a derivation built, cuts removed, heads cut; goals met and conceded.
     page: 'proof-theory.html',
     interact: [
@@ -1200,18 +1662,39 @@ const PAGES = [
     quiz: 'fd-flow',
   },
   {
-    // Mathematical physics. Slider-driven Kepler orbit.
+    // Classical mechanics. Plane figures of js/figures/mechanics-planes.mjs: states and points to drag, sliders, buttons.
     page: 'hamiltonians-classical-mechanics.html',
-    interact: [{ widget: 'w-kepler-orbits-applications', range: '#kp-E' }],
+    interact: [
+      { widget: 'w-hcm-state', drag: '#w-hcm-state-board [data-key="A"]', by: [0, -36] },
+      { widget: 'w-hcm-legendre', click: '#le-k [data-v="pits"]' },
+      { widget: 'w-hcm-well', drag: '#w-hcm-well-board [data-key="z"]', by: [33, 0] },
+      { widget: 'w-hcm-steps', click: '#sp-k [data-v="new"]' },
+      { widget: 'w-hcm-action', drag: '#w-hcm-action-board [data-key="q2"]', by: [0, -50] },
+      { widget: 'w-hcm-shift', click: '#sh-k [data-v="wall"]' },
+      { widget: 'w-hcm-period', range: '#pe-e' },
+      { widget: 'w-hcm-torus', range: '#to-n' },
+      { widget: 'w-hcm-kicked', range: '#ki-k' },
+      { widget: 'w-hcm-kepler', range: '#ke-v' },
+    ],
+    quiz: 'hcm-phase-space',
   },
   {
-    // Control theory & optimization. sketch-curve-2d (draw with the mouse)
-    // and a second inline-code-cell instance.
+    // Convex optimization, on the teaching patterns.
     page: 'convex-optimization.html',
     interact: [
-      { widget: 'w-cvx-sketch', drag: 'svg', at: [0.2, 0.3], by: [300, 120] },
-      { widget: 'cv-w-subgrad', range: '#cv-sub-x' },
+      { widget: 'w-co-separate', drag: '#w-co-separate-board [data-key="c"]', by: [32, 0] },
+      { widget: 'w-co-chord', drag: '#w-co-chord-board [data-key="a"]', by: [-60, 0] },
+      { widget: 'w-co-conjugate', range: '#cj-y' },
+      { widget: 'w-co-subgradient', range: '#su-g' },
+      { widget: 'w-co-wall', drag: '#w-co-wall-board [data-key="q"]', by: [75, 0] },
+      { widget: 'w-co-price', click: '#pr-k [data-v="hill"]' },
+      { widget: 'w-co-slice', range: '#sl-z' },
+      { widget: 'w-co-descent', range: '#de-s' },
+      { widget: 'w-co-prox', click: '#px-l [data-v="2"]' },
+      { widget: 'w-co-central', range: '#ce-k' },
+      { widget: 'w-co-noise', range: '#no-r' },
     ],
+    quiz: 'co-convex-sets-functions',
   },
   {
     // Learning theory & data science. parametric-plot engine.
@@ -1219,9 +1702,18 @@ const PAGES = [
     interact: [{ widget: 'w-do', range: 'input[type=range]' }],
   },
   {
-    // Geometry. surface-3d engine (rotatable mesh).
+    // Riemannian geometry, on the teaching patterns.
     page: 'riemannian-geometry.html',
-    interact: [{ widget: 'w-curv-3d', drag: 'svg', by: [140, -40] }],
+    interact: [
+      { widget: 'w-rg-carry', click: '#ca-d [data-v="true"]' },
+      { widget: 'w-rg-paths', drag: '#w-rg-paths-board [data-key="M"]', by: [0, -90] },
+      { widget: 'w-rg-cylinder', click: '#cy-k [data-v="1"]' },
+      { widget: 'w-rg-triangle', drag: '#w-rg-triangle-board [data-key="c"]', by: [-40, 20] },
+      { widget: 'w-rg-spread', click: '#sp-k [data-v="-1"]' },
+      { widget: 'w-rg-ricci', click: '#w-rg-ricci-board [data-key="k0"]' },
+      { widget: 'w-rg-area', drag: '#w-rg-area-board [data-key="b"]', by: [60, 0] },
+    ],
+    quiz: 'riemannian-metrics',
   },
   {
     // Probability theory, on the teaching patterns: a sigma-algebra built from sets, product rules,
@@ -1356,50 +1848,40 @@ const PAGES = [
     quiz: 'open-sets',
   },
   {
-    // Modular forms & L-functions. Readouts rewritten through setMathHTML must
-    // come out typeset (a hand-rolled TeX-to-text helper once printed
-    // "mathbbQ" here); the semisimplification slider moves the matrix but
-    // not the trace.
+    // Galois representations, on the teaching patterns.
     page: 'galois-representations.html',
     interact: [
-      { widget: 'w-profinite', click: 'button[data-pf="abelian"]', verify: typesetReadout('#pf-text') },
-      { widget: 'w-profinite', click: 'button[data-pf="cyclo"]', verify: typesetReadout('#pf-text') },
-      { widget: 'w-profinite', click: 'button[data-pf="all"]', verify: typesetReadout('#pf-text') },
-      {
-        widget: 'w-ssrep', range: 'input[type=range]',
-        capture: (w) => texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']),
-        verify: async (w, [mat, trace]) => {
-          const [mat2, trace2] = await texOf(w, ['#w-ssrep-mat', '#w-ssrep-trace']);
-          assert(trace2 === trace, `trace/det changed with b: "${trace}" → "${trace2}"`);
-          assert(mat2 !== mat, `matrix did not change with b: "${mat}"`);
-        },
-      },
+      { widget: 'w-gr-cubic', range: '#cu-p' },
+      { widget: 'w-gr-basis', drag: '#w-gr-basis-board [data-key="v"]', by: [60, 0] },
+      { widget: 'w-gr-clock', range: '#cl-p' },
+      { widget: 'w-gr-torsion', click: '#to-m [data-v="0"]' },
+      { widget: 'w-gr-hasse', click: '#ha-c [data-v="37"]' },
+      { widget: 'w-gr-block', drag: '#w-gr-block-board [data-key="w"]', by: [-40, 0] },
+      { widget: 'w-gr-powers', range: '#pw-k' },
+      { widget: 'w-gr-inertia', click: '#in-g [data-v="three"]' },
+      { widget: 'w-gr-congruence', range: '#co-m' },
+    ],
+    quiz: 'galois-rep-definition',
+  },
+  {
+    // The shared drag engine (widgets/draggable-points-2d): the same point moved by mouse and by arrow keys.
+    page: 'kalman-filtering-and-state-estimation.html',
+    interact: [
+      { widget: 'w-kf-drag-obs', drag: '.drag-handle >> nth=3', by: [0, -40], capture: kfCurves, verify: kfBothMove },
+      { widget: 'w-kf-drag-obs', keys: '.drag-handle >> nth=3', press: Array(6).fill('ArrowDown'), capture: kfCurves, verify: kfBothMove },
+      { widget: 'w-kf-drag-obs', keys: '.drag-handle >> nth=0', press: ['ArrowUp'], verify: tabsThrough(8) },
+    ],
+  },
+  {
+    // Its points on a line: the two end nodes are pinned, so they are not tab stops, and Home stops at the bound.
+    page: 'numerical-analysis.html',
+    interact: [
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight', 'ArrowUp', 'Shift+ArrowLeft'], verify: handleAt({ x: 130.5, y: 200.6, says: 'x = -0.72' }) },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['Home', 'ArrowLeft'], verify: handleAt({ x: 54, y: 200.6, says: 'x = -0.99' }) },
+      { widget: 'w-runge-nodes', keys: '.drag-handle >> nth=0', press: ['ArrowRight'], verify: tabsThrough(7) },
     ],
   },
 ];
-
-// TeX source of the first typeset formula in each of `sels` (inside widget w).
-function texOf(w, sels) {
-  return Promise.all(sels.map((sel) => w.locator(`${sel} .katex annotation`).first().textContent()));
-}
-
-// The readout `sel` shows typeset maths and none of the words a TeX command
-// leaves behind when its backslash is stripped.
-function typesetReadout(sel) {
-  return async (w) => {
-    const r = w.locator(sel);
-    assert((await r.locator('.katex').count()) > 0, `${sel} has no typeset maths`);
-    const visible = await r.evaluate((el) => {
-      const c = el.cloneNode(true);
-      c.querySelectorAll('.katex').forEach((k) => k.remove());
-      return c.textContent;
-    });
-    // The command words are glued to what followed them ("mathbbQ"), so no
-    // trailing word boundary; frac and text only count before a capital or brace.
-    const leak = visible.match(/\$|\\[a-zA-Z]+|\b(mathbb|mathrm|mathcal|mathfrak|operatorname|widehat)|\b(frac|text)(?=[A-Z{])/);
-    assert(!leak, `${sel} shows raw TeX "${leak && leak[0]}": ${visible.trim().slice(0, 120)}`);
-  };
-}
 
 // Figure-state checks for the category-theory teaching patterns.
 function goalState(state) {
@@ -1417,6 +1899,43 @@ function catGoal(state, dashed) {
   };
 }
 // w-mvt: the figure module replaced its static form with the live board.
+// The Kalman figure's filter and smoother curves, and what the moved observation says of itself.
+async function kfCurves(w) {
+  const d = (color) => w.locator(`svg path[stroke="var(--${color})"]`).first().getAttribute('d');
+  return { filter: await d('yellow'), smoother: await d('violet'), says: await w.locator('.drag-handle').nth(3).getAttribute('aria-valuetext') };
+}
+async function kfBothMove(w, before) {
+  const now = await kfCurves(w);
+  for (const k of ['filter', 'smoother', 'says']) assert(now[k] !== before[k], `w-kf-drag-obs: moving an observation left the ${k} as it was`);
+}
+function handleAt({ x, y, says }) {
+  return async (w) => {
+    const h = w.locator('.drag-handle').first();
+    const [cx, cy, text] = [Number(await h.getAttribute('cx')), Number(await h.getAttribute('cy')), await h.getAttribute('aria-valuetext')];
+    assert(Math.abs(cx - x) < 0.01 && Math.abs(cy - y) < 0.01, `the point is at (${cx}, ${cy}), not (${x}, ${y})`);
+    assert(text === says, `the point says "${text}", not "${says}"`);
+  };
+}
+// From the first of n points, Tab visits each with a visible ring and a name of its own, then leaves the figure.
+function tabsThrough(n) {
+  return async (w) => {
+    const page = w.page(), names = new Set();
+    await page.keyboard.press('Shift+Tab');
+    for (let i = 0; i < n; i++) {
+      await page.keyboard.press('Tab');
+      const at = await page.evaluate(() => {
+        const e = document.activeElement, ring = e.nextElementSibling;
+        return { name: e.getAttribute('aria-label'), handle: e.matches('.drag-handle'), ring: !!ring && getComputedStyle(ring).stroke };
+      });
+      assert(at.handle, `Tab ${i + 1} of ${n} is not on a point`);
+      assert(at.ring && !/, 0\)$/.test(at.ring), `${at.name} shows no focus ring (${at.ring})`);
+      names.add(at.name);
+    }
+    assert(names.size === n, `${n} points share ${names.size} names`);
+    await page.keyboard.press('Tab');
+    assert(await w.locator('svg').first().evaluate((svg) => !svg.contains(document.activeElement)), 'Tab after the last point did not leave the figure');
+  };
+}
 async function mvtLive(page) {
   const state = await page.locator('#w-mvt').getAttribute('data-figure-state');
   assert(state === 'live', `w-mvt is "${state}", not live: the figure module did not start`);
@@ -1663,10 +2182,90 @@ function proofStep(shown, step = 3) {
   };
 }
 
+// The widget's `sel` has keyboard focus.
+function focusOn(sel) {
+  return async (w) => {
+    const at = await w.evaluate((el, q) => {
+      const a = document.activeElement;
+      return el.querySelector(q) === a ? null : `${a.tagName}.${a.className}`;
+    }, sel);
+    assert(at === null, `focus is on ${at}, not ${sel}`);
+  };
+}
+
 // Meta pages: each `check` asserts the page's main content rendered (and on
 // some, drives one real interaction). `katex: true` additionally requires
 // rendered KaTeX on the page.
 const META_PAGES = [
+  {
+    // The updates of one field: chosen, kept over a reload, and undone by Back or the button.
+    page: 'updates.html',
+    check: async (page) => {
+      const rows = () => page.locator('.ru-card').count();
+      const all = await rows();
+      await page.locator('.chip[data-section-id="analysis"]').click();
+      const some = await rows();
+      assert(some > 0 && some < all, `Analysis lists ${some} of ${all} topics`);
+      await load(page, page.url());
+      assert(await rows() === some && /field=analysis/.test(page.url()), 'the field was lost on reload');
+      await page.locator('#list-state button').click();
+      assert(await rows() === all && !/field=/.test(page.url()), 'Show all fields did not');
+      await page.goBack();
+      await page.waitForFunction((n) => document.querySelectorAll('.ru-card').length === n, some, { timeout: 5000 }).catch(() => {});
+      assert(await rows() === some && await page.locator('#field').inputValue() === 'analysis', 'Back did not return to the field');
+    },
+  },
+  {
+    // The cheatsheet's search: only sections with a match stay, here and in the rail, and a command copies itself.
+    page: 'latex-cheatsheet.html',
+    katex: true,
+    check: async (page) => {
+      const shown = () => page.evaluate(() => [...document.querySelectorAll('section.cat')].filter((s) => s.offsetParent).map((s) => s.id).join());
+      const rail = () => page.locator('aside.sidetoc a[href^="#"]:visible').count();
+      const all = await rail();
+      await page.locator('#cheat-search').fill('mathbb');
+      assert(await shown() === 'fonts' && await rail() === 1, `searching mathbb shows "${await shown()}" and ${await rail()} links in the rail`);
+      const row = await page.locator('table.macros tr:visible .copy').first().boundingBox();
+      assert(row.y > 0 && row.y < 720, `the first match is at ${Math.round(row.y)} px`);
+      await page.locator('table.macros .copy:visible').nth(1).focus();
+      await page.keyboard.press('Enter');
+      await page.locator('#cheat-said.on').filter({ hasText: '\\Bbb{R}' }).waitFor({ timeout: 3000 })
+        .catch(() => { throw new AssertionFailure('Enter on a command said nothing about copying it'); });
+      await page.locator('#cheat-search').fill('zzz');
+      assert(await page.locator('main button:visible', { hasText: 'Show all' }).count() === 1, 'no match does not offer exactly one way back');
+      await page.locator('#cheat-none button').click();
+      assert((await shown()).split(',').length === 10 && await rail() === all, 'the sections did not come back');
+    },
+  },
+  {
+    // Themes: titles in full with their maths set, and the address, the open theme and the focus kept together.
+    page: 'tags.html',
+    check: async (page) => {
+      const state = () => page.evaluate(() => ({ hash: location.hash, open: document.querySelector('.tag-detail.shown #td-title')?.textContent || '',
+        pressed: [...document.querySelectorAll('.tag-card[aria-pressed="true"]')].map((c) => c.dataset.tag).join(), focus: document.activeElement.id || document.activeElement.dataset.tag || '' }));
+      const settles = async (want, when) => {
+        for (let i = 0; i < 30 && JSON.stringify(await state()) !== JSON.stringify(want); i++) await page.waitForTimeout(100);
+        assert(JSON.stringify(await state()) === JSON.stringify(want), `${when}: ${JSON.stringify(await state())}`);
+      };
+      const overview = { hash: '', open: '', pressed: '', focus: 'duality' };
+      const duality = { hash: '#duality', open: 'Duality', pressed: 'duality', focus: 'td-title' };
+      await page.locator('.tag-card[data-tag="duality"]').focus();
+      await page.keyboard.press('Enter');
+      await settles(duality, 'Enter on a theme');
+      const bad = await page.locator('.td-list .ttl').evaluateAll((ts) => ts.filter((t) => t.scrollWidth > t.clientWidth + 1 || /\$/.test(t.innerText)).map((t) => t.innerText));
+      assert(!bad.length, `cut off or with raw TeX: ${bad.slice(0, 3).join('; ')}`);
+      await page.keyboard.press('Escape');
+      await settles(overview, 'Escape');
+      await page.goForward();
+      await settles(duality, 'Forward');
+      await page.locator('.tag-card[data-tag="compactness"]').click();
+      await settles({ hash: '#compactness', open: 'Compactness', pressed: 'compactness', focus: 'td-title' }, 'another theme');
+      await page.goBack();
+      await settles(duality, 'Back');
+      await page.goBack();
+      await settles(overview, 'Back to the overview');
+    },
+  },
   {
     // The history page: one breakthrough shown by the timeline, the globe and
     // the text together; true scale; search; a chapter with its globe; lineages.
@@ -1703,6 +2302,32 @@ const META_PAGES = [
         .catch(() => { throw new AssertionFailure('searching for Princeton counted no matches'); });
       await current('.hx-globe').filter({ hasText: 'Princeton' }).waitFor({ timeout: 5000 })
         .catch(() => { throw new AssertionFailure('searching for Princeton did not turn the globe there'); });
+      // Without its accents a name finds the same people here and in who's who; an event there leads here, a name
+      // here to its card there, and Back restores the search and the link that was followed.
+      await page.locator('.hx-search').fill('Godel');
+      await shows('incompleteness', 'Vienna');
+      const base = page.url().replace(/[?#].*$/, '');
+      await load(page, base.replace('history.html', 'whos-who.html'));
+      await page.locator('#who-search').fill('GODEL');
+      const names = () => page.locator('.who-card:visible .wc-name').allTextContents();
+      const found = (await names()).join();
+      assert(/Kurt Gödel/.test(found), `who's who finds "${found}" for GODEL`);
+      const entry = page.locator('#who-godel a.ev');
+      await entry.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/history\.html\?event=godels-incompleteness-theorems/);
+      await shows('incompleteness', 'Vienna');
+      await page.locator('.hx-now a.hx-who').focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/whos-who\.html#who-godel/);
+      await page.waitForFunction(() => document.activeElement.id === 'who-godel', null, { timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the name did not lead to its card'); });
+      await page.goBack();
+      await page.goBack();
+      await page.waitForFunction(() => document.activeElement.matches('#who-godel a.ev'), null, { timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('Back did not return to the link that was followed'); });
+      assert((await names()).join() === found, `Back shows "${(await names()).join()}", was "${found}"`);
+      await load(page, base);
       // A chapter opens, its small figures draw, and the globe beside it follows the page.
       const chapter = page.locator('#enlightenment details.era');
       await page.locator('.sidetoc a[href="#enlightenment"]').click();
@@ -1945,6 +2570,37 @@ const META_PAGES = [
         const text = (await page.locator(id).innerText()).trim();
         assert(text.length > 20, `${id} rendered no content`);
       }
+      // A due concept's Re-quiz opens its quiz, on the screen and focused, though quizzes are hidden; passing it and
+      // following the link back leaves the queue one shorter, at the row that took its place.
+      const base = page.url().replace(/[?#].*$/, '');
+      await page.evaluate(() => {
+        const at = (days) => ({ v1: true, hard: false, expert: false, at: Date.now() - days * 864e5 });
+        localStorage.setItem('mvnb.progress.v1', JSON.stringify({ countability: at(12), 'sets-functions': at(11), 'yoneda-lemma': at(10) }));
+        localStorage.setItem('mvnb.display', JSON.stringify({ quizzesHidden: true }));
+      });
+      await load(page, base);
+      const due = () => page.locator('#due-list .rv-row').evaluateAll((rows) => rows.map((r) => r.dataset.concept).join());
+      assert(await due() === 'countability,sets-functions,yoneda-lemma', `due: ${await due()}`);
+      await page.locator('#due-list [data-concept="sets-functions"] .rv-go').click();
+      await page.waitForURL(/naive-set-theory\.html\?review=sets-functions/);
+      const arrived = () => page.evaluate(() => {
+        const q = document.activeElement, r = q.getBoundingClientRect();
+        return q.dataset.concept === 'sets-functions' && r.top > 40 && r.top < 160;
+      });
+      await page.waitForLoadState('load');
+      for (let i = 0; i < 30 && !(await arrived()); i++) await page.waitForTimeout(100);
+      await page.waitForTimeout(500);
+      assert(await arrived(), 'Re-quiz did not bring the quiz to the top of the screen with the focus on it');
+      const kept = await page.evaluate(() => { MVDisplay.setScheme('paper'); MVDisplay.setScheme('default'); return JSON.parse(localStorage.getItem('mvnb.display')).quizzesHidden; });
+      assert(kept, 'arriving from the queue and changing the colours cleared the reader\'s "hide quizzes"');
+      await answerQuiz(page, 'naive-set-theory', 'sets-functions');
+      await page.locator('.quiz[data-concept="sets-functions"] a[href*="review.html"]').click();
+      await page.waitForURL(/review\.html/);
+      await page.locator('#rv-last').filter({ hasText: 'next review in 3 days' }).waitFor({ timeout: 5000 })
+        .catch(() => { throw new AssertionFailure('the queue does not say when the passed concept is next due'); });
+      assert(await due() === 'countability,yoneda-lemma', `due after passing: ${await due()}`);
+      assert(await page.evaluate(() => document.activeElement.closest('.rv-row')?.dataset.concept) === 'yoneda-lemma', 'the reader is not back at the place in the queue');
+      await load(page, base);
     },
   },
   {
@@ -1994,8 +2650,37 @@ const META_PAGES = [
         return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.className;
       });
       assert(under === 'back-btn', `"All tours" is covered by "${under}"`);
+      const at = () => page.evaluate(() => ({ y: Math.round(scrollY), focus: document.activeElement.dataset.tour || document.activeElement.closest('section.tour')?.id || '', n: history.length }));
+      // Closing a tour goes back in history, which takes a moment, and the page places the focus and the scroll
+      // twice, the second time on the next frame: only after that frame may a test move the focus itself.
+      const closed = async (tour, how) => {
+        await page.waitForFunction((id) => ![...document.querySelectorAll('section.tour')].some((s) => s.offsetParent)
+          && document.activeElement.dataset.tour === id, tour, { timeout: 5000 })
+          .catch(async () => { throw new AssertionFailure(`${how} left "${await open()}" open, at ${JSON.stringify(await at())}`); });
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      };
       await page.locator('#tour-back .back-btn').click();
-      assert(await open() === '', `"All tours" left "${await open()}" open`);
+      await closed('one-triangle', '"All tours"');
+      // By keyboard: the tour's heading takes the focus; Escape and Back return to the card, where it was, adding no history.
+      const card = page.locator('.tour-card[data-tour="sato-tate"]');
+      await card.focus();
+      const before = await at();
+      const returned = async (how) => {
+        await closed('sato-tate', how);
+        const now = await at();
+        assert(await open() === '' && now.focus === 'sato-tate' && Math.abs(now.y - before.y) < 3, `${how} returned to ${JSON.stringify(now)}, left from ${JSON.stringify(before)}`);
+        return now;
+      };
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+      const inside = await at();
+      assert(await open() === 'sato-tate' && await page.evaluate(() => document.activeElement.tagName) === 'H2' && inside.y === 0, `Enter on a card left the focus at ${JSON.stringify(inside)}`);
+      await page.keyboard.press('Escape');
+      const after = await returned('Escape');
+      assert(after.n === inside.n, 'closing a tour added a history entry');
+      await page.goForward();
+      await page.goBack();
+      await returned('Back');
     },
   },
   {
@@ -2139,7 +2824,10 @@ const PHONE_PAGES = [
   { page: 'latex-cheatsheet.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
   { page: 'progress.html', phone: true, meta: true, check: phoneWidthCheck },
   { page: 'mobius-transformations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-tangent', 'v'], ['w-rigid', 'G'], ['w-torus', 'tau']], 'w-rigid') },
-  { page: 'linear-algebra.html', phone: true, check: (page) => phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det') },
+  { page: 'linear-algebra.html', phone: true, check: async (page) => { await phoneDragCheck(page, 'handle', [['w-map', 'g'], ['w-kernel', 'c2'], ['w-project', 'v'], ['w-stretch', 'angle']], 'w-det'); await phoneVerdictCheck(page); } },
+  // Figures run by controls outside them, whose two ends have to be seen together.
+  { page: 'probability-theory.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-dml', slider: 'w-dml-scrub', press: 'w-dml-play' }) },
+  { page: 'ricci-flow.html', phone: true, check: (page) => phoneWholeCheck(page, { widget: 'w-surgery', slider: 'sg-t', press: 'sg-cut', reset: 'sg-reset' }) },
   { page: 'feedback-control.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-poles', 'p1'], ['w-gains', 'K'], ['w-reach', 'B'], ['w-hidden', 'b']], 'w-poles') },
   { page: 'percolation.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-crossing', 'p']], 'w-crossing') },
   { page: 'online-learning.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-game', 'p']], 'w-game') },
@@ -2164,13 +2852,129 @@ const PHONE_PAGES = [
   { page: 'linear-models.html', phone: true, check: phoneWidthCheck },
   { page: 'permutation-groups.html', phone: true, check: phoneWidthCheck },
   { page: 'complex-dynamics.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pair', 'c'], ['w-newton', 'start']], 'w-pair') },
+  { page: 'real-algebraic-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-cusp', 'pq'], ['w-bound', 'tm']], 'w-cusp') },
+  { page: 'elasticity.html', phone: true, check: phoneWidthCheck },
+  { page: 'singularity-theory.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-newton', 'pq'], ['w-valley', 'ab'], ['w-cup', 'P']], 'w-cup') },
+  { page: 'operads.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-pentagon', 'at'], ['w-swap', 'two']], 'w-swap') },
+  { page: 'quiver-representations.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-form', 'd'], ['w-knit', 'M']], 'w-form') },
+  { page: 'noncommutative-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-butterfly', 'at'], ['w-slope', 'f3']], 'w-slope') },
+  { page: 'geometry-of-numbers.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-basis', 'u'], ['w-pack', 'z']], 'w-basis') },
+  { page: 'discrete-geometry.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-lines', 'p6'], ['w-convex', 'p5'], ['w-unit', 'p3'], ['w-plane', 'A']], 'w-lines') },
+  { page: 'linear-algebraic-groups.html', phone: true, check: (page) => phoneDragCheck(page, 'mark', [['w-matrix', 'v'], ['w-orbit', 'z'], ['w-flags', 'q'], ['w-roots', 'b']], 'w-matrix') },
   { page: 'gallery.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'tags.html', phone: true, meta: true, check: phoneWidthCheck },
+  { page: 'updates.html', phone: true, meta: true, check: async (page) => {
+    await phoneWidthCheck(page);
+    await page.locator('#field').selectOption('learning-theory-and-data-science');
+    const bottom = await page.locator('.ru-card').first().evaluate((c) => c.getBoundingClientRect().bottom + scrollY);
+    assert(bottom < PHONE_VIEWPORT.height, `the first update of a field ends at ${Math.round(bottom)} px, below the first screen`);
+  } },
   { page: 'history.html', phone: true, meta: true, katex: true, check: phoneWidthCheck },
+  { page: 'search.html', phone: true, meta: true, check: searchPhoneCheck },
+  { page: 'topics.html', phone: true, meta: true, check: fieldStripCheck },
+  { page: 'category-theory.html', phone: true, check: phoneOpeningCheck },
+  { page: 'ordinary-differential-equations.html', phone: true, check: phoneOpeningCheck },
+  { page: 'ricci-flow.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-surgery') },
+  { page: 'wavelets.html', phone: true, check: (page) => phoneSliderCheck(page, '.widget:has(#den-sigma)') },
+  { page: 'mathematical-chaos.html', phone: true, check: (page) => phoneSliderCheck(page, '#w-mchaos-symbolic') },
+  { page: 'microlocal-analysis.html', phone: true, check: async (page) => { await phoneSliderCheck(page, '#ml-symbol'); await symbolFigureCheck(page); } },
   // A shared drag engine's figure, and one whose own script listens for the drag.
   { page: 'complex-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mobius-drag-board', 'w-contour-board']) },
   { page: 'real-analysis.html', phone: true, check: (page) => phoneFigureCheck(page, ['w-mvt-board']) },
   { page: 'homological.html', phone: true, check: (page) => phoneFigureCheck(page, ['rs-svg']) },
 ];
+
+// The figure is on screen from edge to edge on first view, while its slider
+// and button change it, and with the phone on its side; zooming in or out
+// leaves the state its controls reached.
+async function phoneWholeCheck(page, { widget, slider, press, reset }) {
+  await phoneWidthCheck(page);
+  const svg = page.locator(`#${widget} svg[data-fit=whole]`), readout = page.locator(`#${widget} .readout`);
+  const whole = async (when) => {
+    await page.waitForTimeout(150);
+    const cut = await svg.evaluate((el) => {
+      const r = el.getBoundingClientRect(), b = (el.closest('.fig-fit-scroll') || el.closest('.widget')).getBoundingClientRect();
+      return r.left < b.left - 1 || r.right > b.right + 1 || r.right > innerWidth;
+    });
+    assert(!cut, `${widget}: part of the figure is out of view ${when}`);
+  };
+  await whole('on first view');
+  await page.locator(`#${slider}`).fill('30');
+  await whole('after moving the slider');
+  await page.locator(`#${press}`).tap();
+  await whole(`after pressing ${press}`);
+  if (/-play$/.test(press)) await page.locator(`#${press}`).tap();
+  const toggle = page.locator(`#${widget} .fig-fit-toggle`);
+  if (await toggle.count()) {
+    const said = await readout.textContent();
+    await toggle.tap();
+    assert(await svg.evaluate((el) => el.getBoundingClientRect().width > el.closest('.fig-fit-scroll').clientWidth + 1), `${widget}: "Zoom in" did not enlarge the figure`);
+    await toggle.tap();
+    await whole('after zooming in and out');
+    assert(await readout.textContent() === said, `${widget}: zooming changed the figure's state`);
+  }
+  await page.setViewportSize({ width: PHONE_VIEWPORT.height, height: PHONE_VIEWPORT.width });
+  await whole('with the phone on its side');
+  await page.setViewportSize(PHONE_VIEWPORT);
+  await whole('with the phone upright again');
+  if (reset) {
+    await page.locator(`#${reset}`).tap();
+    await whole('after a reset');
+    assert(await page.locator(`#${slider}`).inputValue() === '0', `${widget}: reset left the slider where it was`);
+  }
+}
+
+// The guess, the point it is compared with and the verdict are on screen
+// together below the top bar, by touch and by keyboard, on a small phone; the
+// answer never moves the page, and the button pressed hands its focus on.
+async function phoneVerdictCheck(page) {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const g = page.locator('#w-map-board [data-handle=g]'), at = (cls) => page.locator(`#w-map ${cls}`);
+  const together = async (how, verdict) => {
+    await page.waitForTimeout(150);
+    const said = await at('.mv-commit-out').textContent();
+    assert(verdict ? said.startsWith(verdict) : !/predict/.test(said), `w-map: ${how} said "${said}"`);
+    const out = await page.evaluate(() => {
+      const top = document.querySelector('nav.toc').getBoundingClientRect().bottom, w = document.getElementById('w-map');
+      return [['the guess', '[data-handle=g]'], ['the image', '[data-mark=y]'], ['the verdict', '.mv-commit-out']].filter(([, q]) => {
+        const r = w.querySelector(q).getBoundingClientRect();
+        return r.top < top || r.bottom > innerHeight;
+      }).map(([name]) => name);
+    });
+    assert(!out.length, `w-map: after ${how}, ${out.join(' and ')} out of view`);
+  };
+  const act = async (button, key) => {
+    const y = await page.evaluate(() => scrollY);
+    if (key) { await button.focus(); await page.keyboard.press('Enter'); } else await button.tap();
+    await page.waitForTimeout(100);
+    const now = await page.evaluate(() => ({ y: scrollY, in: !!document.activeElement.closest('#w-map .mv-commit') }));
+    assert(now.y === y, `w-map: the page scrolled ${now.y - y}px on an answer`);
+    assert(!key || now.in, 'w-map: pressing a button by keyboard lost the focus');
+  };
+  await page.locator('#w-map-reset').click();
+  await at('.mv-commit').evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+  for (const key of [false, true]) {
+    const how = key ? 'by keyboard' : 'by touch';
+    await g.focus();
+    await page.keyboard.press('ArrowRight');
+    await act(at('.mv-commit-reveal'), key);
+    await together(`a wrong guess ${how}`, 'Not what you predicted.');
+    await act(at('.mv-commit-again'), key);
+    await act(at('.mv-linkbtn:visible').first(), key);
+    await together(`"just show me" ${how}`, '');
+    await act(at('.mv-commit-again'), key);
+  }
+  // From wherever G stands to Tx = (1, -1), half a unit at a time.
+  const place = async () => (await g.getAttribute('aria-label')).replace(/\u2212/g, '-').match(/\((-?[\d.]+), (-?[\d.]+)\)/).slice(1).map(Number);
+  await g.focus();
+  for (let i = 0; i < 20; i++) {
+    const [x, y] = await place();
+    if (x === 1 && y === -1) break;
+    await page.keyboard.press(x < 1 ? 'ArrowRight' : x > 1 ? 'ArrowLeft' : y > -1 ? 'ArrowDown' : 'ArrowUp');
+  }
+  await act(at('.mv-commit-reveal'), true);
+  await together('a correct guess', 'Your prediction holds.');
+}
 
 // A finger that lands on a figure's point moves the point, not the page. Sent
 // as raw touches: Playwright's tap has no drag, and a synthetic DOM event
@@ -2221,6 +3025,114 @@ async function phoneDragCheck(page, attr, points, swiped) {
   await page.waitForTimeout(300);
   assert(await page.evaluate(() => scrollY) === top, 'w-orbit: a finger on the sphere scrolled the page');
   assert(before && await nameTop() !== before, 'w-orbit: a finger did not turn the sphere');
+}
+
+// Every slider on the page has a track a finger can use, and a finger drags
+// those of `widget` through their middle to both ends, the widget redrawing.
+async function phoneSliderCheck(page, widget) {
+  const phone = page.viewportSize();
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(200);
+    const short = await page.evaluate(() => [...document.querySelectorAll('input[type=range]')]
+      .map((e) => ({ id: e.id, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height }))
+      .filter((r) => r.w && (r.w < 140 || r.h < 24)).map((r) => `${r.id} ${Math.round(r.w)}×${Math.round(r.h)}`));
+    assert(!short.length, `at ${width}px these sliders are too small for a finger: ${short.join(', ')}`);
+    const sliders = page.locator(`${widget} input[type=range]`);
+    assert(await sliders.count(), `no slider in ${widget}`);
+    for (const slider of await sliders.all()) {
+      await slider.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.waitForTimeout(150);
+      const box = await slider.boundingBox(), y = box.y + box.height / 2;
+      const at = () => slider.evaluate((el) => (el.value - el.min) / (el.max - el.min));
+      const look = () => page.locator(widget).innerHTML();
+      const seen = [], drawn = new Set();
+      await touch('touchStart', { x: box.x + box.width / 2, y });
+      for (const f of [0.5, 0.3, -0.05, 0.4, 0.7, 1.05]) {
+        await touch('touchMove', { x: box.x + box.width * f, y });
+        await page.waitForTimeout(60);
+        seen.push(await at());
+        drawn.add(await look());
+      }
+      await touch('touchEnd');
+      const id = await slider.getAttribute('id');
+      assert(seen[2] === 0 && seen[5] === 1 && seen[4] > 0 && seen[4] < 1, `at ${width}px a finger took #${id} through ${seen.map((v) => v.toFixed(2)).join(', ')}, not to both ends`);
+      assert(drawn.size >= 3, `at ${width}px ${widget} did not redraw as #${id} was dragged`);
+    }
+  }
+  await page.setViewportSize(phone);
+}
+
+// No slider on a topic page collapses in a phone's width: a row that does not
+// wrap leaves the track a few px, or none, and only the thumb shows.
+const MIN_TRACK_PX = 110;
+async function sliderWidthCheck(page) {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForTimeout(100);
+  const short = await page.evaluate((min) => [...document.querySelectorAll('.widget input[type=range]')]
+    .filter((e) => e.offsetParent && e.getBoundingClientRect().width < min)
+    .map((e) => `#${e.id} of #${e.closest('.widget').id} (${Math.round(e.getBoundingClientRect().width)} px)`), MIN_TRACK_PX);
+  await page.setViewportSize(VIEWPORT);
+  assert(!short.length, `at 375px wide these sliders have collapsed below ${MIN_TRACK_PX}px: ${short.join(', ')}`);
+}
+
+// Microlocal analysis: every label and curve stays inside the frame, and no
+// exponent is left as markup, in both modes at the ends of both orders.
+async function symbolFigureCheck(page) {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const mode of ['classical', 'noncl']) for (const m1 of [-2, 3]) for (const m2 of [-2, 3]) {
+      const bad = await page.evaluate(([mode, m1, m2]) => {
+        document.getElementById(`ml-sym-${mode}`).click();
+        for (const [id, v] of [['ml-sym-m1', m1], ['ml-sym-m2', m2]]) {
+          const e = document.getElementById(id);
+          e.value = v;
+          e.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        const svg = document.getElementById('ml-sym-svg'), f = svg.viewBox.baseVal;
+        return [...svg.querySelectorAll('text, path')].filter((n) => {
+          const b = n.getBBox();
+          return b.x < f.x || b.y < f.y || b.x + b.width > f.x + f.width || b.y + b.height > f.y + f.height || /[\^{}$]/.test(n.textContent);
+        }).map((n) => n.textContent || 'a curve');
+      }, [mode, m1, m2]);
+      assert(!bad.length, `ml-symbol at ${width}px, ${mode}, orders ${m1} and ${m2}: cut off or raw markup: ${bad.join(', ')}`);
+    }
+  }
+}
+
+// A topic's opening on a phone: the title at the phone size, each line of
+// links the width of the page, and the service mark (on a built site) out of
+// the text's way, in the "more" panel.
+async function phoneOpeningCheck(page) {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(200);
+    const r = await page.evaluate(() => ({
+      title: parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize) / parseFloat(getComputedStyle(document.documentElement).fontSize),
+      main: document.querySelector('.page-context').getBoundingClientRect().width,
+      rows: [...document.querySelectorAll('.page-context .ctx-value')].map((v) => v.getBoundingClientRect().width),
+      mark: document.querySelector('.mv-service-mark')?.getClientRects().length,
+    }));
+    assert(r.title < 2.2, `at ${width}px the title is ${r.title}rem, the desktop size`);
+    assert(r.rows.length && r.rows.every((w) => w > r.main - 2), `at ${width}px the opening's links have ${r.rows.map(Math.round)} of ${Math.round(r.main)}px`);
+    assert(!r.mark, `at ${width}px the service mark lies over the page`);
+    await phoneWidthCheck(page);
+  }
+  // Text at twice the size: "more" stays on the screen and the title is not cut off.
+  const big = await page.addStyleTag({ content: 'html{font-size:200% !important}' });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.waitForTimeout(200);
+  const at200 = await page.evaluate(() => ({ more: document.querySelector('.toc-more-btn').getBoundingClientRect().right,
+    cut: [...document.querySelectorAll('.hero h1, .ctx-value')].some((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth) }));
+  assert(at200.more <= 320 && !at200.cut, `with text at 200% "more" ends at ${Math.round(at200.more)}px and the opening is ${at200.cut ? '' : 'not '}cut off`);
+  await big.evaluate((el) => el.remove());
+  const mark = page.locator('.mv-service-mark');
+  if (!(await mark.count())) return;
+  await page.locator('nav.toc .toc-more-btn').tap();
+  assert(await mark.isVisible(), 'the "more" panel does not show the service mark');
+  await page.keyboard.press('Escape');
 }
 
 async function phoneWidthCheck(page) {
@@ -2306,6 +3218,99 @@ async function phoneBarCheck(page) {
   await page.touchscreen.tap(8, open.y + open.height + 40);
   await page.waitForTimeout(100);
   assert(await panel.isHidden(), 'a tap outside did not close the "more" panel');
+  await barFocusCheck(page);
+}
+
+// The bar by keyboard, and at the widths between a phone and a desktop: Tab
+// reaches every control in the panel and comes round through the button; the
+// bar never widens the page; and a resize that ends the compact bar closes
+// the panel without losing focus.
+async function barFocusCheck(page) {
+  const more = page.locator('nav.toc .toc-more-btn');
+  const at = () => page.evaluate(() => {
+    const a = document.activeElement;
+    return a.matches('.toc-more-btn') ? 'more' : a.closest('#toc-more') ? a.name || a.textContent || a.closest('label')?.textContent : `outside (${a.tagName})`;
+  });
+  await more.focus();
+  await page.keyboard.press('Enter');
+  const forward = [await at()];
+  while (forward.at(-1) !== 'more' && forward.length < 30) { await page.keyboard.press('Tab'); forward.push(await at()); }
+  // One stop per radio group: its arrow keys do the rest.
+  const want = await page.evaluate(() => {
+    const stops = [...document.querySelectorAll('#toc-more :is(input, a[href], button)')]
+      .filter((e) => e.getClientRects().length && !e.disabled && (e.type !== 'radio' || e.checked));
+    return [...stops.map((e) => e.name || e.textContent || e.closest('label')?.textContent), 'more'];
+  });
+  assert(want[0] === 'q' && want.some((n) => /^mv-theme/.test(n)) && forward.join() === want.join(),
+    `Tab in the "more" panel went [${forward}], expected [${want}]`);
+  const back = [];
+  while (back.at(-1) !== 'more' && back.length < 30) { await page.keyboard.press('Shift+Tab'); back.push(await at()); }
+  assert(back.join() === [...want.slice(0, -1).reverse(), 'more'].join(), `Shift+Tab in the "more" panel went [${back}]`);
+  await page.keyboard.press('Escape');
+
+  const phone = page.viewportSize();
+  for (const width of [320, 700, 701, 768, 1024, 1180, 1181, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(100);
+    const w = await page.evaluate(() => ({ bar: document.querySelector('nav.toc').scrollWidth, page: document.documentElement.clientWidth }));
+    assert(w.bar <= w.page, `the top bar is ${w.bar}px wide in a ${w.page}px window`);
+    assert(await more.isVisible() || await page.locator('.mv-reader-btn').isVisible(), `at ${width}px the bar shows neither "more" nor Display`);
+  }
+  // The page hears of a new size in the frame after it: act once that has run,
+  // or the late event closes the panel this opens.
+  const resized = async (/** @type {number} */ width) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForFunction((w) => innerWidth === w, width);
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  };
+  await resized(768);
+  await more.focus();
+  await page.keyboard.press('Enter');
+  await page.locator('#toc-more input[type=radio]:checked').first().focus();
+  await resized(1280);
+  const grown = await page.evaluate(() => ({ open: document.querySelector('.toc-more-btn').getAttribute('aria-expanded'),
+    on: document.activeElement.className }));
+  assert(grown.open === 'false' && grown.on === 'mv-reader-btn', `growing the window left "more" expanded=${grown.open}, focus on "${grown.on}"`);
+  await page.setViewportSize(phone);
+}
+
+// search.html on a phone: the box and the first result on one small screen,
+// the box where it was before anything was typed, and no result widening the page.
+async function searchPhoneCheck(page) {
+  await barFocusCheck(page);
+  for (const [width, height] of [[375, 667], [320, 667], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.locator('#q').fill('');
+    await page.locator('#recent').waitFor({ state: 'visible' });
+    const top = () => page.locator('#q').evaluate((q) => q.getBoundingClientRect().top + scrollY);
+    const before = await top();
+    for (const q of ['Algebra', 'galois']) {
+      await page.locator('#q').fill(q);
+      await page.locator('#results .hit mark', { hasText: new RegExp(q, 'i') }).first().waitFor({ timeout: 5000 });
+      assert(await top() === before, `the search box moved from ${before}px to ${await top()}px on typing "${q}"`);
+      const title = await page.locator('#results .htitle').first().evaluate((t) => t.getBoundingClientRect().bottom + scrollY);
+      assert(title < height, `at ${width}×${height} the first result for "${q}" ends ${Math.round(title)}px down`);
+      await phoneWidthCheck(page);
+    }
+  }
+}
+
+// topics.html on a phone: the row of fields shows the selected one, however it
+// was selected, without moving the page.
+async function fieldStripCheck(page) {
+  for (const width of [390, 375, 320]) {
+    await page.setViewportSize({ width, height: 700 });
+    for (const field of ['learning-theory-and-data-science', 'logic-and-foundations', 'number-theory', null]) {
+      if (field) await page.evaluate((f) => { location.hash = f; }, field); else await page.goBack();
+      await page.waitForTimeout(200);
+      const r = await page.evaluate(() => {
+        const a = document.querySelector('.sj-link[aria-current]').getBoundingClientRect();
+        return { left: a.left, right: a.right, y: scrollY, on: document.activeElement.tagName };
+      });
+      assert(r.left >= 0 && r.right <= width, `at ${width}px ${field || 'the field gone back to'} sits at ${Math.round(r.left)} to ${Math.round(r.right)}px in the row`);
+      assert(r.y === 0 && r.on === 'BODY', `choosing ${field || 'Back'} scrolled the page ${r.y}px, focus on ${r.on}`);
+    }
+  }
 }
 
 // search.html: Enter opens a result of the query in the field, never of the
@@ -2353,9 +3358,16 @@ async function searchEnterCheck(page) {
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowUp');
   await page.waitForTimeout(200);
+  // The choice is announced, in the same words a reader sees marked.
+  const [said, marked] = await page.evaluate(() => [document.getElementById('chosen').textContent, document.querySelector('#results .hit.active .htitle').textContent]);
+  assert(said.startsWith(marked), `the chosen result "${marked}" is announced as "${said}"`);
   await page.keyboard.press('Enter');
   const [opened, second] = await page.evaluate(() => [window.__opened.join(), document.querySelectorAll('#results .hit .htitle')[1].textContent]);
   assert(opened === second, `three ArrowDowns, an ArrowUp and Enter opened "${opened}", not the second result "${second}"`);
+  await page.keyboard.press('Escape');
+  assert(await page.locator('#chosen').textContent() === '', 'Escape left the chosen result announced');
+  await page.locator('#q').fill('Yoneda');
+  await page.locator('#results .hit').first().waitFor({ timeout: 5000 });
 }
 
 // pathway.html (see its PAGES entry).
@@ -3047,6 +4059,7 @@ async function runPage(browser, origin, spec) {
       await page.waitForTimeout(400);
       await checkMasteryPersisted(page, spec.quiz);
     }
+    if (isTopic && !spec.phone && (!spec.part || spec.part[0] === spec.part[1])) await sliderWidthCheck(page);
   } catch (err) {
     failures.push(err instanceof AssertionFailure ? err.message : `${err.name}: ${err.message.split('\n')[0]}`);
   }
