@@ -590,6 +590,20 @@ const PAGES = [
     quiz: 'gtf-basics',
   },
   {
+    // Sheaves. Plane figures of js/figures/sheaf-planes.mjs: points to drag, tapped cells, buttons.
+    page: 'sheaves.html',
+    interact: [
+      { widget: 'w-sv-glue', drag: '#w-sv-glue-board [data-key="s2"]', by: [0, 60] },
+      { widget: 'w-sv-two', click: '#w-sv-two-board [data-key="m10"]' },
+      { widget: 'w-sv-germs', drag: '#w-sv-germs-board [data-key="x"]', by: [70, 0] },
+      { widget: 'w-sv-lift', click: '#li-c [data-v="true"]' },
+      { widget: 'w-sv-parts', click: '#w-sv-parts-board [data-key="u5"]' },
+      { widget: 'w-sv-units', click: '#un-r [data-v="0.25"]' },
+      { widget: 'w-sv-tilde', click: '#w-sv-tilde-board [data-key="k3"]' },
+    ],
+    quiz: 'presheaf-sheaf-axioms',
+  },
+  {
     // Frobenius and reciprocity, on the teaching patterns.
     page: 'frobenius-and-reciprocity.html',
     interact: [

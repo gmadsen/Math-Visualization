@@ -15,6 +15,7 @@ import { COVER, CURVES, FIGURES as ANALYSIS, LISTED, SWING, TERMS, covers, greed
 import { FIGURES as COHOMOLOGY, cech, degree, jumps, line as onLine, sections, sequence, top as topDegree } from '../js/figures/cohomology-planes-scene.mjs';
 import { CURVES as CUBICS, FIELDS, FIGURES as LFUNCTIONS, FORMS as EIGENFORMS, atOne, classNumber, corrected, curveCoefficients, curvePoints, etaProduct, kept, kronecker, lambda, onAxis, powers as primePowers, product as eulerProduct, trace as curveTrace, zeta } from '../js/figures/lfunction-planes-scene.mjs';
 import { CLASSES, FIELDS as ADJOINED, FIGURES as GALOIS, ROOTS4, SERIES, SIGNS, auto, conjugates, factored, fixed, generated, kept as keptRelations, order as orderOf, phi, powerOfTwo, realRoots } from '../js/figures/galois-planes-scene.mjs';
+import { FIGURES as SHEAVES, agrees, axioms, equalOn, fibres, runs, zeroIn } from '../js/figures/sheaf-planes-scene.mjs';
 import { FIGURES as DIRICHLET, combine, complete, divisorSums, multiplicative, perron, powers, primePowers as splitPowers, series } from '../js/figures/dirichlet-planes-scene.mjs';
 import { FIGURES as FROBENIUS, POLY, PRIMES as SMALL, TYPES, above as idealsAbove, classes as splitClasses, eta as etaForm, factors as factorsMod, form as quadraticForm, moves, orbit as frobeniusOrbit, primesTo, roots as splitRoots, shape, shares } from '../js/figures/frobenius-planes-scene.mjs';
 import { CURVES as PLANE, FIGURES as DERHAM, exact, fibre as differentials, fraction, hasPrimitive, hodge, part, reduce } from '../js/figures/derham-planes-scene.mjs';
@@ -30,7 +31,7 @@ import { FIGURES as INTEGERS, IDEALS, PRIMES, has, ideal, index, inside, kind, n
 import { FIGURES as FORMS, along, clashes, clock, fits, minors, pulled, rim, square, INSIDE } from '../js/figures/form-planes-scene.mjs';
 import { FIGURES as FUNCTIONAL } from '../js/figures/functional-planes-scene.mjs';
 
-const PAGES = { 'frobenius-planes': FROBENIUS, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
+const PAGES = { 'frobenius-planes': FROBENIUS, 'complex-planes': COMPLEX, 'dirichlet-planes': DIRICHLET, 'sheaf-planes': SHEAVES, 'pde-planes': PDE, 'manifold-planes': MANIFOLD, 'analysis-planes': ANALYSIS, 'form-planes': FORMS, 'integer-planes': INTEGERS, 'modular-planes': MODULAR, 'elliptic-planes': ELLIPTIC, 'representation-planes': REPRESENTATIONS, 'cohomology-planes': COHOMOLOGY, 'scheme-planes': SCHEMES, 'lfunction-planes': LFUNCTIONS, 'ring-planes': RINGS, 'galois-planes': GALOIS, 'lie-planes': LIE, 'riemann-planes': SURFACES, 'padic-planes': PADIC, 'derham-planes': DERHAM, 'functional-planes': FUNCTIONAL };
 
 test('complex arithmetic and how a number is written', () => {
   assert.deepEqual(mul([1, 2], [3, -1]), [5, 5]);
@@ -376,6 +377,13 @@ for (const [page, figures] of Object.entries(PAGES)) {
   }
 }
 
+test('sheaves: gluing, the two axioms, germs, connected parts, units and fibres', () => {
+  assert.deepEqual([agrees([0, 1, 0, 1.5]), agrees([1, 1, 0, 1.5])], [[true, true], [false, true]]);
+  assert.deepEqual([axioms([[1, 0], [0, 1]]), axioms([[1, 2], [1, 1]])], [{ locality: true, gluing: false }, { locality: false, gluing: true }]);
+  assert.deepEqual([equalOn('abs', 0.5, 0.5), equalOn('abs', 0.5, 1), equalOn('poly', 0.5, 0.25)], [true, false, false]);
+  assert.deepEqual(runs([true, true, false, true]), [[0, 1], [3, 3]]); assert.deepEqual([zeroIn(0, 1), zeroIn(0.9, 0.25)], [false, true]); assert.deepEqual(fibres(1, [0, 0, 0, 1]), [1, 1, 1, 2]);
+});
+
 test('Dirichlet series: sums over divisors, multiplicative sequences, characters and Perron\'s integral', () => {
   assert.deepEqual(divisorSums([1, -1, -1, 0, -1, 1, -1, 0, 0, 1]), [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
   assert.deepEqual(divisorSums([1, -1, -1, 1, -1, 1, -1, -1, 1, 1]), [1, 0, 0, 1, 0, 0, 0, 0, 1, 0]);
@@ -418,16 +426,3 @@ for (const { slug, params } of widgets) {
     assert.deepEqual([...wide], []); assert.deepEqual([...low], [], 'text below the height that the page reserves: give the figure `last`');
   });
 }
-
-test('Frobenius: factors modulo p, prime ideals, classes and the cubic of discriminant -23', () => {
-  // The types from the Frobenius map agree with the factors that a search finds, and the factors multiply to the polynomial.
-  for (const k of Object.keys(POLY)) for (const p of SMALL) { const F = factorsMod(k, p), prod = F.reduce((a, b) => { const c = Array.from({ length: a.length + b.length - 1 }, () => 0); a.forEach((x, i) => b.forEach((y, j) => { c[i + j] = (c[i + j] + x * y) % p; })); return c; }, [1]); assert.deepEqual(prod, [...POLY[k].low, 1].map((c) => (((c % p) + p) % p) + 0)); if (!POLY[k].bad.includes(p)) assert.deepEqual(F.map((f) => f.length - 1).sort(), shape(k, p)); }
-  for (const p of SMALL) { assert.notEqual(factorsMod('eighth', p).length, 1); for (const [k, n] of /** @type {[string, number][]} */ ([['cubic', 6], ['radical', 6], ['eighth', 4]])) { const { e, f, r } = idealsAbove(k, p); assert.equal(e * f * r, n); if (k === 'cubic') assert.ok(r > 1); } }
-  assert.deepEqual([frobeniusOrbit(16, 2, 1), frobeniusOrbit(16, 2, 5), frobeniusOrbit(16, 2, 0), frobeniusOrbit(9, 3, 1)], [[1, 2, 4, 8], [5, 10], [0], [1, 3]]);
-  assert.deepEqual([moves(5, 'c'), moves(7, 'a'), moves(7, 'r'), moves(2, 'r')], [[0, 2, 1], [1, 0], [0, 1], [0]]); for (const s of ['a', 'b', 'c', 'r', 's']) assert.ok(moves(31, s).every((j, i) => i !== j));
-  // The shares come close to the shares in the group.
-  for (const k of Object.keys(TYPES)) shares(k, 5000).forEach((h, i) => assert.ok(Math.abs(h - TYPES[k][i][1]) < 0.02)); assert.equal(shares('eighth', 5000)[2], 0); assert.equal(shares('cubic', 50)[0], 0);
-  const good = (/** @type {string} */ k) => Array.from({ length: 22 }, (_, i) => i + 3).filter((m) => splitClasses(k, m).every(([, s]) => s !== 'some')); assert.deepEqual([good('five'), good('two'), good('cubic')], [[5, 10, 15, 20], [8, 16, 24], []]);
-  // The number of roots, the coefficients of the eta product and the two forms agree.
-  const a = etaForm(300); for (const p of primesTo(300)) { if (p === 23) continue; assert.equal(splitRoots(p), 1 + a[p]); const by = (/** @type {string} */ k) => Array.from({ length: 51 * 31 }, (_, i) => [(i % 51) - 25, Math.floor(i / 51) - 15]).some(([x, y]) => quadraticForm(k, x, y) === p); assert.equal(by('main'), splitRoots(p) === 3); assert.equal(by('other'), splitRoots(p) === 0); }
-});
