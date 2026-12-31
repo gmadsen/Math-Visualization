@@ -99,6 +99,22 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // ---------------------------------------------------------------------------
 const PAGES = [
   {
+    // Morse theory, on the teaching patterns.
+    page: 'morse-theory.html',
+    interact: [
+      { widget: 'w-mo-lakes', range: '#mo-c' },
+      { widget: 'w-mo-form', range: '#mo-fb' },
+      { widget: 'w-mo-torus', range: '#mo-h' },
+      { widget: 'w-mo-bands', click: '#mo-t1 [data-v="1"]' },
+      { widget: 'w-mo-circle', drag: '#w-mo-circle-board [data-key="x3"]', by: [0, 64] },
+      { widget: 'w-mo-descent', range: '#mo-y' },
+      { widget: 'w-mo-tilt', range: '#mo-i' },
+      { widget: 'w-mo-axes', range: '#mo-ac' },
+      { widget: 'w-mo-family', range: '#mo-s' },
+    ],
+    quiz: 'mt-morse-inequalities',
+  },
+  {
     // The canonical style example (content/category-theory.json) and the
     // pilot for the teaching patterns: one widget per pattern is driven
     // through its real path, and the figure's state is checked, not just

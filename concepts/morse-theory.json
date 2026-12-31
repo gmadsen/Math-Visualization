@@ -11,7 +11,7 @@
         "smooth-manifold-definition",
         "tangent-space-manifolds"
       ],
-      "blurb": "A smooth $f\\colon M\\to\\mathbb{R}$ is Morse when every critical point is non-degenerate (Hessian invertible). The Morse lemma gives a chart in which $f = -x_1^2-\\cdots-x_k^2 + x_{k+1}^2+\\cdots+x_n^2 + c$, where the index $k$ is the number of negative eigenvalues. Morse functions are dense in $C^\\infty(M)$.",
+      "blurb": "A Morse function is a smooth function whose critical points are all nondegenerate. The index of a critical point is the number of independent directions in which the function goes down. By the lemma of Morse the index is the only thing that distinguishes them.",
       "tags": ["foundation", "classification"]
     },
     {
@@ -22,7 +22,7 @@
         "mt-morse-functions",
         "vector-field-flows"
       ],
-      "blurb": "As $c$ increases, the sublevel set $M^c=\\{f\\le c\\}$ deforms by gradient flow except when $c$ crosses a critical value: there it gains a $k$-handle $D^k\\times D^{n-k}$, where $k$ is the Morse index. Cells, not points, are how the topology changes.",
+      "blurb": "The part $M^c$ of a manifold below the height $c$ changes only at critical values. At a critical point of index $k$ a $k$-handle $D^k\\times D^{n-k}$ is attached: a new ball, a band, a disk and so on.",
       "tags": ["classification"]
     },
     {
@@ -33,7 +33,7 @@
         "mt-handle-decomposition",
         "singular-homology"
       ],
-      "blurb": "Up to homotopy each $k$-handle attached to $M^{c-\\epsilon}$ is a $k$-cell, so $M$ has the homotopy type of a CW complex with one cell of dimension $k$ for every critical point of index $k$. This is the bridge from differential topology to cellular homology.",
+      "blurb": "A closed manifold with a Morse function is homotopy equivalent to a space built from one $k$-cell for each critical point of index $k$. So $\\chi(M)=\\sum_k(-1)^kc_k$, where $c_k$ is the number of these points.",
       "tags": ["functoriality"]
     },
     {
@@ -43,7 +43,7 @@
       "prereqs": [
         "mt-cw-structure"
       ],
-      "blurb": "If $c_k(f)$ counts index-$k$ critical points and $b_k(M)$ are Betti numbers, then $b_k(M)\\le c_k(f)$ (weak) and $\\sum_k(-1)^k c_k = \\chi(M)$ (Morse–Reeb). The strong inequalities $\\sum_{k\\le j}(-1)^{j-k}(c_k - b_k)\\ge 0$ refine the count via the chain complex.",
+      "blurb": "A Morse function has at least $b_k(M)$ critical points of index $k$, for Betti numbers over each field. If all indices are even, then these numbers are equal.",
       "tags": ["cohomology", "exact-sequence"]
     },
     {
@@ -54,7 +54,7 @@
         "mt-cw-structure",
         "exterior-derivative"
       ],
-      "blurb": "Pick a Morse–Smale gradient: the chain complex has critical points as generators in degree equal to their index, and the boundary $\\partial$ counts signed gradient flow lines between consecutive-index critical points. The resulting homology is canonically isomorphic to singular homology — a hands-on model of $H_*(M)$.",
+      "blurb": "The critical points generate a complex. Its boundary map counts the lines of descent between points whose indices differ by $1$, with signs. Its homology is the homology of the manifold.",
       "tags": ["cohomology", "exact-sequence"]
     },
     {
@@ -65,7 +65,7 @@
         "mt-morse-inequalities",
         "mt-morse-homology"
       ],
-      "blurb": "Reeb's sphere theorem (a closed manifold with exactly two critical points is homeomorphic to a sphere), Bott's perfect Morse functions on Lie groups, and the infinite-dimensional analogue — Floer homology on path/loop spaces — all flow from this machinery.",
+      "blurb": "A closed manifold with only two critical points is homeomorphic to a sphere (Reeb), but not always diffeomorphic to the usual one. Bott and Floer extended the theory to circles of critical points and to spaces of infinite dimension.",
       "tags": ["classification"]
     },
     {
@@ -76,7 +76,7 @@
         "mt-handle-decomposition",
         "mt-morse-homology"
       ],
-      "blurb": "A pair $(f,g)$ is Morse–Smale when stable and unstable manifolds of distinct critical points intersect transversally: $W^s(q)\\pitchfork W^u(p)$. Smale showed that for fixed Morse $f$ this holds for an open dense set of metrics. Transversality forces moduli of trajectories $\\mathcal{M}(p,q)/\\mathbb{R}$ to be smooth manifolds of dimension $\\ind(p)-\\ind(q)-1$, and broken trajectories give the Gromov-style compactification that makes $\\partial^2=0$ a counting argument.",
+      "blurb": "The stable and unstable manifolds of the critical points should be transverse. Then the lines of descent can be counted, and the broken lines come in pairs, so $\\partial\\circ\\partial=0$. The upright torus does not satisfy this condition.",
       "tags": ["classification", "foundation"]
     },
     {
@@ -87,7 +87,7 @@
         "mt-morse-functions",
         "mt-handle-decomposition"
       ],
-      "blurb": "In a generic 1-parameter family $f_t$, every $f_t$ is Morse except at a discrete set of times where two things can happen: a <em>birth-death</em> ($f_t = x^3 - tx + \\cdots$) creates or cancels an index-$k$ / index-$(k+1)$ critical pair, and an <em>independent crossing</em> swaps two critical values without changing the topology. Cerf's theorem makes the space of Morse functions a stratified manifold whose codimension-1 wall is exactly this birth-death set; this is the diff-topological foundation of $h$-cobordism, handle slides, and Kirby calculus.",
+      "blurb": "In a family of functions two things happen at single moments: two critical values cross, or a pair of critical points with the indices $k$ and $k+1$ is born or dies. This allows us to remove pairs of critical points.",
       "tags": ["classification", "exact-sequence"]
     }
   ]
