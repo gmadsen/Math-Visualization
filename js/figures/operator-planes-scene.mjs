@@ -216,7 +216,7 @@ export const FIGURES = {
         state: () => [N.v, K.v],
         targets: [
           { goal: 'Find a projection with $\\tau(p)=\\frac38$ in the smallest possible matrices.', setup: start, check: () => (Math.abs(t() - 3 / 8) > 1e-9 ? 'this is not $\\frac38$.' : N.v === 3 || 'smaller matrices are enough.'), hint: '$8=2^3$.', why: 'In matrices of size $8$ it has the rank $3$. In matrices of size $16$ the same projection has the rank $6$, but the trace does not change.' },
-          { goal: 'Find a projection whose trace differs from $\\frac13$ by less than $0.02$.', setup: start, check: () => (Math.abs(t() - 1 / 3) < 0.02 || `the distance is $${dec(Math.abs(t() - 1 / 3), 5)}$.`), hint: 'Take $n=4$ or $n=5$.', why: 'With each step the distance can be halved. In the limit algebra of this section there is a projection with the trace $\\frac13$ exactly.' },
+          { goal: 'Find a projection whose trace differs from $\\frac13$ by less than $0.02$.', setup: start, check: () => (Math.abs(t() - 1 / 3) < 0.02 || `the distance is $${dec(Math.abs(t() - 1 / 3), 5)}$.`), hint: 'Take $n=5$.', why: 'With each step the distance can be halved. In the limit algebra of this section there is a projection with the trace $\\frac13$ exactly.' },
           { goal: 'Find a projection with $\\tau(p)=\\frac13$.', setup: start, impossible: true, check: () => 'it is not $\\frac13$.', why: 'In matrices of size $2^n$ the trace of a projection is $\\frac k{2^n}$. This is never $\\frac13$, because $3$ does not divide $2^n$.' },
         ],
         onSelect: () => draw(),
@@ -334,7 +334,7 @@ export const FIGURES = {
         targets: [
           { goal: 'Take $\\mathbb Z$. Make the quotient smaller than $0.1$.', setup: start("Z", 2), check: () => (G !== 'Z' ? 'take $\\mathbb Z$.' : rate() < 0.1 || `it is $${dec(rate())}$.`), hint: 'Take more steps.', why: 'The border always has two elements, and the set grows. So the quotient tends to $0$. The group $\\mathbb Z$ is amenable.' },
           { goal: 'Take $\\mathbb Z^2$. Make the quotient smaller than $0.25$.', setup: start("S", 2), check: () => (G !== 'S' ? 'take $\\mathbb Z^2$.' : rate() < 0.25 || `it is $${dec(rate())}$.`), why: 'The border grows like $4n$ and the set like $2n^2$. So the quotient tends to $0$ here too, only more slowly.' },
-          { goal: 'Take the free group. Make the quotient smaller than $2$.', setup: start("F", 2), impossible: true, check: () => (G !== 'F' ? 'take $F_2$.' : `it is $${dec(rate(), 5)}$.`), why: 'With each step the number of new elements is multiplied by $3$. So the last layer is always larger than everything inside it. The free group is not amenable.' },
+          { goal: 'Take the free group. Make the quotient smaller than $2$.', setup: start("F", 2), impossible: true, check: () => (G !== 'F' ? 'take $F_2$.' : `it is $${dec(rate(), 5)}$.`), why: 'With each step the number of new elements is multiplied by $3$. So the last layer is always larger than everything inside it. In general balls alone do not decide the question. But for this group no other finite sets have small borders either, so it is not amenable.' },
         ],
         onSelect: () => draw(),
       });
